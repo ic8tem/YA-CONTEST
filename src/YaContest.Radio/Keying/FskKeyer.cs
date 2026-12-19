@@ -1,0 +1,218 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Trasmissione RTTY in FSK (Baudot, 45,45 baud di serie, 1 start, 5 dati, 1,5 stop) in due modi:
+//  · Linea: i bit si generano qui su DTR o RTS di una SharedPort, con un thread ad alta priorità e Stopwatch
+//    (22 ms per bit a 45,45 baud). Funziona anche sulla porta condivisa con il CAT (es. IC-7300 "USB Keying (RTTY) = DTR").
+//    Di serie linea alzata = SPACE (il riposo, MARK, è a linea bassa come all'apertura della porta); Invert per il contrario.
+//  · UART: una porta dedicata aperta a 45 baud, 5 bit, 1,5 stop: i byte li serializza l'UART dell'adattatore (TXD).
+//    Attenzione: molti adattatori USB-seriale non scendono a 45 baud (gli FTDI sì, i CH340/PL2303 spesso no) e su
+//    Linux/macOS 1,5 bit di stop non sono gestiti da termios: si ripiega su 2 bit di stop, che le radio accettano.
+//    La porta UART non può essere quella del CAT (servirebbe un'altra velocità).
+// PTT con PttController (CAT, DTR, RTS o nessuno). Coda di trasmissione con interruzione immediata.
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.IO.Ports;
+using YaContest.Radio.Ports;
+
+namespace YaContest.Radio.Keying;
+
+public enum FskOutput { Line, Uart }
+
+public sealed class FskKeyer : IDisposable
+{
+    readonly SharedPort? _linePort;
+    readonly PortLine _line;
+    readonly SerialPort? _uart;
+    readonly PttController? _ptt;
+    readonly IDisposable? _claim;
+    readonly BlockingCollection<(string Text, TaskCompletionSource<bool> Done)> _q = new();
+    readonly Thread _thread;
+    volatile bool _abort, _disposed;
+
+    /// <summary>FSK su una linea di controllo di una porta (anche condivisa).</summary>
+    public FskKeyer(SharedPort port, PortLine line, PttController? ptt = null)
+    {
+        if (line == PortLine.None) throw new ArgumentException("scegli DTR o RTS per l'FSK");
+        Output = FskOutput.Line;
+        _linePort = port; _line = line; _ptt = ptt;
+        _claim = port.ClaimLine(line, "FSK");
+        _thread = new Thread(Run) { IsBackground = true, Priority = ThreadPriority.Highest, Name = "YaContest FSK " + port.Name };
+        _thread.Start();
+    }
+
+    /// <summary>FSK sul TXD di una porta dedicata (UART a 45 baud, 5 bit).</summary>
+    public FskKeyer(string uartPortName, PttController? ptt = null, int baud = 45)
+    {
+        Output = FskOutput.Uart;
+        _ptt = ptt;
+        _uart = OpenUart(uartPortName, baud, out var note);
+        UartNote = note;
+        _thread = new Thread(Run) { IsBackground = true, Priority = ThreadPriority.AboveNormal, Name = "YaContest FSK UART " + uartPortName };
+        _thread.Start();
+    }
+
+    static SerialPort OpenUart(string name, int baud, out string note)
+    {
+        note = "";
+        foreach (var stop in new[] { StopBits.OnePointFive, StopBits.Two })
+        {
+            var p = new SerialPort(name, baud, Parity.None, 5, stop) { Handshake = Handshake.None, DtrEnable = false, RtsEnable = false, WriteTimeout = 5000 };
+            try
+            {
+                p.Open();
+                if (stop == StopBits.Two) note = "1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop";
+                return p;
+            }
+            catch (Exception ex) when (ex is ArgumentOutOfRangeException or IOException or ArgumentException)
+            {
+                p.Dispose();
+                if (stop == StopBits.Two) throw new IOException($"{name}: l'adattatore non accetta {baud} baud a 5 bit ({ex.Message}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI");
+            }
+            catch (UnauthorizedAccessException) { p.Dispose(); throw new IOException($"{name} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)"); }
+        }
+        throw new IOException(name + ": apertura non riuscita");
+    }
+
+    public FskOutput Output { get; }
+    /// <summary>Avviso sull'apertura UART (es. ripiego su 2 bit di stop), vuoto se tutto regolare.</summary>
+    public string UartNote { get; } = "";
+    /// <summary>Velocità in baud (45,45 di serie; anche 50 e 75).</summary>
+    public double Baud { get; set; } = 45.45;
+    /// <summary>Bit di stop: 1,5 di serie (anche 2).</summary>
+    public double StopBitsCount { get; set; } = 1.5;
+    public BaudotVariant Variant { get; set; } = BaudotVariant.Ita2;
+    public bool UnshiftOnSpace { get; set; } = true;
+    /// <summary>Linea alzata = MARK invece di SPACE.</summary>
+    public bool Invert { get; set; }
+    /// <summary>Caratteri LTRS mandati all'inizio di ogni trasmissione per agganciare il ricevitore.</summary>
+    public int PreambleLtrs { get; set; } = 2;
+    public bool IsSending { get; private set; }
+    public event Action<char>? Echo;
+    public event Action<bool>? SendingChanged;
+
+    public double BitMs => 1000.0 / Baud;
+
+    /// <summary>Accoda il testo; il Task finisce a trasmissione completata (true) o interrotta (false).</summary>
+    public Task<bool> SendAsync(string text)
+    {
+        var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (_disposed) { tcs.SetResult(false); return tcs.Task; }
+        _abort = false;
+        _q.Add((text, tcs));
+        return tcs.Task;
+    }
+
+    public void Abort()
+    {
+        _abort = true;
+        while (_q.TryTake(out var j)) j.Done.TrySetResult(false);
+        try { _uart?.DiscardOutBuffer(); } catch { }
+        Mark();
+        _ptt?.ForceOff();
+    }
+
+    void Level(bool mark)
+    {
+        if (_linePort == null) return;
+        bool space = !mark;
+        try { _linePort.SetLine(_line, space ^ Invert); } catch { }
+    }
+    void Mark() => Level(true);
+
+    void SetSending(bool s) { if (IsSending == s) return; IsSending = s; try { SendingChanged?.Invoke(s); } catch { } }
+
+    void Run()
+    {
+        foreach (var job in _q.GetConsumingEnumerable())
+        {
+            using var hi = PrecisionClock.HighResolution();
+            SetSending(true);
+            bool pttUp = false;
+            try
+            {
+                Mark();
+                if (_ptt != null && !_abort) { _ptt.On(); pttUp = true; }
+                var cur = job;
+                bool first = true;
+                while (true)
+                {
+                    bool ok = SendText(cur.Text, first);
+                    first = false;
+                    cur.Done.TrySetResult(ok);
+                    if (!ok || _abort) break;
+                    if (!_q.TryTake(out cur, 0)) break;
+                }
+            }
+            catch (Exception) { job.Done.TrySetResult(false); }
+            finally
+            {
+                Mark();
+                if (pttUp) { if (_abort) _ptt!.ForceOff(); else _ptt!.Off(); }
+                SetSending(false);
+            }
+        }
+    }
+
+    bool SendText(string text, bool preamble)
+    {
+        var codes = new List<byte>();
+        if (preamble) for (int i = 0; i < PreambleLtrs; i++) codes.Add(Baudot.LTRS);
+        // si codifica carattere per carattere per poter mandare l'eco al momento giusto
+        var plan = new List<(byte Code, char? Echo)>();
+        foreach (var c in codes) plan.Add((c, null));
+        var enc = Baudot.Encode(text, Variant, UnshiftOnSpace, sendInitialShift: !preamble);
+        string decoded = Baudot.Decode(enc, Variant, UnshiftOnSpace);
+        int di = 0;
+        foreach (var code in enc)
+        {
+            char? e = null;
+            if (code != Baudot.LTRS && code != Baudot.FIGS && code != Baudot.CR && di < decoded.Length) e = decoded[di++];
+            plan.Add((code, e));
+        }
+
+        if (_uart != null) return SendUart(plan);
+        var sw = Stopwatch.StartNew();
+        double t = 0, bit = BitMs;
+        bool Aborted() => _abort || _disposed;
+        foreach (var (code, echo) in plan)
+        {
+            var bits = Baudot.FrameBits(code);
+            for (int i = 0; i < 7; i++)
+            {
+                Level(bits[i]);
+                t += i == 6 ? bit * StopBitsCount : bit;
+                if (!PrecisionClock.WaitUntil(sw, t, Aborted)) { Mark(); return false; }
+            }
+            if (echo.HasValue) try { Echo?.Invoke(echo.Value); } catch { }
+        }
+        return true;
+    }
+
+    bool SendUart(List<(byte Code, char? Echo)> plan)
+    {
+        double charMs = BitMs * (6 + StopBitsCount);
+        var sw = Stopwatch.StartNew();
+        double t = 0;
+        foreach (var (code, echo) in plan)
+        {
+            if (_abort || _disposed) return false;
+            _uart!.Write(new[] { code }, 0, 1);
+            t += charMs;
+            // si segue il ritmo dell'UART per l'eco e per poter interrompere senza un buffer pieno di caratteri
+            if (!PrecisionClock.WaitUntil(sw, t, () => _abort || _disposed)) return false;
+            if (echo.HasValue) try { Echo?.Invoke(echo.Value); } catch { }
+        }
+        return true;
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        Abort();
+        _disposed = true;
+        _q.CompleteAdding();
+        _thread.Join(2000);
+        _claim?.Dispose();
+        try { _uart?.Close(); } catch { }
+        _uart?.Dispose();
+    }
+}

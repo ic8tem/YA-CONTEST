@@ -1,0 +1,106 @@
+// YA-CONTEST — GPL-3.0-or-later
+using YaContest.Core.Model;
+
+namespace YaContest.Radio.Rig;
+
+/// <summary>
+/// Una radio controllata dal programma. Tutti i metodi sono asincroni e non bloccano l'interfaccia; gli eventi
+/// arrivano da un thread in sottofondo (l'interfaccia deve passare al proprio thread, es. Dispatcher.UIThread.Post).
+/// </summary>
+public interface IRig : IDisposable
+{
+    string Name { get; }
+    DeviceStatus Status { get; }
+    string LastError { get; }
+
+    /// <summary>Frequenza di ricezione del VFO attivo, in kHz (0 se ancora sconosciuta).</summary>
+    double FreqKHz { get; }
+    /// <summary>Frequenza di trasmissione in split, in kHz (null se non in split o non leggibile).</summary>
+    double? TxFreqKHz { get; }
+    Mode Mode { get; }
+    /// <summary>Modo come lo chiama Hamlib (USB, PKTUSB, CWR…), per la diagnosi.</summary>
+    string RawMode { get; }
+    bool Split { get; }
+    int RitHz { get; }
+    bool Ptt { get; }
+    bool CanSendMorse { get; }
+
+    event Action<IRig>? FrequencyChanged;
+    event Action<IRig>? ModeChanged;
+    event Action<DeviceStatus, string>? StatusChanged;
+
+    /// <summary>Collega la radio (ritenta da sola se cade). Lancia se il primo tentativo fallisce, ma continua a ritentare.</summary>
+    Task ConnectAsync(CancellationToken ct = default);
+    Task DisconnectAsync();
+    Task SetFreqAsync(double khz);
+    Task SetModeAsync(Mode mode);
+    Task SetPttAsync(bool on);
+    /// <summary>Split acceso/spento; con txKHz imposta anche la frequenza di trasmissione.</summary>
+    Task SetSplitAsync(bool on, double? txKHz = null);
+    Task SetRitAsync(int hz);
+    /// <summary>CW inviato dalla radio stessa (comando CAT), se la radio e Hamlib lo permettono.</summary>
+    Task SendMorseAsync(string text);
+    Task StopMorseAsync();
+}
+
+/// <summary>Come tradurre i modi tra il contest e la radio.</summary>
+public sealed class RigModeOptions
+{
+    /// <summary>Per RTTY: true = AFSK in LSB-D (PKTLSB), false = FSK con il modo RTTY della radio.</summary>
+    public bool RttyAsAfsk { get; set; }
+    /// <summary>Per i modi digitali (FT8, FT4, PSK, DIGI): modo dati (PKTUSB) invece di USB.</summary>
+    public bool DigitalUsesDataMode { get; set; } = true;
+    /// <summary>Come interpretare i modi dati della radio (PKTUSB/PKTLSB) letti: di serie DIGI; per l'RTTY AFSK scegliere RTTY.</summary>
+    public Mode DataModeMeans { get; set; } = Mode.DIGI;
+    /// <summary>CW reverse (CWR) invece di CW.</summary>
+    public bool CwReverse { get; set; }
+}
+
+/// <summary>Traduzioni tra Mode del log e i modi di Hamlib (bit rmode_t e nomi di rigctld).</summary>
+public static class RigModes
+{
+    public static Mode FromHamlibName(string name, RigModeOptions o) => name.Trim().ToUpperInvariant() switch
+    {
+        "CW" or "CWR" => Mode.CW,
+        "USB" or "LSB" => Mode.SSB,
+        "AM" or "SAM" or "AMS" or "DSB" => Mode.AM,
+        "FM" or "WFM" or "FMN" => Mode.FM,
+        "RTTY" or "RTTYR" => Mode.RTTY,
+        "PKTUSB" or "PKTLSB" or "PKTFM" or "PKTAM" => o.DataModeMeans,
+        "PSK" or "PSKR" => Mode.PSK,
+        _ => Mode.SSB,
+    };
+
+    public static string HamlibName(ulong m) => m switch
+    {
+        Hamlib.HamlibNative.RIG_MODE_AM => "AM", Hamlib.HamlibNative.RIG_MODE_CW => "CW", Hamlib.HamlibNative.RIG_MODE_USB => "USB",
+        Hamlib.HamlibNative.RIG_MODE_LSB => "LSB", Hamlib.HamlibNative.RIG_MODE_RTTY => "RTTY", Hamlib.HamlibNative.RIG_MODE_FM => "FM",
+        Hamlib.HamlibNative.RIG_MODE_WFM => "WFM", Hamlib.HamlibNative.RIG_MODE_CWR => "CWR", Hamlib.HamlibNative.RIG_MODE_RTTYR => "RTTYR",
+        Hamlib.HamlibNative.RIG_MODE_AMS => "AMS", Hamlib.HamlibNative.RIG_MODE_PKTLSB => "PKTLSB", Hamlib.HamlibNative.RIG_MODE_PKTUSB => "PKTUSB",
+        Hamlib.HamlibNative.RIG_MODE_PKTFM => "PKTFM", 0 => "", _ => "0x" + m.ToString("X"),
+    };
+
+    public static ulong HamlibBits(string name) => name switch
+    {
+        "AM" => Hamlib.HamlibNative.RIG_MODE_AM, "CW" => Hamlib.HamlibNative.RIG_MODE_CW, "USB" => Hamlib.HamlibNative.RIG_MODE_USB,
+        "LSB" => Hamlib.HamlibNative.RIG_MODE_LSB, "RTTY" => Hamlib.HamlibNative.RIG_MODE_RTTY, "FM" => Hamlib.HamlibNative.RIG_MODE_FM,
+        "CWR" => Hamlib.HamlibNative.RIG_MODE_CWR, "RTTYR" => Hamlib.HamlibNative.RIG_MODE_RTTYR, "PKTLSB" => Hamlib.HamlibNative.RIG_MODE_PKTLSB,
+        "PKTUSB" => Hamlib.HamlibNative.RIG_MODE_PKTUSB, "PKTFM" => Hamlib.HamlibNative.RIG_MODE_PKTFM, _ => Hamlib.HamlibNative.RIG_MODE_USB,
+    };
+
+    /// <summary>Modo della radio (nome Hamlib) per un modo del log alla frequenza data (LSB sotto 10 MHz tranne i 60 m).</summary>
+    public static string ToHamlibName(Mode m, double khz, RigModeOptions o)
+    {
+        bool lower = khz > 0 && khz < 10000 && !(khz >= 5250 && khz <= 5450);
+        return m switch
+        {
+            Mode.CW => o.CwReverse ? "CWR" : "CW",
+            Mode.SSB => lower ? "LSB" : "USB",
+            Mode.AM => "AM",
+            Mode.FM => "FM",
+            Mode.RTTY => o.RttyAsAfsk ? "PKTLSB" : "RTTY",
+            Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI => o.DigitalUsesDataMode ? "PKTUSB" : "USB",
+            _ => "USB",
+        };
+    }
+}

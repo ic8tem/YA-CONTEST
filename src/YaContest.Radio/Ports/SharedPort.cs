@@ -1,0 +1,218 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Una porta aperta una sola volta e condivisa tra CAT (anche Hamlib, attraverso HamlibBridge), PTT, CW e FSK.
+// Esempio tipico: IC-7300 via USB = una sola COM con CI-V sui dati e PTT/CW/RTTY su DTR/RTS.
+using System.Collections.Concurrent;
+
+namespace YaContest.Radio.Ports;
+
+public enum PortLine { None, Dtr, Rts }
+
+/// <summary>
+/// Porta condivisa: scritture in coda (serializzate da un thread dedicato), lettura continua su un thread dedicato che
+/// distribuisce i byte a tutti gli iscritti a <see cref="DataReceived"/>, linee DTR/RTS impostabili da qualsiasi thread,
+/// conteggio degli utenti (la porta si chiude quando l'ultimo la rilascia).
+/// </summary>
+public sealed class SharedPort : IDisposable
+{
+    readonly IPortTransport _t;
+    readonly object _lineLock = new();
+    readonly object _stateLock = new();
+    BlockingCollection<(byte[] Data, TaskCompletionSource<bool>? Done)>? _tx;
+    Thread? _reader, _writer;
+    volatile bool _running;
+    int _refs;
+    readonly Dictionary<PortLine, string> _lineOwners = new();
+
+    public SharedPort(IPortTransport transport, SerialSettings? settings = null)
+    {
+        _t = transport;
+        Settings = settings ?? (transport as SerialPortTransport)?.Settings;
+    }
+
+    public string Name => _t.Name;
+    public SerialSettings? Settings { get; }
+    public bool IsOpen => _running && _t.IsOpen;
+    public bool HasControlLines => _t.HasControlLines;
+    public int RefCount => Volatile.Read(ref _refs);
+    /// <summary>Usata dalle prove: il trasporto sotto la porta.</summary>
+    public IPortTransport Transport => _t;
+    /// <summary>Gestore che ha creato la porta (per il rilascio).</summary>
+    internal SerialPortManager? Manager { get; set; }
+
+    /// <summary>Byte ricevuti. Chiamato dal thread di lettura: i gestori devono essere veloci e non bloccare.</summary>
+    public event Action<byte[]>? DataReceived;
+    /// <summary>La porta è caduta (cavo USB staccato, radio spenta…): messaggio in italiano.</summary>
+    public event Action<string>? Faulted;
+    /// <summary>Per il registro di diagnosi: "TX ..." / "RX ...".</summary>
+    public Action<string>? Trace { get; set; }
+
+    public string LastError { get; private set; } = "";
+
+    /// <summary>Apre la porta se non è già aperta. DTR e RTS partono bassi.</summary>
+    public void Open()
+    {
+        lock (_stateLock)
+        {
+            if (_running) return;
+            _t.Open();
+            lock (_lineLock) { try { _t.Dtr = false; _t.Rts = false; } catch { } }
+            _tx = new BlockingCollection<(byte[], TaskCompletionSource<bool>?)>();
+            _running = true;
+            _reader = new Thread(ReadLoop) { IsBackground = true, Name = "YaContest porta RX " + Name, Priority = ThreadPriority.AboveNormal };
+            _writer = new Thread(WriteLoop) { IsBackground = true, Name = "YaContest porta TX " + Name, Priority = ThreadPriority.AboveNormal };
+            _reader.Start(); _writer.Start();
+        }
+    }
+
+    /// <summary>Un utente in più (CAT, PTT, keyer...). Apre la porta al primo.</summary>
+    public SharedPort Acquire() { Interlocked.Increment(ref _refs); try { Open(); } catch { Interlocked.Decrement(ref _refs); throw; } return this; }
+
+    /// <summary>Un utente in meno: all'ultimo la porta si chiude.</summary>
+    public void Release()
+    {
+        if (Interlocked.Decrement(ref _refs) <= 0)
+        {
+            Volatile.Write(ref _refs, 0);
+            Close();
+            Manager?.Forget(this);
+        }
+    }
+
+    public void Close()
+    {
+        Thread? r, w;
+        lock (_stateLock)
+        {
+            if (!_running) { try { _t.Close(); } catch { } return; }
+            _running = false;
+            _tx?.CompleteAdding();
+            r = _reader; w = _writer;
+        }
+        if (w != null && w != Thread.CurrentThread) w.Join(2000);
+        lock (_lineLock) { try { _t.Dtr = false; _t.Rts = false; } catch { } }
+        try { _t.Close(); } catch { }
+        if (r != null && r != Thread.CurrentThread) r.Join(1000);
+    }
+
+    /// <summary>Accoda dei byte da scrivere (non blocca).</summary>
+    public void Write(byte[] data)
+    {
+        if (data.Length == 0) return;
+        var q = _tx;
+        if (!_running || q == null) throw new IOException($"{Name} non è aperta");
+        try { q.Add(((byte[])data.Clone(), null)); } catch (InvalidOperationException) { throw new IOException($"{Name} non è aperta"); }
+    }
+
+    /// <summary>Accoda dei byte e attende che siano stati passati al driver.</summary>
+    public Task WriteAsync(byte[] data)
+    {
+        var q = _tx;
+        if (!_running || q == null) return Task.FromException(new IOException($"{Name} non è aperta"));
+        var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        try { q.Add(((byte[])data.Clone(), tcs)); } catch (InvalidOperationException) { return Task.FromException(new IOException($"{Name} non è aperta")); }
+        return tcs.Task;
+    }
+
+    public bool Dtr
+    {
+        get { lock (_lineLock) return _t.Dtr; }
+        set { lock (_lineLock) { if (_running) _t.Dtr = value; } }
+    }
+
+    public bool Rts
+    {
+        get { lock (_lineLock) return _t.Rts; }
+        set { lock (_lineLock) { if (_running) _t.Rts = value; } }
+    }
+
+    /// <summary>Imposta una linea (Dtr o Rts); None non fa niente.</summary>
+    public void SetLine(PortLine line, bool level)
+    {
+        if (line == PortLine.Dtr) Dtr = level;
+        else if (line == PortLine.Rts) Rts = level;
+    }
+
+    /// <summary>
+    /// Prenota una linea per un uso (es. "CW" su DTR, "PTT" su RTS): due usi diversi sulla stessa linea sono un errore di
+    /// configurazione e vengono segnalati subito invece di trasmettere a caso.
+    /// </summary>
+    public IDisposable ClaimLine(PortLine line, string owner)
+    {
+        if (line == PortLine.None) return new Claim(this, line, owner, false);
+        if (!_t.HasControlLines) throw new IOException($"{Name}: questa porta non ha le linee DTR/RTS (collegamento di rete)");
+        lock (_lineOwners)
+        {
+            if (_lineOwners.TryGetValue(line, out var cur) && cur != owner)
+                throw new IOException($"{Name}: la linea {line.ToString().ToUpperInvariant()} è già usata per {cur}, non si può usare anche per {owner}");
+            _lineOwners[line] = owner;
+        }
+        return new Claim(this, line, owner, true);
+    }
+
+    sealed class Claim : IDisposable
+    {
+        readonly SharedPort _p; readonly PortLine _l; readonly string _o; bool _active;
+        public Claim(SharedPort p, PortLine l, string o, bool active) { _p = p; _l = l; _o = o; _active = active; }
+        public void Dispose()
+        {
+            if (!_active) return; _active = false;
+            lock (_p._lineOwners) if (_p._lineOwners.TryGetValue(_l, out var cur) && cur == _o) _p._lineOwners.Remove(_l);
+            try { _p.SetLine(_l, false); } catch { }
+        }
+    }
+
+    void WriteLoop()
+    {
+        var q = _tx!;
+        try
+        {
+            foreach (var (data, done) in q.GetConsumingEnumerable())
+            {
+                try
+                {
+                    _t.Write(data, 0, data.Length);
+                    Trace?.Invoke("TX " + Hex(data));
+                    done?.TrySetResult(true);
+                }
+                catch (Exception ex)
+                {
+                    done?.TrySetException(ex);
+                    Fault($"{Name}: scrittura non riuscita ({ex.Message})");
+                }
+            }
+        }
+        catch (ObjectDisposedException) { }
+        // chi aspettava una scrittura rimasta in coda viene avvisato
+        while (q.TryTake(out var rest)) rest.Done?.TrySetException(new IOException($"{Name} chiusa"));
+    }
+
+    void ReadLoop()
+    {
+        var buf = new byte[4096];
+        while (_running)
+        {
+            int n;
+            try { n = _t.Read(buf, 0, buf.Length, 50); }
+            catch (Exception ex)
+            {
+                if (_running) Fault($"{Name}: lettura non riuscita ({ex.Message})");
+                break;
+            }
+            if (n <= 0) continue;
+            var chunk = new byte[n];
+            Buffer.BlockCopy(buf, 0, chunk, 0, n);
+            Trace?.Invoke("RX " + Hex(chunk));
+            try { DataReceived?.Invoke(chunk); } catch { /* un iscritto difettoso non deve fermare gli altri */ }
+        }
+    }
+
+    void Fault(string msg)
+    {
+        LastError = msg;
+        try { Faulted?.Invoke(msg); } catch { }
+    }
+
+    public static string Hex(byte[] d) => d.Length > 64 ? BitConverter.ToString(d, 0, 64).Replace('-', ' ') + " …" : BitConverter.ToString(d).Replace('-', ' ');
+
+    public void Dispose() { Close(); _t.Dispose(); }
+}

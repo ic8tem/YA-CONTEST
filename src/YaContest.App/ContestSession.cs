@@ -74,6 +74,18 @@ public sealed class ContestSession
         return q;
     }
 
+    /// <summary>Aggiunge molti QSO (importazione) ricalcolando il punteggio una volta sola.</summary>
+    public void AddRange(IEnumerable<Qso> qsos)
+    {
+        foreach (var q in qsos)
+        {
+            q.Id = _nextId++;
+            Log.Add(q);
+            Append(new Rec { Op = "add", Q = q });
+        }
+        Rescore();
+    }
+
     public void Update(Qso q)
     {
         var i = Log.FindIndex(x => x.Id == q.Id);

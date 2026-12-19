@@ -1,0 +1,330 @@
+// YA-CONTEST — GPL-3.0-or-later
+using Avalonia;
+using Avalonia.Platform.Storage;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using YaContest.Core.Contest;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+/// <summary>Base per le finestre di impostazione: un modulo a due colonne con OK/Annulla.</summary>
+public abstract class FormDialog : Window
+{
+    protected readonly Grid Form = new() { ColumnDefinitions = new ColumnDefinitions("220,*"), Margin = new Thickness(16) };
+    int _row;
+
+    protected FormDialog(string title, double w = 620, double h = 560)
+    {
+        Title = title; Width = w; Height = h; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        var ok = new Button { Content = "OK", Width = 100, IsDefault = true };
+        var cancel = new Button { Content = "Annulla", Width = 100, IsCancel = true };
+        ok.Click += (_, _) => { Apply(); Close(true); };
+        cancel.Click += (_, _) => Close(false);
+        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(16) };
+        btns.Children.Add(cancel); btns.Children.Add(ok);
+        var dp = new DockPanel();
+        DockPanel.SetDock(btns, Dock.Bottom); dp.Children.Add(btns);
+        dp.Children.Add(new ScrollViewer { Content = Form });
+        Content = dp;
+    }
+
+    protected abstract void Apply();
+
+    protected T Row<T>(string label, T c, string? hint = null) where T : Control
+    {
+        Form.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        var l = Ui.Text(label, 12); l.Margin = new Thickness(0, 6, 8, 6);
+        Grid.SetRow(l, _row); Form.Children.Add(l);
+        var right = new StackPanel { Spacing = 2, Margin = new Thickness(0, 3) };
+        right.Children.Add(c);
+        if (hint != null) { var h = Ui.Text(hint, 11, false, "YaMuted"); h.TextWrapping = TextWrapping.Wrap; right.Children.Add(h); }
+        Grid.SetRow(right, _row); Grid.SetColumn(right, 1); Form.Children.Add(right);
+        _row++;
+        return c;
+    }
+
+    protected void Section(string title)
+    {
+        Form.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        var t = Ui.Text(title, 13, true, "YaMult"); t.Margin = new Thickness(0, 14, 0, 4);
+        Grid.SetRow(t, _row); Grid.SetColumnSpan(t, 2); Form.Children.Add(t);
+        _row++;
+    }
+
+    protected static TextBox Tb(string? v, bool upper = false) { var t = new TextBox { Text = v ?? "" }; if (upper) Ui.Upper(t); return t; }
+    protected static ComboBox Combo(IEnumerable<string> items, string sel) { var l = items.ToList(); return new ComboBox { ItemsSource = l, SelectedIndex = Math.Max(0, l.IndexOf(sel)), MinWidth = 220 }; }
+    protected static NumericUpDown Num(double v, double min, double max) => new() { Value = (decimal)v, Minimum = (decimal)min, Maximum = (decimal)max, FormatString = "0", MinWidth = 140 };
+}
+
+public sealed class StationDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly TextBox _call, _loc, _sec, _name, _email, _club, _ops, _iota, _ant;
+    readonly NumericUpDown _cq, _itu, _pwr;
+    public StationDialog(Settings s) : base("Stazione")
+    {
+        _s = s; var st = s.Station;
+        Section("La tua stazione");
+        _call = Row("Nominativo", Tb(st.Call, true));
+        _loc = Row("Locatore (6 caratteri)", Tb(st.Locator, true), "Serve per distanze, azimut e contest VHF.");
+        _cq = Row("Zona CQ", Num(st.CqZone, 0, 40), "0 = ricavata dal nominativo (cty.dat)");
+        _itu = Row("Zona ITU", Num(st.ItuZone, 0, 90));
+        _sec = Row("Sezione / provincia / stato", Tb(st.Section, true), "Es. codice ASC ARI (C08), sigla provincia, sezione ARRL.");
+        _iota = Row("Riferimento IOTA", Tb(st.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
+        _pwr = Row("Potenza (W)", Num(st.PowerW, 0, 2000));
+        _ant = Row("Antenna", Tb(st.Antenna));
+        Section("Per l'intestazione dei log");
+        _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
+    }
+    protected override void Apply()
+    {
+        var st = _s.Station;
+        st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
+        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0); st.Section = (_sec.Text ?? "").Trim();
+        st.IotaRef = (_iota.Text ?? "").Trim(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
+        st.Antenna = _ant.Text ?? ""; st.Name = _name.Text ?? ""; st.Email = _email.Text ?? ""; st.Club = _club.Text ?? ""; st.Operators = _ops.Text ?? "";
+        st.Country = ""; st.Continent = "";
+        _s.Save();
+    }
+}
+
+public sealed class RadioDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut;
+    readonly NumericUpDown _model, _baud, _wpm, _mark, _shift, _rotModel;
+    readonly CheckBox _bridge;
+    readonly TextBox _rigctld, _rotHost, _hamlibPath;
+
+    public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
+    {
+        _s = s;
+        var ports = new List<string> { "" }; ports.AddRange(SafePorts());
+        Section("Radio (CAT con Hamlib)");
+        _rigType = Row("Collegamento", Combo(new[] { "none", "hamlib", "rigctld" }, s.RigType), "hamlib = libreria Hamlib dentro YA-CONTEST; rigctld = demone Hamlib esterno.");
+        _model = Row("Modello Hamlib (numero)", Num(s.HamlibModel, 1, 99999), "Es. IC-7300 = 3073, TS-590S = 2031, FT-991 = 1035, K3 = 2029, dummy = 1. L'elenco completo è in 'rigctl -l'.");
+        _port = Row("Porta COM del CAT", Combo(ports, s.RigPort));
+        _baud = Row("Velocità", Num(s.RigBaud, 1200, 115200));
+        _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
+        _rigctld = Row("Indirizzo rigctld", Tb(s.RigctldHost));
+        _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
+        Section("Trasmissione");
+        _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
+        _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
+        _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = stessa porta del CAT.");
+        _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60));
+        _rtty = Row("Trasmissione RTTY", Combo(new[] { "afsk", "fsk-dtr", "fsk-rts", "fsk-uart" }, s.RttyTx), "FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.");
+        _fskPort = Row("Porta FSK", Combo(ports, s.RttyFskPort), "Vuoto = stessa porta del CAT.");
+        _mark = Row("Tono mark (Hz)", Num(s.RttyMark, 300, 3000), "Standard 2125; per radio vecchie si può usare 1275.");
+        _shift = Row("Shift (Hz)", Num(s.RttyShift, 50, 1000));
+        Section("Audio");
+        var ins = new List<string> { "predefinito" }; var outs = new List<string> { "predefinito" };
+        try { ins.AddRange(YaContest.Rtty.RttyEngine.CaptureDevices().Select(d => d.Name)); outs.AddRange(YaContest.Rtty.RttyEngine.PlaybackDevices().Select(d => d.Name)); } catch { }
+        _audIn = Row("Ingresso (dalla radio)", Combo(ins, s.AudioInDevice >= 0 && s.AudioInDevice + 1 < ins.Count ? ins[s.AudioInDevice + 1] : "predefinito"));
+        _audOut = Row("Uscita (verso la radio)", Combo(outs, s.AudioOutDevice >= 0 && s.AudioOutDevice + 1 < outs.Count ? outs[s.AudioOutDevice + 1] : "predefinito"));
+        Section("Rotore");
+        _rotor = Row("Tipo", Combo(new[] { "none", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "pstrotator = comandi UDP a PstRotator o YA-ROT (porta 12000); n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
+        _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
+        _rotPort = Row("Porta rotore", Combo(ports, s.RotorPort));
+        _rotHost = Row("Indirizzo UDP", Tb(s.RotorHost));
+    }
+
+    static IEnumerable<string> SafePorts() { try { return System.IO.Ports.SerialPort.GetPortNames().OrderBy(p => p); } catch { return Array.Empty<string>(); } }
+
+    protected override void Apply()
+    {
+        _s.RigType = _rigType.SelectedItem as string ?? "none"; _s.HamlibModel = (int)(_model.Value ?? 1); _s.RigPort = _port.SelectedItem as string ?? "";
+        _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
+        _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
+        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
+        _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
+        _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
+        _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
+        _s.Save();
+    }
+}
+
+public sealed class NetworkDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly TextBox _cluster, _udp, _servers, _backup;
+    readonly CheckBox _auto, _n1mm, _wsjt, _upload;
+    readonly NumericUpDown _wport, _mins;
+    public NetworkDialog(Settings s) : base("Rete", 640, 560)
+    {
+        _s = s;
+        Section("Cluster / RBN / skimmer");
+        _cluster = Row("Server telnet", Tb(s.ClusterHost), "Es. dxc.ve7cc.net:23, telnet.reversebeacon.net:7000 (RBN CW), :7001 (RBN digitali).");
+        _auto = Row("Connetti all'avvio", new CheckBox { IsChecked = s.ClusterAutoConnect });
+        Section("Altri programmi");
+        _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "contactinfo, RadioInfo, spot" });
+        _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap).");
+        _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
+        _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
+        Section("Punteggio online");
+        _upload = Row("Invia il punteggio", new CheckBox { IsChecked = s.ScoreUpload });
+        _mins = Row("Ogni (minuti)", Num(s.ScoreUploadMinutes, 2, 60));
+        _servers = Row("Server (uno per riga)", new TextBox { Text = string.Join("\n", s.ScoreServers), AcceptsReturn = true, Height = 70 }, "cqcontest.ru: il certificato del sito era scaduto il 19/12/2026, indirizzo da confermare.");
+        Section("Backup");
+        _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
+    }
+    protected override void Apply()
+    {
+        _s.ClusterHost = _cluster.Text ?? ""; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
+        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
+        _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
+        _s.Save();
+    }
+}
+
+public sealed class MacroDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly Dictionary<string, TextBox> _t = new();
+    readonly Dictionary<string, (TextBox label, TextBox text, TextBox wav, CheckBox comp)> _v = new();
+    public MacroDialog(Settings s) : base("Macro e messaggi vocali", 760, 760)
+    {
+        _s = s;
+        foreach (var g in new[] { "CW", "RTTY" })
+        {
+            Section($"Macro {g}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {{EXCH}} = scambio, {{WIPE}}, {{SPOT}}");
+            for (int i = 1; i <= 12; i++) _t[$"{g}.F{i}"] = Row($"{g} F{i}", Tb(s.Macros.GetValueOrDefault($"{g}.F{i}")));
+        }
+        Section("Fonia: un file WAV per tasto, con etichetta e testo");
+        for (int i = 1; i <= 12; i++)
+        {
+            var v = s.Voice.GetValueOrDefault($"F{i}") ?? new VoiceMessage();
+            var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+            var lab = new TextBox { Text = v.Label, Width = 110, Watermark = "Etichetta" };
+            var txt = new TextBox { Text = v.Text, Width = 180, Watermark = "Testo" };
+            var wav = new TextBox { Text = v.WavPath, Width = 200, Watermark = "File WAV" };
+            var comp = new CheckBox { IsChecked = v.Composed, Content = "voce composta" };
+            var browse = new Button { Content = "…" };
+            browse.Click += async (_, _) =>
+            {
+                var f = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "File WAV", FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("WAV") { Patterns = new[] { "*.wav" } } } });
+                var path = f.FirstOrDefault()?.TryGetLocalPath(); if (path != null) wav.Text = path;
+            };
+            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(comp);
+            _v[$"F{i}"] = (lab, txt, wav, comp);
+            Row($"SSB F{i}", p);
+        }
+        Row("Voce composta", Ui.Text($"Cartella delle lettere e cifre registrate: {Path.Combine(Settings.ConfigDir, "voce")} (file A.wav … Z.wav, 0.wav … 9.wav).", 11, false, "YaMuted"));
+    }
+    protected override void Apply()
+    {
+        foreach (var (k, t) in _t) _s.Macros[k] = t.Text ?? "";
+        foreach (var (k, v) in _v) _s.Voice[k] = new VoiceMessage { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
+        _s.Save();
+    }
+}
+
+public sealed class ContestPicker : Window
+{
+    public ContestPicker(IReadOnlyList<ContestDefinition> defs)
+    {
+        Title = "Nuovo contest"; Width = 760; Height = 600; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        var filter = new TextBox { Watermark = "Cerca (nome o codice Cabrillo)", Margin = new Thickness(12) };
+        var list = new ListBox { Margin = new Thickness(12, 0) };
+        void Fill()
+        {
+            var f = (filter.Text ?? "").Trim();
+            list.ItemsSource = defs.Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase))
+                .Select(d => new ListBoxItem { Tag = d.Id, Content = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 } }).ToList();
+        }
+        filter.TextChanged += (_, _) => Fill(); Fill();
+        var ok = new Button { Content = "Apri", IsDefault = true, Width = 100 };
+        ok.Click += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
+        list.DoubleTapped += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
+        var dp = new DockPanel();
+        DockPanel.SetDock(filter, Dock.Top); dp.Children.Add(filter);
+        var b = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12) }; b.Children.Add(ok);
+        DockPanel.SetDock(b, Dock.Bottom); dp.Children.Add(b);
+        dp.Children.Add(list);
+        Content = dp;
+    }
+}
+
+public sealed class QsoEditDialog : FormDialog
+{
+    readonly Qso _q; readonly ContestSession _s;
+    readonly TextBox _call, _exch, _freq, _time;
+    readonly ComboBox _mode;
+    public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 560, 380)
+    {
+        _q = q; _s = s;
+        _time = Row("Ora UTC (aaaa-mm-gg hh:mm:ss)", Tb(q.TimeUtc.ToString("yyyy-MM-dd HH:mm:ss")));
+        _freq = Row("Frequenza (kHz)", Tb(q.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
+        _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
+        _call = Row("Nominativo", Tb(q.Call, true));
+        _exch = Row("Scambio ricevuto (separato da spazi)", Tb(string.Join(" ", q.RcvdExch), true));
+    }
+    protected override void Apply()
+    {
+        if (DateTime.TryParse(_time.Text, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var t)) _q.TimeUtc = t;
+        if (double.TryParse((_freq.Text ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f)) { _q.FreqKHz = f; _q.Band = Band.FromKHz(f)?.Name ?? _q.Band; }
+        _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
+        _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        _q.RcvdExch = (_exch.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        _s.Update(_q);
+    }
+}
+
+public sealed class HelpDialog : Window
+{
+    public HelpDialog()
+    {
+        Title = "Tasti rapidi"; Width = 640; Height = 600; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        Content = new ScrollViewer { Content = new SelectableTextBlock { Margin = new Thickness(16), FontSize = 13, TextWrapping = TextWrapping.Wrap, Text =
+@"INSERIMENTO
+Invio (ESM, come N1MM) — Run: vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = QSO B4 (F6).
+                         S&P: nominativo = mio call (F4); scambio completo = scambio (F2) e registra.
+Invio (stile CT/QARTest) — registra il QSO; Ins = suo call + scambio; + = TU e registra.
+Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
+F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione.
+Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
+Ctrl+Z — modalità QTC (WAE). Ctrl+Su/Giù — spot precedente/successivo. PagSu/PagGiù — RIT.
+Alt+L — gira il rotore verso la stazione (Alt+Maiusc+L percorso lungo). Le banche dati (Master.dta, MASTER.SCP, call history, CALL3) vanno nella cartella indicata in Impostazioni.
+Nel campo nominativo: una frequenza (es. 14025.3 o 025.3) = QSY; CW, SSB, RTTY, FT8 = cambio modo.
+
+TESTO RICEVUTO (RTTY, CW, PSK)
+Clic su una parola = nominativo; Maiusc+clic o un numero = campo dello scambio; trascina per selezionare.
+
+LOG
+Doppio clic = modifica il QSO. Canc = cancella. Il punteggio si ricalcola sempre da solo.
+
+DISPOSIZIONI
+Finestra < 1200 px: pannelli a schede. 1200–1700 px: Check fisso + schede. Oltre: tutto visibile." } };
+    }
+}
+
+public sealed class AboutDialog : Window
+{
+    public AboutDialog()
+    {
+        Title = "Informazioni e crediti"; Width = 680; Height = 620; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        var v = typeof(AboutDialog).Assembly.GetName().Version;
+        Content = new ScrollViewer { Content = new SelectableTextBlock { Margin = new Thickness(16), FontSize = 13, TextWrapping = TextWrapping.Wrap, Text =
+$@"YA-CONTEST {v} — logger per contest HF e VHF.
+Software libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.
+
+CREDITI
+• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).
+• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).
+• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).
+• CAT e rotori: Hamlib (LGPL-2.1).
+• Audio: miniaudio (pubblico dominio / MIT-0).
+• cty.dat: AD1C, www.country-files.com.
+• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).
+• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).
+• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
+
+Le definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara." } };
+    }
+}

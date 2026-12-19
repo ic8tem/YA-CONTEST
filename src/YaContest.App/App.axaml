@@ -5,8 +5,19 @@
   <Application.Styles>
     <FluentTheme />
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-    <Style Selector=":is(TextBlock).mono, TextBox.mono, DataGrid.mono">
+    <Style Selector="TextBlock.mono">
       <Setter Property="FontFamily" Value="avares://YA-CONTEST/Assets/Fonts#Roboto Mono"/>
+    </Style>
+    <Style Selector="TextBox.mono">
+      <Setter Property="FontFamily" Value="avares://YA-CONTEST/Assets/Fonts#Roboto Mono"/>
+    </Style>
+    <Style Selector="DataGrid.mono">
+      <Setter Property="FontFamily" Value="avares://YA-CONTEST/Assets/Fonts#Roboto Mono"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Padding" Value="8,0,0,0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="MinHeight" Value="28"/>
     </Style>
     <Style Selector="TextBlock.h">
       <Setter Property="FontWeight" Value="SemiBold"/>

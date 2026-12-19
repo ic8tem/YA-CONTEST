@@ -1,0 +1,408 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Pannelli laterali: check partial, punteggio, spot, testo digitale cliccabile, QTC, mappa.
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+// ------------------------------------------------------------------ Check partial
+public sealed class CheckPanel : UserControl
+{
+    readonly MainWindow _w;
+    readonly WrapPanel _scp = new(), _n1 = new(), _log = new();
+    readonly TextBlock _hist = Ui.Text("", 13, false, "YaText", true);
+
+    public CheckPanel(MainWindow w)
+    {
+        _w = w;
+        var sp = new StackPanel { Margin = new Thickness(10), Spacing = 6 };
+        sp.Children.Add(Ui.Text("MASTER.SCP / Master.dta", 11, true, "YaMuted")); sp.Children.Add(_scp);
+        sp.Children.Add(Ui.Text("N+1 (ordinati per errore tipico del modo)", 11, true, "YaMuted")); sp.Children.Add(_n1);
+        sp.Children.Add(Ui.Text("Nel log", 11, true, "YaMuted")); sp.Children.Add(_log);
+        sp.Children.Add(Ui.Text("Call history / locatore", 11, true, "YaMuted")); sp.Children.Add(_hist);
+        Content = Ui.Panel("Check partial", new ScrollViewer { Content = sp });
+    }
+
+    Control Call(string c, string color = "YaText")
+    {
+        var t = Ui.Text(c, 14, color != "YaText", color, true);
+        t.Margin = new Thickness(0, 0, 12, 4);
+        t.Cursor = new Cursor(StandardCursorType.Hand);
+        t.PointerPressed += (_, _) => _w.PutText(c);
+        return t;
+    }
+
+    public void Update(string frag)
+    {
+        _scp.Children.Clear(); _n1.Children.Clear(); _log.Children.Clear(); _hist.Text = "";
+        if (frag.Length < 2) return;
+        var svc = _w.Services;
+        foreach (var c in svc?.Partial(frag, 24) ?? Array.Empty<string>()) _scp.Children.Add(Call(c, c == frag ? "YaNew" : "YaText"));
+        if (frag.Length >= 3)
+            foreach (var c in svc?.NPlusOne(frag, _w.CurrentMode, 8) ?? Array.Empty<string>()) _n1.Children.Add(Call(c));
+        var s = _w.Session;
+        if (s != null)
+            foreach (var q in s.Log.Where(q => q.Call.Contains(frag, StringComparison.OrdinalIgnoreCase)).TakeLast(6))
+                _log.Children.Add(Ui.Text($"{q.Call} {q.Band} {q.Mode} {string.Join(" ", q.RcvdExch)}", 12, false, q.Band == _w.CurrentBand ? "YaDupe" : "YaText", true));
+        var h = svc?.HistoryFor(frag);
+        if (h != null) _hist.Text = string.Join(" · ", h.Values.Where(v => v.Length > 0).Distinct());
+        var loc = svc?.LocatorFor(frag);
+        if (!string.IsNullOrEmpty(loc)) _hist.Text = (_hist.Text.Length > 0 ? _hist.Text + " · " : "") + loc;
+    }
+}
+
+// ------------------------------------------------------------------ Punteggio
+public sealed class ScorePanel : UserControl
+{
+    readonly Grid _table = new();
+    readonly TextBlock _total = Ui.Text("", 26, true, "YaMult", true);
+    readonly TextBlock _formula = Ui.Text("", 11, false, "YaMuted");
+    readonly TextBlock _rate = Ui.Text("", 12, false, "YaMuted");
+
+    public ScorePanel()
+    {
+        var sp = new StackPanel { Margin = new Thickness(10), Spacing = 8 };
+        sp.Children.Add(_table);
+        sp.Children.Add(Ui.Text("Punteggio", 11, false, "YaMuted"));
+        sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_rate);
+        Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp });
+    }
+
+    public void Update(ContestSession s, int rate10, int rate100)
+    {
+        var r = s.Score;
+        var multIds = s.Def.Mults.Select(m => m.Id).Distinct().ToList();
+        var cols = 3 + multIds.Count;
+        _table.Children.Clear();
+        _table.ColumnDefinitions = new ColumnDefinitions(string.Join(",", Enumerable.Repeat("*", cols)));
+        _table.RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", r.ByBand.Count + 2)));
+        void Cell(int row, int col, string t, bool head = false)
+        {
+            var tb = Ui.Text(t, 12, head, head ? "YaMuted" : "YaText", !head);
+            tb.Margin = new Thickness(0, 2);
+            Grid.SetRow(tb, row); Grid.SetColumn(tb, col); _table.Children.Add(tb);
+        }
+        Cell(0, 0, "Banda", true); Cell(0, 1, "QSO", true); Cell(0, 2, "Punti", true);
+        for (int i = 0; i < multIds.Count; i++) Cell(0, 3 + i, s.Def.Mults.First(m => m.Id == multIds[i]).Label is { Length: > 0 } l ? l : multIds[i], true);
+        int row = 1;
+        foreach (var b in r.ByBand)
+        {
+            Cell(row, 0, b.Band); Cell(row, 1, b.Qsos.ToString()); Cell(row, 2, b.Points.ToString("N0"));
+            for (int i = 0; i < multIds.Count; i++) Cell(row, 3 + i, b.Mults.GetValueOrDefault(multIds[i]).ToString());
+            row++;
+        }
+        Cell(row, 0, "Tot.", true); Cell(row, 1, r.Qsos.ToString(), true); Cell(row, 2, r.Points.ToString("N0"), true);
+        for (int i = 0; i < multIds.Count; i++) Cell(row, 3 + i, r.MultsById.GetValueOrDefault(multIds[i]).ToString(), true);
+        _total.Text = r.Score.ToString("N0");
+        _formula.Text = r.Formula + (r.Dupes > 0 ? $" · {r.Dupes} doppi" : "");
+        var first = s.Log.Count > 0 ? s.Log.Min(q => q.TimeUtc) : DateTime.UtcNow;
+        var op = s.Log.Count > 0 ? (s.Log.Max(q => q.TimeUtc) - first) : TimeSpan.Zero;
+        _rate.Text = $"Rate ultimi 10 QSO {rate10}/h · ultimi 100 {rate100}/h · durata {(int)op.TotalHours} h {op.Minutes} min";
+    }
+}
+
+// ------------------------------------------------------------------ Spot (cluster / RBN / skimmer)
+public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Status);
+
+public sealed class SpotPanel : UserControl
+{
+    readonly StackPanel _list = new() { Margin = new Thickness(10, 4) };
+    readonly List<SpotItem> _spots = new();
+    public MainWindow? Owner { get; set; }
+
+    public SpotPanel() => Content = Ui.Panel("Bandmap e cluster", new ScrollViewer { Content = _list });
+
+    public void Add(SpotItem s)
+    {
+        _spots.RemoveAll(x => x.Call == s.Call && Math.Abs(x.FreqKHz - s.FreqKHz) < 1);
+        _spots.Add(s);
+        if (_spots.Count > 400) _spots.RemoveAt(0);
+        Render();
+    }
+
+    public IReadOnlyList<SpotItem> Spots => _spots;
+
+    public void Render(string? band = null)
+    {
+        _list.Children.Clear();
+        var now = DateTime.UtcNow;
+        foreach (var s in _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band)).OrderBy(x => x.FreqKHz).Take(120))
+        {
+            var row = new DockPanel { Margin = new Thickness(0, 2) };
+            var st = Ui.Text(s.Status, 11, false, "YaMuted"); DockPanel.SetDock(st, Dock.Right); row.Children.Add(st);
+            var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+            p.Children.Add(Ui.Text(s.FreqKHz.ToString("0.0"), 13, false, "YaMuted", true));
+            var c = Ui.Text(s.Call, 13, true, s.Status == "molt." ? "YaMult" : s.Status == "doppio" ? "YaDupe" : "YaNew", true);
+            if (s.Status == "doppio") c.TextDecorations = TextDecorations.Strikethrough;
+            p.Children.Add(c);
+            row.Children.Add(p);
+            row.Cursor = new Cursor(StandardCursorType.Hand);
+            var spot = s;
+            row.PointerPressed += (_, _) => Owner?.Services?.GoToSpot(spot);
+            _list.Children.Add(row);
+        }
+        if (_list.Children.Count == 0) _list.Children.Add(Ui.Text("Nessuno spot. Collega il cluster in Impostazioni › Rete.", 12, false, "YaMuted"));
+    }
+}
+
+// ------------------------------------------------------------------ Testo digitale (RTTY / PSK / FT8) cliccabile
+public sealed class DigitalPanel : UserControl
+{
+    readonly MainWindow _w;
+    readonly SelectableTextBlock _text = new() { FontFamily = Ui.Mono, FontSize = 14, TextWrapping = TextWrapping.Wrap };
+    readonly ScrollViewer _scroll;
+    readonly TextBlock _status = Ui.Text("", 11, false, "YaMuted");
+    readonly ComboBox _decoder = new() { FontSize = 11, ItemsSource = new[] { "C (DeepRTTY)", "A", "B" }, SelectedIndex = 0 };
+    readonly System.Text.StringBuilder _buf = new();
+    int _lineStart;
+
+    public int SelectedDecoder => _decoder.SelectedIndex switch { 1 => 0, 2 => 1, _ => 2 };   // id A=0 B=1 C=2
+
+    public DigitalPanel(MainWindow w)
+    {
+        _w = w;
+        _text.Res(TextBlock.ForegroundProperty, "YaText");
+        _scroll = new ScrollViewer { Content = _text, Padding = new Thickness(10, 6) };
+        _text.PointerReleased += OnClick;
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        right.Children.Add(_status); right.Children.Add(_decoder);
+        var dp = new DockPanel();
+        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio", 10, false, "YaMuted");
+        foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap;
+        DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
+        dp.Children.Add(_scroll);
+        Content = Ui.Panel("Testo ricevuto", dp, right);
+    }
+
+    public void SetStatus(string s) => _status.Text = s;
+
+    public void Append(string chars)
+    {
+        foreach (var ch in chars)
+        {
+            if (ch == '\r') continue;
+            if (ch == '\n' || _buf.Length - _lineStart > 90) { _buf.Append('\n'); _buf.Append(DateTime.UtcNow.ToString("HH:mm:ss ")); _lineStart = _buf.Length; if (ch == '\n') continue; }
+            _buf.Append(ch);
+        }
+        if (_buf.Length > 20000) { _buf.Remove(0, _buf.Length - 15000); _lineStart = Math.Min(_lineStart, _buf.Length); }
+        _text.Text = _buf.ToString();
+        _scroll.ScrollToEnd();
+    }
+
+    public void Clear() { _buf.Clear(); _lineStart = 0; _text.Text = ""; }
+
+    void OnClick(object? sender, PointerReleasedEventArgs e)
+    {
+        // con una selezione usa quella, altrimenti la parola sotto il cursore
+        var sel = _text.SelectedText;
+        string word;
+        if (!string.IsNullOrWhiteSpace(sel)) word = sel.Trim();
+        else
+        {
+            var hit = _text.TextLayout.HitTestPoint(e.GetPosition(_text) - new Point(_text.Padding.Left, _text.Padding.Top));
+            var t = _text.Text ?? "";
+            int i = Math.Clamp(hit.TextPosition, 0, Math.Max(0, t.Length - 1));
+            if (t.Length == 0) return;
+            int a = i, b = i;
+            while (a > 0 && !char.IsWhiteSpace(t[a - 1])) a--;
+            while (b < t.Length && !char.IsWhiteSpace(t[b])) b++;
+            word = t[a..b];
+        }
+        word = new string(word.Where(c => char.IsLetterOrDigit(c) || c == '/').ToArray());
+        if (word.Length == 0) return;
+        bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit) || Locator.IsValid(word) && word.Length >= 4 && !word.Any(char.IsDigit) == false && word.Length == 6;
+        _w.PutText(word, exch);
+    }
+}
+
+// ------------------------------------------------------------------ QTC (WAE)
+public sealed class QtcPanel : UserControl
+{
+    readonly MainWindow _w;
+    readonly StackPanel _rows = new() { Spacing = 4, Margin = new Thickness(10) };
+    readonly TextBox _with = new() { Watermark = "Stazione", FontFamily = Ui.Mono, Width = 110 };
+    readonly TextBox _group = new() { Watermark = "Serie/n (es. 12/7)", FontFamily = Ui.Mono, Width = 120 };
+    readonly TextBlock _info = Ui.Text("", 12, false, "YaNew");
+    readonly ToggleSwitch _sending = new() { OnContent = "Invio", OffContent = "Ricezione", FontSize = 11 };
+    readonly List<(TextBox t, TextBox c, TextBox n)> _lines = new();
+    public bool Active { get; private set; }
+
+    public QtcPanel(MainWindow w)
+    {
+        _w = w;
+        var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        head.Children.Add(_with); head.Children.Add(_group); head.Children.Add(_sending);
+        var prep = new Button { Content = "Prepara dal log", FontSize = 11 }; prep.Click += (_, _) => Prepare();
+        var save = new Button { Content = "Registra serie", FontSize = 11 }; save.Click += (_, _) => Save();
+        var send = new Button { Content = "Trasmetti righe", FontSize = 11 }; send.Click += (_, _) => Transmit();
+        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+        btns.Children.Add(prep); btns.Children.Add(send); btns.Children.Add(save);
+        _rows.Children.Add(head); _rows.Children.Add(_info);
+        for (int i = 0; i < 10; i++)
+        {
+            var r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+            var t = new TextBox { Width = 60, FontFamily = Ui.Mono, Watermark = "hhmm" };
+            var c = new TextBox { Width = 110, FontFamily = Ui.Mono, Watermark = "Nominativo" }; Ui.Upper(c);
+            var n = new TextBox { Width = 60, FontFamily = Ui.Mono, Watermark = "Nr" };
+            r.Children.Add(Ui.Text($"{i + 1,2}", 12, false, "YaMuted", true)); r.Children.Add(t); r.Children.Add(c); r.Children.Add(n);
+            _lines.Add((t, c, n)); _rows.Children.Add(r);
+        }
+        _rows.Children.Add(btns);
+        _rows.Children.Add(Ui.Text("Ctrl+Z attiva/disattiva la modalità QTC. In RTTY le righe ricevute si compilano dal testo decodificato.", 11, false, "YaMuted"));
+        Content = Ui.Panel("QTC (WAE)", new ScrollViewer { Content = _rows });
+    }
+
+    public void Toggle()
+    {
+        Active = !Active;
+        if (Active) { _with.Text = _w.Candidate().Call; Refresh(); _lines[0].t.Focus(); }
+        _w.Toast(Active ? "Modalità QTC attiva" : "Modalità QTC chiusa");
+    }
+
+    public void Refresh()
+    {
+        var s = _w.Session;
+        if (s == null || s.Def.Qtc == null) { _info.Text = ""; return; }
+        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
+        if (with.Length == 0) { _info.Text = $"QTC totali: {s.Qtcs.Count}"; return; }
+        var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
+        _info.Text = $"Con {with}: {done} QTC scambiati · disponibili {Math.Max(0, s.Def.Qtc.MaxPerStation - done)}";
+    }
+
+    void Prepare()
+    {
+        var s = _w.Session; if (s == null) return;
+        var with = (_with.Text ?? "").Trim().ToUpperInvariant(); if (with.Length == 0) return;
+        var already = s.Qtcs.Where(q => q.Sent).Select(q => q.QsoCall + q.QsoTime).ToHashSet();
+        var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
+        var max = Math.Max(0, (s.Def.Qtc?.MaxPerStation ?? 10) - done);
+        var pick = s.Log.Where(q => !q.IsDupe && q.Call != with && !already.Contains(q.Call + q.TimeUtc.ToString("HHmm"))).OrderBy(q => q.TimeUtc).Take(Math.Min(10, max)).ToList();
+        for (int i = 0; i < 10; i++)
+        {
+            var q = i < pick.Count ? pick[i] : null;
+            _lines[i].t.Text = q?.TimeUtc.ToString("HHmm") ?? ""; _lines[i].c.Text = q?.Call ?? ""; _lines[i].n.Text = q?.Exch(1) ?? "";
+        }
+        var serie = s.Qtcs.Where(q => q.Sent).Select(q => q.Group.Split('/')[0]).Distinct().Count() + 1;
+        _group.Text = $"{serie}/{pick.Count}";
+        _sending.IsChecked = true;
+    }
+
+    void Transmit()
+    {
+        var lines = _lines.Where(l => (l.c.Text ?? "").Length > 0).Select(l => $"{l.t.Text} {l.c.Text} {l.n.Text}");
+        _w.SendMacro($"QTC {_group.Text} {_group.Text} " + string.Join(" ", lines));
+    }
+
+    void Save()
+    {
+        var s = _w.Session; if (s == null) return;
+        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
+        bool sent = _sending.IsChecked == true;
+        foreach (var l in _lines.Where(l => (l.c.Text ?? "").Length > 0))
+            s.AddQtc(new Qtc { TimeUtc = DateTime.UtcNow, Band = _w.CurrentBand, Mode = _w.CurrentMode, Sent = sent,
+                ReceiverCall = sent ? with : s.Me.Call, SenderCall = sent ? s.Me.Call : with, Group = _group.Text ?? "",
+                QsoTime = l.t.Text ?? "", QsoCall = (l.c.Text ?? "").ToUpperInvariant(), QsoNr = l.n.Text ?? "" });
+        foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; }
+        Refresh();
+    }
+
+    /// <summary>Riconosce righe QTC ("hhmm CALL nr") nel testo ricevuto e le mette nella tabella.</summary>
+    public void FeedReceived(string line)
+    {
+        if (!Active || _sending.IsChecked == true) return;
+        var m = System.Text.RegularExpressions.Regex.Match(line, @"\b(\d{3,4})[ /-]+([A-Z0-9/]{3,})[ /-]+(\d{1,4})\b");
+        if (!m.Success) return;
+        var slot = _lines.FirstOrDefault(l => string.IsNullOrEmpty(l.c.Text));
+        if (slot.c == null) return;
+        slot.t.Text = m.Groups[1].Value.PadLeft(4, '0'); slot.c.Text = m.Groups[2].Value; slot.n.Text = m.Groups[3].Value;
+    }
+}
+
+// ------------------------------------------------------------------ Mappa VHF (griglia locatori, linee QSO, cerchi, rotore)
+public sealed class MapPanel : UserControl
+{
+    readonly MapCanvas _canvas = new();
+    public MapPanel() => Content = Ui.Panel("Mappa locatori", _canvas);
+    public void Update(ContestSession s, string myLoc) { _canvas.Log = s.Log; _canvas.MyLoc = myLoc; _canvas.InvalidateVisual(); }
+    public void SetRotor(double? az) { _canvas.RotorAz = az; _canvas.InvalidateVisual(); }
+    public void SetSpots(IEnumerable<(string call, string loc)> spots) { _canvas.Spots = spots.ToList(); _canvas.InvalidateVisual(); }
+}
+
+public sealed class MapCanvas : Control
+{
+    public IReadOnlyList<Qso> Log { get; set; } = Array.Empty<Qso>();
+    public string MyLoc { get; set; } = "";
+    public double? RotorAz { get; set; }
+    public List<(string call, string loc)> Spots { get; set; } = new();
+
+    public override void Render(DrawingContext ctx)
+    {
+        var b = Bounds;
+        ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
+        if (!Locator.IsValid(MyLoc)) { DrawText(ctx, "Imposta il tuo locatore in Impostazioni › Stazione", new Point(12, 12), 12, Brushes.White); return; }
+        var (mlon, mlat) = Locator.Center(MyLoc);
+        // vista: ±13° di longitudine e ±6,5° di latitudine attorno a me (circa 1100 km)
+        double spanLon = 26, spanLat = 13;
+        double lon0 = mlon - spanLon / 2, lat1 = mlat + spanLat / 2;
+        double kx = b.Width / spanLon, ky = b.Height / spanLat;
+        Point P(double lon, double lat) => new((lon - lon0) * kx, (lat1 - lat) * ky);
+        var grid = new Pen(new SolidColorBrush(Color.Parse("#23394A")), 0.6);
+        var worked = Log.Where(q => !q.IsDupe).Select(q => q.Exch(2).Length >= 4 ? q.Exch(2)[..4] : q.RcvdExch.FirstOrDefault(x => Locator.IsValid(x) && x.Length >= 4)?[..4]).Where(x => x != null).ToHashSet();
+        for (double lo = Math.Floor(lon0 / 2) * 2; lo < lon0 + spanLon; lo += 2)
+            for (double la = Math.Floor(lat1 - spanLat); la < lat1; la += 1)
+            {
+                var sq = Locator.FromLonLat(lo + 1, la + 0.5)[..4];
+                var r = new Rect(P(lo, la + 1), P(lo + 2, la));
+                ctx.DrawRectangle(worked.Contains(sq) ? new SolidColorBrush(Color.Parse("#1F4A3A")) : null, grid, r);
+                if (kx > 30) DrawText(ctx, sq, r.TopLeft + new Point(3, 2), 9, new SolidColorBrush(Color.Parse("#A9BCCB")));
+            }
+        var me = P(mlon, mlat);
+        var ring = new Pen(new SolidColorBrush(Color.Parse("#3B5468")), 1, new DashStyle(new double[] { 4, 4 }, 0));
+        foreach (var km in new[] { 250, 500, 750, 1000 })
+        {
+            double rx = km / (111.2 * Math.Cos(mlat * Math.PI / 180)) * kx, ry = km / 111.2 * ky;
+            ctx.DrawEllipse(null, ring, me, rx, ry);
+            DrawText(ctx, $"{km} km", me + new Point(rx * 0.71 + 3, -ry * 0.71 - 12), 10, new SolidColorBrush(Color.Parse("#8DA3B3")));
+        }
+        if (RotorAz is double az)
+        {
+            double L = Math.Max(b.Width, b.Height) * 1.5;
+            Point D(double a) => me + new Point(L * Math.Sin(a * Math.PI / 180), -L * Math.Cos(a * Math.PI / 180));
+            var geo = new StreamGeometry();
+            using (var g = geo.Open()) { g.BeginFigure(me, true); g.LineTo(D(az - 15)); g.LineTo(D(az + 15)); g.EndFigure(true); }
+            ctx.DrawGeometry(new SolidColorBrush(Color.Parse("#F2B84B"), 0.12), new Pen(new SolidColorBrush(Color.Parse("#F2B84B"), 0.5)), geo);
+        }
+        var odx = Log.Where(q => !q.IsDupe).OrderByDescending(q => q.DistanceKm).FirstOrDefault();
+        foreach (var q in Log.Where(q => !q.IsDupe))
+        {
+            var loc = q.RcvdExch.FirstOrDefault(x => x.Length >= 4 && Locator.IsValid(x));
+            if (loc == null) continue;
+            var (lo, la) = Locator.Center(loc);
+            var p = P(lo, la);
+            var col = q == odx ? Color.Parse("#F2B84B") : Color.Parse("#7CC4FF");
+            ctx.DrawLine(new Pen(new SolidColorBrush(col, 0.85), q == odx ? 2 : 1.2), me, p);
+            ctx.DrawEllipse(new SolidColorBrush(col), null, p, 3.5, 3.5);
+        }
+        foreach (var (call, loc) in Spots)
+        {
+            if (!Locator.IsValid(loc)) continue;
+            var (lo, la) = Locator.Center(loc);
+            ctx.DrawRectangle(null, new Pen(new SolidColorBrush(Color.Parse("#C792EA")), 2), new Rect(P(lo, la) - new Point(4, 4), new Size(8, 8)));
+        }
+        ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 2), me, 6, 6);
+        DrawText(ctx, MyLoc.ToUpperInvariant(), me + new Point(9, -7), 12, Brushes.White);
+        if (odx != null && odx.DistanceKm > 0) DrawText(ctx, $"ODX {odx.Call} {odx.DistanceKm} km", new Point(10, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+    }
+
+    static void DrawText(DrawingContext ctx, string s, Point p, double size, IBrush brush)
+    {
+        var ft = new FormattedText(s, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Ui.Mono), size, brush);
+        ctx.DrawText(ft, p);
+    }
+}

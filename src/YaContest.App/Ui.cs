@@ -57,4 +57,20 @@ public static class Ui
             case Decorator d: d.Child = null; break;
         }
     }
+
+    /// <summary>Converte in maiuscolo mentre si scrive (mantiene la posizione del cursore).</summary>
+    public static TextBox Upper(TextBox t)
+    {
+        t.TextChanged += (_, _) =>
+        {
+            var v = t.Text;
+            if (v == null) return;
+            var u = v.ToUpperInvariant();
+            if (u == v) return;
+            var c = t.CaretIndex;
+            t.Text = u;
+            t.CaretIndex = Math.Min(c, u.Length);
+        };
+        return t;
+    }
 }

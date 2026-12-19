@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 using Avalonia;
+using Avalonia.Media;
 
 namespace YaContest.App;
 

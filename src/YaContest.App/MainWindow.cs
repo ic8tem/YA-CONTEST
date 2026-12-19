@@ -1,0 +1,766 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Finestra unica: tre disposizioni (compatta ≤1200 px, media ≤1700 px, larga oltre).
+using System.Collections.ObjectModel;
+using Avalonia;
+using Avalonia.Platform.Storage;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using YaContest.Core.Contest;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+public sealed partial class MainWindow : Window
+{
+    readonly Settings _s;
+    CtyDat? _cty;
+    List<ContestDefinition> _defs = new();
+    ContestSession? _session;
+    readonly ObservableCollection<LogRow> _rows = new();
+
+    // stato operativo
+    bool _run = true;
+    double _freqKHz = 14025.0;
+    Mode _mode = Mode.CW;
+    string _layout = "";
+
+    // controlli principali
+    readonly TextBlock _title = Ui.Text("", 12);
+    readonly TextBlock _clock = Ui.Text("", 12, false, "YaMult", true);
+    readonly TextBlock _freq = Ui.Text("", 26, true, "YaText", true);
+    readonly Button _modeBtn = new() { Padding = new Thickness(8, 2), FontSize = 12 };
+    readonly Button _runBtn = new() { Padding = new Thickness(8, 2), FontSize = 12, FontWeight = FontWeight.Bold };
+    readonly TextBlock _radioInfo = Ui.Text("", 12, false, "YaMuted");
+    readonly StackPanel _bandPanel = new() { Orientation = Orientation.Horizontal };
+    readonly DataGrid _grid = new() { IsReadOnly = true, CanUserSortColumns = false, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column, FontFamily = Ui.Mono, SelectionMode = DataGridSelectionMode.Single };
+    readonly TextBox _call = new() { FontFamily = Ui.Mono, FontSize = 22, FontWeight = FontWeight.Bold, Width = 210, Height = 38, Watermark = "Nominativo" };
+    readonly StackPanel _exchPanel = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    readonly List<TextBox> _exch = new();
+    readonly TextBlock _info1 = Ui.Text("", 12, true);
+    readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
+    readonly UniformGrid _fkeys = new() { Columns = 6 };
+    readonly Button[] _fk = new Button[12];
+    readonly TextBlock _status = Ui.Text("", 12, false, "YaMuted", true);
+    readonly TextBlock _scoreStatus = Ui.Text("", 12, true, "YaMult", true);
+    readonly TextBlock _txLine = Ui.Text("", 12, false, "YaMult", true);
+
+    // pannelli laterali (si spostano tra le disposizioni)
+    readonly CheckPanel _check;
+    readonly ScorePanel _score = new();
+    readonly SpotPanel _spots = new();
+    readonly DigitalPanel _digital;
+    readonly QtcPanel _qtc;
+    readonly MapPanel _map = new();
+    readonly TabControl _tabs = new() { Padding = new Thickness(0) };
+    readonly Grid _main = new();
+    Control _logBox = null!;
+
+    public MainWindow(Settings s)
+    {
+        _s = s;
+        Title = "YA-CONTEST";
+        Width = 1366; Height = 768; MinWidth = 1000; MinHeight = 700; WindowState = WindowState.Maximized;
+        this.Res(BackgroundProperty, "YaBg");
+        _check = new CheckPanel(this);
+        _digital = new DigitalPanel(this);
+        _qtc = new QtcPanel(this);
+        LoadData();
+        Content = Build();
+        HookKeys();
+        var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        t.Tick += (_, _) => { _clock.Text = DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; Services?.Tick(); };
+        t.Start();
+        SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
+        Opened += (_, _) =>
+        {
+            // su schermi piccoli la finestra non deve uscire dallo schermo
+            if (Screens.ScreenFromWindow(this) is { } scr)
+            {
+                var wa = scr.WorkingArea.Size.ToSize(scr.Scaling);
+                if (Width > wa.Width) Width = wa.Width;
+                if (Height > wa.Height) Height = wa.Height;
+                if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1") { Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
+            }
+            OpenContest(_s.LastContest, _s.LastLogFile);
+            ApplyLayout(Bounds.Width);
+            Services = new AppServices(this, _s);
+            Services.Start();
+            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_s.LastContest, _s.LastLogFile)));
+            _call.Focus();
+        };
+        Closing += (_, _) => { Services?.Dispose(); _s.Save(); };
+    }
+
+    public AppServices? Services { get; private set; }
+    public Settings Settings => _s;
+    public ContestSession? Session => _session;
+    public CtyDat? Cty => _cty;
+    public double FreqKHz => _freqKHz;
+    public Mode CurrentMode => _mode;
+    public string CurrentBand => Band.FromKHz(_freqKHz)?.Name ?? "20";
+
+    void LoadData()
+    {
+        var dataDir = Path.Combine(AppContext.BaseDirectory, "data");
+        try
+        {
+            var user = Path.Combine(Settings.ConfigDir, "cty.dat");
+            _cty = CtyDat.Load(File.Exists(user) ? user : Path.Combine(dataDir, "cty.dat"));
+        }
+        catch (Exception ex) { Diagnostics.Write("cty.dat", ex); }
+        _defs = ContestDefinition.LoadFolder(Path.Combine(dataDir, "contests"));
+        var userDefs = Path.Combine(Settings.ConfigDir, "contest");
+        foreach (var d in ContestDefinition.LoadFolder(userDefs))
+        {
+            _defs.RemoveAll(x => x.Id == d.Id);
+            _defs.Add(d);
+        }
+        _defs = _defs.OrderBy(d => d.Name).ToList();
+    }
+
+    public IReadOnlyList<ContestDefinition> Definitions => _defs;
+    public SpotPanel SpotsPanel => _spots;
+    public DigitalPanel Digital => _digital;
+    public QtcPanel Qtc => _qtc;
+    public MapPanel Map => _map;
+
+    public void AddDefinition(ContestDefinition d)
+    {
+        _defs.RemoveAll(x => x.Id == d.Id);
+        _defs.Add(d);
+        _defs = _defs.OrderBy(x => x.Name).ToList();
+    }
+
+    // ------------------------------------------------------------------ costruzione
+    Control Build()
+    {
+        var root = new DockPanel();
+        // barra superiore
+        var menu = BuildMenu();
+        var top = new DockPanel { Height = 30, Margin = new Thickness(8, 0) };
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
+        right.Children.Add(_title); right.Children.Add(_clock);
+        DockPanel.SetDock(right, Dock.Right); top.Children.Add(right);
+        top.Children.Add(menu);
+        var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
+        DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
+
+        // striscia radio
+        var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
+        _bandPanel.VerticalAlignment = VerticalAlignment.Center;
+        DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
+        var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
+        sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_radioInfo);
+        strip.Children.Add(sp);
+        _modeBtn.Click += (_, _) => CycleMode();
+        _runBtn.Click += (_, _) => { _run = !_run; RefreshRadio(); _call.Focus(); };
+        var stripB = new Border { Child = strip, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
+        DockPanel.SetDock(stripB, Dock.Top); root.Children.Add(stripB);
+
+        // barra di stato
+        var st = new DockPanel { Height = 26, Margin = new Thickness(12, 0) };
+        var stR = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
+        stR.Children.Add(_txLine);
+        DockPanel.SetDock(stR, Dock.Right); st.Children.Add(stR);
+        var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
+        stL.Children.Add(_status); stL.Children.Add(_scoreStatus);
+        st.Children.Add(stL);
+        var stB = new Border { Child = st, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
+        DockPanel.SetDock(stB, Dock.Bottom); root.Children.Add(stB);
+
+        // riga di inserimento
+        var entry = BuildEntry();
+        DockPanel.SetDock(entry, Dock.Bottom); root.Children.Add(entry);
+
+        // log
+        _grid.ItemsSource = _rows;
+        foreach (var (h, b, w) in new[] { ("UTC", "Time", 84.0), ("Banda", "Band", 70), ("Modo", "Mode", 70), ("Nominativo", "Call", 140), ("Inv.", "Sent", 100), ("Ric.", "Rcvd", 140), ("Pt", "Points", 56), ("Molt.", "Mults", 200) })
+            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = new DataGridLength(w) });
+        _grid.DoubleTapped += (_, _) => EditSelected();
+        _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
+        _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
+        root.Children.Add(_main);
+        return root;
+    }
+
+    Menu BuildMenu()
+    {
+        MenuItem Item(string h, Action a, KeyGesture? g = null) { var m = new MenuItem { Header = h }; m.Click += (_, _) => a(); if (g != null) { m.InputGesture = g; m.HotKey = g; } return m; }
+        var file = new MenuItem { Header = "File" };
+        file.ItemsSource = new object[]
+        {
+            Item("Nuovo contest…", () => _ = PickContest()),
+            Item("Apri log…", () => _ = OpenLogFile()),
+            new Separator(),
+            Item("Esporta Cabrillo…", () => _ = Services!.ExportAsync("cabrillo")),
+            Item("Esporta ADIF…", () => _ = Services!.ExportAsync("adif")),
+            Item("Esporta EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
+            Item("Esporta CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
+            Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary")),
+            new Separator(),
+            Item("Importa Cabrillo/ADIF…", () => _ = Services!.ImportAsync()),
+            Item("Importa definizione N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
+            new Separator(),
+            Item("Esci", Close),
+        };
+        var edit = new MenuItem { Header = "Modifica" };
+        edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", () => { _session?.Undo(); }, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
+        var conf = new MenuItem { Header = "Impostazioni" };
+        conf.ItemsSource = new object[]
+        {
+            Item("Stazione…", () => _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
+            Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => Services?.Restart()))),
+            Item("Rete (cluster, UDP, punteggio online)…", () => _ = new NetworkDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => Services?.Restart()))),
+            Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog(this)),
+            Item($"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia", () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
+            Item("Tema chiaro / scuro", ToggleTheme),
+            new Separator(),
+            Item("Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…", () => OpenFolder(AppServices.DataDir)),
+            Item("Apri cartella messaggi vocali (a.wav … z.wav, 0.wav … 9.wav)…", () => OpenFolder(AppServices.VoiceDir)),
+            Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
+        };
+        var help = new MenuItem { Header = "Aiuto" };
+        help.ItemsSource = new object[] { Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
+        return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
+    }
+
+    Control BuildEntry()
+    {
+        var box = new StackPanel { Margin = new Thickness(12, 8), Spacing = 8 };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        row.Children.Add(Labeled("Nominativo", _call));
+        row.Children.Add(_exchPanel);
+        var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(6, 0, 0, 2) };
+        info.Children.Add(_info1); info.Children.Add(_info2);
+        row.Children.Add(info);
+        box.Children.Add(row);
+        for (int i = 0; i < 12; i++)
+        {
+            int k = i + 1;
+            _fk[i] = new Button { Classes = { "fk" }, Content = $"F{k}", Margin = new Thickness(2) };
+            _fk[i].Click += (_, _) => { SendFKey(k); _call.Focus(); };
+            _fkeys.Children.Add(_fk[i]);
+        }
+        box.Children.Add(_fkeys);
+        _call.TextChanged += (_, _) => OnCallChanged();
+        _call.LostFocus += (_, _) => Services?.Lookup(_call.Text ?? "");
+        StyleInput(_call, true);
+        return new Border { Child = box, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
+    }
+
+    static Control Labeled(string label, Control c)
+    {
+        var p = new StackPanel { Spacing = 2 };
+        p.Children.Add(Ui.Text(label, 11, false, "YaMuted"));
+        p.Children.Add(c);
+        return p;
+    }
+
+    static void StyleInput(TextBox t, bool main = false)
+    {
+        t.Res(TextBox.BackgroundProperty, "YaInput");
+        if (main) t.Res(TextBox.BorderBrushProperty, "YaMult");
+        Ui.Upper(t);
+    }
+
+    // ------------------------------------------------------------------ disposizioni
+    void ApplyLayout(double width)
+    {
+        var lay = width < 1200 ? "compact" : width < 1700 ? "medium" : "large";
+        bool vhf = _session?.Def.Distance != null || _session?.Def.Mults.Any(m => m.Source == "locator4") == true;
+        bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI;
+        bool qtc = _session?.Def.Qtc?.Enabled == true;
+        var key = $"{lay}|{vhf}|{digital}|{qtc}";
+        if (key == _layout) return;
+        _layout = key;
+        foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
+        _tabs.Items.Clear();
+        _main.Children.Clear(); _main.ColumnDefinitions.Clear(); _main.RowDefinitions.Clear();
+        _fkeys.Columns = lay == "compact" ? 6 : 12;
+        TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
+
+        if (lay == "compact")
+        {
+            _main.ColumnDefinitions = new ColumnDefinitions("*,330");
+            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? "*,190" : "*") };
+            left.Children.Add(_logBox);
+            if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
+            _main.Children.Add(left);
+            _tabs.Items.Add(Tab("Check", _check));
+            if (qtc) _tabs.Items.Add(Tab("QTC", _qtc));
+            if (vhf) _tabs.Items.Add(Tab("Mappa", _map));
+            _tabs.Items.Add(Tab("Punti", _score));
+            _tabs.Items.Add(Tab("Cluster", _spots));
+            Grid.SetColumn(_tabs, 1); _main.Children.Add(_tabs);
+        }
+        else if (lay == "medium")
+        {
+            _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "*,300,520" : "*,290,330");
+            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? "*,220" : "*") };
+            left.Children.Add(_logBox);
+            if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
+            _main.Children.Add(left);
+            Grid.SetColumn(_check, 1); _main.Children.Add(_check);
+            if (vhf) _tabs.Items.Add(Tab("Mappa", _map));
+            if (qtc) _tabs.Items.Add(Tab("QTC", _qtc));
+            _tabs.Items.Add(Tab("Punti", _score));
+            _tabs.Items.Add(Tab("Cluster", _spots));
+            Grid.SetColumn(_tabs, 2); _main.Children.Add(_tabs);
+        }
+        else
+        {
+            _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "780,*,330" : "360,*,340");
+            var leftCol = vhf ? (Control)_map : _spots;
+            _main.Children.Add(leftCol);
+            var center = new Grid { RowDefinitions = new RowDefinitions(digital || qtc ? "*,300" : "*") };
+            center.Children.Add(_logBox);
+            if (digital || qtc)
+            {
+                var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions(digital && qtc ? "*,*" : "*") };
+                if (digital) bottom.Children.Add(_digital);
+                if (qtc) { Grid.SetColumn(_qtc, digital ? 1 : 0); bottom.Children.Add(_qtc); }
+                Grid.SetRow(bottom, 1); center.Children.Add(bottom);
+            }
+            Grid.SetColumn(center, 1); _main.Children.Add(center);
+            var right = new Grid { RowDefinitions = new RowDefinitions("*,*") };
+            right.Children.Add(_check);
+            _tabs.Items.Add(Tab("Punti", _score));
+            if (vhf) _tabs.Items.Add(Tab("Cluster", _spots));
+            Grid.SetRow(_tabs, 1); right.Children.Add(_tabs);
+            Grid.SetColumn(right, 2); _main.Children.Add(right);
+        }
+    }
+
+    // ------------------------------------------------------------------ contest e log
+    public void OpenContest(string id, string? file = null)
+    {
+        var def = _defs.FirstOrDefault(d => d.Id == id) ?? _defs.FirstOrDefault();
+        if (def == null) return;
+        if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
+            file = Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        _session = new ContestSession(def, _s.Station, _cty, file);
+        _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
+        _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
+        if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
+        if (def.Bands.Count > 0 && !def.Bands.Contains(CurrentBand) && Band.FromName(def.Bands.Contains("2") ? "2" : def.Bands[0]) is { } nb)
+        {
+            _freqKHz = AppServices.DefaultFreq(nb, _mode);
+            Services?.SetFrequency(_freqKHz);
+        }
+        BuildExchangeFields(_call.Text ?? "");
+        _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
+        RefreshAll();
+        Services?.OnContestChanged();
+    }
+
+    static string ModeGroup(Mode m) => m switch { Mode.SSB or Mode.FM or Mode.AM => "SSB", Mode.CW => "CW", Mode.RTTY => "RTTY", Mode.FT8 => "FT8", Mode.FT4 => "FT4", _ => "DIGI" };
+    static Mode ParseMode(string s) => s.ToUpperInvariant() switch { "CW" => Mode.CW, "SSB" or "PH" => Mode.SSB, "FM" => Mode.FM, "RTTY" or "RY" => Mode.RTTY, "PSK" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => Mode.DIGI };
+
+    async Task PickContest()
+    {
+        var dlg = new ContestPicker(_defs);
+        var id = await dlg.ShowDialog<string?>(this);
+        if (id != null) OpenContest(id, Path.Combine(Settings.LogDir, $"{id}_{DateTime.UtcNow:yyyyMMdd_HHmm}.yalog"));
+    }
+
+    async Task OpenLogFile()
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "Apri log YA-CONTEST", FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } } });
+        var f = files.FirstOrDefault()?.TryGetLocalPath();
+        if (f == null) return;
+        var id = Path.GetFileName(f).Split('_')[0];
+        OpenContest(id, f);
+    }
+
+    public void RefreshAll()
+    {
+        if (_session == null) return;
+        var s = _session;
+        _title.Text = $"{s.Def.Name} · {_s.Station.Call}";
+        Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}";
+        _rows.Clear();
+        foreach (var q in s.Log.OrderBy(q => q.TimeUtc).TakeLast(500)) _rows.Add(new LogRow(q));
+        if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null);
+        var r = s.Score;
+        _status.Text = $"QSO {r.Qsos}  Punti {r.Points:N0}  Molt. {r.Mults:0.#}" + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + (r.OdxKm > 0 ? $"  ODX {r.OdxCall} {r.OdxKm} km" : "") + $"  Rate {Rate(10)}/h";
+        _scoreStatus.Text = $"{r.Score:N0}";
+        _score.Update(s, Rate(10), Rate(100));
+        _map.Update(s, _s.Station.Locator);
+        _qtc.Refresh();
+        RefreshRadio();
+        OnCallChanged();
+    }
+
+    int Rate(int n)
+    {
+        if (_session == null) return 0;
+        var last = _session.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).TakeLast(n).ToList();
+        if (last.Count < 2) return 0;
+        var span = (DateTime.UtcNow - last[0].TimeUtc).TotalHours;
+        return span <= 0 ? 0 : (int)Math.Round(last.Count / Math.Max(span, 1.0 / 60));
+    }
+
+    public void SetRadio(double khz, Mode? mode)
+    {
+        _freqKHz = khz;
+        if (mode != null && mode != _mode) { _mode = mode.Value; ApplyLayout(Bounds.Width); }
+        RefreshRadio();
+    }
+
+    void RefreshRadio()
+    {
+        _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        _modeBtn.Content = _mode.ToString();
+        _runBtn.Content = _run ? "RUN" : "S&P";
+        _runBtn.Res(Button.BackgroundProperty, _run ? "YaMult" : "YaNewBg");
+        _runBtn.Foreground = _run ? Brushes.Black : null;
+        _radioInfo.Text = Services?.RadioStatus ?? "";
+        for (int i = 0; i < 12; i++)
+        {
+            var key = $"{MacroGroup()}.F{i + 1}";
+            var label = MacroGroup() == "SSB" ? _s.Voice.GetValueOrDefault($"F{i + 1}")?.Label : _s.Macros.GetValueOrDefault(key);
+            _fk[i].Content = $"F{i + 1} {Short(label)}";
+        }
+    }
+
+    static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
+    string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
+
+    void CycleMode()
+    {
+        var modes = _session?.Def.Modes.Select(ParseMode).Distinct().ToList() ?? new List<Mode> { Mode.CW };
+        if (modes.Count == 0) modes.Add(Mode.CW);
+        var i = modes.IndexOf(_mode);
+        _mode = modes[(i + 1) % modes.Count];
+        Services?.SetMode(_mode);
+        _layout = ""; ApplyLayout(Bounds.Width);
+        RefreshRadio(); BuildExchangeFields(_call.Text ?? "");
+    }
+
+    void ToggleTheme()
+    {
+        _s.Theme = _s.Theme == "light" ? "dark" : "light";
+        if (Application.Current != null) Application.Current.RequestedThemeVariant = _s.Theme == "light" ? ThemeVariant.Light : ThemeVariant.Dark;
+        _s.Save();
+    }
+
+    // ------------------------------------------------------------------ inserimento
+    void BuildExchangeFields(string call)
+    {
+        if (_session == null) return;
+        var fields = _session.Engine.FieldsFor(call.Length >= 2 ? call : "XX0XX", _exch.Select(t => t.Text ?? "").ToArray());
+        if (_exch.Count == fields.Count && _exch.Select(t => t.Tag as string).SequenceEqual(fields.Select(f => f.Id))) return;
+        var old = _exch.Select(t => t.Text).ToList();
+        _exchPanel.Children.Clear(); _exch.Clear();
+        foreach (var f in fields)
+        {
+            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
+            StyleInput(tb);
+            tb.TextChanged += (_, _) => OnExchangeChanged();
+            _exch.Add(tb);
+            _exchPanel.Children.Add(Labeled(f.Label.Length > 0 ? f.Label : f.Id, tb));
+        }
+        PrefillRst();
+    }
+
+    void PrefillRst()
+    {
+        if (_session == null) return;
+        var fields = _session.Engine.FieldsFor(_call.Text?.Length >= 2 ? _call.Text : "XX0XX");
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+            if (fields[i].Kind == "rst" && string.IsNullOrEmpty(_exch[i].Text)) _exch[i].Text = _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+    }
+
+    void OnCallChanged()
+    {
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        if (_session == null) return;
+        BuildExchangeFields(call);
+        _check.Update(call);
+        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; SetBandStatus(null); return; }
+        var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
+        var parts = new List<string>();
+        if (ev.Country.Length > 0) parts.Add(ev.Country);
+        if (ev.Continent.Length > 0) parts.Add(ev.Continent);
+        if (ev.CqZone > 0) parts.Add($"zona CQ {ev.CqZone}");
+        if (ev.DistanceKm is int km) parts.Add($"{km:N0} km");
+        if (ev.Azimuth is int az) parts.Add($"{az}°");
+        _info1.Text = string.Join(" · ", parts);
+        _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
+        _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : ev.NewMults.Count > 0 ? "YaMult" : "YaNew");
+        SetBandStatus(ev);
+        var hist = Services?.HistoryFor(call);
+        if (hist != null) PrefillFromHistory(hist);
+    }
+
+    void PrefillFromHistory(IReadOnlyDictionary<string, string> h)
+    {
+        if (_session == null) return;
+        var fields = _session.Engine.FieldsFor(_call.Text ?? "");
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            if (!string.IsNullOrEmpty(_exch[i].Text) && fields[i].Kind != "rst") continue;
+            if (h.TryGetValue(fields[i].Kind, out var v) || h.TryGetValue(fields[i].Id, out v))
+                if (fields[i].Kind != "rst" && string.IsNullOrEmpty(_exch[i].Text)) _exch[i].Text = v;
+        }
+    }
+
+    void OnExchangeChanged()
+    {
+        if (_session == null || (_call.Text ?? "").Length < 3) return;
+        var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
+        if (ev.DistanceKm is int km) _info1.Text = $"{ev.Country} · {km:N0} km · {ev.Azimuth}° · {ev.Points} punti";
+    }
+
+    void SetBandStatus(Evaluation? ev)
+    {
+        _bandPanel.Children.Clear();
+        if (_session == null) return;
+        foreach (var b in _session.Def.Bands.Take(10))
+        {
+            var cur = b == CurrentBand;
+            var st = ev?.BandStatus.GetValueOrDefault(b) ?? "";
+            var chip = cur ? Ui.Chip(b, "YaBg", "YaText") : st switch
+            {
+                "mult" => Ui.Chip(b, "YaMult", "YaMultBg"),
+                "new" => Ui.Chip(b, "YaNew", "YaNewBg"),
+                "dupe" => Ui.Chip(b, "YaDupe", "YaPanel", true),
+                _ => Ui.Chip(b, "YaMuted", "YaPanel"),
+            };
+            var bb = b;
+            chip.PointerPressed += (_, _) => Services?.QsyBand(bb);
+            _bandPanel.Children.Add(chip);
+        }
+    }
+
+    public Qso Candidate()
+    {
+        var q = new Qso
+        {
+            TimeUtc = DateTime.UtcNow, FreqKHz = _freqKHz, Band = CurrentBand, Mode = _mode,
+            Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
+            RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
+            IsRun = _run, Operator = _s.Station.Call,
+        };
+        if (_session != null)
+        {
+            q.SentNr = _session.NextSerial(q.Band);
+            q.SentExch = _session.Engine.SentExchange(q.SentNr, _mode);
+            var f = _session.Engine.FieldsFor(q.Call, q.RcvdExch);
+            int ri = f.ToList().FindIndex(x => x.Kind == "rst");
+            q.RcvdRst = ri >= 0 && ri < q.RcvdExch.Length ? q.RcvdExch[ri] : "";
+            q.SentRst = _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+        }
+        return q;
+    }
+
+    bool ExchangeComplete()
+    {
+        if (_session == null) return false;
+        var f = _session.Engine.FieldsFor(_call.Text ?? "", _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < f.Count && i < _exch.Count; i++)
+            if (!f[i].Optional && string.IsNullOrWhiteSpace(_exch[i].Text)) return false;
+        return (_call.Text ?? "").Trim().Length >= 3;
+    }
+
+    public void LogIt()
+    {
+        if (_session == null || (_call.Text ?? "").Trim().Length < 3) return;
+        var q = _session.Add(Candidate());
+        Services?.OnQsoLogged(q);
+        if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
+        Wipe();
+    }
+
+    public void Wipe()
+    {
+        _call.Text = "";
+        foreach (var t in _exch) t.Text = "";
+        PrefillRst();
+        _call.Focus();
+    }
+
+    /// <summary>Riceve un nominativo (o un altro dato) cliccato nel testo RTTY/CW o in uno spot.</summary>
+    public void PutText(string text, bool toExchange = false)
+    {
+        text = text.Trim().ToUpperInvariant();
+        if (!toExchange || _exch.Count == 0) { _call.Text = text; _call.Focus(); _call.CaretIndex = text.Length; return; }
+        var target = _exch.FirstOrDefault(t => string.IsNullOrEmpty(t.Text) || t.Text is "599" or "59") ?? _exch[^1];
+        var idx = _exch.IndexOf(target);
+        var f = _session?.Engine.FieldsFor(_call.Text ?? "");
+        if (f != null && idx < f.Count && f[idx].Kind == "rst" && idx + 1 < _exch.Count) target = _exch[idx + 1];
+        target.Text = text; target.Focus();
+    }
+
+    // ------------------------------------------------------------------ tasti e messaggi
+    void HookKeys()
+    {
+        AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
+        // dopo una combinazione Alt+tasto il rilascio di Alt non deve aprire il menu
+        AddHandler(KeyUpEvent, (_, e) =>
+        {
+            if (e.Key is Key.LeftAlt or Key.RightAlt && _altCombo) { _altCombo = false; e.Handled = true; }
+        }, RoutingStrategies.Tunnel);
+    }
+
+    bool _altCombo;
+
+    void OnKey(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Alt) && e.Key is not (Key.LeftAlt or Key.RightAlt)) _altCombo = true;
+        if (e.Key >= Key.F1 && e.Key <= Key.F12 && e.KeyModifiers == KeyModifiers.None) { SendFKey(e.Key - Key.F1 + 1); e.Handled = true; return; }
+        if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
+        switch (e.Key)
+        {
+            case Key.Enter: OnEnter(); e.Handled = true; break;
+            case Key.Escape: Services?.AbortTx(); e.Handled = true; break;
+            case Key.Space:
+                if (tb == _call || _exch.Contains(tb)) { FocusNext(tb); e.Handled = true; }
+                break;
+            case Key.Tab:
+                FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
+            case Key.Insert: SendMacro("! {EXCH}"); e.Handled = true; break;
+            case Key.OemPlus when _s.EnterMode == "ct": SendFKey(3); LogIt(); e.Handled = true; break;
+            case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
+            case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
+            case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
+            case Key.U when e.KeyModifiers == KeyModifiers.Alt: _run = !_run; RefreshRadio(); e.Handled = true; break;
+            case Key.Z when e.KeyModifiers == KeyModifiers.Control: if (_session?.Def.Qtc?.Enabled == true) _qtc.Toggle(); e.Handled = true; break;
+            case Key.Up when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(-1); e.Handled = true; break;
+            case Key.Down when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(1); e.Handled = true; break;
+            case Key.PageUp: Services?.Rit(+1); e.Handled = true; break;
+            case Key.PageDown: Services?.Rit(-1); e.Handled = true; break;
+        }
+        if (tb == _call && e.Key == Key.Enter) return;
+    }
+
+    void FocusNext(TextBox from, bool back = false)
+    {
+        var all = new List<TextBox> { _call }; all.AddRange(_exch);
+        // in avanti si saltano i campi RST già compilati
+        int i = all.IndexOf(from);
+        for (int k = 1; k <= all.Count; k++)
+        {
+            var j = (i + (back ? -k : k) + all.Count) % all.Count;
+            var f = _session?.Engine.FieldsFor(_call.Text ?? "");
+            if (!back && j > 0 && f != null && j - 1 < f.Count && f[j - 1].Kind == "rst" && !string.IsNullOrEmpty(all[j].Text)) continue;
+            all[j].Focus(); all[j].SelectAll(); return;
+        }
+    }
+
+    /// <summary>Invio: ESM come N1MM, oppure stile CT/QARTest (Invio registra).</summary>
+    void OnEnter()
+    {
+        var call = (_call.Text ?? "").Trim();
+        if (call.Length > 0 && call.All(c => char.IsDigit(c) || c == '.' || c == ','))
+        {
+            // frequenza scritta nel campo del nominativo: QSY
+            if (double.TryParse(call.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f))
+            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.SetFrequency(f); _call.Text = ""; }
+            return;
+        }
+        if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
+        { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); return; }
+        if (_s.EnterMode == "ct") { if (ExchangeComplete()) LogIt(); return; }
+        // ESM
+        var ev = call.Length >= 3 && _session != null ? _session.Engine.Evaluate(Candidate(), _session.Log) : null;
+        if (_run)
+        {
+            if (call.Length == 0) { SendFKey(1); return; }
+            if (ev?.IsDupe == true) { SendFKey(6); return; }
+            if (!ExchangeComplete()) { SendMacro($"{Macro(5)} {Macro(2)}"); FocusNext(_call); return; }
+            SendFKey(3); LogIt();
+        }
+        else
+        {
+            if (call.Length == 0) return;
+            if (!ExchangeComplete()) { SendFKey(4); FocusNext(_call); return; }
+            SendFKey(2); LogIt();
+        }
+    }
+
+    string Macro(int k) => _s.Macros.GetValueOrDefault($"{MacroGroup()}.F{k}") ?? "";
+
+    void SendFKey(int k)
+    {
+        var text = Macro(k);
+        if (MacroGroup() == "SSB") { Services?.PlayVoice(k, Expand("!")); _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return; }
+        if (text.Contains("{WIPE}")) { Wipe(); return; }
+        if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return; }
+        if (k == 10 && _session?.Def.Qtc?.Enabled == true && MacroGroup() == "RTTY") { }
+        SendMacro(text);
+    }
+
+    public void SendMacro(string text)
+    {
+        var expanded = Expand(text);
+        if (expanded.Trim().Length == 0) return;
+        _txLine.Text = "TX: " + expanded;
+        Services?.Transmit(expanded, _mode);
+    }
+
+    public string Expand(string text)
+    {
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var q = Candidate();
+        var exch = _session?.Engine.SentExchange(q.SentNr, _mode) ?? "";
+        if (_mode == Mode.CW) exch = CutNumbers(exch);
+        return text.Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
+            .Replace("{NR}", q.SentNr.ToString("000")).Replace("{LOC}", _s.Station.Locator)
+            .Replace("*", _s.Station.Call).Replace("!", call).Replace("#", q.SentNr.ToString("000"))
+            .Replace("{SPOT}", "").Replace("{WIPE}", "");
+    }
+
+    static string CutNumbers(string s)
+    {
+        // numeri tagliati in CW: 599 → 5NN, 0 → T, 9 → N (solo nelle cifre dello scambio)
+        return s.Replace("599", "5NN");
+    }
+
+    void EditSelected()
+    {
+        if (_grid.SelectedItem is not LogRow row || _session == null) return;
+        _ = new QsoEditDialog(row.Q, _session).ShowDialog(this);
+    }
+
+    void DeleteSelected()
+    {
+        if (_grid.SelectedItem is LogRow row) _session?.Delete(row.Q.Id);
+    }
+
+    public void Toast(string msg) => _txLine.Text = msg;
+
+    void OpenFolder(string dir)
+    {
+        try
+        {
+            Directory.CreateDirectory(dir);
+            _ = Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(dir));
+            Toast(dir);
+        }
+        catch (Exception ex) { Toast(dir + " — " + ex.Message); }
+    }
+}
+
+/// <summary>Riga del log per la tabella.</summary>
+public sealed class LogRow
+{
+    public Qso Q { get; }
+    public LogRow(Qso q) => Q = q;
+    public string Time => Q.TimeUtc.ToString("HH:mm:ss");
+    public string Band => Q.Band;
+    public string Mode => Q.Mode.ToString();
+    public string Call => Q.Call + (Q.IsDupe ? " (dupe)" : "");
+    public string Sent => Q.SentExch;
+    public string Rcvd => string.Join(" ", Q.RcvdExch);
+    public int Points => Q.Points;
+    public string Mults => string.Join(" · ", Q.NewMults);
+}

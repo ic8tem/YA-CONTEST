@@ -1,127 +1,128 @@
 {
- "id": "ARIDX",
- "name": "ARI International DX",
- "cabrillo": "ARI-DX",
- "sponsor": "ARI",
- "rulesUrl": "https://www.ari.it",
- "rulesVersion": "DA VERIFICARE sul regolamento ufficiale (non raggiungibile il 2026-12-19)",
- "when": "primo weekend completo di maggio, 24 h",
- "modes": [
-  "CW",
-  "SSB",
-  "RTTY"
- ],
- "dupe": "bandmode",
- "stationTypes": {
-  "IT": {
-   "countries": [
-    "I",
-    "IS",
-    "IG9",
-    "IT9"
-   ]
-  }
- },
- "sent": {
-  "IT": [
-   "rst",
-   "province"
+  "id": "ARIDX",
+  "name": "ARI International DX",
+  "cabrillo": "ARI-DX",
+  "sponsor": "ARI",
+  "rulesUrl": "https://www.ari.it",
+  "rulesVersion": "Cabrillo e scambio confermati da qsl.net/contest_ari/cabrillo_ita.html (2026-12-19); punti e moltiplicatori da verificare sul regolamento",
+  "when": "primo weekend completo di maggio, 24 h",
+  "modes": [
+    "CW",
+    "SSB",
+    "RTTY"
   ],
-  "*": [
-   "rst",
-   "serial"
-  ]
- },
- "rcvd": {
-  "IT": [
-   {
-    "id": "rst",
-    "kind": "rst",
-    "label": "RST"
-   },
-   {
-    "id": "prov",
-    "kind": "province",
-    "label": "Provincia",
-    "list": "it_prov"
-   }
+  "dupe": "bandmode",
+  "stationTypes": {
+    "IT": {
+      "countries": [
+        "I",
+        "IS",
+        "IG9",
+        "IT9"
+      ]
+    }
+  },
+  "sent": {
+    "IT": [
+      "rst",
+      "province"
+    ],
+    "*": [
+      "rst",
+      "serial"
+    ]
+  },
+  "rcvd": {
+    "IT": [
+      {
+        "id": "rst",
+        "kind": "rst",
+        "label": "RST"
+      },
+      {
+        "id": "prov",
+        "kind": "province",
+        "label": "Provincia",
+        "list": "it_prov"
+      }
+    ],
+    "*": [
+      {
+        "id": "rst",
+        "kind": "rst",
+        "label": "RST"
+      },
+      {
+        "id": "nr",
+        "kind": "serial",
+        "label": "Nr"
+      }
+    ]
+  },
+  "points": [
+    {
+      "when": {
+        "his": "IT",
+        "my": "IT"
+      },
+      "points": 0
+    },
+    {
+      "when": {
+        "his": "IT"
+      },
+      "points": 10
+    },
+    {
+      "when": {
+        "rel": "sameCountry"
+      },
+      "points": 0
+    },
+    {
+      "when": {
+        "rel": "sameContinent"
+      },
+      "points": 1
+    },
+    {
+      "when": {
+        "rel": "otherContinent"
+      },
+      "points": 3
+    }
   ],
-  "*": [
-   {
-    "id": "rst",
-    "kind": "rst",
-    "label": "RST"
-   },
-   {
-    "id": "nr",
-    "kind": "serial",
-    "label": "Nr"
-   }
-  ]
- },
- "points": [
-  {
-   "when": {
-    "his": "IT",
-    "my": "IT"
-   },
-   "points": 0
-  },
-  {
-   "when": {
-    "his": "IT"
-   },
-   "points": 10
-  },
-  {
-   "when": {
-    "rel": "sameCountry"
-   },
-   "points": 0
-  },
-  {
-   "when": {
-    "rel": "sameContinent"
-   },
-   "points": 1
-  },
-  {
-   "when": {
-    "rel": "otherContinent"
-   },
-   "points": 3
-  }
- ],
- "mults": [
-  {
-   "id": "prov",
-   "source": "rcvd:prov",
-   "per": "band",
-   "label": "Provincia",
-   "when": {
-    "his": "IT"
-   }
-  },
-  {
-   "id": "dxcc",
-   "source": "dxcc",
-   "per": "band",
-   "label": "DXCC",
-   "exclude": [
-    "I",
-    "IS"
-   ],
-   "when": {
-    "his": "!IT"
-   }
-  }
- ],
- "bands": [
-  "160",
-  "80",
-  "40",
-  "20",
-  "15",
-  "10"
- ]
+  "mults": [
+    {
+      "id": "prov",
+      "source": "rcvd:prov",
+      "per": "band",
+      "label": "Provincia",
+      "when": {
+        "his": "IT"
+      }
+    },
+    {
+      "id": "dxcc",
+      "source": "dxcc",
+      "per": "band",
+      "label": "DXCC",
+      "exclude": [
+        "I",
+        "IS"
+      ],
+      "when": {
+        "his": "!IT"
+      }
+    }
+  ],
+  "bands": [
+    "160",
+    "80",
+    "40",
+    "20",
+    "15",
+    "10"
+  ],
+  "notes": "CONTEST: ARI-DX. Categorie ammesse: SINGLE-OP CW, SINGLE-OP SSB, SINGLE-OP RTTY, SINGLE-OP MIXED, MULTI-ONE, CHECKLOG (niente ASSISTED/OVERLAY/CLUB). Nel SOAPBOX indicare la Sezione ARI di appartenenza. Riga QSO: freq modo data ora call rst scambio call rst scambio (es. QSO: 14200 PH 2004-05-01 0711 RL3A 59 891 IK2HKT 59 BG)."
 }

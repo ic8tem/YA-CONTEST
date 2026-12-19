@@ -1,0 +1,107 @@
+{
+ "id": "WAECW",
+ "name": "WAE DX CW",
+ "cabrillo": "DARC-WAEDC-CW",
+ "sponsor": "DARC",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/",
+ "rulesVersion": "2025/2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "score": "qsoPlusQtcTimesMults",
+ "qtc": {
+  "enabled": true,
+  "maxPerStation": 10,
+  "direction": "euFromDx"
+ },
+ "points": [
+  {
+   "when": {
+    "his": "!EU",
+    "my": "EU"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "EU",
+    "my": "!EU"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "when": "CW secondo weekend completo di agosto, SSB secondo weekend completo di settembre",
+ "mults": [
+  {
+   "id": "dx",
+   "source": "waeCallArea",
+   "per": "band",
+   "label": "DXCC/area",
+   "bandWeight": {
+    "80": 4,
+    "40": 3,
+    "*": 2
+   },
+   "when": {
+    "his": "!EU",
+    "my": "EU"
+   }
+  },
+  {
+   "id": "eu",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "WAE",
+   "bandWeight": {
+    "80": 4,
+    "40": 3,
+    "*": 2
+   },
+   "when": {
+    "his": "EU",
+    "my": "!EU"
+   }
+  }
+ ],
+ "dupe": "band"
+}

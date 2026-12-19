@@ -1,0 +1,99 @@
+{
+ "id": "SEZVUSHF",
+ "name": "Contest delle Sezioni ARI V-U-SHF",
+ "cabrillo": "ARI-SEZ-VUSHF",
+ "sponsor": "ARI",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html",
+ "rulesVersion": "2026 · verificato sulla pagina ufficiale ARI il 2026-12-19",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator",
+   "asc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "asc",
+    "kind": "asc",
+    "label": "Sezione",
+    "list": "asc",
+    "optional": true
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "13cm": 2,
+   "6cm": 3,
+   "3cm": 4,
+   "1.2cm": 5,
+   "6mm": 6
+  }
+ },
+ "mults": [
+  {
+   "id": "asc",
+   "source": "rcvd:asc",
+   "per": "band",
+   "label": "Sezione",
+   "when": {
+    "his": "IT"
+   }
+  }
+ ],
+ "logFormat": "edi",
+ "dupe": "band",
+ "when": "144 MHz: domenica di metà marzo 09–15 UTC; 432 MHz e superiori: domenica di metà aprile 08–12 UTC",
+ "pointFactors": [
+  {
+   "when": {
+    "his": "!IT"
+   },
+   "factor": 0
+  }
+ ],
+ "notes": "Validi solo i QSO con stazioni in Italia (i QSO con l'estero valgono 0). Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Log EDI con il codice della propria sezione."
+}

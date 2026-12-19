@@ -1,0 +1,76 @@
+{
+ "id": "YBDXPIFT8",
+ "name": "YBDXPI FT8 Contest",
+ "cabrillo": "YBDXPI",
+ "sponsor": "YBDXPI",
+ "rulesUrl": "https://contest.ybdxpi.net/ft8/rules/",
+ "rulesVersion": "dalla scheda WA7BNM fornita dall'utente · da verificare",
+ "modes": [
+  "FT8"
+ ],
+ "stationTypes": {
+  "YB": {
+   "countries": [
+    "YB"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  }
+ ],
+ "notes": "5 punti con i soci YBDXPI: elenco soci non incluso.",
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band"
+}

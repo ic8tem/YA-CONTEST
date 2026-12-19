@@ -1,0 +1,131 @@
+{
+ "id": "IAC",
+ "name": "IAC - Italian Activity Contest",
+ "cabrillo": "IAC",
+ "sponsor": "ARI",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/iac/8943.html",
+ "rulesVersion": "2027 · dal regolamento ufficiale",
+ "when": "144 1° martedì, 432 2° martedì, 1296 3° martedì, 2,3G+ 4° martedì, 50 2° giovedì, 70 3° giovedì; apr–ott 17–21Z, nov–mar 18–22Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "13cm": 2,
+   "6cm": 3,
+   "3cm": 1,
+   "1.2cm": 5
+  }
+ },
+ "bonuses": [
+  {
+   "label": "Quadrato italiano",
+   "source": "locator4",
+   "values": {
+    "JN35": 250,
+    "JN44": 250,
+    "JN45": 250,
+    "JN53": 250,
+    "JN54": 250,
+    "JN55": 250,
+    "JN65": 250,
+    "JN33": 500,
+    "JN34": 500,
+    "JN40": 500,
+    "JN41": 500,
+    "JN43": 500,
+    "JN46": 500,
+    "JN52": 500,
+    "JN56": 500,
+    "JN61": 500,
+    "JN62": 500,
+    "JN63": 500,
+    "JN64": 500,
+    "JN66": 500,
+    "JN72": 500,
+    "JM48": 1000,
+    "JM49": 1000,
+    "JM56": 1000,
+    "JM65": 1000,
+    "JM66": 1000,
+    "JM67": 1000,
+    "JM68": 1000,
+    "JM76": 1000,
+    "JM77": 1000,
+    "JM78": 1000,
+    "JM79": 1000,
+    "JM87": 1000,
+    "JM88": 1000,
+    "JM89": 1000,
+    "JM99": 1000,
+    "JN36": 1000,
+    "JN51": 1000,
+    "JN57": 1000,
+    "JN60": 1000,
+    "JN67": 1000,
+    "JN70": 1000,
+    "JN71": 1000,
+    "JN80": 1000,
+    "JN81": 1000,
+    "JN90": 1000
+   },
+   "when": {
+    "his": "!MM",
+    "band": [
+     "6",
+     "4",
+     "2",
+     "70cm",
+     "23cm"
+    ]
+   }
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato."
+}

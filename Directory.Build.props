@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <Authors>YA-CONTEST contributors</Authors>
+    <Product>YA-CONTEST</Product>
+    <Copyright>GPL-3.0-or-later</Copyright>
+    <!-- Windows 7: dotnet publish -p:Windows7=true usa .NET 6 (come YA-ROT) -->
+    <YaTfm>net8.0</YaTfm>
+    <YaTfm Condition="'$(Windows7)' == 'true'">net6.0</YaTfm>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+  </PropertyGroup>
+</Project>

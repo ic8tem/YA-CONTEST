@@ -1,0 +1,145 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Text.Json;
+using YaContest.Core.Contest;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+/// <summary>
+/// Un contest aperto: definizione, motore punteggi e log.
+/// Il log è un file JSONL in sola aggiunta (ogni inserimento, modifica o cancellazione è una riga):
+/// se il PC si spegne si perde al massimo il QSO in corso.
+/// </summary>
+public sealed class ContestSession
+{
+    public ContestDefinition Def { get; }
+    public ScoringEngine Engine { get; }
+    public StationInfo Me { get; }
+    public List<Qso> Log { get; } = new();
+    public List<Qtc> Qtcs { get; } = new();
+    public string FilePath { get; }
+    public ScoreResult Score { get; private set; } = new();
+    readonly Stack<(string op, string json)> _undo = new();
+    long _nextId = 1;
+
+    public event Action? Changed;
+
+    public ContestSession(ContestDefinition def, StationInfo me, CtyDat? cty, string filePath)
+    {
+        Def = def; Me = me; FilePath = filePath;
+        Engine = new ScoringEngine(def, me, cty);
+        if (File.Exists(filePath)) Replay();
+        Rescore();
+    }
+
+    sealed class Rec { public string Op { get; set; } = ""; public Qso? Q { get; set; } public Qtc? T { get; set; } public long Id { get; set; } }
+    static readonly JsonSerializerOptions J = new() { IncludeFields = false };
+
+    void Replay()
+    {
+        foreach (var line in File.ReadLines(FilePath))
+        {
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            Rec? r;
+            try { r = JsonSerializer.Deserialize<Rec>(line, J); } catch { continue; }   // riga troncata da un crash: si salta
+            if (r == null) continue;
+            switch (r.Op)
+            {
+                case "add" when r.Q != null: Log.Add(r.Q); _nextId = Math.Max(_nextId, r.Q.Id + 1); break;
+                case "upd" when r.Q != null: var i = Log.FindIndex(x => x.Id == r.Q.Id); if (i >= 0) Log[i] = r.Q; break;
+                case "del": Log.RemoveAll(x => x.Id == r.Id); break;
+                case "qtc" when r.T != null: Qtcs.Add(r.T); break;
+                case "qtcdel": Qtcs.RemoveAll(x => x.Id == r.Id); break;
+            }
+        }
+    }
+
+    void Append(Rec r)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
+        using var fs = new FileStream(FilePath, FileMode.Append, FileAccess.Write, FileShare.Read);
+        using var w = new StreamWriter(fs);
+        w.WriteLine(JsonSerializer.Serialize(r, J));
+        w.Flush(); fs.Flush(true);
+    }
+
+    public Qso Add(Qso q)
+    {
+        q.Id = _nextId++;
+        Log.Add(q);
+        Append(new Rec { Op = "add", Q = q });
+        _undo.Push(("del", q.Id.ToString()));
+        Rescore();
+        return q;
+    }
+
+    public void Update(Qso q)
+    {
+        var i = Log.FindIndex(x => x.Id == q.Id);
+        if (i < 0) return;
+        _undo.Push(("upd", JsonSerializer.Serialize(Log[i], J)));
+        Log[i] = q;
+        Append(new Rec { Op = "upd", Q = q });
+        Rescore();
+    }
+
+    public void Delete(long id)
+    {
+        var q = Log.FirstOrDefault(x => x.Id == id);
+        if (q == null) return;
+        _undo.Push(("add", JsonSerializer.Serialize(q, J)));
+        Log.Remove(q);
+        Append(new Rec { Op = "del", Id = id });
+        Rescore();
+    }
+
+    public void AddQtc(Qtc t)
+    {
+        t.Id = Qtcs.Count == 0 ? 1 : Qtcs.Max(x => x.Id) + 1;
+        Qtcs.Add(t);
+        Append(new Rec { Op = "qtc", T = t });
+        Rescore();
+    }
+
+    /// <summary>Annulla l'ultima modifica al log.</summary>
+    public bool Undo()
+    {
+        if (_undo.Count == 0) return false;
+        var (op, data) = _undo.Pop();
+        switch (op)
+        {
+            case "del": var id = long.Parse(data); Log.RemoveAll(x => x.Id == id); Append(new Rec { Op = "del", Id = id }); break;
+            case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); break;
+            case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); break;
+        }
+        Rescore();
+        return true;
+    }
+
+    public void Rescore()
+    {
+        Score = Engine.Score(Log, Qtcs);
+        Changed?.Invoke();
+    }
+
+    public int NextSerial(string band)
+    {
+        // VHF IARU: progressivo per banda; altrimenti unico
+        bool perBand = Def.Distance != null;
+        var n = perBand ? Log.Count(q => q.Band == band) : Log.Count;
+        return n + 1;
+    }
+
+    /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud).</summary>
+    public void Backup(string folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder) || !File.Exists(FilePath)) return;
+        try
+        {
+            Directory.CreateDirectory(folder);
+            File.Copy(FilePath, Path.Combine(folder, Path.GetFileName(FilePath)), true);
+        }
+        catch (Exception ex) { Diagnostics.Write("Backup", ex); }
+    }
+}

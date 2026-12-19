@@ -1,0 +1,179 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Globalization;
+using System.Text;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Export;
+
+/// <summary>Opzioni ADIF: dati della stazione e id del contest (CONTEST_ID).</summary>
+public sealed class AdifOptions
+{
+    public string ContestId { get; set; } = "";
+    public string ProgramId { get; set; } = "YA-CONTEST";
+    public string ProgramVersion { get; set; } = "0.1";
+}
+
+/// <summary>Scrittura ADIF 3 (.adi).</summary>
+public static class AdifWriter
+{
+    static readonly Dictionary<string, string> BandNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["160"] = "160m", ["80"] = "80m", ["60"] = "60m", ["40"] = "40m", ["30"] = "30m", ["20"] = "20m", ["17"] = "17m",
+        ["15"] = "15m", ["12"] = "12m", ["10"] = "10m", ["6"] = "6m", ["4"] = "4m", ["2"] = "2m", ["70cm"] = "70cm",
+        ["23cm"] = "23cm", ["13cm"] = "13cm", ["9cm"] = "9cm", ["6cm"] = "6cm", ["3cm"] = "3cm", ["1.2cm"] = "1.25cm",
+    };
+
+    public static string AdifBand(string band) => BandNames.TryGetValue(band, out var b) ? b : band;
+
+    public static string BandFromAdif(string adifBand)
+    {
+        var a = adifBand.Trim().ToLowerInvariant();
+        foreach (var kv in BandNames) if (kv.Value == a) return kv.Key;
+        return a.EndsWith("m") && !a.EndsWith("cm") ? a[..^1] : a;
+    }
+
+    /// <summary>MODE e SUBMODE ADIF.</summary>
+    public static (string Mode, string Submode) AdifMode(Mode m, double khz = 0) => m switch
+    {
+        Mode.CW => ("CW", ""),
+        Mode.SSB => ("SSB", khz > 0 ? (khz < 10000 && !(khz >= 5000 && khz < 5500) ? "LSB" : "USB") : ""),
+        Mode.FM => ("FM", ""),
+        Mode.AM => ("AM", ""),
+        Mode.RTTY => ("RTTY", ""),
+        Mode.PSK => ("PSK", "PSK31"),
+        Mode.FT8 => ("FT8", ""),
+        Mode.FT4 => ("MFSK", "FT4"),
+        _ => ("DATA", ""),
+    };
+
+    static void F(StringBuilder sb, string name, string? value)
+    {
+        if (string.IsNullOrEmpty(value)) return;
+        sb.Append('<').Append(name).Append(':').Append(value!.Length.ToString(CultureInfo.InvariantCulture)).Append('>').Append(value).Append(' ');
+    }
+
+    public static string Write(StationInfo me, AdifOptions o, IEnumerable<Qso> log)
+    {
+        var sb = new StringBuilder();
+        sb.Append("YA-CONTEST ADIF export\r\n");
+        F(sb, "ADIF_VER", "3.1.4"); F(sb, "PROGRAMID", o.ProgramId); F(sb, "PROGRAMVERSION", o.ProgramVersion);
+        F(sb, "CREATED_TIMESTAMP", DateTime.UtcNow.ToString("yyyyMMdd HHmmss", CultureInfo.InvariantCulture));
+        sb.Append("<EOH>\r\n");
+        foreach (var q in log.OrderBy(q => q.TimeUtc).ThenBy(q => q.Id))
+        {
+            F(sb, "CALL", q.Call.ToUpperInvariant());
+            F(sb, "QSO_DATE", q.TimeUtc.ToString("yyyyMMdd", CultureInfo.InvariantCulture));
+            F(sb, "TIME_ON", q.TimeUtc.ToString("HHmmss", CultureInfo.InvariantCulture));
+            F(sb, "BAND", AdifBand(q.Band.Length > 0 ? q.Band : Band.FromKHz(q.FreqKHz)?.Name ?? ""));
+            if (q.FreqKHz > 0) F(sb, "FREQ", (q.FreqKHz / 1000.0).ToString("0.000###", CultureInfo.InvariantCulture));
+            var (mode, sub) = AdifMode(q.Mode, q.FreqKHz);
+            F(sb, "MODE", mode); F(sb, "SUBMODE", sub);
+            F(sb, "RST_SENT", q.SentRst); F(sb, "RST_RCVD", q.RcvdRst);
+            if (q.SentNr > 0) F(sb, "STX", q.SentNr.ToString(CultureInfo.InvariantCulture));
+            var sentStr = q.SentExch.Trim();
+            F(sb, "STX_STRING", sentStr);
+            // ricevuto: numero progressivo (SRX) e stringa completa (SRX_STRING, RST escluso)
+            var rc = q.RcvdExch.Where(x => x.Trim().Length > 0).ToList();
+            if (rc.Count > 0 && rc[0] == q.RcvdRst) rc.RemoveAt(0);
+            var nr = rc.FirstOrDefault(x => x.All(char.IsDigit) && x.Length <= 5 && !(x.Length == 3 && x == q.RcvdRst));
+            if (nr != null && int.TryParse(nr, out var srx)) F(sb, "SRX", srx.ToString(CultureInfo.InvariantCulture));
+            F(sb, "SRX_STRING", string.Join(" ", rc));
+            var grid = rc.FirstOrDefault(x => x.Length >= 4 && Geo.Locator.IsValid(x));
+            F(sb, "GRIDSQUARE", grid?.ToUpperInvariant());
+            if (q.DistanceKm > 0) F(sb, "DISTANCE", q.DistanceKm.ToString(CultureInfo.InvariantCulture));
+            F(sb, "CONTEST_ID", o.ContestId);
+            F(sb, "OPERATOR", q.Operator.Length > 0 ? q.Operator.ToUpperInvariant() : null);
+            F(sb, "STATION_CALLSIGN", (q.Station.Length > 0 ? q.Station : me.Call).ToUpperInvariant());
+            F(sb, "MY_GRIDSQUARE", me.Locator.ToUpperInvariant());
+            if (q.CqZone > 0) F(sb, "CQZ", q.CqZone.ToString(CultureInfo.InvariantCulture));
+            if (q.ItuZone > 0) F(sb, "ITUZ", q.ItuZone.ToString(CultureInfo.InvariantCulture));
+            F(sb, "COMMENT", q.Comment);
+            sb.Append("<EOR>\r\n");
+        }
+        return sb.ToString();
+    }
+}
+
+/// <summary>Lettura ADIF (.adi). Restituisce i record come dizionari e come QSO.</summary>
+public static class AdifReader
+{
+    /// <summary>Record grezzi (nome campo maiuscolo → valore), header escluso.</summary>
+    public static List<Dictionary<string, string>> ParseRecords(string text)
+    {
+        var res = new List<Dictionary<string, string>>();
+        int i = 0;
+        // header: tutto fino a <EOH> se il file non inizia con '<'
+        int eoh = text.IndexOf("<EOH>", StringComparison.OrdinalIgnoreCase);
+        if (eoh >= 0) i = eoh + 5;
+        var cur = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        while (i < text.Length)
+        {
+            int lt = text.IndexOf('<', i);
+            if (lt < 0) break;
+            int gt = text.IndexOf('>', lt);
+            if (gt < 0) break;
+            var tag = text.Substring(lt + 1, gt - lt - 1);
+            i = gt + 1;
+            var parts = tag.Split(':');
+            var name = parts[0].Trim().ToUpperInvariant();
+            if (name == "EOR") { if (cur.Count > 0) res.Add(cur); cur = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); continue; }
+            if (name == "EOH") { cur.Clear(); continue; }
+            if (parts.Length < 2 || !int.TryParse(parts[1], out var len)) continue;
+            len = Math.Min(len, text.Length - i);
+            cur[name] = text.Substring(i, len);
+            i += len;
+        }
+        return res;
+    }
+
+    public static List<Qso> Parse(string text)
+    {
+        var res = new List<Qso>();
+        foreach (var r in ParseRecords(text))
+        {
+            string G(string k) => r.TryGetValue(k, out var v) ? v.Trim() : "";
+            DateTime.TryParseExact(G("QSO_DATE") + G("TIME_ON").PadRight(6, '0').Substring(0, 6), "yyyyMMddHHmmss", CultureInfo.InvariantCulture,
+                DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var ts);
+            double.TryParse(G("FREQ"), NumberStyles.Float, CultureInfo.InvariantCulture, out var mhz);
+            var band = G("BAND").Length > 0 ? AdifWriter.BandFromAdif(G("BAND")) : Band.FromKHz(mhz * 1000)?.Name ?? "";
+            var rcvd = new List<string>();
+            if (G("SRX_STRING").Length > 0) rcvd.AddRange(G("SRX_STRING").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
+            else
+            {
+                if (G("SRX").Length > 0) rcvd.Add(G("SRX"));
+                if (G("GRIDSQUARE").Length > 0) rcvd.Add(G("GRIDSQUARE").ToUpperInvariant());
+            }
+            if (G("RST_RCVD").Length > 0) rcvd.Insert(0, G("RST_RCVD"));
+            var q = new Qso
+            {
+                TimeUtc = DateTime.SpecifyKind(ts, DateTimeKind.Utc),
+                FreqKHz = mhz * 1000,
+                Band = band,
+                Mode = MapMode(G("MODE"), G("SUBMODE")),
+                Call = G("CALL").ToUpperInvariant(),
+                SentRst = G("RST_SENT"),
+                RcvdRst = G("RST_RCVD"),
+                SentExch = G("STX_STRING"),
+                SentNr = int.TryParse(G("STX"), out var stx) ? stx : 0,
+                RcvdExch = rcvd.ToArray(),
+                Operator = G("OPERATOR"),
+                Comment = G("COMMENT"),
+                Station = G("STATION_CALLSIGN"),
+                DistanceKm = int.TryParse(G("DISTANCE"), out var d) ? d : 0,
+            };
+            res.Add(q);
+        }
+        return res;
+    }
+
+    public static Mode MapMode(string mode, string sub)
+    {
+        var m = mode.ToUpperInvariant(); var s = sub.ToUpperInvariant();
+        if (m == "MFSK" && s == "FT4") return Mode.FT4;
+        return m switch
+        {
+            "CW" => Mode.CW, "SSB" or "USB" or "LSB" => Mode.SSB, "FM" => Mode.FM, "AM" => Mode.AM, "RTTY" => Mode.RTTY,
+            "PSK" or "PSK31" or "PSK63" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => Mode.DIGI,
+        };
+    }
+}

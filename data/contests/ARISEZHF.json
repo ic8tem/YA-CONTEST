@@ -1,0 +1,89 @@
+{
+ "id": "ARISEZHF",
+ "name": "Contest delle Sezioni ARI HF",
+ "cabrillo": "ARI-SEZIONI",
+ "sponsor": "ARI",
+ "rulesUrl": "https://contest.ari.it/hf_web/index_hf.php",
+ "rulesVersion": "2026 · dal PDF fornito dall'utente",
+ "when": "secondo weekend completo di giugno, 12:00–11:59Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "dupe": "bandmode",
+ "sent": {
+  "*": [
+   "rst",
+   "asc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "asc",
+    "kind": "asc",
+    "label": "Sezione ASC",
+    "list": "asc"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "band": [
+     "40"
+    ]
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "band": [
+     "80",
+     "20"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "band": [
+     "160",
+     "15"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "band": [
+     "10"
+    ]
+   },
+   "points": 4
+  }
+ ],
+ "mults": [
+  {
+   "id": "asc",
+   "source": "rcvd:asc",
+   "per": "bandmode",
+   "label": "Sezione"
+  }
+ ],
+ "notes": "Solo soci ARI e QSO con stazioni I* dall'Italia.",
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ]
+}

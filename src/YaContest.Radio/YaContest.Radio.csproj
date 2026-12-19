@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <RootNamespace>YaContest.Radio</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="System.IO.Ports" Version="8.0.0" /><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
+</Project>

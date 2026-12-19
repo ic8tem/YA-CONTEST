@@ -1,0 +1,93 @@
+{
+ "id": "ARRLRTTY",
+ "name": "ARRL RTTY Roundup",
+ "cabrillo": "ARRL-RTTY",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/RTTY-RU-Rules.pdf",
+ "rulesVersion": "v3.0b · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "primo weekend completo di gennaio, 30 h (max 24 per SO)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "W/VE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "st",
+    "kind": "state",
+    "label": "Stato/Prov.",
+    "list": "us_states_ve"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "st",
+   "source": "rcvd:st",
+   "per": "contest",
+   "label": "Stato/Prov.",
+   "when": {
+    "his": "W/VE"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "DXCC",
+   "when": {
+    "his": "!W/VE"
+   }
+  }
+ ],
+ "dupe": "band"
+}

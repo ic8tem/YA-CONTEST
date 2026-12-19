@@ -1,0 +1,146 @@
+{
+ "id": "RDXC",
+ "name": "Russian DX Contest",
+ "cabrillo": "RDXC",
+ "sponsor": "SRR",
+ "rulesUrl": "https://www.rdxc.org/rules_eng",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "terzo weekend di marzo, 12:00–11:59Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "RU": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9",
+    "R1FJ",
+    "R1MV"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "RU": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "RU": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "obl",
+    "kind": "text",
+    "label": "Oblast"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny",
+    "his": "RU",
+    "my": "RU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "RU",
+    "my": "RU"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "RU",
+    "my": "!RU"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  },
+  {
+   "id": "wae",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "WAE",
+   "regex": "^(IG9|IT9|GM/s|JW/b|TA1|4U1V)$"
+  },
+  {
+   "id": "obl",
+   "source": "rcvd:obl",
+   "per": "band",
+   "label": "Oblast",
+   "when": {
+    "his": "RU"
+   }
+  }
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ]
+}

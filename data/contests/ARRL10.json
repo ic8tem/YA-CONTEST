@@ -1,0 +1,100 @@
+{
+ "id": "ARRL10",
+ "name": "ARRL 10-Meter",
+ "cabrillo": "ARRL-10",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://www.arrl.org/10-meter",
+ "rulesVersion": "v2.0 2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "secondo weekend completo di dicembre, max 36 h",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "10"
+ ],
+ "dupe": "mode",
+ "stationTypes": {
+  "W/VE/XE": {
+   "countries": [
+    "K",
+    "VE",
+    "XE",
+    "KH6",
+    "KL7"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE/XE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "W/VE/XE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "st",
+    "kind": "state",
+    "label": "Stato/Prov."
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "st",
+   "source": "rcvd:st",
+   "per": "mode",
+   "label": "Stato",
+   "when": {
+    "his": "W/VE/XE"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "mode",
+   "label": "DXCC",
+   "when": {
+    "his": "!W/VE/XE"
+   }
+  }
+ ]
+}

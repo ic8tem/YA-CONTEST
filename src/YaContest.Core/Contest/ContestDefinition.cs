@@ -1,0 +1,172 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace YaContest.Core.Contest;
+
+/// <summary>
+/// Definizione di un contest, letta da un file JSON in data/contests.
+/// Il motore punteggi (ScoringEngine) è generico: tutte le regole stanno qui.
+/// </summary>
+public sealed class ContestDefinition
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Cabrillo { get; set; } = "";
+    public string Sponsor { get; set; } = "";
+    public string RulesUrl { get; set; } = "";
+    public string RulesVersion { get; set; } = "";
+    /// <summary>Regola della data, testo libero per il calendario (es. "ultimo weekend completo di novembre").</summary>
+    public string When { get; set; } = "";
+    public List<string> Modes { get; set; } = new();
+    public List<string> Bands { get; set; } = new();
+    /// <summary>band | bandmode | mode | contest</summary>
+    public string Dupe { get; set; } = "band";
+    /// <summary>Tipi di stazione usati nelle regole (es. "W/VE", "IT", "RU", "EU", "ISLAND").</summary>
+    public Dictionary<string, StationType> StationTypes { get; set; } = new();
+    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, cqzone, ituzone, locator, locator4, section, power, text:XYZ, iota, year.</summary>
+    public Dictionary<string, List<string>> Sent { get; set; } = new() { ["*"] = new() { "rst", "serial" } };
+    /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
+    public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
+    /// <summary>Regole dei punti: vale la prima che corrisponde.</summary>
+    public List<PointRule> Points { get; set; } = new();
+    /// <summary>Punti a distanza (VHF, Stew Perry): se presente sostituisce Points.</summary>
+    public DistanceRule? Distance { get; set; }
+    /// <summary>Fattori che moltiplicano i punti del singolo QSO (es. ×2 se l'altro è QRP).</summary>
+    public List<FactorRule> PointFactors { get; set; } = new();
+    public List<MultRule> Mults { get; set; } = new();
+    /// <summary>Bonus una tantum (es. IAC: primo QSO con un quadrato italiano).</summary>
+    public List<BonusRule> Bonuses { get; set; } = new();
+    /// <summary>pointsTimesMults | sumPoints | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents</summary>
+    public string Score { get; set; } = "pointsTimesMults";
+    /// <summary>Fattore finale in base alla mia potenza (Stew Perry): "LOW" → 1.5, "QRP" → 3.</summary>
+    public Dictionary<string, double> PowerScoreFactor { get; set; } = new();
+    public QtcRule? Qtc { get; set; }
+    /// <summary>cabrillo | edi | adif</summary>
+    public string LogFormat { get; set; } = "cabrillo";
+    public string Notes { get; set; } = "";
+
+    public List<string> SentFor(string myType) => Sent.TryGetValue(myType, out var l) ? l : Sent.GetValueOrDefault("*") ?? new();
+
+    public List<ExchangeField> RcvdFor(IEnumerable<string> hisTypes)
+    {
+        foreach (var t in hisTypes) if (Rcvd.TryGetValue(t, out var l)) return l;
+        return Rcvd.GetValueOrDefault("*") ?? new() { new ExchangeField { Id = "rst", Kind = "rst" }, new ExchangeField { Id = "nr", Kind = "serial" } };
+    }
+
+    static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true,
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    };
+
+    public static ContestDefinition FromJson(string json) => JsonSerializer.Deserialize<ContestDefinition>(json, Json) ?? throw new InvalidDataException("Definizione vuota");
+    public string ToJson() => JsonSerializer.Serialize(this, Json);
+
+    public static List<ContestDefinition> LoadFolder(string dir)
+    {
+        var list = new List<ContestDefinition>();
+        if (!Directory.Exists(dir)) return list;
+        foreach (var f in Directory.GetFiles(dir, "*.json").OrderBy(x => x))
+        {
+            try { list.Add(FromJson(File.ReadAllText(f))); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"{f}: {ex.Message}"); }
+        }
+        return list;
+    }
+}
+
+/// <summary>Un tipo di stazione: vale se il paese (prefisso cty principale) o il continente corrispondono, o se un campo ricevuto rispetta un'espressione.</summary>
+public sealed class StationType
+{
+    public List<string> Countries { get; set; } = new();
+    public List<string> Continents { get; set; } = new();
+    /// <summary>Campo ricevuto e regex che deve rispettare (solo per la stazione corrispondente).</summary>
+    public string? Field { get; set; }
+    public string? Regex { get; set; }
+    /// <summary>Suffissi del nominativo (es. "/MM").</summary>
+    public List<string> CallSuffixes { get; set; } = new();
+}
+
+public sealed class ExchangeField
+{
+    public string Id { get; set; } = "";
+    public string Label { get; set; } = "";
+    /// <summary>rst | serial | cqzone | ituzone | locator | locator4 | section | state | province | asc | iota | power | year | text | number | qth</summary>
+    public string Kind { get; set; } = "text";
+    /// <summary>Nome di un elenco di valori ammessi (es. "it_prov", "asc", "arrl_sections").</summary>
+    public string? List { get; set; }
+    public bool Optional { get; set; }
+}
+
+public sealed class Condition
+{
+    /// <summary>Tipo della mia stazione (prefisso "!" = non).</summary>
+    public string? My { get; set; }
+    /// <summary>Tipo della stazione corrispondente.</summary>
+    public string? His { get; set; }
+    /// <summary>sameCountry | sameContinent | otherContinent | sameCqZone | sameItuZone | naNa | sameIota | any</summary>
+    public string? Rel { get; set; }
+    public List<string>? Band { get; set; }
+    public List<string>? Mode { get; set; }
+}
+
+public sealed class PointRule
+{
+    public Condition When { get; set; } = new();
+    public int Points { get; set; }
+}
+
+public sealed class FactorRule
+{
+    public Condition When { get; set; } = new();
+    public double Factor { get; set; } = 1;
+}
+
+public sealed class DistanceRule
+{
+    /// <summary>iaru (km da centri, 111,2 km/°, tronca +1) | stew (1 + 1 ogni 500 km tra quadrati a 4 car.) | locator4</summary>
+    public string Method { get; set; } = "iaru";
+    /// <summary>Fattore per banda (IAC ≥2,3 GHz, Contest Sezioni V-U-SHF).</summary>
+    public Dictionary<string, double> BandFactor { get; set; } = new();
+    /// <summary>Punti per un QSO nello stesso quadrato grande (MGM 50/70: 50).</summary>
+    public int? SameSquarePoints { get; set; }
+}
+
+public sealed class MultRule
+{
+    public string Id { get; set; } = "";
+    public string Label { get; set; } = "";
+    /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea</summary>
+    public string Source { get; set; } = "dxcc";
+    /// <summary>band | bandmode | mode | contest</summary>
+    public string Per { get; set; } = "band";
+    public Condition? When { get; set; }
+    /// <summary>Peso del moltiplicatore per banda (WAE: 80→4, 40→3, altre→2). Chiave "*" = default.</summary>
+    public Dictionary<string, double> BandWeight { get; set; } = new();
+    /// <summary>Valori esclusi (es. "I", "IS" per gli italiani in ARI DX).</summary>
+    public List<string> Exclude { get; set; } = new();
+    /// <summary>Regex che il valore deve rispettare per contare (es. solo numeri per le zone IARU).</summary>
+    public string? Regex { get; set; }
+}
+
+public sealed class BonusRule
+{
+    public string Label { get; set; } = "";
+    /// <summary>Come nei moltiplicatori: locator4, rcvd:campo...</summary>
+    public string Source { get; set; } = "locator4";
+    public Dictionary<string, int> Values { get; set; } = new();
+    public Condition? When { get; set; }
+}
+
+public sealed class QtcRule
+{
+    public bool Enabled { get; set; } = true;
+    public int MaxPerStation { get; set; } = 10;
+    /// <summary>euFromDx (CW/SSB: solo i non europei li inviano agli europei) | anyOtherContinent (RTTY)</summary>
+    public string Direction { get; set; } = "euFromDx";
+}

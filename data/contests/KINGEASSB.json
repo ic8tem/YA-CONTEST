@@ -1,0 +1,111 @@
+{
+ "id": "KINGEASSB",
+ "name": "S.M. El Rey de España SSB",
+ "cabrillo": "EA-MAJESTAD-SSB",
+ "sponsor": "URE",
+ "rulesUrl": "https://concursos.ure.es/en/s-m-el-rey-de-espana-ssb/bases/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "CW terzo weekend completo di maggio, SSB quarto weekend completo di giugno",
+ "modes": [
+  "SSB"
+ ],
+ "stationTypes": {
+  "EA": {
+   "countries": [
+    "EA",
+    "EA6",
+    "EA8",
+    "EA9"
+   ]
+  }
+ },
+ "sent": {
+  "EA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "EA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia EA"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "EA",
+    "my": "EA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "EA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "EA"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Entità"
+  },
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia",
+   "when": {
+    "his": "EA"
+   }
+  }
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band"
+}

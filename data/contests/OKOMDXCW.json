@@ -1,0 +1,119 @@
+{
+ "id": "OKOMDXCW",
+ "name": "OK/OM DX Contest CW",
+ "cabrillo": "OK-OM-DX",
+ "sponsor": "CRK",
+ "rulesUrl": "http://okomdx.crk.cz/index.php?page=CW-rules-english",
+ "rulesVersion": "dalla scheda WA7BNM fornita dall'utente · da verificare",
+ "when": "secondo weekend completo di novembre, 12:00–12:00Z",
+ "stationTypes": {
+  "OKOM": {
+   "countries": [
+    "OK",
+    "OM"
+   ]
+  }
+ },
+ "sent": {
+  "OKOM": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "OKOM": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "okres",
+    "kind": "text",
+    "label": "Okres"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "OKOM",
+    "my": "!OKOM"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry",
+    "my": "OKOM"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "okres",
+   "source": "rcvd:okres",
+   "per": "band",
+   "label": "Okres",
+   "when": {
+    "his": "OKOM"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "my": "OKOM"
+   }
+  }
+ ],
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band"
+}

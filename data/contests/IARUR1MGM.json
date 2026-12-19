@@ -1,0 +1,52 @@
+{
+ "id": "IARUR1MGM",
+ "name": "IARU R1 50/70 MHz MGM",
+ "cabrillo": "IARU-R1-MGM",
+ "sponsor": "IARU R1",
+ "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf",
+ "rulesVersion": "VHF Handbook 10.03 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "50 MHz 3° sab. aprile, 70 MHz 3° sab. maggio",
+ "modes": [
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "locator4",
+  "sameSquarePoints": 50
+ },
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato"
+  }
+ ],
+ "logFormat": "adif",
+ "dupe": "band"
+}

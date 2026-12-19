@@ -1,0 +1,68 @@
+{
+ "id": "MQC144",
+ "name": "Contest MQC 144 MHz",
+ "cabrillo": "MQC",
+ "sponsor": "ARI",
+ "rulesUrl": "https://contest.ari.it/rules/regolamentomqc2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "mode",
+ "stationTypes": {
+  "QRP": {
+   "field": "cls",
+   "regex": "^QRP$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator",
+   "text:QRO"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "cls",
+    "kind": "text",
+    "label": "QRP/QRO"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "his": "QRP"
+   },
+   "factor": 2
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Se la mia stazione è QRP impostare la potenza ≤5 W: il raddoppio vale per tutti i QSO (da configurare)."
+}

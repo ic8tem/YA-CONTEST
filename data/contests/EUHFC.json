@@ -1,0 +1,59 @@
+{
+ "id": "EUHFC",
+ "name": "European HF Championship",
+ "cabrillo": "EUHFC",
+ "sponsor": "SRJ",
+ "rulesUrl": "",
+ "rulesVersion": "DA VERIFICARE (sito non raggiungibile il 2026-12-19)",
+ "when": "primo sabato di agosto, 12:00–23:59Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "dupe": "bandmode",
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "text:YY"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "yr",
+    "kind": "number",
+    "label": "Anno licenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "yr",
+   "source": "rcvd:yr",
+   "per": "band",
+   "label": "Anno"
+  }
+ ],
+ "notes": "Regole ricostruite a memoria: da verificare."
+}

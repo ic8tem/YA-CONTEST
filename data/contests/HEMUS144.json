@@ -1,0 +1,49 @@
+{
+ "id": "HEMUS144",
+ "name": "Hemus VHF 144 MHz",
+ "cabrillo": "HEMUS144",
+ "sponsor": "",
+ "rulesUrl": "https://contest.ari.it/regolamenti.php",
+ "rulesVersion": "dalla scheda WA7BNM fornita dall'utente",
+ "when": "1° dom. di agosto 06:00–13:59Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "contest",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi"
+}

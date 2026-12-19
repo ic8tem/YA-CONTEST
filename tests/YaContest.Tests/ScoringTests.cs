@@ -1,0 +1,119 @@
+// YA-CONTEST — GPL-3.0-or-later
+using YaContest.Core.Contest;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+using Xunit;
+
+public class ScoringTests
+{
+    static readonly string Root = FindRoot();
+    static string FindRoot() { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; }
+    static readonly CtyDat Cty = CtyDat.Load(Path.Combine(Root, "data", "cty.dat"));
+    static ContestDefinition Def(string id) => ContestDefinition.FromJson(File.ReadAllText(Path.Combine(Root, "data", "contests", id + ".json")));
+    static Qso Q(string call, string band, Mode m, params string[] x) => new() { Call = call, Band = band, Mode = m, RcvdExch = x, TimeUtc = DateTime.UtcNow.AddSeconds(_t++) };
+    static int _t;
+
+    [Fact] public void Cty_Basics()
+    {
+        Assert.Equal("I", Cty.Lookup("IK8ABC")!.Entity.MainPrefix);
+        Assert.Equal("OH", Cty.Lookup("OH2BH")!.Entity.MainPrefix);
+        Assert.Equal("EU", Cty.Lookup("DL1ABC")!.Continent);
+        Assert.Equal("K", Cty.Lookup("W1AW")!.Entity.MainPrefix);
+        Assert.Equal("NA", Cty.Lookup("VE3ABC")!.Continent);
+    }
+
+    [Fact] public void Locator_Iaru()
+    {
+        Assert.True(Locator.IsValid("JN70FQ")); Assert.True(Locator.IsValid("IO91GI44")); Assert.False(Locator.IsValid("JO50P"));
+        int km = Locator.IaruKm("JN70FQ", "JN86AW");
+        Assert.InRange(km, 650, 760);
+        Assert.Equal(1, Locator.IaruKm("JN70FQ", "JN70FQ"));
+    }
+
+    [Fact] public void Wpx_Prefixes()
+    {
+        Assert.Equal("N8", Wpx.Prefix("N8BJQ")); Assert.Equal("WD8", Wpx.Prefix("WD8ABC")); Assert.Equal("HG19", Wpx.Prefix("HG19ABC"));
+        Assert.Equal("PA0", Wpx.Prefix("PA/N8BJQ")); Assert.Equal("XE0", Wpx.Prefix("XEFTJW")); Assert.Equal("N8", Wpx.Prefix("N8BJQ/P"));
+    }
+
+    [Fact] public void CqWw_Points_And_Mults()
+    {
+        var e = new ScoringEngine(Def("CQWWCW"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var log = new List<Qso> { Q("DL1ABC", "20", Mode.CW, "599", "14"), Q("K3XYZ", "20", Mode.CW, "599", "05"), Q("I2XYZ", "20", Mode.CW, "599", "15"), Q("DL1ABC", "20", Mode.CW, "599", "14"), Q("DL1ABC", "40", Mode.CW, "599", "14") };
+        var r = e.Score(log);
+        Assert.Equal(1, r.Dupes); Assert.Equal(4, r.Qsos);
+        Assert.Equal(1 + 3 + 0 + 1, r.Points);
+        // zone 14,5,15 su 20 + 14 su 40 = 4; paesi DL,K,I su 20 + DL su 40 = 4
+        Assert.Equal(8, r.Mults);
+        Assert.Equal(5 * 8, r.Score);
+    }
+
+    [Fact] public void Wpx_LowBandDoubling()
+    {
+        var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var r = e.Score(new[] { Q("K3XYZ", "40", Mode.CW, "599", "1"), Q("K3XYZ", "20", Mode.CW, "599", "2"), Q("DL1ABC", "80", Mode.CW, "599", "3"), Q("I2XYZ", "20", Mode.CW, "599", "4") });
+        Assert.Equal(6 + 3 + 2 + 1, r.Points);
+        Assert.Equal(3, r.Mults); // K3, DL1, I2
+    }
+
+    [Fact] public void Wae_Weights_And_Qtc()
+    {
+        var e = new ScoringEngine(Def("WAECW"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var r = e.Score(new[] { Q("W1ABC", "80", Mode.CW, "599", "1"), Q("K3ABC", "80", Mode.CW, "599", "2"), Q("JA1ABC", "20", Mode.CW, "599", "3"), Q("DL1ABC", "20", Mode.CW, "599", "4") },
+            new[] { new Qtc(), new Qtc(), new Qtc() });
+        // W1 e K3 sono aree diverse sugli 80 (×4 ciascuna), JA1 sui 20 (×2); DL non vale per un europeo
+        Assert.Equal(4 + 4 + 2, r.Mults);
+        Assert.Equal((3 + 3) * 10, r.Score);
+    }
+
+    [Fact] public void Vhf_Distance_Sum()
+    {
+        var e = new ScoringEngine(Def("IARUR1VHF"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+        var r = e.Score(new[] { Q("9A5ABC", "2", Mode.SSB, "59", "001", "JN86AW"), Q("S50ABC", "2", Mode.SSB, "59", "002", "JN76HD") });
+        Assert.Equal(Locator.IaruKm("JN70FQ", "JN86AW") + Locator.IaruKm("JN70FQ", "JN76HD"), r.Score);
+    }
+
+    [Fact] public void Iac_Bonus_Once()
+    {
+        var e = new ScoringEngine(Def("IAC"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+        var r = e.Score(new[] { Q("IZ8AAA", "2", Mode.SSB, "59", "JN70DT"), Q("IZ8BBB", "2", Mode.SSB, "59", "JN70EE") });
+        Assert.Equal(Locator.IaruKm("JN70FQ", "JN70DT") + Locator.IaruKm("JN70FQ", "JN70EE") + 1000, r.Score);
+    }
+
+    [Fact] public void Ari4080_ModePoints_And_Mults()
+    {
+        var e = new ScoringEngine(Def("ARI4080"), new StationInfo { Call = "IK8ABC", Section = "SA" }, Cty);
+        var r = e.Score(new[] { Q("IK2ABC", "40", Mode.CW, "599", "MI"), Q("IK2ABC", "40", Mode.SSB, "59", "MI"), Q("IK2ABC", "40", Mode.RTTY, "599", "MI"), Q("IK2ABC", "40", Mode.CW, "599", "MI") });
+        Assert.Equal(1, r.Dupes);
+        Assert.Equal(3 + 1 + 2, r.Points);
+        Assert.Equal(3, r.Mults);
+    }
+
+    [Fact] public void Iaru_Hq_And_Zones()
+    {
+        var e = new ScoringEngine(Def("IARUHF"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var r = e.Score(new[] { Q("DL1ABC", "20", Mode.CW, "599", "28"), Q("DA0HQ", "20", Mode.CW, "599", "DARC"), Q("K3XYZ", "20", Mode.CW, "599", "8") });
+        Assert.Equal(1 + 1 + 5, r.Points);
+        Assert.Equal(3, r.Mults);
+    }
+
+    [Fact] public void Evaluate_Dupe_And_NewMult()
+    {
+        var e = new ScoringEngine(Def("CQWWCW"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+        var log = new List<Qso> { Q("DL1ABC", "20", Mode.CW, "599", "14") };
+        e.Score(log);
+        var ev = e.Evaluate(Q("DL1ABC", "20", Mode.CW, "599", "14"), log);
+        Assert.True(ev.IsDupe);
+        var ev2 = e.Evaluate(Q("OH2BH", "20", Mode.CW, "599", "15"), log);
+        Assert.False(ev2.IsDupe); Assert.Contains(ev2.NewMults, m => m.Contains("15"));
+        Assert.Equal("dupe", e.Evaluate(Q("DL1ABC", "20", Mode.CW), log).BandStatus["20"]);
+        Assert.Equal("599 15", e.SentExchange(1, Mode.CW));
+    }
+
+    [Fact] public void All_Definitions_Load()
+    {
+        var all = ContestDefinition.LoadFolder(Path.Combine(Root, "data", "contests"));
+        Assert.True(all.Count >= 40);
+        foreach (var d in all) { var e = new ScoringEngine(d, new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty); e.Score(Array.Empty<Qso>()); }
+    }
+}

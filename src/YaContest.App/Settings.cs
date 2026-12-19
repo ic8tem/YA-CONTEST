@@ -1,0 +1,122 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Text.Json;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+/// <summary>Un unico profilo di configurazione, salvato in JSON ed esportabile.</summary>
+public sealed class Settings
+{
+    public static string ConfigDir
+    {
+        get
+        {
+            var portable = Path.Combine(AppContext.BaseDirectory, "portable.txt");
+            if (File.Exists(portable)) return Path.Combine(AppContext.BaseDirectory, "profilo");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YA-CONTEST");
+        }
+    }
+    public static string LogDir => Path.Combine(ConfigDir, "log");
+    static string FilePath => Path.Combine(ConfigDir, "impostazioni.json");
+
+    public StationInfo Station { get; set; } = new();
+    public string Theme { get; set; } = "dark";
+    public string Language { get; set; } = "it";
+    public string EnterMode { get; set; } = "esm";   // esm | ct
+    public string LastContest { get; set; } = "CQWWCW";
+    public string LastLogFile { get; set; } = "";
+    public int RunSerial { get; set; } = 1;
+    public string Category { get; set; } = "SINGLE-OP ALL HIGH";
+
+    // Radio
+    public string RigType { get; set; } = "none";   // none | hamlib | rigctld
+    public int HamlibModel { get; set; } = 1;
+    public string RigPort { get; set; } = "";
+    public int RigBaud { get; set; } = 19200;
+    public bool RigShareThroughBridge { get; set; } = true;
+    public string RigctldHost { get; set; } = "127.0.0.1:4532";
+    public string PttMethod { get; set; } = "cat";  // cat | dtr | rts | vox
+    public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
+    public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
+    public int CwWpm { get; set; } = 28;
+    public string RttyTx { get; set; } = "afsk";    // afsk | fsk-dtr | fsk-rts | fsk-uart
+    public string RttyFskPort { get; set; } = "";
+    public int RttyMark { get; set; } = 2125;
+    public int RttyShift { get; set; } = 170;
+    public int AudioInDevice { get; set; } = -1;
+    public int AudioOutDevice { get; set; } = -1;
+    public string HamlibPath { get; set; } = "";
+
+    // Rotori
+    public string RotorType { get; set; } = "none"; // none | hamlib | gs232 | spid | easycomm | prosistel | pstrotator
+    public int RotorHamlibModel { get; set; } = 1;
+    public string RotorPort { get; set; } = "";
+    public string RotorHost { get; set; } = "127.0.0.1:12000";
+
+    // Rete
+    public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";
+    public bool ClusterAutoConnect { get; set; }
+    public bool N1mmUdp { get; set; } = true;
+    public string N1mmUdpTarget { get; set; } = "127.0.0.1:12060";
+    public bool WsjtxUdp { get; set; } = true;
+    public int WsjtxPort { get; set; } = 2237;
+    public bool ScoreUpload { get; set; }
+    public int ScoreUploadMinutes { get; set; } = 5;
+    public List<string> ScoreServers { get; set; } = new() { "https://contestonlinescore.com/post/" };
+    public string BackupFolder { get; set; } = "";
+
+    // Macro: chiave "CW.F1" → testo
+    public Dictionary<string, string> Macros { get; set; } = new();
+    // Messaggi vocali: "F1" → percorso WAV, etichetta, testo
+    public Dictionary<string, VoiceMessage> Voice { get; set; } = new();
+
+    public static Settings Load()
+    {
+        try
+        {
+            if (File.Exists(FilePath))
+            {
+                var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath), Opts) ?? new Settings();
+                s.FillDefaults(); return s;
+            }
+        }
+        catch (Exception ex) { Diagnostics.Write("Lettura impostazioni", ex); }
+        var d = new Settings(); d.FillDefaults(); return d;
+    }
+
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(ConfigDir);
+            var tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Opts));
+            File.Move(tmp, FilePath, true);
+        }
+        catch (Exception ex) { Diagnostics.Write("Salvataggio impostazioni", ex); }
+    }
+
+    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+
+    void FillDefaults()
+    {
+        void D(string k, string v) { if (!Macros.ContainsKey(k)) Macros[k] = v; }
+        // Run (CW / RTTY) — variabili come N1MM: * mio call, ! suo call, # progressivo, {EXCH} scambio
+        D("CW.F1", "CQ TEST * * TEST"); D("CW.F2", "{EXCH}"); D("CW.F3", "TU *"); D("CW.F4", "*"); D("CW.F5", "!");
+        D("CW.F6", "QSO B4"); D("CW.F7", "?"); D("CW.F8", "AGN"); D("CW.F9", "NR?"); D("CW.F10", "{SPOT}"); D("CW.F11", "{WIPE}"); D("CW.F12", "QRZ? *");
+        D("RTTY.F1", "CQ TEST * * TEST"); D("RTTY.F2", "! {EXCH} {EXCH} !"); D("RTTY.F3", "TU * TEST"); D("RTTY.F4", "* *"); D("RTTY.F5", "!");
+        D("RTTY.F6", "QSO B4 TU"); D("RTTY.F7", "AGN?"); D("RTTY.F8", "AGN AGN"); D("RTTY.F9", "NR? NR?"); D("RTTY.F10", "QRV QTC?"); D("RTTY.F11", "{WIPE}"); D("RTTY.F12", "QRZ? *");
+        string[] labels = { "CQ", "Scambio", "TU", "Mio call", "Suo call", "QSO B4", "?", "AGN", "NR?", "Spot", "Wipe", "QRZ" };
+        for (int i = 1; i <= 12; i++)
+            if (!Voice.ContainsKey($"F{i}")) Voice[$"F{i}"] = new VoiceMessage { Label = labels[i - 1] };
+    }
+}
+
+public sealed class VoiceMessage
+{
+    public string Label { get; set; } = "";
+    public string Text { get; set; } = "";
+    public string WavPath { get; set; } = "";
+    /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
+    public bool Composed { get; set; }
+}

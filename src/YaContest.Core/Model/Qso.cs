@@ -1,0 +1,101 @@
+// YA-CONTEST — GPL-3.0-or-later
+namespace YaContest.Core.Model;
+
+/// <summary>Modo operativo come lo intende un contest.</summary>
+public enum Mode { CW, SSB, FM, AM, RTTY, PSK, FT8, FT4, DIGI }
+
+/// <summary>Una banda radioamatoriale, identificata dal nome usato nei log (es. "20", "2m").</summary>
+public sealed record Band(string Name, double LowKHz, double HighKHz, string CabrilloFreq)
+{
+    public static readonly Band[] All =
+    {
+        new("160", 1800, 2000, "1800"), new("80", 3500, 4000, "3500"), new("60", 5250, 5450, "5000"),
+        new("40", 7000, 7300, "7000"), new("30", 10100, 10150, "10000"), new("20", 14000, 14350, "14000"),
+        new("17", 18068, 18168, "18000"), new("15", 21000, 21450, "21000"), new("12", 24890, 24990, "24000"),
+        new("10", 28000, 29700, "28000"), new("6", 50000, 54000, "50"), new("4", 70000, 70500, "70"),
+        new("2", 144000, 148000, "144"), new("70cm", 420000, 450000, "432"), new("23cm", 1240000, 1300000, "1.2G"),
+        new("13cm", 2300000, 2450000, "2.3G"), new("9cm", 3300000, 3500000, "3.4G"), new("6cm", 5650000, 5925000, "5.7G"),
+        new("3cm", 10000000, 10500000, "10G"), new("1.2cm", 24000000, 24250000, "24G"), new("6mm", 47000000, 47200000, "47G"),
+    };
+
+    public static Band? FromKHz(double khz) => All.FirstOrDefault(b => khz >= b.LowKHz && khz <= b.HighKHz);
+    public static Band? FromName(string name) => All.FirstOrDefault(b => string.Equals(b.Name, name, StringComparison.OrdinalIgnoreCase));
+    public override string ToString() => Name;
+}
+
+/// <summary>Un collegamento nel log.</summary>
+public sealed class Qso
+{
+    public long Id { get; set; }
+    public DateTime TimeUtc { get; set; }
+    public double FreqKHz { get; set; }
+    public string Band { get; set; } = "";
+    public Mode Mode { get; set; }
+    public string Call { get; set; } = "";
+    public string SentRst { get; set; } = "";
+    public string SentExch { get; set; } = "";
+    public string RcvdRst { get; set; } = "";
+    /// <summary>Scambio ricevuto, campo per campo (es. ["15"] per CQ WW, ["JN70FQ"] per VHF).</summary>
+    public string[] RcvdExch { get; set; } = Array.Empty<string>();
+    public int SentNr { get; set; }
+    public string Operator { get; set; } = "";
+    public int Radio { get; set; } = 1;
+    public bool IsRun { get; set; }
+    public string Comment { get; set; } = "";
+    /// <summary>Nominativo della stazione di questa riga di log, per i log multi-op.</summary>
+    public string Station { get; set; } = "";
+
+    // Calcolati dal motore punteggi
+    public int Points { get; set; }
+    public bool IsDupe { get; set; }
+    public List<string> NewMults { get; } = new();
+    public string Country { get; set; } = "";
+    public string Continent { get; set; } = "";
+    public int CqZone { get; set; }
+    public int ItuZone { get; set; }
+    public int DistanceKm { get; set; }
+
+    public string Exch(int i) => i < RcvdExch.Length ? RcvdExch[i] : "";
+}
+
+/// <summary>Un QTC del WAE: un QSO già fatto, passato a un'altra stazione.</summary>
+public sealed class Qtc
+{
+    public long Id { get; set; }
+    public DateTime TimeUtc { get; set; }
+    public string Band { get; set; } = "";
+    public Mode Mode { get; set; }
+    /// <summary>Stazione che riceve il QTC.</summary>
+    public string ReceiverCall { get; set; } = "";
+    /// <summary>Stazione che invia il QTC.</summary>
+    public string SenderCall { get; set; } = "";
+    /// <summary>Gruppo "serie/numero", es. "12/7".</summary>
+    public string Group { get; set; } = "";
+    public string QsoTime { get; set; } = "";   // hhmm
+    public string QsoCall { get; set; } = "";
+    public string QsoNr { get; set; } = "";
+    public bool Sent { get; set; }
+}
+
+/// <summary>Dati della propria stazione.</summary>
+public sealed class StationInfo
+{
+    public string Call { get; set; } = "";
+    public string Locator { get; set; } = "";
+    public int CqZone { get; set; }
+    public int ItuZone { get; set; }
+    public string Section { get; set; } = "";     // ARRL/RAC, codice ASC ARI, provincia...
+    public string State { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string Club { get; set; } = "";
+    public string Address { get; set; } = "";
+    public string Operators { get; set; } = "";
+    public double PowerW { get; set; } = 100;
+    public string Antenna { get; set; } = "";
+    /// <summary>Paese DXCC e continente, ricavati dal nominativo con cty.dat.</summary>
+    public string Country { get; set; } = "";
+    public string Continent { get; set; } = "";
+    public bool IsIsland { get; set; }
+    public string IotaRef { get; set; } = "";
+}

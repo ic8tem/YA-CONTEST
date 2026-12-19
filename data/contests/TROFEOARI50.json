@@ -1,0 +1,49 @@
+{
+ "id": "TROFEOARI50",
+ "name": "Trofeo ARI 50 MHz",
+ "cabrillo": "TROFEOARI50",
+ "sponsor": "ARI",
+ "rulesUrl": "https://contest.ari.it/regolamenti.php",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "6 gare, 08–14 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi"
+}

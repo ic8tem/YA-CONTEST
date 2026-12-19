@@ -1,0 +1,53 @@
+{
+ "id": "ARIFT8",
+ "name": "ARI FT8 Activity Contest",
+ "cabrillo": "ARI-FT8",
+ "sponsor": "ARI",
+ "rulesUrl": "https://contest.ari.it/rules/regolamentoiacft8_2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "modes": [
+  "FT8"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "contest",
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "contest",
+   "label": "Quadrato"
+  }
+ ],
+ "logFormat": "adif"
+}

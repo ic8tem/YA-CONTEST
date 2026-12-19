@@ -1,0 +1,84 @@
+{
+ "id": "ARI4080",
+ "name": "Contest ARI 40/80",
+ "cabrillo": "ARI-40-80",
+ "sponsor": "ARI",
+ "rulesUrl": "https://contest.ari.it/rules/contest_40-80_2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "secondo weekend completo di dicembre, 13:00–12:59Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "province"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia",
+    "list": "it_prov"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "RTTY",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "bandmode",
+   "label": "Provincia"
+  }
+ ],
+ "notes": "Solo stazioni italiane; LOCATION: codice ASC della sezione."
+}

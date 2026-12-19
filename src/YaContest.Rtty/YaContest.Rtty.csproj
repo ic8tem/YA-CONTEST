@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <RootNamespace>YaContest.Rtty</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
+</Project>

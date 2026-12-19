@@ -1,0 +1,104 @@
+{
+ "id": "ARRL160",
+ "name": "ARRL 160-Meter",
+ "cabrillo": "ARRL-160",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/160M-Rules.pdf",
+ "rulesVersion": "v1.2b · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "primo weekend completo di dicembre, venerdì 2200 – domenica 1559",
+ "bands": [
+  "160"
+ ],
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "W/VE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "sec",
+    "kind": "section",
+    "label": "Sezione",
+    "list": "arrl_sections"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "W/VE",
+    "my": "W/VE"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "!W/VE"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "W/VE",
+    "my": "!W/VE"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "sec",
+   "source": "rcvd:sec",
+   "per": "band",
+   "label": "Sezione",
+   "when": {
+    "his": "W/VE"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "his": "!W/VE",
+    "my": "W/VE"
+   }
+  }
+ ],
+ "modes": [
+  "CW"
+ ],
+ "dupe": "band"
+}

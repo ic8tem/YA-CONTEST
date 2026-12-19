@@ -1,0 +1,96 @@
+{
+ "id": "IARUHF",
+ "name": "IARU HF World Championship",
+ "cabrillo": "IARU-HF",
+ "sponsor": "ARRL/IARU",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/IARU-HF-Rules.pdf",
+ "rulesVersion": "v1.21 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "secondo weekend completo di luglio, 24 h",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "HQ": {
+   "field": "zone",
+   "regex": "^[A-Z]"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "ituzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "text",
+    "label": "Zona ITU / HQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "HQ"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameItuZone"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinentOtherItuZone"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinentOtherItuZone"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "zone",
+   "source": "rcvd:zone",
+   "per": "band",
+   "label": "Zona ITU",
+   "regex": "^[0-9]+$"
+  },
+  {
+   "id": "hq",
+   "source": "rcvd:zone",
+   "per": "band",
+   "label": "HQ",
+   "regex": "^[A-Z]"
+  }
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ]
+}

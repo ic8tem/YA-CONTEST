@@ -1,0 +1,117 @@
+{
+ "id": "EARTTY",
+ "name": "EA RTTY",
+ "cabrillo": "EA-RTTY",
+ "sponsor": "URE",
+ "rulesUrl": "https://concursos.ure.es/en/eartty/bases/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "inizio aprile, 12:00–11:59Z",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "stationTypes": {
+  "EA": {
+   "countries": [
+    "EA",
+    "EA6",
+    "EA8",
+    "EA9"
+   ]
+  }
+ },
+ "sent": {
+  "EA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "EA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia EA"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "EA",
+    "my": "EA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "EA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "EA"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Entità"
+  },
+  {
+   "id": "area",
+   "source": "callArea",
+   "per": "band",
+   "label": "Area W/VE/JA/VK",
+   "regex": "^(K|VE|JA|VK)[0-9]$"
+  },
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia",
+   "when": {
+    "his": "EA"
+   }
+  }
+ ],
+ "dupe": "band"
+}

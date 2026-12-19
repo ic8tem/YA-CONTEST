@@ -1,0 +1,39 @@
+{
+ "id": "STEWPERRY",
+ "name": "Stew Perry Topband Distance Challenge",
+ "cabrillo": "STEW-PERRY",
+ "sponsor": "BARC",
+ "rulesUrl": "https://www.kkn.net/stew/stew_rules.html",
+ "rulesVersion": "rev. 31/05/2025 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "quattro volte l'anno (marzo, giugno, ottobre, dicembre), 15:00Z per 24 h, max 14 h",
+ "bands": [
+  "160"
+ ],
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "stew"
+ },
+ "score": "sumPoints",
+ "powerScoreFactor": {
+  "LOW": 1.5,
+  "QRP": 3
+ },
+ "notes": "×2/×4 per l'altra stazione LP/QRP li applica l'organizzatore dopo il controllo dei log.",
+ "modes": [
+  "CW"
+ ],
+ "dupe": "band"
+}

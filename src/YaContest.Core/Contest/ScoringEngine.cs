@@ -1,0 +1,431 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Text.RegularExpressions;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+public sealed class BandScore
+{
+    public string Band { get; init; } = "";
+    public string Mode { get; init; } = "ALL";
+    public int Qsos { get; set; }
+    public int Points { get; set; }
+    public Dictionary<string, int> Mults { get; } = new();
+}
+
+public sealed class ScoreResult
+{
+    public int Qsos { get; set; }
+    public int Dupes { get; set; }
+    public int Qtcs { get; set; }
+    public long Points { get; set; }
+    public double Mults { get; set; }
+    public Dictionary<string, int> MultsById { get; } = new();
+    public int Continents { get; set; }
+    public long Score { get; set; }
+    public List<BandScore> ByBand { get; } = new();
+    public int OdxKm { get; set; }
+    public string OdxCall { get; set; } = "";
+    public string Formula { get; set; } = "";
+}
+
+/// <summary>Esito della valutazione di un QSO non ancora registrato (riga di inserimento).</summary>
+public sealed class Evaluation
+{
+    public bool IsDupe { get; set; }
+    public int Points { get; set; }
+    public List<string> NewMults { get; } = new();
+    public string Country { get; set; } = "";
+    public string Continent { get; set; } = "";
+    public int CqZone { get; set; }
+    public int ItuZone { get; set; }
+    public int? DistanceKm { get; set; }
+    public int? Azimuth { get; set; }
+    public List<string> HisTypes { get; } = new();
+    /// <summary>Per ogni banda del contest: "dupe", "mult", "new", o "" se non lavorabile.</summary>
+    public Dictionary<string, string> BandStatus { get; } = new();
+}
+
+/// <summary>Motore punteggi generico guidato da ContestDefinition. Ricalcola sempre tutto il log: niente "rescore" manuale.</summary>
+public sealed class ScoringEngine
+{
+    public ContestDefinition Def { get; }
+    public StationInfo Me { get; }
+    readonly CtyDat? _cty;
+    readonly List<string> _myTypes;
+
+    public ScoringEngine(ContestDefinition def, StationInfo me, CtyDat? cty)
+    {
+        Def = def; Me = me; _cty = cty;
+        if (cty != null && !string.IsNullOrEmpty(me.Call))
+        {
+            var m = cty.Lookup(me.Call);
+            if (m != null)
+            {
+                if (string.IsNullOrEmpty(me.Country)) me.Country = m.Entity.MainPrefix;
+                if (string.IsNullOrEmpty(me.Continent)) me.Continent = m.Continent;
+                if (me.CqZone == 0) me.CqZone = m.CqZone;
+                if (me.ItuZone == 0) me.ItuZone = m.ItuZone;
+            }
+        }
+        _myTypes = TypesOf(me.Call, me.Country, me.Continent, null, Array.Empty<string>());
+        // tipi basati su un campo dello scambio: per la mia stazione valgono i miei dati (es. IOTA)
+        foreach (var (name, t) in def.StationTypes)
+            if (t.Field != null && !_myTypes.Contains(name))
+            {
+                var mine = t.Field.Contains("iota", StringComparison.OrdinalIgnoreCase) ? me.IotaRef : null;
+                if (!string.IsNullOrEmpty(mine) && (t.Regex == null || Regex.IsMatch(mine, t.Regex, RegexOptions.IgnoreCase))) _myTypes.Add(name);
+            }
+    }
+
+    public IReadOnlyList<string> MyTypes => _myTypes;
+
+    List<string> TypesOf(string call, string country, string continent, IList<ExchangeField>? fields, string[] rcvd)
+    {
+        var res = new List<string>();
+        foreach (var (name, t) in Def.StationTypes)
+        {
+            bool ok = false;
+            if (t.Countries.Count > 0 && t.Countries.Contains(country, StringComparer.OrdinalIgnoreCase)) ok = true;
+            if (t.Continents.Count > 0 && t.Continents.Contains(continent, StringComparer.OrdinalIgnoreCase)) ok = true;
+            if (t.CallSuffixes.Count > 0 && t.CallSuffixes.Any(s => call.EndsWith(s, StringComparison.OrdinalIgnoreCase))) ok = true;
+            if (t.Field != null && fields != null)
+            {
+                int i = fields.ToList().FindIndex(f => f.Id == t.Field);
+                var v = i >= 0 && i < rcvd.Length ? rcvd[i] : "";
+                ok = ok || (t.Regex != null ? Regex.IsMatch(v, t.Regex, RegexOptions.IgnoreCase) : v.Length > 0);
+            }
+            if (ok) res.Add(name);
+        }
+        return res;
+    }
+
+    sealed record Ctx(Qso Q, List<string> His, CtyMatch? Cty, IList<ExchangeField> Fields);
+
+    Ctx Prepare(Qso q)
+    {
+        var m = _cty?.Lookup(q.Call);
+        q.Country = m?.Entity.MainPrefix ?? "";
+        q.Continent = m?.Continent ?? "";
+        q.CqZone = m?.CqZone ?? 0;
+        q.ItuZone = m?.ItuZone ?? 0;
+        // prima: tipi senza campi (per sapere quali campi aspettarsi), poi con i campi
+        var pre = TypesOf(q.Call, q.Country, q.Continent, null, q.RcvdExch);
+        var fields = Def.RcvdFor(pre);
+        var his = TypesOf(q.Call, q.Country, q.Continent, fields, q.RcvdExch);
+        fields = Def.RcvdFor(his);
+        // zone dallo scambio, se presenti
+        for (int i = 0; i < fields.Count && i < q.RcvdExch.Length; i++)
+        {
+            if (fields[i].Kind == "cqzone" && int.TryParse(q.RcvdExch[i], out var z)) q.CqZone = z;
+            if (fields[i].Kind == "ituzone" && int.TryParse(q.RcvdExch[i], out var z2)) q.ItuZone = z2;
+        }
+        return new Ctx(q, his, m, fields);
+    }
+
+    bool Match(Condition? c, Ctx x)
+    {
+        if (c == null) return true;
+        if (c.My != null && !TypeMatch(c.My, _myTypes)) return false;
+        if (c.His != null && !TypeMatch(c.His, x.His)) return false;
+        if (c.Band != null && !c.Band.Contains(x.Q.Band, StringComparer.OrdinalIgnoreCase)) return false;
+        if (c.Mode != null && !c.Mode.Contains(ModeGroup(x.Q.Mode), StringComparer.OrdinalIgnoreCase) && !c.Mode.Contains(x.Q.Mode.ToString(), StringComparer.OrdinalIgnoreCase)) return false;
+        if (c.Rel != null && !Relation(c.Rel, x)) return false;
+        return true;
+    }
+
+    static bool TypeMatch(string spec, List<string> types)
+    {
+        foreach (var alt in spec.Split('|'))
+        {
+            var s = alt.Trim();
+            bool neg = s.StartsWith('!'); if (neg) s = s[1..];
+            bool has = types.Contains(s, StringComparer.OrdinalIgnoreCase);
+            if (neg ? !has : has) return true;
+        }
+        return false;
+    }
+
+    bool Relation(string rel, Ctx x) => rel switch
+    {
+        "any" => true,
+        "sameCountry" => x.Q.Country.Length > 0 && string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
+        "otherCountry" => !string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
+        "sameContinent" => string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase) && !string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
+        "sameContinentAny" => string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
+        "otherContinent" => !string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
+        "sameCqZone" => x.Q.CqZone == Me.CqZone,
+        "sameItuZone" => x.Q.ItuZone == Me.ItuZone,
+        "sameItuZoneOtherContinent" => x.Q.ItuZone == Me.ItuZone && !string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
+        "sameContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
+        "otherContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && !string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
+        "naNa" => Me.Continent == "NA" && x.Q.Continent == "NA" && !string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
+        "sameIota" => Field(x, "iota") is { Length: > 0 } io && string.Equals(io, Me.IotaRef, StringComparison.OrdinalIgnoreCase),
+        _ => false,
+    };
+
+    static string ModeGroup(Mode m) => m switch
+    {
+        Mode.SSB or Mode.FM or Mode.AM => "PH",
+        Mode.CW => "CW",
+        _ => "DIG",
+    };
+
+    static string Field(Ctx x, string id)
+    {
+        for (int i = 0; i < x.Fields.Count; i++)
+            if (x.Fields[i].Id == id || x.Fields[i].Kind == id) return i < x.Q.RcvdExch.Length ? x.Q.RcvdExch[i].Trim().ToUpperInvariant() : "";
+        return "";
+    }
+
+    int BasePoints(Ctx x)
+    {
+        if (Def.Distance != null)
+        {
+            var loc = Field(x, "locator");
+            if (loc.Length == 0) loc = Field(x, "locator4");
+            if (!Locator.IsValid(loc) || !Locator.IsValid(Me.Locator)) return 0;
+            x.Q.DistanceKm = Locator.IaruKm(Me.Locator, loc);
+            double pts;
+            switch (Def.Distance.Method)
+            {
+                case "stew":
+                    var km4 = Locator.Km(Me.Locator[..4], loc[..4]);
+                    pts = 1 + Math.Floor(km4 / 500); break;
+                case "locator4":
+                    pts = Def.Distance.SameSquarePoints is int sp && loc[..4] == Me.Locator[..4] ? sp : Locator.IaruKm(Me.Locator[..4] + "MM", loc[..4] + "MM");
+                    break;
+                default: pts = x.Q.DistanceKm; break;
+            }
+            if (Def.Distance.BandFactor.TryGetValue(x.Q.Band, out var bf)) pts *= bf;
+            return (int)Math.Round(pts);
+        }
+        foreach (var r in Def.Points)
+            if (Match(r.When, x)) return r.Points;
+        return 0;
+    }
+
+    IEnumerable<(MultRule Rule, string Value)> MultValues(Ctx x)
+    {
+        foreach (var r in Def.Mults)
+        {
+            if (!Match(r.When, x)) continue;
+            var v = MultValue(r.Source, x);
+            if (string.IsNullOrEmpty(v)) continue;
+            if (r.Exclude.Contains(v, StringComparer.OrdinalIgnoreCase)) continue;
+            if (r.Regex != null && !Regex.IsMatch(v, r.Regex, RegexOptions.IgnoreCase)) continue;
+            yield return (r, v);
+        }
+    }
+
+    string MultValue(string source, Ctx x)
+    {
+        if (source.StartsWith("rcvd:")) return Field(x, source[5..]);
+        switch (source)
+        {
+            case "cqzone": return x.Q.CqZone > 0 ? x.Q.CqZone.ToString() : "";
+            case "ituzone": return x.Q.ItuZone > 0 ? x.Q.ItuZone.ToString() : "";
+            case "dxcc": return x.Cty?.Entity.IsWaeOnly == true ? DxccOfWae(x) : x.Q.Country;
+            case "waeDxcc": return x.Q.Country;   // include le entità WAE (*IG9, *4U1V, ...)
+            case "continent": return x.Q.Continent;
+            case "wpx": return Wpx.Prefix(x.Q.Call);
+            case "locator4":
+                var l = Field(x, "locator"); if (l.Length == 0) l = Field(x, "locator4");
+                return l.Length >= 4 && Locator.IsValid(l[..4]) ? l[..4] : "";
+            case "callArea":
+            case "waeCallArea":
+                return CallArea(x);
+            default: return "";
+        }
+    }
+
+    string DxccOfWae(Ctx x)
+    {
+        // per il DXCC un'entità solo-WAE (es. *IG9) appartiene al paese DXCC "padre": ripieghiamo sul prefisso senza asterisco
+        // cty.dat elenca IG9 come entità WAE; il DXCC è I. Senza tabella padre/figlio usiamo il primo carattere utile.
+        var p = x.Cty?.Entity.MainPrefix ?? x.Q.Country;
+        return p switch { "IG9" => "I", "IT9" => "I", "GM/s" => "GM", "JW/b" => "JW", "4U1V" => "OE", "TA1" => "TA", _ => p };
+    }
+
+    static readonly HashSet<string> AreaCountries = new(StringComparer.OrdinalIgnoreCase) { "K", "VE", "VK", "ZL", "ZS", "JA", "BY", "PY", "UA9", "UA0", "UA" };
+
+    string CallArea(Ctx x)
+    {
+        var c = x.Q.Country;
+        if (!AreaCountries.Contains(c)) return c;
+        var call = CtyDat.EffectiveCall(x.Q.Call);
+        // area = prima cifra del nominativo (con /n che la sostituisce)
+        var parts = x.Q.Call.Split('/');
+        foreach (var p in parts.Skip(1)) if (p.Length == 1 && char.IsDigit(p[0])) return c + p;
+        var d = call.FirstOrDefault(char.IsDigit);
+        return d == default ? c : c + d;
+    }
+
+    string DupeKey(Qso q) => Def.Dupe switch
+    {
+        "bandmode" => $"{q.Call}|{q.Band}|{ModeGroup(q.Mode)}",
+        "mode" => $"{q.Call}|{ModeGroup(q.Mode)}",
+        "contest" => q.Call,
+        _ => $"{q.Call}|{q.Band}",
+    };
+
+    string MultKey(MultRule r, Qso q, string v) => r.Per switch
+    {
+        "bandmode" => $"{r.Id}|{q.Band}|{ModeGroup(q.Mode)}|{v}",
+        "mode" => $"{r.Id}|{ModeGroup(q.Mode)}|{v}",
+        "contest" => $"{r.Id}|{v}",
+        _ => $"{r.Id}|{q.Band}|{v}",
+    };
+
+    static string BaseCall(string call) => CtyDat.EffectiveCall(call) == call ? call : call.Split('/').OrderByDescending(p => p.Length).First();
+
+    /// <summary>Ricalcola punti, doppi e moltiplicatori di tutto il log e restituisce il punteggio.</summary>
+    public ScoreResult Score(IEnumerable<Qso> log, IEnumerable<Qtc>? qtcs = null)
+    {
+        var res = new ScoreResult();
+        var dupes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var mults = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var bonuses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var continents = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var byBand = new Dictionary<string, BandScore>();
+        double weightedMults = 0;
+        long points = 0; int valid = 0;
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            q.NewMults.Clear();
+            var x = Prepare(q);
+            q.IsDupe = !dupes.Add(DupeKey(q));
+            if (q.IsDupe) { q.Points = 0; res.Dupes++; continue; }
+            res.Qsos++;
+            double p = BasePoints(x);
+            foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
+            int pts = (int)Math.Round(p);
+            foreach (var b in Def.Bonuses)
+            {
+                if (!Match(b.When, x)) continue;
+                var v = MultValue(b.Source, x);
+                if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && bonuses.Add($"{b.Label}|{v}")) pts += bonus;
+            }
+            q.Points = pts; points += pts; if (pts > 0) valid++;
+            if (!string.IsNullOrEmpty(q.Continent)) continents.Add(q.Continent);
+            if (!byBand.TryGetValue(q.Band, out var bs)) byBand[q.Band] = bs = new BandScore { Band = q.Band };
+            bs.Qsos++; bs.Points += pts;
+            foreach (var (r, v) in MultValues(x))
+            {
+                if (!mults.Add(MultKey(r, q, v))) continue;
+                q.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                double w = r.BandWeight.TryGetValue(q.Band, out var bw) ? bw : r.BandWeight.TryGetValue("*", out var dw) ? dw : 1;
+                weightedMults += w;
+                res.MultsById[r.Id] = res.MultsById.GetValueOrDefault(r.Id) + 1;
+                bs.Mults[r.Id] = bs.Mults.GetValueOrDefault(r.Id) + 1;
+            }
+            if (q.DistanceKm > res.OdxKm) { res.OdxKm = q.DistanceKm; res.OdxCall = q.Call; }
+        }
+        res.Qtcs = qtcs?.Count() ?? 0;
+        res.Points = points;
+        res.Mults = weightedMults;
+        res.Continents = continents.Count;
+        res.ByBand.AddRange(byBand.Values.OrderBy(b => Array.FindIndex(Band.All, x => x.Name == b.Band)));
+        double factor = Def.PowerScoreFactor.Count > 0 ? PowerFactor() : 1;
+        res.Score = Def.Score switch
+        {
+            "sumPoints" => (long)Math.Round(points * factor),
+            "qsoPlusQtcTimesMults" => (long)Math.Round((valid + res.Qtcs) * weightedMults),
+            "pointsTimesMultsTimesContinents" => (long)Math.Round(points * weightedMults * Math.Max(1, res.Continents)),
+            _ => (long)Math.Round(points * (Def.Mults.Count == 0 ? 1 : weightedMults) * factor),
+        };
+        res.Formula = Def.Score switch
+        {
+            "sumPoints" => factor != 1 ? $"{points} × {factor}" : $"{points}",
+            "qsoPlusQtcTimesMults" => $"({valid} + {res.Qtcs}) × {weightedMults}",
+            "pointsTimesMultsTimesContinents" => $"{points} × {weightedMults} × {res.Continents}",
+            _ => Def.Mults.Count == 0 ? $"{points}" : $"{points} × {weightedMults}",
+        };
+        return res;
+    }
+
+    double PowerFactor()
+    {
+        string cls = Me.PowerW <= 5 ? "QRP" : Me.PowerW <= 100 ? "LOW" : "HIGH";
+        return Def.PowerScoreFactor.TryGetValue(cls, out var f) ? f : 1;
+    }
+
+    /// <summary>Valuta un QSO in corso di inserimento rispetto al log esistente.</summary>
+    public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
+    {
+        var ev = new Evaluation();
+        var x = Prepare(candidate);
+        ev.Country = x.Cty?.Entity.Name ?? ""; ev.Continent = candidate.Continent;
+        ev.CqZone = candidate.CqZone; ev.ItuZone = candidate.ItuZone;
+        ev.HisTypes.AddRange(x.His);
+        var dupeKeys = new HashSet<string>(log.Where(q => !q.IsDupe).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
+        ev.IsDupe = dupeKeys.Contains(DupeKey(candidate));
+        double p = BasePoints(x);
+        foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
+        ev.Points = ev.IsDupe ? 0 : (int)Math.Round(p);
+        if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
+        var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
+        if (Locator.IsValid(loc) && Locator.IsValid(Me.Locator)) { ev.DistanceKm ??= Locator.IaruKm(Me.Locator, loc); ev.Azimuth = Locator.Azimuth(Me.Locator, loc); }
+        else if (x.Cty != null && Locator.IsValid(Me.Locator))
+        {
+            var (lo, la) = Locator.Center(Me.Locator);
+            ev.DistanceKm = (int)Locator.GreatCircleKm(la, lo, x.Cty.Lat, x.Cty.Lon);
+            ev.Azimuth = Locator.AzimuthDeg(la, lo, x.Cty.Lat, x.Cty.Lon);
+        }
+        var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in log.Where(q => !q.IsDupe))
+            foreach (var (r, v) in MultValues(Prepare(q))) have.Add(MultKey(r, q, v));
+        Prepare(candidate);
+        if (!ev.IsDupe)
+            foreach (var (r, v) in MultValues(x))
+                if (!have.Contains(MultKey(r, candidate, v))) ev.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+        // stato per ciascuna banda del contest
+        foreach (var b in Def.Bands)
+        {
+            var probe = new Qso { Call = candidate.Call, Band = b, Mode = candidate.Mode, RcvdExch = candidate.RcvdExch, TimeUtc = candidate.TimeUtc };
+            var px = Prepare(probe);
+            if (dupeKeys.Contains(DupeKey(probe))) { ev.BandStatus[b] = "dupe"; continue; }
+            bool mult = MultValues(px).Any(mv => !have.Contains(MultKey(mv.Rule, probe, mv.Value)));
+            ev.BandStatus[b] = mult ? "mult" : "new";
+        }
+        return ev;
+    }
+
+    /// <summary>Scambio da inviare, già composto (es. "599 15", "59 001 JN70FQ").</summary>
+    public string SentExchange(int serial, Mode mode)
+    {
+        var my = _myTypes.Count > 0 ? _myTypes : new List<string> { "*" };
+        List<string>? spec = null;
+        foreach (var t in my) if (Def.Sent.TryGetValue(t, out var l)) { spec = l; break; }
+        spec ??= Def.SentFor("*");
+        var parts = new List<string>();
+        foreach (var s in spec)
+        {
+            parts.Add(s switch
+            {
+                "rst" => mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599",
+                "serial" => serial.ToString("000"),
+                "cqzone" => Me.CqZone.ToString("00"),
+                "ituzone" => Me.ItuZone.ToString("00"),
+                "locator" => Me.Locator.ToUpperInvariant(),
+                "locator4" => Me.Locator.Length >= 4 ? Me.Locator[..4].ToUpperInvariant() : "",
+                "section" or "province" or "asc" or "state" => Me.Section,
+                "power" => Me.PowerW >= 1000 ? "1K" : ((int)Me.PowerW).ToString(),
+                "iota" => Me.IotaRef,
+                _ when s.StartsWith("text:") => s[5..],
+                _ => "",
+            });
+        }
+        return string.Join(" ", parts.Where(p => p.Length > 0));
+    }
+
+    public IList<ExchangeField> FieldsFor(string call, string[]? rcvd = null)
+    {
+        var m = _cty?.Lookup(call);
+        var types = TypesOf(call, m?.Entity.MainPrefix ?? "", m?.Continent ?? "", null, rcvd ?? Array.Empty<string>());
+        var f = Def.RcvdFor(types);
+        types = TypesOf(call, m?.Entity.MainPrefix ?? "", m?.Continent ?? "", f, rcvd ?? Array.Empty<string>());
+        return Def.RcvdFor(types);
+    }
+}

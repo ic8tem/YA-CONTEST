@@ -1,0 +1,64 @@
+{
+ "id": "BARTGHF",
+ "name": "BARTG HF RTTY",
+ "cabrillo": "BARTG-RTTY",
+ "sponsor": "BARTG",
+ "rulesUrl": "https://bartg.org.uk/bartg-hf-rtty-contest/",
+ "rulesVersion": "2027 v1 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "terzo weekend completo di marzo, 02:00 sab – 01:59 lun",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "text:HHMM"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "time",
+    "kind": "number",
+    "label": "Ora UTC"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "pointsTimesMultsTimesContinents",
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "callArea",
+   "per": "band",
+   "label": "Paese/area"
+  }
+ ],
+ "notes": "Lo scambio include l'ora UTC a 4 cifre; il programma la compone da solo.",
+ "dupe": "band"
+}

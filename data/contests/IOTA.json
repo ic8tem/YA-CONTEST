@@ -1,0 +1,90 @@
+{
+ "id": "IOTA",
+ "name": "RSGB IOTA Contest",
+ "cabrillo": "RSGB-IOTA",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/riota.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "fine luglio, 12:00–12:00Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "ISLAND": {
+   "field": "iota",
+   "regex": "^[A-Z]{2}-?[0-9]{3}$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "iota"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "iota",
+    "kind": "iota",
+    "label": "IOTA",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameIota",
+    "his": "ISLAND",
+    "my": "ISLAND"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "ISLAND"
+   },
+   "points": 15
+  },
+  {
+   "when": {
+    "my": "ISLAND"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "iota",
+   "source": "rcvd:iota",
+   "per": "bandmode",
+   "label": "IOTA"
+  }
+ ]
+}

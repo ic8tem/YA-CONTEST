@@ -1,0 +1,81 @@
+{
+ "id": "CQWWCW",
+ "name": "CQ WW DX CW",
+ "cabrillo": "CQ-WW-CW",
+ "sponsor": "CQ",
+ "rulesUrl": "https://www.cqww.com/rules.htm",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "SSB ultimo weekend completo di ottobre, CW ultimo weekend completo di novembre, 48 h",
+ "modes": [
+  "CW"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "naNa"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "zone",
+   "source": "cqzone",
+   "per": "band",
+   "label": "Zona"
+  },
+  {
+   "id": "country",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese"
+  }
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band"
+}

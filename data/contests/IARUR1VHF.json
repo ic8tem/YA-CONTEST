@@ -1,0 +1,59 @@
+{
+ "id": "IARUR1VHF",
+ "name": "IARU R1 50/70/145 MHz e UHF/µW (CW/SSB)",
+ "cabrillo": "IARU-R1-VHF",
+ "sponsor": "IARU R1",
+ "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf",
+ "rulesVersion": "VHF Handbook 10.03 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "50 MHz 3° sab. giugno, 70 MHz 3° sab. luglio, 145 MHz 1° sab. settembre, UHF 1° sab. ottobre, 14:00–14:00Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Progressivo da 001 su ogni banda; un file EDI per banda.",
+ "dupe": "band"
+}

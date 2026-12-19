@@ -1,0 +1,50 @@
+# Contest supportati da YA-CONTEST
+
+Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
+
+| Codice Cabrillo | Contest | Modi | Regole | File |
+|---|---|---|---|---|
+| `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
+| `ARI-DX` | ARI International DX | CW/SSB/RTTY | da verificare | `ARIDX.json` |
+| `ARI-SEZIONI` (nome da verificare) | Contest delle Sezioni ARI HF | CW/SSB/RTTY | dal regolamento fornito | `ARISEZHF.json` |
+| `ARRL-10` | ARRL 10-Meter | CW/SSB | verificate | `ARRL10.json` |
+| `ARRL-160` | ARRL 160-Meter | CW | verificate | `ARRL160.json` |
+| `ARRL-DX-CW` | ARRL International DX CW | CW | verificate | `ARRLDXCW.json` |
+| `ARRL-DX-SSB` | ARRL International DX SSB | SSB | verificate | `ARRLDXSSB.json` |
+| `ARRL-EME` (nome da verificare) | ARRL International EME | CW/SSB/DIGI/FT8 | verificate | `ARRLEME.json` |
+| `ARRL-RTTY` | ARRL RTTY Roundup | RTTY | verificate | `ARRLRTTY.json` |
+| `BARTG-RTTY` | BARTG HF RTTY | RTTY | verificate | `BARTGHF.json` |
+| `BARTG-SPRINT` (nome da verificare) | BARTG RTTY Sprint | RTTY | verificate | `BARTGSPRINT.json` |
+| `CQ-WPX-CW` | CQ WPX CW | CW | verificate | `CQWPXCW.json` |
+| `CQ-WPX-RTTY` | CQ WPX RTTY | RTTY | verificate | `CQWPXRTTY.json` |
+| `CQ-WPX-SSB` | CQ WPX SSB | SSB | verificate | `CQWPXSSB.json` |
+| `CQ-WW-CW` | CQ WW DX CW | CW | verificate | `CQWWCW.json` |
+| `CQ-WW-RTTY` | CQ WW RTTY DX | RTTY | verificate | `CQWWRTTY.json` |
+| `CQ-WW-SSB` | CQ WW DX SSB | SSB | verificate | `CQWWSSB.json` |
+| `DARC-WAEDC-CW` | WAE DX CW | CW | verificate | `WAECW.json` |
+| `DARC-WAEDC-RTTY` | WAE DX RTTY | RTTY | verificate | `WAERTTY.json` |
+| `DARC-WAEDC-SSB` | WAE DX SSB | SSB | verificate | `WAESSB.json` |
+| `DX` | DX / QSO generici | CW/SSB/RTTY/FT8 | — | `DX.json` |
+| `DXPEDITION` (nome da verificare) | DXpedition | CW/SSB/RTTY/FT8/FT4 | — | `DXPEDITION.json` |
+| `EA-MAJESTAD-CW` (nome da verificare) | S.M. El Rey de España CW | CW | verificate | `KINGEACW.json` |
+| `EA-MAJESTAD-SSB` (nome da verificare) | S.M. El Rey de España SSB | SSB | verificate | `KINGEASSB.json` |
+| `EA-RTTY` | EA RTTY | RTTY | verificate | `EARTTY.json` |
+| `EUHFC` (nome da verificare) | European HF Championship | CW/SSB | da verificare | `EUHFC.json` |
+| `IARU-HF` | IARU HF World Championship | CW/SSB | verificate | `IARUHF.json` |
+| `OCEANIA-DX-SSB` | Oceania DX Phone | SSB | da verificare (scheda WA7BNM) | `OCDXSSB.json` |
+| `OK-OM-DX` | OK/OM DX Contest CW | CW | da verificare (scheda WA7BNM) | `OKOMDXCW.json` |
+| `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |
+| `RSGB-IOTA` | RSGB IOTA Contest | CW/SSB | verificate | `IOTA.json` |
+| `SARTG-RTTY` | SARTG WW RTTY | RTTY | verificate | `SARTGRTTY.json` |
+| `STEW-PERRY` | Stew Perry Topband Distance Challenge | CW | verificate | `STEWPERRY.json` |
+| `YBDXPI` | YBDXPI FT8 Contest | FT8 | da verificare (scheda WA7BNM) | `YBDXPIFT8.json` |
+| — (log EDI) | Alpe Adria VHF / UHF-SHF | CW/SSB/FM | verificate | `ALPEADRIA.json` |
+| — (log ADIF) | ARI FT8 Activity Contest | FT8 | verificate | `ARIFT8.json` |
+| — (log EDI) | Contest delle Sezioni ARI V-U-SHF | CW/SSB | verificate | `SEZVUSHF.json` |
+| — (log EDI) | Hemus VHF 144 MHz | CW/SSB/FM | da verificare (scheda WA7BNM) | `HEMUS144.json` |
+| — (log EDI) | IAC - Italian Activity Contest | CW/SSB/FM/DIGI | verificate | `IAC.json` |
+| — (log ADIF) | IARU R1 50/70 MHz MGM | FT8/FT4/DIGI | verificate | `IARUR1MGM.json` |
+| — (log EDI) | IARU R1 50/70/145 MHz e UHF/µW (CW/SSB) | CW/SSB/FM | verificate | `IARUR1VHF.json` |
+| — (log EDI) | Contest MQC 144 MHz | CW/SSB | verificate | `MQC144.json` |
+| — (log EDI) | Trofeo ARI 50 MHz | CW/SSB/FM | verificate | `TROFEOARI50.json` |
+| — (log EDI) | Trofeo ARI VHF-UHF-Microonde | CW/SSB/FM | verificate | `TROFEOARIVHF.json` |

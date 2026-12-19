@@ -1,0 +1,68 @@
+{
+ "id": "SARTGRTTY",
+ "name": "SARTG WW RTTY",
+ "cabrillo": "SARTG-RTTY",
+ "sponsor": "SARTG",
+ "rulesUrl": "https://www.sartg.com/contest/wwrules.htm",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "terzo weekend completo di agosto, tre periodi",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 15
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "callArea",
+   "per": "band",
+   "label": "Paese/area"
+  }
+ ],
+ "dupe": "band"
+}

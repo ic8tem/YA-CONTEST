@@ -1,0 +1,117 @@
+{
+ "id": "CQWPXSSB",
+ "name": "CQ WPX SSB",
+ "cabrillo": "CQ-WPX-SSB",
+ "sponsor": "CQ",
+ "rulesUrl": "https://www.cqwpx.com/rules.htm",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "SSB ultimo weekend completo di marzo, CW ultimo weekend completo di maggio",
+ "modes": [
+  "SSB"
+ ],
+ "stationTypes": {
+  "NA": {
+   "continents": [
+    "NA"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "naNa",
+    "my": "NA",
+    "band": [
+     "40",
+     "80",
+     "160"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "naNa",
+    "my": "NA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "40",
+     "80",
+     "160"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "40",
+     "80",
+     "160"
+    ]
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso"
+  }
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band"
+}

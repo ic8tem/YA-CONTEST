@@ -1,0 +1,127 @@
+{
+ "id": "ARIDX",
+ "name": "ARI International DX",
+ "cabrillo": "ARI-DX",
+ "sponsor": "ARI",
+ "rulesUrl": "https://www.ari.it",
+ "rulesVersion": "DA VERIFICARE sul regolamento ufficiale (non raggiungibile il 2026-12-19)",
+ "when": "primo weekend completo di maggio, 24 h",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "IT": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "IT": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia",
+    "list": "it_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "IT",
+    "my": "IT"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "IT"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia",
+   "when": {
+    "his": "IT"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "exclude": [
+    "I",
+    "IS"
+   ],
+   "when": {
+    "his": "!IT"
+   }
+  }
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ]
+}

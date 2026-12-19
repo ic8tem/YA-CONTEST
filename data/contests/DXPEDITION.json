@@ -1,0 +1,50 @@
+{
+ "id": "DXPEDITION",
+ "name": "DXpedition",
+ "cabrillo": "DXPEDITION",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "60",
+  "40",
+  "30",
+  "20",
+  "17",
+  "15",
+  "12",
+  "10",
+  "6"
+ ],
+ "dupe": "bandmode",
+ "sent": {
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [],
+ "score": "sumPoints"
+}

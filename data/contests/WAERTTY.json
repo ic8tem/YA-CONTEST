@@ -1,0 +1,91 @@
+{
+ "id": "WAERTTY",
+ "name": "WAE DX RTTY",
+ "cabrillo": "DARC-WAEDC-RTTY",
+ "sponsor": "DARC",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/",
+ "rulesVersion": "2025/2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "score": "qsoPlusQtcTimesMults",
+ "qtc": {
+  "enabled": true,
+  "maxPerStation": 10,
+  "direction": "anyOtherContinent"
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "when": "secondo weekend completo di novembre",
+ "mults": [
+  {
+   "id": "eu",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "WAE",
+   "bandWeight": {
+    "80": 4,
+    "40": 3,
+    "*": 2
+   },
+   "when": {
+    "his": "EU"
+   }
+  },
+  {
+   "id": "dx",
+   "source": "waeCallArea",
+   "per": "band",
+   "label": "DXCC/area",
+   "bandWeight": {
+    "80": 4,
+    "40": 3,
+    "*": 2
+   },
+   "when": {
+    "his": "!EU"
+   }
+  }
+ ],
+ "dupe": "band"
+}

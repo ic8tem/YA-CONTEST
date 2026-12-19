@@ -1,0 +1,58 @@
+{
+ "id": "ARRLEME",
+ "name": "ARRL International EME",
+ "cabrillo": "ARRL-EME",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/EME-Rules.pdf",
+ "rulesVersion": "v2.0 · verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "4 weekend: 2,3 GHz+ fine agosto e fine settembre; 50–1296 MHz ottobre e novembre",
+ "modes": [
+  "CW",
+  "SSB",
+  "DIGI",
+  "FT8"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm"
+ ],
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 100
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato"
+  }
+ ],
+ "dupe": "band"
+}

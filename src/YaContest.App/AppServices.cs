@@ -18,6 +18,7 @@ using YaContest.Radio.Ports;
 using YaContest.Radio.Rig;
 using YaContest.Radio.Rotators;
 using YaContest.Rtty;
+using YaContest.Rtty.Cw;
 
 namespace YaContest.App;
 
@@ -50,6 +51,10 @@ public sealed class AppServices : IDisposable
     readonly StringBuilder _rxLine = new();
     readonly StringBuilder _rxPending = new();
     string _rttyError = "";
+
+    // CW in ricezione (decodificatore di CWKey di IZ0JNY sull'ingresso audio)
+    CwAudioDecoder? _cwRx;
+    DispatcherTimer? _cwTimer;
 
     // rete
     ClusterClient? _cluster;
@@ -86,6 +91,7 @@ public sealed class AppServices : IDisposable
     {
         AbortTx();
         StopRttyRx();
+        StopCwRx();
         Safe(() => _cluster?.Dispose()); _cluster = null;
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
         Safe(() => _wsjtx?.Dispose()); _wsjtx = null;
@@ -226,7 +232,7 @@ public sealed class AppServices : IDisposable
         if (_rig != null)
         {
             _rig.FrequencyChanged += r => Ui(() => { if (r.FreqKHz > 0) { _w.SetRadio(r.FreqKHz, null); Remember(r.FreqKHz); } });
-            _rig.ModeChanged += r => Ui(() => _w.SetRadio(r.FreqKHz > 0 ? r.FreqKHz : _w.FreqKHz, r.Mode));
+            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? r.FreqKHz : _w.FreqKHz, r.Mode); UpdateRx(_w.CurrentMode); });
             _rig.StatusChanged += (st, msg) => Ui(() => _w.RefreshAll());
             var rig = _rig;
             _ = Task.Run(async () =>
@@ -416,7 +422,7 @@ public sealed class AppServices : IDisposable
     public void SetMode(Mode m)
     {
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m));
-        UpdateRttyRx(m);
+        UpdateRx(m);
     }
 
     async Task Run(Func<Task> f)
@@ -559,7 +565,64 @@ public sealed class AppServices : IDisposable
         });
     }
 
-    // ================================================================== RTTY in ricezione
+    // ================================================================== RTTY e CW in ricezione
+    /// <summary>Accende il decodificatore del modo corrente (RTTY o CW) e spegne l'altro: usano lo stesso ingresso audio.</summary>
+    void UpdateRx(Mode m)
+    {
+        // prima si spegne, poi si accende: la scheda audio passa da uno all'altro
+        if (m is not Mode.CW) UpdateCwRx(m);
+        UpdateRttyRx(m);
+        if (m is Mode.CW) UpdateCwRx(m);
+        _w.Digital.SetCwMode(m is Mode.CW);
+    }
+
+    void UpdateCwRx(Mode m)
+    {
+        var want = m is Mode.CW && _s.CwDecoder && _w.Session != null;
+        if (want && _cwRx == null) StartCwRx();
+        else if (!want && _cwRx != null) StopCwRx();
+    }
+
+    void StartCwRx()
+    {
+        try
+        {
+            _cwRx = CwAudioDecoder.Open(_s.AudioInDevice, 0, _s.CwPitchHz);
+            _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+            _cwTimer.Tick += (_, _) => PollCw();
+            _cwTimer.Start();
+            _w.Digital.SetStatus($"CW · pitch {_s.CwPitchHz} Hz · {RttyEngine.AudioBackend}");
+        }
+        catch (Exception ex)
+        {
+            Diagnostics.Write("CW", ex);
+            _w.Digital.SetStatus("Decodificatore CW non disponibile: " + ex.Message);
+            Safe(() => _cwRx?.Dispose()); _cwRx = null;
+        }
+    }
+
+    void StopCwRx()
+    {
+        _cwTimer?.Stop(); _cwTimer = null;
+        if (_cwRx != null) { Safe(() => _cwRx.Dispose()); _cwRx = null; }
+    }
+
+    void PollCw()
+    {
+        if (_cwRx == null) return;
+        string s;
+        try { s = _cwRx.Poll(); }
+        catch (Exception ex) { _w.Digital.SetStatus("CW: " + ex.Message); return; }
+        if (s.Length > 0) _w.Digital.Append(s);
+    }
+
+    string CwStatus()
+    {
+        var d = _cwRx!;
+        var wpm = d.SpeedLocked ? $"{d.Wpm:0} WPM" : $"~{d.Wpm:0} WPM";
+        return $"CW {wpm} · {d.DecodeHz:0} Hz (pitch {d.PitchHz:0}) · SNR {d.SnrDb:0} dB";
+    }
+
     void UpdateRttyRx(Mode m)
     {
         var want = m is Mode.RTTY && _w.Session != null;
@@ -785,7 +848,7 @@ public sealed class AppServices : IDisposable
     {
         _ = Task.Run(LoadHistoryForContest);
         UpdateScoreXml();
-        UpdateRttyRx(_w.CurrentMode);
+        UpdateRx(_w.CurrentMode);
         _w.SpotsPanel.Owner = _w;
     }
 
@@ -811,6 +874,10 @@ public sealed class AppServices : IDisposable
         if (_ticks % 5 == 0 && _rtty != null)
         {
             try { var st = _rtty.Status; _w.Digital.SetStatus($"RTTY {_s.RttyMark}/{_s.RttyShift} Hz · {st}"); } catch { }
+        }
+        if (_ticks % 5 == 0 && _cwRx != null)
+        {
+            try { _w.Digital.SetStatus(CwStatus()); } catch { }
         }
         if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
     }

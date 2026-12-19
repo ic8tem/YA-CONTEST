@@ -43,6 +43,8 @@ public sealed class Settings
     public string RttyFskPort { get; set; } = "";
     public int RttyMark { get; set; } = 2125;
     public int RttyShift { get; set; } = 170;
+    public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
+    public int CwPitchHz { get; set; } = 600;        // pitch del CW in ricezione (Hz audio)
     public int AudioInDevice { get; set; } = -1;
     public int AudioOutDevice { get; set; } = -1;
     public string HamlibPath { get; set; } = "";

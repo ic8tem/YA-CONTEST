@@ -244,6 +244,24 @@ static int loopback(void) {
     yartty_destroy(h);
     free(x);
   }
+  /* raw tap (ABI 2): a capture-only handle (no decoders) keeps the last 2 s */
+  {
+    const int rate = 8000;
+    YarttyDec *h = yartty_create(rate, 2125, 2295, 45.45, 0, 0);
+    float in[3000], out[20000];
+    for (int i = 0; i < 3000; i++) in[i] = (float)i;
+    yartty_process(h, in, 3000);
+    int got = yartty_capture_read_raw(h, out, 1000);
+    int ok = got == 1000 && out[0] == 0.0f && out[999] == 999.0f;
+    got = yartty_capture_read_raw(h, out, 20000);
+    ok = ok && got == 2000 && out[0] == 1000.0f && out[1999] == 2999.0f;
+    for (int k = 0; k < 7; k++) yartty_process(h, in, 3000);   /* 21000 > 16000: overflow */
+    got = yartty_capture_read_raw(h, out, 20000);
+    ok = ok && got == 2 * rate && out[got - 1] == 2999.0f && yartty_capture_read_raw(h, out, 10) == 0;
+    printf("raw tap: %s\n", ok ? "ok" : "MISMATCH");
+    if (!ok) fail = 1;
+    yartty_destroy(h);
+  }
   printf("loopback %s\n", fail ? "FAILED" : "ok");
   return fail;
 }

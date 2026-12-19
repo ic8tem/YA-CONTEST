@@ -41,7 +41,7 @@ extern "C" {
 #endif
 
 /* Bumped when a signature or a struct layout below changes. */
-#define YARTTY_ABI 1
+#define YARTTY_ABI 2   /* 2: yartty_capture_read_raw */
 
 /* ---- library ------------------------------------------------------------- */
 
@@ -212,6 +212,15 @@ YARTTY_API const char *YARTTY_CALL yartty_audio_backend(void);
 YARTTY_API int YARTTY_CALL yartty_capture_start(YarttyDec *h, int index, int channel);
 YARTTY_API void YARTTY_CALL yartty_capture_stop(YarttyDec *h);
 YARTTY_API int YARTTY_CALL yartty_capture_running(YarttyDec *h);
+
+/* Raw tap (ABI 2): every mono sample given to the handle (by the capture
+ * callback or by yartty_process*) is also kept in a ring of 2 seconds at
+ * the handle's rate (YarttyStatus.sample_rate), for other decoders (e.g. CW)
+ * on the same sound card; create with decoders = 0 for a capture-only
+ * handle. Copies up to max of the oldest unread samples to out and returns
+ * how many (0 if none). When the reader falls behind by more than 2 s the
+ * oldest samples are lost. out = NULL / max = 0: discards what is queued. */
+YARTTY_API int YARTTY_CALL yartty_capture_read_raw(YarttyDec *h, float *out, int max);
 
 /* Playback (one global output stream, e.g. AFSK): plays a copy of the n
  * mono samples at sample_rate on device `index` (-1 = default), returning

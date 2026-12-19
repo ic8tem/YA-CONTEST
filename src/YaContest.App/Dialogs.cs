@@ -95,8 +95,8 @@ public sealed class RadioDialog : FormDialog
 {
     readonly Settings _s;
     readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut;
-    readonly NumericUpDown _model, _baud, _wpm, _mark, _shift, _rotModel;
-    readonly CheckBox _bridge;
+    readonly NumericUpDown _model, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    readonly CheckBox _bridge, _cwDec;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
@@ -120,6 +120,9 @@ public sealed class RadioDialog : FormDialog
         _fskPort = Row("Porta FSK", Combo(ports, s.RttyFskPort), "Vuoto = stessa porta del CAT.");
         _mark = Row("Tono mark (Hz)", Num(s.RttyMark, 300, 3000), "Standard 2125; per radio vecchie si può usare 1275.");
         _shift = Row("Shift (Hz)", Num(s.RttyShift, 50, 1000));
+        Section("Ricezione CW");
+        _cwDec = Row("Decodificatore CW", new CheckBox { IsChecked = s.CwDecoder, Content = "Decodifica il CW dall'ingresso audio" }, "Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».");
+        _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
         Section("Audio");
         var ins = new List<string> { "predefinito" }; var outs = new List<string> { "predefinito" };
         try { ins.AddRange(YaContest.Rtty.RttyEngine.CaptureDevices().Select(d => d.Name)); outs.AddRange(YaContest.Rtty.RttyEngine.PlaybackDevices().Select(d => d.Name)); } catch { }
@@ -141,6 +144,7 @@ public sealed class RadioDialog : FormDialog
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
+        _s.CwDecoder = _cwDec.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
         _s.Save();

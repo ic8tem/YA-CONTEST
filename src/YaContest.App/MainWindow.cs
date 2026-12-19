@@ -276,7 +276,7 @@ public sealed partial class MainWindow : Window
     {
         var lay = width < 1200 ? "compact" : width < 1700 ? "medium" : "large";
         bool vhf = _session?.Def.Distance != null || _session?.Def.Mults.Any(m => m.Source == "locator4") == true;
-        bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI;
+        bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
         bool qtc = _session?.Def.Qtc?.Enabled == true;
         var key = $"{lay}|{vhf}|{digital}|{qtc}";
         if (key == _layout) return;
@@ -383,6 +383,7 @@ public sealed partial class MainWindow : Window
     public void RefreshAll()
     {
         if (_session == null) return;
+        if (Bounds.Width > 0) ApplyLayout(Bounds.Width);   // dopo le impostazioni (es. decodificatore CW acceso/spento)
         var s = _session;
         _title.Text = $"{s.Def.Name} · {_s.Station.Call}";
         Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}";

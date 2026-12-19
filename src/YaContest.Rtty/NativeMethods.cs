@@ -134,6 +134,8 @@ internal static class NativeMethods
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern int yartty_capture_start(IntPtr h, int index, int channel);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern void yartty_capture_stop(IntPtr h);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern int yartty_capture_running(IntPtr h);
+    // ABI 2: raw tap (mono samples at the handle's rate, ring of 2 s)
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern unsafe int yartty_capture_read_raw(IntPtr h, float* outp, int max);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern unsafe int yartty_play(int index, int sampleRate, float* samples, int n, int channel);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern int yartty_play_busy();
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern void yartty_play_stop();

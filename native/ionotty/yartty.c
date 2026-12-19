@@ -194,6 +194,9 @@ struct YarttyDec {
   Scp      *scp;
   DeepLex  *lex;
 #endif
+  /* raw tap (yartty_capture_read_raw): ring of raw_cap samples */
+  float    *raw;
+  int       raw_cap, raw_w, raw_n;
   /* capture */
   ma_device dev;
   int       dev_on;
@@ -305,6 +308,9 @@ YARTTY_API YarttyDec *YARTTY_CALL yartty_create(int sample_rate, double mark_hz,
   h->decs = decoders & YARTTY_DEC_ALL;
   h->flags = flags;
   h->spec = spectrum_new(sample_rate);
+  h->raw_cap = 2 * sample_rate;
+  h->raw = malloc(sizeof(float) * (size_t)h->raw_cap);
+  if (!h->raw) h->raw_cap = 0;
 #ifdef YARTTY_DEEP
   ylock_init(&h->infer_lock);
   h->win = malloc(sizeof(float) * DEEP_WINDOW);
@@ -342,6 +348,7 @@ YARTTY_API void YARTTY_CALL yartty_destroy(YarttyDec *h) {
   if (h->front) front_free(h->front);
   for (int i = 0; i < 2; i++) if (h->dec[i]) rtty_free(h->dec[i]);
   if (h->spec) spectrum_free(h->spec);
+  free(h->raw);
   ylock_free(&h->lock);
   free(h);
 }
@@ -368,9 +375,35 @@ YARTTY_API int YARTTY_CALL yartty_configure(YarttyDec *h, double mark_hz, double
   return r;
 }
 
+static void raw_put_locked(YarttyDec *h, const float *x, int n) {
+  if (!h->raw_cap) return;
+  for (int i = 0; i < n; i++) {
+    h->raw[h->raw_w] = x[i];
+    if (++h->raw_w == h->raw_cap) h->raw_w = 0;
+  }
+  h->raw_n = h->raw_n + n > h->raw_cap ? h->raw_cap : h->raw_n + n;
+}
+
+YARTTY_API int YARTTY_CALL yartty_capture_read_raw(YarttyDec *h, float *out, int max) {
+  if (!h) return 0;
+  ylock_on(&h->lock);
+  if (!out || max <= 0) { h->raw_n = 0; ylock_off(&h->lock); return 0; }
+  const int n = h->raw_n < max ? h->raw_n : max;
+  int r = h->raw_w - h->raw_n;
+  if (r < 0) r += h->raw_cap;
+  for (int i = 0; i < n; i++) {
+    out[i] = h->raw[r];
+    if (++r == h->raw_cap) r = 0;
+  }
+  h->raw_n -= n;
+  ylock_off(&h->lock);
+  return n;
+}
+
 static void process_locked(YarttyDec *h, const float *x, int n) {
   float iq[4096 * 2];
   RttyChar text[512];
+  raw_put_locked(h, x, n);
   for (int i = 0; i < n; i++) {
     const float a = fabsf(x[i]);
     if (a > h->peak) h->peak = a;

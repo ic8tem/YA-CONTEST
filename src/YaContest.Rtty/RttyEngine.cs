@@ -220,6 +220,21 @@ public sealed class RttyEngine : IDisposable
     public void StopCapture() { if (_h != IntPtr.Zero) NativeMethods.yartty_capture_stop(_h); }
     public bool IsCapturing => _h != IntPtr.Zero && NativeMethods.yartty_capture_running(_h) != 0;
 
+    /// <summary>
+    /// Raw tap (library ABI ≥ 2): drains up to <c>dest.Length</c> of the mono samples
+    /// this handle received (capture or <see cref="Process(float[], int)"/>), oldest first,
+    /// at <see cref="SampleRate"/>; the library keeps the last 2 s. For other decoders on
+    /// the same sound card (CW): create with <see cref="RttyDecoders.None"/> for a capture-only handle.
+    /// </summary>
+    public unsafe int ReadRaw(Span<float> dest)
+    {
+        if (dest.Length == 0) return 0;
+        fixed (float* p = dest) return NativeMethods.yartty_capture_read_raw(H, p, dest.Length);
+    }
+
+    /// <summary>Discards the queued raw samples.</summary>
+    public unsafe void ClearRaw() => NativeMethods.yartty_capture_read_raw(H, null, 0);
+
     public static unsafe IReadOnlyList<AudioDevice> CaptureDevices()
     {
         NativeMethods.EnsureLoaded();

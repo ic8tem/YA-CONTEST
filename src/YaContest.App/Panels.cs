@@ -182,6 +182,9 @@ public sealed class DigitalPanel : UserControl
 
     public void SetStatus(string s) => _status.Text = s;
 
+    /// <summary>In CW la scelta del decodificatore RTTY (A/B/C) non serve.</summary>
+    public void SetCwMode(bool cw) => _decoder.IsVisible = !cw;
+
     public void Append(string chars)
     {
         foreach (var ch in chars)

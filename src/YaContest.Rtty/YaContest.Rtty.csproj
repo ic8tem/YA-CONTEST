@@ -5,4 +5,34 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
+
+  <!-- Native RTTY engine (native/ionotty, built by native/ionotty/build.sh or CI):
+       out/<rid>/{yartty.dll|libyartty.so|libyartty.dylib}.
+       By default every RID present goes to runtimes/<rid>/native/ (RttyEngine's
+       resolver picks the right one at run time). With -p:YarttyRid=<rid> (e.g. in
+       `dotnet publish -r win-x86 -p:YarttyRid=win-x86`) only that one is copied, next
+       to the application: a RuntimeIdentifier given to the app does not reach this
+       library project. Missing RIDs are skipped. -->
+  <PropertyGroup>
+    <YarttyNativeDir>$(MSBuildThisFileDirectory)../../native/ionotty/out/</YarttyNativeDir>
+    <YarttyRid Condition="'$(YarttyRid)' == ''">$(RuntimeIdentifier)</YarttyRid>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(YarttyRid)' == ''">
+    <Content Include="$(YarttyNativeDir)win-x64/yartty.dll" Condition="Exists('$(YarttyNativeDir)win-x64/yartty.dll')"
+             Link="runtimes/win-x64/native/yartty.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YarttyNativeDir)win-x86/yartty.dll" Condition="Exists('$(YarttyNativeDir)win-x86/yartty.dll')"
+             Link="runtimes/win-x86/native/yartty.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YarttyNativeDir)linux-x64/libyartty.so" Condition="Exists('$(YarttyNativeDir)linux-x64/libyartty.so')"
+             Link="runtimes/linux-x64/native/libyartty.so" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YarttyNativeDir)linux-arm64/libyartty.so" Condition="Exists('$(YarttyNativeDir)linux-arm64/libyartty.so')"
+             Link="runtimes/linux-arm64/native/libyartty.so" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YarttyNativeDir)osx-x64/libyartty.dylib" Condition="Exists('$(YarttyNativeDir)osx-x64/libyartty.dylib')"
+             Link="runtimes/osx-x64/native/libyartty.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YarttyNativeDir)osx-arm64/libyartty.dylib" Condition="Exists('$(YarttyNativeDir)osx-arm64/libyartty.dylib')"
+             Link="runtimes/osx-arm64/native/libyartty.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(YarttyRid)' != ''">
+    <Content Include="$(YarttyNativeDir)$(YarttyRid)/*.dll;$(YarttyNativeDir)$(YarttyRid)/*.so;$(YarttyNativeDir)$(YarttyRid)/*.dylib"
+             Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

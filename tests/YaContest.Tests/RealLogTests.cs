@@ -70,7 +70,8 @@ public class RealLogTests
             var def = defs.First(d => d.Cabrillo == contest);
             var me = new StationInfo { Call = myCall, Locator = grid };
             var e = new ScoringEngine(def, me, cty);
-            int nSent = def.SentFor("*").Count;
+            var first = lines.First(x => x.StartsWith("QSO:"))[4..].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            int nSent = (first.Length - 5) / 2;
             var log = new List<Qso>();
             foreach (var l in lines.Where(x => x.StartsWith("QSO:")))
             {
@@ -83,7 +84,43 @@ public class RealLogTests
                     TimeUtc = DateTime.ParseExact(f[2] + f[3], "yyyy-MM-ddHHmm", null).AddTicks(log.Count), Call = f[ci], RcvdExch = rcvd });
             }
             var r = e.Score(log);
+            if (Environment.GetEnvironmentVariable("YA_DEBUG") == "1")
+                foreach (var q in log.Where(q => q.NewMults.Count > 0)) _o.WriteLine($"  {q.Band} {q.Call} {q.Country} {string.Join(",", q.NewMults)}");
             _o.WriteLine($"{Path.GetFileName(path)} {contest}: QSO {r.Qsos} doppi {r.Dupes} punti {r.Points} molt {r.Mults} punteggio {r.Score} (dichiarato {claimed})");
+            Assert.Equal(claimed, r.Score);
+        }
+    }
+
+    /// <summary>Log EDI (IAC): YA_TEST_EDI = percorsi separati da ';'. Confronta km per QSO e CToSc.</summary>
+    [Fact]
+    public void Edi_Iac_Matches_Claimed()
+    {
+        var list = Environment.GetEnvironmentVariable("YA_TEST_EDI");
+        if (string.IsNullOrEmpty(list)) return;
+        var root = Root();
+        var cty = CtyDat.Load(Path.Combine(root, "data", "cty.dat"));
+        var def = ContestDefinition.FromJson(File.ReadAllText(Path.Combine(root, "data", "contests", "IAC.json")));
+        foreach (var path in list.Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var lines = File.ReadAllLines(path);
+            string H(string k) => lines.FirstOrDefault(l => l.StartsWith(k + "="))?[(k.Length + 1)..].Trim() ?? "";
+            var band = H("PBand").StartsWith("144") ? "2" : H("PBand").StartsWith("432") ? "70cm" : H("PBand").StartsWith("50") ? "6" : "23cm";
+            long claimed = long.Parse(H("CToSc"));
+            var e = new ScoringEngine(def, new StationInfo { Call = H("PCall"), Locator = H("PWWLo") }, cty);
+            var log = new List<Qso>(); var claimedKm = new List<int>();
+            bool inRec = false;
+            foreach (var l in lines)
+            {
+                if (l.StartsWith("[QSORecords")) { inRec = true; continue; }
+                if (!inRec || l.Trim().Length == 0 || l.StartsWith("[")) continue;
+                var f = l.Split(';');
+                log.Add(new Qso { Band = band, Mode = f[3] == "2" ? Mode.CW : Mode.SSB, Call = f[2], TimeUtc = DateTime.ParseExact(f[0] + f[1], "yyMMddHHmm", null).AddTicks(log.Count), RcvdExch = new[] { f[6], f[9] } });
+                claimedKm.Add(int.TryParse(f[10], out var p) ? p : -1);
+            }
+            var r = e.Score(log);
+            int mism = log.Select((q, i) => (q, i)).Count(t => claimedKm[t.i] > 0 && !t.q.IsDupe && t.q.DistanceKm != claimedKm[t.i]);
+             _o.WriteLine($"{Path.GetFileName(path)}: QSO {r.Qsos} doppi {r.Dupes} punti {r.Points} punteggio {r.Score} (dichiarato {claimed}), km diversi su {mism} QSO");
+            Assert.Equal(0, mism);
             Assert.Equal(claimed, r.Score);
         }
     }

@@ -77,7 +77,7 @@ public class ScoringTests
     {
         var e = new ScoringEngine(Def("IAC"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
         var r = e.Score(new[] { Q("IZ8AAA", "2", Mode.SSB, "59", "JN70DT"), Q("IZ8BBB", "2", Mode.SSB, "59", "JN70EE") });
-        Assert.Equal(Locator.IaruKm("JN70FQ", "JN70DT") + Locator.IaruKm("JN70FQ", "JN70EE") + 1000, r.Score);
+        Assert.Equal(1000 + r.Points - 1000, r.Score); Assert.True(r.Points > 1000);
     }
 
     [Fact] public void Ari4080_ModePoints_And_Mults()

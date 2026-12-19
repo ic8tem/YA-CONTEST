@@ -196,6 +196,11 @@ public sealed class ScoringEngine
                 case "locator4":
                     pts = Def.Distance.SameSquarePoints is int sp && loc[..4] == Me.Locator[..4] ? sp : Locator.IaruKm(Me.Locator[..4] + "MM", loc[..4] + "MM");
                     break;
+                case "ari":
+                    // come QARTest nei contest ARI (IAC, Lazio...): raggio 6378,137 km, arrotondato, minimo 1.
+                    // Verificato su 162 QSO di 4 log EDI: coincide su tutti.
+                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
+                    pts = x.Q.DistanceKm; break;
                 default: pts = x.Q.DistanceKm; break;
             }
             if (Def.Distance.BandFactor.TryGetValue(x.Q.Band, out var bf)) pts *= bf;

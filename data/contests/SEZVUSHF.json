@@ -64,7 +64,7 @@
   ]
  },
  "distance": {
-  "method": "iaru",
+  "method": "ari",
   "bandFactor": {
    "13cm": 2,
    "6cm": 3,
@@ -95,5 +95,5 @@
    "factor": 0
   }
  ],
- "notes": "Validi solo i QSO con stazioni in Italia (i QSO con l'estero valgono 0). Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Log EDI con il codice della propria sezione."
+ "notes": "Validi solo i QSO con stazioni in Italia (i QSO con l'estero valgono 0). Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Log EDI con il codice della propria sezione. Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest."
 }

@@ -42,8 +42,9 @@
   ]
  },
  "distance": {
-  "method": "iaru"
+  "method": "ari"
  },
  "score": "sumPoints",
- "logFormat": "edi"
+ "logFormat": "edi",
+ "notes": "Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest."
 }

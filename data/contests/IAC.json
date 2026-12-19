@@ -53,7 +53,7 @@
   ]
  },
  "distance": {
-  "method": "iaru",
+  "method": "ari",
   "bandFactor": {
    "13cm": 2,
    "6cm": 3,
@@ -127,5 +127,5 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato."
+ "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato. Distanza calcolata come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali."
 }

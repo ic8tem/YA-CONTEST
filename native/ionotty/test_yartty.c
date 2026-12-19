@@ -4,6 +4,7 @@
  *                                         CER per decoder vs NN_name.txt
  *   test_yartty wav FILE.wav [mark space baud]   print what A, B, C read
  *   test_yartty devices                   list sound-card devices
+ * env YARTTY_RT=4: feed at 4x real time, decoder C on its worker thread.
  * GPL-3.0-or-later. */
 #include "yartty.h"
 #include <ctype.h>
@@ -96,6 +97,17 @@ static char *slurp(const char *path) {
   return s;
 }
 
+/* YARTTY_RT=<speed>: feed at that many times real time, decoder C on its
+ * worker thread (as in the application) instead of inline */
+static double g_rt;
+#ifdef _WIN32
+#include <windows.h>
+static void sleep_us(long us) { Sleep((DWORD)(us / 1000)); }
+#else
+#include <time.h>
+static void sleep_us(long us) { struct timespec t = { us / 1000000, (us % 1000000) * 1000 }; nanosleep(&t, NULL); }
+#endif
+
 /* decode one file with the API; texts[3] malloc'd */
 static int decode(const char *path, double mark, double space, double baud, int rev, int decs,
                   int flags, char *texts[3], double *mean_conf) {
@@ -103,7 +115,7 @@ static int decode(const char *path, double mark, double space, double baud, int 
   short *s = read_wav(path, &frames, &ch, &rate);
   if (!s) { fprintf(stderr, "%s: cannot read\n", path); return -1; }
   YarttyDec *h = yartty_create(rate, mark, space, baud, decs,
-                               flags | YARTTY_F_DEEP_INLINE | (rev ? YARTTY_F_REVERSE : 0));
+                               flags | (g_rt ? 0 : YARTTY_F_DEEP_INLINE) | (rev ? YARTTY_F_REVERSE : 0));
   if (!h) { free(s); return -1; }
   size_t cap[3] = { 4096, 4096, 4096 }, len[3] = { 0, 0, 0 };
   double csum[3] = { 0, 0, 0 };
@@ -113,6 +125,7 @@ static int decode(const char *path, double mark, double space, double baud, int 
     if (pos < frames) {
       const int m = frames - pos > 4096 ? 4096 : frames - pos;
       yartty_process_s16(h, s + (size_t)pos * ch, m, ch);
+      if (g_rt) sleep_us((long)(1e6 * m / rate / g_rt));   /* g_rt × real time */
     } else yartty_flush(h);
     for (int d = 0; d < 3; d++) {
       int n;
@@ -145,11 +158,29 @@ static int run_dir(const char *dir, int decs, int flags) {
   double tot[3] = { 0, 0, 0 };
   int nf = 0;
   printf("%-44s %8s %8s %8s\n", "file", "CER A", "CER B", "CER C");
-  if (!fgets(line, sizeof line, m)) return 1;   /* header */
+  if (!fgets(line, sizeof line, m)) return 1;   /* header: find the columns */
+  int ib = -1, im = -1, is = -1, ip = -1, col = 0;
+  for (char *tk = strtok(line, ",\r\n"); tk; tk = strtok(NULL, ",\r\n"), col++) {
+    if (!strcmp(tk, "baud")) ib = col;
+    else if (!strcmp(tk, "mark_hz")) im = col;
+    else if (!strcmp(tk, "space_hz")) is = col;
+    else if (!strcmp(tk, "polarity")) ip = col;
+  }
+  if (ib < 0 || im < 0 || is < 0) { fprintf(stderr, "manifest: no baud/mark_hz/space_hz\n"); return 1; }
   while (fgets(line, sizeof line, m)) {
-    char file[256], pol[32];
-    double snr, baud, mark, space;
-    if (sscanf(line, "%255[^,],%lf,%lf,%lf,%lf,%31[^,]", file, &snr, &baud, &mark, &space, pol) != 6) continue;
+    char file[256] = "", pol[32] = "normal";
+    double baud = 45.45, mark = 2125, space = 2295;
+    col = 0;
+    for (char *q = line, *e; q && *q; q = e ? e + 1 : NULL, col++) {
+      e = strchr(q, ',');
+      const int len = e ? (int)(e - q) : (int)strcspn(q, "\r\n");
+      if (col == 0) snprintf(file, sizeof file, "%.*s", len, q);
+      else if (col == ib) baud = atof(q);
+      else if (col == im) mark = atof(q);
+      else if (col == is) space = atof(q);
+      else if (col == ip) snprintf(pol, sizeof pol, "%.*s", len, q);
+    }
+    if (strlen(file) < 5) continue;
     char wav[2048], ref[2048];
     snprintf(wav, sizeof wav, "%s/%s", dir, file);
     snprintf(ref, sizeof ref, "%s/%.*s.txt", dir, (int)(strlen(file) - 4), file);
@@ -220,10 +251,11 @@ static int loopback(void) {
 int main(int argc, char **argv) {
   printf("%s, ABI %d, decoder C: %s (%s)\n", yartty_version(), yartty_abi(),
          yartty_deep_available() ? "available" : "NOT available", yartty_deep_info());
+  if (getenv("YARTTY_RT")) g_rt = atof(getenv("YARTTY_RT"));
   if (argc < 2 || !strcmp(argv[1], "loop")) return loopback();
   if (!strcmp(argv[1], "dir") && argc > 2) {
     int decs = argc > 3 ? atoi(argv[3]) : YARTTY_DEC_ALL;
-    int flags = YARTTY_F_AFC | (argc > 4 && atoi(argv[4]) ? YARTTY_F_DEEP_LOWCPU : 0);
+    int flags = YARTTY_F_AFC | YARTTY_F_UOS | (argc > 4 && atoi(argv[4]) ? YARTTY_F_DEEP_LOWCPU : 0);
     return run_dir(argv[2], decs, flags);
   }
   if (!strcmp(argv[1], "wav") && argc > 2) {
@@ -231,7 +263,7 @@ int main(int argc, char **argv) {
     double baud = argc > 5 ? atof(argv[5]) : 45.45;
     char *t[3];
     double mc[3];
-    if (decode(argv[2], mark, space, baud, 0, YARTTY_DEC_ALL, YARTTY_F_AFC, t, mc)) return 1;
+    if (decode(argv[2], mark, space, baud, 0, YARTTY_DEC_ALL, YARTTY_F_AFC | YARTTY_F_UOS, t, mc)) return 1;
     for (int d = 0; d < 3; d++) printf("[%c] (mean conf %.2f)\n%s\n", 'A' + d, mc[d], t[d]);
     return 0;
   }

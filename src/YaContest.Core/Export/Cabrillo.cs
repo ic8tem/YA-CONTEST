@@ -183,6 +183,7 @@ public static class CabrilloReader
     public static CabrilloLog Parse(string text, int? sentFieldCount = null)
     {
         var log = new CabrilloLog();
+        var qsoLines = new List<(int LineNo, string Key, string Val)>();
         int lineNo = 0;
         foreach (var raw in text.Split('\n'))
         {
@@ -192,12 +193,7 @@ public static class CabrilloReader
             if (colon <= 0) continue;
             var key = line.Substring(0, colon).Trim().ToUpperInvariant();
             var val = line.Substring(colon + 1).Trim();
-            if (key == "QSO" || key == "X-QSO")
-            {
-                var q = ParseQso(val, sentFieldCount, log.Callsign, out var err);
-                if (q == null) log.Errors.Add($"Riga {lineNo}: {err}");
-                else { if (key == "X-QSO") q.Comment = "X-QSO"; log.Qsos.Add(q); }
-            }
+            if (key == "QSO" || key == "X-QSO") qsoLines.Add((lineNo, key, val));
             else if (key == "QTC")
             {
                 var t = ParseQtc(val);
@@ -209,7 +205,45 @@ public static class CabrilloReader
                 l.Add(val);
             }
         }
+        // primo passaggio: posizione del nominativo più frequente per numero di campi (le righe di un log hanno lo stesso schema)
+        var majority = new Dictionary<int, int>();
+        if (sentFieldCount == null)
+        {
+            majority = qsoLines.Select(x => Tokens(x.Val)).Where(t => t.Length >= 6)
+                .Select(t => (N: t.Length, Idx: GuessCallIndex(t.Skip(4).Select(u => u.ToUpperInvariant()).ToList())))
+                .Where(x => x.Idx > 0).GroupBy(x => x.N)
+                .ToDictionary(g => g.Key, g => g.GroupBy(x => x.Idx).OrderByDescending(h => h.Count()).First().Key);
+        }
+        foreach (var (no, key, val) in qsoLines)
+        {
+            int? sc = sentFieldCount;
+            var tk = Tokens(val);
+            if (sc == null && majority.TryGetValue(tk.Length, out var idx) && idx < tk.Length - 4 && LooksLikeCall(tk[4 + idx].ToUpperInvariant())) sc = idx - 1;
+            var q = ParseQso(val, sc, log.Callsign, out var err);
+            if (q == null) log.Errors.Add($"Riga {no}: {err}");
+            else { if (key == "X-QSO") q.Comment = "X-QSO"; log.Qsos.Add(q); }
+        }
         return log;
+    }
+
+    static string[] Tokens(string val) => val.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+
+    static bool IsLocator(string s) => s.Length == 6 && Geo.Locator.IsValid(s);
+
+    /// <summary>Indice (in mycall, inviati..., call, ricevuti...) del nominativo corrispondente; -1 se non trovato.</summary>
+    static int GuessCallIndex(List<string> rest)
+    {
+        int n = rest.Count;
+        // preferisce la suddivisione simmetrica (stessi campi inviati e ricevuti), con o senza colonna trasmettitore
+        foreach (int extra in new[] { 0, 1 })
+        {
+            if ((n - extra) % 2 != 0) continue;
+            int s = (n - extra - 2) / 2;
+            if (s >= 0 && 1 + s < n && LooksLikeCall(rest[1 + s]) && !IsLocator(rest[1 + s])) return 1 + s;
+        }
+        for (int i = 2; i < n; i++) if (LooksLikeCall(rest[i]) && !IsLocator(rest[i])) return i;
+        for (int i = 2; i < n; i++) if (LooksLikeCall(rest[i])) return i;
+        return -1;
     }
 
     static Mode ParseMode(string m) => m.ToUpperInvariant() switch
@@ -243,25 +277,12 @@ public static class CabrilloReader
                 DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var ts)) { error = "data/ora non valida"; return null; }
         var rest = t.Skip(4).Select(x => x.ToUpperInvariant()).ToList();   // mycall, sent..., call, rcvd..., [tx]
         int n = rest.Count;
-        int callIdx = -1;
-        if (sentCount != null) callIdx = 1 + sentCount.Value;
-        else
-        {
-            // preferisce la suddivisione simmetrica (stessi campi inviati e ricevuti), con o senza colonna trasmettitore
-            foreach (int extra in new[] { 0, 1 })
-            {
-                if ((n - extra) % 2 != 0) continue;
-                int s = (n - extra - 2) / 2;
-                if (s >= 0 && 1 + s < n && LooksLikeCall(rest[1 + s])) { callIdx = 1 + s; break; }
-            }
-            if (callIdx < 0)
-                for (int i = 2; i < n; i++) if (LooksLikeCall(rest[i])) { callIdx = i; break; }
-        }
+        int callIdx = sentCount != null ? 1 + sentCount.Value : GuessCallIndex(rest);
         if (callIdx <= 0 || callIdx >= n) { error = "nominativo corrispondente non trovato"; return null; }
         var sent = rest.Skip(1).Take(callIdx - 1).ToList();
         var rcvd = rest.Skip(callIdx + 1).ToList();
         int radio = 1;
-        if (sentCount == null && rcvd.Count == sent.Count + 1 && (rcvd[^1] == "0" || rcvd[^1] == "1"))
+        if (rcvd.Count == sent.Count + 1 && (rcvd[^1] == "0" || rcvd[^1] == "1"))
         {
             radio = rcvd[^1] == "1" ? 2 : 1; rcvd.RemoveAt(rcvd.Count - 1);
         }

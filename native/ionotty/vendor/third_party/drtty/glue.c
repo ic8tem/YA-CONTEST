@@ -151,6 +151,10 @@ gchar *g_compute_checksum_for_data(GChecksumType t, const guint8 *data, gsize le
 /* Mach-O: its own section syntax, and C symbols carry a leading '_' */
 #define DRTTY_SYM(x) "_" #x
 #define DRTTY_RODATA ".const_data\n"
+#elif defined(_WIN32) && defined(__i386__)
+/* YA-CONTEST (yartty): 32-bit Windows, C symbols carry a leading '_' too */
+#define DRTTY_SYM(x) "_" #x
+#define DRTTY_RODATA ".section .rdata,\"dr\"\n"
 #elif defined(_WIN32)
 #define DRTTY_SYM(x) #x
 #define DRTTY_RODATA ".section .rdata,\"dr\"\n"

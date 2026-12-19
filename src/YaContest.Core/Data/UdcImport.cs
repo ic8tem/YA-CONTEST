@@ -122,10 +122,11 @@ public static class UdcImport
         // Scambio inviato, dal CabrilloString
         var cab = G("CabrilloString").ToUpperInvariant();
         var sent = new List<string> { "rst" };
-        if (Regex.IsMatch(cab, @"\bSENTNR\b")) sent.Add("serial");
-        if (Regex.IsMatch(cab, @"\bSENTEXCH(PART2)?\b"))
+        foreach (Match m in Regex.Matches(cab, @"\b(SENTNR|SENTEXCH(?:PART2)?)\b"))
         {
-            sent.Add(rcvd.Any(f => f.Kind is "section" or "province") ? "section" : "text:");
+            if (m.Value == "SENTNR") { if (!sent.Contains("serial")) sent.Add("serial"); continue; }
+            var kind = rcvd.FirstOrDefault(f => f.Kind is "province" or "section")?.Kind ?? "text:";
+            if (!sent.Contains(kind)) sent.Add(kind);
             notes.Add("Scambio inviato (SentExch) da completare nella configurazione della stazione.");
         }
         def.Sent["*"] = sent;
@@ -161,7 +162,7 @@ public static class UdcImport
         if (G("IsWorkable").Length > 0 && !G("IsWorkable").Equals("Any", StringComparison.OrdinalIgnoreCase))
             notes.Add($"IsWorkable = {G("IsWorkable")} (chi può essere collegato): verificare i tipi di stazione.");
         if (G("CabrilloString").Length > 0) notes.Add("CabrilloString UDC: " + G("CabrilloString"));
-        def.Notes = string.Join("\n", notes);
+        def.Notes = string.Join("\n", notes.Distinct());
         return def;
     }
 
@@ -173,7 +174,9 @@ public static class UdcImport
         "SNT" or "SENTRST" => null,                     // rapporto inviato
         "RCV" => new ExchangeField { Id = "rst", Kind = "rst", Label = "RST" },
         "SNTNR" or "RCVNR" or "NR" => new ExchangeField { Id = "nr", Kind = "serial", Label = label },
-        "EXCHANGE1" or "EXCH1" => new ExchangeField { Id = "exch1", Kind = "text", Label = label, List = ListFor(multWindow, label) },
+        "EXCHANGE1" or "EXCH1" => ListFor(multWindow, label) is string l
+            ? new ExchangeField { Id = "exch1", Kind = l == "it_prov" ? "province" : "section", Label = label, List = l }
+            : new ExchangeField { Id = "exch1", Kind = "text", Label = label },
         "SECT" or "SECTION" => new ExchangeField { Id = "sect", Kind = "section", Label = label, List = ListFor(multWindow, label) },
         "ZN" or "ZONE" => new ExchangeField { Id = "zone", Kind = "cqzone", Label = label },
         "GRIDSQUARE" or "GRID" => new ExchangeField { Id = "loc", Kind = "locator", Label = label },

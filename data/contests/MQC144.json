@@ -52,7 +52,7 @@
   ]
  },
  "distance": {
-  "method": "iaru"
+  "method": "ari"
  },
  "pointFactors": [
   {
@@ -64,5 +64,5 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Se la mia stazione è QRP impostare la potenza ≤5 W: il raddoppio vale per tutti i QSO (da configurare)."
+ "notes": "Se la mia stazione è QRP impostare la potenza ≤5 W: il raddoppio vale per tutti i QSO (da configurare). Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest."
 }

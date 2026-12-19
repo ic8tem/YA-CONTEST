@@ -1,0 +1,38 @@
+YA-CONTEST 0.1 — prima prova
+=============================
+
+Avvio
+- Windows: decomprimere la cartella e lanciare YA-CONTEST.exe (non serve installare .NET).
+- Linux: decomprimere e lanciare ./YA-CONTEST (per la radio: pacchetto libhamlib4; per la porta seriale
+  l'utente deve essere nel gruppo dialout).
+- Versione portatile (impostazioni e log nella cartella del programma): rinominare
+  "portable.txt.esempio" in "portable.txt".
+
+Primi passi
+1. Impostazioni › Stazione: nominativo, locatore, zone, sezione/provincia.
+2. File › Nuovo contest: scegliere il contest (scrivere nome o codice Cabrillo).
+3. Impostazioni › Radio, keyer e audio:
+   - Collegamento "hamlib", modello (IC-7300 = 3073, FT-991 = 1035, TS-590S = 2031), porta COM e velocità.
+   - "Porta condivisa" attiva: YA-CONTEST apre la COM e Hamlib passa dal ponte interno, così CAT, PTT,
+     CW e FSK possono stare sulla stessa porta (IC-7300).
+   - PTT: cat, dtr, rts o vox. CW: winkeyer, dtr, rts, audio o cat.
+   - RTTY: afsk (audio) oppure fsk-dtr / fsk-rts / fsk-uart.
+4. Impostazioni › Rete: cluster (connessione all'avvio), UDP N1MM, WSJT-X/JTDX/MSHV (porta 2237),
+   invio del punteggio online.
+5. Impostazioni › Apri cartella banche dati: copiarvi Master.dta / MASTER.SCP, call history (file *history*.txt),
+   CALL3.TXT, file VHF .csv. Vengono letti all'avvio.
+6. Messaggi vocali (SSB): Impostazioni › Macro e messaggi vocali; per comporre il nominativo con la propria
+   voce mettere a.wav … z.wav, 0.wav … 9.wav nella cartella messaggi vocali.
+
+Tasti principali (F1 per l'aiuto completo dal menu Aiuto)
+- Invio ESM come N1MM, oppure stile CT/QARTest (Impostazioni › Invio).
+- F1–F12 macro, Esc ferma la trasmissione, Alt+W cancella, Alt+U Run/S&P, Ctrl+Z QTC (WAE),
+  Ctrl+Su/Giù spot, PagSu/PagGiù RIT, Alt+L rotore.
+- Nel campo nominativo: una frequenza (14025.3) = QSY; CW / SSB / RTTY = cambio modo.
+
+Esportazioni: File › Esporta Cabrillo / ADIF / EDI (un file per banda) / CSV / riepilogo.
+Il log si salva a ogni QSO (file .yalog nella cartella dei log); Ctrl+Maiusc+Z annulla l'ultima modifica.
+In caso di problemi: la cartella "diagnosi" nelle impostazioni contiene errori.log.
+
+Crediti: RTTY IonoTTY (OK2ZAW), DeepRTTY (e04), CW CWKey (IZ0JNY), Hamlib (LGPL), rotori da YA-ROT (IC8TEM),
+cty.dat (AD1C). Vedi Aiuto › Informazioni e crediti.

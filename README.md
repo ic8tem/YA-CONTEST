@@ -1,2 +1,66 @@
 # YA-CONTEST
-YA-CONTEST
+
+Logger per contest HF e VHF, multipiattaforma (Windows 7–11, Linux, macOS), software libero (GPL-3.0-or-later).
+Una sola finestra che si adatta allo schermo: compatta fino a 1200 px (1024×768), media fino a 1700 px (1366×768),
+larga oltre (1920×1080, con bandmap fissa).
+
+> Versione 0.1 di prova. Le regole dei contest segnate «da verificare» in [docs/CONTEST.md](docs/CONTEST.md)
+> vanno confrontate con il regolamento ufficiale prima della gara.
+
+## Cosa fa
+
+- **Contest**: 44 definizioni pronte (CQ WW, WPX, ARRL DX, IARU HF, ARI DX, IOTA, WAE con QTC, contest RTTY,
+  VHF IARU e ARI, IAC…), elenco con i codici Cabrillo in [docs/CONTEST.md](docs/CONTEST.md).
+  Le definizioni sono file JSON in `data/contests/`; si importano anche i file UDC di N1MM.
+- **Punteggio in tempo reale**: doppi, moltiplicatori, stato di ogni banda per il nominativo scritto,
+  distanze e azimut (metodo IARU e metodo ARI/QARTest), rate, ODX.
+- **Inserimento**: Invio ESM come N1MM oppure stile CT/QARTest, check partial (Master.dta, MASTER.SCP),
+  N+1 ordinato per errore tipico del modo, call history, locatori (CALL3, file VHF).
+- **Radio**: CAT con Hamlib. YA-CONTEST apre la porta COM e Hamlib passa da un ponte interno, così CAT, PTT,
+  CW e FSK possono usare la stessa porta (IC-7300). In alternativa rigctld.
+- **CW**: WinKeyer, DTR/RTS, tono audio o CAT. **RTTY**: ricezione con il motore IonoTTY (tre decodificatori,
+  DeepRTTY), trasmissione AFSK o FSK (DTR/RTS o UART); testo cliccabile. **SSB**: messaggi WAV con etichette,
+  nominativo composto con la propria voce.
+- **Rete**: cluster telnet / RBN, UDP compatibile N1MM, WSJT-X / JTDX / MSHV / NBMODES (porta 2237),
+  invio del punteggio online (contestonlinescore e altri).
+- **Rotori**: Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP PstRotator / YA-ROT / N1MM.
+- **Esportazioni**: Cabrillo 3, ADIF, EDI (REG1TEST, un file per banda), CSV, riepilogo. Importazione Cabrillo e ADIF.
+- **Sicurezza del log**: ogni QSO è scritto subito su disco (file `.yalog` in sola aggiunta), annulla, copia
+  di sicurezza in una cartella (anche cloud).
+
+## Scaricare e provare
+
+Dalla pagina *Releases* (o dagli artefatti delle Actions): scegliere il pacchetto, decomprimere e avviare.
+Non serve installare .NET. Istruzioni rapide in [docs/LEGGIMI-PRIMA.txt](docs/LEGGIMI-PRIMA.txt).
+
+| Pacchetto | Sistema |
+|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit, Hamlib 4.6.5 incluso |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 e successivi, 32 bit (.NET 6), Hamlib incluso |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit (Hamlib dal pacchetto `libhamlib4`) |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS (Hamlib da Homebrew; app non firmata) |
+
+## Compilare
+
+Serve .NET SDK 8 (e 6 per il pacchetto Windows 7).
+
+```bash
+dotnet build
+dotnet test tests/YaContest.Tests
+dotnet run --project src/YaContest.App
+```
+
+Libreria RTTY nativa (CMake, MinGW per Windows): `native/ionotty/build.sh all`. Pacchetti: `tools/publish.sh all`.
+
+## Crediti
+
+- RTTY: [IonoTTY](https://github.com/ok2zaw/IonoTTY) di OK2ZAW (GPL-3); DeepRTTY di e04 (MIT); audio miniaudio.
+- CW: idee e decodificatore da [CWKey](https://github.com/IZ0JNY/CWKey) di IZ0JNY (GPL-3).
+- CAT e rotori: [Hamlib](https://hamlib.github.io/) (LGPL); protocolli dei rotori da YA-ROT di IC8TEM.
+- Paesi: cty.dat di AD1C (country-files.com).
+- Interfaccia: Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License).
+- Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
+
+## Licenza
+
+GPL-3.0-or-later: vedi [LICENSE](LICENSE).

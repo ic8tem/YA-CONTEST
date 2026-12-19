@@ -1,0 +1,89 @@
+# Compila YA-CONTEST per Windows (x64 e Windows 7 x86), Linux e macOS.
+# Su un tag v* pubblica i pacchetti come rilascio GitHub.
+name: build
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  AVALONIA_TELEMETRY_OPTOUT: 1
+  HAMLIB_VERSION: 4.6.5
+
+jobs:
+  native-linux-windows:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strumenti
+        run: sudo apt-get update && sudo apt-get install -y cmake gcc-mingw-w64-x86-64 gcc-mingw-w64-i686
+      - name: Libreria RTTY (Linux, Windows x64, Windows x86)
+        run: native/ionotty/build.sh all --test
+      - uses: actions/upload-artifact@v4
+        with: { name: yartty-linux-win, path: native/ionotty/out/ }
+
+  native-mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libreria RTTY (macOS universale)
+        run: native/ionotty/build.sh mac
+      - uses: actions/upload-artifact@v4
+        with: { name: yartty-mac, path: native/ionotty/out/ }
+
+  test:
+    runs-on: ubuntu-22.04
+    needs: native-linux-windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - uses: actions/download-artifact@v4
+        with: { name: yartty-linux-win, path: native/ionotty/out/ }
+      - run: sudo apt-get install -y libhamlib4 || true
+      - run: dotnet test tests/YaContest.Tests -c Release
+
+  package:
+    runs-on: ubuntu-22.04
+    needs: [native-linux-windows, native-mac, test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x\n6.0.x" }
+      - uses: actions/download-artifact@v4
+        with: { name: yartty-linux-win, path: native/ionotty/out/ }
+      - uses: actions/download-artifact@v4
+        with: { name: yartty-mac, path: native/ionotty/out/ }
+      - name: Hamlib per Windows
+        run: |
+          mkdir -p /tmp/hamlib && cd /tmp/hamlib
+          for a in w64 w32; do
+            curl -sSL -o $a.zip "https://github.com/Hamlib/Hamlib/releases/download/$HAMLIB_VERSION/hamlib-$a-$HAMLIB_VERSION.zip"
+            unzip -q $a.zip
+          done
+      - name: Pacchetti
+        run: |
+          export HAMLIB_W64=/tmp/hamlib/hamlib-w64-$HAMLIB_VERSION/bin HAMLIB_W32=/tmp/hamlib/hamlib-w32-$HAMLIB_VERSION/bin
+          tools/publish.sh all
+          tools/publish.sh mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YA-CONTEST-pacchetti
+          path: |
+            publish/*.zip
+            publish/*.tar.gz
+      - name: Rilascio
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            publish/*.zip
+            publish/*.tar.gz

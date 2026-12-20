@@ -48,6 +48,17 @@ public class ScoringTests
         Assert.Equal(5 * 8, r.Score);
     }
 
+    [Fact] public void Cq160_Points_And_Mults()
+    {
+        var e = new ScoringEngine(Def("CQ160CW"), new StationInfo { Call = "IK8ABC", CqZone = 15 }, Cty);
+        Assert.Equal("599 15", e.SentExchange(1, Mode.CW));
+        var r = e.Score(new[] { Q("I2XYZ", "160", Mode.CW, "599", "15"), Q("DL1ABC", "160", Mode.CW, "599", "14"), Q("DL2XYZ", "160", Mode.CW, "599", "14"),
+                                Q("K1AR", "160", Mode.CW, "599", "MA"), Q("W1AW", "160", Mode.CW, "599", "CT"), Q("VE3XYZ", "160", Mode.CW, "599", "ON"), Q("K1AR", "160", Mode.CW, "599", "MA") });
+        Assert.Equal(1, r.Dupes);
+        Assert.Equal(2 + 5 + 5 + 10 + 10 + 10, r.Points);
+        Assert.Equal(2 + 3, r.Mults);   // paesi I, DL; MA, CT, ON
+    }
+
     [Fact] public void Wpx_LowBandDoubling()
     {
         var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);

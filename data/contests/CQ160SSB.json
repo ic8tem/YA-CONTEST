@@ -1,0 +1,112 @@
+{
+ "id": "CQ160SSB",
+ "name": "CQ WW 160-Meter SSB",
+ "cabrillo": "CQ-160-SSB",
+ "sponsor": "CQ / WWROF",
+ "rulesUrl": "https://cq160.com/rules.htm",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale (cq160.com) il 2026-12-20",
+ "when": "CW: ultimo weekend completo di gennaio; SSB: ultimo weekend completo di febbraio; 2200Z venerdì – 2200Z domenica (single-op max 30 h, multi 40 h, pause ≥30 min)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "W/VE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "sp",
+    "kind": "state",
+    "label": "Stato/Prov."
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 10
+  }
+ ],
+ "mults": [
+  {
+   "id": "sp",
+   "source": "rcvd:sp",
+   "per": "contest",
+   "label": "Stati/Prov.",
+   "when": {
+    "his": "W/VE"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "contest",
+   "label": "Paesi DXCC/WAE",
+   "when": {
+    "his": "!W/VE"
+   }
+  }
+ ],
+ "notes": "Moltiplicatori: 48 stati USA contigui + DC, 14 province VE (VO1, VO2, NB, NS, PEI, VE2–VE8, VY1, VY0), paesi DXCC e WAE (KL7 e KH6 contano come paesi). Le zone CQ non sono moltiplicatori. Le stazioni /MM valgono 5 punti e nessun moltiplicatore. Cabrillo: LOCATION = DX fuori da USA/Canada."
+}

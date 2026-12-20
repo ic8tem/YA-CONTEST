@@ -202,7 +202,7 @@ public class DataTests
         Assert.True(v.Codes("it_prov").Count >= 107);
         Assert.Equal(85, v.Codes("arrl_sections").Count);
         Assert.Equal(51, v.Codes("us_states").Count);
-        Assert.Equal(13, v.Codes("ve_provinces").Count);
+        Assert.Equal(15, v.Codes("ve_provinces").Count);   // 14 sigle ARRL + NL (RAC)
         Assert.True(v.IsValid("asc", "A01"));
         Assert.True(v.IsValid("it_prov", "SU"));
     }

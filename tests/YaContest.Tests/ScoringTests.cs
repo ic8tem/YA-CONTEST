@@ -122,6 +122,15 @@ public class ScoringTests
         Assert.Equal(0, ii.Points); Assert.Equal(0, ii.Mults);
     }
 
+    [Fact] public void BartgHf_CountryPlusAreasPerBand()
+    {
+        var e = new ScoringEngine(Def("BARTGHF"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var r = e.Score(new[] { Q("K1AR", "20", Mode.RTTY, "599", "001", "1200"), Q("W2XYZ", "20", Mode.RTTY, "599", "002", "1201"),
+                                Q("K1AR", "40", Mode.RTTY, "599", "003", "1202"), Q("DL1ABC", "20", Mode.RTTY, "599", "004", "1203") });
+        Assert.Equal(4, r.Points);
+        Assert.Equal(2 + 2 + 2, r.Mults);   // su 20: K, DL + aree K1, K2; su 40: K + area K1
+    }
+
     [Fact] public void Wpx_LowBandDoubling()
     {
         var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);

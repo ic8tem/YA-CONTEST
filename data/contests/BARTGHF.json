@@ -54,9 +54,16 @@
  "mults": [
   {
    "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  },
+  {
+   "id": "area",
    "source": "callArea",
    "per": "band",
-   "label": "Paese/area"
+   "label": "Area W/VE/JA/VK",
+   "regex": "^(K|VE|JA|VK)[0-9]$"
   }
  ],
  "notes": "Lo scambio include l'ora UTC a 4 cifre; il programma la compone da solo.",

@@ -573,7 +573,7 @@ ALL.append(dict(st='SD', id='QP_SD', name='South Dakota QSO Party (SDQP)', cabri
         'per i QSO digitali ("Digital contacts multiply qso points by grids"), mobili/rover che cambiano contea, linee di contea (più QSO). Log Cabrillo a w0ej@arrl.net '
         'entro le 13:00Z del 23 ottobre 2027. Nome Cabrillo non indicato: nome standard WWROF.'))
 # In attesa: il Delaware ha solo 3 contee e il test generico ScoringTests_QsoParty chiede almeno 5 sigle; aggiungerlo ad ALL quando il test lo permette.
-PENDING = [dict(st='DE', id='QP_DE', name='Delaware QSO Party (DEQP)', cabrillo='DE-QSO-PARTY', sponsor='First State Amateur Radio Club (FSARC)',
+ALL += [dict(st='DE', id='QP_DE', name='Delaware QSO Party (DEQP)', cabrillo='DE-QSO-PARTY', sponsor='First State Amateur Radio Club (FSARC)',
   url='https://fsarc.org/qsoparty/rules-2024.html', ver=f'regolamento "Current Rules" del sito (2024), date 2026 dalla home · verificato sul regolamento ufficiale il {D}',
   when='primo weekend completo di maggio (2026: 17:00Z 2 maggio – 23:59Z 3 maggio)',
   modes=['CW', 'SSB', 'RTTY', 'FT8', 'FT4'], bands=['160', '80', '40', '20', '15', '10', '6', '2', '1.25m', '70cm'], inStates=['DE'], rst=True, count=3, cntyOutOnly=True,
@@ -589,3 +589,4 @@ PENDING = [dict(st='DE', id='QP_DE', name='Delaware QSO Party (DEQP)', cabrillo=
         'Punteggio × fattore di potenza (fino a 100 W ×2, fino a 5 W ×3) + 50 punti per il log elettronico (non modellato). FT8/FT4 con la modalità Field Day di '
         'WSJT-X (1A/2A/3A DE) in un secondo log Cabrillo: non modellato. Non modellati: mobili che cambiano contea, linee di contea (due QSO). Log per e-mail entro 30 giorni '
         '(il regolamento indica anche il 10 giugno). Nome Cabrillo non indicato: nome standard WWROF.')]
+PENDING = []

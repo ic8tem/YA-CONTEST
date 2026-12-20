@@ -39,7 +39,7 @@ public class ScoringTests_QsoParty
         // l'elenco delle contee esiste e ogni sigla rende "in-state" la stazione che la passa
         var list = d.RcvdFor(new[] { "*" }).Single(f => f.Id == "qth").List!;
         var codes = Lists.Codes(list).OrderBy(c => c, StringComparer.Ordinal).ToList();
-        Assert.True(codes.Count >= 5, $"{list}: {codes.Count} sigle");
+        Assert.True(codes.Count >= 3, $"{list}: {codes.Count} sigle");
         foreach (var c in codes) Assert.Matches(new Regex(inType.Regex!, RegexOptions.IgnoreCase), c);
 
         var m = FirstMode(d); var band = d.Bands.Contains("20") ? "20" : d.Bands[0];

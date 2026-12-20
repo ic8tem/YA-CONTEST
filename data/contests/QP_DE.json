@@ -1,0 +1,189 @@
+{
+ "id": "QP_DE",
+ "name": "Delaware QSO Party (DEQP)",
+ "cabrillo": "DE-QSO-PARTY",
+ "sponsor": "First State Amateur Radio Club (FSARC)",
+ "rulesUrl": "https://fsarc.org/qsoparty/rules-2024.html",
+ "rulesVersion": "regolamento \"Current Rules\" del sito (2024), date 2026 dalla home · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di maggio (2026: 17:00Z 2 maggio – 23:59Z 3 maggio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(KDE|NDE|SDE)$",
+   "myStates": [
+    "DE"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_de"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ],
+    "band": [
+     "6",
+     "2",
+     "1.25m",
+     "70cm"
+    ]
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ],
+    "band": [
+     "6",
+     "2",
+     "1.25m",
+     "70cm"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ],
+    "my": "IN"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ],
+    "my": "IN"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 20
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "powerScoreFactor": {
+  "QRP": 3,
+  "LOW": 2
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea (DE: NDE, KDE, SDE), stato/provincia o \"DX\" (gli altri). Punti in HF: stazioni fuori DE 10 in fonia e 20 in CW/digitale; stazioni DE 1 in fonia e 2 in CW/digitale; dai 6 m in su per tutti 1 in fonia e 2 in CW/digitale (anche via ripetitore dentro il Delaware). Ogni stazione una volta per banda e modo (CW, fonia, digitale). Fuori DE si lavorano solo stazioni DE; moltiplicatori le 3 contee. Stazioni DE: stati + province + DXCC; i QSO tra stazioni DE valgono solo punti. Il regolamento dice \"Multipliers are counted only once\" e \"Multipliers are by Band\": qui una volta per banda (DA VERIFICARE). Punteggio × fattore di potenza (fino a 100 W ×2, fino a 5 W ×3) + 50 punti per il log elettronico (non modellato). FT8/FT4 con la modalità Field Day di WSJT-X (1A/2A/3A DE) in un secondo log Cabrillo: non modellato. Non modellati: mobili che cambiano contea, linee di contea (due QSO). Log per e-mail entro 30 giorni (il regolamento indica anche il 10 giugno). Nome Cabrillo non indicato: nome standard WWROF."
+}

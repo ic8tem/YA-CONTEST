@@ -12,6 +12,5 @@ Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 202
 - RCC Cup — nessuna pagina ufficiale trovata
 - URC DX RTTY Contest — unicomradio.com dietro un controllo anti-bot
 
-## QSO Party di stati USA e province canadesi (1)
+## QSO Party di stati USA e province canadesi (0)
 
-- Delaware QSO Party — pronto in tools/qp/cfgs.py (PENDING): solo 3 contee, serve adattare il test generico

@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-Elenco generato da `tools/gen_contest_list.py` dai 290 file in `data/contests/`.
+Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 
 | Codice Cabrillo | Contest | Modi | Regole | File |
 |---|---|---|---|---|
@@ -93,6 +93,7 @@ Elenco generato da `tools/gen_contest_list.py` dai 290 file in `data/contests/`.
 | `CW-OPEN` | CWops CW Open | CW | verificate, qualche dettaglio da controllare (vedi note) | `CWOPEN.json` |
 | `DARC-10` | DARC 10-Meter Contest | CW/SSB | da verificare | `DARC10.json` |
 | `DARC-XMAS` | DARC Weihnachtswettbewerb (XMAS Contest) | CW/SSB | da verificare | `DARCXMAS.json` |
+| `DE-QSO-PARTY` | Delaware QSO Party (DEQP) | CW/SSB/RTTY/FT8/FT4 | verificate, qualche dettaglio da controllare (vedi note) | `QP_DE.json` |
 | `DTC` | Deutscher Telegrafie Contest (DTC) | CW | da verificare | `DTC.json` |
 | `DIG-CW` | DIG QSO Party HF CW | CW | da verificare | `DIGCW.json` |
 | `DIG-SSB` | DIG QSO Party HF SSB | SSB | da verificare | `DIGSSB.json` |

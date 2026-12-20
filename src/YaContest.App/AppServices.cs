@@ -896,6 +896,8 @@ public sealed class AppServices : IDisposable
             else if (p is "ALL" or "160M" or "80M" or "40M" or "20M" or "15M" or "10M" or "6M" or "2M" or "432") c.Band = p;
             else if (p is "ONE" or "TWO" or "LIMITED" or "UNLIMITED" or "SWL") c.Transmitter = p;
             else if (p is "FIXED" or "MOBILE" or "PORTABLE" or "ROVER") c.Station = p;
+            else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS") c.Time = p;
+            else if (p is "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN") c.Overlay = p;
         }
         if (_w.Session?.Def.Modes.Count == 1) c.Mode = _w.Session.Def.Modes[0] == "SSB" ? "SSB" : _w.Session.Def.Modes[0];
         return c;
@@ -918,8 +920,10 @@ public sealed class AppServices : IDisposable
                     {
                         Contest = s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, Category = Category(), ClaimedScore = s.Score.Score,
                         CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
-                        Location = _s.Station.Section,
+                        Location = CabrilloLocation(),
                     };
+                    if (s.Def.Cabrillo == "RSGB-IOTA")
+                        o.ExtraHeaders.Add(new("CATEGORY-DXPEDITION", _s.Category.ToUpperInvariant().Contains("NON-DXPEDITION") || !_s.Category.ToUpperInvariant().Contains("DXPEDITION") ? "NON-DXPEDITION" : "DXPEDITION"));
                     var text = CabrilloWriter.Write(_s.Station, o, log, s.Qtcs);
                     await SaveText($"{call}.log", "Cabrillo", "*.log;*.cbr", text);
                     break;
@@ -954,6 +958,16 @@ public sealed class AppServices : IDisposable
             }
         }
         catch (Exception ex) { Diagnostics.Write("Esportazione", ex); _w.Toast("Esportazione non riuscita: " + ex.Message); }
+    }
+
+    /// <summary>LOCATION del Cabrillo: stato/sezione per USA e Canada, «DX» per tutti gli altri (regole CQ e ARRL).</summary>
+    string CabrilloLocation()
+    {
+        var id = _w.Session?.Def.Cabrillo ?? "";
+        if (id is "ARI-SEZ" or "ARI-40-80") return _s.Station.AriAsc.Length > 0 ? _s.Station.AriAsc : "NM";   // regolamento ARI: codice ASC o NM
+        var mp = _w.Cty?.Lookup(_s.Station.Call)?.Entity.MainPrefix ?? "";
+        bool wve = mp is "K" or "VE" or "KL" or "KH6";
+        return wve ? _s.Station.Section : "DX";
     }
 
     static string Version => typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "0.1";

@@ -62,7 +62,7 @@ public abstract class FormDialog : Window
 public sealed class StationDialog : FormDialog
 {
     readonly Settings _s;
-    readonly TextBox _call, _loc, _sec, _name, _email, _club, _ops, _iota, _ant;
+    readonly TextBox _call, _loc, _sec, _prov, _asc, _name, _email, _club, _ops, _iota, _ant;
     readonly NumericUpDown _cq, _itu, _pwr;
     public StationDialog(Settings s) : base("Stazione")
     {
@@ -72,7 +72,9 @@ public sealed class StationDialog : FormDialog
         _loc = Row("Locatore (6 caratteri)", Tb(st.Locator, true), "Serve per distanze, azimut e contest VHF.");
         _cq = Row("Zona CQ", Num(st.CqZone, 0, 40), "0 = ricavata dal nominativo (cty.dat)");
         _itu = Row("Zona ITU", Num(st.ItuZone, 0, 90));
-        _sec = Row("Sezione / provincia / stato", Tb(st.Section, true), "Es. codice ASC ARI (C08), sigla provincia, sezione ARRL.");
+        _sec = Row("Sezione / stato (ARRL, RAC…)", Tb(st.Section, true), "Per i contest che chiedono stato o sezione.");
+        _prov = Row("Provincia", Tb(st.Province, true), "Sigla della provincia da cui operi (es. NA): ARI DX, 40/80, contest italiani.");
+        _asc = Row("Codice ASC Sezione ARI", Tb(st.AriAsc, true), "Es. C08. Va nel campo LOCATION per ARI Sezioni e 40/80; vuoto = non socio (NM).");
         _iota = Row("Riferimento IOTA", Tb(st.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
         _pwr = Row("Potenza (W)", Num(st.PowerW, 0, 2000));
         _ant = Row("Antenna", Tb(st.Antenna));
@@ -83,7 +85,7 @@ public sealed class StationDialog : FormDialog
     {
         var st = _s.Station;
         st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
-        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0); st.Section = (_sec.Text ?? "").Trim();
+        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0); st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
         st.IotaRef = (_iota.Text ?? "").Trim(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? ""; st.Name = _name.Text ?? ""; st.Email = _email.Text ?? ""; st.Club = _club.Text ?? ""; st.Operators = _ops.Text ?? "";
         st.Country = ""; st.Continent = "";

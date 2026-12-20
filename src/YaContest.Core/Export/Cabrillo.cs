@@ -32,6 +32,8 @@ public sealed class CabrilloOptions
     public List<string> Soapbox { get; set; } = new();
     /// <summary>Scrive la colonna "transmitter id" (0/1) per le categorie MULTI-TWO.</summary>
     public bool TransmitterId { get; set; }
+    /// <summary>Righe di testata in più, specifiche del contest (es. CATEGORY-DXPEDITION per RSGB-IOTA).</summary>
+    public List<KeyValuePair<string, string>> ExtraHeaders { get; set; } = new();
     /// <summary>Sopra 30 MHz scrive la frequenza in kHz invece della banda (50, 144, 432, 1.2G...).</summary>
     public bool ExactVhfFrequency { get; set; }
     /// <summary>Campi inviati per QSO; default: <see cref="CabrilloWriter.DefaultSent"/>.</summary>
@@ -98,6 +100,7 @@ public static class CabrilloWriter
         H("CATEGORY-OPERATOR", c.Operator); H("CATEGORY-ASSISTED", c.Assisted); H("CATEGORY-BAND", c.Band);
         H("CATEGORY-MODE", c.Mode); H("CATEGORY-POWER", c.Power); H("CATEGORY-STATION", c.Station);
         H("CATEGORY-TIME", c.Time); H("CATEGORY-TRANSMITTER", c.Transmitter); H("CATEGORY-OVERLAY", c.Overlay);
+        foreach (var kv in o.ExtraHeaders) H(kv.Key, kv.Value);
         H("CERTIFICATE", o.Certificate);
         if (o.ClaimedScore != null) H("CLAIMED-SCORE", o.ClaimedScore.Value.ToString(CultureInfo.InvariantCulture));
         H("CLUB", me.Club);

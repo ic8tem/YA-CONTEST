@@ -84,7 +84,11 @@ public sealed class StationInfo
     public string Locator { get; set; } = "";
     public int CqZone { get; set; }
     public int ItuZone { get; set; }
-    public string Section { get; set; } = "";     // ARRL/RAC, codice ASC ARI, provincia...
+    public string Section { get; set; } = "";     // ARRL/RAC, stato, sezione (se non c'è un campo più preciso)
+    /// <summary>Sigla della provincia da cui si opera (contest italiani, es. NA).</summary>
+    public string Province { get; set; } = "";
+    /// <summary>Codice ASC della Sezione ARI di appartenenza (es. C08); vuoto = non socio (NM).</summary>
+    public string AriAsc { get; set; } = "";
     public string State { get; set; } = "";
     public string Name { get; set; } = "";
     public string Email { get; set; } = "";

@@ -6,7 +6,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 |---|---|---|---|---|
 | `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
 | `ARI-DX` | ARI International DX | CW/SSB/RTTY | nome e scambio verificati, punti da verificare | `ARIDX.json` |
-| `ARI-SEZIONI` (nome da verificare) | Contest delle Sezioni ARI HF | CW/SSB/RTTY | dal regolamento fornito | `ARISEZHF.json` |
+| `ARI-SEZ` | Contest delle Sezioni ARI HF | CW/SSB/RTTY | dal regolamento fornito | `ARISEZHF.json` |
 | `ARRL-10` | ARRL 10-Meter | CW/SSB | verificate | `ARRL10.json` |
 | `ARRL-160` | ARRL 160-Meter | CW | verificate | `ARRL160.json` |
 | `ARRL-DX-CW` | ARRL International DX CW | CW | verificate | `ARRLDXCW.json` |

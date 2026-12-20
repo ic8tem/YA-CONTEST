@@ -112,7 +112,7 @@
    "per": "band",
    "label": "Prefissi SA",
    "when": {
-    "his": "SA"
+    "his": "SA&!MM"
    }
   },
   {

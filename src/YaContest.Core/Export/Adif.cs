@@ -20,7 +20,7 @@ public static class AdifWriter
     {
         ["160"] = "160m", ["80"] = "80m", ["60"] = "60m", ["40"] = "40m", ["30"] = "30m", ["20"] = "20m", ["17"] = "17m",
         ["15"] = "15m", ["12"] = "12m", ["10"] = "10m", ["6"] = "6m", ["4"] = "4m", ["2"] = "2m", ["1.25m"] = "1.25m", ["70cm"] = "70cm", ["33cm"] = "33cm",
-        ["23cm"] = "23cm", ["13cm"] = "13cm", ["9cm"] = "9cm", ["6cm"] = "6cm", ["3cm"] = "3cm", ["1.2cm"] = "1.25cm",
+        ["23cm"] = "23cm", ["13cm"] = "13cm", ["9cm"] = "9cm", ["6cm"] = "6cm", ["3cm"] = "3cm", ["1.2cm"] = "1.25cm", ["6mm"] = "6mm",
     };
 
     public static string AdifBand(string band) => BandNames.TryGetValue(band, out var b) ? b : band;
@@ -78,6 +78,8 @@ public static class AdifWriter
             var nr = rc.FirstOrDefault(x => x.All(char.IsDigit) && x.Length <= 5 && !(x.Length == 3 && x == q.RcvdRst));
             if (nr != null && int.TryParse(nr, out var srx)) F(sb, "SRX", srx.ToString(CultureInfo.InvariantCulture));
             F(sb, "SRX_STRING", string.Join(" ", rc));
+            // scambio ricevuto completo, campo per campo, per rileggerlo senza ambiguità (RST non in testa, campi vuoti)
+            F(sb, "APP_YACONTEST_RCVD", string.Join("|", q.RcvdExch));
             var grid = rc.FirstOrDefault(x => x.Length >= 4 && Geo.Locator.IsValid(x));
             F(sb, "GRIDSQUARE", grid?.ToUpperInvariant());
             if (q.DistanceKm > 0) F(sb, "DISTANCE", q.DistanceKm.ToString(CultureInfo.InvariantCulture));
@@ -144,6 +146,7 @@ public static class AdifReader
                 if (G("GRIDSQUARE").Length > 0) rcvd.Add(G("GRIDSQUARE").ToUpperInvariant());
             }
             if (G("RST_RCVD").Length > 0) rcvd.Insert(0, G("RST_RCVD"));
+            if (r.ContainsKey("APP_YACONTEST_RCVD")) { rcvd.Clear(); rcvd.AddRange(r["APP_YACONTEST_RCVD"].Split('|')); while (rcvd.Count > 0 && rcvd[^1].Length == 0) rcvd.RemoveAt(rcvd.Count - 1); }   // file scritto da YA-CONTEST
             var q = new Qso
             {
                 TimeUtc = DateTime.SpecifyKind(ts, DateTimeKind.Utc),

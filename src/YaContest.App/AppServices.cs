@@ -721,7 +721,13 @@ public sealed partial class AppServices : IDisposable
         {
             _rtty = new RttyEngine(12000, _s.RttyMark, _s.RttyMark + _s.RttyShift, 45.45, RttyDecoders.All,
                                    RttyFlags.Afc | RttyFlags.UnshiftOnSpace | (DeepLowCpu() ? RttyFlags.DeepLowCpu : RttyFlags.None));
-            try { _rtty.SetCallsignList(null); } catch { }
+            try
+            {
+                // elenco nominativi per la correzione del decoder C (MASTER.SCP, se c'è): nessun costo, qualche nominativo in più a −9/−12 dB
+                var scpFile = new[] { DataDir, Path.Combine(AppContext.BaseDirectory, "data") }.Select(d => Path.Combine(d, "MASTER.SCP")).FirstOrDefault(File.Exists);
+                _rtty.SetCallsignList(scpFile);
+            }
+            catch { try { _rtty.SetCallsignList(null); } catch { } }
             _rtty.CharReceived += OnRttyChar;
             _rtty.StartCapture(_s.AudioInDevice);
             _rttyError = "";
@@ -761,7 +767,7 @@ public sealed partial class AppServices : IDisposable
 
     void OnRttyChar(RttyChar c)
     {
-        if ((int)c.Decoder != _w.Digital.SelectedDecoder) return;
+        if ((int)c.Decoder != (int)_rtty!.Shown((RttyDecoderId)_w.Digital.SelectedDecoder)) return;   // C non attivo (50 Bd, 200 Hz): mostra A
         _rxPending.Append(c.Ch);
     }
 
@@ -1038,13 +1044,18 @@ public sealed partial class AppServices : IDisposable
                         ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
                         TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO") || Category() is { Operator: "MULTI-OP", Transmitter: "TWO" },
                         PointsColumn = s.Def.CabrilloPoints,
+                        // RST davanti allo scambio solo se il contest lo prevede (non Sweepstakes, Field Day, NAQP, QSO party...)
+                        SentRst = s.Def.Sent.Count == 0 || s.Def.Sent.Values.Any(l => l.Contains("rst")),
+                        RcvdRst = s.Def.Rcvd.Count == 0 || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "rst")),
+                        // "eu031" → "EU-031" solo se il contest ha un campo IOTA (i VK Shires "NA4" restano così)
+                        IotaForm = s.Def.Sent.Values.Any(l => l.Contains("iota")) || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "iota")),
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")
                     {
                         // CQ WW RTTY: zona + stato/provincia per W/VE, «DX» per tutti gli altri (cqwwrtty.com/cabrillo.htm)
                         static IList<string> Dx(IList<string> f) { var l = f.ToList(); if (l.Count == 2) l.Add("DX"); return l; }
-                        o.SentFields = q => Dx(CabrilloWriter.DefaultSent(q));
-                        o.RcvdFields = q => Dx(CabrilloWriter.DefaultRcvd(q));
+                        o.SentFields = q => Dx(CabrilloWriter.DefaultSent(q, o));
+                        o.RcvdFields = q => Dx(CabrilloWriter.DefaultRcvd(q, o));
                     }
                     if (s.Def.Cabrillo == "RSGB-IOTA")
                         o.ExtraHeaders.Add(new("CATEGORY-DXPEDITION", _s.Category.ToUpperInvariant().Contains("NON-DXPEDITION") || !_s.Category.ToUpperInvariant().Contains("DXPEDITION") ? "NON-DXPEDITION" : "DXPEDITION"));

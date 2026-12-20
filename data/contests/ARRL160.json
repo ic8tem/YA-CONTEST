@@ -58,7 +58,8 @@
   },
   {
    "when": {
-    "his": "!W/VE"
+    "his": "!W/VE",
+    "my": "W/VE"
    },
    "points": 5
   },

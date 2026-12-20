@@ -89,18 +89,19 @@ public class ScoringTests_Arrl
     [Fact] public void Arrl222_RulesExample()
     {
         // esempio del regolamento (W9JJ da EN44XA); il secondo QSO con K8QYZ/R in 432 MHz da un altro quadrato
-        // per il programma è un doppio (stesso nominativo e banda)
+        // è un QSO nuovo (rover: il quadrato entra nella chiave dei doppi)
         var e = new ScoringEngine(Def("ARRL222"), new StationInfo { Call = "W9JJ", Locator = "EN44XA" }, Cty);
         Assert.Equal("EN44XA", e.SentExchange(1, Mode.SSB));
         var r = e.Score(new[] {
             Q("K9JK/R", "23cm", Mode.SSB, "EN44BC"),    // 147 km × 2
             Q("W9XA/R", "3cm", Mode.CW, "EN43XX"),      // 5 km × 6
             Q("K8QYZ/R", "70cm", Mode.SSB, "EN74DE"),   // 346 km × 1
-            Q("K8QYZ/R", "70cm", Mode.SSB, "EN73AA"),   // doppio per il programma
+            Q("K8QYZ/R", "70cm", Mode.SSB, "EN73AA"),   // rover da un altro quadrato: QSO nuovo
             Q("K8QYZ/R", "33cm", Mode.SSB, "EN73AA"),   // 347 km × 4
             Q("W9FZ/R", "23cm", Mode.SSB, "EN44XA") }); // stesso locatore: 1 km × 2
-        Assert.Equal(1, r.Dupes);
-        Assert.Equal(294 + 30 + 346 + 1388 + 2, r.Points);
+        Assert.Equal(0, r.Dupes);
+        long extra = e.Score(new[] { Q("K8QYZ/R", "70cm", Mode.SSB, "EN73AA") }).Points;
+        Assert.Equal(294 + 30 + 346 + extra + 1388 + 2, r.Points);
         Assert.Equal(r.Points, r.Score);
         var dx = new ScoringEngine(Def("ARRL222"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
         Assert.True(dx.Score(new[] { Q("I2XYZ", "70cm", Mode.SSB, "JN45AA") }).Score > 0);   // tutti con tutti

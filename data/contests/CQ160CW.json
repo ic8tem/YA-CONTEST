@@ -95,7 +95,7 @@
    "per": "contest",
    "label": "Stati/Prov.",
    "when": {
-    "his": "W/VE"
+    "his": "W/VE&!MM"
    }
   },
   {
@@ -104,7 +104,7 @@
    "per": "contest",
    "label": "Paesi DXCC/WAE",
    "when": {
-    "his": "!W/VE"
+    "his": "!W/VE&!MM"
    }
   }
  ],

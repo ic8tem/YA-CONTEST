@@ -446,7 +446,17 @@ public sealed class ScoringEngine
     }
 
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
-    string DupeKey(Qso q) => DupeKeyBase(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+
+    static readonly System.Text.RegularExpressions.Regex Grid4Rx = new(@"^[A-R]{2}[0-9]{2}", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>Rover (/R): da un quadrato nuovo è un QSO nuovo (ARRL VHF, CQ VHF), il quadrato entra nella chiave dei doppi.</summary>
+    static string RoverGrid(Qso q)
+    {
+        if (!q.Call.EndsWith("/R", StringComparison.OrdinalIgnoreCase)) return "";
+        foreach (var v in q.RcvdExch) if (v != null && Grid4Rx.IsMatch(v)) return "|" + v[..4].ToUpperInvariant();
+        return "";
+    }
 
     string DupeKeyBase(Qso q) => Def.Dupe switch
     {
@@ -668,7 +678,29 @@ public sealed class ScoringEngine
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
         foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
-        ev.Points = ev.IsDupe ? 0 : (int)Math.Round(p);
+        int evPts = (int)Math.Round(p);
+        if (!ev.IsDupe && Def.Bonuses.Count > 0)
+        {
+            // bonus una tantum (IAC: primo QSO con un quadrato italiano) se non è già nel log
+            HashSet<string>? taken = st?.Bonuses;
+            if (taken == null)
+            {
+                taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var q in log.Where(q => !q.IsDupe))
+                {
+                    var y = Prepare(q);
+                    foreach (var b in Def.Bonuses)
+                        if (Match(b.When, y) && MultValue(b.Source, y) is { Length: > 0 } v0 && b.Values.ContainsKey(v0)) taken.Add($"{b.Label}|{v0}");
+                }
+            }
+            foreach (var b in Def.Bonuses)
+            {
+                if (!Match(b.When, x)) continue;
+                var v = MultValue(b.Source, x);
+                if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && !taken.Contains($"{b.Label}|{v}")) evPts += bonus;
+            }
+        }
+        ev.Points = ev.IsDupe ? 0 : evPts;
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
         if (Locator.IsValid(loc) && Locator.IsValid(Me.Locator)) { ev.DistanceKm ??= Locator.IaruKm(Me.Locator, loc); ev.Azimuth = Locator.Azimuth(Me.Locator, loc); }

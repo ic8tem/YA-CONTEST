@@ -55,7 +55,7 @@ public static class EdiWriter
     static readonly Dictionary<string, string> PBand = new(StringComparer.OrdinalIgnoreCase)
     {
         ["6"] = "50 MHz", ["4"] = "70 MHz", ["2"] = "145 MHz", ["70cm"] = "435 MHz", ["23cm"] = "1,3 GHz", ["13cm"] = "2,3 GHz",
-        ["9cm"] = "3,4 GHz", ["6cm"] = "5,7 GHz", ["3cm"] = "10 GHz", ["1.2cm"] = "24 GHz",
+        ["9cm"] = "3,4 GHz", ["6cm"] = "5,7 GHz", ["3cm"] = "10 GHz", ["1.2cm"] = "24 GHz", ["6mm"] = "47 GHz",
     };
 
     public static string PBandName(string band) => PBand.TryGetValue(band, out var b) ? b : band;
@@ -111,7 +111,7 @@ public static class EdiWriter
         {
             var (rst, nr, exch, wwl) = fields(q);
             bool err = q.Call.Length == 0 || q.Call.Equals("ERROR", StringComparison.OrdinalIgnoreCase);
-            int p = q.IsDupe || err ? 0 : (q.Points > 0 ? q.Points : q.DistanceKm);
+            int p = q.IsDupe || err ? 0 : q.Points;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
             string nW = "", nE = "", nD = "";
             if (!q.IsDupe && !err)
             {

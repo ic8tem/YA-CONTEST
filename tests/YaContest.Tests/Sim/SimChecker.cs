@@ -75,12 +75,15 @@ public static class SimChecker
             ExactVhfFrequency = def.Distance != null, Location = loc,
             ModeCodes = new Dictionary<string, string>(def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
             TransmitterId = def.Id.StartsWith("WRTC"), PointsColumn = def.CabrilloPoints,
+            SentRst = def.Sent.Count == 0 || def.Sent.Values.Any(l => l.Contains("rst")),
+            RcvdRst = def.Rcvd.Count == 0 || def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "rst")),
+            IotaForm = def.Sent.Values.Any(l => l.Contains("iota")) || def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "iota")),
         };
         if (def.Cabrillo == "CQ-WW-RTTY")
         {
             static IList<string> Dx(IList<string> f) { var l = f.ToList(); if (l.Count == 2) l.Add("DX"); return l; }
-            o.SentFields = q => Dx(CabrilloWriter.DefaultSent(q));
-            o.RcvdFields = q => Dx(CabrilloWriter.DefaultRcvd(q));
+            o.SentFields = q => Dx(CabrilloWriter.DefaultSent(q, o));
+            o.RcvdFields = q => Dx(CabrilloWriter.DefaultRcvd(q, o));
         }
         if (def.Cabrillo == "RSGB-IOTA") o.ExtraHeaders.Add(new("CATEGORY-DXPEDITION", "NON-DXPEDITION"));
         return o;
@@ -281,7 +284,7 @@ public static class SimChecker
         if (!spec.Contains("rst"))
         {
             var q0 = log.Qsos.OrderBy(q => q.TimeUtc).First();
-            var s0 = (o.SentFields ?? CabrilloWriter.DefaultSent)(q0);
+            var s0 = (o.SentFields ?? (q => CabrilloWriter.DefaultSent(q, o)))(q0);
             if (s0.Count > 0 && s0[0] == q0.SentRst && !q0.SentExch.StartsWith(q0.SentRst))
                 res.P("CAB-SENT-RST", $"scambio senza RST ({string.Join(" ", spec)}) ma il Cabrillo scrive '{string.Join(" ", s0)}'");
         }
@@ -295,7 +298,7 @@ public static class SimChecker
         if (rd.Qtcs.Count != log.Qtcs.Count) res.P("CAB-QTC", $"riletti {rd.Qtcs.Count} QTC su {log.Qtcs.Count}");
         if (rd.Contest != o.Contest) res.P("CAB-READ", $"CONTEST riletto '{rd.Contest}'");
         var sorted = log.Qsos.OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).ToList();
-        var sent = o.SentFields ?? CabrilloWriter.DefaultSent; var rcvd = o.RcvdFields ?? CabrilloWriter.DefaultRcvd;
+        var sent = o.SentFields ?? (q => CabrilloWriter.DefaultSent(q, o)); var rcvd = o.RcvdFields ?? (q => CabrilloWriter.DefaultRcvd(q, o));
         int ns = sorted.Max(q => sent(q).Count), nr = sorted.Max(q => rcvd(q).Count);
         int mism = 0;
         for (int i = 0; i < sorted.Count; i++)
@@ -310,6 +313,7 @@ public static class SimChecker
             if (o.PointsColumn) expR.Add(a.Points.ToString("000"));
             var gotS = b.SentExch.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
             if (!gotS.SequenceEqual(expS, StringComparer.OrdinalIgnoreCase)) why.Add($"inviato [{string.Join(" ", gotS)}] ≠ [{string.Join(" ", expS)}]");
+            expR = expR.Select(v => v == "-" ? "" : v).ToList();   // il lettore legge "-" come campo vuoto
             if (!b.RcvdExch.SequenceEqual(expR, StringComparer.OrdinalIgnoreCase)) why.Add($"ricevuto [{string.Join(" ", b.RcvdExch)}] ≠ [{string.Join(" ", expR)}]");
             if (why.Count == 0) continue;
             // cause già note: colonna del trasmettitore indovinata male, nominativo cercato nella colonna sbagliata (colonne inviate/ricevute asimmetriche)
@@ -322,10 +326,10 @@ public static class SimChecker
         foreach (var a in sorted)
         {
             // RST ricevuto non in prima posizione (YLRL: progressivo, RST, sezione): DefaultRcvd lo ripete in testa
-            if (a.RcvdRst.Length > 0 && a.RcvdExch.Length > 1 && a.RcvdExch[0] != a.RcvdRst && a.RcvdExch.Contains(a.RcvdRst))
+            if (a.RcvdRst.Length > 0 && rcvd(a).Count(v => v == a.RcvdRst) > a.RcvdExch.Count(v => v == a.RcvdRst) && a.RcvdExch.Contains(a.RcvdRst))
             { res.P("CAB-RST-DUP", $"{Fmt(a)} scritto come [{string.Join(" ", rcvd(a))}]"); break; }
         }
-        foreach (var a in sorted)
+        if (o.IotaForm) foreach (var a in sorted)
         {
             var fl = eng0.FieldsFor(a.Call, a.RcvdExch);
             int k = Enumerable.Range(0, Math.Min(fl.Count, a.RcvdExch.Length)).FirstOrDefault(i => fl[i].Kind != "iota" && CabrilloWriter.IotaForm(a.RcvdExch[i]) != a.RcvdExch[i], -1);

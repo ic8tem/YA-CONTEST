@@ -44,6 +44,12 @@ public sealed class CabrilloOptions
     public Func<Qso, IList<string>>? RcvdFields { get; set; }
     /// <summary>Colonna finale con i punti del QSO, 3 cifre (Volta RTTY: "... rst exch zn pts").</summary>
     public bool PointsColumn { get; set; }
+    /// <summary>Mette l'RST inviato davanti a SentExch se manca. No per i contest senza RST nello scambio (Sweepstakes, Field Day, NAQP...).</summary>
+    public bool SentRst { get; set; } = true;
+    /// <summary>Mette l'RST ricevuto davanti ai campi ricevuti se non c'è già.</summary>
+    public bool RcvdRst { get; set; } = true;
+    /// <summary>Scrive i riferimenti IOTA come "EU-031". Solo per i contest con un campo IOTA (non i VK Shires: "NA4" resta "NA4").</summary>
+    public bool IotaForm { get; set; } = true;
     /// <summary>Esclude i doppi dal file (default: no, i doppi si lasciano: li toglie il controllore).</summary>
     public bool SkipDupes { get; set; }
 }
@@ -80,23 +86,29 @@ public static class CabrilloWriter
         return m.Success ? m.Groups[1].Value.ToUpperInvariant() + "-" + m.Groups[2].Value.PadLeft(3, '0') : s;
     }
 
-    public static IList<string> DefaultSent(Qso q)
+    public static IList<string> DefaultSent(Qso q) => DefaultSent(q, null);
+
+    public static IList<string> DefaultSent(Qso q, CabrilloOptions? o)
     {
-        var parts = q.SentExch.Split(Ws, StringSplitOptions.RemoveEmptyEntries).Select(IotaForm).ToList();
+        bool iota = o?.IotaForm ?? true, rst = o?.SentRst ?? true;
+        var parts = q.SentExch.Split(Ws, StringSplitOptions.RemoveEmptyEntries).Select(x => iota ? IotaForm(x) : x).ToList();
         if (parts.Count == 0)
         {
-            if (q.SentRst.Length > 0) parts.Add(q.SentRst);
+            if (q.SentRst.Length > 0 && rst) parts.Add(q.SentRst);
             if (q.SentNr > 0) parts.Add(q.SentNr.ToString("000", CultureInfo.InvariantCulture));
         }
-        else if (q.SentRst.Length > 0 && parts[0] != q.SentRst) parts.Insert(0, q.SentRst);
+        else if (rst && q.SentRst.Length > 0 && !parts.Contains(q.SentRst)) parts.Insert(0, q.SentRst);
         return parts;
     }
 
     /// <summary>Scambio ricevuto: i campi RcvdExch (preceduti da RcvdRst se non già compreso).</summary>
-    public static IList<string> DefaultRcvd(Qso q)
+    public static IList<string> DefaultRcvd(Qso q) => DefaultRcvd(q, null);
+
+    public static IList<string> DefaultRcvd(Qso q, CabrilloOptions? o)
     {
-        var parts = q.RcvdExch.Select(x => IotaForm(x.Trim().Replace(' ', '_'))).Where(x => x.Length > 0).ToList();
-        if (q.RcvdRst.Length > 0 && (parts.Count == 0 || parts[0] != q.RcvdRst)) parts.Insert(0, q.RcvdRst);
+        bool iota = o?.IotaForm ?? true, rst = o?.RcvdRst ?? true;
+        var parts = q.RcvdExch.Select(x => x.Trim().Replace(' ', '_')).Select(x => iota ? IotaForm(x) : x).Where(x => x.Length > 0).ToList();
+        if (rst && q.RcvdRst.Length > 0 && !parts.Contains(q.RcvdRst)) parts.Insert(0, q.RcvdRst);
         return parts;
     }
 
@@ -124,8 +136,8 @@ public static class CabrilloWriter
         H("OPERATORS", me.Operators);
         foreach (var s in o.Soapbox) H("SOAPBOX", s);
 
-        var sent = o.SentFields ?? DefaultSent;
-        var rcvd = o.RcvdFields ?? DefaultRcvd;
+        var sent = o.SentFields ?? (q => DefaultSent(q, o));
+        var rcvd = o.RcvdFields ?? (q => DefaultRcvd(q, o));
         var rows = log.Where(q => !(o.SkipDupes && q.IsDupe)).OrderBy(q => q.TimeUtc).ThenBy(q => q.Id)
             .Select(q => (Q: q, S: sent(q), R: rcvd(q))).ToList();
         // larghezze di colonna per un file leggibile
@@ -231,12 +243,17 @@ public static class CabrilloReader
                 .Where(x => x.Idx > 0).GroupBy(x => x.N)
                 .ToDictionary(g => g.Key, g => g.GroupBy(x => x.Idx).OrderByDescending(h => h.Count()).First().Key);
         }
+        // colonna trasmettitore (0/1) solo per le categorie a due trasmettitori o se c'è su tutte le righe
+        var cat = (log.Header("CATEGORY-TRANSMITTER") + " " + log.Header("CATEGORY")).ToUpperInvariant();
+        bool txCol = cat.Contains("TWO") || log.Contest.StartsWith("WRTC", StringComparison.OrdinalIgnoreCase)
+            || (qsoLines.Count >= 2 && qsoLines.All(x => Tokens(x.Val) is var tt && tt.Length > 6 && (tt[^1] == "0" || tt[^1] == "1"))
+                && qsoLines.Select(x => Tokens(x.Val).Length).Distinct().Count() == 1);
         foreach (var (no, key, val) in qsoLines)
         {
             int? sc = sentFieldCount;
             var tk = Tokens(val);
             if (sc == null && majority.TryGetValue(tk.Length, out var idx) && idx < tk.Length - 4 && LooksLikeCall(tk[4 + idx].ToUpperInvariant())) sc = idx - 1;
-            var q = ParseQso(val, sc, log.Callsign, out var err);
+            var q = ParseQso(val, sc, log.Callsign, txCol, out var err);
             if (q == null) log.Errors.Add($"Riga {no}: {err}");
             else { if (key == "X-QSO") q.Comment = "X-QSO"; log.Qsos.Add(q); }
         }
@@ -284,7 +301,7 @@ public static class CabrilloReader
         return (0, bd?.Name ?? f);
     }
 
-    static Qso? ParseQso(string val, int? sentCount, string myCall, out string error)
+    static Qso? ParseQso(string val, int? sentCount, string myCall, bool txCol, out string error)
     {
         error = "";
         var t = val.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
@@ -299,7 +316,7 @@ public static class CabrilloReader
         var sent = rest.Skip(1).Take(callIdx - 1).ToList();
         var rcvd = rest.Skip(callIdx + 1).ToList();
         int radio = 1;
-        if (rcvd.Count == sent.Count + 1 && (rcvd[^1] == "0" || rcvd[^1] == "1"))
+        if (txCol && rcvd.Count >= 1 && (rcvd[^1] == "0" || rcvd[^1] == "1"))
         {
             radio = rcvd[^1] == "1" ? 2 : 1; rcvd.RemoveAt(rcvd.Count - 1);
         }
@@ -314,7 +331,7 @@ public static class CabrilloReader
             SentRst = sent.Count > 0 && IsRst(sent[0]) ? sent[0] : "",
             SentExch = string.Join(" ", sent),
             RcvdRst = rcvd.Count > 0 && IsRst(rcvd[0]) ? rcvd[0] : "",
-            RcvdExch = rcvd.ToArray(),
+            RcvdExch = rcvd.Select(x => x == "-" ? "" : x).ToArray(),   // "-" = campo mancante
             Radio = radio,
         };
         var nrTok = sent.FirstOrDefault(x => !IsRst(x) && int.TryParse(x, out _));

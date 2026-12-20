@@ -1,0 +1,85 @@
+{
+ "id": "ARRLFD",
+ "name": "ARRL Field Day",
+ "cabrillo": "ARRL-FD",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://www.arrl.org/files/file/Field-Day/2026/2026-Field-Day-Rules.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "quarto weekend completo di giugno (2026: 27–28 giugno), sab 18:00 – dom 20:59 UTC (27 h; 24 h consecutive se il montaggio inizia prima delle 18:00)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "RTTY",
+  "FT8",
+  "FT4",
+  "PSK",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm",
+  "33cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "bandmode",
+ "sent": {
+  "*": [
+   "memberOpt",
+   "section"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "cls",
+    "kind": "text",
+    "label": "Classe"
+   },
+   {
+    "id": "sec",
+    "kind": "section",
+    "label": "Sezione"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "powerScoreFactor": {
+  "QRP": 5,
+  "LOW": 2,
+  "HIGH": 1
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: classe (numero di trasmettitori + lettera A–F, es. \"3A\") e sezione ARRL/RAC; le stazioni DX inviano classe + \"DX\" (es. \"1D DX\"). Scrivi la classe in \"Club e numero socio\" e la sezione (o DX) in \"Sezione\". Partecipano le stazioni ARRL/RAC e dei paesi IARU Regione 2; le stazioni DX di altre regioni (es. Italia) possono essere collegate e dare punti, ma possono inviare solo un check-log. Ogni stazione una volta per banda e per modo (fonia, CW, digitale: tutti i modi digitali sono equivalenti). Fonia 1 punto, CW e digitale 2 punti. Moltiplicatore di potenza sull'intero punteggio QSO, dato dalla potenza massima usata: ×5 se ≤5 W e alimentazione non da rete né generatore (batterie, sole...), ×2 fino a 100 W (anche ≤5 W da rete o generatore: in quel caso imposta la potenza a più di 5 W), ×1 oltre 100 W. I punti bonus (alimentazione d'emergenza, media, satellite, GOTA, messaggi...) si sommano a mano dopo il moltiplicatore. Bande 160, 80, 40, 20, 15, 10 m e tutte da 50 MHz in su (niente 60/30/17/12 m); niente QSO via ripetitore. Il resoconto va su field-day.arrl.org (il Cabrillo vale come dupe sheet). Nome Cabrillo ARRL-FD: convenzione dei programmi, non indicata nel regolamento."
+}

@@ -1,0 +1,125 @@
+{
+ "id": "ARRLVHFSEP",
+ "name": "ARRL September VHF Contest",
+ "cabrillo": "ARRL-VHF-SEP",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf",
+ "rulesVersion": "v1.2 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend completo di settembre, sab 18:00 – lun 02:59 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "1.25m",
+  "70cm",
+  "33cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  },
+  "ROVER": {
+   "callSuffixes": [
+    "/R"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!W/VE",
+    "his": "!W/VE"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "band": [
+     "6",
+     "2"
+    ]
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "band": [
+     "1.25m",
+     "70cm"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "band": [
+     "33cm",
+     "23cm"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 4
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrati",
+   "when": {
+    "my": "W/VE"
+   }
+  },
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrati",
+   "when": {
+    "my": "!W/VE",
+    "his": "W/VE"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Le stazioni W/VE collegano tutti; le stazioni DX (es. Italia, ma anche KL7/KH6) solo stazioni W/VE: un QSO DX–DX vale 0. Qualsiasi banda da 50 MHz in su e qualsiasi modo; scambio: quadrato a 4 caratteri (rapporto facoltativo). Punti: 50 e 144 MHz 1, 222 e 432 MHz 2, 902 e 1296 MHz 3, da 2,3 GHz in su 4. Moltiplicatori = quadrati diversi per banda; punteggio = punti × moltiplicatori. Rover (/R): si possono ricollegare da ogni quadrato in cui si spostano (il programma li segna doppi: tienili, valgono), e il rover aggiunge al totale 1 moltiplicatore per ogni quadrato da cui ha trasmesso (da aggiungere a mano). Bande sopra 47 GHz non gestite. Cabrillo su contest-log-submission.arrl.org entro 10 giorni. Nome Cabrillo ARRL-VHF-SEP: convenzione dei programmi, non indicata nel regolamento."
+}

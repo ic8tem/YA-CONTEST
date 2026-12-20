@@ -1,0 +1,69 @@
+{
+ "id": "ARRL222",
+ "name": "ARRL 222 MHz and Up Distance Contest",
+ "cabrillo": "ARRL-222",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/222-MHz-Rules.pdf",
+ "rulesVersion": "v1.03 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di agosto, sab 18:00 – dom 17:59 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "1.25m",
+  "70cm",
+  "33cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ROVER": {
+   "callSuffixes": [
+    "/R"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "arrl",
+  "bandFactor": {
+   "1.25m": 2,
+   "70cm": 1,
+   "33cm": 4,
+   "23cm": 2,
+   "13cm": 6,
+   "9cm": 10,
+   "6cm": 10,
+   "3cm": 6,
+   "1.2cm": 20,
+   "6mm": 20
+  }
+ },
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Tutti possono collegare tutti (le stazioni DX sono la regione 18). Bande da 222 MHz a 241 GHz, qualsiasi modo; niente EME, ripetitori né mobili aeronautici. Scambio: locatore a 6 caratteri al momento del QSO (rapporto facoltativo). Punti = km tra i centri dei locatori (arrotondati; stesso locatore = 1 km) × fattore di banda: 222 MHz ×2, 432 ×1, 902 ×4, 1296 ×2, 2,3 GHz ×6, 3,4 e 5,7 GHz ×10, 10 GHz ×6, da 24 GHz in su ×20. Punteggio = somma dei punti, nessun moltiplicatore. Stessa stazione una volta per banda da ciascun quadrato a 4 caratteri: i rover (/R) che cambiano quadrato si ricollegano (il programma li segna doppi) e, se ci sono più QSO tra gli stessi quadrati, vale quello più lungo. Bande oltre 47 GHz non gestite. Cabrillo su contest-log-submission.arrl.org entro 14 giorni. Nome Cabrillo ARRL-222: convenzione dei programmi, non indicata nel regolamento."
+}

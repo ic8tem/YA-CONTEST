@@ -19,7 +19,7 @@ public static class AdifWriter
     static readonly Dictionary<string, string> BandNames = new(StringComparer.OrdinalIgnoreCase)
     {
         ["160"] = "160m", ["80"] = "80m", ["60"] = "60m", ["40"] = "40m", ["30"] = "30m", ["20"] = "20m", ["17"] = "17m",
-        ["15"] = "15m", ["12"] = "12m", ["10"] = "10m", ["6"] = "6m", ["4"] = "4m", ["2"] = "2m", ["70cm"] = "70cm",
+        ["15"] = "15m", ["12"] = "12m", ["10"] = "10m", ["6"] = "6m", ["4"] = "4m", ["2"] = "2m", ["1.25m"] = "1.25m", ["70cm"] = "70cm", ["33cm"] = "33cm",
         ["23cm"] = "23cm", ["13cm"] = "13cm", ["9cm"] = "9cm", ["6cm"] = "6cm", ["3cm"] = "3cm", ["1.2cm"] = "1.25cm",
     };
 

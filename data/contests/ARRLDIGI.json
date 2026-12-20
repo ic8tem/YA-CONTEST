@@ -1,0 +1,45 @@
+{
+ "id": "ARRLDIGI",
+ "name": "ARRL International Digital Contest",
+ "cabrillo": "ARRL-DIGI",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/Digital-Rules.pdf",
+ "rulesVersion": "v1.1 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di giugno, sab 18:00 – dom 23:59 UTC (single-op max 24 h, pause ≥ 60 min in uno o due blocchi)",
+ "modes": [
+  "FT8",
+  "FT4",
+  "PSK",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "arrlDigi"
+ },
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Tutti possono collegare tutti (DX compresi). Modi digitali escluso RTTY (FT8, FT4...); stessa stazione una volta per banda qualunque sia il modo. Scambio: quadrato locatore a 4 caratteri. Punti: 1 per QSO + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati: es. 1565 km = 1 + 4 = 5. Nessun moltiplicatore: punteggio = somma dei punti. Solo bassa potenza e QRP. Bande 160–6 m senza WARC. Cabrillo (modo DG) su contest-log-submission.arrl.org entro 7 giorni."
+}

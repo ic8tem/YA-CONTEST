@@ -1,0 +1,142 @@
+{
+ "id": "ARRLSCR",
+ "name": "ARRL School Club Roundup",
+ "cabrillo": "ARRL-SCR",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://www.arrl.org/school-club-roundup",
+ "rulesVersion": "2026–27 (pagina del regolamento e specifica Cabrillo 0.96) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terza settimana scolastica completa di ottobre e seconda di febbraio, lun 13:00 – ven 23:59 UTC (max 6 h ogni 24 h e 24 h in tutto)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "RTTY",
+  "PSK",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm",
+  "33cm",
+  "23cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "KL7",
+    "KH6",
+    "VE"
+   ]
+  },
+  "CLUB": {
+   "field": "cls",
+   "regex": "^C$"
+  },
+  "SCHOOL": {
+   "field": "cls",
+   "regex": "^S$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "memberOpt",
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "cls",
+    "kind": "text",
+    "label": "Classe I/C/S"
+   },
+   {
+    "id": "qth",
+    "kind": "state",
+    "label": "Stato/Prov./DX"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "qth",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "label": "Stato/Prov.",
+   "when": {
+    "his": "W/VE"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "DXCC",
+   "when": {
+    "his": "!W/VE"
+   }
+  },
+  {
+   "id": "club",
+   "source": "call",
+   "per": "contest",
+   "label": "Club",
+   "when": {
+    "his": "CLUB"
+   },
+   "bandWeight": {
+    "*": 2
+   }
+  },
+  {
+   "id": "school",
+   "source": "call",
+   "per": "contest",
+   "label": "Scuola",
+   "when": {
+    "his": "SCHOOL"
+   },
+   "bandWeight": {
+    "*": 5
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti possono partecipare e collegare tutti, DX compresi. Scambio: RST, classe (I = individuale, C = club o gruppo non scolastico, S = scuola) e stato USA, provincia/territorio canadese o \"DX\" (nel Cabrillo). Scrivi la classe in \"Club e numero socio\" e lo stato (o DX) in \"Sezione\". Stessa stazione una volta per banda e per modo (fonia, CW, digitale). Fonia 1 punto, CW e digitale 2. Moltiplicatore = stati + province/territori + entità DXCC (KL7 e KH6 come stati, KP4/KP2 e altri possedimenti come DX) + 2 × club collegati + 5 × scuole collegate; punteggio = punti × moltiplicatore. Tutte le bande tranne 60, 30, 17 e 12 m; niente ripetitori. Resoconto online entro 15 giorni (CATEGORY-STATION: CLASS-I, CLASS-C, CLASS-S-..)."
+}

@@ -1,0 +1,95 @@
+{
+ "id": "ARRLSSCW",
+ "name": "ARRL November Sweepstakes CW",
+ "cabrillo": "ARRL-SS-CW",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/SS-Rules.pdf",
+ "rulesVersion": "v2.2 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di novembre, sab 21:00 – lun 02:59 UTC (30 h; max 24 h di attività, pause ≥ 30 min)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE",
+    "KL7",
+    "KH6",
+    "KP4",
+    "KP2"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "serial",
+   "memberOpt",
+   "section"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "prec",
+    "kind": "text",
+    "label": "Prec."
+   },
+   {
+    "id": "chk",
+    "kind": "number",
+    "label": "Check"
+   },
+   {
+    "id": "sec",
+    "kind": "section",
+    "label": "Sezione",
+    "list": "arrl_sections"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "W/VE",
+    "his": "W/VE"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "sec",
+   "source": "rcvd:sec",
+   "per": "contest",
+   "label": "Sezione",
+   "when": {
+    "my": "W/VE",
+    "his": "W/VE"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo stazioni W/VE (USA, Canada, KL7, KH6, KP4, KP2): le stazioni DX non possono partecipare né dare punti. Ogni stazione si collega UNA sola volta in tutto il contest (non per banda). Scambio: progressivo, precedenza (Q = SO QRP, A = SO ≤100 W, B = SO alta potenza, U = Single Op Unlimited, M = multi-op, S = School Club), nominativo, check (ultime due cifre dell'anno della prima licenza) e sezione ARRL/RAC (85). Scrivi precedenza e check in \"Club e numero socio\" (es. \"A 79\") e la sezione in \"Sezione\": il nominativo va trasmesso a parte (macro). 2 punti per QSO; moltiplicatori = sezioni ARRL/RAC una volta sola; punteggio = punti × sezioni. Bande 160–10 m senza WARC. Log Cabrillo su contest-log-submission.arrl.org entro 7 giorni."
+}

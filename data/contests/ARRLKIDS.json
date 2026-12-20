@@ -1,0 +1,71 @@
+{
+ "id": "ARRLKIDS",
+ "name": "ARRL Kids Day",
+ "cabrillo": "ARRL-KIDS-DAY",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://www.arrl.org/kids-day",
+ "rulesVersion": "pagina dell'evento · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "di solito primo sabato di gennaio e terzo sabato di giugno, 18:00 – 23:59 UTC",
+ "modes": [
+  "SSB",
+  "FM",
+  "CW",
+  "DIGI"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "17",
+  "15",
+  "12",
+  "10",
+  "6",
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "name",
+   "memberOpt",
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "age",
+    "kind": "number",
+    "label": "Età"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Località"
+   },
+   {
+    "id": "col",
+    "kind": "text",
+    "label": "Colore",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Evento per avvicinare i ragazzi alla radio, senza classifica né punteggio ufficiale (il programma conta 1 punto per QSO solo come promemoria). Scambio suggerito: nome, età, località e colore preferito; scrivi età e colore in \"Club e numero socio\". Si può ricollegare la stessa stazione se cambia l'operatore (il programma lo segna doppio: tienilo). Attenzione alle restrizioni sul traffico per conto terzi nei QSO DX. Nessun log da inviare: certificato di partecipazione scaricabile e racconti sulla pagina Soapbox. Nome Cabrillo inventato (nessun log previsto)."
+}

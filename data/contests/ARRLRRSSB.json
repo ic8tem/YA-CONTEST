@@ -1,0 +1,77 @@
+{
+ "id": "ARRLRRSSB",
+ "name": "ARRL Rookie Roundup SSB",
+ "cabrillo": "ARRL-RR-SSB",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://www.arrl.org/rookie-roundup",
+ "rulesVersion": "2026 (pagina del regolamento) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "domenica del terzo weekend completo di aprile, 18:00 – 23:59 UTC (6 h)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ROOKIE": {
+   "field": "chk",
+   "regex": "^(23|24|25|26)$"
+  }
+ },
+ "sent": {
+  "*": [
+   "name",
+   "memberOpt",
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "chk",
+    "kind": "number",
+    "label": "Check"
+   },
+   {
+    "id": "qth",
+    "kind": "state",
+    "label": "Stato/Prov."
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "ROOKIE"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "qth",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "label": "Stato/Prov./DX"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Per radioamatori con licenza (o primo QSO) nell'anno in corso o nei tre precedenti (\"Rookie\"), o alla prima esperienza nel modo del contest; i non-Rookie lavorano solo Rookie e non hanno classifica. Max 100 W. Scambio: nominativo, nome, check (ultime due cifre dell'anno della licenza) e stato USA, provincia canadese, area messicana (XE1, XE2, XE3, XF1, XF4) o \"DX\". Scrivi il check in \"Club e numero socio\" e lo stato (o DX) in \"Sezione\". Punti (calcolati per una stazione Rookie): 2 con un Rookie (check 23–26 nel 2026: aggiornare ogni anno), 1 con un non-Rookie. Moltiplicatori una volta sola: 51 stati con DC, 13 province, 5 aree messicane, 1 DX generico (anche possedimenti USA come KP4, KH2); punteggio = punti × moltiplicatori. Stessa stazione una volta per banda. Nessun log: solo il modulo riassuntivo online entro 72 ore. Nome Cabrillo convenzionale, non indicato dall'ARRL."
+}

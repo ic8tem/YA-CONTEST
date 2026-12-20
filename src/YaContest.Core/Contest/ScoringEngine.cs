@@ -252,6 +252,14 @@ public sealed class ScoringEngine
                     // Verificato su 162 QSO di 4 log EDI: coincide su tutti.
                     x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
                     pts = x.Q.DistanceKm; break;
+                case "arrl":
+                    // ARRL 222 MHz e Up / 10 GHz e Up: km tra i centri dei locatori arrotondati, stesso locatore = 1 km
+                    // (verificato sull'esempio del regolamento 222 MHz: 147, 5, 346, 347, 1 km)
+                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc), MidpointRounding.AwayFromZero));
+                    pts = x.Q.DistanceKm; break;
+                case "arrlDigi":
+                    // ARRL International Digital: 1 punto + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati a 4 car.
+                    pts = 1 + Math.Max(1, Math.Ceiling(Locator.Km(Me.Locator[..4], loc[..4]) / 500)); break;
                 default: pts = x.Q.DistanceKm; break;
             }
             if (Def.Distance.BandFactor.TryGetValue(x.Q.Band, out var bf)) pts *= bf;

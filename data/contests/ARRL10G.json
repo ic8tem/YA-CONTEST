@@ -1,0 +1,76 @@
+{
+ "id": "ARRL10G",
+ "name": "ARRL 10 GHz and Up Contest",
+ "cabrillo": "ARRL-10-GHZ",
+ "sponsor": "ARRL",
+ "rulesUrl": "https://contests.arrl.org/ContestRules/10-GHz-Rules.pdf",
+ "rulesVersion": "v3.0 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend completo di agosto e terzo weekend completo di settembre, sab 09:00 – lun 07:59 UTC (max 42 h per weekend)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "DIGI"
+ ],
+ "bands": [
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "continents": [
+    "NA"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "arrl",
+  "bandFactor": {
+   "3cm": 1,
+   "1.2cm": 2,
+   "6mm": 3
+  }
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "my": "!NA"
+   },
+   "factor": 0
+  },
+  {
+   "when": {
+    "his": "!NA"
+   },
+   "factor": 0
+  }
+ ],
+ "pointAdds": [
+  {
+   "when": {
+    "my": "NA",
+    "his": "NA"
+   },
+   "points": 100
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Solo stazioni del Nord America tra loro: le stazioni europee non possono partecipare (i QSO valgono 0). Bande da 10 GHz alla luce, solo vie terrestri (niente EME, satelliti, aeromobili). Scambio: locatore a 6 caratteri. Punti = km tra i centri dei locatori × fattore di banda (10 GHz ×1, 24 GHz ×2, 47 GHz ×3, 75 GHz ×4, da 122 GHz ×5) + 100 punti per ogni nominativo diverso per banda (non moltiplicati). Si può ricollegare la stessa stazione sulla stessa banda se uno dei due si è spostato di almeno 16 km (il programma li segna doppi: valuta a mano). Bande oltre 47 GHz non gestite. Resoconto su contests.arrl.org/arrl10gscoresubmission.php entro 30 giorni. Nome Cabrillo ARRL-10-GHZ (elenco WWROF)."
+}

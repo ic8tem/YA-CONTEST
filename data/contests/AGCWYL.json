@@ -18,6 +18,10 @@
    "field": "yl",
    "regex": "^YL$",
    "memberRegex": "^YL?$"
+  },
+  "OM": {
+   "field": "yl",
+   "regex": "^OM$"
   }
  },
  "sent": {
@@ -95,5 +99,58 @@
   }
  ],
  "score": "pointsPlusBonus",
- "notes": "Solo 80 m, 3520–3560 kHz, CW. Le YL chiamano 'CQ TEST <nominativo>', gli OM 'CQ YL <nominativo>'. Scambio: RST + progressivo da 001 + YL o OM + nome (es. 579024 YL Rosel, 589019 OM Otto). Per inviare YL scrivi Y (o YL) in Stazione › Club e numero socio; il nome da Stazione › Nome. Punti: OM-YL 1, YL-YL 2, OM-OM 0; più 1 punto extra per ogni paese lavorato (anche DL). Punteggio = punti QSO + punti extra. Log (UTC, nominativo, scambio inviato e ricevuto, nome, punti e totale) al manager DL1DXL (dl1dxl@agcw.de) entro il 31 marzo."
+ "notes": "Solo 80 m, 3520–3560 kHz, CW. Le YL chiamano 'CQ TEST <nominativo>', gli OM 'CQ YL <nominativo>'. Scambio: RST + progressivo da 001 + YL o OM + nome (es. 579024 YL Rosel, 589019 OM Otto). Per inviare YL scrivi Y (o YL) in Stazione › Club e numero socio; il nome da Stazione › Nome. Punti: OM-YL 1, YL-YL 2, OM-OM 0; più 1 punto extra per ogni paese lavorato (anche DL). Punteggio = punti QSO + punti extra. Log (UTC, nominativo, scambio inviato e ricevuto, nome, punti e totale) al manager DL1DXL (dl1dxl@agcw.de) entro il 31 marzo.",
+ "rules": {
+  "source": "AGCW YL-CW-Party (regolamento inglese), https://www.agcw.de/contest/yl-cw-party/yl-cw-party-engl/, edizione 2027, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!YL",
+     "his": "OM"
+    },
+    "reason": "AGCW YL-CW-Party: i QSO tra OM valgono 0 punti"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "YL",
+    "label": "YL",
+    "mode": "CW"
+   },
+   {
+    "id": "OM",
+    "label": "OM",
+    "mode": "CW"
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "mode": "CW",
+    "notes": "3 punti per QSO completo ascoltato; la stessa YL al massimo 3 volte."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3520,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "AGCW YL-CW-Party: solo 3520–3560 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "dl1dxl@agcw.de",
+   "deadlineDays": 28,
+   "format": "other",
+   "notes": "Log (nominativo, nome, indirizzo; colonne UTC, nominativo, scambio inviato e ricevuto, nome del corrispondente, punti e totale) a DL1DXL, Lothar Grahle, Zum Landgestüt 15, 01468 Moritzburg, da ricevere entro il 31 marzo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -50,5 +50,46 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Solo CW (A1A) e SOLO tasti semiautomatici (bug): chiamata CQ BUG, all'inizio del QSO vanno dati entrambi i nominativi (es. DL1ABC de DL9XYZ). Frequenze: 80 m 3510–3560 kHz, 40 m 7010–7040 kHz (band plan IARU R1 obbligatorio). Scambio: RST + progressivo di 3 cifre da 001 + / + anno in cui l'operatore ha imparato a usare il bug (es. 599 017/89); scrivi l'anno (2 cifre) in Stazione › Club e numero socio: viene inviato dopo il progressivo. 1 punto per QSO completo, ogni stazione una volta su 80 e una su 40 m; punteggio = somma dei punti, nessun moltiplicatore. Nel log vanno indicati anche il tipo di bug (facoltativi numero di serie e anno di costruzione): aggiungili a mano nel Cabrillo (SOAPBOX). Log Cabrillo o TXT entro 14 giorni a semiautomatic@agcw.de (DJ9BM, Volker Enderlein) o con il modulo della pagina; niente log cartacei. Attestato PDF per tutti."
+ "notes": "Solo CW (A1A) e SOLO tasti semiautomatici (bug): chiamata CQ BUG, all'inizio del QSO vanno dati entrambi i nominativi (es. DL1ABC de DL9XYZ). Frequenze: 80 m 3510–3560 kHz, 40 m 7010–7040 kHz (band plan IARU R1 obbligatorio). Scambio: RST + progressivo di 3 cifre da 001 + / + anno in cui l'operatore ha imparato a usare il bug (es. 599 017/89); scrivi l'anno (2 cifre) in Stazione › Club e numero socio: viene inviato dopo il progressivo. 1 punto per QSO completo, ogni stazione una volta su 80 e una su 40 m; punteggio = somma dei punti, nessun moltiplicatore. Nel log vanno indicati anche il tipo di bug (facoltativi numero di serie e anno di costruzione): aggiungili a mano nel Cabrillo (SOAPBOX). Log Cabrillo o TXT entro 14 giorni a semiautomatic@agcw.de (DJ9BM, Volker Enderlein) o con il modulo della pagina; niente log cartacei. Attestato PDF per tutti.",
+ "rules": {
+  "source": "AGCW Schlackertastenabend (pagina tedesca), https://www.agcw.de/contest/sta/, edizioni 2027, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1.5
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore CW con tasto semiautomatico (bug)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Solo tasti semiautomatici (bug). Nel log anche il tipo di bug (facoltativi numero di serie e anno di costruzione)."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "AGCW Schlackertastenabend: 80 m solo 3510–3560 kHz"
+   },
+   {
+    "band": "40",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "AGCW Schlackertastenabend: 40 m solo 7010–7040 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "semiautomatic@agcw.de",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Log TXT in formato comune (es. Cabrillo) per e-mail o con il modulo della pagina, entro 14 giorni; niente log cartacei né invii in ritardo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

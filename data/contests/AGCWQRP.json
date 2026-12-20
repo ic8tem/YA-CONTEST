@@ -146,5 +146,83 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Solo CW (A1A), single-op, un solo TX/RX; vietati decoder. Chiamata: CQ QRP TEST. Scambio: RST + progressivo da 001 + categoria + numero di socio AGCW o NM (es. 599 003 QRP 1234, 599 027 MP NM). La categoria inviata la ricava il programma dalla potenza impostata (VLP ≤1 W, QRP ≤5 W, MP ≤25 W, QRO oltre); il numero socio da Stazione › Club e numero socio (vuoto = NM). Ogni stazione una volta per banda (80 m 3510–3560, 20 m 14000–14060 kHz, 40/15/10 m). Punti: QRO-QRO 0; QRO con QRP/MP/VLP 2; MP con MP/QRP/VLP 2; QRP/VLP tra loro 3. Ogni QSO con un socio AGCW = un moltiplicatore per banda. Punteggio = punti × moltiplicatori. Log Cabrillo v2/v3 (file NOMINATIVO.CBR) su contest.agcw.de/qrpc entro il 31 marzo."
+ "notes": "Solo CW (A1A), single-op, un solo TX/RX; vietati decoder. Chiamata: CQ QRP TEST. Scambio: RST + progressivo da 001 + categoria + numero di socio AGCW o NM (es. 599 003 QRP 1234, 599 027 MP NM). La categoria inviata la ricava il programma dalla potenza impostata (VLP ≤1 W, QRP ≤5 W, MP ≤25 W, QRO oltre); il numero socio da Stazione › Club e numero socio (vuoto = NM). Ogni stazione una volta per banda (80 m 3510–3560, 20 m 14000–14060 kHz, 40/15/10 m). Punti: QRO-QRO 0; QRO con QRP/MP/VLP 2; MP con MP/QRP/VLP 2; QRP/VLP tra loro 3. Ogni QSO con un socio AGCW = un moltiplicatore per banda. Punteggio = punti × moltiplicatori. Log Cabrillo v2/v3 (file NOMINATIVO.CBR) su contest.agcw.de/qrpc entro il 31 marzo.",
+ "rules": {
+  "source": "AGCW QRP-Contest (regolamento inglese), https://www.agcw.de/contest/qrp/qrp-c-engl/, edizione 2027, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "QRO",
+     "his": "QRO"
+    },
+    "reason": "AGCW QRP: i QSO tra stazioni QRO valgono 0 punti"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "VLP",
+    "label": "VLP – fino a 1 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 1
+   },
+   {
+    "id": "QRP",
+    "label": "QRP – fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "MP",
+    "label": "MP – fino a 25 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 25
+   },
+   {
+    "id": "QRO",
+    "label": "QRO – oltre 25 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Classifica separata."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "AGCW QRP: 80 m solo 3510–3560 kHz"
+   },
+   {
+    "band": "20",
+    "minKHz": 14000,
+    "maxKHz": 14060,
+    "forbidden": false,
+    "reason": "AGCW QRP: 20 m solo 14000–14060 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.agcw.de/qrpc/",
+   "deadlineDays": 17,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo v2 o v3 via upload, file NOMINATIVO.CBR, entro il 31 marzo. Un solo TX e RX alla volta; vietati decoder e software di lettura."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

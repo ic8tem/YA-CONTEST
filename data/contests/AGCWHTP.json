@@ -143,5 +143,67 @@
  ],
  "mults": [],
  "score": "sumPoints",
- "notes": "Due eventi separati (HTP80 a febbraio, HTP40 a settembre): usa un log per ciascuno. Solo CW (A1A) con tasto verticale, single-op, ricezione a orecchio. 80 m solo 3510–3560 kHz. Scambio: RST + progressivo da 001 + classe + nome + età (YL o chi non vuole dirla: xx), es. 569001 A Tom 39. La classe la ricava il programma dalla potenza (A ≤5 W, B ≤50 W, C ≤150 W); nome ed età da Stazione › Nome (scrivi ad es. 'Tom 39'). Ogni stazione una sola volta. Punti: A-A 9, A-B 7, A-C 5, B-B 4, B-C 3, C-C 2. Nessun moltiplicatore: punteggio = somma dei punti. Log (STF o Cabrillo consigliati; nell'intestazione categoria, stazione, calcolo dei punti e dichiarazione d'uso del tasto verticale) per e-mail a htp@agcw.de o upload sul sito, entro il 28 febbraio (HTP80) o il 30 settembre (HTP40)."
+ "notes": "Due eventi separati (HTP80 a febbraio, HTP40 a settembre): usa un log per ciascuno. Solo CW (A1A) con tasto verticale, single-op, ricezione a orecchio. 80 m solo 3510–3560 kHz. Scambio: RST + progressivo da 001 + classe + nome + età (YL o chi non vuole dirla: xx), es. 569001 A Tom 39. La classe la ricava il programma dalla potenza (A ≤5 W, B ≤50 W, C ≤150 W); nome ed età da Stazione › Nome (scrivi ad es. 'Tom 39'). Ogni stazione una sola volta. Punti: A-A 9, A-B 7, A-C 5, B-B 4, B-C 3, C-C 2. Nessun moltiplicatore: punteggio = somma dei punti. Log (STF o Cabrillo consigliati; nell'intestazione categoria, stazione, calcolo dei punti e dichiarazione d'uso del tasto verticale) per e-mail a htp@agcw.de o upload sul sito, entro il 28 febbraio (HTP80) o il 30 settembre (HTP40).",
+ "rules": {
+  "source": "AGCW Straight Key Party (Handtastenparty, regolamento inglese), https://www.agcw.de/contest/htp/htp-en/, edizioni 2027, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Classe A – fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Solo tasto verticale, ricezione a orecchio."
+   },
+   {
+    "id": "B",
+    "label": "Classe B – fino a 50 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "powerMaxW": 50,
+    "notes": "Solo tasto verticale, ricezione a orecchio."
+   },
+   {
+    "id": "C",
+    "label": "Classe C – fino a 150 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Solo tasto verticale, ricezione a orecchio."
+   },
+   {
+    "id": "D",
+    "label": "Classe D – SWL",
+    "transmitter": "SWL",
+    "mode": "CW",
+    "notes": "Nel log entrambi i nominativi e almeno un rapporto completo per QSO."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "AGCW HTP: 80 m solo 3510–3560 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "htp@agcw.de",
+   "deadlineDays": 22,
+   "format": "cabrillo",
+   "notes": "File .STF o .CBR per e-mail o con il modulo della pagina; nell'intestazione categoria, descrizione della stazione, calcolo dei punti e dichiarazione d'uso del solo tasto verticale. Entro il 28 febbraio (HTP80) o il 30 settembre (HTP40)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -68,5 +68,70 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Solo CW (A1A), solo single-op. Chiamata: CQ AGCW TEST. Scambio: RST + progressivo da 001; i soci AGCW aggiungono il numero di socio (es. 599 067/2583: scrivi il tuo in Stazione › Club e numero socio, lascialo vuoto se non sei socio). Bande 80 m 3510–3560, 40 m 7010–7040, 20 m 14000–14060 kHz. Ogni stazione una volta per banda; 1 punto per QSO; ogni QSO con un socio AGCW vale un moltiplicatore per banda. Punteggio = punti × moltiplicatori. Categorie: 1 >150 W, 2 ≤150 W, 3 ≤5 W. Log Cabrillo v2/v3 via upload su contest.agcw.de/hnyc entro il 14 gennaio 23:00 UTC."
+ "notes": "Solo CW (A1A), solo single-op. Chiamata: CQ AGCW TEST. Scambio: RST + progressivo da 001; i soci AGCW aggiungono il numero di socio (es. 599 067/2583: scrivi il tuo in Stazione › Club e numero socio, lascialo vuoto se non sei socio). Bande 80 m 3510–3560, 40 m 7010–7040, 20 m 14000–14060 kHz. Ogni stazione una volta per banda; 1 punto per QSO; ogni QSO con un socio AGCW vale un moltiplicatore per banda. Punteggio = punti × moltiplicatori. Categorie: 1 >150 W, 2 ≤150 W, 3 ≤5 W. Log Cabrillo v2/v3 via upload su contest.agcw.de/hnyc entro il 14 gennaio 23:00 UTC.",
+ "rules": {
+  "source": "AGCW Happy New Year Contest (regolamento inglese), https://www.agcw.de/contest/hnyc/hnyc-engl/, edizione 2027, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "CAT1",
+    "label": "Categoria 1 – oltre 150 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW"
+   },
+   {
+    "id": "CAT2",
+    "label": "Categoria 2 – fino a 150 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "powerMaxW": 150
+   },
+   {
+    "id": "CAT3",
+    "label": "Categoria 3 – fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "AGCW HNY: 80 m solo 3510–3560 kHz"
+   },
+   {
+    "band": "40",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "AGCW HNY: 40 m solo 7010–7040 kHz"
+   },
+   {
+    "band": "20",
+    "minKHz": 14000,
+    "maxKHz": 14060,
+    "forbidden": false,
+    "reason": "AGCW HNY: 20 m solo 14000–14060 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.agcw.de/hnyc/",
+   "deadlineDays": 13,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo v2 o v3 via upload, entro il 14 gennaio 23:00 UTC; dichiarazione esplicita di aver rispettato il regolamento."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

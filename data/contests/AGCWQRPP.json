@@ -98,5 +98,57 @@
   }
  ],
  "score": "sumBandPointsTimesMults",
- "notes": "Solo CW (A1A), single-op, un solo TX/RX; vietati decoder. Chiamata: CQ QRP TEST. Scambio: RST + progressivo da 001 + classe (es. 579001 A): classe A ≤5 W, B ≤20 W, ricavata dalla potenza impostata. Bande 80 m 3510–3560, 40 m 7000–7040, 20 m 14000–14060, 15 m 21000–21070, 10 m 28000–28070 kHz. Ogni stazione una volta per banda; QSO con classe A 2 punti, con classe B 1 punto, con stazioni QRO 0 punti e nessun moltiplicatore. Moltiplicatori: paesi DXCC (anche il proprio) per banda. Punteggio = somma, banda per banda, di punti della banda × moltiplicatori della banda. Log STF o Cabrillo (file nominativo_classe, es. dj4fv_a.cbr) per e-mail a qrp-party@agcw.de entro 14 giorni (15 maggio)."
+ "notes": "Solo CW (A1A), single-op, un solo TX/RX; vietati decoder. Chiamata: CQ QRP TEST. Scambio: RST + progressivo da 001 + classe (es. 579001 A): classe A ≤5 W, B ≤20 W, ricavata dalla potenza impostata. Bande 80 m 3510–3560, 40 m 7000–7040, 20 m 14000–14060, 15 m 21000–21070, 10 m 28000–28070 kHz. Ogni stazione una volta per banda; QSO con classe A 2 punti, con classe B 1 punto, con stazioni QRO 0 punti e nessun moltiplicatore. Moltiplicatori: paesi DXCC (anche il proprio) per banda. Punteggio = somma, banda per banda, di punti della banda × moltiplicatori della banda. Log STF o Cabrillo (file nominativo_classe, es. dj4fv_a.cbr) per e-mail a qrp-party@agcw.de entro 14 giorni (15 maggio).",
+ "rules": {
+  "source": "AGCW QRP/QRP-Party (regolamento inglese), https://www.agcw.de/contest/qrp-qrp/qrp-qrp-party/, edizione 2027, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Categoria A – fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "B",
+    "label": "Categoria B – fino a 20 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 20
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "AGCW QRP/QRP-Party: 80 m solo 3510–3560 kHz"
+   },
+   {
+    "band": "20",
+    "minKHz": 14000,
+    "maxKHz": 14060,
+    "forbidden": false,
+    "reason": "AGCW QRP/QRP-Party: 20 m solo 14000–14060 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "qrp-party@agcw.de",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Log elettronico STF o Cabrillo (solo ASCII), file con nominativo e classe (es. dj4fv_a.cbr), da ricevere entro il 15 maggio. Un solo TX e RX alla volta; vietati decoder e software di lettura. I QSO con stazioni QRO non contano."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

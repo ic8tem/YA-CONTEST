@@ -39,3 +39,26 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **SARL HF**: bonus +2 per la stessa stazione su tre bande assente; ZS7 (Antartide) non riconosciuto come area 8 (anche HAMNET).
 - **SA10M**: esclusione del proprio paese dai moltiplicatori è un'interpretazione. **TRANSTASMAN**: tre blocchi da 2 ore calcolati come uno.
 - **SAC CW/SSB**: regole lasciate nelle notes (sactest.net blocca l'accesso automatico).
+
+## Gruppo 0
+- **ALPEADRIA**: bande "6" e "4" da togliere (VHF solo 2 m 144,000–144,399, UHF da 70 cm); mancano le bande da 47 GHz in su (cat. H–L); sponsor vuoto (ARI-OVSV-HRS-ZRS).
+- **ARRL160**: KL7, KH6, KP1–KP5 e KH0–KH9 contano come W/VE (sezioni ARRL); oggi DX.
+- **ARRL10**: mancano i moltiplicatori regione ITU delle /MM.
+- **AGCWQRPP**: le note danno intervalli su 40/15/10 m che il regolamento non indica (solo 80 e 20 m).
+- **ARI4080**: rulesUrl corretto (contest.ari.it/hf_web/rules/).
+- **AGBNEMIGA, AGBPARTY, AGBNYSB**: solo fonti vecchie (2002–2005).
+- **ALARA**: tipo OM dedotto dal campo socio (Y, YL, A, M, ALARA = YL).
+
+## Gruppo 3
+- **OKOMDXCW/SSB**: tutte le stazioni contano distretti OK/OM e paesi (DXCC più WAE) per banda; oggi i paesi solo per OK/OM. /MM 5 punti, non moltiplicatori.
+- **NSARA**: logFormat "adif" ma il regolamento chiede carta, testo o ASCII.
+- **LABREDX**: doppi per modo da confermare.
+- **MQC144**: raddoppio QRP non modellato.
+- **LAZIOVHF**: ariroma.it irraggiungibile, regole parziali. **OPENUKRRTTY**: solo fonte 2001.
+
+## Gruppo 5
+- **QRP ARCI** (Fall, Spring, Hoot Owl, Summer, Holiday): gli SPC sembrano contare per banda; oggi una volta nel contest.
+- **QP_VT**: bassa potenza fino a 150 W (oggi 100). **QP_TX, QP_WV**: QRP 10 W fonia, 5 W CW/digitale.
+- **RDXC**: RI1AN entità e oblast a parte, non nel tipo RU.
+- **RDAC**: per gli stranieri i moltiplicatori RDA forse per banda.
+- **QP_PA**: progressivi ammessi fuori ordine (nessun controllo).

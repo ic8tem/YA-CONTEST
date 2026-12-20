@@ -56,5 +56,17 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Punti = QRB in km × il coefficiente più alto tra le due stazioni: Nord (I1, IX1, I2, I3, IN3, IV3, I4) ×1, Centro (I5, I6, IØ Umbria) ×2, Sud e Lazio (I7, I8, IT9, ISØ, IØ Lazio) ×4, estero ×2. Una stazione una sola volta (SSB o CW), niente modi digitali. Scambio RS(T) + progressivo + locatore a 6 caratteri + provincia (gli stranieri non la passano). Log EDI con la provincia in testata; soci ARI del Lazio indicano la Sezione."
+ "notes": "Punti = QRB in km × il coefficiente più alto tra le due stazioni: Nord (I1, IX1, I2, I3, IN3, IV3, I4) ×1, Centro (I5, I6, IØ Umbria) ×2, Sud e Lazio (I7, I8, IT9, ISØ, IØ Lazio) ×4, estero ×2. Una stazione una sola volta (SSB o CW), niente modi digitali. Scambio RS(T) + progressivo + locatore a 6 caratteri + provincia (gli stranieri non la passano). Log EDI con la provincia in testata; soci ARI del Lazio indicano la Sezione.",
+ "rules": {
+  "source": "FONTE: riassunto già presente nelle notes della definizione (dal regolamento 144 MHz 2021 di ARI Roma, https://www.ariroma.it/wp/wp-content/uploads/2021/04/Regolamento-Contest-Lazio-144-MHz-2021.pdf); il sito ariroma.it non è raggiungibile (connessione chiusa, 2026-12-20) e non si è trovato un regolamento più recente: categorie, durata e scadenza non indicate",
+  "submission": {
+   "method": "other",
+   "address": "",
+   "format": "edi",
+   "notes": "Log EDI con la provincia in testata; i soci ARI del Lazio indicano la Sezione. Indirizzo e scadenza non riportati nel riassunto: vedere il regolamento ARI Roma dell'anno. Una stazione una sola volta (SSB o CW), niente modi digitali."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

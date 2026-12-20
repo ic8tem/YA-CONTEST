@@ -51,5 +51,66 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Solo CW (A1A), solo singolo operatore, vietati decoder e software di lettura. Chiamata: CQ AGCW TEST. Scambio: RST + progressivo a 3 cifre da 001 + classe + locatore a 6 caratteri (es. 579001 A JO31XX). Classe dalla potenza d'uscita: A fino a 5 W, B oltre 5 fino a 50 W, C oltre 50 W (il programma la ricava dalla potenza impostata); classe e QTH non si cambiano durante una sezione. 1 punto per km, somma di tutti i QRB. Ogni banda conta a sé: un log EDI (REG1TEST) per banda a vhfuhf@agcw.de entro 8 giorni. I QSO non completati vanno nel log ma non contano. Nome Cabrillo non usato (log EDI)."
+ "notes": "Solo CW (A1A), solo singolo operatore, vietati decoder e software di lettura. Chiamata: CQ AGCW TEST. Scambio: RST + progressivo a 3 cifre da 001 + classe + locatore a 6 caratteri (es. 579001 A JO31XX). Classe dalla potenza d'uscita: A fino a 5 W, B oltre 5 fino a 50 W, C oltre 50 W (il programma la ricava dalla potenza impostata); classe e QTH non si cambiano durante una sezione. 1 punto per km, somma di tutti i QRB. Ogni banda conta a sé: un log EDI (REG1TEST) per banda a vhfuhf@agcw.de entro 8 giorni. I QSO non completati vanno nel log ma non contano. Nome Cabrillo non usato (log EDI).",
+ "rules": {
+  "source": "AGCW VHF/UHF-Contest (pagina tedesca), https://www.agcw.de/contest/vhf-uhf/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Classe A – fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Classe e posizione non cambiano durante una sezione. Un log per banda (VHF 14–17 UTC su 2 m, UHF 17–18 UTC su 70 cm)."
+   },
+   {
+    "id": "B",
+    "label": "Classe B – oltre 5 fino a 50 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "powerMaxW": 50,
+    "notes": "Classe e posizione non cambiano durante una sezione. Un log per banda."
+   },
+   {
+    "id": "C",
+    "label": "Classe C – oltre 50 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Classe e posizione non cambiano durante una sezione. Un log per banda."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 144025,
+    "maxKHz": 144150,
+    "forbidden": false,
+    "reason": "AGCW VHF: solo 144,025–144,150 MHz"
+   },
+   {
+    "band": "70cm",
+    "minKHz": 432025,
+    "maxKHz": 432150,
+    "forbidden": false,
+    "reason": "AGCW UHF: solo 432,025–432,150 MHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "vhfuhf@agcw.de",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Un file EDI (REG1TEST) per banda, nome VHFUHFAAAAMM-Nominativo_VHF|UHF_Classe.edi, entro 8 giorni; log errati non vengono corretti né valutati. Stazioni di club solo con un unico operatore."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

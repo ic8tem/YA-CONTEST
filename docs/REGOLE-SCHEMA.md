@@ -40,6 +40,6 @@ Regole per chi compila:
 
 - Solo dal **regolamento ufficiale** più recente (sito dell'organizzatore). Se un punto non è scritto, non metterlo.
 - Le condizioni di `forbidden` usano i tipi di stazione già definiti in `stationTypes`; se ne serve uno nuovo, aggiungilo lì.
-- Le bande con il nome usato dal programma: "160", "80", "40", "20", "15", "10", "6", "2m", "70cm"…
+- Le bande con il nome usato dal programma: "160", "80", "40", "20", "15", "10", "6", "2" (i 2 m), "70cm"…
 - Se il regolamento non ha limiti di tempo, niente `timing`; se non ha la regola dei 10 minuti, niente `tenMinuteRule`.
 - I testi (`label`, `reason`, `notes`) in italiano.

@@ -1,0 +1,119 @@
+{
+ "id": "YUDX",
+ "name": "YU DX Contest (International YUDX HF Contest)",
+ "cabrillo": "YU-DX",
+ "sponsor": "SRS (Savez radio-amatera Srbije)",
+ "rulesUrl": "https://yudx.yu1srs.org.rs/YUDXC_2026_EN.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (PDF scaricato da yudx.yu1srs.org.rs/rules; nome Cabrillo non indicato dal regolamento: YU-DX, quello di N1MM)",
+ "when": "ultimo weekend completo di settembre, sab 12:00 – dom 11:59 UTC (2026: 26–27 settembre; 2027: 25–26 settembre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "YU": {
+   "countries": [
+    "YU"
+   ]
+  }
+ },
+ "sent": {
+  "YU": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "YU": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "okr",
+    "kind": "province",
+    "label": "Distretto YU",
+    "list": "yu_districts"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "YU",
+    "his": "YU"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "YU"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "okr",
+   "source": "rcvd:okr",
+   "per": "band",
+   "label": "Distretto YU",
+   "when": {
+    "my": "!YU",
+    "his": "YU"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti, 80–10 m secondo il band plan IARU R1 (vietato chiamare CQ nei segmenti DX), CW e SSB; la stessa stazione si può lavorare una volta in CW e una in SSB per banda. Chiamata CQ YU o TEST YU. Scambio: stazioni non YU RS(T) + progressivo; stazioni YU/YT RS(T) + sigla del distretto (es. 599 SBB; elenco yu_districts, scrivila in Stazione › Provincia). Punti: QSO con YU/YT 10, altro continente 4, stesso continente (escluso il proprio paese) 2, proprio paese 1; YU–YU 1. Moltiplicatori per banda indipendentemente dal modo: per gli stranieri paesi DXCC + distretti YU, per le stazioni YU solo paesi DXCC. Punteggio = punti × moltiplicatori; classifica YU separata. Categorie A SO-AB CW QRP (5 W), B/C SO-AB CW LP/HP, D/E SSB LP/HP, F/G Mixed LP/HP (LP 100 W, HP 1500 W), H–L single band Mixed, M MOST. Cluster e skimmer ammessi, self-spot ammesso. Differenza di orario oltre 3 minuti, nominativo o scambio errati = QSO non valido; un nuovo moltiplicatore senza log deve comparire in almeno altri due log. Log Cabrillo via web upload sul sito YUDXC (problemi: yudx@yu1srs.org.rs) entro 10 giorni (2026: entro il 7 ottobre 23:59 UTC); i doppi non sono penalizzati e vanno lasciati nel log."
+}

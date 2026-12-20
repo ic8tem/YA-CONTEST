@@ -1,0 +1,94 @@
+{
+ "id": "WWPMC",
+ "name": "WW PMC Contest (Peace Messenger Cities)",
+ "cabrillo": "WWPMC",
+ "sponsor": "Radioklub Slovenj Gradec S59DCD",
+ "rulesUrl": "https://www.s59dcd.si/index.php/sl/ww-pmc/ww-pmc-contest-rules",
+ "rulesVersion": "regolamento del novembre 2015, tuttora pubblicato · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: WWPMC da N1MM, che il regolamento elenca tra i programmi supportati)",
+ "when": "primo weekend completo di gennaio, sab 12:00 – dom 12:00 UTC (2027: 2–3 gennaio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "PMC": {
+   "field": "x",
+   "regex": "^[A-Z]{3}$",
+   "memberRegex": "^[A-Z]{3}$"
+  }
+ },
+ "sent": {
+  "PMC": [
+   "rst",
+   "memberOpt"
+  ],
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "x",
+    "kind": "text",
+    "label": "Zona CQ o sigla PMC"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "PMC",
+    "his": "PMC"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "PMC"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "PMC"
+   },
+   "points": 25
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "pmc",
+   "source": "rcvd:x",
+   "per": "bandmode",
+   "label": "PMC",
+   "when": {
+    "his": "PMC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti; sono stazioni PMC quelle che abitano entro 50 km dal centro di una Peace Messenger City, i soci di club con sede entro 50 km da una PMC, o chi trasmette in portatile da una PMC (in Italia: ASI Assisi, COM Como, FIR Firenze, MZO Marzabotto, MIL Milano, RAV Ravenna, ROM Roma; elenco completo ww_pmc). Se sei una stazione PMC scrivi la sigla di 3 lettere in Stazione › Club e numero socio: verrà inviata al posto della zona CQ. Scambio: stazioni non PMC RS(T) + zona CQ, stazioni PMC RS(T) + sigla PMC. Punti: non PMC–non PMC 5 a testa; PMC–non PMC: 5 alla PMC, 25 alla non PMC; PMC–PMC di sigle diverse 10 a testa; PMC–PMC con la stessa sigla 5 a testa (il programma conta 10 anche in questo caso: correggi a mano o lascia fare al log checker). Moltiplicatori: sigle PMC per banda e per modo (CW e SSB separati). Punteggio = somma dei punti × moltiplicatori. 160–10 m, CW e SSB (frequenze consigliate nel regolamento). Categorie PMC e NONPMC: single-op HP (1500 W), LP (100 W) CW/SSB/MIX, QRP (5 W) solo MIX; multi-op solo MIX HP. Self-spot ammesso solo in SSB. Log Cabrillo entro 7 giorni su https://www.vhfmanager.net/modules/log_reception.php?ContestID=471."
+}

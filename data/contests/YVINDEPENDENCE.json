@@ -1,0 +1,93 @@
+{
+ "id": "YVINDEPENDENCE",
+ "name": "Venezuelan Independence Day Contest (Concurso Independencia de Venezuela)",
+ "cabrillo": "YV-INDEPENDENCE",
+ "sponsor": "Radio Club Venezolano (YV5AJ)",
+ "rulesUrl": "https://radioyv.club/recursos/instructivos/bases-concurso-independencia-de-venezuela.pdf",
+ "rulesVersion": "bases edizione 2025 (ultime pubblicate) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "inizio di luglio, 24 ore 00:00–23:59 UTC (2025: 5 luglio)",
+ "modes": [
+  "SSB",
+  "CW",
+  "FT4"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "YV": {
+   "countries": [
+    "YV"
+   ]
+  }
+ },
+ "callAreaCountries": [
+  "YV"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "circ",
+   "source": "callArea",
+   "per": "band",
+   "label": "Circuito YV",
+   "when": {
+    "his": "YV"
+   },
+   "regex": "^YV[0-9]$"
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Modi SSB, CW e FT4; stessa stazione una volta per banda e per modo. Scambio: RS(T) + progressivo da 001. Punti: proprio paese 1, stesso continente 3, altro continente 5. Moltiplicatori per banda (indipendenti dal modo): i 9 circuiti venezuelani (cifra del nominativo YV/YW/YY/4M) + paesi DXCC/WAE, compreso il proprio. Punteggio: somma dei punti × somma dei moltiplicatori. Vietato l'autospot. QSO unici non validi. Categorie: mono-op monobanda o multibanda (SSB, CW, FT4 o misto), multi-op un TX solo misto, SWL. Log Cabrillo o ADIF per e-mail (allegato non compresso, oggetto «nome contest, nominativo») a contestyv.hf@gmail.com entro il 31 luglio. Le bandi 2026 non sono ancora pubblicate: verificare data e regole della nuova edizione. Nome CONTEST: del Cabrillo non indicato nel regolamento: YV-INDEPENDENCE da confermare."
+}

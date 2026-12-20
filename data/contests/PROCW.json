@@ -1,0 +1,68 @@
+{
+ "id": "PROCW",
+ "name": "PRO CW Contest (PCC)",
+ "cabrillo": "PCC",
+ "sponsor": "PRO RADIO CONTEST CLUB (YO2RR)",
+ "rulesUrl": "https://proradiocontestclub.com/PCC%20Rules.html",
+ "rulesVersion": "2027 (26ª edizione, revisione del 20 novembre 2026) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "primo weekend completo di dicembre, sab 12:00 – dom 11:59 UTC (2027: 4–5 dicembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "wpx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso WPX",
+   "when": {
+    "rel": "!sameCountry"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW, 80–10 m. Chiamata CQ PCC. Scambio: RST + progressivo da 001. Punti: QSO con il proprio paese DXCC 1, con un altro paese 2. Moltiplicatori: prefissi WPX diversi per banda, esclusi tutti i prefissi del proprio paese DXCC. Punteggio = punti di tutte le bande × somma dei moltiplicatori di tutte le bande. Ogni stazione una volta per banda. Cambio banda solo dopo almeno 5 minuti (tranne SO2R): ogni violazione costa l'1% del punteggio (non controllato dal programma). Categorie C&T (club e team), SO2R, SO-HP, SO-LP (100 W), SO-80/40/20/15/10, SWL, CL; dal 2027 niente più categorie M (soci). Log Cabrillo come allegato a pcc@proradiocontestclub.com entro la domenica successiva alle 24:00 UTC (2027: 12 dicembre); oggetto \"PRO CW Contest (categoria)\", file con il solo nominativo; indica nel log indirizzo postale ed e-mail. Il regolamento consiglia N1MM con il modulo UDC PRO-CW-Contest."
+}

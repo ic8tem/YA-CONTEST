@@ -1,0 +1,49 @@
+{
+ "id": "LZ6M",
+ "name": "LZ International SIX meters (50 MHz)",
+ "cabrillo": "LZ-SIX",
+ "sponsor": "Radio Club Lovech e BFRA (Bulgaria)",
+ "rulesUrl": "https://vhfcontest.bfra.bg/rules/lz-international-six-meters-rules",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (PDF LZ SIX meters rules; log EDI, il nome Cabrillo non serve)",
+ "when": "terzo weekend completo di giugno, sab 14:00 – dom 13:59 UTC (2027: 19–20 giugno; stesso weekend del contest IARU R1 50 MHz)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Solo 50 MHz, CW e SSB, secondo il band plan IARU R1 e la propria licenza (consigliato alle stazioni LZ: CW 50,080–50,110, SSB 50,120–50,250 MHz). Ogni stazione una volta sola indipendentemente dal modo; niente ripetitori, EME, VoIP. I doppi vanno marcati nel log, altrimenti sono penalizzati. Scambio: RS(T) + progressivo da 001 + locatore di 6 caratteri (es. 59005 KN22PR). Punti: 1 per km (calcolo IARU dai centri dei locatori); punteggio = somma dei km, senza moltiplicatori. Vietato cambiare locatore durante il contest. Categorie SO, MO (e SO LZ, MO LZ per i bulgari). Vengono classificati solo i partecipanti con almeno un QSO confermato con una stazione bulgara. Log EDI sul robot https://vhfcontest.bfra.bg/robot entro 8 giorni. Targa ai vincitori, attestato elettronico per tutti."
+}

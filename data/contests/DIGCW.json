@@ -1,0 +1,82 @@
+{
+ "id": "DIGCW",
+ "name": "DIG QSO Party HF CW",
+ "cabrillo": "DIG-CW",
+ "sponsor": "DIG (Diplom-Interessen-Gruppe)",
+ "rulesUrl": "https://diplom-interessen-gruppe.info/wp-content/uploads/2026/11/DIG_QSO_Party_English.pdf",
+ "rulesVersion": "regole in vigore dal 2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento, la piattaforma dig-contest.de riconosce il contest da sola: DIG-CW dai logger, DA VERIFICARE)",
+ "when": "secondo weekend completo di aprile (2027: 10–11 aprile); sab 13:00–16:00 UTC 20/15/10 m (14000–14060, 21000–21070, 28000–28070 kHz); dom 07:00–09:00 UTC 80 m (3510–3560 kHz), 09:00–11:00 UTC 40 m (7000–7040 kHz)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "DIG": {
+   "field": "dig",
+   "regex": "^[0-9]+$",
+   "memberRegex": "^[0-9]+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dig",
+    "kind": "number",
+    "label": "N. DIG (solo soci)",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "DIG"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dig",
+   "source": "rcvd:dig",
+   "per": "contest",
+   "label": "Socio DIG",
+   "when": {
+    "his": "DIG"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Parte telegrafia della DIG QSO Party (CW e SSB sono contest separati, come gli SWL). Orari e frequenze: sab 13:00–16:00 UTC 20/15/10 m (14000–14060, 21000–21070, 28000–28070 kHz); dom 07:00–09:00 UTC 80 m (3510–3560 kHz), 09:00–11:00 UTC 40 m (7000–7040 kHz). Chiamata CQ DIG. Scambio: RS(T) + numero di socio DIG; i non soci danno solo il rapporto (se sei socio scrivi il numero in Stazione › Club e numero socio, altrimenti lascialo vuoto). Ogni stazione una volta per banda. Punti: QSO con socio DIG 10, con non socio 1. Moltiplicatori: soci DIG diversi (una volta sola in tutto il contest) + paesi DXCC/WAE per banda. Punteggio = somma dei punti × (soci DIG + paesi). Log preferibilmente Cabrillo su https://dig-contest.de entro due settimane (problemi: DF1HPK, df1hpk@darc.de). Coppe ai vincitori, trofeo al migliore di ogni paese con almeno 10 log e alla migliore YL; attestati PDF per tutti."
+}

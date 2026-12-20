@@ -1,0 +1,121 @@
+{
+ "id": "OKDXRTTY",
+ "name": "OK DX RTTY Contest",
+ "cabrillo": "OK-DX-RTTY",
+ "sponsor": "ČRK (Český radioklub)",
+ "rulesUrl": "http://okrtty.crk.cz/index.php?page=english",
+ "rulesVersion": "2026 (regole invariate rispetto al 2025) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo OK-DX-RTTY indicato dal regolamento)",
+ "when": "sabato del terzo weekend completo di dicembre, 00:00–24:00 UTC (2026: 19 dicembre; 2027: 18 dicembre)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "OK": {
+   "countries": [
+    "OK"
+   ]
+  },
+  "RU/BY": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "cq",
+    "kind": "cqzone",
+    "label": "Zona CQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "RU/BY"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "band": [
+     "80",
+     "40"
+    ],
+    "rel": "otherContinent"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC",
+   "exclude": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
+  },
+  {
+   "id": "ok",
+   "source": "call",
+   "per": "band",
+   "label": "Stazione OK/OL",
+   "when": {
+    "my": "!OK",
+    "his": "OK"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo RTTY Baudot, 80–10 m secondo il band plan IARU. Chiamata CQ OK TEST. Scambio: RST + zona CQ. Punti: su 10, 15 e 20 m 1 per QSO nel proprio continente e 2 fuori continente; su 40 e 80 m 3 nel continente e 6 fuori. Moltiplicatori per banda: per le stazioni non OK/OL paesi DXCC + stazioni OK/OL diverse; per le stazioni OK/OL solo paesi DXCC. Punteggio = punti di tutte le bande × (paesi di tutte le bande + stazioni OK di tutte le bande). Per dichiarazione del ČRK sulla guerra in Ucraina, i log di Russia e Bielorussia non sono valutati e i QSO con queste stazioni sono annullati: qui valgono 0 punti e non sono moltiplicatori. Le stazioni senza log contano solo se compaiono in almeno 3 log. Categorie A1 single-op HP (>100 W), A2 single-op LP (<100 W), B single band, C multi-op un segnale, D SWL; A1, A2 e C possono cambiare banda una sola volta ogni 5 minuti (non controllato). Log Cabrillo su http://okrtty.crk.cz entro il 7° giorno dopo il contest (in caso di problemi: okrtty at crk.cz)."
+}

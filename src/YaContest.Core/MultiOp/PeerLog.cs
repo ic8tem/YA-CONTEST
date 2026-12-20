@@ -163,6 +163,8 @@ public sealed class PeerLog
     {
         FileImage img;
         lock (_lock) img = new FileImage { Station = Station, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid) };
+        var dir = Path.GetDirectoryName(Path.GetFullPath(path));
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
         var tmp = path + ".tmp";
         File.WriteAllText(tmp, JsonSerializer.Serialize(img, PeerJson.Options));
         if (File.Exists(path)) File.Replace(tmp, path, null); else File.Move(tmp, path);

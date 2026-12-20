@@ -1,0 +1,102 @@
+{
+ "id": "BALKANHF",
+ "name": "Balkan HF Contest",
+ "cabrillo": "BALKAN-HF",
+ "sponsor": "Federazioni balcaniche a rotazione (2024 e 2026: BFRA, Bulgaria)",
+ "rulesUrl": "https://bfra.bg/event/464",
+ "rulesVersion": "2024 (11ª edizione, ultimo testo pubblicato dall'organizzatore; la pagina 2026 bfra.bg/node/578 ora contiene solo i risultati) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "una domenica di febbraio, 13:00–17:00 UTC (2024: 11 febbraio; 2026: 15 febbraio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "BALKAN": {
+   "countries": [
+    "4O",
+    "5B",
+    "9A",
+    "E7",
+    "ER",
+    "LZ",
+    "S5",
+    "SV",
+    "SV/a",
+    "SV5",
+    "SV9",
+    "TA",
+    "TA1",
+    "YO",
+    "YU",
+    "Z3",
+    "Z6",
+    "ZA",
+    "ZC4"
+   ]
+  },
+  "QRP": {
+   "callSuffixes": [
+    "/QRP"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "!BALKAN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "QRP"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso balcanico",
+   "when": {
+    "his": "BALKAN"
+   }
+  }
+ ],
+ "score": "sumBandPointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Possono partecipare SOLO i radioamatori dei paesi balcanici (prefissi 4O, 5B, 9A, C4, E7, ER, H2, J4, LZ, P3, S5, SV-SZ, TA-TC, YM, YO-YR, YT, YU, Z3, Z6, ZA, ZC4): una stazione italiana non può partecipare. 80 e 40 m, CW e SSB; cambio banda solo dopo almeno 10 minuti sulla nuova banda. Ogni stazione una volta per banda indipendentemente dal modo. Scambio RS(T) + progressivo (continua cambiando banda o modo). Punti: QSO con stazione di categoria A 1, con stazione QRP (categoria B, max 10 W input, nominativo /QRP) 2; i QSO con stazioni non balcaniche qui valgono 0. Moltiplicatori per banda: prefissi balcanici, definiti dai PRIMI TRE caratteri del nominativo (LZ07KM conta LZ0, YO2014A conta YO2, SV0XCA/5 conta SV5): il programma usa il prefisso WPX, uguale tranne per i nominativi speciali con più cifre (es. LZ07KM → LZ07 invece di LZ0). Punteggio = punti 80 × molt. 80 + punti 40 × molt. 40. Categorie A (max 1000 W input) e B QRP (max 10 W input, /QRP dopo il nominativo). Log Cabrillo via e-mail entro una settimana (2024: bfra_hq@hotmail.com con copia a panayotdanev@yahoo.com); l'organizzatore cambia ogni anno, controlla il bando dell'anno."
+}

@@ -1,0 +1,93 @@
+{
+ "id": "NRAUBALTICCW",
+ "name": "NRAU-Baltic Contest CW",
+ "cabrillo": "NRAU-CW",
+ "sponsor": "NRAU e associazioni baltiche (2027: ERAU, Estonia)",
+ "rulesUrl": "https://www.nraubaltic.eu/rules",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (il modello Cabrillo del regolamento non ha la riga CONTEST: NRAU-CW è il nome usato da N1MM, DA VERIFICARE)",
+ "when": "domenica del secondo weekend completo di gennaio, 08:30–10:30 UTC; CW 3510–3560 e 7010–7060 kHz (2027: 10 gennaio)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NB": {
+   "countries": [
+    "ES",
+    "JW",
+    "JW/b",
+    "JX",
+    "LA",
+    "LY",
+    "OH",
+    "OH0",
+    "OJ0",
+    "OX",
+    "OY",
+    "OZ",
+    "SM",
+    "TF",
+    "YL"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "province"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "reg",
+    "kind": "province",
+    "label": "Regione",
+    "list": "nrau_regions"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "NB"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "reg",
+   "source": "rcvd:reg",
+   "per": "band",
+   "label": "Regione",
+   "when": {
+    "his": "NB"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest tra i paesi nordici e baltici (ES, JW, JX, LA, LY, OH, OH0, OJ0, OX, OY, OZ, SM, TF, YL): una stazione italiana non partecipa e i QSO con stazioni di altri paesi non valgono. La parte CW è un contest separato (log e progressivi distinti da quelli dell'altra parte); esiste anche una classifica MIXED. Solo 80 e 40 m, in contemporanea; i QSO fuori dai limiti di frequenza valgono 0. Scambio: RS(T) + progressivo da 001 + sigla di 2 lettere della regione (fylke/län/maakond...) dove si trova la stazione (elenco nrau_regions; scrivila in Stazione › Provincia). Ogni stazione una volta per banda. Punti: 2 per QSO corretto (1 se lo scambio ricevuto è errato: lo decide il log checker); stazioni senza log valgono solo se compaiono in almeno 10 log. Moltiplicatori: regioni per banda. Punteggio = punti × moltiplicatori delle due bande. Categorie A single-op HP, B single-op LP (max 100 W), C multi-op. Log Cabrillo sul sito nraubaltic.eu entro 7 giorni, separati per CW e SSB; lasciare i doppi nel log. Gara anche tra nazioni (somma di tutti i punteggi CW e SSB del paese)."
+}

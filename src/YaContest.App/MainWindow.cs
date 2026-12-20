@@ -644,6 +644,7 @@ public sealed partial class MainWindow : Window
     }
 
     Evaluation? _lastEv;
+    public Evaluation? LastEvaluation => _lastEv;
 
     void SetBandStatus(Evaluation? ev)
     {
@@ -675,6 +676,7 @@ public sealed partial class MainWindow : Window
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.Station.Call,
         };
+        if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
         {
             q.SentNr = _session.NextSerial(q.Band);
@@ -862,12 +864,17 @@ public sealed partial class MainWindow : Window
     void EditSelected()
     {
         if (_grid.SelectedItem is not LogRow row || _session == null) return;
-        _ = new QsoEditDialog(row.Q, _session).ShowDialog(this);
+        var s = _session; long id = row.Q.Id;
+        _ = new QsoEditDialog(row.Q, s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        {
+            var q = s.Log.FirstOrDefault(x => x.Id == id);
+            if (q != null) Services?.OnQsoUpdated(q);
+        }));
     }
 
     void DeleteSelected()
     {
-        if (_grid.SelectedItem is LogRow row) _session?.Delete(row.Q.Id);
+        if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q.Id); }
     }
 
 

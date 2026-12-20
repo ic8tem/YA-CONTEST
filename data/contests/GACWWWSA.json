@@ -1,0 +1,99 @@
+{
+ "id": "GACWWWSA",
+ "name": "GACW WWSA CW DX Contest (World Wide South America)",
+ "cabrillo": "WWSA",
+ "sponsor": "GACW – Grupo Argentino de CW",
+ "rulesUrl": "https://gacw.ar/wp-content/uploads/2024/02/WWSA_Reglas_Ingles.pdf",
+ "rulesVersion": "regolamento rev. 6 febbraio 2024 (in vigore anche nel 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend di giugno, sabato 15:00 – domenica 15:00 UTC (2027: 12–13 giugno)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SA": {
+   "continents": [
+    "SA"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona CQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "!SA",
+    "his": "SA"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "zone",
+   "source": "cqzone",
+   "per": "band",
+   "label": "Zona CQ"
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW, 24 ore. Scambio: RST + zona CQ. Punti: altro continente 3, stesso continente altro paese 1, stesso paese 0 (vale solo per i moltiplicatori); per chi è fuori dal Sud America i QSO con il Sud America valgono 5. Stessa stazione una volta per banda. Moltiplicatori per banda: zone CQ + paesi (DXCC-GACW-WAE); /MM conta solo come zona. Punteggio: punti × (zone + paesi). Vietati decodificatori CW, autospot, ricevitori remoti oltre 500 m. Categorie: mono-op monobanda o multibanda, multi-op mono o multi TX; potenza HIGH, LOW (100 W), QRP (5 W). Solo Cabrillo (CATEGORY-BAND ALL/80M…10M, CATEGORY-TRANSMITTER ONE/MULTI) da inviare come indicato su https://gacw.ar (robot di controllo) entro il 30 giugno. Nome CONTEST: del Cabrillo non indicato nel regolamento: WWSA da confermare."
+}

@@ -1,0 +1,152 @@
+{
+ "id": "SARLHAMNET",
+ "name": "SARL HAMNET 40 m Simulated Emergency Contest",
+ "cabrillo": "SARL-HAMNET",
+ "sponsor": "SARL / HAMNET (contest@peham.co.za)",
+ "rulesUrl": "https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf",
+ "rulesVersion": "SARL Contest Manual 2027 v1.1 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "1ª domenica di marzo, 12:00–14:00 UTC (2027: 7 marzo)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SADC": {
+   "countries": [
+    "ZS",
+    "V5",
+    "A2",
+    "Z2",
+    "3DA",
+    "C9",
+    "7P",
+    "ZS8"
+   ]
+  },
+  "FIELD": {
+   "field": "nr",
+   "regex": "^[2-7][0-9][0-9]$"
+  },
+  "A7": {
+   "countries": [
+    "3DA",
+    "7P",
+    "C9",
+    "Z2",
+    "ZS8"
+   ]
+  },
+  "A8": {
+   "countries": [
+    "A2",
+    "V5"
+   ]
+  },
+  "P50": {
+   "powerMaxW": 50
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "!SADC"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "FIELD",
+    "rel": "sameCallArea"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "FIELD"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "sameCallArea"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "my": "P50"
+   },
+   "factor": 3
+  },
+  {
+   "when": {
+    "my": "!P50"
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "area",
+   "source": "callArea",
+   "per": "contest",
+   "label": "Area ZS",
+   "when": {
+    "his": "SADC&!A7&!A8"
+   },
+   "regex": "^ZS[1-6]$"
+  },
+  {
+   "id": "a7",
+   "source": "continent",
+   "per": "contest",
+   "label": "Area 7",
+   "when": {
+    "his": "A7"
+   }
+  },
+  {
+   "id": "a8",
+   "source": "continent",
+   "per": "contest",
+   "label": "Area 8",
+   "when": {
+    "his": "A8"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Contest riservato a Sudafrica, Namibia, Botswana, Zimbabwe, eSwatini, Mozambico, Lesotho, Marion e Antartide sudafricana: solo i QSO con queste aree valgono (un italiano non può partecipare). Solo SSB, 40 m (7063–7100 e 7130–7200 kHz). Scambio: rapporto + numero a tre cifre che parte da 201 (mobile fermo), 401 (field singolo), 601 (field multi), 801 (stazione fissa); i non partecipanti da 001. LIMITE: il programma parte da 001, il primo numero della tua categoria va impostato a mano. Punti: stazione 201–799 (mobile/field) nella propria area 3, in altra area 4; stazione fissa o non partecipante nella propria area 1, in altra area 2. Aree: 1–6 = ZS1–6, 7 = 3DA 7P C9 Z2 ZS8, 8 = A2 V5 ZS7. Moltiplicatore: aree lavorate × moltiplicatore di potenza (3 fino a 50 W PEP, 2 oltre: dalla potenza impostata). LIMITI: «propria area» per le aree 7 e 8 è confrontata per paese, ZS7 non riconosciuto. Antenne con guadagno inferiore al dipolo; mobile max 5 m. Log Excel (foglio su contest.sarl.org.za). Nome Cabrillo non previsto (solo Excel). Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti."
+}

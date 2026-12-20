@@ -2,107 +2,16 @@
 
 Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 2026-12-20) e le definizioni di YA-CONTEST. Aggiornato il 2026-12-20 dopo le nuove definizioni (227 contest). Esclusi quelli già presenti o in lavorazione (EU DX, REF, UBA DX, Volta RTTY, contest RSGB, YOTA).
 
-## Contest HF, VHF e digitali (86)
+## Contest HF, VHF e digitali (7)
 
-- 10-10 Int. 10-10 Day Sprint
-- 10-10 Int. Summer Contest, SSB
-- 10-10 Int. Winter Contest, SSB
-- 4 States QRP Group Second Sunday Sprint
-- AGCW Semi-Automatic Key Evening
-- AGCW Straight Key Party
-- ALARA Contest
-- ARRL Inter. Digital Contest
-- ARRL Sweepstakes Contest, CW
-- ARRL Sweepstakes Contest, SSB
-- Africa FT4 DX Contest
-- All Austrian 160-Meter Contest
-- Asia-Pacific Fall Sprint, CW
-- Asia-Pacific Spring Sprint, CW
-- Balkan HF Contest
-- Bucharest Digital Contest
-- CQ-WE Contest
-- DARC Christmas Contest
-- DIG QSO Party, CW
-- DIG QSO Party, SSB
-- FT Challenge
-- GACW WWSA CW DX Contest
-- German Telegraphy Contest
-- HA3NS Sprint Memorial Contest
-- High Speed Club CW Contest
-- Homebrew and Oldtime Equipment Party
-- JARL WW RTTY Contest
-- K1USN SST Open
-- Keyman's Club of Japan Contest
-- LZ DX Contest
-- LZ International 6-Meter Contest
-- MI QRP Labor Day CW Sprint
-- MIE 33 Contest
-- NRAU-Baltic Contest, CW
-- NRAU-Baltic Contest, SSB
-- NSARA Contest
-- NTC QSO Party
-- Novice Rig Roundup
-- OK DX RTTY Contest
-- PODXS 070 Club 160m Great Pumpkin Sprint
-- PODXS 070 Club 40m Firecracker Sprint
-- PODXS 070 Club Jay Hudak Memorial 80m Sprint
-- PODXS 070 Club PSKFest
-- PODXS 070 Club St Patrick's Day Contest
-- PODXS 070 Club Three Day Weekend Contest
-- PODXS 070 Club Triple Play Low Band Sprint
-- PODXS 070 Club Valentine Sprint
-- PRO CW Contest
-- PRO Digi Contest
-- Pajajaran Bogor DX Contest
-- Peanut Power QRP Sprint
-- QRP ARCI Fall QSO Party
-- QRP ARCI Holiday Homebrew Sprint
-- QRP ARCI Hootowl Sprint
-- QRP ARCI Spring QSO Party
-- QRP ARCI Summer Homebrew Sprint
-- QRP ARCI Topband Sprint
-- RAC Winter Contest
-- RAEM Contest
-- RCC Cup
-- Run for the Bacon QRP Contest
-- SARL HF CW Contest
-- SARL HF Digital Contest
-- SARL HF Phone Contest
-- SARL Hamnet 40m Simulated Emerg Contest
-- SARL VHF/UHF FM Contest
-- SBMS 2.3 GHz and Up Contest and Club Challenge
-- SKCC Sprint
-- SMIRK Contest
-- SP DX Contest
-- South America 10 Meter Contest
-- South American Integration Contest CW
-- TRC DX Contest
-- Tisza Cup CW Contest
-- Trans-Tasman Low-Bands Challenge
-- URC DX RTTY Contest
-- Venezuelan Ind. Day Contest
-- WW PMC Contest
-- Wake-Up! QRP Sprint
-- Wisconsin Parks on the Air
-- Worked All Provinces of China DX Contest
-- World Time Zone Challenge
-- YB DX Contest
-- YB ORARI DX Contest
-- YO DX HF Contest
-- YU DX Contest
+- CQ-WE Contest — regole su w8zpf.com/cqwe-contest-rules: punti = anni di servizio, categorie separate; il motore non lo calcola
+- Homebrew and Oldtime Equipment Party — non più presente su agcw.de
+- Novice Rig Roundup — punti secondo la classe della propria stazione e N + N×SPC + QSO; si inviano solo i totali
+- Pajajaran Bogor DX Contest — sito ufficiale pbdx-contest.com non raggiungibile
+- Peanut Power QRP Sprint — nogaqrp.org non raggiungibile, nessun regolamento ufficiale trovato
+- RCC Cup — nessuna pagina ufficiale trovata
+- URC DX RTTY Contest — unicomradio.com dietro un controllo anti-bot
 
-## QSO Party di stati USA e province canadesi (13)
+## QSO Party di stati USA e province canadesi (1)
 
-- Alabama QSO Party
-- Arizona QSO Party
-- Delaware QSO Party
-- Georgia QSO Party
-- Illinois QSO Party
-- Indiana QSO Party
-- Maine QSO Party
-- Maryland-DC QSO Party
-- New Mexico QSO Party
-- Oklahoma QSO Party
-- Quebec QSO Party
-- SARL 80m QSO Party
-- South Dakota QSO Party
+- Delaware QSO Party — pronto in tools/qp/cfgs.py (PENDING): solo 3 contee, serve adattare il test generico

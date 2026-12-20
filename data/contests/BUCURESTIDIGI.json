@@ -1,0 +1,48 @@
+{
+ "id": "BUCURESTIDIGI",
+ "name": "Bucureşti Digital Contest (FT4)",
+ "cabrillo": "BUCURESTI-DIGITAL",
+ "sponsor": "Societatea Română a Radioamatorilor – YO3KSR",
+ "rulesUrl": "https://yo3test201x.blogspot.com/",
+ "rulesVersion": "2026 (49ª edizione) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dall'esempio del regolamento)",
+ "when": "terzo lunedì di marzo, 18:00–20:59 UTC (2027: 15 marzo)",
+ "modes": [
+  "FT4"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Solo FT4: 80 m 3575–3578 kHz, 40 m 7047,5–7050 kHz (uscire dai segmenti = squalifica). Tutti lavorano tutti, ogni stazione una volta per banda. Scambio: rapporto + progressivo da 0001 (unico o per banda): in WSJT-X usa il modo ARRL RTTY Roundup con scambio \"DX\", in MSHV l'attività \"Bucuresti Digital Contest\". Chiamata CQ BU. 1 punto per QSO, nessun moltiplicatore: punteggio = numero di QSO validi. Categorie SO-LP (max 100 W) e SO-QRP (max 5 W) su 80, 40 o 80+40 m, SO2R-LP. Orario oltre 5 minuti di differenza, nominativo o scambio errati annullano il QSO per entrambi; i doppi non sono penalizzati e vanno lasciati nel log. Log Cabrillo (nome file = nominativo) a bucurestidigital@gmail.com entro 7 giorni, nell'oggetto il nominativo."
+}

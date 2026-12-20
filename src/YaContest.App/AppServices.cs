@@ -65,6 +65,9 @@ public sealed partial class AppServices : IDisposable
     ClubLogClient? _clublog;
     readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _clQueue = new();
     CancellationTokenSource? _clCts;
+    YaContest.Core.MultiOp.PeerLink? _link;
+    string? _linkFile;
+    public string MultiOpStatus => _link?.StatusText ?? "";
     QrzClient? _qrz;
     QrzLogbookClient? _qrzLog;
     readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _qrzQueue = new();
@@ -108,6 +111,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _upload?.Dispose()); _upload = null;
         Safe(() => _clCts?.Cancel()); _clCts = null; _clublog = null;
         Safe(() => _qrz?.Dispose()); _qrz = null; _qrzLog = null;
+        StopLink();
         Safe(() => _cw?.Dispose()); _cw = null;
         Safe(() => _fsk?.Dispose()); _fsk = null;
         Safe(() => _ptt?.Dispose()); _ptt = null;
@@ -563,8 +567,10 @@ public sealed partial class AppServices : IDisposable
 
     async Task SendCw(string text)
     {
+        if (!await TxGate().ConfigureAwait(false)) return;
         try { await _cw!.SendAsync(text + " ").ConfigureAwait(false); }
         catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
+        finally { TxDone(); }
     }
 
     async Task SendRtty(string text)
@@ -572,6 +578,7 @@ public sealed partial class AppServices : IDisposable
         int gen = Volatile.Read(ref _txGen);
         // in RTTY si manda sempre a capo prima e dopo, come MMTTY
         var payload = "\n" + text + " \n";
+        if (!await TxGate().ConfigureAwait(false)) return;
         _rtty?.SetTransmitting(true);
         try
         {
@@ -584,7 +591,7 @@ public sealed partial class AppServices : IDisposable
             await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
-        finally { _rtty?.SetTransmitting(false); }
+        finally { _rtty?.SetTransmitting(false); TxDone(); }
     }
 
     /// <summary>Numero di trasmissione: ESC lo incrementa, così un messaggio ancora in preparazione non parte.</summary>
@@ -652,7 +659,8 @@ public sealed partial class AppServices : IDisposable
                 }
                 if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}: nessun file WAV (Impostazioni › Messaggi)")); return; }
                 var (all, rate) = Wav.Concat(parts);
-                await PlayWithPtt(all, rate, gen).ConfigureAwait(false);
+                if (!await TxGate().ConfigureAwait(false)) return;
+                try { await PlayWithPtt(all, rate, gen).ConfigureAwait(false); } finally { TxDone(); }
             }
             catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); }
         });
@@ -877,6 +885,7 @@ public sealed partial class AppServices : IDisposable
             var ct = _clCts.Token; var cl = _clublog;
             _ = Task.Run(() => ClubLogLoop(cl, ct));
         }
+        StartLink();
         // QRZ.com: ricerca del nominativo (dati XML) e invio dei QSO al logbook QRZ
         if (_s.QrzLookup && _s.QrzUser.Length > 0)
         {
@@ -993,6 +1002,91 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
+    // ================================================================== multi-operatore
+    void StartLink()
+    {
+        var session = _w.Session;
+        if (!_s.MultiOpEnabled || session == null) return;
+        try
+        {
+            var station = (_s.MultiOpStation.Length > 0 ? _s.MultiOpStation : Environment.MachineName).ToUpperInvariant();
+            var log = new YaContest.Core.MultiOp.PeerLog(station);
+            _linkFile = session.FilePath + ".multiop.json";
+            Safe(() => log.Load(_linkFile));
+            // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
+            foreach (var q in session.Log)
+                if (log.GidOf(q.Id) == null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Added, q, q.Id);
+            var rules = YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules) ?? YaContest.Core.MultiOp.InterlockPresets.Unlimited;
+            var link = _link = new YaContest.Core.MultiOp.PeerLink(new YaContest.Core.MultiOp.PeerLinkOptions
+            {
+                Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
+                IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
+            }, log);
+            if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
+            link.QsoChanged += c => Ui(() => ApplyRemote(c));
+            link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
+            link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
+            link.Start();
+            link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
+            {
+                Station = station, Operator = _s.Station.Call, Band = _w.CurrentBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
+                Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? YaContest.Core.MultiOp.TxRole.Mult : YaContest.Core.MultiOp.TxRole.Run,
+            });
+        }
+        catch (Exception ex) { Diagnostics.Write("Multi-op", ex); _w.Toast("Multi-op non avviato: " + ex.Message); StopLink(); }
+    }
+
+    void StopLink()
+    {
+        var l = _link; _link = null;
+        if (l == null) return;
+        if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
+        Safe(() => l.Dispose());
+    }
+
+    /// <summary>QSO arrivato da un'altra postazione: nel log locale, senza rimandarlo in rete.</summary>
+    void ApplyRemote(YaContest.Core.MultiOp.PeerQsoChange c)
+    {
+        var s = _w.Session; var l = _link;
+        if (s == null || l == null) return;
+        try
+        {
+            switch (c.Kind)
+            {
+                case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null:
+                    var q = s.Add(c.Qso);
+                    l.Log.Bind(c.Gid, q.Id);
+                    break;
+                case YaContest.Core.MultiOp.PeerChangeKind.Updated when c.Qso != null && c.LocalId is long id:
+                    c.Qso.Id = id; s.Update(c.Qso);
+                    break;
+                case YaContest.Core.MultiOp.PeerChangeKind.Deleted when c.LocalId is long del:
+                    s.Delete(del);
+                    break;
+            }
+            if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
+        }
+        catch (Exception ex) { Diagnostics.Write("Multi-op QSO", ex); }
+    }
+
+    public void OnQsoUpdated(Qso q) { try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); } }
+    public void OnQsoDeleted(long id) { try { _link?.PublishDelete(id); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); } }
+    public void SendChat(string text) => _link?.SendChat(text);
+
+    /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
+    async Task<bool> TxGate()
+    {
+        var l = _link;
+        if (l == null) return true;
+        bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
+        var d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false);
+        if (!d.Allowed) { Ui(() => _w.Toast(d.Reason)); return false; }
+        if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
+        return true;
+    }
+
+    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } }
+
     bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.QrzAllContests);
 
     async Task QrzLoop(QrzLogbookClient ql, CancellationToken ct)
@@ -1062,6 +1156,7 @@ public sealed partial class AppServices : IDisposable
 
     public void OnQsoLogged(Qso q)
     {
+        try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
         try
@@ -1075,6 +1170,7 @@ public sealed partial class AppServices : IDisposable
 
     public void OnContestChanged()
     {
+        if (_s.MultiOpEnabled && _w.Session != null && _link?.Log != null) { StopLink(); StartLink(); }   // il log condiviso è per contest
         _ = Task.Run(LoadHistoryForContest);
         UpdateScoreXml();
         UpdateRx(_w.CurrentMode);

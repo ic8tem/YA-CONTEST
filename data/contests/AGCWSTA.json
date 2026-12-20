@@ -1,0 +1,54 @@
+{
+ "id": "AGCWSTA",
+ "name": "AGCW Schlackertastenabend (Semi-Automatic Key Evening)",
+ "cabrillo": "AGCW-STA",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/sta/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (pagina tedesca e riassunto inglese Semi-Automatic-Key-evening.pdf; nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "terzo mercoledì di febbraio e terzo mercoledì di ottobre, 19:00–20:30 UTC (2027: 17 febbraio e 20 ottobre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "year",
+    "kind": "text",
+    "label": "Anno bug (2 cifre)"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW (A1A) e SOLO tasti semiautomatici (bug): chiamata CQ BUG, all'inizio del QSO vanno dati entrambi i nominativi (es. DL1ABC de DL9XYZ). Frequenze: 80 m 3510–3560 kHz, 40 m 7010–7040 kHz (band plan IARU R1 obbligatorio). Scambio: RST + progressivo di 3 cifre da 001 + / + anno in cui l'operatore ha imparato a usare il bug (es. 599 017/89); scrivi l'anno (2 cifre) in Stazione › Club e numero socio: viene inviato dopo il progressivo. 1 punto per QSO completo, ogni stazione una volta su 80 e una su 40 m; punteggio = somma dei punti, nessun moltiplicatore. Nel log vanno indicati anche il tipo di bug (facoltativi numero di serie e anno di costruzione): aggiungili a mano nel Cabrillo (SOAPBOX). Log Cabrillo o TXT entro 14 giorni a semiautomatic@agcw.de (DJ9BM, Volker Enderlein) o con il modulo della pagina; niente log cartacei. Attestato PDF per tutti."
+}

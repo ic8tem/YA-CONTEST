@@ -1,0 +1,115 @@
+{
+ "id": "YBORARIDX",
+ "name": "YB ORARI DX Contest (North Jakarta ORARI DX Contest)",
+ "cabrillo": "ORARI-DX",
+ "sponsor": "ORARI Lokal Jakarta Utara",
+ "rulesUrl": "https://www.oraricontest.id/rules/",
+ "rulesVersion": "regolamento 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo sabato di giugno, 00:00–23:59 UTC (2027: 12 giugno)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "YB": {
+   "countries": [
+    "YB"
+   ]
+  }
+ },
+ "sent": {
+  "YB": [
+   "rst",
+   "text:ORARI"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS"
+   },
+   {
+    "id": "ex",
+    "kind": "text",
+    "label": "ORARI/DX"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "YB",
+    "his": "YB"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "YB"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "YB"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso"
+  },
+  {
+   "id": "qso",
+   "source": "call",
+   "per": "band",
+   "label": "QSO YB",
+   "when": {
+    "my": "!YB",
+    "his": "YB"
+   }
+  },
+  {
+   "id": "qso",
+   "source": "call",
+   "per": "band",
+   "label": "QSO DX",
+   "when": {
+    "my": "YB",
+    "his": "!YB"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo SSB, 80–10 m senza WARC, 24 ore. Scambio: 59 + ORARI per le stazioni in Indonesia (anche stranieri /YB), 59 + DX per tutti gli altri. Punti per i non indonesiani: QSO con stazioni YB 5, tutti gli altri 1; per gli indonesiani: YB 1, DX 5. Moltiplicatori: prefissi WPX per banda, ogni QSO con una stazione YB (per gli indonesiani ogni QSO con una DX) e paesi DXCC per banda. Il regolamento non scrive la formula: qui punti × moltiplicatori (interpretazione). Solo singolo operatore tutte le bande (i monobanda contano come all band). Autospot ammesso. QSO valido se nei due log o se il nominativo compare in almeno 3 log. Solo Cabrillo sulla pagina Log Submission di oraricontest.id entro 7 giorni. Nome CONTEST: del Cabrillo non indicato (file UDC ORARI-DX.udc non scaricabile in automatico): ORARI-DX da confermare."
+}

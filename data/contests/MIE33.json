@@ -1,0 +1,140 @@
+{
+ "id": "MIE33",
+ "name": "MIE 33 Contest (オール三重33コンテスト)",
+ "cabrillo": "MIE33",
+ "sponsor": "JARL Mie Prefecture Branch (JARL三重県支部)",
+ "rulesUrl": "https://www.ztv.ne.jp/isoda/33/annual/49/49rule.pdf",
+ "rulesVersion": "49ª edizione 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "5 maggio (festa dei bambini), 08:00–12:00 JST = 23:00–03:00 UTC (4 maggio 23:00 – 5 maggio 03:00 UTC)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "6cm",
+  "3cm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MIEIN": {
+   "myStates": [
+    "ME",
+    "JL"
+   ]
+  },
+  "KENJIN": {
+   "myStates": [
+    "MEJ"
+   ]
+  },
+  "HME": {
+   "field": "cls",
+   "regex": "^ME$"
+  },
+  "HMEJ": {
+   "field": "cls",
+   "regex": "^MEJ$"
+  }
+ },
+ "sent": {
+  "MIEIN": [
+   "rst",
+   "text:00",
+   "text:ME"
+  ],
+  "KENJIN": [
+   "rst",
+   "text:00",
+   "text:MEJ"
+  ],
+  "*": [
+   "rst",
+   "text:00"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "age",
+    "kind": "number",
+    "label": "Età"
+   },
+   {
+    "id": "cls",
+    "kind": "text",
+    "label": "ME/MEJ",
+    "list": "mie33_cls",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "HME"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "HMEJ"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MIEIN|KENJIN"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "age",
+   "source": "rcvd:age",
+   "per": "band",
+   "label": "Età",
+   "when": {
+    "my": "MIEIN|KENJIN"
+   },
+   "regex": "^[0-9]{1,3}$"
+  },
+  {
+   "id": "age",
+   "source": "rcvd:age",
+   "per": "band",
+   "label": "Età",
+   "when": {
+    "his": "HME|HMEJ"
+   },
+   "regex": "^[0-9]{1,3}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest della prefettura di Mie (Giappone), 4 ore. Un italiano è «stazione fuori prefettura» (県外局) e può lavorare solo stazioni di Mie (ME, anche JL = ragazzi e YL di Mie) e stazioni «kenjin» (MEJ, originari di Mie che operano fuori). Scambio: RS(T) + età dell'operatore (00 se non la si vuole dire: sostituire text:00 con la propria età), seguita da ME per le stazioni di Mie o MEJ per i kenjin (es. 59954ME); nel campo ME/MEJ scrivi il suffisso ricevuto. Punti: con stazioni ME o JL 3, con stazioni MEJ 1, tra stazioni fuori prefettura non vale. Per le stazioni di Mie (Stato ME o JL) e i kenjin (MEJ) anche i QSO con le stazioni fuori prefettura valgono 1. Moltiplicatori: età diverse per banda (00 compreso). Punteggio: somma dei punti delle bande × somma dei moltiplicatori delle bande. Stessa stazione una volta per banda anche cambiando modo; vietati crossband, crossmode e ripetitori. Tutte le bande tranne 60/30/17/12 m; FM solo da 28 MHz in su. CQ: le stazioni fuori prefettura chiamano «CQ MEX TEST». Log JARL (log + summary) per posta entro il 31 maggio a JARL Mie, 〒514-0052 三重県津市神納町11-25 長谷川方, o per e-mail a log-contest@jarl-mie.com nel formato elettronico JARL. Premio al primo di ogni paese fuori dal Giappone. Nome CONTEST: del Cabrillo non previsto (si usa il formato JARL): MIE33 da confermare."
+}

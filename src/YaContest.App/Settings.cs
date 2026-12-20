@@ -88,6 +88,15 @@ public sealed class Settings
     public bool QrzLogbookUpload { get; set; }
     public bool QrzAllContests { get; set; }
     public string QrzLogbookKey { get; set; } = "";
+    // Multi-operatore: più copie di YA-CONTEST in rete, log condiviso e interlock
+    public bool MultiOpEnabled { get; set; }
+    public bool MultiOpMaster { get; set; } = true;
+    public string MultiOpStation { get; set; } = "";       // nome di questa postazione (es. RUN1); vuoto = nome del PC
+    public string MultiOpHost { get; set; } = "";          // indirizzo del PC principale (per le altre postazioni)
+    public int MultiOpPort { get; set; } = 12070;
+    public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
+    public string MultiOpRules { get; set; } = "CQ WW Multi-Single";
+    public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
 
     // Macro: chiave "CW.F1" → testo
     public Dictionary<string, string> Macros { get; set; } = new();

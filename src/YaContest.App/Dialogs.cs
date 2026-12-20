@@ -251,10 +251,12 @@ public sealed class NetworkDialog : FormDialog
 {
     readonly Settings _s;
     readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey;
-    readonly TextBox _clPass, _qUser, _qPass, _qKey;
-    readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll;
+    readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
+    readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
+    readonly ComboBox _moRole, _moRules, _moTx;
+    readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins;
-    public NetworkDialog(Settings s) : base("Rete", 640, 720)
+    public NetworkDialog(Settings s) : base("Rete", 680, 760)
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
@@ -285,6 +287,15 @@ public sealed class NetworkDialog : FormDialog
         _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale nella modalità DXpedition" });
         _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "Non solo in DXpedition" });
         _qKey = Row("Chiave API del logbook", Tb(s.QrzLogbookKey), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
+        Section("Multi-operatore (più PC in rete)");
+        _moOn = Row("Collega più postazioni", new CheckBox { IsChecked = s.MultiOpEnabled, Content = "Log condiviso, chat e interlock di trasmissione" }, "Tutte le postazioni aprono lo stesso contest. Una fa da principale, le altre si collegano al suo indirizzo.");
+        _moRole = Row("Questa postazione", Combo(new[] { "principale", "secondaria" }, s.MultiOpMaster ? "principale" : "secondaria"));
+        _moStation = Row("Nome della postazione", Tb(s.MultiOpStation, true), "Es. RUN1, MULT; vuoto = nome del PC. Deve essere diverso su ogni postazione.");
+        _moHost = Row("Indirizzo della principale", Tb(s.MultiOpHost), "Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).");
+        _moPort = Row("Porta TCP", Num(s.MultiOpPort, 1024, 65535));
+        _moSecret = Row("Parola segreta", new TextBox { Text = s.MultiOpSecret, PasswordChar = '•' }, "Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.");
+        _moRules = Row("Regole di trasmissione", Combo(YaContest.Core.MultiOp.InterlockPresets.All.Select(r => r.Name).ToList(), s.MultiOpRules), "Multi-single: un segnale alla volta, regola dei 10 minuti, stazione mult. Multi-two: due trasmettitori, cambi di banda per ora.");
+        _moTx = Row("Trasmettitore", Combo(new[] { "1 (run)", "2 (mult / TX2)" }, s.MultiOpTx == 2 ? "2 (mult / TX2)" : "1 (run)"));
     }
     protected override void Apply()
     {
@@ -295,6 +306,10 @@ public sealed class NetworkDialog : FormDialog
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";
         _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim();
+        _s.MultiOpEnabled = _moOn.IsChecked == true; _s.MultiOpMaster = (_moRole.SelectedItem as string) != "secondaria";
+        _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
+        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
+        _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
         _s.Save();
     }
 }

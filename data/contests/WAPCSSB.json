@@ -1,0 +1,144 @@
+{
+ "id": "WAPCSSB",
+ "name": "Worked All Provinces of China DX Contest SSB",
+ "cabrillo": "WAPC-SSB",
+ "sponsor": "Mulan DX Club",
+ "rulesUrl": "http://www.mulandxc.com/index/match_info?id=13&_locale=en_US",
+ "rulesVersion": "regolamento 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di aprile, 06:00 sab – 05:59 dom UTC (2026: 18–19 aprile)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "CN": {
+   "countries": [
+    "BY",
+    "BV",
+    "VR",
+    "XX9",
+    "BS7",
+    "BV9P"
+   ]
+  },
+  "MOB": {
+   "callSuffixes": [
+    "/MM",
+    "/AM"
+   ]
+  }
+ },
+ "sent": {
+  "CN": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "CN": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia",
+    "list": "cn_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MOB"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "band": [
+     "10",
+     "40"
+    ]
+   },
+   "factor": 2
+  },
+  {
+   "when": {
+    "band": [
+     "80"
+    ]
+   },
+   "factor": 4
+  },
+  {
+   "when": {
+    "my": "!CN",
+    "his": "CN"
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia",
+   "when": {
+    "his": "CN&!MOB"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "his": "!MOB"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Edizione SSB (l'altra edizione è CW il primo sabato di ottobre). 80–10 m senza WARC, 24 ore. Scambio: i non cinesi RS(T) + progressivo da 001, i cinesi RS(T) + sigla della provincia (34: BJ TJ HE SX NM LN JL HL SH JS ZJ AH FJ JX SD HA HB HN GD GX HI CQ SC GZ YN XZ SN GS QH NX XJ TW HK MO; elenco in data/lists/cn_prov.csv). Cina = BY, BV, VR, XX9, BS7 (Huangyan = HI), BV9P (Dongsha = TW). Punti per i non cinesi: stesso continente 1, altro continente 3, /MM e /AM 2 (senza moltiplicatore); ×2 su 40 e 10 m, ×4 su 80 m; poi ×2 se il corrispondente è cinese. Per i cinesi: Cina e Asia 1, altri continenti 3, stessi fattori di banda. Moltiplicatori per banda: province cinesi + entità DXCC. Punteggio: punti × (province + DXCC). Vietato l'autospot. Penalità: nominativo o scambio errato o NIL tolgono il doppio dei punti del QSO (non simulato). Log Cabrillo (nome file nominativo.log) su http://www.mulandxc.com/index/upload_log entro 7 giorni (o mulandxc@hotmail.com). Nome CONTEST WAPC-SSB dal file UDC ufficiale del Mulan DX Club. Categorie HP/LP (≤100 W)/QRP (SSB ≤10 W, CW ≤5 W), SO/MS/M2/MM."
+}

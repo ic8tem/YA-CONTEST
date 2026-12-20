@@ -1,0 +1,4034 @@
+{
+ "id": "WTZC",
+ "name": "World Time Zone Challenge",
+ "cabrillo": "WTZC",
+ "sponsor": "WTZC Committee",
+ "rulesUrl": "https://wtzc-contest.com/rules",
+ "rulesVersion": "regolamento sul sito ufficiale (edizione 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend di aprile, sabato 12:00 – domenica 12:00 UTC (2026: 18–19 aprile)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "TZ1200W": {
+   "field": "tz",
+   "regex": "^1200W$"
+  },
+  "TZ1100W": {
+   "field": "tz",
+   "regex": "^1100W$"
+  },
+  "TZ1000W": {
+   "field": "tz",
+   "regex": "^1000W$"
+  },
+  "TZ0930W": {
+   "field": "tz",
+   "regex": "^0930W$"
+  },
+  "TZ0900W": {
+   "field": "tz",
+   "regex": "^0900W$"
+  },
+  "TZ0800W": {
+   "field": "tz",
+   "regex": "^0800W$"
+  },
+  "TZ0700W": {
+   "field": "tz",
+   "regex": "^0700W$"
+  },
+  "TZ0600W": {
+   "field": "tz",
+   "regex": "^0600W$"
+  },
+  "TZ0500W": {
+   "field": "tz",
+   "regex": "^0500W$"
+  },
+  "TZ0400W": {
+   "field": "tz",
+   "regex": "^0400W$"
+  },
+  "TZ0330W": {
+   "field": "tz",
+   "regex": "^0330W$"
+  },
+  "TZ0300W": {
+   "field": "tz",
+   "regex": "^0300W$"
+  },
+  "TZ0230W": {
+   "field": "tz",
+   "regex": "^0230W$"
+  },
+  "TZ0200W": {
+   "field": "tz",
+   "regex": "^0200W$"
+  },
+  "TZ0100W": {
+   "field": "tz",
+   "regex": "^0100W$"
+  },
+  "TZ0000Z": {
+   "field": "tz",
+   "regex": "^0000Z$"
+  },
+  "TZ0100E": {
+   "field": "tz",
+   "regex": "^0100E$"
+  },
+  "TZ0200E": {
+   "field": "tz",
+   "regex": "^0200E$"
+  },
+  "TZ0300E": {
+   "field": "tz",
+   "regex": "^0300E$"
+  },
+  "TZ0330E": {
+   "field": "tz",
+   "regex": "^0330E$"
+  },
+  "TZ0400E": {
+   "field": "tz",
+   "regex": "^0400E$"
+  },
+  "TZ0430E": {
+   "field": "tz",
+   "regex": "^0430E$"
+  },
+  "TZ0500E": {
+   "field": "tz",
+   "regex": "^0500E$"
+  },
+  "TZ0530E": {
+   "field": "tz",
+   "regex": "^0530E$"
+  },
+  "TZ0545E": {
+   "field": "tz",
+   "regex": "^0545E$"
+  },
+  "TZ0600E": {
+   "field": "tz",
+   "regex": "^0600E$"
+  },
+  "TZ0630E": {
+   "field": "tz",
+   "regex": "^0630E$"
+  },
+  "TZ0700E": {
+   "field": "tz",
+   "regex": "^0700E$"
+  },
+  "TZ0800E": {
+   "field": "tz",
+   "regex": "^0800E$"
+  },
+  "TZ0845E": {
+   "field": "tz",
+   "regex": "^0845E$"
+  },
+  "TZ0900E": {
+   "field": "tz",
+   "regex": "^0900E$"
+  },
+  "TZ0930E": {
+   "field": "tz",
+   "regex": "^0930E$"
+  },
+  "TZ1000E": {
+   "field": "tz",
+   "regex": "^1000E$"
+  },
+  "TZ1030E": {
+   "field": "tz",
+   "regex": "^1030E$"
+  },
+  "TZ1100E": {
+   "field": "tz",
+   "regex": "^1100E$"
+  },
+  "TZ1200E": {
+   "field": "tz",
+   "regex": "^1200E$"
+  },
+  "TZ1245E": {
+   "field": "tz",
+   "regex": "^1245E$"
+  },
+  "TZ1300E": {
+   "field": "tz",
+   "regex": "^1300E$"
+  },
+  "TZ1400E": {
+   "field": "tz",
+   "regex": "^1400E$"
+  },
+  "MY1200W": {
+   "memberRegex": "^1200W$"
+  },
+  "MY1100W": {
+   "memberRegex": "^1100W$"
+  },
+  "MY1000W": {
+   "memberRegex": "^1000W$"
+  },
+  "MY0930W": {
+   "memberRegex": "^0930W$"
+  },
+  "MY0900W": {
+   "memberRegex": "^0900W$"
+  },
+  "MY0800W": {
+   "memberRegex": "^0800W$"
+  },
+  "MY0700W": {
+   "memberRegex": "^0700W$"
+  },
+  "MY0600W": {
+   "memberRegex": "^0600W$"
+  },
+  "MY0500W": {
+   "memberRegex": "^0500W$"
+  },
+  "MY0400W": {
+   "memberRegex": "^0400W$"
+  },
+  "MY0330W": {
+   "memberRegex": "^0330W$"
+  },
+  "MY0300W": {
+   "memberRegex": "^0300W$"
+  },
+  "MY0230W": {
+   "memberRegex": "^0230W$"
+  },
+  "MY0200W": {
+   "memberRegex": "^0200W$"
+  },
+  "MY0100W": {
+   "memberRegex": "^0100W$"
+  },
+  "MY0000Z": {
+   "memberRegex": "^0000Z$"
+  },
+  "MY0100E": {
+   "memberRegex": "^0100E$",
+   "countries": [
+    "G",
+    "GM",
+    "GW",
+    "GI",
+    "EI",
+    "CT",
+    "EA8",
+    "CN",
+    "3V",
+    "7X",
+    "5N"
+   ]
+  },
+  "MY0200E": {
+   "memberRegex": "^0200E$",
+   "countries": [
+    "I",
+    "IS",
+    "IT9",
+    "DL",
+    "F",
+    "EA",
+    "PA",
+    "SP",
+    "SM",
+    "LA",
+    "HB",
+    "ZS",
+    "5A",
+    "SU"
+   ]
+  },
+  "MY0300E": {
+   "memberRegex": "^0300E$",
+   "countries": [
+    "YO",
+    "SV",
+    "LZ",
+    "OH",
+    "UR",
+    "ES",
+    "YL",
+    "LY",
+    "5B",
+    "4X",
+    "TA",
+    "5Z",
+    "JY"
+   ]
+  },
+  "MY0330E": {
+   "memberRegex": "^0330E$"
+  },
+  "MY0400E": {
+   "memberRegex": "^0400E$"
+  },
+  "MY0430E": {
+   "memberRegex": "^0430E$"
+  },
+  "MY0500E": {
+   "memberRegex": "^0500E$"
+  },
+  "MY0530E": {
+   "memberRegex": "^0530E$",
+   "countries": [
+    "VU",
+    "4S"
+   ]
+  },
+  "MY0545E": {
+   "memberRegex": "^0545E$"
+  },
+  "MY0600E": {
+   "memberRegex": "^0600E$"
+  },
+  "MY0630E": {
+   "memberRegex": "^0630E$"
+  },
+  "MY0700E": {
+   "memberRegex": "^0700E$"
+  },
+  "MY0800E": {
+   "memberRegex": "^0800E$",
+   "countries": [
+    "BY",
+    "BV",
+    "VR",
+    "9V",
+    "9M2",
+    "DU",
+    "V8"
+   ]
+  },
+  "MY0845E": {
+   "memberRegex": "^0845E$"
+  },
+  "MY0900E": {
+   "memberRegex": "^0900E$",
+   "countries": [
+    "JA",
+    "HL"
+   ]
+  },
+  "MY0930E": {
+   "memberRegex": "^0930E$"
+  },
+  "MY1000E": {
+   "memberRegex": "^1000E$"
+  },
+  "MY1030E": {
+   "memberRegex": "^1030E$"
+  },
+  "MY1100E": {
+   "memberRegex": "^1100E$"
+  },
+  "MY1200E": {
+   "memberRegex": "^1200E$"
+  },
+  "MY1245E": {
+   "memberRegex": "^1245E$"
+  },
+  "MY1300E": {
+   "memberRegex": "^1300E$"
+  },
+  "MY1400E": {
+   "memberRegex": "^1400E$"
+  }
+ },
+ "sent": {
+  "MY1200W": [
+   "rst",
+   "text:1200W"
+  ],
+  "MY1100W": [
+   "rst",
+   "text:1100W"
+  ],
+  "MY1000W": [
+   "rst",
+   "text:1000W"
+  ],
+  "MY0930W": [
+   "rst",
+   "text:0930W"
+  ],
+  "MY0900W": [
+   "rst",
+   "text:0900W"
+  ],
+  "MY0800W": [
+   "rst",
+   "text:0800W"
+  ],
+  "MY0700W": [
+   "rst",
+   "text:0700W"
+  ],
+  "MY0600W": [
+   "rst",
+   "text:0600W"
+  ],
+  "MY0500W": [
+   "rst",
+   "text:0500W"
+  ],
+  "MY0400W": [
+   "rst",
+   "text:0400W"
+  ],
+  "MY0330W": [
+   "rst",
+   "text:0330W"
+  ],
+  "MY0300W": [
+   "rst",
+   "text:0300W"
+  ],
+  "MY0230W": [
+   "rst",
+   "text:0230W"
+  ],
+  "MY0200W": [
+   "rst",
+   "text:0200W"
+  ],
+  "MY0100W": [
+   "rst",
+   "text:0100W"
+  ],
+  "MY0000Z": [
+   "rst",
+   "text:0000Z"
+  ],
+  "MY0100E": [
+   "rst",
+   "text:0100E"
+  ],
+  "MY0200E": [
+   "rst",
+   "text:0200E"
+  ],
+  "MY0300E": [
+   "rst",
+   "text:0300E"
+  ],
+  "MY0330E": [
+   "rst",
+   "text:0330E"
+  ],
+  "MY0400E": [
+   "rst",
+   "text:0400E"
+  ],
+  "MY0430E": [
+   "rst",
+   "text:0430E"
+  ],
+  "MY0500E": [
+   "rst",
+   "text:0500E"
+  ],
+  "MY0530E": [
+   "rst",
+   "text:0530E"
+  ],
+  "MY0545E": [
+   "rst",
+   "text:0545E"
+  ],
+  "MY0600E": [
+   "rst",
+   "text:0600E"
+  ],
+  "MY0630E": [
+   "rst",
+   "text:0630E"
+  ],
+  "MY0700E": [
+   "rst",
+   "text:0700E"
+  ],
+  "MY0800E": [
+   "rst",
+   "text:0800E"
+  ],
+  "MY0845E": [
+   "rst",
+   "text:0845E"
+  ],
+  "MY0900E": [
+   "rst",
+   "text:0900E"
+  ],
+  "MY0930E": [
+   "rst",
+   "text:0930E"
+  ],
+  "MY1000E": [
+   "rst",
+   "text:1000E"
+  ],
+  "MY1030E": [
+   "rst",
+   "text:1030E"
+  ],
+  "MY1100E": [
+   "rst",
+   "text:1100E"
+  ],
+  "MY1200E": [
+   "rst",
+   "text:1200E"
+  ],
+  "MY1245E": [
+   "rst",
+   "text:1245E"
+  ],
+  "MY1300E": [
+   "rst",
+   "text:1300E"
+  ],
+  "MY1400E": [
+   "rst",
+   "text:1400E"
+  ],
+  "*": [
+   "rst",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "tz",
+    "kind": "text",
+    "label": "Fuso UTC",
+    "list": "wtzc_offsets"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ1200W|TZ1200E|TZ1245E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ1100W|TZ1030E|TZ1100E|TZ1300E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ1000W|TZ0930W|TZ0930E|TZ1000E|TZ1400E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0900W|TZ0845E|TZ0900E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0800W|TZ0800E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0700W|TZ0630E|TZ0700E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0600W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0500W|TZ0430E|TZ0500E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0400W|TZ0330W|TZ0330E|TZ0400E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0300W|TZ0230W|TZ0300E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0200W|TZ0200E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0100W|TZ0100E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1200W",
+    "his": "TZ0000Z"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ1100W|TZ1245E|TZ1300E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ1200W|TZ1000W|TZ0930W|TZ1200E|TZ1400E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0900W|TZ1030E|TZ1100E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0800W|TZ0930E|TZ1000E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0700W|TZ0845E|TZ0900E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0600W|TZ0800E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0500W|TZ0630E|TZ0700E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0400W|TZ0330W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0300W|TZ0230W|TZ0430E|TZ0500E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0200W|TZ0330E|TZ0400E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0100W|TZ0300E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0000Z|TZ0200E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1100W",
+    "his": "TZ0100E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ1000W|TZ0930W|TZ1400E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ1100W|TZ0900W|TZ1245E|TZ1300E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ1200W|TZ0800W|TZ1200E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0700W|TZ1030E|TZ1100E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0600W|TZ0930E|TZ1000E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0500W|TZ0845E|TZ0900E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0400W|TZ0330W|TZ0800E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0300W|TZ0230W|TZ0630E|TZ0700E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0200W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0100W|TZ0430E|TZ0500E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0000Z|TZ0330E|TZ0400E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0100E|TZ0300E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1000W",
+    "his": "TZ0200E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ1000W|TZ0930W|TZ0900W|TZ1400E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ1100W|TZ0800W|TZ1245E|TZ1300E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ1200W|TZ0700W|TZ1200E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0600W|TZ1100E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0500W|TZ1000E|TZ1030E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0400W|TZ0845E|TZ0900E|TZ0930E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0330W|TZ0300W|TZ0800E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0230W|TZ0200W|TZ0700E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0100W|TZ0545E|TZ0600E|TZ0630E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0000Z|TZ0500E|TZ0530E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0100E|TZ0400E|TZ0430E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0930W",
+    "his": "TZ0200E|TZ0300E|TZ0330E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0930W|TZ0900W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ1000W|TZ0800W|TZ1400E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ1100W|TZ0700W|TZ1245E|TZ1300E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ1200W|TZ0600W|TZ1200E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0500W|TZ1030E|TZ1100E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0400W|TZ0330W|TZ0930E|TZ1000E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0300W|TZ0230W|TZ0845E|TZ0900E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0200W|TZ0800E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0100W|TZ0630E|TZ0700E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0000Z|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0100E|TZ0430E|TZ0500E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0200E|TZ0330E|TZ0400E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0900W",
+    "his": "TZ0300E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0800W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0930W|TZ0900W|TZ0700W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ1000W|TZ0600W|TZ1400E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ1100W|TZ0500W|TZ1245E|TZ1300E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ1200W|TZ0400W|TZ0330W|TZ1200E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0300W|TZ0230W|TZ1030E|TZ1100E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0200W|TZ0930E|TZ1000E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0100W|TZ0845E|TZ0900E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0000Z|TZ0800E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0100E|TZ0630E|TZ0700E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0200E|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0300E|TZ0330E|TZ0430E|TZ0500E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0800W",
+    "his": "TZ0400E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0700W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0800W|TZ0600W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0930W|TZ0900W|TZ0500W"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ1000W|TZ0400W|TZ0330W|TZ1400E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ1100W|TZ0300W|TZ0230W|TZ1245E|TZ1300E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ1200W|TZ0200W|TZ1200E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0100W|TZ1030E|TZ1100E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0000Z|TZ0930E|TZ1000E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0100E|TZ0845E|TZ0900E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0200E|TZ0800E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0300E|TZ0330E|TZ0630E|TZ0700E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0400E|TZ0430E|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0700W",
+    "his": "TZ0500E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0600W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0700W|TZ0500W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0800W|TZ0400W|TZ0330W"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0930W|TZ0900W|TZ0300W|TZ0230W"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ1000W|TZ0200W|TZ1400E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ1100W|TZ0100W|TZ1245E|TZ1300E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ1200W|TZ0000Z|TZ1200E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0100E|TZ1030E|TZ1100E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0200E|TZ0930E|TZ1000E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0300E|TZ0330E|TZ0845E|TZ0900E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0400E|TZ0430E|TZ0800E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0500E|TZ0530E|TZ0545E|TZ0630E|TZ0700E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0600W",
+    "his": "TZ0600E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0500W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0600W|TZ0400W|TZ0330W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0700W|TZ0300W|TZ0230W"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0800W|TZ0200W"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0930W|TZ0900W|TZ0100W"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ1000W|TZ0000Z|TZ1400E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ1100W|TZ0100E|TZ1245E|TZ1300E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ1200W|TZ0200E|TZ1200E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0300E|TZ0330E|TZ1030E|TZ1100E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0400E|TZ0430E|TZ0930E|TZ1000E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0500E|TZ0530E|TZ0545E|TZ0845E|TZ0900E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0600E|TZ0630E|TZ0800E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0500W",
+    "his": "TZ0700E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0400W|TZ0330W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0500W|TZ0300W|TZ0230W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0600W|TZ0200W"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0700W|TZ0100W"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0800W|TZ0000Z"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0930W|TZ0900W|TZ0100E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ1000W|TZ0200E|TZ1400E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ1100W|TZ0300E|TZ0330E|TZ1245E|TZ1300E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ1200W|TZ0400E|TZ0430E|TZ1200E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0500E|TZ0530E|TZ0545E|TZ1030E|TZ1100E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0600E|TZ0630E|TZ0930E|TZ1000E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0700E|TZ0845E|TZ0900E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0400W",
+    "his": "TZ0800E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0400W|TZ0330W|TZ0300W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0500W|TZ0230W|TZ0200W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0600W|TZ0100W"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0700W|TZ0000Z"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0800W|TZ0100E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0900W|TZ0200E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ1000W|TZ0930W|TZ0300E|TZ1400E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ1100W|TZ0330E|TZ0400E|TZ1245E|TZ1300E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ1200W|TZ0430E|TZ0500E|TZ1200E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0530E|TZ0545E|TZ0600E|TZ1100E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0630E|TZ0700E|TZ1000E|TZ1030E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0330W",
+    "his": "TZ0800E|TZ0845E|TZ0900E|TZ0930E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0330W|TZ0300W|TZ0230W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0400W|TZ0200W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0500W|TZ0100W"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0600W|TZ0000Z"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0700W|TZ0100E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0800W|TZ0200E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0930W|TZ0900W|TZ0300E|TZ0330E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ1000W|TZ0400E|TZ0430E|TZ1400E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ1100W|TZ0500E|TZ0530E|TZ0545E|TZ1245E|TZ1300E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ1200W|TZ0600E|TZ0630E|TZ1200E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0700E|TZ1030E|TZ1100E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0800E|TZ0845E|TZ0930E|TZ1000E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0300W",
+    "his": "TZ0900E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0300W|TZ0230W|TZ0200W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0400W|TZ0330W|TZ0100W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0500W|TZ0000Z"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0600W|TZ0100E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0700W|TZ0200E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0800W|TZ0300E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0900W|TZ0330E|TZ0400E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ1000W|TZ0930W|TZ0430E|TZ0500E|TZ1400E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ1100W|TZ0530E|TZ0545E|TZ0600E|TZ1245E|TZ1300E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ1200W|TZ0630E|TZ0700E|TZ1200E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0800E|TZ1100E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0845E|TZ0900E|TZ1000E|TZ1030E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0230W",
+    "his": "TZ0930E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0230W|TZ0200W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0330W|TZ0300W|TZ0100W"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0400W|TZ0000Z"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0500W|TZ0100E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0600W|TZ0200E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0700W|TZ0300E|TZ0330E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0800W|TZ0400E|TZ0430E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0930W|TZ0900W|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ1000W|TZ0600E|TZ0630E|TZ1400E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ1100W|TZ0700E|TZ1245E|TZ1300E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ1200W|TZ0800E|TZ0845E|TZ1200E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ0900E|TZ0930E|TZ1030E|TZ1100E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0200W",
+    "his": "TZ1000E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0100W"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0230W|TZ0200W|TZ0000Z"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0330W|TZ0300W|TZ0100E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0400W|TZ0200E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0500W|TZ0300E|TZ0330E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0600W|TZ0400E|TZ0430E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0700W|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0800W|TZ0600E|TZ0630E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ0930W|TZ0900W|TZ0700E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ1000W|TZ0800E|TZ0845E|TZ1400E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ1100W|TZ0900E|TZ0930E|TZ1245E|TZ1300E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ1200W|TZ1000E|TZ1030E|TZ1200E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0100W",
+    "his": "TZ1100E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0000Z"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0100W|TZ0100E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0230W|TZ0200W|TZ0200E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0330W|TZ0300W|TZ0300E|TZ0330E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0400W|TZ0400E|TZ0430E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0500W|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0600W|TZ0600E|TZ0630E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0700W|TZ0700E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0800W|TZ0800E|TZ0845E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ0930W|TZ0900W|TZ0900E|TZ0930E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ1000W|TZ1000E|TZ1030E|TZ1400E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ1100W|TZ1100E|TZ1245E|TZ1300E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0000Z",
+    "his": "TZ1200W|TZ1200E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0100E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0000Z|TZ0200E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0100W|TZ0300E|TZ0330E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0230W|TZ0200W|TZ0400E|TZ0430E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0330W|TZ0300W|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0400W|TZ0600E|TZ0630E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0500W|TZ0700E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0600W|TZ0800E|TZ0845E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0700W|TZ0900E|TZ0930E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0800W|TZ1000E|TZ1030E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ0930W|TZ0900W|TZ1100E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ1200W|TZ1000W|TZ1200E|TZ1245E|TZ1400E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0100E",
+    "his": "TZ1100W|TZ1300E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0200E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0100E|TZ0300E|TZ0330E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0000Z|TZ0400E|TZ0430E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0100W|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0230W|TZ0200W|TZ0600E|TZ0630E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0330W|TZ0300W|TZ0700E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0400W|TZ0800E|TZ0845E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0500W|TZ0900E|TZ0930E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0600W|TZ1000E|TZ1030E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ0700W|TZ1100E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ1200W|TZ0800W|TZ1200E|TZ1245E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ1100W|TZ0930W|TZ0900W|TZ1300E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0200E",
+    "his": "TZ1000W|TZ1400E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0300E|TZ0330E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0200E|TZ0400E|TZ0430E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0100E|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0000Z|TZ0600E|TZ0630E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0100W|TZ0700E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0230W|TZ0200W|TZ0800E|TZ0845E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0330W|TZ0300W|TZ0900E|TZ0930E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0400W|TZ1000E|TZ1030E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0500W|TZ1100E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ1200W|TZ0600W|TZ1200E|TZ1245E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ1100W|TZ0700W|TZ1300E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ1000W|TZ0930W|TZ0800W|TZ1400E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0300E",
+    "his": "TZ0900W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0300E|TZ0330E|TZ0400E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0200E|TZ0430E|TZ0500E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0100E|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0000Z|TZ0630E|TZ0700E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0100W|TZ0800E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0200W|TZ0845E|TZ0900E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0300W|TZ0230W|TZ0930E|TZ1000E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0400W|TZ0330W|TZ1030E|TZ1100E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ1200W|TZ0500W|TZ1200E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ1100W|TZ0600W|TZ1245E|TZ1300E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ1000W|TZ0700W|TZ1400E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0330E",
+    "his": "TZ0930W|TZ0900W|TZ0800W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0330E|TZ0400E|TZ0430E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0300E|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0200E|TZ0600E|TZ0630E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0100E|TZ0700E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0000Z|TZ0800E|TZ0845E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0100W|TZ0900E|TZ0930E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0230W|TZ0200W|TZ1000E|TZ1030E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0330W|TZ0300W|TZ1100E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ1200W|TZ0400W|TZ1200E|TZ1245E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ1100W|TZ0500W|TZ1300E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ1000W|TZ0930W|TZ0600W|TZ1400E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0900W|TZ0700W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0400E",
+    "his": "TZ0800W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0400E|TZ0430E|TZ0500E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0300E|TZ0330E|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0200E|TZ0630E|TZ0700E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0100E|TZ0800E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0000Z|TZ0845E|TZ0900E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0100W|TZ0930E|TZ1000E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0200W|TZ1030E|TZ1100E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ1200W|TZ0300W|TZ0230W|TZ1200E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ1100W|TZ0400W|TZ0330W|TZ1245E|TZ1300E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ1000W|TZ0500W|TZ1400E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0930W|TZ0900W|TZ0600W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0430E",
+    "his": "TZ0800W|TZ0700W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0430E|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0330E|TZ0400E|TZ0600E|TZ0630E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0300E|TZ0700E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0200E|TZ0800E|TZ0845E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0100E|TZ0900E|TZ0930E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0000Z|TZ1000E|TZ1030E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0100W|TZ1100E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ1200W|TZ0230W|TZ0200W|TZ1200E|TZ1245E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ1100W|TZ0330W|TZ0300W|TZ1300E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ1000W|TZ0930W|TZ0400W|TZ1400E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0900W|TZ0500W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0800W|TZ0600W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0500E",
+    "his": "TZ0700W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0500E|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0400E|TZ0430E|TZ0630E|TZ0700E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0300E|TZ0330E|TZ0800E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0200E|TZ0845E|TZ0900E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0100E|TZ0930E|TZ1000E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0000Z|TZ1030E|TZ1100E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ1200W|TZ0100W|TZ1200E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ1100W|TZ0200W|TZ1245E|TZ1300E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ1000W|TZ0300W|TZ0230W|TZ1400E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0930W|TZ0900W|TZ0400W|TZ0330W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0800W|TZ0500W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0530E",
+    "his": "TZ0700W|TZ0600W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0500E|TZ0530E|TZ0545E|TZ0600E|TZ0630E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0400E|TZ0430E|TZ0700E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0300E|TZ0330E|TZ0800E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0200E|TZ0845E|TZ0900E|TZ0930E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0100E|TZ1000E|TZ1030E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0000Z|TZ1100E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ1200W|TZ0100W|TZ1200E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ1100W|TZ0200W|TZ1245E|TZ1300E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ1000W|TZ0930W|TZ0300W|TZ0230W|TZ1400E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0900W|TZ0400W|TZ0330W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0800W|TZ0500W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0545E",
+    "his": "TZ0700W|TZ0600W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0530E|TZ0545E|TZ0600E|TZ0630E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0430E|TZ0500E|TZ0700E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0330E|TZ0400E|TZ0800E|TZ0845E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0300E|TZ0900E|TZ0930E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0200E|TZ1000E|TZ1030E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0100E|TZ1100E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ1200W|TZ0000Z|TZ1200E|TZ1245E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ1100W|TZ0100W|TZ1300E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ1000W|TZ0930W|TZ0230W|TZ0200W|TZ1400E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0900W|TZ0330W|TZ0300W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0800W|TZ0400W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0700W|TZ0500W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0600E",
+    "his": "TZ0600W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0545E|TZ0600E|TZ0630E|TZ0700E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0500E|TZ0530E|TZ0800E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0400E|TZ0430E|TZ0845E|TZ0900E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0300E|TZ0330E|TZ0930E|TZ1000E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0200E|TZ1030E|TZ1100E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ1200W|TZ0100E|TZ1200E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ1100W|TZ0000Z|TZ1245E|TZ1300E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ1000W|TZ0100W|TZ1400E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0930W|TZ0900W|TZ0200W"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0800W|TZ0300W|TZ0230W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0700W|TZ0400W|TZ0330W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0630E",
+    "his": "TZ0600W|TZ0500W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0630E|TZ0700E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0530E|TZ0545E|TZ0600E|TZ0800E|TZ0845E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0430E|TZ0500E|TZ0900E|TZ0930E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0330E|TZ0400E|TZ1000E|TZ1030E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0300E|TZ1100E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ1200W|TZ0200E|TZ1200E|TZ1245E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ1100W|TZ0100E|TZ1300E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ1000W|TZ0930W|TZ0000Z|TZ1400E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0900W|TZ0100W"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0800W|TZ0230W|TZ0200W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0700W|TZ0330W|TZ0300W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0600W|TZ0400W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0700E",
+    "his": "TZ0500W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0800E|TZ0845E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0630E|TZ0700E|TZ0900E|TZ0930E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0530E|TZ0545E|TZ0600E|TZ1000E|TZ1030E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0430E|TZ0500E|TZ1100E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ1200W|TZ0330E|TZ0400E|TZ1200E|TZ1245E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ1100W|TZ0300E|TZ1300E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ1000W|TZ0930W|TZ0200E|TZ1400E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0900W|TZ0100E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0800W|TZ0000Z"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0700W|TZ0100W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0600W|TZ0230W|TZ0200W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0500W|TZ0330W|TZ0300W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0800E",
+    "his": "TZ0400W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0800E|TZ0845E|TZ0900E|TZ0930E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0700E|TZ1000E|TZ1030E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0600E|TZ0630E|TZ1100E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ1200W|TZ0500E|TZ0530E|TZ0545E|TZ1200E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ1100W|TZ0400E|TZ0430E|TZ1245E|TZ1300E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ1000W|TZ0930W|TZ0300E|TZ0330E|TZ1400E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0900W|TZ0200E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0800W|TZ0100E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0700W|TZ0000Z"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0600W|TZ0100W"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0500W|TZ0200W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0845E",
+    "his": "TZ0400W|TZ0330W|TZ0300W|TZ0230W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0845E|TZ0900E|TZ0930E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0800E|TZ1000E|TZ1030E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0630E|TZ0700E|TZ1100E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ1200W|TZ0530E|TZ0545E|TZ0600E|TZ1200E|TZ1245E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ1100W|TZ0430E|TZ0500E|TZ1300E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ1000W|TZ0930W|TZ0330E|TZ0400E|TZ1400E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0900W|TZ0300E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0800W|TZ0200E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0700W|TZ0100E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0600W|TZ0000Z"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0500W|TZ0100W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0400W|TZ0330W|TZ0230W|TZ0200W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0900E",
+    "his": "TZ0300W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0845E|TZ0900E|TZ0930E|TZ1000E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0800E|TZ1030E|TZ1100E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ1200W|TZ0700E|TZ1200E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ1100W|TZ0545E|TZ0600E|TZ0630E|TZ1245E|TZ1300E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ1000W|TZ0500E|TZ0530E|TZ1400E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0930W|TZ0900W|TZ0400E|TZ0430E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0800W|TZ0300E|TZ0330E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0700W|TZ0200E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0600W|TZ0100E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0500W|TZ0000Z"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0400W|TZ0100W"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0330W|TZ0300W|TZ0200W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY0930E",
+    "his": "TZ0230W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0930E|TZ1000E|TZ1030E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0845E|TZ0900E|TZ1100E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ1200W|TZ0800E|TZ1200E|TZ1245E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ1100W|TZ0630E|TZ0700E|TZ1300E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ1000W|TZ0930W|TZ0530E|TZ0545E|TZ0600E|TZ1400E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0900W|TZ0430E|TZ0500E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0800W|TZ0330E|TZ0400E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0700W|TZ0300E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0600W|TZ0200E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0500W|TZ0100E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0400W|TZ0330W|TZ0000Z"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0300W|TZ0230W|TZ0100W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1000E",
+    "his": "TZ0200W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ1000E|TZ1030E|TZ1100E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ1200W|TZ0845E|TZ0900E|TZ0930E|TZ1200E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ1100W|TZ0800E|TZ1245E|TZ1300E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ1000W|TZ0700E|TZ1400E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0930W|TZ0900W|TZ0545E|TZ0600E|TZ0630E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0800W|TZ0500E|TZ0530E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0700W|TZ0400E|TZ0430E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0600W|TZ0300E|TZ0330E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0500W|TZ0200E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0400W|TZ0100E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0330W|TZ0300W|TZ0000Z"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1030E",
+    "his": "TZ0230W|TZ0200W|TZ0100W"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ1030E|TZ1100E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ1200W|TZ0930E|TZ1000E|TZ1200E|TZ1245E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ1100W|TZ0845E|TZ0900E|TZ1300E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ1000W|TZ0930W|TZ0800E|TZ1400E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0900W|TZ0630E|TZ0700E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0800W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0700W|TZ0430E|TZ0500E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0600W|TZ0330E|TZ0400E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0500W|TZ0300E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0400W|TZ0330W|TZ0200E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0300W|TZ0230W|TZ0100E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0200W|TZ0000Z"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1100E",
+    "his": "TZ0100W"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ1200W|TZ1200E|TZ1245E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ1100W|TZ1030E|TZ1100E|TZ1300E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ1000W|TZ0930W|TZ0930E|TZ1000E|TZ1400E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0900W|TZ0845E|TZ0900E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0800W|TZ0800E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0700W|TZ0630E|TZ0700E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0600W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0500W|TZ0430E|TZ0500E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0400W|TZ0330W|TZ0330E|TZ0400E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0300W|TZ0230W|TZ0300E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0200W|TZ0200E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0100W|TZ0100E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1200E",
+    "his": "TZ0000Z"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ1200W|TZ1100W|TZ1200E|TZ1245E|TZ1300E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ1000W|TZ0930W|TZ1100E|TZ1400E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0900W|TZ1000E|TZ1030E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0800W|TZ0900E|TZ0930E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0700W|TZ0800E|TZ0845E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0600W|TZ0700E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0500W|TZ0600E|TZ0630E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0400W|TZ0330W|TZ0500E|TZ0530E|TZ0545E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0300W|TZ0230W|TZ0400E|TZ0430E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0200W|TZ0300E|TZ0330E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0100W|TZ0200E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1245E",
+    "his": "TZ0000Z|TZ0100E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ1100W|TZ1245E|TZ1300E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ1200W|TZ1000W|TZ0930W|TZ1200E|TZ1400E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0900W|TZ1030E|TZ1100E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0800W|TZ0930E|TZ1000E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0700W|TZ0845E|TZ0900E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0600W|TZ0800E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0500W|TZ0630E|TZ0700E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0400W|TZ0330W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0300W|TZ0230W|TZ0430E|TZ0500E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0200W|TZ0330E|TZ0400E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0100W|TZ0300E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0000Z|TZ0200E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1300E",
+    "his": "TZ0100E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ1000W|TZ0930W|TZ1400E"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ1100W|TZ0900W|TZ1245E|TZ1300E"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ1200W|TZ0800W|TZ1200E"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0700W|TZ1030E|TZ1100E"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0600W|TZ0930E|TZ1000E"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0500W|TZ0845E|TZ0900E"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0400W|TZ0330W|TZ0800E"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0300W|TZ0230W|TZ0630E|TZ0700E"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0200W|TZ0530E|TZ0545E|TZ0600E"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0100W|TZ0430E|TZ0500E"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0000Z|TZ0330E|TZ0400E"
+   },
+   "points": 11
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0100E|TZ0300E"
+   },
+   "points": 12
+  },
+  {
+   "when": {
+    "my": "MY1400E",
+    "his": "TZ0200E"
+   },
+   "points": 13
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "tz",
+   "source": "rcvd:tz",
+   "per": "band",
+   "label": "Fuso",
+   "regex": "^(1200W|1100W|1000W|0930W|0900W|0800W|0700W|0600W|0500W|0400W|0330W|0300W|0230W|0200W|0100W|0000Z|0100E|0200E|0300E|0330E|0400E|0430E|0500E|0530E|0545E|0600E|0630E|0700E|0800E|0845E|0900E|0930E|1000E|1030E|1100E|1200E|1245E|1300E|1400E)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "CW e SSB (niente digitali), 160–10 m senza WARC; stessa stazione una volta per banda e per modo. Scambio: RST + codice del fuso orario in uso nel giorno del contest (ora legale compresa): HHMM + E (est) / W (ovest), 0000Z per UTC; l'Italia ad aprile passa 0200E. Il codice si invia in automatico per i paesi con un solo fuso presi dalla tabella del regolamento (0100E: G GM GW GI EI CT EA8 CN 3V 7X 5N; 0200E: I IS IT9 DL F EA PA SP SM LA HB ZS 5A SU; 0300E: YO SV LZ OH UR ES YL LY 5B 4X TA 5Z JY; 0530E: VU 4S; 0800E: BY BV VR 9V 9M2 DU V8; 0900E: JA HL); negli altri casi scrivi il tuo codice (es. 0400W) in «Club e numero socio»: le stazioni di paesi con più fusi (W, VE, VK, UA...) senza codice non fanno punti. Elenco dei codici validi in data/lists/wtzc_offsets.csv. Punti: 1 + ore intere della distanza più breve sul quadrante di 24 ore tra il tuo fuso e il suo (da 1 a 13); codice non valido = 0 punti e nessun moltiplicatore. Moltiplicatori: codici di fuso diversi per banda. LIMITE: il bonus «mirror» (+1 moltiplicatore per ogni HHMM lavorato sia in E sia in W, 0000Z escluso) NON è calcolato: aggiungilo a mano. Punteggio: punti × (moltiplicatori di banda + mirror). Solo singolo operatore; potenza HI (>100 W), LO (≤100 W), QRP (≤20 W); categorie CW/SSB/MX × HI/LO/QRP. Cluster e autospot ammessi, operazione remota vietata. Log Cabrillo 3.0 (CONTEST: WTZC) con il modulo «Submit Log» del sito entro 7 giorni."
+}

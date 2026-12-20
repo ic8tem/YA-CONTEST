@@ -1,0 +1,124 @@
+{
+ "id": "SACW",
+ "name": "South American Integration Contest CW (SACW)",
+ "cabrillo": "SACW",
+ "sponsor": "CWSP – Grupo de CW de São Paulo",
+ "rulesUrl": "https://sacw.cwsp.com.br/en/2021/09/21/for-reading/",
+ "rulesVersion": "regolamento 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend completo di novembre, sabato 18:00 – domenica 21:00 UTC (27 ore; 2026: 21–22 novembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SA": {
+   "continents": [
+    "SA"
+   ]
+  },
+  "MEMBER": {
+   "field": "msg",
+   "regex": "^M$"
+  },
+  "QRPYL": {
+   "field": "msg",
+   "regex": "^(QRP|YL)$"
+  },
+  "SPECIAL": {
+   "memberRegex": "^(M|QRP|YL)$"
+  }
+ },
+ "sent": {
+  "SPECIAL": [
+   "rst",
+   "memberOpt"
+  ],
+  "*": [
+   "rst",
+   "ituzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "msg",
+    "kind": "text",
+    "label": "Zona ITU / M / QRP / YL"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!SA"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "!SA"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "QRPYL"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "sameItuZone"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese SA",
+   "when": {
+    "my": "SA",
+    "his": "SA"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso SA",
+   "when": {
+    "my": "SA",
+    "his": "SA"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest SOLO tra stazioni del Sud America: le stazioni fuori dal Sud America (es. Italia) non possono partecipare (tutti i QSO 0 punti). Solo CW su 80, 40, 15 e 10 m. Scambio: RST + zona ITU; i soci CWSP passano M, le stazioni QRP passano QRP, le YL passano YL (scrivi M, QRP o YL in «Club e numero socio» per inviarlo al posto della zona). Punti: stessa zona ITU 1, zona diversa 2, con stazioni QRP o YL 3, con soci CWSP 5 (la zona del corrispondente viene da cty.dat). Moltiplicatori per banda: paesi DXCC sudamericani + prefissi sudamericani. Punteggio: punti × (paesi + prefissi); i monobanda contano solo la banda dichiarata. Categorie SOSB (senza distinzione di potenza), SOAB HP (≤1500 W), LP (≤100 W), QRP (≤5 W). Autospot ammesso. Log Cabrillo 3.0 chiamato nominativo.log sul sito sacw.cwsp.com.br entro 7 giorni (2026: 29 novembre 23:59 UTC); file UDC ufficiale obbligatorio per N1MM (CabrilloName SACW)."
+}

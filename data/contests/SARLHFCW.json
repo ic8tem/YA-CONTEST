@@ -1,0 +1,124 @@
+{
+ "id": "SARLHFCW",
+ "name": "SARL HF CW Contest",
+ "cabrillo": "SARL-HF-CW",
+ "sponsor": "SARL – South African Radio League (Contest Working Group)",
+ "rulesUrl": "https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf",
+ "rulesVersion": "SARL Contest Manual 2027 v1.1 (17/12/2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "4ª domenica di agosto, 14:00–17:00 UTC (2027: 22 agosto)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ZS": {
+   "countries": [
+    "ZS"
+   ]
+  },
+  "V5": {
+   "countries": [
+    "V5"
+   ]
+  },
+  "A8": {
+   "countries": [
+    "3DA",
+    "7P",
+    "7Q",
+    "9J",
+    "C9",
+    "A2",
+    "D2",
+    "Z2",
+    "ZD7",
+    "ZD9",
+    "ZS8",
+    "FR",
+    "3B8",
+    "5R",
+    "FH",
+    "D6"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "area",
+   "source": "callArea",
+   "per": "band",
+   "label": "Area ZS",
+   "when": {
+    "his": "ZS"
+   },
+   "regex": "^ZS[1-6]$",
+   "bonusPoints": 2
+  },
+  {
+   "id": "v5",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Area 7 (V5)",
+   "when": {
+    "his": "V5"
+   },
+   "bonusPoints": 2
+  },
+  {
+   "id": "a8",
+   "source": "continent",
+   "per": "band",
+   "label": "Area 8",
+   "when": {
+    "his": "A8"
+   },
+   "bonusPoints": 2
+  },
+  {
+   "id": "a9",
+   "source": "continent",
+   "per": "band",
+   "label": "Area 9 (resto del mondo)",
+   "when": {
+    "his": "!ZS&!V5&!A8"
+   },
+   "bonusPoints": 2
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Solo 80, 40 e 20 m. RS(T) + progressivo da 001; Punti: 1 per QSO, +2 per ogni area di chiamata su ogni banda, +2 per ogni stazione lavorata su tutte e tre le bande. Aree: 1–6 = ZS/ZR/ZU1–6, 7 = V5, 8 = 3DA 7P 7Q 9J C9 A2 D2 Z2 ZD7 ZD9 ZS7 ZS8 FR 3B8 5R FH D6, 9 = resto del mondo (l'Italia è area 9). LIMITI: il bonus +2 per la stessa stazione su tutte e tre le bande NON è calcolato (aggiungilo a mano); l'area 9 è contata per continente (se lavori stazioni area 9 di continenti diversi sulla stessa banda il bonus risulta in eccesso); ZS7 (Antartide) e ZS9 non sono riconosciuti come area. Categorie: SO o MO, singola banda o tutte, overlay YL e Youth. Log Excel (foglio su contest.sarl.org.za) o Cabrillo secondo lo standard SARL (CONTEST: SARL-HF-CW, modo CW, CLUB e CATEGORY-OVERLAY facoltativi). Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti."
+}

@@ -1,0 +1,58 @@
+{
+ "id": "FTCHALLENGE",
+ "name": "International FT Challenge",
+ "cabrillo": "FT-CHALLENGE",
+ "sponsor": "rttycontesting.com (W0YK, AA5AU)",
+ "rulesUrl": "https://www.rttycontesting.com/ft-challenge/rules/",
+ "rulesVersion": "regolamento 2026 (5–6 dicembre 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di dicembre, sabato 18:00 – domenica 23:59 UTC (30 ore, se ne contano 24)",
+ "modes": [
+  "FT4",
+  "FT8"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "stew",
+  "stepKm": 3000
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "field",
+   "source": "locator2",
+   "per": "band",
+   "label": "Campo"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo FT4 e FT8 su 80, 40, 20, 15 e 10 m; stessa stazione una volta per banda (FT4 o FT8). Scambio: quadrato a 4 caratteri + SNR. Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati (5541 km = 2). Moltiplicatori: campi (2 lettere) per banda. Punteggio: punti × campi. LIMITE: il quadrato mancante si logga ZZ00 e vale 1 punto senza moltiplicatore, qui vale 0 (aggiungi a mano). Si opera fino a 30 ore ma contano solo le prime 24 ore di attività, pause di almeno 30 minuti (non controllato). Categorie: SO Low (≤100 W) e QRP (≤5 W), anche Unlimited (più bande insieme), overlay Classic, Multi-op Low. Vietati autospot, robot e modo DXpedition/multi-stream. Log Cabrillo (CONTEST: FT-CHALLENGE, modo DG) su https://ft-challenge.contesting.com/ftcsubmitlog.php entro 7 giorni (2026: 13 dicembre 23:59 UTC)."
+}

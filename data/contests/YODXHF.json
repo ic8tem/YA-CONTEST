@@ -1,0 +1,146 @@
+{
+ "id": "YODXHF",
+ "name": "YO DX HF Contest",
+ "cabrillo": "YO-DX-HF",
+ "sponsor": "FRR (Federaţia Română de Radioamatorism)",
+ "rulesUrl": "https://www.hamradio.ro/wp-content/uploads/2024/01/Regulament-YODX-si-CNUSMB.pdf",
+ "rulesVersion": "regolamento FRR del 2024 (in rumeno, tuttora in vigore sulla pagina Regulamente di hamradio.ro) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: YO-DX-HF, quello dei logger)",
+ "when": "ultimo weekend completo di agosto, sab 12:00:00 – dom 11:59:59 UTC (2027: 28–29 agosto)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "YO": {
+   "countries": [
+    "YO"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "YO": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "YO": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "jud",
+    "kind": "province",
+    "label": "Judeţ",
+    "list": "yo_counties"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "YO",
+    "his": "YO"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "YO",
+    "rel": "otherContinent"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "YO"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "his": "YO"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "jud",
+   "source": "rcvd:jud",
+   "per": "band",
+   "label": "Judeţ YO",
+   "when": {
+    "my": "!YO",
+    "his": "YO&!MM"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti, 80–10 m (niente WARC), CW e SSB; nelle categorie MIX la stessa stazione si può lavorare una volta in CW e una in SSB per banda (vietati CW nei segmenti SSB e viceversa). Scambio: stazioni YO RS(T) + sigla del judeţ (BU per Bucarest; elenco yo_counties); gli altri RS(T) + progressivo da 001. Punti per gli stranieri: QSO con YO 8, altro continente 4, stesso continente 2, stesso paese DXCC 1. Per le stazioni YO: YO–DX 8, YO–EU 4, YO–YO 0. Le stazioni /MM valgono 4 punti per tutti e non sono moltiplicatori. Moltiplicatori per banda indipendentemente dal modo: per gli stranieri judeţe + paesi DXCC, per le stazioni YO paesi DXCC. Punteggio = somma dei punti × somma dei moltiplicatori. Self-spotting vietato, cluster ammesso; MOST con regola dei 10 minuti. Per il podio serve la frequenza esatta di ogni QSO (CAT). Errori di nominativo o scambio, NIL, oltre 5 minuti di differenza o banda/modo diversi = QSO a 0 punti; stazioni senza log valide se in almeno 10 log. Log Cabrillo (file NOMINATIVO.log o .cbr) come allegato a logs@yodx.ro entro 7 giorni. Categorie SOAB MIX HP/LP, SOAB CW, SOAB SSB, SOSB MIX, MOST, YN (giovani/nuovi), SWL."
+}

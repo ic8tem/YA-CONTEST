@@ -307,6 +307,7 @@ public sealed partial class MainWindow : Window
             if (vhf) _tabs.Items.Add(Tab("Mappa", _map));
             _tabs.Items.Add(Tab("Punti", _score));
             _tabs.Items.Add(Tab("Cluster", _spots));
+            if (!vhf) _tabs.Items.Add(Tab("Mappa", _map));
             Grid.SetColumn(_tabs, 1); _main.Children.Add(_tabs);
         }
         else if (lay == "medium")
@@ -321,6 +322,7 @@ public sealed partial class MainWindow : Window
             if (qtc) _tabs.Items.Add(Tab("QTC", _qtc));
             _tabs.Items.Add(Tab("Punti", _score));
             _tabs.Items.Add(Tab("Cluster", _spots));
+            if (!vhf) _tabs.Items.Add(Tab("Mappa", _map));
             Grid.SetColumn(_tabs, 2); _main.Children.Add(_tabs);
         }
         else
@@ -342,6 +344,7 @@ public sealed partial class MainWindow : Window
             right.Children.Add(_check);
             _tabs.Items.Add(Tab("Punti", _score));
             if (vhf) _tabs.Items.Add(Tab("Cluster", _spots));
+            else _tabs.Items.Add(Tab("Mappa", _map));
             Grid.SetRow(_tabs, 1); right.Children.Add(_tabs);
             Grid.SetColumn(right, 2); _main.Children.Add(right);
         }
@@ -363,6 +366,8 @@ public sealed partial class MainWindow : Window
             _freqKHz = AppServices.DefaultFreq(nb, _mode);
             Services?.SetFrequency(_freqKHz);
         }
+        _map.Kind = def.Distance != null ? MapKind.Locators
+            : def.Mults.Any(m => m.Source.Contains("itu", StringComparison.OrdinalIgnoreCase) || def.Cabrillo == "IARU-HF") ? MapKind.ItuZones : MapKind.CqZones;
         BuildExchangeFields(_call.Text ?? "");
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
@@ -506,6 +511,7 @@ public sealed partial class MainWindow : Window
         _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
         _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : ev.NewMults.Count > 0 ? "YaMult" : "YaNew");
         SetBandStatus(ev);
+        _map.SetCurrent(ev.CqZone, ev.ItuZone);
         var hist = Services?.HistoryFor(call);
         if (hist != null) PrefillFromHistory(hist);
     }

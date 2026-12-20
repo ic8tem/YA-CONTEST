@@ -331,10 +331,52 @@ public sealed class QtcPanel : UserControl
 public sealed class MapPanel : UserControl
 {
     readonly MapCanvas _canvas = new();
-    public MapPanel() => Content = Ui.Panel("Mappa locatori", _canvas);
+    readonly ComboBox _kind = new() { FontSize = 11, ItemsSource = new[] { "Locatori (VHF)", "Zone CQ", "Zone ITU" }, SelectedIndex = 0 };
+    public MapPanel()
+    {
+        _kind.SelectionChanged += (_, _) => { _canvas.Kind = (MapKind)_kind.SelectedIndex; _canvas.InvalidateVisual(); };
+        Content = Ui.Panel("Mappa", _canvas, _kind);
+    }
+    public MapKind Kind { get => _canvas.Kind; set => _kind.SelectedIndex = (int)value; }
     public void Update(ContestSession s, string myLoc) { _canvas.Log = s.Log; _canvas.MyLoc = myLoc; _canvas.InvalidateVisual(); }
     public void SetRotor(double? az) { _canvas.RotorAz = az; _canvas.InvalidateVisual(); }
     public void SetSpots(IEnumerable<(string call, string loc)> spots) { _canvas.Spots = spots.ToList(); _canvas.InvalidateVisual(); }
+    /// <summary>Zone del nominativo in inserimento (evidenziate sulla mappa delle zone).</summary>
+    public void SetCurrent(int cqZone, int ituZone) { if (_canvas.CurCq == cqZone && _canvas.CurItu == ituZone) return; _canvas.CurCq = cqZone; _canvas.CurItu = ituZone; _canvas.InvalidateVisual(); }
+}
+
+public enum MapKind { Locators, CqZones, ItuZones }
+
+/// <summary>Confini delle zone CQ e ITU (GeoJSON di HB9HIL, licenza MIT, semplificati).</summary>
+public sealed class ZoneMap
+{
+    public sealed record Zone(int Number, string Name, double LabelLat, double LabelLon, List<List<(double lon, double lat)>> Rings);
+    public List<Zone> Zones { get; } = new();
+    static ZoneMap? _cq, _itu;
+    public static ZoneMap? Cq => _cq ??= Load("cqzones.geojson");
+    public static ZoneMap? Itu => _itu ??= Load("ituzones.geojson");
+
+    static ZoneMap? Load(string file)
+    {
+        try
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "data", "maps", file);
+            if (!File.Exists(path)) return null;
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+            var m = new ZoneMap();
+            foreach (var f in doc.RootElement.GetProperty("features").EnumerateArray())
+            {
+                var pr = f.GetProperty("properties");
+                var lab = pr.GetProperty("label");
+                var rings = new List<List<(double, double)>>();
+                foreach (var r in f.GetProperty("geometry").GetProperty("coordinates").EnumerateArray())
+                    rings.Add(r.EnumerateArray().Select(pt => (pt[0].GetDouble(), pt[1].GetDouble())).ToList());
+                m.Zones.Add(new Zone(pr.GetProperty("zone").GetInt32(), pr.GetProperty("name").GetString() ?? "", lab[0].GetDouble(), lab[1].GetDouble(), rings));
+            }
+            return m;
+        }
+        catch (Exception ex) { Diagnostics.Write("Mappa zone " + file, ex); return null; }
+    }
 }
 
 public sealed class MapCanvas : Control
@@ -344,8 +386,13 @@ public sealed class MapCanvas : Control
     public double? RotorAz { get; set; }
     public List<(string call, string loc)> Spots { get; set; } = new();
 
+    public MapKind Kind { get; set; }
+    public int CurCq { get; set; }
+    public int CurItu { get; set; }
+
     public override void Render(DrawingContext ctx)
     {
+        if (Kind != MapKind.Locators) { RenderZones(ctx); return; }
         var b = Bounds;
         ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
         if (!Locator.IsValid(MyLoc)) { DrawText(ctx, "Imposta il tuo locatore in Impostazioni › Stazione", new Point(12, 12), 12, Brushes.White); return; }
@@ -401,6 +448,62 @@ public sealed class MapCanvas : Control
         ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 2), me, 6, 6);
         DrawText(ctx, MyLoc.ToUpperInvariant(), me + new Point(9, -7), 12, Brushes.White);
         if (odx != null && odx.DistanceKm > 0) DrawText(ctx, $"ODX {odx.Call} {odx.DistanceKm} km", new Point(10, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+    }
+
+    /// <summary>Planisfero con le zone CQ o ITU: zone lavorate colorate, zona del nominativo in corso evidenziata.</summary>
+    void RenderZones(DrawingContext ctx)
+    {
+        var b = Bounds;
+        ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
+        bool cq = Kind == MapKind.CqZones;
+        var map = cq ? ZoneMap.Cq : ZoneMap.Itu;
+        if (map == null) { DrawText(ctx, "File delle zone non trovato (data/maps)", new Point(12, 12), 12, Brushes.White); return; }
+        // proiezione equirettangolare, latitudini da -60 a +85 (le zone polari restano visibili ai bordi)
+        double latTop = 85, latBot = -60, w = b.Width, h = b.Height;
+        double k = Math.Min(w / 360, h / (latTop - latBot));
+        double ox = (w - 360 * k) / 2, oy = (h - (latTop - latBot) * k) / 2;
+        Point P(double lon, double lat) => new(ox + (lon + 180) * k, oy + (latTop - Math.Clamp(lat, latBot, latTop)) * k);
+        var worked = new HashSet<int>();
+        foreach (var q in Log.Where(q => !q.IsDupe))
+        {
+            int z = cq ? q.CqZone : q.ItuZone;
+            if (z <= 0) z = q.RcvdExch.Select(x => int.TryParse(x, out var n) ? n : 0).FirstOrDefault(n => n > 0 && n <= (cq ? 40 : 90));
+            if (z > 0) worked.Add(z);
+        }
+        int cur = cq ? CurCq : CurItu;
+        var border = new Pen(new SolidColorBrush(Color.Parse("#4A6A82")), 0.8);
+        var fillW = new SolidColorBrush(Color.Parse("#1F4A3A"));
+        var fillCur = new SolidColorBrush(Color.Parse("#F2B84B"), 0.45);
+        foreach (var z in map.Zones)
+        {
+            foreach (var r in z.Rings)
+            {
+                if (r.Count < 3) continue;
+                var geo = new StreamGeometry();
+                using (var g = geo.Open())
+                {
+                    g.BeginFigure(P(r[0].lon, r[0].lat), true);
+                    for (int i = 1; i < r.Count; i++)
+                    {
+                        // un salto di oltre 180° in longitudine attraversa l'antimeridiano: si spezza il bordo
+                        if (Math.Abs(r[i].lon - r[i - 1].lon) > 180) { g.EndFigure(false); g.BeginFigure(P(r[i].lon, r[i].lat), true); continue; }
+                        g.LineTo(P(r[i].lon, r[i].lat));
+                    }
+                    g.EndFigure(true);
+                }
+                ctx.DrawGeometry(z.Number == cur ? fillCur : worked.Contains(z.Number) ? fillW : null, border, geo);
+            }
+            var lp = P(z.LabelLon, z.LabelLat);
+            DrawText(ctx, z.Number.ToString(), lp - new Point(6, 7), k > 2.5 ? 11 : 9, worked.Contains(z.Number) ? Brushes.White : new SolidColorBrush(Color.Parse("#A9BCCB")));
+        }
+        if (Locator.IsValid(MyLoc))
+        {
+            var (mlon, mlat) = Locator.Center(MyLoc);
+            ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 1.5), P(mlon, mlat), 4, 4);
+        }
+        var tot = cq ? 40 : 90;
+        DrawText(ctx, $"{(cq ? "Zone CQ" : "Zone ITU")} lavorate: {worked.Count}/{tot}" + (cur > 0 ? $" · in corso: {cur}" : ""), new Point(10, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+        DrawText(ctx, "Confini: HB9HIL (MIT)", new Point(Math.Max(4, b.Width - 140), 4), 9, new SolidColorBrush(Color.Parse("#8DA3B3")));
     }
 
     static void DrawText(DrawingContext ctx, string s, Point p, double size, IBrush brush)

@@ -57,7 +57,7 @@ Libreria RTTY nativa (CMake, MinGW per Windows): `native/ionotty/build.sh all`. 
 - RTTY: [IonoTTY](https://github.com/ok2zaw/IonoTTY) di OK2ZAW (GPL-3); DeepRTTY di e04 (MIT); audio miniaudio.
 - CW: idee e decodificatore da [CWKey](https://github.com/IZ0JNY/CWKey) di IZ0JNY (GPL-3).
 - CAT e rotori: [Hamlib](https://hamlib.github.io/) (LGPL); protocolli dei rotori da YA-ROT di IC8TEM.
-- Paesi: cty.dat di AD1C (country-files.com).
+- Paesi: cty.dat di AD1C (country-files.com). Confini delle zone CQ e ITU: HB9HIL/hamradio-zones-geojson (MIT).
 - Interfaccia: Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License).
 - Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
 

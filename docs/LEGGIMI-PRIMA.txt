@@ -19,7 +19,8 @@ Primi passi
    - RTTY: afsk (audio) oppure fsk-dtr / fsk-rts / fsk-uart.
 4. Impostazioni › Rete: cluster (connessione all'avvio), UDP N1MM, WSJT-X/JTDX/MSHV (porta 2237),
    invio del punteggio online.
-5. Impostazioni › Apri cartella banche dati: copiarvi Master.dta / MASTER.SCP, call history (file *history*.txt),
+5. Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati (da country-files.com e supercheckpartial.com),
+   oppure Impostazioni › Apri cartella banche dati: copiarvi Master.dta / MASTER.SCP, call history (file *history*.txt),
    CALL3.TXT, file VHF .csv. Vengono letti all'avvio.
 6. Messaggi vocali (SSB): Impostazioni › Macro e messaggi vocali; per comporre il nominativo con la propria
    voce mettere a.wav … z.wav, 0.wav … 9.wav nella cartella messaggi vocali.

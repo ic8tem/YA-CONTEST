@@ -132,6 +132,13 @@ public sealed partial class MainWindow : Window
     public QtcPanel Qtc => _qtc;
     public MapPanel Map => _map;
 
+    /// <summary>Rilegge cty.dat (dopo un aggiornamento) e riapre il contest per ricalcolare paesi e punti.</summary>
+    public void ReloadCty()
+    {
+        LoadData();
+        if (_session != null) OpenContest(_session.Def.Id, _session.FilePath);
+    }
+
     public void AddDefinition(ContestDefinition d)
     {
         _defs.RemoveAll(x => x.Id == d.Id);
@@ -223,6 +230,7 @@ public sealed partial class MainWindow : Window
             Item($"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia", () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
             Item("Tema chiaro / scuro", ToggleTheme),
             new Separator(),
+            Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
             Item("Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…", () => OpenFolder(AppServices.DataDir)),
             Item("Apri cartella messaggi vocali (a.wav … z.wav, 0.wav … 9.wav)…", () => OpenFolder(AppServices.VoiceDir)),
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),

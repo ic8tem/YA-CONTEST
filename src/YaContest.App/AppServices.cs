@@ -161,6 +161,36 @@ public sealed class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Call history", ex); }
     }
 
+    /// <summary>Scarica cty.dat (AD1C, country-files.com) e MASTER.SCP (supercheckpartial.com) e li ricarica.</summary>
+    public async Task UpdateDatabasesAsync()
+    {
+        var files = new (string url, string path)[]
+        {
+            ("https://www.country-files.com/cty/cty.dat", Path.Combine(Settings.ConfigDir, "cty.dat")),
+            ("https://www.supercheckpartial.com/MASTER.SCP", Path.Combine(DataDir, "MASTER.SCP")),
+        };
+        var done = new List<string>();
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST/" + Version);
+        foreach (var (url, path) in files)
+        {
+            try
+            {
+                var data = await http.GetByteArrayAsync(url);
+                if (data.Length < 1000) throw new InvalidDataException("file troppo corto");
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                await File.WriteAllBytesAsync(path + ".tmp", data);
+                File.Move(path + ".tmp", path, true);
+                done.Add(Path.GetFileName(path));
+            }
+            catch (Exception ex) { Diagnostics.Write("Aggiornamento " + url, ex); _w.Toast($"{Path.GetFileName(path)} non scaricato: {ex.Message}"); }
+        }
+        if (done.Count == 0) return;
+        await Task.Run(LoadDatabases);
+        _w.ReloadCty();
+        _w.Toast("Aggiornati: " + string.Join(", ", done));
+    }
+
     public IReadOnlyList<string> Partial(string frag, int max)
     {
         try { return _scp.PartialMatches(frag, max); } catch { return Array.Empty<string>(); }

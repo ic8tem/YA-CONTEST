@@ -1,0 +1,162 @@
+{
+ "id": "VECCHIACCHI",
+ "name": "Vecchiacchi Memorial Day (VMD) VHF/UHF/SHF",
+ "cabrillo": "VECCHIACCHI",
+ "sponsor": "ARI Lucca",
+ "rulesUrl": "http://www.arilucca.it/regolamento.html",
+ "rulesVersion": "62ª edizione 2026 (19° Memorial I5MMC Rino Lencioni; PDF http://www.arilucca.it/files/Regolamento-VMD-2026.pdf) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di dicembre (2026: 5–6 dicembre): sabato sezione VHF 144 MHz 14:00–22:00 UTC; domenica sezioni UHF (432 MHz) e SHF (1296 MHz–47 GHz) 08:00–12:00 UTC",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "IT": [
+   "rst",
+   "serial",
+   "locator",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "IT": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Prov.",
+    "list": "it_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari",
+  "bandFactor": {
+   "13cm": 2,
+   "6cm": 3,
+   "3cm": 4,
+   "1.2cm": 5,
+   "6mm": 6
+  }
+ },
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "bandmode",
+   "label": "Provincia",
+   "when": {
+    "his": "IT",
+    "band": [
+     "2",
+     "70cm"
+    ]
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "bandmode",
+   "label": "DXCC",
+   "when": {
+    "band": [
+     "2",
+     "70cm"
+    ]
+   }
+  },
+  {
+   "id": "provshf",
+   "source": "rcvd:prov",
+   "per": "mode",
+   "label": "Provincia SHF",
+   "when": {
+    "his": "IT",
+    "band": [
+     "23cm",
+     "13cm",
+     "6cm",
+     "3cm",
+     "1.2cm",
+     "6mm"
+    ]
+   }
+  },
+  {
+   "id": "dxccshf",
+   "source": "dxcc",
+   "per": "mode",
+   "label": "DXCC SHF",
+   "when": {
+    "band": [
+     "23cm",
+     "13cm",
+     "6cm",
+     "3cm",
+     "1.2cm",
+     "6mm"
+    ]
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "edi",
+ "notes": "Organizza ARI Lucca (contest manager Iacopo Lencioni IK5AMB, vmd2024@arilucca.it); intitolato a Francesco Vecchiacchi e, a titolo permanente, al fondatore I5MMC Rino Lencioni. Aperto a radioamatori e SWL autorizzati; la stessa stazione può partecipare a più categorie purché su bande diverse. Orari: sabato (2026: 5 dicembre) sezione VHF 144 MHz 14:00–22:00 UTC; domenica (6 dicembre) sezioni UHF 432 MHz e SHF 08:00–12:00 UTC. Modi SSB e CW nel rispetto del band plan (niente FM né digitali). Categorie: 144 MHz fisse (1E), portatili (1G), SWL; 432 MHz fisse (2E), portatili (2G), SWL; SHF 1296 MHz–2,3–5,7–10–24–47 GHz fisse (3E), portatili (3G), SWL. Portatili: fuori dal QTH della licenza, alimentazione autonoma, niente antenne/pali/tralicci già installati né strutture abitative permanenti (ammessi auto, camper, roulotte, tende); altrimenti si va tra le fisse. Scambio: RS(T) + progressivo + locatore + sigla automobilistica della provincia (gli stranieri non la passano). Un nominativo una sola volta per banda. Punti: 1 punto per km per QSO; in SHF km × coefficiente di banda (1296 ×1, 2,3 GHz ×2, 5,7 GHz ×3, 10 GHz ×4, 24 GHz ×5, 47 GHz ×6). Moltiplicatori: ogni provincia italiana e ogni paese ARRL/DXCC, contati la prima volta per ogni modo di emissione (SSB e CW separati); per una stazione italiana valgono sia la provincia sia il paese. In SHF province e paesi contano una volta per modo senza tenere conto della banda. Punteggio = somma dei km (SHF: km pesati) × somma dei moltiplicatori SSB+CW. SWL: stazione ascoltata, rapporto, progressivo, locatore, provincia, corrispondente e rapporto d'ascolto, al massimo tre ascolti con lo stesso corrispondente. Log EDI separati per sezione (VHF, UHF; per l'SHF un solo log cronologico con la banda di ogni QSO), con le province nel file; upload sul robot ARI (contest.ari.it → Contest VHF e superiori → Altri contest) indicato dal sito www.arilucca.it, entro 5 giorni dal contest (nel 2024 erano 8). Premi ai primi tre di ogni categoria; premio speciale 144 e 432 MHz al miglior portatile da almeno 1000 m con al massimo 5 W non già tra i primi tre; classifica 'Sezioni Toscane' (somma dei soci che indicano la Sezione nel log, almeno 2 log per banda, esclusa ARI Lucca). Chat e cluster liberi con ham spirit. Nel programma: punteggio = punti totali × moltiplicatori totali, quindi corretto per un log di una sola sezione (VHF, UHF o SHF); distanza come QARTest (metodo 'ari', come gli altri contest sul robot ARI), da confermare su un log reale."
+}

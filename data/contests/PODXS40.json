@@ -1,0 +1,68 @@
+{
+ "id": "PODXS40",
+ "name": "PODXS 070 Club 40m Firecracker Sprint",
+ "cabrillo": "PODXS070-40",
+ "sponsor": "PODXS Ø7Ø Club (PSK31)",
+ "rulesUrl": "http://www.podxs070.com/o7o-club-sponsored-contests/40m-firecracker-sprint",
+ "rulesVersion": "regolamento in vigore (calendario 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato dopo il 1° luglio 20:00 UTC – domenica 19:59 UTC, un blocco di 6 ore a scelta (2026: 4–5 luglio)",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "countries": [
+    "K",
+    "VE",
+    "KL",
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sp",
+   "label": "Stato/Prov.",
+   "source": "rcvd:spc",
+   "per": "contest",
+   "when": {
+    "his": "NA"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "Paese DXCC",
+   "source": "dxcc",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Solo 40 m (7070, 7040, 7035 DX), ogni stazione una volta. Si chiama \"CQ 40m Sprint\". Si sceglie un blocco di 6 ore consecutive dall'inizio di un'ora (indicato al caricamento del log): i QSO fuori dal blocco non contano, va controllato a mano. Scambio: stato/provincia/paese (SPC; le stazioni fuori da USA e Canada mettono il proprio paese in Sezione). Moltiplicatori una sola volta nel contest: stati USA, province canadesi e paesi DXCC; la prima stazione USA, VE, KL7 o KH6 vale due moltiplicatori (paese e stato/provincia), come calcola il programma. Washington DC conta come MD (scrivi MD). Vale anche il proprio SPC. 1 punto per QSO. Punteggio = punti × SPC. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni."
+}

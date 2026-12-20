@@ -69,29 +69,81 @@ public abstract class FormDialog : Window
 public sealed class StationDialog : FormDialog
 {
     readonly Settings _s;
-    readonly TextBox _call, _loc, _sec, _prov, _asc, _member, _name, _email, _club, _ops, _iota, _ant;
+    readonly TextBox _call, _loc, _sec, _prov, _asc, _member, _iota, _ant;
     readonly NumericUpDown _cq, _itu, _pwr;
-    readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     const string None = "—";
-    public StationDialog(Settings s) : base("Stazione", 640, 640)
+    public StationDialog(Settings s, YaContest.Core.Geo.CtyDat? cty = null) : base("Stazione", 640, 640)
     {
         _s = s; var st = s.Station;
         Section("La tua stazione");
         _call = Row("Nominativo", Tb(st.Call, true));
         _loc = Row("Locatore (6 caratteri)", Tb(st.Locator, true), "Serve per distanze, azimut e contest VHF.");
-        _cq = Row("Zona CQ", Num(st.CqZone, 0, 40), "0 = ricavata dal nominativo (cty.dat)");
+        _cq = Row("Zona CQ", Num(st.CqZone, 0, 40), "Ricavata dal nominativo (cty.dat); cambiala solo se operi da un'altra zona.");
         _itu = Row("Zona ITU", Num(st.ItuZone, 0, 90));
-        _sec = Row("Sezione / stato (ARRL, RAC…)", Tb(st.Section, true), "Per i contest che chiedono stato o sezione.");
+        // zone dal nominativo, subito e a ogni cambio del nominativo
+        void Zones(bool onlyIfEmpty)
+        {
+            var m = cty?.Lookup((_call.Text ?? "").Trim().ToUpperInvariant());
+            if (m == null) return;
+            if (!onlyIfEmpty || (_cq.Value ?? 0) == 0) _cq.Value = m.CqZone;
+            if (!onlyIfEmpty || (_itu.Value ?? 0) == 0) _itu.Value = m.ItuZone;
+        }
+        Zones(true);
+        _call.TextChanged += (_, _) => { if ((_call.Text ?? "").Trim().Length >= 3) Zones(false); };
+        _sec = Row("Sezione / stato (ARRL, RAC…)", Tb(st.Section, true), "Stato o sezione per USA e Canada; tutti gli altri «DX» (CQ WW RTTY, contest ARRL). Si compila da solo.");
+        // fuori da USA (con Alaska e Hawaii) e Canada la sezione è «DX»
+        void Sec()
+        {
+            var m = cty?.Lookup((_call.Text ?? "").Trim().ToUpperInvariant());
+            if (m == null) return;
+            bool wve = m.Entity.MainPrefix is "K" or "KL" or "KH6" or "VE";
+            var cur = (_sec.Text ?? "").Trim().ToUpperInvariant();
+            if (!wve && cur.Length == 0) _sec.Text = "DX";
+            else if (wve && cur == "DX") _sec.Text = "";
+        }
+        Sec();
+        _call.TextChanged += (_, _) => { if ((_call.Text ?? "").Trim().Length >= 3) Sec(); };
         _prov = Row("Provincia", Tb(st.Province, true), "Sigla della provincia da cui operi (es. NA): ARI DX, 40/80, contest italiani.");
         _asc = Row("Codice ASC Sezione ARI", Tb(st.AriAsc, true), "Es. C08. Va nel campo LOCATION per ARI Sezioni e 40/80; vuoto = non socio (NM).");
         _member = Row("Club e numero socio", Tb(st.MemberNr, true), "Per i contest di club (es. INORC 123, MF 456); vuoto = progressivo.");
         _iota = Row("Riferimento IOTA", Tb(st.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
         _pwr = Row("Potenza (W)", Num(st.PowerW, 0, 2000));
         _ant = Row("Antenna", Tb(st.Antenna));
+    }
+
+    protected override void Apply()
+    {
+        var st = _s.Station;
+        var oldCall = st.Call; int oldCq = st.CqZone, oldItu = st.ItuZone;
+        st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
+        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0);
+        // nominativo cambiato e zone lasciate com'erano: si ricalcolano da cty.dat (es. I2ABC → EA8/I2ABC)
+        st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
+        st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
+        st.Antenna = _ant.Text ?? "";
+        st.Country = ""; st.Continent = "";
+        _s.Save();
+    }
+}
+
+/// <summary>Intestazione del log e categoria del contest aperto (ogni contest ha le sue).</summary>
+public sealed class ContestHeaderDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly string _id;
+    readonly TextBox _name, _email, _club, _ops;
+    readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
+    const string None = "—";
+
+    public ContestHeaderDialog(Settings s, string contestId, string contestName) : base("Dati e categoria — " + contestName, 640, 640)
+    {
+        _s = s; _id = contestId;
+        var h = s.UseContest(contestId);
+        var st = new { Name = h.Name, Email = h.Email, Club = h.Club, Operators = h.Operators };
         Section("Per l'intestazione dei log");
         _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
         Section("Categoria (intestazione Cabrillo, EDI e punteggio online)");
-        var c = AppServices.ParseCategory(s.Category);
+        var c = AppServices.ParseCategory(h.Category);
         static string Or(string v) => v.Length > 0 ? v : None;
         _cOp = Row("Operatore", Combo(new[] { "SINGLE-OP", "MULTI-OP", "CHECKLOG" }, c.Operator));
         _cAss = Row("Assistenza", Combo(new[] { "NON-ASSISTED", "ASSISTED" }, c.Assisted), "ASSISTED se usi cluster, RBN o skimmer.");
@@ -110,20 +162,15 @@ public sealed class StationDialog : FormDialog
         var parts = new[] { V(_cOp), V(_cAss), V(_cBand), V(_cPow), V(_cMode), V(_cTx), V(_cStation), V(_cOverlay), V(_cTime) };
         return string.Join(" ", parts.Where(p => p.Length > 0));
     }
+
     protected override void Apply()
     {
-        var st = _s.Station;
-        var oldCall = st.Call; int oldCq = st.CqZone, oldItu = st.ItuZone;
-        st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
-        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0);
-        // nominativo cambiato e zone lasciate com'erano: si ricalcolano da cty.dat (es. I2ABC → EA8/I2ABC)
-        if (st.Call != oldCall) { if (st.CqZone == oldCq) st.CqZone = 0; if (st.ItuZone == oldItu) st.ItuZone = 0; } st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
-        st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
-        st.Antenna = _ant.Text ?? ""; st.Name = _name.Text ?? ""; st.Email = _email.Text ?? ""; st.Club = _club.Text ?? ""; st.Operators = _ops.Text ?? "";
-        st.Country = ""; st.Continent = "";
+        var h = _s.UseContest(_id);
+        h.Name = _name.Text ?? ""; h.Email = _email.Text ?? ""; h.Club = _club.Text ?? ""; h.Operators = (_ops.Text ?? "").Trim().ToUpperInvariant();
         // parole non gestite qui (es. DXPEDITION per l'IOTA) restano nella categoria salvata
-        var keep = _s.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
-        _s.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
+        var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
+        h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
+        _s.UseContest(_id);
         _s.Save();
     }
 }

@@ -1,0 +1,86 @@
+{
+ "id": "PODXSTRIPLE",
+ "name": "PODXS 070 Club Triple Play Low Band Sprint",
+ "cabrillo": "PODXS070-TRIPLE",
+ "sponsor": "PODXS Ø7Ø Club (PSK31)",
+ "rulesUrl": "http://www.podxs070.com/o7o-club-sponsored-contests/triple-play-low-band-sprint",
+ "rulesVersion": "regolamento in vigore (calendario 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "Triple Play: secondo sabato di novembre 00:00 UTC – lunedì 23:59 UTC (2026: 14–16 novembre); DoubleHeader, stesse regole: secondo sabato di dicembre – lunedì (2026: 12–14 dicembre); un blocco di 6 ore per ogni giorno UTC",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "countries": [
+    "K",
+    "VE",
+    "KL",
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "band": [
+     "160"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "band": [
+     "80"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sp",
+   "label": "Stato/Prov.",
+   "source": "rcvd:spc",
+   "per": "contest",
+   "when": {
+    "his": "NA"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "Paese DXCC",
+   "source": "dxcc",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Solo 160, 80 e 40 m; ogni stazione una volta per banda in tutti e tre i giorni (stessa stazione, stessa banda, altro giorno = doppio). Si chiama \"CQ Ø7Ø Sprint\". Un blocco di 6 ore consecutive per ogni giorno UTC, a scelta (dalle 18:00 in poi finisce alle 23:59): i QSO fuori dai blocchi non contano, va controllato a mano. Scambio: stato/provincia/paese (SPC; le stazioni fuori da USA e Canada mettono il proprio paese in Sezione). Moltiplicatori una sola volta nel contest: stati USA, province canadesi e paesi DXCC; la prima stazione USA, VE, KL7 o KH6 vale due moltiplicatori (paese e stato/provincia), come calcola il programma. Washington DC conta come MD (scrivi MD). Vale anche il proprio SPC. Punti: 40 m 1, 80 m 2, 160 m 3. Punteggio = punti × SPC. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni."
+}

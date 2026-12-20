@@ -1,0 +1,147 @@
+{
+ "id": "QP_SD",
+ "name": "South Dakota QSO Party (SDQP)",
+ "cabrillo": "SD-QSO-PARTY",
+ "sponsor": "Prairie Dog Amateur Radio Club (PDARC)",
+ "rulesUrl": "https://pdarc.org/sd-qso-party",
+ "rulesVersion": "2027 (pagina ufficiale aggiornata dopo l’edizione 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend completo di ottobre, 18:00Z sabato – 18:00Z domenica (2027: 9–10 ottobre)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(AURO|BEAD|BENN|BONH|BROO|BRUL|BRWN|BUFF|BUTT|CAMP|CHAR|CLAY|CLRK|CODI|CORS|CUST|DAVI|DEUE|DEWY|DGLS|EDMU|FALL|FAUL|GRAN|GREG|HAAK|HAML|HAND|HNSN|HRDG|HUGH|HUTC|HYDE|JERA|JKSN|JONE|KING|LAKE|LAWR|LINC|LYMA|MCOO|MCPH|MEAD|MELL|MINE|MINN|MOOD|MRSH|OGLA|PENN|PERK|POTT|ROBE|SANB|SPIN|STAN|SULL|TODD|TRIP|TURN|UNIO|WALW|YANK|ZIEB|DAY)$",
+   "myStates": [
+    "SD"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_sd"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH",
+     "DIG"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_w0ojy",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^W0OJY$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea a 4 lettere (SD), stato/provincia/paese DXCC (gli altri; qui \"I\"); in digitale lo scambio standard FT (quadrato). 1 punto in fonia e digitale, 2 in CW; ogni stazione una volta per banda e modo, 160 m – 70 cm senza WARC, niente ripetitori. Moltiplicatori una volta sola: fuori SD le 66 contee; stazioni SD contee + stati + province + DXCC. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con W0OJY. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori SD non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: moltiplicatori a quadrati per i QSO digitali (\"Digital contacts multiply qso points by grids\"), mobili/rover che cambiano contea, linee di contea (più QSO). Log Cabrillo a w0ej@arrl.net entro le 13:00Z del 23 ottobre 2027. Nome Cabrillo non indicato: nome standard WWROF."
+}

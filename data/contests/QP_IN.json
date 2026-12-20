@@ -1,0 +1,111 @@
+{
+ "id": "QP_IN",
+ "name": "Indiana QSO Party (INQP)",
+ "cabrillo": "IN-QSO-PARTY",
+ "sponsor": "Hoosier DX and Contest Club (HDXCC)",
+ "rulesUrl": "http://www.hdxcc.org/inqp/rules.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di maggio, sabato 15:00Z – 02:59Z (2026: 2 maggio; 2027: 1 maggio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(INADA|INALL|INBAR|INBEN|INBLA|INBOO|INBRO|INCAR|INCAS|INCLI|INCLR|INCLY|INCRA|INDAV|INDEA|INDEC|INDEK|INDEL|INDUB|INELK|INFAY|INFLO|INFOU|INFRA|INFUL|INGIB|INGRA|INGRE|INHAM|INHAN|INHAR|INHND|INHNR|INHOW|INHUN|INJAC|INJAS|INJAY|INJEF|INJEN|INJOH|INKNO|INKOS|INLAG|INLAK|INLAP|INLAW|INMAD|INMIA|INMNR|INMNT|INMOR|INMRN|INMRS|INMRT|INNEW|INNOB|INOHI|INORA|INOWE|INPAR|INPER|INPIK|INPOR|INPOS|INPUL|INPUT|INRAN|INRIP|INRUS|INSCO|INSHE|INSPE|INSTA|INSTE|INSTJ|INSUL|INSWI|INTPP|INTPT|INUNI|INVAN|INVER|INVIG|INWAB|INWAS|INWAY|INWEL|INWHL|INWHT|INWRK|INWRN)$",
+   "myStates": [
+    "IN"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_in"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + sigla a 5 lettere \"IN\" + contea (IN), stato/provincia/territorio (W/VE), \"DX\". 2 punti per QSO in CW e in fonia (novità 2026); ogni stazione una volta per banda e modo (al massimo 12 QSO). Fuori IN si lavorano solo stazioni IN; moltiplicatori le 92 contee, una volta per modo. Stazioni IN, una volta per modo: 92 contee + 49 stati (DC = MD) + 13 province; i DX valgono solo punti. Non modellati: mobili/rover che cambiano contea (si rilavorano), stazioni su confine di contea (un QSO per contea), stazioni di 7QP/NEQP/DEQP concomitanti. Log Cabrillo a inqplogs@fastmail.com entro il 1° giugno. Nome Cabrillo non indicato: nome standard WWROF."
+}

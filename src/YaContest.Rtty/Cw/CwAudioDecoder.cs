@@ -57,10 +57,10 @@ public sealed class CwAudioDecoder : IDisposable
     public bool UseDeep
     {
 #if DEEPCW
-        get => _deep != null;
+        get => _deepQ != null;
         set
         {
-            if (value == (_deep != null)) return;
+            if (value == (_deepQ != null)) return;
             if (value) StartDeep(); else StopDeep();
         }
 #else
@@ -82,18 +82,19 @@ public sealed class CwAudioDecoder : IDisposable
 #if DEEPCW
     void StartDeep()
     {
-        var m = Model.Value;
-        if (m == null) return;
-        var d = new DeepCwStream(m, _rx.DecodeHz);
-        d.Text += t => { lock (_gate) _deepPending.Append(t); };
+        // il modello (ONNX Runtime) si carica sul thread di DeepCW: l'audio intanto resta in coda e l'interfaccia non aspetta
         var q = new BlockingCollection<float[]>();
         _deepRs = null;
         _deepQ = q;
-        _deep = d;
         _deepThread = new Thread(() =>
         {
             try
             {
+                var m = Model.Value;
+                if (m == null) { _deepQ = null; return; }
+                var d = new DeepCwStream(m, _rx.DecodeHz);
+                d.Text += t => { lock (_gate) _deepPending.Append(t); };
+                lock (_deepLock) _deep = d;
                 foreach (var chunk in q.GetConsumingEnumerable())
                 {
                     lock (_deepLock)
@@ -125,12 +126,13 @@ public sealed class CwAudioDecoder : IDisposable
     public void FinishInput()
     {
 #if DEEPCW
-        var d = _deep; var q = _deepQ; var t = _deepThread;
-        if (d == null) return;
-        _deepQ = null; _deepThread = null; _deep = null;
-        q?.CompleteAdding();
+        var q = _deepQ; var t = _deepThread;
+        if (q == null) return;
+        _deepQ = null; _deepThread = null;
+        q.CompleteAdding();
         t?.Join();
-        lock (_deepLock) d.Flush();
+        var d = _deep; _deep = null;
+        if (d != null) lock (_deepLock) d.Flush();
 #endif
     }
 

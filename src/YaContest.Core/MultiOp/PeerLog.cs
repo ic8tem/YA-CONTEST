@@ -1,0 +1,200 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.MultiOp;
+
+/// <summary>
+/// Un QSO del log condiviso. <see cref="Gid"/> è unico in tutta la rete: "STAZIONE#idlocale" della stazione che lo ha
+/// registrato per prima, così due istanze non si scontrano mai. Le modifiche si risolvono con "vince l'ultima"
+/// (<see cref="Rev"/>, a parità il nome di chi ha modificato); una cancellazione resta come "lapide" (<see cref="Deleted"/>)
+/// perché si propaghi anche a chi era scollegato.
+/// </summary>
+public sealed class SharedQso
+{
+    public string Gid { get; set; } = "";
+    /// <summary>Stazione che ha registrato il QSO.</summary>
+    public string Origin { get; set; } = "";
+    /// <summary>Stazione che ha fatto l'ultima modifica.</summary>
+    public string Editor { get; set; } = "";
+    /// <summary>Versione: tick UTC dell'ultima modifica (monotona per stazione).</summary>
+    public long Rev { get; set; }
+    public bool Deleted { get; set; }
+    public Qso? Qso { get; set; }
+    /// <summary>Moltiplicatori nuovi secondo chi ha registrato il QSO (Qso.NewMults non si serializza: è di sola lettura).</summary>
+    public List<string>? Mults { get; set; }
+
+    internal bool IsNewerThan(SharedQso other) =>
+        Rev != other.Rev ? Rev > other.Rev : string.CompareOrdinal(Editor, other.Editor) > 0;
+
+    internal SharedQso Clone() { var c = PeerJson.Clone(this); if (c.Qso != null && c.Mults != null) c.Qso.NewMults.AddRange(c.Mults); return c; }
+}
+
+/// <summary>Che cosa è cambiato nel log locale per effetto di un messaggio remoto.</summary>
+public enum PeerChangeKind { Added, Updated, Deleted }
+
+/// <summary>
+/// Cambiamento del log arrivato da un'altra istanza. <see cref="Qso"/> è una copia: l'interfaccia può passarla a
+/// ContestSession.Add/Update. Per i QSO nuovi <see cref="LocalId"/> è null: dopo session.Add(q) chiamare
+/// <c>link.Log.Bind(change.Gid, q.Id)</c>.
+/// </summary>
+public sealed record PeerQsoChange(PeerChangeKind Kind, string Gid, string Origin, string Editor, Qso? Qso, long? LocalId);
+
+/// <summary>
+/// Log condiviso, indicizzato per Gid, con la corrispondenza Gid ↔ Id locale del ContestSession. Thread-safe.
+/// Si può salvare su file (Save/Load) perché la corrispondenza sopravviva al riavvio del programma.
+/// </summary>
+public sealed class PeerLog
+{
+    readonly object _lock = new();
+    readonly Dictionary<string, SharedQso> _byGid = new(StringComparer.Ordinal);
+    readonly Dictionary<long, string> _gidOfLocal = new();
+    readonly Dictionary<string, long> _localOfGid = new(StringComparer.Ordinal);
+    long _lastRev;
+
+    /// <summary>Nome della stazione locale (prefisso dei Gid dei QSO registrati qui).</summary>
+    public string Station { get; }
+
+    public PeerLog(string station)
+    {
+        Station = (station ?? "").Trim().ToUpperInvariant();
+        if (Station.Length == 0) throw new ArgumentException("Nome stazione obbligatorio", nameof(station));
+    }
+
+    public static string MakeGid(string station, long localId) => $"{station.Trim().ToUpperInvariant()}#{localId}";
+
+    public int Count { get { lock (_lock) return _byGid.Values.Count(r => !r.Deleted); } }
+
+    long NextRevLocked()
+    {
+        _lastRev = Math.Max(DateTime.UtcNow.Ticks, _lastRev + 1);
+        return _lastRev;
+    }
+
+    /// <summary>Lega un Gid all'Id locale del QSO nel ContestSession.</summary>
+    public void Bind(string gid, long localId)
+    {
+        lock (_lock)
+        {
+            if (_gidOfLocal.TryGetValue(localId, out var oldGid)) _localOfGid.Remove(oldGid);
+            if (_localOfGid.TryGetValue(gid, out var oldLocal)) _gidOfLocal.Remove(oldLocal);
+            _gidOfLocal[localId] = gid; _localOfGid[gid] = localId;
+            if (_byGid.TryGetValue(gid, out var r) && r.Qso != null) r.Qso.Id = localId;
+        }
+    }
+
+    public string? GidOf(long localId) { lock (_lock) return _gidOfLocal.TryGetValue(localId, out var g) ? g : null; }
+    public long? LocalIdOf(string gid) { lock (_lock) return _localOfGid.TryGetValue(gid, out var l) ? l : null; }
+
+    public SharedQso? Get(string gid) { lock (_lock) return _byGid.TryGetValue(gid, out var r) ? r.Clone() : null; }
+
+    /// <summary>Copia di tutti i record (lapidi comprese), per la risincronizzazione.</summary>
+    public List<SharedQso> Snapshot() { lock (_lock) return _byGid.Values.Select(r => r.Clone()).ToList(); }
+
+    /// <summary>QSO vivi (copie).</summary>
+    public List<Qso> Qsos() { lock (_lock) return _byGid.Values.Where(r => !r.Deleted && r.Qso != null).Select(r => PeerJson.CloneQso(r.Qso!)).ToList(); }
+
+    /// <summary>Vista per l'interlock: ora, banda, trasmettitore, nuovo molt.</summary>
+    public IReadOnlyCollection<TxLogEntry> TxEntries()
+    {
+        lock (_lock) return _byGid.Values.Where(r => !r.Deleted && r.Qso != null).Select(r => TxLogEntry.FromQso(r.Qso!)).ToList();
+    }
+
+    /// <summary>
+    /// Registra una modifica locale (nuovo QSO, modifica o cancellazione) senza inviarla e restituisce il record.
+    /// PeerLink.Publish* la usa e poi invia; chiamarla direttamente serve per caricare nel log condiviso i QSO già presenti
+    /// nel log locale prima di attivare il collegamento (verranno inviati alla prima sincronizzazione).
+    /// </summary>
+    public SharedQso RecordLocal(PeerChangeKind kind, Qso? q, long localId)
+    {
+        lock (_lock)
+        {
+            string gid = _gidOfLocal.TryGetValue(localId, out var g) ? g : MakeGid(Station, localId);
+            _byGid.TryGetValue(gid, out var old);
+            var rec = new SharedQso
+            {
+                Gid = gid, Origin = old?.Origin ?? Station, Editor = Station, Rev = NextRevLocked(),
+                Deleted = kind == PeerChangeKind.Deleted,
+                Qso = kind == PeerChangeKind.Deleted ? (old?.Qso != null ? PeerJson.CloneQso(old.Qso) : null) : PeerJson.CloneQso(q!),
+            };
+            if (rec.Qso != null) { rec.Qso.Id = localId; rec.Mults = rec.Qso.NewMults.ToList(); }
+            _byGid[gid] = rec;
+            _gidOfLocal[localId] = gid; _localOfGid[gid] = localId;
+            return rec.Clone();
+        }
+    }
+
+    /// <summary>Applica un record remoto ("vince l'ultima"). Null se non cambia niente nel log locale.</summary>
+    public PeerQsoChange? Apply(SharedQso incoming)
+    {
+        if (incoming == null || string.IsNullOrEmpty(incoming.Gid)) return null;
+        lock (_lock)
+        {
+            _byGid.TryGetValue(incoming.Gid, out var old);
+            if (old != null && !incoming.IsNewerThan(old)) return null;
+            var rec = incoming.Clone();
+            _lastRev = Math.Max(_lastRev, rec.Rev);
+            long? local = _localOfGid.TryGetValue(rec.Gid, out var l) ? l : null;
+            if (rec.Qso != null) rec.Qso.Id = local ?? 0;
+            _byGid[rec.Gid] = rec;
+            bool wasAlive = old != null && !old.Deleted;
+            PeerChangeKind kind;
+            if (rec.Deleted)
+            {
+                if (!wasAlive) return null;      // lapide di un QSO mai visto o già cancellato
+                kind = PeerChangeKind.Deleted;
+            }
+            else if (rec.Qso == null) return null;
+            else kind = wasAlive && local != null ? PeerChangeKind.Updated : PeerChangeKind.Added;
+            return new PeerQsoChange(kind, rec.Gid, rec.Origin, rec.Editor, rec.Qso != null ? PeerJson.CloneQso(rec.Qso) : null, local);
+        }
+    }
+
+    sealed class FileImage
+    {
+        public string Station { get; set; } = "";
+        public List<SharedQso> Records { get; set; } = new();
+        public Dictionary<string, long> Local { get; set; } = new();
+    }
+
+    /// <summary>Salva log condiviso e corrispondenze su file JSON (scrittura atomica).</summary>
+    public void Save(string path)
+    {
+        FileImage img;
+        lock (_lock) img = new FileImage { Station = Station, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid) };
+        var tmp = path + ".tmp";
+        File.WriteAllText(tmp, JsonSerializer.Serialize(img, PeerJson.Options));
+        if (File.Exists(path)) File.Replace(tmp, path, null); else File.Move(tmp, path);
+    }
+
+    /// <summary>Ricarica un file salvato con <see cref="Save"/> (i record si fondono con quelli presenti).</summary>
+    public void Load(string path)
+    {
+        if (!File.Exists(path)) return;
+        var img = JsonSerializer.Deserialize<FileImage>(File.ReadAllText(path), PeerJson.Options);
+        if (img == null) return;
+        lock (_lock)
+        {
+            foreach (var r in img.Records)
+                if (!_byGid.TryGetValue(r.Gid, out var old) || r.IsNewerThan(old)) { _byGid[r.Gid] = r.Clone(); _lastRev = Math.Max(_lastRev, r.Rev); }
+            foreach (var kv in img.Local) { _localOfGid[kv.Key] = kv.Value; _gidOfLocal[kv.Value] = kv.Key; }
+        }
+    }
+}
+
+/// <summary>Opzioni JSON comuni del protocollo fra istanze.</summary>
+internal static class PeerJson
+{
+    public static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Converters = { new JsonStringEnumConverter() },
+    };
+
+    public static T Clone<T>(T o) => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(o, Options), Options)!;
+
+    /// <summary>Copia di un QSO, compresi i moltiplicatori nuovi.</summary>
+    public static Qso CloneQso(Qso q) { var c = Clone(q); c.NewMults.Clear(); c.NewMults.AddRange(q.NewMults); return c; }
+}

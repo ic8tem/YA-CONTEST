@@ -1,0 +1,131 @@
+{
+ "id": "QP_ME",
+ "name": "Maine QSO Party (MEQP)",
+ "cabrillo": "ME-QSO-PARTY",
+ "sponsor": "Wireless Society of Southern Maine (WS1SM)",
+ "rulesUrl": "http://www.ws1sm.com/MEQP.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo weekend completo di settembre, 12:00Z sabato – 12:00Z domenica (2026: 26–27 settembre; 2027: 25–26 settembre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(AND|ARO|CBL|FRA|HAN|KEN|KNO|LIN|OXF|PEN|PSQ|SAG|SOM|WAL|WAS|YOR)$",
+   "myStates": [
+    "ME"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_me"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ],
+    "his": "IN"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|LB|MA|MB|MD|MI|MN|MO|MS|MT|NB|NC|ND|NE|NF|NH|NJ|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato ME",
+   "source": "dxcc",
+   "per": "bandmode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "bandmode",
+   "when": {
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea a 3 lettere (ME), stato/provincia (W/VE), \"DX\". Tutti lavorano tutti: 2 punti per i QSO con stazioni del Maine, 1 punto per gli altri (anche tra stazioni fuori ME e tra DX); ogni stazione una volta per banda e modo (CW e fonia). Moltiplicatori uguali per tutti, una volta per modo su ogni banda: 16 contee + 50 stati (qui il Maine con la prima contea, DA VERIFICARE; DC e MD sono un solo moltiplicatore: inviare MD) + 14 province (Terranova NF e Labrador LB separate, non NL) + DXCC. Non modellati: mobili che cambiano contea (si rilavorano), linee di contea (due QSO), divieto di CW nei segmenti fonia e viceversa. Log Cabrillo (obbligatorio da 10 QSO) a maineqsoparty@gmail.com entro il 12 ottobre 2026. Nome Cabrillo non indicato: nome standard WWROF."
+}

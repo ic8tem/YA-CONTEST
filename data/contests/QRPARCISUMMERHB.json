@@ -1,0 +1,113 @@
+{
+ "id": "QRPARCISUMMERHB",
+ "name": "QRP ARCI Summer Homebrew Sprint",
+ "cabrillo": "QRPARCI-SUMMERHB",
+ "sponsor": "QRP ARCI (QRP Amateur Radio Club International)",
+ "rulesUrl": "https://qrparci.org/contest/summer-homebrew-sprint/",
+ "rulesVersion": "edizione 2025 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "seconda domenica di luglio, 20:00–23:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MBR": {
+   "field": "nr",
+   "regex": "^\\d+$",
+   "memberRegex": "^\\d+$"
+  },
+  "NA": {
+   "countries": [
+    "K",
+    "VE",
+    "KL",
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "MBR": [
+   "rst",
+   "state",
+   "memberOpt"
+  ],
+  "*": [
+   "rst",
+   "state",
+   "power"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr ARCI / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MBR"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "sp",
+   "label": "Stato/Prov.",
+   "source": "rcvd:spc",
+   "per": "contest",
+   "when": {
+    "his": "NA"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "Paese",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "his": "!NA"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "powerScoreFactor": {
+  "QRP": 7
+ },
+ "logFormat": "adif",
+ "notes": "Solo CW, bande HF senza WARC (160–10 m). Scambio: RST, stato/provincia/paese (SPC: le stazioni fuori da USA e Canada mettono il proprio paese in Sezione) e numero socio QRP ARCI (in \"Club e numero socio\"); chi non è socio passa la potenza d'uscita (scrivi la potenza ricevuta con la W, es. 5W, così non viene presa per un numero socio). Punti: 5 con un socio (numero ricevuto), 4 con un non socio di un altro continente, 2 con un non socio dello stesso continente. Moltiplicatori: stati, province e paesi (SPC) una sola volta in tutto il contest; la stessa stazione si può lavorare su ogni banda per i punti. Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20: il programma applica ×7 con potenza impostata fino a 5 W; i fattori ×10, ×15 e ×20 sotto 1 W vanno applicati a mano. Bonus da aggiungere a mano, una volta sul punteggio finale: trasmettitore autocostruito +2000, ricevitore autocostruito +3000, ricetrasmettitore autocostruito +5000 (valgono anche i kit saldati); portatile con batterie E antenna temporanea +5000 (non dalla stazione di casa). Punteggio = punti × SPC × moltiplicatore di potenza + bonus. Categorie: All-Band, Single Band, High Bands (10-15-20 m) o Low Bands (40-80-160 m). Nessun log Cabrillo: punteggio sull'autolog di qrpcontest.com entro il 29 luglio."
+}

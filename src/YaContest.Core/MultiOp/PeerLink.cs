@@ -1,0 +1,656 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Sockets;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.MultiOp;
+
+/// <summary>Configurazione del collegamento fra istanze.</summary>
+public sealed class PeerLinkOptions
+{
+    /// <summary>Nome della stazione (unico nella rete, es. "RUN1", "MULT"): prefisso dei Gid dei QSO.</summary>
+    public string Station { get; set; } = "";
+    public string Operator { get; set; } = "";
+    /// <summary>Contest in corso (es. "CQWWCW"): un'istanza con un contest diverso viene rifiutata.</summary>
+    public string ContestId { get; set; } = "";
+    public string Version { get; set; } = "";
+    /// <summary>Segreto condiviso: se impostato ogni messaggio è firmato (HMAC-SHA256). Consigliato, obbligatorio via internet.</summary>
+    public string Secret { get; set; } = "";
+    /// <summary>Vero = questa istanza è il master (server TCP); falso = si collega a <see cref="MasterHost"/>.</summary>
+    public bool IsMaster { get; set; }
+    public string MasterHost { get; set; } = "";
+    /// <summary>Porta TCP (master: in ascolto, 0 = scelta dal sistema; client: del master).</summary>
+    public int Port { get; set; } = PeerProtocol.DefaultPort;
+    public IPAddress BindAddress { get; set; } = IPAddress.Any;
+    /// <summary>Regole di interlock applicate dal master.</summary>
+    public InterlockRules Rules { get; set; } = InterlockPresets.Unlimited;
+    /// <summary>Progressivi per banda (VHF IARU) invece di un'unica sequenza.</summary>
+    public bool SerialPerBand { get; set; }
+    /// <summary>Se il master non risponde, la trasmissione è permessa (con avviso) invece di essere bloccata.</summary>
+    public bool FailOpenWhenDisconnected { get; set; } = true;
+    public TimeSpan PingInterval { get; set; } = TimeSpan.FromSeconds(3);
+    public TimeSpan PeerTimeout { get; set; } = TimeSpan.FromSeconds(12);
+    public TimeSpan ReconnectMinDelay { get; set; } = TimeSpan.FromSeconds(1);
+    public TimeSpan ReconnectMaxDelay { get; set; } = TimeSpan.FromSeconds(30);
+    public TimeSpan RequestTimeout { get; set; } = TimeSpan.FromSeconds(3);
+    /// <summary>Durata del permesso di trasmettere senza segni di vita della stazione.</summary>
+    public TimeSpan TxLeaseTimeout { get; set; } = TimeSpan.FromSeconds(15);
+    public int SyncChunk { get; set; } = 500;
+}
+
+/// <summary>
+/// Collegamento fra istanze di YA-CONTEST (rete locale o internet): un'istanza fa da master (server TCP), le altre si
+/// collegano. Si scambiano QSO (aggiunta/modifica/cancellazione, risolti con "vince l'ultima"), progressivi assegnati dal
+/// master, chat, stato delle stazioni e il "gettone" di trasmissione dell'interlock multi-operatore; a ogni (ri)connessione
+/// il log viene risincronizzato nei due sensi. I client si ricollegano da soli con attesa crescente.
+/// Gli eventi arrivano da thread di rete: l'interfaccia deve riportarli sul proprio thread (Dispatcher.UIThread.Post).
+/// </summary>
+/// <example>
+/// var link = new PeerLink(new PeerLinkOptions { Station = "RUN1", IsMaster = true, Rules = InterlockPresets.CqWwMultiSingle });
+/// link.QsoChanged += c => ...; link.Start();
+/// // dopo session.Add(q):  link.PublishAdd(q);   dopo session.Update(q): link.PublishUpdate(q);   dopo Delete: link.PublishDelete(id);
+/// </example>
+public sealed class PeerLink : IDisposable
+{
+    readonly object _lock = new();
+    readonly Dictionary<string, PeerConnection> _clients = new(StringComparer.OrdinalIgnoreCase);   // master
+    readonly Dictionary<string, StationStatus> _peers = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, int> _serials = new(StringComparer.OrdinalIgnoreCase);
+    readonly ConcurrentDictionary<long, TaskCompletionSource<int?>> _serialWait = new();
+    readonly ConcurrentDictionary<long, TaskCompletionSource<TxDecision>> _txWait = new();
+    readonly ConcurrentQueue<PeerProtocol.ChatBody> _chatQueue = new();
+    StationStatus _self;
+    volatile PeerConnection? _conn;              // client
+    TcpListener? _listener;
+    CancellationTokenSource? _cts;
+    readonly List<Task> _tasks = new();
+    long _reqId;
+    bool _selfTransmitting;
+    string _masterStation = "";
+
+    public PeerLinkOptions Options { get; }
+    public PeerLog Log { get; }
+    /// <summary>Interlock di trasmissione (solo sul master; i client lo interrogano via rete con RequestTransmitAsync).</summary>
+    public TransmitInterlock? Interlock { get; }
+    public bool IsMaster => Options.IsMaster;
+    public string Station => Log.Station;
+    /// <summary>Porta TCP effettiva (master: quella in ascolto, utile se Options.Port = 0).</summary>
+    public int Port { get; private set; }
+    /// <summary>Client: collegato e sincronizzato. Master: in ascolto.</summary>
+    public bool IsConnected { get; private set; }
+    public string StatusText { get; private set; } = "Non attivo";
+    /// <summary>Master: chiamato per il primo progressivo di una banda (es. b => session.NextSerial(b) - 1); il master usa il massimo fra questo e il log condiviso.</summary>
+    public Func<string, int>? SerialFloor { get; set; }
+    /// <summary>Messaggi scartati (firma errata, ripetuti...), per diagnosi.</summary>
+    public int DroppedMessages { get; private set; }
+
+    /// <summary>QSO aggiunto, modificato o cancellato da un'altra istanza.</summary>
+    public event Action<PeerQsoChange>? QsoChanged;
+    public event Action<PeerChatMessage>? ChatReceived;
+    /// <summary>Nuovo stato di una stazione (banda, modo, trasmissione...).</summary>
+    public event Action<StationStatus>? StatusReceived;
+    /// <summary>Cambia l'elenco delle stazioni collegate.</summary>
+    public event Action<IReadOnlyList<StationStatus>>? PeersChanged;
+    /// <summary>Testo di stato del collegamento ("Collegato a ...", "Riconnessione fra 4 s"...).</summary>
+    public event Action<string>? StateChanged;
+    /// <summary>Fine di una risincronizzazione completa del log (numero di QSO cambiati localmente).</summary>
+    public event Action<int>? SyncCompleted;
+    /// <summary>Cambiano le stazioni che hanno il permesso di trasmettere.</summary>
+    public event Action<IReadOnlyList<TxLease>>? TransmitHoldersChanged;
+
+    public PeerLink(PeerLinkOptions options, PeerLog? log = null)
+    {
+        Options = options ?? throw new ArgumentNullException(nameof(options));
+        Log = log ?? new PeerLog(options.Station);
+        _self = new StationStatus { Station = Log.Station, Operator = options.Operator, Version = options.Version, TimeUtc = DateTime.UtcNow };
+        if (options.IsMaster)
+        {
+            Interlock = new TransmitInterlock(options.Rules, Log.TxEntries) { LeaseTimeout = options.TxLeaseTimeout };
+            Interlock.HoldersChanged += OnHoldersChanged;
+        }
+    }
+
+    /// <summary>Stazioni note (compresa questa).</summary>
+    public IReadOnlyList<StationStatus> Peers
+    {
+        get { lock (_lock) return new[] { _self.Clone() }.Concat(_peers.Values.Where(p => !Same(p.Station, Station)).Select(p => p.Clone())).ToList(); }
+    }
+
+    static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    void Raise<T>(Action<T>? ev, T arg)
+    {
+        if (ev == null) return;
+        foreach (Action<T> h in ev.GetInvocationList())
+            try { h(arg); } catch (Exception) { /* un gestore che fallisce non deve fermare la rete */ }
+    }
+
+    void SetState(string s) { StatusText = s; Raise(StateChanged, s); }
+
+    // ===================== avvio / arresto =====================
+
+    public void Start()
+    {
+        if (_cts != null) return;
+        _cts = new CancellationTokenSource();
+        var ct = _cts.Token;
+        if (IsMaster)
+        {
+            _listener = new TcpListener(Options.BindAddress, Options.Port);
+            _listener.Start();
+            Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
+            IsConnected = true;
+            SetState($"Master in ascolto sulla porta {Port}");
+            _tasks.Add(Task.Run(() => AcceptLoopAsync(ct)));
+            _tasks.Add(Task.Run(() => MasterTimerAsync(ct)));
+        }
+        else
+        {
+            if (string.IsNullOrWhiteSpace(Options.MasterHost)) throw new InvalidOperationException("Indirizzo del master non impostato");
+            Port = Options.Port;
+            _tasks.Add(Task.Run(() => ClientLoopAsync(ct)));
+        }
+    }
+
+    public void Stop()
+    {
+        var cts = _cts;
+        if (cts == null) return;
+        cts.Cancel();
+        try { _listener?.Stop(); } catch { }
+        PeerConnection[] all;
+        lock (_lock) { all = _clients.Values.ToArray(); _clients.Clear(); }
+        foreach (var c in all) c.Dispose();
+        _conn?.Dispose();
+        try { Task.WaitAll(_tasks.ToArray(), 3000); } catch { }
+        _tasks.Clear();
+        _cts = null; cts.Dispose();
+        IsConnected = false;
+        FailPending();
+        SetState("Non attivo");
+    }
+
+    public void Dispose() => Stop();
+
+    // ===================== API per l'interfaccia =====================
+
+    /// <summary>Pubblica un QSO appena registrato nel log locale (con l'Id già assegnato da ContestSession).</summary>
+    public SharedQso PublishAdd(Qso q) => Publish(PeerChangeKind.Added, q, q.Id);
+    /// <summary>Pubblica la modifica di un QSO (anche se registrato da un'altra stazione: il Gid si ricava dall'Id locale).</summary>
+    public SharedQso PublishUpdate(Qso q) => Publish(PeerChangeKind.Updated, q, q.Id);
+    /// <summary>Pubblica la cancellazione del QSO con l'Id locale indicato.</summary>
+    public SharedQso PublishDelete(long localId) => Publish(PeerChangeKind.Deleted, null, localId);
+
+    SharedQso Publish(PeerChangeKind kind, Qso? q, long localId)
+    {
+        var rec = Log.RecordLocal(kind, q, localId);
+        var body = new PeerProtocol.QsoBody { Rec = rec };
+        if (IsMaster) Broadcast(PeerProtocol.QsoMsg, body, except: null);
+        else _ = _conn?.SendAsync(PeerProtocol.QsoMsg, body);   // se fallisce, rimedia la risincronizzazione alla riconnessione
+        return rec;
+    }
+
+    /// <summary>Messaggio di chat; <paramref name="to"/> vuoto = a tutti. Se scollegato resta in coda.</summary>
+    public void SendChat(string text, string to = "")
+    {
+        var m = new PeerProtocol.ChatBody { From = Station, To = to ?? "", Text = text ?? "", TimeUtc = DateTime.UtcNow };
+        if (IsMaster) DeliverChat(m, null);
+        else
+        {
+            var c = _conn;
+            if (c != null && c.Synced) _ = c.SendAsync(PeerProtocol.Chat, m);
+            else { _chatQueue.Enqueue(m); while (_chatQueue.Count > 200) _chatQueue.TryDequeue(out _); }
+        }
+    }
+
+    /// <summary>Aggiorna lo stato di questa stazione (banda, modo, frequenza, ruolo, trasmettitore, in trasmissione).</summary>
+    public void UpdateStatus(StationStatus st)
+    {
+        var s = st.Clone();
+        s.Station = Station; s.Version = Options.Version; s.TimeUtc = DateTime.UtcNow;
+        if (s.Operator.Length == 0) s.Operator = Options.Operator;
+        lock (_lock) _self = s;
+        if (IsMaster) Broadcast(PeerProtocol.Status, s, null);
+        else _ = _conn?.SendAsync(PeerProtocol.Status, s);
+    }
+
+    /// <summary>
+    /// Chiede al master il prossimo progressivo da inviare. Null se il master non è raggiungibile:
+    /// l'interfaccia usa allora il proprio contatore locale.
+    /// </summary>
+    public async Task<int?> RequestSerialAsync(string band, CancellationToken ct = default)
+    {
+        if (IsMaster) return AllocateSerial(band);
+        var c = _conn;
+        if (c == null || !c.IsOpen) return null;
+        long id = Interlocked.Increment(ref _reqId);
+        var tcs = new TaskCompletionSource<int?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _serialWait[id] = tcs;
+        try
+        {
+            if (!await c.SendAsync(PeerProtocol.SerialReq, new PeerProtocol.SerialReqBody { Id = id, Band = band ?? "" }).ConfigureAwait(false)) return null;
+            return await WaitAsync(tcs.Task, Options.RequestTimeout, ct, null).ConfigureAwait(false);
+        }
+        finally { _serialWait.TryRemove(id, out _); }
+    }
+
+    /// <summary>
+    /// Chiede il permesso di trasmettere (interlock). Va chiamato a ogni passaggio in trasmissione; durante la
+    /// trasmissione il permesso si rinnova da solo finché la stazione è collegata; a fine trasmissione <see cref="ReleaseTransmit"/>.
+    /// </summary>
+    /// <param name="tx">Numero del trasmettitore (Qso.Radio): MS 1 = run, 2 = mult; M2 1/2.</param>
+    /// <param name="isNewMult">Il corrispondente è un nuovo moltiplicatore? (null = non si sa, es. CQ)</param>
+    public async Task<TxDecision> RequestTransmitAsync(string band, int tx = 1, bool? isNewMult = null, CancellationToken ct = default)
+    {
+        if (IsMaster)
+        {
+            var d = Interlock!.Request(new TxRequest(Station, band, tx, isNewMult));
+            if (d.Allowed) _selfTransmitting = true;
+            return d;
+        }
+        var fail = Options.FailOpenWhenDisconnected
+            ? TxDecision.Ok("Interlock non attivo: master non raggiungibile")
+            : TxDecision.Deny("Interlock: master non raggiungibile");
+        var c = _conn;
+        if (c == null || !c.IsOpen) return fail;
+        long id = Interlocked.Increment(ref _reqId);
+        var tcs = new TaskCompletionSource<TxDecision>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _txWait[id] = tcs;
+        try
+        {
+            if (!await c.SendAsync(PeerProtocol.TxReq, new PeerProtocol.TxReqBody { Id = id, Band = band ?? "", Tx = tx, IsNewMult = isNewMult }).ConfigureAwait(false)) return fail;
+            return await WaitAsync(tcs.Task, Options.RequestTimeout, ct, fail).ConfigureAwait(false);
+        }
+        finally { _txWait.TryRemove(id, out _); }
+    }
+
+    /// <summary>Fine trasmissione: libera il gettone.</summary>
+    public void ReleaseTransmit()
+    {
+        if (IsMaster) { _selfTransmitting = false; Interlock!.Release(Station); }
+        else _ = _conn?.SendAsync(PeerProtocol.TxRel, new PeerProtocol.Empty());
+    }
+
+    static async Task<T> WaitAsync<T>(Task<T> task, TimeSpan timeout, CancellationToken ct, T onTimeout)
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var delay = Task.Delay(timeout, cts.Token);
+        var done = await Task.WhenAny(task, delay).ConfigureAwait(false);
+        cts.Cancel();
+        return done == task ? await task.ConfigureAwait(false) : onTimeout;
+    }
+
+    void FailPending()
+    {
+        foreach (var kv in _serialWait) kv.Value.TrySetResult(null);
+        var fail = Options.FailOpenWhenDisconnected ? TxDecision.Ok("Interlock non attivo: master non raggiungibile") : TxDecision.Deny("Interlock: master non raggiungibile");
+        foreach (var kv in _txWait) kv.Value.TrySetResult(fail);
+    }
+
+    // ===================== master =====================
+
+    int AllocateSerial(string band)
+    {
+        band ??= "";
+        var key = Options.SerialPerBand ? band : "*";
+        var qsos = Log.Qsos().Where(q => !Options.SerialPerBand || Same(q.Band, band)).ToList();
+        int floor = Math.Max(qsos.Select(q => q.SentNr).DefaultIfEmpty(0).Max(), qsos.Count);
+        try { if (SerialFloor != null) floor = Math.Max(floor, SerialFloor(band)); } catch { }
+        lock (_serials)
+        {
+            _serials.TryGetValue(key, out var cur);
+            cur = Math.Max(cur, floor) + 1;
+            _serials[key] = cur;
+            return cur;
+        }
+    }
+
+    void OnHoldersChanged(IReadOnlyList<TxLease> holders)
+    {
+        Raise(TransmitHoldersChanged, holders);
+        Broadcast(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = holders.ToList() }, null);
+    }
+
+    void Broadcast(string type, object body, PeerConnection? except)
+    {
+        PeerConnection[] all;
+        lock (_lock) all = _clients.Values.Where(c => c != except).ToArray();
+        foreach (var c in all) _ = c.SendAsync(type, body);
+    }
+
+    void BroadcastPeers()
+    {
+        var list = Peers;
+        Raise(PeersChanged, list);
+        Broadcast(PeerProtocol.Peers, new PeerProtocol.PeersBody { Peers = list.ToList() }, null);
+    }
+
+    void DeliverChat(PeerProtocol.ChatBody m, PeerConnection? from)
+    {
+        if (m.To.Length == 0 || Same(m.To, Station)) Raise(ChatReceived, new PeerChatMessage(m.TimeUtc, m.From, m.To, m.Text));
+        PeerConnection[] targets;
+        lock (_lock) targets = _clients.Where(kv => kv.Value != from && (m.To.Length == 0 || Same(m.To, kv.Key))).Select(kv => kv.Value).ToArray();
+        foreach (var c in targets) _ = c.SendAsync(PeerProtocol.Chat, m);
+    }
+
+    async Task AcceptLoopAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            TcpClient tcp;
+            try { tcp = await _listener!.AcceptTcpClientAsync().ConfigureAwait(false); }
+            catch (Exception) when (ct.IsCancellationRequested) { break; }
+            catch (ObjectDisposedException) { break; }
+            catch (SocketException) { continue; }
+            _ = Task.Run(() => ServeClientAsync(tcp, ct));
+        }
+    }
+
+    async Task MasterTimerAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            try { await Task.Delay(Options.PingInterval, ct).ConfigureAwait(false); } catch (OperationCanceledException) { break; }
+            if (_selfTransmitting) Interlock!.Renew(Station);
+            Interlock!.Expire();
+            PeerConnection[] all;
+            lock (_lock) all = _clients.Values.ToArray();
+            foreach (var c in all)
+            {
+                if (DateTime.UtcNow - c.LastRxUtc > Options.PeerTimeout) { c.Dispose(); continue; }   // il ciclo del client se ne accorge
+                _ = c.SendAsync(PeerProtocol.Ping, new PeerProtocol.Empty());
+            }
+        }
+    }
+
+    async Task ServeClientAsync(TcpClient tcp, CancellationToken ct)
+    {
+        var conn = new PeerConnection(tcp, Station, Options.Secret);
+        string station = "";
+        try
+        {
+            // primo messaggio: hello, entro 10 s
+            PeerProtocol.Envelope? first;
+            using (var hc = CancellationTokenSource.CreateLinkedTokenSource(ct))
+            {
+                hc.CancelAfter(TimeSpan.FromSeconds(10));
+                first = await conn.ReadAsync(hc.Token, stopOnInvalid: true).ConfigureAwait(false);
+            }
+            var hello = first?.T == PeerProtocol.Hello ? first.Body<PeerProtocol.HelloBody>() : null;
+            if (hello == null || hello.Station.Trim().Length == 0) { SetState("Connessione rifiutata: " + (conn.LastDropReason.Length > 0 ? conn.LastDropReason : "hello mancante")); return; }
+            station = hello.Station.Trim().ToUpperInvariant();
+            string? refuse = null;
+            if (Same(station, Station)) refuse = $"Nome stazione {station} già usato dal master";
+            else if (Options.ContestId.Length > 0 && hello.Contest.Length > 0 && !Same(Options.ContestId, hello.Contest))
+                refuse = $"Contest diverso: il master è su {Options.ContestId}, {station} su {hello.Contest}";
+            else if (hello.Proto != PeerProtocol.Version) refuse = $"Versione del protocollo diversa ({hello.Proto} invece di {PeerProtocol.Version})";
+            if (refuse != null)
+            {
+                await conn.SendAsync(PeerProtocol.Error, new PeerProtocol.ErrorBody { Text = refuse }).ConfigureAwait(false);
+                SetState($"Rifiutata la connessione di {station}: {refuse}");
+                station = "";
+                return;
+            }
+            conn.Remote = station;
+            PeerConnection? old;
+            lock (_lock)
+            {
+                _clients.TryGetValue(station, out old);
+                _clients[station] = conn;
+                _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, TimeUtc = DateTime.UtcNow };
+            }
+            old?.Dispose();   // la stessa stazione si è ricollegata
+            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList() }).ConfigureAwait(false);
+            await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
+            SetState($"{station} collegato");
+            BroadcastPeers();
+
+            while (!ct.IsCancellationRequested)
+            {
+                var e = await conn.ReadAsync(ct).ConfigureAwait(false);
+                if (e == null) break;
+                Interlock.Renew(station);
+                await HandleFromClientAsync(conn, station, e).ConfigureAwait(false);
+            }
+        }
+        catch (Exception) { /* connessione persa */ }
+        finally
+        {
+            DroppedMessages += conn.Dropped;
+            conn.Dispose();
+            if (station.Length > 0)
+            {
+                bool removed;
+                lock (_lock)
+                {
+                    removed = _clients.TryGetValue(station, out var cur) && cur == conn;
+                    if (removed) { _clients.Remove(station); _peers.Remove(station); }
+                }
+                if (removed)
+                {
+                    Interlock!.StationLost(station);
+                    if (!ct.IsCancellationRequested) { SetState($"{station} scollegato"); BroadcastPeers(); }
+                }
+            }
+        }
+    }
+
+    async Task HandleFromClientAsync(PeerConnection conn, string station, PeerProtocol.Envelope e)
+    {
+        switch (e.T)
+        {
+            case PeerProtocol.QsoMsg:
+                if (e.Body<PeerProtocol.QsoBody>()?.Rec is { } rec && ApplyRemote(rec))
+                    Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = rec }, conn);
+                break;
+            case PeerProtocol.Sync:
+                if (e.Body<PeerProtocol.SyncBody>() is not { } sb) break;
+                foreach (var r in sb.Records)
+                    if (ApplyRemote(r)) Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }, conn);
+                if (sb.Final)
+                {
+                    await SendSnapshotAsync(conn).ConfigureAwait(false);
+                    conn.Synced = true;
+                }
+                break;
+            case PeerProtocol.SerialReq:
+                if (e.Body<PeerProtocol.SerialReqBody>() is { } sr)
+                    await conn.SendAsync(PeerProtocol.Serial, new PeerProtocol.SerialBody { Id = sr.Id, Band = sr.Band, Nr = AllocateSerial(sr.Band) }).ConfigureAwait(false);
+                break;
+            case PeerProtocol.Chat:
+                if (e.Body<PeerProtocol.ChatBody>() is { } ch) { ch.From = station; DeliverChat(ch, conn); }
+                break;
+            case PeerProtocol.Status:
+                if (e.Body<StationStatus>() is { } st)
+                {
+                    st.Station = station;
+                    lock (_lock) _peers[station] = st;
+                    Raise(StatusReceived, st.Clone());
+                    Broadcast(PeerProtocol.Status, st, conn);
+                }
+                break;
+            case PeerProtocol.TxReq:
+                if (e.Body<PeerProtocol.TxReqBody>() is { } tr)
+                {
+                    var d = Interlock!.Request(new TxRequest(station, tr.Band, tr.Tx, tr.IsNewMult));
+                    await conn.SendAsync(PeerProtocol.TxRes, new PeerProtocol.TxResBody { Id = tr.Id, Allowed = d.Allowed, Reason = d.Reason, Warning = d.Warning, RetryAtUtc = d.RetryAtUtc }).ConfigureAwait(false);
+                }
+                break;
+            case PeerProtocol.TxRel:
+                Interlock!.Release(station);
+                break;
+        }
+    }
+
+    async Task SendSnapshotAsync(PeerConnection conn)
+    {
+        var all = Log.Snapshot();
+        int chunk = Math.Max(1, Options.SyncChunk);
+        for (int i = 0; i < all.Count || i == 0; i += chunk)
+        {
+            var part = all.Skip(i).Take(chunk).ToList();
+            bool final = i + chunk >= all.Count;
+            if (!await conn.SendAsync(PeerProtocol.Sync, new PeerProtocol.SyncBody { Records = part, Final = final }).ConfigureAwait(false)) return;
+            if (final) break;
+        }
+    }
+
+    /// <summary>Applica un record remoto e solleva l'evento. Vero se il log locale è cambiato (anche solo la lapide).</summary>
+    bool ApplyRemote(SharedQso rec)
+    {
+        var before = Log.Get(rec.Gid);
+        var ch = Log.Apply(rec);
+        if (ch != null) Raise(QsoChanged, ch);
+        var after = Log.Get(rec.Gid);
+        return after != null && (before == null || before.Rev != after.Rev || before.Editor != after.Editor);
+    }
+
+    // ===================== client =====================
+
+    async Task ClientLoopAsync(CancellationToken ct)
+    {
+        var delay = Options.ReconnectMinDelay;
+        while (!ct.IsCancellationRequested)
+        {
+            bool synced = false;
+            try
+            {
+                SetState($"Connessione al master {Options.MasterHost}:{Options.Port}...");
+                var tcp = new TcpClient();
+                using (var cc = CancellationTokenSource.CreateLinkedTokenSource(ct))
+                {
+                    cc.CancelAfter(TimeSpan.FromSeconds(5));
+                    try { await tcp.ConnectAsync(Options.MasterHost, Options.Port, cc.Token).ConfigureAwait(false); }
+                    catch { tcp.Dispose(); throw; }
+                }
+                var conn = new PeerConnection(tcp, Station, Options.Secret);
+                _conn = conn;
+                synced = await RunClientConnectionAsync(conn, ct).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
+            catch (Exception ex) { SetState($"Master non raggiungibile: {ex.Message}"); }
+            finally
+            {
+                _conn?.Dispose(); _conn = null;
+                if (IsConnected) { IsConnected = false; }
+                FailPending();
+                lock (_lock) _peers.Clear();
+                if (!ct.IsCancellationRequested) Raise(PeersChanged, Peers);
+            }
+            if (ct.IsCancellationRequested) break;
+            if (synced) delay = Options.ReconnectMinDelay;   // la connessione aveva funzionato: si riparte dall'attesa minima
+            SetState($"Riconnessione fra {delay.TotalSeconds:0.#} s");
+            try { await Task.Delay(delay, ct).ConfigureAwait(false); } catch (OperationCanceledException) { break; }
+            delay = TimeSpan.FromTicks(Math.Min(Options.ReconnectMaxDelay.Ticks, delay.Ticks * 2));
+        }
+        SetState("Non attivo");
+    }
+
+    /// <summary>Una sessione di connessione con il master; vero se è arrivata alla sincronizzazione completa.</summary>
+    async Task<bool> RunClientConnectionAsync(PeerConnection conn, CancellationToken ct)
+    {
+        bool synced = false;
+        int syncChanges = 0;
+        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId }).ConfigureAwait(false);
+        // il proprio log, a pezzi: il master fonde e risponde con il log completo
+        var mine = Log.Snapshot();
+        int chunk = Math.Max(1, Options.SyncChunk);
+        for (int i = 0; ; i += chunk)
+        {
+            bool final = i + chunk >= mine.Count;
+            await conn.SendAsync(PeerProtocol.Sync, new PeerProtocol.SyncBody { Records = mine.Skip(i).Take(chunk).ToList(), Final = final }).ConfigureAwait(false);
+            if (final) break;
+        }
+        StationStatus self;
+        lock (_lock) self = _self.Clone();
+        await conn.SendAsync(PeerProtocol.Status, self).ConfigureAwait(false);
+
+        using var pingCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var pinger = Task.Run(async () =>
+        {
+            while (!pingCts.IsCancellationRequested)
+            {
+                try { await Task.Delay(Options.PingInterval, pingCts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { return; }
+                if (DateTime.UtcNow - conn.LastRxUtc > Options.PeerTimeout) { SetState("Master muto: riconnessione"); conn.Dispose(); return; }
+                await conn.SendAsync(PeerProtocol.Ping, new PeerProtocol.Empty()).ConfigureAwait(false);
+            }
+        });
+        try
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                var e = await conn.ReadAsync(ct).ConfigureAwait(false);
+                if (e == null) break;
+                switch (e.T)
+                {
+                    case PeerProtocol.Welcome:
+                        if (e.Body<PeerProtocol.WelcomeBody>() is { } w)
+                        {
+                            _masterStation = w.Station;
+                            SetPeers(w.Peers);
+                            SetState($"Collegato al master {w.Station}" + (w.Rules.Length > 0 ? $" ({w.Rules})" : ""));
+                        }
+                        break;
+                    case PeerProtocol.Error:
+                        SetState("Il master rifiuta: " + (e.Body<PeerProtocol.ErrorBody>()?.Text ?? ""));
+                        return synced;
+                    case PeerProtocol.QsoMsg:
+                        if (e.Body<PeerProtocol.QsoBody>()?.Rec is { } rec) ApplyRemote(rec);
+                        break;
+                    case PeerProtocol.Sync:
+                        if (e.Body<PeerProtocol.SyncBody>() is not { } sb) break;
+                        foreach (var r in sb.Records) { var ch = Log.Apply(r); if (ch != null) { syncChanges++; Raise(QsoChanged, ch); } }
+                        if (sb.Final && !synced)
+                        {
+                            synced = true; conn.Synced = true; IsConnected = true;
+                            while (_chatQueue.TryDequeue(out var m)) await conn.SendAsync(PeerProtocol.Chat, m).ConfigureAwait(false);
+                            SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)");
+                            Raise(SyncCompleted, syncChanges);
+                        }
+                        break;
+                    case PeerProtocol.Serial:
+                        if (e.Body<PeerProtocol.SerialBody>() is { } s && _serialWait.TryGetValue(s.Id, out var st)) st.TrySetResult(s.Nr);
+                        break;
+                    case PeerProtocol.TxRes:
+                        if (e.Body<PeerProtocol.TxResBody>() is { } t && _txWait.TryGetValue(t.Id, out var tt))
+                            tt.TrySetResult(new TxDecision(t.Allowed, t.Reason, t.RetryAtUtc) { Warning = t.Warning });
+                        break;
+                    case PeerProtocol.TxState:
+                        if (e.Body<PeerProtocol.TxStateBody>() is { } ts) Raise(TransmitHoldersChanged, (IReadOnlyList<TxLease>)ts.Holders);
+                        break;
+                    case PeerProtocol.Chat:
+                        if (e.Body<PeerProtocol.ChatBody>() is { } c) Raise(ChatReceived, new PeerChatMessage(c.TimeUtc, c.From, c.To, c.Text));
+                        break;
+                    case PeerProtocol.Status:
+                        if (e.Body<StationStatus>() is { } ps && !Same(ps.Station, Station))
+                        {
+                            lock (_lock) _peers[ps.Station] = ps;
+                            Raise(StatusReceived, ps.Clone());
+                        }
+                        break;
+                    case PeerProtocol.Peers:
+                        if (e.Body<PeerProtocol.PeersBody>() is { } pb) SetPeers(pb.Peers);
+                        break;
+                }
+            }
+        }
+        finally
+        {
+            pingCts.Cancel();
+            try { await pinger.ConfigureAwait(false); } catch { }
+            DroppedMessages += conn.Dropped;
+        }
+        return synced;
+    }
+
+    void SetPeers(List<StationStatus> list)
+    {
+        lock (_lock)
+        {
+            _peers.Clear();
+            foreach (var p in list) if (!Same(p.Station, Station)) _peers[p.Station] = p;
+        }
+        Raise(PeersChanged, Peers);
+    }
+}

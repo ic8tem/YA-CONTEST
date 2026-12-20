@@ -1,0 +1,130 @@
+{
+ "id": "QP_AL",
+ "name": "Alabama QSO Party (AQP)",
+ "cabrillo": "AL-QSO-PARTY",
+ "sponsor": "Alabama Contest Group",
+ "rulesUrl": "http://alabamacontestgroup.org/aqp/rules/",
+ "rulesVersion": "2026 (regole identiche al 2025) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "fine luglio, sabato 15:00Z – 03:00Z (2026: 25 luglio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(AUTA|BALD|BARB|BIBB|BLOU|BULL|BUTL|CHIL|CHMB|CHOC|CHOU|CKEE|CLAY|CLEB|CLRK|COFF|COLB|CONE|COOS|COVI|CREN|CULM|DALE|DKLB|DLLS|ELMO|ESCA|ETOW|FAYE|FRNK|GENE|GREE|HALE|HNRY|HOUS|JEFF|JKSN|LAMA|LAUD|LAWR|LIME|LOWN|MACO|MARI|MDSN|MGMY|MNRO|MOBI|MORG|MRGO|MRSH|PERR|PICK|PIKE|RAND|RSSL|SCLR|SHEL|SUMT|TDEG|TPOO|TUSC|WASH|WINS|WLCX|WLKR|LEE)$",
+   "myStates": [
+    "AL"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_al"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato AL",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 4 lettere (AL), stato/provincia (W/VE, anche KH6/KL7), prefisso del paese (DX, anche KP2/KP4; qui \"I\"). 2 punti per QSO in CW e in fonia; niente digitali; ogni stazione si può rilavorare su ogni banda e modo. 80–10 m senza WARC. Fuori AL si lavorano solo stazioni AL; moltiplicatori le 67 contee, una volta per modo (massimo 134 in misto). Stazioni AL, una volta per modo: 50 stati (AL con la prima contea, DC = MD) + 13 province + contee AL + DXCC (il regolamento elenca \"63 per modo, 67 contee, più i DXCC\": le contee AL valgono anche per le stazioni AL, DA VERIFICARE). Non modellati: mobili AL che cambiano contea (si rilavorano), finestre di frequenza dei mobili. Le linee di contea NON sono ammesse. Log Cabrillo entro 30 giorni per e-mail o con il modulo web del sito. Nome Cabrillo non indicato: nome standard WWROF."
+}

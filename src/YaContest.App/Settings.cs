@@ -108,6 +108,21 @@ public sealed class Settings
         var d = new Settings(); d.FillDefaults(); return d;
     }
 
+    /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
+    public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
+
+    /// <summary>
+    /// Carica nei dati della stazione e nella categoria quelli del contest <paramref name="id"/>; la prima volta il
+    /// contest parte dai valori in uso.
+    /// </summary>
+    public ContestHeader UseContest(string id)
+    {
+        if (!ContestHeaders.TryGetValue(id, out var h))
+            ContestHeaders[id] = h = new ContestHeader { Name = Station.Name, Email = Station.Email, Club = Station.Club, Operators = Station.Operators, Category = Category };
+        Station.Name = h.Name; Station.Email = h.Email; Station.Club = h.Club; Station.Operators = h.Operators; Category = h.Category;
+        return h;
+    }
+
     public void Save()
     {
         try
@@ -143,4 +158,14 @@ public sealed class VoiceMessage
     public string WavPath { get; set; } = "";
     /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
     public bool Composed { get; set; }
+}
+
+/// <summary>Intestazione del log (Cabrillo, EDI, punteggio online) e categoria di un contest.</summary>
+public sealed class ContestHeader
+{
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string Club { get; set; } = "";
+    public string Operators { get; set; } = "";
+    public string Category { get; set; } = "SINGLE-OP ALL HIGH";
 }

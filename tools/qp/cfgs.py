@@ -430,3 +430,162 @@ ALL.append(dict(st='MN', id='QP_MN', name='Minnesota QSO Party (MNQP)', cabrillo
         'ogni stazione una volta per banda e modo; 160–10 m senza WARC. Fuori MN si lavorano solo stazioni MN; moltiplicatori le 87 contee, una volta sola. '
         'Stazioni MN: contee + 49 stati + DC + 13 province + 1 DX. Non modellati: mobili/rover che cambiano contea (si rilavorano; firmano es. W0AA/DAK). '
         'Log Cabrillo su mnqp.contesting.com entro 14 giorni. Nome Cabrillo non indicato: nome standard WWROF.'))
+
+# --- QSO party mancanti (AL, AZ, GA, IL, IN, ME, MD-DC, NM, OK, SD; DE in PENDING), regolamenti ufficiali letti il 2026-12-20 ---
+ALL.append(dict(st='AL', id='QP_AL', name='Alabama QSO Party (AQP)', cabrillo='AL-QSO-PARTY', sponsor='Alabama Contest Group',
+  url='http://alabamacontestgroup.org/aqp/rules/', ver=f'2026 (regole identiche al 2025) · verificato sul regolamento ufficiale il {D}',
+  when='fine luglio, sabato 15:00Z – 03:00Z (2026: 25 luglio)',
+  modes=['CW', 'SSB'], bands=['80', '40', '20', '15', '10'], inStates=['AL'], rst=True, dxSend='dxcc', count=67,
+  listSrc='http://alabamacontestgroup.org/aqp/counties/',
+  points=[P(['CW', 'PH'], 2)], per='mode',
+  inMults=[stMult([s for s in US50 if s != 'AL'] + VE13, 'mode'), ownState('AL', 'mode'), dxccMult('mode')],
+  notes='Scambio: RS(T) + contea a 4 lettere (AL), stato/provincia (W/VE, anche KH6/KL7), prefisso del paese (DX, anche KP2/KP4; qui "I"). 2 punti per QSO '
+        'in CW e in fonia; niente digitali; ogni stazione si può rilavorare su ogni banda e modo. 80–10 m senza WARC. Fuori AL si lavorano solo stazioni AL; '
+        'moltiplicatori le 67 contee, una volta per modo (massimo 134 in misto). Stazioni AL, una volta per modo: 50 stati (AL con la prima contea, DC = MD) + '
+        '13 province + contee AL + DXCC (il regolamento elenca "63 per modo, 67 contee, più i DXCC": le contee AL valgono anche per le stazioni AL, DA VERIFICARE). '
+        'Non modellati: mobili AL che cambiano contea (si rilavorano), finestre di frequenza dei mobili. Le linee di contea NON sono ammesse. '
+        'Log Cabrillo entro 30 giorni per e-mail o con il modulo web del sito. Nome Cabrillo non indicato: nome standard WWROF.'))
+ALL.append(dict(st='AZ', id='QP_AZ', name='Arizona QSO Party (AZQP)', cabrillo='AZ-QSO-PARTY', sponsor='Arizona QSO Party (ARRL Arizona Section)',
+  url='https://www.azqp.org/rules', ver=f'2026 (Rev 2502 del 05-10-2026) · verificato sul regolamento ufficiale il {D}',
+  when='secondo sabato di ottobre, 15:00Z – 05:00Z (2026: 10 ottobre; 2027: 9 ottobre)',
+  modes=['CW', 'SSB'], bands=HF6, inStates=['AZ'], rst=True, dxSend='dxcc', count=15, cntyOutOnly=True,
+  listSrc='https://www.azqp.org/_files/ugd/7bfd55_8d9f8a406a1549ac904274682ee286f0.pdf (AZQP Multipliers)',
+  listNote='Nel 7QP le stesse contee hanno la sigla a 5 lettere (AZMCP): qui vale quella a 3 lettere dell\u2019AZQP.',
+  points=[P(['CW'], 2), P(['PH'], 1)], per='bandmode',
+  inMults=[stMult([s for s in US50 if s != 'AZ'] + VE13, 'mode'), ownState('AZ', 'mode'), dxccMult('mode')],
+  bonusStations=[dict(call='K7A', points=100)],
+  notes='Scambio: RS(T) + contea a 3 lettere (AZ), stato o provincia/territorio a 2 lettere (W/VE), prefisso DXCC (DX; qui "I"). 1 punto in fonia, 2 in CW; '
+        'ogni stazione fissa una volta per banda e modo (al massimo 12 QSO). Fuori AZ si lavorano solo stazioni AZ; moltiplicatori le 15 contee per banda e modo '
+        '(massimo 180). Stazioni AZ, una volta per modo: 50 stati (AZ con la prima contea AZ, MD e DC insieme) + 13 province + DXCC; le contee non sono moltiplicatori '
+        'per chi è in AZ. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con K7A. Non modellati: mobili/expedition che cambiano contea '
+        '(si rilavorano) e linee di contea (un QSO per contea). Log Cabrillo entro 10 giorni (2026: 21 ottobre 00:00Z) con l\u2019app web azqp.contesting.com. '
+        'Nome Cabrillo non indicato dagli organizzatori: nome standard WWROF.'))
+ALL.append(dict(st='GA', id='QP_GA', name='Georgia QSO Party (GQP)', cabrillo='GA-QSO-PARTY', sponsor='Southeastern Contest Club (SECC) e Southeast DX Club (SEDXC)',
+  url='https://gaqsoparty.com/georgia-qso-party-rules/', ver=f'regolamento in vigore sul sito (© 2026) · verificato sul regolamento ufficiale il {D}',
+  when='secondo weekend completo di aprile: 18:00Z sabato – 03:59Z domenica e 14:00Z – 23:59Z domenica',
+  modes=['CW', 'SSB'], bands=['160', '80', '40', '20', '15', '10', '6'], inStates=['GA'], rst=True, count=159, cntyOutOnly=True,
+  listSrc='https://gaqsoparty.com/county-list/',
+  points=[P(['CW'], 2), P(['PH'], 1)], per='mode',
+  inMults=[stMult([s for s in US50 if s != 'GA'] + ['DC'] + VE13, 'mode'), ownState('GA', 'mode')],
+  notes='Scambio: RS(T) + contea a 4 lettere (GA), stato (sigla postale), provincia o "DX". 1 punto in SSB, 2 in CW; niente digitali; ogni stazione una volta '
+        'per banda e modo. Fuori GA si lavorano solo stazioni GA; moltiplicatori le 159 contee, una volta per modo (non per banda; massimo 318). '
+        'Stazioni GA, una volta per modo: 50 stati (GA compresa, qui con la prima contea) + DC + 13 province (massimo 128); i DX valgono solo punti. '
+        'Il regolamento non elenca le bande: qui quelle delle frequenze suggerite (160–10 m e 6 m). Non modellati: rover/portatili GA che cambiano contea '
+        '(si rilavorano una volta per contea, banda e modo; firmano es. KU8E/HARR), linee di contea (due QSO). Log Cabrillo GA-QSO-PARTY entro due settimane '
+        'dalla pagina di invio del sito (in caso di problemi a gqplogs@gaqsoparty.com).'))
+ALL.append(dict(st='IL', id='QP_IL', name='Illinois QSO Party (ILQP)', cabrillo='IL-QSO-PARTY', sponsor='Western Illinois Amateur Radio Club (WIARC)',
+  url='https://w9awe.org/ilqp/', ver=f'2026 ("Announcing the 2026 Illinois QSO Party") · verificato sul regolamento ufficiale il {D}',
+  when='domenica del terzo weekend completo di ottobre, 17:00Z – 01:00Z (2026: 18 ottobre; 2027: 17 ottobre)',
+  modes=['CW', 'SSB', 'RTTY'], bands=['160', '80', '40', '20', '15', '10', '6', '2'], inStates=['IL'], rst=True, dxSend='dxcc', count=102,
+  listSrc='https://w9awe.org/download/68/ilqp/1919/ilqp-counties-abbreviations (ILQP Counties Chart)',
+  listNote='Il regolamento accetta anche il nome completo della contea; attenzione a WHIT/WTSD (White/Whiteside) e MASN/MACN (Mason/Macon).',
+  points=[P(['CW', 'DIG'], 2), P(['PH'], 1)],
+  inMults=[stMult([s for s in US50 if s != 'IL'] + VE13), dxccMult()],
+  bonusStations=[dict(call='W9AWE', points=100), dict(call='W9OAB', points=100)],
+  notes='Scambio: RS(T) + contea (IL, sigla a 4 lettere, LEE per Lee), stato, provincia o paese (gli altri; qui "I"). 1 punto in fonia, 2 in CW e digitale '
+        '(FT4/FT8 non valgono); ogni stazione una volta per banda e modo (fonia e CW/digitale). 160–2 m senza WARC. Fuori IL: moltiplicatori le 102 contee, una volta sola. '
+        'Stazioni IL: contee + stati + province + DXCC (massimo 5: tetto non modellato; Canada, KH6 e KL7 non sono DX). Bonus 100 punti per il QSO con W9AWE e 100 con '
+        'W9OAB (stazioni del club 2025/2026: aggiornare le regole "bonus_*"), dopo i moltiplicatori. Il regolamento non dice esplicitamente che i QSO tra stazioni '
+        'fuori IL non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea, stazioni su confine di 2/3/4 contee (2/3/4 QSO). '
+        'Log Cabrillo (niente ADIF) a n9jf@arrl.net entro il 4 novembre 2026 (mezzanotte ora centrale). Nome Cabrillo non indicato: nome standard WWROF.'))
+ALL.append(dict(st='IN', id='QP_IN', name='Indiana QSO Party (INQP)', cabrillo='IN-QSO-PARTY', sponsor='Hoosier DX and Contest Club (HDXCC)',
+  url='http://www.hdxcc.org/inqp/rules.html', ver=f'2026 · verificato sul regolamento ufficiale il {D}',
+  when='primo weekend completo di maggio, sabato 15:00Z – 02:59Z (2026: 2 maggio; 2027: 1 maggio)',
+  modes=['CW', 'SSB'], bands=HF6, inStates=['IN'], rst=True, count=92,
+  listSrc='http://www.hdxcc.org/inqp/counties.html', listNote='Sigla a 5 lettere: "IN" + contea (es. INMRN = Marion); dal 2017.',
+  points=[P(['CW', 'PH'], 2)], per='mode',
+  inMults=[stMult([s for s in US50 if s != 'IN'] + VE13, 'mode')],
+  notes='Scambio: RS(T) + sigla a 5 lettere "IN" + contea (IN), stato/provincia/territorio (W/VE), "DX". 2 punti per QSO in CW e in fonia (novità 2026); '
+        'ogni stazione una volta per banda e modo (al massimo 12 QSO). Fuori IN si lavorano solo stazioni IN; moltiplicatori le 92 contee, una volta per modo. '
+        'Stazioni IN, una volta per modo: 92 contee + 49 stati (DC = MD) + 13 province; i DX valgono solo punti. Non modellati: mobili/rover che cambiano contea '
+        '(si rilavorano), stazioni su confine di contea (un QSO per contea), stazioni di 7QP/NEQP/DEQP concomitanti. Log Cabrillo a inqplogs@fastmail.com '
+        'entro il 1° giugno. Nome Cabrillo non indicato: nome standard WWROF.'))
+ALL.append(dict(st='ME', id='QP_ME', name='Maine QSO Party (MEQP)', cabrillo='ME-QSO-PARTY', sponsor='Wireless Society of Southern Maine (WS1SM)',
+  url='http://www.ws1sm.com/MEQP.html', ver=f'2026 · verificato sul regolamento ufficiale il {D}',
+  when='ultimo weekend completo di settembre, 12:00Z sabato – 12:00Z domenica (2026: 26–27 settembre; 2027: 25–26 settembre)',
+  modes=['CW', 'SSB'], bands=HF6, inStates=['ME'], rst=True, count=16, outOutZero=False,
+  listSrc='http://www.ws1sm.com/MEQP.html ("Maine County Abbreviations")',
+  points=[P(['CW', 'PH'], 2, his='IN'), P(['CW', 'PH'], 1)], per='bandmode',
+  inMults=[M('st', 'Stato/Prov.', 'rcvd:qth', {'his': 'W/VE&!IN'}, 'bandmode', rx([s for s in US50 if s != 'ME'] + ['NB', 'NS', 'QC', 'ON', 'MB', 'SK', 'AB', 'BC', 'NT', 'NF', 'LB', 'YT', 'PE', 'NU'])),
+           M('home', 'Stato ME', 'dxcc', {'his': 'IN'}, 'bandmode'),
+           M('dxcc', 'DXCC', 'dxcc', {'his': '!W/VE&!IN'}, 'bandmode')],
+  notes='Scambio: rapporto + contea a 3 lettere (ME), stato/provincia (W/VE), "DX". Tutti lavorano tutti: 2 punti per i QSO con stazioni del Maine, 1 punto per '
+        'gli altri (anche tra stazioni fuori ME e tra DX); ogni stazione una volta per banda e modo (CW e fonia). Moltiplicatori uguali per tutti, una volta per modo '
+        'su ogni banda: 16 contee + 50 stati (qui il Maine con la prima contea, DA VERIFICARE; DC e MD sono un solo moltiplicatore: inviare MD) + 14 province '
+        '(Terranova NF e Labrador LB separate, non NL) + DXCC. Non modellati: mobili che cambiano contea (si rilavorano), linee di contea (due QSO), divieto di CW nei '
+        'segmenti fonia e viceversa. Log Cabrillo (obbligatorio da 10 QSO) a maineqsoparty@gmail.com entro il 12 ottobre 2026. Nome Cabrillo non indicato: nome standard WWROF.'))
+ALL.append(dict(st='MD', id='QP_MD', name='Maryland-DC QSO Party (MDC QSO Party)', cabrillo='MD-QSO-PARTY', sponsor='Anne Arundel Radio Club (AARC, W3VPR)',
+  url='https://w3vpr.org/wp/wp-content/uploads/2026/05/MDCQSOPartyRules_Revised_8-06-24_ras_v5.pdf',
+  ver=f'regolamento v.5 rivisto il 06-08-2024, pubblicato per il 2026 · verificato sul regolamento ufficiale il {D}',
+  when='secondo sabato di agosto, 14:00Z – 04:00Z (2026: 8 agosto; 2027: 14 agosto)',
+  modes=['CW', 'SSB'], bands=HF6, inStates=['MD', 'DC'], rst=False, dxSend='dxcc', count=25, cntyLabel='Contea/città MDC', qthLabel='Contea/città/Stato/DX',
+  listSrc='regolamento MDC QSO Party v.5, "Table 1"', listWhat='contee, Baltimore City e Washington DC',
+  points=[P(['CW'], 3), P(['PH'], 1)],
+  inMults=[stMult([s for s in US50 if s != 'MD'] + VE13), dxccMult()],
+  bonusStations=[dict(call='W3VPR', points=50)],
+  powerScoreFactor={'QRP': 3, 'LOW': 2},
+  notes='Scambio: solo nominativo e località, senza rapporto: contea/città a 3 lettere (MD e DC, Table 1), stato o provincia (W/VE), paese (DX; qui "I"). 1 punto in fonia, '
+        '3 in CW; ogni stazione una volta per banda e modo. 160–10 m senza WARC, 60 m e VHF. Fuori MD/DC si lavorano solo stazioni MDC; moltiplicatori le 25 località '
+        '(23 contee + Baltimore City + DC), una volta sola. Stazioni MDC: 25 località + 49 stati (MD non conta) + 13 province + DXCC (esclusi USA, Canada, KH6, KL7). '
+        'Punteggio = punti × fattore di potenza (QRP ×3, fino a 100 W ×2) × fattore di categoria × moltiplicatori + bonus: 50 punti per il QSO con W3VPR. '
+        'Non modellati: fattore di categoria (Rover ×4, Portable ×3, Mobile ×2, Club e Fixed ×1: con Fixed il punteggio qui è giusto), bonus 500 punti per tutte le 25 '
+        'località o 250 per 13, mobili che cambiano località (si rilavorano). Niente auto-spot. Log Cabrillo solo dal modulo web del sito AARC entro 14 giorni. '
+        'Nome Cabrillo non indicato: MD-QSO-PARTY (DA VERIFICARE).'))
+ALL.append(dict(st='NM', id='QP_NM', name='New Mexico QSO Party (NMQP)', cabrillo='NM-QSO-PARTY', sponsor='New Mexico QSO Party (club ospite 2027: High Desert ARC of New Mexico)',
+  url='https://www.newmexicoqsoparty.org/wp/details/rules/', ver=f'2026 (Form Packet del 09-04-2026) · verificato sul regolamento ufficiale il {D}',
+  when='secondo sabato di aprile, 14:00Z – 02:00Z (2026: 11 aprile; 2027: 10 aprile)',
+  modes=['CW', 'SSB', 'RTTY'], bands=['160', '80', '40', '20', '15', '10', '6', '2'], inStates=['NM'], rst=True, count=33,
+  listSrc='http://www.newmexicoqsoparty.org/wp/wp-content/uploads/2026/04/NMQP_Forms.pdf (Check Sheet)',
+  points=[P(['CW', 'DIG'], 2), P(['PH'], 1)],
+  inMults=[stMult([s for s in US50 if s != 'NM'] + VE13), ownState('NM'), dxccMult()],
+  powerScoreFactor={'QRP': 5, 'LOW': 2},
+  notes='Scambio: RS(T) + contea a 3 lettere (NM), stato/provincia/entità DXCC (gli altri; nel Cabrillo i DX registrano "DX", come qui). 1 punto in fonia, 2 in CW '
+        'e digitale (FT8/FT4 solo con lo scambio completo); ogni stazione una volta per banda e modo. 160–10 m senza WARC, 6 e 2 m. Fuori NM si lavorano solo stazioni NM; '
+        'moltiplicatori le 33 contee, una volta sola. Stazioni NM: contee + 50 stati (qui NM con la prima contea, DA VERIFICARE; DC = MD) + 13 province + DXCC (esclusi '
+        'USA e Canada), una volta sola. Fattore di potenza: QRP ×5, fino a 150 W ×2 (qui fino a 100 W: tra 100 e 150 W va corretto a mano). Non modellati: bonus 5000 '
+        'punti per contea dei mobili NM (15 QSO), mobili che cambiano contea, linee di contea; il bonus W1AW/5 valeva solo nel 2026. Log Cabrillo a logs@newmexicoqsoparty.org '
+        'entro due settimane (2026: 25 aprile).'))
+ALL.append(dict(st='OK', id='QP_OK', name='Oklahoma QSO Party (OKQP)', cabrillo='OK-QSO-PARTY', sponsor='Oklahoma QSO Party (K5CM)',
+  url='http://www.k5cm.com/okqp2026rules.pdf', ver=f'2026 · verificato sul regolamento ufficiale il {D}',
+  when='marzo: 14:00Z – 02:00Z sabato e 14:00Z – 22:00Z domenica (2026: 14–15 marzo)',
+  modes=['CW', 'SSB', 'RTTY'], bands=['80', '40', '20', '15', '10', '6', '2'], inStates=['OK'], rst=True, dxSend='dxcc', count=77,
+  listSrc='http://www.k5cm.com/counties_files/counties-x.htm',
+  listNote='Attenzione: GAR/GRV (Garfield/Garvin), GRA/GNT (Grady/Grant), HAR/HRP (Harmon/Harper), MCL/MCU, ROG/RGM, WAS/WAT, WOO/WDW.',
+  points=[P(['CW', 'DIG'], 3), P(['PH'], 2)],
+  inMults=[stMult([s for s in US50 if s != 'OK'] + VE13), ownState('OK'), dxccMult()],
+  notes='Scambio: rapporto + contea a 3 lettere (OK), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KH2/KP4; qui "I"). 2 punti in fonia, 3 in CW '
+        'e digitale (solo PSK, RTTY e JS8Call: niente FT8/FT4); ogni stazione una volta per banda e modo (CW e digitale separati). 80–10 m senza WARC, 6 e 2 m. '
+        'Fuori OK si lavorano solo stazioni OK; moltiplicatori le 77 contee, una volta sola. Stazioni OK: 50 stati (qui OK con la prima contea, DA VERIFICARE; DC = MD) '
+        '+ 13 province + 77 contee + DXCC (esclusi USA, Canada, KH6, KL7), una volta sola. Non modellati: bonus 500 punti per contea dei mobili OK (10 QSO), mobili che '
+        'cambiano contea, linee di 2/3/4 contee (una riga Cabrillo per contea). Log su okqp.contesting.com entro il 5 aprile 2026.'))
+ALL.append(dict(st='SD', id='QP_SD', name='South Dakota QSO Party (SDQP)', cabrillo='SD-QSO-PARTY', sponsor='Prairie Dog Amateur Radio Club (PDARC)',
+  url='https://pdarc.org/sd-qso-party', ver=f'2027 (pagina ufficiale aggiornata dopo l\u2019edizione 2026) · verificato sul regolamento ufficiale il {D}',
+  when='secondo weekend completo di ottobre, 18:00Z sabato – 18:00Z domenica (2027: 9–10 ottobre)',
+  modes=['CW', 'SSB', 'RTTY', 'FT8', 'FT4'], bands=NOWARC, inStates=['SD'], rst=True, dxSend='dxcc', count=66,
+  listSrc='https://pdarc.org/sd-qso-party ("Counties")',
+  points=[P(['CW'], 2), P(['PH', 'DIG'], 1)],
+  inMults=[stMult([s for s in US50 if s != 'SD'] + VE13), dxccMult()],
+  bonusStations=[dict(call='W0OJY', points=100)],
+  notes='Scambio: rapporto + contea a 4 lettere (SD), stato/provincia/paese DXCC (gli altri; qui "I"); in digitale lo scambio standard FT (quadrato). '
+        '1 punto in fonia e digitale, 2 in CW; ogni stazione una volta per banda e modo, 160 m – 70 cm senza WARC, niente ripetitori. Moltiplicatori una volta sola: '
+        'fuori SD le 66 contee; stazioni SD contee + stati + province + DXCC. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con W0OJY. '
+        'Il regolamento non dice esplicitamente che i QSO tra stazioni fuori SD non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: moltiplicatori a quadrati '
+        'per i QSO digitali ("Digital contacts multiply qso points by grids"), mobili/rover che cambiano contea, linee di contea (più QSO). Log Cabrillo a w0ej@arrl.net '
+        'entro le 13:00Z del 23 ottobre 2027. Nome Cabrillo non indicato: nome standard WWROF.'))
+# In attesa: il Delaware ha solo 3 contee e il test generico ScoringTests_QsoParty chiede almeno 5 sigle; aggiungerlo ad ALL quando il test lo permette.
+PENDING = [dict(st='DE', id='QP_DE', name='Delaware QSO Party (DEQP)', cabrillo='DE-QSO-PARTY', sponsor='First State Amateur Radio Club (FSARC)',
+  url='https://fsarc.org/qsoparty/rules-2024.html', ver=f'regolamento "Current Rules" del sito (2024), date 2026 dalla home · verificato sul regolamento ufficiale il {D}',
+  when='primo weekend completo di maggio (2026: 17:00Z 2 maggio – 23:59Z 3 maggio)',
+  modes=['CW', 'SSB', 'RTTY', 'FT8', 'FT4'], bands=['160', '80', '40', '20', '15', '10', '6', '2', '1.25m', '70cm'], inStates=['DE'], rst=True, count=3, cntyOutOnly=True,
+  listSrc='https://fsarc.org/qsoparty/rules-2024.html ("The county designations are")',
+  points=[P(['PH'], 1, band=['6', '2', '1.25m', '70cm']), P(['CW', 'DIG'], 2, band=['6', '2', '1.25m', '70cm']),
+          P(['PH'], 1, my='IN'), P(['CW', 'DIG'], 2, my='IN'), P(['PH'], 10), P(['CW', 'DIG'], 20)], per='band',
+  inMults=[stMult([s for s in US50 if s != 'DE'] + VE13, 'band'), dxccMult('band')],
+  powerScoreFactor={'QRP': 3, 'LOW': 2},
+  notes='Scambio: rapporto + contea (DE: NDE, KDE, SDE), stato/provincia o "DX" (gli altri). Punti in HF: stazioni fuori DE 10 in fonia e 20 in CW/digitale; '
+        'stazioni DE 1 in fonia e 2 in CW/digitale; dai 6 m in su per tutti 1 in fonia e 2 in CW/digitale (anche via ripetitore dentro il Delaware). Ogni stazione una volta '
+        'per banda e modo (CW, fonia, digitale). Fuori DE si lavorano solo stazioni DE; moltiplicatori le 3 contee. Stazioni DE: stati + province + DXCC; i QSO tra '
+        'stazioni DE valgono solo punti. Il regolamento dice "Multipliers are counted only once" e "Multipliers are by Band": qui una volta per banda (DA VERIFICARE). '
+        'Punteggio × fattore di potenza (fino a 100 W ×2, fino a 5 W ×3) + 50 punti per il log elettronico (non modellato). FT8/FT4 con la modalità Field Day di '
+        'WSJT-X (1A/2A/3A DE) in un secondo log Cabrillo: non modellato. Non modellati: mobili che cambiano contea, linee di contea (due QSO). Log per e-mail entro 30 giorni '
+        '(il regolamento indica anche il 10 giugno). Nome Cabrillo non indicato: nome standard WWROF.')]

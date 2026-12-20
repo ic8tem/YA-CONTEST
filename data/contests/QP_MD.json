@@ -1,0 +1,136 @@
+{
+ "id": "QP_MD",
+ "name": "Maryland-DC QSO Party (MDC QSO Party)",
+ "cabrillo": "MD-QSO-PARTY",
+ "sponsor": "Anne Arundel Radio Club (AARC, W3VPR)",
+ "rulesUrl": "https://w3vpr.org/wp/wp-content/uploads/2026/05/MDCQSOPartyRules_Revised_8-06-24_ras_v5.pdf",
+ "rulesVersion": "regolamento v.5 rivisto il 06-08-2024, pubblicato per il 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo sabato di agosto, 14:00Z – 04:00Z (2026: 8 agosto; 2027: 14 agosto)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ALY|ANA|BAL|BCT|CEC|CHS|CLN|CLV|CRL|DRC|FRD|GAR|HFD|HWD|KEN|MON|PGE|QAN|SMR|STM|TAL|WAS|WDC|WIC|WRC)$",
+   "myStates": [
+    "MD",
+    "DC"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "province"
+  ],
+  "W/VE": [
+   "state"
+  ],
+  "*": [
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/città/Stato/DX",
+    "list": "qp_md"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea/città MDC",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_w3vpr",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^W3VPR$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "powerScoreFactor": {
+  "QRP": 3,
+  "LOW": 2
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: solo nominativo e località, senza rapporto: contea/città a 3 lettere (MD e DC, Table 1), stato o provincia (W/VE), paese (DX; qui \"I\"). 1 punto in fonia, 3 in CW; ogni stazione una volta per banda e modo. 160–10 m senza WARC, 60 m e VHF. Fuori MD/DC si lavorano solo stazioni MDC; moltiplicatori le 25 località (23 contee + Baltimore City + DC), una volta sola. Stazioni MDC: 25 località + 49 stati (MD non conta) + 13 province + DXCC (esclusi USA, Canada, KH6, KL7). Punteggio = punti × fattore di potenza (QRP ×3, fino a 100 W ×2) × fattore di categoria × moltiplicatori + bonus: 50 punti per il QSO con W3VPR. Non modellati: fattore di categoria (Rover ×4, Portable ×3, Mobile ×2, Club e Fixed ×1: con Fixed il punteggio qui è giusto), bonus 500 punti per tutte le 25 località o 250 per 13, mobili che cambiano località (si rilavorano). Niente auto-spot. Log Cabrillo solo dal modulo web del sito AARC entro 14 giorni. Nome Cabrillo non indicato: MD-QSO-PARTY (DA VERIFICARE)."
+}

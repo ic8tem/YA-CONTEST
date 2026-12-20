@@ -1,0 +1,150 @@
+{
+ "id": "QP_AZ",
+ "name": "Arizona QSO Party (AZQP)",
+ "cabrillo": "AZ-QSO-PARTY",
+ "sponsor": "Arizona QSO Party (ARRL Arizona Section)",
+ "rulesUrl": "https://www.azqp.org/rules",
+ "rulesVersion": "2026 (Rev 2502 del 05-10-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo sabato di ottobre, 15:00Z – 05:00Z (2026: 10 ottobre; 2027: 9 ottobre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(APH|CHS|CNO|GHM|GLA|GLE|LPZ|MCP|MHV|NVO|PMA|PNL|SCZ|YMA|YVP)$",
+   "myStates": [
+    "AZ"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_az"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato AZ",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_k7a",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^K7A$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 3 lettere (AZ), stato o provincia/territorio a 2 lettere (W/VE), prefisso DXCC (DX; qui \"I\"). 1 punto in fonia, 2 in CW; ogni stazione fissa una volta per banda e modo (al massimo 12 QSO). Fuori AZ si lavorano solo stazioni AZ; moltiplicatori le 15 contee per banda e modo (massimo 180). Stazioni AZ, una volta per modo: 50 stati (AZ con la prima contea AZ, MD e DC insieme) + 13 province + DXCC; le contee non sono moltiplicatori per chi è in AZ. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con K7A. Non modellati: mobili/expedition che cambiano contea (si rilavorano) e linee di contea (un QSO per contea). Log Cabrillo entro 10 giorni (2026: 21 ottobre 00:00Z) con l’app web azqp.contesting.com. Nome Cabrillo non indicato dagli organizzatori: nome standard WWROF."
+}

@@ -1,0 +1,154 @@
+{
+ "id": "QP_IL",
+ "name": "Illinois QSO Party (ILQP)",
+ "cabrillo": "IL-QSO-PARTY",
+ "sponsor": "Western Illinois Amateur Radio Club (WIARC)",
+ "rulesUrl": "https://w9awe.org/ilqp/",
+ "rulesVersion": "2026 (\"Announcing the 2026 Illinois QSO Party\") · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "domenica del terzo weekend completo di ottobre, 17:00Z – 01:00Z (2026: 18 ottobre; 2027: 17 ottobre)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADAM|ALEX|BOND|BOON|BROW|BURO|CALH|CARR|CASS|CHAM|CHRS|CLAY|CLNT|CLRK|COLE|COOK|CRAW|CUMB|DEKA|DEWT|DOUG|DUPG|EDGR|EDWA|EFFG|FAYE|FORD|FRNK|FULT|GALL|GREE|GRUN|HAML|HANC|HARD|HENR|HNDR|IROQ|JACK|JASP|JEFF|JERS|JODA|JOHN|KANE|KANK|KEND|KNOX|LAKE|LASA|LAWR|LIVG|LOGN|MACN|MADN|MARI|MASN|MCDN|MCHE|MCLN|MCPN|MNRD|MNRO|MNTG|MORG|MOUL|MRCR|MSHL|MSSC|OGLE|PEOR|PERR|PIAT|PIKE|POPE|PULA|PUTN|RAND|RICH|ROCK|SALI|SANG|SCHY|SCLA|SCOT|SHEL|STAR|STEP|TAZW|UNIO|VERM|WABA|WARR|WASH|WAYN|WBGO|WHIT|WILL|WMSN|WOOD|WTSD|LEE)$",
+   "myStates": [
+    "IL"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_il"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_w9awe",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^W9AWE$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_w9oab",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^W9OAB$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea (IL, sigla a 4 lettere, LEE per Lee), stato, provincia o paese (gli altri; qui \"I\"). 1 punto in fonia, 2 in CW e digitale (FT4/FT8 non valgono); ogni stazione una volta per banda e modo (fonia e CW/digitale). 160–2 m senza WARC. Fuori IL: moltiplicatori le 102 contee, una volta sola. Stazioni IL: contee + stati + province + DXCC (massimo 5: tetto non modellato; Canada, KH6 e KL7 non sono DX). Bonus 100 punti per il QSO con W9AWE e 100 con W9OAB (stazioni del club 2025/2026: aggiornare le regole \"bonus_*\"), dopo i moltiplicatori. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori IL non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea, stazioni su confine di 2/3/4 contee (2/3/4 QSO). Log Cabrillo (niente ADIF) a n9jf@arrl.net entro il 4 novembre 2026 (mezzanotte ora centrale). Nome Cabrillo non indicato: nome standard WWROF."
+}

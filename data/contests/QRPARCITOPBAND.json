@@ -1,0 +1,109 @@
+{
+ "id": "QRPARCITOPBAND",
+ "name": "QRP ARCI Top Band Sprint",
+ "cabrillo": "QRPARCI-TOPBAND",
+ "sponsor": "QRP ARCI (QRP Amateur Radio Club International)",
+ "rulesUrl": "https://qrparci.org/topbandsprint/",
+ "rulesVersion": "edizione 2025 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo giovedì di dicembre (UTC), 00:00–03:00 UTC (mercoledì sera in Nord America)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "mode",
+ "stationTypes": {
+  "MBR": {
+   "field": "nr",
+   "regex": "^\\d+$",
+   "memberRegex": "^\\d+$"
+  },
+  "NA": {
+   "countries": [
+    "K",
+    "VE",
+    "KL",
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "MBR": [
+   "rst",
+   "state",
+   "memberOpt"
+  ],
+  "*": [
+   "rst",
+   "state",
+   "power"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr ARCI / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MBR"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "sp",
+   "label": "Stato/Prov.",
+   "source": "rcvd:spc",
+   "per": "mode",
+   "when": {
+    "his": "NA"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "Paese",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "his": "!NA"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "powerScoreFactor": {
+  "QRP": 7
+ },
+ "logFormat": "adif",
+ "notes": "Solo 160 m, CW, SSB o misto. Scambio: RS(T), stato/provincia/paese (le stazioni fuori da USA e Canada mettono il proprio paese in Sezione) e numero socio QRP ARCI (in \"Club e numero socio\"); chi non è socio passa la potenza (scrivila con la W, es. 5W). Punti: 5 con un socio, 4 con un non socio di un altro continente, 2 con un non socio dello stesso continente. Nella categoria Mixed la stessa stazione si lavora una volta in CW e una in SSB, e gli SPC contano separatamente per modo (come fa il programma); chi partecipa in un solo modo registra solo quello. Moltiplicatore di potenza CW: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20; SSB: oltre 10 W ×1, oltre 2–10 W ×7, oltre 500 mW–2 W ×10, oltre 100–500 mW ×15, 100 mW o meno ×20. Il programma applica ×7 con potenza impostata fino a 5 W; gli altri fattori (anche ×7 in SSB tra 5 e 10 W) vanno applicati a mano. Punteggio = punti × SPC × moltiplicatore di potenza. Categorie SSB, CW o Mixed; antenne A1 o A2. 1830–1835 kHz solo per QSO intercontinentali. Nessun log Cabrillo: punteggio sull'autolog di qrpcontest.com entro il 19 dicembre."
+}

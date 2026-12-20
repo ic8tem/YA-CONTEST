@@ -87,15 +87,23 @@ public sealed partial class MainWindow : Window
             if (Screens.ScreenFromWindow(this) is { } scr)
             {
                 var wa = scr.WorkingArea.Size.ToSize(scr.Scaling);
+                bool tooBig = Width >= wa.Width - 8 || Height >= wa.Height - 8;
                 if (Width > wa.Width) Width = wa.Width;
                 if (Height > wa.Height) Height = wa.Height;
+                // la finestra non deve uscire dallo schermo: se è grande quanto lo schermo si apre massimizzata,
+                // altrimenti si riporta dentro l'area di lavoro
+                var r = scr.WorkingArea;
+                int pw = (int)(Width * scr.Scaling), ph = (int)(Height * scr.Scaling);
+                int x = Math.Clamp(Position.X, r.X, Math.Max(r.X, r.Right - pw)), y = Math.Clamp(Position.Y, r.Y, Math.Max(r.Y, r.Bottom - ph));
+                if (x != Position.X || y != Position.Y) Position = new PixelPoint(x, y);
+                if (tooBig && Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") is null or "") WindowState = WindowState.Maximized;
                 if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1") { Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
             }
             OpenContest(_s.LastContest, _s.LastLogFile);
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
             Services.Start();
-            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_s.LastContest, _s.LastLogFile)));
+            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_s.LastContest, _s.LastLogFile)));
             _call.Focus();
         };
         Closing += (_, _) => { Services?.Dispose(); _s.Save(); };
@@ -192,8 +200,7 @@ public sealed partial class MainWindow : Window
         // log
         _grid.ItemsSource = _rows;
         // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
-        foreach (var (h, b, w) in new[] { ("UTC", "Time", 94.0), ("Banda", "Band", 74), ("Modo", "Mode", 68), ("Nominativo", "Call", 108), ("Inv.", "Sent", 112), ("Ric.", "Rcvd", 124), ("Pt", "Points", 58), ("Molt.", "Mults", 0) })
-            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? new DataGridLength(w) : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? 0 : 60 });
+        BuildLogColumns(null);
         _grid.DoubleTapped += (_, _) => EditSelected();
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
         _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
@@ -231,8 +238,9 @@ public sealed partial class MainWindow : Window
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
         {
-            Item("Stazione…", () => _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
+            Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio))),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
@@ -366,6 +374,7 @@ public sealed partial class MainWindow : Window
         if (def == null) return;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
             file = Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        _s.UseContest(def.Id);   // intestazione e categoria di questo contest
         _session = new ContestSession(def, _s.Station, _cty, file);
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
@@ -428,8 +437,38 @@ public sealed partial class MainWindow : Window
     ScoreResult? _rowsScore;
     int _rowsLogCount;
 
+    /// <summary>
+    /// Colonne del log secondo lo scambio del contest: RST e progressivo inviati, poi un campo ricevuto per colonna
+    /// (RST, progressivo, zona, IOTA…), i punti e i moltiplicatori nuovi (×2, ×3 se il QSO ne vale più d'uno).
+    /// </summary>
+    void BuildLogColumns(ContestDefinition? def)
+    {
+        _grid.Columns.Clear();
+        void Col(string h, string b, double w) =>
+            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? new DataGridLength(w) : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? 0 : 90 });
+        Col("UTC", "Time", 82); Col("Banda", "Band", 58); Col("Modo", "Mode", 58); Col("Nominativo", "Call", 108);
+        Col("RST inv.", "SentRst", 62);
+        Col("Inviato", "SentRest", 86);
+        // campi ricevuti: per posizione, con le etichette di tutti i tipi di stazione (es. «Stato/Potenza»)
+        var specs = def == null || def.Rcvd.Count == 0
+            ? new List<List<ExchangeField>> { new() { new ExchangeField { Id = "rst", Kind = "rst", Label = "RST" }, new ExchangeField { Id = "nr", Kind = "serial", Label = "Nr" } } }
+            : def.Rcvd.Values.ToList();
+        int n = specs.Max(l => l.Count);
+        for (int i = 0; i < n && i < LogRow.MaxFields; i++)
+        {
+            var labels = specs.Where(l => i < l.Count).Select(l => l[i].Kind == "rst" ? "RST" : l[i].Label.Length > 0 ? l[i].Label : l[i].Id)
+                              .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            var h = string.Join("/", labels);
+            bool rst = specs.All(l => i >= l.Count || l[i].Kind == "rst");
+            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 54 : Math.Clamp(12 + 9 * Math.Max(h.Length, 5), 60, 130));
+        }
+        Col("Pt", "Points", 48);
+        Col("Molt.", "Mults", 0);
+    }
+
     void RefreshRows(ContestSession s, ScoreResult r)
     {
+        if (!ReferenceEquals(s, _rowsSession)) BuildLogColumns(s.Def);
         if (ReferenceEquals(s, _rowsSession) && ReferenceEquals(r, _rowsScore)) return;
         if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount)
         {
@@ -855,6 +894,26 @@ public sealed class LogRow
     public string Call => Q.Call + (Q.IsDupe ? " (dupe)" : "");
     public string Sent => Q.SentExch;
     public string Rcvd => string.Join(" ", Q.RcvdExch);
+    public string SentRst => Q.SentRst;
+    /// <summary>Scambio inviato senza l'RST (progressivo, zona, provincia…).</summary>
+    public string SentRest
+    {
+        get
+        {
+            var p = Q.SentExch.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+            if (p.Count > 0 && Q.SentRst.Length > 0 && p[0] == Q.SentRst) p.RemoveAt(0);
+            return string.Join(" ", p);
+        }
+    }
+    public const int MaxFields = 8;
+    /// <summary>Campi ricevuti, uno per colonna.</summary>
+    public string[] R => Enumerable.Range(0, MaxFields).Select(i => i < Q.RcvdExch.Length ? Q.RcvdExch[i] : "").ToArray();
     public int Points => Q.Points;
-    public string Mults => string.Join(" · ", Q.NewMults);
+    /// <summary>Moltiplicatori nuovi; «×2», «×3» quando il QSO ne vale più d'uno (es. paese e zona CQ).</summary>
+    public string Mults => Q.NewMults.Count switch
+    {
+        0 => "",
+        1 => Q.NewMults[0],
+        var k => $"×{k}  " + string.Join(" · ", Q.NewMults),
+    };
 }

@@ -1,0 +1,71 @@
+{
+ "id": "WAKEUPQRP",
+ "name": "Wake-Up! QRP Sprint",
+ "cabrillo": "WAKEUP",
+ "sponsor": "RU-QRP Club",
+ "rulesUrl": "http://qrp.ru/contest/wakeup/333-wakeup-eng",
+ "rulesVersion": "regolamento in vigore (pagina aggiornata il 28-11-2018) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato di marzo, giugno, settembre e dicembre, 06:00–08:00 UTC in 4 periodi di 30 minuti",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "dupePeriodMinutes": 30,
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "sfx",
+    "kind": "text",
+    "label": "Suffisso precedente"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore (per i km)",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "distance": {
+  "method": "arrl"
+ },
+ "mults": [
+  {
+   "id": "call",
+   "label": "Stazioni per banda",
+   "source": "call",
+   "per": "band"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "QRP: massimo 5 W d'uscita; solo CW su 40 e 20 m vicino alle frequenze QRP; tutti lavorano tutti. Scambio: RST reale, progressivo da 001 (continuo nei 4 periodi) e il SUFFISSO della stazione collegata prima (\"QRP\" al primo QSO), es. 579 006 XXX: il suffisso da inviare va aggiunto a mano nei messaggi. Regola sprint: dopo ogni QSO chi tiene la frequenza deve spostarsi. La stessa stazione si può ricollegare in un altro periodo di 30 minuti (06:00, 06:30, 07:00, 07:30), oppure nello stesso periodo su un'altra banda. Punti: 1 per km tra le due stazioni, calcolati dai giudici dai locatori: il programma li calcola solo se scrivi il locatore del corrispondente (non fa parte dello scambio), con i km arrotondati tra i centri dei locatori. Moltiplicatori: ogni stazione nuova su ogni banda. Punteggio = km × moltiplicatori (calcolato dai giudici). Log Cabrillo (CONTEST: WAKEUP, con LOCATION = il tuo locatore, nome, indirizzo, potenza, radio e antenne) a ru-qrp-club@mail.ru entro 7 giorni, nominativo nell'oggetto."
+}

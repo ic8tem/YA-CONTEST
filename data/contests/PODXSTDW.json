@@ -1,0 +1,76 @@
+{
+ "id": "PODXSTDW",
+ "name": "PODXS 070 Club Three Day Weekend Contest",
+ "cabrillo": "PODXS070-TDW",
+ "sponsor": "PODXS Ø7Ø Club (PSK31)",
+ "rulesUrl": "http://www.podxs070.com/o7o-club-sponsored-contests/three-day-weekend",
+ "rulesVersion": "regolamento in vigore (calendario 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend che termina a giugno, venerdì 00:00 UTC – domenica 23:59 UTC (2027: 4–6 giugno)",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "countries": [
+    "K",
+    "VE",
+    "KL",
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr Ø7Ø (0000 = non socio)"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "nr",
+   "label": "Nr Ø7Ø",
+   "source": "rcvd:nr",
+   "per": "contest"
+  },
+  {
+   "id": "bonus",
+   "label": "Stazioni bonus",
+   "source": "call",
+   "per": "band",
+   "regex": "^(KC6ZTT|VA7GEM|N8TCP|KC3VPB|N3CHX|W3HF)$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "adif",
+ "notes": "Bande 160–6 m senza WARC, ogni stazione una volta per banda. Si chiama \"CQ 070 TDW\". Scambio: numero socio Ø7Ø (in \"Club e numero socio\"); chi non è socio passa 0000 (scrivi 0000 in \"Club e numero socio\"; se l'altro non passa il numero si registra 0000). 1 punto per QSO. Moltiplicatori: numeri Ø7Ø diversi lavorati (0000 compreso), una volta nel contest. Stazioni bonus 2026 (KC6ZTT, VA7GEM, N8TCP, KC3VPB, N3CHX, W3HF): 100 punti per ogni banda su cui le si lavora; l'elenco cambia ogni anno (vedi la pagina del contest). Punteggio = punti × numeri Ø7Ø + bonus. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni."
+}

@@ -20,7 +20,7 @@ pub() {   # pub <rid> <nome> [proprietà msbuild…]
   rm -rf "$dir"
   echo "=== $name ($rid)"
   dotnet publish src/YaContest.App -c Release -r "$rid" --self-contained true \
-    -p:YarttyRid="$rid" -p:DebugType=none -p:PublishReadyToRun=false -o "$dir" "$@" >/dev/null
+    -p:YarttyRid="$rid" -p:DebugType=none -p:PublishReadyToRun=true -o "$dir" "$@" >/dev/null
   cp README.md LICENSE "$dir/" 2>/dev/null || true
   cp docs/CONTEST.md "$dir/CONTEST.md" 2>/dev/null || true
   cp docs/LEGGIMI-PRIMA.txt "$dir/" 2>/dev/null || true

@@ -1,0 +1,67 @@
+{
+ "id": "WIPOTA",
+ "name": "Wisconsin Parks on the Air (WIPOTA)",
+ "cabrillo": "WIPOTA",
+ "sponsor": "Fox Cities Amateur Radio Club (FCARC)",
+ "rulesUrl": "https://wipota.com/files/WIPOTA_contest_rules.pdf",
+ "rulesVersion": "regolamento del 27-01-2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di settembre, 16:00–23:00 UTC (11–18 ora del Wisconsin; 2026: 19 settembre)",
+ "modes": [
+  "CW",
+  "SSB",
+  "AM",
+  "FM",
+  "RTTY",
+  "PSK",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandExactMode",
+ "sent": {
+  "*": []
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "park",
+    "kind": "text",
+    "label": "Parco POTA (solo parchi WI)",
+    "list": "wi_pota",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "park",
+   "label": "Parchi WI",
+   "source": "rcvd:park",
+   "per": "contest",
+   "regex": "^US-?(0598|0600|0601|0602|0603|0604|0605|0606|0673|0764|10054|10182|10183|10184|10186|10189|10190|10191|10192|10194|10195|10196|10197|10198|10199|10200|10549|10558|10642|10643|10644|10645|10646|10647|10648|10649|10650|10651|10652|10653|10654|10783|10785|11230|11342|11927|11928|11929|11930|11931|11932|11933|11934|11935|11936|11937|11955|11956|11957|11961|11976|12029|12065|12066|12067|12068|12077|12081|12213|12358|12601|12605|12606|12621|12642|12776|13247|13273|13381|13472|13515|13534|13535|13692|1436|1437|1438|1439|1440|1441|1442|1443|1444|1445|1446|1447|1448|1449|1450|1451|1452|1453|1454|1455|1456|1457|1458|1459|1460|1461|1462|1463|1464|1465|1466|1467|1468|1469|1470|1471|1472|1473|1474|1475|1476|1477|1478|1479|1480|1481|1482|1483|3319|4236|4238|4239|4242|4243|4244|4245|4246|4247|4248|4249|4250|4251|4252|4253|4254|4255|4256|4257|4258|4259|4260|4261|4262|4263|4264|4265|4266|4267|4268|4269|4270|4271|4272|4273|4274|4275|4276|4277|4278|4279|4280|4281|4282|4283|4284|4285|4286|4287|4288|4289|4290|4291|4292|4293|4294|4295|4296|4297|4298|4299|4300|4301|4302|4303|4304|4305|4306|4307|4308|4309|4310|4311|4312|4313|4314|4315|4316|4317|4318|4319|4320|4321|4322|4323|4324|4325|4326|4327|4328|4329|4330|4331|4332|4333|4334|4335|4336|4337|4338|4339|4340|4341|4342|4343|4344|4345|4346|4347|4348|4349|4350|4352|4354|4533|5577|5578|5579|5580|5643|7260|8205|8206|8208|8209|8210|8211|8213|8214|8215|8216|8217|8218|8219|8220|8221|8222|8223|8224|8225|8363|8667|8668|8669|8670|8671|8672|8673|9704|9762|9766|9768|9771|9773|9778|9783|9785|9790|9792|9794|9796|9800|9804|9805|9806|9807|9809|9813|9814|9815|9816|9819|9821|9826|9827|9828|9829|9830|9831|9832|9833|9834|9835|9836|9837|9838|9839|9840|9841|9842|9843|9845|9846|9848|9850|9851|9852|9853|9854|9855|9856|9857|9858|9859|9860|9861|9862|9863|9864|9866|9867|9868|9869|9870|9871|9872)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Tutte le bande tranne 60, 30, 17 e 12 m (il programma gestisce 160–70 cm); CW, fonia e digitale. Le stazioni in un parco del Wisconsin passano nominativo e numero del parco POTA (es. US-5579); tutte le altre solo il nominativo (lo scambio da inviare è vuoto). La stessa stazione si può lavorare su ogni banda una volta per modo, e i modi contano distinti (SSB e AM, FT8 e FT4 sono modi diversi). 1 punto per QSO. Moltiplicatori: parchi del Wisconsin diversi lavorati (elenco dei 349 parchi POTA del Wisconsin in data/lists/wi_pota.csv: i parchi di altri stati non valgono; scrivi il parco sempre nella stessa forma, meglio con il trattino, es. US-5579, perché US5579 e US-5579 contano come due valori). Chi opera da più parchi del Wisconsin aggiunge a mano ogni parco da cui ha fatto almeno 10 QSO. Punteggio = QSO × parchi WI. Potenza: nei parchi 100 W (QRP 5 W), altrove limite legale. Categorie: parco singolo trasmettitore, parco QRP, parco multi-trasmettitore, WI fuori parco, fuori dal Wisconsin. Log ADIF sulla pagina Logs di wipota.com entro la fine di settembre (nessun Cabrillo)."
+}

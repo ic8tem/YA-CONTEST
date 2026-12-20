@@ -1,0 +1,74 @@
+{
+ "id": "SMIRK",
+ "name": "SMIRK Contest (Six Meter International Radio Klub)",
+ "cabrillo": "SMIRK",
+ "sponsor": "SMIRK - Six Meter International Radio Klub",
+ "rulesUrl": "http://www.smirk.info/SMIRKContestRules2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "a giugno, sabato 00:00 UTC – domenica 24:00 UTC (2026: 20–21 giugno)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "mode",
+ "stationTypes": {
+  "SMIRK": {
+   "field": "nr",
+   "regex": "^\\d+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "locator4",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato (4 car.)"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr SMIRK",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "SMIRK"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "loc",
+   "label": "Quadrati",
+   "source": "locator4",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Solo 50 MHz, aperto a tutti. Scambio: quadrato a 4 caratteri più il numero SMIRK per i soci (il tuo in \"Club e numero socio\"). Ogni stazione una volta in fonia (qualsiasi modo voce), una in CW e una in digitale. Punti: 2 con chi passa un numero SMIRK, 1 senza. Moltiplicatori: quadrati diversi, una sola volta nel contest. Punteggio = punti × quadrati. Classi: Phone/CW, Digital o Mixed; singolo operatore, una radio, niente stazioni remote, ricevitori SDR in rete né ripetitori. Log con foglio riepilogativo obbligatorio (senza è squalifica) a smirk@currently.com o per posta entro un mese (2026: 20 luglio). Il regolamento non prevede il Cabrillo né un nome ufficiale (log ADIF per uso personale)."
+}

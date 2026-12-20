@@ -1,0 +1,82 @@
+{
+ "id": "SBMS2G",
+ "name": "SBMS 2.3 GHz and Up Contest and Club Challenge",
+ "cabrillo": "SBMS-2GHZ",
+ "sponsor": "San Bernardino Microwave Society (SBMS)",
+ "rulesUrl": "https://w6ife.com/Page/2GHzContest",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "weekend con la prima domenica di maggio, sabato 06:00 – domenica 23:59 ora locale, massimo 24 ore di attività (2026: 2–3 maggio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "DIGI"
+ ],
+ "bands": [
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "continents": [
+    "NA"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore (6 car.)"
+   }
+  ]
+ },
+ "distance": {
+  "method": "arrl",
+  "bandFactor": {
+   "13cm": 1,
+   "9cm": 1,
+   "6cm": 1,
+   "3cm": 1,
+   "1.2cm": 3,
+   "6mm": 6
+  }
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "my": "!NA"
+   },
+   "factor": 0
+  },
+  {
+   "when": {
+    "his": "!NA"
+   },
+   "factor": 0
+  }
+ ],
+ "pointAdds": [
+  {
+   "when": {
+    "my": "NA",
+    "his": "NA"
+   },
+   "points": 100
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "adif",
+ "notes": "Contest per stazioni del Nord America (le stazioni europee non partecipano: i QSO valgono 0). Tutte le bande da 2,3 GHz alla luce. Scambio: locatore a 6 caratteri. Punti = km interi tra i centri dei locatori a 6 caratteri (2,3, 3,4, 5,7 e 10 GHz ×1, 24 GHz ×3, da 47 GHz ×6) + 100 punti per ogni nominativo diverso per banda; il programma arrotonda i km invece di troncarli (al più 1 km di differenza per QSO) e conta 1 km sotto il chilometro (il regolamento: 0 km, ma i 100 punti valgono). Nessun moltiplicatore: punteggio = km + punti QSO. Si può ricollegare la stessa stazione sulla stessa banda se uno dei due si è spostato di almeno 16 km (il programma li segna doppi: valuta a mano). Bande oltre 47 GHz non gestite. Massimo 24 ore di attività sulle 42 (anche l'ascolto conta, gli spostamenti no; le pause vanno indicate nel log). Classifica individuale (anche per banda) e per club (somma dei soci). Log e foglio riepilogativo a n6vi@socal.rr.com (2026: entro le 00:00 UTC del 28 maggio); nessun Cabrillo ufficiale (log ADIF per uso personale)."
+}

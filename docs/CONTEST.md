@@ -6,6 +6,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 |---|---|---|---|---|
 | `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
 | `ARI-DX` | ARI International DX | CW/SSB/RTTY | nome e scambio verificati, punti da verificare | `ARIDX.json` |
+| `INORC` (log ADIF) | Contest INORC | CW | verificate | `INORC.json` |
 | `ARI-SEZ` | Contest delle Sezioni ARI HF | CW/SSB/RTTY | dal regolamento fornito | `ARISEZHF.json` |
 | `ARRL-10` | ARRL 10-Meter | CW/SSB | verificate | `ARRL10.json` |
 | `ARRL-160` | ARRL 160-Meter | CW | verificate | `ARRL160.json` |
@@ -50,6 +51,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | — (log EDI) | IAC - Italian Activity Contest | CW/SSB/FM/DIGI | verificate | `IAC.json` |
 | — (log ADIF) | IARU R1 50/70 MHz MGM | FT8/FT4/DIGI | verificate | `IARUR1MGM.json` |
 | — (log EDI) | IARU R1 50/70/145 MHz e UHF/µW (CW/SSB) | CW/SSB/FM | verificate | `IARUR1VHF.json` |
+| — (log EDI) | Contest Lazio 50/144/432 MHz (ARI Roma) | CW/SSB | verificate (regolamento 2021 + log reale) | `LAZIOVHF.json` |
 | — (log EDI) | Contest MQC 144 MHz | CW/SSB | verificate | `MQC144.json` |
 | — (log EDI) | Trofeo ARI 50 MHz | CW/SSB/FM | verificate | `TROFEOARI50.json` |
 | — (log EDI) | Trofeo ARI VHF-UHF-Microonde | CW/SSB/FM | verificate | `TROFEOARIVHF.json` |

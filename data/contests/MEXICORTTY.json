@@ -1,0 +1,102 @@
+{
+ "id": "MEXICORTTY",
+ "name": "México RTTY International Contest",
+ "cabrillo": "XE-RTTY",
+ "sponsor": "FMRE",
+ "rulesUrl": "https://rtty.fmre.mx/reglas/Rules_FMRE_RTTY_2026.pdf",
+ "rulesVersion": "2026 (28ª edizione) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dall'esempio su rtty.fmre.mx/cabrillo.html)",
+ "when": "primo weekend completo di febbraio, 12:00 sab – 23:59 dom UTC (36 h)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "XE": {
+   "countries": [
+    "XE"
+   ]
+  }
+ },
+ "sent": {
+  "XE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "XE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "state",
+    "kind": "state",
+    "label": "Stato XE",
+    "list": "mx_states"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "XE"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC"
+  },
+  {
+   "id": "state",
+   "source": "rcvd:state",
+   "per": "band",
+   "label": "Stato XE",
+   "when": {
+    "his": "XE"
+   }
+  }
+ ],
+ "notes": "Solo RTTY Baudot, 80-10 m senza WARC. XE passano RST + stato (32 sigle, CDMX compresa); gli altri RST + progressivo da 001. Punti: stesso paese 2, altro paese 3, qualunque stazione XE 4 (per un XE che lavora un XE il regolamento è ambiguo: qui 2). Moltiplicatori: stati messicani e paesi DXCC, una volta per banda. Cabrillo per e-mail a rtty@fmre.mx o upload su rtty.fmre.mx."
+}

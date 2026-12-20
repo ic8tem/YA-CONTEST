@@ -137,6 +137,9 @@ public sealed class DistanceRule
     public Dictionary<string, double> BandFactor { get; set; } = new();
     /// <summary>Punti per un QSO nello stesso quadrato grande (MGM 50/70: 50).</summary>
     public int? SameSquarePoints { get; set; }
+    /// <summary>Contest Lazio (ARI Roma): km × il coefficiente più alto tra le due stazioni
+    /// (Nord 1, Centro 2, Sud/Lazio/isole 4, estero 2).</summary>
+    public bool ItalianAreaFactor { get; set; }
 }
 
 public sealed class MultRule

@@ -1,0 +1,73 @@
+{
+ "id": "INORC",
+ "name": "Contest INORC (Biagio Venanzoni IK0PRH memorial)",
+ "cabrillo": "INORC",
+ "sponsor": "I.N.O.R.C. - Italian Naval Old Rhythmers Club",
+ "rulesUrl": "https://www.inorc.it/wp/2026/10/20/6087/",
+ "rulesVersion": "45ª edizione 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di dicembre (2026: 5–6 dicembre), sabato 1400Z – domenica 1359Z",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NAVAL": {
+   "field": "nr",
+   "regex": "[A-Z]"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Club+nr / Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "NAVAL"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "naval",
+   "source": "call",
+   "per": "contest",
+   "label": "Stazioni Naval",
+   "when": {
+    "his": "NAVAL"
+   }
+  }
+ ],
+ "logFormat": "adif",
+ "notes": "Solo CW manuale (vietata la trasmissione dal computer: usare il tasto). Soci INORC/MF/MARAC/RNARS passano RST + sigla del club e numero; gli indipendenti RST + progressivo. QSO con stazioni Naval 10 punti, con gli altri 1; ogni stazione Naval è un moltiplicatore una sola volta. Il /N in chiamata non va nel log. Log ADIF su hamlog.online o a contestmanager@inorc.it entro il 31 dicembre."
+}

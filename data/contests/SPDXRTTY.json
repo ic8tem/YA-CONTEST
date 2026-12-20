@@ -1,0 +1,122 @@
+{
+ "id": "SPDXRTTY",
+ "name": "SP DX RTTY Contest",
+ "cabrillo": "SPDX-RTTY",
+ "sponsor": "PK RVG / PZK",
+ "rulesUrl": "https://pkrvg.org/strona,spdxrttyen.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: SPDX-RTTY da contestlogchecker.com)",
+ "when": "quarto weekend completo di aprile, 12:00 sab – 12:00 dom UTC",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SP": {
+   "countries": [
+    "SP"
+   ]
+  },
+  "UA/EW": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "SP": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "SP": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "pov",
+    "kind": "province",
+    "label": "Powiat"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "UA/EW"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 10
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC",
+   "exclude": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
+  },
+  {
+   "id": "pov",
+   "source": "rcvd:pov",
+   "per": "band",
+   "label": "Powiat",
+   "when": {
+    "his": "SP"
+   }
+  }
+ ],
+ "score": "pointsTimesMultsTimesContinents",
+ "notes": "SP (prefissi 3Z, HF, SN, SO, SP, SQ) passano RST + sigla del powiat; gli altri RST + numero progressivo. Punti: stesso paese 2, stesso continente 5, altro continente 10; QSO con UA ed EW (Russia, Kaliningrad, Russia asiatica, Bielorussia) 0 punti e niente moltiplicatori. Moltiplicatori: paesi DXCC (SP compresa) e powiat per banda; punteggio = punti × (paesi + powiat) × continenti lavorati (max 6). L'elenco ufficiale dei powiat (pliki/POWIATY_OZNAKOWANIE.pdf) non è scaricabile: nessun controllo delle sigle."
+}

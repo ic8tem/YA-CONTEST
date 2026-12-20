@@ -102,4 +102,6 @@ public sealed class StationInfo
     public string Continent { get; set; } = "";
     public bool IsIsland { get; set; }
     public string IotaRef { get; set; } = "";
+    /// <summary>Sigla del club e numero di socio per i contest di club (es. "INORC 123", "MF 456").</summary>
+    public string MemberNr { get; set; } = "";
 }

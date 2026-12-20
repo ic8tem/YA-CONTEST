@@ -1,0 +1,135 @@
+{
+ "id": "9ADX",
+ "name": "9A DX Contest",
+ "cabrillo": "9A-DX",
+ "sponsor": "HRS (Hrvatski radioamaterski savez)",
+ "rulesUrl": "http://9adx-contest.com/",
+ "rulesVersion": "DA VERIFICARE · sito ufficiale 9adx-contest.com non raggiungibile il 2026-12-20; date, bande, modi, scambio e nome Cabrillo dalla scheda DXZone (aggiornata 01-12-2026), punti e moltiplicatori da memoria",
+ "when": "terzo weekend completo di dicembre, 14:00 sab – 14:00 dom UTC",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "9A": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "ituzone"
+  ]
+ },
+ "rcvd": {
+  "9A": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "county",
+    "kind": "province",
+    "label": "Contea 9A"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "ituzone",
+    "label": "Zona ITU"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "9A",
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "his": "9A"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese DXCC/WAE"
+  },
+  {
+   "id": "county",
+   "source": "rcvd:county",
+   "per": "band",
+   "label": "Contea 9A",
+   "when": {
+    "his": "9A"
+   }
+  }
+ ],
+ "notes": "DA VERIFICARE sul regolamento ufficiale (9adx-contest.com, non raggiungibile da qui). Verificati solo date, bande, CW/SSB, scambio (9A: RS(T) + contea; altri: RS(T) + zona ITU) e nome Cabrillo 9A-DX. Punti (9A 10/6, altri continenti 6/3, stesso continente 2/1 su 160-40 / 20-10 m), moltiplicatori (paesi DXCC/WAE e contee 9A per banda) e doppio per banda e modo sono da controllare."
+}

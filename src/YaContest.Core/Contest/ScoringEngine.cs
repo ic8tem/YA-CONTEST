@@ -204,11 +204,37 @@ public sealed class ScoringEngine
                 default: pts = x.Q.DistanceKm; break;
             }
             if (Def.Distance.BandFactor.TryGetValue(x.Q.Band, out var bf)) pts *= bf;
+            if (Def.Distance.ItalianAreaFactor)
+                pts *= Math.Max(AreaFactor(Me.Call, Me.Province), AreaFactor(x.Q.Call, Field(x, "province")));
             return (int)Math.Round(pts);
         }
         foreach (var r in Def.Points)
             if (Match(r.When, x)) return r.Points;
         return 0;
+    }
+
+    static readonly HashSet<string> Umbria = new(StringComparer.OrdinalIgnoreCase) { "PG", "TR" };
+
+    /// <summary>Coefficiente di zona del Contest Lazio: I1-IX1-I2-I3-IN3-IV3-I4 = 1; I5-I6-IØ Umbria = 2;
+    /// I7-I8-IT9-ISØ-IØ Lazio = 4; estero = 2. Con /n conta l'area indicata.</summary>
+    double AreaFactor(string call, string province)
+    {
+        var c = (call ?? "").ToUpperInvariant();
+        var m = _cty?.Lookup(c);
+        var pfx = m?.Entity.MainPrefix ?? "";
+        if (pfx is not ("I" or "IS" or "IT9" or "IG9")) return 2;
+        if (pfx is "IS" or "IT9" or "IG9") return 4;
+        char d = default;
+        foreach (var part in c.Split('/').Skip(1)) if (part.Length == 1 && char.IsDigit(part[0])) d = part[0];
+        if (d == default) d = CtyDat.EffectiveCall(c).FirstOrDefault(char.IsDigit);
+        return d switch
+        {
+            '1' or '2' or '3' or '4' => 1,
+            '5' or '6' => 2,
+            '7' or '8' or '9' => 4,
+            '0' => Umbria.Contains(province ?? "") ? 2 : 4,
+            _ => 2,
+        };
     }
 
     IEnumerable<(MultRule Rule, string Value)> MultValues(Ctx x)
@@ -235,6 +261,7 @@ public sealed class ScoringEngine
             case "waeDxcc": return x.Q.Country;   // include le entità WAE (*IG9, *4U1V, ...)
             case "continent": return x.Q.Continent;
             case "wpx": return Wpx.Prefix(x.Q.Call);
+            case "call": return CtyDat.EffectiveCall(x.Q.Call).ToUpperInvariant();   // ogni stazione è un moltiplicatore (es. INORC)
             case "locator4":
                 var l = Field(x, "locator"); if (l.Length == 0) l = Field(x, "locator4");
                 return l.Length >= 4 && Locator.IsValid(l[..4]) ? l[..4] : "";
@@ -420,6 +447,7 @@ public sealed class ScoringEngine
                 "section" or "state" => Me.Section,
                 "power" => Me.PowerW >= 1000 ? "1K" : ((int)Me.PowerW).ToString(),
                 "iota" => Me.IotaRef,
+                "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
                 _ when s.StartsWith("text:") => s[5..],
                 _ => "",
             });

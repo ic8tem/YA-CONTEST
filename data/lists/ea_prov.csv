@@ -1,0 +1,57 @@
+# Province spagnole (52) usate nei contest URE (EA RTTY, S.M. El Rey de España CW/SSB, ...),
+# dall'elenco "SPANISH PROVINCE" dei regolamenti su concursos.ure.es (verificato il 2026-12-20).
+# SMR: sigla passata solo dalla stazione speciale di S.M. il Re (EF0F) nei contest S.M. El Rey de España.
+sigla;nome;area
+AV;Ávila;EA1
+BU;Burgos;EA1
+C;A Coruña;EA1
+LE;León;EA1
+LO;La Rioja;EA1
+LU;Lugo;EA1
+O;Asturias;EA1
+OU;Ourense;EA1
+P;Palencia;EA1
+PO;Pontevedra;EA1
+S;Cantabria;EA1
+SA;Salamanca;EA1
+SG;Segovia;EA1
+SO;Soria;EA1
+VA;Valladolid;EA1
+ZA;Zamora;EA1
+BI;Bizkaia;EA2
+HU;Huesca;EA2
+NA;Navarra;EA2
+SS;Gipuzkoa;EA2
+TE;Teruel;EA2
+VI;Álava;EA2
+Z;Zaragoza;EA2
+B;Barcelona;EA3
+GI;Girona;EA3
+L;Lleida;EA3
+T;Tarragona;EA3
+BA;Badajoz;EA4
+CC;Cáceres;EA4
+CR;Ciudad Real;EA4
+CU;Cuenca;EA4
+GU;Guadalajara;EA4
+M;Madrid;EA4
+TO;Toledo;EA4
+A;Alicante;EA5
+AB;Albacete;EA5
+CS;Castellón;EA5
+MU;Murcia;EA5
+V;Valencia;EA5
+IB;Illes Balears;EA6
+AL;Almería;EA7
+CA;Cádiz;EA7
+CO;Córdoba;EA7
+GR;Granada;EA7
+H;Huelva;EA7
+J;Jaén;EA7
+MA;Málaga;EA7
+SE;Sevilla;EA7
+GC;Las Palmas;EA8
+TF;Santa Cruz de Tenerife;EA8
+CE;Ceuta;EA9
+ML;Melilla;EA9
+SMR;S.M. El Rey de España (EF0F, solo contest S.M. El Rey);EF0F

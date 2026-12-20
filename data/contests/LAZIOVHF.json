@@ -1,0 +1,60 @@
+{
+ "id": "LAZIOVHF",
+ "name": "Contest Lazio 50/144/432 MHz",
+ "cabrillo": "LAZIO",
+ "sponsor": "ARI Roma",
+ "rulesUrl": "https://www.ariroma.it/wp/wp-content/uploads/2021/04/Regolamento-Contest-Lazio-144-MHz-2021.pdf",
+ "rulesVersion": "regolamento 144 MHz 2021 (ARI Roma) · letto il 2026-12-20; verificato sul punteggio del log EDI Lazio dell'utente (×4)",
+ "when": "tornate separate a 50, 144 e 432 MHz (es. 144 MHz: 25 aprile 2021, 0800–1200 UTC)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator",
+   "province"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Prov.",
+    "list": "it_prov",
+    "optional": true
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari",
+  "italianAreaFactor": true
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Punti = QRB in km × il coefficiente più alto tra le due stazioni: Nord (I1, IX1, I2, I3, IN3, IV3, I4) ×1, Centro (I5, I6, IØ Umbria) ×2, Sud e Lazio (I7, I8, IT9, ISØ, IØ Lazio) ×4, estero ×2. Una stazione una sola volta (SSB o CW), niente modi digitali. Scambio RS(T) + progressivo + locatore a 6 caratteri + provincia (gli stranieri non la passano). Log EDI con la provincia in testata; soci ARI del Lazio indicano la Sezione."
+}

@@ -69,6 +69,28 @@ public class ScoringTests
         Assert.Equal(6 * 3, r.Score);
     }
 
+    [Fact] public void Inorc_NavalPointsAndMults()
+    {
+        var e = new ScoringEngine(Def("INORC"), new StationInfo { Call = "IK8ABC", MemberNr = "INORC 123" }, Cty);
+        Assert.Equal("599 INORC 123", e.SentExchange(5, Mode.CW));
+        var r = e.Score(new[] { Q("I0ABC", "40", Mode.CW, "599", "INORC 45"), Q("I0ABC", "20", Mode.CW, "599", "INORC 45"), Q("DL1ABC", "40", Mode.CW, "599", "MF 12"), Q("K1AR", "20", Mode.CW, "599", "017") });
+        Assert.Equal(10 + 10 + 10 + 1, r.Points);
+        Assert.Equal(2, r.Mults);   // I0ABC una volta sola, DL1ABC
+    }
+
+    [Fact] public void Lazio_AreaFactor()
+    {
+        var e = new ScoringEngine(Def("LAZIOVHF"), new StationInfo { Call = "IC8TEM", Locator = "JN70DS", Province = "NA" }, Cty);
+        var a = e.Score(new[] { Q("I4ABC", "2", Mode.SSB, "59", "001", "JN54AB", "BO") });
+        var km = a.Points / 4;   // Sud ×4 vale anche verso il Nord (si prende il coefficiente più alto)
+        Assert.Equal(km * 4, a.Points);
+        var n = new ScoringEngine(Def("LAZIOVHF"), new StationInfo { Call = "I4XYZ", Locator = "JN54AB", Province = "BO" }, Cty);
+        Assert.Equal(km * 1, n.Score(new[] { Q("I2ABC", "2", Mode.SSB, "59", "001", "JN70DS", "MI") }).Points);   // Nord-Nord ×1
+        Assert.Equal(km * 2, n.Score(new[] { Q("I0ABC", "2", Mode.SSB, "59", "001", "JN70DS", "PG") }).Points);   // IØ Umbria ×2
+        Assert.Equal(km * 4, n.Score(new[] { Q("I0ABC", "2", Mode.SSB, "59", "001", "JN70DS", "RM") }).Points);   // IØ Lazio ×4
+        Assert.Equal(km * 2, n.Score(new[] { Q("9A1A", "2", Mode.SSB, "59", "001", "JN70DS", "") }).Points);      // estero ×2
+    }
+
     [Fact] public void Wpx_LowBandDoubling()
     {
         var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);

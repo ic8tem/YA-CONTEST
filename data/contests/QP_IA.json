@@ -1,0 +1,134 @@
+{
+ "id": "QP_IA",
+ "name": "Iowa QSO Party (IAQP)",
+ "cabrillo": "IAQP",
+ "sponsor": "Story County Amateur Radio Club (W0YL)",
+ "rulesUrl": "https://w0yl.com/IAQP",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di settembre, 14:00Z – 02:00Z (2026: 19 settembre; 2027: 18 settembre)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADM|ADR|ALL|APP|AUD|BEN|BKH|BNV|BOO|BRE|BTL|BUC|CAL|CAR|CAS|CED|CEG|CHE|CHI|CLA|CLN|CLR|CLT|CRF|DAL|DAV|DEC|DEL|DIC|DSM|DUB|EMM|FAY|FLO|FRA|FRE|GRE|GRU|GUT|HAM|HAN|HDN|HEN|HOW|HRS|HUM|IDA|IOW|JAC|JAS|JEF|JOH|JON|KEO|KOS|LEE|LIN|LOU|LUC|LYN|MAD|MAH|MIL|MIT|MNA|MOE|MRN|MSL|MTG|MUS|OBR|OSC|PAG|PLA|PLY|POC|POL|POT|POW|RIN|SAC|SCO|SHE|SIO|STR|TAM|TAY|UNI|VAN|WAP|WAR|WAS|WAY|WEB|WNB|WNS|WOO|WOR|WRI)$",
+   "myStates": [
+    "IA"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ia"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato IA",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 3 lettere (IA), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW e digitale (FT8/FT4 non ammessi: non passano lo scambio); ogni stazione una volta per banda e modo. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori una volta sola: fuori IA le 99 contee; stazioni IA contee + stati (IA compreso) + province; i DX valgono solo punti. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori IA non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea (si rilavorano). Nome Cabrillo IAQP dal modello Cabrillo degli organizzatori (iaqp-cab-tpl-2021-05-19.txt)."
+}

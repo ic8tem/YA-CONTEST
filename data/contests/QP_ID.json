@@ -1,0 +1,133 @@
+{
+ "id": "QP_ID",
+ "name": "Idaho QSO Party (IDQP)",
+ "cabrillo": "ID-QSO-PARTY",
+ "sponsor": "Idaho QSO Party",
+ "rulesUrl": "https://www.idahoqsoparty.org/rules.htm",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend completo di marzo: 16:00Z sabato – 03:59Z domenica e 14:00Z – 01:59Z lunedì",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADA|ADM|BAN|BEA|BEN|BIN|BLA|BNR|BNV|BOI|BOU|BUT|CAM|CAN|CAR|CAS|CLA|CLE|CUS|ELM|FRA|FRE|GEM|GOO|IDA|JEF|JER|KOO|LAT|LEM|LEW|LIN|MAD|MIN|NEZ|ONE|OWY|PAY|POW|SHO|TET|TWI|VAL|WAS)$",
+   "myStates": [
+    "ID"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "province"
+  ],
+  "W/VE": [
+   "state"
+  ],
+  "*": [
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_id"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato ID",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: contea a 3 lettere (ID), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX; qui \"I\"); l’RST non fa più parte dello scambio. 1 punto in fonia, 2 in CW e digitale (niente FT8); ogni stazione una volta per banda e modo. 160–10 m senza WARC. Fuori ID: moltiplicatori le 44 contee, una volta per modo. Stazioni ID: stati (ID compreso) + province + DXCC, una volta per modo (le contee non contano). Il regolamento dice anche che \"tutti i QSO QRP valgono 5 punti\" e parla di un \"Mode multiplier\" senza definirlo: non modellati (DA VERIFICARE). Non modellati: mobili che cambiano contea, confini di contea (2 QSO e 2 moltiplicatori), bonus per le contee dormienti. Nome Cabrillo non indicato: nome standard WWROF."
+}

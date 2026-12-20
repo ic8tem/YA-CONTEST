@@ -1,0 +1,146 @@
+{
+ "id": "QP_ON",
+ "name": "Ontario QSO Party (OQP)",
+ "cabrillo": "ON-QSO-PARTY",
+ "sponsor": "Contest Club Ontario (CCO)",
+ "rulesUrl": "https://va3cco.com/oqp/rules.htm",
+ "rulesVersion": "2026 (agg. 01-03-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend completo di aprile: 18:00Z sabato – 03:00Z domenica e 12:00Z – 20:00Z domenica (2026: 18–19 aprile)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ALG|BFD|BRA|BRU|CHK|COC|DUF|DUR|ELG|ESX|FRO|GRY|HAL|HAM|HAS|HLB|HTN|HUR|KAW|KEN|LAM|LAN|LGR|LXA|MAN|MSX|MUS|NFK|NIA|NIP|NOR|OTT|OXF|PED|PEL|PER|PET|PRU|PSD|RAI|REN|SDG|SIM|SUD|TBY|TIM|TOR|WAT|WEL|YRK)$",
+   "myStates": [
+    "ON",
+    "ONE",
+    "ONN",
+    "ONS",
+    "GH"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  },
+  "CLUB": {
+   "callSuffixes": [
+    "VA3CCO",
+    "VE3CCO",
+    "VE3ODX",
+    "VE3RHQ",
+    "VA3RAC"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Prov./Stato/DX",
+    "list": "qp_on"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ],
+    "his": "IN&CLUB"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea ON",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Prov./Stato",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RST + sigla della contea (ON), provincia/stato o paese DXCC (gli altri; qui \"I\", anche \"DX\" è accettato). 2 punti per QSO in fonia e in CW, una volta per banda e modo; 10 punti con le stazioni club VA3CCO, VE3CCO, VE3ODX, VE3RHQ e VA3RAC. Fuori ON si lavorano solo stazioni ON. Moltiplicatori per banda: le 50 contee per tutti; le stazioni ON anche province, stati (+ DC) e DXCC. Non modellati: mobili/rover che cambiano area (si rilavorano), stazioni su confine di contea (un QSO per contea), bonus 300 punti per area attivata dai mobili. Log entro un mese. Nome Cabrillo non indicato: nome standard WWROF."
+}

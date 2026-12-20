@@ -1,0 +1,134 @@
+{
+ "id": "QP_MS",
+ "name": "Mississippi QSO Party (MSQP)",
+ "cabrillo": "MS-QSO-PARTY",
+ "sponsor": "Vicksburg Amateur Radio Club (ARRL Mississippi Section)",
+ "rulesUrl": "https://arrlmiss.org/wp-content/uploads/2025/12/2026-MS-QSO-PARTY-RULES-FINAL.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "inizio aprile, sabato 14:00Z – 02:00Z (2026: 4 aprile)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADA|ALC|AMI|ATT|BEN|BOL|CAL|CAR|CHI|CHO|CLA|CLB|CLK|COA|COP|COV|DES|FOR|FRA|GEO|GRE|GRN|HAN|HAR|HIN|HOL|HUM|ISS|ITA|JAC|JAS|JDV|JEF|JON|KEM|LAF|LAM|LAU|LAW|LEA|LEE|LEF|LIN|LOW|MAD|MAR|MGY|MON|MRN|NES|NEW|NOX|OKT|PAN|PEA|PER|PIK|PON|PRE|QUI|RAN|SCO|SHA|SIM|SMI|STO|SUN|TAL|TAT|TIP|TIS|TUN|UNI|WAL|WAR|WAS|WAY|WEB|WIL|WIN|YAL|YAZ)$",
+   "myStates": [
+    "MS"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ms"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea (MS), stato/provincia (W/VE), paese (DX; qui \"I\"); in FT4/FT8 si scambia il quadrato. 1 punto in SSB, 2 in CW, RTTY e FT4/FT8; ogni stazione una volta per banda e modo. Moltiplicatori una volta sola: fuori MS le 82 contee (+ i 9 quadrati MS lavorati in FT4/FT8: non modellati); stazioni MS contee + 49 stati + 13 province + DXCC (+ quadrati FT diviso 4: non modellati). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori MS non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili (punteggio come somma per contea). Log entro il 30 aprile a W5XX. Nome Cabrillo non indicato: nome standard WWROF."
+}

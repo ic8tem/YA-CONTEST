@@ -1,0 +1,134 @@
+{
+ "id": "QP_KY",
+ "name": "Kentucky QSO Party (KYQP)",
+ "cabrillo": "KY-QSO-PARTY",
+ "sponsor": "Kentucky Contest Group",
+ "rulesUrl": "https://kyqsoparty.org/rules/",
+ "rulesVersion": "2027 (bozza pubblicata dagli organizzatori) · verificato il 2026-12-20",
+ "when": "inizio giugno, sabato 13:00Z – 01:00Z (2027: 5 giugno; orario di inizio ancora in discussione)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADA|ALL|AND|BAL|BAR|BAT|BEL|BOL|BOO|BOU|BOY|BRA|BRE|BRK|BUL|BUT|CAE|CAL|CAM|CAS|CAW|CHR|CLA|CLI|CLY|CRI|CRL|CTR|CUM|DAV|EDM|ELL|EST|FAY|FLE|FLO|FRA|FUL|GAL|GAR|GRE|GRP|GRT|GRV|GRY|HAN|HAR|HEN|HIC|HNY|HOP|HRL|HRT|HSN|JAC|JEF|JES|JOH|KEN|KNT|KNX|LAR|LAU|LAW|LEE|LES|LET|LEW|LIN|LIV|LOG|LYO|MAD|MAG|MAR|MAS|MAT|MCC|MCL|MCY|MEA|MEN|MER|MET|MON|MOR|MOT|MSL|MUH|NEL|NIC|OHI|OLD|OWE|OWS|PEN|PER|PIK|POW|PUL|ROB|ROC|ROW|RUS|SCO|SHE|SIM|SPE|TAY|TOD|TRI|TRM|UNI|WAR|WAS|WAY|WEB|WHI|WOL|WOO)$",
+   "myStates": [
+    "KY"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ky"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "bonus_k4kcg",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^K4KCG$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "powerScoreFactor": {
+  "QRP": 3,
+  "LOW": 2
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 3 lettere (KY), stato (USA), provincia (Canada), \"DX\". 1 punto in fonia, 2 in CW; niente digitali; ogni stazione una volta per banda e modo. I QSO tra stazioni fuori KY non valgono. Moltiplicatori: le 120 contee (una volta sola: il regolamento non dice per banda o modo); stazioni KY anche stati (con DC) e province; i DX valgono solo punti. Punteggio = punti × moltiplicatori × fattore di potenza (×2 fino a 100 W, ×3 fino a 5 W) + 100 punti per ogni QSO con K4KCG (per banda e modo) + 100 per il log Cabrillo inviato in linea (non modellato). Regolamento 2027 in BOZZA: DA VERIFICARE prima della gara. Non modellati: mobili/expedition che cambiano contea, confini di contea (es. \"SCO/FAY\": due QSO). Nome Cabrillo non indicato: nome standard WWROF."
+}

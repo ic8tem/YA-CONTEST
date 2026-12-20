@@ -1,0 +1,197 @@
+{
+ "id": "QP_NC",
+ "name": "North Carolina QSO Party (NCQP)",
+ "cabrillo": "NC-QSO-PARTY",
+ "sponsor": "North Carolina QSO Party Committee (RARS)",
+ "rulesUrl": "https://ncqsoparty.org/rules/",
+ "rulesVersion": "2027 (agg. 07-11-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultima domenica di febbraio, 15:00Z – 01:00Z (2027: 28 febbraio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ALA|ALE|ALL|ANS|ASH|AVE|BEA|BER|BLA|BRU|BUN|BUR|CAB|CAL|CAM|CAR|CAS|CAT|CHA|CHE|CHO|CLA|CLE|COL|CRA|CUM|CUR|DAR|DAV|DUP|DUR|DVD|EDG|FOR|FRA|GAS|GAT|GRA|GRE|GRM|GUI|HAL|HAR|HAY|HEN|HER|HOK|HYD|IRE|JAC|JOH|JON|LEE|LEN|LIN|MAC|MAD|MAR|MCD|MEC|MIT|MON|MOO|NAS|NEW|NOR|ONS|ORA|PAM|PAS|PEN|PEQ|PER|PIT|POL|RAN|RIC|ROB|ROC|ROW|RUT|SAM|SCO|STA|STO|SUR|SWA|TRA|TYR|UNI|VAN|WAK|WAR|WAS|WAT|WAY|WIL|WLK|YAD|YAN)$",
+   "myStates": [
+    "NC"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "province"
+  ],
+  "W/VE": [
+   "state"
+  ],
+  "*": [
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_nc"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "DIG"
+    ]
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  },
+  {
+   "id": "bonus_n4h",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N4H$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_n4i",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N4I$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_n4k",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N4K$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_n4e",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N4E$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_n4n",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N4N$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_n4c",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N4C$",
+   "bonusPoints": 50,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: contea (NC), stato/provincia o \"DX\" (gli altri); il rapporto è facoltativo. 2 punti in fonia, 3 in CW, 5 in digitale (FT8/FT4 esclusi: hanno una gara a parte, il Weak Signal Showcase); ogni stazione una volta per banda e modo. 80–10 m, 6 e 2 m (niente 160 e WARC). Fuori NC si lavorano solo stazioni NC; moltiplicatori le 100 contee, una volta sola. Stazioni NC: contee + 49 stati + DC + 13 province + 1 DX (la propria contea conta anche senza QSO: non modellato). Bonus dopo i moltiplicatori: 50 punti per ciascuna stazione 1×1 dello \"Spelling Bee\" 2027 (N4H, N4I, N4K, N4E, N4N, N4C), +200 per tutte e sei (non modellato); 100 punti per contea dei mobili/portatili NC (non modellato). Non modellati: mobili/portatili che cambiano contea, confini di contea. Le stazioni 1×1 cambiano ogni anno: aggiornare le regole \"bonus_*\". Nome Cabrillo non indicato: nome standard WWROF."
+}

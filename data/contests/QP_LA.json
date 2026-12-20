@@ -1,0 +1,143 @@
+{
+ "id": "QP_LA",
+ "name": "Louisiana QSO Party (LAQP)",
+ "cabrillo": "LA-QSO-PARTY",
+ "sponsor": "Louisiana Contest Club",
+ "rulesUrl": "https://laqp.louisianacontestclub.org/laqso-rules-htm/",
+ "rulesVersion": "regolamento pubblicato (date dell’edizione 2025) · verificato il 2026-12-20",
+ "when": "inizio aprile, 14:00Z sabato – 02:00Z domenica (2025: 5–6 aprile)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ACAD|ALLE|ASCE|ASSU|AVOY|BEAU|BIEN|BOSS|CADD|CALC|CALD|CAME|CATA|CLAI|CONC|DESO|ECAR|EFEL|EVAN|FRAN|GRAN|IBER|IBVL|JACK|JEFF|JFDV|LAFA|LAFO|LASA|LINC|LIVI|MADI|MORE|NATC|ORLE|OUAC|PLAQ|RAPI|REDR|RICH|SABI|SBND|SCHL|SHEL|SJAM|SLAN|SMAR|STAM|TANG|TENS|TERR|UNIO|VERM|VERN|WASH|WCAR|WEBS|WFEL|WINN|EBR|PCP|SJB|SMT|WBR)$",
+   "myStates": [
+    "LA"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Parrocchia/Stato/DX",
+    "list": "qp_la"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Parrocchia",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_n5lcc",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^N5LCC$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + parrocchia (LA), stato/provincia/paese (gli altri; qui \"I\" non è previsto: si invia il paese). 2 punti in fonia, 4 in CW e digitale. Fuori LA si lavorano solo stazioni LA; moltiplicatori le 64 parrocchie per banda e modo. Stazioni LA: parrocchie + stati (LA esclusa) + 13 province + DXCC, per banda e modo. Bonus 100 punti una volta sola per N5LCC. Approssimazione: CW e digitale sono lo stesso \"modo\" (un solo QSO e un solo moltiplicatore per banda), qui sono separati. Non modellati: rover che cambiano parrocchia, linee di parrocchia, 50 punti per parrocchia dei rover. Il regolamento in linea riporta ancora le date del 2025 (DA VERIFICARE per l’anno in corso). Nome Cabrillo non indicato: nome standard WWROF."
+}

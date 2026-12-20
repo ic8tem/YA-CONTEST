@@ -1,0 +1,152 @@
+{
+ "id": "QP_VA",
+ "name": "Virginia QSO Party (VQP)",
+ "cabrillo": "VA-QSO-PARTY",
+ "sponsor": "Sterling Park Amateur Radio Club (SPARC)",
+ "rulesUrl": "https://www.qsl.net/sterling/VA_QSO_Party/2027_VQP/2027_VAQP_Rules.pdf",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend di marzo: 14:00Z sabato – 04:00Z domenica e 12:00Z – 24:00Z domenica (2027: 20–21 marzo)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ACC|ALB|ALL|ALX|AME|AMH|APP|ARL|AUG|BAT|BCH|BED|BHM|BLA|BOT|BRU|BRX|BVX|CAM|CCY|CHA|CHE|CHX|CLA|CLN|COX|CPX|CRA|CRL|CUL|CUM|CVX|DAX|DIC|DIN|EMX|ESS|FAU|FBX|FCX|FFX|FLO|FLU|FRA|FRE|FRX|FXX|GAX|GIL|GLO|GOO|GRA|GRN|GVL|HAL|HAN|HAX|HBX|HCO|HIG|HOX|HRY|IOW|JAM|KGE|KQN|KWM|LAN|LDN|LEE|LEX|LSA|LUN|LYX|MAD|MAT|MAX|MEC|MID|MON|MPX|MVX|NEL|NEW|NFX|NHA|NNX|NOT|NRX|NUM|ORG|PAG|PAT|PBX|PIT|POW|POX|PQX|PRE|PRG|PRW|PUL|RAP|RAX|RBR|RHM|RIC|RIX|ROA|ROX|RUS|SAX|SCO|SHA|SHE|SMY|SPO|STA|STX|SUR|SUS|SUX|TAZ|VBX|WAR|WAS|WAX|WES|WIS|WIX|WMX|WYT|YOR)$",
+   "myStates": [
+    "VA"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  },
+  "MOB": {
+   "callSuffixes": [
+    "/M",
+    "/R",
+    "/E"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "serial",
+   "province"
+  ],
+  "W/VE": [
+   "serial",
+   "state"
+  ],
+  "*": [
+   "serial",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/città/Stato/DX",
+    "list": "qp_va"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH",
+     "DIG"
+    ],
+    "his": "IN&MOB"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea/città VA",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: progressivo + contea o città indipendente a 3 lettere (VA), stato/provincia o \"DX\" (gli altri). 1 punto in fonia, 2 in CW e digitale, 3 con i mobili/expedition/rover VA (riconosciuti qui dal suffisso /M, /R o /E del nominativo: il regolamento chiede \"il suffisso appropriato\" senza elencarlo, DA VERIFICARE). Ogni stazione fissa una volta per banda e modo. Fuori VA si lavorano solo stazioni VA; moltiplicatori le 95 contee e 38 città indipendenti, una volta sola. Stazioni VA: contee e città + stati (VA esclusa) + province + entità DXCC. Non modellati: mobili/rover/expedition che cambiano contea (si rilavorano), bonus 100 punti per contea dei mobili VA, moltiplicatore delle contee attivate con 10 stazioni. Nome Cabrillo non indicato: nome standard WWROF."
+}

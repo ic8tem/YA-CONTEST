@@ -1,0 +1,154 @@
+{
+ "id": "QP_VT",
+ "name": "Vermont QSO Party",
+ "cabrillo": "VT-QSO-PARTY",
+ "sponsor": "Radio Amateurs of Northern Vermont (RANV)",
+ "rulesUrl": "https://www.ranv.org/vtqso.html",
+ "rulesVersion": "2027 (pagina del 30-10-2026 e regolamento vtqso.doc) · verificato il 2026-12-20",
+ "when": "primo weekend completo di febbraio, 48 ore: 00:00Z sabato – 24:00Z domenica (2027: 6–7 febbraio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADD|BEN|CAL|CHI|ESS|FRA|GRA|LAM|ORA|ORL|RUT|WAS|WNH|WNS)$",
+   "myStates": [
+    "VT"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_vt"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "club",
+   "label": "Stazione club",
+   "source": "call",
+   "per": "mode",
+   "when": {
+    "his": "IN"
+   },
+   "regex": "^W1NVT$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "powerScoreFactor": {
+  "QRP": 2,
+  "LOW": 1.5
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RST + contea a 3 lettere (VT), RST + stato/provincia (W/VE), solo RST (DX). 1 punto in fonia, 2 in RTTY e nei modi WSJT (FT8/FT4: un solo modo, si scambia il quadrato), 3 in CW. Fuori VT si lavorano solo stazioni VT; moltiplicatori una volta per modo: le 14 contee + la stazione club 2027 W1NVT (+ quadrati VT in FT8/FT4, massimo 5: non modellati). Stazioni VT: 50 stati + 13 province + DXCC + contee + W1NVT, per modo (+ quadrati FT8/FT4 diviso 3: non modellati). Fattore di potenza: ×2 sotto 5 W, ×1,5 fino a 150 W (qui fino a 100 W). Non modellati: mobili su confine di contea (due QSO). Log Cabrillo (FT8/FT4 in ADIF) su vtqp.contesting.com entro 2 settimane. Nome Cabrillo non indicato: nome standard WWROF."
+}

@@ -86,5 +86,6 @@
    "per": "bandmode",
    "label": "IOTA"
   }
- ]
+ ],
+ "notes": "RSGB (annuncio del 4 marzo 2022, ancora nel regolamento 2026): i log delle stazioni della Federazione Russa e della Bielorussia sono trattati come check log; i QSO con loro restano validi per gli altri."
 }

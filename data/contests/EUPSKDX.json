@@ -125,5 +125,43 @@
   "PSK": "PM",
   "DIGI": "PM"
  },
- "notes": "Solo BPSK63, 24 ore, solo single-op (SO-100 ≤100 W, SO-005 ≤5 W; indicare la potenza nel Cabrillo). Europei: RST + codice EU Area senza spazi né punti (es. 599 NOTMSE; per l'Italia es. ITLIGE = Genova; scrivilo in Stazione › Sezione), elenco EPC in data/lists/eupsk_areas.csv; gli altri RST + progressivo da 001. Punti: stesso DXCC 1, stesso continente 2, altro continente 3; per i non europei i QSO con europei valgono 5. /MM 3 punti e nessun moltiplicatore. Moltiplicatori per banda: EU Area + paesi DXCC. Punteggio: punti × (EU Area + DXCC). Cabrillo: CONTEST: EU-PSK-DX, modo PM; upload su ua9qcq.com entro 5 giorni."
+ "notes": "Solo BPSK63, 24 ore, solo single-op (SO-100 ≤100 W, SO-005 ≤5 W; indicare la potenza nel Cabrillo). Europei: RST + codice EU Area senza spazi né punti (es. 599 NOTMSE; per l'Italia es. ITLIGE = Genova; scrivilo in Stazione › Sezione), elenco EPC in data/lists/eupsk_areas.csv; gli altri RST + progressivo da 001. Punti: stesso DXCC 1, stesso continente 2, altro continente 3; per i non europei i QSO con europei valgono 5. /MM 3 punti e nessun moltiplicatore. Moltiplicatori per banda: EU Area + paesi DXCC. Punteggio: punti × (EU Area + DXCC). Cabrillo: CONTEST: EU-PSK-DX, modo PM; upload su ua9qcq.com entro 5 giorni.",
+ "rules": {
+  "source": "European PSK DX Contest Rules (EPC, edizioni 2025-2029), https://eupsk.club/eupskdx/eupskdxrules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-100",
+    "label": "Singolo operatore fino a 100 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Solo singolo operatore: un solo segnale alla volta, cambi di banda liberi; il regolamento chiede di operare per tutte le 24 ore. Indicare la potenza in watt nel Cabrillo (senza potenza: SO-100). Classifiche separate EU e DX."
+   },
+   {
+    "id": "SO-005",
+    "label": "Singolo operatore fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Solo singolo operatore: un solo segnale alla volta, cambi di banda liberi; il regolamento chiede di operare per tutte le 24 ore. Indicare la potenza in watt nel Cabrillo (senza potenza: SO-100). Classifiche separate EU e DX."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ua9qcq.com/submit_log.php",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, file NOMINATIVO.cbr; CONTEST: EU-PSK-DX, modo PM. Codice EU Area senza spazi né punti (formato errato = squalifica). Cluster ammessi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

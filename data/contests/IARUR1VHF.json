@@ -54,6 +54,59 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Regole comuni IARU R1 per i contest 50 MHz (3° sabato di giugno), 70 MHz (3° sabato di luglio), 145 MHz (1° sabato di settembre) e UHF/microonde (1° sabato di ottobre), dalle 14:00 UTC di sabato alle 14:00 UTC di domenica. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore completo di 6 caratteri (59003 JO20DB). Ogni stazione una volta per banda; QSO via ripetitore o EME non validi. Punti: 1 per km (distanza tra i centri dei locatori, fattore 111,2 km/grado, troncata + 1); nessun moltiplicatore, punteggio = somma dei km. Modi: A1A (CW), J3E (SSB) e F3E (FM); a 50 e 70 MHz solo CW/SSB (l'FM vale solo da 145 MHz in su: il programma non lo controlla). Gli MGM (FT8...) hanno contest separati a 50 e 70 MHz (definizione IARUR1MGM). A 50 e 70 MHz per i QSO fuori dalla Regione 1 il locatore ricevuto può essere di 4 caratteri: il programma lo accetta e lo completa con MM. Gruppo millimetrico (oltre 10 GHz): km × 1 a 24 GHz, 2 a 47, 3 a 76, 4 a 122, 8 a 134, 10 a 245 GHz. Sezioni: SO, MO, 6H (al massimo 6 ore in due periodi, pausa >2 ore); a 145 e 435 MHz anche SO-LP/MO-LP (≤100 W, una sola antenna). Cluster e ON4KST ammessi; autospot solo quando si inizia su una nuova frequenza e poi non più di uno ogni 10 minuti. Un file EDI per banda (PCall, PWWLo, PSect, PBand, RCall/MOpe, RHBBS, SPowe, SAnte) entro il primo mercoledì dopo il contest alle 23:59:59 UTC; di solito tramite il VHF manager nazionale o il robot IARU R1.",
- "dupe": "band"
+ "notes": "Regole comuni IARU R1 per i contest 50 MHz (3° sabato di giugno), 70 MHz (3° sabato di luglio), 145 MHz (1° sabato di settembre) e UHF/microonde (1° sabato di ottobre), dalle 14:00 UTC di sabato alle 14:00 UTC di domenica. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore completo di 6 caratteri (59003 JO20DB). Ogni stazione una volta per banda; QSO via ripetitore o EME non validi. Punti: 1 per km (distanza tra i centri dei locatori, fattore 111,2 km/grado, troncata + 1); nessun moltiplicatore, punteggio = somma dei km. Modi: A1A (CW), J3E (SSB) e F3E (FM); a 50 e 70 MHz solo CW/SSB (l'FM vale solo da 145 MHz in su: il programma non lo controlla). Gli MGM (FT8...) hanno contest separati a 50 e 70 MHz (definizione IARUR1MGM). Solo a 50 MHz, per i QSO fuori dalla Regione 1, il locatore ricevuto può essere di 4 caratteri (Handbook 11.01): il programma lo accetta e lo completa con MM. Gruppo millimetrico (oltre 10 GHz): km × 1 a 24 GHz, 2 a 47, 3 a 76, 4 a 122, 8 a 134, 10 a 245 GHz. Sezioni: SO, MO, 6H (al massimo 6 ore in due periodi, pausa >2 ore); a 145 e 435 MHz anche SO-LP/MO-LP (≤100 W, una sola antenna). Cluster e ON4KST ammessi; autospot solo quando si inizia su una nuova frequenza e poi non più di uno ogni 10 minuti. Un file EDI per banda (PCall, PWWLo, PSect, PBand, RCall/MOpe, RHBBS, SPowe, SAnte) entro il primo mercoledì dopo il contest alle 23:59:59 UTC; di solito tramite il VHF manager nazionale o il robot IARU R1.",
+ "dupe": "band",
+ "rules": {
+  "source": "IARU Region 1 VHF Handbook 11.01, cap. 9 «Regolamento IARU R1 per le gare 50/70 MHz, 145 MHz e UHF/µW (GC 2023)», pp. 65-70 (traduzione italiana in PDF fornita dall'utente), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Tutte le bande (a 50 e 70 MHz solo CW/SSB; da 1,3 GHz solo SO e MO). Senza assistenza operativa di altre persone. Un solo segnale per banda alla volta; stessa località (diametro 500 m) per tutto il contest. Licenze speciali ad alta potenza: solo check-log."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le bande (a 50 e 70 MHz solo CW/SSB; da 1,3 GHz solo SO e MO). Un solo segnale per banda alla volta; stessa località (diametro 500 m) per tutto il contest. Licenze speciali ad alta potenza: solo check-log."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (145 e 435 MHz)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza totale fino a 100 W PEP e un solo sistema d'antenna (direzionale o omnidirezionale), lo stesso in trasmissione e ricezione. Un solo segnale per banda alla volta; stessa località (diametro 500 m) per tutto il contest. Licenze speciali ad alta potenza: solo check-log."
+   },
+   {
+    "id": "MO-LP",
+    "label": "Multi-operatore bassa potenza (145 e 435 MHz)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza totale fino a 100 W PEP e un solo sistema d'antenna (direzionale o omnidirezionale), lo stesso in trasmissione e ricezione. Un solo segnale per banda alla volta; stessa località (diametro 500 m) per tutto il contest. Licenze speciali ad alta potenza: solo check-log."
+   },
+   {
+    "id": "6H",
+    "label": "6 ore",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Solo 50, 70, 145 e 435 MHz. Qualsiasi numero di operatori. Regola delle 6 ore: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore (la prima pausa di 2 ore o più tra due QSO segna la separazione). Inviare il log completo: il robot estrae le 6 ore."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://iaru.oevsv.at",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Un file EDI per banda (PCall, PWWLo, PSect, PBand, RCall/MOpe1…, RHBBS, SPowe, SAnte) entro il primo mercoledì dopo il weekend del contest alle 23:59:59 UTC (i log in ritardo diventano check-log); di solito tramite il VHF manager nazionale, che li manda al robot IARU R1 entro il secondo lunedì. Niente ripetitori attivi né EME. Autospot su cluster/ON4KST solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti; vietato ottenere parti dello scambio con mezzi esterni."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -143,5 +143,209 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Valgono solo i QSO tra JA (incluse JD1 Ogasawara/Minami-Torishima/Okino-Torishima) e non JA (/MM compresi): DX-DX e JA-JA 0 punti e nessun moltiplicatore. Scambio: JA RS(T) + prefettura 01–50 (elenco jidxmult.lst); gli altri RS(T) + zona CQ. Punti: 160 m 4, 80 m 2, 40/20/15 m 1, 10 m 2. Moltiplicatori per banda: per i DX le prefetture JA (max 50 per banda); per i JA entità DXCC (escluse JD1 e /MM) + zone CQ. Punteggio: punti × moltiplicatori. Niente bande WARC; log Cabrillo via web (jidx.org/upload) o e-mail entro un mese. Categorie: AB/singola banda High (>100 W) e Low (≤100 W, QRP incluso), M1, M2, MM."
+ "notes": "Valgono solo i QSO tra JA (incluse JD1 Ogasawara/Minami-Torishima/Okino-Torishima) e non JA (/MM compresi): DX-DX e JA-JA 0 punti e nessun moltiplicatore. Scambio: JA RS(T) + prefettura 01–50 (elenco jidxmult.lst); gli altri RS(T) + zona CQ. Punti: 160 m 4, 80 m 2, 40/20/15 m 1, 10 m 2. Moltiplicatori per banda: per i DX le prefetture JA (max 50 per banda); per i JA entità DXCC (escluse JD1 e /MM) + zone CQ. Punteggio: punti × moltiplicatori. Niente bande WARC; log Cabrillo via web (jidx.org/upload) o e-mail entro un mese. Categorie: AB/singola banda High (>100 W) e Low (≤100 W, QRP incluso), M1, M2, MM.",
+ "rules": {
+  "source": "Japan International DX Contest Rule, revisione 2026-10, https://jidx.org/jidxrule-e.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "JA",
+     "his": "JA"
+    },
+    "reason": "JIDX: i QSO JA-JA non danno punti né moltiplicatori"
+   },
+   {
+    "when": {
+     "my": "!JA",
+     "his": "!JA"
+    },
+    "reason": "JIDX: i QSO DX-DX (anche con /MM) non danno punti né moltiplicatori"
+   }
+  ],
+  "timing": {
+   "durationHours": 30
+  },
+  "categories": [
+   {
+    "id": "AB",
+    "label": "Singolo operatore tutte le bande alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "28",
+    "label": "Singolo operatore monobanda 28 MHz alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "21",
+    "label": "Singolo operatore monobanda 21 MHz alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "14",
+    "label": "Singolo operatore monobanda 14 MHz alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "7",
+    "label": "Singolo operatore monobanda 7 MHz alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "3.5",
+    "label": "Singolo operatore monobanda 3.5 MHz alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "1.8",
+    "label": "Singolo operatore monobanda 1.8 MHz alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "ABL",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "28L",
+    "label": "Singolo operatore monobanda 28 MHz bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "21L",
+    "label": "Singolo operatore monobanda 21 MHz bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "14L",
+    "label": "Singolo operatore monobanda 14 MHz bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "7L",
+    "label": "Singolo operatore monobanda 7 MHz bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "3.5L",
+    "label": "Singolo operatore monobanda 3.5 MHz bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "1.8L",
+    "label": "Singolo operatore monobanda 1.8 MHz bassa potenza (100 W o meno, QRP compreso)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Una sola persona fa tutto; cambi di banda liberi; un solo segnale alla volta. Spotting ammesso, autospot vietato. QRP incluso nella bassa potenza (niente /QRP)."
+   },
+   {
+    "id": "M1",
+    "label": "Multi-operatore un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "tenMinuteRule": true,
+    "notes": "RUN almeno 10 minuti su una banda; la stazione MULT può trasmettere su un'altra banda solo per un nuovo moltiplicatore (regola dei 10 minuti separata per RUN e MULT). Nel log 0/1 per la stazione di ogni QSO."
+   },
+   {
+    "id": "M2",
+    "label": "Multi-operatore due trasmettitori, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxBandChangesPerHour": 8,
+    "notes": "Al massimo due segnali su bande diverse; ogni stazione al massimo 8 cambi di banda per ora d'orologio; trasmettitori in un cerchio di 500 m; nel log 0/1 per la stazione di ogni QSO."
+   },
+   {
+    "id": "MM",
+    "label": "Mobile marittimo (/MM)",
+    "mode": "SSB",
+    "notes": "Passa la zona CQ (sempre la stessa) solo alle stazioni JA; in classifica ma senza premi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://jidx.org/upload/uplog.html",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Entro un mese dalla fine (proroga di 2 settimane su richiesta motivata); oppure e-mail con allegato a ph@jidx.org. Niente log cartacei; un solo log a prescindere dal nominativo. Vietati QSO cross-mode, cross-band e via ripetitore."
+  }
+ }
 }

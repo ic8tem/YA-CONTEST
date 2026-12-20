@@ -104,5 +104,270 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Coppa Gagarin, HF 160–10 m senza WARC più satelliti amatoriali (i QSO via satellite non sono gestiti dal programma: 50 punti, geostazionari 25, ISS 200). Chiamata \"CQ GC\". Scambio: RS(T) + zona ITU (IK8 = 28); le stazioni speciali (Plesetsk UA1OLM = KP, RT2C = CU, RS0ISS = SS, imprese Roscosmos...) passano due lettere al posto della zona. Doppi ammessi su bande diverse e in modi diversi. Punti: stesso paese (lista P-150-C, in pratica DXCC) 2, altro paese dello stesso continente 3, altro continente 4; × 3 su 160 e 80 m, × 2 sui 40 m, e ancora × 2 in SSB (es. 80 m SSB con altro continente = 4 × 3 × 2 = 24). Moltiplicatori: zone ITU per banda + stazioni speciali per banda e per modo (i cosmonauti U4MIR e R3HP valgono 2 moltiplicatori: il programma ne conta 1). Punteggio = punti × moltiplicatori. Categorie 24 o 12 ore (pause ≥ 60 min), SOAB HP/LP MIX/CW/SSB, SOSB, MOST, con o senza satelliti. Log Cabrillo via https://ua9qcq.com/submit_log.php (o info@gccontest.ru) entro il 26 aprile (2026)."
+ "notes": "Coppa Gagarin, HF 160–10 m senza WARC più satelliti amatoriali (i QSO via satellite non sono gestiti dal programma: 50 punti, geostazionari 25, ISS 200). Chiamata \"CQ GC\". Scambio: RS(T) + zona ITU (IK8 = 28); le stazioni speciali (Plesetsk UA1OLM = KP, RT2C = CU, RS0ISS = SS, imprese Roscosmos...) passano due lettere al posto della zona. Doppi ammessi su bande diverse e in modi diversi. Punti: stesso paese (lista P-150-C, in pratica DXCC) 2, altro paese dello stesso continente 3, altro continente 4; × 3 su 160 e 80 m, × 2 sui 40 m, e ancora × 2 in SSB (es. 80 m SSB con altro continente = 4 × 3 × 2 = 24). Moltiplicatori: zone ITU per banda + stazioni speciali per banda e per modo (i cosmonauti U4MIR e R3HP valgono 2 moltiplicatori: il programma ne conta 1). Punteggio = punti × moltiplicatori. Categorie 24 o 12 ore (pause ≥ 60 min), SOAB HP/LP MIX/CW/SSB, SOSB, MOST, con o senza satelliti. Log Cabrillo via https://ua9qcq.com/submit_log.php (o info@gccontest.ru) entro il 26 aprile (2026).",
+ "rules": {
+  "source": "Yuri Gagarin cup international HF and VHF contest - 2026 rules, https://gccontest.ru/en/rules-gc-2026/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SAT-SOAB-HP-MIX",
+    "label": "Gruppo 1: singolo operatore alta potenza misto, HF + satelliti",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Gruppo 1 (con satelliti amatoriali non geostazionari, contati come banda aggiuntiva); ammesso un segnale in più sulle bande satellite mentre si opera in HF."
+   },
+   {
+    "id": "SAT-SOAB-LP-MIX",
+    "label": "Gruppo 1: singolo operatore bassa potenza misto, HF + satelliti",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Gruppo 1 (con satelliti amatoriali non geostazionari, contati come banda aggiuntiva); ammesso un segnale in più sulle bande satellite mentre si opera in HF."
+   },
+   {
+    "id": "SAT-MOST-HP-MIX",
+    "label": "Gruppo 1: multi-operatore alta potenza misto, HF + satelliti",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Solo multibanda, operatori senza limite. Gruppo 1 (con satelliti amatoriali non geostazionari, contati come banda aggiuntiva); ammesso un segnale in più sulle bande satellite mentre si opera in HF."
+   },
+   {
+    "id": "SO-SAT-MIX",
+    "label": "Gruppo 1: singolo operatore solo satelliti (non geostazionari)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "QSO via satellite 50 punti, ISS (RS0ISS, FM) 200."
+   },
+   {
+    "id": "SO-SAT-GS-MIX",
+    "label": "Gruppo 1: singolo operatore solo satelliti geostazionari (QO-100)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Solo satelliti geostazionari, 25 punti per QSO; banda nel log 2.3G."
+   },
+   {
+    "id": "SPECIAL",
+    "label": "Stazioni speciali (moltiplicatore)",
+    "notes": "Stazioni dell'elenco del regolamento, che passano due lettere invece della zona ITU."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "1 punto con un solo scambio, 3 con entrambi; satelliti × 10; nessun moltiplicatore."
+   },
+   {
+    "id": "SOAB-HP-MIX",
+    "label": "Singolo operatore alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOAB-HP-CW",
+    "label": "Singolo operatore alta potenza CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOAB-HP-SSB",
+    "label": "Singolo operatore alta potenza SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOAB-LP-MIX",
+    "label": "Singolo operatore bassa potenza misto (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOAB-LP-CW",
+    "label": "Singolo operatore bassa potenza CW (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOAB-LP-SSB",
+    "label": "Singolo operatore bassa potenza SSB (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOSB-HP-MIX",
+    "label": "Singolo operatore monobanda alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "SOSB-LP-MIX",
+    "label": "Singolo operatore monobanda bassa potenza misto (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Gruppo 2 (senza satelliti). Un solo segnale alla volta; cambi di banda liberi. HP fino a 1500 W."
+   },
+   {
+    "id": "MOST-HP-MIX",
+    "label": "Multi-operatore alta potenza misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Solo multibanda, operatori senza limite. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-HP-12H-MIX",
+    "label": "Singolo operatore alta potenza misto, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
+   },
+   {
+    "id": "SOAB-HP-12H-CW",
+    "label": "Singolo operatore alta potenza CW, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
+   },
+   {
+    "id": "SOAB-HP-12H-SSB",
+    "label": "Singolo operatore alta potenza SSB, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
+   },
+   {
+    "id": "SOAB-LP-12H-MIX",
+    "label": "Singolo operatore bassa potenza misto, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
+   },
+   {
+    "id": "SOAB-LP-12H-CW",
+    "label": "Singolo operatore bassa potenza CW, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
+   },
+   {
+    "id": "SOAB-LP-12H-SSB",
+    "label": "Singolo operatore bassa potenza SSB, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
+   },
+   {
+    "id": "Y-SOAB",
+    "label": "Overlay giovani singolo operatore (fino a 19 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "YOUTH",
+    "notes": "Tutti gli operatori con 19 anni o meno all'inizio del contest; data di nascita nel SOAPBOX."
+   },
+   {
+    "id": "Y-MOST",
+    "label": "Overlay giovani multi-operatore (fino a 19 anni)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "overlay": "YOUTH",
+    "notes": "Tutti gli operatori con 19 anni o meno; data di nascita nel SOAPBOX."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ua9qcq.com/submit_log.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "In caso di problemi via e-mail a info@gccontest.ru (oggetto: nominativo e categoria). 2026: entro il 26 aprile. Autospot ammesso cambiando frequenza o non più di una volta ogni 10 minuti sulla stessa frequenza."
+  }
+ }
 }

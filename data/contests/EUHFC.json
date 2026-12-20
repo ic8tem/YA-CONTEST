@@ -55,5 +55,128 @@
    "label": "Anno"
   }
  ],
- "notes": "Regole ricostruite a memoria: da verificare."
+ "notes": "Regole ricostruite a memoria: da verificare.",
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "rules": {
+  "source": "European HF Championship Rules aggiornate al 30.6.2026 (S5CC), https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!EU"
+    },
+    "reason": "EUHFC: contano solo i QSO con stazioni dell'Europa continentale (lista CQ WW)"
+   },
+   {
+    "when": {
+     "my": "!EU"
+    },
+    "reason": "EUHFC: contano solo i QSO tra stazioni europee (lista CQ WW)"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "1",
+    "label": "CW/SSB alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda e di modo per ora d'orologio (banda+modo insieme = 1 cambio)."
+   },
+   {
+    "id": "2",
+    "label": "CW/SSB bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda e di modo per ora d'orologio (banda+modo insieme = 1 cambio)."
+   },
+   {
+    "id": "3",
+    "label": "Solo CW alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda per ora d'orologio; nel log anche i QSO dell'altro modo (non contano)."
+   },
+   {
+    "id": "4",
+    "label": "Solo CW bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda per ora d'orologio; nel log anche i QSO dell'altro modo (non contano)."
+   },
+   {
+    "id": "5",
+    "label": "Solo SSB alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda per ora d'orologio; nel log anche i QSO dell'altro modo (non contano)."
+   },
+   {
+    "id": "6",
+    "label": "Solo SSB bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda per ora d'orologio; nel log anche i QSO dell'altro modo (non contano)."
+   },
+   {
+    "id": "7",
+    "label": "Unlimited (solo misto, max 1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Cabrillo SINGLE-OP-UNLIMITED; cambi di banda e modo senza limiti; per i primi cinque registrazione audio continua (stereo) da fornire entro 5 giorni dalla richiesta. Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot."
+   },
+   {
+    "id": "8",
+    "label": "QRP (solo misto, max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot. Al massimo 10 cambi di banda e di modo per ora d'orologio (banda+modo insieme = 1 cambio)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://euhf.s5cc.eu",
+   "deadlineDays": 2,
+   "format": "cabrillo",
+   "notes": "Solo caricamento web (pagina Log Submission) entro 48 ore dalla fine (lunedì 23:59 UTC). Per le placche frequenze esatte (CAT); senza CAT solo la frequenza generica della banda. Nominativo almeno ogni tre QSO. Problemi: euhfc@s5cc.eu."
+  }
+ }
 }

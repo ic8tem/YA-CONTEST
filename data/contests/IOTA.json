@@ -87,5 +87,180 @@
    "label": "IOTA"
   }
  ],
- "notes": "RSGB (annuncio del 4 marzo 2022, ancora nel regolamento 2026): i log delle stazioni della Federazione Russa e della Bielorussia sono trattati come check log; i QSO con loro restano validi per gli altri."
+ "notes": "RSGB (annuncio del 4 marzo 2022, ancora nel regolamento 2026): i log delle stazioni della Federazione Russa e della Bielorussia sono trattati come check log; i QSO con loro restano validi per gli altri.",
+ "rules": {
+  "source": "RSGB IOTA Contest rules 2026 (25-26 luglio 2026, aggiornate il 10 febbraio 2026), https://www.rsgbcc.org/hf/rules/2026/riota.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOU-HP-24H",
+    "label": "Singolo operatore non assistito alta potenza (max 1500 W), 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza."
+   },
+   {
+    "id": "SOU-HP-12H",
+    "label": "Singolo operatore non assistito alta potenza (max 1500 W), 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "12 ore anche non continue, pause di almeno 60 minuti. Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza.",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SOU-LP-24H",
+    "label": "Singolo operatore non assistito bassa potenza (max 100 W), 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza."
+   },
+   {
+    "id": "SOU-LP-12H",
+    "label": "Singolo operatore non assistito bassa potenza (max 100 W), 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "12 ore anche non continue, pause di almeno 60 minuti. Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza.",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SOU-QRP-24H",
+    "label": "Singolo operatore non assistito QRP (max 5 W), 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza."
+   },
+   {
+    "id": "SOU-QRP-12H",
+    "label": "Singolo operatore non assistito QRP (max 5 W), 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "12 ore anche non continue, pause di almeno 60 minuti. Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza.",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SOA-HP-24H",
+    "label": "Singolo operatore assistito alta potenza (max 1500 W), 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza. Autospot ammesso al primo CQ su una nuova frequenza e poi non più di uno ogni 10 minuti."
+   },
+   {
+    "id": "SOA-HP-12H",
+    "label": "Singolo operatore assistito alta potenza (max 1500 W), 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "12 ore anche non continue, pause di almeno 60 minuti. Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza. Autospot ammesso al primo CQ su una nuova frequenza e poi non più di uno ogni 10 minuti.",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SOA-LP-24H",
+    "label": "Singolo operatore assistito bassa potenza (max 100 W), 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza. Autospot ammesso al primo CQ su una nuova frequenza e poi non più di uno ogni 10 minuti."
+   },
+   {
+    "id": "SOA-LP-12H",
+    "label": "Singolo operatore assistito bassa potenza (max 100 W), 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "12 ore anche non continue, pause di almeno 60 minuti. Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza. Autospot ammesso al primo CQ su una nuova frequenza e poi non più di uno ogni 10 minuti.",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SOA-QRP-24H",
+    "label": "Singolo operatore assistito QRP (max 5 W), 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza. Autospot ammesso al primo CQ su una nuova frequenza e poi non più di uno ogni 10 minuti."
+   },
+   {
+    "id": "SOA-QRP-12H",
+    "label": "Singolo operatore assistito QRP (max 5 W), 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "12 ore anche non continue, pause di almeno 60 minuti. Località: Island Fixed, Island DXpedition (isola raggiungibile solo in barca o aereo, operatori in maggioranza non residenti, tutto il materiale portato) o World. Modo CW, SSB o misto. Un solo segnale alla volta. Senza potenza dichiarata: alta potenza. Autospot ammesso al primo CQ su una nuova frequenza e poi non più di uno ogni 10 minuti.",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "ISLAND-M1",
+    "label": "Isola Multi-1 (RUN + MULT)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "MIXED",
+    "notes": "Al massimo due trasmettitori: RUN (0 nel Cabrillo) e MULT (1), che lavora solo nuovi moltiplicatori senza CQ o QRZ (QSO non mult a 0 punti). Solo stazioni su isola, 24 ore, misto, alta o bassa potenza, assistite; elenco completo degli operatori in OPERATORS."
+   },
+   {
+    "id": "ISLAND-M2",
+    "label": "Isola Multi-2",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "assisted": "ASSISTED",
+    "mode": "MIXED",
+    "notes": "Al massimo due segnali su bande diverse (0 e 1 nel Cabrillo), entrambi possono fare CQ e cercare moltiplicatori. Solo stazioni su isola, 24 ore, misto, alta o bassa potenza, assistite; elenco completo degli operatori in OPERATORS."
+   },
+   {
+    "id": "NEWCOMER",
+    "label": "Overlay Newcomer (licenza da meno di 3 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "NEWCOMER",
+    "notes": "Solo per i singoli operatori. Le stazioni World multi-operatore non esistono: diventano check-log."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.rsgbcc.org/cgi-bin/hfenter.pl?Contest=IOTA%20Contest",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Cabrillo entro 5 giorni dalla fine; il robot rifiuta i file con errori di formato. Nominativo almeno ogni 3 QSO e almeno una volta al minuto. Progressivo unico per CW e SSB; se non viene passato lo scambio, registrare zero. I log da Russia e Bielorussia sono check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

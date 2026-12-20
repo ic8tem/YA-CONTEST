@@ -127,5 +127,101 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato. Distanza calcolata come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali."
+ "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato. Distanza calcolata come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali.",
+ "rules": {
+  "source": "I.A.C. - Italian Activity Contest 2027, regolamento ARI, https://www.ari.it/contest-vhf-up/iac/8943.html (annulla e sostituisce i precedenti), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "1IT",
+    "label": "OM italiani 50 MHz (2° giovedì del mese)",
+    "band": "6M",
+    "notes": "Classifiche separate LP (sotto 100 W) e HP (oltre 100 W) in base alla potenza dichiarata nel log (senza potenza: HP). Ammessi anche JT6M, MSK144, FSK441 con scambio completo. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "2IT",
+    "label": "OM italiani 144 MHz (1° martedì del mese)",
+    "band": "2M",
+    "notes": "Classifiche separate LP (sotto 100 W) e HP (oltre 100 W) in base alla potenza dichiarata nel log (senza potenza: HP). Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "3IT",
+    "label": "OM italiani 432 MHz (2° martedì del mese)",
+    "band": "432",
+    "notes": "Classifiche separate LP (sotto 100 W) e HP (oltre 100 W) in base alla potenza dichiarata nel log (senza potenza: HP). Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "4IT",
+    "label": "OM italiani 1296 MHz (3° martedì del mese)",
+    "band": "1.2G",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "5IT",
+    "label": "OM italiani 2,3 GHz e superiori (4° martedì del mese)",
+    "notes": "Un file EDI per banda con PSect 51IT (2,3 GHz), 52IT (5,7), 53IT (10), 54IT (24), 55IT (47)…; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "6IT",
+    "label": "OM italiani 70 MHz (3° giovedì del mese)",
+    "band": "4M",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "1EC",
+    "label": "OM stranieri 50 MHz (2° giovedì del mese)",
+    "band": "6M",
+    "notes": "Ammessi anche JT6M, MSK144, FSK441 con scambio completo. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "2EC",
+    "label": "OM stranieri 144 MHz (1° martedì del mese)",
+    "band": "2M",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "3EC",
+    "label": "OM stranieri 432 MHz (2° martedì del mese)",
+    "band": "432",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "4EC",
+    "label": "OM stranieri 1296 MHz (3° martedì del mese)",
+    "band": "1.2G",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "5EC",
+    "label": "OM stranieri 2,3 GHz e superiori (4° martedì del mese)",
+    "notes": "Un file EDI per banda; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "6EC",
+    "label": "OM stranieri 70 MHz (3° giovedì del mese)",
+    "band": "4M",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "NEWBIE",
+    "label": "Sottocategoria Newbie",
+    "overlay": "NOVICE",
+    "notes": "Licenza da meno di tre anni (dopo il 1° gennaio 2024) o meno di 26 anni al 1° gennaio 2024; da indicare nel campo [Remarks] dell'EDI."
+   },
+   {
+    "id": "PORTATILE",
+    "label": "Sottocategoria Portatile",
+    "notes": "Alimentazione autonoma, niente immobili o prefabbricati (ammessi roulotte, tenda, auto, camper), niente antenne fisse; da indicare nel campo [Remarks] dell'EDI."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Solo EDI, entro tre giorni dalla tornata. Il log deve contenere almeno un QSO con una stazione italiana. QSO con locatore a 4 caratteri non validi; niente EME, satellite o ripetitori. Orario: aprile-ottobre 17-21 UTC, novembre-marzo 18-22 UTC."
+  }
+ }
 }

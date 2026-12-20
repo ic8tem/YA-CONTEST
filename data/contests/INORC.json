@@ -69,5 +69,41 @@
   }
  ],
  "logFormat": "adif",
- "notes": "Solo CW manuale (vietata la trasmissione dal computer: usare il tasto). Soci INORC/MF/MARAC/RNARS passano RST + sigla del club e numero; gli indipendenti RST + progressivo. QSO con stazioni Naval 10 punti, con gli altri 1; ogni stazione Naval è un moltiplicatore una sola volta. Il /N in chiamata non va nel log. Log ADIF su hamlog.online o a contestmanager@inorc.it entro il 31 dicembre."
+ "notes": "Solo CW manuale (vietata la trasmissione dal computer: usare il tasto). Soci INORC/MF/MARAC/RNARS passano RST + sigla del club e numero; gli indipendenti RST + progressivo. QSO con stazioni Naval 10 punti, con gli altri 1; ogni stazione Naval è un moltiplicatore una sola volta. Il /N in chiamata non va nel log. Log ADIF su hamlog.online o a contestmanager@inorc.it entro il 31 dicembre.",
+ "rules": {
+  "source": "XLV Contest INORC «Biagio Venanzoni IK0PRH» memorial, 5-6 dicembre 2026, https://www.inorc.it/wp/2026/10/20/6087/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "N",
+    "label": "N - Naval: iscritti all'INORC o a un club navale equivalente (MARAC, MF, RNARS…)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Solo singolo operatore / un solo RTX, un solo segnale alla volta. CW solo manuale: vietato trasmettere con il computer (squalifica). Cluster ammesso, autospot vietato. Si può chiamare con /N, ma nel log il nominativo va senza /N."
+   },
+   {
+    "id": "I",
+    "label": "I - Indipendenti: non iscritti a club navali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Solo singolo operatore / un solo RTX, un solo segnale alla volta. CW solo manuale: vietato trasmettere con il computer (squalifica). Cluster ammesso, autospot vietato."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL (solo attestato di partecipazione)",
+    "transmitter": "SWL"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://hamlog.online",
+   "deadlineDays": 25,
+   "format": "adif",
+   "notes": "Su hamlog.online o in ADIF a contestmanager@inorc.it entro il 31 dicembre (2026); niente log cartacei; dopo il termine: control log. QSO in ordine cronologico con rapporto completo dato e ricevuto."
+  }
+ }
 }

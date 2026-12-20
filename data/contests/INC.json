@@ -70,5 +70,62 @@
   }
  ],
  "logFormat": "cabrillo",
- "notes": "Scambio: soci di club navali RST + sigla del club + numero (es. 599MI300); gli altri RST + progressivo. Sigle: MI ARMI, FN FNARS, GR HNARC, IN INORC, MA MARAC, MF Marinefunker-Runde, CA MFCA, PN NRA, RN RNARS, YO YO-MARC. Soci navali 10 punti, altri 1; ogni socio è un moltiplicatore una sola volta in tutto il contest. Log Cabrillo .cbr (Naval Logger o via e-mail all'organizzatore dell'anno). Nella finestra Stazione, Club e numero socio va scritto come richiesto dall'INC (es. MI300)."
+ "notes": "Scambio: soci di club navali RST + sigla del club + numero (es. 599MI300); gli altri RST + progressivo. Sigle: MI ARMI, FN FNARS, GR HNARC, IN INORC, MA MARAC, MF Marinefunker-Runde, CA MFCA, PN NRA, RN RNARS, YO YO-MARC. Soci navali 10 punti, altri 1; ogni socio è un moltiplicatore una sola volta in tutto il contest. Log Cabrillo .cbr (Naval Logger o via e-mail all'organizzatore dell'anno). Nella finestra Stazione, Club e numero socio va scritto come richiesto dall'INC (es. MI300).",
+ "rules": {
+  "source": "International Naval Contest 2025 (sponsor ARMI), https://www.marinefreunde.com/eng/inc.html (ultima edizione pubblicata; ogni anno cambia il club organizzatore), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A - Stazione navale, tutte le bande, misto (singolo operatore)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "B",
+    "label": "B - Stazione navale, tutte le bande, CW (singolo operatore)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "C",
+    "label": "C - Stazione navale, tutte le bande, SSB (singolo operatore)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "D",
+    "label": "D - SWL, tutte le bande e i modi",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "E",
+    "label": "E - Stazione di club navale, tutte le bande e i modi (multi-operatore)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "F",
+    "label": "F - Non navale, tutte le bande e i modi (singolo operatore)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   }
+  ],
+  "submission": {
+   "method": "other",
+   "address": "contest@assoradiomarinai.it",
+   "deadlineDays": 17,
+   "format": "cabrillo",
+   "notes": "Con NAVAL LOGGER 3.7 (pulsante «Send log to E-log») oppure, se fatto con altri programmi, file .CBR per e-mail all'organizzatore dell'anno (2025: contest@assoradiomarinai.it), entro il 31 dicembre. Si partecipa con un solo numero di socio."
+  }
+ }
 }

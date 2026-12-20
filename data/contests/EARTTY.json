@@ -115,5 +115,82 @@
   }
  ],
  "dupe": "band",
- "notes": "Nome Cabrillo EARTTY come nell'esempio del regolamento (altri programmi usano EA-RTTY). EA (anche EA6/EA8/EA9) passano RST + provincia, gli altri RST + progressivo da 001. Punti: EA-EA 2, EA-DX 1, DX-DX 1, DX-EA 3. Moltiplicatori per banda: entità EADX-100 (qui DXCC), 52 province EA, aree di chiamata W/VE/JA/VK (il primo W, VE, JA, VK o EA vale doppio). Punteggio: punti × somma dei moltiplicatori di tutte le bande. QSO unici non validi."
+ "notes": "Nome Cabrillo EARTTY come nell'esempio del regolamento (altri programmi usano EA-RTTY). EA (anche EA6/EA8/EA9) passano RST + provincia, gli altri RST + progressivo da 001. Punti: EA-EA 2, EA-DX 1, DX-DX 1, DX-EA 3. Moltiplicatori per banda: entità EADX-100 (qui DXCC), 52 province EA, aree di chiamata W/VE/JA/VK (il primo W, VE, JA, VK o EA vale doppio). Punteggio: punti × somma dei moltiplicatori di tutte le bande. QSO unici non validi.",
+ "rules": {
+  "source": "EA RTTY Contest rules 2026, https://concursos.ure.es/en/eartty/bases/ (con il Reglamento General de Concursos HF URE), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-ALL-HP",
+    "label": "Singolo operatore multibanda alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "RTTY",
+    "notes": "Classifiche separate EA e DX. Un solo segnale in aria."
+   },
+   {
+    "id": "SO-ALL-LP",
+    "label": "Singolo operatore multibanda bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO-ALL-QRP",
+    "label": "Singolo operatore multibanda QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "QRP",
+    "mode": "RTTY",
+    "powerMaxW": 5,
+    "notes": "Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO-ALL-YOUTH",
+    "label": "Singolo operatore multibanda giovani (fino a 25 anni)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "overlay": "YOUTH",
+    "notes": "Età massima 25 anni. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO-SB",
+    "label": "Singolo operatore monobanda",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "notes": "Si possono fare QSO su altre bande ma si concorre su una sola. Classifiche separate EA e DX."
+   },
+   {
+    "id": "MULTI-MULTI",
+    "label": "Multi-operatore (solo multibanda)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Un solo segnale per banda; nel log tutti gli operatori. Classifiche separate EA e DX. Vietati gli spot dei membri del team."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://concursos.ure.es/en/logs/",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo (CONTEST: EARTTY). Cluster ammesso, autospot vietato; un solo nominativo; QSO unici non validi; vietati i QSO cross-band. Log in ritardo = check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

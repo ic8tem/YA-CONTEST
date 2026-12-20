@@ -6,31 +6,142 @@
  "rulesUrl": "https://hskc.ha8kux.com/en/contest-rules",
  "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (sigla HSKC per l'intestazione del log dal regolamento)",
  "when": "domenica del secondo weekend completo di aprile, 15:00–16:00 UTC (2026: 12 aprile)",
- "modes": ["CW"],
- "bands": ["80"],
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80"
+ ],
  "dupe": "contest",
  "stationTypes": {
-  "A": { "field": "cat", "regex": "^A$", "powerMaxW": 10 }
+  "A": {
+   "field": "cat",
+   "regex": "^A$",
+   "powerMaxW": 10
+  }
  },
  "sent": {
-  "A": ["rst", "serial", "text:A"],
-  "*": ["rst", "serial", "text:B"]
+  "A": [
+   "rst",
+   "serial",
+   "text:A"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "text:B"
+  ]
  },
  "rcvd": {
   "*": [
-   { "id": "rst", "kind": "rst", "label": "RST" },
-   { "id": "nr", "kind": "serial", "label": "Nr" },
-   { "id": "cat", "kind": "text", "label": "Categoria A/B" }
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "cat",
+    "kind": "text",
+    "label": "Categoria A/B"
+   }
   ]
  },
  "points": [
-  { "when": { "his": "A" }, "points": 3 },
-  { "when": { "rel": "any" }, "points": 1 }
+  {
+   "when": {
+    "his": "A"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
  ],
  "mults": [
-  { "id": "dl", "source": "digitLetter", "per": "contest", "label": "Cifra+lettera" }
+  {
+   "id": "dl",
+   "source": "digitLetter",
+   "per": "contest",
+   "label": "Cifra+lettera"
+  }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Un'ora, solo 80 m (3520–3560 kHz), solo tasto verticale (niente keyer né decodifica) e trasmettitore senza amplificatore. Chiamata: CQ TEST SKC o CQ SKC. Scambio: RST + progressivo da 001 + lettera della propria categoria di potenza: A fino a 10 W, B fino a 100 W (es. 599 015 A); YA-CONTEST invia A se in Stazione › Potenza hai al massimo 10 W. Punti in base alla categoria ricevuta: A 3, B 1. Moltiplicatore: ultima cifra del prefisso + prima lettera del suffisso (HA5ABC → 5A, HG2007PAX → 7P, HA/DJ7EJ/M → 7E); senza suffisso le ultime due cifre/lettere (HL22 → 22, TM380 → 80, TX9 → X9), contati una volta nel contest. Il proprio moltiplicatore conta anche se non lavorato: il programma non lo aggiunge da solo. Punteggio = punti × moltiplicatori. Ogni stazione vale una sola volta; i doppi vanno lasciati nel log. Log (Cabrillo o testo) sul sito hskc.ha8kux.com entro il 15° giorno; le stazioni di club solo come Multi Operator."
+ "notes": "Un'ora, solo 80 m (3520–3560 kHz), solo tasto verticale (niente keyer né decodifica) e trasmettitore senza amplificatore. Chiamata: CQ TEST SKC o CQ SKC. Scambio: RST + progressivo da 001 + lettera della propria categoria di potenza: A fino a 10 W, B fino a 100 W (es. 599 015 A); YA-CONTEST invia A se in Stazione › Potenza hai al massimo 10 W. Punti in base alla categoria ricevuta: A 3, B 1. Moltiplicatore: ultima cifra del prefisso + prima lettera del suffisso (HA5ABC → 5A, HG2007PAX → 7P, HA/DJ7EJ/M → 7E); senza suffisso le ultime due cifre/lettere (HL22 → 22, TM380 → 80, TX9 → X9), contati una volta nel contest. Il proprio moltiplicatore conta anche se non lavorato: il programma non lo aggiunge da solo. Punteggio = punti × moltiplicatori. Ogni stazione vale una sola volta; i doppi vanno lasciati nel log. Log (Cabrillo o testo) sul sito hskc.ha8kux.com entro il 15° giorno; le stazioni di club solo come Multi Operator.",
+ "rules": {
+  "source": "Hungarian Straight Key Contest rules (edizione 2026), https://hskc.ha8kux.com/en/contest-rules, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "SOA",
+    "label": "Singolo operatore categoria A (max 10 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 10,
+    "notes": "Solo tasto verticale e trasmettitore senza amplificatore; un solo trasmettitore e nessun cambio di categoria durante il contest."
+   },
+   {
+    "id": "SOB",
+    "label": "Singolo operatore categoria B (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Solo tasto verticale e trasmettitore senza amplificatore; un solo trasmettitore e nessun cambio di categoria durante il contest."
+   },
+   {
+    "id": "MOA",
+    "label": "Multi-operatore categoria A (max 10 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 10,
+    "notes": "Le stazioni di club o di gruppo solo come multi-operatore. Solo tasto verticale e trasmettitore senza amplificatore; un solo trasmettitore e nessun cambio di categoria durante il contest."
+   },
+   {
+    "id": "MOB",
+    "label": "Multi-operatore categoria B (max 100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Le stazioni di club o di gruppo solo come multi-operatore. Solo tasto verticale e trasmettitore senza amplificatore; un solo trasmettitore e nessun cambio di categoria durante il contest."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3520,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "HSKC: solo 3520-3560 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://hskc.ha8kux.com/",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Menu «Submit Log» del sito; file chiamato col nominativo (es. ha8kw.log). Ammessi anche file di testo o foglio di calcolo con foglio riassuntivo; con sigla HSKC, nominativo, categoria, QTH, potenza, radio e antenna. I doppi restano nel log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

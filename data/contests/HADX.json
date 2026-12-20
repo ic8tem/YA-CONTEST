@@ -6,38 +6,288 @@
  "rulesUrl": "https://ha-dx.com/en/contest-rules",
  "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo HA-DX dall'esempio della pagina Submit log)",
  "when": "terzo weekend completo di gennaio, sab 12:00 – dom 12:00 UTC (2027: 16-17 gennaio)",
- "modes": ["CW", "SSB"],
- "bands": ["160", "80", "40", "20", "15", "10"],
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
  "dupe": "bandmode",
  "stationTypes": {
-  "HA": { "countries": ["HA"] },
-  "MM": { "callSuffixes": ["/AM", "/MM"] }
+  "HA": {
+   "countries": [
+    "HA"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/AM",
+    "/MM"
+   ]
+  }
  },
  "sent": {
-  "HA": ["rst", "province"],
-  "*": ["rst", "serial"]
+  "HA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
  },
  "rcvd": {
   "HA": [
-   { "id": "rst", "kind": "rst", "label": "RST" },
-   { "id": "megye", "kind": "province", "label": "Contea HA", "list": "ha_counties" }
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "megye",
+    "kind": "province",
+    "label": "Contea HA",
+    "list": "ha_counties"
+   }
   ],
   "*": [
-   { "id": "rst", "kind": "rst", "label": "RST" },
-   { "id": "nr", "kind": "serial", "label": "Nr" }
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
   ]
  },
  "points": [
-  { "when": { "his": "MM" }, "points": 2 },
-  { "when": { "his": "HA" }, "points": 10 },
-  { "when": { "rel": "sameContinentAny" }, "points": 2 },
-  { "when": { "rel": "otherContinent" }, "points": 5 }
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "HA"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
  ],
  "mults": [
-  { "id": "megye", "source": "rcvd:megye", "per": "band", "label": "Contea HA", "when": { "his": "HA&!MM" } },
-  { "id": "dxcc", "source": "waeDxcc", "per": "band", "label": "Paese DXCC/WAE", "when": { "his": "!MM" }, "exclude": ["HA"] }
+  {
+   "id": "megye",
+   "source": "rcvd:megye",
+   "per": "band",
+   "label": "Contea HA",
+   "when": {
+    "his": "HA&!MM"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese DXCC/WAE",
+   "when": {
+    "his": "!MM"
+   },
+   "exclude": [
+    "HA"
+   ]
+  }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti. Scambio: HA RS(T) + sigla della contea (20 sigle, elenco ha_counties; scrivila in Stazione › Provincia); gli altri RS(T) + progressivo. Punti: QSO con stazione ungherese 10, stesso continente 2, altro continente 5; /AM e /MM sempre 2 punti e non sono moltiplicatori. Moltiplicatori per banda, indipendenti dal modo: paesi DXCC + WAE (HA esclusa) e contee HA. Punteggio = punti × moltiplicatori. Una stazione una volta per banda; nelle categorie MIX una volta in CW e una in SSB sulla stessa banda. Errori: penalità pari al doppio dei punti del QSO; differenza di orario oltre 3 minuti = QSO errato. Cluster e autospot ammessi. MS: regola dei 10 minuti, i QSO che la violano vanno marcati X-QSO. Log Cabrillo sul sito ha-dx.com entro 5 giorni."
+ "notes": "Tutti lavorano tutti. Scambio: HA RS(T) + sigla della contea (20 sigle, elenco ha_counties; scrivila in Stazione › Provincia); gli altri RS(T) + progressivo. Punti: QSO con stazione ungherese 10, stesso continente 2, altro continente 5; /AM e /MM sempre 2 punti e non sono moltiplicatori. Moltiplicatori per banda, indipendenti dal modo: paesi DXCC + WAE (HA esclusa) e contee HA. Punteggio = punti × moltiplicatori. Una stazione una volta per banda; nelle categorie MIX una volta in CW e una in SSB sulla stessa banda. Errori: penalità pari al doppio dei punti del QSO; differenza di orario oltre 3 minuti = QSO errato. Cluster e autospot ammessi. MS: regola dei 10 minuti, i QSO che la violano vanno marcati X-QSO. Log Cabrillo sul sito ha-dx.com entro 5 giorni.",
+ "rules": {
+  "source": "HA-DX Contest Rules (edizione 16-17 gennaio 2027), https://ha-dx.com/en/contest-rules, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOSB-10",
+    "label": "Singolo operatore monobanda 10 m (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOSB-15",
+    "label": "Singolo operatore monobanda 15 m (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOSB-20",
+    "label": "Singolo operatore monobanda 20 m (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOSB-40",
+    "label": "Singolo operatore monobanda 40 m (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOSB-80",
+    "label": "Singolo operatore monobanda 80 m (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOSB-160",
+    "label": "Singolo operatore monobanda 160 m (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "160M",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SO3BAND",
+    "label": "Singolo operatore 3 bande a scelta (potenza e modo liberi)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Si lavora su tutte le bande e si mette tutto nel log: il programma di valutazione sceglie le 3 bande migliori. Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-CW-HP",
+    "label": "Singolo operatore tutte le bande CW alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-SSB-HP",
+    "label": "Singolo operatore tutte le bande SSB alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-MIX-HP",
+    "label": "Singolo operatore tutte le bande misto alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-CW-LP",
+    "label": "Singolo operatore tutte le bande CW bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-SSB-LP",
+    "label": "Singolo operatore tutte le bande SSB bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-MIX-LP",
+    "label": "Singolo operatore tutte le bande misto bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-MIX-QRP",
+    "label": "Singolo operatore tutte le bande misto QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "MS-MIX",
+    "label": "Multi-operatore tutte le bande, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "tenMinuteRule": true,
+    "notes": "RUN: cambio di banda solo dopo 10 minuti dal primo QSO sulla nuova banda (cambio di modo libero). MULT: su un'altra banda solo nuovi moltiplicatori e niente CQ. Al massimo 2 segnali (RUN e MULT). I QSO che violano le regole vanno marcati X-QSO, non cancellati."
+   },
+   {
+    "id": "YOUTH12H",
+    "label": "Giovani (fino a 25 anni) tutte le bande misto, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "overlay": "YOUTH",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Età YOTA (25 anni o meno), potenza libera; pause di almeno 60 minuti."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ha-dx.com/en/submit-log",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Senza Cabrillo si può digitare il log sul sito. Per i premi mondiali e continentali: frequenze reali e registrazione audio continua. Cluster e autospot ammessi; vietata ogni altra assistenza (software speciali, IA). Non cancellare i doppi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

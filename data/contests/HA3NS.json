@@ -44,5 +44,76 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Sprint CW in memoria di HA3NS, uno dei fondatori dell'HACWG. Due turni da 30 minuti: prima 7 MHz (7010–7040 kHz), poi 3,5 MHz (3510–3560 kHz). Regola sprint: dopo un QSO fatto in risposta alla propria chiamata (CQ, QRZ...) bisogna lasciare la frequenza (non controllato dal programma). Chiamata CQ NS. Scambio: soci HACWG 599 + numero di socio (scrivilo in Stazione › Club e numero socio), gli altri 599 + NM. Solo single-op, HP e LP. 1 punto per QSO valido, tutti lavorano tutti, nessun moltiplicatore: punteggio = somma dei punti. Log Cabrillo su https://log.mrasz.hu/ entro il 5° giorno dopo il contest (oppure caricamento manuale sullo stesso sito, o e-mail a ha3kna@tolna.net). Attestato scaricabile online."
+ "notes": "Sprint CW in memoria di HA3NS, uno dei fondatori dell'HACWG. Due turni da 30 minuti: prima 7 MHz (7010–7040 kHz), poi 3,5 MHz (3510–3560 kHz). Regola sprint: dopo un QSO fatto in risposta alla propria chiamata (CQ, QRZ...) bisogna lasciare la frequenza (non controllato dal programma). Chiamata CQ NS. Scambio: soci HACWG 599 + numero di socio (scrivilo in Stazione › Club e numero socio), gli altri 599 + NM. Solo single-op, HP e LP. 1 punto per QSO valido, tutti lavorano tutti, nessun moltiplicatore: punteggio = somma dei punti. Log Cabrillo su https://log.mrasz.hu/ entro il 5° giorno dopo il contest (oppure caricamento manuale sullo stesso sito, o e-mail a ha3kna@tolna.net). Attestato scaricabile online.",
+ "rules": {
+  "source": "Bando HA3NS Sprint CW Emlékverseny 2026 (HACWG/MRASZ), https://mrasz.hu/magyar-radioamator-szovetseg/hirek-tartalomjegyzeke/12-verseny-hirek/787-ha3ns-sprint-cw-emlekverseny-2026, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "band": [
+      "80"
+     ],
+     "utc": "19:00-19:29"
+    },
+    "reason": "HA3NS: 1° turno 21:00-21:29 ora ungherese (19:00-19:29 UTC) solo 7 MHz"
+   },
+   {
+    "when": {
+     "band": [
+      "40"
+     ],
+     "utc": "19:30-19:59"
+    },
+    "reason": "HA3NS: 2° turno 21:30-21:59 ora ungherese (19:30-19:59 UTC) solo 3,5 MHz"
+   }
+  ],
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Regola sprint: dopo un QSO fatto in risposta alla propria chiamata (CQ, QRZ...) si lascia la frequenza."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "notes": "Il bando non indica il limite in watt. Regola sprint: dopo un QSO fatto in risposta alla propria chiamata si lascia la frequenza."
+   }
+  ],
+  "segments": [
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "HA3NS: sui 40 m solo 7010-7040 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "HA3NS: sugli 80 m solo 3510-3560 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://log.mrasz.hu/",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Entro il 5° giorno dopo il contest. Senza Cabrillo: caricamento manuale su log.mrasz.hu o e-mail a ha3kna@tolna.net."
+  }
+ }
 }

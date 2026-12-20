@@ -83,5 +83,130 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "DA VERIFICARE: regolamento non letto. Dai bollettini IARC: tutti lavorano tutti (anche DX-DX dal 2023), ma i DX prendono più punti con 4X/4Z; le stazioni israeliane passano il loro quadrato Holyland (elenco sul sito IARC), le altre RST + progressivo; moltiplicatori i quadrati Holyland. Qui ogni QSO vale 1 punto e i quadrati contano per banda e modo: correggi punti, moltiplicatori e nome Cabrillo quando il regolamento sarà disponibile."
+ "notes": "DA VERIFICARE: regolamento non letto. Dai bollettini IARC: tutti lavorano tutti (anche DX-DX dal 2023), ma i DX prendono più punti con 4X/4Z; le stazioni israeliane passano il loro quadrato Holyland (elenco sul sito IARC), le altre RST + progressivo; moltiplicatori i quadrati Holyland. Qui ogni QSO vale 1 punto e i quadrati contano per banda e modo: correggi punti, moltiplicatori e nome Cabrillo quando il regolamento sarà disponibile.",
+ "rules": {
+  "source": "WWHC - World Wide Holyland Contest rules (edizione 16-17 aprile 2027), https://tools.iarc.org/wwhc/#/rules, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-MIX-HP",
+    "label": "Singolo operatore tutte le bande misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-MIX-LP",
+    "label": "Singolo operatore tutte le bande misto bassa potenza (sotto 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-MIX-QRP",
+    "label": "Singolo operatore tutte le bande misto QRP (sotto 10 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-CW-HP",
+    "label": "Singolo operatore tutte le bande solo CW alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-CW-LP",
+    "label": "Singolo operatore tutte le bande solo CW bassa potenza (sotto 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-SSB-HP",
+    "label": "Singolo operatore tutte le bande solo SSB alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOAB-SSB-LP",
+    "label": "Singolo operatore tutte le bande solo SSB bassa potenza (sotto 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "SOSB",
+    "label": "Singolo operatore monobanda (80, 40, 20, 15 o 10 m), modo e potenza liberi",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo segnale alla volta; cambi di banda e modo liberi; l'operatore fa tutto da solo."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore, tutte le bande, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "tenMinuteRule": true,
+    "notes": "Regola dei 10 minuti dal primo QSO sulla banda; un secondo segnale su un'altra banda solo per un nuovo moltiplicatore (anche la banda mult segue la regola dei 10 minuti). I QSO fuori regola restano nel log ma non contano per la classifica."
+   },
+   {
+    "id": "YN",
+    "label": "Giovani e novizi (sotto 20 anni o licenza da non più di 3 anni)",
+    "overlay": "YOUTH"
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "Entrambi i nominativi e almeno uno dei due scambi; punteggio come per i trasmettitori."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile e portatile (solo stazioni 4X/4Z)",
+    "notes": "Fino a 10 Area diverse, almeno mezz'ora per Area; ogni Area con un numero dopo il suffisso (4Z1SL/1 … /0) vale come stazione diversa."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://tools.iarc.org/wwhc/#/submitlog",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, file NOMINATIVO.log o .cbr, orari UTC. Cluster ammessi, autospot vietato. Nelle categorie miste CW solo nel segmento CW e SSB solo nel segmento SSB."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

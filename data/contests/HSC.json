@@ -66,5 +66,53 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Solo CW. Scambio: RST + numero di socio HSC (es. 599 1688), i non soci RST + NM; niente progressivo. Scrivi il numero HSC in Stazione › Club e numero socio (vuoto = NM). Ogni stazione una volta per banda (80/40/20/15/10 m). Punti: 5 con un socio HSC, 2 con un non socio; moltiplicatori: paesi DXCC per banda. Punteggio = punti × moltiplicatori. I QSO con stazioni che non mandano il log valgono solo se il nominativo compare almeno 10 volte nei log. Categorie: soci ≤100 W, non soci ≤100 W, QRP ≤5 W. Log Cabrillo via sites.google.com/view/hsc-contest entro 2 settimane."
+ "notes": "Solo CW. Scambio: RST + numero di socio HSC (es. 599 1688), i non soci RST + NM; niente progressivo. Scrivi il numero HSC in Stazione › Club e numero socio (vuoto = NM). Ogni stazione una volta per banda (80/40/20/15/10 m). Punti: 5 con un socio HSC, 2 con un non socio; moltiplicatori: paesi DXCC per banda. Punteggio = punti × moltiplicatori. I QSO con stazioni che non mandano il log valgono solo se il nominativo compare almeno 10 volte nei log. Categorie: soci ≤100 W, non soci ≤100 W, QRP ≤5 W. Log Cabrillo via sites.google.com/view/hsc-contest entro 2 settimane.",
+ "rules": {
+  "source": "HSC Contest rules (edizioni 28 febbraio e 7 novembre 2027), https://hsc.lima-city.de/en/contests.html, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "MEMBER",
+    "label": "Soci HSC (max 100 W)",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NON-MEMBER",
+    "label": "Non soci (max 100 W)",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "QRP",
+    "label": "QRP, soci e non soci (max 5 W)",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "mode": "CW",
+    "notes": "La stessa stazione al massimo cinque volte nel log."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check-log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://sites.google.com/view/hsc-contest",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo caricamento online, solo Cabrillo. Niente progressivo nello scambio. I QSO con stazioni senza log valgono solo se il nominativo compare almeno 10 volte nei log."
+  }
+ }
 }

@@ -54,5 +54,82 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo FT4 e FT8 su 80, 40, 20, 15 e 10 m; stessa stazione una volta per banda (FT4 o FT8). Scambio: quadrato a 4 caratteri + SNR. Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati (5541 km = 2). Moltiplicatori: campi (2 lettere) per banda. Punteggio: punti × campi. LIMITE: il quadrato mancante si logga ZZ00 e vale 1 punto senza moltiplicatore, qui vale 0 (aggiungi a mano). Si opera fino a 30 ore ma contano solo le prime 24 ore di attività, pause di almeno 30 minuti (non controllato). Categorie: SO Low (≤100 W) e QRP (≤5 W), anche Unlimited (più bande insieme), overlay Classic, Multi-op Low. Vietati autospot, robot e modo DXpedition/multi-stream. Log Cabrillo (CONTEST: FT-CHALLENGE, modo DG) su https://ft-challenge.contesting.com/ftcsubmitlog.php entro 7 giorni (2026: 13 dicembre 23:59 UTC)."
+ "notes": "Solo FT4 e FT8 su 80, 40, 20, 15 e 10 m; stessa stazione una volta per banda (FT4 o FT8). Scambio: quadrato a 4 caratteri + SNR. Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati (5541 km = 2). Moltiplicatori: campi (2 lettere) per banda. Punteggio: punti × campi. LIMITE: il quadrato mancante si logga ZZ00 e vale 1 punto senza moltiplicatore, qui vale 0 (aggiungi a mano). Si opera fino a 30 ore ma contano solo le prime 24 ore di attività, pause di almeno 30 minuti (non controllato). Categorie: SO Low (≤100 W) e QRP (≤5 W), anche Unlimited (più bande insieme), overlay Classic, Multi-op Low. Vietati autospot, robot e modo DXpedition/multi-stream. Log Cabrillo (CONTEST: FT-CHALLENGE, modo DG) su https://ft-challenge.contesting.com/ftcsubmitlog.php entro 7 giorni (2026: 13 dicembre 23:59 UTC).",
+ "rules": {
+  "source": "International FT Challenge Rules 2026 (5-6 dicembre 2026), https://www.rttycontesting.com/ft-challenge/rules/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 24,
+   "minOffTimeMinutes": 30
+  },
+  "categories": [
+   {
+    "id": "SO-LOW",
+    "label": "Singolo operatore bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta (SO2R ammesso solo stesso modo e cicli pari/dispari opposti). Vietati: autospot, operazione robotica, modo DXpedition di WSJT-X, DigiRite Streams, MSHV Multi Answering, CQ alternati su due frequenze della stessa banda. Ricerca QSO assistita ammessa."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Vietati: autospot, operazione robotica, modo DXpedition di WSJT-X, DigiRite Streams, MSHV Multi Answering, CQ alternati su due frequenze della stessa banda. Ricerca QSO assistita ammessa."
+   },
+   {
+    "id": "SO-LOW-UNL",
+    "label": "Singolo operatore bassa potenza Unlimited (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Cinque bande insieme, un segnale per banda. Vietati: autospot, operazione robotica, modo DXpedition di WSJT-X, DigiRite Streams, MSHV Multi Answering, CQ alternati su due frequenze della stessa banda. Ricerca QSO assistita ammessa."
+   },
+   {
+    "id": "SO-QRP-UNL",
+    "label": "Singolo operatore QRP Unlimited (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Cinque bande insieme, un segnale per banda. Vietati: autospot, operazione robotica, modo DXpedition di WSJT-X, DigiRite Streams, MSHV Multi Answering, CQ alternati su due frequenze della stessa banda. Ricerca QSO assistita ammessa."
+   },
+   {
+    "id": "CLASSIC",
+    "label": "Overlay Classic (singolo operatore con una sola radio)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "overlay": "CLASSIC",
+    "powerMaxW": 100,
+    "notes": "In aggiunta alla categoria LOW o QRP; classifiche separate per bassa potenza e QRP."
+   },
+   {
+    "id": "MO-LOW",
+    "label": "Multi-operatore bassa potenza (max 100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta (2 radio ammesse con stesso modo e cicli opposti). Vietati: autospot, operazione robotica, modo DXpedition di WSJT-X, DigiRite Streams, MSHV Multi Answering, CQ alternati su due frequenze della stessa banda. Ricerca QSO assistita ammessa."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ft-challenge.contesting.com/ftcsubmitlog.php",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo invio elettronico, entro le 23:59 UTC del settimo giorno (2026: 13 dicembre). Un nominativo diverso per ogni partecipazione."
+  }
+ }
 }

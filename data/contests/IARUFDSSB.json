@@ -95,5 +95,104 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Chiamata: CQ Field Day. Scambio RS(T) + progressivo da 001 (se il corrispondente non lo passa, registra 000). Punti: fissa con fissa 0; con stazioni fisse in Europa 2, fuori Europa 3; con portatili in Europa 4, fuori Europa 6. Portatile solo chi firma /P, /M, /MM o /AM (anche la tua stazione: metti /P nel nominativo). Ogni stazione una volta per banda; moltiplicatori: paesi WAE/DXCC per banda. Punteggio = punti × moltiplicatori. Le stazioni Field Day si registrano prima su darc.de; regole su alimentazione, antenne e installazione (niente rete elettrica, a 100 m da case e linee). Non assistite: una sola antenna monoelemento ≤ 15 m, niente cluster/skimmer. Single-op QRP: 18 ore su 24, pause in al massimo 3 periodi. Log Cabrillo (CONTEST: IARU-FD-R1-DARC-SSB) su dxhf2.darc.de entro 7 giorni."
+ "notes": "Chiamata: CQ Field Day. Scambio RS(T) + progressivo da 001 (se il corrispondente non lo passa, registra 000). Punti: fissa con fissa 0; con stazioni fisse in Europa 2, fuori Europa 3; con portatili in Europa 4, fuori Europa 6. Portatile solo chi firma /P, /M, /MM o /AM (anche la tua stazione: metti /P nel nominativo). Ogni stazione una volta per banda; moltiplicatori: paesi WAE/DXCC per banda. Punteggio = punti × moltiplicatori. Le stazioni Field Day si registrano prima su darc.de; regole su alimentazione, antenne e installazione (niente rete elettrica, a 100 m da case e linee). Non assistite: una sola antenna monoelemento ≤ 15 m, niente cluster/skimmer. Single-op QRP: 18 ore su 24, pause in al massimo 3 periodi. Log Cabrillo (CONTEST: IARU-FD-R1-DARC-SSB) su dxhf2.darc.de entro 7 giorni.",
+ "rules": {
+  "source": "IARU Region 1 Fieldday - Rules (DARC, DK2OY, 08.12.2026, edizione 2027), https://www.darc.de/der-club/referate/conteste/iaru-region-1-fieldday/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!PORT",
+     "his": "!PORT"
+    },
+    "reason": "Field Day: QSO tra stazioni fisse 0 punti"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-QRP-A",
+    "label": "Portatile singolo operatore QRP (max 5 W), assistito",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "maxOperatingHours": 18,
+    "notes": "Al massimo 18 ore su 24: le 6 ore di pausa in non più di tre periodi, segnate nel log. Stazione portatile: apparati, antenne e alimentazione portati sul posto e indipendenti dalla rete, niente edifici o antenne fisse, almeno 100 m da case abitate e linee elettriche; installazione non prima di 24 ore dall'inizio; un ricetrasmettitore (o un TX e un RX). Registrazione obbligatoria su darc.de. Assistita: cluster e simili ammessi."
+   },
+   {
+    "id": "SO-LP-NA",
+    "label": "Portatile singolo operatore bassa potenza (max 100 W), non assistito",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Stazione portatile: apparati, antenne e alimentazione portati sul posto e indipendenti dalla rete, niente edifici o antenne fisse, almeno 100 m da case abitate e linee elettriche; installazione non prima di 24 ore dall'inizio; un ricetrasmettitore (o un TX e un RX). Registrazione obbligatoria su darc.de. Non assistita: una sola antenna monoelemento (verticale o dipolo) alta al massimo 15 m; vietati cluster, RBN, skimmer, ricevitori remoti, chat."
+   },
+   {
+    "id": "MO-LP-NA",
+    "label": "Portatile multi-operatore bassa potenza (max 100 W), non assistito",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Stazione portatile: apparati, antenne e alimentazione portati sul posto e indipendenti dalla rete, niente edifici o antenne fisse, almeno 100 m da case abitate e linee elettriche; installazione non prima di 24 ore dall'inizio; un ricetrasmettitore (o un TX e un RX). Registrazione obbligatoria su darc.de. Non assistita: una sola antenna monoelemento (verticale o dipolo) alta al massimo 15 m; vietati cluster, RBN, skimmer, ricevitori remoti, chat."
+   },
+   {
+    "id": "MO-LP-A",
+    "label": "Portatile multi-operatore bassa potenza (max 100 W), assistito",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Stazione portatile: apparati, antenne e alimentazione portati sul posto e indipendenti dalla rete, niente edifici o antenne fisse, almeno 100 m da case abitate e linee elettriche; installazione non prima di 24 ore dall'inizio; un ricetrasmettitore (o un TX e un RX). Registrazione obbligatoria su darc.de. Assistita: cluster e simili ammessi."
+   },
+   {
+    "id": "MO-QRP-A",
+    "label": "Portatile multi-operatore QRP (max 5 W), assistito",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Stazione portatile: apparati, antenne e alimentazione portati sul posto e indipendenti dalla rete, niente edifici o antenne fisse, almeno 100 m da case abitate e linee elettriche; installazione non prima di 24 ore dall'inizio; un ricetrasmettitore (o un TX e un RX). Registrazione obbligatoria su darc.de. Assistita: cluster e simili ammessi."
+   },
+   {
+    "id": "MO-HP-A",
+    "label": "Portatile multi-operatore alta potenza (oltre 100 W), assistito",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "notes": "Stazione portatile: apparati, antenne e alimentazione portati sul posto e indipendenti dalla rete, niente edifici o antenne fisse, almeno 100 m da case abitate e linee elettriche; installazione non prima di 24 ore dall'inizio; un ricetrasmettitore (o un TX e un RX). Registrazione obbligatoria su darc.de. Assistita: cluster e simili ammessi."
+   },
+   {
+    "id": "FIXED",
+    "label": "Stazione fissa",
+    "mode": "SSB",
+    "notes": "Anche le stazioni che non rispettano le regole Field Day sono classificate come fisse. Classifiche separate per stazioni in Germania e fuori."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~fdssblog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo. 2027: entro il 12 settembre 2027. Chiamata: CQ Field Day. Se il corrispondente non passa il progressivo, registrare 000."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

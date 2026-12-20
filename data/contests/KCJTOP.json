@@ -110,5 +110,91 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: JA RST + codice di 2 lettere della prefettura/distretto (62, es. TK Tokyo; elenco kcj_pref); DX RST + zona CQ. Punti (dopo il controllo incrociato: valgono solo i QSO con stazioni che inviano il log): DX con JA 2, DX con DX 1; JA con JA 1, JA con DX 2. Moltiplicatori per banda: DX solo prefetture/distretti JA; JA prefetture/distretti + zone CQ dei DX (la zona 25 dei JA non conta). Punteggio: punti × moltiplicatori. Solo 160 m (JA 1801–1820 kHz; 1820–1825 kHz JA solo in risposta ai DX). Log Cabrillo via web o e-mail entro il 1° marzo 15:00 UTC. Nome CONTEST: del Cabrillo non indicato nel regolamento: KCJ-TOPBAND da confermare."
+ "notes": "Scambio: JA RST + codice di 2 lettere della prefettura/distretto (62, es. TK Tokyo; elenco kcj_pref); DX RST + zona CQ. Punti (dopo il controllo incrociato: valgono solo i QSO con stazioni che inviano il log): DX con JA 2, DX con DX 1; JA con JA 1, JA con DX 2. Moltiplicatori per banda: DX solo prefetture/distretti JA; JA prefetture/distretti + zone CQ dei DX (la zona 25 dei JA non conta). Punteggio: punti × moltiplicatori. Solo 160 m (JA 1801–1820 kHz; 1820–1825 kHz JA solo in risposta ai DX). Log Cabrillo via web o e-mail entro il 1° marzo 15:00 UTC. Nome CONTEST: del Cabrillo non indicato nel regolamento: KCJ-TOPBAND da confermare.",
+ "rules": {
+  "source": "The 43rd KCJ Top Band Contest Rules (13-14 febbraio 2027), https://kcj-cw.com/contest/rule/2027_43_top_dx_t.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "CP",
+    "label": "JA singolo operatore fino a 5 W",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Vietata ogni assistenza all'operatore; ammessa la ricerca QSO assistita (cluster, skimmer, RBN). Un solo segnale alla volta; indicare la potenza nel log."
+   },
+   {
+    "id": "CL",
+    "label": "JA singolo operatore oltre 5 fino a 50 W",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 50,
+    "notes": "Vietata ogni assistenza all'operatore; ammessa la ricerca QSO assistita (cluster, skimmer, RBN). Un solo segnale alla volta; indicare la potenza nel log."
+   },
+   {
+    "id": "CM",
+    "label": "JA singolo operatore oltre 50 fino a 100 W",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Vietata ogni assistenza all'operatore; ammessa la ricerca QSO assistita (cluster, skimmer, RBN). Un solo segnale alla volta; indicare la potenza nel log."
+   },
+   {
+    "id": "CH",
+    "label": "JA singolo operatore oltre 100 W",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Vietata ogni assistenza all'operatore; ammessa la ricerca QSO assistita (cluster, skimmer, RBN). Un solo segnale alla volta; indicare la potenza nel log."
+   },
+   {
+    "id": "CMM",
+    "label": "JA multi-operatore",
+    "operator": "MULTI-OP",
+    "mode": "CW",
+    "notes": "Una sola postazione e un solo segnale per banda; nomi di tutti gli operatori nel log."
+   },
+   {
+    "id": "DX",
+    "label": "Stazioni fuori dal Giappone",
+    "mode": "CW",
+    "notes": "I DX registrano l'ora UTC, i JA l'ora JST."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL"
+   },
+   {
+    "id": "EX",
+    "label": "Check-log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.kcj-cw.com/contest/?DX",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Entro le 15:00 UTC del 1° marzo (2027); anche Cabrillo via e-mail a 2027toptest@kcj-cw.com (nominativo nell'oggetto) o cartaceo a Hitoshi Tanaka JH4RAL, 4-31-13-513 Ohe, Ohtsu-City, Shiga 520-2141, Japan. Con foglio riassuntivo (punteggio, nome, indirizzo). Contano solo i QSO con stazioni che mandano il log."
+  },
+  "segments": [
+   {
+    "band": "160",
+    "mode": "CW",
+    "minKHz": 1801,
+    "maxKHz": 1825,
+    "forbidden": false,
+    "when": {
+     "my": "JA"
+    },
+    "reason": "KCJ Top Band: le stazioni JA operano in 1801-1820 kHz; in 1820-1825 kHz solo per rispondere ai DX che chiamano"
+   }
+  ]
+ }
 }

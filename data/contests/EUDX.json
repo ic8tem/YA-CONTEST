@@ -163,5 +163,130 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Tutti lavorano tutti. Scambio: stazioni dell'Unione Europea RST + codice della regione UE (2 lettere + 2 cifre, es. IT06 Campania; scrivilo in Stazione › Sezione; elenco di 275 regioni nel regolamento, punto 7); tutte le altre RST + zona ITU. Punti, stazioni UE: stesso paese 2, altro paese UE 10, paese non UE dello stesso continente 3, altro continente 5. Stazioni non UE: con l'UE 10, stesso paese 2, stesso continente 3, altro continente 5. Moltiplicatori per banda: regioni UE + paesi (elenco DXCC + WAE, più IG9/IH9). La stessa stazione si può lavorare in CW e in SSB sulla stessa banda, ma vale come moltiplicatore una volta sola per banda. Punteggio: punti × (regioni + paesi). Log Cabrillo 3.0 entro 7 giorni; per la Top 3 servono le frequenze esatte (CAT); i multi-single aggiungono in coda alla riga QSO 0 = RUN, 1 = MULT."
+ "notes": "Tutti lavorano tutti. Scambio: stazioni dell'Unione Europea RST + codice della regione UE (2 lettere + 2 cifre, es. IT06 Campania; scrivilo in Stazione › Sezione; elenco di 275 regioni nel regolamento, punto 7); tutte le altre RST + zona ITU. Punti, stazioni UE: stesso paese 2, altro paese UE 10, paese non UE dello stesso continente 3, altro continente 5. Stazioni non UE: con l'UE 10, stesso paese 2, stesso continente 3, altro continente 5. Moltiplicatori per banda: regioni UE + paesi (elenco DXCC + WAE, più IG9/IH9). La stessa stazione si può lavorare in CW e in SSB sulla stessa banda, ma vale come moltiplicatore una volta sola per banda. Punteggio: punti × (regioni + paesi). Log Cabrillo 3.0 entro 7 giorni; per la Top 3 servono le frequenze esatte (CAT); i multi-single aggiungono in coda alla riga QSO 0 = RUN, 1 = MULT.",
+ "rules": {
+  "source": "EU DX Contest rules, 6ª edizione (6-7 febbraio 2027), https://www.eudx-contest.com/rules/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-MIX-HP",
+    "label": "Singolo operatore tutte le bande misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOAB-MIX-LP",
+    "label": "Singolo operatore tutte le bande misto bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOAB-MIX-QRP",
+    "label": "Singolo operatore tutte le bande misto QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOAB-CW-HP",
+    "label": "Singolo operatore tutte le bande CW alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOAB-CW-LP",
+    "label": "Singolo operatore tutte le bande CW bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOAB-SSB-HP",
+    "label": "Singolo operatore tutte le bande SSB alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOAB-SSB-LP",
+    "label": "Singolo operatore tutte le bande SSB bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "SOSB",
+    "label": "Singolo operatore monobanda misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Classifiche separate per 160, 80, 40, 20, 15 e 10 m. Un solo segnale in aria alla volta; cambi di banda e di modo senza limiti. Vietato il Dual-CQ sulla stessa banda."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "tenMinuteRule": true,
+    "notes": "Regola dei 10 minuti dal primo QSO sulla banda; un'altra banda solo per un nuovo moltiplicatore (run e mult con regole dei 10 minuti indipendenti). Un solo segnale alla volta. Nel Cabrillo in coda alla riga QSO 0 = RUN, 1 = MULT."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Sei bande insieme, un solo segnale per banda."
+   },
+   {
+    "id": "MULTI-DISTRIBUTED",
+    "label": "Multi-trasmettitore distribuito, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "DISTRIBUTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Al massimo sei segnali, uno per banda, da sedi diverse ma nella stessa entità DXCC e zona ITU; la regione UE è quella del nominativo usato."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.eudx-contest.com/logs/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo 3.0; check-log accettati. Per la Top 3 frequenza esatta di ogni QSO (CAT, almeno 1 kHz) o registrazione audio. Cluster e skimmer ammessi, autospot vietato; QSO CW solo nel segmento CW e viceversa."
+  }
+ }
 }

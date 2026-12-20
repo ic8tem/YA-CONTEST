@@ -94,5 +94,53 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Scambio: nome + stato (USA) o provincia (Canada); le stazioni DX passano nome + \"DX\" (non il prefisso). Ogni stazione una volta per banda (160–10 m, niente WARC), 1 punto per QSO. Moltiplicatori (una volta nel contest): stati USA e province canadesi, più i paesi DXCC fuori da USA continentali e Canada (KH6 e KL7 sono DX); le stazioni DX non contano K e VE come paesi, solo stati e province. QSO con K1USN: 50 punti in più (51 in tutto), una volta per banda; i punti bonus entrano nella moltiplicazione. Si chiama \"CQ SSO\". Punteggio = punti × moltiplicatore di velocità × moltiplicatori; il moltiplicatore di velocità (velocità massima usata: ≤ 20 wpm ×1, ≤ 15 wpm ×2, ≤ 10 wpm ×3) si dichiara nel modulo di 3830scores.com e il programma non lo applica. Nessun log da inviare: punteggio su 3830scores.com entro 2 giorni. Nessun nome Cabrillo ufficiale (log ADIF per uso personale)."
+ "notes": "Scambio: nome + stato (USA) o provincia (Canada); le stazioni DX passano nome + \"DX\" (non il prefisso). Ogni stazione una volta per banda (160–10 m, niente WARC), 1 punto per QSO. Moltiplicatori (una volta nel contest): stati USA e province canadesi, più i paesi DXCC fuori da USA continentali e Canada (KH6 e KL7 sono DX); le stazioni DX non contano K e VE come paesi, solo stati e province. QSO con K1USN: 50 punti in più (51 in tutto), una volta per banda; i punti bonus entrano nella moltiplicazione. Si chiama \"CQ SSO\". Punteggio = punti × moltiplicatore di velocità × moltiplicatori; il moltiplicatore di velocità (velocità massima usata: ≤ 20 wpm ×1, ≤ 15 wpm ×2, ≤ 10 wpm ×3) si dichiara nel modulo di 3830scores.com e il programma non lo applica. Nessun log da inviare: punteggio su 3830scores.com entro 2 giorni. Nessun nome Cabrillo ufficiale (log ADIF per uso personale).",
+ "rules": {
+  "source": "K1USN SST OPEN Rules, regolamento sul sito K1USN Radio Club https://www.k1usn.com/sso_rules.html (documento Google incorporato nella pagina, edizione in vigore), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "ACADEMY",
+    "label": "Singolo operatore Academy (allievi CW Academy)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Moltiplicatore di velocità dalla velocità più alta usata: fino a 20 wpm ×1, fino a 15 ×2, fino a 10 ×3 (si dichiara su 3830scores.com). Secondo venerdì di settembre 20:00-23:59 UTC."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Moltiplicatore di velocità dalla velocità più alta usata: fino a 20 wpm ×1, fino a 15 ×2, fino a 10 ×3 (si dichiara su 3830scores.com). Secondo venerdì di settembre 20:00-23:59 UTC."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Moltiplicatore di velocità dalla velocità più alta usata: fino a 20 wpm ×1, fino a 15 ×2, fino a 10 ×3 (si dichiara su 3830scores.com). Secondo venerdì di settembre 20:00-23:59 UTC."
+   },
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Moltiplicatore di velocità dalla velocità più alta usata: fino a 20 wpm ×1, fino a 15 ×2, fino a 10 ×3 (si dichiara su 3830scores.com). Secondo venerdì di settembre 20:00-23:59 UTC."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.3830scores.com",
+   "deadlineDays": 2,
+   "format": "other",
+   "notes": "Nessun log da inviare: solo il punteggio sul modulo di 3830scores.com entro 2 giorni (poi il modulo sparisce)."
+  }
+ }
 }

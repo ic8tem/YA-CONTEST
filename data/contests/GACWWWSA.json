@@ -95,5 +95,99 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo CW, 24 ore. Scambio: RST + zona CQ. Punti: altro continente 3, stesso continente altro paese 1, stesso paese 0 (vale solo per i moltiplicatori); per chi è fuori dal Sud America i QSO con il Sud America valgono 5. Stessa stazione una volta per banda. Moltiplicatori per banda: zone CQ + paesi (DXCC-GACW-WAE); /MM conta solo come zona. Punteggio: punti × (zone + paesi). Vietati decodificatori CW, autospot, ricevitori remoti oltre 500 m. Categorie: mono-op monobanda o multibanda, multi-op mono o multi TX; potenza HIGH, LOW (100 W), QRP (5 W). Solo Cabrillo (CATEGORY-BAND ALL/80M…10M, CATEGORY-TRANSMITTER ONE/MULTI) da inviare come indicato su https://gacw.ar (robot di controllo) entro il 30 giugno. Nome CONTEST: del Cabrillo non indicato nel regolamento: WWSA da confermare."
+ "notes": "Solo CW, 24 ore. Scambio: RST + zona CQ. Punti: altro continente 3, stesso continente altro paese 1, stesso paese 0 (vale solo per i moltiplicatori); per chi è fuori dal Sud America i QSO con il Sud America valgono 5. Stessa stazione una volta per banda. Moltiplicatori per banda: zone CQ + paesi (DXCC-GACW-WAE); /MM conta solo come zona. Punteggio: punti × (zone + paesi). Vietati decodificatori CW, autospot, ricevitori remoti oltre 500 m. Categorie: mono-op monobanda o multibanda, multi-op mono o multi TX; potenza HIGH, LOW (100 W), QRP (5 W). Solo Cabrillo (CATEGORY-BAND ALL/80M…10M, CATEGORY-TRANSMITTER ONE/MULTI) da inviare come indicato su https://gacw.ar (robot di controllo) entro il 30 giugno. Nome CONTEST: del Cabrillo non indicato nel regolamento: WWSA da confermare.",
+ "rules": {
+  "source": "World Wide South America CW Contest Rules, revisione 6 febbraio 2024 (GACW), https://gacw.ar/wp-content/uploads/2024/02/WWSA_Reglas_Ingles.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore multibanda alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Un solo segnale in aria; l'operatore fa tutto da solo; cambi di banda liberi. Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore multibanda bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale in aria; l'operatore fa tutto da solo; cambi di banda liberi. Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore multibanda QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale in aria; l'operatore fa tutto da solo; cambi di banda liberi. Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "SOSB-HP",
+    "label": "Singolo operatore monobanda alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "80M, 40M, 20M, 15M o 10M. Un solo segnale in aria; l'operatore fa tutto da solo; cambi di banda liberi. Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "SOSB-LP",
+    "label": "Singolo operatore monobanda bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "80M, 40M, 20M, 15M o 10M. Un solo segnale in aria; l'operatore fa tutto da solo; cambi di banda liberi. Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "SOSB-QRP",
+    "label": "Singolo operatore monobanda QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "80M, 40M, 20M, 15M o 10M. Un solo segnale in aria; l'operatore fa tutto da solo; cambi di banda liberi. Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore (multibanda)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "tenMinuteRule": true,
+    "notes": "Una banda per almeno 10 minuti dal primo QSO; un'altra sola banda ammessa per un nuovo moltiplicatore. Chi viola la regola passa in Multi-Multi. Potenza HIGH, LOW (100 W) o QRP (5 W). Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   },
+   {
+    "id": "MOMT",
+    "label": "Multi-operatore più trasmettitori (multibanda)",
+    "operator": "MULTI-OP",
+    "transmitter": "MULTI",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Trasmettitori senza limite, un solo segnale per banda. Potenza HIGH, LOW (100 W) o QRP (5 W). Vietati decoder CW, autospot, ricevitori/trasmettitori remoti oltre 500 m."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://gacw.ar",
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, secondo le istruzioni del sito gacw.ar (robot di controllo con conferma via e-mail), entro il 30 giugno compreso. Un solo log in ordine cronologico, non per banda. Orari dei due log entro ±5 minuti."
+  }
+ }
 }

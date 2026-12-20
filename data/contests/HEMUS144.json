@@ -45,5 +45,57 @@
   "method": "iaru"
  },
  "score": "sumPoints",
- "logFormat": "edi"
+ "logFormat": "edi",
+ "rules": {
+  "source": "Hemus VHF International Contest - 144 MHz, regolamento BFRA/Radio Club Troyan pubblicato su https://bfra.bg/news/507 (edizione 2024, ultimo testo pubblicato; l'edizione 2026 si è svolta il 2 agosto con lo stesso orario secondo https://vhfcontest.bfra.bg), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 8
+  },
+  "categories": [
+   {
+    "id": "MO",
+    "label": "Multi-operatore, potenza della licenza, tutti i modi",
+    "operator": "MULTI-OP",
+    "band": "2M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO",
+    "label": "Singolo operatore, potenza della licenza, tutti i modi",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-SSB-FM",
+    "label": "Singolo operatore, potenza della licenza, SSB e FM",
+    "operator": "SINGLE-OP",
+    "band": "2M"
+   },
+   {
+    "id": "QRP",
+    "label": "QRP, tutti i modi (meno di 5 W)",
+    "power": "QRP",
+    "band": "2M",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "FM",
+    "label": "FM",
+    "band": "2M",
+    "mode": "FM"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://vhfcontest.bfra.bg/robot",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "EDI entro 7 giorni, sul sistema di invio log del contest o via e-mail a lz2kts@radioclub-troyan.bg. Niente QSO via ripetitori, EME o VoIP. Progressivo unico per tutti i modi; ogni stazione una sola volta qualunque sia il modo. Valutazione secondo le raccomandazioni IARU R1."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

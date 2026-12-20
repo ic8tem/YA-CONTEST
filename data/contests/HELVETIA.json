@@ -103,5 +103,146 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Regolamento USKA 2021 (non c'è una versione più recente pubblica): controllare prima del contest. Scambio: stazioni svizzere RS(T) + cantone (es. 599 ZH: scrivilo in Stazione › Provincia); le altre RS(T) + progressivo di almeno 3 cifre. Ogni stazione una volta per banda e per modo (ogni modo digitale a sé). Punti: con la Svizzera 10, stesso continente 1, altro continente 3. Moltiplicatori: cantoni (26, elenco hb_cantons) e paesi DXCC (Svizzera compresa) per banda. Punteggio = punti × moltiplicatori. Single-op: almeno 6 ore di pausa in al massimo due periodi, da indicare nel log. Bande 160–10 m. Log Cabrillo a contest@uska.ch entro 8 giorni (file NOMINATIVO.CBR)."
+ "notes": "Regolamento USKA 2021 (non c'è una versione più recente pubblica): controllare prima del contest. Scambio: stazioni svizzere RS(T) + cantone (es. 599 ZH: scrivilo in Stazione › Provincia); le altre RS(T) + progressivo di almeno 3 cifre. Ogni stazione una volta per banda e per modo (ogni modo digitale a sé). Punti: con la Svizzera 10, stesso continente 1, altro continente 3. Moltiplicatori: cantoni (26, elenco hb_cantons) e paesi DXCC (Svizzera compresa) per banda. Punteggio = punti × moltiplicatori. Single-op: almeno 6 ore di pausa in al massimo due periodi, da indicare nel log. Bande 160–10 m. Log Cabrillo a contest@uska.ch entro 8 giorni (file NOMINATIVO.CBR).",
+ "rules": {
+  "source": "USKA, Reglemente für die Wettbewerbe auf den Kurzwellenbändern, edizione gennaio 2021, cap. 1 e 2 (Helvetia-Contest), https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/KW_Contest_Reglement_2021_01_30_DE.pdf (ultimo regolamento pubblico trovato; nessuna versione più recente su uska.ch), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-CW-HP",
+    "label": "Singolo operatore CW alta potenza (max 1000 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1000,
+    "maxOperatingHours": 18,
+    "notes": "Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 18,
+    "notes": "Categoria pilota 2021-2022. Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza (max 1000 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1000,
+    "maxOperatingHours": 18,
+    "notes": "Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 18,
+    "notes": "Categoria pilota 2021-2022. Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-MIX-QRP",
+    "label": "Singolo operatore CW + SSB + digitali QRP",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "maxOperatingHours": 18,
+    "notes": "QRP: CW e digitali max 5 W, SSB max 10 W. Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-MIX-LP",
+    "label": "Singolo operatore CW + SSB + digitali bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 18,
+    "notes": "Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "SOAB-MIX-HP",
+    "label": "Singolo operatore CW + SSB + digitali alta potenza (max 1000 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1000,
+    "maxOperatingHours": 18,
+    "notes": "Pausa di almeno 6 ore in al massimo due periodi (inizio e fine nel log, SOAPBOX: o OFFTIME:); l'operatore fa tutto da solo. Un solo segnale alla volta."
+   },
+   {
+    "id": "MOAB-CW-HP",
+    "label": "Multi-operatore CW alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1000,
+    "notes": "Operatori senza limite, un solo nominativo, un solo segnale alla volta; i QSO con membri del proprio team non contano."
+   },
+   {
+    "id": "MOAB-SSB-HP",
+    "label": "Multi-operatore SSB alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1000,
+    "notes": "Operatori senza limite, un solo nominativo, un solo segnale alla volta; i QSO con membri del proprio team non contano."
+   },
+   {
+    "id": "MOAB-MIX-HP",
+    "label": "Multi-operatore CW + SSB + digitali alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1000,
+    "notes": "Operatori senza limite, un solo nominativo, un solo segnale alla volta; i QSO con membri del proprio team non contano."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "3 punti per QSO ascoltato; lo stesso nominativo una sola volta ogni cinque QSO ascoltati consecutivi."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "contest@uska.ch",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, file NOMINATIVO.CBR (o .LOG); il log è accettato quando arriva la conferma. Cluster e skimmer ammessi, autospot vietato; segmenti del band plan IARU."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

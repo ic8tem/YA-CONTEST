@@ -83,5 +83,53 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Velocità massima 20 wpm (meglio più lenti). Scambio: nome + stato (USA) o provincia (Canada); le stazioni DX passano nome + \"DX\" (non il prefisso). Ogni stazione una volta per banda (160–10 m, niente WARC), 1 punto per QSO. Moltiplicatori (una volta nel contest): stati USA e province canadesi, più i paesi DXCC fuori da USA continentali e Canada (KH6 e KL7 sono DX); le stazioni DX non contano K e VE come paesi, solo stati e province. Si chiama \"CQ SST\". Punteggio = QSO × moltiplicatori. Nessun log da inviare: punteggio su 3830scores.com entro 2 giorni. Nessun nome Cabrillo ufficiale (log ADIF per uso personale)."
+ "notes": "Velocità massima 20 wpm (meglio più lenti). Scambio: nome + stato (USA) o provincia (Canada); le stazioni DX passano nome + \"DX\" (non il prefisso). Ogni stazione una volta per banda (160–10 m, niente WARC), 1 punto per QSO. Moltiplicatori (una volta nel contest): stati USA e province canadesi, più i paesi DXCC fuori da USA continentali e Canada (KH6 e KL7 sono DX); le stazioni DX non contano K e VE come paesi, solo stati e province. Si chiama \"CQ SST\". Punteggio = QSO × moltiplicatori. Nessun log da inviare: punteggio su 3830scores.com entro 2 giorni. Nessun nome Cabrillo ufficiale (log ADIF per uso personale).",
+ "rules": {
+  "source": "K1USN Slow Speed Test (SST) Rules, regolamento sul sito K1USN Radio Club https://www.k1usn.com/sst_rules.html (documento Google incorporato nella pagina, edizione in vigore), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "ACADEMY",
+    "label": "Singolo operatore Academy (allievi CW Academy)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Velocità massima 20 wpm (meglio più lento, adattarsi al corrispondente). Ogni lunedì 00-01 UTC e ogni venerdì 20-21 UTC."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Velocità massima 20 wpm (meglio più lento, adattarsi al corrispondente). Ogni lunedì 00-01 UTC e ogni venerdì 20-21 UTC."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Velocità massima 20 wpm (meglio più lento, adattarsi al corrispondente). Ogni lunedì 00-01 UTC e ogni venerdì 20-21 UTC."
+   },
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Velocità massima 20 wpm (meglio più lento, adattarsi al corrispondente). Ogni lunedì 00-01 UTC e ogni venerdì 20-21 UTC."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.3830scores.com",
+   "deadlineDays": 2,
+   "format": "other",
+   "notes": "Nessun log da inviare: solo il punteggio sul modulo di 3830scores.com entro 2 giorni (poi il modulo sparisce)."
+  }
+ }
 }

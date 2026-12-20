@@ -86,5 +86,47 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "adif",
- "notes": "QRP (massimo 5 W), CW, SSB o digitale, niente WARC; si può lavorare chiunque. Scambio: RST, stato/provincia/paese, nome, potenza e temperatura in °F nella posizione dell'operatore (al chiuso la temperatura interna): la temperatura va aggiunta a mano. Stessa stazione una volta per banda (i modi non si distinguono), 1 punto per QSO; stati/province/paesi contano per banda. NQ7RP (anche /x): 100 punti per banda, aggiunti alla fine. Punteggio = QSO × SPC × moltiplicatore di temperatura (≥65 °F ×1, 50–64 ×2, 40–49 ×3, 30–39 ×4, 20–29 ×5, sotto 20 ×6) × campo × alimentazione alternativa × QRPp + bonus NQ7RP: i moltiplicatori di temperatura, campo, alimentazione e QRPp non sono calcolati dal programma. Punteggio sull'autolog di qrpcontest.com entro 30 giorni."
+ "notes": "QRP (massimo 5 W), CW, SSB o digitale, niente WARC; si può lavorare chiunque. Scambio: RST, stato/provincia/paese, nome, potenza e temperatura in °F nella posizione dell'operatore (al chiuso la temperatura interna): la temperatura va aggiunta a mano. Stessa stazione una volta per banda (i modi non si distinguono), 1 punto per QSO; stati/province/paesi contano per banda. NQ7RP (anche /x): 100 punti per banda, aggiunti alla fine. Punteggio = QSO × SPC × moltiplicatore di temperatura (≥65 °F ×1, 50–64 ×2, 40–49 ×3, 30–39 ×4, 20–29 ×5, sotto 20 ×6) × campo × alimentazione alternativa × QRPp + bonus NQ7RP: i moltiplicatori di temperatura, campo, alimentazione e QRPp non sono calcolati dal programma. Punteggio sull'autolog di qrpcontest.com entro 30 giorni.",
+ "rules": {
+  "source": "FYBO General Near-Forever Rules (AZ ScQRPions), https://azscqrpions.org/wp-content/uploads/2018/01/FYBO_General-Near-Forever-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "SINGLE",
+    "label": "Singolo operatore, una stazione, un nominativo (Home o Field)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Versione Home o Field (operazione in campo: moltiplicatore Field). Max 5 W."
+   },
+   {
+    "id": "MULTI-SINGLE",
+    "label": "Più operatori, una stazione, un nominativo (Home o Field)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Versione Home o Field (operazione in campo: moltiplicatore Field). Max 5 W."
+   },
+   {
+    "id": "MULTI-MULTI",
+    "label": "Più operatori, più stazioni, un nominativo (Home o Field)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Versione Home o Field (operazione in campo: moltiplicatore Field). Max 5 W."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.qrpcontest.com",
+   "deadlineDays": 30,
+   "format": "other",
+   "notes": "Riepilogo sull'autolog di qrpcontest.com (QSO, SPC e QSO con NQ7RP per banda, temperatura più bassa, Field, alimentazione alternativa, QRPp), con soapbox."
+  }
+ }
 }

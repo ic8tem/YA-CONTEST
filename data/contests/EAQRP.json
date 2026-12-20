@@ -106,5 +106,119 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Concorso QRP (max 5 W, categoria A QRPp max 1 W), chiamata 'Test EAQRP' senza /QRP. Scambio: RST + lettera di categoria (A QRPp <1 W, B QRP 1-5 W, C autocostruito, D apparato di oltre 30 anni) + M se socio EA-QRP: scrivi la tua (es. B o BM) in Stazione › Club e numero socio. Punti: stesso paese 1, stesso continente 2, altro continente 4; stazioni QRPp e 'veterani' 5, autocostruite 10 ovunque si trovino. Moltiplicatori per banda: ogni socio EA-QRP e ogni paese DXCC. EA6, EA8 ed EA9 valgono come EA sia per i punti sia per i moltiplicatori: il programma li conta come paesi distinti, correggi a mano. Orari per banda (QSO validi solo in queste fasce, non controllate dal programma): sab 17-18 10 m, 18-19 15 m, 19-20 20 m, 20-21 40 m, 21-23 80 m; dom 07-09 40 m, 09-10 20 m, 10-11 15 m, 11-12 10 m. Log in qualsiasi formato, con punteggio dichiarato, a concursos@eaqrp.com entro 30 giorni."
+ "notes": "Concorso QRP (max 5 W, categoria A QRPp max 1 W), chiamata 'Test EAQRP' senza /QRP. Scambio: RST + lettera di categoria (A QRPp <1 W, B QRP 1-5 W, C autocostruito, D apparato di oltre 30 anni) + M se socio EA-QRP: scrivi la tua (es. B o BM) in Stazione › Club e numero socio. Punti: stesso paese 1, stesso continente 2, altro continente 4; stazioni QRPp e 'veterani' 5, autocostruite 10 ovunque si trovino. Moltiplicatori per banda: ogni socio EA-QRP e ogni paese DXCC. EA6, EA8 ed EA9 valgono come EA sia per i punti sia per i moltiplicatori: il programma li conta come paesi distinti, correggi a mano. Orari per banda (QSO validi solo in queste fasce, non controllate dal programma): sab 17-18 10 m, 18-19 15 m, 19-20 20 m, 20-21 40 m, 21-23 80 m; dom 07-09 40 m, 09-10 20 m, 10-11 15 m, 11-12 10 m. Log in qualsiasi formato, con punteggio dichiarato, a concursos@eaqrp.com entro 30 giorni.",
+ "rules": {
+  "source": "Bases Concurso EA-QRP CW 2026, https://www.eaqrp.com/index.php/2-uncategorised/312-concurso-eaqrp-cw-2026, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "band": [
+      "10"
+     ],
+     "utc": "18:00-10:59"
+    },
+    "reason": "EA-QRP: 10 m valido solo sab 17-18 e dom 11-12 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "15"
+     ],
+     "utc": "19:00-09:59"
+    },
+    "reason": "EA-QRP: 15 m valido solo sab 18-19 e dom 10-11 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "20"
+     ],
+     "utc": "20:00-08:59"
+    },
+    "reason": "EA-QRP: 20 m valido solo sab 19-20 e dom 09-10 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "40"
+     ],
+     "utc": "21:00-06:59"
+    },
+    "reason": "EA-QRP: 40 m valido solo sab 20-21 e dom 07-09 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "40"
+     ],
+     "utc": "09:00-19:59"
+    },
+    "reason": "EA-QRP: 40 m valido solo sab 20-21 e dom 07-09 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "80"
+     ],
+     "utc": "23:00-20:59"
+    },
+    "reason": "EA-QRP: 80 m valido solo sab 21-23 UTC"
+   }
+  ],
+  "timing": {
+   "durationHours": 19
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "QRP (1-5 W), categoria B",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Solo singolo operatore multibanda."
+   },
+   {
+    "id": "QRPP",
+    "label": "QRPp (fino a 1 W), categoria A",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1
+   },
+   {
+    "id": "HOMEBREW",
+    "label": "Autocostruito (max 5 W), categoria C",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Almeno uno tra TX, RX o RTX autocostruito."
+   },
+   {
+    "id": "VETERAN",
+    "label": "Apparati veterani (max 5 W), categoria D",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Almeno uno tra TX, RX o RTX costruito da 30 anni o più."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "concursos@eaqrp.com",
+   "deadlineDays": 30,
+   "format": "other",
+   "notes": "Qualsiasi formato, con punti e moltiplicatori dichiarati e descrizione della stazione; anche eaqrp_test@yahoo.es o per posta (Apartado de Correos 17, 16080 Cuenca). Cluster ammesso, autospot vietato; QSO validi solo se presenti in altri due log."
+  }
+ }
 }

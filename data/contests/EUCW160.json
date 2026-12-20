@@ -126,5 +126,77 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo CW (A1A), un operatore, 1810-1840 kHz. Scambio: soci di un club EUCW RST + nome + club + numero socio; altri RST + nome + NM. Scrivi il tuo 'NOME CLUB NUMERO' (es. ENZO INORC 123, o ENZO NM) in Stazione › Club e numero socio. Categorie A ≥150 W, B 5-150 W, C ≤5 W (soci EUCW), D non soci, E SWL. Punti: stesso paese DXCC 1, altro paese dello stesso continente 2, altro continente 5; stazioni ufficiali dei club EUCW (DA0HSC, DF0ACW, DL0DA, F8UFT, G4FOC, HB9HC, ON5CF...) 10. Moltiplicatori: club EUCW diversi lavorati ogni giorno (sabato e domenica contano separatamente). La stessa stazione si può collegare una volta il sabato e una la domenica: il programma segna come doppio il secondo QSO della domenica, che invece vale (punti da aggiungere a mano). Log Cabrillo (CONTEST: EUCW-160M, CLUB: sigla o NM) a commission-concours@uft.net entro 8 giorni; c'è anche il programma dedicato EUCW_160M dell'UFT."
+ "notes": "Solo CW (A1A), un operatore, 1810-1840 kHz. Scambio: soci di un club EUCW RST + nome + club + numero socio; altri RST + nome + NM. Scrivi il tuo 'NOME CLUB NUMERO' (es. ENZO INORC 123, o ENZO NM) in Stazione › Club e numero socio. Categorie A ≥150 W, B 5-150 W, C ≤5 W (soci EUCW), D non soci, E SWL. Punti: stesso paese DXCC 1, altro paese dello stesso continente 2, altro continente 5; stazioni ufficiali dei club EUCW (DA0HSC, DF0ACW, DL0DA, F8UFT, G4FOC, HB9HC, ON5CF...) 10. Moltiplicatori: club EUCW diversi lavorati ogni giorno (sabato e domenica contano separatamente). La stessa stazione si può collegare una volta il sabato e una la domenica: il programma segna come doppio il secondo QSO della domenica, che invece vale (punti da aggiungere a mano). Log Cabrillo (CONTEST: EUCW-160M, CLUB: sigla o NM) a commission-concours@uft.net entro 8 giorni; c'è anche il programma dedicato EUCW_160M dell'UFT.",
+ "rules": {
+  "source": "Règlement Concours EUCW-UFT ON5ME (sessione 2-3 gennaio 2027), https://www.uft.net/activites-et-concours/concours-eucw-uft-on5me/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 11
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A - Soci di club EUCW, 150 W o più",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Un solo operatore, una sola stazione. Orari: sabato 20-23 UTC e domenica 04-07 UTC."
+   },
+   {
+    "id": "B",
+    "label": "B - Soci di club EUCW, oltre 5 e meno di 150 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 150
+   },
+   {
+    "id": "C",
+    "label": "C - Soci di club EUCW, fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "D",
+    "label": "D - Altre stazioni (non soci), qualsiasi potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Scambio RST + nome + NM."
+   },
+   {
+    "id": "E",
+    "label": "E - SWL",
+    "transmitter": "SWL",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Dati completi dei due corrispondenti, 2 punti per ascolto (10 le stazioni ufficiali); la prima stazione di ogni QSO ascoltato una volta al giorno."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "mode": "CW",
+    "minKHz": 1810,
+    "maxKHz": 1840,
+    "forbidden": false,
+    "reason": "EUCW 160 m: solo 1810-1840 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "commission-concours@uft.net",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Cabrillo .LOG o .CBR (CONTEST: EUCW-160M; CLUB: sigla o NM), ricevuto da un robot con conferma entro 24 ore; anche dal programma EUCW_160M dell'UFT."
+  }
+ }
 }

@@ -62,3 +62,12 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **RDXC**: RI1AN entità e oblast a parte, non nel tipo RU.
 - **RDAC**: per gli stranieri i moltiplicatori RDA forse per banda.
 - **QP_PA**: progressivi ammessi fuori ordine (nessun controllo).
+
+## Gruppo 2
+- **HOLYLAND** (da rifare): punti 8/4/2/1 (non-4X) e 8/2/1 (4X), /MM 4 punti; moltiplicatori Area per banda più DXCC per banda; bande 80–10 (non 160); i 4X inviano l'Area di 5 caratteri.
+- **EUHFC**: lo scambio è l'anno (2 cifre) della prima licenza, non il testo «YY»; rulesUrl euhf.s5cc.eu/rules/euhfc_rules_latest.pdf.
+- **IAC**: modi SSB/CW su tutte le bande, digitali solo a 50 MHz, niente FM.
+- **GAGARIN**: fattore ×2 su «PH»: verificare che PH valga per SSB (il motore mappa SSB→PH).
+- **KCJ/KCJTOP**: la zona 25 esclusa per i JA non è nel regolamento; JA CL è >5–50 W.
+- **IARU 70 MHz**: locatore di 4 caratteri solo a 50 MHz (note corrette).
+- **HELVETIA, INC, HEMUS144**: solo regolamenti vecchi.

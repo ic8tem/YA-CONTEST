@@ -88,5 +88,74 @@
  ],
  "mults": [],
  "score": "sumPoints",
- "notes": "Solo CW (A1A), solo single-op, ricezione a orecchio (vietati decoder). Chiamata: CQ DTC. Almeno una delle due stazioni deve essere in Germania. Scambio: stazioni in DL RST + LDK (sigla della targa del circondario o della città, es. DA, MZ, HH, CUX, PLOE: scrivila in Stazione › Provincia); gli altri solo RST. 80 m 3510–3560, 40 m 7010–7040 kHz. Ogni stazione una volta per banda; 1 punto per QSO, 2 con le stazioni di club AGCW/HSC (DA0HSC DF0HSC DK0HSC DL0HSC DF0ACW DF0AGC DL0AGC DK0AG DL0DA DL0SLW). Nessun moltiplicatore: punteggio = somma dei punti. Classi QRP ≤5 W, LP ≤100 W, HP. Log Cabrillo 3.0 su contest.agcw.de/dtc, file DTCaaaa-NOMINATIVO.cbr, entro 14 giorni (17 ottobre)."
+ "notes": "Solo CW (A1A), solo single-op, ricezione a orecchio (vietati decoder). Chiamata: CQ DTC. Almeno una delle due stazioni deve essere in Germania. Scambio: stazioni in DL RST + LDK (sigla della targa del circondario o della città, es. DA, MZ, HH, CUX, PLOE: scrivila in Stazione › Provincia); gli altri solo RST. 80 m 3510–3560, 40 m 7010–7040 kHz. Ogni stazione una volta per banda; 1 punto per QSO, 2 con le stazioni di club AGCW/HSC (DA0HSC DF0HSC DK0HSC DL0HSC DF0ACW DF0AGC DL0AGC DK0AG DL0DA DL0SLW). Nessun moltiplicatore: punteggio = somma dei punti. Classi QRP ≤5 W, LP ≤100 W, HP. Log Cabrillo 3.0 su contest.agcw.de/dtc, file DTCaaaa-NOMINATIVO.cbr, entro 14 giorni (17 ottobre).",
+ "rules": {
+  "source": "Ausschreibung DTC sul sito AGCW https://www.agcw.de/contest/dtc/ (edizione in vigore, 3 ottobre 07:00-10:00 UTC), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!DL",
+     "his": "!DL"
+    },
+    "reason": "DTC: almeno una delle due stazioni deve essere in Germania"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "Singolo operatore QRP (fino a 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Indicare nel log la stazione usata e la potenza esatta; gli apparati QRP originali sono segnati con * nei risultati."
+   },
+   {
+    "id": "LP",
+    "label": "Singolo operatore bassa potenza (oltre 5 fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "HP",
+    "label": "Singolo operatore alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "DTC: sugli 80 m solo 3510-3560 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "DTC: sui 40 m solo 7010-7040 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://contest.agcw.de/dtc",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo 3.0, file DTCaaaa-NOMINATIVO.cbr senza /P, /M ecc.; niente log cartacei. Solo ricezione a orecchio: decoder vietati (squalifica)."
+  }
+ }
 }

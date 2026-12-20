@@ -56,5 +56,59 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo RTTY 45,45 baud. Scambio: RS(T) + anno (4 cifre) della prima licenza dell'operatore (multi-op: la licenza più vecchia); scrivi l'anno in Stazione › Club e numero socio (altrimenti viene inviato il progressivo). 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori: anni diversi ricevuti, per banda. Punteggio: QSO validi × moltiplicatori. Cambio banda dopo 10 minuti anche per i single-op (non controllato). Log Cabrillo entro 5 giorni su dxhf2.darc.de/~igrylog; il nome Cabrillo IG-WW-RY viene dalla UDC N1MM."
+ "notes": "Solo RTTY 45,45 baud. Scambio: RS(T) + anno (4 cifre) della prima licenza dell'operatore (multi-op: la licenza più vecchia); scrivi l'anno in Stazione › Club e numero socio (altrimenti viene inviato il progressivo). 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori: anni diversi ricevuti, per banda. Punteggio: QSO validi × moltiplicatori. Cambio banda dopo 10 minuti anche per i single-op (non controllato). Log Cabrillo entro 5 giorni su dxhf2.darc.de/~igrylog; il nome Cabrillo IG-WW-RY viene dalla UDC N1MM.",
+ "rules": {
+  "source": "IG-RY World Wide RTTY Contest - The Rules (edizione 10-11 aprile 2027), https://www.ig-ry.de/ig-ry-ww-contest, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 30
+  },
+  "categories": [
+   {
+    "id": "SO-HP-AB",
+    "label": "A - Singolo operatore alta potenza tutte le bande (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "tenMinuteRule": true,
+    "notes": "Al massimo 24 ore su 30, pause di almeno 60 minuti; un solo segnale. Vietati sistemi autonomi e robot: cambio frequenza, scelta della stazione, caccia ai moltiplicatori, chiamata e registrazione devono essere fatti dall'operatore. Cambio di banda solo dopo 10 minuti dal primo QSO sulla banda, anche per i singoli operatori (niente SO2R)."
+   },
+   {
+    "id": "SO-LP-AB",
+    "label": "B - Singolo operatore bassa potenza tutte le bande (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "tenMinuteRule": true,
+    "notes": "Al massimo 24 ore su 30, pause di almeno 60 minuti; un solo segnale. Vietati sistemi autonomi e robot: cambio frequenza, scelta della stazione, caccia ai moltiplicatori, chiamata e registrazione devono essere fatti dall'operatore. Cambio di banda solo dopo 10 minuti dal primo QSO sulla banda, anche per i singoli operatori (niente SO2R)."
+   },
+   {
+    "id": "MS",
+    "label": "C - Multi-operatore un trasmettitore (max 1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "tenMinuteRule": true,
+    "notes": "Operatori senza limite, un solo segnale alla volta; tutte le 30 ore. Vietati sistemi autonomi e robot: cambio frequenza, scelta della stazione, caccia ai moltiplicatori, chiamata e registrazione devono essere fatti dall'operatore. Cambio di banda solo dopo 10 minuti dal primo QSO sulla banda, anche per i singoli operatori (niente SO2R)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~igrylog/upload.cgi",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo. In caso di problemi: logs@ig-ry.de. Solo RTTY Baudot 45,45 baud."
+  }
+ }
 }

@@ -171,7 +171,7 @@ public sealed class ScoringEngine
         "sameContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
         "otherContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && !string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
         "naNa" => Me.Continent == "NA" && x.Q.Continent == "NA" && !string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
-        "sameIota" => Field(x, "iota") is { Length: > 0 } io && string.Equals(io, Me.IotaRef, StringComparison.OrdinalIgnoreCase),
+        "sameIota" => Field(x, "iota") is { Length: > 0 } io && string.Equals(io, NormIota(Me.IotaRef), StringComparison.OrdinalIgnoreCase),
         _ => false,
     };
 
@@ -185,8 +185,20 @@ public sealed class ScoringEngine
     static string Field(Ctx x, string id)
     {
         for (int i = 0; i < x.Fields.Count; i++)
-            if (x.Fields[i].Id == id || x.Fields[i].Kind == id) return i < x.Q.RcvdExch.Length ? x.Q.RcvdExch[i].Trim().ToUpperInvariant() : "";
+            if (x.Fields[i].Id == id || x.Fields[i].Kind == id)
+            {
+                var v = i < x.Q.RcvdExch.Length ? x.Q.RcvdExch[i].Trim().ToUpperInvariant() : "";
+                return x.Fields[i].Kind == "iota" ? NormIota(v) : v;
+            }
         return "";
+    }
+
+    /// <summary>Riferimento IOTA nella forma ufficiale "EU-031": "EU031", "eu 31" e simili sono lo stesso
+    /// riferimento (stesso moltiplicatore, stessa isola per i punti).</summary>
+    public static string NormIota(string? s)
+    {
+        var m = Regex.Match((s ?? "").Trim(), @"^([A-Za-z]{2})[\s\-]*([0-9]{1,3})$");
+        return m.Success ? m.Groups[1].Value.ToUpperInvariant() + "-" + m.Groups[2].Value.PadLeft(3, '0') : (s ?? "").Trim().ToUpperInvariant();
     }
 
     int BasePoints(Ctx x)

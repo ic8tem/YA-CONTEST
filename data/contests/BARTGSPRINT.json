@@ -42,10 +42,18 @@
  "mults": [
   {
    "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "DXCC"
+  },
+  {
+   "id": "area",
    "source": "callArea",
    "per": "contest",
-   "label": "Paese/area"
+   "label": "Area W/VE/JA/VK",
+   "regex": "^(K|VE|JA|VK)[0-9]$"
   }
  ],
- "dupe": "band"
+ "dupe": "band",
+ "notes": "Moltiplicatori: tutti i paesi DXCC più le aree JA, W, VE e VK, una sola volta nel contest (il primo W vale paese + area); continenti una sola volta. Punteggio = punti × moltiplicatori × continenti. Gli statunitensi fuori dalla propria area firmano /n."
 }

@@ -59,10 +59,18 @@
  "mults": [
   {
    "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  },
+  {
+   "id": "area",
    "source": "callArea",
    "per": "band",
-   "label": "Paese/area"
+   "label": "Area W/VE/JA/VK",
+   "regex": "^(K|VE|JA|VK)[0-9]$"
   }
  ],
- "dupe": "band"
+ "dupe": "band",
+ "notes": "Moltiplicatori per banda: ogni paese DXCC, compreso il primo QSO con VK, VE, JA e W, più ogni area di chiamata VK, VE, JA e W (W1, WA4, JA2, VK4: un moltiplicatore in più ciascuna); con /x conta l'area indicata (K5DJ/1). Punteggio = somma dei punti × somma dei moltiplicatori."
 }

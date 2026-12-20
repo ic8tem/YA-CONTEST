@@ -1,7 +1,10 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Prove su log reali forniti dall'utente: il file NON è nel repository.
-// Si attivano impostando la variabile d'ambiente YA_TEST_IOTA_CBR al percorso del Cabrillo.
+// Si attivano con variabili d'ambiente (YA_TEST_IOTA_CBR, YA_TEST_CBR, YA_TEST_EDI, YA_TEST_N1MM_DB = database N1MM .s3db).
+using System.Text.RegularExpressions;
+using Microsoft.Data.Sqlite;
 using YaContest.Core.Contest;
+using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
 using Xunit;
@@ -123,5 +126,140 @@ public class RealLogTests
             Assert.Equal(0, mism);
             Assert.Equal(claimed, r.Score);
         }
+    }
+    /// <summary>Nome del contest in N1MM → id della nostra definizione (null = nessuna definizione).</summary>
+    static readonly Dictionary<string, string?> N1mmToId = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["CQWWCW"] = "CQWWCW", ["CQWWSSB"] = "CQWWSSB", ["CQWWRTTY"] = "CQWWRTTY",
+        ["CQWPXCW"] = "CQWPXCW", ["CQWPXSSB"] = "CQWPXSSB", ["CQWPXRTTY"] = "CQWPXRTTY",
+        ["ARRLDXCW"] = "ARRLDXCW", ["ARRLDXSSB"] = "ARRLDXSSB", ["ARRL10M"] = "ARRL10", ["IARU"] = "IARUHF",
+        ["ARIDX"] = "ARIDX", ["WAECW"] = "WAECW", ["WAESSB"] = "WAESSB", ["WAERTTY"] = "WAERTTY",
+        ["SARTGRTTY"] = "SARTGRTTY", ["BARTGRTTYS"] = "BARTGSPRINT", ["IOTA"] = "IOTA", ["DX"] = "DX",
+        ["DXPEDITION"] = "DXPEDITION", ["VHFREG1"] = "IARUR1VHF", ["CQWWVHF"] = "CQVHFSSBCW",
+        ["RUSDXC"] = "RDXC", ["XERTTY"] = "MEXICORTTY",
+    };
+
+    /// <summary>
+    /// Database N1MM Logger+ dell'utente (YA_TEST_N1MM_DB = percorso del .s3db, aperto in sola lettura):
+    /// per ogni istanza di contest con una nostra definizione ricalcola punti, moltiplicatori e punteggio
+    /// e li confronta con quelli registrati da N1MM (somma di Points, flag IsMultiplier1-3). Stampa una tabella.
+    /// Non fallisce sulle differenze (alcune sono note e spiegate): fallisce solo se l'import si rompe.
+    /// YA_DEBUG=1 stampa anche i QSO con punti o moltiplicatori diversi.
+    /// </summary>
+    [Fact]
+    public void N1mm_Database_Comparison()
+    {
+        var path = Environment.GetEnvironmentVariable("YA_TEST_N1MM_DB");
+        if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
+        bool debug = Environment.GetEnvironmentVariable("YA_DEBUG") == "1";
+        var root = Root();
+        var cty = CtyDat.Load(Path.Combine(root, "data", "cty.dat"));
+        var defs = ContestDefinition.LoadFolder(Path.Combine(root, "data", "contests")).ToDictionary(d => d.Id);
+
+        // dati della stazione e delle istanze (categoria di potenza)
+        string stCall = "", stGrid = ""; int stCq = 0, stItu = 0;
+        var power = new Dictionary<int, string>();
+        using (var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString()))
+        {
+            c.Open();
+            using (var cmd = c.CreateCommand())
+            {
+                cmd.CommandText = "SELECT Call, GridSquare, CQZone, IARUZone FROM Station LIMIT 1";
+                using var r = cmd.ExecuteReader();
+                if (r.Read())
+                {
+                    stCall = r.IsDBNull(0) ? "" : r.GetString(0); stGrid = r.IsDBNull(1) ? "" : r.GetString(1);
+                    int.TryParse(Convert.ToString(r.GetValue(2)), out stCq); int.TryParse(Convert.ToString(r.GetValue(3)), out stItu);
+                }
+            }
+            using (var cmd = c.CreateCommand())
+            {
+                cmd.CommandText = "SELECT ContestNR, PowerCategory FROM ContestInstance";
+                using var r = cmd.ExecuteReader();
+                while (r.Read()) power[Convert.ToInt32(r.GetValue(0))] = r.IsDBNull(1) ? "" : r.GetString(1);
+            }
+        }
+
+        _o.WriteLine($"{"Nr",3} {"N1MM",-11} {"def",-11} {"QSO",5} {"dup",4} | {"punti",6} {"molt",6} {"punteggio",10} | {"N1MM pt",7} {"molt",5} {"punteggio",10} | {"QSO≠pt",6} {"QSO≠mlt",7}");
+        var noDef = new SortedSet<string>();
+        int compared = 0;
+        foreach (var inst in N1mmDatabaseImport.ListContests(path).Where(i => i.ContestNr >= 0))
+        {
+            if (!N1mmToId.TryGetValue(inst.ContestName, out var id) || id == null || !defs.TryGetValue(id, out var def)) { noDef.Add(inst.ContestName + (inst.QsoCount == 0 ? " (vuoto)" : "")); continue; }
+            if (inst.QsoCount == 0) continue;
+            var recs = N1mmDatabaseImport.ReadQsos(path, inst.ContestNr, Array.Empty<string>());
+            // nominativo della stazione: StationPrefix o operatore più frequente (log multi-op e spedizioni), altrimenti la tabella Station
+            string Most(string col) => recs.Select(r => r.Raw.GetValueOrDefault(col, "").Trim()).Where(v => v.Length > 0)
+                .GroupBy(v => v).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault() ?? "";
+            var myCall = Most("StationPrefix"); if (myCall.Length == 0) myCall = Most("Operator"); if (myCall.Length == 0) myCall = stCall;
+            var sent = inst.SentExchange.ToUpperInvariant();
+            var loc = Regex.Match(sent, @"\b[A-R]{2}[0-9]{2}([A-X]{2})?\b").Value;
+            var iota = Regex.Match(sent, @"\b([A-Z]{2})-?([0-9]{3})\b");
+            var me = new StationInfo
+            {
+                Call = myCall, Locator = loc.Length > 0 && !stGrid.StartsWith(loc, StringComparison.OrdinalIgnoreCase) ? loc : stGrid,
+                CqZone = myCall == stCall ? stCq : 0, ItuZone = myCall == stCall ? stItu : 0,
+                IotaRef = iota.Success ? iota.Groups[1].Value + "-" + iota.Groups[2].Value : "", IsIsland = iota.Success,
+                PowerW = power.GetValueOrDefault(inst.ContestNr) switch { "QRP" => 5, "LOW" => 100, _ => 1000 },
+            };
+            var e = new ScoringEngine(def, me, cty);
+            var log = new List<Qso>(); var qtcs = new List<Qtc>();
+            foreach (var rec in recs)
+            {
+                var q = rec.Qso;
+                // WAE: N1MM registra i QTC come righe di DXLOG con Exchange1 = RQTC/SQTC (1 punto ciascuno)
+                if (def.Qtc != null && rec.Raw.GetValueOrDefault("Exchange1", "").Trim().ToUpperInvariant() is "RQTC" or "SQTC")
+                { qtcs.Add(new Qtc { TimeUtc = q.TimeUtc, Band = q.Band, Mode = q.Mode }); continue; }
+                q.RcvdExch = N1mmExchange(rec, e.FieldsFor(q.Call));
+                q.RcvdExch = N1mmExchange(rec, e.FieldsFor(q.Call, q.RcvdExch));   // tipi che dipendono dallo scambio (es. HQ IARU)
+                log.Add(q);
+            }
+            var n1Pts = recs.Sum(r => r.Qso.Points);
+            int Flag(N1mmRecord r, string k) => int.TryParse(r.Raw.GetValueOrDefault(k, "0"), out var v) ? v : 0;
+            // BARTG: N1MM usa il terzo moltiplicatore per i continenti, che nel punteggio sono un fattore a parte
+            bool contAsM3 = def.Score == "pointsTimesMultsTimesContinents";
+            int N1Mult(N1mmRecord r) => Flag(r, "IsMultiplier1") + Flag(r, "IsMultiplier2") + (contAsM3 ? 0 : Flag(r, "isMultiplier3"));
+            var n1Mult = recs.Sum(N1Mult);
+            var n1Cont = contAsM3 ? recs.Sum(r => Flag(r, "isMultiplier3")) : 0;
+            var n1Mults = recs.ToDictionary(r => r.Qso, N1Mult);
+            var n1Points = recs.ToDictionary(r => r.Qso, r => r.Qso.Points);
+            int n1Dupes = recs.Count(r => r.IsDupe);
+            var res = e.Score(log, qtcs);
+            long n1Score = def.Score switch
+            {
+                "sumPoints" => n1Pts,
+                "pointsTimesMultsTimesContinents" => (long)n1Pts * n1Mult * n1Cont,
+                _ => def.Mults.Count == 0 ? n1Pts : (long)n1Pts * n1Mult,
+            };
+            // per QSO: punti e numero di nuovi moltiplicatori (pesati come in N1MM, che nel WAE scrive il peso nel flag)
+            double W(Qso q) => q.NewMults.Count == 0 ? 0 : def.Mults.Where(m => m.BandWeight.Count > 0).Any()
+                ? q.NewMults.Count * (def.Mults[0].BandWeight.TryGetValue(q.Band, out var w) ? w : def.Mults[0].BandWeight.GetValueOrDefault("*", 1)) : q.NewMults.Count;
+            var diffPts = log.Where(q => q.Points != n1Points[q]).ToList();
+            var diffMult = log.Where(q => Math.Abs(W(q) - n1Mults[q]) > 0.01).ToList();
+            _o.WriteLine($"{inst.ContestNr,3} {inst.ContestName,-11} {def.Id,-11} {res.Qsos + res.Dupes,5} {res.Dupes,2}/{n1Dupes,-2}| {res.Points + res.Qtcs,6} {res.Mults,6} {res.Score,10} | {n1Pts,7} {n1Mult,5} {n1Score,10} | {diffPts.Count,6} {diffMult.Count,7}  {inst.StartDate[..Math.Min(10, inst.StartDate.Length)]}");
+            if (debug)
+                foreach (var q in log.Where(q => diffPts.Contains(q) || diffMult.Contains(q)))
+                    _o.WriteLine($"      {q.TimeUtc:yyyy-MM-dd HHmm} {q.Band,4} {q.Mode,-4} {q.Call,-12} [{string.Join(' ', q.RcvdExch)}] {q.Country}/{q.Continent} cq{q.CqZone} itu{q.ItuZone}{(q.IsDupe ? " DUPE" : "")}: pt {q.Points} vs {n1Points[q]}, molt [{string.Join(", ", q.NewMults)}] vs {n1Mults[q]}");
+            compared++;
+            Assert.True(res.Qsos + res.Dupes + qtcs.Count == recs.Count);
+        }
+        _o.WriteLine($"Senza definizione: {string.Join(", ", noDef)}");
+        Assert.True(compared > 0);
+    }
+
+    /// <summary>Compone lo scambio ricevuto nell'ordine dei campi della definizione, prendendo le colonne N1MM adatte al tipo di campo.</summary>
+    static string[] N1mmExchange(N1mmRecord r, IList<ExchangeField> fields)
+    {
+        string G(string k) { var v = r.Raw.GetValueOrDefault(k, "").Trim(); return v == "0" && k is "NR" or "ZN" ? "" : v; }
+        string Text() { var s = G("Sect"); if (s.Length == 0) s = G("Exchange1"); return s.Equals("QSO", StringComparison.OrdinalIgnoreCase) ? "" : s; }
+        return fields.Select(f => f.Kind switch
+        {
+            "rst" => G("RCV"),
+            "serial" => G("NR"),
+            "cqzone" or "ituzone" => G("ZN"),
+            "locator" or "locator4" => G("GridSquare"),
+            "power" => G("Power").Length > 0 ? G("Power") : G("Exchange1"),
+            _ => Text(),
+        }).ToArray();
     }
 }

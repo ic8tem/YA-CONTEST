@@ -285,11 +285,41 @@ public class ScoringTests
             var r = e.Score(new[] { Q("DL1ABC", "20", m, "001"), Q("DL1ABC", "40", m, "002"), Q("K1ABC", "20", m, "003"), Q("K2ABC", "20", m, "004"), Q("DL1ABC", "20", m, "005") });
             Assert.Equal(1, r.Dupes);
             Assert.Equal(4, r.Points);
-            Assert.Equal(3, r.Mults);       // DL, aree W1 e W2, una sola volta nel contest
+            Assert.Equal(4, r.Mults);       // DL, paese W + aree W1 e W2, una sola volta nel contest
             Assert.Equal(2, r.Continents);  // EU, NA
-            Assert.Equal(24, r.Score);
+            Assert.Equal(32, r.Score);
             Assert.Equal("001", e.SentExchange(1, m));
         }
+    }
+
+    /// <summary>SARTG e BARTG Sprint: "ogni paese DXCC, compreso il primo QSO con VK, VE, JA e W, più ogni area di
+    /// chiamata VK, VE, JA, W": il paese conta anche per W/VE/JA/VK, e le aree solo per questi quattro (non ZL, ZS...).</summary>
+    [Fact] public void Sartg_Bartg_Country_Plus_Call_Areas()
+    {
+        var e = new ScoringEngine(Def("SARTGRTTY"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var r = e.Score(new[] {
+            Q("K1ABC", "20", Mode.RTTY, "599", "001"), Q("W1XYZ", "20", Mode.RTTY, "599", "002"), Q("K9ABC/1", "20", Mode.RTTY, "599", "003"),
+            Q("N9ABC", "20", Mode.RTTY, "599", "004"), Q("ZL2ABC", "20", Mode.RTTY, "599", "005"), Q("ZL3ABC", "20", Mode.RTTY, "599", "006"),
+            Q("K1ABC", "15", Mode.RTTY, "599", "007") });
+        Assert.Equal(7 * 15, r.Points);
+        Assert.Equal(6, r.Mults);   // 20 m: K, K1, K9, ZL (niente aree ZL); 15 m: K, K1
+        var b = new ScoringEngine(Def("BARTGSPRINT"), new StationInfo { Call = "IK8ABC" }, Cty);
+        r = b.Score(new[] { Q("JA1ABC", "20", Mode.RTTY, "001"), Q("JA2ABC", "15", Mode.RTTY, "002"), Q("DL1ABC", "20", Mode.RTTY, "003") });
+        Assert.Equal(4, r.Mults);   // JA, JA1, JA2, DL
+        Assert.Equal(3 * 4 * 2, r.Score);
+    }
+
+    /// <summary>IOTA: "EU031" e "EU-031" sono lo stesso riferimento (stesso moltiplicatore, e stessa isola per i punti).</summary>
+    [Fact] public void Iota_Reference_Normalized()
+    {
+        Assert.Equal("EU-031", ScoringEngine.NormIota("eu031"));
+        Assert.Equal("OC-001", ScoringEngine.NormIota("OC 1"));
+        var e = new ScoringEngine(Def("IOTA"), new StationInfo { Call = "IK8ABC", IotaRef = "EU-031", IsIsland = true }, Cty);
+        var r = e.Score(new[] {
+            Q("IK8XYZ", "20", Mode.CW, "599", "001", "EU031"), Q("G4ABC", "20", Mode.CW, "599", "002", "EU-005"),
+            Q("M0ABC", "20", Mode.CW, "599", "003", "EU005"), Q("DL1ABC", "20", Mode.CW, "599", "004") });
+        Assert.Equal(5 + 15 + 15 + 5, r.Points);   // stessa isola 5, altra isola 15, continente 5
+        Assert.Equal(2, r.Mults);                  // EU-031, EU-005
     }
 
     [Fact] public void Ure_EaRtty_And_KingOfSpain()

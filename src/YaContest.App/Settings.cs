@@ -33,6 +33,11 @@ public sealed class Settings
     public string RigType { get; set; } = "none";   // none | hamlib | rigctld
     public int HamlibModel { get; set; } = 1;
     public string RigPort { get; set; } = "";
+    public string RigLanHost { get; set; } = "";     // radio in rete: indirizzo IP
+    public int RigLanPort { get; set; }                // 0 = standard (Icom 50001, Kenwood 60000)
+    public string RigLanUser { get; set; } = "";
+    public string RigLanPassword { get; set; } = "";
+    public bool RigLanAdmin { get; set; } = true;     // Kenwood KNS: account amministratore (altrimenti utente registrato)
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;
     public string RigctldHost { get; set; } = "127.0.0.1:4532";

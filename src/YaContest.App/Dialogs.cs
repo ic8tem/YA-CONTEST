@@ -180,7 +180,7 @@ public sealed class RadioDialog : FormDialog
     readonly Settings _s;
     readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
-    readonly NumericUpDown _model, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    readonly NumericUpDown _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
@@ -189,9 +189,18 @@ public sealed class RadioDialog : FormDialog
         _s = s;
         var ports = new List<string> { "" }; ports.AddRange(SafePorts());
         Section("Radio (CAT con Hamlib)");
-        _rigType = Row("Collegamento", Combo(new[] { "none", "hamlib", "rigctld" }, s.RigType), "hamlib = libreria Hamlib dentro YA-CONTEST; rigctld = demone Hamlib esterno.");
-        _model = Row("Modello Hamlib (numero)", Num(s.HamlibModel, 1, 99999), "Es. IC-7300 = 3073, TS-590S = 2031, FT-991 = 1035, K3 = 2029, dummy = 1. L'elenco completo è in 'rigctl -l'.");
-        _port = Row("Porta COM del CAT", Combo(ports, s.RigPort));
+        _rigType = Row("Collegamento", Combo(RigTypes.Values, RigTypes.GetValueOrDefault(s.RigType, RigTypes["none"])),
+            "Porta COM/USB con Hamlib dentro YA-CONTEST; rete LAN per Icom (protocollo RS-BA1) e Kenwood TS-890/TS-990 (KNS); rigctld = demone Hamlib esterno.");
+        _rigs = RigCatalog.Load(s.HamlibPath);
+        var cur = _rigs.FirstOrDefault(r => r.Model == s.HamlibModel);
+        _modelCb = Row("Radio", Combo(_rigs.Select(r => r.Label), cur?.Label ?? ""), "Scrivi le prime lettere per cercare (es. «Icom IC-7»). Elenco della libreria Hamlib.");
+        _modelCb.MaxDropDownHeight = 420;
+        _port = Row("Porta COM del CAT", Combo(ports, s.RigPort), "Solo per il collegamento su porta COM/USB.");
+        _lanHost = Row("Indirizzo IP della radio", Tb(s.RigLanHost), "Solo per la rete LAN (es. 192.168.1.50).");
+        _lanPort = Row("Porta di rete", Num(s.RigLanPort, 0, 65535), "0 = standard (Icom 50001, Kenwood 60000).");
+        _lanUser = Row("Utente della radio", Tb(s.RigLanUser), "Icom: utente impostato nel menu Rete della radio. Kenwood: ID dell'amministratore o di un utente KNS.");
+        _lanPass = Row("Password della radio", new TextBox { Text = s.RigLanPassword, PasswordChar = '•' });
+        _lanAdmin = Row("Account Kenwood", new CheckBox { IsChecked = s.RigLanAdmin, Content = "Amministratore (TS-890S; il TS-990S ha un solo account)" }, "Tolto = utente registrato KNS. Se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.");
         _baud = Row("Velocità", Num(s.RigBaud, 1200, 115200));
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
         _rigctld = Row("Indirizzo rigctld", Tb(s.RigctldHost));
@@ -228,11 +237,25 @@ public sealed class RadioDialog : FormDialog
         _rotHost = Row("Indirizzo UDP", Tb(s.RotorHost));
     }
 
+    static readonly Dictionary<string, string> RigTypes = new()
+    {
+        ["none"] = "nessuna radio", ["hamlib"] = "porta COM / USB (Hamlib)", ["icom-lan"] = "Icom in rete LAN",
+        ["kenwood-lan"] = "Kenwood TS-890 / TS-990 in rete LAN", ["rigctld"] = "rigctld esterno",
+    };
+    readonly List<RigCatalog.Entry> _rigs;
+    readonly ComboBox _modelCb;
+    readonly TextBox _lanHost, _lanUser, _lanPass;
+    readonly CheckBox _lanAdmin;
+    readonly NumericUpDown _lanPort;
+
     static IEnumerable<string> SafePorts() { try { return System.IO.Ports.SerialPort.GetPortNames().OrderBy(p => p); } catch { return Array.Empty<string>(); } }
 
     protected override void Apply()
     {
-        _s.RigType = _rigType.SelectedItem as string ?? "none"; _s.HamlibModel = (int)(_model.Value ?? 1); _s.RigPort = _port.SelectedItem as string ?? "";
+        _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
+        if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
+        _s.RigPort = _port.SelectedItem as string ?? "";
+        _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
@@ -477,3 +500,48 @@ CREDITI
 Le definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara." } };
     }
 }
+
+/// <summary>Elenco delle radio: dalla libreria Hamlib caricata, altrimenti da data/hamlib_rigs.csv.</summary>
+public static class RigCatalog
+{
+    public sealed record Entry(int Model, string Manufacturer, string Name)
+    {
+        public string Label => $"{Manufacturer} {Name}  ({Model})";
+    }
+
+    static List<Entry>? _cache;
+
+    public static List<Entry> Load(string hamlibPath)
+    {
+        if (_cache != null) return _cache;
+        var list = new List<Entry>();
+        try
+        {
+            if (YaContest.Radio.Hamlib.HamlibNative.Load(string.IsNullOrWhiteSpace(hamlibPath) ? null : hamlibPath))
+                list = YaContest.Radio.Hamlib.HamlibNative.RigModels().Select(m => new Entry(m.Model, m.Manufacturer, m.Name)).ToList();
+        }
+        catch { }
+        if (list.Count == 0)
+        {
+            try
+            {
+                var f = Path.Combine(AppContext.BaseDirectory, "data", "hamlib_rigs.csv");
+                foreach (var line in File.ReadLines(f))
+                {
+                    if (line.StartsWith("#") || line.StartsWith("model;")) continue;
+                    var p = line.Split(';');
+                    if (p.Length >= 3 && int.TryParse(p[0], out var n)) list.Add(new Entry(n, p[1].Trim(), p[2].Trim()));
+                }
+            }
+            catch { }
+        }
+        if (list.Count == 0) list.Add(new Entry(1, "Hamlib", "Dummy"));
+        // le marche più usate nei contest in cima, poi le altre in ordine alfabetico
+        string[] top = { "Icom", "Kenwood", "Yaesu", "Elecraft", "FlexRadio", "Apache", "Hamlib" };
+        _cache = list.GroupBy(e => e.Model).Select(g => g.First())
+            .OrderBy(e => Array.IndexOf(top, e.Manufacturer) is var i && i >= 0 ? i : top.Length)
+            .ThenBy(e => e.Manufacturer, StringComparer.OrdinalIgnoreCase).ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        return _cache;
+    }
+}
+

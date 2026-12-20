@@ -38,6 +38,7 @@ public sealed partial class AppServices : IDisposable
     IRig? _rig;
     readonly List<SharedPort> _ports = new();
     SharedPort? _rigPort;
+    SharedPort? _lanPort;   // radio in rete (Kenwood KNS, Icom): porta propria, non del gestore delle COM
     PttController? _ptt;
     ICwKeyer? _cw;
     FskKeyer? _fsk;
@@ -119,6 +120,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _rig?.Dispose()); _rig = null;
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
+        Safe(() => _lanPort?.Dispose()); _lanPort = null;
     }
 
     static void Safe(Action a) { try { a(); } catch (Exception ex) { Diagnostics.Write("Arresto", ex); } }
@@ -280,6 +282,39 @@ public sealed partial class AppServices : IDisposable
                     }
                     _rig = new HamlibRig(o) { ModeOptions = ModeOptions() };
                     break;
+                case "kenwood-lan":
+                {
+                    // Kenwood TS-890S / TS-990S via LAN (KNS): YA-CONTEST fa il login e Hamlib parla CAT dal ponte locale
+                    if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
+                    { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
+                    if (_s.RigLanHost.Length == 0) { _w.Toast("Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)"); break; }
+                    bool is990 = _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs990S;
+                    var lan = new YaContest.Radio.Kenwood.KenwoodLanTransport(new YaContest.Radio.Kenwood.KenwoodLanSettings
+                    {
+                        Host = _s.RigLanHost, Port = _s.RigLanPort > 0 ? _s.RigLanPort : 60000, User = _s.RigLanUser, Password = _s.RigLanPassword,
+                        IsAdmin = _s.RigLanAdmin, Model = is990 ? YaContest.Radio.Kenwood.KenwoodLanModel.Ts990 : YaContest.Radio.Kenwood.KenwoodLanModel.Ts890,
+                    });
+                    lan.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Kenwood LAN: " + msg); _w.RefreshAll(); });
+                    _lanPort = new SharedPort(lan);
+                    int model = is990 || _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    break;
+                }
+                case "icom-lan":
+                {
+                    // Icom in rete (protocollo RS-BA1, come wfview): YA-CONTEST fa il login UDP e Hamlib parla CI-V dal ponte locale
+                    if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
+                    { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
+                    if (_s.RigLanHost.Length == 0) { _w.Toast("Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)"); break; }
+                    var icom = new YaContest.Radio.Icom.IcomLanTransport(new YaContest.Radio.Icom.IcomLanSettings
+                    {
+                        Host = _s.RigLanHost, ControlPort = _s.RigLanPort > 0 ? _s.RigLanPort : 50001, User = _s.RigLanUser, Password = _s.RigLanPassword,
+                    });
+                    icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
+                    _lanPort = new SharedPort(icom);
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    break;
+                }
                 case "rigctld":
                     var (h, p) = HostPort(_s.RigctldHost, 4532);
                     _rig = new RigctldRig(h, p) { ModeOptions = ModeOptions() };

@@ -45,6 +45,8 @@ public sealed class ContestDefinition
     /// <summary>cabrillo | edi | adif</summary>
     public string LogFormat { get; set; } = "cabrillo";
     public string Notes { get; set; } = "";
+    /// <summary>Vietate le banche dati di nominativi (Master.dta, SCP, call history): es. WRTC, regola 12.5.</summary>
+    public bool NoCallDatabases { get; set; }
 
     public List<string> SentFor(string myType) => Sent.TryGetValue(myType, out var l) ? l : Sent.GetValueOrDefault("*") ?? new();
 

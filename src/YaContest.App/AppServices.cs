@@ -191,13 +191,18 @@ public sealed class AppServices : IDisposable
         _w.Toast("Aggiornati: " + string.Join(", ", done));
     }
 
+    bool NoDb => _w.Session?.Def.NoCallDatabases == true;
+
     public IReadOnlyList<string> Partial(string frag, int max)
     {
+        if (NoDb)   // regolamento (es. WRTC): solo i nominativi già lavorati
+            return _w.Session!.Log.Select(q => q.Call).Where(c => c.Contains(frag, StringComparison.OrdinalIgnoreCase)).Distinct().Take(max).ToList();
         try { return _scp.PartialMatches(frag, max); } catch { return Array.Empty<string>(); }
     }
 
     public IReadOnlyList<string> NPlusOne(string frag, Mode mode, int max)
     {
+        if (NoDb) return Array.Empty<string>();
         try
         {
             var m = mode switch { Mode.CW => "CW", Mode.RTTY or Mode.PSK => "RTTY", Mode.SSB or Mode.FM or Mode.AM => "SSB", _ => "CW" };
@@ -208,7 +213,7 @@ public sealed class AppServices : IDisposable
 
     public IReadOnlyDictionary<string, string>? HistoryFor(string call)
     {
-        if (call.Length < 3) return null;
+        if (call.Length < 3 || NoDb) return null;
         try { return _history?.Lookup(call); } catch { return null; }
     }
 
@@ -951,6 +956,7 @@ public sealed class AppServices : IDisposable
                         Contest = s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, Category = Category(), ClaimedScore = s.Score.Score,
                         CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
                         Location = CabrilloLocation(),
+                        TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO"),
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")
                     {

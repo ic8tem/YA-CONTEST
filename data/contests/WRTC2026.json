@@ -1,0 +1,87 @@
+{
+ "id": "WRTC2026",
+ "name": "WRTC 2026 (IARU HF Championship)",
+ "cabrillo": "IARU-HF",
+ "sponsor": "WRTC 2026",
+ "rulesUrl": "https://www.wrtc2026.org/",
+ "rulesVersion": "WRTC 2026 competition rules (final), dal PDF fornito dall'utente il 2026-12-20",
+ "when": "11–12 luglio 2026, 1200Z sabato – 1159Z domenica (insieme all'IARU HF Championship)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "HQ": {
+   "field": "zone",
+   "regex": "^[A-Z]"
+  },
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "ituzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "text",
+    "label": "Zona ITU / HQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "his": "!HQ"
+   }
+  },
+  {
+   "id": "hq",
+   "source": "rcvd:zone",
+   "per": "band",
+   "label": "HQ IARU",
+   "regex": "^[A-Z]"
+  }
+ ],
+ "noCallDatabases": true,
+ "notes": "Punti: 2 con stazioni europee, 5 fuori Europa (continenti secondo le zone CQ). Moltiplicatori: paesi DXCC più sedi HQ delle associazioni IARU per banda (non per modo); AC, R1, R2, R3 al massimo 4 per banda; le HQ non contano come paesi. Scambio RST + zona ITU (UK = 27), solo 5NN come abbreviazione. Regola 12.5: niente Master.dta / Super Check Partial; il check partial mostra solo i nominativi già lavorati. Cabrillo con colonna trasmettitore 0/1; punteggio in tempo reale (contestonlinescore) obbligatorio."
+}

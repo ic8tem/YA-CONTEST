@@ -35,6 +35,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `EA-RTTY` | EA RTTY | RTTY | verificate | `EARTTY.json` |
 | `EUHFC` (nome da verificare) | European HF Championship | CW/SSB | da verificare | `EUHFC.json` |
 | `IARU-HF` | IARU HF World Championship | CW/SSB | verificate | `IARUHF.json` |
+| `IARU-HF` (WRTC) | WRTC 2026 | CW/SSB | dal regolamento WRTC 2026 | `WRTC2026.json` |
 | `OCEANIA-DX-SSB` | Oceania DX Phone | SSB | da verificare (scheda WA7BNM) | `OCDXSSB.json` |
 | `OK-OM-DX` | OK/OM DX Contest CW | CW | da verificare (scheda WA7BNM) | `OKOMDXCW.json` |
 | `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |

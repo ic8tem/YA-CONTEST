@@ -114,5 +114,85 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti, in RTTY e FT4/FT8 (FT4 e FT8 sono lo stesso modo). Scambio: PA RST + provincia (2 lettere, Stazione › Provincia); altri RST + progressivo da 001. Punti: QSO con stazione olandese 3, con gli altri 1. Una stazione vale una volta in RTTY e una in FT4/FT8 su ogni banda: il programma tratta FT4 e FT8 come modi distinti per i doppi, quindi un secondo QSO FT4 dopo uno FT8 con la stessa stazione e banda va considerato doppio a mano. Moltiplicatori: province PA per banda, una volta in RTTY e una in FT4/FT8 (max 24 per banda); i /MM olandesi non sono moltiplicatori. Punteggio: punti × moltiplicatori. Frequenze FT8 del contest 1843/3577/7077/14077/21077/28077, FT4 1840/3580/7080/14083/21080/28080 kHz. Vietati autospot, multi-answer/Fox-Hound, robot e SDR remoti. CATEGORY-MODE: DIGI (solo FTx), RTTY o MIX. Log Cabrillo sul sito PACCdigi o a paccdigi@veronmail.com entro una settimana (2026: 26 aprile)."
+ "notes": "Tutti lavorano tutti, in RTTY e FT4/FT8 (FT4 e FT8 sono lo stesso modo). Scambio: PA RST + provincia (2 lettere, Stazione › Provincia); altri RST + progressivo da 001. Punti: QSO con stazione olandese 3, con gli altri 1. Una stazione vale una volta in RTTY e una in FT4/FT8 su ogni banda: il programma tratta FT4 e FT8 come modi distinti per i doppi, quindi un secondo QSO FT4 dopo uno FT8 con la stessa stazione e banda va considerato doppio a mano. Moltiplicatori: province PA per banda, una volta in RTTY e una in FT4/FT8 (max 24 per banda); i /MM olandesi non sono moltiplicatori. Punteggio: punti × moltiplicatori. Frequenze FT8 del contest 1843/3577/7077/14077/21077/28077, FT4 1840/3580/7080/14083/21080/28080 kHz. Vietati autospot, multi-answer/Fox-Hound, robot e SDR remoti. CATEGORY-MODE: DIGI (solo FTx), RTTY o MIX. Log Cabrillo sul sito PACCdigi o a paccdigi@veronmail.com entro una settimana (2026: 26 aprile).",
+ "rules": {
+  "source": "https://veron.nl/vereniging/commissies-en-werkgroepen/traffic-bureau/hf-contesten/paccdigi-rules/ (PACCdigi Contest 2026 rules, VERON), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "maxOperatingHours": 18,
+    "minOffTimeMinutes": 60,
+    "notes": "Alta potenza: il limite legale del proprio paese. Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 100,
+    "maxOperatingHours": 18,
+    "minOffTimeMinutes": 60,
+    "notes": "Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 5,
+    "maxOperatingHours": 18,
+    "minOffTimeMinutes": 60,
+    "notes": "Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore tutte le bande un trasmettitore alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "tenMinuteRule": true,
+    "notes": "Tutte le 24 ore. Un solo segnale alla volta (stazione \"mult\" ammessa solo con interblocco); la stazione RUN cambia banda al massimo una volta ogni 10 minuti, i QSO fuori regola sono scartati; trasmettitore indicato in ogni QSO; tutti gli operatori nell'intestazione. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL tutte le bande (solo RTTY)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Ogni stazione RTTY ascoltata 1 punto, una volta per banda; al massimo 10 volte per banda come corrispondente; i QSO FT8 ascoltati non contano."
+   },
+   {
+    "id": "NOVICE",
+    "label": "Novice olandese, singolo operatore bassa potenza (solo stazioni PA)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "overlay": "NOVICE",
+    "powerMaxW": 100,
+    "notes": "Cabrillo SINGLE-OP LIMITED LOW NOVICE; bande novice 7000-7200, 14000-14350, 28000-29700 kHz. Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://veron.nl/vereniging/commissies-en-werkgroepen/traffic-bureau/hf-contesten/paccdigi-rules/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Upload Cabrillo dalla pagina Logs del sito PACCdigi oppure e-mail a paccdigi@veronmail.com con nominativo e classe nell'oggetto (es. \"K3ZO FTx\", \"K3ZO MIX\"). File yourcall.log o yourcall.cbr con categoria, indirizzo postale ed e-mail nell'intestazione; niente log cartacei. 2026: entro il 26 aprile 23:59 UTC. Non cancellare i doppi. Vietati autospot, multi-answer/Fox-Hound, robot e SDR remoti. Frequenze FT8 1843/3577/7077/14077/21077/28077, FT4 1840/3580/7080/14083/21080/28080 kHz."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

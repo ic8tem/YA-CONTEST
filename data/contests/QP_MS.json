@@ -133,7 +133,15 @@
  "notes": "Scambio: rapporto + contea (MS), stato/provincia (W/VE), paese (DX; qui \"I\"); in FT4/FT8 si scambia il quadrato. 1 punto in SSB, 2 in CW, RTTY e FT4/FT8; ogni stazione una volta per banda e modo. Moltiplicatori una volta sola: fuori MS le 82 contee (+ i 9 quadrati MS lavorati in FT4/FT8: non modellati); stazioni MS contee + 49 stati + 13 province + DXCC (+ quadrati FT diviso 4: non modellati). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori MS non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili (punteggio come somma per contea). Log entro il 30 aprile a W5XX. Nome Cabrillo non indicato: nome standard WWROF.",
  "rules": {
   "source": "2026 MS QSO Party Rules (PDF), https://arrlmiss.org/wp-content/uploads/2025/12/2026-MS-QSO-PARTY-RULES-FINAL.pdf, verificato il 2026-12-20",
-  "forbidden": [],
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "MSQP: le stazioni fuori dal Mississippi collegano le stazioni del Mississippi"
+   }
+  ],
   "timing": {
    "durationHours": 12
   },

@@ -82,7 +82,7 @@
     "id": "SO-SB-50-FM",
     "label": "Singolo operatore monobanda 6 m solo FM",
     "operator": "SINGLE-OP",
-    "band": "50",
+    "band": "6M",
     "mode": "FM",
     "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
    },
@@ -90,7 +90,7 @@
     "id": "SO-SB-50-ALL",
     "label": "Singolo operatore monobanda 6 m tutti i modi (CW/SSB/FM)",
     "operator": "SINGLE-OP",
-    "band": "50",
+    "band": "6M",
     "mode": "MIXED",
     "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
    },
@@ -98,7 +98,7 @@
     "id": "SO-SB-144-FM",
     "label": "Singolo operatore monobanda 2 m solo FM",
     "operator": "SINGLE-OP",
-    "band": "144",
+    "band": "2M",
     "mode": "FM",
     "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
    },
@@ -106,7 +106,7 @@
     "id": "SO-SB-144-ALL",
     "label": "Singolo operatore monobanda 2 m tutti i modi (CW/SSB/FM)",
     "operator": "SINGLE-OP",
-    "band": "144",
+    "band": "2M",
     "mode": "MIXED",
     "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
    },

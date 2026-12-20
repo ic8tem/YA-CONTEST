@@ -137,5 +137,462 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + contea a 3 lettere (NY), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW, 3 in RTTY/digitale (tutti i digitali sono un modo); ogni stazione una volta per banda e modo. Tutte le bande FCC tranne 30, 17 e 12 m (qui fino ai 70 cm). Fuori NY: moltiplicatori le 62 contee (una volta sola). Stazioni NY: 50 stati (NY con la prima contea) + 62 contee + 13 province, massimo 125; i DX valgono solo punti. Non modellati: mobili/portatili che cambiano contea (si rilavorano), confini di contea (es. \"DUT/PUT\": due QSO)."
+ "notes": "Scambio: RST + contea a 3 lettere (NY), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW, 3 in RTTY/digitale (tutti i digitali sono un modo); ogni stazione una volta per banda e modo. Tutte le bande FCC tranne 30, 17 e 12 m (qui fino ai 70 cm). Fuori NY: moltiplicatori le 62 contee (una volta sola). Stazioni NY: 50 stati (NY con la prima contea) + 62 contee + 13 province, massimo 125; i DX valgono solo punti. Non modellati: mobili/portatili che cambiano contea (si rilavorano), confini di contea (es. \"DUT/PUT\": due QSO).",
+ "rules": {
+  "source": "2026 New York QSO Party Rules v1.1 (25-09-2026), https://nyqp.org/wordpress/wp-content/uploads/2026/09/2026-New-York-QSO-Party-Rules-v1.1-2026-09-25.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "NYQP: le stazioni fuori dallo stato di New York collegano le stazioni di New York"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "FIX-SO-QRP-CW",
+    "label": "Fissa singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-QRP-SSB",
+    "label": "Fissa singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-QRP-MIXED",
+    "label": "Fissa singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-LOW-CW",
+    "label": "Fissa singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-LOW-SSB",
+    "label": "Fissa singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-LOW-MIXED",
+    "label": "Fissa singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-HIGH-CW",
+    "label": "Fissa singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-HIGH-SSB",
+    "label": "Fissa singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-SO-HIGH-MIXED",
+    "label": "Fissa singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Da una stazione permanente; un solo segnale. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-MS-LOW",
+    "label": "Fissa multi-one bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-MS-HIGH",
+    "label": "Fissa multi-one alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-MM-LOW",
+    "label": "Fissa multi-multi bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "FIX-MM-HIGH",
+    "label": "Fissa multi-multi alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "notes": "Un solo segnale per banda. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "SCHOOL-SO",
+    "label": "Scuola singolo operatore (solo New York)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "SCHOOL-MS",
+    "label": "Scuola multi-one (solo New York)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-SO-LOW-CW",
+    "label": "Mobile singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Una sola persona guida, opera e registra (con autista = multi-one). Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-SO-LOW-SSB",
+    "label": "Mobile singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Una sola persona guida, opera e registra (con autista = multi-one). Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-SO-LOW-MIXED",
+    "label": "Mobile singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Una sola persona guida, opera e registra (con autista = multi-one). Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-SO-HIGH-CW",
+    "label": "Mobile singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Una sola persona guida, opera e registra (con autista = multi-one). Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-SO-HIGH-SSB",
+    "label": "Mobile singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Una sola persona guida, opera e registra (con autista = multi-one). Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-SO-HIGH-MIXED",
+    "label": "Mobile singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Una sola persona guida, opera e registra (con autista = multi-one). Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MS-LOW-CW",
+    "label": "Mobile multi-one bassa potenza (100 W), CW",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MS-LOW-SSB",
+    "label": "Mobile multi-one bassa potenza (100 W), fonia",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MS-LOW-MIXED",
+    "label": "Mobile multi-one bassa potenza (100 W), misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MS-HIGH-CW",
+    "label": "Mobile multi-one alta potenza, CW",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MS-HIGH-SSB",
+    "label": "Mobile multi-one alta potenza, fonia",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MS-HIGH-MIXED",
+    "label": "Mobile multi-one alta potenza, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MM-LOW-CW",
+    "label": "Mobile multi-multi bassa potenza (100 W), CW",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MM-LOW-SSB",
+    "label": "Mobile multi-multi bassa potenza (100 W), fonia",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MM-LOW-MIXED",
+    "label": "Mobile multi-multi bassa potenza (100 W), misto",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MM-HIGH-CW",
+    "label": "Mobile multi-multi alta potenza, CW",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MM-HIGH-SSB",
+    "label": "Mobile multi-multi alta potenza, fonia",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "MOB-MM-HIGH-MIXED",
+    "label": "Mobile multi-multi alta potenza, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Operabile in movimento, alimentazione e antenne sul veicolo; da più di una contea NY. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-QRP-CW",
+    "label": "Portatile singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-QRP-SSB",
+    "label": "Portatile singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-QRP-MIXED",
+    "label": "Portatile singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-LOW-CW",
+    "label": "Portatile singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-LOW-SSB",
+    "label": "Portatile singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-LOW-MIXED",
+    "label": "Portatile singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-HIGH-CW",
+    "label": "Portatile singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-HIGH-SSB",
+    "label": "Portatile singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-SO-HIGH-MIXED",
+    "label": "Portatile singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-MS-LOW",
+    "label": "Portatile multi-one bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-MS-HIGH",
+    "label": "Portatile multi-one alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-MM-LOW",
+    "label": "Portatile multi-multi bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   },
+   {
+    "id": "PORT-MM-HIGH",
+    "label": "Portatile multi-multi alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "notes": "Da un luogo non permanente. Potenza: alta oltre 100 W, bassa 5–100 W, QRP fino a 5 W. Niente operazioni automatiche. Spotting di altri incoraggiato; self-spotting solo per mobili e portatili. RTTY/digitale solo in misto e solo con modi che portano lo scambio completo. Overlay (solo bassa potenza/QRP): Rookie, Youth12, Youth17, YL."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://nyqp.contesting.com/nyqpsubmitlog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Entro 14 giorni (2026: 1° novembre 02:00 UTC), solo Cabrillo con il modulo web; niente log cartacei (usare il generatore Cabrillo online). Check log graditi."
+  }
+ }
 }

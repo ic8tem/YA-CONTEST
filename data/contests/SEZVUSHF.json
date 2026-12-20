@@ -110,13 +110,13 @@
    {
     "id": "1A",
     "label": "144 MHz stazione fissa",
-    "band": "144",
+    "band": "2M",
     "notes": "Tornata 144 MHz: domenica di metà marzo 09:00–15:00 UTC."
    },
    {
     "id": "1B",
     "label": "144 MHz stazione portatile",
-    "band": "144",
+    "band": "2M",
     "notes": "Tornata 144 MHz: domenica di metà marzo 09:00–15:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
    },
    {

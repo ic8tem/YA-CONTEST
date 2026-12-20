@@ -64,5 +64,64 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Solo 160 m, ogni stazione una volta. Si chiama \"CQ 070 160m Sprint\". Si sceglie un blocco di 6 ore consecutive dall'inizio di un'ora (indicato al caricamento del log): i QSO fuori dal blocco non contano, va controllato a mano. Scambio: stato/provincia/paese (SPC; le stazioni fuori da USA e Canada mettono il proprio paese in Sezione). Moltiplicatori una sola volta nel contest: stati USA, province canadesi e paesi DXCC; la prima stazione USA, VE, KL7 o KH6 vale due moltiplicatori (paese e stato/provincia), come calcola il programma. Washington DC conta come MD (scrivi MD). Vale anche il proprio SPC. 1 punto per QSO. Punteggio = punti × SPC. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni."
+ "notes": "Solo 160 m, ogni stazione una volta. Si chiama \"CQ 070 160m Sprint\". Si sceglie un blocco di 6 ore consecutive dall'inizio di un'ora (indicato al caricamento del log): i QSO fuori dal blocco non contano, va controllato a mano. Scambio: stato/provincia/paese (SPC; le stazioni fuori da USA e Canada mettono il proprio paese in Sezione). Moltiplicatori una sola volta nel contest: stati USA, province canadesi e paesi DXCC; la prima stazione USA, VE, KL7 o KH6 vale due moltiplicatori (paese e stato/provincia), come calcola il programma. Washington DC conta come MD (scrivi MD). Vale anche il proprio SPC. 1 punto per QSO. Punteggio = punti × SPC. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni.",
+ "rules": {
+  "source": "http://www.podxs070.com/o7o-club-sponsored-contests/160m-great-pumpkin-sprint (regolamento in vigore) + General Contest Rules (\"Contest 2.0\") http://www.podxs070.com/o7o-club-sponsored-contests/general-contest-rules, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24,
+   "maxOperatingHours": 6
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Conta un solo blocco di 6 ore consecutive che inizia all'ora esatta, scelto nella pagina dello scorer. Solo BPSK31 bilaterale su 160 m, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "LOW",
+    "label": "Bassa potenza (25 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "DIGI",
+    "powerMaxW": 25,
+    "notes": "Conta un solo blocco di 6 ore consecutive che inizia all'ora esatta, scelto nella pagina dello scorer. Solo BPSK31 bilaterale su 160 m, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "MEDIUM",
+    "label": "Media potenza (50 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "160M",
+    "mode": "DIGI",
+    "powerMaxW": 50,
+    "notes": "Conta un solo blocco di 6 ore consecutive che inizia all'ora esatta, scelto nella pagina dello scorer. Solo BPSK31 bilaterale su 160 m, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "HIGH",
+    "label": "Alta potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Conta un solo blocco di 6 ore consecutive che inizia all'ora esatta, scelto nella pagina dello scorer. Solo BPSK31 bilaterale su 160 m, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.podxs070.com/uploader-closed",
+   "deadlineDays": 7,
+   "format": "adif",
+   "notes": "Solo ADIF tramite l'Upload scorer del club (il link pubblicato oggi è \"uploader-closed\": si riapre per il contest). Log con troppi doppi o errori diventano check log. Domande: contests@podxs070.com. Frequenze consigliate 1807 / 1838 (Europa) kHz."
+  }
+ }
 }

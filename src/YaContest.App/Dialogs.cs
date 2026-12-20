@@ -3,6 +3,7 @@ using YaContest.Rtty.Cw;
 using Avalonia;
 using Avalonia.Platform.Storage;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using YaContest.Core.Contest;
@@ -395,6 +396,7 @@ public sealed class MacroDialog : FormDialog
     readonly Dictionary<string, TextBox> _t = new();
     readonly Dictionary<string, (TextBox label, TextBox text, TextBox wav, CheckBox comp)> _v = new();
     readonly Slider _vol; readonly ComboBox _filter, _compDb; readonly NumericUpDown _lead;
+    CheckBox? _autoCrLf;
 
     static readonly string[] CompNames = { "Spento", "3 dB", "5 dB", "7 dB", "9 dB", "11 dB", "13 dB" };
     static int CompIndex(int db) => db <= 0 ? 0 : Math.Clamp((db - 1) / 2, 1, 6);
@@ -407,6 +409,9 @@ public sealed class MacroDialog : FormDialog
         foreach (var g in new[] { "CW", "RTTY" })
         {
             Section($"Macro {g}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {{EXCH}} = scambio, {{WIPE}}, {{SPOT}}" + (g == "CW" ? ", < più veloce, > più lento" : ""));
+            if (g == "RTTY")
+                _autoCrLf = Row("A capo automatico", new CheckBox { IsChecked = s.RttyAutoCrLf, Content = "A capo prima e dopo ogni macro RTTY (consigliato)" },
+                    "Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.");
             for (int i = 1; i <= 12; i++) _t[$"{g}.F{i}"] = Row($"{g} F{i}", Tb(s.Macros.GetValueOrDefault($"{g}.F{i}")));
         }
 
@@ -473,6 +478,7 @@ public sealed class MacroDialog : FormDialog
     {
         foreach (var (k, t) in _t) _s.Macros[k] = t.Text ?? "";
         foreach (var (k, v) in _v) _s.Voice[k] = new VoiceMessage { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
+        if (_autoCrLf != null) _s.RttyAutoCrLf = _autoCrLf.IsChecked == true;
         _s.VoiceVolume = (int)_vol.Value; _s.VoiceFilter = Math.Max(0, _filter.SelectedIndex); _s.VoiceCompDb = CompDb(_compDb.SelectedIndex); _s.VoiceLeadMs = (int)(_lead.Value ?? 100);
         _s.Save();
     }
@@ -557,7 +563,7 @@ Ctrl+Invio — registra anche se un campo dello scambio non passa il controllo (
 Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
 F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione.
 Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
-Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT.
+Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT. Ctrl+K o Alt+K — tastiera CW: si scrive e i caratteri partono subito col PTT chiuso (Invio chiude, Esc ferma).
 Dopo un clic sul log, sulle schede o sulla mappa basta scrivere: lettere, cifre e Invio tornano nel campo nominativo.
 Alt+L — gira il rotore verso la stazione (Alt+Maiusc+L percorso lungo). Le banche dati (Master.dta, MASTER.SCP, call history, CALL3) vanno nella cartella indicata in Impostazioni.
 Nel campo nominativo: una frequenza (es. 14025.3 o 025.3) = QSY; CW, SSB, RTTY, FT8 = cambio modo.
@@ -772,5 +778,141 @@ public sealed class LayoutDialog : FormDialog
         foreach (var (k, cb) in _zone)
             _s.PanelZones[k] = MainWindow.Zones.FirstOrDefault(z => z.Name == cb.SelectedItem as string).Key ?? "C";
         _s.Save();
+    }
+}
+
+
+/// <summary>
+/// Tastiera CW (Ctrl+K o Alt+K): il PTT si chiude all'apertura, ogni carattere scritto parte subito.
+/// Invio, Ctrl+K o Alt+K chiudono dopo l'ultimo carattere; Esc ferma tutto all'istante.
+/// </summary>
+public sealed class CwKeyboardWindow : Window
+{
+    readonly AppServices _svc;
+    readonly TextBox _box = new() { FontSize = 18, AcceptsReturn = false, MinWidth = 520, Watermark = "Scrivi: i caratteri partono subito" };
+    readonly System.Text.StringBuilder _sent = new();
+    bool _open, _closing;
+
+    public CwKeyboardWindow(AppServices svc)
+    {
+        _svc = svc;
+        Title = "Tastiera CW"; SizeToContent = SizeToContent.WidthAndHeight; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        _box.FontFamily = Ui.Mono;
+        Ui.Upper(_box);
+        var hint = Ui.Text("PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito", 11, false, "YaMuted");
+        var sp = new StackPanel { Margin = new Thickness(14), Spacing = 8 };
+        sp.Children.Add(_box); sp.Children.Add(hint);
+        Content = sp;
+        // ogni carattere aggiunto parte subito; la cancellazione non richiama quello già trasmesso
+        string prev = "";
+        _box.TextChanged += (_, _) =>
+        {
+            var t = _box.Text ?? "";
+            if (_open && t.Length > prev.Length && t.StartsWith(prev, StringComparison.Ordinal))
+            {
+                var add = t[prev.Length..];
+                _svc.CwKeyboardSend(add);
+                _sent.Append(add);
+            }
+            prev = t;
+        };
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.Key == Key.Escape) { e.Handled = true; Finish(true); }
+            else if (e.Key == Key.Enter || e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { e.Handled = true; Finish(false); }
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        Opened += async (_, _) =>
+        {
+            _box.IsEnabled = false;
+            _open = await _svc.CwKeyboardStartAsync();
+            if (!_open) { Close(); return; }
+            _box.IsEnabled = true; _box.Focus();
+        };
+        Closing += (_, e) => { if (!_closing && _open) { e.Cancel = true; Finish(false); } };
+    }
+
+    async void Finish(bool abort)
+    {
+        if (_closing) return;
+        _closing = true;
+        _box.IsEnabled = false;
+        if (_open) await _svc.CwKeyboardStopAsync(abort, _sent.ToString());
+        Close();
+    }
+}
+
+
+/// <summary>
+/// Tasto destro su un pulsante F1–F12: popup della sola macro di quel tasto, nel modo corrente.
+/// CW e RTTY: il testo; SSB: etichetta e file WAV (con ascolto di prova). «Tutte le macro…» apre la finestra completa.
+/// </summary>
+public sealed class MacroPopup : Window
+{
+    /// <summary>True se si è chiesta la finestra completa.</summary>
+    public bool WantAll { get; private set; }
+
+    public MacroPopup(Settings s, string group, int key)
+    {
+        Title = $"Macro {group} F{key}"; SizeToContent = SizeToContent.WidthAndHeight; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        var sp = new StackPanel { Margin = new Thickness(14), Spacing = 8, MinWidth = 520 };
+        sp.Children.Add(Ui.Text($"F{key} · {group}", 14, true));
+        Action save;
+        if (group == "SSB")
+        {
+            var v = s.Voice.GetValueOrDefault($"F{key}") ?? new VoiceMessage();
+            var lab = new TextBox { Text = v.Label, Watermark = "Etichetta del pulsante" };
+            var wav = new TextBox { Text = v.WavPath, Watermark = "File WAV (copiato nella cartella WAV)" };
+            var browse = new Button { Content = "…" };
+            browse.Click += async (_, _) =>
+            {
+                var f = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "File WAV", FileTypeFilter = new[] { new FilePickerFileType("WAV") { Patterns = new[] { "*.wav" } } } });
+                var path = f.FirstOrDefault()?.TryGetLocalPath(); if (path == null) return;
+                try
+                {
+                    Directory.CreateDirectory(Settings.WavDir);
+                    var target = Path.Combine(Settings.WavDir, Path.GetFileName(path));
+                    if (!string.Equals(Path.GetFullPath(path), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) File.Copy(path, target, true);
+                    wav.Text = Path.GetFileName(path);
+                }
+                catch { wav.Text = path; }
+            };
+            var play = new Button { Content = "▶" };
+            ToolTip.SetTip(play, "Ascolto di prova sulla scheda audio predefinita, senza PTT");
+            play.Click += (_, _) => { try { AppServices.PreviewVoice(wav.Text ?? "", s.VoiceVolume, s.VoiceFilter, s.VoiceCompDb); } catch { } };
+            var stop = new Button { Content = "■" };
+            stop.Click += (_, _) => AppServices.StopPreview();
+            var row = new DockPanel();
+            var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(6, 0, 0, 0) };
+            btns.Children.Add(browse); btns.Children.Add(play); btns.Children.Add(stop);
+            DockPanel.SetDock(btns, Dock.Right); row.Children.Add(btns); row.Children.Add(wav);
+            sp.Children.Add(lab); sp.Children.Add(row);
+            Closed += (_, _) => AppServices.StopPreview();
+            save = () => s.Voice[$"F{key}"] = new VoiceMessage { Label = lab.Text ?? "", Text = v.Text, WavPath = wav.Text ?? "", Composed = v.Composed };
+        }
+        else
+        {
+            var tb = new TextBox { Text = s.Macros.GetValueOrDefault($"{group}.F{key}") ?? "", FontFamily = Ui.Mono, FontSize = 15 };
+            sp.Children.Add(tb);
+            var hint = Ui.Text("* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}"
+                               + (group == "CW" ? " · < più veloce · > più lento" : " · {CR} = a capo"), 11, false, "YaMuted");
+            hint.TextWrapping = TextWrapping.Wrap; hint.MaxWidth = 520;
+            sp.Children.Add(hint);
+            Opened += (_, _) => { tb.Focus(); tb.CaretIndex = tb.Text?.Length ?? 0; };
+            save = () => s.Macros[$"{group}.F{key}"] = tb.Text ?? "";
+        }
+        var ok = new Button { Content = "OK", IsDefault = true, Width = 90 };
+        var cancel = new Button { Content = "Annulla", IsCancel = true, Width = 90 };
+        var all = new Button { Content = "Tutte le macro…" };
+        ok.Click += (_, _) => { save(); s.Save(); Close(); };
+        cancel.Click += (_, _) => Close();
+        all.Click += (_, _) => { save(); s.Save(); WantAll = true; Close(); };
+        var bar = new DockPanel { Margin = new Thickness(0, 6, 0, 0) };
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        right.Children.Add(cancel); right.Children.Add(ok);
+        DockPanel.SetDock(right, Dock.Right); bar.Children.Add(right); bar.Children.Add(all);
+        sp.Children.Add(bar);
+        Content = sp;
     }
 }

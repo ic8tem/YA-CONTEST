@@ -745,6 +745,7 @@ public sealed partial class AppServices : IDisposable
 
     async Task SendCw(string text)
     {
+        Ui(() => _w.Digital.AppendTx(text.Replace("<", "").Replace(">", "")));   // anche in CW il testo trasmesso si vede (col decoder acceso)
         if (!await TxGate().ConfigureAwait(false)) return;
         try
         {
@@ -779,9 +780,11 @@ public sealed partial class AppServices : IDisposable
     async Task SendRtty(string text)
     {
         int gen = Volatile.Read(ref _txGen);
-        // in RTTY si manda sempre a capo prima e dopo, come MMTTY
-        var payload = "\n" + text + " \n";
+        // a capo prima e dopo (di serie, come MMTTY e i programmi da contest); {CR} nella macro = a capo dove si vuole
+        text = text.Replace("{CR}", "\n", StringComparison.OrdinalIgnoreCase);
+        var payload = _s.RttyAutoCrLf ? "\n" + text + " \n" : text + " ";
         if (!await TxGate().ConfigureAwait(false)) return;
+        Ui(() => _w.Digital.AppendTx(payload));   // il testo trasmesso si vede nel riquadro, in rosso
         _rtty?.SetTransmitting(true);
         try
         {
@@ -1686,6 +1689,48 @@ public sealed partial class AppServices : IDisposable
         if (!d.Allowed) { Ui(() => _w.Toast(d.Reason)); return false; }
         if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
         return true;
+    }
+
+    // ------------------------------------------------------------------ tastiera CW (Ctrl+K / Alt+K)
+    bool _cwKbd;
+    Task<bool>? _cwKbdLast;
+
+    /// <summary>Apre la trasmissione da tastiera: controllo multi-op e ampli, PTT chiuso finché la finestrella è aperta.</summary>
+    public async Task<bool> CwKeyboardStartAsync()
+    {
+        if (_cw == null) { Ui(() => _w.Toast("Tastiera CW: nessun keyer CW (Impostazioni › Radio)")); return false; }
+        if (_cwKbd) return true;
+        if (!await TxGate().ConfigureAwait(false)) return false;
+        try { if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false); }
+        catch (Exception ex) { TxDone(); Ui(() => _w.Toast("PTT: " + ErrorText.Of(ex))); return false; }
+        _cwKbd = true;
+        return true;
+    }
+
+    /// <summary>Caratteri scritti nella finestrella: partono subito (il PTT resta chiuso fra uno e l'altro).</summary>
+    public void CwKeyboardSend(string text)
+    {
+        if (!_cwKbd || _cw == null || text.Length == 0) return;
+        _cwKbdLast = _cw.SendAsync(text.ToUpperInvariant());
+    }
+
+    /// <summary>Chiude: aspetta i caratteri ancora in coda (abort = Esc: subito), poi PTT giù.</summary>
+    public async Task CwKeyboardStopAsync(bool abort, string sent)
+    {
+        if (!_cwKbd) return;
+        _cwKbd = false;
+        try
+        {
+            if (abort) Safe(() => _cw?.Abort());
+            else if (_cwKbdLast is { } last) await Task.WhenAny(last, Task.Delay(30000)).ConfigureAwait(false);
+        }
+        finally
+        {
+            try { if (_ptt != null) { if (abort) _ptt.ForceOff(); else await _ptt.OffAsync().ConfigureAwait(false); } } catch { try { _ptt?.ForceOff(); } catch { } }
+            TxDone();
+            _cwKbdLast = null;
+            if (sent.Trim().Length > 0) Ui(() => _w.Digital.AppendTx(sent.Trim()));
+        }
     }
 
     void TxDone() { try { _link?.ReleaseTransmit(); } catch { } try { _amp?.SetTransmitting(false); } catch { } }

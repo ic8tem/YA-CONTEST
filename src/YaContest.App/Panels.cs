@@ -253,7 +253,28 @@ public sealed class DigitalPanel : UserControl
         if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
     }
 
-    public void Append(string chars)
+    public void Append(string chars) => AppendCore(chars, false);
+
+    /// <summary>Testo trasmesso (RTTY, CW): su una riga nuova e in un altro colore, come in MMTTY.</summary>
+    public void AppendTx(string chars)
+    {
+        if (_buf.Length > 0 && _buf[^1] != '\n') { _buf.Append('\n'); _lineStart = _buf.Length; }
+        var text = chars.Replace("\r", "").Trim('\n');
+        if (text.Length == 0) return;
+        int start = _buf.Length;
+        AppendCore(text + "\n", true);
+        int len = Math.Max(0, _buf.Length - 1 - Math.Max(0, start - _trimmed));
+        _tx.Add((Math.Max(0, start - _trimmed), len));
+        _trimmed = 0;
+        ShowText();
+    }
+
+    /// <summary>Tratti di testo trasmesso: posizione e lunghezza nel testo.</summary>
+    readonly List<(int Start, int Len)> _tx = new();
+    int _trimmed;
+    static readonly IBrush TxBrush = new SolidColorBrush(Color.FromRgb(255, 120, 120));
+
+    void AppendCore(string chars, bool tx)
     {
         foreach (var ch in chars)
         {
@@ -261,18 +282,20 @@ public sealed class DigitalPanel : UserControl
             if (ch == '\n' || _buf.Length - _lineStart > 90) { _buf.Append('\n'); _lineStart = _buf.Length; if (ch == '\n') continue; }
             _buf.Append(ch);
         }
-        DecodeLog.Write(chars);   // gli orari solo nel file di testo, non sullo schermo
+        DecodeLog.Write(tx ? "\n[TX] " + chars : chars);   // gli orari solo nel file di testo, non sullo schermo
+        _trimmed = 0;
         if (_buf.Length > 20000)
         {
             int cut = _buf.Length - 15000;
-            _buf.Remove(0, cut); _lineStart = Math.Max(0, _lineStart - cut);
+            _buf.Remove(0, cut); _lineStart = Math.Max(0, _lineStart - cut); _trimmed = cut;
             for (int i = _conv.Count - 1; i >= 0; i--) { var c = _conv[i]; if (c.Start < cut) _conv.RemoveAt(i); else _conv[i] = (c.Start - cut, c.Conv, c.Orig); }
+            for (int i = _tx.Count - 1; i >= 0; i--) { var c = _tx[i]; if (c.Start < cut) _tx.RemoveAt(i); else _tx[i] = (c.Start - cut, c.Len); }
         }
         ShowText();
         _scroll.ScrollToEnd();
     }
 
-    public void Clear() { _buf.Clear(); _lineStart = 0; _conv.Clear(); ShowText(); }
+    public void Clear() { _buf.Clear(); _lineStart = 0; _conv.Clear(); _tx.Clear(); ShowText(); }
 
     /// <summary>Parole convertite col tasto destro (lettere ↔ cifre): posizione nel testo, testo nuovo, testo ricevuto.</summary>
     readonly List<(int Start, string Conv, string Orig)> _conv = new();
@@ -283,6 +306,7 @@ public sealed class DigitalPanel : UserControl
         var t = _buf.ToString();
         // in colore: le parole convertite col tasto destro e le parole combinate del Repeat Match { }
         var marks = _conv.Where(c => c.Start + c.Conv.Length <= t.Length).Select(c => (c.Start, Len: c.Conv.Length, Brush: ConvBrush)).ToList();
+        marks.AddRange(_tx.Where(c => c.Len > 0 && c.Start + c.Len <= t.Length).Select(c => (c.Start, c.Len, Brush: TxBrush)));
         for (int i = t.IndexOf('{'); i >= 0; i = t.IndexOf('{', i + 1))
         {
             int j = t.IndexOf('}', i);

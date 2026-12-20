@@ -22,6 +22,8 @@ public sealed partial class MainWindow
     {
         if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { UndoLast(); return true; }
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Control) { _ = new HelpDialog().ShowDialog(this); return true; }
+        if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
+        if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
         {
             // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"

@@ -67,6 +67,7 @@ public sealed class Settings
     public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
     public bool RttyAtc { get; set; } = true;
     public bool RttyRepeatMatch { get; set; } = true;
+    public bool RttyAutoCrLf { get; set; } = true;     // macro RTTY: a capo prima e dopo (come MMTTY e i programmi da contest)
     // Disposizione dei pannelli (Impostazioni › Disposizione pannelli): automatica secondo lo schermo o a zone scelte
     public bool CustomLayout { get; set; }
     public Dictionary<string, string> PanelZones { get; set; } = new();   // pannello → zona (L, C, B, R1, R2, X = nascosto)

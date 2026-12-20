@@ -287,7 +287,7 @@ public sealed partial class MainWindow : Window
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
-        help.ItemsSource = new object[] { Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
+        help.ItemsSource = new object[] { Item("Manuale d'uso", () => new ManualWindow().Show(this), new KeyGesture(Key.F1, KeyModifiers.Shift)), Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
         return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
     }
 
@@ -310,7 +310,7 @@ public sealed partial class MainWindow : Window
             _fk[i] = new Button { Classes = { "fk" }, Content = $"F{k}", Margin = new Thickness(2), Width = 150 };
             _fk[i].Click += (_, _) => { SendFKey(k); _call.Focus(); };
             // tasto destro: impostazioni di quella macro (CW, RTTY o messaggio vocale secondo il modo)
-            _fk[i].ContextRequested += (_, e) => { e.Handled = true; OpenMacros(k); };
+            _fk[i].ContextRequested += (_, e) => { e.Handled = true; OpenMacroPopup(k); };
             ToolTip.SetTip(_fk[i], "Tasto destro: modifica la macro");
             _fkeys.Children.Add(_fk[i]);
         }
@@ -496,6 +496,15 @@ public sealed partial class MainWindow : Window
     }
 
     public void RelayoutNow() { _layout = ""; ApplyLayout(Bounds.Width); }
+
+    /// <summary>Ctrl+K / Alt+K: tastiera CW, come N1MM. Si scrive e i caratteri partono subito col PTT chiuso.</summary>
+    void OpenCwKeyboard()
+    {
+        if (_mode != Mode.CW) { Toast("Tastiera CW: passa prima in CW"); return; }
+        if (Services == null) return;
+        _ = new CwKeyboardWindow(Services).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => _call.Focus()));
+    }
+
 
     // ------------------------------------------------------------------ contest e log
     public void OpenContest(string id, string? file = null)
@@ -683,6 +692,15 @@ public sealed partial class MainWindow : Window
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
     void OpenMacros(int key) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
+
+    /// <summary>Tasto destro su una macro: popup di quella sola macro; «Tutte le macro…» apre la finestra completa.</summary>
+    async void OpenMacroPopup(int key)
+    {
+        var p = new MacroPopup(_s, MacroGroup(), key);
+        await p.ShowDialog(this);
+        RefreshRadio();
+        if (p.WantAll) OpenMacros(key);
+    }
 
     string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
 

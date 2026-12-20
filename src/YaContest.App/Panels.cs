@@ -145,7 +145,8 @@ public sealed class SpotPanel : UserControl
             var st = Ui.Text(status, 11, false, "YaMuted"); DockPanel.SetDock(st, Dock.Right); row.Children.Add(st);
             var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
             p.Children.Add(Ui.Text(s.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), 13, false, "YaMuted", true));
-            var c = Ui.Text(s.Call, 13, true, status == "molt." ? "YaMult" : status == "doppio" ? "YaDupe" : "YaNew", true);
+            // come N1MM: verde = due o più moltiplicatori nuovi diversi, rosso = uno
+            var c = Ui.Text(s.Call, 13, true, status == "molt.2" ? "YaMult2" : status == "molt." ? "YaMult1" : status == "doppio" ? "YaDupe" : "YaNew", true);
             if (status == "doppio") c.TextDecorations = TextDecorations.Strikethrough;
             p.Children.Add(c);
             row.Children.Add(p);

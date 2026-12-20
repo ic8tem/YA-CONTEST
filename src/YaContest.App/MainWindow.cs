@@ -692,6 +692,9 @@ public sealed partial class MainWindow : Window
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
+    /// <summary>Quanti moltiplicatori diversi vale il nominativo (le voci di NewMults sono «Etichetta valore», una per regola).</summary>
+    public static int MultCount(Evaluation ev) => ev.NewMults.Select(m => m.StartsWith("Extra ") ? m : m[..Math.Max(0, m.LastIndexOf(' '))]).Distinct().Count();
+
     void OpenMacros(int key) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
 
     /// <summary>Tasto destro su una macro: popup di quella sola macro; «Tutte le macro…» apre la finestra completa.</summary>
@@ -802,7 +805,7 @@ public sealed partial class MainWindow : Window
         BuildExchangeFields(call);
         _check.Update(call);
         _qrzCts?.Cancel(); _qrzCts = null; _info3.Text = "";
-        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; SetBandStatus(null); _map.SetCurrent(0, 0); return; }
+        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; SetBandStatus(null); _map.SetCurrent(0, 0); _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
         PrefillZones(call);
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
         var parts = new List<string>();
@@ -813,7 +816,11 @@ public sealed partial class MainWindow : Window
         if (ev.Azimuth is int az) parts.Add($"{az}°");
         _info1.Text = string.Join(" · ", parts);
         _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
-        _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : ev.NewMults.Count > 0 ? "YaMult" : "YaNew");
+        // come N1MM: verde se il nominativo vale due o più moltiplicatori diversi (es. paese e zona), rosso se ne vale uno
+        int mc = ev.IsDupe ? 0 : MultCount(ev);
+        var multColor = mc >= 2 ? "YaMult2" : mc == 1 ? "YaMult1" : null;
+        _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : multColor ?? "YaNew");
+        _call.Res(TextBox.ForegroundProperty, multColor ?? "YaText");
         _lastEv = ev;
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);

@@ -57,6 +57,8 @@
           <SolidColorBrush x:Key="YaText" Color="#E6EDF3"/>
           <SolidColorBrush x:Key="YaMuted" Color="#AEB9C5"/>
           <SolidColorBrush x:Key="YaMult" Color="#F2B84B"/>
+          <SolidColorBrush x:Key="YaMult1" Color="#FF5C5C"/>
+          <SolidColorBrush x:Key="YaMult2" Color="#4BD97A"/>
           <SolidColorBrush x:Key="YaMultBg" Color="#3A2A0C"/>
           <SolidColorBrush x:Key="YaNew" Color="#7CC4FF"/>
           <SolidColorBrush x:Key="YaNewBg" Color="#14293D"/>
@@ -72,6 +74,8 @@
           <SolidColorBrush x:Key="YaText" Color="#17202A"/>
           <SolidColorBrush x:Key="YaMuted" Color="#55606B"/>
           <SolidColorBrush x:Key="YaMult" Color="#9A5B00"/>
+          <SolidColorBrush x:Key="YaMult1" Color="#C62828"/>
+          <SolidColorBrush x:Key="YaMult2" Color="#1B7F3A"/>
           <SolidColorBrush x:Key="YaMultBg" Color="#FCEFD6"/>
           <SolidColorBrush x:Key="YaNew" Color="#0B62A8"/>
           <SolidColorBrush x:Key="YaNewBg" Color="#E2F0FB"/>

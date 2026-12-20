@@ -91,7 +91,8 @@ public sealed partial class AppServices
         _ => current,
     };
 
-    /// <summary>Stato dello spot rispetto al log di adesso: "doppio", "molt.", "nuovo" (o "" senza contest).</summary>
+    /// <summary>Stato dello spot rispetto al log di adesso: "doppio", "molt." (un moltiplicatore nuovo), "molt.2" (due o più
+    /// moltiplicatori diversi, es. paese e zona), "nuovo" (o "" senza contest).</summary>
     public string SpotStatus(SpotItem s)
     {
         var session = _w.Session;
@@ -101,7 +102,7 @@ public sealed partial class AppServices
         {
             var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = ModeForEvaluation(SpotMode(s), _w.CurrentMode), Call = s.Call, RcvdExch = Array.Empty<string>() };
             var ev = session.Engine.Evaluate(q, session.Log);
-            return ev.IsDupe ? "doppio" : ev.NewMults.Count > 0 ? "molt." : "nuovo";
+            return ev.IsDupe ? "doppio" : MainWindow.MultCount(ev) >= 2 ? "molt.2" : MainWindow.MultCount(ev) == 1 ? "molt." : "nuovo";
         }
         catch { return ""; }
     }

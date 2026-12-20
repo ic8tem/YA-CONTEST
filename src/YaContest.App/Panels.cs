@@ -28,7 +28,7 @@ public sealed class CheckPanel : UserControl
         sp.Children.Add(Ui.Text("N+1 (ordinati per errore tipico del modo)", 11, true, "YaMuted")); sp.Children.Add(_n1);
         sp.Children.Add(Ui.Text("Nel log", 11, true, "YaMuted")); sp.Children.Add(_log);
         sp.Children.Add(Ui.Text("Call history / locatore", 11, true, "YaMuted")); sp.Children.Add(_hist);
-        Content = Ui.Panel("Check partial", new ScrollViewer { Content = sp });
+        Content = Ui.Panel("Check partial", new ScrollViewer { Content = sp }, manualChapter: 5);
     }
 
     /// <summary>Colore del nominativo secondo lo stato rispetto al log (come N1MM e Win-Test).</summary>
@@ -118,7 +118,7 @@ public sealed class ScorePanel : UserControl
         sp.Children.Add(_table);
         sp.Children.Add(Ui.Text("Punteggio", 11, false, "YaMuted"));
         sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_rate);
-        Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp });
+        Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp }, manualChapter: 3);
     }
 
     public void Update(ContestSession s, int rate10, int rate100)
@@ -164,7 +164,7 @@ public sealed class SpotPanel : UserControl
     readonly List<SpotItem> _spots = new();
     public MainWindow? Owner { get; set; }
 
-    public SpotPanel() => Content = Ui.Panel("Bandmap e cluster", new ScrollViewer { Content = _list });
+    public SpotPanel() => Content = Ui.Panel("Bandmap e cluster", new ScrollViewer { Content = _list }, manualChapter: 11);
 
     public void Add(SpotItem s)
     {
@@ -284,7 +284,7 @@ public sealed class DigitalPanel : UserControl
         ToolTip.SetTip(_free, "Testo libero RTTY: Invio trasmette (a capo prima e dopo come le macro), Maiusc+Invio va a capo, Esc svuota. Ctrl+K porta qui.");
         DockPanel.SetDock(_free, Dock.Bottom); dp.Children.Add(_free);
         dp.Children.Add(_scroll);
-        Content = Ui.Panel("Testo ricevuto", dp, right);
+        Content = Ui.Panel("Testo ricevuto", dp, right, manualChapter: 8);
     }
 
     /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
@@ -508,7 +508,7 @@ public sealed class QtcPanel : UserControl
         }
         _rows.Children.Add(btns);
         _rows.Children.Add(Ui.Text("Ctrl+Z attiva/disattiva la modalità QTC. In RTTY le righe ricevute si compilano dal testo decodificato.", 11, false, "YaMuted"));
-        Content = Ui.Panel("QTC (WAE)", new ScrollViewer { Content = _rows });
+        Content = Ui.Panel("QTC (WAE)", new ScrollViewer { Content = _rows }, manualChapter: 9);
     }
 
     public void Toggle()
@@ -611,7 +611,7 @@ public sealed class MapPanel : UserControl
     public MapPanel()
     {
         _kind.SelectionChanged += (_, _) => { _canvas.Kind = (MapKind)_kind.SelectedIndex; _canvas.InvalidateVisual(); };
-        Content = Ui.Panel("Mappa", _canvas, _kind);
+        Content = Ui.Panel("Mappa", _canvas, _kind, manualChapter: 3);
     }
     public MapKind Kind { get => _canvas.Kind; set => _kind.SelectedIndex = (int)value; }
     public void Update(ContestSession s, string myLoc) { _canvas.Log = s.Log; _canvas.MyLoc = myLoc; _canvas.InvalidateVisual(); }

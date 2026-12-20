@@ -45,9 +45,17 @@ public static class Ui
         return t.Res(TextBlock.ForegroundProperty, color);
     }
 
-    public static Border Panel(string title, Control content, Control? right = null)
+    public static Border Panel(string title, Control content, Control? right = null, int manualChapter = 0)
     {
         var head = new DockPanel { Margin = new Thickness(10, 6) };
+        if (manualChapter > 0)
+        {
+            // «?»: apre il manuale al capitolo di questo riquadro, nella lingua scelta
+            var q = new Button { Content = "?", Padding = new Thickness(6, 0), MinHeight = 0, FontSize = 11, Margin = new Thickness(6, 0, 0, 0), Background = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center };
+            ToolTip.SetTip(q, "Manuale: capitolo su questo riquadro");
+            q.Click += (_, _) => { var w = new ManualWindow(manualChapter); if (TopLevel.GetTopLevel(q) is Window o) w.Show(o); else w.Show(); };
+            DockPanel.SetDock(q, Dock.Right); head.Children.Add(q);
+        }
         if (right != null) { DockPanel.SetDock(right, Dock.Right); head.Children.Add(right); }
         head.Children.Add(Text(title, 12, true));
         var dp = new DockPanel();

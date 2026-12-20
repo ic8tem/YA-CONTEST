@@ -245,7 +245,7 @@ La categoria serve anche al multi-operatore per scegliere le regole di trasmissi
 Scrivi il nominativo: tutto va in maiuscolo da solo. Da 3 caratteri compaiono sotto i campi tre righe:
 
 1. paese, continente, zona CQ, distanza in km e azimut;
-2. **DOPPIO su questa banda** (grigio), oppure **Nuovo moltiplicatore: …** (giallo), oppure **Nuovo · n punti**;
+2. **DOPPIO su questa banda** (grigio), oppure **Nuovo moltiplicatore: …**, oppure **Nuovo · n punti**. Il nominativo si colora come in N1MM: **verde** se vale almeno due moltiplicatori diversi (es. zona CQ e paese), **rosso** se ne vale uno, barrato se è un doppio;
 3. con QRZ.com attivo, nome, città, locatore, QSL manager e LoTW (capitolo 13).
 
 I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Il campo RST si compila da solo con 599 (59 in fonia). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto.
@@ -695,7 +695,7 @@ In contest il flusso RBN è di centinaia di spot al minuto: meglio un nodo vicin
 
 Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ultimi 30 minuti (al massimo 120), in ordine di frequenza:
 
-- in giallo i moltiplicatori, in azzurro i nuovi, in grigio barrati i doppi; lo stato si ricalcola sul log a ogni cambiamento;
+- colori come in N1MM: in verde chi vale almeno due moltiplicatori diversi, in rosso chi ne vale uno, in azzurro i nuovi, in grigio barrati i doppi; lo stato si ricalcola sul log a ogni cambiamento;
 - gli spot di bande fuori dal contest non entrano; gli spot di modi fuori dal contest non si mostrano (il modo è quello dichiarato dallo spot, altrimenti si deduce dalla frequenza);
 - **clic** su uno spot: QSY, nominativo nel campo e passaggio in S&P, come N1MM;
 - **Ctrl+Su / Ctrl+Giù**: spot precedente o successivo sulla banda, saltando i doppi.

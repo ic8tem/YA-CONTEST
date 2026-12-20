@@ -45,6 +45,14 @@ public sealed class ManualWindow : Window
     static readonly IBrush WarnBg = new SolidColorBrush(Color.FromArgb(46, 255, 150, 40));
     static readonly IBrush CodeBg = new SolidColorBrush(Color.FromArgb(40, 255, 255, 255));
 
+    /// <summary>Apre il manuale al capitolo numero <paramref name="chapterNumber"/> (vale in tutte le lingue).</summary>
+    public ManualWindow(int chapterNumber) : this((string?)null)
+    {
+        var i = _chapters.FindIndex(c => c.Title.StartsWith(chapterNumber + ".") || c.Title.StartsWith(chapterNumber + " "));
+        if (i < 0) i = chapterNumber - 1;
+        if (i >= 0 && i < _chapters.Count) SelectChapter(i);
+    }
+
     public ManualWindow(string? chapter = null)
     {
         Title = "YA-CONTEST — Manuale d'uso"; Width = 1200; Height = 820; WindowStartupLocation = WindowStartupLocation.CenterOwner;

@@ -200,6 +200,8 @@ public sealed class RadioDialog : FormDialog
         _lanPort = Row("Porta di rete", Num(s.RigLanPort, 0, 65535), "0 = standard (Icom 50001, Kenwood 60000).");
         _lanUser = Row("Utente della radio", Tb(s.RigLanUser), "Icom: utente impostato nel menu Rete della radio. Kenwood: ID dell'amministratore o di un utente KNS.");
         _lanPass = Row("Password della radio", new TextBox { Text = s.RigLanPassword, PasswordChar = '•' });
+        _lanAudio = Row("Audio dalla rete", new CheckBox { IsChecked = s.RigLanAudio, Content = "Ricezione (CW, RTTY, cascata) e AFSK in trasmissione via LAN, senza scheda audio" },
+            "Icom: flusso audio della radio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; nel menu della radio la sorgente di modulazione va su LAN). Da provare: formati presi da wfview e open890.");
         _lanAdmin = Row("Account Kenwood", new CheckBox { IsChecked = s.RigLanAdmin, Content = "Amministratore (TS-890S; il TS-990S ha un solo account)" }, "Tolto = utente registrato KNS. Se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.");
         _baud = Row("Velocità", Num(s.RigBaud, 1200, 115200));
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
@@ -260,7 +262,7 @@ public sealed class RadioDialog : FormDialog
     readonly ComboBox _ampType, _ampPort;
     readonly NumericUpDown _ampBaud, _ampTcp;
     readonly CheckBox _ampFollow;
-    readonly CheckBox _lanAdmin;
+    readonly CheckBox _lanAdmin, _lanAudio;
     readonly NumericUpDown _lanPort;
 
     static IEnumerable<string> SafePorts() { try { return System.IO.Ports.SerialPort.GetPortNames().OrderBy(p => p); } catch { return Array.Empty<string>(); } }
@@ -270,7 +272,7 @@ public sealed class RadioDialog : FormDialog
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
-        _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true;
+        _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true; _s.RigLanAudio = _lanAudio.IsChecked == true;
         _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";

@@ -167,6 +167,7 @@ sealed class FakeKenwoodLanRadio : IDisposable
     }
 }
 
+[Collection("RadioInRete")]
 public class KenwoodLanTests
 {
     static KenwoodLanSettings Settings(FakeKenwoodLanRadio r, string user = "kenwood", string pass = "admin", bool admin = true,

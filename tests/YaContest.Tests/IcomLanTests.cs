@@ -15,6 +15,7 @@ using YaContest.Radio.Ports;
 
 namespace YaContest.Tests;
 
+[Collection("RadioInRete")]
 public class IcomLanTests
 {
     static readonly byte[] ReadFreq = { 0xFE, 0xFE, 0x98, 0xE0, 0x03, 0xFD };

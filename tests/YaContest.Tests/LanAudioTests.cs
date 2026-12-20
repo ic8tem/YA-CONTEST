@@ -16,6 +16,7 @@ using YaContest.Radio.Ports;
 
 namespace YaContest.Tests;
 
+[Collection("RadioInRete")]
 public class LanAudioTests
 {
     // ------------------------------------------------------------------ attrezzi

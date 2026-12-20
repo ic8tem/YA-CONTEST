@@ -39,7 +39,9 @@ public sealed partial class AppServices : IDisposable
     readonly List<SharedPort> _ports = new();
     SharedPort? _rigPort;
     AmpAdapter? _amp;
-    SharedPort? _lanPort;   // radio in rete (Kenwood KNS, Icom): porta propria, non del gestore delle COM
+    SharedPort? _lanPort;
+    YaContest.Radio.Ports.ILanAudio? _lanAudio;   // audio della radio in rete (se scelto)
+    event Action<float[], int, int>? LanAudioIn;   // campioni dalla rete, già sul thread dell'interfaccia   // radio in rete (Kenwood KNS, Icom): porta propria, non del gestore delle COM
     PttController? _ptt;
     ICwKeyer? _cw;
     FskKeyer? _fsk;
@@ -123,6 +125,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _rig?.Dispose()); _rig = null;
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
+        Safe(() => _lanAudio?.Dispose()); _lanAudio = null;
         Safe(() => _lanPort?.Dispose()); _lanPort = null;
         Safe(() => _amp?.Dispose()); _amp = null; _w.SetAmpStatus("");
     }
@@ -268,6 +271,14 @@ public sealed partial class AppServices : IDisposable
         if (loc != null && loc.Length >= 6) _w.Map.SetSpots(new[] { (call, loc[..6]) });
     }
 
+    /// <summary>Audio della radio in rete: i campioni vanno ai decodificatori sul thread dell'interfaccia.</summary>
+    void AttachLanAudio(YaContest.Radio.Ports.ILanAudio a)
+    {
+        _lanAudio = a;
+        a.Received += (x, n, rate) => { var copy = new float[n]; Array.Copy(x, copy, n); Ui(() => { try { LanAudioIn?.Invoke(copy, n, rate); } catch { } }); };
+        try { a.Start(); } catch (Exception ex) { Diagnostics.Write("Audio LAN", ex); _w.Toast("Audio in rete: " + ErrorText.Of(ex)); }
+    }
+
     /// <summary>
     /// Porta delle linee del PTT: quella scelta; se vuota, la porta del CW quando il CW va su DTR/RTS (interfacce a
     /// due linee: DTR = CW, RTS = PTT), altrimenti quella del CAT.
@@ -338,6 +349,7 @@ public sealed partial class AppServices : IDisposable
                     });
                     lan.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Kenwood LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(lan);
+                    if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan));
                     int model = is990 || _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
                     _rig = new HamlibRig(new HamlibRigOptions { Model = model, PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
                     break;
@@ -351,7 +363,9 @@ public sealed partial class AppServices : IDisposable
                     var icom = new YaContest.Radio.Icom.IcomLanTransport(new YaContest.Radio.Icom.IcomLanSettings
                     {
                         Host = _s.RigLanHost, ControlPort = _s.RigLanPort > 0 ? _s.RigLanPort : 50001, User = _s.RigLanUser, Password = _s.RigLanPassword,
+                        EnableAudio = _s.RigLanAudio,
                     });
+                    if (_s.RigLanAudio && icom.Audio != null) AttachLanAudio(icom.Audio);
                     icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(icom);
                     _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
@@ -728,6 +742,16 @@ public sealed partial class AppServices : IDisposable
         {
             if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false);
             if (cts.IsCancellationRequested || (gen >= 0 && gen != Volatile.Read(ref _txGen))) return;
+            if (_lanAudio is { CanTransmit: true } la)
+            {
+                // radio in rete: l'audio (AFSK, messaggi vocali, TUNE) va alla radio via LAN
+                la.Send(samples, samples.Length, rate);
+                var stop = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 0.3);
+                while (!cts.IsCancellationRequested && DateTime.UtcNow < stop) await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
+                while (!cts.IsCancellationRequested && LanTxQueued(la) > 0) await Task.Delay(20, CancellationToken.None).ConfigureAwait(false);
+                if (cts.IsCancellationRequested) LanClearTx(la);
+                return;
+            }
             RttyEngine.Play(samples, rate, _s.AudioOutDevice);
             var end = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 2);
             await Task.Delay(100, CancellationToken.None).ConfigureAwait(false);
@@ -821,9 +845,19 @@ public sealed partial class AppServices : IDisposable
         });
     }
 
+    static int LanTxQueued(YaContest.Radio.Ports.ILanAudio a) => a switch
+    {
+        YaContest.Radio.Kenwood.KenwoodLanAudio k => k.TxQueued, YaContest.Radio.Icom.IcomLanAudio i => i.TxQueued, _ => 0,
+    };
+    static void LanClearTx(YaContest.Radio.Ports.ILanAudio? a)
+    {
+        if (a is YaContest.Radio.Kenwood.KenwoodLanAudio k) k.ClearTx(); else if (a is YaContest.Radio.Icom.IcomLanAudio i) i.ClearTx();
+    }
+
     public void AbortTx()
     {
         _tuneCts?.Cancel();
+        LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
         _txCts?.Cancel();
         Safe(() => _cw?.Abort());
@@ -891,7 +925,15 @@ public sealed partial class AppServices : IDisposable
     {
         try
         {
-            _cwRx = CwAudioDecoder.Open(_s.AudioInDevice, 0, _s.CwPitchHz);
+            if (_lanAudio != null)
+            {
+                // audio dalla radio in rete: niente scheda audio, i campioni arrivano da LanAudioIn
+                var d = _cwRx = new CwAudioDecoder(_s.CwPitchHz);
+                Action<float[], int, int> feed = (x, n, rate) => { if (_cwRx == d) d.Feed(x, n, rate); };
+                LanAudioIn += feed;
+                _cwLanFeed = feed;
+            }
+            else _cwRx = CwAudioDecoder.Open(_s.AudioInDevice, 0, _s.CwPitchHz);
             try { _cwRx.UseDeep = _s.CwDeep && CwAudioDecoder.DeepAvailable; } catch (Exception ex) { Diagnostics.Write("DeepCW", ex); }
             // cascata: le righe dello spettro arrivano dal Poll (thread dell'interfaccia)
             var wf = _w.Digital.Waterfall;
@@ -923,8 +965,11 @@ public sealed partial class AppServices : IDisposable
 
     int _cwRetries;
 
+    Action<float[], int, int>? _cwLanFeed, _rttyLanFeed;
+
     void StopCwRx()
     {
+        if (_cwLanFeed != null) { LanAudioIn -= _cwLanFeed; _cwLanFeed = null; }
         _cwTimer?.Stop(); _cwTimer = null;
         if (_cwRx != null) { Safe(() => _cwRx.Dispose()); _cwRx = null; }
     }
@@ -966,7 +1011,19 @@ public sealed partial class AppServices : IDisposable
             }
             catch { try { _rtty.SetCallsignList(null); } catch { } }
             _rtty.CharReceived += OnRttyChar;
-            _rtty.StartCapture(_s.AudioInDevice);
+            if (_lanAudio != null)
+            {
+                var eng = _rtty;
+                Action<float[], int, int> feed = (x, n, rate) =>
+                {
+                    if (_rtty != eng) return;
+                    var y = rate == eng.SampleRate ? x : YaContest.Radio.Ports.LanAudioDsp.Resample(x, n, rate, eng.SampleRate);
+                    eng.Process(y, rate == eng.SampleRate ? n : y.Length);
+                };
+                LanAudioIn += feed;
+                _rttyLanFeed = feed;
+            }
+            else _rtty.StartCapture(_s.AudioInDevice);
             _rttyError = "";
             _rttyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             _rttyTimer.Tick += (_, _) => PollRtty();
@@ -999,6 +1056,7 @@ public sealed partial class AppServices : IDisposable
     void StopRttyRx()
     {
         _rttyTimer?.Stop(); _rttyTimer = null;
+        if (_rttyLanFeed != null) { LanAudioIn -= _rttyLanFeed; _rttyLanFeed = null; }
         if (_rtty != null) { Safe(() => _rtty.StopCapture()); Safe(() => _rtty.Dispose()); _rtty = null; }
     }
 

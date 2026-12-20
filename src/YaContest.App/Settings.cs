@@ -38,6 +38,7 @@ public sealed class Settings
     public string RigLanUser { get; set; } = "";
     public string RigLanPassword { get; set; } = "";
     public bool RigLanAdmin { get; set; } = true;
+    public bool RigLanAudio { get; set; }                // radio in rete: audio dalla rete (decodificatori e AFSK) invece della scheda audio
     // Amplificatore: italab | acom | acom2000a | spe | kpa500 | kpa1500 | pgxl | none
     public string AmpType { get; set; } = "none";
     public string AmpPort { get; set; } = "";

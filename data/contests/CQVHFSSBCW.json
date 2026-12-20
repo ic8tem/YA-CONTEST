@@ -1,0 +1,68 @@
+{
+ "id": "CQVHFSSBCW",
+ "name": "CQ WW VHF (SSB/CW/FM)",
+ "cabrillo": "CQ-VHF-SSBCW",
+ "sponsor": "CQ / WWROF",
+ "rulesUrl": "https://cqww-vhf.com/rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale (cqww-vhf.com) il 2026-12-20",
+ "when": "2026: 4–5 luglio, sabato 1400Z – domenica 1400Z",
+ "modes": [
+  "SSB",
+  "CW",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ROVER": {
+   "callSuffixes": [
+    "/R"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "band": [
+     "6"
+    ]
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "band": [
+     "2"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrati"
+  }
+ ],
+ "logFormat": "cabrillo",
+ "notes": "Scambio: solo quadrato di 4 caratteri (niente rapporto). 1 punto in 6 m, 2 punti in 2 m; moltiplicatori = quadrati diversi per banda. Una stazione /R che cambia quadrato vale come nuovo QSO. Cabrillo: frequenza 50/144, modi CW, PH, FM (DG nel contest digitale); per gli USA LOCATION = stato."
+}

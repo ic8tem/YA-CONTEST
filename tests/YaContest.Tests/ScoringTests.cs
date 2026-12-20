@@ -59,6 +59,16 @@ public class ScoringTests
         Assert.Equal(2 + 3, r.Mults);   // paesi I, DL; MA, CT, ON
     }
 
+    [Fact] public void CqVhf_Grids()
+    {
+        var e = new ScoringEngine(Def("CQVHFSSBCW"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        Assert.Equal("JN70", e.SentExchange(1, Mode.SSB));
+        var r = e.Score(new[] { Q("I4ABC", "6", Mode.SSB, "JN54"), Q("I5ABC", "6", Mode.SSB, "JN54"), Q("I4ABC", "2", Mode.SSB, "JN54"), Q("9A1A", "2", Mode.CW, "JN75") });
+        Assert.Equal(1 + 1 + 2 + 2, r.Points);
+        Assert.Equal(1 + 2, r.Mults);
+        Assert.Equal(6 * 3, r.Score);
+    }
+
     [Fact] public void Wpx_LowBandDoubling()
     {
         var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);

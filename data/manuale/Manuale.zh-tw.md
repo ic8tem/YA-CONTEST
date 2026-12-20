@@ -1,0 +1,1015 @@
+# YA-CONTEST - 使用手冊
+
+## 1. YA-CONTEST 簡介
+
+YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF 業餘無線電競賽日誌軟體。它執行於 Windows（從 Windows 7 SP1 到 Windows 11）、Linux 和 macOS，使用 C#、.NET 8 和 Avalonia 編寫。它是自由軟體，採用 GNU General Public License v3.0 或更高版本。
+
+程式**只有一個視窗**，會自動適應螢幕：從 1024×768 的筆記型電腦到 1920×1080 及以上的顯示器。視窗中包括日誌、呼號欄和交換資訊、F1–F12 巨集、部分呼號檢查、得分、叢集、地圖、RTTY 和 CW 的接收文字及其瀑布圖，以及 WAE 中的 QTC 面板。
+
+功能概覽：
+
+| 部分 | 內容 |
+|---|---|
+| 競賽 | `data/contests/` 中有 303 個競賽定義（CQ WW、WPX、ARRL、IARU、ARI DX、IOTA、帶 QTC 的 WAE、RTTY 競賽、IARU 和 ARI 的 VHF 競賽、QSO Party…）；也可匯入 N1MM 的 UDC 定義 |
+| 得分 | 即時計算：重複、乘數、呼號在各波段的狀態、距離和方位角、速率、ODX |
+| 輸入 | 與 N1MM 相同的 Enter ESM，或 CT/QARTest 方式；部分呼號檢查（Master.dta、MASTER.SCP）、N+1、呼號歷史、網格座標、記錄前檢查交換資訊 |
+| 電台 | 透過 Hamlib 的 CAT（帶內部橋接的 COM/USB 連線埠，或 rigctld），帶 LAN 音訊的 Icom 和 Kenwood TS-890/TS-990 網路電台，PTT，TUNE |
+| CW | WinKeyer、DTR/RTS 線、音訊音調或經 CAT 的 CW；帶水平瀑布圖的 CW 解碼器和 DeepCW；CW 鍵盤 |
+| RTTY | 使用 IonoTTY 引擎接收（解碼器 A、B 和 C = DeepRTTY），類似 MMTTY 的垂直瀑布圖，AFC，ATC，單音靜音，Repeat Match；AFSK 或 FSK 發射 |
+| SSB | 按 WavPTT 方式處理的 WAV 語音訊息（音量、濾波器、壓縮器），逐字母拼合的語音，TCI |
+| 周邊裝置 | 放大器（Italab、ACOM、SPE、Elecraft、PowerGenius XL），天線旋轉器（Hamlib、GS-232、SPID、EasyComm、Prosistel、DCU-1、UDP） |
+| 網路 | 帶 Skimmer 的 telnet 叢集，與 N1MM 相同的 UDP，WSJT-X/JTDX/MSHV，線上得分，Club Log，QRZ.com，帶互鎖的多人操作 |
+| 匯出 | Cabrillo 3、ADIF、EDI（每個波段一個檔案）、CSV、QSL 標籤、彙總；匯入 Cabrillo 和 ADIF |
+| 日誌安全 | 每個 QSO 立即寫入磁碟，復原，備份到資料夾 |
+
+**主要致謝。** RTTY 引擎：OK2ZAW 的 IonoTTY（GPL-3）。解碼器 C：e04 的 DeepRTTY。CW 解碼器：IZ0JNY 的 CWKey（GPL-3），與 IC8TEM 共同開發；e04 的 DeepCW（MIT），使用 ONNX Runtime。CAT 和旋轉器：Hamlib（LGPL）。旋轉器協定和 CALL3 來自 IC8TEM 的 YA-ROT。Icom 網路連線：移植自 wfview。國家/實體：AD1C 的 cty.dat。CQ 和 ITU 分區邊界：HB9HIL（MIT）。介面：Avalonia；字型 Inter 和 Roboto Mono。靈感來源：QARTest（IK3QAR）、N1MM Logger+、CT（K1EA）。完整清單見第 19 章。
+
+> ⚠ 注意: 這是測試版（0.1.x）。競賽清單中標有 «da verificare»（待核實）的競賽規則，須在比賽前與官方規則核對。
+
+## 2. 安裝與首次啟動
+
+### 安裝套件
+
+無需安裝 .NET：每個安裝套件都已包含所需的一切。
+
+| 安裝套件 | 系統 | 說明 |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 位 | 含 Hamlib，含 DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 位 | 同一安裝套件的安裝程式 |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 及以上，32 位 | .NET 6，含 Hamlib，**不含 DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 及以上 | 同一安裝套件的安裝程式 |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 位 | Hamlib 來自 `libhamlib4` 套件 |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib 來自 Homebrew；應用未簽名 |
+
+安裝套件位於 GitHub 專案的 *Releases* 頁面。
+
+**Windows。** 使用 zip：解壓資料夾並執行 `YA-CONTEST.exe`。使用安裝程式：按頁面提示操作（義大利語、英語或西班牙語）；可以選擇是否建立桌面圖示。安裝程式會請求管理員許可權，或詢問是否只為當前使用者安裝。
+
+**Linux。** 解壓後執行 `./YA-CONTEST`。控制電台需要 `libhamlib4` 套件；使用序列埠時，你的使用者必須屬於 `dialout` 群組。
+
+**macOS。** 解壓即可；應用未簽名，因此首次開啟時系統會要求確認。Hamlib 用 Homebrew 安裝。
+
+### 資料資料夾
+
+設定、日誌和資料庫不儲存在程式資料夾中，而是儲存在設定檔資料夾中：
+
+| 系統 | 設定檔資料夾 |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux 和 macOS | `~/.config/YA-CONTEST` |
+| 可攜版 | 程式資料夾內的 `profilo` |
+
+設定檔資料夾中包括：
+
+| 檔案或資料夾 | 內容 |
+|---|---|
+| `impostazioni.json` | 全部設定 |
+| `log` | 日誌（`.yalog`）和當天的解碼文字（`decodifica_AAAAMMGG.txt`） |
+| `dati` | 資料庫：Master.dta、MASTER.SCP、呼號歷史、CALL3、VHF 檔案 |
+| `voce` | 用於拼合語音的字母和數字錄音 |
+| `WAV` | 語音訊息檔案 |
+| `contest` | 匯入的競賽定義（UDC） |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | 下載的 cty.dat（優先於程式自帶的版本） |
+| `regolamenti.json` | 最近一次規則檢查的結果 |
+
+**可攜版。** 安裝套件中有 `portable.txt.esempio` 檔案。將其重新命名為 `portable.txt`：此後設定和日誌都儲存在程式旁邊的 `profilo` 資料夾中，例如放在 USB 隨身碟上。安裝程式不會複製 `portable.txt`。
+
+### 首次啟動
+
+1. 如果尚未設定呼號，會自動開啟 **Stazione**（電台資訊）視窗：填寫呼號和網格座標（第 15 章）。
+2. **File › Nuovo contest…**（檔案 › 新增競賽…）：選擇競賽（第 4 章）。
+3. **Impostazioni › Radio, keyer e audio…**（設定 › 電台、電鍵器和音訊…）：電台連線、PTT、CW、RTTY、音訊。
+4. **Impostazioni › Rete…**（設定 › 網路…）：叢集、UDP、線上得分。
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati**（設定 › 下載最新的 cty.dat 和 MASTER.SCP）。
+6. 話音模式：**Impostazioni › Macro e messaggi vocali…**（設定 › 巨集和語音訊息…）。
+
+### 更新資料庫
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** 從 country-files.com（AD1C）下載 `cty.dat`，從 supercheckpartial.com 下載 `MASTER.SCP`。檔案儲存在設定檔資料夾中；程式會立即重新讀取並重新開啟競賽，從而重新計算國家/實體和得分。底部狀態列會顯示更新了哪些內容。
+
+**Impostazioni › Apri cartella banche dati…**（設定 › 開啟資料庫資料夾…）開啟 `dati` 資料夾。可以手動複製以下檔案：
+
+| 檔案 | 用途 |
+|---|---|
+| `*.dta` (Master.dta) | 部分呼號檢查；檔名含 «VHF» 的作為 VHF 資料庫 |
+| `*.scp` (MASTER.SCP) | 部分呼號檢查和 N+1；RTTY 解碼器 C 用它校正呼號 |
+| `*history*.txt` | 呼號歷史：呼號已知的交換資訊。如果檔名以競賽代碼開頭（例如 `CQWWCW_history.txt`），則只對該競賽有效 |
+| `CALL3*` | 呼號對應的網格座標（VHF） |
+| `*VHF*.csv` | 呼號對應的網格座標（VHF） |
+| `*EME*.txt` | EME 電台的網格座標 |
+
+資料庫在啟動時於後台讀取。
+
+## 3. 主視窗
+
+從上到下：
+
+| 區域 | 內容 |
+|---|---|
+| 選單列 | File、Modifica、Impostazioni、Aiuto（檔案、編輯、設定、說明）；右側為競賽名稱、呼號和 UTC 時鐘 |
+| 電台條 | 頻率、模式按鈕、RUN/S&P、TUNE、電台狀態；右側為競賽波段 |
+| 面板區 | 日誌、接收文字、QTC、部分呼號檢查、得分、叢集、地圖 |
+| 輸入行 | 呼號、交換資訊欄、三行資訊；右側為 3 行 × 4 欄的 F1–F12 巨集 |
+| 狀態列 | QSO、分數、乘數、QTC、ODX、速率；總分；放大器；右側為發射文字和訊息 |
+
+### 電台條
+
+- **頻率**，單位 kHz，從電台讀取。
+- **模式按鈕**。按一下：切換到競賽允許的下一個模式。右鍵：所有模式（CW、SSB、RTTY、PSK、FT8、FT4、FM）。規則不允許的模式會標註 «non previsto dal regolamento: QSO a 0 punti»（規則未規定：QSO 計 0 分）。
+- **RUN / S&P**。按一下：在兩者間切換（也可用 Alt+U）。RUN 時按鈕為黃色。
+- **TUNE**：用於調諧的載波（第 10 章）。調諧時按鈕變色並計秒。
+- **電台狀態**：電台名稱和連線狀態、異頻、RIT、電鍵器和 CW 速度、旋轉器方位角、RTTY 錯誤。
+- **競賽波段**（右側，最多 10 個）。當前波段醒目顯示；對於正在輸入的呼號，其他波段用顏色標示：乘數、新的、重複（刪除線）。按一下某波段：QSY 到當前模式下該波段最後使用的頻率，否則到一個典型頻率。
+
+### 狀態列
+
+左側：`QSO`、`Punti`（分數）、`Molt.`（乘數）、`QTC`、`ODX`（VHF）、最近 10 個 QSO 的 `Rate`（速率）；然後是大字顯示的總分和放大器狀態。右側：最近一次發射的文字（`TX: …`，話音時為 `▶ F1 …`）和程式訊息，訊息 8 秒後消失。
+
+### 自動佈局
+
+當 **Impostazioni › Disposizione pannelli…**（設定 › 面板佈局…）為 «automatica»（自動，預設）時，佈局取決於視窗寬度除以 Caratteri e dimensione（字型和大小）中所選的縮放比例：
+
+| 寬度 | 佈局 |
+|---|---|
+| 小於 1200 px（緊湊） | 左側日誌，數字模式下其下方為接收文字；右側為索引標籤：Check、QTC、Punti、Cluster、Mappa（檢查、QTC、得分、叢集、地圖） |
+| 1200–1700 px（中等） | 日誌、固定的 Check partial（部分呼號檢查）、索引標籤（VHF 競賽中的 Mappa、QTC、Punti、Cluster） |
+| 大於 1700 px（寬） | 左側為 Cluster（VHF 競賽中為較寬的 Mappa）；中間為日誌，其下方並排接收文字和 QTC；右側上方為 Check，下方為索引標籤 |
+
+**Testo ricevuto**（接收文字）面板只在數字模式（RTTY、PSK、FT8、FT4）和開啟解碼器的 CW 中出現。**QTC** 面板只在有 QTC 的競賽（WAE）中出現。在使用網格座標的競賽中，地圖為網格地圖。
+
+**日誌行數。** **Impostazioni › Righe del log: … — cambia**（設定 › 日誌行數：… — 切換）依次在全部、最近 5、10、15、20 行之間切換。選擇數字後，日誌高度為相應行數，其餘空間留給接收文字和瀑布圖。
+
+### 自訂分區佈局
+
+在 **Impostazioni › Disposizione pannelli…** 中勾選 **Personalizzata**（自訂），併為每個面板選擇分區：
+
+| 分區 | 位置 |
+|---|---|
+| Sinistra（左） | 左欄 |
+| Centro（中） | 中間上部 |
+| Centro in basso（中下） | 中間下部 |
+| Destra in alto（右上） | 右欄上方 |
+| Destra in basso（右下） | 右欄下方 |
+| Nascosto（隱藏） | 不顯示該面板 |
+
+| 面板 | 預設分區 |
+|---|---|
+| Log（日誌） | Centro |
+| Testo RTTY/CW（RTTY/CW 文字） | Centro in basso |
+| QTC | Centro in basso |
+| Check partial（部分呼號檢查） | Destra in alto |
+| Punti（得分） | Destra in basso |
+| Cluster（叢集） | Sinistra |
+| Mappa（地圖） | Destra in basso |
+
+同一分區中的多個面板會成為索引標籤。空分區會消失；沒有中間分區時，最後一欄佔用剩餘空間。分區之間的分隔條可用滑鼠拖動，尺寸在下次啟動時保留。**Ripristina le zone di serie**（恢復預設分區）恢復為上表。
+
+> ℹ 說明: 如果把 QTC 設為 «Nascosto»（隱藏），在 WAE 中按 Ctrl+Z 會將其恢復到預設分區。
+
+### 字型和大小
+
+**Impostazioni › Caratteri e dimensione…**（設定 › 字型和大小…）：
+
+| 選項 | 作用 |
+|---|---|
+| Interfaccia（介面） | 選單、面板、按鈕和視窗的字型。預設 Inter（內建，帶斜線的零）；也可選系統字型 |
+| Spaziatura fissa（等寬） | 呼號、交換資訊欄、日誌、接收文字的字型。預設 Roboto Mono（內建，帶斜線的零） |
+| Dimensione（大小） | 80、90、100、110、125、140、160 %：放大或縮小整個視窗，包括文字 |
+| Anteprima（預覽） | 用等寬字型顯示的一行測試文字 |
+
+介面字型在下次啟動後完全生效；大小和等寬字型立即生效（部分欄位在下次啟動後生效）。
+
+**Tema chiaro / scuro**（淺色 / 深色主題，Impostazioni 選單）立即切換顏色；預設為深色主題。
+
+### 面板
+
+**日誌。** 欄：UTC、Banda（波段）、Modo（模式）、Nominativo（呼號，重複的帶 «(dupe)»）、Inviato（發出的交換資訊），然後每個接收欄位一欄（使用競賽的標籤），Pt（分數）和 Molt.（新乘數；一個 QSO 帶來多個時顯示 «×2»、«×3»）。按兩下某行：編輯該 QSO。Del：刪除所選 QSO。按一下日誌後直接輸入即可：字母、數字和 Enter 會回到呼號欄。
+
+**部分呼號檢查。** 四組：MASTER.SCP/Master.dta 中包含你所輸入內容的呼號（完全相同的以顏色顯示），**N+1**（相差一個字元的呼號，按該模式的典型錯誤排序），**Nel log**（日誌中：呼號相似的最近 QSO；當前波段的為灰色），**Call history / locatore**（呼號歷史 / 網格座標）。按一下某呼號：填入呼號欄。
+
+**得分。** 按波段的表格，含 QSO、分數和每種乘數一欄，然後是合計、總分、公式、重複數、最近 10 和 100 個 QSO 的速率以及持續時間。
+
+**頻段圖和叢集。** 顯示當前波段最近 30 分鐘的報告（spot），按頻率排序（第 11 章）。
+
+**地圖。** 透過面板的下拉選單選擇三種檢視：**Locatori (VHF)**（網格）、**Zone CQ**（CQ 分區）、**Zone ITU**（ITU 分區）。初始檢視取決於競賽。
+
+- 網格：已通聯的網格為綠色，250、500、750 和 1000 km 的圓，每個 QSO 一條線（最長的 ODX 為黃色），旋轉器扇區，正在查詢的電台顯示為紫色小方塊，底部顯示 ODX。需要在 Stazione（電台資訊）中填寫你的網格座標。
+- 分區：世界地圖，已通聯的分區為綠色，當前呼號的分區為黃色；底部顯示 «zone lavorate: n/40»（已通聯分區，或 n/90）。
+
+## 4. 開啟競賽與 Cabrillo 標頭
+
+### 新增競賽
+
+**File › Nuovo contest…**（檔案 › 新增競賽…）開啟競賽清單。在 **Cerca**（搜尋）框中輸入名稱或 Cabrillo 代碼的一部分。每行顯示名稱、Cabrillo 代碼、模式、時間和規則版本。**Apri**（開啟）或按兩下：以新日誌開啟競賽，在日誌資料夾中生成 `CODICE_AAAAMMGG_HHMM.yalog`。
+
+啟動時程式會重新開啟上次的競賽和日誌。如果開啟競賽時未指定日誌，檔案為 `CODICE_AAAA.yalog`。
+
+**File › Apri log…**（檔案 › 開啟日誌…）開啟現有的 `.yalog` 日誌；競賽由檔名（第一個 «_» 之前的部分）確定。
+
+開啟競賽時：
+
+- 如果當前模式不在競賽模式中，切換到競賽的第一個模式；
+- 如果當前波段不屬於競賽，切換到競賽的某個波段；
+- 交換資訊欄和日誌欄按規則設定；
+- 標頭資料和類別恢復為該競賽儲存的值。
+
+### 日誌檔案
+
+`.yalog` 日誌是隻追加的文字檔案：每次輸入、修改、刪除和 QTC 都作為一行立即寫入磁碟。即使電腦斷電，最多隻丟失正在進行的 QSO；崩潰後寫了一半的行在重新讀取時會被跳過。**Impostazioni › Apri cartella dei log**（設定 › 開啟日誌資料夾）開啟該資料夾。
+
+### 本競賽的資料和類別
+
+**Impostazioni › Dati e categoria di questo contest…**（設定 › 本競賽的資料和類別…）包含 Cabrillo、EDI 和線上得分的標頭。每個競賽有各自的值；第一次使用時以當前值為起點。
+
+| 選項 | 作用 |
+|---|---|
+| Nome, Email, Club（姓名、電子郵件、俱樂部） | 日誌標頭 |
+| Operatori (multi-op)（操作員，多人操作） | 操作員的呼號 |
+| Operatore（操作員） | SINGLE-OP、MULTI-OP、CHECKLOG |
+| Assistenza（輔助） | NON-ASSISTED、ASSISTED（如使用叢集、RBN 或 Skimmer） |
+| Banda（波段） | ALL 或單一波段（也可為 VHF/UHF/SHF，例如 20M、2M、432） |
+| Potenza（功率） | HIGH、LOW、QRP（限制見規則） |
+| Modo（模式） | MIXED、CW、SSB、RTTY、DIGI、FM；在單一模式的競賽中始終以競賽模式為準 |
+| Trasmettitori（發射機） | ONE（多人單機）、TWO（多人雙機）、LIMITED、UNLIMITED（多人多機）、SWL |
+| Stazione（電台） | FIXED、PORTABLE、MOBILE、ROVER、ROVER-LIMITED、ROVER-UNLIMITED、EXPEDITION、HQ、SCHOOL、EXPLORER |
+| Overlay（附加組別） | —、CLASSIC、ROOKIE、YOUTH、TB-WIRES、NOVICE-TECH、OVER-50 |
+| Tempo（時間） | —、6-HOURS、8-HOURS、12-HOURS、24-HOURS（僅當規則有規定時） |
+
+類別還用於多人操作時選擇發射規則（第 12 章）。在 IOTA 中，已儲存的 DXPEDITION 一詞會保留。
+
+## 5. 輸入 QSO
+
+### 呼號欄和交換資訊
+
+輸入呼號：全部自動轉為大寫。輸入 3 個字元後，輸入欄下方出現三行：
+
+1. 國家/實體、大洲、CQ 分區、距離（km）和方位角；
+2. **DOPPIO su questa banda**（本波段重複，灰色），或 **Nuovo moltiplicatore: …**（新乘數，黃色），或 **Nuovo · n punti**（新 · n 分）；
+3. 啟用 QRZ.com 時，顯示姓名、城市、網格座標、QSL 管理員和 LoTW（第 13 章）。
+
+交換資訊欄隨競賽而變；如果規則有規定，也隨呼號而變（例如 W/VE 或 DX）。RST 欄自動填入 599（話音為 59）。CQ 和 ITU 分區欄根據 cty.dat 填寫；如果你修改了分區，將保留你的值。呼號歷史會用已知的交換資訊填充空欄。
+
+**在欄位間移動。** Space 或 Tab：下一欄；向前移動時跳過已填寫的 RST 欄。Shift+Tab：上一欄。
+
+**縮寫數字。** 開啟 **Numeri abbreviati**（縮寫數字，預設開啟，第 15 章）時，在序號中可以輸入 N = 9、T 或 O = 0、A = 1：«1TN» 在輸入時即變為 109。日誌中記錄的是數字。
+
+### Enter：ESM 或 CT/QARTest 方式
+
+選單項 **Impostazioni › Invio: … — cambia**（設定 › Enter：… — 切換）在兩種方式之間切換。預設為 ESM。
+
+**ESM（與 N1MM 相同）**，RUN 時：
+
+| 情況 | Enter 的動作 |
+|---|---|
+| 呼號欄為空 | F1（CQ） |
+| 呼號重複 | F6（QSO B4） |
+| 交換資訊不完整 | F5 + F2（對方呼號和交換資訊），焦點移到下一欄 |
+| 交換資訊完整 | F3（TU）並記錄 QSO |
+
+S&P 時：
+
+| 情況 | Enter 的動作 |
+|---|---|
+| 呼號欄為空 | 無動作 |
+| 交換資訊不完整 | F4（我的呼號），焦點移到下一欄 |
+| 交換資訊完整 | F2（交換資訊）並記錄 |
+
+話音模式下，F5 + F2 是兩條語音訊息，在 PTT 按下的狀態下連續發出。
+
+**CT/QARTest 方式**：交換資訊完整時，Enter 記錄 QSO；Ins = 對方呼號和交換資訊；+ = F3（TU）並記錄。
+
+**Ins** 鍵在 ESM 方式下也傳送«對方呼號 + 交換資訊»。
+
+### 記錄前的檢查
+
+記錄之前，程式會檢查各欄：
+
+| 欄位 | 檢查 |
+|---|---|
+| 網格座標 | 6 個字元（或 8 個；規則允許時 4 個），且有效 |
+| 4 字元網格 | 有效（例如 JN61） |
+| 序號 | 只能是數字，最多 5 位 |
+| CQ 分區 | 1–40 |
+| ITU 分區 | 1–90 |
+| 帶清單的欄位 | 值在允許的清單中（省、州、分部…） |
+
+如果某欄不合格，QSO 不會被記錄：訊息說明問題所在，焦點移到該欄。**Ctrl+Enter** 強制記錄。
+
+另外還有**軟警告**，針對日誌稽核中最常見的錯誤：
+
+- 呼號不在資料庫中，但有相似的呼號（«forse …»，即「也許是…」）；
+- 網格座標與該呼號已知的不同；
+- 序號遠高於最近兩小時內收到的序號（至少需要 10 個 QSO）；
+- VHF 中距離超過 1500 km。
+
+第一次按 Enter 時出現警告（黃色，帶 «Invio di nuovo per registrare»，即「再按 Enter 記錄」）；第二次按 Enter 時記錄 QSO。
+
+### 呼號欄中的命令
+
+輸入後按 Enter：
+
+| 輸入 | 結果 |
+|---|---|
+| 以 kHz 表示的頻率（例如 `14025.3`） | QSY 到該頻率 |
+| 小於 1000 的頻率（例如 `025.3`） | 在同一波段內 QSY：保留當前的 MHz 部分 |
+| `CW`、`SSB`、`USB`、`LSB`、`RTTY`、`FT8`、`FT4`、`PSK` | 切換模式 |
+
+### 重複、乘數和得分
+
+每次 QSO、修改或刪除後，得分都會自動重新計算。重複的 QSO 以 «(dupe)» 留在日誌中，計 0 分。發出的序號是已發出的最大值 + 1，因此刪除後也不會重複；在按距離計分的 VHF 競賽中，序號按波段編號。
+
+### 修改日誌
+
+| 操作 | 方法 |
+|---|---|
+| 修改 QSO | 按兩下該行，或 **Modifica › Modifica QSO selezionato**（編輯 › 修改所選 QSO） |
+| 刪除 QSO | 在該行按 Del，或 **Modifica › Cancella QSO selezionato**（編輯 › 刪除所選 QSO） |
+| 復原最後一次修改 | **Ctrl+Shift+Z**，或 **Modifica › Annulla ultima modifica al log**（編輯 › 復原對日誌的最後修改） |
+| 清空輸入行 | **Alt+W** |
+
+**Modifica QSO**（修改 QSO）視窗：
+
+| 選項 | 作用 |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss)（UTC 時間） | QSO 時間 |
+| Frequenza (kHz)（頻率） | 波段根據頻率重新計算 |
+| Modo（模式） | QSO 的模式 |
+| Nominativo（呼號） | |
+| Scambio ricevuto (separato da spazi)（收到的交換資訊，以空格分隔） | 空欄位寫作 «-»，這樣後面的欄位保持在原位 |
+| Progressivo inviato（發出的序號） | 如果修改了號碼而未改動發出的交換資訊，交換資訊也會隨之更新 |
+| Scambio inviato（發出的交換資訊） | 與 Cabrillo 中的格式相同（例如 599 015） |
+
+修改在副本上進行：只有按 OK 後日志中的 QSO 才會改變。復原對日誌開啟以來的輸入、修改和刪除有效。
+
+## 6. F1–F12 巨集
+
+F1–F12 鍵（或輸入行右側的按鈕）傳送當前模式的巨集：CW、RTTY（也包括 PSK 和其他數字模式），或在 SSB、FM 和 AM 中傳送語音訊息。按鈕上顯示巨集的標籤。
+
+**按右鍵按鈕**：開啟 **Macro e messaggi vocali**（巨集和語音訊息），並直接定位到該鍵和該模式的欄位。
+
+### 預設巨集
+
+| 鍵 | CW | RTTY | SSB（標籤） |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio（交換資訊） |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call（我的呼號） |
+| F5 | `!` | `!` | Suo call（對方呼號） |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### 變數
+
+| 變數 | 替換為 |
+|---|---|
+| `*` 或 `{MYCALL}` | 你的呼號 |
+| `!` 或 `{CALL}` | 呼號欄中的呼號 |
+| `#` 或 `{NR}` | 要發出的序號（3 位） |
+| `{EXCH}` | 按競賽規則要發出的交換資訊 |
+| `{LOC}` | 你的網格座標 |
+| `{WIPE}` | 不發射：清空輸入行 |
+| `{SPOT}` | 不發射：將呼號欄中的呼號以當前頻率報告到叢集 |
+| `<` 和 `>`（僅 CW） | 從該處起速度 +2 或 −2 WPM；訊息結束時恢復原速度 |
+| `{CR}`（僅 RTTY） | 在該處換行 |
+
+在 CW 中 599 總是變為 5NN；序號中的 0 和 9 按 **Numeri tagliati in CW**（CW 縮寫數字）的設定縮寫（第 15 章）。
+
+### RTTY 自動換行
+
+巨集視窗的 RTTY 部分有 **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)**（自動換行 — 每個 RTTY 巨集前後換行（推薦）），預設開啟。每個巨集從新行開始並以換行結束，與 MMTTY 和競賽軟體相同：對方會看到每次傳送單獨佔一行。關閉後，只發送文字並在後面加一個空格。
+
+### 匯入 N1MM 巨集
+
+**File › Importa macro N1MM (.mc)…**（檔案 › 匯入 N1MM 巨集 (.mc)…）讀取一個或多個 `.mc` 檔案。使用第一部分（RUN）的 F1–F12 鍵；其後的 S&P 巨集不讀取。分組規則如下：含 WAV 或檔名中含 «SSB» 的 → 語音訊息；檔名中含 «Digi» 或 «RTTY»，或文字中含 `{TX}` 的 → RTTY；其他 → CW。N1MM 的變數會被轉換（`{SENTRST}` → 599，`#` → `{NR}`）；YA-CONTEST 不認識的變數會被刪除。
+
+## 7. CW
+
+### 發射
+
+電鍵器在 **Impostazioni › Radio, keyer e audio › Manipolazione CW**（設定 › 電台、電鍵器和音訊 › CW 鍵控）中選擇：
+
+| 選項 | 發射方式 |
+|---|---|
+| none | 無電鍵器 |
+| winkeyer | 所選連線埠上的 WinKeyer；速度、權重和 PTT 時間由 YA-CONTEST 設定 |
+| dtr / rts | 序列埠的 DTR 或 RTS 線（藉助內部橋接，也可與 CAT 使用同一連線埠） |
+| audio | 向電台音訊輸入傳送 CW 音調，電台保持 USB/AM/FM |
+| cat | 如果 Hamlib 支援，由電台透過 CAT 產生 CW |
+
+使用 DTR/RTS 時，如果 PTT 與電鍵器使用同一條線，則不使用單獨的 PTT。
+
+**速度。** PgUp / PgDn：±2 WPM，立即同步到電鍵器（10 至 60 WPM）。速度會被儲存。巨集中的 `<` 和 `>` 可暫時改變速度。
+
+**權重。** **Peso del CW**（CW 權重）：50 = 正常（劃 = 3 點），越高符號越重，範圍 25 至 75。對 DTR/RTS、WinKeyer 和 audio 有效。
+
+**Esc** 立即停止發射，無論焦點在何處。
+
+發射的文字以紅色顯示在 **Testo ricevuto**（接收文字）面板中，另起一行，**隨傳送逐字顯示**（使用 WinKeyer 和 DTR/RTS 電鍵器時；經 CAT 的 CW 在開始時一次顯示全部），前提是該面板可見（CW 且解碼器開啟）。如果用 **Esc** 中斷，可以看到發到了哪裡。
+
+### CW 鍵盤（Ctrl+K 或 Alt+K）
+
+僅限 CW。**Ctrl+K** 或 **Alt+K** 開啟小視窗 **Tastiera CW**（CW 鍵盤）：
+
+- 開啟時按下 PTT（在多人操作和放大器檢查之後）；
+- 輸入的每個字元立即發出；刪除無法撤回已發出的字元；
+- **Enter**，或再次按 **Ctrl+K** / **Alt+K**，在佇列中最後一個字元發出後關閉小視窗並釋放 PTT；
+- **Esc** 立即停止發射並關閉；
+- 發出的文字隨傳送以紅色顯示在接收文字中。
+
+在 RTTY 中，**Ctrl+K** / **Alt+K** 則把游標移到自由文字框（見 RTTY 一章）。
+
+需要已設定的 CW 電鍵器；在其他模式下程式會提示 «Tastiera CW: passa prima in CW»（CW 鍵盤：請先切換到 CW）。
+
+### 接收：解碼器和瀑布圖
+
+**Decodificatore CW**（CW 解碼器）開啟時（預設），在 CW 模式下 **Testo ricevuto** 面板顯示從電台音訊輸入解碼的文字，上方是**水平瀑布圖**。解碼器來自 IZ0JNY 的 CWKey。
+
+- 解碼器在 **Filtro CW della radio**（電台 CW 濾波器，預設 500 Hz）範圍內、圍繞 **Pitch CW**（CW 音調，預設 600 Hz）鎖定訊號並追蹤。
+- **DeepCW**（e04 的神經網路，IZ0JNY 移植）對弱訊號和有 QSB 的訊號抄收效果好得多，文字約延遲 2 秒；速度和鎖定仍使用傳統解碼器。Windows 7 安裝套件中沒有。
+- 面板的狀態行顯示速度（未鎖定時帶 «~»）、解碼頻率、音調、SNR 以及 DeepCW 是否啟用。
+
+**CW 瀑布圖。** 時間從左向右流動（當前時刻在右側），頻率為縱向。正在解碼的訊號帶被醒目顯示，下方顯示解碼出的字母，與符號對齊。
+
+| 滑鼠 | 效果 |
+|---|---|
+| 按一下某條訊號軌跡 | 解碼器移到該頻率 |
+| 滾輪 | 可見秒數（3 至 20）：秒數越少滾動越快，符號越寬 |
+| Ctrl + 滾輪 | 強度 |
+| Shift + 滾輪 | 強訊號的白色：為 0 時色階止於綠色 |
+
+面板標題中的下拉選單選擇可見秒數：3、5、8、10、15、20 s（預設 10）；選擇會被儲存。
+
+解碼文字不顯示時間；帶 UTC 時間的文字儲存在 `log/decodifica_AAAAMMGG.txt` 檔案中。
+
+## 8. RTTY
+
+### 發射
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY**（設定 › 電台、電鍵器和音訊 › RTTY 發射）：
+
+| 選項 | 發射方式 |
+|---|---|
+| afsk | 從音效卡、LAN 音訊或 TCI 向電台傳送音訊音調（mark 和 space） |
+| fsk-dtr | 在序列埠的 DTR 線上進行 FSK |
+| fsk-rts | 在 RTS 線上進行 FSK |
+| fsk-uart | 從序列埠以 45.45 鮑進行 FSK |
+
+**Tono mark**（mark 音調，預設 2125 Hz；老式電台可用 1275）和 **Shift**（頻移，預設 170 Hz）同時用於 AFSK 發射和接收。
+
+**DTR/RTS 上的 FSK 和共用連線埠。** FSK 連線埠是在 **Porta FSK**（FSK 連線埠）中選擇的連線埠；如果為空，則使用線控 PTT 的連線埠，否則使用 DTR/RTS CW 的連線埠（例如 COM2 上的介面），再否則使用 CAT 連線埠。這樣 FSK、CW 和 PTT 可以使用同一連線埠。如果選擇了 FSK 但線或連線埠不可用，程式**不會發射**並給出提示：電台處於 RTTY 模式時，AFSK 音訊只會發出 mark。
+
+**Ritardo PTT → RTTY**（PTT → RTTY 延遲，預設 150 ms）：第一個字元之前的等待。AFSK 時傳送 mark 音調，FSK 時 PTT 保持按下並處於 mark；接收方得以同步，不會丟失開頭的字母。
+
+發射的文字以紅色顯示在 **Testo ricevuto**（接收文字）面板中，另起一行，**隨傳送顯示**：FSK 時按電鍵器傳送的節奏逐字顯示，AFSK 時跟隨發射的時間（PTT 延遲、mark 音調、45.45 鮑下每字元約 165 ms）。按 **Esc** 後，回顯停在發射停止的位置。在 `decodifica_AAAAMMGG.txt` 檔案中標記為 `[TX]`。
+
+### RTTY 自由文字
+
+在接收文字下方，僅在 RTTY 時，有一個 2–3 行的輸入框用於輸入自由文字，類似 MMTTY 的發射視窗：
+
+| 鍵 | 作用 |
+|---|---|
+| Enter | 傳送所輸入的文字（若 RTTY 巨集的自動換行開啟，則前後加換行）並清空輸入框 |
+| Shift+Enter | 在輸入框內換行，不發射 |
+| Esc | 清空輸入框 |
+| Ctrl+K、Alt+K | 在 RTTY 中把游標移到輸入框 |
+
+### 接收
+
+在 RTTY 中，**Testo ricevuto** 面板顯示 OK2ZAW 的 IonoTTY 引擎的文字，上方是頻譜和與 MMTTY、IonoTTY 類似的**垂直瀑布圖**。面板標題中：
+
+| 控制元件 | 作用 |
+|---|---|
+| 狀態行 | 頻移、音調對中心（含 AFC 偏移）、SNR、已鎖定 / 搜尋中、反相、被排除的音調 |
+| decoder: C (DeepRTTY) / A / B | 顯示哪個解碼器；選擇在下次啟動時保留（預設 C） |
+| AFC | 解碼器在 ±60 Hz 內追蹤音調對中心（關閉時 ±20 Hz）。預設開啟 |
+| ATC | 平衡兩個音調的電平：選擇性衰落（一個音調消失）時不丟字元。預設開啟 |
+| { } | 開關 Repeat Match。預設開啟 |
+
+AFC、ATC 和 { } 立即生效並被儲存。
+
+### 三個解碼器
+
+| 解碼器 | 說明 |
+|---|---|
+| A | IonoTTY 解碼器，使用 **raised cosine**（升餘弦）音調濾波器（−6 dB = 鮑率），與 2Tone 相同 |
+| B | IonoTTY 解碼器，使用滑動求和、ATC 和貝葉斯定時；更能承受顫動和衰落 |
+| C | **DeepRTTY**，e04 的神經網路：在 45.45 Bd、170 Hz 下遙遙領先 |
+
+解碼器 C 只在 45.45 Bd、頻移 170 Hz 時工作。如果它不能執行（頻移不同）或某個音調被排除，即使選擇了 C 也會顯示 A。如果有 MASTER.SCP，解碼器 C 會用它校正呼號。在沒有 AVX2 且只有 1–2 個處理器的電腦上，解碼器 C 以輕量模式執行（文字約延遲 4 秒）。
+
+測試台測量結果（2026 年 12 月，字元錯誤率）：在白噪聲中，C 在 −6 dB 以內無錯誤，−9 dB 時錯誤 2 %；而 A 和 B 即使訊號很強也會丟失 4–14 %。A 唯一勝過 C 的情況是訊號旁邊 60 Hz 處有 CW。升餘弦把 A 的平均錯誤率從 16.1 % 降到 15.4 %；用在 B 上反而變差，因此只用於 A。
+
+### RTTY 瀑布圖
+
+頻率為橫向。上方是頻譜（每格 10 dB），下方是瀑布圖，最新的行在最上面。橙色線為 mark（實線）和 space（虛線），帶 ±0.8 鮑的條帶；綠色三角表示 AFC 實際追蹤訊號的位置（已鎖定且 SNR 至少 6 dB 時）。滑鼠下方有兩條虛線，顯示按一下後 mark 和 space 將移到的位置，並顯示頻率（Hz）。右下角：AFC、SNR、訊號反相時顯示 REV、寬度。
+
+**寬度。** 使用音效卡或 LAN 音訊時，顯示範圍為**圍繞音調對的 600 Hz**（滾輪：600、500、350 Hz）：電台已經濾過波，RTTY 濾波器很窄。完整的 0–3000 Hz 頻帶將用於 SDR，但 SDR 目前還不是接收源。
+
+| 滑鼠 | 效果 |
+|---|---|
+| 在兩條軌跡中間按一下 | 調諧：mark 和 space 移到所點位置兩側 |
+| 按一下某個音調（mark 或 space） | **排除**該音調（2Tone 式靜音），在某個音調有 QRM 時有用：用另一個音調解碼 |
+| 再次按一下被排除的音調，或按一下音調對中心 | 恢復該音調：重新用兩個音調解碼 |
+| 按右鍵 | HAM 音調：恢復設定中的 mark 和頻移 |
+| 滾輪 | 寬度（向上 = 更窄） |
+| Ctrl + 滾輪 | 亮度 |
+| Shift + 滾輪 | 對比度 |
+
+寬度、亮度和對比度會被儲存。被排除的音調顯示為灰色遮罩，標籤上帶 «✕»；靜音對解碼器 A 和 B 有效。
+
+### Repeat Match
+
+源自 2Tone（G3YYD）的思路。競賽中呼號和交換資訊會重複（«IC8TEM IC8TEM»、«599 123 123»）。當一個詞再次出現時，多個副本會合並：A 和 B **逐位**合併（位元的 LLR），C **逐字元**合併（網路置信度）。如果合併後的詞與剛收到的不同，它以淺藍色、**放在 { } 中**顯示在該詞末尾。只處理至少 3 個字元的詞，在最近 12 個詞中查詢。
+
+### 可按一下的文字、數字和字母
+
+| 滑鼠在文字上 | 效果 |
+|---|---|
+| 按一下一個詞 | 填入呼號欄 |
+| Shift + 按一下 | 填入交換資訊欄 |
+| 按一下數字、6 字元網格座標，或僅由 Q…P 字母組成的詞 | 填入交換資訊欄 |
+| 拖動 | 選擇；按一下時使用所選內容 |
+| 按右鍵一個詞 | 字母 ↔ 數字（例如 «TOO» → «599»，«QPQ» → «101»）；再點一次恢復為接收時的樣子 |
+
+右鍵轉換過的詞以橙色顯示。
+
+**數字丟失（FIGS 丟失）。** 在 RTTY 中數字可能以字母形式到達：鍵盤上排的十個字母（Q W E R T Y U I O P）對應數字 1…0。傳送到數字欄（RST、序號、分區…）的值會自動轉換，但只在結果對該欄合理時（RST 5x9、CQ 分區 1–40…）。字母欄和呼號欄不做任何改變。該值填入第一個空的（或為 599/59 的）交換資訊欄，跳過 RST。
+
+### WAE RTTY 中的 QTC
+
+QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接收文字中的 `hhmm NOMINATIVO numero` 行會自動填入 QTC 表（第 9 章）。
+
+## 9. SSB、語音訊息和 QTC
+
+### 類似 WavPTT 的語音訊息
+
+在 SSB、FM 和 AM 中，F1–F12 鍵各播放一個 WAV 檔案，PTT 處於按下狀態。發射期間按下的鍵進入**佇列**：間隔 50 ms，PTT 保持按下。**Esc** 中斷並清空佇列。
+
+在 **Impostazioni › Macro e messaggi vocali…**（設定 › 巨集和語音訊息…）的 Fonia（話音）部分：
+
+| 選項 | 作用 |
+|---|---|
+| Volume（音量） | 對數刻度：0 = 靜音，1 ≈ 檔案原樣（預設），50 ≈ ×32，100 = ×1000；超過最大值的峰值會被限幅 |
+| Filtro（濾波器） | 無、300–2700 Hz（預設）、500–2400 Hz、500–2100 Hz：4 階巴特沃斯帶通，位於壓縮器之後 |
+| Compressore（壓縮器） | Spento（關）、3（預設）… 13 dB：2:1，最強的峰值降低相應 dB，然後補償同樣的 dB |
+| Ritardo PTT → voce (ms)（PTT → 語音延遲） | 從按下 PTT 到訊息開始的等待，0–300（預設 100） |
+
+每個鍵有一行 **SSB F1…F12**：
+
+| 元素 | 作用 |
+|---|---|
+| Etichetta（標籤） | 按鈕上的文字 |
+| Testo（文字） | 提示訊息說了什麼 |
+| File WAV（WAV 檔案） | 檔案；用 **…** 選擇後會複製到設定檔資料夾的 `WAV` 資料夾 |
+| ▶ | 在預設音效卡上試聽，不按 PTT，使用所選的音量、濾波器和壓縮器 |
+| ■ | 停止試聽 |
+| composta（拼合） | 在檔案之後，逐字母讀出呼號 |
+
+**拼合語音。** 在設定檔資料夾的 `voce` 資料夾（**Impostazioni › Apri cartella messaggi vocali…**，即設定 › 開啟語音訊息資料夾…）中放入每個字母和數字的錄音：`a.wav` … `z.wav`、`0.wav` … `9.wav`，以及用於斜槓 «/» 的 `stroke.wav`。標記為 «composta» 的訊息會用這些錄音讀出呼號欄中的呼號。
+
+> ℹ 說明: 在 Linux 和 macOS 上檔名區分大小寫：請使用小寫（`a.wav`）。
+
+**TCI。** 使用 **Audio e PTT via TCI**（經 TCI 的音訊和 PTT，第 10 章）時，訊息透過 TCI 傳送到 SunSDR/ExpertSDR 電台（包括 PTT），而不是從音效卡發出。
+
+發射期間，右下角顯示 `▶ Fn etichetta`。如果檔案不存在，程式會提示。
+
+### QTC（WAE）
+
+在 WAE 競賽中，**QTC (WAE)** 面板用於傳送和接收 QTC。**Ctrl+Z** 開啟和關閉 QTC 模式，也可在面板中操作；如果面板位於索引標籤中，該索引標籤會切到前景。
+
+| 元素 | 作用 |
+|---|---|
+| Stazione（電台） | 與誰交換 QTC；開啟時自動填入呼號欄中的呼號 |
+| Serie/n（組/條數） | 組號和行數（例如 12/7） |
+| Invio / Ricezione（傳送 / 接收） | 你是傳送還是接收 QTC |
+| 資訊行 | 與該電台已交換的 QTC 數和剩餘數（規則上限，WAE 中為 10） |
+| 10 行 | hhmm、呼號、號碼 |
+| Prepara dal log（從日誌準備） | 用尚未作為 QTC 傳送的 QSO（不含與該電台本身的 QSO）填充各行，直到剩餘上限；填寫組號並切換到 Invio |
+| Trasmetti righe（傳送各行） | 傳送 `QTC serie serie` 和各行 |
+| Registra serie（記錄本組） | 記錄 QTC 並清空各行 |
+
+記錄前會檢查：對方電台呼號、«號碼/行數» 格式的組與實際填寫的行數一致、hhmm 時間有效（3 位數字前面補 0 變為 4 位）、號碼存在、每個電台的上限。QTC 計入得分和 Cabrillo。
+
+## 10. 電台、PTT、TUNE、網路電台、放大器、天線旋轉器
+
+全部在 **Impostazioni › Radio, keyer e audio…**（設定 › 電台、電鍵器和音訊…）中設定；按 OK 後連線立即重新建立。每個選項的說明見第 15 章。
+
+### 電台連線
+
+| 連線 | 用途 |
+|---|---|
+| nessuna radio（無電台） | 頻率和模式手動更改 |
+| porta COM / USB (Hamlib)（COM / USB 連線埠） | YA-CONTEST 內建的 Hamlib。開啟 **Porta condivisa**（共用連線埠）時，由 YA-CONTEST 開啟連線埠，Hamlib 經內部橋接通訊：CAT、PTT、CW 和 FSK 可以使用同一連線埠（例如 IC-7300） |
+| Icom in rete LAN（區域網路 Icom） | RS-BA1 協定，與 wfview 相同：YA-CONTEST 進行 UDP 登入，Hamlib 經本地橋接使用 CI-V |
+| Kenwood TS-890 / TS-990 in rete LAN（區域網路 Kenwood） | KNS：YA-CONTEST 登入，Hamlib 經本地橋接使用 CAT |
+| rigctld esterno（外部 rigctld） | Hamlib 常駐程式，使用所填位址（預設 127.0.0.1:4532） |
+
+電台清單來自已載入的 Hamlib 函式庫（否則來自 `data/hamlib_rigs.csv`）：Icom、Kenwood、Yaesu、Elecraft、FlexRadio、Apache 在前，然後是其他品牌。輸入前幾個字母即可搜尋。括號中的數字是 Hamlib 型號編號。
+
+如果電台沒有回應，程式會自動重試。讀取的頻率顯示在電台條中；電台的模式會改變程式的模式（在僅 FT8/FT4 的競賽中，或 WSJT-X 啟用時，DATA/USB 視為 FT8/FT4）。程式會記住每個波段和模式最後使用的頻率。
+
+**RIT。** Ctrl+PgUp / Ctrl+PgDn：RIT ±100 Hz（最多 ±9900 Hz），顯示在電台狀態中。
+
+### 帶 LAN 音訊的網路電台
+
+對於網路連線的 Icom 和 Kenwood，填寫 IP 位址、連線埠（0 = 標準：Icom 50001，Kenwood 60000）以及電台的使用者名稱和密碼。開啟 **Audio dalla rete**（網路音訊）後，接收（CW、RTTY、瀑布圖）以及 AFSK、語音訊息和 TUNE 的發射都透過 LAN 傳輸，無需音效卡。Icom：電台的音訊串流（連線埠 50003）。Kenwood：KNS VoIP（UDP 連線埠 60001；在電台選單中將調變源設為 LAN）。
+
+> ⚠ 注意: 網路音訊仍在測試中：格式取自 wfview 和 open890。對於 Kenwood，如果另一個程式（ARCP-890）已連線到電台，電台會拒絕連線。
+
+### PTT 和延遲
+
+| PTT | 方式 |
+|---|---|
+| cat | 向電台傳送 CAT 命令 |
+| dtr / rts | **Porta PTT**（PTT 連線埠）的線；為空時，若 CW 使用 DTR/RTS 則用 CW 的連線埠（例如 DTR = CW，RTS = PTT），否則用 CAT 連線埠 |
+| vox | 程式不傳送任何命令 |
+
+| 延遲 | 預設 | 作用 |
+|---|---|---|
+| Ritardo PTT → CW（PTT → CW 延遲） | 50 ms | PTT 與第一個 CW 符號之間的等待（電台和放大器繼電器） |
+| Ritardo PTT → RTTY（PTT → RTTY 延遲） | 150 ms | 第一個字元前的 mark 音調（AFSK）或 PTT 保持在 mark（FSK） |
+| Ritardo PTT → voce（PTT → 語音延遲） | 100 ms | 在巨集視窗中設定；只計算 PTT 尚未等待的部分 |
+| Coda del PTT（PTT 拖尾） | 30 ms | 訊息結束後 PTT 保持按下的時間 |
+
+### TUNE
+
+**TUNE** 按鈕發射載波，持續 **TUNE (secondi)**（TUNE 秒數，預設 5，1 至 60）設定的秒數。再次按 TUNE 或按 Esc 停止。
+
+| 模式 | 發射內容 |
+|---|---|
+| CW、SSB | 電台切到 CW 並按下電鍵；使用 audio 電鍵器時傳送 CW 音調的連續音，電台保持 SSB |
+| 只有經 CAT 的 CW | 在 RTTY 中以 mark 發固定載波，使用 PTT |
+| RTTY | AFSK 時只發 mark 音調；FSK 時 PTT 按下，線保持在 mark |
+
+調諧結束後電台恢復原來的模式。
+
+### 放大器
+
+電台視窗的 **Amplificatore**（放大器）部分：
+
+| 型號 | 連線 |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM，115200 |
+| ACOM S 系欄（500S…2020S） | COM，9600 |
+| ACOM 2000A | COM，1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200，或網路 |
+| Elecraft KPA500 | COM，38400 |
+| Elecraft KPA1500 | COM 38400，或網路 |
+| FlexRadio PowerGenius XL | 網路 |
+
+狀態顯示在底部狀態列：OPER/STBY/TX、波段、功率、駐波比、溫度以及可能的故障（帶 ⚠，以警報色顯示）。**按一下**狀態：OPER/STBY。**Ctrl+按一下**：重設警報。開啟 **Banda automatica**（自動波段）時放大器跟隨電台波段，發射期間不切換。
+
+> ⚠ 注意: 放大器協定是用依據官方文件建構的模擬器測試的，沒有在真實放大器上測試。詳情見 `docs/AMPLIFICATORI.md`、`docs/ITALAB.md`、`docs/ACOM.md`。
+
+### 天線旋轉器
+
+| 類型 | 連線 |
+|---|---|
+| hamlib | 旋轉器的 Hamlib 型號，連線埠 |
+| gs232、spid、easycomm、prosistel、dcu1 | 序列埠 |
+| pstrotator | 向 PstRotator 或 YA-ROT 傳送 UDP 命令（預設 127.0.0.1:12000） |
+| n1mm | N1MM 的 UDP 格式（連線埠 12040） |
+
+**Alt+L** 將旋轉器轉向呼號欄中的電台（根據國家/實體的方位角或網格座標）；**Alt+Shift+L** 為長路徑。方位角顯示在電台狀態和網格地圖上。
+
+## 11. 叢集和報告
+
+在 **Impostazioni › Rete…**（設定 › 網路…）的 **Cluster / RBN / skimmer**（叢集 / RBN / Skimmer）部分，從清單中選擇一個節點：58 個帶 CW/RTTY Skimmer 的公共節點（檔案 `data/clusters.csv`），依次為 RBN 伺服器、義大利節點、歐洲節點和世界其他地區節點。名稱旁註明 Skimmer 類型。也可以選擇兩個**自訂位址**（host:port）之一。開啟 **Connetti all'avvio**（啟動時連線）後，程式用你的呼號登入；預設關閉。
+
+| 活動 | 推薦節點 |
+|---|---|
+| CW 競賽 | 帶 CW Skimmer 的就近節點 |
+| RTTY 競賽 | `telnet.reversebeacon.net:7000`，或啟用 RTTY 的叢集（CC Cluster `SET/SKIMMER`，DXSpider `SET/SKIMMER CW RTTY`） |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+競賽期間 RBN 報告每分鐘達數百條：最好使用在伺服器端設定了過濾的就近節點。過濾命令見 `docs/CLUSTER.md`。
+
+### 頻段圖
+
+**Bandmap e cluster**（頻段圖和叢集）面板顯示當前波段最近 30 分鐘的報告（最多 120 條），按頻率排序：
+
+- 乘數為黃色，新的為淺藍色，重複的為灰色並加刪除線；每次日誌變化時重新計算狀態；
+- 競賽以外波段的報告不接收；競賽以外模式的報告不顯示（模式取報告中宣告的，否則根據頻率推斷）；
+- **按一下**某條報告：QSY，呼號填入呼號欄並切換到 S&P，與 N1MM 相同；
+- **Ctrl+Up / Ctrl+Down**：本波段上一條或下一條報告，跳過重複。
+
+沒有叢集時，面板顯示 «Cluster non collegato: Impostazioni › Rete.»（叢集未連線：設定 › 網路）。
+
+**傳送報告。** 巨集 `{SPOT}`（預設為 CW F10）為呼號欄中的呼號傳送 `DX frequenza nominativo`。
+
+## 12. 多人操作
+
+網路上的多個 YA-CONTEST 副本共享日誌，並帶有發射互鎖。在 **Impostazioni › Rete…**（設定 › 網路…）的 **Multi-operatore (più PC in rete)**（多人操作（網路上的多台電腦））部分設定。
+
+1. 所有工作站開啟同一個競賽。
+2. 在一個工作站上：開啟 **Collega più postazioni**（連線多個工作站），**Questa postazione**（本工作站）= principale（主工作站）。
+3. 在其他工作站上：secondaria（從工作站），並填寫 **Indirizzo della principale**（主工作站位址，例如 192.168.1.10）。
+4. 每個工作站的 **Nome della postazione**（工作站名稱）各不相同（例如 RUN1、MULT；為空 = 電腦名）。
+5. 所有工作站使用相同的 **Porta TCP**（TCP 連線埠，預設 12070）和相同的 **Parola segreta**（通關密語）。
+6. **Trasmettitore**（發射機）：1（run）或 2（mult / TX2）。
+
+每個工作站的 QSO 都會進入其他工作站的日誌；修改和刪除也一樣。已有內容的日誌從第一次同步開始。連線狀態和收到的聊天訊息顯示在底部狀態列。日誌旁有 `.multiop.json` 檔案，記錄共享狀態。
+
+### 發射規則
+
+當 **Regole di trasmissione**（發射規則）設為 «Automatica (dal contest e dalla categoria)»（自動（根據競賽和類別））時，規則來自所開啟競賽的規則和類別（第 4 章）：
+
+| 類別 | 競賽 | 規則 |
+|---|---|---|
+| single-op | 全部 | 多人單機（10 分鐘）：同一時間一個訊號 |
+| MULTI-OP、LIMITED 或 UNLIMITED | 全部 | 無限制（多人多機）：每個波段一個訊號 |
+| MULTI-OP、TWO | CQ WW、CQ WPX | 該競賽的多人雙機：兩個訊號在不同波段，每台發射機每個整點小時最多換波段 8 次 |
+| MULTI-OP、TWO | 其他 | 通用多人雙機（每台發射機每小時 8 次） |
+| MULTI-OP、ONE | CQ WW、CQ WPX、ARRL DX | 多人單機，乘數工作站只能為新乘數在另一波段工作，10 分鐘規則 |
+| MULTI-OP、ONE | IARU HF、WAE、All Asian | 同一時間一個訊號，每個波段 10 分鐘，無乘數工作站 |
+| MULTI-OP、ONE | WW Digi | 同一時間一個訊號，每小時最多換波段 8 次 |
+| MULTI-OP、ONE | 其他 | 多人單機（10 分鐘） |
+
+視窗會顯示所開啟競賽適用的規則。清單中的其他選項強制使用某一規則。
+
+每次發射之前（巨集、語音、TUNE、CW 鍵盤），工作站都會請求許可；如果規則不允許，發射不會開始，底部狀態列會說明原因。在規則要求時，TX2 工作站只在當前呼號為新乘數時發射。
+
+> ⚠ 注意: ARRL DX、WAE、All Asian 和 WW Digi 的規則在程式碼中標記為需按現行規則核實。
+
+## 13. 網路：Club Log、QRZ、線上得分、WSJT-X
+
+全部在 **Impostazioni › Rete…**（設定 › 網路…）中設定；按 OK 後連線重新建立。
+
+### 其他程式（UDP）
+
+**Messaggi UDP come N1MM**（與 N1MM 相同的 UDP 訊息，預設開啟，發往 127.0.0.1:12060）：每個 QSO 的 contactinfo、每秒的 RadioInfo、報告。供 HamContestMap、旋轉器和統計程式等使用。
+
+**WSJT-X / JTDX / MSHV / NBMODES**（預設關閉，連線埠 2237）：解碼結果顯示在接收文字中，WSJT-X 記錄的 QSO 會自動進入日誌（«Registrato da …»，即「由 … 記錄」）；如果交換資訊中沒有網格座標，則使用解碼得到的網格座標；同一 QSO 收到兩次時丟棄。模式跟隨 WSJT-X。如果連線埠已被其他程式（JTAlert、GridTracker、其他日誌軟體）佔用，請使用 **Indirizzo multicast**（群播位址）224.0.0.1，並在 WSJT-X 中設定相同位址（Settings › Reporting › UDP Server）：這樣大家都能收到。
+
+### 線上得分
+
+**Invia il punteggio**（傳送得分）每 n 分鐘（預設 5，2 至 60）將得分發送到所填寫的伺服器，每行一個（預設 contestonlinescore.com）。需要呼號和類別。
+
+### 備份
+
+**Cartella di copia (anche cloud)**（備份資料夾（也可為雲端硬碟））：例如 OneDrive 或 Dropbox 資料夾。日誌每 10 個 QSO 和每 10 分鐘複製一次。
+
+### Club Log
+
+開啟 **Invia i QSO a Club Log**（將 QSO 傳送到 Club Log）後，在 **DXpedition** 競賽中每個剛記錄的 QSO 會發送到 clublog.org；開啟 **Anche nei contest**（競賽中也傳送）則在所有競賽中傳送。沒有網路時 QSO 留在佇列中，網路恢復後發出。需要 **E-mail**、**Password**（最好使用 Club Log 的 «Application Password»）、**Nominativo del log**（日誌呼號，為空 = 電台呼號）和 **Chiave API**（API 金鑰），後者需向 Club Log 服務台申請。
+
+**Impostazioni › Invia tutto il log a Club Log**（設定 › 將整個日誌傳送到 Club Log）以一個檔案傳送整個日誌：用於第一次上傳或長時間斷線之後。
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ**（在 QRZ 查詢呼號）：輸入稍作停頓後，呼號欄下方顯示姓名、城市、網格座標、QSL 管理員和 LoTW。完整資料需要 QRZ 的 XML 訂閱；沒有訂閱只有部分資料。**Invia i QSO al logbook QRZ**（將 QSO 傳送到 QRZ 日誌簿，用於 DXpedition，也可用於競賽）使用 **Chiave API del logbook**（日誌簿 API 金鑰），該金鑰從 qrz.com 的日誌簿設定中複製。
+
+> ℹ 說明: 在禁止使用呼號資料庫的競賽（WRTC）中，部分呼號檢查只使用已通聯的呼號，N+1 和 QRZ 關閉。
+
+## 14. 匯出和提交日誌
+
+**File**（檔案）選單：
+
+| 選單項 | 檔案 |
+|---|---|
+| Esporta Cabrillo…（匯出 Cabrillo） | `NOMINATIVO.log`，Cabrillo 3，含競賽的標頭和類別、申報得分和 QTC |
+| Esporta ADIF…（匯出 ADIF） | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)…（匯出 EDI） | 每個波段一個 `NOMINATIVO_banda.edi` 檔案（REG1TEST），儲存在你選擇的資料夾中 |
+| Esporta CSV (Excel)…（匯出 CSV） | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)…（QSL 標籤，用於列印的 CSV） | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio…（得分彙總） | `NOMINATIVO_CONTEST_riepilogo.txt`：按波段的 QSO、分數和乘數，重複，QTC，ODX，總分 |
+
+Cabrillo 的特殊之處（依各競賽規則）：
+
+- LOCATION：美國和加拿大填州或分部，其他填 «DX»；ARI Sezioni 和 40/80 填 ASC 代碼（或 NM）；
+- 交換資訊中的 RST 僅在競賽有規定時出現；
+- 收到的序號為 3 位（«7» → «007»）；
+- 在有 IOTA 欄的競賽中，IOTA 編號使用帶連字元的格式（EU-031）；
+- WRTC 和多人雙機有發射機欄；
+- CQ WW RTTY：美國和加拿大以外的電台填 «DX»；IOTA：CATEGORY-DXPEDITION。
+
+**匯入。** **File › Importa Cabrillo/ADIF…**（檔案 › 匯入 Cabrillo/ADIF…）將 QSO 新增到當前競賽，跳過已存在的（相同呼號、波段、模式和時間）。**File › Importa definizione N1MM (.udc)…**（檔案 › 匯入 N1MM 定義 (.udc)…）新增一個競賽（儲存在設定檔資料夾的 `contest` 中）：請核對分數和乘數，UDC 並不能描述全部規則。
+
+向主辦方提交日誌透過其網站或電子郵件進行，使用匯出的 Cabrillo（或 EDI）檔案。
+
+## 15. 設定（逐個視窗說明）
+
+### Stazione（電台資訊）
+
+| 選項 | 作用 |
+|---|---|
+| Nominativo（呼號） | 你的呼號 |
+| Locatore (6 caratteri)（網格座標，6 個字元） | 用於距離、方位角和 VHF 競賽 |
+| Zona CQ, Zona ITU（CQ 分區、ITU 分區） | 每次修改時根據呼號（cty.dat）得出；只有在另一分區操作時才修改 |
+| Sezione / stato (ARRL, RAC…)（分部 / 州） | 美國和加拿大填州或分部；其他一律為 «DX»，自動填寫 |
+| Provincia（省） | 省的縮寫（例如 NA）：ARI DX、40/80、義大利競賽 |
+| Codice ASC Sezione ARI（ARI 分部 ASC 代碼） | 例如 C08：用於 ARI Sezioni 和 40/80 的 LOCATION 欄；為空 = 非會員（NM） |
+| Club e numero socio（俱樂部和會員號） | 用於俱樂部競賽（例如 INORC 123、MF 456）；為空 = 序號 |
+| Riferimento IOTA（IOTA 編號） | 僅在從島嶼發射時（例如 EU-031） |
+| Potenza (W)（功率） | |
+| Antenna（天線） | |
+
+按 OK 後競賽重新開啟，分數重新計算。
+
+### Radio, keyer e audio（電台、電鍵器和音訊）
+
+**Radio (CAT con Hamlib)**（電台（透過 Hamlib 的 CAT））
+
+| 選項 | 預設 | 作用 |
+|---|---|---|
+| Collegamento（連線） | nessuna radio（無電台） | 第 10 章 |
+| Radio（電台） | | Hamlib 清單中的型號 |
+| Porta COM del CAT（CAT 的 COM 連線埠） | | 僅用於 COM/USB 連線埠 |
+| Indirizzo IP della radio（電台 IP 位址） | | 僅用於區域網路 |
+| Porta di rete（網路連線埠） | 0 | 0 = 標準（Icom 50001，Kenwood 60000） |
+| Utente della radio（電台使用者） | | Icom：電台網路選單中的使用者；Kenwood：管理員或 KNS 使用者 |
+| Password della radio（電台密碼） | | |
+| Audio dalla rete（網路音訊） | 關 | 經 LAN 接收和發射音訊 |
+| Account Kenwood（Kenwood 賬戶） | 管理員 | 取消勾選 = KNS 註冊使用者（TS-990S 只有一個賬戶） |
+| Velocità（速率） | 19200 | CAT 連線埠的鮑率 |
+| Porta condivisa (ponte interno)（共用連線埠（內部橋接）） | 開 | CAT、PTT 和鍵控在同一連線埠時必需 |
+| Indirizzo rigctld（rigctld 位址） | 127.0.0.1:4532 | |
+| Cartella di Hamlib（Hamlib 資料夾） | 空 | 空 = 程式資料夾和標準路徑中的 libhamlib |
+
+**Trasmissione**（發射）
+
+| 選項 | 預設 | 作用 |
+|---|---|---|
+| PTT | cat | cat、dtr、rts、vox |
+| Ritardo PTT → CW (ms)（PTT → CW 延遲） | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms)（PTT → RTTY 延遲） | 150 | 0–2000 |
+| Coda del PTT (ms)（PTT 拖尾） | 30 | 0–2000 |
+| Porta PTT (DTR/RTS)（PTT 連線埠） | 空 | 第 10 章 |
+| Manipolazione CW（CW 鍵控） | none | none、winkeyer、dtr、rts、audio、cat |
+| Porta CW / Winkeyer（CW / WinKeyer 連線埠） | 空 | 空 = CAT 連線埠 |
+| Velocità CW (WPM)（CW 速度） | 28 | 10–60；之後用 PgUp/PgDn 調整 |
+| Peso del CW（CW 權重） | 50 | 25–75 |
+| Audio e PTT via TCI（經 TCI 的音訊和 PTT） | 關 | SunSDR / ExpertSDR：語音訊息、AFSK 和 RTTY 的 TUNE 經 TCI，包括 PTT |
+| Indirizzo TCI (host:porta)（TCI 位址） | 127.0.0.1:40001 | |
+| TUNE (secondi)（TUNE 秒數） | 5 | 1–60 |
+| Numeri tagliati in CW（CW 縮寫數字） | solo 5NN | 發出的序號使用 «solo 5NN»（僅 5NN）、«5NN, 0 → T»、«5NN, 0 → T, 9 → N»（例如 001 → TT1） |
+| Trasmissione RTTY（RTTY 發射） | afsk | afsk、fsk-dtr、fsk-rts、fsk-uart |
+| Porta FSK（FSK 連線埠） | 空 | 第 8 章 |
+| Tono mark (Hz)（mark 音調） | 2125 | 300–3000 |
+| Shift (Hz)（頻移） | 170 | 50–1000 |
+
+**Ricezione CW**（CW 接收）
+
+| 選項 | 預設 | 作用 |
+|---|---|---|
+| Decodificatore CW（CW 解碼器） | 開 | 從音訊輸入解碼 CW 文字 |
+| DeepCW | 可用時開 | 缺少模型或 ONNX Runtime 時為灰色（Windows 7 安裝套件） |
+| Numeri abbreviati（縮寫數字） | 開 | 收到的序號中 N = 9、T = 0、A = 1 |
+| Filtro CW della radio (Hz)（電台 CW 濾波器） | 500 | 電台濾波器寬度：解碼器在此範圍內搜尋，瀑布圖顯示此範圍 |
+| Pitch CW (Hz)（CW 音調） | 600 | 電台上設定的 CW 接收音調 |
+
+**Audio**（音訊）：**Ingresso (dalla radio)**（輸入（來自電台））和 **Uscita (verso la radio)**（輸出（送往電台）），預設為系統預設音效卡。
+
+**Schermo**（螢幕）：**Disegno software**（軟體繪製）用於舊顯示卡驅動下出現黑視窗、閃爍或卡死的情況；下次啟動後生效。
+
+**Amplificatore**（放大器）：Modello（型號）、Porta COM dell'ampli（放大器 COM 連線埠）、Velocità（速率，0 = 該型號標準值）、Indirizzo IP（IP 位址，網路放大器；為空 = COM 連線埠）、Porta di rete（網路連線埠，0 = 標準）、Banda automatica（自動波段，預設開）。
+
+**Rotore**（旋轉器）：Tipo（類型）、Modello Hamlib rotore（旋轉器 Hamlib 型號）、Porta rotore（旋轉器連線埠）、Indirizzo UDP（UDP 位址，預設 127.0.0.1:12000）。
+
+### Rete（網路）
+
+| 部分 | 選項 |
+|---|---|
+| Cluster / RBN / skimmer（叢集 / RBN / Skimmer） | Cluster（叢集：清單或自訂位址）、Indirizzo tuo n. 1 e n. 2（自訂位址 1 和 2）、Connetti all'avvio（啟動時連線） |
+| Altri programmi（其他程式） | Messaggi UDP come N1MM（與 N1MM 相同的 UDP 訊息）和 Destinazione（目標）；WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP 連線埠）、Indirizzo multicast（群播位址） |
+| Punteggio online（線上得分） | Invia il punteggio（傳送得分）、Ogni (minuti)（間隔，分鐘）、Server (uno per riga)（伺服器，每行一個） |
+| Backup（備份） | Cartella di copia（備份資料夾） |
+| Club Log | Invia i QSO（傳送 QSO）、Anche nei contest（競賽中也傳送）、E-mail、Password、Nominativo del log（日誌呼號）、Chiave API（API 金鑰） |
+| QRZ.com | Cerca i nominativi（查詢呼號）、Utente（使用者）、Password、Invia i QSO al logbook（將 QSO 傳送到日誌簿）、Anche nei contest（競賽中也傳送）、Chiave API del logbook（日誌簿 API 金鑰） |
+| Multi-operatore（多人操作） | Collega più postazioni（連線多個工作站）、Questa postazione（本工作站）、Nome（名稱）、Indirizzo della principale（主工作站位址）、Porta TCP（TCP 連線埠）、Parola segreta（通關密語）、Regole di trasmissione（發射規則）、Trasmettitore（發射機） |
+
+含義見第 11、12 和 13 章。
+
+### Macro e messaggi vocali（巨集和語音訊息）
+
+**Macro CW**（CW 巨集）和 **Macro RTTY**（RTTY 巨集）部分（各 12 行；RTTY 部分還有 **A capo automatico**（自動換行））以及 **Fonia (SSB)**（話音（SSB））部分：見第 6 和第 9 章。按右鍵 F 按鈕也可開啟此視窗。
+
+### Impostazioni（設定）選單中的直接選單項
+
+| 選單項 | 作用 |
+|---|---|
+| Invio: … — cambia（Enter：… — 切換） | ESM ↔ CT/QARTest 方式 |
+| Righe del log: … — cambia（日誌行數：… — 切換） | 全部、最近 5、10、15、20 行 |
+| Tema chiaro / scuro（淺色 / 深色主題） | 切換主題 |
+| Scarica cty.dat e MASTER.SCP aggiornati（下載最新的 cty.dat 和 MASTER.SCP） | 第 2 章 |
+| Invia tutto il log a Club Log（將整個日誌傳送到 Club Log） | 第 13 章 |
+| Apri cartella banche dati…（開啟資料庫資料夾…） | `dati` 資料夾 |
+| Apri cartella messaggi vocali…（開啟語音訊息資料夾…） | `voce` 資料夾 |
+| Apri cartella dei log（開啟日誌資料夾） | `log` 資料夾 |
+
+## 16. 快捷鍵
+
+| 鍵 | 作用 |
+|---|---|
+| Enter | ESM 或 CT 方式記錄（第 5 章）；按一下日誌後回到呼號欄 |
+| Ctrl+Enter | 即使某欄未通過檢查也記錄 |
+| Space、Tab | 下一欄（跳過已填寫的 RST） |
+| Shift+Tab | 上一欄 |
+| Ins | 對方呼號 + 交換資訊（話音時為 F5 + F2） |
+| + | CT 方式：F3（TU）並記錄 |
+| F1–F12 | CW/RTTY 巨集或語音訊息 |
+| Esc | 停止發射（包括 TUNE 和語音訊息佇列），無論焦點在何處 |
+| Alt+W | 清空輸入行 |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | 復原對日誌的最後修改 |
+| Ctrl+Z | QTC 模式（僅在有 QTC 的競賽中） |
+| Ctrl+K、Alt+K | CW 中為 CW 鍵盤；RTTY 中為自由文字框 |
+| Ctrl+Up / Ctrl+Down | 上一條 / 下一條非重複報告（切換到 S&P） |
+| PgUp / PgDn | CW 速度 ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | 旋轉器轉向對方電台 |
+| Alt+Shift+L | 旋轉器，長路徑 |
+| Del（在日誌上） | 刪除所選 QSO |
+| Ctrl+F1 | 快捷鍵視窗（也可用 **Aiuto › Tasti rapidi**，即說明 › 快捷鍵） |
+
+| 滑鼠 | 位置 | 作用 |
+|---|---|---|
+| 按一下 / 右鍵 | 模式按鈕 | 下一個模式 / 所有模式 |
+| 右鍵 | F 按鈕 | 開啟該鍵的巨集 |
+| 按一下 | 電台條中的波段 | QSY 到該波段 |
+| 按一下 / Ctrl+按一下 | 放大器狀態 | OPER/STBY / 重設警報 |
+| 按兩下 | 日誌行 | 修改 QSO |
+| 按一下 | Check partial（部分呼號檢查）中的呼號 | 填入呼號欄 |
+| 按一下 | 報告 | QSY、呼號、S&P |
+| 按一下 / Shift+按一下 / 右鍵 | Testo ricevuto（接收文字） | 呼號 / 交換資訊 / 字母 ↔ 數字 |
+| 按一下、滾輪 | 瀑布圖 | 第 7 和第 8 章 |
+
+## 17. 競賽規則：每月檢查和內建競賽
+
+### 內建競賽
+
+競賽定義為 `data/contests/` 中的 303 個 JSON 檔案；包含 Cabrillo 代碼、模式和規則狀態的完整清單見 `docs/CONTEST.md`。每個定義都來自官方規則；標有 «da verificare»（待核實）的（約五十個）須在比賽前與規則核對。允許值清單（省、州、分部、縣…）位於 `data/lists/`；可在同一資料夾中新增 N1MM 的 `.sec` 檔案和 QARTest 的 `.mlt` 檔案。
+
+### 每月檢查
+
+每月一次，在啟動兩分鐘後且不打擾操作的情況下，程式下載規則的官方頁面（301 個競賽有網址）並與上次比較。第一次檢查只記錄初始狀態。
+
+- **Aiuto › Controlla adesso i regolamenti**（說明 › 立即檢查規則）：立即檢查（幾分鐘）。
+- **Aiuto › Regolamenti cambiati…**（說明 › 已變更的規則…）：上次檢查的日期以及頁面發生變化的競賽；按一下某行開啟官方頁面。請重新核對規則，必要時核對分數和乘數。
+
+如果有規則變化，底部狀態列會顯示訊息。
+
+## 18. 故障和診斷檔案
+
+### 錯誤
+
+錯誤寫入設定檔資料夾 `diagnosi` 資料夾中的 `errori.log`（**Aiuto › Apri cartella della diagnosi**，即說明 › 開啟診斷資料夾）。超過 2 MB 時檔案改名為 `errori.log.1` 並新增一個。
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…**（說明 › 建立診斷檔案（傳送給開發者）…）在你選擇的位置儲存一個 zip，內含：
+
+- `sistema.txt`：版本、系統、處理器、AVX2、音訊、DeepRTTY、DeepCW、競賽、QSO、資料庫、電台；
+- `errori.log`（及 `errori.log.1`）；
+- `impostazioni-senza-password.json`：去掉密碼、金鑰、電子郵件、使用者名稱和位址後的設定。
+
+不會自動傳送任何內容：如有需要，由你自己傳送 zip。
+
+### 常見問題
+
+| 問題 | 解決辦法 |
+|---|---|
+| «Hamlib non trovata»（找不到 Hamlib） | Windows：Hamlib 已含在安裝套件中；Linux：安裝 `libhamlib4`；macOS：用 Homebrew 安裝 Hamlib；或填寫 **Cartella di Hamlib**（Hamlib 資料夾） |
+| «La porta del CAT è aperta da Hamlib»（CAT 連線埠已被 Hamlib 開啟） | 開啟 **Porta condivisa (ponte interno)**（共用連線埠（內部橋接））以在同一連線埠使用 DTR/RTS |
+| Linux 上序列埠無法開啟 | 將使用者加入 `dialout` 群組 |
+| FSK 方式的 RTTY 不發射 | 檢查 FSK 連線埠和線，或選擇 AFSK |
+| «WSJT-X non collegato»（WSJT-X 未連線） | 連線埠 2237 被其他程式佔用：使用群播位址 224.0.0.1 |
+| CW 解碼器不可用 | 音訊輸入可能被佔用：程式會重試 5 次；檢查音訊 **Ingresso**（輸入） |
+| 黑視窗、閃爍、卡死 | 在 Radio, keyer e audio（電台、電鍵器和音訊）中開啟 **Disegno software**（軟體繪製）；或以 `--render=software` 啟動（OpenGL 用 `--render=wgl`） |
+| 使用解碼器 C 時電腦變慢 | 在無 AVX2 且 1–2 個處理器的電腦上會自動啟用輕量模式；環境變數 `YA_DEEPRTTY=low` 強制啟用，`full` 取消 |
+| «Nessuna banca dati»（無資料庫） | 將 Master.dta、MASTER.SCP 或呼號歷史複製到 `dati` 資料夾，或從選單下載 MASTER.SCP |
+| «Cluster non collegato»（叢集未連線） | 選擇一個節點並開啟 **Connetti all'avvio**（啟動時連線）；需要在 Stazione（電台資訊）中填寫呼號 |
+
+### 無電台測試
+
+環境變數 `YA_RTTY_WAV` 和 `YA_CW_WAV` 設為 WAV 檔案路徑時，該檔案會作為電台音訊即時重複播放：用於在沒有電台的情況下測試 RTTY 和 CW 解碼器。
+
+## 19. 授權條款和致謝
+
+YA-CONTEST 是自由軟體：GNU General Public License v3.0 或更高版本（檔案 `LICENSE`）。不提供任何擔保。作者：IC8TEM。
+
+| 部分 | 致謝 |
+|---|---|
+| RTTY 引擎 | OK2ZAW 的 IonoTTY（GPL-3） |
+| 解碼器 C | e04 的 DeepRTTY，執行方式與 IonoSpotter 相同 |
+| CW 解碼器和瀑布圖 | IZ0JNY 的 CWKey（GPL-3），與 IC8TEM 共同開發；調色盤來自 IC8TEM 的 IP-TRX-CTRL |
+| DeepCW | e04 的網路（deepcw-engine，MIT），由 IZ0JNY 移植到 C#，使用 ONNX Runtime（MIT，Microsoft） |
+| CAT 和旋轉器 | Hamlib（LGPL-2.1） |
+| 旋轉器和 CALL3 | 思路和驅動來自 IC8TEM 的 YA-ROT |
+| Icom 網路連線 | 移植自 wfview（GPL-3），wfview 又基於 kappanhang（HA2NON、ES1AKOS、W6EL） |
+| Italab | 來自 IC8TEM 的 PC Controller 1K |
+| 音訊 | miniaudio |
+| 國家/實體 | AD1C 的 cty.dat（country-files.com） |
+| CQ 和 ITU 分區 | HB9HIL/hamradio-zones-geojson（MIT） |
+| 介面 | Avalonia（MIT）；字型 Inter 和 Roboto Mono（SIL Open Font License） |
+| RTTY 思路 | MMTTY（AFC、ATC、瀑布圖），G3YYD 的 2Tone（升餘弦、單音靜音、Repeat Match） |
+| 語音訊息 | 與 WavPTT 相同 |
+| 靈感來源 | QARTest（IK3QAR）、N1MM Logger+、CT（K1EA） |
+| 競賽規則 | 來自主辦方的官方規則 |
+
+**Aiuto › Informazioni e crediti**（說明 › 關於和致謝）在程式內顯示版本和致謝。

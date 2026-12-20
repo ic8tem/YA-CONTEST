@@ -1,0 +1,1015 @@
+# YA-CONTEST - Panduan Penggunaan
+
+## 1. Apa itu YA-CONTEST
+
+YA-CONTEST ("Yet Another CONTEST logger") adalah logger untuk kontes radio amatir HF dan VHF, ditulis oleh IC8TEM. Berjalan di Windows (dari Windows 7 SP1 sampai Windows 11), Linux, dan macOS, ditulis dalam C# dengan .NET 8 dan Avalonia. Ini perangkat lunak bebas: GNU General Public License v3.0 atau yang lebih baru.
+
+Program ini hanya punya **satu jendela**, yang menyesuaikan diri dengan layar: dari laptop 1024×768 hingga monitor 1920×1080 dan lebih besar. Di dalam jendela ada log, kolom callsign beserta exchange, makro F1–F12, partial check, skor, cluster, peta, teks yang diterima di RTTY dan CW beserta waterfall-nya, serta panel QTC pada WAE.
+
+Ringkasnya, yang dapat dilakukan:
+
+| Bagian | Isi |
+|---|---|
+| Kontes | 303 definisi kontes di `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE dengan QTC, kontes RTTY, VHF IARU dan ARI, QSO party…); definisi UDC dari N1MM juga bisa diimpor |
+| Skor | waktu nyata: dupe, multiplier, status callsign di setiap band, jarak dan azimut, rate, ODX |
+| Input | Enter ESM seperti N1MM atau gaya CT/QARTest, partial check (Master.dta, MASTER.SCP), N+1, call history, lokator, pemeriksaan exchange sebelum dicatat |
+| Radio | CAT dengan Hamlib (port COM/USB dengan jembatan internal, atau rigctld), radio jaringan Icom dan Kenwood TS-890/TS-990 dengan audio LAN, PTT, TUNE |
+| CW | WinKeyer, jalur DTR/RTS, nada audio atau CW lewat CAT; dekoder CW dengan waterfall horizontal dan DeepCW; keyboard CW |
+| RTTY | penerimaan dengan mesin IonoTTY (dekoder A, B, dan C = DeepRTTY), waterfall vertikal seperti MMTTY, AFC, ATC, mute satu nada, Repeat Match; pemancaran AFSK atau FSK |
+| SSB | pesan suara WAV yang diolah seperti di WavPTT (volume, filter, kompresor), suara yang dirangkai huruf demi huruf, TCI |
+| Perangkat tambahan | amplifier (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotator (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Jaringan | cluster telnet dengan skimmer, UDP seperti N1MM, WSJT-X/JTDX/MSHV, skor online, Club Log, QRZ.com, multi-operator dengan interlock |
+| Ekspor | Cabrillo 3, ADIF, EDI (satu file per band), CSV, label QSL, ringkasan; impor Cabrillo dan ADIF |
+| Keamanan log | setiap QSO langsung ditulis ke disk, undo, salinan cadangan ke sebuah folder |
+
+**Kredit utama.** Mesin RTTY: IonoTTY dari OK2ZAW (GPL-3). Dekoder C: DeepRTTY dari e04. Dekoder CW: CWKey dari IZ0JNY (GPL-3), dikembangkan bersama IC8TEM; DeepCW dari e04 (MIT) dengan ONNX Runtime. CAT dan rotator: Hamlib (LGPL). Protokol rotator dan CALL3 dari YA-ROT milik IC8TEM. Icom lewat jaringan: porting dari wfview. Negara: cty.dat dari AD1C. Batas zona CQ dan ITU: HB9HIL (MIT). Antarmuka: Avalonia; font Inter dan Roboto Mono. Inspirasi: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Daftar lengkap ada di bab 19.
+
+> ⚠ Perhatian: Ini versi uji coba (0.1.x). Aturan kontes yang ditandai «da verificare» (perlu diverifikasi) dalam daftar kontes harus dicocokkan dengan peraturan resmi sebelum lomba.
+
+## 2. Instalasi dan pertama kali dijalankan
+
+### Paket
+
+Tidak perlu memasang .NET: setiap paket sudah berisi semua yang diperlukan.
+
+| Paket | Sistem | Catatan |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | termasuk Hamlib, dengan DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer untuk paket yang sama |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 dan lebih baru, 32 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 dan lebih baru | installer untuk paket yang sama |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib dari paket `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib dari Homebrew; aplikasi tidak ditandatangani |
+
+Paket tersedia di halaman *Releases* proyek di GitHub.
+
+**Windows.** Dengan zip: ekstrak foldernya dan jalankan `YA-CONTEST.exe`. Dengan installer: ikuti halaman-halamannya (Italia, Inggris, atau Spanyol); Anda bisa memilih ikon di desktop. Installer meminta hak administrator, atau menawarkan instalasi hanya untuk Anda.
+
+**Linux.** Ekstrak dan jalankan `./YA-CONTEST`. Untuk radio diperlukan paket `libhamlib4`; untuk port serial, pengguna Anda harus berada di grup `dialout`.
+
+**macOS.** Ekstrak; aplikasi tidak ditandatangani, jadi sistem meminta konfirmasi saat pertama kali dibuka. Hamlib dipasang dengan Homebrew.
+
+### Folder data
+
+Pengaturan, log, dan basis data tidak disimpan di folder program, melainkan di folder profil:
+
+| Sistem | Folder profil |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux dan macOS | `~/.config/YA-CONTEST` |
+| Versi portabel | `profilo` di dalam folder program |
+
+Isi folder profil:
+
+| File atau folder | Isi |
+|---|---|
+| `impostazioni.json` | semua pengaturan |
+| `log` | log (`.yalog`) dan teks hasil dekode hari itu (`decodifica_AAAAMMGG.txt`) |
+| `dati` | basis data: Master.dta, MASTER.SCP, call history, CALL3, file VHF |
+| `voce` | rekaman huruf dan angka untuk suara rangkaian |
+| `WAV` | file pesan suara |
+| `contest` | definisi kontes yang diimpor (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | cty.dat yang diunduh (diutamakan daripada milik program) |
+| `regolamenti.json` | hasil pemeriksaan peraturan terakhir |
+
+**Versi portabel.** Di dalam paket ada file `portable.txt.esempio`. Ganti namanya menjadi `portable.txt`: sejak saat itu pengaturan dan log disimpan di folder `profilo` di samping program, misalnya di flashdisk USB. Installer tidak menyalin `portable.txt`.
+
+### Pertama kali dijalankan
+
+1. Jika callsign belum diisi, jendela **Stazione** (Stasiun) terbuka sendiri: isi callsign dan lokator (bab 15).
+2. **File › Nuovo contest…** (File › Kontes baru…): pilih kontes (bab 4).
+3. **Impostazioni › Radio, keyer e audio…** (Pengaturan › Radio, keyer, dan audio…): koneksi radio, PTT, CW, RTTY, audio.
+4. **Impostazioni › Rete…** (Pengaturan › Jaringan…): cluster, UDP, skor online.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Pengaturan › Unduh cty.dat dan MASTER.SCP terbaru).
+6. Untuk phone: **Impostazioni › Macro e messaggi vocali…** (Pengaturan › Makro dan pesan suara…).
+
+### Memperbarui basis data
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** mengunduh `cty.dat` dari country-files.com (AD1C) dan `MASTER.SCP` dari supercheckpartial.com. File disimpan di profil; program langsung membacanya lagi dan membuka ulang kontes, sehingga negara dan poin dihitung ulang. Pesan di bilah bawah memberi tahu apa yang diperbarui.
+
+**Impostazioni › Apri cartella banche dati…** (Pengaturan › Buka folder basis data…) membuka folder `dati`. Anda bisa menyalin secara manual:
+
+| File | Kegunaan |
+|---|---|
+| `*.dta` (Master.dta) | partial check; nama yang mengandung «VHF» dipakai sebagai basis data VHF |
+| `*.scp` (MASTER.SCP) | partial check dan N+1; dekoder C RTTY memakainya untuk mengoreksi callsign |
+| `*history*.txt` | call history: exchange yang sudah diketahui untuk callsign tersebut. Jika nama diawali kode kontes (mis. `CQWWCW_history.txt`), hanya berlaku untuk kontes itu |
+| `CALL3*` | lokator callsign (VHF) |
+| `*VHF*.csv` | lokator callsign (VHF) |
+| `*EME*.txt` | lokator stasiun EME |
+
+Basis data dibaca saat program dimulai, di latar belakang.
+
+## 3. Jendela utama
+
+Dari atas ke bawah:
+
+| Area | Isinya |
+|---|---|
+| Bilah menu | File, Modifica, Impostazioni, Aiuto (File, Edit, Pengaturan, Bantuan); di kanan nama kontes, callsign, dan jam UTC |
+| Strip radio | frekuensi, tombol mode, RUN/S&P, TUNE, status radio; di kanan band-band kontes |
+| Area panel | log, teks diterima, QTC, partial check, poin, cluster, peta |
+| Baris input | callsign, kolom exchange, tiga baris informasi; di kanan makro F1–F12 dalam 3 baris × 4 kolom |
+| Bilah status | QSO, poin, multiplier, QTC, ODX, rate; skor; amplifier; di kanan teks yang dipancarkan dan pesan |
+
+### Strip radio
+
+- **Frekuensi** dalam kHz, dibaca dari radio.
+- **Tombol mode**. Klik: mode berikutnya di antara mode kontes. Klik kanan: semua mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Mode yang tidak diatur dalam peraturan ditandai «non previsto dal regolamento: QSO a 0 punti» (tidak diatur peraturan: QSO bernilai 0 poin).
+- **RUN / S&P**. Klik: berpindah di antara keduanya (juga Alt+U). Saat RUN tombol berwarna kuning.
+- **TUNE**: carrier untuk menala (bab 10). Selama tuning tombol berubah warna dan menghitung detik.
+- **Status radio**: nama radio dan status koneksi, split, RIT, keyer dan kecepatan CW, azimut rotator, kesalahan RTTY bila ada.
+- **Band kontes** (di kanan, paling banyak 10). Band yang dipakai disorot; untuk callsign yang sedang Anda ketik, band lain diberi warna: multiplier, baru, dupe (dicoret). Klik pada band: QSY ke frekuensi terakhir yang dipakai di band itu pada mode saat ini, atau ke frekuensi umum.
+
+### Bilah status
+
+Di kiri: `QSO`, `Punti` (poin), `Molt.` (multiplier), `QTC`, `ODX` (VHF), `Rate` dari 10 QSO terakhir; lalu skor dalam huruf besar dan status amplifier. Di kanan: teks pemancaran terakhir (`TX: …` atau `▶ F1 …` di phone) dan pesan program, yang hilang setelah 8 detik.
+
+### Tata letak otomatis
+
+Bila **Impostazioni › Disposizione pannelli…** (Pengaturan › Tata letak panel…) diatur ke «automatica» (otomatis, bawaan), tata letak bergantung pada lebar jendela dibagi ukuran yang dipilih di Caratteri e dimensione (Font dan ukuran):
+
+| Lebar | Tata letak |
+|---|---|
+| kurang dari 1200 px (ringkas) | log di kiri, di bawahnya teks diterima pada mode digital; di kanan tab: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Poin, Cluster, Peta) |
+| 1200–1700 px (sedang) | log, Check partial (partial check) tetap, tab (Mappa pada kontes VHF, QTC, Punti, Cluster) |
+| lebih dari 1700 px (lebar) | di kiri Cluster (pada kontes VHF Mappa, lebar); di tengah log dengan teks diterima dan QTC berdampingan di bawahnya; di kanan Check di atas dan tab di bawah |
+
+Panel **Testo ricevuto** (Teks diterima) hanya muncul pada mode digital (RTTY, PSK, FT8, FT4) dan pada CW dengan dekoder aktif. Panel **QTC** hanya muncul pada kontes yang memakai QTC (WAE). Pada kontes dengan lokator, peta yang dipakai adalah peta lokator.
+
+**Baris log.** **Impostazioni › Righe del log: … — cambia** (Pengaturan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
+
+### Tata letak zona kustom
+
+Di **Impostazioni › Disposizione pannelli…** centang **Personalizzata** (Kustom) dan pilih zona untuk setiap panel:
+
+| Zona | Posisi |
+|---|---|
+| Sinistra (Kiri) | kolom kiri |
+| Centro (Tengah) | bagian atas tengah |
+| Centro in basso (Tengah bawah) | bagian bawah tengah |
+| Destra in alto (Kanan atas) | kolom kanan, atas |
+| Destra in basso (Kanan bawah) | kolom kanan, bawah |
+| Nascosto (Tersembunyi) | panel tidak terlihat |
+
+| Panel | Zona bawaan |
+|---|---|
+| Log | Centro |
+| Testo RTTY/CW (Teks RTTY/CW) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial (Partial check) | Destra in alto |
+| Punti (Poin) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (Peta) | Destra in basso |
+
+Beberapa panel di zona yang sama menjadi tab. Zona kosong menghilang; tanpa zona tengah, kolom terakhir mengambil sisa ruang. Pembatas antarzona bisa diseret dengan mouse dan ukurannya tetap tersimpan dari satu sesi ke sesi berikutnya. **Ripristina le zone di serie** (Kembalikan zona bawaan) mengembalikan tabel di atas.
+
+> ℹ Catatan: Jika QTC Anda atur ke «Nascosto» (Tersembunyi), Ctrl+Z pada WAE mengembalikannya ke zona bawaannya.
+
+### Font dan ukuran
+
+**Impostazioni › Caratteri e dimensione…** (Pengaturan › Font dan ukuran…):
+
+| Kotak | Fungsi |
+|---|---|
+| Interfaccia (Antarmuka) | font menu, panel, tombol, dan jendela. Bawaan Inter (disertakan, nol bergaris); atau font sistem |
+| Spaziatura fissa (Lebar tetap) | font callsign, kolom exchange, log, teks diterima. Bawaan Roboto Mono (disertakan, nol bergaris) |
+| Dimensione (Ukuran) | 80, 90, 100, 110, 125, 140, 160 %: memperbesar atau memperkecil seluruh jendela, termasuk teks |
+| Anteprima (Pratinjau) | satu baris contoh dengan font lebar tetap |
+
+Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar tetap langsung berlaku (beberapa kolom mulai sesi berikutnya).
+
+**Tema chiaro / scuro** (Tema terang / gelap, menu Impostazioni) langsung mengganti warna; tema bawaan adalah gelap.
+
+### Panel-panel
+
+**Log.** Kolom: UTC, Banda (Band), Modo (Mode), Nominativo (Callsign, dengan «(dupe)» untuk dupe), Inviato (Dikirim), lalu satu kolom per field yang diterima dengan label kontes, Pt (poin) dan Molt. (multiplier baru; «×2», «×3» jika QSO memberi lebih dari satu). Klik ganda pada baris: edit QSO. Del: hapus QSO yang dipilih. Setelah klik pada log cukup langsung mengetik: huruf, angka, dan Enter kembali ke kolom callsign.
+
+**Partial check.** Empat kelompok: callsign dari MASTER.SCP/Master.dta yang mengandung apa yang Anda ketik (yang persis sama diberi warna), **N+1** (callsign yang berbeda satu karakter, diurutkan menurut kesalahan khas mode tersebut), **Nel log** (Di log: QSO terakhir dengan callsign serupa; yang di band saat ini berwarna abu-abu), **Call history / locatore** (Call history / lokator). Klik pada callsign: masuk ke kolom callsign.
+
+**Skor.** Tabel per band dengan QSO, poin, dan satu kolom untuk tiap jenis multiplier, lalu total, skor, rumus, dupe, rate dari 10 dan 100 QSO terakhir, serta durasi.
+
+**Bandmap dan cluster.** Spot band saat ini dari 30 menit terakhir, diurutkan menurut frekuensi (bab 11).
+
+**Peta.** Tiga tampilan, dari menu tarik-turun panel: **Locatori (VHF)** (Lokator), **Zone CQ** (Zona CQ), **Zone ITU** (Zona ITU). Tampilan awal bergantung pada kontes.
+
+- Lokator: kotak yang sudah dikerjakan berwarna hijau, lingkaran pada 250, 500, 750, dan 1000 km, satu garis untuk setiap QSO (yang terpanjang, ODX, berwarna kuning), sektor rotator, stasiun yang dicari sebagai kotak kecil ungu, ODX tertulis di bawah. Lokator Anda harus diisi di Stazione (Stasiun).
+- Zona: peta dunia dengan zona yang sudah dikerjakan berwarna hijau dan zona callsign yang sedang diketik berwarna kuning; di bawah «zone lavorate: n/40» (zona yang dikerjakan, atau n/90).
+
+## 4. Membuka kontes dan header Cabrillo
+
+### Kontes baru
+
+**File › Nuovo contest…** (File › Kontes baru…) membuka daftar kontes. Di kotak **Cerca** (Cari) ketik sebagian nama atau kode Cabrillo. Setiap baris menampilkan nama, kode Cabrillo, mode, periode, dan versi peraturan. **Apri** (Buka) atau klik ganda: kontes dibuka dengan log baru, `CODICE_AAAAMMGG_HHMM.yalog` di folder log.
+
+Saat dimulai, program membuka kembali kontes dan log terakhir. Jika kontes dibuka tanpa log tertentu, file-nya adalah `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (File › Buka log…) membuka log `.yalog` yang sudah ada; kontes ditentukan dari nama file (bagian sebelum «_» pertama).
+
+Saat Anda membuka kontes:
+
+- jika mode saat ini tidak termasuk mode kontes, program pindah ke mode pertama kontes;
+- jika band tidak termasuk band kontes, program pindah ke salah satu band kontes;
+- kolom exchange dan kolom log mengikuti peraturan;
+- data header dan kategori kembali ke nilai yang disimpan untuk kontes tersebut.
+
+### File log
+
+Log `.yalog` adalah file teks yang hanya ditambah: setiap input, edit, penghapusan, dan QTC adalah satu baris yang langsung ditulis ke disk. Jika PC mati, yang hilang paling banyak hanya QSO yang sedang berlangsung; baris yang tertulis setengah setelah crash dilewati saat dibaca ulang. **Impostazioni › Apri cartella dei log** (Pengaturan › Buka folder log) membuka folder tersebut.
+
+### Data dan kategori kontes ini
+
+**Impostazioni › Dati e categoria di questo contest…** (Pengaturan › Data dan kategori kontes ini…) berisi header Cabrillo, EDI, dan skor online. Setiap kontes punya nilainya sendiri; pertama kali dimulai dari nilai yang sedang dipakai.
+
+| Kotak | Fungsi |
+|---|---|
+| Nome, Email, Club (Nama, Email, Klub) | header log |
+| Operatori (multi-op) (Operator, multi-op) | callsign para operator |
+| Operatore (Operator) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Bantuan) | NON-ASSISTED, ASSISTED (jika memakai cluster, RBN, atau skimmer) |
+| Banda (Band) | ALL atau satu band saja (juga VHF/UHF/SHF, mis. 20M, 2M, 432) |
+| Potenza (Daya) | HIGH, LOW, QRP (batasnya ada di peraturan) |
+| Modo (Mode) | MIXED, CW, SSB, RTTY, DIGI, FM; pada kontes satu mode, yang berlaku tetap mode kontes |
+| Trasmettitori (Pemancar) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (Stasiun) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (Waktu) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (hanya jika diatur peraturan) |
+
+Kategori juga dipakai oleh multi-operator untuk memilih aturan pemancaran (bab 12). Pada IOTA, kata DXPEDITION yang sudah tersimpan tetap dipertahankan.
+
+## 5. Memasukkan QSO
+
+### Kolom callsign dan exchange
+
+Ketik callsign: semuanya otomatis menjadi huruf besar. Mulai 3 karakter, tiga baris muncul di bawah kolom:
+
+1. negara, benua, zona CQ, jarak dalam km dan azimut;
+2. **DOPPIO su questa banda** (DUPE di band ini, abu-abu), atau **Nuovo moltiplicatore: …** (Multiplier baru, kuning), atau **Nuovo · n punti** (Baru · n poin);
+3. jika QRZ.com aktif, nama, kota, lokator, QSL manager, dan LoTW (bab 13).
+
+Kolom exchange berubah menurut kontes dan, jika peraturan mengaturnya, menurut callsign (mis. W/VE atau DX). Kolom RST terisi sendiri dengan 599 (59 di phone). Kolom zona CQ dan ITU diisi dari cty.dat; jika Anda mengoreksi zona, nilai Anda yang dipakai. Call history mengisi kolom kosong dengan exchange yang sudah diketahui.
+
+**Berpindah antarkolom.** Space atau Tab: kolom berikutnya; saat maju, kolom RST yang sudah terisi dilewati. Shift+Tab: kolom sebelumnya.
+
+**Angka singkat.** Dengan **Numeri abbreviati** (Angka singkat) aktif (bawaan, bab 15), pada nomor urut Anda bisa mengetik N = 9, T atau O = 0, A = 1: «1TN» menjadi 109 saat diketik. Log mencatat angkanya.
+
+### Enter: ESM atau gaya CT/QARTest
+
+Item menu **Impostazioni › Invio: … — cambia** (Pengaturan › Enter: … — ganti) berpindah di antara kedua cara. Bawaannya ESM.
+
+**ESM (seperti N1MM)**, saat RUN:
+
+| Situasi | Enter melakukan |
+|---|---|
+| kolom callsign kosong | F1 (CQ) |
+| callsign dupe | F6 (QSO B4) |
+| exchange belum lengkap | F5 + F2 (callsign dia dan exchange) dan fokus ke kolom berikutnya |
+| exchange lengkap | F3 (TU) dan mencatat QSO |
+
+Saat S&P:
+
+| Situasi | Enter melakukan |
+|---|---|
+| kolom callsign kosong | tidak ada |
+| exchange belum lengkap | F4 (callsign saya) dan fokus ke kolom berikutnya |
+| exchange lengkap | F2 (exchange) dan mencatat |
+
+Di phone, F5 + F2 adalah dua pesan suara berturut-turut, dengan PTT tetap aktif.
+
+**Gaya CT/QARTest**: Enter mencatat QSO bila exchange lengkap; Ins = callsign dia dan exchange; + = F3 (TU) dan mencatat.
+
+Tombol **Ins** mengirim «callsign dia + exchange» juga dalam mode ESM.
+
+### Pemeriksaan sebelum mencatat
+
+Sebelum mencatat, program memeriksa kolom-kolom:
+
+| Kolom | Pemeriksaan |
+|---|---|
+| Lokator | 6 karakter (atau 8; 4 bila peraturan mengizinkan), valid |
+| Kotak 4 karakter | valid (mis. JN61) |
+| Nomor urut | hanya angka, paling banyak 5 |
+| Zona CQ | 1–40 |
+| Zona ITU | 1–90 |
+| Kolom dengan daftar | nilainya ada di daftar yang diizinkan (provinsi, negara bagian, seksi…) |
+
+Jika ada kolom yang tidak sesuai, QSO tidak dicatat: pesan menjelaskan apa yang salah dan fokus pindah ke kolom itu. **Ctrl+Enter** tetap mencatat.
+
+Lalu ada **peringatan lunak**, untuk kesalahan yang paling sering ditemukan dalam pemeriksaan log:
+
+- callsign tidak ada di basis data, tetapi ada yang mirip («forse …» = mungkin …);
+- lokator berbeda dari yang diketahui untuk callsign itu;
+- nomor urut jauh lebih tinggi daripada yang diterima dalam dua jam terakhir (perlu minimal 10 QSO);
+- di VHF, jarak lebih dari 1500 km.
+
+Pada Enter pertama muncul peringatan (kuning, dengan «Invio di nuovo per registrare» = Enter sekali lagi untuk mencatat); pada Enter kedua QSO dicatat.
+
+### Perintah di kolom callsign
+
+Ketik lalu tekan Enter:
+
+| Ketik | Yang terjadi |
+|---|---|
+| frekuensi dalam kHz (mis. `14025.3`) | QSY ke frekuensi itu |
+| frekuensi di bawah 1000 (mis. `025.3`) | QSY di band yang sama: MHz saat ini dipertahankan |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | ganti mode |
+
+### Dupe, multiplier, dan skor
+
+Skor dihitung ulang sendiri pada setiap QSO, edit, atau penghapusan. Dupe tetap di log dengan «(dupe)» dan bernilai nol. Nomor urut yang dikirim adalah nilai tertinggi yang sudah dikirim + 1, sehingga tidak berulang setelah penghapusan; pada kontes VHF dengan jarak, nomor urut dihitung per band.
+
+### Mengoreksi log
+
+| Tindakan | Cara |
+|---|---|
+| Mengedit QSO | klik ganda pada baris, atau **Modifica › Modifica QSO selezionato** (Edit › Edit QSO terpilih) |
+| Menghapus QSO | Del pada baris, atau **Modifica › Cancella QSO selezionato** (Edit › Hapus QSO terpilih) |
+| Membatalkan perubahan terakhir | **Ctrl+Shift+Z**, atau **Modifica › Annulla ultima modifica al log** (Edit › Batalkan perubahan terakhir pada log) |
+| Mengosongkan baris input | **Alt+W** |
+
+Jendela **Modifica QSO** (Edit QSO):
+
+| Kotak | Fungsi |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (Waktu UTC) | waktu QSO |
+| Frequenza (kHz) (Frekuensi) | band dihitung ulang dari frekuensi |
+| Modo (Mode) | mode QSO |
+| Nominativo (Callsign) | |
+| Scambio ricevuto (separato da spazi) (Exchange diterima, dipisah spasi) | field kosong ditulis «-», agar field berikutnya tetap di tempatnya |
+| Progressivo inviato (Nomor urut dikirim) | jika Anda mengubah nomornya tanpa menyentuh exchange dikirim, exchange juga ikut diperbarui |
+| Scambio inviato (Exchange dikirim) | seperti yang muncul di Cabrillo (mis. 599 015) |
+
+Yang diedit adalah salinan: QSO di log baru berubah setelah OK. Undo berlaku untuk input, edit, dan penghapusan yang dilakukan sejak log dibuka.
+
+## 6. Makro F1–F12
+
+Tombol F1–F12 (atau tombol di kanan baris input) mengirim makro mode saat ini: CW, RTTY (juga PSK dan mode digital lain), atau pesan suara di SSB, FM, dan AM. Pada tombol tertera label makro.
+
+**Klik kanan pada tombol**: membuka **Macro e messaggi vocali** (Makro dan pesan suara) tepat di kolom tombol dan mode tersebut.
+
+### Makro bawaan
+
+| Tombol | CW | RTTY | SSB (label) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Exchange) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (Call saya) |
+| F5 | `!` | `!` | Suo call (Call dia) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Variabel
+
+| Variabel | Menjadi |
+|---|---|
+| `*` atau `{MYCALL}` | callsign Anda |
+| `!` atau `{CALL}` | callsign di kolom |
+| `#` atau `{NR}` | nomor urut yang akan dikirim (3 digit) |
+| `{EXCH}` | exchange yang akan dikirim menurut kontes |
+| `{LOC}` | lokator Anda |
+| `{WIPE}` | tidak memancar: mengosongkan baris input |
+| `{SPOT}` | tidak memancar: mengirim ke cluster spot callsign di kolom pada frekuensi saat ini |
+| `<` dan `>` (hanya CW) | kecepatan +2 atau −2 WPM mulai titik itu; di akhir pesan kembali ke kecepatan sebelumnya |
+| `{CR}` (hanya RTTY) | baris baru di titik itu |
+
+Di CW 599 selalu menjadi 5NN; pada nomor urut, angka nol dan sembilan disingkat sesuai **Numeri tagliati in CW** (Angka disingkat di CW) (bab 15).
+
+### Baris baru otomatis di RTTY
+
+Di bagian RTTY jendela makro ada **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Baris baru otomatis — Baris baru sebelum dan sesudah setiap makro RTTY (disarankan)), aktif secara bawaan. Setiap makro dimulai di baris baru dan diakhiri dengan baris baru, seperti di MMTTY dan program kontes: penerima melihat setiap kiriman di barisnya sendiri. Jika dimatikan, hanya teks yang dikirim, diikuti satu spasi.
+
+### Mengimpor makro N1MM
+
+**File › Importa macro N1MM (.mc)…** (File › Impor makro N1MM (.mc)…) membaca satu atau beberapa file `.mc`. Yang dipakai adalah tombol F1–F12 dari bagian pertama (RUN); makro S&P sesudahnya tidak dibaca. Kelompok ditentukan begini: file dengan WAV atau «SSB» di namanya → pesan suara; «Digi» atau «RTTY» di nama, atau `{TX}` di teks → RTTY; selain itu CW. Variabel N1MM dikonversi (`{SENTRST}` → 599, `#` → `{NR}`); yang tidak dikenal YA-CONTEST dibuang.
+
+## 7. CW
+
+### Pemancaran
+
+Keyer dipilih di **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Pengaturan › Radio, keyer, dan audio › Keying CW):
+
+| Pilihan | Cara memancar |
+|---|---|
+| none | tanpa keyer |
+| winkeyer | WinKeyer di port yang dipilih; kecepatan, weight, dan waktu PTT berasal dari YA-CONTEST |
+| dtr / rts | jalur DTR atau RTS dari port serial (bisa juga port yang sama dengan CAT, dengan jembatan internal) |
+| audio | nada CW ke input audio radio, yang tetap di USB/AM/FM |
+| cat | CW dibangkitkan oleh radio lewat CAT, jika Hamlib mendukung |
+
+Dengan DTR/RTS, jika PTT memakai jalur yang sama dengan keyer, PTT terpisah tidak dipakai.
+
+**Kecepatan.** PgUp / PgDn: ±2 WPM, langsung juga pada keyer (10 sampai 60 WPM). Kecepatan disimpan. Di makro, `<` dan `>` mengubahnya untuk sebagian pesan.
+
+**Weight.** **Peso del CW** (Weight CW): 50 = normal (garis = 3 titik), lebih tinggi = tanda lebih berat, dari 25 sampai 75. Berlaku untuk DTR/RTS, WinKeyer, dan audio.
+
+**Esc** langsung menghentikan pemancaran, di mana pun fokus berada.
+
+Teks yang dipancarkan muncul berwarna merah di panel **Testo ricevuto** (Teks diterima), di baris baru, **karakter demi karakter saat keluar** (dengan WinKeyer dan keyer DTR/RTS; dengan CW lewat CAT seluruhnya saat mulai), bila panel terlihat (CW dengan dekoder aktif). Jika Anda menghentikan dengan **Esc**, terlihat sampai mana pesan terkirim.
+
+### Keyboard CW (Ctrl+K atau Alt+K)
+
+Hanya di CW. **Ctrl+K** atau **Alt+K** membuka jendela kecil **Tastiera CW** (Keyboard CW):
+
+- saat dibuka PTT aktif (setelah pemeriksaan multi-operator dan amplifier);
+- setiap karakter yang Anda ketik langsung dikirim; menghapus tidak menarik kembali yang sudah dipancarkan;
+- **Enter**, atau **Ctrl+K** / **Alt+K** lagi, menutup jendela setelah karakter terakhir dalam antrean dan melepas PTT;
+- **Esc** langsung menghentikan pemancaran dan menutup jendela;
+- teks yang dikirim muncul berwarna merah di Teks diterima, saat keluar.
+
+Di RTTY, **Ctrl+K** / **Alt+K** justru memindahkan kursor ke kotak teks bebas (lihat bab RTTY).
+
+Diperlukan keyer CW yang sudah dikonfigurasi; di mode lain program menampilkan «Tastiera CW: passa prima in CW» (Keyboard CW: pindah dulu ke CW).
+
+### Penerimaan: dekoder dan waterfall
+
+Dengan **Decodificatore CW** (Dekoder CW) aktif (bawaan), dalam mode CW panel **Testo ricevuto** menampilkan teks yang didekode dari input audio radio, dengan **waterfall horizontal** di atasnya. Dekoder berasal dari CWKey milik IZ0JNY.
+
+- Dekoder mengunci sinyal di dalam **Filtro CW della radio** (Filter CW radio, bawaan 500 Hz) di sekitar **Pitch CW** (bawaan 600 Hz) dan mengikutinya.
+- **DeepCW** (jaringan saraf dari e04, porting oleh IZ0JNY) jauh lebih baik menyalin sinyal lemah dan ber-QSB, dengan teks tertunda sekitar 2 detik; kecepatan dan penguncian tetap dari dekoder klasik. Tidak tersedia di paket untuk Windows 7.
+- Baris status panel menunjukkan kecepatan (dengan «~» selama belum terkunci), frekuensi yang didekode, pitch, SNR, dan apakah DeepCW aktif.
+
+**Waterfall CW.** Waktu mengalir dari kiri ke kanan (saat ini di kanan), frekuensi vertikal. Pita sinyal yang didekode disorot dan di bawahnya muncul huruf hasil dekode, sejajar dengan tandanya.
+
+| Mouse | Efek |
+|---|---|
+| klik pada jejak sinyal | dekoder pindah ke frekuensi itu |
+| roda | detik yang terlihat (3 sampai 20): lebih sedikit detik = bergulir lebih cepat dan tanda lebih lebar |
+| Ctrl + roda | intensitas |
+| Shift + roda | putih untuk sinyal kuat: pada 0 skala berhenti di hijau |
+
+Menu tarik-turun di judul panel memilih detik yang terlihat: 3, 5, 8, 10, 15, 20 s (bawaan 10); pilihan disimpan.
+
+Teks hasil dekode tidak menampilkan waktu; dengan waktu UTC disimpan di file `log/decodifica_AAAAMMGG.txt`.
+
+## 8. RTTY
+
+### Pemancaran
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Pengaturan › Radio, keyer, dan audio › Pemancaran RTTY):
+
+| Pilihan | Cara memancar |
+|---|---|
+| afsk | nada audio (mark dan space) ke radio, dari kartu suara, audio LAN, atau TCI |
+| fsk-dtr | FSK pada jalur DTR port serial |
+| fsk-rts | FSK pada jalur RTS |
+| fsk-uart | FSK dari port serial pada 45,45 baud |
+
+**Tono mark** (Nada mark, bawaan 2125 Hz; radio lama bisa memakai 1275) dan **Shift** (bawaan 170 Hz) berlaku untuk pemancaran AFSK dan untuk penerimaan.
+
+**FSK pada DTR/RTS dan port bersama.** Port FSK adalah yang dipilih di **Porta FSK** (Port FSK); jika kosong, port PTT jalur, jika tidak ada port CW pada DTR/RTS (mis. antarmuka di COM2), jika tidak ada juga port CAT. Dengan begitu FSK, CW, dan PTT bisa berada di port yang sama. Jika FSK dipilih tetapi jalur atau port tidak tersedia, program **tidak memancar** dan memberi tahu: dengan radio di RTTY, audio AFSK hanya akan menghasilkan mark.
+
+**Ritardo PTT → RTTY** (Tunda PTT → RTTY, bawaan 150 ms): sebelum karakter pertama. Di AFSK dipancarkan nada mark, di FSK PTT tetap aktif pada mark; penerima bisa mengunci dan tidak kehilangan huruf-huruf pertama.
+
+Teks yang dipancarkan muncul berwarna merah di panel **Testo ricevuto** (Teks diterima), di baris baru, **saat keluar**: di FSK karakter demi karakter sesuai yang dikirim keyer, di AFSK mengikuti waktu pemancaran (tunda PTT, nada mark, sekitar 165 ms per karakter pada 45,45 baud). Dengan **Esc** gema berhenti di tempat pemancaran berhenti. Di file `decodifica_AAAAMMGG.txt` ditandai `[TX]`.
+
+### Teks bebas RTTY
+
+Di bawah teks diterima, hanya di RTTY, ada kotak 2–3 baris untuk menulis teks bebas, seperti jendela pemancaran MMTTY:
+
+| Tombol | Fungsi |
+|---|---|
+| Enter | memancarkan teks yang ditulis (dengan baris baru sebelum dan sesudah, jika kotak centang makro RTTY aktif) dan mengosongkan kotak |
+| Shift+Enter | baris baru di dalam kotak, tanpa memancar |
+| Esc | mengosongkan kotak |
+| Ctrl+K, Alt+K | di RTTY memindahkan kursor ke kotak |
+
+### Penerimaan
+
+Di RTTY panel **Testo ricevuto** menampilkan teks dari mesin IonoTTY milik OK2ZAW, dengan spektrum dan **waterfall vertikal** di atasnya seperti MMTTY dan IonoTTY. Di judul panel:
+
+| Kontrol | Fungsi |
+|---|---|
+| baris status | shift, pusat pasangan nada (dengan pergeseran AFC), SNR, terkunci / mencari, terbalik, nada dikecualikan |
+| decoder: C (DeepRTTY) / A / B | dekoder yang ditampilkan; pilihan tetap tersimpan dari satu sesi ke sesi berikutnya (bawaan C) |
+| AFC | dekoder mengikuti pusat pasangan nada dalam ±60 Hz (mati: ±20 Hz). Bawaan aktif |
+| ATC | menyamakan level kedua nada: fading selektif (satu nada hilang) tidak membuat karakter hilang. Bawaan aktif |
+| { } | Repeat Match aktif atau mati. Bawaan aktif |
+
+AFC, ATC, dan { } langsung berlaku dan tersimpan.
+
+### Tiga dekoder
+
+| Dekoder | Apa itu |
+|---|---|
+| A | dekoder IonoTTY dengan filter nada **raised cosine** (−6 dB = baud), seperti 2Tone |
+| B | dekoder IonoTTY dengan jumlah bergerak, ATC, dan timing Bayes; lebih tahan flutter dan fading |
+| C | **DeepRTTY**, jaringan saraf dari e04: jauh yang terbaik pada 45,45 Bd dan 170 Hz |
+
+Dekoder C hanya bekerja pada 45,45 Bd dengan shift 170 Hz. Jika tidak berjalan (shift berbeda) atau ada nada yang dikecualikan, meski C dipilih yang ditampilkan adalah A. Jika ada MASTER.SCP, dekoder C memakainya untuk mengoreksi callsign. Pada PC tanpa AVX2 dan dengan 1–2 prosesor, dekoder C bekerja dalam mode ringan (teks tertunda sekitar 4 detik).
+
+Hasil pengukuran bangku uji (Desember 2026, kesalahan per karakter): dengan derau putih C tidak salah hingga −6 dB dan salah 2 % pada −9 dB, sedangkan A dan B kehilangan 4–14 % bahkan dengan sinyal kuat. Satu-satunya kasus A mengalahkan C adalah CW 60 Hz di samping sinyal. Raised cosine menurunkan kesalahan rata-rata A dari 16,1 menjadi 15,4 %; pada B justru memburuk, karena itu hanya dipakai pada A.
+
+### Waterfall RTTY
+
+Frekuensi horizontal. Di atas spektrum (10 dB per divisi), di bawahnya waterfall dengan baris terbaru di atas. Garis oranye adalah mark (garis penuh) dan space (garis putus-putus), dengan pita ±0,8 baud; segitiga hijau menunjukkan di mana AFC benar-benar mengikuti sinyal (saat terkunci dan SNR minimal 6 dB). Di bawah mouse dua garis putus-putus menunjukkan ke mana mark dan space akan pindah bila diklik, beserta frekuensinya dalam Hz. Di kanan bawah: AFC, SNR, REV bila sinyal terbalik, lebar.
+
+**Lebar.** Dengan kartu suara atau audio LAN, jendela selebar **600 Hz di sekitar pasangan nada** (roda: 600, 500, 350 Hz): radio sudah memfilter, filter RTTY sempit. Seluruh pita 0–3000 Hz akan diperlukan dengan SDR, yang saat ini belum menjadi sumber penerimaan.
+
+| Mouse | Efek |
+|---|---|
+| klik di tengah antara kedua jejak | tala: mark dan space pindah mengapit titik yang diklik |
+| klik pada satu nada (mark atau space) | **mengecualikan** nada itu (mute ala 2Tone), berguna bila ada QRM pada satu nada: dekode dari nada lainnya |
+| klik lagi pada nada yang dikecualikan, atau di pusat pasangan | nada dipakai lagi: kembali memakai keduanya |
+| klik kanan | nada HAM: kembali ke mark dan shift dari pengaturan |
+| roda | lebar (ke atas = lebih sempit) |
+| Ctrl + roda | kecerahan |
+| Shift + roda | kontras |
+
+Lebar, kecerahan, dan kontras tersimpan. Nada yang dikecualikan tampak dilapisi abu-abu dengan «✕» pada labelnya; mute berlaku untuk dekoder A dan B.
+
+### Repeat Match
+
+Ide dari 2Tone (G3YYD). Dalam kontes, callsign dan exchange diulang («IC8TEM IC8TEM», «599 123 123»). Bila sebuah kata muncul lagi, salinan-salinannya digabungkan: dengan A dan B **bit demi bit** (LLR bit), dengan C **karakter demi karakter** (tingkat keyakinan jaringan). Kata gabungan muncul **di antara { }**, berwarna biru muda, di akhir kata yang ditampilkan, jika berbeda dari yang baru saja diterima. Yang dihitung adalah kata minimal 3 karakter, dicari di antara 12 kata terakhir.
+
+### Teks yang bisa diklik, angka dan huruf
+
+| Mouse pada teks | Efek |
+|---|---|
+| klik pada kata | ke kolom callsign |
+| Shift + klik | ke kolom exchange |
+| klik pada angka, lokator 6 karakter, atau kata yang hanya terdiri dari huruf Q…P | ke kolom exchange |
+| seret | memilih; klik memakai pilihan tersebut |
+| klik kanan pada kata | huruf ↔ angka (mis. «TOO» → «599», «QPQ» → «101»); klik lagi, kembali seperti diterima |
+
+Kata yang dikonversi dengan klik kanan tampil berwarna oranye.
+
+**Angka hilang (FIGS hilang).** Di RTTY sebuah angka bisa datang sebagai huruf: sepuluh huruf baris atas (Q W E R T Y U I O P) adalah angka 1…0. Nilai yang dikirim ke kolom angka (RST, nomor urut, zona…) dikonversi sendiri, tetapi hanya jika hasilnya masuk akal untuk kolom itu (RST 5x9, zona CQ 1–40…). Di kolom huruf dan callsign tidak ada yang berubah. Nilai masuk ke kolom exchange pertama yang kosong (atau berisi 599/59), melewati RST.
+
+### QTC pada WAE di RTTY
+
+Dengan mode QTC aktif (Ctrl+Z) dan panel pada «Ricezione» (Penerimaan), baris `hhmm NOMINATIVO numero` dari teks diterima otomatis mengisi tabel QTC (bab 9).
+
+## 9. SSB, pesan suara, dan QTC
+
+### Pesan suara seperti WavPTT
+
+Di SSB, FM, dan AM, tombol F1–F12 masing-masing memutar satu file WAV, dengan PTT aktif. Tombol yang ditekan selama pemancaran masuk **antrean**: jeda 50 ms dan PTT tetap aktif. **Esc** menghentikan dan mengosongkan antrean.
+
+Di **Impostazioni › Macro e messaggi vocali…** (Pengaturan › Makro dan pesan suara…), bagian Fonia (Phone):
+
+| Kotak | Fungsi |
+|---|---|
+| Volume | logaritmik: 0 = senyap, 1 ≈ file apa adanya (bawaan), 50 ≈ ×32, 100 = ×1000; puncak yang melebihi maksimum dibatasi |
+| Filtro (Filter) | tidak ada, 300–2700 Hz (bawaan), 500–2400 Hz, 500–2100 Hz: band-pass Butterworth orde 4, setelah kompresor |
+| Compressore (Kompresor) | Spento (Mati), 3 (bawaan) … 13 dB: 2:1, puncak terkuat turun sebanyak dB tersebut, lalu dinaikkan kembali sebanyak dB yang sama |
+| Ritardo PTT → voce (ms) (Tunda PTT → suara) | jeda antara PTT aktif dan awal pesan, 0–300 (bawaan 100) |
+
+Untuk setiap tombol, satu baris **SSB F1…F12**:
+
+| Elemen | Fungsi |
+|---|---|
+| Etichetta (Label) | teks pada tombol |
+| Testo (Teks) | pengingat isi pesan |
+| File WAV | file-nya; dengan **…** Anda memilihnya dan file disalin ke folder `WAV` di profil |
+| ▶ | dengar uji di kartu suara bawaan, tanpa PTT, dengan volume, filter, dan kompresor yang dipilih |
+| ■ | menghentikan dengar uji |
+| composta (rangkaian) | setelah file, callsign diucapkan huruf demi huruf |
+
+**Suara rangkaian.** Di folder `voce` profil (**Impostazioni › Apri cartella messaggi vocali…** = Pengaturan › Buka folder pesan suara…) taruh satu rekaman per huruf dan angka: `a.wav` … `z.wav`, `0.wav` … `9.wav`, dan `stroke.wav` untuk garis miring «/». Pesan yang ditandai «composta» mengucapkan callsign di kolom dengan rekaman-rekaman ini.
+
+> ℹ Catatan: Di Linux dan macOS nama file membedakan huruf besar dan kecil: gunakan huruf kecil (`a.wav`).
+
+**TCI.** Dengan **Audio e PTT via TCI** (Audio dan PTT lewat TCI, bab 10) pesan dikirim ke radio SunSDR/ExpertSDR lewat TCI, termasuk PTT, bukan dari kartu suara.
+
+Selama pemancaran, di kanan bawah tampil `▶ Fn etichetta`. Jika file tidak ada, program memberi tahu.
+
+### QTC (WAE)
+
+Pada kontes WAE, panel **QTC (WAE)** dipakai untuk mengirim dan menerima QTC. **Ctrl+Z** mengaktifkan dan mematikan mode QTC, juga dari panel itu sendiri; jika panel berada di tab, tab itu dibawa ke depan.
+
+| Elemen | Fungsi |
+|---|---|
+| Stazione (Stasiun) | dengan siapa Anda bertukar QTC; saat diaktifkan terisi dengan callsign di kolom |
+| Serie/n (Seri/n) | nomor seri dan jumlah baris (mis. 12/7) |
+| Invio / Ricezione (Kirim / Terima) | apakah Anda mengirim atau menerima QTC |
+| baris informasi | QTC yang sudah dipertukarkan dengan stasiun itu dan sisanya (maksimum peraturan, 10 pada WAE) |
+| 10 baris | hhmm, callsign, nomor |
+| Prepara dal log (Siapkan dari log) | mengisi baris dengan QSO yang belum dikirim sebagai QTC (bukan dengan stasiun itu sendiri), sampai maksimum yang tersisa; mengisi seri dan pindah ke Invio |
+| Trasmetti righe (Pancarkan baris) | memancarkan `QTC serie serie` dan baris-barisnya |
+| Registra serie (Catat seri) | mencatat QTC dan mengosongkan baris |
+
+Sebelum dicatat diperiksa: callsign stasiun, seri «nomor/baris» sesuai dengan baris yang benar-benar terisi, waktu hhmm valid (3 digit menjadi 4 dengan nol di depan), nomor ada, batas per stasiun. QTC masuk ke skor dan ke Cabrillo.
+
+## 10. Radio, PTT, TUNE, radio jaringan, amplifier, rotator
+
+Semuanya diatur di **Impostazioni › Radio, keyer e audio…** (Pengaturan › Radio, keyer, dan audio…); dengan OK koneksi langsung dimulai ulang. Setiap kotak dijelaskan di bab 15.
+
+### Koneksi radio
+
+| Koneksi | Kegunaan |
+|---|---|
+| nessuna radio (tanpa radio) | frekuensi dan mode diubah secara manual |
+| porta COM / USB (Hamlib) (port COM / USB) | Hamlib di dalam YA-CONTEST. Dengan **Porta condivisa** (Port bersama) YA-CONTEST membuka port dan Hamlib lewat jembatan internal: CAT, PTT, CW, dan FSK bisa berada di port yang sama (mis. IC-7300) |
+| Icom in rete LAN (Icom lewat LAN) | protokol RS-BA1, seperti wfview: YA-CONTEST melakukan login UDP dan Hamlib berbicara CI-V dari jembatan lokal |
+| Kenwood TS-890 / TS-990 in rete LAN (Kenwood lewat LAN) | KNS: YA-CONTEST melakukan login dan Hamlib berbicara CAT dari jembatan lokal |
+| rigctld esterno (rigctld eksternal) | daemon Hamlib, di alamat yang ditulis (bawaan 127.0.0.1:4532) |
+
+Daftar radio berasal dari pustaka Hamlib yang dimuat (jika tidak, dari `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache di atas, lalu merek lain. Ketik huruf-huruf pertama untuk mencari. Angka di dalam kurung adalah model Hamlib.
+
+Jika radio tidak merespons, program mencoba lagi sendiri. Frekuensi yang terbaca masuk ke strip; mode radio mengubah mode program (pada kontes khusus FT8/FT4, atau dengan WSJT-X aktif, DATA/USB dianggap FT8/FT4). Program mengingat frekuensi terakhir di setiap band dan mode.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (hingga ±9900 Hz), ditampilkan di status radio.
+
+### Radio jaringan dengan audio LAN
+
+Untuk Icom dan Kenwood lewat jaringan, isi alamat IP, port (0 = standar: Icom 50001, Kenwood 60000), pengguna, dan kata sandi radio. Dengan **Audio dalla rete** (Audio dari jaringan), penerimaan (CW, RTTY, waterfall) serta pemancaran AFSK, pesan suara, dan TUNE lewat LAN, tanpa kartu suara. Icom: aliran audio radio (port 50003). Kenwood: VoIP KNS (port UDP 60001; di menu radio sumber modulasi harus diatur ke LAN).
+
+> ⚠ Perhatian: Audio lewat jaringan masih perlu diuji: formatnya diambil dari wfview dan open890. Pada Kenwood, jika program lain (ARCP-890) terhubung ke radio, radio menolak koneksi.
+
+### PTT dan tunda
+
+| PTT | Cara |
+|---|---|
+| cat | perintah CAT ke radio |
+| dtr / rts | jalur **Porta PTT** (Port PTT); kosong = port CW jika CW ada di DTR/RTS (mis. DTR = CW, RTS = PTT), jika tidak port CAT |
+| vox | tidak ada perintah dari program |
+
+| Tunda | Bawaan | Fungsi |
+|---|---|---|
+| Ritardo PTT → CW (Tunda PTT → CW) | 50 ms | jeda antara PTT dan tanda CW pertama (relai radio dan amplifier) |
+| Ritardo PTT → RTTY (Tunda PTT → RTTY) | 150 ms | nada mark (AFSK) atau PTT aktif pada mark (FSK) sebelum karakter pertama |
+| Ritardo PTT → voce (Tunda PTT → suara) | 100 ms | di jendela makro; yang dihitung adalah bagian yang belum ditunggu PTT |
+| Coda del PTT (Ekor PTT) | 30 ms | PTT tetap aktif setelah pesan berakhir |
+
+### TUNE
+
+Tombol **TUNE** memancarkan carrier selama detik di **TUNE (secondi)** (TUNE (detik), bawaan 5, dari 1 sampai 60). Tekan TUNE lagi, atau Esc, untuk berhenti.
+
+| Mode | Yang dipancarkan |
+|---|---|
+| CW, SSB | radio pindah ke CW dengan key ditekan; dengan keyer audio, nada kontinu pada pitch CW, radio tetap di SSB |
+| hanya CW lewat CAT | carrier tetap di RTTY, pada mark, dengan PTT |
+| RTTY | di AFSK hanya nada mark; di FSK PTT aktif dengan jalur diam pada mark |
+
+Di akhir tuning radio kembali ke mode sebelumnya.
+
+### Amplifier
+
+Bagian **Amplificatore** (Amplifier) di jendela radio:
+
+| Model | Koneksi |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM seri S (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, atau jaringan |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400, atau jaringan |
+| FlexRadio PowerGenius XL | jaringan |
+
+Status tampil di bilah bawah: OPER/STBY/TX, band, daya, SWR, suhu, dan gangguan bila ada (dengan ⚠, dalam warna peringatan). **Klik** pada status: OPER/STBY. **Ctrl+klik**: reset alarm. Dengan **Banda automatica** (Band otomatis), amplifier mengikuti band radio, tidak pernah selama pemancaran.
+
+> ⚠ Perhatian: Protokol amplifier diuji dengan simulator yang dibuat berdasarkan dokumen resmi, bukan dengan amplifier sungguhan. Rincian ada di `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+### Rotator
+
+| Jenis | Koneksi |
+|---|---|
+| hamlib | model Hamlib rotator, port |
+| gs232, spid, easycomm, prosistel, dcu1 | port serial |
+| pstrotator | perintah UDP ke PstRotator atau YA-ROT (bawaan 127.0.0.1:12000) |
+| n1mm | format UDP N1MM (port 12040) |
+
+**Alt+L** memutar rotator ke arah stasiun di kolom callsign (dari azimut negara atau dari lokator); **Alt+Shift+L** long path. Azimut tampil di status radio dan pada peta lokator.
+
+## 11. Cluster dan spot
+
+Di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Cluster / RBN / skimmer**, pilih sebuah node dari daftar: 58 node publik dengan skimmer CW/RTTY (file `data/clusters.csv`), mula-mula server RBN, lalu node Italia, node Eropa, dan bagian dunia lainnya. Di samping nama tertera jenis skimmer. Atau pilih salah satu dari dua **alamat Anda sendiri** (host:port). Dengan **Connetti all'avvio** (Sambungkan saat mulai) program terhubung dengan callsign Anda; bawaannya mati.
+
+| Kegiatan | Node yang disarankan |
+|---|---|
+| Kontes CW | node terdekat dengan skimmer CW |
+| Kontes RTTY | `telnet.reversebeacon.net:7000`, atau cluster dengan RTTY diaktifkan (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+Selama kontes, aliran RBN mencapai ratusan spot per menit: lebih baik node terdekat dengan filter di sisi server. Perintah filter ada di `docs/CLUSTER.md`.
+
+### Bandmap
+
+Panel **Bandmap e cluster** (Bandmap dan cluster) menampilkan spot band saat ini dari 30 menit terakhir (paling banyak 120), diurutkan menurut frekuensi:
+
+- multiplier kuning, baru biru muda, dupe abu-abu dicoret; status dihitung ulang dari log pada setiap perubahan;
+- spot dari band di luar kontes tidak masuk; spot dari mode di luar kontes tidak ditampilkan (mode adalah yang dinyatakan spot, jika tidak ditebak dari frekuensi);
+- **klik** pada spot: QSY, callsign masuk ke kolom, dan pindah ke S&P, seperti N1MM;
+- **Ctrl+Up / Ctrl+Down**: spot sebelumnya atau berikutnya di band, melewati dupe.
+
+Tanpa cluster, panel menampilkan «Cluster non collegato: Impostazioni › Rete.» (Cluster tidak terhubung: Pengaturan › Jaringan.).
+
+**Mengirim spot.** Makro `{SPOT}` (bawaan CW F10) mengirim `DX frequenza nominativo` untuk callsign di kolom.
+
+## 12. Multi-operator
+
+Beberapa salinan YA-CONTEST dalam jaringan berbagi log, dengan interlock pemancaran. Diatur di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Multi-operatore (più PC in rete)** (Multi-operator (beberapa PC dalam jaringan)).
+
+1. Semua stasiun kerja membuka kontes yang sama.
+2. Di satu stasiun kerja: **Collega più postazioni** (Hubungkan beberapa stasiun kerja) aktif, **Questa postazione** (Stasiun kerja ini) = principale (utama).
+3. Di stasiun kerja lain: secondaria (sekunder), dengan **Indirizzo della principale** (Alamat stasiun utama, mis. 192.168.1.10).
+4. **Nome della postazione** (Nama stasiun kerja) berbeda di masing-masing (mis. RUN1, MULT; kosong = nama PC).
+5. **Porta TCP** (Port TCP, bawaan 12070) dan **Parola segreta** (Kata rahasia) yang sama di semuanya.
+6. **Trasmettitore** (Pemancar): 1 (run) atau 2 (mult / TX2).
+
+QSO dari setiap stasiun kerja masuk ke log yang lain; begitu pula edit dan penghapusan. Log yang sudah berisi dimulai dengan sinkronisasi pertama. Status koneksi dan pesan obrolan yang diterima tampil di bilah bawah. Di samping log ada file `.multiop.json` berisi status berbagi.
+
+### Aturan pemancaran
+
+Dengan **Regole di trasmissione** (Aturan pemancaran) pada «Automatica (dal contest e dalla categoria)» (Otomatis (dari kontes dan kategori)), aturan berasal dari peraturan kontes yang terbuka dan dari kategori (bab 4):
+
+| Kategori | Kontes | Aturan |
+|---|---|---|
+| single-op | semua | Multi-Single (10 menit): satu sinyal pada satu waktu |
+| MULTI-OP, LIMITED atau UNLIMITED | semua | tanpa batas (multi-multi): satu sinyal per band |
+| MULTI-OP, TWO | CQ WW, CQ WPX | Multi-Two kontes: dua sinyal di band berbeda, 8 pergantian band per jam jam-dinding per pemancar |
+| MULTI-OP, TWO | lainnya | Multi-Two umum (8 pergantian/jam per TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single dengan stasiun mult di band lain hanya untuk multiplier baru, aturan 10 menit |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | satu sinyal pada satu waktu, 10 menit per band, tanpa stasiun mult |
+| MULTI-OP, ONE | WW Digi | satu sinyal pada satu waktu, paling banyak 8 pergantian band per jam |
+| MULTI-OP, ONE | lainnya | Multi-Single (10 menit) |
+
+Jendela menunjukkan aturan mana yang berlaku untuk kontes yang terbuka. Item lain dalam daftar memaksakan suatu peraturan.
+
+Sebelum setiap pemancaran (makro, suara, TUNE, keyboard CW), stasiun kerja meminta izin; jika aturan tidak mengizinkan, pemancaran tidak dimulai dan bilah bawah menjelaskan alasannya. Stasiun kerja TX2 hanya memancar jika callsign yang sedang dikerjakan adalah multiplier baru, bila aturan memintanya.
+
+> ⚠ Perhatian: Aturan ARRL DX, WAE, All Asian, dan WW Digi ditandai di kode sebagai perlu diverifikasi terhadap peraturan yang berlaku.
+
+## 13. Jaringan: Club Log, QRZ, skor online, WSJT-X
+
+Semuanya di **Impostazioni › Rete…** (Pengaturan › Jaringan…); dengan OK koneksi dimulai ulang.
+
+### Program lain (UDP)
+
+**Messaggi UDP come N1MM** (Pesan UDP seperti N1MM, bawaan aktif, ke 127.0.0.1:12060): contactinfo pada setiap QSO, RadioInfo setiap detik, spot. Dipakai oleh program seperti HamContestMap, rotator, dan statistik.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (bawaan mati, port 2237): hasil dekode tampil di Teks diterima, QSO yang dicatat WSJT-X masuk sendiri ke log («Registrato da …» = Dicatat oleh …), dengan lokator hasil dekode jika exchange tidak memuatnya; QSO yang sama yang datang dua kali dibuang. Mode mengikuti WSJT-X. Jika port sudah dipakai program lain (JTAlert, GridTracker, logger lain) gunakan **Indirizzo multicast** (Alamat multicast) 224.0.0.1, yang sama juga di WSJT-X (Settings › Reporting › UDP Server): dengan begitu semua bisa menerima.
+
+### Skor online
+
+**Invia il punteggio** (Kirim skor) mengirim skor setiap n menit (bawaan 5, dari 2 sampai 60) ke server yang ditulis, satu per baris (bawaan contestonlinescore.com). Diperlukan callsign dan kategori.
+
+### Cadangan
+
+**Cartella di copia (anche cloud)** (Folder salinan (juga cloud)): misalnya folder OneDrive atau Dropbox. Log disalin setiap 10 QSO dan setiap 10 menit.
+
+### Club Log
+
+Dengan **Invia i QSO a Club Log** (Kirim QSO ke Club Log), setiap QSO yang baru dicatat dikirim ke clublog.org pada kontes **DXpedition**; dengan **Anche nei contest** (Juga di kontes) pada semua kontes. Tanpa jaringan, QSO tetap di antrean dan dikirim saat jaringan kembali. Diperlukan **E-mail**, **Password** (sebaiknya «Application Password» Club Log), **Nominativo del log** (Callsign log; kosong = callsign stasiun), dan **Chiave API** (Kunci API), yang diberikan Club Log atas permintaan ke helpdesk-nya.
+
+**Impostazioni › Invia tutto il log a Club Log** (Pengaturan › Kirim seluruh log ke Club Log) mengirim seluruh log dalam satu file: untuk pengiriman pertama atau setelah lama tanpa jaringan.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Cari callsign di QRZ): setelah jeda singkat saat mengetik, di bawah kolom muncul nama, kota, lokator, QSL manager, dan LoTW. Data lengkap dengan langganan XML QRZ; tanpanya, hanya sebagian. **Invia i QSO al logbook QRZ** (Kirim QSO ke logbook QRZ; DXpedition, atau juga di kontes) dengan **Chiave API del logbook** (Kunci API logbook), yang disalin dari pengaturan logbook di qrz.com.
+
+> ℹ Catatan: Pada kontes yang melarang basis data callsign (WRTC), partial check hanya memakai callsign yang sudah dikerjakan, sedangkan N+1 dan QRZ dimatikan.
+
+## 14. Ekspor dan pengiriman log
+
+Menu **File**:
+
+| Item | File |
+|---|---|
+| Esporta Cabrillo… (Ekspor Cabrillo) | `NOMINATIVO.log`, Cabrillo 3 dengan header dan kategori kontes, skor yang diklaim, dan QTC |
+| Esporta ADIF… (Ekspor ADIF) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (Ekspor EDI) | satu file `NOMINATIVO_banda.edi` per band (REG1TEST), di folder yang Anda pilih |
+| Esporta CSV (Excel)… (Ekspor CSV) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (Label QSL, CSV untuk dicetak) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Ringkasan skor) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, poin, dan multiplier per band, dupe, QTC, ODX, skor |
+
+Kekhususan Cabrillo, sesuai peraturan:
+
+- LOCATION: negara bagian atau seksi untuk AS dan Kanada, «DX» untuk lainnya; untuk ARI Sezioni dan 40/80 kode ASC (atau NM);
+- RST dalam exchange hanya jika kontes mengaturnya;
+- nomor urut diterima 3 digit («7» → «007»);
+- referensi IOTA dalam bentuk dengan tanda hubung (EU-031) pada kontes dengan kolom IOTA;
+- kolom pemancar untuk WRTC dan multi-two;
+- CQ WW RTTY: «DX» untuk stasiun di luar AS dan Kanada; IOTA: CATEGORY-DXPEDITION.
+
+**Impor.** **File › Importa Cabrillo/ADIF…** (File › Impor Cabrillo/ADIF…) menambahkan QSO ke kontes yang terbuka, melewati yang sudah ada (callsign, band, mode, dan waktu yang sama). **File › Importa definizione N1MM (.udc)…** (File › Impor definisi N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya.
+
+Pengiriman log ke penyelenggara dilakukan lewat situsnya atau lewat e-mail, dengan file Cabrillo (atau EDI) yang diekspor.
+
+## 15. Pengaturan, satu jendela demi satu
+
+### Stazione (Stasiun)
+
+| Kotak | Fungsi |
+|---|---|
+| Nominativo (Callsign) | callsign Anda |
+| Locatore (6 caratteri) (Lokator, 6 karakter) | untuk jarak, azimut, dan kontes VHF |
+| Zona CQ, Zona ITU | diturunkan dari callsign (cty.dat) setiap kali berubah; ubah hanya jika Anda beroperasi dari zona lain |
+| Sezione / stato (ARRL, RAC…) (Seksi / negara bagian) | negara bagian atau seksi untuk AS dan Kanada; semua lainnya «DX», yang terisi sendiri |
+| Provincia (Provinsi) | singkatan provinsi Italia (mis. NA): ARI DX, 40/80, kontes Italia |
+| Codice ASC Sezione ARI (Kode ASC Seksi ARI) | mis. C08: masuk ke kolom LOCATION untuk ARI Sezioni dan 40/80; kosong = bukan anggota (NM) |
+| Club e numero socio (Klub dan nomor anggota) | untuk kontes klub (mis. INORC 123, MF 456); kosong = nomor urut |
+| Riferimento IOTA (Referensi IOTA) | hanya jika memancar dari pulau (mis. EU-031) |
+| Potenza (W) (Daya) | |
+| Antenna (Antena) | |
+
+Dengan OK kontes dibuka ulang dan poin dihitung ulang.
+
+### Radio, keyer e audio (Radio, keyer, dan audio)
+
+**Radio (CAT con Hamlib)** (Radio (CAT dengan Hamlib))
+
+| Kotak | Bawaan | Fungsi |
+|---|---|---|
+| Collegamento (Koneksi) | nessuna radio (tanpa radio) | bab 10 |
+| Radio | | model dari daftar Hamlib |
+| Porta COM del CAT (Port COM CAT) | | hanya untuk port COM/USB |
+| Indirizzo IP della radio (Alamat IP radio) | | hanya untuk jaringan LAN |
+| Porta di rete (Port jaringan) | 0 | 0 = standar (Icom 50001, Kenwood 60000) |
+| Utente della radio (Pengguna radio) | | Icom: pengguna di menu Jaringan radio; Kenwood: administrator atau pengguna KNS |
+| Password della radio (Kata sandi radio) | | |
+| Audio dalla rete (Audio dari jaringan) | mati | penerimaan dan pemancaran audio lewat LAN |
+| Account Kenwood (Akun Kenwood) | administrator | tidak dicentang = pengguna terdaftar KNS (TS-990S hanya punya satu akun) |
+| Velocità (Kecepatan) | 19200 | baud port CAT |
+| Porta condivisa (ponte interno) (Port bersama (jembatan internal)) | aktif | diperlukan bila CAT, PTT, dan keying ada di port yang sama |
+| Indirizzo rigctld (Alamat rigctld) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Folder Hamlib) | kosong | kosong = libhamlib di folder program dan di jalur standar |
+
+**Trasmissione** (Pemancaran)
+
+| Kotak | Bawaan | Fungsi |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (Tunda PTT → CW) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (Tunda PTT → RTTY) | 150 | 0–2000 |
+| Coda del PTT (ms) (Ekor PTT) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (Port PTT) | kosong | bab 10 |
+| Manipolazione CW (Keying CW) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (Port CW / WinKeyer) | kosong | kosong = port CAT |
+| Velocità CW (WPM) (Kecepatan CW) | 28 | 10–60; selanjutnya diubah dengan PgUp/PgDn |
+| Peso del CW (Weight CW) | 50 | 25–75 |
+| Audio e PTT via TCI (Audio dan PTT lewat TCI) | mati | SunSDR / ExpertSDR: pesan suara, AFSK, dan TUNE di RTTY lewat TCI, termasuk PTT |
+| Indirizzo TCI (host:porta) (Alamat TCI) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE (detik)) | 5 | 1–60 |
+| Numeri tagliati in CW (Angka disingkat di CW) | solo 5NN | «solo 5NN» (hanya 5NN), «5NN, 0 → T», «5NN, 0 → T, 9 → N» pada nomor urut yang dikirim (mis. 001 → TT1) |
+| Trasmissione RTTY (Pemancaran RTTY) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (Port FSK) | kosong | bab 8 |
+| Tono mark (Hz) (Nada mark) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (Penerimaan CW)
+
+| Kotak | Bawaan | Fungsi |
+|---|---|---|
+| Decodificatore CW (Dekoder CW) | aktif | teks CW dari input audio |
+| DeepCW | aktif bila tersedia | abu-abu jika model atau ONNX Runtime tidak ada (paket Windows 7) |
+| Numeri abbreviati (Angka singkat) | aktif | pada nomor urut yang diterima N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (Filter CW radio) | 500 | lebar filter radio: dekoder mencari di situ dan waterfall menampilkannya |
+| Pitch CW (Hz) | 600 | nada CW saat menerima yang diatur di radio |
+
+**Audio**: **Ingresso (dalla radio)** (Input (dari radio)) dan **Uscita (verso la radio)** (Output (ke radio)), bawaannya kartu suara default.
+
+**Schermo** (Layar): **Disegno software** (Gambar perangkat lunak) untuk jendela hitam, berkedip, atau macet dengan driver video lama; berlaku mulai sesi berikutnya.
+
+**Amplificatore** (Amplifier): Modello (Model), Porta COM dell'ampli (Port COM amplifier), Velocità (Kecepatan; 0 = standar model), Indirizzo IP (Alamat IP; amplifier jaringan; kosong = port COM), Porta di rete (Port jaringan; 0 = standar), Banda automatica (Band otomatis; bawaan aktif).
+
+**Rotore** (Rotator): Tipo (Jenis), Modello Hamlib rotore (Model Hamlib rotator), Porta rotore (Port rotator), Indirizzo UDP (Alamat UDP; bawaan 127.0.0.1:12000).
+
+### Rete (Jaringan)
+
+| Bagian | Kotak |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (daftar atau alamat Anda), Indirizzo tuo n. 1 e n. 2 (Alamat Anda no. 1 dan no. 2), Connetti all'avvio (Sambungkan saat mulai) |
+| Altri programmi (Program lain) | Messaggi UDP come N1MM (Pesan UDP seperti N1MM) dan Destinazione (Tujuan); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Alamat multicast) |
+| Punteggio online (Skor online) | Invia il punteggio (Kirim skor), Ogni (minuti) (Setiap (menit)), Server (uno per riga) (Server (satu per baris)) |
+| Backup (Cadangan) | Cartella di copia (Folder salinan) |
+| Club Log | Invia i QSO (Kirim QSO), Anche nei contest (Juga di kontes), E-mail, Password, Nominativo del log (Callsign log), Chiave API (Kunci API) |
+| QRZ.com | Cerca i nominativi (Cari callsign), Utente (Pengguna), Password, Invia i QSO al logbook (Kirim QSO ke logbook), Anche nei contest (Juga di kontes), Chiave API del logbook (Kunci API logbook) |
+| Multi-operatore (Multi-operator) | Collega più postazioni (Hubungkan beberapa stasiun kerja), Questa postazione (Stasiun kerja ini), Nome (Nama), Indirizzo della principale (Alamat stasiun utama), Porta TCP (Port TCP), Parola segreta (Kata rahasia), Regole di trasmissione (Aturan pemancaran), Trasmettitore (Pemancar) |
+
+Maknanya ada di bab 11, 12, dan 13.
+
+### Macro e messaggi vocali (Makro dan pesan suara)
+
+Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12 baris; di bagian RTTY juga ada **A capo automatico** (Baris baru otomatis)) dan **Fonia (SSB)** (Phone (SSB)): bab 6 dan 9. Jendela ini juga terbuka dengan klik kanan pada tombol F.
+
+### Item langsung di menu Impostazioni (Pengaturan)
+
+| Item | Fungsi |
+|---|---|
+| Invio: … — cambia (Enter: … — ganti) | ESM ↔ gaya CT/QARTest |
+| Righe del log: … — cambia (Baris log: … — ganti) | semua, 5, 10, 15, 20 terakhir |
+| Tema chiaro / scuro (Tema terang / gelap) | mengganti tema |
+| Scarica cty.dat e MASTER.SCP aggiornati (Unduh cty.dat dan MASTER.SCP terbaru) | bab 2 |
+| Invia tutto il log a Club Log (Kirim seluruh log ke Club Log) | bab 13 |
+| Apri cartella banche dati… (Buka folder basis data…) | folder `dati` |
+| Apri cartella messaggi vocali… (Buka folder pesan suara…) | folder `voce` |
+| Apri cartella dei log (Buka folder log) | folder `log` |
+
+## 16. Tombol pintas
+
+| Tombol | Fungsi |
+|---|---|
+| Enter | ESM atau pencatatan gaya CT (bab 5); setelah klik pada log kembali ke kolom callsign |
+| Ctrl+Enter | mencatat meskipun ada kolom yang tidak lolos pemeriksaan |
+| Space, Tab | kolom berikutnya (melewati RST yang sudah terisi) |
+| Shift+Tab | kolom sebelumnya |
+| Ins | callsign dia + exchange (di phone F5 + F2) |
+| + | gaya CT: F3 (TU) dan mencatat |
+| F1–F12 | makro CW/RTTY atau pesan suara |
+| Esc | menghentikan pemancaran (juga TUNE dan antrean pesan suara), di mana pun fokus berada |
+| Alt+W | mengosongkan baris input |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | membatalkan perubahan terakhir pada log |
+| Ctrl+Z | mode QTC (hanya pada kontes dengan QTC) |
+| Ctrl+K, Alt+K | di CW keyboard CW; di RTTY kotak teks bebas |
+| Ctrl+Up / Ctrl+Down | spot sebelumnya / berikutnya yang bukan dupe (pindah ke S&P) |
+| PgUp / PgDn | kecepatan CW ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotator ke arah stasiun |
+| Alt+Shift+L | rotator, long path |
+| Del (pada log) | menghapus QSO yang dipilih |
+| Ctrl+F1 | jendela tombol pintas (juga **Aiuto › Tasti rapidi** = Bantuan › Tombol pintas) |
+
+| Mouse | Di mana | Fungsi |
+|---|---|---|
+| klik / klik kanan | tombol mode | mode berikutnya / semua mode |
+| klik kanan | tombol F | membuka makro tombol itu |
+| klik | band di strip | QSY ke band itu |
+| klik / Ctrl+klik | status amplifier | OPER/STBY / reset alarm |
+| klik ganda | baris log | mengedit QSO |
+| klik | callsign di Check partial (Partial check) | ke kolom callsign |
+| klik | spot | QSY, callsign, S&P |
+| klik / Shift+klik / klik kanan | Testo ricevuto (Teks diterima) | callsign / exchange / huruf ↔ angka |
+| klik, roda | waterfall | bab 7 dan 8 |
+
+## 17. Peraturan: pemeriksaan bulanan dan kontes yang disertakan
+
+### Kontes yang disertakan
+
+Definisinya adalah 303 file JSON di `data/contests/`; daftar lengkap, dengan kode Cabrillo, mode, dan status aturan, ada di `docs/CONTEST.md`. Setiap definisi berasal dari peraturan resmi; yang ditandai «da verificare» (perlu diverifikasi) (sekitar lima puluh) harus dicocokkan dengan peraturan sebelum lomba. Daftar nilai yang diizinkan (provinsi, negara bagian, seksi, county…) ada di `data/lists/`; di folder yang sama bisa ditambahkan file `.sec` dari N1MM dan `.mlt` dari QARTest.
+
+### Pemeriksaan bulanan
+
+Sebulan sekali, dua menit setelah program dimulai dan tanpa mengganggu, program mengunduh halaman resmi peraturan (301 kontes memiliki alamatnya) dan membandingkannya dengan pemeriksaan sebelumnya. Pemeriksaan pertama hanya mencatat keadaan awal.
+
+- **Aiuto › Controlla adesso i regolamenti** (Bantuan › Periksa peraturan sekarang): periksa saat ini juga (beberapa menit).
+- **Aiuto › Regolamenti cambiati…** (Bantuan › Peraturan yang berubah…): tanggal pemeriksaan terakhir dan kontes yang halamannya berubah; klik pada baris membuka halaman resmi. Periksa ulang peraturannya dan, bila perlu, poin dan multiplier.
+
+Jika ada peraturan yang berubah, pesan di bilah bawah memberitahukannya.
+
+## 18. Masalah dan file diagnosis
+
+### Kesalahan
+
+Kesalahan ditulis ke `errori.log` di folder `diagnosi` profil (**Aiuto › Apri cartella della diagnosi** = Bantuan › Buka folder diagnosis). Lebih dari 2 MB, file menjadi `errori.log.1` dan dibuat file baru.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Bantuan › Buat file diagnosis (untuk dikirim ke pengembang)…) menyimpan sebuah zip di tempat yang Anda pilih, berisi:
+
+- `sistema.txt`: versi, sistem, prosesor, AVX2, audio, DeepRTTY, DeepCW, kontes, QSO, basis data, radio;
+- `errori.log` (dan `errori.log.1`);
+- `impostazioni-senza-password.json`: pengaturan tanpa kata sandi, kunci, e-mail, pengguna, dan alamat.
+
+Tidak ada yang terkirim sendiri: zip itu Anda kirim sendiri jika mau.
+
+### Masalah umum
+
+| Masalah | Yang harus dilakukan |
+|---|---|
+| «Hamlib non trovata» (Hamlib tidak ditemukan) | Windows: Hamlib ada di dalam paket; Linux: pasang `libhamlib4`; macOS: Hamlib dari Homebrew; atau isi **Cartella di Hamlib** (Folder Hamlib) |
+| «La porta del CAT è aperta da Hamlib» (Port CAT dibuka oleh Hamlib) | aktifkan **Porta condivisa (ponte interno)** (Port bersama (jembatan internal)) untuk memakai DTR/RTS di port yang sama |
+| port serial tidak bisa dibuka di Linux | tambahkan pengguna ke grup `dialout` |
+| RTTY dengan FSK tidak memancar | periksa port dan jalur FSK, atau pilih AFSK |
+| «WSJT-X non collegato» (WSJT-X tidak terhubung) | port 2237 dipakai program lain: gunakan alamat multicast 224.0.0.1 |
+| dekoder CW tidak tersedia | input audio mungkin sedang dipakai: program mencoba 5 kali; periksa **Ingresso** (Input) audio |
+| jendela hitam, berkedip, macet | **Disegno software** (Gambar perangkat lunak) di Radio, keyer e audio (Radio, keyer, dan audio); atau jalankan dengan `--render=software` (atau `--render=wgl` untuk OpenGL) |
+| PC lambat dengan dekoder C | mode ringan aktif sendiri pada PC tanpa AVX2 dengan 1–2 prosesor; variabel `YA_DEEPRTTY=low` memaksanya, `full` mematikannya |
+| «Nessuna banca dati» (Tidak ada basis data) | salin Master.dta, MASTER.SCP, atau call history ke folder `dati`, atau unduh MASTER.SCP dari menu |
+| «Cluster non collegato» (Cluster tidak terhubung) | pilih node dan aktifkan **Connetti all'avvio** (Sambungkan saat mulai); callsign harus diisi di Stazione (Stasiun) |
+
+### Uji tanpa radio
+
+Variabel lingkungan `YA_RTTY_WAV` dan `YA_CW_WAV`, berisi jalur sebuah file WAV, bertindak sebagai audio radio, secara waktu nyata dan berulang: berguna untuk menguji dekoder RTTY dan CW tanpa radio.
+
+## 19. Lisensi dan kredit
+
+YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau yang lebih baru (file `LICENSE`). Tanpa jaminan apa pun. Penulis: IC8TEM.
+
+| Bagian | Kredit |
+|---|---|
+| Mesin RTTY | IonoTTY dari OK2ZAW (GPL-3) |
+| Dekoder C | DeepRTTY dari e04, dijalankan seperti di IonoSpotter |
+| Dekoder dan waterfall CW | CWKey dari IZ0JNY (GPL-3), dikembangkan bersama IC8TEM; palet warna dari IP-TRX-CTRL milik IC8TEM |
+| DeepCW | jaringan dari e04 (deepcw-engine, MIT), porting ke C# oleh IZ0JNY, dengan ONNX Runtime (MIT, Microsoft) |
+| CAT dan rotator | Hamlib (LGPL-2.1) |
+| Rotator dan CALL3 | ide dan driver dari YA-ROT milik IC8TEM |
+| Icom lewat jaringan | porting dari wfview (GPL-3), yang berbasis kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Italab | dari PC Controller 1K milik IC8TEM |
+| Audio | miniaudio |
+| Negara | cty.dat dari AD1C (country-files.com) |
+| Zona CQ dan ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Antarmuka | Avalonia (MIT); font Inter dan Roboto Mono (SIL Open Font License) |
+| Ide untuk RTTY | MMTTY (AFC, ATC, waterfall), 2Tone dari G3YYD (raised cosine, mute satu nada, Repeat Match) |
+| Pesan suara | seperti WavPTT |
+| Inspirasi | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Aturan kontes | dari peraturan resmi penyelenggara |
+
+**Aiuto › Informazioni e crediti** (Bantuan › Informasi dan kredit) menampilkan versi dan kredit di dalam program.

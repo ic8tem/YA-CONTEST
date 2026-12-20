@@ -1,0 +1,1015 @@
+# YA-CONTEST - Naudotojo vadovas
+
+## 1. Kas yra YA-CONTEST
+
+YA-CONTEST ("Yet Another CONTEST logger") – tai radijo mėgėjų HF ir VHF varžybų žurnalo programa (logger), kurią parašė IC8TEM. Ji veikia Windows (nuo Windows 7 SP1 iki Windows 11), Linux ir macOS sistemose, parašyta C# kalba su .NET 8 ir Avalonia. Tai laisva programinė įranga: GNU General Public License v3.0 arba vėlesnė.
+
+Programa turi **vieną langą**, kuris prisitaiko prie ekrano: nuo 1024×768 nešiojamojo kompiuterio iki 1920×1080 ir didesnio monitoriaus. Lange yra žurnalas (log), šaukinio laukas su kontroliniu numeriu, makrokomandos F1–F12, check partial, rezultatas, klasteris, žemėlapis, RTTY ir CW priimtas tekstas su jo kriokliu (waterfall) ir QTC skydelis WAE varžyboms.
+
+Ką ji daro, trumpai:
+
+| Dalis | Kas joje yra |
+|---|---|
+| Varžybos | 303 varžybų aprašai `data/contests/` aplanke (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE su QTC, RTTY varžybos, VHF IARU ir ARI, QSO party…); galima importuoti ir N1MM UDC aprašus |
+| Rezultatas | realiuoju laiku: pakartotiniai ryšiai, daugikliai, šaukinio būsena kiekviename diapazone, atstumai ir azimutas, tempas (rate), ODX |
+| Įvedimas | ESM Enter kaip N1MM arba CT/QARTest stilius, check partial (Master.dta, MASTER.SCP), N+1, call history, lokatoriai, kontrolinio numerio patikra prieš įrašant |
+| Transiveris | CAT su Hamlib (COM/USB prievadas su vidiniu tiltu arba rigctld), tinklo transiveriai Icom ir Kenwood TS-890/TS-990 su LAN garsu, PTT, TUNE |
+| CW | WinKeyer, DTR/RTS linijos, garso tonas arba CW per CAT; CW dekoderis su horizontaliu kriokliu ir DeepCW; CW klaviatūra |
+| RTTY | priėmimas IonoTTY varikliu (dekoderiai A, B ir C = DeepRTTY), vertikalus krioklys kaip MMTTY, AFC, ATC, vieno tono mute, Repeat Match; siuntimas AFSK arba FSK |
+| SSB | WAV balso pranešimai, apdorojami kaip WavPTT (garsumas, filtras, kompresorius), balsas, sudedamas raidė po raidės, TCI |
+| Periferija | stiprintuvai (Italab, ACOM, SPE, Elecraft, PowerGenius XL), sukimo įrenginiai (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Tinklas | telnet klasteris su skimeriais, UDP kaip N1MM, WSJT-X/JTDX/MSHV, rezultatas internete, Club Log, QRZ.com, keli operatoriai su interlock |
+| Eksportas | Cabrillo 3, ADIF, EDI (po vieną failą kiekvienam diapazonui), CSV, QSL etiketės, suvestinė; Cabrillo ir ADIF importas |
+| Žurnalo saugumas | kiekvienas QSO iš karto įrašomas į diską, atšaukimas, atsarginė kopija į aplanką |
+
+**Pagrindinės padėkos.** RTTY variklis: OK2ZAW IonoTTY (GPL-3). Dekoderis C: e04 DeepRTTY. CW dekoderis: IZ0JNY CWKey (GPL-3), kartu kūrė IC8TEM; e04 DeepCW (MIT) su ONNX Runtime. CAT ir sukimo įrenginiai: Hamlib (LGPL). Sukimo įrenginių protokolai ir CALL3 iš IC8TEM YA-ROT. Icom per tinklą: perkelta iš wfview. Šalys: AD1C cty.dat. CQ ir ITU zonų ribos: HB9HIL (MIT). Sąsaja: Avalonia; šriftai Inter ir Roboto Mono. Įkvėpimas: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Visas sąrašas pateiktas 19 skyriuje.
+
+> ⚠ Dėmesio: Tai bandomoji versija (0.1.x). Varžybų taisykles, varžybų sąraše pažymėtas «da verificare» (reikia patikrinti), prieš varžybas reikia palyginti su oficialiais nuostatais.
+
+## 2. Diegimas ir pirmasis paleidimas
+
+### Paketai
+
+.NET diegti nereikia: kiekviename pakete jau yra viskas.
+
+| Paketas | Sistema | Pastabos |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bitų | su Hamlib, su DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bitų | to paties paketo diegimo programa |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ir naujesnės, 32 bitų | .NET 6, su Hamlib, **be DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ir naujesnės | to paties paketo diegimo programa |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bitų | Hamlib iš paketo `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib iš Homebrew; programa nepasirašyta |
+
+Paketai yra projekto *Releases* puslapyje GitHub svetainėje.
+
+**Windows.** Su zip: išskleiskite aplanką ir paleiskite `YA-CONTEST.exe`. Su diegimo programa: sekite puslapius (italų, anglų arba ispanų kalba); galite pasirinkti piktogramą darbalaukyje. Diegimo programa prašo administratoriaus teisių arba įdiegia tik jums.
+
+**Linux.** Išskleiskite ir paleiskite `./YA-CONTEST`. Transiveriui reikia paketo `libhamlib4`; nuosekliesiems prievadams jūsų naudotojas turi būti grupėje `dialout`.
+
+**macOS.** Išskleiskite; programa nepasirašyta, todėl pirmą kartą atidarant sistema prašo patvirtinimo. Hamlib diegiamas su Homebrew.
+
+### Duomenų aplankai
+
+Nustatymai, žurnalai ir duomenų bazės laikomi ne programos aplanke, o profilio aplanke:
+
+| Sistema | Profilio aplankas |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux ir macOS | `~/.config/YA-CONTEST` |
+| Nešiojamoji versija | `profilo` programos aplanke |
+
+Profilio aplanke:
+
+| Failas arba aplankas | Turinys |
+|---|---|
+| `impostazioni.json` | visi nustatymai |
+| `log` | žurnalai (`.yalog`) ir dienos dekoduotas tekstas (`decodifica_AAAAMMGG.txt`) |
+| `dati` | duomenų bazės: Master.dta, MASTER.SCP, call history, CALL3, VHF failai |
+| `voce` | įrašytos raidės ir skaitmenys sudedamajam balsui |
+| `WAV` | balso pranešimų failai |
+| `contest` | importuoti varžybų aprašai (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | atsisiųstas cty.dat (turi pirmenybę prieš programos failą) |
+| `regolamenti.json` | paskutinės nuostatų patikros rezultatas |
+
+**Nešiojamoji versija.** Pakete yra failas `portable.txt.esempio`. Pervadinkite jį į `portable.txt`: nuo tos akimirkos nustatymai ir žurnalai laikomi aplanke `profilo` šalia programos, pavyzdžiui, USB atmintinėje. Diegimo programa failo `portable.txt` nekopijuoja.
+
+### Pirmasis paleidimas
+
+1. Jei šaukinys dar nenustatytas, savaime atsidaro langas **Stazione** (Stotis): įrašykite šaukinį ir lokatorių (15 skyrius).
+2. **File › Nuovo contest…** (Failas › Naujos varžybos…): pasirinkite varžybas (4 skyrius).
+3. **Impostazioni › Radio, keyer e audio…** (Nustatymai › Transiveris, manipuliatorius ir garsas…): transiverio prijungimas, PTT, CW, RTTY, garsas.
+4. **Impostazioni › Rete…** (Nustatymai › Tinklas…): klasteris, UDP, rezultatas internete.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Nustatymai › Atsisiųsti atnaujintus cty.dat ir MASTER.SCP).
+6. Telefonijai: **Impostazioni › Macro e messaggi vocali…** (Nustatymai › Makrokomandos ir balso pranešimai…).
+
+### Duomenų bazių atnaujinimas
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** atsisiunčia `cty.dat` iš country-files.com (AD1C) ir `MASTER.SCP` iš supercheckpartial.com. Failai patenka į profilį; programa iš karto juos perskaito ir iš naujo atidaro varžybas, todėl šalys ir taškai perskaičiuojami. Pranešimas apatinėje juostoje nurodo, kas atnaujinta.
+
+**Impostazioni › Apri cartella banche dati…** (Nustatymai › Atidaryti duomenų bazių aplanką…) atidaro aplanką `dati`. Į jį galite rankiniu būdu nukopijuoti:
+
+| Failas | Paskirtis |
+|---|---|
+| `*.dta` (Master.dta) | check partial; failas, kurio pavadinime yra «VHF», laikomas VHF duomenų baze |
+| `*.scp` (MASTER.SCP) | check partial ir N+1; RTTY dekoderis C jį naudoja šaukiniams taisyti |
+| `*history*.txt` | call history: jau žinomas šaukinio kontrolinis numeris. Jei pavadinimas prasideda varžybų kodu (pvz., `CQWWCW_history.txt`), jis galioja tik toms varžyboms |
+| `CALL3*` | šaukinių lokatoriai (VHF) |
+| `*VHF*.csv` | šaukinių lokatoriai (VHF) |
+| `*EME*.txt` | EME stočių lokatoriai |
+
+Duomenų bazės nuskaitomos paleidžiant, fone.
+
+## 3. Pagrindinis langas
+
+Iš viršaus į apačią:
+
+| Sritis | Kas joje yra |
+|---|---|
+| Meniu juosta | File, Modifica, Impostazioni, Aiuto (Failas, Taisa, Nustatymai, Pagalba); dešinėje varžybų pavadinimas, šaukinys ir UTC laikrodis |
+| Transiverio juosta | dažnis, režimo mygtukas, RUN/S&P, TUNE, transiverio būsena; dešinėje varžybų diapazonai |
+| Skydelių sritis | žurnalas, priimtas tekstas, QTC, check partial, taškai, klasteris, žemėlapis |
+| Įvedimo eilutė | šaukinys, kontrolinio numerio laukai, trys informacijos eilutės; dešinėje makrokomandos F1–F12 3 eilutėse × 4 stulpeliuose |
+| Būsenos juosta | QSO, taškai, daugikliai, QTC, ODX, tempas; rezultatas; stiprintuvas; dešinėje siųstas tekstas ir pranešimai |
+
+### Transiverio juosta
+
+- **Dažnis** kHz, nuskaitytas iš transiverio.
+- **Režimo mygtukas**. Spustelėjimas: kitas režimas iš varžybų režimų. Dešinysis spustelėjimas: visi režimai (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režimas, kurio nuostatai nenumato, pažymimas «non previsto dal regolamento: QSO a 0 punti» (nenumatyta nuostatuose: QSO už 0 taškų).
+- **RUN / S&P**. Spustelėjimas: perjungia iš vieno į kitą (taip pat Alt+U). RUN režime mygtukas geltonas.
+- **TUNE**: nešlys derinimui (10 skyrius). Derinant mygtukas pakeičia spalvą ir skaičiuoja sekundes.
+- **Transiverio būsena**: transiverio pavadinimas ir ryšio būsena, split, RIT, manipuliatorius ir CW greitis, sukimo įrenginio azimutas, galimos RTTY klaidos.
+- **Varžybų diapazonai** (dešinėje, ne daugiau kaip 10). Naudojamas diapazonas paryškintas; rašomam šaukiniui kiti diapazonai nuspalvinami: daugiklis, naujas, pakartotinis (perbrauktas). Spustelėjimas ant diapazono: QSY į paskutinį tame diapazone dabartiniu režimu naudotą dažnį, kitu atveju į tipinį dažnį.
+
+### Būsenos juosta
+
+Kairėje: `QSO`, `Punti` (taškai), `Molt.` (daugikliai), `QTC`, `ODX` (VHF), `Rate` (tempas) per paskutinius 10 QSO; toliau stambiais skaitmenimis rezultatas ir stiprintuvo būsena. Dešinėje: paskutinio siuntimo tekstas (`TX: …` arba `▶ F1 …` telefonijoje) ir programos pranešimai, kurie dingsta po 8 sekundžių.
+
+### Automatinis išdėstymas
+
+Kai **Impostazioni › Disposizione pannelli…** (Nustatymai › Skydelių išdėstymas…) nustatyta «automatica» (automatinis, numatytasis), išdėstymas priklauso nuo lango pločio, padalyto iš dydžio, pasirinkto Caratteri e dimensione (Šriftai ir dydis):
+
+| Plotis | Išdėstymas |
+|---|---|
+| mažiau nei 1200 px (kompaktiškas) | žurnalas kairėje, skaitmeniniuose režimuose po juo priimtas tekstas; dešinėje kortelės: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Taškai, Klasteris, Žemėlapis) |
+| 1200–1700 px (vidutinis) | žurnalas, fiksuotas Check partial, kortelės (VHF varžybose Mappa, QTC, Punti, Cluster) |
+| daugiau nei 1700 px (platus) | kairėje Cluster (VHF varžybose platus Mappa); centre žurnalas, po juo greta priimtas tekstas ir QTC; dešinėje viršuje Check, apačioje kortelės |
+
+Skydelis **Testo ricevuto** (Priimtas tekstas) rodomas tik skaitmeniniuose režimuose (RTTY, PSK, FT8, FT4) ir CW režime, kai įjungtas dekoderis. Skydelis **QTC** rodomas tik varžybose su QTC (WAE). Varžybose su lokatoriais žemėlapis yra lokatorių žemėlapis.
+
+**Žurnalo eilutės.** **Impostazioni › Righe del log: … — cambia** (Nustatymai › Žurnalo eilutės: … — keisti) paeiliui perjungia: visos, paskutinės 5, 10, 15, 20. Pasirinkus skaičių, žurnalas užima tų eilučių aukštį, o likusi vieta tenka priimtam tekstui ir kriokliui.
+
+### Pasirinktinis išdėstymas zonomis
+
+Lange **Impostazioni › Disposizione pannelli…** pažymėkite **Personalizzata** (Pasirinktinis) ir kiekvienam skydeliui pasirinkite zoną:
+
+| Zona | Padėtis |
+|---|---|
+| Sinistra (Kairė) | kairysis stulpelis |
+| Centro (Centras) | viršutinė centro dalis |
+| Centro in basso (Centras apačioje) | apatinė centro dalis |
+| Destra in alto (Dešinė viršuje) | dešinysis stulpelis, viršuje |
+| Destra in basso (Dešinė apačioje) | dešinysis stulpelis, apačioje |
+| Nascosto (Paslėptas) | skydelis nerodomas |
+
+| Skydelis | Numatytoji zona |
+|---|---|
+| Log | Centro |
+| Testo RTTY/CW (RTTY/CW tekstas) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (Taškai) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (Žemėlapis) | Destra in basso |
+
+Keli skydeliai toje pačioje zonoje tampa kortelėmis. Tuščia zona išnyksta; jei nėra centro, paskutinis stulpelis užima likusią vietą. Skirtukai tarp zonų tempiami pele, o matmenys išsaugomi tarp paleidimų. **Ripristina le zone di serie** (Atkurti numatytąsias zonas) grąžina aukščiau pateiktą lentelę.
+
+> ℹ Pastaba: Jei QTC nustatėte į «Nascosto», WAE varžybose Ctrl+Z grąžina jį į numatytąją zoną.
+
+### Šriftai ir dydis
+
+**Impostazioni › Caratteri e dimensione…** (Nustatymai › Šriftai ir dydis…):
+
+| Laukelis | Ką daro |
+|---|---|
+| Interfaccia (Sąsaja) | meniu, skydelių, mygtukų ir langų šriftas. Numatytasis Inter (įtrauktas, perbrauktas nulis); arba sistemos šriftas |
+| Spaziatura fissa (Fiksuoto pločio) | šaukinių, kontrolinio numerio laukų, žurnalo, priimto teksto šriftas. Numatytasis Roboto Mono (įtrauktas, perbrauktas nulis) |
+| Dimensione (Dydis) | 80, 90, 100, 110, 125, 140, 160 %: padidina arba sumažina visą langą, įskaitant tekstą |
+| Anteprima (Peržiūra) | bandomoji eilutė fiksuoto pločio šriftu |
+
+Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pločio šriftas – iš karto (kai kurie laukai nuo kito paleidimo).
+
+**Tema chiaro / scuro** (Šviesi / tamsi tema, meniu Impostazioni) iš karto pakeičia spalvas; numatytoji tema tamsi.
+
+### Skydeliai
+
+**Log** (Žurnalas). Stulpeliai: UTC, Banda, Modo, Nominativo (Diapazonas, Režimas, Šaukinys; pakartotiniams su «(dupe)»), Inviato (Išsiųsta), toliau po vieną priimtą lauką stulpelyje su varžybų etiketėmis, Pt (taškai) ir Molt. (nauji daugikliai; «×2», «×3», jei QSO duoda daugiau nei vieną). Dukart spustelėjus eilutę: QSO redagavimas. Del: ištrina pažymėtą QSO. Spustelėjus žurnalą pakanka rašyti: raidės, skaitmenys ir Enter grįžta į šaukinio lauką.
+
+**Check partial.** Keturios grupės: šaukiniai iš MASTER.SCP/Master.dta, kuriuose yra tai, ką rašote (identiškas – spalvotas), **N+1** (šaukiniai, besiskiriantys vienu ženklu, surikiuoti pagal režimui būdingą klaidą), **Nel log** (Žurnale; paskutiniai QSO su panašiais šaukiniais; esami dabartiniame diapazone – pilki), **Call history / locatore** (Call history / lokatorius). Spustelėjus šaukinį: jis perkeliamas į šaukinio lauką.
+
+**Punteggio** (Rezultatas). Lentelė pagal diapazonus su QSO, taškais ir po stulpelį kiekvienam daugiklio tipui, toliau sumos, rezultatas, formulė, pakartotiniai, tempas per paskutinius 10 ir 100 QSO bei trukmė.
+
+**Bandmap e cluster** (Bandmap ir klasteris). Dabartinio diapazono paskutinių 30 minučių spotai, surikiuoti pagal dažnį (11 skyrius).
+
+**Mappa** (Žemėlapis). Trys vaizdai, pasirenkami skydelio išskleidžiamajame meniu: **Locatori (VHF)** (Lokatoriai), **Zone CQ** (CQ zonos), **Zone ITU** (ITU zonos). Pradinis vaizdas priklauso nuo varžybų.
+
+- Lokatoriai: dirbti kvadratai žali, apskritimai ties 250, 500, 750 ir 1000 km, po liniją kiekvienam QSO (ilgiausia, ODX, geltona), sukimo įrenginio sektorius, ieškoma stotis kaip violetinis kvadratėlis, apačioje užrašytas ODX. Reikia jūsų lokatoriaus lange Stazione (Stotis).
+- Zonos: pasaulio žemėlapis su dirbtomis zonomis žaliai ir dabartinio šaukinio zona geltonai; apačioje «zone lavorate: n/40» (dirbtos zonos; arba n/90).
+
+## 4. Varžybų atidarymas ir Cabrillo antraštė
+
+### Naujos varžybos
+
+**File › Nuovo contest…** (Failas › Naujos varžybos…) atidaro varžybų sąrašą. Laukelyje **Cerca** (Ieškoti) įrašykite dalį pavadinimo arba Cabrillo kodo. Kiekvienoje eilutėje rodomas pavadinimas, Cabrillo kodas, režimai, laikotarpis ir nuostatų versija. **Apri** (Atidaryti) arba dukart spustelėjus: varžybos atidaromos su nauju žurnalu `CODICE_AAAAMMGG_HHMM.yalog` žurnalų aplanke.
+
+Paleidžiant programa iš naujo atidaro paskutines varžybas ir paskutinį žurnalą. Jei varžybos atidaromos nenurodžius žurnalo, failas yra `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (Failas › Atidaryti žurnalą…) atidaro esamą žurnalą `.yalog`; varžybos nustatomos pagal failo pavadinimą (dalis iki pirmojo «_»).
+
+Kai atidarote varžybas:
+
+- jei dabartinis režimas nėra tarp varžybų režimų, perjungiama į pirmąjį varžybų režimą;
+- jei diapazonas nepriklauso varžyboms, perjungiama į vieną iš varžybų diapazonų;
+- kontrolinio numerio laukai ir žurnalo stulpeliai atitinka nuostatus;
+- antraštės duomenys ir kategorija grįžta į tuos, kurie išsaugoti toms varžyboms.
+
+### Žurnalo failas
+
+Žurnalas `.yalog` yra tekstinis failas, į kurį tik pridedama: kiekvienas įrašas, pakeitimas, ištrynimas ir QTC yra eilutė, iš karto įrašoma į diską. Jei kompiuteris išsijungia, prarandamas daugiausia vykstantis QSO; po strigties pusiau įrašyta eilutė perskaitant praleidžiama. **Impostazioni › Apri cartella dei log** (Nustatymai › Atidaryti žurnalų aplanką) atidaro aplanką.
+
+### Šių varžybų duomenys ir kategorija
+
+**Impostazioni › Dati e categoria di questo contest…** (Nustatymai › Šių varžybų duomenys ir kategorija…) apima Cabrillo, EDI ir internetinio rezultato antraštę. Kiekvienos varžybos turi savo reikšmes; pirmą kartą pradedama nuo šiuo metu naudojamų.
+
+| Laukelis | Ką daro |
+|---|---|
+| Nome, Email, Club (Vardas, El. paštas, Klubas) | žurnalo antraštė |
+| Operatori (multi-op) (Operatoriai) | operatorių šaukiniai |
+| Operatore (Operatorius) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Pagalba) | NON-ASSISTED, ASSISTED (jei naudojate klasterį, RBN arba skimerį) |
+| Banda (Diapazonas) | ALL arba vienas diapazonas (taip pat VHF/UHF/SHF, pvz., 20M, 2M, 432) |
+| Potenza (Galia) | HIGH, LOW, QRP (ribos nurodytos nuostatuose) |
+| Modo (Režimas) | MIXED, CW, SSB, RTTY, DIGI, FM; vieno režimo varžybose bet kuriuo atveju galioja varžybų režimas |
+| Trasmettitori (Siųstuvai) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (Stotis) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (Laikas) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (tik jei numato nuostatai) |
+
+Kategorija taip pat naudojama keliems operatoriams pasirinkti siuntimo taisykles (12 skyrius). IOTA varžybose jau išsaugotas žodis DXPEDITION išlieka.
+
+## 5. QSO įvedimas
+
+### Šaukinio laukas ir kontrolinis numeris
+
+Įrašykite šaukinį: viskas savaime virsta didžiosiomis raidėmis. Nuo 3 simbolių po laukais atsiranda trys eilutės:
+
+1. šalis, žemynas, CQ zona, atstumas km ir azimutas;
+2. **DOPPIO su questa banda** (PAKARTOTINIS šiame diapazone; pilka), arba **Nuovo moltiplicatore: …** (Naujas daugiklis; geltona), arba **Nuovo · n punti** (Naujas · n taškų);
+3. kai įjungtas QRZ.com, vardas, miestas, lokatorius, QSL manager ir LoTW (13 skyrius).
+
+Kontrolinio numerio laukai keičiasi pagal varžybas ir, jei numato nuostatai, pagal šaukinį (pvz., W/VE arba DX). RST laukas savaime užpildomas 599 (telefonijoje 59). CQ ir ITU zonų laukai užpildomi iš cty.dat; jei zoną pataisote, lieka jūsų reikšmė. Call history užpildo tuščius laukus jau žinomu kontroliniu numeriu.
+
+**Judėjimas tarp laukų.** Tarpas arba Tab: kitas laukas; einant pirmyn jau užpildytas RST laukas praleidžiamas. Shift+Tab: ankstesnis laukas.
+
+**Sutrumpinti skaičiai.** Kai įjungta **Numeri abbreviati** (Sutrumpinti skaičiai; numatytasis, 15 skyrius), eilės numeryje galite rašyti N = 9, T arba O = 0, A = 1: «1TN» rašant virsta 109. Žurnale įrašomi skaitmenys.
+
+### Enter: ESM arba CT/QARTest stilius
+
+Punktas **Impostazioni › Invio: … — cambia** (Nustatymai › Enter: … — keisti) perjungia iš vieno būdo į kitą. Numatytasis yra ESM.
+
+**ESM (kaip N1MM)**, RUN režime:
+
+| Situacija | Enter atlieka |
+|---|---|
+| šaukinio laukas tuščias | F1 (CQ) |
+| pakartotinis šaukinys | F6 (QSO B4) |
+| kontrolinis numeris nepilnas | F5 + F2 (jo šaukinys ir kontrolinis numeris) ir fokusas į kitą lauką |
+| kontrolinis numeris pilnas | F3 (TU) ir įrašo QSO |
+
+S&P režime:
+
+| Situacija | Enter atlieka |
+|---|---|
+| šaukinio laukas tuščias | nieko |
+| kontrolinis numeris nepilnas | F4 (mano šaukinys) ir fokusas į kitą lauką |
+| kontrolinis numeris pilnas | F2 (kontrolinis numeris) ir įrašo |
+
+Telefonijoje F5 + F2 yra du balso pranešimai vienas po kito, kai PTT įjungtas.
+
+**CT/QARTest stilius**: Enter įrašo QSO, kai kontrolinis numeris pilnas; Ins = jo šaukinys ir kontrolinis numeris; + = F3 (TU) ir įrašyti.
+
+Klavišas **Ins** siunčia «jo šaukinys + kontrolinis numeris» ir ESM režime.
+
+### Patikros prieš įrašant
+
+Prieš įrašydama programa patikrina laukus:
+
+| Laukas | Patikra |
+|---|---|
+| Lokatorius | 6 simboliai (arba 8; 4, kur leidžia nuostatai), galiojantis |
+| 4 simbolių kvadratas | galiojantis (pvz., JN61) |
+| Eilės numeris | tik skaitmenys, ne daugiau kaip 5 |
+| CQ zona | 1–40 |
+| ITU zona | 1–90 |
+| Laukas su sąrašu | reikšmė yra leidžiamų reikšmių sąraše (provincijos, valstijos, sekcijos…) |
+
+Jei laukas netinkamas, QSO neįrašomas: pranešimas nurodo, kas negerai, o fokusas pereina į tą lauką. **Ctrl+Enter** įrašo vis tiek.
+
+Toliau yra **švelnūs įspėjimai** – dažniausios klaidos tikrinant žurnalus:
+
+- šaukinio nėra duomenų bazėse, tačiau yra panašių («forse …», galbūt …);
+- lokatorius skiriasi nuo žinomo tam šaukiniui;
+- eilės numeris daug didesnis nei gauti per paskutines dvi valandas (reikia bent 10 QSO);
+- VHF diapazone atstumas didesnis nei 1500 km.
+
+Po pirmo Enter rodomas įspėjimas (geltonai, su «Invio di nuovo per registrare», dar kartą Enter, kad įrašytumėte); po antro Enter QSO įrašomas.
+
+### Komandos šaukinio lauke
+
+Įrašykite ir paspauskite Enter:
+
+| Rašote | Kas įvyksta |
+|---|---|
+| dažnis kHz (pvz., `14025.3`) | QSY į tą dažnį |
+| dažnis mažesnis nei 1000 (pvz., `025.3`) | QSY tame pačiame diapazone: išlaikomi dabartiniai MHz |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | režimo pakeitimas |
+
+### Pakartotiniai, daugikliai ir rezultatas
+
+Rezultatas perskaičiuojamas savaime po kiekvieno QSO, pakeitimo ar ištrynimo. Pakartotiniai lieka žurnale su «(dupe)» ir verti nulio. Siunčiamas eilės numeris yra didžiausias jau išsiųstas + 1, todėl po ištrynimo jis nesikartoja; VHF varžybose su atstumais eilės numeris skaičiuojamas kiekvienam diapazonui atskirai.
+
+### Žurnalo taisymas
+
+| Veiksmas | Kaip |
+|---|---|
+| QSO keitimas | dukart spustelėti eilutę arba **Modifica › Modifica QSO selezionato** (Taisa › Keisti pažymėtą QSO) |
+| QSO ištrynimas | Del ant eilutės arba **Modifica › Cancella QSO selezionato** (Taisa › Ištrinti pažymėtą QSO) |
+| Paskutinio pakeitimo atšaukimas | **Ctrl+Shift+Z** arba **Modifica › Annulla ultima modifica al log** (Taisa › Atšaukti paskutinį žurnalo pakeitimą) |
+| Įvedimo eilutės išvalymas | **Alt+W** |
+
+Langas **Modifica QSO** (QSO keitimas):
+
+| Laukelis | Ką daro |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (UTC laikas) | QSO laikas |
+| Frequenza (kHz) (Dažnis) | diapazonas perskaičiuojamas pagal dažnį |
+| Modo (Režimas) | QSO režimas |
+| Nominativo (Šaukinys) | |
+| Scambio ricevuto (separato da spazi) (Gautas kontrolinis numeris, atskirtas tarpais) | tuščias laukas rašomas «-», kad tolesni laukai liktų savo vietose |
+| Progressivo inviato (Išsiųstas eilės numeris) | jei pakeičiate numerį ir neliečiate išsiųsto kontrolinio numerio, atnaujinamas ir kontrolinis numeris |
+| Scambio inviato (Išsiųstas kontrolinis numeris) | taip, kaip rodoma Cabrillo (pvz., 599 015) |
+
+Keičiama kopija: QSO žurnale pasikeičia tik paspaudus OK. Atšaukimas galioja įrašams, pakeitimams ir ištrynimams, atliktiems nuo žurnalo atidarymo.
+
+## 6. Makrokomandos F1–F12
+
+Klavišai F1–F12 (arba mygtukai įvedimo eilutės dešinėje) siunčia dabartinio režimo makrokomandą: CW, RTTY (taip pat PSK ir kitų skaitmeninių režimų) arba balso pranešimą SSB, FM ir AM režimuose. Ant mygtuko rodoma makrokomandos etiketė.
+
+**Dešinysis spustelėjimas ant mygtuko**: atsidaro **Macro e messaggi vocali** (Makrokomandos ir balso pranešimai) būtent ties to klavišo ir to režimo lauku.
+
+### Numatytosios makrokomandos
+
+| Klavišas | CW | RTTY | SSB (etiketė) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Kontrolinis numeris) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (Mano šaukinys) |
+| F5 | `!` | `!` | Suo call (Jo šaukinys) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Kintamieji
+
+| Kintamasis | Pakeičiamas į |
+|---|---|
+| `*` arba `{MYCALL}` | jūsų šaukinį |
+| `!` arba `{CALL}` | šaukinį lauke |
+| `#` arba `{NR}` | siunčiamą eilės numerį (3 skaitmenys) |
+| `{EXCH}` | siunčiamą kontrolinį numerį pagal varžybas |
+| `{LOC}` | jūsų lokatorių |
+| `{WIPE}` | nesiunčia: išvalo įvedimo eilutę |
+| `{SPOT}` | nesiunčia: į klasterį siunčia lauke esančio šaukinio spotą dabartiniu dažniu |
+| `<` ir `>` (tik CW) | greitis +2 arba −2 WPM nuo tos vietos; pranešimo pabaigoje grįžtama prie ankstesnio |
+| `{CR}` (tik RTTY) | nauja eilutė toje vietoje |
+
+CW režime 599 visada virsta 5NN; eilės numeryje nuliai ir devynetai trumpinami pagal **Numeri tagliati in CW** (Sutrumpinti skaičiai CW; 15 skyrius).
+
+### Automatinė nauja eilutė RTTY
+
+Makrokomandų lango RTTY skiltyje yra **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Automatinė nauja eilutė — nauja eilutė prieš ir po kiekvienos RTTY makrokomandos, rekomenduojama), įjungta pagal numatytuosius nustatymus. Kiekviena makrokomanda prasideda naujoje eilutėje ir baigiasi nauja eilute, kaip MMTTY ir varžybų programose: priimantysis kiekvieną perdavimą mato atskiroje eilutėje. Išjungus siunčiamas tik tekstas ir po jo tarpas.
+
+### N1MM makrokomandų importas
+
+**File › Importa macro N1MM (.mc)…** (Failas › Importuoti N1MM makrokomandas) nuskaito vieną ar daugiau `.mc` failų. Naudojami pirmosios skilties (RUN) klavišai F1–F12; po jų einančios S&P makrokomandos nenuskaitomos. Grupė nustatoma taip: failas su WAV arba «SSB» pavadinime → balso pranešimai; «Digi» arba «RTTY» pavadinime arba `{TX}` tekste → RTTY; kitu atveju CW. N1MM kintamieji konvertuojami (`{SENTRST}` → 599, `#` → `{NR}`); YA-CONTEST nežinomi kintamieji pašalinami.
+
+## 7. CW
+
+### Siuntimas
+
+Manipuliatorius pasirenkamas **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Nustatymai › Transiveris, manipuliatorius ir garsas › CW manipuliavimas):
+
+| Pasirinkimas | Kaip siunčia |
+|---|---|
+| none | be manipuliatoriaus |
+| winkeyer | WinKeyer pasirinktame prievade; greitis, svoris ir PTT laikai imami iš YA-CONTEST |
+| dtr / rts | nuosekliojo prievado DTR arba RTS linija (ir tas pats prievadas kaip CAT, su vidiniu tiltu) |
+| audio | CW tonas į transiverio garso įėjimą; transiveris lieka USB/AM/FM režime |
+| cat | CW generuoja transiveris per CAT, jei leidžia Hamlib |
+
+Naudojant DTR/RTS, jei PTT naudoja tą pačią liniją kaip manipuliatorius, atskiras PTT nenaudojamas.
+
+**Greitis.** PgUp / PgDn: ±2 WPM, iš karto ir manipuliatoriuje (nuo 10 iki 60 WPM). Greitis išsaugomas. Makrokomandose `<` ir `>` jį pakeičia daliai teksto.
+
+**Svoris.** **Peso del CW** (CW svoris): 50 = normalus (brūkšnys = 3 taškai), didesnis = sunkesni ženklai, nuo 25 iki 75. Galioja DTR/RTS, WinKeyer ir audio.
+
+**Esc** iš karto sustabdo siuntimą, kad ir kur būtų fokusas.
+
+Siunčiamas tekstas raudonai rodomas skydelyje **Testo ricevuto** (Priimtas tekstas), naujoje eilutėje, **simbolis po simbolio, kai išeina** (su WinKeyer ir su manipuliatoriumi per DTR/RTS; su CW per CAT – visas pradžioje), kai skydelis matomas (CW su įjungtu dekoderiu). Nutraukę su **Esc** matote, kiek buvo išsiųsta.
+
+### CW klaviatūra (Ctrl+K arba Alt+K)
+
+Tik CW režime. **Ctrl+K** arba **Alt+K** atidaro mažą langą **Tastiera CW** (CW klaviatūra):
+
+- atidarant įjungiamas PTT (po kelių operatorių ir stiprintuvo patikros);
+- kiekvienas įvestas simbolis išsiunčiamas iš karto; ištrynimas neatšaukia jau išsiųsto;
+- **Enter** arba dar kartą **Ctrl+K** / **Alt+K** uždaro langą po paskutinio eilėje esančio simbolio ir išjungia PTT;
+- **Esc** iš karto sustabdo siuntimą ir uždaro;
+- išsiųstas tekstas raudonai rodomas Testo ricevuto, kai išeina.
+
+RTTY režime **Ctrl+K** / **Alt+K** perkelia žymeklį į laisvo teksto skydelį (žr. RTTY skyrių).
+
+Reikia sukonfigūruoto CW manipuliatoriaus; kitame režime programa praneša «Tastiera CW: passa prima in CW» (CW klaviatūra: pirmiausia perjunkite į CW).
+
+### Priėmimas: dekoderis ir krioklys
+
+Kai įjungtas **Decodificatore CW** (CW dekoderis; numatytasis), CW režime skydelis **Testo ricevuto** (Priimtas tekstas) rodo tekstą, dekoduotą iš transiverio garso įėjimo, o virš jo – **horizontalų krioklį**. Dekoderis kilęs iš IZ0JNY CWKey.
+
+- Dekoderis užsifiksuoja ant signalo **Filtro CW della radio** (Transiverio CW filtras; numatytasis 500 Hz) ribose aplink **Pitch CW** (numatytasis 600 Hz) ir jį seka.
+- **DeepCW** (e04 neuroninis tinklas, perkėlė IZ0JNY) daug geriau priima silpnus ir QSB paveiktus signalus, tekstas vėluoja apie 2 sekundes; greitis ir užsifiksavimas lieka klasikinio dekoderio. Windows 7 pakete jo nėra.
+- Skydelio būsenos eilutė rodo greitį (su «~», kol neužsifiksuota), dekoduojamą dažnį, pitch, SNR ir ar įjungtas DeepCW.
+
+**CW krioklys.** Laikas bėga iš kairės į dešinę (dabartis dešinėje), dažnis – vertikaliai. Dekoduojamo signalo juosta paryškinta, o po ja rodomos dekoduotos raidės, sulygiuotos su ženklais.
+
+| Pelė | Poveikis |
+|---|---|
+| spustelėjimas ant pėdsako | dekoderis persikelia į tą dažnį |
+| ratukas | matomos sekundės (nuo 3 iki 20): mažiau sekundžių = slenka greičiau, ženklai platesni |
+| Ctrl + ratukas | intensyvumas |
+| Shift + ratukas | stiprių signalų baltumas: ties 0 skalė baigiasi žalia |
+
+Išskleidžiamasis meniu skydelio pavadinime pasirenka matomas sekundes: 3, 5, 8, 10, 15, 20 s (numatytasis 10); pasirinkimas išsaugomas.
+
+Dekoduotas tekstas laiko nerodo; su UTC laiku jis įrašomas į failą `log/decodifica_AAAAMMGG.txt`.
+
+## 8. RTTY
+
+### Siuntimas
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Nustatymai › Transiveris, manipuliatorius ir garsas › RTTY siuntimas):
+
+| Pasirinkimas | Kaip siunčia |
+|---|---|
+| afsk | garso tonai (mark ir space) į transiverį iš garso plokštės, LAN garso arba TCI |
+| fsk-dtr | FSK nuosekliojo prievado DTR linijoje |
+| fsk-rts | FSK RTS linijoje |
+| fsk-uart | FSK iš nuosekliojo prievado 45,45 bodo greičiu |
+
+**Tono mark** (Mark tonas; numatytasis 2125 Hz; seniems transiveriams galima naudoti 1275) ir **Shift** (numatytasis 170 Hz) galioja AFSK siuntimui ir priėmimui.
+
+**FSK per DTR/RTS ir bendras prievadas.** FSK prievadas yra tas, kuris pasirinktas lauke **Porta FSK** (FSK prievadas); jei jis tuščias – linijinio PTT prievadas, kitu atveju CW per DTR/RTS prievadas (pvz., sąsaja COM2), kitu atveju CAT prievadas. Taip FSK, CW ir PTT gali būti tame pačiame prievade. Jei pasirinktas FSK, bet linija ar prievadas nepasiekiami, programa **nesiunčia** ir apie tai praneša: kai transiveris RTTY režime, AFSK garsas duotų tik mark.
+
+**Ritardo PTT → RTTY** (PTT → RTTY delsa; numatytasis 150 ms): prieš pirmąjį simbolį. AFSK režime siunčiamas mark tonas, FSK režime PTT lieka įjungtas ant mark; priimantysis užsifiksuoja ir nepraranda pirmųjų raidžių.
+
+Siunčiamas tekstas raudonai rodomas skydelyje **Testo ricevuto** (Priimtas tekstas), naujoje eilutėje, **kai išeina**: FSK režime simbolis po simbolio, kaip jį siunčia manipuliatorius, AFSK režime pagal siuntimo laikus (PTT delsos, mark tonas, apie 165 ms vienam simboliui esant 45,45 bodo). Su **Esc** aidas sustoja ten, kur sustojo siuntimas. Faile `decodifica_AAAAMMGG.txt` jis pažymimas `[TX]`.
+
+### RTTY laisvas tekstas
+
+Po priimtu tekstu, tik RTTY režime, yra 2–3 eilučių skydelis laisvam tekstui rašyti, kaip MMTTY siuntimo langas:
+
+| Klavišas | Ką daro |
+|---|---|
+| Enter | išsiunčia parašytą tekstą (su nauja eilute prieš ir po, jei RTTY makrokomandų laukelis įjungtas) ir išvalo skydelį |
+| Shift+Enter | nauja eilutė skydelyje, nesiunčiant |
+| Esc | išvalo skydelį |
+| Ctrl+K, Alt+K | RTTY režime perkelia žymeklį į skydelį |
+
+### Priėmimas
+
+RTTY režime skydelis **Testo ricevuto** (Priimtas tekstas) rodo OK2ZAW IonoTTY variklio tekstą, virš jo – spektrą ir **vertikalų krioklį** kaip MMTTY ir IonoTTY. Skydelio pavadinime:
+
+| Valdiklis | Ką daro |
+|---|---|
+| būsenos eilutė | shift, poros centras (su AFC poslinkiu), SNR, užsifiksuota / ieško, invertuota, išjungtas tonas |
+| decoder: C (DeepRTTY) / A / B | kuris dekoderis rodomas; pasirinkimas išsaugomas tarp paleidimų (numatytasis C) |
+| AFC | dekoderis seka poros centrą ±60 Hz ribose (išjungus: ±20 Hz). Numatytasis įjungtas |
+| ATC | išlygina abu tonus: selektyvusis fadingas (dingstantis tonas) nesukelia simbolių praradimo. Numatytasis įjungtas |
+| { } | Repeat Match įjungtas arba išjungtas. Numatytasis įjungtas |
+
+AFC, ATC ir { } įsigalioja iš karto ir išsaugomi.
+
+### Trys dekoderiai
+
+| Dekoderis | Kas tai |
+|---|---|
+| A | IonoTTY dekoderis su **raised cosine** tonų filtru (−6 dB = bodai), kaip 2Tone |
+| B | IonoTTY dekoderis su slenkančia suma, ATC ir Bajeso sinchronizacija; geriau atlaiko flutter ir fadingą |
+| C | **DeepRTTY**, e04 neuroninis tinklas: neabejotinai geriausias esant 45,45 Bd ir 170 Hz |
+
+Dekoderis C veikia tik esant 45,45 Bd ir 170 Hz shift. Jei jis neveikia (kitas shift) arba vienas tonas išjungtas, pasirinkus C rodomas A. Jei yra MASTER.SCP, dekoderis C jį naudoja šaukiniams taisyti. Kompiuteriuose be AVX2 ir su 1–2 procesoriais dekoderis C veikia lengvuoju režimu (tekstas vėluoja apie 4 s).
+
+Bandymų stendo matavimai (2026 m. gruodis, simbolių klaidos): su baltuoju triukšmu C neklysta iki −6 dB ir klysta 2 % ties −9 dB, o A ir B praranda 4–14 % net esant stipriam signalui. Vienintelis atvejis, kai A pranoksta C, yra 60 Hz CW šalia signalo. Raised cosine sumažina vidutinę A klaidą nuo 16,1 iki 15,4 %; B ją padidina, todėl jis naudojamas tik A.
+
+### RTTY krioklys
+
+Dažnis horizontaliai. Viršuje spektras (10 dB padalai), po juo krioklys, naujausia eilutė viršuje. Oranžinės linijos – mark (ištisinė) ir space (brūkšninė), su ±0,8 bodo juosta; žali trikampiai rodo, kur AFC iš tikrųjų seka signalą (kai užsifiksuota ir SNR ne mažesnis kaip 6 dB). Po pele dvi brūkšninės linijos rodo, kur spustelėjus atsidurs mark ir space, bei dažnį Hz. Apačioje dešinėje: AFC, SNR, REV, jei signalas invertuotas, plotis.
+
+**Plotis.** Su garso plokšte ar LAN garsu langas yra **600 Hz aplink porą** (ratukas: 600, 500, 350 Hz): transiveris jau filtravo, RTTY filtrai siauri. Visa 0–3000 Hz juosta bus reikalinga su SDR, kuris šiandien dar nėra priėmimo šaltinis.
+
+| Pelė | Poveikis |
+|---|---|
+| spustelėjimas per vidurį tarp dviejų pėdsakų | derinimas: mark ir space persikelia aplink spustelėtą tašką |
+| spustelėjimas ant tono (mark arba space) | jį **išjungia** (mute kaip 2Tone), naudinga, kai viename tone QRM: dekoduojama iš kito |
+| dar kartą spustelėjimas ant išjungto tono arba poros centre | tonas grąžinamas: vėl iš abiejų |
+| dešinysis spustelėjimas | HAM tonai: grįžtama prie nustatymų mark ir shift |
+| ratukas | plotis (aukštyn = siauresnis) |
+| Ctrl + ratukas | ryškumas |
+| Shift + ratukas | kontrastas |
+
+Plotis, ryškumas ir kontrastas išsaugomi. Išjungtas tonas rodomas pridengtas pilka spalva su «✕» etiketėje; mute galioja dekoderiams A ir B.
+
+### Repeat Match
+
+2Tone (G3YYD) idėja. Varžybose šaukiniai ir kontroliniai numeriai kartojami («IC8TEM IC8TEM», «599 123 123»). Kai žodis pasikartoja, kopijos sujungiamos: su A ir B **bitas po bito** (bitų LLR), su C **simbolis po simbolio** (tinklo patikimumas). Sujungtas žodis rodomas **tarp { }**, žydrai, rodomo žodžio pabaigoje, jei jis skiriasi nuo ką tik gautų. Skaičiuojami bent 3 simbolių žodžiai, ieškomi tarp paskutinių 12.
+
+### Spustelėjamas tekstas, skaitmenys ir raidės
+
+| Pelė ant teksto | Poveikis |
+|---|---|
+| spustelėjimas ant žodžio | į šaukinio lauką |
+| Shift + spustelėjimas | į kontrolinio numerio lauką |
+| spustelėjimas ant skaičiaus, 6 simbolių lokatoriaus arba žodžio, sudaryto tik iš raidžių Q…P | į kontrolinio numerio lauką |
+| tempimas | pažymi; spustelėjimas naudoja pažymėtą tekstą |
+| dešinysis spustelėjimas ant žodžio | raidės ↔ skaitmenys (pvz., «TOO» → «599», «QPQ» → «101»); dar kartą – grįžta į gautą pavidalą |
+
+Dešiniuoju spustelėjimu konvertuoti žodžiai rodomi oranžiškai.
+
+**Prarasti skaitmenys (prarastas FIGS).** RTTY režime skaičius gali ateiti raidėmis: dešimt viršutinės eilės raidžių (Q W E R T Y U I O P) yra skaitmenys 1…0. Reikšmė, nusiųsta į skaitinį lauką (RST, eilės numeris, zona…), konvertuojama savaime, bet tik jei rezultatas tikėtinas tam laukui (RST 5x9, CQ zona 1–40…). Raidiniuose laukuose ir šaukinyje niekas nesikeičia. Reikšmė patenka į pirmą tuščią kontrolinio numerio lauką (arba su 599/59), praleidžiant RST.
+
+### WAE QTC RTTY režime
+
+Kai įjungtas QTC režimas (Ctrl+Z), o skydelis nustatytas į «Ricezione» (Priėmimas), priimto teksto eilutės `hhmm NOMINATIVO numero` (hhmm ŠAUKINYS numeris) savaime užpildo QTC lentelę (9 skyrius).
+
+## 9. SSB, balso pranešimai ir QTC
+
+### Balso pranešimai kaip WavPTT
+
+SSB, FM ir AM režimuose klavišai F1–F12 kiekvienas atkuria po vieną WAV failą, kai PTT įjungtas. Klavišas, paspaustas siuntimo metu, patenka **į eilę**: 50 ms pauzė, o PTT lieka įjungtas. **Esc** nutraukia ir išvalo eilę.
+
+Lange **Impostazioni › Macro e messaggi vocali…** (Nustatymai › Makrokomandos ir balso pranešimai…), skiltyje Fonia (Telefonija):
+
+| Laukelis | Ką daro |
+|---|---|
+| Volume (Garsumas) | logaritminis: 0 = tyla, 1 ≈ failas toks, koks yra (numatytasis), 50 ≈ ×32, 100 = ×1000; viršūnės virš maksimumo apribojamos |
+| Filtro (Filtras) | nėra, 300–2700 Hz (numatytasis), 500–2400 Hz, 500–2100 Hz: 4-osios eilės Butterworth juostinis filtras po kompresoriaus |
+| Compressore (Kompresorius) | Spento (Išjungtas), 3 (numatytasis) … 13 dB: 2:1, stipriausios viršūnės sumažinamos tiek dB, po to tiek pat dB atstatymo |
+| Ritardo PTT → voce (ms) (PTT → balso delsa) | laukimas tarp PTT įjungimo ir pranešimo pradžios, 0–300 (numatytasis 100) |
+
+Kiekvienam klavišui – eilutė **SSB F1…F12**:
+
+| Elementas | Ką daro |
+|---|---|
+| Etichetta (Etiketė) | tekstas ant mygtuko |
+| Testo (Tekstas) | priminimas, ką sako pranešimas |
+| File WAV (WAV failas) | failas; su **…** jį pasirenkate ir jis nukopijuojamas į profilio aplanką `WAV` |
+| ▶ | bandomasis perklausymas per numatytąją garso plokštę, be PTT, su pasirinktu garsumu, filtru ir kompresoriumi |
+| ■ | sustabdo perklausymą |
+| composta (sudedamas) | po failo šaukinys ištariamas raidė po raidės |
+
+**Sudedamas balsas.** Profilio aplanke `voce` (**Impostazioni › Apri cartella messaggi vocali…**, Nustatymai › Atidaryti balso pranešimų aplanką…) įdėkite po vieną įrašą kiekvienai raidei ir skaitmeniui: `a.wav` … `z.wav`, `0.wav` … `9.wav`, ir `stroke.wav` brūkšniui «/». Pranešimas, pažymėtas «composta», šiais įrašais ištaria lauke esantį šaukinį.
+
+> ℹ Pastaba: Linux ir macOS sistemose failų pavadinimuose skiriamos didžiosios ir mažosios raidės: naudokite mažąsias (`a.wav`).
+
+**TCI.** Su **Audio e PTT via TCI** (Garsas ir PTT per TCI; 10 skyrius) pranešimai vietoj garso plokštės siunčiami į SunSDR/ExpertSDR transiverį per TCI, įskaitant PTT.
+
+Siuntimo metu F mygtukas apačioje dešinėje rodo `▶ Fn etichetta` (etiketė). Jei failo nėra, programa apie tai praneša.
+
+### QTC (WAE)
+
+WAE varžybose skydelis **QTC (WAE)** naudojamas QTC siųsti ir priimti. **Ctrl+Z** įjungia ir išjungia QTC režimą, taip pat iš paties skydelio; jei skydelis yra kortelėje, kortelė iškeliama į priekį.
+
+| Elementas | Ką daro |
+|---|---|
+| Stazione (Stotis) | su kuo keičiatės QTC; įjungiant užpildoma lauke esančiu šaukiniu |
+| Serie/n | serijos numeris ir eilučių skaičius (pvz., 12/7) |
+| Invio / Ricezione (Siuntimas / Priėmimas) | ar QTC siunčiate, ar priimate |
+| informacijos eilutė | su ta stotimi apsikeisti QTC ir kiek jų liko (nuostatų maksimumas, WAE – 10) |
+| 10 eilučių | hhmm, šaukinys, numeris |
+| Prepara dal log (Paruošti iš žurnalo) | užpildo eilutes QSO, dar neišsiųstais kaip QTC (ne su pačia stotimi), iki likusio maksimumo; užpildo seriją ir perjungia į Invio |
+| Trasmetti righe (Siųsti eilutes) | išsiunčia `QTC serie serie` ir eilutes |
+| Registra serie (Įrašyti seriją) | įrašo QTC ir išvalo eilutes |
+
+Prieš įrašant tikrinama: stoties šaukinys, serija «numeris/eilutės» su tikrai užpildytomis eilutėmis, galiojantys laikai hhmm (3 skaitmenys tampa 4 su nuliu priekyje), numerio buvimas, riba vienai stočiai. QTC įskaičiuojami į rezultatą ir Cabrillo.
+
+## 10. Transiveris, PTT, TUNE, tinklo transiveriai, stiprintuvai, sukimo įrenginiai
+
+Viskas nustatoma **Impostazioni › Radio, keyer e audio…** (Nustatymai › Transiveris, manipuliatorius ir garsas…); paspaudus OK ryšys iš karto paleidžiamas iš naujo. Kiekvienas laukelis aprašytas 15 skyriuje.
+
+### Transiverio prijungimas
+
+| Ryšys | Paskirtis |
+|---|---|
+| nessuna radio (be transiverio) | dažnis ir režimas keičiami rankiniu būdu |
+| porta COM / USB (Hamlib) (COM / USB prievadas) | Hamlib YA-CONTEST viduje. Su **Porta condivisa** (Bendras prievadas) YA-CONTEST atidaro prievadą, o Hamlib veikia per vidinį tiltą: CAT, PTT, CW ir FSK gali būti tame pačiame prievade (pvz., IC-7300) |
+| Icom in rete LAN (Icom LAN tinkle) | RS-BA1 protokolas, kaip wfview: YA-CONTEST prisijungia per UDP, o Hamlib kalba CI-V per vietinį tiltą |
+| Kenwood TS-890 / TS-990 in rete LAN (LAN tinkle) | KNS: YA-CONTEST prisijungia, o Hamlib kalba CAT per vietinį tiltą |
+| rigctld esterno (išorinis rigctld) | Hamlib demonas nurodytu adresu (numatytasis 127.0.0.1:4532) |
+
+Transiverių sąrašas imamas iš įkeltos Hamlib bibliotekos (kitu atveju iš `data/hamlib_rigs.csv`): pirmiausia Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, po to kiti gamintojai. Paieškai įrašykite pirmąsias raides. Skaičius skliaustuose yra Hamlib modelis.
+
+Jei transiveris neatsako, programa pati bando iš naujo. Nuskaitytas dažnis rodomas juostoje; transiverio režimas pakeičia programos režimą (varžybose tik FT8/FT4 arba kai įjungtas WSJT-X, DATA/USB laikomas FT8/FT4). Programa įsimena paskutinį dažnį kiekviename diapazone ir režime.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (iki ±9900 Hz), rodoma transiverio būsenoje.
+
+### Tinklo transiveriai su LAN garsu
+
+Tinklo Icom ir Kenwood transiveriams įrašykite IP adresą, prievadą (0 = standartinis: Icom 50001, Kenwood 60000), transiverio naudotoją ir slaptažodį. Su **Audio dalla rete** (Garsas iš tinklo) priėmimas (CW, RTTY, krioklys) ir AFSK, balso pranešimų bei TUNE siuntimas vyksta per LAN, be garso plokštės. Icom: transiverio garso srautas (prievadas 50003). Kenwood: KNS VoIP (UDP prievadas 60001; transiverio meniu moduliacijos šaltinis turi būti nustatytas į LAN).
+
+> ⚠ Dėmesio: Garsas per tinklą dar turi būti išbandytas: formatai paimti iš wfview ir open890. Su Kenwood, jei prie transiverio prijungta kita programa (ARCP-890), transiveris atmeta ryšį.
+
+### PTT ir delsos
+
+| PTT | Kaip |
+|---|---|
+| cat | CAT komanda transiveriui |
+| dtr / rts | **Porta PTT** (PTT prievadas) linija; tuščias = CW prievadas, jei CW per DTR/RTS (pvz., DTR = CW, RTS = PTT), kitu atveju CAT prievadas |
+| vox | programa nesiunčia jokios komandos |
+
+| Delsa | Numatytoji | Ką daro |
+|---|---|---|
+| Ritardo PTT → CW (PTT → CW delsa) | 50 ms | laukimas tarp PTT ir pirmojo CW ženklo (transiveris ir stiprintuvo relė) |
+| Ritardo PTT → RTTY (PTT → RTTY delsa) | 150 ms | mark tonas (AFSK) arba PTT įjungtas ant mark (FSK) prieš pirmąjį simbolį |
+| Ritardo PTT → voce (PTT → balso delsa) | 100 ms | makrokomandų lange; skaičiuojama dalis, kurios PTT dar nelaukė |
+| Coda del PTT (PTT uodega) | 30 ms | PTT lieka įjungtas pasibaigus pranešimui |
+
+### TUNE
+
+Mygtukas **TUNE** siunčia nešlį tiek sekundžių, kiek nurodyta **TUNE (secondi)** (TUNE, sekundės; numatytasis 5, nuo 1 iki 60). Norėdami sustabdyti, dar kartą paspauskite TUNE arba Esc.
+
+| Režimas | Ką siunčia |
+|---|---|
+| CW, SSB | transiveris persijungia į CW su nuspaustu raktu; su audio manipuliatoriumi – nepertraukiamas tonas CW pitch dažniu, transiveris lieka SSB |
+| tik CW per CAT | pastovus nešlys RTTY režime, ant mark, su PTT |
+| RTTY | AFSK režime tik mark tonas; FSK režime PTT įjungtas, linija ramybės būsenoje ant mark |
+
+Baigus derinti, transiveris grįžta į ankstesnį režimą.
+
+### Stiprintuvai
+
+Transiverio lango skiltis **Amplificatore** (Stiprintuvas):
+
+| Modelis | Ryšys |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM S serija (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 arba tinklas |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400 arba tinklas |
+| FlexRadio PowerGenius XL | tinklas |
+
+Būsena rodoma apatinėje juostoje: OPER/STBY/TX, diapazonas, galia, SWR, temperatūra ir galimas gedimas (su ⚠, aliarmo spalva). **Spustelėjimas** ant būsenos: OPER/STBY. **Ctrl+spustelėjimas**: aliarmų atstatymas. Su **Banda automatica** (Automatinis diapazonas) stiprintuvas seka transiverio diapazoną, bet niekada siuntimo metu.
+
+> ⚠ Dėmesio: Stiprintuvų protokolai išbandyti su simuliatoriais, sukurtais pagal oficialius dokumentus, o ne su tikru stiprintuvu. Išsamiau `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+### Sukimo įrenginiai
+
+| Tipas | Ryšys |
+|---|---|
+| hamlib | sukimo įrenginio Hamlib modelis, prievadas |
+| gs232, spid, easycomm, prosistel, dcu1 | nuoseklusis prievadas |
+| pstrotator | UDP komandos PstRotator arba YA-ROT (numatytasis 127.0.0.1:12000) |
+| n1mm | N1MM UDP formatas (prievadas 12040) |
+
+**Alt+L** pasuka sukimo įrenginį į stotį, esančią šaukinio lauke (pagal šalies azimutą arba lokatorių); **Alt+Shift+L** – ilguoju keliu. Azimutas rodomas transiverio būsenoje ir lokatorių žemėlapyje.
+
+## 11. Klasteris ir spotai
+
+Lange **Impostazioni › Rete…** (Nustatymai › Tinklas…), skiltyje **Cluster / RBN / skimmer**, pasirinkite mazgą iš sąrašo: 58 viešieji mazgai su CW/RTTY skimeriais (failas `data/clusters.csv`), pirmiausia RBN serveriai, po to Italijos mazgai, Europos mazgai ir likęs pasaulis. Šalia pavadinimo nurodytas skimerio tipas. Arba pasirinkite vieną iš dviejų **indirizzi tuoi** (savų adresų; host:prievadas). Su **Connetti all'avvio** (Prisijungti paleidžiant) programa prisijungia jūsų šaukiniu; pagal numatytuosius nustatymus išjungta.
+
+| Veikla | Rekomenduojamas mazgas |
+|---|---|
+| CW varžybos | artimas mazgas su CW skimeriu |
+| RTTY varžybos | `telnet.reversebeacon.net:7000` arba klasteris su įjungtu RTTY (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+Varžybų metu RBN srautas siekia šimtus spotų per minutę: geriau artimas mazgas su filtrais serverio pusėje. Filtrų komandos pateiktos `docs/CLUSTER.md`.
+
+### Bandmap
+
+Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono paskutinių 30 minučių spotus (ne daugiau kaip 120), surikiuotus pagal dažnį:
+
+- daugikliai geltonai, nauji žydrai, pakartotiniai pilkai perbraukti; būsena perskaičiuojama pagal žurnalą po kiekvieno pakeitimo;
+- spotai iš varžybose nenaudojamų diapazonų nepriimami; spotai varžybose nenaudojamais režimais nerodomi (režimas yra spote nurodytas, kitu atveju nustatomas pagal dažnį);
+- **spustelėjimas** ant spoto: QSY, šaukinys į lauką ir perjungimas į S&P, kaip N1MM;
+- **Ctrl+↑ / Ctrl+↓**: ankstesnis arba kitas spotas diapazone, praleidžiant pakartotinius.
+
+Be klasterio skydelyje rašoma «Cluster non collegato: Impostazioni › Rete.» (Klasteris neprijungtas: Nustatymai › Tinklas.).
+
+**Spoto siuntimas.** Makrokomanda `{SPOT}` (numatytoji CW F10) siunčia `DX frequenza nominativo` (DX dažnis šaukinys) lauke esančiam šaukiniui.
+
+## 12. Keli operatoriai
+
+Kelios YA-CONTEST kopijos tinkle dalijasi žurnalu, su siuntimo interlock. Nustatoma **Impostazioni › Rete…** (Nustatymai › Tinklas…), skiltyje **Multi-operatore (più PC in rete)** (Keli operatoriai, keli kompiuteriai tinkle).
+
+1. Visos darbo vietos atidaro tas pačias varžybas.
+2. Vienoje darbo vietoje: **Collega più postazioni** (Sujungti kelias darbo vietas) įjungta, **Questa postazione** (Ši darbo vieta) = principale (pagrindinė).
+3. Kitose: secondaria (antrinė), su **Indirizzo della principale** (Pagrindinės darbo vietos adresas; pvz., 192.168.1.10).
+4. **Nome della postazione** (Darbo vietos pavadinimas) kiekvienoje skirtingas (pvz., RUN1, MULT; tuščias = kompiuterio pavadinimas).
+5. Visose tas pats **Porta TCP** (TCP prievadas; numatytasis 12070) ir tas pats **Parola segreta** (Slaptažodis).
+6. **Trasmettitore** (Siųstuvas): 1 (run) arba 2 (mult / TX2).
+
+Kiekvienos darbo vietos QSO patenka į kitų žurnalą; taip pat ir pakeitimai bei ištrynimai. Jau užpildytas žurnalas pradedamas pirmuoju sinchronizavimu. Ryšio būsena ir gauti pokalbio pranešimai rodomi apatinėje juostoje. Šalia žurnalo yra failas `.multiop.json` su bendrinimo būsena.
+
+### Siuntimo taisyklės
+
+Kai **Regole di trasmissione** (Siuntimo taisyklės) nustatyta «Automatica (dal contest e dalla categoria)» (Automatinės, pagal varžybas ir kategoriją), taisyklės imamos iš atidarytų varžybų nuostatų ir kategorijos (4 skyrius):
+
+| Kategorija | Varžybos | Taisyklės |
+|---|---|---|
+| single-op | visos | Multi-Single (10 minučių): vienu metu vienas signalas |
+| MULTI-OP, LIMITED arba UNLIMITED | visos | be apribojimų (multi-multi): po vieną signalą diapazone |
+| MULTI-OP, TWO | CQ WW, CQ WPX | varžybų Multi-Two: du signalai skirtinguose diapazonuose, 8 diapazono keitimai per laikrodžio valandą kiekvienam siųstuvui |
+| MULTI-OP, TWO | kitos | bendroji Multi-Two (8 keitimai/val. kiekvienam TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single su mult stotimi kitame diapazone tik naujiems daugikliams, 10 minučių taisyklė |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | vienu metu vienas signalas, 10 minučių diapazone, be mult stoties |
+| MULTI-OP, ONE | WW Digi | vienu metu vienas signalas, ne daugiau kaip 8 diapazono keitimai per valandą |
+| MULTI-OP, ONE | kitos | Multi-Single (10 minučių) |
+
+Langas nurodo, kuri taisyklė galioja atidarytoms varžyboms. Kiti sąrašo punktai priverstinai nustato konkrečias nuostatas.
+
+Prieš kiekvieną siuntimą (makrokomanda, balsas, TUNE, CW klaviatūra) darbo vieta prašo leidimo; jei taisyklės neleidžia, siuntimas nepradedamas, o apatinė juosta nurodo priežastį. Darbo vieta TX2 siunčia tik tada, kai dabartinis šaukinys yra naujas daugiklis, ten, kur to reikalauja taisyklė.
+
+> ⚠ Dėmesio: ARRL DX, WAE, All Asian ir WW Digi taisyklės kode pažymėtos kaip tikrintinos pagal galiojančius nuostatus.
+
+## 13. Tinklas: Club Log, QRZ, rezultatas internete, WSJT-X
+
+Viskas lange **Impostazioni › Rete…** (Nustatymai › Tinklas…); paspaudus OK ryšiai paleidžiami iš naujo.
+
+### Kitos programos (UDP)
+
+**Messaggi UDP come N1MM** (UDP pranešimai kaip N1MM; numatytasis įjungta, į 127.0.0.1:12060): contactinfo po kiekvieno QSO, RadioInfo kas sekundę, spotai. Naudojami tokioms programoms kaip HamContestMap, sukimo įrenginiams ir statistikai.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (numatytasis išjungta, prievadas 2237): dekodavimai rodomi Testo ricevuto (Priimtas tekstas), WSJT-X įrašyti QSO savaime patenka į žurnalą («Registrato da …», Įrašė …), su dekoduotu lokatoriumi, jei kontroliniame numeryje jo nėra; tas pats QSO, atėjęs du kartus, atmetamas. Režimas seka WSJT-X. Jei prievadą jau naudoja kita programa (JTAlert, GridTracker, kita žurnalo programa), naudokite **Indirizzo multicast** (Multicast adresas) 224.0.0.1, tą patį ir WSJT-X (Settings › Reporting › UDP Server): taip gauna visos.
+
+### Rezultatas internete
+
+**Invia il punteggio** (Siųsti rezultatą) kas n minučių (numatytasis 5, nuo 2 iki 60) siunčia rezultatą nurodytiems serveriams, po vieną eilutėje (numatytasis contestonlinescore.com). Reikia šaukinio ir kategorijos.
+
+### Atsarginė kopija
+
+**Cartella di copia (anche cloud)** (Kopijų aplankas, gali būti debesyje): pavyzdžiui, OneDrive arba Dropbox aplankas. Žurnalas kopijuojamas kas 10 QSO ir kas 10 minučių.
+
+### Club Log
+
+Su **Invia i QSO a Club Log** (Siųsti QSO į Club Log) kiekvienas ką tik įrašytas QSO siunčiamas į clublog.org varžybose **DXpedition**; su **Anche nei contest** (Ir varžybose) – visose varžybose. Nesant tinklo QSO lieka eilėje ir išsiunčiami, kai tinklas atsiranda. Reikia **E-mail**, **Password** (Slaptažodis; geriau Club Log «Application Password»), **Nominativo del log** (Žurnalo šaukinys; tuščias = stoties šaukinys) ir **Chiave API** (API raktas), kurį Club Log suteikia paprašius per savo pagalbos tarnybą.
+
+**Impostazioni › Invia tutto il log a Club Log** (Nustatymai › Siųsti visą žurnalą į Club Log) siunčia visą žurnalą vienu failu: pirmajam siuntimui arba po ilgo tinklo nebuvimo.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Ieškoti šaukinių QRZ): po trumpos rašymo pertraukos po lauku rodomas vardas, miestas, lokatorius, QSL manager ir LoTW. Pilni duomenys – su QRZ XML prenumerata; be jos – tik dalis. **Invia i QSO al logbook QRZ** (Siųsti QSO į QRZ logbook; DXpedition arba ir varžybose) su **Chiave API del logbook** (Logbook API raktas), kuris nukopijuojamas iš logbook nustatymų qrz.com svetainėje.
+
+> ℹ Pastaba: Varžybose, kuriose draudžiamos šaukinių duomenų bazės (WRTC), check partial naudoja tik jau dirbtus šaukinius, o N+1 ir QRZ išjungti.
+
+## 14. Eksportas ir žurnalo siuntimas
+
+Meniu **File** (Failas):
+
+| Punktas | Failas |
+|---|---|
+| Esporta Cabrillo… (Eksportuoti Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 su varžybų antrašte ir kategorija, deklaruotu rezultatu ir QTC |
+| Esporta ADIF… (Eksportuoti ADIF…) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (Eksportuoti EDI) | po vieną failą `NOMINATIVO_banda.edi` kiekvienam diapazonui (REG1TEST), jūsų pasirinktame aplanke |
+| Esporta CSV (Excel)… (Eksportuoti CSV) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL etiketės, CSV spausdinimui) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Rezultato suvestinė…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, taškai ir daugikliai pagal diapazonus, pakartotiniai, QTC, ODX, rezultatas |
+
+Cabrillo ypatumai pagal nuostatus:
+
+- LOCATION: JAV ir Kanadai valstija arba sekcija, kitiems «DX»; ARI Sezioni ir 40/80 – ASC kodas (arba NM);
+- RST kontroliniame numeryje tik tada, jei jį numato varžybos;
+- gautas eilės numeris trimis skaitmenimis («7» → «007»);
+- IOTA nuorodos su brūkšneliu (EU-031) varžybose su IOTA lauku;
+- siųstuvo stulpelis WRTC ir multi-two;
+- CQ WW RTTY: «DX» stotims už JAV ir Kanados ribų; IOTA: CATEGORY-DXPEDITION.
+
+**Importas.** **File › Importa Cabrillo/ADIF…** (Failas › Importuoti Cabrillo/ADIF…) prideda QSO prie atidarytų varžybų, praleisdamas jau esamus (tas pats šaukinys, diapazonas, režimas ir laikas). **File › Importa definizione N1MM (.udc)…** (Failas › Importuoti N1MM aprašą) prideda varžybas (išsaugomos profilio aplanke `contest`): patikrinkite taškus ir daugiklius, UDC aprašo ne viską.
+
+Žurnalas organizatoriui siunčiamas per jo svetainę arba el. paštu, su eksportuotu Cabrillo (arba EDI) failu.
+
+## 15. Nustatymai, po vieną langą
+
+### Stazione (Stotis)
+
+| Laukelis | Ką daro |
+|---|---|
+| Nominativo (Šaukinys) | jūsų šaukinys |
+| Locatore (6 caratteri) (Lokatorius, 6 simboliai) | atstumams, azimutui ir VHF varžyboms |
+| Zona CQ, Zona ITU (CQ zona, ITU zona) | nustatomos pagal šaukinį (cty.dat) po kiekvieno pakeitimo; keiskite jas tik dirbdami iš kitos zonos |
+| Sezione / stato (ARRL, RAC…) (Sekcija / valstija) | JAV ir Kanadai valstija arba sekcija; visiems kitiems «DX», įrašomas savaime |
+| Provincia (Provincija) | Italijos provincijos santrumpa (pvz., NA): ARI DX, 40/80, Italijos varžybos |
+| Codice ASC Sezione ARI (ARI sekcijos ASC kodas) | pvz., C08: įrašomas į LOCATION lauką ARI Sezioni ir 40/80 varžybose; tuščias = ne narys (NM) |
+| Club e numero socio (Klubas ir nario numeris) | klubų varžyboms (pvz., INORC 123, MF 456); tuščias = eilės numeris |
+| Riferimento IOTA (IOTA nuoroda) | tik jei dirbate iš salos (pvz., EU-031) |
+| Potenza (W) (Galia) | |
+| Antenna (Antena) | |
+
+Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
+
+### Radio, keyer e audio (Transiveris, manipuliatorius ir garsas)
+
+**Radio (CAT con Hamlib)** (Transiveris, CAT su Hamlib)
+
+| Laukelis | Numatytasis | Ką daro |
+|---|---|---|
+| Collegamento (Ryšys) | nessuna radio (be transiverio) | 10 skyrius |
+| Radio (Transiveris) | | modelis iš Hamlib sąrašo |
+| Porta COM del CAT (CAT COM prievadas) | | tik COM/USB prievadui |
+| Indirizzo IP della radio (Transiverio IP adresas) | | tik LAN tinklui |
+| Porta di rete (Tinklo prievadas) | 0 | 0 = standartinis (Icom 50001, Kenwood 60000) |
+| Utente della radio (Transiverio naudotojas) | | Icom: naudotojas iš transiverio meniu Tinklas; Kenwood: administratorius arba KNS naudotojas |
+| Password della radio (Transiverio slaptažodis) | | |
+| Audio dalla rete (Garsas iš tinklo) | išjungta | garso priėmimas ir siuntimas per LAN |
+| Account Kenwood (Kenwood paskyra) | administratorius | nepažymėta = registruotas KNS naudotojas (TS-990S turi tik vieną paskyrą) |
+| Velocità (Greitis) | 19200 | CAT prievado bodai |
+| Porta condivisa (ponte interno) (Bendras prievadas, vidinis tiltas) | įjungta | būtina, kai CAT, PTT ir manipuliavimas yra tame pačiame prievade |
+| Indirizzo rigctld (rigctld adresas) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Hamlib aplankas) | tuščias | tuščias = libhamlib programos aplanke ir standartiniuose keliuose |
+
+**Trasmissione** (Siuntimas)
+
+| Laukelis | Numatytasis | Ką daro |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (PTT → CW delsa) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (PTT → RTTY delsa) | 150 | 0–2000 |
+| Coda del PTT (ms) (PTT uodega) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (PTT prievadas) | tuščias | 10 skyrius |
+| Manipolazione CW (CW manipuliavimas) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (CW / Winkeyer prievadas) | tuščias | tuščias = CAT prievadas |
+| Velocità CW (WPM) (CW greitis) | 28 | 10–60; vėliau keičiamas PgUp/PgDn |
+| Peso del CW (CW svoris) | 50 | 25–75 |
+| Audio e PTT via TCI (Garsas ir PTT per TCI) | išjungta | SunSDR / ExpertSDR: balso pranešimai, AFSK ir TUNE RTTY režime per TCI, įskaitant PTT |
+| Indirizzo TCI (host:porta) (TCI adresas, host:prievadas) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE, sekundės) | 5 | 1–60 |
+| Numeri tagliati in CW (Sutrumpinti skaičiai CW) | solo 5NN | «solo 5NN» (tik 5NN), «5NN, 0 → T», «5NN, 0 → T, 9 → N» siunčiamame eilės numeryje (pvz., 001 → TT1) |
+| Trasmissione RTTY (RTTY siuntimas) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (FSK prievadas) | tuščias | 8 skyrius |
+| Tono mark (Hz) (Mark tonas) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (CW priėmimas)
+
+| Laukelis | Numatytasis | Ką daro |
+|---|---|---|
+| Decodificatore CW (CW dekoderis) | įjungta | CW tekstas iš garso įėjimo |
+| DeepCW | įjungta, kur yra | pilkas, jei nėra modelio arba ONNX Runtime (Windows 7 paketas) |
+| Numeri abbreviati (Sutrumpinti skaičiai) | įjungta | gautame eilės numeryje N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (Transiverio CW filtras) | 500 | transiverio filtro plotis: dekoderis ieško ten, o krioklys jį rodo |
+| Pitch CW (Hz) | 600 | transiveryje nustatytas priimamo CW tonas |
+
+**Audio** (Garsas): **Ingresso (dalla radio)** (Įėjimas, iš transiverio) ir **Uscita (verso la radio)** (Išėjimas, į transiverį), pagal numatytuosius nustatymus – numatytosios garso plokštės.
+
+**Schermo** (Ekranas): **Disegno software** (Programinis piešimas) – kai su senomis vaizdo tvarkyklėmis langas juodas, mirga arba stringa; galioja nuo kito paleidimo.
+
+**Amplificatore** (Stiprintuvas): Modello (Modelis), Porta COM dell'ampli (Stiprintuvo COM prievadas), Velocità (Greitis; 0 = modelio standartas), Indirizzo IP (IP adresas; tinklo stiprintuvas; tuščias = COM prievadas), Porta di rete (Tinklo prievadas; 0 = standartinis), Banda automatica (Automatinis diapazonas; numatytasis įjungta).
+
+**Rotore** (Sukimo įrenginys): Tipo (Tipas), Modello Hamlib rotore (Hamlib sukimo įrenginio modelis), Porta rotore (Sukimo įrenginio prievadas), Indirizzo UDP (UDP adresas; numatytasis 127.0.0.1:12000).
+
+### Rete (Tinklas)
+
+| Skiltis | Laukeliai |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (sąrašas arba savas adresas), Indirizzo tuo n. 1 e n. 2 (Jūsų adresas Nr. 1 ir Nr. 2), Connetti all'avvio (Prisijungti paleidžiant) |
+| Altri programmi (Kitos programos) | Messaggi UDP come N1MM e Destinazione (UDP pranešimai kaip N1MM ir Paskirtis); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP prievadas), Indirizzo multicast (Multicast adresas) |
+| Punteggio online (Rezultatas internete) | Invia il punteggio (Siųsti rezultatą), Ogni (minuti) (Kas, minutės), Server (uno per riga) (Serveris, po vieną eilutėje) |
+| Backup (Atsarginė kopija) | Cartella di copia (Kopijų aplankas) |
+| Club Log | Invia i QSO (Siųsti QSO), Anche nei contest (Ir varžybose), E-mail, Password (Slaptažodis), Nominativo del log (Žurnalo šaukinys), Chiave API (API raktas) |
+| QRZ.com | Cerca i nominativi (Ieškoti šaukinių), Utente (Naudotojas), Password (Slaptažodis), Invia i QSO al logbook (Siųsti QSO į logbook), Anche nei contest (Ir varžybose), Chiave API del logbook (Logbook API raktas) |
+| Multi-operatore (Keli operatoriai) | Collega più postazioni (Sujungti kelias darbo vietas), Questa postazione (Ši darbo vieta), Nome (Pavadinimas), Indirizzo della principale (Pagrindinės darbo vietos adresas), Porta TCP (TCP prievadas), Parola segreta (Slaptažodis), Regole di trasmissione (Siuntimo taisyklės), Trasmettitore (Siųstuvas) |
+
+Reikšmės paaiškintos 11, 12 ir 13 skyriuose.
+
+### Macro e messaggi vocali (Makrokomandos ir balso pranešimai)
+
+Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; po 12 eilučių; RTTY skiltyje dar ir **A capo automatico**, Automatinė nauja eilutė) bei **Fonia (SSB)** (Telefonija): 6 ir 9 skyriai. Langas atidaromas ir dešiniuoju spustelėjimu ant F mygtuko.
+
+### Tiesioginiai meniu Impostazioni (Nustatymai) punktai
+
+| Punktas | Ką daro |
+|---|---|
+| Invio: … — cambia (Enter: … — keisti) | ESM ↔ CT/QARTest stilius |
+| Righe del log: … — cambia (Žurnalo eilutės: … — keisti) | visos, paskutinės 5, 10, 15, 20 |
+| Tema chiaro / scuro (Šviesi / tamsi tema) | pakeičia temą |
+| Scarica cty.dat e MASTER.SCP aggiornati (Atsisiųsti atnaujintus cty.dat ir MASTER.SCP) | 2 skyrius |
+| Invia tutto il log a Club Log (Siųsti visą žurnalą į Club Log) | 13 skyrius |
+| Apri cartella banche dati… (Atidaryti duomenų bazių aplanką…) | aplankas `dati` |
+| Apri cartella messaggi vocali… (Atidaryti balso pranešimų aplanką…) | aplankas `voce` |
+| Apri cartella dei log (Atidaryti žurnalų aplanką) | aplankas `log` |
+
+## 16. Spartieji klavišai
+
+| Klavišas | Ką daro |
+|---|---|
+| Enter | ESM arba įrašymas CT stiliumi (5 skyrius); spustelėjus žurnalą grįžta į šaukinio lauką |
+| Ctrl+Enter | įrašo, net jei laukas nepraeina patikros |
+| Tarpas, Tab | kitas laukas (praleidžia jau užpildytą RST) |
+| Shift+Tab | ankstesnis laukas |
+| Ins | jo šaukinys + kontrolinis numeris (telefonijoje F5 + F2) |
+| + | CT stilius: F3 (TU) ir įrašyti |
+| F1–F12 | CW/RTTY makrokomandos arba balso pranešimai |
+| Esc | sustabdo siuntimą (taip pat TUNE ir balso pranešimų eilę), kad ir kur būtų fokusas |
+| Alt+W | išvalo įvedimo eilutę |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | atšaukia paskutinį žurnalo pakeitimą |
+| Ctrl+Z | QTC režimas (tik varžybose su QTC) |
+| Ctrl+K, Alt+K | CW režime CW klaviatūra; RTTY režime laisvo teksto skydelis |
+| Ctrl+↑ / Ctrl+↓ | ankstesnis / kitas nepakartotinis spotas (perjungia į S&P) |
+| PgUp / PgDn | CW greitis ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | sukimo įrenginys į stotį |
+| Alt+Shift+L | sukimo įrenginys, ilgasis kelias |
+| Del (žurnale) | ištrina pažymėtą QSO |
+| Ctrl+F1 | sparčiųjų klavišų langas (taip pat **Aiuto › Tasti rapidi**, Pagalba › Spartieji klavišai) |
+
+| Pelė | Kur | Ką daro |
+|---|---|---|
+| spustelėjimas / dešinysis spustelėjimas | režimo mygtukas | kitas režimas / visi režimai |
+| dešinysis spustelėjimas | F mygtukas | atidaro to klavišo makrokomandą |
+| spustelėjimas | diapazonas juostoje | QSY į tą diapazoną |
+| spustelėjimas / Ctrl+spustelėjimas | stiprintuvo būsena | OPER/STBY / aliarmų atstatymas |
+| dvigubas spustelėjimas | žurnalo eilutė | keičia QSO |
+| spustelėjimas | šaukinys Check partial | į šaukinio lauką |
+| spustelėjimas | spotas | QSY, šaukinys, S&P |
+| spustelėjimas / Shift+spustelėjimas / dešinysis spustelėjimas | Testo ricevuto (Priimtas tekstas) | šaukinys / kontrolinis numeris / raidės ↔ skaitmenys |
+| spustelėjimas, ratukas | kriokliai | 7 ir 8 skyriai |
+
+## 17. Nuostatai: mėnesinė patikra ir įtrauktos varžybos
+
+### Įtrauktos varžybos
+
+Aprašai – tai 303 JSON failai aplanke `data/contests/`; visas sąrašas su Cabrillo kodu, režimais ir taisyklių būsena pateiktas `docs/CONTEST.md`. Kiekvienas aprašas paremtas oficialiais nuostatais; pažymėtus «da verificare» (reikia patikrinti; apie penkiasdešimt) prieš varžybas reikia palyginti su nuostatais. Leidžiamų reikšmių sąrašai (provincijos, valstijos, sekcijos, apskritys…) yra aplanke `data/lists/`; į tą patį aplanką galima pridėti N1MM `.sec` ir QARTest `.mlt` failus.
+
+### Mėnesinė patikra
+
+Kartą per mėnesį, praėjus dviem minutėms po paleidimo ir netrukdydama, programa atsisiunčia oficialius nuostatų puslapius (301 varžybos turi adresą) ir palygina juos su ankstesniu kartu. Pirmoji patikra tik užfiksuoja pradinę būseną.
+
+- **Aiuto › Controlla adesso i regolamenti** (Pagalba › Tikrinti nuostatus dabar): patikra iš karto (kelios minutės).
+- **Aiuto › Regolamenti cambiati…** (Pagalba › Pasikeitę nuostatai…): paskutinės patikros data ir varžybos, kurių puslapis pasikeitė; spustelėjus eilutę atidaromas oficialus puslapis. Iš naujo patikrinkite nuostatus ir, jei reikia, taškus bei daugiklius.
+
+Jei yra pasikeitusių nuostatų, apie tai praneša pranešimas apatinėje juostoje.
+
+## 18. Problemos ir diagnostikos failai
+
+### Klaidos
+
+Klaidos rašomos į `errori.log` profilio aplanke `diagnosi` (**Aiuto › Apri cartella della diagnosi**, Pagalba › Atidaryti diagnostikos aplanką). Viršijus 2 MB failas tampa `errori.log.1` ir atidaromas naujas.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pagalba › Sukurti diagnostikos failą, siųsti kūrėjui…) jūsų pasirinktoje vietoje išsaugo zip archyvą, kuriame yra:
+
+- `sistema.txt`: versija, sistema, procesoriai, AVX2, garsas, DeepRTTY, DeepCW, varžybos, QSO, duomenų bazės, transiveris;
+- `errori.log` (ir `errori.log.1`);
+- `impostazioni-senza-password.json`: nustatymai be slaptažodžių, raktų, el. pašto adresų, naudotojų ir adresų.
+
+Niekas nesiunčiama savaime: zip archyvą, jei norite, siunčiate jūs.
+
+### Dažnos problemos
+
+| Problema | Ką daryti |
+|---|---|
+| «Hamlib non trovata» (Hamlib nerasta) | Windows: Hamlib yra pakete; Linux: įdiekite `libhamlib4`; macOS: Hamlib iš Homebrew; arba įrašykite **Cartella di Hamlib** (Hamlib aplankas) |
+| «La porta del CAT è aperta da Hamlib» (CAT prievadą atidarė Hamlib) | įjunkite **Porta condivisa (ponte interno)** (Bendras prievadas, vidinis tiltas), kad galėtumėte naudoti DTR/RTS tame pačiame prievade |
+| Linux sistemoje neatsidaro nuoseklusis prievadas | pridėkite naudotoją į grupę `dialout` |
+| RTTY FSK režimu nesiunčia | patikrinkite FSK prievadą ir liniją arba pasirinkite AFSK |
+| «WSJT-X non collegato» (WSJT-X neprijungtas) | prievadą 2237 naudoja kita programa: naudokite multicast adresą 224.0.0.1 |
+| CW dekoderis nepasiekiamas | garso įėjimas gali būti užimtas: programa bando 5 kartus; patikrinkite garso **Ingresso** (Įėjimas) |
+| juodas langas, mirgėjimas, strigimas | **Disegno software** (Programinis piešimas) lange Radio, keyer e audio; arba paleiskite su `--render=software` (arba `--render=wgl` OpenGL) |
+| kompiuteris lėtas su dekoderiu C | lengvasis režimas įsijungia savaime kompiuteriuose be AVX2 su 1–2 procesoriais; kintamasis `YA_DEEPRTTY=low` jį priverstinai įjungia, `full` išjungia |
+| «Nessuna banca dati» (Nėra duomenų bazės) | nukopijuokite Master.dta, MASTER.SCP arba call history į aplanką `dati` arba atsisiųskite MASTER.SCP per meniu |
+| «Cluster non collegato» (Klasteris neprijungtas) | pasirinkite mazgą ir įjunkite **Connetti all'avvio** (Prisijungti paleidžiant); lange Stazione reikia šaukinio |
+
+### Bandymai be transiverio
+
+Aplinkos kintamieji `YA_RTTY_WAV` ir `YA_CW_WAV` su WAV failo keliu atstoja transiverio garsą realiuoju laiku ir kartojant: jie skirti RTTY ir CW dekoderiams išbandyti be transiverio.
+
+## 19. Licencija ir padėkos
+
+YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba vėlesnė (failas `LICENSE`). Jokių garantijų. Autorius: IC8TEM.
+
+| Dalis | Padėkos |
+|---|---|
+| RTTY variklis | OK2ZAW IonoTTY (GPL-3) |
+| Dekoderis C | e04 DeepRTTY, vykdomas kaip IonoSpotter |
+| CW dekoderis ir krioklys | IZ0JNY CWKey (GPL-3), kartu kūrė IC8TEM; paletė iš IC8TEM IP-TRX-CTRL |
+| DeepCW | e04 tinklas (deepcw-engine, MIT), į C# perkėlė IZ0JNY, su ONNX Runtime (MIT, Microsoft) |
+| CAT ir sukimo įrenginiai | Hamlib (LGPL-2.1) |
+| Sukimo įrenginiai ir CALL3 | idėjos ir tvarkyklės iš IC8TEM YA-ROT |
+| Icom per tinklą | perkelta iš wfview (GPL-3), kuris savo ruožtu paremtas kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Italab | iš IC8TEM PC Controller 1K |
+| Garsas | miniaudio |
+| Šalys | AD1C cty.dat (country-files.com) |
+| CQ ir ITU zonos | HB9HIL/hamradio-zones-geojson (MIT) |
+| Sąsaja | Avalonia (MIT); šriftai Inter ir Roboto Mono (SIL Open Font License) |
+| RTTY idėjos | MMTTY (AFC, ATC, krioklys), G3YYD 2Tone (raised cosine, vieno tono mute, Repeat Match) |
+| Balso pranešimai | kaip WavPTT |
+| Įkvėpimas | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Varžybų taisyklės | iš oficialių organizatorių nuostatų |
+
+**Aiuto › Informazioni e crediti** (Pagalba › Informacija ir padėkos) programoje rodo versiją ir padėkas.

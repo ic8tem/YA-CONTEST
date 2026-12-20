@@ -1,0 +1,1015 @@
+# YA-CONTEST - Manual de utilizare
+
+## 1. Ce este YA-CONTEST
+
+YA-CONTEST ("Yet Another CONTEST logger") este un logger pentru concursurile radioamatoricești HF și VHF, scris de IC8TEM. Rulează pe Windows (de la Windows 7 SP1 la Windows 11), Linux și macOS, în C# cu .NET 8 și Avalonia. Este software liber: GNU General Public License v3.0 sau ulterioară.
+
+Programul are **o singură fereastră**, care se adaptează la ecran: de la laptopul cu 1024×768 la monitorul de 1920×1080 și mai mare. În fereastră se află logul, câmpul indicativului cu schimbul de control, macro-urile F1–F12, check partial, punctajul, clusterul, harta, textul recepționat în RTTY și CW cu cascada sa (waterfall) și panoul QTC pentru WAE.
+
+Ce face, pe scurt:
+
+| Parte | Ce conține |
+|---|---|
+| Concursuri | 303 definiții de concurs în `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE cu QTC, concursuri RTTY, VHF IARU și ARI, QSO party…); se pot importa și definițiile UDC din N1MM |
+| Punctaj | în timp real: dubluri, multiplicatori, starea indicativului pe fiecare bandă, distanțe și azimut, rată, ODX |
+| Introducere | Enter ESM ca în N1MM sau stil CT/QARTest, check partial (Master.dta, MASTER.SCP), N+1, call history, locatoare, verificarea schimbului înainte de înregistrare |
+| Stație radio | CAT cu Hamlib (port COM/USB cu punte internă, sau rigctld), stații în rețea Icom și Kenwood TS-890/TS-990 cu audio LAN, PTT, TUNE |
+| CW | WinKeyer, liniile DTR/RTS, ton audio sau CW prin CAT; decodor CW cu cascadă orizontală și DeepCW; tastatură CW |
+| RTTY | recepție cu motorul IonoTTY (decodoarele A, B și C = DeepRTTY), cascadă verticală ca în MMTTY, AFC, ATC, mute pe un ton, Repeat Match; emisie AFSK sau FSK |
+| SSB | mesaje vocale WAV prelucrate ca în WavPTT (volum, filtru, compresor), voce compusă literă cu literă, TCI |
+| Periferice | amplificatoare (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotoare (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Rețea | cluster telnet cu skimmer, UDP ca în N1MM, WSJT-X/JTDX/MSHV, punctaj online, Club Log, QRZ.com, multi-operator cu interlock |
+| Exporturi | Cabrillo 3, ADIF, EDI (un fișier pe bandă), CSV, etichete QSL, rezumat; import din Cabrillo și ADIF |
+| Siguranța logului | fiecare QSO este scris imediat pe disc, anulare, copie de siguranță într-un dosar |
+
+**Credite principale.** Motor RTTY: IonoTTY de OK2ZAW (GPL-3). Decodor C: DeepRTTY de e04. Decodor CW: CWKey de IZ0JNY (GPL-3), dezvoltat împreună cu IC8TEM; DeepCW de e04 (MIT) cu ONNX Runtime. CAT și rotoare: Hamlib (LGPL). Protocoalele rotoarelor și CALL3 din YA-ROT de IC8TEM. Icom în rețea: portare din wfview. Țări: cty.dat de AD1C. Limitele zonelor CQ și ITU: HB9HIL (MIT). Interfață: Avalonia; fonturi Inter și Roboto Mono. Inspirație: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Lista completă este în capitolul 19.
+
+> ⚠ Atenție: Este o versiune de test (0.1.x). Regulile concursurilor marcate «da verificare» (de verificat) în lista concursurilor trebuie comparate cu regulamentul oficial înainte de concurs.
+
+## 2. Instalare și prima pornire
+
+### Pachete
+
+Nu trebuie instalat .NET: fiecare pachet conține deja tot ce trebuie.
+
+| Pachet | Sistem | Note |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 pe 64 de biți | Hamlib inclus, cu DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 pe 64 de biți | programul de instalare al aceluiași pachet |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 și ulterioare, 32 de biți | .NET 6, Hamlib inclus, **fără DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 și ulterioare | programul de instalare al aceluiași pachet |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux pe 64 de biți | Hamlib din pachetul `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib din Homebrew; aplicație nesemnată |
+
+Pachetele se găsesc pe pagina *Releases* a proiectului pe GitHub.
+
+**Windows.** Cu arhiva zip: dezarhivează dosarul și pornește `YA-CONTEST.exe`. Cu programul de instalare: urmează paginile (italiană, engleză sau spaniolă); poți alege pictograma de pe desktop. Programul de instalare cere drepturi de administrator, sau instalarea doar pentru tine.
+
+**Linux.** Dezarhivează și pornește `./YA-CONTEST`. Pentru stația radio este nevoie de pachetul `libhamlib4`; pentru porturile seriale utilizatorul tău trebuie să fie în grupul `dialout`.
+
+**macOS.** Dezarhivează; aplicația nu este semnată, deci sistemul cere confirmare la prima deschidere. Hamlib se instalează cu Homebrew.
+
+### Dosarele de date
+
+Setările, logurile și bazele de date nu stau în dosarul programului, ci în dosarul profilului:
+
+| Sistem | Dosarul profilului |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux și macOS | `~/.config/YA-CONTEST` |
+| Versiunea portabilă | `profilo` în dosarul programului |
+
+În dosarul profilului:
+
+| Fișier sau dosar | Conținut |
+|---|---|
+| `impostazioni.json` | toate setările |
+| `log` | logurile (`.yalog`) și textul decodat al zilei (`decodifica_AAAAMMGG.txt`) |
+| `dati` | baze de date: Master.dta, MASTER.SCP, call history, CALL3, fișiere VHF |
+| `voce` | literele și cifrele înregistrate pentru vocea compusă |
+| `WAV` | fișierele mesajelor vocale |
+| `contest` | definiții de concurs importate (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | cty.dat descărcat (are prioritate față de cel al programului) |
+| `regolamenti.json` | rezultatul ultimei verificări a regulamentelor |
+
+**Versiunea portabilă.** În pachet există fișierul `portable.txt.esempio`. Redenumește-l în `portable.txt`: din acel moment setările și logurile stau în dosarul `profilo` de lângă program, de exemplu pe un stick USB. Programul de instalare nu copiază `portable.txt`.
+
+### Prima pornire
+
+1. Dacă indicativul nu este încă setat, se deschide singură fereastra **Stazione** (Stație): scrie indicativul și locatorul (capitolul 15).
+2. **File › Nuovo contest…** (Fișier › Concurs nou…): alege concursul (capitolul 4).
+3. **Impostazioni › Radio, keyer e audio…** (Setări › Stație, keyer și audio…): conectarea stației, PTT, CW, RTTY, audio.
+4. **Impostazioni › Rete…** (Setări › Rețea…): cluster, UDP, punctaj online.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Setări › Descarcă cty.dat și MASTER.SCP actualizate).
+6. Pentru fonie: **Impostazioni › Macro e messaggi vocali…** (Setări › Macro-uri și mesaje vocale…).
+
+### Actualizarea bazelor de date
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** descarcă `cty.dat` de pe country-files.com (AD1C) și `MASTER.SCP` de pe supercheckpartial.com. Fișierele ajung în profil; programul le recitește imediat și redeschide concursul, astfel încât țările și punctele se recalculează. Un mesaj în bara de jos spune ce a fost actualizat.
+
+**Impostazioni › Apri cartella banche dati…** (Setări › Deschide dosarul bazelor de date…) deschide dosarul `dati`. Poți copia acolo manual:
+
+| Fișier | Utilizare |
+|---|---|
+| `*.dta` (Master.dta) | check partial; un nume care conține «VHF» este tratat ca bază de date VHF |
+| `*.scp` (MASTER.SCP) | check partial și N+1; decodorul C pentru RTTY îl folosește pentru a corecta indicativele |
+| `*history*.txt` | call history: schimbul deja cunoscut al indicativului. Dacă numele începe cu codul concursului (ex. `CQWWCW_history.txt`) este valabil doar pentru acel concurs |
+| `CALL3*` | locatoarele indicativelor (VHF) |
+| `*VHF*.csv` | locatoarele indicativelor (VHF) |
+| `*EME*.txt` | locatoarele stațiilor EME |
+
+Bazele de date se citesc la pornire, în fundal.
+
+## 3. Fereastra principală
+
+De sus în jos:
+
+| Zonă | Ce conține |
+|---|---|
+| Bara de meniuri | File, Modifica, Impostazioni, Aiuto (Fișier, Editare, Setări, Ajutor); în dreapta numele concursului, indicativul și ceasul UTC |
+| Banda stației | frecvența, butonul modului, RUN/S&P, TUNE, starea stației; în dreapta benzile concursului |
+| Zona panourilor | log, text recepționat, QTC, check partial, puncte, cluster, hartă |
+| Rândul de introducere | indicativ, câmpurile schimbului, trei rânduri de informații; în dreapta macro-urile F1–F12 pe 3 rânduri × 4 coloane |
+| Bara de stare | QSO, puncte, multiplicatori, QTC, ODX, rată; punctaj; amplificator; în dreapta textul emis și mesajele |
+
+### Banda stației
+
+- **Frecvența** în kHz, citită din stație.
+- **Butonul modului**. Clic: modul următor dintre cele ale concursului. Clic dreapta: toate modurile (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un mod pe care regulamentul nu îl prevede este marcat «non previsto dal regolamento: QSO a 0 punti» (neprevăzut în regulament: QSO cu 0 puncte).
+- **RUN / S&P**. Clic: trece de la unul la celălalt (și Alt+U). În RUN butonul este galben.
+- **TUNE**: purtătoare pentru acord (capitolul 10). În timpul acordului butonul își schimbă culoarea și numără secundele.
+- **Starea stației**: numele stației și starea conexiunii, split, RIT, keyerul și viteza CW, azimutul rotorului, eventualele erori RTTY.
+- **Benzile concursului** (în dreapta, cel mult 10). Banda folosită este evidențiată; pentru indicativul pe care îl scrii celelalte benzi sunt colorate: multiplicator, nou, dublură (tăiat). Clic pe o bandă: QSY pe ultima frecvență folosită pe acea bandă în modul curent, altfel pe o frecvență tipică.
+
+### Bara de stare
+
+În stânga: `QSO`, `Punti` (puncte), `Molt.` (multiplicatori), `QTC`, `ODX` (VHF), `Rate` (rată) pe ultimele 10 QSO-uri; apoi punctajul cu cifre mari și starea amplificatorului. În dreapta: textul ultimei emisii (`TX: …` sau `▶ F1 …` în fonie) și mesajele programului, care dispar după 8 secunde.
+
+### Aranjare automată
+
+Cu **Impostazioni › Disposizione pannelli…** (Setări › Aranjarea panourilor…) pe «automatica» (automată, implicit) aranjarea depinde de lățimea ferestrei, împărțită la mărimea aleasă în Caratteri e dimensione (Fonturi și mărime):
+
+| Lățime | Aranjare |
+|---|---|
+| sub 1200 px (compactă) | logul în stânga, dedesubt textul recepționat în modurile digitale; în dreapta file: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Puncte, Cluster, Hartă) |
+| 1200–1700 px (medie) | log, Check partial fix, file (Mappa în concursurile VHF, QTC, Punti, Cluster) |
+| peste 1700 px (lată) | în stânga Clusterul (în concursurile VHF Mappa, lată); la mijloc logul, cu textul recepționat și QTC alăturate dedesubt; în dreapta Check sus și filele jos |
+
+Panoul **Testo ricevuto** (Text recepționat) apare doar în modurile digitale (RTTY, PSK, FT8, FT4) și în CW cu decodorul pornit. Panoul **QTC** apare doar în concursurile cu QTC (WAE). În concursurile cu locatoare harta este cea a locatoarelor.
+
+**Rândurile logului.** **Impostazioni › Righe del log: … — cambia** (Setări › Rânduri în log: … — schimbă) trece pe rând prin toate, ultimele 5, 10, 15, 20. Cu un număr, logul ia înălțimea acelor rânduri, iar restul spațiului merge la textul recepționat și la cascadă.
+
+### Aranjare personalizată pe zone
+
+În **Impostazioni › Disposizione pannelli…** bifează **Personalizzata** (Personalizată) și alege o zonă pentru fiecare panou:
+
+| Zonă | Poziție |
+|---|---|
+| Sinistra (Stânga) | coloana din stânga |
+| Centro (Centru) | partea de sus a centrului |
+| Centro in basso (Centru jos) | partea de jos a centrului |
+| Destra in alto (Dreapta sus) | coloana din dreapta, sus |
+| Destra in basso (Dreapta jos) | coloana din dreapta, jos |
+| Nascosto (Ascuns) | panoul nu se vede |
+
+| Panou | Zona implicită |
+|---|---|
+| Log | Centro |
+| Testo RTTY/CW (Text RTTY/CW) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (Puncte) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (Hartă) | Destra in basso |
+
+Mai multe panouri în aceeași zonă devin file. O zonă goală dispare; fără centru, ultima coloană ia restul spațiului. Separatoarele dintre zone se trag cu mouse-ul, iar dimensiunile se păstrează de la o pornire la alta. **Ripristina le zone di serie** (Restabilește zonele implicite) readuce tabelul de mai sus.
+
+> ℹ Notă: Dacă ai pus QTC pe «Nascosto», Ctrl+Z în WAE îl readuce în zona sa implicită.
+
+### Fonturi și mărime
+
+**Impostazioni › Caratteri e dimensione…** (Setări › Fonturi și mărime…):
+
+| Casetă | Ce face |
+|---|---|
+| Interfaccia (Interfață) | fontul pentru meniuri, panouri, butoane și ferestre. Implicit Inter (inclus, zero tăiat); sau un font al sistemului |
+| Spaziatura fissa (Spațiere fixă) | fontul pentru indicative, câmpurile schimbului, log, text recepționat. Implicit Roboto Mono (inclus, zero tăiat) |
+| Dimensione (Mărime) | 80, 90, 100, 110, 125, 140, 160 %: mărește sau micșorează toată fereastra, inclusiv textul |
+| Anteprima (Previzualizare) | un rând de probă cu fontul cu spațiere fixă |
+
+Fontul interfeței se aplică complet de la următoarea pornire; mărimea și spațierea fixă imediat (unele câmpuri de la următoarea pornire).
+
+**Tema chiaro / scuro** (Temă deschisă / întunecată, meniul Impostazioni) schimbă imediat culorile; implicit tema este întunecată.
+
+### Panourile
+
+**Log.** Coloane: UTC, Banda, Modo, Nominativo (Bandă, Mod, Indicativ; cu «(dupe)» pentru dubluri), Inviato (Trimis), apoi câte un câmp recepționat pe coloană cu etichetele concursului, Pt (puncte) și Molt. (multiplicatori noi; «×2», «×3» dacă QSO-ul aduce mai mulți). Dublu clic pe un rând: editarea QSO-ului. Del: șterge QSO-ul selectat. După un clic pe log este suficient să scrii: literele, cifrele și Enter revin în câmpul indicativului.
+
+**Check partial.** Patru grupuri: indicativele din MASTER.SCP/Master.dta care conțin ce scrii (cel identic colorat), **N+1** (indicative care diferă printr-un semn, ordonate după eroarea tipică a modului), **Nel log** (În log; ultimele QSO-uri cu indicative asemănătoare; în gri cele de pe banda curentă), **Call history / locatore** (Call history / locator). Clic pe un indicativ: trece în câmpul indicativului.
+
+**Punteggio** (Punctaj). Tabel pe benzi cu QSO, puncte și câte o coloană pentru fiecare tip de multiplicator, apoi totalurile, punctajul, formula, dublurile, rata pe ultimele 10 și 100 de QSO-uri și durata.
+
+**Bandmap e cluster** (Bandmap și cluster). Spoturile de pe banda curentă din ultimele 30 de minute, în ordinea frecvenței (capitolul 11).
+
+**Mappa** (Hartă). Trei vederi, din meniul derulant al panoului: **Locatori (VHF)** (Locatoare), **Zone CQ** (Zone CQ), **Zone ITU** (Zone ITU). Vederea inițială depinde de concurs.
+
+- Locatoare: pătratele lucrate în verde, cercuri la 250, 500, 750 și 1000 km, o linie pentru fiecare QSO (cea mai lungă, ODX, în galben), sectorul rotorului, stația căutată ca pătrățel violet, ODX scris jos. Este nevoie de locatorul tău în Stazione (Stație).
+- Zone: planiglob cu zonele lucrate în verde și zona indicativului curent în galben; jos «zone lavorate: n/40» (zone lucrate; sau n/90).
+
+## 4. Deschiderea unui concurs și antetul Cabrillo
+
+### Concurs nou
+
+**File › Nuovo contest…** (Fișier › Concurs nou…) deschide lista concursurilor. În caseta **Cerca** (Caută) scrie o parte din nume sau din codul Cabrillo. Fiecare rând arată numele, codul Cabrillo, modurile, perioada și versiunea regulamentului. **Apri** (Deschide) sau dublu clic: se deschide concursul cu un log nou, `CODICE_AAAAMMGG_HHMM.yalog` în dosarul logurilor.
+
+La pornire programul redeschide ultimul concurs și ultimul log. Dacă se deschide un concurs fără un log indicat, fișierul este `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (Fișier › Deschide log…) deschide un log `.yalog` existent; concursul se deduce din numele fișierului (partea dinaintea primului «_»).
+
+Când deschizi un concurs:
+
+- dacă modul curent nu este printre cele ale concursului, se trece pe primul mod al concursului;
+- dacă banda nu face parte din concurs, se trece pe o bandă a concursului;
+- câmpurile schimbului și coloanele logului urmează regulamentul;
+- datele antetului și categoria revin la cele salvate pentru acel concurs.
+
+### Fișierul logului
+
+Logul `.yalog` este un fișier text în care doar se adaugă: fiecare introducere, modificare, ștergere și QTC este un rând scris imediat pe disc. Dacă PC-ul se oprește, se pierde cel mult QSO-ul în curs; un rând rămas la jumătate după un crash este sărit la recitire. **Impostazioni › Apri cartella dei log** (Setări › Deschide dosarul logurilor) deschide dosarul.
+
+### Datele și categoria acestui concurs
+
+**Impostazioni › Dati e categoria di questo contest…** (Setări › Datele și categoria acestui concurs…) conține antetul pentru Cabrillo, EDI și punctajul online. Fiecare concurs are propriile valori; prima dată pornește de la cele în uz.
+
+| Casetă | Ce face |
+|---|---|
+| Nome, Email, Club (Nume, Email, Club) | antetul logului |
+| Operatori (multi-op) (Operatori) | indicativele operatorilor |
+| Operatore (Operator) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Asistență) | NON-ASSISTED, ASSISTED (dacă folosești cluster, RBN sau skimmer) |
+| Banda (Bandă) | ALL sau o singură bandă (și VHF/UHF/SHF, ex. 20M, 2M, 432) |
+| Potenza (Putere) | HIGH, LOW, QRP (limitele sunt în regulament) |
+| Modo (Mod) | MIXED, CW, SSB, RTTY, DIGI, FM; în concursurile cu un singur mod este valabil oricum cel al concursului |
+| Trasmettitori (Emițătoare) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (Stație) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (Timp) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (doar dacă regulamentul le prevede) |
+
+Categoria servește și la multi-operator pentru alegerea regulilor de emisie (capitolul 12). În IOTA cuvântul DXPEDITION deja salvat rămâne.
+
+## 5. Introducerea QSO-urilor
+
+### Câmpul indicativului și schimbul
+
+Scrie indicativul: totul trece singur în majuscule. De la 3 caractere apar sub câmpuri trei rânduri:
+
+1. țara, continentul, zona CQ, distanța în km și azimutul;
+2. **DOPPIO su questa banda** (DUBLURĂ pe această bandă; gri), sau **Nuovo moltiplicatore: …** (Multiplicator nou; galben), sau **Nuovo · n punti** (Nou · n puncte);
+3. cu QRZ.com activ, numele, orașul, locatorul, QSL managerul și LoTW (capitolul 13).
+
+Câmpurile schimbului se schimbă în funcție de concurs și, dacă regulamentul prevede, în funcție de indicativ (ex. W/VE sau DX). Câmpul RST se completează singur cu 599 (59 în fonie). Câmpurile zonei CQ și ITU se completează din cty.dat; dacă corectezi zona, rămâne valoarea ta. Call history completează câmpurile goale cu schimbul deja cunoscut.
+
+**Deplasarea între câmpuri.** Spațiu sau Tab: câmpul următor; înainte se sare peste câmpul RST deja completat. Shift+Tab: câmpul anterior.
+
+**Numere prescurtate.** Cu **Numeri abbreviati** (Numere prescurtate) pornit (implicit, capitolul 15), în numărul de ordine poți scrie N = 9, T sau O = 0, A = 1: «1TN» devine 109 în timp ce scrii. Logul înregistrează cifrele.
+
+### Enter: ESM sau stil CT/QARTest
+
+Opțiunea **Impostazioni › Invio: … — cambia** (Setări › Enter: … — schimbă) trece de la un mod la celălalt. Implicit este ESM.
+
+**ESM (ca în N1MM)**, în RUN:
+
+| Situație | Enter face |
+|---|---|
+| câmpul indicativului gol | F1 (CQ) |
+| indicativ dublură | F6 (QSO B4) |
+| schimb incomplet | F5 + F2 (indicativul lui și schimbul) și focus pe câmpul următor |
+| schimb complet | F3 (TU) și înregistrează QSO-ul |
+
+În S&P:
+
+| Situație | Enter face |
+|---|---|
+| câmpul indicativului gol | nimic |
+| schimb incomplet | F4 (indicativul meu) și focus pe câmpul următor |
+| schimb complet | F2 (schimbul) și înregistrează |
+
+În fonie F5 + F2 sunt două mesaje vocale unul după altul, cu PTT-ul închis.
+
+**Stil CT/QARTest**: Enter înregistrează QSO-ul când schimbul este complet; Ins = indicativul lui și schimbul; + = F3 (TU) și înregistrează.
+
+Tasta **Ins** trimite «indicativul lui + schimbul» și în modul ESM.
+
+### Verificări înainte de înregistrare
+
+Înainte de înregistrare programul verifică câmpurile:
+
+| Câmp | Verificare |
+|---|---|
+| Locator | 6 caractere (sau 8; 4 unde regulamentul permite), valid |
+| Pătrat de 4 caractere | valid (ex. JN61) |
+| Număr de ordine | doar cifre, cel mult 5 |
+| Zona CQ | 1–40 |
+| Zona ITU | 1–90 |
+| Câmp cu listă | valoarea este în lista admisă (provincii, state, secții…) |
+
+Dacă un câmp nu este corect, QSO-ul nu se înregistrează: mesajul spune ce nu este în regulă, iar focusul trece pe câmp. **Ctrl+Enter** înregistrează oricum.
+
+Apoi există **avertismentele ușoare**, erorile cele mai frecvente la verificarea logurilor:
+
+- indicativ absent din bazele de date, dar cu indicative asemănătoare prezente («forse …», poate …);
+- locator diferit de cel cunoscut pentru acel indicativ;
+- număr de ordine mult mai mare decât cele primite în ultimele două ore (sunt necesare cel puțin 10 QSO-uri);
+- în VHF, distanță peste 1500 km.
+
+La primul Enter apare avertismentul (în galben, cu «Invio di nuovo per registrare», Enter din nou pentru înregistrare); la al doilea Enter QSO-ul se înregistrează.
+
+### Comenzi în câmpul indicativului
+
+Scrie și apasă Enter:
+
+| Scrii | Se întâmplă |
+|---|---|
+| o frecvență în kHz (ex. `14025.3`) | QSY pe acea frecvență |
+| o frecvență sub 1000 (ex. `025.3`) | QSY în aceeași bandă: se păstrează MHz-ii curenți |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | schimbarea modului |
+
+### Dubluri, multiplicatori și punctaj
+
+Punctajul se recalculează singur la fiecare QSO, modificare sau ștergere. Dublurile rămân în log cu «(dupe)» și valorează zero. Numărul de ordine trimis este cel mai mare deja trimis + 1, deci după o ștergere nu se repetă; în concursurile VHF cu distanțe numărul de ordine este pe bandă.
+
+### Corectarea logului
+
+| Acțiune | Cum |
+|---|---|
+| Modificarea unui QSO | dublu clic pe rând, sau **Modifica › Modifica QSO selezionato** (Editare › Modifică QSO-ul selectat) |
+| Ștergerea unui QSO | Del pe rând, sau **Modifica › Cancella QSO selezionato** (Editare › Șterge QSO-ul selectat) |
+| Anularea ultimei modificări | **Ctrl+Shift+Z**, sau **Modifica › Annulla ultima modifica al log** (Editare › Anulează ultima modificare a logului) |
+| Ștergerea rândului de introducere | **Alt+W** |
+
+Fereastra **Modifica QSO** (Modificare QSO):
+
+| Casetă | Ce face |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (Ora UTC) | ora QSO-ului |
+| Frequenza (kHz) (Frecvență) | banda se recalculează din frecvență |
+| Modo (Mod) | modul QSO-ului |
+| Nominativo (Indicativ) | |
+| Scambio ricevuto (separato da spazi) (Schimb recepționat, separat prin spații) | un câmp gol se scrie «-», astfel câmpurile următoare rămân la locul lor |
+| Progressivo inviato (Număr de ordine trimis) | dacă schimbi numărul și nu atingi schimbul trimis, se actualizează și schimbul |
+| Scambio inviato (Schimb trimis) | așa cum apare în Cabrillo (ex. 599 015) |
+
+Se modifică o copie: QSO-ul din log se schimbă doar cu OK. Anularea este valabilă pentru introducerile, modificările și ștergerile făcute de când logul este deschis.
+
+## 6. Macro-uri F1–F12
+
+Tastele F1–F12 (sau butoanele din dreapta rândului de introducere) trimit macro-ul modului curent: CW, RTTY (și PSK și celelalte moduri digitale) sau mesajul vocal în SSB, FM și AM. Pe buton apare eticheta macro-ului.
+
+**Clic dreapta pe un buton**: se deschide **Macro e messaggi vocali** (Macro-uri și mesaje vocale) exact pe câmpul acelei taste și al acelui mod.
+
+### Macro-uri implicite
+
+| Tastă | CW | RTTY | SSB (etichetă) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Schimb) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (Indicativul meu) |
+| F5 | `!` | `!` | Suo call (Indicativul lui) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Variabile
+
+| Variabilă | Devine |
+|---|---|
+| `*` sau `{MYCALL}` | indicativul tău |
+| `!` sau `{CALL}` | indicativul din câmp |
+| `#` sau `{NR}` | numărul de ordine de trimis (3 cifre) |
+| `{EXCH}` | schimbul de trimis conform concursului |
+| `{LOC}` | locatorul tău |
+| `{WIPE}` | nu emite: șterge rândul de introducere |
+| `{SPOT}` | nu emite: trimite la cluster spotul indicativului din câmp pe frecvența curentă |
+| `<` și `>` (doar CW) | viteză +2 sau −2 WPM din acel punct; la sfârșitul mesajului revine la cea dinainte |
+| `{CR}` (doar RTTY) | rând nou în acel punct |
+
+În CW 599 devine întotdeauna 5NN; în numărul de ordine zerourile și nouarii se prescurtează conform **Numeri tagliati in CW** (Numere prescurtate în CW; capitolul 15).
+
+### Rând nou automat în RTTY
+
+În secțiunea RTTY a ferestrei macro-urilor există **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Rând nou automat — rând nou înainte și după fiecare macro RTTY, recomandat), pornit implicit. Fiecare macro începe pe un rând nou și se termină cu un rând nou, ca în MMTTY și în programele de concurs: cel care recepționează vede fiecare transmisie pe un rând propriu. Oprit, se emite doar textul urmat de un spațiu.
+
+### Importul macro-urilor din N1MM
+
+**File › Importa macro N1MM (.mc)…** (Fișier › Importă macro-uri N1MM) citește unul sau mai multe fișiere `.mc`. Se folosesc tastele F1–F12 din prima secțiune (RUN); macro-urile S&P care urmează nu se citesc. Grupul se deduce astfel: fișier cu WAV sau cu «SSB» în nume → mesaje vocale; «Digi» sau «RTTY» în nume, sau `{TX}` în text → RTTY; altfel CW. Variabilele N1MM se convertesc (`{SENTRST}` → 599, `#` → `{NR}`); cele pe care YA-CONTEST nu le cunoaște se elimină.
+
+## 7. CW
+
+### Emisie
+
+Keyerul se alege în **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Setări › Stație, keyer și audio › Manipulare CW):
+
+| Opțiune | Cum emite |
+|---|---|
+| none | niciun keyer |
+| winkeyer | WinKeyer pe portul ales; viteza, ponderea și timpii PTT vin din YA-CONTEST |
+| dtr / rts | linia DTR sau RTS a unui port serial (și același cu cel al CAT, cu puntea internă) |
+| audio | ton CW spre intrarea audio a stației, care rămâne în USB/AM/FM |
+| cat | CW-ul este generat de stație prin CAT, dacă Hamlib permite |
+
+Cu DTR/RTS, dacă PTT-ul folosește aceeași linie ca keyerul, nu se folosește un PTT separat.
+
+**Viteza.** PgUp / PgDn: ±2 WPM, imediat și pe keyer (de la 10 la 60 WPM). Viteza rămâne salvată. În macro-uri `<` și `>` o schimbă pe o porțiune.
+
+**Ponderea.** **Peso del CW** (Ponderea CW): 50 = normal (linia = 3 puncte), mai mare = semne mai grele, de la 25 la 75. Este valabilă pentru DTR/RTS, WinKeyer și audio.
+
+**Esc** oprește imediat emisia, oriunde ar fi focusul.
+
+Textul emis apare cu roșu în panoul **Testo ricevuto** (Text recepționat), pe un rând nou, **caracter cu caracter pe măsură ce iese** (cu WinKeyer și cu keyerul pe DTR/RTS; cu CW prin CAT tot la pornire), când panoul este vizibil (CW cu decodorul pornit). Dacă întrerupi cu **Esc** vezi până unde s-a ajuns.
+
+### Tastatura CW (Ctrl+K sau Alt+K)
+
+Doar în CW. **Ctrl+K** sau **Alt+K** deschide fereastra mică **Tastiera CW** (Tastatură CW):
+
+- la deschidere se închide PTT-ul (după verificarea multi-operator și a amplificatorului);
+- fiecare caracter pe care îl scrii pleacă imediat; ștergerea nu retrage ce a fost deja emis;
+- **Enter**, sau din nou **Ctrl+K** / **Alt+K**, închide fereastra după ultimul caracter din coadă și deschide PTT-ul;
+- **Esc** oprește imediat emisia și închide;
+- textul trimis apare cu roșu în Testo ricevuto, pe măsură ce iese.
+
+În RTTY **Ctrl+K** / **Alt+K** duce în schimb cursorul în panoul de text liber (vezi capitolul RTTY).
+
+Este nevoie de un keyer CW configurat; în alt mod programul spune «Tastiera CW: passa prima in CW» (Tastatură CW: treci mai întâi în CW).
+
+### Recepție: decodor și cascadă
+
+Cu **Decodificatore CW** (Decodor CW) pornit (implicit), în modul CW panoul **Testo ricevuto** (Text recepționat) arată textul decodat de la intrarea audio a stației, cu **cascada orizontală** deasupra. Decodorul provine din CWKey de IZ0JNY.
+
+- Decodorul se sincronizează pe semnal în interiorul **Filtro CW della radio** (Filtrul CW al stației; implicit 500 Hz) în jurul **Pitch CW** (implicit 600 Hz) și îl urmărește.
+- **DeepCW** (rețea neuronală de e04, portare de IZ0JNY) copiază mult mai bine semnalele slabe și cu QSB, cu circa 2 secunde de întârziere a textului; viteza și sincronizarea rămân ale decodorului clasic. Nu există în pachetul pentru Windows 7.
+- Rândul de stare al panoului arată viteza (cu «~» cât timp nu este sincronizat), frecvența decodată, pitch-ul, SNR și dacă DeepCW este activ.
+
+**Cascada CW.** Timpul curge de la stânga la dreapta (prezentul în dreapta), frecvența este pe verticală. Banda semnalului decodat este evidențiată, iar dedesubt apar literele decodate, aliniate cu semnele.
+
+| Mouse | Efect |
+|---|---|
+| clic pe o urmă | decodorul trece pe acea frecvență |
+| rotiță | secunde vizibile (de la 3 la 20): mai puține secunde = derulează mai repede și semnele sunt mai late |
+| Ctrl + rotiță | intensitate |
+| Shift + rotiță | albul semnalelor puternice: la 0 scala se oprește la verde |
+
+Meniul derulant din titlul panoului alege secundele vizibile: 3, 5, 8, 10, 15, 20 s (implicit 10); alegerea se păstrează.
+
+Textul decodat nu arată orele; cu orele UTC ajunge în fișierul `log/decodifica_AAAAMMGG.txt`.
+
+## 8. RTTY
+
+### Emisie
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Setări › Stație, keyer și audio › Emisie RTTY):
+
+| Opțiune | Cum emite |
+|---|---|
+| afsk | tonuri audio (mark și space) spre stație, de la placa audio, audio LAN sau TCI |
+| fsk-dtr | FSK pe linia DTR a unui port serial |
+| fsk-rts | FSK pe linia RTS |
+| fsk-uart | FSK de la un port serial la 45,45 baud |
+
+**Tono mark** (Ton mark; implicit 2125 Hz; pentru stații vechi se poate folosi 1275) și **Shift** (implicit 170 Hz) sunt valabile pentru emisia AFSK și pentru recepție.
+
+**FSK pe DTR/RTS și port partajat.** Portul FSK este cel ales în **Porta FSK** (Port FSK); dacă este gol, cel al PTT-ului pe linie, altfel cel al CW-ului pe DTR/RTS (ex. o interfață pe COM2), altfel cel al CAT. Astfel FSK, CW și PTT pot sta pe același port. Dacă FSK este ales, dar linia sau portul nu sunt disponibile, programul **nu emite** și spune acest lucru: cu stația în RTTY, audio AFSK ar da doar mark-ul.
+
+**Ritardo PTT → RTTY** (Întârziere PTT → RTTY; implicit 150 ms): înaintea primului caracter. În AFSK se emite tonul mark, în FSK PTT-ul rămâne închis pe mark; cel care recepționează se sincronizează și nu pierde primele litere.
+
+Textul emis apare cu roșu în panoul **Testo ricevuto** (Text recepționat), pe un rând nou, **pe măsură ce iese**: în FSK caracter cu caracter, așa cum îl trimite keyerul, în AFSK urmând timpii emisiei (întârzierile PTT, tonul mark, circa 165 ms pe caracter la 45,45 baud). Cu **Esc** ecoul se oprește acolo unde s-a oprit emisia. În fișierul `decodifica_AAAAMMGG.txt` este marcat `[TX]`.
+
+### Text liber RTTY
+
+Sub textul recepționat, doar în RTTY, există un panou de 2–3 rânduri pentru scrierea textului liber, ca fereastra de emisie din MMTTY:
+
+| Tastă | Ce face |
+|---|---|
+| Enter | emite textul scris (cu rând nou înainte și după, dacă caseta din macro-urile RTTY este bifată) și golește panoul |
+| Shift+Enter | trece pe rând nou în panou, fără a emite |
+| Esc | golește panoul |
+| Ctrl+K, Alt+K | în RTTY duc cursorul în panou |
+
+### Recepție
+
+În RTTY panoul **Testo ricevuto** (Text recepționat) arată textul motorului IonoTTY de OK2ZAW, cu spectrul și **cascada verticală** deasupra, ca în MMTTY și IonoTTY. În titlul panoului:
+
+| Comandă | Ce face |
+|---|---|
+| rândul de stare | shift, centrul perechii (cu deviația AFC), SNR, sincronizat / în căutare, inversat, ton exclus |
+| decoder: C (DeepRTTY) / A / B | ce decodor se afișează; alegerea se păstrează de la o pornire la alta (implicit C) |
+| AFC | decodorul urmărește centrul perechii în ±60 Hz (oprit: ±20 Hz). Implicit pornit |
+| ATC | egalizează cele două tonuri: fadingul selectiv (un ton care dispare) nu face să se piardă caracterele. Implicit pornit |
+| { } | Repeat Match pornit sau oprit. Implicit pornit |
+
+AFC, ATC și { } se aplică imediat și rămân salvate.
+
+### Cele trei decodoare
+
+| Decodor | Ce este |
+|---|---|
+| A | decodorul IonoTTY cu filtrul de tonuri **raised cosine** (−6 dB = baud), ca în 2Tone |
+| B | decodorul IonoTTY cu sumă mobilă, ATC și sincronizare bayesiană; rezistă mai bine la flutter și fading |
+| C | **DeepRTTY**, rețea neuronală de e04: de departe cel mai bun la 45,45 Bd și 170 Hz |
+
+Decodorul C lucrează doar la 45,45 Bd cu shift de 170 Hz. Dacă nu rulează (shift diferit) sau dacă un ton este exclus, cu C ales se afișează A. Dacă există MASTER.SCP, decodorul C îl folosește pentru a corecta indicativele. Pe PC-urile fără AVX2 și cu 1–2 procesoare decodorul C lucrează în mod ușor (textul are circa 4 s întârziere).
+
+Măsurători pe bancul de probă (decembrie 2026, erori pe caractere): cu zgomot alb C nu greșește până la −6 dB și greșește 2 % la −9 dB, în timp ce A și B pierd 4–14 % chiar și cu semnal puternic. Singurul caz în care A îl bate pe C este un CW de 60 Hz lângă semnal. Raised cosine scade eroarea medie a lui A de la 16,1 la 15,4 %; la B o înrăutățește, de aceea este doar pe A.
+
+### Cascada RTTY
+
+Frecvența pe orizontală. Sus spectrul (10 dB pe diviziune), dedesubt cascada, cu rândul cel mai nou sus. Liniile portocalii sunt mark (continuă) și space (punctată), cu o bandă de ±0,8 baud; triunghiurile verzi arată unde AFC urmărește efectiv semnalul (când este sincronizat și SNR este de cel puțin 6 dB). Sub mouse două linii punctate arată unde vor ajunge mark și space la clic, precum și frecvența în Hz. Jos în dreapta: AFC, SNR, REV dacă semnalul este inversat, lățimea.
+
+**Lățimea.** Cu placă audio sau audio LAN fereastra este de **600 Hz în jurul perechii** (rotiță: 600, 500, 350 Hz): stația a filtrat deja, filtrele RTTY sunt înguste. Toată banda 0–3000 Hz va fi utilă cu un SDR, care astăzi nu este încă o sursă de recepție.
+
+| Mouse | Efect |
+|---|---|
+| clic la jumătatea distanței dintre cele două urme | acord: mark și space se mută în jurul punctului pe care s-a dat clic |
+| clic pe un ton (mark sau space) | îl **exclude** (mute ca în 2Tone), util cu QRM pe un ton: se decodează pe celălalt |
+| clic din nou pe tonul exclus, sau în centrul perechii | tonul este reluat: din nou pe ambele |
+| clic dreapta | tonuri HAM: revine la mark și shift din setări |
+| rotiță | lățime (în sus = mai îngustă) |
+| Ctrl + rotiță | luminozitate |
+| Shift + rotiță | contrast |
+
+Lățimea, luminozitatea și contrastul rămân salvate. Tonul exclus apare voalat cu gri, cu «✕» pe etichetă; mute-ul este valabil pentru decodoarele A și B.
+
+### Repeat Match
+
+Idee din 2Tone (G3YYD). Într-un concurs indicativele și schimburile se repetă («IC8TEM IC8TEM», «599 123 123»). Când un cuvânt revine, copiile se combină: cu A și B **bit cu bit** (LLR-ul biților), cu C **caracter cu caracter** (încrederea rețelei). Cuvântul combinat apare **între { }**, în albastru deschis, la sfârșitul cuvântului afișat, dacă diferă de cele primite chiar înainte. Contează cuvintele de cel puțin 3 caractere, căutate printre ultimele 12.
+
+### Text pe care se poate da clic, cifre și litere
+
+| Mouse pe text | Efect |
+|---|---|
+| clic pe un cuvânt | în câmpul indicativului |
+| Shift + clic | într-un câmp al schimbului |
+| clic pe un număr, pe un locator de 6 caractere sau pe un cuvânt format doar din literele Q…P | într-un câmp al schimbului |
+| tragere | selectează; clicul folosește selecția |
+| clic dreapta pe un cuvânt | litere ↔ cifre (ex. «TOO» → «599», «QPQ» → «101»); din nou, revine cum a fost recepționat |
+
+Cuvintele convertite cu clic dreapta apar în portocaliu.
+
+**Cifre pierdute (FIGS pierdut).** În RTTY un număr poate sosi în litere: cele zece litere din rândul de sus (Q W E R T Y U I O P) sunt cifrele 1…0. O valoare trimisă într-un câmp numeric (RST, număr de ordine, zonă…) se convertește singură, dar doar dacă rezultatul este plauzibil pentru acel câmp (RST 5x9, zona CQ 1–40…). În câmpurile alfabetice și în indicativ nu se schimbă nimic. Valoarea ajunge în primul câmp gol al schimbului (sau cu 599/59), sărind peste RST.
+
+### QTC în WAE în RTTY
+
+Cu modul QTC activ (Ctrl+Z) și panoul pe «Ricezione» (Recepție), rândurile `hhmm NOMINATIVO numero` (hhmm INDICATIV număr) din textul recepționat completează singure tabelul QTC (capitolul 9).
+
+## 9. SSB, mesaje vocale și QTC
+
+### Mesaje vocale ca în WavPTT
+
+În SSB, FM și AM tastele F1–F12 redau fiecare câte un fișier WAV, cu PTT-ul închis. O tastă apăsată în timpul emisiei intră **în coadă**: 50 ms de pauză, iar PTT-ul rămâne închis. **Esc** întrerupe și golește coada.
+
+În **Impostazioni › Macro e messaggi vocali…** (Setări › Macro-uri și mesaje vocale…), secțiunea Fonia (Fonie):
+
+| Casetă | Ce face |
+|---|---|
+| Volume (Volum) | logaritmic: 0 = liniște, 1 ≈ fișierul așa cum este (implicit), 50 ≈ ×32, 100 = ×1000; vârfurile peste maxim sunt limitate |
+| Filtro (Filtru) | niciunul, 300–2700 Hz (implicit), 500–2400 Hz, 500–2100 Hz: trece-bandă Butterworth de ordinul 4, după compresor |
+| Compressore (Compresor) | Spento (Oprit), 3 (implicit) … 13 dB: 2:1, vârfurile cele mai puternice scad cu acei dB, apoi tot atâția dB de recuperare |
+| Ritardo PTT → voce (ms) (Întârziere PTT → voce) | așteptarea dintre închiderea PTT-ului și începutul mesajului, 0–300 (implicit 100) |
+
+Pentru fiecare tastă, un rând **SSB F1…F12**:
+
+| Element | Ce face |
+|---|---|
+| Etichetta (Etichetă) | textul de pe buton |
+| Testo (Text) | memento despre ce spune mesajul |
+| File WAV (Fișier WAV) | fișierul; cu **…** îl alegi și este copiat în dosarul `WAV` al profilului |
+| ▶ | ascultare de probă pe placa audio implicită, fără PTT, cu volumul, filtrul și compresorul alese |
+| ■ | oprește ascultarea |
+| composta (compusă) | după fișier, indicativul spus literă cu literă |
+
+**Voce compusă.** În dosarul `voce` al profilului (**Impostazioni › Apri cartella messaggi vocali…**, Setări › Deschide dosarul mesajelor vocale…) pune câte o înregistrare pentru fiecare literă și cifră: `a.wav` … `z.wav`, `0.wav` … `9.wav`, și `stroke.wav` pentru bara «/». Un mesaj marcat «composta» spune indicativul din câmp cu aceste înregistrări.
+
+> ℹ Notă: Pe Linux și macOS numele fișierelor fac diferența între majuscule și minuscule: folosește minuscule (`a.wav`).
+
+**TCI.** Cu **Audio e PTT via TCI** (Audio și PTT prin TCI; capitolul 10) mesajele ajung la stația SunSDR/ExpertSDR prin TCI, inclusiv PTT, în loc de placa audio.
+
+Butonul F arată jos în dreapta `▶ Fn etichetta` (etichetă) în timpul emisiei. Dacă fișierul lipsește, programul spune acest lucru.
+
+### QTC (WAE)
+
+În concursurile WAE panoul **QTC (WAE)** servește la trimiterea și primirea QTC-urilor. **Ctrl+Z** activează și dezactivează modul QTC, și din panoul însuși; dacă panoul este într-o filă, fila trece în prim-plan.
+
+| Element | Ce face |
+|---|---|
+| Stazione (Stație) | cu cine schimbi QTC-urile; la activare se completează cu indicativul din câmp |
+| Serie/n | numărul seriei și numărul de rânduri (ex. 12/7) |
+| Invio / Ricezione (Trimitere / Recepție) | dacă QTC-urile le trimiți sau le primești |
+| rândul de informații | QTC-urile schimbate cu acea stație și câte mai rămân (maximul din regulament, 10 în WAE) |
+| 10 rânduri | hhmm, indicativ, număr |
+| Prepara dal log (Pregătește din log) | completează rândurile cu QSO-urile încă netrimise ca QTC (nu cu stația însăși), până la maximul rămas; completează seria și trece pe Invio |
+| Trasmetti righe (Emite rândurile) | emite `QTC serie serie` și rândurile |
+| Registra serie (Înregistrează seria) | înregistrează QTC-urile și golește rândurile |
+
+Înainte de înregistrare se verifică: indicativul stației, seria «număr/rânduri» cu rândurile efectiv completate, ore hhmm valide (3 cifre devin 4 cu zero în față), numărul prezent, limita pe stație. QTC-urile intră în punctaj și în Cabrillo.
+
+## 10. Stația radio, PTT, TUNE, stații în rețea, amplificatoare, rotoare
+
+Totul se setează în **Impostazioni › Radio, keyer e audio…** (Setări › Stație, keyer și audio…); cu OK conexiunea repornește imediat. Fiecare casetă este descrisă în capitolul 15.
+
+### Conectarea stației
+
+| Conexiune | Utilizare |
+|---|---|
+| nessuna radio (nicio stație) | frecvența și modul se schimbă manual |
+| porta COM / USB (Hamlib) (port COM / USB) | Hamlib în YA-CONTEST. Cu **Porta condivisa** (Port partajat) YA-CONTEST deschide portul și Hamlib trece printr-o punte internă: CAT, PTT, CW și FSK pot sta pe același port (ex. IC-7300) |
+| Icom in rete LAN (Icom în rețea LAN) | protocolul RS-BA1, ca în wfview: YA-CONTEST face login UDP și Hamlib vorbește CI-V prin puntea locală |
+| Kenwood TS-890 / TS-990 in rete LAN (în rețea LAN) | KNS: YA-CONTEST face login și Hamlib vorbește CAT prin puntea locală |
+| rigctld esterno (rigctld extern) | demonul Hamlib, la adresa scrisă (implicit 127.0.0.1:4532) |
+
+Lista stațiilor provine din biblioteca Hamlib încărcată (altfel din `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache la început, apoi celelalte mărci. Scrie primele litere pentru a căuta. Numărul din paranteză este modelul Hamlib.
+
+Dacă stația nu răspunde, programul reîncearcă singur. Frecvența citită ajunge în banda stației; modul stației schimbă modul programului (într-un concurs doar FT8/FT4, sau cu WSJT-X activ, DATA/USB este tratat ca FT8/FT4). Programul memorează ultima frecvență pe fiecare bandă și mod.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (până la ±9900 Hz), afișat în starea stației.
+
+### Stații în rețea cu audio LAN
+
+Pentru Icom și Kenwood în rețea scrie adresa IP, portul (0 = standard: Icom 50001, Kenwood 60000), utilizatorul și parola stației. Cu **Audio dalla rete** (Audio din rețea) recepția (CW, RTTY, cascadă) și emisia AFSK, a mesajelor vocale și a TUNE trec prin LAN, fără placă audio. Icom: fluxul audio al stației (port 50003). Kenwood: VoIP KNS (port UDP 60001; în meniul stației sursa de modulație trebuie pusă pe LAN).
+
+> ⚠ Atenție: Audio în rețea este încă de testat: formatele sunt preluate din wfview și open890. Cu Kenwood, dacă alt program (ARCP-890) este conectat la stație, stația refuză conexiunea.
+
+### PTT și întârzieri
+
+| PTT | Cum |
+|---|---|
+| cat | comandă CAT către stație |
+| dtr / rts | linia din **Porta PTT** (Port PTT); gol = portul CW-ului dacă CW-ul este pe DTR/RTS (ex. DTR = CW, RTS = PTT), altfel portul CAT |
+| vox | nicio comandă din program |
+
+| Întârziere | Implicit | Ce face |
+|---|---|---|
+| Ritardo PTT → CW (Întârziere PTT → CW) | 50 ms | așteptarea dintre PTT și primul semn CW (stația și releul amplificatorului) |
+| Ritardo PTT → RTTY (Întârziere PTT → RTTY) | 150 ms | tonul mark (AFSK) sau PTT închis pe mark (FSK) înaintea primului caracter |
+| Ritardo PTT → voce (Întârziere PTT → voce) | 100 ms | în fereastra macro-urilor; se numără partea pe care PTT-ul nu a așteptat-o deja |
+| Coda del PTT (Coada PTT) | 30 ms | PTT-ul rămâne închis după sfârșitul mesajului |
+
+### TUNE
+
+Butonul **TUNE** emite o purtătoare timp de secundele din **TUNE (secondi)** (TUNE, secunde; implicit 5, de la 1 la 60). Apasă din nou TUNE, sau Esc, pentru a opri.
+
+| Mod | Ce emite |
+|---|---|
+| CW, SSB | stația trece în CW cu cheia apăsată; cu keyerul audio un ton continuu la pitch-ul CW, stația rămâne în SSB |
+| doar CW prin CAT | purtătoare fixă în RTTY, pe mark, cu PTT |
+| RTTY | în AFSK doar tonul mark; în FSK PTT închis cu linia în repaus pe mark |
+
+La sfârșitul acordului stația revine în modul dinainte.
+
+### Amplificatoare
+
+Secțiunea **Amplificatore** (Amplificator) din fereastra stației:
+
+| Model | Conexiune |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM seria S (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, sau rețea |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400, sau rețea |
+| FlexRadio PowerGenius XL | rețea |
+
+Starea apare în bara de jos: OPER/STBY/TX, banda, puterea, SWR, temperatura și o eventuală defecțiune (cu ⚠, în culoarea de alarmă). **Clic** pe stare: OPER/STBY. **Ctrl+clic**: resetarea alarmelor. Cu **Banda automatica** (Bandă automată) amplificatorul urmează banda stației, niciodată în timpul emisiei.
+
+> ⚠ Atenție: Protocoalele amplificatoarelor au fost testate cu simulatoare construite pe baza documentației oficiale, nu pe un amplificator real. Detalii în `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+### Rotoare
+
+| Tip | Conexiune |
+|---|---|
+| hamlib | modelul Hamlib al rotorului, portul |
+| gs232, spid, easycomm, prosistel, dcu1 | port serial |
+| pstrotator | comenzi UDP către PstRotator sau YA-ROT (implicit 127.0.0.1:12000) |
+| n1mm | format UDP N1MM (port 12040) |
+
+**Alt+L** rotește rotorul spre stația din câmpul indicativului (după azimutul țării sau după locator); **Alt+Shift+L** pe drumul lung. Azimutul apare în starea stației și pe harta locatoarelor.
+
+## 11. Cluster și spoturi
+
+În **Impostazioni › Rete…** (Setări › Rețea…), secțiunea **Cluster / RBN / skimmer**, alege un nod din listă: 58 de noduri publice cu skimmer CW/RTTY (fișierul `data/clusters.csv`), întâi serverele RBN, apoi nodurile italiene, cele europene și restul lumii. Lângă nume este tipul de skimmer. Sau alege una dintre cele două **indirizzi tuoi** (adrese proprii; host:port). Cu **Connetti all'avvio** (Conectare la pornire) programul se conectează cu indicativul tău; implicit este oprit.
+
+| Activitate | Nod recomandat |
+|---|---|
+| Concurs CW | un nod apropiat cu skimmer CW |
+| Concurs RTTY | `telnet.reversebeacon.net:7000`, sau un cluster cu RTTY activat (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+În concurs fluxul RBN înseamnă sute de spoturi pe minut: mai bine un nod apropiat cu filtre pe server. Comenzile filtrelor sunt în `docs/CLUSTER.md`.
+
+### Bandmap
+
+Panoul **Bandmap e cluster** (Bandmap și cluster) arată spoturile de pe banda curentă din ultimele 30 de minute (cel mult 120), în ordinea frecvenței:
+
+- în galben multiplicatorii, în albastru deschis cei noi, în gri tăiat dublurile; starea se recalculează pe baza logului la fiecare schimbare;
+- spoturile de pe benzi din afara concursului nu intră; spoturile în moduri din afara concursului nu se afișează (modul este cel declarat de spot, altfel se deduce din frecvență);
+- **clic** pe un spot: QSY, indicativul în câmp și trecere în S&P, ca în N1MM;
+- **Ctrl+↑ / Ctrl+↓**: spotul anterior sau următor de pe bandă, sărind peste dubluri.
+
+Fără cluster panoul spune «Cluster non collegato: Impostazioni › Rete.» (Cluster neconectat: Setări › Rețea.).
+
+**Trimiterea unui spot.** Macro-ul `{SPOT}` (implicit CW F10) trimite `DX frequenza nominativo` (DX frecvență indicativ) pentru indicativul din câmp.
+
+## 12. Multi-operator
+
+Mai multe copii ale YA-CONTEST în rețea partajează logul, cu interlock de emisie. Se setează în **Impostazioni › Rete…** (Setări › Rețea…), secțiunea **Multi-operatore (più PC in rete)** (Multi-operator, mai multe PC-uri în rețea).
+
+1. Toate posturile deschid același concurs.
+2. Pe un post: **Collega più postazioni** (Conectează mai multe posturi) pornit, **Questa postazione** (Acest post) = principale (principal).
+3. Pe celelalte: secondaria (secundar), cu **Indirizzo della principale** (Adresa postului principal; ex. 192.168.1.10).
+4. **Nome della postazione** (Numele postului) diferit pe fiecare (ex. RUN1, MULT; gol = numele PC-ului).
+5. Același **Porta TCP** (Port TCP; implicit 12070) și aceeași **Parola segreta** (Parolă secretă) pe toate.
+6. **Trasmettitore** (Emițător): 1 (run) sau 2 (mult / TX2).
+
+QSO-urile fiecărui post ajung în logul celorlalte; la fel modificările și ștergerile. Un log deja plin pornește cu prima sincronizare. Starea conexiunii și mesajele de chat primite apar în bara de jos. Lângă log se află fișierul `.multiop.json` cu starea partajării.
+
+### Reguli de emisie
+
+Cu **Regole di trasmissione** (Reguli de emisie) pe «Automatica (dal contest e dalla categoria)» (Automată, din concurs și din categorie) regulile provin din regulamentul concursului deschis și din categorie (capitolul 4):
+
+| Categorie | Concurs | Reguli |
+|---|---|---|
+| single-op | toate | Multi-Single (10 minute): un singur semnal odată |
+| MULTI-OP, LIMITED sau UNLIMITED | toate | fără limite (multi-multi): un semnal pe bandă |
+| MULTI-OP, TWO | CQ WW, CQ WPX | Multi-Two al concursului: două semnale pe benzi diferite, 8 schimbări de bandă pe oră de ceas pentru fiecare emițător |
+| MULTI-OP, TWO | altele | Multi-Two generic (8 schimbări/oră pe TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single cu stație mult pe altă bandă doar pentru multiplicatori noi, regula celor 10 minute |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | un singur semnal odată, 10 minute pe bandă, nicio stație mult |
+| MULTI-OP, ONE | WW Digi | un singur semnal odată, cel mult 8 schimbări de bandă pe oră |
+| MULTI-OP, ONE | altele | Multi-Single (10 minute) |
+
+Fereastra spune ce regulă este valabilă pentru concursul deschis. Celelalte opțiuni din listă impun un anumit regulament.
+
+Înaintea fiecărei emisii (macro, voce, TUNE, tastatură CW) postul cere permisiunea; dacă regulile nu permit, emisia nu pornește, iar bara de jos spune de ce. Postul TX2 emite doar dacă indicativul curent este un multiplicator nou, acolo unde regula o cere.
+
+> ⚠ Atenție: Regulile pentru ARRL DX, WAE, All Asian și WW Digi sunt marcate în cod ca fiind de verificat în regulamentul curent.
+
+## 13. Rețea: Club Log, QRZ, punctaj online, WSJT-X
+
+Totul în **Impostazioni › Rete…** (Setări › Rețea…); cu OK conexiunile repornesc.
+
+### Alte programe (UDP)
+
+**Messaggi UDP come N1MM** (Mesaje UDP ca N1MM; implicit pornit, spre 127.0.0.1:12060): contactinfo la fiecare QSO, RadioInfo în fiecare secundă, spoturi. Sunt utile pentru programe ca HamContestMap, rotoare și statistici.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (implicit oprit, port 2237): decodările apar în Testo ricevuto (Text recepționat), QSO-urile înregistrate de WSJT-X intră singure în log («Registrato da …», Înregistrat de …), cu locatorul decodat dacă schimbul nu îl conține; același QSO sosit de două ori este eliminat. Modul urmează WSJT-X. Dacă portul este deja folosit de alt program (JTAlert, GridTracker, alt logger), folosește **Indirizzo multicast** (Adresă multicast) 224.0.0.1, aceeași în WSJT-X (Settings › Reporting › UDP Server): astfel primesc toate.
+
+### Punctaj online
+
+**Invia il punteggio** (Trimite punctajul) trimite punctajul la fiecare n minute (implicit 5, de la 2 la 60) la serverele scrise, câte unul pe rând (implicit contestonlinescore.com). Sunt necesare indicativul și categoria.
+
+### Backup
+
+**Cartella di copia (anche cloud)** (Dosar de copiere, și cloud): de exemplu dosarul OneDrive sau Dropbox. Logul se copiază la fiecare 10 QSO-uri și la fiecare 10 minute.
+
+### Club Log
+
+Cu **Invia i QSO a Club Log** (Trimite QSO-urile la Club Log) fiecare QSO abia înregistrat ajunge la clublog.org în concursul **DXpedition**; cu **Anche nei contest** (Și în concursuri) în toate concursurile. Fără rețea QSO-urile rămân în coadă și pleacă atunci când rețeaua revine. Sunt necesare **E-mail**, **Password** (Parolă; mai bine «Application Password» din Club Log), **Nominativo del log** (Indicativul logului; gol = cel al stației) și **Chiave API** (Cheie API), pe care Club Log o dă la cerere prin helpdesk-ul său.
+
+**Impostazioni › Invia tutto il log a Club Log** (Setări › Trimite tot logul la Club Log) trimite tot logul într-un fișier: pentru prima trimitere sau după o lungă absență a rețelei.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Caută indicativele pe QRZ): după o scurtă pauză în scriere, sub câmp apar numele, orașul, locatorul, QSL managerul și LoTW. Date complete cu abonamentul XML de la QRZ; fără el, doar o parte. **Invia i QSO al logbook QRZ** (Trimite QSO-urile în logbook-ul QRZ; DXpedition, sau și în concursuri) cu **Chiave API del logbook** (Cheia API a logbook-ului), care se copiază din setările logbook-ului pe qrz.com.
+
+> ℹ Notă: În concursurile care interzic bazele de date de indicative (WRTC), check partial folosește doar indicativele deja lucrate, iar N+1 și QRZ sunt oprite.
+
+## 14. Exporturi și trimiterea logului
+
+Meniul **File** (Fișier):
+
+| Opțiune | Fișier |
+|---|---|
+| Esporta Cabrillo… (Exportă Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 cu antetul și categoria concursului, punctajul declarat și QTC-urile |
+| Esporta ADIF… (Exportă ADIF…) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (Exportă EDI) | câte un fișier `NOMINATIVO_banda.edi` pe bandă (REG1TEST), în dosarul pe care îl alegi |
+| Esporta CSV (Excel)… (Exportă CSV) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (Etichete QSL, CSV pentru tipărire) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Rezumatul punctajului…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-uri, puncte și multiplicatori pe bandă, dubluri, QTC, ODX, punctaj |
+
+Particularități ale Cabrillo, conform regulamentelor:
+
+- LOCATION: statul sau secția pentru SUA și Canada, «DX» pentru ceilalți; pentru ARI Sezioni și 40/80 codul ASC (sau NM);
+- RST în schimb doar dacă concursul îl prevede;
+- numărul de ordine recepționat pe 3 cifre («7» → «007»);
+- referințele IOTA în forma cu cratimă (EU-031) în concursurile cu câmp IOTA;
+- coloana emițătorului pentru WRTC și multi-two;
+- CQ WW RTTY: «DX» pentru stațiile din afara SUA și Canadei; IOTA: CATEGORY-DXPEDITION.
+
+**Import.** **File › Importa Cabrillo/ADIF…** (Fișier › Importă Cabrillo/ADIF…) adaugă QSO-urile la concursul deschis, sărind peste cele deja prezente (același indicativ, bandă, mod și oră). **File › Importa definizione N1MM (.udc)…** (Fișier › Importă definiție N1MM) adaugă un concurs (salvat în `contest` în profil): verifică punctele și multiplicatorii, UDC nu le descrie pe toate.
+
+Trimiterea logului către organizator se face de pe site-ul acestuia sau prin e-mail, cu fișierul Cabrillo (sau EDI) exportat.
+
+## 15. Setări, câte o fereastră pe rând
+
+### Stazione (Stație)
+
+| Casetă | Ce face |
+|---|---|
+| Nominativo (Indicativ) | indicativul tău |
+| Locatore (6 caratteri) (Locator, 6 caractere) | pentru distanțe, azimut și concursuri VHF |
+| Zona CQ, Zona ITU | deduse din indicativ (cty.dat) la fiecare schimbare; schimbă-le doar dacă lucrezi din altă zonă |
+| Sezione / stato (ARRL, RAC…) (Secție / stat) | statul sau secția pentru SUA și Canada; toți ceilalți «DX», care se completează singur |
+| Provincia (Provincie) | prescurtarea provinciei (ex. NA): ARI DX, 40/80, concursuri italiene |
+| Codice ASC Sezione ARI (Cod ASC al secției ARI) | ex. C08: intră în câmpul LOCATION pentru ARI Sezioni și 40/80; gol = nemembru (NM) |
+| Club e numero socio (Club și număr de membru) | pentru concursurile de club (ex. INORC 123, MF 456); gol = număr de ordine |
+| Riferimento IOTA (Referință IOTA) | doar dacă emiți de pe o insulă (ex. EU-031) |
+| Potenza (W) (Putere) | |
+| Antenna (Antenă) | |
+
+Cu OK concursul se redeschide și punctele se recalculează.
+
+### Radio, keyer e audio (Stație, keyer și audio)
+
+**Radio (CAT con Hamlib)** (Stație, CAT cu Hamlib)
+
+| Casetă | Implicit | Ce face |
+|---|---|---|
+| Collegamento (Conexiune) | nessuna radio (nicio stație) | capitolul 10 |
+| Radio (Stație) | | modelul din lista Hamlib |
+| Porta COM del CAT (Port COM pentru CAT) | | doar pentru port COM/USB |
+| Indirizzo IP della radio (Adresa IP a stației) | | doar pentru rețeaua LAN |
+| Porta di rete (Port de rețea) | 0 | 0 = standard (Icom 50001, Kenwood 60000) |
+| Utente della radio (Utilizatorul stației) | | Icom: utilizatorul din meniul Rețea al stației; Kenwood: administrator sau utilizator KNS |
+| Password della radio (Parola stației) | | |
+| Audio dalla rete (Audio din rețea) | oprit | recepție și emisie audio prin LAN |
+| Account Kenwood (Cont Kenwood) | administrator | debifat = utilizator înregistrat KNS (TS-990S are un singur cont) |
+| Velocità (Viteză) | 19200 | baud pentru portul CAT |
+| Porta condivisa (ponte interno) (Port partajat, punte internă) | pornit | necesar când CAT, PTT și manipularea stau pe același port |
+| Indirizzo rigctld (Adresa rigctld) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Dosarul Hamlib) | gol | gol = libhamlib în dosarul programului și în căile standard |
+
+**Trasmissione** (Emisie)
+
+| Casetă | Implicit | Ce face |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (Întârziere PTT → CW) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (Întârziere PTT → RTTY) | 150 | 0–2000 |
+| Coda del PTT (ms) (Coada PTT) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (Port PTT) | gol | capitolul 10 |
+| Manipolazione CW (Manipulare CW) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (Port CW / Winkeyer) | gol | gol = portul CAT |
+| Velocità CW (WPM) (Viteză CW) | 28 | 10–60; apoi se schimbă cu PgUp/PgDn |
+| Peso del CW (Ponderea CW) | 50 | 25–75 |
+| Audio e PTT via TCI (Audio și PTT prin TCI) | oprit | SunSDR / ExpertSDR: mesaje vocale, AFSK și TUNE în RTTY prin TCI, inclusiv PTT |
+| Indirizzo TCI (host:porta) (Adresa TCI, host:port) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE, secunde) | 5 | 1–60 |
+| Numeri tagliati in CW (Numere prescurtate în CW) | solo 5NN | «solo 5NN» (doar 5NN), «5NN, 0 → T», «5NN, 0 → T, 9 → N» în numărul de ordine trimis (ex. 001 → TT1) |
+| Trasmissione RTTY (Emisie RTTY) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (Port FSK) | gol | capitolul 8 |
+| Tono mark (Hz) (Ton mark) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (Recepție CW)
+
+| Casetă | Implicit | Ce face |
+|---|---|---|
+| Decodificatore CW (Decodor CW) | pornit | text CW de la intrarea audio |
+| DeepCW | pornit unde există | gri dacă modelul sau ONNX Runtime lipsesc (pachetul Windows 7) |
+| Numeri abbreviati (Numere prescurtate) | pornit | în numărul de ordine recepționat N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (Filtrul CW al stației) | 500 | lățimea filtrului stației: decodorul caută acolo, iar cascada o afișează |
+| Pitch CW (Hz) | 600 | tonul CW la recepție setat pe stație |
+
+**Audio**: **Ingresso (dalla radio)** (Intrare, de la stație) și **Uscita (verso la radio)** (Ieșire, spre stație), implicit plăcile implicite.
+
+**Schermo** (Ecran): **Disegno software** (Desenare software) pentru fereastră neagră, pâlpâire sau blocări cu drivere video vechi; se aplică de la următoarea pornire.
+
+**Amplificatore** (Amplificator): Modello (Model), Porta COM dell'ampli (Port COM al amplificatorului), Velocità (Viteză; 0 = standardul modelului), Indirizzo IP (Adresă IP; amplificator în rețea; gol = port COM), Porta di rete (Port de rețea; 0 = standard), Banda automatica (Bandă automată; implicit pornit).
+
+**Rotore** (Rotor): Tipo (Tip), Modello Hamlib rotore (Model Hamlib rotor), Porta rotore (Port rotor), Indirizzo UDP (Adresă UDP; implicit 127.0.0.1:12000).
+
+### Rete (Rețea)
+
+| Secțiune | Casete |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (listă sau adresă proprie), Indirizzo tuo n. 1 e n. 2 (Adresa ta nr. 1 și nr. 2), Connetti all'avvio (Conectare la pornire) |
+| Altri programmi (Alte programe) | Messaggi UDP come N1MM e Destinazione (Mesaje UDP ca N1MM și Destinație); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Adresă multicast) |
+| Punteggio online (Punctaj online) | Invia il punteggio (Trimite punctajul), Ogni (minuti) (La fiecare, minute), Server (uno per riga) (Server, câte unul pe rând) |
+| Backup | Cartella di copia (Dosar de copiere) |
+| Club Log | Invia i QSO (Trimite QSO-urile), Anche nei contest (Și în concursuri), E-mail, Password (Parolă), Nominativo del log (Indicativul logului), Chiave API (Cheie API) |
+| QRZ.com | Cerca i nominativi (Caută indicativele), Utente (Utilizator), Password (Parolă), Invia i QSO al logbook (Trimite QSO-urile în logbook), Anche nei contest (Și în concursuri), Chiave API del logbook (Cheia API a logbook-ului) |
+| Multi-operatore (Multi-operator) | Collega più postazioni (Conectează mai multe posturi), Questa postazione (Acest post), Nome (Nume), Indirizzo della principale (Adresa postului principal), Porta TCP (Port TCP), Parola segreta (Parolă secretă), Regole di trasmissione (Reguli de emisie), Trasmettitore (Emițător) |
+
+Semnificația este în capitolele 11, 12 și 13.
+
+### Macro e messaggi vocali (Macro-uri și mesaje vocale)
+
+Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea RTTY și **A capo automatico**, Rând nou automat) și **Fonia (SSB)** (Fonie): capitolele 6 și 9. Fereastra se deschide și cu clic dreapta pe un buton F.
+
+### Opțiunile directe din meniul Impostazioni (Setări)
+
+| Opțiune | Ce face |
+|---|---|
+| Invio: … — cambia (Enter: … — schimbă) | ESM ↔ stil CT/QARTest |
+| Righe del log: … — cambia (Rânduri în log: … — schimbă) | toate, ultimele 5, 10, 15, 20 |
+| Tema chiaro / scuro (Temă deschisă / întunecată) | schimbă tema |
+| Scarica cty.dat e MASTER.SCP aggiornati (Descarcă cty.dat și MASTER.SCP actualizate) | capitolul 2 |
+| Invia tutto il log a Club Log (Trimite tot logul la Club Log) | capitolul 13 |
+| Apri cartella banche dati… (Deschide dosarul bazelor de date…) | dosarul `dati` |
+| Apri cartella messaggi vocali… (Deschide dosarul mesajelor vocale…) | dosarul `voce` |
+| Apri cartella dei log (Deschide dosarul logurilor) | dosarul `log` |
+
+## 16. Taste rapide
+
+| Tastă | Ce face |
+|---|---|
+| Enter | ESM sau înregistrare în stil CT (capitolul 5); după un clic pe log revine la câmpul indicativului |
+| Ctrl+Enter | înregistrează chiar dacă un câmp nu trece verificarea |
+| Spațiu, Tab | câmpul următor (sare peste RST-ul deja completat) |
+| Shift+Tab | câmpul anterior |
+| Ins | indicativul lui + schimbul (în fonie F5 + F2) |
+| + | stil CT: F3 (TU) și înregistrează |
+| F1–F12 | macro-uri CW/RTTY sau mesaje vocale |
+| Esc | oprește emisia (și TUNE și coada mesajelor vocale), oriunde ar fi focusul |
+| Alt+W | șterge rândul de introducere |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | anulează ultima modificare a logului |
+| Ctrl+Z | modul QTC (doar în concursurile cu QTC) |
+| Ctrl+K, Alt+K | în CW tastatura CW; în RTTY panoul de text liber |
+| Ctrl+↑ / Ctrl+↓ | spotul anterior / următor care nu este dublură (trece în S&P) |
+| PgUp / PgDn | viteza CW ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotorul spre stație |
+| Alt+Shift+L | rotorul, drumul lung |
+| Del (pe log) | șterge QSO-ul selectat |
+| Ctrl+F1 | fereastra tastelor rapide (și **Aiuto › Tasti rapidi**, Ajutor › Taste rapide) |
+
+| Mouse | Unde | Ce face |
+|---|---|---|
+| clic / clic dreapta | butonul modului | modul următor / toate modurile |
+| clic dreapta | butonul F | deschide macro-ul acelei taste |
+| clic | bandă în banda stației | QSY pe acea bandă |
+| clic / Ctrl+clic | starea amplificatorului | OPER/STBY / resetarea alarmelor |
+| dublu clic | rând din log | modifică QSO-ul |
+| clic | indicativ în Check partial | în câmpul indicativului |
+| clic | spot | QSY, indicativ, S&P |
+| clic / Shift+clic / clic dreapta | Testo ricevuto (Text recepționat) | indicativ / schimb / litere ↔ cifre |
+| clic, rotiță | cascade | capitolele 7 și 8 |
+
+## 17. Regulamente: verificare lunară și concursuri incluse
+
+### Concursuri incluse
+
+Definițiile sunt 303 fișiere JSON în `data/contests/`; lista completă, cu codul Cabrillo, modurile și starea regulilor, este în `docs/CONTEST.md`. Fiecare definiție provine din regulamentul oficial; cele marcate «da verificare» (de verificat; aproximativ cincizeci) trebuie comparate cu regulamentul înainte de concurs. Listele valorilor admise (provincii, state, secții, comitate…) sunt în `data/lists/`; în același dosar se pot adăuga fișierele `.sec` din N1MM și `.mlt` din QARTest.
+
+### Verificare lunară
+
+O dată pe lună, la două minute după pornire și fără să deranjeze, programul descarcă paginile oficiale ale regulamentelor (301 concursuri au adresa) și le compară cu data trecută. Prima verificare înregistrează doar situația de pornire.
+
+- **Aiuto › Controlla adesso i regolamenti** (Ajutor › Verifică acum regulamentele): verificare imediată (câteva minute).
+- **Aiuto › Regolamenti cambiati…** (Ajutor › Regulamente modificate…): data ultimei verificări și concursurile a căror pagină s-a schimbat; clic pe un rând deschide pagina oficială. Reverifică regulamentul și, dacă este nevoie, punctele și multiplicatorii.
+
+Dacă există regulamente modificate, un mesaj în bara de jos o spune.
+
+## 18. Probleme și fișiere de diagnostic
+
+### Erori
+
+Erorile se scriu în `errori.log` în dosarul `diagnosi` al profilului (**Aiuto › Apri cartella della diagnosi**, Ajutor › Deschide dosarul de diagnostic). Peste 2 MB fișierul devine `errori.log.1` și se deschide unul nou.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Ajutor › Creează fișier de diagnostic, de trimis dezvoltatorului…) salvează o arhivă zip unde alegi, cu:
+
+- `sistema.txt`: versiune, sistem, procesoare, AVX2, audio, DeepRTTY, DeepCW, concurs, QSO-uri, baze de date, stație;
+- `errori.log` (și `errori.log.1`);
+- `impostazioni-senza-password.json`: setările fără parole, chei, e-mailuri, utilizatori și adrese.
+
+Nimic nu pleacă singur: arhiva zip o trimiți tu, dacă vrei.
+
+### Probleme frecvente
+
+| Problemă | Ce trebuie făcut |
+|---|---|
+| «Hamlib non trovata» (Hamlib negăsit) | Windows: Hamlib este în pachet; Linux: instalează `libhamlib4`; macOS: Hamlib din Homebrew; sau scrie **Cartella di Hamlib** (Dosarul Hamlib) |
+| «La porta del CAT è aperta da Hamlib» (Portul CAT este deschis de Hamlib) | pornește **Porta condivisa (ponte interno)** (Port partajat, punte internă) pentru a folosi DTR/RTS pe același port |
+| portul serial nu se deschide pe Linux | adaugă utilizatorul în grupul `dialout` |
+| RTTY în FSK nu emite | verifică portul și linia FSK, sau alege AFSK |
+| «WSJT-X non collegato» (WSJT-X neconectat) | portul 2237 este folosit de alt program: folosește adresa multicast 224.0.0.1 |
+| decodorul CW nu este disponibil | intrarea audio poate fi ocupată: programul reîncearcă de 5 ori; verifică **Ingresso** (Intrare) audio |
+| fereastră neagră, pâlpâire, blocări | **Disegno software** (Desenare software) în Radio, keyer e audio; sau pornește cu `--render=software` (sau `--render=wgl` pentru OpenGL) |
+| PC-ul este lent cu decodorul C | modul ușor pornește singur pe PC-urile fără AVX2 cu 1–2 procesoare; variabila `YA_DEEPRTTY=low` îl forțează, `full` îl elimină |
+| «Nessuna banca dati» (Nicio bază de date) | copiază Master.dta, MASTER.SCP sau call history în dosarul `dati`, sau descarcă MASTER.SCP din meniu |
+| «Cluster non collegato» (Cluster neconectat) | alege un nod și pornește **Connetti all'avvio** (Conectare la pornire); este nevoie de indicativ în Stazione |
+
+### Teste fără stație
+
+Variabilele de mediu `YA_RTTY_WAV` și `YA_CW_WAV`, cu calea unui fișier WAV, țin locul audio-ului stației, în timp real și în buclă: servesc la testarea decodoarelor RTTY și CW fără stație.
+
+## 19. Licență și credite
+
+YA-CONTEST este software liber: GNU General Public License v3.0 sau ulterioară (fișierul `LICENSE`). Nicio garanție. Autor: IC8TEM.
+
+| Parte | Credite |
+|---|---|
+| Motor RTTY | IonoTTY de OK2ZAW (GPL-3) |
+| Decodor C | DeepRTTY de e04, rulat ca în IonoSpotter |
+| Decodor și cascadă CW | CWKey de IZ0JNY (GPL-3), dezvoltat împreună cu IC8TEM; paleta de culori din IP-TRX-CTRL de IC8TEM |
+| DeepCW | rețea de e04 (deepcw-engine, MIT), portare în C# de IZ0JNY, cu ONNX Runtime (MIT, Microsoft) |
+| CAT și rotoare | Hamlib (LGPL-2.1) |
+| Rotoare și CALL3 | idei și drivere din YA-ROT de IC8TEM |
+| Icom în rețea | portare din wfview (GPL-3), bazat la rândul său pe kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Italab | din PC Controller 1K de IC8TEM |
+| Audio | miniaudio |
+| Țări | cty.dat de AD1C (country-files.com) |
+| Zone CQ și ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Interfață | Avalonia (MIT); fonturi Inter și Roboto Mono (SIL Open Font License) |
+| Idei pentru RTTY | MMTTY (AFC, ATC, cascadă), 2Tone de G3YYD (raised cosine, mute pe un ton, Repeat Match) |
+| Mesaje vocale | ca în WavPTT |
+| Inspirație | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Regulile concursurilor | din regulamentele oficiale ale organizatorilor |
+
+**Aiuto › Informazioni e crediti** (Ajutor › Informații și credite) arată versiunea și creditele în program.

@@ -1,0 +1,1015 @@
+# YA-CONTEST - Gebruikershandleiding
+
+## 1. Wat is YA-CONTEST
+
+YA-CONTEST ("Yet Another CONTEST logger") is 'n logprogram vir HF- en VHF-kompetisies vir radioamateurs, geskryf deur IC8TEM. Dit loop op Windows (van Windows 7 SP1 tot Windows 11), Linux en macOS, in C# met .NET 8 en Avalonia. Dit is vrye sagteware: GNU General Public License v3.0 of later.
+
+Die program het **net een venster**, wat by die skerm aanpas: van 'n skootrekenaar met 1024×768 tot 'n monitor van 1920×1080 en groter. In die venster is die logboek, die roepseinveld met die uitruiling, die makro's F1–F12, die check partial, die telling, die cluster, die kaart, die ontvangde RTTY- en CW-teks met die waterval, en die QTC-paneel in die WAE.
+
+Wat dit doen, kortliks:
+
+| Deel | Inhoud |
+|---|---|
+| Kompetisies | 303 kompetisiedefinisies in `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE met QTC, RTTY-kompetisies, VHF IARU en ARI, QSO party's…); UDC-definisies van N1MM kan ook ingevoer word |
+| Telling | intyds: duplikate, vermenigvuldigers, status van die roepsein op elke band, afstande en azimut, rate, ODX |
+| Invoer | Enter ESM soos N1MM of in CT/QARTest-styl, check partial (Master.dta, MASTER.SCP), N+1, call history, lokators, kontrole van die uitruiling voor dit gelog word |
+| Radio | CAT met Hamlib (COM/USB-poort met interne brug, of rigctld), netwerkradio's van Icom en Kenwood TS-890/TS-990 met LAN-klank, PTT, TUNE |
+| CW | WinKeyer, DTR/RTS-lyne, klanktoon of CW via CAT; CW-dekodeerder met horisontale waterval en DeepCW; CW-sleutelbord |
+| RTTY | ontvangs met die IonoTTY-enjin (dekodeerder A, B en C = DeepRTTY), vertikale waterval soos MMTTY, AFC, ATC, demping van een toon, Repeat Match; uitsending in AFSK of FSK |
+| SSB | WAV-stemboodskappe verwerk soos in WavPTT (volume, filter, kompressor), stem letter vir letter saamgestel, TCI |
+| Randtoerusting | versterkers (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotors (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Netwerk | telnet-cluster met skimmer, UDP soos N1MM, WSJT-X/JTDX/MSHV, aanlyn telling, Club Log, QRZ.com, multi-operateur met interlock |
+| Uitvoer | Cabrillo 3, ADIF, EDI (een lêer per band), CSV, QSL-etikette, opsomming; invoer van Cabrillo en ADIF |
+| Veiligheid van die logboek | elke QSO word dadelik na skyf geskryf, ontdoen, rugsteun in 'n vouer |
+
+**Vernaamste erkennings.** RTTY-enjin: IonoTTY van OK2ZAW (GPL-3). Dekodeerder C: DeepRTTY van e04. CW-dekodeerder: CWKey van IZ0JNY (GPL-3), saam met IC8TEM ontwikkel; DeepCW van e04 (MIT) met ONNX Runtime. CAT en rotors: Hamlib (LGPL). Rotorprotokolle en CALL3 uit YA-ROT van IC8TEM. Icom oor die netwerk: oorgedra van wfview. Lande: cty.dat van AD1C. Grense van die CQ- en ITU-sones: HB9HIL (MIT). Koppelvlak: Avalonia; lettertipes Inter en Roboto Mono. Inspirasie: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Die volledige lys is in hoofstuk 19.
+
+> ⚠ Waarskuwing: Dit is 'n toetsweergawe (0.1.x). Die kompetisiereëls wat in die kompetisielys as «da verificare» (moet nagegaan word) gemerk is, moet voor die kompetisie met die amptelike reëls vergelyk word.
+
+## 2. Installering en eerste begin
+
+### Pakkette
+
+.NET hoef nie geïnstalleer te word nie: elke pakket bevat reeds alles.
+
+| Pakket | Stelsel | Opmerkings |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64-bis | Hamlib ingesluit, met DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64-bis | installeerder van dieselfde pakket |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 en later, 32-bis | .NET 6, Hamlib ingesluit, **sonder DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 en later | installeerder van dieselfde pakket |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64-bis | Hamlib uit die pakket `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib van Homebrew; toep nie onderteken nie |
+
+Die pakkette is op die projek se *Releases*-blad op GitHub.
+
+**Windows.** Met die zip: pak die vouer uit en begin `YA-CONTEST.exe`. Met die installeerder: volg die bladsye (Italiaans, Engels of Spaans); jy kan 'n ikoon op die lessenaar kies. Die installeerder vra administrateurregte, of om net vir jou te installeer.
+
+**Linux.** Pak uit en begin `./YA-CONTEST`. Vir die radio is die pakket `libhamlib4` nodig; vir die seriële poorte moet jou gebruiker in die groep `dialout` wees.
+
+**macOS.** Pak uit; die toep is nie onderteken nie, dus vra die stelsel die eerste keer dat dit oopgemaak word om bevestiging. Hamlib word met Homebrew geïnstalleer.
+
+### Datavouers
+
+Instellings, logboeke en databasisse is nie in die programvouer nie, maar in die profielvouer:
+
+| Stelsel | Profielvouer |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux en macOS | `~/.config/YA-CONTEST` |
+| Draagbare weergawe | `profilo` binne die programvouer |
+
+In die profielvouer:
+
+| Lêer of vouer | Inhoud |
+|---|---|
+| `impostazioni.json` | al die instellings |
+| `log` | die logboeke (`.yalog`) en die dag se gedekodeerde teks (`decodifica_AAAAMMGG.txt`) |
+| `dati` | databasisse: Master.dta, MASTER.SCP, call history, CALL3, VHF-lêers |
+| `voce` | opgeneemde letters en syfers vir die saamgestelde stem |
+| `WAV` | die lêers van die stemboodskappe |
+| `contest` | ingevoerde kompetisiedefinisies (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | afgelaaide cty.dat (het voorrang bo dié van die program) |
+| `regolamenti.json` | uitslag van die laaste kontrole van die reëls |
+
+**Draagbare weergawe.** In die pakket is die lêer `portable.txt.esempio`. Hernoem dit na `portable.txt`: van dan af is instellings en logboeke in die vouer `profilo` langs die program, byvoorbeeld op 'n USB-stokkie. Die installeerder kopieer nie `portable.txt` nie.
+
+### Eerste begin
+
+1. As die roepsein nog nie ingestel is nie, maak die venster **Stazione** (Stasie) vanself oop: tik roepsein en lokator in (hoofstuk 15).
+2. **File › Nuovo contest…** (Lêer › Nuwe kompetisie…): kies die kompetisie (hoofstuk 4).
+3. **Impostazioni › Radio, keyer e audio…** (Instellings › Radio, keyer en klank…): verbinding van die radio, PTT, CW, RTTY, klank.
+4. **Impostazioni › Rete…** (Instellings › Netwerk…): cluster, UDP, aanlyn telling.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Instellings › Laai bygewerkte cty.dat en MASTER.SCP af).
+6. Vir foon: **Impostazioni › Macro e messaggi vocali…** (Instellings › Makro's en stemboodskappe…).
+
+### Die databasisse bywerk
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** laai `cty.dat` van country-files.com (AD1C) en `MASTER.SCP` van supercheckpartial.com af. Die lêers gaan in die profiel; die program lees hulle dadelik weer in en maak die kompetisie weer oop, sodat lande en punte herbereken word. 'n Boodskap in die balk onder sê wat bygewerk is.
+
+**Impostazioni › Apri cartella banche dati…** (Instellings › Maak databasisvouer oop…) maak die vouer `dati` oop. Jy kan met die hand daarheen kopieer:
+
+| Lêer | Gebruik |
+|---|---|
+| `*.dta` (Master.dta) | check partial; 'n naam met «VHF» geld as VHF-databasis |
+| `*.scp` (MASTER.SCP) | check partial en N+1; RTTY-dekodeerder C gebruik dit om roepseine reg te stel |
+| `*history*.txt` | call history: reeds bekende uitruiling van die roepsein. As die naam met die kode van die kompetisie begin (bv. `CQWWCW_history.txt`), geld dit net vir daardie kompetisie |
+| `CALL3*` | lokators van die roepseine (VHF) |
+| `*VHF*.csv` | lokators van die roepseine (VHF) |
+| `*EME*.txt` | lokators van die EME-stasies |
+
+Die databasisse word met die begin in die agtergrond gelees.
+
+## 3. Die hoofvenster
+
+Van bo na onder:
+
+| Gebied | Inhoud |
+|---|---|
+| Kieslysbalk | File, Modifica, Impostazioni, Aiuto (Lêer, Wysig, Instellings, Hulp); regs die naam van die kompetisie, roepsein en UTC-horlosie |
+| Radiostrook | frekwensie, modusknoppie, RUN/S&P, TUNE, status van die radio; regs die kompetisie se bande |
+| Paneelgebied | logboek, ontvangde teks, QTC, check partial, punte, cluster, kaart |
+| Invoerreël | roepsein, uitruilvelde, drie inligtingsreëls; regs die makro's F1–F12 in 3 rye × 4 kolomme |
+| Statusbalk | QSO's, punte, vermenigvuldigers, QTC, ODX, rate; telling; versterker; regs die uitgesaaide teks en die boodskappe |
+
+### Radiostrook
+
+- **Frekwensie** in kHz, van die radio gelees.
+- **Modusknoppie**. Klik: volgende modus uit dié van die kompetisie. Regsklik: alle modusse (CW, SSB, RTTY, PSK, FT8, FT4, FM). 'n Modus wat die reëls nie toelaat nie, word gemerk met «non previsto dal regolamento: QSO a 0 punti» (nie deur die reëls toegelaat nie: QSO vir 0 punte).
+- **RUN / S&P**. Klik: wissel tussen die twee (ook Alt+U). In RUN is die knoppie geel.
+- **TUNE**: draergolf om in te stem (hoofstuk 10). Terwyl ingestem word, verander die knoppie van kleur en tel die sekondes.
+- **Status van die radio**: naam van die radio en status van die verbinding, split, RIT, keyer en CW-spoed, azimut van die rotor, enige RTTY-foute.
+- **Bande van die kompetisie** (regs, hoogstens 10). Die band in gebruik is uitgelig; vir die roepsein wat jy tik, is die ander bande gekleur: vermenigvuldiger, nuut, duplikaat (deurgehaal). Klik op 'n band: QSY na die laaste frekwensie wat op daardie band in die huidige modus gebruik is, anders na 'n tipiese frekwensie.
+
+### Statusbalk
+
+Links: `QSO`, `Punti` (punte), `Molt.` (vermenigvuldigers), `QTC`, `ODX` (VHF), `Rate` oor die laaste 10 QSO's; dan die telling in groot letters en die status van die versterker. Regs: die teks van die laaste uitsending (`TX: …` of `▶ F1 …` in foon) en die boodskappe van die program, wat ná 8 sekondes verdwyn.
+
+### Outomatiese uitleg
+
+Met **Impostazioni › Disposizione pannelli…** (Instellings › Paneeluitleg…) op «automatica» (outomaties, verstek) hang die uitleg af van die breedte van die venster, gedeel deur die grootte gekies in Caratteri e dimensione (Lettertipes en grootte):
+
+| Breedte | Uitleg |
+|---|---|
+| minder as 1200 px (kompak) | logboek links, daaronder die ontvangde teks in digitale modusse; regs oortjies: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Punte, Cluster, Kaart) |
+| 1200–1700 px (medium) | logboek, vaste Check partial, oortjies (Mappa in VHF-kompetisies, QTC, Punti, Cluster) |
+| meer as 1700 px (breed) | links die Cluster (in VHF-kompetisies die Mappa, breed); in die middel die logboek met ontvangde teks en QTC langs mekaar daaronder; regs Check bo en oortjies onder |
+
+Die paneel **Testo ricevuto** (Ontvangde teks) verskyn net in digitale modusse (RTTY, PSK, FT8, FT4) en in CW met die dekodeerder aan. Die paneel **QTC** verskyn net in kompetisies met QTC's (WAE). In kompetisies met lokators is die kaart die lokatorkaart.
+
+**Logboekreëls.** **Impostazioni › Righe del log: … — cambia** (Instellings › Logboekreëls: … — verander) wissel beurtelings tussen almal, laaste 5, 10, 15, 20. Met 'n getal kry die logboek die hoogte van soveel reëls en die res van die ruimte gaan na die ontvangde teks en die waterval.
+
+### Pasgemaakte uitleg in sones
+
+Merk in **Impostazioni › Disposizione pannelli…** die opsie **Personalizzata** (Pasgemaak) en kies 'n sone vir elke paneel:
+
+| Sone | Posisie |
+|---|---|
+| Sinistra (Links) | kolom links |
+| Centro (Middel) | boonste deel van die middel |
+| Centro in basso (Middel onder) | onderste deel van die middel |
+| Destra in alto (Regs bo) | kolom regs, bo |
+| Destra in basso (Regs onder) | kolom regs, onder |
+| Nascosto (Versteek) | die paneel is nie sigbaar nie |
+
+| Paneel | Verstek-sone |
+|---|---|
+| Log (Logboek) | Centro |
+| Testo RTTY/CW (RTTY/CW-teks) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (Punte) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (Kaart) | Destra in basso |
+
+Meer panele in dieselfde sone word oortjies. 'n Leë sone verdwyn; sonder middel neem die laaste kolom die res van die ruimte. Die skeidslyne tussen die sones word met die muis gesleep en die afmetings bly van een begin tot die volgende behoue. **Ripristina le zone di serie** (Herstel verstek-sones) stel die tabel hierbo terug.
+
+> ℹ Nota: As jy die QTC op «Nascosto» gestel het, bring Ctrl+Z in die WAE dit terug na sy verstek-sone.
+
+### Lettertipes en grootte
+
+**Impostazioni › Caratteri e dimensione…** (Instellings › Lettertipes en grootte…):
+
+| Veld | Wat dit doen |
+|---|---|
+| Interfaccia (Koppelvlak) | lettertipe van kieslyste, panele, knoppies en vensters. Verstek Inter (ingesluit, deurgehaalde nul); of 'n stelsellettertipe |
+| Spaziatura fissa (Vaste breedte) | lettertipe van roepseine, uitruilvelde, logboek, ontvangde teks. Verstek Roboto Mono (ingesluit, deurgehaalde nul) |
+| Dimensione (Grootte) | 80, 90, 100, 110, 125, 140, 160 %: vergroot of verklein die hele venster, teks ingesluit |
+| Anteprima (Voorskou) | 'n toetsreël met die lettertipe met vaste breedte |
+
+Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; grootte en vaste breedte dadelik (sommige velde vanaf die volgende begin).
+
+**Tema chiaro / scuro** (Ligte / donker tema, kieslys Impostazioni) verander die kleure dadelik; by verstek is die tema donker.
+
+### Die panele
+
+**Logboek.** Kolomme: UTC, Banda, Modo, Nominativo (Band, Modus, Roepsein; met «(dupe)» vir duplikate), Inviato (Gestuur), dan een ontvangde veld per kolom met die kompetisie se etikette, Pt (punte) en Molt. (nuwe vermenigvuldigers; «×2», «×3» as die QSO meer as een oplewer). Dubbelklik op 'n reël: wysig die QSO. Del: skrap die gekose QSO. Ná 'n klik op die logboek kan jy net tik: letters, syfers en Enter gaan terug na die roepseinveld.
+
+**Check partial.** Vier groepe: roepseine uit MASTER.SCP/Master.dta wat bevat wat jy tik (die identiese in kleur), **N+1** (roepseine wat met een teken verskil, gesorteer volgens die tipiese fout van die modus), **Nel log** (In die logboek: laaste QSO's met soortgelyke roepseine; in grys dié op die huidige band), **Call history / locatore** (Call history / lokator). Klik op 'n roepsein: dit gaan na die roepseinveld.
+
+**Telling.** Tabel per band met QSO's, punte en 'n kolom vir elke soort vermenigvuldiger, dan die totale, die telling, die formule, die duplikate, die rate oor die laaste 10 en 100 QSO's en die duur.
+
+**Bandmap en cluster.** Die spots van die huidige band uit die laaste 30 minute, in volgorde van frekwensie (hoofstuk 11).
+
+**Kaart.** Drie aansigte, uit die paneel se aftrekkieslys: **Locatori (VHF)** (Lokators), **Zone CQ** (CQ-sones), **Zone ITU** (ITU-sones). Die beginaansig hang van die kompetisie af.
+
+- Lokators: gewerkte blokke in groen, sirkels op 250, 500, 750 en 1000 km, 'n lyn vir elke QSO (die langste, die ODX, in geel), die sektor van die rotor, die gesoekte stasie as 'n klein pers vierkantjie, die ODX onder geskryf. Jou lokator moet in Stazione (Stasie) wees.
+- Sones: wêreldkaart met die gewerkte sones in groen en die sone van die huidige roepsein in geel; onder «zone lavorate: n/40» (gewerkte sones: n/40, of n/90).
+
+## 4. 'n Kompetisie oopmaak en Cabrillo-opskrif
+
+### Nuwe kompetisie
+
+**File › Nuovo contest…** (Lêer › Nuwe kompetisie…) maak die lys van kompetisies oop. Tik in die veld **Cerca** (Soek) 'n deel van die naam of van die Cabrillo-kode. Elke reël wys naam, Cabrillo-kode, modusse, tydperk en weergawe van die reëls. **Apri** (Maak oop) of dubbelklik: die kompetisie maak oop met 'n nuwe logboek, `CODICE_AAAAMMGG_HHMM.yalog` in die logboekvouer.
+
+Met die begin maak die program die laaste kompetisie en die laaste logboek weer oop. As 'n kompetisie sonder 'n aangeduide logboek oopgemaak word, is die lêer `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (Lêer › Maak logboek oop…) maak 'n bestaande `.yalog`-logboek oop; die kompetisie word uit die lêernaam afgelei (die deel voor die eerste «_»).
+
+Wanneer jy 'n kompetisie oopmaak:
+
+- as die huidige modus nie een van dié van die kompetisie is nie, word oorgeskakel na die eerste modus van die kompetisie;
+- as die band nie by die kompetisie hoort nie, word na 'n band van die kompetisie gegaan;
+- die uitruilvelde en die kolomme van die logboek volg die reëls;
+- opskrifdata en kategorie word weer dié wat vir daardie kompetisie gestoor is.
+
+### Die logboeklêer
+
+Die `.yalog`-logboek is 'n tekslêer waarby net bygevoeg word: elke invoer, wysiging, skrapping en QTC is 'n reël wat dadelik na skyf geskryf word. As die rekenaar afgaan, gaan hoogstens die QSO wat aan die gang is verlore; 'n reël wat ná 'n ineenstorting half bly staan het, word met die herlees oorgeslaan. **Impostazioni › Apri cartella dei log** (Instellings › Maak logboekvouer oop) maak die vouer oop.
+
+### Data en kategorie van hierdie kompetisie
+
+**Impostazioni › Dati e categoria di questo contest…** (Instellings › Data en kategorie van hierdie kompetisie…) bevat die opskrif van die Cabrillo, van die EDI en van die aanlyn telling. Elke kompetisie het sy eie waardes; die eerste keer word met dié in gebruik begin.
+
+| Veld | Wat dit doen |
+|---|---|
+| Nome, Email, Club (Naam, e-pos, klub) | opskrif van die logboek |
+| Operatori (multi-op) (Operateurs) | roepseine van die operateurs |
+| Operatore (Operateur) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Bystand) | NON-ASSISTED, ASSISTED (as jy cluster, RBN of skimmer gebruik) |
+| Banda (Band) | ALL of 'n enkele band (ook VHF/UHF/SHF, bv. 20M, 2M, 432) |
+| Potenza (Drywing) | HIGH, LOW, QRP (die perke staan in die reëls) |
+| Modo (Modus) | MIXED, CW, SSB, RTTY, DIGI, FM; in kompetisies met net een modus geld in elk geval dié van die kompetisie |
+| Trasmettitori (Senders) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (Stasie) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (Tyd) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (net as die reëls dit voorsien) |
+
+Die kategorie dien ook by multi-operateur om die uitsaaireëls te kies (hoofstuk 12). In die IOTA bly die reeds gestoorde woord DXPEDITION staan.
+
+## 5. QSO's invoer
+
+### Die roepseinveld en die uitruiling
+
+Tik die roepsein: alles word vanself hoofletters. Vanaf 3 karakters verskyn drie reëls onder die velde:
+
+1. land, kontinent, CQ-sone, afstand in km en azimut;
+2. **DOPPIO su questa banda** (DUPLIKAAT op hierdie band, grys), of **Nuovo moltiplicatore: …** (Nuwe vermenigvuldiger: …, geel), of **Nuovo · n punti** (Nuut · n punte);
+3. met QRZ.com aktief: naam, stad, lokator, QSL-bestuurder en LoTW (hoofstuk 13).
+
+Die uitruilvelde verander volgens die kompetisie en, as die reëls dit voorsien, volgens die roepsein (bv. W/VE of DX). Die RST-veld word vanself met 599 ingevul (59 in foon). Die velde vir die CQ- en ITU-sone word uit die cty.dat ingevul; as jy die sone regstel, bly joune staan. Die call history vul die leë velde met die reeds bekende uitruiling.
+
+**Tussen die velde beweeg.** Spasie of Tab: volgende veld; vorentoe word die reeds ingevulde RST-veld oorgeslaan. Shift+Tab: vorige veld.
+
+**Verkorte syfers.** Met **Numeri abbreviati** (Verkorte syfers) aan (verstek, hoofstuk 15) kan jy in die volgnommer N = 9, T of O = 0, A = 1 tik: «1TN» word 109 terwyl jy tik. Die logboek stoor die syfers.
+
+### Enter: ESM of CT/QARTest-styl
+
+Die kieslysitem **Impostazioni › Invio: … — cambia** (Instellings › Enter: … — verander) wissel tussen die twee. By verstek is dit ESM.
+
+**ESM (soos N1MM)**, in RUN:
+
+| Situasie | Enter doen |
+|---|---|
+| roepseinveld leeg | F1 (CQ) |
+| duplikaat-roepsein | F6 (QSO B4) |
+| uitruiling onvolledig | F5 + F2 (sy roepsein en uitruiling) en fokus op die volgende veld |
+| uitruiling volledig | F3 (TU) en log die QSO |
+
+In S&P:
+
+| Situasie | Enter doen |
+|---|---|
+| roepseinveld leeg | niks |
+| uitruiling onvolledig | F4 (my roepsein) en fokus op die volgende veld |
+| uitruiling volledig | F2 (uitruiling) en log |
+
+In foon is F5 + F2 twee stemboodskappe na mekaar, met die PTT aan.
+
+**CT/QARTest-styl**: Enter log die QSO wanneer die uitruiling volledig is; Ins = sy roepsein en uitruiling; + = F3 (TU) en log.
+
+Die sleutel **Ins** stuur «sy roepsein + uitruiling» ook in ESM-modus.
+
+### Kontroles voor dit gelog word
+
+Voor dit gelog word, kontroleer die program die velde:
+
+| Veld | Kontrole |
+|---|---|
+| Locatore (Lokator) | 6 karakters (of 8; 4 waar die reëls dit toelaat), geldig |
+| Blok van 4 karakters | geldig (bv. JN61) |
+| Progressivo (Volgnommer) | net syfers, hoogstens 5 |
+| Zona CQ (CQ-sone) | 1–40 |
+| Zona ITU (ITU-sone) | 1–90 |
+| Veld met lys | die waarde is in die lys van toegelate waardes (provinsies, state, seksies…) |
+
+As 'n veld nie reg is nie, word die QSO nie gelog nie: die boodskap sê wat verkeerd is en die fokus gaan na die veld. **Ctrl+Enter** log in elk geval.
+
+Dan is daar die **sagte waarskuwings**, vir die foute wat die meeste by logkontroles voorkom:
+
+- roepsein nie in die databasisse nie, terwyl soortgelykes wel daar is («forse …», miskien …);
+- lokator verskil van die bekende een vir daardie roepsein;
+- volgnommer baie hoër as dié wat die laaste twee uur ontvang is (minstens 10 QSO's nodig);
+- op VHF: afstand bo 1500 km.
+
+By die eerste Enter verskyn die waarskuwing (in geel, met «Invio di nuovo per registrare», Enter weer om te log); by die tweede Enter word die QSO gelog.
+
+### Opdragte in die roepseinveld
+
+Tik en druk Enter:
+
+| Tik | Wat gebeur |
+|---|---|
+| 'n frekwensie in kHz (bv. `14025.3`) | QSY na daardie frekwensie |
+| 'n frekwensie onder 1000 (bv. `025.3`) | QSY binne dieselfde band: die huidige MHz bly behoue |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | verandering van modus |
+
+### Duplikate, vermenigvuldigers en telling
+
+Die telling word by elke QSO, wysiging of skrapping vanself herbereken. Duplikate bly in die logboek met «(dupe)» en tel nul. Die gestuurde volgnommer is die hoogste reeds gestuurde + 1, dus word dit ná 'n skrapping nie herhaal nie; in VHF-kompetisies met afstande is die volgnommer per band.
+
+### Die logboek regstel
+
+| Aksie | Hoe |
+|---|---|
+| 'n QSO wysig | dubbelklik op die reël, of **Modifica › Modifica QSO selezionato** (Wysig › Wysig gekose QSO) |
+| 'n QSO skrap | Del op die reël, of **Modifica › Cancella QSO selezionato** (Wysig › Skrap gekose QSO) |
+| Die laaste wysiging ontdoen | **Ctrl+Shift+Z**, of **Modifica › Annulla ultima modifica al log** (Wysig › Ontdoen laaste wysiging aan logboek) |
+| Die invoerreël skoonmaak | **Alt+W** |
+
+Die venster **Modifica QSO** (Wysig QSO):
+
+| Veld | Wat dit doen |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (UTC-tyd) | tyd van die QSO |
+| Frequenza (kHz) (Frekwensie) | die band word uit die frekwensie herbereken |
+| Modo (Modus) | modus van die QSO |
+| Nominativo (Roepsein) | |
+| Scambio ricevuto (separato da spazi) (Ontvangde uitruiling, deur spasies geskei) | 'n leë veld word as «-» geskryf, sodat die volgende velde op hul plek bly |
+| Progressivo inviato (Gestuurde volgnommer) | as jy die nommer verander en nie aan die gestuurde uitruiling raak nie, word die uitruiling ook bygewerk |
+| Scambio inviato (Gestuurde uitruiling) | soos dit in die Cabrillo verskyn (bv. 599 015) |
+
+Jy wysig 'n kopie: die QSO in die logboek verander eers met OK. Ontdoen geld vir invoere, wysigings en skrappings wat gedoen is sedert die logboek oopgemaak is.
+
+## 6. Makro's F1–F12
+
+Die sleutels F1–F12 (of die knoppies regs van die invoerreël) stuur die makro van die huidige modus: CW, RTTY (ook PSK en die ander digitale modusse) of die stemboodskap in SSB, FM en AM. Op die knoppie verskyn die makro se etiket.
+
+**Regsklik op 'n knoppie**: die venster **Macro e messaggi vocali** (Makro's en stemboodskappe) maak presies op die veld van daardie sleutel en daardie modus oop.
+
+### Verstek-makro's
+
+| Sleutel | CW | RTTY | SSB (etiket) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Uitruiling) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (My roepsein) |
+| F5 | `!` | `!` | Suo call (Sy roepsein) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Veranderlikes
+
+| Veranderlike | Word |
+|---|---|
+| `*` of `{MYCALL}` | jou roepsein |
+| `!` of `{CALL}` | die roepsein in die veld |
+| `#` of `{NR}` | die volgnommer wat gestuur moet word (3 syfers) |
+| `{EXCH}` | die uitruiling wat volgens die kompetisie gestuur moet word |
+| `{LOC}` | jou lokator |
+| `{WIPE}` | saai nie uit nie: maak die invoerreël skoon |
+| `{SPOT}` | saai nie uit nie: stuur 'n spot van die roepsein in die veld op die huidige frekwensie na die cluster |
+| `<` en `>` (net CW) | spoed +2 of −2 WPM vanaf daardie punt; aan die einde van die boodskap keer dit terug na die vorige |
+| `{CR}` (net RTTY) | nuwe reël op daardie punt |
+
+In CW word 599 altyd 5NN; in die volgnommer word nulle en neges verkort volgens **Numeri tagliati in CW** (Verkorte syfers in CW, hoofstuk 15).
+
+### Outomatiese nuwe reël in RTTY
+
+In die RTTY-afdeling van die makrovenster is **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Outomatiese nuwe reël — Nuwe reël voor en ná elke RTTY-makro (aanbeveel)), by verstek aan. Elke makro begin op 'n nuwe reël en eindig met 'n reëlbreuk, soos in MMTTY en in kompetisieprogramme: wie ontvang, sien elke oorgang op 'n eie reël. Afgeskakel word net die teks gestuur, gevolg deur 'n spasie.
+
+### Makro's van N1MM invoer
+
+**File › Importa macro N1MM (.mc)…** (Lêer › Voer N1MM-makro's in (.mc)…) lees een of meer `.mc`-lêers. Die sleutels F1–F12 van die eerste afdeling (RUN) word gebruik; die S&P-makro's wat volg, word nie gelees nie. Die groep word so bepaal: lêer met WAV of met «SSB» in die naam → stemboodskappe; «Digi» of «RTTY» in die naam, of `{TX}` in die teks → RTTY; anders CW. Die veranderlikes van N1MM word omgeskakel (`{SENTRST}` → 599, `#` → `{NR}`); dié wat YA-CONTEST nie ken nie, word verwyder.
+
+## 7. CW
+
+### Uitsending
+
+Die keyer word gekies in **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Instellings › Radio, keyer en klank › CW-sleuteling):
+
+| Keuse | Hoe dit uitsaai |
+|---|---|
+| none | geen keyer |
+| winkeyer | WinKeyer op die gekose poort; spoed, gewig en PTT-tye kom van YA-CONTEST |
+| dtr / rts | DTR- of RTS-lyn van 'n seriële poort (ook dieselfde as dié van die CAT, met die interne brug) |
+| audio | CW-toon na die klankinset van die radio, wat in USB/AM/FM bly |
+| cat | die CW word deur die radio via CAT gegenereer, as Hamlib dit toelaat |
+
+Met DTR/RTS word geen aparte PTT gebruik as die PTT dieselfde lyn as die keyer gebruik nie.
+
+**Spoed.** PgUp / PgDn: ±2 WPM, dadelik ook op die keyer (van 10 tot 60 WPM). Die spoed bly gestoor. In die makro's verander `<` en `>` dit vir 'n stuk.
+
+**Gewig.** **Peso del CW** (CW-gewig): 50 = normaal (streep = 3 kolletjies), hoër = swaarder tekens, van 25 tot 75. Geld vir DTR/RTS, WinKeyer en audio.
+
+**Esc** stop die uitsending dadelik, waar die fokus ook al is.
+
+Die uitgesaaide teks verskyn in rooi in die paneel **Testo ricevuto** (Ontvangde teks), op 'n nuwe reël, **karakter vir karakter terwyl dit uitgaan** (met WinKeyer en met die keyer op DTR/RTS; met CW via CAT alles aan die begin), wanneer die paneel sigbaar is (CW met die dekodeerder aan). As jy met **Esc** onderbreek, sien jy tot waar dit gekom het.
+
+### CW-sleutelbord (Ctrl+K of Alt+K)
+
+Net in CW. **Ctrl+K** of **Alt+K** maak die venstertjie **Tastiera CW** (CW-sleutelbord) oop:
+
+- met die oopmaak word die PTT aangeskakel (ná die kontrole van multi-operateur en versterker);
+- elke karakter wat jy tik, gaan dadelik uit; uitvee roep nie terug wat reeds uitgesaai is nie;
+- **Enter**, of weer **Ctrl+K** / **Alt+K**, maak die venstertjie toe ná die laaste karakter in die tou en laat die PTT los;
+- **Esc** stop die uitsending dadelik en maak toe;
+- die gestuurde teks verskyn in rooi in die Testo ricevuto terwyl dit uitgaan.
+
+In RTTY bring **Ctrl+K** / **Alt+K** eerder die wyser na die paneel vir vrye teks (sien die hoofstuk oor RTTY).
+
+'n Gekonfigureerde CW-keyer is nodig; in 'n ander modus sê die program «Tastiera CW: passa prima in CW» (CW-sleutelbord: skakel eers oor na CW).
+
+### Ontvangs: dekodeerder en waterval
+
+Met **Decodificatore CW** (CW-dekodeerder) aan (verstek) wys die paneel **Testo ricevuto** in CW-modus die teks wat uit die klankinset van die radio gedekodeer is, met die **horisontale waterval** daarbo. Die dekodeerder kom van CWKey van IZ0JNY.
+
+- Die dekodeerder sluit aan op die sein binne die **Filtro CW della radio** (CW-filter van die radio, verstek 500 Hz) rondom die **Pitch CW** (CW-toonhoogte, verstek 600 Hz) en volg dit.
+- **DeepCW** (neurale netwerk van e04, oorgedra deur IZ0JNY) neem swak seine en seine met QSB baie beter op, met sowat 2 sekondes vertraging op die teks; spoed en aansluiting bly van die klassieke dekodeerder. Dit is nie in die pakket vir Windows 7 nie.
+- Die statusreël van die paneel wys spoed (met «~» solank dit nie aangesluit is nie), gedekodeerde frekwensie, toonhoogte, SNR en of DeepCW aktief is.
+
+**Die CW-waterval.** Die tyd loop van links na regs (die hede regs), die frekwensie is vertikaal. Die strook van die gedekodeerde sein is uitgelig en daaronder verskyn die gedekodeerde letters, in lyn met die tekens.
+
+| Muis | Effek |
+|---|---|
+| klik op 'n spoor | die dekodeerder skuif na daardie frekwensie |
+| rolwiel | sigbare sekondes (van 3 tot 20): minder sekondes = loop vinniger en die tekens is breër |
+| Ctrl + rolwiel | intensiteit |
+| Shift + rolwiel | wit van sterk seine: by 0 stop die skaal by groen |
+
+Die aftrekkieslys in die titel van die paneel kies die sigbare sekondes: 3, 5, 8, 10, 15, 20 s (verstek 10); die keuse bly behoue.
+
+Die gedekodeerde teks wys nie tye nie; met UTC-tye gaan dit na die lêer `log/decodifica_AAAAMMGG.txt`.
+
+## 8. RTTY
+
+### Uitsending
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Instellings › Radio, keyer en klank › RTTY-uitsending):
+
+| Keuse | Hoe dit uitsaai |
+|---|---|
+| afsk | klanktone (mark en space) na die radio, van die klankkaart, die LAN-klank of TCI |
+| fsk-dtr | FSK op die DTR-lyn van 'n seriële poort |
+| fsk-rts | FSK op die RTS-lyn |
+| fsk-uart | FSK van 'n seriële poort teen 45,45 baud |
+
+**Tono mark** (Mark-toon, verstek 2125 Hz; vir ouer radio's kan 1275 gebruik word) en **Shift** (verstek 170 Hz) geld vir AFSK-uitsending en vir ontvangs.
+
+**FSK op DTR/RTS en gedeelde poort.** Die FSK-poort is die een wat in **Porta FSK** (FSK-poort) gekies is; as dit leeg is, dié van die PTT via lyn, anders dié van die CW op DTR/RTS (bv. 'n koppelvlak op COM2), anders dié van die CAT. So kan FSK, CW en PTT op dieselfde poort wees. As FSK gekies is maar die lyn of die poort nie beskikbaar is nie, **saai die program nie uit nie** en sê dit: met die radio in RTTY sou die AFSK-klank net die mark gee.
+
+**Ritardo PTT → RTTY** (Vertraging PTT → RTTY, verstek 150 ms): voor die eerste karakter. In AFSK word die mark-toon uitgesaai, in FSK bly die PTT aan op die mark; wie ontvang, sluit aan en verloor nie die eerste letters nie.
+
+Die uitgesaaide teks verskyn in rooi in die paneel **Testo ricevuto** (Ontvangde teks), op 'n nuwe reël, **terwyl dit uitgaan**: in FSK karakter vir karakter soos die keyer dit stuur, in AFSK volgens die tydsberekening van die uitsending (PTT-vertragings, mark-toon, sowat 165 ms per karakter teen 45,45 baud). Met **Esc** stop die eggo waar die uitsending gestop het. In die lêer `decodifica_AAAAMMGG.txt` is dit gemerk met `[TX]`.
+
+### Vrye RTTY-teks
+
+Onder die ontvangde teks is daar, net in RTTY, 'n paneel van 2–3 reëls om vrye teks te tik, soos die uitsaaivenster van MMTTY:
+
+| Sleutel | Wat dit doen |
+|---|---|
+| Enter | saai die getikte teks uit (met 'n reëlbreuk voor en ná, as die merkblokkie by die RTTY-makro's aan is) en maak die paneel leeg |
+| Shift+Enter | nuwe reël binne die paneel, sonder om uit te saai |
+| Esc | maak die paneel leeg |
+| Ctrl+K, Alt+K | bring in RTTY die wyser na die paneel |
+
+### Ontvangs
+
+In RTTY wys die paneel **Testo ricevuto** die teks van die IonoTTY-enjin van OK2ZAW, met daarbo die spektrum en die **vertikale waterval** soos in MMTTY en IonoTTY. In die titel van die paneel:
+
+| Kontrole | Wat dit doen |
+|---|---|
+| statusreël | shift, middel van die toonpaar (met die AFC-afwyking), SNR, aangesluit / soek, omgekeer, toon uitgesluit |
+| decoder: C (DeepRTTY) / A / B | watter dekodeerder gewys word; die keuse bly van een begin tot die volgende behoue (verstek C) |
+| AFC | die dekodeerder volg die middel van die toonpaar binne ±60 Hz (af: ±20 Hz). By verstek aan |
+| ATC | maak die twee tone gelyk: selektiewe fading ('n toon wat wegval) laat nie karakters verlore gaan nie. By verstek aan |
+| { } | Repeat Match aan of af. By verstek aan |
+
+AFC, ATC en { } geld dadelik en bly gestoor.
+
+### Die drie dekodeerders
+
+| Dekodeerder | Wat dit is |
+|---|---|
+| A | IonoTTY-dekodeerder met die **raised cosine**-toonfilter (−6 dB = baud), soos 2Tone |
+| B | IonoTTY-dekodeerder met die bewegende som, ATC en Bayesiaanse tydsberekening; hanteer flutter en fading beter |
+| C | **DeepRTTY**, neurale netwerk van e04: verreweg die beste teen 45,45 Bd en 170 Hz |
+
+Dekodeerder C werk net teen 45,45 Bd met 'n shift van 170 Hz. As dit nie loop nie (ander shift) of as 'n toon uitgesluit is, word A gewys wanneer C gekies is. As daar 'n MASTER.SCP is, gebruik dekodeerder C dit om roepseine reg te stel. Op rekenaars sonder AVX2 en met 1–2 verwerkers werk dekodeerder C in ligte modus (teks sowat 4 s vertraag).
+
+Metings op die toetsbank (Desember 2026, karakterfoute): met wit geraas maak C geen foute tot −6 dB nie en 2 % foute by −9 dB, terwyl A en B 4–14 % verloor selfs met 'n sterk sein. Die enigste geval waar A beter as C vaar, is 'n CW-sein 60 Hz langs die sein. Die raised cosine verlaag die gemiddelde fout van A van 16,1 na 15,4 %; by B word dit slegter, daarom is dit net op A.
+
+### Die RTTY-waterval
+
+Frekwensie horisontaal. Bo die spektrum (10 dB per verdeling), daaronder die waterval met die nuutste reël bo. Die oranje lyne is mark (heel) en space (gestippel), met 'n strook van ±0,8 baud; die groen driehoekies wys waar die AFC die sein werklik volg (wanneer dit aangesluit is en die SNR minstens 6 dB is). Onder die muis wys twee gestippelde lyne waar mark en space met die klik sal beland, en die frekwensie in Hz. Regs onder: AFC, SNR, REV as die sein omgekeer is, breedte.
+
+**Breedte.** Met klankkaart of LAN-klank is die venster **600 Hz rondom die toonpaar** (rolwiel: 600, 500, 350 Hz): die radio het reeds gefiltreer, die RTTY-filters is smal. Die hele band 0–3000 Hz sal nodig wees met 'n SDR, wat vandag nog nie 'n ontvangsbron is nie.
+
+| Muis | Effek |
+|---|---|
+| klik halfpad tussen die twee spore | instem: mark en space skuif rondom die geklikte punt |
+| klik op 'n toon (mark of space) | **sluit dit uit** (demping soos in 2Tone), nuttig met QRM op een toon: daar word op die ander gedekodeer |
+| klik weer op die uitgeslote toon, of in die middel van die toonpaar | die toon word weer gebruik: weer op albei |
+| regsklik | HAM-tone: terug na die mark en die shift van die instellings |
+| rolwiel | breedte (op = smaller) |
+| Ctrl + rolwiel | helderheid |
+| Shift + rolwiel | kontras |
+
+Breedte, helderheid en kontras bly gestoor. Die uitgeslote toon verskyn grys versluier met «✕» op die etiket; die demping geld vir dekodeerders A en B.
+
+### Repeat Match
+
+Idee van 2Tone (G3YYD). In 'n kompetisie word roepseine en uitruilings herhaal («IC8TEM IC8TEM», «599 123 123»). Wanneer 'n woord terugkom, word die kopieë gekombineer: met A en B **bis vir bis** (LLR van die bisse), met C **karakter vir karakter** (vertroue van die netwerk). Die gekombineerde woord verskyn **tussen { }**, in ligblou, aan die einde van die gewysde woord, as dit verskil van dié wat net voor dit ontvang is. Woorde van minstens 3 karakters tel, gesoek onder die laaste 12.
+
+### Klikbare teks, syfers en letters
+
+| Muis op die teks | Effek |
+|---|---|
+| klik op 'n woord | na die roepseinveld |
+| Shift + klik | na 'n uitruilveld |
+| klik op 'n getal, op 'n lokator van 6 karakters, of op 'n woord wat net uit die letters Q…P bestaan | na 'n uitruilveld |
+| sleep | kies; die klik gebruik die keuse |
+| regsklik op 'n woord | letters ↔ syfers (bv. «TOO» → «599», «QPQ» → «101»); weer: terug soos ontvang |
+
+Woorde wat met regsklik omgeskakel is, verskyn in oranje.
+
+**Verlore syfers (FIGS verlore).** In RTTY kan 'n getal as letters aankom: die tien letters van die boonste ry (Q W E R T Y U I O P) is die syfers 1…0. 'n Waarde wat na 'n numeriese veld gestuur word (RST, volgnommer, sone…), word vanself omgeskakel, maar net as die resultaat vir daardie veld aanneemlik is (RST 5x9, CQ-sone 1–40…). In alfabetiese velde en in die roepsein verander niks nie. Die waarde gaan na die eerste leë uitruilveld (of met 599/59), en die RST word oorgeslaan.
+
+### QTC in die WAE in RTTY
+
+Met die QTC-modus aktief (Ctrl+Z) en die paneel op «Ricezione» (Ontvangs) vul die reëls `hhmm NOMINATIVO numero` (hhmm ROEPSEIN nommer) van die ontvangde teks vanself die QTC-tabel (hoofstuk 9).
+
+## 9. SSB, stemboodskappe en QTC
+
+### Stemboodskappe soos WavPTT
+
+In SSB, FM en AM speel die sleutels F1–F12 elk 'n WAV-lêer, met die PTT aan. 'n Sleutel wat tydens die uitsending gedruk word, gaan **in die tou**: 50 ms pouse en die PTT bly aan. **Esc** onderbreek en maak die tou leeg.
+
+In **Impostazioni › Macro e messaggi vocali…** (Instellings › Makro's en stemboodskappe…), afdeling Fonia (Foon):
+
+| Veld | Wat dit doen |
+|---|---|
+| Volume | logaritmies: 0 = stilte, 1 ≈ die lêer soos dit is (verstek), 50 ≈ ×32, 100 = ×1000; pieke bo die maksimum word beperk |
+| Filtro (Filter) | geen, 300–2700 Hz (verstek), 500–2400 Hz, 500–2100 Hz: Butterworth-banddeurlaatfilter van die 4de orde, ná die kompressor |
+| Compressore (Kompressor) | Spento (Af), 3 (verstek) … 13 dB: 2:1, die sterkste pieke daal met soveel dB, daarna ewe veel dB herwonne versterking |
+| Ritardo PTT → voce (ms) (Vertraging PTT → stem) | wagtyd tussen die aanskakel van die PTT en die begin van die boodskap, 0–300 (verstek 100) |
+
+Vir elke sleutel 'n reël **SSB F1…F12**:
+
+| Element | Wat dit doen |
+|---|---|
+| Etichetta (Etiket) | die teks op die knoppie |
+| Testo (Teks) | herinnering van wat die boodskap sê |
+| File WAV (WAV-lêer) | die lêer; met **…** kies jy dit en dit word na die vouer `WAV` van die profiel gekopieer |
+| ▶ | toetsluister op die verstek-klankkaart, sonder PTT, met die gekose volume, filter en kompressor |
+| ■ | stop die luister |
+| composta (saamgestel) | ná die lêer word die roepsein letter vir letter gesê |
+
+**Saamgestelde stem.** Sit in die vouer `voce` van die profiel (**Impostazioni › Apri cartella messaggi vocali…**, Instellings › Maak vouer vir stemboodskappe oop…) een opname per letter en syfer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, en `stroke.wav` vir die skuinsstreep «/». 'n Boodskap wat as «composta» gemerk is, sê die roepsein in die veld met hierdie opnames.
+
+> ℹ Nota: Op Linux en macOS onderskei lêername tussen hoof- en kleinletters: gebruik kleinletters (`a.wav`).
+
+**TCI.** Met **Audio e PTT via TCI** (Klank en PTT via TCI, hoofstuk 10) gaan die boodskappe via TCI na die SunSDR/ExpertSDR-radio, PTT ingesluit, in plaas van van die klankkaart.
+
+Die F-knoppie wys regs onder `▶ Fn etiket` tydens die uitsending. As die lêer ontbreek, sê die program dit.
+
+### QTC (WAE)
+
+In WAE-kompetisies dien die paneel **QTC (WAE)** om QTC's te stuur en te ontvang. **Ctrl+Z** skakel die QTC-modus aan en af, ook uit die paneel self; as die paneel in 'n oortjie is, kom die oortjie na vore.
+
+| Element | Wat dit doen |
+|---|---|
+| Stazione (Stasie) | met wie jy die QTC's uitruil; met die aktivering word dit met die roepsein in die veld ingevul |
+| Serie/n | nommer van die reeks en aantal reëls (bv. 12/7) |
+| Invio / Ricezione (Stuur / Ontvangs) | of jy die QTC's stuur of ontvang |
+| inligtingsreël | QTC's met daardie stasie uitgeruil en hoeveel oorbly (maksimum van die reëls, 10 in die WAE) |
+| 10 reëls | hhmm, roepsein, nommer |
+| Prepara dal log (Berei voor uit logboek) | vul die reëls met die QSO's wat nog nie as QTC gestuur is nie (nie met die stasie self nie), tot die maksimum wat oorbly; vul die reeks in en skakel oor na Invio |
+| Trasmetti righe (Saai reëls uit) | saai `QTC serie serie` en die reëls uit |
+| Registra serie (Log reeks) | log die QTC's en maak die reëls leeg |
+
+Voor dit gelog word, word gekontroleer: roepsein van die stasie, reeks «nommer/reëls» met die reëls wat werklik ingevul is, geldige hhmm-tye (3 syfers word 4 met 'n nul voor), nommer teenwoordig, perk per stasie. Die QTC's tel in die telling en in die Cabrillo.
+
+## 10. Radio, PTT, TUNE, netwerkradio's, versterkers, rotors
+
+Alles word ingestel in **Impostazioni › Radio, keyer e audio…** (Instellings › Radio, keyer en klank…); met OK begin die verbinding dadelik weer. Elke veld word in hoofstuk 15 beskryf.
+
+### Verbinding van die radio
+
+| Verbinding | Gebruik |
+|---|---|
+| nessuna radio (geen radio) | frekwensie en modus word met die hand verander |
+| porta COM / USB (Hamlib) (COM/USB-poort) | Hamlib binne YA-CONTEST. Met **Porta condivisa** (Gedeelde poort) maak YA-CONTEST die poort oop en Hamlib gaan deur 'n interne brug: CAT, PTT, CW en FSK kan op dieselfde poort wees (bv. IC-7300) |
+| Icom in rete LAN (Icom oor LAN-netwerk) | protokol van RS-BA1, soos wfview: YA-CONTEST doen die UDP-aanmelding en Hamlib praat CI-V deur die plaaslike brug |
+| Kenwood TS-890 / TS-990 in rete LAN (oor LAN-netwerk) | KNS: YA-CONTEST doen die aanmelding en Hamlib praat CAT deur die plaaslike brug |
+| rigctld esterno (eksterne rigctld) | die daemon van Hamlib, op die ingetikte adres (verstek 127.0.0.1:4532) |
+
+Die lys van radio's kom uit die gelaaide Hamlib-biblioteek (anders uit `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache bo, dan die ander handelsmerke. Tik die eerste letters om te soek. Die getal tussen hakies is die Hamlib-model.
+
+As die radio nie antwoord nie, probeer die program vanself weer. Die gelese frekwensie gaan na die strook; die modus van die radio verander die modus van die program (in 'n kompetisie met net FT8/FT4, of met WSJT-X aktief, geld DATA/USB as FT8/FT4). Die program onthou die laaste frekwensie op elke band en modus.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (tot ±9900 Hz), gewys in die status van die radio.
+
+### Netwerkradio's met LAN-klank
+
+Vir Icom en Kenwood oor die netwerk tik jy die radio se IP-adres, poort (0 = standaard: Icom 50001, Kenwood 60000), gebruiker en wagwoord in. Met **Audio dalla rete** (Klank oor die netwerk) gaan die ontvangs (CW, RTTY, waterval) en die uitsending van AFSK, stemboodskappe en TUNE via LAN, sonder klankkaart. Icom: klankstroom van die radio (poort 50003). Kenwood: VoIP KNS (UDP-poort 60001; in die kieslys van die radio moet die modulasiebron op LAN wees).
+
+> ⚠ Waarskuwing: Die netwerkklank moet nog getoets word: die formate is van wfview en open890 geneem. By die Kenwood weier die radio die verbinding as 'n ander program (ARCP-890) aan die radio gekoppel is.
+
+### PTT en vertragings
+
+| PTT | Hoe |
+|---|---|
+| cat | CAT-opdrag aan die radio |
+| dtr / rts | lyn van die **Porta PTT** (PTT-poort); leeg = die CW-poort as die CW op DTR/RTS is (bv. DTR = CW, RTS = PTT), anders die CAT-poort |
+| vox | geen opdrag van die program nie |
+
+| Vertraging | Verstek | Wat dit doen |
+|---|---|---|
+| Ritardo PTT → CW (Vertraging PTT → CW) | 50 ms | wagtyd tussen PTT en eerste CW-teken (radio en aflos van die versterker) |
+| Ritardo PTT → RTTY (Vertraging PTT → RTTY) | 150 ms | mark-toon (AFSK) of PTT aan op die mark (FSK) voor die eerste karakter |
+| Ritardo PTT → voce (Vertraging PTT → stem) | 100 ms | in die makrovenster; net die deel waarvoor die PTT nog nie gewag het nie, tel |
+| Coda del PTT (PTT-nasleep) | 30 ms | die PTT bly aan ná die einde van die boodskap |
+
+### TUNE
+
+Die knoppie **TUNE** saai 'n draergolf uit vir die sekondes van **TUNE (secondi)** (TUNE (sekondes), verstek 5, van 1 tot 60). Druk weer TUNE, of Esc, om te stop.
+
+| Modus | Wat uitgesaai word |
+|---|---|
+| CW, SSB | die radio skakel oor na CW met die sleutel af; met die klank-keyer 'n aanhoudende toon op die CW-toonhoogte, die radio bly in SSB |
+| net CW via CAT | vaste draergolf in RTTY, op die mark, met die PTT |
+| RTTY | in AFSK net die mark-toon; in FSK die PTT aan met die lyn in rus op die mark |
+
+Ná die instem keer die radio terug na die vorige modus.
+
+### Versterkers
+
+Afdeling **Amplificatore** (Versterker) van die radiovenster:
+
+| Model | Verbinding |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM serie S (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, of netwerk |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400, of netwerk |
+| FlexRadio PowerGenius XL | netwerk |
+
+Die status verskyn in die balk onder: OPER/STBY/TX, band, drywing, SWR, temperatuur en 'n moontlike fout (met ⚠, in alarmkleur). **Klik** op die status: OPER/STBY. **Ctrl+klik**: herstel van die alarms. Met **Banda automatica** (Outomatiese band) volg die versterker die band van die radio, nooit tydens die uitsending nie.
+
+> ⚠ Waarskuwing: Die protokolle van die versterkers is getoets met simulators wat op die amptelike dokumente gebou is, nie op 'n regte versterker nie. Besonderhede in `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+### Rotors
+
+| Tipe | Verbinding |
+|---|---|
+| hamlib | Hamlib-model van die rotor, poort |
+| gs232, spid, easycomm, prosistel, dcu1 | seriële poort |
+| pstrotator | UDP-opdragte aan PstRotator of YA-ROT (verstek 127.0.0.1:12000) |
+| n1mm | UDP-formaat van N1MM (poort 12040) |
+
+**Alt+L** draai die rotor na die stasie in die roepseinveld (uit die azimut van die land of uit die lokator); **Alt+Shift+L** lang pad (long path). Die azimut verskyn in die status van die radio en op die lokatorkaart.
+
+## 11. Cluster en spots
+
+Kies in **Impostazioni › Rete…** (Instellings › Netwerk…), afdeling **Cluster / RBN / skimmer**, 'n nodus uit die lys: 58 openbare nodusse met CW/RTTY-skimmer (lêer `data/clusters.csv`), eers die RBN-bedieners, dan die Italiaanse nodusse, die Europese en die res van die wêreld. Langs die naam staan die soort skimmer. Of kies een van jou twee **indirizzi tuoi** (eie adresse, host:poort). Met **Connetti all'avvio** (Koppel by begin) koppel die program met jou roepsein; by verstek is dit af.
+
+| Aktiwiteit | Aanbevole nodus |
+|---|---|
+| CW-kompetisie | 'n nabye nodus met CW-skimmer |
+| RTTY-kompetisie | `telnet.reversebeacon.net:7000`, of 'n cluster met RTTY geaktiveer (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+Tydens 'n kompetisie is die RBN-stroom honderde spots per minuut: liewer 'n nabye nodus met filters aan die bedienerkant. Die filteropdragte is in `docs/CLUSTER.md`.
+
+### Die bandmap
+
+Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huidige band uit die laaste 30 minute (hoogstens 120), in volgorde van frekwensie:
+
+- in geel die vermenigvuldigers, in ligblou die nuwes, in grys deurgehaal die duplikate; die status word by elke verandering teen die logboek herbereken;
+- spots van bande buite die kompetisie kom nie in nie; spots van modusse buite die kompetisie word nie gewys nie (die modus is dié wat deur die spot verklaar word, anders word dit uit die frekwensie afgelei);
+- **klik** op 'n spot: QSY, roepsein in die veld en oorskakeling na S&P, soos N1MM;
+- **Ctrl+↑ / Ctrl+↓**: vorige of volgende spot op die band, met die duplikate oorgeslaan.
+
+Sonder cluster sê die paneel «Cluster non collegato: Impostazioni › Rete.» (Cluster nie gekoppel nie: Instellings › Netwerk.).
+
+**'n Spot stuur.** Die makro `{SPOT}` (verstek CW F10) stuur `DX frequenza nominativo` (DX frekwensie roepsein) vir die roepsein in die veld.
+
+## 12. Multi-operateur
+
+Verskeie kopieë van YA-CONTEST op 'n netwerk deel die logboek, met uitsaai-interlock. Dit word ingestel in **Impostazioni › Rete…** (Instellings › Netwerk…), afdeling **Multi-operatore (più PC in rete)** (Multi-operateur (verskeie rekenaars op netwerk)).
+
+1. Alle posisies maak dieselfde kompetisie oop.
+2. Op een posisie: **Collega più postazioni** (Koppel verskeie posisies) aan, **Questa postazione** (Hierdie posisie) = principale (hoofposisie).
+3. Op die ander: secondaria (sekondêr), met die **Indirizzo della principale** (Adres van die hoofposisie, bv. 192.168.1.10).
+4. **Nome della postazione** (Naam van die posisie) verskillend op elkeen (bv. RUN1, MULT; leeg = naam van die rekenaar).
+5. Dieselfde **Porta TCP** (TCP-poort, verstek 12070) en dieselfde **Parola segreta** (Geheime woord) op almal.
+6. **Trasmettitore** (Sender): 1 (run) of 2 (mult / TX2).
+
+Die QSO's van elke posisie kom in die logboek van die ander; wysigings en skrappings ook. 'n Logboek wat reeds vol is, begin met die eerste sinchronisasie. Die status van die verbinding en die ontvangde kletsboodskappe verskyn in die balk onder. Langs die logboek is die lêer `.multiop.json` met die status van die deling.
+
+### Uitsaaireëls
+
+Met **Regole di trasmissione** (Uitsaaireëls) op «Automatica (dal contest e dalla categoria)» (Outomaties (uit die kompetisie en die kategorie)) kom die reëls uit die reëls van die oop kompetisie en uit die kategorie (hoofstuk 4):
+
+| Kategorie | Kompetisie | Reëls |
+|---|---|---|
+| single-op | almal | Multi-Single (10 minute): een sein op 'n slag |
+| MULTI-OP, LIMITED of UNLIMITED | almal | sonder perke (multi-multi): een sein per band |
+| MULTI-OP, TWO | CQ WW, CQ WPX | Multi-Two van die kompetisie: twee seine op verskillende bande, 8 bandwisselings per horlosie-uur per sender |
+| MULTI-OP, TWO | ander | generiese Multi-Two (8 wisselings/uur per TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single met mult-stasie op 'n ander band net vir nuwe vermenigvuldigers, 10-minuut-reël |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | een sein op 'n slag, 10 minute per band, geen mult-stasie |
+| MULTI-OP, ONE | WW Digi | een sein op 'n slag, hoogstens 8 bandwisselings per uur |
+| MULTI-OP, ONE | ander | Multi-Single (10 minute) |
+
+Die venster sê watter reël vir die oop kompetisie geld. Die ander items in die lys dwing 'n bepaalde stel reëls af.
+
+Voor elke uitsending (makro, stem, TUNE, CW-sleutelbord) vra die posisie toestemming; as die reëls dit nie toelaat nie, begin die uitsending nie en sê die balk onder hoekom. Die TX2-posisie saai net uit as die huidige roepsein 'n nuwe vermenigvuldiger is, waar die reël dit vereis.
+
+> ⚠ Waarskuwing: Die reëls van ARRL DX, WAE, All Asian en WW Digi is in die kode gemerk as iets wat teen die huidige reëls nagegaan moet word.
+
+## 13. Netwerk: Club Log, QRZ, aanlyn telling, WSJT-X
+
+Alles in **Impostazioni › Rete…** (Instellings › Netwerk…); met OK begin die verbindings weer.
+
+### Ander programme (UDP)
+
+**Messaggi UDP come N1MM** (UDP-boodskappe soos N1MM, by verstek aan, na 127.0.0.1:12060): contactinfo by elke QSO, RadioInfo elke sekonde, spots. Hulle dien vir programme soos HamContestMap, rotors en statistiek.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (by verstek af, poort 2237): die dekoderings verskyn in die Testo ricevuto (Ontvangde teks), die QSO's wat deur WSJT-X gelog word, kom vanself in die logboek («Registrato da …», Gelog deur …), met die gedekodeerde lokator as die uitruiling dit nie bevat nie; dieselfde QSO wat twee keer aankom, word weggegooi. Die modus volg WSJT-X. As die poort reeds deur 'n ander program gebruik word (JTAlert, GridTracker, 'n ander logprogram), gebruik die **Indirizzo multicast** (Multicast-adres) 224.0.0.1, dieselfde in WSJT-X (Settings › Reporting › UDP Server): so ontvang almal.
+
+### Aanlyn telling
+
+**Invia il punteggio** (Stuur telling) stuur die telling elke n minute (verstek 5, van 2 tot 60) na die ingetikte bedieners, een per reël (verstek contestonlinescore.com). Roepsein en kategorie is nodig.
+
+### Rugsteun
+
+**Cartella di copia (anche cloud)** (Kopieervouer (ook wolk)): byvoorbeeld die vouer van OneDrive of Dropbox. Die logboek word elke 10 QSO's en elke 10 minute gekopieer.
+
+### Club Log
+
+Met **Invia i QSO a Club Log** (Stuur QSO's na Club Log) gaan elke pas gelogde QSO na clublog.org in die kompetisie **DXpedition**; met **Anche nei contest** (Ook in kompetisies) in alle kompetisies. Sonder netwerk bly die QSO's in die tou en gaan hulle wanneer dit terugkom. Nodig is **E-mail** (E-pos), **Password** (Wagwoord; liefs die «Application Password» van Club Log), **Nominativo del log** (Roepsein van die logboek; leeg = dié van die stasie) en die **Chiave API** (API-sleutel), wat Club Log op versoek by sy hulptoonbank verskaf.
+
+**Impostazioni › Invia tutto il log a Club Log** (Instellings › Stuur hele logboek na Club Log) stuur die hele logboek in een lêer: vir die eerste oplaai of ná 'n lang afwesigheid van netwerk.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Soek roepseine op QRZ): ná 'n kort tikpouse verskyn naam, stad, lokator, QSL-bestuurder en LoTW onder die veld. Volledige data met die XML-intekening van QRZ; daarsonder net 'n deel. **Invia i QSO al logbook QRZ** (Stuur QSO's na die QRZ-logboek; DXpedition, of ook in kompetisies) met die **Chiave API del logbook** (API-sleutel van die logboek), wat uit die instellings van die logboek op qrz.com gekopieer word.
+
+> ℹ Nota: In kompetisies wat databasisse van roepseine verbied (WRTC), gebruik die check partial net die reeds gewerkte roepseine, en N+1 en QRZ is af.
+
+## 14. Uitvoer en indien van die logboek
+
+Kieslys **File** (Lêer):
+
+| Item | Lêer |
+|---|---|
+| Esporta Cabrillo… (Voer Cabrillo uit…) | `NOMINATIVO.log`, Cabrillo 3 met die opskrif en die kategorie van die kompetisie, die verklaarde telling en die QTC's |
+| Esporta ADIF… (Voer ADIF uit…) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (Voer EDI uit (VHF)…) | een lêer `NOMINATIVO_banda.edi` per band (REG1TEST), in die vouer wat jy kies |
+| Esporta CSV (Excel)… (Voer CSV uit (Excel)…) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL-etikette (CSV vir druk)…) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Opsomming van telling…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO's, punte en vermenigvuldigers per band, duplikate, QTC, ODX, telling |
+
+Besonderhede van die Cabrillo, volgens die reëls:
+
+- LOCATION: staat of seksie vir die VSA en Kanada, «DX» vir die ander; vir ARI Sezioni en 40/80 die ASC-kode (of NM);
+- RST in die uitruiling net as die kompetisie dit voorsien;
+- ontvangde volgnommer met 3 syfers («7» → «007»);
+- IOTA-verwysings in die vorm met koppelteken (EU-031) in kompetisies met 'n IOTA-veld;
+- senderkolom vir WRTC en multi-two;
+- CQ WW RTTY: «DX» vir die stasies buite die VSA en Kanada; IOTA: CATEGORY-DXPEDITION.
+
+**Invoer.** **File › Importa Cabrillo/ADIF…** (Lêer › Voer Cabrillo/ADIF in…) voeg die QSO's by die oop kompetisie, en slaan dié wat reeds teenwoordig is oor (dieselfde roepsein, band, modus en tyd). **File › Importa definizione N1MM (.udc)…** (Lêer › Voer N1MM-definisie in (.udc)…) voeg 'n kompetisie by (gestoor in `contest` in die profiel): kontroleer punte en vermenigvuldigers, die UDC beskryf hulle nie almal nie.
+
+Die logboek word by die organiseerder ingedien via sy webwerf of per e-pos, met die uitgevoerde Cabrillo- (of EDI-)lêer.
+
+## 15. Instellings, een venster op 'n slag
+
+### Stazione (Stasie)
+
+| Veld | Wat dit doen |
+|---|---|
+| Nominativo (Roepsein) | jou roepsein |
+| Locatore (6 caratteri) (Lokator (6 karakters)) | vir afstande, azimut en VHF-kompetisies |
+| Zona CQ, Zona ITU (CQ-sone, ITU-sone) | by elke verandering uit die roepsein (cty.dat) afgelei; verander dit net as jy uit 'n ander sone werk |
+| Sezione / stato (ARRL, RAC…) (Seksie / staat) | staat of seksie vir die VSA en Kanada; al die ander «DX», wat vanself ingevul word |
+| Provincia (Provinsie) | afkorting van die provinsie (bv. NA): ARI DX, 40/80, Italiaanse kompetisies |
+| Codice ASC Sezione ARI (ASC-kode van ARI-seksie) | bv. C08: gaan in die veld LOCATION vir ARI Sezioni en 40/80; leeg = nie lid nie (NM) |
+| Club e numero socio (Klub en lidnommer) | vir klubkompetisies (bv. INORC 123, MF 456); leeg = volgnommer |
+| Riferimento IOTA (IOTA-verwysing) | net as jy van 'n eiland af uitsaai (bv. EU-031) |
+| Potenza (W) (Drywing) | |
+| Antenna (Antenna) | |
+
+Met OK word die kompetisie weer oopgemaak en die punte herbereken.
+
+### Radio, keyer e audio (Radio, keyer en klank)
+
+**Radio (CAT con Hamlib)** (Radio (CAT met Hamlib))
+
+| Veld | Verstek | Wat dit doen |
+|---|---|---|
+| Collegamento (Verbinding) | nessuna radio | hoofstuk 10 |
+| Radio | | model uit die lys van Hamlib |
+| Porta COM del CAT (COM-poort van die CAT) | | net vir COM/USB-poort |
+| Indirizzo IP della radio (IP-adres van die radio) | | net vir die LAN-netwerk |
+| Porta di rete (Netwerkpoort) | 0 | 0 = standaard (Icom 50001, Kenwood 60000) |
+| Utente della radio (Gebruiker van die radio) | | Icom: gebruiker uit die Netwerk-kieslys van die radio; Kenwood: administrateur of KNS-gebruiker |
+| Password della radio (Wagwoord van die radio) | | |
+| Audio dalla rete (Klank oor die netwerk) | af | klankontvangs en -uitsending via LAN |
+| Account Kenwood (Kenwood-rekening) | amministratore (administrateur) | nie gemerk nie = geregistreerde KNS-gebruiker (die TS-990S het net een rekening) |
+| Velocità (Spoed) | 19200 | baud van die CAT-poort |
+| Porta condivisa (ponte interno) (Gedeelde poort (interne brug)) | aan | nodig wanneer CAT, PTT en sleuteling op dieselfde poort is |
+| Indirizzo rigctld (rigctld-adres) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Hamlib-vouer) | leeg | leeg = libhamlib in die programvouer en in die standaardpaaie |
+
+**Trasmissione** (Uitsending)
+
+| Veld | Verstek | Wat dit doen |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (Vertraging PTT → CW) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (Vertraging PTT → RTTY) | 150 | 0–2000 |
+| Coda del PTT (ms) (PTT-nasleep) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (PTT-poort) | leeg | hoofstuk 10 |
+| Manipolazione CW (CW-sleuteling) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (CW-/Winkeyer-poort) | leeg | leeg = CAT-poort |
+| Velocità CW (WPM) (CW-spoed) | 28 | 10–60; daarna te verander met PgUp/PgDn |
+| Peso del CW (CW-gewig) | 50 | 25–75 |
+| Audio e PTT via TCI (Klank en PTT via TCI) | af | SunSDR / ExpertSDR: stemboodskappe, AFSK en TUNE in RTTY via TCI, PTT ingesluit |
+| Indirizzo TCI (host:porta) (TCI-adres (host:poort)) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE (sekondes)) | 5 | 1–60 |
+| Numeri tagliati in CW (Verkorte syfers in CW) | solo 5NN (net 5NN) | «solo 5NN», «5NN, 0 → T», «5NN, 0 → T, 9 → N» in die gestuurde volgnommer (bv. 001 → TT1) |
+| Trasmissione RTTY (RTTY-uitsending) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (FSK-poort) | leeg | hoofstuk 8 |
+| Tono mark (Hz) (Mark-toon) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (CW-ontvangs)
+
+| Veld | Verstek | Wat dit doen |
+|---|---|---|
+| Decodificatore CW (CW-dekodeerder) | aan | CW-teks uit die klankinset |
+| DeepCW | aan waar beskikbaar | grys as die model of ONNX Runtime ontbreek (Windows 7-pakket) |
+| Numeri abbreviati (Verkorte syfers) | aan | in die ontvangde volgnommer N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (CW-filter van die radio) | 500 | breedte van die radio se filter: die dekodeerder soek daar en die waterval wys dit |
+| Pitch CW (Hz) (CW-toonhoogte) | 600 | CW-toon by ontvangs, op die radio ingestel |
+
+**Audio** (Klank): **Ingresso (dalla radio)** (Inset (van die radio)) en **Uscita (verso la radio)** (Uitset (na die radio)), by verstek die verstek-klankkaarte.
+
+**Schermo** (Skerm): **Disegno software** (Sagteware-weergawe) vir swart venster, flikkering of vasval met ou videodrywers; geld vanaf die volgende begin.
+
+**Amplificatore** (Versterker): Modello (Model), Porta COM dell'ampli (COM-poort van die versterker), Velocità (Spoed; 0 = standaard van die model), Indirizzo IP (IP-adres; versterker op netwerk; leeg = COM-poort), Porta di rete (Netwerkpoort; 0 = standaard), Banda automatica (Outomatiese band, by verstek aan).
+
+**Rotore** (Rotor): Tipo (Tipe), Modello Hamlib rotore (Hamlib-model van rotor), Porta rotore (Rotorpoort), Indirizzo UDP (UDP-adres, verstek 127.0.0.1:12000).
+
+### Rete (Netwerk)
+
+| Afdeling | Velde |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (lys of eie adres), Indirizzo tuo n. 1 e n. 2 (Eie adres nr. 1 en nr. 2), Connetti all'avvio (Koppel by begin) |
+| Altri programmi (Ander programme) | Messaggi UDP come N1MM (UDP-boodskappe soos N1MM) e Destinazione (Bestemming); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-poort), Indirizzo multicast (Multicast-adres) |
+| Punteggio online (Aanlyn telling) | Invia il punteggio (Stuur telling), Ogni (minuti) (Elke (minute)), Server (uno per riga) (Bediener (een per reël)) |
+| Backup (Rugsteun) | Cartella di copia (Kopieervouer) |
+| Club Log | Invia i QSO (Stuur QSO's), Anche nei contest (Ook in kompetisies), E-mail (E-pos), Password (Wagwoord), Nominativo del log (Roepsein van die logboek), Chiave API (API-sleutel) |
+| QRZ.com | Cerca i nominativi (Soek roepseine), Utente (Gebruiker), Password (Wagwoord), Invia i QSO al logbook (Stuur QSO's na die logboek), Anche nei contest, Chiave API del logbook (API-sleutel van die logboek) |
+| Multi-operatore (Multi-operateur) | Collega più postazioni (Koppel verskeie posisies), Questa postazione (Hierdie posisie), Nome (Naam), Indirizzo della principale (Adres van die hoofposisie), Porta TCP (TCP-poort), Parola segreta (Geheime woord), Regole di trasmissione (Uitsaaireëls), Trasmettitore (Sender) |
+
+Die betekenis is in hoofstukke 11, 12 en 13.
+
+### Macro e messaggi vocali (Makro's en stemboodskappe)
+
+Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls elk; in die RTTY-afdeling ook **A capo automatico**, Outomatiese nuwe reël) en **Fonia (SSB)** (Foon (SSB)): hoofstukke 6 en 9. Die venster maak ook oop met regsklik op 'n F-knoppie.
+
+### Die direkte items van die kieslys Impostazioni (Instellings)
+
+| Item | Wat dit doen |
+|---|---|
+| Invio: … — cambia (Enter: … — verander) | ESM ↔ CT/QARTest-styl |
+| Righe del log: … — cambia (Logboekreëls: … — verander) | almal, laaste 5, 10, 15, 20 |
+| Tema chiaro / scuro (Ligte / donker tema) | verander die tema |
+| Scarica cty.dat e MASTER.SCP aggiornati (Laai bygewerkte cty.dat en MASTER.SCP af) | hoofstuk 2 |
+| Invia tutto il log a Club Log (Stuur hele logboek na Club Log) | hoofstuk 13 |
+| Apri cartella banche dati… (Maak databasisvouer oop…) | vouer `dati` |
+| Apri cartella messaggi vocali… (Maak vouer vir stemboodskappe oop…) | vouer `voce` |
+| Apri cartella dei log (Maak logboekvouer oop) | vouer `log` |
+
+## 16. Kortpadsleutels
+
+| Sleutel | Wat dit doen |
+|---|---|
+| Enter | ESM of log in CT-styl (hoofstuk 5); ná 'n klik op die logboek terug na die roepseinveld |
+| Ctrl+Enter | log selfs as 'n veld nie die kontrole slaag nie |
+| Spasie, Tab | volgende veld (slaan die reeds ingevulde RST oor) |
+| Shift+Tab | vorige veld |
+| Ins | sy roepsein + uitruiling (in foon F5 + F2) |
+| + | CT-styl: F3 (TU) en log |
+| F1–F12 | CW-/RTTY-makro's of stemboodskappe |
+| Esc | stop die uitsending (ook TUNE en die tou van stemboodskappe), waar die fokus ook al is |
+| Alt+W | maak die invoerreël skoon |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | ontdoen die laaste wysiging aan die logboek |
+| Ctrl+Z | QTC-modus (net in kompetisies met QTC's) |
+| Ctrl+K, Alt+K | in CW die CW-sleutelbord; in RTTY die paneel vir vrye teks |
+| Ctrl+↑ / Ctrl+↓ | vorige / volgende spot wat nie 'n duplikaat is nie (skakel oor na S&P) |
+| PgUp / PgDn | CW-spoed ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotor na die stasie |
+| Alt+Shift+L | rotor, lang pad |
+| Del (op die logboek) | skrap die gekose QSO |
+| Ctrl+F1 | venster met kortpadsleutels (ook **Aiuto › Tasti rapidi**, Hulp › Kortpadsleutels) |
+
+| Muis | Waar | Wat dit doen |
+|---|---|---|
+| klik / regsklik | modusknoppie | volgende modus / alle modusse |
+| regsklik | F-knoppie | maak die makro van daardie sleutel oop |
+| klik | band in die strook | QSY na daardie band |
+| klik / Ctrl+klik | status van die versterker | OPER/STBY / herstel van die alarms |
+| dubbelklik | logboekreël | wysig die QSO |
+| klik | roepsein in die Check partial | na die roepseinveld |
+| klik | spot | QSY, roepsein, S&P |
+| klik / Shift+klik / regsklik | Testo ricevuto (Ontvangde teks) | roepsein / uitruiling / letters ↔ syfers |
+| klik, rolwiel | watervalle | hoofstukke 7 en 8 |
+
+## 17. Reëls: maandelikse kontrole en ingeslote kompetisies
+
+### Ingeslote kompetisies
+
+Die definisies is 303 JSON-lêers in `data/contests/`; die volledige lys, met Cabrillo-kode, modusse en status van die reëls, is in `docs/CONTEST.md`. Elke definisie kom uit die amptelike reëls; dié wat as «da verificare» (moet nagegaan word, so sowat vyftig) gemerk is, moet voor die kompetisie met die reëls vergelyk word. Die lyste van toegelate waardes (provinsies, state, seksies, distrikte…) is in `data/lists/`; in dieselfde vouer kan die `.sec`-lêers van N1MM en `.mlt`-lêers van QARTest bygevoeg word.
+
+### Maandelikse kontrole
+
+Een keer per maand, twee minute ná die begin en sonder om te steur, laai die program die amptelike bladsye van die reëls af (301 kompetisies het 'n adres) en vergelyk hulle met die vorige keer. Die eerste kontrole teken net die beginsituasie aan.
+
+- **Aiuto › Controlla adesso i regolamenti** (Hulp › Kontroleer die reëls nou): kontrole dadelik ('n paar minute).
+- **Aiuto › Regolamenti cambiati…** (Hulp › Veranderde reëls…): datum van die laaste kontrole en die kompetisies waarvan die bladsy verander het; 'n klik op 'n reël maak die amptelike bladsy oop. Gaan die reëls weer na en, indien nodig, punte en vermenigvuldigers.
+
+As daar veranderde reëls is, sê 'n boodskap in die balk onder dit.
+
+## 18. Probleme en diagnoselêers
+
+### Foute
+
+Die foute word geskryf in `errori.log` in die vouer `diagnosi` van die profiel (**Aiuto › Apri cartella della diagnosi**, Hulp › Maak diagnosevouer oop). Bo 2 MB word die lêer `errori.log.1` en 'n nuwe een word oopgemaak.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hulp › Skep diagnoselêer (om na die ontwikkelaar te stuur)…) stoor 'n zip waar jy kies, met:
+
+- `sistema.txt`: weergawe, stelsel, verwerkers, AVX2, klank, DeepRTTY, DeepCW, kompetisie, QSO's, databasisse, radio;
+- `errori.log` (en `errori.log.1`);
+- `impostazioni-senza-password.json`: die instellings sonder wagwoorde, sleutels, e-posadresse, gebruikers en adresse.
+
+Niks word vanself gestuur nie: die zip stuur jy self as jy wil.
+
+### Algemene probleme
+
+| Probleem | Wat om te doen |
+|---|---|
+| «Hamlib non trovata» (Hamlib nie gevind nie) | Windows: Hamlib is in die pakket; Linux: installeer `libhamlib4`; macOS: Hamlib van Homebrew; of vul die **Cartella di Hamlib** (Hamlib-vouer) in |
+| «La porta del CAT è aperta da Hamlib» (Die CAT-poort is deur Hamlib oopgemaak) | skakel **Porta condivisa (ponte interno)** (Gedeelde poort (interne brug)) aan om DTR/RTS op dieselfde poort te gebruik |
+| die seriële poort gaan nie oop op Linux nie | voeg die gebruiker by die groep `dialout` |
+| RTTY in FSK saai nie uit nie | kontroleer FSK-poort en -lyn, of kies AFSK |
+| «WSJT-X non collegato» (WSJT-X nie gekoppel nie) | poort 2237 word deur 'n ander program gebruik: gebruik die multicast-adres 224.0.0.1 |
+| CW-dekodeerder nie beskikbaar nie | die klankinset kan beset wees: die program probeer 5 keer weer; kontroleer die klank-**Ingresso** (Inset) |
+| swart venster, flikkering, vasval | **Disegno software** (Sagteware-weergawe) in Radio, keyer e audio; of begin met `--render=software` (of `--render=wgl` vir OpenGL) |
+| die rekenaar is stadig met dekodeerder C | die ligte modus begin vanself op rekenaars sonder AVX2 met 1–2 verwerkers; die veranderlike `YA_DEEPRTTY=low` dwing dit af, `full` skakel dit af |
+| «Nessuna banca dati» (Geen databasis) | kopieer Master.dta, MASTER.SCP of call history na die vouer `dati`, of laai MASTER.SCP van die kieslys af |
+| «Cluster non collegato» (Cluster nie gekoppel nie) | kies 'n nodus en skakel **Connetti all'avvio** (Koppel by begin) aan; die roepsein moet in Stazione (Stasie) wees |
+
+### Toetse sonder radio
+
+Die omgewingsveranderlikes `YA_RTTY_WAV` en `YA_CW_WAV`, met die pad na 'n WAV-lêer, dien as klank van die radio, intyds en herhaaldelik: hulle dien om die RTTY- en CW-dekodeerders sonder radio te toets.
+
+## 19. Lisensie en erkennings
+
+YA-CONTEST is vrye sagteware: GNU General Public License v3.0 of later (lêer `LICENSE`). Geen waarborg nie. Outeur: IC8TEM.
+
+| Deel | Erkennings |
+|---|---|
+| RTTY-enjin | IonoTTY van OK2ZAW (GPL-3) |
+| Dekodeerder C | DeepRTTY van e04, uitgevoer soos in IonoSpotter |
+| CW-dekodeerder en -waterval | CWKey van IZ0JNY (GPL-3), saam met IC8TEM ontwikkel; kleurpalet uit IP-TRX-CTRL van IC8TEM |
+| DeepCW | netwerk van e04 (deepcw-engine, MIT), oorgedra na C# deur IZ0JNY, met ONNX Runtime (MIT, Microsoft) |
+| CAT en rotors | Hamlib (LGPL-2.1) |
+| Rotors en CALL3 | idees en drywers uit YA-ROT van IC8TEM |
+| Icom oor die netwerk | oorgedra van wfview (GPL-3), self gebaseer op kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Italab | uit PC Controller 1K van IC8TEM |
+| Klank | miniaudio |
+| Lande | cty.dat van AD1C (country-files.com) |
+| CQ- en ITU-sones | HB9HIL/hamradio-zones-geojson (MIT) |
+| Koppelvlak | Avalonia (MIT); lettertipes Inter en Roboto Mono (SIL Open Font License) |
+| Idees vir RTTY | MMTTY (AFC, ATC, waterval), 2Tone van G3YYD (raised cosine, demping van een toon, Repeat Match) |
+| Stemboodskappe | soos WavPTT |
+| Inspirasie | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Kompetisiereëls | uit die amptelike reëls van die organiseerders |
+
+**Aiuto › Informazioni e crediti** (Hulp › Inligting en erkennings) wys weergawe en erkennings binne die program.

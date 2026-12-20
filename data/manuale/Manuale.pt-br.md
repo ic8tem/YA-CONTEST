@@ -1,0 +1,1015 @@
+# YA-CONTEST - Manual do usuário
+
+## 1. O que é o YA-CONTEST
+
+O YA-CONTEST ("Yet Another CONTEST logger") é um programa de registro (logger) para concursos (contests) de radioamadores em HF e VHF, escrito por IC8TEM. Funciona em Windows (do Windows 7 SP1 ao Windows 11), Linux e macOS, em C# com .NET 8 e Avalonia. É software livre: GNU General Public License v3.0 ou posterior.
+
+O programa tem **uma única janela**, que se adapta à tela: do notebook de 1024×768 ao monitor de 1920×1080 e mais. Dentro da janela estão o log, o campo do indicativo com a troca (exchange), as macros F1–F12, o check partial, a pontuação, o cluster, o mapa, o texto recebido em RTTY e CW com a sua cascata, e o painel dos QTC no WAE.
+
+O que faz, em resumo:
+
+| Parte | O que contém |
+|---|---|
+| Concursos | 303 definições de concursos em `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE com QTC, concursos RTTY, VHF IARU e ARI, QSO party…); também se importam as definições UDC do N1MM |
+| Pontuação | em tempo real: duplicados, multiplicadores, estado do indicativo em cada banda, distâncias e azimutes, rate, ODX |
+| Entrada | Enter ESM como no N1MM ou estilo CT/QARTest, check partial (Master.dta, MASTER.SCP), N+1, call history, locators, verificação da troca antes de registrar |
+| Rádio | CAT com Hamlib (porta COM/USB com ponte interna, ou rigctld), rádios em rede Icom e Kenwood TS-890/TS-990 com áudio LAN, PTT, TUNE |
+| CW | WinKeyer, linhas DTR/RTS, tom de áudio ou CW via CAT; decodificador CW com cascata horizontal e DeepCW; teclado CW |
+| RTTY | recepção com o motor IonoTTY (decodificadores A, B e C = DeepRTTY), cascata vertical como no MMTTY, AFC, ATC, silenciamento de um tom, Repeat Match; transmissão AFSK ou FSK |
+| SSB | mensagens de voz WAV processadas como no WavPTT (volume, filtro, compressor), voz composta letra a letra, TCI |
+| Periféricos | amplificadores (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotores (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Rede | cluster telnet com skimmer, UDP como o N1MM, WSJT-X/JTDX/MSHV, pontuação online, Club Log, QRZ.com, multioperador com interlock |
+| Exportações | Cabrillo 3, ADIF, EDI (um arquivo por banda), CSV, etiquetas QSL, resumo; importação de Cabrillo e ADIF |
+| Segurança do log | cada QSO é escrito imediatamente no disco, desfazer, cópia de segurança em uma pasta |
+
+**Créditos principais.** Motor RTTY: IonoTTY de OK2ZAW (GPL-3). Decodificador C: DeepRTTY de e04. Decodificador CW: CWKey de IZ0JNY (GPL-3), codesenvolvimento IC8TEM; DeepCW de e04 (MIT) com ONNX Runtime. CAT e rotores: Hamlib (LGPL). Protocolos dos rotores e CALL3 do YA-ROT de IC8TEM. Icom em rede: adaptação do wfview. Países: cty.dat de AD1C. Limites das zonas CQ e ITU: HB9HIL (MIT). Interface: Avalonia; fontes Inter e Roboto Mono. Inspiração: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). A lista completa está no capítulo 19.
+
+> ⚠ Atenção: É uma versão de teste (0.1.x). As regras dos concursos marcadas «da verificare» (a verificar) na lista de concursos devem ser comparadas com o regulamento oficial antes da prova.
+
+## 2. Instalação e primeira inicialização
+
+### Pacotes
+
+Não é preciso instalar o .NET: cada pacote já contém tudo.
+
+| Pacote | Sistema | Notas |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bits | Hamlib incluído, com DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bits | instalador do mesmo pacote |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 e posteriores, 32 bits | .NET 6, Hamlib incluído, **sem DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 e posteriores | instalador do mesmo pacote |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bits | Hamlib do pacote `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib do Homebrew; aplicativo não assinado |
+
+Os pacotes estão na página *Releases* do projeto no GitHub.
+
+**Windows.** Com o zip: descompacte a pasta e execute `YA-CONTEST.exe`. Com o instalador: siga as páginas (italiano, inglês ou espanhol); pode escolher o ícone na área de trabalho. O instalador pede permissões de administrador, ou então instala só para você.
+
+**Linux.** Descompacte e execute `./YA-CONTEST`. Para o rádio é necessário o pacote `libhamlib4`; para as portas seriais o seu usuário precisa pertencer ao grupo `dialout`.
+
+**macOS.** Descompacte; o aplicativo não está assinado, por isso o sistema pede confirmação na primeira abertura. O Hamlib é instalado com o Homebrew.
+
+### Pastas de dados
+
+Configurações, logs e bancos de dados não ficam na pasta do programa, mas na pasta do perfil:
+
+| Sistema | Pasta do perfil |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux e macOS | `~/.config/YA-CONTEST` |
+| Versão portátil | `profilo` dentro da pasta do programa |
+
+Dentro da pasta do perfil:
+
+| Arquivo ou pasta | Conteúdo |
+|---|---|
+| `impostazioni.json` | todas as configurações |
+| `log` | os logs (`.yalog`) e o texto decodificado do dia (`decodifica_AAAAMMGG.txt`) |
+| `dati` | bancos de dados: Master.dta, MASTER.SCP, call history, CALL3, arquivos VHF |
+| `voce` | letras e algarismos gravados para a voz composta |
+| `WAV` | os arquivos das mensagens de voz |
+| `contest` | definições de concursos importadas (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | cty.dat baixado (tem prioridade sobre o do programa) |
+| `regolamenti.json` | resultado da última verificação dos regulamentos |
+
+**Versão portátil.** No pacote existe o arquivo `portable.txt.esempio`. Renomeie-o para `portable.txt`: a partir desse momento as configurações e os logs ficam na pasta `profilo` junto ao programa, por exemplo em um pendrive USB. O instalador não copia `portable.txt`.
+
+### Primeira inicialização
+
+1. Se o indicativo ainda não estiver definido, se abre sozinha a janela **Stazione** (Estação): escreva o indicativo e o locator (capítulo 15).
+2. **File › Nuovo contest…** (Arquivo › Novo concurso…): escolha o concurso (capítulo 4).
+3. **Impostazioni › Radio, keyer e audio…** (Configurações › Rádio, manipulador e áudio…): conexão do rádio, PTT, CW, RTTY, áudio.
+4. **Impostazioni › Rete…** (Configurações › Rede…): cluster, UDP, pontuação online.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Configurações › Baixar cty.dat e MASTER.SCP atualizados).
+6. Para fonia: **Impostazioni › Macro e messaggi vocali…** (Configurações › Macros e mensagens de voz…).
+
+### Atualizar os bancos de dados
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** baixa `cty.dat` de country-files.com (AD1C) e `MASTER.SCP` de supercheckpartial.com. Os arquivos vão para o perfil; o programa os relê imediatamente e reabre o concurso, para que países e pontos sejam recalculados. Uma mensagem na barra inferior indica o que foi atualizado.
+
+**Impostazioni › Apri cartella banche dati…** (Configurações › Abrir pasta dos bancos de dados…) abre a pasta `dati`. Pode copiar para lá manualmente:
+
+| Arquivo | Utilização |
+|---|---|
+| `*.dta` (Master.dta) | check partial; um nome com «VHF» conta como banco de dados VHF |
+| `*.scp` (MASTER.SCP) | check partial e N+1; o decodificador C do RTTY o usa para corrigir os indicativos |
+| `*history*.txt` | call history: troca já conhecida do indicativo. Se o nome começar pelo código do concurso (p. ex. `CQWWCW_history.txt`) só vale para esse concurso |
+| `CALL3*` | locators dos indicativos (VHF) |
+| `*VHF*.csv` | locators dos indicativos (VHF) |
+| `*EME*.txt` | locators das estações EME |
+
+Os bancos de dados são lidos na inicialização, em segundo plano.
+
+## 3. A janela principal
+
+De cima para baixo:
+
+| Zona | O que contém |
+|---|---|
+| Barra de menus | File (Arquivo), Modifica (Editar), Impostazioni (Configurações), Aiuto (Ajuda); à direita nome do concurso, indicativo e relógio UTC |
+| Faixa do rádio | frequência, botão do modo, RUN/S&P, TUNE, estado do rádio; à direita as bandas do concurso |
+| Área dos painéis | log, texto recebido, QTC, check partial, pontos, cluster, mapa |
+| Linha de introdução | indicativo, campos da troca, três linhas de informação; à direita as macros F1–F12 em 3 linhas × 4 colunas |
+| Barra de estado | QSO, pontos, multiplicadores, QTC, ODX, rate; pontuação; amplificador; à direita o texto transmitido e as mensagens |
+
+### Faixa do rádio
+
+- **Frequência** em kHz, lida do rádio.
+- **Botão do modo**. Clique: modo seguinte entre os do concurso. Botão direito: todos os modos (CW, SSB, RTTY, PSK, FT8, FT4, FM). Um modo que o regulamento não prevê é marcado «non previsto dal regolamento: QSO a 0 punti» (não previsto pelo regulamento: QSO com 0 pontos).
+- **RUN / S&P**. Clique: alterna entre um e outro (também Alt+U). Em RUN o botão ficem amarelo.
+- **TUNE**: portadora para sintonizar (capítulo 10). Durante a sintonia o botão muda de cor e conta os segundos.
+- **Estado do rádio**: nome do rádio e estado da conexão, split, RIT, manipulador e velocidade CW, azimute do rotor, eventuais erros do RTTY.
+- **Bandas do concurso** (à direita, no máximo 10). A banda em uso está realçada; para o indicativo que está digitando, as outras bandas ficam coloridas: multiplicador, novo, duplicado (riscado). Clique em uma banda: QSY para a última frequência usada nessa banda no modo atual, ou então para uma frequência típica.
+
+### Barra de estado
+
+À esquerda: `QSO`, `Punti` (Pontos), `Molt.` (Mult.), `QTC`, `ODX` (VHF), `Rate` sobre os últimos 10 QSO; depois a pontuação em grande e o estado do amplificador. À direita: o texto da última transmissão (`TX: …` ou `▶ F1 …` em fonia) e as mensagens do programa, que desaparecem ao fim de 8 segundos.
+
+### Disposição automática
+
+Com **Impostazioni › Disposizione pannelli…** (Configurações › Disposição dos painéis…) em «automatica» (automática) (padrão) a disposição depende da largura da janela, dividida pelo tamanho escolhido em Caratteri e dimensione (Fontes e tamanho):
+
+| Largura | Disposição |
+|---|---|
+| menos de 1200 px (compacta) | log à esquerda, por baixo o texto recebido nos modos digitais; à direita abas: Check, QTC, Punti (Pontos), Cluster, Mappa (Mapa) |
+| 1200–1700 px (média) | log, Check partial fixo, abas (Mappa nos concursos VHF, QTC, Punti, Cluster) |
+| mais de 1700 px (larga) | à esquerda o Cluster (nos concursos VHF o Mapa, largo); ao centro o log com, por baixo, o texto recebido e os QTC lado a lado; à direita Check em cima e abas embaixo |
+
+O painel **Testo ricevuto** (Texto recebido) só aparece nos modos digitais (RTTY, PSK, FT8, FT4) e em CW com o decodificador ativado. O painel **QTC** só aparece nos concursos que têm QTC (WAE). Nos concursos com locators o mapa é o dos locators.
+
+**Linhas do log.** **Impostazioni › Righe del log: … — cambia** (Configurações › Linhas do log: … — mudar) alterna entre todas, últimas 5, 10, 15, 20. Com um número, o log ocupa a altura dessas linhas e o resto do espaço vai para o texto recebido e para a cascata.
+
+### Disposição por zonas personalizada
+
+Em **Impostazioni › Disposizione pannelli…** assinale **Personalizzata** (Personalizada) e escolha uma zona para cada painel:
+
+| Zona | Posição |
+|---|---|
+| Sinistra (Esquerda) | coluna da esquerda |
+| Centro | parte superior do centro |
+| Centro in basso (Centro em baixo) | parte inferior do centro |
+| Destra in alto (Direita em cima) | coluna da direita, em cima |
+| Destra in basso (Direita em baixo) | coluna da direita, em baixo |
+| Nascosto (Oculto) | o painel não se vê |
+
+| Painel | Zona padrão |
+|---|---|
+| Log | Centro |
+| Testo RTTY/CW (Texto RTTY/CW) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (Pontos) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (Mapa) | Destra in basso |
+
+Vários painéis na mesma zona viram abas. Uma zona vazia desaparece; sem centro, a última coluna ocupa o resto do espaço. Os divisores entre as zonas são arrastados com o mouse e as medidas são mantidas de uma inicialização para a outra. **Ripristina le zone di serie** (Restaurar as zonas padrão) restaura a tabela acima.
+
+> ℹ Nota: Se tiver posto o QTC em «Nascosto», Ctrl+Z no WAE o devolve à sua zona padrão.
+
+### Fontes e tamanho
+
+**Impostazioni › Caratteri e dimensione…** (Configurações › Fontes e tamanho…):
+
+| Caixa | O que faz |
+|---|---|
+| Interfaccia (Interface) | fonte de menus, painéis, botões e janelas. Padrão: Inter (incluída, zero cortado); ou uma fonte do sistema |
+| Spaziatura fissa (Espaçamento fixo) | fonte dos indicativos, campos da troca, log, texto recebido. Padrão: Roboto Mono (incluída, zero cortado) |
+| Dimensione (Tamanho) | 80, 90, 100, 110, 125, 140, 160 %: amplia ou reduz toda a janela, texto incluído |
+| Anteprima (Pré-visualização) | uma linha de teste com a fonte de espaçamento fixo |
+
+A fonte da interface é aplicada por completo a partir da próxima inicialização; o tamanho e o espaçamento fixo imediatamente (alguns campos a partir da próxima inicialização).
+
+**Tema chiaro / scuro** (Tema claro / escuro) (menu Impostazioni) muda as cores imediatamente; por padrão o tema é escuro.
+
+### Os painéis
+
+**Log.** Colunas: UTC, Banda, Modo, Nominativo (Indicativo) (com «(dupe)» para os duplicados), Inviato (Enviado), depois um campo recebido por coluna com as etiquetas do concurso, Pt (pontos) e Molt. (multiplicadores novos; «×2», «×3» se o QSO trouxer mais do que um). Duplo clique em uma linha: edição do QSO. Delete: apaga o QSO selecionado. Depois de um clique no log basta escrever: letras, algarismos e Enter voltam ao campo do indicativo.
+
+**Check partial.** Quatro grupos: indicativos do MASTER.SCP/Master.dta que contêm o que escreve (o idêntico em cores), **N+1** (indicativos que diferem em um sinal, ordenados pelo erro típico do modo), **Nel log** (No log) (últimos QSO com indicativos semelhantes; em cinza os da banda atual), **Call history / locatore** (Call history / locator). Clique em um indicativo: vai para o campo do indicativo.
+
+**Punteggio (Pontuação).** Tabela por banda com QSO, pontos e uma coluna para cada tipo de multiplicador, depois os totais, a pontuação, a fórmula, os duplicados, o rate sobre os últimos 10 e 100 QSO e a duração.
+
+**Bandmap e cluster.** Os spots da banda atual dos últimos 30 minutos, por ordem de frequência (capítulo 11).
+
+**Mappa (Mapa).** Três vistas, a partir do menu pendente do painel: **Locatori (VHF)** (Locators (VHF)), **Zone CQ** (Zonas CQ), **Zone ITU** (Zonas ITU). A vista inicial depende do concurso.
+
+- Locators: quadrículas trabalhadas em verde, círculos a 250, 500, 750 e 1000 km, uma linha para cada QSO (a mais longa, o ODX, em amarelo), o setor do rotor, a estação procurada como um pequeno quadrado violeta, o ODX escrito embaixo. É necessário o seu locator em Stazione.
+- Zonas: planisfério com as zonas trabalhadas em verde e a zona do indicativo em curso em amarelo; embaixo «zone lavorate: n/40» (zonas trabalhadas: n/40) (ou n/90).
+
+## 4. Abrir um concurso e cabeçalho Cabrillo
+
+### Novo concurso
+
+**File › Nuovo contest…** (Arquivo › Novo concurso…) abre a lista de concursos. Na caixa **Cerca** (Procurar) escreva parte do nome ou do código Cabrillo. Cada linha mostra nome, código Cabrillo, modos, período e versão do regulamento. **Apri** (Abrir) ou duplo clique: o concurso é aberto com um log novo, `CODICE_AAAAMMGG_HHMM.yalog` na pasta dos logs.
+
+Na inicialização o programa reabre o último concurso e o último log. Se se abrir um concurso sem indicar um log, o arquivo é `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (Arquivo › Abrir log…) abre um log `.yalog` existente; o concurso é deduzido do nome do arquivo (a parte antes do primeiro «_»).
+
+Quando abre um concurso:
+
+- se o modo atual não estiver entre os do concurso, passa-se ao primeiro modo do concurso;
+- se a banda não for do concurso, passa-se para uma banda do concurso;
+- os campos da troca e as colunas do log seguem o regulamento;
+- os dados do cabeçalho e a categoria voltam a ser os salvos para esse concurso.
+
+### O arquivo do log
+
+O log `.yalog` é um arquivo de texto só de acrescento: cada inserção, alteração, exclusão e QTC é uma linha escrita imediatamente no disco. Se o PC desligar, perde-se no máximo o QSO em curso; uma linha que tenha ficado pela metade depois de uma falha é ignorada na releitura. **Impostazioni › Apri cartella dei log** (Configurações › Abrir pasta dos logs) abre a pasta.
+
+### Dados e categoria deste concurso
+
+**Impostazioni › Dati e categoria di questo contest…** (Configurações › Dados e categoria deste concurso…) contém o cabeçalho do Cabrillo, do EDI e da pontuação online. Cada concurso tem os seus valores; na primeira vez parte dos que estão em uso.
+
+| Caixa | O que faz |
+|---|---|
+| Nome, Email, Club (Nome, Email, Clube) | cabeçalho do log |
+| Operatori (multi-op) (Operadores) | indicativos dos operadores |
+| Operatore (Operador) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Assistência) | NON-ASSISTED, ASSISTED (se usar cluster, RBN ou skimmer) |
+| Banda | ALL ou uma só banda (também VHF/UHF/SHF, p. ex. 20M, 2M, 432) |
+| Potenza (Potência) | HIGH, LOW, QRP (os limites estão no regulamento) |
+| Modo | MIXED, CW, SSB, RTTY, DIGI, FM; nos concursos de um só modo vale de qualquer forma o do concurso |
+| Trasmettitori (Transmissores) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (Estação) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (só se o regulamento as previr) |
+
+A categoria serve também ao multioperador para escolher as regras de transmissão (capítulo 12). No IOTA a palavra DXPEDITION já salva é mantida.
+
+## 5. Inserir os QSO
+
+### O campo do indicativo e a troca
+
+Escreva o indicativo: tudo passa automaticamente a maiúsculas. A partir de 3 caracteres aparecem três linhas por baixo dos campos:
+
+1. país, continente, zona CQ, distância em km e azimute;
+2. **DOPPIO su questa banda** (DUPLICADO nesta banda) (cinza), ou **Nuovo moltiplicatore: …** (Novo multiplicador: …) (amarelo), ou **Nuovo · n punti** (Novo · n pontos);
+3. com o QRZ.com ativo, nome, cidade, locator, QSL manager e LoTW (capítulo 13).
+
+Os campos da troca mudam conforme o concurso e, se o regulamento o previr, conforme o indicativo (p. ex. W/VE ou DX). O campo RST é preenchido sozinho com 599 (59 em fonia). Os campos da zona CQ e ITU são preenchidos a partir do cty.dat; se corrigir a zona, fica a sua. A call history preenche os campos vazios com a troca já conhecida.
+
+**Mover-se entre os campos.** Espaço ou Tab: campo seguinte; para a frente o campo RST já preenchido é pulado. Shift+Tab: campo anterior.
+
+**Números abreviados.** Com **Numeri abbreviati** (Números abreviados) ativado (padrão, capítulo 15) pode escrever no número de série N = 9, T ou O = 0, A = 1: «1TN» passa a 109 enquanto escreve. O log registra os algarismos.
+
+### Enter: ESM ou estilo CT/QARTest
+
+A opção **Impostazioni › Invio: … — cambia** (Configurações › Enter: … — mudar) alterna entre os dois modos. O padrão é ESM.
+
+**ESM (como no N1MM)**, em RUN:
+
+| Situação | O Enter faz |
+|---|---|
+| campo do indicativo vazio | F1 (CQ) |
+| indicativo duplicado | F6 (QSO B4) |
+| troca incompleta | F5 + F2 (o indicativo dele e a troca) e foco no campo seguinte |
+| troca completa | F3 (TU) e registra o QSO |
+
+Em S&P:
+
+| Situação | O Enter faz |
+|---|---|
+| campo do indicativo vazio | nada |
+| troca incompleta | F4 (o meu indicativo) e foco no campo seguinte |
+| troca completa | F2 (troca) e registra |
+
+Em fonia F5 + F2 são duas mensagens de voz uma após a outra, com o PTT ativado.
+
+**Estilo CT/QARTest**: o Enter registra o QSO quando a troca está completa; Insert = o indicativo dele e a troca; + = F3 (TU) e registra.
+
+A tecla **Insert** envia «indicativo dele + troca» também no modo ESM.
+
+### Verificações antes de registrar
+
+Antes de registrar, o programa verifica os campos:
+
+| Campo | Verificação |
+|---|---|
+| Locator | 6 caracteres (ou 8; 4 onde o regulamento o admita), válido |
+| Quadrícula de 4 caracteres | válida (p. ex. JN61) |
+| Número de série | só algarismos, no máximo 5 |
+| Zona CQ | 1–40 |
+| Zona ITU | 1–90 |
+| Campo com lista | o valor está na lista admitida (províncias, estados, seções…) |
+
+Se um campo não estiver correto, o QSO não é registrado: a mensagem diz o que está mal e o foco vai para o campo. **Ctrl+Enter** registra na mesma.
+
+Depois vêm os **avisos suaves**, os erros mais frequentes na verificação dos logs:
+
+- indicativo ausente dos bancos de dados, com outros semelhantes presentes («forse …» (talvez …));
+- locator diferente do conhecido para esse indicativo;
+- número de série muito mais alto do que os recebidos nas últimas duas horas (são necessários pelo menos 10 QSO);
+- em VHF, distância superior a 1500 km.
+
+Ao primeiro Enter aparece o aviso (em amarelo, com «Invio di nuovo per registrare» (Enter outra vez para registrar)); ao segundo Enter o QSO é registrado.
+
+### Comandos no campo do indicativo
+
+Escreva e pressione Enter:
+
+| Escreva | O que acontece |
+|---|---|
+| uma frequência em kHz (p. ex. `14025.3`) | QSY para essa frequência |
+| uma frequência abaixo de 1000 (p. ex. `025.3`) | QSY na mesma banda: os MHz atuais são mantidos |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | mudança de modo |
+
+### Duplicados, multiplicadores e pontuação
+
+A pontuação é recalculada sozinha a cada QSO, alteração ou exclusão. Os duplicados ficam no log com «(dupe)» e valem zero. O número de série enviado é o mais alto já enviado + 1, portanto depois de uma exclusão não se repete; nos concursos VHF com distâncias o número de série é por banda.
+
+### Corrigir o log
+
+| Ação | Como |
+|---|---|
+| Alterar um QSO | duplo clique na linha, ou **Modifica › Modifica QSO selezionato** (Editar › Editar o QSO selecionado) |
+| Apagar um QSO | Delete na linha, ou **Modifica › Cancella QSO selezionato** (Editar › Apagar o QSO selecionado) |
+| Desfazer a última alteração | **Ctrl+Shift+Z**, ou **Modifica › Annulla ultima modifica al log** (Editar › Desfazer a última alteração no log) |
+| Limpar a linha de entrada | **Alt+W** |
+
+A janela **Modifica QSO** (Editar QSO):
+
+| Caixa | O que faz |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (Hora UTC (aaaa-mm-dd hh:mm:ss)) | hora do QSO |
+| Frequenza (kHz) (Frequência (kHz)) | a banda é recalculada a partir da frequência |
+| Modo | modo do QSO |
+| Nominativo (Indicativo) | |
+| Scambio ricevuto (separato da spazi) (Troca recebida (separada por espaços)) | um campo vazio é escrito «-», assim os campos seguintes ficam no seu lugar |
+| Progressivo inviato (Número de série enviado) | se mudar o número sem alterar a troca enviada, também a troca é atualizada |
+| Scambio inviato (Troca enviada) | tal como aparece no Cabrillo (p. ex. 599 015) |
+
+Uma cópia é alterada: o QSO no log só muda com OK. O desfazer vale para as inserções, alterações e exclusões feitas desde que o log foi aberto.
+
+## 6. Macros F1–F12
+
+As teclas F1–F12 (ou os botões à direita da linha de entrada) enviam a macro do modo atual: CW, RTTY (também PSK e os outros modos digitais) ou a mensagem de voz em SSB, FM e AM. No botão aparece a etiqueta da macro.
+
+**Botão direito sobre um botão**: se abre **Macro e messaggi vocali** (Macros e mensagens de voz) precisamente no campo dessa tecla e desse modo.
+
+### Macros padrão
+
+| Tecla | CW | RTTY | SSB (etiqueta) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Troca) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (O meu indicativo) |
+| F5 | `!` | `!` | Suo call (O indicativo dele) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Variáveis
+
+| Variável | Passa a |
+|---|---|
+| `*` ou `{MYCALL}` | o seu indicativo |
+| `!` ou `{CALL}` | o indicativo que está no campo |
+| `#` ou `{NR}` | o número de série a enviar (3 algarismos) |
+| `{EXCH}` | a troca a enviar conforme o concurso |
+| `{LOC}` | o seu locator |
+| `{WIPE}` | não transmite: limpa a linha de entrada |
+| `{SPOT}` | não transmite: envia ao cluster o spot do indicativo do campo na frequência atual |
+| `<` e `>` (só CW) | velocidade +2 ou −2 WPM a partir desse ponto; no fim da mensagem volta à anterior |
+| `{CR}` (só RTTY) | quebra de linha nesse ponto |
+
+Em CW 599 passa sempre a 5NN; no número de série os zeros e os noves são abreviados segundo **Numeri tagliati in CW** (Números abreviados em CW) (capítulo 15).
+
+### Quebra de linha automática em RTTY
+
+Na seção RTTY da janela das macros existe **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Quebra de linha automática — Quebra de linha antes e depois de cada macro RTTY (recomendado)), ativada por padrão. Cada macro começa em uma linha nova e termina com uma quebra de linha, como no MMTTY e nos programas de concurso: quem recebe vê cada passagem na sua própria linha. Desativada, só é transmitido o texto seguido de um espaço.
+
+### Importar as macros do N1MM
+
+**File › Importa macro N1MM (.mc)…** (Arquivo › Importar macros N1MM (.mc)…) lê um ou mais arquivos `.mc`. São usadas as teclas F1–F12 da primeira seção (RUN); as macros S&P que se seguem não são lidas. O grupo é deduzido assim: arquivos com WAV ou com «SSB» no nome → mensagens de voz; «Digi» ou «RTTY» no nome, ou `{TX}` no texto → RTTY; caso contrário CW. As variáveis do N1MM são convertidas (`{SENTRST}` → 599, `#` → `{NR}`); as que o YA-CONTEST não conhece são removidas.
+
+## 7. CW
+
+### Transmissão
+
+O manipulador é escolhido em **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Configurações › Rádio, manipulador e áudio › Manipulação CW):
+
+| Opção | Como transmite |
+|---|---|
+| none | nenhum manipulador |
+| winkeyer | WinKeyer na porta escolhida; velocidade, peso e tempos do PTT vêm do YA-CONTEST |
+| dtr / rts | linha DTR ou RTS de uma porta serial (também a mesma do CAT, com a ponte interna) |
+| audio | tom CW para a entrada de áudio do rádio, que fica em USB/AM/FM |
+| cat | o CW é gerado pelo rádio via CAT, se o Hamlib o permitir |
+
+Com DTR/RTS, se o PTT usar a mesma linha do manipulador, não se usa um PTT separado.
+
+**Velocidade.** PgUp / PgDn: ±2 WPM, imediatamente também no manipulador (de 10 a 60 WPM). A velocidade fica salva. Nas macros `<` e `>` a alteram durante um trecho.
+
+**Peso.** **Peso del CW** (Peso do CW): 50 = normal (traço = 3 pontos), mais alto = sinais mais pesados, de 25 a 75. Vale para DTR/RTS, WinKeyer e áudio.
+
+**Esc** para imediatamente a transmissão, esteja onde estiver o foco.
+
+O texto transmitido aparece em vermelho no painel **Testo ricevuto** (Texto recebido), em uma linha nova, **caractere a caractere à medida que sai** (com WinKeyer e com o manipulador em DTR/RTS; com o CW via CAT tudo no início), quando o painel está visível (CW com o decodificador ativado). Se interromper com **Esc** vê até onde chegou.
+
+### Teclado CW (Ctrl+K ou Alt+K)
+
+Só em CW. **Ctrl+K** ou **Alt+K** abre a pequena janela **Tastiera CW** (Teclado CW):
+
+- ao abrir, o PTT é ativado (depois da verificação do multioperador e do amplificador);
+- cada caractere que escreve sai imediatamente; apagar não recupera o que já foi transmitido;
+- **Enter**, ou de novo **Ctrl+K** / **Alt+K**, fecha a janela depois do último caractere em fila e liberta o PTT;
+- **Esc** para imediatamente a transmissão e fecha;
+- o texto enviado aparece em vermelho no Testo ricevuto, à medida que sai.
+
+Em RTTY **Ctrl+K** / **Alt+K** leva, em vez disso, o cursor para a caixa de texto livre (ver o capítulo RTTY).
+
+É necessário um manipulador CW configurado; em outro modo o programa diz «Tastiera CW: passa prima in CW» (Teclado CW: passe primeiro para CW).
+
+### Recepção: decodificador e cascata
+
+Com o **Decodificatore CW** (Decodificador CW) ativado (padrão), em modo CW o painel **Testo ricevuto** mostra o texto decodificado a partir da entrada de áudio do rádio, com a **cascata horizontal** por cima. O decodificador vem do CWKey de IZ0JNY.
+
+- O decodificador engata o sinal dentro do **Filtro CW della radio** (Filtro CW do rádio) (padrão 500 Hz) em torno do **Pitch CW** (Tom CW) (padrão 600 Hz) e o acompanha.
+- O **DeepCW** (rede neuronal de e04, adaptação de IZ0JNY) copia muito melhor os sinais fracos e com QSB, com cerca de 2 segundos de atraso no texto; a velocidade e o engate continuam a ser os do decodificador clássico. Não existe no pacote para Windows 7.
+- A linha de estado do painel indica a velocidade (com «~» enquanto não estiver engatado), a frequência decodificada, o tom, a SNR e se o DeepCW está ativo.
+
+**A cascata CW.** O tempo corre da esquerda para a direita (o presente à direita), a frequência está na vertical. A faixa do sinal decodificado está realçada e por baixo aparecem as letras decodificadas, alinhadas com os sinais.
+
+| Mouse | Efeito |
+|---|---|
+| clique em um traço | o decodificador se desloca para essa frequência |
+| roda | segundos visíveis (de 3 a 20): menos segundos = desliza mais depressa e os sinais ficam mais largos |
+| Ctrl + roda | intensidade |
+| Shift + roda | branco dos sinais fortes: a 0 a escala para no verde |
+
+O menu pendente no título do painel escolhe os segundos visíveis: 3, 5, 8, 10, 15, 20 s (padrão 10); a escolha é mantida.
+
+O texto decodificado não mostra as horas; com as horas UTC vai para o arquivo `log/decodifica_AAAAMMGG.txt`.
+
+## 8. RTTY
+
+### Transmissão
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Configurações › Rádio, manipulador e áudio › Transmissão RTTY):
+
+| Opção | Como transmite |
+|---|---|
+| afsk | tons de áudio (mark e space) para o rádio, a partir da placa de som, do áudio LAN ou do TCI |
+| fsk-dtr | FSK na linha DTR de uma porta serial |
+| fsk-rts | FSK na linha RTS |
+| fsk-uart | FSK a partir de uma porta serial a 45,45 baud |
+
+**Tono mark** (Tom mark) (padrão 2125 Hz; para rádios antigos pode ser usado 1275) e **Shift** (padrão 170 Hz) valem para a transmissão AFSK e para a recepção.
+
+**FSK em DTR/RTS e porta compartilhada.** A porta FSK é a escolhida em **Porta FSK**; se estiver vazia, a do PTT por linha, ou então a do CW em DTR/RTS (p. ex. uma interface em COM2), ou então a do CAT. Assim FSK, CW e PTT podem estar na mesma porta. Se o FSK estiver selecionado mas a linha ou a porta não estiverem disponíveis, o programa **não transmite** e informa isso: com o rádio em RTTY o áudio AFSK daria só o mark.
+
+**Ritardo PTT → RTTY** (Atraso PTT → RTTY) (padrão 150 ms): antes do primeiro caractere. Em AFSK é transmitido o tom do mark, em FSK o PTT fica ativado no mark; quem recebe engata e não perde as primeiras letras.
+
+O texto transmitido aparece em vermelho no painel **Testo ricevuto** (Texto recebido), em uma linha nova, **à medida que sai**: em FSK caractere a caractere tal como o manipulador o envia, em AFSK seguindo os tempos da transmissão (atrasos do PTT, tom do mark, cerca de 165 ms por caractere a 45,45 baud). Com **Esc** o eco para onde a transmissão parou. No arquivo `decodifica_AAAAMMGG.txt` fica marcado `[TX]`.
+
+### Texto livre RTTY
+
+Por baixo do texto recebido, só em RTTY, existe uma caixa de 2–3 linhas para escrever texto livre, como a janela de transmissão do MMTTY:
+
+| Tecla | O que faz |
+|---|---|
+| Enter | transmite o texto escrito (com a quebra de linha antes e depois, se a caixa das macros RTTY estiver ativada) e esvazia a caixa |
+| Shift+Enter | quebra a linha dentro da caixa, sem transmitir |
+| Esc | esvazia a caixa |
+| Ctrl+K, Alt+K | em RTTY levam o cursor para a caixa |
+
+### Recepção
+
+Em RTTY o painel **Testo ricevuto** mostra o texto do motor IonoTTY de OK2ZAW, com o espectro e a **cascata vertical** por cima, como no MMTTY e no IonoTTY. No título do painel:
+
+| Comando | O que faz |
+|---|---|
+| linha de estado | shift, centro do par (com o desvio do AFC), SNR, engatado / em procura, invertido, tom excluído |
+| decoder: C (DeepRTTY) / A / B | qual decodificador é mostrado; a escolha é mantida de uma inicialização para a outra (padrão C) |
+| AFC | o decodificador segue o centro do par dentro de ±60 Hz (desativado: ±20 Hz). Ativado por padrão |
+| ATC | nivela os dois tons: o desvanecimento seletivo (um tom que desaparece) não faz perder caracteres. Ativado por padrão |
+| { } | Repeat Match ativado ou desativado. Ativado por padrão |
+
+AFC, ATC e { } são aplicados imediatamente e ficam salvos.
+
+### Os três decodificadores
+
+| Decodificador | O que é |
+|---|---|
+| A | decodificador do IonoTTY com o filtro de tons **raised cosine** (−6 dB = baud), como no 2Tone |
+| B | decodificador do IonoTTY com soma móvel, ATC e sincronização bayesiana; suporta melhor o flutter e o desvanecimento |
+| C | **DeepRTTY**, rede neuronal de e04: de longe o melhor a 45,45 Bd e 170 Hz |
+
+O decodificador C só funciona a 45,45 Bd com shift de 170 Hz. Se não funcionar (shift diferente) ou se um tom estiver excluído, com C escolhido é mostrado o A. Se existir MASTER.SCP, o decodificador C o usa para corrigir os indicativos. Nos PC sem AVX2 e com 1–2 processadores o decodificador C trabalha em modo leve (texto cerca de 4 s atrasado).
+
+Medições na bancada de testes (dezembro de 2026, erros nos caracteres): com ruído branco o C não erra até −6 dB e erra 2 % a −9 dB, enquanto A e B perdem 4–14 % mesmo com sinal forte. O único caso em que o A supera o C é uma portadora CW a 60 Hz ao lado do sinal. O raised cosine baixa o erro médio do A de 16,1 para 15,4 %; no B piora, por isso só está no A.
+
+### A cascata RTTY
+
+Frequência na horizontal. Em cima o espectro (10 dB por divisão), por baixo a cascata com a linha mais recente em cima. As linhas laranja são o mark (contínua) e o space (tracejada), com uma faixa de ±0,8 baud; os triângulos verdes mostram onde o AFC segue realmente o sinal (quando está engatado e a SNR é de pelo menos 6 dB). Sob o mouse, duas linhas tracejadas mostram onde ficarão o mark e o space com o clique, e a frequência em Hz. Embaixo à direita: AFC, SNR, REV se o sinal estiver invertido, largura.
+
+**Largura.** Com placa de som ou áudio LAN a janela é de **600 Hz em torno do par** (roda: 600, 500, 350 Hz): o rádio já filtrou, os filtros RTTY são estreitos. Toda a banda 0–3000 Hz servirá com um SDR, que hoje ainda não é uma fonte de recepção.
+
+| Mouse | Efeito |
+|---|---|
+| clique no meio entre os dois traços | sintonia: mark e space se deslocam em torno do ponto clicado |
+| clique em um tom (mark ou space) | **o exclui** (silenciamento à 2Tone), útil com QRM em um tom: a decodificação usa o outro |
+| novo clique no tom excluído, ou no centro do par | o tom é retomado: de novo em ambos |
+| clique direito | tons HAM: volta ao mark e ao shift das configurações |
+| roda | largura (para cima = mais estreita) |
+| Ctrl + roda | luminosidade |
+| Shift + roda | contraste |
+
+Largura, luminosidade e contraste ficam salvos. O tom excluído aparece velado em cinza com «✕» na etiqueta; o silenciamento vale para os decodificadores A e B.
+
+### Repeat Match
+
+Ideia do 2Tone (G3YYD). Em um concurso, indicativos e trocas se repetem («IC8TEM IC8TEM», «599 123 123»). Quando uma palavra volta, as cópias são combinadas: com A e B **bit a bit** (LLR dos bits), com C **caractere a caractere** (confiança da rede). A palavra combinada aparece **entre { }**, em azul-claro, no fim da palavra mostrada, se for diferente das recebidas imediatamente antes. Contam as palavras de pelo menos 3 caracteres, procuradas entre as últimas 12.
+
+### Texto clicável, algarismos e letras
+
+| Mouse sobre o texto | Efeito |
+|---|---|
+| clique em uma palavra | para o campo do indicativo |
+| Shift + clique | para um campo da troca |
+| clique em um número, em um locator de 6 caracteres, ou em uma palavra formada só pelas letras Q…P | para um campo da troca |
+| arrastar | seleciona; o clique usa a seleção |
+| botão direito sobre uma palavra | letras ↔ algarismos (p. ex. «TOO» → «599», «QPQ» → «101»); de novo, volta a como foi recebida |
+
+As palavras convertidas com o botão direito aparecem em laranja.
+
+**Algarismos perdidos (FIGS perdido).** Em RTTY um número pode chegar em letras: as dez letras da fila de cima (Q W E R T Y U I O P) são os algarismos 1…0. Um valor enviado para um campo numérico (RST, número de série, zona…) é convertido sozinho, mas só se o resultado for plausível para esse campo (RST 5x9, zona CQ 1–40…). Nos campos alfabéticos e no indicativo nada muda. O valor vai para o primeiro campo da troca vazio (ou com 599/59), saltando o RST.
+
+### QTC no WAE em RTTY
+
+Com o modo QTC ativo (Ctrl+Z) e o painel em «Ricezione» (Recepção), as linhas `hhmm NOMINATIVO numero` do texto recebido preenchem sozinhas a tabela dos QTC (capítulo 9).
+
+## 9. SSB, mensagens de voz e QTC
+
+### Mensagens de voz como no WavPTT
+
+Em SSB, FM e AM as teclas F1–F12 reproduzem um arquivo WAV cada uma, com o PTT ativado. Uma tecla pressionada durante a transmissão vai **para a fila**: 50 ms de pausa e o PTT continua ativado. **Esc** interrompe e esvazia a fila.
+
+Em **Impostazioni › Macro e messaggi vocali…** (Configurações › Macros e mensagens de voz…), seção Fonia:
+
+| Caixa | O que faz |
+|---|---|
+| Volume | logarítmico: 0 = silêncio, 1 ≈ o arquivo tal como está (padrão), 50 ≈ ×32, 100 = ×1000; os picos acima do máximo são limitados |
+| Filtro | nenhum, 300–2700 Hz (padrão), 500–2400 Hz, 500–2100 Hz: passa-banda Butterworth de 4.ª ordem, depois do compressor |
+| Compressore (Compressor) | Spento (Desativado), 3 (padrão) … 13 dB: 2:1, os picos mais fortes descem esses dB, depois outros tantos dB de recuperação |
+| Ritardo PTT → voce (ms) (Atraso PTT → voz (ms)) | espera entre a ativação do PTT e o início da mensagem, 0–300 (padrão 100) |
+
+Para cada tecla, uma linha **SSB F1…F12**:
+
+| Elemento | O que faz |
+|---|---|
+| Etichetta (Etiqueta) | o texto no botão |
+| Testo (Texto) | lembrete do que diz a mensagem |
+| File WAV (Arquivo WAV) | o arquivo; com **…** você o escolhe e ele é copiado para a pasta `WAV` do perfil |
+| ▶ | audição de teste na placa de som padrão, sem PTT, com o volume, o filtro e o compressor escolhidos |
+| ■ | para a audição |
+| composta | depois do arquivo, o indicativo dito letra a letra |
+
+**Voz composta.** Na pasta `voce` do perfil (**Impostazioni › Apri cartella messaggi vocali…** (Configurações › Abrir pasta das mensagens de voz…)) coloque uma gravação por letra e algarismo: `a.wav` … `z.wav`, `0.wav` … `9.wav`, e `stroke.wav` para a barra «/». Uma mensagem marcada «composta» diz o indicativo do campo com estas gravações.
+
+> ℹ Nota: Em Linux e macOS os nomes dos arquivos distinguem maiúsculas e minúsculas: use minúsculas (`a.wav`).
+
+**TCI.** Com **Audio e PTT via TCI** (Áudio e PTT via TCI) (capítulo 10) as mensagens vão para o rádio SunSDR/ExpertSDR via TCI, PTT incluído, em vez de saírem pela placa de som.
+
+O botão F mostra embaixo à direita `▶ Fn etichetta` (etiqueta) durante a transmissão. Se o arquivo faltar, o programa avisa.
+
+### QTC (WAE)
+
+Nos concursos WAE o painel **QTC (WAE)** serve para enviar e receber os QTC. **Ctrl+Z** ativa e desativa o modo QTC, também a partir do próprio painel; se o painel estiver em uma aba, a aba passa para primeiro plano.
+
+| Elemento | O que faz |
+|---|---|
+| Stazione (Estação) | com quem troca os QTC; ao ativar, é preenchido com o indicativo do campo |
+| Serie/n (Série/n) | número da série e número de linhas (p. ex. 12/7) |
+| Invio / Ricezione (Envio / Recepção) | se os QTC são enviados ou recebidos por você |
+| linha de informação | QTC trocados com essa estação e quantos faltam (máximo do regulamento, 10 no WAE) |
+| 10 linhas | hhmm, indicativo, número |
+| Prepara dal log (Preparar a partir do log) | preenche as linhas com os QSO ainda não enviados como QTC (não com a própria estação), até ao máximo que falta; preenche a série e passa para Invio |
+| Trasmetti righe (Transmitir linhas) | transmite `QTC serie serie` e as linhas |
+| Registra serie (Registrar série) | registra os QTC e esvazia as linhas |
+
+Antes de registrar, são verificados: indicativo da estação, série «número/linhas» com as linhas realmente preenchidas, horas hhmm válidas (3 algarismos passam a 4 com o zero à frente), número presente, limite por estação. Os QTC entram na pontuação e no Cabrillo.
+
+## 10. Rádio, PTT, TUNE, rádios em rede, amplificadores, rotores
+
+Tudo se configura em **Impostazioni › Radio, keyer e audio…** (Configurações › Rádio, manipulador e áudio…); com OK a conexão reinicia imediatamente. Cada caixa está descrita no capítulo 15.
+
+### Conexão do rádio
+
+| Conexão | Utilização |
+|---|---|
+| nessuna radio (nenhum rádio) | frequência e modo são mudados manualmente |
+| porta COM / USB (Hamlib) (porta COM / USB) | Hamlib dentro do YA-CONTEST. Com **Porta condivisa** (Porta compartilhada) o YA-CONTEST abre a porta e o Hamlib passa por uma ponte interna: CAT, PTT, CW e FSK podem estar na mesma porta (p. ex. IC-7300) |
+| Icom in rete LAN (Icom em rede LAN) | protocolo do RS-BA1, como o wfview: o YA-CONTEST faz o login UDP e o Hamlib fala CI-V a partir da ponte local |
+| Kenwood TS-890 / TS-990 in rete LAN (em rede LAN) | KNS: o YA-CONTEST faz o login e o Hamlib fala CAT a partir da ponte local |
+| rigctld esterno (rigctld externo) | o daemon do Hamlib, no endereço indicado (padrão 127.0.0.1:4532) |
+
+A lista de rádios vem da biblioteca Hamlib carregada (ou então de `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache no topo, depois as outras marcas. Escreva as primeiras letras para procurar. O número entre parênteses é o modelo Hamlib.
+
+Se o rádio não responder, o programa volta a tentar sozinho. A frequência lida vai para a faixa; o modo do rádio muda o modo do programa (em um concurso só FT8/FT4, ou com o WSJT-X ativo, DATA/USB vale como FT8/FT4). O programa recorda a última frequência em cada banda e modo.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (até ±9900 Hz), mostrado no estado do rádio.
+
+### Rádios em rede com áudio LAN
+
+Para Icom e Kenwood em rede escreva o endereço IP, a porta (0 = padrão: Icom 50001, Kenwood 60000), o usuário e a senha do rádio. Com **Audio dalla rete** (Áudio pela rede) a recepção (CW, RTTY, cascata) e a transmissão AFSK, das mensagens de voz e do TUNE passam pela LAN, sem placa de som. Icom: fluxo de áudio do rádio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; no menu do rádio a fonte de modulação deve estar em LAN).
+
+> ⚠ Atenção: O áudio em rede ainda está por testar: os formatos foram retirados do wfview e do open890. Com o Kenwood, se outro programa (ARCP-890) estiver conectado ao rádio, o rádio recusa a conexão.
+
+### PTT e atrasos
+
+| PTT | Como |
+|---|---|
+| cat | comando CAT para o rádio |
+| dtr / rts | linha da **Porta PTT**; vazia = a porta do CW se o CW estiver em DTR/RTS (p. ex. DTR = CW, RTS = PTT), ou então a porta do CAT |
+| vox | nenhum comando do programa |
+
+| Atraso | Padrão | O que faz |
+|---|---|---|
+| Ritardo PTT → CW (Atraso PTT → CW) | 50 ms | espera entre o PTT e o primeiro sinal CW (rádio e relé do amplificador) |
+| Ritardo PTT → RTTY (Atraso PTT → RTTY) | 150 ms | tom do mark (AFSK) ou PTT ativado no mark (FSK) antes do primeiro caractere |
+| Ritardo PTT → voce (Atraso PTT → voz) | 100 ms | na janela das macros; conta a parte que o PTT ainda não esperou |
+| Coda del PTT (Cauda do PTT) | 30 ms | o PTT continua ativado depois do fim da mensagem |
+
+### TUNE
+
+O botão **TUNE** transmite uma portadora durante os segundos de **TUNE (secondi)** (TUNE (segundos)) (padrão 5, de 1 a 60). Pressione de novo TUNE, ou Esc, para parar.
+
+| Modo | O que transmite |
+|---|---|
+| CW, SSB | o rádio passa para CW com a manipulação em baixo; com o manipulador de áudio, um tom contínuo no tom do CW, o rádio fica em SSB |
+| só CW via CAT | portadora fixa em RTTY, no mark, com o PTT |
+| RTTY | em AFSK só o tom do mark; em FSK o PTT ativado com a linha em repouso no mark |
+
+No fim da sintonia o rádio volta ao modo anterior.
+
+### Amplificadores
+
+Seção **Amplificatore** (Amplificador) da janela do rádio:
+
+| Modelo | Conexão |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM série S (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, ou rede |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400, ou rede |
+| FlexRadio PowerGenius XL | rede |
+
+O estado aparece na barra inferior: OPER/STBY/TX, banda, potência, ROE, temperatura e uma eventual avaria (com ⚠, na cor de alarme). **Clique** no estado: OPER/STBY. **Ctrl+clique**: reset dos alarmes. Com **Banda automatica** (Banda automática) o amplificador segue a banda do rádio, nunca durante a transmissão.
+
+> ⚠ Atenção: Os protocolos dos amplificadores foram testados com simuladores construídos a partir dos documentos oficiais, não em um amplificador real. Detalhes em `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+### Rotores
+
+| Tipo | Conexão |
+|---|---|
+| hamlib | modelo Hamlib do rotor, porta |
+| gs232, spid, easycomm, prosistel, dcu1 | porta serial |
+| pstrotator | comandos UDP para o PstRotator ou o YA-ROT (padrão 127.0.0.1:12000) |
+| n1mm | formato UDP do N1MM (porta 12040) |
+
+**Alt+L** roda o rotor para a estação do campo do indicativo (a partir do azimute do país ou do locator); **Alt+Shift+L** caminho longo. O azimute aparece no estado do rádio e no mapa dos locators.
+
+## 11. Cluster e spots
+
+Em **Impostazioni › Rete…** (Configurações › Rede…), seção **Cluster / RBN / skimmer**, escolha um nó da lista: 58 nós públicos com skimmer CW/RTTY (arquivo `data/clusters.csv`), primeiro os servidores RBN, depois os nós italianos, os europeus e o resto do mundo. Ao lado do nome está o tipo de skimmer. Ou então escolha um dos seus dois **indirizzi tuoi** (endereços próprios) (host:porta). Com **Connetti all'avvio** (Conectar na inicialização) o programa se conecta com o seu indicativo; por padrão está desativado.
+
+| Atividade | Nó recomendado |
+|---|---|
+| Concursos CW | um nó próximo com skimmer CW |
+| Concursos RTTY | `telnet.reversebeacon.net:7000`, ou um cluster com RTTY ativado (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+Em concurso o fluxo RBN é de centenas de spots por minuto: é melhor um nó próximo com filtros do lado do servidor. Os comandos dos filtros estão em `docs/CLUSTER.md`.
+
+### O bandmap
+
+O painel **Bandmap e cluster** mostra os spots da banda atual dos últimos 30 minutos (no máximo 120), por ordem de frequência:
+
+- em amarelo os multiplicadores, em azul-claro os novos, em cinza riscados os duplicados; o estado é recalculado sobre o log a cada alteração;
+- os spots de bandas fora do concurso não entram; os spots de modos fora do concurso não são mostrados (o modo é o declarado pelo spot, ou então é deduzido da frequência);
+- **clique** em um spot: QSY, indicativo no campo e passagem para S&P, como no N1MM;
+- **Ctrl+↑ / Ctrl+↓**: spot anterior ou seguinte na banda, saltando os duplicados.
+
+Sem cluster o painel diz «Cluster non collegato: Impostazioni › Rete.» (Cluster não conectado: Configurações › Rede.).
+
+**Enviar um spot.** A macro `{SPOT}` (padrão CW F10) envia `DX frequenza nominativo` (DX frequência indicativo) para o indicativo do campo.
+
+## 12. Multioperador
+
+Várias cópias do YA-CONTEST em rede compartilham o log, com interlock de transmissão. É configurado em **Impostazioni › Rete…** (Configurações › Rede…), seção **Multi-operatore (più PC in rete)** (Multioperador (vários PC em rede)).
+
+1. Todos os postos abrem o mesmo concurso.
+2. Em um posto: **Collega più postazioni** (Conectar vários postos) ativado, **Questa postazione** (Este posto) = principale (principal).
+3. Nos outros: secondaria (secundário), com o **Indirizzo della principale** (Endereço do principal) (p. ex. 192.168.1.10).
+4. **Nome della postazione** (Nome do posto) diferente em cada um (p. ex. RUN1, MULT; vazio = nome do PC).
+5. A mesma **Porta TCP** (padrão 12070) e a mesma **Parola segreta** (Palavra secreta) em todos.
+6. **Trasmettitore** (Transmissor): 1 (run) ou 2 (mult / TX2).
+
+Os QSO de cada posto chegam ao log dos outros; as alterações e exclusões também. Um log já preenchido começa com a primeira sincronização. O estado da conexão e as mensagens de chat recebidas aparecem na barra inferior. Junto ao log existe o arquivo `.multiop.json` com o estado do compartilhamento.
+
+### Regras de transmissão
+
+Com **Regole di trasmissione** (Regras de transmissão) em «Automatica (dal contest e dalla categoria)» (Automática (a partir do concurso e da categoria)) as regras vêm do regulamento do concurso aberto e da categoria (capítulo 4):
+
+| Categoria | Concurso | Regras |
+|---|---|---|
+| single-op | todos | Multi-Single (10 minutos): um sinal de cada vez |
+| MULTI-OP, LIMITED ou UNLIMITED | todos | sem limites (multi-multi): um sinal por banda |
+| MULTI-OP, TWO | CQ WW, CQ WPX | Multi-Two do concurso: dois sinais em bandas diferentes, 8 mudanças de banda por hora de relógio e por transmissor |
+| MULTI-OP, TWO | outros | Multi-Two genérico (8 mudanças/hora por TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single com estação mult em outra banda só para multiplicadores novos, regra dos 10 minutos |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | um sinal de cada vez, 10 minutos por banda, nenhuma estação mult |
+| MULTI-OP, ONE | WW Digi | um sinal de cada vez, no máximo 8 mudanças de banda por hora |
+| MULTI-OP, ONE | outros | Multi-Single (10 minutos) |
+
+A janela indica qual regra vale para o concurso aberto. As outras opções da lista impõem um regulamento.
+
+Antes de cada transmissão (macro, voz, TUNE, teclado CW) o posto pede autorização; se as regras não o permitirem, a transmissão não começa e a barra inferior diz porquê. O posto TX2 só transmite se o indicativo em curso for um novo multiplicador, onde a regra o exija.
+
+> ⚠ Atenção: As regras de ARRL DX, WAE, All Asian e WW Digi estão marcadas no código como a verificar no regulamento em vigor.
+
+## 13. Rede: Club Log, QRZ, pontuação online, WSJT-X
+
+Tudo em **Impostazioni › Rete…** (Configurações › Rede…); com OK as conexões reiniciam.
+
+### Outros programas (UDP)
+
+**Messaggi UDP come N1MM** (Mensagens UDP como o N1MM) (ativado por padrão, para 127.0.0.1:12060): contactinfo a cada QSO, RadioInfo a cada segundo, spots. Servem a programas como o HamContestMap, a rotores e a estatísticas.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (desativado por padrão, porta 2237): as decodificações aparecem no Testo ricevuto (Texto recebido), os QSO registrados pelo WSJT-X entram sozinhos no log («Registrato da …» (Registrado por …)), com o locator decodificado se a troca não o contiver; o mesmo QSO chegado duas vezes é descartado. O modo segue o WSJT-X. Se a porta já estiver sendo usada por outro programa (JTAlert, GridTracker, outro logger) use o **Indirizzo multicast** (Endereço multicast) 224.0.0.1, o mesmo no WSJT-X (Settings › Reporting › UDP Server): assim todos recebem.
+
+### Pontuação online
+
+**Invia il punteggio** (Enviar a pontuação) envia a pontuação a cada n minutos (padrão 5, de 2 a 60) para os servidores indicados, um por linha (padrão contestonlinescore.com). São necessários o indicativo e a categoria.
+
+### Cópia de segurança
+
+**Cartella di copia (anche cloud)** (Pasta de cópia (também na nuvem)): por exemplo a pasta do OneDrive ou do Dropbox. O log é copiado a cada 10 QSO e a cada 10 minutos.
+
+### Club Log
+
+Com **Invia i QSO a Club Log** (Enviar os QSO para o Club Log) cada QSO acabado de registrar vai para clublog.org no concurso **DXpedition**; com **Anche nei contest** (Também nos concursos) em todos os concursos. Sem rede os QSO ficam em fila e partem quando ela volta. São necessários **E-mail**, **Password** (de preferência a «Application Password» do Club Log), **Nominativo del log** (Indicativo do log) (vazio = o da estação) e a **Chiave API** (Chave API), que o Club Log fornece mediante pedido ao seu helpdesk.
+
+**Impostazioni › Invia tutto il log a Club Log** (Configurações › Enviar todo o log para o Club Log) envia todo o log em um arquivo: para o primeiro envio ou depois de uma longa ausência de rede.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Procurar os indicativos no QRZ): depois de uma breve pausa na escrita, por baixo do campo aparecem nome, cidade, locator, QSL manager e LoTW. Dados completos com a assinatura XML do QRZ; sem ela, só uma parte. **Invia i QSO al logbook QRZ** (Enviar os QSO para o logbook do QRZ) (DXpedition, ou também nos concursos) com a **Chiave API del logbook** (Chave API do logbook), que se copia das configurações do logbook em qrz.com.
+
+> ℹ Nota: Nos concursos que proíbem os bancos de dados de indicativos (WRTC) o check partial usa só os indicativos já trabalhados; o N+1 e o QRZ ficam desativados.
+
+## 14. Exportações e envio do log
+
+Menu **File** (Arquivo):
+
+| Opção | Arquivo |
+|---|---|
+| Esporta Cabrillo… (Exportar Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 com o cabeçalho e a categoria do concurso, a pontuação declarada e os QTC |
+| Esporta ADIF… (Exportar ADIF…) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (Exportar EDI (VHF)…) | um arquivo `NOMINATIVO_banda.edi` por banda (REG1TEST), na pasta que escolher |
+| Esporta CSV (Excel)… (Exportar CSV (Excel)…) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (Etiquetas QSL (CSV para impressão)…) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Resumo da pontuação…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, pontos e multiplicadores por banda, duplicados, QTC, ODX, pontuação |
+
+Particularidades do Cabrillo, segundo os regulamentos:
+
+- LOCATION: estado ou seção para EUA e Canadá, «DX» para os outros; para ARI Sezioni e 40/80 o código ASC (ou NM);
+- RST na troca só se o concurso o previr;
+- número de série recebido com 3 algarismos («7» → «007»);
+- referências IOTA na forma com hífen (EU-031) nos concursos com campo IOTA;
+- coluna do transmissor para WRTC e multi-two;
+- CQ WW RTTY: «DX» para as estações fora dos EUA e do Canadá; IOTA: CATEGORY-DXPEDITION.
+
+**Importar.** **File › Importa Cabrillo/ADIF…** (Arquivo › Importar Cabrillo/ADIF…) acrescenta os QSO ao concurso aberto, saltando os já presentes (mesmo indicativo, banda, modo e hora). **File › Importa definizione N1MM (.udc)…** (Arquivo › Importar definição N1MM (.udc)…) acrescenta um concurso (salvo em `contest` no perfil): verifique pontos e multiplicadores, o UDC não os descreve todos.
+
+O envio do log ao organizador é feito pelo site dele ou por e-mail, com o arquivo Cabrillo (ou EDI) exportado.
+
+## 15. Configurações, uma janela de cada vez
+
+### Stazione (Estação)
+
+| Caixa | O que faz |
+|---|---|
+| Nominativo (Indicativo) | o seu indicativo |
+| Locatore (6 caratteri) (Locator (6 caracteres)) | para distâncias, azimutes e concursos VHF |
+| Zona CQ, Zona ITU | deduzidas do indicativo (cty.dat) a cada alteração; altere-as só se operar a partir de outra zona |
+| Sezione / stato (ARRL, RAC…) (Seção / estado) | estado ou seção para EUA e Canadá; todos os outros «DX», que se preenche sozinho |
+| Provincia (Província) | sigla da província (p. ex. NA): ARI DX, 40/80, concursos italianos |
+| Codice ASC Sezione ARI (Código ASC da Seção ARI) | p. ex. C08: vai para o campo LOCATION para ARI Sezioni e 40/80; vazio = não sócio (NM) |
+| Club e numero socio (Clube e número de sócio) | para os concursos de clube (p. ex. INORC 123, MF 456); vazio = número de série |
+| Riferimento IOTA (Referência IOTA) | só se transmitir a partir de uma ilha (p. ex. EU-031) |
+| Potenza (W) (Potência (W)) | |
+| Antenna (Antena) | |
+
+Com OK o concurso é reaberto e os pontos são recalculados.
+
+### Radio, keyer e audio (Rádio, manipulador e áudio)
+
+**Radio (CAT con Hamlib)** (Rádio (CAT com Hamlib))
+
+| Caixa | Padrão | O que faz |
+|---|---|---|
+| Collegamento (Conexão) | nessuna radio (nenhum rádio) | capítulo 10 |
+| Radio (Rádio) | | modelo da lista do Hamlib |
+| Porta COM del CAT (Porta COM do CAT) | | só para porta COM/USB |
+| Indirizzo IP della radio (Endereço IP do rádio) | | só para a rede LAN |
+| Porta di rete (Porta de rede) | 0 | 0 = padrão (Icom 50001, Kenwood 60000) |
+| Utente della radio (Usuário do rádio) | | Icom: usuário do menu Rede do rádio; Kenwood: administrador ou usuário KNS |
+| Password della radio (Senha do rádio) | | |
+| Audio dalla rete (Áudio pela rede) | desativada | recepção e transmissão de áudio pela LAN |
+| Account Kenwood (Conta Kenwood) | amministratore (administrador) | desmarcada = usuário registrado KNS (o TS-990S tem uma só conta) |
+| Velocità (Velocidade) | 19200 | baud da porta CAT |
+| Porta condivisa (ponte interno) (Porta compartilhada (ponte interna)) | ativada | necessária quando CAT, PTT e manipulação estão na mesma porta |
+| Indirizzo rigctld (Endereço rigctld) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Pasta do Hamlib) | vazia | vazia = libhamlib na pasta do programa e nos caminhos padrão |
+
+**Trasmissione** (Transmissão)
+
+| Caixa | Padrão | O que faz |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (Atraso PTT → CW (ms)) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (Atraso PTT → RTTY (ms)) | 150 | 0–2000 |
+| Coda del PTT (ms) (Cauda do PTT (ms)) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (Porta PTT (DTR/RTS)) | vazia | capítulo 10 |
+| Manipolazione CW (Manipulação CW) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer | vazia | vazia = porta do CAT |
+| Velocità CW (WPM) (Velocidade CW (WPM)) | 28 | 10–60; depois é alterada com PgUp/PgDn |
+| Peso del CW (Peso do CW) | 50 | 25–75 |
+| Audio e PTT via TCI (Áudio e PTT via TCI) | desativada | SunSDR / ExpertSDR: mensagens de voz, AFSK e TUNE em RTTY via TCI, PTT incluído |
+| Indirizzo TCI (host:porta) (Endereço TCI (host:porta)) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE (segundos)) | 5 | 1–60 |
+| Numeri tagliati in CW (Números abreviados em CW) | solo 5NN (só 5NN) | «solo 5NN», «5NN, 0 → T», «5NN, 0 → T, 9 → N» no número de série enviado (p. ex. 001 → TT1) |
+| Trasmissione RTTY (Transmissão RTTY) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK | vazia | capítulo 8 |
+| Tono mark (Hz) (Tom mark (Hz)) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (Recepção CW)
+
+| Caixa | Padrão | O que faz |
+|---|---|---|
+| Decodificatore CW (Decodificador CW) | ativado | texto CW a partir da entrada de áudio |
+| DeepCW | ativado onde existe | em cinza se faltarem o modelo ou o ONNX Runtime (pacote Windows 7) |
+| Numeri abbreviati (Números abreviados) | ativado | no número de série recebido N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (Filtro CW do rádio (Hz)) | 500 | largura do filtro do rádio: o decodificador procura aí e a cascata a mostra |
+| Pitch CW (Hz) (Tom CW (Hz)) | 600 | tom do CW em recepção definido no rádio |
+
+**Audio** (Áudio): **Ingresso (dalla radio)** (Entrada (do rádio)) e **Uscita (verso la radio)** (Saída (para o rádio)), por padrão as placas padrão.
+
+**Schermo** (Tela): **Disegno software** (Desenho por software) para janela preta, cintilação ou bloqueios com drivers de vídeo antigos; vale a partir da próxima inicialização.
+
+**Amplificatore** (Amplificador): Modello (Modelo), Porta COM dell'ampli (Porta COM do amplificador), Velocità (Velocidade) (0 = padrão do modelo), Indirizzo IP (Endereço IP) (amplificador em rede; vazio = porta COM), Porta di rete (Porta de rede) (0 = padrão), Banda automatica (Banda automática) (ativada por padrão).
+
+**Rotore** (Rotor): Tipo, Modello Hamlib rotore (Modelo Hamlib do rotor), Porta rotore (Porta do rotor), Indirizzo UDP (Endereço UDP) (padrão 127.0.0.1:12000).
+
+### Rete (Rede)
+
+| Seção | Caixas |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (lista ou endereço próprio), Indirizzo tuo n. 1 e n. 2 (Endereço próprio n.º 1 e n.º 2), Connetti all'avvio (Conectar na inicialização) |
+| Altri programmi (Outros programas) | Messaggi UDP come N1MM (Mensagens UDP como o N1MM) e Destinazione (Destino); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast (Endereço multicast) |
+| Punteggio online (Pontuação online) | Invia il punteggio (Enviar a pontuação), Ogni (minuti) (A cada (minutos)), Server (uno per riga) (Servidor (um por linha)) |
+| Backup (Cópia de segurança) | Cartella di copia (Pasta de cópia) |
+| Club Log | Invia i QSO (Enviar os QSO), Anche nei contest (Também nos concursos), E-mail, Password, Nominativo del log (Indicativo do log), Chiave API (Chave API) |
+| QRZ.com | Cerca i nominativi (Procurar os indicativos), Utente (Usuário), Password, Invia i QSO al logbook (Enviar os QSO para o logbook), Anche nei contest (Também nos concursos), Chiave API del logbook (Chave API do logbook) |
+| Multi-operatore (Multioperador) | Collega più postazioni (Conectar vários postos), Questa postazione (Este posto), Nome, Indirizzo della principale (Endereço do principal), Porta TCP, Parola segreta (Palavra secreta), Regole di trasmissione (Regras de transmissão), Trasmettitore (Transmissor) |
+
+O significado está nos capítulos 11, 12 e 13.
+
+### Macro e messaggi vocali (Macros e mensagens de voz)
+
+Seções **Macro CW** (Macros CW) e **Macro RTTY** (Macros RTTY) (12 linhas cada; na seção RTTY também **A capo automatico** (Quebra de linha automática)) e **Fonia (SSB)**: capítulos 6 e 9. A janela também se abre com o botão direito sobre um botão F.
+
+### As opções diretas do menu Impostazioni
+
+| Opção | O que faz |
+|---|---|
+| Invio: … — cambia (Enter: … — mudar) | ESM ↔ estilo CT/QARTest |
+| Righe del log: … — cambia (Linhas do log: … — mudar) | todas, últimas 5, 10, 15, 20 |
+| Tema chiaro / scuro (Tema claro / escuro) | muda o tema |
+| Scarica cty.dat e MASTER.SCP aggiornati (Baixar cty.dat e MASTER.SCP atualizados) | capítulo 2 |
+| Invia tutto il log a Club Log (Enviar todo o log para o Club Log) | capítulo 13 |
+| Apri cartella banche dati… (Abrir pasta dos bancos de dados…) | pasta `dati` |
+| Apri cartella messaggi vocali… (Abrir pasta das mensagens de voz…) | pasta `voce` |
+| Apri cartella dei log (Abrir pasta dos logs) | pasta `log` |
+
+## 16. Atalhos de teclado
+
+| Tecla | O que faz |
+|---|---|
+| Enter | ESM ou registro estilo CT (capítulo 5); depois de um clique no log volta ao campo do indicativo |
+| Ctrl+Enter | registra mesmo que um campo não passe a verificação |
+| Espaço, Tab | campo seguinte (salta o RST já preenchido) |
+| Shift+Tab | campo anterior |
+| Insert | indicativo dele + troca (em fonia F5 + F2) |
+| + | estilo CT: F3 (TU) e registra |
+| F1–F12 | macros CW/RTTY ou mensagens de voz |
+| Esc | para a transmissão (também TUNE e a fila das mensagens de voz), esteja onde estiver o foco |
+| Alt+W | limpa a linha de entrada |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | desfaz a última alteração no log |
+| Ctrl+Z | modo QTC (só nos concursos com QTC) |
+| Ctrl+K, Alt+K | em CW o teclado CW; em RTTY a caixa de texto livre |
+| Ctrl+↑ / Ctrl+↓ | spot anterior / seguinte não duplicado (passa para S&P) |
+| PgUp / PgDn | velocidade CW ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotor para a estação |
+| Alt+Shift+L | rotor, caminho longo |
+| Delete (no log) | apaga o QSO selecionado |
+| Ctrl+F1 | janela dos atalhos de teclado (também **Aiuto › Tasti rapidi** (Ajuda › Atalhos de teclado)) |
+
+| Mouse | Onde | O que faz |
+|---|---|---|
+| clique / botão direito | botão do modo | modo seguinte / todos os modos |
+| botão direito | botão F | abre a macro dessa tecla |
+| clique | banda na faixa | QSY para essa banda |
+| clique / Ctrl+clique | estado do amplificador | OPER/STBY / reset dos alarmes |
+| duplo clique | linha do log | edita o QSO |
+| clique | indicativo no Check partial | para o campo do indicativo |
+| clique | spot | QSY, indicativo, S&P |
+| clique / Shift+clique / botão direito | Testo ricevuto (Texto recebido) | indicativo / troca / letras ↔ algarismos |
+| clique, roda | cascatas | capítulos 7 e 8 |
+
+## 17. Regulamentos: verificação mensal e concursos incluídos
+
+### Concursos incluídos
+
+As definições são 303 arquivos JSON em `data/contests/`; a lista completa, com código Cabrillo, modos e estado das regras, está em `docs/CONTEST.md`. Cada definição vem do regulamento oficial; as marcadas «da verificare» (a verificar) (cerca de cinquenta) devem ser comparadas com o regulamento antes da prova. As listas dos valores admitidos (províncias, estados, seções, condados…) estão em `data/lists/`; na mesma pasta podem ser acrescentados os arquivos `.sec` do N1MM e `.mlt` do QARTest.
+
+### Verificação mensal
+
+Uma vez por mês, dois minutos depois da inicialização e sem incomodar, o programa baixa as páginas oficiais dos regulamentos (301 concursos têm o endereço) e as compara com a vez anterior. A primeira verificação só registra a situação de partida.
+
+- **Aiuto › Controlla adesso i regolamenti** (Ajuda › Verificar agora os regulamentos): verificação imediata (alguns minutos).
+- **Aiuto › Regolamenti cambiati…** (Ajuda › Regulamentos alterados…): data da última verificação e os concursos cuja página mudou; um clique em uma linha abre a página oficial. Volte a verificar o regulamento e, se necessário, pontos e multiplicadores.
+
+Se houver regulamentos alterados, uma mensagem na barra inferior avisa.
+
+## 18. Problemas e arquivos de diagnóstico
+
+### Erros
+
+Os erros são escritos em `errori.log` na pasta `diagnosi` do perfil (**Aiuto › Apri cartella della diagnosi** (Ajuda › Abrir pasta de diagnóstico)). Acima de 2 MB o arquivo passa a `errori.log.1` e um novo é aberto.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Ajuda › Criar arquivo de diagnóstico (para enviar aos desenvolvedores)…) salva um zip onde escolher, com:
+
+- `sistema.txt`: versão, sistema, processadores, AVX2, áudio, DeepRTTY, DeepCW, concurso, QSO, bancos de dados, rádio;
+- `errori.log` (e `errori.log.1`);
+- `impostazioni-senza-password.json`: as configurações sem senhas, chaves, e-mails, usuários e endereços.
+
+Nada é enviado sozinho: o zip é enviado por você, se quiser.
+
+### Problemas frequentes
+
+| Problema | O que fazer |
+|---|---|
+| «Hamlib non trovata» (Hamlib não encontrado) | Windows: o Hamlib está no pacote; Linux: instale `libhamlib4`; macOS: Hamlib do Homebrew; ou então indique a **Cartella di Hamlib** (Pasta do Hamlib) |
+| «La porta del CAT è aperta da Hamlib» (A porta do CAT está aberta pelo Hamlib) | ative **Porta condivisa (ponte interno)** (Porta compartilhada (ponte interna)) para usar DTR/RTS na mesma porta |
+| a porta serial não abre em Linux | acrescente o usuário ao grupo `dialout` |
+| o RTTY em FSK não transmite | verifique a porta e a linha FSK, ou escolha AFSK |
+| «WSJT-X non collegato» (WSJT-X não conectado) | a porta 2237 está sendo usada por outro programa: use o endereço multicast 224.0.0.1 |
+| decodificador CW não disponível | a entrada de áudio pode estar ocupada: o programa tenta 5 vezes; verifique a **Ingresso** (Entrada) de áudio |
+| janela preta, cintilação, bloqueios | **Disegno software** (Desenho por software) em Radio, keyer e audio; ou inicie com `--render=software` (ou `--render=wgl` para OpenGL) |
+| o PC fica lento com o decodificador C | o modo leve é ativado sozinho nos PC sem AVX2 com 1–2 processadores; a variável `YA_DEEPRTTY=low` o força, `full` o desativa |
+| «Nessuna banca dati» (Nenhum banco de dados) | copie Master.dta, MASTER.SCP ou a call history para a pasta `dati`, ou baixe o MASTER.SCP a partir do menu |
+| «Cluster non collegato» (Cluster não conectado) | escolha um nó e ative **Connetti all'avvio** (Conectar na inicialização); é necessário o indicativo em Stazione (Estação) |
+
+### Testes sem rádio
+
+As variáveis de ambiente `YA_RTTY_WAV` e `YA_CW_WAV`, com o caminho de um arquivo WAV, fazem de áudio do rádio, em tempo real e em repetição: servem para testar os decodificadores RTTY e CW sem rádio.
+
+## 19. Licença e créditos
+
+O YA-CONTEST é software livre: GNU General Public License v3.0 ou posterior (arquivo `LICENSE`). Sem nenhuma garantia. Autor: IC8TEM.
+
+| Parte | Créditos |
+|---|---|
+| Motor RTTY | IonoTTY de OK2ZAW (GPL-3) |
+| Decodificador C | DeepRTTY de e04, executado como no IonoSpotter |
+| Decodificador e cascata CW | CWKey de IZ0JNY (GPL-3), codesenvolvimento IC8TEM; paleta do IP-TRX-CTRL de IC8TEM |
+| DeepCW | rede de e04 (deepcw-engine, MIT), adaptação para C# de IZ0JNY, com ONNX Runtime (MIT, Microsoft) |
+| CAT e rotores | Hamlib (LGPL-2.1) |
+| Rotores e CALL3 | ideias e drivers do YA-ROT de IC8TEM |
+| Icom em rede | adaptação do wfview (GPL-3), por sua vez baseado no kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Italab | do PC Controller 1K de IC8TEM |
+| Áudio | miniaudio |
+| Países | cty.dat de AD1C (country-files.com) |
+| Zonas CQ e ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Interface | Avalonia (MIT); fontes Inter e Roboto Mono (SIL Open Font License) |
+| Ideias para o RTTY | MMTTY (AFC, ATC, cascata), 2Tone de G3YYD (raised cosine, silenciamento de um tom, Repeat Match) |
+| Mensagens de voz | como o WavPTT |
+| Inspiração | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Regras dos concursos | dos regulamentos oficiais dos organizadores |
+
+**Aiuto › Informazioni e crediti** (Ajuda › Informações e créditos) mostra a versão e os créditos dentro do programa.

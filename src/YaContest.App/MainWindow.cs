@@ -81,6 +81,8 @@ public sealed partial class MainWindow : Window
     public MainWindow(Settings s)
     {
         _s = s;
+        ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? (s.Language ?? "it") : s.ManualLanguage;
+        ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
         Title = "YA-CONTEST";
         Width = 1366; Height = 768; MinWidth = 1000; MinHeight = 700; WindowState = WindowState.Maximized;
         this.Res(BackgroundProperty, "YaBg");

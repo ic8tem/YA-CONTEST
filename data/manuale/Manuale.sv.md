@@ -1,0 +1,1015 @@
+# YA-CONTEST - Bruksanvisning
+
+## 1. Vad är YA-CONTEST
+
+YA-CONTEST ("Yet Another CONTEST logger") är en loggare för HF- och VHF-contester för radioamatörer, skriven av IC8TEM. Den körs på Windows (från Windows 7 SP1 till Windows 11), Linux och macOS, i C# med .NET 8 och Avalonia. Det är fri programvara: GNU General Public License v3.0 eller senare.
+
+Programmet har **ett enda fönster**, som anpassar sig till skärmen: från en bärbar dator med 1024×768 till en bildskärm på 1920×1080 och större. I fönstret finns loggen, anropssignalfältet med utväxlingen, makrona F1–F12, check partial, poängen, klustret, kartan, den mottagna RTTY- och CW-texten med vattenfallet, och QTC-panelen i WAE.
+
+Vad den gör, i korthet:
+
+| Del | Innehåll |
+|---|---|
+| Contester | 303 contestdefinitioner i `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE med QTC, RTTY-contester, VHF IARU och ARI, QSO-partyn…); även UDC-definitioner från N1MM kan importeras |
+| Poäng | i realtid: dubbletter, multiplikatorer, anropssignalens status på varje band, avstånd och azimut, rate, ODX |
+| Inmatning | Enter ESM som N1MM eller i CT/QARTest-stil, check partial (Master.dta, MASTER.SCP), N+1, call history, lokatorer, kontroll av utväxlingen innan loggning |
+| Radio | CAT med Hamlib (COM/USB-port med intern brygga, eller rigctld), nätverksradio från Icom och Kenwood TS-890/TS-990 med LAN-ljud, PTT, TUNE |
+| CW | WinKeyer, DTR/RTS-ledningar, ljudton eller CW via CAT; CW-avkodare med horisontellt vattenfall och DeepCW; CW-tangentbord |
+| RTTY | mottagning med IonoTTY-motorn (avkodare A, B och C = DeepRTTY), vertikalt vattenfall som MMTTY, AFC, ATC, mute av en ton, Repeat Match; sändning i AFSK eller FSK |
+| SSB | WAV-röstmeddelanden bearbetade som i WavPTT (volym, filter, kompressor), röst sammansatt bokstav för bokstav, TCI |
+| Kringutrustning | slutsteg (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotorer (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Nätverk | telnet-kluster med skimmer, UDP som N1MM, WSJT-X/JTDX/MSHV, onlinepoäng, Club Log, QRZ.com, multioperatör med interlock |
+| Export | Cabrillo 3, ADIF, EDI (en fil per band), CSV, QSL-etiketter, sammanfattning; import av Cabrillo och ADIF |
+| Loggens säkerhet | varje QSO skrivs direkt till disk, ångra, säkerhetskopia i en mapp |
+
+**Viktigaste tack.** RTTY-motor: IonoTTY av OK2ZAW (GPL-3). Avkodare C: DeepRTTY av e04. CW-avkodare: CWKey av IZ0JNY (GPL-3), utvecklad tillsammans med IC8TEM; DeepCW av e04 (MIT) med ONNX Runtime. CAT och rotorer: Hamlib (LGPL). Rotorprotokoll och CALL3 från YA-ROT av IC8TEM. Icom via nätverk: portering från wfview. Länder: cty.dat av AD1C. Gränser för CQ- och ITU-zoner: HB9HIL (MIT). Gränssnitt: Avalonia; typsnitten Inter och Roboto Mono. Inspiration: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Den fullständiga listan finns i kapitel 19.
+
+> ⚠ Varning: Detta är en testversion (0.1.x). Contestregler som i contestlistan är märkta «da verificare» (ska kontrolleras) måste jämföras med det officiella regelverket före tävlingen.
+
+## 2. Installation och första start
+
+### Paket
+
+.NET behöver inte installeras: varje paket innehåller redan allt.
+
+| Paket | System | Anmärkningar |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bitar | Hamlib ingår, med DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bitar | installationsprogram för samma paket |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 och senare, 32 bitar | .NET 6, Hamlib ingår, **utan DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 och senare | installationsprogram för samma paket |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bitar | Hamlib från paketet `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib från Homebrew; appen är inte signerad |
+
+Paketen finns på projektets sida *Releases* på GitHub.
+
+**Windows.** Med zip-filen: packa upp mappen och starta `YA-CONTEST.exe`. Med installationsprogrammet: följ sidorna (italienska, engelska eller spanska); du kan välja en ikon på skrivbordet. Installationsprogrammet ber om administratörsbehörighet, eller om att installera bara för dig.
+
+**Linux.** Packa upp och starta `./YA-CONTEST`. För radion behövs paketet `libhamlib4`; för serieportarna måste din användare vara med i gruppen `dialout`.
+
+**macOS.** Packa upp; appen är inte signerad, så systemet ber om bekräftelse första gången den öppnas. Hamlib installeras med Homebrew.
+
+### Datamappar
+
+Inställningar, loggar och databaser ligger inte i programmappen utan i profilmappen:
+
+| System | Profilmapp |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux och macOS | `~/.config/YA-CONTEST` |
+| Portabel version | `profilo` inne i programmappen |
+
+I profilmappen:
+
+| Fil eller mapp | Innehåll |
+|---|---|
+| `impostazioni.json` | alla inställningar |
+| `log` | loggarna (`.yalog`) och dagens avkodade text (`decodifica_AAAAMMGG.txt`) |
+| `dati` | databaser: Master.dta, MASTER.SCP, call history, CALL3, VHF-filer |
+| `voce` | inspelade bokstäver och siffror för den sammansatta rösten |
+| `WAV` | filerna med röstmeddelanden |
+| `contest` | importerade contestdefinitioner (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | nedladdad cty.dat (har företräde framför programmets egen) |
+| `regolamenti.json` | resultatet av den senaste kontrollen av regelverken |
+
+**Portabel version.** I paketet finns filen `portable.txt.esempio`. Byt namn på den till `portable.txt`: från och med då ligger inställningar och loggar i mappen `profilo` bredvid programmet, till exempel på ett USB-minne. Installationsprogrammet kopierar inte `portable.txt`.
+
+### Första start
+
+1. Om anropssignalen ännu inte är inställd öppnas fönstret **Stazione** (Station) automatiskt: ange anropssignal och lokator (kapitel 15).
+2. **File › Nuovo contest…** (Arkiv › Ny contest…): välj contest (kapitel 4).
+3. **Impostazioni › Radio, keyer e audio…** (Inställningar › Radio, keyer och ljud…): anslutning av radion, PTT, CW, RTTY, ljud.
+4. **Impostazioni › Rete…** (Inställningar › Nätverk…): kluster, UDP, onlinepoäng.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Inställningar › Hämta uppdaterade cty.dat och MASTER.SCP).
+6. För telefoni: **Impostazioni › Macro e messaggi vocali…** (Inställningar › Makron och röstmeddelanden…).
+
+### Uppdatera databaserna
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** hämtar `cty.dat` från country-files.com (AD1C) och `MASTER.SCP` från supercheckpartial.com. Filerna hamnar i profilen; programmet läser in dem direkt och öppnar contesten igen, så att länder och poäng räknas om. Ett meddelande i fältet längst ned talar om vad som har uppdaterats.
+
+**Impostazioni › Apri cartella banche dati…** (Inställningar › Öppna databasmappen…) öppnar mappen `dati`. Du kan kopiera dit manuellt:
+
+| Fil | Användning |
+|---|---|
+| `*.dta` (Master.dta) | check partial; ett namn med «VHF» räknas som VHF-databas |
+| `*.scp` (MASTER.SCP) | check partial och N+1; RTTY-avkodare C använder den för att rätta anropssignaler |
+| `*history*.txt` | call history: anropssignalens redan kända utväxling. Om namnet börjar med contestens kod (t.ex. `CQWWCW_history.txt`) gäller den bara för den contesten |
+| `CALL3*` | anropssignalernas lokatorer (VHF) |
+| `*VHF*.csv` | anropssignalernas lokatorer (VHF) |
+| `*EME*.txt` | EME-stationernas lokatorer |
+
+Databaserna läses in vid start, i bakgrunden.
+
+## 3. Huvudfönstret
+
+Uppifrån och ned:
+
+| Område | Innehåll |
+|---|---|
+| Menyrad | File, Modifica, Impostazioni, Aiuto (Arkiv, Redigera, Inställningar, Hjälp); till höger contestens namn, anropssignal och UTC-klocka |
+| Radioremsa | frekvens, trafiksättsknapp, RUN/S&P, TUNE, radions status; till höger contestens band |
+| Panelområde | logg, mottagen text, QTC, check partial, poäng, kluster, karta |
+| Inmatningsrad | anropssignal, utväxlingsfält, tre informationsrader; till höger makrona F1–F12 i 3 rader × 4 kolumner |
+| Statusfält | QSO, poäng, multiplikatorer, QTC, ODX, rate; poängsumma; slutsteg; till höger den sända texten och meddelandena |
+
+### Radioremsa
+
+- **Frekvens** i kHz, avläst från radion.
+- **Trafiksättsknapp**. Klick: nästa trafiksätt bland contestens. Högerklick: alla trafiksätt (CW, SSB, RTTY, PSK, FT8, FT4, FM). Ett trafiksätt som regelverket inte tillåter märks med «non previsto dal regolamento: QSO a 0 punti» (inte tillåtet enligt regelverket: QSO ger 0 poäng).
+- **RUN / S&P**. Klick: växlar mellan de två (även Alt+U). I RUN är knappen gul.
+- **TUNE**: bärvåg för avstämning (kapitel 10). Under avstämningen byter knappen färg och räknar sekunderna.
+- **Radions status**: radions namn och anslutningens status, split, RIT, keyer och CW-hastighet, rotorns azimut, eventuella RTTY-fel.
+- **Contestens band** (till höger, högst 10). Det aktuella bandet är markerat; för den anropssignal du skriver är de andra banden färgade: multiplikator, ny, dubblett (överstruken). Klick på ett band: QSY till den senast använda frekvensen på det bandet i aktuellt trafiksätt, annars till en typisk frekvens.
+
+### Statusfält
+
+Till vänster: `QSO`, `Punti` (poäng), `Molt.` (multiplikatorer), `QTC`, `ODX` (VHF), `Rate` över de senaste 10 QSO:na; sedan poängsumman i stor stil och slutstegets status. Till höger: texten från den senaste sändningen (`TX: …` eller `▶ F1 …` i telefoni) och programmets meddelanden, som försvinner efter 8 sekunder.
+
+### Automatisk layout
+
+Med **Impostazioni › Disposizione pannelli…** (Inställningar › Panellayout…) inställt på «automatica» (automatisk, standard) beror layouten på fönstrets bredd, delad med storleken vald i Caratteri e dimensione (Typsnitt och storlek):
+
+| Bredd | Layout |
+|---|---|
+| under 1200 px (kompakt) | logg till vänster, under den den mottagna texten i digitala trafiksätt; till höger flikar: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Poäng, Kluster, Karta) |
+| 1200–1700 px (medel) | logg, fast Check partial, flikar (Mappa i VHF-contester, QTC, Punti, Cluster) |
+| över 1700 px (bred) | till vänster Cluster (i VHF-contester Mappa, bred); i mitten loggen med mottagen text och QTC sida vid sida under; till höger Check överst och flikar nederst |
+
+Panelen **Testo ricevuto** (Mottagen text) visas bara i digitala trafiksätt (RTTY, PSK, FT8, FT4) och i CW med avkodaren påslagen. Panelen **QTC** visas bara i contester med QTC (WAE). I contester med lokatorer är kartan lokatorkartan.
+
+**Loggrader.** **Impostazioni › Righe del log: … — cambia** (Inställningar › Loggrader: … — ändra) växlar i tur och ordning mellan alla, senaste 5, 10, 15, 20. Med ett tal får loggen höjden av så många rader och resten av utrymmet går till den mottagna texten och vattenfallet.
+
+### Anpassad layout i zoner
+
+I **Impostazioni › Disposizione pannelli…** kryssar du i **Personalizzata** (Anpassad) och väljer en zon för varje panel:
+
+| Zon | Placering |
+|---|---|
+| Sinistra (Vänster) | kolumn till vänster |
+| Centro (Mitten) | övre delen av mitten |
+| Centro in basso (Mitten nederst) | nedre delen av mitten |
+| Destra in alto (Höger överst) | kolumn till höger, överst |
+| Destra in basso (Höger nederst) | kolumn till höger, nederst |
+| Nascosto (Dold) | panelen syns inte |
+
+| Panel | Standardzon |
+|---|---|
+| Log | Centro |
+| Testo RTTY/CW (RTTY/CW-text) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (Poäng) | Destra in basso |
+| Cluster (Kluster) | Sinistra |
+| Mappa (Karta) | Destra in basso |
+
+Flera paneler i samma zon blir flikar. En tom zon försvinner; utan mitten tar den sista kolumnen resten av utrymmet. Avdelarna mellan zonerna dras med musen och måtten sparas från start till start. **Ripristina le zone di serie** (Återställ standardzonerna) återställer tabellen ovan.
+
+> ℹ Obs: Om du har satt QTC till «Nascosto» flyttar Ctrl+Z i WAE tillbaka den till dess standardzon.
+
+### Typsnitt och storlek
+
+**Impostazioni › Caratteri e dimensione…** (Inställningar › Typsnitt och storlek…):
+
+| Fält | Vad det gör |
+|---|---|
+| Interfaccia (Gränssnitt) | typsnitt för menyer, paneler, knappar och fönster. Standard Inter (medföljer, överstruken nolla); eller ett systemtypsnitt |
+| Spaziatura fissa (Fast teckenbredd) | typsnitt för anropssignaler, utväxlingsfält, logg, mottagen text. Standard Roboto Mono (medföljer, överstruken nolla) |
+| Dimensione (Storlek) | 80, 90, 100, 110, 125, 140, 160 %: förstorar eller förminskar hela fönstret, text inräknad |
+| Anteprima (Förhandsvisning) | en provrad med typsnittet med fast teckenbredd |
+
+Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast teckenbredd direkt (vissa fält från nästa start).
+
+**Tema chiaro / scuro** (Ljust / mörkt tema, menyn Impostazioni) byter färgerna direkt; som standard är temat mörkt.
+
+### Panelerna
+
+**Logg.** Kolumner: UTC, Banda, Modo, Nominativo (Band, Trafiksätt, Anropssignal; med «(dupe)» för dubbletter), Inviato (Sänt), sedan ett mottaget fält per kolumn med contestens etiketter, Pt (poäng) och Molt. (nya multiplikatorer; «×2», «×3» om QSO:t ger mer än en). Dubbelklick på en rad: redigera QSO:t. Del: tar bort det markerade QSO:t. Efter ett klick i loggen räcker det att skriva: bokstäver, siffror och Enter går tillbaka till anropssignalfältet.
+
+**Check partial.** Fyra grupper: anropssignaler från MASTER.SCP/Master.dta som innehåller det du skriver (den identiska i färg), **N+1** (anropssignaler som skiljer sig med ett tecken, sorterade efter trafiksättets typiska fel), **Nel log** (I loggen: senaste QSO med liknande anropssignaler; i grått de på aktuellt band), **Call history / locatore** (Call history / lokator). Klick på en anropssignal: den hamnar i anropssignalfältet.
+
+**Poäng.** Tabell per band med QSO, poäng och en kolumn för varje typ av multiplikator, sedan summorna, poängsumman, formeln, dubbletterna, raten över de senaste 10 och 100 QSO:na och tiden.
+
+**Bandmap och kluster.** Spottar på aktuellt band från de senaste 30 minuterna, i frekvensordning (kapitel 11).
+
+**Karta.** Tre vyer, från panelens rullgardinsmeny: **Locatori (VHF)** (Lokatorer), **Zone CQ** (CQ-zoner), **Zone ITU** (ITU-zoner). Startvyn beror på contesten.
+
+- Lokatorer: körda rutor i grönt, cirklar på 250, 500, 750 och 1000 km, en linje för varje QSO (den längsta, ODX, i gult), rotorns sektor, den sökta stationen som en liten lila fyrkant, ODX utskrivet nederst. Din lokator måste finnas i Stazione (Station).
+- Zoner: världskarta med de körda zonerna i grönt och zonen för den aktuella anropssignalen i gult; nederst «zone lavorate: n/40» (körda zoner: n/40, eller n/90).
+
+## 4. Öppna en contest och Cabrillo-huvud
+
+### Ny contest
+
+**File › Nuovo contest…** (Arkiv › Ny contest…) öppnar listan över contester. Skriv en del av namnet eller Cabrillo-koden i fältet **Cerca** (Sök). Varje rad visar namn, Cabrillo-kod, trafiksätt, period och regelverkets version. **Apri** (Öppna) eller dubbelklick: contesten öppnas med en ny logg, `CODICE_AAAAMMGG_HHMM.yalog` i loggmappen.
+
+Vid start öppnar programmet den senaste contesten och den senaste loggen igen. Om en contest öppnas utan angiven logg blir filen `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (Arkiv › Öppna logg…) öppnar en befintlig `.yalog`-logg; contesten härleds ur filnamnet (delen före det första «_»).
+
+När du öppnar en contest:
+
+- om det aktuella trafiksättet inte finns bland contestens byts det till contestens första trafiksätt;
+- om bandet inte hör till contesten byts det till ett av contestens band;
+- utväxlingsfälten och loggens kolumner följer regelverket;
+- huvuddata och klass blir åter de som sparats för den contesten.
+
+### Loggfilen
+
+`.yalog`-loggen är en textfil som bara läggs till: varje inmatning, ändring, borttagning och QTC är en rad som skrivs direkt till disk. Om datorn stängs av förlorar du högst det pågående QSO:t; en rad som blivit halvfärdig efter en krasch hoppas över vid omläsning. **Impostazioni › Apri cartella dei log** (Inställningar › Öppna loggmappen) öppnar mappen.
+
+### Uppgifter och klass för denna contest
+
+**Impostazioni › Dati e categoria di questo contest…** (Inställningar › Uppgifter och klass för denna contest…) innehåller huvudet för Cabrillo, EDI och onlinepoäng. Varje contest har sina egna värden; första gången utgår de från dem som används.
+
+| Fält | Vad det gör |
+|---|---|
+| Nome, Email, Club (Namn, e-post, klubb) | loggens huvud |
+| Operatori (multi-op) (Operatörer) | operatörernas anropssignaler |
+| Operatore (Operatör) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Assistans) | NON-ASSISTED, ASSISTED (om du använder kluster, RBN eller skimmer) |
+| Banda (Band) | ALL eller ett enda band (även VHF/UHF/SHF, t.ex. 20M, 2M, 432) |
+| Potenza (Effekt) | HIGH, LOW, QRP (gränserna står i regelverket) |
+| Modo (Trafiksätt) | MIXED, CW, SSB, RTTY, DIGI, FM; i contester med ett enda trafiksätt gäller ändå contestens |
+| Trasmettitori (Sändare) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (Station) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (Tid) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (bara om regelverket har dem) |
+
+Klassen används också vid multioperatör för att välja sändningsreglerna (kapitel 12). I IOTA behålls ordet DXPEDITION om det redan är sparat.
+
+## 5. Mata in QSO
+
+### Anropssignalfältet och utväxlingen
+
+Skriv anropssignalen: allt blir automatiskt versaler. Från 3 tecken visas tre rader under fälten:
+
+1. land, kontinent, CQ-zon, avstånd i km och azimut;
+2. **DOPPIO su questa banda** (DUBBLETT på detta band, grått), eller **Nuovo moltiplicatore: …** (Ny multiplikator: …, gult), eller **Nuovo · n punti** (Ny · n poäng);
+3. med QRZ.com aktivt: namn, ort, lokator, QSL-manager och LoTW (kapitel 13).
+
+Utväxlingsfälten ändras efter contesten och, om regelverket föreskriver det, efter anropssignalen (t.ex. W/VE eller DX). RST-fältet fylls i automatiskt med 599 (59 i telefoni). Fälten för CQ- och ITU-zon fylls i från cty.dat; om du rättar zonen behålls din. Call history fyller i de tomma fälten med den redan kända utväxlingen.
+
+**Flytta mellan fälten.** Mellanslag eller Tab: nästa fält; framåt hoppas det redan ifyllda RST-fältet över. Shift+Tab: föregående fält.
+
+**Förkortade siffror.** Med **Numeri abbreviati** (Förkortade siffror) påslaget (standard, kapitel 15) kan du i löpnumret skriva N = 9, T eller O = 0, A = 1: «1TN» blir 109 medan du skriver. Loggen sparar siffrorna.
+
+### Enter: ESM eller CT/QARTest-stil
+
+Menyalternativet **Impostazioni › Invio: … — cambia** (Inställningar › Enter: … — ändra) växlar mellan de två. Standard är ESM.
+
+**ESM (som N1MM)**, i RUN:
+
+| Situation | Enter gör |
+|---|---|
+| anropssignalfältet tomt | F1 (CQ) |
+| dubblett | F6 (QSO B4) |
+| ofullständig utväxling | F5 + F2 (hans anropssignal och utväxling) och fokus på nästa fält |
+| fullständig utväxling | F3 (TU) och loggar QSO:t |
+
+I S&P:
+
+| Situation | Enter gör |
+|---|---|
+| anropssignalfältet tomt | ingenting |
+| ofullständig utväxling | F4 (min anropssignal) och fokus på nästa fält |
+| fullständig utväxling | F2 (utväxling) och loggar |
+
+I telefoni är F5 + F2 två röstmeddelanden efter varandra, med PTT nedtryckt.
+
+**CT/QARTest-stil**: Enter loggar QSO:t när utväxlingen är fullständig; Ins = hans anropssignal och utväxling; + = F3 (TU) och logga.
+
+Tangenten **Ins** sänder «hans anropssignal + utväxling» även i ESM-läge.
+
+### Kontroller innan loggning
+
+Innan loggning kontrollerar programmet fälten:
+
+| Fält | Kontroll |
+|---|---|
+| Locatore (Lokator) | 6 tecken (eller 8; 4 där regelverket tillåter det), giltig |
+| Ruta med 4 tecken | giltig (t.ex. JN61) |
+| Progressivo (Löpnummer) | bara siffror, högst 5 |
+| Zona CQ (CQ-zon) | 1–40 |
+| Zona ITU (ITU-zon) | 1–90 |
+| Fält med lista | värdet finns i listan över tillåtna värden (provinser, delstater, sektioner…) |
+
+Om ett fält inte stämmer loggas inte QSO:t: meddelandet säger vad som är fel och fokus går till fältet. **Ctrl+Enter** loggar ändå.
+
+Sedan kommer de **mjuka varningarna**, för de fel som oftast hittas vid loggkontrollen:
+
+- anropssignalen saknas i databaserna, men det finns liknande («forse …», kanske …);
+- lokatorn skiljer sig från den kända för den anropssignalen;
+- löpnummer mycket högre än de som mottagits de senaste två timmarna (minst 10 QSO behövs);
+- på VHF: avstånd över 1500 km.
+
+Vid första Enter visas varningen (i gult, med «Invio di nuovo per registrare», Enter igen för att logga); vid andra Enter loggas QSO:t.
+
+### Kommandon i anropssignalfältet
+
+Skriv och tryck Enter:
+
+| Skriv | Vad som händer |
+|---|---|
+| en frekvens i kHz (t.ex. `14025.3`) | QSY till den frekvensen |
+| en frekvens under 1000 (t.ex. `025.3`) | QSY inom samma band: aktuella MHz behålls |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | byte av trafiksätt |
+
+### Dubbletter, multiplikatorer och poäng
+
+Poängen räknas om automatiskt vid varje QSO, ändring eller borttagning. Dubbletter blir kvar i loggen med «(dupe)» och ger noll. Det sända löpnumret är det högsta redan sända + 1, så efter en borttagning upprepas det inte; i VHF-contester med avstånd är löpnumret per band.
+
+### Rätta loggen
+
+| Åtgärd | Hur |
+|---|---|
+| Redigera ett QSO | dubbelklick på raden, eller **Modifica › Modifica QSO selezionato** (Redigera › Redigera markerat QSO) |
+| Ta bort ett QSO | Del på raden, eller **Modifica › Cancella QSO selezionato** (Redigera › Ta bort markerat QSO) |
+| Ångra den senaste ändringen | **Ctrl+Shift+Z**, eller **Modifica › Annulla ultima modifica al log** (Redigera › Ångra senaste ändringen i loggen) |
+| Rensa inmatningsraden | **Alt+W** |
+
+Fönstret **Modifica QSO** (Redigera QSO):
+
+| Fält | Vad det gör |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (UTC-tid) | QSO:ts tidpunkt |
+| Frequenza (kHz) (Frekvens) | bandet räknas om utifrån frekvensen |
+| Modo (Trafiksätt) | QSO:ts trafiksätt |
+| Nominativo (Anropssignal) | |
+| Scambio ricevuto (separato da spazi) (Mottagen utväxling, åtskild med mellanslag) | ett tomt fält skrivs «-», så att följande fält stannar på sin plats |
+| Progressivo inviato (Sänt löpnummer) | om du ändrar numret och inte rör den sända utväxlingen uppdateras även utväxlingen |
+| Scambio inviato (Sänd utväxling) | som den visas i Cabrillo (t.ex. 599 015) |
+
+Du redigerar en kopia: QSO:t i loggen ändras först med OK. Ångra gäller för inmatningar, ändringar och borttagningar som gjorts sedan loggen öppnades.
+
+## 6. Makron F1–F12
+
+Tangenterna F1–F12 (eller knapparna till höger om inmatningsraden) sänder makrot för aktuellt trafiksätt: CW, RTTY (även PSK och de andra digitala trafiksätten) eller röstmeddelandet i SSB, FM och AM. På knappen visas makrots etikett.
+
+**Högerklick på en knapp**: fönstret **Macro e messaggi vocali** (Makron och röstmeddelanden) öppnas direkt på fältet för den tangenten och det trafiksättet.
+
+### Standardmakron
+
+| Tangent | CW | RTTY | SSB (etikett) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Utväxling) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (Min call) |
+| F5 | `!` | `!` | Suo call (Hans call) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Variabler
+
+| Variabel | Blir |
+|---|---|
+| `*` eller `{MYCALL}` | din anropssignal |
+| `!` eller `{CALL}` | anropssignalen i fältet |
+| `#` eller `{NR}` | löpnumret som ska sändas (3 siffror) |
+| `{EXCH}` | utväxlingen som ska sändas enligt contesten |
+| `{LOC}` | din lokator |
+| `{WIPE}` | sänder inte: rensar inmatningsraden |
+| `{SPOT}` | sänder inte: skickar en spot av anropssignalen i fältet på aktuell frekvens till klustret |
+| `<` och `>` (bara CW) | hastighet +2 eller −2 WPM från den punkten; i slutet av meddelandet återgår den till den tidigare |
+| `{CR}` (bara RTTY) | radbrytning på den punkten |
+
+I CW blir 599 alltid 5NN; i löpnumret förkortas nollor och nior enligt **Numeri tagliati in CW** (Förkortade siffror i CW, kapitel 15).
+
+### Automatisk radbrytning i RTTY
+
+I RTTY-avsnittet i makrofönstret finns **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Automatisk radbrytning — Radbrytning före och efter varje RTTY-makro (rekommenderas)), påslaget som standard. Varje makro börjar på en ny rad och slutar med en radbrytning, som i MMTTY och i contestprogram: den som tar emot ser varje sändning på en egen rad. Avslaget sänds bara texten följd av ett mellanslag.
+
+### Importera makron från N1MM
+
+**File › Importa macro N1MM (.mc)…** (Arkiv › Importera N1MM-makron (.mc)…) läser en eller flera `.mc`-filer. Tangenterna F1–F12 från första avsnittet (RUN) används; S&P-makrona som följer läses inte. Gruppen bestäms så här: fil med WAV eller med «SSB» i namnet → röstmeddelanden; «Digi» eller «RTTY» i namnet, eller `{TX}` i texten → RTTY; annars CW. N1MM:s variabler konverteras (`{SENTRST}` → 599, `#` → `{NR}`); de som YA-CONTEST inte känner till tas bort.
+
+## 7. CW
+
+### Sändning
+
+Keyern väljs i **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Inställningar › Radio, keyer och ljud › CW-nyckling):
+
+| Val | Hur det sänds |
+|---|---|
+| none | ingen keyer |
+| winkeyer | WinKeyer på vald port; hastighet, vikt och PTT-tider kommer från YA-CONTEST |
+| dtr / rts | DTR- eller RTS-ledningen på en serieport (även samma som CAT, med den interna bryggan) |
+| audio | CW-ton till radions ljudingång, som stannar i USB/AM/FM |
+| cat | CW:n genereras av radion via CAT, om Hamlib tillåter det |
+
+Med DTR/RTS används ingen separat PTT om PTT använder samma ledning som keyern.
+
+**Hastighet.** PgUp / PgDn: ±2 WPM, direkt även på keyern (från 10 till 60 WPM). Hastigheten sparas. I makrona ändrar `<` och `>` den för en sträcka.
+
+**Vikt.** **Peso del CW** (CW-vikt): 50 = normal (streck = 3 punkter), högre = tyngre tecken, från 25 till 75. Gäller för DTR/RTS, WinKeyer och audio.
+
+**Esc** stoppar sändningen direkt, var fokus än är.
+
+Den sända texten visas i rött i panelen **Testo ricevuto** (Mottagen text), på en ny rad, **tecken för tecken medan den sänds** (med WinKeyer och med keyern på DTR/RTS; med CW via CAT allt vid start), när panelen är synlig (CW med avkodaren påslagen). Om du avbryter med **Esc** ser du hur långt den kom.
+
+### CW-tangentbord (Ctrl+K eller Alt+K)
+
+Bara i CW. **Ctrl+K** eller **Alt+K** öppnar det lilla fönstret **Tastiera CW** (CW-tangentbord):
+
+- när det öppnas slås PTT till (efter kontroll av multioperatör och slutsteg);
+- varje tecken du skriver sänds direkt; att radera tar inte tillbaka det som redan sänts;
+- **Enter**, eller **Ctrl+K** / **Alt+K** igen, stänger fönstret efter det sista tecknet i kön och släpper PTT;
+- **Esc** stoppar sändningen direkt och stänger;
+- den sända texten visas i rött i Testo ricevuto medan den sänds.
+
+I RTTY flyttar **Ctrl+K** / **Alt+K** i stället markören till panelen för fri text (se kapitlet om RTTY).
+
+En konfigurerad CW-keyer krävs; i ett annat trafiksätt säger programmet «Tastiera CW: passa prima in CW» (CW-tangentbord: byt först till CW).
+
+### Mottagning: avkodare och vattenfall
+
+Med **Decodificatore CW** (CW-avkodare) påslagen (standard) visar panelen **Testo ricevuto** i CW den text som avkodats från radions ljudingång, med det **horisontella vattenfallet** ovanför. Avkodaren kommer från CWKey av IZ0JNY.
+
+- Avkodaren låser på signalen inom **Filtro CW della radio** (Radions CW-filter, standard 500 Hz) runt **Pitch CW** (CW-pitch, standard 600 Hz) och följer den.
+- **DeepCW** (neuralt nätverk av e04, porterat av IZ0JNY) tar svaga signaler och signaler med QSB mycket bättre, med cirka 2 sekunders fördröjning på texten; hastighet och låsning kommer fortfarande från den klassiska avkodaren. Det finns inte i paketet för Windows 7.
+- Panelens statusrad visar hastighet (med «~» så länge den inte är låst), avkodad frekvens, pitch, SNR och om DeepCW är aktivt.
+
+**CW-vattenfallet.** Tiden går från vänster till höger (nuet till höger), frekvensen är vertikal. Bandet med den avkodade signalen är markerat och under det visas de avkodade bokstäverna, i linje med tecknen.
+
+| Mus | Effekt |
+|---|---|
+| klick på ett spår | avkodaren flyttar till den frekvensen |
+| scrollhjul | synliga sekunder (från 3 till 20): färre sekunder = rullar snabbare och tecknen blir bredare |
+| Ctrl + scrollhjul | intensitet |
+| Shift + scrollhjul | vitt för starka signaler: vid 0 stannar skalan vid grönt |
+
+Rullgardinsmenyn i panelens rubrik väljer synliga sekunder: 3, 5, 8, 10, 15, 20 s (standard 10); valet sparas.
+
+Den avkodade texten visar inga tider; med UTC-tider sparas den i filen `log/decodifica_AAAAMMGG.txt`.
+
+## 8. RTTY
+
+### Sändning
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Inställningar › Radio, keyer och ljud › RTTY-sändning):
+
+| Val | Hur det sänds |
+|---|---|
+| afsk | ljudtoner (mark och space) till radion, från ljudkortet, LAN-ljudet eller TCI |
+| fsk-dtr | FSK på DTR-ledningen på en serieport |
+| fsk-rts | FSK på RTS-ledningen |
+| fsk-uart | FSK från en serieport med 45,45 baud |
+
+**Tono mark** (Mark-ton, standard 2125 Hz; för äldre radioapparater kan 1275 användas) och **Shift** (standard 170 Hz) gäller för AFSK-sändning och för mottagning.
+
+**FSK på DTR/RTS och delad port.** FSK-porten är den som valts i **Porta FSK** (FSK-port); om den är tom, PTT-porten via ledning, annars CW-porten på DTR/RTS (t.ex. ett interface på COM2), annars CAT-porten. Så kan FSK, CW och PTT ligga på samma port. Om FSK är valt men ledningen eller porten inte är tillgänglig **sänder programmet inte** och säger det: med radion i RTTY skulle AFSK-ljudet bara ge mark.
+
+**Ritardo PTT → RTTY** (Fördröjning PTT → RTTY, standard 150 ms): före det första tecknet. I AFSK sänds mark-tonen, i FSK hålls PTT nedtryckt på mark; den som tar emot låser och missar inte de första bokstäverna.
+
+Den sända texten visas i rött i panelen **Testo ricevuto** (Mottagen text), på en ny rad, **medan den sänds**: i FSK tecken för tecken som keyern skickar det, i AFSK enligt sändningens tider (PTT-fördröjningar, mark-ton, cirka 165 ms per tecken vid 45,45 baud). Med **Esc** stannar ekot där sändningen stannade. I filen `decodifica_AAAAMMGG.txt` är det märkt `[TX]`.
+
+### Fri RTTY-text
+
+Under den mottagna texten finns, bara i RTTY, en panel på 2–3 rader för att skriva fri text, som sändfönstret i MMTTY:
+
+| Tangent | Vad den gör |
+|---|---|
+| Enter | sänder den skrivna texten (med radbrytning före och efter, om kryssrutan för RTTY-makron är påslagen) och tömmer panelen |
+| Shift+Enter | radbrytning i panelen, utan att sända |
+| Esc | tömmer panelen |
+| Ctrl+K, Alt+K | flyttar i RTTY markören till panelen |
+
+### Mottagning
+
+I RTTY visar panelen **Testo ricevuto** texten från IonoTTY-motorn av OK2ZAW, med spektrumet och det **vertikala vattenfallet** ovanför som i MMTTY och IonoTTY. I panelens rubrik:
+
+| Kontroll | Vad den gör |
+|---|---|
+| statusrad | shift, mitten av tonparet (med AFC-avvikelsen), SNR, låst / söker, inverterad, ton utesluten |
+| decoder: C (DeepRTTY) / A / B | vilken avkodare som visas; valet sparas från start till start (standard C) |
+| AFC | avkodaren följer mitten av tonparet inom ±60 Hz (avslagen: ±20 Hz). Standard påslagen |
+| ATC | jämnar ut de två tonerna: selektiv fading (en ton som försvinner) gör inte att tecken går förlorade. Standard påslagen |
+| { } | Repeat Match på eller av. Standard på |
+
+AFC, ATC och { } gäller direkt och sparas.
+
+### De tre avkodarna
+
+| Avkodare | Vad den är |
+|---|---|
+| A | IonoTTY-avkodare med tonfiltret **raised cosine** (−6 dB = baud), som 2Tone |
+| B | IonoTTY-avkodare med glidande summa, ATC och Bayesiansk timing; klarar flutter och fading bättre |
+| C | **DeepRTTY**, neuralt nätverk av e04: överlägset bäst vid 45,45 Bd och 170 Hz |
+
+Avkodare C arbetar bara vid 45,45 Bd med 170 Hz shift. Om den inte körs (annan shift) eller om en ton är utesluten visas A när C är vald. Om det finns en MASTER.SCP använder avkodare C den för att rätta anropssignaler. På datorer utan AVX2 och med 1–2 processorer arbetar avkodare C i lätt läge (texten cirka 4 s fördröjd).
+
+Mätningar i testbänken (december 2026, teckenfel): med vitt brus gör C inga fel ned till −6 dB och 2 % fel vid −9 dB, medan A och B tappar 4–14 % även med stark signal. Det enda fall där A slår C är en CW-signal 60 Hz bredvid signalen. Raised cosine sänker A:s genomsnittliga fel från 16,1 till 15,4 %; på B blir det sämre, därför finns det bara på A.
+
+### RTTY-vattenfallet
+
+Frekvensen horisontellt. Överst spektrumet (10 dB per ruta), under det vattenfallet med den nyaste raden överst. De orange linjerna är mark (heldragen) och space (streckad), med ett band på ±0,8 baud; de gröna trianglarna visar var AFC faktiskt följer signalen (när den är låst och SNR är minst 6 dB). Under musen visar två streckade linjer var mark och space hamnar vid klick, och frekvensen i Hz. Nere till höger: AFC, SNR, REV om signalen är inverterad, bredd.
+
+**Bredd.** Med ljudkort eller LAN-ljud är fönstret **600 Hz runt tonparet** (scrollhjul: 600, 500, 350 Hz): radion har redan filtrerat, RTTY-filtren är smala. Hela bandet 0–3000 Hz kommer att behövas med en SDR, som i dag ännu inte är en mottagningskälla.
+
+| Mus | Effekt |
+|---|---|
+| klick mitt emellan de två spåren | avstämning: mark och space flyttas runt den klickade punkten |
+| klick på en ton (mark eller space) | **utesluter** den (mute som i 2Tone), användbart vid QRM på en ton: avkodningen sker på den andra |
+| klick igen på den uteslutna tonen, eller i mitten av tonparet | tonen tas tillbaka: åter på båda |
+| högerklick | HAM-toner: tillbaka till mark och shift enligt inställningarna |
+| scrollhjul | bredd (uppåt = smalare) |
+| Ctrl + scrollhjul | ljusstyrka |
+| Shift + scrollhjul | kontrast |
+
+Bredd, ljusstyrka och kontrast sparas. Den uteslutna tonen visas gråtonad med «✕» på etiketten; mute gäller för avkodarna A och B.
+
+### Repeat Match
+
+Idé från 2Tone (G3YYD). I en contest upprepas anropssignaler och utväxlingar («IC8TEM IC8TEM», «599 123 123»). När ett ord återkommer kombineras kopiorna: med A och B **bit för bit** (bitarnas LLR), med C **tecken för tecken** (nätverkets konfidens). Det kombinerade ordet visas **mellan { }**, i ljusblått, i slutet av det visade ordet, om det skiljer sig från dem som just mottagits. Ord på minst 3 tecken räknas, sökta bland de senaste 12.
+
+### Klickbar text, siffror och bokstäver
+
+| Mus på texten | Effekt |
+|---|---|
+| klick på ett ord | till anropssignalfältet |
+| Shift + klick | till ett utväxlingsfält |
+| klick på ett tal, på en lokator med 6 tecken, eller på ett ord som bara består av bokstäverna Q…P | till ett utväxlingsfält |
+| dra | markerar; klicket använder markeringen |
+| högerklick på ett ord | bokstäver ↔ siffror (t.ex. «TOO» → «599», «QPQ» → «101»); igen: tillbaka som mottaget |
+
+Ord som konverterats med högerklick visas i orange.
+
+**Förlorade siffror (FIGS förlorat).** I RTTY kan ett tal komma fram som bokstäver: de tio bokstäverna på den översta raden (Q W E R T Y U I O P) är siffrorna 1…0. Ett värde som skickas till ett numeriskt fält (RST, löpnummer, zon…) konverteras automatiskt, men bara om resultatet är rimligt för det fältet (RST 5x9, CQ-zon 1–40…). I alfabetiska fält och i anropssignalen ändras ingenting. Värdet hamnar i det första tomma utväxlingsfältet (eller med 599/59), och RST hoppas över.
+
+### QTC i WAE i RTTY
+
+Med QTC-läget aktivt (Ctrl+Z) och panelen inställd på «Ricezione» (Mottagning) fyller raderna `hhmm NOMINATIVO numero` (hhmm ANROPSSIGNAL nummer) i den mottagna texten automatiskt QTC-tabellen (kapitel 9).
+
+## 9. SSB, röstmeddelanden och QTC
+
+### Röstmeddelanden som WavPTT
+
+I SSB, FM och AM spelar tangenterna F1–F12 upp var sin WAV-fil, med PTT nedtryckt. En tangent som trycks under sändning läggs **i kö**: 50 ms paus och PTT förblir nedtryckt. **Esc** avbryter och tömmer kön.
+
+I **Impostazioni › Macro e messaggi vocali…** (Inställningar › Makron och röstmeddelanden…), avsnittet Fonia (Telefoni):
+
+| Fält | Vad det gör |
+|---|---|
+| Volume (Volym) | logaritmisk: 0 = tystnad, 1 ≈ filen som den är (standard), 50 ≈ ×32, 100 = ×1000; toppar över maximum begränsas |
+| Filtro (Filter) | inget, 300–2700 Hz (standard), 500–2400 Hz, 500–2100 Hz: Butterworth-bandpassfilter av 4:e ordningen, efter kompressorn |
+| Compressore (Kompressor) | Spento (Av), 3 (standard) … 13 dB: 2:1, de starkaste topparna sänks med så många dB, sedan lika många dB återförstärkning |
+| Ritardo PTT → voce (ms) (Fördröjning PTT → röst) | väntetid mellan att PTT slås till och meddelandets början, 0–300 (standard 100) |
+
+För varje tangent en rad **SSB F1…F12**:
+
+| Element | Vad det gör |
+|---|---|
+| Etichetta (Etikett) | texten på knappen |
+| Testo (Text) | påminnelse om vad meddelandet säger |
+| File WAV (WAV-fil) | filen; med **…** väljer du den och den kopieras till profilens mapp `WAV` |
+| ▶ | provlyssning på standardljudkortet, utan PTT, med vald volym, filter och kompressor |
+| ■ | stoppar lyssningen |
+| composta (sammansatt) | efter filen sägs anropssignalen bokstav för bokstav |
+
+**Sammansatt röst.** Lägg i profilens mapp `voce` (**Impostazioni › Apri cartella messaggi vocali…**, Inställningar › Öppna mappen för röstmeddelanden…) en inspelning per bokstav och siffra: `a.wav` … `z.wav`, `0.wav` … `9.wav`, och `stroke.wav` för snedstrecket «/». Ett meddelande märkt «composta» säger anropssignalen i fältet med dessa inspelningar.
+
+> ℹ Obs: På Linux och macOS skiljer filnamn mellan versaler och gemener: använd gemener (`a.wav`).
+
+**TCI.** Med **Audio e PTT via TCI** (Ljud och PTT via TCI, kapitel 10) går meddelandena till SunSDR/ExpertSDR-radion via TCI, PTT inräknad, i stället för från ljudkortet.
+
+F-knappen visar nere till höger `▶ Fn etikett` under sändning. Om filen saknas säger programmet det.
+
+### QTC (WAE)
+
+I WAE-contester används panelen **QTC (WAE)** för att sända och ta emot QTC. **Ctrl+Z** slår på och av QTC-läget, även från själva panelen; om panelen ligger i en flik tas fliken fram.
+
+| Element | Vad det gör |
+|---|---|
+| Stazione (Station) | med vem du utväxlar QTC; vid aktivering fylls den i med anropssignalen i fältet |
+| Serie/n | seriens nummer och antal rader (t.ex. 12/7) |
+| Invio / Ricezione (Sändning / Mottagning) | om du sänder eller tar emot QTC:na |
+| informationsrad | QTC utväxlade med den stationen och hur många som återstår (regelverkets maximum, 10 i WAE) |
+| 10 rader | hhmm, anropssignal, nummer |
+| Prepara dal log (Förbered från loggen) | fyller raderna med QSO som ännu inte sänts som QTC (inte med stationen själv), upp till återstående maximum; fyller i serien och byter till Invio |
+| Trasmetti righe (Sänd rader) | sänder `QTC serie serie` och raderna |
+| Registra serie (Logga serie) | loggar QTC:na och tömmer raderna |
+
+Innan loggning kontrolleras: stationens anropssignal, serien «nummer/rader» med de faktiskt ifyllda raderna, giltiga hhmm-tider (3 siffror blir 4 med en nolla framför), att numret finns, gränsen per station. QTC:na räknas in i poängen och i Cabrillo.
+
+## 10. Radio, PTT, TUNE, nätverksradio, slutsteg, rotorer
+
+Allt ställs in i **Impostazioni › Radio, keyer e audio…** (Inställningar › Radio, keyer och ljud…); med OK startar anslutningen om direkt. Varje fält beskrivs i kapitel 15.
+
+### Anslutning av radion
+
+| Anslutning | Användning |
+|---|---|
+| nessuna radio (ingen radio) | frekvens och trafiksätt ändras manuellt |
+| porta COM / USB (Hamlib) (COM/USB-port) | Hamlib inuti YA-CONTEST. Med **Porta condivisa** (Delad port) öppnar YA-CONTEST porten och Hamlib går via en intern brygga: CAT, PTT, CW och FSK kan ligga på samma port (t.ex. IC-7300) |
+| Icom in rete LAN (Icom via LAN) | RS-BA1-protokollet, som wfview: YA-CONTEST gör UDP-inloggningen och Hamlib talar CI-V via den lokala bryggan |
+| Kenwood TS-890 / TS-990 in rete LAN (via LAN) | KNS: YA-CONTEST gör inloggningen och Hamlib talar CAT via den lokala bryggan |
+| rigctld esterno (extern rigctld) | Hamlibs tjänst (daemon), på den angivna adressen (standard 127.0.0.1:4532) |
+
+Listan över radioapparater kommer från det inlästa Hamlib-biblioteket (annars från `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache överst, sedan övriga märken. Skriv de första bokstäverna för att söka. Talet inom parentes är Hamlib-modellen.
+
+Om radion inte svarar försöker programmet igen av sig självt. Den avlästa frekvensen visas i remsan; radions trafiksätt ändrar programmets trafiksätt (i en contest med bara FT8/FT4, eller med WSJT-X aktivt, räknas DATA/USB som FT8/FT4). Programmet minns den senaste frekvensen på varje band och trafiksätt.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (upp till ±9900 Hz), visas i radions status.
+
+### Nätverksradio med LAN-ljud
+
+För Icom och Kenwood via nätverk anger du radions IP-adress, port (0 = standard: Icom 50001, Kenwood 60000), användare och lösenord. Med **Audio dalla rete** (Ljud från nätverket) går mottagningen (CW, RTTY, vattenfall) och sändningen av AFSK, röstmeddelanden och TUNE via LAN, utan ljudkort. Icom: radions ljudström (port 50003). Kenwood: VoIP KNS (UDP-port 60001; i radions meny ska modulationskällan stå på LAN).
+
+> ⚠ Varning: Nätverksljudet är ännu inte provat: formaten är hämtade från wfview och open890. Med Kenwood vägrar radion anslutningen om ett annat program (ARCP-890) är anslutet till radion.
+
+### PTT och fördröjningar
+
+| PTT | Hur |
+|---|---|
+| cat | CAT-kommando till radion |
+| dtr / rts | ledning på **Porta PTT** (PTT-port); tom = CW-porten om CW ligger på DTR/RTS (t.ex. DTR = CW, RTS = PTT), annars CAT-porten |
+| vox | inget kommando från programmet |
+
+| Fördröjning | Standard | Vad den gör |
+|---|---|---|
+| Ritardo PTT → CW (Fördröjning PTT → CW) | 50 ms | väntetid mellan PTT och första CW-tecknet (radio och slutstegets relä) |
+| Ritardo PTT → RTTY (Fördröjning PTT → RTTY) | 150 ms | mark-ton (AFSK) eller PTT nedtryckt på mark (FSK) före det första tecknet |
+| Ritardo PTT → voce (Fördröjning PTT → röst) | 100 ms | i makrofönstret; bara den del som PTT inte redan har väntat räknas |
+| Coda del PTT (PTT-efterhäng) | 30 ms | PTT förblir nedtryckt efter meddelandets slut |
+
+### TUNE
+
+Knappen **TUNE** sänder en bärvåg under det antal sekunder som anges i **TUNE (secondi)** (TUNE (sekunder), standard 5, från 1 till 60). Tryck på TUNE igen, eller Esc, för att stoppa.
+
+| Trafiksätt | Vad som sänds |
+|---|---|
+| CW, SSB | radion går över till CW med nyckeln nedtryckt; med ljudkeyern en kontinuerlig ton på CW-pitchen, radion stannar i SSB |
+| bara CW via CAT | fast bärvåg i RTTY, på mark, med PTT |
+| RTTY | i AFSK bara mark-tonen; i FSK PTT nedtryckt med ledningen i vila på mark |
+
+Efter avstämningen återgår radion till det tidigare trafiksättet.
+
+### Slutsteg
+
+Avsnittet **Amplificatore** (Slutsteg) i radiofönstret:
+
+| Modell | Anslutning |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM serie S (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, eller nätverk |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400, eller nätverk |
+| FlexRadio PowerGenius XL | nätverk |
+
+Statusen visas i fältet längst ned: OPER/STBY/TX, band, effekt, SVF, temperatur och ett eventuellt fel (med ⚠, i larmfärg). **Klick** på statusen: OPER/STBY. **Ctrl+klick**: återställning av larmen. Med **Banda automatica** (Automatiskt band) följer slutsteget radions band, aldrig under sändning.
+
+> ⚠ Varning: Slutstegens protokoll har provats med simulatorer byggda utifrån de officiella dokumenten, inte på ett riktigt slutsteg. Detaljer i `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+### Rotorer
+
+| Typ | Anslutning |
+|---|---|
+| hamlib | rotorns Hamlib-modell, port |
+| gs232, spid, easycomm, prosistel, dcu1 | serieport |
+| pstrotator | UDP-kommandon till PstRotator eller YA-ROT (standard 127.0.0.1:12000) |
+| n1mm | N1MM:s UDP-format (port 12040) |
+
+**Alt+L** vrider rotorn mot stationen i anropssignalfältet (utifrån landets azimut eller lokatorn); **Alt+Shift+L** long path. Azimuten visas i radions status och på lokatorkartan.
+
+## 11. Kluster och spottar
+
+I **Impostazioni › Rete…** (Inställningar › Nätverk…), avsnittet **Cluster / RBN / skimmer** (Kluster / RBN / skimmer), väljer du en nod ur listan: 58 öppna noder med CW/RTTY-skimmer (filen `data/clusters.csv`), först RBN-servrarna, sedan de italienska noderna, de europeiska och resten av världen. Bredvid namnet står skimmertypen. Eller välj en av dina två **indirizzi tuoi** (egna adresser, host:port). Med **Connetti all'avvio** (Anslut vid start) ansluter programmet med din anropssignal; som standard är det avslaget.
+
+| Aktivitet | Rekommenderad nod |
+|---|---|
+| CW-contest | en närliggande nod med CW-skimmer |
+| RTTY-contest | `telnet.reversebeacon.net:7000`, eller ett kluster med RTTY aktiverat (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+Under en contest är RBN-flödet hundratals spottar i minuten: hellre en närliggande nod med filter på serversidan. Filterkommandona finns i `docs/CLUSTER.md`.
+
+### Bandmap
+
+Panelen **Bandmap e cluster** (Bandmap och kluster) visar spottar på aktuellt band från de senaste 30 minuterna (högst 120), i frekvensordning:
+
+- i gult multiplikatorerna, i ljusblått de nya, i grått överstrukna dubbletterna; statusen räknas om mot loggen vid varje ändring;
+- spottar på band utanför contesten tas inte med; spottar i trafiksätt utanför contesten visas inte (trafiksättet är det som anges i spotten, annars härleds det från frekvensen);
+- **klick** på en spot: QSY, anropssignal i fältet och byte till S&P, som N1MM;
+- **Ctrl+↑ / Ctrl+↓**: föregående eller nästa spot på bandet, dubbletter hoppas över.
+
+Utan kluster säger panelen «Cluster non collegato: Impostazioni › Rete.» (Kluster inte anslutet: Inställningar › Nätverk.).
+
+**Skicka en spot.** Makrot `{SPOT}` (standard CW F10) skickar `DX frequenza nominativo` (DX frekvens anropssignal) för anropssignalen i fältet.
+
+## 12. Multioperatör
+
+Flera exemplar av YA-CONTEST i ett nätverk delar loggen, med sändningsinterlock. Det ställs in i **Impostazioni › Rete…** (Inställningar › Nätverk…), avsnittet **Multi-operatore (più PC in rete)** (Multioperatör (flera datorer i nätverk)).
+
+1. Alla stationsplatser öppnar samma contest.
+2. På en plats: **Collega più postazioni** (Koppla ihop flera platser) påslaget, **Questa postazione** (Denna plats) = principale (huvudplats).
+3. På de andra: secondaria (sekundär), med **Indirizzo della principale** (Huvudplatsens adress, t.ex. 192.168.1.10).
+4. **Nome della postazione** (Platsens namn) olika på varje (t.ex. RUN1, MULT; tomt = datorns namn).
+5. Samma **Porta TCP** (TCP-port, standard 12070) och samma **Parola segreta** (Hemligt ord) på alla.
+6. **Trasmettitore** (Sändare): 1 (run) eller 2 (mult / TX2).
+
+Varje plats QSO hamnar i de andras logg; ändringar och borttagningar också. En logg som redan är fylld börjar med den första synkroniseringen. Anslutningens status och mottagna chattmeddelanden visas i fältet längst ned. Bredvid loggen ligger filen `.multiop.json` med delningens status.
+
+### Sändningsregler
+
+Med **Regole di trasmissione** (Sändningsregler) inställt på «Automatica (dal contest e dalla categoria)» (Automatisk (från contesten och klassen)) kommer reglerna från den öppna contestens regelverk och från klassen (kapitel 4):
+
+| Klass | Contest | Regler |
+|---|---|---|
+| single-op | alla | Multi-Single (10 minuter): en signal i taget |
+| MULTI-OP, LIMITED eller UNLIMITED | alla | utan begränsningar (multi-multi): en signal per band |
+| MULTI-OP, TWO | CQ WW, CQ WPX | contestens Multi-Two: två signaler på olika band, 8 bandbyten per klocktimme per sändare |
+| MULTI-OP, TWO | övriga | allmän Multi-Two (8 byten/timme per TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single med multstation på ett annat band bara för nya multiplikatorer, 10-minutersregeln |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | en signal i taget, 10 minuter per band, ingen multstation |
+| MULTI-OP, ONE | WW Digi | en signal i taget, högst 8 bandbyten per timme |
+| MULTI-OP, ONE | övriga | Multi-Single (10 minuter) |
+
+Fönstret talar om vilken regel som gäller för den öppna contesten. De övriga alternativen i listan tvingar fram ett visst regelverk.
+
+Före varje sändning (makro, röst, TUNE, CW-tangentbord) begär platsen tillstånd; om reglerna inte tillåter det startar inte sändningen och fältet längst ned säger varför. TX2-platsen sänder bara om den aktuella anropssignalen är en ny multiplikator, där regeln kräver det.
+
+> ⚠ Varning: Reglerna för ARRL DX, WAE, All Asian och WW Digi är i koden märkta som att de ska kontrolleras mot det gällande regelverket.
+
+## 13. Nätverk: Club Log, QRZ, onlinepoäng, WSJT-X
+
+Allt i **Impostazioni › Rete…** (Inställningar › Nätverk…); med OK startar anslutningarna om.
+
+### Andra program (UDP)
+
+**Messaggi UDP come N1MM** (UDP-meddelanden som N1MM, standard påslaget, till 127.0.0.1:12060): contactinfo vid varje QSO, RadioInfo varje sekund, spottar. De används av program som HamContestMap, rotorer och statistik.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (standard avslaget, port 2237): avkodningarna visas i Testo ricevuto (Mottagen text), QSO som loggats av WSJT-X hamnar automatiskt i loggen («Registrato da …», Loggat av …), med den avkodade lokatorn om utväxlingen inte innehåller den; samma QSO som kommer två gånger kasseras. Trafiksättet följer WSJT-X. Om porten redan används av ett annat program (JTAlert, GridTracker, en annan loggare), använd **Indirizzo multicast** (Multicastadress) 224.0.0.1, samma i WSJT-X (Settings › Reporting › UDP Server): så tar alla emot.
+
+### Onlinepoäng
+
+**Invia il punteggio** (Skicka poäng) skickar poängen var n:e minut (standard 5, från 2 till 60) till de angivna servrarna, en per rad (standard contestonlinescore.com). Anropssignal och klass krävs.
+
+### Säkerhetskopia
+
+**Cartella di copia (anche cloud)** (Kopieringsmapp (även moln)): till exempel mappen för OneDrive eller Dropbox. Loggen kopieras var 10:e QSO och var 10:e minut.
+
+### Club Log
+
+Med **Invia i QSO a Club Log** (Skicka QSO till Club Log) går varje nyss loggat QSO till clublog.org i contesten **DXpedition**; med **Anche nei contest** (Även i contester) i alla contester. Utan nätverk stannar QSO:na i kön och skickas när nätverket kommer tillbaka. Det krävs **E-mail** (E-post), **Password** (Lösenord; helst Club Logs «Application Password»), **Nominativo del log** (Loggens anropssignal; tomt = stationens) och **Chiave API** (API-nyckel), som Club Log lämnar ut på begäran via sin helpdesk.
+
+**Impostazioni › Invia tutto il log a Club Log** (Inställningar › Skicka hela loggen till Club Log) skickar hela loggen i en fil: för den första uppladdningen eller efter ett långt avbrott i nätverket.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Slå upp anropssignaler på QRZ): efter en kort paus i skrivandet visas namn, ort, lokator, QSL-manager och LoTW under fältet. Fullständiga uppgifter med QRZ:s XML-abonnemang; utan det bara en del. **Invia i QSO al logbook QRZ** (Skicka QSO till QRZ-loggboken; DXpedition, eller även i contester) med **Chiave API del logbook** (Loggbokens API-nyckel), som kopieras från loggbokens inställningar på qrz.com.
+
+> ℹ Obs: I contester som förbjuder databaser med anropssignaler (WRTC) använder check partial bara redan körda anropssignaler, och N+1 och QRZ är avslagna.
+
+## 14. Export och insändning av loggen
+
+Menyn **File** (Arkiv):
+
+| Alternativ | Fil |
+|---|---|
+| Esporta Cabrillo… (Exportera Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 med contestens huvud och klass, den uppgivna poängen och QTC:na |
+| Esporta ADIF… (Exportera ADIF…) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (Exportera EDI (VHF)…) | en fil `NOMINATIVO_banda.edi` per band (REG1TEST), i den mapp du väljer |
+| Esporta CSV (Excel)… (Exportera CSV (Excel)…) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL-etiketter (CSV för utskrift)…) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Poängsammanfattning…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, poäng och multiplikatorer per band, dubbletter, QTC, ODX, poängsumma |
+
+Särdrag i Cabrillo, enligt regelverken:
+
+- LOCATION: delstat eller sektion för USA och Kanada, «DX» för övriga; för ARI Sezioni och 40/80 ASC-koden (eller NM);
+- RST i utväxlingen bara om contesten föreskriver det;
+- mottaget löpnummer med 3 siffror («7» → «007»);
+- IOTA-referenser i formen med bindestreck (EU-031) i contester med IOTA-fält;
+- sändarkolumn för WRTC och multi-two;
+- CQ WW RTTY: «DX» för stationer utanför USA och Kanada; IOTA: CATEGORY-DXPEDITION.
+
+**Import.** **File › Importa Cabrillo/ADIF…** (Arkiv › Importera Cabrillo/ADIF…) lägger till QSO:na i den öppna contesten och hoppar över dem som redan finns (samma anropssignal, band, trafiksätt och tid). **File › Importa definizione N1MM (.udc)…** (Arkiv › Importera N1MM-definition (.udc)…) lägger till en contest (sparad i `contest` i profilen): kontrollera poäng och multiplikatorer, UDC beskriver inte alla.
+
+Loggen skickas till arrangören via arrangörens webbplats eller per e-post, med den exporterade Cabrillo- (eller EDI-)filen.
+
+## 15. Inställningar, ett fönster i taget
+
+### Stazione (Station)
+
+| Fält | Vad det gör |
+|---|---|
+| Nominativo (Anropssignal) | din anropssignal |
+| Locatore (6 caratteri) (Lokator (6 tecken)) | för avstånd, azimut och VHF-contester |
+| Zona CQ, Zona ITU (CQ-zon, ITU-zon) | härleds ur anropssignalen (cty.dat) vid varje ändring; ändra dem bara om du kör från en annan zon |
+| Sezione / stato (ARRL, RAC…) (Sektion / delstat) | delstat eller sektion för USA och Kanada; alla andra «DX», som fylls i automatiskt |
+| Provincia (Provins) | provinsens förkortning (t.ex. NA): ARI DX, 40/80, italienska contester |
+| Codice ASC Sezione ARI (ASC-kod för ARI-sektion) | t.ex. C08: hamnar i fältet LOCATION för ARI Sezioni och 40/80; tomt = inte medlem (NM) |
+| Club e numero socio (Klubb och medlemsnummer) | för klubbcontester (t.ex. INORC 123, MF 456); tomt = löpnummer |
+| Riferimento IOTA (IOTA-referens) | bara om du sänder från en ö (t.ex. EU-031) |
+| Potenza (W) (Effekt) | |
+| Antenna (Antenn) | |
+
+Med OK öppnas contesten igen och poängen räknas om.
+
+### Radio, keyer e audio (Radio, keyer och ljud)
+
+**Radio (CAT con Hamlib)** (Radio (CAT med Hamlib))
+
+| Fält | Standard | Vad det gör |
+|---|---|---|
+| Collegamento (Anslutning) | nessuna radio | kapitel 10 |
+| Radio | | modell ur Hamlibs lista |
+| Porta COM del CAT (CAT:ens COM-port) | | bara för COM/USB-port |
+| Indirizzo IP della radio (Radions IP-adress) | | bara för LAN |
+| Porta di rete (Nätverksport) | 0 | 0 = standard (Icom 50001, Kenwood 60000) |
+| Utente della radio (Radions användare) | | Icom: användare från radions Nätverk-meny; Kenwood: administratör eller KNS-användare |
+| Password della radio (Radions lösenord) | | |
+| Audio dalla rete (Ljud från nätverket) | av | ljudmottagning och -sändning via LAN |
+| Account Kenwood (Kenwood-konto) | amministratore (administratör) | urkryssat = registrerad KNS-användare (TS-990S har bara ett konto) |
+| Velocità (Hastighet) | 19200 | CAT-portens baud |
+| Porta condivisa (ponte interno) (Delad port (intern brygga)) | på | behövs när CAT, PTT och nyckling ligger på samma port |
+| Indirizzo rigctld (rigctld-adress) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Hamlib-mapp) | tom | tom = libhamlib i programmappen och i standardsökvägarna |
+
+**Trasmissione** (Sändning)
+
+| Fält | Standard | Vad det gör |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (Fördröjning PTT → CW) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (Fördröjning PTT → RTTY) | 150 | 0–2000 |
+| Coda del PTT (ms) (PTT-efterhäng) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (PTT-port) | tom | kapitel 10 |
+| Manipolazione CW (CW-nyckling) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (CW-/Winkeyer-port) | tom | tom = CAT-porten |
+| Velocità CW (WPM) (CW-hastighet) | 28 | 10–60; ändras sedan med PgUp/PgDn |
+| Peso del CW (CW-vikt) | 50 | 25–75 |
+| Audio e PTT via TCI (Ljud och PTT via TCI) | av | SunSDR / ExpertSDR: röstmeddelanden, AFSK och TUNE i RTTY via TCI, PTT inräknad |
+| Indirizzo TCI (host:porta) (TCI-adress (host:port)) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE (sekunder)) | 5 | 1–60 |
+| Numeri tagliati in CW (Förkortade siffror i CW) | solo 5NN (bara 5NN) | «solo 5NN», «5NN, 0 → T», «5NN, 0 → T, 9 → N» i det sända löpnumret (t.ex. 001 → TT1) |
+| Trasmissione RTTY (RTTY-sändning) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (FSK-port) | tom | kapitel 8 |
+| Tono mark (Hz) (Mark-ton) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (CW-mottagning)
+
+| Fält | Standard | Vad det gör |
+|---|---|---|
+| Decodificatore CW (CW-avkodare) | på | CW-text från ljudingången |
+| DeepCW | på där det finns | gråtonat om modellen eller ONNX Runtime saknas (Windows 7-paketet) |
+| Numeri abbreviati (Förkortade siffror) | på | i det mottagna löpnumret N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (Radions CW-filter) | 500 | bredden på radions filter: avkodaren söker där och vattenfallet visar det |
+| Pitch CW (Hz) (CW-pitch) | 600 | CW-ton vid mottagning, inställd på radion |
+
+**Audio** (Ljud): **Ingresso (dalla radio)** (Ingång (från radion)) och **Uscita (verso la radio)** (Utgång (till radion)), som standard systemets standardljudkort.
+
+**Schermo** (Skärm): **Disegno software** (Mjukvarurendering) vid svart fönster, flimmer eller frysningar med gamla grafikdrivrutiner; gäller från nästa start.
+
+**Amplificatore** (Slutsteg): Modello (Modell), Porta COM dell'ampli (Slutstegets COM-port), Velocità (Hastighet; 0 = modellens standard), Indirizzo IP (IP-adress; slutsteg i nätverk; tomt = COM-port), Porta di rete (Nätverksport; 0 = standard), Banda automatica (Automatiskt band, standard på).
+
+**Rotore** (Rotor): Tipo (Typ), Modello Hamlib rotore (Rotorns Hamlib-modell), Porta rotore (Rotorport), Indirizzo UDP (UDP-adress, standard 127.0.0.1:12000).
+
+### Rete (Nätverk)
+
+| Avsnitt | Fält |
+|---|---|
+| Cluster / RBN / skimmer (Kluster / RBN / skimmer) | Cluster (Kluster; lista eller egen adress), Indirizzo tuo n. 1 e n. 2 (Egen adress nr 1 och nr 2), Connetti all'avvio (Anslut vid start) |
+| Altri programmi (Andra program) | Messaggi UDP come N1MM (UDP-meddelanden som N1MM) e Destinazione (Destination); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicastadress) |
+| Punteggio online (Onlinepoäng) | Invia il punteggio (Skicka poäng), Ogni (minuti) (Var (minuter)), Server (uno per riga) (Server (en per rad)) |
+| Backup (Säkerhetskopia) | Cartella di copia (Kopieringsmapp) |
+| Club Log | Invia i QSO (Skicka QSO), Anche nei contest (Även i contester), E-mail (E-post), Password (Lösenord), Nominativo del log (Loggens anropssignal), Chiave API (API-nyckel) |
+| QRZ.com | Cerca i nominativi (Slå upp anropssignaler), Utente (Användare), Password (Lösenord), Invia i QSO al logbook (Skicka QSO till loggboken), Anche nei contest, Chiave API del logbook (Loggbokens API-nyckel) |
+| Multi-operatore (Multioperatör) | Collega più postazioni (Koppla ihop flera platser), Questa postazione (Denna plats), Nome (Namn), Indirizzo della principale (Huvudplatsens adress), Porta TCP (TCP-port), Parola segreta (Hemligt ord), Regole di trasmissione (Sändningsregler), Trasmettitore (Sändare) |
+
+Betydelsen finns i kapitel 11, 12 och 13.
+
+### Macro e messaggi vocali (Makron och röstmeddelanden)
+
+Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader vardera; i RTTY-avsnittet även **A capo automatico**, Automatisk radbrytning) och **Fonia (SSB)** (Telefoni (SSB)): kapitel 6 och 9. Fönstret öppnas också med högerklick på en F-knapp.
+
+### Direktalternativen i menyn Impostazioni (Inställningar)
+
+| Alternativ | Vad det gör |
+|---|---|
+| Invio: … — cambia (Enter: … — ändra) | ESM ↔ CT/QARTest-stil |
+| Righe del log: … — cambia (Loggrader: … — ändra) | alla, senaste 5, 10, 15, 20 |
+| Tema chiaro / scuro (Ljust / mörkt tema) | byter tema |
+| Scarica cty.dat e MASTER.SCP aggiornati (Hämta uppdaterade cty.dat och MASTER.SCP) | kapitel 2 |
+| Invia tutto il log a Club Log (Skicka hela loggen till Club Log) | kapitel 13 |
+| Apri cartella banche dati… (Öppna databasmappen…) | mappen `dati` |
+| Apri cartella messaggi vocali… (Öppna mappen för röstmeddelanden…) | mappen `voce` |
+| Apri cartella dei log (Öppna loggmappen) | mappen `log` |
+
+## 16. Kortkommandon
+
+| Tangent | Vad den gör |
+|---|---|
+| Enter | ESM eller loggning i CT-stil (kapitel 5); efter ett klick i loggen tillbaka till anropssignalfältet |
+| Ctrl+Enter | loggar även om ett fält inte klarar kontrollen |
+| Mellanslag, Tab | nästa fält (hoppar över redan ifylld RST) |
+| Shift+Tab | föregående fält |
+| Ins | hans anropssignal + utväxling (i telefoni F5 + F2) |
+| + | CT-stil: F3 (TU) och logga |
+| F1–F12 | CW-/RTTY-makron eller röstmeddelanden |
+| Esc | stoppar sändningen (även TUNE och kön av röstmeddelanden), var fokus än är |
+| Alt+W | rensar inmatningsraden |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | ångrar den senaste ändringen i loggen |
+| Ctrl+Z | QTC-läge (bara i contester med QTC) |
+| Ctrl+K, Alt+K | i CW CW-tangentbordet; i RTTY panelen för fri text |
+| Ctrl+↑ / Ctrl+↓ | föregående / nästa spot som inte är dubblett (byter till S&P) |
+| PgUp / PgDn | CW-hastighet ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotorn mot stationen |
+| Alt+Shift+L | rotorn, long path |
+| Del (i loggen) | tar bort det markerade QSO:t |
+| Ctrl+F1 | fönster med kortkommandon (även **Aiuto › Tasti rapidi**, Hjälp › Kortkommandon) |
+
+| Mus | Var | Vad den gör |
+|---|---|---|
+| klick / högerklick | trafiksättsknapp | nästa trafiksätt / alla trafiksätt |
+| högerklick | F-knapp | öppnar makrot för den tangenten |
+| klick | band i remsan | QSY till det bandet |
+| klick / Ctrl+klick | slutstegets status | OPER/STBY / återställning av larmen |
+| dubbelklick | loggrad | redigerar QSO:t |
+| klick | anropssignal i Check partial | till anropssignalfältet |
+| klick | spot | QSY, anropssignal, S&P |
+| klick / Shift+klick / högerklick | Testo ricevuto (Mottagen text) | anropssignal / utväxling / bokstäver ↔ siffror |
+| klick, scrollhjul | vattenfall | kapitel 7 och 8 |
+
+## 17. Regelverk: månatlig kontroll och medföljande contester
+
+### Medföljande contester
+
+Definitionerna är 303 JSON-filer i `data/contests/`; den fullständiga listan, med Cabrillo-kod, trafiksätt och reglernas status, finns i `docs/CONTEST.md`. Varje definition kommer från det officiella regelverket; de som är märkta «da verificare» (ska kontrolleras, ett femtiotal) måste jämföras med regelverket före tävlingen. Listorna över tillåtna värden (provinser, delstater, sektioner, countyn…) finns i `data/lists/`; i samma mapp kan man lägga till N1MM:s `.sec`-filer och QARTests `.mlt`-filer.
+
+### Månatlig kontroll
+
+En gång i månaden, två minuter efter start och utan att störa, hämtar programmet regelverkens officiella sidor (301 contester har en adress) och jämför dem med förra gången. Den första kontrollen registrerar bara utgångsläget.
+
+- **Aiuto › Controlla adesso i regolamenti** (Hjälp › Kontrollera regelverken nu): kontroll direkt (några minuter).
+- **Aiuto › Regolamenti cambiati…** (Hjälp › Ändrade regelverk…): datum för den senaste kontrollen och de contester vars sida har ändrats; klick på en rad öppnar den officiella sidan. Kontrollera regelverket igen och vid behov poäng och multiplikatorer.
+
+Om det finns ändrade regelverk säger ett meddelande i fältet längst ned det.
+
+## 18. Problem och diagnosfiler
+
+### Fel
+
+Felen skrivs i `errori.log` i profilens mapp `diagnosi` (**Aiuto › Apri cartella della diagnosi**, Hjälp › Öppna diagnosmappen). Över 2 MB blir filen `errori.log.1` och en ny öppnas.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hjälp › Skapa diagnosfil (att skicka till utvecklaren)…) sparar en zip-fil där du väljer, med:
+
+- `sistema.txt`: version, system, processorer, AVX2, ljud, DeepRTTY, DeepCW, contest, QSO, databaser, radio;
+- `errori.log` (och `errori.log.1`);
+- `impostazioni-senza-password.json`: inställningarna utan lösenord, nycklar, e-postadresser, användare och adresser.
+
+Inget skickas automatiskt: zip-filen skickar du själv om du vill.
+
+### Vanliga problem
+
+| Problem | Vad du gör |
+|---|---|
+| «Hamlib non trovata» (Hamlib hittades inte) | Windows: Hamlib ingår i paketet; Linux: installera `libhamlib4`; macOS: Hamlib från Homebrew; eller ange **Cartella di Hamlib** (Hamlib-mapp) |
+| «La porta del CAT è aperta da Hamlib» (CAT-porten är öppnad av Hamlib) | slå på **Porta condivisa (ponte interno)** (Delad port (intern brygga)) för att använda DTR/RTS på samma port |
+| serieporten går inte att öppna i Linux | lägg till användaren i gruppen `dialout` |
+| RTTY i FSK sänder inte | kontrollera FSK-port och -ledning, eller välj AFSK |
+| «WSJT-X non collegato» (WSJT-X inte anslutet) | port 2237 används av ett annat program: använd multicastadressen 224.0.0.1 |
+| CW-avkodaren inte tillgänglig | ljudingången kan vara upptagen: programmet försöker 5 gånger; kontrollera ljud-**Ingresso** (Ingång) |
+| svart fönster, flimmer, frysningar | **Disegno software** (Mjukvarurendering) i Radio, keyer e audio; eller starta med `--render=software` (eller `--render=wgl` för OpenGL) |
+| datorn är långsam med avkodare C | det lätta läget startar automatiskt på datorer utan AVX2 med 1–2 processorer; variabeln `YA_DEEPRTTY=low` tvingar fram det, `full` stänger av det |
+| «Nessuna banca dati» (Ingen databas) | kopiera Master.dta, MASTER.SCP eller call history till mappen `dati`, eller hämta MASTER.SCP från menyn |
+| «Cluster non collegato» (Kluster inte anslutet) | välj en nod och slå på **Connetti all'avvio** (Anslut vid start); anropssignalen måste finnas i Stazione (Station) |
+
+### Prov utan radio
+
+Miljövariablerna `YA_RTTY_WAV` och `YA_CW_WAV`, med sökvägen till en WAV-fil, fungerar som radions ljud, i realtid och upprepat: de används för att prova RTTY- och CW-avkodarna utan radio.
+
+## 19. Licens och tack
+
+YA-CONTEST är fri programvara: GNU General Public License v3.0 eller senare (filen `LICENSE`). Ingen garanti. Upphovsman: IC8TEM.
+
+| Del | Tack |
+|---|---|
+| RTTY-motor | IonoTTY av OK2ZAW (GPL-3) |
+| Avkodare C | DeepRTTY av e04, körd som i IonoSpotter |
+| CW-avkodare och -vattenfall | CWKey av IZ0JNY (GPL-3), utvecklad tillsammans med IC8TEM; färgpalett från IP-TRX-CTRL av IC8TEM |
+| DeepCW | nätverk av e04 (deepcw-engine, MIT), porterat till C# av IZ0JNY, med ONNX Runtime (MIT, Microsoft) |
+| CAT och rotorer | Hamlib (LGPL-2.1) |
+| Rotorer och CALL3 | idéer och drivrutiner från YA-ROT av IC8TEM |
+| Icom via nätverk | portering från wfview (GPL-3), som i sin tur bygger på kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Italab | från PC Controller 1K av IC8TEM |
+| Ljud | miniaudio |
+| Länder | cty.dat av AD1C (country-files.com) |
+| CQ- och ITU-zoner | HB9HIL/hamradio-zones-geojson (MIT) |
+| Gränssnitt | Avalonia (MIT); typsnitten Inter och Roboto Mono (SIL Open Font License) |
+| Idéer för RTTY | MMTTY (AFC, ATC, vattenfall), 2Tone av G3YYD (raised cosine, mute av en ton, Repeat Match) |
+| Röstmeddelanden | som WavPTT |
+| Inspiration | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Contestregler | från arrangörernas officiella regelverk |
+
+**Aiuto › Informazioni e crediti** (Hjälp › Om och tack) visar version och tack inne i programmet.

@@ -81,20 +81,26 @@ public static class RulesChecker
         return res;
     }
 
-    /// <summary>Progressivi ricevuti che non crescono, per nominativo (il primo campo numerico dello scambio).</summary>
-    public static List<Qso> SerialNotIncreasing(IReadOnlyList<Qso> log)
+    /// <summary>Progressivi ricevuti che non crescono, per nominativo. <paramref name="serialIndex"/> dà la posizione del
+    /// progressivo nello scambio ricevuto (dal campo di tipo «serial»); senza, il primo numero che non sia un RST.</summary>
+    public static List<Qso> SerialNotIncreasing(IReadOnlyList<Qso> log, Func<Qso, int>? serialIndex = null)
     {
         var bad = new List<Qso>();
         var last = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         foreach (var q in log.OrderBy(q => q.TimeUtc))
         {
-            var nr = q.RcvdExch.Select(e => int.TryParse(e, out var v) ? v : (int?)null).FirstOrDefault(v => v != null);
+            int? nr = null;
+            var i = serialIndex?.Invoke(q) ?? -1;
+            if (i >= 0) { if (i < q.RcvdExch.Length && int.TryParse(q.RcvdExch[i], out var v)) nr = v; }
+            else nr = q.RcvdExch.Where(e => !IsRst(e)).Select(e => int.TryParse(e, out var v) ? v : (int?)null).FirstOrDefault(v => v != null);
             if (nr is not int n) continue;
             if (last.TryGetValue(q.Call, out var prev) && n <= prev) bad.Add(q);
             last[q.Call] = n;
         }
         return bad;
     }
+
+    static bool IsRst(string? e) => e != null && (e.Length == 2 || e.Length == 3) && e[0] >= '1' && e[0] <= '5' && e[1] >= '1' && e[1] <= '9' && (e.Length == 2 || e[2] >= '1' && e[2] <= '9');
 
     /// <summary>Tutti gli avvisi del regolamento sul log, in testo per l'operatore.</summary>
     public static List<string> Check(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null)
@@ -139,7 +145,7 @@ public static class RulesChecker
         // scambio
         if (r.Checks?.SerialIncreasing == true)
         {
-            var ser = SerialNotIncreasing(valid);
+            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"));
             if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
         }
 

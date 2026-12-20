@@ -14,7 +14,25 @@ namespace YaContest.App;
 
 public sealed class ManualWindow : Window
 {
-    public static string ManualPath => Path.Combine(AppContext.BaseDirectory, "data", "manuale", "Manuale.md");
+    public static string ManualDir => Path.Combine(AppContext.BaseDirectory, "data", "manuale");
+    public static string ManualPath => PathFor(_lang);
+    static string PathFor(string lang) => Path.Combine(ManualDir, lang == "it" ? "Manuale.md" : $"Manuale.{lang}.md");
+
+    /// <summary>Lingue del manuale, con il nome nella lingua stessa (come in YA-NEC).</summary>
+    public static readonly (string Code, string Name)[] Languages =
+    {
+        ("it","Italiano"),("en","English"),("es","Español"),("fr","Français"),("de","Deutsch"),("pt","Português"),("pt-br","Português (Brasil)"),
+        ("ru","Русский"),("uk","Українська"),("pl","Polski"),("cs","Čeština"),("sk","Slovenčina"),("hu","Magyar"),
+        ("ro","Română"),("el","Ελληνικά"),("tr","Türkçe"),("lt","Lietuvių"),("lv","Latviešu"),("et","Eesti"),
+        ("nl","Nederlands"),("da","Dansk"),("sv","Svenska"),("nb","Norsk bokmål"),("is","Íslenska"),("af","Afrikaans"),
+        ("ja","日本語"),("ko","한국어"),("zh","中文（简体）"),("zh-tw","中文（繁體）"),("th","ไทย"),("id","Bahasa Indonesia"),
+        ("ar","العربية"),("he","עברית"),("ur","اردو"),("hi","हिन्दी"),("bn","বাংলা"),("tl","Tagalog"),
+    };
+    static readonly HashSet<string> Rtl = new() { "ar", "he", "ur" };
+    static string _lang = "it";
+    /// <summary>Lingua scelta (salvata in Settings.ManualLanguage); se manca il file si usa l'italiano.</summary>
+    public static string Language { get => _lang; set => _lang = File.Exists(PathFor(value)) ? value : "it"; }
+    public static event Action<string>? LanguageChanged;
 
     readonly List<(string Title, List<string> Lines)> _chapters = new();
     readonly ListBox _index = new() { Width = 300 };
@@ -34,18 +52,37 @@ public sealed class ManualWindow : Window
         Load();
         _scroll = new ScrollViewer { Content = _body };
         var left = new DockPanel { Width = 310 };
+        var langs = Languages.Where(l => File.Exists(PathFor(l.Code))).ToList();
+        var lang = new ComboBox { Margin = new Thickness(8, 8, 8, 0), HorizontalAlignment = HorizontalAlignment.Stretch, ItemsSource = langs.Select(l => l.Name).ToList(), SelectedIndex = Math.Max(0, langs.FindIndex(l => l.Code == _lang)) };
+        lang.SelectionChanged += (_, _) =>
+        {
+            if (lang.SelectedIndex < 0 || langs[lang.SelectedIndex].Code == _lang) return;
+            int cur = _index.SelectedItem is ListBoxItem { Tag: int k } ? k : 0;
+            Language = langs[lang.SelectedIndex].Code; LanguageChanged?.Invoke(_lang);
+            _chapters.Clear(); Load(); ApplyDirection(); FillIndex(_search.Text ?? "");
+            if (_chapters.Count > 0) SelectChapter(Math.Min(cur, _chapters.Count - 1));
+        };
+        DockPanel.SetDock(lang, Dock.Top); left.Children.Add(lang);
         DockPanel.SetDock(_search, Dock.Top); left.Children.Add(_search);
         left.Children.Add(_index);
         var dp = new DockPanel();
         DockPanel.SetDock(left, Dock.Left); dp.Children.Add(left);
         dp.Children.Add(_scroll);
         Content = dp;
+        ApplyDirection();
         FillIndex("");
         _index.SelectionChanged += (_, _) => { if (_index.SelectedItem is ListBoxItem { Tag: int i }) Show(i); };
         _search.TextChanged += (_, _) => FillIndex(_search.Text ?? "");
         int start = chapter == null ? 0 : Math.Max(0, _chapters.FindIndex(c => c.Title.Contains(chapter, StringComparison.OrdinalIgnoreCase)));
         if (_chapters.Count > 0) SelectChapter(start);
         else _body.Children.Add(Ui.Text("Manuale non trovato: " + ManualPath, 14));
+    }
+
+    void ApplyDirection()
+    {
+        var rtl = Rtl.Contains(_lang);
+        _body.FlowDirection = _index.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        _body.HorizontalAlignment = rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left;
     }
 
     void Load()

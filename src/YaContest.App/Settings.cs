@@ -22,6 +22,8 @@ public sealed class Settings
     public StationInfo Station { get; set; } = new();
     public string Theme { get; set; } = "dark";
     public string Language { get; set; } = "it";
+    /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>
+    public string ManualLanguage { get; set; } = "";
     public string EnterMode { get; set; } = "esm";   // esm | ct
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";

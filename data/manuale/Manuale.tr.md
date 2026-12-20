@@ -1,0 +1,1015 @@
+# YA-CONTEST - Kullanım kılavuzu
+
+## 1. YA-CONTEST nedir
+
+YA-CONTEST ("Yet Another CONTEST logger"), IC8TEM tarafından yazılmış, HF ve VHF amatör telsiz yarışmaları için bir logger'dır. Windows (Windows 7 SP1'den Windows 11'e), Linux ve macOS üzerinde çalışır; C# ile .NET 8 ve Avalonia kullanılarak yazılmıştır. Özgür yazılımdır: GNU General Public License v3.0 veya sonrası.
+
+Programın **tek bir penceresi** vardır ve ekrana uyum sağlar: 1024×768 dizüstü bilgisayardan 1920×1080 ve üzeri monitöre kadar. Pencerenin içinde log, değişimle birlikte çağrı işareti alanı, F1–F12 makroları, check partial, skor, cluster, harita, RTTY ve CW'de alınan metin ve şelalesi (waterfall) ile WAE'deki QTC paneli bulunur.
+
+Kısaca ne yapar:
+
+| Bölüm | İçerik |
+|---|---|
+| Yarışmalar | `data/contests/` içinde 303 yarışma tanımı (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, QTC'li WAE, RTTY yarışmaları, VHF IARU ve ARI, QSO party…); N1MM'nin UDC tanımları da içe aktarılabilir |
+| Skor | gerçek zamanlı: tekrarlar, çarpanlar, çağrı işaretinin her banttaki durumu, mesafe ve azimut, rate, ODX |
+| Giriş | N1MM gibi ESM Enter veya CT/QARTest tarzı, check partial (Master.dta, MASTER.SCP), N+1, call history, lokatörler, kaydetmeden önce değişim kontrolü |
+| Telsiz | Hamlib ile CAT (dahili köprülü COM/USB portu veya rigctld), LAN sesli ağ telsizleri Icom ve Kenwood TS-890/TS-990, PTT, TUNE |
+| CW | WinKeyer, DTR/RTS hatları, ses tonu veya CAT üzerinden CW; yatay şelaleli CW çözücü ve DeepCW; CW klavyesi |
+| RTTY | IonoTTY motoruyla alım (A, B ve C = DeepRTTY çözücüleri), MMTTY gibi dikey şelale, AFC, ATC, tek ton mute, Repeat Match; AFSK veya FSK gönderim |
+| SSB | WavPTT'deki gibi işlenen WAV sesli mesajlar (ses düzeyi, filtre, kompresör), harf harf oluşturulan ses, TCI |
+| Çevre birimleri | amplifikatörler (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotorlar (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Ağ | skimmer'lı telnet cluster, N1MM gibi UDP, WSJT-X/JTDX/MSHV, çevrimiçi skor, Club Log, QRZ.com, interlock'lu çoklu operatör |
+| Dışa aktarma | Cabrillo 3, ADIF, EDI (bant başına bir dosya), CSV, QSL etiketleri, özet; Cabrillo ve ADIF içe aktarma |
+| Log güvenliği | her QSO anında diske yazılır, geri alma, bir klasöre yedek kopya |
+
+**Başlıca katkılar.** RTTY motoru: OK2ZAW'ın IonoTTY'si (GPL-3). C çözücüsü: e04'ün DeepRTTY'si. CW çözücü: IZ0JNY'nin CWKey'i (GPL-3), IC8TEM ile ortak geliştirme; e04'ün DeepCW'si (MIT), ONNX Runtime ile. CAT ve rotorlar: Hamlib (LGPL). Rotor protokolleri ve CALL3, IC8TEM'in YA-ROT'undan. Ağ üzerinden Icom: wfview'den aktarım. Ülkeler: AD1C'nin cty.dat'ı. CQ ve ITU zon sınırları: HB9HIL (MIT). Arayüz: Avalonia; Inter ve Roboto Mono yazı tipleri. İlham: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Tam liste 19. bölümdedir.
+
+> ⚠ Dikkat: Bu bir deneme sürümüdür (0.1.x). Yarışma listesinde «da verificare» (doğrulanacak) olarak işaretlenen yarışma kuralları, yarışmadan önce resmi kurallarla karşılaştırılmalıdır.
+
+## 2. Kurulum ve ilk çalıştırma
+
+### Paketler
+
+.NET kurmaya gerek yoktur: her paket zaten her şeyi içerir.
+
+| Paket | Sistem | Notlar |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib dahil, DeepCW ile |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | aynı paketin kurulum programı |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ve sonrası, 32 bit | .NET 6, Hamlib dahil, **DeepCW olmadan** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ve sonrası | aynı paketin kurulum programı |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib `libhamlib4` paketinden |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib Homebrew'dan; imzasız uygulama |
+
+Paketler, projenin GitHub'daki *Releases* sayfasındadır.
+
+**Windows.** Zip ile: klasörü açın ve `YA-CONTEST.exe` dosyasını çalıştırın. Kurulum programı ile: sayfaları izleyin (İtalyanca, İngilizce veya İspanyolca); masaüstü simgesini seçebilirsiniz. Kurulum programı yönetici izni ister ya da yalnızca sizin için kurulum yapar.
+
+**Linux.** Açın ve `./YA-CONTEST` dosyasını çalıştırın. Telsiz için `libhamlib4` paketi gerekir; seri portlar için kullanıcınızın `dialout` grubunda olması gerekir.
+
+**macOS.** Açın; uygulama imzasız olduğundan sistem ilk açılışta onay ister. Hamlib, Homebrew ile kurulur.
+
+### Veri klasörleri
+
+Ayarlar, loglar ve veritabanları program klasöründe değil, profil klasöründe bulunur:
+
+| Sistem | Profil klasörü |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux ve macOS | `~/.config/YA-CONTEST` |
+| Taşınabilir sürüm | program klasörü içinde `profilo` |
+
+Profil klasörünün içinde:
+
+| Dosya veya klasör | İçerik |
+|---|---|
+| `impostazioni.json` | tüm ayarlar |
+| `log` | loglar (`.yalog`) ve günün çözülmüş metni (`decodifica_AAAAMMGG.txt`) |
+| `dati` | veritabanları: Master.dta, MASTER.SCP, call history, CALL3, VHF dosyaları |
+| `voce` | oluşturulan ses için kaydedilmiş harfler ve rakamlar |
+| `WAV` | sesli mesaj dosyaları |
+| `contest` | içe aktarılmış yarışma tanımları (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | indirilen cty.dat (programınkinden önceliklidir) |
+| `regolamenti.json` | kuralların son kontrolünün sonucu |
+
+**Taşınabilir sürüm.** Pakette `portable.txt.esempio` dosyası vardır. Adını `portable.txt` olarak değiştirin: o andan itibaren ayarlar ve loglar programın yanındaki `profilo` klasöründe durur, örneğin bir USB bellekte. Kurulum programı `portable.txt` dosyasını kopyalamaz.
+
+### İlk çalıştırma
+
+1. Çağrı işareti henüz ayarlanmamışsa **Stazione** (İstasyon) penceresi kendiliğinden açılır: çağrı işaretini ve lokatörü yazın (bölüm 15).
+2. **File › Nuovo contest…** (Dosya › Yeni yarışma…): yarışmayı seçin (bölüm 4).
+3. **Impostazioni › Radio, keyer e audio…** (Ayarlar › Telsiz, keyer ve ses…): telsiz bağlantısı, PTT, CW, RTTY, ses.
+4. **Impostazioni › Rete…** (Ayarlar › Ağ…): cluster, UDP, çevrimiçi skor.
+5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Ayarlar › Güncel cty.dat ve MASTER.SCP indir).
+6. Ses (fonik) için: **Impostazioni › Macro e messaggi vocali…** (Ayarlar › Makrolar ve sesli mesajlar…).
+
+### Veritabanlarını güncelleme
+
+**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati**, `cty.dat` dosyasını country-files.com'dan (AD1C) ve `MASTER.SCP` dosyasını supercheckpartial.com'dan indirir. Dosyalar profile gider; program bunları hemen yeniden okur ve yarışmayı yeniden açar, böylece ülkeler ve puanlar yeniden hesaplanır. Alt çubuktaki bir mesaj neyin güncellendiğini söyler.
+
+**Impostazioni › Apri cartella banche dati…** (Ayarlar › Veritabanı klasörünü aç…) `dati` klasörünü açar. Buraya elle kopyalayabilirsiniz:
+
+| Dosya | Kullanım |
+|---|---|
+| `*.dta` (Master.dta) | check partial; adında «VHF» geçen dosya VHF veritabanı sayılır |
+| `*.scp` (MASTER.SCP) | check partial ve N+1; RTTY'nin C çözücüsü bunu çağrı işaretlerini düzeltmek için kullanır |
+| `*history*.txt` | call history: çağrı işaretinin önceden bilinen değişimi. Adı yarışma koduyla başlıyorsa (örn. `CQWWCW_history.txt`) yalnızca o yarışma için geçerlidir |
+| `CALL3*` | çağrı işaretlerinin lokatörleri (VHF) |
+| `*VHF*.csv` | çağrı işaretlerinin lokatörleri (VHF) |
+| `*EME*.txt` | EME istasyonlarının lokatörleri |
+
+Veritabanları açılışta, arka planda okunur.
+
+## 3. Ana pencere
+
+Yukarıdan aşağıya:
+
+| Bölge | İçerik |
+|---|---|
+| Menü çubuğu | File, Modifica, Impostazioni, Aiuto (Dosya, Düzen, Ayarlar, Yardım); sağda yarışma adı, çağrı işareti ve UTC saati |
+| Telsiz şeridi | frekans, mod düğmesi, RUN/S&P, TUNE, telsiz durumu; sağda yarışmanın bantları |
+| Panel alanı | log, alınan metin, QTC, check partial, puanlar, cluster, harita |
+| Giriş satırı | çağrı işareti, değişim alanları, üç bilgi satırı; sağda 3 satır × 4 sütun halinde F1–F12 makroları |
+| Durum çubuğu | QSO, puanlar, çarpanlar, QTC, ODX, rate; skor; amplifikatör; sağda gönderilen metin ve mesajlar |
+
+### Telsiz şeridi
+
+- **Frekans** kHz cinsinden, telsizden okunur.
+- **Mod düğmesi**. Tıklama: yarışmanın modları arasından bir sonraki mod. Sağ tıklama: tüm modlar (CW, SSB, RTTY, PSK, FT8, FT4, FM). Kuralların öngörmediği bir mod «non previsto dal regolamento: QSO a 0 punti» (kurallarda öngörülmemiş: QSO 0 puan) olarak işaretlenir.
+- **RUN / S&P**. Tıklama: biri ile diğeri arasında geçiş (Alt+U ile de). RUN'da düğme sarıdır.
+- **TUNE**: akort için taşıyıcı (bölüm 10). Akort sırasında düğmenin rengi değişir ve saniyeleri sayar.
+- **Telsiz durumu**: telsiz adı ve bağlantı durumu, split, RIT, keyer ve CW hızı, rotorun azimutu, olası RTTY hataları.
+- **Yarışmanın bantları** (sağda, en fazla 10). Kullanılan bant vurgulanır; yazmakta olduğunuz çağrı işareti için diğer bantlar renklendirilir: çarpan, yeni, tekrar (üstü çizili). Bir banda tıklama: o bantta mevcut modda en son kullanılan frekansa, yoksa tipik bir frekansa QSY.
+
+### Durum çubuğu
+
+Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 10 QSO üzerinden `Rate`; ardından büyük yazıyla skor ve amplifikatörün durumu. Sağda: son gönderimin metni (`TX: …` veya fonide `▶ F1 …`) ve 8 saniye sonra kaybolan program mesajları.
+
+### Otomatik yerleşim
+
+**Impostazioni › Disposizione pannelli…** (Ayarlar › Panel yerleşimi…) «automatica» (otomatik, varsayılan) konumundayken yerleşim, pencere genişliğinin Caratteri e dimensione (Yazı tipleri ve boyut) içinde seçilen boyuta bölünmesine bağlıdır:
+
+| Genişlik | Yerleşim |
+|---|---|
+| 1200 px'ten az (kompakt) | solda log, dijital modlarda altında alınan metin; sağda sekmeler: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Puanlar, Cluster, Harita) |
+| 1200–1700 px (orta) | log, sabit Check partial, sekmeler (VHF yarışmalarında Mappa, QTC, Punti, Cluster) |
+| 1700 px'ten fazla (geniş) | solda Cluster (VHF yarışmalarında geniş Mappa); ortada log, altında yan yana alınan metin ve QTC; sağda üstte Check, altta sekmeler |
+
+**Testo ricevuto** (Alınan metin) paneli yalnızca dijital modlarda (RTTY, PSK, FT8, FT4) ve çözücü açıkken CW'de görünür. **QTC** paneli yalnızca QTC'li yarışmalarda (WAE) görünür. Lokatörlü yarışmalarda harita, lokatör haritasıdır.
+
+**Log satırları.** **Impostazioni › Righe del log: … — cambia** (Ayarlar › Log satırları: … — değiştir) sırayla tümü, son 5, 10, 15, 20 arasında geçiş yapar. Bir sayı seçildiğinde log o satırların yüksekliğini alır, kalan alan alınan metne ve şelaleye gider.
+
+### Özel bölge yerleşimi
+
+**Impostazioni › Disposizione pannelli…** içinde **Personalizzata** (Özel) kutusunu işaretleyin ve her panel için bir bölge seçin:
+
+| Bölge | Konum |
+|---|---|
+| Sinistra (Sol) | soldaki sütun |
+| Centro (Orta) | ortanın üst kısmı |
+| Centro in basso (Orta alt) | ortanın alt kısmı |
+| Destra in alto (Sağ üst) | sağdaki sütun, üstte |
+| Destra in basso (Sağ alt) | sağdaki sütun, altta |
+| Nascosto (Gizli) | panel görünmez |
+
+| Panel | Varsayılan bölge |
+|---|---|
+| Log | Centro |
+| Testo RTTY/CW (RTTY/CW metni) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (Puanlar) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (Harita) | Destra in basso |
+
+Aynı bölgedeki birden fazla panel sekmeye dönüşür. Boş bir bölge kaybolur; orta yoksa son sütun kalan alanı alır. Bölgeler arasındaki ayırıcılar fareyle sürüklenir ve ölçüler bir açılıştan diğerine korunur. **Ripristina le zone di serie** (Varsayılan bölgeleri geri yükle) yukarıdaki tabloyu geri getirir.
+
+> ℹ Not: QTC'yi «Nascosto» konumuna koyduysanız, WAE'de Ctrl+Z onu varsayılan bölgesine geri getirir.
+
+### Yazı tipleri ve boyut
+
+**Impostazioni › Caratteri e dimensione…** (Ayarlar › Yazı tipleri ve boyut…):
+
+| Kutu | Ne yapar |
+|---|---|
+| Interfaccia (Arayüz) | menüler, paneller, düğmeler ve pencereler için yazı tipi. Varsayılan Inter (dahil, sıfırı çizgili); veya bir sistem yazı tipi |
+| Spaziatura fissa (Sabit aralıklı) | çağrı işaretleri, değişim alanları, log, alınan metin için yazı tipi. Varsayılan Roboto Mono (dahil, sıfırı çizgili) |
+| Dimensione (Boyut) | 80, 90, 100, 110, 125, 140, 160 %: metin dahil tüm pencereyi büyütür veya küçültür |
+| Anteprima (Önizleme) | sabit aralıklı yazı tipiyle bir deneme satırı |
+
+Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; boyut ve sabit aralıklı yazı tipi hemen (bazı alanlar bir sonraki açılıştan itibaren).
+
+**Tema chiaro / scuro** (Açık / koyu tema, Impostazioni menüsü) renkleri hemen değiştirir; varsayılan tema koyudur.
+
+### Paneller
+
+**Log.** Sütunlar: UTC, Banda, Modo, Nominativo (Bant, Mod, Çağrı işareti; tekrarlar için «(dupe)» ile), Inviato (Gönderilen), ardından yarışmanın etiketleriyle sütun başına bir alınan alan, Pt (puan) ve Molt. (yeni çarpanlar; QSO birden fazla getiriyorsa «×2», «×3»). Bir satıra çift tıklama: QSO'yu düzenleme. Del: seçili QSO'yu siler. Loga tıkladıktan sonra yazmanız yeterlidir: harfler, rakamlar ve Enter çağrı işareti alanına döner.
+
+**Check partial.** Dört grup: MASTER.SCP/Master.dta'dan yazdığınızı içeren çağrı işaretleri (tam eşleşen renkli), **N+1** (bir işaret farklı olan çağrı işaretleri, modun tipik hatasına göre sıralı), **Nel log** (Logda; benzer çağrı işaretli son QSO'lar; mevcut banttakiler gri), **Call history / locatore** (Call history / lokatör). Bir çağrı işaretine tıklama: çağrı işareti alanına gider.
+
+**Punteggio** (Skor). Bant başına QSO, puanlar ve her çarpan türü için bir sütun içeren tablo, ardından toplamlar, skor, formül, tekrarlar, son 10 ve 100 QSO üzerinden rate ve süre.
+
+**Bandmap e cluster** (Bandmap ve cluster). Mevcut bandın son 30 dakikadaki spotları, frekans sırasına göre (bölüm 11).
+
+**Mappa** (Harita). Panelin açılır menüsünden üç görünüm: **Locatori (VHF)** (Lokatörler), **Zone CQ** (CQ zonları), **Zone ITU** (ITU zonları). Başlangıç görünümü yarışmaya bağlıdır.
+
+- Lokatörler: çalışılmış kareler yeşil, 250, 500, 750 ve 1000 km'de daireler, her QSO için bir çizgi (en uzunu, ODX, sarı), rotor sektörü, aranan istasyon mor küçük kare olarak, altta yazılı ODX. Stazione (İstasyon) içinde kendi lokatörünüz gerekir.
+- Zonlar: çalışılmış zonların yeşil, mevcut çağrı işaretinin zonunun sarı gösterildiği dünya haritası; altta «zone lavorate: n/40» (çalışılmış zonlar; veya n/90).
+
+## 4. Yarışma açma ve Cabrillo başlığı
+
+### Yeni yarışma
+
+**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Her satır ad, Cabrillo kodu, modlar, dönem ve kural sürümünü gösterir. **Apri** (Aç) veya çift tıklama: yarışma, log klasöründe yeni bir log ile, `CODICE_AAAAMMGG_HHMM.yalog`, açılır.
+
+Açılışta program son yarışmayı ve son logu yeniden açar. Belirtilmiş bir log olmadan bir yarışma açılırsa dosya `CODICE_AAAA.yalog` olur.
+
+**File › Apri log…** (Dosya › Log aç…) mevcut bir `.yalog` logunu açar; yarışma dosya adından çıkarılır (ilk «_» işaretinden önceki kısım).
+
+Bir yarışma açtığınızda:
+
+- mevcut mod yarışmanın modları arasında değilse yarışmanın ilk moduna geçilir;
+- bant yarışmaya ait değilse yarışmanın bir bandına geçilir;
+- değişim alanları ve log sütunları kurallara uyar;
+- başlık bilgileri ve kategori o yarışma için kaydedilmiş olanlara döner.
+
+### Log dosyası
+
+`.yalog` logu yalnızca ekleme yapılan bir metin dosyasıdır: her giriş, değişiklik, silme ve QTC anında diske yazılan bir satırdır. PC kapanırsa en fazla devam eden QSO kaybolur; çökme sonrası yarım kalan bir satır yeniden okunurken atlanır. **Impostazioni › Apri cartella dei log** (Ayarlar › Log klasörünü aç) klasörü açar.
+
+### Bu yarışmanın bilgileri ve kategorisi
+
+**Impostazioni › Dati e categoria di questo contest…** (Ayarlar › Bu yarışmanın bilgileri ve kategorisi…) Cabrillo, EDI ve çevrimiçi skor başlığını içerir. Her yarışmanın kendi değerleri vardır; ilk seferde kullanımdaki değerlerden başlar.
+
+| Kutu | Ne yapar |
+|---|---|
+| Nome, Email, Club (Ad, E-posta, Kulüp) | log başlığı |
+| Operatori (multi-op) (Operatörler) | operatörlerin çağrı işaretleri |
+| Operatore (Operatör) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (Yardım) | NON-ASSISTED, ASSISTED (cluster, RBN veya skimmer kullanıyorsanız) |
+| Banda (Bant) | ALL veya tek bir bant (VHF/UHF/SHF de, örn. 20M, 2M, 432) |
+| Potenza (Güç) | HIGH, LOW, QRP (sınırlar kurallardadır) |
+| Modo (Mod) | MIXED, CW, SSB, RTTY, DIGI, FM; tek modlu yarışmalarda her durumda yarışmanın modu geçerlidir |
+| Trasmettitori (Vericiler) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (İstasyon) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (Süre) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (yalnızca kurallar öngörüyorsa) |
+
+Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanılır (bölüm 12). IOTA'da önceden kaydedilmiş DXPEDITION sözcüğü korunur.
+
+## 5. QSO girme
+
+### Çağrı işareti alanı ve değişim
+
+Çağrı işaretini yazın: her şey kendiliğinden büyük harfe dönüşür. 3 karakterden itibaren alanların altında üç satır belirir:
+
+1. ülke, kıta, CQ zonu, km cinsinden mesafe ve azimut;
+2. **DOPPIO su questa banda** (BU BANTTA TEKRAR; gri), veya **Nuovo moltiplicatore: …** (Yeni çarpan; sarı), veya **Nuovo · n punti** (Yeni · n puan);
+3. QRZ.com etkinse ad, şehir, lokatör, QSL manager ve LoTW (bölüm 13).
+
+Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işaretine göre (örn. W/VE veya DX) değişir. RST alanı kendiliğinden 599 (fonide 59) ile doldurulur. CQ ve ITU zon alanları cty.dat'tan doldurulur; zonu düzeltirseniz sizinki kalır. Call history boş alanları önceden bilinen değişimle doldurur.
+
+**Alanlar arasında gezinme.** Boşluk veya Tab: sonraki alan; ileri giderken önceden doldurulmuş RST alanı atlanır. Shift+Tab: önceki alan.
+
+**Kısaltılmış sayılar.** **Numeri abbreviati** (Kısaltılmış sayılar) açıkken (varsayılan, bölüm 15) seri numarasına N = 9, T veya O = 0, A = 1 yazabilirsiniz: «1TN» siz yazarken 109 olur. Log rakamları kaydeder.
+
+### Enter: ESM veya CT/QARTest tarzı
+
+**Impostazioni › Invio: … — cambia** (Ayarlar › Enter: … — değiştir) seçeneği iki yöntem arasında geçiş yapar. Varsayılan ESM'dir.
+
+**ESM (N1MM gibi)**, RUN'da:
+
+| Durum | Enter ne yapar |
+|---|---|
+| çağrı işareti alanı boş | F1 (CQ) |
+| tekrar çağrı işareti | F6 (QSO B4) |
+| değişim eksik | F5 + F2 (onun çağrı işareti ve değişim) ve odak sonraki alana |
+| değişim tam | F3 (TU) ve QSO'yu kaydeder |
+
+S&P'de:
+
+| Durum | Enter ne yapar |
+|---|---|
+| çağrı işareti alanı boş | hiçbir şey |
+| değişim eksik | F4 (benim çağrı işaretim) ve odak sonraki alana |
+| değişim tam | F2 (değişim) ve kaydeder |
+
+Fonide F5 + F2, PTT kapalıyken art arda iki sesli mesajdır.
+
+**CT/QARTest tarzı**: değişim tamamlandığında Enter QSO'yu kaydeder; Ins = onun çağrı işareti ve değişim; + = F3 (TU) ve kaydet.
+
+**Ins** tuşu ESM modunda da «onun çağrı işareti + değişim» gönderir.
+
+### Kaydetmeden önceki kontroller
+
+Kaydetmeden önce program alanları kontrol eder:
+
+| Alan | Kontrol |
+|---|---|
+| Lokatör | 6 karakter (veya 8; kuralların izin verdiği yerde 4), geçerli |
+| 4 karakterlik kare | geçerli (örn. JN61) |
+| Seri numarası | yalnızca rakam, en fazla 5 |
+| CQ zonu | 1–40 |
+| ITU zonu | 1–90 |
+| Listeli alan | değer izin verilen listede (iller, eyaletler, bölümler…) |
+
+Bir alan uygun değilse QSO kaydedilmez: mesaj neyin yanlış olduğunu söyler ve odak alana gider. **Ctrl+Enter** yine de kaydeder.
+
+Ardından log kontrollerinde en sık görülen hatalar olan **yumuşak uyarılar** gelir:
+
+- veritabanlarında olmayan, ama benzerleri bulunan çağrı işareti («forse …», belki …);
+- o çağrı işareti için bilinenden farklı lokatör;
+- son iki saatte alınanlardan çok daha yüksek seri numarası (en az 10 QSO gerekir);
+- VHF'de 1500 km'yi aşan mesafe.
+
+İlk Enter'da uyarı belirir (sarı, «Invio di nuovo per registrare», kaydetmek için tekrar Enter ile); ikinci Enter'da QSO kaydedilir.
+
+### Çağrı işareti alanındaki komutlar
+
+Yazın ve Enter'a basın:
+
+| Yazdığınız | Olan |
+|---|---|
+| kHz cinsinden bir frekans (örn. `14025.3`) | o frekansa QSY |
+| 1000'in altında bir frekans (örn. `025.3`) | aynı bantta QSY: mevcut MHz korunur |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | mod değişikliği |
+
+### Tekrarlar, çarpanlar ve skor
+
+Skor her QSO, değişiklik veya silmede kendiliğinden yeniden hesaplanır. Tekrarlar logda «(dupe)» ile kalır ve sıfır değerindedir. Gönderilen seri numarası, gönderilmiş en yüksek numara + 1'dir; bu yüzden bir silmeden sonra tekrarlanmaz; mesafeli VHF yarışmalarında seri numarası bant başınadır.
+
+### Logu düzeltme
+
+| İşlem | Nasıl |
+|---|---|
+| Bir QSO'yu değiştirme | satıra çift tıklama veya **Modifica › Modifica QSO selezionato** (Düzen › Seçili QSO'yu değiştir) |
+| Bir QSO'yu silme | satırda Del veya **Modifica › Cancella QSO selezionato** (Düzen › Seçili QSO'yu sil) |
+| Son değişikliği geri alma | **Ctrl+Shift+Z** veya **Modifica › Annulla ultima modifica al log** (Düzen › Logdaki son değişikliği geri al) |
+| Giriş satırını temizleme | **Alt+W** |
+
+**Modifica QSO** (QSO'yu değiştir) penceresi:
+
+| Kutu | Ne yapar |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (UTC saati) | QSO'nun saati |
+| Frequenza (kHz) (Frekans) | bant frekanstan yeniden hesaplanır |
+| Modo (Mod) | QSO'nun modu |
+| Nominativo (Çağrı işareti) | |
+| Scambio ricevuto (separato da spazi) (Alınan değişim, boşlukla ayrılmış) | boş bir alan «-» olarak yazılır, böylece sonraki alanlar yerlerinde kalır |
+| Progressivo inviato (Gönderilen seri numarası) | numarayı değiştirir ve gönderilen değişime dokunmazsanız değişim de güncellenir |
+| Scambio inviato (Gönderilen değişim) | Cabrillo'da göründüğü gibi (örn. 599 015) |
+
+Bir kopya üzerinde değişiklik yapılır: logdaki QSO yalnızca OK ile değişir. Geri alma, log açıldığından beri yapılan girişler, değişiklikler ve silmeler için geçerlidir.
+
+## 6. F1–F12 makroları
+
+F1–F12 tuşları (veya giriş satırının sağındaki düğmeler) mevcut modun makrosunu gönderir: CW, RTTY (PSK ve diğer dijital modlar da) veya SSB, FM ve AM'de sesli mesaj. Düğmede makronun etiketi görünür.
+
+**Bir düğmeye sağ tıklama**: **Macro e messaggi vocali** (Makrolar ve sesli mesajlar) tam o tuşun ve o modun alanında açılır.
+
+### Varsayılan makrolar
+
+| Tuş | CW | RTTY | SSB (etiket) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (Değişim) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (Benim çağrı işaretim) |
+| F5 | `!` | `!` | Suo call (Onun çağrı işareti) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Değişkenler
+
+| Değişken | Neye dönüşür |
+|---|---|
+| `*` veya `{MYCALL}` | sizin çağrı işaretiniz |
+| `!` veya `{CALL}` | alandaki çağrı işareti |
+| `#` veya `{NR}` | gönderilecek seri numarası (3 rakam) |
+| `{EXCH}` | yarışmaya göre gönderilecek değişim |
+| `{LOC}` | sizin lokatörünüz |
+| `{WIPE}` | yayın yapmaz: giriş satırını temizler |
+| `{SPOT}` | yayın yapmaz: alandaki çağrı işaretinin spotunu mevcut frekansta cluster'a gönderir |
+| `<` ve `>` (yalnızca CW) | o noktadan itibaren hız +2 veya −2 WPM; mesaj sonunda önceki hıza döner |
+| `{CR}` (yalnızca RTTY) | o noktada satır başı |
+
+CW'de 599 her zaman 5NN olur; seri numarasında sıfırlar ve dokuzlar **Numeri tagliati in CW** (CW'de kısaltılmış sayılar; bölüm 15) ayarına göre kısaltılır.
+
+### RTTY'de otomatik satır başı
+
+Makro penceresinin RTTY bölümünde varsayılan olarak açık olan **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Otomatik satır başı — her RTTY makrosundan önce ve sonra satır başı, önerilir) vardır. Her makro yeni bir satırda başlar ve bir satır başıyla biter, MMTTY'de ve yarışma programlarında olduğu gibi: alan taraf her gönderimi kendi satırında görür. Kapalıyken yalnızca metin ve ardından bir boşluk gönderilir.
+
+### N1MM makrolarını içe aktarma
+
+**File › Importa macro N1MM (.mc)…** (Dosya › N1MM makrolarını içe aktar) bir veya daha fazla `.mc` dosyasını okur. İlk bölümün (RUN) F1–F12 tuşları kullanılır; ardından gelen S&P makroları okunmaz. Grup şöyle belirlenir: adında WAV veya «SSB» geçen dosya → sesli mesajlar; adında «Digi» veya «RTTY» ya da metinde `{TX}` → RTTY; aksi halde CW. N1MM değişkenleri dönüştürülür (`{SENTRST}` → 599, `#` → `{NR}`); YA-CONTEST'in tanımadıkları kaldırılır.
+
+## 7. CW
+
+### Gönderim
+
+Keyer, **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Ayarlar › Telsiz, keyer ve ses › CW manipülasyonu) içinde seçilir:
+
+| Seçenek | Nasıl gönderir |
+|---|---|
+| none | keyer yok |
+| winkeyer | seçilen porttaki WinKeyer; hız, ağırlık ve PTT zamanlamaları YA-CONTEST'ten gelir |
+| dtr / rts | bir seri portun DTR veya RTS hattı (dahili köprüyle CAT ile aynı port da olabilir) |
+| audio | telsizin ses girişine CW tonu; telsiz USB/AM/FM'de kalır |
+| cat | Hamlib izin veriyorsa CW'yi telsiz CAT üzerinden üretir |
+
+DTR/RTS ile, PTT keyer ile aynı hattı kullanıyorsa ayrı bir PTT kullanılmaz.
+
+**Hız.** PgUp / PgDn: ±2 WPM, keyer'da da hemen (10'dan 60 WPM'ye). Hız kaydedilir. Makrolarda `<` ve `>` hızı bir bölüm için değiştirir.
+
+**Ağırlık.** **Peso del CW** (CW ağırlığı): 50 = normal (çizgi = 3 nokta), daha yüksek = daha ağır işaretler, 25'ten 75'e. DTR/RTS, WinKeyer ve audio için geçerlidir.
+
+**Esc**, odak nerede olursa olsun gönderimi hemen durdurur.
+
+Gönderilen metin **Testo ricevuto** (Alınan metin) panelinde, yeni bir satırda, kırmızı olarak, **çıktıkça karakter karakter** görünür (WinKeyer ve DTR/RTS üzerindeki keyer ile; CAT üzerinden CW'de hepsi başlangıçta), panel görünür olduğunda (çözücü açıkken CW). **Esc** ile keserseniz nereye kadar gittiğini görürsünüz.
+
+### CW klavyesi (Ctrl+K veya Alt+K)
+
+Yalnızca CW'de. **Ctrl+K** veya **Alt+K**, **Tastiera CW** (CW klavyesi) küçük penceresini açar:
+
+- açılışta PTT kapanır (çoklu operatör ve amplifikatör kontrolünden sonra);
+- yazdığınız her karakter hemen gider; silmek, önceden gönderileni geri almaz;
+- **Enter** veya yeniden **Ctrl+K** / **Alt+K**, kuyruktaki son karakterden sonra pencereyi kapatır ve PTT'yi açar;
+- **Esc** gönderimi hemen durdurur ve kapatır;
+- gönderilen metin çıktıkça Testo ricevuto içinde kırmızı olarak görünür.
+
+RTTY'de ise **Ctrl+K** / **Alt+K** imleci serbest metin paneline götürür (RTTY bölümüne bakın).
+
+Yapılandırılmış bir CW keyer gerekir; başka bir modda program «Tastiera CW: passa prima in CW» (CW klavyesi: önce CW'ye geçin) der.
+
+### Alım: çözücü ve şelale
+
+**Decodificatore CW** (CW çözücü) açıkken (varsayılan) CW modunda **Testo ricevuto** (Alınan metin) paneli, telsizin ses girişinden çözülen metni, üstünde **yatay şelale** ile gösterir. Çözücü, IZ0JNY'nin CWKey'inden gelir.
+
+- Çözücü, **Pitch CW** (varsayılan 600 Hz) etrafındaki **Filtro CW della radio** (Telsizin CW filtresi; varsayılan 500 Hz) içinde sinyale kilitlenir ve onu izler.
+- **DeepCW** (e04'ün sinir ağı, IZ0JNY'nin aktarımı) zayıf ve QSB'li sinyalleri çok daha iyi kopyalar, metinde yaklaşık 2 saniye gecikmeyle; hız ve kilitlenme klasik çözücüde kalır. Windows 7 paketinde yoktur.
+- Panelin durum satırı hızı (kilitlenene kadar «~» ile), çözülen frekansı, pitch'i, SNR'yi ve DeepCW'nin etkin olup olmadığını gösterir.
+
+**CW şelalesi.** Zaman soldan sağa akar (şimdiki an sağda), frekans dikeydir. Çözülen sinyalin bandı vurgulanır ve altında işaretlerle hizalı çözülmüş harfler görünür.
+
+| Fare | Etki |
+|---|---|
+| bir ize tıklama | çözücü o frekansa geçer |
+| tekerlek | görünen saniyeler (3'ten 20'ye): daha az saniye = daha hızlı kayar ve işaretler daha geniştir |
+| Ctrl + tekerlek | yoğunluk |
+| Shift + tekerlek | güçlü sinyallerin beyazı: 0'da ölçek yeşilde durur |
+
+Panel başlığındaki açılır menü görünen saniyeleri seçer: 3, 5, 8, 10, 15, 20 s (varsayılan 10); seçim korunur.
+
+Çözülen metin saatleri göstermez; UTC saatleriyle birlikte `log/decodifica_AAAAMMGG.txt` dosyasına yazılır.
+
+## 8. RTTY
+
+### Gönderim
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Ayarlar › Telsiz, keyer ve ses › RTTY gönderimi):
+
+| Seçenek | Nasıl gönderir |
+|---|---|
+| afsk | telsize ses tonları (mark ve space), ses kartından, LAN sesinden veya TCI'dan |
+| fsk-dtr | bir seri portun DTR hattında FSK |
+| fsk-rts | RTS hattında FSK |
+| fsk-uart | 45,45 baud'da bir seri porttan FSK |
+
+**Tono mark** (Mark tonu; varsayılan 2125 Hz; eski telsizler için 1275 kullanılabilir) ve **Shift** (varsayılan 170 Hz), AFSK gönderimi ve alım için geçerlidir.
+
+**DTR/RTS üzerinde FSK ve paylaşılan port.** FSK portu, **Porta FSK** (FSK portu) içinde seçilendir; boşsa hat üzerindeki PTT'nin portu, değilse DTR/RTS üzerindeki CW'nin portu (örn. COM2'deki bir arayüz), değilse CAT portu. Böylece FSK, CW ve PTT aynı portta olabilir. FSK seçilmiş ama hat veya port kullanılamıyorsa program **gönderim yapmaz** ve bunu söyler: telsiz RTTY'deyken AFSK sesi yalnızca mark verirdi.
+
+**Ritardo PTT → RTTY** (PTT → RTTY gecikmesi; varsayılan 150 ms): ilk karakterden önce. AFSK'de mark tonu gönderilir, FSK'de PTT mark üzerinde kapalı kalır; alan taraf kilitlenir ve ilk harfleri kaçırmaz.
+
+Gönderilen metin **Testo ricevuto** (Alınan metin) panelinde, yeni bir satırda, kırmızı olarak, **çıktıkça** görünür: FSK'de keyer'ın gönderdiği gibi karakter karakter, AFSK'de gönderimin zamanlamasını izleyerek (PTT gecikmeleri, mark tonu, 45,45 baud'da karakter başına yaklaşık 165 ms). **Esc** ile yankı, gönderimin durduğu yerde durur. `decodifica_AAAAMMGG.txt` dosyasında `[TX]` olarak işaretlenir.
+
+### RTTY serbest metin
+
+Alınan metnin altında, yalnızca RTTY'de, MMTTY'nin gönderim penceresi gibi serbest metin yazmak için 2–3 satırlık bir panel vardır:
+
+| Tuş | Ne yapar |
+|---|---|
+| Enter | yazılan metni gönderir (RTTY makrolarındaki kutu açıksa önce ve sonra satır başıyla) ve paneli boşaltır |
+| Shift+Enter | gönderim yapmadan panel içinde satır başı yapar |
+| Esc | paneli boşaltır |
+| Ctrl+K, Alt+K | RTTY'de imleci panele götürür |
+
+### Alım
+
+RTTY'de **Testo ricevuto** (Alınan metin) paneli, OK2ZAW'ın IonoTTY motorunun metnini, üstünde MMTTY ve IonoTTY'deki gibi spektrum ve **dikey şelale** ile gösterir. Panel başlığında:
+
+| Komut | Ne yapar |
+|---|---|
+| durum satırı | shift, çiftin merkezi (AFC sapmasıyla), SNR, kilitli / aranıyor, ters, dışlanmış ton |
+| decoder: C (DeepRTTY) / A / B | hangi çözücünün gösterileceği; seçim bir açılıştan diğerine korunur (varsayılan C) |
+| AFC | çözücü çiftin merkezini ±60 Hz içinde izler (kapalı: ±20 Hz). Varsayılan açık |
+| ATC | iki tonu dengeler: seçici fading (kaybolan bir ton) karakter kaybına yol açmaz. Varsayılan açık |
+| { } | Repeat Match açık veya kapalı. Varsayılan açık |
+
+AFC, ATC ve { } hemen geçerli olur ve kaydedilir.
+
+### Üç çözücü
+
+| Çözücü | Nedir |
+|---|---|
+| A | 2Tone'daki gibi **raised cosine** ton filtreli (−6 dB = baud) IonoTTY çözücüsü |
+| B | kayan toplam, ATC ve Bayes zamanlamalı IonoTTY çözücüsü; flutter ve fading'e daha dayanıklı |
+| C | **DeepRTTY**, e04'ün sinir ağı: 45,45 Bd ve 170 Hz'de açık ara en iyisi |
+
+C çözücüsü yalnızca 45,45 Bd ve 170 Hz shift ile çalışır. Çalışmıyorsa (farklı shift) veya bir ton dışlanmışsa, C seçiliyken A gösterilir. MASTER.SCP varsa C çözücüsü çağrı işaretlerini düzeltmek için onu kullanır. AVX2 olmayan ve 1–2 işlemcili PC'lerde C çözücüsü hafif modda çalışır (metin yaklaşık 4 s gecikmeli).
+
+Test düzeneği ölçümleri (Aralık 2026, karakter hataları): beyaz gürültüyle C −6 dB'e kadar hata yapmaz ve −9 dB'de %2 hata yapar; A ve B ise güçlü sinyalde bile %4–14 kaybeder. A'nın C'yi geçtiği tek durum, sinyalin yanında 60 Hz'lik bir CW'dir. Raised cosine, A'nın ortalama hatasını %16,1'den %15,4'e düşürür; B'de kötüleştirir, bu yüzden yalnızca A'dadır.
+
+### RTTY şelalesi
+
+Frekans yatay eksende. Üstte spektrum (bölme başına 10 dB), altında en yeni satır üstte olacak şekilde şelale. Turuncu çizgiler mark (düz) ve space (kesikli), ±0,8 baud'luk bir bantla; yeşil üçgenler AFC'nin sinyali gerçekten nerede izlediğini gösterir (kilitliyken ve SNR en az 6 dB iken). Farenin altında iki kesikli çizgi, tıklamayla mark ve space'in nereye gideceğini ve Hz cinsinden frekansı gösterir. Sağ altta: AFC, SNR, sinyal ters ise REV, genişlik.
+
+**Genişlik.** Ses kartı veya LAN sesiyle pencere **çiftin etrafında 600 Hz**'dir (tekerlek: 600, 500, 350 Hz): telsiz zaten filtrelemiştir, RTTY filtreleri dardır. 0–3000 Hz bandının tamamı, bugün henüz bir alım kaynağı olmayan bir SDR ile gerekecektir.
+
+| Fare | Etki |
+|---|---|
+| iki izin ortasına tıklama | ayar: mark ve space tıklanan noktanın etrafına kayar |
+| bir tona tıklama (mark veya space) | onu **dışlar** (2Tone tarzı mute), bir tonda QRM varken yararlı: diğerinden çözülür |
+| dışlanmış tona veya çiftin merkezine yeniden tıklama | ton geri alınır: yine ikisinden de |
+| sağ tıklama | HAM tonları: ayarlardaki mark ve shift'e döner |
+| tekerlek | genişlik (yukarı = daha dar) |
+| Ctrl + tekerlek | parlaklık |
+| Shift + tekerlek | kontrast |
+
+Genişlik, parlaklık ve kontrast kaydedilir. Dışlanmış ton, etiketinde «✕» ile gri örtülü görünür; mute A ve B çözücüleri için geçerlidir.
+
+### Repeat Match
+
+2Tone'un (G3YYD) fikri. Bir yarışmada çağrı işaretleri ve değişimler tekrarlanır («IC8TEM IC8TEM», «599 123 123»). Bir sözcük tekrar geldiğinde kopyalar birleştirilir: A ve B ile **bit bit** (bitlerin LLR'si), C ile **karakter karakter** (ağın güveni). Birleştirilmiş sözcük, hemen önce alınanlardan farklıysa, gösterilen sözcüğün sonunda açık mavi renkte **{ } arasında** görünür. Son 12 sözcük arasında aranan, en az 3 karakterli sözcükler geçerlidir.
+
+### Tıklanabilir metin, rakamlar ve harfler
+
+| Metin üzerinde fare | Etki |
+|---|---|
+| bir sözcüğe tıklama | çağrı işareti alanına |
+| Shift + tıklama | bir değişim alanına |
+| bir sayıya, 6 karakterli bir lokatöre veya yalnızca Q…P harflerinden oluşan bir sözcüğe tıklama | bir değişim alanına |
+| sürükleme | seçer; tıklama seçimi kullanır |
+| bir sözcüğe sağ tıklama | harfler ↔ rakamlar (örn. «TOO» → «599», «QPQ» → «101»); yeniden yapılırsa alındığı haline döner |
+
+Sağ tıklamayla dönüştürülen sözcükler turuncu görünür.
+
+**Kayıp rakamlar (kayıp FIGS).** RTTY'de bir sayı harf olarak gelebilir: üst sıradaki on harf (Q W E R T Y U I O P) 1…0 rakamlarıdır. Sayısal bir alana (RST, seri numarası, zon…) gönderilen bir değer kendiliğinden dönüştürülür, ama yalnızca sonuç o alan için makulse (RST 5x9, CQ zonu 1–40…). Alfabetik alanlarda ve çağrı işaretinde hiçbir şey değişmez. Değer, RST atlanarak değişimin ilk boş alanına (veya 599/59 içerene) gider.
+
+### RTTY'de WAE QTC'leri
+
+QTC modu etkinken (Ctrl+Z) ve panel «Ricezione» (Alım) konumundayken, alınan metindeki `hhmm NOMINATIVO numero` (hhmm ÇAĞRI İŞARETİ numara) satırları QTC tablosunu kendiliğinden doldurur (bölüm 9).
+
+## 9. SSB, sesli mesajlar ve QTC
+
+### WavPTT gibi sesli mesajlar
+
+SSB, FM ve AM'de F1–F12 tuşlarının her biri, PTT kapalıyken bir WAV dosyası çalar. Gönderim sırasında basılan bir tuş **kuyruğa** girer: 50 ms duraklama ve PTT kapalı kalır. **Esc** keser ve kuyruğu boşaltır.
+
+**Impostazioni › Macro e messaggi vocali…** (Ayarlar › Makrolar ve sesli mesajlar…) içinde, Fonia (Fonik) bölümü:
+
+| Kutu | Ne yapar |
+|---|---|
+| Volume (Ses düzeyi) | logaritmik: 0 = sessiz, 1 ≈ dosyanın olduğu gibi hali (varsayılan), 50 ≈ ×32, 100 = ×1000; maksimumu aşan tepeler sınırlanır |
+| Filtro (Filtre) | yok, 300–2700 Hz (varsayılan), 500–2400 Hz, 500–2100 Hz: kompresörden sonra 4. dereceden Butterworth bant geçiren |
+| Compressore (Kompresör) | Spento (Kapalı), 3 (varsayılan) … 13 dB: 2:1, en güçlü tepeler o kadar dB düşer, ardından aynı miktarda dB geri kazanım |
+| Ritardo PTT → voce (ms) (PTT → ses gecikmesi) | PTT'nin kapanması ile mesajın başlangıcı arasındaki bekleme, 0–300 (varsayılan 100) |
+
+Her tuş için bir **SSB F1…F12** satırı:
+
+| Öğe | Ne yapar |
+|---|---|
+| Etichetta (Etiket) | düğme üzerindeki metin |
+| Testo (Metin) | mesajın ne söylediğine dair not |
+| File WAV (WAV dosyası) | dosya; **…** ile seçilir ve profilin `WAV` klasörüne kopyalanır |
+| ▶ | varsayılan ses kartında, PTT olmadan, seçilen ses düzeyi, filtre ve kompresörle deneme dinlemesi |
+| ■ | dinlemeyi durdurur |
+| composta (oluşturulan) | dosyadan sonra çağrı işareti harf harf söylenir |
+
+**Oluşturulan ses.** Profilin `voce` klasörüne (**Impostazioni › Apri cartella messaggi vocali…**, Ayarlar › Sesli mesaj klasörünü aç…) her harf ve rakam için bir kayıt koyun: `a.wav` … `z.wav`, `0.wav` … `9.wav` ve «/» eğik çizgisi için `stroke.wav`. «composta» olarak işaretlenmiş bir mesaj, alandaki çağrı işaretini bu kayıtlarla söyler.
+
+> ℹ Not: Linux ve macOS'ta dosya adları büyük-küçük harf duyarlıdır: küçük harf kullanın (`a.wav`).
+
+**TCI.** **Audio e PTT via TCI** (TCI üzerinden ses ve PTT; bölüm 10) ile mesajlar ses kartı yerine TCI üzerinden, PTT dahil, SunSDR/ExpertSDR telsizine gider.
+
+F düğmesi gönderim sırasında sağ altta `▶ Fn etichetta` (etiket) gösterir. Dosya yoksa program bunu söyler.
+
+### QTC (WAE)
+
+WAE yarışmalarında **QTC (WAE)** paneli QTC göndermek ve almak için kullanılır. **Ctrl+Z**, panelin kendisinden de, QTC modunu açar ve kapatır; panel bir sekmedeyse sekme öne gelir.
+
+| Öğe | Ne yapar |
+|---|---|
+| Stazione (İstasyon) | QTC alışverişi yaptığınız istasyon; etkinleştirildiğinde alandaki çağrı işaretiyle doldurulur |
+| Serie/n | seri numarası ve satır sayısı (örn. 12/7) |
+| Invio / Ricezione (Gönderim / Alım) | QTC'leri gönderiyor musunuz yoksa alıyor musunuz |
+| bilgi satırı | o istasyonla alışverişi yapılan QTC'ler ve kaç tane kaldığı (kuralların maksimumu, WAE'de 10) |
+| 10 satır | hhmm, çağrı işareti, numara |
+| Prepara dal log (Logdan hazırla) | satırları henüz QTC olarak gönderilmemiş QSO'larla doldurur (istasyonun kendisiyle olanlar hariç), kalan maksimuma kadar; seriyi doldurur ve Invio'ya geçer |
+| Trasmetti righe (Satırları gönder) | `QTC serie serie` ve satırları gönderir |
+| Registra serie (Seriyi kaydet) | QTC'leri kaydeder ve satırları boşaltır |
+
+Kaydetmeden önce şunlar kontrol edilir: istasyonun çağrı işareti, gerçekten doldurulmuş satırlarla «numara/satır» serisi, geçerli hhmm saatleri (3 rakam önüne sıfır eklenerek 4 olur), numaranın varlığı, istasyon başına sınır. QTC'ler skora ve Cabrillo'ya girer.
+
+## 10. Telsiz, PTT, TUNE, ağ telsizleri, amplifikatörler, rotorlar
+
+Her şey **Impostazioni › Radio, keyer e audio…** (Ayarlar › Telsiz, keyer ve ses…) içinde ayarlanır; OK ile bağlantı hemen yeniden başlar. Her kutu 15. bölümde açıklanmıştır.
+
+### Telsiz bağlantısı
+
+| Bağlantı | Kullanım |
+|---|---|
+| nessuna radio (telsiz yok) | frekans ve mod elle değiştirilir |
+| porta COM / USB (Hamlib) (COM / USB portu) | YA-CONTEST içinde Hamlib. **Porta condivisa** (Paylaşılan port) ile YA-CONTEST portu açar ve Hamlib dahili bir köprüden geçer: CAT, PTT, CW ve FSK aynı portta olabilir (örn. IC-7300) |
+| Icom in rete LAN (LAN ağında Icom) | RS-BA1 protokolü, wfview gibi: YA-CONTEST UDP oturumu açar ve Hamlib yerel köprüden CI-V konuşur |
+| Kenwood TS-890 / TS-990 in rete LAN (LAN ağında) | KNS: YA-CONTEST oturum açar ve Hamlib yerel köprüden CAT konuşur |
+| rigctld esterno (harici rigctld) | yazılan adresteki Hamlib arka plan programı (varsayılan 127.0.0.1:4532) |
+
+Telsiz listesi yüklü Hamlib kütüphanesinden gelir (yoksa `data/hamlib_rigs.csv` dosyasından): başta Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, ardından diğer markalar. Aramak için ilk harfleri yazın. Parantez içindeki sayı Hamlib modelidir.
+
+Telsiz yanıt vermezse program kendiliğinden yeniden dener. Okunan frekans şeride gider; telsizin modu programın modunu değiştirir (yalnızca FT8/FT4 olan bir yarışmada veya WSJT-X etkinken DATA/USB, FT8/FT4 sayılır). Program her bant ve mod için son frekansı hatırlar.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (±9900 Hz'e kadar), telsiz durumunda gösterilir.
+
+### LAN sesli ağ telsizleri
+
+Ağdaki Icom ve Kenwood için telsizin IP adresini, portunu (0 = standart: Icom 50001, Kenwood 60000), kullanıcı adını ve parolasını yazın. **Audio dalla rete** (Ağdan ses) ile alım (CW, RTTY, şelale) ile AFSK, sesli mesaj ve TUNE gönderimi ses kartı olmadan LAN üzerinden geçer. Icom: telsizin ses akışı (port 50003). Kenwood: KNS VoIP (UDP portu 60001; telsizin menüsünde modülasyon kaynağı LAN olarak ayarlanmalıdır).
+
+> ⚠ Dikkat: Ağ üzerinden ses henüz denenmelidir: biçimler wfview ve open890'dan alınmıştır. Kenwood ile, başka bir program (ARCP-890) telsize bağlıysa telsiz bağlantıyı reddeder.
+
+### PTT ve gecikmeler
+
+| PTT | Nasıl |
+|---|---|
+| cat | telsize CAT komutu |
+| dtr / rts | **Porta PTT** (PTT portu) hattı; boş = CW DTR/RTS üzerindeyse CW'nin portu (örn. DTR = CW, RTS = PTT), değilse CAT portu |
+| vox | programdan komut yok |
+
+| Gecikme | Varsayılan | Ne yapar |
+|---|---|---|
+| Ritardo PTT → CW (PTT → CW gecikmesi) | 50 ms | PTT ile ilk CW işareti arasındaki bekleme (telsiz ve amplifikatör rölesi) |
+| Ritardo PTT → RTTY (PTT → RTTY gecikmesi) | 150 ms | ilk karakterden önce mark tonu (AFSK) veya mark üzerinde kapalı PTT (FSK) |
+| Ritardo PTT → voce (PTT → ses gecikmesi) | 100 ms | makro penceresinde; PTT'nin henüz beklemediği kısım sayılır |
+| Coda del PTT (PTT kuyruğu) | 30 ms | mesaj bittikten sonra PTT kapalı kalır |
+
+### TUNE
+
+**TUNE** düğmesi, **TUNE (secondi)** (TUNE, saniye; varsayılan 5, 1'den 60'a) süresince bir taşıyıcı gönderir. Durdurmak için TUNE'a yeniden basın veya Esc'ye basın.
+
+| Mod | Ne gönderir |
+|---|---|
+| CW, SSB | telsiz anahtar basılı halde CW'ye geçer; audio keyer ile CW pitch'inde sürekli bir ton, telsiz SSB'de kalır |
+| yalnızca CAT üzerinden CW | RTTY'de, mark üzerinde, PTT ile sabit taşıyıcı |
+| RTTY | AFSK'de yalnızca mark tonu; FSK'de hat mark'ta dururken kapalı PTT |
+
+Akort bitince telsiz önceki moda döner.
+
+### Amplifikatörler
+
+Telsiz penceresinin **Amplificatore** (Amplifikatör) bölümü:
+
+| Model | Bağlantı |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM S serisi (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 veya ağ |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400 veya ağ |
+| FlexRadio PowerGenius XL | ağ |
+
+Durum alt çubukta görünür: OPER/STBY/TX, bant, güç, SWR, sıcaklık ve olası bir arıza (⚠ ile, alarm renginde). Duruma **tıklama**: OPER/STBY. **Ctrl+tıklama**: alarmları sıfırlama. **Banda automatica** (Otomatik bant) ile amplifikatör telsizin bandını izler, gönderim sırasında asla.
+
+> ⚠ Dikkat: Amplifikatör protokolleri gerçek bir amplifikatörde değil, resmi belgelere dayanarak oluşturulmuş simülatörlerle denenmiştir. Ayrıntılar `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md` içinde.
+
+### Rotorlar
+
+| Tür | Bağlantı |
+|---|---|
+| hamlib | rotorun Hamlib modeli, port |
+| gs232, spid, easycomm, prosistel, dcu1 | seri port |
+| pstrotator | PstRotator veya YA-ROT'a UDP komutları (varsayılan 127.0.0.1:12000) |
+| n1mm | N1MM UDP biçimi (port 12040) |
+
+**Alt+L** rotoru çağrı işareti alanındaki istasyona doğru çevirir (ülkenin azimutundan veya lokatörden); **Alt+Shift+L** uzun yol. Azimut, telsiz durumunda ve lokatör haritasında görünür.
+
+## 11. Cluster ve spotlar
+
+**Impostazioni › Rete…** (Ayarlar › Ağ…) içindeki **Cluster / RBN / skimmer** bölümünde listeden bir düğüm seçin: CW/RTTY skimmer'lı 58 genel düğüm (`data/clusters.csv` dosyası), önce RBN sunucuları, ardından İtalyan düğümler, Avrupa düğümleri ve dünyanın geri kalanı. Adın yanında skimmer türü yazar. Ya da iki **indirizzi tuoi** (kendi adresleriniz; host:port) arasından birini seçin. **Connetti all'avvio** (Açılışta bağlan) ile program sizin çağrı işaretinizle bağlanır; varsayılan olarak kapalıdır.
+
+| Etkinlik | Önerilen düğüm |
+|---|---|
+| CW yarışması | CW skimmer'lı yakın bir düğüm |
+| RTTY yarışması | `telnet.reversebeacon.net:7000` veya RTTY'si etkin bir cluster (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+Yarışmada RBN akışı dakikada yüzlerce spottur: sunucu tarafında filtreleri olan yakın bir düğüm daha iyidir. Filtre komutları `docs/CLUSTER.md` içindedir.
+
+### Bandmap
+
+**Bandmap e cluster** (Bandmap ve cluster) paneli, mevcut bandın son 30 dakikadaki spotlarını (en fazla 120) frekans sırasına göre gösterir:
+
+- çarpanlar sarı, yeniler açık mavi, tekrarlar gri ve üstü çizili; durum her değişiklikte loga göre yeniden hesaplanır;
+- yarışma dışındaki bantların spotları girmez; yarışma dışındaki modların spotları gösterilmez (mod, spotun bildirdiği moddur, yoksa frekanstan çıkarılır);
+- bir spota **tıklama**: N1MM gibi QSY, çağrı işareti alana ve S&P'ye geçiş;
+- **Ctrl+↑ / Ctrl+↓**: tekrarları atlayarak banttaki önceki veya sonraki spot.
+
+Cluster yoksa panel «Cluster non collegato: Impostazioni › Rete.» (Cluster bağlı değil: Ayarlar › Ağ.) der.
+
+**Spot gönderme.** `{SPOT}` makrosu (varsayılan CW F10), alandaki çağrı işareti için `DX frequenza nominativo` (DX frekans çağrı işareti) gönderir.
+
+## 12. Çoklu operatör
+
+Ağdaki birden fazla YA-CONTEST kopyası, gönderim interlock'u ile logu paylaşır. **Impostazioni › Rete…** (Ayarlar › Ağ…) içindeki **Multi-operatore (più PC in rete)** (Çoklu operatör, ağda birden fazla PC) bölümünde ayarlanır.
+
+1. Tüm istasyonlar aynı yarışmayı açar.
+2. Bir istasyonda: **Collega più postazioni** (Birden fazla istasyonu bağla) açık, **Questa postazione** (Bu istasyon) = principale (ana).
+3. Diğerlerinde: secondaria (ikincil), **Indirizzo della principale** (Ana istasyonun adresi; örn. 192.168.1.10) ile.
+4. Her birinde farklı **Nome della postazione** (İstasyon adı) (örn. RUN1, MULT; boş = PC'nin adı).
+5. Hepsinde aynı **Porta TCP** (TCP portu; varsayılan 12070) ve aynı **Parola segreta** (Gizli sözcük).
+6. **Trasmettitore** (Verici): 1 (run) veya 2 (mult / TX2).
+
+Her istasyonun QSO'ları diğerlerinin loguna ulaşır; değişiklikler ve silmeler de. Zaten dolu bir log ilk eşitlemeyle başlar. Bağlantı durumu ve alınan sohbet mesajları alt çubukta görünür. Logun yanında, paylaşımın durumunu içeren `.multiop.json` dosyası bulunur.
+
+### Gönderim kuralları
+
+**Regole di trasmissione** (Gönderim kuralları) «Automatica (dal contest e dalla categoria)» (Otomatik, yarışmadan ve kategoriden) konumundayken kurallar açık yarışmanın kurallarından ve kategoriden gelir (bölüm 4):
+
+| Kategori | Yarışma | Kurallar |
+|---|---|---|
+| single-op | tümü | Multi-Single (10 dakika): aynı anda tek sinyal |
+| MULTI-OP, LIMITED veya UNLIMITED | tümü | sınırsız (multi-multi): bant başına tek sinyal |
+| MULTI-OP, TWO | CQ WW, CQ WPX | yarışmanın Multi-Two kuralı: farklı bantlarda iki sinyal, verici başına saat başı 8 bant değişikliği |
+| MULTI-OP, TWO | diğerleri | genel Multi-Two (TX başına saatte 8 değişiklik) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | yalnızca yeni çarpanlar için başka bantta mult istasyonlu Multi-Single, 10 dakika kuralı |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | aynı anda tek sinyal, bant başına 10 dakika, mult istasyonu yok |
+| MULTI-OP, ONE | WW Digi | aynı anda tek sinyal, saatte en fazla 8 bant değişikliği |
+| MULTI-OP, ONE | diğerleri | Multi-Single (10 dakika) |
+
+Pencere, açık yarışma için hangi kuralın geçerli olduğunu söyler. Listedeki diğer seçenekler belirli bir kuralı zorlar.
+
+Her gönderimden önce (makro, ses, TUNE, CW klavyesi) istasyon izin ister; kurallar izin vermiyorsa gönderim başlamaz ve alt çubuk nedenini söyler. TX2 istasyonu, kuralın gerektirdiği yerde, yalnızca mevcut çağrı işareti yeni bir çarpansa gönderim yapar.
+
+> ⚠ Dikkat: ARRL DX, WAE, All Asian ve WW Digi kuralları kodda, güncel kurallara göre doğrulanacak olarak işaretlenmiştir.
+
+## 13. Ağ: Club Log, QRZ, çevrimiçi skor, WSJT-X
+
+Hepsi **Impostazioni › Rete…** (Ayarlar › Ağ…) içinde; OK ile bağlantılar yeniden başlar.
+
+### Diğer programlar (UDP)
+
+**Messaggi UDP come N1MM** (N1MM gibi UDP mesajları; varsayılan açık, 127.0.0.1:12060'a): her QSO'da contactinfo, her saniye RadioInfo, spotlar. HamContestMap gibi programlar, rotorlar ve istatistikler için kullanılır.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (varsayılan kapalı, port 2237): çözümlemeler Testo ricevuto (Alınan metin) içinde görünür, WSJT-X'in kaydettiği QSO'lar loga kendiliğinden girer («Registrato da …», … tarafından kaydedildi), değişim içermiyorsa çözülen lokatörle; iki kez gelen aynı QSO atılır. Mod WSJT-X'i izler. Port başka bir program (JTAlert, GridTracker, başka bir logger) tarafından zaten kullanılıyorsa **Indirizzo multicast** (Multicast adresi) 224.0.0.1'i kullanın, WSJT-X'te de aynısını (Settings › Reporting › UDP Server): böylece hepsi alır.
+
+### Çevrimiçi skor
+
+**Invia il punteggio** (Skoru gönder), skoru her n dakikada bir (varsayılan 5, 2'den 60'a) satır başına bir tane yazılan sunuculara gönderir (varsayılan contestonlinescore.com). Çağrı işareti ve kategori gerekir.
+
+### Yedekleme
+
+**Cartella di copia (anche cloud)** (Kopya klasörü, bulut da olabilir): örneğin OneDrive veya Dropbox klasörü. Log her 10 QSO'da ve her 10 dakikada kopyalanır.
+
+### Club Log
+
+**Invia i QSO a Club Log** (QSO'ları Club Log'a gönder) ile yeni kaydedilen her QSO **DXpedition** yarışmasında clublog.org'a gider; **Anche nei contest** (Yarışmalarda da) ile tüm yarışmalarda. Ağ yoksa QSO'lar kuyrukta kalır ve ağ geri gelince gider. **E-mail**, **Password** (Parola; tercihen Club Log'un «Application Password»'ü), **Nominativo del log** (Logun çağrı işareti; boş = istasyonunki) ve Club Log'un yardım masasına talep üzerine verdiği **Chiave API** (API anahtarı) gerekir.
+
+**Impostazioni › Invia tutto il log a Club Log** (Ayarlar › Tüm logu Club Log'a gönder) tüm logu tek bir dosyada gönderir: ilk gönderim için veya uzun süre ağ yokluğundan sonra.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Çağrı işaretlerini QRZ'de ara): yazmaya kısa bir ara verildikten sonra alanın altında ad, şehir, lokatör, QSL manager ve LoTW görünür. QRZ XML aboneliğiyle tam veriler; abonelik olmadan yalnızca bir kısmı. **Invia i QSO al logbook QRZ** (QSO'ları QRZ logbook'una gönder; DXpedition veya yarışmalarda da), qrz.com'daki logbook ayarlarından kopyalanan **Chiave API del logbook** (Logbook API anahtarı) ile.
+
+> ℹ Not: Çağrı işareti veritabanlarını yasaklayan yarışmalarda (WRTC) check partial yalnızca önceden çalışılmış çağrı işaretlerini kullanır, N+1 ve QRZ kapalıdır.
+
+## 14. Dışa aktarma ve logun gönderilmesi
+
+**File** (Dosya) menüsü:
+
+| Seçenek | Dosya |
+|---|---|
+| Esporta Cabrillo… (Cabrillo dışa aktar…) | `NOMINATIVO.log`, yarışmanın başlığı ve kategorisi, beyan edilen skor ve QTC'lerle Cabrillo 3 |
+| Esporta ADIF… (ADIF dışa aktar…) | `NOMINATIVO_CONTEST.adi` |
+| Esporta EDI (VHF)… (EDI dışa aktar) | seçtiğiniz klasörde bant başına bir `NOMINATIVO_banda.edi` dosyası (REG1TEST) |
+| Esporta CSV (Excel)… (CSV dışa aktar) | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL etiketleri, yazdırma için CSV) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (Skor özeti…) | `NOMINATIVO_CONTEST_riepilogo.txt`: bant başına QSO, puan ve çarpanlar, tekrarlar, QTC, ODX, skor |
+
+Kurallara göre Cabrillo'nun özellikleri:
+
+- LOCATION: ABD ve Kanada için eyalet veya bölüm, diğerleri için «DX»; ARI Sezioni ve 40/80 için ASC kodu (veya NM);
+- değişimde RST yalnızca yarışma öngörüyorsa;
+- alınan seri numarası 3 rakamlı («7» → «007»);
+- IOTA alanlı yarışmalarda IOTA referansları tireli biçimde (EU-031);
+- WRTC ve multi-two için verici sütunu;
+- CQ WW RTTY: ABD ve Kanada dışındaki istasyonlar için «DX»; IOTA: CATEGORY-DXPEDITION.
+
+**İçe aktarma.** **File › Importa Cabrillo/ADIF…** (Dosya › Cabrillo/ADIF içe aktar…) QSO'ları açık yarışmaya ekler, zaten mevcut olanları (aynı çağrı işareti, bant, mod ve saat) atlar. **File › Importa definizione N1MM (.udc)…** (Dosya › N1MM tanımını içe aktar) bir yarışma ekler (profilde `contest` içine kaydedilir): puanları ve çarpanları kontrol edin, UDC hepsini tanımlamaz.
+
+Logun organizatöre gönderilmesi, dışa aktarılan Cabrillo (veya EDI) dosyasıyla organizatörün sitesinden veya e-postayla yapılır.
+
+## 15. Ayarlar, her seferinde bir pencere
+
+### Stazione (İstasyon)
+
+| Kutu | Ne yapar |
+|---|---|
+| Nominativo (Çağrı işareti) | sizin çağrı işaretiniz |
+| Locatore (6 caratteri) (Lokatör, 6 karakter) | mesafeler, azimut ve VHF yarışmaları için |
+| Zona CQ, Zona ITU (CQ zonu, ITU zonu) | her değişiklikte çağrı işaretinden (cty.dat) çıkarılır; yalnızca başka bir zondan çalışıyorsanız değiştirin |
+| Sezione / stato (ARRL, RAC…) (Bölüm / eyalet) | ABD ve Kanada için eyalet veya bölüm; diğer herkes için kendiliğinden doldurulan «DX» |
+| Provincia (İl) | İtalyan ilinin kısaltması (örn. NA): ARI DX, 40/80, İtalyan yarışmaları |
+| Codice ASC Sezione ARI (ARI bölümünün ASC kodu) | örn. C08: ARI Sezioni ve 40/80 için LOCATION alanına girer; boş = üye değil (NM) |
+| Club e numero socio (Kulüp ve üye numarası) | kulüp yarışmaları için (örn. INORC 123, MF 456); boş = seri numarası |
+| Riferimento IOTA (IOTA referansı) | yalnızca bir adadan yayın yapıyorsanız (örn. EU-031) |
+| Potenza (W) (Güç) | |
+| Antenna (Anten) | |
+
+OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
+
+### Radio, keyer e audio (Telsiz, keyer ve ses)
+
+**Radio (CAT con Hamlib)** (Telsiz, Hamlib ile CAT)
+
+| Kutu | Varsayılan | Ne yapar |
+|---|---|---|
+| Collegamento (Bağlantı) | nessuna radio (telsiz yok) | bölüm 10 |
+| Radio (Telsiz) | | Hamlib listesinden model |
+| Porta COM del CAT (CAT COM portu) | | yalnızca COM/USB portu için |
+| Indirizzo IP della radio (Telsizin IP adresi) | | yalnızca LAN ağı için |
+| Porta di rete (Ağ portu) | 0 | 0 = standart (Icom 50001, Kenwood 60000) |
+| Utente della radio (Telsiz kullanıcısı) | | Icom: telsizin Ağ menüsündeki kullanıcı; Kenwood: yönetici veya KNS kullanıcısı |
+| Password della radio (Telsiz parolası) | | |
+| Audio dalla rete (Ağdan ses) | kapalı | LAN üzerinden ses alımı ve gönderimi |
+| Account Kenwood (Kenwood hesabı) | yönetici | işaretsiz = kayıtlı KNS kullanıcısı (TS-990S'in tek hesabı vardır) |
+| Velocità (Hız) | 19200 | CAT portunun baud hızı |
+| Porta condivisa (ponte interno) (Paylaşılan port, dahili köprü) | açık | CAT, PTT ve manipülasyon aynı porttayken gerekli |
+| Indirizzo rigctld (rigctld adresi) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (Hamlib klasörü) | boş | boş = program klasöründe ve standart yollarda libhamlib |
+
+**Trasmissione** (Gönderim)
+
+| Kutu | Varsayılan | Ne yapar |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (PTT → CW gecikmesi) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (PTT → RTTY gecikmesi) | 150 | 0–2000 |
+| Coda del PTT (ms) (PTT kuyruğu) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (PTT portu) | boş | bölüm 10 |
+| Manipolazione CW (CW manipülasyonu) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (CW / Winkeyer portu) | boş | boş = CAT portu |
+| Velocità CW (WPM) (CW hızı) | 28 | 10–60; sonra PgUp/PgDn ile değiştirilir |
+| Peso del CW (CW ağırlığı) | 50 | 25–75 |
+| Audio e PTT via TCI (TCI üzerinden ses ve PTT) | kapalı | SunSDR / ExpertSDR: sesli mesajlar, AFSK ve RTTY'de TUNE, TCI üzerinden, PTT dahil |
+| Indirizzo TCI (host:porta) (TCI adresi, host:port) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE, saniye) | 5 | 1–60 |
+| Numeri tagliati in CW (CW'de kısaltılmış sayılar) | solo 5NN | gönderilen seri numarasında «solo 5NN» (yalnızca 5NN), «5NN, 0 → T», «5NN, 0 → T, 9 → N» (örn. 001 → TT1) |
+| Trasmissione RTTY (RTTY gönderimi) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (FSK portu) | boş | bölüm 8 |
+| Tono mark (Hz) (Mark tonu) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (CW alımı)
+
+| Kutu | Varsayılan | Ne yapar |
+|---|---|---|
+| Decodificatore CW (CW çözücü) | açık | ses girişinden CW metni |
+| DeepCW | bulunduğu yerde açık | model veya ONNX Runtime yoksa gri (Windows 7 paketi) |
+| Numeri abbreviati (Kısaltılmış sayılar) | açık | alınan seri numarasında N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (Telsizin CW filtresi) | 500 | telsiz filtresinin genişliği: çözücü orada arar ve şelale onu gösterir |
+| Pitch CW (Hz) | 600 | telsizde ayarlı alım CW tonu |
+
+**Audio** (Ses): **Ingresso (dalla radio)** (Giriş, telsizden) ve **Uscita (verso la radio)** (Çıkış, telsize), varsayılan olarak varsayılan ses kartları.
+
+**Schermo** (Ekran): eski ekran sürücüleriyle siyah pencere, titreme veya donmalar için **Disegno software** (Yazılımla çizim); bir sonraki açılıştan itibaren geçerlidir.
+
+**Amplificatore** (Amplifikatör): Modello (Model), Porta COM dell'ampli (Amplifikatör COM portu), Velocità (Hız; 0 = modelin standardı), Indirizzo IP (IP adresi; ağdaki amplifikatör; boş = COM portu), Porta di rete (Ağ portu; 0 = standart), Banda automatica (Otomatik bant; varsayılan açık).
+
+**Rotore** (Rotor): Tipo (Tür), Modello Hamlib rotore (Hamlib rotor modeli), Porta rotore (Rotor portu), Indirizzo UDP (UDP adresi; varsayılan 127.0.0.1:12000).
+
+### Rete (Ağ)
+
+| Bölüm | Kutular |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (liste veya kendi adresiniz), Indirizzo tuo n. 1 e n. 2 (Kendi adresiniz no. 1 ve no. 2), Connetti all'avvio (Açılışta bağlan) |
+| Altri programmi (Diğer programlar) | Messaggi UDP come N1MM e Destinazione (N1MM gibi UDP mesajları ve Hedef); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP portu), Indirizzo multicast (Multicast adresi) |
+| Punteggio online (Çevrimiçi skor) | Invia il punteggio (Skoru gönder), Ogni (minuti) (Her, dakika), Server (uno per riga) (Sunucu, satır başına bir tane) |
+| Backup (Yedekleme) | Cartella di copia (Kopya klasörü) |
+| Club Log | Invia i QSO (QSO'ları gönder), Anche nei contest (Yarışmalarda da), E-mail, Password (Parola), Nominativo del log (Logun çağrı işareti), Chiave API (API anahtarı) |
+| QRZ.com | Cerca i nominativi (Çağrı işaretlerini ara), Utente (Kullanıcı), Password (Parola), Invia i QSO al logbook (QSO'ları logbook'a gönder), Anche nei contest (Yarışmalarda da), Chiave API del logbook (Logbook API anahtarı) |
+| Multi-operatore (Çoklu operatör) | Collega più postazioni (Birden fazla istasyonu bağla), Questa postazione (Bu istasyon), Nome (Ad), Indirizzo della principale (Ana istasyonun adresi), Porta TCP (TCP portu), Parola segreta (Gizli sözcük), Regole di trasmissione (Gönderim kuralları), Trasmettitore (Verici) |
+
+Anlamları 11, 12 ve 13. bölümlerdedir.
+
+### Macro e messaggi vocali (Makrolar ve sesli mesajlar)
+
+**Macro CW** (CW makroları) ve **Macro RTTY** (RTTY makroları; her biri 12 satır; RTTY bölümünde ayrıca **A capo automatico**, Otomatik satır başı) ve **Fonia (SSB)** (Fonik) bölümleri: 6. ve 9. bölümler. Pencere bir F düğmesine sağ tıklayarak da açılır.
+
+### Impostazioni (Ayarlar) menüsünün doğrudan seçenekleri
+
+| Seçenek | Ne yapar |
+|---|---|
+| Invio: … — cambia (Enter: … — değiştir) | ESM ↔ CT/QARTest tarzı |
+| Righe del log: … — cambia (Log satırları: … — değiştir) | tümü, son 5, 10, 15, 20 |
+| Tema chiaro / scuro (Açık / koyu tema) | temayı değiştirir |
+| Scarica cty.dat e MASTER.SCP aggiornati (Güncel cty.dat ve MASTER.SCP indir) | bölüm 2 |
+| Invia tutto il log a Club Log (Tüm logu Club Log'a gönder) | bölüm 13 |
+| Apri cartella banche dati… (Veritabanı klasörünü aç…) | `dati` klasörü |
+| Apri cartella messaggi vocali… (Sesli mesaj klasörünü aç…) | `voce` klasörü |
+| Apri cartella dei log (Log klasörünü aç) | `log` klasörü |
+
+## 16. Kısayol tuşları
+
+| Tuş | Ne yapar |
+|---|---|
+| Enter | ESM veya CT tarzı kayıt (bölüm 5); loga tıkladıktan sonra çağrı işareti alanına döner |
+| Ctrl+Enter | bir alan kontrolden geçmese bile kaydeder |
+| Boşluk, Tab | sonraki alan (önceden doldurulmuş RST'yi atlar) |
+| Shift+Tab | önceki alan |
+| Ins | onun çağrı işareti + değişim (fonide F5 + F2) |
+| + | CT tarzı: F3 (TU) ve kaydet |
+| F1–F12 | CW/RTTY makroları veya sesli mesajlar |
+| Esc | odak nerede olursa olsun gönderimi durdurur (TUNE ve sesli mesaj kuyruğu da) |
+| Alt+W | giriş satırını temizler |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | logdaki son değişikliği geri alır |
+| Ctrl+Z | QTC modu (yalnızca QTC'li yarışmalarda) |
+| Ctrl+K, Alt+K | CW'de CW klavyesi; RTTY'de serbest metin paneli |
+| Ctrl+↑ / Ctrl+↓ | tekrar olmayan önceki / sonraki spot (S&P'ye geçer) |
+| PgUp / PgDn | CW hızı ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotor istasyona doğru |
+| Alt+Shift+L | rotor, uzun yol |
+| Del (logda) | seçili QSO'yu siler |
+| Ctrl+F1 | kısayol tuşları penceresi (ayrıca **Aiuto › Tasti rapidi**, Yardım › Kısayol tuşları) |
+
+| Fare | Nerede | Ne yapar |
+|---|---|---|
+| tıklama / sağ tıklama | mod düğmesi | sonraki mod / tüm modlar |
+| sağ tıklama | F düğmesi | o tuşun makrosunu açar |
+| tıklama | şeritteki bant | o banda QSY |
+| tıklama / Ctrl+tıklama | amplifikatör durumu | OPER/STBY / alarmları sıfırlama |
+| çift tıklama | log satırı | QSO'yu değiştirir |
+| tıklama | Check partial içindeki çağrı işareti | çağrı işareti alanına |
+| tıklama | spot | QSY, çağrı işareti, S&P |
+| tıklama / Shift+tıklama / sağ tıklama | Testo ricevuto (Alınan metin) | çağrı işareti / değişim / harfler ↔ rakamlar |
+| tıklama, tekerlek | şelaleler | 7. ve 8. bölümler |
+
+## 17. Kurallar: aylık kontrol ve dahil yarışmalar
+
+### Dahil yarışmalar
+
+Tanımlar `data/contests/` içinde 303 JSON dosyasıdır; Cabrillo kodu, modlar ve kuralların durumuyla birlikte tam liste `docs/CONTEST.md` içindedir. Her tanım resmi kurallardan gelir; «da verificare» (doğrulanacak; elli kadar) olarak işaretlenenler yarışmadan önce kurallarla karşılaştırılmalıdır. İzin verilen değer listeleri (iller, eyaletler, bölümler, kontluklar…) `data/lists/` içindedir; aynı klasöre N1MM'nin `.sec` ve QARTest'in `.mlt` dosyaları eklenebilir.
+
+### Aylık kontrol
+
+Ayda bir, açılıştan iki dakika sonra ve rahatsız etmeden, program kuralların resmi sayfalarını indirir (301 yarışmanın adresi vardır) ve önceki seferle karşılaştırır. İlk kontrol yalnızca başlangıç durumunu kaydeder.
+
+- **Aiuto › Controlla adesso i regolamenti** (Yardım › Kuralları şimdi kontrol et): hemen kontrol (birkaç dakika).
+- **Aiuto › Regolamenti cambiati…** (Yardım › Değişen kurallar…): son kontrolün tarihi ve sayfası değişen yarışmalar; bir satıra tıklama resmi sayfayı açar. Kuralları yeniden kontrol edin ve gerekirse puanları ve çarpanları da.
+
+Değişen kurallar varsa alt çubuktaki bir mesaj bunu söyler.
+
+## 18. Sorunlar ve tanılama dosyaları
+
+### Hatalar
+
+Hatalar profilin `diagnosi` klasöründeki `errori.log` dosyasına yazılır (**Aiuto › Apri cartella della diagnosi**, Yardım › Tanılama klasörünü aç). 2 MB'ı aşınca dosya `errori.log.1` olur ve yenisi açılır.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Yardım › Tanılama dosyası oluştur, geliştiriciye gönderilmek üzere…) seçtiğiniz yere şunları içeren bir zip kaydeder:
+
+- `sistema.txt`: sürüm, sistem, işlemciler, AVX2, ses, DeepRTTY, DeepCW, yarışma, QSO'lar, veritabanları, telsiz;
+- `errori.log` (ve `errori.log.1`);
+- `impostazioni-senza-password.json`: parolalar, anahtarlar, e-postalar, kullanıcılar ve adresler olmadan ayarlar.
+
+Hiçbir şey kendiliğinden gönderilmez: zip'i isterseniz siz gönderirsiniz.
+
+### Sık karşılaşılan sorunlar
+
+| Sorun | Ne yapılmalı |
+|---|---|
+| «Hamlib non trovata» (Hamlib bulunamadı) | Windows: Hamlib pakettedir; Linux: `libhamlib4` kurun; macOS: Homebrew'dan Hamlib; ya da **Cartella di Hamlib** (Hamlib klasörü) yazın |
+| «La porta del CAT è aperta da Hamlib» (CAT portu Hamlib tarafından açık) | aynı portta DTR/RTS kullanmak için **Porta condivisa (ponte interno)** (Paylaşılan port, dahili köprü) seçeneğini açın |
+| Linux'ta seri port açılmıyor | kullanıcıyı `dialout` grubuna ekleyin |
+| FSK'de RTTY gönderim yapmıyor | FSK portunu ve hattını kontrol edin veya AFSK seçin |
+| «WSJT-X non collegato» (WSJT-X bağlı değil) | 2237 portu başka bir program tarafından kullanılıyor: 224.0.0.1 multicast adresini kullanın |
+| CW çözücü kullanılamıyor | ses girişi meşgul olabilir: program 5 kez yeniden dener; ses **Ingresso** (Giriş) ayarını kontrol edin |
+| siyah pencere, titreme, donmalar | Radio, keyer e audio içinde **Disegno software** (Yazılımla çizim); veya `--render=software` ile başlatın (OpenGL için `--render=wgl`) |
+| C çözücüsüyle PC yavaş | hafif mod, AVX2 olmayan 1–2 işlemcili PC'lerde kendiliğinden başlar; `YA_DEEPRTTY=low` değişkeni onu zorlar, `full` kaldırır |
+| «Nessuna banca dati» (Veritabanı yok) | Master.dta, MASTER.SCP veya call history dosyasını `dati` klasörüne kopyalayın ya da MASTER.SCP'yi menüden indirin |
+| «Cluster non collegato» (Cluster bağlı değil) | bir düğüm seçin ve **Connetti all'avvio** (Açılışta bağlan) seçeneğini açın; Stazione içinde çağrı işareti gerekir |
+
+### Telsiz olmadan denemeler
+
+Bir WAV dosyasının yolunu içeren `YA_RTTY_WAV` ve `YA_CW_WAV` ortam değişkenleri, gerçek zamanlı ve tekrarlı olarak telsizin sesi yerine geçer: RTTY ve CW çözücülerini telsiz olmadan denemeye yarar.
+
+## 19. Lisans ve katkılar
+
+YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası (`LICENSE` dosyası). Hiçbir garanti yoktur. Yazar: IC8TEM.
+
+| Bölüm | Katkılar |
+|---|---|
+| RTTY motoru | OK2ZAW'ın IonoTTY'si (GPL-3) |
+| C çözücüsü | e04'ün DeepRTTY'si, IonoSpotter'daki gibi çalıştırılır |
+| CW çözücü ve şelale | IZ0JNY'nin CWKey'i (GPL-3), IC8TEM ile ortak geliştirme; renk paleti IC8TEM'in IP-TRX-CTRL'sinden |
+| DeepCW | e04'ün ağı (deepcw-engine, MIT), IZ0JNY'nin C# aktarımı, ONNX Runtime ile (MIT, Microsoft) |
+| CAT ve rotorlar | Hamlib (LGPL-2.1) |
+| Rotorlar ve CALL3 | IC8TEM'in YA-ROT'undan fikirler ve sürücüler |
+| Ağ üzerinden Icom | wfview'den aktarım (GPL-3), o da kappanhang'a dayanır (HA2NON, ES1AKOS, W6EL) |
+| Italab | IC8TEM'in PC Controller 1K'sinden |
+| Ses | miniaudio |
+| Ülkeler | AD1C'nin cty.dat'ı (country-files.com) |
+| CQ ve ITU zonları | HB9HIL/hamradio-zones-geojson (MIT) |
+| Arayüz | Avalonia (MIT); Inter ve Roboto Mono yazı tipleri (SIL Open Font License) |
+| RTTY fikirleri | MMTTY (AFC, ATC, şelale), G3YYD'nin 2Tone'u (raised cosine, tek ton mute, Repeat Match) |
+| Sesli mesajlar | WavPTT gibi |
+| İlham | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Yarışma kuralları | organizatörlerin resmi kurallarından |
+
+**Aiuto › Informazioni e crediti** (Yardım › Bilgi ve katkılar) program içinde sürümü ve katkıları gösterir.

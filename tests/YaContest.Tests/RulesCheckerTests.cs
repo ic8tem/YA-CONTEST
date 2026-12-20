@@ -34,6 +34,10 @@ public class RulesCheckerTests
     {
         var log = new List<Qso> { Q("1200", "20", "A", "599", "010"), Q("1300", "15", "A", "599", "008"), Q("1310", "10", "A", "599", "020") };
         Assert.Equal("15", Assert.Single(RulesChecker.SerialNotIncreasing(log)).Band);
+        // con la posizione del campo «serial» l'RST non conta mai come progressivo
+        Assert.Equal("15", Assert.Single(RulesChecker.SerialNotIncreasing(log, _ => 1)).Band);
+        var rst = new List<Qso> { Q("1200", "20", "A", "599", "010"), Q("1300", "15", "A", "599", "011") };
+        Assert.Empty(RulesChecker.SerialNotIncreasing(rst));
     }
 
     [Fact]

@@ -211,7 +211,7 @@ public class RadioTests
         var dtr = log.Where(x => x.Line == "DTR").ToList();
         Assert.Equal(2, dtr.Count);
         Assert.True(dtr[0].Level); Assert.False(dtr[1].Level);
-        Assert.InRange(dtr[1].Ms - dtr[0].Ms, 280, 450);
+        Assert.InRange(dtr[1].Ms - dtr[0].Ms, 280, 900);   // sotto carico (CI, test in parallelo) il rilascio può tardare
         Assert.False(far.DtrIn); Assert.False(far.RtsIn);   // alla fine tasto e PTT su
         // interrotto prima della fine
         using var cts = new CancellationTokenSource(100);

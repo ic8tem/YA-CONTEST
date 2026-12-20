@@ -67,6 +67,13 @@ public sealed class Settings
     public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
     public bool RttyAtc { get; set; } = true;
     public bool RttyRepeatMatch { get; set; } = true;
+    // Disposizione dei pannelli (Impostazioni › Disposizione pannelli): automatica secondo lo schermo o a zone scelte
+    public bool CustomLayout { get; set; }
+    public Dictionary<string, string> PanelZones { get; set; } = new();   // pannello → zona (L, C, B, R1, R2, X = nascosto)
+    public double LayoutLeftW { get; set; } = 330;
+    public double LayoutRightW { get; set; } = 340;
+    public double LayoutBottomH { get; set; } = 260;
+    public double LayoutRightTopShare { get; set; } = 0.5;
     public int RttyDecoderShown { get; set; }          // decoder mostrato: 0 = C (DeepRTTY), 1 = A, 2 = B (indice della scelta)
     // Caratteri dell'interfaccia (Impostazioni › Caratteri): nome della famiglia («Inter» e «Roboto Mono» sono inclusi)
     public string FontUi { get; set; } = "Inter";

@@ -1,3 +1,4 @@
+using System.Globalization;
 // YA-CONTEST — GPL-3.0-or-later
 // Finestra unica: tre disposizioni (compatta ≤1200 px, media ≤1700 px, larga oltre).
 using System.Collections.ObjectModel;
@@ -262,6 +263,7 @@ public sealed partial class MainWindow : Window
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
         {
+            Item("Disposizione pannelli…", () => _ = new LayoutDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RelayoutNow))),
             Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; ApplyScale(); }))),
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
@@ -343,7 +345,7 @@ public sealed partial class MainWindow : Window
         bool vhf = _session != null && IsLocatorContest(_session.Def);
         bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
         bool qtc = _session?.Def.Qtc?.Enabled == true;
-        var key = $"{lay}|{vhf}|{digital}|{qtc}|{_s.LogVisibleRows}";
+        var key = $"{lay}|{vhf}|{digital}|{qtc}|{_s.LogVisibleRows}|{(_s.CustomLayout ? string.Join(",", _s.PanelZones.OrderBy(k => k.Key).Select(k => k.Key + k.Value)) : "auto")}";
         if (key == _layout) return;
         _layout = key;
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
@@ -352,6 +354,7 @@ public sealed partial class MainWindow : Window
         foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? 112 : lay == "medium" ? 140 : 170;
         TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
 
+        if (_s.CustomLayout) { BuildCustomLayout(digital, qtc); return; }
         if (lay == "compact")
         {
             _main.ColumnDefinitions = new ColumnDefinitions("*,330");
@@ -406,6 +409,93 @@ public sealed partial class MainWindow : Window
             Grid.SetColumn(right, 2); _main.Children.Add(right);
         }
     }
+
+    // ------------------------------------------------------------------ disposizione a zone scelte dall'utente
+    /// <summary>Pannelli spostabili: chiave, nome, zona di serie.</summary>
+    public static readonly (string Key, string Name, string Zone)[] Panels =
+    {
+        ("log", "Log", "C"), ("digital", "Testo RTTY/CW", "B"), ("qtc", "QTC", "B"), ("check", "Check partial", "R1"),
+        ("score", "Punti", "R2"), ("spots", "Cluster", "L"), ("map", "Mappa", "R2"),
+    };
+    public static readonly (string Key, string Name)[] Zones =
+    {
+        ("L", "Sinistra"), ("C", "Centro"), ("B", "Centro in basso"), ("R1", "Destra in alto"), ("R2", "Destra in basso"), ("X", "Nascosto"),
+    };
+
+    public string ZoneOf(string panel) => _s.PanelZones.TryGetValue(panel, out var z) && Zones.Any(x => x.Key == z) ? z : Panels.First(p => p.Key == panel).Zone;
+
+    Control PanelControl(string key) => key switch
+    {
+        "log" => _logBox, "digital" => _digital, "qtc" => _qtc, "check" => _check, "score" => _score, "spots" => _spots, _ => _map,
+    };
+
+    /// <summary>Le zone: una colonna a sinistra, il centro (sopra e sotto), una colonna a destra (sopra e sotto), con divisori.</summary>
+    void BuildCustomLayout(bool digital, bool qtc)
+    {
+        // pannelli per zona (il testo digitale solo nei modi digitali o CW col decoder, il QTC solo nei contest che li hanno)
+        var byZone = Zones.ToDictionary(z => z.Key, _ => new List<(string Key, string Name)>());
+        foreach (var p in Panels)
+        {
+            if (p.Key == "digital" && !digital || p.Key == "qtc" && !qtc) continue;
+            byZone[ZoneOf(p.Key)].Add((p.Key, p.Name));
+        }
+        Control? Zone(string z)
+        {
+            var l = byZone[z];
+            if (l.Count == 0) return null;
+            if (l.Count == 1) return PanelControl(l[0].Key);
+            var tc = new TabControl { Padding = new Thickness(0) };
+            foreach (var (k, n) in l) tc.Items.Add(new TabItem { Header = n, Content = PanelControl(k), FontSize = 12 });
+            return tc;
+        }
+        Control? Stack(Control? top, Control? bottom, string rowsDef, Action<Grid> saved)
+        {
+            if (top == null) return bottom;
+            if (bottom == null) return top;
+            var g = new Grid { RowDefinitions = new RowDefinitions(rowsDef) };
+            g.Children.Add(top);
+            var sp = new GridSplitter { ResizeDirection = GridResizeDirection.Rows, Height = 5, Background = Brushes.Transparent };
+            sp.DragCompleted += (_, _) => saved(g);
+            Grid.SetRow(sp, 1); g.Children.Add(sp);
+            Grid.SetRow(bottom, 2); g.Children.Add(bottom);
+            return g;
+        }
+        double share = Math.Clamp(_s.LayoutRightTopShare, 0.1, 0.9);
+        var left = Zone("L");
+        var center = Stack(Zone("C"), Zone("B"), _s.LogVisibleRows > 0 && ZoneOf("log") == "C" ? $"{34 + _s.LogVisibleRows * 21},5,*" : $"*,5,{Math.Max(80, _s.LayoutBottomH)}",
+            g => { if (g.RowDefinitions[2].ActualHeight > 0 && _s.LogVisibleRows == 0) { _s.LayoutBottomH = g.RowDefinitions[2].ActualHeight; _s.Save(); } });
+        var right = Stack(Zone("R1"), Zone("R2"), $"{share.ToString(CultureInfo.InvariantCulture)}*,5,{(1 - share).ToString(CultureInfo.InvariantCulture)}*",
+            g => { double a = g.RowDefinitions[0].ActualHeight, b = g.RowDefinitions[2].ActualHeight; if (a + b > 0) { _s.LayoutRightTopShare = a / (a + b); _s.Save(); } });
+
+        // colonne: sinistra | divisore | centro | divisore | destra (quelle vuote spariscono)
+        var cols = new List<(Control c, string w, string id)>();
+        if (left != null) cols.Add((left, Math.Max(150, _s.LayoutLeftW).ToString(CultureInfo.InvariantCulture), "L"));
+        if (center != null) cols.Add((center, "*", "C"));
+        if (right != null) cols.Add((right, Math.Max(150, _s.LayoutRightW).ToString(CultureInfo.InvariantCulture), "R"));
+        if (center == null && cols.Count > 0) cols[^1] = (cols[^1].c, "*", cols[^1].id);   // senza centro l'ultima colonna prende il resto
+        var defs = new List<string>();
+        for (int i = 0; i < cols.Count; i++) { if (i > 0) defs.Add("5"); defs.Add(cols[i].w); }
+        _main.ColumnDefinitions = new ColumnDefinitions(string.Join(",", defs));
+        for (int i = 0; i < cols.Count; i++)
+        {
+            Grid.SetColumn(cols[i].c, i * 2); _main.Children.Add(cols[i].c);
+            if (i == 0) continue;
+            var sp = new GridSplitter { ResizeDirection = GridResizeDirection.Columns, Width = 5, Background = Brushes.Transparent };
+            Grid.SetColumn(sp, i * 2 - 1); _main.Children.Add(sp);
+            sp.DragCompleted += (_, _) =>
+            {
+                foreach (var (c, w, id) in cols)
+                {
+                    if (w == "*") continue;
+                    double aw = _main.ColumnDefinitions[cols.FindIndex(x => x.id == id) * 2].ActualWidth;
+                    if (id == "L") _s.LayoutLeftW = aw; else if (id == "R") _s.LayoutRightW = aw;
+                }
+                _s.Save();
+            };
+        }
+    }
+
+    public void RelayoutNow() { _layout = ""; ApplyLayout(Bounds.Width); }
 
     // ------------------------------------------------------------------ contest e log
     public void OpenContest(string id, string? file = null)

@@ -738,3 +738,39 @@ public sealed class FontDialog : FormDialog
         _s.Save();
     }
 }
+
+
+/// <summary>Impostazioni › Disposizione pannelli: automatica secondo lo schermo, oppure ogni pannello nella zona scelta.</summary>
+public sealed class LayoutDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly CheckBox _custom;
+    readonly Dictionary<string, ComboBox> _zone = new();
+
+    public LayoutDialog(Settings s) : base("Disposizione pannelli", 620, 560)
+    {
+        _s = s;
+        _custom = Row("Disposizione", new CheckBox { IsChecked = s.CustomLayout, Content = "Personalizzata (altrimenti automatica secondo lo schermo)" },
+            "Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.");
+        var names = MainWindow.Zones.Select(z => z.Name).ToArray();
+        foreach (var p in MainWindow.Panels)
+        {
+            var cur = s.PanelZones.TryGetValue(p.Key, out var z) ? z : p.Zone;
+            _zone[p.Key] = Row(p.Name, Combo(names, MainWindow.Zones.FirstOrDefault(x => x.Key == cur).Name ?? names[1]));
+        }
+        var note = Ui.Text("Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.", 11, false, "YaMuted");
+        note.TextWrapping = TextWrapping.Wrap; note.MaxWidth = 360;
+        Row("", note);
+        var reset = new Button { Content = "Ripristina le zone di serie" };
+        reset.Click += (_, _) => { foreach (var p in MainWindow.Panels) _zone[p.Key].SelectedItem = MainWindow.Zones.First(x => x.Key == p.Zone).Name; };
+        Row("", reset);
+    }
+
+    protected override void Apply()
+    {
+        _s.CustomLayout = _custom.IsChecked == true;
+        foreach (var (k, cb) in _zone)
+            _s.PanelZones[k] = MainWindow.Zones.FirstOrDefault(z => z.Name == cb.SelectedItem as string).Key ?? "C";
+        _s.Save();
+    }
+}

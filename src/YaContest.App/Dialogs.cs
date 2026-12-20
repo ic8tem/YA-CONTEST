@@ -203,10 +203,11 @@ public sealed class RadioDialog : FormDialog
 public sealed class NetworkDialog : FormDialog
 {
     readonly Settings _s;
-    readonly TextBox _cluster, _udp, _servers, _backup;
-    readonly CheckBox _auto, _n1mm, _wsjt, _upload;
+    readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey;
+    readonly TextBox _clPass;
+    readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll;
     readonly NumericUpDown _wport, _mins;
-    public NetworkDialog(Settings s) : base("Rete", 640, 560)
+    public NetworkDialog(Settings s) : base("Rete", 640, 680)
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
@@ -223,12 +224,21 @@ public sealed class NetworkDialog : FormDialog
         _servers = Row("Server (uno per riga)", new TextBox { Text = string.Join("\n", s.ScoreServers), AcceptsReturn = true, Height = 70 }, "cqcontest.ru: il certificato del sito era scaduto il 19/12/2026, indirizzo da confermare.");
         Section("Backup");
         _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
+        Section("Club Log");
+        _clOn = Row("Invia i QSO a Club Log", new CheckBox { IsChecked = s.ClubLogEnabled, Content = "In tempo reale nella modalità DXpedition" }, "Ogni QSO appena registrato va a clublog.org; senza rete restano in coda e partono quando torna.");
+        _clAll = Row("Anche nei contest", new CheckBox { IsChecked = s.ClubLogAllContests, Content = "Non solo in DXpedition" });
+        _clEmail = Row("E-mail Club Log", Tb(s.ClubLogEmail));
+        _clPass = Row("Password Club Log", new TextBox { Text = s.ClubLogPassword, PasswordChar = '•' }, "Meglio la «Application Password» creata nelle impostazioni di Club Log.");
+        _clCall = Row("Nominativo del log", Tb(s.ClubLogCallsign), "Vuoto = il nominativo della stazione (es. quello della DXpedition).");
+        _clKey = Row("Chiave API", Tb(s.ClubLogApiKey), "Club Log dà una chiave per ogni programma, su richiesta al suo helpdesk.");
     }
     protected override void Apply()
     {
         _s.ClusterHost = _cluster.Text ?? ""; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
+        _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
+        _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.Save();
     }
 }

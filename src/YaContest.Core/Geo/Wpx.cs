@@ -27,8 +27,12 @@ public static class Wpx
     static string Of(string call, string? newDigit)
     {
         // prefisso = lettere/cifre fino all'ultima cifra del gruppo iniziale (es. N8, WD8, HG19, OE25, LY1000)
+        // un nominativo che inizia con una cifra (9A1A, 4X6TT, 2E0ABC, 7K1ABC, 8J20A) ha quella cifra dentro il
+        // prefisso: il gruppo di cifre che chiude il prefisso è quello dopo la prima lettera
+        int first = 0;
+        while (first < call.Length && char.IsDigit(call[first])) first++;
         int lastDigit = -1;
-        for (int i = 0; i < call.Length; i++)
+        for (int i = first; i < call.Length; i++)
         {
             if (char.IsDigit(call[i])) lastDigit = i;
             else if (lastDigit >= 0) break;

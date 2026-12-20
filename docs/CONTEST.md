@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-Elenco generato da `tools/gen_contest_list.py` dai 230 file in `data/contests/`.
+Elenco generato da `tools/gen_contest_list.py` dai 231 file in `data/contests/`.
 
 | Codice Cabrillo | Contest | Modi | Regole | File |
 |---|---|---|---|---|
@@ -119,6 +119,7 @@ Elenco generato da `tools/gen_contest_list.py` dai 230 file in `data/contests/`.
 | `IG-WW-RY` | IG-RY World Wide RTTY Contest | RTTY | da verificare | `IGRYRTTY.json` |
 | `INC` | International Naval Contest (INC) | CW/SSB | verificate | `INC.json` |
 | `IAQP` | Iowa QSO Party (IAQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_IA.json` |
+| `JARL-NYP` | JARL New Year QSO Party | CW/SSB/FM/AM/RTTY/PSK | da verificare | `JARLNYP.json` |
 | `JARL-WW-RTTY` | JARL World Wide RTTY Contest | RTTY | verificate | `JARLRTTY.json` |
 | `JIDX-CW` | JIDX CW (Japan International DX) | CW | verificate | `JIDXCW.json` |
 | `JIDX-PH` | JIDX Phone (Japan International DX) | SSB | verificate | `JIDXSSB.json` |

@@ -74,6 +74,13 @@ public sealed class Settings
     public int ScoreUploadMinutes { get; set; } = 5;
     public List<string> ScoreServers { get; set; } = new() { "https://contestonlinescore.com/post/" };
     public string BackupFolder { get; set; } = "";
+    // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)
+    public bool ClubLogEnabled { get; set; }
+    public bool ClubLogAllContests { get; set; }
+    public string ClubLogEmail { get; set; } = "";
+    public string ClubLogPassword { get; set; } = "";
+    public string ClubLogCallsign { get; set; } = "";   // vuoto = nominativo della stazione
+    public string ClubLogApiKey { get; set; } = "";
 
     // Macro: chiave "CW.F1" → testo
     public Dictionary<string, string> Macros { get; set; } = new();

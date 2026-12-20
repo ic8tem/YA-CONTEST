@@ -420,11 +420,13 @@ public sealed class ScoringEngine
         var c = country ?? "";
         if (Def.CallAreaCountries.Count > 0 ? !Def.CallAreaCountries.Contains(c, StringComparer.OrdinalIgnoreCase) : !AreaCountries.Contains(c)) return c;
         fullCall ??= "";
-        var call = CtyDat.EffectiveCall(fullCall);
-        // area = prima cifra del nominativo (con /n che la sostituisce)
+        // area = ultima cifra del prefisso WPX (JARL e Volta): 7K1ABC → 1, 8J20XYZ → 0, JA1RL/3 → 3;
+        // un prefisso senza cifra davanti (VK/JA1YRL) vale 0 come nel WPX: VK0
         var parts = fullCall.Split('/');
         foreach (var p in parts.Skip(1)) if (p.Length == 1 && char.IsDigit(p[0])) return c + p;
-        var d = call.FirstOrDefault(char.IsDigit);
+        var wpx = Geo.Wpx.Prefix(fullCall);
+        var d = wpx.LastOrDefault(char.IsDigit);
+        if (d == default) d = CtyDat.EffectiveCall(fullCall).FirstOrDefault(char.IsDigit);
         return d == default ? c : c + d;
     }
 

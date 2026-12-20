@@ -62,6 +62,9 @@ public sealed partial class AppServices : IDisposable
     N1mmBroadcaster? _n1mm;
     WsjtxServer? _wsjtx;
     ScoreUploader? _upload;
+    ClubLogClient? _clublog;
+    readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _clQueue = new();
+    CancellationTokenSource? _clCts;
     volatile string? _scoreXml;
     volatile N1mmRadioInfo _radioSnapshot = new();
     int _ticks;
@@ -100,6 +103,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
         Safe(() => _wsjtx?.Dispose()); _wsjtx = null;
         Safe(() => _upload?.Dispose()); _upload = null;
+        Safe(() => _clCts?.Cancel()); _clCts = null; _clublog = null;
         Safe(() => _cw?.Dispose()); _cw = null;
         Safe(() => _fsk?.Dispose()); _fsk = null;
         Safe(() => _ptt?.Dispose()); _ptt = null;
@@ -856,6 +860,19 @@ public sealed partial class AppServices : IDisposable
             }
             catch (Exception ex) { Diagnostics.Write("Punteggio online", ex); }
         }
+        // Club Log: QSO in tempo reale in modalità DXpedition (o in tutti i contest, se scelto)
+        if (_s.ClubLogEnabled)
+        {
+            _clublog = new ClubLogClient
+            {
+                Email = _s.ClubLogEmail, Password = _s.ClubLogPassword, ApiKey = _s.ClubLogApiKey, ProgramVersion = Version,
+                Callsign = (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : _s.Station.Call).ToUpperInvariant(),
+            };
+            if (!_clublog.Configured) _w.Toast("Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)");
+            _clCts = new CancellationTokenSource();
+            var ct = _clCts.Token; var cl = _clublog;
+            _ = Task.Run(() => ClubLogLoop(cl, ct));
+        }
     }
 
     DateTime _wsjtxSeen;
@@ -938,8 +955,49 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ================================================================== eventi dal log
+    bool ClubLogActive => _clublog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.ClubLogAllContests);
+
+    /// <summary>Invia a Club Log i QSO in coda, uno per volta (realtime.php); se la rete manca riprova ogni minuto.</summary>
+    async Task ClubLogLoop(ClubLogClient cl, CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var q)) { await Task.Delay(2000, ct); continue; }
+                var r = await cl.UploadQsoAsync(q, _s.Station, ct);
+                if (r.Status == ClubLogStatus.Ok) { _clQueue.TryDequeue(out _); await Task.Delay(500, ct); continue; }
+                if (r.Status == ClubLogStatus.Rejected) { Dispatcher.UIThread.Post(() => _w.Toast(r.Message)); continue; }
+                Diagnostics.Write("Club Log", new Exception(r.Message));
+                await Task.Delay(TimeSpan.FromMinutes(1), ct);
+            }
+            catch (OperationCanceledException) { return; }
+            catch (Exception ex) { Diagnostics.Write("Club Log", ex); try { await Task.Delay(TimeSpan.FromMinutes(1), ct); } catch { return; } }
+        }
+    }
+
+    /// <summary>Tutto il log su Club Log in un file (putlogs.php): primo invio o dopo una lunga assenza di rete.</summary>
+    public async Task UploadLogToClubLogAsync()
+    {
+        var s = _w.Session;
+        if (s == null || s.Log.Count == 0) { _w.Toast("Nessun QSO da inviare"); return; }
+        var cl = _clublog ?? new ClubLogClient
+        {
+            Email = _s.ClubLogEmail, Password = _s.ClubLogPassword, ApiKey = _s.ClubLogApiKey, ProgramVersion = Version,
+            Callsign = (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : _s.Station.Call).ToUpperInvariant(),
+        };
+        if (!cl.Configured) { _w.Toast("Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)"); return; }
+        cl.Reset();
+        _w.Toast($"Club Log: invio di {s.Log.Count} QSO…");
+        var log = s.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
+        var r = await Task.Run(() => cl.UploadLogAsync(log, _s.Station));
+        if (r.Status == ClubLogStatus.Ok) while (_clQueue.TryDequeue(out _)) { }
+        _w.Toast(r.Status == ClubLogStatus.Ok ? $"Club Log: {log.Count} QSO inviati" : r.Message);
+    }
+
     public void OnQsoLogged(Qso q)
     {
+        if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         try
         {
             if (_n1mm != null && _w.Session != null)

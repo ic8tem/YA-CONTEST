@@ -1,0 +1,89 @@
+{
+ "id": "JARLNYP",
+ "name": "JARL New Year QSO Party",
+ "cabrillo": "JARL-NYP",
+ "sponsor": "JARL",
+ "rulesUrl": "https://www.jarl.org/English/4_Library/A-4-3_Contests/qsoparty_rule_eng.html",
+ "rulesVersion": "2027 (80ª edizione) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "2 gennaio 00:00 UTC – 7 gennaio 12:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "RTTY",
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "30",
+  "20",
+  "17",
+  "15",
+  "12",
+  "10",
+  "6",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "6cm",
+  "3cm"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "JA": {
+   "countries": [
+    "JA",
+    "JD/o",
+    "JD/m"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "name"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "JA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "JA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Non è una gara: niente classifica, la ricompensa è l'adesivo commemorativo (digitale per i log elettronici) a chi invia il log con almeno 20 QSO completi con stazioni JA. Il punteggio mostrato è il numero di stazioni diverse lavorate valide (obiettivo 20): ogni stazione conta una sola volta in tutto il contest, ma il regolamento non vieta di rilavorarla su altre bande o modi. Chiamata: fonia CQ NEW YEAR PARTY, CW CQ NYP. Scambio: RS(T) + nome dell'operatore (anche soprannome, iniziali, handle): scrivilo in Stazione › Nome. Le stazioni non giapponesi possono collegare solo stazioni JA (anche JD1); i QSO DX-DX valgono 0. Le stazioni JA possono collegare chiunque. Bande e modi: tutti quelli ammessi in Giappone (band plan JARL; i modi dati seguono le regole di fonia/CW, FT8/FT4 non permettono lo scambio del nome); 135 e 475 kHz non gestiti. Vietati i ripetitori. Categorie: stazione (codice 30) o SWL (codice 31). Log elettronico (Cabrillo o formato JARL) su contest.jarl.org/upload-aa o via e-mail a nyp@jarl.org, oppure cartaceo a JARL, New Year QSO Party, 170-8073, Japan, entro il 31 gennaio; il regolamento non indica la riga CONTEST: del Cabrillo (si sceglie il contest nella pagina di upload)."
+}

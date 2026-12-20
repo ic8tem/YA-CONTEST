@@ -3,7 +3,7 @@
  "name": "JARL World Wide RTTY Contest",
  "cabrillo": "JARL-WW-RTTY",
  "sponsor": "JARL",
- "rulesUrl": "https://jarl.org/English/4_Library/A-4-3_Contests/rtty_rules_en.html",
+ "rulesUrl": "https://www.jarl.org/English/4_Library/A-4-3_Contests/rtty_rules_en.html",
  "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
  "when": "terzo sabato di ottobre, 00:00 sab – 24:00 dom UTC",
  "modes": [
@@ -83,5 +83,5 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo RTTY Baudot. Scambio: RST + età dell'operatore (multi-op: età media); si può passare 01 (o 00/99): scrivi l'età in Stazione › Club e numero socio (altrimenti viene inviato il progressivo). Punti: stesso continente (anche stessa entità) 2, altro continente 3; /MM 2 punti e nessun moltiplicatore. Moltiplicatori per banda: entità DXCC escluse JA/W/VE/VK continentali, più ogni area di chiamata JA/W/VE/VK (ultima cifra del prefisso o del suffisso portatile; JA1RL/3 = JA3, VK/JA1YRL = VK0). JD1 Ogasawara Asia, JD1 Minami-Torishima Oceania. Punteggio: punti × moltiplicatori. Cabrillo: CONTEST: JARL-WW-RTTY; log entro 10 giorni su contest.jarl.org/upload-aa."
+ "notes": "Solo RTTY Baudot. Scambio: RST + età dell'operatore all'inizio del contest (multi-op: età media); si può passare 01 (o 00/99): scrivi l'età in Stazione › Club e numero socio (altrimenti viene inviato il progressivo). Ogni stazione una volta per banda. Punti: stesso continente (anche stessa entità) 2, altro continente 3; /MM in alto mare 2 punti e nessun moltiplicatore. Moltiplicatori per banda: entità DXCC escluse JA/W/VE/VK continentali, più ogni area di chiamata JA/W/VE/VK (ultima cifra del prefisso o del suffisso portatile; JA1RL/3 = JA3, 7K1 = JA1, 8J20 = JA0, VK/JA1YRL = VK0). JD1 Ogasawara Asia, JD1 Minami-Torishima Oceania. Punteggio: punti × moltiplicatori. Limite del programma: l'area è presa dalla PRIMA cifra del nominativo, quindi 7K1–7N4 (contati JA7 invece di JA1–JA4), 8J/8N speciali (es. 8J20 → JA8 invece di JA0) e i portatili senza cifra come VK/JA1YRL (VK invece di VK0) vanno controllati a mano. Categorie: SINGLE-OP (HIGH, LOW ≤100 W, QRP ≤5 W) e MULTI-OP (HIGH, LOW; fino a 5 bande in contemporanea, un segnale per banda); overlay YOUTH per i single-op di 25 anni o meno (CATEGORY-OVERLAY: YOUTH). Cluster e skimmer ammessi, self-spot vietato. Cabrillo 3.0 (o 2.0): CONTEST: JARL-WW-RTTY, modo RY; log entro le 24:00 UTC del 10° giorno dopo la fine del contest su contest.jarl.org/upload-aa (o rtty@jarl.org)."
 }

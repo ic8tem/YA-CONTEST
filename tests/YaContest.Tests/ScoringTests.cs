@@ -33,6 +33,8 @@ public class ScoringTests
     [Fact] public void Wpx_Prefixes()
     {
         Assert.Equal("N8", Wpx.Prefix("N8BJQ")); Assert.Equal("WD8", Wpx.Prefix("WD8ABC")); Assert.Equal("HG19", Wpx.Prefix("HG19ABC"));
+        Assert.Equal("9A1", Wpx.Prefix("9A1A")); Assert.Equal("4X6", Wpx.Prefix("4X6TT")); Assert.Equal("2E0", Wpx.Prefix("2E0ABC"));
+        Assert.Equal("7K1", Wpx.Prefix("7K1ABC")); Assert.Equal("8J20", Wpx.Prefix("8J20A")); Assert.Equal("3DA0", Wpx.Prefix("3DA0RS"));
         Assert.Equal("PA0", Wpx.Prefix("PA/N8BJQ")); Assert.Equal("XE0", Wpx.Prefix("XEFTJW")); Assert.Equal("N8", Wpx.Prefix("N8BJQ/P"));
     }
 
@@ -405,6 +407,19 @@ public class ScoringTests
         }
         var v = new ScoringEngine(Def("IARUR1VHF"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
         Assert.False(v.AllowsLocator4("2"));   // a 145 MHz il locatore resta di 6 caratteri
+    }
+
+    [Fact] public void Jarl_AreaDallUltimaCifraDelPrefisso()
+    {
+        // JARL WW RTTY: l'area è l'ultima cifra del prefisso: 7K1 = JA1, 8J20 = JA0, JA1RL/3 = JA3, VK/JA1YRL = VK0
+        double M(params string[] calls)
+        {
+            var e = new ScoringEngine(Def("JARLRTTY"), new StationInfo { Call = "IK8ABC" }, Cty);
+            return e.Score(calls.Select(c => Q(c, "20", Mode.RTTY, "599", "45")).ToArray()).Mults;
+        }
+        Assert.Equal(M("JA1XYZ"), M("JA1XYZ", "7K1ABC"));    // stessa area JA1
+        Assert.Equal(M("JA1XYZ") + 1, M("JA1XYZ", "8J20A"));  // JA0, area nuova
+        Assert.Equal(M("JA3XYZ"), M("JA3XYZ", "JA1RL/3"));
     }
 }
 

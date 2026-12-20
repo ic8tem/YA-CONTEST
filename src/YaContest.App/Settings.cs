@@ -115,6 +115,8 @@ public sealed class Settings
     public string ClusterCustom2 { get; set; } = "";
     public bool ClusterAutoConnect { get; set; }
     public bool N1mmUdp { get; set; } = true;
+    /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>
+    public bool VhfLink { get; set; } = true;
     public string N1mmUdpTarget { get; set; } = "127.0.0.1:12060";
     public bool WsjtxUdp { get; set; }                // ricezione da WSJT-X/JTDX (porta UDP): facoltativa, spenta di default
     public int WsjtxPort { get; set; } = 2237;

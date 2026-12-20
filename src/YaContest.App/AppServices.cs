@@ -65,6 +65,8 @@ public sealed partial class AppServices : IDisposable
     // rete
     ClusterClient? _cluster;
     N1mmBroadcaster? _n1mm;
+    VhfLinkServer? _vhf;
+    string _vhfBand = "", _vhfDx = "";
     WsjtxServer? _wsjtx;
     ScoreUploader? _upload;
     ClubLogClient? _clublog;
@@ -143,6 +145,7 @@ public sealed partial class AppServices : IDisposable
         StopCwRx();
         Safe(() => _cluster?.Dispose()); _cluster = null;
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
+        Safe(() => _vhf?.Dispose()); _vhf = null;
         Safe(() => _wsjtx?.Dispose()); _wsjtx = null;
         Safe(() => _upload?.Dispose()); _upload = null;
         Safe(() => _clCts?.Cancel()); _clCts = null; _clublog = null;
@@ -1500,6 +1503,17 @@ public sealed partial class AppServices : IDisposable
             }
             catch (Exception ex) { Diagnostics.Write("UDP N1MM", ex); }
         }
+        // modulo VHF (secondo eseguibile): collegamento locale
+        if (_s.VhfLink)
+        {
+            try
+            {
+                _vhf = new VhfLinkServer(VhfHello);
+                _vhf.Command += (t, e) => Dispatcher.UIThread.Post(() => OnVhfCommand(t, e));
+                _vhf.Start();
+            }
+            catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); _vhf = null; }
+        }
         // WSJT-X / JTDX / MSHV / NBMODES-IC8TEM
         if (_s.WsjtxUdp)
         {
@@ -1942,8 +1956,33 @@ public sealed partial class AppServices : IDisposable
         _w.Toast(r.Status == ClubLogStatus.Ok ? $"Club Log: {log.Count} QSO inviati" : r.Message);
     }
 
+    VhfLinkHello VhfHello()
+    {
+        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz };
+        var sess = _w.Session;
+        if (sess != null)
+        {
+            h.Contest = sess.Def.Name; h.Bands = sess.Def.Bands.ToList();
+            lock (sess.Log) h.Qsos = sess.Log.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
+        }
+        return h;
+    }
+
+    static string VhfLoc(Qso q) => q.RcvdExch.FirstOrDefault(e => e != null && YaContest.Core.Geo.Locator.IsValid(e)) ?? "";
+
+    void OnVhfCommand(string t, System.Text.Json.JsonElement e)
+    {
+        try
+        {
+            if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { _ = _rotor.SetAzimuthAsync(Bearing.Norm360(az)); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
+        }
+        catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
+    }
+
     public void OnQsoLogged(Qso q)
     {
+        if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
@@ -1958,6 +1997,7 @@ public sealed partial class AppServices : IDisposable
 
     public void OnContestChanged()
     {
+        Safe(() => _vhf?.SendHello());
         if (_s.MultiOpEnabled && _w.Session != null && _link?.Log != null) { StopLink(); StartLink(); }   // il log condiviso è per contest
         _ = Task.Run(LoadHistoryForContest);
         UpdateScoreXml();
@@ -1983,6 +2023,11 @@ public sealed partial class AppServices : IDisposable
             Rotors = _rotor?.Name ?? "",
         };
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
+        if (_vhf != null && _vhf.Clients > 0)
+        {
+            var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
+            var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
+        }
         if (_ticks % 60 == 0) UpdateScoreXml();
         if (_ticks % 5 == 0 && _rtty != null)
         {

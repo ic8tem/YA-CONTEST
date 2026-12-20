@@ -1,0 +1,125 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Collegamento locale con il modulo VHF (YA-CONTEST-VHF, secondo eseguibile per il secondo schermo).
+// JSON a righe su TCP 127.0.0.1:12071, solo loopback. Il principale fa da server:
+//   → {"t":"hello","myCall","myLoc","contest","bands":[..],"band","freqKHz","qsos":[{"call","loc","band"}]}  appena il modulo si collega
+//   → {"t":"qso","call","loc","band"}   ogni QSO registrato (non i doppi)
+//   → {"t":"band","band","freqKHz"}      quando cambia la banda
+//   → {"t":"dx","call"}                  nominativo nel campo (la stazione che sto cercando)
+//   → {"t":"contest"} + nuovo hello      quando si apre un altro contest
+//   ← {"t":"call","call","loc"}          il modulo mette nominativo e locatore nel campo
+//   ← {"t":"rotor","az"}                 il modulo chiede di girare il rotore
+// Il modulo VHF capisce che il principale è avviato perché questa porta risponde.
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace YaContest.Core.Net;
+
+public sealed class VhfLinkQso
+{
+    [JsonPropertyName("call")] public string Call { get; set; } = "";
+    [JsonPropertyName("loc")] public string Loc { get; set; } = "";
+    [JsonPropertyName("band")] public string Band { get; set; } = "";
+}
+
+public sealed class VhfLinkHello
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "hello";
+    [JsonPropertyName("myCall")] public string MyCall { get; set; } = "";
+    [JsonPropertyName("myLoc")] public string MyLoc { get; set; } = "";
+    [JsonPropertyName("contest")] public string Contest { get; set; } = "";
+    [JsonPropertyName("bands")] public List<string> Bands { get; set; } = new();
+    [JsonPropertyName("band")] public string Band { get; set; } = "";
+    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    [JsonPropertyName("qsos")] public List<VhfLinkQso> Qsos { get; set; } = new();
+}
+
+public sealed class VhfLinkServer : IDisposable
+{
+    public const int DefaultPort = 12071;
+    readonly Func<VhfLinkHello> _hello;
+    readonly int _port;
+    TcpListener? _listener;
+    readonly List<(TcpClient C, StreamWriter W)> _clients = new();
+    readonly object _lock = new();
+    CancellationTokenSource? _cts;
+
+    /// <summary>Comando arrivato dal modulo VHF (t = "call" | "rotor"), sul thread di rete.</summary>
+    public event Action<string, JsonElement>? Command;
+    public int Clients { get { lock (_lock) return _clients.Count; } }
+
+    public VhfLinkServer(Func<VhfLinkHello> hello, int port = DefaultPort) { _hello = hello; _port = port; }
+
+    public void Start()
+    {
+        _cts = new CancellationTokenSource();
+        _listener = new TcpListener(IPAddress.Loopback, _port);
+        _listener.Start();
+        _ = AcceptLoop(_cts.Token);
+    }
+
+    async Task AcceptLoop(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            TcpClient c;
+            try { c = await _listener!.AcceptTcpClientAsync(ct); } catch { return; }
+            var w = new StreamWriter(c.GetStream(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
+            lock (_lock) _clients.Add((c, w));
+            try { Write(w, _hello()); } catch { Drop(c); continue; }
+            _ = ReadLoop(c, ct);
+        }
+    }
+
+    async Task ReadLoop(TcpClient c, CancellationToken ct)
+    {
+        try
+        {
+            using var r = new StreamReader(c.GetStream(), Encoding.UTF8);
+            while (!ct.IsCancellationRequested)
+            {
+                var line = await r.ReadLineAsync(ct);
+                if (line == null) break;
+                if (line.Length == 0 || line.Length > 4096) continue;
+                try
+                {
+                    using var doc = JsonDocument.Parse(line);
+                    if (doc.RootElement.TryGetProperty("t", out var t) && t.GetString() is { } kind) Command?.Invoke(kind, doc.RootElement.Clone());
+                }
+                catch (JsonException) { }
+            }
+        }
+        catch { }
+        Drop(c);
+    }
+
+    void Drop(TcpClient c)
+    {
+        lock (_lock) _clients.RemoveAll(x => x.C == c);
+        try { c.Dispose(); } catch { }
+    }
+
+    static void Write(StreamWriter w, object msg) => w.WriteLine(JsonSerializer.Serialize(msg, msg.GetType()));
+
+    void Broadcast(object msg)
+    {
+        List<(TcpClient C, StreamWriter W)> l;
+        lock (_lock) l = _clients.ToList();
+        foreach (var (c, w) in l) { try { lock (w) Write(w, msg); } catch { Drop(c); } }
+    }
+
+    public void SendQso(string call, string loc, string band) => Broadcast(new { t = "qso", call, loc, band });
+    public void SendBand(string band, double freqKHz) => Broadcast(new { t = "band", band, freqKHz });
+    public void SendDx(string call) => Broadcast(new { t = "dx", call });
+    /// <summary>Nuovo contest aperto: si rimanda l'hello completo.</summary>
+    public void SendHello() => Broadcast(_hello());
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        try { _listener?.Stop(); } catch { }
+        lock (_lock) { foreach (var (c, _) in _clients) try { c.Dispose(); } catch { } _clients.Clear(); }
+    }
+}

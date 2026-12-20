@@ -982,10 +982,10 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Riceve un nominativo (o un altro dato) cliccato nel testo RTTY/CW o in uno spot.</summary>
-    public void PutText(string text, bool toExchange = false)
+    public void PutText(string text, bool toExchange = false, bool focus = true)
     {
         text = text.Trim().ToUpperInvariant();
-        if (!toExchange || _exch.Count == 0) { _call.Text = text; _call.Focus(); _call.CaretIndex = text.Length; return; }
+        if (!toExchange || _exch.Count == 0) { _call.Text = text; if (focus) _call.Focus(); _call.CaretIndex = text.Length; return; }
         var target = _exch.FirstOrDefault(t => string.IsNullOrEmpty(t.Text) || t.Text is "599" or "59") ?? _exch[^1];
         var idx = _exch.IndexOf(target);
         var f = _session?.Engine.FieldsFor(_call.Text ?? "");

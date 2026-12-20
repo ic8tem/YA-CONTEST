@@ -30,7 +30,7 @@ public sealed class VhfApp : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d)
         {
             d.ShutdownMode = ShutdownMode.OnMainWindowClose;
-            var running = MainLink.MainRunningAsync().GetAwaiter().GetResult();
+            var running = Task.Run(() => MainLink.MainRunningAsync()).GetAwaiter().GetResult();   // fuori dal thread dell'interfaccia: niente stallo
             d.MainWindow = running ? new VhfWindow() : NotRunning();
         }
         base.OnFrameworkInitializationCompleted();
@@ -39,7 +39,7 @@ public sealed class VhfApp : Application
     /// <summary>Avviso: manca il programma principale. Il modulo si chiude con la finestra.</summary>
     static Window NotRunning()
     {
-        var w = new Window { Title = "YA-CONTEST VHF", Width = 520, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterScreen, CanResize = false };
+        var w = new Window { Title = "YA-CONTEST VHF", Background = new SolidColorBrush(Color.Parse("#171E27")), Width = 520, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterScreen, CanResize = false };
         var ok = new Button { Content = "Chiudi", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
         ok.Click += (_, _) => w.Close();
         w.Content = new StackPanel

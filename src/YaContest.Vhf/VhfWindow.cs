@@ -27,7 +27,9 @@ public sealed class VhfWindow : Window
 
     readonly VhfSettings _s = VhfSettings.Load();
     readonly MainLink _link = new();
-    readonly KstClient _kst = new();
+    // YA_KST_SERVER=host:porta solo per le prove con un server finto (mai il server vero durante i test)
+    readonly KstClient _kst = Environment.GetEnvironmentVariable("YA_KST_SERVER") is { Length: > 0 } t && t.Split(':') is [var h, var p] && int.TryParse(p, out var port)
+        ? new KstClient(h, port) : new KstClient();
     readonly AircraftFeed _feed;
     readonly CopernicusDem _dem;
     AirScoutClient? _as;
@@ -37,7 +39,7 @@ public sealed class VhfWindow : Window
     readonly ListBox _userList = new() { Background = Brushes.Transparent };
     readonly StackPanel _windows = new() { Spacing = 2 };
     readonly TextBox _input = new() { Watermark = "Messaggio (Invio = invia; con una stazione scelta: /cq diretto)", FontFamily = Mono };
-    readonly TextBlock _status = new() { Foreground = Muted, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+    readonly TextBlock _status = new() { Foreground = Muted, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 10, 0) };
     readonly TextBlock _dxTitle = new() { FontWeight = FontWeight.SemiBold, Foreground = Dx, FontSize = 15 };
     readonly CheckBox _hideWorked = new() { Content = "Nascondi già collegati" };
     readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
@@ -112,6 +114,7 @@ public sealed class VhfWindow : Window
         _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); });
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
         RestartAirScout();
+        RenderWindows();
         _timer.Tick += (_, _) => OnTick();
         Opened += async (_, _) =>
         {
@@ -123,6 +126,12 @@ public sealed class VhfWindow : Window
         {
             _s.Width = Width; _s.Height = Height; _s.X = Position.X; _s.Y = Position.Y; _s.Save();
             _timer.Stop(); _fetchCts?.Cancel(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
+        };
+        // a finestra chiusa il modulo esce davvero (nessun thread di rete deve tenerlo in vita)
+        Closed += (_, _) =>
+        {
+            if (Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime d) d.Shutdown();
+            _ = Task.Delay(2000).ContinueWith(_ => Environment.Exit(0));
         };
         UpdateStatus();
     }
@@ -183,7 +192,7 @@ public sealed class VhfWindow : Window
         var tb = new TextBlock
         {
             FontFamily = Mono, FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = color, Tag = c.Call,
-            Text = $"{c.TimeUtc:HHmm} {c.Call,-9} " + (c.Direct ? $"({c.To}) " : "") + c.Text,
+            Text = $"{c.TimeUtc:HHmm} {c.Call,-9} " + (c.Direct && !c.Text.StartsWith("(") ? $"({c.To}) " : "") + c.Text,
         };
         if (c.History) tb.Opacity = 0.6;
         _chat.Add(tb);
@@ -292,7 +301,7 @@ public sealed class VhfWindow : Window
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) { _airState = "aerei: " + ex.Message; }
-        UpdateStatus(); RenderWindows();
+        UpdateStatus(); RenderWindows(); RenderUsers();
     }
 
     List<ScatterWindow> CurrentWindows()

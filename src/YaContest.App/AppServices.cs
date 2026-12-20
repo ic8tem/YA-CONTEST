@@ -2001,7 +2001,7 @@ public sealed partial class AppServices : IDisposable
     {
         try
         {
-            if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }
+            if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
             else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { _ = _rotor.SetAzimuthAsync(Bearing.Norm360(az)); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }

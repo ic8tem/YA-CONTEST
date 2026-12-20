@@ -113,7 +113,9 @@ sealed class FakeKenwoodLanRadio : IDisposable
                     {
                         if (!connected) continue;
                         var (ok, isUser) = CheckLogin(cmd);
-                        if (!ok) { Send("##ID0;"); continue; }
+                        // accesso rifiutato: la sessione si libera subito (la radio chiude), così un nuovo client non trova
+                        // ancora «occupato» mentre questo thread non ha finito (corsa vista sui server di GitHub)
+                        if (!ok) { lock (_lock) if (_session == c) _session = null; Send("##ID0;"); continue; }
                         loggedIn = true; Interlocked.Increment(ref Logins);
                         Send("##ID1;");
                         if (isUser) Send("##UE" + RegUserUe + ";##TI" + RegUserTi + ";");

@@ -26,7 +26,7 @@ public class IcomLanTests
     static IcomLanSettings Settings(FakeIcomRadio r, string? password = null) => new()
     {
         Host = "127.0.0.1", ControlPort = r.ControlPort, User = r.User, Password = password ?? r.Password,
-        OpenTimeoutMs = 3000, LinkTimeoutMs = 800, ReconnectDelayMs = 200,
+        OpenTimeoutMs = 3000, LinkTimeoutMs = 1500, ReconnectDelayMs = 200,
     };
 
     static byte[] ReadExactly(IcomLanTransport t, int n, int timeoutMs = 3000)
@@ -121,7 +121,7 @@ public class IcomLanTests
 
         // oltre LinkTimeoutMs restando connesso grazie ai keepalive
         var startLogins = radio.Logins;
-        Assert.False(reconnecting.Wait(1200), "con i keepalive il collegamento non deve cadere");
+        Assert.False(reconnecting.Wait(2000), "con i keepalive il collegamento non deve cadere");
         Assert.Equal(IcomLanState.Connected, t.State);
         Assert.Equal(startLogins, radio.Logins);
 

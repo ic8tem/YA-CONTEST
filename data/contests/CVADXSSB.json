@@ -1,0 +1,118 @@
+{
+ "id": "CVADXSSB",
+ "name": "CVA DX Contest SSB (Concurso Verde e Amarelo)",
+ "cabrillo": "CVA-DX-SSB",
+ "sponsor": "CRAEC (Clube de Radioamadores da Escola de Comunicações dell'Esercito brasiliano) con contestBR",
+ "rulesUrl": "https://cvadx.org/regulamento/",
+ "rulesVersion": "2026 (67ª edizione, pagina aggiornata il 03/08/2026, PDF inglese v1.1) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "quarto weekend di agosto (SSB), sabato 18:00 – domenica 21:00 UTC (27 h)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "PY": {
+   "countries": [
+    "PY",
+    "PY0F",
+    "PY0S",
+    "PY0T"
+   ]
+  },
+  "MIL": {
+   "field": "ex",
+   "regex": "^MIL$",
+   "memberRegex": "^MIL$"
+  }
+ },
+ "sent": {
+  "MIL": [
+   "rst",
+   "text:MIL"
+  ],
+  "PY": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "continent"
+  ]
+ },
+ "rcvd": {
+  "PY": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "ex",
+    "kind": "state",
+    "label": "Stato/MIL",
+    "list": "cva_states"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "ex",
+    "kind": "text",
+    "label": "Continente/MIL"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 4
+  }
+ ],
+ "mults": [
+  {
+   "id": "uf",
+   "source": "rcvd:ex",
+   "per": "band",
+   "label": "Stato PY",
+   "when": {
+    "his": "PY&!MIL"
+   },
+   "regex": "^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo SSB, 160–10 m senza WARC; la stessa stazione si lavora una volta per banda. Scambio: brasiliani RS(T) + sigla dello stato (27 UF, es. 599 SP); gli altri RS(T) + continente (EU per l'Italia); le stazioni militari di qualsiasi paese RS(T) + MIL (scrivi MIL in Stazione › Club e numero socio: vale per i non brasiliani; un militare brasiliano deve correggere lo scambio a mano, il motore gli propone lo stato). Punti: stesso paese 2, stesso continente 3, continenti diversi 4. Moltiplicatori per banda: stati brasiliani + paesi (DXCC; il regolamento non esclude il proprio paese, quindi lo contiamo). Punteggio: punti × (stati + paesi). Chiamata 'CQ CVA', autospot libero. Categorie: SOSB (no QRP), SOAB HP/LP/QRP, SODB (solo 10 e 80 m, LP, da indicare nel LOGCHECKER), RAEB A/B/C (solo brasiliani, SOAB), SOAB MIL, MULTI-ONE, MULTI-ONE-OM (IF/IP, niente remoto), MULTI-TWO (due segnali su bande diverse, trasmettitore in colonna 81), CVA DX Adventure (portatile/outdoor, CATEGORY-STATION: EXPEDITION, foto a organizacao@cvadx.org); overlay ROOKIE, YOUTH, YL (da dichiarare nel SOAPBOX). Penalità: nominativo o scambio sbagliati = QSO perso per chi ha sbagliato; orario diverso di oltre 5 minuti = QSO perso per entrambi (non applicabili dal motore). Log Cabrillo 3.0 (.log/.txt/.cab) solo dal modulo su https://cvadx.org/envio-de-logs/ con e-mail nell'intestazione; i brasiliani mettono la sigla dello stato in LOCATION (gli altri DX). Scadenza: la pagina web dice 23:59 UTC del 5° giorno dopo il modo, il PDF inglese v1.1 dice 7° giorno: invia entro il 5°. Nome CONTEST: del Cabrillo non indicato nel regolamento: CVA-DX-SSB da confermare (N1MM/DXLog, obbligatori aggiornati)."
+}

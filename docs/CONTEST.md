@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-Elenco generato da `tools/gen_contest_list.py` dai 228 file in `data/contests/`.
+Elenco generato da `tools/gen_contest_list.py` dai 230 file in `data/contests/`.
 
 | Codice Cabrillo | Contest | Modi | Regole | File |
 |---|---|---|---|---|
@@ -82,6 +82,8 @@ Elenco generato da `tools/gen_contest_list.py` dai 228 file in `data/contests/`.
 | `CQ-VHF-DIGI` | CQ WW VHF Digitale | FT8/FT4/DIGI | verificate | `CQVHFDIGI.json` |
 | `CQ-M` | CQ-M International DX Contest (Миру-Мир) | CW/SSB | da verificare | `CQM.json` |
 | `CQMMDX` | CQMM DX Contest (CQ Manchester Mineira) | CW | dal regolamento (PDF fornito dall'utente) | `CQMMDX.json` |
+| `CVA-DX-CW` | CVA DX Contest CW (Concurso Verde e Amarelo) | CW | verificate | `CVADXCW.json` |
+| `CVA-DX-SSB` | CVA DX Contest SSB (Concurso Verde e Amarelo) | SSB | verificate | `CVADXSSB.json` |
 | `CW-OPEN` | CWops CW Open | CW | verificate, qualche dettaglio da controllare (vedi note) | `CWOPEN.json` |
 | `DARC-10` | DARC 10-Meter Contest | CW/SSB | da verificare | `DARC10.json` |
 | `DARC-XMAS` | DARC Weihnachtswettbewerb (XMAS Contest) | CW/SSB | da verificare | `DARCXMAS.json` |

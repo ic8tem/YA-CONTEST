@@ -2,7 +2,7 @@
 
 Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 2026-12-20) e le definizioni di YA-CONTEST. Aggiornato il 2026-12-20 dopo le nuove definizioni (227 contest). Esclusi quelli già presenti o in lavorazione (EU DX, REF, UBA DX, Volta RTTY, contest RSGB, YOTA).
 
-## Contest HF, VHF e digitali (89)
+## Contest HF, VHF e digitali (86)
 
 - 10-10 Int. 10-10 Day Sprint
 - 10-10 Int. Summer Contest, SSB
@@ -21,8 +21,6 @@ Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 202
 - Balkan HF Contest
 - Bucharest Digital Contest
 - CQ-WE Contest
-- CVA DX Contest, CW
-- CVA DX Contest, SSB
 - DARC Christmas Contest
 - DIG QSO Party, CW
 - DIG QSO Party, SSB
@@ -32,7 +30,6 @@ Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 202
 - HA3NS Sprint Memorial Contest
 - High Speed Club CW Contest
 - Homebrew and Oldtime Equipment Party
-- IARU Region 1 70 MHz Contest
 - JARL WW RTTY Contest
 - K1USN SST Open
 - Keyman's Club of Japan Contest

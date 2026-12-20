@@ -1,0 +1,30 @@
+# Scambio del CVA DX Contest: 27 sigle UF degli stati brasiliani (tabella "EXCHANGE" del regolamento 67º CVA DX, https://cvadx.org/wp-content/uploads/2026/07/RULES-67o-CVA-DX-HF-English-Version1.1.pdf), verificato il 2026-12-20. MIL = stazioni militari (non è un moltiplicatore).
+code;name
+AC;Acre
+AL;Alagoas
+AP;Amapá
+AM;Amazonas
+BA;Bahia
+CE;Ceará
+DF;Distrito Federal
+ES;Espírito Santo
+GO;Goiás
+MA;Maranhão
+MT;Mato Grosso
+MS;Mato Grosso do Sul
+MG;Minas Gerais
+PA;Pará
+PB;Paraíba
+PR;Paraná
+PE;Pernambuco
+PI;Piauí
+RJ;Rio de Janeiro
+RN;Rio Grande do Norte
+RS;Rio Grande do Sul
+RO;Rondônia
+RR;Roraima
+SC;Santa Catarina
+SP;São Paulo
+SE;Sergipe
+TO;Tocantins
+MIL;Stazione militare

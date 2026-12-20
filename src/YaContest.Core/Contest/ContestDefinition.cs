@@ -62,6 +62,9 @@ public sealed class ContestDefinition
     /// "sameCallArea"/"otherCallArea"; vuoto = elenco predefinito del motore (K, VE, VK, ZL, ZS, JA, BY, PY, UA9, UA0, UA).
     /// Volta RTTY: solo K, VE, VK, ZL, JA.</summary>
     public List<string> CallAreaCountries { get; set; } = new();
+    /// <summary>Il resto del regolamento, oltre al punteggio: QSO non ammessi, tempi, categorie, segmenti, invio del log
+    /// (docs/REGOLE-SCHEMA.md). Facoltativo: senza, il programma non fa questi controlli.</summary>
+    public ContestRules? Rules { get; set; }
 
     public List<string> SentFor(string myType) => Sent.TryGetValue(myType, out var l) ? l : Sent.GetValueOrDefault("*") ?? new();
 
@@ -215,4 +218,100 @@ public sealed class QtcRule
     public int MaxPerStation { get; set; } = 10;
     /// <summary>euFromDx (CW/SSB: solo i non europei li inviano agli europei) | anyOtherContinent (RTTY)</summary>
     public string Direction { get; set; } = "euFromDx";
+}
+
+
+/// <summary>Regolamento oltre al punteggio (docs/REGOLE-SCHEMA.md).</summary>
+public sealed class ContestRules
+{
+    /// <summary>Regolamento da cui è stata compilata questa sezione (URL e versione/anno) e data della verifica.</summary>
+    public string Source { get; set; } = "";
+    /// <summary>QSO non ammessi (es. ARI DX: italiani con italiani). Il programma avvisa ma lascia registrare.</summary>
+    public List<ForbiddenRule> Forbidden { get; set; } = new();
+    /// <summary>Durata del contest e limiti comuni a tutte le categorie (le categorie possono ridefinirli).</summary>
+    public ContestTiming? Timing { get; set; }
+    /// <summary>Categorie ammesse con i loro limiti.</summary>
+    public List<CategoryRule> Categories { get; set; } = new();
+    /// <summary>Segmenti di banda: vietati, o ammessi per un modo (fuori = avviso).</summary>
+    public List<BandSegment> Segments { get; set; } = new();
+    /// <summary>Come e entro quando si manda il log.</summary>
+    public LogSubmission? Submission { get; set; }
+    /// <summary>Controlli sullo scambio ricevuto.</summary>
+    public ExchangeChecks? Checks { get; set; }
+}
+
+public sealed class ForbiddenRule
+{
+    public Condition When { get; set; } = new();
+    /// <summary>Spiegazione mostrata all'operatore (es. "QSO tra stazioni italiane non ammessi").</summary>
+    public string Reason { get; set; } = "";
+}
+
+public sealed class ContestTiming
+{
+    /// <summary>Durata in ore dall'inizio alla fine (es. 48).</summary>
+    public double? DurationHours { get; set; }
+    /// <summary>Ore di attività al massimo (es. WPX single-op 36 su 48); null = tutte.</summary>
+    public double? MaxOperatingHours { get; set; }
+    /// <summary>Pausa minima perché conti come «off-time» (es. 60 minuti); null = nessuna regola.</summary>
+    public int? MinOffTimeMinutes { get; set; }
+}
+
+public sealed class CategoryRule
+{
+    /// <summary>Identificativo breve (es. "SOAB-HP").</summary>
+    public string Id { get; set; } = "";
+    public string Label { get; set; } = "";
+    /// <summary>Campi Cabrillo: CATEGORY-OPERATOR (SINGLE-OP, MULTI-OP, CHECKLOG), -TRANSMITTER (ONE, TWO, LIMITED, UNLIMITED, SWL),
+    /// -POWER (HIGH, LOW, QRP), -ASSISTED (ASSISTED, NON-ASSISTED), -BAND (ALL, 160M…), -MODE (CW, SSB, RTTY, MIXED…), -OVERLAY.</summary>
+    public string? Operator { get; set; }
+    public string? Transmitter { get; set; }
+    public string? Power { get; set; }
+    public string? Assisted { get; set; }
+    public string? Band { get; set; }
+    public string? Mode { get; set; }
+    public string? Overlay { get; set; }
+    /// <summary>Potenza massima in watt (es. LOW 100, QRP 5).</summary>
+    public double? PowerMaxW { get; set; }
+    /// <summary>Limiti di tempo propri della categoria (sostituiscono quelli di Timing).</summary>
+    public double? MaxOperatingHours { get; set; }
+    public int? MinOffTimeMinutes { get; set; }
+    /// <summary>Regola dei 10 minuti (multi-single): una banda per almeno 10 minuti dal primo QSO su di essa.</summary>
+    public bool TenMinuteRule { get; set; }
+    /// <summary>Cambi di banda al massimo per ora d'orologio (es. 8); null = nessun limite.</summary>
+    public int? MaxBandChangesPerHour { get; set; }
+    public string Notes { get; set; } = "";
+}
+
+public sealed class BandSegment
+{
+    public string Band { get; set; } = "";
+    /// <summary>Modo a cui vale (CW, SSB, RTTY…); null = tutti.</summary>
+    public string? Mode { get; set; }
+    public double MinKHz { get; set; }
+    public double MaxKHz { get; set; }
+    /// <summary>Vero: in questo tratto il contest non si fa. Falso: per il modo indicato il contest si fa solo qui.</summary>
+    public bool Forbidden { get; set; }
+    public string Reason { get; set; } = "";
+}
+
+public sealed class LogSubmission
+{
+    /// <summary>web | email | robot | other</summary>
+    public string Method { get; set; } = "web";
+    /// <summary>Indirizzo web o email.</summary>
+    public string Address { get; set; } = "";
+    /// <summary>Giorni dalla fine del contest entro cui mandare il log.</summary>
+    public int? DeadlineDays { get; set; }
+    /// <summary>cabrillo | edi | adif | other</summary>
+    public string Format { get; set; } = "cabrillo";
+    public string Notes { get; set; } = "";
+}
+
+public sealed class ExchangeChecks
+{
+    /// <summary>Il progressivo ricevuto da una stazione deve crescere (stesso nominativo, QSO successivi).</summary>
+    public bool SerialIncreasing { get; set; }
+    /// <summary>La zona ricevuta deve essere quella del nominativo secondo cty.dat (avviso, non errore: le eccezioni esistono).</summary>
+    public bool ZoneMatchesCall { get; set; }
 }

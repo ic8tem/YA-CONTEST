@@ -242,6 +242,7 @@ public sealed partial class MainWindow : Window
             Item("Nuovo contest…", () => _ = PickContest()),
             Item("Apri log…", () => _ = OpenLogFile()),
             new Separator(),
+            Item("Verifica del regolamento…", ShowRulesCheck),
             Item("Esporta Cabrillo…", () => _ = Services!.ExportAsync("cabrillo")),
             Item("Esporta ADIF…", () => _ = Services!.ExportAsync("adif")),
             Item("Esporta EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
@@ -695,6 +696,22 @@ public sealed partial class MainWindow : Window
     /// <summary>Quanti moltiplicatori diversi vale il nominativo (le voci di NewMults sono «Etichetta valore», una per regola).</summary>
     public static int MultCount(Evaluation ev) => ev.NewMults.Select(m => m.StartsWith("Extra ") ? m : m[..Math.Max(0, m.LastIndexOf(' '))]).Distinct().Count();
 
+    /// <summary>File › Verifica del regolamento: ore e pause, 10 minuti, cambi di banda, QSO non ammessi, invio del log.</summary>
+    void ShowRulesCheck()
+    {
+        if (_session == null) { Toast("Apri prima un contest"); return; }
+        List<string> msgs;
+        try { msgs = YaContest.Core.Contest.RulesChecker.Check(_session.Engine, _session.Log.ToList(), _s.Category); }
+        catch (Exception ex) { msgs = new List<string> { "Verifica non riuscita: " + ex.Message }; }
+        var sp = new StackPanel { Margin = new Thickness(16), Spacing = 8, MaxWidth = 760 };
+        sp.Children.Add(Ui.Text($"{_session.Def.Name} · categoria {_s.Category}", 15, true));
+        foreach (var m in msgs) { var t = Ui.Text("• " + m, 13); t.TextWrapping = TextWrapping.Wrap; sp.Children.Add(t); }
+        if (_session.Def.RulesUrl.Length > 0) sp.Children.Add(Ui.Text("Regolamento: " + _session.Def.RulesUrl, 11, false, "YaMuted"));
+        var w = new Window { Title = "Verifica del regolamento", SizeToContent = SizeToContent.WidthAndHeight, MaxHeight = 700, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = new ScrollViewer { Content = sp } };
+        w.Res(BackgroundProperty, "YaPanel");
+        _ = w.ShowDialog(this);
+    }
+
     void OpenMacros(int key) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
 
     /// <summary>Tasto destro su una macro: popup di quella sola macro; «Tutte le macro…» apre la finestra completa.</summary>
@@ -821,6 +838,12 @@ public sealed partial class MainWindow : Window
         var multColor = mc >= 2 ? "YaMult2" : mc == 1 ? "YaMult1" : null;
         _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : multColor ?? "YaNew");
         _call.Res(TextBox.ForegroundProperty, multColor ?? "YaText");
+        if (ev.RuleWarnings.Count > 0)
+        {
+            // regolamento: QSO non ammesso o fuori segmento (si può registrare lo stesso)
+            _info2.Text = "⚠ " + string.Join(" · ", ev.RuleWarnings) + "   " + _info2.Text;
+            _info2.Res(TextBlock.ForegroundProperty, "YaMult");
+        }
         _lastEv = ev;
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);

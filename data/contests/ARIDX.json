@@ -126,5 +126,124 @@
   "15",
   "10"
  ],
- "notes": "Tutti con tutti, tranne QSO tra stazioni italiane. Scambio: italiani RST + sigla provincia (107 province); gli altri RST + progressivo da 001 (unico per tutto il contest; separato per banda solo multi-multi). Punti: stesso paese 0 (vale per il moltiplicatore), stesso continente 1, altro continente 3, con stazioni italiane (I, IS, IT9) 10. Una stazione per banda in CW, SSB e RTTY; solo il primo QSO conta come moltiplicatore. Moltiplicatori per banda: province italiane + paesi DXCC e lista WAE (esclusi I, IS, IT9). Punteggio = somma punti × somma moltiplicatori. Log Cabrillo (CONTEST: ARI-DX) su contest.ari.it entro 6 giorni."
+ "notes": "Tutti con tutti, tranne QSO tra stazioni italiane. Scambio: italiani RST + sigla provincia (107 province); gli altri RST + progressivo da 001 (unico per tutto il contest; separato per banda solo multi-multi). Punti: stesso paese 0 (vale per il moltiplicatore), stesso continente 1, altro continente 3, con stazioni italiane (I, IS, IT9) 10. Una stazione per banda in CW, SSB e RTTY; solo il primo QSO conta come moltiplicatore. Moltiplicatori per banda: province italiane + paesi DXCC e lista WAE (esclusi I, IS, IT9). Punteggio = somma punti × somma moltiplicatori. Log Cabrillo (CONTEST: ARI-DX) su contest.ari.it entro 6 giorni.",
+ "rules": {
+  "source": "Rules for non-Italians participants 2026 (PDF fornito dall'utente), verificato il 2026-12-20; per le stazioni italiane fa fede il regolamento in italiano",
+  "forbidden": [
+   {
+    "when": {
+     "my": "IT",
+     "his": "IT"
+    },
+    "reason": "ARI DX: QSO tra stazioni italiane non ammessi"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-CW-HP",
+    "label": "Singolo operatore CW alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-RTTY-HP",
+    "label": "Singolo operatore RTTY alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-RTTY-LP",
+    "label": "Singolo operatore RTTY bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-MIXED-HP",
+    "label": "Singolo operatore Misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-MIXED-LP",
+    "label": "Singolo operatore Misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore (misto, alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "tenMinuteRule": true,
+    "notes": "Regola dei 10 minuti per run e moltiplicatore: un'altra banda solo per un nuovo moltiplicatore; i QSO in violazione restano nel log e li toglie il comitato."
+   },
+   {
+    "id": "MOMT",
+    "label": "Multi-operatore più trasmettitori (misto, alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Un solo segnale per banda; progressivi separati per banda."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "SWL",
+    "mode": "MIXED",
+    "notes": "Log entro 60 ore dalla fine."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it/hf_web/index_hf.php",
+   "deadlineDays": 6,
+   "format": "cabrillo",
+   "notes": "Solo caricamento web (niente email). SWL entro 60 ore."
+  }
+ }
 }

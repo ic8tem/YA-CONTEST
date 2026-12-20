@@ -52,6 +52,8 @@ public sealed class Evaluation
     public List<string> HisTypes { get; } = new();
     /// <summary>Per ogni banda del contest: "dupe", "mult", "new", o "" se non lavorabile.</summary>
     public Dictionary<string, string> BandStatus { get; } = new();
+    /// <summary>Avvisi del regolamento (QSO non ammesso, fuori segmento): il QSO si può registrare lo stesso.</summary>
+    public List<string> RuleWarnings { get; } = new();
 }
 
 /// <summary>Motore punteggi generico guidato da ContestDefinition. Ricalcola sempre tutto il log: niente "rescore" manuale.</summary>
@@ -671,9 +673,36 @@ public sealed class ScoringEngine
     }
 
     /// <summary>Valuta un QSO in corso di inserimento rispetto al log esistente.</summary>
+    /// <summary>Motivo per cui il regolamento non ammette questo QSO (Rules.Forbidden), o null.</summary>
+    public string? ForbiddenReason(Qso q)
+    {
+        if (Def.Rules?.Forbidden is not { Count: > 0 } rules) return null;
+        var x = Prepare(q);
+        foreach (var r in rules) if (Match(r.When, x)) return r.Reason.Length > 0 ? r.Reason : "QSO non ammesso dal regolamento";
+        return null;
+    }
+
+    /// <summary>Avviso se la frequenza è in un segmento vietato o fuori da quello ammesso per il modo (Rules.Segments), o null.</summary>
+    public string? SegmentWarning(Qso q)
+    {
+        if (Def.Rules?.Segments is not { Count: > 0 } segs || q.FreqKHz <= 0) return null;
+        var mode = q.Mode.ToString();
+        bool ModeIs(BandSegment s) => s.Mode == null || s.Mode.Equals(mode, StringComparison.OrdinalIgnoreCase)
+                                      || s.Mode.Equals("SSB", StringComparison.OrdinalIgnoreCase) && q.Mode is Mode.SSB or Mode.FM or Mode.AM;
+        var onBand = segs.Where(s => s.Band.Equals(q.Band, StringComparison.OrdinalIgnoreCase) && ModeIs(s)).ToList();
+        foreach (var s in onBand.Where(s => s.Forbidden))
+            if (q.FreqKHz >= s.MinKHz && q.FreqKHz <= s.MaxKHz) return s.Reason.Length > 0 ? s.Reason : $"{s.MinKHz:0.#}–{s.MaxKHz:0.#} kHz fuori dal contest";
+        var allowed = onBand.Where(s => !s.Forbidden).ToList();
+        if (allowed.Count > 0 && !allowed.Any(s => q.FreqKHz >= s.MinKHz && q.FreqKHz <= s.MaxKHz))
+            return allowed[0].Reason.Length > 0 ? allowed[0].Reason : $"{mode} ammesso solo in " + string.Join(", ", allowed.Select(s => $"{s.MinKHz:0.#}–{s.MaxKHz:0.#}"));
+        return null;
+    }
+
     public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
     {
         var ev = new Evaluation();
+        if (ForbiddenReason(candidate) is { } why) ev.RuleWarnings.Add(why);
+        if (SegmentWarning(candidate) is { } seg) ev.RuleWarnings.Add(seg);
         var x = Prepare(candidate);
         ev.Country = x.Cty?.Entity.Name ?? ""; ev.Continent = candidate.Continent;
         ev.CqZone = candidate.CqZone; ev.ItuZone = candidate.ItuZone;

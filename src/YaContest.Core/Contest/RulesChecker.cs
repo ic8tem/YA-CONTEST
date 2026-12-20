@@ -1,0 +1,154 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Controlli del regolamento sul log intero (ContestRules, docs/REGOLE-SCHEMA.md): ore di attività e pause,
+// regola dei 10 minuti e cambi di banda, progressivi che crescono, QSO non ammessi, segmenti, scadenza d'invio.
+// Sono avvisi per l'operatore: il log resta com'è e lo giudica il log checker dell'organizzatore.
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+public static class RulesChecker
+{
+    /// <summary>Categoria del regolamento che corrisponde alla categoria Cabrillo scelta (es. "SINGLE-OP ALL HIGH").</summary>
+    public static CategoryRule? MatchCategory(ContestDefinition def, string cabrilloCategory)
+    {
+        if (def.Rules?.Categories is not { Count: > 0 } cats) return null;
+        var words = cabrilloCategory.ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+        int Score(CategoryRule c)
+        {
+            int n = 0;
+            foreach (var f in new[] { c.Operator, c.Transmitter, c.Power, c.Assisted, c.Band, c.Mode, c.Overlay })
+            {
+                if (string.IsNullOrEmpty(f)) continue;
+                if (words.Contains(f.ToUpperInvariant())) n += 2; else n -= 1;
+            }
+            if (words.Contains(c.Id.ToUpperInvariant())) n += 5;
+            return n;
+        }
+        var best = cats.OrderByDescending(Score).First();
+        return Score(best) > 0 ? best : null;
+    }
+
+    /// <summary>
+    /// Tempo di attività: i QSO separati da pause più corte di <paramref name="minOffMinutes"/> sono attività continua
+    /// (ogni QSO conta almeno un minuto); restituisce le ore di attività e le pause valide.
+    /// </summary>
+    public static (double Hours, List<(DateTime From, DateTime To)> Breaks) OperatingTime(IReadOnlyList<Qso> log, int minOffMinutes)
+    {
+        var t = log.Select(q => q.TimeUtc).OrderBy(x => x).ToList();
+        var breaks = new List<(DateTime, DateTime)>();
+        if (t.Count == 0) return (0, breaks);
+        double minutes = 1;
+        for (int i = 1; i < t.Count; i++)
+        {
+            var gap = (t[i] - t[i - 1]).TotalMinutes;
+            if (minOffMinutes > 0 && gap >= minOffMinutes) { breaks.Add((t[i - 1], t[i])); minutes += 1; }
+            else minutes += Math.Max(gap, 0);
+        }
+        return (minutes / 60.0, breaks);
+    }
+
+    /// <summary>Violazioni della regola dei 10 minuti: QSO su un'altra banda prima di 10 minuti dal primo QSO sulla banda corrente.</summary>
+    public static List<Qso> TenMinuteViolations(IReadOnlyList<Qso> log)
+    {
+        var bad = new List<Qso>();
+        string? band = null; DateTime since = DateTime.MinValue;
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            if (band == null) { band = q.Band; since = q.TimeUtc; continue; }
+            if (q.Band == band) continue;
+            if ((q.TimeUtc - since).TotalMinutes < 10) bad.Add(q);
+            else { band = q.Band; since = q.TimeUtc; }
+        }
+        return bad;
+    }
+
+    /// <summary>Ore d'orologio con più cambi di banda di <paramref name="max"/>.</summary>
+    public static List<(DateTime Hour, int Changes)> BandChangesOver(IReadOnlyList<Qso> log, int max)
+    {
+        var res = new List<(DateTime, int)>();
+        string? band = null;
+        var perHour = new Dictionary<DateTime, int>();
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            if (band != null && q.Band != band)
+            {
+                var h = new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc);
+                perHour[h] = perHour.GetValueOrDefault(h) + 1;
+            }
+            band = q.Band;
+        }
+        foreach (var (h, n) in perHour.OrderBy(k => k.Key)) if (n > max) res.Add((h, n));
+        return res;
+    }
+
+    /// <summary>Progressivi ricevuti che non crescono, per nominativo (il primo campo numerico dello scambio).</summary>
+    public static List<Qso> SerialNotIncreasing(IReadOnlyList<Qso> log)
+    {
+        var bad = new List<Qso>();
+        var last = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            var nr = q.RcvdExch.Select(e => int.TryParse(e, out var v) ? v : (int?)null).FirstOrDefault(v => v != null);
+            if (nr is not int n) continue;
+            if (last.TryGetValue(q.Call, out var prev) && n <= prev) bad.Add(q);
+            last[q.Call] = n;
+        }
+        return bad;
+    }
+
+    /// <summary>Tutti gli avvisi del regolamento sul log, in testo per l'operatore.</summary>
+    public static List<string> Check(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null)
+    {
+        var def = engine.Def;
+        var r = def.Rules;
+        var msgs = new List<string>();
+        if (r == null) { msgs.Add("Questo contest non ha ancora il regolamento completo nella definizione: si controllano solo punti e doppi."); return msgs; }
+        var valid = log.Where(q => !q.IsDupe).ToList();
+        var cat = MatchCategory(def, cabrilloCategory);
+        if (r.Categories.Count > 0)
+            msgs.Add(cat != null ? $"Categoria: {cat.Label} ({cat.Id})." : $"La categoria «{cabrilloCategory}» non corrisponde a nessuna di questo contest: " + string.Join(", ", r.Categories.Select(c => c.Label)) + ".");
+
+        // QSO non ammessi e fuori segmento
+        var forb = valid.Select(q => (q, why: engine.ForbiddenReason(q))).Where(t => t.why != null).ToList();
+        foreach (var g in forb.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO non ammessi: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).");
+        var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
+        foreach (var g in segs.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO fuori segmento: {g.Key}.");
+
+        // tempi
+        double? maxH = cat?.MaxOperatingHours ?? r.Timing?.MaxOperatingHours;
+        int? off = cat?.MinOffTimeMinutes ?? r.Timing?.MinOffTimeMinutes;
+        if (maxH != null || off != null)
+        {
+            var (h, br) = OperatingTime(valid, off ?? 0);
+            msgs.Add($"Attività: {h:0.0} ore" + (maxH != null ? $" su {maxH:0.#} ammesse" : "") + (off != null ? $", {br.Count} pause di almeno {off} minuti" : "") + ".");
+            if (maxH != null && h > maxH + 0.01) msgs.Add($"Superate le ore di attività ammesse di {h - maxH:0.0}: vanno indicate le pause o tolti dei QSO.");
+        }
+
+        // multi-operatore
+        if (cat?.TenMinuteRule == true)
+        {
+            var ten = TenMinuteViolations(valid);
+            msgs.Add(ten.Count == 0 ? "Regola dei 10 minuti rispettata." : $"Regola dei 10 minuti: {ten.Count} QSO su un'altra banda prima dei 10 minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).");
+        }
+        if (cat?.MaxBandChangesPerHour is int mx)
+        {
+            var over = BandChangesOver(valid, mx);
+            msgs.Add(over.Count == 0 ? $"Cambi di banda entro {mx} all'ora." : $"Più di {mx} cambi di banda in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h: {o.Changes}"))}).");
+        }
+
+        // scambio
+        if (r.Checks?.SerialIncreasing == true)
+        {
+            var ser = SerialNotIncreasing(valid);
+            if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
+        }
+
+        // invio del log
+        if (r.Submission is { } sub)
+        {
+            var when = sub.DeadlineDays is int d && contestEndUtc is DateTime end ? $" entro il {end.AddDays(d):dd/MM/yyyy}" : sub.DeadlineDays is int d2 ? $" entro {d2} giorni dalla fine" : "";
+            msgs.Add($"Invio del log ({sub.Format.ToUpperInvariant()}): {sub.Method} {sub.Address}{when}." + (sub.Notes.Length > 0 ? " " + sub.Notes : ""));
+        }
+        return msgs;
+    }
+}

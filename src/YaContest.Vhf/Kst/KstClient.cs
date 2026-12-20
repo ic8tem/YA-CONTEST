@@ -54,7 +54,7 @@ public sealed class KstClient : IKstClient
                 }, ct);
                 while (!ct.IsCancellationRequested)
                 {
-                    var line = await r.ReadLineAsync(ct);
+                    var line = await r.ReadLineAsync().WaitAsync(ct);
                     if (line == null) break;
                     var f = KstProtocol.Parse(line);
                     if (f.Kind == KstFrameKind.KeepAlive) { Send(KstProtocol.KeepAliveReply); continue; }

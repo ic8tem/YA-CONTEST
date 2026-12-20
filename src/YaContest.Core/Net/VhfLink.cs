@@ -80,7 +80,7 @@ public sealed class VhfLinkServer : IDisposable
             using var r = new StreamReader(c.GetStream(), Encoding.UTF8);
             while (!ct.IsCancellationRequested)
             {
-                var line = await r.ReadLineAsync(ct);
+                var line = await r.ReadLineAsync().WaitAsync(ct);
                 if (line == null) break;
                 if (line.Length == 0 || line.Length > 4096) continue;
                 try

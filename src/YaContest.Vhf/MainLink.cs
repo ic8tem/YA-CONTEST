@@ -52,7 +52,7 @@ public sealed class MainLink : IDisposable
         {
             while (!_cts.IsCancellationRequested)
             {
-                var line = await r.ReadLineAsync(_cts.Token);
+                var line = await r.ReadLineAsync().WaitAsync(_cts.Token);
                 if (line == null) break;
                 try { Handle(line); } catch (JsonException) { }
             }

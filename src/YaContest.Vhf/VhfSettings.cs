@@ -73,7 +73,9 @@ public sealed class VhfSettings
             Directory.CreateDirectory(ConfigDir);
             var tmp = FilePath + ".tmp";
             File.WriteAllText(tmp, JsonSerializer.Serialize(this, Opts));
+#if NET7_0_OR_GREATER
             if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(tmp, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+#endif
             File.Move(tmp, FilePath, true);
         }
         catch { }

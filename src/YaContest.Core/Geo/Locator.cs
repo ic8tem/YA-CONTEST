@@ -39,10 +39,12 @@ public static class Locator
 
     /// <summary>
     /// Distanza come la calcolano i robot IARU Regione 1: formula sferica sui centri dei quadrati,
-    /// 111,2 km per grado, troncata all'intero e +1.
+    /// 111,2 km per grado, troncata all'intero e +1 (VHF Handbook 11.01, §9.10.1). Si usa il centro del quadrato a
+    /// 6 caratteri anche se il locatore ne ha 8.
     /// </summary>
     public static int IaruKm(string a, string b)
     {
+        a = a.Length > 6 ? a[..6] : a; b = b.Length > 6 ? b[..6] : b;
         var (lo1, la1) = Center(a); var (lo2, la2) = Center(b);
         double deg = Rad2Deg(Math.Acos(Math.Clamp(
             Math.Sin(Deg2Rad(la1)) * Math.Sin(Deg2Rad(la2)) +

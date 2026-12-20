@@ -3,8 +3,8 @@
  "name": "IARU R1 50/70 MHz MGM",
  "cabrillo": "IARU-R1-MGM",
  "sponsor": "IARU R1",
- "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf",
- "rulesVersion": "VHF Handbook 10.03 · verificato sul regolamento ufficiale il 2026-12-19",
+ "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/12/IARU-VHF-11.01.pdf",
+ "rulesVersion": "IARU R1 VHF Handbook V 11.01 (dicembre 2026), cap. 9 pp. 65–70, EDI cap. 15 pp. 78–86; regole contest invariate rispetto alla 10.03; verificato il 2026-12-20",
  "when": "50 MHz 3° sab. aprile, 70 MHz 3° sab. maggio",
  "modes": [
   "FT8",

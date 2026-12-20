@@ -74,8 +74,9 @@ public static class EdiWriter
         var items = q.RcvdExch.Select(x => x.Trim().ToUpperInvariant()).Where(x => x.Length > 0).ToList();
         string rst = q.RcvdRst;
         if (items.Count > 0 && (items[0] == rst || (rst.Length == 0 && IsRst(items[0])))) { rst = items[0]; items.RemoveAt(0); }
-        string wwl = items.FirstOrDefault(x => (x.Length == 6 || x.Length == 4) && Locator.IsValid(x)) ?? "";
+        string wwl = items.FirstOrDefault(x => (x.Length == 6 || x.Length == 4 || x.Length == 8) && Locator.IsValid(x)) ?? "";
         if (wwl.Length > 0) items.Remove(wwl);
+        if (wwl.Length == 8) wwl = wwl[..6];   // EDI: il campo WWL ha 4 o 6 caratteri (VHF Handbook 11.01, cap. 15)
         string nr = items.FirstOrDefault(x => x.All(char.IsDigit)) ?? "";
         if (nr.Length > 0) items.Remove(nr);
         return (rst, nr, string.Join(" ", items), wwl);
@@ -84,6 +85,9 @@ public static class EdiWriter
     static bool IsRst(string s) => s.Length is 2 or 3 && s[0] >= '1' && s[0] <= '5' && char.IsDigit(s[1]);
 
     static string Nr(string s) => s.Length == 0 ? "" : int.TryParse(s, out var n) ? n.ToString(n > 999 ? "0000" : "000", CultureInfo.InvariantCulture) : s;
+
+    /// <summary>Scambio ricevuto: al più 6 caratteri nel record QSO (VHF Handbook 11.01, §15).</summary>
+    static string Max6(string s) => s.Length > 6 ? s[..6] : s;
 
     static string Ascii(string s)
     {
@@ -126,7 +130,7 @@ public static class EdiWriter
                 q.TimeUtc.ToString("yyMMdd", CultureInfo.InvariantCulture), q.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture),
                 err ? "ERROR" : q.Call.ToUpperInvariant(), err ? "" : ModeCode(q.Mode).ToString(CultureInfo.InvariantCulture),
                 err ? "" : q.SentRst, q.SentNr > 0 ? q.SentNr.ToString(q.SentNr > 999 ? "0000" : "000", CultureInfo.InvariantCulture) : "",
-                err ? "" : rst, err ? "" : Nr(nr), err ? "" : Ascii(exch), err ? "" : wwl,
+                err ? "" : rst, err ? "" : Nr(nr), err ? "" : Max6(Ascii(exch)), err ? "" : wwl,
                 p.ToString(CultureInfo.InvariantCulture), nE, nW, nD, q.IsDupe ? "D" : "",
             }));
         }
@@ -141,7 +145,7 @@ public static class EdiWriter
         L("TName=" + o.TName);
         L("TDate=" + start.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + ";" + end.ToString("yyyyMMdd", CultureInfo.InvariantCulture));
         L("PCall=" + me.Call.ToUpperInvariant());
-        L("PWWLo=" + me.Locator.ToUpperInvariant());
+        L("PWWLo=" + (me.Locator.Length > 6 ? me.Locator[..6] : me.Locator).ToUpperInvariant());
         L("PExch=" + o.PExch);
         L("PAdr1=" + o.PAdr1);
         L("PAdr2=" + o.PAdr2);

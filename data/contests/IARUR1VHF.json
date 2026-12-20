@@ -3,8 +3,8 @@
  "name": "IARU R1 50/70/145 MHz e UHF/µW (CW/SSB)",
  "cabrillo": "IARU-R1-VHF",
  "sponsor": "IARU R1",
- "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf",
- "rulesVersion": "VHF Handbook 10.03 (regole GC 2023, pp. 66-71) · riverificato sul regolamento ufficiale il 2026-12-20",
+ "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/12/IARU-VHF-11.01.pdf",
+ "rulesVersion": "IARU R1 VHF Handbook V 11.01 (dicembre 2026), cap. 9 pp. 65–70, EDI cap. 15 pp. 78–86; regole contest invariate rispetto alla 10.03; verificato il 2026-12-20",
  "when": "50 MHz 3° sab. giugno, 70 MHz 3° sab. luglio, 145 MHz 1° sab. settembre, UHF 1° sab. ottobre, 14:00–14:00Z",
  "modes": [
   "CW",

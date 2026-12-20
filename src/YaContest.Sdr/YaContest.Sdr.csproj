@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ricezione SDR opzionale per il CW: SDRplay (API 3.x caricata a runtime, non distribuita), canale CW dall'IQ,
+       diversity con l'audio della radio, transverter. -->
+  <PropertyGroup>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <RootNamespace>YaContest.Sdr</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YaContest.Sdr.Tests" />
+  </ItemGroup>
+</Project>

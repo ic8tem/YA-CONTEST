@@ -17,6 +17,8 @@ public sealed record Band(string Name, double LowKHz, double HighKHz, string Cab
         new("33cm", 902000, 928000, "902"), new("23cm", 1240000, 1300000, "1.2G"),
         new("13cm", 2300000, 2450000, "2.3G"), new("9cm", 3300000, 3500000, "3.4G"), new("6cm", 5650000, 5925000, "5.7G"),
         new("3cm", 10000000, 10500000, "10G"), new("1.2cm", 24000000, 24250000, "24G"), new("6mm", 47000000, 47200000, "47G"),
+        new("4mm", 75500000, 81500000, "75G"), new("2.5mm", 122250000, 123000000, "122G"), new("2mm", 134000000, 149000000, "134G"),
+        new("1.2mm", 241000000, 250000000, "241G"),
     };
 
     public static Band? FromKHz(double khz) => All.FirstOrDefault(b => khz >= b.LowKHz && khz <= b.HighKHz);
@@ -105,4 +107,6 @@ public sealed class StationInfo
     public string IotaRef { get; set; } = "";
     /// <summary>Sigla del club e numero di socio per i contest di club (es. "INORC 123", "MF 456").</summary>
     public string MemberNr { get; set; } = "";
+    /// <summary>Anno della prima licenza dell'operatore (EUHFC: si inviano le ultime due cifre); 0 = non indicato.</summary>
+    public int LicenseYear { get; set; }
 }

@@ -124,6 +124,26 @@ public class ScoringTests
         Assert.Equal(0, ii.Points); Assert.Equal(0, ii.Mults);
     }
 
+    [Fact] public void Holyland_punti_e_moltiplicatori()
+    {
+        var e = new ScoringEngine(Def("HOLYLAND"), new StationInfo { Call = "IC8TEM" }, Cty);
+        var r = e.Score(new[] { Q("4X1AB", "20", Mode.CW, "599", "F15RH"), Q("4X1AB", "20", Mode.SSB, "59", "F15RH"), Q("4Z5CD", "40", Mode.CW, "599", "G12AB"),
+                                Q("I2XYZ", "20", Mode.CW, "599", "001"), Q("DL1ABC", "20", Mode.CW, "599", "002"), Q("K1AR", "20", Mode.CW, "599", "003"),
+                                Q("DL1ABC/MM", "15", Mode.CW, "599", "004") });
+        Assert.Equal(8 + 8 + 8 + 1 + 2 + 4 + 4, r.Points);
+        // Area per banda (F15RH su 20 una volta sola anche in due modi, G12AB su 40) + DXCC per banda (4X, I, DL, K su 20; 4X su 40); /MM nessuno
+        Assert.Equal(2 + 5, r.Mults);
+    }
+
+    [Fact] public void Vermont_bassa_potenza_fino_a_150_W()
+    {
+        var e = new ScoringEngine(Def("QP_VT"), new StationInfo { Call = "IC8TEM", PowerW = 150 }, Cty);
+        var hi = new ScoringEngine(Def("QP_VT"), new StationInfo { Call = "IC8TEM", PowerW = 151 }, Cty);
+        var log = new[] { Q("W1ABC", "20", Mode.CW, "599", "WAS"), Q("W1ABC", "20", Mode.SSB, "59", "WAS") };
+        Assert.True(hi.Score(log).Score > 0);
+        Assert.Equal(hi.Score(log).Score * 3 / 2, e.Score(log).Score);
+    }
+
     [Fact] public void BartgHf_CountryPlusAreasPerBand()
     {
         var e = new ScoringEngine(Def("BARTGHF"), new StationInfo { Call = "IK8ABC" }, Cty);

@@ -3,15 +3,14 @@
  "name": "World Wide Holyland DX Contest",
  "cabrillo": "HOLYLAND",
  "sponsor": "IARC (Israel Amateur Radio Club)",
- "rulesUrl": "https://www.iarc.org",
- "rulesVersion": "DA VERIFICARE · iarc.org non è stato leggibile (pagina di verifica anti-bot che finisce in 404); definizione minima, punti e moltiplicatori da controllare sul regolamento",
+ "rulesUrl": "https://tools.iarc.org/wwhc/#/rules",
+ "rulesVersion": "WWHC 2027 (16-17 aprile 2027), letto il 2026-12-20",
  "when": "terzo weekend completo di aprile, 24 ore da sabato 21:00 UTC (dai bollettini IARC)",
  "modes": [
   "CW",
   "SSB"
  ],
  "bands": [
-  "160",
   "80",
   "40",
   "20",
@@ -23,6 +22,11 @@
   "4X": {
    "countries": [
     "4X"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
    ]
   }
  },
@@ -46,7 +50,7 @@
    {
     "id": "sq",
     "kind": "text",
-    "label": "Quadrato Holyland"
+    "label": "Area Holyland (es. F15RH)"
    }
   ],
   "*": [
@@ -65,25 +69,78 @@
  "points": [
   {
    "when": {
-    "rel": "any"
+    "his": "MM"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "4X",
+    "his": "4X"
    },
    "points": 1
+  },
+  {
+   "when": {
+    "my": "4X",
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "4X"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "his": "4X"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
   }
  ],
  "mults": [
   {
    "id": "sq",
    "source": "rcvd:sq",
-   "per": "bandmode",
-   "label": "Quadrato Holyland",
+   "per": "band",
+   "label": "Area Holyland",
    "when": {
     "his": "4X"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC",
+   "when": {
+    "his": "!MM"
    }
   }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "DA VERIFICARE: regolamento non letto. Dai bollettini IARC: tutti lavorano tutti (anche DX-DX dal 2023), ma i DX prendono più punti con 4X/4Z; le stazioni israeliane passano il loro quadrato Holyland (elenco sul sito IARC), le altre RST + progressivo; moltiplicatori i quadrati Holyland. Qui ogni QSO vale 1 punto e i quadrati contano per banda e modo: correggi punti, moltiplicatori e nome Cabrillo quando il regolamento sarà disponibile.",
+ "notes": "Regolamento WWHC 2027. Punti per chi non è 4X: 8 con 4X/4Z, 4 con un altro continente, 2 con lo stesso continente, 1 con il proprio paese; per le stazioni 4X: 8 con i DX, 2 con l'Asia, 1 fra 4X. Le /MM valgono 4 punti e non sono moltiplicatori. Moltiplicatori: le Area Holyland (5 caratteri, es. F15RH) una volta per banda a prescindere dal modo, più i paesi DXCC per banda. Le stazioni 4X passano la propria Area, le altre RST + progressivo. Bande 80–10 m.",
  "rules": {
   "source": "WWHC - World Wide Holyland Contest rules (edizione 16-17 aprile 2027), https://tools.iarc.org/wwhc/#/rules, verificato il 2026-12-20",
   "timing": {

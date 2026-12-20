@@ -46,6 +46,9 @@ public sealed class ContestDefinition
     /// <remarks>Anche: qsosTimesPointsTimesMults (Volta RTTY: QSO validi × somma dei punti × moltiplicatori);
     /// sumBandPointsTimesMults (AGCW QRP/QRP-Party: somma per banda di punti della banda × moltiplicatori della banda).</remarks>
     public string Score { get; set; } = "pointsTimesMults";
+    /// <summary>Limiti delle classi di potenza per <see cref="PowerScoreFactor"/>: QRP fino a QrpMaxW, LOW fino a LowPowerMaxW.</summary>
+    public double QrpMaxW { get; set; } = 5;
+    public double LowPowerMaxW { get; set; } = 100;
     /// <summary>Fattore finale in base alla mia potenza (Stew Perry): "LOW" → 1.5, "QRP" → 3.</summary>
     public Dictionary<string, double> PowerScoreFactor { get; set; } = new();
     public QtcRule? Qtc { get; set; }

@@ -71,3 +71,12 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **KCJ/KCJTOP**: la zona 25 esclusa per i JA non è nel regolamento; JA CL è >5–50 W.
 - **IARU 70 MHz**: locatore di 4 caratteri solo a 50 MHz (note corrette).
 - **HELVETIA, INC, HEMUS144**: solo regolamenti vecchi.
+
+## Corretti (2026-12-20)
+- HOLYLAND: punti, moltiplicatori (Area per banda + DXCC per banda), /MM, bande 80–10.
+- EUHFC: scambio con l'anno della prima licenza (nuovo campo della stazione, token `licyear`), rulesUrl.
+- ALPEADRIA: bande (2 m e da 70 cm in su, comprese quelle oltre 47 GHz), sponsor.
+- IAC: modi (niente FM). NSARA: formato del log. ARRL160: KL7, KH0–KH9, KP1–KP5 come W/VE.
+- QP_VT: bassa potenza fino a 150 W (nuovi campi `qrpMaxW`/`lowPowerMaxW` della definizione).
+- IARU 70 MHz: locatore di 4 caratteri solo a 50 MHz. ARI4080: rulesUrl.
+- Bande millimetriche aggiunte al programma: 4mm (75G), 2.5mm (122G), 2mm (134G), 1.2mm (241G).

@@ -73,6 +73,7 @@ public sealed class StationDialog : FormDialog
 {
     readonly Settings _s;
     readonly TextBox _call, _loc, _sec, _prov, _asc, _member, _iota, _ant;
+    readonly NumericUpDown _licYear;
     readonly NumericUpDown _cq, _itu, _pwr;
     const string None = "—";
     public StationDialog(Settings s, YaContest.Core.Geo.CtyDat? cty = null) : base("Stazione", 640, 640)
@@ -109,6 +110,7 @@ public sealed class StationDialog : FormDialog
         _prov = Row("Provincia", Tb(st.Province, true), "Sigla della provincia da cui operi (es. NA): ARI DX, 40/80, contest italiani.");
         _asc = Row("Codice ASC Sezione ARI", Tb(st.AriAsc, true), "Es. C08. Va nel campo LOCATION per ARI Sezioni e 40/80; vuoto = non socio (NM).");
         _member = Row("Club e numero socio", Tb(st.MemberNr, true), "Per i contest di club (es. INORC 123, MF 456); vuoto = progressivo.");
+        _licYear = Row("Anno della prima licenza", Num(st.LicenseYear, 0, 2100), "Per l'EU HF Championship (si inviano le ultime due cifre); 0 = non indicato.");
         _iota = Row("Riferimento IOTA", Tb(st.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
         _pwr = Row("Potenza (W)", Num(st.PowerW, 0, 2000));
         _ant = Row("Antenna", Tb(st.Antenna));
@@ -122,7 +124,7 @@ public sealed class StationDialog : FormDialog
         st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0);
         // nominativo cambiato e zone lasciate com'erano: si ricalcolano da cty.dat (es. I2ABC → EA8/I2ABC)
         st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
-        st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
+        st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.LicenseYear = (int)(_licYear.Value ?? 0); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? "";
         st.Country = ""; st.Continent = "";
         _s.Save();

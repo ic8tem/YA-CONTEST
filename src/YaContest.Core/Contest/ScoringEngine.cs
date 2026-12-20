@@ -668,7 +668,7 @@ public sealed class ScoringEngine
 
     double PowerFactor()
     {
-        string cls = Me.PowerW <= 5 ? "QRP" : Me.PowerW <= 100 ? "LOW" : "HIGH";
+        string cls = Me.PowerW <= Def.QrpMaxW ? "QRP" : Me.PowerW <= Def.LowPowerMaxW ? "LOW" : "HIGH";
         return Def.PowerScoreFactor.TryGetValue(cls, out var f) ? f : 1;
     }
 
@@ -820,6 +820,7 @@ public sealed class ScoringEngine
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
                 "memberOpt" => Me.MemberNr,                                   // numero socio solo se c'è (AGCW HNYC)
                 "memberNm" => Me.MemberNr.Length > 0 ? Me.MemberNr : "NM",   // numero socio o NM (HSC, AGCW QRP-Contest)
+                "licyear" => Me.LicenseYear > 0 ? (Me.LicenseYear % 100).ToString("00") : "",   // EUHFC: anno della prima licenza
                 "name" => Me.Name,                                            // nome (AGCW Handtastenparty, YL-CW-Party)
                 // continente (CQMM: + M socio CWJF, Q QRP, Y YL, C multi-op, scritti in "Club e numero socio")
                 "continent" => Me.Continent.ToUpperInvariant() + (Me.MemberNr is "M" or "Q" or "Y" or "C" ? Me.MemberNr : ""),

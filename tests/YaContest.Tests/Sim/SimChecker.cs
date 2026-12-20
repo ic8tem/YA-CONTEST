@@ -50,7 +50,7 @@ public static class SimChecker
         ["CATEGORY-OVERLAY"] = new[] { "CLASSIC", "ROOKIE", "TB-WIRES", "YOUTH", "NOVICE-TECH", "YL" },
     };
     static readonly HashSet<string> VhfDesignators = new(StringComparer.OrdinalIgnoreCase) { "50", "70", "144", "222", "432", "902", "1.2G", "2.3G", "3.4G", "5.7G", "10G", "24G", "47G", "75G", "122G", "134G", "241G", "LIGHT" };
-    static readonly HashSet<string> EdiBands = new() { "50 MHz", "70 MHz", "145 MHz", "435 MHz", "1,3 GHz", "2,3 GHz", "3,4 GHz", "5,7 GHz", "10 GHz", "24 GHz", "47 GHz", "76 GHz", "120 GHz", "144 GHz", "248 GHz" };
+    static readonly HashSet<string> EdiBands = new() { "50 MHz", "70 MHz", "145 MHz", "435 MHz", "1,3 GHz", "2,3 GHz", "3,4 GHz", "5,7 GHz", "10 GHz", "24 GHz", "47 GHz", "76 GHz", "122 GHz", "134 GHz", "248 GHz" };
 
     /// <summary>Categoria come la compone l'app (AppServices.Category) dall'impostazione predefinita "SINGLE-OP ALL HIGH".</summary>
     public static ContestCategory AppCategory(ContestDefinition def)

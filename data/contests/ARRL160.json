@@ -13,7 +13,22 @@
   "W/VE": {
    "countries": [
     "K",
-    "VE"
+    "VE",
+    "KL",
+    "KH0",
+    "KH1",
+    "KH2",
+    "KH3",
+    "KH4",
+    "KH5",
+    "KH6",
+    "KH7K",
+    "KH8",
+    "KH9",
+    "KP1",
+    "KP2",
+    "KP4",
+    "KP5"
    ]
   }
  },
@@ -232,5 +247,6 @@
    "format": "cabrillo",
    "notes": "Entro 7 giorni dalla fine (23:59 UTC). Log cartaceo: ARRL, 225 Main St, Newington CT 06111, USA. Fine del contest alle 15:59 UTC della domenica."
   }
- }
+ },
+ "notes": " Alaska, Hawaii e i possedimenti USA (KL7, KH0–KH9, KP1–KP5) sono sezioni ARRL: contano come W/VE."
 }

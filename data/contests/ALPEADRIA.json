@@ -2,7 +2,7 @@
  "id": "ALPEADRIA",
  "name": "Alpe Adria VHF / UHF-SHF",
  "cabrillo": "ALPEADRIA",
- "sponsor": "",
+ "sponsor": "ARI, ÖVSV, HRS, ZRS",
  "rulesUrl": "https://contest.ari.it/regolamenti.php",
  "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
  "when": "VHF 1° dom. agosto 06–13:59Z; UHF 3° dom. giugno 07–14:59Z",
@@ -12,8 +12,6 @@
   "FM"
  ],
  "bands": [
-  "6",
-  "4",
   "2",
   "70cm",
   "23cm",
@@ -21,7 +19,12 @@
   "9cm",
   "6cm",
   "3cm",
-  "1.2cm"
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
  ],
  "dupe": "band",
  "sent": {

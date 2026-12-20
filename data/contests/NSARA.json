@@ -76,8 +76,8 @@
   }
  ],
  "score": "pointsTimesMults",
- "logFormat": "adif",
- "notes": "Solo 80 m, due sessioni di 4 ore. Scambio: le stazioni della Nuova Scozia RS(T) + contea (sigla nel campo Provincia), le altre RS(T) + numero progressivo. 1 punto per QSO; la stessa stazione vale una volta per modo (fonia, CW, digitale). Moltiplicatori: le 18 contee della Nuova Scozia (elenco ns_counties: nome senza spazi, es. CAPEBRETON), una volta per modo. Bonus (da aggiungere a mano, dopo la moltiplicazione): 10 punti per ogni stazione rover/field day lavorata in ogni modo; 100 punti alle stazioni portatili per ogni contea da cui operano. Il regolamento non dice se valgono i QSO tra due stazioni fuori dalla Nuova Scozia: il programma li conta 0. Log su carta, email o file di testo a VE1PJS entro 30 giorni (nessun formato Cabrillo previsto).",
+ "logFormat": "cabrillo",
+ "notes": "Solo 80 m, due sessioni di 4 ore. Scambio: le stazioni della Nuova Scozia RS(T) + contea (sigla nel campo Provincia), le altre RS(T) + numero progressivo. 1 punto per QSO; la stessa stazione vale una volta per modo (fonia, CW, digitale). Moltiplicatori: le 18 contee della Nuova Scozia (elenco ns_counties: nome senza spazi, es. CAPEBRETON), una volta per modo. Bonus (da aggiungere a mano, dopo la moltiplicazione): 10 punti per ogni stazione rover/field day lavorata in ogni modo; 100 punti alle stazioni portatili per ogni contea da cui operano. Il regolamento non dice se valgono i QSO tra due stazioni fuori dalla Nuova Scozia: il programma li conta 0. Log su carta, email o file di testo a VE1PJS entro 30 giorni (nessun formato Cabrillo previsto). Il regolamento chiede il log su carta, nel testo dell'e-mail o come file ASCII/foglio di calcolo: si può mandare il Cabrillo esportato (è testo).",
  "rules": {
   "source": "https://qsl.net/n/nsara/nsara-contest-rules/ (NSARA Contest, regolamento aggiornato al 16 febbraio 2026), verificato il 2026-12-20",
   "timing": {

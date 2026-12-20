@@ -55,7 +55,7 @@ public static class EdiWriter
     static readonly Dictionary<string, string> PBand = new(StringComparer.OrdinalIgnoreCase)
     {
         ["6"] = "50 MHz", ["4"] = "70 MHz", ["2"] = "145 MHz", ["70cm"] = "435 MHz", ["23cm"] = "1,3 GHz", ["13cm"] = "2,3 GHz",
-        ["9cm"] = "3,4 GHz", ["6cm"] = "5,7 GHz", ["3cm"] = "10 GHz", ["1.2cm"] = "24 GHz", ["6mm"] = "47 GHz",
+        ["9cm"] = "3,4 GHz", ["6cm"] = "5,7 GHz", ["3cm"] = "10 GHz", ["1.2cm"] = "24 GHz", ["6mm"] = "47 GHz", ["4mm"] = "76 GHz", ["2.5mm"] = "122 GHz", ["2mm"] = "134 GHz", ["1.2mm"] = "248 GHz",
     };
 
     public static string PBandName(string band) => PBand.TryGetValue(band, out var b) ? b : band;

@@ -189,12 +189,12 @@ public class ScoringTests_Ovest
         Assert.Equal(60, r2.Score);
     }
 
-    [Fact] public void Holyland_ProvisionalDefinition()
+    [Fact] public void Holyland_regolamento_2027()
     {
         var r = new ScoringEngine(Def("HOLYLAND"), new StationInfo { Call = "IK8ABC" }, Cty)
             .Score(new[] { Q("4X1AB", "20", Mode.CW, "599", "H15"), Q("DL1ABC", "20", Mode.CW, "599", "001") });
-        Assert.Equal(2, r.Score);
-        Assert.StartsWith("DA VERIFICARE", Def("HOLYLAND").RulesVersion);
+        Assert.Equal((8 + 2) * (1 + 2), r.Score);   // Area H15 + paesi 4X e DL
+        Assert.DoesNotContain("DA VERIFICARE", Def("HOLYLAND").RulesVersion);
     }
 
     [Fact] public void Iaru70_KilometresPlusOne()

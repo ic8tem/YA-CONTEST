@@ -9,7 +9,6 @@
  "modes": [
   "CW",
   "SSB",
-  "FM",
   "DIGI"
  ],
  "bands": [
@@ -127,7 +126,7 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato. Distanza calcolata come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali.",
+ "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato. Distanza calcolata come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali. Regolamento 2027: SSB e CW su tutte le bande; digitali (JT6M, MSK144, FSK441) solo a 50 MHz; FM non prevista.",
  "rules": {
   "source": "I.A.C. - Italian Activity Contest 2027, regolamento ARI, https://www.ari.it/contest-vhf-up/iac/8943.html (annulla e sostituisce i precedenti), verificato il 2026-12-20",
   "timing": {

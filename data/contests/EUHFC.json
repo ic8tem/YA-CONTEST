@@ -3,7 +3,7 @@
  "name": "European HF Championship",
  "cabrillo": "EUHFC",
  "sponsor": "SRJ",
- "rulesUrl": "",
+ "rulesUrl": "https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf",
  "rulesVersion": "DA VERIFICARE (sito non raggiungibile il 2026-12-19)",
  "when": "primo sabato di agosto, 12:00–23:59Z",
  "modes": [
@@ -22,7 +22,7 @@
  "sent": {
   "*": [
    "rst",
-   "text:YY"
+   "licyear"
   ]
  },
  "rcvd": {
@@ -55,7 +55,7 @@
    "label": "Anno"
   }
  ],
- "notes": "Regole ricostruite a memoria: da verificare.",
+ "notes": " Scambio: RS(T) + ultime due cifre dell'anno della prima licenza dell'operatore (Impostazioni › Stazione › Anno della prima licenza). Regolamento ufficiale aggiornato al 30.6.2026.",
  "stationTypes": {
   "EU": {
    "continents": [

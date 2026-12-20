@@ -150,6 +150,16 @@ public class DataTests
     // ---------- Locatori ----------
 
     [Fact]
+    public void LocatorDatabase_ricerca_inversa()
+    {
+        var db = new LocatorDatabase();
+        db.LoadVhfCsv("\"IK0ABC\";\"JN61FW\"\n\"IK0XYZ\";\"JN61AA\"\n\"S51ZO\";\"JN76TO\"\n");
+        Assert.Equal(new[] { "IK0ABC", "IK0XYZ" }, db.CallsInLocator("jn61"));
+        Assert.Equal(new[] { "IK0ABC" }, db.CallsInLocator("JN61FW"));
+        Assert.Empty(db.CallsInLocator("JN6"));
+    }
+
+    [Fact]
     public void LocatorDatabase_PriorityConflictAndCleaning()
     {
         var db = new LocatorDatabase();

@@ -317,6 +317,17 @@ public sealed partial class AppServices : IDisposable
         catch { return ""; }
     }
 
+    /// <summary>Ricerca inversa per locatore (VHF): prima i nominativi del log in quel quadrato, poi le banche dati.</summary>
+    public List<string> CallsInLocator(string prefix, int max = 24)
+    {
+        var p = prefix.Trim().ToUpperInvariant();
+        var res = new List<string>();
+        var s = _w.Session;
+        if (s != null) lock (s.Log) res.AddRange(s.Log.Where(q => q.RcvdExch.Any(e => e != null && e.StartsWith(p, StringComparison.OrdinalIgnoreCase) && YaContest.Core.Geo.Locator.IsValid(e))).Select(q => q.Call));
+        if (!NoDb) lock (_locLock) res.AddRange(_locators.CallsInLocator(p, max));
+        return res.Distinct(StringComparer.OrdinalIgnoreCase).Take(max).ToList();
+    }
+
     /// <summary>Il nominativo è nei database (MASTER.SCP/Master.dta); null se non ce n'è uno caricato o il contest li vieta.</summary>
     public bool? KnowsCall(string call)
     {

@@ -800,6 +800,7 @@ public sealed partial class MainWindow : Window
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
             tb.TextChanged += (_, _) => OnExchangeChanged();
+            if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
             _exchPanel.Children.Add(Labeled(f.Label.Length > 0 ? f.Label : f.Id, tb));
         }

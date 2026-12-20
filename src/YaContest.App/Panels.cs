@@ -17,7 +17,8 @@ namespace YaContest.App;
 public sealed class CheckPanel : UserControl
 {
     readonly MainWindow _w;
-    readonly WrapPanel _scp = new(), _n1 = new(), _log = new();
+    readonly WrapPanel _scp = new(), _n1 = new(), _log = new(), _inLoc = new();
+    readonly TextBlock _inLocTitle = Ui.Text("", 11, true, "YaMuted");
     readonly TextBlock _hist = Ui.Text("", 13, false, "YaText", true);
 
     public CheckPanel(MainWindow w)
@@ -28,6 +29,7 @@ public sealed class CheckPanel : UserControl
         sp.Children.Add(Ui.Text("N+1 (ordinati per errore tipico del modo)", 11, true, "YaMuted")); sp.Children.Add(_n1);
         sp.Children.Add(Ui.Text("Nel log", 11, true, "YaMuted")); sp.Children.Add(_log);
         sp.Children.Add(Ui.Text("Call history / locatore", 11, true, "YaMuted")); sp.Children.Add(_hist);
+        sp.Children.Add(_inLocTitle); sp.Children.Add(_inLoc);
         Content = Ui.Panel("Check partial", new ScrollViewer { Content = sp }, manualChapter: 5);
     }
 
@@ -79,6 +81,18 @@ public sealed class CheckPanel : UserControl
         else set.Add(p);
         set.RemoveWhere(i => i < 0 || i >= len);
         return set;
+    }
+
+    /// <summary>VHF: stazioni note nel quadrato che si sta scrivendo nel campo locatore (ricerca inversa, come QARTest).</summary>
+    public void UpdateLocator(string loc)
+    {
+        _inLoc.Children.Clear(); _inLocTitle.Text = "";
+        var l = loc.Trim().ToUpperInvariant();
+        if (l.Length < 4) return;
+        var svc = _w.Services;
+        var calls = svc?.CallsInLocator(l) ?? new List<string>();
+        _inLocTitle.Text = calls.Count > 0 ? $"Stazioni note in {l}" : $"Nessuna stazione nota in {l}";
+        foreach (var c in calls) _inLoc.Children.Add(Call(c, svc!.CallStatus(c), false));
     }
 
     public void Update(string frag)

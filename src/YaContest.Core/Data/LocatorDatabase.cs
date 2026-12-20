@@ -178,5 +178,14 @@ public sealed class LocatorDatabase
     }
 
     /// <summary>Nominativi con più quadrati (4 car.) diversi tra le fonti.</summary>
+    /// <summary>Ricerca inversa (VHF): nominativi con un locatore che comincia con <paramref name="prefix"/> (almeno 4 caratteri).</summary>
+    public List<string> CallsInLocator(string prefix, int max = 30)
+    {
+        prefix = prefix.Trim().ToUpperInvariant();
+        if (prefix.Length < 4) return new();
+        return _db.Where(kv => kv.Value.Any(c => c.Locator.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+                  .Select(kv => kv.Key).OrderBy(c => c).Take(max).ToList();
+    }
+
     public IEnumerable<string> Conflicts() => _db.Where(kv => kv.Value.Select(x => x.Locator.Substring(0, 4)).Distinct().Count() > 1).Select(kv => kv.Key);
 }

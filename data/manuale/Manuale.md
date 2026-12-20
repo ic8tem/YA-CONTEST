@@ -1009,7 +1009,58 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | Interfaccia | Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License) |
 | Idee per l'RTTY | MMTTY (AFC, ATC, cascata), 2Tone di G3YYD (raised cosine, mute di un tono, Repeat Match) |
 | Messaggi vocali | come WavPTT |
+| Modulo VHF | chat ON4KST e aircraft scatter da NBMODES-IC8TEM (GPL-3, IC8TEM); formato del protocollo ON4KST da KST4Contest di DO5AMF (GPL-3); formato UDP di AirScout di DL2ALF; terreno Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Ispirazione | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Regole dei contest | dai regolamenti ufficiali degli organizzatori |
 
 **Aiuto › Informazioni e crediti** mostra versione e crediti dentro il programma.
+
+## 20. Modulo VHF: chat ON4KST e aircraft scatter
+
+Il modulo VHF è un secondo programma, **YA-CONTEST-VHF**, pensato per un secondo schermo durante i contest VHF/UHF. Si installa insieme a YA-CONTEST (nel menu Start: «YA-CONTEST VHF») ma parte solo se YA-CONTEST è già avviato: altrimenti un avviso e si chiude. Così il programma principale resta leggero.
+
+> NOTA: Il collegamento fra i due programmi è locale (127.0.0.1, porta 12071). Si attiva in **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (acceso di serie).
+
+### Cosa prende da YA-CONTEST
+
+- il tuo nominativo e il tuo locatore, il contest e le sue bande;
+- il log: chi hai già collegato e su quali bande;
+- la banda della radio;
+- il nominativo che stai scrivendo nel campo: se è nella chat, diventa la stazione scelta.
+
+Dal modulo puoi mandare a YA-CONTEST il nominativo scelto (**Metti nel campo**, o doppio clic sull'utente) e far girare il rotore verso di lui (**Gira il rotore**).
+
+### Chat ON4KST
+
+Serve un account su on4kst.org (nominativo e password). Scrivili in **Impostazioni…** del modulo; la password viaggia in chiaro, quindi usane una solo per la chat. La stanza si sceglie da sola in base alla banda (50/70 MHz, 144/432 MHz, microonde…) oppure a mano.
+
+- A sinistra i messaggi: in arancione quelli per te, in giallo quelli della stazione scelta, in grigio i tuoi.
+- A destra gli utenti con locatore, distanza IARU in km, azimut, prossima finestra di aircraft scatter (✈) e bande già collegate. In **verde** chi è da collegare sulla banda attuale, in **grigio** chi hai già collegato; in corsivo chi è assente. **Nascondi già collegati** li toglie dall'elenco.
+- **Invio** manda il messaggio; con **Diretto alla stazione scelta** diventa un «/cq NOMINATIVO …» per lei sola.
+
+> ATTENZIONE: Il modulo non scrive mai in chat da solo: ogni messaggio parte da te.
+
+### Aircraft scatter
+
+Scelta una stazione, il modulo cerca gli aerei che nei prossimi 15 minuti passano sopra l'orizzonte radio di entrambi, vicino al percorso (corridoio di 25 km). Per ognuno mostra l'inizio, la durata, il volo, il livello di volo, la distanza dal percorso e l'elevazione vista da te e dal DX. In viola le finestre aperte adesso, in rosso quelle che si aprono entro 3 minuti. **Testo AS in chat** prepara un messaggio con la prossima finestra, da rileggere e inviare.
+
+Le fonti degli aerei, provate in quest'ordine:
+
+| Fonte | Cosa serve |
+|---|---|
+| server VRS (Virtual Radar Server) | indirizzo, utente e password; **Importa il file .feed di AirScout** li legge dal file che usi già con AirScout |
+| airplanes.live | una chiave API (oggi i piani sono a pagamento) |
+| adsb.fi | niente: dati aperti, solo per uso personale |
+| OpenSky | client_id e client_secret del tuo account; le richieste consumano crediti giornalieri |
+
+Le credenziali restano nel file `modulo-vhf.json` del tuo profilo, su questo computer: non finiscono nei log né nei file di diagnosi.
+
+### AirScout
+
+Se usi AirScout di DL2ALF, attiva il suo server nelle opzioni di AirScout (UDP, porta 9872): il modulo gli chiede il percorso verso la stazione scelta e mostra gli aerei più vicini con il loro «potenziale» (100 = utile adesso, 50 = può diventarlo). **Mostra in AirScout** apre il percorso nella sua mappa. Se AirScout non risponde per 30 secondi, il modulo usa il calcolo interno.
+
+### Terreno (Copernicus)
+
+Senza AirScout il modulo può controllare anche la visibilità ottica sul terreno, tua e del DX verso l'aereo, con il modello digitale Copernicus (GLO-90, circa 90 m; GLO-30 a richiesta). Le tessere si scaricano solo se attivi **Scarica il terreno Copernicus** e solo lungo il percorso; restano nella cartella `dem` del profilo. In **Impostazioni…** scegli anche l'altezza della tua antenna e il fattore k (4/3 di serie).
+
+> NOTA: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

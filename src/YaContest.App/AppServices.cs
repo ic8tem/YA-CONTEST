@@ -956,6 +956,7 @@ public sealed class AppServices : IDisposable
                         Contest = s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, Category = Category(), ClaimedScore = s.Score.Score,
                         CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
                         Location = CabrilloLocation(),
+                        ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
                         TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO"),
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")

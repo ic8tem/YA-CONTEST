@@ -1,128 +1,129 @@
 {
-  "id": "ARIDX",
-  "name": "ARI International DX",
-  "cabrillo": "ARI-DX",
-  "sponsor": "ARI",
-  "rulesUrl": "https://www.ari.it",
-  "rulesVersion": "Cabrillo e scambio confermati da qsl.net/contest_ari/cabrillo_ita.html (2026-12-19); punti e moltiplicatori da verificare sul regolamento",
-  "when": "primo weekend completo di maggio, 24 h",
-  "modes": [
-    "CW",
-    "SSB",
-    "RTTY"
+ "id": "ARIDX",
+ "name": "ARI International DX",
+ "cabrillo": "ARI-DX",
+ "sponsor": "ARI",
+ "rulesUrl": "https://contest.ari.it/hf_web/index_hf.php",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale per stranieri (PDF fornito dall'utente) il 2026-12-20; per gli italiani vale il regolamento in italiano",
+ "when": "primo weekend completo di maggio, sabato 1200Z – domenica 1159Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "IT": [
+   "rst",
+   "province"
   ],
-  "dupe": "bandmode",
-  "stationTypes": {
-    "IT": {
-      "countries": [
-        "I",
-        "IS",
-        "IG9",
-        "IT9"
-      ]
-    }
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "IT": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia",
+    "list": "it_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "IT",
+    "my": "IT"
+   },
+   "points": 0
   },
-  "sent": {
-    "IT": [
-      "rst",
-      "province"
-    ],
-    "*": [
-      "rst",
-      "serial"
-    ]
+  {
+   "when": {
+    "his": "IT"
+   },
+   "points": 10
   },
-  "rcvd": {
-    "IT": [
-      {
-        "id": "rst",
-        "kind": "rst",
-        "label": "RST"
-      },
-      {
-        "id": "prov",
-        "kind": "province",
-        "label": "Provincia",
-        "list": "it_prov"
-      }
-    ],
-    "*": [
-      {
-        "id": "rst",
-        "kind": "rst",
-        "label": "RST"
-      },
-      {
-        "id": "nr",
-        "kind": "serial",
-        "label": "Nr"
-      }
-    ]
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 0
   },
-  "points": [
-    {
-      "when": {
-        "his": "IT",
-        "my": "IT"
-      },
-      "points": 0
-    },
-    {
-      "when": {
-        "his": "IT"
-      },
-      "points": 10
-    },
-    {
-      "when": {
-        "rel": "sameCountry"
-      },
-      "points": 0
-    },
-    {
-      "when": {
-        "rel": "sameContinent"
-      },
-      "points": 1
-    },
-    {
-      "when": {
-        "rel": "otherContinent"
-      },
-      "points": 3
-    }
-  ],
-  "mults": [
-    {
-      "id": "prov",
-      "source": "rcvd:prov",
-      "per": "band",
-      "label": "Provincia",
-      "when": {
-        "his": "IT"
-      }
-    },
-    {
-      "id": "dxcc",
-      "source": "dxcc",
-      "per": "band",
-      "label": "DXCC",
-      "exclude": [
-        "I",
-        "IS"
-      ],
-      "when": {
-        "his": "!IT"
-      }
-    }
-  ],
-  "bands": [
-    "160",
-    "80",
-    "40",
-    "20",
-    "15",
-    "10"
-  ],
-  "notes": "CONTEST: ARI-DX. Categorie ammesse: SINGLE-OP CW, SINGLE-OP SSB, SINGLE-OP RTTY, SINGLE-OP MIXED, MULTI-ONE, CHECKLOG (niente ASSISTED/OVERLAY/CLUB). Nel SOAPBOX indicare la Sezione ARI di appartenenza. Riga QSO: freq modo data ora call rst scambio call rst scambio (es. QSO: 14200 PH 2004-05-01 0711 RL3A 59 891 IK2HKT 59 BG)."
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia",
+   "when": {
+    "his": "IT"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "DXCC/WAE",
+   "exclude": [
+    "I",
+    "IS",
+    "IT9",
+    "IG9"
+   ],
+   "when": {
+    "his": "!IT"
+   }
+  }
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "notes": "Tutti con tutti, tranne QSO tra stazioni italiane. Scambio: italiani RST + sigla provincia (107 province); gli altri RST + progressivo da 001 (unico per tutto il contest; separato per banda solo multi-multi). Punti: stesso paese 0 (vale per il moltiplicatore), stesso continente 1, altro continente 3, con stazioni italiane (I, IS, IT9) 10. Una stazione per banda in CW, SSB e RTTY; solo il primo QSO conta come moltiplicatore. Moltiplicatori per banda: province italiane + paesi DXCC e lista WAE (esclusi I, IS, IT9). Punteggio = somma punti × somma moltiplicatori. Log Cabrillo (CONTEST: ARI-DX) su contest.ari.it entro 6 giorni."
 }

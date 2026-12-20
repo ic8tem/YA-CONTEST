@@ -32,6 +32,8 @@ public sealed class CabrilloOptions
     public List<string> Soapbox { get; set; } = new();
     /// <summary>Scrive la colonna "transmitter id" (0/1) per le categorie MULTI-TWO.</summary>
     public bool TransmitterId { get; set; }
+    /// <summary>Codici modo diversi da quelli standard, chiesti da un contest (es. BARTG PSK63: "PSK" → "PS").</summary>
+    public Dictionary<string, string> ModeCodes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>Righe di testata in più, specifiche del contest (es. CATEGORY-DXPEDITION per RSGB-IOTA).</summary>
     public List<KeyValuePair<string, string>> ExtraHeaders { get; set; } = new();
     /// <summary>Sopra 30 MHz scrive la frequenza in kHz invece della banda (50, 144, 432, 1.2G...).</summary>
@@ -128,7 +130,7 @@ public static class CabrilloWriter
         foreach (var (q, s, r) in rows)
         {
             sb.Append("QSO: ").Append(FreqField(q.FreqKHz, q.Band, o.ExactVhfFrequency).PadLeft(5)).Append(' ')
-              .Append(ModeCode(q.Mode)).Append(' ')
+              .Append(o.ModeCodes.TryGetValue(q.Mode.ToString(), out var mc) ? mc : ModeCode(q.Mode)).Append(' ')
               .Append(q.TimeUtc.ToString("yyyy-MM-dd HHmm", CultureInfo.InvariantCulture)).Append(' ');
             sb.Append(q.Station.Length > 0 ? q.Station.ToUpperInvariant().PadRight(wcall) : mycall).Append(' ');
             for (int i = 0; i < ns; i++) sb.Append((i < s.Count ? s[i] : "-").PadRight(ws[i])).Append(' ');

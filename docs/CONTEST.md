@@ -5,7 +5,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | Codice Cabrillo | Contest | Modi | Regole | File |
 |---|---|---|---|---|
 | `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
-| `ARI-DX` | ARI International DX | CW/SSB/RTTY | nome e scambio verificati, punti da verificare | `ARIDX.json` |
+| `ARI-DX` | ARI International DX | CW/SSB/RTTY | verificate (regolamento 2026 per stranieri) | `ARIDX.json` |
 | `9A-DX` | 9A DX Contest | CW/SSB | verificate | `9ADX.json` |
 | `AADX-CW` | All Asian DX CW | CW | verificate | `AADXCW.json` |
 | `AADX-SSB` | All Asian DX Phone | SSB | verificate | `AADXSSB.json` |

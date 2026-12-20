@@ -101,6 +101,24 @@ public class ScoringTests
         Assert.Equal(3 + 5, r.Mults);   // prefissi SA: PY2 su 20 e su 40, LU1 su 15; DXCC una volta: I, DL, PY, LU, K
     }
 
+    [Fact] public void AriDx_DxStation()
+    {
+        var e = new ScoringEngine(Def("ARIDX"), new StationInfo { Call = "DL1ABC" }, Cty);
+        var r = e.Score(new[] { Q("I8ABC", "20", Mode.CW, "599", "NA"), Q("I8ABC", "20", Mode.SSB, "59", "NA"), Q("DL2XYZ", "20", Mode.CW, "599", "001"),
+                                Q("F5ABC", "20", Mode.CW, "599", "002"), Q("K1AR", "40", Mode.CW, "599", "003"), Q("IT9ABC", "40", Mode.CW, "599", "PA") });
+        Assert.Equal(10 + 10 + 0 + 1 + 3 + 10, r.Points);
+        Assert.Equal(1 + 2 + 1 + 1, r.Mults);   // NA su 20 una volta; DL e F su 20; K e PA su 40
+    }
+
+    [Fact] public void AriDx_ItalianStation()
+    {
+        var e = new ScoringEngine(Def("ARIDX"), new StationInfo { Call = "IC8TEM", Province = "NA" }, Cty);
+        Assert.Equal("599 NA", e.SentExchange(1, Mode.CW));   // l'italiano passa la provincia, non il progressivo
+        var r = e.Score(new[] { Q("DL1ABC", "20", Mode.CW, "599", "001"), Q("F5ABC", "20", Mode.CW, "599", "002"), Q("K1AR", "20", Mode.CW, "599", "003"), Q("K1AR", "40", Mode.CW, "599", "004") });
+        Assert.Equal(1 + 1 + 3 + 3, r.Points);
+        Assert.Equal(3 + 1, r.Mults);   // paesi DXCC per banda: DL, F, K su 20; K su 40
+    }
+
     [Fact] public void Wpx_LowBandDoubling()
     {
         var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);

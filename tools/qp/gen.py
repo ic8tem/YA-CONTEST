@@ -1,6 +1,7 @@
+import os
 # Genera data/contests/QP_*.json e data/lists/qp_*.csv dalle configurazioni in cfg_*.py
 import json, os, sys, glob, importlib.util, re
-ROOT = '/home/user/ya-contest'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 import os
 # cartella di lavoro con i testi scaricati dai siti ufficiali (YA_QP_WORK per cambiarla)
 QP = os.environ.get('YA_QP_WORK', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work'))

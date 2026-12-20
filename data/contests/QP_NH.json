@@ -1,0 +1,138 @@
+{
+ "id": "QP_NH",
+ "name": "New Hampshire QSO Party (NHQP)",
+ "cabrillo": "NH-QSO-PARTY",
+ "sponsor": "W1WQM (Wireless Society of Southern Maine / NH QSO Party)",
+ "rulesUrl": "https://w1wqm.org/wp-content/uploads/2026/08/NHQP_Rules.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend di settembre: 16:00Z sabato – 04:00Z domenica e 12:00Z – 22:00Z domenica (2026: 19–20 settembre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(BEL|CAR|CHE|COO|GRA|HIL|MER|ROC|STR|SUL)$",
+   "myStates": [
+    "NH"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_nh"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "ctyIn",
+   "label": "Contea NH",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 3 lettere (NH), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo; 80–10 m senza WARC. Fuori NH: moltiplicatori le 10 contee per banda (massimo 50). Stazioni NH: contee, stati, province e fino a 10 DXCC, una volta sola (tetto dei DXCC non modellato). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori NH non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili che cambiano contea. Log su w1wqm.org entro il 1° ottobre (N1MM+ preferito). Nome Cabrillo non indicato: nome standard WWROF."
+}

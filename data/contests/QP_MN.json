@@ -1,0 +1,121 @@
+{
+ "id": "QP_MN",
+ "name": "Minnesota QSO Party (MNQP)",
+ "cabrillo": "MN-QSO-PARTY",
+ "sponsor": "Minnesota Wireless Association (W0AA)",
+ "rulesUrl": "https://www.w0aa.org/wp-content/docs/mnqp/MNQP_Contest_Rules.pdf",
+ "rulesVersion": "Rev 30 (13-08-2024), regolamento in vigore sul sito · verificato il 2026-12-20",
+ "when": "primo sabato di febbraio, 14:00Z – 23:59Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(AIT|ANO|BEC|BEL|BEN|BIG|BLU|BRO|CAS|CHP|CHS|CLA|CLE|COO|COT|CRL|CRO|CRV|DAK|DOD|DOU|FAI|FIL|FRE|GOO|GRA|HEN|HOU|HUB|ISA|ITA|JAC|KIT|KNB|KND|KOO|LAC|LAK|LES|LIN|LKW|LYO|MAH|MCL|MEE|MIL|MOR|MOW|MRS|MRT|MUR|NIC|NOB|NOR|OLM|OTT|PEN|PIN|PIP|POL|POP|RAM|RDL|RDW|REN|RIC|ROC|ROS|SCO|SHE|SIB|STE|STL|STR|STV|SWI|TOD|TRA|WAB|WAD|WAT|WIL|WIN|WRI|WSC|WSH|YEL)$",
+   "myStates": [
+    "MN"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "name",
+   "province"
+  ],
+  "W/VE": [
+   "name",
+   "state"
+  ],
+  "*": [
+   "name"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_mn"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: nome + contea a 3 lettere (MN), nome + stato/provincia (W/VE), solo il nome (DX: il corrispondente registra \"DX\"). 2 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo; 160–10 m senza WARC. Fuori MN si lavorano solo stazioni MN; moltiplicatori le 87 contee, una volta sola. Stazioni MN: contee + 49 stati + DC + 13 province + 1 DX. Non modellati: mobili/rover che cambiano contea (si rilavorano; firmano es. W0AA/DAK). Log Cabrillo su mnqp.contesting.com entro 14 giorni. Nome Cabrillo non indicato: nome standard WWROF."
+}

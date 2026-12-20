@@ -1,0 +1,234 @@
+{
+ "id": "QP_AC",
+ "name": "Atlantic Canada QSO Party (ACQP)",
+ "cabrillo": "AC-QSO-PARTY",
+ "sponsor": "Atlantic Canada QSO Party (acqp.ca)",
+ "rulesUrl": "https://www.acqp.ca/rules/",
+ "rulesVersion": "2026 (regole B-V26.0.1) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "prima domenica di giugno, 14:00Z – 01:00Z (2027: 6 giugno)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(NBALB|NBCAR|NBCHA|NBGLO|NBKEN|NBKGS|NBMAD|NBNOR|NBQNS|NBRES|NBSJC|NBSUN|NBVIC|NBWES|NBYOR|NLASJ|NLBMT|NLBTC|NLGFW|NLHCB|NLLGB|NLLNN|NLNDL|NLNSA|NLSCB|NLSGS|NSANP|NSATG|NSCBR|NSCMB|NSCOL|NSDIG|NSGUY|NSHNT|NSHRM|NSINV|NSKGS|NSLUN|NSPIC|NSQNS|NSRIC|NSSHL|NSVIC|NSYAR|PEKGS|PEPRN|PEQNS)$",
+   "myStates": [
+    "NL",
+    "PE",
+    "NB",
+    "NS"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Prov./Stato/DX",
+    "list": "qp_ac"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea/divisione",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NT|NU|NV|NY|OH|OK|ON|OR|PA|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato NL/PE/NB/NS",
+   "source": "dxcc",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "bonus_ve1rac",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VE1RAC$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_ve9rac",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VE9RAC$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_vy2rac",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VY2RAC$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_vo1rac",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VO1RAC$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_vo2rac",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VO2RAC$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_ve0cnm",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VE0CNM$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_ve0mma",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VE0MMA$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_vo1acq",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VO1ACQ$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_ve9acq",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VE9ACQ$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_va1acq",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VA1ACQ$",
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + provincia e contea/divisione a 5 lettere (NL, PE, NB, NS), provincia/stato (W/VE), \"DX\". 1 punto per QSO in ogni modo; niente digitali; ogni stazione una volta per banda e modo. Fuori dalla regione si lavorano solo stazioni atlantiche; moltiplicatori le 47 contee/divisioni per banda. Stazioni atlantiche: 13 province + 50 stati (DC = MD) per banda (la propria provincia con la prima stazione atlantica: il regolamento dice per banda e modo, qui per banda e una sola provincia \"di casa\", approssimazione); le contee e i DX non sono moltiplicatori. Bonus 5 punti una volta per banda e modo con le stazioni RAC e club (VE1RAC, VE9RAC, VY2RAC, VO1RAC, VO2RAC, VE0CNM, VE0MMA, VO1ACQ, VE9ACQ, VA1ACQ: \"VEOCNM\" nel regolamento letto come VE0CNM). Non modellati: mobili/portatili che cambiano contea, confini di contea. Log Cabrillo AC-QSO-PARTY entro 10 giorni su acqp.ca/logs."
+}

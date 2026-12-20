@@ -1,0 +1,130 @@
+{
+ "id": "QP_QC",
+ "name": "Québec QSO Party (QCQP)",
+ "cabrillo": "QC-QSO-PARTY",
+ "sponsor": "Club Radio Amateur de l'Outaouais (CRAO)",
+ "rulesUrl": "https://quebecqsoparty.org/rules-quebec-qso-party/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "domenica del terzo weekend completo di aprile, 13:00Z – 24:00Z (2026: 19 aprile)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ATE|BSA|CAS|CDQ|CND|ETE|GIM|LDE|LNS|LVL|MAU|MEE|MTL|NDQ|OTS|QUE|SLS)$",
+   "myStates": [
+    "QC"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Regione/Prov./Stato/DX",
+    "list": "qp_qc"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Regione QC",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Prov./Stato",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + regione amministrativa a 3 lettere (VE2), provincia, stato o \"DX\" (gli altri). 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo. Fuori dal Québec si lavorano solo stazioni VE2. Moltiplicatori per banda: le 17 regioni per tutti; le stazioni VE2 anche province, stati e 1 DX per banda. Dal 2026 nessuna stazione bonus. Non modellati: mobili che cambiano regione (si rilavorano), confini di regione, bonus 300 punti per regione dei mobili. Log Cabrillo entro 14 giorni. Nome Cabrillo non indicato (sigla QCQP): QC-QSO-PARTY, DA VERIFICARE."
+}

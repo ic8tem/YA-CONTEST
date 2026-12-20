@@ -1,0 +1,172 @@
+{
+ "id": "QP_SC",
+ "name": "South Carolina QSO Party (SCQP)",
+ "cabrillo": "SC-QSO-PARTY",
+ "sponsor": "Columbia Amateur Radio Club (con Swamp Fox Contest Group e YCARS)",
+ "rulesUrl": "https://scqso.com/wp-content/uploads/2026/02/SCQPRULES2024_0126.pdf",
+ "rulesVersion": "rev. 2.2.26 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "quarto sabato di febbraio, 15:00Z – 01:59Z (2026: 28 febbraio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ABBE|AIKE|ALLE|ANDE|BAMB|BARN|BEAU|BERK|CHAR|CHES|CHFD|CHOU|CKEE|CLRN|COLL|DARL|DILL|DORC|EDGE|FAIR|FLOR|GEOR|GRWD|GVIL|HAMP|HORR|JASP|KERS|LAUR|LEXI|LNCS|MARI|MARL|MCOR|NEWB|OCON|ORNG|PICK|RICH|SALU|SPAR|SUMT|UNIO|WILL|YORK|LEE)$",
+   "myStates": [
+    "SC"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_sc"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH",
+     "DIG"
+    ],
+    "my": "IN",
+    "his": "!IN"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH",
+     "DIG"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato SC",
+   "source": "dxcc",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "bonus_w4cae",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^W4CAE$",
+   "bonusPoints": 350,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_ww4sf",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^WW4SF$",
+   "bonusPoints": 250,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_k4ytz",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^K4YTZ$",
+   "bonusPoints": 250,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea a 4 lettere (SC), stato (DC compreso), provincia, \"DX\" (non il paese). Fuori SC: 2 punti per QSO con stazioni SC in ogni modo; stazioni SC: 2 punti con altre SC, 4 con le altre. Tutti i digitali (RTTY, PSK, FT8/FT4) sono un solo modo; ogni stazione una volta per banda e modo. Moltiplicatori per banda e modo: fuori SC le 46 contee; stazioni SC contee + stati (SC con la prima contea, DC compreso) + province; i DX valgono solo punti. Bonus dopo i moltiplicatori, una volta per banda e modo: W4CAE 350, WW4SF 250, K4YTZ 250. I QSO tra stazioni fuori SC non valgono. Non modellati: mobili/expedition che cambiano contea (si rilavorano), moltiplicatori delle contee attivate dai mobili SC, confini di contea. Log Cabrillo SC-QSO-PARTY entro 14 giorni."
+}

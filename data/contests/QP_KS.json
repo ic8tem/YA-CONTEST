@@ -1,0 +1,152 @@
+{
+ "id": "QP_KS",
+ "name": "Kansas QSO Party (KSQP)",
+ "cabrillo": "KS-QSO-PARTY",
+ "sponsor": "Kansas QSO Party (Santa Fe Trail ARC e sponsor)",
+ "rulesUrl": "https://ksqsoparty.org/rules/KSQPRules2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo weekend di agosto: 14:00Z sabato – 02:00Z domenica e 14:00Z – 20:00Z domenica (2026: 29–30 agosto)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ALL|AND|ATC|BAR|BOU|BRO|BRT|BUT|CHE|CHS|CHT|CHY|CLK|CLO|CLY|COF|COM|COW|CRA|DEC|DIC|DON|DOU|EDW|ELK|ELL|ELS|FIN|FOR|FRA|GEA|GLY|GOV|GRE|GRM|GRT|GRY|HAM|HAS|HOG|HPR|HVY|JAC|JEF|JEW|JOH|KEA|KIN|KIO|LAB|LAN|LCN|LEA|LIN|LOG|LYO|MCP|MEA|MGY|MIA|MIT|MOR|MRN|MSH|MTN|NEM|NEO|NES|NOR|OSA|OSB|OTT|PAW|PHI|POT|PRA|RAW|REN|REP|RIC|RIL|ROO|RSL|RUS|SAL|SCO|SED|SEW|SHA|SHE|SMI|SMN|STA|STE|STN|SUM|THO|TRE|WAB|WAL|WAS|WIC|WIL|WOO|WYA)$",
+   "myStates": [
+    "KS"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ks"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato KS",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  },
+  {
+   "id": "bonus_ks0ks",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^KS0KS$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea a 3 lettere (KS), stato/provincia o \"DX\". 2 punti in fonia, 3 in CW e RTTY; ogni stazione una volta per banda e modo (FT4/FT8 hanno una classifica separata senza moltiplicatori: non modellata). 80–10 m e 6 m. Moltiplicatori una volta sola: fuori KS le 105 contee; stazioni KS 50 stati (KS con la prima contea) + 13 province + 1 DX (massimo 64). Bonus 100 punti una volta sola per KS0KS, dopo i moltiplicatori. Fuori KS si lavorano solo stazioni KS. Non modellati: mobili/rover che cambiano contea, confini di contea, stazioni 1×1 (solo premi). Log su ksqp.contesting.com entro il 1° ottobre. Nome Cabrillo non indicato: nome standard WWROF."
+}

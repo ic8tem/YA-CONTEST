@@ -20,7 +20,20 @@ namespace YaContest.App;
 public sealed class VWaterfall : Control
 {
     /// <summary>Larghezze mostrate con la rotella (Hz): 0 = tutta la banda audio 0–3000 Hz.</summary>
-    public static readonly int[] Spans = { 0, 1000, 700, 500, 350 };
+    /// <summary>Larghezze con la rotella (Hz). SDR: 0 = tutta la banda 0–3000 Hz, poi zoom. Scheda audio: la radio
+    /// ha già filtrato (500 Hz tipici in RTTY), quindi al più 600 Hz centrati sulla coppia.</summary>
+    public static readonly int[] SpansSdr = { 0, 1000, 700, 500, 350 };
+    public static readonly int[] SpansAudio = { 600, 500, 350 };
+    /// <summary>Audio da un SDR (banda larga): spettro largo possibile. Falso con scheda audio o audio LAN della radio.</summary>
+    public bool WideSource { get; private set; }
+    int[] Spans => WideSource ? SpansSdr : SpansAudio;
+
+    /// <summary>Sorgente e larghezza salvata per quella sorgente (fuori elenco = la prima: 0–3000 Hz per l'SDR, 600 Hz per l'audio).</summary>
+    public void SetSource(bool wide, int savedSpan)
+    {
+        WideSource = wide;
+        SetSpan(Array.IndexOf(Spans, savedSpan) >= 0 ? savedSpan : Spans[0]);
+    }
     const int Rows = 300;
     const float UnitsPerDb = 2.5f;
 
@@ -32,7 +45,7 @@ public sealed class VWaterfall : Control
     public double AfcAudioHz { get; set; } = double.NaN;
     public double SnrDb { get; set; } = double.NaN;
     public bool Reversed { get; set; }
-    public int SpanHz { get; private set; }
+    public int SpanHz { get; private set; } = 600;
     /// <summary>Luminosità e contrasto 0..100 (Ctrl+rotella, Maiusc+rotella).</summary>
     public double Brightness { get; set; } = 50;
     public double Contrast { get; set; } = 50;

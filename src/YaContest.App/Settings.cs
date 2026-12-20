@@ -79,7 +79,9 @@ public sealed class Settings
     public string FontUi { get; set; } = "Inter";
     public string FontMono { get; set; } = "Roboto Mono";
     public int FontScale { get; set; } = 100;          // % di tutta la finestra  // Repeat Match (2Tone): parole ripetute combinate, tra { }          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
-    public int RttyWfSpan { get; set; }                // larghezza della cascata RTTY (0 = 0–3000 Hz)
+    public int RttyWfSpan { get; set; }                // vecchia larghezza unica della cascata RTTY: non più usata
+    public int RttyWfSpanAudio { get; set; } = 600;    // larghezza con scheda audio / audio LAN (600, 500, 350 Hz)
+    public int RttyWfSpanSdr { get; set; }             // larghezza con un SDR (0 = 0–3000 Hz, poi 1000…350)
     public int RttyWfBrightness { get; set; } = 50;
     public int RttyWfContrast { get; set; } = 50;
     public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio

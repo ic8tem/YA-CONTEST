@@ -217,8 +217,12 @@ public sealed class DigitalPanel : UserControl
         dp.SizeChanged += (_, e) => { Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150); RttyWaterfall.Height = Math.Clamp(e.NewSize.Height * 0.30, 56, 96); };   // RTTY: poco spazio, il testo conta di più
         // RTTY: spettro e cascata verticale (stile MMTTY/IonoTTY), mai orizzontale
         RttyWaterfall.Height = 80; RttyWaterfall.IsVisible = false; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
-        RttyWaterfall.Brightness = w.Settings.RttyWfBrightness; RttyWaterfall.Contrast = w.Settings.RttyWfContrast; RttyWaterfall.SetSpan(w.Settings.RttyWfSpan);
-        RttyWaterfall.ViewChanged += () => { w.Settings.RttyWfBrightness = (int)RttyWaterfall.Brightness; w.Settings.RttyWfContrast = (int)RttyWaterfall.Contrast; w.Settings.RttyWfSpan = RttyWaterfall.SpanHz; };
+        RttyWaterfall.Brightness = w.Settings.RttyWfBrightness; RttyWaterfall.Contrast = w.Settings.RttyWfContrast; RttyWaterfall.SetSource(false, w.Settings.RttyWfSpanAudio);
+        RttyWaterfall.ViewChanged += () =>
+        {
+            w.Settings.RttyWfBrightness = (int)RttyWaterfall.Brightness; w.Settings.RttyWfContrast = (int)RttyWaterfall.Contrast;
+            if (RttyWaterfall.WideSource) w.Settings.RttyWfSpanSdr = RttyWaterfall.SpanHz; else w.Settings.RttyWfSpanAudio = RttyWaterfall.SpanHz;
+        };
         DockPanel.SetDock(RttyWaterfall, Dock.Top); dp.Children.Add(RttyWaterfall);
         dp.Children.Add(_scroll);
         Content = Ui.Panel("Testo ricevuto", dp, right);

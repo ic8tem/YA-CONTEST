@@ -1265,7 +1265,11 @@ public sealed partial class AppServices : IDisposable
             var vw = _w.Digital.RttyWaterfall;
             var eng0 = _rtty;
             double shift = _s.RttyShift;
-            vw.BinHz = eng0.SampleRate / 2048.0; vw.ResetHistory();
+            vw.BinHz = eng0.SampleRate / 2048.0;
+            // scheda audio o audio LAN della radio: già filtrato, al più 600 Hz attorno alla coppia; lo spettro largo
+            // servirà con un SDR (ricezione via TCI, non ancora presente: oggi la sorgente è sempre «audio»)
+            const bool wideSource = false;
+            vw.SetSource(wideSource, wideSource ? _s.RttyWfSpanSdr : _s.RttyWfSpanAudio);
             var bins = new float[1024];
             _rttyRetune = hz =>
             {

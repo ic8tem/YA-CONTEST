@@ -177,3 +177,35 @@ Provati e scartati: soglia che segue il QSB con un picco locale (peggio in tutti
 apre la soglia), `UnlockedWidth` 55 Hz (un carattere spurio all'inizio dei test esistenti), `WidthFactor` 1,2–1,5
 (più sensibile a 0 dB ma peggio con le stazioni a velocità diverse), `ThresholdFactor` 0,4/0,5 (nessun guadagno
 netto).
+
+## Idee di 2Tone misurate (20 dicembre 2026)
+
+`--rtty-ab` (solo A e B, C non cambia), 3 semi, CER %. Filtro dei toni **raised cosine** (Nyquist, −6 dB =
+baud, come 2Tone) al posto della somma mobile su un bit (`--rtty-flags afc,uos,rc`):
+
+| scenario | A somma mobile | A raised cosine | B somma mobile | B raised cosine |
+|---|---:|---:|---:|---:|
+| awgn +3 dB | 9,1 | 5,6 | 11,7 | 9,0 |
+| awgn −9 dB | 21,0 | 26,2 | 20,7 | 26,0 |
+| CCIR poor +6 dB | 19,5 | 26,1 | 16,4 | 25,8 |
+| flutter 10 Hz +10 dB | 24,9 | 31,8 | 10,5 | 17,7 |
+| fuori sintonia +40 Hz | 11,0 | 6,1 | 12,4 | 12,2 |
+| deriva 60 Hz | 8,2 | 5,3 | 13,2 | 11,5 |
+| QRM RTTY +250 Hz, 10 dB più forte | 5,9 | 0,6 | 13,3 | 13,2 |
+| QRM RTTY +120 Hz, stesso livello | 4,9 | 2,4 | 9,7 | 9,9 |
+| QRM CW +60 Hz | 3,7 | 6,9 | 15,0 | 21,1 |
+| 50 Bd 170 Hz | 7,7 | 5,3 | 11,1 | 12,5 |
+| 45,45 Bd 200 Hz | 5,7 | 4,3 | 11,6 | 12,6 |
+| **media (19 scenari)** | **16,1** | **15,4** | **17,5** | **18,8** |
+
+Adottato **solo sul decoder A** (`RttyFlags.RcFilter`, di serie nell'applicazione); B resta con la somma
+mobile, che regge meglio flutter e fading. Il profilo **Spread** di 2Tone (filtro largo 2×baud con roll-off
+0,5, bit letto in due metà sommate in modo non coerente, o le due cose separate) è stato provato e **non**
+adottato: peggiora A e B anche su CCIR e flutter (es. flutter B 10,5 → 14,5–16,0 %), dove il decoder B
+(ATC + timing bayesiano) fa già meglio.
+
+**Repeat Match** (`src/YaContest.Rtty/RepeatMatch.cs`, prova in `tests/.../RepeatMatchTests.cs`): parole
+ripetute sommate bit per bit con gli LLR del decoder A, LLR limitati a ±5 (A arriva a ±30 anche quando
+sbaglia, all'aggancio), copia = stessa lunghezza e più di metà dei caratteri uguali, con due sole copie
+nessuna parola nuova. A −6 e −9 dB su 12 semi: 12 proposte giuste (tutte correzioni di un errore di A),
+1 sbagliata.

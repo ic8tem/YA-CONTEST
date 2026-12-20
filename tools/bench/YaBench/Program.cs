@@ -36,6 +36,7 @@ sealed class Options
     public double? WidthFactor, UnlockedWidth, Threshold, Search, MinSnr, UnlockPause;
     public bool NoTrack, Verbose;
     public bool RttyScp;                       // decoder C con una lista di nominativi (MASTER.SCP sintetico)
+    public bool RttyAb;                        // solo i decoder A e B (C non cambia ed è il più lento)
 
     public static Options Parse(string[] a)
     {
@@ -54,6 +55,7 @@ sealed class Options
                 case "--threads": o.Threads = int.Parse(Next()); break;
                 case "--csv": o.Csv = Next(); break;
                 case "--only": o.Only = Next(); break;
+                case "--rtty-ab": o.RttyAb = true; break;
                 case "--rtty-flags":
                     o.RttyFlags = RttyFlags.None;
                     foreach (var f in Next().Split(',', StringSplitOptions.RemoveEmptyEntries))
@@ -61,6 +63,7 @@ sealed class Options
                         {
                             "afc" => RttyFlags.Afc, "uos" => RttyFlags.UnshiftOnSpace, "nosq" => RttyFlags.NoSquelch,
                             "lowcpu" => RttyFlags.DeepLowCpu, "none" => RttyFlags.None,
+                            "noatc" => RttyFlags.NoAtc, "rc" => RttyFlags.RcFilter,
                             _ => throw new ArgumentException("flag sconosciuto: " + f),
                         };
                     break;
@@ -93,7 +96,7 @@ sealed class Options
 
     public static void Usage() => Console.WriteLine(
 @"YaBench [rtty|cw|all] [--quick] [--seeds N] [--threads N] [--only TESTO] [--csv FILE]
-        [--rtty-flags afc,uos,nosq,lowcpu|none]
+        [--rtty-flags afc,uos,nosq,lowcpu,noatc,rc|none] [--rtty-ab]
         [--cw-width-factor X] [--cw-unlocked-width HZ] [--cw-threshold X] [--cw-search HZ]
         [--cw-min-snr X] [--cw-unlock-pause MS] [--cw-notrack] [--rtty-scp] [-v]");
 }
@@ -402,7 +405,7 @@ static class RttyBench
         var copy = new[] { new StringBuilder(), new StringBuilder(), new StringBuilder() };
         int shown;
         string? scp = o.RttyScp ? ScpFile(reference, seed) : null;
-        using (var e = new RttyEngine(Fs, Mark, Mark + sc.Shift, sc.Baud, RttyDecoders.All, flags | RttyFlags.DeepInline))
+        using (var e = new RttyEngine(Fs, Mark, Mark + sc.Shift, sc.Baud, o.RttyAb ? RttyDecoders.A | RttyDecoders.B : RttyDecoders.All, flags | RttyFlags.DeepInline))
         {
             if (scp != null) e.SetCallsignList(scp);
             var buf = new RttyChar[4096];

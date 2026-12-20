@@ -73,6 +73,8 @@ YARTTY_API const char *YARTTY_CALL yartty_deep_info(void);
 #define YARTTY_F_NOSQ        8   /* no squelch: print every framed character  */
 #define YARTTY_F_DEEP_LOWCPU 16  /* decoder C: 8 s windows every 2 s (~2 % CPU
                                   * instead of ~15 %), text ~4 s late          */
+#define YARTTY_F_RCFILT     128  /* decoder A: raised cosine tone filter (−6 dB
+                                  * width = baud, as 2Tone) instead of the moving sum */
 #define YARTTY_F_NOATC       64  /* decoders A and B without ATC/per-tone
                                   * levelling: slicer on the raw difference of
                                   * the two tone magnitudes (MMTTY "ATC" off) */
@@ -131,13 +133,15 @@ YARTTY_API void YARTTY_CALL yartty_clear(YarttyDec *h);
  * '\n' come through as received. */
 YARTTY_API int YARTTY_CALL yartty_read(YarttyDec *h, int decoder, char *buf, int bufsize);
 
-/* One decoded character with soft information. 16 bytes, no padding. */
+/* One decoded character with soft information. 36 bytes, no padding. */
 typedef struct {
   int   decoder;     /* YARTTY_ID_A / _B / _C                          */
   int   ch;          /* ASCII: printable, '\r' or '\n'                  */
   float confidence;  /* 0..1: A/B the weakest of its bit decisions,
                       * C the network's probability                     */
   int   code;        /* bits 0..4: the ITA2 code; bit 8: figures shift */
+  float llr[5];      /* A/B: the 5 data bits, first sent first, > 0 =
+                      * mark (1), ≈ ln P(1)/P(0); C: 0 (not given)     */
 } YarttyChar;
 /* Characters of one decoder (YARTTY_ID_*), or of all (-1: A's queue first,
  * then B's, then C's), drained. Returns how many were written to out (≤ max). */

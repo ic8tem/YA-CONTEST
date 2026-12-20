@@ -14,6 +14,7 @@ public struct YarttyChar
     public int Ch;           // ASCII: printable, '\r' or '\n'
     public float Confidence; // 0..1
     public int Code;         // bits 0..4: ITA2 code, bit 8: figures shift
+    public float Llr0, Llr1, Llr2, Llr3, Llr4;   // A/B: data bits, first sent first, > 0 = mark
 }
 
 /// <summary>Decoder status (yartty.h YarttyStatus, 56 bytes; doubles first).</summary>

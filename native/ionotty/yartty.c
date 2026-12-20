@@ -172,6 +172,7 @@ static void ring_put(Ring *r, int dec, const RttyChar *c, int conf255) {
   o->ch = (unsigned char)c->c;
   o->confidence = (float)conf255 / 255.0f;
   o->code = (c->code & 31) | (c->fig ? 256 : 0);
+  for (int k = 0; k < 5; k++) o->llr[k] = c->llr[k];
   r->head = nx;
 }
 
@@ -236,9 +237,13 @@ static int rebuild_locked(YarttyDec *h) {
     p.raw = 1;
     p.rev = (h->flags & YARTTY_F_REVERSE) != 0;
     p.nosq = (h->flags & YARTTY_F_NOSQ) != 0;
+    /* raised cosine tone filter on decoder A only (tools/bench, 20/12/2026: A 16.1 → 15.4 % mean CER, much
+     * better with RTTY QRM next door, off tune, drift, 50 Bd, 200 Hz; B is better with the moving sum) */
+    p.rcfilt = (h->flags & YARTTY_F_RCFILT) ? 1 : 0;
     /* ATC off (MMTTY): no per-tone levelling, decide on mark - space */
     if (h->flags & YARTTY_F_NOATC) { p.ml = 0; p.no_atc = 1; p.sq_llr = 0; }
     if (h->decs & YARTTY_DEC_A) h->dec[0] = rtty_new(&p);
+    p.rcfilt = 0;
     p.ml = 0;
     p.bayes = 1;
     p.sq_llr = 2.0;

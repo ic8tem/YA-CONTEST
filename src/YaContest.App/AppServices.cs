@@ -102,6 +102,7 @@ public sealed partial class AppServices : IDisposable
         };
         _w.Digital.RttyOptionsChanged += () =>
         {
+            if (!_s.RttyRepeatMatch) { _repeat.Reset(); _repeatOut.Clear(); }
             var e = _rtty; if (e == null) return;
             try { e.Configure(e.MarkHz, e.SpaceHz, e.Baud, e.Decoders, RttyFlagsNow() | (e.Flags & RttyFlags.Reverse)); _s.Save(); }
             catch (Exception ex) { _w.Toast("RTTY: " + ex.Message); }
@@ -1204,7 +1205,7 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>Opzioni del motore RTTY: AFC e ATC a scelta (come MMTTY), unshift on space, DeepRTTY leggero se serve.</summary>
-    RttyFlags RttyFlagsNow() => RttyFlags.UnshiftOnSpace
+    RttyFlags RttyFlagsNow() => RttyFlags.UnshiftOnSpace | RttyFlags.RcFilter   // A con il filtro raised cosine (come 2Tone)
         | (_s.RttyAfc ? RttyFlags.Afc : RttyFlags.None)
         | (_s.RttyAtc ? RttyFlags.None : RttyFlags.NoAtc)
         | (DeepLowCpu() ? RttyFlags.DeepLowCpu : RttyFlags.None);
@@ -1325,11 +1326,32 @@ public sealed partial class AppServices : IDisposable
         if (_rtty != null) { Safe(() => _rtty.StopCapture()); Safe(() => _rtty.Dispose()); _rtty = null; }
     }
 
+    // Repeat Match (2Tone): parole ripetute combinate bit per bit con gli LLR di A (o di B, se è B quello mostrato)
+    readonly RepeatMatch _repeat = new();
+    readonly Queue<string> _repeatOut = new();
+
     void OnRttyChar(RttyChar c)
     {
-        if ((int)c.Decoder != (int)_rtty!.Shown((RttyDecoderId)_w.Digital.SelectedDecoder)) return;   // C non attivo (50 Bd, 200 Hz): mostra A
+        var shown = _rtty!.Shown((RttyDecoderId)_w.Digital.SelectedDecoder);
+        var soft = shown == RttyDecoderId.B ? RttyDecoderId.B : RttyDecoderId.A;
+        if (c.Decoder == soft && _s.RttyRepeatMatch && _repeat.Add(c) is { } comb) _repeatOut.Enqueue(comb);
+        if (c.Decoder != shown) return;   // C non attivo (50 Bd, 200 Hz): mostra A
+        // la parola combinata entra tra { } alla fine della parola mostrata, se il decoder mostrato
+        // non ha già ricevuto proprio quella (C, più lento di A, spesso l'ha già giusta)
+        if (c.Ch is ' ' or '\n' or '\r')
+        {
+            if (_shownWord.Length > 0) { _shownRecent.Enqueue(_shownWord.ToString()); if (_shownRecent.Count > 12) _shownRecent.Dequeue(); _shownWord.Clear(); }
+            while (_repeatOut.Count > 0)
+            {
+                var p = _repeatOut.Dequeue();
+                if (!_shownRecent.TakeLast(3).Contains(p)) _rxPending.Append(" {").Append(p).Append('}');
+            }
+        }
+        else _shownWord.Append(char.ToUpperInvariant(c.Ch));
         _rxPending.Append(c.Ch);
     }
+    readonly StringBuilder _shownWord = new();
+    readonly Queue<string> _shownRecent = new();
 
     void PollRtty()
     {

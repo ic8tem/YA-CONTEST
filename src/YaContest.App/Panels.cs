@@ -195,8 +195,10 @@ public sealed class DigitalPanel : UserControl
         };
         right.Children.Add(_wfSpeed);
         // RTTY: AFC e ATC a scelta, come MMTTY
-        foreach (var tb in new[] { _afc, _atc }) { tb.FontSize = 11; tb.IsVisible = false; tb.Padding = new Thickness(8, 2); right.Children.Add(tb); }
-        _afc.IsChecked = w.Settings.RttyAfc; _atc.IsChecked = w.Settings.RttyAtc;
+        foreach (var tb in new[] { _afc, _atc, _rm }) { tb.FontSize = 11; tb.IsVisible = false; tb.Padding = new Thickness(8, 2); right.Children.Add(tb); }
+        _afc.IsChecked = w.Settings.RttyAfc; _atc.IsChecked = w.Settings.RttyAtc; _rm.IsChecked = w.Settings.RttyRepeatMatch;
+        ToolTip.SetTip(_rm, "Repeat Match (come 2Tone): quando una parola si ripete (nominativo, scambio) le copie si sommano bit per bit e la parola combinata compare tra { } se è diversa dall'ultima");
+        _rm.IsCheckedChanged += (_, _) => { w.Settings.RttyRepeatMatch = _rm.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         ToolTip.SetTip(_afc, "AFC: il decodificatore segue il centro della coppia entro ±60 Hz (spento: ±20 Hz)");
         ToolTip.SetTip(_atc, "ATC: livella i due toni, così il fading selettivo (un tono che sparisce) non fa perdere i caratteri");
         _afc.IsCheckedChanged += (_, _) => { w.Settings.RttyAfc = _afc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
@@ -223,7 +225,7 @@ public sealed class DigitalPanel : UserControl
     public HWaterfall Waterfall { get; } = new();
     /// <summary>Spettro e cascata verticale dell'RTTY.</summary>
     public VWaterfall RttyWaterfall { get; } = new();
-    readonly ToggleButton _afc = new() { Content = "AFC" }, _atc = new() { Content = "ATC" };
+    readonly ToggleButton _afc = new() { Content = "AFC" }, _atc = new() { Content = "ATC" }, _rm = new() { Content = "{ }" };
     /// <summary>AFC o ATC cambiati dall'operatore.</summary>
     public event Action? RttyOptionsChanged;
 
@@ -238,7 +240,7 @@ public sealed class DigitalPanel : UserControl
     public void SetCwMode(bool cw, bool rtty = false)
     {
         _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
-        RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty;
+        RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty; _rm.IsVisible = rtty;
         if (!cw) Waterfall.Lines.Clear();
         var want = $"{_w.Settings.CwWaterfallSeconds} s";
         if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
@@ -272,21 +274,29 @@ public sealed class DigitalPanel : UserControl
     void ShowText()
     {
         var t = _buf.ToString();
-        if (_conv.Count == 0) { _text.Inlines?.Clear(); _text.Text = t; return; }
-        // le parole convertite in un altro colore
+        // in colore: le parole convertite col tasto destro e le parole combinate del Repeat Match { }
+        var marks = _conv.Where(c => c.Start + c.Conv.Length <= t.Length).Select(c => (c.Start, Len: c.Conv.Length, Brush: ConvBrush)).ToList();
+        for (int i = t.IndexOf('{'); i >= 0; i = t.IndexOf('{', i + 1))
+        {
+            int j = t.IndexOf('}', i);
+            if (j > i && j - i < 40 && t.IndexOf('\n', i, j - i) < 0) marks.Add((i, j - i + 1, RepeatBrush));
+        }
+        if (marks.Count == 0) { _text.Inlines?.Clear(); _text.Text = t; return; }
         var inl = new InlineCollection();
         int pos = 0;
-        foreach (var c in _conv.OrderBy(c => c.Start))
+        foreach (var m in marks.OrderBy(m => m.Start))
         {
-            if (c.Start < pos || c.Start + c.Conv.Length > t.Length) continue;
-            if (c.Start > pos) inl.Add(new Run(t[pos..c.Start]));
-            inl.Add(new Run(t.Substring(c.Start, c.Conv.Length)) { Foreground = ConvBrush, FontWeight = FontWeight.Bold });
-            pos = c.Start + c.Conv.Length;
+            if (m.Start < pos) continue;
+            if (m.Start > pos) inl.Add(new Run(t[pos..m.Start]));
+            inl.Add(new Run(t.Substring(m.Start, m.Len)) { Foreground = m.Brush, FontWeight = FontWeight.Bold });
+            pos = m.Start + m.Len;
         }
         if (pos < t.Length) inl.Add(new Run(t[pos..]));
         _text.Text = null;
         _text.Inlines = inl;
     }
+
+    static readonly IBrush RepeatBrush = new SolidColorBrush(Color.FromRgb(110, 220, 255));
 
     /// <summary>Parola (senza spazi) sotto il puntatore: inizio e fine nel testo.</summary>
     (int a, int b)? WordAt(PointerEventArgs e)

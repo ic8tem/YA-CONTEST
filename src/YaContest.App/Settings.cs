@@ -65,7 +65,8 @@ public sealed class Settings
     public int RttyMark { get; set; } = 2125;
     public int RttyShift { get; set; } = 170;
     public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
-    public bool RttyAtc { get; set; } = true;          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
+    public bool RttyAtc { get; set; } = true;
+    public bool RttyRepeatMatch { get; set; } = true;  // Repeat Match (2Tone): parole ripetute combinate, tra { }          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
     public int RttyWfSpan { get; set; }                // larghezza della cascata RTTY (0 = 0–3000 Hz)
     public int RttyWfBrightness { get; set; } = 50;
     public int RttyWfContrast { get; set; } = 50;

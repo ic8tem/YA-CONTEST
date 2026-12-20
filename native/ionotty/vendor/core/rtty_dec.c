@@ -31,6 +31,7 @@
 #define RT_HOP      32
 #define RT_TONE_WIN 2
 #define RT_MS_MAX   256
+#define RT_RC_MAX   512   /* raised cosine tone filter: taps */
 #define RT_PEND     24
 
 #define RT_ACQ_RATIO 8.0
@@ -182,6 +183,10 @@ struct RttyDec {
 
   double ph_m, ph_s;
   float mr[RT_MS_MAX], mi[RT_MS_MAX], sr[RT_MS_MAX], si[RT_MS_MAX];
+  /* raised cosine tone filter (prm.rcfilt): taps and doubled rings (no modulo in the dot product) */
+  float rc_h[RT_RC_MAX];
+  float rc_mr[2 * RT_RC_MAX], rc_mi[2 * RT_RC_MAX], rc_sr[2 * RT_RC_MAX], rc_si[2 * RT_RC_MAX];
+  unsigned rc_len, rc_pos;
   unsigned ms_pos;
   double msum_r, msum_i, ssum_r, ssum_i;
   double mpk, spk, k_pk;
@@ -214,6 +219,37 @@ struct RttyDec {
   double llr_ema;      /* running mean |LLR| per character               */
 };
 
+/* Raised cosine (Nyquist) tone filter, as 2Tone's "equalised raised cosine":
+ * symbol rate rs, roll-off beta, span ±span symbols; unity DC gain. With rs = baud
+ * and beta = 1 the −6 dB width is the baud rate and the side lobes are far below the
+ * moving sum's −13 dB, so a strong signal next door leaks much less. */
+static void rc_design(RttyDec *st, double rs, double beta, double span) {
+  const double T = st->rate / rs;
+  int half = (int)ceil(span * T);
+  if (2 * half + 1 > RT_RC_MAX) half = (RT_RC_MAX - 1) / 2;
+  const int n = 2 * half + 1;
+  double sum = 0;
+  for (int k = 0; k < n; k++) {
+    const double t = (k - half) / T;
+    const double sinc = fabs(t) < 1e-9 ? 1.0 : sin(M_PI * t) / (M_PI * t);
+    const double d = 1.0 - (2.0 * beta * t) * (2.0 * beta * t);
+    double c;
+    if (fabs(d) < 1e-6) c = M_PI / 4.0;   /* limit at t = ±1/(2·beta) */
+    else c = cos(M_PI * beta * t) / d;
+    st->rc_h[k] = (float)(sinc * c);
+    sum += st->rc_h[k];
+  }
+  for (int k = 0; k < n; k++) st->rc_h[k] = (float)(st->rc_h[k] / sum);
+  st->rc_len = (unsigned)n;
+}
+
+static double rc_mag(const RttyDec *st, const float *re, const float *im) {
+  const float *h = st->rc_h, *r = re + st->rc_pos, *q = im + st->rc_pos;
+  double a = 0, b = 0;
+  for (unsigned k = 0; k < st->rc_len; k++) { a += h[k] * r[k]; b += h[k] * q[k]; }
+  return sqrt(a * a + b * b);
+}
+
 RttyDec *rtty_new(const RttyParams *p) {
   RttyDec *st = calloc(1, sizeof *st);
   if (!st) return NULL;
@@ -228,6 +264,7 @@ RttyDec *rtty_new(const RttyParams *p) {
     if (ms > RT_MS_MAX) ms = RT_MS_MAX;
     st->ms_len = (unsigned)ms;
   }
+  if (p->rcfilt) rc_design(st, st->baud, 1.0, 2.0);
   const double bin_hz = st->rate / RT_FFT;
   const double lim = st->rate / 2.0 - st->half - RT_TONE_WIN * bin_hz;
   st->capture = p->capture_hz > 0 ? MIND(p->capture_hz, lim) : lim;
@@ -797,8 +834,16 @@ static int process(RttyDec *st, const float *iq, int nframes, Out *op) {
     st->ssum_i += zsi - st->si[p];
     st->mr[p] = zmr; st->mi[p] = zmi; st->sr[p] = zsr; st->si[p] = zsi;
     st->ms_pos = (p + 1) % st->ms_len;
-    const double mag_m = sqrt(st->msum_r * st->msum_r + st->msum_i * st->msum_i) / st->ms_len;
-    const double mag_s = sqrt(st->ssum_r * st->ssum_r + st->ssum_i * st->ssum_i) / st->ms_len;
+    double mag_m = sqrt(st->msum_r * st->msum_r + st->msum_i * st->msum_i) / st->ms_len;
+    double mag_s = sqrt(st->ssum_r * st->ssum_r + st->ssum_i * st->ssum_i) / st->ms_len;
+    if (st->rc_len) {
+      /* raised cosine instead of the moving sum: the newest sample at rc_pos, kept twice */
+      const unsigned N = st->rc_len, q = st->rc_pos = (st->rc_pos + N - 1) % N;
+      st->rc_mr[q] = st->rc_mr[q + N] = zmr; st->rc_mi[q] = st->rc_mi[q + N] = zmi;
+      st->rc_sr[q] = st->rc_sr[q + N] = zsr; st->rc_si[q] = st->rc_si[q + N] = zsi;
+      mag_m = rc_mag(st, st->rc_mr, st->rc_mi);
+      mag_s = rc_mag(st, st->rc_sr, st->rc_si);
+    }
 
     st->mpk = mag_m > st->mpk ? mag_m : st->mpk + st->k_pk * (mag_m - st->mpk);
     st->spk = mag_s > st->spk ? mag_s : st->spk + st->k_pk * (mag_s - st->spk);
@@ -871,7 +916,7 @@ void rtty_resync(RttyDec *st) {
   memset(st->sr, 0, sizeof st->sr);
   memset(st->si, 0, sizeof st->si);
   st->msum_r = st->msum_i = st->ssum_r = st->ssum_i = 0.0;
-  st->ms_pos = 0;
+  st->ms_pos = 0; st->rc_pos = 0;
 }
 
 void rtty_set_fig(RttyDec *st, int fig) { st->shift = fig ? 1 : 0; }

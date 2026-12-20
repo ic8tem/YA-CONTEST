@@ -57,6 +57,9 @@ typedef struct {
                        * character's timing hypotheses (±0.4 bit), weighted
                        * by how well each frames as start-5-stop, instead of
                        * read at the single best timing                     */
+  int    rcfilt;      /* tone filter: 0 = moving sum over a bit (matched to
+                       * the rectangular bit), 1 = raised cosine, −6 dB
+                       * width = baud (2Tone's Nyquist filter)            */
 } RttyParams;
 
 typedef struct RttyDec RttyDec;

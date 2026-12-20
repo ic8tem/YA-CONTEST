@@ -35,6 +35,8 @@ public enum RttyFlags
     DeepInline = 32,
     /// <summary>Decoder A e B senza ATC (né livellamento per tono): decisione su mark − space, come MMTTY con ATC spento.</summary>
     NoAtc = 64,
+    /// <summary>Decoder A: filtro dei toni raised cosine (−6 dB = baud) invece della somma mobile, come 2Tone.</summary>
+    RcFilter = 128,
 }
 
 /// <summary>Tono della coppia RTTY.</summary>
@@ -47,7 +49,11 @@ public enum TxUsos { Off = 0, On = 1, Mmtty = 2 }
 public enum RttyDecoderId { A = 0, B = 1, C = 2 }
 
 /// <summary>One decoded character.</summary>
-public readonly record struct RttyChar(RttyDecoderId Decoder, char Ch, float Confidence, int Ita2Code, bool Figures);
+public readonly record struct RttyChar(RttyDecoderId Decoder, char Ch, float Confidence, int Ita2Code, bool Figures)
+{
+    /// <summary>Decoder A/B: LLR dei 5 bit di dati (primo trasmesso per primo; &gt; 0 = mark); null per C.</summary>
+    public float[]? Llr { get; init; }
+}
 
 /// <summary>Decoder status.</summary>
 public readonly record struct RttyStatus(
@@ -213,7 +219,11 @@ public sealed class RttyEngine : IDisposable
     }
 
     static RttyChar Convert(in YarttyChar c) =>
-        new((RttyDecoderId)c.Decoder, (char)c.Ch, c.Confidence, c.Code & 31, (c.Code & 256) != 0);
+        new((RttyDecoderId)c.Decoder, (char)c.Ch, c.Confidence, c.Code & 31, (c.Code & 256) != 0)
+        {
+            Llr = c.Decoder == 2 || (c.Llr0 == 0 && c.Llr1 == 0 && c.Llr2 == 0 && c.Llr3 == 0 && c.Llr4 == 0)
+                ? null : new[] { c.Llr0, c.Llr1, c.Llr2, c.Llr3, c.Llr4 },
+        };
 
     public RttyStatus Status
     {

@@ -1,0 +1,129 @@
+{
+ "id": "CQMMDX",
+ "name": "CQMM DX Contest (CQ Manchester Mineira)",
+ "cabrillo": "CQMMDX",
+ "sponsor": "CWJF Group",
+ "rulesUrl": "http://www.cqmmdx.com",
+ "rulesVersion": "regolamento in inglese (valido dal 2027) dal PDF fornito dall'utente · 2026-12-20",
+ "when": "terzo weekend di aprile, sabato 0900Z – domenica 2359Z (single-op max 33 h su 39, pausa minima 6 h)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SA": {
+   "continents": [
+    "SA"
+   ]
+  },
+  "SPECIAL": {
+   "field": "cont",
+   "regex": "^[A-Z]{2}[MQY]$"
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "continent"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "cont",
+    "kind": "text",
+    "label": "Cont."
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "SPECIAL"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "sapfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefissi SA",
+   "when": {
+    "his": "SA"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "DXCC",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "notes": "Scambio: RST + continente (EU, SA, NA, AS, AF, OC, AN) con suffisso: M soci CWJF, Q stazioni QRP, Y YL, C multi-operatore (scrivi la lettera in Stazione › Club e numero socio). QSO con stesso paese 1 punto; stesso continente 2 (4 in 40/80); altro continente 3 (6 in 40/80); con soci CWJF, QRP e YL 10 punti; /MM 3 punti e nessun moltiplicatore. Moltiplicatori: prefissi sudamericani per banda + paesi DXCC una volta sola. Log Cabrillo 3.0 a cwjf@cqmmdx.com entro il 31 maggio, file <call>.log."
+}

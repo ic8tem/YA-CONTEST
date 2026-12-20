@@ -91,6 +91,16 @@ public class ScoringTests
         Assert.Equal(km * 2, n.Score(new[] { Q("9A1A", "2", Mode.SSB, "59", "001", "JN70DS", "") }).Points);      // estero ×2
     }
 
+    [Fact] public void Cqmm_PointsAndMults()
+    {
+        var e = new ScoringEngine(Def("CQMMDX"), new StationInfo { Call = "IK8ABC" }, Cty);
+        Assert.Equal("599 EU", e.SentExchange(1, Mode.CW));
+        var r = e.Score(new[] { Q("I2XYZ", "20", Mode.CW, "599", "EU"), Q("DL1ABC", "40", Mode.CW, "599", "EU"), Q("PY2ABC", "20", Mode.CW, "599", "SA"),
+                                Q("PY2ABC", "40", Mode.CW, "599", "SA"), Q("LU1ABC", "15", Mode.CW, "599", "SAM"), Q("K1AR", "20", Mode.CW, "599", "NAQ") });
+        Assert.Equal(1 + 4 + 3 + 6 + 10 + 10, r.Points);
+        Assert.Equal(3 + 5, r.Mults);   // prefissi SA: PY2 su 20 e su 40, LU1 su 15; DXCC una volta: I, DL, PY, LU, K
+    }
+
     [Fact] public void Wpx_LowBandDoubling()
     {
         var e = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);

@@ -449,6 +449,8 @@ public sealed class ScoringEngine
                 "power" => Me.PowerW >= 1000 ? "1K" : ((int)Me.PowerW).ToString(),
                 "iota" => Me.IotaRef,
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
+                // continente (CQMM: + M socio CWJF, Q QRP, Y YL, C multi-op, scritti in "Club e numero socio")
+                "continent" => Me.Continent.ToUpperInvariant() + (Me.MemberNr is "M" or "Q" or "Y" or "C" ? Me.MemberNr : ""),
                 _ when s.StartsWith("text:") => s[5..],
                 _ => "",
             });

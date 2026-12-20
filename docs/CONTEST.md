@@ -24,6 +24,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `CQ-160-SSB` | CQ WW 160-Meter SSB | SSB | verificate | `CQ160SSB.json` |
 | `CQ-VHF-SSBCW` | CQ WW VHF (SSB/CW/FM) | SSB/CW/FM | verificate | `CQVHFSSBCW.json` |
 | `CQ-VHF-DIGI` | CQ WW VHF Digitale | FT8/FT4 | verificate | `CQVHFDIGI.json` |
+| `CQMMDX` | CQMM DX Contest (CQ Manchester Mineira) | CW | dal regolamento (PDF fornito dall'utente) | `CQMMDX.json` |
 | `CQ-WPX-CW` | CQ WPX CW | CW | verificate | `CQWPXCW.json` |
 | `CQ-WPX-RTTY` | CQ WPX RTTY | RTTY | verificate | `CQWPXRTTY.json` |
 | `CQ-WPX-SSB` | CQ WPX SSB | SSB | verificate | `CQWPXSSB.json` |

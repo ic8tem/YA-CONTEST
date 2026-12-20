@@ -367,6 +367,8 @@ public sealed class WsjtxServer : IDisposable
     public WsjtxServer(int port = DefaultPort, IPAddress? bindAddress = null, IPAddress? multicastGroup = null)
     {
         _udp = new UdpClient(AddressFamily.InterNetwork);
+        // porta condivisibile con altri programmi (JTAlert, GridTracker...): su Windows serve anche ExclusiveAddressUse = false
+        try { _udp.ExclusiveAddressUse = false; } catch { }
         _udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
         _udp.Client.Bind(new IPEndPoint(bindAddress ?? IPAddress.Any, port));
         if (multicastGroup != null) _udp.JoinMulticastGroup(multicastGroup);

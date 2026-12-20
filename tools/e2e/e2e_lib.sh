@@ -39,6 +39,7 @@ write_settings() {
   "RigctldHost": "127.0.0.1:4532",
   "ClusterAutoConnect": true,
   "ClusterHost": "127.0.0.1:7300",
+  "SettingsVersion": 2,
   "WsjtxUdp": true,
   "WsjtxPort": 2237,
   "N1mmUdp": false,

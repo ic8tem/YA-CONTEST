@@ -250,7 +250,7 @@ public sealed class RadioDialog : FormDialog
 public sealed class NetworkDialog : FormDialog
 {
     readonly Settings _s;
-    readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey;
+    readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
     readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
@@ -267,6 +267,7 @@ public sealed class NetworkDialog : FormDialog
         _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap).");
         _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
         _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
+        _wmc = Row("Indirizzo multicast", Tb(s.WsjtxMulticast), "Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.");
         Section("Punteggio online");
         _upload = Row("Invia il punteggio", new CheckBox { IsChecked = s.ScoreUpload });
         _mins = Row("Ogni (minuti)", Num(s.ScoreUploadMinutes, 2, 60));
@@ -300,7 +301,7 @@ public sealed class NetworkDialog : FormDialog
     protected override void Apply()
     {
         _s.ClusterHost = _cluster.Text ?? ""; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
-        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
+        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();

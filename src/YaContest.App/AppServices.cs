@@ -216,6 +216,13 @@ public sealed partial class AppServices : IDisposable
         try { return _scp.PartialMatches(frag, max); } catch { return Array.Empty<string>(); }
     }
 
+    /// <summary>Il nominativo è nei database (MASTER.SCP/Master.dta); null se non ce n'è uno caricato o il contest li vieta.</summary>
+    public bool? KnowsCall(string call)
+    {
+        if (NoDb || _scp.Count == 0) return null;
+        try { return _scp.Contains(call); } catch { return null; }
+    }
+
     public IReadOnlyList<string> NPlusOne(string frag, Mode mode, int max)
     {
         if (NoDb) return Array.Empty<string>();
@@ -836,7 +843,8 @@ public sealed partial class AppServices : IDisposable
         {
             try
             {
-                _wsjtx = new WsjtxServer(_s.WsjtxPort);
+                var mc = System.Net.IPAddress.TryParse(_s.WsjtxMulticast.Trim(), out var g) ? g : null;
+                _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc);
                 _wsjtx.QsoLogged += m => Ui(() => LogFromWsjtx(m));
                 // con un client WSJT-X attivo le decodifiche si mostrano sempre (anche se la radio dice USB/DATA)
                 _wsjtx.Decoded += d => Ui(() => { _wsjtxSeen = DateTime.UtcNow; _w.Digital.Append($"\n{d.Snr,3} {d.DeltaFrequency,4} {d.Message}"); });
@@ -853,7 +861,12 @@ public sealed partial class AppServices : IDisposable
                 _wsjtx.Error += ex => Diagnostics.Write("WSJT-X UDP", ex);
                 _wsjtx.Start();
             }
-            catch (Exception ex) { Diagnostics.Write("WSJT-X UDP", ex); _w.Toast($"Porta UDP {_s.WsjtxPort} occupata: WSJT-X non collegato"); }
+            catch (Exception ex)
+            {
+                Diagnostics.Write("WSJT-X UDP", ex);
+                _w.Toast($"WSJT-X non collegato: la porta UDP {_s.WsjtxPort} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). " +
+                         "Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.");
+            }
         }
         // Punteggio online
         if (_s.ScoreUpload)

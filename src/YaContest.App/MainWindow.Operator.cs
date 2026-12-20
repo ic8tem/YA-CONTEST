@@ -110,12 +110,89 @@ public sealed partial class MainWindow
     {
         if (force) return true;
         var bad = InvalidExchange();
-        if (bad == null) return true;
+        if (bad == null)
+        {
+            // avvisi morbidi (gli errori più frequenti nei controlli dei log): al primo Invio si avvisa, al secondo si registra
+            var w = SoftWarnings();
+            var sig = (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
+            if (w.Count == 0 || sig == _warnedSig) { _warnedSig = ""; return true; }
+            _warnedSig = sig;
+            _info2.Text = "⚠ " + string.Join(" · ", w.Select(x => x.message)) + " — Invio di nuovo per registrare";
+            _info2.Res(TextBlock.ForegroundProperty, "YaMult");
+            var i = w[0].index;
+            TextBox box = i >= 0 && i < _exch.Count ? _exch[i] : _call;
+            box.Focus(); box.SelectAll();
+            return false;
+        }
         _info2.Text = "⚠ " + bad.Value.message + " — correggi, o Ctrl+Invio per registrare comunque";
         _info2.Res(TextBlock.ForegroundProperty, "YaDupe");
         var tb = _exch[bad.Value.index];
         tb.Focus(); tb.SelectAll();
         return false;
+    }
+
+    string _warnedSig = "";
+
+    /// <summary>
+    /// Dubbi sullo scambio che non bloccano: nominativo assente dai database con simili presenti, locatore diverso
+    /// da quello noto, progressivo fuori scala, distanza VHF insolita (gli errori tipici dei controlli dei log VHF).
+    /// </summary>
+    List<(int index, string message)> SoftWarnings()
+    {
+        var res = new List<(int, string)>();
+        if (_session == null) return res;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        if (call.Length < 3) return res;
+        try
+        {
+            if (Services?.KnowsCall(call) == false && !_session.Log.Any(q => q.Call == call))
+            {
+                var near = Services.NPlusOne(call, _mode, 3);
+                if (near.Count > 0) res.Add((-1, $"{call} non è nel database; forse {string.Join(", ", near)}"));
+            }
+            var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+            for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+            {
+                var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
+                if (v.Length == 0) continue;
+                switch (fields[i].Kind)
+                {
+                    case "locator" or "locator4":
+                        var known = Services?.LocatorFor(call);
+                        if (known != null && known.Length >= 4 && v.Length >= 4)
+                        {
+                            int n = Math.Min(Math.Min(known.Length, v.Length), 6);
+                            if (!string.Equals(known[..n], v[..n], StringComparison.OrdinalIgnoreCase))
+                                res.Add((i, $"locatore: per {call} risulta {known.ToUpperInvariant()} (scritto {v})"));
+                        }
+                        break;
+                    case "serial" when int.TryParse(v, out var nr):
+                        var since = DateTime.UtcNow.AddHours(-2);
+                        var got = _session.Log.Where(q => q.TimeUtc >= since && !q.IsDupe)
+                            .Select(q => { var f = _session.Engine.FieldsFor(q.Call, q.RcvdExch); for (int k = 0; k < f.Count && k < q.RcvdExch.Length; k++) if (f[k].Kind == "serial" && int.TryParse(q.RcvdExch[k], out var x)) return x; return -1; })
+                            .Where(x => x > 0).ToList();
+                        if (got.Count >= 10)
+                        {
+                            int max = got.Max();
+                            if (nr > Math.Max(2 * max, max + 100)) res.Add((i, $"progressivo {nr} molto più alto di quelli ricevuti finora (massimo {max})"));
+                        }
+                        break;
+                }
+            }
+            int li = fields.ToList().FindIndex(f => f.Kind is "locator" or "locator4");
+            if (li >= 0 && li < _exch.Count && Band.FromName(CurrentBand) is { LowKHz: >= 140000 })
+            {
+                var lv = (_exch[li].Text ?? "").Trim();
+                var my = _s.Station.Locator;
+                if (lv.Length >= 4 && my.Length >= 4 && Locator.IsValid(lv) && Locator.IsValid(my))
+                {
+                    int km = Locator.IaruKm(my, lv.Length == 4 ? lv + "MM" : lv);
+                    if (km > 1500) res.Add((li, $"distanza {km:N0} km insolita su questa banda: controlla il locatore"));
+                }
+            }
+        }
+        catch { }
+        return res;
     }
 
     // ------------------------------------------------------------------ zone da cty.dat

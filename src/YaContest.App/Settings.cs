@@ -68,8 +68,9 @@ public sealed class Settings
     public bool ClusterAutoConnect { get; set; }
     public bool N1mmUdp { get; set; } = true;
     public string N1mmUdpTarget { get; set; } = "127.0.0.1:12060";
-    public bool WsjtxUdp { get; set; } = true;
+    public bool WsjtxUdp { get; set; }                // ricezione da WSJT-X/JTDX (porta UDP): facoltativa, spenta di default
     public int WsjtxPort { get; set; } = 2237;
+    public string WsjtxMulticast { get; set; } = "";   // es. 224.0.0.1 (lo stesso impostato in WSJT-X): più programmi ricevono insieme
     public bool ScoreUpload { get; set; }
     public int ScoreUploadMinutes { get; set; } = 5;
     public List<string> ScoreServers { get; set; } = new() { "https://contestonlinescore.com/post/" };
@@ -146,8 +147,17 @@ public sealed class Settings
 
     static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
+    /// <summary>Versione delle impostazioni, per le conversioni una tantum.</summary>
+    public int SettingsVersion { get; set; }
+
     void FillDefaults()
     {
+        if (SettingsVersion < 2)
+        {
+            // 0.1.2: la ricezione da WSJT-X era accesa per default e occupava la porta 2237 anche a chi non la usa
+            WsjtxUdp = false;
+            SettingsVersion = 2;
+        }
         void D(string k, string v) { if (!Macros.ContainsKey(k)) Macros[k] = v; }
         // Run (CW / RTTY) — variabili come N1MM: * mio call, ! suo call, # progressivo, {EXCH} scambio
         D("CW.F1", "CQ TEST * * TEST"); D("CW.F2", "{EXCH}"); D("CW.F3", "TU *"); D("CW.F4", "*"); D("CW.F5", "!");

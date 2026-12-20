@@ -778,6 +778,9 @@ public sealed partial class MainWindow : Window
         var idx = _exch.IndexOf(target);
         var f = _session?.Engine.FieldsFor(_call.Text ?? "");
         if (f != null && idx < f.Count && f[idx].Kind == "rst" && idx + 1 < _exch.Count) target = _exch[idx + 1];
+        // RTTY: un numero arrivato in lettere (cambio FIGS perso) va in cifre se il campo è numerico e il valore plausibile
+        int ti = _exch.IndexOf(target);
+        if (f != null && ti < f.Count) text = YaContest.Core.Data.Ita2Shift.ForField(text, f[ti].Kind);
         target.Text = text; target.Focus();
     }
 

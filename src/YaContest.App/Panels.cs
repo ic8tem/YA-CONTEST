@@ -7,6 +7,7 @@ using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
 
@@ -183,6 +184,7 @@ public sealed class DigitalPanel : UserControl
         _text.Res(TextBlock.ForegroundProperty, "YaText");
         _scroll = new ScrollViewer { Content = _text, Padding = new Thickness(10, 6) };
         _text.PointerReleased += OnClick;
+        _text.ContextFlyout = null; _text.ContextMenu = null;   // il tasto destro converte lettere/cifre
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         right.Children.Add(_status); right.Children.Add(_decoder);
         // velocità di scorrimento della cascata (secondi visibili)
@@ -251,33 +253,92 @@ public sealed class DigitalPanel : UserControl
             _buf.Append(ch);
         }
         DecodeLog.Write(chars);   // gli orari solo nel file di testo, non sullo schermo
-        if (_buf.Length > 20000) { _buf.Remove(0, _buf.Length - 15000); _lineStart = Math.Min(_lineStart, _buf.Length); }
-        _text.Text = _buf.ToString();
+        if (_buf.Length > 20000)
+        {
+            int cut = _buf.Length - 15000;
+            _buf.Remove(0, cut); _lineStart = Math.Max(0, _lineStart - cut);
+            for (int i = _conv.Count - 1; i >= 0; i--) { var c = _conv[i]; if (c.Start < cut) _conv.RemoveAt(i); else _conv[i] = (c.Start - cut, c.Conv, c.Orig); }
+        }
+        ShowText();
         _scroll.ScrollToEnd();
     }
 
-    public void Clear() { _buf.Clear(); _lineStart = 0; _text.Text = ""; }
+    public void Clear() { _buf.Clear(); _lineStart = 0; _conv.Clear(); ShowText(); }
+
+    /// <summary>Parole convertite col tasto destro (lettere ↔ cifre): posizione nel testo, testo nuovo, testo ricevuto.</summary>
+    readonly List<(int Start, string Conv, string Orig)> _conv = new();
+    static readonly IBrush ConvBrush = new SolidColorBrush(Color.FromRgb(255, 170, 70));
+
+    void ShowText()
+    {
+        var t = _buf.ToString();
+        if (_conv.Count == 0) { _text.Inlines?.Clear(); _text.Text = t; return; }
+        // le parole convertite in un altro colore
+        var inl = new InlineCollection();
+        int pos = 0;
+        foreach (var c in _conv.OrderBy(c => c.Start))
+        {
+            if (c.Start < pos || c.Start + c.Conv.Length > t.Length) continue;
+            if (c.Start > pos) inl.Add(new Run(t[pos..c.Start]));
+            inl.Add(new Run(t.Substring(c.Start, c.Conv.Length)) { Foreground = ConvBrush, FontWeight = FontWeight.Bold });
+            pos = c.Start + c.Conv.Length;
+        }
+        if (pos < t.Length) inl.Add(new Run(t[pos..]));
+        _text.Text = null;
+        _text.Inlines = inl;
+    }
+
+    /// <summary>Parola (senza spazi) sotto il puntatore: inizio e fine nel testo.</summary>
+    (int a, int b)? WordAt(PointerEventArgs e)
+    {
+        var t = _buf.ToString();
+        if (t.Length == 0) return null;
+        var hit = _text.TextLayout.HitTestPoint(e.GetPosition(_text) - new Point(_text.Padding.Left, _text.Padding.Top));
+        int i = Math.Clamp(hit.TextPosition, 0, t.Length - 1);
+        if (char.IsWhiteSpace(t[i]) && i > 0 && !char.IsWhiteSpace(t[i - 1])) i--;
+        if (char.IsWhiteSpace(t[i])) return null;
+        int a = i, b = i;
+        while (a > 0 && !char.IsWhiteSpace(t[a - 1])) a--;
+        while (b < t.Length && !char.IsWhiteSpace(t[b])) b++;
+        return (a, b);
+    }
+
+    /// <summary>Tasto destro: la parola passa da lettere a cifre (o viceversa); di nuovo, torna come ricevuta.</summary>
+    void ToggleShift(PointerEventArgs e)
+    {
+        if (WordAt(e) is not { } span) return;
+        var (a, b) = span;
+        var word = _buf.ToString(a, b - a);
+        int k = _conv.FindIndex(c => c.Start == a && c.Conv.Length == b - a);
+        string now;
+        if (k >= 0) { now = _conv[k].Orig; _conv.RemoveAt(k); }
+        else
+        {
+            now = Ita2Shift.Toggle(word);
+            if (now == word) return;
+            _conv.Add((a, now, word));
+        }
+        _buf.Remove(a, b - a).Insert(a, now);   // stessa lunghezza: le posizioni non cambiano
+        ShowText();
+    }
 
     void OnClick(object? sender, PointerReleasedEventArgs e)
     {
+        if (e.InitialPressMouseButton == MouseButton.Right) { ToggleShift(e); e.Handled = true; return; }
+        if (e.InitialPressMouseButton != MouseButton.Left) return;
         // con una selezione usa quella, altrimenti la parola sotto il cursore
         var sel = _text.SelectedText;
         string word;
         if (!string.IsNullOrWhiteSpace(sel)) word = sel.Trim();
-        else
-        {
-            var hit = _text.TextLayout.HitTestPoint(e.GetPosition(_text) - new Point(_text.Padding.Left, _text.Padding.Top));
-            var t = _text.Text ?? "";
-            int i = Math.Clamp(hit.TextPosition, 0, Math.Max(0, t.Length - 1));
-            if (t.Length == 0) return;
-            int a = i, b = i;
-            while (a > 0 && !char.IsWhiteSpace(t[a - 1])) a--;
-            while (b < t.Length && !char.IsWhiteSpace(t[b])) b++;
-            word = t[a..b];
-        }
+        else if (WordAt(e) is { } span) word = _buf.ToString(span.a, span.b - span.a);
+        else return;
         word = new string(word.Where(c => char.IsLetterOrDigit(c) || c == '/').ToArray());
         if (word.Length == 0) return;
-        bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit) || Locator.IsValid(word) && word.Length >= 4 && !word.Any(char.IsDigit) == false && word.Length == 6;
+        // allo scambio: Maiuscolo, numeri, locatori, e le parole fatte solo delle lettere Q…P (un numero arrivato
+        // in lettere: senza cifre non è un nominativo); nel campo numerico vengono convertite (TOO → 599, QPQ → 101)
+        bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit)
+                    || Locator.IsValid(word) && word.Length >= 4 && !word.Any(char.IsDigit) == false && word.Length == 6
+                    || Ita2Shift.LooksLikeLostFigures(word) && !word.Any(char.IsDigit);
         _w.PutText(word, exch);
     }
 }

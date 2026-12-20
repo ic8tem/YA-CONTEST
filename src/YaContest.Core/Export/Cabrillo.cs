@@ -69,9 +69,18 @@ public static class CabrilloWriter
     static readonly char[] Ws = { ' ', '\t' };
 
     /// <summary>Scambio inviato: SentExch (che di solito comprende già l'RST), altrimenti RST + numero progressivo.</summary>
+    static readonly System.Text.RegularExpressions.Regex IotaRx = new(@"^(AF|AN|AS|EU|NA|OC|SA)-?(\d{1,3})$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>Riferimento IOTA nella forma del Cabrillo: "eu031" → "EU-031". Gli altri campi restano come sono.</summary>
+    public static string IotaForm(string s)
+    {
+        var m = IotaRx.Match(s);
+        return m.Success ? m.Groups[1].Value.ToUpperInvariant() + "-" + m.Groups[2].Value.PadLeft(3, '0') : s;
+    }
+
     public static IList<string> DefaultSent(Qso q)
     {
-        var parts = q.SentExch.Split(Ws, StringSplitOptions.RemoveEmptyEntries).ToList();
+        var parts = q.SentExch.Split(Ws, StringSplitOptions.RemoveEmptyEntries).Select(IotaForm).ToList();
         if (parts.Count == 0)
         {
             if (q.SentRst.Length > 0) parts.Add(q.SentRst);
@@ -84,7 +93,7 @@ public static class CabrilloWriter
     /// <summary>Scambio ricevuto: i campi RcvdExch (preceduti da RcvdRst se non già compreso).</summary>
     public static IList<string> DefaultRcvd(Qso q)
     {
-        var parts = q.RcvdExch.Select(x => x.Trim().Replace(' ', '_')).Where(x => x.Length > 0).ToList();
+        var parts = q.RcvdExch.Select(x => IotaForm(x.Trim().Replace(' ', '_'))).Where(x => x.Length > 0).ToList();
         if (q.RcvdRst.Length > 0 && (parts.Count == 0 || parts[0] != q.RcvdRst)) parts.Insert(0, q.RcvdRst);
         return parts;
     }

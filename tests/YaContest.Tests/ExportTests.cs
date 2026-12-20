@@ -174,4 +174,16 @@ public class ExportTests
         Assert.Equal("81", x.Element("score")!.Value);
         Assert.Equal("2024-11-23 12:00:00", x.Element("timestamp")!.Value);
     }
+
+    [Fact]
+    public void Cabrillo_IotaReferenceWithDash()
+    {
+        Assert.Equal("EU-031", YaContest.Core.Export.CabrilloWriter.IotaForm("eu031"));
+        Assert.Equal("EU-031", YaContest.Core.Export.CabrilloWriter.IotaForm("EU-031"));
+        Assert.Equal("OC-001", YaContest.Core.Export.CabrilloWriter.IotaForm("oc1"));
+        Assert.Equal("599", YaContest.Core.Export.CabrilloWriter.IotaForm("599"));
+        var q = new YaContest.Core.Model.Qso { RcvdExch = new[] { "59", "001", "eu031" }, SentExch = "59 001 eu045" };
+        Assert.Equal(new[] { "59", "001", "EU-031" }, YaContest.Core.Export.CabrilloWriter.DefaultRcvd(q));
+        Assert.Equal(new[] { "59", "001", "EU-045" }, YaContest.Core.Export.CabrilloWriter.DefaultSent(q));
+    }
 }

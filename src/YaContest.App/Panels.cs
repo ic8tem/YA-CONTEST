@@ -187,6 +187,9 @@ public sealed class DigitalPanel : UserControl
         _text.ContextFlyout = null; _text.ContextMenu = null;   // il tasto destro converte lettere/cifre
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         right.Children.Add(_status); right.Children.Add(_decoder);
+        // la scelta del decoder resta da un avvio all'altro
+        _decoder.SelectedIndex = Math.Clamp(w.Settings.RttyDecoderShown, 0, 2);
+        _decoder.SelectionChanged += (_, _) => { if (_decoder.SelectedIndex >= 0) { w.Settings.RttyDecoderShown = _decoder.SelectedIndex; w.Settings.Save(); } };
         // velocità di scorrimento della cascata (secondi visibili)
         _wfSpeed.SelectionChanged += (_, _) =>
         {

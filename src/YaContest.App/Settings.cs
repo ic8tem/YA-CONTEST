@@ -67,6 +67,7 @@ public sealed class Settings
     public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
     public bool RttyAtc { get; set; } = true;
     public bool RttyRepeatMatch { get; set; } = true;
+    public int RttyDecoderShown { get; set; }          // decoder mostrato: 0 = C (DeepRTTY), 1 = A, 2 = B (indice della scelta)
     // Caratteri dell'interfaccia (Impostazioni › Caratteri): nome della famiglia («Inter» e «Roboto Mono» sono inclusi)
     public string FontUi { get; set; } = "Inter";
     public string FontMono { get; set; } = "Roboto Mono";

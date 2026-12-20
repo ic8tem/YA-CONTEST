@@ -1,0 +1,120 @@
+{
+ "id": "KCJ",
+ "name": "KCJ Contest (Keymen's Club of Japan)",
+ "cabrillo": "KCJ",
+ "sponsor": "Keymen's Club of Japan (KCJ)",
+ "rulesUrl": "https://kcj-cw.com/contest/rule/2026_47_kcj_dx_t.pdf",
+ "rulesVersion": "47° KCJ Contest 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "agosto (2026: 15–16 agosto), sabato 12:00 – domenica 12:00 UTC (24 h)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "JA": {
+   "countries": [
+    "JA",
+    "JD/o",
+    "JD/m"
+   ]
+  }
+ },
+ "sent": {
+  "JA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "JA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "pref",
+    "kind": "province",
+    "label": "Pref./distretto",
+    "list": "kcj_pref"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona CQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "JA",
+    "his": "JA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "JA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "JA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pref",
+   "source": "rcvd:pref",
+   "per": "band",
+   "label": "Pref./distretto JA",
+   "when": {
+    "his": "JA"
+   },
+   "regex": "^[A-Z]{2}$"
+  },
+  {
+   "id": "zone",
+   "source": "cqzone",
+   "per": "band",
+   "label": "Zona CQ",
+   "when": {
+    "my": "JA",
+    "his": "!JA"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: JA RST + codice di 2 lettere della prefettura/distretto (62, es. TK Tokyo; elenco kcj_pref); DX RST + zona CQ. Punti (dopo il controllo incrociato: valgono solo i QSO con stazioni che inviano il log): DX con JA 2, DX con DX 1; JA con JA 1, JA con DX 2. Moltiplicatori per banda: DX solo prefetture/distretti JA; JA prefetture/distretti + zone CQ dei DX (la zona 25 dei JA non conta). Punteggio: punti × moltiplicatori. Bande 1,8–50 MHz esclusi 3,8 MHz e WARC. I JA registrano l'ora JST, i DX UTC. Log Cabrillo via web (kcj-cw.com) o e-mail entro il 31 agosto 15:00 UTC. Nome CONTEST: del Cabrillo non indicato nel regolamento: KCJ è il nome usato dai programmi (da confermare)."
+}

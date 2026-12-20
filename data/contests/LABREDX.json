@@ -1,0 +1,155 @@
+{
+ "id": "LABREDX",
+ "name": "LABRE DX Contest",
+ "cabrillo": "LABRE-DX",
+ "sponsor": "LABRE (Liga de Amadores Brasileiros de Rádio Emissão)",
+ "rulesUrl": "https://www.labre.org.br/contest/wp-content/uploads/2026/07/Regulamento-Contest-LABRE-DX-2026-Ingles-v3.pdf",
+ "rulesVersion": "regolamento 2026 v3 (inglese) e file N1MM ufficiali · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend di luglio, sabato 00:00 – domenica 23:59 UTC (single-op max 36 h su 48)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "PY": {
+   "countries": [
+    "PY",
+    "PY0F",
+    "PY0S",
+    "PY0T"
+   ]
+  },
+  "HQ": {
+   "field": "ex",
+   "regex": "^HQ$"
+  }
+ },
+ "sent": {
+  "PY": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "continent"
+  ]
+ },
+ "rcvd": {
+  "PY": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "ex",
+    "kind": "state",
+    "label": "Stato/HQ",
+    "list": "br_states"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "ex",
+    "kind": "text",
+    "label": "Continente"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry",
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "uf",
+   "source": "rcvd:ex",
+   "per": "band",
+   "label": "Stato PY",
+   "when": {
+    "his": "PY&!HQ"
+   },
+   "regex": "^[A-Z]{2}$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  },
+  {
+   "id": "hq",
+   "source": "call",
+   "per": "band",
+   "label": "Stazione HQ LABRE",
+   "when": {
+    "his": "HQ"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW e SSB, 160–10 m senza WARC. Scambio: brasiliani RS(T) + sigla dello stato (tabella 1; le stazioni ufficiali LABRE passano HQ); gli altri RS(T) + sigla del continente (EU per l'Italia). Punti: stesso paese 1 (2 su 160/80/40), stesso continente 2 (4), altro continente 3 (6). Moltiplicatori per banda: entità DXCC + stati brasiliani + stazioni ufficiali LABRE (HQ), come nel file N1MM ufficiale. Punteggio: punti × somma dei moltiplicatori. Autospot permesso. Log Cabrillo su labre.org.br/sendlog entro 5 giorni."
+}

@@ -1,0 +1,113 @@
+{
+ "id": "SA10M",
+ "name": "SA 10 Meter Contest (South America 10 m)",
+ "cabrillo": "SA10M",
+ "sponsor": "SA 10 metros Contest (comitato argentino)",
+ "rulesUrl": "https://sa10m.com.ar/wp/rules/",
+ "rulesVersion": "regolamento 2026 (14–15 marzo 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend di marzo, sabato 12:00 – domenica 12:00 UTC",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "SA": {
+   "continents": [
+    "SA"
+   ]
+  },
+  "MOB": {
+   "callSuffixes": [
+    "/MM",
+    "/AM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona CQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MOB"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "!SA",
+    "his": "SA"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "!SA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "SA",
+    "his": "SA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 4
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso",
+   "when": {
+    "rel": "!sameCountry"
+   }
+  },
+  {
+   "id": "zone",
+   "source": "cqzone",
+   "per": "contest",
+   "label": "Zona CQ",
+   "when": {
+    "rel": "!sameCountry"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo 10 m (CW tra 28000 e 28300 kHz), CW e SSB; la stessa stazione si lavora una volta per modo. Scambio RS(T) + zona CQ. Punti per i non sudamericani: Sud America 4, altri paesi 2, /MM e /AM 2, stesso paese 0; per i sudamericani: Sud America fuori dal proprio paese 2, fuori dal Sud America 4, /MM /AM 2, stesso paese 0. Moltiplicatori: prefissi diversi + zone CQ (una volta nel contest; i QSO con il proprio paese, a 0 punti, non li contano: interpretazione). Punteggio: punti × (prefissi + zone). Niente autospot. Log Cabrillo sul sito o a logs@sa10m.com.ar entro 7 giorni. Nome CONTEST: del Cabrillo nella pagina di specifiche (iframe non leggibile): SA10M da confermare."
+}

@@ -1,0 +1,147 @@
+{
+ "id": "JIDXCW",
+ "name": "JIDX CW (Japan International DX)",
+ "cabrillo": "JIDX-CW",
+ "sponsor": "JIDX Contest Committee",
+ "rulesUrl": "https://jidx.org/jidxrule-e.html",
+ "rulesVersion": "regolamento 2026-10 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend completo di aprile, sabato 07:00 – domenica 13:00 UTC (2027: 10–11 aprile)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "JA": {
+   "countries": [
+    "JA",
+    "JD/o",
+    "JD/m"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "JA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "JA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "pref",
+    "kind": "province",
+    "label": "Prefettura",
+    "list": "ja_pref"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona CQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "JA",
+    "his": "JA"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "!JA",
+    "his": "!JA"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "band": [
+     "160"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "band": [
+     "80",
+     "10"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pref",
+   "source": "rcvd:pref",
+   "per": "band",
+   "label": "Prefettura JA",
+   "when": {
+    "my": "!JA",
+    "his": "JA"
+   },
+   "regex": "^(0[1-9]|[1-4][0-9]|50)$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Entità DXCC",
+   "when": {
+    "my": "JA",
+    "his": "!JA&!MM"
+   }
+  },
+  {
+   "id": "zone",
+   "source": "cqzone",
+   "per": "band",
+   "label": "Zona CQ",
+   "when": {
+    "my": "JA",
+    "his": "!JA"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Valgono solo i QSO tra JA (incluse JD1 Ogasawara/Minami-Torishima/Okino-Torishima) e non JA (/MM compresi): DX-DX e JA-JA 0 punti e nessun moltiplicatore. Scambio: JA RS(T) + prefettura 01–50 (elenco jidxmult.lst); gli altri RS(T) + zona CQ. Punti: 160 m 4, 80 m 2, 40/20/15 m 1, 10 m 2. Moltiplicatori per banda: per i DX le prefetture JA (max 50 per banda); per i JA entità DXCC (escluse JD1 e /MM) + zone CQ. Punteggio: punti × moltiplicatori. Niente bande WARC; log Cabrillo via web (jidx.org/upload) o e-mail entro un mese. Categorie: AB/singola banda High (>100 W) e Low (≤100 W, QRP incluso), M1, M2, MM."
+}

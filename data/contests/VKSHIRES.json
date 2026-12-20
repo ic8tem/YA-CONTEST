@@ -1,0 +1,113 @@
+{
+ "id": "VKSHIRES",
+ "name": "WIA VK Shires Contest",
+ "cabrillo": "WIA-VK SHIRES",
+ "sponsor": "WIA",
+ "rulesUrl": "https://www.wia.org.au/members/contests/wavks/documents/2026%20rules.pdf",
+ "rulesVersion": "regolamento 2026 (6–7 giugno 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "sabato e domenica del weekend prima del secondo lunedì di giugno, 00:00 sabato – 00:00 domenica UTC (2027: 12–13 giugno)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "VK": {
+   "countries": [
+    "VK",
+    "VK9C",
+    "VK9L",
+    "VK9N",
+    "VK9W",
+    "VK9X",
+    "VK0H",
+    "VK0M"
+   ]
+  }
+ },
+ "sent": {
+  "VK": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "cqzone"
+  ]
+ },
+ "rcvd": {
+  "VK": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "shire",
+    "kind": "section",
+    "label": "Shire",
+    "list": "vk_shires"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "cqzone",
+    "label": "Zona CQ"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!VK",
+    "his": "!VK"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "shire",
+   "source": "rcvd:shire",
+   "per": "bandmode",
+   "label": "Shire VK",
+   "when": {
+    "his": "VK"
+   },
+   "regex": "^[A-Z]{2}[0-9]$"
+  },
+  {
+   "id": "zone",
+   "source": "cqzone",
+   "per": "bandmode",
+   "label": "Zona CQ",
+   "when": {
+    "my": "VK",
+    "his": "!VK"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo SSB e CW. I VK passano RS(T) + sigla dello shire (es. 59 BU4, elenco ufficiale WIA vk_shires: scrivila in Stazione › Sezione); gli altri RS(T) + zona CQ. Fuori dall'Australia si lavorano solo i VK. 1 punto per QSO. Moltiplicatori per banda e modo: gli shire VK; i VK contano anche le zone CQ. Punteggio: punti × moltiplicatori. La stessa stazione si può rilavorare per banda e modo in ogni fascia di 4 ore (00, 04, 08, 12, 16, 20 UTC): il programma segna doppio il QSO ripetuto in un'altra fascia, va lasciato nel log. Rover: nuovo QSO e nuovi moltiplicatori quando cambia shire (non gestito). Log solo Cabrillo 3.0 su vklogchecker.com o a vkshires@wia.org.au entro 14 giorni."
+}

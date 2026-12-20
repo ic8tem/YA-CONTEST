@@ -1,0 +1,129 @@
+{
+ "id": "OCDXCW",
+ "name": "Oceania DX CW",
+ "cabrillo": "OCEANIA-DX-CW",
+ "sponsor": "Oceania DX Contest Committee (WIA/NZART)",
+ "rulesUrl": "https://www.oceaniadxcontest.com/wp-content/uploads/2026/07/ocdx26-rules-0.pdf",
+ "rulesVersion": "83ª edizione 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "sabato successivo alla sezione Phone (2026: 10–11 ottobre; 2027: 9–10 ottobre), 06:00 sabato – 06:00 domenica UTC (24 h)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "OC": {
+   "continents": [
+    "OC"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!OC",
+    "his": "!OC"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "band": [
+     "160"
+    ]
+   },
+   "points": 20
+  },
+  {
+   "when": {
+    "band": [
+     "80"
+    ]
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "band": [
+     "40"
+    ]
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "band": [
+     "20"
+    ]
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "band": [
+     "15"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "band": [
+     "10"
+    ]
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso",
+   "when": {
+    "his": "OC"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso",
+   "when": {
+    "my": "OC",
+    "his": "!OC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio RS(T) + progressivo da 001 (se il corrispondente non passa un numero si registra 001). Fuori dall'Oceania valgono solo i QSO con stazioni dell'Oceania (elenco DXCC ARRL: anche 9M6, DU, KH6, YB...); tra non oceaniche 0 punti e nessun moltiplicatore. Punti per banda: 160 m 20, 80 m 10, 40 m 5, 20 m 1, 15 m 2, 10 m 3. Moltiplicatori: prefissi WPX diversi per banda. Punteggio: punti × prefissi. Niente WARC. Log Cabrillo nome-call.log tramite ocdx.contesting.com entro circa due settimane (2026: 25 ottobre)."
+}

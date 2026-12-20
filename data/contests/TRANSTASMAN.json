@@ -1,0 +1,94 @@
+{
+ "id": "TRANSTASMAN",
+ "name": "WIA Trans-Tasman Low-Bands Contest",
+ "cabrillo": "WIA-TRANS TASMAN",
+ "sponsor": "WIA",
+ "rulesUrl": "https://wia.org.au/members/contests/transtasman",
+ "rulesVersion": "regolamento pubblicato sul sito WIA (risultati 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "sabato sera del terzo weekend completo di luglio, 08:00–14:00 UTC (tre blocchi di 2 ore)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "VKZL": {
+   "countries": [
+    "VK",
+    "VK9C",
+    "VK9L",
+    "VK9N",
+    "VK9W",
+    "VK9X",
+    "VK0H",
+    "VK0M",
+    "ZL",
+    "ZL7",
+    "ZL8",
+    "ZL9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!VKZL"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "!VKZL"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso VK/ZL",
+   "when": {
+    "my": "VKZL",
+    "his": "VKZL"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest tra VK e ZL (territori esterni compresi): valgono solo i QSO VK-VK, VK-ZL e ZL-ZL, quindi una stazione italiana non fa punti. Bande 160/80/40 m, SSB, CW e digitale (RTTY e PSK contati insieme). Scambio RS(T) + progressivo. 1 punto per QSO; moltiplicatori: prefissi VK/ZL per banda (VK0, VK9 contano come un prefisso). ATTENZIONE: il regolamento calcola il punteggio per ciascun blocco di 2 ore (08, 10, 12 UTC: QSO del blocco × prefissi per banda del blocco) e somma i tre blocchi, e consente di rilavorare la stessa stazione per banda e modo in ogni blocco; il programma calcola un solo blocco su tutto il contest (punteggio indicativo, i QSO ripetuti in un altro blocco vanno lasciati nel log). Log Cabrillo 3.0 su vklogchecker.com entro 8 giorni."
+}

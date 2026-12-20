@@ -1,0 +1,548 @@
+# VK Shires (WIA): codici LGA da VKshires2026-V22.xls (https://www.wia.org.au/members/contests/wavks/documents/VKshires2026-V22.xls), verificato il 2026-12-20.
+code;name;stato
+CT1;Unincorporated ACT;VK1
+AC2;Albury City Council;VK2
+AR2;Armidale Regional Shire Council;VK2
+BS2;Ballina Shire Council;VK2
+BA2;Balranald Shire Council;VK2
+BR2;Bathurst Regional Shire Council;VK2
+BX2;Bayside Shire Council;VK2
+BV2;Bega Valley Shire Council;VK2
+BE2;Bellingen Shire Council;VK2
+BN2;Berrigan Shire Council;VK2
+BL2;Blacktown City Council;VK2
+BD2;Bland Shire Council;VK2
+BY2;Blayney Shire Council;VK2
+BM2;Blue Mountains City Council;VK2
+BO2;Bogan Shire Council;VK2
+BK2;Bourke Shire Council;VK2
+BW2;Brewarrina Shire Council;VK2
+BH2;Broken Hill City Council;VK2
+BU2;Burwood Shire Council;VK2
+BQ2;Byron Shire Council;VK2
+CS2;Cabonne Shire Council;VK2
+CC2;Camden Shire Council;VK2
+CN2;Campbelltown City Council (NSW);VK2
+CB2;Canada Bay Shire Council;VK2
+CY2;Canterbury-Bankstown Shire Council;VK2
+CL2;Carrathool Shire Council;VK2
+CZ2;Central Coast City Council (NSW);VK2
+CD2;Central Darling Shire Council;VK2
+CK2;Cessnock City Council;VK2
+CV2;Clarence Valley Shire Council;VK2
+CR2;Cobar Shire Council;VK2
+CH2;Coffs Harbour City Council;VK2
+CO2;Coolamon Shire Council;VK2
+CE2;Coonamble Shire Council;VK2
+CT2;Cootamundra-Gundagai Regional Shire Council;VK2
+CW2;Cowra Shire Council;VK2
+CU2;Cumberland Shire Council;VK2
+DU2;Dubbo Regional Shire Council;VK2
+DG2;Dungog Shire Council;VK2
+ED2;Edward River Shire Council;VK2
+ES2;Eurobodalla Shire Council;VK2
+FC2;Fairfield City Council;VK2
+FD2;Federation Shire Council;VK2
+FS2;Forbes Shire Council;VK2
+GR2;Georges River Shire Council;VK2
+GS2;Gilgandra Shire Council;VK2
+GI2;Glen Innes Severn Shire Council;VK2
+GM2;Goulburn Mulwaree Shire Council;VK2
+GH2;Greater Hume Shire Shire Council;VK2
+GF2;Griffith City Council;VK2
+GU2;Gunnedah Shire Council;VK2
+GW2;Gwydir Shire Council;VK2
+HC2;Hawkesbury City Council;VK2
+HY2;Hay Shire Council;VK2
+HI2;Hilltops Shire Council;VK2
+HB2;Hornsby Shire Council;VK2
+HH2;Hunters Hill Shire Council;VK2
+IW2;Inner West Shire Council;VK2
+IS2;Inverell Shire Council;VK2
+JU2;Junee Shire Council;VK2
+KS2;Kempsey Shire Council;VK2
+KA2;Kiama Shire Council;VK2
+KU2;Ku-ring-gai Shire Council;VK2
+KY2;Kyogle Shire Council;VK2
+LS2;Lachlan Shire Council;VK2
+LM2;Lake Macquarie City Council;VK2
+LC2;Lane Cove Shire Council;VK2
+LE2;Leeton Shire Council;VK2
+LR2;Lismore City Council;VK2
+LW2;Lithgow City Council;VK2
+LV2;Liverpool City Council;VK2
+LP2;Liverpool Plains Shire Council;VK2
+LK2;Lockhart Shire Council;VK2
+MA2;Maitland City Council;VK2
+MC2;Mid-Coast Shire Council;VK2
+MW2;Mid-Western Regional Shire Council;VK2
+MP2;Moree Plains Shire Council;VK2
+MM2;Mosman Shire Council;VK2
+MR2;Murray River Shire Council;VK2
+MU2;Murrumbidgee Shire Council;VK2
+MK2;Muswellbrook Shire Council;VK2
+NA2;Nambucca Valley Shire Council;VK2
+NI2;Narrabri Shire Council;VK2
+NS2;Narrandera Shire Council;VK2
+NM2;Narromine Shire Council;VK2
+NC2;Newcastle City Council;VK2
+NY2;North Sydney Shire Council;VK2
+NB2;Northern Beaches Shire Council;VK2
+OC2;Oberon Shire Council;VK2
+OR2;Orange City Council;VK2
+PK2;Parkes Shire Council;VK2
+PC2;Parramatta City Council;VK2
+PH2;Penrith City Council;VK2
+PM2;Port Macquarie-Hastings Shire Council;VK2
+PS2;Port Stephens Shire Council;VK2
+QP2;Queanbeyan-Palerang Regional Shire Council;VK2
+RK2;Randwick City Council;VK2
+RV2;Richmond Valley Shire Council;VK2
+RE2;Ryde City Council;VK2
+SC2;Shellharbour City Council;VK2
+SH2;Shoalhaven City Council;VK2
+SS2;Singleton Shire Council;VK2
+SR2;Snowy Monaro Regional Shire Council;VK2
+SV2;Snowy Valleys Shire Council;VK2
+SM2;Strathfield Shire Council;VK2
+SU2;Sutherland Shire Shire Council;VK2
+SY2;Sydney City Council;VK2
+TR2;Tamworth Regional Shire Council;VK2
+TE2;Temora Shire Council;VK2
+TD2;Tenterfield Shire Council;VK2
+HS2;The Hills Shire Shire Council;VK2
+TW2;Tweed Shire Council;VK2
+UA2;Unincorporated NSW;VK2
+UH2;Upper Hunter Shire Shire Council;VK2
+UL2;Upper Lachlan Shire Shire Council;VK2
+US2;Uralla Shire Council;VK2
+WW2;Wagga Wagga City Council;VK2
+WA2;Walcha Shire Council;VK2
+WT2;Walgett Shire Council;VK2
+WS2;Warren Shire Council;VK2
+WE2;Warrumbungle Shire Shire Council;VK2
+WV2;Waverley Shire Council;VK2
+WD2;Weddin Shire Council;VK2
+WH2;Wentworth Shire Council;VK2
+WY2;Willoughby City Council;VK2
+WB2;Wingecarribee Shire Council;VK2
+WO2;Wollondilly Shire Council;VK2
+WG2;Wollongong City Council;VK2
+WR2;Woollahra Shire Council;VK2
+YV2;Yass Valley Shire Council;VK2
+AS3;Alpine Shire Council;VK3
+AR3;Ararat Rural City Council;VK3
+BT3;Ballarat City Council;VK3
+BC3;Banyule City Council;VK3
+BS3;Bass Coast Shire Council;VK3
+BB3;Baw Baw Shire Council;VK3
+BY3;Bayside City Council;VK3
+BR3;Benalla Rural City Council;VK3
+BO3;Boroondara City Council;VK3
+BK3;Brimbank City Council;VK3
+BU3;Buloke Shire Council;VK3
+CA3;Campaspe Shire Council;VK3
+CS3;Cardinia Shire Council;VK3
+CC3;Casey City Council;VK3
+CG3;Central Goldfields Shire Council;VK3
+CO3;Colac-Otway Shire Council;VK3
+CE3;Corangamite Shire Council;VK3
+DC3;Darebin City Council;VK3
+EG3;East Gippsland Shire Council;VK3
+FC3;Frankston City Council;VK3
+GA3;Gannawarra Shire Council;VK3
+GE3;Glen Eira City Council;VK3
+GL3;Glenelg Shire Council;VK3
+GP3;Golden Plains Shire Council;VK3
+GB3;Greater Bendigo City Council;VK3
+GD3;Greater Dandenong City Council;VK3
+GG3;Greater Geelong City Council;VK3
+GS3;Greater Shepparton City Council;VK3
+HS3;Hepburn Shire Council;VK3
+HI3;Hindmarsh Shire Council;VK3
+HB3;Hobsons Bay City Council;VK3
+HR3;Horsham Rural City Council;VK3
+HC3;Hume City Council;VK3
+IS3;Indigo Shire Council;VK3
+KC3;Kingston City Council (Vic.);VK3
+KX3;Knox City Council;VK3
+LC3;Latrobe City Council (Vic.);VK3
+LS3;Loddon Shire Council;VK3
+MR3;Macedon Ranges Shire Council;VK3
+MM3;Manningham City Council;VK3
+MS3;Mansfield Shire Council;VK3
+MG3;Maribyrnong City Council;VK3
+MD3;Maroondah City Council;VK3
+MC3;Melbourne City Council;VK3
+MN3;Melton City Council;VK3
+MX3;Merri-bek City Council;VK3
+MI3;Mildura Rural City Council;VK3
+ML3;Mitchell Shire Council;VK3
+MO3;Moira Shire Council;VK3
+MH3;Monash City Council;VK3
+MV3;Moonee Valley City Council;VK3
+MZ3;Moorabool Shire Council;VK3
+MP3;Mornington Peninsula Shire Council;VK3
+MA3;Mount Alexander Shire Council;VK3
+MY3;Moyne Shire Council;VK3
+MU3;Murrindindi Shire Council;VK3
+NS3;Nillumbik Shire Council;VK3
+NG3;Northern Grampians Shire Council;VK3
+PP3;Port Phillip City Council;VK3
+PS3;Pyrenees Shire Council;VK3
+QB3;Queenscliffe Borough;VK3
+SG3;South Gippsland Shire Council;VK3
+SS3;Southern Grampians Shire Council;VK3
+SC3;Stonnington City Council;VK3
+ST3;Strathbogie Shire Council;VK3
+SU3;Surf Coast Shire Council;VK3
+SH3;Swan Hill Rural City Council;VK3
+TS3;Towong Shire Council;VK3
+VK3;Unincorporated Vic;VK3
+WR3;Wangaratta Rural City Council;VK3
+WL3;Warrnambool City Council;VK3
+WS3;Wellington Shire Council;VK3
+WW3;West Wimmera Shire Council;VK3
+WH3;Whitehorse City Council;VK3
+WA3;Whittlesea City Council;VK3
+WO3;Wodonga City Council;VK3
+WY3;Wyndham City Council;VK3
+YC3;Yarra City Council;VK3
+YR3;Yarra Ranges Shire Council;VK3
+YS3;Yarriambiack Shire Council;VK3
+AU4;Aurukun Shire Council;VK4
+BL4;Balonne Shire Council;VK4
+BA4;Banana Shire Council;VK4
+BC4;Barcaldine Regional Council;VK4
+BO4;Barcoo Shire Council;VK4
+BT4;Blackall-Tambo Regional Council;VK4
+BZ4;Boulia Shire Council;VK4
+BN4;Brisbane City Council;VK4
+BS4;Bulloo Shire Council;VK4
+BU4;Bundaberg Regional Council;VK4
+BK4;Burdekin Shire Council;VK4
+BR4;Burke Shire Council;VK4
+CR4;Cairns Regional Council;VK4
+CP4;Carpentaria Shire Council;VK4
+CC4;Cassowary Coast Regional Council;VK4
+CH4;Central Highlands Regional Council (Qld);VK4
+CT4;Charters Towers Regional Council;VK4
+CG4;Cherbourg Shire Council;VK4
+CY4;Cloncurry Shire Council;VK4
+CK4;Cook Shire Council;VK4
+CS4;Croydon Shire Council;VK4
+DI4;Diamantina Shire Council;VK4
+DO4;Doomadgee Shire Council;VK4
+DG4;Douglas Shire Council;VK4
+ET4;Etheridge Shire Council;VK4
+FL4;Flinders Shire Council (Qld);VK4
+FC4;Fraser Coast Regional Council;VK4
+GR4;Gladstone Regional Council;VK4
+GC4;Gold Coast City Council;VK4
+GI4;Goondiwindi Regional Council;VK4
+GY4;Gympie Regional Council;VK4
+HB4;Hinchinbrook Shire Council;VK4
+HV4;Hope Vale Shire Council;VK4
+IP4;Ipswich City Council;VK4
+IR4;Isaac Regional Council;VK4
+KY4;Kowanyama Shire Council;VK4
+LS4;Livingstone Shire Council;VK4
+LH4;Lockhart River Shire Council;VK4
+LV4;Lockyer Valley Regional Council;VK4
+LC4;Logan City Council;VK4
+LO4;Longreach Regional Council;VK4
+MR4;Mackay Regional Council;VK4
+MP4;Mapoon Shire Council;VK4
+MC4;Maranoa Regional Council;VK4
+MS4;Mareeba Shire Council;VK4
+MK4;McKinlay Shire Council;VK4
+MB4;Moreton Bay Regional Council;VK4
+MG4;Mornington Shire Council;VK4
+MI4;Mount Isa City Council;VK4
+MH4;Murweh Shire Council;VK4
+NA4;Napranum Shire Council;VK4
+NS4;Noosa Shire Council;VK4
+NB4;North Burnett Regional Council;VK4
+NP4;Northern Peninsula Area Regional Council;VK4
+PI4;Palm Island Shire Council;VK4
+PS4;Paroo Shire Council;VK4
+PP4;Pormpuraaw Shire Council;VK4
+QS4;Quilpie Shire Council;VK4
+RS4;Redland City Council;VK4
+RI4;Richmond Shire Council;VK4
+RR4;Rockhampton Regional Council;VK4
+SR4;Scenic Rim Regional Council;VK4
+SM4;Somerset Regional Council;VK4
+SB4;South Burnett Regional Council;VK4
+SD4;Southern Downs Regional Council;VK4
+SC4;Sunshine Coast Regional Council;VK4
+TR4;Tablelands Regional Council;VK4
+TW4;Toowoomba Regional Council;VK4
+TI4;Torres Shire Council;VK4
+TS4;Torres Strait Island Regional Council;VK4
+TV4;Townsville City Council;VK4
+WP4;Weipa Town Council;VK4
+WD4;Western Downs Regional Council;VK4
+WR4;Whitsunday Regional Council;VK4
+WI4;Winton Shire Council;VK4
+WB4;Woorabinda Shire Council;VK4
+WW4;Wujal Wujal Shire Council;VK4
+YA4;Yarrabah Shire Council;VK4
+AD5;Adelaide City Council;VK5
+AH5;Adelaide Hills District Council;VK5
+AL5;Adelaide Plains District Council;VK5
+AX5;Alexandrina District Council;VK5
+AP5;Anangu Pitjantjatjara Aboriginal Council;VK5
+BA5;Barossa District Council;VK5
+BW5;Barunga West District Council;VK5
+BE5;Berri and Barmera District Council;VK5
+BU5;Burnside City Council;VK5
+CA5;Campbelltown City Council (SA);VK5
+CE5;Ceduna District Council;VK5
+CS5;Charles Sturt City Council;VK5
+CG5;Clare and Gilbert Valleys District Council;VK5
+CL5;Cleve District Council;VK5
+CP5;Coober Pedy District Council;VK5
+CC5;Copper Coast District Council;VK5
+EL5;Elliston District Council;VK5
+FR5;Flinders Ranges District Council;VK5
+FH5;Franklin Harbour District Council;VK5
+GA5;Gawler Town Council;VK5
+GR5;Goyder District Council;VK5
+GD5;Grant District Council;VK5
+HB5;Holdfast Bay City Council;VK5
+KI5;Kangaroo Island District Council;VK5
+KM5;Karoonda East Murray District Council;VK5
+KB5;Kimba District Council;VK5
+KR5;Kingston District Council (SA);VK5
+LR5;Light Regional Council;VK5
+LE5;Lower Eyre Peninsula District Council;VK5
+LW5;Loxton Waikerie District Council;VK5
+MT5;Maralinga Tjarutja Aboriginal Council;VK5
+MA5;Marion City Council;VK5
+MM5;Mid Murray District Council;VK5
+MC5;Mitcham City Council;VK5
+MB5;Mount Barker District Council;VK5
+MG5;Mount Gambier City Council;VK5
+MR5;Mount Remarkable District Council;VK5
+MU5;Murray Bridge Rural City Council;VK5
+NL5;Naracoorte and Lucindale District Council;VK5
+NA5;Northern Areas District Council;VK5
+NP5;Norwood Payneham St Peters City Council;VK5
+OC5;Onkaparinga City Council;VK5
+OR5;Orroroo/Carrieton District Council;VK5
+PH5;Peterborough District Council;VK5
+PC5;Playford City Council;VK5
+AE5;Port Adelaide Enfield City Council;VK5
+AC5;Port Augusta City Council;VK5
+PL5;Port Lincoln City Council;VK5
+PP5;Port Pirie City and Dists Municipality;VK5
+PR5;Prospect City Council;VK5
+RP5;Renmark Paringa District Council;VK5
+RD5;Robe District Council;VK5
+RX5;Roxby Downs Municipality;VK5
+SC5;Salisbury City Council;VK5
+SM5;Southern Mallee District Council;VK5
+SB5;Streaky Bay District Council;VK5
+TD5;Tatiara District Council;VK5
+TT5;Tea Tree Gully City Council;VK5
+CO5;The Coorong District Council;VK5
+TB5;Tumby Bay District Council;VK5
+XX5;Unincorporated SA;VK5
+UC5;Unley City Council;VK5
+VH5;Victor Harbor City Council;VK5
+WD5;Wakefield District Council;VK5
+WK5;Walkerville Municipality;VK5
+WR5;Wattle Range District Council;VK5
+WT5;West Torrens City Council;VK5
+WH5;Whyalla City Council;VK5
+WU5;Wudinna District Council;VK5
+YD5;Yankalilla District Council;VK5
+YP5;Yorke Peninsula District Council;VK5
+AL6;Albany City Council;VK6
+AK6;Armadale City Council;VK6
+AS6;Ashburton Shire Council;VK6
+AM6;Augusta-Margaret River Shire Council;VK6
+BA6;Bassendean Town Council;VK6
+BW6;Bayswater City Council;VK6
+BL6;Belmont City Council;VK6
+BV6;Beverley Shire Council;VK6
+BO6;Boddington Shire Council;VK6
+BB6;Boyup Brook Shire Council;VK6
+BG6;Bridgetown-Greenbushes Shire Council;VK6
+BK6;Brookton Shire Council;VK6
+BE6;Broome Shire Council;VK6
+TP6;Broomehill-Tambellup Shire Council;VK6
+BR6;Bruce Rock Shire Council;VK6
+BY6;Bunbury City Council;VK6
+BN6;Busselton City Council;VK6
+CB6;Cambridge Town Council;VK6
+CA6;Canning City Council;VK6
+CP6;Capel Shire Council;VK6
+CH6;Carnamah Shire Council;VK6
+CN6;Carnarvon Shire Council;VK6
+CV6;Chapman Valley Shire Council;VK6
+CI6;Chittering Shire Council;VK6
+CT6;Claremont Town Council;VK6
+CR6;Cockburn City Council;VK6
+CO6;Collie Shire Council;VK6
+CG6;Coolgardie Shire Council;VK6
+CW6;Coorow Shire Council;VK6
+CS6;Corrigin Shire Council;VK6
+CL6;Cottesloe Town Council;VK6
+CK6;Cranbrook Shire Council;VK6
+CQ6;Cuballing Shire Council;VK6
+CU6;Cue Shire Council;VK6
+CD6;Cunderdin Shire Council;VK6
+DU6;Dalwallinu Shire Council;VK6
+DN6;Dandaragan Shire Council;VK6
+DP6;Dardanup Shire Council;VK6
+DK6;Denmark Shire Council;VK6
+DW6;Derby-West Kimberley Shire Council;VK6
+DB6;Donnybrook-Balingup Shire Council;VK6
+DR6;Dowerin Shire Council;VK6
+DG6;Dumbleyung Shire Council;VK6
+DS6;Dundas Shire Council;VK6
+EF6;East Fremantle Town Council;VK6
+EP6;East Pilbara Shire Council;VK6
+ES6;Esperance Shire Council;VK6
+EH6;Exmouth Shire Council;VK6
+FM6;Fremantle City Council;VK6
+GG6;Gingin Shire Council;VK6
+GP6;Gnowangerup Shire Council;VK6
+GM6;Goomalling Shire Council;VK6
+GS6;Gosnells City Council;VK6
+GR6;Greater Geraldton City Council;VK6
+HC6;Halls Creek Shire Council;VK6
+HY6;Harvey Shire Council;VK6
+IN6;Irwin Shire Council;VK6
+JP6;Jerramungup Shire Council;VK6
+JO6;Joondalup City Council;VK6
+KM6;Kalamunda City Council;VK6
+KL6;Kalgoorlie/Boulder City Council;VK6
+KA6;Karratha City Council;VK6
+KG6;Katanning Shire Council;VK6
+KN6;Kellerberrin Shire Council;VK6
+KT6;Kent Shire Council;VK6
+KP6;Kojonup Shire Council;VK6
+KD6;Kondinin Shire Council;VK6
+KO6;Koorda Shire Council;VK6
+KU6;Kulin Shire Council;VK6
+KW6;Kwinana City Council;VK6
+LG6;Lake Grace Shire Council;VK6
+LV6;Laverton Shire Council;VK6
+LA6;Leonora Shire Council;VK6
+MH6;Mandurah City Council;VK6
+MP6;Manjimup Shire Council;VK6
+MK6;Meekatharra Shire Council;VK6
+MV6;Melville City Council;VK6
+MZ6;Menzies Shire Council;VK6
+MD6;Merredin Shire Council;VK6
+MW6;Mingenew Shire Council;VK6
+MO6;Moora Shire Council;VK6
+MR6;Morawa Shire Council;VK6
+MS6;Mosman Park Town Council;VK6
+MM6;Mount Magnet Shire Council;VK6
+ML6;Mount Marshall Shire Council;VK6
+MU6;Mukinbudin Shire Council;VK6
+MT6;Mundaring Shire Council;VK6
+MN6;Murchison Shire Council;VK6
+MY6;Murray Shire Council;VK6
+NP6;Nannup Shire Council;VK6
+NN6;Narembeen Shire Council;VK6
+NT6;Narrogin Shire Council;VK6
+NL6;Nedlands City Council;VK6
+NU6;Ngaanyatjarraku Shire Council;VK6
+NM6;Northam Shire Council;VK6
+NH6;Northampton Shire Council;VK6
+NR6;Nungarin Shire Council;VK6
+PG6;Peppermint Grove Shire Council;VK6
+PJ6;Perenjori Shire Council;VK6
+PE6;Perth City Council;VK6
+PY6;Pingelly Shire Council;VK6
+PT6;Plantagenet Shire Council;VK6
+PH6;Port Hedland Town Council;VK6
+QG6;Quairading Shire Council;VK6
+RT6;Ravensthorpe Shire Council;VK6
+RM6;Rockingham City Council;VK6
+SS6;Sandstone Shire Council;VK6
+SJ6;Serpentine-Jarrahdale Shire Council;VK6
+SB6;Shark Bay Shire Council;VK6
+SP6;South Perth City Council;VK6
+ST6;Stirling City Council;VK6
+SU6;Subiaco City Council;VK6
+SW6;Swan City Council;VK6
+TM6;Tammin Shire Council;VK6
+TS6;Three Springs Shire Council;VK6
+TY6;Toodyay Shire Council;VK6
+TG6;Trayning Shire Council;VK6
+UG6;Upper Gascoyne Shire Council;VK6
+VP6;Victoria Park Town Council;VK6
+VS6;Victoria Plains Shire Council;VK6
+VT6;Vincent City Council;VK6
+WN6;Wagin Shire Council;VK6
+WD6;Wandering Shire Council;VK6
+WO6;Wanneroo City Council;VK6
+WR6;Waroona Shire Council;VK6
+WA6;West Arthur Shire Council;VK6
+WS6;Westonia Shire Council;VK6
+WI6;Wickepin Shire Council;VK6
+WL6;Williams Shire Council;VK6
+WU6;Wiluna Shire Council;VK6
+WB6;Wongan-Ballidu Shire Council;VK6
+WG6;Woodanilling Shire Council;VK6
+WY6;Wyalkatchem Shire Council;VK6
+WE6;Wyndham-East Kimberley Shire Council;VK6
+YO6;Yalgoo Shire Council;VK6
+YN6;Yilgarn Shire Council;VK6
+YK6;York Shire Council;VK6
+BO7;Break O'Day Municipality;VK7
+BC7;Brighton Municipality;VK7
+BU7;Burnie City Council;VK7
+CC7;Central Coast Municipality (Tas.);VK7
+CH7;Central Highlands Municipality (Tas.);VK7
+CI7;Circular Head Municipality;VK7
+CL7;Clarence City Council;VK7
+DV7;Derwent Valley Municipality;VK7
+DC7;Devonport City Council;VK7
+DO7;Dorset Municipality;VK7
+FC7;Flinders Municipality (Tas.);VK7
+GT7;George Town Municipality;VK7
+GS7;Glamorgan/Spring Bay Municipality;VK7
+GC7;Glenorchy City Council;VK7
+HC7;Hobart City Council;VK7
+HV7;Huon Valley Municipality;VK7
+KC7;Kentish Municipality;VK7
+KI7;King Island Municipality;VK7
+KH7;Kingborough Municipality;VK7
+LC7;Latrobe Municipality (Tas.);VK7
+LA7;Launceston City Council;VK7
+MV7;Meander Valley Municipality;VK7
+NM7;Northern Midlands Municipality;VK7
+SC7;Sorell Municipality;VK7
+SM7;Southern Midlands Municipality;VK7
+TC7;Tasman Municipality;VK7
+WW7;Waratah/Wynyard Municipality;VK7
+WC7;West Coast Municipality;VK7
+WT7;West Tamar Municipality;VK7
+AS8;Alice Springs Town Council;VK8
+BS8;Barkly Regional Council;VK8
+BE8;Belyuen Shire Council;VK8
+CD8;Central Desert Regional Council;VK8
+CC8;Coomalie Shire Council;VK8
+DC8;Darwin City Council;VK8
+DW8;Darwin Waterfrount Precinct;VK8
+EA8;East Arnhem Regional Council;VK8
+GR8;Groote Archipelago;VK8
+KC8;Katherine Town Council;VK8
+LI8;Litchfield Municipality;VK8
+MC8;MacDonnell Regional Council;VK8
+PC8;Palmerston City Council;VK8
+RG8;Roper Gulf Regional Council;VK8
+TI8;Tiwi Islands Regional Council;VK8
+VK8;Unincorporated NT;VK8
+VD8;Victoria Daly Regional Council;VK8
+WS8;Wagait Shire Council;VK8
+WA8;West Arnhem Regional Council;VK8
+WD8;West Daly Regional Council;VK8
+XX0;Unincorp. Other Territories;Other

@@ -1,0 +1,131 @@
+{
+ "id": "APSPRINTCW",
+ "name": "Asia-Pacific Sprint CW",
+ "cabrillo": "AP-SPRINT",
+ "sponsor": "Asia-Pacific Sprint Contest Committee (JSFC)",
+ "rulesUrl": "https://jsfc.org/apsprint/aprule.txt",
+ "rulesVersion": "regolamento rivisto a gennaio 2024, aggiornato a ottobre 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primavera: 2° sabato di febbraio 11:00–13:00 UTC (20/40 m); autunno: 3ª domenica di ottobre 00:00–02:00 UTC (15/20 m)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "40",
+  "20",
+  "15"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "AP": {
+   "countries": [
+    "3D2",
+    "3D2/c",
+    "3D2/r",
+    "4W",
+    "1S",
+    "9M2",
+    "9M6",
+    "9V",
+    "BV",
+    "BV9P",
+    "BY",
+    "BS7",
+    "C2",
+    "DU",
+    "FK",
+    "FK/c",
+    "FW",
+    "H4",
+    "H40",
+    "HL",
+    "HS",
+    "JA",
+    "JD/o",
+    "JD/m",
+    "KH2",
+    "KH9",
+    "KH0",
+    "P2",
+    "T2",
+    "T30",
+    "T33",
+    "T8",
+    "V6",
+    "V7",
+    "V8",
+    "VK",
+    "VK9L",
+    "VK9N",
+    "VK9W",
+    "VK9M",
+    "VR",
+    "XU",
+    "3W",
+    "XX9",
+    "YB",
+    "YJ",
+    "ZL",
+    "ZL9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!AP",
+    "his": "!AP"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso",
+   "when": {
+    "his": "AP"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso",
+   "when": {
+    "my": "AP",
+    "his": "!AP"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Fuori dalla regione Asia-Pacifico si lavorano solo stazioni della regione (QSO tra stazioni esterne 0 punti, nessun moltiplicatore); dentro la regione si lavorano tutti. Regione: 3D2, 4W, 1S/9M0, 9M2, 9M6/8, 9V, BV, BV9, BY, BS, C2, DU, FK, FW, H4, HL, HS, JA, JD1, KH2, KH9, KH0, P29, T2, T30, T33, T8, UA0, V6, V7, V85, VK1-9 (tranne VK9X e VK9Y), VR, XU, XV/3W, XX9, YB, YJ, ZL (tranne Chatham e Kermadec). LIMITE: UA0 (Russia asiatica distretto 0) fa parte della regione ma il programma non la distingue da UA9: contala a mano. Scambio RS(T) + progressivo da 001. Doppio per banda. Moltiplicatori: prefissi WPX una sola volta nel contest (non per banda). Punteggio: QSO × prefissi. Solo singolo operatore, una radio (niente SO2R). Dopo il QSO la stazione chiamata si sposta di almeno 1 kHz in CW (6 kHz in SSB). Log Cabrillo nominativo.CBR a apsprint@jsfc.org entro 7 giorni."
+}

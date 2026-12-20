@@ -1,0 +1,93 @@
+{
+ "id": "YBDXSSB",
+ "name": "YB DX Contest (SSB)",
+ "cabrillo": "YB DX Contest",
+ "sponsor": "YB DX Contest Committee (Indonesia)",
+ "rulesUrl": "https://ybdxcontest.com/",
+ "rulesVersion": "regolamento sul sito ufficiale (edizione 2027) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend di gennaio, sabato 00:00–23:59 UTC (2027: 9 gennaio)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "YB": {
+   "countries": [
+    "YB"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "YB"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "ybpfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso YB",
+   "when": {
+    "his": "YB"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Regolamento per le stazioni non indonesiane (gli indonesiani hanno un regolamento a parte). Scambio 59 + progressivo. Punti: stazioni YB 10, stesso paese 1, stesso continente 2, altro continente 3. Moltiplicatori per banda: prefissi YB (YB0-9/YE, YC/YF, YD/YG, 7A–7I, 8A–8I; YB1AR/2 vale YB2) + entità DXCC. Punteggio: punti × (prefissi YB + DXCC). Autospot permesso. QSO validi se nel log di entrambi, o se il nominativo compare in almeno 3 log. Solo Cabrillo, da caricare sul sito entro 7 giorni. Nome CONTEST: «YB DX Contest» dal file UDC N1MM ufficiale."
+}

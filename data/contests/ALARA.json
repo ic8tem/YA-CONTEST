@@ -1,0 +1,96 @@
+{
+ "id": "ALARA",
+ "name": "ALARA Contest (Australian Ladies Amateur Radio Association)",
+ "cabrillo": "ALARA",
+ "sponsor": "ALARA",
+ "rulesUrl": "https://www.alara.org.au/contests/index.html",
+ "rulesVersion": "47° ALARA Contest 2027 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo weekend completo di agosto, sabato 06:00 – domenica 05:59 UTC (2027: 28–29 agosto)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "MEMBER": {
+   "field": "cat",
+   "regex": "^(A|M|ALARA|MEMBER)$"
+  },
+  "YL": {
+   "field": "cat",
+   "regex": "^YL$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "text:OM"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "cat",
+    "kind": "text",
+    "label": "ALARA/YL/OM"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "YL"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "factor": 2
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Le YL lavorano tutti, gli OM solo le YL. Scambio: RS(T) + progressivo da 001 + nome + ALARA (socia) / YL / OM: nel campo ALARA/YL/OM scrivi ALARA (o M) per le socie, YL per le YL non socie, OM per gli OM; l'invio è preimpostato «OM»: aggiungi il tuo nome (e scrivi YL se sei una YL). Punti in fonia: socia ALARA 5, YL non socia (anche gruppi Guide) 4, OM 3 (solo per le YL); in CW punti doppi. Nessun moltiplicatore: punteggio = somma dei punti. Tutte le bande HF tranne 160 m e WARC; valgono anche i QSO via Echolink (non gestiti). La stessa stazione si può rilavorare sulla stessa banda e modo dopo più di un'ora: il programma segna doppio il QSO ripetuto, va lasciato nel log. Log stampabile in Word o Excel (foglio di log ufficiale sul sito) con nome, indirizzo e punteggio, a contest@alara.org.au entro il 30 settembre. Nessun Cabrillo ufficiale: nome CONTEST: ALARA solo indicativo."
+}

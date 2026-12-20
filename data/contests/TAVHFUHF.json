@@ -1,0 +1,75 @@
+{
+ "id": "TAVHFUHF",
+ "name": "TA VHF-UHF Contest (TRAC)",
+ "cabrillo": "TA-VHF-UHF",
+ "sponsor": "TRAC (Türkiye Radyo Amatörleri Cemiyeti)",
+ "rulesUrl": "https://trac.org.tr/tr/ta-vhf-uhf-contest-2026-english",
+ "rulesVersion": "edizione 2026 (4–5 luglio) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di luglio, sabato 12:00 – domenica 12:00 UTC (24 h)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "6": 1,
+   "2": 2,
+   "70cm": 3
+  }
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "mode": [
+     "SSB"
+    ]
+   },
+   "factor": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "factor": 3
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Solo modi analogici (CW, SSB, FM; niente FT8/DMR/C4FM, ripetitori o Echolink). Scambio RS(T) + progressivo da 001 per OGNI banda (prosegue tra i modi della stessa banda) + locatore a 6 caratteri. Punti: km × 1 (6 m), × 2 (2 m), × 3 (70 cm), poi × 1 FM, × 2 SSB, × 3 CW; punteggio = somma. Un solo QSO per banda con la stessa stazione: se la si lavora in più modi vale quello col fattore più alto (il programma tiene il primo e segna doppi gli altri). Stranieri: almeno 5 QSO con stazioni TA (multi-op 8) per inviare il log. Log solo EDI generato da N1MM (regole VHF_UHF_TA) da caricare su home.kayhan.name.tr:8080 entro due settimane: il nome del contest nell'EDI è quello dell'UDC N1MM."
+}

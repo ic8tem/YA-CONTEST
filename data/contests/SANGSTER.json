@@ -1,0 +1,102 @@
+{
+ "id": "SANGSTER",
+ "name": "NZART Sangster Shield (QRP CW)",
+ "cabrillo": "SANGSTER-SHIELD",
+ "sponsor": "NZART",
+ "rulesUrl": "https://www.nzart.org.nz/activities/contests/sangster-shield",
+ "rulesVersion": "regolamento aggiornato al 7 dicembre 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di maggio, 08:00–11:00 UTC (sei periodi di 30 minuti)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ZL": {
+   "countries": [
+    "ZL"
+   ]
+  }
+ },
+ "sent": {
+  "ZL": [
+   "rst",
+   "serial",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "ZL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "br",
+    "kind": "number",
+    "label": "Branch NZART"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!ZL",
+    "his": "!ZL"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "ZL",
+    "his": "ZL"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 10
+  }
+ ],
+ "mults": [
+  {
+   "id": "br",
+   "source": "rcvd:br",
+   "per": "contest",
+   "label": "Branch NZART",
+   "when": {
+    "his": "ZL"
+   },
+   "regex": "^[0-9]{1,3}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW in 80 m; i ZL al massimo 5 W PEP, gli stranieri con la potenza della propria licenza. Valgono solo i QSO tra ZL e tra ZL e stranieri (stranieri tra loro 0 punti). Scambio: ZL RST + progressivo + numero della branch NZART (es. 599 001 11: scrivilo in Stazione › Sezione); stranieri RST + progressivo. Punti: ZL-estero 10, ZL-ZL 5, estero-ZL 10. Moltiplicatori: branch diverse lavorate (la propria branch dà punti ma non moltiplicatore: non gestito). Punteggio: punti × branch. La stessa stazione si può rilavorare in ogni mezz'ora (08:00–08:29, 08:30–08:59...) ma non due volte di fila senza un QSO intermedio o 5 minuti: il programma segna doppio ogni QSO ripetuto sulla banda, va lasciato nel log. Log (testo, Cabrillo, Word o Excel) con foglio riassuntivo a sangster@nzart.org.nz entro il quarto sabato dopo il contest. Nome CONTEST: del Cabrillo non indicato: da confermare."
+}

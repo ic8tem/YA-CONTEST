@@ -1,0 +1,74 @@
+{
+ "id": "NZARTMEM",
+ "name": "NZART Memorial Contest",
+ "cabrillo": "NZART-MEMORIAL",
+ "sponsor": "NZART",
+ "rulesUrl": "https://nzart.org.nz/activities/contests/memorial-contest/",
+ "rulesVersion": "regolamento aggiornato al 7 dicembre 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato di luglio, 08:00–11:00 UTC (tre periodi di un'ora)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "OC": {
+   "continents": [
+    "OC"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "mode",
+   "label": "Prefisso Oceania",
+   "when": {
+    "his": "OC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo 80 m (CW 3520–3550, SSB 3610–3660 kHz), max 100 W (QRP 5 W CW / 10 W SSB). Scambio RS(T) + progressivo da 001. SSB 1 punto, CW 2. Moltiplicatori: prefissi ZL, VK e dell'Oceania diversi per ciascun modo. Punteggio: punti × moltiplicatori. La stessa stazione si può lavorare una volta in SSB e una in CW in OGNI periodo di un'ora (08, 09, 10 UTC), non in QSO consecutivi: il programma segna come doppio il secondo QSO nello stesso modo anche se in un altro periodo, va lasciato nel log. Log Cabrillo a contests@nzart.org.nz entro il 31 luglio. Nome CONTEST: del Cabrillo non indicato dal regolamento (file UDC N1MM): da confermare."
+}

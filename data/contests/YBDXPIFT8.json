@@ -2,12 +2,22 @@
  "id": "YBDXPIFT8",
  "name": "YBDXPI FT8 Contest",
  "cabrillo": "YBDXPI",
- "sponsor": "YBDXPI",
+ "sponsor": "YBDXPI (YB DX Persatuan Indonesia)",
  "rulesUrl": "https://contest.ybdxpi.net/ft8/rules/",
- "rulesVersion": "dalla scheda WA7BNM fornita dall'utente · da verificare",
+ "rulesVersion": "edizione 2026 (7–8 novembre) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di novembre, sabato 00:00 – domenica 23:59 UTC (48 h)",
  "modes": [
   "FT8"
  ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
  "stationTypes": {
   "YB": {
    "countries": [
@@ -44,7 +54,7 @@
   },
   {
    "when": {
-    "rel": "otherContinent"
+    "rel": "any"
    },
    "points": 3
   }
@@ -63,14 +73,7 @@
    "label": "DXCC"
   }
  ],
- "notes": "5 punti con i soci YBDXPI: elenco soci non incluso.",
- "bands": [
-  "160",
-  "80",
-  "40",
-  "20",
-  "15",
-  "10"
- ],
- "dupe": "band"
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo FT8, 160–10 m senza WARC (sottobande consigliate x.090–x.100). Scambio: quadrato a 4 caratteri. Punti: stesso paese 1, stesso continente 2, altro continente 3; 5 punti con i soci YBDXPI di qualsiasi paese (elenco soci nella lista sezioni N1MM, non incluso). Moltiplicatori per banda: prefissi + entità DXCC. Punteggio: punti × moltiplicatori. Errori di nominativo/scambio, differenza d'orario oltre 1 minuto e NIL: niente punti né moltiplicatore. Log Cabrillo da WSJT-X, file nominativo.log, entro 7 giorni. Nome CONTEST: del Cabrillo non indicato nel regolamento (si usa quello di WSJT-X/UDC): YBDXPI da confermare."
 }

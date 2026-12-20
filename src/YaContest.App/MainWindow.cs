@@ -290,7 +290,7 @@ public sealed partial class MainWindow : Window
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
-        help.ItemsSource = new object[] { Item("Manuale d'uso", () => new ManualWindow().Show(this), new KeyGesture(Key.F1, KeyModifiers.Shift)), Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
+        help.ItemsSource = new object[] { Item("Manuale d'uso", () => new ManualWindow().Show(this), new KeyGesture(Key.F1, KeyModifiers.Shift)), Item("Manuale in PDF (da stampare)", OpenManualPdf), Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
         return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
     }
 
@@ -1142,6 +1142,17 @@ public sealed partial class MainWindow : Window
         if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q.Id); }
     }
 
+
+    /// <summary>Manuale in PDF nella lingua scelta (data/manuale/pdf), con il programma predefinito del sistema.</summary>
+    void OpenManualPdf()
+    {
+        var dir = Path.Combine(AppContext.BaseDirectory, "data", "manuale", "pdf");
+        var f = Path.Combine(dir, ManualWindow.Language == "it" ? "Manuale.pdf" : $"Manuale.{ManualWindow.Language}.pdf");
+        if (!File.Exists(f)) f = Path.Combine(dir, "Manuale.pdf");
+        if (!File.Exists(f)) { Toast("Manuale PDF non trovato: " + dir); return; }
+        try { _ = Launcher.LaunchFileInfoAsync(new FileInfo(f)); }
+        catch (Exception ex) { Toast(f + " — " + ErrorText.Of(ex)); }
+    }
 
     void OpenFolder(string dir)
     {

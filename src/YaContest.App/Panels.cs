@@ -186,13 +186,16 @@ public sealed class SpotPanel : UserControl
         foreach (var s in _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true)).OrderBy(x => x.FreqKHz).Take(120))
         {
             var status = svc?.SpotStatus(s) ?? "";
+            var bust = status == "doppio" ? null : svc?.BustedHint(s);
             var row = new DockPanel { Margin = new Thickness(0, 2) };
+            if (bust != null) { status = "forse " + bust; ToolTip.SetTip(row, $"Spot forse sbagliato: {s.Call} non è nel MASTER.SCP, {bust} sì"); }
             var st = Ui.Text(status, 11, false, "YaMuted"); DockPanel.SetDock(st, Dock.Right); row.Children.Add(st);
             var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
             p.Children.Add(Ui.Text(s.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), 13, false, "YaMuted", true));
             // come N1MM: verde = due o più moltiplicatori nuovi diversi, rosso = uno
             var c = Ui.Text(s.Call, 13, true, status == "molt.2" ? "YaMult2" : status == "molt." ? "YaMult1" : status == "doppio" ? "YaDupe" : "YaNew", true);
             if (status == "doppio") c.TextDecorations = TextDecorations.Strikethrough;
+            if (bust != null) { c.FontStyle = FontStyle.Italic; c.Opacity = 0.7; }
             p.Children.Add(c);
             row.Children.Add(p);
             row.Cursor = new Cursor(StandardCursorType.Hand);

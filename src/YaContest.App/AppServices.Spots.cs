@@ -107,6 +107,32 @@ public sealed partial class AppServices
         catch { return ""; }
     }
 
+    readonly Dictionary<string, string?> _bustCache = new(StringComparer.OrdinalIgnoreCase);
+    int _bustScpCount = -1;
+
+    /// <summary>
+    /// Spot probabilmente sbagliato ("busted", come N1MM): il nominativo non è nel MASTER.SCP né nel log, mentre uno
+    /// a un carattere di distanza c'è. Si preferisce il candidato già nel log o spottato vicino (±1 kHz, 15 minuti);
+    /// altrimenti solo se è uno. Restituisce il nominativo probabile, o null.
+    /// </summary>
+    public string? BustedHint(SpotItem s)
+    {
+        if (KnowsCall(s.Call) != false) return null;
+        var session = _w.Session;
+        if (session != null) lock (session.Log) if (session.Log.Any(q => string.Equals(q.Call, s.Call, StringComparison.OrdinalIgnoreCase))) return null;
+        if (_bustScpCount != _scp.Count) { _bustCache.Clear(); _bustScpCount = _scp.Count; }
+        List<string> cands;
+        try { cands = _scp.NPlusOne(s.Call, SpotMode(s) is "PH" or "SSB" or "USB" or "LSB" or "FM" or "AM" ? "SSB" : "CW", 6).Select(c => c.Call).ToList(); } catch { return null; }
+        if (cands.Count == 0) return null;
+        var near = _w.SpotsPanel.Spots.Where(x => Math.Abs(x.FreqKHz - s.FreqKHz) <= 1 && (DateTime.UtcNow - x.Time).TotalMinutes < 15).Select(x => x.Call).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var inLog = session == null ? new HashSet<string>() : session.Log.Select(q => q.Call).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var best = cands.FirstOrDefault(c => near.Contains(c)) ?? cands.FirstOrDefault(c => inLog.Contains(c));
+        if (best == null && _bustCache.TryGetValue(s.Call, out var cached)) return cached;
+        best ??= cands.Count == 1 ? cands[0] : null;
+        _bustCache[s.Call] = best;
+        return best;
+    }
+
     /// <summary>Ctrl+Su/Giù: spot precedente o successivo sulla banda, saltando doppi e modi fuori contest.</summary>
     public void NextSpot(int dir)
     {

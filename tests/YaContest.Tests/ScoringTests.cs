@@ -135,6 +135,15 @@ public class ScoringTests
         Assert.Equal(2 + 5, r.Mults);
     }
 
+    [Fact] public void OkomDx_straniero_conta_distretti_e_paesi()
+    {
+        var e = new ScoringEngine(Def("OKOMDXCW"), new StationInfo { Call = "IC8TEM" }, Cty);
+        var r = e.Score(new[] { Q("OK1ABC", "20", Mode.CW, "599", "APB"), Q("OM3XYZ", "20", Mode.CW, "599", "BAA"), Q("DL1ABC", "20", Mode.CW, "599", "001"),
+                                Q("K1AR", "20", Mode.CW, "599", "002"), Q("I2XYZ", "20", Mode.CW, "599", "003"), Q("DL1ABC/MM", "40", Mode.CW, "599", "004") });
+        Assert.Equal(10 + 10 + 3 + 5 + 1 + 5, r.Points);
+        Assert.Equal(2 + 5, r.Mults);   // distretti APB e BAA; paesi OK, OM, DL, K, I su 20; la /MM niente
+    }
+
     [Fact] public void Vermont_bassa_potenza_fino_a_150_W()
     {
         var e = new ScoringEngine(Def("QP_VT"), new StationInfo { Call = "IC8TEM", PowerW = 150 }, Cty);

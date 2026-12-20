@@ -80,3 +80,4 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - QP_VT: bassa potenza fino a 150 W (nuovi campi `qrpMaxW`/`lowPowerMaxW` della definizione).
 - IARU 70 MHz: locatore di 4 caratteri solo a 50 MHz. ARI4080: rulesUrl.
 - Bande millimetriche aggiunte al programma: 4mm (75G), 2.5mm (122G), 2mm (134G), 1.2mm (241G).
+- OKOMDXCW/SSB: paesi DXCC + WAE per banda per tutte le stazioni, /MM 5 punti e non moltiplicatori (regolamento 2026).

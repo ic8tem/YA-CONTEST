@@ -4,7 +4,7 @@
  "cabrillo": "OK-OM-DX",
  "sponsor": "CRK",
  "rulesUrl": "http://okomdx.crk.cz/index.php?page=SSB-rules-english",
- "rulesVersion": "DA VERIFICARE · ricavato dalla versione CW (stessa scheda WA7BNM); il sito ufficiale okomdx.crk.cz non è raggiungibile (certificato TLS non valido per il nome, 2026-12-20)",
+ "rulesVersion": "OK/OM DX Contest, regolamento 2026 (okomdx.crk.cz), verificato il 2026-12-20",
  "when": "DA VERIFICARE: data non controllata sul regolamento ufficiale",
  "stationTypes": {
   "OKOM": {
@@ -19,6 +19,11 @@
     "UA2",
     "UA9",
     "EU"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
    ]
   }
  },
@@ -59,6 +64,12 @@
   ]
  },
  "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 5
+  },
   {
    "when": {
     "his": "OKOM",
@@ -104,11 +115,11 @@
   },
   {
    "id": "dxcc",
-   "source": "dxcc",
+   "source": "waeDxcc",
    "per": "band",
-   "label": "DXCC",
+   "label": "Paese (DXCC + WAE)",
    "when": {
-    "my": "OKOM"
+    "his": "!MM"
    }
   }
  ],
@@ -124,7 +135,7 @@
   "10"
  ],
  "dupe": "band",
- "notes": "Copia della definizione CW con il modo SSB: regolamento SSB non letto (okomdx.crk.cz irraggiungibile il 2026-12-20). Scambio: OK/OM RS + sigla dell'okres; gli altri RS + progressivo. Ricontrollare data, punti e moltiplicatori.",
+ "notes": "Scambio: OK/OM RST + sigla del distretto (okres, 3 lettere); gli altri RST + progressivo. Punti: OK/OM 2 col proprio paese, 3 con un altro paese del continente (OK–OM = 3), 5 con un altro continente; gli altri 10 con OK/OM, 1 col proprio paese, 3 nel continente, 5 fuori. Le /MM valgono 5 punti per tutti e non sono moltiplicatori. Moltiplicatori per tutti, per banda: distretti OK/OM e paesi (elenco DXCC più WAE).",
  "rules": {
   "source": "http://okomdx.crk.cz/index.php?page=SSB-rules-english (OK-OM DX SSB Contest 2026, sito ufficiale ČRK raggiunto via http), verificato il 2026-12-20",
   "forbidden": [

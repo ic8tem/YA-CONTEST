@@ -24,6 +24,12 @@
    "callSuffixes": [
     "/MM"
    ]
+  },
+  "R1": {
+   "continents": [
+    "EU",
+    "AF"
+   ]
   }
  },
  "sent": {
@@ -204,7 +210,10 @@
     "minKHz": 1800,
     "maxKHz": 1810,
     "forbidden": true,
-    "reason": "CQ 160: in Regione ITU 1 la banda del contest è 1810–2000 kHz"
+    "reason": "CQ 160: in Regione ITU 1 la banda del contest è 1810–2000 kHz",
+    "when": {
+     "my": "R1"
+    }
    }
   ]
  }

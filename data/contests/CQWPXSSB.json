@@ -14,6 +14,12 @@
    "continents": [
     "NA"
    ]
+  },
+  "R1": {
+   "continents": [
+    "EU",
+    "AF"
+   ]
   }
  },
  "sent": {
@@ -459,14 +465,20 @@
     "minKHz": 1800,
     "maxKHz": 1810,
     "forbidden": true,
-    "reason": "CQ WPX: per le stazioni della Regione ITU 1 vietato trasmettere sotto 1810 kHz"
+    "reason": "CQ WPX: per le stazioni della Regione ITU 1 vietato trasmettere sotto 1810 kHz",
+    "when": {
+     "my": "R1"
+    }
    },
    {
     "band": "40",
     "minKHz": 7200,
     "maxKHz": 7300,
     "forbidden": true,
-    "reason": "CQ WPX: per le stazioni della Regione ITU 1 vietato trasmettere sopra 7200 kHz nel weekend SSB"
+    "reason": "CQ WPX: per le stazioni della Regione ITU 1 vietato trasmettere sopra 7200 kHz nel weekend SSB",
+    "when": {
+     "my": "R1"
+    }
    }
   ],
   "submission": {

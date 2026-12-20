@@ -683,7 +683,10 @@
     "minKHz": 1800,
     "maxKHz": 1810,
     "forbidden": true,
-    "reason": "CQ WW: per le stazioni della Regione ITU 1 vietato trasmettere sotto 1810 kHz"
+    "reason": "CQ WW: per le stazioni della Regione ITU 1 vietato trasmettere sotto 1810 kHz",
+    "when": {
+     "my": "R1"
+    }
    }
   ],
   "submission": {
@@ -695,6 +698,14 @@
   },
   "checks": {
    "zoneMatchesCall": true
+  }
+ },
+ "stationTypes": {
+  "R1": {
+   "continents": [
+    "EU",
+    "AF"
+   ]
   }
  }
 }

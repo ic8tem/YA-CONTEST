@@ -11,14 +11,46 @@ internal static class Program
     {
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };
+        Render = RenderChoice(args);
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 
-    public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>()
+    /// <summary>Disegno scelto con "--render=software|gpu|wgl" o con la variabile YA_RENDER; "" = automatico.</summary>
+    static string Render = "";
+
+    static string RenderChoice(string[] args)
+    {
+        var a = args.FirstOrDefault(x => x.StartsWith("--render=", StringComparison.OrdinalIgnoreCase))?[9..]
+                ?? (args.Contains("--software", StringComparer.OrdinalIgnoreCase) ? "software" : null)
+                ?? Environment.GetEnvironmentVariable("YA_RENDER") ?? "";
+        return a.Trim().ToLowerInvariant();
+    }
+
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        var b = AppBuilder.Configure<App>()
             .UsePlatformDetect()
-            .With(new FontManagerOptions { DefaultFamilyName = "avares://YA-CONTEST/Assets/Fonts#Inter" })
-            .LogToTrace();
+            .With(new FontManagerOptions { DefaultFamilyName = "avares://YA-CONTEST/Assets/Fonts#Inter" });
+        // Automatico (predefinito di Avalonia): Windows prova la GPU (ANGLE su Direct3D 11) e, se il driver non la offre,
+        // ripiega sul disegno software; su Windows 7 la composizione è quella classica (niente DirectComposition).
+        // Con driver vecchi o difettosi (finestra nera, sfarfallio, crash all'avvio) "--render=software" li evita del tutto;
+        // "--render=wgl" usa OpenGL al posto di Direct3D.
+        switch (Render)
+        {
+            case "software" or "sw" or "cpu":
+                b = b.With(new Win32PlatformOptions { RenderingMode = new[] { Win32RenderingMode.Software } })
+                     .With(new X11PlatformOptions { RenderingMode = new[] { X11RenderingMode.Software } });
+                break;
+            case "wgl" or "opengl" or "gl":
+                b = b.With(new Win32PlatformOptions { RenderingMode = new[] { Win32RenderingMode.Wgl, Win32RenderingMode.Software } })
+                     .With(new X11PlatformOptions { RenderingMode = new[] { X11RenderingMode.Glx, X11RenderingMode.Software } });
+                break;
+            case "gpu" or "angle":
+                b = b.With(new Win32PlatformOptions { RenderingMode = new[] { Win32RenderingMode.AngleEgl, Win32RenderingMode.Wgl, Win32RenderingMode.Software } });
+                break;
+        }
+        return b.LogToTrace();
+    }
 }
 
 /// <summary>File di diagnosi locale: l'utente lo invia solo se vuole.</summary>

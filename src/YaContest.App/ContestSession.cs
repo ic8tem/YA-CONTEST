@@ -87,7 +87,7 @@ public sealed class ContestSession
         Log.Add(q);
         Append(new Rec { Op = "add", Q = q });
         _undo.Push(("del", q.Id.ToString()));
-        Rescore();
+        RescoreAppended();
         return q;
     }
 
@@ -128,8 +128,11 @@ public sealed class ContestSession
         t.Id = Qtcs.Count == 0 ? 1 : Qtcs.Max(x => x.Id) + 1;
         Qtcs.Add(t);
         Append(new Rec { Op = "qtc", T = t });
-        Rescore();
+        RescoreAppended();
     }
+
+    /// <summary>Cosa ha annullato l'ultimo Undo (es. "inserimento di DL1ABC"), per il messaggio all'operatore.</summary>
+    public string LastUndo { get; private set; } = "";
 
     /// <summary>Annulla l'ultima modifica al log.</summary>
     public bool Undo()
@@ -138,12 +141,20 @@ public sealed class ContestSession
         var (op, data) = _undo.Pop();
         switch (op)
         {
-            case "del": var id = long.Parse(data); Log.RemoveAll(x => x.Id == id); Append(new Rec { Op = "del", Id = id }); break;
-            case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); break;
-            case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); break;
+            case "del": var id = long.Parse(data); LastUndo = "inserimento di " + (Log.FirstOrDefault(x => x.Id == id)?.Call ?? "QSO"); Log.RemoveAll(x => x.Id == id); Append(new Rec { Op = "del", Id = id }); break;
+            case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); LastUndo = "modifica di " + old.Call; break;
+            case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); LastUndo = "cancellazione di " + q.Call; break;
         }
         Rescore();
         return true;
+    }
+
+    /// <summary>Dopo QSO aggiunti in coda o QTC: il motore aggiorna il calcolo precedente invece di rileggere tutto il log
+    /// (a 5000+ QSO il ricalcolo completo a ogni QSO pesa sui PC vecchi); se non si può, ricalcola tutto.</summary>
+    void RescoreAppended()
+    {
+        Score = Engine.ScoreAppended(Log, Qtcs) ?? Engine.Score(Log, Qtcs);
+        Changed?.Invoke();
     }
 
     public void Rescore()

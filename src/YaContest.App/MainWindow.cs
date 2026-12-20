@@ -401,10 +401,8 @@ public sealed partial class MainWindow : Window
         var s = _session;
         _title.Text = $"{s.Def.Name} · {_s.Station.Call}";
         Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}";
-        _rows.Clear();
-        foreach (var q in s.Log.OrderBy(q => q.TimeUtc).TakeLast(500)) _rows.Add(new LogRow(q));
-        if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null);
         var r = s.Score;
+        RefreshRows(s, r);
         _status.Text = $"QSO {r.Qsos}  Punti {r.Points:N0}  Molt. {r.Mults:0.#}" + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + (r.OdxKm > 0 ? $"  ODX {r.OdxCall} {r.OdxKm} km" : "") + $"  Rate {Rate(10)}/h";
         _scoreStatus.Text = $"{r.Score:N0}";
         _score.Update(s, Rate(10), Rate(100));
@@ -412,6 +410,32 @@ public sealed partial class MainWindow : Window
         _qtc.Refresh();
         RefreshRadio();
         OnCallChanged();
+    }
+
+    // righe della tabella del log: ricostruite solo se il log è cambiato, e dopo un QSO aggiunto in coda solo la riga nuova
+    // (ricreare 500 righe del DataGrid a ogni QSO e a ogni aggiornamento della radio pesa sui PC vecchi)
+    const int MaxRows = 500;
+    ContestSession? _rowsSession;
+    ScoreResult? _rowsScore;
+    int _rowsLogCount;
+
+    void RefreshRows(ContestSession s, ScoreResult r)
+    {
+        if (ReferenceEquals(s, _rowsSession) && ReferenceEquals(r, _rowsScore)) return;
+        if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount)
+        {
+            // stesso calcolo completo, solo QSO aggiunti in coda (e non anteriori): in fondo alla tabella, in ordine di orario
+            for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i]));
+            while (_rows.Count > MaxRows) _rows.RemoveAt(0);
+        }
+        else
+        {
+            _rows.Clear();
+            foreach (var q in s.Log.OrderBy(q => q.TimeUtc).TakeLast(MaxRows)) _rows.Add(new LogRow(q));
+        }
+        bool added = s.Log.Count != _rowsLogCount || !ReferenceEquals(s, _rowsSession);
+        _rowsSession = s; _rowsScore = r; _rowsLogCount = s.Log.Count;
+        if (_rows.Count > 0 && added) _grid.ScrollIntoView(_rows[^1], null);
     }
 
     int Rate(int n)
@@ -496,7 +520,10 @@ public sealed partial class MainWindow : Window
 
     void OnCallChanged()
     {
-        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        // con minuscole Ui.Upper riscrive subito il testo in maiuscolo e l'evento torna: si lavora una volta sola
+        var raw = _call.Text ?? "";
+        if (raw != raw.ToUpperInvariant()) return;
+        var call = raw.Trim().ToUpperInvariant();
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);

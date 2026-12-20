@@ -698,7 +698,8 @@ public sealed class AppServices : IDisposable
     {
         try
         {
-            _rtty = new RttyEngine(12000, _s.RttyMark, _s.RttyMark + _s.RttyShift);
+            _rtty = new RttyEngine(12000, _s.RttyMark, _s.RttyMark + _s.RttyShift, 45.45, RttyDecoders.All,
+                                   RttyFlags.Afc | RttyFlags.UnshiftOnSpace | (DeepLowCpu() ? RttyFlags.DeepLowCpu : RttyFlags.None));
             try { _rtty.SetCallsignList(null); } catch { }
             _rtty.CharReceived += OnRttyChar;
             _rtty.StartCapture(_s.AudioInDevice);
@@ -715,6 +716,20 @@ public sealed class AppServices : IDisposable
             _w.Digital.SetStatus(_rttyError);
             Safe(() => _rtty?.Dispose()); _rtty = null;
         }
+    }
+
+    /// <summary>
+    /// Decodificatore C (rete neurale) in modalità "low CPU" (finestre ogni 2 s, testo ~4 s in ritardo) sui PC senza AVX2
+    /// con 1–2 core: misurato su 12 kHz, completo costa ~16 % di un core con AVX2, ~27 % con SSE e ~37 % con il codice
+    /// generico su uno Xeon recente, quindi su un Core 2 / Pentium dual core (e nella DLL a 32 bit) può superare un core
+    /// intero e togliere CPU all'interfaccia; in low CPU è ~5–7 volte meno. YA_DEEPRTTY=full|low forza la scelta.
+    /// </summary>
+    static bool DeepLowCpu()
+    {
+        var env = (Environment.GetEnvironmentVariable("YA_DEEPRTTY") ?? "").Trim().ToLowerInvariant();
+        if (env is "full" or "low") return env == "low";
+        try { return !RttyEngine.DeepInfo.Contains("avx2", StringComparison.OrdinalIgnoreCase) && Environment.ProcessorCount <= 2; }
+        catch { return false; }
     }
 
     void StopRttyRx()

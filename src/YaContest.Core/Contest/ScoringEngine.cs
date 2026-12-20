@@ -30,6 +30,11 @@ public sealed class ScoreResult
     public int OdxKm { get; set; }
     public string OdxCall { get; set; } = "";
     public string Formula { get; set; } = "";
+    /// <summary>Calcolato aggiungendo QSO in coda al calcolo precedente (i QSO già in log non sono cambiati).</summary>
+    public bool Incremental { get; set; }
+    /// <summary>Numero del ricalcolo completo da cui deriva: due risultati con lo stesso numero vengono dallo stesso log,
+    /// con al più QSO aggiunti in coda (la tabella del log può aggiungere solo le righe nuove).</summary>
+    public long Generation { get; set; }
 }
 
 /// <summary>Esito della valutazione di un QSO non ancora registrato (riga di inserimento).</summary>
@@ -462,77 +467,149 @@ public sealed class ScoringEngine
 
     static string BaseCall(string call) => CtyDat.EffectiveCall(call) == call ? call : call.Split('/').OrderByDescending(p => p.Length).First();
 
+    /// <summary>
+    /// Stato del calcolo dopo l'ultimo <see cref="Score"/>: serve ad aggiungere un QSO senza ricalcolare tutto il log
+    /// (<see cref="ScoreAppended"/>) e a <see cref="Evaluate"/> per non rileggere il log a ogni tasto.
+    /// </summary>
+    sealed class ScoreState
+    {
+        public readonly HashSet<string> Dupes = new(StringComparer.OrdinalIgnoreCase);
+        public readonly HashSet<string> Mults = new(StringComparer.OrdinalIgnoreCase);
+        public readonly HashSet<string> Bonuses = new(StringComparer.OrdinalIgnoreCase);
+        public readonly HashSet<string> Continents = new(StringComparer.OrdinalIgnoreCase);
+        public readonly Dictionary<string, BandScore> ByBand = new();
+        public readonly Dictionary<string, int> BonusCounts = new(StringComparer.OrdinalIgnoreCase);
+        public readonly Dictionary<string, HashSet<string>> ExtraBands = new(StringComparer.OrdinalIgnoreCase);
+        public readonly HashSet<string> ExtraDone = new(StringComparer.OrdinalIgnoreCase);
+        public readonly Dictionary<string, int> MultsById = new();
+        public double WeightedMults;
+        public long Points, BonusPts;
+        public int Valid, Qsos, Dupes_, OdxKm;
+        public string OdxCall = "";
+        public DateTime MaxTime = DateTime.MinValue;
+        /// <summary>Il log come era quando è stato calcolato (stesso ordine): riferimento e campi che contano.</summary>
+        public readonly List<QsoPrint> Prints = new();
+        public object? Source;
+        public StationPrint Me;
+        public long Generation;
+    }
+
+    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time)
+    {
+        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.TimeUtc);
+        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.TimeUtc == Time;
+    }
+
+    readonly record struct StationPrint(string Call, string Country, string Continent, int Cq, int Itu, string Locator, string Iota, string Province, double Power, string Member, string State, string Section)
+    {
+        public static StationPrint Of(StationInfo m) => new(m.Call, m.Country, m.Continent, m.CqZone, m.ItuZone, m.Locator, m.IotaRef, m.Province, m.PowerW, m.MemberNr, m.State, m.Section);
+    }
+
+    ScoreState? _state;
+    long _generation;
+
     /// <summary>Ricalcola punti, doppi e moltiplicatori di tutto il log e restituisce il punteggio.</summary>
     public ScoreResult Score(IEnumerable<Qso> log, IEnumerable<Qtc>? qtcs = null)
     {
-        var res = new ScoreResult();
-        var dupes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var mults = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var bonuses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var continents = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var byBand = new Dictionary<string, BandScore>();
-        double weightedMults = 0;
-        long points = 0, bonusPts = 0; int valid = 0;
-        var bonusCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        var extraBands = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
-        var extraDone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        var st = new ScoreState { Source = log, Me = StationPrint.Of(Me), Generation = ++_generation };
+        var list = log as IReadOnlyList<Qso> ?? log.ToList();
+        foreach (var q in list) st.Prints.Add(QsoPrint.Of(q));
+        foreach (var q in list.OrderBy(q => q.TimeUtc)) Accumulate(st, q);
+        _state = st;
+        return Finish(st, qtcs);
+    }
+
+    /// <summary>
+    /// Punteggio dopo l'aggiunta in fondo al log di QSO non anteriori a quelli già calcolati (il caso normale durante il
+    /// contest), o dopo un cambio dei soli QTC: aggiorna lo stato dell'ultimo <see cref="Score"/> senza rileggere il log.
+    /// Restituisce null se il log non è quello calcolato più QSO in coda (modifiche, cancellazioni, QSO fuori ordine):
+    /// allora serve <see cref="Score"/>. Il risultato è identico a quello di <see cref="Score"/>.
+    /// </summary>
+    public ScoreResult? ScoreAppended(IReadOnlyList<Qso> log, IEnumerable<Qtc>? qtcs = null)
+    {
+        var st = _state;
+        if (st == null || !ReferenceEquals(st.Source, log) || log.Count < st.Prints.Count || st.Me != StationPrint.Of(Me)) return null;
+        int n = st.Prints.Count;
+        // i QSO già calcolati non devono essere cambiati (confronto di riferimenti: microsecondi anche a 10000 QSO)
+        for (int i = 0; i < n; i++) if (!st.Prints[i].Same(log[i])) return null;
+        var t = st.MaxTime;
+        for (int i = n; i < log.Count; i++) { if (log[i].TimeUtc < t) return null; t = log[i].TimeUtc; }
+        for (int i = n; i < log.Count; i++) { st.Prints.Add(QsoPrint.Of(log[i])); Accumulate(st, log[i]); }
+        var r = Finish(st, qtcs);
+        r.Incremental = true;
+        return r;
+    }
+
+    void Accumulate(ScoreState st, Qso q)
+    {
+        if (q.TimeUtc > st.MaxTime) st.MaxTime = q.TimeUtc;
+        q.NewMults.Clear();
+        var x = Prepare(q);
+        q.IsDupe = !st.Dupes.Add(DupeKey(q));
+        if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
+        st.Qsos++;
+        double p = BasePoints(x);
+        foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
+        foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
+        int pts = (int)Math.Round(p);
+        foreach (var b in Def.Bonuses)
         {
-            q.NewMults.Clear();
-            var x = Prepare(q);
-            q.IsDupe = !dupes.Add(DupeKey(q));
-            if (q.IsDupe) { q.Points = 0; res.Dupes++; continue; }
-            res.Qsos++;
-            double p = BasePoints(x);
-            foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
-            foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
-            int pts = (int)Math.Round(p);
-            foreach (var b in Def.Bonuses)
-            {
-                if (!Match(b.When, x)) continue;
-                var v = MultValue(b.Source, x);
-                if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && bonuses.Add($"{b.Label}|{v}")) pts += bonus;
-            }
-            q.Points = pts; points += pts; if (pts > 0) valid++;
-            // un QSO a 0 punti (es. UA/EW nello SP DX RTTY) non vale nemmeno come continente
-            if (pts > 0 && !string.IsNullOrEmpty(q.Continent)) continents.Add(q.Continent);
-            if (!byBand.TryGetValue(q.Band, out var bs)) byBand[q.Band] = bs = new BandScore { Band = q.Band };
-            bs.Qsos++; bs.Points += pts;
-            foreach (var (r, v) in MultValues(x))
-            {
-                var mk = MultKey(r, q, v);
-                if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
-                {
-                    // moltiplicatore extra: stesso valore su almeno "need" bande (Volta RTTY: altro continente su 4 bande)
-                    var ek = $"{r.Id}|{v}";
-                    if (!extraBands.TryGetValue(ek, out var eb)) extraBands[ek] = eb = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                    if (eb.Add(q.Band) && eb.Count >= need && extraDone.Add(ek))
-                    {
-                        q.NewMults.Add($"Extra {(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
-                        weightedMults += 1;
-                        res.MultsById[r.Id + "+"] = res.MultsById.GetValueOrDefault(r.Id + "+") + 1;
-                    }
-                }
-                if (r.BonusPoints != 0)
-                {
-                    int n = bonusCounts.GetValueOrDefault(mk);
-                    if (n < Math.Max(1, r.BonusCount)) { bonusCounts[mk] = n + 1; bonusPts += r.BonusPoints; }
-                }
-                if (!mults.Add(mk)) continue;
-                q.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
-                double w = r.BandWeight.TryGetValue(q.Band, out var bw) ? bw : r.BandWeight.TryGetValue("*", out var dw) ? dw : 1;
-                weightedMults += w;
-                res.MultsById[r.Id] = res.MultsById.GetValueOrDefault(r.Id) + 1;
-                bs.Mults[r.Id] = bs.Mults.GetValueOrDefault(r.Id) + 1;
-            }
-            if (q.DistanceKm > res.OdxKm) { res.OdxKm = q.DistanceKm; res.OdxCall = q.Call; }
+            if (!Match(b.When, x)) continue;
+            var v = MultValue(b.Source, x);
+            if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && st.Bonuses.Add($"{b.Label}|{v}")) pts += bonus;
         }
+        q.Points = pts; st.Points += pts; if (pts > 0) st.Valid++;
+        // un QSO a 0 punti (es. UA/EW nello SP DX RTTY) non vale nemmeno come continente
+        if (pts > 0 && !string.IsNullOrEmpty(q.Continent)) st.Continents.Add(q.Continent);
+        if (!st.ByBand.TryGetValue(q.Band, out var bs)) st.ByBand[q.Band] = bs = new BandScore { Band = q.Band };
+        bs.Qsos++; bs.Points += pts;
+        foreach (var (r, v) in MultValues(x))
+        {
+            var mk = MultKey(r, q, v);
+            if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
+            {
+                // moltiplicatore extra: stesso valore su almeno "need" bande (Volta RTTY: altro continente su 4 bande)
+                var ek = $"{r.Id}|{v}";
+                if (!st.ExtraBands.TryGetValue(ek, out var eb)) st.ExtraBands[ek] = eb = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                if (eb.Add(q.Band) && eb.Count >= need && st.ExtraDone.Add(ek))
+                {
+                    q.NewMults.Add($"Extra {(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                    st.WeightedMults += 1;
+                    st.MultsById[r.Id + "+"] = st.MultsById.GetValueOrDefault(r.Id + "+") + 1;
+                }
+            }
+            if (r.BonusPoints != 0)
+            {
+                int n = st.BonusCounts.GetValueOrDefault(mk);
+                if (n < Math.Max(1, r.BonusCount)) { st.BonusCounts[mk] = n + 1; st.BonusPts += r.BonusPoints; }
+            }
+            if (!st.Mults.Add(mk)) continue;
+            q.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+            double w = r.BandWeight.TryGetValue(q.Band, out var bw) ? bw : r.BandWeight.TryGetValue("*", out var dw) ? dw : 1;
+            st.WeightedMults += w;
+            st.MultsById[r.Id] = st.MultsById.GetValueOrDefault(r.Id) + 1;
+            bs.Mults[r.Id] = bs.Mults.GetValueOrDefault(r.Id) + 1;
+        }
+        if (q.DistanceKm > st.OdxKm) { st.OdxKm = q.DistanceKm; st.OdxCall = q.Call; }
+    }
+
+    /// <summary>Risultato dallo stato (copiato: lo stato continua a cambiare con i QSO successivi).</summary>
+    ScoreResult Finish(ScoreState st, IEnumerable<Qtc>? qtcs)
+    {
+        var res = new ScoreResult { Qsos = st.Qsos, Dupes = st.Dupes_, OdxKm = st.OdxKm, OdxCall = st.OdxCall, Generation = st.Generation };
+        foreach (var (k, v) in st.MultsById) res.MultsById[k] = v;
+        long points = st.Points, bonusPts = st.BonusPts; int valid = st.Valid; double weightedMults = st.WeightedMults;
         res.Qtcs = qtcs?.Count() ?? 0;
         res.Points = points;
         res.Bonus = bonusPts;
         res.Mults = weightedMults;
-        res.Continents = continents.Count;
-        res.ByBand.AddRange(byBand.Values.OrderBy(b => Array.FindIndex(Band.All, x => x.Name == b.Band)));
+        res.Continents = st.Continents.Count;
+        foreach (var b in st.ByBand.Values.OrderBy(b => Array.FindIndex(Band.All, x => x.Name == b.Band)))
+        {
+            var c = new BandScore { Band = b.Band, Mode = b.Mode, Qsos = b.Qsos, Points = b.Points };
+            foreach (var (k, v) in b.Mults) c.Mults[k] = v;
+            res.ByBand.Add(c);
+        }
         double factor = Def.PowerScoreFactor.Count > 0 ? PowerFactor() : 1;
         res.Score = Def.Score switch
         {
@@ -559,6 +636,16 @@ public sealed class ScoringEngine
         return res;
     }
 
+    /// <summary>Lo stato dell'ultimo calcolo vale per questo log (stessi QSO, nello stesso ordine, non modificati)?</summary>
+    ScoreState? StateFor(IReadOnlyCollection<Qso> log)
+    {
+        var st = _state;
+        if (st == null || log.Count != st.Prints.Count || st.Me != StationPrint.Of(Me)) return null;
+        int i = 0;
+        foreach (var q in log) if (!st.Prints[i++].Same(q)) return null;
+        return st;
+    }
+
     double PowerFactor()
     {
         string cls = Me.PowerW <= 5 ? "QRP" : Me.PowerW <= 100 ? "LOW" : "HIGH";
@@ -573,7 +660,10 @@ public sealed class ScoringEngine
         ev.Country = x.Cty?.Entity.Name ?? ""; ev.Continent = candidate.Continent;
         ev.CqZone = candidate.CqZone; ev.ItuZone = candidate.ItuZone;
         ev.HisTypes.AddRange(x.His);
-        var dupeKeys = new HashSet<string>(log.Where(q => !q.IsDupe).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
+        // doppi e moltiplicatori già fatti: dallo stato dell'ultimo Score se vale per questo log (niente rilettura
+        // del log a ogni tasto, a ogni spot del cluster), altrimenti dal log
+        var st = StateFor(log);
+        var dupeKeys = st?.Dupes ?? new HashSet<string>(log.Where(q => !q.IsDupe).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
         ev.IsDupe = dupeKeys.Contains(DupeKey(candidate));
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
@@ -588,8 +678,9 @@ public sealed class ScoringEngine
             ev.DistanceKm = (int)Locator.GreatCircleKm(la, lo, x.Cty.Lat, x.Cty.Lon);
             ev.Azimuth = Locator.AzimuthDeg(la, lo, x.Cty.Lat, x.Cty.Lon);
         }
-        var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var extraBands = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        var have = st?.Mults ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var extraBands = st?.ExtraBands ?? new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        if (st == null)
         foreach (var q in log.Where(q => !q.IsDupe))
         {
             var qx = Prepare(q);

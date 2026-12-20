@@ -64,6 +64,11 @@ public sealed class Settings
     public string RttyFskPort { get; set; } = "";
     public int RttyMark { get; set; } = 2125;
     public int RttyShift { get; set; } = 170;
+    public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
+    public bool RttyAtc { get; set; } = true;          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
+    public int RttyWfSpan { get; set; }                // larghezza della cascata RTTY (0 = 0–3000 Hz)
+    public int RttyWfBrightness { get; set; } = 50;
+    public int RttyWfContrast { get; set; } = 50;
     public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
     public int CwPitchHz { get; set; } = 600;
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda

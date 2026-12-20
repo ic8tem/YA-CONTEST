@@ -33,6 +33,8 @@ public enum RttyFlags
     DeepLowCpu = 16,
     /// <summary>Decoder C runs inside Process (blocking) instead of its worker thread: offline files, tests.</summary>
     DeepInline = 32,
+    /// <summary>Decoder A e B senza ATC (né livellamento per tono): decisione su mark − space, come MMTTY con ATC spento.</summary>
+    NoAtc = 64,
 }
 
 /// <summary>Unshift-on-space rule for transmitting (yartty.h YARTTY_USOS_*).</summary>

@@ -73,6 +73,9 @@ YARTTY_API const char *YARTTY_CALL yartty_deep_info(void);
 #define YARTTY_F_NOSQ        8   /* no squelch: print every framed character  */
 #define YARTTY_F_DEEP_LOWCPU 16  /* decoder C: 8 s windows every 2 s (~2 % CPU
                                   * instead of ~15 %), text ~4 s late          */
+#define YARTTY_F_NOATC       64  /* decoders A and B without ATC/per-tone
+                                  * levelling: slicer on the raw difference of
+                                  * the two tone magnitudes (MMTTY "ATC" off) */
 #define YARTTY_F_DEEP_INLINE 32  /* decoder C: run the network inside
                                   * yartty_process (blocking, deterministic;
                                   * for offline files / tests) instead of on

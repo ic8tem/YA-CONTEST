@@ -2,6 +2,7 @@
 // Pannelli laterali: check partial, punteggio, spot, testo digitale cliccabile, QTC, mappa.
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -191,6 +192,13 @@ public sealed class DigitalPanel : UserControl
             { Waterfall.Seconds = sec; _w.Settings.CwWaterfallSeconds = sec; Waterfall.InvalidateVisual(); }
         };
         right.Children.Add(_wfSpeed);
+        // RTTY: AFC e ATC a scelta, come MMTTY
+        foreach (var tb in new[] { _afc, _atc }) { tb.FontSize = 11; tb.IsVisible = false; tb.Padding = new Thickness(8, 2); right.Children.Add(tb); }
+        _afc.IsChecked = w.Settings.RttyAfc; _atc.IsChecked = w.Settings.RttyAtc;
+        ToolTip.SetTip(_afc, "AFC: il decodificatore segue il centro della coppia entro ±60 Hz (spento: ±20 Hz)");
+        ToolTip.SetTip(_atc, "ATC: livella i due toni, così il fading selettivo (un tono che sparisce) non fa perdere i caratteri");
+        _afc.IsCheckedChanged += (_, _) => { w.Settings.RttyAfc = _afc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
+        _atc.IsCheckedChanged += (_, _) => { w.Settings.RttyAtc = _atc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         var dp = new DockPanel();
         var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap;
@@ -199,13 +207,23 @@ public sealed class DigitalPanel : UserControl
         Waterfall.Height = 150; Waterfall.IsVisible = false; Waterfall.Margin = new Thickness(0, 0, 0, 4);
         DockPanel.SetDock(Waterfall, Dock.Top); dp.Children.Add(Waterfall);
         // la cascata non deve coprire il testo ricevuto: ne prende poco più di metà, tra 50 e 150 pixel
-        dp.SizeChanged += (_, e) => Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150);
+        dp.SizeChanged += (_, e) => { Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150); RttyWaterfall.Height = Math.Clamp(e.NewSize.Height * 0.62, 80, 280); };
+        // RTTY: spettro e cascata verticale (stile MMTTY/IonoTTY), mai orizzontale
+        RttyWaterfall.Height = 200; RttyWaterfall.IsVisible = false; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
+        RttyWaterfall.Brightness = w.Settings.RttyWfBrightness; RttyWaterfall.Contrast = w.Settings.RttyWfContrast; RttyWaterfall.SetSpan(w.Settings.RttyWfSpan);
+        RttyWaterfall.ViewChanged += () => { w.Settings.RttyWfBrightness = (int)RttyWaterfall.Brightness; w.Settings.RttyWfContrast = (int)RttyWaterfall.Contrast; w.Settings.RttyWfSpan = RttyWaterfall.SpanHz; };
+        DockPanel.SetDock(RttyWaterfall, Dock.Top); dp.Children.Add(RttyWaterfall);
         dp.Children.Add(_scroll);
         Content = Ui.Panel("Testo ricevuto", dp, right);
     }
 
     /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
     public HWaterfall Waterfall { get; } = new();
+    /// <summary>Spettro e cascata verticale dell'RTTY.</summary>
+    public VWaterfall RttyWaterfall { get; } = new();
+    readonly ToggleButton _afc = new() { Content = "AFC" }, _atc = new() { Content = "ATC" };
+    /// <summary>AFC o ATC cambiati dall'operatore.</summary>
+    public event Action? RttyOptionsChanged;
 
     public void SetStatus(string s)
     {
@@ -217,10 +235,11 @@ public sealed class DigitalPanel : UserControl
     /// <summary>In CW la scelta del decodificatore RTTY (A/B/C) non serve.</summary>
     public void SetCwMode(bool cw, bool rtty = false)
     {
-        _decoder.IsVisible = !cw; Waterfall.IsVisible = cw || rtty; _wfSpeed.IsVisible = cw || rtty;
+        _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
+        RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty;
         if (!cw) Waterfall.Lines.Clear();
         var want = $"{_w.Settings.CwWaterfallSeconds} s";
-        if ((cw || rtty) && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
+        if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
     }
 
     public void Append(string chars)

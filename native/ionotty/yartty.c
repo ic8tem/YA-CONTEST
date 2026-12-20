@@ -236,6 +236,8 @@ static int rebuild_locked(YarttyDec *h) {
     p.raw = 1;
     p.rev = (h->flags & YARTTY_F_REVERSE) != 0;
     p.nosq = (h->flags & YARTTY_F_NOSQ) != 0;
+    /* ATC off (MMTTY): no per-tone levelling, decide on mark - space */
+    if (h->flags & YARTTY_F_NOATC) { p.ml = 0; p.no_atc = 1; p.sq_llr = 0; }
     if (h->decs & YARTTY_DEC_A) h->dec[0] = rtty_new(&p);
     p.ml = 0;
     p.bayes = 1;

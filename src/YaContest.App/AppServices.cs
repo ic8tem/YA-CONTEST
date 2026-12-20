@@ -83,8 +83,16 @@ public sealed partial class AppServices : IDisposable
     public AppServices(MainWindow w, Settings s)
     {
         _w = w; _s = s;
-        // clic sulla cascata: RTTY = sintonia a metà tra mark e space; CW = aggancio del segnale
-        _w.Digital.Waterfall.FrequencyClicked += hz => { if (_rttyRetune != null) _rttyRetune(hz); else if (_cwRx != null) _cwRx.PitchHz = hz; };
+        // clic sulla cascata: CW = aggancio del segnale; RTTY (cascata verticale) = sintonia a metà tra mark e space
+        _w.Digital.Waterfall.FrequencyClicked += hz => { if (_cwRx != null) _cwRx.PitchHz = hz; };
+        _w.Digital.RttyWaterfall.CentreClicked += hz => _rttyRetune?.Invoke(hz);
+        _w.Digital.RttyWaterfall.HamClicked += () => _rttyRetune?.Invoke(_s.RttyMark + _s.RttyShift / 2.0);
+        _w.Digital.RttyOptionsChanged += () =>
+        {
+            var e = _rtty; if (e == null) return;
+            try { e.Configure(e.MarkHz, e.SpaceHz, e.Baud, e.Decoders, RttyFlagsNow() | (e.Flags & RttyFlags.Reverse)); _s.Save(); }
+            catch (Exception ex) { _w.Toast("RTTY: " + ex.Message); }
+        };
     }
 
     // ================================================================== avvio e arresto
@@ -1075,7 +1083,7 @@ public sealed partial class AppServices : IDisposable
         if (m is not Mode.CW) UpdateCwRx(m);
         UpdateRttyRx(m);
         if (m is Mode.CW) UpdateCwRx(m);
-        _w.Digital.SetCwMode(m is Mode.CW, false);   // in RTTY la cascata sarà verticale (stile MMTTY/IonoTTY), mai orizzontale
+        _w.Digital.SetCwMode(m is Mode.CW, m is Mode.RTTY);   // CW: cascata orizzontale; RTTY: verticale (stile MMTTY/IonoTTY)
     }
 
     void UpdateCwRx(Mode m)
@@ -1182,12 +1190,24 @@ public sealed partial class AppServices : IDisposable
         else if (!want && _rtty != null) StopRttyRx();
     }
 
+    /// <summary>Opzioni del motore RTTY: AFC e ATC a scelta (come MMTTY), unshift on space, DeepRTTY leggero se serve.</summary>
+    RttyFlags RttyFlagsNow() => RttyFlags.UnshiftOnSpace
+        | (_s.RttyAfc ? RttyFlags.Afc : RttyFlags.None)
+        | (_s.RttyAtc ? RttyFlags.None : RttyFlags.NoAtc)
+        | (DeepLowCpu() ? RttyFlags.DeepLowCpu : RttyFlags.None);
+
+    /// <summary>
+    /// Scostamento audio inseguito dall'AFC. Il motore dà CentreHz positivo verso il mark: con mark sotto lo space
+    /// (2125/2295) un segnale più alto in frequenza ha CentreHz negativo (come IonoTTY).
+    /// </summary>
+    static double AfcAudio(RttyEngine e, RttyStatus st) => double.IsFinite(st.CentreHz) ? st.CentreHz * (e.MarkHz > e.SpaceHz ? 1 : -1) : 0;
+
     void StartRttyRx()
     {
         try
         {
             _rtty = new RttyEngine(12000, _s.RttyMark, _s.RttyMark + _s.RttyShift, 45.45, RttyDecoders.All,
-                                   RttyFlags.Afc | RttyFlags.UnshiftOnSpace | (DeepLowCpu() ? RttyFlags.DeepLowCpu : RttyFlags.None));
+                                   RttyFlagsNow());
             try
             {
                 // elenco nominativi per la correzione del decoder C (MASTER.SCP, se c'è): nessun costo, qualche nominativo in più a −9/−12 dB
@@ -1227,15 +1247,12 @@ public sealed partial class AppServices : IDisposable
             }
             else _rtty.StartCapture(_s.AudioInDevice);
             _rttyError = "";
-            // cascata RTTY: spettro del motore, linee di mark e space; clic a metà tra le due tracce = sintonia
-            var wf = _w.Digital.Waterfall;
+            // spettro e cascata VERTICALE (stile MMTTY/IonoTTY): clic a metà tra le due tracce = sintonia
+            var vw = _w.Digital.RttyWaterfall;
             var eng0 = _rtty;
-            double binHz = eng0.SampleRate / 2048.0, shift = _s.RttyShift;
-            wf.Lines.Clear();
-            wf.Seconds = Math.Clamp(_s.CwWaterfallSeconds, 3, 20);
-            wf.SetRange(Math.Min(200, Math.Min(eng0.MarkHz, eng0.SpaceHz) - 200), Math.Max(3000, Math.Max(eng0.MarkHz, eng0.SpaceHz) + 200), binHz, eng0.SampleRate / 2.0 - 50);   // tutta la banda audio: si vedono anche i segnali fuori sintonia
+            double shift = _s.RttyShift;
+            vw.BinHz = eng0.SampleRate / 2048.0; vw.ResetHistory();
             var bins = new float[1024];
-            var clock = System.Diagnostics.Stopwatch.StartNew();
             _rttyRetune = hz =>
             {
                 if (_rtty != eng0) return;
@@ -1249,15 +1266,11 @@ public sealed partial class AppServices : IDisposable
                 {
                     try
                     {
-                        while (eng0.TryGetSpectrum(bins)) wf.Add(bins, clock.Elapsed.TotalSeconds);
-                        // linee dove il decodificatore ascolta davvero (con l'AFC si spostano col segnale)
+                        while (eng0.TryGetSpectrum(bins)) vw.AddRow(bins);
                         var st = eng0.Status;
-                        // CentreHz è lo scostamento dell'AFC dal centro impostato, non la frequenza assoluta
-                        double c = (eng0.MarkHz + eng0.SpaceHz) / 2 + (double.IsFinite(st.CentreHz) ? st.CentreHz : 0);
-                        double lo = c - shift / 2, hi = c + shift / 2;
-                        wf.Lines.Clear(); wf.Lines.Add((lo, $"M {lo:0}")); wf.Lines.Add((hi, $"S {hi:0}"));
-                        wf.DecodeHz = c;
-                        wf.InvalidateVisual();
+                        vw.MarkHz = eng0.MarkHz; vw.SpaceHz = eng0.SpaceHz; vw.Baud = eng0.Baud;
+                        vw.AfcAudioHz = st.Acquired && st.SnrDb >= 6 ? AfcAudio(eng0, st) : double.NaN;
+                        vw.SnrDb = st.SnrDb; vw.Reversed = st.Reversed;
                     }
                     catch { }
                 }
@@ -1753,8 +1766,8 @@ public sealed partial class AppServices : IDisposable
             {
                 var st = _rtty.Status;
                 var e = _rtty;
-                double ctr = e != null ? (e.MarkHz + e.SpaceHz) / 2 + st.CentreHz : 0;
-                _w.Digital.SetStatus($"RTTY {_s.RttyShift} Hz · centro {ctr:0} Hz" + (Math.Abs(st.CentreHz) >= 1 ? $" (AFC {st.CentreHz:+0;-0} Hz)" : "") + $" · SNR {st.SnrDb:0} dB" + (st.Acquired && st.SnrDb >= 6 ? " · agganciato" : " · in ricerca") + (st.Reversed ? " · invertito" : ""));
+                double afc = e != null ? AfcAudio(e, st) : 0, ctr = e != null ? (e.MarkHz + e.SpaceHz) / 2 + afc : 0;
+                _w.Digital.SetStatus($"RTTY {_s.RttyShift} Hz · centro {ctr:0} Hz" + (Math.Abs(afc) >= 1 ? $" (AFC {afc:+0;-0} Hz)" : "") + $" · SNR {st.SnrDb:0} dB" + (st.Acquired && st.SnrDb >= 6 ? " · agganciato" : " · in ricerca") + (st.Reversed ? " · invertito" : ""));
             }
             catch { }
         }

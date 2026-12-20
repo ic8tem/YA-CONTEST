@@ -1,0 +1,57 @@
+// YA-CONTEST — GPL-3.0-or-later
+// YA-CONTEST-VHF: modulo opzionale per il secondo schermo. Funziona solo con YA-CONTEST avviato: se il programma
+// principale non risponde sul collegamento locale, un avviso e il modulo si chiude.
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Themes.Fluent;
+
+namespace YaContest.Vhf;
+
+internal static class Program
+{
+    [STAThread]
+    public static void Main(string[] args) =>
+        AppBuilder.Configure<VhfApp>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+}
+
+public sealed class VhfApp : Application
+{
+    public override void Initialize()
+    {
+        Styles.Add(new FluentTheme());
+        RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d)
+        {
+            d.ShutdownMode = ShutdownMode.OnMainWindowClose;
+            var running = MainLink.MainRunningAsync().GetAwaiter().GetResult();
+            d.MainWindow = running ? new VhfWindow() : NotRunning();
+        }
+        base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>Avviso: manca il programma principale. Il modulo si chiude con la finestra.</summary>
+    static Window NotRunning()
+    {
+        var w = new Window { Title = "YA-CONTEST VHF", Width = 520, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterScreen, CanResize = false };
+        var ok = new Button { Content = "Chiudi", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
+        ok.Click += (_, _) => w.Close();
+        w.Content = new StackPanel
+        {
+            Margin = new Thickness(20), Spacing = 14,
+            Children =
+            {
+                new TextBlock { Text = "YA-CONTEST non è avviato", FontSize = 18, FontWeight = FontWeight.SemiBold },
+                new TextBlock { TextWrapping = TextWrapping.Wrap, Text = "Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo." },
+                ok,
+            }
+        };
+        return w;
+    }
+}

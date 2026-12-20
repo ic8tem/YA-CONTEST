@@ -307,7 +307,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _cluster2;
     readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
-    readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins;
@@ -328,6 +328,7 @@ public sealed class NetworkDialog : FormDialog
         Section("Altri programmi");
         _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "contactinfo, RadioInfo, spot" });
         _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap).");
+        _vhfLink = Row("Collegamento modulo VHF", new CheckBox { IsChecked = s.VhfLink, Content = "YA-CONTEST-VHF (chat ON4KST, aircraft scatter)" }, "Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.");
         _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
         _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
         _wmc = Row("Indirizzo multicast", Tb(s.WsjtxMulticast), "Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.");
@@ -375,7 +376,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();

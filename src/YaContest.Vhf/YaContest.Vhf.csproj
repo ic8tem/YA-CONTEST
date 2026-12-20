@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Modulo VHF opzionale: secondo eseguibile (YA-CONTEST-VHF), per il secondo schermo.
+       Chat ON4KST, aircraft scatter (VRS, adsb.fi, airplanes.live, OpenSky), AirScout UDP, visibilità col DEM Copernicus.
+       Lavora solo insieme a YA-CONTEST (collegamento locale 127.0.0.1:12071). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <RootNamespace>YaContest.Vhf</RootNamespace>
+    <AssemblyName>YA-CONTEST-VHF</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YaContest.Vhf.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YaContest.Core\YaContest.Core.csproj" />
+  </ItemGroup>
+</Project>

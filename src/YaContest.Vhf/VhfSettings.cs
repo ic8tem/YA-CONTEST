@@ -1,0 +1,79 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Impostazioni del modulo VHF, nella stessa cartella del profilo di YA-CONTEST (modulo-vhf.json).
+// Contengono credenziali (ON4KST, server VRS, OpenSky, chiave airplanes.live): restano solo su questo computer,
+// non vanno nei log né nei file di diagnosi; su Linux/macOS il file è leggibile solo dall'utente (600).
+using System.Text.Json;
+
+namespace YaContest.Vhf;
+
+public sealed class VhfSettings
+{
+    // ON4KST
+    public string KstCall { get; set; } = "";
+    public string KstPassword { get; set; } = "";
+    public int KstRoom { get; set; } = 0;            // 0 = automatica dalla banda
+    public bool KstAutoConnect { get; set; }
+
+    // aerei: fonti in ordine di prova
+    public string VrsUrl { get; set; } = "";
+    public string VrsUser { get; set; } = "";
+    public string VrsPassword { get; set; } = "";
+    public bool VrsUseGeoAlt { get; set; } = true;
+    public bool AdsbFi { get; set; } = true;           // opendata.adsb.fi, senza chiave, uso personale
+    public string AirplanesLiveKey { get; set; } = ""; // airplanes.live ora chiede una chiave (piano a pagamento)
+    public string OpenSkyClientId { get; set; } = "";
+    public string OpenSkyClientSecret { get; set; } = "";
+    public int AirPollSeconds { get; set; } = 30;
+
+    // AirScout
+    public bool AirScout { get; set; } = true;
+    public string AirScoutHost { get; set; } = "127.0.0.1";
+    public int AirScoutPort { get; set; } = 9872;
+    public string AirScoutClient { get; set; } = "KST";
+
+    // terreno
+    public bool DemDownload { get; set; }              // scaricare le tessere Copernicus (chiesto la prima volta)
+    public bool DemGlo30 { get; set; }
+    public double AntennaM { get; set; } = 10;
+    public double KFactor { get; set; } = 4.0 / 3;
+    public double CorridorKm { get; set; } = 25;
+
+    // finestra
+    public double Width { get; set; } = 1400;
+    public double Height { get; set; } = 900;
+    public int X { get; set; } = int.MinValue;
+    public int Y { get; set; } = int.MinValue;
+
+    public static string ConfigDir
+    {
+        get
+        {
+            // stessa regola di YA-CONTEST: portable.txt accanto all'eseguibile = profilo nella cartella del programma
+            if (File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"))) return Path.Combine(AppContext.BaseDirectory, "profilo");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YA-CONTEST");
+        }
+    }
+    static string FilePath => Path.Combine(ConfigDir, "modulo-vhf.json");
+    public static string DemDir => Path.Combine(ConfigDir, "dem");
+    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+
+    public static VhfSettings Load()
+    {
+        try { if (File.Exists(FilePath)) return JsonSerializer.Deserialize<VhfSettings>(File.ReadAllText(FilePath), Opts) ?? new(); }
+        catch { }
+        return new();
+    }
+
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(ConfigDir);
+            var tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Opts));
+            if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(tmp, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            File.Move(tmp, FilePath, true);
+        }
+        catch { }
+    }
+}

@@ -61,6 +61,7 @@ Source: "{#Src}\*"; DestDir: "{app}"; Excludes: "portable.txt"; Flags: ignorever
 
 [Icons]
 Name: "{group}\YA-CONTEST"; Filename: "{app}\YA-CONTEST.exe"
+Name: "{group}\YA-CONTEST VHF (chat ON4KST e aircraft scatter)"; Filename: "{app}\YA-CONTEST-VHF.exe"
 Name: "{group}\Leggimi"; Filename: "{app}\README.md"
 Name: "{group}\{cm:UninstallProgram,YA-CONTEST}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\YA-CONTEST"; Filename: "{app}\YA-CONTEST.exe"; Tasks: desktopicon

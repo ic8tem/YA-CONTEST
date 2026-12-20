@@ -1,0 +1,84 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Impostazioni del modulo VHF. Le password restano nel file locale modulo-vhf.json (mai nei log).
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Platform.Storage;
+using YaContest.Vhf.Air;
+using YaContest.Vhf.Kst;
+
+namespace YaContest.Vhf;
+
+public sealed class VhfSettingsDialog : Window
+{
+    public VhfSettingsDialog(VhfSettings s)
+    {
+        Title = "Impostazioni del modulo VHF"; Width = 640; Height = 720; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        TextBox T(string v, bool pwd = false) => new() { Text = v, PasswordChar = pwd ? '•' : default, MinWidth = 320 };
+        var kCall = T(s.KstCall); var kPwd = T(s.KstPassword, true);
+        var rooms = new ComboBox { ItemsSource = new[] { "automatica (dalla banda)" }.Concat(KstProtocol.Rooms.Select(r => $"{r.Id} · {r.Name}")).ToList(), SelectedIndex = Math.Max(0, Array.FindIndex(KstProtocol.Rooms, r => r.Id == s.KstRoom) + 1) };
+        var kAuto = new CheckBox { Content = "Collega all'avvio", IsChecked = s.KstAutoConnect };
+        var vUrl = T(s.VrsUrl); var vUser = T(s.VrsUser); var vPwd = T(s.VrsPassword, true);
+        var vGeo = new CheckBox { Content = "Quota geometrica (GAlt) se c'è", IsChecked = s.VrsUseGeoAlt };
+        var imp = new Button { Content = "Importa il file .feed di AirScout…" };
+        var fi = new CheckBox { Content = "adsb.fi (senza chiave, uso personale non commerciale)", IsChecked = s.AdsbFi };
+        var alKey = T(s.AirplanesLiveKey, true);
+        var osId = T(s.OpenSkyClientId); var osSecret = T(s.OpenSkyClientSecret, true);
+        var poll = new NumericUpDown { Value = s.AirPollSeconds, Minimum = 15, Maximum = 300, Increment = 5, FormatString = "0" };
+        var asOn = new CheckBox { Content = "Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)", IsChecked = s.AirScout };
+        var asHost = T(s.AirScoutHost); var asPort = new NumericUpDown { Value = s.AirScoutPort, Minimum = 1, Maximum = 65535, FormatString = "0" };
+        var dem = new CheckBox { Content = "Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)", IsChecked = s.DemDownload };
+        var glo30 = new CheckBox { Content = "Alta risoluzione GLO-30 (circa 10 volte più grande)", IsChecked = s.DemGlo30 };
+        var ant = new NumericUpDown { Value = (decimal)s.AntennaM, Minimum = 0, Maximum = 300, Increment = 1, FormatString = "0" };
+        var kf = new NumericUpDown { Value = (decimal)s.KFactor, Minimum = 0.5m, Maximum = 4, Increment = 0.05m, FormatString = "0.00" };
+        var corr = new NumericUpDown { Value = (decimal)s.CorridorKm, Minimum = 5, Maximum = 100, Increment = 5, FormatString = "0" };
+        var note = new TextBlock { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Opacity = 0.7 };
+
+        imp.Click += async (_, _) =>
+        {
+            var f = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "File .feed di AirScout", FileTypeFilter = new[] { new FilePickerFileType("AirScout feed") { Patterns = new[] { "*.feed", "*.xml" } } } });
+            if (f.Count == 0) return;
+            await using var st = await f[0].OpenReadAsync();
+            var feed = VrsFeed.Parse(await new StreamReader(st).ReadToEndAsync());
+            if (feed == null) { note.Text = "Il file non contiene le impostazioni di un server VRS."; return; }
+            vUrl.Text = feed.Url; vUser.Text = feed.User; vPwd.Text = feed.Password; vGeo.IsChecked = feed.UseGeoAlt;
+            note.Text = "Importato il server " + feed.SafeHost + " (utente e password restano solo in questo computer).";
+        };
+
+        Control L(string label, Control c) => new DockPanel { Children = { new TextBlock { Text = label, Width = 200, VerticalAlignment = VerticalAlignment.Center }, c } };
+        TextBlock H(string t) => new() { Text = t, FontWeight = Avalonia.Media.FontWeight.SemiBold, Margin = new Thickness(0, 10, 0, 0) };
+        var ok = new Button { Content = "OK", IsDefault = true }; var cancel = new Button { Content = "Annulla", IsCancel = true };
+        ok.Click += (_, _) =>
+        {
+            s.KstCall = (kCall.Text ?? "").Trim().ToUpperInvariant(); s.KstPassword = kPwd.Text ?? "";
+            s.KstRoom = rooms.SelectedIndex <= 0 ? 0 : KstProtocol.Rooms[rooms.SelectedIndex - 1].Id; s.KstAutoConnect = kAuto.IsChecked == true;
+            s.VrsUrl = (vUrl.Text ?? "").Trim(); s.VrsUser = vUser.Text ?? ""; s.VrsPassword = vPwd.Text ?? ""; s.VrsUseGeoAlt = vGeo.IsChecked == true;
+            s.AdsbFi = fi.IsChecked == true; s.AirplanesLiveKey = (alKey.Text ?? "").Trim();
+            s.OpenSkyClientId = (osId.Text ?? "").Trim(); s.OpenSkyClientSecret = osSecret.Text ?? ""; s.AirPollSeconds = (int)(poll.Value ?? 30);
+            s.AirScout = asOn.IsChecked == true; s.AirScoutHost = (asHost.Text ?? "127.0.0.1").Trim(); s.AirScoutPort = (int)(asPort.Value ?? 9872);
+            s.DemDownload = dem.IsChecked == true; s.DemGlo30 = glo30.IsChecked == true;
+            s.AntennaM = (double)(ant.Value ?? 10); s.KFactor = (double)(kf.Value ?? 1.33m); s.CorridorKm = (double)(corr.Value ?? 25);
+            Close(true);
+        };
+        cancel.Click += (_, _) => Close(false);
+        Content = new DockPanel
+        {
+            Margin = new Thickness(16),
+            Children =
+            {
+                new StackPanel { [DockPanel.DockProperty] = Dock.Bottom, Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 10, 0, 0), Children = { ok, cancel } },
+                new ScrollViewer { Content = new StackPanel { Spacing = 6, Children =
+                {
+                    H("Chat ON4KST"), L("Nominativo", kCall), L("Password", kPwd), L("Stanza", rooms), kAuto,
+                    new TextBlock { Text = "Serve un account su on4kst.org; la password viaggia in chiaro: usane una solo per la chat.", Opacity = 0.7, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
+                    H("Aerei: server VRS (es. il tuo feed di AirScout)"), L("Indirizzo", vUrl), L("Utente", vUser), L("Password", vPwd), vGeo, imp,
+                    H("Aerei: altre fonti"), fi, L("Chiave airplanes.live", alKey), L("OpenSky client_id", osId), L("OpenSky client_secret", osSecret), L("Richiesta ogni (s)", poll),
+                    H("AirScout"), asOn, L("Indirizzo", asHost), L("Porta UDP", asPort),
+                    H("Calcolo interno"), dem, glo30, L("Altezza antenna (m)", ant), L("Fattore k", kf), L("Corridoio (km)", corr),
+                    new TextBlock { Text = "Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.", Opacity = 0.6, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
+                    note,
+                } } },
+            }
+        };
+    }
+}

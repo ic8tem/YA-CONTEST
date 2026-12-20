@@ -389,4 +389,12 @@ public class DataTests
         Assert.False(v.IsValid("n1mm:ARI", "ZZ"));
         Assert.Equal(2, v.Codes("n1mm:EXCHPOINT").Count);
     }
+
+    [Fact]
+    public void ValueLists_QarTestMlt()
+    {
+        var v = new YaContest.Core.Data.ValueLists();
+        Assert.Equal(2, v.AddQarTestMlt("ARRLDX", "// commento\r\nCT|Connecticut|1\r\nME|Maine|1\r\n"));
+        Assert.True(v.IsValid("qar:ARRLDX", "ct"));
+    }
 }

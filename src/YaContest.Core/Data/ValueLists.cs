@@ -24,6 +24,9 @@ public sealed class ValueLists
         // file .sec della cartella SupportFiles di N1MM (copiati dall'utente)
         foreach (var f in Directory.GetFiles(dir, "*.sec").OrderBy(x => x, StringComparer.Ordinal))
             try { v.AddN1mmSec(File.ReadAllText(f, System.Text.Encoding.Latin1)); } catch { }
+        // file .mlt di QARTest (CODICE|Descrizione|altro), copiati dall'utente
+        foreach (var f in Directory.GetFiles(dir, "*.mlt").OrderBy(x => x, StringComparer.Ordinal))
+            try { v.AddQarTestMlt(Path.GetFileNameWithoutExtension(f), File.ReadAllText(f, System.Text.Encoding.Latin1)); } catch { }
         return v;
     }
 
@@ -54,6 +57,23 @@ public sealed class ValueLists
             cur[code] = new ListEntry(code, parts.Length > 1 ? parts[1].Trim() : "", new List<string>());
         }
         return lists;
+    }
+
+    /// <summary>Legge un elenco .mlt di QARTest ("CODICE|Descrizione|area", commenti con //); diventa l'elenco "qar:NOME".</summary>
+    public int AddQarTestMlt(string name, string text)
+    {
+        var d = new Dictionary<string, ListEntry>(StringComparer.OrdinalIgnoreCase);
+        foreach (var raw in text.Split('\n'))
+        {
+            var l = raw.Trim().TrimStart('\uFEFF');
+            if (l.Length == 0 || l.StartsWith("//")) continue;
+            var f = l.Split('|');
+            var code = f[0].Trim().ToUpperInvariant();
+            if (code.Length == 0) continue;
+            d[code] = new ListEntry(code, f.Length > 1 ? f[1].Trim() : "", f.Skip(2).Select(x => x.Trim()).ToList());
+        }
+        _lists["qar:" + name.ToUpperInvariant()] = d;
+        return d.Count;
     }
 
     /// <summary>Aggiunge (o sostituisce) un elenco dal testo CSV.</summary>

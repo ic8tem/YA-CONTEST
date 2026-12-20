@@ -26,12 +26,13 @@ namespace YaContest.App
     /// </summary>
     public sealed class HWaterfall : Control
     {
-        public const double MinHz = 200, MaxHz = 1400;
+        public double MinHz { get; private set; } = 200;
+        public double MaxHz { get; private set; } = 1400;
         private const int Cap = 1000;              // colonne tenute (circa 21 s)
         private const double LabelH = 20;
-        private readonly int _b0 = (int)(MinHz / Spectrum.BinHz), _b1 = (int)(MaxHz / Spectrum.BinHz);
+        private int _b0 = (int)(200 / Spectrum.BinHz), _b1 = (int)(1400 / Spectrum.BinHz);
         private int Bins => _b1 - _b0;
-        private readonly float[] _db;              // colonna per colonna: [col * Bins + bin], dB sopra il rumore
+        private float[] _db;              // colonna per colonna: [col * Bins + bin], dB sopra il rumore
         private int[] _line = Array.Empty<int>();
         private readonly double[] _times = new double[Cap];
         private int _head, _count;
@@ -72,6 +73,22 @@ namespace YaContest.App
         public event Action? ViewChanged;
         public double BitmapOpacity { get; set; } = 1;
         public event Action<double>? FrequencyClicked;
+
+        /// <summary>
+        /// Banda mostrata: il filtro della radio attorno al pitch (con un po' di margine), da 100 a 1990 Hz.
+        /// Cambiandola la cascata ricomincia.
+        /// </summary>
+        public void SetRange(double minHz, double maxHz)
+        {
+            minHz = Math.Clamp(minHz, 100, 1800); maxHz = Math.Clamp(maxHz, minHz + 100, 1990);
+            if (Math.Abs(minHz - MinHz) < 1 && Math.Abs(maxHz - MaxHz) < 1) return;
+            MinHz = minHz; MaxHz = maxHz;
+            _b0 = (int)(MinHz / Spectrum.BinHz); _b1 = (int)(MaxHz / Spectrum.BinHz);
+            _db = new float[Cap * Bins];
+            _head = 0; _count = 0;
+            _bmp?.Dispose(); _bmp = null; _bmpCols = 0; _line = Array.Empty<int>();
+            InvalidateVisual();
+        }
 
         public HWaterfall()
         {
@@ -193,7 +210,7 @@ namespace YaContest.App
             ctx.DrawLine(green, new Point(w - 7, yp), new Point(w, yp));
             var tf = new Typeface("Consolas, Menlo, DejaVu Sans Mono, monospace");
             var mut = new SolidColorBrush(Color.FromArgb(140, 255, 255, 255));
-            foreach (int f in new[] { 400, 600, 800, 1000, 1200 })
+            foreach (int f in Enumerable.Range(1, 19).Select(i => i * 100).Where(f => f > MinHz + 20 && f < MaxHz - 20 && (MaxHz - MinHz < 700 || f % 200 == 0)))
             {
                 var ft = new FormattedText(f.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 9, mut);
                 ctx.DrawText(ft, new Point(2, Y(f, h) - ft.Height / 2));

@@ -169,6 +169,7 @@ public sealed class DigitalPanel : UserControl
     readonly SelectableTextBlock _text = new() { FontFamily = Ui.Mono, FontSize = 14, TextWrapping = TextWrapping.Wrap };
     readonly ScrollViewer _scroll;
     readonly TextBlock _status = Ui.Text("", 11, false, "YaMuted");
+    readonly ComboBox _wfSpeed = new() { FontSize = 11, ItemsSource = new[] { "3 s", "5 s", "8 s", "10 s", "15 s", "20 s" }, IsVisible = false };
     readonly ComboBox _decoder = new() { FontSize = 11, ItemsSource = new[] { "C (DeepRTTY)", "A", "B" }, SelectedIndex = 0 };
     readonly System.Text.StringBuilder _buf = new();
     int _lineStart;
@@ -183,6 +184,13 @@ public sealed class DigitalPanel : UserControl
         _text.PointerReleased += OnClick;
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         right.Children.Add(_status); right.Children.Add(_decoder);
+        // velocità di scorrimento della cascata (secondi visibili)
+        _wfSpeed.SelectionChanged += (_, _) =>
+        {
+            if (_wfSpeed.SelectedItem is string t && int.TryParse(t.Split(' ')[0], out var sec))
+            { Waterfall.Seconds = sec; _w.Settings.CwWaterfallSeconds = sec; Waterfall.InvalidateVisual(); }
+        };
+        right.Children.Add(_wfSpeed);
         var dp = new DockPanel();
         var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap;
@@ -197,19 +205,30 @@ public sealed class DigitalPanel : UserControl
     /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
     public HWaterfall Waterfall { get; } = new();
 
-    public void SetStatus(string s) => _status.Text = s;
+    public void SetStatus(string s)
+    {
+        _status.Text = s;
+        _status.MaxWidth = 460; _status.TextTrimming = TextTrimming.CharacterEllipsis;
+        ToolTip.SetTip(_status, s.Length > 60 ? s : null);
+    }
 
     /// <summary>In CW la scelta del decodificatore RTTY (A/B/C) non serve.</summary>
-    public void SetCwMode(bool cw) { _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; }
+    public void SetCwMode(bool cw)
+    {
+        _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
+        var want = $"{_w.Settings.CwWaterfallSeconds} s";
+        if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
+    }
 
     public void Append(string chars)
     {
         foreach (var ch in chars)
         {
             if (ch == '\r') continue;
-            if (ch == '\n' || _buf.Length - _lineStart > 90) { _buf.Append('\n'); _buf.Append(DateTime.UtcNow.ToString("HH:mm:ss ")); _lineStart = _buf.Length; if (ch == '\n') continue; }
+            if (ch == '\n' || _buf.Length - _lineStart > 90) { _buf.Append('\n'); _lineStart = _buf.Length; if (ch == '\n') continue; }
             _buf.Append(ch);
         }
+        DecodeLog.Write(chars);   // gli orari solo nel file di testo, non sullo schermo
         if (_buf.Length > 20000) { _buf.Remove(0, _buf.Length - 15000); _lineStart = Math.Min(_lineStart, _buf.Length); }
         _text.Text = _buf.ToString();
         _scroll.ScrollToEnd();
@@ -558,3 +577,32 @@ public sealed class MapCanvas : Control
         ctx.DrawText(ft, p);
     }
 }
+
+/// <summary>Testo decodificato con l'orario UTC, su file (log/decodifica_AAAAMMGG.txt), non sullo schermo.</summary>
+public static class DecodeLog
+{
+    static readonly object Lock = new();
+    static bool _lineOpen;
+    public static void Write(string chars)
+    {
+        try
+        {
+            lock (Lock)
+            {
+                Directory.CreateDirectory(Settings.LogDir);
+                var f = Path.Combine(Settings.LogDir, $"decodifica_{DateTime.UtcNow:yyyyMMdd}.txt");
+                var sb = new System.Text.StringBuilder();
+                foreach (var ch in chars)
+                {
+                    if (ch == '\r') continue;
+                    if (!_lineOpen) { sb.Append(DateTime.UtcNow.ToString("HH:mm:ss ")); _lineOpen = true; }
+                    if (ch == '\n') { sb.Append(Environment.NewLine); _lineOpen = false; continue; }
+                    sb.Append(ch);
+                }
+                File.AppendAllText(f, sb.ToString());
+            }
+        }
+        catch { }
+    }
+}
+

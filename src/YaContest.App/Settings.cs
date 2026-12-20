@@ -64,7 +64,10 @@ public sealed class Settings
     public int RttyMark { get; set; } = 2125;
     public int RttyShift { get; set; } = 170;
     public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
-    public int CwPitchHz { get; set; } = 600;        // pitch del CW in ricezione (Hz audio)
+    public int CwPitchHz { get; set; } = 600;
+    public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
+    public int CwWaterfallSeconds { get; set; } = 10; // secondi visibili nella cascata orizzontale
+    public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     public bool CutNumbers { get; set; } = true;     // progressivi con le abbreviazioni del CW: N=9, T=0, A=1
     public bool CwDeep { get; set; } = true;         // DeepCW (rete neurale di e04) per il testo CW, dove c'è (.NET 8)
     public int AudioInDevice { get; set; } = -1;

@@ -422,6 +422,7 @@ public sealed partial class AppServices : IDisposable
                             var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
                             wk.SetSpeed(_s.CwWpm);
                             wk.SetPttTiming(_s.PttLeadMs, _s.PttTailMs);
+                            wk.SetWeight(_s.CwWeight);
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
                             Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _w.Toast("WinKeyer pronto"); });
                         }
@@ -435,14 +436,14 @@ public sealed partial class AppServices : IDisposable
                     {
                         // se il PTT usa la stessa linea del keyer non serve un PTT separato
                         var pttForCw = _ptt?.Method == (_s.CwKeyer == "dtr" ? PttMethod.Dtr : PttMethod.Rts) ? null : _ptt;
-                        _cw = new SerialLineCwKeyer(kp, _s.CwKeyer == "dtr" ? PortLine.Dtr : PortLine.Rts, pttForCw);
+                        _cw = new SerialLineCwKeyer(kp, _s.CwKeyer == "dtr" ? PortLine.Dtr : PortLine.Rts, pttForCw) { Weight = Math.Clamp(_s.CwWeight, 25, 75) };
                         _cw.SetSpeed(_s.CwWpm);
                     }
                     break;
                 case "cat" when _rig != null:
                     _cw = new RigCwKeyer(_rig); _cw.SetSpeed(_s.CwWpm); break;
                 case "audio":
-                    _cw = new AudioCwKeyer(_s.AudioOutDevice, _ptt) ; _cw.SetSpeed(_s.CwWpm); break;
+                    _cw = new AudioCwKeyer(_s.AudioOutDevice, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.CwWpm); break;
             }
         }
         catch (Exception ex) { Diagnostics.Write("Keyer CW", ex); _w.Toast("Keyer CW: " + ErrorText.Of(ex)); }
@@ -938,6 +939,12 @@ public sealed partial class AppServices : IDisposable
             // cascata: le righe dello spettro arrivano dal Poll (thread dell'interfaccia)
             var wf = _w.Digital.Waterfall;
             wf.PitchHz = _s.CwPitchHz;
+            wf.Seconds = Math.Clamp(_s.CwWaterfallSeconds, 3, 20);
+            // il decodificatore cerca il segnale in tutto il filtro della radio; la cascata mostra quella banda
+            double half = Math.Clamp(_s.CwFilterHz, 100, 3000) / 2.0;
+            _cwRx.SearchHz = half;
+            _cwRx.AutoTrack = true;
+            wf.SetRange(_s.CwPitchHz - half * 1.3 - 50, _s.CwPitchHz + half * 1.3 + 50);
             var rx = _cwRx;
             rx.Receiver.SpectrumRow += (row, sec) => { wf.Add(row, sec); wf.DecodeHz = rx.DecodeHz; };
             wf.FrequencyClicked += hz => { if (_cwRx == rx) rx.PitchHz = hz; };
@@ -1803,6 +1810,7 @@ public sealed class AudioCwKeyer : ICwKeyer
     int _wpm = 28;
     CancellationTokenSource? _cts;
     public AudioCwKeyer(int device, PttController? ptt) { _device = device; _ptt = ptt; }
+    public int Weight { get; set; } = 50;
     public string Name => "CW audio";
     public int Wpm => _wpm;
     public bool IsSending { get; private set; }
@@ -1833,7 +1841,7 @@ public sealed class AudioCwKeyer : ICwKeyer
     public async Task<bool> SendAsync(string text)
     {
         const int rate = 48000;
-        var els = new CwTiming(_wpm).Build(text);
+        var els = new CwTiming(_wpm, Weight).Build(text);
         var samples = new List<float>();
         double phase = 0, w = 2 * Math.PI * ToneHz / rate;
         int ramp = rate * 5 / 1000;

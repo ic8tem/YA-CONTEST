@@ -260,6 +260,13 @@ public sealed class WinkeyerKeyer : ICwKeyer
         }
     }
 
+    /// <summary>Peso del CW (10…90, 50 = normale).</summary>
+    public void SetWeight(int weight)
+    {
+        Weight = Math.Clamp(weight, 10, 90);
+        try { _port.Write(WinkeyerProtocol.SetWeight(Weight)); } catch { }
+    }
+
     /// <summary>Ritardo e coda del PTT gestito dal WinKeyer (unità di 10 ms).</summary>
     public void SetPttTiming(int leadMs, int tailMs)
     {

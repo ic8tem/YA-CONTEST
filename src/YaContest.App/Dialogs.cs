@@ -180,7 +180,7 @@ public sealed class RadioDialog : FormDialog
     readonly Settings _s;
     readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
-    readonly NumericUpDown _tune, _pttLead, _pttTail, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    readonly NumericUpDown _tune, _pttLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
@@ -214,7 +214,8 @@ public sealed class RadioDialog : FormDialog
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
         _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = stessa porta del CAT.");
-        _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60));
+        _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60), "Resta fissa: si cambia con PagSu/PagGiù (±2 WPM).");
+        _cwWeight = Row("Peso del CW", Num(s.CwWeight, 25, 75), "50 = normale (linea = 3 punti); più alto = segni più pesanti. Vale per DTR/RTS, WinKeyer e audio.");
         _tune = Row("TUNE (secondi)", Num(s.TuneSeconds, 1, 60), "Durata della portante del pulsante TUNE: CW/SSB in CW col tasto giù, RTTY solo la nota del mark.");
         _cut = Row("Numeri tagliati in CW", Combo(CutLabels.Values, CutLabels.GetValueOrDefault(s.CwCutNumbers, CutLabels[""])), "Nel progressivo inviato in CW (es. 001 → TT1). 599 diventa sempre 5NN.");
         _rtty = Row("Trasmissione RTTY", Combo(new[] { "afsk", "fsk-dtr", "fsk-rts", "fsk-uart" }, s.RttyTx), "FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.");
@@ -228,6 +229,7 @@ public sealed class RadioDialog : FormDialog
             "DeepCW di e04 (porting di IZ0JNY): copia molto meglio i segnali deboli e con QSB, con circa 2 secondi di ritardo sul testo. Velocità e aggancio restano del decodificatore classico.");
         _cutNr = Row("Numeri abbreviati", new CheckBox { IsChecked = s.CutNumbers, Content = "Nel progressivo N = 9, T = 0, A = 1 (es. 1TN → 109)" },
             "Abbreviazioni del CW per i numeri: si possono scrivere nel campo del progressivo ricevuto, il log registra le cifre.");
+        _cwFilter = Row("Filtro CW della radio (Hz)", Num(s.CwFilterHz, 100, 3000), "Larghezza del filtro impostato sulla radio (es. 500): il decodificatore aggancia il segnale dentro questa banda e la cascata la mostra.");
         _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
         Section("Audio");
         var ins = new List<string> { "predefinito" }; var outs = new List<string> { "predefinito" };
@@ -277,7 +279,7 @@ public sealed class RadioDialog : FormDialog
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
-        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
+        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
         var oldRender = _s.RenderMode;
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;

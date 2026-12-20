@@ -6,7 +6,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 |---|---|---|---|---|
 | `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
 | `ARI-DX` | ARI International DX | CW/SSB/RTTY | nome e scambio verificati, punti da verificare | `ARIDX.json` |
-| `9A-DX` | 9A DX Contest | CW/SSB | da verificare (sito ufficiale non raggiungibile; scheda DXZone) | `9ADX.json` |
+| `9A-DX` | 9A DX Contest | CW/SSB | verificate | `9ADX.json` |
 | `AADX-CW` | All Asian DX CW | CW | verificate | `AADXCW.json` |
 | `AADX-SSB` | All Asian DX Phone | SSB | verificate | `AADXSSB.json` |
 | `INORC` (log ADIF) | Contest INORC | CW | verificate | `INORC.json` |
@@ -19,7 +19,9 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `ARRL-EME` (nome da verificare) | ARRL International EME | CW/SSB/DIGI/FT8 | verificate | `ARRLEME.json` |
 | `ARRL-RTTY` | ARRL RTTY Roundup | RTTY | verificate | `ARRLRTTY.json` |
 | `BARTG-RTTY` | BARTG HF RTTY | RTTY | verificate | `BARTGHF.json` |
-| `BARTG-SPRINT` (nome da verificare) | BARTG RTTY Sprint | RTTY | verificate | `BARTGSPRINT.json` |
+| `BARTG-SPRINT` | BARTG RTTY Sprint | RTTY | verificate | `BARTGSPRINT.json` |
+| `BARTG-SPRINT75` | BARTG Sprint 75 (RTTY 75 baud) | RTTY | verificate | `BARTGSPRINT75.json` |
+| `BARTG-PSK63` | BARTG Sprint PSK63 | PSK | verificate | `BARTGPSK63.json` |
 | `CQ-160-CW` | CQ WW 160-Meter CW | CW | verificate | `CQ160CW.json` |
 | `CQ-160-SSB` | CQ WW 160-Meter SSB | SSB | verificate | `CQ160SSB.json` |
 | `CQ-VHF-SSBCW` | CQ WW VHF (SSB/CW/FM) | SSB/CW/FM | verificate | `CQVHFSSBCW.json` |
@@ -51,6 +53,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `STEW-PERRY` | Stew Perry Topband Distance Challenge | CW | verificate | `STEWPERRY.json` |
 | `XE-RTTY` | México RTTY International Contest | RTTY | verificate | `MEXICORTTY.json` |
 | `YBDXPI` | YBDXPI FT8 Contest | FT8 | da verificare (scheda WA7BNM) | `YBDXPIFT8.json` |
+| — (log EDI) | AGCW VHF/UHF Contest (solo CW) | CW | verificate | `AGCWVHF.json` |
 | — (log EDI) | Alpe Adria VHF / UHF-SHF | CW/SSB/FM | verificate | `ALPEADRIA.json` |
 | — (log ADIF) | ARI FT8 Activity Contest | FT8 | verificate | `ARIFT8.json` |
 | — (log EDI) | Contest delle Sezioni ARI V-U-SHF | CW/SSB | verificate | `SEZVUSHF.json` |

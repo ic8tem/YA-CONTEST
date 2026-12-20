@@ -217,17 +217,58 @@ public class ScoringTests
         Assert.Equal(102, r.Score);
     }
 
-    [Fact] public void NineA_Dx_BandMode_Dupes()
+    static Qso At(Qso q, int day, int h, int m) { q.TimeUtc = new DateTime(2026, 12, day, h, m, 0, DateTimeKind.Utc); return q; }
+
+    [Fact] public void NineA_Dx_Foreign_Station()
     {
         var e = new ScoringEngine(Def("9ADX"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
         var r = e.Score(new[] {
-            Q("9A1A", "40", Mode.CW, "599", "ZG"), Q("9A1A", "40", Mode.SSB, "59", "ZG"), Q("9A1A", "20", Mode.CW, "599", "ZG"),
-            Q("DL1ABC", "40", Mode.CW, "599", "28"), Q("K1ABC", "20", Mode.CW, "599", "8") });
-        Assert.Equal(0, r.Dupes);
-        Assert.Equal(31, r.Points);   // 10 + 10 + 6 + 2 + 3
-        Assert.Equal(6, r.Mults);     // 9A+ZG su 40 e su 20, DL, K
-        Assert.Equal(186, r.Score);
+            At(Q("9A1A", "40", Mode.CW, "599", "ZG"), 19, 14, 0), At(Q("9A1A", "40", Mode.SSB, "59", "ZG"), 19, 14, 5), At(Q("9A1A", "20", Mode.CW, "599", "ZG"), 19, 15, 0),
+            At(Q("DL1ABC", "40", Mode.CW, "599", "28"), 19, 16, 0), At(Q("K1ABC", "20", Mode.CW, "599", "8"), 19, 17, 0),
+            At(Q("S50ABC", "80", Mode.CW, "599", "28"), 19, 23, 30), At(Q("9A1A", "40", Mode.CW, "599", "ZG"), 20, 5, 0) });
+        Assert.Equal(1, r.Dupes);
+        Assert.Equal(35, r.Points);   // 10 + 10 + 6 + 2 + 3 + (2 + 2 di notte)
+        Assert.Equal(12, r.Mults);    // per banda e modo: 40CW ZG 9A DL z28; 40SSB ZG 9A; 20CW ZG 9A K z8; 80CW S5 z28
+        Assert.Equal(420, r.Score);
         Assert.Equal("599 28", e.SentExchange(1, Mode.CW));   // RST + zona ITU
+    }
+
+    [Fact] public void NineA_Dx_Croatian_Station()
+    {
+        var e = new ScoringEngine(Def("9ADX"), new StationInfo { Call = "9A2L", Province = "VZ", Locator = "JN75" }, Cty);
+        var r = e.Score(new[] {
+            At(Q("9A5W", "20", Mode.CW, "599", "ZG"), 19, 14, 0), At(Q("RW3DY", "20", Mode.CW, "599", "29"), 19, 14, 1),
+            At(Q("K1ABC", "80", Mode.CW, "599", "8"), 19, 22, 0), At(Q("JA1ABC", "40", Mode.CW, "599", "45"), 19, 21, 0),
+            At(Q("DL1ABC", "80", Mode.CW, "599", "28"), 20, 4, 59), At(Q("DL2ABC", "80", Mode.CW, "599", "28"), 20, 5, 0) });
+        Assert.Equal(1 + 2 + 10 + 8 + (4 + 2) + 4, r.Points);   // 9A 1, EU 2/4, fuori EU 10 (80) / 8 (40); 04:59 ancora di notte
+        Assert.Equal("599 VZ", e.SentExchange(1, Mode.CW));
+    }
+
+    [Fact] public void Agcw_Vhf_Class_From_Power_And_Km()
+    {
+        var d = Def("AGCWVHF");
+        Assert.Equal("599 001 A JO31XX", new ScoringEngine(d, new StationInfo { Call = "DL1ABC", Locator = "JO31XX", PowerW = 5 }, Cty).SentExchange(1, Mode.CW));
+        Assert.Equal("599 001 B JO31XX", new ScoringEngine(d, new StationInfo { Call = "DL1ABC", Locator = "JO31XX", PowerW = 50 }, Cty).SentExchange(1, Mode.CW));
+        var e = new ScoringEngine(d, new StationInfo { Call = "DL1ABC", Locator = "JO31XX", PowerW = 100 }, Cty);
+        Assert.Equal("599 001 C JO31XX", e.SentExchange(1, Mode.CW));
+        var r = e.Score(new[] { Q("DK1AA", "2", Mode.CW, "579", "001", "A", "JO40AA"), Q("DK1AA", "70cm", Mode.CW, "579", "002", "A", "JO40AA"), Q("DK1AA", "2", Mode.CW, "579", "003", "A", "JO40AA") });
+        Assert.Equal(1, r.Dupes);
+        Assert.Equal(2 * Locator.IaruKm("JO31XX", "JO40AA"), r.Score);
+    }
+
+    [Fact] public void Bartg_Sprint75_And_Psk63()
+    {
+        foreach (var (id, m) in new[] { ("BARTGSPRINT75", Mode.RTTY), ("BARTGPSK63", Mode.PSK) })
+        {
+            var e = new ScoringEngine(Def(id), new StationInfo { Call = "IK8ABC" }, Cty);
+            var r = e.Score(new[] { Q("DL1ABC", "20", m, "001"), Q("DL1ABC", "40", m, "002"), Q("K1ABC", "20", m, "003"), Q("K2ABC", "20", m, "004"), Q("DL1ABC", "20", m, "005") });
+            Assert.Equal(1, r.Dupes);
+            Assert.Equal(4, r.Points);
+            Assert.Equal(3, r.Mults);       // DL, aree W1 e W2, una sola volta nel contest
+            Assert.Equal(2, r.Continents);  // EU, NA
+            Assert.Equal(24, r.Score);
+            Assert.Equal("001", e.SentExchange(1, m));
+        }
     }
 
     [Fact] public void Ure_EaRtty_And_KingOfSpain()

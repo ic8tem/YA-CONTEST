@@ -3,9 +3,9 @@
  "name": "9A DX Contest",
  "cabrillo": "9A-DX",
  "sponsor": "HRS (Hrvatski radioamaterski savez)",
- "rulesUrl": "http://9adx-contest.com/",
- "rulesVersion": "DA VERIFICARE · sito ufficiale 9adx-contest.com non raggiungibile il 2026-12-20; date, bande, modi, scambio e nome Cabrillo dalla scheda DXZone (aggiornata 01-12-2026), punti e moltiplicatori da memoria",
- "when": "terzo weekend completo di dicembre, 14:00 sab – 14:00 dom UTC",
+ "rulesUrl": "https://9adx-contest.com/rules.php",
+ "rulesVersion": "regolamento ottobre 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend completo di dicembre, 14:00Z sabato – 13:59Z domenica (2026: 19–20 dicembre)",
  "modes": [
   "CW",
   "SSB"
@@ -46,7 +46,8 @@
    {
     "id": "county",
     "kind": "province",
-    "label": "Contea 9A"
+    "label": "Targa 9A",
+    "list": "9a_counties"
    }
   ],
   "*": [
@@ -63,6 +64,56 @@
   ]
  },
  "points": [
+  {
+   "when": {
+    "my": "9A",
+    "his": "9A"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "9A",
+    "rel": "sameContinentAny",
+    "band": [
+     "160",
+     "80"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "9A",
+    "rel": "sameContinentAny"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "9A",
+    "band": [
+     "160",
+     "80"
+    ]
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "9A",
+    "band": [
+     "40"
+    ]
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "9A"
+   },
+   "points": 6
+  },
   {
    "when": {
     "his": "9A",
@@ -116,20 +167,37 @@
  ],
  "mults": [
   {
-   "id": "dxcc",
-   "source": "waeDxcc",
-   "per": "band",
-   "label": "Paese DXCC/WAE"
-  },
-  {
    "id": "county",
    "source": "rcvd:county",
-   "per": "band",
-   "label": "Contea 9A",
+   "per": "bandmode",
+   "label": "Targa 9A",
    "when": {
     "his": "9A"
    }
+  },
+  {
+   "id": "zone",
+   "source": "ituzone",
+   "per": "bandmode",
+   "label": "Zona ITU",
+   "when": {
+    "his": "!9A"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "bandmode",
+   "label": "Paese DXCC/WAE"
   }
  ],
- "notes": "DA VERIFICARE sul regolamento ufficiale (9adx-contest.com, non raggiungibile da qui). Verificati solo date, bande, CW/SSB, scambio (9A: RS(T) + contea; altri: RS(T) + zona ITU) e nome Cabrillo 9A-DX. Punti (9A 10/6, altri continenti 6/3, stesso continente 2/1 su 160-40 / 20-10 m), moltiplicatori (paesi DXCC/WAE e contee 9A per banda) e doppio per banda e modo sono da controllare."
+ "notes": "Regolamento ufficiale HRS (ottobre 2026). Scambio: 9A RS(T) + sigla della targa (34 sigle, elenco 9a_counties); altri RS(T) + zona ITU. Punti per i 9A: con 9A 1; Europa 4 su 160/80, 2 su 40-10; fuori Europa 10 su 160/80, 8 su 40, 6 su 20-10. Per gli altri: con 9A 10 su 160/80/40, 6 su 20/15/10; altro continente 6/3; proprio continente (anche il proprio paese) 2/1. +2 punti a ogni QSO tra le 23:00 di sabato e le 04:59 UTC di domenica. Moltiplicatori per banda e modo: sigle 9A, zone ITU, paesi DXCC e WAE. Punteggio = somma dei punti × somma dei moltiplicatori. Una stazione una volta per banda e modo. Le zone ITU contano solo se ricevute nello scambio (i 9A passano la targa, non la zona): il regolamento non lo precisa. Vietato l'autospot in CW (ammesso in SSB). Nel log la frequenza esatta. Log Cabrillo (nome 9A-DX, confermato sui log pubblici 2025) entro 48 ore su 9adx-contest.com. Errore di nominativo o NIL: QSO tolto e 30 punti di penalità.",
+ "pointAdds": [
+  {
+   "when": {
+    "utc": "23:00-04:59"
+   },
+   "points": 2
+  }
+ ]
 }

@@ -1,0 +1,55 @@
+{
+ "id": "AGCWVHF",
+ "name": "AGCW VHF/UHF Contest (solo CW)",
+ "cabrillo": "AGCW-VHF-UHF",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/vhf-uhf/",
+ "rulesVersion": "verificato sul regolamento ufficiale il 2026-12-19",
+ "when": "1° gennaio, 3° sabato di marzo, 2° sabato di giugno, 4° sabato di settembre; 2 m 14:00–17:00Z, 70 cm 17:00–18:00Z",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "agcwclass",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "class",
+    "kind": "text",
+    "label": "Classe (A/B/C)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Solo CW (A1A), solo singolo operatore, vietati decoder e software di lettura. Chiamata: CQ AGCW TEST. Scambio: RST + progressivo a 3 cifre da 001 + classe + locatore a 6 caratteri (es. 579001 A JO31XX). Classe dalla potenza d'uscita: A fino a 5 W, B oltre 5 fino a 50 W, C oltre 50 W (il programma la ricava dalla potenza impostata); classe e QTH non si cambiano durante una sezione. 1 punto per km, somma di tutti i QRB. Ogni banda conta a sé: un log EDI (REG1TEST) per banda a vhfuhf@agcw.de entro 8 giorni. I QSO non completati vanno nel log ma non contano. Nome Cabrillo non usato (log EDI)."
+}

@@ -132,7 +132,17 @@ public sealed class ScoringEngine
         if (c.Band != null && !c.Band.Contains(x.Q.Band, StringComparer.OrdinalIgnoreCase)) return false;
         if (c.Mode != null && !c.Mode.Contains(ModeGroup(x.Q.Mode), StringComparer.OrdinalIgnoreCase) && !c.Mode.Contains(x.Q.Mode.ToString(), StringComparer.OrdinalIgnoreCase)) return false;
         if (c.Rel != null && !Relation(c.Rel, x)) return false;
+        if (c.Utc != null && !InUtcRange(c.Utc, x.Q.TimeUtc)) return false;
         return true;
+    }
+
+    /// <summary>"HH:MM-HH:MM", estremi inclusi; se l'inizio è dopo la fine la fascia scavalca la mezzanotte.</summary>
+    static bool InUtcRange(string spec, DateTime t)
+    {
+        var p = spec.Split('-');
+        if (p.Length != 2 || !TimeSpan.TryParse(p[0], out var a) || !TimeSpan.TryParse(p[1], out var b)) return false;
+        var m = new TimeSpan(t.Hour, t.Minute, 0);
+        return a <= b ? m >= a && m <= b : m >= a || m <= b;
     }
 
     static bool TypeMatch(string spec, List<string> types)
@@ -332,6 +342,7 @@ public sealed class ScoringEngine
             res.Qsos++;
             double p = BasePoints(x);
             foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
+            foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
             int pts = (int)Math.Round(p);
             foreach (var b in Def.Bonuses)
             {
@@ -396,6 +407,7 @@ public sealed class ScoringEngine
         ev.IsDupe = dupeKeys.Contains(DupeKey(candidate));
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
+        foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
         ev.Points = ev.IsDupe ? 0 : (int)Math.Round(p);
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
@@ -447,6 +459,7 @@ public sealed class ScoringEngine
                 "asc" => Me.AriAsc.Length > 0 ? Me.AriAsc : Me.Section,
                 "section" or "state" => Me.Section,
                 "power" => Me.PowerW >= 1000 ? "1K" : ((int)Me.PowerW).ToString(),
+                "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
                 "iota" => Me.IotaRef,
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
                 // continente (CQMM: + M socio CWJF, Q QRP, Y YL, C multi-op, scritti in "Club e numero socio")

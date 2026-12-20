@@ -1,0 +1,52 @@
+{
+ "id": "BARTGPSK63",
+ "name": "BARTG Sprint PSK63",
+ "cabrillo": "BARTG-PSK63",
+ "sponsor": "BARTG",
+ "rulesUrl": "https://bartg.org.uk/bartg-sprint-psk63-contest/",
+ "rulesVersion": "2027 v1 (rev. 13-12-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terza domenica di settembre, 17:00–20:59Z (2027: 19 settembre)",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "sent": {
+  "*": [
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "pointsTimesMultsTimesContinents",
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "callArea",
+   "per": "contest",
+   "label": "Paese/area"
+  }
+ ],
+ "dupe": "band",
+ "notes": "Solo PSK63; il regolamento chiede il codice modo Cabrillo PS o PK (l'esempio ufficiale usa PS e CATEGORY-MODE: PSK63). Scambio: solo progressivo a 3 o 4 cifre da 001, niente RST. 1 punto a QSO; ogni stazione una volta per banda. Moltiplicatori: paesi DXCC e aree JA, W, VE, VK, una sola volta nel contest; continenti (max 6) una sola volta. Punteggio = punti × moltiplicatori × continenti. Nelle categorie a radio singola 5 minuti minimi su una banda dopo un QSO. Limiti di frequenza: QSO fuori banda o su 14100 kHz ±500 Hz valgono zero. Log Cabrillo al robot RSGB entro 7 giorni."
+}

@@ -24,7 +24,7 @@ public sealed class ContestDefinition
     public string Dupe { get; set; } = "band";
     /// <summary>Tipi di stazione usati nelle regole (es. "W/VE", "IT", "RU", "EU", "ISLAND").</summary>
     public Dictionary<string, StationType> StationTypes { get; set; } = new();
-    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, cqzone, ituzone, locator, locator4, section, power, text:XYZ, iota, year.</summary>
+    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year.</summary>
     public Dictionary<string, List<string>> Sent { get; set; } = new() { ["*"] = new() { "rst", "serial" } };
     /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
     public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
@@ -34,6 +34,8 @@ public sealed class ContestDefinition
     public DistanceRule? Distance { get; set; }
     /// <summary>Fattori che moltiplicano i punti del singolo QSO (es. ×2 se l'altro è QRP).</summary>
     public List<FactorRule> PointFactors { get; set; } = new();
+    /// <summary>Punti aggiunti a ogni QSO che corrisponde, dopo i fattori; valgono tutte le regole (9A DX: +2 tra le 23:00 e le 04:59 UTC).</summary>
+    public List<PointRule> PointAdds { get; set; } = new();
     public List<MultRule> Mults { get; set; } = new();
     /// <summary>Bonus una tantum (es. IAC: primo QSO con un quadrato italiano).</summary>
     public List<BonusRule> Bonuses { get; set; } = new();
@@ -115,6 +117,8 @@ public sealed class Condition
     public string? Rel { get; set; }
     public List<string>? Band { get; set; }
     public List<string>? Mode { get; set; }
+    /// <summary>Fascia oraria UTC "HH:MM-HH:MM" (estremi inclusi al minuto, può scavalcare la mezzanotte: 9A DX "23:00-04:59").</summary>
+    public string? Utc { get; set; }
 }
 
 public sealed class PointRule

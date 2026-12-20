@@ -1,0 +1,123 @@
+{
+ "id": "RUSWWPSK",
+ "name": "Russian WW PSK Contest",
+ "cabrillo": "RUS-WW-PSK",
+ "sponsor": "RDRC - Russian Digital Radio Club (РЦРК)",
+ "rulesUrl": "https://www.rdrclub.ru/russian-ww-psk-contest/46-rus-ww-psk",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "penultimo weekend di febbraio, sabato 12:00 – domenica 11:59 UTC (2027: 20–21 febbraio)",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "RU": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9"
+   ]
+  }
+ },
+ "sent": {
+  "RU": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "RU": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "obl",
+    "kind": "text",
+    "label": "Oblast"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band"
+  },
+  {
+   "id": "obl",
+   "label": "Oblast",
+   "source": "rcvd:obl",
+   "per": "band",
+   "when": {
+    "his": "RU"
+   },
+   "regex": "^[A-Z]{2}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "BPSK31, BPSK63 e BPSK125 su 160–10 m senza WARC; potenza massima 10 W sui 160 m e 100 W sulle altre bande. Stessa stazione una volta per banda e per modo (il programma conta una volta per banda: BPSK31/63/125 sono tutti PSK); massimo 10 cambi di banda per ora. Scambio: stazioni in Russia RS(T) + sigla di due lettere dell'oblast (in Stazione › Sezione); gli altri RS(T) + progressivo da 001. Chiamata \"CQ RUSTEST\". Punti su 20/15/10 m: stesso paese 1, altro paese 3, altro continente 5; su 160/80/40 m doppi. Moltiplicatori: paesi DXCC e oblast russi per banda. Punteggio = punti × moltiplicatori. Log Cabrillo via https://ua9qcq.com/submit_log.php o rusww@rdrclub.ru entro 5 giorni (modi PS = BPSK31, PM = BPSK63, PO = BPSK125: il programma scrive PM).",
+ "cabrilloModes": {
+  "PSK": "PM",
+  "DIGI": "PM"
+ }
+}

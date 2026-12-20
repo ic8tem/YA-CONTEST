@@ -1,0 +1,100 @@
+{
+ "id": "TRIATHLON",
+ "name": "Triathlon DX Contest",
+ "cabrillo": "TRIATHLON-DX-CONTEST",
+ "sponsor": "Triathlon DX Contest Committee (Grecia)",
+ "rulesUrl": "https://triathlon-dx-contest.blogspot.com/p/rules.html",
+ "rulesVersion": "senza data (la pagina cita le edizioni 2013 e 2014) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "sabato del primo weekend completo di febbraio, 00:00–23:59 UTC: CW 00:00–07:59, SSB 08:00–15:59, RTTY 16:00–23:59",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "GR": {
+   "countries": [
+    "SV",
+    "SV5",
+    "SV9",
+    "SV/a"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "pointAdds": [
+  {
+   "when": {
+    "his": "GR"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "bandmode"
+  },
+  {
+   "id": "sv",
+   "label": "Stazione greca",
+   "source": "call",
+   "per": "contest",
+   "when": {
+    "his": "GR"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tre modi in sequenza nello stesso giorno: CW 00:00–07:59, SSB 08:00–15:59, RTTY 16:00–23:59 UTC (il programma non controlla le fasce orarie). 80–10 m senza WARC; tutti lavorano tutti. Scambio: RST + progressivo (anche i greci). Punti: stesso paese 1, stesso continente 2, altro continente 3, più 3 punti per ogni QSO con una stazione greca (SV, SV5, SV9, SV/A: da IK8 un greco vale 5). Doppi contati una volta (il programma: stessa stazione una volta per banda e modo). Moltiplicatori: paesi DXCC per banda e per modo + ogni stazione greca diversa una volta nel contest (il primo QSO con un paese greco vale quindi doppio). Punteggio = punti × moltiplicatori. Categorie SOABAM (tutti i modi), SOAB RTTY/SSB/CW, Team di tre operatori (uno per modo, da comunicare prima del contest). Un trasmettitore, max 8 cambi di banda per ora (più un trasmettitore moltiplicatori); cluster ammesso, self-spot vietato. Log Cabrillo (CONTEST: TRIATHLON-DX-CONTEST) a dxtriathlon@gmail.com entro fine febbraio, nominativo nell'oggetto. Regolamento senza data: ricontrollare prima del contest."
+}

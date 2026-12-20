@@ -1,0 +1,81 @@
+{
+ "id": "CWT",
+ "name": "CWops Test (CWT)",
+ "cabrillo": "CW-OPS",
+ "sponsor": "CWops - The CW Operators' Club",
+ "rulesUrl": "https://cwops.org/cwops-tests/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ogni settimana, 60 minuti: mercoledì 13:00–14:00 e 19:00–20:00 UTC, giovedì 03:00–04:00 e 07:00–08:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MEMBER": {
+   "memberRegex": "^[0-9]+$"
+  },
+  "WVE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "MEMBER": [
+   "name",
+   "memberOpt"
+  ],
+  "WVE": [
+   "name",
+   "state"
+  ],
+  "*": [
+   "name",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr socio/Stato/Pref."
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "call",
+   "label": "Nominativo",
+   "source": "call",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Mini-contest settimanale di un'ora: ogni sessione è un contest a sé (crea un log per sessione). Aperto a tutti, non serve essere soci. Scambio: nome + numero socio CWops (in Stazione › Club e numero socio, solo cifre); i non soci nome + stato/provincia (USA e Canada, in Sezione) o prefisso DXCC (es. I); gli allievi CW Academy passano CWA. Chiamata \"CQ CWT\". 1 punto per QSO, stessa stazione una volta per banda (160–10 m senza WARC); moltiplicatore = ogni nominativo diverso, una volta nella sessione. Punteggio = QSO × nominativi. Cluster, skimmer, RBN e self-spot ammessi. Niente log da inviare: il punteggio si pubblica su 3830scores.com (CWT-1300, CWT-1900, CWT-0300, CWT-0700) entro 48 ore. Classe di potenza QRP, LP, HP. Il regolamento non indica un nome Cabrillo: \"CW-OPS\" (quello di DXLog/N1MM) è DA VERIFICARE."
+}

@@ -1,0 +1,96 @@
+{
+ "id": "NASPRINTSSB",
+ "name": "North American SSB Sprint",
+ "cabrillo": "NA-SPRINT-SSB",
+ "sponsor": "North American SSB Sprint (ssbsprint.com)",
+ "rulesUrl": "https://ssbsprint.com/rules/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "domenica 00:00–03:59 UTC (sabato sera in Nord America): 2027 21 marzo e 14 novembre",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "continents": [
+    "NA"
+   ],
+   "countries": [
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "NA": [
+   "serial",
+   "name",
+   "state"
+  ],
+  "*": [
+   "serial",
+   "name",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "NA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "NA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "qth",
+   "label": "Stato/Prov./Paese NA",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "NA"
+   },
+   "exclude": [
+    "DX"
+   ]
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo SSB, 80/40/20 m (20 m 14200–14275, 40 m 7125–7225, 80 m 3700–3825 kHz fuori dalla finestra DX 3790–3800), stessa stazione una volta per banda. Scambio: nominativo del corrispondente, il proprio, progressivo da 1, nome e località (stato USA, provincia canadese o paese); fuori dal Nord America si passa \"DX\" (nome in Stazione, stato/provincia in Sezione). Valido solo un QSO tra una stazione nordamericana (Nord America come nel CQ WW, più KH6) e un'altra: tra due stazioni non NA vale 0. Punteggio = QSO validi × moltiplicatori (51 stati USA con DC, AK e HI; 13 province/territori canadesi; altri paesi nordamericani; USA e Canada non contano come paesi), contati una sola volta nel contest. Regola del QSY: chi sollecita un QSO (CQ, QRZ, completamento su frequenza ereditata) ne fa uno solo, poi deve spostarsi di almeno 1 kHz per chiamare o 5 kHz per fare CQ (il programma non lo controlla). Solo single-op, nessun aiuto di spotting. Log Cabrillo via Submit Log del sito entro 7 giorni; NIL penalizzati di un QSO."
+}

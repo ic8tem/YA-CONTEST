@@ -1,0 +1,127 @@
+{
+ "id": "RUSWWMM",
+ "name": "Russian WW MultiMode Contest",
+ "cabrillo": "RUS-WW-MM",
+ "sponsor": "RDRC - Russian Digital Radio Club (РЦРК)",
+ "rulesUrl": "https://www.rdrclub.ru/russian-ww-multimode-contest/158-rus-ww-multimode",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "date fissate dal RDRC, sabato 12:00 – domenica 11:59 UTC (2026: 31 ottobre–1 novembre; 2027: 31 luglio–1 agosto; 2028: 30 settembre–1 ottobre)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandExactMode",
+ "stationTypes": {
+  "RU": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9"
+   ]
+  }
+ },
+ "sent": {
+  "RU": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "RU": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "obl",
+    "kind": "text",
+    "label": "Oblast"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "band": [
+     "160",
+     "80",
+     "40"
+    ]
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "bandmode"
+  },
+  {
+   "id": "obl",
+   "label": "Oblast",
+   "source": "rcvd:obl",
+   "per": "bandmode",
+   "when": {
+    "his": "RU"
+   },
+   "regex": "^[A-Z]{2}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Quattro modi: BPSK63, CW, RTTY 45,45 baud, SSB; 160–10 m senza WARC. Stessa stazione una volta per banda e per modo (in modi diversi sulla stessa banda solo dopo 3 minuti); massimo 10 cambi di banda per ora. Scambio: stazioni in Russia RS(T) + sigla di due lettere dell'oblast (es. MO, in Stazione › Sezione); gli altri RS(T) + progressivo da 001, unico su tutte le bande. Chiamata \"CQ RUSTEST\". Punti su 20/15/10 m: stesso paese 1, altro paese 3, altro continente 5; su 160/80/40 m punti doppi. Moltiplicatori: paesi DXCC e oblast russi per banda e per modo. Limite del programma: RTTY e BPSK63 sono contati come un unico modo DIGI per i moltiplicatori (il regolamento li conta separatamente, quindi i moltiplicatori digitali possono risultare meno di quelli ufficiali); i doppi invece distinguono RTTY e PSK. Punteggio = punti × moltiplicatori. QSO con chi non manda il log validi se il nominativo compare in almeno 3 log. Categorie MIXED (almeno 2 modi), SOAB per singolo modo, SOHF 20-15-10, SOLF 160-80-40, MOAB. Log Cabrillo solo via web su https://ua9qcq.com/submit_log.php entro 5 giorni (modi nel log: PM, CW, RY, PH; GRID-LOCATOR obbligatorio).",
+ "cabrilloModes": {
+  "PSK": "PM",
+  "DIGI": "PM",
+  "RTTY": "RY"
+ }
+}

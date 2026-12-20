@@ -1,0 +1,131 @@
+{
+ "id": "RDAC",
+ "name": "RDA Contest (Russian Districts Award)",
+ "cabrillo": "RDAC",
+ "sponsor": "Tambov Award Group (RA3R, R1CF, R3DFE)",
+ "rulesUrl": "https://rdaward.org/rdac1.htm",
+ "rulesVersion": "2025 (la pagina ufficiale riporta ancora l'edizione 2025) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend di agosto, sabato 08:00 – domenica 08:00 UTC (2025: 16–17 agosto)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "RU": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9"
+   ]
+  }
+ },
+ "sent": {
+  "RU": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "RU": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "rda",
+    "kind": "text",
+    "label": "RDA"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!RU",
+    "his": "RU"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "!RU"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "RU",
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "RU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "rda",
+   "label": "RDA",
+   "source": "rcvd:rda",
+   "per": "contest",
+   "when": {
+    "his": "RU"
+   },
+   "regex": "^[A-Z]{2}-?[0-9]{2}$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band",
+   "when": {
+    "my": "RU"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest dei distretti RDA russi, 24 ore. Stessa stazione una volta per banda e modo (i Mixed possono lavorarla in CW e in SSB); vietato il CW nella parte SSB della banda e viceversa. Scambio: stazioni russe RS(T) + numero RDA (es. TB02, in Stazione › Sezione; nuovi territori DO00, HE00, LU00, ZP00); gli altri RS(T) + progressivo da 001. Stranieri: 10 punti per ogni QSO con una stazione russa (UA, UA2 Kaliningrad, UA9), gli altri QSO valgono 0; moltiplicatori = distretti RDA (il regolamento non dice se per banda: il programma li conta una volta nel contest). Russi: 1 punto con la Russia del proprio continente (Kaliningrad come Russia europea), 2 con la Russia dell'altro continente, 3 con altri paesi del proprio continente, 5 con altri continenti, 10 con le stazioni Field C1/C2 (non riconoscibili dal nominativo: il programma non le valuta); moltiplicatori DXCC per banda + distretti RDA una volta nel contest. Punteggio = punti × moltiplicatori. Cluster e self-spot ammessi a tutti. Log Cabrillo (i russi mettono il numero RDA in LOCATION) via web https://hamtop.ru/#RDAC o e-mail rx3rc@yandex.ru entro il 31 agosto. Categorie stranieri: A-MIX/CW/SSB-World (anche LP), B-World multi-op."
+}

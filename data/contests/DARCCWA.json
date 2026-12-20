@@ -1,0 +1,90 @@
+{
+ "id": "DARCCWA",
+ "name": "DARC CW Ausbildungscontest",
+ "cabrillo": "AUSBILDUNG",
+ "sponsor": "DARC (Deutscher Amateur-Radio-Club)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/cwa/darc-cwa-ausschreibung/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE, è quello di DXLog)",
+ "when": "secondo martedì del terzo mese di ogni trimestre, 18:00–18:59 UTC (2026: 10 marzo, 9 giugno, 8 settembre, 8 dicembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dok",
+   "source": "rcvd:dok",
+   "per": "contest",
+   "label": "DOK",
+   "when": {
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Contest di addestramento CW di un'ora sugli 80 m, velocità consigliata 12–22 WPM. Ogni stazione una sola volta. Scambio: tedeschi RST + DOK (in Stazione › Sezione) o NM se non soci; fuori DL RST + progressivo da 001. 1 punto per QSO; moltiplicatori: ogni prefisso e ogni DOK una volta (NM non vale). Punteggio = punti × moltiplicatori. Unica classe SOP LP, un solo apparato, max 100 W. Log Cabrillo via https://dxhf2.darc.de/~accwlog/upload.cgi entro 7 giorni."
+}

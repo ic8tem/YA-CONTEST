@@ -1,0 +1,108 @@
+{
+ "id": "GAGARIN",
+ "name": "Yuri Gagarin International DX Contest (Gagarin Cup)",
+ "cabrillo": "GC",
+ "sponsor": "«Planet of radio», organizzazione radioamatoriale di Lipetsk",
+ "rulesUrl": "https://gccontest.ru/en/rules-gc-2026/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "secondo weekend di aprile, sabato 12:00 – domenica 11:59 UTC (2026: 11–12 aprile)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "sent": {
+  "*": [
+   "rst",
+   "ituzone"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "zone",
+    "kind": "text",
+    "label": "Zona ITU / sigla"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "band": [
+     "160",
+     "80"
+    ]
+   },
+   "factor": 3
+  },
+  {
+   "when": {
+    "band": [
+     "40"
+    ]
+   },
+   "factor": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "itu",
+   "label": "Zona ITU",
+   "source": "rcvd:zone",
+   "per": "band",
+   "regex": "^[0-9]{1,2}$"
+  },
+  {
+   "id": "special",
+   "label": "Stazione speciale",
+   "source": "rcvd:zone",
+   "per": "bandmode",
+   "regex": "^[A-Z]{2}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Coppa Gagarin, HF 160–10 m senza WARC più satelliti amatoriali (i QSO via satellite non sono gestiti dal programma: 50 punti, geostazionari 25, ISS 200). Chiamata \"CQ GC\". Scambio: RS(T) + zona ITU (IK8 = 28); le stazioni speciali (Plesetsk UA1OLM = KP, RT2C = CU, RS0ISS = SS, imprese Roscosmos...) passano due lettere al posto della zona. Doppi ammessi su bande diverse e in modi diversi. Punti: stesso paese (lista P-150-C, in pratica DXCC) 2, altro paese dello stesso continente 3, altro continente 4; × 3 su 160 e 80 m, × 2 sui 40 m, e ancora × 2 in SSB (es. 80 m SSB con altro continente = 4 × 3 × 2 = 24). Moltiplicatori: zone ITU per banda + stazioni speciali per banda e per modo (i cosmonauti U4MIR e R3HP valgono 2 moltiplicatori: il programma ne conta 1). Punteggio = punti × moltiplicatori. Categorie 24 o 12 ore (pause ≥ 60 min), SOAB HP/LP MIX/CW/SSB, SOSB, MOST, con o senza satelliti. Log Cabrillo via https://ua9qcq.com/submit_log.php (o info@gccontest.ru) entro il 26 aprile (2026)."
+}

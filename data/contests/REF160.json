@@ -1,0 +1,235 @@
+{
+ "id": "REF160",
+ "name": "REF 160 mètres (Trophée F8EX)",
+ "cabrillo": "REF-160",
+ "sponsor": "REF (Réseau des Émetteurs Français)",
+ "rulesUrl": "https://concours.r-e-f.org/reglements/actuels/reg_ref160_fr_20260421.pdf",
+ "rulesVersion": "2026 (regolamento francese del 21/04/2026 e inglese del 20/04/2026) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "terzo weekend di novembre, sabato 17:00 – domenica 00:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  },
+  "FRANCE": {
+   "countries": [
+    "F",
+    "TK"
+   ]
+  },
+  "DOMTOM": {
+   "countries": [
+    "FG",
+    "FS",
+    "FJ",
+    "FH",
+    "FK",
+    "FK/c",
+    "FM",
+    "FO",
+    "FO/a",
+    "FO/c",
+    "FO/m",
+    "FP",
+    "FR",
+    "FT/g",
+    "FT/j",
+    "FT/t",
+    "FT/w",
+    "FT/x",
+    "FT/z",
+    "FW",
+    "FY"
+   ]
+  },
+  "F": {
+   "countries": [
+    "F",
+    "TK",
+    "FG",
+    "FS",
+    "FJ",
+    "FH",
+    "FK",
+    "FK/c",
+    "FM",
+    "FO",
+    "FO/a",
+    "FO/c",
+    "FO/m",
+    "FP",
+    "FR",
+    "FT/g",
+    "FT/j",
+    "FT/t",
+    "FT/w",
+    "FT/x",
+    "FT/z",
+    "FW",
+    "FY"
+   ]
+  }
+ },
+ "sent": {
+  "F": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "MM": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ],
+  "FRANCE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dep",
+    "kind": "text",
+    "label": "Dip.",
+    "list": "f_dept"
+   }
+  ],
+  "DOMTOM": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dep",
+    "kind": "text",
+    "label": "Prefisso",
+    "list": "f_dept"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "F",
+    "his": "F",
+    "rel": "sameContinentAny"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "F",
+    "his": "F"
+   },
+   "points": 15
+  },
+  {
+   "when": {
+    "my": "F",
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "F"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "F",
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "F"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "dep",
+   "source": "rcvd:dep",
+   "per": "band",
+   "label": "Dip./DOM-TOM",
+   "when": {
+    "his": "FRANCE|DOMTOM"
+   },
+   "regex": "^([0-9]{2}|2[AB]|F[A-Z])$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "my": "F",
+    "his": "!MM"
+   },
+   "exclude": [
+    "F",
+    "TK",
+    "FG",
+    "FS",
+    "FJ",
+    "FH",
+    "FK",
+    "FK/c",
+    "FM",
+    "FO",
+    "FO/a",
+    "FO/c",
+    "FO/m",
+    "FP",
+    "FR",
+    "FT/g",
+    "FT/j",
+    "FT/t",
+    "FT/w",
+    "FT/x",
+    "FT/z",
+    "FW",
+    "FY"
+   ]
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Solo 160 m (1810–1850 kHz), solo CW. Scambio: francesi RST + numero del dipartimento (in Stazione › Provincia; DOM-TOM il prefisso), stranieri RST + progressivo. Stranieri: valgono solo i QSO con stazioni francesi, 1 punto stesso continente e 2 altro continente secondo il regolamento francese (quello inglese dice 3 punti per l'altro continente: DA VERIFICARE, il programma usa 2); moltiplicatori: dipartimenti e DOM-TOM. Francesi: con francesi 6 punti stesso continente, 15 altro; con stranieri 1 stesso continente, 2 altro; moltiplicatori dipartimenti + paesi DXCC. Punteggio = punti × moltiplicatori. Categorie mono e multi-operatore, classi di potenza A/B/C delle regole comuni HF del REF, SWL. Log Cabrillo via http://concours.r-e-f.org/contest/logs/upload-form entro il secondo lunedì dopo il contest."
+}

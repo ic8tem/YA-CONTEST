@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
+Elenco generato da `tools/gen_contest_list.py` dai 303 file in `data/contests/`.
 
 | Codice Cabrillo | Contest | Modi | Regole | File |
 |---|---|---|---|---|
@@ -91,7 +91,10 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `CVA-DX-CW` | CVA DX Contest CW (Concurso Verde e Amarelo) | CW | verificate | `CVADXCW.json` |
 | `CVA-DX-SSB` | CVA DX Contest SSB (Concurso Verde e Amarelo) | SSB | verificate | `CVADXSSB.json` |
 | `CW-OPEN` | CWops CW Open | CW | verificate, qualche dettaglio da controllare (vedi note) | `CWOPEN.json` |
+| `CW-OPS` | CWops Test (CWT) | CW | verificate, qualche dettaglio da controllare (vedi note) | `CWT.json` |
 | `DARC-10` | DARC 10-Meter Contest | CW/SSB | da verificare | `DARC10.json` |
+| `AUSBILDUNG` | DARC CW Ausbildungscontest | CW | da verificare | `DARCCWA.json` |
+| `EASTER` | DARC Ostercontest (Easter Contest) | CW/SSB | da verificare | `DARCEASTER.json` |
 | `DARC-XMAS` | DARC Weihnachtswettbewerb (XMAS Contest) | CW/SSB | da verificare | `DARCXMAS.json` |
 | `DE-QSO-PARTY` | Delaware QSO Party (DEQP) | CW/SSB/RTTY/FT8/FT4 | verificate, qualche dettaglio da controllare (vedi note) | `QP_DE.json` |
 | `DTC` | Deutscher Telegrafie Contest (DTC) | CW | da verificare | `DTC.json` |
@@ -161,6 +164,7 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `MS-QSO-PARTY` | Mississippi QSO Party (MSQP) | CW/SSB/RTTY/FT8/FT4 | verificate, qualche dettaglio da controllare (vedi note) | `QP_MS.json` |
 | `MO-QSO-PARTY` | Missouri QSO Party (MOQP) | CW/SSB/RTTY | verificate | `QP_MO.json` |
 | `XE-RTTY` | México RTTY International Contest | RTTY | verificate | `MEXICORTTY.json` |
+| `NCCC-SPRINT-CW` | NCCC Sprint (NS) CW | CW | da verificare | `NCCCSPRINT.json` |
 | `NEQP` | New England QSO Party (NEQP) | CW/SSB/RTTY | verificate | `QP_NE.json` |
 | `NH-QSO-PARTY` | New Hampshire QSO Party (NHQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_NH.json` |
 | `NM-QSO-PARTY` | New Mexico QSO Party (NMQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_NM.json` |
@@ -171,6 +175,7 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `NAQP-SSB` | North American QSO Party SSB | SSB | verificate | `NAQPSSB.json` |
 | `NA-SPRINT-CW` | North American Sprint CW | CW | verificate | `NASPRINTCW.json` |
 | `NA-SPRINT-RTTY` | North American Sprint RTTY | RTTY | verificate | `NASPRINTRTTY.json` |
+| `NA-SPRINT-SSB` | North American SSB Sprint | SSB | da verificare | `NASPRINTSSB.json` |
 | `NC-QSO-PARTY` | North Carolina QSO Party (NCQP) | CW/SSB/RTTY | verificate | `QP_NC.json` |
 | `NRAU-CW` | NRAU-Baltic Contest CW | CW | da verificare | `NRAUBALTICCW.json` |
 | `NRAU-SSB` | NRAU-Baltic Contest SSB | SSB | da verificare | `NRAUBALTICSSB.json` |
@@ -209,6 +214,8 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `CANADA-DAY` | RAC Canada Day Contest | CW/SSB | verificate | `RACCANADADAY.json` |
 | `CANADA-WINTER` | RAC Canada Winter Contest | CW/SSB | verificate | `RACWINTER.json` |
 | `RAEM` | RAEM Contest (Memoriale E.T. Krenkel) | CW | verificate | `RAEM.json` |
+| `RDAC` | RDA Contest (Russian Districts Award) | CW/SSB | verificate | `RDAC.json` |
+| `REF-160` | REF 160 mètres (Trophée F8EX) | CW | da verificare | `REF160.json` |
 | `RSGB-CLUB-CALLS` | RSGB 1.8 MHz AFS (Club Calls) | SSB/CW | verificate | `RSGBCLUBCALLS.json` |
 | `RSGB-160` | RSGB 1.8 MHz Contest | CW/SSB | verificate | `RSGB160.json` |
 | `RSGB-80M-AUT` | RSGB 80m Autumn Series (CW/SSB/Data) | CW/SSB/RTTY/PSK | verificate | `RSGB80AUT.json` |
@@ -226,6 +233,9 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `RSGB-NFD` | RSGB National Field Day (CW) | CW | verificate | `RSGBNFD.json` |
 | `RSGB-SSB-FD` | RSGB SSB Field Day | SSB | verificate | `RSGBSSBFD.json` |
 | `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |
+| `RUS-WW-DIGI` | Russian WW Digital Contest | RTTY/PSK | verificate | `RUSWWDIGI.json` |
+| `RUS-WW-MM` | Russian WW MultiMode Contest | CW/SSB/RTTY/PSK | verificate | `RUSWWMM.json` |
+| `RUS-WW-PSK` | Russian WW PSK Contest | PSK | verificate | `RUSWWPSK.json` |
 | `EA-MAJESTAD-CW` | S.M. El Rey de España CW | CW | verificate | `KINGEACW.json` |
 | `EA-MAJESTAD-SSB` | S.M. El Rey de España SSB | SSB | verificate | `KINGEASSB.json` |
 | `SA10M` | SA 10 Meter Contest (South America 10 m) | CW/SSB | verificate | `SA10M.json` |
@@ -257,6 +267,7 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `TRC-DIGI` | TRC Digi Contest – soci TRC | RTTY | verificate | `TRCDIGITRC.json` |
 | `TRC-DX` | TRC DX Contest | CW/SSB | verificate | `TRCDX.json` |
 | `TRC-DX` | TRC DX Contest – soci TRC | CW/SSB | verificate | `TRCDXTRC.json` |
+| `TRIATHLON-DX-CONTEST` | Triathlon DX Contest | CW/SSB/RTTY | verificate | `TRIATHLON.json` |
 | `TROFEOARI50` (log EDI) | Trofeo ARI 50 MHz | CW/SSB/FM | verificate | `TROFEOARI50.json` |
 | `TROFEOARIVHF` (log EDI) | Trofeo ARI VHF-UHF-Microonde | CW/SSB/FM | verificate | `TROFEOARIVHF.json` |
 | `USI-QSO-PARTY` | U.S. Islands QSO Party | CW/SSB/DIGI | verificate | `USIQP.json` |
@@ -295,3 +306,4 @@ Elenco generato da `tools/gen_contest_list.py` dai 291 file in `data/contests/`.
 | `YO-DX-HF` | YO DX HF Contest | CW/SSB | verificate | `YODXHF.json` |
 | `YOTA` | YOTA Contest (Youngsters On The Air) | CW/SSB | verificate | `YOTA.json` |
 | `YU-DX` | YU DX Contest (International YUDX HF Contest) | CW/SSB | verificate | `YUDX.json` |
+| `GC` | Yuri Gagarin International DX Contest (Gagarin Cup) | CW/SSB | da verificare | `GAGARIN.json` |

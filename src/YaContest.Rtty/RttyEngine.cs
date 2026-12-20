@@ -134,7 +134,8 @@ public sealed class RttyEngine : IDisposable
     public void Flush() => NativeMethods.yartty_flush(H);
 
     /// <summary>True while transmitting: input is ignored.</summary>
-    public void SetTransmitting(bool tx) => NativeMethods.yartty_set_tx(H, tx ? 1 : 0);
+    /// <summary>Si può chiamare da qualsiasi thread: se il motore è già chiuso non fa nulla.</summary>
+    public void SetTransmitting(bool tx) { lock (_gate) { if (_h != IntPtr.Zero) NativeMethods.yartty_set_tx(_h, tx ? 1 : 0); } }
 
     public void Clear() => NativeMethods.yartty_clear(H);
 
@@ -348,8 +349,8 @@ public sealed class RttyEngine : IDisposable
     public void Dispose()
     {
         IntPtr h;
-        lock (_gate) { h = _h; _h = IntPtr.Zero; }
-        if (h != IntPtr.Zero) NativeMethods.yartty_destroy(h);
+        // distrutto sotto il lucchetto: nessun'altra chiamata protetta può usare l'handle a metà
+        lock (_gate) { h = _h; _h = IntPtr.Zero; if (h != IntPtr.Zero) NativeMethods.yartty_destroy(h); }
         GC.SuppressFinalize(this);
     }
 

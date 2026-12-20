@@ -55,7 +55,13 @@ public abstract class FormDialog : Window
     }
 
     protected static TextBox Tb(string? v, bool upper = false) { var t = new TextBox { Text = v ?? "" }; if (upper) Ui.Upper(t); return t; }
-    protected static ComboBox Combo(IEnumerable<string> items, string sel) { var l = items.ToList(); return new ComboBox { ItemsSource = l, SelectedIndex = Math.Max(0, l.IndexOf(sel)), MinWidth = 220 }; }
+    protected static ComboBox Combo(IEnumerable<string> items, string sel)
+    {
+        var l = items.ToList();
+        // valore salvato non presente ora (radio o WinKeyer spenti): si mantiene, così OK non lo cancella
+        if (!string.IsNullOrEmpty(sel) && !l.Contains(sel)) l.Add(sel);
+        return new ComboBox { ItemsSource = l, SelectedIndex = Math.Max(0, l.IndexOf(sel)), MinWidth = 220 };
+    }
     protected static NumericUpDown Num(double v, double min, double max) => new() { Value = (decimal)v, Minimum = (decimal)min, Maximum = (decimal)max, FormatString = "0", MinWidth = 140 };
 }
 
@@ -85,8 +91,11 @@ public sealed class StationDialog : FormDialog
     protected override void Apply()
     {
         var st = _s.Station;
+        var oldCall = st.Call; int oldCq = st.CqZone, oldItu = st.ItuZone;
         st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
-        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0); st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
+        st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0);
+        // nominativo cambiato e zone lasciate com'erano: si ricalcolano da cty.dat (es. I2ABC → EA8/I2ABC)
+        if (st.Call != oldCall) { if (st.CqZone == oldCq) st.CqZone = 0; if (st.ItuZone == oldItu) st.ItuZone = 0; } st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
         st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? ""; st.Name = _name.Text ?? ""; st.Email = _email.Text ?? ""; st.Club = _club.Text ?? ""; st.Operators = _ops.Text ?? "";
         st.Country = ""; st.Continent = "";
@@ -258,17 +267,18 @@ public sealed class ContestPicker : Window
 
 public sealed class QsoEditDialog : FormDialog
 {
-    readonly Qso _q; readonly ContestSession _s;
+    readonly Qso _orig; readonly Qso _q; readonly ContestSession _s;
     readonly TextBox _call, _exch, _freq, _time;
     readonly ComboBox _mode;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 560, 380)
     {
-        _q = q; _s = s;
+        // si modifica una copia: il QSO nel log resta intatto finché non si conferma, e l'annulla ritrova l'originale
+        _orig = q; _q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(q))!; _s = s;
         _time = Row("Ora UTC (aaaa-mm-gg hh:mm:ss)", Tb(q.TimeUtc.ToString("yyyy-MM-dd HH:mm:ss")));
         _freq = Row("Frequenza (kHz)", Tb(q.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
-        _exch = Row("Scambio ricevuto (separato da spazi)", Tb(string.Join(" ", q.RcvdExch), true));
+        _exch = Row("Scambio ricevuto (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Select(x => x.Length == 0 ? "-" : x)), true), "Un campo vuoto si scrive «-», così i campi seguenti restano al loro posto.");
     }
     protected override void Apply()
     {
@@ -276,7 +286,7 @@ public sealed class QsoEditDialog : FormDialog
         if (double.TryParse((_freq.Text ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f)) { _q.FreqKHz = f; _q.Band = Band.FromKHz(f)?.Name ?? _q.Band; }
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
-        _q.RcvdExch = (_exch.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        _q.RcvdExch = (_exch.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x == "-" ? "" : x).ToArray();
         _s.Update(_q);
     }
 }

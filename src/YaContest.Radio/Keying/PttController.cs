@@ -56,7 +56,13 @@ public sealed class PttController : IDisposable
         {
             _users++; _generation++;
             wait = !_on;
-            if (!_on) { Apply(true); _on = true; }
+            if (!_on)
+            {
+                // se il comando fallisce (CAT non collegato, porta persa) non resta un "utente" fantasma
+                try { Apply(true); }
+                catch { _users--; throw; }
+                _on = true;
+            }
         }
         if (wait) { try { Changed?.Invoke(true); } catch { } if (LeadMs > 0) Thread.Sleep(LeadMs); }
     }
@@ -75,7 +81,9 @@ public sealed class PttController : IDisposable
         lock (_lock)
         {
             if (_users > 0 || !_on || gen != _generation) return;
-            Apply(false); _on = false;
+            try { Apply(false); }
+            catch { /* l'errore non deve chiudere il programma: ESC (ForceOff) ritenta */ }
+            finally { _on = false; }
         }
         try { Changed?.Invoke(false); } catch { }
     }

@@ -225,8 +225,8 @@ public sealed partial class MainWindow : Window
         conf.ItemsSource = new object[]
         {
             Item("Stazione…", () => _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
-            Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => Services?.Restart()))),
-            Item("Rete (cluster, UDP, punteggio online)…", () => _ = new NetworkDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => Services?.Restart()))),
+            Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Rete (cluster, UDP, punteggio online)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog(this)),
             Item($"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia", () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
             Item("Tema chiaro / scuro", ToggleTheme),
@@ -633,17 +633,20 @@ public sealed partial class MainWindow : Window
     {
         if (e.KeyModifiers.HasFlag(KeyModifiers.Alt) && e.Key is not (Key.LeftAlt or Key.RightAlt)) _altCombo = true;
         if (e.Key >= Key.F1 && e.Key <= Key.F12 && e.KeyModifiers == KeyModifiers.None) { SendFKey(e.Key - Key.F1 + 1); e.Handled = true; return; }
+        // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
+        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
         switch (e.Key)
         {
             case Key.Enter: OnEnter(); e.Handled = true; break;
-            case Key.Escape: Services?.AbortTx(); e.Handled = true; break;
             case Key.Space:
                 if (tb == _call || _exch.Contains(tb)) { FocusNext(tb); e.Handled = true; }
                 break;
             case Key.Tab:
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
-            case Key.Insert: SendMacro("! {EXCH}"); e.Handled = true; break;
+            case Key.Insert:
+                if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
+                e.Handled = true; break;
             case Key.OemPlus when _s.EnterMode == "ct": SendFKey(3); LogIt(); e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
@@ -692,7 +695,11 @@ public sealed partial class MainWindow : Window
         {
             if (call.Length == 0) { SendFKey(1); return; }
             if (ev?.IsDupe == true) { SendFKey(6); return; }
-            if (!ExchangeComplete()) { SendMacro($"{Macro(5)} {Macro(2)}"); FocusNext(_call); return; }
+            if (!ExchangeComplete())
+            {
+                if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro($"{Macro(5)} {Macro(2)}");
+                FocusNext(_call); return;
+            }
             SendFKey(3); LogIt();
         }
         else

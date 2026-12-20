@@ -104,7 +104,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
             finally
             {
                 Key(false);
-                if (pttUp) { if (_abort) _ptt!.ForceOff(); else _ptt!.Off(); }
+                if (pttUp) { try { if (_abort) _ptt!.ForceOff(); else _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
                 SetSending(false);
             }
         }

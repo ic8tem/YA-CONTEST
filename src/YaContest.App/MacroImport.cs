@@ -67,7 +67,7 @@ public static class MacroImport
         t = Regex.Replace(t, @"\{(EXCH|MYCALL|CALL|WIPE|LOC)\}", m => "{" + m.Groups[1].Value.ToUpperInvariant() + "}", RegexOptions.IgnoreCase);
         t = Regex.Replace(t, @"\{NR\}|#", "{NR}");
         t = t.Replace("<<", "").Replace(">>", "").Replace("<", "").Replace(">", "");   // prosegni e testi opzionali di N1MM
-        t = Regex.Replace(t, @"\{[A-Z0-9_]+\}", "", RegexOptions.IgnoreCase);              // altre variabili non gestite
+        t = Regex.Replace(t, @"\{(?!(EXCH|MYCALL|CALL|WIPE|LOC|NR|SPOT)\})[A-Z0-9_]+\}", "", RegexOptions.IgnoreCase);              // altre variabili non gestite
         return Regex.Replace(t, @"\s+", " ").Trim();
     }
 }

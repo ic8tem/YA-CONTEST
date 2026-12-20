@@ -55,9 +55,26 @@ public sealed class ContestSession
         }
     }
 
+    bool _tailChecked;
+
     void Append(Rec r)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
+        if (!_tailChecked)
+        {
+            // dopo un crash l'ultima riga può essere troncata senza a capo: si chiude, così il prossimo record resta leggibile
+            _tailChecked = true;
+            try
+            {
+                if (File.Exists(FilePath) && new FileInfo(FilePath).Length > 0)
+                {
+                    using var rd = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                    rd.Seek(-1, SeekOrigin.End);
+                    if (rd.ReadByte() != '\n') { rd.Dispose(); File.AppendAllText(FilePath, "\n"); }
+                }
+            }
+            catch (Exception ex) { Diagnostics.Write("Journal", ex); }
+        }
         using var fs = new FileStream(FilePath, FileMode.Append, FileAccess.Write, FileShare.Read);
         using var w = new StreamWriter(fs);
         w.WriteLine(JsonSerializer.Serialize(r, J));
@@ -138,9 +155,12 @@ public sealed class ContestSession
     public int NextSerial(string band)
     {
         // VHF IARU: progressivo per banda; altrimenti unico
+        // il massimo inviato + 1: dopo una cancellazione o un annullamento il numero non si ripete
         bool perBand = Def.Distance != null;
-        var n = perBand ? Log.Count(q => q.Band == band) : Log.Count;
-        return n + 1;
+        var nrs = (perBand ? Log.Where(q => q.Band == band) : Log).Select(q => q.SentNr).Where(n => n > 0);
+        int max = nrs.DefaultIfEmpty(0).Max();
+        int count = perBand ? Log.Count(q => q.Band == band) : Log.Count;
+        return Math.Max(max, count) + 1;
     }
 
     /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud).</summary>

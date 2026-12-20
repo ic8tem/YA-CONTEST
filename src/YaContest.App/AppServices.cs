@@ -31,6 +31,7 @@ public sealed class AppServices : IDisposable
     ScpDatabase _scp = new();
     CallHistory? _history;
     readonly LocatorDatabase _locators = new();
+    readonly object _locLock = new();   // la banca dei locatori si carica in sottofondo e si legge dall'interfaccia
     public string DataStatus { get; private set; } = "";
 
     // radio e trasmissione
@@ -87,8 +88,11 @@ public sealed class AppServices : IDisposable
 
     public void Dispose() => StopAll();
 
+    int _startGen;
+
     void StopAll()
     {
+        _startGen++;
         AbortTx();
         StopRttyRx();
         StopCwRx();
@@ -130,9 +134,9 @@ public sealed class AppServices : IDisposable
                     {
                         if (name.EndsWith(".DTA")) { scp.LoadMasterDta(MasterDta.Load(f), name.Contains("VHF")); notes.Add(name); }
                         else if (name.EndsWith(".SCP")) { scp.LoadScpText(File.ReadAllText(f)); notes.Add(name); }
-                        else if (name.StartsWith("CALL3")) { _locators.LoadCall3(File.ReadAllText(f, Encoding.Latin1)); notes.Add(name); }
-                        else if (name.EndsWith(".CSV") && name.Contains("VHF")) { _locators.LoadVhfCsv(File.ReadAllText(f, Encoding.Latin1)); notes.Add(name); }
-                        else if (name.Contains("EME") && name.EndsWith(".TXT")) { _locators.LoadEmeDb(File.ReadAllText(f, Encoding.Latin1)); notes.Add(name); }
+                        else if (name.StartsWith("CALL3")) { var txt = File.ReadAllText(f, Encoding.Latin1); lock (_locLock) _locators.LoadCall3(txt); notes.Add(name); }
+                        else if (name.EndsWith(".CSV") && name.Contains("VHF")) { var txt = File.ReadAllText(f, Encoding.Latin1); lock (_locLock) _locators.LoadVhfCsv(txt); notes.Add(name); }
+                        else if (name.Contains("EME") && name.EndsWith(".TXT")) { var txt = File.ReadAllText(f, Encoding.Latin1); lock (_locLock) _locators.LoadEmeDb(txt); notes.Add(name); }
                     }
                     catch (Exception ex) { Diagnostics.Write("Banca dati " + name, ex); }
                 }
@@ -156,7 +160,7 @@ public sealed class AppServices : IDisposable
             var pick = files.FirstOrDefault(f => id.Length > 0 && Path.GetFileName(f).StartsWith(id, StringComparison.OrdinalIgnoreCase))
                        ?? files.FirstOrDefault();
             _history = pick == null ? null : CallHistory.Load(pick);
-            if (_history != null) _locators.LoadCallHistory(_history);
+            if (_history != null) lock (_locLock) _locators.LoadCallHistory(_history);
         }
         catch (Exception ex) { Diagnostics.Write("Call history", ex); }
     }
@@ -222,7 +226,8 @@ public sealed class AppServices : IDisposable
         if (call.Length < 3) return null;
         try
         {
-            var r = _locators.Lookup(call);
+            LocatorResult r;
+            lock (_locLock) r = _locators.Lookup(call);
             if (r.Best == null) return null;
             return r.Best + (r.Conflict ? " (in conflitto: " + string.Join(", ", r.Candidates.Take(3).Select(c => c.ToString())) + ")" : "");
         }
@@ -297,9 +302,16 @@ public sealed class AppServices : IDisposable
             {
                 case "winkeyer" when _s.CwPort.Length > 0:
                     var port = _s.CwPort;
+                    int startGen = _startGen;
                     _ = Task.Run(async () =>
                     {
-                        try { var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false); wk.SetSpeed(_s.CwWpm); _cw = wk; Ui(() => _w.Toast("WinKeyer pronto")); }
+                        try
+                        {
+                            var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
+                            wk.SetSpeed(_s.CwWpm);
+                            // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
+                            Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _w.Toast("WinKeyer pronto"); });
+                        }
                         catch (Exception ex) { Ui(() => _w.Toast("WinKeyer: " + ex.Message)); }
                     });
                     break;
@@ -484,8 +496,8 @@ public sealed class AppServices : IDisposable
         {
             ("160", "PH") => 1840, ("80", "PH") => 3700, ("40", "PH") => 7100, ("20", "PH") => 14200, ("15", "PH") => 21250, ("10", "PH") => 28450,
             ("80", "DG") => 3580, ("40", "DG") => 7040, ("20", "DG") => 14080, ("15", "DG") => 21080, ("10", "DG") => 28080,
-            ("6", "PH") => 50150, ("2", "PH") => 144300, ("70", "PH") => 432200,
-            ("6", "CW") => 50090, ("2", "CW") => 144050, ("70", "CW") => 432050,
+            ("6", "PH") => 50150, ("2", "PH") => 144300, ("70cm", "PH") => 432200,
+            ("6", "CW") => 50090, ("2", "CW") => 144050, ("70cm", "CW") => 432050,
             (_, "CW") => lo + 25,
             _ => lo + 100,
         };
@@ -528,6 +540,7 @@ public sealed class AppServices : IDisposable
 
     async Task SendRtty(string text)
     {
+        int gen = Volatile.Read(ref _txGen);
         // in RTTY si manda sempre a capo prima e dopo, come MMTTY
         var payload = "\n" + text + " \n";
         _rtty?.SetTransmitting(true);
@@ -539,62 +552,78 @@ public sealed class AppServices : IDisposable
             try { samples = RttyEngine.TxAfsk(payload, rate, _s.RttyMark, _s.RttyMark + _s.RttyShift); }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); return; }
-            await PlayWithPtt(samples, rate).ConfigureAwait(false);
+            await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ex.Message)); }
         finally { _rtty?.SetTransmitting(false); }
     }
 
-    async Task PlayWithPtt(float[] samples, int rate)
+    /// <summary>Numero di trasmissione: ESC lo incrementa, così un messaggio ancora in preparazione non parte.</summary>
+    int _txGen;
+
+    async Task PlayWithPtt(float[] samples, int rate, int gen = -1)
     {
+        if (gen >= 0 && gen != Volatile.Read(ref _txGen)) return;   // ESC premuto mentre si preparava il messaggio
         _txCts?.Cancel();
         var cts = _txCts = new CancellationTokenSource();
         try
         {
             if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false);
+            if (cts.IsCancellationRequested || (gen >= 0 && gen != Volatile.Read(ref _txGen))) return;
             RttyEngine.Play(samples, rate, _s.AudioOutDevice);
             var end = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 2);
             await Task.Delay(100, CancellationToken.None).ConfigureAwait(false);
             while (RttyEngine.IsPlaying && !cts.IsCancellationRequested && DateTime.UtcNow < end)
                 await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
+            if (cts.IsCancellationRequested) { try { RttyEngine.StopPlaying(); } catch { } }
         }
         finally
         {
-            if (_ptt != null) await _ptt.OffAsync().ConfigureAwait(false);
+            if (_ptt != null) { try { await _ptt.OffAsync().ConfigureAwait(false); } catch { try { _ptt.ForceOff(); } catch { } } }
         }
     }
 
     public void AbortTx()
     {
+        Interlocked.Increment(ref _txGen);
         _txCts?.Cancel();
         Safe(() => _cw?.Abort());
         Safe(() => _fsk?.Abort());
         try { if (RttyEngine.IsPlaying) RttyEngine.StopPlaying(); } catch { }
-        Safe(() => _ptt?.ForceOff());
-        _rtty?.SetTransmitting(false);
+        // il PTT via CAT può aspettare la radio fino a 3 s: fuori dal thread dell'interfaccia
+        var ptt = _ptt;
+        if (ptt != null) _ = Task.Run(() => Safe(() => ptt.ForceOff()));
+        Safe(() => _rtty?.SetTransmitting(false));
     }
 
     // ================================================================== messaggi vocali (SSB)
     public static string VoiceDir => Path.Combine(Settings.ConfigDir, "voce");
 
-    public void PlayVoice(int k, string call)
+    public void PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
+
+    /// <summary>Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2).</summary>
+    public void PlayVoice(int[] keys, string call)
     {
-        if (!_s.Voice.TryGetValue($"F{k}", out var v)) return;
+        int gen = Volatile.Read(ref _txGen);
         _ = Task.Run(async () =>
         {
             try
             {
                 var parts = new List<(float[] s, int rate)>();
-                if (v.WavPath.Length > 0 && File.Exists(v.WavPath)) parts.Add(Wav.Read(v.WavPath));
-                if (v.Composed && call.Length > 0)
-                    foreach (var c in call)
-                    {
-                        var f = Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
-                        if (File.Exists(f)) parts.Add(Wav.Read(f));
-                    }
-                if (parts.Count == 0) { Ui(() => _w.Toast($"F{k}: nessun file WAV (Impostazioni › Messaggi)")); return; }
+                foreach (var k in keys)
+                {
+                    if (!_s.Voice.TryGetValue($"F{k}", out var v)) continue;
+                    if (v.WavPath.Length > 0 && File.Exists(v.WavPath)) parts.Add(Wav.Read(v.WavPath));
+                    if (v.Composed && call.Length > 0)
+                        foreach (var c in call)
+                        {
+                            var f = Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
+                            if (File.Exists(f)) parts.Add(Wav.Read(f));
+                        }
+                }
+                if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}: nessun file WAV (Impostazioni › Messaggi)")); return; }
                 var (all, rate) = Wav.Concat(parts);
-                await PlayWithPtt(all, rate).ConfigureAwait(false);
+                await PlayWithPtt(all, rate, gen).ConfigureAwait(false);
             }
             catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ex.Message)); }
         });
@@ -934,7 +963,12 @@ public sealed class AppServices : IDisposable
             else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS" or "6H") c.Time = p;   // 6H: Volta RTTY
             else if (p is "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN") c.Overlay = p;
         }
-        if (_w.Session?.Def.Modes.Count == 1) c.Mode = _w.Session.Def.Modes[0] == "SSB" ? "SSB" : _w.Session.Def.Modes[0];
+        if (_w.Session?.Def.Modes.Count == 1)
+        {
+            // Cabrillo 3.0 ammette solo CW, DIGI, FM, RTTY, SSB, MIXED
+            var m = _w.Session.Def.Modes[0].ToUpperInvariant();
+            c.Mode = m switch { "CW" or "SSB" or "FM" or "RTTY" => m, "PH" or "AM" => "SSB", _ => "DIGI" };
+        }
         return c;
     }
 
@@ -984,7 +1018,7 @@ public sealed class AppServices : IDisposable
                     var o = new EdiOptions
                     {
                         TName = s.Def.Name, StartDate = log.FirstOrDefault()?.TimeUtc, EndDate = log.LastOrDefault()?.TimeUtc,
-                        PSect = _s.Category, PClub = _s.Station.Club, RName = _s.Station.Name, RCall = _s.Station.Call,
+                        PSect = _s.Category.ToUpperInvariant().Contains("MULTI") ? "MULTI" : "SINGLE", PClub = _s.Station.Club, RName = _s.Station.Name, RCall = _s.Station.Call,
                         RAdr1 = _s.Station.Address,
                     };
                     var files = EdiWriter.WriteAll(_s.Station, o, log);
@@ -1173,7 +1207,7 @@ public sealed class AudioCwKeyer : ICwKeyer
             while (RttyEngine.IsPlaying && !cts.IsCancellationRequested) await Task.Delay(20).ConfigureAwait(false);
             return !cts.IsCancellationRequested;
         }
-        finally { _ptt?.Off(); IsSending = false; SendingChanged?.Invoke(false); }
+        finally { try { _ptt?.Off(); } catch { try { _ptt?.ForceOff(); } catch { } } IsSending = false; SendingChanged?.Invoke(false); }
     }
 
     public void Abort() { _cts?.Cancel(); try { RttyEngine.StopPlaying(); } catch { } }

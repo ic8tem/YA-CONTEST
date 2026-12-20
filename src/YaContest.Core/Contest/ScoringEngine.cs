@@ -340,7 +340,8 @@ public sealed class ScoringEngine
                 if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && bonuses.Add($"{b.Label}|{v}")) pts += bonus;
             }
             q.Points = pts; points += pts; if (pts > 0) valid++;
-            if (!string.IsNullOrEmpty(q.Continent)) continents.Add(q.Continent);
+            // un QSO a 0 punti (es. UA/EW nello SP DX RTTY) non vale nemmeno come continente
+            if (pts > 0 && !string.IsNullOrEmpty(q.Continent)) continents.Add(q.Continent);
             if (!byBand.TryGetValue(q.Band, out var bs)) byBand[q.Band] = bs = new BandScore { Band = q.Band };
             bs.Qsos++; bs.Points += pts;
             foreach (var (r, v) in MultValues(x))

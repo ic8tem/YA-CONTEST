@@ -159,4 +159,82 @@ public class ScoringTests
         Assert.True(all.Count >= 40);
         foreach (var d in all) { var e = new ScoringEngine(d, new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty); e.Score(Array.Empty<Qso>()); }
     }
+
+    [Fact] public void AllAsian_NonAsian_Points_And_Wpx()
+    {
+        var e = new ScoringEngine(Def("AADXCW"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        var r = e.Score(new[] {
+            Q("JA1ABC", "20", Mode.CW, "599", "45"), Q("JA1XYZ", "20", Mode.CW, "599", "60"), Q("JA1ABC", "160", Mode.CW, "599", "45"),
+            Q("BY1AA", "80", Mode.CW, "599", "01"), Q("DL1ABC", "20", Mode.CW, "599", "50"), Q("JA1ABC", "20", Mode.CW, "599", "45") });
+        Assert.Equal(1, r.Dupes);
+        Assert.Equal(7, r.Points);   // 1 + 1 + 3 (160) + 2 (80) + 0 (non asiatico)
+        Assert.Equal(3, r.Mults);    // JA1 su 20 e 160, BY1 su 80
+        Assert.Equal(21, r.Score);
+    }
+
+    [Fact] public void AllAsian_Asian_Station()
+    {
+        var e = new ScoringEngine(Def("AADXSSB"), new StationInfo { Call = "JA1ABC" }, Cty);
+        var r = e.Score(new[] {
+            Q("JA2XYZ", "20", Mode.SSB, "59", "40"), Q("BY1AA", "20", Mode.SSB, "59", "30"), Q("DL1ABC", "20", Mode.SSB, "59", "50"),
+            Q("K1ABC", "160", Mode.SSB, "59", "01"), Q("BY1AA", "10", Mode.SSB, "59", "30") });
+        Assert.Equal(15, r.Points);  // 0 (stessa entità) + 1 + 3 + 9 + 2
+        Assert.Equal(4, r.Mults);    // BY e DL su 20, K su 160, BY su 10
+        Assert.Equal(60, r.Score);
+    }
+
+    [Fact] public void SpDxRtty_UaEw_Zero_And_Continents()
+    {
+        var e = new ScoringEngine(Def("SPDXRTTY"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        var r = e.Score(new[] {
+            Q("SP5ABC", "20", Mode.RTTY, "599", "WA"), Q("IZ8AAA", "20", Mode.RTTY, "599", "001"), Q("UA3ABC", "20", Mode.RTTY, "599", "010"),
+            Q("K1ABC", "20", Mode.RTTY, "599", "100"), Q("SP5ABC", "40", Mode.RTTY, "599", "WA"), Q("UA9ABC", "40", Mode.RTTY, "599", "020"),
+            Q("EW1AA", "15", Mode.RTTY, "599", "030") });
+        Assert.Equal(22, r.Points);    // 5 + 2 + 0 + 10 + 5 + 0 + 0
+        Assert.Equal(6, r.Mults);      // SP+WA, I, K su 20; SP+WA su 40
+        Assert.Equal(2, r.Continents); // EU, NA (UA9/EW a 0 punti non contano)
+        Assert.Equal(22 * 6 * 2, r.Score);
+    }
+
+    [Fact] public void MexicoRtty_States_And_Points()
+    {
+        var e = new ScoringEngine(Def("MEXICORTTY"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        var r = e.Score(new[] {
+            Q("XE1ABC", "20", Mode.RTTY, "599", "JAL"), Q("XE2ABC", "20", Mode.RTTY, "599", "JAL"), Q("IZ8AAA", "20", Mode.RTTY, "599", "001"),
+            Q("DL1ABC", "20", Mode.RTTY, "599", "002"), Q("XE1ABC", "40", Mode.RTTY, "599", "JAL") });
+        Assert.Equal(17, r.Points);   // 4 + 4 + 2 + 3 + 4
+        Assert.Equal(6, r.Mults);     // XE+JAL, I, DL su 20; XE+JAL su 40
+        Assert.Equal(102, r.Score);
+    }
+
+    [Fact] public void NineA_Dx_BandMode_Dupes()
+    {
+        var e = new ScoringEngine(Def("9ADX"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        var r = e.Score(new[] {
+            Q("9A1A", "40", Mode.CW, "599", "ZG"), Q("9A1A", "40", Mode.SSB, "59", "ZG"), Q("9A1A", "20", Mode.CW, "599", "ZG"),
+            Q("DL1ABC", "40", Mode.CW, "599", "28"), Q("K1ABC", "20", Mode.CW, "599", "8") });
+        Assert.Equal(0, r.Dupes);
+        Assert.Equal(31, r.Points);   // 10 + 10 + 6 + 2 + 3
+        Assert.Equal(6, r.Mults);     // 9A+ZG su 40 e su 20, DL, K
+        Assert.Equal(186, r.Score);
+        Assert.Equal("599 28", e.SentExchange(1, Mode.CW));   // RST + zona ITU
+    }
+
+    [Fact] public void Ure_EaRtty_And_KingOfSpain()
+    {
+        var ea = new ScoringEngine(Def("EARTTY"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        var r = ea.Score(new[] {
+            Q("K1ABC", "20", Mode.RTTY, "599", "001"), Q("JA1ABC", "20", Mode.RTTY, "599", "002"),
+            Q("EA3ABC", "20", Mode.RTTY, "599", "B"), Q("W1XYZ", "20", Mode.RTTY, "599", "003") });
+        Assert.Equal(6, r.Points);    // 1 + 1 + 3 + 1
+        Assert.Equal(6, r.Mults);     // K+K1, JA+JA1, EA+B
+        Assert.Equal(36, r.Score);
+        var k = new ScoringEngine(Def("KINGEACW"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        r = k.Score(new[] {
+            Q("EA5ABC", "20", Mode.CW, "599", "V"), Q("EF0F", "20", Mode.CW, "599", "SMR"),
+            Q("EA8ABC", "20", Mode.CW, "599", "GC"), Q("DL1ABC", "20", Mode.CW, "599", "012") });
+        Assert.Equal(10, r.Points);   // 3 + 3 + 3 + 1
+        Assert.Equal(6, r.Mults);     // EA+V, SMR, EA8+GC, DL
+        Assert.Equal(60, r.Score);
+    }
 }

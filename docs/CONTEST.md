@@ -6,6 +6,9 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 |---|---|---|---|---|
 | `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
 | `ARI-DX` | ARI International DX | CW/SSB/RTTY | nome e scambio verificati, punti da verificare | `ARIDX.json` |
+| `9A-DX` | 9A DX Contest | CW/SSB | da verificare (sito ufficiale non raggiungibile; scheda DXZone) | `9ADX.json` |
+| `AADX-CW` | All Asian DX CW | CW | verificate | `AADXCW.json` |
+| `AADX-SSB` | All Asian DX Phone | SSB | verificate | `AADXSSB.json` |
 | `INORC` (log ADIF) | Contest INORC | CW | verificate | `INORC.json` |
 | `INC` | International Naval Contest | CW/SSB | verificate | `INC.json` |
 | `ARI-SEZ` | Contest delle Sezioni ARI HF | CW/SSB/RTTY | dal regolamento fornito | `ARISEZHF.json` |
@@ -32,9 +35,9 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `DARC-WAEDC-SSB` | WAE DX SSB | SSB | verificate | `WAESSB.json` |
 | `DX` | DX / QSO generici | CW/SSB/RTTY/FT8 | — | `DX.json` |
 | `DXPEDITION` (nome da verificare) | DXpedition | CW/SSB/RTTY/FT8/FT4 | — | `DXPEDITION.json` |
-| `EA-MAJESTAD-CW` (nome da verificare) | S.M. El Rey de España CW | CW | verificate | `KINGEACW.json` |
-| `EA-MAJESTAD-SSB` (nome da verificare) | S.M. El Rey de España SSB | SSB | verificate | `KINGEASSB.json` |
-| `EA-RTTY` | EA RTTY | RTTY | verificate | `EARTTY.json` |
+| `EA-MAJESTAD-CW` | S.M. El Rey de España CW | CW | verificate | `KINGEACW.json` |
+| `EA-MAJESTAD-SSB` | S.M. El Rey de España SSB | SSB | verificate | `KINGEASSB.json` |
+| `EARTTY` (altri programmi: `EA-RTTY`) | EA RTTY | RTTY | verificate | `EARTTY.json` |
 | `EUHFC` (nome da verificare) | European HF Championship | CW/SSB | da verificare | `EUHFC.json` |
 | `IARU-HF` | IARU HF World Championship | CW/SSB | verificate | `IARUHF.json` |
 | `IARU-HF` (WRTC) | WRTC 2026 | CW/SSB | dal regolamento WRTC 2026 | `WRTC2026.json` |
@@ -43,7 +46,9 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |
 | `RSGB-IOTA` | RSGB IOTA Contest | CW/SSB | verificate | `IOTA.json` |
 | `SARTG-RTTY` | SARTG WW RTTY | RTTY | verificate | `SARTGRTTY.json` |
+| `SPDX-RTTY` (nome da verificare) | SP DX RTTY Contest | RTTY | verificate | `SPDXRTTY.json` |
 | `STEW-PERRY` | Stew Perry Topband Distance Challenge | CW | verificate | `STEWPERRY.json` |
+| `XE-RTTY` | México RTTY International Contest | RTTY | verificate | `MEXICORTTY.json` |
 | `YBDXPI` | YBDXPI FT8 Contest | FT8 | da verificare (scheda WA7BNM) | `YBDXPIFT8.json` |
 | — (log EDI) | Alpe Adria VHF / UHF-SHF | CW/SSB/FM | verificate | `ALPEADRIA.json` |
 | — (log ADIF) | ARI FT8 Activity Contest | FT8 | verificate | `ARIFT8.json` |

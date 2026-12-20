@@ -26,6 +26,7 @@ public sealed class Settings
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;
+    /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da AppServices.ParseCategory.</summary>
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
 
     // Radio
@@ -39,6 +40,8 @@ public sealed class Settings
     public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
+    /// <summary>Numeri tagliati nel progressivo in CW: "" = solo 599 → 5NN, "T" = anche 0 → T, "TN" = 0 → T e 9 → N.</summary>
+    public string CwCutNumbers { get; set; } = "";
     public string RttyTx { get; set; } = "afsk";    // afsk | fsk-dtr | fsk-rts | fsk-uart
     public string RttyFskPort { get; set; } = "";
     public int RttyMark { get; set; } = 2125;
@@ -48,6 +51,9 @@ public sealed class Settings
     public int AudioInDevice { get; set; } = -1;
     public int AudioOutDevice { get; set; } = -1;
     public string HamlibPath { get; set; } = "";
+    /// <summary>Disegno dell'interfaccia: "auto" | "software" (PC e schede video vecchie) | "wgl" (OpenGL). Vale dal prossimo avvio;
+    /// --render=… sulla riga di comando o YA_RENDER hanno la precedenza.</summary>
+    public string RenderMode { get; set; } = "auto";
 
     // Rotori
     public string RotorType { get; set; } = "none"; // none | hamlib | gs232 | spid | easycomm | prosistel | pstrotator

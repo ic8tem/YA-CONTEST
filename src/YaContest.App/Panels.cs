@@ -108,7 +108,8 @@ public sealed class ScorePanel : UserControl
 }
 
 // ------------------------------------------------------------------ Spot (cluster / RBN / skimmer)
-public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Status);
+/// <summary>Uno spot nella bandmap. Mode = modo dichiarato dallo spot ("" se non detto); lo stato doppio/molt./nuovo si calcola a ogni disegno.</summary>
+public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Mode);
 
 public sealed class SpotPanel : UserControl
 {
@@ -128,18 +129,22 @@ public sealed class SpotPanel : UserControl
 
     public IReadOnlyList<SpotItem> Spots => _spots;
 
+    /// <summary>Disegna gli spot della banda (quella corrente se non indicata), nei modi del contest, con lo stato rispetto al log di adesso.</summary>
     public void Render(string? band = null)
     {
         _list.Children.Clear();
         var now = DateTime.UtcNow;
-        foreach (var s in _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band)).OrderBy(x => x.FreqKHz).Take(120))
+        band ??= Owner?.CurrentBand;
+        var svc = Owner?.Services;
+        foreach (var s in _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true)).OrderBy(x => x.FreqKHz).Take(120))
         {
+            var status = svc?.SpotStatus(s) ?? "";
             var row = new DockPanel { Margin = new Thickness(0, 2) };
-            var st = Ui.Text(s.Status, 11, false, "YaMuted"); DockPanel.SetDock(st, Dock.Right); row.Children.Add(st);
+            var st = Ui.Text(status, 11, false, "YaMuted"); DockPanel.SetDock(st, Dock.Right); row.Children.Add(st);
             var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
-            p.Children.Add(Ui.Text(s.FreqKHz.ToString("0.0"), 13, false, "YaMuted", true));
-            var c = Ui.Text(s.Call, 13, true, s.Status == "molt." ? "YaMult" : s.Status == "doppio" ? "YaDupe" : "YaNew", true);
-            if (s.Status == "doppio") c.TextDecorations = TextDecorations.Strikethrough;
+            p.Children.Add(Ui.Text(s.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), 13, false, "YaMuted", true));
+            var c = Ui.Text(s.Call, 13, true, status == "molt." ? "YaMult" : status == "doppio" ? "YaDupe" : "YaNew", true);
+            if (status == "doppio") c.TextDecorations = TextDecorations.Strikethrough;
             p.Children.Add(c);
             row.Children.Add(p);
             row.Cursor = new Cursor(StandardCursorType.Hand);
@@ -147,7 +152,13 @@ public sealed class SpotPanel : UserControl
             row.PointerPressed += (_, _) => Owner?.Services?.GoToSpot(spot);
             _list.Children.Add(row);
         }
-        if (_list.Children.Count == 0) _list.Children.Add(Ui.Text("Nessuno spot. Collega il cluster in Impostazioni › Rete.", 12, false, "YaMuted"));
+        if (_list.Children.Count == 0)
+        {
+            var msg = svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
+                : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
+                : "Cluster non collegato: Impostazioni › Rete.";
+            _list.Children.Add(Ui.Text(msg, 12, false, "YaMuted"));
+        }
     }
 }
 
@@ -307,12 +318,38 @@ public sealed class QtcPanel : UserControl
         var s = _w.Session; if (s == null) return;
         var with = (_with.Text ?? "").Trim().ToUpperInvariant();
         bool sent = _sending.IsChecked == true;
+        var err = Validate(s, with);
+        if (err != null) { _info.Text = "⚠ " + err; _info.Res(TextBlock.ForegroundProperty, "YaDupe"); return; }
+        _info.Res(TextBlock.ForegroundProperty, "YaNew");
         foreach (var l in _lines.Where(l => (l.c.Text ?? "").Length > 0))
             s.AddQtc(new Qtc { TimeUtc = DateTime.UtcNow, Band = _w.CurrentBand, Mode = _w.CurrentMode, Sent = sent,
                 ReceiverCall = sent ? with : s.Me.Call, SenderCall = sent ? s.Me.Call : with, Group = _group.Text ?? "",
                 QsoTime = l.t.Text ?? "", QsoCall = (l.c.Text ?? "").ToUpperInvariant(), QsoNr = l.n.Text ?? "" });
         foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; }
         Refresh();
+    }
+
+    /// <summary>Controlla la serie prima di registrarla: stazione, gruppo "n/m" con m = righe compilate, orari hhmm, limite per stazione.</summary>
+    string? Validate(ContestSession s, string with)
+    {
+        var lines = _lines.Where(l => (l.c.Text ?? "").Trim().Length > 0).ToList();
+        if (with.Length < 3) return "Scrivi il nominativo della stazione con cui scambi i QTC";
+        if (lines.Count == 0) return "Nessuna riga QTC compilata";
+        var g = System.Text.RegularExpressions.Regex.Match((_group.Text ?? "").Trim(), @"^(\d{1,4})/(\d{1,2})$");
+        if (!g.Success) return "Serie: scrivi «numero/righe», es. 12/7";
+        if (int.Parse(g.Groups[2].Value) != lines.Count) return $"Serie {_group.Text}: le righe compilate sono {lines.Count}, il numero dopo la barra deve essere {lines.Count}";
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var t = (lines[i].t.Text ?? "").Trim();
+            if (t.Length == 3 && t.All(char.IsDigit)) { t = "0" + t; lines[i].t.Text = t; }
+            if (!(t.Length == 4 && t.All(char.IsDigit) && int.Parse(t[..2]) < 24 && int.Parse(t[2..]) < 60))
+                return $"Riga {_lines.IndexOf(lines[i]) + 1}: orario «{lines[i].t.Text}» non valido (hhmm)";
+            if ((lines[i].n.Text ?? "").Trim().Length == 0) return $"Riga {_lines.IndexOf(lines[i]) + 1}: manca il numero";
+        }
+        var max = s.Def.Qtc?.MaxPerStation ?? 10;
+        var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
+        if (done + lines.Count > max) return $"Con {with} restano {Math.Max(0, max - done)} QTC (massimo {max} per stazione): ne hai compilati {lines.Count}";
+        return null;
     }
 
     /// <summary>Riconosce righe QTC ("hhmm CALL nr") nel testo ricevuto e le mette nella tabella.</summary>
@@ -397,15 +434,18 @@ public sealed class MapCanvas : Control
         ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
         if (!Locator.IsValid(MyLoc)) { DrawText(ctx, "Imposta il tuo locatore in Impostazioni › Stazione", new Point(12, 12), 12, Brushes.White); return; }
         var (mlon, mlat) = Locator.Center(MyLoc);
-        // vista: ±13° di longitudine e ±6,5° di latitudine attorno a me (circa 1100 km)
-        double spanLon = 26, spanLat = 13;
+        // una sola scala in km per X e Y (la longitudine si stringe con cos(lat)): i cerchi delle distanze restano cerchi.
+        // Vista di almeno ±13° di longitudine o ±6,5° di latitudine attorno a me, secondo la forma del riquadro.
+        double cosLat = Math.Max(0.2, Math.Cos(mlat * Math.PI / 180));
+        double ky = Math.Min(b.Width / (26 * cosLat), b.Height / 13);   // pixel per grado di latitudine
+        double kx = ky * cosLat;                                         // pixel per grado di longitudine
+        double spanLon = b.Width / kx, spanLat = b.Height / ky;
         double lon0 = mlon - spanLon / 2, lat1 = mlat + spanLat / 2;
-        double kx = b.Width / spanLon, ky = b.Height / spanLat;
         Point P(double lon, double lat) => new((lon - lon0) * kx, (lat1 - lat) * ky);
         var grid = new Pen(new SolidColorBrush(Color.Parse("#23394A")), 0.6);
         var worked = Log.Where(q => !q.IsDupe).Select(q => q.Exch(2).Length >= 4 ? q.Exch(2)[..4] : q.RcvdExch.FirstOrDefault(x => Locator.IsValid(x) && x.Length >= 4)?[..4]).Where(x => x != null).ToHashSet();
         for (double lo = Math.Floor(lon0 / 2) * 2; lo < lon0 + spanLon; lo += 2)
-            for (double la = Math.Floor(lat1 - spanLat); la < lat1; la += 1)
+            for (double la = Math.Max(-90, Math.Floor(lat1 - spanLat)); la < Math.Min(90, lat1); la += 1)
             {
                 var sq = Locator.FromLonLat(lo + 1, la + 0.5)[..4];
                 var r = new Rect(P(lo, la + 1), P(lo + 2, la));

@@ -189,8 +189,9 @@ public sealed partial class MainWindow : Window
 
         // log
         _grid.ItemsSource = _rows;
-        foreach (var (h, b, w) in new[] { ("UTC", "Time", 84.0), ("Banda", "Band", 70), ("Modo", "Mode", 70), ("Nominativo", "Call", 140), ("Inv.", "Sent", 100), ("Ric.", "Rcvd", 140), ("Pt", "Points", 56), ("Molt.", "Mults", 200) })
-            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = new DataGridLength(w) });
+        // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
+        foreach (var (h, b, w) in new[] { ("UTC", "Time", 94.0), ("Banda", "Band", 74), ("Modo", "Mode", 68), ("Nominativo", "Call", 108), ("Inv.", "Sent", 112), ("Ric.", "Rcvd", 124), ("Pt", "Points", 58), ("Molt.", "Mults", 0) })
+            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? new DataGridLength(w) : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? 0 : 60 });
         _grid.DoubleTapped += (_, _) => EditSelected();
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
         _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
@@ -200,7 +201,8 @@ public sealed partial class MainWindow : Window
 
     Menu BuildMenu()
     {
-        MenuItem Item(string h, Action a, KeyGesture? g = null) { var m = new MenuItem { Header = h }; m.Click += (_, _) => a(); if (g != null) { m.InputGesture = g; m.HotKey = g; } return m; }
+        // solo InputGesture (scritta nel menu): i tasti rapidi li gestisce OnKey, così funzionano anche a menu mai aperto
+        MenuItem Item(string h, Action a, KeyGesture? g = null) { var m = new MenuItem { Header = h }; m.Click += (_, _) => a(); if (g != null) m.InputGesture = g; return m; }
         var file = new MenuItem { Header = "File" };
         file.ItemsSource = new object[]
         {
@@ -220,15 +222,17 @@ public sealed partial class MainWindow : Window
             Item("Esci", Close),
         };
         var edit = new MenuItem { Header = "Modifica" };
-        edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", () => { _session?.Undo(); }, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
+        edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
         var conf = new MenuItem { Header = "Impostazioni" };
+        MenuItem? enterItem = null;
+        string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
         {
             Item("Stazione…", () => _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Rete (cluster, UDP, punteggio online)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog(this)),
-            Item($"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia", () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
+            Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio))),
+            enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
             Item("Tema chiaro / scuro", ToggleTheme),
             new Separator(),
             Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
@@ -284,7 +288,7 @@ public sealed partial class MainWindow : Window
     void ApplyLayout(double width)
     {
         var lay = width < 1200 ? "compact" : width < 1700 ? "medium" : "large";
-        bool vhf = _session?.Def.Distance != null || _session?.Def.Mults.Any(m => m.Source == "locator4") == true;
+        bool vhf = _session != null && IsLocatorContest(_session.Def);
         bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
         bool qtc = _session?.Def.Qtc?.Enabled == true;
         var key = $"{lay}|{vhf}|{digital}|{qtc}";
@@ -313,7 +317,7 @@ public sealed partial class MainWindow : Window
         }
         else if (lay == "medium")
         {
-            _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "*,300,520" : "*,290,330");
+            _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "*,220,400" : "*,290,330");
             var left = new Grid { RowDefinitions = new RowDefinitions(digital ? "*,220" : "*") };
             left.Children.Add(_logBox);
             if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
@@ -367,8 +371,9 @@ public sealed partial class MainWindow : Window
             _freqKHz = AppServices.DefaultFreq(nb, _mode);
             Services?.SetFrequency(_freqKHz);
         }
-        _map.Kind = def.Distance != null ? MapKind.Locators
-            : def.Mults.Any(m => m.Source.Contains("itu", StringComparison.OrdinalIgnoreCase) || def.Cabrillo == "IARU-HF") ? MapKind.ItuZones : MapKind.CqZones;
+        _map.Kind = MapKindFor(def);
+        // gli spot si rivalutano (doppio / molt. / nuovo) quando il log cambia
+        _session.Changed += () => Dispatcher.UIThread.Post(() => _spots.Render(CurrentBand));
         BuildExchangeFields(_call.Text ?? "");
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
@@ -414,7 +419,7 @@ public sealed partial class MainWindow : Window
 
     // righe della tabella del log: ricostruite solo se il log è cambiato, e dopo un QSO aggiunto in coda solo la riga nuova
     // (ricreare 500 righe del DataGrid a ogni QSO e a ogni aggiornamento della radio pesa sui PC vecchi)
-    const int MaxRows = 500;
+    const int MaxRows = int.MaxValue;   // tutto il log si può scorrere (il DataGrid crea solo le righe visibili)
     ContestSession? _rowsSession;
     ScoreResult? _rowsScore;
     int _rowsLogCount;
@@ -449,9 +454,12 @@ public sealed partial class MainWindow : Window
 
     public void SetRadio(double khz, Mode? mode)
     {
+        var oldBand = CurrentBand;
         _freqKHz = khz;
         if (mode != null && mode != _mode) { _mode = mode.Value; ApplyLayout(Bounds.Width); }
         RefreshRadio();
+        // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
+        if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); }
     }
 
     void RefreshRadio()
@@ -460,7 +468,7 @@ public sealed partial class MainWindow : Window
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
         _runBtn.Res(Button.BackgroundProperty, _run ? "YaMult" : "YaNewBg");
-        _runBtn.Foreground = _run ? Brushes.Black : null;
+        if (_run) _runBtn.Foreground = Brushes.Black; else _runBtn.ClearValue(Button.ForegroundProperty);
         _radioInfo.Text = Services?.RadioStatus ?? "";
         for (int i = 0; i < 12; i++)
         {
@@ -468,6 +476,7 @@ public sealed partial class MainWindow : Window
             var label = MacroGroup() == "SSB" ? _s.Voice.GetValueOrDefault($"F{i + 1}")?.Label : _s.Macros.GetValueOrDefault(key);
             _fk[i].Content = $"F{i + 1} {Short(label)}";
         }
+        SetBandStatus(_lastEv);
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
@@ -527,7 +536,8 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);
-        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; SetBandStatus(null); return; }
+        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; SetBandStatus(null); _map.SetCurrent(0, 0); return; }
+        PrefillZones(call);
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
         var parts = new List<string>();
         if (ev.Country.Length > 0) parts.Add(ev.Country);
@@ -538,6 +548,7 @@ public sealed partial class MainWindow : Window
         _info1.Text = string.Join(" · ", parts);
         _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
         _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : ev.NewMults.Count > 0 ? "YaMult" : "YaNew");
+        _lastEv = ev;
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
         var hist = Services?.HistoryFor(call);
@@ -562,6 +573,8 @@ public sealed partial class MainWindow : Window
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
         if (ev.DistanceKm is int km) _info1.Text = $"{ev.Country} · {km:N0} km · {ev.Azimuth}° · {ev.Points} punti";
     }
+
+    Evaluation? _lastEv;
 
     void SetBandStatus(Evaluation? ev)
     {
@@ -627,7 +640,9 @@ public sealed partial class MainWindow : Window
     {
         _call.Text = "";
         foreach (var t in _exch) t.Text = "";
+        _autoZone.Clear();
         PrefillRst();
+        _map.SetCurrent(0, 0);
         _call.Focus();
     }
 
@@ -662,10 +677,11 @@ public sealed partial class MainWindow : Window
         if (e.Key >= Key.F1 && e.Key <= Key.F12 && e.KeyModifiers == KeyModifiers.None) { SendFKey(e.Key - Key.F1 + 1); e.Handled = true; return; }
         // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
+        if (GlobalKey(e)) { e.Handled = true; return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
         switch (e.Key)
         {
-            case Key.Enter: OnEnter(); e.Handled = true; break;
+            case Key.Enter: OnEnter(e.KeyModifiers.HasFlag(KeyModifiers.Control)); e.Handled = true; break;
             case Key.Space:
                 if (tb == _call || _exch.Contains(tb)) { FocusNext(tb); e.Handled = true; }
                 break;
@@ -674,12 +690,11 @@ public sealed partial class MainWindow : Window
             case Key.Insert:
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
                 e.Handled = true; break;
-            case Key.OemPlus when _s.EnterMode == "ct": SendFKey(3); LogIt(); e.Handled = true; break;
+            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false)) { SendFKey(3); LogIt(); } e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
             case Key.U when e.KeyModifiers == KeyModifiers.Alt: _run = !_run; RefreshRadio(); e.Handled = true; break;
-            case Key.Z when e.KeyModifiers == KeyModifiers.Control: if (_session?.Def.Qtc?.Enabled == true) _qtc.Toggle(); e.Handled = true; break;
             case Key.Up when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(-1); e.Handled = true; break;
             case Key.Down when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(1); e.Handled = true; break;
             case Key.PageUp: Services?.Rit(+1); e.Handled = true; break;
@@ -703,7 +718,7 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Invio: ESM come N1MM, oppure stile CT/QARTest (Invio registra).</summary>
-    void OnEnter()
+    void OnEnter(bool force = false)
     {
         var call = (_call.Text ?? "").Trim();
         if (call.Length > 0 && call.All(c => char.IsDigit(c) || c == '.' || c == ','))
@@ -715,7 +730,7 @@ public sealed partial class MainWindow : Window
         }
         if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
         { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); return; }
-        if (_s.EnterMode == "ct") { if (ExchangeComplete()) LogIt(); return; }
+        if (_s.EnterMode == "ct") { if (ExchangeComplete() && ExchangeValidOrWarn(force)) LogIt(); return; }
         // ESM
         var ev = call.Length >= 3 && _session != null ? _session.Engine.Evaluate(Candidate(), _session.Log) : null;
         if (_run)
@@ -727,12 +742,14 @@ public sealed partial class MainWindow : Window
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro($"{Macro(5)} {Macro(2)}");
                 FocusNext(_call); return;
             }
+            if (!ExchangeValidOrWarn(force)) return;
             SendFKey(3); LogIt();
         }
         else
         {
             if (call.Length == 0) return;
             if (!ExchangeComplete()) { SendFKey(4); FocusNext(_call); return; }
+            if (!ExchangeValidOrWarn(force)) return;
             SendFKey(2); LogIt();
         }
     }
@@ -762,17 +779,12 @@ public sealed partial class MainWindow : Window
         var call = (_call.Text ?? "").Trim().ToUpperInvariant();
         var q = Candidate();
         var exch = _session?.Engine.SentExchange(q.SentNr, _mode) ?? "";
-        if (_mode == Mode.CW) exch = CutNumbers(exch);
+        var nr = q.SentNr.ToString("000");
+        if (_mode == Mode.CW) { exch = CutNumbers(exch, q.SentNr); nr = CutSerial(nr); }
         return text.Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
-            .Replace("{NR}", q.SentNr.ToString("000")).Replace("{LOC}", _s.Station.Locator)
-            .Replace("*", _s.Station.Call).Replace("!", call).Replace("#", q.SentNr.ToString("000"))
+            .Replace("{NR}", nr).Replace("{LOC}", _s.Station.Locator)
+            .Replace("*", _s.Station.Call).Replace("!", call).Replace("#", nr)
             .Replace("{SPOT}", "").Replace("{WIPE}", "");
-    }
-
-    static string CutNumbers(string s)
-    {
-        // numeri tagliati in CW: 599 → 5NN, 0 → T, 9 → N (solo nelle cifre dello scambio)
-        return s.Replace("599", "5NN");
     }
 
     void EditSelected()
@@ -786,7 +798,6 @@ public sealed partial class MainWindow : Window
         if (_grid.SelectedItem is LogRow row) _session?.Delete(row.Q.Id);
     }
 
-    public void Toast(string msg) => _txLine.Text = msg;
 
     void OpenFolder(string dir)
     {
@@ -796,7 +807,7 @@ public sealed partial class MainWindow : Window
             _ = Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(dir));
             Toast(dir);
         }
-        catch (Exception ex) { Toast(dir + " — " + ex.Message); }
+        catch (Exception ex) { Toast(dir + " — " + ErrorText.Of(ex)); }
     }
 }
 

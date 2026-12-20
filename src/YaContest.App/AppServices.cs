@@ -22,7 +22,7 @@ using YaContest.Rtty.Cw;
 
 namespace YaContest.App;
 
-public sealed class AppServices : IDisposable
+public sealed partial class AppServices : IDisposable
 {
     readonly MainWindow _w;
     readonly Settings _s;
@@ -187,7 +187,7 @@ public sealed class AppServices : IDisposable
                 File.Move(path + ".tmp", path, true);
                 done.Add(Path.GetFileName(path));
             }
-            catch (Exception ex) { Diagnostics.Write("Aggiornamento " + url, ex); _w.Toast($"{Path.GetFileName(path)} non scaricato: {ex.Message}"); }
+            catch (Exception ex) { Diagnostics.Write("Aggiornamento " + url, ex); _w.Toast($"{Path.GetFileName(path)} non scaricato: {ErrorText.Of(ex)}"); }
         }
         if (done.Count == 0) return;
         await Task.Run(LoadDatabases);
@@ -267,18 +267,18 @@ public sealed class AppServices : IDisposable
                     break;
             }
         }
-        catch (Exception ex) { Diagnostics.Write("Radio", ex); _w.Toast("Radio: " + ex.Message); _rig = null; }
+        catch (Exception ex) { Diagnostics.Write("Radio", ex); _w.Toast("Radio: " + ErrorText.Of(ex)); _rig = null; }
 
         if (_rig != null)
         {
             _rig.FrequencyChanged += r => Ui(() => { if (r.FreqKHz > 0) { _w.SetRadio(r.FreqKHz, null); Remember(r.FreqKHz); } });
-            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? r.FreqKHz : _w.FreqKHz, r.Mode); UpdateRx(_w.CurrentMode); });
+            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? r.FreqKHz : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); });
             _rig.StatusChanged += (st, msg) => Ui(() => _w.RefreshAll());
             var rig = _rig;
             _ = Task.Run(async () =>
             {
                 try { await rig.ConnectAsync().ConfigureAwait(false); }
-                catch (Exception ex) { Ui(() => _w.Toast("Radio non collegata: " + ex.Message + " (ritento)")); }
+                catch (Exception ex) { Ui(() => _w.Toast("Radio non collegata: " + ErrorText.Of(ex) + " (ritento)")); }
             });
         }
 
@@ -293,7 +293,7 @@ public sealed class AppServices : IDisposable
                 _ => null,   // VOX o nessuno
             };
         }
-        catch (Exception ex) { Diagnostics.Write("PTT", ex); _w.Toast("PTT: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("PTT", ex); _w.Toast("PTT: " + ErrorText.Of(ex)); }
 
         // Keyer CW
         try
@@ -312,7 +312,7 @@ public sealed class AppServices : IDisposable
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
                             Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _w.Toast("WinKeyer pronto"); });
                         }
-                        catch (Exception ex) { Ui(() => _w.Toast("WinKeyer: " + ex.Message)); }
+                        catch (Exception ex) { Ui(() => _w.Toast("WinKeyer: " + ErrorText.Of(ex))); }
                     });
                     break;
                 case "dtr":
@@ -332,7 +332,7 @@ public sealed class AppServices : IDisposable
                     _cw = new AudioCwKeyer(_s.AudioOutDevice, _ptt) ; _cw.SetSpeed(_s.CwWpm); break;
             }
         }
-        catch (Exception ex) { Diagnostics.Write("Keyer CW", ex); _w.Toast("Keyer CW: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("Keyer CW", ex); _w.Toast("Keyer CW: " + ErrorText.Of(ex)); }
 
         // FSK
         try
@@ -349,7 +349,7 @@ public sealed class AppServices : IDisposable
                     break;
             }
         }
-        catch (Exception ex) { Diagnostics.Write("FSK", ex); _w.Toast("FSK: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("FSK", ex); _w.Toast("FSK: " + ErrorText.Of(ex)); }
 
         StartRotor();
     }
@@ -407,10 +407,10 @@ public sealed class AppServices : IDisposable
             {
                 _rotor.PositionChanged += r => Ui(() => _w.Map.SetRotor(r.AzimuthDeg));
                 var rot = _rotor;
-                _ = Task.Run(async () => { try { await rot.ConnectAsync().ConfigureAwait(false); } catch (Exception ex) { Ui(() => _w.Toast("Rotore: " + ex.Message)); } });
+                _ = Task.Run(async () => { try { await rot.ConnectAsync().ConfigureAwait(false); } catch (Exception ex) { Ui(() => _w.Toast("Rotore: " + ErrorText.Of(ex))); } });
             }
         }
-        catch (Exception ex) { Diagnostics.Write("Rotore", ex); _w.Toast("Rotore: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("Rotore", ex); _w.Toast("Rotore: " + ErrorText.Of(ex)); }
     }
 
     /// <summary>Gira il rotore verso la stazione nel campo nominativo (Alt+L).</summary>
@@ -475,7 +475,7 @@ public sealed class AppServices : IDisposable
     async Task Run(Func<Task> f)
     {
         try { await f().ConfigureAwait(false); }
-        catch (Exception ex) { Ui(() => _w.Toast("Radio: " + ex.Message)); }
+        catch (Exception ex) { Ui(() => _w.Toast("Radio: " + ErrorText.Of(ex))); }
     }
 
     public void QsyBand(string band)
@@ -492,13 +492,34 @@ public sealed class AppServices : IDisposable
     {
         // punti di partenza tipici nei contest (CW in fondo alla banda, fonia più in alto, RTTY a +80 kHz)
         double lo = b.LowKHz;
+        // FT8/FT4: le frequenze standard di WSJT-X
+        if (m is Mode.FT8 or Mode.FT4)
+        {
+            var ft = (b.Name, m) switch
+            {
+                ("160", Mode.FT8) => 1840, ("80", Mode.FT8) => 3573, ("40", Mode.FT8) => 7074, ("30", Mode.FT8) => 10136, ("20", Mode.FT8) => 14074,
+                ("17", Mode.FT8) => 18100, ("15", Mode.FT8) => 21074, ("12", Mode.FT8) => 24915, ("10", Mode.FT8) => 28074, ("6", Mode.FT8) => 50313,
+                ("4", Mode.FT8) => 70154, ("2", Mode.FT8) => 144174, ("70cm", Mode.FT8) => 432174, ("23cm", Mode.FT8) => 1296174,
+                ("80", Mode.FT4) => 3575.5, ("40", Mode.FT4) => 7047.5, ("20", Mode.FT4) => 14080, ("15", Mode.FT4) => 21140, ("10", Mode.FT4) => 28180,
+                ("6", Mode.FT4) => 50318, ("2", Mode.FT4) => 144170, ("70cm", Mode.FT4) => 432170,
+                _ => 0.0,
+            };
+            if (ft > 0) return ft;
+        }
         return (b.Name, ModeKey(m)) switch
         {
             ("160", "PH") => 1840, ("80", "PH") => 3700, ("40", "PH") => 7100, ("20", "PH") => 14200, ("15", "PH") => 21250, ("10", "PH") => 28450,
             ("80", "DG") => 3580, ("40", "DG") => 7040, ("20", "DG") => 14080, ("15", "DG") => 21080, ("10", "DG") => 28080,
-            ("6", "PH") => 50150, ("2", "PH") => 144300, ("70cm", "PH") => 432200,
-            ("6", "CW") => 50090, ("2", "CW") => 144050, ("70cm", "CW") => 432050,
+            // VHF/UHF/SHF: zone di chiamata in banda stretta (CW poco sotto, SSB sulla frequenza di attività dei contest)
+            ("6", "PH") => 50150, ("4", "PH") => 70200, ("2", "PH") => 144300, ("1.25m", "PH") => 222100, ("70cm", "PH") => 432200,
+            ("33cm", "PH") => 903100, ("23cm", "PH") => 1296200, ("13cm", "PH") => 2320200, ("9cm", "PH") => 3400100,
+            ("6cm", "PH") => 5760100, ("3cm", "PH") => 10368200, ("1.2cm", "PH") => 24048200, ("6mm", "PH") => 47088200,
+            ("6", "CW") => 50090, ("4", "CW") => 70050, ("2", "CW") => 144050, ("1.25m", "CW") => 222050, ("70cm", "CW") => 432050,
+            ("33cm", "CW") => 903050, ("23cm", "CW") => 1296050, ("13cm", "CW") => 2320050, ("9cm", "CW") => 3400050,
+            ("6cm", "CW") => 5760050, ("3cm", "CW") => 10368050, ("1.2cm", "CW") => 24048050, ("6mm", "CW") => 47088050,
+            ("6", "DG") => 50300, ("4", "DG") => 70150, ("2", "DG") => 144150, ("70cm", "DG") => 432150, ("23cm", "DG") => 1296150,
             (_, "CW") => lo + 25,
+            _ when lo >= 50000 => lo + Math.Min(100, (b.HighKHz - lo) / 2),
             _ => lo + 100,
         };
     }
@@ -535,7 +556,7 @@ public sealed class AppServices : IDisposable
     async Task SendCw(string text)
     {
         try { await _cw!.SendAsync(text + " ").ConfigureAwait(false); }
-        catch (Exception ex) { Ui(() => _w.Toast("CW: " + ex.Message)); }
+        catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
     }
 
     async Task SendRtty(string text)
@@ -554,7 +575,7 @@ public sealed class AppServices : IDisposable
             { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); return; }
             await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);
         }
-        catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ex.Message)); }
+        catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
         finally { _rtty?.SetTransmitting(false); }
     }
 
@@ -625,7 +646,7 @@ public sealed class AppServices : IDisposable
                 var (all, rate) = Wav.Concat(parts);
                 await PlayWithPtt(all, rate, gen).ConfigureAwait(false);
             }
-            catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ex.Message)); }
+            catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); }
         });
     }
 
@@ -794,11 +815,17 @@ public sealed class AppServices : IDisposable
             {
                 _wsjtx = new WsjtxServer(_s.WsjtxPort);
                 _wsjtx.QsoLogged += m => Ui(() => LogFromWsjtx(m));
-                _wsjtx.Decoded += d => Ui(() => { if (_w.CurrentMode is Mode.FT8 or Mode.FT4) _w.Digital.Append($"\n{d.Snr,3} {d.DeltaFrequency,4} {d.Message}"); });
+                // con un client WSJT-X attivo le decodifiche si mostrano sempre (anche se la radio dice USB/DATA)
+                _wsjtx.Decoded += d => Ui(() => { _wsjtxSeen = DateTime.UtcNow; _w.Digital.Append($"\n{d.Snr,3} {d.DeltaFrequency,4} {d.Message}"); });
                 _wsjtx.Status += st => Ui(() =>
                 {
-                    if (_rig == null && st.DialFrequencyHz > 0)
-                        _w.SetRadio(st.DialFrequencyHz / 1000.0, st.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => null });
+                    _wsjtxSeen = DateTime.UtcNow;
+                    var mode = st.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => (Mode?)null };
+                    if (mode != null) _wsjtxMode = mode;
+                    // la frequenza la dà la radio se c'è il CAT; il modo segue WSJT-X (la radio vede solo USB/DATA)
+                    var khz = _rig == null && st.DialFrequencyHz > 0 ? st.DialFrequencyHz / 1000.0 : _w.FreqKHz;
+                    if (mode != null && mode != _w.CurrentMode) { _w.SetRadio(khz, mode); UpdateRx(_w.CurrentMode); }
+                    else if (_rig == null && st.DialFrequencyHz > 0) _w.SetRadio(khz, null);
                 });
                 _wsjtx.Error += ex => Diagnostics.Write("WSJT-X UDP", ex);
                 _wsjtx.Start();
@@ -824,6 +851,26 @@ public sealed class AppServices : IDisposable
         }
     }
 
+    DateTime _wsjtxSeen;
+    Mode? _wsjtxMode;
+    bool WsjtxActive => (DateTime.UtcNow - _wsjtxSeen).TotalSeconds < 60;
+
+    /// <summary>
+    /// Modo letto dalla radio: in un contest solo FT8/FT4 (o con WSJT-X attivo) il modo DATA/USB della radio è FT8/FT4,
+    /// non RTTY: si tiene quello di WSJT-X o del contest.
+    /// </summary>
+    Mode? RigModeForContest(Mode? rigMode)
+    {
+        if (rigMode == null) return null;
+        var def = _w.Session?.Def;
+        bool ftOnly = def != null && def.Modes.Count > 0 && def.Modes.All(x => x.ToUpperInvariant() is "FT8" or "FT4");
+        bool dataish = rigMode is Mode.RTTY or Mode.DIGI or Mode.PSK or Mode.SSB or Mode.FT8 or Mode.FT4;
+        if (!dataish) return rigMode;
+        if (WsjtxActive && _wsjtxMode != null && rigMode is not Mode.SSB) return _wsjtxMode;
+        if (ftOnly) return _wsjtxMode ?? (def!.Modes[0].ToUpperInvariant() == "FT4" ? Mode.FT4 : Mode.FT8);
+        return rigMode;
+    }
+
     void LogFromWsjtx(WsjtxQsoLogged m)
     {
         var s = _w.Session;
@@ -837,15 +884,33 @@ public sealed class AppServices : IDisposable
             SentRst = m.ReportSent, RcvdRst = m.ReportReceived, Comment = "da " + m.Id,
         };
         q.SentNr = s.NextSerial(q.Band);
-        q.SentExch = m.ExchangeSent.Length > 0 ? m.ExchangeSent : s.Engine.SentExchange(q.SentNr, mode);
+        if (m.ExchangeSent.Length > 0) q.SentExch = m.ExchangeSent.ToUpperInvariant();
+        else
+        {
+            // il rapporto inviato è quello di WSJT-X (es. -10), non 599: così le righe del Cabrillo tornano
+            var spec = s.Engine.SentExchange(q.SentNr, mode).Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+            if (spec.Count > 0 && spec[0] is "599" or "59" && m.ReportSent.Length > 0) spec[0] = m.ReportSent;
+            q.SentExch = string.Join(" ", spec);
+        }
         var tokens = new Queue<string>(m.ExchangeReceived.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         var fields = s.Engine.FieldsFor(q.Call);
+        var grid = m.DxGrid.Trim().ToUpperInvariant();
         var rcvd = new List<string>();
         foreach (var f in fields)
         {
-            if (f.Kind == "rst") rcvd.Add(m.ReportReceived);
-            else if (f.Kind == "locator" && m.DxGrid.Length >= 4) rcvd.Add(m.DxGrid.ToUpperInvariant());
-            else rcvd.Add(tokens.Count > 0 ? tokens.Dequeue().ToUpperInvariant() : "");
+            if (f.Kind == "rst") { rcvd.Add(m.ReportReceived); if (tokens.Count > 0 && tokens.Peek() == m.ReportReceived) tokens.Dequeue(); }
+            else if (f.Kind is "locator" or "locator4")
+            {
+                // dallo scambio se c'è un locatore, altrimenti dal locatore che WSJT-X ha decodificato (DxGrid)
+                var loc = tokens.Count > 0 && YaContest.Core.Geo.Locator.IsValid(tokens.Peek()) ? tokens.Dequeue().ToUpperInvariant() : grid;
+                if (f.Kind == "locator4" && loc.Length > 4) loc = loc[..4];
+                rcvd.Add(YaContest.Core.Geo.Locator.IsValid(loc) ? loc : "");
+            }
+            else
+            {
+                var tok = tokens.Count > 0 ? tokens.Dequeue().ToUpperInvariant() : "";
+                rcvd.Add(tok);
+            }
         }
         q.RcvdExch = rcvd.ToArray();
         // lo stesso QSO può arrivare due volte (QSOLogged e LoggedADIF, o dopo un riavvio)
@@ -853,52 +918,6 @@ public sealed class AppServices : IDisposable
         var added = s.Add(q);
         OnQsoLogged(added);
         _w.Toast($"Registrato da {m.Id}: {q.Call}");
-    }
-
-    void AddSpot(Spot s)
-    {
-        var status = "";
-        var session = _w.Session;
-        var band = Band.FromKHz(s.FreqKHz);
-        if (session != null && band != null)
-        {
-            if (!session.Def.Bands.Contains(band.Name)) return;   // bande fuori dal contest
-            try
-            {
-                var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = GuessMode(s), Call = s.Call, RcvdExch = Array.Empty<string>() };
-                var ev = session.Engine.Evaluate(q, session.Log);
-                status = ev.IsDupe ? "doppio" : ev.NewMults.Count > 0 ? "molt." : "nuovo";
-            }
-            catch { }
-        }
-        var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
-        _w.SpotsPanel.Add(new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, status));
-        if (_w.CurrentMode is Mode.CW or Mode.RTTY or Mode.SSB) _w.SpotsPanel.Render(_w.CurrentBand);
-    }
-
-    Mode GuessMode(Spot s)
-    {
-        var c = s.Comment.ToUpperInvariant();
-        if (c.Contains("RTTY")) return Mode.RTTY;
-        if (c.Contains("FT8")) return Mode.FT8;
-        if (s.IsRbn || c.Contains("CW")) return Mode.CW;
-        return _w.CurrentMode;
-    }
-
-    public void NextSpot(int dir)
-    {
-        var list = _w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == _w.CurrentBand && x.Status != "doppio" && (DateTime.UtcNow - x.Time).TotalMinutes < 30)
-            .OrderBy(x => x.FreqKHz).ToList();
-        if (list.Count == 0) { _w.Toast("Nessuno spot su questa banda"); return; }
-        var f = _w.FreqKHz;
-        var next = dir > 0 ? list.FirstOrDefault(x => x.FreqKHz > f + 0.2) : list.LastOrDefault(x => x.FreqKHz < f - 0.2);
-        if (next != null) GoToSpot(next);
-    }
-
-    public void GoToSpot(SpotItem s)
-    {
-        SetFrequency(s.FreqKHz);
-        _w.PutText(s.Call);
     }
 
     public void SpotCurrent(string call)
@@ -961,10 +980,14 @@ public sealed class AppServices : IDisposable
         if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
     }
 
-    ContestCategory Category()
+    /// <summary>Valori Cabrillo 3.0 ammessi per CATEGORY-BAND (anche VHF/UHF/SHF).</summary>
+    public static readonly string[] CategoryBands =
+        { "ALL", "160M", "80M", "40M", "20M", "15M", "10M", "6M", "4M", "2M", "222", "432", "902", "1.2G", "2.3G", "3.4G", "5.7G", "10G", "24G", "47G", "75G", "122G", "134G", "241G", "LIGHT", "VHF-3-BAND", "VHF-FM-ONLY" };
+
+    /// <summary>Legge la categoria salvata come parole Cabrillo separate da spazi (es. "SINGLE-OP ASSISTED ALL LOW CW").</summary>
+    public static ContestCategory ParseCategory(string text)
     {
-        // "SINGLE-OP ALL HIGH" (operatore, banda, potenza) + modo/assistenza dal resto
-        var parts = _s.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var parts = (text ?? "").ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var c = new ContestCategory();
         foreach (var p in parts)
         {
@@ -972,12 +995,19 @@ public sealed class AppServices : IDisposable
             else if (p is "HIGH" or "LOW" or "QRP") c.Power = p;
             else if (p is "ASSISTED" or "NON-ASSISTED") c.Assisted = p;
             else if (p is "CW" or "SSB" or "RTTY" or "MIXED" or "FM" or "DIGI") c.Mode = p;
-            else if (p is "ALL" or "160M" or "80M" or "40M" or "20M" or "15M" or "10M" or "6M" or "2M" or "432") c.Band = p;
+            else if (Array.IndexOf(CategoryBands, p) >= 0) c.Band = p;
             else if (p is "ONE" or "TWO" or "LIMITED" or "UNLIMITED" or "SWL") c.Transmitter = p;
-            else if (p is "FIXED" or "MOBILE" or "PORTABLE" or "ROVER") c.Station = p;
+            else if (p is "FIXED" or "MOBILE" or "PORTABLE" or "ROVER" or "ROVER-LIMITED" or "ROVER-UNLIMITED" or "EXPEDITION" or "HQ" or "SCHOOL" or "EXPLORER") c.Station = p;
             else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS" or "6H") c.Time = p;   // 6H: Volta RTTY
             else if (p is "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN") c.Overlay = p;
         }
+        return c;
+    }
+
+    ContestCategory Category()
+    {
+        // "SINGLE-OP ALL HIGH" (operatore, banda, potenza) + modo/assistenza dal resto
+        var c = ParseCategory(_s.Category);
         if (_w.Session?.Def.Modes.Count == 1)
         {
             // Cabrillo 3.0 ammette solo CW, DIGI, FM, RTTY, SSB, MIXED
@@ -1006,7 +1036,7 @@ public sealed class AppServices : IDisposable
                         CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
                         Location = CabrilloLocation(),
                         ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
-                        TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO"),
+                        TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO") || Category() is { Operator: "MULTI-OP", Transmitter: "TWO" },
                         PointsColumn = s.Def.CabrilloPoints,
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")
@@ -1051,7 +1081,7 @@ public sealed class AppServices : IDisposable
                     break;
             }
         }
-        catch (Exception ex) { Diagnostics.Write("Esportazione", ex); _w.Toast("Esportazione non riuscita: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("Esportazione", ex); _w.Toast("Esportazione non riuscita: " + ErrorText.Of(ex)); }
     }
 
     /// <summary>LOCATION del Cabrillo: stato/sezione per USA e Canada, «DX» per tutti gli altri (regole CQ e ARRL).</summary>
@@ -1124,7 +1154,7 @@ public sealed class AppServices : IDisposable
             s.AddRange(add);
             _w.Toast($"Importati {add.Count} QSO ({qsos.Count - add.Count} già presenti)");
         }
-        catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ErrorText.Of(ex)); }
     }
 
     /// <summary>Importa un file di macro N1MM (.mc): tasti F1–F12 della sezione RUN, convertiti nelle nostre variabili.</summary>
@@ -1141,7 +1171,7 @@ public sealed class AppServices : IDisposable
             var path = f.TryGetLocalPath();
             if (path == null) continue;
             try { done.Add(MacroImport.Apply(_s, path)); }
-            catch (Exception ex) { Diagnostics.Write("Macro " + path, ex); _w.Toast("Macro non lette: " + ex.Message); }
+            catch (Exception ex) { Diagnostics.Write("Macro " + path, ex); _w.Toast("Macro non lette: " + ErrorText.Of(ex)); }
         }
         if (done.Count == 0) return;
         _s.Save();
@@ -1167,7 +1197,7 @@ public sealed class AppServices : IDisposable
             _w.AddDefinition(def);
             _w.Toast($"Aggiunto il contest {def.Name} ({def.Id}). Controlla punti e moltiplicatori: l'UDC non li descrive tutti.");
         }
-        catch (Exception ex) { Diagnostics.Write("Importazione UDC", ex); _w.Toast("UDC non letto: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("Importazione UDC", ex); _w.Toast("UDC non letto: " + ErrorText.Of(ex)); }
     }
 }
 

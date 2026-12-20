@@ -23,7 +23,13 @@ internal static class Program
         var a = args.FirstOrDefault(x => x.StartsWith("--render=", StringComparison.OrdinalIgnoreCase))?[9..]
                 ?? (args.Contains("--software", StringComparer.OrdinalIgnoreCase) ? "software" : null)
                 ?? Environment.GetEnvironmentVariable("YA_RENDER") ?? "";
-        return a.Trim().ToLowerInvariant();
+        if (a.Trim().Length == 0)
+        {
+            // nessuna scelta da riga di comando o variabile: quella salvata nelle impostazioni (Radio, keyer e audio)
+            try { a = Settings.Load().RenderMode; } catch { a = ""; }
+            if (string.Equals(a, "auto", StringComparison.OrdinalIgnoreCase)) a = "";
+        }
+        return (a ?? "").Trim().ToLowerInvariant();
     }
 
     public static AppBuilder BuildAvaloniaApp()

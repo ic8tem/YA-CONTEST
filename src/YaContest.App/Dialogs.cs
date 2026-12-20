@@ -70,7 +70,9 @@ public sealed class StationDialog : FormDialog
     readonly Settings _s;
     readonly TextBox _call, _loc, _sec, _prov, _asc, _member, _name, _email, _club, _ops, _iota, _ant;
     readonly NumericUpDown _cq, _itu, _pwr;
-    public StationDialog(Settings s) : base("Stazione")
+    readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
+    const string None = "—";
+    public StationDialog(Settings s) : base("Stazione", 640, 640)
     {
         _s = s; var st = s.Station;
         Section("La tua stazione");
@@ -87,6 +89,25 @@ public sealed class StationDialog : FormDialog
         _ant = Row("Antenna", Tb(st.Antenna));
         Section("Per l'intestazione dei log");
         _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
+        Section("Categoria (intestazione Cabrillo, EDI e punteggio online)");
+        var c = AppServices.ParseCategory(s.Category);
+        static string Or(string v) => v.Length > 0 ? v : None;
+        _cOp = Row("Operatore", Combo(new[] { "SINGLE-OP", "MULTI-OP", "CHECKLOG" }, c.Operator));
+        _cAss = Row("Assistenza", Combo(new[] { "NON-ASSISTED", "ASSISTED" }, c.Assisted), "ASSISTED se usi cluster, RBN o skimmer.");
+        _cBand = Row("Banda", Combo(AppServices.CategoryBands, c.Band), "ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).");
+        _cPow = Row("Potenza", Combo(new[] { "HIGH", "LOW", "QRP" }, c.Power), "I limiti di LOW e QRP sono nel regolamento del contest.");
+        _cMode = Row("Modo", Combo(new[] { "MIXED", "CW", "SSB", "RTTY", "DIGI", "FM" }, c.Mode), "Nei contest di un solo modo si usa comunque quello del contest.");
+        _cTx = Row("Trasmettitori", Combo(new[] { "ONE", "TWO", "LIMITED", "UNLIMITED", "SWL" }, c.Transmitter), "Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).");
+        _cStation = Row("Stazione", Combo(new[] { "FIXED", "PORTABLE", "MOBILE", "ROVER", "ROVER-LIMITED", "ROVER-UNLIMITED", "EXPEDITION", "HQ", "SCHOOL", "EXPLORER" }, c.Station));
+        _cOverlay = Row("Overlay", Combo(new[] { None, "CLASSIC", "ROOKIE", "YOUTH", "TB-WIRES", "NOVICE-TECH", "OVER-50" }, Or(c.Overlay)));
+        _cTime = Row("Tempo", Combo(new[] { None, "6-HOURS", "8-HOURS", "12-HOURS", "24-HOURS" }, Or(c.Time)), "Solo se il regolamento prevede categorie a tempo.");
+    }
+
+    string CategoryText()
+    {
+        string V(ComboBox cb) => cb.SelectedItem as string is { } v && v != None ? v : "";
+        var parts = new[] { V(_cOp), V(_cAss), V(_cBand), V(_cPow), V(_cMode), V(_cTx), V(_cStation), V(_cOverlay), V(_cTime) };
+        return string.Join(" ", parts.Where(p => p.Length > 0));
     }
     protected override void Apply()
     {
@@ -99,6 +120,9 @@ public sealed class StationDialog : FormDialog
         st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? ""; st.Name = _name.Text ?? ""; st.Email = _email.Text ?? ""; st.Club = _club.Text ?? ""; st.Operators = _ops.Text ?? "";
         st.Country = ""; st.Continent = "";
+        // parole non gestite qui (es. DXPEDITION per l'IOTA) restano nella categoria salvata
+        var keep = _s.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
+        _s.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         _s.Save();
     }
 }
@@ -106,9 +130,10 @@ public sealed class StationDialog : FormDialog
 public sealed class RadioDialog : FormDialog
 {
     readonly Settings _s;
-    readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut;
+    readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
+    static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly NumericUpDown _model, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
-    readonly CheckBox _bridge, _cwDec;
+    readonly CheckBox _bridge, _cwDec, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
@@ -128,6 +153,7 @@ public sealed class RadioDialog : FormDialog
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
         _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = stessa porta del CAT.");
         _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60));
+        _cut = Row("Numeri tagliati in CW", Combo(CutLabels.Values, CutLabels.GetValueOrDefault(s.CwCutNumbers, CutLabels[""])), "Nel progressivo inviato in CW (es. 001 → TT1). 599 diventa sempre 5NN.");
         _rtty = Row("Trasmissione RTTY", Combo(new[] { "afsk", "fsk-dtr", "fsk-rts", "fsk-uart" }, s.RttyTx), "FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.");
         _fskPort = Row("Porta FSK", Combo(ports, s.RttyFskPort), "Vuoto = stessa porta del CAT.");
         _mark = Row("Tono mark (Hz)", Num(s.RttyMark, 300, 3000), "Standard 2125; per radio vecchie si può usare 1275.");
@@ -140,6 +166,8 @@ public sealed class RadioDialog : FormDialog
         try { ins.AddRange(YaContest.Rtty.RttyEngine.CaptureDevices().Select(d => d.Name)); outs.AddRange(YaContest.Rtty.RttyEngine.PlaybackDevices().Select(d => d.Name)); } catch { }
         _audIn = Row("Ingresso (dalla radio)", Combo(ins, s.AudioInDevice >= 0 && s.AudioInDevice + 1 < ins.Count ? ins[s.AudioInDevice + 1] : "predefinito"));
         _audOut = Row("Uscita (verso la radio)", Combo(outs, s.AudioOutDevice >= 0 && s.AudioOutDevice + 1 < outs.Count ? outs[s.AudioOutDevice + 1] : "predefinito"));
+        Section("Schermo");
+        _swRender = Row("Disegno software", new CheckBox { IsChecked = s.RenderMode == "software", Content = "Disegno software (PC/schede video vecchie)" }, "Per finestra nera, sfarfallio o blocchi con driver video vecchi. Vale dal prossimo avvio del programma.");
         Section("Rotore");
         _rotor = Row("Tipo", Combo(new[] { "none", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "pstrotator = comandi UDP a PstRotator o YA-ROT (porta 12000); n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
         _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
@@ -154,8 +182,11 @@ public sealed class RadioDialog : FormDialog
         _s.RigType = _rigType.SelectedItem as string ?? "none"; _s.HamlibModel = (int)(_model.Value ?? 1); _s.RigPort = _port.SelectedItem as string ?? "";
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
-        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
+        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
+        var oldRender = _s.RenderMode;
+        _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
+        if (_s.RenderMode != oldRender && Owner is MainWindow mw) mw.Toast("Disegno " + (_s.RenderMode == "software" ? "software" : "automatico") + ": vale dal prossimo avvio");
         _s.CwDecoder = _cwDec.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
@@ -268,9 +299,9 @@ public sealed class ContestPicker : Window
 public sealed class QsoEditDialog : FormDialog
 {
     readonly Qso _orig; readonly Qso _q; readonly ContestSession _s;
-    readonly TextBox _call, _exch, _freq, _time;
+    readonly TextBox _call, _exch, _freq, _time, _sentExch, _sentNr;
     readonly ComboBox _mode;
-    public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 560, 380)
+    public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
         // si modifica una copia: il QSO nel log resta intatto finché non si conferma, e l'annulla ritrova l'originale
         _orig = q; _q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(q))!; _s = s;
@@ -279,6 +310,8 @@ public sealed class QsoEditDialog : FormDialog
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
         _exch = Row("Scambio ricevuto (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Select(x => x.Length == 0 ? "-" : x)), true), "Un campo vuoto si scrive «-», così i campi seguenti restano al loro posto.");
+        _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
+        _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015).");
     }
     protected override void Apply()
     {
@@ -287,6 +320,15 @@ public sealed class QsoEditDialog : FormDialog
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
         _q.RcvdExch = (_exch.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x == "-" ? "" : x).ToArray();
+        if (int.TryParse((_sentNr.Text ?? "").Trim(), out var nr) && nr >= 0)
+        {
+            // se lo scambio inviato contiene il vecchio progressivo e non è stato toccato, si aggiorna insieme
+            var oldNr = _orig.SentNr.ToString("000"); var se = (_sentExch.Text ?? "").Trim().ToUpperInvariant();
+            if (nr != _orig.SentNr && se == _orig.SentExch && oldNr.Length > 0)
+                se = string.Join(" ", se.Split(' ').Select(t => t == oldNr ? nr.ToString("000") : t));
+            _q.SentNr = nr; _q.SentExch = se;
+        }
+        else _q.SentExch = (_sentExch.Text ?? "").Trim().ToUpperInvariant();
         _s.Update(_q);
     }
 }
@@ -302,10 +344,12 @@ public sealed class HelpDialog : Window
 Invio (ESM, come N1MM) — Run: vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = QSO B4 (F6).
                          S&P: nominativo = mio call (F4); scambio completo = scambio (F2) e registra.
 Invio (stile CT/QARTest) — registra il QSO; Ins = suo call + scambio; + = TU e registra.
+Ctrl+Invio — registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco).
 Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
 F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione.
 Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
-Ctrl+Z — modalità QTC (WAE). Ctrl+Su/Giù — spot precedente/successivo. PagSu/PagGiù — RIT.
+Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — RIT.
+Dopo un clic sul log, sulle schede o sulla mappa basta scrivere: lettere, cifre e Invio tornano nel campo nominativo.
 Alt+L — gira il rotore verso la stazione (Alt+Maiusc+L percorso lungo). Le banche dati (Master.dta, MASTER.SCP, call history, CALL3) vanno nella cartella indicata in Impostazioni.
 Nel campo nominativo: una frequenza (es. 14025.3 o 025.3) = QSY; CW, SSB, RTTY, FT8 = cambio modo.
 

@@ -1,0 +1,215 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Comportamenti per l'operatore: tasti globali (annulla, aiuto, QTC), testo digitato dopo un clic sul log,
+// controllo dello scambio prima di registrare, zone precompilate da cty.dat, numeri tagliati in CW, messaggi a tempo.
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Threading;
+using YaContest.Core.Contest;
+using YaContest.Core.Data;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+public sealed partial class MainWindow
+{
+    // ------------------------------------------------------------------ tasti validi ovunque nella finestra
+    /// <summary>
+    /// Tasti che non dipendono dal campo col fuoco: Ctrl+Maiusc+Z, Ctrl+F1, Ctrl+Z (QTC). Poi, se il fuoco è sul log,
+    /// sulle schede o sulla mappa, le lettere e l'Invio tornano al campo nominativo invece di perdersi.
+    /// </summary>
+    bool GlobalKey(KeyEventArgs e)
+    {
+        if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { UndoLast(); return true; }
+        if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Control) { _ = new HelpDialog().ShowDialog(this); return true; }
+        if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
+        {
+            // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"
+            _qtc.Toggle();
+            if (!_qtc.Active) _call.Focus();
+            return true;
+        }
+        var focused = FocusManager?.GetFocusedElement();
+        if (focused is TextBox || focused is MenuItem || focused is ComboBox { IsDropDownOpen: true }) return false;
+        if (e.Key == Key.Enter && e.KeyModifiers is KeyModifiers.None or KeyModifiers.Control)
+        {
+            _call.Focus();
+            OnEnter(e.KeyModifiers == KeyModifiers.Control);
+            return true;
+        }
+        if (e.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift && IsTypingKey(e.Key))
+        {
+            // il carattere arriva subito dopo come TextInput all'elemento col fuoco: basta spostare il fuoco
+            _call.Focus();
+            var len = (_call.Text ?? "").Length;
+            _call.SelectionStart = _call.SelectionEnd = len;
+            _call.CaretIndex = len;
+        }
+        return false;
+    }
+
+    static bool IsTypingKey(Key k) =>
+        k is >= Key.A and <= Key.Z or >= Key.D0 and <= Key.D9 or >= Key.NumPad0 and <= Key.NumPad9 or Key.Oem2 or Key.Divide or Key.OemQuestion;
+
+    void UndoLast()
+    {
+        if (_session == null) return;
+        if (_session.Undo()) Toast("Annullato: " + _session.LastUndo);
+        else Toast("Niente da annullare");
+        _call.Focus();
+    }
+
+    // ------------------------------------------------------------------ controllo dello scambio
+    ValueLists? _lists;
+    ValueLists Lists => _lists ??= LoadLists();
+
+    static ValueLists LoadLists()
+    {
+        try { return ValueLists.LoadFolder(Path.Combine(AppContext.BaseDirectory, "data", "lists")); }
+        catch (Exception ex) { Diagnostics.Write("Elenchi", ex); return new ValueLists(); }
+    }
+
+    /// <summary>
+    /// Primo campo dello scambio scritto in modo non valido per il suo tipo (locatore, progressivo, zona, elenco),
+    /// con il motivo; null se va tutto bene. Nei campi numerici T/N/O dei numeri tagliati diventano 0/9/0.
+    /// </summary>
+    (int index, string message)? InvalidExchange()
+    {
+        if (_session == null) return null;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            var f = fields[i];
+            var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
+            if (v.Length == 0) continue;
+            var label = f.Label.Length > 0 ? f.Label : f.Id;
+            if (f.Kind is "serial" or "cqzone" or "ituzone" && v.Any(char.IsDigit) && v.All(c => char.IsDigit(c) || c is 'T' or 'N' or 'O'))
+            {
+                var n = v.Replace('T', '0').Replace('O', '0').Replace('N', '9');
+                if (n != v) { _exch[i].Text = n; v = n; }
+            }
+            string? err = f.Kind switch
+            {
+                "locator" when !(v.Length is 6 or 8 && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
+                "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
+                "serial" when !(v.All(char.IsDigit) && v.Length <= 5) => $"{label}: «{v}» non è un numero progressivo",
+                "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",
+                "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
+                _ => null,
+            };
+            if (err == null && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
+                err = $"{label}: «{v}» non è nell'elenco ammesso ({f.List})";
+            if (err != null) return (i, err);
+        }
+        return null;
+    }
+
+    /// <summary>Vero se si può registrare; altrimenti avvisa, mette il fuoco sul campo sbagliato e non registra (Ctrl+Invio forza).</summary>
+    bool ExchangeValidOrWarn(bool force)
+    {
+        if (force) return true;
+        var bad = InvalidExchange();
+        if (bad == null) return true;
+        _info2.Text = "⚠ " + bad.Value.message + " — correggi, o Ctrl+Invio per registrare comunque";
+        _info2.Res(TextBlock.ForegroundProperty, "YaDupe");
+        var tb = _exch[bad.Value.index];
+        tb.Focus(); tb.SelectAll();
+        return false;
+    }
+
+    // ------------------------------------------------------------------ zone da cty.dat
+    readonly Dictionary<TextBox, string> _autoZone = new();
+
+    /// <summary>
+    /// Campi zona CQ/ITU vuoti: si compilano con la zona di cty.dat (come N1MM). Se il valore è ancora quello messo
+    /// da qui e il nominativo cambia, si aggiorna; se l'operatore l'ha corretto, resta il suo.
+    /// </summary>
+    void PrefillZones(string call)
+    {
+        if (_session == null || _cty == null || call.Length < 3) return;
+        CtyMatch? m;
+        try { m = _cty.Lookup(call); } catch { return; }
+        if (m == null) return;
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            int z = fields[i].Kind switch { "cqzone" => m.CqZone, "ituzone" => m.ItuZone, _ => 0 };
+            if (z <= 0) continue;
+            var tb = _exch[i];
+            var cur = tb.Text ?? "";
+            if (cur.Length > 0 && !(_autoZone.TryGetValue(tb, out var prev) && prev == cur)) continue;
+            var v = z.ToString();
+            _autoZone[tb] = v;
+            if (cur != v) tb.Text = v;
+        }
+    }
+
+    // ------------------------------------------------------------------ numeri tagliati in CW
+    /// <summary>In CW: 599 → 5NN e, secondo le impostazioni, nel progressivo 0 → T e 9 → N.</summary>
+    string CutNumbers(string exch, int serial)
+    {
+        var nr3 = serial.ToString("000"); var nr = serial.ToString();
+        return string.Join(" ", exch.Split(' ').Select(t => t == "599" ? "5NN" : t == nr3 || t == nr ? CutSerial(t) : t));
+    }
+
+    string CutSerial(string s) => _s.CwCutNumbers switch
+    {
+        "T" => s.Replace('0', 'T'),
+        "TN" => s.Replace('0', 'T').Replace('9', 'N'),
+        _ => s,
+    };
+
+    // ------------------------------------------------------------------ Run / S&P e messaggi
+    /// <summary>Passa a Run o S&amp;P (un clic su uno spot porta in S&amp;P, come N1MM).</summary>
+    public void SetRunMode(bool run)
+    {
+        if (_run == run) return;
+        _run = run;
+        RefreshRadio();
+    }
+
+    DispatcherTimer? _toastTimer;
+
+    /// <summary>Messaggio nella barra di stato; sparisce dopo 8 secondi se nel frattempo non è stato sostituito.</summary>
+    public void Toast(string msg)
+    {
+        if (!Dispatcher.UIThread.CheckAccess()) { Dispatcher.UIThread.Post(() => Toast(msg)); return; }
+        _txLine.Text = msg;
+        _toastTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
+        _toastTimer.Stop();
+        _toastTimer.Tick -= ToastExpired;
+        _toastTimer.Tick += ToastExpired;
+        _toastShown = msg;
+        _toastTimer.Start();
+    }
+
+    string _toastShown = "";
+    void ToastExpired(object? sender, EventArgs e)
+    {
+        _toastTimer?.Stop();
+        if (_txLine.Text == _toastShown) _txLine.Text = "";
+    }
+
+    /// <summary>Contest con scambio di locatori o punti a distanza: mappa dei locatori e disposizione VHF.</summary>
+    static bool IsLocatorContest(ContestDefinition d) =>
+        d.Distance != null
+        || d.Rcvd.Values.Any(l => l.Any(f => f.Kind is "locator" or "locator4"))
+        || d.Mults.Any(m => m.Source.StartsWith("locator", StringComparison.OrdinalIgnoreCase));
+
+    static MapKind MapKindFor(ContestDefinition d) =>
+        IsLocatorContest(d) ? MapKind.Locators
+        : d.Rcvd.Values.Any(l => l.Any(f => f.Kind == "ituzone")) || d.Mults.Any(m => m.Source.Contains("itu", StringComparison.OrdinalIgnoreCase)) || d.Cabrillo == "IARU-HF"
+            ? MapKind.ItuZones : MapKind.CqZones;
+}
+
+/// <summary>Testo leggibile di un'eccezione: per AggregateException e simili il messaggio dell'errore interno.</summary>
+public static class ErrorText
+{
+    public static string Of(Exception ex)
+    {
+        while (ex is AggregateException { InnerException: { } inner }) ex = inner;
+        while (ex is System.Reflection.TargetInvocationException { InnerException: { } inner2 }) ex = inner2;
+        return ex.Message;
+    }
+}

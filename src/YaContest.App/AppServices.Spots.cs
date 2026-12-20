@@ -1,0 +1,130 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Bandmap: spot dal cluster filtrati per i modi del contest, stato (doppio / molt. / nuovo) sempre ricalcolato sul log attuale.
+using YaContest.Core.Model;
+using YaContest.Core.Net;
+
+namespace YaContest.App;
+
+public sealed partial class AppServices
+{
+    /// <summary>Vero se il cluster è collegato (per distinguere "nessuno spot" da "cluster non collegato").</summary>
+    public bool ClusterConnected => _cluster?.IsConnected == true;
+    public bool ClusterConfigured => _cluster != null;
+
+    void AddSpot(Spot s)
+    {
+        var session = _w.Session;
+        var band = Band.FromKHz(s.FreqKHz);
+        if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;   // bande fuori dal contest
+        var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
+        var mode = ExplicitSpotMode(s);
+        _w.SpotsPanel.Add(new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode));
+    }
+
+    /// <summary>Modo dichiarato dallo spot (campo modo, commento, RBN = CW se non dice altro), "" se non si sa.</summary>
+    static string ExplicitSpotMode(Spot s)
+    {
+        var m = NormalizeSpotMode(s.Mode);
+        if (m.Length > 0) return m;
+        var c = " " + s.Comment.ToUpperInvariant() + " ";
+        foreach (var (word, mode) in new[] { ("RTTY", "RTTY"), ("FT8", "FT8"), ("FT4", "FT4"), ("PSK", "PSK"), (" CW ", "CW"), ("SSB", "PH"), ("USB", "PH"), ("LSB", "PH"), (" FM ", "PH") })
+            if (c.Contains(word)) return mode;
+        return s.IsRbn ? "CW" : "";
+    }
+
+    static string NormalizeSpotMode(string m)
+    {
+        m = (m ?? "").Trim().ToUpperInvariant();
+        if (m.Length == 0) return "";
+        if (m.StartsWith("PSK")) return "PSK";
+        return m switch
+        {
+            "CW" => "CW", "RTTY" or "RY" => "RTTY", "FT8" => "FT8", "FT4" => "FT4",
+            "SSB" or "USB" or "LSB" or "AM" or "FM" or "PH" => "PH",
+            _ => "DIGI",
+        };
+    }
+
+    // HF: fino a +25 kHz dal bordo è CW di sicuro; da qui in su è voce; in mezzo CW o digitali.
+    static readonly Dictionary<string, double> PhoneFrom = new()
+    {
+        ["160"] = 1843, ["80"] = 3600, ["40"] = 7060, ["20"] = 14150, ["17"] = 18110, ["15"] = 21150, ["12"] = 24930, ["10"] = 28300, ["6"] = 50100,
+    };
+    static readonly double[] Ft8Freqs = { 1840, 3573, 7074, 10136, 14074, 18100, 21074, 24915, 28074, 50313, 144174, 432174 };
+
+    /// <summary>
+    /// Modo dello spot: quello dichiarato, altrimenti dedotto dalla frequenza: "FT8" sulle frequenze standard,
+    /// "CW" in fondo alla banda, "PH" nel tratto fonia, "DG" (CW o digitali) in mezzo, "" se non si sa (VHF e oltre).
+    /// </summary>
+    public static string SpotMode(SpotItem s)
+    {
+        if (s.Mode.Length > 0) return s.Mode;
+        if (Ft8Freqs.Any(f => Math.Abs(s.FreqKHz - f) <= 3)) return "FT8";
+        var b = Band.FromKHz(s.FreqKHz);
+        if (b == null || b.LowKHz >= 70000) return "";
+        if (s.FreqKHz < b.LowKHz + 25) return "CW";
+        if (PhoneFrom.TryGetValue(b.Name, out var ph) && s.FreqKHz >= ph) return "PH";
+        return b.Name is "30" ? "CW" : "DG";
+    }
+
+    /// <summary>Lo spot ha un modo del contest? (spot CW nascosti in un contest solo RTTY, ecc.)</summary>
+    public bool SpotAllowed(SpotItem s)
+    {
+        var def = _w.Session?.Def;
+        if (def == null || def.Modes.Count == 0) return true;
+        var modes = def.Modes.Select(m => NormalizeSpotMode(m)).ToHashSet();
+        if (def.Modes.Any(m => m.Equals("DIGI", StringComparison.OrdinalIgnoreCase))) modes.UnionWith(new[] { "RTTY", "PSK", "DIGI" });
+        bool digital = modes.Overlaps(new[] { "RTTY", "PSK", "DIGI" });
+        return SpotMode(s) switch
+        {
+            "" => true,
+            "DG" => modes.Contains("CW") || digital,
+            "RTTY" or "PSK" or "DIGI" => digital,
+            var m => modes.Contains(m),
+        };
+    }
+
+    static Mode ModeForEvaluation(string spotMode, Mode current) => spotMode switch
+    {
+        "CW" => Mode.CW, "PH" => Mode.SSB, "RTTY" => Mode.RTTY, "PSK" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4,
+        "DG" => current is Mode.SSB or Mode.FM or Mode.AM ? Mode.CW : current,
+        _ => current,
+    };
+
+    /// <summary>Stato dello spot rispetto al log di adesso: "doppio", "molt.", "nuovo" (o "" senza contest).</summary>
+    public string SpotStatus(SpotItem s)
+    {
+        var session = _w.Session;
+        var band = Band.FromKHz(s.FreqKHz);
+        if (session == null || band == null) return "";
+        try
+        {
+            var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = ModeForEvaluation(SpotMode(s), _w.CurrentMode), Call = s.Call, RcvdExch = Array.Empty<string>() };
+            var ev = session.Engine.Evaluate(q, session.Log);
+            return ev.IsDupe ? "doppio" : ev.NewMults.Count > 0 ? "molt." : "nuovo";
+        }
+        catch { return ""; }
+    }
+
+    /// <summary>Ctrl+Su/Giù: spot precedente o successivo sulla banda, saltando doppi e modi fuori contest.</summary>
+    public void NextSpot(int dir)
+    {
+        var band = _w.CurrentBand;
+        var list = _w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x))
+            .OrderBy(x => x.FreqKHz).ToList();
+        if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
+        var f = _w.FreqKHz;
+        var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
+        var next = cand.FirstOrDefault(x => SpotStatus(x) != "doppio");
+        if (next != null) GoToSpot(next);
+        else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
+    }
+
+    /// <summary>Clic su uno spot (o Ctrl+Su/Giù): QSY, nominativo nel campo e S&amp;P, come N1MM.</summary>
+    public void GoToSpot(SpotItem s)
+    {
+        SetFrequency(s.FreqKHz);
+        _w.SetRunMode(false);
+        _w.PutText(s.Call);
+    }
+}

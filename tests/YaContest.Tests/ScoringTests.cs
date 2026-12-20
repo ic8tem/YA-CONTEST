@@ -117,6 +117,9 @@ public class ScoringTests
         var r = e.Score(new[] { Q("DL1ABC", "20", Mode.CW, "599", "001"), Q("F5ABC", "20", Mode.CW, "599", "002"), Q("K1AR", "20", Mode.CW, "599", "003"), Q("K1AR", "40", Mode.CW, "599", "004") });
         Assert.Equal(1 + 1 + 3 + 3, r.Points);
         Assert.Equal(3 + 1, r.Mults);   // paesi DXCC per banda: DL, F, K su 20; K su 40
+        // italiano con italiano: nessun punto e nessun moltiplicatore
+        var ii = e.Score(new[] { Q("I2XYZ", "20", Mode.CW, "599", "MI") });
+        Assert.Equal(0, ii.Points); Assert.Equal(0, ii.Mults);
     }
 
     [Fact] public void Wpx_LowBandDoubling()

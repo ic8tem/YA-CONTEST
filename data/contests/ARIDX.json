@@ -99,7 +99,8 @@
    "per": "band",
    "label": "Provincia",
    "when": {
-    "his": "IT"
+    "his": "IT",
+    "my": "!IT"
    }
   },
   {

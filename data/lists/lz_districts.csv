@@ -1,0 +1,31 @@
+# Province (oblast) della Bulgaria: scambio delle stazioni LZ e moltiplicatori degli stranieri nel LZ DX Contest (BFRA).
+# Dal regolamento ufficiale https://bfra.bg/event/573 (LZ DX Contest 2026, letto il 2026-12-20): 28 sigle.
+code;name
+BU;Burgas
+BL;Blagoevgrad
+VN;Varna
+VT;Veliko Tarnovo
+VD;Vidin
+VR;Vratsa
+GA;Gabrovo
+DO;Dobrich
+KA;Kardzhali
+KD;Kyustendil
+LV;Lovech
+MN;Montana
+PA;Pazardzhik
+PK;Pernik
+PL;Pleven
+PD;Plovdiv
+RZ;Razgrad
+RS;Ruse
+SS;Silistra
+SL;Sliven
+SM;Smolyan
+SF;Sofia città
+SO;Sofia provincia
+SZ;Stara Zagora
+TA;Targovishte
+HA;Haskovo
+SN;Shumen
+YA;Yambol

@@ -1,0 +1,37 @@
+{
+ "id": "BALTIC",
+ "name": "Baltic Contest",
+ "cabrillo": "BALTIC-CONTEST",
+ "sponsor": "LRSF (Lietuvos radijo sporto federacija)",
+ "rulesUrl": "https://www.lrsf.lt/wp-content/uploads/2026/04/BC-2026-61th-BALTIC-CONTEST.pdf",
+ "rulesVersion": "2026 (61ª edizione) · verificato sul regolamento ufficiale il 2026-12-20 (il regolamento chiede il formato Cabrillo ma non indica il nome: BALTIC-CONTEST è un'ipotesi)",
+ "when": "terzo weekend completo di maggio, sab 21:00 – dom 02:00 UTC (2026: 16-17 maggio)",
+ "modes": ["CW", "SSB"],
+ "bands": ["80"],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "BALT": { "countries": ["ES", "YL", "LY"] },
+  "EUR": { "continents": ["EU"] },
+  "RUBY": { "countries": ["UA", "UA2", "UA9", "EU"] }
+ },
+ "sent": {
+  "*": ["rst", "serial"]
+ },
+ "rcvd": {
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "nr", "kind": "serial", "label": "Nr" }
+  ]
+ },
+ "points": [
+  { "when": { "his": "RUBY" }, "points": 0 },
+  { "when": { "my": "BALT", "rel": "otherContinent" }, "points": 2 },
+  { "when": { "my": "BALT" }, "points": 1 },
+  { "when": { "my": "EUR", "his": "BALT" }, "points": 10 },
+  { "when": { "his": "BALT" }, "points": 20 },
+  { "when": { "rel": "any" }, "points": 1 }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Cinque ore di notte, solo 80 m: CW 3510–3600 kHz, SSB 3600–3750 kHz. Scambio: RS(T) + progressivo da 001. La stessa stazione una volta in CW e una in SSB. Punti: per le stazioni di Estonia, Lettonia e Lituania 1 con l'Europa, 2 con altri continenti; per gli europei 10 con ES/YL/LY, 1 con gli altri; per chi è fuori dall'Europa 20 con ES/YL/LY, 1 con gli altri. I QSO con Russia e Bielorussia non contano (0 punti). Nessun moltiplicatore: punteggio = somma dei punti. Categorie A, B, C senza cluster/skimmer; D assisted. Log Cabrillo a lrsf@lrsf.lt (cc ly2at@qrz.lt) entro il 24 maggio 2026, con nome, età, categoria e potenza."
+}

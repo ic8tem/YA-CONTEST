@@ -1,0 +1,40 @@
+{
+ "id": "TISZACUP",
+ "name": "Tisza Cup International HF Contest",
+ "cabrillo": "TISZA-CUP",
+ "sponsor": "Debrecen University Radio Club (HG0UD), HA0KDA, Comune di Debrecen",
+ "rulesUrl": "https://www.tiszacup.eu/index.php/en/contest-rules",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo TISZA-CUP dal modulo UDC per N1MM+ pubblicato sul sito)",
+ "when": "primo sabato di giugno, 00:00–14:59 UTC (2026: 6 giugno)",
+ "modes": ["CW", "SSB"],
+ "bands": ["160", "80", "40", "20", "15", "10"],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "TISZA": { "countries": ["UR", "OM", "HA", "YO", "YU"] },
+  "MM": { "callSuffixes": ["/AM", "/MM"] }
+ },
+ "sent": {
+  "*": ["rst", "cqzone"]
+ },
+ "rcvd": {
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "cq", "kind": "cqzone", "label": "Zona CQ" }
+  ]
+ },
+ "points": [
+  { "when": { "my": "TISZA", "his": "TISZA" }, "points": 1 },
+  { "when": { "his": "TISZA" }, "points": 10 },
+  { "when": { "his": "MM" }, "points": 3 },
+  { "when": { "rel": "sameCqZone" }, "points": 2 },
+  { "when": { "rel": "sameContinentAny" }, "points": 3 },
+  { "when": { "rel": "otherContinent" }, "points": 5 }
+ ],
+ "mults": [
+  { "id": "cq", "source": "cqzone", "per": "band", "label": "Zona CQ" },
+  { "id": "pfx", "source": "wpx", "per": "band", "label": "Prefisso Tisza", "when": { "his": "TISZA" } }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Paesi rivieraschi del Tisza: Ucraina, Slovacchia, Ungheria, Romania, Serbia. Tutti lavorano tutti. Scambio: RST + zona CQ. Punti per chi non è dei paesi del Tisza: con i paesi del Tisza 10; per chi è dei paesi del Tisza: tra loro 1. Con le altre stazioni, per tutti: stessa zona CQ 2, stesso continente (altra zona) 3, altro continente 5, /AM e /MM 3. Moltiplicatori per banda, indipendenti dal modo: zone CQ (anche quelle di stazioni del Tisza e /MM) + prefissi delle stazioni dei paesi del Tisza. Punteggio = punti × moltiplicatori. Una stazione una volta per banda; nella categoria MIX una volta in CW e una in SSB. Errori (BUST/NIL): QSO tolto e penalità pari ai suoi punti. Autospot ammesso. Log Cabrillo dal sito tiszacup.eu entro 6 giorni (2026: 12 giugno 23:59 UTC)."
+}

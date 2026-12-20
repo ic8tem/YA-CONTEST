@@ -1,0 +1,120 @@
+{
+ "id": "OKOMDXSSB",
+ "name": "OK/OM DX Contest SSB",
+ "cabrillo": "OK-OM-DX",
+ "sponsor": "CRK",
+ "rulesUrl": "http://okomdx.crk.cz/index.php?page=SSB-rules-english",
+ "rulesVersion": "DA VERIFICARE · ricavato dalla versione CW (stessa scheda WA7BNM); il sito ufficiale okomdx.crk.cz non è raggiungibile (certificato TLS non valido per il nome, 2026-12-20)",
+ "when": "DA VERIFICARE: data non controllata sul regolamento ufficiale",
+ "stationTypes": {
+  "OKOM": {
+   "countries": [
+    "OK",
+    "OM"
+   ]
+  }
+ },
+ "sent": {
+  "OKOM": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "OKOM": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "okres",
+    "kind": "text",
+    "label": "Okres"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "OKOM",
+    "my": "!OKOM"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry",
+    "my": "OKOM"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "okres",
+   "source": "rcvd:okres",
+   "per": "band",
+   "label": "Okres",
+   "when": {
+    "his": "OKOM"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "my": "OKOM"
+   }
+  }
+ ],
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "notes": "Copia della definizione CW con il modo SSB: regolamento SSB non letto (okomdx.crk.cz irraggiungibile il 2026-12-20). Scambio: OK/OM RS + sigla dell'okres; gli altri RS + progressivo. Ricontrollare data, punti e moltiplicatori."
+}

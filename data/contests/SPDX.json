@@ -1,0 +1,42 @@
+{
+ "id": "SPDX",
+ "name": "SP DX Contest",
+ "cabrillo": "SPDX",
+ "sponsor": "PZK (Polski Związek Krótkofalowców) e SP DX Club",
+ "rulesUrl": "https://spdxcontest.pzk.org.pl/2026/rules.php",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: SPDX, quello usato dai logger)",
+ "when": "primo weekend completo di aprile, sab 15:00 – dom 14:59:59 UTC (2026: 4-5 aprile)",
+ "modes": ["CW", "SSB"],
+ "bands": ["160", "80", "40", "20", "15", "10"],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "SP": { "countries": ["SP"] }
+ },
+ "sent": {
+  "SP": ["rst", "province"],
+  "*": ["rst", "serial"]
+ },
+ "rcvd": {
+  "SP": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "woj", "kind": "province", "label": "Województwo", "list": "sp_prov" }
+  ],
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "nr", "kind": "serial", "label": "Nr" }
+  ]
+ },
+ "points": [
+  { "when": { "my": "SP", "his": "SP" }, "points": 0 },
+  { "when": { "my": "SP", "rel": "otherContinent" }, "points": 3 },
+  { "when": { "my": "SP" }, "points": 1 },
+  { "when": { "his": "SP" }, "points": 3 }
+ ],
+ "mults": [
+  { "id": "woj", "source": "rcvd:woj", "per": "band", "label": "Województwo", "when": { "my": "!SP", "his": "SP" }, "regex": "^[BCDFGJKLMOPRSUWZ]$" },
+  { "id": "dxcc", "source": "dxcc", "per": "band", "label": "Paese DXCC", "when": { "my": "SP", "his": "!SP" } }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Si lavora solo tra stazioni polacche (prefissi 3Z, HF, SN, SO, SP, SQ) e resto del mondo; i QSO tra stranieri e tra SP valgono 0 ma restano nel log. Scambio: SP RS(T) + lettera del województwo (16 sigle, elenco sp_prov; scrivila in Stazione › Provincia); gli altri RS(T) + progressivo da 001. Punti: stranieri 3 per ogni QSO con SP; SP 3 con altri continenti, 1 con l'Europa. Moltiplicatori per banda, indipendenti dal modo: per gli stranieri i województwa (max 96), per gli SP i paesi DXCC (SP esclusa). Punteggio = punti × moltiplicatori. Nella categoria MIXED la stessa stazione vale una volta in CW e una in SSB per banda. Cluster e autospot ammessi in tutte le categorie. Log Cabrillo solo dal sito spdxcontest.pzk.org.pl entro una settimana (2026: 12 aprile 23:59 UTC); non trasmettere /QRP dopo il nominativo."
+}

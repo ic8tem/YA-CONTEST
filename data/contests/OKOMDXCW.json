@@ -4,7 +4,7 @@
  "cabrillo": "OK-OM-DX",
  "sponsor": "CRK",
  "rulesUrl": "http://okomdx.crk.cz/index.php?page=CW-rules-english",
- "rulesVersion": "dalla scheda WA7BNM fornita dall'utente · da verificare",
+ "rulesVersion": "DA VERIFICARE · dalla scheda WA7BNM fornita dall'utente; il sito ufficiale okomdx.crk.cz non è raggiungibile (certificato TLS non valido per il nome, 2026-12-20)",
  "when": "secondo weekend completo di novembre, 12:00–12:00Z",
  "stationTypes": {
   "OKOM": {
@@ -115,5 +115,6 @@
   "15",
   "10"
  ],
- "dupe": "band"
+ "dupe": "band",
+ "notes": "Scambio: OK/OM RST + sigla dell'okres (distretto); gli altri RST + progressivo. Punti e moltiplicatori dalla scheda WA7BNM, non controllati sul regolamento ufficiale (okomdx.crk.cz irraggiungibile il 2026-12-20): da ricontrollare punti dei QSO tra stranieri e OK/OM e il tipo di moltiplicatore delle stazioni OK/OM."
 }

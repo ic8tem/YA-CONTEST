@@ -1,0 +1,23 @@
+# Contee ungheresi (megye) e Budapest: scambio delle stazioni HA e moltiplicatori nell'HA-DX Contest (MRASZ).
+# Dal regolamento ufficiale https://ha-dx.com/en/contest-rules, allegato 1 (letto il 2026-12-20): 20 sigle.
+code;name
+BN;Bács-Kiskun
+BA;Baranya
+BE;Békés
+BO;Borsod-Abaúj-Zemplén
+CS;Csongrád
+FE;Fejér
+GY;Győr-Moson-Sopron
+HB;Hajdú-Bihar
+HE;Heves
+SZ;Jász-Nagykun-Szolnok
+KO;Komárom-Esztergom
+NG;Nógrád
+PE;Pest
+SO;Somogy
+SA;Szabolcs-Szatmár-Bereg
+TO;Tolna
+VA;Vas
+VE;Veszprém
+ZA;Zala
+BP;Budapest

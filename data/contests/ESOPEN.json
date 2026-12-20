@@ -1,0 +1,39 @@
+{
+ "id": "ESOPEN",
+ "name": "ES Open HF Championship",
+ "cabrillo": "ES-OPEN",
+ "sponsor": "ERAÜ (Eesti Raadioamatööride Ühing)",
+ "rulesUrl": "https://www.erau.ee/images/LL/ES-Open_rules.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (regolamento internazionale e juhend estone; il nome Cabrillo non è indicato: ES-OPEN, quello di N1MM+/DXLog consigliati dal regolamento)",
+ "when": "terzo sabato di aprile, 05:00–08:59 UTC (2026: 18 aprile)",
+ "modes": ["CW", "SSB"],
+ "bands": ["80", "40"],
+ "dupe": "bandmode",
+ "dupePeriodMinutes": 60,
+ "callAreaCountries": ["ES"],
+ "stationTypes": {
+  "ES": { "countries": ["ES"] },
+  "RUBY": { "countries": ["UA", "UA2", "UA9", "EU"] }
+ },
+ "sent": {
+  "*": ["rst", "serial"]
+ },
+ "rcvd": {
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "nr", "kind": "serial", "label": "Nr" }
+  ]
+ },
+ "points": [
+  { "when": { "his": "RUBY" }, "points": 0 },
+  { "when": { "my": "!ES", "his": "!ES" }, "points": 0 },
+  { "when": { "mode": ["CW"] }, "points": 2 },
+  { "when": { "rel": "any" }, "points": 1 }
+ ],
+ "mults": [
+  { "id": "es", "source": "callArea", "per": "bandmode", "label": "Area ES", "when": { "his": "ES", "rel": "!sameCallArea" } }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Quattro ore su 80 e 40 m insieme (CW 3510–3560 e 7010–7040 kHz; SSB 3600–3650, 3700–3750, 7060–7100 e 7130–7175 kHz). Le stazioni estoni lavorano tutti, le altre solo stazioni ES; QSO con Russia e Bielorussia 0 punti. Scambio: RS(T) + progressivo da 001 continuo su entrambe le bande. Doppi: la stessa stazione si rilavora in ogni ora piena (05:00-05:59 ecc.) una volta in CW e una in SSB per banda (max 4 QSO l'ora). Punti: CW 2, SSB 1. Moltiplicatori: aree ES1…ES0 per banda e modo (max 40; ES1XX/2 vale ES2); per le stazioni estoni la propria area non conta (juhend estone, punto 4.9). Punteggio = punti delle due bande × moltiplicatori. Log Cabrillo entro 7 giorni a esopen@erau.ee o dal sito esopen.erau.ee."
+}

@@ -1,0 +1,36 @@
+{
+ "id": "HSKC",
+ "name": "Hungarian Straight Key Contest (HSKC)",
+ "cabrillo": "HSKC",
+ "sponsor": "HA8KW, HA8ZE, HA2NA (hskc.ha8kux.com)",
+ "rulesUrl": "https://hskc.ha8kux.com/en/contest-rules",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (sigla HSKC per l'intestazione del log dal regolamento)",
+ "when": "domenica del secondo weekend completo di aprile, 15:00–16:00 UTC (2026: 12 aprile)",
+ "modes": ["CW"],
+ "bands": ["80"],
+ "dupe": "contest",
+ "stationTypes": {
+  "A": { "field": "cat", "regex": "^A$", "powerMaxW": 10 }
+ },
+ "sent": {
+  "A": ["rst", "serial", "text:A"],
+  "*": ["rst", "serial", "text:B"]
+ },
+ "rcvd": {
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "nr", "kind": "serial", "label": "Nr" },
+   { "id": "cat", "kind": "text", "label": "Categoria A/B" }
+  ]
+ },
+ "points": [
+  { "when": { "his": "A" }, "points": 3 },
+  { "when": { "rel": "any" }, "points": 1 }
+ ],
+ "mults": [
+  { "id": "dl", "source": "digitLetter", "per": "contest", "label": "Cifra+lettera" }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Un'ora, solo 80 m (3520–3560 kHz), solo tasto verticale (niente keyer né decodifica) e trasmettitore senza amplificatore. Chiamata: CQ TEST SKC o CQ SKC. Scambio: RST + progressivo da 001 + lettera della propria categoria di potenza: A fino a 10 W, B fino a 100 W (es. 599 015 A); YA-CONTEST invia A se in Stazione › Potenza hai al massimo 10 W. Punti in base alla categoria ricevuta: A 3, B 1. Moltiplicatore: ultima cifra del prefisso + prima lettera del suffisso (HA5ABC → 5A, HG2007PAX → 7P, HA/DJ7EJ/M → 7E); senza suffisso le ultime due cifre/lettere (HL22 → 22, TM380 → 80, TX9 → X9), contati una volta nel contest. Il proprio moltiplicatore conta anche se non lavorato: il programma non lo aggiunge da solo. Punteggio = punti × moltiplicatori. Ogni stazione vale una sola volta; i doppi vanno lasciati nel log. Log (Cabrillo o testo) sul sito hskc.ha8kux.com entro il 15° giorno; le stazioni di club solo come Multi Operator."
+}

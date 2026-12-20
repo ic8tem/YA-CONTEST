@@ -357,6 +357,7 @@ public sealed class ScoringEngine
             case "continent": return x.Q.Continent;
             case "wpx": return Wpx.Prefix(x.Q.Call);
             case "call": return CtyDat.EffectiveCall(x.Q.Call).ToUpperInvariant();   // ogni stazione è un moltiplicatore (es. INORC)
+            case "digitLetter": return DigitLetter(x.Q.Call);   // HSKC: ultima cifra del prefisso + prima lettera del suffisso
             case "locator2":   // campo del locatore (WW Digi: "JN70" → "JN")
                 var l2 = Field(x, "locator"); if (l2.Length == 0) l2 = Field(x, "locator4");
                 return l2.Length >= 4 && Locator.IsValid(l2[..4]) ? l2[..2].ToUpperInvariant() : "";
@@ -370,6 +371,16 @@ public sealed class ScoringEngine
             case "commonwealthArea": return CommonwealthArea(x.Q.Call, x.Q.Country);
             default: return "";
         }
+    }
+
+    /// <summary>Moltiplicatore dell'Hungarian Straight Key Contest: ultima cifra del prefisso + lettera che la segue
+    /// (HA5ABC → 5A, HG2007PAX → 7P, HA/DJ7EJ/M → 7E); senza suffisso le ultime due lettere/cifre (HL22 → 22, TM380 → 80, TX9 → X9).</summary>
+    public static string DigitLetter(string call)
+    {
+        var c = (call ?? "").ToUpperInvariant().Split('/').OrderByDescending(p => p.Length).FirstOrDefault() ?? "";
+        int i = c.LastIndexOfAny("0123456789".ToCharArray());
+        if (i < 0 || c.Length < 2) return "";
+        return i < c.Length - 1 ? c.Substring(i, 2) : c[^2..];
     }
 
     /// <summary>Entità solo-WAE ricondotte al paese DXCC (IT9 → I, GM/s → GM...); gli altri valori restano come sono.</summary>

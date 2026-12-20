@@ -1,0 +1,43 @@
+{
+ "id": "LZDX",
+ "name": "LZ DX Contest",
+ "cabrillo": "LZ-DX",
+ "sponsor": "BFRA (Българска федерация на радиолюбителите)",
+ "rulesUrl": "https://bfra.bg/event/573",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: LZ-DX, quello usato dai logger)",
+ "when": "penultimo weekend completo di novembre (una settimana prima del CQ WW CW), sab 12:00 – dom 11:59 UTC (2026: 21-22 novembre)",
+ "modes": ["CW", "SSB"],
+ "bands": ["80", "40", "20", "15", "10"],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "LZ": { "countries": ["LZ"] }
+ },
+ "sent": {
+  "LZ": ["rst", "province"],
+  "*": ["rst", "ituzone"]
+ },
+ "rcvd": {
+  "LZ": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "obl", "kind": "province", "label": "Provincia LZ", "list": "lz_districts" }
+  ],
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "itu", "kind": "ituzone", "label": "Zona ITU" }
+  ]
+ },
+ "points": [
+  { "when": { "my": "LZ", "his": "LZ" }, "points": 1 },
+  { "when": { "his": "LZ" }, "points": 10 },
+  { "when": { "rel": "otherContinent" }, "points": 3 },
+  { "when": { "rel": "sameContinentAny" }, "points": 1 }
+ ],
+ "mults": [
+  { "id": "itu", "source": "ituzone", "per": "band", "label": "Zona ITU", "when": { "his": "!LZ" } },
+  { "id": "obl", "source": "rcvd:obl", "per": "band", "label": "Provincia LZ", "when": { "my": "!LZ", "his": "LZ" } },
+  { "id": "dxcc", "source": "dxcc", "per": "band", "label": "Paese DXCC", "when": { "my": "LZ" } }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti; la stessa stazione una volta in CW e una in SSB per banda. Scambio: stazioni LZ RS(T) + sigla di 2 lettere della provincia (28, elenco lz_districts; scrivila in Stazione › Provincia); gli altri RS(T) + zona ITU. Punti: per gli stranieri 10 con LZ; per tutti 3 con un altro continente, 1 con il proprio continente (anche il proprio paese); LZ-LZ 1. Moltiplicatori per banda, indipendenti dal modo: stranieri zone ITU + province LZ; LZ zone ITU + paesi DXCC. Le zone ITU contano solo dalle stazioni non LZ (gli LZ passano la provincia; il regolamento non lo precisa). Punteggio = punti × moltiplicatori. Cluster/skimmer ammessi, autospot vietato. Log Cabrillo con frequenze esatte a lzdxc@bfra.bg entro 15 giorni (2026: entro il 7 dicembre)."
+}

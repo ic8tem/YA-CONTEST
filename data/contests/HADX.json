@@ -1,0 +1,43 @@
+{
+ "id": "HADX",
+ "name": "HA-DX Contest (Hungarian DX Contest)",
+ "cabrillo": "HA-DX",
+ "sponsor": "MRASZ (Magyar Rádióamatőr Szövetség)",
+ "rulesUrl": "https://ha-dx.com/en/contest-rules",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo HA-DX dall'esempio della pagina Submit log)",
+ "when": "terzo weekend completo di gennaio, sab 12:00 – dom 12:00 UTC (2027: 16-17 gennaio)",
+ "modes": ["CW", "SSB"],
+ "bands": ["160", "80", "40", "20", "15", "10"],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "HA": { "countries": ["HA"] },
+  "MM": { "callSuffixes": ["/AM", "/MM"] }
+ },
+ "sent": {
+  "HA": ["rst", "province"],
+  "*": ["rst", "serial"]
+ },
+ "rcvd": {
+  "HA": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "megye", "kind": "province", "label": "Contea HA", "list": "ha_counties" }
+  ],
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "nr", "kind": "serial", "label": "Nr" }
+  ]
+ },
+ "points": [
+  { "when": { "his": "MM" }, "points": 2 },
+  { "when": { "his": "HA" }, "points": 10 },
+  { "when": { "rel": "sameContinentAny" }, "points": 2 },
+  { "when": { "rel": "otherContinent" }, "points": 5 }
+ ],
+ "mults": [
+  { "id": "megye", "source": "rcvd:megye", "per": "band", "label": "Contea HA", "when": { "his": "HA&!MM" } },
+  { "id": "dxcc", "source": "waeDxcc", "per": "band", "label": "Paese DXCC/WAE", "when": { "his": "!MM" }, "exclude": ["HA"] }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti. Scambio: HA RS(T) + sigla della contea (20 sigle, elenco ha_counties; scrivila in Stazione › Provincia); gli altri RS(T) + progressivo. Punti: QSO con stazione ungherese 10, stesso continente 2, altro continente 5; /AM e /MM sempre 2 punti e non sono moltiplicatori. Moltiplicatori per banda, indipendenti dal modo: paesi DXCC + WAE (HA esclusa) e contee HA. Punteggio = punti × moltiplicatori. Una stazione una volta per banda; nelle categorie MIX una volta in CW e una in SSB sulla stessa banda. Errori: penalità pari al doppio dei punti del QSO; differenza di orario oltre 3 minuti = QSO errato. Cluster e autospot ammessi. MS: regola dei 10 minuti, i QSO che la violano vanno marcati X-QSO. Log Cabrillo sul sito ha-dx.com entro 5 giorni."
+}

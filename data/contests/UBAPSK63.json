@@ -1,0 +1,113 @@
+{
+ "id": "UBAPSK63",
+ "name": "UBA PSK63 Prefix Contest",
+ "cabrillo": "UBA-PSK63-PREFIX",
+ "sponsor": "UBA",
+ "rulesUrl": "https://www.uba.be/en/hf/contest-rules/uba-psk63-prefix-contest",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 · nome Cabrillo DA VERIFICARE (dalla UDC N1MM pubblicata dall'UBA, il regolamento non lo indica)",
+ "when": "secondo weekend di gennaio, 12:00 sab – 11:59 dom UTC (2027: 9–10 gennaio)",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ON": {
+   "countries": [
+    "ON"
+   ]
+  },
+  "RU/BY": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "ON": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "ON": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "sec",
+    "kind": "section",
+    "label": "Sez. UBA",
+    "list": "uba_sections"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "RU/BY"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "wpx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso WPX",
+   "when": {
+    "his": "!RU/BY"
+   }
+  },
+  {
+   "id": "sec",
+   "source": "rcvd:sec",
+   "per": "band",
+   "label": "Sez. UBA",
+   "when": {
+    "his": "ON"
+   },
+   "exclude": [
+    "XXX"
+   ],
+   "regex": "^[A-Z]{3}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo BPSK63, max 50 W (QRP 5 W). Scambio: belgi RSQ + sezione UBA a 3 lettere (XXX non soci, UBA per ON4UBA/ON4DIG/ON4YLC; scrivila in Stazione › Sezione), tutti gli altri RSQ + progressivo da 001. 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori per banda: prefissi WPX e sezioni UBA (XXX non vale). QSO con Russia e Bielorussia: 0 punti e nessun moltiplicatore. Punteggio: punti × somma dei moltiplicatori. Log Cabrillo su contestupload.uba.be entro una settimana; il nome Cabrillo UBA-PSK63-PREFIX viene dalla UDC N1MM distribuita dall'UBA. QSO con stazioni senza log validi solo se presenti in almeno 5 log (non gestito)."
+}

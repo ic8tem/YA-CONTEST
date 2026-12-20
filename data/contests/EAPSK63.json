@@ -1,0 +1,125 @@
+{
+ "id": "EAPSK63",
+ "name": "EA PSK63",
+ "cabrillo": "EA-PSK",
+ "sponsor": "URE",
+ "rulesUrl": "https://concursos.ure.es/en/eapsk63/bases/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (con il Reglamento General de Concursos HF URE)",
+ "when": "secondo weekend di marzo, 12:00 sab – 11:59 dom UTC",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "EA": {
+   "countries": [
+    "EA",
+    "EA6",
+    "EA8",
+    "EA9"
+   ]
+  }
+ },
+ "sent": {
+  "EA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "EA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia EA",
+    "list": "ea_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "EA",
+    "his": "EA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "EA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "EA"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Entità EADX-100"
+  },
+  {
+   "id": "area",
+   "source": "callArea",
+   "per": "band",
+   "label": "Area W/VE/JA/VK",
+   "regex": "^(K|VE|JA|VK)[0-9]$"
+  },
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia",
+   "when": {
+    "his": "EA"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "cabrilloModes": {
+  "PSK": "PS",
+  "DIGI": "PS"
+ },
+ "notes": "Solo BPSK63, max 50 W (QRP 5 W). EA (anche EA6/EA8/EA9) passano RSQ + sigla della provincia, EA4URE passa HQ (moltiplicatore per tutti); gli altri RSQ + progressivo da 001. Punti: EA-EA 2, EA-DX 1, DX-DX 1, DX-EA 3. Moltiplicatori per banda: entità EADX-100 (qui DXCC), province EA e aree di chiamata W/VE/JA/VK (il primo W/VE/JA/VK o EA vale doppio: paese + area/provincia). Punteggio: punti × somma dei moltiplicatori di tutte le bande. QSO unici non validi. Cabrillo: CONTEST: EA-PSK e modo PS come nell'esempio del regolamento; log su concursos.ure.es/logs entro 15 giorni."
+}

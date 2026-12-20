@@ -1,0 +1,45 @@
+{
+ "id": "MAKROTHEN",
+ "name": "Makrothen RTTY Contest",
+ "cabrillo": "MAKROTHEN-RTTY",
+ "sponsor": "Pizza Lovers 259 (PL259)",
+ "rulesUrl": "https://www.pl259.org/makrothen/makrothen-rules/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend completo di ottobre, tre periodi: sab 00–08 e 16–24, dom 08–16 UTC (2027: 9–10 ottobre)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "makrothen",
+  "bandFactor": {
+   "80": 2.0,
+   "40": 1.5
+  },
+  "sameSquarePoints": 100
+ },
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: solo il quadrato a 4 caratteri (niente RST obbligatorio), sempre lo stesso; non riempire i locatori da banche dati (log con locatori a 6 caratteri rifiutati). Punti: km tra i centri dei quadrati (sfera di raggio 6378,16 km) troncati; 40 m × 1,5 e 80 m × 2, troncati di nuovo; stesso quadrato 100 punti su qualsiasi banda senza fattore. Nessun moltiplicatore: punteggio = somma dei punti. Stessa stazione una volta per banda (non togliere i doppi dal log). Cabrillo: CONTEST: MAKROTHEN-RTTY, RST facoltativo; QSO entro le finestre orarie e con orologio esatto (±2 min)."
+}

@@ -22,6 +22,8 @@ public sealed class ContestDefinition
     public List<string> Bands { get; set; } = new();
     /// <summary>band | bandmode | bandExactMode (PSK e RTTY distinti) | mode | contest</summary>
     public string Dupe { get; set; } = "band";
+    /// <summary>Se impostato, la stessa stazione si può rilavorare in ogni periodo di tanti minuti dall'inizio dell'ora (AGB: 15).</summary>
+    public int? DupePeriodMinutes { get; set; }
     /// <summary>Tipi di stazione usati nelle regole (es. "W/VE", "IT", "RU", "EU", "ISLAND").</summary>
     public Dictionary<string, StationType> StationTypes { get; set; } = new();
     /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, powerW (RSGB: "1W5", "QRO"), cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year, member, memberOpt (numero socio o niente), memberNm (numero socio o NM), name.</summary>
@@ -154,12 +156,15 @@ public sealed class FactorRule
 
 public sealed class DistanceRule
 {
-    /// <summary>iaru (km da centri, 111,2 km/°, tronca +1) | stew (1 + 1 ogni 500 km tra quadrati a 4 car.) | locator4</summary>
+    /// <summary>iaru (km da centri, 111,2 km/°, tronca +1) | stew (1 + 1 ogni StepKm, default 500, km tra quadrati a 4 car.) | locator4
+    /// | makrothen (km troncati tra quadrati a 4 car., R 6378,16, × fattore banda troncato; stesso quadrato 100) | raem (coordinate scambiate)</summary>
     public string Method { get; set; } = "iaru";
     /// <summary>Fattore per banda (IAC ≥2,3 GHz, Contest Sezioni V-U-SHF).</summary>
     public Dictionary<string, double> BandFactor { get; set; } = new();
     /// <summary>Punti per un QSO nello stesso quadrato grande (MGM 50/70: 50).</summary>
     public int? SameSquarePoints { get; set; }
+    /// <summary>Metodo "stew": km per ogni punto oltre il primo (default 500; WW Digi 3000).</summary>
+    public int? StepKm { get; set; }
     /// <summary>Contest Lazio (ARI Roma): km × il coefficiente più alto tra le due stazioni
     /// (Nord 1, Centro 2, Sud/Lazio/isole 4, estero 2).</summary>
     public bool ItalianAreaFactor { get; set; }

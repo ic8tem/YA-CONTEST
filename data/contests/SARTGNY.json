@@ -1,0 +1,75 @@
+{
+ "id": "SARTGNY",
+ "name": "SARTG New Year RTTY Contest",
+ "cabrillo": "SARTG-NY-RTTY",
+ "sponsor": "SARTG",
+ "rulesUrl": "https://www.sartg.com/contest/nyrules.htm",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "1° gennaio, 08:00–11:00 UTC",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "name"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "callAreaCountries": [
+  "JW",
+  "JX",
+  "LA",
+  "OH",
+  "OH0",
+  "OJ0",
+  "OX",
+  "OY",
+  "OZ",
+  "SM",
+  "TF"
+ ],
+ "mults": [
+  {
+   "id": "mult",
+   "source": "dxccCallArea",
+   "per": "band",
+   "label": "DXCC/area SCAN"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo RTTY, 80 e 40 m. Scambio: RST + progressivo da 001 + nome + \"Buon anno\" nella propria lingua (niente abbreviazioni tipo HNY: scrivi il nome in Stazione › Nome e aggiungi l'augurio a mano o nelle macro). 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori per banda: paesi DXCC fuori dalla Scandinavia; in Scandinavia (JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM, TF) ogni cifra del prefisso per paese (SI3, SK3, SM3, 7S3 = SM3; senza cifra conta l'area 0, es. LA/G3XYZ = LA0). Punteggio: punti × moltiplicatori. Cabrillo: CONTEST: SARTG-NY-RTTY con RST, numero e nome inviati e ricevuti; l'augurio inviato in una riga SOAPBOX. Classe A una radio: 5 minuti sulla banda dopo un QSO su banda nuova (non controllato). Log entro il 31 gennaio (robot ua9qcq.com)."
+}

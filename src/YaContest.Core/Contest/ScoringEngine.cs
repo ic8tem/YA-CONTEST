@@ -225,6 +225,7 @@ public sealed class ScoringEngine
 
     int BasePoints(Ctx x)
     {
+        if (Def.Distance?.Method == "raem") return RaemPoints(x);
         if (Def.Distance != null)
         {
             var loc = Field(x, "locator");
@@ -236,7 +237,13 @@ public sealed class ScoringEngine
             {
                 case "stew":
                     var km4 = Locator.Km(Me.Locator[..4], loc[..4]);
-                    pts = 1 + Math.Floor(km4 / 500); break;
+                    pts = 1 + Math.Floor(km4 / (Def.Distance.StepKm ?? 500)); break;   // WW Digi: StepKm 3000
+                case "makrothen":
+                    // Makrothen RTTY: km tra i centri dei quadrati a 4 caratteri (sfera di raggio 6378,16 km) troncati,
+                    // × fattore di banda e di nuovo troncati; stesso quadrato 100 punti senza fattore
+                    if (loc[..4].Equals(Me.Locator[..4], StringComparison.OrdinalIgnoreCase)) { x.Q.DistanceKm = 0; return Def.Distance.SameSquarePoints ?? 100; }
+                    x.Q.DistanceKm = (int)Math.Floor(Locator.Km(Me.Locator[..4], loc[..4]) / 111.2 * (6378.16 * Math.PI / 180));
+                    return (int)Math.Floor(x.Q.DistanceKm * Def.Distance.BandFactor.GetValueOrDefault(x.Q.Band, 1.0) + 1e-9);
                 case "locator4":
                     pts = Def.Distance.SameSquarePoints is int sp && loc[..4] == Me.Locator[..4] ? sp : Locator.IaruKm(Me.Locator[..4] + "MM", loc[..4] + "MM");
                     break;
@@ -255,6 +262,37 @@ public sealed class ScoringEngine
         foreach (var r in Def.Points)
             if (Match(r.When, x)) return r.CqZoneTable != null ? TablePoints(r.CqZoneTable, Me.CqZone, x.Q.CqZone) : r.Points;
         return 0;
+    }
+
+    static readonly Regex RaemRx = new(@"^\s*(\d{1,2})\s*([NS])\s*(\d{1,3})\s*([OEW])\s*$", RegexOptions.IgnoreCase);
+
+    /// <summary>Coordinate RAEM "57N85O" (O/E = est, W = ovest) in gradi con segno; null se non valide.</summary>
+    public static (int Lat, int Lon)? ParseRaemCoords(string s)
+    {
+        var m = RaemRx.Match(s ?? "");
+        if (!m.Success) return null;
+        int la = int.Parse(m.Groups[1].Value), lo = int.Parse(m.Groups[3].Value);
+        return (char.ToUpperInvariant(m.Groups[2].Value[0]) == 'S' ? -la : la, char.ToUpperInvariant(m.Groups[4].Value[0]) == 'W' ? -lo : lo);
+    }
+
+    /// <summary>Le mie coordinate RAEM dal centro del locatore, arrotondate al grado (es. JN70DS → "41N14O").</summary>
+    string RaemCoords()
+    {
+        if (!Locator.IsValid(Me.Locator)) return "";
+        var (lon, lat) = Locator.Center(Me.Locator);
+        int la = (int)Math.Round(lat, MidpointRounding.AwayFromZero), lo = (int)Math.Round(lon, MidpointRounding.AwayFromZero);
+        return $"{Math.Abs(la)}{(la < 0 ? "S" : "N")}{Math.Abs(lo)}{(lo < 0 ? "W" : "O")}";
+    }
+
+    /// <summary>RAEM: 50 punti + 1 per grado di differenza di latitudine e di longitudine tra le coordinate scambiate,
+    /// +100 se il corrispondente passa una latitudine ≥ 66° (circolo polare). La stazione RAEM (+300) va in PointAdds.</summary>
+    int RaemPoints(Ctx x)
+    {
+        var his = ParseRaemCoords(Field(x, "coords"));
+        var mine = ParseRaemCoords(RaemCoords());
+        if (his is not { } h || mine is not { } m) return 50;
+        int dlon = Math.Abs(h.Lon - m.Lon); if (dlon > 180) dlon = 360 - dlon;
+        return 50 + Math.Abs(h.Lat - m.Lat) + dlon + (Math.Abs(h.Lat) >= 66 ? 100 : 0);
     }
 
     /// <summary>Punti dalla tabella per zona CQ (riga = mia zona, colonna = sua, da 1); fuori tabella 0.</summary>
@@ -311,6 +349,9 @@ public sealed class ScoringEngine
             case "continent": return x.Q.Continent;
             case "wpx": return Wpx.Prefix(x.Q.Call);
             case "call": return CtyDat.EffectiveCall(x.Q.Call).ToUpperInvariant();   // ogni stazione è un moltiplicatore (es. INORC)
+            case "locator2":   // campo del locatore (WW Digi: "JN70" → "JN")
+                var l2 = Field(x, "locator"); if (l2.Length == 0) l2 = Field(x, "locator4");
+                return l2.Length >= 4 && Locator.IsValid(l2[..4]) ? l2[..2].ToUpperInvariant() : "";
             case "locator4":
                 var l = Field(x, "locator"); if (l.Length == 0) l = Field(x, "locator4");
                 return l.Length >= 4 && Locator.IsValid(l[..4]) ? l[..4] : "";
@@ -376,7 +417,10 @@ public sealed class ScoringEngine
         return country + d;
     }
 
-    string DupeKey(Qso q) => Def.Dupe switch
+    /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
+    string DupeKey(Qso q) => DupeKeyBase(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+
+    string DupeKeyBase(Qso q) => Def.Dupe switch
     {
         "bandExactMode" => $"{q.Call}|{q.Band}|{q.Mode}",   // PSK63 e RTTY distinti (RSGB AFS/80m CC Data)
         "bandmode" => $"{q.Call}|{q.Band}|{ModeGroup(q.Mode)}",
@@ -583,6 +627,7 @@ public sealed class ScoringEngine
                 "powerW" => PowerW(Me.PowerW),
                 "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
                 "iota" => Me.IotaRef,
+                "coords" => RaemCoords(),   // RAEM: latitudine e longitudine arrotondate al grado (es. 41N14O)
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
                 "memberOpt" => Me.MemberNr,                                   // numero socio solo se c'è (AGCW HNYC)
                 "memberNm" => Me.MemberNr.Length > 0 ? Me.MemberNr : "NM",   // numero socio o NM (HSC, AGCW QRP-Contest)

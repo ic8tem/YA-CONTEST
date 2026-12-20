@@ -1,0 +1,51 @@
+{
+ "id": "WWDIGI",
+ "name": "World Wide Digi DX Contest",
+ "cabrillo": "WW-DIGI",
+ "sponsor": "WWROF",
+ "rulesUrl": "https://ww-digi.com/rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo weekend completo di agosto, 12:00 sab – 11:59 dom UTC (2026: 29–30 agosto)",
+ "modes": [
+  "FT4",
+  "FT8"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "stew",
+  "stepKm": 3000
+ },
+ "mults": [
+  {
+   "id": "field",
+   "source": "locator2",
+   "per": "band",
+   "label": "Campo"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo FT4 e FT8; stessa stazione una volta per banda (FT4 o FT8, non entrambi). Scambio: quadrato a 4 caratteri. Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati (5541 km = 2). Moltiplicatori: campi del locatore (2 lettere) per banda. Punteggio: punti × somma dei campi di tutte le bande. Cabrillo: CONTEST: WW-DIGI, modo DG, LOCATION: DX per i non W/VE; upload su ww-digi.com/logcheck entro 48 ore. Vietati robot e QSO automatici."
+}

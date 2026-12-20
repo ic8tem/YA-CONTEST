@@ -1,0 +1,90 @@
+{
+ "id": "CQM",
+ "name": "CQ-M International DX Contest (Миру-Мир)",
+ "cabrillo": "CQ-M",
+ "sponsor": "SRR",
+ "rulesUrl": "https://srr.ru/wp-content/uploads/2026/05/Reglament_MS_KV_CQ-M_2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (regolamento SRR in russo) · nome Cabrillo DA VERIFICARE (il regolamento non lo indica)",
+ "when": "secondo weekend completo di maggio, 12:00 sab – 11:59 dom UTC (2026: 9–10 maggio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "EURASIA": {
+   "continents": [
+    "EU",
+    "AS"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "EURASIA",
+    "his": "EURASIA"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "r150s",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese R-150-S",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "CW e SSB (categorie CW, SSB, MIX); stessa stazione su bande diverse e con modi diversi. Scambio: RS(T) + progressivo da 001. Punti: stesso continente 2 (Europa e Asia contano come un solo continente, Eurasia), continenti diversi 3. Moltiplicatori per banda: paesi della lista del diploma R-150-S (qui approssimati con DXCC + entità WAE); /MM non sono moltiplicatori. Punteggio: punti × moltiplicatori. Log Cabrillo solo via ua9qcq.com entro 10 giorni."
+}

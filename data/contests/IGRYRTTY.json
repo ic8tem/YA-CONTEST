@@ -1,0 +1,60 @@
+{
+ "id": "IGRYRTTY",
+ "name": "IG-RY World Wide RTTY Contest",
+ "cabrillo": "IG-WW-RY",
+ "sponsor": "IG-RY (Interest Group RTTY)",
+ "rulesUrl": "https://www.ig-ry.de/ig-ry-ww-contest",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 · nome Cabrillo DA VERIFICARE (dalla UDC N1MM indicata dall'organizzatore, il regolamento non lo indica)",
+ "when": "secondo weekend completo di aprile, 12:00 sab – 18:00 dom UTC (30 h; single-op max 24 h, pause ≥60 min; 2027: 10–11 aprile)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "year",
+    "kind": "year",
+    "label": "Anno licenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "year",
+   "source": "rcvd:year",
+   "per": "band",
+   "label": "Anno",
+   "regex": "^(19|20)[0-9]{2}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo RTTY 45,45 baud. Scambio: RS(T) + anno (4 cifre) della prima licenza dell'operatore (multi-op: la licenza più vecchia); scrivi l'anno in Stazione › Club e numero socio (altrimenti viene inviato il progressivo). 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori: anni diversi ricevuti, per banda. Punteggio: QSO validi × moltiplicatori. Cambio banda dopo 10 minuti anche per i single-op (non controllato). Log Cabrillo entro 5 giorni su dxhf2.darc.de/~igrylog; il nome Cabrillo IG-WW-RY viene dalla UDC N1MM."
+}

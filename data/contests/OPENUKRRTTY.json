@@ -1,0 +1,58 @@
+{
+ "id": "OPENUKRRTTY",
+ "name": "Open Ukraine RTTY Championship",
+ "cabrillo": "OPEN-UKR-RTTY",
+ "sponsor": "UARL (manager UT1HT)",
+ "rulesUrl": "https://www.qsl.net/ru3rq/rules/urrtty.htm",
+ "rulesVersion": "DA VERIFICARE · solo copia del regolamento 2001 (qsl.net/ru3rq), nessuna pagina ufficiale attuale né nome Cabrillo trovati",
+ "when": "primo weekend di marzo, sab 22:00 – dom 01:59 UTC, quattro turni di un'ora",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80"
+ ],
+ "dupe": "band",
+ "dupePeriodMinutes": 60,
+ "sent": {
+  "*": [
+   "province",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "qth",
+    "kind": "text",
+    "label": "Area"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "qth",
+   "source": "rcvd:qth",
+   "per": "band",
+   "label": "QTH",
+   "bonusPoints": 10
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Regolamento 2001: 160 m (1838–1848) e 80 m (3580–3620), RTTY, quattro turni di un'ora con numerazione continua; stessa stazione una volta per banda e per turno. Scambio: sigla di 2 lettere della regione (oblast UA, provincia, contea...; per l'Italia la provincia, es. AN; scrivila in Stazione › Provincia) + progressivo, es. AN021. Punti: 2 a QSO + 10 per ogni nuovo QTH (regione/paese) per banda; nessun moltiplicatore. Cambio banda solo dopo 10 minuti (non controllato)."
+}

@@ -1,0 +1,88 @@
+{
+ "id": "AGBPARTY",
+ "name": "AGB Party Contest",
+ "cabrillo": "AGB-PARTY",
+ "sponsor": "AGB (Activity Group of Belarus)",
+ "rulesUrl": "https://www.qsl.net/eu1eu/agb_party.htm",
+ "rulesVersion": "DA VERIFICARE · solo copie vecchie (2002–2005) su qsl.net/eu1eu, nessun regolamento ufficiale attuale né specifica Cabrillo",
+ "when": "terzo venerdì di dicembre, 21:00–24:00 UTC",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "mode",
+ "dupePeriodMinutes": 15,
+ "stationTypes": {
+  "AGB": {
+   "field": "agb",
+   "regex": "^[0-9]+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "agb",
+    "kind": "number",
+    "label": "Nr AGB",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "AGB"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "agb",
+   "source": "rcvd:agb",
+   "per": "contest",
+   "label": "Socio AGB",
+   "regex": "^[0-9]+$"
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "contest",
+   "label": "DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo 80 m (CW 3510–3555, SSB 3700–3750). Stazione lavorabile di nuovo in ogni periodo di 15 minuti (xx:00–14, 15–29, 30–44, 45–59) una volta in CW e una in SSB. Scambio: RS(T) + progressivo; i soci AGB aggiungono /numero socio (599001/060: qui il numero socio va nel terzo campo). Punti: stesso continente 1, altro continente 3, con soci AGB 5. Moltiplicatori: ogni socio AGB + ogni paese DXCC/WAE (una volta nel contest). Punteggio: punti × moltiplicatori. Fonte: solo vecchie copie su qsl.net/eu1eu (AGB, Activity Group of Belarus), nessuna pagina ufficiale attuale trovata."
+}

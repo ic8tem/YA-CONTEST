@@ -1,0 +1,129 @@
+{
+ "id": "EUPSKDX",
+ "name": "EU PSK DX Contest",
+ "cabrillo": "EU-PSK-DX",
+ "sponsor": "European PSK Club (EPC)",
+ "rulesUrl": "https://eupsk.club/eupskdx/eupskdxrules.pdf",
+ "rulesVersion": "2025–2029 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di maggio, 12:00 sab – 12:00 dom UTC (2027: 15–16 maggio)",
+ "modes": [
+  "PSK"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "EU": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "EU": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "area",
+    "kind": "text",
+    "label": "EU Area",
+    "list": "eupsk_areas"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "!EU",
+    "his": "EU"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "area",
+   "source": "rcvd:area",
+   "per": "band",
+   "label": "EU Area",
+   "when": {
+    "his": "EU&!MM"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "cabrilloModes": {
+  "PSK": "PM",
+  "DIGI": "PM"
+ },
+ "notes": "Solo BPSK63, 24 ore, solo single-op (SO-100 ≤100 W, SO-005 ≤5 W; indicare la potenza nel Cabrillo). Europei: RST + codice EU Area senza spazi né punti (es. 599 NOTMSE; per l'Italia es. ITLIGE = Genova; scrivilo in Stazione › Sezione), elenco EPC in data/lists/eupsk_areas.csv; gli altri RST + progressivo da 001. Punti: stesso DXCC 1, stesso continente 2, altro continente 3; per i non europei i QSO con europei valgono 5. /MM 3 punti e nessun moltiplicatore. Moltiplicatori per banda: EU Area + paesi DXCC. Punteggio: punti × (EU Area + DXCC). Cabrillo: CONTEST: EU-PSK-DX, modo PM; upload su ua9qcq.com entro 5 giorni."
+}

@@ -1,0 +1,61 @@
+{
+ "id": "RAEM",
+ "name": "RAEM Contest (Memoriale E.T. Krenkel)",
+ "cabrillo": "RAEM",
+ "sponsor": "SRR",
+ "rulesUrl": "https://raem.srr.ru/rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (regolamento russo srr.ru Reglament_MS_KV_RAEM_26.pdf e pagina inglese)",
+ "when": "domenica del quarto weekend completo di dicembre, 00:00–11:59 UTC (2026: 27 dicembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "RAEM": {
+   "callSuffixes": [
+    "RAEM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "serial",
+   "coords"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "coords",
+    "kind": "text",
+    "label": "Coordinate"
+   }
+  ]
+ },
+ "distance": {
+  "method": "raem"
+ },
+ "pointAdds": [
+  {
+   "when": {
+    "his": "RAEM"
+   },
+   "points": 300
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW. Scambio: progressivo da 001 + latitudine e longitudine arrotondate al grado con N/S e O (est)/W, es. 001 57N85O (calcolate dal centro del tuo locatore). Punti: 50 a QSO + 1 per ogni grado di differenza di latitudine e di longitudine tra le coordinate scambiate; +100 se il corrispondente è oltre il circolo polare (latitudine ≥ 66°); +300 con la stazione memoriale RAEM. Nessun moltiplicatore: punteggio = somma. Non gestito: ×1,1 per chi opera oltre il circolo polare; MULTI-ONE max 10 cambi banda/ora. Stessa stazione una volta per banda. Cabrillo: CONTEST: RAEM (esempio sul sito); upload su ua9qcq.com entro 14 giorni."
+}

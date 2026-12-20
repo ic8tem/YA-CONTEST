@@ -1,0 +1,87 @@
+{
+ "id": "JARLRTTY",
+ "name": "JARL World Wide RTTY Contest",
+ "cabrillo": "JARL-WW-RTTY",
+ "sponsor": "JARL",
+ "rulesUrl": "https://jarl.org/English/4_Library/A-4-3_Contests/rtty_rules_en.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di ottobre, 00:00 sab – 24:00 dom UTC",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "age",
+    "kind": "number",
+    "label": "Età"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  }
+ ],
+ "callAreaCountries": [
+  "JA",
+  "K",
+  "VE",
+  "VK"
+ ],
+ "mults": [
+  {
+   "id": "mult",
+   "source": "dxccCallArea",
+   "per": "band",
+   "label": "Entità/area",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo RTTY Baudot. Scambio: RST + età dell'operatore (multi-op: età media); si può passare 01 (o 00/99): scrivi l'età in Stazione › Club e numero socio (altrimenti viene inviato il progressivo). Punti: stesso continente (anche stessa entità) 2, altro continente 3; /MM 2 punti e nessun moltiplicatore. Moltiplicatori per banda: entità DXCC escluse JA/W/VE/VK continentali, più ogni area di chiamata JA/W/VE/VK (ultima cifra del prefisso o del suffisso portatile; JA1RL/3 = JA3, VK/JA1YRL = VK0). JD1 Ogasawara Asia, JD1 Minami-Torishima Oceania. Punteggio: punti × moltiplicatori. Cabrillo: CONTEST: JARL-WW-RTTY; log entro 10 giorni su contest.jarl.org/upload-aa."
+}

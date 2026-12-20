@@ -46,6 +46,8 @@ public sealed partial class MainWindow : Window
     readonly List<TextBox> _exch = new();
     readonly TextBlock _info1 = Ui.Text("", 12, true);
     readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
+    readonly TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
+    CancellationTokenSource? _qrzCts;
     readonly UniformGrid _fkeys = new() { Columns = 6 };
     readonly Button[] _fk = new Button[12];
     readonly TextBlock _status = Ui.Text("", 12, false, "YaMuted", true);
@@ -213,6 +215,7 @@ public sealed partial class MainWindow : Window
             Item("Esporta ADIF…", () => _ = Services!.ExportAsync("adif")),
             Item("Esporta EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
             Item("Esporta CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
+            Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
             Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary")),
             new Separator(),
             Item("Importa Cabrillo/ADIF…", () => _ = Services!.ImportAsync()),
@@ -230,7 +233,7 @@ public sealed partial class MainWindow : Window
         {
             Item("Stazione…", () => _ = new StationDialog(_s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Rete (cluster, UDP, punteggio online, Club Log)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio))),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
             Item("Tema chiaro / scuro", ToggleTheme),
@@ -242,7 +245,7 @@ public sealed partial class MainWindow : Window
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
-        help.ItemsSource = new object[] { Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
+        help.ItemsSource = new object[] { Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
         return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
     }
 
@@ -253,7 +256,7 @@ public sealed partial class MainWindow : Window
         row.Children.Add(Labeled("Nominativo", _call));
         row.Children.Add(_exchPanel);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(6, 0, 0, 2) };
-        info.Children.Add(_info1); info.Children.Add(_info2);
+        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3);
         row.Children.Add(info);
         box.Children.Add(row);
         for (int i = 0; i < 12; i++)
@@ -546,6 +549,7 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);
+        _qrzCts?.Cancel(); _qrzCts = null; _info3.Text = "";
         if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; SetBandStatus(null); _map.SetCurrent(0, 0); return; }
         PrefillZones(call);
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
@@ -563,6 +567,22 @@ public sealed partial class MainWindow : Window
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
         var hist = Services?.HistoryFor(call);
         if (hist != null) PrefillFromHistory(hist);
+        if (Services != null && _s.QrzLookup && call.Length >= 3)
+        {
+            // dopo una pausa di scrittura, per non chiedere a QRZ ogni lettera
+            var cts = _qrzCts = new CancellationTokenSource();
+            var svc = Services;
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await Task.Delay(800, cts.Token);
+                    var txt = await svc.QrzInfoAsync(call, cts.Token);
+                    Dispatcher.UIThread.Post(() => { if (!cts.IsCancellationRequested && (_call.Text ?? "").Trim().ToUpperInvariant() == call) _info3.Text = txt; });
+                }
+                catch { }
+            });
+        }
     }
 
     void PrefillFromHistory(IReadOnlyDictionary<string, string> h)

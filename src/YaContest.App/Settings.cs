@@ -81,6 +81,13 @@ public sealed class Settings
     public string ClubLogPassword { get; set; } = "";
     public string ClubLogCallsign { get; set; } = "";   // vuoto = nominativo della stazione
     public string ClubLogApiKey { get; set; } = "";
+    // QRZ.com: ricerca nominativi (abbonamento XML) e logbook QRZ
+    public bool QrzLookup { get; set; }
+    public string QrzUser { get; set; } = "";
+    public string QrzPassword { get; set; } = "";
+    public bool QrzLogbookUpload { get; set; }
+    public bool QrzAllContests { get; set; }
+    public string QrzLogbookKey { get; set; } = "";
 
     // Macro: chiave "CW.F1" → testo
     public Dictionary<string, string> Macros { get; set; } = new();

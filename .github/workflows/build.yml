@@ -105,9 +105,52 @@ jobs:
             Versione di prova di YA-CONTEST. Pacchetti:
             - Windows 10/11 64 bit (win-x64), con DeepCW
             - Windows 7 SP1 e successivi, 32 bit (win7-x86), senza DeepCW
+            - Installer per Windows: YA-CONTEST-<versione>-win-x64-setup.exe e -win7-x86-setup.exe
             - Linux 64 bit (linux-x64)
             - macOS Apple Silicon (osx-arm64) e Intel (osx-x64)
             Da provare con la radio: CAT, PTT, CW, FSK, rotori, audio. Elenco dei contest: docs/CONTEST.md.
           files: |
             publish/*.zip
             publish/*.tar.gz
+
+  installer-windows:
+    runs-on: windows-latest
+    needs: package
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: YA-CONTEST-pacchetti, path: publish }
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Installer (Windows 10/11 64 bit e Windows 7 32 bit)
+        id: inst
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path Directory.Build.props -Pattern '<Version>([^<]+)</Version>').Matches[0].Groups[1].Value
+          "v=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          foreach ($p in @(@{rid='win-x64';arch='x64'}, @{rid='win7-x86';arch='x86'})) {
+            $zip = "publish/YA-CONTEST-$ver-$($p.rid).zip"
+            Expand-Archive $zip -DestinationPath "stage" -Force
+            $src = (Resolve-Path "stage/YA-CONTEST-$ver-$($p.rid)").Path
+            & $iscc "/DAppVersion=$ver" "/DArch=$($p.arch)" "/DRid=$($p.rid)" "/DSrc=$src" installer\YA-CONTEST.iss
+            if ($LASTEXITCODE -ne 0) { throw "ISCC $($p.rid): $LASTEXITCODE" }
+          }
+          Get-ChildItem publish/*-setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YA-CONTEST-installer-windows
+          path: publish/*-setup.exe
+      - name: Rilascio
+        if: >-
+          startsWith(github.ref, 'refs/tags/v') ||
+          (github.event_name == 'push' && contains(github.event.head_commit.message, '[rilascio]')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.rilascio)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.inst.outputs.v) }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: publish/*-setup.exe

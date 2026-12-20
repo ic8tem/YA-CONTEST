@@ -204,10 +204,10 @@ public sealed class NetworkDialog : FormDialog
 {
     readonly Settings _s;
     readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey;
-    readonly TextBox _clPass;
-    readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll;
+    readonly TextBox _clPass, _qUser, _qPass, _qKey;
+    readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll;
     readonly NumericUpDown _wport, _mins;
-    public NetworkDialog(Settings s) : base("Rete", 640, 680)
+    public NetworkDialog(Settings s) : base("Rete", 640, 720)
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
@@ -231,6 +231,13 @@ public sealed class NetworkDialog : FormDialog
         _clPass = Row("Password Club Log", new TextBox { Text = s.ClubLogPassword, PasswordChar = '•' }, "Meglio la «Application Password» creata nelle impostazioni di Club Log.");
         _clCall = Row("Nominativo del log", Tb(s.ClubLogCallsign), "Vuoto = il nominativo della stazione (es. quello della DXpedition).");
         _clKey = Row("Chiave API", Tb(s.ClubLogApiKey), "Club Log dà una chiave per ogni programma, su richiesta al suo helpdesk.");
+        Section("QRZ.com");
+        _qOn = Row("Cerca i nominativi su QRZ", new CheckBox { IsChecked = s.QrzLookup, Content = "Nome, città, locatore e QSL sotto il campo del nominativo" }, "Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. Spento nei contest che vietano le banche dati (WRTC).");
+        _qUser = Row("Utente QRZ", Tb(s.QrzUser));
+        _qPass = Row("Password QRZ", new TextBox { Text = s.QrzPassword, PasswordChar = '•' });
+        _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale nella modalità DXpedition" });
+        _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "Non solo in DXpedition" });
+        _qKey = Row("Chiave API del logbook", Tb(s.QrzLogbookKey), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
     }
     protected override void Apply()
     {
@@ -239,6 +246,8 @@ public sealed class NetworkDialog : FormDialog
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
+        _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";
+        _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim();
         _s.Save();
     }
 }

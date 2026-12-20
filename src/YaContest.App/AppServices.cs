@@ -65,6 +65,9 @@ public sealed partial class AppServices : IDisposable
     ClubLogClient? _clublog;
     readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _clQueue = new();
     CancellationTokenSource? _clCts;
+    QrzClient? _qrz;
+    QrzLogbookClient? _qrzLog;
+    readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _qrzQueue = new();
     volatile string? _scoreXml;
     volatile N1mmRadioInfo _radioSnapshot = new();
     int _ticks;
@@ -104,6 +107,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _wsjtx?.Dispose()); _wsjtx = null;
         Safe(() => _upload?.Dispose()); _upload = null;
         Safe(() => _clCts?.Cancel()); _clCts = null; _clublog = null;
+        Safe(() => _qrz?.Dispose()); _qrz = null; _qrzLog = null;
         Safe(() => _cw?.Dispose()); _cw = null;
         Safe(() => _fsk?.Dispose()); _fsk = null;
         Safe(() => _ptt?.Dispose()); _ptt = null;
@@ -873,6 +877,19 @@ public sealed partial class AppServices : IDisposable
             var ct = _clCts.Token; var cl = _clublog;
             _ = Task.Run(() => ClubLogLoop(cl, ct));
         }
+        // QRZ.com: ricerca del nominativo (dati XML) e invio dei QSO al logbook QRZ
+        if (_s.QrzLookup && _s.QrzUser.Length > 0)
+        {
+            _qrz = new QrzClient { Agent = "YA-CONTEST " + Version };
+            _qrz.SetCredentials(_s.QrzUser, _s.QrzPassword);
+        }
+        if (_s.QrzLogbookUpload && _s.QrzLogbookKey.Length > 0)
+        {
+            _qrzLog = new QrzLogbookClient { ApiKey = _s.QrzLogbookKey };
+            _clCts ??= new CancellationTokenSource();
+            var ct2 = _clCts.Token; var ql = _qrzLog;
+            _ = Task.Run(() => QrzLoop(ql, ct2));
+        }
     }
 
     DateTime _wsjtxSeen;
@@ -976,6 +993,54 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
+    bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.QrzAllContests);
+
+    async Task QrzLoop(QrzLogbookClient ql, CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                if (!_qrzQueue.TryPeek(out var q)) { await Task.Delay(2000, ct); continue; }
+                var r = await ql.InsertAsync(_s.Station, q, false, ct);
+                if (r.IsSuccess) { _qrzQueue.TryDequeue(out _); await Task.Delay(500, ct); continue; }
+                if (r.Status == QrzLogbookStatus.Auth)
+                {
+                    Dispatcher.UIThread.Post(() => _w.Toast("QRZ Logbook: chiave API rifiutata, invii fermati (" + r.Reason + ")"));
+                    return;
+                }
+                if (r.Status == QrzLogbookStatus.Fail) { _qrzQueue.TryDequeue(out _); Diagnostics.Write("QRZ Logbook", new Exception(q.Call + ": " + r.Reason)); continue; }
+                await Task.Delay(TimeSpan.FromMinutes(1), ct);
+            }
+            catch (OperationCanceledException) { return; }
+            catch (Exception ex) { Diagnostics.Write("QRZ Logbook", ex); try { await Task.Delay(TimeSpan.FromMinutes(1), ct); } catch { return; } }
+        }
+    }
+
+    /// <summary>Riga di informazioni da QRZ.com per il nominativo (nome, città, locatore, QSL); vuota se spento o non trovato.</summary>
+    public async Task<string> QrzInfoAsync(string call, CancellationToken ct)
+    {
+        var q = _qrz;
+        if (q == null || call.Length < 3) return "";
+        if (_w.Session?.Def.NoCallDatabases == true) return "";   // WRTC e simili: niente banche dati di nominativi
+        try
+        {
+            var r = await q.LookupAsync(call, ct);
+            if (r == null) return "";
+            var parts = new List<string>();
+            if (r.DisplayName.Length > 0) parts.Add(r.DisplayName);
+            if (r.Addr2.Length > 0) parts.Add(r.Addr2 + (r.State.Length > 0 ? " " + r.State : ""));
+            if (r.Grid.Length > 0) parts.Add(r.Grid);
+            if (r.QslManager.Length > 0 && !r.QslManager.Equals("NONE", StringComparison.OrdinalIgnoreCase)) parts.Add("QSL via " + r.QslManager);
+            if (r.Lotw == true) parts.Add("LoTW");
+            if (r.IsLimited) parts.Add("(dati ridotti: serve l'abbonamento XML di QRZ)");
+            return "QRZ: " + string.Join(" · ", parts);
+        }
+        catch (OperationCanceledException) { throw; }
+        catch (QrzException ex) { return "QRZ: " + ex.Message; }
+        catch { return ""; }
+    }
+
     /// <summary>Tutto il log su Club Log in un file (putlogs.php): primo invio o dopo una lunga assenza di rete.</summary>
     public async Task UploadLogToClubLogAsync()
     {
@@ -998,6 +1063,7 @@ public sealed partial class AppServices : IDisposable
     public void OnQsoLogged(Qso q)
     {
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
+        if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
         try
         {
             if (_n1mm != null && _w.Session != null)
@@ -1129,6 +1195,9 @@ public sealed partial class AppServices : IDisposable
                 case "csv":
                     await SaveText($"{call}_{s.Def.Id}.csv", "CSV", "*.csv", CsvWriter.Write(log));
                     break;
+                case "qsl":
+                    await SaveText($"{call}_{s.Def.Id}_QSL.csv", "Etichette QSL (CSV)", "*.csv", QslLabelWriter.WriteCsv(log, new QslLabelOptions()));
+                    break;
                 case "edi":
                 {
                     var o = new EdiOptions
@@ -1185,6 +1254,79 @@ public sealed partial class AppServices : IDisposable
         sb.AppendLine();
         sb.AppendLine($"Creato con YA-CONTEST {Version} — {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC");
         return sb.ToString();
+    }
+
+    /// <summary>
+    /// File di diagnosi da mandare a chi sviluppa, solo se l'utente lo vuole: errori registrati, informazioni sul
+    /// sistema e impostazioni senza password né chiavi. Niente parte da solo: lo zip si salva dove sceglie l'utente.
+    /// </summary>
+    public async Task CreateDiagnosticReportAsync()
+    {
+        var f = await _w.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = "Salva il file di diagnosi", SuggestedFileName = $"YA-CONTEST-diagnosi-{DateTime.UtcNow:yyyyMMdd-HHmm}.zip", ShowOverwritePrompt = true,
+            FileTypeChoices = new[] { new FilePickerFileType("Zip") { Patterns = new[] { "*.zip" } } },
+        });
+        var path = f?.TryGetLocalPath();
+        if (path == null) return;
+        try
+        {
+            var info = new StringBuilder();
+            void L(string k, Func<object?> v) { try { info.AppendLine($"{k}: {v()}"); } catch (Exception ex) { info.AppendLine($"{k}: ({ex.Message})"); } }
+            L("YA-CONTEST", () => Version);
+            L("Data (UTC)", () => DateTime.UtcNow.ToString("u"));
+            L("Sistema", () => System.Runtime.InteropServices.RuntimeInformation.OSDescription);
+            L("Architettura", () => System.Runtime.InteropServices.RuntimeInformation.OSArchitecture + " / processo " + System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture);
+            L(".NET", () => System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription);
+            L("Processori", () => Environment.ProcessorCount);
+            L("AVX2", () => System.Runtime.Intrinsics.X86.Avx2.IsSupported);
+            L("Memoria del processo (MB)", () => Environment.WorkingSet / 1048576);
+            L("Disegno", () => _s.RenderMode);
+            L("Audio", () => RttyEngine.AudioBackend);
+            L("DeepRTTY", () => RttyEngine.DeepAvailable);
+            L("DeepCW", () => CwAudioDecoder.DeepAvailable ? "sì" : CwAudioDecoder.DeepUnavailableReason);
+            L("Contest", () => _w.Session?.Def.Id ?? "(nessuno)");
+            L("QSO nel log", () => _w.Session?.Log.Count ?? 0);
+            L("Banche dati", () => DataStatus);
+            L("Radio", () => $"{_s.RigType} modello Hamlib {_s.HamlibModel} {_s.RigPort} {_s.RigBaud} baud, PTT {_s.PttMethod}, CW {_s.CwKeyer}");
+            using var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Create);
+            void Add(string name, string text)
+            {
+                var e = zip.CreateEntry(name);
+                using var w = new StreamWriter(e.Open(), new UTF8Encoding(false));
+                w.Write(text);
+            }
+            Add("sistema.txt", info.ToString());
+            foreach (var log in new[] { "errori.log", "errori.log.1" })
+            {
+                var lp = Path.Combine(Diagnostics.Folder, log);
+                if (File.Exists(lp)) Add(log, await File.ReadAllTextAsync(lp));
+            }
+            // impostazioni senza segreti: password, chiavi API, e-mail
+            var node = System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(_s)) as System.Text.Json.Nodes.JsonObject;
+            if (node != null)
+            {
+                Redact(node);
+                Add("impostazioni-senza-password.json", node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            }
+            _w.Toast("File di diagnosi salvato: " + path);
+        }
+        catch (Exception ex) { Diagnostics.Write("Diagnosi", ex); _w.Toast("File di diagnosi non creato: " + ex.Message); }
+    }
+
+    /// <summary>Toglie da un JSON (anche annidato) password, chiavi, e-mail, utenti e indirizzi.</summary>
+    public static void Redact(System.Text.Json.Nodes.JsonNode? n)
+    {
+        if (n is System.Text.Json.Nodes.JsonObject o)
+        {
+            foreach (var k in o.Select(kv => kv.Key).ToList())
+            {
+                if (new[] { "Password", "ApiKey", "LogbookKey", "Secret", "Token", "Email", "QrzUser", "Address" }.Any(w => k.Contains(w, StringComparison.OrdinalIgnoreCase)))
+                    o[k] = o[k] is null ? null : "(tolto)";
+                else Redact(o[k]);
+            }
+        }
+        else if (n is System.Text.Json.Nodes.JsonArray a) foreach (var x in a) Redact(x);
     }
 
     async Task SaveText(string suggested, string typeName, string patterns, string text)

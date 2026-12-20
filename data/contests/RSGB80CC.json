@@ -1,0 +1,95 @@
+{
+ "id": "RSGB80CC",
+ "name": "RSGB 80m Club Championship (CW/SSB/Data)",
+ "cabrillo": "RSGB-80M-CC",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/r80mcc.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "serie di 18 serate (lun/mer/gio) da febbraio a luglio, 6 per modo; feb–mar 20:00–21:30Z, apr–lug 19:00–20:30Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "PSK"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "bandExactMode",
+ "stationTypes": {
+  "UK": {
+   "countries": [
+    "G",
+    "GD",
+    "GI",
+    "GJ",
+    "GM",
+    "GM/s",
+    "GU",
+    "GW"
+   ]
+  },
+  "RSGBHQ": {
+   "callSuffixes": [
+    "G6XX",
+    "GM6XX",
+    "GW6XX",
+    "GI6XX",
+    "GD6XX",
+    "GU6XX",
+    "GJ6XX"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "RSGBHQ"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "UK"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "UK"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "score": "sumPoints",
+ "cabrilloModes": {
+  "PSK": "PS"
+ },
+ "notes": "Regolamento ufficiale RSGB 3.5 MHz Club Championship 2026 (aggiornato il 18 gennaio 2026). Ogni serata è in un solo modo (CW, SSB o Data); date 2026 dal calendario RSGB: SSB 2/2, 26/3, 22/4, 11/5, 25/6, 15/7; Data 11/2, 2/3, 30/4, 20/5, 1/6, 23/7; CW 26/2, 11/3, 13/4, 28/5, 10/6, 6/7. Solo 80 m: CW 3510–3565 (3565–3570 max 15 wpm), SSB 3600–3775, PSK63 3580–3590, RTTY 3590–3620 kHz. Scambio RS(T) + progressivo. 1 punto per QSO; il QSO vale solo se almeno una delle due stazioni è UK&CD. La stazione RSGB G6XX (o varianti regionali GM6XX, GW6XX...) vale 5 punti. Nelle serate Data la stessa stazione vale una volta in PSK63 e una in RTTY. Codici modo Cabrillo: RY, PS, PH, CW. Log Cabrillo RSGB-80M-CC entro le 23:59:59 UTC del giorno dopo. Errori: perdita di un altro punto. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

@@ -1,0 +1,59 @@
+{
+ "id": "RSGBECLIPSECW",
+ "name": "RSGB Eclipse 3.5 MHz CW Contest",
+ "cabrillo": "RSGB-80M-CC",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/r_eclipse_cw.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "mercoledì 12 agosto 2026, 16:30–19:30Z (eclissi)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "contest",
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest"
+  }
+ ],
+ "notes": "Regolamento ufficiale RSGB Eclipse 3.5 MHz CW Contest 2026: 12 agosto 2026, 16:30–19:30 UTC, solo 80 m CW (3510–3565 kHz, 3565–3570 max 15 wpm). Scambio RS(T) + progressivo. 1 punto per QSO con il proprio continente, 3 con altri continenti; ogni stazione una volta sola; punteggio = punti × entità DXCC collegate. Log Cabrillo nel formato RSGB-80M-CC (lo dice il regolamento) entro le 23:59:59 UTC del giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

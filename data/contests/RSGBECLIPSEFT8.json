@@ -1,0 +1,53 @@
+{
+ "id": "RSGBECLIPSEFT8",
+ "name": "RSGB Eclipse FT8 Contest",
+ "cabrillo": "RSGB-FT4",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/r_eclipse_ft8.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "mercoledì 12 agosto 2026, 16:30–19:30Z (eclissi)",
+ "modes": [
+  "FT8"
+ ],
+ "bands": [
+  "40"
+ ],
+ "dupe": "contest",
+ "sent": {
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest"
+  }
+ ],
+ "notes": "Regolamento ufficiale RSGB Eclipse FT8 Contest 2026: 12 agosto 2026, 16:30–19:30 UTC, solo 40 m FT8 (7074 kHz), FT8 standard di WSJT-X 2.6.1 o successivo, NON i formati contest. Scambio: solo rapporto di segnale (né progressivo né locatore). 1 punto per QSO con il proprio continente, 3 con altri continenti; ogni stazione una volta sola; punteggio = punti × entità DXCC collegate. Log ADIF (preferito) o Cabrillo nel formato RSGB-FT4 entro 24 ore. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

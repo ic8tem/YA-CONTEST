@@ -1,0 +1,78 @@
+{
+ "id": "RSGBLOWPOWER",
+ "name": "RSGB International Low Power Contest",
+ "cabrillo": "RSGB-LOW-POWER",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/rqrp.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "domenica di luglio, 09:00–12:00Z e 13:00–16:00Z (2026: 19 luglio)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "LP": {
+   "field": "pwr",
+   "regex": "^(?:[0-9](?:W[0-9]*)?|10(?:W0*)?|W[0-9]+)$"
+  },
+  "PORT": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "powerW"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "pwr",
+    "kind": "text",
+    "label": "Potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "LP&PORT"
+   },
+   "points": 15
+  },
+  {
+   "when": {
+    "his": "LP"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 5
+  }
+ ],
+ "score": "sumPoints",
+ "notes": "Regolamento ufficiale RSGB International Low Power Contest 2026: 19 luglio 2026, 09:00–12:00 e 13:00–16:00 UTC, solo CW: 3510–3580 (consigliati 3540–3560), 7000–7040 (7020–7040), 14000–14060 (14040–14060) kHz. Potenza massima 10 W (sezioni 10 W e 5 W, fisse o portatili; le portatili firmano /P). Scambio: RS(T) + progressivo (continuo su bande e sessioni) + potenza con la W al posto della virgola ('1W', '10W', '1W5'; oltre 10 W 'QRO'): la potenza inviata viene da 'Potenza' delle impostazioni stazione. Punti: 15 con stazioni Low Power (≤10 W) portatili o mobili (/P, /M), 10 con Low Power fisse, 5 con tutte le altre. Ogni stazione una volta per banda. Punteggio = somma dei punti. Log Cabrillo RSGB-LOW-POWER entro le 23:59:59 UTC del quinto giorno dopo. Errori: perdita di altri 10 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

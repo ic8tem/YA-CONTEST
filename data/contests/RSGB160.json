@@ -1,0 +1,106 @@
+{
+ "id": "RSGB160",
+ "name": "RSGB 1.8 MHz Contest",
+ "cabrillo": "RSGB-160",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/r160m.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "1° contest: sabato 14 febbraio 2026 CW+SSB; 2° contest: sabato 21 novembre 2026 solo CW; 20:00–23:00Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "UK": {
+   "countries": [
+    "G",
+    "GD",
+    "GI",
+    "GJ",
+    "GM",
+    "GM/s",
+    "GU",
+    "GW"
+   ]
+  }
+ },
+ "sent": {
+  "UK": [
+   "rst",
+   "serial",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "UK": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "district",
+    "kind": "province",
+    "label": "Distretto",
+    "list": "rsgb_districts"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "district",
+   "label": "Distretto UK",
+   "source": "rcvd:district",
+   "per": "contest",
+   "when": {
+    "his": "UK"
+   },
+   "bonusPoints": 5
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "his": "!UK"
+   },
+   "bonusPoints": 5
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "notes": "Regolamento ufficiale RSGB 2026 (aggiornato il 18 gennaio 2026). Due contest: 14 febbraio (CW e SSB; la stessa stazione vale una volta in CW e una in SSB) e 21 novembre (solo CW), 20:00–23:00 UTC; CW 1810–1850 kHz, SSB 1840–1900 kHz. Scambio: RST + progressivo; le stazioni UK&CD aggiungono il codice di distretto a 2 lettere (elenco rsgb_districts, pagina District Codes RSGB). 2 punti per QSO, anche tra stazioni non UK&CD. Bonus di 5 punti per il primo QSO con ogni distretto UK&CD e con ogni entità DXCC fuori dagli UK&CD, indipendentemente dal modo. Punteggio = punti QSO + bonus. Log Cabrillo RSGB-160 entro le 23:59:59 UTC del giorno dopo. Errori: perdita di altri 2 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

@@ -1,0 +1,133 @@
+# Codici dei distretti UK&CD (2 caratteri) per i contest HF RSGB: scambio delle stazioni UK&CD nei contest 1.8 MHz.
+# Dalla pagina ufficiale "District Codes for HF Contests" http://www.rsgbcc.org/hf/information/District-Codes.shtml
+# (letta il 2026-12-20): 129 codici. Norwich è NK (non più NR).
+code;name
+AB;Aberdeen
+AL;St. Albans
+AN;Antrim
+AR;Armagh
+BA;Bath
+BB;Blackburn
+BD;Bradford
+BH;Bournemouth
+BL;Bolton
+BM;Birmingham
+BN;Brighton
+BR;Bromley
+BS;Bristol
+CA;Carlisle
+CB;Cambridge
+CF;Cardiff
+CH;Chester
+CM;Chelmsford
+CO;Colchester
+CR;Croydon
+CT;Canterbury
+CV;Coventry
+CW;Crewe
+DA;Dartford
+DD;Dundee
+DE;Derby
+DG;Dumfries
+DH;Durham
+DL;Darlington
+DN;Doncaster
+DR;Derry/Londonderry
+DT;Dorchester
+DW;Down
+DY;Dudley
+EC;London EC1-4
+EH;Edinburgh
+EL;London E1-18
+EN;Enfield
+EX;Exeter
+FE;Fermanagh
+FK;Falkirk
+FY;Blackpool
+GL;Gloucester
+GS;Glasgow
+GU;Guildford
+GY;Guernsey
+HA;Harrow
+HD;Huddersfield
+HG;Harrogate
+HP;Hemel Hempstead
+HR;Hereford
+HS;Outer Hebrides
+HU;Hull
+HX;Halifax
+IG;Ilford
+IM;Isle of Man
+IP;Ipswich
+IV;Inverness
+JE;Jersey
+KA;Kilmarnock
+KT;Kingston on Thames
+KW;Orkney Islands
+KY;Kirkcaldy
+LA;Lancaster
+LD;Llandrindod Wells
+LE;Leicester
+LL;Llandudno
+LN;Lincoln
+LP;Liverpool
+LS;Leeds
+LU;Luton
+ME;Medway
+MK;Milton Keynes
+ML;Motherwell
+MR;Manchester
+NE;Newcastle upon Tyne
+NG;Nottingham
+NL;London N1-22
+NN;Northampton
+NP;Newport
+NK;Norwich
+NW;London NW1-11
+OL;Oldham
+OX;Oxford
+PA;Paisley
+PE;Peterborough
+PH;Perth
+PL;Plymouth
+PO;Portsmouth
+PR;Preston
+RG;Reading
+RH;Redhill
+RM;Romford
+SA;Swansea
+SD;Sheffield
+SE;London SE1-28
+SG;Stevenage
+SK;Stockport
+SL;Slough
+SM;Sutton
+SN;Swindon
+SO;Southampton
+SP;Salisbury
+SR;Sunderland
+SS;Southend on Sea
+ST;Stoke on Trent
+SW;London SW1-20
+SY;Shrewsbury
+TA;Taunton
+TD;Tweed
+TF;Telford
+TN;Tonbridge
+TQ;Torquay
+TR;Truro
+TS;Teeside
+TW;Twickenham
+TY;Tyrone
+UB;Uxbridge
+WA;Warrington
+WC;London WC1-2
+WD;Watford
+WF;Wakefield
+WL;London W1-14
+WN;Wigan
+WR;Worcester
+WS;Walsall
+WV;Wolverhampton
+YO;York
+ZE;Shetland Islands

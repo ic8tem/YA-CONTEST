@@ -1,0 +1,95 @@
+{
+ "id": "RSGBSSBFD",
+ "name": "RSGB SSB Field Day",
+ "cabrillo": "RSGB-SSB-FD",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/rnfd.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di settembre, 13:00Z sabato – 13:00Z domenica (2026: 5–6 settembre)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  },
+  "PORT": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "PORT&EU"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "his": "PORT"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "!PORT"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "pointFactors": [],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band"
+  }
+ ],
+ "notes": "Regolamento ufficiale RSGB Field Day 2026 (CW NFD 6–7 giugno 15:00–15:00 UTC su 160–10 m; SSB FD 5–6 settembre 13:00–13:00 UTC su 80–10 m). Scambio RS(T) + progressivo unico per tutte le bande. Ogni stazione una volta per banda. Stazioni portatili (/P; nominativo con /P obbligatorio): 4 punti con portatili o mobili (/P, /M) europee (UK&CD comprese), 6 fuori Europa; 2 con stazioni fisse europee, 3 fuori Europa. Stazioni fisse (nominativo senza /P o /M): punti solo con portatili e mobili (4 Europa, 6 fuori Europa), ma qualunque stazione vale come moltiplicatore. Moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Log Cabrillo entro 5 giorni. Errori: perdita di altri 2 punti. RSGB (annuncio del 4 marzo 2022, nel regolamento 2026): i log delle stazioni della Federazione Russa e della Bielorussia sono trattati come check log; i QSO con loro restano validi per gli altri."
+}

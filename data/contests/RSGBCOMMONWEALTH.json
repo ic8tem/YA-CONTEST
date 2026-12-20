@@ -1,0 +1,272 @@
+{
+ "id": "RSGBCOMMONWEALTH",
+ "name": "RSGB Commonwealth Contest (BERU)",
+ "cabrillo": "RSGB-COMMONWEALTH",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/rcwc.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend di marzo, 10:00Z sabato – 10:00Z domenica (2026: 14–15 marzo)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "UK": {
+   "countries": [
+    "G",
+    "GD",
+    "GI",
+    "GJ",
+    "GM",
+    "GM/s",
+    "GU",
+    "GW"
+   ]
+  },
+  "CW": {
+   "countries": [
+    "3B6",
+    "3B8",
+    "3B9",
+    "3D2",
+    "3D2/c",
+    "3D2/r",
+    "3DA",
+    "4S",
+    "5B",
+    "5H",
+    "5N",
+    "5V",
+    "5W",
+    "5X",
+    "5Z",
+    "6Y",
+    "7P",
+    "7Q",
+    "8P",
+    "8Q",
+    "8R",
+    "9G",
+    "9H",
+    "9J",
+    "9L",
+    "9M2",
+    "9M6",
+    "9V",
+    "9X",
+    "9Y",
+    "A2",
+    "A3",
+    "AP",
+    "C2",
+    "C5",
+    "C6",
+    "C9",
+    "CY0",
+    "CY9",
+    "E5/n",
+    "E5/s",
+    "E6",
+    "G",
+    "GD",
+    "GI",
+    "GJ",
+    "GM",
+    "GM/s",
+    "GU",
+    "GW",
+    "H4",
+    "H40",
+    "J3",
+    "J6",
+    "J7",
+    "J8",
+    "P2",
+    "S2",
+    "S7",
+    "T2",
+    "T30",
+    "T31",
+    "T32",
+    "T33",
+    "TJ",
+    "TR",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V8",
+    "VE",
+    "VK",
+    "VK0H",
+    "VK0M",
+    "VK9C",
+    "VK9L",
+    "VK9M",
+    "VK9N",
+    "VK9W",
+    "VK9X",
+    "VP2E",
+    "VP2M",
+    "VP2V",
+    "VP5",
+    "VP6",
+    "VP6/d",
+    "VP8",
+    "VP8/g",
+    "VP8/h",
+    "VP8/o",
+    "VP8/s",
+    "VP9",
+    "VQ9",
+    "VU",
+    "VU4",
+    "VU7",
+    "YJ",
+    "ZB",
+    "ZC4",
+    "ZD7",
+    "ZD8",
+    "ZD9",
+    "ZF",
+    "ZK3",
+    "ZL",
+    "ZL7",
+    "ZL8",
+    "ZL9",
+    "ZS",
+    "ZS8"
+   ]
+  },
+  "HQ": {
+   "field": "hq",
+   "regex": "^HQ$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "hq",
+    "kind": "text",
+    "label": "HQ",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!CW"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "HQ",
+    "rel": "sameContinentAny"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "HQ"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "his": "!CW"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "UK",
+    "his": "UK"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "sameCommonwealthArea"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 10
+  }
+ ],
+ "mults": [
+  {
+   "id": "area",
+   "label": "Call Area",
+   "source": "commonwealthArea",
+   "per": "band",
+   "when": {
+    "my": "CW&!UK",
+    "his": "CW&!HQ",
+    "rel": "!sameCommonwealthArea"
+   },
+   "bonusPoints": 20,
+   "bonusCount": 3
+  },
+  {
+   "id": "area",
+   "label": "Call Area",
+   "source": "commonwealthArea",
+   "per": "band",
+   "when": {
+    "my": "UK",
+    "his": "CW&!UK&!HQ"
+   },
+   "bonusPoints": 20,
+   "bonusCount": 3
+  },
+  {
+   "id": "hq",
+   "label": "HQ",
+   "source": "call",
+   "per": "band",
+   "when": {
+    "his": "HQ",
+    "my": "CW"
+   },
+   "bonusPoints": 20,
+   "bonusCount": 3
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "notes": "Regolamento ufficiale RSGB Commonwealth Contest 2026: 14–15 marzo 2026, 10:00–10:00 UTC, solo CW su 80, 40, 20, 15, 10 m (sotto 3510 kHz priorità al traffico intercontinentale; su 20 m niente CQ sopra 14060 kHz). Possono partecipare solo le stazioni nelle Commonwealth Call Area (elenco RSGB codes.shtml, aggiornato il 21 novembre 2024): per una stazione fuori dal Commonwealth (es. italiana) tutti i QSO valgono 0. Scambio RST + progressivo; le stazioni HQ aggiungono 'HQ' (campo HQ, da registrare). Punti: 5 con il proprio continente, 10 con un altro continente; 0 con la propria Call Area e tra le Call Area britanniche (G, GD, GI, GJ, GM, GU, GW), salvo le stazioni HQ che valgono sempre. Bonus: 20 punti per ciascuno dei primi tre QSO con ogni Call Area su ogni banda; ogni stazione HQ conta come una Call Area in più. Punteggio = punti + bonus. Call Area: entità DXCC, con Canada (VE1–VE9, VO1, VO2, VY0–VY2), Australia (VK1–VK8), Nuova Zelanda (ZL1–ZL4, ZL6, ZL0) e Sudafrica (ZS1–ZS6, ZS0) divisi per cifra del nominativo. Non distinti: 9M0 Spratly (nel cty.dat fa parte dell'entità Spratly 1S con altri prefissi, quindi esclusa), VP8 Antartide (nel cty.dat va sotto CE9). Le stazioni HQ contano solo come HQ e non anche per la loro Call Area geografica (interpretazione). Gara a squadre e fattore di latitudine non calcolati. Log Cabrillo RSGB-COMMONWEALTH entro 5 giorni. Errori: perdita di altri 5 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

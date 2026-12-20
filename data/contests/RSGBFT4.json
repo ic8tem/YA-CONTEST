@@ -1,0 +1,51 @@
+{
+ "id": "RSGBFT4",
+ "name": "RSGB FT4 Contest Series",
+ "cabrillo": "RSGB-FT4",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/r80m_ft4.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "un lunedì al mese (2026: 19/1, 23/2, 16/3, 27/4, 18/5, 15/6, 27/7, 17/8, 28/9, 26/10, 16/11, 14/12); inverno 20:00–22:00Z, estate 19:00–21:00Z",
+ "modes": [
+  "FT4"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band"
+  }
+ ],
+ "notes": "Regolamento ufficiale RSGB FT4 Contest Series 2026 (pagina r80m_ft4). FT4 standard di WSJT-X 2.6.1 o successivo (o JTDX, MSHV...), NON i formati contest dedicati. Bande 80–10 m (frequenze consigliate 3576, 7047,5, 14080, 21140, 28180 kHz). Scambio: solo rapporto di segnale, niente progressivo. 1 punto per QSO; moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Ogni stazione una volta per banda; anche i QSO tra stazioni non UK&CD valgono. Contano le 9 serate migliori. Log ADIF di WSJT-X o Cabrillo (RSGB-FT4, modo DG) entro 24 ore. Date e orari dal calendario RSGB. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

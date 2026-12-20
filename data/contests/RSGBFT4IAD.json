@@ -1,0 +1,58 @@
+{
+ "id": "RSGBFT4IAD",
+ "name": "RSGB FT4 International Activity Day",
+ "cabrillo": "RSGB-FT4",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/rallband_ft4.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "aprile, 12:00Z sabato – 12:00Z domenica (2026: 11–12 aprile)",
+ "modes": [
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "band"
+  }
+ ],
+ "notes": "Regolamento ufficiale RSGB FT4 International Activity Day 2026 (11–12 aprile, 12:00–12:00 UTC; categorie 12 o 24 ore). FT4 standard di WSJT-X 2.6.1 o successivo, NON i formati contest dedicati. Bande 160–10 m (1843, 3576, 7047,5, 14080, 21140, 28180 kHz). Scambio: solo rapporto di segnale. 1 punto per QSO con il proprio continente, 3 con altri continenti; moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Ogni stazione una volta per banda. Log ADIF di WSJT-X o Cabrillo entro 24 ore; il regolamento rimanda all'esempio Cabrillo della serie FT4 (RSGB-FT4): nome da verificare. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

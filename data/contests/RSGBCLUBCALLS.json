@@ -1,0 +1,98 @@
+{
+ "id": "RSGBCLUBCALLS",
+ "name": "RSGB 1.8 MHz AFS (Club Calls)",
+ "cabrillo": "RSGB-CLUB-CALLS",
+ "sponsor": "RSGB",
+ "rulesUrl": "https://www.rsgbcc.org/hf/rules/2026/rclubcalls.shtml",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "sabato a metà novembre, 20:00–23:00Z (2026: 14 novembre)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "RSGBHQ": {
+   "callSuffixes": [
+    "G6XX",
+    "GM6XX",
+    "GW6XX",
+    "GI6XX",
+    "GD6XX",
+    "GU6XX",
+    "GJ6XX"
+   ]
+  },
+  "CLUBHQ": {
+   "field": "status",
+   "regex": "^(HQ|H)$"
+  },
+  "MEMBER": {
+   "field": "status",
+   "regex": "^(CM|C)$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "status",
+    "kind": "text",
+    "label": "HQ/CM/NC"
+   },
+   {
+    "id": "club",
+    "kind": "text",
+    "label": "Club",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "RSGBHQ"
+   },
+   "points": 53
+  },
+  {
+   "when": {
+    "his": "CLUBHQ"
+   },
+   "points": 28
+  },
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "score": "sumPoints",
+ "notes": "Regolamento ufficiale RSGB 1.8 MHz AFS (Club Calls) 2026: 14 novembre 2026, 20:00–23:00 UTC; CW 1870–1890 kHz, SSB 1892–1990 kHz, potenza massima 32 W. Contest tra i club affiliati RSGB (le stazioni dei club devono essere negli UK&CD). Sezioni: solo SSB o misto SSB+CW; nel misto la stessa stazione vale una volta in SSB e una in CW. Scambio: RS(T) + progressivo + stato ('Club HQ', 'Club Member' o 'No Club'; in CW HQ, CM o NC; N1MM+ registra H, C o N) + sigla del club a 4 lettere per HQ e soci. Scrivere stato e sigla da inviare (es. 'CM NEWB' o 'NC') in 'Club e numero socio'. Punti: 3 per QSO + bonus 5 per ogni socio di club (CM), 25 per ogni stazione HQ di club, 50 per la stazione RSGB HQ (G#6XX o altro nominativo annunciato, da registrare come HQ). I QSO con stazioni che non inviano il log o 'unici' valgono solo i 3 punti (verifica possibile solo in fase di correzione). Log Cabrillo RSGB-CLUB-CALLS entro le 23:59:59 UTC del giorno dopo. Errori: perdita di altri 3 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+}

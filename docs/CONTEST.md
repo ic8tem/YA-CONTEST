@@ -50,6 +50,21 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |
 | `REF-CW` | Championnat de France HF "Coupe du REF" CW | CW | verificate | `REFCW.json` |
 | `REF-SSB` | Championnat de France HF "Coupe du REF" SSB | SSB | verificate | `REFSSB.json` |
+| `RSGB-160` | RSGB 1.8 MHz Contest (febbraio CW/SSB, novembre CW) | CW/SSB | verificate | `RSGB160.json` |
+| `RSGB-80M-CC` | RSGB 80m Club Championship | CW/SSB/RTTY/PSK63 | verificate | `RSGB80CC.json` |
+| `RSGB-80M-AUT` | RSGB 80m Autumn Series | CW/SSB/RTTY/PSK63 | verificate | `RSGB80AUT.json` |
+| `RSGB-AFS-CW` | RSGB AFS 80m-40m CW | CW | verificate | `RSGBAFSCW.json` |
+| `RSGB-AFS-SSB` | RSGB AFS 80m-40m SSB | SSB | verificate | `RSGBAFSSSB.json` |
+| `RSGB-AFS-DATA` (nome da verificare) | RSGB AFS 80m-40m Datamodes | RTTY/PSK63 | verificate | `RSGBAFSDATA.json` |
+| `RSGB-CLUB-CALLS` | RSGB 1.8 MHz AFS (Club Calls) | CW/SSB | verificate | `RSGBCLUBCALLS.json` |
+| `RSGB-COMMONWEALTH` | RSGB Commonwealth Contest (BERU) | CW | verificate | `RSGBCOMMONWEALTH.json` |
+| `RSGB-80M-CC` (lo indica il regolamento) | RSGB Eclipse 3.5 MHz CW | CW | verificate | `RSGBECLIPSECW.json` |
+| `RSGB-FT4` (lo indica il regolamento) | RSGB Eclipse FT8 | FT8 | verificate | `RSGBECLIPSEFT8.json` |
+| `RSGB-FT4` | RSGB FT4 Contest Series | FT4 | verificate | `RSGBFT4.json` |
+| `RSGB-FT4` (nome da verificare) | RSGB FT4 International Activity Day | FT4 | verificate | `RSGBFT4IAD.json` |
+| `RSGB-LOW-POWER` | RSGB International Low Power Contest | CW | verificate | `RSGBLOWPOWER.json` |
+| `RSGB-NFD` | RSGB National Field Day (CW) | CW | verificate | `RSGBNFD.json` |
+| `RSGB-SSB-FD` | RSGB SSB Field Day | SSB | verificate | `RSGBSSBFD.json` |
 | `RSGB-IOTA` | RSGB IOTA Contest | CW/SSB | verificate | `IOTA.json` |
 | `SARTG-RTTY` | SARTG WW RTTY | RTTY | verificate | `SARTGRTTY.json` |
 | `SPDX-RTTY` (nome da verificare) | SP DX RTTY Contest | RTTY | verificate | `SPDXRTTY.json` |

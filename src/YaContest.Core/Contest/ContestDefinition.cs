@@ -20,11 +20,11 @@ public sealed class ContestDefinition
     public string When { get; set; } = "";
     public List<string> Modes { get; set; } = new();
     public List<string> Bands { get; set; } = new();
-    /// <summary>band | bandmode | mode | contest</summary>
+    /// <summary>band | bandmode | bandExactMode (PSK e RTTY distinti) | mode | contest</summary>
     public string Dupe { get; set; } = "band";
     /// <summary>Tipi di stazione usati nelle regole (es. "W/VE", "IT", "RU", "EU", "ISLAND").</summary>
     public Dictionary<string, StationType> StationTypes { get; set; } = new();
-    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year.</summary>
+    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, powerW (RSGB: "1W5", "QRO"), cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year.</summary>
     public Dictionary<string, List<string>> Sent { get; set; } = new() { ["*"] = new() { "rst", "serial" } };
     /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
     public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
@@ -39,7 +39,7 @@ public sealed class ContestDefinition
     public List<MultRule> Mults { get; set; } = new();
     /// <summary>Bonus una tantum (es. IAC: primo QSO con un quadrato italiano).</summary>
     public List<BonusRule> Bonuses { get; set; } = new();
-    /// <summary>pointsTimesMults | sumPoints | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents</summary>
+    /// <summary>pointsTimesMults | sumPoints | pointsPlusBonus (punti + bonus dei moltiplicatori) | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents</summary>
     public string Score { get; set; } = "pointsTimesMults";
     /// <summary>Fattore finale in base alla mia potenza (Stew Perry): "LOW" → 1.5, "QRP" → 3.</summary>
     public Dictionary<string, double> PowerScoreFactor { get; set; } = new();
@@ -111,11 +111,11 @@ public sealed class ExchangeField
 
 public sealed class Condition
 {
-    /// <summary>Tipo della mia stazione (prefisso "!" = non).</summary>
+    /// <summary>Tipo della mia stazione (prefisso "!" = non; "A|B" = oppure; "A&amp;!B" = e).</summary>
     public string? My { get; set; }
     /// <summary>Tipo della stazione corrispondente.</summary>
     public string? His { get; set; }
-    /// <summary>sameCountry | sameContinent | otherContinent | sameCqZone | sameItuZone | naNa | sameIota | any</summary>
+    /// <summary>sameCountry | sameContinent | otherContinent | sameCqZone | sameItuZone | naNa | sameIota | sameCommonwealthArea | any; prefisso "!" = non.</summary>
     public string? Rel { get; set; }
     public List<string>? Band { get; set; }
     public List<string>? Mode { get; set; }
@@ -152,7 +152,7 @@ public sealed class MultRule
 {
     public string Id { get; set; } = "";
     public string Label { get; set; } = "";
-    /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea</summary>
+    /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea | commonwealthArea | call</summary>
     public string Source { get; set; } = "dxcc";
     /// <summary>band | bandmode | mode | contest</summary>
     public string Per { get; set; } = "band";
@@ -163,6 +163,10 @@ public sealed class MultRule
     public List<string> Exclude { get; set; } = new();
     /// <summary>Regex che il valore deve rispettare per contare (es. solo numeri per le zone IARU).</summary>
     public string? Regex { get; set; }
+    /// <summary>Punti bonus per i primi BonusCount QSO con ciascun valore (per banda/modo/contest secondo Per);
+    /// con Score "pointsPlusBonus" il punteggio è punti + bonus (RSGB 1.8 MHz: +5 per ogni distretto e DXCC; Commonwealth: +20 ai primi 3 QSO con ogni Call Area per banda).</summary>
+    public int BonusPoints { get; set; }
+    public int BonusCount { get; set; } = 1;
 }
 
 public sealed class BonusRule

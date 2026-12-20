@@ -20,6 +20,8 @@ public sealed class ScoreResult
     public int Dupes { get; set; }
     public int Qtcs { get; set; }
     public long Points { get; set; }
+    /// <summary>Punti bonus dei moltiplicatori con BonusPoints (RSGB 1.8 MHz, Commonwealth).</summary>
+    public long Bonus { get; set; }
     public double Mults { get; set; }
     public Dictionary<string, int> MultsById { get; } = new();
     public int Continents { get; set; }
@@ -131,7 +133,7 @@ public sealed class ScoringEngine
         if (c.His != null && !TypeMatch(c.His, x.His)) return false;
         if (c.Band != null && !c.Band.Contains(x.Q.Band, StringComparer.OrdinalIgnoreCase)) return false;
         if (c.Mode != null && !c.Mode.Contains(ModeGroup(x.Q.Mode), StringComparer.OrdinalIgnoreCase) && !c.Mode.Contains(x.Q.Mode.ToString(), StringComparer.OrdinalIgnoreCase)) return false;
-        if (c.Rel != null && !Relation(c.Rel, x)) return false;
+        if (c.Rel != null && (c.Rel.StartsWith('!') ? Relation(c.Rel[1..], x) : !Relation(c.Rel, x))) return false;
         if (c.Utc != null && !InUtcRange(c.Utc, x.Q.TimeUtc)) return false;
         return true;
     }
@@ -147,12 +149,18 @@ public sealed class ScoringEngine
 
     static bool TypeMatch(string spec, List<string> types)
     {
+        // "A|B" = A oppure B; "A&!B" = A e non B (l'"e" lega più dell'"oppure")
         foreach (var alt in spec.Split('|'))
         {
-            var s = alt.Trim();
-            bool neg = s.StartsWith('!'); if (neg) s = s[1..];
-            bool has = types.Contains(s, StringComparer.OrdinalIgnoreCase);
-            if (neg ? !has : has) return true;
+            bool all = true;
+            foreach (var part in alt.Split('&'))
+            {
+                var s = part.Trim();
+                bool neg = s.StartsWith('!'); if (neg) s = s[1..];
+                bool has = types.Contains(s, StringComparer.OrdinalIgnoreCase);
+                if (neg ? has : !has) { all = false; break; }
+            }
+            if (all) return true;
         }
         return false;
     }
@@ -171,6 +179,7 @@ public sealed class ScoringEngine
         "sameContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
         "otherContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && !string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
         "naNa" => Me.Continent == "NA" && x.Q.Continent == "NA" && !string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
+        "sameCommonwealthArea" => CommonwealthArea(x.Q.Call, x.Q.Country) is { Length: > 0 } a && a == CommonwealthArea(Me.Call, Me.Country),
         "sameIota" => Field(x, "iota") is { Length: > 0 } io && string.Equals(io, NormIota(Me.IotaRef), StringComparison.OrdinalIgnoreCase),
         _ => false,
     };
@@ -290,6 +299,7 @@ public sealed class ScoringEngine
             case "callArea":
             case "waeCallArea":
                 return CallArea(x);
+            case "commonwealthArea": return CommonwealthArea(x.Q.Call, x.Q.Country);
             default: return "";
         }
     }
@@ -316,8 +326,32 @@ public sealed class ScoringEngine
         return d == default ? c : c + d;
     }
 
+    /// <summary>Commonwealth Call Area (elenco RSGB http://www.rsgbcc.org/hf/information/codes.shtml): di norma l'entità DXCC;
+    /// Canada, Australia, Nuova Zelanda e Sudafrica divisi per cifra (VE1–VE9, VO1, VO2, VY0–VY2, VK1–VK8, ZL1–ZL4, ZL0, ZL6, ZS1–ZS6, ZS0).</summary>
+    public static string CommonwealthArea(string call, string country)
+    {
+        if (string.IsNullOrEmpty(country)) return "";
+        if (country == "GM/s") return "GM";
+        if (country is not ("VE" or "VK" or "ZL" or "ZS")) return country;
+        var c = (call ?? "").ToUpperInvariant();
+        var eff = CtyDat.EffectiveCall(c);
+        char d = default;
+        foreach (var part in c.Split('/').Skip(1)) if (part.Length == 1 && char.IsDigit(part[0])) d = part[0];
+        int i = eff.IndexOfAny("0123456789".ToCharArray());
+        if (d == default) { if (i < 0) return country; d = eff[i]; }
+        if (country == "VE")
+        {
+            var letters = i > 0 ? eff[..i] : "";
+            if (letters is "VO" && d is '1' or '2') return "VO" + d;
+            if (letters is "VY" && d is '0' or '1' or '2') return "VY" + d;
+            return "VE" + d;
+        }
+        return country + d;
+    }
+
     string DupeKey(Qso q) => Def.Dupe switch
     {
+        "bandExactMode" => $"{q.Call}|{q.Band}|{q.Mode}",   // PSK63 e RTTY distinti (RSGB AFS/80m CC Data)
         "bandmode" => $"{q.Call}|{q.Band}|{ModeGroup(q.Mode)}",
         "mode" => $"{q.Call}|{ModeGroup(q.Mode)}",
         "contest" => q.Call,
@@ -344,7 +378,8 @@ public sealed class ScoringEngine
         var continents = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var byBand = new Dictionary<string, BandScore>();
         double weightedMults = 0;
-        long points = 0; int valid = 0;
+        long points = 0, bonusPts = 0; int valid = 0;
+        var bonusCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         foreach (var q in log.OrderBy(q => q.TimeUtc))
         {
             q.NewMults.Clear();
@@ -369,7 +404,13 @@ public sealed class ScoringEngine
             bs.Qsos++; bs.Points += pts;
             foreach (var (r, v) in MultValues(x))
             {
-                if (!mults.Add(MultKey(r, q, v))) continue;
+                var mk = MultKey(r, q, v);
+                if (r.BonusPoints != 0)
+                {
+                    int n = bonusCounts.GetValueOrDefault(mk);
+                    if (n < Math.Max(1, r.BonusCount)) { bonusCounts[mk] = n + 1; bonusPts += r.BonusPoints; }
+                }
+                if (!mults.Add(mk)) continue;
                 q.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
                 double w = r.BandWeight.TryGetValue(q.Band, out var bw) ? bw : r.BandWeight.TryGetValue("*", out var dw) ? dw : 1;
                 weightedMults += w;
@@ -380,6 +421,7 @@ public sealed class ScoringEngine
         }
         res.Qtcs = qtcs?.Count() ?? 0;
         res.Points = points;
+        res.Bonus = bonusPts;
         res.Mults = weightedMults;
         res.Continents = continents.Count;
         res.ByBand.AddRange(byBand.Values.OrderBy(b => Array.FindIndex(Band.All, x => x.Name == b.Band)));
@@ -387,6 +429,7 @@ public sealed class ScoringEngine
         res.Score = Def.Score switch
         {
             "sumPoints" => (long)Math.Round(points * factor),
+            "pointsPlusBonus" => points + bonusPts,
             "qsoPlusQtcTimesMults" => (long)Math.Round((valid + res.Qtcs) * weightedMults),
             "pointsTimesMultsTimesContinents" => (long)Math.Round(points * weightedMults * Math.Max(1, res.Continents)),
             _ => (long)Math.Round(points * (Def.Mults.Count == 0 ? 1 : weightedMults) * factor),
@@ -394,6 +437,7 @@ public sealed class ScoringEngine
         res.Formula = Def.Score switch
         {
             "sumPoints" => factor != 1 ? $"{points} × {factor}" : $"{points}",
+            "pointsPlusBonus" => $"{points} + {bonusPts}",
             "qsoPlusQtcTimesMults" => $"({valid} + {res.Qtcs}) × {weightedMults}",
             "pointsTimesMultsTimesContinents" => $"{points} × {weightedMults} × {res.Continents}",
             _ => Def.Mults.Count == 0 ? $"{points}" : $"{points} × {weightedMults}",
@@ -471,6 +515,7 @@ public sealed class ScoringEngine
                 "asc" => Me.AriAsc.Length > 0 ? Me.AriAsc : Me.Section,
                 "section" or "state" => Me.Section,
                 "power" => Me.PowerW >= 1000 ? "1K" : ((int)Me.PowerW).ToString(),
+                "powerW" => PowerW(Me.PowerW),
                 "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
                 "iota" => Me.IotaRef,
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
@@ -481,6 +526,15 @@ public sealed class ScoringEngine
             });
         }
         return string.Join(" ", parts.Where(p => p.Length > 0));
+    }
+
+    /// <summary>Potenza con la W al posto della virgola (RSGB Low Power: "1W5", "10W"; oltre 10 W "QRO").</summary>
+    public static string PowerW(double w)
+    {
+        if (w > 10) return "QRO";
+        var r = Math.Round(w, 1);
+        int whole = (int)Math.Floor(r); int dec = (int)Math.Round((r - whole) * 10);
+        return dec == 0 ? $"{whole}W" : $"{whole}W{dec}";
     }
 
     public IList<ExchangeField> FieldsFor(string call, string[]? rcvd = null)

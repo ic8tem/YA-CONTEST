@@ -4,7 +4,7 @@
 // MessageBusManagementThread.java); qui solo il protocollo, scritto da zero.
 namespace YaContest.Vhf.Kst;
 
-public enum KstFrameKind { Unknown, LoginStatus, UserList, UserListEnd, UserJoined, UserLeft, UserState, UserUpdate, Locator, Chat, History, KeepAlive }
+public enum KstFrameKind { Unknown, LoginStatus, UserListStart, UserList, UserListEnd, UserJoined, UserLeft, UserState, UserUpdate, Locator, Chat, History, KeepAlive }
 
 public sealed record KstUser(string Call, string Name, string Locator, int State)
 {

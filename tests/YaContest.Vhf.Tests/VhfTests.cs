@@ -174,3 +174,34 @@ public class LinkTests
         Assert.Equal("9A2AA", MainLink.Base("9A/9A2AA/P"));
     }
 }
+
+/// <summary>Righe vere del server ON4KST (telnet 23000), dai casi di prova di NBMODES-IC8TEM.</summary>
+public class KstTelnetTests
+{
+    static readonly DateTime Now = new(2026, 12, 21, 0, 0, 0, DateTimeKind.Utc);
+
+    [Fact]
+    public void Messaggi()
+    {
+        var m = KstTelnetParser.ParseMessage("1056 IC8TEM  Costy> 105515 -3 10.6 1488 &  CQ DM5KM JO43      DL", Now)!;
+        Assert.Equal("IC8TEM", m.Call); Assert.Equal("Costy", m.Name); Assert.False(m.Direct);
+        Assert.StartsWith("105515", m.Text); Assert.Equal(10, m.TimeUtc.Hour); Assert.Equal(56, m.TimeUtc.Minute);
+        var d = KstTelnetParser.ParseMessage("1056Z DM5KM Klaus> (IC8TEM) pse sked 50.280 now", Now)!;
+        Assert.Equal("DM5KM", d.Call); Assert.Equal("IC8TEM", d.To); Assert.True(d.Direct); Assert.EndsWith("pse sked 50.280 now", d.Text);
+        Assert.Equal("hello", KstTelnetParser.ParseMessage("IK7XYZ: hello", Now)!.Text);
+        Assert.Equal("IK7XYZ", KstTelnetParser.ParseMessage("1421 IK7XYZ Ciao a tutti", Now)!.Call);
+        Assert.True(KstTelnetParser.IsPrompt("1056 IC8TEM  50/70 MHz chat>"));
+        Assert.False(KstTelnetParser.IsPrompt("1056 IC8TEM  Costy> 50280:"));
+        Assert.Null(KstTelnetParser.ParseMessage("50/70 MHz.............1", Now));
+        Assert.Null(KstTelnetParser.ParseMessage("Your choice           :", Now));
+    }
+
+    [Fact]
+    public void Utenti()
+    {
+        var u = KstTelnetParser.ParseUser("(G4RGK)          IO91NO Dave")!;
+        Assert.Equal("G4RGK", u.Call); Assert.Equal("IO91NO", u.Locator); Assert.Equal("Dave", u.Name); Assert.True(u.Away);
+        Assert.False(KstTelnetParser.ParseUser("PA2RU            JO32LT René")!.Away);
+        Assert.Null(KstTelnetParser.ParseUser("1056 IC8TEM  Costy> JN70 test"));
+    }
+}

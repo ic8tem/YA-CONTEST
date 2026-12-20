@@ -7,7 +7,7 @@ using System.Text;
 
 namespace YaContest.Vhf.Kst;
 
-public sealed class KstClient : IDisposable
+public sealed class KstClient : IKstClient
 {
     readonly string _host; readonly int _port;
     string _call = "", _password = "", _client = "YA-CONTEST-VHF";

@@ -28,8 +28,7 @@ public sealed class VhfWindow : Window
     readonly VhfSettings _s = VhfSettings.Load();
     readonly MainLink _link = new();
     // YA_KST_SERVER=host:porta solo per le prove con un server finto (mai il server vero durante i test)
-    readonly KstClient _kst = Environment.GetEnvironmentVariable("YA_KST_SERVER") is { Length: > 0 } t && t.Split(':') is [var h, var p] && int.TryParse(p, out var port)
-        ? new KstClient(h, port) : new KstClient();
+    readonly IKstClient _kst;
     readonly AircraftFeed _feed;
     readonly CopernicusDem _dem;
     AirScoutClient? _as;
@@ -58,6 +57,10 @@ public sealed class VhfWindow : Window
         Width = _s.Width; Height = _s.Height; Background = Bg;
         if (_s.X != int.MinValue) Position = new PixelPoint(_s.X, _s.Y);
         _feed = new AircraftFeed(_s);
+        var test = Environment.GetEnvironmentVariable("YA_KST_SERVER") is { Length: > 0 } t && t.Split(':') is [var th, var tp] && int.TryParse(tp, out var tport) ? (th, tport) : ((string, int)?)null;
+        _kst = _s.KstMode == "23001"
+            ? (test is { } a ? new KstClient(a.Item1, a.Item2) : new KstClient())
+            : (test is { } b ? new KstTelnetClient(b.Item1, b.Item2) : new KstTelnetClient());
         _dem = new CopernicusDem(VhfSettings.DemDir, _s.DemGlo30) { AllowDownload = _s.DemDownload };
         _dem.Status += m => Dispatcher.UIThread.Post(() => { _airState = m; UpdateStatus(); });
 
@@ -175,6 +178,7 @@ public sealed class VhfWindow : Window
         {
             case KstFrameKind.UserList or KstFrameKind.UserJoined or KstFrameKind.UserUpdate when f.User != null:
                 _users[f.User.Call] = f.User; if (f.Kind != KstFrameKind.UserList) RenderUsers(); break;
+            case KstFrameKind.UserListStart: _users.Clear(); break;
             case KstFrameKind.UserListEnd: RenderUsers(); break;
             case KstFrameKind.UserLeft: _users.Remove(f.Call); RenderUsers(); break;
             case KstFrameKind.UserState when _users.TryGetValue(f.Call, out var u): _users[f.Call] = u with { State = f.Status }; RenderUsers(); break;

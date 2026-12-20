@@ -13,6 +13,8 @@ public sealed class VhfSettings
     public string KstPassword { get; set; } = "";
     public int KstRoom { get; set; } = 0;            // 0 = automatica dalla banda
     public bool KstAutoConnect { get; set; }
+    /// <summary>"telnet" = porta 23000 come NBMODES-IC8TEM (predefinito); "23001" = protocollo a campi di KST4Contest.</summary>
+    public string KstMode { get; set; } = "telnet";
 
     // aerei: fonti in ordine di prova
     public string VrsUrl { get; set; } = "";

@@ -18,6 +18,7 @@ public sealed class VhfSettingsDialog : Window
         var kCall = T(s.KstCall); var kPwd = T(s.KstPassword, true);
         var rooms = new ComboBox { ItemsSource = new[] { "automatica (dalla banda)" }.Concat(KstProtocol.Rooms.Select(r => $"{r.Id} · {r.Name}")).ToList(), SelectedIndex = Math.Max(0, Array.FindIndex(KstProtocol.Rooms, r => r.Id == s.KstRoom) + 1) };
         var kAuto = new CheckBox { Content = "Collega all'avvio", IsChecked = s.KstAutoConnect };
+        var kMode = new ComboBox { ItemsSource = new[] { "telnet, porta 23000 (come NBMODES-IC8TEM)", "porta 23001 (protocollo a campi, come KST4Contest)" }, SelectedIndex = s.KstMode == "23001" ? 1 : 0 };
         var vUrl = T(s.VrsUrl); var vUser = T(s.VrsUser); var vPwd = T(s.VrsPassword, true);
         var vGeo = new CheckBox { Content = "Quota geometrica (GAlt) se c'è", IsChecked = s.VrsUseGeoAlt };
         var imp = new Button { Content = "Importa il file .feed di AirScout…" };
@@ -51,7 +52,7 @@ public sealed class VhfSettingsDialog : Window
         ok.Click += (_, _) =>
         {
             s.KstCall = (kCall.Text ?? "").Trim().ToUpperInvariant(); s.KstPassword = kPwd.Text ?? "";
-            s.KstRoom = rooms.SelectedIndex <= 0 ? 0 : KstProtocol.Rooms[rooms.SelectedIndex - 1].Id; s.KstAutoConnect = kAuto.IsChecked == true;
+            s.KstRoom = rooms.SelectedIndex <= 0 ? 0 : KstProtocol.Rooms[rooms.SelectedIndex - 1].Id; s.KstAutoConnect = kAuto.IsChecked == true; s.KstMode = kMode.SelectedIndex == 1 ? "23001" : "telnet";
             s.VrsUrl = (vUrl.Text ?? "").Trim(); s.VrsUser = vUser.Text ?? ""; s.VrsPassword = vPwd.Text ?? ""; s.VrsUseGeoAlt = vGeo.IsChecked == true;
             s.AdsbFi = fi.IsChecked == true; s.AirplanesLiveKey = (alKey.Text ?? "").Trim();
             s.OpenSkyClientId = (osId.Text ?? "").Trim(); s.OpenSkyClientSecret = osSecret.Text ?? ""; s.AirPollSeconds = (int)(poll.Value ?? 30);
@@ -69,7 +70,7 @@ public sealed class VhfSettingsDialog : Window
                 new StackPanel { [DockPanel.DockProperty] = Dock.Bottom, Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 10, 0, 0), Children = { ok, cancel } },
                 new ScrollViewer { Content = new StackPanel { Spacing = 6, Children =
                 {
-                    H("Chat ON4KST"), L("Nominativo", kCall), L("Password", kPwd), L("Stanza", rooms), kAuto,
+                    H("Chat ON4KST"), L("Nominativo", kCall), L("Password", kPwd), L("Stanza", rooms), L("Collegamento", kMode), kAuto,
                     new TextBlock { Text = "Serve un account su on4kst.org; la password viaggia in chiaro: usane una solo per la chat.", Opacity = 0.7, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
                     H("Aerei: server VRS (es. il tuo feed di AirScout)"), L("Indirizzo", vUrl), L("Utente", vUser), L("Password", vPwd), vGeo, imp,
                     H("Aerei: altre fonti"), fi, L("Chiave airplanes.live", alKey), L("OpenSky client_id", osId), L("OpenSky client_secret", osSecret), L("Richiesta ogni (s)", poll),

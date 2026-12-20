@@ -1,11 +1,11 @@
 {
  "id": "EARTTY",
  "name": "EA RTTY",
- "cabrillo": "EA-RTTY",
+ "cabrillo": "EARTTY",
  "sponsor": "URE",
  "rulesUrl": "https://concursos.ure.es/en/eartty/bases/",
- "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
- "when": "inizio aprile, 12:00–11:59Z",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (con il Reglamento General de Concursos HF URE)",
+ "when": "primo weekend di aprile, 12:00 sab – 11:59 dom UTC",
  "modes": [
   "RTTY"
  ],
@@ -46,7 +46,8 @@
    {
     "id": "prov",
     "kind": "province",
-    "label": "Provincia EA"
+    "label": "Provincia EA",
+    "list": "ea_prov"
    }
   ],
   "*": [
@@ -94,7 +95,7 @@
    "id": "dxcc",
    "source": "dxcc",
    "per": "band",
-   "label": "Entità"
+   "label": "Entità EADX-100"
   },
   {
    "id": "area",
@@ -113,5 +114,6 @@
    }
   }
  ],
- "dupe": "band"
+ "dupe": "band",
+ "notes": "Nome Cabrillo EARTTY come nell'esempio del regolamento (altri programmi usano EA-RTTY). EA (anche EA6/EA8/EA9) passano RST + provincia, gli altri RST + progressivo da 001. Punti: EA-EA 2, EA-DX 1, DX-DX 1, DX-EA 3. Moltiplicatori per banda: entità EADX-100 (qui DXCC), 52 province EA, aree di chiamata W/VE/JA/VK (il primo W, VE, JA, VK o EA vale doppio). Punteggio: punti × somma dei moltiplicatori di tutte le bande. QSO unici non validi."
 }

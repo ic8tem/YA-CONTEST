@@ -1,0 +1,74 @@
+{
+ "id": "INC",
+ "name": "International Naval Contest (INC)",
+ "cabrillo": "INC",
+ "sponsor": "Club navali a rotazione (2025: ARMI)",
+ "rulesUrl": "https://www.marinefreunde.com/eng/inc.html",
+ "rulesVersion": "edizione 2025 · verificato su marinefreunde.com il 2026-12-20",
+ "when": "secondo weekend di dicembre, sabato 1600Z – domenica 1559Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "NAVAL": {
+   "field": "nr",
+   "regex": "[A-Z]"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Club+nr / Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "NAVAL"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "naval",
+   "source": "call",
+   "per": "contest",
+   "label": "Stazioni Naval",
+   "when": {
+    "his": "NAVAL"
+   }
+  }
+ ],
+ "logFormat": "cabrillo",
+ "notes": "Scambio: soci di club navali RST + sigla del club + numero (es. 599MI300); gli altri RST + progressivo. Sigle: MI ARMI, FN FNARS, GR HNARC, IN INORC, MA MARAC, MF Marinefunker-Runde, CA MFCA, PN NRA, RN RNARS, YO YO-MARC. Soci navali 10 punti, altri 1; ogni socio è un moltiplicatore una sola volta in tutto il contest. Log Cabrillo .cbr (Naval Logger o via e-mail all'organizzatore dell'anno). Nella finestra Stazione, Club e numero socio va scritto come richiesto dall'INC (es. MI300)."
+}

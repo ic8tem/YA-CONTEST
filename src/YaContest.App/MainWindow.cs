@@ -241,7 +241,8 @@ public sealed partial class MainWindow : Window
         var edit = new MenuItem { Header = "Modifica" };
         edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
         var conf = new MenuItem { Header = "Impostazioni" };
-        MenuItem? enterItem = null;
+        MenuItem? enterItem = null, rowsItem = null;
+        string RowsLabel() => $"Righe del log: {(_s.LogVisibleRows > 0 ? $"ultime {_s.LogVisibleRows}" : "tutte")} — cambia";
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
         {
@@ -251,6 +252,13 @@ public sealed partial class MainWindow : Window
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio))),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
+            rowsItem = Item(RowsLabel(), () =>
+            {
+                int[] opts = { 0, 5, 10, 15, 20 };
+                _s.LogVisibleRows = opts[(Array.IndexOf(opts, _s.LogVisibleRows) + 1) % opts.Length];
+                _s.Save(); rowsItem!.Header = RowsLabel(); ApplyLayout(Bounds.Width);
+                if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null);
+            }),
             Item("Tema chiaro / scuro", ToggleTheme),
             new Separator(),
             Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
@@ -310,7 +318,7 @@ public sealed partial class MainWindow : Window
         bool vhf = _session != null && IsLocatorContest(_session.Def);
         bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
         bool qtc = _session?.Def.Qtc?.Enabled == true;
-        var key = $"{lay}|{vhf}|{digital}|{qtc}";
+        var key = $"{lay}|{vhf}|{digital}|{qtc}|{_s.LogVisibleRows}";
         if (key == _layout) return;
         _layout = key;
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
@@ -322,7 +330,7 @@ public sealed partial class MainWindow : Window
         if (lay == "compact")
         {
             _main.ColumnDefinitions = new ColumnDefinitions("*,330");
-            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? "*,190" : "*") };
+            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? LogRowsDef("*,190") : "*") };
             left.Children.Add(_logBox);
             if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
             _main.Children.Add(left);
@@ -337,7 +345,7 @@ public sealed partial class MainWindow : Window
         else if (lay == "medium")
         {
             _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "*,220,400" : "*,290,330");
-            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? "*,220" : "*") };
+            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? LogRowsDef("*,220") : "*") };
             left.Children.Add(_logBox);
             if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
             _main.Children.Add(left);
@@ -354,7 +362,7 @@ public sealed partial class MainWindow : Window
             _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "780,*,330" : "360,*,340");
             var leftCol = vhf ? (Control)_map : _spots;
             _main.Children.Add(leftCol);
-            var center = new Grid { RowDefinitions = new RowDefinitions(digital || qtc ? "*,300" : "*") };
+            var center = new Grid { RowDefinitions = new RowDefinitions(digital || qtc ? LogRowsDef("*,300") : "*") };
             center.Children.Add(_logBox);
             if (digital || qtc)
             {
@@ -472,6 +480,13 @@ public sealed partial class MainWindow : Window
         Col("Pt", "Points", 48);
         Col("Molt.", "Mults", 0);
     }
+
+    /// <summary>
+    /// Log con le sole ultime N righe (Impostazioni › Righe del log): il log prende l'altezza di N righe e il resto va
+    /// al testo ricevuto e alla cascata. 0 = divisione normale.
+    /// </summary>
+    string LogRowsDef(string normal) =>
+        _s.LogVisibleRows > 0 ? $"{34 + _s.LogVisibleRows * 21},*" : normal;
 
     void RefreshRows(ContestSession s, ScoreResult r)
     {

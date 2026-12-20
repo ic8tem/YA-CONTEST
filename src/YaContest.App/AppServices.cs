@@ -934,6 +934,22 @@ public sealed partial class AppServices : IDisposable
                 LanAudioIn += feed;
                 _cwLanFeed = feed;
             }
+            else if (Environment.GetEnvironmentVariable("YA_CW_WAV") is { Length: > 0 } wavPath && File.Exists(wavPath))
+            {
+                // prova senza radio: il file WAV fa da audio della radio, in tempo reale e a ripetizione
+                var d = _cwRx = new CwAudioDecoder(_s.CwPitchHz);
+                var (pcm, rate) = Wav.Read(wavPath);
+                int pos = 0, step = rate / 20;
+                var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+                t.Tick += (_, _) =>
+                {
+                    if (_cwRx != d) { t.Stop(); return; }
+                    var chunk = new float[step];
+                    for (int i = 0; i < step; i++) { chunk[i] = pcm[pos]; pos = (pos + 1) % pcm.Length; }
+                    d.Feed(chunk, step, rate);
+                };
+                t.Start();
+            }
             else _cwRx = CwAudioDecoder.Open(_s.AudioInDevice, 0, _s.CwPitchHz);
             try { _cwRx.UseDeep = _s.CwDeep && CwAudioDecoder.DeepAvailable; } catch (Exception ex) { Diagnostics.Write("DeepCW", ex); }
             // cascata: le righe dello spettro arrivano dal Poll (thread dell'interfaccia)

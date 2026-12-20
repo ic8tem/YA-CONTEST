@@ -47,5 +47,78 @@
  "notes": "Regolamento ufficiale RSGB AFS 80m & 40m 2026 (contest tra i club affiliati RSGB; le stazioni non UK possono partecipare come individuali). AFS CW sabato 3 gennaio, Datamodes domenica 11 gennaio, SSB sabato 17 gennaio 2026, 13:00–17:00 UTC. Frequenze: CW 3510–3565 (3565–3570 max 15 wpm), 7000–7040; SSB 3600–3775, 7060–7200; PSK63 3580–3590, 7040–7045; RTTY 3590–3620, 7045–7060 kHz. Una stazione vale una volta per modo e per banda. Scambio RS(T) + progressivo unico per tutte le bande. 1 punto per QSO valido; punteggio = numero di QSO. Errori: perdita di un altro punto. Log Cabrillo entro le 23:59:59 UTC del giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi. Nella serata Datamodes la stessa stazione vale una volta in PSK63 e una in RTTY per banda; codici modo Cabrillo RY e PS. Il nome Cabrillo RSGB-AFS-DATA non è nella pagina Cabrillo RSGB (che riporta solo RSGB-AFS-CW e RSGB-AFS-SSB): da verificare.",
  "cabrilloModes": {
   "PSK": "PS"
+ },
+ "rules": {
+  "source": "RSGB AFS 80m & 40m Contests 2026, https://www.rsgbcc.org/hf/rules/2026/rafs.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "HP",
+    "label": "Potenza massima di licenza, Datamodes",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "notes": "Tutte le stazioni sono assistite; squadre di club solo dal UK&CD, le altre stazioni come individuali."
+   },
+   {
+    "id": "100W",
+    "label": "100 W, Datamodes",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "10W",
+    "label": "10 W, Datamodes",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "PSK",
+    "minKHz": 3580,
+    "maxKHz": 3590,
+    "forbidden": false,
+    "reason": "RSGB 80 m: PSK63 solo 3580–3590 kHz (tutto il segnale dentro)"
+   },
+   {
+    "band": "80",
+    "mode": "RTTY",
+    "minKHz": 3590,
+    "maxKHz": 3620,
+    "forbidden": false,
+    "reason": "RSGB 80 m: RTTY solo 3590–3620 kHz (tutto il segnale dentro)"
+   },
+   {
+    "band": "40",
+    "mode": "PSK",
+    "minKHz": 7040,
+    "maxKHz": 7045,
+    "forbidden": false,
+    "reason": "RSGB AFS: PSK63 su 40 m solo 7040–7045 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "RTTY",
+    "minKHz": 7045,
+    "maxKHz": 7060,
+    "forbidden": false,
+    "reason": "RSGB AFS: RTTY su 40 m solo 7045–7060 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Cabrillo (il nome per la serata Data non è nella pagina Cabrillo RSGB) entro le 23:59:59 UTC del giorno dopo; scegliere il club AFS dall'elenco del robot. Progressivo unico per le due bande (interlacciato ammesso, mai lo stesso numero a due stazioni)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
  }
 }

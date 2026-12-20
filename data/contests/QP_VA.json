@@ -148,5 +148,110 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: progressivo + contea o città indipendente a 3 lettere (VA), stato/provincia o \"DX\" (gli altri). 1 punto in fonia, 2 in CW e digitale, 3 con i mobili/expedition/rover VA (riconosciuti qui dal suffisso /M, /R o /E del nominativo: il regolamento chiede \"il suffisso appropriato\" senza elencarlo, DA VERIFICARE). Ogni stazione fissa una volta per banda e modo. Fuori VA si lavorano solo stazioni VA; moltiplicatori le 95 contee e 38 città indipendenti, una volta sola. Stazioni VA: contee e città + stati (VA esclusa) + province + entità DXCC. Non modellati: mobili/rover/expedition che cambiano contea (si rilavorano), bonus 100 punti per contea dei mobili VA, moltiplicatore delle contee attivate con 10 stazioni. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: progressivo + contea o città indipendente a 3 lettere (VA), stato/provincia o \"DX\" (gli altri). 1 punto in fonia, 2 in CW e digitale, 3 con i mobili/expedition/rover VA (riconosciuti qui dal suffisso /M, /R o /E del nominativo: il regolamento chiede \"il suffisso appropriato\" senza elencarlo, DA VERIFICARE). Ogni stazione fissa una volta per banda e modo. Fuori VA si lavorano solo stazioni VA; moltiplicatori le 95 contee e 38 città indipendenti, una volta sola. Stazioni VA: contee e città + stati (VA esclusa) + province + entità DXCC. Non modellati: mobili/rover/expedition che cambiano contea (si rilavorano), bonus 100 punti per contea dei mobili VA, moltiplicatore delle contee attivate con 10 stazioni. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2027 Virginia QSO Party Rules (PDF), https://www.qsl.net/sterling/VA_QSO_Party/2027_VQP/2027_VAQP_Rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "VQP: le stazioni fuori dalla Virginia collegano solo stazioni della Virginia"
+   }
+  ],
+  "timing": {
+   "durationHours": 26
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH",
+    "label": "Singolo operatore, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto."
+   },
+   {
+    "id": "SO-LOW",
+    "label": "Singolo operatore, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto."
+   },
+   {
+    "id": "MS-HIGH",
+    "label": "Multi-operatore un trasmettitore, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto."
+   },
+   {
+    "id": "MS-LOW",
+    "label": "Multi-operatore un trasmettitore, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto."
+   },
+   {
+    "id": "MS-QRP",
+    "label": "Multi-operatore un trasmettitore, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto."
+   },
+   {
+    "id": "MM-HIGH",
+    "label": "Multi-operatore multi-trasmettitore, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto. Progressivi indipendenti per trasmettitore ammessi."
+   },
+   {
+    "id": "MM-LOW",
+    "label": "Multi-operatore multi-trasmettitore, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto. Progressivi indipendenti per trasmettitore ammessi."
+   },
+   {
+    "id": "MM-QRP",
+    "label": "Multi-operatore multi-trasmettitore, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Stazione fissa, mobile, expedition o rover (classificate a parte; log separati); multibanda o monobanda; fonia, CW, digitale o misto. Progressivi indipendenti per trasmettitore ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "portale online (vedi www.qsl.net/sterling) o e-mail vqp@verizon.net",
+   "deadlineDays": 24,
+   "format": "cabrillo",
+   "notes": "Entro il 15 aprile (2027); anche per posta a VA QSO Party, Call Box 29, Sterling, VA 20167. Log separati per fissa, expedition, mobile e rover. Due periodi 2027: 20/3 14:00Z – 21/3 04:00Z e 21/3 12:00–24:00Z. Niente WARC, ripetitori né QSO cross-mode; satelliti ammessi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

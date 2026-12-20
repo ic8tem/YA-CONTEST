@@ -130,5 +130,170 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 4 lettere (TX), stato/provincia/regione marittima (fuori TX), prefisso del paese (DX; qui \"I\"). 2 punti in fonia, 3 in CW e digitale; ogni stazione una volta per banda e modo (i digitali sono un solo modo). Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Fuori TX: moltiplicatori le 254 contee, una volta sola. Stazioni TX: stati (TX esclusa, DC = MD) + contee + 13 province + DXCC (esclusi USA, Canada, AK, HI). Non modellati: bonus di 500 punti per ogni mobile TX lavorato in 5 contee diverse, mobili che cambiano contea (si rilavorano), confini di contea (un QSO per contea). Log solo via web su txqp.contesting.com entro due settimane. Nome Cabrillo: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea a 4 lettere (TX), stato/provincia/regione marittima (fuori TX), prefisso del paese (DX; qui \"I\"). 2 punti in fonia, 3 in CW e digitale; ogni stazione una volta per banda e modo (i digitali sono un solo modo). Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Fuori TX: moltiplicatori le 254 contee, una volta sola. Stazioni TX: stati (TX esclusa, DC = MD) + contee + 13 province + DXCC (esclusi USA, Canada, AK, HI). Non modellati: bonus di 500 punti per ogni mobile TX lavorato in 5 contee diverse, mobili che cambiano contea (si rilavorano), confini di contea (un QSO per contea). Log solo via web su txqp.contesting.com entro due settimane. Nome Cabrillo: nome standard WWROF.",
+ "rules": {
+  "source": "Texas QSO Party Rules, https://txqp.net/?page_id=23 (edizione 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "TQP: le stazioni fuori dal Texas fanno punti solo con le stazioni del Texas"
+   }
+  ],
+  "timing": {
+   "durationHours": 18
+  },
+  "categories": [
+   {
+    "id": "TX-SO-LP",
+    "label": "Texas fissa, singolo operatore misto bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150
+   },
+   {
+    "id": "TX-SO-HP",
+    "label": "Texas fissa, singolo operatore misto alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "TX-MO-LP",
+    "label": "Texas fissa, multi-operatore bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 150
+   },
+   {
+    "id": "TX-MO-HP",
+    "label": "Texas fissa, multi-operatore alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH"
+   },
+   {
+    "id": "TX-QRP-SO",
+    "label": "Texas fissa, singolo operatore QRP",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "10 W in fonia, 5 W in CW e negli altri modi."
+   },
+   {
+    "id": "TX-CWO-SO-LP",
+    "label": "Texas fissa, singolo operatore solo CW bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150
+   },
+   {
+    "id": "TX-CWO-SO-HP",
+    "label": "Texas fissa, singolo operatore solo CW alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "TX-PHO-SO-LP",
+    "label": "Texas fissa, singolo operatore solo fonia bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150
+   },
+   {
+    "id": "TX-PHO-SO-HP",
+    "label": "Texas fissa, singolo operatore solo fonia alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "TXM-SO",
+    "label": "Texas mobile, singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "Può essere assistito; nessun limite di potenza del contest. Linee di contea: un QSO per contea."
+   },
+   {
+    "id": "TXM-MO",
+    "label": "Texas mobile, multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Nessun limite di potenza del contest."
+   },
+   {
+    "id": "TXM-SO-CWO",
+    "label": "Texas mobile, singolo operatore solo CW",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Può essere assistito; nessun limite di potenza del contest."
+   },
+   {
+    "id": "TXM-SO-PHO",
+    "label": "Texas mobile, singolo operatore solo fonia",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Può essere assistito; nessun limite di potenza del contest."
+   },
+   {
+    "id": "NTX-SO",
+    "label": "Fuori Texas, singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Nessun limite di potenza del contest."
+   },
+   {
+    "id": "NTX-SO-QRP",
+    "label": "Fuori Texas, singolo operatore QRP",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "10 W in fonia, 5 W in CW e negli altri modi."
+   },
+   {
+    "id": "NTX-SO-CWO",
+    "label": "Fuori Texas, singolo operatore solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Nessun limite di potenza del contest."
+   },
+   {
+    "id": "NTX-SO-PHO",
+    "label": "Fuori Texas, singolo operatore solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "notes": "Nessun limite di potenza del contest."
+   },
+   {
+    "id": "DX-SO",
+    "label": "DX, singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Nessun limite di potenza del contest."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://txqp.contesting.com/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo online (dal 2026 niente e-mail né carta), entro due settimane. I mobili TX mandano un solo log. Due periodi: sabato 14:00–02:00Z e domenica 14:00–20:00Z. Niente 60, 30, 17, 12 m, ripetitori, digipeater, internet; niente QSO tra mobili che viaggiano insieme."
+  }
+ }
 }

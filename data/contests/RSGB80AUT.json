@@ -91,5 +91,94 @@
  "cabrilloModes": {
   "PSK": "PS"
  },
- "notes": "Regolamento ufficiale RSGB 3.5 MHz Autumn Series 2026. Date 2026: SSB 7/9, 22/10, 11/11; CW 16/9, 5/10, 26/11; Data 24/9, 14/10, 2/11. Solo 80 m: CW 3510–3565 (3565–3570 max 15 wpm), SSB 3600–3775, PSK63 3580–3590, RTTY 3590–3620 kHz. Partenza 'Le Mans': vietato trasmettere nei 2 minuti prima dell'inizio (−5 punti). Scambio RS(T) + progressivo. 1 punto per QSO; vale solo se almeno una delle due stazioni è UK&CD; la stazione RSGB G6XX (o varianti regionali) vale 5 punti. Nelle serate Data la stessa stazione vale una volta in PSK63 e una in RTTY. Il moltiplicatore ×2 (licenza Foundation) o ×1,5 (Intermediate) vale solo per il punteggio del club, non per quello individuale: non è calcolato qui. Codici modo Cabrillo: RY, PS, PH, CW. Log Cabrillo RSGB-80M-AUT (formato identico all'80m CC) entro le 23:59:59 UTC del terzo giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB 3.5 MHz Autumn Series 2026. Date 2026: SSB 7/9, 22/10, 11/11; CW 16/9, 5/10, 26/11; Data 24/9, 14/10, 2/11. Solo 80 m: CW 3510–3565 (3565–3570 max 15 wpm), SSB 3600–3775, PSK63 3580–3590, RTTY 3590–3620 kHz. Partenza 'Le Mans': vietato trasmettere nei 2 minuti prima dell'inizio (−5 punti). Scambio RS(T) + progressivo. 1 punto per QSO; vale solo se almeno una delle due stazioni è UK&CD; la stazione RSGB G6XX (o varianti regionali) vale 5 punti. Nelle serate Data la stessa stazione vale una volta in PSK63 e una in RTTY. Il moltiplicatore ×2 (licenza Foundation) o ×1,5 (Intermediate) vale solo per il punteggio del club, non per quello individuale: non è calcolato qui. Codici modo Cabrillo: RY, PS, PH, CW. Log Cabrillo RSGB-80M-AUT (formato identico all'80m CC) entro le 23:59:59 UTC del terzo giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB 3.5 MHz Autumn Series 2026, https://www.rsgbcc.org/hf/rules/2026/rautumn.shtml, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!UK",
+     "his": "!UK"
+    },
+    "reason": "RSGB: il QSO vale solo se almeno una delle due stazioni è UK&CD"
+   }
+  ],
+  "timing": {
+   "durationHours": 1.5
+  },
+  "categories": [
+   {
+    "id": "100W-A",
+    "label": "Sezione 100 W assistita",
+    "assisted": "ASSISTED",
+    "powerMaxW": 100,
+    "notes": "SSB, CW e Data; tutte le multi-operatore sono assistite; nelle serate SSB tutti sono assistiti."
+   },
+   {
+    "id": "10W-A",
+    "label": "Sezione 10 W assistita",
+    "assisted": "ASSISTED",
+    "powerMaxW": 10,
+    "notes": "SSB, CW e Data."
+   },
+   {
+    "id": "100W-U",
+    "label": "Sezione 100 W non assistita",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 100,
+    "notes": "Solo CW e Data. In Data un decodificatore multicanale rende assistiti."
+   },
+   {
+    "id": "10W-U",
+    "label": "Sezione 10 W non assistita",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 10,
+    "notes": "Solo CW e Data."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3570,
+    "forbidden": false,
+    "reason": "RSGB 80 m: CW solo 3510–3570 kHz (3565–3570 al massimo 15 wpm)"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3600,
+    "maxKHz": 3775,
+    "forbidden": false,
+    "reason": "RSGB 80 m: SSB solo 3600–3775 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "PSK",
+    "minKHz": 3580,
+    "maxKHz": 3590,
+    "forbidden": false,
+    "reason": "RSGB 80 m: PSK63 solo 3580–3590 kHz (tutto il segnale dentro)"
+   },
+   {
+    "band": "80",
+    "mode": "RTTY",
+    "minKHz": 3590,
+    "maxKHz": 3620,
+    "forbidden": false,
+    "reason": "RSGB 80 m: RTTY solo 3590–3620 kHz (tutto il segnale dentro)"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 3,
+   "format": "cabrillo",
+   "notes": "Cabrillo (formato dell'80m CC) entro le 23:59:59 UTC del terzo giorno dopo. Partenza 'Le Mans': vietato trasmettere nei 2 minuti prima dell'inizio (−5 punti). Codici modo: RY, PS (PK, PM), PH, CW."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

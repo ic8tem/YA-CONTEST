@@ -126,5 +126,100 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + regione amministrativa a 3 lettere (VE2), provincia, stato o \"DX\" (gli altri). 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo. Fuori dal Québec si lavorano solo stazioni VE2. Moltiplicatori per banda: le 17 regioni per tutti; le stazioni VE2 anche province, stati e 1 DX per banda. Dal 2026 nessuna stazione bonus. Non modellati: mobili che cambiano regione (si rilavorano), confini di regione, bonus 300 punti per regione dei mobili. Log Cabrillo entro 14 giorni. Nome Cabrillo non indicato (sigla QCQP): QC-QSO-PARTY, DA VERIFICARE."
+ "notes": "Scambio: rapporto + regione amministrativa a 3 lettere (VE2), provincia, stato o \"DX\" (gli altri). 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo. Fuori dal Québec si lavorano solo stazioni VE2. Moltiplicatori per banda: le 17 regioni per tutti; le stazioni VE2 anche province, stati e 1 DX per banda. Dal 2026 nessuna stazione bonus. Non modellati: mobili che cambiano regione (si rilavorano), confini di regione, bonus 300 punti per regione dei mobili. Log Cabrillo entro 14 giorni. Nome Cabrillo non indicato (sigla QCQP): QC-QSO-PARTY, DA VERIFICARE.",
+ "rules": {
+  "source": "Rules Quebec QSO Party (edizione 2026), https://quebecqsoparty.org/rules-quebec-qso-party/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "QCQP: le stazioni fuori dal Québec fanno punti solo con le stazioni VE2"
+   }
+  ],
+  "timing": {
+   "durationHours": 11
+  },
+  "categories": [
+   {
+    "id": "MULTI-OP",
+    "label": "Multi-operatore, modo misto, ogni potenza",
+    "operator": "MULTI-OP",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Singolo operatore misto QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-LP-MIXED",
+    "label": "Singolo operatore misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-HP-MIXED",
+    "label": "Singolo operatore misto alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-LP-SSB",
+    "label": "Singolo operatore solo fonia bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-HP-SSB",
+    "label": "Singolo operatore solo fonia alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "SO-LP-CW",
+    "label": "Singolo operatore solo CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-HP-CW",
+    "label": "Singolo operatore solo CW alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "notes": "Si sposta tra regioni amministrative del Québec; sul confine tra regioni un QSO e uno scambio completo per regione."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://quebecqsoparty.org/soumission-qso-qso-download/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo entro 14 giorni (2026: 3 maggio 23:59 UTC); in ritardo = checklog. 80–2 m senza WARC, niente ripetitori; tutta la stazione entro un diametro di 500 m; operazione remota ammessa nelle categorie fisse; spotting e self-spotting ammessi."
+  }
+ }
 }

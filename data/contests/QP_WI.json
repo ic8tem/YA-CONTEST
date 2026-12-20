@@ -147,5 +147,73 @@
   "LOW": 1.5
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: contea a 3 lettere (WI), stato/provincia/paese (\"DX\" nel formato Cabrillo del WIQP); niente RST. 1 punto in fonia, 2 in CW e digitale (RTTY, PSK, Olivia, Hell; niente FT8/FT4); ogni stazione una volta per banda e modo, un solo modo digitale per banda. Fuori WI si lavorano solo stazioni WI; moltiplicatori le 72 contee, una volta sola. Stazioni WI: contee + 50 stati (WI compreso, con la prima contea) + 13 province; i DX valgono solo punti. Fattore di potenza: ×2 sotto 5 W, ×1,5 fino a 100 W. Bonus 100 punti per ogni QSO con W9FK per banda e modo sotto i 50 MHz. Non modellati: mobili/portatili che cambiano contea, bonus 500 punti per contea dei mobili WI. Log entro due settimane a wiqp-logs@warac.org."
+ "notes": "Scambio: contea a 3 lettere (WI), stato/provincia/paese (\"DX\" nel formato Cabrillo del WIQP); niente RST. 1 punto in fonia, 2 in CW e digitale (RTTY, PSK, Olivia, Hell; niente FT8/FT4); ogni stazione una volta per banda e modo, un solo modo digitale per banda. Fuori WI si lavorano solo stazioni WI; moltiplicatori le 72 contee, una volta sola. Stazioni WI: contee + 50 stati (WI compreso, con la prima contea) + 13 province; i DX valgono solo punti. Fattore di potenza: ×2 sotto 5 W, ×1,5 fino a 100 W. Bonus 100 punti per ogni QSO con W9FK per banda e modo sotto i 50 MHz. Non modellati: mobili/portatili che cambiano contea, bonus 500 punti per contea dei mobili WI. Log entro due settimane a wiqp-logs@warac.org.",
+ "rules": {
+  "source": "2026 Wisconsin QSO Party Rules, https://warac.org/wqp/wiqp_rules.htm, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "WIQP: le stazioni fuori dal Wisconsin possono collegare solo stazioni del Wisconsin"
+   }
+  ],
+  "timing": {
+   "durationHours": 7
+  },
+  "categories": [
+   {
+    "id": "SOF",
+    "label": "Singolo operatore fissa",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE"
+   },
+   {
+    "id": "SOM",
+    "label": "Singolo operatore mobile",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "L'autista può guidare e navigare, ogni altro aiuto rende multi-op. Niente soste sulle linee di contea."
+   },
+   {
+    "id": "SOR",
+    "label": "Singolo operatore rookie",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Nessuna partecipazione precedente fuori da Rookie; al massimo due volte, in anni consecutivi."
+   },
+   {
+    "id": "MOF",
+    "label": "Multi-operatore fissa",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE"
+   },
+   {
+    "id": "MOM",
+    "label": "Multi-operatore mobile",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE"
+   },
+   {
+    "id": "MMF",
+    "label": "Multi-trasmettitore multi-operatore fissa",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED"
+   },
+   {
+    "id": "MMM",
+    "label": "Multi-trasmettitore multi-operatore mobile",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "wiqp-logs@warac.org",
+   "deadlineDays": 13,
+   "format": "cabrillo",
+   "notes": "Entro il 29 marzo (2026). Log scritti a mano solo fino a 50 QSO, con l'Entry Form (posta: Wisconsin QSO Party, WARAC, PO Box 511381, New Berlin, WI 53151); niente stampe di log al computer. Potenza: QRP sotto 5 W ×2, 5–100 W ×1,5, oltre 100 W ×1. Niente FT8/FT4 né ripetitori; operazione remota = portatile preesistente."
+  }
+ }
 }

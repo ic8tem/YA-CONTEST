@@ -143,5 +143,554 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea a 4 lettere (SD), stato/provincia/paese DXCC (gli altri; qui \"I\"); in digitale lo scambio standard FT (quadrato). 1 punto in fonia e digitale, 2 in CW; ogni stazione una volta per banda e modo, 160 m – 70 cm senza WARC, niente ripetitori. Moltiplicatori una volta sola: fuori SD le 66 contee; stazioni SD contee + stati + province + DXCC. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con W0OJY. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori SD non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: moltiplicatori a quadrati per i QSO digitali (\"Digital contacts multiply qso points by grids\"), mobili/rover che cambiano contea, linee di contea (più QSO). Log Cabrillo a w0ej@arrl.net entro le 13:00Z del 23 ottobre 2027. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: rapporto + contea a 4 lettere (SD), stato/provincia/paese DXCC (gli altri; qui \"I\"); in digitale lo scambio standard FT (quadrato). 1 punto in fonia e digitale, 2 in CW; ogni stazione una volta per banda e modo, 160 m – 70 cm senza WARC, niente ripetitori. Moltiplicatori una volta sola: fuori SD le 66 contee; stazioni SD contee + stati + province + DXCC. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con W0OJY. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori SD non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: moltiplicatori a quadrati per i QSO digitali (\"Digital contacts multiply qso points by grids\"), mobili/rover che cambiano contea, linee di contea (più QSO). Log Cabrillo a w0ej@arrl.net entro le 13:00Z del 23 ottobre 2027. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "South Dakota QSO Party, pagina ufficiale https://pdarc.org/sd-qso-party (edizione 9–10 ottobre 2027; letta con WebFetch perché il sito non risponde al container), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "SDQP: le stazioni fuori dal Sud Dakota collegano le stazioni del Sud Dakota"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "IN-SO-CW-HIGH",
+    "label": "Sud Dakota, singolo operatore fissa, CW, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-CW-LOW",
+    "label": "Sud Dakota, singolo operatore fissa, CW, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-CW-QRP",
+    "label": "Sud Dakota, singolo operatore fissa, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-PH-HIGH",
+    "label": "Sud Dakota, singolo operatore fissa, fonia, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-PH-LOW",
+    "label": "Sud Dakota, singolo operatore fissa, fonia, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-PH-QRP",
+    "label": "Sud Dakota, singolo operatore fissa, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-DIG-HIGH",
+    "label": "Sud Dakota, singolo operatore fissa, digitale, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-DIG-LOW",
+    "label": "Sud Dakota, singolo operatore fissa, digitale, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-DIG-QRP",
+    "label": "Sud Dakota, singolo operatore fissa, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-MIXED-HIGH",
+    "label": "Sud Dakota, singolo operatore fissa, misto, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-MIXED-LOW",
+    "label": "Sud Dakota, singolo operatore fissa, misto, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-MIXED-QRP",
+    "label": "Sud Dakota, singolo operatore fissa, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-CW-HIGH",
+    "label": "Sud Dakota, multi-operatore fissa, CW, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-CW-LOW",
+    "label": "Sud Dakota, multi-operatore fissa, CW, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-CW-QRP",
+    "label": "Sud Dakota, multi-operatore fissa, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-PH-HIGH",
+    "label": "Sud Dakota, multi-operatore fissa, fonia, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-PH-LOW",
+    "label": "Sud Dakota, multi-operatore fissa, fonia, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-PH-QRP",
+    "label": "Sud Dakota, multi-operatore fissa, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-DIG-HIGH",
+    "label": "Sud Dakota, multi-operatore fissa, digitale, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-DIG-LOW",
+    "label": "Sud Dakota, multi-operatore fissa, digitale, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-DIG-QRP",
+    "label": "Sud Dakota, multi-operatore fissa, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-MIXED-HIGH",
+    "label": "Sud Dakota, multi-operatore fissa, misto, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-MIXED-LOW",
+    "label": "Sud Dakota, multi-operatore fissa, misto, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "IN-MO-MIXED-QRP",
+    "label": "Sud Dakota, multi-operatore fissa, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-ROVER-SO-CW-HIGH",
+    "label": "Sud Dakota, singolo operatore rover/portatile, CW, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-CW-LOW",
+    "label": "Sud Dakota, singolo operatore rover/portatile, CW, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-CW-QRP",
+    "label": "Sud Dakota, singolo operatore rover/portatile, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-PH-HIGH",
+    "label": "Sud Dakota, singolo operatore rover/portatile, fonia, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-PH-LOW",
+    "label": "Sud Dakota, singolo operatore rover/portatile, fonia, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-PH-QRP",
+    "label": "Sud Dakota, singolo operatore rover/portatile, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-DIG-HIGH",
+    "label": "Sud Dakota, singolo operatore rover/portatile, digitale, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-DIG-LOW",
+    "label": "Sud Dakota, singolo operatore rover/portatile, digitale, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-DIG-QRP",
+    "label": "Sud Dakota, singolo operatore rover/portatile, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-MIXED-HIGH",
+    "label": "Sud Dakota, singolo operatore rover/portatile, misto, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-MIXED-LOW",
+    "label": "Sud Dakota, singolo operatore rover/portatile, misto, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-SO-MIXED-QRP",
+    "label": "Sud Dakota, singolo operatore rover/portatile, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-CW-HIGH",
+    "label": "Sud Dakota, multi-operatore rover/portatile, CW, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-CW-LOW",
+    "label": "Sud Dakota, multi-operatore rover/portatile, CW, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-CW-QRP",
+    "label": "Sud Dakota, multi-operatore rover/portatile, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-PH-HIGH",
+    "label": "Sud Dakota, multi-operatore rover/portatile, fonia, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-PH-LOW",
+    "label": "Sud Dakota, multi-operatore rover/portatile, fonia, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-PH-QRP",
+    "label": "Sud Dakota, multi-operatore rover/portatile, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-DIG-HIGH",
+    "label": "Sud Dakota, multi-operatore rover/portatile, digitale, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-DIG-LOW",
+    "label": "Sud Dakota, multi-operatore rover/portatile, digitale, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-DIG-QRP",
+    "label": "Sud Dakota, multi-operatore rover/portatile, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-MIXED-HIGH",
+    "label": "Sud Dakota, multi-operatore rover/portatile, misto, alta potenza (>150 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-MIXED-LOW",
+    "label": "Sud Dakota, multi-operatore rover/portatile, misto, bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "IN-ROVER-MO-MIXED-QRP",
+    "label": "Sud Dakota, multi-operatore rover/portatile, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Ogni cambio di contea vale come nuovo QSO; sulle linee di contea un QSO per contea."
+   },
+   {
+    "id": "OUT-SO-CW-HIGH",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, CW, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-CW-LOW",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, CW, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-CW-QRP",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-PH-HIGH",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, fonia, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-PH-LOW",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, fonia, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-PH-QRP",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-DIG-HIGH",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, digitale, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-DIG-LOW",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, digitale, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-DIG-QRP",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-MIXED-HIGH",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, misto, alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-MIXED-LOW",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, misto, bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-MIXED-QRP",
+    "label": "Fuori Sud Dakota, singolo operatore fissa, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "DX-SO",
+    "label": "DX, singolo operatore, qualsiasi modo (CW/fonia) e potenza",
+    "operator": "SINGLE-OP"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "w0ej@arrl.net",
+   "deadlineDays": 12,
+   "format": "cabrillo",
+   "notes": "Cabrillo con nominativo e punteggio dichiarato, entro le 13:00Z del 23 ottobre 2027 (in ritardo non si conteggia). Log cartacei sconsigliati: W0EJ, William R. Nixon, 30902 Niles School RD, Springfield, SD 57062, USA. Più operatori con lo stesso nominativo: un solo log combinato."
+  }
+ }
 }

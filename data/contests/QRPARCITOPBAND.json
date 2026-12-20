@@ -105,5 +105,59 @@
   "QRP": 7
  },
  "logFormat": "adif",
- "notes": "Solo 160 m, CW, SSB o misto. Scambio: RS(T), stato/provincia/paese (le stazioni fuori da USA e Canada mettono il proprio paese in Sezione) e numero socio QRP ARCI (in \"Club e numero socio\"); chi non è socio passa la potenza (scrivila con la W, es. 5W). Punti: 5 con un socio, 4 con un non socio di un altro continente, 2 con un non socio dello stesso continente. Nella categoria Mixed la stessa stazione si lavora una volta in CW e una in SSB, e gli SPC contano separatamente per modo (come fa il programma); chi partecipa in un solo modo registra solo quello. Moltiplicatore di potenza CW: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20; SSB: oltre 10 W ×1, oltre 2–10 W ×7, oltre 500 mW–2 W ×10, oltre 100–500 mW ×15, 100 mW o meno ×20. Il programma applica ×7 con potenza impostata fino a 5 W; gli altri fattori (anche ×7 in SSB tra 5 e 10 W) vanno applicati a mano. Punteggio = punti × SPC × moltiplicatore di potenza. Categorie SSB, CW o Mixed; antenne A1 o A2. 1830–1835 kHz solo per QSO intercontinentali. Nessun log Cabrillo: punteggio sull'autolog di qrpcontest.com entro il 19 dicembre."
+ "notes": "Solo 160 m, CW, SSB o misto. Scambio: RS(T), stato/provincia/paese (le stazioni fuori da USA e Canada mettono il proprio paese in Sezione) e numero socio QRP ARCI (in \"Club e numero socio\"); chi non è socio passa la potenza (scrivila con la W, es. 5W). Punti: 5 con un socio, 4 con un non socio di un altro continente, 2 con un non socio dello stesso continente. Nella categoria Mixed la stessa stazione si lavora una volta in CW e una in SSB, e gli SPC contano separatamente per modo (come fa il programma); chi partecipa in un solo modo registra solo quello. Moltiplicatore di potenza CW: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20; SSB: oltre 10 W ×1, oltre 2–10 W ×7, oltre 500 mW–2 W ×10, oltre 100–500 mW ×15, 100 mW o meno ×20. Il programma applica ×7 con potenza impostata fino a 5 W; gli altri fattori (anche ×7 in SSB tra 5 e 10 W) vanno applicati a mano. Punteggio = punti × SPC × moltiplicatore di potenza. Categorie SSB, CW o Mixed; antenne A1 o A2. 1830–1835 kHz solo per QSO intercontinentali. Nessun log Cabrillo: punteggio sull'autolog di qrpcontest.com entro il 19 dicembre.",
+ "rules": {
+  "source": "QRP ARCI Top Band Sprint edizione 2025, https://qrparci.org/topbandsprint/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "SSB",
+    "label": "SSB",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Moltiplicatore di potenza CW: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20; SSB: oltre 10 W ×1, oltre 2–10 W ×7, oltre 500 mW–2 W ×10, oltre 100–500 mW ×15, 100 mW o meno ×20."
+   },
+   {
+    "id": "CW",
+    "label": "CW",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza CW: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20; SSB: oltre 10 W ×1, oltre 2–10 W ×7, oltre 500 mW–2 W ×10, oltre 100–500 mW ×15, 100 mW o meno ×20."
+   },
+   {
+    "id": "MIXED",
+    "label": "Misto",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Moltiplicatore di potenza CW: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20; SSB: oltre 10 W ×1, oltre 2–10 W ×7, oltre 500 mW–2 W ×10, oltre 100–500 mW ×15, 100 mW o meno ×20. Nel misto la stessa stazione vale una volta in CW e una in SSB, anche per gli SPC."
+   },
+   {
+    "id": "A1",
+    "label": "Antenna a un solo elemento (A1)",
+    "notes": "Dipolo, V invertita, loop o verticale (radiali liberi)."
+   },
+   {
+    "id": "A2",
+    "label": "Antenna a più elementi (A2)",
+    "notes": "Beam, schiere di verticali o antenne con elementi riflettori/direttori."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "minKHz": 1830,
+    "maxKHz": 1835,
+    "forbidden": true,
+    "reason": "QRP ARCI Top Band: 1830–1835 kHz solo per QSO intercontinentali"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.qrpcontest.com",
+   "format": "other",
+   "notes": "Punteggio sull'autolog di qrpcontest.com entro il 19 dicembre; nessun file Cabrillo richiesto."
+  }
+ }
 }

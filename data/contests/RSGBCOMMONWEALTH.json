@@ -268,5 +268,102 @@
   }
  ],
  "score": "pointsPlusBonus",
- "notes": "Regolamento ufficiale RSGB Commonwealth Contest 2026: 14–15 marzo 2026, 10:00–10:00 UTC, solo CW su 80, 40, 20, 15, 10 m (sotto 3510 kHz priorità al traffico intercontinentale; su 20 m niente CQ sopra 14060 kHz). Possono partecipare solo le stazioni nelle Commonwealth Call Area (elenco RSGB codes.shtml, aggiornato il 21 novembre 2024): per una stazione fuori dal Commonwealth (es. italiana) tutti i QSO valgono 0. Scambio RST + progressivo; le stazioni HQ aggiungono 'HQ' (campo HQ, da registrare). Punti: 5 con il proprio continente, 10 con un altro continente; 0 con la propria Call Area e tra le Call Area britanniche (G, GD, GI, GJ, GM, GU, GW), salvo le stazioni HQ che valgono sempre. Bonus: 20 punti per ciascuno dei primi tre QSO con ogni Call Area su ogni banda; ogni stazione HQ conta come una Call Area in più. Punteggio = punti + bonus. Call Area: entità DXCC, con Canada (VE1–VE9, VO1, VO2, VY0–VY2), Australia (VK1–VK8), Nuova Zelanda (ZL1–ZL4, ZL6, ZL0) e Sudafrica (ZS1–ZS6, ZS0) divisi per cifra del nominativo. Non distinti: 9M0 Spratly (nel cty.dat fa parte dell'entità Spratly 1S con altri prefissi, quindi esclusa), VP8 Antartide (nel cty.dat va sotto CE9). Le stazioni HQ contano solo come HQ e non anche per la loro Call Area geografica (interpretazione). Gara a squadre e fattore di latitudine non calcolati. Log Cabrillo RSGB-COMMONWEALTH entro 5 giorni. Errori: perdita di altri 5 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB Commonwealth Contest 2026: 14–15 marzo 2026, 10:00–10:00 UTC, solo CW su 80, 40, 20, 15, 10 m (sotto 3510 kHz priorità al traffico intercontinentale; su 20 m niente CQ sopra 14060 kHz). Possono partecipare solo le stazioni nelle Commonwealth Call Area (elenco RSGB codes.shtml, aggiornato il 21 novembre 2024): per una stazione fuori dal Commonwealth (es. italiana) tutti i QSO valgono 0. Scambio RST + progressivo; le stazioni HQ aggiungono 'HQ' (campo HQ, da registrare). Punti: 5 con il proprio continente, 10 con un altro continente; 0 con la propria Call Area e tra le Call Area britanniche (G, GD, GI, GJ, GM, GU, GW), salvo le stazioni HQ che valgono sempre. Bonus: 20 punti per ciascuno dei primi tre QSO con ogni Call Area su ogni banda; ogni stazione HQ conta come una Call Area in più. Punteggio = punti + bonus. Call Area: entità DXCC, con Canada (VE1–VE9, VO1, VO2, VY0–VY2), Australia (VK1–VK8), Nuova Zelanda (ZL1–ZL4, ZL6, ZL0) e Sudafrica (ZS1–ZS6, ZS0) divisi per cifra del nominativo. Non distinti: 9M0 Spratly (nel cty.dat fa parte dell'entità Spratly 1S con altri prefissi, quindi esclusa), VP8 Antartide (nel cty.dat va sotto CE9). Le stazioni HQ contano solo come HQ e non anche per la loro Call Area geografica (interpretazione). Gara a squadre e fattore di latitudine non calcolati. Log Cabrillo RSGB-COMMONWEALTH entro 5 giorni. Errori: perdita di altri 5 punti. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB Commonwealth Contest 2026 (agg. 08-03-2026), https://www.rsgbcc.org/hf/rules/2026/rcwc.shtml, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!CW"
+    },
+    "reason": "Commonwealth Contest: partecipano solo le stazioni delle Commonwealth Call Area"
+   },
+   {
+    "when": {
+     "his": "!CW&!HQ"
+    },
+    "reason": "Commonwealth Contest: valgono solo i QSO con stazioni delle Commonwealth Call Area"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "HP-SOU",
+    "label": "Alta potenza, singolo operatore non assistito",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "mode": "CW",
+    "minOffTimeMinutes": 60,
+    "notes": "12 o 24 ore; nella 12 ore le pause devono essere di almeno 60 minuti."
+   },
+   {
+    "id": "HP-SOA",
+    "label": "Alta potenza, singolo operatore assistito",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "mode": "CW",
+    "minOffTimeMinutes": 60,
+    "notes": "12 o 24 ore; nella 12 ore le pause devono essere di almeno 60 minuti."
+   },
+   {
+    "id": "LP-SOU",
+    "label": "Bassa potenza (100 W), singolo operatore non assistito",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "minOffTimeMinutes": 60,
+    "notes": "12 o 24 ore; nella 12 ore le pause devono essere di almeno 60 minuti."
+   },
+   {
+    "id": "LP-SOA",
+    "label": "Bassa potenza (100 W), singolo operatore assistito",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "minOffTimeMinutes": 60,
+    "notes": "12 o 24 ore; nella 12 ore le pause devono essere di almeno 60 minuti."
+   },
+   {
+    "id": "QRP",
+    "label": "QRP (5 W), singolo operatore assistito o no, solo 24 ore",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "MULTI-OP",
+    "label": "Multi-operatore assistito, solo 24 ore",
+    "operator": "MULTI-OP",
+    "assisted": "ASSISTED",
+    "mode": "CW"
+   },
+   {
+    "id": "HQ",
+    "label": "Stazioni HQ, multi-operatore assistito, solo 24 ore",
+    "operator": "MULTI-OP",
+    "assisted": "ASSISTED",
+    "mode": "CW",
+    "notes": "Passano 'HQ' dopo il progressivo."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Cabrillo RSGB-COMMONWEALTH entro 5 giorni; nel robot indicare la regione da cui si è operato. Su 80 m sotto 3510 kHz priorità al traffico intercontinentale; su 20 m niente CQ sopra 14060 kHz. Squadre: elenco del capitano a commonwealth.contest@rsgbcc.org prima dell'inizio."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

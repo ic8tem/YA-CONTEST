@@ -91,5 +91,94 @@
  "cabrilloModes": {
   "PSK": "PS"
  },
- "notes": "Regolamento ufficiale RSGB 3.5 MHz Club Championship 2026 (aggiornato il 18 gennaio 2026). Ogni serata è in un solo modo (CW, SSB o Data); date 2026 dal calendario RSGB: SSB 2/2, 26/3, 22/4, 11/5, 25/6, 15/7; Data 11/2, 2/3, 30/4, 20/5, 1/6, 23/7; CW 26/2, 11/3, 13/4, 28/5, 10/6, 6/7. Solo 80 m: CW 3510–3565 (3565–3570 max 15 wpm), SSB 3600–3775, PSK63 3580–3590, RTTY 3590–3620 kHz. Scambio RS(T) + progressivo. 1 punto per QSO; il QSO vale solo se almeno una delle due stazioni è UK&CD. La stazione RSGB G6XX (o varianti regionali GM6XX, GW6XX...) vale 5 punti. Nelle serate Data la stessa stazione vale una volta in PSK63 e una in RTTY. Codici modo Cabrillo: RY, PS, PH, CW. Log Cabrillo RSGB-80M-CC entro le 23:59:59 UTC del giorno dopo. Errori: perdita di un altro punto. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB 3.5 MHz Club Championship 2026 (aggiornato il 18 gennaio 2026). Ogni serata è in un solo modo (CW, SSB o Data); date 2026 dal calendario RSGB: SSB 2/2, 26/3, 22/4, 11/5, 25/6, 15/7; Data 11/2, 2/3, 30/4, 20/5, 1/6, 23/7; CW 26/2, 11/3, 13/4, 28/5, 10/6, 6/7. Solo 80 m: CW 3510–3565 (3565–3570 max 15 wpm), SSB 3600–3775, PSK63 3580–3590, RTTY 3590–3620 kHz. Scambio RS(T) + progressivo. 1 punto per QSO; il QSO vale solo se almeno una delle due stazioni è UK&CD. La stazione RSGB G6XX (o varianti regionali GM6XX, GW6XX...) vale 5 punti. Nelle serate Data la stessa stazione vale una volta in PSK63 e una in RTTY. Codici modo Cabrillo: RY, PS, PH, CW. Log Cabrillo RSGB-80M-CC entro le 23:59:59 UTC del giorno dopo. Errori: perdita di un altro punto. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB 3.5 MHz Club Championship Contests 2026 (agg. 18-01-2026), https://www.rsgbcc.org/hf/rules/2026/r80mcc.shtml, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!UK",
+     "his": "!UK"
+    },
+    "reason": "RSGB: il QSO vale solo se almeno una delle due stazioni è UK&CD"
+   }
+  ],
+  "timing": {
+   "durationHours": 1.5
+  },
+  "categories": [
+   {
+    "id": "100W-A",
+    "label": "Sezione 100 W assistita",
+    "assisted": "ASSISTED",
+    "powerMaxW": 100,
+    "notes": "SSB, CW e Data; tutte le multi-operatore sono assistite; nelle serate SSB tutti sono assistiti."
+   },
+   {
+    "id": "10W-A",
+    "label": "Sezione 10 W assistita",
+    "assisted": "ASSISTED",
+    "powerMaxW": 10,
+    "notes": "SSB, CW e Data."
+   },
+   {
+    "id": "100W-U",
+    "label": "Sezione 100 W non assistita",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 100,
+    "notes": "Solo CW e Data. In Data un decodificatore multicanale rende assistiti."
+   },
+   {
+    "id": "10W-U",
+    "label": "Sezione 10 W non assistita",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 10,
+    "notes": "Solo CW e Data."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3570,
+    "forbidden": false,
+    "reason": "RSGB 80 m: CW solo 3510–3570 kHz (3565–3570 al massimo 15 wpm)"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3600,
+    "maxKHz": 3775,
+    "forbidden": false,
+    "reason": "RSGB 80 m: SSB solo 3600–3775 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "PSK",
+    "minKHz": 3580,
+    "maxKHz": 3590,
+    "forbidden": false,
+    "reason": "RSGB 80 m: PSK63 solo 3580–3590 kHz (tutto il segnale dentro)"
+   },
+   {
+    "band": "80",
+    "mode": "RTTY",
+    "minKHz": 3590,
+    "maxKHz": 3620,
+    "forbidden": false,
+    "reason": "RSGB 80 m: RTTY solo 3590–3620 kHz (tutto il segnale dentro)"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Cabrillo RSGB-80M-CC entro le 23:59:59 UTC del giorno dopo; scegliere il club dall'elenco del robot. Codici modo: RY, PS (PK, PM), PH, CW. Un solo segnale e una sola frequenza di chiamata."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

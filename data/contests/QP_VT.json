@@ -150,5 +150,69 @@
   "LOW": 1.5
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + contea a 3 lettere (VT), RST + stato/provincia (W/VE), solo RST (DX). 1 punto in fonia, 2 in RTTY e nei modi WSJT (FT8/FT4: un solo modo, si scambia il quadrato), 3 in CW. Fuori VT si lavorano solo stazioni VT; moltiplicatori una volta per modo: le 14 contee + la stazione club 2027 W1NVT (+ quadrati VT in FT8/FT4, massimo 5: non modellati). Stazioni VT: 50 stati + 13 province + DXCC + contee + W1NVT, per modo (+ quadrati FT8/FT4 diviso 3: non modellati). Fattore di potenza: ×2 sotto 5 W, ×1,5 fino a 150 W (qui fino a 100 W). Non modellati: mobili su confine di contea (due QSO). Log Cabrillo (FT8/FT4 in ADIF) su vtqp.contesting.com entro 2 settimane. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: RST + contea a 3 lettere (VT), RST + stato/provincia (W/VE), solo RST (DX). 1 punto in fonia, 2 in RTTY e nei modi WSJT (FT8/FT4: un solo modo, si scambia il quadrato), 3 in CW. Fuori VT si lavorano solo stazioni VT; moltiplicatori una volta per modo: le 14 contee + la stazione club 2027 W1NVT (+ quadrati VT in FT8/FT4, massimo 5: non modellati). Stazioni VT: 50 stati + 13 province + DXCC + contee + W1NVT, per modo (+ quadrati FT8/FT4 diviso 3: non modellati). Fattore di potenza: ×2 sotto 5 W, ×1,5 fino a 150 W (qui fino a 100 W). Non modellati: mobili su confine di contea (due QSO). Log Cabrillo (FT8/FT4 in ADIF) su vtqp.contesting.com entro 2 settimane. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2027 Vermont QSO Party, https://www.ranv.org/vtqso.html (pagina del 30-10-2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "VTQP: le stazioni fuori dal Vermont collegano solo stazioni del Vermont"
+   }
+  ],
+  "timing": {
+   "durationHours": 48
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Fuori dal Vermont esiste solo questa categoria, qualunque sia il numero di operatori. Fattore di potenza: oltre 150 W ×1, 5–150 W ×1,5, sotto 5 W ×2."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore (solo Vermont)",
+    "operator": "MULTI-OP",
+    "notes": "Anche un singolo operatore che trasmette su più bande in contemporanea."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover/mobile (solo Vermont)",
+    "notes": "Sulle linee di contea del Vermont: un QSO per contea, su righe separate."
+   }
+  ],
+  "segments": [
+   {
+    "band": "30",
+    "minKHz": 10136,
+    "maxKHz": 10143,
+    "forbidden": false,
+    "reason": "VTQP: su 30 m solo FT8/FT4 su 10,136/10,140 MHz"
+   },
+   {
+    "band": "17",
+    "minKHz": 18104,
+    "maxKHz": 18113,
+    "forbidden": false,
+    "reason": "VTQP: su 17 m solo FT8/FT4 su 18,104/18,110 MHz"
+   },
+   {
+    "band": "12",
+    "minKHz": 24915,
+    "maxKHz": 24922,
+    "forbidden": false,
+    "reason": "VTQP: su 12 m solo FT8/FT4 su 24,915/24,919 MHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://vtqp.contesting.com/vtqpsubmitlog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Entro il 21 febbraio 2027 alle 23:59 UTC. Fonia, CW e RTTY in Cabrillo; FT8/FT4 come file ADIF (solo le date del contest), unito dal robot. Niente log per e-mail; carta solo per posta (timbro entro il 18 febbraio). Vietato cercare online locatori o QTH."
+  }
+ }
 }

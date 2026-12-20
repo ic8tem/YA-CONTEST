@@ -137,5 +137,305 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea a 3 lettere (OK), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KH2/KP4; qui \"I\"). 2 punti in fonia, 3 in CW e digitale (solo PSK, RTTY e JS8Call: niente FT8/FT4); ogni stazione una volta per banda e modo (CW e digitale separati). 80–10 m senza WARC, 6 e 2 m. Fuori OK si lavorano solo stazioni OK; moltiplicatori le 77 contee, una volta sola. Stazioni OK: 50 stati (qui OK con la prima contea, DA VERIFICARE; DC = MD) + 13 province + 77 contee + DXCC (esclusi USA, Canada, KH6, KL7), una volta sola. Non modellati: bonus 500 punti per contea dei mobili OK (10 QSO), mobili che cambiano contea, linee di 2/3/4 contee (una riga Cabrillo per contea). Log su okqp.contesting.com entro il 5 aprile 2026."
+ "notes": "Scambio: rapporto + contea a 3 lettere (OK), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KH2/KP4; qui \"I\"). 2 punti in fonia, 3 in CW e digitale (solo PSK, RTTY e JS8Call: niente FT8/FT4); ogni stazione una volta per banda e modo (CW e digitale separati). 80–10 m senza WARC, 6 e 2 m. Fuori OK si lavorano solo stazioni OK; moltiplicatori le 77 contee, una volta sola. Stazioni OK: 50 stati (qui OK con la prima contea, DA VERIFICARE; DC = MD) + 13 province + 77 contee + DXCC (esclusi USA, Canada, KH6, KL7), una volta sola. Non modellati: bonus 500 punti per contea dei mobili OK (10 QSO), mobili che cambiano contea, linee di 2/3/4 contee (una riga Cabrillo per contea). Log su okqp.contesting.com entro il 5 aprile 2026.",
+ "rules": {
+  "source": "2026 Oklahoma QSO Party (PDF), http://www.k5cm.com/okqp2026rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "OKQP: le stazioni fuori dall'Oklahoma collegano solo stazioni dell'Oklahoma"
+   }
+  ],
+  "timing": {
+   "durationHours": 19
+  },
+  "categories": [
+   {
+    "id": "OK-FIXED-SO-HIGH-CW",
+    "label": "Oklahoma fissa, singolo operatore alta potenza (>100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "OK-FIXED-SO-HIGH-SSB",
+    "label": "Oklahoma fissa, singolo operatore alta potenza (>100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "OK-FIXED-SO-HIGH-MIXED",
+    "label": "Oklahoma fissa, singolo operatore alta potenza (>100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "OK-FIXED-SO-LOW-CW",
+    "label": "Oklahoma fissa, singolo operatore bassa potenza (<100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "OK-FIXED-SO-LOW-SSB",
+    "label": "Oklahoma fissa, singolo operatore bassa potenza (<100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "OK-FIXED-SO-LOW-MIXED",
+    "label": "Oklahoma fissa, singolo operatore bassa potenza (<100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "OK-QRP",
+    "label": "Oklahoma fissa, singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "OK-FIXED-MULTI",
+    "label": "Oklahoma fissa, multi-operatore un segnale (Multi 1)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Numero di operatori libero, nessun limite di potenza, solo misto."
+   },
+   {
+    "id": "OK-FIXED-MULTI-MULTI",
+    "label": "Oklahoma fissa, multi-multi",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Segnali illimitati ma uno solo per banda e modo; solo misto."
+   },
+   {
+    "id": "OK-MOBILE-NONASSISTED-CW",
+    "label": "Oklahoma mobile non assistito, CW",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Senza autista né secondo operatore; 100 W al massimo."
+   },
+   {
+    "id": "OK-MOBILE-NONASSISTED-SSB",
+    "label": "Oklahoma mobile non assistito, fonia",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Senza autista né secondo operatore; 100 W al massimo."
+   },
+   {
+    "id": "OK-MOBILE-NONASSISTED-MIXED",
+    "label": "Oklahoma mobile non assistito, misto",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Senza autista né secondo operatore; 100 W al massimo."
+   },
+   {
+    "id": "OK-MOBILE-ASSISTED-CW",
+    "label": "Oklahoma mobile assistito (con autista), CW",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "L'autista non opera; gli altri a bordo non possono aiutare (nemmeno come navigatore); 100 W al massimo."
+   },
+   {
+    "id": "OK-MOBILE-ASSISTED-SSB",
+    "label": "Oklahoma mobile assistito (con autista), fonia",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "L'autista non opera; gli altri a bordo non possono aiutare (nemmeno come navigatore); 100 W al massimo."
+   },
+   {
+    "id": "OK-MOBILE-ASSISTED-MIXED",
+    "label": "Oklahoma mobile assistito (con autista), misto",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "L'autista non opera; gli altri a bordo non possono aiutare (nemmeno come navigatore); 100 W al massimo."
+   },
+   {
+    "id": "OK-MOBILE-UNLIMITED",
+    "label": "Oklahoma mobile unlimited",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Operatori e autisti illimitati, nessun limite di potenza, un segnale alla volta, solo misto."
+   },
+   {
+    "id": "NON-OK-SO-HIGH-CW",
+    "label": "Fuori Oklahoma, singolo operatore alta potenza (>100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "NON-OK-SO-HIGH-SSB",
+    "label": "Fuori Oklahoma, singolo operatore alta potenza (>100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "NON-OK-SO-HIGH-MIXED",
+    "label": "Fuori Oklahoma, singolo operatore alta potenza (>100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "NON-OK-SO-LOW-CW",
+    "label": "Fuori Oklahoma, singolo operatore bassa potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NON-OK-SO-LOW-SSB",
+    "label": "Fuori Oklahoma, singolo operatore bassa potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NON-OK-SO-LOW-MIXED",
+    "label": "Fuori Oklahoma, singolo operatore bassa potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NON-OK-SO-QRP-CW",
+    "label": "Fuori Oklahoma, singolo operatore QRP, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "NON-OK-SO-QRP-SSB",
+    "label": "Fuori Oklahoma, singolo operatore QRP, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5
+   },
+   {
+    "id": "NON-OK-SO-QRP-MIXED",
+    "label": "Fuori Oklahoma, singolo operatore QRP, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "NON-OK-MULTI-OP",
+    "label": "Fuori Oklahoma, multi-operatore un segnale",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Nessun limite di potenza, solo misto."
+   },
+   {
+    "id": "DX-SO-HIGH-CW",
+    "label": "DX, singolo operatore alta potenza (>100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "DX-SO-HIGH-SSB",
+    "label": "DX, singolo operatore alta potenza (>100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "DX-SO-HIGH-MIXED",
+    "label": "DX, singolo operatore alta potenza (>100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "DX-SO-LOW-CW",
+    "label": "DX, singolo operatore bassa potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "DX-SO-LOW-SSB",
+    "label": "DX, singolo operatore bassa potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "DX-SO-LOW-MIXED",
+    "label": "DX, singolo operatore bassa potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://okqp.contesting.com/",
+   "deadlineDays": 21,
+   "format": "cabrillo",
+   "notes": "Entro il 5 aprile (2026); 19 ore in due periodi: sabato 14:00–02:00Z e domenica 14:00–22:00Z. Una riga Cabrillo per contea (niente PIT/LAT/HAS sulla stessa riga), togliere /M e /CTY dai nominativi dei mobili. Log cartacei solo sotto i 50 QSO. Niente FT8/FT4 né ripetitori."
+  }
+ }
 }

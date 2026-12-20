@@ -125,5 +125,90 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + contea (OH), stato/provincia (W/VE, anche KH6/KL7), \"DX\". 1 punto in SSB, 2 in CW; ogni stazione una volta per banda e modo (al massimo 12 QSO). Fuori OH si lavorano solo stazioni OH; moltiplicatori le 88 contee, una volta per modo. Stazioni OH: 49 stati + DC + 11 province (NL, PE, NS, NB, VE2–VE7, NT) + 88 contee + \"DX\", per modo. Non modellati: mobili/rover che cambiano contea. Log Cabrillo (campi: freq, modo CW/PH, data, ora, call, RST, QTH, call, RST, QTH) entro 7 giorni. Nome Cabrillo: nome standard WWROF, il regolamento non lo indica."
+ "notes": "Scambio: RST + contea (OH), stato/provincia (W/VE, anche KH6/KL7), \"DX\". 1 punto in SSB, 2 in CW; ogni stazione una volta per banda e modo (al massimo 12 QSO). Fuori OH si lavorano solo stazioni OH; moltiplicatori le 88 contee, una volta per modo. Stazioni OH: 49 stati + DC + 11 province (NL, PE, NS, NB, VE2–VE7, NT) + 88 contee + \"DX\", per modo. Non modellati: mobili/rover che cambiano contea. Log Cabrillo (campi: freq, modo CW/PH, data, ora, call, RST, QTH, call, RST, QTH) entro 7 giorni. Nome Cabrillo: nome standard WWROF, il regolamento non lo indica.",
+ "rules": {
+  "source": "Ohio QSO Party Rules 2026, https://www.ohqp.org/index.php/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "OhQP: le stazioni fuori dall'Ohio possono collegare solo stazioni dell'Ohio"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta. Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "mode": "MIXED",
+    "notes": "Anche più trasmettitori insieme; nessuna distinzione di potenza. Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "EOC",
+    "label": "Emergency Operations Center (solo Ohio)",
+    "mode": "MIXED",
+    "notes": "Da una sede EOC; nessuna distinzione di trasmettitori, potenza o operatori. Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Stazione autonoma capace di muoversi; anche più operatori; 100 W, un solo segnale; contea indicata per ogni QSO. Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Da luoghi non permanenti in due o più contee; anche più operatori; 100 W, un solo segnale; spostamento minimo 150 m (500 piedi). Tutte le categorie in modo misto (CW e SSB). Spotting e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.ohqp.org/index.php/submit-log/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo caricato sulla pagina Submit Log del sito OhQP."
+  }
+ }
 }

@@ -102,5 +102,137 @@
   }
  ],
  "score": "pointsPlusBonus",
- "notes": "Regolamento ufficiale RSGB 2026 (aggiornato il 18 gennaio 2026). Due contest: 14 febbraio (CW e SSB; la stessa stazione vale una volta in CW e una in SSB) e 21 novembre (solo CW), 20:00–23:00 UTC; CW 1810–1850 kHz, SSB 1840–1900 kHz. Scambio: RST + progressivo; le stazioni UK&CD aggiungono il codice di distretto a 2 lettere (elenco rsgb_districts, pagina District Codes RSGB). 2 punti per QSO, anche tra stazioni non UK&CD. Bonus di 5 punti per il primo QSO con ogni distretto UK&CD e con ogni entità DXCC fuori dagli UK&CD, indipendentemente dal modo. Punteggio = punti QSO + bonus. Log Cabrillo RSGB-160 entro le 23:59:59 UTC del giorno dopo. Errori: perdita di altri 2 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB 2026 (aggiornato il 18 gennaio 2026). Due contest: 14 febbraio (CW e SSB; la stessa stazione vale una volta in CW e una in SSB) e 21 novembre (solo CW), 20:00–23:00 UTC; CW 1810–1850 kHz, SSB 1840–1900 kHz. Scambio: RST + progressivo; le stazioni UK&CD aggiungono il codice di distretto a 2 lettere (elenco rsgb_districts, pagina District Codes RSGB). 2 punti per QSO, anche tra stazioni non UK&CD. Bonus di 5 punti per il primo QSO con ogni distretto UK&CD e con ogni entità DXCC fuori dagli UK&CD, indipendentemente dal modo. Punteggio = punti QSO + bonus. Log Cabrillo RSGB-160 entro le 23:59:59 UTC del giorno dopo. Errori: perdita di altri 2 punti. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB 1.8 MHz Contests 2026 (agg. 18-01-2026), https://www.rsgbcc.org/hf/rules/2026/r160m.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "UK-U-CW",
+    "label": "UK&CD, non assistito, solo CW",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Gara: febbraio e novembre. Singolo o multi-operatore; i soci RSGB obbligatori per gli UK&CD."
+   },
+   {
+    "id": "UK-U-SSB",
+    "label": "UK&CD, non assistito, solo SSB",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore; i soci RSGB obbligatori per gli UK&CD."
+   },
+   {
+    "id": "UK-U-MIX",
+    "label": "UK&CD, non assistito, CW+SSB",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore; i soci RSGB obbligatori per gli UK&CD."
+   },
+   {
+    "id": "UK-A-CW",
+    "label": "UK&CD, assistito, solo CW",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Gara: febbraio e novembre. Singolo o multi-operatore; i soci RSGB obbligatori per gli UK&CD."
+   },
+   {
+    "id": "UK-A-SSB",
+    "label": "UK&CD, assistito, solo SSB",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore; i soci RSGB obbligatori per gli UK&CD."
+   },
+   {
+    "id": "UK-A-MIX",
+    "label": "UK&CD, assistito, CW+SSB",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore; i soci RSGB obbligatori per gli UK&CD."
+   },
+   {
+    "id": "DX-U-CW",
+    "label": "fuori UK&CD, non assistito, solo CW",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Gara: febbraio e novembre. Singolo o multi-operatore."
+   },
+   {
+    "id": "DX-U-SSB",
+    "label": "fuori UK&CD, non assistito, solo SSB",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore."
+   },
+   {
+    "id": "DX-U-MIX",
+    "label": "fuori UK&CD, non assistito, CW+SSB",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore."
+   },
+   {
+    "id": "DX-A-CW",
+    "label": "fuori UK&CD, assistito, solo CW",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Gara: febbraio e novembre. Singolo o multi-operatore."
+   },
+   {
+    "id": "DX-A-SSB",
+    "label": "fuori UK&CD, assistito, solo SSB",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore."
+   },
+   {
+    "id": "DX-A-MIX",
+    "label": "fuori UK&CD, assistito, CW+SSB",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Gara: solo febbraio. Singolo o multi-operatore."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "mode": "CW",
+    "minKHz": 1810,
+    "maxKHz": 1850,
+    "forbidden": false,
+    "reason": "RSGB 160 m: CW solo 1810–1850 kHz"
+   },
+   {
+    "band": "160",
+    "mode": "SSB",
+    "minKHz": 1840,
+    "maxKHz": 1900,
+    "forbidden": false,
+    "reason": "RSGB 160 m: SSB solo 1840–1900 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Cabrillo RSGB-160 entro le 23:59:59 UTC del giorno dopo. Un solo segnale alla volta; tutta la stazione entro 500 m; self-spot solo per gli assistiti (non più di uno ogni 10 minuti)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

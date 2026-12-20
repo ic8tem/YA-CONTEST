@@ -55,5 +55,49 @@
    "per": "contest"
   }
  ],
- "notes": "Regolamento ufficiale RSGB Eclipse 3.5 MHz CW Contest 2026: 12 agosto 2026, 16:30–19:30 UTC, solo 80 m CW (3510–3565 kHz, 3565–3570 max 15 wpm). Scambio RS(T) + progressivo. 1 punto per QSO con il proprio continente, 3 con altri continenti; ogni stazione una volta sola; punteggio = punti × entità DXCC collegate. Log Cabrillo nel formato RSGB-80M-CC (lo dice il regolamento) entro le 23:59:59 UTC del giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB Eclipse 3.5 MHz CW Contest 2026: 12 agosto 2026, 16:30–19:30 UTC, solo 80 m CW (3510–3565 kHz, 3565–3570 max 15 wpm). Scambio RS(T) + progressivo. 1 punto per QSO con il proprio continente, 3 con altri continenti; ogni stazione una volta sola; punteggio = punti × entità DXCC collegate. Log Cabrillo nel formato RSGB-80M-CC (lo dice il regolamento) entro le 23:59:59 UTC del giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB Eclipse 3.5 MHz CW Contest 2026, https://www.rsgbcc.org/hf/rules/2026/r_eclipse_cw.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "UK-OPEN",
+    "label": "UK Open (solo UK&CD), potenza massima di licenza",
+    "assisted": "ASSISTED",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Tutti assistiti; singolo o multi-operatore."
+   },
+   {
+    "id": "NONUK-OPEN",
+    "label": "Non-UK Open (fuori UK&CD), potenza massima di licenza",
+    "assisted": "ASSISTED",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Tutti assistiti; singolo o multi-operatore."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3570,
+    "forbidden": false,
+    "reason": "RSGB 80 m: CW solo 3510–3570 kHz (3565–3570 al massimo 15 wpm)"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Cabrillo nel formato RSGB-80M-CC entro le 23:59:59 UTC del giorno dopo. Self-spot non più di uno ogni 10 minuti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

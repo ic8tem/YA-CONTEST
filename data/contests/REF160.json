@@ -231,5 +231,103 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Solo 160 m (1810–1850 kHz), solo CW. Scambio: francesi RST + numero del dipartimento (in Stazione › Provincia; DOM-TOM il prefisso), stranieri RST + progressivo. Stranieri: valgono solo i QSO con stazioni francesi, 1 punto stesso continente e 2 altro continente secondo il regolamento francese (quello inglese dice 3 punti per l'altro continente: DA VERIFICARE, il programma usa 2); moltiplicatori: dipartimenti e DOM-TOM. Francesi: con francesi 6 punti stesso continente, 15 altro; con stranieri 1 stesso continente, 2 altro; moltiplicatori dipartimenti + paesi DXCC. Punteggio = punti × moltiplicatori. Categorie mono e multi-operatore, classi di potenza A/B/C delle regole comuni HF del REF, SWL. Log Cabrillo via http://concours.r-e-f.org/contest/logs/upload-form entro il secondo lunedì dopo il contest."
+ "notes": "Solo 160 m (1810–1850 kHz), solo CW. Scambio: francesi RST + numero del dipartimento (in Stazione › Provincia; DOM-TOM il prefisso), stranieri RST + progressivo. Stranieri: valgono solo i QSO con stazioni francesi, 1 punto stesso continente e 2 altro continente secondo il regolamento francese (quello inglese dice 3 punti per l'altro continente: DA VERIFICARE, il programma usa 2); moltiplicatori: dipartimenti e DOM-TOM. Francesi: con francesi 6 punti stesso continente, 15 altro; con stranieri 1 stesso continente, 2 altro; moltiplicatori dipartimenti + paesi DXCC. Punteggio = punti × moltiplicatori. Categorie mono e multi-operatore, classi di potenza A/B/C delle regole comuni HF del REF, SWL. Log Cabrillo via http://concours.r-e-f.org/contest/logs/upload-form entro il secondo lunedì dopo il contest.",
+ "rules": {
+  "source": "REF 160 mètres, règlement du 21/04/2026, https://concours.r-e-f.org/reglements/actuels/reg_ref160_fr_20260421.pdf (classi di potenza dal Championnat de France HF del 18/12/2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!F",
+     "his": "!F"
+    },
+    "reason": "REF 160 m: per le stazioni straniere contano solo i QSO con stazioni francesi"
+   }
+  ],
+  "timing": {
+   "durationHours": 7
+  },
+  "categories": [
+   {
+    "id": "SO-A",
+    "label": "Mono-operatore classe A (QRP, 5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Classi: A (QRP) fino a 5 W, B (LP) oltre 5 W fino a 100 W, C (HP) oltre 100 W; senza indicazione vale C."
+   },
+   {
+    "id": "SO-B",
+    "label": "Mono-operatore classe B (LP, 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Classi: A (QRP) fino a 5 W, B (LP) oltre 5 W fino a 100 W, C (HP) oltre 100 W; senza indicazione vale C."
+   },
+   {
+    "id": "SO-C",
+    "label": "Mono-operatore classe C (HP)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Classi: A (QRP) fino a 5 W, B (LP) oltre 5 W fino a 100 W, C (HP) oltre 100 W; senza indicazione vale C."
+   },
+   {
+    "id": "MO-A",
+    "label": "Multi-operatore classe A (QRP, 5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Classi: A (QRP) fino a 5 W, B (LP) oltre 5 W fino a 100 W, C (HP) oltre 100 W; senza indicazione vale C."
+   },
+   {
+    "id": "MO-B",
+    "label": "Multi-operatore classe B (LP, 100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Classi: A (QRP) fino a 5 W, B (LP) oltre 5 W fino a 100 W, C (HP) oltre 100 W; senza indicazione vale C."
+   },
+   {
+    "id": "MO-C",
+    "label": "Multi-operatore classe C (HP)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Classi: A (QRP) fino a 5 W, B (LP) oltre 5 W fino a 100 W, C (HP) oltre 100 W; senza indicazione vale C."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "band": "160M",
+    "mode": "CW"
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "minKHz": 1810,
+    "maxKHz": 1850,
+    "forbidden": false,
+    "reason": "REF 160 m: solo 1810–1850 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://concours.r-e-f.org/contest/logs/upload-form",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Cabrillo entro il secondo lunedì dopo il concorso."
+  }
+ }
 }

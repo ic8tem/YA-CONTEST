@@ -94,5 +94,59 @@
   }
  ],
  "score": "sumPoints",
- "notes": "Regolamento ufficiale RSGB 1.8 MHz AFS (Club Calls) 2026: 14 novembre 2026, 20:00–23:00 UTC; CW 1870–1890 kHz, SSB 1892–1990 kHz, potenza massima 32 W. Contest tra i club affiliati RSGB (le stazioni dei club devono essere negli UK&CD). Sezioni: solo SSB o misto SSB+CW; nel misto la stessa stazione vale una volta in SSB e una in CW. Scambio: RS(T) + progressivo + stato ('Club HQ', 'Club Member' o 'No Club'; in CW HQ, CM o NC; N1MM+ registra H, C o N) + sigla del club a 4 lettere per HQ e soci. Scrivere stato e sigla da inviare (es. 'CM NEWB' o 'NC') in 'Club e numero socio'. Punti: 3 per QSO + bonus 5 per ogni socio di club (CM), 25 per ogni stazione HQ di club, 50 per la stazione RSGB HQ (G#6XX o altro nominativo annunciato, da registrare come HQ). I QSO con stazioni che non inviano il log o 'unici' valgono solo i 3 punti (verifica possibile solo in fase di correzione). Log Cabrillo RSGB-CLUB-CALLS entro le 23:59:59 UTC del giorno dopo. Errori: perdita di altri 3 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB 1.8 MHz AFS (Club Calls) 2026: 14 novembre 2026, 20:00–23:00 UTC; CW 1870–1890 kHz, SSB 1892–1990 kHz, potenza massima 32 W. Contest tra i club affiliati RSGB (le stazioni dei club devono essere negli UK&CD). Sezioni: solo SSB o misto SSB+CW; nel misto la stessa stazione vale una volta in SSB e una in CW. Scambio: RS(T) + progressivo + stato ('Club HQ', 'Club Member' o 'No Club'; in CW HQ, CM o NC; N1MM+ registra H, C o N) + sigla del club a 4 lettere per HQ e soci. Scrivere stato e sigla da inviare (es. 'CM NEWB' o 'NC') in 'Club e numero socio'. Punti: 3 per QSO + bonus 5 per ogni socio di club (CM), 25 per ogni stazione HQ di club, 50 per la stazione RSGB HQ (G#6XX o altro nominativo annunciato, da registrare come HQ). I QSO con stazioni che non inviano il log o 'unici' valgono solo i 3 punti (verifica possibile solo in fase di correzione). Log Cabrillo RSGB-CLUB-CALLS entro le 23:59:59 UTC del giorno dopo. Errori: perdita di altri 3 punti. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB 1.8 MHz AFS (Club Calls) 2026, https://www.rsgbcc.org/hf/rules/2026/rclubcalls.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "SSB",
+    "label": "Solo SSB",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 32,
+    "notes": "Tutti assistiti; 32 W al massimo; singolo o multi-operatore."
+   },
+   {
+    "id": "MIXED",
+    "label": "Misto SSB + CW",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "MIXED",
+    "powerMaxW": 32,
+    "notes": "La stessa stazione vale una volta in SSB e una in CW; 32 W al massimo."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "mode": "CW",
+    "minKHz": 1870,
+    "maxKHz": 1890,
+    "forbidden": false,
+    "reason": "RSGB Club Calls: CW solo 1870–1890 kHz"
+   },
+   {
+    "band": "160",
+    "mode": "SSB",
+    "minKHz": 1892,
+    "maxKHz": 1990,
+    "forbidden": false,
+    "reason": "RSGB Club Calls: SSB solo 1892–1990 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Cabrillo RSGB-CLUB-CALLS entro le 23:59:59 UTC del giorno dopo; scegliere il club AFS dall'elenco del robot. Le stazioni di club devono essere nel UK&CD; le altre come individuali."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -57,5 +57,100 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Solo CW. Scambio: progressivo da 001 + latitudine e longitudine arrotondate al grado con N/S e O (est)/W, es. 001 57N85O (calcolate dal centro del tuo locatore). Punti: 50 a QSO + 1 per ogni grado di differenza di latitudine e di longitudine tra le coordinate scambiate; +100 se il corrispondente è oltre il circolo polare (latitudine ≥ 66°); +300 con la stazione memoriale RAEM. Nessun moltiplicatore: punteggio = somma. Non gestito: ×1,1 per chi opera oltre il circolo polare; MULTI-ONE max 10 cambi banda/ora. Stessa stazione una volta per banda. Cabrillo: CONTEST: RAEM (esempio sul sito); upload su ua9qcq.com entro 14 giorni."
+ "notes": "Solo CW. Scambio: progressivo da 001 + latitudine e longitudine arrotondate al grado con N/S e O (est)/W, es. 001 57N85O (calcolate dal centro del tuo locatore). Punti: 50 a QSO + 1 per ogni grado di differenza di latitudine e di longitudine tra le coordinate scambiate; +100 se il corrispondente è oltre il circolo polare (latitudine ≥ 66°); +300 con la stazione memoriale RAEM. Nessun moltiplicatore: punteggio = somma. Non gestito: ×1,1 per chi opera oltre il circolo polare; MULTI-ONE max 10 cambi banda/ora. Stessa stazione una volta per banda. Cabrillo: CONTEST: RAEM (esempio sul sito); upload su ua9qcq.com entro 14 giorni.",
+ "rules": {
+  "source": "RAEM International HF Contest CW 2026 Rules, https://raem.srr.ru/rules/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "MULTI-ONE",
+    "label": "Multi-operatore un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "maxBandChangesPerHour": 10,
+    "notes": "Al massimo 10 cambi di banda per ora d'orologio: dopo l'undicesimo i QSO fino alla fine dell'ora non valgono."
+   },
+   {
+    "id": "SO-ALL-HIGH",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SO-ALL-LOW",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-80M",
+    "label": "Singolo operatore monobanda 80 m",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Si può operare su altre bande, ma contano solo i QSO sulla banda dichiarata."
+   },
+   {
+    "id": "SO-40M",
+    "label": "Singolo operatore monobanda 40 m",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "CW",
+    "notes": "Si può operare su altre bande, ma contano solo i QSO sulla banda dichiarata."
+   },
+   {
+    "id": "SO-20M",
+    "label": "Singolo operatore monobanda 20 m",
+    "operator": "SINGLE-OP",
+    "band": "20M",
+    "mode": "CW",
+    "notes": "Si può operare su altre bande, ma contano solo i QSO sulla banda dichiarata."
+   },
+   {
+    "id": "SO-15M",
+    "label": "Singolo operatore monobanda 15 m",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "CW",
+    "notes": "Si può operare su altre bande, ma contano solo i QSO sulla banda dichiarata."
+   },
+   {
+    "id": "SO-10M",
+    "label": "Singolo operatore monobanda 10 m",
+    "operator": "SINGLE-OP",
+    "band": "10M",
+    "mode": "CW",
+    "notes": "Si può operare su altre bande, ma contano solo i QSO sulla banda dichiarata."
+   },
+   {
+    "id": "SO-MECHANICAL",
+    "label": "Singolo operatore meccanico tutte le bande bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Tasto verticale, sideswiper (cootie) o bug meccanico."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://ua9qcq.com/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo con lo scambio completo, entro 14 giorni (inviato, caricato o spedito); oltre i 15 giorni solo checklog. Un solo segnale alla volta in tutte le categorie; cluster ammessi. Doppi o salti nei progressivi inviati non oltre il 2% dei QSO."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

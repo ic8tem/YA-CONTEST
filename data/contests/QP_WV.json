@@ -146,5 +146,58 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + contea a 3 lettere (WV), stato/provincia/paese DXCC (gli altri; qui \"I\"). 1 punto in fonia, 2 in CW e digitale; CW, fonia e digitale contano separatamente su ogni banda. 80–10 m senza WARC. Fuori WV: moltiplicatori le 55 contee (una volta sola). Stazioni WV: contee + 50 stati (WV con la prima contea, DC = MD) + 13 province + DXCC. Punteggio = punti × moltiplicatori + 100 punti per ogni QSO con W8WVA (una volta per banda e modo). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori WV non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili che cambiano contea, confini di contea (2 QSO e 2 moltiplicatori), bonus di 100 punti per contea dei mobili WV. Il nome Cabrillo non è indicato: nome standard WWROF."
+ "notes": "Scambio: RST + contea a 3 lettere (WV), stato/provincia/paese DXCC (gli altri; qui \"I\"). 1 punto in fonia, 2 in CW e digitale; CW, fonia e digitale contano separatamente su ogni banda. 80–10 m senza WARC. Fuori WV: moltiplicatori le 55 contee (una volta sola). Stazioni WV: contee + 50 stati (WV con la prima contea, DC = MD) + 13 province + DXCC. Punteggio = punti × moltiplicatori + 100 punti per ogni QSO con W8WVA (una volta per banda e modo). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori WV non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili che cambiano contea, confini di contea (2 QSO e 2 moltiplicatori), bonus di 100 punti per contea dei mobili WV. Il nome Cabrillo non è indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2026 West Virginia QSO Party (PDF), https://www.qsl.net/wvqp/2026rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH",
+    "label": "Singolo operatore fissa alta potenza (101 W e più)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Un solo segnale, una persona che opera e registra."
+   },
+   {
+    "id": "SO-LOW",
+    "label": "Singolo operatore fissa bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale, una persona che opera e registra."
+   },
+   {
+    "id": "MM",
+    "label": "Multi/multi fissa",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Segnali e operatori illimitati da un solo QTH; nessun limite di potenza del contest."
+   },
+   {
+    "id": "QRP",
+    "label": "QRP (fissa o mobile)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "10 W in fonia e 5 W in CW al massimo."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile West Virginia",
+    "notes": "Può essere assistito; nessun limite di potenza del contest. Linee di contea non bagnate: 2 QSO e 2 moltiplicatori; niente ponti."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "wvqplogs@gmail.com",
+   "deadlineDays": 17,
+   "format": "cabrillo",
+   "notes": "Entro l'8 luglio 2026, Cabrillo se possibile; anche per posta a Randy Goff KD8G, 1289 Washington Gardens Cir, Washington, WV 26181. Una sola categoria per log."
+  }
+ }
 }

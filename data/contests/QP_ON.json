@@ -142,5 +142,128 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + sigla della contea (ON), provincia/stato o paese DXCC (gli altri; qui \"I\", anche \"DX\" è accettato). 2 punti per QSO in fonia e in CW, una volta per banda e modo; 10 punti con le stazioni club VA3CCO, VE3CCO, VE3ODX, VE3RHQ e VA3RAC. Fuori ON si lavorano solo stazioni ON. Moltiplicatori per banda: le 50 contee per tutti; le stazioni ON anche province, stati (+ DC) e DXCC. Non modellati: mobili/rover che cambiano area (si rilavorano), stazioni su confine di contea (un QSO per contea), bonus 300 punti per area attivata dai mobili. Log entro un mese. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: RST + sigla della contea (ON), provincia/stato o paese DXCC (gli altri; qui \"I\", anche \"DX\" è accettato). 2 punti per QSO in fonia e in CW, una volta per banda e modo; 10 punti con le stazioni club VA3CCO, VE3CCO, VE3ODX, VE3RHQ e VA3RAC. Fuori ON si lavorano solo stazioni ON. Moltiplicatori per banda: le 50 contee per tutti; le stazioni ON anche province, stati (+ DC) e DXCC. Non modellati: mobili/rover che cambiano area (si rilavorano), stazioni su confine di contea (un QSO per contea), bonus 300 punti per area attivata dai mobili. Log entro un mese. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2026 Ontario QSO Party Rules (rev. 01-03-2026), https://va3cco.com/oqp/rules.htm, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "OQP: le stazioni fuori dall'Ontario collegano solo stazioni dell'Ontario"
+   }
+  ],
+  "timing": {
+   "durationHours": 17
+  },
+  "categories": [
+   {
+    "id": "MM",
+    "label": "Fissa, multi-operatore multi-trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Trasmissioni simultanee illimitate."
+   },
+   {
+    "id": "M2",
+    "label": "Fissa, multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "notes": "Al massimo due trasmissioni simultanee."
+   },
+   {
+    "id": "MS",
+    "label": "Fissa, multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Una sola trasmissione alla volta."
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Fissa, singolo operatore QRP misto (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-LP-MIXED",
+    "label": "Fissa, singolo operatore misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-HP-MIXED",
+    "label": "Fissa, singolo operatore misto alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-LP-SSB",
+    "label": "Fissa, singolo operatore solo fonia bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-HP-SSB",
+    "label": "Fissa, singolo operatore solo fonia alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "SO-LP-CW",
+    "label": "Fissa, singolo operatore solo CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-HP-CW",
+    "label": "Fissa, singolo operatore solo CW alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "ROVER-MO",
+    "label": "Rover/mobile multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Rover e mobile sono la stessa categoria; sulle linee di contea (entro 250 m) un QSO e uno scambio completo per contea."
+   },
+   {
+    "id": "ROVER-SO",
+    "label": "Rover/mobile singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Rover e mobile sono la stessa categoria; sulle linee di contea (entro 250 m) un QSO e uno scambio completo per contea."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "Contano solo i moltiplicatori dell'Ontario ascoltati."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://va3cco.com/oqp/submitlog.htm",
+   "deadlineDays": 29,
+   "format": "cabrillo",
+   "notes": "Entro un mese dal contest (2026: 18 maggio); in ritardo = check log. Due periodi: 18:00–03:00Z e 12:00–20:00Z. Niente WARC né ripetitori; operazione remota ammessa nelle categorie fisse (si passa la contea del trasmettitore); spotting e self-spotting ammessi."
+  }
+ }
 }

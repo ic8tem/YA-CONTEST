@@ -134,5 +134,445 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea (TN), stato, provincia o entità DXCC. 3 punti per QSO in ogni modo; CW, fonia e digitale contano separatamente su ogni banda. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori per banda: fuori TN le 95 contee; stazioni TN contee + 49 stati (DC = MD) + 13 province + DXCC. Bonus 100 punti per ogni QSO (banda/modo) con K4TCG, aggiunti dopo i moltiplicatori. Non modellati: mobili/rover che cambiano contea, confini di contea, bonus e moltiplicatore delle contee attivate da mobili/rover. Nome Cabrillo: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea (TN), stato, provincia o entità DXCC. 3 punti per QSO in ogni modo; CW, fonia e digitale contano separatamente su ogni banda. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori per banda: fuori TN le 95 contee; stazioni TN contee + 49 stati (DC = MD) + 13 province + DXCC. Bonus 100 punti per ogni QSO (banda/modo) con K4TCG, aggiunti dopo i moltiplicatori. Non modellati: mobili/rover che cambiano contea, confini di contea, bonus e moltiplicatore delle contee attivate da mobili/rover. Nome Cabrillo: nome standard WWROF.",
+ "rules": {
+  "source": "Tennessee QSO Party 2026 Rules (PDF), https://tnqp.org/wp-content/uploads/2026/08/Tennessee-QSO-Party-2026-Rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "TNQP: le stazioni fuori dal Tennessee collegano solo stazioni del Tennessee"
+   }
+  ],
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "FIXED-SO-CW-HIGH",
+    "label": "Fissa, singolo operatore, CW, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-CW-LOW",
+    "label": "Fissa, singolo operatore, CW, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-CW-QRP",
+    "label": "Fissa, singolo operatore, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-PH-HIGH",
+    "label": "Fissa, singolo operatore, fonia, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-PH-LOW",
+    "label": "Fissa, singolo operatore, fonia, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-PH-QRP",
+    "label": "Fissa, singolo operatore, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-DIG-HIGH",
+    "label": "Fissa, singolo operatore, digitale, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-DIG-LOW",
+    "label": "Fissa, singolo operatore, digitale, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-DIG-QRP",
+    "label": "Fissa, singolo operatore, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-MIXED-HIGH",
+    "label": "Fissa, singolo operatore, misto, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-MIXED-LOW",
+    "label": "Fissa, singolo operatore, misto, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-SO-MIXED-QRP",
+    "label": "Fissa, singolo operatore, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-CW-HIGH",
+    "label": "Fissa, multi-operatore, CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-CW-LOW",
+    "label": "Fissa, multi-operatore, CW, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-CW-QRP",
+    "label": "Fissa, multi-operatore, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-PH-HIGH",
+    "label": "Fissa, multi-operatore, fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-PH-LOW",
+    "label": "Fissa, multi-operatore, fonia, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-PH-QRP",
+    "label": "Fissa, multi-operatore, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-DIG-HIGH",
+    "label": "Fissa, multi-operatore, digitale, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-DIG-LOW",
+    "label": "Fissa, multi-operatore, digitale, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-DIG-QRP",
+    "label": "Fissa, multi-operatore, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-MIXED-HIGH",
+    "label": "Fissa, multi-operatore, misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-MIXED-LOW",
+    "label": "Fissa, multi-operatore, misto, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "FIXED-MO-MIXED-QRP",
+    "label": "Fissa, multi-operatore, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Le stazioni fuori Tennessee e le portatili TN da un solo luogo gareggiano nelle categorie fisse."
+   },
+   {
+    "id": "MOBILE-SO-CW-HIGH",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, CW, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-CW-LOW",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, CW, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-CW-QRP",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-PH-HIGH",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, fonia, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-PH-LOW",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, fonia, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-PH-QRP",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-DIG-HIGH",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, digitale, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-DIG-LOW",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, digitale, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-DIG-QRP",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-MIXED-HIGH",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, misto, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-MIXED-LOW",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, misto, bassa potenza (5–100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-SO-MIXED-QRP",
+    "label": "Mobile/rover (solo Tennessee), singolo operatore, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-CW-HIGH",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-CW-LOW",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, CW, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-CW-QRP",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-PH-HIGH",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-PH-LOW",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, fonia, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-PH-QRP",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-DIG-HIGH",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, digitale, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-DIG-LOW",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, digitale, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-DIG-QRP",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-MIXED-HIGH",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-MIXED-LOW",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, misto, bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   },
+   {
+    "id": "MOBILE-MO-MIXED-QRP",
+    "label": "Mobile/rover (solo Tennessee), multi-operatore, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Mobile autonomo e capace di muoversi (autista ammesso se non aiuta); rover fermo mentre opera in ogni contea. Linee di contea secondo le regole MARAC: due righe nel log."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://tnqp.contesting.com/",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo online, entro il 15 settembre 2026. Nell'intestazione la località (stato, provincia o DXCC, non la sezione ARRL) e l'e-mail. Niente 60, 30, 17 e 12 m né ripetitori; tutta l'attrezzatura nella contea/stato dichiarato."
+  }
+ }
 }

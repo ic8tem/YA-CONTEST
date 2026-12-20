@@ -142,5 +142,324 @@
   "20",
   "15",
   "10"
- ]
+ ],
+ "rules": {
+  "source": "Russian DX Contest 2027 Rules, https://www.rdxc.org/rules_eng, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-HIGH-MIXED",
+    "label": "Singolo operatore tutte le bande alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SOAB-HIGH-MIXED-SENIOR",
+    "label": "Singolo operatore tutte le bande alta potenza misto Senior",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Senior (75 anni e più): 12 ore dal primo QSO, pause di almeno un'ora."
+   },
+   {
+    "id": "SOAB-HIGH-CW",
+    "label": "Singolo operatore tutte le bande alta potenza CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SOAB-HIGH-CW-SENIOR",
+    "label": "Singolo operatore tutte le bande alta potenza CW Senior",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Senior (75 anni e più): 12 ore dal primo QSO, pause di almeno un'ora."
+   },
+   {
+    "id": "SOAB-HIGH-SSB",
+    "label": "Singolo operatore tutte le bande alta potenza SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SOAB-HIGH-SSB-SENIOR",
+    "label": "Singolo operatore tutte le bande alta potenza SSB Senior",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Senior (75 anni e più): 12 ore dal primo QSO, pause di almeno un'ora."
+   },
+   {
+    "id": "SOAB-LOW-MIXED",
+    "label": "Singolo operatore tutte le bande bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SOAB-LOW-MIXED-SENIOR",
+    "label": "Singolo operatore tutte le bande bassa potenza misto Senior",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Senior (75 anni e più): 12 ore dal primo QSO, pause di almeno un'ora."
+   },
+   {
+    "id": "SOAB-LOW-CW",
+    "label": "Singolo operatore tutte le bande bassa potenza CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SOAB-LOW-CW-SENIOR",
+    "label": "Singolo operatore tutte le bande bassa potenza CW Senior",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Senior (75 anni e più): 12 ore dal primo QSO, pause di almeno un'ora."
+   },
+   {
+    "id": "SOAB-LOW-SSB",
+    "label": "Singolo operatore tutte le bande bassa potenza SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SOAB-LOW-SSB-SENIOR",
+    "label": "Singolo operatore tutte le bande bassa potenza SSB Senior",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Senior (75 anni e più): 12 ore dal primo QSO, pause di almeno un'ora."
+   },
+   {
+    "id": "SOAB-QRP-MIXED",
+    "label": "Singolo operatore tutte le bande QRP misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SOAB-QRP-CW",
+    "label": "Singolo operatore tutte le bande QRP CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SOAB-QRP-SSB",
+    "label": "Singolo operatore tutte le bande QRP SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SOSB-160-HIGH",
+    "label": "Singolo operatore 160 m alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-80-HIGH",
+    "label": "Singolo operatore 80 m alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-40-HIGH",
+    "label": "Singolo operatore 40 m alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-20-HIGH",
+    "label": "Singolo operatore 20 m alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-15-HIGH",
+    "label": "Singolo operatore 15 m alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-10-HIGH",
+    "label": "Singolo operatore 10 m alta potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-160-LOW",
+    "label": "Singolo operatore 160 m bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-80-LOW",
+    "label": "Singolo operatore 80 m bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-40-LOW",
+    "label": "Singolo operatore 40 m bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-20-LOW",
+    "label": "Singolo operatore 20 m bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "20M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-15-LOW",
+    "label": "Singolo operatore 15 m bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "15M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "SOSB-10-LOW",
+    "label": "Singolo operatore 10 m bassa potenza misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "mode": "MIXED",
+    "notes": "Si può operare su altre bande (QSO validi per gli altri, non per sé); si possono mandare log per due monobanda diverse."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "tenMinuteRule": true,
+    "notes": "Regola dei 10 minuti (anche per il trasmettitore moltiplicatore, che collega solo nuovi moltiplicatori su un'altra banda); cambio di modo libero sulla stessa banda; nel Cabrillo RUN = 0, MULT = 1; QSO in violazione da marcare X-QSO."
+   },
+   {
+    "id": "MO2",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "maxBandChangesPerHour": 8,
+    "notes": "Al massimo due segnali su bande diverse; 8 cambi di banda per ora d'orologio per ciascun trasmettitore; nel Cabrillo RUN1 = 0, RUN2 = 1."
+   },
+   {
+    "id": "MOMT",
+    "label": "Multi-operatore multi-trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Al massimo sei segnali, uno per banda; progressivo separato per banda."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://ua9qcq.ru/submit_log.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo upload web, solo Cabrillo, entro 14 giorni (2027: 4 aprile 23:59 UTC); chi punta ai primi 3 posti entro il 22 marzo 23:59 UTC. I russi mettono la RDA in LOCATION. Tutta la stazione entro 500 m; cluster e self-spot ammessi (non in Classic). Frequenza di ogni QSO (CAT, 1 kHz) obbligatoria per chi punta ai primi 3."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

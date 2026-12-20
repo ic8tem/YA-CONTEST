@@ -155,5 +155,212 @@
   "QRP": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: progressivo + contea (PA), sezione ARRL o RAC (W/VE, non lo stato), \"DX\". 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori una volta sola: fuori PA le 67 contee; stazioni PA sezioni ARRL + sezioni RAC + contee + 1 DX (EPA/WPA sono aggiunte dagli organizzatori: qui la \"sezione\" PA conta con la prima contea). Punteggio = punti × moltiplicatori + bonus: stazione bonus 2026 K3ZMC 200 punti per QSO valido (qui per banda e modo). QRP: punti ×2 solo nelle categorie QRP (qui fattore 2 con potenza ≤ 5 W). Non modellati: bonus 500 punti dei mobili/rover PA, mobili/rover che cambiano contea, stazioni su confine (es. \"CAR/LEH\": un QSO per contea). Nome Cabrillo: nome standard WWROF. La stazione bonus cambia ogni anno: aggiornare la regola \"bonus_k3zmc\"."
+ "notes": "Scambio: progressivo + contea (PA), sezione ARRL o RAC (W/VE, non lo stato), \"DX\". 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori una volta sola: fuori PA le 67 contee; stazioni PA sezioni ARRL + sezioni RAC + contee + 1 DX (EPA/WPA sono aggiunte dagli organizzatori: qui la \"sezione\" PA conta con la prima contea). Punteggio = punti × moltiplicatori + bonus: stazione bonus 2026 K3ZMC 200 punti per QSO valido (qui per banda e modo). QRP: punti ×2 solo nelle categorie QRP (qui fattore 2 con potenza ≤ 5 W). Non modellati: bonus 500 punti dei mobili/rover PA, mobili/rover che cambiano contea, stazioni su confine (es. \"CAR/LEH\": un QSO per contea). Nome Cabrillo: nome standard WWROF. La stazione bonus cambia ogni anno: aggiornare la regola \"bonus_k3zmc\".",
+ "rules": {
+  "source": "Pennsylvania QSO Party 2026 Rules (rev. 09/20/26), https://www.paqso.org/files/PAQSO_Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 21
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH-CW",
+    "label": "Singolo operatore alta potenza (>100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "SO-LOW-CW",
+    "label": "Singolo operatore bassa potenza (5–100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "SO-QRP-CW",
+    "label": "Singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "SO-HIGH-PH",
+    "label": "Singolo operatore alta potenza (>100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "SO-LOW-PH",
+    "label": "Singolo operatore bassa potenza (5–100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "SO-QRP-PH",
+    "label": "Singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "SO-HIGH-MIXED",
+    "label": "Singolo operatore alta potenza (>100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Il log misto deve contenere QSO validi in fonia e in CW, altrimenti passa alla categoria del modo singolo."
+   },
+   {
+    "id": "SO-LOW-MIXED",
+    "label": "Singolo operatore bassa potenza (5–100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Il log misto deve contenere QSO validi in fonia e in CW, altrimenti passa alla categoria del modo singolo."
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Il log misto deve contenere QSO validi in fonia e in CW, altrimenti passa alla categoria del modo singolo."
+   },
+   {
+    "id": "MO-HIGH",
+    "label": "Multi-operatore alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "notes": "Un solo segnale per banda e modo; operatori tutti nella stessa contea (PA) o sezione (fuori PA); un unico log; progressivo anche per banda."
+   },
+   {
+    "id": "MO-LOW",
+    "label": "Multi-operatore bassa potenza (5–100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo; operatori tutti nella stessa contea (PA) o sezione (fuori PA); un unico log; progressivo anche per banda."
+   },
+   {
+    "id": "MO-QRP",
+    "label": "Multi-operatore QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo; operatori tutti nella stessa contea (PA) o sezione (fuori PA); un unico log; progressivo anche per banda."
+   },
+   {
+    "id": "PORTABLE-SO-HIGH",
+    "label": "Portatile, singolo operatore alta potenza (>100 W) (solo in Pennsylvania)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "notes": "CATEGORY-STATION: PORTABLE; stazione temporanea in una contea, senza antenne o tralicci permanenti."
+   },
+   {
+    "id": "PORTABLE-SO-LOW",
+    "label": "Portatile, singolo operatore bassa potenza (5–100 W) (solo in Pennsylvania)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "CATEGORY-STATION: PORTABLE; stazione temporanea in una contea, senza antenne o tralicci permanenti."
+   },
+   {
+    "id": "PORTABLE-SO-QRP",
+    "label": "Portatile, singolo operatore QRP (5 W) (solo in Pennsylvania)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "CATEGORY-STATION: PORTABLE; stazione temporanea in una contea, senza antenne o tralicci permanenti."
+   },
+   {
+    "id": "PORTABLE-MO-HIGH",
+    "label": "Portatile, multi-operatore alta potenza (>100 W) (solo in Pennsylvania)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "notes": "CATEGORY-STATION: PORTABLE."
+   },
+   {
+    "id": "PORTABLE-MO-LOW",
+    "label": "Portatile, multi-operatore bassa potenza (5–100 W) (solo in Pennsylvania)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "CATEGORY-STATION: PORTABLE."
+   },
+   {
+    "id": "PORTABLE-MO-QRP",
+    "label": "Portatile, multi-operatore QRP (5 W) (solo in Pennsylvania)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "CATEGORY-STATION: PORTABLE."
+   },
+   {
+    "id": "ROVER-SO",
+    "label": "Rover, singolo operatore (solo in Pennsylvania)",
+    "operator": "SINGLE-OP",
+    "notes": "Almeno 5 miglia tra una sosta e l'altra per il bonus; niente linee di contea."
+   },
+   {
+    "id": "ROVER-MO",
+    "label": "Rover, multi-operatore (solo in Pennsylvania)",
+    "operator": "MULTI-OP",
+    "notes": "Almeno 5 miglia tra una sosta e l'altra per il bonus; niente linee di contea. Operatori nella stessa postazione."
+   },
+   {
+    "id": "MOBILE-SO",
+    "label": "Mobile, singolo operatore (solo in Pennsylvania)",
+    "operator": "SINGLE-OP",
+    "notes": "Niente linee di contea; il mobile multi-op è operatore + autista."
+   },
+   {
+    "id": "MOBILE-MO",
+    "label": "Mobile, multi-operatore (solo in Pennsylvania)",
+    "operator": "MULTI-OP",
+    "notes": "Niente linee di contea; il mobile multi-op è operatore + autista. Operatori nella stessa postazione."
+   },
+   {
+    "id": "COUNTY-LINE-SO",
+    "label": "Linea di contea, singolo operatore (solo in Pennsylvania)",
+    "operator": "SINGLE-OP",
+    "notes": "Postazione fissa per tutto il QSO party il più vicino possibile al confine; si registra un QSO per contea."
+   },
+   {
+    "id": "COUNTY-LINE-MO",
+    "label": "Linea di contea, multi-operatore (solo in Pennsylvania)",
+    "operator": "MULTI-OP",
+    "notes": "Postazione fissa per tutto il QSO party il più vicino possibile al confine; si registra un QSO per contea. Operatori nella stessa postazione."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://paqso.org/log-submission.html",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo 3.0 caricato sul sito, entro 7 giorni; niente log cartacei. Due periodi 2026: 16:00Z 10/10 – 04:00Z 11/10 e 13:00–22:00Z 11/10. Niente WARC, ripetitori, satelliti o VoIP. Un nominativo base in una sola categoria."
+  }
+ }
 }

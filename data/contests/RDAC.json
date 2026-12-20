@@ -127,5 +127,236 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Contest dei distretti RDA russi, 24 ore. Stessa stazione una volta per banda e modo (i Mixed possono lavorarla in CW e in SSB); vietato il CW nella parte SSB della banda e viceversa. Scambio: stazioni russe RS(T) + numero RDA (es. TB02, in Stazione › Sezione; nuovi territori DO00, HE00, LU00, ZP00); gli altri RS(T) + progressivo da 001. Stranieri: 10 punti per ogni QSO con una stazione russa (UA, UA2 Kaliningrad, UA9), gli altri QSO valgono 0; moltiplicatori = distretti RDA (il regolamento non dice se per banda: il programma li conta una volta nel contest). Russi: 1 punto con la Russia del proprio continente (Kaliningrad come Russia europea), 2 con la Russia dell'altro continente, 3 con altri paesi del proprio continente, 5 con altri continenti, 10 con le stazioni Field C1/C2 (non riconoscibili dal nominativo: il programma non le valuta); moltiplicatori DXCC per banda + distretti RDA una volta nel contest. Punteggio = punti × moltiplicatori. Cluster e self-spot ammessi a tutti. Log Cabrillo (i russi mettono il numero RDA in LOCATION) via web https://hamtop.ru/#RDAC o e-mail rx3rc@yandex.ru entro il 31 agosto. Categorie stranieri: A-MIX/CW/SSB-World (anche LP), B-World multi-op."
+ "notes": "Contest dei distretti RDA russi, 24 ore. Stessa stazione una volta per banda e modo (i Mixed possono lavorarla in CW e in SSB); vietato il CW nella parte SSB della banda e viceversa. Scambio: stazioni russe RS(T) + numero RDA (es. TB02, in Stazione › Sezione; nuovi territori DO00, HE00, LU00, ZP00); gli altri RS(T) + progressivo da 001. Stranieri: 10 punti per ogni QSO con una stazione russa (UA, UA2 Kaliningrad, UA9), gli altri QSO valgono 0; moltiplicatori = distretti RDA (il regolamento non dice se per banda: il programma li conta una volta nel contest). Russi: 1 punto con la Russia del proprio continente (Kaliningrad come Russia europea), 2 con la Russia dell'altro continente, 3 con altri paesi del proprio continente, 5 con altri continenti, 10 con le stazioni Field C1/C2 (non riconoscibili dal nominativo: il programma non le valuta); moltiplicatori DXCC per banda + distretti RDA una volta nel contest. Punteggio = punti × moltiplicatori. Cluster e self-spot ammessi a tutti. Log Cabrillo (i russi mettono il numero RDA in LOCATION) via web https://hamtop.ru/#RDAC o e-mail rx3rc@yandex.ru entro il 31 agosto. Categorie stranieri: A-MIX/CW/SSB-World (anche LP), B-World multi-op.",
+ "rules": {
+  "source": "RDA Contest 2025 (la pagina ufficiale riporta ancora l'edizione 2025), https://rdaward.org/rdac1.htm, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!RU",
+     "his": "!RU"
+    },
+    "reason": "RDAC: per le stazioni straniere valgono solo i QSO con stazioni russe"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A-MIX-World",
+    "label": "Stranieri: singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "A-MIX-World-LP",
+    "label": "Stranieri: singolo operatore misto bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "notes": "Il regolamento non indica la potenza massima."
+   },
+   {
+    "id": "A-CW-World",
+    "label": "Stranieri: singolo operatore CW",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "A-CW-World-LP",
+    "label": "Stranieri: singolo operatore CW bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "notes": "Il regolamento non indica la potenza massima."
+   },
+   {
+    "id": "A-SSB-World",
+    "label": "Stranieri: singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "A-SSB-World-LP",
+    "label": "Stranieri: singolo operatore SSB bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "notes": "Il regolamento non indica la potenza massima."
+   },
+   {
+    "id": "B-World",
+    "label": "Stranieri: multi-operatore misto",
+    "operator": "MULTI-OP",
+    "mode": "MIXED",
+    "notes": "Un solo segnale; un secondo su un'altra banda solo per un nuovo moltiplicatore; i QSO in violazione restano nel log e non contano."
+   },
+   {
+    "id": "A-MIX-EUR",
+    "label": "Russia europea: singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "A-MIX-EUR-LP",
+    "label": "Russia europea: singolo operatore misto bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED"
+   },
+   {
+    "id": "A-CW-EUR",
+    "label": "Russia europea: singolo operatore CW",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "A-CW-EUR-LP",
+    "label": "Russia europea: singolo operatore CW bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW"
+   },
+   {
+    "id": "A-SSB-EUR",
+    "label": "Russia europea: singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "A-SSB-EUR-LP",
+    "label": "Russia europea: singolo operatore SSB bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB"
+   },
+   {
+    "id": "B-EUR",
+    "label": "Russia europea: multi-operatore misto",
+    "operator": "MULTI-OP",
+    "mode": "MIXED"
+   },
+   {
+    "id": "C1-MIX-EUR",
+    "label": "Russia europea: singolo operatore field misto",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "C1-CW-EUR",
+    "label": "Russia europea: singolo operatore field CW",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "C1-SSB-EUR",
+    "label": "Russia europea: singolo operatore field SSB",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "C2-MIX-EUR",
+    "label": "Russia europea: multi-operatore field misto",
+    "operator": "MULTI-OP",
+    "mode": "MIXED",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "A-MIX-ASR",
+    "label": "Russia asiatica: singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "A-MIX-ASR-LP",
+    "label": "Russia asiatica: singolo operatore misto bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED"
+   },
+   {
+    "id": "A-CW-ASR",
+    "label": "Russia asiatica: singolo operatore CW",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "A-CW-ASR-LP",
+    "label": "Russia asiatica: singolo operatore CW bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW"
+   },
+   {
+    "id": "A-SSB-ASR",
+    "label": "Russia asiatica: singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "A-SSB-ASR-LP",
+    "label": "Russia asiatica: singolo operatore SSB bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB"
+   },
+   {
+    "id": "B-ASR",
+    "label": "Russia asiatica: multi-operatore misto",
+    "operator": "MULTI-OP",
+    "mode": "MIXED"
+   },
+   {
+    "id": "C1-MIX-ASR",
+    "label": "Russia asiatica: singolo operatore field misto",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "C1-CW-ASR",
+    "label": "Russia asiatica: singolo operatore field CW",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "C1-SSB-ASR",
+    "label": "Russia asiatica: singolo operatore field SSB",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   },
+   {
+    "id": "C2-MIX-ASR",
+    "label": "Russia asiatica: multi-operatore field misto",
+    "operator": "MULTI-OP",
+    "mode": "MIXED",
+    "notes": "Niente stazioni e antenne fisse; /P dalla propria oblast."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://hamtop.ru/#RDAC",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo (nome file NOMINATIVO.log) entro il 31 agosto; in caso di problemi per e-mail a rx3rc@yandex.ru. I russi mettono il numero RDA in LOCATION. Vietato il CW nella parte SSB della banda e viceversa (squalifica). Lasciare i doppi nel log. Cluster e self-spot ammessi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -109,5 +109,90 @@
   "QRP": 7
  },
  "logFormat": "adif",
- "notes": "Solo CW, bande HF senza WARC (160–10 m). Scambio: RST, stato/provincia/paese (SPC: le stazioni fuori da USA e Canada mettono il proprio paese in Sezione) e numero socio QRP ARCI (in \"Club e numero socio\"); chi non è socio passa la potenza d'uscita (scrivi la potenza ricevuta con la W, es. 5W, così non viene presa per un numero socio). Punti: 5 con un socio (numero ricevuto), 4 con un non socio di un altro continente, 2 con un non socio dello stesso continente. Moltiplicatori: stati, province e paesi (SPC) una sola volta in tutto il contest; la stessa stazione si può lavorare su ogni banda per i punti. Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20: il programma applica ×7 con potenza impostata fino a 5 W; i fattori ×10, ×15 e ×20 sotto 1 W vanno applicati a mano. Bonus da aggiungere a mano: trasmettitore autocostruito +2000 per banda, ricevitore autocostruito +3000 per banda, ricetrasmettitore autocostruito +5000 per banda (valgono i kit con componenti saldati, non quelli a moduli già pronti né un K3); portatile con batterie E antenna temporanea +5000 sul punteggio finale. Punteggio = punti × SPC × moltiplicatore di potenza + bonus. Categorie: All-Band, Single Band, High Bands (10-15-20 m) o Low Bands (40-80-160 m); antenne A1 (un solo elemento) o A2 (più elementi). Nessun log Cabrillo: punteggio sull'autolog di qrpcontest.com entro il 23 dicembre."
+ "notes": "Solo CW, bande HF senza WARC (160–10 m). Scambio: RST, stato/provincia/paese (SPC: le stazioni fuori da USA e Canada mettono il proprio paese in Sezione) e numero socio QRP ARCI (in \"Club e numero socio\"); chi non è socio passa la potenza d'uscita (scrivi la potenza ricevuta con la W, es. 5W, così non viene presa per un numero socio). Punti: 5 con un socio (numero ricevuto), 4 con un non socio di un altro continente, 2 con un non socio dello stesso continente. Moltiplicatori: stati, province e paesi (SPC) una sola volta in tutto il contest; la stessa stazione si può lavorare su ogni banda per i punti. Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20: il programma applica ×7 con potenza impostata fino a 5 W; i fattori ×10, ×15 e ×20 sotto 1 W vanno applicati a mano. Bonus da aggiungere a mano: trasmettitore autocostruito +2000 per banda, ricevitore autocostruito +3000 per banda, ricetrasmettitore autocostruito +5000 per banda (valgono i kit con componenti saldati, non quelli a moduli già pronti né un K3); portatile con batterie E antenna temporanea +5000 sul punteggio finale. Punteggio = punti × SPC × moltiplicatore di potenza + bonus. Categorie: All-Band, Single Band, High Bands (10-15-20 m) o Low Bands (40-80-160 m); antenne A1 (un solo elemento) o A2 (più elementi). Nessun log Cabrillo: punteggio sull'autolog di qrpcontest.com entro il 23 dicembre.",
+ "rules": {
+  "source": "QRP ARCI Holiday Spirits Homebrew Sprint edizione 2025, https://qrparci.org/holiday-homebrew-sprint/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "AB",
+    "label": "Tutte le bande",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "SB-160",
+    "label": "Monobanda 160 m",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "SB-80",
+    "label": "Monobanda 80 m",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "SB-40",
+    "label": "Monobanda 40 m",
+    "band": "40M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "SB-20",
+    "label": "Monobanda 20 m",
+    "band": "20M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "SB-15",
+    "label": "Monobanda 15 m",
+    "band": "15M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "SB-10",
+    "label": "Monobanda 10 m",
+    "band": "10M",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "HB",
+    "label": "Bande alte (10-15-20 m)",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "LB",
+    "label": "Bande basse (40-80-160 m)",
+    "mode": "CW",
+    "notes": "Moltiplicatore di potenza: oltre 5 W ×1, oltre 1–5 W ×7, oltre 250 mW–1 W ×10, oltre 55–250 mW ×15, 55 mW o meno ×20. Bonus per banda: trasmettitore autocostruito +2000, ricevitore +3000, ricetrasmettitore +5000 (solo kit con componenti saldati); portatile a batterie con antenna temporanea +5000."
+   },
+   {
+    "id": "A1",
+    "label": "Antenna a un solo elemento (A1)",
+    "notes": "Dipolo, V invertita, loop o verticale (radiali liberi)."
+   },
+   {
+    "id": "A2",
+    "label": "Antenna a più elementi (A2)",
+    "notes": "Beam, schiere di verticali o antenne con elementi riflettori/direttori."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.qrpcontest.com",
+   "format": "other",
+   "notes": "Punteggio sull'autolog di qrpcontest.com entro il 23 dicembre; nessun file Cabrillo richiesto."
+  }
+ }
 }

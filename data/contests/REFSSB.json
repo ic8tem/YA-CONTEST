@@ -241,5 +241,152 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Parte HF del Championnat de France (\"Coupe du REF\"): CW e SSB sono due contest separati; la sotto-parte 160 m CW (REF-160M, novembre) ha un regolamento a sé. Stessa stazione una volta per banda. Scambio: francesi metropolitani RS(T) + numero del dipartimento (01–95, 2A/2B Corsica; F6REF passa 00) da scrivere in Stazione › Provincia; DOM-TOM RS(T) + prefisso (FM, FG, FR...); stranieri e /MM RS(T) + progressivo da 001. Stranieri: valgono solo i QSO con stazioni francesi, 1 punto stesso continente, 3 altro continente, /MM 3 punti; moltiplicatori per banda: dipartimenti + 00 (F6REF) + prefissi DOM-TOM. Francesi: con francesi 6 punti stesso continente, 15 altro continente; con stranieri 1 stesso continente, 2 altro; /MM 3; moltiplicatori per banda: dipartimenti, 00, DOM-TOM ed entità DXCC (esclusi F, TK e DOM-TOM). Punteggio: punti × moltiplicatori. Log Cabrillo sulla pagina della commission des concours entro 8 giorni (mezzanotte ora francese)."
+ "notes": "Parte HF del Championnat de France (\"Coupe du REF\"): CW e SSB sono due contest separati; la sotto-parte 160 m CW (REF-160M, novembre) ha un regolamento a sé. Stessa stazione una volta per banda. Scambio: francesi metropolitani RS(T) + numero del dipartimento (01–95, 2A/2B Corsica; F6REF passa 00) da scrivere in Stazione › Provincia; DOM-TOM RS(T) + prefisso (FM, FG, FR...); stranieri e /MM RS(T) + progressivo da 001. Stranieri: valgono solo i QSO con stazioni francesi, 1 punto stesso continente, 3 altro continente, /MM 3 punti; moltiplicatori per banda: dipartimenti + 00 (F6REF) + prefissi DOM-TOM. Francesi: con francesi 6 punti stesso continente, 15 altro continente; con stranieri 1 stesso continente, 2 altro; /MM 3; moltiplicatori per banda: dipartimenti, 00, DOM-TOM ed entità DXCC (esclusi F, TK e DOM-TOM). Punteggio: punti × moltiplicatori. Log Cabrillo sulla pagina della commission des concours entro 8 giorni (mezzanotte ora francese).",
+ "rules": {
+  "source": "Championnat de France « Coupe du REF » parti HF, règlement du 18/12/2026, https://concours.r-e-f.org/reglements/actuels/reg_cdfhf_fr_20261218.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!F",
+     "his": "!F&!MM"
+    },
+    "reason": "Coupe du REF: per le stazioni straniere sono valide solo le liaisons con stazioni francesi"
+   }
+  ],
+  "timing": {
+   "durationHours": 36
+  },
+  "categories": [
+   {
+    "id": "SO-AB-QRP",
+    "label": "Francia: mono-operatore tutte le bande classe A (QRP, 5 W), SSB",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "maxOperatingHours": 28,
+    "minOffTimeMinutes": 60,
+    "notes": "Regola del riposo: al massimo 28 ore di traffico, pause di almeno un'ora. Monobanda segnalato a margine: indicare la banda scelta e mandare tutto il log."
+   },
+   {
+    "id": "SO-AB-LP",
+    "label": "Francia: mono-operatore tutte le bande classe B (LP, 100 W), SSB",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxOperatingHours": 28,
+    "minOffTimeMinutes": 60,
+    "notes": "Regola del riposo: al massimo 28 ore di traffico, pause di almeno un'ora."
+   },
+   {
+    "id": "SO-AB-HP",
+    "label": "Francia: mono-operatore tutte le bande classe C (HP), SSB",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxOperatingHours": 28,
+    "minOffTimeMinutes": 60,
+    "notes": "Regola del riposo: al massimo 28 ore di traffico, pause di almeno un'ora."
+   },
+   {
+    "id": "SO-YOUTH",
+    "label": "Francia: mono-operatore giovani (25 anni o meno), classe A, B o C, SSB",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "overlay": "YOUTH",
+    "maxOperatingHours": 28,
+    "minOffTimeMinutes": 60,
+    "notes": "CATEGORY-OVERLAY: YOUTH. Regola del riposo: al massimo 28 ore di traffico, pause di almeno un'ora."
+   },
+   {
+    "id": "MS-AB-QRP",
+    "label": "Francia: multi-operatore un trasmettitore classe A (QRP, 5 W), SSB",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "tenMinuteRule": true,
+    "notes": "Regola dei dieci minuti tra due cambi di banda; dalla terza infrazione passa a multi-multi."
+   },
+   {
+    "id": "MS-AB-LP",
+    "label": "Francia: multi-operatore un trasmettitore classe B (LP, 100 W), SSB",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "tenMinuteRule": true,
+    "notes": "Regola dei dieci minuti tra due cambi di banda; dalla terza infrazione passa a multi-multi."
+   },
+   {
+    "id": "MS-AB-HP",
+    "label": "Francia: multi-operatore un trasmettitore classe C (HP), SSB",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "tenMinuteRule": true,
+    "notes": "Regola dei dieci minuti tra due cambi di banda; dalla terza infrazione passa a multi-multi."
+   },
+   {
+    "id": "MM",
+    "label": "Francia: multi-multi tutte le bande classe C, SSB",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "mode": "SSB",
+    "notes": "Non soggetti alla regola del riposo."
+   },
+   {
+    "id": "DX-A",
+    "label": "Stranieri (mono e multi insieme) classe A (QRP, 5 W), SSB",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Nessuna regola del riposo né dei dieci minuti."
+   },
+   {
+    "id": "DX-B",
+    "label": "Stranieri (mono e multi insieme) classe B (LP, 100 W), SSB",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Nessuna regola del riposo né dei dieci minuti."
+   },
+   {
+    "id": "DX-C",
+    "label": "Stranieri (mono e multi insieme) classe C (HP), SSB",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Nessuna regola del riposo né dei dieci minuti."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://concours.r-e-f.org/contest/logs/upload-form",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Cabrillo sulla pagina della commission des concours entro otto giorni dalla parte disputata; in ritardo checklog o nullo. Ultimo weekend intero di febbraio, sabato 06:00 – domenica 18:00 UTC. Bande 160–10 m nei segmenti contest IARU."
+  }
+ }
 }

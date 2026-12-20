@@ -43,5 +43,62 @@
   }
  ],
  "score": "sumPoints",
- "notes": "Regolamento ufficiale RSGB AFS 80m & 40m 2026 (contest tra i club affiliati RSGB; le stazioni non UK possono partecipare come individuali). AFS CW sabato 3 gennaio, Datamodes domenica 11 gennaio, SSB sabato 17 gennaio 2026, 13:00–17:00 UTC. Frequenze: CW 3510–3565 (3565–3570 max 15 wpm), 7000–7040; SSB 3600–3775, 7060–7200; PSK63 3580–3590, 7040–7045; RTTY 3590–3620, 7045–7060 kHz. Una stazione vale una volta per modo e per banda. Scambio RS(T) + progressivo unico per tutte le bande. 1 punto per QSO valido; punteggio = numero di QSO. Errori: perdita di un altro punto. Log Cabrillo entro le 23:59:59 UTC del giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB AFS 80m & 40m 2026 (contest tra i club affiliati RSGB; le stazioni non UK possono partecipare come individuali). AFS CW sabato 3 gennaio, Datamodes domenica 11 gennaio, SSB sabato 17 gennaio 2026, 13:00–17:00 UTC. Frequenze: CW 3510–3565 (3565–3570 max 15 wpm), 7000–7040; SSB 3600–3775, 7060–7200; PSK63 3580–3590, 7040–7045; RTTY 3590–3620, 7045–7060 kHz. Una stazione vale una volta per modo e per banda. Scambio RS(T) + progressivo unico per tutte le bande. 1 punto per QSO valido; punteggio = numero di QSO. Errori: perdita di un altro punto. Log Cabrillo entro le 23:59:59 UTC del giorno dopo. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB AFS 80m & 40m Contests 2026, https://www.rsgbcc.org/hf/rules/2026/rafs.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "HP",
+    "label": "Potenza massima di licenza, CW",
+    "assisted": "ASSISTED",
+    "mode": "CW",
+    "notes": "Tutte le stazioni sono assistite; squadre di club solo dal UK&CD, le altre stazioni come individuali."
+   },
+   {
+    "id": "100W",
+    "label": "100 W, CW",
+    "assisted": "ASSISTED",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "10W",
+    "label": "10 W, CW",
+    "assisted": "ASSISTED",
+    "mode": "CW",
+    "powerMaxW": 10
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3570,
+    "forbidden": false,
+    "reason": "RSGB 80 m: CW solo 3510–3570 kHz (3565–3570 al massimo 15 wpm)"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7000,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "RSGB AFS: CW su 40 m solo 7000–7040 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Cabrillo RSGB-AFS-CW entro le 23:59:59 UTC del giorno dopo; scegliere il club AFS dall'elenco del robot. Progressivo unico per le due bande (interlacciato ammesso, mai lo stesso numero a due stazioni)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

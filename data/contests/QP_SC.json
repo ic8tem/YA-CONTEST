@@ -168,5 +168,742 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea a 4 lettere (SC), stato (DC compreso), provincia, \"DX\" (non il paese). Fuori SC: 2 punti per QSO con stazioni SC in ogni modo; stazioni SC: 2 punti con altre SC, 4 con le altre. Tutti i digitali (RTTY, PSK, FT8/FT4) sono un solo modo; ogni stazione una volta per banda e modo. Moltiplicatori per banda e modo: fuori SC le 46 contee; stazioni SC contee + stati (SC con la prima contea, DC compreso) + province; i DX valgono solo punti. Bonus dopo i moltiplicatori, una volta per banda e modo: W4CAE 350, WW4SF 250, K4YTZ 250. I QSO tra stazioni fuori SC non valgono. Non modellati: mobili/expedition che cambiano contea (si rilavorano), moltiplicatori delle contee attivate dai mobili SC, confini di contea. Log Cabrillo SC-QSO-PARTY entro 14 giorni."
+ "notes": "Scambio: rapporto + contea a 4 lettere (SC), stato (DC compreso), provincia, \"DX\" (non il paese). Fuori SC: 2 punti per QSO con stazioni SC in ogni modo; stazioni SC: 2 punti con altre SC, 4 con le altre. Tutti i digitali (RTTY, PSK, FT8/FT4) sono un solo modo; ogni stazione una volta per banda e modo. Moltiplicatori per banda e modo: fuori SC le 46 contee; stazioni SC contee + stati (SC con la prima contea, DC compreso) + province; i DX valgono solo punti. Bonus dopo i moltiplicatori, una volta per banda e modo: W4CAE 350, WW4SF 250, K4YTZ 250. I QSO tra stazioni fuori SC non valgono. Non modellati: mobili/expedition che cambiano contea (si rilavorano), moltiplicatori delle contee attivate dai mobili SC, confini di contea. Log Cabrillo SC-QSO-PARTY entro 14 giorni.",
+ "rules": {
+  "source": "South Carolina QSO Party Rules (rev. 2.2.26), https://scqso.com/wp-content/uploads/2026/02/SCQPRULES2024_0126.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "SCQP: le stazioni fuori dalla Carolina del Sud non possono contare QSO con stazioni non SC o DX"
+   }
+  ],
+  "timing": {
+   "durationHours": 11
+  },
+  "categories": [
+   {
+    "id": "IN-SO-MIXED-HIGH",
+    "label": "Carolina del Sud, singolo operatore, misto, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-MIXED-LOW",
+    "label": "Carolina del Sud, singolo operatore, misto, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-MIXED-QRP",
+    "label": "Carolina del Sud, singolo operatore, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-CW-HIGH",
+    "label": "Carolina del Sud, singolo operatore, CW, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-CW-LOW",
+    "label": "Carolina del Sud, singolo operatore, CW, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-CW-QRP",
+    "label": "Carolina del Sud, singolo operatore, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-SSB-HIGH",
+    "label": "Carolina del Sud, singolo operatore, fonia, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-SSB-LOW",
+    "label": "Carolina del Sud, singolo operatore, fonia, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-SSB-QRP",
+    "label": "Carolina del Sud, singolo operatore, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-DIGITAL-HIGH",
+    "label": "Carolina del Sud, singolo operatore, digitale, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-DIGITAL-LOW",
+    "label": "Carolina del Sud, singolo operatore, digitale, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-SO-DIGITAL-QRP",
+    "label": "Carolina del Sud, singolo operatore, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-MIXED-HIGH",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-MIXED-LOW",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, misto, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-MIXED-QRP",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-CW-HIGH",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-CW-LOW",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, CW, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-CW-QRP",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-SSB-HIGH",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-SSB-LOW",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, fonia, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-SSB-QRP",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-DIGITAL-HIGH",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, digitale, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-DIGITAL-LOW",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, digitale, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "IN-MS-DIGITAL-QRP",
+    "label": "Carolina del Sud, multi-operatore un trasmettitore, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "IN-MM-MIXED-HIGH",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-MIXED-LOW",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, misto, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-MIXED-QRP",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-CW-HIGH",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-CW-LOW",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, CW, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-CW-QRP",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-SSB-HIGH",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-SSB-LOW",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, fonia, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-SSB-QRP",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-DIGITAL-HIGH",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, digitale, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-DIGITAL-LOW",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, digitale, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "IN-MM-DIGITAL-QRP",
+    "label": "Carolina del Sud, multi-operatore multi-trasmettitore, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-SO-MIXED-HIGH",
+    "label": "Fuori Carolina del Sud, singolo operatore, misto, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-MIXED-LOW",
+    "label": "Fuori Carolina del Sud, singolo operatore, misto, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-MIXED-QRP",
+    "label": "Fuori Carolina del Sud, singolo operatore, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-CW-HIGH",
+    "label": "Fuori Carolina del Sud, singolo operatore, CW, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-CW-LOW",
+    "label": "Fuori Carolina del Sud, singolo operatore, CW, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-CW-QRP",
+    "label": "Fuori Carolina del Sud, singolo operatore, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-SSB-HIGH",
+    "label": "Fuori Carolina del Sud, singolo operatore, fonia, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-SSB-LOW",
+    "label": "Fuori Carolina del Sud, singolo operatore, fonia, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-SSB-QRP",
+    "label": "Fuori Carolina del Sud, singolo operatore, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-DIGITAL-HIGH",
+    "label": "Fuori Carolina del Sud, singolo operatore, digitale, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-DIGITAL-LOW",
+    "label": "Fuori Carolina del Sud, singolo operatore, digitale, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-SO-DIGITAL-QRP",
+    "label": "Fuori Carolina del Sud, singolo operatore, digitale, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-MIXED-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-MIXED-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, misto, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-MIXED-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-CW-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-CW-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, CW, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-CW-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-SSB-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-SSB-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, fonia, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-SSB-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-DIGITAL-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, digitale, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-DIGITAL-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, digitale, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MS-DIGITAL-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore un trasmettitore, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": ""
+   },
+   {
+    "id": "OUT-MM-MIXED-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-MIXED-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, misto, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-MIXED-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-CW-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-CW-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, CW, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-CW-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-SSB-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-SSB-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, fonia, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-SSB-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-DIGITAL-HIGH",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, digitale, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "mode": "DIGI",
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-DIGITAL-LOW",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, digitale, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "OUT-MM-DIGITAL-QRP",
+    "label": "Fuori Carolina del Sud, multi-operatore multi-trasmettitore, digitale, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo."
+   },
+   {
+    "id": "MOBILE-SO",
+    "label": "Mobile singolo operatore (solo SC)",
+    "operator": "SINGLE-OP",
+    "notes": "CATEGORY-STATION: MOBILE; almeno due contee SC con almeno un QSO ciascuna; autista ammesso se non opera."
+   },
+   {
+    "id": "MOBILE-MO",
+    "label": "Mobile multi-operatore (solo SC)",
+    "operator": "MULTI-OP",
+    "notes": "CATEGORY-STATION: MOBILE."
+   },
+   {
+    "id": "EXPEDITION",
+    "label": "Expedition (solo stazioni SC)",
+    "notes": "CATEGORY-STATION: MOBILE; postazione temporanea tipo Field Day, tutto entro un cerchio di 1000 piedi; nessuna struttura d'antenna permanente."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.scqso.com",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo dal sito (menu Log Submission), file Cabrillo .log o .cbr, entro 14 giorni; niente log cartacei. Le stazioni fuori stato che operano da più stati mandano un log per stato. Niente ripetitori."
+  }
+ }
 }

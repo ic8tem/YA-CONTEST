@@ -54,7 +54,8 @@ public sealed class Settings
     public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
-    public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e inizio di CW/RTTY (ms)
+    public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
+    public int RttyLeadMs { get; set; } = 150;       // ritardo tra PTT e primo carattere RTTY (ms): AFSK con la nota del mark
     public int PttTailMs { get; set; } = 30;         // coda: PTT ancora chiuso dopo la fine (ms)
     public int TuneSeconds { get; set; } = 5;        // durata del TUNE (portante per accordare)
     /// <summary>Numeri tagliati nel progressivo in CW: "" = solo 599 → 5NN, "T" = anche 0 → T, "TN" = 0 → T e 9 → N.</summary>
@@ -86,6 +87,8 @@ public sealed class Settings
 
     // Rete
     public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";
+    public string ClusterCustom1 { get; set; } = "";   // indirizzi scritti dall'utente (host:porta)
+    public string ClusterCustom2 { get; set; } = "";
     public bool ClusterAutoConnect { get; set; }
     public bool N1mmUdp { get; set; } = true;
     public string N1mmUdpTarget { get; set; } = "127.0.0.1:12060";

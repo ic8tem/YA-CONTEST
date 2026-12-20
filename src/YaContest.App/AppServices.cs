@@ -719,10 +719,30 @@ public sealed partial class AppServices : IDisposable
         _rtty?.SetTransmitting(true);
         try
         {
-            if (_fsk != null) { await _fsk.SendAsync(payload).ConfigureAwait(false); return; }
+            if (_fsk != null)
+            {
+                // FSK: ritardo RTTY tra PTT e primo carattere (la radio trasmette il mark a riposo), poi si torna a quello del CW
+                var ptt = _ptt;
+                if (ptt != null) ptt.LeadMs = Math.Clamp(_s.RttyLeadMs, 0, 2000);
+                try { await _fsk.SendAsync(payload).ConfigureAwait(false); }
+                finally { if (ptt != null) ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); }
+                return;
+            }
             const int rate = 48000;
             float[] samples;
-            try { samples = RttyEngine.TxAfsk(payload, rate, _s.RttyMark, _s.RttyMark + _s.RttyShift); }
+            try
+            {
+                samples = RttyEngine.TxAfsk(payload, rate, _s.RttyMark, _s.RttyMark + _s.RttyShift);
+                // AFSK: prima dei caratteri la nota del mark per il ritardo RTTY, così chi riceve si aggancia e non perde le prime lettere
+                int lead = Math.Clamp(_s.RttyLeadMs, 0, 2000) * rate / 1000;
+                if (lead > 0)
+                {
+                    var idle = Tone(_s.RttyMark, lead / (double)rate, rate);
+                    var all = new float[idle.Length + samples.Length];
+                    idle.CopyTo(all, 0); samples.CopyTo(all, idle.Length);
+                    samples = all;
+                }
+            }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); return; }
             await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);

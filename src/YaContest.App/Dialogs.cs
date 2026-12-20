@@ -180,7 +180,7 @@ public sealed class RadioDialog : FormDialog
     readonly Settings _s;
     readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
-    readonly NumericUpDown _tune, _pttLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
@@ -209,7 +209,8 @@ public sealed class RadioDialog : FormDialog
         _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
-        _pttLead = Row("Ritardo dopo il PTT (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e l'inizio di CW e RTTY, per i relè di radio e ampli (es. 50–100 ms con un ampli a relè).");
+        _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
+        _rttyLead = Row("Ritardo PTT → RTTY (ms)", Num(s.RttyLeadMs, 0, 2000), "Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).");
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
@@ -278,7 +279,7 @@ public sealed class RadioDialog : FormDialog
         _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
-        _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
+        _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
         var oldRender = _s.RenderMode;
@@ -294,6 +295,10 @@ public sealed class RadioDialog : FormDialog
 public sealed class NetworkDialog : FormDialog
 {
     readonly Settings _s;
+    const string Custom1 = "✎ indirizzo tuo n. 1", Custom2 = "✎ indirizzo tuo n. 2";
+    readonly List<ClusterCatalog.Entry> _clusters;
+    readonly ComboBox _clusterCb;
+    readonly TextBox _cluster2;
     readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
     readonly CheckBox _auto, _n1mm, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
@@ -304,7 +309,15 @@ public sealed class NetworkDialog : FormDialog
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
-        _cluster = Row("Server telnet", Tb(s.ClusterHost), "Es. dxc.ve7cc.net:23, telnet.reversebeacon.net:7000 (RBN CW), :7001 (RBN digitali).");
+        _clusters = ClusterCatalog.Load();
+        var items = _clusters.Select(c => c.Label).ToList();
+        items.Add(Custom1); items.Add(Custom2);
+        string sel = _clusters.FirstOrDefault(c => c.Address.Equals(s.ClusterHost, StringComparison.OrdinalIgnoreCase))?.Label
+                     ?? (s.ClusterHost == s.ClusterCustom2 && s.ClusterCustom2.Length > 0 ? Custom2 : Custom1);
+        _clusterCb = Row("Cluster", Combo(items, sel), "Nodi pubblici con skimmer CW/RTTY (elenco in data/clusters.csv, guida in docs/CLUSTER.md), oppure uno dei due indirizzi tuoi.");
+        _clusterCb.MaxDropDownHeight = 420;
+        _cluster = Row("Indirizzo tuo n. 1", Tb(s.ClusterCustom1.Length > 0 ? s.ClusterCustom1 : (_clusters.Any(c => c.Address == s.ClusterHost) ? "" : s.ClusterHost)), "host:porta, es. il nodo del tuo club.");
+        _cluster2 = Row("Indirizzo tuo n. 2", Tb(s.ClusterCustom2), "host:porta.");
         _auto = Row("Connetti all'avvio", new CheckBox { IsChecked = s.ClusterAutoConnect });
         Section("Altri programmi");
         _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "contactinfo, RadioInfo, spot" });
@@ -344,7 +357,10 @@ public sealed class NetworkDialog : FormDialog
     }
     protected override void Apply()
     {
-        _s.ClusterHost = _cluster.Text ?? ""; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
+        _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
+        var pick = _clusterCb.SelectedItem as string;
+        _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
@@ -563,6 +579,38 @@ public static class RigCatalog
             .OrderBy(e => Array.IndexOf(top, e.Manufacturer) is var i && i >= 0 ? i : top.Length)
             .ThenBy(e => e.Manufacturer, StringComparer.OrdinalIgnoreCase).ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
         return _cache;
+    }
+}
+
+/// <summary>Cluster pubblici (data/clusters.csv: nome;indirizzo;software;skimmer;zona;note).</summary>
+public static class ClusterCatalog
+{
+    public sealed record Entry(string Name, string Address, string Software, string Skimmer, string Zone, string Note)
+    {
+        public string Label => $"{Name} — {Address}" + (Skimmer is "" or "no" ? "" : $"  [skimmer {Skimmer}]");
+    }
+
+    public static List<Entry> Load()
+    {
+        var list = new List<Entry>();
+        try
+        {
+            var f = Path.Combine(AppContext.BaseDirectory, "data", "clusters.csv");
+            foreach (var line in File.ReadLines(f))
+            {
+                if (line.StartsWith("#") || line.StartsWith("nome;") || line.Trim().Length == 0) continue;
+                var p = line.Split(';');
+                if (p.Length >= 2 && p[1].Contains(':')) list.Add(new Entry(p[0].Trim(), p[1].Trim(), p.ElementAtOrDefault(2)?.Trim() ?? "", p.ElementAtOrDefault(3)?.Trim() ?? "", p.ElementAtOrDefault(4)?.Trim() ?? "", p.ElementAtOrDefault(5)?.Trim() ?? ""));
+            }
+        }
+        catch { }
+        if (list.Count == 0)
+        {
+            list.Add(new Entry("RBN CW/RTTY", "telnet.reversebeacon.net:7000", "RBN", "cw+rtty", "", ""));
+            list.Add(new Entry("RBN digitali", "telnet.reversebeacon.net:7001", "RBN", "ft8", "", ""));
+            list.Add(new Entry("VE7CC", "dxc.ve7cc.net:23", "CC Cluster", "cw+rtty", "NA", ""));
+        }
+        return list;
     }
 }
 

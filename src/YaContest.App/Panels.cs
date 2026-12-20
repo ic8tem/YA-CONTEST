@@ -187,14 +187,20 @@ public sealed class DigitalPanel : UserControl
         var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap;
         DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
+        // cascata orizzontale del CW (da CWKey): sopra il testo, solo in CW
+        Waterfall.Height = 150; Waterfall.IsVisible = false; Waterfall.Margin = new Thickness(0, 0, 0, 4);
+        DockPanel.SetDock(Waterfall, Dock.Top); dp.Children.Add(Waterfall);
         dp.Children.Add(_scroll);
         Content = Ui.Panel("Testo ricevuto", dp, right);
     }
 
+    /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
+    public HWaterfall Waterfall { get; } = new();
+
     public void SetStatus(string s) => _status.Text = s;
 
     /// <summary>In CW la scelta del decodificatore RTTY (A/B/C) non serve.</summary>
-    public void SetCwMode(bool cw) => _decoder.IsVisible = !cw;
+    public void SetCwMode(bool cw) { _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; }
 
     public void Append(string chars)
     {

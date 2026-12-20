@@ -21,6 +21,11 @@ public interface ICwKeyer : IDisposable
     /// <summary>Carattere appena trasmesso (per evidenziare il testo inviato).</summary>
     event Action<char>? Echo;
     event Action<bool>? SendingChanged;
+    /// <summary>
+    /// Accordatura: tasto giù (portante) per <paramref name="duration"/>, PTT compreso; false se questo keyer non sa farlo.
+    /// Si ferma prima con <paramref name="ct"/> o <see cref="Abort"/>.
+    /// </summary>
+    Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct) => Task.FromResult(false);
 }
 
 /// <summary>
@@ -77,6 +82,26 @@ public sealed class SerialLineCwKeyer : ICwKeyer
     }
 
     void Key(bool down) { try { _port.SetLine(_line, down ^ Invert); } catch { } }
+
+    public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
+    {
+        if (IsSending) return false;
+        IsSending = true; SendingChanged?.Invoke(true);
+        bool pttUp = false;
+        try
+        {
+            if (_ptt != null) { _ptt.On(); pttUp = true; await Task.Delay(30, CancellationToken.None).ConfigureAwait(false); }
+            Key(true);
+            try { await Task.Delay(duration, ct).ConfigureAwait(false); } catch (OperationCanceledException) { }
+            return true;
+        }
+        finally
+        {
+            Key(false);
+            if (pttUp) { try { _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
+            IsSending = false; SendingChanged?.Invoke(false);
+        }
+    }
 
     void SetSending(bool s) { if (IsSending == s) return; IsSending = s; try { SendingChanged?.Invoke(s); } catch { } }
 

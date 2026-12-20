@@ -9,10 +9,11 @@
 // richiesta del flusso (conninfo 0x90 con le nostre porte locali) → status (0x50, porte CI-V e audio della radio).
 // Il token si rinnova ogni 60 s (0x05). Alla chiusura: token 0x01 (rimozione) e disconnect 0x05.
 //
-// Flusso audio (50003): NON implementato. La richiesta del flusso dichiara comunque rx audio (LPCM 16 bit 8 kHz) e una
-// porta audio locale riservata, come fa wfview, perché è l'unica configurazione provata con le radio vere; per
-// aggiungerlo serve una classe IcomAudioStream : IcomUdpStream (are-you-there/ready, pacchetti audio 0x18 + dati,
-// sequenze proprie, TX con codec e buffer) da avviare in OnStreamReady sulla porta audio ricevuta nello status.
+// Flusso audio (50003): in IcomAudioStream.cs, solo con IcomLanSettings.EnableAudio. Senza, la richiesta del flusso
+// resta quella di prima: rx audio dichiarato (LPCM 16 bit 8 kHz) verso una porta audio locale riservata e mai letta,
+// come fa wfview, perché è l'unica configurazione provata con le radio vere. Con l'audio: LPCM 16 bit mono alla
+// frequenza scelta (se la radio la offre) e, se la radio offre il TX (txsample >= 2, come controlla wfview), TX
+// LPCM 16 bit alla stessa frequenza.
 using System.Net;
 
 namespace YaContest.Radio.Icom;
@@ -64,6 +65,10 @@ internal sealed class IcomControlStream : IcomUdpStream
     public bool Authenticated => _authenticated;
     public IcomRadioCap? Radio => _radio;
     public string ConnectionType { get; private set; } = "";
+    /// <summary>Frequenza audio RX chiesta nell'ultima richiesta del flusso (0 = audio non chiesto).</summary>
+    public int AudioRxRate { get; private set; }
+    /// <summary>Frequenza audio TX chiesta (0 = niente TX).</summary>
+    public int AudioTxRate { get; private set; }
 
     /// <summary>Errore definitivo (utente/password errati, radio non trovata): non ha senso ritentare.</summary>
     public Action<string>? FatalError;
@@ -264,15 +269,25 @@ internal sealed class IcomControlStream : IcomUdpStream
         else Buffer.BlockCopy(radio.GuidBlock, 0, p, 0x20, 16);
         IcomPkt.PutStr(p, 0x40, 32, radio.Name);
         var u = IcomPkt.Passcode(_s.User ?? ""); Buffer.BlockCopy(u, 0, p, 0x60, u.Length);
+        int rxRate = 8000, txRate = 0, txBuffer = 150;
+        if (_s.EnableAudio)
+        {
+            rxRate = IcomAudioStream.ChooseRate(radio.RxSample, _s.AudioSampleRate);
+            // come wfview: TX solo se la radio annuncia frequenze TX (txsample >= 2); stessa frequenza dell'RX
+            if (_s.AudioTx && radio.TxSample >= 2) txRate = IcomAudioStream.ChooseRate(radio.TxSample, rxRate);
+            txBuffer = Math.Clamp(_s.AudioTxBufferMs, 20, 1000);
+        }
+        AudioRxRate = _s.EnableAudio ? rxRate : 0;
+        AudioTxRate = txRate;
         p[0x70] = 0x01;          // rxenable
-        p[0x71] = 0x00;          // txenable: niente audio TX
-        p[0x72] = 0x04;          // rxcodec: LPCM 16 bit mono
-        p[0x73] = 0x00;          // txcodec
-        IcomPkt.W32BE(p, 0x74, 8000);   // rxsample
-        IcomPkt.W32BE(p, 0x78, 0);      // txsample
+        p[0x71] = txRate > 0 ? (byte)0x01 : (byte)0x00;   // txenable (senza audio: niente TX)
+        p[0x72] = IcomAudioStream.CodecLpcm16Mono;        // rxcodec: LPCM 16 bit mono
+        p[0x73] = txRate > 0 ? IcomAudioStream.CodecLpcm16Mono : (byte)0x00;   // txcodec
+        IcomPkt.W32BE(p, 0x74, (uint)rxRate);   // rxsample
+        IcomPkt.W32BE(p, 0x78, (uint)txRate);   // txsample
         IcomPkt.W32BE(p, 0x7c, (uint)civLocal);
         IcomPkt.W32BE(p, 0x80, (uint)audioLocal);
-        IcomPkt.W32BE(p, 0x84, 150);    // txbuffer (ms)
+        IcomPkt.W32BE(p, 0x84, (uint)txBuffer); // txbuffer (ms)
         p[0x88] = 0x01;          // convert
         SendTracked(p);
     }

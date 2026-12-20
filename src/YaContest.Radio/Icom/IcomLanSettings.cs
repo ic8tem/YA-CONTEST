@@ -20,6 +20,20 @@ public sealed record IcomLanSettings
     /// <summary>Nome del computer mostrato dalla radio ("in uso da …"). Al massimo 15 caratteri ASCII.</summary>
     public string ClientName { get; init; } = "YA-CONTEST";
 
+    /// <summary>
+    /// Apre anche il flusso audio (porta 50003) e rende disponibile <see cref="IcomLanTransport.Audio"/>. Falso (il
+    /// predefinito) = solo CAT, con la stessa richiesta del flusso di prima.
+    /// </summary>
+    public bool EnableAudio { get; init; }
+    /// <summary>Frequenza di campionamento chiesta alla radio per l'audio (LPCM 16 bit mono): 8000, 12000, 16000, 24000, 48000.</summary>
+    public int AudioSampleRate { get; init; } = 16000;
+    /// <summary>Chiede anche l'audio dal PC verso la radio (se la radio lo offre).</summary>
+    public bool AudioTx { get; init; } = true;
+    /// <summary>Buffer TX della radio in ms (campo txbuffer della richiesta; wfview: latenza TX).</summary>
+    public int AudioTxBufferMs { get; init; } = 150;
+    /// <summary>Buchi fino a questo numero di pacchetti audio diventano silenzio; oltre si riparte.</summary>
+    public int AudioMaxGapFillPackets { get; init; } = 10;
+
     /// <summary>Tempo massimo per Open() (accesso + apertura del flusso CI-V).</summary>
     public int OpenTimeoutMs { get; init; } = 10000;
     /// <summary>Senza pacchetti dalla radio per questo tempo il collegamento è considerato perso e si ricollega.</summary>

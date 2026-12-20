@@ -24,8 +24,8 @@
 // interpretati dove serve e pubblicati con LanMessage: Hamlib vede solo risposte CAT normali. Le linee DTR/RTS non
 // esistono: il PTT va comandato via CAT (TX;/RX;), in Hamlib PTT = RIG.
 //
-// Fuori portata: l'audio in rete (VoIP integrato, "##VP1;"/"##VP2;" e flusso su UDP 60001 con formato non pubblicato
-// nei manuali). Per averlo servirebbe ricostruire il formato dei pacchetti audio di ARCP-890 o usare ARHP/ARCP.
+// L'audio in rete (VoIP integrato, "##VP1;" e flusso RTP su UDP 60001, formato non pubblicato nei manuali) è in
+// KenwoodLanAudio.cs, sopra questa sessione (open890 e wfview come fonti).
 using System.Net.Sockets;
 using System.Text;
 using YaContest.Radio.Ports;

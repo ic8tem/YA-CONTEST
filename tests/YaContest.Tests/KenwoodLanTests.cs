@@ -31,6 +31,8 @@ sealed class FakeKenwoodLanRadio : IDisposable
     public long Freq = 14025000;
     public int Port => ((IPEndPoint)_l.LocalEndpoint).Port;
     public int Logins, PsCount, CnRefused;
+    /// <summary>Stato VoIP impostato con ##VP0/1/2 (la radio risponde ripetendo il comando).</summary>
+    public volatile int VoipMode;
     public readonly List<string> Received = new();
 
     public FakeKenwoodLanRadio(KenwoodLanModel model = KenwoodLanModel.Ts890)
@@ -122,6 +124,8 @@ sealed class FakeKenwoodLanRadio : IDisposable
                     else if (cmd == "PS;") { Interlocked.Increment(ref PsCount); Send("PS1;"); }
                     else if (cmd == "ID;") Send(_model == KenwoodLanModel.Ts990 ? "ID024;" : "ID024;");
                     else if (cmd == "##ST;") Send("##ST000102000000;");
+                    else if (cmd == "##VP;") Send("##VP" + VoipMode + ";");
+                    else if (cmd.Length == 6 && cmd.StartsWith("##VP") && cmd[4] is >= '0' and <= '2') { VoipMode = cmd[4] - '0'; Send(cmd); }
                     else Send("?;");
                 }
             }

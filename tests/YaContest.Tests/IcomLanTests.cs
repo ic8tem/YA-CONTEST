@@ -215,10 +215,20 @@ sealed class FakeIcomRadio : IDisposable
 
     public int ControlPort { get; }
     public int CivPort { get; }
+    /// <summary>Porta del flusso audio (annunciata nello status, come 50003 sulla radio vera).</summary>
+    public int AudioPort { get; }
+    /// <summary>Frequenze audio annunciate nelle capacità (maschera, come il server di wfview: 0x8b01 = tutte).</summary>
+    public ushort RxSampleMask { get; init; } = 0x8b01;
+    public ushort TxSampleMask { get; init; } = 0x8b01;
+    /// <summary>Ultima richiesta del flusso (conninfo 0x90) ricevuta, per controllarne i campi audio.</summary>
+    public byte[]? LastStreamRequest;
+    public int AudioDisconnects, AudioReadies;
+    /// <summary>Pacchetti audio TX arrivati dal cliente (intestazione compresa).</summary>
+    public readonly List<byte[]> AudioTxPackets = new();
 
     public int Logins, LoginsOk, TokenRenewals, TokenRemoved, ControlDisconnects, CivDisconnects, CivOpens, CivCloses;
     public int StreamRequests, RequestedCivPort, RetransmitRequests;
-    public readonly int[] ClientPingReplies = new int[2], ClientIdles = new int[2], ClientPings = new int[2];
+    public readonly int[] ClientPingReplies = new int[3], ClientIdles = new int[3], ClientPings = new int[3];
     public readonly List<byte[]> CivFrames = new();
     /// <summary>Controlli falliti sui pacchetti del cliente (le asserzioni nel thread della radio finiscono qui).</summary>
     public readonly List<string> Errors = new();
@@ -231,8 +241,9 @@ sealed class FakeIcomRadio : IDisposable
         public readonly Dictionary<ushort, byte[]> Tx = new();
     }
 
-    readonly UdpClient _ctl, _civ;
-    readonly Peer[] _peers = { new() { MyId = 0x11110001 }, new() { MyId = 0x22220002 } };
+    readonly UdpClient _ctl, _civ, _aud;
+    readonly Peer[] _peers = { new() { MyId = 0x11110001 }, new() { MyId = 0x22220002 }, new() { MyId = 0x33330003 } };
+    ushort _audioSendSeq;
     readonly Thread[] _threads;
     readonly Timer _timer;
     readonly object _gate = new();
@@ -245,9 +256,12 @@ sealed class FakeIcomRadio : IDisposable
     {
         _ctl = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
         _civ = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        _aud = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
         ControlPort = ((IPEndPoint)_ctl.Client.LocalEndPoint!).Port;
         CivPort = ((IPEndPoint)_civ.Client.LocalEndPoint!).Port;
-        _threads = new[] { new Thread(() => Loop(0)) { IsBackground = true }, new Thread(() => Loop(1)) { IsBackground = true } };
+        AudioPort = ((IPEndPoint)_aud.Client.LocalEndPoint!).Port;
+        _threads = new[] { new Thread(() => Loop(0)) { IsBackground = true }, new Thread(() => Loop(1)) { IsBackground = true },
+                           new Thread(() => Loop(2)) { IsBackground = true } };
         foreach (var th in _threads) th.Start();
         _timer = new Timer(_ => KeepAlive(), null, 100, 100);
     }
@@ -270,7 +284,7 @@ sealed class FakeIcomRadio : IDisposable
 
     void Changed() { lock (_gate) Monitor.PulseAll(_gate); }
 
-    UdpClient Sock(int i) => i == 0 ? _ctl : _civ;
+    UdpClient Sock(int i) => i == 0 ? _ctl : i == 1 ? _civ : _aud;
 
     void Loop(int i)
     {
@@ -324,7 +338,7 @@ sealed class FakeIcomRadio : IDisposable
         if (_disposed) return;
         if (!Silent)
         {
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 3; i++)
             {
                 var p = _peers[i];
                 lock (p)
@@ -357,10 +371,13 @@ sealed class FakeIcomRadio : IDisposable
                     return;
                 case 0x06:
                     p.RemoteId = sentId;
+                    if (i == 2) Interlocked.Increment(ref AudioReadies);
                     Send(i, p, Pkt(0x10, 0x06, seq, p));
                     return;
                 case 0x05:
-                    if (i == 0) Interlocked.Increment(ref ControlDisconnects); else Interlocked.Increment(ref CivDisconnects);
+                    if (i == 0) Interlocked.Increment(ref ControlDisconnects);
+                    else if (i == 1) Interlocked.Increment(ref CivDisconnects);
+                    else Interlocked.Increment(ref AudioDisconnects);
                     Send(i, p, Pkt(0x10, 0x00, seq, p));
                     p.Ep = null;
                     return;
@@ -393,7 +410,38 @@ sealed class FakeIcomRadio : IDisposable
             else if (seq == p.PingSeq) { p.PingSeq++; Interlocked.Increment(ref ClientPingReplies[i]); }
             return;
         }
-        if (i == 0) HandleControl(p, r); else HandleCiv(p, r);
+        if (i == 0) HandleControl(p, r);
+        else if (i == 1) HandleCiv(p, r);
+        else if (r.Length > 0x18) lock (AudioTxPackets) AudioTxPackets.Add(r);
+    }
+
+    /// <summary>
+    /// Manda audio LPCM 16 bit LE al cliente in pacchetti come quelli della radio (wfview icomserver.cpp
+    /// receiveAudioData): ident 0x0080, sendseq e datalen big-endian, dati da 0x18. skip(k) = il pacchetto k si perde
+    /// (resta però disponibile per la ritrasmissione), dup(k) = arriva due volte.
+    /// </summary>
+    public int StreamAudio(short[] pcm, int samplesPerPacket, Func<int, bool>? skip = null, Func<int, bool>? dup = null)
+    {
+        var p = _peers[2];
+        int k = 0;
+        for (int o = 0; o < pcm.Length; o += samplesPerPacket, k++)
+        {
+            int n = Math.Min(samplesPerPacket, pcm.Length - o);
+            byte[] b;
+            lock (p)
+            {
+                if (p.Ep == null) return k;
+                b = Pkt(0x18 + 2 * n, 0x00, 0, p);
+                W16(b, 0x10, 0x0080);
+                BinaryPrimitives.WriteUInt16BigEndian(b.AsSpan(0x12), _audioSendSeq++);
+                BinaryPrimitives.WriteUInt16BigEndian(b.AsSpan(0x16), (ushort)(2 * n));
+                for (int j = 0; j < n; j++) BinaryPrimitives.WriteInt16LittleEndian(b.AsSpan(0x18 + 2 * j), pcm[o + j]);
+                bool lose = skip?.Invoke(k) == true;
+                SendTracked(2, p, b, send: !lose);
+            }
+            if (dup?.Invoke(k) == true) Send(2, p, b);
+        }
+        return k;
     }
 
     void Resend(int i, Peer p, ushort seq)
@@ -439,6 +487,7 @@ sealed class FakeIcomRadio : IDisposable
             case 0x90:   // richiesta del flusso
             {
                 Interlocked.Increment(ref StreamRequests);
+                LastStreamRequest = r.ToArray();
                 RequestedCivPort = (int)BinaryPrimitives.ReadUInt32BigEndian(r.AsSpan(0x7c));
                 Assert.Equal(0x8010, U16(r, 0x27));
                 Assert.Equal(Mac, r.AsSpan(0x2a, 6).ToArray());
@@ -446,7 +495,7 @@ sealed class FakeIcomRadio : IDisposable
                 Assert.True(FieldEquals(r, 0x60, Passcode(User)));
                 var b = Auth(0x50, p, 0x02, 0x03);
                 BinaryPrimitives.WriteUInt16BigEndian(b.AsSpan(0x42), (ushort)CivPort);
-                BinaryPrimitives.WriteUInt16BigEndian(b.AsSpan(0x46), 50003);
+                BinaryPrimitives.WriteUInt16BigEndian(b.AsSpan(0x46), (ushort)AudioPort);
                 SendTracked(0, p, b);
                 break;
             }
@@ -464,7 +513,7 @@ sealed class FakeIcomRadio : IDisposable
         Encoding.ASCII.GetBytes("ICOM_VAUDIO").CopyTo(b, o + 0x30);
         W16(b, o + 0x50, 0x073f);
         b[o + 0x52] = Civ;
-        W16(b, o + 0x53, 0x8b01); W16(b, o + 0x55, 0x8b01);
+        W16(b, o + 0x53, RxSampleMask); W16(b, o + 0x55, TxSampleMask);
         BinaryPrimitives.WriteUInt32BigEndian(b.AsSpan(o + 0x5a), 115200);
         SendTracked(0, p, b);
     }
@@ -554,7 +603,7 @@ sealed class FakeIcomRadio : IDisposable
     {
         _disposed = true;
         _timer.Dispose();
-        _ctl.Dispose(); _civ.Dispose();
+        _ctl.Dispose(); _civ.Dispose(); _aud.Dispose();
         foreach (var th in _threads) th.Join(1000);
     }
 }

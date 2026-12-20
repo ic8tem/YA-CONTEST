@@ -268,6 +268,15 @@ public sealed partial class AppServices : IDisposable
         if (loc != null && loc.Length >= 6) _w.Map.SetSpots(new[] { (call, loc[..6]) });
     }
 
+    /// <summary>
+    /// Porta delle linee del PTT: quella scelta; se vuota, la porta del CW quando il CW va su DTR/RTS (interfacce a
+    /// due linee: DTR = CW, RTS = PTT), altrimenti quella del CAT.
+    /// </summary>
+    string PttPortName =>
+        _s.PttPort.Length > 0 ? _s.PttPort
+        : _s.CwKeyer is "dtr" or "rts" && _s.CwPort.Length > 0 ? _s.CwPort
+        : _s.RigPort;
+
     // ================================================================== amplificatore
     void StartAmp()
     {
@@ -375,10 +384,12 @@ public sealed partial class AppServices : IDisposable
             _ptt = _s.PttMethod switch
             {
                 "cat" when _rig != null => new PttController(PttMethod.Cat, null, _rig),
-                "dtr" => LinePort(_s.RigPort) is { } pd ? new PttController(PttMethod.Dtr, pd) : null,
-                "rts" => LinePort(_s.RigPort) is { } pr ? new PttController(PttMethod.Rts, pr) : null,
+                "dtr" => LinePort(PttPortName) is { } pd ? new PttController(PttMethod.Dtr, pd) : null,
+                "rts" => LinePort(PttPortName) is { } pr ? new PttController(PttMethod.Rts, pr) : null,
                 _ => null,   // VOX o nessuno
             };
+            // ritardo tra PTT e inizio dell'emissione (relè di radio e ampli) e coda prima di chiudere
+            if (_ptt != null) { _ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); _ptt.TailMs = Math.Clamp(_s.PttTailMs, 0, 2000); }
         }
         catch (Exception ex) { Diagnostics.Write("PTT", ex); _w.Toast("PTT: " + ErrorText.Of(ex)); }
 
@@ -396,6 +407,7 @@ public sealed partial class AppServices : IDisposable
                         {
                             var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
                             wk.SetSpeed(_s.CwWpm);
+                            wk.SetPttTiming(_s.PttLeadMs, _s.PttTailMs);
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
                             Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _w.Toast("WinKeyer pronto"); });
                         }
@@ -611,6 +623,16 @@ public sealed partial class AppServices : IDisposable
         };
     }
 
+    /// <summary>Velocità del CW (PagSu/PagGiù, ±2 WPM): subito sul keyer, anche a metà messaggio se il keyer lo permette.</summary>
+    public void ChangeCwSpeed(int delta)
+    {
+        _s.CwWpm = Math.Clamp(_s.CwWpm + delta, 10, 60);
+        try { _cw?.SetSpeed(_s.CwWpm); } catch (Exception ex) { Diagnostics.Write("Velocità CW", ex); }
+        _w.Toast($"CW {_s.CwWpm} WPM");
+        _w.RefreshAll();
+        _s.Save();
+    }
+
     public void Rit(int dir)
     {
         _ritHz = Math.Clamp(_ritHz + dir * 100, -9900, 9900);
@@ -643,7 +665,32 @@ public sealed partial class AppServices : IDisposable
     async Task SendCw(string text)
     {
         if (!await TxGate().ConfigureAwait(false)) return;
-        try { await _cw!.SendAsync(text + " ").ConfigureAwait(false); }
+        try
+        {
+            // nelle macro «<» alza e «>» abbassa la velocità di 2 WPM; a fine messaggio torna quella di prima
+            if (text.IndexOfAny(new[] { '<', '>' }) >= 0)
+            {
+                int base0 = _s.CwWpm, wpm = base0;
+                var seg = new System.Text.StringBuilder();
+                try
+                {
+                    foreach (var c in text + " ")
+                    {
+                        if (c is '<' or '>')
+                        {
+                            if (seg.Length > 0) { if (!await _cw!.SendAsync(seg.ToString()).ConfigureAwait(false)) return; seg.Clear(); }
+                            wpm = Math.Clamp(wpm + (c == '<' ? 2 : -2), 10, 60);
+                            _cw!.SetSpeed(wpm);
+                        }
+                        else seg.Append(c);
+                    }
+                    if (seg.Length > 0) await _cw!.SendAsync(seg.ToString()).ConfigureAwait(false);
+                }
+                finally { _cw?.SetSpeed(base0); }
+                return;
+            }
+            await _cw!.SendAsync(text + " ").ConfigureAwait(false);
+        }
         catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
         finally { TxDone(); }
     }
@@ -694,8 +741,89 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
+    // ================================================================== accordatura (TUNE)
+    CancellationTokenSource? _tuneCts;
+    public bool Tuning => _tuneCts != null;
+    /// <summary>Fine prevista dell'accordatura (per il conto alla rovescia sul pulsante).</summary>
+    public DateTime TuneEndUtc { get; private set; }
+
+    /// <summary>Sinusoide con fronti morbidi (5 ms), ampiezza 0,7.</summary>
+    public static float[] Tone(double hz, double seconds, int rate)
+    {
+        int n = (int)(seconds * rate), ramp = rate * 5 / 1000;
+        var x = new float[n];
+        double w = 2 * Math.PI * hz / rate;
+        for (int i = 0; i < n; i++) x[i] = (float)(0.7 * Math.Min(1.0, Math.Min(i, n - i) / (double)ramp) * Math.Sin(w * i));
+        return x;
+    }
+
+    /// <summary>
+    /// TUNE: portante per i secondi impostati. CW/SSB: radio in CW e tasto giù (keyer audio: nota continua in SSB;
+    /// solo CAT: RTTY con PTT, portante fissa sul mark). RTTY: solo la nota del mark (AFSK) o FSK fermo sul mark.
+    /// Ripremendo si ferma; a fine accordatura la radio torna nel modo di prima.
+    /// </summary>
+    public void ToggleTune()
+    {
+        if (_tuneCts != null) { _tuneCts.Cancel(); return; }
+        var cts = _tuneCts = new CancellationTokenSource();
+        var dur = TimeSpan.FromSeconds(Math.Clamp(_s.TuneSeconds, 1, 60));
+        TuneEndUtc = DateTime.UtcNow + dur;
+        var mode = _w.CurrentMode;
+        _w.RefreshAll();
+        _ = Task.Run(async () =>
+        {
+            Mode? restore = null;
+            try
+            {
+                if (!await TxGate().ConfigureAwait(false)) return;
+                var rig = _rig;
+                bool rigOk = rig != null && rig.Status == DeviceStatus.Connected;
+                if (mode is Mode.RTTY or Mode.PSK or Mode.DIGI)
+                {
+                    if (_fsk != null && _ptt != null)
+                    {
+                        await _ptt.OnAsync().ConfigureAwait(false);   // FSK a riposo = mark
+                        try { await Task.Delay(dur, cts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { }
+                        finally { try { await _ptt.OffAsync().ConfigureAwait(false); } catch { _ptt.ForceOff(); } }
+                    }
+                    else
+                    {
+                        const int rate = 48000;
+                        int gen = Volatile.Read(ref _txGen);
+                        using var reg = cts.Token.Register(() => { try { RttyEngine.StopPlaying(); } catch { } _txCts?.Cancel(); });
+                        await PlayWithPtt(Tone(_s.RttyMark, dur.TotalSeconds, rate), rate, gen).ConfigureAwait(false);
+                    }
+                    return;
+                }
+                if (_cw is AudioCwKeyer ak) { await ak.TuneAsync(dur, cts.Token).ConfigureAwait(false); return; }
+                if (rigOk && mode is not Mode.CW) { restore = mode; await rig!.SetModeAsync(Mode.CW).ConfigureAwait(false); await Task.Delay(150).ConfigureAwait(false); }
+                bool done = _cw != null && await _cw.TuneAsync(dur, cts.Token).ConfigureAwait(false);
+                if (!done && rigOk)
+                {
+                    // nessun tasto da tenere giù (CW via CAT): portante fissa in RTTY, sul mark
+                    restore ??= mode;
+                    await rig!.SetModeAsync(Mode.RTTY).ConfigureAwait(false);
+                    await Task.Delay(150).ConfigureAwait(false);
+                    await rig.SetPttAsync(true).ConfigureAwait(false);
+                    try { await Task.Delay(dur, cts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { }
+                    finally { try { await rig.SetPttAsync(false).ConfigureAwait(false); } catch { } }
+                }
+                else if (!done) Ui(() => _w.Toast("TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT"));
+            }
+            catch (Exception ex) { Ui(() => _w.Toast("TUNE: " + ErrorText.Of(ex))); }
+            finally
+            {
+                if (restore != null && _rig is { } r) { try { await r.SetModeAsync(restore.Value).ConfigureAwait(false); } catch { } }
+                TxDone();
+                _tuneCts = null;
+                Ui(() => _w.RefreshAll());
+            }
+        });
+    }
+
     public void AbortTx()
     {
+        _tuneCts?.Cancel();
         Interlocked.Increment(ref _txGen);
         _txCts?.Cancel();
         Safe(() => _cw?.Abort());
@@ -765,18 +893,35 @@ public sealed partial class AppServices : IDisposable
         {
             _cwRx = CwAudioDecoder.Open(_s.AudioInDevice, 0, _s.CwPitchHz);
             try { _cwRx.UseDeep = _s.CwDeep && CwAudioDecoder.DeepAvailable; } catch (Exception ex) { Diagnostics.Write("DeepCW", ex); }
+            // cascata: le righe dello spettro arrivano dal Poll (thread dell'interfaccia)
+            var wf = _w.Digital.Waterfall;
+            wf.PitchHz = _s.CwPitchHz;
+            var rx = _cwRx;
+            rx.Receiver.SpectrumRow += (row, sec) => { wf.Add(row, sec); wf.DecodeHz = rx.DecodeHz; };
+            wf.FrequencyClicked += hz => { if (_cwRx == rx) rx.PitchHz = hz; };
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
-            _cwTimer.Tick += (_, _) => PollCw();
+            _cwTimer.Tick += (_, _) => { PollCw(); wf.InvalidateVisual(); };
             _cwTimer.Start();
             _w.Digital.SetStatus($"CW{(_cwRx.UseDeep ? " · DeepCW" : "")} · pitch {_s.CwPitchHz} Hz · {RttyEngine.AudioBackend}");
         }
         catch (Exception ex)
         {
             Diagnostics.Write("CW", ex);
-            _w.Digital.SetStatus("Decodificatore CW non disponibile: " + ex.Message);
             Safe(() => _cwRx?.Dispose()); _cwRx = null;
+            // l'ingresso audio può essere ancora occupato dal decodificatore RTTY appena chiuso: si riprova
+            if (_cwRetries < 5)
+            {
+                _cwRetries++;
+                _w.Digital.SetStatus($"Decodificatore CW: {ex.Message} — nuovo tentativo {_cwRetries}/5…");
+                DispatcherTimer.RunOnce(() => { if (_cwRx == null && _w.CurrentMode is Mode.CW) UpdateCwRx(Mode.CW); }, TimeSpan.FromSeconds(2));
+            }
+            else _w.Digital.SetStatus("Decodificatore CW non disponibile: " + ex.Message + " (controlla l'ingresso audio in Impostazioni › Radio)");
+            return;
         }
+        _cwRetries = 0;
     }
+
+    int _cwRetries;
 
     void StopCwRx()
     {
@@ -1608,6 +1753,24 @@ public sealed class AudioCwKeyer : ICwKeyer
     public event Action<bool>? SendingChanged;
 
     public void SetSpeed(int wpm) => _wpm = Math.Clamp(wpm, 5, 60);
+
+    /// <summary>Accordatura: nota continua al pitch del CW (la radio resta in SSB, dove passa l'audio).</summary>
+    public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
+    {
+        const int rate = 48000;
+        var samples = AppServices.Tone(ToneHz, duration.TotalSeconds, rate);
+        IsSending = true; SendingChanged?.Invoke(true);
+        try
+        {
+            _ptt?.On();
+            RttyEngine.Play(samples, rate, _device);
+            await Task.Delay(80, CancellationToken.None).ConfigureAwait(false);
+            while (RttyEngine.IsPlaying && !ct.IsCancellationRequested) await Task.Delay(20, CancellationToken.None).ConfigureAwait(false);
+            if (ct.IsCancellationRequested) { try { RttyEngine.StopPlaying(); } catch { } }
+            return true;
+        }
+        finally { try { _ptt?.Off(); } catch { try { _ptt?.ForceOff(); } catch { } } IsSending = false; SendingChanged?.Invoke(false); }
+    }
 
     public async Task<bool> SendAsync(string text)
     {

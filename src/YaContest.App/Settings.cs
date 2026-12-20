@@ -48,10 +48,14 @@ public sealed class Settings
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;
     public string RigctldHost { get; set; } = "127.0.0.1:4532";
-    public string PttMethod { get; set; } = "cat";  // cat | dtr | rts | vox
+    public string PttMethod { get; set; } = "cat";
+    public string PttPort { get; set; } = "";       // PTT su DTR/RTS: vuoto = porta del CW (se il CW è su DTR/RTS) o del CAT  // cat | dtr | rts | vox
     public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
+    public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e inizio di CW/RTTY (ms)
+    public int PttTailMs { get; set; } = 30;         // coda: PTT ancora chiuso dopo la fine (ms)
+    public int TuneSeconds { get; set; } = 5;        // durata del TUNE (portante per accordare)
     /// <summary>Numeri tagliati nel progressivo in CW: "" = solo 599 → 5NN, "T" = anche 0 → T, "TN" = 0 → T e 9 → N.</summary>
     public string CwCutNumbers { get; set; } = "";
     public string RttyTx { get; set; } = "afsk";    // afsk | fsk-dtr | fsk-rts | fsk-uart

@@ -38,6 +38,8 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _freq = Ui.Text("", 26, true, "YaText", true);
     readonly Button _modeBtn = new() { Padding = new Thickness(8, 2), FontSize = 12 };
     readonly Button _runBtn = new() { Padding = new Thickness(8, 2), FontSize = 12, FontWeight = FontWeight.Bold };
+    readonly Button _tuneBtn = new() { Padding = new Thickness(8, 2), FontSize = 12, Content = "TUNE", MinWidth = 64 };
+    DispatcherTimer? _tuneTimer;
     readonly TextBlock _radioInfo = Ui.Text("", 12, false, "YaMuted");
     readonly StackPanel _bandPanel = new() { Orientation = Orientation.Horizontal };
     readonly DataGrid _grid = new() { IsReadOnly = true, CanUserSortColumns = false, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column, FontFamily = Ui.Mono, SelectionMode = DataGridSelectionMode.Single };
@@ -176,10 +178,12 @@ public sealed partial class MainWindow : Window
         _bandPanel.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
-        sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_radioInfo);
+        sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo);
         strip.Children.Add(sp);
         _modeBtn.Click += (_, _) => CycleMode();
         _runBtn.Click += (_, _) => { _run = !_run; RefreshRadio(); _call.Focus(); };
+        _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
+        ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
         var stripB = new Border { Child = strip, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(stripB, Dock.Top); root.Children.Add(stripB);
 
@@ -448,10 +452,10 @@ public sealed partial class MainWindow : Window
     {
         _grid.Columns.Clear();
         void Col(string h, string b, double w) =>
-            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? new DataGridLength(w) : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? 0 : 90 });
-        Col("UTC", "Time", 82); Col("Banda", "Band", 58); Col("Modo", "Mode", 58); Col("Nominativo", "Call", 108);
-        Col("RST inv.", "SentRst", 62);
-        Col("Inviato", "SentRest", 86);
+            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 90 });
+        // larghezze minime; le colonne si allargano da sole sul contenuto (UTC intero, IOTA EU-121…)
+        Col("UTC", "Time", 86); Col("Banda", "Band", 54); Col("Modo", "Mode", 54); Col("Nominativo", "Call", 104);
+        Col("Inviato", "Sent", 84);
         // campi ricevuti: per posizione, con le etichette di tutti i tipi di stazione (es. «Stato/Potenza»)
         var specs = def == null || def.Rcvd.Count == 0
             ? new List<List<ExchangeField>> { new() { new ExchangeField { Id = "rst", Kind = "rst", Label = "RST" }, new ExchangeField { Id = "nr", Kind = "serial", Label = "Nr" } } }
@@ -463,7 +467,7 @@ public sealed partial class MainWindow : Window
                               .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             var h = string.Join("/", labels);
             bool rst = specs.All(l => i >= l.Count || l[i].Kind == "rst");
-            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 54 : Math.Clamp(12 + 9 * Math.Max(h.Length, 5), 60, 130));
+            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 54 : Math.Clamp(12 + 9 * Math.Max(h.Length, 6), 70, 130));
         }
         Col("Pt", "Points", 48);
         Col("Molt.", "Mults", 0);
@@ -521,6 +525,20 @@ public sealed partial class MainWindow : Window
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
+        // TUNE: conto alla rovescia sul pulsante mentre la portante è accesa
+        if (Services?.Tuning == true)
+        {
+            var left = Math.Max(0, (Services.TuneEndUtc - DateTime.UtcNow).TotalSeconds);
+            _tuneBtn.Content = $"TUNE {Math.Ceiling(left):0}s";
+            _tuneBtn.Res(Button.BackgroundProperty, "YaDupe");
+            if (_tuneTimer == null) { _tuneTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) }; _tuneTimer.Tick += (_, _) => RefreshRadio(); _tuneTimer.Start(); }
+        }
+        else
+        {
+            _tuneBtn.Content = "TUNE";
+            _tuneBtn.ClearValue(Button.BackgroundProperty);
+            _tuneTimer?.Stop(); _tuneTimer = null;
+        }
         _runBtn.Res(Button.BackgroundProperty, _run ? "YaMult" : "YaNewBg");
         if (_run) _runBtn.Foreground = Brushes.Black; else _runBtn.ClearValue(Button.ForegroundProperty);
         _radioInfo.Text = Services?.RadioStatus ?? "";
@@ -782,8 +800,10 @@ public sealed partial class MainWindow : Window
             case Key.U when e.KeyModifiers == KeyModifiers.Alt: _run = !_run; RefreshRadio(); e.Handled = true; break;
             case Key.Up when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(-1); e.Handled = true; break;
             case Key.Down when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(1); e.Handled = true; break;
-            case Key.PageUp: Services?.Rit(+1); e.Handled = true; break;
-            case Key.PageDown: Services?.Rit(-1); e.Handled = true; break;
+            case Key.PageUp when e.KeyModifiers == KeyModifiers.Control: Services?.Rit(+1); e.Handled = true; break;
+            case Key.PageDown when e.KeyModifiers == KeyModifiers.Control: Services?.Rit(-1); e.Handled = true; break;
+            case Key.PageUp: Services?.ChangeCwSpeed(+2); e.Handled = true; break;     // come N1MM: ±2 WPM
+            case Key.PageDown: Services?.ChangeCwSpeed(-2); e.Handled = true; break;
         }
         if (tb == _call && e.Key == Key.Enter) return;
     }

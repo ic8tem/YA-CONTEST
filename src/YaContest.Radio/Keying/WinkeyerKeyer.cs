@@ -260,6 +260,22 @@ public sealed class WinkeyerKeyer : ICwKeyer
         }
     }
 
+    /// <summary>Ritardo e coda del PTT gestito dal WinKeyer (unità di 10 ms).</summary>
+    public void SetPttTiming(int leadMs, int tailMs)
+    {
+        PttLeadMs = leadMs; PttTailMs = tailMs;
+        try { _port.Write(WinkeyerProtocol.SetPttTiming(leadMs, tailMs)); } catch { }
+    }
+
+    /// <summary>Accordatura: comando «Key Immediate» del WinKeyer (0x0B 01 … 0x0B 00); il PTT lo gestisce il WinKeyer.</summary>
+    public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
+    {
+        try { _port.Write(new byte[] { 0x0B, 0x01 }); } catch { return false; }
+        try { await Task.Delay(duration, ct).ConfigureAwait(false); } catch (OperationCanceledException) { }
+        finally { try { _port.Write(new byte[] { 0x0B, 0x00 }); } catch { } }
+        return true;
+    }
+
     public void SetSpeed(int wpm)
     {
         _wpm = Math.Clamp(wpm, 5, 99);

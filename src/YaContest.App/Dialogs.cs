@@ -178,9 +178,9 @@ public sealed class ContestHeaderDialog : FormDialog
 public sealed class RadioDialog : FormDialog
 {
     readonly Settings _s;
-    readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
+    readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
-    readonly NumericUpDown _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    readonly NumericUpDown _tune, _pttLead, _pttTail, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
@@ -207,9 +207,13 @@ public sealed class RadioDialog : FormDialog
         _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
+        _pttLead = Row("Ritardo dopo il PTT (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e l'inizio di CW e RTTY, per i relè di radio e ampli (es. 50–100 ms con un ampli a relè).");
+        _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
+        _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
         _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = stessa porta del CAT.");
         _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60));
+        _tune = Row("TUNE (secondi)", Num(s.TuneSeconds, 1, 60), "Durata della portante del pulsante TUNE: CW/SSB in CW col tasto giù, RTTY solo la nota del mark.");
         _cut = Row("Numeri tagliati in CW", Combo(CutLabels.Values, CutLabels.GetValueOrDefault(s.CwCutNumbers, CutLabels[""])), "Nel progressivo inviato in CW (es. 001 → TT1). 599 diventa sempre 5NN.");
         _rtty = Row("Trasmissione RTTY", Combo(new[] { "afsk", "fsk-dtr", "fsk-rts", "fsk-uart" }, s.RttyTx), "FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.");
         _fskPort = Row("Porta FSK", Combo(ports, s.RttyFskPort), "Vuoto = stessa porta del CAT.");
@@ -270,8 +274,8 @@ public sealed class RadioDialog : FormDialog
         _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
-        _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
-        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
+        _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
+        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
         var oldRender = _s.RenderMode;
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
@@ -472,7 +476,7 @@ Ctrl+Invio — registra anche se un campo dello scambio non passa il controllo (
 Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
 F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione.
 Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
-Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — RIT.
+Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT.
 Dopo un clic sul log, sulle schede o sulla mappa basta scrivere: lettere, cifre e Invio tornano nel campo nominativo.
 Alt+L — gira il rotore verso la stazione (Alt+Maiusc+L percorso lungo). Le banche dati (Master.dta, MASTER.SCP, call history, CALL3) vanno nella cartella indicata in Impostazioni.
 Nel campo nominativo: una frequenza (es. 14025.3 o 025.3) = QSY; CW, SSB, RTTY, FT8 = cambio modo.

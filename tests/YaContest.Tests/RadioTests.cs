@@ -188,6 +188,30 @@ public class RadioTests
     }
 
     [Fact]
+    public void SerialLineCwKeyer_Tune_TastoGiuPerLaDurata()
+    {
+        var (p, far) = MemPort();
+        var a = (MemoryPortTransport)p.Transport;
+        using var ptt = new PttController(PttMethod.Rts, p) { LeadMs = 10, TailMs = 10 };
+        using var k = new SerialLineCwKeyer(p, PortLine.Dtr, ptt);
+        Assert.True(k.TuneAsync(TimeSpan.FromMilliseconds(300), CancellationToken.None).Wait(5000));
+        Thread.Sleep(80);
+        List<(double Ms, string Line, bool Level)> log;
+        lock (a.LineLog) log = a.LineLog.ToList();
+        var dtr = log.Where(x => x.Line == "DTR").ToList();
+        Assert.Equal(2, dtr.Count);
+        Assert.True(dtr[0].Level); Assert.False(dtr[1].Level);
+        Assert.InRange(dtr[1].Ms - dtr[0].Ms, 280, 450);
+        Assert.False(far.DtrIn); Assert.False(far.RtsIn);   // alla fine tasto e PTT su
+        // interrotto prima della fine
+        using var cts = new CancellationTokenSource(100);
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        Assert.True(k.TuneAsync(TimeSpan.FromSeconds(10), cts.Token).Wait(5000));
+        Assert.True(sw.ElapsedMilliseconds < 2000);
+        Assert.False(far.DtrIn);
+    }
+
+    [Fact]
     public void SerialLineCwKeyer_KeysDtr_WithPttOnRts()
     {
         var (p, far) = MemPort();

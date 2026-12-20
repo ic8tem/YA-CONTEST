@@ -9,7 +9,8 @@
 // pacchetti di chiusura) e si ritenta con attese crescenti; intanto Read restituisce 0 e Write scarta i byte (Hamlib
 // va in timeout e ritenta da solo). Open() invece lancia IOException con un messaggio chiaro se il primo accesso non
 // riesce (radio che non risponde, utente/password errati, radio occupata da un altro programma).
-// Niente DTR/RTS: il PTT passa dal CAT. Audio (porta 50003) non implementato: vedi IcomStreams.cs.
+// Niente DTR/RTS: il PTT passa dal CAT. Audio (porta 50003) solo con IcomLanSettings.EnableAudio: vedi
+// IcomAudioStream.cs e la proprietà Audio; senza, il comportamento è quello di solo CAT.
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net;
@@ -24,7 +25,9 @@ public sealed class IcomLanTransport : Ports.IPortTransport
     readonly Stopwatch _clock = Stopwatch.StartNew();
     IcomControlStream? _ctl;
     IcomCivStream? _civ;
+    IcomAudioStream? _aud;
     Socket? _audioReserve;
+    readonly IcomLanAudio? _audio;
     int _generation;
     BlockingCollection<byte[]>? _rxq;
     byte[]? _left; int _leftOff;
@@ -43,7 +46,11 @@ public sealed class IcomLanTransport : Ports.IPortTransport
     public IcomLanTransport(IcomLanSettings settings)
     {
         Settings = settings ?? throw new ArgumentNullException(nameof(settings));
+        if (Settings.EnableAudio) _audio = new IcomLanAudio(Settings);
     }
+
+    /// <summary>Audio della radio (null se <see cref="IcomLanSettings.EnableAudio"/> è falso). Vive quanto il trasporto.</summary>
+    public IcomLanAudio? Audio => _audio;
 
     public IcomLanSettings Settings { get; }
     public string Name => $"LAN {Settings.Host}";
@@ -121,7 +128,11 @@ public sealed class IcomLanTransport : Ports.IPortTransport
         SetState(IcomLanState.Closed, "chiuso");
     }
 
-    public void Dispose() => Close();
+    public void Dispose()
+    {
+        Close();
+        _audio?.Dispose();
+    }
 
     void Shutdown(bool graceful)
     {
@@ -167,13 +178,23 @@ public sealed class IcomLanTransport : Ports.IPortTransport
             gen = ++_generation;
             _failure = null; _failurePermanent = false;
             civ = new IcomCivStream { Trace = Trace };
-            _audioReserve = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-            _audioReserve.Bind(new IPEndPoint(IPAddress.Any, 0));
-            int audioPort = ((IPEndPoint)_audioReserve.LocalEndPoint!).Port;
+            int audioPort;
+            if (_audio != null)
+            {
+                // il flusso audio deve ricevere sulla porta dichiarata nella richiesta del flusso
+                _aud = new IcomAudioStream { Trace = Trace };
+                audioPort = _aud.LocalPort;
+            }
+            else
+            {
+                _audioReserve = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+                _audioReserve.Bind(new IPEndPoint(IPAddress.Any, 0));
+                audioPort = ((IPEndPoint)_audioReserve.LocalEndPoint!).Port;
+            }
             ctl = new IcomControlStream(s, () => (civ.LocalPort, audioPort)) { Trace = Trace };
             ctl.FatalError = msg => OnFailure(gen, msg, permanent: true);
             ctl.TransientError = msg => OnFailure(gen, msg, permanent: false);
-            ctl.StreamReady = (civPort, _) => OnStreamReady(gen, civPort);
+            ctl.StreamReady = (civPort, audioPort) => OnStreamReady(gen, civPort, audioPort);
             civ.Ready = () => OnCivReady(gen);
             civ.Data = d => OnCivData(gen, d);
             _ctl = ctl; _civ = civ;
@@ -184,17 +205,31 @@ public sealed class IcomLanTransport : Ports.IPortTransport
         catch (Exception ex) when (ex is SocketException or ObjectDisposedException) { OnFailure(gen, $"rete non raggiungibile ({ex.Message})", permanent: false); }
     }
 
-    void OnStreamReady(int gen, int civPort)
+    void OnStreamReady(int gen, int civPort, int audioPort)
     {
-        IcomCivStream? civ; IcomControlStream? ctl;
+        IcomCivStream? civ; IcomControlStream? ctl; IcomAudioStream? aud;
         lock (_lock)
         {
             if (gen != _generation) return;
-            civ = _civ; ctl = _ctl;
+            civ = _civ; ctl = _ctl; aud = _aud;
         }
         if (civ == null || ctl == null) return;
         RadioName = ctl.Radio?.Name;
         RadioCivAddress = ctl.Radio?.Civ;
+        if (aud != null && aud.Remote == null && _audio != null && audioPort is > 0 and <= 65535)
+        {
+            // l'audio non deve mai impedire il CAT: un errore qui finisce solo nel registro
+            try
+            {
+                _audio.Attach(aud, ctl.AudioRxRate, ctl.AudioTxRate);
+                aud.Start(new IPEndPoint(_address!, audioPort));
+                Trace?.Invoke($"Icom LAN: flusso audio sulla porta {audioPort}, RX {ctl.AudioRxRate} Hz, TX {(ctl.AudioTxRate > 0 ? ctl.AudioTxRate + " Hz" : "no")}");
+            }
+            catch (Exception ex) when (ex is SocketException or ObjectDisposedException or InvalidOperationException)
+            {
+                Trace?.Invoke($"Icom LAN: apertura del flusso audio non riuscita ({ex.Message})");
+            }
+        }
         if (civ.Remote != null) return;   // flusso già avviato (status ripetuto)
         try { civ.Start(new IPEndPoint(_address!, civPort)); }
         catch (Exception ex) when (ex is SocketException or ObjectDisposedException or InvalidOperationException)
@@ -296,13 +331,16 @@ public sealed class IcomLanTransport : Ports.IPortTransport
     /// <summary>Chiude i flussi in corso inviando i pacchetti di chiusura (open/close CI-V, rimozione del token, disconnect).</summary>
     void Teardown(int waitMs)
     {
-        IcomControlStream? ctl; IcomCivStream? civ; Socket? audio;
+        IcomControlStream? ctl; IcomCivStream? civ; Socket? audio; IcomAudioStream? aud;
         lock (_lock)
         {
-            ctl = _ctl; civ = _civ; audio = _audioReserve;
-            _ctl = null; _civ = null; _audioReserve = null;
+            ctl = _ctl; civ = _civ; audio = _audioReserve; aud = _aud;
+            _ctl = null; _civ = null; _audioReserve = null; _aud = null;
             _generation++;
         }
+        _audio?.Detach(aud);
+        try { if (aud?.Remote != null) aud.SendDisconnect(); } catch { }
+        try { aud?.Dispose(); } catch { }
         try { if (civ?.Remote != null) civ.Close(); } catch { }
         try { if (ctl?.Remote != null) ctl.Disconnect(waitMs); } catch { }
         try { civ?.Dispose(); } catch { }

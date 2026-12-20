@@ -1,0 +1,139 @@
+{
+ "id": "QP_BC",
+ "name": "British Columbia QSO Party (BCQP)",
+ "cabrillo": "BC-QSO-PARTY",
+ "sponsor": "Orca DX and Contest Club",
+ "rulesUrl": "https://orcadxcc.org/bcqp_rules.html",
+ "rulesVersion": "2027 (agg. 05-02-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di febbraio: 16:00Z sabato – 03:59Z domenica e 16:00Z – 23:59Z domenica (2027: 6–7 febbraio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ASL|BNS|BUC|CHP|CKS|CLC|CML|COA|CPC|CPG|DEL|ESQ|FPK|KEL|KSC|KTN|LTF|MMA|NAL|NBM|NPR|NVC|OSK|PMC|PMM|PPN|RCM|RES|SBV|SGI|SSW|SUC|SUN|SWR|VAC|VAE|VAG|VAK|VAQ|VIC|VLM|VSB|WVS)$",
+   "myStates": [
+    "BC"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Distretto/Stato/Prov./DX",
+    "list": "qp_bc"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Distretto BC",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato BC",
+   "source": "dxcc",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "bonus_va7odx",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^VA7ODX$",
+   "bonusPoints": 20,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (BC), stato/provincia (W/VE, KH6 e KL7 come stati) o \"DX\". 2 punti in fonia, 4 in CW; ogni stazione una volta per banda e modo. Fuori BC si lavorano solo stazioni BC; moltiplicatori i 43 distretti, una volta per banda e modo. Stazioni BC: distretti + 13 province (BC con il primo distretto) + 50 stati (DC con MD), per banda e modo. Bonus 20 punti per ogni QSO con VA7ODX, aggiunti dopo i moltiplicatori. Log Cabrillo BC-QSO-PARTY entro 14 giorni su bcqp.contesting.com."
+}

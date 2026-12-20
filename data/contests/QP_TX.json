@@ -1,0 +1,134 @@
+{
+ "id": "QP_TX",
+ "name": "Texas QSO Party",
+ "cabrillo": "TX-QSO-PARTY",
+ "sponsor": "Texas DX Society",
+ "rulesUrl": "https://txqp.net/?page_id=23",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend di settembre: 14:00Z sabato – 02:00Z domenica e 14:00Z – 20:00Z domenica",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ANDE|ANDR|ANGE|ARAN|ARCH|ARMS|ATAS|AUST|BAIL|BAND|BAST|BAYL|BELL|BEXA|BLAN|BORD|BOSQ|BOWI|BREW|BRIS|BROO|BROW|BURL|BURN|BZIA|BZOS|CALD|CALH|CALL|CAMP|CARS|CASS|CAST|CHAM|CHER|CHIL|CLAY|CMRN|COCH|COKE|COLE|COLN|COLO|COLW|COMA|COML|CONC|COOK|CORY|COTT|CRAN|CROC|CROS|CULB|DALM|DALS|DAWS|DELT|DENT|DEWI|DICK|DIMM|DONL|DSMI|DUVA|EAST|ECTO|EDWA|ELLI|EPAS|ERAT|FALL|FANN|FAYE|FBEN|FISH|FLOY|FOAR|FRAN|FREE|FRIO|GAIN|GALV|GARZ|GILL|GLAS|GOLI|GONZ|GRAY|GREG|GRIM|GRSN|GUAD|HALE|HALL|HAMI|HANS|HARR|HART|HASK|HAYS|HDMN|HEMP|HEND|HIDA|HILL|HOCK|HOOD|HOPK|HOUS|HOWA|HRDN|HRSN|HUDS|HUNT|HUTC|IRIO|JACK|JASP|JDAV|JEFF|JHOG|JKSN|JOHN|JONE|JWEL|KARN|KAUF|KEND|KENT|KENY|KERR|KIMB|KING|KINN|KLEB|KNOX|LAMA|LAMB|LAMP|LAVA|LEON|LIBE|LIME|LIPS|LIVO|LLAN|LOVI|LSAL|LUBB|LYNN|MADI|MARI|MART|MASO|MATA|MAVE|MCUL|MEDI|MENA|MGMY|MIDL|MILA|MILL|MITC|MLEN|MMUL|MONT|MOOR|MORR|MOTL|NACO|NAVA|NEWT|NOLA|NUEC|OCHI|OLDH|ORAN|PANO|PARK|PARM|PECO|POLK|POTT|PPIN|PRES|RAIN|RAND|RBSN|REAG|REAL|REEV|REFU|ROBE|ROCK|RRIV|RUNN|RUSK|SABI|SAUG|SCHL|SCUR|SHAC|SHEL|SHMN|SJAC|SMIT|SOME|SPAT|SSAB|STAR|STEP|STER|STON|SUTT|SWIS|TARR|TAYL|TERL|TERY|TGRE|THRO|TITU|TRAV|TRIN|TYLE|UPSH|UPTO|UVAL|VICT|VVER|VZAN|WALK|WALL|WARD|WASH|WEBB|WHAR|WHEE|WICH|WILB|WILY|WINK|WISE|WLSN|WMSN|WOOD|YOAK|YOUN|ZAPA|ZAVA|BEE|LEE)$",
+   "myStates": [
+    "TX"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_tx"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 4 lettere (TX), stato/provincia/regione marittima (fuori TX), prefisso del paese (DX; qui \"I\"). 2 punti in fonia, 3 in CW e digitale; ogni stazione una volta per banda e modo (i digitali sono un solo modo). Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Fuori TX: moltiplicatori le 254 contee, una volta sola. Stazioni TX: stati (TX esclusa, DC = MD) + contee + 13 province + DXCC (esclusi USA, Canada, AK, HI). Non modellati: bonus di 500 punti per ogni mobile TX lavorato in 5 contee diverse, mobili che cambiano contea (si rilavorano), confini di contea (un QSO per contea). Log solo via web su txqp.contesting.com entro due settimane. Nome Cabrillo: nome standard WWROF."
+}

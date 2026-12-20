@@ -1,0 +1,193 @@
+{
+ "id": "QP_MO",
+ "name": "Missouri QSO Party (MOQP)",
+ "cabrillo": "MO-QSO-PARTY",
+ "sponsor": "BEARS-St. Louis (Boeing Employees ARS)",
+ "rulesUrl": "https://www.w0ma.org/mo_qso_party/results/thisyear/moqp-2026-rules-final.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "aprile (2026: 11–12 aprile per la Pasqua): 14:00Z sabato – 04:00Z domenica e 14:00Z – 20:00Z domenica",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADR|AND|ATC|AUD|BAR|BAT|BEN|BOL|BOO|BTN|BTR|BUC|CAL|CAM|CAR|CAS|CED|CHN|CHR|CLA|CLK|CLN|COL|COP|CPG|CRA|CRL|CWL|DAD|DAL|DEK|DEN|DGL|DUN|DVS|FRA|GAS|GEN|GRN|GRU|HAR|HEN|HIC|HOW|HTL|HWL|IRN|JAC|JAS|JEF|JON|KNX|LAC|LAF|LAW|LCN|LEW|LIN|LIV|MAC|MAD|MAR|MCD|MER|MGM|MIL|MIS|MNT|MON|MOR|MRE|NMD|NOD|NWT|ORE|OSA|OZA|PEM|PER|PET|PHE|PIK|PLA|POL|PUL|PUT|RAL|RAN|RAY|REY|RIP|SAL|SCH|SCL|SCO|SCT|SHA|SHL|SLC|STC|STD|STF|STG|STL|STN|SUL|TAN|TEX|VRN|WAR|WAS|WAY|WEB|WOR|WRT)$",
+   "myStates": [
+    "MO"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_mo"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  },
+  {
+   "id": "bonusOra",
+   "label": "Bonus orario",
+   "source": "call",
+   "per": "bandmode",
+   "when": {
+    "his": "IN",
+    "band": [
+     "80",
+     "40"
+    ],
+    "utc": "14:00-19:59"
+   },
+   "bonusPoints": 1,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonusOra",
+   "label": "Bonus orario",
+   "source": "call",
+   "per": "bandmode",
+   "when": {
+    "my": "IN",
+    "band": [
+     "80",
+     "40"
+    ],
+    "utc": "14:00-19:59"
+   },
+   "bonusPoints": 1,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_w0ma",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^W0MA$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_k0gq",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "contest",
+   "regex": "^K0GQ$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RST + contea a 3 lettere (MO), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW e digitale (un solo QSO digitale per banda; FT4/FT8 non ammessi). Fuori MO: moltiplicatori le 115 contee, una volta sola. Stazioni MO: contee + 49 stati + 13 province + 1 se si lavora almeno un DX. Punteggio = punti × moltiplicatori + bonus: 100 punti una volta per W0MA e per K0GQ; +1 punto per ogni QSO valido su 80/40 m tra le 14:00 e le 20:00Z (massimo 250, tetto non modellato); +100 per il log Cabrillo elettronico (non modellato). Non modellati: mobili/portatili che cambiano contea (si rilavorano), confini di contea, moltiplicatore delle contee attivate da mobili con 50 QSO. Nome Cabrillo: nome standard WWROF."
+}

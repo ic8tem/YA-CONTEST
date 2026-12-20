@@ -1,0 +1,129 @@
+{
+ "id": "QP_CA",
+ "name": "California QSO Party (CQP)",
+ "cabrillo": "CA-QSO-PARTY",
+ "sponsor": "NCCC (Northern California Contest Club)",
+ "rulesUrl": "https://cqp.org/Rules.html",
+ "rulesVersion": "2026 (agg. 19-07-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato e domenica completi di ottobre, 16:00Z sabato – 22:00Z domenica (2026: 3–4 ottobre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ALAM|ALPI|AMAD|BUTT|CALA|CCOS|COLU|DELN|ELDO|FRES|GLEN|HUMB|IMPE|INYO|KERN|KING|LAKE|LANG|LASS|MADE|MARN|MARP|MEND|MERC|MODO|MONO|MONT|NAPA|NEVA|ORAN|PLAC|PLUM|RIVE|SACR|SBAR|SBEN|SBER|SCLA|SCRU|SDIE|SFRA|SHAS|SIER|SISK|SJOA|SLUI|SMAT|SOLA|SONO|STAN|SUTT|TEHA|TRIN|TULA|TUOL|VENT|YOLO|YUBA)$",
+   "myStates": [
+    "CA"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "serial",
+   "province"
+  ],
+  "W/VE": [
+   "serial",
+   "state"
+  ],
+  "*": [
+   "serial",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ca"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato CA",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: progressivo + contea a 4 lettere (stazioni CA), stato/provincia o \"DX\" (fuori CA). 3 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo. Fuori CA si lavorano solo stazioni CA (QSO tra non-CA: 0 punti). Moltiplicatori fuori CA: 58 contee (una volta sola). Stazioni CA: 50 stati (CA con la prima contea) + 13 province, al massimo 58 conteggiati (tetto non modellato); i DX valgono solo punti. Non modellati: mobili che cambiano contea (si rilavorano: qui risultano doppi) e stazioni su confine di contea (registrare un QSO per contea). Nome Cabrillo: nome standard WWROF, il regolamento non lo indica."
+}

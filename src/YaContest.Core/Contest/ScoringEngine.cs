@@ -89,6 +89,10 @@ public sealed class ScoringEngine
                    && (!byMember || Regex.IsMatch(me.MemberNr ?? "", t.MemberRegex!, RegexOptions.IgnoreCase));
             if (ok) _myTypes.Add(name);
         }
+        // QSO party: la mia stazione è "in-state" se il mio stato (o sezione) è tra quelli del tipo
+        var myState = (me.State.Length > 0 ? me.State : me.Section).Trim();
+        foreach (var (name, t) in def.StationTypes)
+            if (t.MyStates.Count > 0 && myState.Length > 0 && !_myTypes.Contains(name) && t.MyStates.Contains(myState, StringComparer.OrdinalIgnoreCase)) _myTypes.Insert(0, name);   // in testa: il suo scambio prevale su quello W/VE
     }
 
     public IReadOnlyList<string> MyTypes => _myTypes;
@@ -534,6 +538,7 @@ public sealed class ScoringEngine
         {
             "sumPoints" => (long)Math.Round(points * factor),
             "pointsPlusBonus" => points + bonusPts,
+            "pointsTimesMultsPlusBonus" => (long)Math.Round(points * weightedMults * factor) + bonusPts,   // QSO party: bonus dopo i moltiplicatori
             "qsosTimesPointsTimesMults" => (long)Math.Round(valid * points * weightedMults),
             "sumBandPointsTimesMults" => res.ByBand.Sum(b => (long)b.Points * b.Mults.Values.Sum()),
             "qsoPlusQtcTimesMults" => (long)Math.Round((valid + res.Qtcs) * weightedMults),
@@ -544,6 +549,7 @@ public sealed class ScoringEngine
         {
             "sumPoints" => factor != 1 ? $"{points} × {factor}" : $"{points}",
             "pointsPlusBonus" => $"{points} + {bonusPts}",
+            "pointsTimesMultsPlusBonus" => (factor != 1 ? $"{points} × {weightedMults} × {factor}" : $"{points} × {weightedMults}") + $" + {bonusPts}",
             "qsosTimesPointsTimesMults" => $"{valid} × {points} × {weightedMults}",
             "sumBandPointsTimesMults" => string.Join(" + ", res.ByBand.Select(b => $"{b.Points} × {b.Mults.Values.Sum()}")),
             "qsoPlusQtcTimesMults" => $"({valid} + {res.Qtcs}) × {weightedMults}",
@@ -646,6 +652,7 @@ public sealed class ScoringEngine
                 "powerW" => PowerW(Me.PowerW),
                 "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
                 "iota" => Me.IotaRef,
+                "dxcc" => Me.Country,   // prefisso DXCC principale (QSO party: le stazioni DX inviano il prefisso, es. "I")
                 "coords" => RaemCoords(),   // RAEM: latitudine e longitudine arrotondate al grado (es. 41N14O)
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
                 "memberOpt" => Me.MemberNr,                                   // numero socio solo se c'è (AGCW HNYC)

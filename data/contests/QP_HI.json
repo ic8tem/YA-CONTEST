@@ -1,0 +1,143 @@
+{
+ "id": "QP_HI",
+ "name": "Hawai'i QSO Party (HQP)",
+ "cabrillo": "HI-QSO-PARTY",
+ "sponsor": "Hawaii QSO Party",
+ "rulesUrl": "https://www.hawaiiqsoparty.org/rules-page/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "fine agosto, 36 ore: 16:00Z sabato – 03:59Z lunedì (2026: 21–23 agosto; 2027: 21–22 agosto)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(HIL|HON|KAL|KAU|KOH|KON|LHN|LNI|MAU|MOL|NII|PRL|VOL|WHN)$",
+   "myStates": [
+    "HI"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Distretto/Stato/Prov./DX",
+    "list": "qp_hi"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Distretto HI",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "ctyIn",
+   "label": "Distretto HI",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + distretto a 3 lettere (HI), stato/provincia (W/VE), \"DX\"; in FT8/FT4 si può passare il quadrato a 4 caratteri (gli organizzatori ricavano il moltiplicatore dal nominativo: non modellato). 2 punti in SSB, 3 in CW e digitale; ogni stazione una volta per banda e modo (CW, SSB, digitale). Fuori HI si lavorano solo stazioni HI; moltiplicatori i 14 distretti per banda (massimo 84). Stazioni HI: distretti + stati (con DC) + province + DXCC, una volta sola. Non modellati: stazioni che cambiano distretto (es. AH7RF/KOH), confini di distretto (due QSO)."
+}

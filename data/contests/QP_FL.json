@@ -1,0 +1,141 @@
+{
+ "id": "QP_FL",
+ "name": "Florida QSO Party",
+ "cabrillo": "FL-QSO-PARTY",
+ "sponsor": "Florida Contest Group",
+ "rulesUrl": "https://floridaqsoparty.org/rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo sabato di aprile e domenica: 16:00Z–01:59Z e 12:00Z–21:59Z (2026: 25–26 aprile)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ALC|BAK|BAY|BRA|BRE|BRO|CAH|CHA|CIT|CLA|CLM|CLR|DAD|DES|DIX|DUV|ESC|FLG|FRA|GAD|GIL|GLA|GUL|HAM|HAR|HEN|HER|HIG|HIL|HOL|IDR|JAC|JEF|LAF|LAK|LEE|LEO|LEV|LIB|MAD|MAO|MON|MRT|MTE|NAS|OKA|OKE|ORA|OSC|PAL|PAS|PIN|POL|PUT|SAN|SAR|SEM|STJ|STL|SUM|SUW|TAY|UNI|VOL|WAG|WAK|WAL)$",
+   "myStates": [
+    "FL"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_fl"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato FL",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "powerScoreFactor": {
+  "QRP": 3,
+  "LOW": 2
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + contea a 3 lettere (FL), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KP4; qui \"I\"). 1 punto in fonia, 2 in CW, per banda; niente digitali, niente 160/80 m. Moltiplicatori una volta per modo: fuori FL le 67 contee; stazioni FL 50 stati (FL compresa) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza sul punteggio: ×3 fino a 5 W, ×2 fino a 100 W. Fuori FL si lavorano solo stazioni FL. Non modellati: mobili/expedition che cambiano contea (si rilavorano), confini di contea (un QSO per contea), stazioni 1×1 dello Spelling Bee."
+}

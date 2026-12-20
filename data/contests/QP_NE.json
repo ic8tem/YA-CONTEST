@@ -1,0 +1,135 @@
+{
+ "id": "QP_NE",
+ "name": "New England QSO Party (NEQP)",
+ "cabrillo": "NEQP",
+ "sponsor": "New England QSO Party",
+ "rulesUrl": "https://neqp.org/rules/",
+ "rulesVersion": "2026 (agg. 27-04-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di maggio: 20:00Z sabato – 05:00Z domenica e 13:00Z – 24:00Z domenica (2026: 2–3 maggio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(CTCAP|CTGBR|CTLCR|CTNAU|CTNOE|CTNOW|CTSOC|CTSOE|CTWES|MABAR|MABER|MABRI|MADUK|MAESS|MAFRA|MAHMD|MAHMP|MAMID|MANAN|MANOR|MAPLY|MASUF|MAWOR|MEAND|MEARO|MECUM|MEFRA|MEHAN|MEKEN|MEKNO|MELIN|MEOXF|MEPEN|MEPIS|MESAG|MESOM|MEWAL|MEWAS|MEYOR|NHBEL|NHCAR|NHCHE|NHCOO|NHGRA|NHHIL|NHMER|NHROC|NHSTR|NHSUL|RIBRI|RIKEN|RINEW|RIPRO|RIWAS|VTADD|VTBEN|VTCAL|VTCHI|VTESS|VTFRA|VTGRA|VTLAM|VTORA|VTORL|VTRUT|VTWAS|VTWND|VTWNH)$",
+   "myStates": [
+    "CT",
+    "ME",
+    "MA",
+    "NH",
+    "RI",
+    "VT"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ne"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea NE",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|LB|MB|MD|MI|MN|MO|MS|MT|NB|NC|ND|NE|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|SC|SD|SK|TN|TX|UT|VA|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RST + stato/provincia (W/VE), \"DX\" (DX); le stazioni del New England inviano stato e contea (sigla a 5 lettere, es. MAESS). 1 punto in fonia, 2 in CW e digitale; ogni stazione una volta per banda e modo. Fuori NE si lavorano solo stazioni NE; moltiplicatori le 68 contee (una volta sola). Stazioni NE: 50 stati (DC = MD), 14 province (VO1 e VO2 separate) e DXCC: gli stati del New England lavorati come contee non sono contati come stati (non modellato). Non modellati: mobili che cambiano contea (si rilavorano) e confini di contea (due QSO). Nome Cabrillo: nome standard WWROF."
+}

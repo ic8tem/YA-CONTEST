@@ -41,7 +41,8 @@ public sealed class ContestDefinition
     public List<MultRule> Mults { get; set; } = new();
     /// <summary>Bonus una tantum (es. IAC: primo QSO con un quadrato italiano).</summary>
     public List<BonusRule> Bonuses { get; set; } = new();
-    /// <summary>pointsTimesMults | sumPoints | pointsPlusBonus (punti + bonus dei moltiplicatori) | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents</summary>
+    /// <summary>pointsTimesMults | sumPoints | pointsPlusBonus (punti + bonus dei moltiplicatori) | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents
+    /// | pointsTimesMultsPlusBonus (QSO party: punti × moltiplicatori × fattore di potenza + bonus dei moltiplicatori con BonusPoints, es. stazioni bonus con peso 0)</summary>
     /// <remarks>Anche: qsosTimesPointsTimesMults (Volta RTTY: QSO validi × somma dei punti × moltiplicatori);
     /// sumBandPointsTimesMults (AGCW QRP/QRP-Party: somma per banda di punti della banda × moltiplicatori della banda).</remarks>
     public string Score { get; set; } = "pointsTimesMults";
@@ -112,6 +113,9 @@ public sealed class StationType
     public double? PowerMaxW { get; set; }
     /// <summary>Solo per la MIA stazione: vale se "Club e numero socio" rispetta l'espressione (AGCW YL-CW-Party: "Y" = YL, come nel CQMM).</summary>
     public string? MemberRegex { get; set; }
+    /// <summary>Solo per la MIA stazione: vale se il mio stato (StationInfo.State, o Section se State è vuoto) è nell'elenco:
+    /// QSO party, stazioni "in-state" (es. ["CA"]).</summary>
+    public List<string> MyStates { get; set; } = new();
 }
 
 public sealed class ExchangeField

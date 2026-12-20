@@ -1,0 +1,159 @@
+{
+ "id": "QP_PA",
+ "name": "Pennsylvania QSO Party",
+ "cabrillo": "PA-QSO-PARTY",
+ "sponsor": "PA QSO Party Association",
+ "rulesUrl": "https://www.paqso.org/files/PAQSO_Rules.pdf",
+ "rulesVersion": "2026 (rev. 20-09-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo weekend completo di ottobre: 16:00Z sabato – 04:00Z domenica e 13:00Z – 22:00Z domenica (2026: 10–11 ottobre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADA|ALL|ARM|BEA|BED|BER|BLA|BRA|BUT|BUX|CAR|CEN|CHE|CLA|CLE|CLI|CMB|COL|CRA|CRN|CUM|DAU|DCO|ELK|ERI|FAY|FOR|FRA|FUL|GRE|HUN|INN|JEF|JUN|LAC|LAN|LAW|LEB|LEH|LUZ|LYC|MCK|MER|MGY|MIF|MOE|MTR|NHA|NUM|PER|PHI|PIK|POT|SCH|SNY|SOM|SUL|SUS|TIO|UNI|VEN|WAR|WAS|WAY|WES|WYO|YOR)$",
+   "myStates": [
+    "PA",
+    "EPA",
+    "WPA"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "serial",
+   "province"
+  ],
+  "W/VE": [
+   "serial",
+   "state"
+  ],
+  "*": [
+   "serial",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_pa"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Sezione ARRL/RAC",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(EMA|ENY|EPA|EWA|LAX|MDC|NFL|NLI|NNJ|NNY|NTX|ONE|ONN|ONS|ORG|PAC|SCV|SDG|SFL|SJV|SNJ|STX|TER|WCF|WMA|WNY|WPA|WTX|WWA|AB|AK|AL|AR|AZ|BC|CO|CT|DE|EB|GA|GH|IA|ID|IL|IN|KS|KY|LA|MB|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NL|NM|NS|NV|OH|OK|OR|PE|PR|QC|RI|SB|SC|SD|SF|SK|SV|TN|UT|VA|VI|VT|WI|WV|WY)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato PA",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  },
+  {
+   "id": "bonus_k3zmc",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^K3ZMC$",
+   "bonusPoints": 200,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "powerScoreFactor": {
+  "QRP": 2
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: progressivo + contea (PA), sezione ARRL o RAC (W/VE, non lo stato), \"DX\". 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori una volta sola: fuori PA le 67 contee; stazioni PA sezioni ARRL + sezioni RAC + contee + 1 DX (EPA/WPA sono aggiunte dagli organizzatori: qui la \"sezione\" PA conta con la prima contea). Punteggio = punti × moltiplicatori + bonus: stazione bonus 2026 K3ZMC 200 punti per QSO valido (qui per banda e modo). QRP: punti ×2 solo nelle categorie QRP (qui fattore 2 con potenza ≤ 5 W). Non modellati: bonus 500 punti dei mobili/rover PA, mobili/rover che cambiano contea, stazioni su confine (es. \"CAR/LEH\": un QSO per contea). Nome Cabrillo: nome standard WWROF. La stazione bonus cambia ogni anno: aggiornare la regola \"bonus_k3zmc\"."
+}

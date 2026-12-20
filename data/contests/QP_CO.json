@@ -1,0 +1,189 @@
+{
+ "id": "QP_CO",
+ "name": "Colorado QSO Party (COQP)",
+ "cabrillo": "CO-QSO-PARTY",
+ "sponsor": "Pikes Peak Radio Amateur Association (PPRAA)",
+ "rulesUrl": "https://ppraa.org/downloads/coqp/COQP%20Rules.pdf",
+ "rulesVersion": "Rev 18-1 (17-07-2018), regolamento pubblicato sul sito nel 2026 · verificato il 2026-12-20",
+ "when": "sabato del weekend del Labor Day (inizio settembre), 13:00Z – 04:00Z",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ADA|ALA|ARA|ARC|BAC|BEN|BOU|BRO|CHA|CHE|CLC|CON|COS|CRO|CUS|DEL|DEN|DOL|DOU|EAG|ELB|ELP|FRE|GAR|GIL|GRA|GUN|HIN|HUE|JAC|JEF|KIC|KIO|LAA|LAK|LAP|LAR|LIN|LOG|MES|MIN|MOF|MON|MOR|MOT|OTE|OUR|PAR|PHI|PIT|PRO|PUE|RIB|RIG|ROU|SAG|SAJ|SAM|SED|SUM|TEL|WAS|WEL|YUM)$",
+   "myStates": [
+    "CO"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "name",
+   "province"
+  ],
+  "W/VE": [
+   "name",
+   "state"
+  ],
+  "*": [
+   "name",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_co"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ],
+    "his": "!W/VE&!IN"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ],
+    "his": "!W/VE&!IN"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato CO",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_af0s",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^AF0S$",
+   "bonusPoints": 500,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonus_wa0vtu",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^WA0VTU$",
+   "bonusPoints": 500,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "powerScoreFactor": {
+  "QRP": 3,
+  "LOW": 2
+ },
+ "logFormat": "cabrillo",
+ "notes": "Scambio: nome + contea a 3 lettere (CO), nome + stato/provincia (W/VE, anche KH6/KL7), nome + prefisso DXCC (DX; qui \"I\"); senza RST. 1 punto in fonia, 2 in CW e digitale; QSO con stazioni DXCC fuori USA/Canada 2 e 4 punti. Tutte le bande tranne le WARC. Moltiplicatori una volta per modo: fuori CO le 64 contee; stazioni CO contee + 50 stati (CO con la prima contea) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza: ×3 fino a 5 W, ×2 fino a 150 W (qui fino a 100 W: tra 100 e 150 W va corretto a mano). Bonus 500 punti per QSO con AF0S e WA0VTU (qui per banda e modo). Non modellati: punteggio \"mixed\" come somma dei punteggi per modo, bonus 1000 punti per contea dei mobili/portatili, mobili che cambiano contea, confini di contea. Il regolamento sul sito è la Rev 18-1 del 2018 (DA VERIFICARE per l’anno in corso); nome Cabrillo non indicato: nome standard WWROF."
+}

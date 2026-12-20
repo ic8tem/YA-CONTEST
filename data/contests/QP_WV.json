@@ -1,0 +1,150 @@
+{
+ "id": "QP_WV",
+ "name": "West Virginia QSO Party",
+ "cabrillo": "WV-QSO-PARTY",
+ "sponsor": "West Virginia State Amateur Radio Council",
+ "rulesUrl": "https://www.qsl.net/wvqp/2026rules.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "sabato 20 giugno o il sabato precedente, 16:00Z – 04:00Z (2026: 20 giugno)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(BAR|BER|BOO|BRA|BRO|CAB|CAL|CLA|DOD|FAY|GIL|GRA|GRE|HAM|HAN|HAR|HDY|JAC|JEF|KAN|LEW|LIN|LOG|MAR|MAS|MCD|MER|MGO|MIN|MON|MOR|MRN|MRO|NIC|OHI|PEN|PLE|POC|PRE|PUT|RAL|RAN|RIT|ROA|SUM|TAY|TUC|TYL|UPS|WAY|WEB|WET|WIR|WOO|WYO)$",
+   "myStates": [
+    "WV"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "dxcc"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_wv"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato WV",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  },
+  {
+   "id": "bonus_w8wva",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^W8WVA$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RST + contea a 3 lettere (WV), stato/provincia/paese DXCC (gli altri; qui \"I\"). 1 punto in fonia, 2 in CW e digitale; CW, fonia e digitale contano separatamente su ogni banda. 80–10 m senza WARC. Fuori WV: moltiplicatori le 55 contee (una volta sola). Stazioni WV: contee + 50 stati (WV con la prima contea, DC = MD) + 13 province + DXCC. Punteggio = punti × moltiplicatori + 100 punti per ogni QSO con W8WVA (una volta per banda e modo). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori WV non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili che cambiano contea, confini di contea (2 QSO e 2 moltiplicatori), bonus di 100 punti per contea dei mobili WV. Il nome Cabrillo non è indicato: nome standard WWROF."
+}

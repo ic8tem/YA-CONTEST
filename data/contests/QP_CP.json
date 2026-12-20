@@ -1,0 +1,122 @@
+{
+ "id": "QP_CP",
+ "name": "Canadian Prairies QSO Party (CPQP)",
+ "cabrillo": "CP-QSO-PARTY",
+ "sponsor": "Canadian Prairies QSO Party (cpqp.ve6hams.ca)",
+ "rulesUrl": "https://cpqp.ve6hams.ca/rules-2/",
+ "rulesVersion": "2026 (agg. 08-03-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "maggio, 17:00Z sabato – 03:00Z domenica (2026: 9–10 maggio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(AIR|BAT|BLM|BOW|BRA|CAR|CCE|CCF|CCO|CET|CHE|CHU|CMC|CMI|CNH|CSG|CSH|CSK|DES|EDC|EDG|EDM|EDW|EGA|ELM|ENW|ERV|ESE|EST|FTH|FTM|GPR|KIL|LAK|LTH|LWT|MED|MOO|PON|POR|PRI|PRK|PRO|PRW|RDM|RED|RGL|RGQ|RGW|SEL|SGK|SKS|SKU|SKW|SOU|SPK|STB|STS|WPC|WPN|WPS|WSC|WWT|YEL|YOR)$",
+   "myStates": [
+    "AB",
+    "SK",
+    "MB"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Distretto/Stato/Prov./DX",
+    "list": "qp_cp"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Distretto",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "home",
+   "label": "Stato AB/SK/MB",
+   "source": "dxcc",
+   "per": "band",
+   "when": {
+    "my": "IN",
+    "his": "IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (VE4/VE5/VE6), stato/provincia o \"DX\" (gli altri). 1 punto per QSO in CW o SSB; ogni stazione una volta per banda e modo. I QSO tra stazioni fuori dalle province delle praterie non valgono. Moltiplicatori per banda: fuori CP i distretti (65 nella tabella attuale); stazioni CP 50 stati + 13 province (AB, SK e MB con il primo distretto di quella provincia: qui una sola provincia \"di casa\" per banda, approssimazione). I DX valgono solo punti. Non modellati: rover che cambiano distretto (si rilavorano), linee di distretto. Nome Cabrillo non indicato nel regolamento: CP-QSO-PARTY (DA VERIFICARE)."
+}

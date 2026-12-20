@@ -91,6 +91,9 @@ public class RadioTests
 
         // le linee restano utilizzabili mentre il ponte lavora
         p.Rts = true; Assert.True(far.RtsIn); p.Rts = false;
+        // i contatori si aggiornano dopo la scrittura: si aspetta un poco (le macchine della CI sono lente)
+        var until = DateTime.UtcNow.AddSeconds(3);
+        while (!(bridge.BytesToPort >= cmd.Length && bridge.BytesToClient >= reply.Length) && DateTime.UtcNow < until) Thread.Sleep(10);
         Assert.True(bridge.BytesToPort >= cmd.Length && bridge.BytesToClient >= reply.Length);
 
         // UDP sulla stessa porta (Hamlib 4.5 con le radio Icom): frame interi verso la radio, un byte per datagramma indietro

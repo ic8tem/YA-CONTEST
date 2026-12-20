@@ -79,8 +79,9 @@ if(YARTTY_DEEP)
   # Per-ISA encoders; glue.c picks at run time (__builtin_cpu_supports):
   # AVX2+FMA if the CPU has it, else SSE2, else the generic encoder.
   if(APPLE AND CMAKE_OSX_ARCHITECTURES MATCHES "x86_64" AND CMAKE_OSX_ARCHITECTURES MATCHES "arm64")
-    set_property(SOURCE ${DR}/drtty_enc_avx2.c APPEND PROPERTY COMPILE_OPTIONS
-      "SHELL:-Xarch_x86_64 -mavx2" "SHELL:-Xarch_x86_64 -mfma")
+    # COMPILE_FLAGS (stringa) perché il prefisso SHELL: non vale per le proprietà dei sorgenti con make
+    set_property(SOURCE ${DR}/drtty_enc_avx2.c APPEND_STRING PROPERTY COMPILE_FLAGS
+      " -Xarch_x86_64 -mavx2 -Xarch_x86_64 -mfma")
   elseif(YARTTY_X86)
     set_property(SOURCE ${DR}/drtty_enc_avx2.c APPEND PROPERTY COMPILE_OPTIONS -mavx2 -mfma)
     # 32-bit x86 has no SSE2 by default: build the SSE encoder with it (it

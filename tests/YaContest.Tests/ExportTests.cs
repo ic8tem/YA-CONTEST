@@ -186,4 +186,12 @@ public class ExportTests
         Assert.Equal(new[] { "59", "001", "EU-031" }, YaContest.Core.Export.CabrilloWriter.DefaultRcvd(q));
         Assert.Equal(new[] { "59", "001", "EU-045" }, YaContest.Core.Export.CabrilloWriter.DefaultSent(q));
     }
+    [Fact]
+    public void Cabrillo_PointsColumn_VoltaRtty()
+    {
+        var q = new Qso { Id = 1, TimeUtc = new DateTime(2021, 5, 8, 13, 19, 0, DateTimeKind.Utc), FreqKHz = 14109, Band = "20", Mode = Mode.RTTY, Call = "M0CHK", SentRst = "599", SentExch = "599 0001 15", RcvdRst = "599", RcvdExch = new[] { "599", "0117", "14" }, Points = 3 };
+        var txt = CabrilloWriter.Write(new StationInfo { Call = "IK2LOL" }, new CabrilloOptions { Contest = "A. VOLTA RTTY", PointsColumn = true }, new[] { q });
+        Assert.Contains("CONTEST: A. VOLTA RTTY\r\n", txt);
+        Assert.Contains("QSO: 14109 RY 2021-05-08 1319 IK2LOL        599 0001 15 M0CHK         599 0117 14 003\r\n", txt);
+    }
 }

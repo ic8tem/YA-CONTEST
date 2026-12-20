@@ -42,6 +42,8 @@ public sealed class CabrilloOptions
     public Func<Qso, IList<string>>? SentFields { get; set; }
     /// <summary>Campi ricevuti per QSO; default: <see cref="CabrilloWriter.DefaultRcvd"/>.</summary>
     public Func<Qso, IList<string>>? RcvdFields { get; set; }
+    /// <summary>Colonna finale con i punti del QSO, 3 cifre (Volta RTTY: "... rst exch zn pts").</summary>
+    public bool PointsColumn { get; set; }
     /// <summary>Esclude i doppi dal file (default: no, i doppi si lasciano: li toglie il controllore).</summary>
     public bool SkipDupes { get; set; }
 }
@@ -145,6 +147,7 @@ public static class CabrilloWriter
             for (int i = 0; i < ns; i++) sb.Append((i < s.Count ? s[i] : "-").PadRight(ws[i])).Append(' ');
             sb.Append(q.Call.ToUpperInvariant().PadRight(wcall)).Append(' ');
             for (int i = 0; i < nr; i++) sb.Append((i < r.Count ? r[i] : "-").PadRight(wr[i])).Append(' ');
+            if (o.PointsColumn) sb.Append(q.Points.ToString("000", CultureInfo.InvariantCulture)).Append(' ');
             if (o.TransmitterId) sb.Append(q.Radio <= 1 ? '0' : '1');
             TrimEnd(sb); sb.Append("\r\n");
         }

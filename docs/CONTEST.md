@@ -7,6 +7,7 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
 | `ARI-DX` | ARI International DX | CW/SSB/RTTY | verificate (regolamento 2026 per stranieri) | `ARIDX.json` |
 | `9A-DX` | 9A DX Contest | CW/SSB | verificate | `9ADX.json` |
+| `A. VOLTA RTTY` | Alessandro Volta RTTY DX Contest | RTTY | verificate (punteggio confermato sui risultati 2026) | `VOLTARTTY.json` |
 | `AADX-CW` | All Asian DX CW | CW | verificate | `AADXCW.json` |
 | `AADX-SSB` | All Asian DX Phone | SSB | verificate | `AADXSSB.json` |
 | `INORC` (log ADIF) | Contest INORC | CW | verificate | `INORC.json` |

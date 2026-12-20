@@ -40,6 +40,7 @@ public sealed class ContestDefinition
     /// <summary>Bonus una tantum (es. IAC: primo QSO con un quadrato italiano).</summary>
     public List<BonusRule> Bonuses { get; set; } = new();
     /// <summary>pointsTimesMults | sumPoints | pointsPlusBonus (punti + bonus dei moltiplicatori) | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents</summary>
+    /// <remarks>Anche: qsosTimesPointsTimesMults (Volta RTTY: QSO validi × somma dei punti × moltiplicatori).</remarks>
     public string Score { get; set; } = "pointsTimesMults";
     /// <summary>Fattore finale in base alla mia potenza (Stew Perry): "LOW" → 1.5, "QRP" → 3.</summary>
     public Dictionary<string, double> PowerScoreFactor { get; set; } = new();
@@ -51,6 +52,12 @@ public sealed class ContestDefinition
     public bool NoCallDatabases { get; set; }
     /// <summary>Codici modo Cabrillo propri del contest (es. {"PSK":"PS"}).</summary>
     public Dictionary<string, string> CabrilloModes { get; set; } = new();
+    /// <summary>Il Cabrillo ha in fondo a ogni riga QSO la colonna dei punti del QSO (Volta RTTY: "pts", 3 cifre).</summary>
+    public bool CabrilloPoints { get; set; }
+    /// <summary>Paesi (prefisso cty principale) divisi in aree di chiamata per le sorgenti "callArea" e "dxccCallArea" (paese DXCC o area) e la relazione
+    /// "sameCallArea"/"otherCallArea"; vuoto = elenco predefinito del motore (K, VE, VK, ZL, ZS, JA, BY, PY, UA9, UA0, UA).
+    /// Volta RTTY: solo K, VE, VK, ZL, JA.</summary>
+    public List<string> CallAreaCountries { get; set; } = new();
 
     public List<string> SentFor(string myType) => Sent.TryGetValue(myType, out var l) ? l : Sent.GetValueOrDefault("*") ?? new();
 
@@ -127,6 +134,9 @@ public sealed class PointRule
 {
     public Condition When { get; set; } = new();
     public int Points { get; set; }
+    /// <summary>Tabella dei punti per zona CQ: riga = mia zona, colonna = zona del corrispondente (dallo scambio),
+    /// entrambe da 1. Se presente sostituisce Points; zona fuori tabella = 0 punti (Volta RTTY).</summary>
+    public List<List<int>>? CqZoneTable { get; set; }
 }
 
 public sealed class FactorRule
@@ -167,6 +177,10 @@ public sealed class MultRule
     /// con Score "pointsPlusBonus" il punteggio è punti + bonus (RSGB 1.8 MHz: +5 per ogni distretto e DXCC; Commonwealth: +20 ai primi 3 QSO con ogni Call Area per banda).</summary>
     public int BonusPoints { get; set; }
     public int BonusCount { get; set; } = 1;
+    /// <summary>Moltiplicatore extra (+1) per ogni valore lavorato su almeno tante bande diverse (Volta RTTY: 4).</summary>
+    public int? ExtraAtBands { get; set; }
+    /// <summary>Condizione dei QSO che contano per il moltiplicatore extra (Volta RTTY: "otherContinent").</summary>
+    public Condition? ExtraWhen { get; set; }
 }
 
 public sealed class BonusRule

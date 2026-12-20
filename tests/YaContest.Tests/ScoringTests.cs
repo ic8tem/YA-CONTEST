@@ -348,4 +348,45 @@ public class ScoringTests
         Assert.Equal(6, r.Mults);     // EA+V, SMR, EA8+GC, DL
         Assert.Equal(60, r.Score);
     }
+    [Fact] public void VoltaRtty_ZoneTable_CallAreas_ExtraMult()
+    {
+        var e = new ScoringEngine(Def("VOLTARTTY"), new StationInfo { Call = "IK2LOL" }, Cty);
+        Assert.Equal("599 001 15", e.SentExchange(1, Mode.RTTY));
+        var log = new List<Qso> {
+            Q("M0CHK", "20", Mode.RTTY, "599", "117", "14"),     // tabella 15→14 = 3 (esempio del tracciato Cabrillo)
+            Q("IK2XYZ", "20", Mode.RTTY, "599", "001", "15"),    // stesso paese: 0 punti, nessun moltiplicatore
+            Q("IT9ABC", "20", Mode.RTTY, "599", "002", "15"),    // Sicilia è DXCC I: 0 punti
+            Q("AA5AU", "10", Mode.RTTY, "599", "001", "4"),      // 15→4 = 21, ×2 fuori continente su 10 m
+            Q("AA5AU", "15", Mode.RTTY, "599", "002", "4"),
+            Q("AA5AU", "20", Mode.RTTY, "599", "003", "4"),
+            Q("AA5AU", "40", Mode.RTTY, "599", "004", "4"),      // quarta banda: +1 moltiplicatore extra
+            Q("DF4OR", "10", Mode.RTTY, "599", "001", "14"),     // Europa: niente doppio, niente extra
+            Q("DF4OR", "15", Mode.RTTY, "599", "002", "14"),
+            Q("DF4OR", "20", Mode.RTTY, "599", "003", "14"),
+            Q("DF4OR", "40", Mode.RTTY, "599", "004", "14"),
+            Q("W5XYZ", "80", Mode.RTTY, "599", "005", "4"),      // 21 ×2 su 80 m; K5 su 80, l'extra resta uno
+        };
+        var r = e.Score(log);
+        Assert.Equal(new[] { 3, 0, 0, 42, 21, 21, 21, 3, 3, 3, 3, 42 }, log.Select(q => q.Points).ToArray());
+        Assert.Equal(162, r.Points);
+        Assert.Equal(11, r.Mults);                                   // G + K5×5 + 1 extra + DL×4
+        Assert.Equal(1, r.MultsById["country+"]);
+        Assert.Contains("Extra Paese/area K5", log[6].NewMults);
+        Assert.DoesNotContain(log, q => q.NewMults.Any(m => m.EndsWith(" K") || m.EndsWith(" I")));   // W non conta come paese, I non vale
+        Assert.Equal(10L * 162 * 11, r.Score);                       // QSO validi × punti × moltiplicatori
+        Assert.Equal("10 × 162 × 11", r.Formula);
+
+        // valutazione in inserimento: la quarta banda di AA5AU annuncia l'extra
+        var ev = e.Evaluate(Q("AA5AU", "40", Mode.RTTY, "599", "009", "4"), log.Take(6).ToList());
+        Assert.Contains("Paese/area K5", ev.NewMults);
+        Assert.Contains("Extra Paese/area K5", ev.NewMults);
+
+        // stazione W5: la propria area vale 0, le altre aree W sono paesi
+        var k = new ScoringEngine(Def("VOLTARTTY"), new StationInfo { Call = "K5ZD", CqZone = 4 }, Cty);
+        var kl = new List<Qso> { Q("W5AAA", "20", Mode.RTTY, "599", "001", "4"), Q("W1AW", "20", Mode.RTTY, "599", "002", "5"), Q("N1ABC/5", "20", Mode.RTTY, "599", "003", "4") };
+        var kr = k.Score(kl);
+        Assert.Equal(new[] { 0, 3, 0 }, kl.Select(q => q.Points).ToArray());   // 4→5 = 3; N1ABC/5 è in area 5
+        Assert.Equal(1, kr.Mults);
+        Assert.Equal(1L * 3 * 1, kr.Score);
+    }
 }

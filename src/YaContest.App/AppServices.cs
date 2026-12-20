@@ -931,7 +931,7 @@ public sealed class AppServices : IDisposable
             else if (p is "ALL" or "160M" or "80M" or "40M" or "20M" or "15M" or "10M" or "6M" or "2M" or "432") c.Band = p;
             else if (p is "ONE" or "TWO" or "LIMITED" or "UNLIMITED" or "SWL") c.Transmitter = p;
             else if (p is "FIXED" or "MOBILE" or "PORTABLE" or "ROVER") c.Station = p;
-            else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS") c.Time = p;
+            else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS" or "6H") c.Time = p;   // 6H: Volta RTTY
             else if (p is "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN") c.Overlay = p;
         }
         if (_w.Session?.Def.Modes.Count == 1) c.Mode = _w.Session.Def.Modes[0] == "SSB" ? "SSB" : _w.Session.Def.Modes[0];
@@ -958,6 +958,7 @@ public sealed class AppServices : IDisposable
                         Location = CabrilloLocation(),
                         ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
                         TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO"),
+                        PointsColumn = s.Def.CabrilloPoints,
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")
                     {

@@ -180,6 +180,9 @@ public sealed class ScoringEngine
         "otherContinentOtherItuZone" => x.Q.ItuZone != Me.ItuZone && !string.Equals(x.Q.Continent, Me.Continent, StringComparison.OrdinalIgnoreCase),
         "naNa" => Me.Continent == "NA" && x.Q.Continent == "NA" && !string.Equals(x.Q.Country, Me.Country, StringComparison.OrdinalIgnoreCase),
         "sameCommonwealthArea" => CommonwealthArea(x.Q.Call, x.Q.Country) is { Length: > 0 } a && a == CommonwealthArea(Me.Call, Me.Country),
+        // stesso paese DXCC (entità WAE comprese nel paese DXCC) o, per i paesi divisi in aree, stessa area (Volta RTTY)
+        "sameCallArea" => DxccFold(CallAreaOf(x.Q.Call, x.Q.Country)) is { Length: > 0 } ca && string.Equals(ca, DxccFold(CallAreaOf(Me.Call, Me.Country)), StringComparison.OrdinalIgnoreCase),
+        "otherCallArea" => !Relation("sameCallArea", x),
         "sameIota" => Field(x, "iota") is { Length: > 0 } io && string.Equals(io, NormIota(Me.IotaRef), StringComparison.OrdinalIgnoreCase),
         _ => false,
     };
@@ -240,9 +243,13 @@ public sealed class ScoringEngine
             return (int)Math.Round(pts);
         }
         foreach (var r in Def.Points)
-            if (Match(r.When, x)) return r.Points;
+            if (Match(r.When, x)) return r.CqZoneTable != null ? TablePoints(r.CqZoneTable, Me.CqZone, x.Q.CqZone) : r.Points;
         return 0;
     }
+
+    /// <summary>Punti dalla tabella per zona CQ (riga = mia zona, colonna = sua, da 1); fuori tabella 0.</summary>
+    static int TablePoints(List<List<int>> t, int myZone, int hisZone) =>
+        myZone >= 1 && myZone <= t.Count && hisZone >= 1 && hisZone <= t[myZone - 1].Count ? t[myZone - 1][hisZone - 1] : 0;
 
     static readonly HashSet<string> Umbria = new(StringComparer.OrdinalIgnoreCase) { "PG", "TR" };
 
@@ -299,10 +306,14 @@ public sealed class ScoringEngine
             case "callArea":
             case "waeCallArea":
                 return CallArea(x);
+            case "dxccCallArea": return DxccFold(CallArea(x));   // paese DXCC, o area per i paesi divisi in aree (Volta RTTY)
             case "commonwealthArea": return CommonwealthArea(x.Q.Call, x.Q.Country);
             default: return "";
         }
     }
+
+    /// <summary>Entità solo-WAE ricondotte al paese DXCC (IT9 → I, GM/s → GM...); gli altri valori restano come sono.</summary>
+    static string DxccFold(string p) => p switch { "IG9" => "I", "IT9" => "I", "GM/s" => "GM", "JW/b" => "JW", "4U1V" => "OE", "TA1" => "TA", _ => p };
 
     string DxccOfWae(Ctx x)
     {
@@ -314,13 +325,18 @@ public sealed class ScoringEngine
 
     static readonly HashSet<string> AreaCountries = new(StringComparer.OrdinalIgnoreCase) { "K", "VE", "VK", "ZL", "ZS", "JA", "BY", "PY", "UA9", "UA0", "UA" };
 
-    string CallArea(Ctx x)
+    string CallArea(Ctx x) => CallAreaOf(x.Q.Call, x.Q.Country);
+
+    /// <summary>Area di chiamata (es. "K5", "JA2", "VE3") per i paesi divisi in aree (Def.CallAreaCountries o elenco
+    /// predefinito); per gli altri il paese stesso.</summary>
+    string CallAreaOf(string fullCall, string country)
     {
-        var c = x.Q.Country;
-        if (!AreaCountries.Contains(c)) return c;
-        var call = CtyDat.EffectiveCall(x.Q.Call);
+        var c = country ?? "";
+        if (Def.CallAreaCountries.Count > 0 ? !Def.CallAreaCountries.Contains(c, StringComparer.OrdinalIgnoreCase) : !AreaCountries.Contains(c)) return c;
+        fullCall ??= "";
+        var call = CtyDat.EffectiveCall(fullCall);
         // area = prima cifra del nominativo (con /n che la sostituisce)
-        var parts = x.Q.Call.Split('/');
+        var parts = fullCall.Split('/');
         foreach (var p in parts.Skip(1)) if (p.Length == 1 && char.IsDigit(p[0])) return c + p;
         var d = call.FirstOrDefault(char.IsDigit);
         return d == default ? c : c + d;
@@ -380,6 +396,8 @@ public sealed class ScoringEngine
         double weightedMults = 0;
         long points = 0, bonusPts = 0; int valid = 0;
         var bonusCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var extraBands = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        var extraDone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var q in log.OrderBy(q => q.TimeUtc))
         {
             q.NewMults.Clear();
@@ -405,6 +423,18 @@ public sealed class ScoringEngine
             foreach (var (r, v) in MultValues(x))
             {
                 var mk = MultKey(r, q, v);
+                if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
+                {
+                    // moltiplicatore extra: stesso valore su almeno "need" bande (Volta RTTY: altro continente su 4 bande)
+                    var ek = $"{r.Id}|{v}";
+                    if (!extraBands.TryGetValue(ek, out var eb)) extraBands[ek] = eb = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    if (eb.Add(q.Band) && eb.Count >= need && extraDone.Add(ek))
+                    {
+                        q.NewMults.Add($"Extra {(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                        weightedMults += 1;
+                        res.MultsById[r.Id + "+"] = res.MultsById.GetValueOrDefault(r.Id + "+") + 1;
+                    }
+                }
                 if (r.BonusPoints != 0)
                 {
                     int n = bonusCounts.GetValueOrDefault(mk);
@@ -430,6 +460,7 @@ public sealed class ScoringEngine
         {
             "sumPoints" => (long)Math.Round(points * factor),
             "pointsPlusBonus" => points + bonusPts,
+            "qsosTimesPointsTimesMults" => (long)Math.Round(valid * points * weightedMults),
             "qsoPlusQtcTimesMults" => (long)Math.Round((valid + res.Qtcs) * weightedMults),
             "pointsTimesMultsTimesContinents" => (long)Math.Round(points * weightedMults * Math.Max(1, res.Continents)),
             _ => (long)Math.Round(points * (Def.Mults.Count == 0 ? 1 : weightedMults) * factor),
@@ -438,6 +469,7 @@ public sealed class ScoringEngine
         {
             "sumPoints" => factor != 1 ? $"{points} × {factor}" : $"{points}",
             "pointsPlusBonus" => $"{points} + {bonusPts}",
+            "qsosTimesPointsTimesMults" => $"{valid} × {points} × {weightedMults}",
             "qsoPlusQtcTimesMults" => $"({valid} + {res.Qtcs}) × {weightedMults}",
             "pointsTimesMultsTimesContinents" => $"{points} × {weightedMults} × {res.Continents}",
             _ => Def.Mults.Count == 0 ? $"{points}" : $"{points} × {weightedMults}",
@@ -475,12 +507,32 @@ public sealed class ScoringEngine
             ev.Azimuth = Locator.AzimuthDeg(la, lo, x.Cty.Lat, x.Cty.Lon);
         }
         var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var extraBands = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         foreach (var q in log.Where(q => !q.IsDupe))
-            foreach (var (r, v) in MultValues(Prepare(q))) have.Add(MultKey(r, q, v));
+        {
+            var qx = Prepare(q);
+            foreach (var (r, v) in MultValues(qx))
+            {
+                have.Add(MultKey(r, q, v));
+                if (r.ExtraAtBands != null && Match(r.ExtraWhen, qx))
+                {
+                    if (!extraBands.TryGetValue($"{r.Id}|{v}", out var eb)) extraBands[$"{r.Id}|{v}"] = eb = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    eb.Add(q.Band);
+                }
+            }
+        }
         Prepare(candidate);
         if (!ev.IsDupe)
             foreach (var (r, v) in MultValues(x))
+            {
                 if (!have.Contains(MultKey(r, candidate, v))) ev.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                // moltiplicatore extra: questa banda porta il valore alla soglia di bande
+                if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
+                {
+                    var eb = extraBands.GetValueOrDefault($"{r.Id}|{v}") ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    if (eb.Count == need - 1 && !eb.Contains(candidate.Band)) ev.NewMults.Add($"Extra {(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                }
+            }
         // stato per ciascuna banda del contest
         foreach (var b in Def.Bands)
         {

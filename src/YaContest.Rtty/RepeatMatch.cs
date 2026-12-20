@@ -14,7 +14,7 @@ public sealed class RepeatMatch
     const string Ltrs = "\0E\nA SIU\rDRJNFCKTZLWHYPQOBG\0MXV\0";
     const string Figs = "\03\n- \a87\r$4',!:(5\")2#6019?&\0./;\0";
 
-    sealed record Ch(int Code, bool Fig, float[] Llr, char C, float Conf);
+    sealed record Ch(int Code, bool Fig, float[]? Llr, char C, float Conf);
 
     /// <summary>Tetto degli LLR nella somma: il decoder A arriva a ±30 anche quando sbaglia (aggancio).</summary>
     public static double LlrCap = 5;   // misurato: 2–5 vanno bene, 30 (nessun tetto) sbaglia spesso
@@ -40,7 +40,9 @@ public sealed class RepeatMatch
     public string? Add(in RttyChar c)
     {
         if (c.Ch is ' ' or '\n' or '\r') return EndWord();
-        if (c.Llr is not { Length: 5 } llr) { _cur.Clear(); return null; }   // senza informazione soffice non si combina
+        // A e B: LLR dei bit; C (DeepRTTY): solo la confidenza del carattere, si combina carattere per carattere
+        var llr = c.Llr is { Length: 5 } l ? l : null;
+        if (llr == null && c.Decoder != RttyDecoderId.C) { _cur.Clear(); return null; }
         _cur.Add(new Ch(c.Ita2Code & 31, c.Figures, llr, char.ToUpperInvariant(c.Ch), c.Confidence));
         return null;
     }
@@ -63,6 +65,12 @@ public sealed class RepeatMatch
                 var sb = new StringBuilder();
                 for (int i = 0; i < w.Count; i++)
                 {
+                    if (copies.Any(p => p[i].Llr == null))
+                    {
+                        // per carattere (decoder C): vince il carattere con la confidenza sommata più alta
+                        sb.Append(copies.GroupBy(p => p[i].C).OrderByDescending(g => g.Sum(p => (double)p[i].Conf)).ThenByDescending(g => g.Contains(w) ? 1 : 0).First().Key);
+                        continue;
+                    }
                     int code = 0;
                     for (int k = 0; k < 5; k++)
                         if (copies.Sum(p => Math.Clamp(p[i].Llr[k], -LlrCap, LlrCap) * Math.Pow(Math.Max(p[i].Conf, 0.02), ConfPower)) > 0) code |= 1 << k;
@@ -89,7 +97,7 @@ public sealed class RepeatMatch
     static int Same(List<Ch> a, List<Ch> b)
     {
         int n = 0;
-        for (int i = 0; i < a.Count; i++) if (a[i].Code == b[i].Code) n++;
+        for (int i = 0; i < a.Count; i++) if (a[i].Llr == null || b[i].Llr == null ? a[i].C == b[i].C : a[i].Code == b[i].Code) n++;
         return n;
     }
 }

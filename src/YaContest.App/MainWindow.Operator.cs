@@ -25,7 +25,14 @@ public sealed partial class MainWindow
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
         {
             // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"
+            if (!_qtc.Active && _s.CustomLayout && ZoneOf("qtc") == "X")
+            {
+                // messo su «Nascosto» nella disposizione personalizzata: torna nella sua zona
+                _s.PanelZones["qtc"] = Panels.First(p => p.Key == "qtc").Zone; _s.Save(); RelayoutNow();
+            }
             _qtc.Toggle();
+            // se sta in una scheda, la scheda va in primo piano (prima restava dietro e non si vedeva)
+            if (_qtc.Active && _qtc.Parent is TabItem ti && ti.Parent is TabControl tc) tc.SelectedItem = ti;
             if (!_qtc.Active) _call.Focus();
             return true;
         }

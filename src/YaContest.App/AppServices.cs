@@ -1326,15 +1326,15 @@ public sealed partial class AppServices : IDisposable
         if (_rtty != null) { Safe(() => _rtty.StopCapture()); Safe(() => _rtty.Dispose()); _rtty = null; }
     }
 
-    // Repeat Match (2Tone): parole ripetute combinate bit per bit con gli LLR di A (o di B, se è B quello mostrato)
+    // Repeat Match (2Tone): parole ripetute combinate; A/B bit per bit con gli LLR, C carattere per carattere
     readonly RepeatMatch _repeat = new();
     readonly Queue<string> _repeatOut = new();
 
     void OnRttyChar(RttyChar c)
     {
         var shown = _rtty!.Shown((RttyDecoderId)_w.Digital.SelectedDecoder);
-        var soft = shown == RttyDecoderId.B ? RttyDecoderId.B : RttyDecoderId.A;
-        if (c.Decoder == soft && _s.RttyRepeatMatch && _repeat.Add(c) is { } comb) _repeatOut.Enqueue(comb);
+        // A e B combinano i bit (LLR), C i caratteri (confidenza della rete): si usa il decoder mostrato
+        if (c.Decoder == shown && _s.RttyRepeatMatch && _repeat.Add(c) is { } comb) _repeatOut.Enqueue(comb);
         if (c.Decoder != shown) return;   // C non attivo (50 Bd, 200 Hz): mostra A
         // la parola combinata entra tra { } alla fine della parola mostrata, se il decoder mostrato
         // non ha già ricevuto proprio quella (C, più lento di A, spesso l'ha già giusta)

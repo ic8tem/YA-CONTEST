@@ -200,7 +200,7 @@ public sealed class DigitalPanel : UserControl
         // RTTY: AFC e ATC a scelta, come MMTTY
         foreach (var tb in new[] { _afc, _atc, _rm }) { tb.FontSize = 11; tb.IsVisible = false; tb.Padding = new Thickness(8, 2); right.Children.Add(tb); }
         _afc.IsChecked = w.Settings.RttyAfc; _atc.IsChecked = w.Settings.RttyAtc; _rm.IsChecked = w.Settings.RttyRepeatMatch;
-        ToolTip.SetTip(_rm, "Repeat Match (come 2Tone): quando una parola si ripete (nominativo, scambio) le copie si sommano bit per bit e la parola combinata compare tra { } se è diversa dall'ultima");
+        ToolTip.SetTip(_rm, "Repeat Match (come 2Tone): quando una parola si ripete (nominativo, scambio) le copie si combinano (A e B bit per bit, C carattere per carattere) e la parola combinata compare tra { } se è diversa dall'ultima");
         _rm.IsCheckedChanged += (_, _) => { w.Settings.RttyRepeatMatch = _rm.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         ToolTip.SetTip(_afc, "AFC: il decodificatore segue il centro della coppia entro ±60 Hz (spento: ±20 Hz)");
         ToolTip.SetTip(_atc, "ATC: livella i due toni, così il fading selettivo (un tono che sparisce) non fa perdere i caratteri");

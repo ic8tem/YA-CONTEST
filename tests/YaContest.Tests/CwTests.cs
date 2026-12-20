@@ -118,6 +118,36 @@ public class CwTests
         Assert.Equal("CQ TEST IC8TEM", got);
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void Decodes_WeakSignal(int seed)
+    {
+        // circa +2 dB in 500 Hz (tools/bench): con il filtro di CWKey (WidthFactor 2,5, soglia a 4× il rumore) non usciva niente
+        const string msg = "CQ TEST IC8TEM";
+        var x = Synth(msg + " " + msg + " " + msg, 25, 12000, noise: 1.0, seed: seed);
+        string got = Norm(Decode(x, 12000, 600, out var dec));
+        _out.WriteLine($"«{got}» ({dec.Wpm:F1} WPM, SNR {dec.SnrDb:F0} dB)");
+        Assert.Contains("IC8TEM", got);
+    }
+
+    [Fact]
+    public void RttyShown_FallsBackToA_WhenDeepDoesNotRun()
+    {
+        RttyEngine e170, e200;
+        try { e170 = new RttyEngine(12000, 2125, 2295); }
+        catch (DllNotFoundException) { _out.WriteLine("libreria yartty assente: prova saltata"); return; }
+        using (e170)
+        using (e200 = new RttyEngine(12000, 2125, 2325))
+        {
+            Assert.False(e200.DeepRunning);   // decoder C solo a 45,45 Bd / 170 Hz
+            Assert.Equal(RttyDecoderId.A, e200.Shown(RttyDecoderId.C));
+            Assert.Equal(RttyDecoderId.B, e200.Shown(RttyDecoderId.B));
+            Assert.Equal(RttyEngine.DeepAvailable ? RttyDecoderId.C : RttyDecoderId.A, e170.Shown(RttyDecoderId.C));
+        }
+    }
+
     [Fact]
     public void NoiseOnly_GivesLittleText()
     {

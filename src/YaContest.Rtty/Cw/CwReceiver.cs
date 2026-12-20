@@ -33,8 +33,12 @@ namespace YaContest.Rtty.Cw
         public bool AutoTrack { get; set; } = true;
         /// <summary>Banda del filtro adattata alla velocità (media mobile lunga mezzo punto, da 30 a 200 Hz).</summary>
         public bool AutoWidth { get; set; } = true;
-        /// <summary>Banda = WidthFactor × WPM / 1,2 (media mobile di circa 0,4 punti); tarata con «sunkey-cli bench».</summary>
-        public static double WidthFactor = 2.5;
+        /// <summary>
+        /// Banda = WidthFactor × WPM / 1,2 (media mobile di circa 0,56 punti). In CWKey era 2,5 (0,4 punti), tarata con
+        /// «sunkey-cli bench»; 1,8 con il banco di prova di YA-CONTEST (tools/bench/README.md): più sensibile nel
+        /// rumore e nel QSB, con i segnali forti come prima.
+        /// </summary>
+        public static double WidthFactor = 1.8;
         /// <summary>Banda minima finché la velocità non è agganciata.</summary>
         public static double UnlockedWidth = 70;
         public double SearchHz { get => _tracker.SearchHz; set => _tracker.SearchHz = value; }

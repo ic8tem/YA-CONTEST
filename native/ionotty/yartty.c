@@ -70,6 +70,9 @@ static void ysleep_ms(int ms) { Sleep((DWORD)ms); }
 static SRWLOCK g_glock = SRWLOCK_INIT;
 static void glock_on(void) { AcquireSRWLockExclusive(&g_glock); }
 static void glock_off(void) { ReleaseSRWLockExclusive(&g_glock); }
+static SRWLOCK g_ilock = SRWLOCK_INIT;
+static void ilock_on(void) { AcquireSRWLockExclusive(&g_ilock); }
+static void ilock_off(void) { ReleaseSRWLockExclusive(&g_ilock); }
 #else
 #include <pthread.h>
 #include <time.h>
@@ -106,6 +109,9 @@ static void ysleep_ms(int ms) {
 static pthread_mutex_t g_glock = PTHREAD_MUTEX_INITIALIZER;
 static void glock_on(void) { pthread_mutex_lock(&g_glock); }
 static void glock_off(void) { pthread_mutex_unlock(&g_glock); }
+static pthread_mutex_t g_ilock = PTHREAD_MUTEX_INITIALIZER;
+static void ilock_on(void) { pthread_mutex_lock(&g_ilock); }
+static void ilock_off(void) { pthread_mutex_unlock(&g_ilock); }
 #endif
 
 static char g_err[512];
@@ -269,7 +275,12 @@ static int deep_step(YarttyDec *h) {
   }
   ylock_off(&h->lock);
   if (!got) return 0;
+  /* the network's scratch buffers are one per process (compat GPrivate is a plain
+   * global, not thread-local): handles running decoder C at the same time on
+   * different threads would corrupt each other's windows, so one at a time */
+  ilock_on();
   DeepTokens *t = deep_infer(h->win, wl, start, idx);
+  ilock_off();
   if (!t) return 1;
   RttyChar out[1024];
   ylock_on(&h->lock);

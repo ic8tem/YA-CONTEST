@@ -85,7 +85,21 @@ public sealed class RttyEngine : IDisposable
         if (_h == IntPtr.Zero)
             throw new ArgumentException("yartty_create failed: " + LastError);
         SampleRate = sampleRate; MarkHz = markHz; SpaceHz = spaceHz; Baud = baud; Decoders = decoders; Flags = flags;
+        _deepRunning = Status.DeepState == 1;
     }
+
+    bool _deepRunning;
+
+    /// <summary>Decoder C runs on this handle (45.45 Bd / 170 Hz, network available, C among the decoders).</summary>
+    public bool DeepRunning => _deepRunning;
+
+    /// <summary>
+    /// The decoder whose text to show when the user picked <paramref name="wanted"/>: C falls back to A when C does
+    /// not run (another baud rate or shift), so the receive window is never silent. tools/bench: 50 Bd or 200 Hz
+    /// shift, CER of the default choice from 100 % (no text) to 6–8 %.
+    /// </summary>
+    public RttyDecoderId Shown(RttyDecoderId wanted) =>
+        wanted == RttyDecoderId.C && !_deepRunning && (Decoders & RttyDecoders.A) != 0 ? RttyDecoderId.A : wanted;
 
     /// <summary>Creates by centre frequency and shift (mark = centre − shift/2).</summary>
     public static RttyEngine FromCenter(int sampleRate, double centerHz, double shiftHz = 170, double baud = 45.45,
@@ -110,6 +124,7 @@ public sealed class RttyEngine : IDisposable
         if (NativeMethods.yartty_configure(H, markHz, spaceHz, baud, (int)decoders, (int)flags) != 0)
             throw new ArgumentException("yartty_configure: bad parameters");
         MarkHz = markHz; SpaceHz = spaceHz; Baud = baud; Decoders = decoders; Flags = flags;
+        _deepRunning = Status.DeepState == 1;
     }
 
     /// <summary>Feed mono float samples (−1..1) at <see cref="SampleRate"/>.</summary>

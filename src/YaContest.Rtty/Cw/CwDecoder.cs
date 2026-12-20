@@ -38,6 +38,18 @@ namespace YaContest.Rtty.Cw
 
         /// <summary>Soglia tra rumore e picco (0,25…0,75).</summary>
         public double ThresholdFactor { get; set; } = 0.45;
+        /// <summary>
+        /// Rapporto minimo (in ampiezza) tra il livello del segnale e quello del rumore per decodificare: 3,5 (11 dB;
+        /// era 4 in CWKey), insieme al filtro più stretto (<see cref="CwReceiver.WidthFactor"/>); tools/bench: il CW a
+        /// 0 dB in 500 Hz non è più muto, sul solo rumore restano meno di 0,5 caratteri falsi al minuto.
+        /// </summary>
+        public double MinSnrRatio { get; set; } = 3.5;
+        /// <summary>
+        /// Dopo una pausa più lunga di questi millisecondi (fine di un passaggio: in contest risponde spesso un'altra
+        /// stazione, a un'altra velocità) la velocità non è più «agganciata», così il filtro torna largo finché non si
+        /// riaggancia; la stima della velocità resta. 0 = mai.
+        /// </summary>
+        public double UnlockAfterPauseMs { get; set; } = 1300;
         /// <summary>Velocità fissa in WPM; 0 = automatica.</summary>
         public int FixedWpm { get; set; }
         /// <summary>Testo decodificato: un carattere, «&lt;SK&gt;», « » tra le parole, «*» per un simbolo sconosciuto.</summary>
@@ -163,7 +175,8 @@ namespace YaContest.Rtty.Cw
                 Levels();
             }
             double thr = _noise + (_peak - _noise) * ThresholdFactor;
-            bool snrOk = _histCount >= 100 && _peak > _noise * 4;
+            // nei primi 2 s l'istogramma è corto e il rapporto oscilla anche sul solo rumore: soglia di CWKey (4)
+            bool snrOk = _histCount >= 100 && _peak > _noise * (_histCount < 400 ? Math.Max(4, MinSnrRatio) : MinSnrRatio);
             Level = Math.Clamp((m - _noise) / Math.Max(1e-9, _peak - _noise), 0, 1);
 
             bool on = snrOk && (_on ? m > thr * 0.8 : m > thr);
@@ -330,6 +343,7 @@ namespace YaContest.Rtty.Cw
 
         private void CheckSpace(double ms)
         {
+            if (UnlockAfterPauseMs > 0 && ms > UnlockAfterPauseMs && _locked > 0 && FixedWpm == 0) _locked = 0;
             double dot = Dot, gap = Gap;
             // confini a metà strada, a partire dalla pausa tra elementi misurata (1 unità meno il peso):
             // +1 unità tra elemento e carattere (3), +4 tra carattere e parola (7)

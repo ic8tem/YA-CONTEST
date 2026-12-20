@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Banco di prova dei decodificatori RTTY (yartty: A, B, C=DeepRTTY) e CW (CWKey) con segnali
+       sintetici riproducibili. Non fa parte dell'applicazione. Vedi tools/bench/README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../../src/YaContest.Rtty/YaContest.Rtty.csproj" /></ItemGroup>
+</Project>

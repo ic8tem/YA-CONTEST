@@ -31,13 +31,54 @@ public sealed class CheckPanel : UserControl
         Content = Ui.Panel("Check partial", new ScrollViewer { Content = sp });
     }
 
-    Control Call(string c, string color = "YaText")
+    /// <summary>Colore del nominativo secondo lo stato rispetto al log (come N1MM e Win-Test).</summary>
+    static string StatusColor(string st) => st switch
     {
-        var t = Ui.Text(c, 14, color != "YaText", color, true);
+        "dupe" => "YaDupe", "mult2" => "YaMult2", "mult1" => "YaMult1", "new" => "YaNew", _ => "YaText",
+    };
+
+    Control Call(string c, string status, bool exact, HashSet<int>? changed = null)
+    {
+        var t = new TextBlock { FontFamily = Ui.Mono, FontSize = 14, FontWeight = exact ? FontWeight.Bold : FontWeight.Normal };
+        t.Res(TextBlock.ForegroundProperty, StatusColor(status));
+        if (status == "dupe") t.TextDecorations = TextDecorations.Strikethrough;
+        if (changed is { Count: > 0 })
+        {
+            // N+1: i caratteri da cambiare in rosso (come N1MM)
+            var inl = new InlineCollection();
+            for (int i = 0; i < c.Length; i++)
+            {
+                var r = new Run(c[i].ToString());
+                if (changed.Contains(i)) { r.Foreground = ChangedBrush; r.FontWeight = FontWeight.Bold; r.TextDecorations = TextDecorations.Underline; }
+                inl.Add(r);
+            }
+            t.Inlines = inl;
+        }
+        else t.Text = c;
         t.Margin = new Thickness(0, 0, 12, 4);
         t.Cursor = new Cursor(StandardCursorType.Hand);
+        ToolTip.SetTip(t, status switch
+        {
+            "dupe" => "Doppio su questa banda", "mult2" => "Due o più moltiplicatori nuovi", "mult1" => "Un moltiplicatore nuovo",
+            "worked" => "Già lavorato su un'altra banda", "new" => "Nuovo", _ => null,
+        });
         t.PointerPressed += (_, _) => _w.PutText(c);
         return t;
+    }
+
+    static readonly IBrush ChangedBrush = new SolidColorBrush(Color.FromRgb(255, 90, 90));
+
+    /// <summary>Posizioni (nel nominativo candidato) dei caratteri diversi da quanto scritto, dal dettaglio dell'N+1.</summary>
+    static HashSet<int> ChangedPositions(string edit, int len)
+    {
+        var set = new HashSet<int>();
+        int at = edit.LastIndexOf('@');
+        if (at < 0 || !int.TryParse(edit[(at + 1)..], out var p)) return set;
+        if (edit.StartsWith("swap")) { set.Add(p); set.Add(p + 1); }
+        else if (edit.StartsWith("-")) { if (p > 0) set.Add(p - 1); if (p < len) set.Add(p); }   // carattere in più nello scritto: si segnano i vicini
+        else set.Add(p);
+        set.RemoveWhere(i => i < 0 || i >= len);
+        return set;
     }
 
     public void Update(string frag)
@@ -45,9 +86,12 @@ public sealed class CheckPanel : UserControl
         _scp.Children.Clear(); _n1.Children.Clear(); _log.Children.Clear(); _hist.Text = "";
         if (frag.Length < 2) return;
         var svc = _w.Services;
-        foreach (var c in svc?.Partial(frag, 24) ?? Array.Empty<string>()) _scp.Children.Add(Call(c, c == frag ? "YaNew" : "YaText"));
+        var f = frag.Trim().ToUpperInvariant();
+        foreach (var c in svc?.Partial(frag, 24) ?? Array.Empty<string>())
+            _scp.Children.Add(Call(c, svc!.CallStatus(c), c.Equals(f, StringComparison.OrdinalIgnoreCase)));
         if (frag.Length >= 3)
-            foreach (var c in svc?.NPlusOne(frag, _w.CurrentMode, 8) ?? Array.Empty<string>()) _n1.Children.Add(Call(c));
+            foreach (var c in svc?.NPlusOneDetailed(frag, _w.CurrentMode, 8) ?? Array.Empty<YaContest.Core.Data.ScpCandidate>())
+                _n1.Children.Add(Call(c.Call, svc!.CallStatus(c.Call), false, ChangedPositions(c.Edit, c.Call.Length)));
         var s = _w.Session;
         if (s != null)
             foreach (var q in s.Log.Where(q => q.Call.Contains(frag, StringComparison.OrdinalIgnoreCase)).TakeLast(6))
@@ -58,6 +102,7 @@ public sealed class CheckPanel : UserControl
         if (!string.IsNullOrEmpty(loc)) _hist.Text = (_hist.Text.Length > 0 ? _hist.Text + " · " : "") + loc;
     }
 }
+
 
 // ------------------------------------------------------------------ Punteggio
 public sealed class ScorePanel : UserControl

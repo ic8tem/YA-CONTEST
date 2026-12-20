@@ -167,7 +167,7 @@ public sealed partial class MainWindow
                 switch (fields[i].Kind)
                 {
                     case "locator" or "locator4":
-                        var known = Services?.LocatorFor(call);
+                        var known = Services?.KnownLocator(call);
                         if (known != null && known.Length >= 4 && v.Length >= 4)
                         {
                             int n = Math.Min(Math.Min(known.Length, v.Length), 6);

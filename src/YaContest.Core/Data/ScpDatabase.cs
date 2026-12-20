@@ -149,14 +149,27 @@ public sealed class ScpDatabase
         return res.OrderByDescending(r => r.Score).ThenBy(r => r.Call, StringComparer.Ordinal).Take(max).ToList();
     }
 
+    /// <summary>Confronto «N+1» fra quanto scritto e un nominativo (anche del log): null se distano più di un errore.</summary>
+    public static ScpCandidate? Compare(string typed, string cand, string mode = "CW")
+    {
+        var m = mode switch { "RTTY" => ConfusionMode.RTTY, "SSB" => ConfusionMode.SSB, _ => ConfusionMode.CW };
+        return EditOne(Norm(typed), Norm(cand), m);
+    }
+
     static ScpCandidate? EditOne(string typed, string cand, ConfusionMode m)
     {
         if (typed.Length == cand.Length)
         {
-            int diff = -1;
+            int diff = -1, diff2 = -1;
             for (int i = 0; i < typed.Length; i++)
-                if (typed[i] != cand[i]) { if (diff >= 0) return null; diff = i; }
+                if (typed[i] != cand[i]) { if (diff2 >= 0) return null; if (diff >= 0) diff2 = i; else diff = i; }
             if (diff < 0) return null;
+            if (diff2 >= 0)
+            {
+                // due caratteri vicini scambiati (Win-Test «dyslexia», DXLog Damerau-Levenshtein): più frequente scrivendo in fonia
+                if (diff2 != diff + 1 || typed[diff] != cand[diff2] || typed[diff2] != cand[diff]) return null;
+                return new ScpCandidate(cand, m == ConfusionMode.SSB ? 0.6 : 0.45, $"swap@{diff}");
+            }
             double w = Confusion.Substitution(typed[diff], cand[diff], m);
             return new ScpCandidate(cand, w, $"{typed[diff]}→{cand[diff]}@{diff}");
         }

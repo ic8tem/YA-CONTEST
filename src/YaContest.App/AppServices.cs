@@ -251,9 +251,51 @@ public sealed partial class AppServices : IDisposable
 
     public IReadOnlyList<string> Partial(string frag, int max)
     {
-        if (NoDb)   // regolamento (es. WRTC): solo i nominativi già lavorati
-            return _w.Session!.Log.Select(q => q.Call).Where(c => c.Contains(frag, StringComparison.OrdinalIgnoreCase)).Distinct().Take(max).ToList();
-        try { return _scp.PartialMatches(frag, max); } catch { return Array.Empty<string>(); }
+        // come CT, Win-Test e DXLog: prima i nominativi già nel log (anche quelli che il master non ha), poi il master;
+        // a parità, prima quelli che cominciano col frammento (come la seconda finestra di QARTest)
+        var log = _w.Session?.Log.Select(q => q.Call).Where(c => PartialHit(c, frag)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() ?? new List<string>();
+        if (NoDb) return log.Take(max).ToList();   // regolamento (es. WRTC): solo i nominativi già lavorati
+        List<string> db;
+        try { db = _scp.PartialMatches(frag, max * 2).ToList(); } catch { db = new(); }
+        var f = frag.Trim().ToUpperInvariant();
+        return log.Concat(db.OrderByDescending(c => c.StartsWith(f, StringComparison.OrdinalIgnoreCase)))
+                  .Distinct(StringComparer.OrdinalIgnoreCase).Take(max).ToList();
+    }
+
+    /// <summary>Il frammento sta nel nominativo («?» = un carattere qualsiasi, come in CT).</summary>
+    static bool PartialHit(string call, string frag)
+    {
+        var f = frag.Trim().ToUpperInvariant();
+        if (!f.Contains('?')) return call.Contains(f, StringComparison.OrdinalIgnoreCase);
+        var c = call.ToUpperInvariant();
+        for (int i = 0; i + f.Length <= c.Length; i++)
+        {
+            int k = 0;
+            while (k < f.Length && (f[k] == '?' || f[k] == c[i + k])) k++;
+            if (k == f.Length) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Stato del nominativo per i colori del check (come N1MM/Win-Test): "dupe" (doppio sulla banda), "mult2" (due o
+    /// più moltiplicatori nuovi), "mult1", "worked" (lavorato su un'altra banda), "new", o "" senza contest.
+    /// </summary>
+    public string CallStatus(string call)
+    {
+        var session = _w.Session;
+        if (session == null || call.Length < 3) return "";
+        try
+        {
+            var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = _w.FreqKHz, Band = _w.CurrentBand, Mode = _w.CurrentMode, Call = call, RcvdExch = Array.Empty<string>() };
+            var ev = session.Engine.Evaluate(q, session.Log);
+            if (ev.IsDupe) return "dupe";
+            int mc = MainWindow.MultCount(ev);
+            if (mc >= 2) return "mult2";
+            if (mc == 1) return "mult1";
+            return session.Log.Any(x => x.Call.Equals(call, StringComparison.OrdinalIgnoreCase)) ? "worked" : "new";
+        }
+        catch { return ""; }
     }
 
     /// <summary>Il nominativo è nei database (MASTER.SCP/Master.dta); null se non ce n'è uno caricato o il contest li vieta.</summary>
@@ -272,6 +314,26 @@ public sealed partial class AppServices : IDisposable
             return _scp.NPlusOne(frag, m, max).Where(c => c.Call != frag).Select(c => c.Call).ToList();
         }
         catch { return Array.Empty<string>(); }
+    }
+
+    /// <summary>
+    /// N+1 con il dettaglio dell'errore (per evidenziare i caratteri diversi): log del contest, master e call history,
+    /// senza doppioni; ordinati per errore tipico del modo.
+    /// </summary>
+    public IReadOnlyList<YaContest.Core.Data.ScpCandidate> NPlusOneDetailed(string frag, Mode mode, int max)
+    {
+        var m = mode switch { Mode.CW => "CW", Mode.RTTY or Mode.PSK => "RTTY", Mode.SSB or Mode.FM or Mode.AM => "SSB", _ => "CW" };
+        var res = new List<YaContest.Core.Data.ScpCandidate>();
+        try
+        {
+            foreach (var c in _w.Session?.Log.Select(q => q.Call).Distinct(StringComparer.OrdinalIgnoreCase) ?? Enumerable.Empty<string>())
+                if (YaContest.Core.Data.ScpDatabase.Compare(frag, c, m) is { } e) res.Add(e with { Score = e.Score + 0.5 });   // il log prima
+            if (!NoDb) res.AddRange(_scp.NPlusOne(frag, m, max * 2));
+        }
+        catch { }
+        return res.Where(c => !c.Call.Equals(frag, StringComparison.OrdinalIgnoreCase))
+                  .GroupBy(c => c.Call, StringComparer.OrdinalIgnoreCase).Select(g => g.OrderByDescending(c => c.Score).First())
+                  .OrderByDescending(c => c.Score).Take(max).ToList();
     }
 
     public IReadOnlyDictionary<string, string>? HistoryFor(string call)
@@ -293,12 +355,37 @@ public sealed partial class AppServices : IDisposable
         catch { return null; }
     }
 
+    /// <summary>
+    /// Locatore noto del nominativo, solo il valore (per compilare, mappa, azimut). Priorità: lo stesso nominativo già nel
+    /// log del contest (un'altra banda), poi call history, poi banche dati (CALL3, vhf.csv, EME). Per /P, /M, /MM, /AM
+    /// niente dalle banche dati: da portatile il locatore può essere un altro.
+    /// </summary>
+    public string? KnownLocator(string call)
+    {
+        call = call.Trim().ToUpperInvariant();
+        if (call.Length < 3) return null;
+        var fromLog = _w.Session?.Log.Where(q => q.Call.Equals(call, StringComparison.OrdinalIgnoreCase) && !q.IsDupe)
+            .SelectMany(q => q.RcvdExch).LastOrDefault(x => x.Length >= 6 && YaContest.Core.Geo.Locator.IsValid(x));
+        if (fromLog != null) return fromLog.ToUpperInvariant()[..6];
+        if (HistoryFor(call) is { } h)
+            foreach (var k in new[] { "locator", "Loc1", "LOC1", "Grid", "GRID", "Locator", "loc1" })
+                if (h.TryGetValue(k, out var v) && v.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(v)) return v.ToUpperInvariant();
+        if (call.EndsWith("/P") || call.EndsWith("/M") || call.EndsWith("/MM") || call.EndsWith("/AM")) return null;
+        try
+        {
+            LocatorResult r;
+            lock (_locLock) r = _locators.Lookup(call);
+            return r.Best;
+        }
+        catch { return null; }
+    }
+
     /// <summary>Uscita dal campo nominativo: aggiorna mappa e rotore se richiesto.</summary>
     public void Lookup(string call)
     {
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3 || _w.Session == null) return;
-        var loc = LocatorFor(call);
+        var loc = KnownLocator(call);
         if (loc != null && loc.Length >= 6) _w.Map.SetSpots(new[] { (call, loc[..6]) });
     }
 
@@ -602,7 +689,7 @@ public sealed partial class AppServices : IDisposable
         double? az = ev.Azimuth;
         if (az == null)
         {
-            var loc = LocatorFor(_w.Candidate().Call);
+            var loc = KnownLocator(_w.Candidate().Call);
             if (loc != null && loc.Length >= 4 && _s.Station.Locator.Length >= 4)
                 az = YaContest.Core.Geo.Locator.Azimuth(_s.Station.Locator, loc[..Math.Min(6, loc.Length)]);
         }

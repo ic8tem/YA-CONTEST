@@ -849,6 +849,7 @@ public sealed partial class MainWindow : Window
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
         var hist = Services?.HistoryFor(call);
         if (hist != null) PrefillFromHistory(hist);
+        PrefillLocator(call);
         if (Services != null && _s.QrzLookup && call.Length >= 3)
         {
             // dopo una pausa di scrittura, per non chiedere a QRZ ogni lettera
@@ -864,6 +865,20 @@ public sealed partial class MainWindow : Window
                 }
                 catch { }
             });
+        }
+    }
+
+    /// <summary>VHF: il campo locatore vuoto si compila col locatore noto (log, call history, banche dati), come QARTest.</summary>
+    void PrefillLocator(string call)
+    {
+        if (_session == null) return;
+        var fields = _session.Engine.FieldsFor(call);
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            if (fields[i].Kind is not ("locator" or "locator4") || !string.IsNullOrEmpty(_exch[i].Text)) continue;
+            var loc = Services?.KnownLocator(call);
+            if (loc == null) return;
+            _exch[i].Text = fields[i].Kind == "locator4" ? loc[..4] : loc;
         }
     }
 

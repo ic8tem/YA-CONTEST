@@ -215,6 +215,7 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Importa Cabrillo/ADIF…", () => _ = Services!.ImportAsync()),
             Item("Importa definizione N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
+            Item("Importa macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync()),
             new Separator(),
             Item("Esci", Close),
         };

@@ -378,4 +378,15 @@ public class DataTests
         Assert.DoesNotContain(list, x => x.Call == "CALL1");
         Assert.Equal(Mode.CW, list[0].Mode);
     }
+
+    [Fact]
+    public void ValueLists_N1mmSec()
+    {
+        var v = new YaContest.Core.Data.ValueLists();
+        var n = v.AddN1mmSec("'commento\r\nType=ARI  SubType=\r\nAG\r\nAL\r\n\r\nType=ExchPoint  SubType=\r\n0101     02\r\n0102     14\r\n");
+        Assert.Equal(2, n);
+        Assert.True(v.IsValid("n1mm:ARI", "AG"));
+        Assert.False(v.IsValid("n1mm:ARI", "ZZ"));
+        Assert.Equal(2, v.Codes("n1mm:EXCHPOINT").Count);
+    }
 }

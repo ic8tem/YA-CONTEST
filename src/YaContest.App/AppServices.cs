@@ -1076,6 +1076,28 @@ public sealed class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ex.Message); }
     }
 
+    /// <summary>Importa un file di macro N1MM (.mc): tasti F1–F12 della sezione RUN, convertiti nelle nostre variabili.</summary>
+    public async Task ImportMacrosAsync()
+    {
+        var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Importa macro N1MM (.mc)", AllowMultiple = true,
+            FileTypeFilter = new[] { new FilePickerFileType("Macro N1MM") { Patterns = new[] { "*.mc" } } },
+        });
+        var done = new List<string>();
+        foreach (var f in files)
+        {
+            var path = f.TryGetLocalPath();
+            if (path == null) continue;
+            try { done.Add(MacroImport.Apply(_s, path)); }
+            catch (Exception ex) { Diagnostics.Write("Macro " + path, ex); _w.Toast("Macro non lette: " + ex.Message); }
+        }
+        if (done.Count == 0) return;
+        _s.Save();
+        _w.RefreshAll();
+        _w.Toast("Macro importate: " + string.Join(", ", done));
+    }
+
     public async Task ImportUdcAsync()
     {
         var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions

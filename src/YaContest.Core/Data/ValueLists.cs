@@ -21,7 +21,39 @@ public sealed class ValueLists
         if (!Directory.Exists(dir)) return v;
         foreach (var f in Directory.GetFiles(dir, "*.csv").OrderBy(x => x, StringComparer.Ordinal))
             v.Add(Path.GetFileNameWithoutExtension(f), File.ReadAllText(f));
+        // file .sec della cartella SupportFiles di N1MM (copiati dall'utente)
+        foreach (var f in Directory.GetFiles(dir, "*.sec").OrderBy(x => x, StringComparer.Ordinal))
+            try { v.AddN1mmSec(File.ReadAllText(f, System.Text.Encoding.Latin1)); } catch { }
         return v;
+    }
+
+    /// <summary>
+    /// Legge un file .sec di N1MM: blocchi "Type=NOME SubType=SUB", poi una voce per riga
+    /// (codice ed eventuale valore separati da spazi); righe che iniziano con ' o ! sono commenti.
+    /// Ogni blocco diventa l'elenco "n1mm:NOME" (o "n1mm:NOME/SUB").
+    /// </summary>
+    public int AddN1mmSec(string text)
+    {
+        int lists = 0;
+        Dictionary<string, ListEntry>? cur = null;
+        foreach (var raw in text.Split('\n'))
+        {
+            var l = raw.Trim().TrimStart('\uFEFF');
+            if (l.Length == 0 || l[0] is '\'' or '!' or '#') continue;
+            if (l.StartsWith("Type=", StringComparison.OrdinalIgnoreCase))
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(l, @"Type=(\S+)\s*(?:Sub[Tt]ype=(\S*))?");
+                var name = "n1mm:" + m.Groups[1].Value.ToUpperInvariant() + (m.Groups[2].Value.Length > 0 ? "/" + m.Groups[2].Value.ToUpperInvariant() : "");
+                cur = new Dictionary<string, ListEntry>(StringComparer.OrdinalIgnoreCase);
+                _lists[name] = cur; lists++;
+                continue;
+            }
+            if (cur == null) continue;
+            var parts = l.Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries);
+            var code = parts[0].ToUpperInvariant();
+            cur[code] = new ListEntry(code, parts.Length > 1 ? parts[1].Trim() : "", new List<string>());
+        }
+        return lists;
     }
 
     /// <summary>Aggiunge (o sostituisce) un elenco dal testo CSV.</summary>

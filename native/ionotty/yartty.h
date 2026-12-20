@@ -104,6 +104,12 @@ YARTTY_API YarttyDec *YARTTY_CALL yartty_create_center(int sample_rate, double c
 YARTTY_API void YARTTY_CALL yartty_destroy(YarttyDec *h);
 /* Retune / change parameters: the decoders restart (queued text is kept).
  * Returns 0 on success, -1 on bad parameters. */
+/* Ignore one tone, as 2Tone's click on a tone with QRM: decoders A and B decide
+ * on the other tone alone (no AFC while muted; decoder C is not affected).
+ * tone_hz: audio frequency near the tone to mute (the nearer of mark and space);
+ * 0 = both tones again. yartty_configure clears it. Returns 1 = mark muted,
+ * 2 = space muted, 0 = none, -1 = bad handle. */
+YARTTY_API int YARTTY_CALL yartty_mute_tone(YarttyDec *h, double tone_hz);
 YARTTY_API int YARTTY_CALL yartty_configure(YarttyDec *h, double mark_hz, double space_hz,
                                             double baud, int decoders, int flags);
 

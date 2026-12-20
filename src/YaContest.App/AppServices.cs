@@ -87,6 +87,19 @@ public sealed partial class AppServices : IDisposable
         _w.Digital.Waterfall.FrequencyClicked += hz => { if (_cwRx != null) _cwRx.PitchHz = hz; };
         _w.Digital.RttyWaterfall.CentreClicked += hz => _rttyRetune?.Invoke(hz);
         _w.Digital.RttyWaterfall.HamClicked += () => _rttyRetune?.Invoke(_s.RttyMark + _s.RttyShift / 2.0);
+        _w.Digital.RttyWaterfall.ToneClicked += which =>
+        {
+            var e = _rtty; if (e == null) return;
+            var want = which == 0 || (int)e.MutedTone == which ? RttyTone.None : (RttyTone)which;
+            try { e.MuteTone(want); } catch (Exception ex) { _w.Toast("RTTY: " + ex.Message); return; }
+            _w.Digital.RttyWaterfall.MutedTone = (int)e.MutedTone;
+            _w.Toast(e.MutedTone switch
+            {
+                RttyTone.Mark => "Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo",
+                RttyTone.Space => "Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo",
+                _ => "Di nuovo su entrambi i toni",
+            });
+        };
         _w.Digital.RttyOptionsChanged += () =>
         {
             var e = _rtty; if (e == null) return;
@@ -1270,7 +1283,7 @@ public sealed partial class AppServices : IDisposable
                         var st = eng0.Status;
                         vw.MarkHz = eng0.MarkHz; vw.SpaceHz = eng0.SpaceHz; vw.Baud = eng0.Baud;
                         vw.AfcAudioHz = st.Acquired && st.SnrDb >= 6 ? AfcAudio(eng0, st) : double.NaN;
-                        vw.SnrDb = st.SnrDb; vw.Reversed = st.Reversed;
+                        vw.SnrDb = st.SnrDb; vw.Reversed = st.Reversed; vw.MutedTone = (int)eng0.MutedTone;
                     }
                     catch { }
                 }
@@ -1767,7 +1780,7 @@ public sealed partial class AppServices : IDisposable
                 var st = _rtty.Status;
                 var e = _rtty;
                 double afc = e != null ? AfcAudio(e, st) : 0, ctr = e != null ? (e.MarkHz + e.SpaceHz) / 2 + afc : 0;
-                _w.Digital.SetStatus($"RTTY {_s.RttyShift} Hz · centro {ctr:0} Hz" + (Math.Abs(afc) >= 1 ? $" (AFC {afc:+0;-0} Hz)" : "") + $" · SNR {st.SnrDb:0} dB" + (st.Acquired && st.SnrDb >= 6 ? " · agganciato" : " · in ricerca") + (st.Reversed ? " · invertito" : ""));
+                _w.Digital.SetStatus($"RTTY {_s.RttyShift} Hz · centro {ctr:0} Hz" + (Math.Abs(afc) >= 1 ? $" (AFC {afc:+0;-0} Hz)" : "") + $" · SNR {st.SnrDb:0} dB" + (st.Acquired && st.SnrDb >= 6 ? " · agganciato" : " · in ricerca") + (st.Reversed ? " · invertito" : "") + (e?.MutedTone is RttyTone.Mark ? " · mark escluso" : e?.MutedTone is RttyTone.Space ? " · space escluso" : ""));
             }
             catch { }
         }

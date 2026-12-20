@@ -105,6 +105,7 @@ internal static class NativeMethods
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern void yartty_destroy(IntPtr h);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
     internal static extern int yartty_configure(IntPtr h, double markHz, double spaceHz, double baud, int decoders, int flags);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern int yartty_mute_tone(IntPtr h, double toneHz);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern unsafe void yartty_process(IntPtr h, float* samples, int n);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern unsafe void yartty_process_s16(IntPtr h, short* samples, int frames, int channels);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] internal static extern void yartty_flush(IntPtr h);

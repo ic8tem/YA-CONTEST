@@ -82,6 +82,12 @@ int      rtty_process_ex(RttyDec *d, const float *iq, int n, RttyChar *out, int 
 /* Drop bit-level state (after TX / a gap), keep acquisition. */
 void     rtty_resync(RttyDec *d);
 void     rtty_set_fig(RttyDec *d, int fig);
+/* Ignore one tone (QRM on it) and decide on the other alone; 0 = both.
+ * HI = the positive tone after the front (the mark: front.c conjugates when
+ * mark < space), LO = the negative one (the space). */
+#define RT_MUTE_HI 1
+#define RT_MUTE_LO 2
+void     rtty_set_mute(RttyDec *d, int mute);
 
 typedef struct {
   int    acquired;    /* a pair is held                                    */

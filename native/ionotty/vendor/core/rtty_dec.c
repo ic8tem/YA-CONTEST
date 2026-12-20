@@ -207,6 +207,10 @@ struct RttyDec {
   /* ML slicer: per tone power while keyed (p_on) and noise while not */
   double ml_pm, ml_ps, ml_nm, ml_ns, ml_ka, ml_kn;
   int    ml_init;
+  float  nt_r, nt_i;   /* muted tone: its slow average at DC, subtracted (notch) */
+  int    mute;         /* RT_MUTE_HI / RT_MUTE_LO: that tone is ignored (QRM
+                        * on it): decide on the other tone alone, as 2Tone's
+                        * click-on-the-tone mute                          */
   double llr_ema;      /* running mean |LLR| per character               */
 };
 
@@ -380,7 +384,7 @@ static void pair_scan(RttyDec *st) {
     st->pair_q = st->prm.afc ? pair_best(st, st->psd, floor_p, -st->capture, st->capture, NULL)
                              : pair_best(st, st->psd, floor_p, st->center_hz, st->center_hz, NULL);
     st->q_ema += (RT_HOP / (st->rate * 0.4)) * (st->pair_q - st->q_ema);
-    if (st->prm.afc) {
+    if (st->prm.afc && !st->mute) {   /* a muted tone carries QRM: no AFC on it */
       memcpy(sorted, st->psd_afc, sizeof sorted);
       const double fl = MAXD(nth_smallest(sorted, RT_FFT, RT_FFT / 2), 1e-30);
       double best_c;
@@ -546,23 +550,41 @@ static double ln_i0(double x) {
 static double ml_slice(RttyDec *st, double rm, double rs) {
   const double pm = rm * rm, ps = rs * rs;
   if (!st->ml_init) {
-    st->ml_pm = st->ml_ps = MAXD(pm, ps);
-    st->ml_nm = st->ml_ns = 0.1 * MAXD(pm + ps, 1e-20);
+    /* with a tone muted its QRM must not set the levels: start from the other */
+    const double p0 = st->mute == RT_MUTE_LO ? pm : st->mute == RT_MUTE_HI ? ps : MAXD(pm, ps);
+    const double n0 = st->mute == RT_MUTE_LO ? pm : st->mute == RT_MUTE_HI ? ps : pm + ps;
+    st->ml_pm = st->ml_ps = p0;
+    st->ml_nm = st->ml_ns = 0.1 * MAXD(n0, 1e-20);
     st->ml_init = 1;
   }
-  if (rm > rs) {                       /* mark keyed: learn it, and space's noise */
-    st->ml_pm += st->ml_ka * (pm - st->ml_pm);
-    st->ml_ns += st->ml_kn * (ps - st->ml_ns);
+  /* which tone is keyed: the stronger one, or with one tone muted the
+   * remaining tone against the midpoint of its keyed power and its noise */
+  int hi_keyed;
+  if (st->mute == RT_MUTE_LO)      hi_keyed = pm > 0.5 * (st->ml_pm + st->ml_nm);
+  else if (st->mute == RT_MUTE_HI) hi_keyed = !(ps > 0.5 * (st->ml_ps + st->ml_ns));
+  else                             hi_keyed = rm > rs;
+  if (hi_keyed) {                      /* hi keyed: learn it, and lo's noise */
+    if (st->mute != RT_MUTE_HI) st->ml_pm += st->ml_ka * (pm - st->ml_pm);
+    if (st->mute != RT_MUTE_LO) st->ml_ns += st->ml_kn * (ps - st->ml_ns);
   } else {
-    st->ml_ps += st->ml_ka * (ps - st->ml_ps);
-    st->ml_nm += st->ml_kn * (pm - st->ml_nm);
+    if (st->mute != RT_MUTE_LO) st->ml_ps += st->ml_ka * (ps - st->ml_ps);
+    if (st->mute != RT_MUTE_HI) st->ml_nm += st->ml_kn * (pm - st->ml_nm);
   }
   const double nm = MAXD(st->ml_nm, 1e-20), ns = MAXD(st->ml_ns, 1e-20);
   const double am = sqrt(MAXD(st->ml_pm - nm, 0.0)), as = sqrt(MAXD(st->ml_ps - ns, 0.0));
-  double l = (ln_i0(2.0 * am * rm / nm) - am * am / nm) - (ln_i0(2.0 * as * rs / ns) - as * as / ns);
+  /* each term is ln P(tone present)/P(tone absent) (Rice over Rayleigh) */
+  const double tm = ln_i0(2.0 * am * rm / nm) - am * am / nm;
+  const double ts = ln_i0(2.0 * as * rs / ns) - as * as / ns;
+  double l = st->mute == RT_MUTE_LO ? tm : st->mute == RT_MUTE_HI ? -ts : tm - ts;
   if (l > 30) l = 30;
   if (l < -30) l = -30;
   return l;
+}
+
+void rtty_set_mute(RttyDec *st, int mute) {
+  const int m = (mute == RT_MUTE_HI || mute == RT_MUTE_LO) ? mute : 0;
+  if (m != st->mute) { st->ml_init = 0; st->nt_r = st->nt_i = 0; }   /* levels learnt again; notch from zero */
+  st->mute = m;
 }
 
 /* --- soft frame sync ------------------------------------------------------ */
@@ -665,9 +687,10 @@ static int sync_try(RttyDec *st, double a, double b, Out *o) {
     for (int j = 0; j < 7; j++) m += fabs(k * ybit(st, best_tau + (j + 1) * L));
     m /= 7.0;
     st->llr_ema += 0.35 * (m - st->llr_ema);
-    pass = st->llr_ema >= st->prm.sq_llr && (st->prm.sq_q <= 0 || st->q_ema >= st->prm.sq_q);
+    /* the pair quality needs both tones: not with one of them muted */
+    pass = st->llr_ema >= st->prm.sq_llr && (st->prm.sq_q <= 0 || st->mute || st->q_ema >= st->prm.sq_q);
   } else if (st->prm.sq_q > 0) {
-    pass = st->q_ema >= st->prm.sq_q && st->presence >= RT_PRES_BAR;
+    pass = (st->mute || st->q_ema >= st->prm.sq_q) && st->presence >= RT_PRES_BAR;
   } else {
     pass = st->prm.nosq || st->presence >= RT_PRES_BAR;
   }
@@ -752,8 +775,21 @@ static int process(RttyDec *st, const float *iq, int nframes, Out *op) {
     st->ph_s = fmod(st->ph_s + ws, 2.0 * M_PI);
     const float cm = (float)cos(st->ph_m), sm = (float)sin(st->ph_m);
     const float cs = (float)cos(st->ph_s), ss = (float)sin(st->ph_s);
-    const float zmr = xi * cm + xq * sm, zmi = xq * cm - xi * sm;
-    const float zsr = xi * cs + xq * ss, zsi = xq * cs - xi * ss;
+    float ui = xi, uq = xq;
+    if (st->mute) {
+      /* notch on the muted tone: bring it to DC, follow its slow average (about
+       * half a baud wide) and take it away, so a carrier or a signal sitting on
+       * it does not leak into the other tone's filter through the side lobes */
+      const float c = st->mute == RT_MUTE_HI ? cm : cs, sn_ = st->mute == RT_MUTE_HI ? sm : ss;
+      const float zr = xi * c + xq * sn_, zi = xq * c - xi * sn_;
+      const float k = (float)(1.0 - exp(-M_PI * st->baud / st->rate));
+      st->nt_r += k * (zr - st->nt_r);
+      st->nt_i += k * (zi - st->nt_i);
+      ui = xi - (st->nt_r * c - st->nt_i * sn_);
+      uq = xq - (st->nt_i * c + st->nt_r * sn_);
+    }
+    const float zmr = ui * cm + uq * sm, zmi = uq * cm - ui * sm;
+    const float zsr = ui * cs + uq * ss, zsi = uq * cs - ui * ss;
     const unsigned p = st->ms_pos;
     st->msum_r += zmr - st->mr[p];
     st->msum_i += zmi - st->mi[p];
@@ -768,7 +804,12 @@ static int process(RttyDec *st, const float *iq, int nframes, Out *op) {
     st->spk = mag_s > st->spk ? mag_s : st->spk + st->k_pk * (mag_s - st->spk);
     const double mn = mag_m / MAXD(st->mpk, 1e-12);
     const double sn = mag_s / MAXD(st->spk, 1e-12);
-    const double y = st->prm.ml ? ml_slice(st, mag_m, mag_s) : st->prm.no_atc ? mag_m - mag_s : mn - sn;
+    double y;
+    if (st->prm.ml) y = ml_slice(st, mag_m, mag_s);
+    /* one tone: against half its peak, scaled as the two-tone difference */
+    else if (st->mute == RT_MUTE_LO) y = st->prm.no_atc ? 2.0 * mag_m - st->mpk : 2.0 * mn - 1.0;
+    else if (st->mute == RT_MUTE_HI) y = st->prm.no_atc ? st->spk - 2.0 * mag_s : 1.0 - 2.0 * sn;
+    else y = st->prm.no_atc ? mag_m - mag_s : mn - sn;
     st->acq_samps += 1.0;
     st->presence += st->k_pres * (MAXD(mn, sn) - st->presence);
 
@@ -804,11 +845,13 @@ static int process(RttyDec *st, const float *iq, int nframes, Out *op) {
       st->shift = 0;
       st->npend = 0;
     }
+    /* the tones' anti-correlation needs both of them: not with one muted */
+    const double corr = st->mute ? -1.0 : st->corr;
     if (st->sq_open && (st->uart[st->elected].ok_ema < RT_OK_CLOSE ||
-                        st->corr > RT_CORR_CLOSE))
+                        corr > RT_CORR_CLOSE))
       st->sq_open = 0;
     if (!st->sq_open && st->acq_samps > RT_ACQ_PROVE * st->rate &&
-        st->uart[st->elected].ok_ema >= RT_OK_BAR && st->corr < RT_CORR_BAR) {
+        st->uart[st->elected].ok_ema >= RT_OK_BAR && corr < RT_CORR_BAR) {
       st->sq_open = 1;
       for (unsigned i = 0; i < st->npend; i++) emit_rc(&o, &st->pend[i]);
       if (st->npend) st->emitted = 1;

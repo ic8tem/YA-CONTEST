@@ -37,6 +37,9 @@ public enum RttyFlags
     NoAtc = 64,
 }
 
+/// <summary>Tono della coppia RTTY.</summary>
+public enum RttyTone { None = 0, Mark = 1, Space = 2 }
+
 /// <summary>Unshift-on-space rule for transmitting (yartty.h YARTTY_USOS_*).</summary>
 public enum TxUsos { Off = 0, On = 1, Mmtty = 2 }
 
@@ -101,7 +104,8 @@ public sealed class RttyEngine : IDisposable
     /// shift, CER of the default choice from 100 % (no text) to 6–8 %.
     /// </summary>
     public RttyDecoderId Shown(RttyDecoderId wanted) =>
-        wanted == RttyDecoderId.C && !_deepRunning && (Decoders & RttyDecoders.A) != 0 ? RttyDecoderId.A : wanted;
+        // C non attivo, o un tono escluso (il mute vale per A e B, non per la rete neurale): si mostra A
+        wanted == RttyDecoderId.C && (!_deepRunning || MutedTone != RttyTone.None) && (Decoders & RttyDecoders.A) != 0 ? RttyDecoderId.A : wanted;
 
     /// <summary>Creates by centre frequency and shift (mark = centre − shift/2).</summary>
     public static RttyEngine FromCenter(int sampleRate, double centerHz, double shiftHz = 170, double baud = 45.45,
@@ -125,8 +129,19 @@ public sealed class RttyEngine : IDisposable
     {
         if (NativeMethods.yartty_configure(H, markHz, spaceHz, baud, (int)decoders, (int)flags) != 0)
             throw new ArgumentException("yartty_configure: bad parameters");
-        MarkHz = markHz; SpaceHz = spaceHz; Baud = baud; Decoders = decoders; Flags = flags;
+        MarkHz = markHz; SpaceHz = spaceHz; Baud = baud; Decoders = decoders; Flags = flags; MutedTone = RttyTone.None;
         _deepRunning = Status.DeepState == 1;
+    }
+
+    /// <summary>Tono escluso (QRM sopra): i decoder A e B decidono sull'altro tono da solo, come il mute di 2Tone.</summary>
+    public RttyTone MutedTone { get; private set; }
+
+    /// <summary>Esclude il mark o lo space (o nessuno); il decoder C non cambia. <see cref="Configure"/> lo azzera.</summary>
+    public void MuteTone(RttyTone tone)
+    {
+        double hz = tone switch { RttyTone.Mark => MarkHz, RttyTone.Space => SpaceHz, _ => 0 };
+        int r = NativeMethods.yartty_mute_tone(H, hz);
+        MutedTone = r switch { 1 => RttyTone.Mark, 2 => RttyTone.Space, _ => RttyTone.None };
     }
 
     /// <summary>Feed mono float samples (−1..1) at <see cref="SampleRate"/>.</summary>

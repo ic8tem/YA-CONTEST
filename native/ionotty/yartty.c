@@ -388,6 +388,20 @@ YARTTY_API int YARTTY_CALL yartty_configure(YarttyDec *h, double mark_hz, double
   return r;
 }
 
+YARTTY_API int YARTTY_CALL yartty_mute_tone(YarttyDec *h, double tone_hz) {
+  if (!h) return -1;
+  ylock_on(&h->lock);
+  int which = 0, code = 0;
+  if (tone_hz > 0) {
+    which = fabs(tone_hz - h->mark) <= fabs(tone_hz - h->space) ? 1 : 2;   /* 1 mark, 2 space */
+    /* the front conjugates when mark < space: after it the mark is always the positive tone */
+    code = which == 1 ? RT_MUTE_HI : RT_MUTE_LO;
+  }
+  for (int i = 0; i < 2; i++) if (h->dec[i]) rtty_set_mute(h->dec[i], code);
+  ylock_off(&h->lock);
+  return which;
+}
+
 static void raw_put_locked(YarttyDec *h, const float *x, int n) {
   if (!h->raw_cap) return;
   for (int i = 0; i < n; i++) {

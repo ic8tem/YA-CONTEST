@@ -39,6 +39,10 @@ public sealed class VWaterfall : Control
 
     /// <summary>Clic sinistro: centro della coppia (come IonoTTY e MMTTY).</summary>
     public event Action<double>? CentreClicked;
+    /// <summary>Clic su un tono (1 = mark, 2 = space) o al centro della coppia (0): mute alla 2Tone.</summary>
+    public event Action<int>? ToneClicked;
+    /// <summary>Tono escluso: 0 nessuno, 1 mark, 2 space.</summary>
+    public int MutedTone { get; set; }
     /// <summary>Clic destro: torna ai toni predefiniti (HAM, come MMTTY).</summary>
     public event Action? HamClicked;
     /// <summary>Cambiano luminosità, contrasto o larghezza (per salvarli).</summary>
@@ -58,7 +62,7 @@ public sealed class VWaterfall : Control
     {
         ClipToBounds = true;
         Cursor = new Cursor(StandardCursorType.Cross);
-        ToolTip.SetTip(this, "Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto");
+        ToolTip.SetTip(this, "Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto");
     }
 
     public void SetSpan(int hz) { SpanHz = hz; ResetHistory(); InvalidateVisual(); }
@@ -156,6 +160,7 @@ public sealed class VWaterfall : Control
     static readonly IPen Ghost = new Pen(new SolidColorBrush(Color.FromArgb(150, 255, 255, 255)), 1, new DashStyle(new double[] { 2, 3 }, 0));
     static readonly IPen Grid = new Pen(new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)), 1);
     static readonly IBrush Muted = new SolidColorBrush(Color.FromArgb(160, 255, 255, 255));
+    static readonly IBrush MuteVeil = new SolidColorBrush(Color.FromArgb(120, 70, 70, 70));
     static readonly Typeface Tf = new("Consolas, Menlo, DejaVu Sans Mono, monospace");
 
     public override void Render(DrawingContext ctx)
@@ -204,8 +209,14 @@ public sealed class VWaterfall : Control
         ctx.DrawLine(SpacePen, new Point(xs, 0), new Point(xs, specH));
         ctx.FillRectangle(Orange, new Rect(xm - 1.5, wfTop, 3, 7));
         ctx.FillRectangle(Orange, new Rect(xs - 1.5, wfTop, 3, 7));
-        Text(ctx, $"M {MarkHz:0}", xm - 2, 1, Orange, right: true);
-        Text(ctx, $"S {SpaceHz:0}", xs + 3, 1, Orange);
+        Text(ctx, $"M {MarkHz:0}" + (MutedTone == 1 ? " ✕" : ""), xm - 2, 1, MutedTone == 1 ? Muted : Orange, right: true);
+        Text(ctx, $"S {SpaceHz:0}" + (MutedTone == 2 ? " ✕" : ""), xs + 3, 1, MutedTone == 2 ? Muted : Orange);
+        if (MutedTone is 1 or 2)
+        {
+            // tono escluso: velato in grigio, nello spettro e nella cascata
+            double xx = MutedTone == 1 ? xm : xs;
+            ctx.FillRectangle(MuteVeil, new Rect(xx - bw, 0, 2 * bw, h - axisH));
+        }
 
         // AFC: dove il decodificatore insegue davvero il segnale
         if (!double.IsNaN(AfcAudioHz))
@@ -257,7 +268,17 @@ public sealed class VWaterfall : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         var p = e.GetCurrentPoint(this);
-        if (p.Properties.IsLeftButtonPressed) CentreClicked?.Invoke(Math.Round(X2Hz(p.Position.X, Bounds.Width)));
+        if (p.Properties.IsLeftButtonPressed)
+        {
+            // come 2Tone: clic su un tono = lo si esclude (o lo si riprende), clic al centro della coppia = entrambi;
+            // altrove = sintonia sul centro cliccato
+            double hz = X2Hz(p.Position.X, Bounds.Width), off = double.IsNaN(AfcAudioHz) ? 0 : AfcAudioHz;
+            double near = Math.Max(12, 0.5 * Baud), centre = (MarkHz + SpaceHz) / 2 + off;
+            if (Math.Abs(hz - (MarkHz + off)) <= near) ToneClicked?.Invoke(1);
+            else if (Math.Abs(hz - (SpaceHz + off)) <= near) ToneClicked?.Invoke(2);
+            else if (MutedTone != 0 && Math.Abs(hz - centre) <= near) ToneClicked?.Invoke(0);
+            else CentreClicked?.Invoke(Math.Round(hz));
+        }
         else if (p.Properties.IsRightButtonPressed) HamClicked?.Invoke();
         e.Handled = true;
         base.OnPointerPressed(e);

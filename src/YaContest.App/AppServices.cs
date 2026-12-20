@@ -38,6 +38,7 @@ public sealed partial class AppServices : IDisposable
     IRig? _rig;
     readonly List<SharedPort> _ports = new();
     SharedPort? _rigPort;
+    AmpAdapter? _amp;
     SharedPort? _lanPort;   // radio in rete (Kenwood KNS, Icom): porta propria, non del gestore delle COM
     PttController? _ptt;
     ICwKeyer? _cw;
@@ -83,6 +84,7 @@ public sealed partial class AppServices : IDisposable
     {
         _ = Task.Run(LoadDatabases);
         StartRadio();
+        StartAmp();
         StartNetwork();
         OnContestChanged();
     }
@@ -91,6 +93,7 @@ public sealed partial class AppServices : IDisposable
     {
         StopAll();
         StartRadio();
+        StartAmp();
         StartNetwork();
         OnContestChanged();
         _w.RefreshAll();
@@ -121,6 +124,7 @@ public sealed partial class AppServices : IDisposable
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
         Safe(() => _lanPort?.Dispose()); _lanPort = null;
+        Safe(() => _amp?.Dispose()); _amp = null; _w.SetAmpStatus("");
     }
 
     static void Safe(Action a) { try { a(); } catch (Exception ex) { Diagnostics.Write("Arresto", ex); } }
@@ -264,6 +268,35 @@ public sealed partial class AppServices : IDisposable
         if (loc != null && loc.Length >= 6) _w.Map.SetSpots(new[] { (call, loc[..6]) });
     }
 
+    // ================================================================== amplificatore
+    void StartAmp()
+    {
+        try
+        {
+            var a = AmpAdapter.Create(_s);
+            if (a == null) return;
+            _amp = a;
+            a.Changed += v => Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0));
+            a.Alert += m => Ui(() => _w.Toast(m));
+            _w.SetAmpStatus(a.View.Compact());
+            _ = a.StartAsync().ContinueWith(t => { if (t.IsFaulted) Ui(() => _w.SetAmpStatus("Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception), true)); });
+        }
+        catch (Exception ex) { Diagnostics.Write("Amplificatore", ex); _w.Toast("Amplificatore: " + ErrorText.Of(ex)); }
+    }
+
+    /// <summary>Amplificatore: OPER/STBY (clic sulla barra di stato).</summary>
+    public void AmpToggleOperate()
+    {
+        var a = _amp; if (a == null) return;
+        _ = a.SetOperate(a.View.Operate != true).ContinueWith(t => { if (t.IsFaulted) Ui(() => _w.Toast("Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception))); });
+    }
+
+    public void AmpReset()
+    {
+        var a = _amp; if (a == null) return;
+        _ = a.Reset().ContinueWith(t => { if (t.IsFaulted) Ui(() => _w.Toast("Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception))); });
+    }
+
     // ================================================================== radio
     void StartRadio()
     {
@@ -325,7 +358,7 @@ public sealed partial class AppServices : IDisposable
 
         if (_rig != null)
         {
-            _rig.FrequencyChanged += r => Ui(() => { if (r.FreqKHz > 0) { _w.SetRadio(r.FreqKHz, null); Remember(r.FreqKHz); } });
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { _w.SetRadio(r.FreqKHz, null); Remember(r.FreqKHz); } }); };
             _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? r.FreqKHz : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); });
             _rig.StatusChanged += (st, msg) => Ui(() => _w.RefreshAll());
             var rig = _rig;
@@ -1124,6 +1157,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     async Task<bool> TxGate()
     {
+        try { _amp?.SetTransmitting(true); } catch { }   // l'ampli non cambia banda mentre si trasmette
         var l = _link;
         if (l == null) return true;
         bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
@@ -1133,7 +1167,7 @@ public sealed partial class AppServices : IDisposable
         return true;
     }
 
-    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } }
+    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } try { _amp?.SetTransmitting(false); } catch { } }
 
     bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.QrzAllContests);
 

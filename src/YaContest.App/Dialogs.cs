@@ -230,6 +230,14 @@ public sealed class RadioDialog : FormDialog
         _audOut = Row("Uscita (verso la radio)", Combo(outs, s.AudioOutDevice >= 0 && s.AudioOutDevice + 1 < outs.Count ? outs[s.AudioOutDevice + 1] : "predefinito"));
         Section("Schermo");
         _swRender = Row("Disegno software", new CheckBox { IsChecked = s.RenderMode == "software", Content = "Disegno software (PC/schede video vecchie)" }, "Per finestra nera, sfarfallio o blocchi con driver video vecchi. Vale dal prossimo avvio del programma.");
+        Section("Amplificatore");
+        _ampType = Row("Modello", Combo(AmpAdapter.Types.Values, AmpAdapter.Types.GetValueOrDefault(s.AmpType, AmpAdapter.Types["none"])),
+            "Stato nella barra in basso (clic = OPER/STBY, Ctrl+clic = reset). Elenco e protocolli in docs/AMPLIFICATORI.md.");
+        _ampPort = Row("Porta COM dell'ampli", Combo(ports, s.AmpPort), "Una porta solo per l'ampli (Italab: 115200; ACOM S: 9600; 2000A: 1200; SPE: 115200; Elecraft: 38400).");
+        _ampBaud = Row("Velocità (0 = standard)", Num(s.AmpBaud, 0, 921600));
+        _ampHost = Row("Indirizzo IP (ampli in rete)", Tb(s.AmpHost), "PowerGenius XL, KPA1500 o SPE via rete; vuoto = porta COM.");
+        _ampTcp = Row("Porta di rete (0 = standard)", Num(s.AmpTcpPort, 0, 65535));
+        _ampFollow = Row("Banda automatica", new CheckBox { IsChecked = s.AmpFollowBand, Content = "L'ampli segue la banda della radio (mai durante la trasmissione)" });
         Section("Rotore");
         _rotor = Row("Tipo", Combo(new[] { "none", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "pstrotator = comandi UDP a PstRotator o YA-ROT (porta 12000); n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
         _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
@@ -244,7 +252,10 @@ public sealed class RadioDialog : FormDialog
     };
     readonly List<RigCatalog.Entry> _rigs;
     readonly ComboBox _modelCb;
-    readonly TextBox _lanHost, _lanUser, _lanPass;
+    readonly TextBox _lanHost, _lanUser, _lanPass, _ampHost;
+    readonly ComboBox _ampType, _ampPort;
+    readonly NumericUpDown _ampBaud, _ampTcp;
+    readonly CheckBox _ampFollow;
     readonly CheckBox _lanAdmin;
     readonly NumericUpDown _lanPort;
 
@@ -256,6 +267,8 @@ public sealed class RadioDialog : FormDialog
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
         _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true;
+        _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
+        _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";

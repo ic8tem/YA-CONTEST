@@ -51,6 +51,7 @@ public sealed partial class MainWindow : Window
     readonly UniformGrid _fkeys = new() { Columns = 6 };
     readonly Button[] _fk = new Button[12];
     readonly TextBlock _status = Ui.Text("", 12, false, "YaMuted", true);
+    readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaMuted", true);
     readonly TextBlock _scoreStatus = Ui.Text("", 12, true, "YaMult", true);
     readonly TextBlock _txLine = Ui.Text("", 12, false, "YaMult", true);
 
@@ -188,7 +189,9 @@ public sealed partial class MainWindow : Window
         stR.Children.Add(_txLine);
         DockPanel.SetDock(stR, Dock.Right); st.Children.Add(stR);
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
-        stL.Children.Add(_status); stL.Children.Add(_scoreStatus);
+        stL.Children.Add(_status); stL.Children.Add(_scoreStatus); stL.Children.Add(_ampStatus);
+        // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
+        _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
         st.Children.Add(stL);
         var stB = new Border { Child = st, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(stB, Dock.Bottom); root.Children.Add(stB);
@@ -493,6 +496,14 @@ public sealed partial class MainWindow : Window
         if (last.Count < 2) return 0;
         var span = (DateTime.UtcNow - last[0].TimeUtc).TotalHours;
         return span <= 0 ? 0 : (int)Math.Round(last.Count / Math.Max(span, 1.0 / 60));
+    }
+
+    /// <summary>Barra di stato dell'amplificatore (vuota se non c'è); rossa con un allarme.</summary>
+    public void SetAmpStatus(string text, bool alarm = false)
+    {
+        _ampStatus.Text = text;
+        _ampStatus.Res(TextBlock.ForegroundProperty, alarm ? "YaDupe" : "YaMuted");
+        ToolTip.SetTip(_ampStatus, text.Length > 0 ? "Clic: OPER/STBY · Ctrl+clic: reset degli allarmi" : null);
     }
 
     public void SetRadio(double khz, Mode? mode)

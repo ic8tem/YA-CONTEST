@@ -22,6 +22,9 @@ public sealed class SharedPort : IDisposable
     volatile bool _running;
     int _refs;
     readonly Dictionary<PortLine, string> _lineOwners = new();
+    readonly Dictionary<PortLine, int> _lineShares = new();
+    /// <summary>CW e FSK non trasmettono mai insieme: possono usare la stessa linea (es. IC-7300 «USB Keying» = DTR per entrambi).</summary>
+    static bool Keying(string o) => o is "CW" or "FSK";
 
     public SharedPort(IPortTransport transport, SerialSettings? settings = null)
     {
@@ -142,9 +145,11 @@ public sealed class SharedPort : IDisposable
         if (!_t.HasControlLines) throw new IOException($"{Name}: questa porta non ha le linee DTR/RTS (collegamento di rete)");
         lock (_lineOwners)
         {
-            if (_lineOwners.TryGetValue(line, out var cur) && cur != owner)
+            if (_lineOwners.TryGetValue(line, out var cur) && cur != owner && !(Keying(cur) && Keying(owner)))
                 throw new IOException($"{Name}: la linea {line.ToString().ToUpperInvariant()} è già usata per {cur}, non si può usare anche per {owner}");
+            if (cur != null && cur != owner) owner = cur;   // linea condivisa tra CW e FSK: resta al primo, si contano gli utenti
             _lineOwners[line] = owner;
+            _lineShares[line] = _lineShares.GetValueOrDefault(line) + 1;
         }
         return new Claim(this, line, owner, true);
     }
@@ -156,7 +161,13 @@ public sealed class SharedPort : IDisposable
         public void Dispose()
         {
             if (!_active) return; _active = false;
-            lock (_p._lineOwners) if (_p._lineOwners.TryGetValue(_l, out var cur) && cur == _o) _p._lineOwners.Remove(_l);
+            lock (_p._lineOwners)
+            {
+                int n = _p._lineShares.GetValueOrDefault(_l) - 1;
+                if (n > 0) { _p._lineShares[_l] = n; return; }   // l'altro utente (CW o FSK) la tiene ancora
+                _p._lineShares.Remove(_l);
+                if (_p._lineOwners.TryGetValue(_l, out var cur) && (cur == _o || Keying(cur) && Keying(_o))) _p._lineOwners.Remove(_l);
+            }
             try { _p.SetLine(_l, false); } catch { }
         }
     }

@@ -31,6 +31,10 @@ namespace YaContest.App
         private const int Cap = 1000;              // colonne tenute (circa 21 s)
         private const double LabelH = 20;
         private int _b0 = (int)(200 / Spectrum.BinHz), _b1 = (int)(1400 / Spectrum.BinHz);
+        /// <summary>Hz per riga di frequenza della sorgente (CW: spettro del ricevitore; RTTY: spettro del motore).</summary>
+        public double BinHz { get; private set; } = Spectrum.BinHz;
+        /// <summary>Linee di riferimento (es. mark e space dell'RTTY) con la loro etichetta.</summary>
+        public List<(double hz, string label)> Lines { get; } = new();
         private int Bins => _b1 - _b0;
         private float[] _db;              // colonna per colonna: [col * Bins + bin], dB sopra il rumore
         private int[] _line = Array.Empty<int>();
@@ -78,12 +82,13 @@ namespace YaContest.App
         /// Banda mostrata: il filtro della radio attorno al pitch (con un po' di margine), da 100 a 1990 Hz.
         /// Cambiandola la cascata ricomincia.
         /// </summary>
-        public void SetRange(double minHz, double maxHz)
+        public void SetRange(double minHz, double maxHz, double binHz = 0, double topHz = 1990)
         {
-            minHz = Math.Clamp(minHz, 100, 1800); maxHz = Math.Clamp(maxHz, minHz + 100, 1990);
-            if (Math.Abs(minHz - MinHz) < 1 && Math.Abs(maxHz - MaxHz) < 1) return;
-            MinHz = minHz; MaxHz = maxHz;
-            _b0 = (int)(MinHz / Spectrum.BinHz); _b1 = (int)(MaxHz / Spectrum.BinHz);
+            if (binHz <= 0) binHz = Spectrum.BinHz;
+            minHz = Math.Clamp(minHz, 100, topHz - 200); maxHz = Math.Clamp(maxHz, minHz + 100, topHz);
+            if (Math.Abs(minHz - MinHz) < 1 && Math.Abs(maxHz - MaxHz) < 1 && Math.Abs(binHz - BinHz) < 1e-9) return;
+            MinHz = minHz; MaxHz = maxHz; BinHz = binHz;
+            _b0 = (int)(MinHz / BinHz); _b1 = (int)(MaxHz / BinHz);
             _db = new float[Cap * Bins];
             _head = 0; _count = 0;
             _bmp?.Dispose(); _bmp = null; _bmpCols = 0; _line = Array.Empty<int>();
@@ -119,6 +124,7 @@ namespace YaContest.App
         public void Add(float[] row, double seconds)
         {
             var seg = new float[Bins];
+            if (_b1 > row.Length) return;
             Array.Copy(row, _b0, seg, 0, Bins);
             var copy = (float[])seg.Clone();
             Array.Sort(copy);
@@ -203,14 +209,27 @@ namespace YaContest.App
                 ctx.DrawImage(_bmp, new Rect(0, 0, cols, Bins), new Rect(w - wImg, 0, wImg, h));
             // fascia del decodificatore (±18 Hz, quanto guarda DeepCW) e segno del pitch della radio
             double yd = Y(DecodeHz, h), band = Math.Max(3, 36 / (MaxHz - MinHz) * h);
-            ctx.FillRectangle(new SolidColorBrush(Color.FromArgb(60, 120, 170, 255)), new Rect(0, yd - band / 2, w, band));
+            if (Lines.Count == 0) ctx.FillRectangle(new SolidColorBrush(Color.FromArgb(60, 120, 170, 255)), new Rect(0, yd - band / 2, w, band));
+            // linee di riferimento (RTTY: mark e space dove il decodificatore ascolta)
+            var refPen = new Pen(new SolidColorBrush(Color.FromArgb(200, 255, 120, 60)), 1.5);
+            var refTf = new Typeface("Consolas, Menlo, DejaVu Sans Mono, monospace");
+            foreach (var (hz, label) in Lines)
+            {
+                if (hz < MinHz || hz > MaxHz) continue;
+                double y = Y(hz, h);
+                ctx.DrawLine(refPen, new Point(0, y), new Point(w, y));
+                var ft = new FormattedText(label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, refTf, 10, refPen.Brush);
+                ctx.DrawText(ft, new Point(w - ft.Width - 4, y - ft.Height - 1));
+            }
             var green = new Pen(new SolidColorBrush(Color.FromArgb(230, 60, 210, 100)), 2);
             double yp = Y(PitchHz, h);
             ctx.DrawLine(green, new Point(0, yp), new Point(7, yp));
             ctx.DrawLine(green, new Point(w - 7, yp), new Point(w, yp));
             var tf = new Typeface("Consolas, Menlo, DejaVu Sans Mono, monospace");
             var mut = new SolidColorBrush(Color.FromArgb(140, 255, 255, 255));
-            foreach (int f in Enumerable.Range(1, 19).Select(i => i * 100).Where(f => f > MinHz + 20 && f < MaxHz - 20 && (MaxHz - MinHz < 700 || f % 200 == 0)))
+            // passo della scala secondo l'altezza: almeno ~22 pixel tra un'etichetta e l'altra
+            int stepHz = new[] { 100, 200, 500, 1000 }.FirstOrDefault(st => h * st / Math.Max(1, MaxHz - MinHz) >= 22, 1000);
+            foreach (int f in Enumerable.Range(1, 39).Select(i => i * 100).Where(f => f > MinHz + 20 && f < MaxHz - 20 && f % stepHz == 0))
             {
                 var ft = new FormattedText(f.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 9, mut);
                 ctx.DrawText(ft, new Point(2, Y(f, h) - ft.Height / 2));

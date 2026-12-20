@@ -68,6 +68,7 @@ public sealed class Settings
     public int CwPitchHz { get; set; } = 600;
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
     public int CwWaterfallSeconds { get; set; } = 10;
+    public bool RulesMonthlyCheck { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
     public int LogVisibleRows { get; set; }             // righe del log a vista (0 = tutte, 5, 10, 15, 20): il resto a testo e cascata // secondi visibili nella cascata orizzontale
     public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     public bool CutNumbers { get; set; } = true;     // progressivi con le abbreviazioni del CW: N=9, T=0, A=1
@@ -120,13 +121,26 @@ public sealed class Settings
     public string MultiOpHost { get; set; } = "";          // indirizzo del PC principale (per le altre postazioni)
     public int MultiOpPort { get; set; } = 12070;
     public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
-    public string MultiOpRules { get; set; } = "CQ WW Multi-Single";
+    public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
 
     // Macro: chiave "CW.F1" → testo
     public Dictionary<string, string> Macros { get; set; } = new();
     // Messaggi vocali: "F1" → percorso WAV, etichetta, testo
     public Dictionary<string, VoiceMessage> Voice { get; set; } = new();
+    // Fonia come in WavPTT: volume logaritmico 0..100 (1000^(v/100)), filtro, compressore, ritardo PTT → voce
+    public int VoiceVolume { get; set; } = 1;          // ×1: il file così com'è
+    public int VoiceFilter { get; set; } = 1;          // 0 nessuno, 1 = 300–2700, 2 = 500–2400, 3 = 500–2100 Hz
+    public int VoiceCompDb { get; set; } = 3;          // 0 = spento, 3..13 dB
+    public int VoiceLeadMs { get; set; } = 100;        // attesa tra PTT e voce (0–300 ms)
+    // Audio di trasmissione e PTT tramite TCI (SunSDR / ExpertSDR) invece di scheda audio e porta
+    public bool TxAudioTci { get; set; }
+    public string TciAddress { get; set; } = "127.0.0.1:40001";
+
+    /// <summary>Cartella dei messaggi WAV (come la cartella WAV di WavPTT).</summary>
+    public static string WavDir => Path.Combine(ConfigDir, "WAV");
+    /// <summary>Percorso del file di un messaggio: i nomi semplici stanno nella cartella WAV.</summary>
+    public static string WavFile(string p) => string.IsNullOrEmpty(p) || Path.IsPathRooted(p) ? p : Path.Combine(WavDir, p);
 
     public static Settings Load()
     {

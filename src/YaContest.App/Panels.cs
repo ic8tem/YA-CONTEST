@@ -198,6 +198,8 @@ public sealed class DigitalPanel : UserControl
         // cascata orizzontale del CW (da CWKey): sopra il testo, solo in CW
         Waterfall.Height = 150; Waterfall.IsVisible = false; Waterfall.Margin = new Thickness(0, 0, 0, 4);
         DockPanel.SetDock(Waterfall, Dock.Top); dp.Children.Add(Waterfall);
+        // la cascata non deve coprire il testo ricevuto: ne prende poco più di metà, tra 50 e 150 pixel
+        dp.SizeChanged += (_, e) => Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150);
         dp.Children.Add(_scroll);
         Content = Ui.Panel("Testo ricevuto", dp, right);
     }
@@ -213,11 +215,12 @@ public sealed class DigitalPanel : UserControl
     }
 
     /// <summary>In CW la scelta del decodificatore RTTY (A/B/C) non serve.</summary>
-    public void SetCwMode(bool cw)
+    public void SetCwMode(bool cw, bool rtty = false)
     {
-        _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
+        _decoder.IsVisible = !cw; Waterfall.IsVisible = cw || rtty; _wfSpeed.IsVisible = cw || rtty;
+        if (!cw) Waterfall.Lines.Clear();
         var want = $"{_w.Settings.CwWaterfallSeconds} s";
-        if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
+        if ((cw || rtty) && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
     }
 
     public void Append(string chars)

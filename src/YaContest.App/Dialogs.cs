@@ -7,6 +7,8 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using YaContest.Core.Contest;
 using YaContest.Core.Model;
+using YaContest.Radio.Audio;
+using Avalonia.Threading;
 
 namespace YaContest.App;
 
@@ -181,6 +183,7 @@ public sealed class RadioDialog : FormDialog
     readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
@@ -217,6 +220,8 @@ public sealed class RadioDialog : FormDialog
         _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = stessa porta del CAT.");
         _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60), "Resta fissa: si cambia con PagSu/PagGiù (±2 WPM).");
         _cwWeight = Row("Peso del CW", Num(s.CwWeight, 25, 75), "50 = normale (linea = 3 punti); più alto = segni più pesanti. Vale per DTR/RTS, WinKeyer e audio.");
+        _tci = Row("Audio e PTT via TCI", new CheckBox { IsChecked = s.TxAudioTci, Content = "SunSDR / ExpertSDR (come WavPTT)" }, "Messaggi vocali, AFSK e TUNE in RTTY vanno alla radio via TCI, PTT compreso, invece che dalla scheda audio.");
+        _tciAddr = Row("Indirizzo TCI (host:porta)", Tb(s.TciAddress), "ExpertSDR ascolta il TCI sulla porta 40001.");
         _tune = Row("TUNE (secondi)", Num(s.TuneSeconds, 1, 60), "Durata della portante del pulsante TUNE: CW/SSB in CW col tasto giù, RTTY solo la nota del mark.");
         _cut = Row("Numeri tagliati in CW", Combo(CutLabels.Values, CutLabels.GetValueOrDefault(s.CwCutNumbers, CutLabels[""])), "Nel progressivo inviato in CW (es. 001 → TT1). 599 diventa sempre 5NN.");
         _rtty = Row("Trasmissione RTTY", Combo(new[] { "afsk", "fsk-dtr", "fsk-rts", "fsk-uart" }, s.RttyTx), "FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.");
@@ -280,7 +285,7 @@ public sealed class RadioDialog : FormDialog
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
-        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
+        _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
         var oldRender = _s.RenderMode;
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
@@ -305,7 +310,7 @@ public sealed class NetworkDialog : FormDialog
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins;
-    public NetworkDialog(Settings s) : base("Rete", 680, 760)
+    public NetworkDialog(Settings s, YaContest.Core.Contest.ContestDefinition? contest = null) : base("Rete", 680, 760)
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
@@ -352,7 +357,16 @@ public sealed class NetworkDialog : FormDialog
         _moHost = Row("Indirizzo della principale", Tb(s.MultiOpHost), "Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).");
         _moPort = Row("Porta TCP", Num(s.MultiOpPort, 1024, 65535));
         _moSecret = Row("Parola segreta", new TextBox { Text = s.MultiOpSecret, PasswordChar = '•' }, "Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.");
-        _moRules = Row("Regole di trasmissione", Combo(YaContest.Core.MultiOp.InterlockPresets.All.Select(r => r.Name).ToList(), s.MultiOpRules), "Multi-single: un segnale alla volta, regola dei 10 minuti, stazione mult. Multi-two: due trasmettitori, cambi di banda per ora.");
+        var ruleNames = new List<string> { AppServices.AutoRules };
+        ruleNames.AddRange(YaContest.Core.MultiOp.InterlockPresets.All.Select(r => r.Name));
+        string auto = "";
+        if (contest != null)
+        {
+            var r = AppServices.RulesForContest(contest.Id, contest.Cabrillo, AppServices.ParseCategory(s.Category));
+            auto = $" Per {contest.Name} con la categoria «{s.Category}»: {r.Name}.";
+        }
+        _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),
+            "Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi)." + auto + " Le altre voci forzano un regolamento.");
         _moTx = Row("Trasmettitore", Combo(new[] { "1 (run)", "2 (mult / TX2)" }, s.MultiOpTx == 2 ? "2 (mult / TX2)" : "1 (run)"));
     }
     protected override void Apply()
@@ -380,39 +394,86 @@ public sealed class MacroDialog : FormDialog
     readonly Settings _s;
     readonly Dictionary<string, TextBox> _t = new();
     readonly Dictionary<string, (TextBox label, TextBox text, TextBox wav, CheckBox comp)> _v = new();
-    public MacroDialog(Settings s) : base("Macro e messaggi vocali", 760, 760)
+    readonly Slider _vol; readonly ComboBox _filter, _compDb; readonly NumericUpDown _lead;
+
+    static readonly string[] CompNames = { "Spento", "3 dB", "5 dB", "7 dB", "9 dB", "11 dB", "13 dB" };
+    static int CompIndex(int db) => db <= 0 ? 0 : Math.Clamp((db - 1) / 2, 1, 6);
+    static int CompDb(int index) => index <= 0 ? 0 : 1 + 2 * index;
+
+    /// <param name="group">CW, RTTY o SSB: la finestra si apre su quel tasto (tasto destro sul pulsante della macro).</param>
+    public MacroDialog(Settings s, string? group = null, int key = 0) : base("Macro e messaggi vocali", 860, 760)
     {
         _s = s;
         foreach (var g in new[] { "CW", "RTTY" })
         {
-            Section($"Macro {g}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {{EXCH}} = scambio, {{WIPE}}, {{SPOT}}");
+            Section($"Macro {g}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {{EXCH}} = scambio, {{WIPE}}, {{SPOT}}" + (g == "CW" ? ", < più veloce, > più lento" : ""));
             for (int i = 1; i <= 12; i++) _t[$"{g}.F{i}"] = Row($"{g} F{i}", Tb(s.Macros.GetValueOrDefault($"{g}.F{i}")));
         }
-        Section("Fonia: un file WAV per tasto, con etichetta e testo");
+
+        Section("Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe");
+        var volLabel = Ui.Text(VoiceChain.GainText(s.VoiceVolume), 12, false, "YaMuted");
+        _vol = new Slider { Minimum = 0, Maximum = 100, Value = s.VoiceVolume, Width = 300, SmallChange = 1, LargeChange = 5, IsSnapToTickEnabled = true, TickFrequency = 1 };
+        _vol.PropertyChanged += (_, e) => { if (e.Property == Slider.ValueProperty) volLabel.Text = VoiceChain.GainText((int)_vol.Value); };
+        var vp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 }; vp.Children.Add(_vol); vp.Children.Add(volLabel);
+        Row("Volume", vp, "Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.");
+        _filter = Row("Filtro", Combo(VoiceChain.FilterNames, VoiceChain.FilterNames[Math.Clamp(s.VoiceFilter, 0, 3)]), "Passa banda Butterworth del 4° ordine, dopo il compressore.");
+        _compDb = Row("Compressore", Combo(CompNames, CompNames[CompIndex(s.VoiceCompDb)]), "2:1: i picchi più forti scendono di quei dB, poi altrettanti dB di recupero (più potenza media).");
+        _lead = Row("Ritardo PTT → voce (ms)", Num(s.VoiceLeadMs, 0, 300), "Attesa tra la chiusura del PTT e l'inizio del messaggio, per non tagliare la prima sillaba.");
+
         for (int i = 1; i <= 12; i++)
         {
             var v = s.Voice.GetValueOrDefault($"F{i}") ?? new VoiceMessage();
             var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-            var lab = new TextBox { Text = v.Label, Width = 110, Watermark = "Etichetta" };
-            var txt = new TextBox { Text = v.Text, Width = 180, Watermark = "Testo" };
-            var wav = new TextBox { Text = v.WavPath, Width = 200, Watermark = "File WAV" };
-            var comp = new CheckBox { IsChecked = v.Composed, Content = "voce composta" };
+            var lab = new TextBox { Text = v.Label, Width = 100, Watermark = "Etichetta" };
+            var txt = new TextBox { Text = v.Text, Width = 120, Watermark = "Testo" };
+            var wav = new TextBox { Text = v.WavPath, Width = 160, Watermark = "File WAV" };
+            ToolTip.SetTip(wav, "Il file scelto viene copiato nella cartella WAV: " + Settings.WavDir);
+            var comp = new CheckBox { IsChecked = v.Composed, Content = "composta" };
+            ToolTip.SetTip(comp, "Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»");
             var browse = new Button { Content = "…" };
+            ToolTip.SetTip(browse, "Scegli il file WAV");
             browse.Click += async (_, _) =>
             {
                 var f = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "File WAV", FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("WAV") { Patterns = new[] { "*.wav" } } } });
-                var path = f.FirstOrDefault()?.TryGetLocalPath(); if (path != null) wav.Text = path;
+                var path = f.FirstOrDefault()?.TryGetLocalPath(); if (path == null) return;
+                try
+                {
+                    // come WavPTT: il file sta nella cartella WAV dei dati, così le impostazioni restano valide
+                    Directory.CreateDirectory(Settings.WavDir);
+                    var name = Path.GetFileName(path);
+                    var target = Path.Combine(Settings.WavDir, name);
+                    if (!string.Equals(Path.GetFullPath(path), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) File.Copy(path, target, true);
+                    wav.Text = name;
+                }
+                catch { wav.Text = path; }
             };
-            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(comp);
+            var play = new Button { Content = "▶" };
+            ToolTip.SetTip(play, "Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui");
+            play.Click += (_, _) =>
+            {
+                try { AppServices.PreviewVoice(wav.Text ?? "", (int)_vol.Value, _filter.SelectedIndex, CompDb(_compDb.SelectedIndex)); }
+                catch (Exception ex) { ToolTip.SetTip(play, "Ascolto non riuscito: " + ex.Message); }
+            };
+            var stop = new Button { Content = "■" };
+            ToolTip.SetTip(stop, "Ferma l'ascolto");
+            stop.Click += (_, _) => AppServices.StopPreview();
+            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp);
             _v[$"F{i}"] = (lab, txt, wav, comp);
             Row($"SSB F{i}", p);
         }
         Row("Voce composta", Ui.Text($"Cartella delle lettere e cifre registrate: {Path.Combine(Settings.ConfigDir, "voce")} (file A.wav … Z.wav, 0.wav … 9.wav).", 11, false, "YaMuted"));
+        Closed += (_, _) => AppServices.StopPreview();
+
+        // aperta dal tasto destro su un pulsante: si va al campo di quel tasto
+        Control? target = group == "SSB" ? (_v.TryGetValue($"F{key}", out var vv) ? vv.wav : null) : _t.GetValueOrDefault($"{group}.F{key}");
+        if (target != null)
+            Opened += (_, _) => Dispatcher.UIThread.Post(() => { target.BringIntoView(); target.Focus(); }, DispatcherPriority.Background);
     }
     protected override void Apply()
     {
         foreach (var (k, t) in _t) _s.Macros[k] = t.Text ?? "";
         foreach (var (k, v) in _v) _s.Voice[k] = new VoiceMessage { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
+        _s.VoiceVolume = (int)_vol.Value; _s.VoiceFilter = Math.Max(0, _filter.SelectedIndex); _s.VoiceCompDb = CompDb(_compDb.SelectedIndex); _s.VoiceLeadMs = (int)(_lead.Value ?? 100);
         _s.Save();
     }
 }
@@ -611,6 +672,30 @@ public static class ClusterCatalog
             list.Add(new Entry("VE7CC", "dxc.ve7cc.net:23", "CC Cluster", "cw+rtty", "NA", ""));
         }
         return list;
+    }
+}
+
+/// <summary>Regolamenti cambiati all'ultimo controllo mensile: contest e link alla pagina ufficiale.</summary>
+public sealed class RulesChangedDialog : Window
+{
+    public RulesChangedDialog()
+    {
+        Title = "Regolamenti cambiati"; Width = 720; Height = 520; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        this.Res(BackgroundProperty, "YaPanel");
+        var store = YaContest.Core.Net.RulesWatcher.Store.Load(AppServices.RulesStorePath);
+        var panel = new StackPanel { Margin = new Thickness(16), Spacing = 6 };
+        panel.Children.Add(new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap,
+            Text = store.LastCheckUtc == default ? "Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza)."
+                : $"Ultimo controllo: {store.LastCheckUtc:dd/MM/yyyy HH:mm} UTC. Pagine con contenuto diverso dalla volta prima: ricontrolla il regolamento e, se servono, i punti e i moltiplicatori del contest." });
+        if (store.LastChanged.Count == 0 && store.LastCheckUtc != default) panel.Children.Add(new TextBlock { Text = "Nessun regolamento cambiato.", FontSize = 13 });
+        foreach (var r in store.LastChanged)
+        {
+            var b = new Button { Content = $"{r.Name}  ({r.ContestId}) — {r.Url}", FontSize = 12, HorizontalAlignment = HorizontalAlignment.Stretch };
+            var url = r.Url;
+            b.Click += (_, _) => { try { _ = Launcher.LaunchUriAsync(new Uri(url)); } catch { } };
+            panel.Children.Add(b);
+        }
+        Content = new ScrollViewer { Content = panel };
     }
 }
 

@@ -59,8 +59,18 @@ public class RadioTests
         p.Dtr = true; Assert.True(far.DtrIn);
         p.Rts = true; Assert.True(far.RtsIn);
         using (var claim = p.ClaimLine(PortLine.Dtr, "CW"))
-            Assert.Throws<IOException>(() => p.ClaimLine(PortLine.Dtr, "FSK"));
+            Assert.Throws<IOException>(() => p.ClaimLine(PortLine.Dtr, "PTT"));
         Assert.False(far.DtrIn);   // rilasciando la linea si abbassa
+        // CW e FSK sulla stessa linea (IC-7300 «USB Keying» = DTR per tutti e due): permesso, mai insieme in trasmissione
+        var cw = p.ClaimLine(PortLine.Dtr, "CW");
+        var fsk = p.ClaimLine(PortLine.Dtr, "FSK");
+        Assert.Throws<IOException>(() => p.ClaimLine(PortLine.Dtr, "PTT"));
+        p.Dtr = true; cw.Dispose();
+        Assert.True(far.DtrIn);    // l'FSK la tiene ancora
+        Assert.Throws<IOException>(() => p.ClaimLine(PortLine.Dtr, "PTT"));
+        fsk.Dispose();
+        Assert.False(far.DtrIn);
+        p.ClaimLine(PortLine.Dtr, "PTT").Dispose();   // ora è libera
         p.Release(); Assert.True(p.IsOpen);
         p.Release(); Assert.False(p.IsOpen);
     }

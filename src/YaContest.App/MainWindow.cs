@@ -249,8 +249,8 @@ public sealed partial class MainWindow : Window
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
-            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Macro e messaggi vocali…", () => _ = new MacroDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio))),
+            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
             rowsItem = Item(RowsLabel(), () =>
             {
@@ -268,7 +268,7 @@ public sealed partial class MainWindow : Window
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
-        help.ItemsSource = new object[] { Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
+        help.ItemsSource = new object[] { Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
         return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
     }
 
@@ -287,6 +287,9 @@ public sealed partial class MainWindow : Window
             int k = i + 1;
             _fk[i] = new Button { Classes = { "fk" }, Content = $"F{k}", Margin = new Thickness(2) };
             _fk[i].Click += (_, _) => { SendFKey(k); _call.Focus(); };
+            // tasto destro: impostazioni di quella macro (CW, RTTY o messaggio vocale secondo il modo)
+            _fk[i].ContextRequested += (_, e) => { e.Handled = true; OpenMacros(k); };
+            ToolTip.SetTip(_fk[i], "Tasto destro: modifica la macro");
             _fkeys.Children.Add(_fk[i]);
         }
         box.Children.Add(_fkeys);
@@ -567,6 +570,8 @@ public sealed partial class MainWindow : Window
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
+    void OpenMacros(int key) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
+
     string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
 
     void CycleMode()

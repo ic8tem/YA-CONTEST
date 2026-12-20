@@ -17,6 +17,7 @@ using YaContest.Radio.Keying;
 using YaContest.Radio.Ports;
 using YaContest.Radio.Rig;
 using YaContest.Radio.Rotators;
+using YaContest.Radio.Audio;
 using YaContest.Rtty;
 using YaContest.Rtty.Cw;
 
@@ -79,12 +80,18 @@ public sealed partial class AppServices : IDisposable
     volatile N1mmRadioInfo _radioSnapshot = new();
     int _ticks;
 
-    public AppServices(MainWindow w, Settings s) { _w = w; _s = s; }
+    public AppServices(MainWindow w, Settings s)
+    {
+        _w = w; _s = s;
+        // clic sulla cascata: RTTY = sintonia a metà tra mark e space; CW = aggancio del segnale
+        _w.Digital.Waterfall.FrequencyClicked += hz => { if (_rttyRetune != null) _rttyRetune(hz); else if (_cwRx != null) _cwRx.PitchHz = hz; };
+    }
 
     // ================================================================== avvio e arresto
     public void Start()
     {
         _ = Task.Run(LoadDatabases);
+        ScheduleRulesCheck();
         StartRadio();
         StartAmp();
         StartNetwork();
@@ -121,6 +128,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _cw?.Dispose()); _cw = null;
         Safe(() => _fsk?.Dispose()); _fsk = null;
         Safe(() => _ptt?.Dispose()); _ptt = null;
+        Safe(() => _tci?.Dispose()); _tci = null;
         Safe(() => _rotor?.Dispose()); _rotor = null;
         Safe(() => _rig?.Dispose()); _rig = null;
         foreach (var p in _ports) Safe(() => p.Release());
@@ -287,6 +295,41 @@ public sealed partial class AppServices : IDisposable
         _s.PttPort.Length > 0 ? _s.PttPort
         : _s.CwKeyer is "dtr" or "rts" && _s.CwPort.Length > 0 ? _s.CwPort
         : _s.RigPort;
+
+    // ================================================================== regolamenti: controllo mensile
+    public static string RulesStorePath => Path.Combine(Settings.ConfigDir, "regolamenti.json");
+    bool _rulesRunning;
+
+    /// <summary>Una volta al mese, due minuti dopo l'avvio e senza disturbare, si ricontrollano i regolamenti.</summary>
+    void ScheduleRulesCheck()
+    {
+        if (!_s.RulesMonthlyCheck) return;
+        var store = YaContest.Core.Net.RulesWatcher.Store.Load(RulesStorePath);
+        if (DateTime.UtcNow - store.LastCheckUtc < TimeSpan.FromDays(30)) return;
+        DispatcherTimer.RunOnce(() => _ = CheckRulesAsync(false), TimeSpan.FromMinutes(2));
+    }
+
+    /// <summary>Scarica i regolamenti ufficiali (rulesUrl) e segnala quelli cambiati dall'ultimo controllo.</summary>
+    public async Task CheckRulesAsync(bool manual)
+    {
+        if (_rulesRunning) { if (manual) _w.Toast("Controllo dei regolamenti già in corso"); return; }
+        _rulesRunning = true;
+        try
+        {
+            var list = _w.Definitions.Where(d => d.RulesUrl.Length > 0).Select(d => (d.Id, d.Name, d.RulesUrl)).ToList();
+            if (manual) _w.Toast($"Controllo di {list.Count} regolamenti in corso (qualche minuto)…");
+            var store = YaContest.Core.Net.RulesWatcher.Store.Load(RulesStorePath);
+            bool first = store.Hashes.Count == 0;
+            var res = await Task.Run(() => new YaContest.Core.Net.RulesWatcher().CheckAsync(list, store)).ConfigureAwait(true);
+            store.Save(RulesStorePath);
+            int changed = res.Count(r => r.Status == "cambiato"), errors = res.Count(r => r.Status == "errore");
+            if (first) _w.Toast($"Regolamenti: situazione di partenza registrata ({res.Count - errors} pagine; {errors} non raggiungibili). Al prossimo controllo vedrai i cambiati.");
+            else if (changed > 0) _w.Toast($"{changed} regolamenti cambiati: Aiuto › Regolamenti cambiati");
+            else if (manual) _w.Toast($"Nessun regolamento cambiato ({errors} pagine non raggiungibili)");
+        }
+        catch (Exception ex) { Diagnostics.Write("Regolamenti", ex); if (manual) _w.Toast("Controllo dei regolamenti: " + ErrorText.Of(ex)); }
+        finally { _rulesRunning = false; }
+    }
 
     // ================================================================== amplificatore
     void StartAmp()
@@ -455,7 +498,8 @@ public sealed partial class AppServices : IDisposable
             {
                 case "fsk-dtr":
                 case "fsk-rts":
-                    var fp = LinePort(_s.RttyFskPort.Length > 0 ? _s.RttyFskPort : _s.RigPort);
+                    // porta FSK: quella scelta, altrimenti quella del PTT o del CW su linea (es. COM2), altrimenti quella del CAT
+                    var fp = LinePort(_s.RttyFskPort.Length > 0 ? _s.RttyFskPort : PttPortName);
                     if (fp != null) _fsk = new FskKeyer(fp, _s.RttyTx == "fsk-dtr" ? PortLine.Dtr : PortLine.Rts, _ptt);
                     break;
                 case "fsk-uart" when _s.RttyFskPort.Length > 0:
@@ -728,6 +772,12 @@ public sealed partial class AppServices : IDisposable
                 finally { if (ptt != null) ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); }
                 return;
             }
+            if (_s.RttyTx != "afsk")
+            {
+                // FSK scelto ma non attivo: l'audio AFSK con la radio in RTTY darebbe solo il mark, quindi non si trasmette
+                Ui(() => _w.Toast("RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK"));
+                return;
+            }
             const int rate = 48000;
             float[] samples;
             try
@@ -754,36 +804,80 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Numero di trasmissione: ESC lo incrementa, così un messaggio ancora in preparazione non parte.</summary>
     int _txGen;
 
-    async Task PlayWithPtt(float[] samples, int rate, int gen = -1)
+    /// <summary>
+    /// Trasmette l'audio col PTT chiuso. <paramref name="next"/> dà il messaggio seguente in coda (fonia, come WavPTT):
+    /// 50 ms di pausa e il PTT resta chiuso.
+    /// </summary>
+    async Task PlayWithPtt(float[] samples, int rate, int gen = -1, Func<(float[] s, int rate)?>? next = null)
     {
         if (gen >= 0 && gen != Volatile.Read(ref _txGen)) return;   // ESC premuto mentre si preparava il messaggio
         _txCts?.Cancel();
         var cts = _txCts = new CancellationTokenSource();
+        bool Stopped() => cts.IsCancellationRequested || (gen >= 0 && gen != Volatile.Read(ref _txGen));
+        if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped).ConfigureAwait(false); return; }
         try
         {
             if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false);
-            if (cts.IsCancellationRequested || (gen >= 0 && gen != Volatile.Read(ref _txGen))) return;
-            if (_lanAudio is { CanTransmit: true } la)
+            while (!Stopped())
             {
-                // radio in rete: l'audio (AFSK, messaggi vocali, TUNE) va alla radio via LAN
-                la.Send(samples, samples.Length, rate);
-                var stop = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 0.3);
-                while (!cts.IsCancellationRequested && DateTime.UtcNow < stop) await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
-                while (!cts.IsCancellationRequested && LanTxQueued(la) > 0) await Task.Delay(20, CancellationToken.None).ConfigureAwait(false);
-                if (cts.IsCancellationRequested) LanClearTx(la);
-                return;
+                await PlayAudio(samples, rate, cts).ConfigureAwait(false);
+                if (Stopped() || next?.Invoke() is not { } n) break;
+                await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
+                (samples, rate) = n;
             }
-            RttyEngine.Play(samples, rate, _s.AudioOutDevice);
-            var end = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 2);
-            await Task.Delay(100, CancellationToken.None).ConfigureAwait(false);
-            while (RttyEngine.IsPlaying && !cts.IsCancellationRequested && DateTime.UtcNow < end)
-                await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
-            if (cts.IsCancellationRequested) { try { RttyEngine.StopPlaying(); } catch { } }
         }
         finally
         {
             if (_ptt != null) { try { await _ptt.OffAsync().ConfigureAwait(false); } catch { try { _ptt.ForceOff(); } catch { } } }
         }
+    }
+
+    async Task PlayAudio(float[] samples, int rate, CancellationTokenSource cts)
+    {
+        if (_lanAudio is { CanTransmit: true } la)
+        {
+            // radio in rete: l'audio (AFSK, messaggi vocali, TUNE) va alla radio via LAN
+            la.Send(samples, samples.Length, rate);
+            var stop = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 0.3);
+            while (!cts.IsCancellationRequested && DateTime.UtcNow < stop) await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
+            while (!cts.IsCancellationRequested && LanTxQueued(la) > 0) await Task.Delay(20, CancellationToken.None).ConfigureAwait(false);
+            if (cts.IsCancellationRequested) LanClearTx(la);
+            return;
+        }
+        RttyEngine.Play(samples, rate, _s.AudioOutDevice);
+        var end = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 2);
+        await Task.Delay(100, CancellationToken.None).ConfigureAwait(false);
+        while (RttyEngine.IsPlaying && !cts.IsCancellationRequested && DateTime.UtcNow < end)
+            await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
+        if (cts.IsCancellationRequested) { try { RttyEngine.StopPlaying(); } catch { } }
+    }
+
+    // ------------------------------------------------------------------ TCI (SunSDR / ExpertSDR), come WavPTT
+    YaContest.Radio.Audio.TciAudio? _tci;
+
+    async Task<YaContest.Radio.Audio.TciAudio> Tci()
+    {
+        if (_tci is { IsOpen: true } t && t.Address == _s.TciAddress.Trim()) return t;
+        Safe(() => _tci?.Dispose()); _tci = null;
+        return _tci = await YaContest.Radio.Audio.TciAudio.ConnectAsync(_s.TciAddress).ConfigureAwait(false);
+    }
+
+    async Task PlayTci(float[] samples, int rate, Func<(float[] s, int rate)?>? next, CancellationTokenSource cts, Func<bool> stopped)
+    {
+        var t = await Tci().ConfigureAwait(false);
+        await t.PttAsync(true).ConfigureAwait(false);
+        try
+        {
+            while (!stopped())
+            {
+                try { await t.PlayAsync(samples, rate, cts.Token).ConfigureAwait(false); }
+                catch (OperationCanceledException) { break; }
+                if (stopped() || next?.Invoke() is not { } n) break;
+                await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
+                (samples, rate) = n;
+            }
+        }
+        finally { try { await t.PttAsync(false).ConfigureAwait(false); } catch { Safe(() => t.Dispose()); if (_tci == t) _tci = null; } }
     }
 
     // ================================================================== accordatura (TUNE)
@@ -880,6 +974,7 @@ public sealed partial class AppServices : IDisposable
         _tuneCts?.Cancel();
         LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
+        _voiceQ.Clear();
         _txCts?.Cancel();
         Safe(() => _cw?.Abort());
         Safe(() => _fsk?.Abort());
@@ -895,34 +990,82 @@ public sealed partial class AppServices : IDisposable
 
     public void PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
 
-    /// <summary>Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2).</summary>
+    readonly System.Collections.Concurrent.ConcurrentQueue<(int[] keys, string call)> _voiceQ = new();
+    int _voiceBusy;
+
+    /// <summary>
+    /// Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2). Come in WavPTT,
+    /// un tasto premuto durante la trasmissione va in coda: 50 ms di pausa e il PTT resta chiuso.
+    /// </summary>
     public void PlayVoice(int[] keys, string call)
     {
+        if (Interlocked.CompareExchange(ref _voiceBusy, 1, 0) != 0)
+        {
+            _voiceQ.Enqueue((keys, call));
+            int n = _voiceQ.Count;
+            Ui(() => _w.Toast($"F{string.Join("+F", keys)} in coda ({n})"));
+            return;
+        }
         int gen = Volatile.Read(ref _txGen);
         _ = Task.Run(async () =>
         {
             try
             {
-                var parts = new List<(float[] s, int rate)>();
-                foreach (var k in keys)
-                {
-                    if (!_s.Voice.TryGetValue($"F{k}", out var v)) continue;
-                    if (v.WavPath.Length > 0 && File.Exists(v.WavPath)) parts.Add(Wav.Read(v.WavPath));
-                    if (v.Composed && call.Length > 0)
-                        foreach (var c in call)
-                        {
-                            var f = Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
-                            if (File.Exists(f)) parts.Add(Wav.Read(f));
-                        }
-                }
-                if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}: nessun file WAV (Impostazioni › Messaggi)")); return; }
-                var (all, rate) = Wav.Concat(parts);
+                if (LoadVoice(keys, call) is not { } first) return;
                 if (!await TxGate().ConfigureAwait(false)) return;
-                try { await PlayWithPtt(all, rate, gen).ConfigureAwait(false); } finally { TxDone(); }
+                try
+                {
+                    // ritardo PTT → voce: la parte che il PTT non ha già atteso
+                    int lead = Math.Clamp(_s.VoiceLeadMs, 0, 300) - (_s.TxAudioTci || _ptt == null ? 0 : _s.PttLeadMs);
+                    await PlayWithPtt(VoiceChain.PrependSilence(first.s, first.rate, lead), first.rate, gen, () =>
+                    {
+                        while (gen == Volatile.Read(ref _txGen) && _voiceQ.TryDequeue(out var q))
+                            if (LoadVoice(q.keys, q.call) is { } v) return v;
+                        return null;
+                    }).ConfigureAwait(false);
+                }
+                finally { TxDone(); }
             }
             catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); }
+            finally
+            {
+                Volatile.Write(ref _voiceBusy, 0);
+                if (gen != Volatile.Read(ref _txGen)) _voiceQ.Clear();
+                else if (_voiceQ.TryDequeue(out var late)) PlayVoice(late.keys, late.call);   // premuto proprio alla fine
+            }
         });
     }
+
+    /// <summary>Messaggio pronto da trasmettere: file WAV (e voce composta), lavorato come in WavPTT.</summary>
+    (float[] s, int rate)? LoadVoice(int[] keys, string call)
+    {
+        var parts = new List<(float[] s, int rate)>();
+        foreach (var k in keys)
+        {
+            if (!_s.Voice.TryGetValue($"F{k}", out var v)) continue;
+            var f0 = Settings.WavFile(v.WavPath);
+            if (f0.Length > 0 && File.Exists(f0)) parts.Add(Wav.Read(f0));
+            if (v.Composed && call.Length > 0)
+                foreach (var c in call)
+                {
+                    var f = Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
+                    if (File.Exists(f)) parts.Add(Wav.Read(f));
+                }
+        }
+        if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}: nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
+        var (all, rate) = Wav.Concat(parts);
+        return (VoiceChain.Process(all, rate, _s.VoiceVolume, _s.VoiceFilter, _s.VoiceCompDb), rate);
+    }
+
+    /// <summary>Ascolto di prova (senza PTT) sulla scheda audio predefinita, con la lavorazione scelta.</summary>
+    public static void PreviewVoice(string wavPath, int volume, int filter, int compDb)
+    {
+        var (s, rate) = Wav.Read(Settings.WavFile(wavPath));
+        try { if (RttyEngine.IsPlaying) RttyEngine.StopPlaying(); } catch { }
+        RttyEngine.Play(VoiceChain.Process(s, rate, volume, filter, compDb), rate, -1);
+    }
+
+    public static void StopPreview() { try { RttyEngine.StopPlaying(); } catch { } }
 
     // ================================================================== RTTY e CW in ricezione
     /// <summary>Accende il decodificatore del modo corrente (RTTY o CW) e spegne l'altro: usano lo stesso ingresso audio.</summary>
@@ -932,7 +1075,7 @@ public sealed partial class AppServices : IDisposable
         if (m is not Mode.CW) UpdateCwRx(m);
         UpdateRttyRx(m);
         if (m is Mode.CW) UpdateCwRx(m);
-        _w.Digital.SetCwMode(m is Mode.CW);
+        _w.Digital.SetCwMode(m is Mode.CW, false);   // in RTTY la cascata sarà verticale (stile MMTTY/IonoTTY), mai orizzontale
     }
 
     void UpdateCwRx(Mode m)
@@ -983,7 +1126,6 @@ public sealed partial class AppServices : IDisposable
             wf.SetRange(_s.CwPitchHz - half * 1.3 - 50, _s.CwPitchHz + half * 1.3 + 50);
             var rx = _cwRx;
             rx.Receiver.SpectrumRow += (row, sec) => { wf.Add(row, sec); wf.DecodeHz = rx.DecodeHz; };
-            wf.FrequencyClicked += hz => { if (_cwRx == rx) rx.PitchHz = hz; };
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             _cwTimer.Tick += (_, _) => { PollCw(); wf.InvalidateVisual(); };
             _cwTimer.Start();
@@ -1066,10 +1208,61 @@ public sealed partial class AppServices : IDisposable
                 LanAudioIn += feed;
                 _rttyLanFeed = feed;
             }
+            else if (Environment.GetEnvironmentVariable("YA_RTTY_WAV") is { Length: > 0 } wavPath && File.Exists(wavPath))
+            {
+                // prova senza radio: il file WAV fa da audio della radio, in tempo reale e a ripetizione
+                var eng = _rtty;
+                var (pcm, rate) = Wav.Read(wavPath);
+                if (rate != eng.SampleRate) pcm = VoiceChain.Resample(pcm, rate, eng.SampleRate);
+                int pos = 0, step = eng.SampleRate / 20;
+                var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+                t.Tick += (_, _) =>
+                {
+                    if (_rtty != eng) { t.Stop(); return; }
+                    var chunk = new float[step];
+                    for (int i = 0; i < step; i++) { chunk[i] = pcm[pos]; pos = (pos + 1) % pcm.Length; }
+                    eng.Process(chunk, step);
+                };
+                t.Start();
+            }
             else _rtty.StartCapture(_s.AudioInDevice);
             _rttyError = "";
+            // cascata RTTY: spettro del motore, linee di mark e space; clic a metà tra le due tracce = sintonia
+            var wf = _w.Digital.Waterfall;
+            var eng0 = _rtty;
+            double binHz = eng0.SampleRate / 2048.0, shift = _s.RttyShift;
+            wf.Lines.Clear();
+            wf.Seconds = Math.Clamp(_s.CwWaterfallSeconds, 3, 20);
+            wf.SetRange(Math.Min(200, Math.Min(eng0.MarkHz, eng0.SpaceHz) - 200), Math.Max(3000, Math.Max(eng0.MarkHz, eng0.SpaceHz) + 200), binHz, eng0.SampleRate / 2.0 - 50);   // tutta la banda audio: si vedono anche i segnali fuori sintonia
+            var bins = new float[1024];
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            _rttyRetune = hz =>
+            {
+                if (_rtty != eng0) return;
+                double mark = hz - shift / 2;
+                try { eng0.Configure(mark, mark + shift, eng0.Baud, eng0.Decoders, eng0.Flags); _w.Toast($"RTTY sintonizzato: mark {mark:0} Hz, space {mark + shift:0} Hz"); } catch (Exception ex) { _w.Toast("RTTY: " + ex.Message); }
+            };
             _rttyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
-            _rttyTimer.Tick += (_, _) => PollRtty();
+            _rttyTimer.Tick += (_, _) =>
+            {
+                if (_rtty == eng0)
+                {
+                    try
+                    {
+                        while (eng0.TryGetSpectrum(bins)) wf.Add(bins, clock.Elapsed.TotalSeconds);
+                        // linee dove il decodificatore ascolta davvero (con l'AFC si spostano col segnale)
+                        var st = eng0.Status;
+                        // CentreHz è lo scostamento dell'AFC dal centro impostato, non la frequenza assoluta
+                        double c = (eng0.MarkHz + eng0.SpaceHz) / 2 + (double.IsFinite(st.CentreHz) ? st.CentreHz : 0);
+                        double lo = c - shift / 2, hi = c + shift / 2;
+                        wf.Lines.Clear(); wf.Lines.Add((lo, $"M {lo:0}")); wf.Lines.Add((hi, $"S {hi:0}"));
+                        wf.DecodeHz = c;
+                        wf.InvalidateVisual();
+                    }
+                    catch { }
+                }
+                PollRtty();
+            };
             _rttyTimer.Start();
             _w.Digital.SetStatus($"RTTY {_s.RttyMark}/{_s.RttyShift} Hz · {RttyEngine.AudioBackend}");
         }
@@ -1096,8 +1289,11 @@ public sealed partial class AppServices : IDisposable
         catch { return false; }
     }
 
+    Action<double>? _rttyRetune;
+
     void StopRttyRx()
     {
+        _rttyRetune = null;
         _rttyTimer?.Stop(); _rttyTimer = null;
         if (_rttyLanFeed != null) { LanAudioIn -= _rttyLanFeed; _rttyLanFeed = null; }
         if (_rtty != null) { Safe(() => _rtty.StopCapture()); Safe(() => _rtty.Dispose()); _rtty = null; }
@@ -1343,7 +1539,9 @@ public sealed partial class AppServices : IDisposable
             // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
             foreach (var q in session.Log)
                 if (log.GidOf(q.Id) == null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Added, q, q.Id);
-            var rules = YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules) ?? YaContest.Core.MultiOp.InterlockPresets.Unlimited;
+            var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
+                        ?? RulesForContest(session.Def.Id, session.Def.Cabrillo, Category());
+            _w.Toast("Multi-op: regole «" + rules.Name + "»");
             var link = _link = new YaContest.Core.MultiOp.PeerLink(new YaContest.Core.MultiOp.PeerLinkOptions
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
@@ -1361,6 +1559,31 @@ public sealed partial class AppServices : IDisposable
             });
         }
         catch (Exception ex) { Diagnostics.Write("Multi-op", ex); _w.Toast("Multi-op non avviato: " + ex.Message); StopLink(); }
+    }
+
+    public const string AutoRules = "Automatica (dal contest e dalla categoria)";
+
+    /// <summary>
+    /// Regole di trasmissione secondo il regolamento del contest aperto e la categoria (multi-single, multi-two,
+    /// multi-multi): CQ WW, CQ WPX, ARRL DX, IARU HF, WAE, All Asian, WW Digi; per gli altri le regole generiche.
+    /// </summary>
+    public static YaContest.Core.MultiOp.InterlockRules RulesForContest(string id, string cabrillo, ContestCategory cat)
+    {
+        string k = (id + " " + cabrillo).ToUpperInvariant();
+        bool multi = cat.Operator == "MULTI-OP";
+        string tx = cat.Transmitter.ToUpperInvariant();
+        if (!multi) return YaContest.Core.MultiOp.InterlockPresets.GenericMultiSingle;   // single-op con più postazioni: un segnale alla volta
+        if (tx is "UNLIMITED" or "LIMITED") return YaContest.Core.MultiOp.InterlockPresets.Unlimited;
+        bool two = tx == "TWO";
+        if (k.Contains("CQWW") || k.Contains("CQ-WW")) return two ? YaContest.Core.MultiOp.InterlockPresets.CqWwMultiTwo : YaContest.Core.MultiOp.InterlockPresets.CqWwMultiSingle;
+        if (k.Contains("CQWPX") || k.Contains("CQ-WPX")) return two ? YaContest.Core.MultiOp.InterlockPresets.CqWpxMultiTwo : YaContest.Core.MultiOp.InterlockPresets.CqWpxMultiSingle;
+        if (two) return YaContest.Core.MultiOp.InterlockPresets.GenericMultiTwo;
+        if (k.Contains("ARRLDX") || k.Contains("ARRL-DX")) return YaContest.Core.MultiOp.InterlockPresets.ArrlDxMultiSingle;
+        if (k.Contains("IARUHF") || k.Contains("IARU-HF")) return YaContest.Core.MultiOp.InterlockPresets.IaruHfMultiSingle;
+        if (k.Contains("WAE") || k.Contains("DARC-WAEDC")) return YaContest.Core.MultiOp.InterlockPresets.WaeMultiSingle;
+        if (k.Contains("AADX") || k.Contains("AA-")) return YaContest.Core.MultiOp.InterlockPresets.AadxMultiSingle;
+        if (k.Contains("WWDIGI") || k.Contains("WW-DIGI")) return YaContest.Core.MultiOp.InterlockPresets.WwDigiMultiOne;
+        return YaContest.Core.MultiOp.InterlockPresets.GenericMultiSingle;
     }
 
     void StopLink()
@@ -1526,7 +1749,14 @@ public sealed partial class AppServices : IDisposable
         if (_ticks % 60 == 0) UpdateScoreXml();
         if (_ticks % 5 == 0 && _rtty != null)
         {
-            try { var st = _rtty.Status; _w.Digital.SetStatus($"RTTY {_s.RttyMark}/{_s.RttyShift} Hz · {st}"); } catch { }
+            try
+            {
+                var st = _rtty.Status;
+                var e = _rtty;
+                double ctr = e != null ? (e.MarkHz + e.SpaceHz) / 2 + st.CentreHz : 0;
+                _w.Digital.SetStatus($"RTTY {_s.RttyShift} Hz · centro {ctr:0} Hz" + (Math.Abs(st.CentreHz) >= 1 ? $" (AFC {st.CentreHz:+0;-0} Hz)" : "") + $" · SNR {st.SnrDb:0} dB" + (st.Acquired && st.SnrDb >= 6 ? " · agganciato" : " · in ricerca") + (st.Reversed ? " · invertito" : ""));
+            }
+            catch { }
         }
         if (_ticks % 5 == 0 && _cwRx != null)
         {

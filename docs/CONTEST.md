@@ -41,18 +41,24 @@ Elenco generato da `tools_gen_contest_list.py` dai file in `data/contests/`.
 | `EA-MAJESTAD-CW` | S.M. El Rey de España CW | CW | verificate | `KINGEACW.json` |
 | `EA-MAJESTAD-SSB` | S.M. El Rey de España SSB | SSB | verificate | `KINGEASSB.json` |
 | `EARTTY` (altri programmi: `EA-RTTY`) | EA RTTY | RTTY | verificate | `EARTTY.json` |
+| `EUDXC` | EU DX Contest (European Union DX Contest) | CW/SSB | verificate | `EUDX.json` |
 | `EUHFC` (nome da verificare) | European HF Championship | CW/SSB | da verificare | `EUHFC.json` |
 | `IARU-HF` | IARU HF World Championship | CW/SSB | verificate | `IARUHF.json` |
 | `IARU-HF` (WRTC) | WRTC 2026 | CW/SSB | dal regolamento WRTC 2026 | `WRTC2026.json` |
 | `OCEANIA-DX-SSB` | Oceania DX Phone | SSB | da verificare (scheda WA7BNM) | `OCDXSSB.json` |
 | `OK-OM-DX` | OK/OM DX Contest CW | CW | da verificare (scheda WA7BNM) | `OKOMDXCW.json` |
 | `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |
+| `REF-CW` | Championnat de France HF "Coupe du REF" CW | CW | verificate | `REFCW.json` |
+| `REF-SSB` | Championnat de France HF "Coupe du REF" SSB | SSB | verificate | `REFSSB.json` |
 | `RSGB-IOTA` | RSGB IOTA Contest | CW/SSB | verificate | `IOTA.json` |
 | `SARTG-RTTY` | SARTG WW RTTY | RTTY | verificate | `SARTGRTTY.json` |
 | `SPDX-RTTY` (nome da verificare) | SP DX RTTY Contest | RTTY | verificate | `SPDXRTTY.json` |
 | `STEW-PERRY` | Stew Perry Topband Distance Challenge | CW | verificate | `STEWPERRY.json` |
+| `UBA-CW` (sito UBA: anche `UBA-DX-CW`) | UBA DX Contest CW | CW | verificate (bonus % QSO belgi non calcolato) | `UBADXCW.json` |
+| `UBA-SSB` (sito UBA: anche `UBA-DX-SSB`) | UBA DX Contest SSB | SSB | verificate (bonus % QSO belgi non calcolato) | `UBADXSSB.json` |
 | `XE-RTTY` | México RTTY International Contest | RTTY | verificate | `MEXICORTTY.json` |
 | `YBDXPI` | YBDXPI FT8 Contest | FT8 | da verificare (scheda WA7BNM) | `YBDXPIFT8.json` |
+| `YOTA` (nome da WA7BNM) | YOTA Contest (3 parti all'anno) | CW/SSB | verificate | `YOTA.json` |
 | — (log EDI) | AGCW VHF/UHF Contest (solo CW) | CW | verificate | `AGCWVHF.json` |
 | — (log EDI) | Alpe Adria VHF / UHF-SHF | CW/SSB/FM | verificate | `ALPEADRIA.json` |
 | — (log ADIF) | ARI FT8 Activity Contest | FT8 | verificate | `ARIFT8.json` |

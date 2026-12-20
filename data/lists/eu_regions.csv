@@ -1,0 +1,279 @@
+# Regioni dell'Unione Europea (codice paese ISO + numero) dell'EU DX Contest (EUDXC): moltiplicatori per banda.
+# Da www.eudx-contest.com/rules/ punto 7 (302 voci, verificato il 2026-12-20). FR20 = Polinesia francese e Saint-Pierre-et-Miquelon;
+# NL13 = Aruba, Bonaire, Curaçao, Sint Maarten, Saba e Sint Eustatius.
+codice;nome;paese
+AT01;Vienna;Austria
+AT02;Salzburg;Austria
+AT03;Lower Austria;Austria
+AT04;Burgenland;Austria
+AT05;Upper Austria;Austria
+AT06;Styria;Austria
+AT07;Tyrol;Austria
+AT08;Carinthia;Austria
+AT09;Vorarlberg;Austria
+BE01;Bruxelles-Capital Region;Belgium
+BE02;Walloon Brabant;Belgium
+BE03;Flemish Brabant;Belgium
+BE04;Antwerp;Belgium
+BE05;Limburg;Belgium
+BE06;Liège;Belgium
+BE07;Namur;Belgium
+BE08;Hainaut;Belgium
+BE09;Luxemburg;Belgium
+BE10;West Flanders;Belgium
+BE11;East Flanders;Belgium
+BG01;Severozapaden;Bulgaria
+BG02;Severen tsentralen;Bulgaria
+BG03;Severoiztochen;Bulgaria
+BG04;Yugoiztochen;Bulgaria
+BG05;Yugozapaden;Bulgaria
+BG06;Yuzhen tsentralen;Bulgaria
+CZ01;Prague;Czech Republic
+CZ02;South Bohemia;Czech Republic
+CZ03;South Moravia;Czech Republic
+CZ04;Karlovy Vary;Czech Republic
+CZ05;Hradec Králové;Czech Republic
+CZ06;Liberec;Czech Republic
+CZ07;Moravia-Silesia;Czech Republic
+CZ08;Olomouc;Czech Republic
+CZ09;Pardubice;Czech Republic
+CZ10;Plzeň;Czech Republic
+CZ11;Central Bohemia;Czech Republic
+CZ12;Ustí nad Labem;Czech Republic
+CZ13;Zlín;Czech Republic
+CZ14;Vysočina;Czech Republic
+CY01;Nicosia;Cyprus
+CY02;Famagusta;Cyprus
+CY03;Limassol;Cyprus
+CY04;Larnaca;Cyprus
+CY05;Paphos;Cyprus
+HR01;Central Croatia;Croatia
+HR02;Central and Southern Adriatic (Dalmatia);Croatia
+HR03;East Croatia (Slavonia);Croatia
+HR04;North Adria&Lika;Croatia
+HR05;North-West Croatia;Croatia
+DK01;Region Hovedstaden;Denmark
+DK02;Region Midtjylland;Denmark
+DK03;Region Nordjylland;Denmark
+DK04;Region Sjælland;Denmark
+DK05;Region Syddanmark;Denmark
+EE01;Northern Estonia (Harju County);Estonia
+EE02;Western Estonia (Hiiu County, Lääne County, Pärnu County, Saare County);Estonia
+EE03;Central Estonia (Järva County, Lääne-Viru County, Rapla County);Estonia
+EE04;Northeastern Estonia (Ida-Viru County);Estonia
+EE05;Southern Estonia (Jõgeva County, Põlva County, Tartu County, Valga County, Viljandi County, Võru County);Estonia
+FI01;Lapland;Finland
+FI02;North Ostrobothnia;Finland
+FI03;Kainuu;Finland
+FI04;North Karelia;Finland
+FI05;North Savo;Finland
+FI06;South Savo;Finland
+FI07;South Karelia;Finland
+FI08;Central Finland;Finland
+FI09;South Ostrobothnia;Finland
+FI10;Ostrobothnia;Finland
+FI11;Central Ostrobothnia;Finland
+FI12;Pirkanmaa;Finland
+FI13;Satakunta;Finland
+FI14;Päijät-Häme;Finland
+FI15;Kanta-Häme;Finland
+FI16;Kymenlaakso;Finland
+FI17;Uusimaa;Finland
+FI18;Southwest Finland;Finland
+FI19;Åland;Finland
+FR01;Auvergne-Rhône-Alpes;France
+FR02;Bourgogne-Franche-Comté;France
+FR03;Bretagne (Brittany);France
+FR04;Centre-Val de Loire;France
+FR05;Corse (Corsica);France
+FR06;Grand Est (Great East);France
+FR07;Hauts-de-France;France
+FR08;Île-de-France;France
+FR09;Normandie (Normandy);France
+FR10;Nouvelle-Aquitaine (New Aquitaine);France
+FR11;Occitanie;France
+FR12;Pays de la Loire;France
+FR13;Provence-Alpes-Côte d’Azur;France
+FR14;French Guiana;France
+FR15;Guadeloupe;France
+FR16;Martinique;France
+FR17;Mayotte;France
+FR18;La Réunion;France
+FR19;Saint Martin;France
+FR20;France d’outre-mer (1);France
+DE01;Baden-Württemberg;Germany
+DE02;Bavaria;Germany
+DE03;Berlin;Germany
+DE04;Brandenburg;Germany
+DE05;Bremen;Germany
+DE06;Hamburg;Germany
+DE07;Hesse;Germany
+DE08;Lower Saxony;Germany
+DE09;Mecklenburg-Vorpommern;Germany
+DE10;North Rhine-Westphalia;Germany
+DE11;Rhineland-Palatinate;Germany
+DE12;Saarland;Germany
+DE13;Saxony;Germany
+DE14;Saxony-Anhalt;Germany
+DE15;Schleswig-Holstein;Germany
+DE16;Thuringia;Germany
+GR01;Attica;Greece
+GR02;Central Greece;Greece
+GR03;Central Macedonia;Greece
+GR04;Crete;Greece
+GR05;Eastern Macedonia and Thrace;Greece
+GR06;Epirus;Greece
+GR07;Ionian Islands;Greece
+GR08;North Aegean;Greece
+GR09;Peloponnese;Greece
+GR10;South Aegean;Greece
+GR11;Thessaly;Greece
+GR12;Western Greece;Greece
+GR13;Western Macedonia;Greece
+HU01;Northern Hungary;Hungary
+HU02;Northern Great Plain;Hungary
+HU03;Southern Great Plain;Hungary
+HU04;Central Hungary;Hungary
+HU05;Central Transdanubia;Hungary
+HU06;Western Transdanubia;Hungary
+HU07;Southern Transdanubia;Hungary
+IE01;Leinster;Ireland
+IE02;Ulster;Ireland
+IE03;Munster;Ireland
+IE04;Connacht;Ireland
+IT01;Abruzzo;Italy
+IT02;Aosta Valley;Italy
+IT03;Puglia;Italy
+IT04;Basilicata;Italy
+IT05;Calabria;Italy
+IT06;Campania;Italy
+IT07;Emilia-Romagna;Italy
+IT08;Friuli-Venezia Giulia;Italy
+IT09;Lazio;Italy
+IT10;Liguria;Italy
+IT11;Lombardia;Italy
+IT12;Marche;Italy
+IT13;Molise;Italy
+IT14;Piemonte;Italy
+IT15;Sardegna;Italy
+IT16;Sicilia;Italy
+IT17;Pantelleria/Lampedusa/Linosa, AF;Italy
+IT18;Trentino-Alto Adige;Italy
+IT19;Toscana;Italy
+IT20;Umbria;Italy
+IT21;Veneto;Italy
+LV01;Riga;Latvia
+LV02;Kurzeme;Latvia
+LV03;Latgale;Latvia
+LV04;Zemgale;Latvia
+LV05;Vidzeme;Latvia
+LV06;Selija;Latvia
+LT01;North (Šiauliai County, Panevėžys County);Lithuania
+LT02;East (Vilnius County, Utena County);Lithuania
+LT03;Central (Tauragė County, Kaunas County);Lithuania
+LT04;West (Klaipėda County, Telšiai County);Lithuania
+LT05;South ( Marijampolė County, Alytus County);Lithuania
+LX01;Luxembourg;Luxembourg
+MT01;San Ġwann;Malta
+MT02;Gozo Region;Malta
+MT03;Northern Region;Malta
+MT04;South Eastern Region;Malta
+MT05;Southern Region;Malta
+NL01;Drenthe;The Netherlands
+NL02;Flevoland;The Netherlands
+NL03;Friesland;The Netherlands
+NL04;Gelderland;The Netherlands
+NL05;Groningen;The Netherlands
+NL06;Limburg;The Netherlands
+NL07;North Brabant;The Netherlands
+NL08;North Holland;The Netherlands
+NL09;Overijssel;The Netherlands
+NL10;South Holland;The Netherlands
+NL11;Utrecht;The Netherlands
+NL12;Zeeland;The Netherlands
+NL13;Overseas Countries and Territories (2);The Netherlands
+PL01;Greater Poland;Poland
+PL02;Kuyavia-Pomerania;Poland
+PL03;Lesser Poland;Poland
+PL04;Łódź;Poland
+PL05;Lower Silesia;Poland
+PL06;Lublin;Poland
+PL07;Lubusz;Poland
+PL08;Masovia;Poland
+PL09;Opole;Poland
+PL10;Podlaskie;Poland
+PL11;Pomerania;Poland
+PL12;Silesia;Poland
+PL13;Subcarpathia;Poland
+PL14;Holy Cross Province;Poland
+PL15;Warmia-Masuria;Poland
+PL16;West Pomerania;Poland
+PT01;Açores;Portugal
+PT02;Alentejo;Portugal
+PT03;Algarve;Portugal
+PT04;Centro;Portugal
+PT05;Lisboa e Vale Do Tejo;Portugal
+PT06;Madeira, AF;Portugal
+PT07;Norte;Portugal
+RO01;Nord-Est development region;Romania
+RO02;Sud-Est development region;Romania
+RO03;Sud – Muntenia development region;Romania
+RO04;Sud-Vest Oltenia development region;Romania
+RO05;Vest development region;Romania
+RO06;Nord-Vest development region;Romania
+RO07;Centru development region;Romania
+RO08;București – Ilfov development region;Romania
+SK01;Bratislava;Slovakia
+SK02;Trnava;Slovakia
+SK03;Trenčín;Slovakia
+SK04;Nitra;Slovakia
+SK05;Žilina;Slovakia
+SK06;Banská Bystrica;Slovakia
+SK07;Prešov;Slovakia
+SK08;Košice;Slovakia
+SI01;Primorska;Slovenia
+SI02;Osrednja Slovenija;Slovenia
+SI03;Koroška;Slovenia
+SI04;Štajerska;Slovenia
+SI05;Prekmurje;Slovenia
+SI06;Ljubljana mesto;Slovenia
+ES01;Andalusia;Spain
+ES02;Catalonia;Spain
+ES03;Community of Madrid;Spain
+ES04;Valencian Community;Spain
+ES05;Galicia;Spain
+ES06;Castile and León;Spain
+ES07;Basque Autonomous Community;Spain
+ES08;Castilla-La Mancha;Spain
+ES09;Canary Islands , AF;Spain
+ES10;Region of Murcia;Spain
+ES11;Aragon;Spain
+ES12;Extremadura;Spain
+ES13;Balearic Islands;Spain
+ES14;Principality of Asturias;Spain
+ES15;Chartered Community of Navarre;Spain
+ES16;Cantabria;Spain
+ES17;La Rioja;Spain
+ES18;Ceuta, AF;Spain
+ES19;Melilla, AF;Spain
+SE01;Stockholm;Sweden
+SE02;Uppsala;Sweden
+SE03;Södermanland;Sweden
+SE04;Östergötland;Sweden
+SE05;Jönköping;Sweden
+SE06;Kronoberg;Sweden
+SE07;Kalmar;Sweden
+SE08;Gotland;Sweden
+SE09;Blekinge;Sweden
+SE10;Skåne;Sweden
+SE11;Halland;Sweden
+SE12;Västra Götaland;Sweden
+SE13;Värmland;Sweden
+SE14;Örebro;Sweden
+SE15;Västmanland;Sweden
+SE16;Dalarna;Sweden
+SE17;Gävleborg;Sweden
+SE18;Västernorrland;Sweden
+SE19;Jämtland;Sweden
+SE20;Västerbotten;Sweden
+SE21;Norrbotten;Sweden

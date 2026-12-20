@@ -4,8 +4,8 @@
  "cabrillo": "ARRL-RTTY",
  "sponsor": "ARRL",
  "rulesUrl": "https://contests.arrl.org/ContestRules/RTTY-RU-Rules.pdf",
- "rulesVersion": "v3.0b · verificato sul regolamento ufficiale il 2026-12-19",
- "when": "primo weekend completo di gennaio, 30 h (max 24 per SO)",
+ "rulesVersion": "v3.0b · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di gennaio (mai il 1° gennaio), sab 18:00 – dom 23:59 UTC (30 h; single-op max 24 h, pause ≥ 30 min in al massimo due blocchi)",
  "modes": [
   "RTTY"
  ],
@@ -89,5 +89,6 @@
    }
   }
  ],
- "dupe": "band"
+ "dupe": "band",
+ "notes": "Solo RTTY (nel Cabrillo il modo è RY). Stessa stazione una volta per banda. Scambio: W/VE RST + stato USA o provincia canadese; DX RST + progressivo da 1. Ogni QSO vale 1 punto. Moltiplicatori una sola volta in tutto il contest (non per banda): stati USA + DC, province e territori canadesi + LB (Labrador), entità DXCC esclusi USA e Canada (KH6 e KL7 contano come DXCC). Punteggio: punti × moltiplicatori. Le stazioni /MM e /AM fuori da USA e Canada valgono solo come QSO, senza moltiplicatore (il programma non lo distingue: controlla a mano). Single-op: valgono solo le prime 24 ore di trasmissione. Log Cabrillo su contest-log-submission.arrl.org entro 7 giorni."
 }

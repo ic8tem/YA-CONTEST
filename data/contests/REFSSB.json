@@ -1,0 +1,245 @@
+{
+ "id": "REFSSB",
+ "name": "Championnat de France HF \"Coupe du REF\" SSB",
+ "cabrillo": "REF-SSB",
+ "sponsor": "REF (Réseau des Émetteurs Français)",
+ "rulesUrl": "https://concours.r-e-f.org/reglements/actuels/reg_cdfhf_fr_20261218.pdf",
+ "rulesVersion": "2027 (regolamento francese del 18/12/2026, regole comuni HF del 18/12/2026, regolamento inglese per i DX del 20/04/2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo weekend completo di febbraio, sab 06:00 – dom 18:00 UTC (36 h; single-op francesi max 28 h, pause ≥ 1 h)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  },
+  "FRANCE": {
+   "countries": [
+    "F",
+    "TK"
+   ]
+  },
+  "DOMTOM": {
+   "countries": [
+    "FG",
+    "FS",
+    "FJ",
+    "FH",
+    "FK",
+    "FK/c",
+    "FM",
+    "FO",
+    "FO/a",
+    "FO/c",
+    "FO/m",
+    "FP",
+    "FR",
+    "FT/g",
+    "FT/j",
+    "FT/t",
+    "FT/w",
+    "FT/x",
+    "FT/z",
+    "FW",
+    "FY"
+   ]
+  },
+  "F": {
+   "countries": [
+    "F",
+    "TK",
+    "FG",
+    "FS",
+    "FJ",
+    "FH",
+    "FK",
+    "FK/c",
+    "FM",
+    "FO",
+    "FO/a",
+    "FO/c",
+    "FO/m",
+    "FP",
+    "FR",
+    "FT/g",
+    "FT/j",
+    "FT/t",
+    "FT/w",
+    "FT/x",
+    "FT/z",
+    "FW",
+    "FY"
+   ]
+  }
+ },
+ "sent": {
+  "F": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "MM": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ],
+  "FRANCE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dep",
+    "kind": "text",
+    "label": "Dip.",
+    "list": "f_dept"
+   }
+  ],
+  "DOMTOM": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dep",
+    "kind": "text",
+    "label": "Prefisso",
+    "list": "f_dept"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "F",
+    "his": "F",
+    "rel": "sameContinentAny"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "my": "F",
+    "his": "F"
+   },
+   "points": 15
+  },
+  {
+   "when": {
+    "my": "F",
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "F"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "F",
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "F"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dep",
+   "source": "rcvd:dep",
+   "per": "band",
+   "label": "Dip./DOM-TOM",
+   "when": {
+    "his": "FRANCE|DOMTOM"
+   },
+   "regex": "^([0-9]{2}|2[AB]|F[A-Z])$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "my": "F",
+    "his": "!MM"
+   },
+   "exclude": [
+    "F",
+    "TK",
+    "FG",
+    "FS",
+    "FJ",
+    "FH",
+    "FK",
+    "FK/c",
+    "FM",
+    "FO",
+    "FO/a",
+    "FO/c",
+    "FO/m",
+    "FP",
+    "FR",
+    "FT/g",
+    "FT/j",
+    "FT/t",
+    "FT/w",
+    "FT/x",
+    "FT/z",
+    "FW",
+    "FY"
+   ]
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Parte HF del Championnat de France (\"Coupe du REF\"): CW e SSB sono due contest separati; la sotto-parte 160 m CW (REF-160M, novembre) ha un regolamento a sé. Stessa stazione una volta per banda. Scambio: francesi metropolitani RS(T) + numero del dipartimento (01–95, 2A/2B Corsica; F6REF passa 00) da scrivere in Stazione › Provincia; DOM-TOM RS(T) + prefisso (FM, FG, FR...); stranieri e /MM RS(T) + progressivo da 001. Stranieri: valgono solo i QSO con stazioni francesi, 1 punto stesso continente, 3 altro continente, /MM 3 punti; moltiplicatori per banda: dipartimenti + 00 (F6REF) + prefissi DOM-TOM. Francesi: con francesi 6 punti stesso continente, 15 altro continente; con stranieri 1 stesso continente, 2 altro; /MM 3; moltiplicatori per banda: dipartimenti, 00, DOM-TOM ed entità DXCC (esclusi F, TK e DOM-TOM). Punteggio: punti × moltiplicatori. Log Cabrillo sulla pagina della commission des concours entro 8 giorni (mezzanotte ora francese)."
+}

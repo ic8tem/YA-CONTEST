@@ -1,0 +1,167 @@
+{
+ "id": "EUDX",
+ "name": "EU DX Contest (European Union DX Contest)",
+ "cabrillo": "EUDXC",
+ "sponsor": "EUDXCC",
+ "rulesUrl": "https://www.eudx-contest.com/rules/",
+ "rulesVersion": "2027 (6ª edizione) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo EUDXC dagli esempi della pagina Submit Log)",
+ "when": "primo weekend completo di febbraio, sab 12:00 – dom 12:00 UTC (2027: 6-7 febbraio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "UE": {
+   "countries": [
+    "OE",
+    "ON",
+    "LZ",
+    "OK",
+    "5B",
+    "9A",
+    "OZ",
+    "ES",
+    "OH",
+    "OH0",
+    "OJ0",
+    "F",
+    "TK",
+    "FG",
+    "FM",
+    "FY",
+    "FH",
+    "FR",
+    "FS",
+    "FO",
+    "FP",
+    "DL",
+    "SV",
+    "SV5",
+    "SV9",
+    "SV/a",
+    "HA",
+    "EI",
+    "I",
+    "IT9",
+    "IG9",
+    "IS",
+    "YL",
+    "LY",
+    "LX",
+    "9H",
+    "PA",
+    "P4",
+    "PJ2",
+    "PJ4",
+    "PJ5",
+    "PJ7",
+    "SP",
+    "CT",
+    "CT3",
+    "CU",
+    "YO",
+    "OM",
+    "S5",
+    "EA",
+    "EA6",
+    "EA8",
+    "EA9",
+    "SM"
+   ],
+   "field": "reg",
+   "regex": "^[A-Z]{2}[0-9]{2}$"
+  }
+ },
+ "sent": {
+  "UE": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "ituzone"
+  ]
+ },
+ "rcvd": {
+  "UE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "reg",
+    "kind": "text",
+    "label": "Regione UE",
+    "list": "eu_regions"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "itu",
+    "kind": "ituzone",
+    "label": "Zona ITU"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "UE"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "reg",
+   "source": "rcvd:reg",
+   "per": "band",
+   "label": "Regione UE",
+   "when": {
+    "his": "UE"
+   },
+   "regex": "^[A-Z]{2}[0-9]{2}$"
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Tutti lavorano tutti. Scambio: stazioni dell'Unione Europea RST + codice della regione UE (2 lettere + 2 cifre, es. IT06 Campania; scrivilo in Stazione › Sezione; elenco di 275 regioni nel regolamento, punto 7); tutte le altre RST + zona ITU. Punti, stazioni UE: stesso paese 2, altro paese UE 10, paese non UE dello stesso continente 3, altro continente 5. Stazioni non UE: con l'UE 10, stesso paese 2, stesso continente 3, altro continente 5. Moltiplicatori per banda: regioni UE + paesi (elenco DXCC + WAE, più IG9/IH9). La stessa stazione si può lavorare in CW e in SSB sulla stessa banda, ma vale come moltiplicatore una volta sola per banda. Punteggio: punti × (regioni + paesi). Log Cabrillo 3.0 entro 7 giorni; per la Top 3 servono le frequenze esatte (CAT); i multi-single aggiungono in coda alla riga QSO 0 = RUN, 1 = MULT."
+}

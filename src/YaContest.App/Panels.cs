@@ -211,9 +211,9 @@ public sealed class DigitalPanel : UserControl
         Waterfall.Height = 150; Waterfall.IsVisible = false; Waterfall.Margin = new Thickness(0, 0, 0, 4);
         DockPanel.SetDock(Waterfall, Dock.Top); dp.Children.Add(Waterfall);
         // la cascata non deve coprire il testo ricevuto: ne prende poco più di metà, tra 50 e 150 pixel
-        dp.SizeChanged += (_, e) => { Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150); RttyWaterfall.Height = Math.Clamp(e.NewSize.Height * 0.62, 80, 280); };
+        dp.SizeChanged += (_, e) => { Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150); RttyWaterfall.Height = Math.Clamp(e.NewSize.Height * 0.30, 56, 96); };   // RTTY: poco spazio, il testo conta di più
         // RTTY: spettro e cascata verticale (stile MMTTY/IonoTTY), mai orizzontale
-        RttyWaterfall.Height = 200; RttyWaterfall.IsVisible = false; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
+        RttyWaterfall.Height = 80; RttyWaterfall.IsVisible = false; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
         RttyWaterfall.Brightness = w.Settings.RttyWfBrightness; RttyWaterfall.Contrast = w.Settings.RttyWfContrast; RttyWaterfall.SetSpan(w.Settings.RttyWfSpan);
         RttyWaterfall.ViewChanged += () => { w.Settings.RttyWfBrightness = (int)RttyWaterfall.Brightness; w.Settings.RttyWfContrast = (int)RttyWaterfall.Contrast; w.Settings.RttyWfSpan = RttyWaterfall.SpanHz; };
         DockPanel.SetDock(RttyWaterfall, Dock.Top); dp.Children.Add(RttyWaterfall);
@@ -232,7 +232,7 @@ public sealed class DigitalPanel : UserControl
     public void SetStatus(string s)
     {
         _status.Text = s;
-        _status.MaxWidth = 460; _status.TextTrimming = TextTrimming.CharacterEllipsis;
+        _status.MaxWidth = 330; _status.TextTrimming = TextTrimming.CharacterEllipsis;   // il resto nel suggerimento
         ToolTip.SetTip(_status, s.Length > 60 ? s : null);
     }
 

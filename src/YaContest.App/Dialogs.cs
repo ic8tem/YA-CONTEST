@@ -699,3 +699,42 @@ public sealed class RulesChangedDialog : Window
     }
 }
 
+
+
+/// <summary>Impostazioni › Caratteri e dimensione: carattere dell'interfaccia, carattere a spaziatura fissa, dimensione.</summary>
+public sealed class FontDialog : FormDialog
+{
+    readonly Settings _s;
+    readonly ComboBox _ui, _mono, _scale;
+    static readonly string[] Scales = { "80 %", "90 %", "100 %", "110 %", "125 %", "140 %", "160 %" };
+
+    public FontDialog(Settings s) : base("Caratteri e dimensione", 620, 430)
+    {
+        _s = s;
+        var sys = new List<string>();
+        try { sys = Avalonia.Media.FontManager.Current.SystemFonts.Select(f => f.Name).Where(n => !string.IsNullOrWhiteSpace(n)).Distinct().OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList(); } catch { }
+        var uiList = new List<string> { Ui.BundledSans + " (incluso, zero barrato)" }; uiList.AddRange(sys);
+        var monoList = new List<string> { Ui.BundledMono + " (incluso, zero barrato)" }; monoList.AddRange(sys);
+        string Pick(List<string> l, string v) => l.FirstOrDefault(x => x == v) ?? l[0];
+        _ui = Row("Interfaccia", Combo(uiList, s.FontUi == Ui.BundledSans ? uiList[0] : Pick(uiList, s.FontUi)), "Menu, pannelli, pulsanti, finestre.");
+        _mono = Row("Spaziatura fissa", Combo(monoList, s.FontMono == Ui.BundledMono ? monoList[0] : Pick(monoList, s.FontMono)), "Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).");
+        _scale = Row("Dimensione", Combo(Scales, Scales.FirstOrDefault(x => x.StartsWith(s.FontScale + " ")) ?? "100 %"), "Ingrandisce o rimpicciolisce tutta la finestra, testo compreso.");
+        var preview = Ui.Text("IC8TEM 599 0015 DL1ABC — 0123456789", 16);
+        _mono.SelectionChanged += (_, _) => { try { preview.FontFamily = Ui.Family(Name(_mono, Ui.BundledMono)); } catch { } };
+        preview.FontFamily = Ui.Family(Name(_mono, Ui.BundledMono));
+        Row("Anteprima", preview);
+        var note = Ui.Text("Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e spaziatura fissa subito (alcuni campi dal prossimo avvio).", 11, false, "YaMuted");
+        note.TextWrapping = TextWrapping.Wrap; note.MaxWidth = 360;
+        Row("", note);
+    }
+
+    static string Name(ComboBox c, string bundled) { var v = c.SelectedItem as string ?? ""; return v.Contains("(incluso") ? bundled : v; }
+
+    protected override void Apply()
+    {
+        _s.FontUi = Name(_ui, Ui.BundledSans);
+        _s.FontMono = Name(_mono, Ui.BundledMono);
+        if (_scale.SelectedItem is string t && int.TryParse(t.Split(' ')[0], out var p)) _s.FontScale = p;
+        _s.Save();
+    }
+}

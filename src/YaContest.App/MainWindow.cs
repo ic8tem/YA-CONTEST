@@ -50,7 +50,16 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
     readonly TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
     CancellationTokenSource? _qrzCts;
-    readonly UniformGrid _fkeys = new() { Columns = 6 };
+    // macro in 3 righe × 4 colonne, a destra dei campi di inserimento
+    readonly UniformGrid _fkeys = new() { Columns = 4, Rows = 3, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+    readonly LayoutTransformControl _zoom = new();
+    double Scale => Math.Clamp(_s.FontScale, 70, 200) / 100.0;
+
+    public void ApplyScale()
+    {
+        _zoom.LayoutTransform = Math.Abs(Scale - 1) < 0.001 ? null : new ScaleTransform(Scale, Scale);
+        _layout = ""; ApplyLayout(Bounds.Width);
+    }
     readonly Button[] _fk = new Button[12];
     readonly TextBlock _status = Ui.Text("", 12, false, "YaMuted", true);
     readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaMuted", true);
@@ -78,7 +87,12 @@ public sealed partial class MainWindow : Window
         _digital = new DigitalPanel(this);
         _qtc = new QtcPanel(this);
         LoadData();
-        Content = Build();
+        Ui.InitFonts(_s);
+        FontFamily = Ui.Sans;
+        // dimensione di tutta la finestra (Impostazioni › Caratteri)
+        _zoom.Child = Build();
+        ApplyScale();
+        Content = _zoom;
         HookKeys();
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         t.Tick += (_, _) => { _clock.Text = DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; Services?.Tick(); };
@@ -181,6 +195,8 @@ public sealed partial class MainWindow : Window
         sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo);
         strip.Children.Add(sp);
         _modeBtn.Click += (_, _) => CycleMode();
+        _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
+        ToolTip.SetTip(_modeBtn, "Clic: modo successivo del contest · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio");
         _runBtn.Click += (_, _) => { _run = !_run; RefreshRadio(); _call.Focus(); };
         _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
         ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
@@ -246,6 +262,7 @@ public sealed partial class MainWindow : Window
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
         {
+            Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; ApplyScale(); }))),
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
@@ -274,24 +291,28 @@ public sealed partial class MainWindow : Window
 
     Control BuildEntry()
     {
-        var box = new StackPanel { Margin = new Thickness(12, 8), Spacing = 8 };
+        // a sinistra nominativo, scambio e informazioni; a destra le macro in 3 righe × 4 colonne
+        var box = new Grid { Margin = new Thickness(12, 8), ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+        var left = new StackPanel { Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
         row.Children.Add(Labeled("Nominativo", _call));
         row.Children.Add(_exchPanel);
-        var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(6, 0, 0, 2) };
+        left.Children.Add(row);
+        var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3);
-        row.Children.Add(info);
-        box.Children.Add(row);
+        left.Children.Add(info);
+        box.Children.Add(left);
         for (int i = 0; i < 12; i++)
         {
             int k = i + 1;
-            _fk[i] = new Button { Classes = { "fk" }, Content = $"F{k}", Margin = new Thickness(2) };
+            _fk[i] = new Button { Classes = { "fk" }, Content = $"F{k}", Margin = new Thickness(2), Width = 150 };
             _fk[i].Click += (_, _) => { SendFKey(k); _call.Focus(); };
             // tasto destro: impostazioni di quella macro (CW, RTTY o messaggio vocale secondo il modo)
             _fk[i].ContextRequested += (_, e) => { e.Handled = true; OpenMacros(k); };
             ToolTip.SetTip(_fk[i], "Tasto destro: modifica la macro");
             _fkeys.Children.Add(_fk[i]);
         }
+        Grid.SetColumn(_fkeys, 1); _fkeys.Margin = new Thickness(12, 0, 0, 0);
         box.Children.Add(_fkeys);
         _call.TextChanged += (_, _) => OnCallChanged();
         _call.LostFocus += (_, _) => Services?.Lookup(_call.Text ?? "");
@@ -317,6 +338,7 @@ public sealed partial class MainWindow : Window
     // ------------------------------------------------------------------ disposizioni
     void ApplyLayout(double width)
     {
+        width /= Scale;   // con la finestra ingrandita lo spazio utile è minore
         var lay = width < 1200 ? "compact" : width < 1700 ? "medium" : "large";
         bool vhf = _session != null && IsLocatorContest(_session.Def);
         bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
@@ -327,7 +349,7 @@ public sealed partial class MainWindow : Window
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
         _tabs.Items.Clear();
         _main.Children.Clear(); _main.ColumnDefinitions.Clear(); _main.RowDefinitions.Clear();
-        _fkeys.Columns = lay == "compact" ? 6 : 12;
+        foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? 112 : lay == "medium" ? 140 : 170;
         TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
 
         if (lay == "compact")
@@ -574,15 +596,48 @@ public sealed partial class MainWindow : Window
 
     string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
 
+    /// <summary>Modi del contest aperto; «DIGI» vale come RTTY e PSK.</summary>
+    List<Mode> ContestModes()
+    {
+        var modes = new List<Mode>();
+        foreach (var m in _session?.Def.Modes ?? new List<string> { "CW" })
+        {
+            if (m.Equals("DIGI", StringComparison.OrdinalIgnoreCase)) { modes.Add(Mode.RTTY); modes.Add(Mode.PSK); }
+            else modes.Add(ParseMode(m));
+        }
+        modes = modes.Distinct().ToList();
+        if (modes.Count == 0) modes.Add(Mode.CW);
+        return modes;
+    }
+
     void CycleMode()
     {
-        var modes = _session?.Def.Modes.Select(ParseMode).Distinct().ToList() ?? new List<Mode> { Mode.CW };
-        if (modes.Count == 0) modes.Add(Mode.CW);
+        var modes = ContestModes();
         var i = modes.IndexOf(_mode);
-        _mode = modes[(i + 1) % modes.Count];
+        ChangeMode(modes[(i + 1) % modes.Count]);
+    }
+
+    void ChangeMode(Mode m)
+    {
+        _mode = m;
         Services?.SetMode(_mode);
         _layout = ""; ApplyLayout(Bounds.Width);
         RefreshRadio(); BuildExchangeFields(_call.Text ?? "");
+    }
+
+    /// <summary>Tasto destro sul pulsante del modo: tutti i modi, anche quelli che il contest non prevede.</summary>
+    void ModeMenu()
+    {
+        var allowed = ContestModes();
+        var menu = new ContextMenu();
+        foreach (var m in new[] { Mode.CW, Mode.SSB, Mode.RTTY, Mode.PSK, Mode.FT8, Mode.FT4, Mode.FM })
+        {
+            var mm = m;
+            var it = new MenuItem { Header = (m == _mode ? "● " : "   ") + m + (allowed.Contains(m) ? "" : "   (non previsto dal regolamento: QSO a 0 punti)") };
+            it.Click += (_, _) => ChangeMode(mm);
+            menu.Items.Add(it);
+        }
+        menu.Open(_modeBtn);
     }
 
     void ToggleTheme()

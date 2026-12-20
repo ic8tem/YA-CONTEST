@@ -91,10 +91,14 @@ public sealed class VWaterfall : Control
         }
         _head = (_head - 1 + Rows) % Rows;   // la riga nuova va in alto
         Array.Copy(_disp, b0, _lv, _head * nb, Math.Min(nb, n - b0));
-        // fondo del rumore: 20° percentile della banda, seguito piano (IonoTTY spec_floor_update)
-        int lo = Math.Max(b0, (int)(200 / BinHz)), cnt = Math.Max(8, Math.Min(n, b0 + nb) - lo);
-        var t = new float[cnt]; Array.Copy(_disp, lo, t, 0, Math.Min(cnt, n - lo)); Array.Sort(t);
-        float f = t[t.Length / 5];
+        // fondo del rumore (seguito piano, come IonoTTY spec_floor_update): 20° percentile dei soli bin dentro
+        // il filtro della radio, cioè almeno 10 dB sopra il silenzio fuori banda (200–3000 Hz). Contando anche
+        // il silenzio fuori dal filtro, la banda passante diventerebbe tutta bianca.
+        int lo = Math.Min(n - 8, (int)(200 / BinHz)), hi = Math.Min(n, (int)(3000 / BinHz) + 1);
+        var all = new float[Math.Max(8, hi - lo)]; Array.Copy(_disp, lo, all, 0, Math.Min(all.Length, n - lo)); Array.Sort(all);
+        float quiet = all[all.Length / 10], bar = quiet + 10 * UnitsPerDb;
+        var inBand = all.Where(v => v >= bar).ToArray();
+        float f = inBand.Length >= 8 ? inBand[inBand.Length / 5] : all[all.Length / 5];
         _floor = _floor < 0 ? f : _floor + 0.1f * (f - _floor);
         if (_count < Rows) _count++;
         Paint();
@@ -168,8 +172,8 @@ public sealed class VWaterfall : Control
         double w = Bounds.Width, h = Bounds.Height;
         if (w < 20 || h < 30) return;
         ctx.FillRectangle(Bg, new Rect(0, 0, w, h));
-        const double axisH = 13;
-        double specH = Math.Max(34, Math.Round(h * 0.32)), wfTop = specH + 1, wfH = Math.Max(1, h - wfTop - axisH);
+        const double axisH = 12;
+        double specH = Math.Max(20, Math.Round(h * 0.30)), wfTop = specH + 1, wfH = Math.Max(1, h - wfTop - axisH);
 
         // cascata: bitmap (una riga di pixel per FFT) stirato sull'area
         if (_bmp != null && _count > 0)
@@ -242,7 +246,7 @@ public sealed class VWaterfall : Control
         // stato in alto a destra
         var st = (double.IsNaN(AfcAudioHz) ? "in ascolto" : $"AFC {AfcAudioHz:+0;-0;0} Hz") + (double.IsNaN(SnrDb) ? "" : $" · SNR {SnrDb:0} dB") + (Reversed ? " · REV" : "")
                  + (SpanHz == 0 ? "" : $" · {SpanHz} Hz");
-        Text(ctx, st, w - 4, specH - 13, double.IsNaN(AfcAudioHz) ? Muted : Afc, right: true);   // in basso a destra: non copre le etichette M/S
+        Text(ctx, st, w - 4, h - axisH - 13, double.IsNaN(AfcAudioHz) ? Muted : Afc, right: true);   // in basso a destra sulla cascata: non copre le etichette M/S
 
         // scala delle frequenze
         ctx.FillRectangle(Bg, new Rect(0, h - axisH, w, axisH));

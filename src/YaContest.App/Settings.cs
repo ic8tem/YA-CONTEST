@@ -66,7 +66,11 @@ public sealed class Settings
     public int RttyShift { get; set; } = 170;
     public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
     public bool RttyAtc { get; set; } = true;
-    public bool RttyRepeatMatch { get; set; } = true;  // Repeat Match (2Tone): parole ripetute combinate, tra { }          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
+    public bool RttyRepeatMatch { get; set; } = true;
+    // Caratteri dell'interfaccia (Impostazioni › Caratteri): nome della famiglia («Inter» e «Roboto Mono» sono inclusi)
+    public string FontUi { get; set; } = "Inter";
+    public string FontMono { get; set; } = "Roboto Mono";
+    public int FontScale { get; set; } = 100;          // % di tutta la finestra  // Repeat Match (2Tone): parole ripetute combinate, tra { }          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
     public int RttyWfSpan { get; set; }                // larghezza della cascata RTTY (0 = 0–3000 Hz)
     public int RttyWfBrightness { get; set; } = 50;
     public int RttyWfContrast { get; set; } = 50;

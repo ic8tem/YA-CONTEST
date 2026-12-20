@@ -6,13 +6,13 @@
     <FluentTheme />
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
     <Style Selector="TextBlock.mono">
-      <Setter Property="FontFamily" Value="avares://YA-CONTEST/Assets/Fonts#Roboto Mono"/>
+      <Setter Property="FontFamily" Value="{DynamicResource YaMonoFont}"/>
     </Style>
     <Style Selector="TextBox.mono">
-      <Setter Property="FontFamily" Value="avares://YA-CONTEST/Assets/Fonts#Roboto Mono"/>
+      <Setter Property="FontFamily" Value="{DynamicResource YaMonoFont}"/>
     </Style>
     <Style Selector="DataGrid.mono">
-      <Setter Property="FontFamily" Value="avares://YA-CONTEST/Assets/Fonts#Roboto Mono"/>
+      <Setter Property="FontFamily" Value="{DynamicResource YaMonoFont}"/>
     </Style>
     <Style Selector="DataGridColumnHeader">
       <Setter Property="Padding" Value="8,0,0,0"/>
@@ -45,6 +45,8 @@
   </Application.Styles>
   <Application.Resources>
     <ResourceDictionary>
+      <FontFamily x:Key="YaMonoFont">avares://YA-CONTEST/Assets/Fonts#Roboto Mono</FontFamily>
+      <FontFamily x:Key="YaSansFont">avares://YA-CONTEST/Assets/Fonts#Inter</FontFamily>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="YaBg" Color="#10161D"/>

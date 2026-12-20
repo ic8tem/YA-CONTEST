@@ -32,11 +32,18 @@ internal static class Program
         return (a ?? "").Trim().ToLowerInvariant();
     }
 
+    /// <summary>Carattere dell'interfaccia scelto in Impostazioni › Caratteri (Inter, incluso, se non c'è scelta).</summary>
+    static string DefaultFont()
+    {
+        try { var f = Settings.Load().FontUi; if (f.Length > 0 && f != "Inter") return f; } catch { }
+        return "avares://YA-CONTEST/Assets/Fonts#Inter";
+    }
+
     public static AppBuilder BuildAvaloniaApp()
     {
         var b = AppBuilder.Configure<App>()
             .UsePlatformDetect()
-            .With(new FontManagerOptions { DefaultFamilyName = "avares://YA-CONTEST/Assets/Fonts#Inter" });
+            .With(new FontManagerOptions { DefaultFamilyName = DefaultFont() });
         // Automatico (predefinito di Avalonia): Windows prova la GPU (ANGLE su Direct3D 11) e, se il driver non la offre,
         // ripiega sul disegno software; su Windows 7 la composizione è quella classica (niente DirectComposition).
         // Con driver vecchi o difettosi (finestra nera, sfarfallio, crash all'avvio) "--render=software" li evita del tutto;

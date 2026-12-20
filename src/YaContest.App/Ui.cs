@@ -9,8 +9,27 @@ namespace YaContest.App;
 
 public static class Ui
 {
-    public static readonly FontFamily Mono = new("avares://YA-CONTEST/Assets/Fonts#Roboto Mono");
-    public static readonly FontFamily Sans = new("avares://YA-CONTEST/Assets/Fonts#Inter");
+    // caratteri scelti in Impostazioni › Caratteri (Init all'avvio); quelli inclusi hanno lo zero barrato
+    public static FontFamily Mono { get; private set; } = new("avares://YA-CONTEST/Assets/Fonts#Roboto Mono");
+    public static FontFamily Sans { get; private set; } = new("avares://YA-CONTEST/Assets/Fonts#Inter");
+
+    public const string BundledSans = "Inter", BundledMono = "Roboto Mono";
+
+    /// <summary>Famiglia da un nome: i due caratteri inclusi dal pacchetto, gli altri dal sistema.</summary>
+    public static FontFamily Family(string name) => name switch
+    {
+        "" or BundledSans => new FontFamily("avares://YA-CONTEST/Assets/Fonts#Inter"),
+        BundledMono => new FontFamily("avares://YA-CONTEST/Assets/Fonts#Roboto Mono"),
+        _ => new FontFamily(name),
+    };
+
+    /// <summary>Imposta i caratteri scelti e la risorsa dinamica usata dagli stili (.mono).</summary>
+    public static void InitFonts(Settings s)
+    {
+        Sans = Family(s.FontUi);
+        Mono = Family(string.IsNullOrEmpty(s.FontMono) ? BundledMono : s.FontMono);
+        if (Application.Current is { } app) { app.Resources["YaMonoFont"] = Mono; app.Resources["YaSansFont"] = Sans; }
+    }
 
     public static T Res<T>(this T c, AvaloniaProperty p, string key) where T : Control
     {

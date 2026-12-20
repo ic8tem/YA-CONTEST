@@ -1,0 +1,92 @@
+{
+ "id": "DARCXMAS",
+ "name": "DARC Weihnachtswettbewerb (XMAS Contest)",
+ "cabrillo": "DARC-XMAS",
+ "sponsor": "DARC (Deutscher Amateur-Radio-Club)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo DARC-XMAS non indicato dal regolamento: DA VERIFICARE)",
+ "when": "26 dicembre, 08:30–10:59 UTC",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dok",
+   "source": "rcvd:dok",
+   "per": "bandmode",
+   "label": "DOK",
+   "when": {
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "bandmode",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "80 m (CW 3510–3560, SSB 3610–3650 e 3700–3775 kHz) e 40 m (CW 7010–7040, SSB 7060–7100 e 7130–7200 kHz). Ogni stazione una volta per banda; nella classe MIXED anche una volta per modo (il programma conta banda + modo: nelle classi a modo singolo è lo stesso). Scambio: tedeschi RS(T) + DOK (in Stazione › Sezione) o NM se non soci DARC/VFDB; stazioni fuori DL RS(T) + progressivo. 1 punto per QSO; moltiplicatori: ogni DOK e ogni prefisso per banda (in MIXED per banda e modo); NM non vale. Punteggio = punti × moltiplicatori. Chi chiama CQ lascia la frequenza dopo il QSO; massimo 20 cambi di banda o di modo. Log Cabrillo via web upload dxhf2.darc.de/~xmaslog entro 7 giorni (2026: 2 gennaio 2027)."
+}

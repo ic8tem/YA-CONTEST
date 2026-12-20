@@ -1,0 +1,31 @@
+# Distretti DARC (prima lettera del DOK): moltiplicatori del WAG per i non tedeschi (una volta per banda in CW e una in SSB).
+# Da www.darc.de/der-club/referate/conteste/wag-contest/en/service/districtsdoks/ (verificato il 2026-12-20).
+# Il nome è il Land in cui si trova il distretto (tabella della pagina DARC).
+# Z = VFDB. Non esiste un distretto J, ma i DOK speciali che iniziano (dopo le cifre) con J valgono come moltiplicatore J. NM (non soci) non vale.
+codice;nome
+A;Baden-Württemberg
+B;Bayern
+C;Bayern
+D;Berlin
+E;Hamburg
+F;Hessen
+G;Nordrhein-Westfalen
+H;Niedersachsen
+I;Niedersachsen/Bremen
+J;solo DOK speciali con J
+K;Rheinland-Pfalz
+L;Nordrhein-Westfalen
+M;Schleswig-Holstein
+N;Nordrhein-Westfalen
+O;Nordrhein-Westfalen
+P;Baden-Württemberg
+Q;Saarland
+R;Nordrhein-Westfalen
+S;Sachsen
+T;Bayern
+U;Bayern
+V;Mecklenburg-Vorpommern
+W;Sachsen-Anhalt
+X;Thüringen
+Y;Brandenburg
+Z;VFDB (sparsi in tutta la Germania)

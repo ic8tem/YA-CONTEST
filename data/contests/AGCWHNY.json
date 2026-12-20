@@ -1,0 +1,72 @@
+{
+ "id": "AGCWHNY",
+ "name": "AGCW Happy New Year Contest",
+ "cabrillo": "AGCW-HNY",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/hnyc/hnyc-engl/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "1° gennaio, 09:00–12:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MEMBER": {
+   "field": "member",
+   "regex": "^[0-9]+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "member",
+    "kind": "number",
+    "label": "N. socio AGCW",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "member",
+   "source": "call",
+   "per": "band",
+   "label": "Socio AGCW",
+   "when": {
+    "his": "MEMBER"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Solo CW (A1A), solo single-op. Chiamata: CQ AGCW TEST. Scambio: RST + progressivo da 001; i soci AGCW aggiungono il numero di socio (es. 599 067/2583: scrivi il tuo in Stazione › Club e numero socio, lascialo vuoto se non sei socio). Bande 80 m 3510–3560, 40 m 7010–7040, 20 m 14000–14060 kHz. Ogni stazione una volta per banda; 1 punto per QSO; ogni QSO con un socio AGCW vale un moltiplicatore per banda. Punteggio = punti × moltiplicatori. Categorie: 1 >150 W, 2 ≤150 W, 3 ≤5 W. Log Cabrillo v2/v3 via upload su contest.agcw.de/hnyc entro il 14 gennaio 23:00 UTC."
+}

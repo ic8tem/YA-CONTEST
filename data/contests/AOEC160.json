@@ -1,0 +1,92 @@
+{
+ "id": "AOEC160",
+ "name": "All Austrian 160m Contest (AOEC 160m)",
+ "cabrillo": "AOEC-160",
+ "sponsor": "ÖVSV (Österreichischer Versuchssenderverband)",
+ "rulesUrl": "https://workplace.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/HF-Referat-Downloads/Regeln_Aoec_160m_2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "terzo weekend completo di novembre, sabato 16:00–23:59 UTC (2026: 21 novembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "OE": {
+   "countries": [
+    "OE"
+   ]
+  }
+ },
+ "sent": {
+  "OE": [
+   "rst",
+   "serial",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "OE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "bez",
+    "kind": "text",
+    "label": "Bezirkskenner OE"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "bez",
+   "source": "rcvd:bez",
+   "per": "contest",
+   "label": "Distretto OE",
+   "when": {
+    "his": "OE"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "contest",
+   "label": "DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Solo CW, 1810–2000 kHz (rispetta le regole nazionali sui 160 m). Scambio: stazioni austriache RST + progressivo + Bezirkskenner (sigla del distretto OE: scrivila in Stazione › Provincia); le altre RST + progressivo. 1 punto per QSO; moltiplicatori: ogni Bezirkskenner ricevuto e ogni paese DXCC/WAE, una volta sola (banda unica; il regolamento non dice se una stazione si può rilavorare: il programma la conta una volta). Punteggio = moltiplicatori × QSO validi. Categorie SO, MOST, SWL. Il RSGB 1.8 MHz CW si svolge in parallelo dalle 20:00 alle 23:00 UTC. Log solo Cabrillo su aoec-auswertung.oevsv.at (o hf-contest@oevsv.at) entro il 28 novembre 2026 23:59 UTC."
+}

@@ -1,0 +1,107 @@
+{
+ "id": "HELVETIA",
+ "name": "Helvetia Contest (H26)",
+ "cabrillo": "HELVETIA",
+ "sponsor": "USKA (Union Schweizerischer Kurzwellen-Amateure)",
+ "rulesUrl": "https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/KW_Contest_Reglement_2021_01_30_DE.pdf",
+ "rulesVersion": "DA VERIFICARE · regolamento USKA del gennaio 2021 (ultimo trovato, ospitato su darc.de); uska.ch annuncia l'H26-Contest 2027 senza pubblicare il regolamento; nome Cabrillo non indicato",
+ "when": "ultimo weekend completo di aprile, sab 13:00 – dom 12:59 UTC (2027: 24–25 aprile)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY",
+  "PSK"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandExactMode",
+ "stationTypes": {
+  "HB": {
+   "countries": [
+    "HB"
+   ]
+  }
+ },
+ "sent": {
+  "HB": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "HB": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "canton",
+    "kind": "province",
+    "label": "Cantone",
+    "list": "hb_cantons"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "HB"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "canton",
+   "source": "rcvd:canton",
+   "per": "band",
+   "label": "Cantone",
+   "when": {
+    "his": "HB"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Regolamento USKA 2021 (non c'è una versione più recente pubblica): controllare prima del contest. Scambio: stazioni svizzere RS(T) + cantone (es. 599 ZH: scrivilo in Stazione › Provincia); le altre RS(T) + progressivo di almeno 3 cifre. Ogni stazione una volta per banda e per modo (ogni modo digitale a sé). Punti: con la Svizzera 10, stesso continente 1, altro continente 3. Moltiplicatori: cantoni (26, elenco hb_cantons) e paesi DXCC (Svizzera compresa) per banda. Punteggio = punti × moltiplicatori. Single-op: almeno 6 ore di pausa in al massimo due periodi, da indicare nel log. Bande 160–10 m. Log Cabrillo a contest@uska.ch entro 8 giorni (file NOMINATIVO.CBR)."
+}

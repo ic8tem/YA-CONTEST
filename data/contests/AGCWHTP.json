@@ -1,0 +1,147 @@
+{
+ "id": "AGCWHTP",
+ "name": "AGCW Handtastenparty (Straight Key Party)",
+ "cabrillo": "AGCW-HTP",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/htp/htp-en/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "80 m: primo sabato di febbraio 16:00–19:00 UTC (2027: 6 febbraio); 40 m: primo sabato di settembre 13:00–16:00 UTC (2027: 4 settembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "A": {
+   "field": "cat",
+   "regex": "^A$",
+   "powerMaxW": 5
+  },
+  "B": {
+   "field": "cat",
+   "regex": "^B$",
+   "powerMinW": 5,
+   "powerMaxW": 50
+  },
+  "C": {
+   "field": "cat",
+   "regex": "^C$",
+   "powerMinW": 50
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "agcwclass",
+   "name"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "cat",
+    "kind": "text",
+    "label": "Classe (A/B/C)"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "age",
+    "kind": "text",
+    "label": "Età (xx)",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "A",
+    "his": "A"
+   },
+   "points": 9
+  },
+  {
+   "when": {
+    "my": "A",
+    "his": "B"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "B",
+    "his": "A"
+   },
+   "points": 7
+  },
+  {
+   "when": {
+    "my": "A",
+    "his": "C"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "C",
+    "his": "A"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "B",
+    "his": "B"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "B",
+    "his": "C"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "C",
+    "his": "B"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "my": "C",
+    "his": "C"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [],
+ "score": "sumPoints",
+ "notes": "Due eventi separati (HTP80 a febbraio, HTP40 a settembre): usa un log per ciascuno. Solo CW (A1A) con tasto verticale, single-op, ricezione a orecchio. 80 m solo 3510–3560 kHz. Scambio: RST + progressivo da 001 + classe + nome + età (YL o chi non vuole dirla: xx), es. 569001 A Tom 39. La classe la ricava il programma dalla potenza (A ≤5 W, B ≤50 W, C ≤150 W); nome ed età da Stazione › Nome (scrivi ad es. 'Tom 39'). Ogni stazione una sola volta. Punti: A-A 9, A-B 7, A-C 5, B-B 4, B-C 3, C-C 2. Nessun moltiplicatore: punteggio = somma dei punti. Log (STF o Cabrillo consigliati; nell'intestazione categoria, stazione, calcolo dei punti e dichiarazione d'uso del tasto verticale) per e-mail a htp@agcw.de o upload sul sito, entro il 28 febbraio (HTP80) o il 30 settembre (HTP40)."
+}

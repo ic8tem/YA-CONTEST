@@ -1,0 +1,97 @@
+{
+ "id": "DARC10",
+ "name": "DARC 10-Meter Contest",
+ "cabrillo": "DARC-10",
+ "sponsor": "DARC (Deutscher Amateur-Radio-Club)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/darc-10m-contest/regeln/",
+ "rulesVersion": "DA VERIFICARE · regolamento in vigore su darc.de (pagine IT/EN con date dell'edizione 2023, nessuna versione 2027 pubblicata); verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "seconda domenica di gennaio, 09:00–10:59 UTC",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "10"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "serial",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dok",
+   "source": "rcvd:dok",
+   "per": "contest",
+   "label": "DOK",
+   "when": {
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "contest",
+   "label": "DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Solo 10 m: CW 28000–28190, SSB 28300–28700 kHz. Ogni stazione una sola volta (non per modo). Scambio: tedeschi RS(T) + progressivo + DOK (scrivilo in Stazione › Sezione; NM se non soci, non vale come moltiplicatore); gli altri RS(T) + progressivo. Se il corrispondente non dà il numero, registra 000. 1 punto per QSO; moltiplicatori: ogni paese WAE/DXCC e ogni DOK diverso, una volta sola. Punteggio = QSO validi × (DOK + paesi). Ammesso il DX cluster. Log Cabrillo (CONTEST: DARC-10, dagli esempi DARC: colonne numero e DOK inviati e ricevuti, '-' se manca il DOK) su dxhf2.darc.de/~d10mlog entro 7 giorni. La pagina del regolamento riporta ancora le date 2023: controlla data e scadenza prima del contest."
+}

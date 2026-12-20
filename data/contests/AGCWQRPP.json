@@ -1,0 +1,102 @@
+{
+ "id": "AGCWQRPP",
+ "name": "AGCW QRP/QRP-Party",
+ "cabrillo": "AGCW-QRP-PARTY",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/qrp-qrp/qrp-qrp-party/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "1° maggio, 13:00–19:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "A": {
+   "field": "cat",
+   "regex": "^A$",
+   "powerMaxW": 5
+  },
+  "B": {
+   "field": "cat",
+   "regex": "^B$",
+   "powerMinW": 5,
+   "powerMaxW": 20
+  }
+ },
+ "sent": {
+  "A": [
+   "rst",
+   "serial",
+   "text:A"
+  ],
+  "B": [
+   "rst",
+   "serial",
+   "text:B"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "text:B"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "cat",
+    "kind": "text",
+    "label": "Classe (A/B)"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "A"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "B"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "his": "A|B"
+   }
+  }
+ ],
+ "score": "sumBandPointsTimesMults",
+ "notes": "Solo CW (A1A), single-op, un solo TX/RX; vietati decoder. Chiamata: CQ QRP TEST. Scambio: RST + progressivo da 001 + classe (es. 579001 A): classe A ≤5 W, B ≤20 W, ricavata dalla potenza impostata. Bande 80 m 3510–3560, 40 m 7000–7040, 20 m 14000–14060, 15 m 21000–21070, 10 m 28000–28070 kHz. Ogni stazione una volta per banda; QSO con classe A 2 punti, con classe B 1 punto, con stazioni QRO 0 punti e nessun moltiplicatore. Moltiplicatori: paesi DXCC (anche il proprio) per banda. Punteggio = somma, banda per banda, di punti della banda × moltiplicatori della banda. Log STF o Cabrillo (file nominativo_classe, es. dj4fv_a.cbr) per e-mail a qrp-party@agcw.de entro 14 giorni (15 maggio)."
+}

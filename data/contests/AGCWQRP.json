@@ -1,0 +1,150 @@
+{
+ "id": "AGCWQRP",
+ "name": "AGCW QRP Contest",
+ "cabrillo": "AGCW-QRP",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/qrp/qrp-c-engl/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "when": "secondo sabato di marzo, 14:00–20:00 UTC (2027: 13 marzo)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "VLP": {
+   "field": "cat",
+   "regex": "^VLP$",
+   "powerMaxW": 1
+  },
+  "QRP": {
+   "field": "cat",
+   "regex": "^QRP$",
+   "powerMinW": 1,
+   "powerMaxW": 5
+  },
+  "MP": {
+   "field": "cat",
+   "regex": "^MP$",
+   "powerMinW": 5,
+   "powerMaxW": 25
+  },
+  "QRO": {
+   "field": "cat",
+   "regex": "^QRO$",
+   "powerMinW": 25
+  },
+  "MEMBER": {
+   "field": "member",
+   "regex": "^[0-9]+$"
+  }
+ },
+ "sent": {
+  "VLP": [
+   "rst",
+   "serial",
+   "text:VLP",
+   "memberNm"
+  ],
+  "QRP": [
+   "rst",
+   "serial",
+   "text:QRP",
+   "memberNm"
+  ],
+  "MP": [
+   "rst",
+   "serial",
+   "text:MP",
+   "memberNm"
+  ],
+  "QRO": [
+   "rst",
+   "serial",
+   "text:QRO",
+   "memberNm"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "cat",
+    "kind": "text",
+    "label": "Categoria (VLP/QRP/MP/QRO)"
+   },
+   {
+    "id": "member",
+    "kind": "text",
+    "label": "N. socio AGCW o NM"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "QRO",
+    "his": "QRO"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "QRO"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "QRO"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "MP"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "MP"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "member",
+   "source": "call",
+   "per": "band",
+   "label": "Socio AGCW",
+   "when": {
+    "his": "MEMBER"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Solo CW (A1A), single-op, un solo TX/RX; vietati decoder. Chiamata: CQ QRP TEST. Scambio: RST + progressivo da 001 + categoria + numero di socio AGCW o NM (es. 599 003 QRP 1234, 599 027 MP NM). La categoria inviata la ricava il programma dalla potenza impostata (VLP ≤1 W, QRP ≤5 W, MP ≤25 W, QRO oltre); il numero socio da Stazione › Club e numero socio (vuoto = NM). Ogni stazione una volta per banda (80 m 3510–3560, 20 m 14000–14060 kHz, 40/15/10 m). Punti: QRO-QRO 0; QRO con QRP/MP/VLP 2; MP con MP/QRP/VLP 2; QRP/VLP tra loro 3. Ogni QSO con un socio AGCW = un moltiplicatore per banda. Punteggio = punti × moltiplicatori. Log Cabrillo v2/v3 (file NOMINATIVO.CBR) su contest.agcw.de/qrpc entro il 31 marzo."
+}

@@ -79,6 +79,16 @@ public sealed class ScoringEngine
                 var mine = t.Field.Contains("iota", StringComparison.OrdinalIgnoreCase) ? me.IotaRef : null;
                 if (!string.IsNullOrEmpty(mine) && (t.Regex == null || Regex.IsMatch(mine, t.Regex, RegexOptions.IgnoreCase))) _myTypes.Add(name);
             }
+        // tipi della mia stazione dati dalla potenza o da "Club e numero socio" (classi AGCW, YL)
+        foreach (var (name, t) in def.StationTypes)
+        {
+            if (_myTypes.Contains(name)) continue;
+            bool byPower = t.PowerMinW != null || t.PowerMaxW != null, byMember = t.MemberRegex != null;
+            if (!byPower && !byMember) continue;
+            bool ok = (!byPower || ((t.PowerMinW == null || me.PowerW > t.PowerMinW) && (t.PowerMaxW == null || me.PowerW <= t.PowerMaxW)))
+                   && (!byMember || Regex.IsMatch(me.MemberNr ?? "", t.MemberRegex!, RegexOptions.IgnoreCase));
+            if (ok) _myTypes.Add(name);
+        }
     }
 
     public IReadOnlyList<string> MyTypes => _myTypes;
@@ -291,6 +301,7 @@ public sealed class ScoringEngine
     string MultValue(string source, Ctx x)
     {
         if (source.StartsWith("rcvd:")) return Field(x, source[5..]);
+        if (source.StartsWith("firstLetter:")) { var f = Field(x, source[12..]); var c = f.FirstOrDefault(ch => ch is >= 'A' and <= 'Z'); return c == default ? "" : c.ToString(); }
         switch (source)
         {
             case "cqzone": return x.Q.CqZone > 0 ? x.Q.CqZone.ToString() : "";
@@ -461,6 +472,7 @@ public sealed class ScoringEngine
             "sumPoints" => (long)Math.Round(points * factor),
             "pointsPlusBonus" => points + bonusPts,
             "qsosTimesPointsTimesMults" => (long)Math.Round(valid * points * weightedMults),
+            "sumBandPointsTimesMults" => res.ByBand.Sum(b => (long)b.Points * b.Mults.Values.Sum()),
             "qsoPlusQtcTimesMults" => (long)Math.Round((valid + res.Qtcs) * weightedMults),
             "pointsTimesMultsTimesContinents" => (long)Math.Round(points * weightedMults * Math.Max(1, res.Continents)),
             _ => (long)Math.Round(points * (Def.Mults.Count == 0 ? 1 : weightedMults) * factor),
@@ -470,6 +482,7 @@ public sealed class ScoringEngine
             "sumPoints" => factor != 1 ? $"{points} × {factor}" : $"{points}",
             "pointsPlusBonus" => $"{points} + {bonusPts}",
             "qsosTimesPointsTimesMults" => $"{valid} × {points} × {weightedMults}",
+            "sumBandPointsTimesMults" => string.Join(" + ", res.ByBand.Select(b => $"{b.Points} × {b.Mults.Values.Sum()}")),
             "qsoPlusQtcTimesMults" => $"({valid} + {res.Qtcs}) × {weightedMults}",
             "pointsTimesMultsTimesContinents" => $"{points} × {weightedMults} × {res.Continents}",
             _ => Def.Mults.Count == 0 ? $"{points}" : $"{points} × {weightedMults}",
@@ -571,6 +584,9 @@ public sealed class ScoringEngine
                 "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
                 "iota" => Me.IotaRef,
                 "member" => Me.MemberNr.Length > 0 ? Me.MemberNr : serial.ToString("000"),   // sigla del club + numero socio, altrimenti progressivo
+                "memberOpt" => Me.MemberNr,                                   // numero socio solo se c'è (AGCW HNYC)
+                "memberNm" => Me.MemberNr.Length > 0 ? Me.MemberNr : "NM",   // numero socio o NM (HSC, AGCW QRP-Contest)
+                "name" => Me.Name,                                            // nome (AGCW Handtastenparty, YL-CW-Party)
                 // continente (CQMM: + M socio CWJF, Q QRP, Y YL, C multi-op, scritti in "Club e numero socio")
                 "continent" => Me.Continent.ToUpperInvariant() + (Me.MemberNr is "M" or "Q" or "Y" or "C" ? Me.MemberNr : ""),
                 _ when s.StartsWith("text:") => s[5..],

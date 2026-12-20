@@ -1,0 +1,129 @@
+{
+ "id": "WAG",
+ "name": "Worked All Germany (WAG)",
+ "cabrillo": "WAG",
+ "sponsor": "DARC (Deutscher Amateur-Radio-Club)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/wag-contest/en/rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (con le regole generali DARC per i contest DX/HF)",
+ "when": "terzo weekend completo di ottobre, sab 15:00 – dom 14:59 UTC (2026: 17–18 ottobre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!DL",
+    "his": "!DL"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "!DL"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "DL"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "EU"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "district",
+   "source": "firstLetter:dok",
+   "per": "bandmode",
+   "label": "Distretto DOK",
+   "when": {
+    "my": "!DL",
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "bandmode",
+   "label": "DXCC/WAE",
+   "when": {
+    "my": "DL"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Valgono solo i QSO con stazioni tedesche (e tra tedeschi). Scambio: non tedeschi RS(T) + progressivo; tedeschi RS(T) + DOK (scrivilo in Stazione › Sezione), NM se non soci DARC/VFDB. Una stazione una volta per banda e per modo. Non tedeschi: 3 punti a QSO; moltiplicatori = distretti DARC (prima lettera del DOK, cifre iniziali dei DOK speciali saltate; NM non vale) per banda, una volta in CW e una in SSB (elenco dl_dok_districts). Tedeschi: 1 punto con DL, 3 con l'Europa, 5 DX; moltiplicatori = paesi DXCC/WAE (IG9/IH9 compresi) per banda e modo. Punteggio = punti × somma dei moltiplicatori. Segmenti senza contest per il JOTA (80 m CW 3560–3800, SSB 3650–3700; 40 m CW 7040–7200, SSB 7080–7130; 20 m CW 14060–14350, SSB 14100–14125 e 14280–14350; 15 m SSB 21350–21450; 10 m SSB 28225–28400 kHz). Vietato l'autospot; multi-op: cambio banda ogni 10 minuti salvo nuovi moltiplicatori. Log Cabrillo (CONTEST: WAG, come negli esempi DARC) sul DARC Contest Hub entro una settimana."
+}

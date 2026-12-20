@@ -24,7 +24,7 @@ public sealed class ContestDefinition
     public string Dupe { get; set; } = "band";
     /// <summary>Tipi di stazione usati nelle regole (es. "W/VE", "IT", "RU", "EU", "ISLAND").</summary>
     public Dictionary<string, StationType> StationTypes { get; set; } = new();
-    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, powerW (RSGB: "1W5", "QRO"), cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year.</summary>
+    /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, powerW (RSGB: "1W5", "QRO"), cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year, member, memberOpt (numero socio o niente), memberNm (numero socio o NM), name.</summary>
     public Dictionary<string, List<string>> Sent { get; set; } = new() { ["*"] = new() { "rst", "serial" } };
     /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
     public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
@@ -40,7 +40,8 @@ public sealed class ContestDefinition
     /// <summary>Bonus una tantum (es. IAC: primo QSO con un quadrato italiano).</summary>
     public List<BonusRule> Bonuses { get; set; } = new();
     /// <summary>pointsTimesMults | sumPoints | pointsPlusBonus (punti + bonus dei moltiplicatori) | qsoPlusQtcTimesMults | pointsTimesMultsTimesContinents</summary>
-    /// <remarks>Anche: qsosTimesPointsTimesMults (Volta RTTY: QSO validi × somma dei punti × moltiplicatori).</remarks>
+    /// <remarks>Anche: qsosTimesPointsTimesMults (Volta RTTY: QSO validi × somma dei punti × moltiplicatori);
+    /// sumBandPointsTimesMults (AGCW QRP/QRP-Party: somma per banda di punti della banda × moltiplicatori della banda).</remarks>
     public string Score { get; set; } = "pointsTimesMults";
     /// <summary>Fattore finale in base alla mia potenza (Stew Perry): "LOW" → 1.5, "QRP" → 3.</summary>
     public Dictionary<string, double> PowerScoreFactor { get; set; } = new();
@@ -103,6 +104,12 @@ public sealed class StationType
     public string? Regex { get; set; }
     /// <summary>Suffissi del nominativo (es. "/MM").</summary>
     public List<string> CallSuffixes { get; set; } = new();
+    /// <summary>Solo per la MIA stazione: vale se la potenza impostata è &gt; PowerMinW e ≤ PowerMaxW
+    /// (classi di potenza AGCW: QRP-Contest VLP/QRP/MP/QRO, Handtastenparty A/B/C, QRP/QRP-Party A/B).</summary>
+    public double? PowerMinW { get; set; }
+    public double? PowerMaxW { get; set; }
+    /// <summary>Solo per la MIA stazione: vale se "Club e numero socio" rispetta l'espressione (AGCW YL-CW-Party: "Y" = YL, come nel CQMM).</summary>
+    public string? MemberRegex { get; set; }
 }
 
 public sealed class ExchangeField
@@ -162,7 +169,8 @@ public sealed class MultRule
 {
     public string Id { get; set; } = "";
     public string Label { get; set; } = "";
-    /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea | commonwealthArea | call</summary>
+    /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea | commonwealthArea | call
+    /// | firstLetter:&lt;campo&gt; (prima lettera del campo ricevuto, cifre iniziali saltate: distretto DARC dal DOK nel WAG, "60CHILD" → C)</summary>
     public string Source { get; set; } = "dxcc";
     /// <summary>band | bandmode | mode | contest</summary>
     public string Per { get; set; } = "band";

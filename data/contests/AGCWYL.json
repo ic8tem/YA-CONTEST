@@ -1,0 +1,99 @@
+{
+ "id": "AGCWYL",
+ "name": "AGCW YL-CW-Party",
+ "cabrillo": "AGCW-YL",
+ "sponsor": "AGCW-DL (Arbeitsgemeinschaft Telegrafie)",
+ "rulesUrl": "https://www.agcw.de/contest/yl-cw-party/yl-cw-party-engl/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (log a lista, non Cabrillo: nome CONTEST non previsto)",
+ "when": "primo martedì di marzo, 19:00–21:00 UTC (2027: 2 marzo)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "YL": {
+   "field": "yl",
+   "regex": "^YL$",
+   "memberRegex": "^YL?$"
+  }
+ },
+ "sent": {
+  "YL": [
+   "rst",
+   "serial",
+   "text:YL",
+   "name"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "text:OM",
+   "name"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "yl",
+    "kind": "text",
+    "label": "YL/OM"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "YL",
+    "his": "YL"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "YL"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "YL"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "Paese",
+   "bonusPoints": 1
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "notes": "Solo 80 m, 3520–3560 kHz, CW. Le YL chiamano 'CQ TEST <nominativo>', gli OM 'CQ YL <nominativo>'. Scambio: RST + progressivo da 001 + YL o OM + nome (es. 579024 YL Rosel, 589019 OM Otto). Per inviare YL scrivi Y (o YL) in Stazione › Club e numero socio; il nome da Stazione › Nome. Punti: OM-YL 1, YL-YL 2, OM-OM 0; più 1 punto extra per ogni paese lavorato (anche DL). Punteggio = punti QSO + punti extra. Log (UTC, nominativo, scambio inviato e ricevuto, nome, punti e totale) al manager DL1DXL (dl1dxl@agcw.de) entro il 31 marzo."
+}

@@ -1,0 +1,99 @@
+{
+ "id": "IARUFDCW",
+ "name": "IARU Region 1 Field Day CW (regole DARC)",
+ "cabrillo": "IARU-FD-R1-DARC-CW",
+ "sponsor": "DARC / IARU Regione 1",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/iaru-region-1-fieldday/rules/",
+ "rulesVersion": "2027 (regolamento DK2OY del 2026-12-08) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di giugno, sab 15:00 – dom 14:59 UTC (2027: 5–6 giugno)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "PORT": {
+   "callSuffixes": [
+    "/P",
+    "/M",
+    "/MM",
+    "/AM"
+   ]
+  },
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!PORT",
+    "his": "!PORT"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "PORT&EU"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "his": "PORT"
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "his": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Chiamata: CQ FD. Scambio RS(T) + progressivo da 001 (se il corrispondente non lo passa, registra 000). Punti: fissa con fissa 0; con stazioni fisse in Europa 2, fuori Europa 3; con portatili in Europa 4, fuori Europa 6. Portatile solo chi firma /P, /M, /MM o /AM (anche la tua stazione: metti /P nel nominativo). Ogni stazione una volta per banda; moltiplicatori: paesi WAE/DXCC per banda. Punteggio = punti × moltiplicatori. Le stazioni Field Day si registrano prima su darc.de; regole su alimentazione, antenne e installazione (niente rete elettrica, a 100 m da case e linee). Non assistite: una sola antenna monoelemento ≤ 15 m, niente cluster/skimmer. Single-op QRP: 18 ore su 24, pause in al massimo 3 periodi. Log Cabrillo (CONTEST: IARU-FD-R1-DARC-CW) su dxhf2.darc.de entro 7 giorni."
+}

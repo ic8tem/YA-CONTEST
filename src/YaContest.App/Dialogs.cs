@@ -563,7 +563,7 @@ Ctrl+Invio — registra anche se un campo dello scambio non passa il controllo (
 Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
 F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione.
 Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
-Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT. Ctrl+K o Alt+K — tastiera CW: si scrive e i caratteri partono subito col PTT chiuso (Invio chiude, Esc ferma).
+Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT. Ctrl+K o Alt+K — in CW tastiera CW (si scrive e i caratteri partono subito col PTT chiuso; Invio chiude, Esc ferma); in RTTY il riquadro del testo libero (Invio trasmette).
 Dopo un clic sul log, sulle schede o sulla mappa basta scrivere: lettere, cifre e Invio tornano nel campo nominativo.
 Alt+L — gira il rotore verso la stazione (Alt+Maiusc+L percorso lungo). Le banche dati (Master.dta, MASTER.SCP, call history, CALL3) vanno nella cartella indicata in Impostazioni.
 Nel campo nominativo: una frequenza (es. 14025.3 o 025.3) = QSY; CW, SSB, RTTY, FT8 = cambio modo.

@@ -86,6 +86,7 @@ public sealed partial class AppServices : IDisposable
         // clic sulla cascata: CW = aggancio del segnale; RTTY (cascata verticale) = sintonia a metà tra mark e space
         _w.Digital.Waterfall.FrequencyClicked += hz => { if (_cwRx != null) _cwRx.PitchHz = hz; };
         _w.Digital.RttyWaterfall.CentreClicked += hz => _rttyRetune?.Invoke(hz);
+        _w.Digital.FreeTextSend += t => Transmit(t, Mode.RTTY);   // riquadro del testo libero RTTY (Invio)
         _w.Digital.RttyWaterfall.HamClicked += () => _rttyRetune?.Invoke(_s.RttyMark + _s.RttyShift / 2.0);
         _w.Digital.RttyWaterfall.ToneClicked += which =>
         {
@@ -745,7 +746,11 @@ public sealed partial class AppServices : IDisposable
 
     async Task SendCw(string text)
     {
-        Ui(() => _w.Digital.AppendTx(text.Replace("<", "").Replace(">", "")));   // anche in CW il testo trasmesso si vede (col decoder acceso)
+        // eco del testo trasmesso: carattere per carattere mentre esce (keyer che lo dicono), altrimenti tutto alla partenza
+        var shown = text.Replace("<", "").Replace(">", "");
+        bool live = HookEcho();
+        _txEchoLive = false;
+        Ui(() => { _w.Digital.BeginTx(); if (!live) _w.Digital.TxChars(shown); });
         if (!await TxGate().ConfigureAwait(false)) return;
         try
         {
@@ -774,7 +779,7 @@ public sealed partial class AppServices : IDisposable
             await _cw!.SendAsync(text + " ").ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
-        finally { TxDone(); }
+        finally { TxDone(); Ui(() => _w.Digital.EndTx()); }
     }
 
     async Task SendRtty(string text)
@@ -784,7 +789,9 @@ public sealed partial class AppServices : IDisposable
         text = text.Replace("{CR}", "\n", StringComparison.OrdinalIgnoreCase);
         var payload = _s.RttyAutoCrLf ? "\n" + text + " \n" : text + " ";
         if (!await TxGate().ConfigureAwait(false)) return;
-        Ui(() => _w.Digital.AppendTx(payload));   // il testo trasmesso si vede nel riquadro, in rosso
+        bool liveRtty = HookEcho() && _fsk != null;
+        _txEchoLive = false;
+        Ui(() => _w.Digital.BeginTx());   // il testo trasmesso si vede nel riquadro, in rosso, mentre esce
         _rtty?.SetTransmitting(true);
         try
         {
@@ -820,10 +827,13 @@ public sealed partial class AppServices : IDisposable
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); return; }
+            // AFSK: l'eco segue i tempi della trasmissione (ritardi del PTT, nota del mark, 7,5 bit per carattere)
+            var echo = EchoByTimeAsync(payload, _s.PttLeadMs + Math.Clamp(_s.RttyLeadMs, 0, 2000) + 100, 7.5 / 45.45, gen);
             await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);
+            await echo.ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
-        finally { _rtty?.SetTransmitting(false); TxDone(); }
+        finally { _rtty?.SetTransmitting(false); TxDone(); Ui(() => _w.Digital.EndTx()); }
     }
 
     /// <summary>Numero di trasmissione: ESC lo incrementa, così un messaggio ancora in preparazione non parte.</summary>
@@ -1691,6 +1701,46 @@ public sealed partial class AppServices : IDisposable
         return true;
     }
 
+    // ------------------------------------------------------------------ eco del testo trasmesso
+    object? _echoCw, _echoFsk;
+    volatile bool _txEchoLive;
+
+    /// <summary>Si aggancia una volta all'eco dei keyer (CW, FSK); vero se il keyer CW dice cosa esce carattere per carattere.</summary>
+    bool HookEcho()
+    {
+        if (_cw is { } k && !ReferenceEquals(_echoCw, k))
+        {
+            _echoCw = k;
+            k.Echo += c => { if (ReferenceEquals(_cw, k)) { _txEchoLive = true; Ui(() => _w.Digital.TxChars(c.ToString())); } };
+        }
+        if (_fsk is { } f && !ReferenceEquals(_echoFsk, f))
+        {
+            _echoFsk = f;
+            f.Echo += c => { if (ReferenceEquals(_fsk, f)) { _txEchoLive = true; Ui(() => _w.Digital.TxChars(c.ToString())); } };
+        }
+        return _cw != null && _cw is not RigCwKeyer;   // il CW via CAT non dice cosa esce
+    }
+
+    /// <summary>Eco a tempo (AFSK, TCI, audio LAN): primo carattere dopo <paramref name="leadMs"/>, poi uno ogni <paramref name="charSec"/>; si ferma con Esc.</summary>
+    async Task EchoByTimeAsync(string text, int leadMs, double charSec, int gen)
+    {
+        try
+        {
+            await Task.Delay(Math.Max(0, leadMs)).ConfigureAwait(false);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (gen != Volatile.Read(ref _txGen)) return;
+                var wait = TimeSpan.FromSeconds(i * charSec) - sw.Elapsed;
+                if (wait > TimeSpan.Zero) await Task.Delay(wait).ConfigureAwait(false);
+                if (gen != Volatile.Read(ref _txGen)) return;
+                var c = text[i];
+                Ui(() => _w.Digital.TxChars(c.ToString()));
+            }
+        }
+        catch { }
+    }
+
     // ------------------------------------------------------------------ tastiera CW (Ctrl+K / Alt+K)
     bool _cwKbd;
     Task<bool>? _cwKbdLast;
@@ -1704,6 +1754,8 @@ public sealed partial class AppServices : IDisposable
         try { if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false); }
         catch (Exception ex) { TxDone(); Ui(() => _w.Toast("PTT: " + ErrorText.Of(ex))); return false; }
         _cwKbd = true;
+        HookEcho(); _txEchoLive = false;
+        Ui(() => _w.Digital.BeginTx());
         return true;
     }
 
@@ -1729,7 +1781,8 @@ public sealed partial class AppServices : IDisposable
             try { if (_ptt != null) { if (abort) _ptt.ForceOff(); else await _ptt.OffAsync().ConfigureAwait(false); } } catch { try { _ptt?.ForceOff(); } catch { } }
             TxDone();
             _cwKbdLast = null;
-            if (sent.Trim().Length > 0) Ui(() => _w.Digital.AppendTx(sent.Trim()));
+            bool live = _txEchoLive;
+            Ui(() => { if (!live && sent.Trim().Length > 0) _w.Digital.TxChars(sent.Trim()); _w.Digital.EndTx(); });
         }
     }
 

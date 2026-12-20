@@ -103,7 +103,8 @@ public sealed class ManualWindow : Window
             {
                 Flush();
                 var t = l[2..].Trim();
-                bool warn = t.StartsWith("ATTENZIONE", StringComparison.OrdinalIgnoreCase);
+                // italiano: «NOTA:» / «ATTENZIONE:»; nelle traduzioni «ℹ …:» / «⚠ …:»
+                bool warn = t.StartsWith("ATTENZIONE", StringComparison.OrdinalIgnoreCase) || t.StartsWith("⚠");
                 _body.Children.Add(new Border
                 {
                     Background = warn ? WarnBg : NoteBg, CornerRadius = new CornerRadius(8), Padding = new Thickness(12, 8),

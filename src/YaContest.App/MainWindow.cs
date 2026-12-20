@@ -500,6 +500,7 @@ public sealed partial class MainWindow : Window
     /// <summary>Ctrl+K / Alt+K: tastiera CW, come N1MM. Si scrive e i caratteri partono subito col PTT chiuso.</summary>
     void OpenCwKeyboard()
     {
+        if (_mode == Mode.RTTY) { _digital.FocusFreeText(); return; }   // in RTTY: il riquadro del testo libero
         if (_mode != Mode.CW) { Toast("Tastiera CW: passa prima in CW"); return; }
         if (Services == null) return;
         _ = new CwKeyboardWindow(Services).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => _call.Focus()));

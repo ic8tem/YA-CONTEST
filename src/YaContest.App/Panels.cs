@@ -224,12 +224,31 @@ public sealed class DigitalPanel : UserControl
             if (RttyWaterfall.WideSource) w.Settings.RttyWfSpanSdr = RttyWaterfall.SpanHz; else w.Settings.RttyWfSpanAudio = RttyWaterfall.SpanHz;
         };
         DockPanel.SetDock(RttyWaterfall, Dock.Top); dp.Children.Add(RttyWaterfall);
+        // RTTY: 2–3 righe per il testo libero da trasmettere (come la finestra TX di MMTTY)
+        _free.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter && !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+            {
+                e.Handled = true;
+                var t = (_free.Text ?? "").Trim();
+                if (t.Length > 0) { FreeTextSend?.Invoke(t); _free.Text = ""; }
+            }
+            else if (e.Key == Key.Escape) { _free.Text = ""; }
+        };
+        ToolTip.SetTip(_free, "Testo libero RTTY: Invio trasmette (a capo prima e dopo come le macro), Maiusc+Invio va a capo, Esc svuota. Ctrl+K porta qui.");
+        DockPanel.SetDock(_free, Dock.Bottom); dp.Children.Add(_free);
         dp.Children.Add(_scroll);
         Content = Ui.Panel("Testo ricevuto", dp, right);
     }
 
     /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
     public HWaterfall Waterfall { get; } = new();
+    readonly TextBox _free = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 64, Margin = new Thickness(8, 4, 8, 2), IsVisible = false, Watermark = "Testo libero RTTY · Invio = trasmetti" };
+    /// <summary>Testo libero RTTY da trasmettere (Invio).</summary>
+    public event Action<string>? FreeTextSend;
+    /// <summary>Porta il cursore nel riquadro del testo libero RTTY (Ctrl+K in RTTY).</summary>
+    public void FocusFreeText() { if (_free.IsVisible) _free.Focus(); }
+
     /// <summary>Spettro e cascata verticale dell'RTTY.</summary>
     public VWaterfall RttyWaterfall { get; } = new();
     readonly ToggleButton _afc = new() { Content = "AFC" }, _atc = new() { Content = "ATC" }, _rm = new() { Content = "{ }" };
@@ -247,7 +266,7 @@ public sealed class DigitalPanel : UserControl
     public void SetCwMode(bool cw, bool rtty = false)
     {
         _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
-        RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty; _rm.IsVisible = rtty;
+        RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty; _rm.IsVisible = rtty; _free.IsVisible = rtty;
         if (!cw) Waterfall.Lines.Clear();
         var want = $"{_w.Settings.CwWaterfallSeconds} s";
         if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
@@ -255,23 +274,44 @@ public sealed class DigitalPanel : UserControl
 
     public void Append(string chars) => AppendCore(chars, false);
 
-    /// <summary>Testo trasmesso (RTTY, CW): su una riga nuova e in un altro colore, come in MMTTY.</summary>
-    public void AppendTx(string chars)
+    /// <summary>Testo trasmesso tutto insieme (quando il keyer non dice carattere per carattere cosa esce).</summary>
+    public void AppendTx(string chars) { BeginTx(); TxChars(chars.Replace("\r", "").Trim('\n')); EndTx(); }
+
+    /// <summary>Inizio di una trasmissione: riga nuova; i caratteri arrivano con <see cref="TxChars"/> mentre escono.</summary>
+    public void BeginTx()
     {
+        if (_txOpen >= 0) return;
         if (_buf.Length > 0 && _buf[^1] != '\n') { _buf.Append('\n'); _lineStart = _buf.Length; }
-        var text = chars.Replace("\r", "").Trim('\n');
-        if (text.Length == 0) return;
-        int start = _buf.Length;
-        AppendCore(text + "\n", true);
-        int len = Math.Max(0, _buf.Length - 1 - Math.Max(0, start - _trimmed));
-        _tx.Add((Math.Max(0, start - _trimmed), len));
-        _trimmed = 0;
+        DecodeLog.Write("\n[TX] ");
+        _tx.Add((_buf.Length, 0));
+        _txOpen = _tx.Count - 1;
+    }
+
+    /// <summary>Caratteri appena trasmessi (in rosso).</summary>
+    public void TxChars(string chars)
+    {
+        chars = chars.Replace("\r", "");
+        if (chars.Length == 0) return;
+        if (_txOpen < 0) BeginTx();
+        AppendCore(chars, true);
+        if (_txOpen < 0) { BeginTx(); return; }   // il tratto è uscito dal fondo del testo (molto lungo): si riparte
+        var (st, _) = _tx[_txOpen];
+        _tx[_txOpen] = (st, Math.Max(0, _buf.Length - st));
         ShowText();
     }
 
+    /// <summary>Fine della trasmissione: chi riceve dopo va su una riga nuova.</summary>
+    public void EndTx()
+    {
+        if (_txOpen < 0) return;
+        _txOpen = -1;
+        if (_buf.Length > 0 && _buf[^1] != '\n') AppendCore("\n", false);
+    }
+
+    int _txOpen = -1;
+
     /// <summary>Tratti di testo trasmesso: posizione e lunghezza nel testo.</summary>
     readonly List<(int Start, int Len)> _tx = new();
-    int _trimmed;
     static readonly IBrush TxBrush = new SolidColorBrush(Color.FromRgb(255, 120, 120));
 
     void AppendCore(string chars, bool tx)
@@ -282,20 +322,24 @@ public sealed class DigitalPanel : UserControl
             if (ch == '\n' || _buf.Length - _lineStart > 90) { _buf.Append('\n'); _lineStart = _buf.Length; if (ch == '\n') continue; }
             _buf.Append(ch);
         }
-        DecodeLog.Write(tx ? "\n[TX] " + chars : chars);   // gli orari solo nel file di testo, non sullo schermo
-        _trimmed = 0;
+        DecodeLog.Write(chars);   // gli orari solo nel file di testo, non sullo schermo ([TX] lo scrive BeginTx)
         if (_buf.Length > 20000)
         {
             int cut = _buf.Length - 15000;
-            _buf.Remove(0, cut); _lineStart = Math.Max(0, _lineStart - cut); _trimmed = cut;
+            _buf.Remove(0, cut); _lineStart = Math.Max(0, _lineStart - cut);
             for (int i = _conv.Count - 1; i >= 0; i--) { var c = _conv[i]; if (c.Start < cut) _conv.RemoveAt(i); else _conv[i] = (c.Start - cut, c.Conv, c.Orig); }
-            for (int i = _tx.Count - 1; i >= 0; i--) { var c = _tx[i]; if (c.Start < cut) _tx.RemoveAt(i); else _tx[i] = (c.Start - cut, c.Len); }
+            for (int i = _tx.Count - 1; i >= 0; i--)
+            {
+                var c = _tx[i];
+                if (c.Start < cut) { _tx.RemoveAt(i); if (i == _txOpen) _txOpen = -1; else if (i < _txOpen) _txOpen--; }
+                else _tx[i] = (c.Start - cut, c.Len);
+            }
         }
         ShowText();
         _scroll.ScrollToEnd();
     }
 
-    public void Clear() { _buf.Clear(); _lineStart = 0; _conv.Clear(); _tx.Clear(); ShowText(); }
+    public void Clear() { _buf.Clear(); _lineStart = 0; _conv.Clear(); _tx.Clear(); _txOpen = -1; ShowText(); }
 
     /// <summary>Parole convertite col tasto destro (lettere ↔ cifre): posizione nel testo, testo nuovo, testo ricevuto.</summary>
     readonly List<(int Start, string Conv, string Orig)> _conv = new();

@@ -5,7 +5,7 @@ Elenco generato da `tools/gen_contest_list.py` dai 228 file in `data/contests/`.
 | Codice Cabrillo | Contest | Modi | Regole | File |
 |---|---|---|---|---|
 | `10-10-QSO-PARTY` (log ADIF) | 10-10 International QSO Party | SSB/FM/CW/DIGI | verificate | `TENTEN.json` |
-| `7QP` | 7th Call Area QSO Party (7QP) | CW/SSB/RTTY | verificate | `QP_7QP.json` |
+| `7QP` | 7th Call Area QSO Party (7QP) | CW/SSB/RTTY/PSK | verificate | `QP_7QP.json` |
 | `9A-DX` | 9A DX Contest | CW/SSB | verificate | `9ADX.json` |
 | `AGB-NEMIGA` | AGB NEMIGA Contest | CW/SSB | da verificare | `AGBNEMIGA.json` |
 | `AGB-NYSB` | AGB New Year Snowball Contest | CW/SSB | da verificare | `AGBNYSB.json` |

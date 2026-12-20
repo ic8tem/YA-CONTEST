@@ -91,7 +91,7 @@ public sealed partial class MainWindow
             }
             string? err = f.Kind switch
             {
-                "locator" when !(v.Length is 6 or 8 && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
+                "locator" when !((v.Length is 6 or 8 || v.Length == 4 && _session.Engine.AllowsLocator4(CurrentBand)) && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
                 "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
                 "serial" when !(v.All(char.IsDigit) && v.Length <= 5) => $"{label}: «{v}» non è un numero progressivo",
                 "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",

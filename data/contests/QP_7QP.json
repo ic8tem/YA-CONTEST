@@ -9,7 +9,8 @@
  "modes": [
   "CW",
   "SSB",
-  "RTTY"
+  "RTTY",
+  "PSK"
  ],
  "bands": [
   "160",

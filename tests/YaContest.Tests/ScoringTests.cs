@@ -389,4 +389,22 @@ public class ScoringTests
         Assert.Equal(1, kr.Mults);
         Assert.Equal(1L * 3 * 1, kr.Score);
     }
+
+    [Fact] public void IaruR1_50e70MHz_Locatore4ConMM()
+    {
+        // VHF Handbook: a 50 e 70 MHz, QSO fuori dalla Regione 1 con locatore di 4 caratteri, si completa con MM
+        foreach (var (id, band) in new[] { ("IARUR170", "4"), ("IARUR1VHF", "6"), ("IARUR1VHF", "4") })
+        {
+            var e = new ScoringEngine(Def(id), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+            var r4 = e.Score(new[] { Q("W1AW", band, Mode.CW, "599", "001", "FN31") });
+            var e6 = new ScoringEngine(Def(id), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+            var r6 = e6.Score(new[] { Q("W1AW", band, Mode.CW, "599", "001", "FN31MM") });
+            Assert.True(r4.Points > 6000, $"{id} {band}: {r4.Points}");
+            Assert.Equal(r6.Points, r4.Points);
+            Assert.True(e.AllowsLocator4(band));
+        }
+        var v = new ScoringEngine(Def("IARUR1VHF"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+        Assert.False(v.AllowsLocator4("2"));   // a 145 MHz il locatore resta di 6 caratteri
+    }
 }
+

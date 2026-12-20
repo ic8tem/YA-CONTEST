@@ -44,6 +44,6 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Contest IARU Regione 1 sui 70 MHz, solo CW e SSB (l'MGM ha un contest separato il 3° sabato di maggio, definizione IARUR1MGM). Scambio: RS(T) + progressivo da 001 + locatore di 6 caratteri. Ogni stazione una volta; niente ripetitori né EME. Punti: 1 per km (centri dei locatori, 111,2 km/grado, troncato + 1); punteggio = somma dei km, senza moltiplicatori. Sezioni SO, MO e 6H (max 6 ore in due periodi, pausa >2 ore). Log EDI entro il primo mercoledì dopo il contest alle 23:59:59 UTC (nome Cabrillo non usato: il log è EDI). Il 70 MHz non è assegnato in tutti i paesi: rispetta la tua licenza.",
+ "notes": "Contest IARU Regione 1 sui 70 MHz, solo CW e SSB (l'MGM ha un contest separato il 3° sabato di maggio, definizione IARUR1MGM). Scambio: RS(T) + progressivo da 001 + locatore di 6 caratteri. Ogni stazione una volta; niente ripetitori né EME. Punti: 1 per km (centri dei locatori, 111,2 km/grado, troncato + 1); punteggio = somma dei km, senza moltiplicatori. Sezioni SO, MO e 6H (max 6 ore in due periodi, pausa >2 ore). Log EDI entro il primo mercoledì dopo il contest alle 23:59:59 UTC (nome Cabrillo non usato: il log è EDI). Il 70 MHz non è assegnato in tutti i paesi: rispetta la tua licenza. Come a 50 MHz: per i QSO fuori dalla Regione 1 il locatore ricevuto può essere di 4 caratteri, il programma lo completa con MM (es. FN42 → FN42MM) per il calcolo dei km.",
  "dupe": "band"
 }

@@ -239,6 +239,7 @@ public sealed class ScoringEngine
         {
             var loc = Field(x, "locator");
             if (loc.Length == 0) loc = Field(x, "locator4");
+            loc = IaruLocator(loc, x.Q.Band);
             if (!Locator.IsValid(loc) || !Locator.IsValid(Me.Locator)) return 0;
             x.Q.DistanceKm = Locator.IaruKm(Me.Locator, loc);
             double pts;
@@ -708,6 +709,7 @@ public sealed class ScoringEngine
         ev.Points = ev.IsDupe ? 0 : evPts;
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
+        loc = IaruLocator(loc, candidate.Band);
         if (Locator.IsValid(loc) && Locator.IsValid(Me.Locator)) { ev.DistanceKm ??= Locator.IaruKm(Me.Locator, loc); ev.Azimuth = Locator.Azimuth(Me.Locator, loc); }
         else if (x.Cty != null && Locator.IsValid(Me.Locator))
         {
@@ -803,6 +805,16 @@ public sealed class ScoringEngine
         int whole = (int)Math.Floor(r); int dec = (int)Math.Round((r - whole) * 10);
         return dec == 0 ? $"{whole}W" : $"{whole}W{dec}";
     }
+
+    /// <summary>
+    /// IARU R1 a 50 e 70 MHz: per i QSO fuori dalla Regione 1 il locatore ricevuto può essere di 4 caratteri, si
+    /// completa con "MM" (VHF Handbook). Gli altri casi restano come sono.
+    /// </summary>
+    public string IaruLocator(string loc, string band) =>
+        Def.Distance?.Method == "iaru" && loc.Length == 4 && band is "6" or "4" ? loc.ToUpperInvariant() + "MM" : loc;
+
+    /// <summary>Il locatore di 4 caratteri è ammesso su questa banda (IARU R1 50/70 MHz, QSO fuori Regione 1).</summary>
+    public bool AllowsLocator4(string band) => Def.Distance?.Method == "iaru" && band is "6" or "4";
 
     /// <summary>Numeri abbreviati del CW nel progressivo: N = 9, T = 0 (anche O), A = 1 ("1TN" → "109"). Solo se il risultato è tutto cifre.</summary>
     public static string CutNumbers(string v)

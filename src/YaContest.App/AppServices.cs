@@ -228,23 +228,39 @@ public sealed partial class AppServices : IDisposable
             ("https://www.country-files.com/cty/cty.dat", Path.Combine(Settings.ConfigDir, "cty.dat")),
             ("https://www.supercheckpartial.com/MASTER.SCP", Path.Combine(DataDir, "MASTER.SCP")),
         };
-        var done = new List<string>();
+        var done = new List<string>(); var same = new List<string>();
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST/" + Version);
+        // richieste condizionali (ETag / Last-Modified): se il file non è cambiato il server risponde 304 e non si riscarica
+        var tagsPath = Path.Combine(Settings.ConfigDir, "aggiornamenti.json");
+        Dictionary<string, string> tags;
+        try { tags = File.Exists(tagsPath) ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(tagsPath)) ?? new() : new(); } catch { tags = new(); }
         foreach (var (url, path) in files)
         {
             try
             {
-                var data = await http.GetByteArrayAsync(url);
+                using var req = new HttpRequestMessage(HttpMethod.Get, url);
+                if (File.Exists(path))
+                {
+                    if (tags.TryGetValue(url + "|etag", out var et)) req.Headers.TryAddWithoutValidation("If-None-Match", et);
+                    if (tags.TryGetValue(url + "|lm", out var lm)) req.Headers.TryAddWithoutValidation("If-Modified-Since", lm);
+                }
+                using var r = await http.SendAsync(req);
+                if (r.StatusCode == System.Net.HttpStatusCode.NotModified) { same.Add(Path.GetFileName(path)); continue; }
+                r.EnsureSuccessStatusCode();
+                var data = await r.Content.ReadAsByteArrayAsync();
                 if (data.Length < 1000) throw new InvalidDataException("file troppo corto");
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 await File.WriteAllBytesAsync(path + ".tmp", data);
                 File.Move(path + ".tmp", path, true);
+                if (r.Headers.ETag != null) tags[url + "|etag"] = r.Headers.ETag.ToString(); else tags.Remove(url + "|etag");
+                if (r.Content.Headers.LastModified is { } when) tags[url + "|lm"] = when.ToString("R"); else tags.Remove(url + "|lm");
                 done.Add(Path.GetFileName(path));
             }
             catch (Exception ex) { Diagnostics.Write("Aggiornamento " + url, ex); _w.Toast($"{Path.GetFileName(path)} non scaricato: {ErrorText.Of(ex)}"); }
         }
-        if (done.Count == 0) return;
+        try { Directory.CreateDirectory(Settings.ConfigDir); File.WriteAllText(tagsPath, System.Text.Json.JsonSerializer.Serialize(tags)); } catch { }
+        if (done.Count == 0) { if (same.Count > 0) _w.Toast("Già aggiornati: " + string.Join(", ", same)); return; }
         await Task.Run(LoadDatabases);
         _w.ReloadCty();
         _w.Toast("Aggiornati: " + string.Join(", ", done));

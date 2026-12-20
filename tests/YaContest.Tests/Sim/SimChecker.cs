@@ -392,7 +392,7 @@ public static class SimChecker
             if (a.RcvdRst != b.RcvdRst) why.Add("rst ricevuto " + b.RcvdRst);
             if (a.SentExch != b.SentExch) why.Add("scambio inviato " + b.SentExch);
             if (a.SentNr != b.SentNr) why.Add("progressivo " + b.SentNr);
-            var ea = a.RcvdExch.Reverse().SkipWhile(x => x.Length == 0).Reverse().ToArray();
+            var ea = Enumerable.Reverse(Enumerable.Reverse(a.RcvdExch).SkipWhile(x => x.Length == 0)).ToArray();
             if (!ea.SequenceEqual(b.RcvdExch)) why.Add($"ricevuto [{string.Join(" ", b.RcvdExch)}] ≠ [{string.Join(" ", a.RcvdExch)}]");
             if (why.Count == 0) continue;
             // RST ricevuto non in prima posizione: AdifReader lo rimette in testa (Adif.cs, RST_RCVD + SRX_STRING)

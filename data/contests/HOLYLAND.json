@@ -1,0 +1,87 @@
+{
+ "id": "HOLYLAND",
+ "name": "World Wide Holyland DX Contest",
+ "cabrillo": "HOLYLAND",
+ "sponsor": "IARC (Israel Amateur Radio Club)",
+ "rulesUrl": "https://www.iarc.org",
+ "rulesVersion": "DA VERIFICARE · iarc.org non è stato leggibile (pagina di verifica anti-bot che finisce in 404); definizione minima, punti e moltiplicatori da controllare sul regolamento",
+ "when": "terzo weekend completo di aprile, 24 ore da sabato 21:00 UTC (dai bollettini IARC)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "4X": {
+   "countries": [
+    "4X"
+   ]
+  }
+ },
+ "sent": {
+  "4X": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "4X": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "sq",
+    "kind": "text",
+    "label": "Quadrato Holyland"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "rcvd:sq",
+   "per": "bandmode",
+   "label": "Quadrato Holyland",
+   "when": {
+    "his": "4X"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "DA VERIFICARE: regolamento non letto. Dai bollettini IARC: tutti lavorano tutti (anche DX-DX dal 2023), ma i DX prendono più punti con 4X/4Z; le stazioni israeliane passano il loro quadrato Holyland (elenco sul sito IARC), le altre RST + progressivo; moltiplicatori i quadrati Holyland. Qui ogni QSO vale 1 punto e i quadrati contano per banda e modo: correggi punti, moltiplicatori e nome Cabrillo quando il regolamento sarà disponibile."
+}

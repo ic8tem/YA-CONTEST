@@ -1,0 +1,118 @@
+{
+ "id": "PACCDIGI",
+ "name": "Dutch PACCdigi Contest (RTTY e FT4/FT8)",
+ "cabrillo": "PACCDIGI",
+ "sponsor": "VERON",
+ "rulesUrl": "https://veron.nl/vereniging/commissies-en-werkgroepen/traffic-bureau/hf-contesten/paccdigi-rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 · nome Cabrillo DA VERIFICARE (non indicato dal regolamento né dalle pagine Logs/Software VERON)",
+ "when": "aprile (2026: 18 aprile 12:00 – 19 aprile 11:59 UTC); single-op max 18 ore, pause di almeno 1 ora",
+ "modes": [
+  "RTTY",
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandExactMode",
+ "stationTypes": {
+  "PA": {
+   "countries": [
+    "PA"
+   ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "PA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "PA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia PA",
+    "list": "pa_provinces"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "PA"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "provR",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia PA RTTY",
+   "when": {
+    "his": "PA&!MM",
+    "mode": [
+     "RTTY"
+    ]
+   },
+   "regex": "^(DR|FL|FR|GD|GR|LB|NB|NH|OV|UT|ZH|ZL)$"
+  },
+  {
+   "id": "provF",
+   "source": "rcvd:prov",
+   "per": "band",
+   "label": "Provincia PA FT4/FT8",
+   "when": {
+    "his": "PA&!MM",
+    "mode": [
+     "FT8",
+     "FT4"
+    ]
+   },
+   "regex": "^(DR|FL|FR|GD|GR|LB|NB|NH|OV|UT|ZH|ZL)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti, in RTTY e FT4/FT8 (FT4 e FT8 sono lo stesso modo). Scambio: PA RST + provincia (2 lettere, Stazione › Provincia); altri RST + progressivo da 001. Punti: QSO con stazione olandese 3, con gli altri 1. Una stazione vale una volta in RTTY e una in FT4/FT8 su ogni banda: il programma tratta FT4 e FT8 come modi distinti per i doppi, quindi un secondo QSO FT4 dopo uno FT8 con la stessa stazione e banda va considerato doppio a mano. Moltiplicatori: province PA per banda, una volta in RTTY e una in FT4/FT8 (max 24 per banda); i /MM olandesi non sono moltiplicatori. Punteggio: punti × moltiplicatori. Frequenze FT8 del contest 1843/3577/7077/14077/21077/28077, FT4 1840/3580/7080/14083/21080/28080 kHz. Vietati autospot, multi-answer/Fox-Hound, robot e SDR remoti. CATEGORY-MODE: DIGI (solo FTx), RTTY o MIX. Log Cabrillo sul sito PACCdigi o a paccdigi@veronmail.com entro una settimana (2026: 26 aprile)."
+}

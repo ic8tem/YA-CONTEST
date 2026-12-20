@@ -1,0 +1,60 @@
+{
+ "id": "MARCONIHF",
+ "name": "Marconi Memorial Contest HF CW",
+ "cabrillo": "MMC",
+ "sponsor": "ARI Fano",
+ "rulesUrl": "https://www.arifano.it/contest_marconi.html",
+ "rulesVersion": "30ª edizione 2026 · verificato sul regolamento ufficiale il 2026-12-20 · nome Cabrillo DA VERIFICARE (il regolamento chiede solo un Cabrillo standard)",
+ "when": "primo weekend di luglio, sab 14:00 – dom 13:59 UTC (2026: 4–5 luglio)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "Paese CQWW"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti, solo CW, chiamata CQ MMC. Scambio RST + progressivo. Ogni QSO 1 punto; moltiplicatori: paesi della lista CQ WW, una volta per banda. Punteggio: somma dei punti × somma dei moltiplicatori. Cluster ammesso, vietato l'autospot. Single band solo high power (nel log anche i QSO sulle altre bande); multi-op un solo TX. Log Cabrillo YOURCALL.LOG/.CBR su www.arifano.it/uplog.php entro 14 giorni; la categoria si sceglie al caricamento."
+}

@@ -1,0 +1,130 @@
+{
+ "id": "EUCW160",
+ "name": "EUCW 160m Contest (concours EUCW-UFT ON5ME)",
+ "cabrillo": "EUCW-160M",
+ "sponsor": "UFT per l'EUCW (European CW Association)",
+ "rulesUrl": "https://www.uft.net/activites-et-concours/concours-eucw-uft-on5me/",
+ "rulesVersion": "edizione 2027 · verificato sul regolamento ufficiale il 2026-12-20 (pagina UFT; eucw.org rimanda al concorso ON5ME dell'UFT; nome Cabrillo dall'esempio del regolamento)",
+ "when": "primo weekend intero di gennaio (secondo se il 1° gennaio è sabato o domenica): sab 20:00–23:00 e dom 04:00–07:00 UTC (2027: 2–3 gennaio)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "OFFICIAL": {
+   "callSuffixes": [
+    "DA0HSC",
+    "DF0ACW",
+    "DF0AGC",
+    "DK0AG",
+    "DK0HSC",
+    "DK0RTC",
+    "DL0CWG",
+    "DL0CWW",
+    "DL0DA",
+    "DL0HSC",
+    "DL0RTC",
+    "DL0XX",
+    "DL0YL",
+    "EA3HCC",
+    "F8UFT",
+    "EM0RSE",
+    "G4FOC",
+    "GX0IPX",
+    "HB9HC",
+    "MX5IPX",
+    "ON5CF"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "club",
+    "kind": "text",
+    "label": "Club",
+    "list": "eucw_clubs"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "N. socio / NM",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "OFFICIAL"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "clubSab",
+   "source": "rcvd:club",
+   "per": "contest",
+   "label": "Club EUCW sabato",
+   "when": {
+    "utc": "20:00-23:59"
+   },
+   "exclude": [
+    "NM"
+   ]
+  },
+  {
+   "id": "clubDom",
+   "source": "rcvd:club",
+   "per": "contest",
+   "label": "Club EUCW domenica",
+   "when": {
+    "utc": "04:00-07:00"
+   },
+   "exclude": [
+    "NM"
+   ]
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW (A1A), un operatore, 1810-1840 kHz. Scambio: soci di un club EUCW RST + nome + club + numero socio; altri RST + nome + NM. Scrivi il tuo 'NOME CLUB NUMERO' (es. ENZO INORC 123, o ENZO NM) in Stazione › Club e numero socio. Categorie A ≥150 W, B 5-150 W, C ≤5 W (soci EUCW), D non soci, E SWL. Punti: stesso paese DXCC 1, altro paese dello stesso continente 2, altro continente 5; stazioni ufficiali dei club EUCW (DA0HSC, DF0ACW, DL0DA, F8UFT, G4FOC, HB9HC, ON5CF...) 10. Moltiplicatori: club EUCW diversi lavorati ogni giorno (sabato e domenica contano separatamente). La stessa stazione si può collegare una volta il sabato e una la domenica: il programma segna come doppio il secondo QSO della domenica, che invece vale (punti da aggiungere a mano). Log Cabrillo (CONTEST: EUCW-160M, CLUB: sigla o NM) a commission-concours@uft.net entro 8 giorni; c'è anche il programma dedicato EUCW_160M dell'UFT."
+}

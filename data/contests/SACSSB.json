@@ -1,0 +1,151 @@
+{
+ "id": "SACSSB",
+ "name": "Scandinavian Activity Contest SSB",
+ "cabrillo": "SAC-SSB",
+ "sponsor": "NRAU (Nordic Radio Amateur Union)",
+ "rulesUrl": "https://www.sactest.net/blog/scandinavian-activity-contest-2026-rules/",
+ "rulesVersion": "2026 (aggiornamento 2026-08-20) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dal modello Cabrillo 3.0 di sactest.net)",
+ "when": "secondo weekend completo di ottobre, sab 12:00 – dom 11:59 UTC (2026: 10–11 ottobre)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SCAN": {
+   "countries": [
+    "JW",
+    "JW/b",
+    "JX",
+    "LA",
+    "OH",
+    "OH0",
+    "OJ0",
+    "OX",
+    "OY",
+    "OZ",
+    "SM",
+    "TF"
+   ]
+  },
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "SCAN",
+    "his": "SCAN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "SCAN",
+    "his": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "SCAN"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "!SCAN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "my": "EU"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "my": "SCAN",
+    "his": "!SCAN"
+   }
+  },
+  {
+   "id": "scan",
+   "source": "callArea",
+   "per": "band",
+   "label": "Area scandinava",
+   "when": {
+    "my": "!SCAN",
+    "his": "SCAN"
+   }
+  }
+ ],
+ "callAreaCountries": [
+  "JW",
+  "JW/b",
+  "JX",
+  "LA",
+  "OH",
+  "OH0",
+  "OJ0",
+  "OX",
+  "OY",
+  "OZ",
+  "SM",
+  "TF"
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Gli scandinavi (JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM, TF) lavorano i non scandinavi e viceversa; i QSO tra non scandinavi (e tra scandinavi) non valgono. Scambio RS(T) + progressivo da 001. Punti per i non scandinavi: europei 1 punto per QSO; extraeuropei 1 punto su 20/15/10 e 3 su 80/40. Per gli scandinavi: europei 2, extraeuropei 3. Moltiplicatori per banda: scandinavi i paesi DXCC; gli altri ogni cifra di prefisso (0-9) di ogni paese scandinavo (SI3/SK3/SM3/7S3/8S3 = SM3; senza cifra = area 0; con più cifre vale la prima). Attenzione: il programma prende la prima cifra del nominativo, quindi per 7S/8S (SM) e 5P/5Q (OZ) il moltiplicatore va corretto a mano (7S3A è SM3, non SM7). Russia e Bielorussia non possono partecipare. Single op un solo segnale; vietato l'autospot. Log Cabrillo (CATEGORY-OVERLAY ROOKIE/CLASSIC/TB-WIRES/WIRE-ONLY se serve) su sactest.net/robot entro 5 giorni. Esempio di scambio: 59 001."
+}

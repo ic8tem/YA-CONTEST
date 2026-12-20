@@ -1,0 +1,252 @@
+{
+ "id": "UKEIDXSSB",
+ "name": "UK/EI DX Contest SSB",
+ "cabrillo": "UKEIDX-SSB",
+ "sponsor": "UKEICC (UK & Ireland Contest Club)",
+ "rulesUrl": "https://www.ukeicc.com/dx-contest-rules.php",
+ "rulesVersion": "2026/2027 · verificato sul regolamento ufficiale il 2026-12-20 · nome Cabrillo UKEIDX-SSB da contestlogchecker (non scritto nel regolamento) DA VERIFICARE",
+ "when": "autunno, sab 12:00 – dom 12:00 UTC (2026: 31 ottobre – 1 novembre; 2027: 23–24 ottobre)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "UKEI": {
+   "countries": [
+    "G",
+    "GD",
+    "GI",
+    "GJ",
+    "GM",
+    "GM/s",
+    "GU",
+    "GW",
+    "EI"
+   ]
+  },
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "UKEI": [
+   "rst",
+   "serial",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "text:--"
+  ]
+ },
+ "rcvd": {
+  "UKEI": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "dist",
+    "kind": "text",
+    "label": "Distretto UK/EI",
+    "list": "ukei_districts"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "UKEI",
+    "his": "EU",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "UKEI",
+    "his": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "UKEI",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "my": "UKEI"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "EU",
+    "his": "UKEI",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "EU",
+    "his": "UKEI"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "EU",
+    "his": "EU",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "my": "EU",
+    "his": "EU"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "my": "EU",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "my": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "UKEI",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 8
+  },
+  {
+   "when": {
+    "his": "UKEI"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "his": "EU",
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "his": "EU"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "band": [
+     "80",
+     "40"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "my": "UKEI",
+    "utc": "01:00-04:59"
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "dist",
+   "source": "rcvd:dist",
+   "per": "band",
+   "label": "Distretto UK/EI",
+   "when": {
+    "his": "UKEI"
+   },
+   "regex": "^[A-Z]{2}$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC",
+   "when": {
+    "his": "!UKEI"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti. Scambio: RS(T) + progressivo da 1 (unico su tutte le bande); le stazioni UK/EI (G, GD, GI, GJ, GM, GU, GW, EI) aggiungono il codice di distretto di 2 lettere (155 codici: i 129 distretti RSGB + 26 contee irlandesi, elenco ukei_districts). Nel Cabrillo i DX mettono '--' al posto del distretto (il programma lo invia; nel ricevuto dei DX il '--' non viene scritto). Se l'altro non passa il numero si logga 0. Punti (80/40 m e, tra parentesi, 20/15/10 m): UK/EI con Europa (UK/EI compresi) 4 (2), con DX extraeuropei 8 (4), doppi tra 01:00 e 04:59 UTC; europei con UK/EI 4 (2), con Europa 2 (1), con DX 4 (2); extraeuropei con UK/EI 8 (4), con Europa 4 (2), con DX 2 (1). Moltiplicatori per banda: paesi DXCC esclusi quelli UK/EI + distretti UK/EI (i QSO con UK/EI valgono solo come distretto). Punteggio: punti × moltiplicatori. Vietato l'autospot. Log Cabrillo con frequenze al kHz sul robot UKEICC entro 24 ore. Russia e Bielorussia non possono partecipare (i QSO con loro valgono)."
+}

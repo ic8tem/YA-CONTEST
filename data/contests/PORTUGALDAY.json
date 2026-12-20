@@ -1,0 +1,124 @@
+{
+ "id": "PORTUGALDAY",
+ "name": "Portugal Day Contest",
+ "cabrillo": "PORTUGAL-DAY",
+ "sponsor": "REP (Rede dos Emissores Portugueses)",
+ "rulesUrl": "https://portugaldaycontest.rep.pt/rules_regras/Portugal_Day_Contest_EN.pdf",
+ "rulesVersion": "DA VERIFICARE · letto solo il PDF ufficiale con le date 2023; la pagina regole attuale (concursos.rep.pt) non si è aperta (protezione anti-bot) e il nome Cabrillo non è indicato",
+ "when": "secondo weekend di giugno (intorno al 10 giugno), sab 12:00 – dom 11:59 UTC",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "CT": {
+   "countries": [
+    "CT",
+    "CT3",
+    "CU"
+   ]
+  }
+ },
+ "sent": {
+  "CT": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "CT": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dist",
+    "kind": "text",
+    "label": "Distretto/concelho",
+    "list": "pt_districts"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "CT",
+    "his": "CT"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "my": "CT"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "CT"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dist",
+   "source": "rcvd:dist",
+   "per": "band",
+   "label": "Distretto CT",
+   "when": {
+    "his": "CT"
+   },
+   "regex": "^[A-Z]{2,3}$",
+   "bandWeight": {
+    "*": 5
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tutti lavorano tutti. Scambio: stazioni portoghesi (CT, CT3 Madeira, CU Azzorre) RST + sigla del distretto (o del concelho per Madeira e Azzorre; scrivila in Stazione › Sezione; elenco pt_districts); altri RST + progressivo da 001. Punti: DX con CT 10, CT con DX 1, CT con CT 5, DX con DX stesso continente 1, altro continente 2. Moltiplicatori per banda, indipendentemente dal modo: ogni distretto/concelho vale 5 punti moltiplicatore, ogni paese DXCC 1 (il regolamento non dice se CT/CT3/CU contano anche come DXCC: qui sì). Punteggio: punti × somma dei punti moltiplicatore. Log Cabrillo a rep-concursos@rep.pt entro il 30 giugno, nominativo nell'oggetto."
+}

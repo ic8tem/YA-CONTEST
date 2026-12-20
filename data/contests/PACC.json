@@ -1,0 +1,123 @@
+{
+ "id": "PACC",
+ "name": "Dutch PACC Contest",
+ "cabrillo": "PACC",
+ "sponsor": "VERON (Vereniging voor Experimenteel Radio Onderzoek in Nederland)",
+ "rulesUrl": "https://veron.nl/wp-content/uploads/2025/12/PACC_2026_rules_eng.pdf",
+ "rulesVersion": "71ª edizione 2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo PACC dall'esempio Cabrillo 3.0 sul sito VERON)",
+ "when": "secondo weekend completo di febbraio, sab 12:00 – dom 12:00 UTC (2026: 14–15 febbraio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "PA": {
+   "countries": [
+    "PA"
+   ]
+  }
+ },
+ "sent": {
+  "PA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "PA": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia PA",
+    "list": "pa_provinces"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "PA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "PA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "bandmode",
+   "label": "Provincia PA",
+   "when": {
+    "my": "!PA",
+    "his": "PA"
+   },
+   "regex": "^(DR|FL|FR|GD|GR|LB|NB|NH|OV|UT|ZH|ZL)$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxccCallArea",
+   "per": "bandmode",
+   "label": "DXCC/area",
+   "when": {
+    "my": "PA"
+   }
+  }
+ ],
+ "callAreaCountries": [
+  "UA9",
+  "CE",
+  "JA",
+  "LU",
+  "PY",
+  "VE",
+  "K",
+  "VK",
+  "ZS",
+  "ZL"
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Gli stranieri lavorano solo stazioni olandesi; gli olandesi lavorano tutti. Scambio: PA RS(T) + provincia (DR FL FR GD GR LB NB NH OV UT ZH ZL; scrivila in Stazione › Provincia); altri RS(T) + progressivo da 001. Ogni QSO valido 1 punto; nelle categorie MIXED la stessa stazione vale una volta per modo su ogni banda. Moltiplicatori per banda e per modo: stranieri le 12 province; olandesi i paesi DXCC (PA compreso) ma per UA9 (Russia asiatica: UA8/UA9/UA0), CE, JA, LU, PY, VE, W, VK, ZS e ZL ogni area di chiamata. Non gestito dal programma: VO1/VY1/VO2/VY2/VY0 sono aree distinte da VE1/VE2 (qui contano come VE1/VE2) e una chiamata reciproca senza cifra (LU/G3XYZ) vale area 0. Punteggio: punti × moltiplicatori. Log Cabrillo (colonne come CQ WW) con indirizzo postale completo nell'intestazione; i PA mettono il numero della divisione VERON in CLUB:. Upload sul sito VERON entro 5 giorni (2026: 20 febbraio 23:59 UTC). Non cancellare i doppi."
+}

@@ -1,0 +1,110 @@
+{
+ "id": "EAQRP",
+ "name": "Concurso EA-QRP CW",
+ "cabrillo": "EA-QRP",
+ "sponsor": "EA-QRP Club",
+ "rulesUrl": "https://www.eaqrp.com/index.php/2-uncategorised/312-concurso-eaqrp-cw-2026",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 · nome Cabrillo DA VERIFICARE (il regolamento accetta qualsiasi formato)",
+ "when": "terzo weekend di aprile (2026: 18–19 aprile), sab 17:00–23:00 e dom 07:00–12:00 UTC a fasce per banda",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "QRPP": {
+   "field": "cat",
+   "regex": "^A"
+  },
+  "HB": {
+   "field": "cat",
+   "regex": "^C"
+  },
+  "VET": {
+   "field": "cat",
+   "regex": "^D"
+  },
+  "SOCIO": {
+   "field": "cat",
+   "regex": "M$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "cat",
+    "kind": "text",
+    "label": "Cat.(+M)"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "HB"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "his": "QRPP|VET"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "sameContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 4
+  }
+ ],
+ "mults": [
+  {
+   "id": "socio",
+   "source": "call",
+   "per": "band",
+   "label": "Soci EA-QRP",
+   "when": {
+    "his": "SOCIO"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Concorso QRP (max 5 W, categoria A QRPp max 1 W), chiamata 'Test EAQRP' senza /QRP. Scambio: RST + lettera di categoria (A QRPp <1 W, B QRP 1-5 W, C autocostruito, D apparato di oltre 30 anni) + M se socio EA-QRP: scrivi la tua (es. B o BM) in Stazione › Club e numero socio. Punti: stesso paese 1, stesso continente 2, altro continente 4; stazioni QRPp e 'veterani' 5, autocostruite 10 ovunque si trovino. Moltiplicatori per banda: ogni socio EA-QRP e ogni paese DXCC. EA6, EA8 ed EA9 valgono come EA sia per i punti sia per i moltiplicatori: il programma li conta come paesi distinti, correggi a mano. Orari per banda (QSO validi solo in queste fasce, non controllate dal programma): sab 17-18 10 m, 18-19 15 m, 19-20 20 m, 20-21 40 m, 21-23 80 m; dom 07-09 40 m, 09-10 20 m, 10-11 15 m, 11-12 10 m. Log in qualsiasi formato, con punteggio dichiarato, a concursos@eaqrp.com entro 30 giorni."
+}

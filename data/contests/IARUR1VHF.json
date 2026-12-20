@@ -4,7 +4,7 @@
  "cabrillo": "IARU-R1-VHF",
  "sponsor": "IARU R1",
  "rulesUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf",
- "rulesVersion": "VHF Handbook 10.03 · verificato sul regolamento ufficiale il 2026-12-19",
+ "rulesVersion": "VHF Handbook 10.03 (regole GC 2023, pp. 66-71) · riverificato sul regolamento ufficiale il 2026-12-20",
  "when": "50 MHz 3° sab. giugno, 70 MHz 3° sab. luglio, 145 MHz 1° sab. settembre, UHF 1° sab. ottobre, 14:00–14:00Z",
  "modes": [
   "CW",
@@ -54,6 +54,6 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Progressivo da 001 su ogni banda; un file EDI per banda.",
+ "notes": "Regole comuni IARU R1 per i contest 50 MHz (3° sabato di giugno), 70 MHz (3° sabato di luglio), 145 MHz (1° sabato di settembre) e UHF/microonde (1° sabato di ottobre), dalle 14:00 UTC di sabato alle 14:00 UTC di domenica. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore completo di 6 caratteri (59003 JO20DB). Ogni stazione una volta per banda; QSO via ripetitore o EME non validi. Punti: 1 per km (distanza tra i centri dei locatori, fattore 111,2 km/grado, troncata + 1); nessun moltiplicatore, punteggio = somma dei km. Modi: A1A (CW), J3E (SSB) e F3E (FM); a 50 e 70 MHz solo CW/SSB (l'FM vale solo da 145 MHz in su: il programma non lo controlla). Gli MGM (FT8...) hanno contest separati a 50 e 70 MHz (definizione IARUR1MGM). A 50 MHz per i QSO fuori dalla Regione 1 il locatore ricevuto può essere di 4 caratteri (si aggiunge MM). Gruppo millimetrico (oltre 10 GHz): km × 1 a 24 GHz, 2 a 47, 3 a 76, 4 a 122, 8 a 134, 10 a 245 GHz. Sezioni: SO, MO, 6H (al massimo 6 ore in due periodi, pausa >2 ore); a 145 e 435 MHz anche SO-LP/MO-LP (≤100 W, una sola antenna). Cluster e ON4KST ammessi; autospot solo quando si inizia su una nuova frequenza e poi non più di uno ogni 10 minuti. Un file EDI per banda (PCall, PWWLo, PSect, PBand, RCall/MOpe, RHBBS, SPowe, SAnte) entro il primo mercoledì dopo il contest alle 23:59:59 UTC; di solito tramite il VHF manager nazionale o il robot IARU R1.",
  "dupe": "band"
 }

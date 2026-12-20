@@ -1,0 +1,89 @@
+{
+ "id": "TRCDXTRC",
+ "name": "TRC DX Contest – soci TRC",
+ "cabrillo": "TRC-DX",
+ "sponsor": "Thracian Rose Club (LZ)",
+ "rulesUrl": "https://trcdx.org/rules-trc-dx/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dall'intestazione d'esempio del regolamento)",
+ "when": "primo weekend completo di ottobre (2026: 3–4 ottobre), sab 06:00 – dom 18:00 UTC; single-op max 24 ore su 36, pause di almeno 60 minuti",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "TRC": {
+   "field": "nr",
+   "regex": "TRC$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "text:TRC"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr (+TRC)"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "TRC"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "bandmode",
+   "label": "DXCC"
+  },
+  {
+   "id": "trc",
+   "source": "dxcc",
+   "per": "bandmode",
+   "label": "DXCC TRC",
+   "when": {
+    "his": "TRC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Versione per i SOCI del Thracian Rose Club (per i non soci usa la definizione senza 'soci TRC'). Scambio: RS(T) + progressivo; i soci TRC aggiungono TRC attaccato al numero (599 001TRC): scrivi il numero ricevuto così com'è (es. 012TRC). Nel Cabrillo TRC va attaccato al numero senza spazio: il programma lo stampa separato ('001 TRC'), quindi correggi il file prima dell'invio e aggiungi CATEGORY-OVERLAY: TRC. Punti: QSO con stazione TRC 10 (tra soci TRC 1); altro continente 2; stesso continente (anche stesso paese) 1. Ogni stazione una volta in CW e una in SSB su ogni banda. Moltiplicatori per banda e modo: paesi DXCC, più i paesi DXCC dei soci TRC lavorati (moltiplicatore separato). Punteggio: punti × (DXCC + DXCC TRC). Log Cabrillo su trcdx.org/upload-logs entro 7 giorni."
+}

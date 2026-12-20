@@ -1,0 +1,72 @@
+{
+ "id": "MCQPD",
+ "name": "Marconi Club ARI Loano QSO Party Day",
+ "cabrillo": "MCD-QSO-PARTY",
+ "sponsor": "Marconi Club A.R.I. Loano",
+ "rulesUrl": "https://www.marconiclub.it/it/contest/qso-party-day/rules-qso-party-day",
+ "rulesVersion": "9ª edizione (2027) · verificato sul regolamento ufficiale il 2026-12-20 (pagina ufficiale marconiclub.it) · nome Cabrillo DA VERIFICARE (TR4W usa MCD-QSO-PARTY)",
+ "when": "primi giorni di gennaio, 07:00 – 21:00 UTC (2027: sabato 2 gennaio)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MC": {
+   "field": "nr",
+   "regex": "^MC[0-9]+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "MC socio / Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MC"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "mc",
+   "source": "call",
+   "per": "band",
+   "label": "Soci Marconi Club",
+   "when": {
+    "his": "MC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: soci del Marconi Club RST + MC e numero di socio senza spazio (599 MC123: scrivilo in Stazione › Club e numero socio); non soci RST + progressivo da 001 (lascia vuoto il campo socio). Punti: QSO con soci MC 5, con indipendenti 1; ogni stazione una volta per banda. Moltiplicatori: ogni socio MC lavorato, su ciascuna banda. Punteggio: punti × moltiplicatori. Chiamata CQ MCD. Log Cabrillo sul portale www.marconiclub.it entro il 7 gennaio 2027 (QSO senza tutti i campi = checklog). Due classifiche: soci MC e indipendenti."
+}

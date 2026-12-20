@@ -1,0 +1,72 @@
+{
+ "id": "MCSLOWCW",
+ "name": "Marconi Club ARI Loano Slow CW QSO Party",
+ "cabrillo": "MC-SLOW-CW",
+ "sponsor": "Marconi Club A.R.I. Loano",
+ "rulesUrl": "https://www.marconiclub.it/it/contest/slow-cw-qso-party/rules-slow-cw-qso-party",
+ "rulesVersion": "3ª edizione (2027) · verificato sul regolamento ufficiale il 2026-12-20 (pagina ufficiale marconiclub.it) · nome Cabrillo DA VERIFICARE",
+ "when": "inizio febbraio, domenica 13:00 – 23:00 UTC (2027: 7 febbraio)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MC": {
+   "field": "nr",
+   "regex": "^MC[0-9]+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "MC socio / Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MC"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "mc",
+   "source": "call",
+   "per": "band",
+   "label": "Soci Marconi Club",
+   "when": {
+    "his": "MC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: soci del Marconi Club RST + MC e numero di socio senza spazio (599 MC123: scrivilo in Stazione › Club e numero socio); non soci RST + progressivo da 001 (lascia vuoto il campo socio). Punti: QSO con soci MC 5, con indipendenti 1; ogni stazione una volta per banda. Moltiplicatori: ogni socio MC lavorato, su ciascuna banda. Punteggio: punti × moltiplicatori. Chiamata CQ MCS TEST. Velocità massima 15 WPM (anche gli Old Hand si adeguano ai Novice); frequenze consigliate 3540-3550, 7028-7038, 14040-14050 kHz. Categorie N (Novice) e OH (Old Hand), da indicare nel log. Il regolamento 2027 al punto 10 dà punti × moltiplicatori, al punto 13 la sola somma dei punti: qui si usa punti × moltiplicatori. La copia REF del regolamento 2025 dava 3 punti ai soci MC (non 5) e limite 12 WPM. Log Cabrillo solo dal sito www.marconiclub.it entro 5 giorni (2027: 12 febbraio 23:59 UTC)."
+}

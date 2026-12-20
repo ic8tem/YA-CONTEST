@@ -1,0 +1,124 @@
+{
+ "id": "UFTQRP",
+ "name": "Concours QRP-UFT (UFT QRP Contest)",
+ "cabrillo": "UFT-QRP",
+ "sponsor": "UFT (Union Française des Télégraphistes)",
+ "rulesUrl": "https://www.uft.net/activites-et-concours/concours-qrp-uft/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dall'esempio del regolamento)",
+ "when": "sabato dell'ultimo weekend di giugno, 06:00–09:00 e 14:00–17:00 UTC (2026: 27 giugno)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "QRP": {
+   "callSuffixes": [
+    "/QRP"
+   ],
+   "field": "pw",
+   "regex": "^QRP$"
+  },
+  "UFT": {
+   "field": "nr",
+   "regex": "^[0-9]+$"
+  },
+  "F8UFT": {
+   "callSuffixes": [
+    "F8UFT"
+   ]
+  }
+ },
+ "sent": {
+  "QRP": [
+   "rst",
+   "text:QRP",
+   "member"
+  ],
+  "*": [
+   "rst",
+   "text:QRO",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "pw",
+    "kind": "text",
+    "label": "QRP/QRO"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "N. UFT / NM"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "F8UFT"
+   },
+   "points": 20
+  },
+  {
+   "when": {
+    "my": "QRP",
+    "his": "QRP"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "my": "QRP"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "QRP"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "pointFactors": [
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "uft",
+   "source": "call",
+   "per": "band",
+   "label": "Soci UFT",
+   "when": {
+    "his": "UFT|F8UFT"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo CW, un operatore. Le stazioni QRP (max 5 W) firmano /QRP: per essere considerato QRP dal programma usa il nominativo con /QRP in Stazione. Scambio: RST + QRP o QRO + numero socio UFT (o NM per i non soci; scrivilo in Stazione › Club e numero socio, altrimenti il programma passa il progressivo). Punti: QRO-QRO 0, QRP-QRO 5, QRP-QRP 10, con F8UFT 20; QSO con un altro continente × 2. Moltiplicatori: ogni socio UFT (o simpatizzante) lavorato e F8UFT, per banda. Punteggio: punti × moltiplicatori. Frequenze 3540-3570, 7010-7035, 14030-14060, 21030-21060, 28030-28060 kHz. Log Cabrillo (CONTEST: UFT-QRP, CLUB: UFT o NM) a commission-concours@uft.net entro 8 giorni."
+}

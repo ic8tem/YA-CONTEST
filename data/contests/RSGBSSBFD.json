@@ -91,5 +91,71 @@
    "per": "band"
   }
  ],
- "notes": "Regolamento ufficiale RSGB Field Day 2026 (CW NFD 6–7 giugno 15:00–15:00 UTC su 160–10 m; SSB FD 5–6 settembre 13:00–13:00 UTC su 80–10 m). Scambio RS(T) + progressivo unico per tutte le bande. Ogni stazione una volta per banda. Stazioni portatili (/P; nominativo con /P obbligatorio): 4 punti con portatili o mobili (/P, /M) europee (UK&CD comprese), 6 fuori Europa; 2 con stazioni fisse europee, 3 fuori Europa. Stazioni fisse (nominativo senza /P o /M): punti solo con portatili e mobili (4 Europa, 6 fuori Europa), ma qualunque stazione vale come moltiplicatore. Moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Log Cabrillo entro 5 giorni. Errori: perdita di altri 2 punti. RSGB (annuncio del 4 marzo 2022, nel regolamento 2026): i log delle stazioni della Federazione Russa e della Bielorussia sono trattati come check log; i QSO con loro restano validi per gli altri."
+ "notes": "Regolamento ufficiale RSGB Field Day 2026 (CW NFD 6–7 giugno 15:00–15:00 UTC su 160–10 m; SSB FD 5–6 settembre 13:00–13:00 UTC su 80–10 m). Scambio RS(T) + progressivo unico per tutte le bande. Ogni stazione una volta per banda. Stazioni portatili (/P; nominativo con /P obbligatorio): 4 punti con portatili o mobili (/P, /M) europee (UK&CD comprese), 6 fuori Europa; 2 con stazioni fisse europee, 3 fuori Europa. Stazioni fisse (nominativo senza /P o /M): punti solo con portatili e mobili (4 Europa, 6 fuori Europa), ma qualunque stazione vale come moltiplicatore. Moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Log Cabrillo entro 5 giorni. Errori: perdita di altri 2 punti. RSGB (annuncio del 4 marzo 2022, nel regolamento 2026): i log delle stazioni della Federazione Russa e della Bielorussia sono trattati come check log; i QSO con loro restano validi per gli altri.",
+ "rules": {
+  "source": "RSGB Field Day 2026 (CW NFD e SSB FD), https://www.rsgbcc.org/hf/rules/2026/rnfd.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "QRP-UNASSISTED-PORTABLE",
+    "label": "QRP portatile non assistito (5 W)",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 5,
+    "notes": "Un solo ricetrasmettitore; una sola antenna (verticale, dipolo o loop a elemento singolo), al massimo due sostegni alti non più di 15 m; non più di due ricevitori, niente ricezione durante la trasmissione.",
+    "mode": "SSB"
+   },
+   {
+    "id": "QRP-GOTA",
+    "label": "QRP Get on the Air, energia rinnovabile, portatile non assistito (5 W, max 6 ore)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 5,
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Alimentazione da batterie o fonte rinnovabile; una sola antenna a elemento singolo, al massimo due sostegni alti non più di 15 m.",
+    "mode": "SSB"
+   },
+   {
+    "id": "LP-UNASSISTED-PORTABLE",
+    "label": "Bassa potenza portatile non assistito (100 W)",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 100,
+    "notes": "Un solo ricetrasmettitore; una sola antenna a elemento singolo, al massimo due sostegni alti non più di 15 m; non più di due ricevitori, niente ricezione durante la trasmissione.",
+    "mode": "SSB"
+   },
+   {
+    "id": "HP-ASSISTED-PORTABLE",
+    "label": "Alta potenza portatile assistito (solo SSB FD)",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "notes": "Potenza massima della licenza; nessun limite di apparati, antenne o assistenza.",
+    "mode": "SSB"
+   },
+   {
+    "id": "FIXED",
+    "label": "Stazione fissa (singolo operatore)",
+    "operator": "SINGLE-OP",
+    "notes": "Nessun limite di apparati, potenza, antenne o assistenza. Punti solo con stazioni portatili, moltiplicatori con tutti. Più operatori = check log.",
+    "mode": "SSB"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Entro 5 giorni dalla fine. I portatili singolo operatore lo indicano al caricamento. Errori: perdita di 2 punti in più. Le portatili firmano /P; niente nominativi GB o prefissi speciali."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

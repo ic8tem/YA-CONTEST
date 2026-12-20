@@ -134,5 +134,142 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 3 lettere (NH), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo; 80–10 m senza WARC. Fuori NH: moltiplicatori le 10 contee per banda (massimo 50). Stazioni NH: contee, stati, province e fino a 10 DXCC, una volta sola (tetto dei DXCC non modellato). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori NH non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili che cambiano contea. Log su w1wqm.org entro il 1° ottobre (N1MM+ preferito). Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea a 3 lettere (NH), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW; ogni stazione una volta per banda e modo; 80–10 m senza WARC. Fuori NH: moltiplicatori le 10 contee per banda (massimo 50). Stazioni NH: contee, stati, province e fino a 10 DXCC, una volta sola (tetto dei DXCC non modellato). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori NH non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili che cambiano contea. Log su w1wqm.org entro il 1° ottobre (N1MM+ preferito). Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "New Hampshire QSO Party Rules 2026 (PDF), https://w1wqm.org/wp-content/uploads/2026/08/NHQP_Rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "NHQP: le stazioni fuori dal New Hampshire collegano le stazioni del New Hampshire"
+   },
+   {
+    "when": {
+     "utc": "04:00-11:59"
+    },
+    "reason": "NHQP: pausa tra i due periodi (04:00–11:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 22
+  },
+  "categories": [
+   {
+    "id": "FIX-SO-HP",
+    "label": "Fissa (stazione di casa): singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "FIX-SO-LP",
+    "label": "Fissa (stazione di casa): singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "FIX-SO-QRP",
+    "label": "Fissa (stazione di casa): singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "FIX-MS",
+    "label": "Fissa (stazione di casa): multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Qualunque potenza. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "FIX-MM",
+    "label": "Fissa (stazione di casa): multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "MOB-SO-HP",
+    "label": "Mobile: singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Da veicolo, in movimento o fermo, antenne sul veicolo; una o più contee. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "MOB-SO-LP",
+    "label": "Mobile: singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Da veicolo, in movimento o fermo, antenne sul veicolo; una o più contee. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "MOB-SO-QRP",
+    "label": "Mobile: singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Da veicolo, in movimento o fermo, antenne sul veicolo; una o più contee. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "MOB-MS",
+    "label": "Mobile: multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Da veicolo, in movimento o fermo, antenne sul veicolo; una o più contee. Qualunque potenza. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "PORT-SO-HP",
+    "label": "Portatile: singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Stazione temporanea tipo POTA, antenne montate per il contest, non da casa; una o più contee. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "PORT-SO-LP",
+    "label": "Portatile: singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Stazione temporanea tipo POTA, antenne montate per il contest, non da casa; una o più contee. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "PORT-SO-QRP",
+    "label": "Portatile: singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Stazione temporanea tipo POTA, antenne montate per il contest, non da casa; una o più contee. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   },
+   {
+    "id": "PORT-MS",
+    "label": "Portatile: multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Stazione temporanea tipo POTA, antenne montate per il contest, non da casa; una o più contee. Qualunque potenza. Spotting e self-spotting ammessi in tutte le categorie. Potenza: alta oltre 150 W fino al limite legale, bassa 150 W, QRP 5 W."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://w1wqm.org/submit-log.php",
+   "deadlineDays": 11,
+   "format": "cabrillo",
+   "notes": "Entro il 1° ottobre (11 giorni nel 2026). Il regolamento consiglia N1MM+; i punteggi di altri programmi possono essere rivisti."
+  }
+ }
 }

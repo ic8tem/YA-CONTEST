@@ -23,6 +23,12 @@
   "SMIRK": {
    "field": "nr",
    "regex": "^\\d+$"
+  },
+  "USVE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
   }
  },
  "sent": {
@@ -70,5 +76,59 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Solo 50 MHz, aperto a tutti. Scambio: quadrato a 4 caratteri più il numero SMIRK per i soci (il tuo in \"Club e numero socio\"). Ogni stazione una volta in fonia (qualsiasi modo voce), una in CW e una in digitale. Punti: 2 con chi passa un numero SMIRK, 1 senza. Moltiplicatori: quadrati diversi, una sola volta nel contest. Punteggio = punti × quadrati. Classi: Phone/CW, Digital o Mixed; singolo operatore, una radio, niente stazioni remote, ricevitori SDR in rete né ripetitori. Log con foglio riepilogativo obbligatorio (senza è squalifica) a smirk@currently.com o per posta entro un mese (2026: 20 luglio). Il regolamento non prevede il Cabrillo né un nome ufficiale (log ADIF per uso personale)."
+ "notes": "Solo 50 MHz, aperto a tutti. Scambio: quadrato a 4 caratteri più il numero SMIRK per i soci (il tuo in \"Club e numero socio\"). Ogni stazione una volta in fonia (qualsiasi modo voce), una in CW e una in digitale. Punti: 2 con chi passa un numero SMIRK, 1 senza. Moltiplicatori: quadrati diversi, una sola volta nel contest. Punteggio = punti × quadrati. Classi: Phone/CW, Digital o Mixed; singolo operatore, una radio, niente stazioni remote, ricevitori SDR in rete né ripetitori. Log con foglio riepilogativo obbligatorio (senza è squalifica) a smirk@currently.com o per posta entro un mese (2026: 20 luglio). Il regolamento non prevede il Cabrillo né un nome ufficiale (log ADIF per uso personale).",
+ "rules": {
+  "source": "SMIRK Contest 2026 (20–21 giugno 2026), http://www.smirk.info/SMIRKContestRules2026.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48
+  },
+  "categories": [
+   {
+    "id": "PHONE-CW",
+    "label": "Fonia/CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "6M",
+    "notes": "Singolo operatore, una radio; vietate stazioni remote, ricevitori SDR e QSO via ripetitore. Le stazioni USA (aree 0–9) e del Canada meridionale non usano la finestra DX 50,100–50,125 MHz se non per lavorare stazioni estere."
+   },
+   {
+    "id": "DIGITAL",
+    "label": "Digitale",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "6M",
+    "mode": "DIGI",
+    "notes": "Singolo operatore, una radio; vietate stazioni remote, ricevitori SDR e QSO via ripetitore. Le stazioni USA (aree 0–9) e del Canada meridionale non usano la finestra DX 50,100–50,125 MHz se non per lavorare stazioni estere."
+   },
+   {
+    "id": "MIXED",
+    "label": "Misto fonia/CW e digitale",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "6M",
+    "mode": "MIXED",
+    "notes": "Singolo operatore, una radio; vietate stazioni remote, ricevitori SDR e QSO via ripetitore. Le stazioni USA (aree 0–9) e del Canada meridionale non usano la finestra DX 50,100–50,125 MHz se non per lavorare stazioni estere."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "smirk@currently.com",
+   "deadlineDays": 29,
+   "format": "other",
+   "notes": "2026: ricevuti entro il 20 luglio (anche per posta a SMIRK c/o Sun City ARC K5WPH, El Paso, TX). Foglio riepilogativo obbligatorio: senza è squalifica. Il log deve indicare la località."
+  },
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50125,
+    "forbidden": true,
+    "when": {
+     "my": "USVE",
+     "his": "USVE"
+    },
+    "reason": "SMIRK: finestra DX 50,100–50,125 MHz da non usare tra stazioni USA (aree 0–9) e del Canada meridionale (KH6, KL7, VE8, VO contano come estere)"
+   }
+  ]
+ }
 }

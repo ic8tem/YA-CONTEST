@@ -84,5 +84,48 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "QRP: massimo 5 W in CW e 10 W in SSB. Scambio: RST, stato/provincia/paese e numero Skeeter (le stazioni Skeeter, numero chiesto a w2ljqrp@gmail.com) oppure la potenza (gli altri): metti numero o potenza (es. 5W) in \"Club e numero socio\". Punti: 3 con una stazione Skeeter (numero ricevuto), 2 con una stazione QRP non Skeeter (potenza ricevuta ≤ 5 W, scritta con la W: 5W, 500MW), 1 con le stazioni QRO. Stessa stazione su più bande; stati/province/paesi una sola volta come moltiplicatori. Punteggio = punti × moltiplicatori × moltiplicatore di classe (×1 casa commerciale, ×2 casa autocostruito/kit, ×3 portatile commerciale, ×4 portatile autocostruito/kit) + 1000 punti \"Blackjack\" se le cifre di area dei nominativi lavorati (0 = 10) sommano esattamente 21: classe e bonus non sono calcolati dal programma. Il regolamento non dice se la stessa stazione vale di nuovo in un altro modo sulla stessa banda: il programma la considera doppia. Si invia solo un riepilogo per email entro 14 giorni (niente ADIF o Cabrillo)."
+ "notes": "QRP: massimo 5 W in CW e 10 W in SSB. Scambio: RST, stato/provincia/paese e numero Skeeter (le stazioni Skeeter, numero chiesto a w2ljqrp@gmail.com) oppure la potenza (gli altri): metti numero o potenza (es. 5W) in \"Club e numero socio\". Punti: 3 con una stazione Skeeter (numero ricevuto), 2 con una stazione QRP non Skeeter (potenza ricevuta ≤ 5 W, scritta con la W: 5W, 500MW), 1 con le stazioni QRO. Stessa stazione su più bande; stati/province/paesi una sola volta come moltiplicatori. Punteggio = punti × moltiplicatori × moltiplicatore di classe (×1 casa commerciale, ×2 casa autocostruito/kit, ×3 portatile commerciale, ×4 portatile autocostruito/kit) + 1000 punti \"Blackjack\" se le cifre di area dei nominativi lavorati (0 = 10) sommano esattamente 21: classe e bonus non sono calcolati dal programma. Il regolamento non dice se la stessa stazione vale di nuovo in un altro modo sulla stessa banda: il programma la considera doppia. Si invia solo un riepilogo per email entro 14 giorni (niente ADIF o Cabrillo).",
+ "rules": {
+  "source": "NJQRP Skeeter Hunt, regole della 14ª edizione (17 agosto 2025: la pagina ufficiale non riporta ancora l'edizione 2026), https://www.qsl.net/w2lj/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "CW",
+    "label": "Solo CW (max 5 W)",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Moltiplicatore di classe: X1 casa con apparato commerciale, X2 casa autocostruito/kit, X3 portatile commerciale, X4 portatile autocostruito/kit (i portatili senza antenne permanenti né rete elettrica)."
+   },
+   {
+    "id": "SSB",
+    "label": "Solo SSB (max 10 W)",
+    "mode": "SSB",
+    "powerMaxW": 10,
+    "notes": "Moltiplicatore di classe: X1 casa con apparato commerciale, X2 casa autocostruito/kit, X3 portatile commerciale, X4 portatile autocostruito/kit (i portatili senza antenne permanenti né rete elettrica)."
+   },
+   {
+    "id": "MIXED",
+    "label": "Misto CW e SSB (max 5 W in CW, 10 W in SSB)",
+    "mode": "MIXED",
+    "powerMaxW": 10,
+    "notes": "In CW al massimo 5 W. Moltiplicatore di classe: X1 casa con apparato commerciale, X2 casa autocostruito/kit, X3 portatile commerciale, X4 portatile autocostruito/kit (i portatili senza antenne permanenti né rete elettrica)."
+   },
+   {
+    "id": "MULTI-OP",
+    "label": "Multi-operatore (classe separata)",
+    "operator": "MULTI-OP",
+    "notes": "Indicare nel riepilogo i nominativi di tutti gli operatori."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "w2ljqrp@gmail.com",
+   "deadlineDays": 14,
+   "format": "other",
+   "notes": "Solo un riepilogo (categoria, classe, QSO Skeeter / QRP / QRO, S/P/C, nominativi per il bonus Blackjack); niente ADIF, Cabrillo o file N1MM. Autospot ammesso (QRPSPOTS, citando Skeeter Hunt)."
+  }
+ }
 }

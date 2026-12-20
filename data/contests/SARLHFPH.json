@@ -120,5 +120,95 @@
  ],
  "score": "pointsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Solo 80, 40 e 20 m. RS(T) + progressivo da 001; Punti: 1 per QSO, +2 per ogni area di chiamata su ogni banda, +2 per ogni stazione lavorata su tutte e tre le bande. Aree: 1–6 = ZS/ZR/ZU1–6, 7 = V5, 8 = 3DA 7P 7Q 9J C9 A2 D2 Z2 ZD7 ZD9 ZS7 ZS8 FR 3B8 5R FH D6, 9 = resto del mondo (l'Italia è area 9). LIMITI: il bonus +2 per la stessa stazione su tutte e tre le bande NON è calcolato (aggiungilo a mano); l'area 9 è contata per continente (se lavori stazioni area 9 di continenti diversi sulla stessa banda il bonus risulta in eccesso); ZS7 (Antartide) e ZS9 non sono riconosciuti come area. Categorie: SO o MO, singola banda o tutte, overlay YL e Youth. Log Excel (foglio su contest.sarl.org.za) o Cabrillo secondo lo standard SARL (CONTEST: SARL-HF-PH, modo PH, CLUB e CATEGORY-OVERLAY facoltativi). Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti."
+ "notes": "Solo 80, 40 e 20 m. RS(T) + progressivo da 001; Punti: 1 per QSO, +2 per ogni area di chiamata su ogni banda, +2 per ogni stazione lavorata su tutte e tre le bande. Aree: 1–6 = ZS/ZR/ZU1–6, 7 = V5, 8 = 3DA 7P 7Q 9J C9 A2 D2 Z2 ZD7 ZD9 ZS7 ZS8 FR 3B8 5R FH D6, 9 = resto del mondo (l'Italia è area 9). LIMITI: il bonus +2 per la stessa stazione su tutte e tre le bande NON è calcolato (aggiungilo a mano); l'area 9 è contata per continente (se lavori stazioni area 9 di continenti diversi sulla stessa banda il bonus risulta in eccesso); ZS7 (Antartide) e ZS9 non sono riconosciuti come area. Categorie: SO o MO, singola banda o tutte, overlay YL e Youth. Log Excel (foglio su contest.sarl.org.za) o Cabrillo secondo lo standard SARL (CONTEST: SARL-HF-PH, modo PH, CLUB e CATEGORY-OVERLAY facoltativi). Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti.",
+ "rules": {
+  "source": "SARL Contest Manual 2027 v1.1 (17/12/2026), https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf, verificato il 2026-12-20 (SARL HF Phone, Digital and CW Contests)",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "SO-SB",
+    "label": "Singolo operatore una radio, monobanda (overlay YL o Youth)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "notes": "Overlay facoltativo YL o YOUTH."
+   },
+   {
+    "id": "SO-AB",
+    "label": "Singolo operatore una radio, tutte le bande (overlay YL o Youth)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Overlay facoltativo YL o YOUTH."
+   },
+   {
+    "id": "MO-SB",
+    "label": "Multi-operatore monobanda (overlay YL o Youth)",
+    "operator": "MULTI-OP",
+    "mode": "SSB"
+   },
+   {
+    "id": "MO-AB",
+    "label": "Multi-operatore tutte le bande (overlay YL o Youth)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "SSB"
+   }
+  ],
+  "segments": [
+   {
+    "band": "20",
+    "mode": "SSB",
+    "minKHz": 14125,
+    "maxKHz": 14350,
+    "forbidden": false,
+    "reason": "SARL HF Phone: SSB in 20 m solo 14125–14350 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7063,
+    "maxKHz": 7100,
+    "forbidden": false,
+    "reason": "SARL HF Phone: SSB in 40 m solo 7063–7100 e 7130–7200 kHz (7100–7130 senza contest)"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7130,
+    "maxKHz": 7200,
+    "forbidden": false,
+    "reason": "SARL HF Phone: SSB in 40 m solo 7063–7100 e 7130–7200 kHz (7100–7130 senza contest)"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3603,
+    "maxKHz": 3650,
+    "forbidden": false,
+    "reason": "SARL HF Phone: SSB in 80 m solo 3603–3650 e 3700–3800 kHz (3651–3699 senza contest)"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3700,
+    "maxKHz": 3800,
+    "forbidden": false,
+    "reason": "SARL HF Phone: SSB in 80 m solo 3603–3650 e 3700–3800 kHz (3651–3699 senza contest)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://mysarl.org.za/contests/uploads.php",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Foglio Excel (contest.sarl.org.za) o Cabrillo secondo lo standard SARL (CONTEST: SARL-HF-PH). Upload su https://mysarl.org.za/contests/uploads.php entro le 23:59 ora sudafricana (CAT) del 5° giorno; se il sito non va, email a contest@sarl.org.za con nominativo e nome del contest nel file. Gli stranieri devono avere almeno un QSO con l'area bersaglio. I doppi vanno lasciati nel log a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

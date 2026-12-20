@@ -90,5 +90,118 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Contest tra VK e ZL (territori esterni compresi): valgono solo i QSO VK-VK, VK-ZL e ZL-ZL, quindi una stazione italiana non fa punti. Bande 160/80/40 m, SSB, CW e digitale (RTTY e PSK contati insieme). Scambio RS(T) + progressivo. 1 punto per QSO; moltiplicatori: prefissi VK/ZL per banda (VK0, VK9 contano come un prefisso). ATTENZIONE: il regolamento calcola il punteggio per ciascun blocco di 2 ore (08, 10, 12 UTC: QSO del blocco × prefissi per banda del blocco) e somma i tre blocchi, e consente di rilavorare la stessa stazione per banda e modo in ogni blocco; il programma calcola un solo blocco su tutto il contest (punteggio indicativo, i QSO ripetuti in un altro blocco vanno lasciati nel log). Log Cabrillo 3.0 su vklogchecker.com entro 8 giorni."
+ "notes": "Contest tra VK e ZL (territori esterni compresi): valgono solo i QSO VK-VK, VK-ZL e ZL-ZL, quindi una stazione italiana non fa punti. Bande 160/80/40 m, SSB, CW e digitale (RTTY e PSK contati insieme). Scambio RS(T) + progressivo. 1 punto per QSO; moltiplicatori: prefissi VK/ZL per banda (VK0, VK9 contano come un prefisso). ATTENZIONE: il regolamento calcola il punteggio per ciascun blocco di 2 ore (08, 10, 12 UTC: QSO del blocco × prefissi per banda del blocco) e somma i tre blocchi, e consente di rilavorare la stessa stazione per banda e modo in ogni blocco; il programma calcola un solo blocco su tutto il contest (punteggio indicativo, i QSO ripetuti in un altro blocco vanno lasciati nel log). Log Cabrillo 3.0 su vklogchecker.com entro 8 giorni.",
+ "rules": {
+  "source": "WIA Trans-Tasman Low-Band Contest, regolamento pubblicato sul sito WIA (risultati 2026), https://wia.org.au/members/contests/transtasman, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!VKZL"
+    },
+    "reason": "Trans-Tasman: valgono solo i QSO VK-VK, VK-ZL e ZL-ZL (territori esterni compresi)"
+   },
+   {
+    "when": {
+     "his": "!VKZL"
+    },
+    "reason": "Trans-Tasman: valgono solo i QSO con stazioni VK e ZL (territori esterni compresi)"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "notes": "Overlay facoltativo YOUTH (25 anni o meno)."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Overlay facoltativo YOUTH (25 anni o meno)."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W medi in CW/RTTY/PSK o PEP in SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Overlay facoltativo YOUTH (25 anni o meno)."
+   },
+   {
+    "id": "MO-ST",
+    "label": "Multi-operatore un trasmettitore (misto)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta."
+   },
+   {
+    "id": "MO-MT",
+    "label": "Multi-operatore più trasmettitori (misto)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "mode": "MIXED",
+    "notes": "Un solo segnale per banda; progressivo da 001 su ogni banda."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "mode": "SSB",
+    "minKHz": 1843,
+    "maxKHz": 1875,
+    "forbidden": false,
+    "reason": "Trans-Tasman: SSB solo 1843–1875, 3535–3570, 3600–3700 e 7080–7300 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3535,
+    "maxKHz": 3570,
+    "forbidden": false,
+    "reason": "Trans-Tasman: SSB solo 1843–1875, 3535–3570, 3600–3700 e 7080–7300 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3600,
+    "maxKHz": 3700,
+    "forbidden": false,
+    "reason": "Trans-Tasman: SSB solo 1843–1875, 3535–3570, 3600–3700 e 7080–7300 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3570.1,
+    "maxKHz": 3599.9,
+    "forbidden": true,
+    "reason": "Trans-Tasman: niente fonia nel segmento digitale 3570–3600 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7080,
+    "maxKHz": 7300,
+    "forbidden": false,
+    "reason": "Trans-Tasman: SSB solo 1843–1875, 3535–3570, 3600–3700 e 7080–7300 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.vklogchecker.com/",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Cabrillo 3.0 (CONTEST: WIA-TRANS TASMAN) entro 8 giorni (il testo indica altrove «una settimana»); se il sito non va, email a ttlogs@wia.org.au con solo il nominativo nell'oggetto. Tre blocchi di 2 ore (08, 10, 12 UTC): stessa stazione una volta per banda e modo in ogni blocco. Digitale solo RTTY o PSK (contati insieme)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -117,5 +117,52 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Solo fonia, 80 m (3603–3650 e 3703–3800 kHz; 3651–3699 senza contest). Scambio: RS + nome dell'operatore. Punti: 10 per ogni QSO con una stazione sudafricana, 15 per ogni QSO fuori dal Sudafrica. Moltiplicatori (primo nominativo lavorato in ogni area): aree 1–6 (ZS/ZR/ZU1–6) 1 ciascuna, area 7 (V5) e area 8 (3DA 7P 7Q 9J C9 A2 D2 Z2 ZD7 ZD9 ZS7 ZS8 FR 3B8 5R FH D6) 2 ciascuna. Il regolamento non scrive la formula finale: qui punti × moltiplicatori (interpretazione). ZS7 non riconosciuto come area 8. Categorie: singolo operatore, SWL. Log SOLO Excel (foglio su contest.sarl.org.za, file NOMINATIVO-SARL-80m-QSO-Party.xlsx, con nome, cognome, club ed e-mail): esporta in ADIF e converti con il convertitore SARL. Nome Cabrillo non previsto (il contest non accetta Cabrillo). Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti."
+ "notes": "Solo fonia, 80 m (3603–3650 e 3703–3800 kHz; 3651–3699 senza contest). Scambio: RS + nome dell'operatore. Punti: 10 per ogni QSO con una stazione sudafricana, 15 per ogni QSO fuori dal Sudafrica. Moltiplicatori (primo nominativo lavorato in ogni area): aree 1–6 (ZS/ZR/ZU1–6) 1 ciascuna, area 7 (V5) e area 8 (3DA 7P 7Q 9J C9 A2 D2 Z2 ZD7 ZD9 ZS7 ZS8 FR 3B8 5R FH D6) 2 ciascuna. Il regolamento non scrive la formula finale: qui punti × moltiplicatori (interpretazione). ZS7 non riconosciuto come area 8. Categorie: singolo operatore, SWL. Log SOLO Excel (foglio su contest.sarl.org.za, file NOMINATIVO-SARL-80m-QSO-Party.xlsx, con nome, cognome, club ed e-mail): esporta in ADIF e converti con il convertitore SARL. Nome Cabrillo non previsto (il contest non accetta Cabrillo). Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti.",
+ "rules": {
+  "source": "SARL Contest Manual 2027 v1.1 (17/12/2026), https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf, verificato il 2026-12-20 (SARL 80 m QSO Challenge)",
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "band": "80M"
+   },
+   {
+    "id": "SWL",
+    "label": "SWL (radioascolto)",
+    "transmitter": "SWL",
+    "mode": "SSB",
+    "band": "80M"
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3603,
+    "maxKHz": 3650,
+    "forbidden": false,
+    "reason": "SARL 80 m: solo 3603–3650 e 3703–3800 kHz (3651–3699 senza contest)"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3703,
+    "maxKHz": 3800,
+    "forbidden": false,
+    "reason": "SARL 80 m: solo 3603–3650 e 3703–3800 kHz (3651–3699 senza contest)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://mysarl.org.za/contests/uploads.php",
+   "deadlineDays": 5,
+   "format": "other",
+   "notes": "Solo foglio Excel (contest.sarl.org.za), file che inizia col nominativo (es. 7P8DG-SARL-80m-QSO-Party.xlsx), con nome, cognome, club ed email. Upload su https://mysarl.org.za/contests/uploads.php entro le 23:59 ora sudafricana (CAT) del 5° giorno; se il sito non va, email a contest@sarl.org.za con nominativo e nome del contest nel file. Gli stranieri devono avere almeno un QSO con l'area bersaglio. I doppi vanno lasciati nel log a 0 punti."
+  }
+ }
 }

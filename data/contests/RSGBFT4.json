@@ -47,5 +47,63 @@
    "per": "band"
   }
  ],
- "notes": "Regolamento ufficiale RSGB FT4 Contest Series 2026 (pagina r80m_ft4). FT4 standard di WSJT-X 2.6.1 o successivo (o JTDX, MSHV...), NON i formati contest dedicati. Bande 80–10 m (frequenze consigliate 3576, 7047,5, 14080, 21140, 28180 kHz). Scambio: solo rapporto di segnale, niente progressivo. 1 punto per QSO; moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Ogni stazione una volta per banda; anche i QSO tra stazioni non UK&CD valgono. Contano le 9 serate migliori. Log ADIF di WSJT-X o Cabrillo (RSGB-FT4, modo DG) entro 24 ore. Date e orari dal calendario RSGB. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB FT4 Contest Series 2026 (pagina r80m_ft4). FT4 standard di WSJT-X 2.6.1 o successivo (o JTDX, MSHV...), NON i formati contest dedicati. Bande 80–10 m (frequenze consigliate 3576, 7047,5, 14080, 21140, 28180 kHz). Scambio: solo rapporto di segnale, niente progressivo. 1 punto per QSO; moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Ogni stazione una volta per banda; anche i QSO tra stazioni non UK&CD valgono. Contano le 9 serate migliori. Log ADIF di WSJT-X o Cabrillo (RSGB-FT4, modo DG) entro 24 ore. Date e orari dal calendario RSGB. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB FT4 Contest Series 2026, https://www.rsgbcc.org/hf/rules/2026/r80m_ft4.shtml, verificato il 2026-12-20",
+  "categories": [
+   {
+    "id": "UK-100W-OPEN",
+    "label": "UK 100 W OPEN: due radio e/o automazione (solo UK&CD)",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "UK-100W-RESTRICTED",
+    "label": "UK 100 W RESTRICTED: una radio (solo UK&CD)",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "UK-10W-RESTRICTED",
+    "label": "UK 10 W RESTRICTED: una radio (solo UK&CD)",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10
+   },
+   {
+    "id": "NONUK-100W-OPEN",
+    "label": "Non-UK 100 W OPEN: due radio e/o automazione (fuori UK&CD)",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NONUK-100W-RESTRICTED",
+    "label": "Non-UK 100 W RESTRICTED: una radio (fuori UK&CD)",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NONUK-10W-RESTRICTED",
+    "label": "Non-UK 10 W RESTRICTED: una radio (fuori UK&CD)",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "adif",
+   "notes": "Entro 24 ore dalla fine di ogni serata. ADIF di WSJT-X o Cabrillo (vedi esempio RSGB). Errori: perdita di 1 punto QSO in più. Singolo o multi-operatore; tutte le iscrizioni sono Assisted; contano le 9 serate migliori."
+  }
+ }
 }

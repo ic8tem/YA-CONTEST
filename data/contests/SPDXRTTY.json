@@ -118,5 +118,127 @@
   }
  ],
  "score": "pointsTimesMultsTimesContinents",
- "notes": "SP (prefissi 3Z, HF, SN, SO, SP, SQ) passano RST + sigla del powiat; gli altri RST + numero progressivo. Punti: stesso paese 2, stesso continente 5, altro continente 10; QSO con UA ed EW (Russia, Kaliningrad, Russia asiatica, Bielorussia) 0 punti e niente moltiplicatori. Moltiplicatori: paesi DXCC (SP compresa) e powiat per banda; punteggio = punti × (paesi + powiat) × continenti lavorati (max 6). L'elenco ufficiale dei powiat (pliki/POWIATY_OZNAKOWANIE.pdf) non è scaricabile: nessun controllo delle sigle."
+ "notes": "SP (prefissi 3Z, HF, SN, SO, SP, SQ) passano RST + sigla del powiat; gli altri RST + numero progressivo. Punti: stesso paese 2, stesso continente 5, altro continente 10; QSO con UA ed EW (Russia, Kaliningrad, Russia asiatica, Bielorussia) 0 punti e niente moltiplicatori. Moltiplicatori: paesi DXCC (SP compresa) e powiat per banda; punteggio = punti × (paesi + powiat) × continenti lavorati (max 6). L'elenco ufficiale dei powiat (pliki/POWIATY_OZNAKOWANIE.pdf) non è scaricabile: nessun controllo delle sigle.",
+ "rules": {
+  "source": "Rules of the SPDX RTTY Contest 2026 (25–26 aprile 2026), https://pkrvg.org/strona,spdxrttyen.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "UA/EW"
+    },
+    "reason": "SPDX RTTY: i QSO con UA ed EW valgono 0 punti e non danno moltiplicatori"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A: singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "power": "HIGH"
+   },
+   {
+    "id": "B",
+    "label": "B: singolo operatore tutte le bande bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "C",
+    "label": "C: singolo operatore tutte le bande QRP (max 5 W; stranieri e SP)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "D",
+    "label": "D: multi-operatore un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY"
+   },
+   {
+    "id": "E",
+    "label": "E: multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Al massimo cinque segnali alla volta, uno per banda."
+   },
+   {
+    "id": "F",
+    "label": "F: SWL (stranieri e SP)",
+    "transmitter": "SWL",
+    "mode": "RTTY",
+    "notes": "Ogni stazione si registra una volta per banda."
+   },
+   {
+    "id": "G",
+    "label": "G: SP singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "power": "HIGH"
+   },
+   {
+    "id": "H",
+    "label": "H: SP singolo operatore tutte le bande bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "I",
+    "label": "I: SP multi-operatore un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY"
+   },
+   {
+    "id": "J",
+    "label": "J: SP multi-operatore più trasmettitori, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "RTTY"
+   },
+   {
+    "id": "K",
+    "label": "K: Novice, singolo operatore tutte le bande (licenza da non più di tre anni; stranieri e SP)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://pkrvg.org/spdxrtty_import.html",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Upload web preferito; in alternativa email a sprtty@pzk.org.pl con il nominativo nell'oggetto e file nominativo.CBR. Log di testo di altri programmi solo come check log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

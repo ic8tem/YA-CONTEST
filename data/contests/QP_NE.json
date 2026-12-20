@@ -131,5 +131,109 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + stato/provincia (W/VE), \"DX\" (DX); le stazioni del New England inviano stato e contea (sigla a 5 lettere, es. MAESS). 1 punto in fonia, 2 in CW e digitale; ogni stazione una volta per banda e modo. Fuori NE si lavorano solo stazioni NE; moltiplicatori le 68 contee (una volta sola). Stazioni NE: 50 stati (DC = MD), 14 province (VO1 e VO2 separate) e DXCC: gli stati del New England lavorati come contee non sono contati come stati (non modellato). Non modellati: mobili che cambiano contea (si rilavorano) e confini di contea (due QSO). Nome Cabrillo: nome standard WWROF."
+ "notes": "Scambio: RST + stato/provincia (W/VE), \"DX\" (DX); le stazioni del New England inviano stato e contea (sigla a 5 lettere, es. MAESS). 1 punto in fonia, 2 in CW e digitale; ogni stazione una volta per banda e modo. Fuori NE si lavorano solo stazioni NE; moltiplicatori le 68 contee (una volta sola). Stazioni NE: 50 stati (DC = MD), 14 province (VO1 e VO2 separate) e DXCC: gli stati del New England lavorati come contee non sono contati come stati (non modellato). Non modellati: mobili che cambiano contea (si rilavorano) e confini di contea (due QSO). Nome Cabrillo: nome standard WWROF.",
+ "rules": {
+  "source": "New England QSO Party Rules, https://neqp.org/rules/ (aggiornato il 27-04-2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "NEQP: le stazioni fuori dal New England collegano le stazioni del New England"
+   },
+   {
+    "when": {
+     "utc": "05:00-12:59"
+    },
+    "reason": "NEQP: pausa tra i due periodi (05:00–12:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 28,
+   "maxOperatingHours": 20
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MOB-SO-HP",
+    "label": "Mobile singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Punti per contea, moltiplicatori di tutte le contee contati una volta. Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MOB-SO-LP",
+    "label": "Mobile singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Punti per contea, moltiplicatori di tutte le contee contati una volta. Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MOB-SO-QRP",
+    "label": "Mobile singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Punti per contea, moltiplicatori di tutte le contee contati una volta. Spotting e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MOB-MS",
+    "label": "Mobile multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Niente multi-multi per i mobili. Spotting e self-spotting ammessi in tutte le categorie."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://neqp.contesting.com/neqpsubmitlog.php",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Entro 30 giorni; caricamento web o e-mail a logs@neqp.org (Cabrillo preferito); accettati log cartacei (NEQP, P.O. Box J, West Suffield CT 06093). Indicare il club nell'intestazione."
+  }
+ }
 }

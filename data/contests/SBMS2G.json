@@ -78,5 +78,40 @@
  ],
  "score": "sumPoints",
  "logFormat": "adif",
- "notes": "Contest per stazioni del Nord America (le stazioni europee non partecipano: i QSO valgono 0). Tutte le bande da 2,3 GHz alla luce. Scambio: locatore a 6 caratteri. Punti = km interi tra i centri dei locatori a 6 caratteri (2,3, 3,4, 5,7 e 10 GHz ×1, 24 GHz ×3, da 47 GHz ×6) + 100 punti per ogni nominativo diverso per banda; il programma arrotonda i km invece di troncarli (al più 1 km di differenza per QSO) e conta 1 km sotto il chilometro (il regolamento: 0 km, ma i 100 punti valgono). Nessun moltiplicatore: punteggio = km + punti QSO. Si può ricollegare la stessa stazione sulla stessa banda se uno dei due si è spostato di almeno 16 km (il programma li segna doppi: valuta a mano). Bande oltre 47 GHz non gestite. Massimo 24 ore di attività sulle 42 (anche l'ascolto conta, gli spostamenti no; le pause vanno indicate nel log). Classifica individuale (anche per banda) e per club (somma dei soci). Log e foglio riepilogativo a n6vi@socal.rr.com (2026: entro le 00:00 UTC del 28 maggio); nessun Cabrillo ufficiale (log ADIF per uso personale)."
+ "notes": "Contest per stazioni del Nord America (le stazioni europee non partecipano: i QSO valgono 0). Tutte le bande da 2,3 GHz alla luce. Scambio: locatore a 6 caratteri. Punti = km interi tra i centri dei locatori a 6 caratteri (2,3, 3,4, 5,7 e 10 GHz ×1, 24 GHz ×3, da 47 GHz ×6) + 100 punti per ogni nominativo diverso per banda; il programma arrotonda i km invece di troncarli (al più 1 km di differenza per QSO) e conta 1 km sotto il chilometro (il regolamento: 0 km, ma i 100 punti valgono). Nessun moltiplicatore: punteggio = km + punti QSO. Si può ricollegare la stessa stazione sulla stessa banda se uno dei due si è spostato di almeno 16 km (il programma li segna doppi: valuta a mano). Bande oltre 47 GHz non gestite. Massimo 24 ore di attività sulle 42 (anche l'ascolto conta, gli spostamenti no; le pause vanno indicate nel log). Classifica individuale (anche per banda) e per club (somma dei soci). Log e foglio riepilogativo a n6vi@socal.rr.com (2026: entro le 00:00 UTC del 28 maggio); nessun Cabrillo ufficiale (log ADIF per uso personale).",
+ "rules": {
+  "source": "SBMS 2.3 GHz and Up Contest and Club Challenge, regolamento 2026 (2–3 maggio 2026), https://w6ife.com/Page/2GHzContest, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!NA"
+    },
+    "reason": "SBMS: il contest riguarda stazioni in Nord America"
+   },
+   {
+    "when": {
+     "his": "!NA"
+    },
+    "reason": "SBMS: valgono i QSO con stazioni in Nord America"
+   }
+  ],
+  "timing": {
+   "durationHours": 42,
+   "maxOperatingHours": 24
+  },
+  "categories": [
+   {
+    "id": "INDIVIDUAL",
+    "label": "Individuale: una o tutte le bande da 2,3 GHz in su",
+    "notes": "Classifica generale e per singola banda; i soci di un club sommano i punteggi per la classifica di club (indicare il club nel riepilogo). Anche l'ascolto conta come attività, gli spostamenti no; le pause vanno indicate nel log."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "n6vi@socal.rr.com",
+   "deadlineDays": 24,
+   "format": "other",
+   "notes": "2026: entro le 00:00 UTC del 28 maggio. Log (data, ora, banda, nominativi, locatori a 6 caratteri, punti distanza, primo QSO per banda con i 100 punti) e foglio riepilogativo; scansioni di log cartacei ammesse. Stessa stazione di nuovo sulla stessa banda solo se uno dei due si è spostato di almeno 16 km. Niente QSO con mobili aeronautici."
+  }
+ }
 }

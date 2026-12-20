@@ -193,5 +193,141 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: contea (NC), stato/provincia o \"DX\" (gli altri); il rapporto è facoltativo. 2 punti in fonia, 3 in CW, 5 in digitale (FT8/FT4 esclusi: hanno una gara a parte, il Weak Signal Showcase); ogni stazione una volta per banda e modo. 80–10 m, 6 e 2 m (niente 160 e WARC). Fuori NC si lavorano solo stazioni NC; moltiplicatori le 100 contee, una volta sola. Stazioni NC: contee + 49 stati + DC + 13 province + 1 DX (la propria contea conta anche senza QSO: non modellato). Bonus dopo i moltiplicatori: 50 punti per ciascuna stazione 1×1 dello \"Spelling Bee\" 2027 (N4H, N4I, N4K, N4E, N4N, N4C), +200 per tutte e sei (non modellato); 100 punti per contea dei mobili/portatili NC (non modellato). Non modellati: mobili/portatili che cambiano contea, confini di contea. Le stazioni 1×1 cambiano ogni anno: aggiornare le regole \"bonus_*\". Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: contea (NC), stato/provincia o \"DX\" (gli altri); il rapporto è facoltativo. 2 punti in fonia, 3 in CW, 5 in digitale (FT8/FT4 esclusi: hanno una gara a parte, il Weak Signal Showcase); ogni stazione una volta per banda e modo. 80–10 m, 6 e 2 m (niente 160 e WARC). Fuori NC si lavorano solo stazioni NC; moltiplicatori le 100 contee, una volta sola. Stazioni NC: contee + 49 stati + DC + 13 province + 1 DX (la propria contea conta anche senza QSO: non modellato). Bonus dopo i moltiplicatori: 50 punti per ciascuna stazione 1×1 dello \"Spelling Bee\" 2027 (N4H, N4I, N4K, N4E, N4N, N4C), +200 per tutte e sei (non modellato); 100 punti per contea dei mobili/portatili NC (non modellato). Non modellati: mobili/portatili che cambiano contea, confini di contea. Le stazioni 1×1 cambiano ogni anno: aggiornare le regole \"bonus_*\". Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2027 North Carolina QSO Party Contest Rules, https://ncqsoparty.org/rules/ (aggiornato il 07-11-2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "NCQP: le stazioni fuori dalla North Carolina collegano solo stazioni della North Carolina"
+   }
+  ],
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH-SSB",
+    "label": "Singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Una persona, da una stazione fissa permanente; remoto ammesso (RX e TX nello stesso luogo). Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "SO-LOW-SSB",
+    "label": "Singolo operatore bassa potenza (150 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Una persona, da una stazione fissa permanente; remoto ammesso (RX e TX nello stesso luogo). Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "SO-HIGH-CW",
+    "label": "Singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Una persona, da una stazione fissa permanente; remoto ammesso (RX e TX nello stesso luogo). Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "SO-LOW-CW",
+    "label": "Singolo operatore bassa potenza (150 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Una persona, da una stazione fissa permanente; remoto ammesso (RX e TX nello stesso luogo). Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "SO-HIGH-MIXED",
+    "label": "Singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Una persona, da una stazione fissa permanente; remoto ammesso (RX e TX nello stesso luogo). Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "SO-LOW-MIXED",
+    "label": "Singolo operatore bassa potenza (150 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Una persona, da una stazione fissa permanente; remoto ammesso (RX e TX nello stesso luogo). Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Singolo operatore QRP, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "MO-HIGH",
+    "label": "Multi-operatore misto alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Stesso nominativo, tutto entro un cerchio di 300 m in un luogo fisso; al massimo due segnali insieme. Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "MO-LOW",
+    "label": "Multi-operatore misto bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Stesso nominativo, tutto entro un cerchio di 300 m in un luogo fisso; al massimo due segnali insieme. Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "transmitter": "ONE",
+    "notes": "Uno o più operatori da un veicolo autonomo; nuova contea = si può rilavorare tutti; 100 punti di bonus per contea attivata. Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "PORTABLE",
+    "label": "Portatile",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Postazione temporanea ferma, entro un cerchio di 300 m; può spostarsi di contea con tutta l'attrezzatura; niente QSO in movimento; solo misto bassa potenza; 100 punti di bonus per contea attivata. Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "EXPEDITION",
+    "label": "Expedition",
+    "transmitter": "ONE",
+    "notes": "Come portatile ma in un solo luogo fisso per tutto il contest. Spotting e ogni assistenza ammessi in tutte le categorie; nessun limite ai cambi di banda o modo. Potenza (la più alta usata): QRP 5 W CW/digitale o 10 W PEP fonia, bassa 150 W, alta limite legale. Almeno 25 QSO per i premi. I QSO FT8/FT4 vanno solo nel log separato Weak Signal Showcase (ADIF)."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ncqsoparty.org/logs/",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Entro il 9 marzo 2027, solo Cabrillo caricato sul sito (CATEGORY-OPERATOR: Single-Op, Multi-Op, Mobile, Portable, Expedition o Checklog). Il log FT8/FT4 Weak Signal Showcase è separato, in ADIF, con lo stesso termine."
+  }
+ }
 }

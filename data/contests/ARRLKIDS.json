@@ -67,5 +67,17 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Evento per avvicinare i ragazzi alla radio, senza classifica né punteggio ufficiale (il programma conta 1 punto per QSO solo come promemoria). Scambio suggerito: nome, età, località e colore preferito; scrivi età e colore in \"Club e numero socio\". Si può ricollegare la stessa stazione se cambia l'operatore (il programma lo segna doppio: tienilo). Attenzione alle restrizioni sul traffico per conto terzi nei QSO DX. Nessun log da inviare: certificato di partecipazione scaricabile e racconti sulla pagina Soapbox. Nome Cabrillo inventato (nessun log previsto)."
+ "notes": "Evento per avvicinare i ragazzi alla radio, senza classifica né punteggio ufficiale (il programma conta 1 punto per QSO solo come promemoria). Scambio suggerito: nome, età, località e colore preferito; scrivi età e colore in \"Club e numero socio\". Si può ricollegare la stessa stazione se cambia l'operatore (il programma lo segna doppio: tienilo). Attenzione alle restrizioni sul traffico per conto terzi nei QSO DX. Nessun log da inviare: certificato di partecipazione scaricabile e racconti sulla pagina Soapbox. Nome Cabrillo inventato (nessun log previsto).",
+ "rules": {
+  "source": "ARRL Kids Day, pagina dell'evento https://www.arrl.org/kids-day, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 6
+  },
+  "submission": {
+   "method": "other",
+   "address": "https://www.arrl.org/kids-day",
+   "format": "other",
+   "notes": "Nessun log né classifica: racconti e foto sulla pagina Soapbox di Kids Day (foto anche a contests@arrl.org); certificato di partecipazione scaricabile. Rispettare le restrizioni sul traffico per conto terzi nei QSO DX."
+  }
+ }
 }

@@ -54,5 +54,124 @@
    "per": "band"
   }
  ],
- "notes": "Regolamento ufficiale RSGB FT4 International Activity Day 2026 (11–12 aprile, 12:00–12:00 UTC; categorie 12 o 24 ore). FT4 standard di WSJT-X 2.6.1 o successivo, NON i formati contest dedicati. Bande 160–10 m (1843, 3576, 7047,5, 14080, 21140, 28180 kHz). Scambio: solo rapporto di segnale. 1 punto per QSO con il proprio continente, 3 con altri continenti; moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Ogni stazione una volta per banda. Log ADIF di WSJT-X o Cabrillo entro 24 ore; il regolamento rimanda all'esempio Cabrillo della serie FT4 (RSGB-FT4): nome da verificare. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB FT4 International Activity Day 2026 (11–12 aprile, 12:00–12:00 UTC; categorie 12 o 24 ore). FT4 standard di WSJT-X 2.6.1 o successivo, NON i formati contest dedicati. Bande 160–10 m (1843, 3576, 7047,5, 14080, 21140, 28180 kHz). Scambio: solo rapporto di segnale. 1 punto per QSO con il proprio continente, 3 con altri continenti; moltiplicatori: entità DXCC per banda; punteggio = punti × DXCC. Ogni stazione una volta per banda. Log ADIF di WSJT-X o Cabrillo entro 24 ore; il regolamento rimanda all'esempio Cabrillo della serie FT4 (RSGB-FT4): nome da verificare. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB FT4 International Activity Day 2026, https://www.rsgbcc.org/hf/rules/2026/rallband_ft4.shtml, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "UK-100W-OPEN",
+    "label": "UK 100 W OPEN: due radio e/o automazione (solo UK&CD), 24 ore",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "UK-100W-RESTRICTED",
+    "label": "UK 100 W RESTRICTED: una radio (solo UK&CD), 24 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "UK-10W-RESTRICTED",
+    "label": "UK 10 W RESTRICTED: una radio (solo UK&CD), 24 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10
+   },
+   {
+    "id": "NONUK-100W-OPEN",
+    "label": "Non-UK 100 W OPEN: due radio e/o automazione (fuori UK&CD), 24 ore",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NONUK-100W-RESTRICTED",
+    "label": "Non-UK 100 W RESTRICTED: una radio (fuori UK&CD), 24 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "NONUK-10W-RESTRICTED",
+    "label": "Non-UK 10 W RESTRICTED: una radio (fuori UK&CD), 24 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10
+   },
+   {
+    "id": "UK-100W-OPEN-12H",
+    "label": "UK 100 W OPEN 12 ore",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "UK-100W-RESTRICTED-12H",
+    "label": "UK 100 W RESTRICTED 12 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "UK-10W-RESTRICTED-12H",
+    "label": "UK 10 W RESTRICTED 12 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "NONUK-100W-OPEN-12H",
+    "label": "Non-UK 100 W OPEN 12 ore",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "NONUK-100W-RESTRICTED-12H",
+    "label": "Non-UK 100 W RESTRICTED 12 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "NONUK-10W-RESTRICTED-12H",
+    "label": "Non-UK 10 W RESTRICTED 12 ore",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "powerMaxW": 10,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "adif",
+   "notes": "Entro 24 ore dalla fine. ADIF di WSJT-X o Cabrillo (vedi esempio RSGB). Errori: perdita di 1 punto QSO in più. Singolo o multi-operatore; tutte le iscrizioni sono Assisted."
+  }
+ }
 }

@@ -47,6 +47,12 @@
   "SCHOOL": {
    "field": "cls",
    "regex": "^S$"
+  },
+  "R2": {
+   "continents": [
+    "NA",
+    "SA"
+   ]
   }
  },
  "sent": {
@@ -175,7 +181,10 @@
     "minKHz": 146515,
     "maxKHz": 146525,
     "forbidden": true,
-    "reason": "School Club Roundup: vietata la frequenza di chiamata nazionale 146,52 MHz (solo frequenze simplex riconosciute, niente ripetitori)"
+    "reason": "School Club Roundup: vietata la frequenza di chiamata nazionale USA 146,52 MHz (solo frequenze simplex riconosciute, niente ripetitori)",
+    "when": {
+     "my": "R2"
+    }
    }
   ],
   "submission": {

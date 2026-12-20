@@ -72,5 +72,67 @@
   }
  ],
  "dupe": "band",
- "notes": "Moltiplicatori per banda: ogni paese DXCC, compreso il primo QSO con VK, VE, JA e W, più ogni area di chiamata VK, VE, JA e W (W1, WA4, JA2, VK4: un moltiplicatore in più ciascuna); con /x conta l'area indicata (K5DJ/1). Punteggio = somma dei punti × somma dei moltiplicatori."
+ "notes": "Moltiplicatori per banda: ogni paese DXCC, compreso il primo QSO con VK, VE, JA e W, più ogni area di chiamata VK, VE, JA e W (W1, WA4, JA2, VK4: un moltiplicatore in più ciascuna); con /x conta l'area indicata (K5DJ/1). Punteggio = somma dei punti × somma dei moltiplicatori.",
+ "rules": {
+  "source": "SARTG WW RTTY Contest 2026 (15–16 agosto 2026), https://www.sartg.com/contest/wwrules.htm, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 40
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Classe A: singolo operatore, un trasmettitore, tutte le bande",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "assisted": "ASSISTED",
+    "notes": "Può inviare anche un log separato per una banda a scelta (nominativo_banda.log)."
+   },
+   {
+    "id": "B",
+    "label": "Classe B: singolo operatore monobanda",
+    "operator": "SINGLE-OP",
+    "mode": "RTTY",
+    "assisted": "ASSISTED"
+   },
+   {
+    "id": "C",
+    "label": "Classe C: multi-operatore, un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "assisted": "ASSISTED"
+   },
+   {
+    "id": "D",
+    "label": "Classe D: SWL, tutte le bande",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "RTTY"
+   },
+   {
+    "id": "E",
+    "label": "Classe E: singolo operatore, un trasmettitore, tutte le bande, bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "power": "LOW",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "assisted": "ASSISTED"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://ua9qcq.com/submit_log.php",
+   "deadlineDays": 27,
+   "format": "cabrillo",
+   "notes": "Entro il 12 settembre. Tre periodi separati: sabato 00:00–08:00 e 16:00–24:00 UTC, domenica 08:00–16:00 UTC. CONTEST: SARTG-RTTY, file nominativo.log. In alternativa email a contest@sartg.com o posta (SM5FUG). Cluster ammesso in tutte le classi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

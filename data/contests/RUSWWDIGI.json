@@ -132,5 +132,107 @@
   "PSK": "PM",
   "DIGI": "PM",
   "RTTY": "RY"
+ },
+ "rules": {
+  "source": "Russian WW Digital Contest, regolamento 2026 (13ª edizione, 3–4 ottobre 2026), https://www.rdrclub.ru/russian-ww-digital-contest/50-rus-ww-digi, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "MULTI-ONE",
+    "label": "Multi-operatore, un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "maxBandChangesPerHour": 10,
+    "notes": "Squadra da 2 a 10 operatori (stazioni di club o nominativi speciali). Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "MULTI-ONE-JUNIOR",
+    "label": "Multi-operatore junior (operatori fino a 20 anni), un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "maxBandChangesPerHour": 10,
+    "notes": "Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-ALL-HIGH",
+    "label": "Singolo operatore tutte le bande",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "maxBandChangesPerHour": 10,
+    "notes": "Potenza della propria licenza. Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-JUNIOR",
+    "label": "Singolo operatore junior (fino a 20 anni)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "maxBandChangesPerHour": 10,
+    "notes": "Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-160-80-40",
+    "label": "Singolo operatore bande basse 160, 80, 40 m",
+    "operator": "SINGLE-OP",
+    "mode": "DIGI",
+    "maxBandChangesPerHour": 10,
+    "notes": "Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-20-15-10",
+    "label": "Singolo operatore bande alte 20, 15, 10 m",
+    "operator": "SINGLE-OP",
+    "mode": "DIGI",
+    "maxBandChangesPerHour": 10,
+    "notes": "Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-ALL-QRP",
+    "label": "Singolo operatore tutte le bande QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxBandChangesPerHour": 10,
+    "notes": "Obbligatorio firmare /QRP. Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-RTTY",
+    "label": "Singolo operatore tutte le bande solo RTTY",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "RTTY",
+    "maxBandChangesPerHour": 10,
+    "notes": "Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   },
+   {
+    "id": "SO-BPSK",
+    "label": "Singolo operatore tutte le bande solo BPSK63",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "maxBandChangesPerHour": 10,
+    "notes": "Massimo 10 cambi di banda per ora solare (minuti 00–59). Un solo segnale alla volta."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ua9qcq.com/submit_log.php",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Solo via web, file chiamato col nominativo (es. RK3DSW.cbr). Modi nel log: RY (RTTY), PM (BPSK63). Stessa stazione in un altro modo sulla stessa banda solo dopo 3 minuti; differenza di orario oltre 3 minuti annulla il QSO."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
  }
 }

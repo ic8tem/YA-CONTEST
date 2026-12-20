@@ -35,5 +35,99 @@
  "modes": [
   "CW"
  ],
- "dupe": "band"
+ "dupe": "band",
+ "rules": {
+  "source": "Stew Perry Topband Distance Challenge Rules (revisione del 31 maggio 2025, date 2026), https://www.kkn.net/stew/stew_rules.html, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24,
+   "maxOperatingHours": 14,
+   "minOffTimeMinutes": 30
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH",
+    "label": "Singolo operatore alta potenza (max 1500 W o il limite di legge)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 14,
+    "minOffTimeMinutes": 30,
+    "notes": "Niente cluster, skimmer, RBN o chat per sked; ricevitori remoti solo entro 100 km dal trasmettitore."
+   },
+   {
+    "id": "SO-LOW",
+    "label": "Singolo operatore bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 14,
+    "minOffTimeMinutes": 30,
+    "notes": "Niente cluster, skimmer, RBN o chat per sked; ricevitori remoti solo entro 100 km dal trasmettitore."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 14,
+    "minOffTimeMinutes": 30,
+    "notes": "Niente cluster, skimmer, RBN o chat per sked; ricevitori remoti solo entro 100 km dal trasmettitore."
+   },
+   {
+    "id": "MO-HIGH",
+    "label": "Multi-operatore alta potenza (max 1500 W o il limite di legge)",
+    "operator": "MULTI-OP",
+    "band": "160M",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 14,
+    "minOffTimeMinutes": 30,
+    "notes": "Niente cluster o spot durante il contest; skimmer propri o in rete entro 100 km ammessi."
+   },
+   {
+    "id": "MO-LOW",
+    "label": "Multi-operatore bassa potenza (max 100 W)",
+    "operator": "MULTI-OP",
+    "band": "160M",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 14,
+    "minOffTimeMinutes": 30,
+    "notes": "Niente cluster o spot durante il contest; skimmer propri o in rete entro 100 km ammessi."
+   },
+   {
+    "id": "MO-QRP",
+    "label": "Multi-operatore QRP (max 5 W)",
+    "operator": "MULTI-OP",
+    "band": "160M",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 14,
+    "minOffTimeMinutes": 30,
+    "notes": "Niente cluster o spot durante il contest; skimmer propri o in rete entro 100 km ammessi."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://stew.contesting.com/tbdcsubmitlog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Entro 14 giorni con il Log Upload Tool; log cartacei solo per l'edizione di dicembre sotto i 50 QSO. Le richieste di targhe vanno nel SOAPBOX. Due categorie solo con nominativi diversi."
+  }
+ }
 }

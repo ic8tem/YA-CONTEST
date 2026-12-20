@@ -120,5 +120,98 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Contest SOLO tra stazioni del Sud America: le stazioni fuori dal Sud America (es. Italia) non possono partecipare (tutti i QSO 0 punti). Solo CW su 80, 40, 15 e 10 m. Scambio: RST + zona ITU; i soci CWSP passano M, le stazioni QRP passano QRP, le YL passano YL (scrivi M, QRP o YL in «Club e numero socio» per inviarlo al posto della zona). Punti: stessa zona ITU 1, zona diversa 2, con stazioni QRP o YL 3, con soci CWSP 5 (la zona del corrispondente viene da cty.dat). Moltiplicatori per banda: paesi DXCC sudamericani + prefissi sudamericani. Punteggio: punti × (paesi + prefissi); i monobanda contano solo la banda dichiarata. Categorie SOSB (senza distinzione di potenza), SOAB HP (≤1500 W), LP (≤100 W), QRP (≤5 W). Autospot ammesso. Log Cabrillo 3.0 chiamato nominativo.log sul sito sacw.cwsp.com.br entro 7 giorni (2026: 29 novembre 23:59 UTC); file UDC ufficiale obbligatorio per N1MM (CabrilloName SACW)."
+ "notes": "Contest SOLO tra stazioni del Sud America: le stazioni fuori dal Sud America (es. Italia) non possono partecipare (tutti i QSO 0 punti). Solo CW su 80, 40, 15 e 10 m. Scambio: RST + zona ITU; i soci CWSP passano M, le stazioni QRP passano QRP, le YL passano YL (scrivi M, QRP o YL in «Club e numero socio» per inviarlo al posto della zona). Punti: stessa zona ITU 1, zona diversa 2, con stazioni QRP o YL 3, con soci CWSP 5 (la zona del corrispondente viene da cty.dat). Moltiplicatori per banda: paesi DXCC sudamericani + prefissi sudamericani. Punteggio: punti × (paesi + prefissi); i monobanda contano solo la banda dichiarata. Categorie SOSB (senza distinzione di potenza), SOAB HP (≤1500 W), LP (≤100 W), QRP (≤5 W). Autospot ammesso. Log Cabrillo 3.0 chiamato nominativo.log sul sito sacw.cwsp.com.br entro 7 giorni (2026: 29 novembre 23:59 UTC); file UDC ufficiale obbligatorio per N1MM (CabrilloName SACW).",
+ "rules": {
+  "source": "South American Integration Contest CW (SACW), RULES 2026, https://sacw.cwsp.com.br/en/2021/09/21/for-reading/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!SA"
+    },
+    "reason": "SACW: partecipano solo stazioni del Sud America"
+   },
+   {
+    "when": {
+     "his": "!SA"
+    },
+    "reason": "SACW: valgono solo i QSO con stazioni del Sud America"
+   }
+  ],
+  "timing": {
+   "durationHours": 27
+  },
+  "categories": [
+   {
+    "id": "SOSB-80",
+    "label": "Singolo operatore monobanda 80 m (nessuna distinzione di potenza)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Si può operare su tutte le bande e il log deve contenere tutti i QSO, ma conta solo la banda dichiarata nell'intestazione."
+   },
+   {
+    "id": "SOSB-40",
+    "label": "Singolo operatore monobanda 40 m (nessuna distinzione di potenza)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "CW",
+    "notes": "Si può operare su tutte le bande e il log deve contenere tutti i QSO, ma conta solo la banda dichiarata nell'intestazione."
+   },
+   {
+    "id": "SOSB-15",
+    "label": "Singolo operatore monobanda 15 m (nessuna distinzione di potenza)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "CW",
+    "notes": "Si può operare su tutte le bande e il log deve contenere tutti i QSO, ma conta solo la banda dichiarata nell'intestazione."
+   },
+   {
+    "id": "SOSB-10",
+    "label": "Singolo operatore monobanda 10 m (nessuna distinzione di potenza)",
+    "operator": "SINGLE-OP",
+    "band": "10M",
+    "mode": "CW",
+    "notes": "Si può operare su tutte le bande e il log deve contenere tutti i QSO, ma conta solo la banda dichiarata nell'intestazione."
+   },
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (max 100 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://sacw.cwsp.com.br/2025/11/20/envie-seu-log-envia-tu-log-send-your-log/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo 3.0 chiamato <nominativo>.log (2026: entro le 23:59 UTC del 29 novembre). Obbligatorio il file UDC ufficiale per N1MM+. Differenze di orario oltre 5 minuti annullano il QSO. Autospot ammesso ma sconsigliato; vietati i ricevitori esterni (WebSDR)."
+  }
+ }
 }

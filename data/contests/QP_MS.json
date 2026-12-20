@@ -130,5 +130,66 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea (MS), stato/provincia (W/VE), paese (DX; qui \"I\"); in FT4/FT8 si scambia il quadrato. 1 punto in SSB, 2 in CW, RTTY e FT4/FT8; ogni stazione una volta per banda e modo. Moltiplicatori una volta sola: fuori MS le 82 contee (+ i 9 quadrati MS lavorati in FT4/FT8: non modellati); stazioni MS contee + 49 stati + 13 province + DXCC (+ quadrati FT diviso 4: non modellati). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori MS non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili (punteggio come somma per contea). Log entro il 30 aprile a W5XX. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: rapporto + contea (MS), stato/provincia (W/VE), paese (DX; qui \"I\"); in FT4/FT8 si scambia il quadrato. 1 punto in SSB, 2 in CW, RTTY e FT4/FT8; ogni stazione una volta per banda e modo. Moltiplicatori una volta sola: fuori MS le 82 contee (+ i 9 quadrati MS lavorati in FT4/FT8: non modellati); stazioni MS contee + 49 stati + 13 province + DXCC (+ quadrati FT diviso 4: non modellati). Il regolamento non dice esplicitamente che i QSO tra stazioni fuori MS non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/portatili (punteggio come somma per contea). Log entro il 30 aprile a W5XX. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2026 MS QSO Party Rules (PDF), https://arrlmiss.org/wp-content/uploads/2025/12/2026-MS-QSO-PARTY-RULES-FINAL.pdf, verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-FIXED",
+    "label": "Singolo operatore fisso",
+    "operator": "SINGLE-OP",
+    "notes": "Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   },
+   {
+    "id": "SO-PORTABLE",
+    "label": "Singolo operatore portatile",
+    "operator": "SINGLE-OP",
+    "notes": "Punteggio = somma dei punteggi di ogni contea. Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   },
+   {
+    "id": "SO-MOBILE-D",
+    "label": "Singolo operatore mobile con autista",
+    "operator": "SINGLE-OP",
+    "notes": "Punteggio = somma dei punteggi di ogni contea. Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   },
+   {
+    "id": "SO-MOBILE",
+    "label": "Singolo operatore mobile senza autista",
+    "operator": "SINGLE-OP",
+    "notes": "Punteggio = somma dei punteggi di ogni contea. Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   },
+   {
+    "id": "UNL-FIXED",
+    "label": "Operatori/ricetrasmettitori illimitati, fissa",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   },
+   {
+    "id": "UNL-PORTABLE",
+    "label": "Operatori/ricetrasmettitori illimitati, portatile",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Punteggio = somma dei punteggi di ogni contea. Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   },
+   {
+    "id": "UNL-MOBILE",
+    "label": "Operatori/ricetrasmettitori illimitati, mobile",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Punteggio = somma dei punteggi di ogni contea. Nessuna categoria di modo o potenza. Ammesso l'aiuto (cluster); self-spotting e richieste di spot solo per stazioni MS mobili/portatili. Un solo nominativo per operatore."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "w5xx@arrl.net",
+   "deadlineDays": 25,
+   "format": "cabrillo",
+   "notes": "Entro il 30 aprile 2026, per e-mail a W5XX (o per posta all'indirizzo del callbook), con un riepilogo del punteggio (foglio di calcolo su arrlmiss.org). Accettati anche log scritti a mano leggibili."
+  }
+ }
 }

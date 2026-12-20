@@ -71,5 +71,92 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Solo modi analogici (CW, SSB, FM; niente FT8/DMR/C4FM, ripetitori o Echolink). Scambio RS(T) + progressivo da 001 per OGNI banda (prosegue tra i modi della stessa banda) + locatore a 6 caratteri. Punti: km × 1 (6 m), × 2 (2 m), × 3 (70 cm), poi × 1 FM, × 2 SSB, × 3 CW; punteggio = somma. Un solo QSO per banda con la stessa stazione: se la si lavora in più modi vale quello col fattore più alto (il programma tiene il primo e segna doppi gli altri). Stranieri: almeno 5 QSO con stazioni TA (multi-op 8) per inviare il log. Log solo EDI generato da N1MM (regole VHF_UHF_TA) da caricare su home.kayhan.name.tr:8080 entro due settimane: il nome del contest nell'EDI è quello dell'UDC N1MM."
+ "notes": "Solo modi analogici (CW, SSB, FM; niente FT8/DMR/C4FM, ripetitori o Echolink). Scambio RS(T) + progressivo da 001 per OGNI banda (prosegue tra i modi della stessa banda) + locatore a 6 caratteri. Punti: km × 1 (6 m), × 2 (2 m), × 3 (70 cm), poi × 1 FM, × 2 SSB, × 3 CW; punteggio = somma. Un solo QSO per banda con la stessa stazione: se la si lavora in più modi vale quello col fattore più alto (il programma tiene il primo e segna doppi gli altri). Stranieri: almeno 5 QSO con stazioni TA (multi-op 8) per inviare il log. Log solo EDI generato da N1MM (regole VHF_UHF_TA) da caricare su home.kayhan.name.tr:8080 entro due settimane: il nome del contest nell'EDI è quello dell'UDC N1MM.",
+ "rules": {
+  "source": "TA VHF-UHF Contest 2026 (English), https://trac.org.tr/tr/ta-vhf-uhf-contest-2026-english, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-SB-50-FM",
+    "label": "Singolo operatore monobanda 6 m solo FM",
+    "operator": "SINGLE-OP",
+    "band": "50",
+    "mode": "FM",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-SB-50-ALL",
+    "label": "Singolo operatore monobanda 6 m tutti i modi (CW/SSB/FM)",
+    "operator": "SINGLE-OP",
+    "band": "50",
+    "mode": "MIXED",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-SB-144-FM",
+    "label": "Singolo operatore monobanda 2 m solo FM",
+    "operator": "SINGLE-OP",
+    "band": "144",
+    "mode": "FM",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-SB-144-ALL",
+    "label": "Singolo operatore monobanda 2 m tutti i modi (CW/SSB/FM)",
+    "operator": "SINGLE-OP",
+    "band": "144",
+    "mode": "MIXED",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-SB-432-FM",
+    "label": "Singolo operatore monobanda 70 cm solo FM",
+    "operator": "SINGLE-OP",
+    "band": "432",
+    "mode": "FM",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-SB-432-ALL",
+    "label": "Singolo operatore monobanda 70 cm tutti i modi (CW/SSB/FM)",
+    "operator": "SINGLE-OP",
+    "band": "432",
+    "mode": "MIXED",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-MB-FM",
+    "label": "Singolo operatore multibanda solo FM",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "FM",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "SO-MB-ALL",
+    "label": "Singolo operatore multibanda tutti i modi (CW/SSB/FM)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Il log deve indicare monobanda o multibanda. Gli stranieri singolo operatore devono avere almeno 5 QSO con stazioni TA."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore multibanda tutti i modi",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Nel log i nominativi di tutti gli operatori. Gli stranieri multi-operatore devono avere almeno 8 QSO con stazioni TA."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://home.kayhan.name.tr:8080",
+   "deadlineDays": 15,
+   "format": "edi",
+   "notes": "Solo EDI generato da N1MM con il set di regole VHF_UHF_TA (2026: entro il 20 luglio). Solo modi analogici CW, SSB, FM: niente FT8/JT65, DMR, C4FM, ripetitori, Echolink o hotspot (squalifica). Progressivo da 001 per ogni banda, continuo tra i modi della stessa banda. Le stazioni portatili lo dichiarano nel QSO."
+  }
+ }
 }

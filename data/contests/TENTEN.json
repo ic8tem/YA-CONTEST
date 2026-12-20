@@ -64,5 +64,55 @@
  ],
  "score": "sumPoints",
  "logFormat": "adif",
- "notes": "Solo 10 m, contatti diretti (niente ripetitori, satelliti, Echolink). Winter e Summer Phone solo fonia (SSB, AM, FM); lo Sprint del 10 ottobre tutti i modi tranne quelli per segnali deboli. Scambio: nominativo, nome, numero 10-10 (il tuo in \"Club e numero socio\") e QTH (stato, provincia o paese); se l'altro non ha numero si scrive 0. 2 punti con chi passa un numero 10-10, 1 senza; ogni stazione una sola volta, qualunque sia il modo. Nessun moltiplicatore: punteggio = somma dei punti. I log valgono solo dai soci attivi (gli altri sono check log, tranne l'Open Season). Log con foglio riepilogativo e lista doppi (oltre 50 QSO) a tentencontest@ten-ten.org entro 8 giorni: il regolamento non prevede il Cabrillo (log ADIF per uso personale)."
+ "notes": "Solo 10 m, contatti diretti (niente ripetitori, satelliti, Echolink). Winter e Summer Phone solo fonia (SSB, AM, FM); lo Sprint del 10 ottobre tutti i modi tranne quelli per segnali deboli. Scambio: nominativo, nome, numero 10-10 (il tuo in \"Club e numero socio\") e QTH (stato, provincia o paese); se l'altro non ha numero si scrive 0. 2 punti con chi passa un numero 10-10, 1 senza; ogni stazione una sola volta, qualunque sia il modo. Nessun moltiplicatore: punteggio = somma dei punti. I log valgono solo dai soci attivi (gli altri sono check log, tranne l'Open Season). Log con foglio riepilogativo e lista doppi (oltre 50 QSO) a tentencontest@ten-ten.org entro 8 giorni: il regolamento non prevede il Cabrillo (log ADIF per uso personale).",
+ "rules": {
+  "source": "10-10 International QSO Party Rules (Operations Manual 5.2, regole del 25 novembre 2025), https://www.ten-ten.org/qso-party-rules/, verificato il 2026-12-20",
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "QRP (max 5 W in CW/digitale/RTTY, 10 W in fonia)",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "10M",
+    "powerMaxW": 10,
+    "notes": "In CW, digitale e RTTY al massimo 5 W. Anche coppie OM/YL o famiglie con nominativi e numeri 10-10 propri."
+   },
+   {
+    "id": "LOW",
+    "label": "Bassa potenza (max 150 W)",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "powerMaxW": 150
+   },
+   {
+    "id": "HIGH",
+    "label": "Alta potenza (oltre 150 W)",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M"
+   },
+   {
+    "id": "CLUB",
+    "label": "Club (licenza di club e iscrizione 10-10 attiva)",
+    "transmitter": "ONE",
+    "band": "10M",
+    "notes": "Un solo luogo e un solo set di apparati; elencare nominativo, nome e numero 10-10 di tutti gli operatori."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile (auto, camper, moto, barca, aereo…)",
+    "transmitter": "ONE",
+    "band": "10M",
+    "notes": "Niente antenna da stazione fissa, amplificatore o rete elettrica."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "tentencontest@ten-ten.org",
+   "deadlineDays": 8,
+   "format": "other",
+   "notes": "Timbro postale o invio entro 8 giorni dalla fine (lo Sprint del 10 ottobre entro il 18 ottobre). Foglio di copertina, log in ordine di tempo e lista doppi oltre 50 QSO; file Q95 non accettati. Validi come log solo quelli dei soci attivi (gli altri sono check log, tranne l'Open Season). Vietati più trasmettitori contemporanei con lo stesso nominativo; niente ripetitori, satelliti, IRLP, Echolink. Phone Party solo nella parte fonia dei 10 m; Sprint tutti i modi tranne quelli per segnali deboli."
+  }
+ }
 }

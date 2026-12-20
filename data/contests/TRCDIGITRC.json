@@ -84,5 +84,160 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Versione per i SOCI del Thracian Rose Club (per i non soci usa la definizione senza 'soci TRC'). Scambio: RS(T) + progressivo; i soci TRC aggiungono TRC attaccato al numero (599 001TRC): scrivi il numero ricevuto così com'è (es. 012TRC). Nel Cabrillo TRC va attaccato al numero senza spazio: il programma lo stampa separato ('001 TRC'), quindi correggi il file prima dell'invio e aggiungi CATEGORY-OVERLAY: TRC. Punti: QSO con stazione TRC 10 (tra soci TRC 1); altro continente 2; stesso continente (anche stesso paese) 1. Solo RTTY; ogni stazione una volta per banda. Moltiplicatori per banda: paesi DXCC, più i paesi DXCC dei soci TRC lavorati (moltiplicatore separato). Punteggio: punti × (DXCC + DXCC TRC). Log Cabrillo su trcdx.org/upload-logs entro 7 giorni."
+ "notes": "Versione per i SOCI del Thracian Rose Club (per i non soci usa la definizione senza 'soci TRC'). Scambio: RS(T) + progressivo; i soci TRC aggiungono TRC attaccato al numero (599 001TRC): scrivi il numero ricevuto così com'è (es. 012TRC). Nel Cabrillo TRC va attaccato al numero senza spazio: il programma lo stampa separato ('001 TRC'), quindi correggi il file prima dell'invio e aggiungi CATEGORY-OVERLAY: TRC. Punti: QSO con stazione TRC 10 (tra soci TRC 1); altro continente 2; stesso continente (anche stesso paese) 1. Solo RTTY; ogni stazione una volta per banda. Moltiplicatori per banda: paesi DXCC, più i paesi DXCC dei soci TRC lavorati (moltiplicatore separato). Punteggio: punti × (DXCC + DXCC TRC). Log Cabrillo su trcdx.org/upload-logs entro 7 giorni.",
+ "rules": {
+  "source": "TRC DIGI Contest 2026 (12–13 dicembre 2026), https://trcdx.org/rules-trc-digi/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 36
+  },
+  "categories": [
+   {
+    "id": "SO/AB/HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "band": "ALL",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/TB/HP",
+    "label": "Singolo operatore tre bande alta potenza",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/AB/LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (max 100 W)",
+    "band": "ALL",
+    "power": "LOW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO/TB/LP",
+    "label": "Singolo operatore tre bande bassa potenza (max 100 W)",
+    "power": "LOW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO/10",
+    "label": "Singolo operatore monobanda 10 m",
+    "band": "10M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/15",
+    "label": "Singolo operatore monobanda 15 m",
+    "band": "15M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/20",
+    "label": "Singolo operatore monobanda 20 m",
+    "band": "20M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/40",
+    "label": "Singolo operatore monobanda 40 m",
+    "band": "40M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/80",
+    "label": "Singolo operatore monobanda 80 m",
+    "band": "80M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/160",
+    "label": "Singolo operatore monobanda 160 m",
+    "band": "160M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "SO/AB/QRP",
+    "label": "Singolo operatore tutte le bande QRP (max 5 W)",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "overlay": "TRC"
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Può operare per tutte le 36 ore.",
+    "overlay": "TRC"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://trcdx.org/upload-logs/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo (CONTEST: TRC-DIGI) entro 7 giorni dalla fine; file nominativo.log; in caso di problemi email a logs-trcdigi@trcdx.org con il nominativo nell'oggetto. Non togliere né segnare i doppi. Soci TRC: CATEGORY-OVERLAY: TRC e TRC attaccato al numero senza spazio (599 001TRC)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

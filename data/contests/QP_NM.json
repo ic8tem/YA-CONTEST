@@ -142,5 +142,54 @@
   "LOW": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 3 lettere (NM), stato/provincia/entità DXCC (gli altri; nel Cabrillo i DX registrano \"DX\", come qui). 1 punto in fonia, 2 in CW e digitale (FT8/FT4 solo con lo scambio completo); ogni stazione una volta per banda e modo. 160–10 m senza WARC, 6 e 2 m. Fuori NM si lavorano solo stazioni NM; moltiplicatori le 33 contee, una volta sola. Stazioni NM: contee + 50 stati (qui NM con la prima contea, DA VERIFICARE; DC = MD) + 13 province + DXCC (esclusi USA e Canada), una volta sola. Fattore di potenza: QRP ×5, fino a 150 W ×2 (qui fino a 100 W: tra 100 e 150 W va corretto a mano). Non modellati: bonus 5000 punti per contea dei mobili NM (15 QSO), mobili che cambiano contea, linee di contea; il bonus W1AW/5 valeva solo nel 2026. Log Cabrillo a logs@newmexicoqsoparty.org entro due settimane (2026: 25 aprile)."
+ "notes": "Scambio: RS(T) + contea a 3 lettere (NM), stato/provincia/entità DXCC (gli altri; nel Cabrillo i DX registrano \"DX\", come qui). 1 punto in fonia, 2 in CW e digitale (FT8/FT4 solo con lo scambio completo); ogni stazione una volta per banda e modo. 160–10 m senza WARC, 6 e 2 m. Fuori NM si lavorano solo stazioni NM; moltiplicatori le 33 contee, una volta sola. Stazioni NM: contee + 50 stati (qui NM con la prima contea, DA VERIFICARE; DC = MD) + 13 province + DXCC (esclusi USA e Canada), una volta sola. Fattore di potenza: QRP ×5, fino a 150 W ×2 (qui fino a 100 W: tra 100 e 150 W va corretto a mano). Non modellati: bonus 5000 punti per contea dei mobili NM (15 QSO), mobili che cambiano contea, linee di contea; il bonus W1AW/5 valeva solo nel 2026. Log Cabrillo a logs@newmexicoqsoparty.org entro due settimane (2026: 25 aprile).",
+ "rules": {
+  "source": "2026 New Mexico QSO Party Form Packet / Rules (09-04-2026), PDF linkato da https://www.newmexicoqsoparty.org/wp/details/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "NMQP: le stazioni fuori dal New Mexico collegano solo stazioni del New Mexico (solo contee NM)"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo segnale alla volta; tutto entro un cerchio di 500 m (anche portatili). Chi vuole la designazione Expedition (solo NM, almeno 30 QSO per luogo, niente rete elettrica) lo scrive nel soapbox. Fattore di potenza (la più alta usata): QRP 5 W ×5, bassa fino a 150 W ×2, alta oltre 150 W ×1. Spotting e self-spotting ammessi. Bande 160–10 m, 6 e 2 m (niente WARC né 60 m)."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore (solo New Mexico)",
+    "operator": "MULTI-OP",
+    "notes": "Un solo segnale per banda e modo alla volta; tutto entro un cerchio di 500 m. Fattore di potenza (la più alta usata): QRP 5 W ×5, bassa fino a 150 W ×2, alta oltre 150 W ×1. Spotting e self-spotting ammessi. Bande 160–10 m, 6 e 2 m (niente WARC né 60 m)."
+   },
+   {
+    "id": "MOB-SO",
+    "label": "Mobile singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Una persona opera, registra e guida; 5000 punti di bonus per ogni contea con almeno 15 QSO validi (solo mobili NM). Fattore di potenza (la più alta usata): QRP 5 W ×5, bassa fino a 150 W ×2, alta oltre 150 W ×1. Spotting e self-spotting ammessi. Bande 160–10 m, 6 e 2 m (niente WARC né 60 m)."
+   },
+   {
+    "id": "MOB-MO",
+    "label": "Mobile multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Più persone operano, registrano e guidano; 5000 punti di bonus per ogni contea con almeno 15 QSO validi (solo mobili NM). Fattore di potenza (la più alta usata): QRP 5 W ×5, bassa fino a 150 W ×2, alta oltre 150 W ×1. Spotting e self-spotting ammessi. Bande 160–10 m, 6 e 2 m (niente WARC né 60 m)."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "logs@newmexicoqsoparty.org",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Entro due settimane (2026: 25 aprile). Cabrillo per e-mail; log cartacei solo con i moduli del sito (New Mexico QSO Party c/o Amateur Radio Caravan Club, PO Box 36365, Albuquerque, NM 87176-6365). Log incompleti o in ritardo = check log."
+  }
+ }
 }

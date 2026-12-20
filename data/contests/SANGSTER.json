@@ -99,5 +99,58 @@
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
  "notes": "Solo CW in 80 m; i ZL al massimo 5 W PEP, gli stranieri con la potenza della propria licenza. Valgono solo i QSO tra ZL e tra ZL e stranieri (stranieri tra loro 0 punti). Scambio: ZL RST + progressivo + numero della branch NZART (es. 599 001 11: scrivilo in Stazione › Sezione); stranieri RST + progressivo. Punti: ZL-estero 10, ZL-ZL 5, estero-ZL 10. Moltiplicatori: branch diverse lavorate (la propria branch dà punti ma non moltiplicatore: non gestito). Punteggio: punti × branch. La stessa stazione si può rilavorare in ogni mezz'ora (08:00–08:29, 08:30–08:59...) ma non due volte di fila senza un QSO intermedio o 5 minuti: il programma segna doppio ogni QSO ripetuto sulla banda, va lasciato nel log. Log (testo, Cabrillo, Word o Excel) con foglio riassuntivo a sangster@nzart.org.nz entro il quarto sabato dopo il contest. Nome CONTEST: del Cabrillo non indicato: da confermare. Stesso corrispondente rilavorabile in ogni mezz'ora (periodi di 30 minuti allineati all'ora UTC).",
- "dupePeriodMinutes": 30
+ "dupePeriodMinutes": 30,
+ "rules": {
+  "source": "NZART Sangster Shield Rules, https://www.nzart.org.nz/activities/contests/sangster-shield (aggiornato il 7 dicembre 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!ZL",
+     "his": "!ZL"
+    },
+    "reason": "Sangster Shield: valgono solo i QSO ZL-ZL e ZL-estero, non tra stazioni estere"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "OPEN",
+    "label": "Sangster Shield Open Section",
+    "mode": "CW",
+    "band": "80M",
+    "notes": "Stazioni ZL al massimo 5 W PEP; stazioni estere fino alla potenza della propria licenza. Portatili e mobili ammessi. Per il punteggio pieno almeno 20 QSO e attività in almeno 3 mezz'ore."
+   },
+   {
+    "id": "TRANSISTOR",
+    "label": "Transistor Trophy (chi partecipa per la prima volta)",
+    "mode": "CW",
+    "band": "80M",
+    "notes": "Stazioni ZL al massimo 5 W PEP."
+   },
+   {
+    "id": "ARTHUR-STEVENS",
+    "label": "Arthur Stevens (South Island) Trophy (stazioni dell'Isola del Sud)",
+    "mode": "CW",
+    "band": "80M",
+    "notes": "Stazioni ZL al massimo 5 W PEP."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "sangster@nzart.org.nz",
+   "deadlineDays": 28,
+   "format": "other",
+   "notes": "Entro il quarto sabato dopo il contest (per posta o email). Log in testo, Cabrillo, Word o Excel con foglio riepilogativo (nominativo, QSO ZL ed esteri, branch lavorate, punteggio, apparati) e dichiarazione firmata. Stessa stazione una volta per mezz'ora (08:00–08:29, 08:30–08:59…), non due volte di fila senza un altro QSO o 5 minuti in mezzo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

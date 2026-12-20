@@ -109,5 +109,145 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo 10 m (CW tra 28000 e 28300 kHz), CW e SSB; la stessa stazione si lavora una volta per modo. Scambio RS(T) + zona CQ. Punti per i non sudamericani: Sud America 4, altri paesi 2, /MM e /AM 2, stesso paese 0; per i sudamericani: Sud America fuori dal proprio paese 2, fuori dal Sud America 4, /MM /AM 2, stesso paese 0. Moltiplicatori: prefissi diversi + zone CQ (una volta nel contest; i QSO con il proprio paese, a 0 punti, non li contano: interpretazione). Punteggio: punti × (prefissi + zone). Niente autospot. Log Cabrillo sul sito o a logs@sa10m.com.ar entro 7 giorni. Nome CONTEST: del Cabrillo nella pagina di specifiche (iframe non leggibile): SA10M da confermare."
+ "notes": "Solo 10 m (CW tra 28000 e 28300 kHz), CW e SSB; la stessa stazione si lavora una volta per modo. Scambio RS(T) + zona CQ. Punti per i non sudamericani: Sud America 4, altri paesi 2, /MM e /AM 2, stesso paese 0; per i sudamericani: Sud America fuori dal proprio paese 2, fuori dal Sud America 4, /MM /AM 2, stesso paese 0. Moltiplicatori: prefissi diversi + zone CQ (una volta nel contest; i QSO con il proprio paese, a 0 punti, non li contano: interpretazione). Punteggio: punti × (prefissi + zone). Niente autospot. Log Cabrillo sul sito o a logs@sa10m.com.ar entro 7 giorni. Nome CONTEST: del Cabrillo nella pagina di specifiche (iframe non leggibile): SA10M da confermare.",
+ "rules": {
+  "source": "SA 10 Meter Contest, regolamento 2026 (14–15 marzo 2026), https://sa10m.com.ar/wp/rules/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-MIXED-HP",
+    "label": "Singolo operatore misto CW+SSB alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "band": "10M",
+    "powerMaxW": 1500,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-CW-HP",
+    "label": "Singolo operatore CW alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "band": "10M",
+    "powerMaxW": 1500,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza (max 1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "band": "10M",
+    "powerMaxW": 1500,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-MIXED-LP",
+    "label": "Singolo operatore misto CW+SSB bassa potenza (max 150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "band": "10M",
+    "powerMaxW": 150,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (max 150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "band": "10M",
+    "powerMaxW": 150,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (max 150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "band": "10M",
+    "powerMaxW": 150,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-MIXED-QRP",
+    "label": "Singolo operatore misto CW+SSB QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "band": "10M",
+    "powerMaxW": 5,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-CW-QRP",
+    "label": "Singolo operatore CW QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "band": "10M",
+    "powerMaxW": 5,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "SO-SSB-QRP",
+    "label": "Singolo operatore SSB QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "band": "10M",
+    "powerMaxW": 5,
+    "notes": "Nessun limite di tempo; un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore, misto, alta potenza (max 1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "band": "10M",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; assistenza ammessa."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "segments": [
+   {
+    "band": "10",
+    "mode": "CW",
+    "minKHz": 28000,
+    "maxKHz": 28300,
+    "forbidden": false,
+    "reason": "SA10M: i QSO in CW solo tra 28000 e 28300 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://sa10m.com.ar/wp/logs-2/upload-log/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "In alternativa per email a logs@sa10m.com.ar. Vietato l'autospot. Niente QSO cross-mode né via ripetitore. Errori di nominativo e NIL: QSO tolto e penalità di due volte i suoi punti."
+  }
+ }
 }

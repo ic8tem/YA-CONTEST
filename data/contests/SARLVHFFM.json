@@ -15,6 +15,19 @@
   "70cm"
  ],
  "dupe": "band",
+ "stationTypes": {
+  "SADC": {
+   "countries": [
+    "ZS",
+    "V5",
+    "A2",
+    "Z2",
+    "C9",
+    "7P",
+    "3DA"
+   ]
+  }
+ },
  "sent": {
   "*": [
    "rst",
@@ -56,5 +69,33 @@
  ],
  "score": "sumBandPointsTimesMults",
  "logFormat": "adif",
- "notes": "Aperto solo a Sudafrica, Namibia, Botswana, Zimbabwe, Mozambico, Lesotho ed eSwatini; valgono solo i QSO con questi paesi. Solo FM su 6 m, 2 m e 70 cm, stessa stazione una volta per banda, niente ripetitori, satelliti, EME, Echolink, crossband. Scambio: rapporto + locatore a 6 caratteri (senza locatore nel log il QSO vale 0). Punti: 1 per km; per ogni banda somma dei km × quadrati (4 caratteri) diversi della banda; punteggio = somma delle bande. Distanza: km tra i centri dei locatori arrotondati (il foglio SARL calcola da sé, arrotondamento non verificato). Autospot solo nel gruppo WhatsApp ufficiale. Log solo Excel (foglio SARL VHF/UHF su contest.sarl.org.za, macro attive). Nome Cabrillo non previsto. Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti."
+ "notes": "Aperto solo a Sudafrica, Namibia, Botswana, Zimbabwe, Mozambico, Lesotho ed eSwatini; valgono solo i QSO con questi paesi. Solo FM su 6 m, 2 m e 70 cm, stessa stazione una volta per banda, niente ripetitori, satelliti, EME, Echolink, crossband. Scambio: rapporto + locatore a 6 caratteri (senza locatore nel log il QSO vale 0). Punti: 1 per km; per ogni banda somma dei km × quadrati (4 caratteri) diversi della banda; punteggio = somma delle bande. Distanza: km tra i centri dei locatori arrotondati (il foglio SARL calcola da sé, arrotondamento non verificato). Autospot solo nel gruppo WhatsApp ufficiale. Log solo Excel (foglio SARL VHF/UHF su contest.sarl.org.za, macro attive). Nome Cabrillo non previsto. Log entro 5 giorni dalla fine (23:59 ora sudafricana del 5° giorno) su https://mysarl.org.za/contests/uploads.php (se il sito non va: contest@sarl.org.za, file col nominativo e il nome del contest). Gli stranieri devono avere almeno un QSO con l'area bersaglio del contest. I doppi vanno lasciati nel log a 0 punti.",
+ "rules": {
+  "source": "SARL Contest Manual 2027 v1.1 (17/12/2026), https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf, verificato il 2026-12-20 (SARL VHF/UHF FM Mode Contest)",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!SADC"
+    },
+    "reason": "SARL VHF/UHF FM: aperto solo a ZS, V5, A2, Z2, C9, 7P e 3DA"
+   },
+   {
+    "when": {
+     "his": "!SADC"
+    },
+    "reason": "SARL VHF/UHF FM: valgono solo i QSO con ZS, V5, A2, Z2, C9, 7P e 3DA"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [],
+  "submission": {
+   "method": "web",
+   "address": "https://mysarl.org.za/contests/uploads.php",
+   "deadlineDays": 5,
+   "format": "other",
+   "notes": "Solo foglio Excel SARL VHF/UHF (contest.sarl.org.za, macro attive; non scrivere le distanze a mano). Multi-operatore, club e field station: nomi di tutti gli operatori nel riepilogo. Solo FM; niente EME, ripetitori, satelliti, IRLP/Echolink, cross-band. Autospot solo nel gruppo WhatsApp ufficiale. Upload su https://mysarl.org.za/contests/uploads.php entro le 23:59 ora sudafricana (CAT) del 5° giorno; se il sito non va, email a contest@sarl.org.za con nominativo e nome del contest nel file. Gli stranieri devono avere almeno un QSO con l'area bersaglio. I doppi vanno lasciati nel log a 0 punti."
+  }
+ }
 }

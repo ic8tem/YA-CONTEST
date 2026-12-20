@@ -74,5 +74,96 @@
   }
  ],
  "score": "sumPoints",
- "notes": "Regolamento ufficiale RSGB International Low Power Contest 2026: 19 luglio 2026, 09:00–12:00 e 13:00–16:00 UTC, solo CW: 3510–3580 (consigliati 3540–3560), 7000–7040 (7020–7040), 14000–14060 (14040–14060) kHz. Potenza massima 10 W (sezioni 10 W e 5 W, fisse o portatili; le portatili firmano /P). Scambio: RS(T) + progressivo (continuo su bande e sessioni) + potenza con la W al posto della virgola ('1W', '10W', '1W5'; oltre 10 W 'QRO'): la potenza inviata viene da 'Potenza' delle impostazioni stazione. Punti: 15 con stazioni Low Power (≤10 W) portatili o mobili (/P, /M), 10 con Low Power fisse, 5 con tutte le altre. Ogni stazione una volta per banda. Punteggio = somma dei punti. Log Cabrillo RSGB-LOW-POWER entro le 23:59:59 UTC del quinto giorno dopo. Errori: perdita di altri 10 punti. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB International Low Power Contest 2026: 19 luglio 2026, 09:00–12:00 e 13:00–16:00 UTC, solo CW: 3510–3580 (consigliati 3540–3560), 7000–7040 (7020–7040), 14000–14060 (14040–14060) kHz. Potenza massima 10 W (sezioni 10 W e 5 W, fisse o portatili; le portatili firmano /P). Scambio: RS(T) + progressivo (continuo su bande e sessioni) + potenza con la W al posto della virgola ('1W', '10W', '1W5'; oltre 10 W 'QRO'): la potenza inviata viene da 'Potenza' delle impostazioni stazione. Punti: 15 con stazioni Low Power (≤10 W) portatili o mobili (/P, /M), 10 con Low Power fisse, 5 con tutte le altre. Ogni stazione una volta per banda. Punteggio = somma dei punti. Log Cabrillo RSGB-LOW-POWER entro le 23:59:59 UTC del quinto giorno dopo. Errori: perdita di altri 10 punti. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB International Low Power Contest 2026, https://www.rsgbcc.org/hf/rules/2026/rqrp.shtml, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "utc": "12:00-12:59"
+    },
+    "reason": "Low Power: pausa tra le due sessioni (09:00–12:00 e 13:00–16:00 UTC)"
+   }
+  ],
+  "timing": {
+   "durationHours": 7
+  },
+  "categories": [
+   {
+    "id": "UK-FIXED-10W",
+    "label": "UK&CD stazione fissa, max 10 W",
+    "mode": "CW",
+    "powerMaxW": 10,
+    "notes": "Singolo o multi-operatore; Assisted o Unassisted si sceglie all'invio del log. Un solo segnale alla volta."
+   },
+   {
+    "id": "UK-PORTABLE-10W",
+    "label": "UK&CD stazione portatile (/P), max 10 W",
+    "mode": "CW",
+    "powerMaxW": 10,
+    "notes": "Antenne alte al massimo 15 m, non più di due sostegni; niente operazione remota."
+   },
+   {
+    "id": "UK-FIXED-5W",
+    "label": "UK&CD stazione fissa, max 5 W",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "UK-PORTABLE-5W",
+    "label": "UK&CD stazione portatile (/P), max 5 W",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Antenne alte al massimo 15 m, non più di due sostegni; niente operazione remota."
+   },
+   {
+    "id": "NONUK-10W",
+    "label": "Fuori UK&CD, fissa o portatile, max 10 W",
+    "mode": "CW",
+    "powerMaxW": 10
+   },
+   {
+    "id": "NONUK-5W",
+    "label": "Fuori UK&CD, fissa o portatile, max 5 W",
+    "mode": "CW",
+    "powerMaxW": 5
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3580,
+    "forbidden": false,
+    "reason": "Low Power: 80 m solo 3510–3580 kHz (consigliati 3540–3560)"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7000,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "Low Power: 40 m solo 7000–7040 kHz (consigliati 7020–7040)"
+   },
+   {
+    "band": "20",
+    "mode": "CW",
+    "minKHz": 14000,
+    "maxKHz": 14060,
+    "forbidden": false,
+    "reason": "Low Power: 20 m solo 14000–14060 kHz (consigliati 14040–14060)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Entro le 23:59:59 UTC del quinto giorno dopo la fine. Errori: perdita di 10 punti in più."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

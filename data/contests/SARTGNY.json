@@ -71,5 +71,48 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo RTTY, 80 e 40 m. Scambio: RST + progressivo da 001 + nome + \"Buon anno\" nella propria lingua (niente abbreviazioni tipo HNY: scrivi il nome in Stazione › Nome e aggiungi l'augurio a mano o nelle macro). 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori per banda: paesi DXCC fuori dalla Scandinavia; in Scandinavia (JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM, TF) ogni cifra del prefisso per paese (SI3, SK3, SM3, 7S3 = SM3; senza cifra conta l'area 0, es. LA/G3XYZ = LA0). Punteggio: punti × moltiplicatori. Cabrillo: CONTEST: SARTG-NY-RTTY con RST, numero e nome inviati e ricevuti; l'augurio inviato in una riga SOAPBOX. Classe A una radio: 5 minuti sulla banda dopo un QSO su banda nuova (non controllato). Log entro il 31 gennaio (robot ua9qcq.com)."
+ "notes": "Solo RTTY, 80 e 40 m. Scambio: RST + progressivo da 001 + nome + \"Buon anno\" nella propria lingua (niente abbreviazioni tipo HNY: scrivi il nome in Stazione › Nome e aggiungi l'augurio a mano o nelle macro). 1 punto a QSO, stessa stazione una volta per banda. Moltiplicatori per banda: paesi DXCC fuori dalla Scandinavia; in Scandinavia (JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM, TF) ogni cifra del prefisso per paese (SI3, SK3, SM3, 7S3 = SM3; senza cifra conta l'area 0, es. LA/G3XYZ = LA0). Punteggio: punti × moltiplicatori. Cabrillo: CONTEST: SARTG-NY-RTTY con RST, numero e nome inviati e ricevuti; l'augurio inviato in una riga SOAPBOX. Classe A una radio: 5 minuti sulla banda dopo un QSO su banda nuova (non controllato). Log entro il 31 gennaio (robot ua9qcq.com).",
+ "rules": {
+  "source": "SARTG New Year RTTY Contest, regolamento 2027 (1° gennaio 2027), https://www.sartg.com/contest/nyrules.htm, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Classe A: una radio, tutte le bande",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "assisted": "ASSISTED",
+    "notes": "Dopo un QSO su una banda nuova si resta su quella banda per 5 minuti; chi cambia banda due volte in meno di 5 minuti passa in classe B. Multi-operatore ammesso. Cluster ammesso."
+   },
+   {
+    "id": "B",
+    "label": "Classe B: due radio, tutte le bande",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "assisted": "ASSISTED",
+    "notes": "Un solo segnale in aria alla volta, cambi di banda liberi. Multi-operatore ammesso."
+   },
+   {
+    "id": "C",
+    "label": "Classe C: SWL, tutte le bande",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "RTTY"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://ua9qcq.com/submit_log.php",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Entro il 31 gennaio. CONTEST: SARTG-NY-RTTY; ogni riga QSO con RST, numero e nome inviati e ricevuti; l'augurio inviato in una riga SOAPBOX. In alternativa email a contest@sartg.com o posta (SM5FUG). Log senza nome o numero ricevuti = check log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

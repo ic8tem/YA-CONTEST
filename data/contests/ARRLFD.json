@@ -81,5 +81,82 @@
   "HIGH": 1
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: classe (numero di trasmettitori + lettera A–F, es. \"3A\") e sezione ARRL/RAC; le stazioni DX inviano classe + \"DX\" (es. \"1D DX\"). Scrivi la classe in \"Club e numero socio\" e la sezione (o DX) in \"Sezione\". Partecipano le stazioni ARRL/RAC e dei paesi IARU Regione 2; le stazioni DX di altre regioni (es. Italia) possono essere collegate e dare punti, ma possono inviare solo un check-log. Ogni stazione una volta per banda e per modo (fonia, CW, digitale: tutti i modi digitali sono equivalenti). Fonia 1 punto, CW e digitale 2 punti. Moltiplicatore di potenza sull'intero punteggio QSO, dato dalla potenza massima usata: ×5 se ≤5 W e alimentazione non da rete né generatore (batterie, sole...), ×2 fino a 100 W (anche ≤5 W da rete o generatore: in quel caso imposta la potenza a più di 5 W), ×1 oltre 100 W. I punti bonus (alimentazione d'emergenza, media, satellite, GOTA, messaggi...) si sommano a mano dopo il moltiplicatore. Bande 160, 80, 40, 20, 15, 10 m e tutte da 50 MHz in su (niente 60/30/17/12 m); niente QSO via ripetitore. Il resoconto va su field-day.arrl.org (il Cabrillo vale come dupe sheet). Nome Cabrillo ARRL-FD: convenzione dei programmi, non indicata nel regolamento."
+ "notes": "Scambio: classe (numero di trasmettitori + lettera A–F, es. \"3A\") e sezione ARRL/RAC; le stazioni DX inviano classe + \"DX\" (es. \"1D DX\"). Scrivi la classe in \"Club e numero socio\" e la sezione (o DX) in \"Sezione\". Partecipano le stazioni ARRL/RAC e dei paesi IARU Regione 2; le stazioni DX di altre regioni (es. Italia) possono essere collegate e dare punti, ma possono inviare solo un check-log. Ogni stazione una volta per banda e per modo (fonia, CW, digitale: tutti i modi digitali sono equivalenti). Fonia 1 punto, CW e digitale 2 punti. Moltiplicatore di potenza sull'intero punteggio QSO, dato dalla potenza massima usata: ×5 se ≤5 W e alimentazione non da rete né generatore (batterie, sole...), ×2 fino a 100 W (anche ≤5 W da rete o generatore: in quel caso imposta la potenza a più di 5 W), ×1 oltre 100 W. I punti bonus (alimentazione d'emergenza, media, satellite, GOTA, messaggi...) si sommano a mano dopo il moltiplicatore. Bande 160, 80, 40, 20, 15, 10 m e tutte da 50 MHz in su (niente 60/30/17/12 m); niente QSO via ripetitore. Il resoconto va su field-day.arrl.org (il Cabrillo vale come dupe sheet). Nome Cabrillo ARRL-FD: convenzione dei programmi, non indicata nel regolamento.",
+ "rules": {
+  "source": "ARRL Field Day 2026 Rules (rivisto 4/2026), https://www.arrl.org/files/file/Field-Day/2026/2026-Field-Day-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 27
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Classe A – club o gruppo portatile (3 o più persone)",
+    "operator": "MULTI-OP",
+    "powerMaxW": 500,
+    "notes": "Numero di trasmettitori simultanei + A (es. 3A). Fuori dalle sedi abituali, tutto entro 300 m, solo alimentazione indipendente dalla rete (altrimenti A-Commercial). Ammessi una stazione GOTA e una stazione VHF/UHF in più. Massimo 500 W PEP."
+   },
+   {
+    "id": "AB",
+    "label": "Classe A-Battery – club o gruppo portatile a batteria (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Come la classe A, ma tutti i QSO con 5 W al massimo e alimentazione non da rete né da generatore a motore (anche la GOTA)."
+   },
+   {
+    "id": "B",
+    "label": "Classe B – portatile di una o due persone",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 500,
+    "notes": "Al massimo due persone; niente GOTA né stazione VHF in più. Massimo 500 W PEP. Classifiche separate per 1 e 2 persone."
+   },
+   {
+    "id": "BB",
+    "label": "Classe B-Battery – portatile di una o due persone a batteria (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Tutti i QSO con 5 W al massimo e alimentazione non da rete né da generatore a motore."
+   },
+   {
+    "id": "C",
+    "label": "Classe C – mobile",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 500,
+    "notes": "Veicoli che operano in movimento (anche marittimi e aeronautici mobili). Massimo 500 W PEP."
+   },
+   {
+    "id": "D",
+    "label": "Classe D – stazione fissa con rete elettrica",
+    "powerMaxW": 100,
+    "notes": "Stazione abituale con alimentazione dalla rete; lavora tutte le stazioni del Field Day. Massimo 100 W PEP."
+   },
+   {
+    "id": "E",
+    "label": "Classe E – stazione fissa con alimentazione d'emergenza",
+    "powerMaxW": 100,
+    "notes": "Come la D, ma trasmettitori e ricevitori con alimentazione d'emergenza. Massimo 100 W PEP."
+   },
+   {
+    "id": "F",
+    "label": "Classe F – centro operativo d'emergenza (EOC)",
+    "operator": "MULTI-OP",
+    "powerMaxW": 100,
+    "notes": "In un EOC istituito da un ente pubblico o da un'organizzazione servita; ammessa la stazione VHF in più. Massimo 100 W PEP."
+   },
+   {
+    "id": "DX",
+    "label": "Stazioni DX fuori dalla Regione 2 IARU",
+    "operator": "CHECKLOG",
+    "notes": "Possono essere collegate e dare punti, ma inviano solo un check log."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://field-day.arrl.org/fdentry.php",
+   "deadlineDays": 30,
+   "format": "other",
+   "notes": "Foglio riassuntivo con la web app più elenco dei QSO per banda e modo (dupe sheet; il Cabrillo vale come dupe sheet) e prove dei bonus; in alternativa e-mail a fieldday@arrl.org o posta (Field Day Entries, 225 Main St, Newington, CT 06111). 2026: entro martedì 28 luglio; niente invii in ritardo. Il log completo non va inviato."
+  }
+ }
 }

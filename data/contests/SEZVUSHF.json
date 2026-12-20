@@ -95,5 +95,62 @@
    "factor": 0
   }
  ],
- "notes": "Validi solo i QSO con stazioni in Italia (i QSO con l'estero valgono 0). Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Log EDI con il codice della propria sezione. Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest."
+ "notes": "Validi solo i QSO con stazioni in Italia (i QSO con l'estero valgono 0). Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Log EDI con il codice della propria sezione. Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
+ "rules": {
+  "source": "Contest delle Sezioni ARI V-U-SHF 2026, https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!IT"
+    },
+    "reason": "Contest Sezioni V-U-SHF: valgono solo i QSO con stazioni in Italia (punti zero con l'estero)"
+   }
+  ],
+  "categories": [
+   {
+    "id": "1A",
+    "label": "144 MHz stazione fissa",
+    "band": "144",
+    "notes": "Tornata 144 MHz: domenica di metà marzo 09:00–15:00 UTC."
+   },
+   {
+    "id": "1B",
+    "label": "144 MHz stazione portatile",
+    "band": "144",
+    "notes": "Tornata 144 MHz: domenica di metà marzo 09:00–15:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
+   },
+   {
+    "id": "2A",
+    "label": "432 MHz stazione fissa",
+    "band": "432",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC."
+   },
+   {
+    "id": "2B",
+    "label": "432 MHz stazione portatile",
+    "band": "432",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
+   },
+   {
+    "id": "3A",
+    "label": "1,2 GHz e superiori stazione fissa (categoria unica, progressivi distinti per banda)",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC."
+   },
+   {
+    "id": "3B",
+    "label": "1,2 GHz e superiori stazione portatile (categoria unica, progressivi distinti per banda)",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Entro le 23:59 del mercoledì dopo ciascuna tornata (2026: 18 marzo e 15 aprile). Log EDI con il codice della propria sezione ben evidenziato. Solo SSB e CW; niente ripetitori, transponder, link o EME. Vietato cambiare nominativo durante la gara."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -49,5 +49,39 @@
    "per": "contest"
   }
  ],
- "notes": "Regolamento ufficiale RSGB Eclipse FT8 Contest 2026: 12 agosto 2026, 16:30–19:30 UTC, solo 40 m FT8 (7074 kHz), FT8 standard di WSJT-X 2.6.1 o successivo, NON i formati contest. Scambio: solo rapporto di segnale (né progressivo né locatore). 1 punto per QSO con il proprio continente, 3 con altri continenti; ogni stazione una volta sola; punteggio = punti × entità DXCC collegate. Log ADIF (preferito) o Cabrillo nel formato RSGB-FT4 entro 24 ore. Il regolamento non contiene la clausola sui log russi e bielorussi."
+ "notes": "Regolamento ufficiale RSGB Eclipse FT8 Contest 2026: 12 agosto 2026, 16:30–19:30 UTC, solo 40 m FT8 (7074 kHz), FT8 standard di WSJT-X 2.6.1 o successivo, NON i formati contest. Scambio: solo rapporto di segnale (né progressivo né locatore). 1 punto per QSO con il proprio continente, 3 con altri continenti; ogni stazione una volta sola; punteggio = punti × entità DXCC collegate. Log ADIF (preferito) o Cabrillo nel formato RSGB-FT4 entro 24 ore. Il regolamento non contiene la clausola sui log russi e bielorussi.",
+ "rules": {
+  "source": "RSGB Eclipse FT8 Contest 2026, https://www.rsgbcc.org/hf/rules/2026/r_eclipse_ft8.shtml (aggiornato il 24 giugno 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "UK-OPEN",
+    "label": "UK OPEN: potenza massima della licenza, una radio, automazione ammessa (solo UK&CD)",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "band": "40M",
+    "notes": "Singolo o multi-operatore; tutte le iscrizioni sono Assisted."
+   },
+   {
+    "id": "NONUK-OPEN",
+    "label": "Non-UK OPEN: potenza massima della licenza, una radio, automazione ammessa (fuori UK&CD)",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "mode": "DIGI",
+    "band": "40M",
+    "notes": "Singolo o multi-operatore; tutte le iscrizioni sono Assisted."
+   }
+  ],
+  "segments": [],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 1,
+   "format": "adif",
+   "notes": "Entro 24 ore dalla fine. ADIF di WSJT-X (preferito) o Cabrillo nel formato RSGB-FT4. Errori: perdita di 1 punto QSO in più."
+  }
+ }
 }

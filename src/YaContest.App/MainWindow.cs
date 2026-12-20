@@ -512,6 +512,15 @@ public sealed partial class MainWindow : Window
         {
             var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
+            if (f.Kind == "serial")
+                tb.TextChanged += (_, _) =>
+                {
+                    // numeri abbreviati mentre si scrive: «ttn» → «009» (N = 9, T/O = 0, A = 1)
+                    var t = tb.Text ?? "";
+                    if (!_s.CutNumbers || t.Length == 0 || t.All(char.IsDigit)) return;
+                    var n = ScoringEngine.CutNumbers(t);
+                    if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
+                };
             tb.TextChanged += (_, _) => OnExchangeChanged();
             _exch.Add(tb);
             _exchPanel.Children.Add(Labeled(f.Label.Length > 0 ? f.Label : f.Id, tb));
@@ -611,6 +620,9 @@ public sealed partial class MainWindow : Window
             q.SentNr = _session.NextSerial(q.Band);
             q.SentExch = _session.Engine.SentExchange(q.SentNr, _mode);
             var f = _session.Engine.FieldsFor(q.Call, q.RcvdExch);
+            if (_s.CutNumbers)   // progressivo scritto con le abbreviazioni del CW: N = 9, T = 0, A = 1
+                for (int i = 0; i < f.Count && i < q.RcvdExch.Length; i++)
+                    if (f[i].Kind == "serial") q.RcvdExch[i] = ScoringEngine.CutNumbers(q.RcvdExch[i]);
             int ri = f.ToList().FindIndex(x => x.Kind == "rst");
             q.RcvdRst = ri >= 0 && ri < q.RcvdExch.Length ? q.RcvdExch[ri] : "";
             q.SentRst = _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";

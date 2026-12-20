@@ -78,6 +78,7 @@ public static class SimChecker
             SentRst = def.Sent.Count == 0 || def.Sent.Values.Any(l => l.Contains("rst")),
             RcvdRst = def.Rcvd.Count == 0 || def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "rst")),
             IotaForm = def.Sent.Values.Any(l => l.Contains("iota")) || def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "iota")),
+            RcvdExchOf = new ScoringEngine(def, st.Info, SimWorld.Instance.Cty).RcvdWithPaddedSerials,
         };
         if (def.Cabrillo == "CQ-WW-RTTY")
         {

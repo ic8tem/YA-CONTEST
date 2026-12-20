@@ -6,6 +6,16 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
 
+  <!-- DeepCW (rete neurale CW di e04, MIT) con ONNX Runtime: solo .NET 8 (Windows 10/11, Linux, Mac).
+       La versione per Windows 7 (.NET 6) resta con il decodificatore CW classico. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <DefineConstants>$(DefineConstants);DEEPCW</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+    <EmbeddedResource Include="../../models/model_narrow.onnx" LogicalName="DeepCw.model_narrow.onnx" />
+  </ItemGroup>
+
   <!-- Native RTTY engine (native/ionotty, built by native/ionotty/build.sh or CI):
        out/<rid>/{yartty.dll|libyartty.so|libyartty.dylib}.
        By default every RID present goes to runtimes/<rid>/native/ (RttyEngine's

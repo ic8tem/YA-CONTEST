@@ -84,9 +84,9 @@ public sealed partial class MainWindow
             var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
             if (v.Length == 0) continue;
             var label = f.Label.Length > 0 ? f.Label : f.Id;
-            if (f.Kind is "serial" or "cqzone" or "ituzone" && v.Any(char.IsDigit) && v.All(c => char.IsDigit(c) || c is 'T' or 'N' or 'O'))
+            if (_s.CutNumbers && f.Kind is "serial" or "cqzone" or "ituzone")   // numeri abbreviati: N = 9, T/O = 0, A = 1
             {
-                var n = v.Replace('T', '0').Replace('O', '0').Replace('N', '9');
+                var n = ScoringEngine.CutNumbers(v);
                 if (n != v) { _exch[i].Text = n; v = n; }
             }
             string? err = f.Kind switch

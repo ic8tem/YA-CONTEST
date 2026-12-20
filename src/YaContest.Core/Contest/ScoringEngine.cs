@@ -82,7 +82,7 @@ public sealed class ScoringEngine
             if (t.Field != null && !_myTypes.Contains(name))
             {
                 var mine = t.Field.Contains("iota", StringComparison.OrdinalIgnoreCase) ? me.IotaRef : null;
-                if (!string.IsNullOrEmpty(mine) && (t.Regex == null || Regex.IsMatch(mine, t.Regex, RegexOptions.IgnoreCase))) _myTypes.Add(name);
+                if (!string.IsNullOrEmpty(mine) && (t.Regex == null || Rx(t.Regex).IsMatch(mine))) _myTypes.Add(name);
             }
         // tipi della mia stazione dati dalla potenza o da "Club e numero socio" (classi AGCW, YL)
         foreach (var (name, t) in def.StationTypes)
@@ -91,7 +91,7 @@ public sealed class ScoringEngine
             bool byPower = t.PowerMinW != null || t.PowerMaxW != null, byMember = t.MemberRegex != null;
             if (!byPower && !byMember) continue;
             bool ok = (!byPower || ((t.PowerMinW == null || me.PowerW > t.PowerMinW) && (t.PowerMaxW == null || me.PowerW <= t.PowerMaxW)))
-                   && (!byMember || Regex.IsMatch(me.MemberNr ?? "", t.MemberRegex!, RegexOptions.IgnoreCase));
+                   && (!byMember || Rx(t.MemberRegex!).IsMatch(me.MemberNr ?? ""));
             if (ok) _myTypes.Add(name);
         }
         // QSO party: la mia stazione è "in-state" se il mio stato (o sezione) è tra quelli del tipo
@@ -115,7 +115,7 @@ public sealed class ScoringEngine
             {
                 int i = fields.ToList().FindIndex(f => f.Id == t.Field);
                 var v = i >= 0 && i < rcvd.Length ? rcvd[i] : "";
-                ok = ok || (t.Regex != null ? Regex.IsMatch(v, t.Regex, RegexOptions.IgnoreCase) : v.Length > 0);
+                ok = ok || (t.Regex != null ? Rx(t.Regex).IsMatch(v) : v.Length > 0);
             }
             if (ok) res.Add(name);
         }
@@ -281,6 +281,11 @@ public sealed class ScoringEngine
         return 0;
     }
 
+    // cache propria delle espressioni delle definizioni: quella di .NET tiene solo 15 voci e una definizione
+    // come il 7QP (259 contee + 9 tipi di stazione) la svuota a ogni QSO, ricompilando tutto
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Regex> RxCache = new();
+    static Regex Rx(string pattern) => RxCache.GetOrAdd(pattern, p => new Regex(p, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant));
+
     static readonly Regex RaemRx = new(@"^\s*(\d{1,2})\s*([NS])\s*(\d{1,3})\s*([OEW])\s*$", RegexOptions.IgnoreCase);
 
     /// <summary>Coordinate RAEM "57N85O" (O/E = est, W = ovest) in gradi con segno; null se non valide.</summary>
@@ -348,7 +353,7 @@ public sealed class ScoringEngine
             var v = MultValue(r.Source, x);
             if (string.IsNullOrEmpty(v)) continue;
             if (r.Exclude.Contains(v, StringComparer.OrdinalIgnoreCase)) continue;
-            if (r.Regex != null && !Regex.IsMatch(v, r.Regex, RegexOptions.IgnoreCase)) continue;
+            if (r.Regex != null && !Rx(r.Regex).IsMatch(v)) continue;
             yield return (r, v);
         }
     }
@@ -797,6 +802,26 @@ public sealed class ScoringEngine
         var r = Math.Round(w, 1);
         int whole = (int)Math.Floor(r); int dec = (int)Math.Round((r - whole) * 10);
         return dec == 0 ? $"{whole}W" : $"{whole}W{dec}";
+    }
+
+    /// <summary>Numeri abbreviati del CW nel progressivo: N = 9, T = 0 (anche O), A = 1 ("1TN" → "109"). Solo se il risultato è tutto cifre.</summary>
+    public static string CutNumbers(string v)
+    {
+        if (v.Length == 0 || v.All(char.IsDigit)) return v;
+        var r = new string(v.ToUpperInvariant().Select(c => c switch { 'N' => '9', 'T' or 'O' => '0', 'A' => '1', _ => c }).ToArray());
+        return r.All(char.IsDigit) ? r : v;
+    }
+
+    /// <summary>Progressivo a 3 cifre: gli zeri mancanti si aggiungono davanti ("7" → "007"), mai dietro ("102" resta "102").</summary>
+    public static string PadSerial(string v) => v.Length is > 0 and < 3 && v.All(char.IsDigit) ? v.PadLeft(3, '0') : v;
+
+    /// <summary>Scambio ricevuto con i progressivi a 3 cifre, per il Cabrillo.</summary>
+    public string[] RcvdWithPaddedSerials(Qso q)
+    {
+        var f = FieldsFor(q.Call, q.RcvdExch);
+        var r = (string[])q.RcvdExch.Clone();
+        for (int i = 0; i < r.Length && i < f.Count; i++) if (f[i].Kind == "serial" && r[i] != null) r[i] = PadSerial(r[i]);
+        return r;
     }
 
     public IList<ExchangeField> FieldsFor(string call, string[]? rcvd = null)

@@ -1,0 +1,257 @@
+{
+ "id": "QP_7QP",
+ "name": "7th Call Area QSO Party (7QP)",
+ "cabrillo": "7QP",
+ "sponsor": "Central Oregon DX Club (CODXC) e comitato dei coordinatori degli 8 stati",
+ "rulesUrl": "http://7qp.org/new/Page.asp?content=rules",
+ "rulesVersion": "2026 (data in calce 02/09/2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato di maggio, 13:00Z sabato – 07:00Z domenica (2027: 1–2 maggio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(AZAPH|AZCHS|AZCNO|AZGHM|AZGLA|AZGLE|AZLPZ|AZMCP|AZMHV|AZNVO|AZPMA|AZPNL|AZSCZ|AZYMA|AZYVP|IDADA|IDADM|IDBAN|IDBEA|IDBEN|IDBIN|IDBLA|IDBNR|IDBNV|IDBOI|IDBOU|IDBUT|IDCAM|IDCAN|IDCAR|IDCAS|IDCLA|IDCLE|IDCUS|IDELM|IDFRA|IDFRE|IDGEM|IDGOO|IDIDA|IDJEF|IDJER|IDKOO|IDLAT|IDLEM|IDLEW|IDLIN|IDMAD|IDMIN|IDNEZ|IDONE|IDOWY|IDPAY|IDPOW|IDSHO|IDTET|IDTWI|IDVAL|IDWAS|MTBEA|MTBIG|MTBLA|MTBRO|MTCAS|MTCHO|MTCRB|MTCRT|MTCUS|MTDAN|MTDAW|MTDEE|MTFAL|MTFER|MTFLA|MTGAL|MTGAR|MTGLA|MTGOL|MTGRA|MTHIL|MTJEF|MTJUD|MTLAK|MTLEW|MTLIB|MTLIN|MTMAD|MTMCC|MTMEA|MTMIN|MTMIS|MTMUS|MTPAR|MTPET|MTPHI|MTPON|MTPRA|MTPWD|MTPWL|MTRAV|MTRIC|MTROO|MTROS|MTSAN|MTSHE|MTSIL|MTSTI|MTSWE|MTTET|MTTOO|MTTRE|MTVAL|MTWHE|MTWIB|MTYEL|NVCAR|NVCHU|NVCLA|NVDOU|NVELK|NVESM|NVEUR|NVHUM|NVLAN|NVLIN|NVLYO|NVMIN|NVNYE|NVPER|NVSTO|NVWAS|NVWHI|ORBAK|ORBEN|ORCLK|ORCLT|ORCOL|ORCOO|ORCRO|ORCUR|ORDES|ORDOU|ORGIL|ORGRA|ORHAR|ORHOO|ORJAC|ORJEF|ORJOS|ORKLA|ORLAK|ORLAN|ORLCN|ORLNN|ORMAL|ORMAR|ORMOR|ORMUL|ORPOL|ORSHE|ORTIL|ORUMA|ORUNI|ORWAL|ORWCO|ORWHE|ORWSH|ORYAM|UTBEA|UTBOX|UTCAC|UTCAR|UTDAG|UTDAV|UTDUC|UTEME|UTGAR|UTGRA|UTIRO|UTJUA|UTKAN|UTMIL|UTMOR|UTPIU|UTRIC|UTSAL|UTSEV|UTSNJ|UTSNP|UTSUM|UTTOO|UTUIN|UTUTA|UTWAY|UTWEB|UTWSH|UTWST|WAADA|WAASO|WABEN|WACHE|WACLL|WACLR|WACOL|WACOW|WADOU|WAFER|WAFRA|WAGAR|WAGRN|WAGRY|WAISL|WAJEF|WAKLI|WAKNG|WAKTP|WAKTT|WALEW|WALIN|WAMAS|WAOKA|WAPAC|WAPEN|WAPIE|WASAN|WASKG|WASKM|WASNO|WASPO|WASTE|WATHU|WAWAH|WAWAL|WAWHA|WAWHI|WAYAK|WYALB|WYBIG|WYCAM|WYCAR|WYCON|WYCRO|WYFRE|WYGOS|WYHOT|WYJOH|WYLAR|WYLIN|WYNAT|WYNIO|WYPAR|WYPLA|WYSHE|WYSUB|WYSWE|WYTET|WYUIN|WYWAS|WYWES)$",
+   "myStates": [
+    "AZ",
+    "ID",
+    "MT",
+    "NV",
+    "OR",
+    "UT",
+    "WA",
+    "WY"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  },
+  "S_AZ": {
+   "field": "qth",
+   "regex": "^AZ(APH|CHS|CNO|GHM|GLA|GLE|LPZ|MCP|MHV|NVO|PMA|PNL|SCZ|YMA|YVP)$"
+  },
+  "S_ID": {
+   "field": "qth",
+   "regex": "^ID(ADA|ADM|BAN|BEA|BEN|BIN|BLA|BNR|BNV|BOI|BOU|BUT|CAM|CAN|CAR|CAS|CLA|CLE|CUS|ELM|FRA|FRE|GEM|GOO|IDA|JEF|JER|KOO|LAT|LEM|LEW|LIN|MAD|MIN|NEZ|ONE|OWY|PAY|POW|SHO|TET|TWI|VAL|WAS)$"
+  },
+  "S_MT": {
+   "field": "qth",
+   "regex": "^MT(BEA|BIG|BLA|BRO|CAS|CHO|CRB|CRT|CUS|DAN|DAW|DEE|FAL|FER|FLA|GAL|GAR|GLA|GOL|GRA|HIL|JEF|JUD|LAK|LEW|LIB|LIN|MAD|MCC|MEA|MIN|MIS|MUS|PAR|PET|PHI|PON|PRA|PWD|PWL|RAV|RIC|ROO|ROS|SAN|SHE|SIL|STI|SWE|TET|TOO|TRE|VAL|WHE|WIB|YEL)$"
+  },
+  "S_NV": {
+   "field": "qth",
+   "regex": "^NV(CAR|CHU|CLA|DOU|ELK|ESM|EUR|HUM|LAN|LIN|LYO|MIN|NYE|PER|STO|WAS|WHI)$"
+  },
+  "S_OR": {
+   "field": "qth",
+   "regex": "^OR(BAK|BEN|CLK|CLT|COL|COO|CRO|CUR|DES|DOU|GIL|GRA|HAR|HOO|JAC|JEF|JOS|KLA|LAK|LAN|LCN|LNN|MAL|MAR|MOR|MUL|POL|SHE|TIL|UMA|UNI|WAL|WCO|WHE|WSH|YAM)$"
+  },
+  "S_UT": {
+   "field": "qth",
+   "regex": "^UT(BEA|BOX|CAC|CAR|DAG|DAV|DUC|EME|GAR|GRA|IRO|JUA|KAN|MIL|MOR|PIU|RIC|SAL|SEV|SNJ|SNP|SUM|TOO|UIN|UTA|WAY|WEB|WSH|WST)$"
+  },
+  "S_WA": {
+   "field": "qth",
+   "regex": "^WA(ADA|ASO|BEN|CHE|CLL|CLR|COL|COW|DOU|FER|FRA|GAR|GRN|GRY|ISL|JEF|KLI|KNG|KTP|KTT|LEW|LIN|MAS|OKA|PAC|PEN|PIE|SAN|SKG|SKM|SNO|SPO|STE|THU|WAH|WAL|WHA|WHI|YAK)$"
+  },
+  "S_WY": {
+   "field": "qth",
+   "regex": "^WY(ALB|BIG|CAM|CAR|CON|CRO|FRE|GOS|HOT|JOH|LAR|LIN|NAT|NIO|PAR|PLA|SHE|SUB|SWE|TET|UIN|WAS|WES)$"
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_7qp"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "DIG"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "mode": [
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea 7QP",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "!IN",
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|BC|CA|CO|CT|DE|FL|GA|HI|IA|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NY|OH|OK|ON|PA|PE|QC|RI|SC|SD|SK|TN|TX|VA|VT|WI|WV|YT)$"
+  },
+  {
+   "id": "stAZ",
+   "label": "Stato AZ",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_AZ"
+   }
+  },
+  {
+   "id": "stID",
+   "label": "Stato ID",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_ID"
+   }
+  },
+  {
+   "id": "stMT",
+   "label": "Stato MT",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_MT"
+   }
+  },
+  {
+   "id": "stNV",
+   "label": "Stato NV",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_NV"
+   }
+  },
+  {
+   "id": "stOR",
+   "label": "Stato OR",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_OR"
+   }
+  },
+  {
+   "id": "stUT",
+   "label": "Stato UT",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_UT"
+   }
+  },
+  {
+   "id": "stWA",
+   "label": "Stato WA",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_WA"
+   }
+  },
+  {
+   "id": "stWY",
+   "label": "Stato WY",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "S_WY"
+   }
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + sigla stato/contea a 5 lettere (stazioni del 7° distretto: AZ, ID, MT, NV, OR, UT, WA, WY; es. AZMCP = Maricopa, Arizona), RS(T) + stato/provincia a 2 lettere (W/VE, anche KH6/KL7) o \"DX\" (tutti gli altri). Le stazioni del 7° distretto lavorano tutti, gli altri solo stazioni del 7° distretto (QSO tra non-7: 0 punti). 2 punti in fonia, 3 in CW, 4 in digitale (qualsiasi modo computer-computer, ma niente FT8/FT4 e modi WSJT); ogni stazione una volta per banda e modo (CW, fonia e digitale contano separatamente). 160–10 m senza WARC; CW e digitale solo nei segmenti CW/dati. Fuori dal 7° distretto: moltiplicatori le 259 contee (AZ 15, ID 44, MT 56, NV 17, OR 36, UT 29, WA 39, WY 23), una volta sola. Stazioni del 7° distretto: 50 stati (gli 8 stati del 7° distretto contano con la prima contea di quello stato) + 13 province (VE1–9, VO, VY0–2) + altre entità DXCC, una volta sola; il tetto di 10 DXCC NON è modellato (oltre il decimo va tolto a mano). Le province contano come sigla a 2 lettere (AB, BC, ...). Non modellati: stazioni su confine di contea (sigle multiple \"UTRIC/IDBEA\" o \"ORDES/JEF\": il regolamento le conta come più QSO per entrambe le stazioni; qui registrare un QSO per contea), mobili del 7° distretto e stazioni di altri QSO party concomitanti (NEQP, INQP, DEQP) che si rilavorano cambiando contea, scambi di altri QSO party (es. \"WORMA\" vale MA). Log Cabrillo (preferito) su https://7qp.contesting.com entro il 13 maggio; niente invio via e-mail. Nome Cabrillo \"7QP\" (indicato dal sito ufficiale nelle istruzioni per TR Log); il regolamento non dice cosa mettere nel campo LOCATION (il modulo di invio chiede a parte se si opera dentro o fuori dal 7° distretto). Il sito ufficiale risponde solo in http (https non raggiungibile il 2026-12-20)."
+}

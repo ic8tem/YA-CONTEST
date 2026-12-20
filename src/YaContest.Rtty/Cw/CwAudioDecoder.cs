@@ -3,6 +3,7 @@
 // Decodificatore e catena di ricezione: CWKey di IZ0JNY (CwReceiver, CwDecoder), GPL-3.0-or-later.
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Text;
+using System.Collections.Concurrent;
 
 namespace YaContest.Rtty.Cw;
 
@@ -12,6 +13,9 @@ namespace YaContest.Rtty.Cw;
 /// timer dell'interfaccia (ogni 50–100 ms), la svuota, la passa a <see cref="CwReceiver"/> (ricampiona a
 /// 8 kHz, aggancia il segnale vicino al pitch, misura la velocità) e restituisce il testo decodificato.
 /// Senza scheda audio si può alimentare con <see cref="Feed"/> (file, prove).
+/// Con <see cref="UseDeep"/> (solo .NET 8) lo stesso audio va anche a DeepCW, la rete neurale di e04 (porting di
+/// IZ0JNY in CWKey), su un thread a parte: il testo arriva con circa 2 s di ritardo ma regge segnali deboli e QSB.
+/// Il decodificatore classico resta acceso per la velocità (WPM) e per agganciare il segnale.
 /// </summary>
 public sealed class CwAudioDecoder : IDisposable
 {
@@ -20,6 +24,115 @@ public sealed class CwAudioDecoder : IDisposable
     readonly object _gate = new();
     RttyEngine? _capture;
     float[] _buf = new float[4096];
+
+    readonly StringBuilder _deepPending = new();
+    readonly object _deepLock = new();
+#if DEEPCW
+    static readonly Lazy<DeepCwModel?> Model = new(() => { try { return DeepCwModel.TryLoad(); } catch { return null; } });
+    DeepCwStream? _deep;
+    StreamResampler? _deepRs;
+    BlockingCollection<float[]>? _deepQ;
+    Thread? _deepThread;
+#endif
+
+    /// <summary>DeepCW c'è in questa versione del programma (.NET 8 con ONNX Runtime e il modello) e si carica.</summary>
+    public static bool DeepAvailable
+    {
+#if DEEPCW
+        get => Model.Value != null;
+#else
+        get => false;
+#endif
+    }
+
+    /// <summary>Motivo per cui DeepCW non c'è (vuoto se c'è).</summary>
+    public static string DeepUnavailableReason =>
+#if DEEPCW
+        DeepAvailable ? "" : "modello DeepCW o ONNX Runtime non caricati";
+#else
+        "non disponibile nella versione per Windows 7";
+#endif
+
+    /// <summary>Testo da DeepCW invece che dal decodificatore classico (se <see cref="DeepAvailable"/>).</summary>
+    public bool UseDeep
+    {
+#if DEEPCW
+        get => _deep != null;
+        set
+        {
+            if (value == (_deep != null)) return;
+            if (value) StartDeep(); else StopDeep();
+        }
+#else
+        get => false;
+        set { }
+#endif
+    }
+
+    /// <summary>Tempo dell'ultimo passo di DeepCW (ms), 0 se spento.</summary>
+    public double DeepLastRunMs
+    {
+#if DEEPCW
+        get => _deep?.LastRunMs ?? 0;
+#else
+        get => 0;
+#endif
+    }
+
+#if DEEPCW
+    void StartDeep()
+    {
+        var m = Model.Value;
+        if (m == null) return;
+        var d = new DeepCwStream(m, _rx.DecodeHz);
+        d.Text += t => { lock (_gate) _deepPending.Append(t); };
+        var q = new BlockingCollection<float[]>();
+        _deepRs = null;
+        _deepQ = q;
+        _deep = d;
+        _deepThread = new Thread(() =>
+        {
+            try
+            {
+                foreach (var chunk in q.GetConsumingEnumerable())
+                {
+                    lock (_deepLock)
+                    {
+                        d.TargetHz = _rx.DecodeHz;   // segue il segnale agganciato dal decodificatore classico
+                        d.Process(chunk);
+                    }
+                }
+            }
+            catch { }
+        }) { IsBackground = true, Name = "DeepCW", Priority = ThreadPriority.BelowNormal };
+        _deepThread.Start();
+    }
+
+    void StopDeep()
+    {
+        var q = _deepQ; var t = _deepThread;
+        _deepQ = null; _deepThread = null; _deep = null; _deepRs = null;
+        q?.CompleteAdding();
+        try { t?.Join(2000); } catch { }
+        lock (_gate) _deepPending.Clear();
+    }
+#endif
+
+    /// <summary>
+    /// Fine dell'audio (file, prove): DeepCW finisce la coda e decodifica anche gli ultimi secondi.
+    /// Dopo, DeepCW resta spento.
+    /// </summary>
+    public void FinishInput()
+    {
+#if DEEPCW
+        var d = _deep; var q = _deepQ; var t = _deepThread;
+        if (d == null) return;
+        _deepQ = null; _deepThread = null; _deep = null;
+        q?.CompleteAdding();
+        t?.Join();
+        lock (_deepLock) d.Flush();
+#endif
+    }
 
     /// <summary>Testo decodificato a ogni <see cref="Poll"/> che ne trova (caratteri, « » tra le parole, «*» sconosciuto, «&lt;SK&gt;»…).</summary>
     public event Action<string>? TextReceived;
@@ -84,6 +197,16 @@ public sealed class CwAudioDecoder : IDisposable
     {
         if (count <= 0) return;
         lock (_rx) _rx.Process(samples, count, rate);
+#if DEEPCW
+        var q = _deepQ;
+        if (q != null && !q.IsAddingCompleted)
+        {
+            if (_deepRs == null || _deepRs.InRate != rate) _deepRs = new StreamResampler(rate, DeepCwModel.SampleRate);
+            var y = _deepRs.Process(samples, count);
+            // oltre circa 40 s di arretrato (PC troppo lento) si perde un pezzo invece di riempire la memoria
+            try { if (y.Length > 0 && q.Count < 2000) q.Add(y); } catch (InvalidOperationException) { }
+        }
+#endif
     }
 
     /// <summary>
@@ -105,8 +228,10 @@ public sealed class CwAudioDecoder : IDisposable
         string text;
         lock (_gate)
         {
-            text = _pending.ToString();
-            _pending.Clear();
+            bool deep = UseDeep || _deepPending.Length > 0;
+            var sb = deep ? _deepPending : _pending;
+            text = sb.ToString();
+            _pending.Clear(); _deepPending.Clear();
         }
         if (text.Length > 0) TextReceived?.Invoke(text);
         return text;
@@ -116,12 +241,18 @@ public sealed class CwAudioDecoder : IDisposable
     public void Reset()
     {
         lock (_rx) _rx.Decoder.Reset();
-        lock (_gate) _pending.Clear();
+#if DEEPCW
+        lock (_deepLock) _deep?.Reset();
+#endif
+        lock (_gate) { _pending.Clear(); _deepPending.Clear(); }
         try { _capture?.ClearRaw(); } catch { }
     }
 
     public void Dispose()
     {
+#if DEEPCW
+        StopDeep();
+#endif
         var c = _capture;
         _capture = null;
         if (c != null)

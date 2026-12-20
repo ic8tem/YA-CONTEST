@@ -673,10 +673,11 @@ public sealed partial class AppServices : IDisposable
         try
         {
             _cwRx = CwAudioDecoder.Open(_s.AudioInDevice, 0, _s.CwPitchHz);
+            try { _cwRx.UseDeep = _s.CwDeep && CwAudioDecoder.DeepAvailable; } catch (Exception ex) { Diagnostics.Write("DeepCW", ex); }
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             _cwTimer.Tick += (_, _) => PollCw();
             _cwTimer.Start();
-            _w.Digital.SetStatus($"CW · pitch {_s.CwPitchHz} Hz · {RttyEngine.AudioBackend}");
+            _w.Digital.SetStatus($"CW{(_cwRx.UseDeep ? " · DeepCW" : "")} · pitch {_s.CwPitchHz} Hz · {RttyEngine.AudioBackend}");
         }
         catch (Exception ex)
         {
@@ -705,7 +706,7 @@ public sealed partial class AppServices : IDisposable
     {
         var d = _cwRx!;
         var wpm = d.SpeedLocked ? $"{d.Wpm:0} WPM" : $"~{d.Wpm:0} WPM";
-        return $"CW {wpm} · {d.DecodeHz:0} Hz (pitch {d.PitchHz:0}) · SNR {d.SnrDb:0} dB";
+        return $"CW {wpm} · {d.DecodeHz:0} Hz (pitch {d.PitchHz:0}) · SNR {d.SnrDb:0} dB" + (d.UseDeep ? " · DeepCW" : "");
     }
 
     void UpdateRttyRx(Mode m)
@@ -1049,6 +1050,7 @@ public sealed partial class AppServices : IDisposable
                         RcvdRst = s.Def.Rcvd.Count == 0 || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "rst")),
                         // "eu031" → "EU-031" solo se il contest ha un campo IOTA (i VK Shires "NA4" restano così)
                         IotaForm = s.Def.Sent.Values.Any(l => l.Contains("iota")) || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "iota")),
+                        RcvdExchOf = s.Engine.RcvdWithPaddedSerials,   // progressivo ricevuto "7" → "007"
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")
                     {

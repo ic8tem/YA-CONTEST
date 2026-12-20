@@ -181,6 +181,7 @@ public class ExportTests
         Assert.Equal("EU-031", YaContest.Core.Export.CabrilloWriter.IotaForm("eu031"));
         Assert.Equal("EU-031", YaContest.Core.Export.CabrilloWriter.IotaForm("EU-031"));
         Assert.Equal("OC-001", YaContest.Core.Export.CabrilloWriter.IotaForm("oc1"));
+        Assert.Equal("EU-031", YaContest.Core.Export.CabrilloWriter.IotaForm("eu31"));
         Assert.Equal("599", YaContest.Core.Export.CabrilloWriter.IotaForm("599"));
         var q = new YaContest.Core.Model.Qso { RcvdExch = new[] { "59", "001", "eu031" }, SentExch = "59 001 eu045" };
         Assert.Equal(new[] { "59", "001", "EU-031" }, YaContest.Core.Export.CabrilloWriter.DefaultRcvd(q));
@@ -193,5 +194,17 @@ public class ExportTests
         var txt = CabrilloWriter.Write(new StationInfo { Call = "IK2LOL" }, new CabrilloOptions { Contest = "A. VOLTA RTTY", PointsColumn = true }, new[] { q });
         Assert.Contains("CONTEST: A. VOLTA RTTY\r\n", txt);
         Assert.Contains("QSO: 14109 RY 2021-05-08 1319 IK2LOL        599 0001 15 M0CHK         599 0117 14 003\r\n", txt);
+    }
+
+    [Fact]
+    public void Progressivo_ZeriDavanti_E_NumeriAbbreviati()
+    {
+        Assert.Equal("007", YaContest.Core.Contest.ScoringEngine.PadSerial("7"));
+        Assert.Equal("031", YaContest.Core.Contest.ScoringEngine.PadSerial("31"));
+        Assert.Equal("102", YaContest.Core.Contest.ScoringEngine.PadSerial("102"));
+        Assert.Equal("1234", YaContest.Core.Contest.ScoringEngine.PadSerial("1234"));
+        Assert.Equal("109", YaContest.Core.Contest.ScoringEngine.CutNumbers("1TN"));
+        Assert.Equal("100", YaContest.Core.Contest.ScoringEngine.CutNumbers("att"));
+        Assert.Equal("NM", YaContest.Core.Contest.ScoringEngine.CutNumbers("NM"));   // non è un numero: resta com'è
     }
 }

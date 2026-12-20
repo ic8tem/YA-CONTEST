@@ -1,4 +1,5 @@
 // YA-CONTEST — GPL-3.0-or-later
+using YaContest.Rtty.Cw;
 using Avalonia;
 using Avalonia.Platform.Storage;
 using Avalonia.Controls;
@@ -133,7 +134,7 @@ public sealed class RadioDialog : FormDialog
     readonly ComboBox _rigType, _port, _ptt, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly NumericUpDown _model, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
-    readonly CheckBox _bridge, _cwDec, _swRender;
+    readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
@@ -160,6 +161,11 @@ public sealed class RadioDialog : FormDialog
         _shift = Row("Shift (Hz)", Num(s.RttyShift, 50, 1000));
         Section("Ricezione CW");
         _cwDec = Row("Decodificatore CW", new CheckBox { IsChecked = s.CwDecoder, Content = "Decodifica il CW dall'ingresso audio" }, "Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».");
+        _cwDeep = Row("DeepCW", new CheckBox { IsChecked = s.CwDeep && CwAudioDecoder.DeepAvailable, IsEnabled = CwAudioDecoder.DeepAvailable,
+                Content = CwAudioDecoder.DeepAvailable ? "Testo CW dalla rete neurale DeepCW (segnali deboli, QSB)" : "DeepCW " + CwAudioDecoder.DeepUnavailableReason },
+            "DeepCW di e04 (porting di IZ0JNY): copia molto meglio i segnali deboli e con QSB, con circa 2 secondi di ritardo sul testo. Velocità e aggancio restano del decodificatore classico.");
+        _cutNr = Row("Numeri abbreviati", new CheckBox { IsChecked = s.CutNumbers, Content = "Nel progressivo N = 9, T = 0, A = 1 (es. 1TN → 109)" },
+            "Abbreviazioni del CW per i numeri: si possono scrivere nel campo del progressivo ricevuto, il log registra le cifre.");
         _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
         Section("Audio");
         var ins = new List<string> { "predefinito" }; var outs = new List<string> { "predefinito" };
@@ -187,7 +193,7 @@ public sealed class RadioDialog : FormDialog
         var oldRender = _s.RenderMode;
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
         if (_s.RenderMode != oldRender && Owner is MainWindow mw) mw.Toast("Disegno " + (_s.RenderMode == "software" ? "software" : "automatico") + ": vale dal prossimo avvio");
-        _s.CwDecoder = _cwDec.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
+        _s.CwDecoder = _cwDec.IsChecked == true; _s.CutNumbers = _cutNr.IsChecked == true; if (CwAudioDecoder.DeepAvailable) _s.CwDeep = _cwDeep.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
         _s.Save();

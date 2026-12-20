@@ -48,6 +48,8 @@ public sealed class Settings
     public int RttyShift { get; set; } = 170;
     public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
     public int CwPitchHz { get; set; } = 600;        // pitch del CW in ricezione (Hz audio)
+    public bool CutNumbers { get; set; } = true;     // progressivi con le abbreviazioni del CW: N=9, T=0, A=1
+    public bool CwDeep { get; set; } = true;         // DeepCW (rete neurale di e04) per il testo CW, dove c'è (.NET 8)
     public int AudioInDevice { get; set; } = -1;
     public int AudioOutDevice { get; set; } = -1;
     public string HamlibPath { get; set; } = "";

@@ -50,6 +50,8 @@ public sealed class CabrilloOptions
     public bool RcvdRst { get; set; } = true;
     /// <summary>Scrive i riferimenti IOTA come "EU-031". Solo per i contest con un campo IOTA (non i VK Shires: "NA4" resta "NA4").</summary>
     public bool IotaForm { get; set; } = true;
+    /// <summary>Campi ricevuti da scrivere al posto di Qso.RcvdExch (es. progressivi a 3 cifre: "7" → "007").</summary>
+    public Func<Qso, string[]>? RcvdExchOf { get; set; }
     /// <summary>Esclude i doppi dal file (default: no, i doppi si lasciano: li toglie il controllore).</summary>
     public bool SkipDupes { get; set; }
 }
@@ -107,7 +109,7 @@ public static class CabrilloWriter
     public static IList<string> DefaultRcvd(Qso q, CabrilloOptions? o)
     {
         bool iota = o?.IotaForm ?? true, rst = o?.RcvdRst ?? true;
-        var parts = q.RcvdExch.Select(x => x.Trim().Replace(' ', '_')).Select(x => iota ? IotaForm(x) : x).Where(x => x.Length > 0).ToList();
+        var parts = (o?.RcvdExchOf?.Invoke(q) ?? q.RcvdExch).Select(x => x.Trim().Replace(' ', '_')).Select(x => iota ? IotaForm(x) : x).Where(x => x.Length > 0).ToList();
         if (rst && q.RcvdRst.Length > 0 && !parts.Contains(q.RcvdRst)) parts.Insert(0, q.RcvdRst);
         return parts;
     }

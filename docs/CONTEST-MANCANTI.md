@@ -94,9 +94,8 @@ Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 202
 - YO DX HF Contest
 - YU DX Contest
 
-## QSO Party di stati USA e province canadesi (14)
+## QSO Party di stati USA e province canadesi (13)
 
-- 7th Call Area QSO Party
 - Alabama QSO Party
 - Arizona QSO Party
 - Delaware QSO Party

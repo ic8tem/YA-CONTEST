@@ -922,6 +922,13 @@ public sealed class AppServices : IDisposable
                         CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
                         Location = CabrilloLocation(),
                     };
+                    if (s.Def.Cabrillo == "CQ-WW-RTTY")
+                    {
+                        // CQ WW RTTY: zona + stato/provincia per W/VE, «DX» per tutti gli altri (cqwwrtty.com/cabrillo.htm)
+                        static IList<string> Dx(IList<string> f) { var l = f.ToList(); if (l.Count == 2) l.Add("DX"); return l; }
+                        o.SentFields = q => Dx(CabrilloWriter.DefaultSent(q));
+                        o.RcvdFields = q => Dx(CabrilloWriter.DefaultRcvd(q));
+                    }
                     if (s.Def.Cabrillo == "RSGB-IOTA")
                         o.ExtraHeaders.Add(new("CATEGORY-DXPEDITION", _s.Category.ToUpperInvariant().Contains("NON-DXPEDITION") || !_s.Category.ToUpperInvariant().Contains("DXPEDITION") ? "NON-DXPEDITION" : "DXPEDITION"));
                     var text = CabrilloWriter.Write(_s.Station, o, log, s.Qtcs);

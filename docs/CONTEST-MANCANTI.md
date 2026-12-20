@@ -1,0 +1,220 @@
+# Contest senza definizione
+
+Confronto tra il calendario perpetuo WA7BNM 2027 (PDF fornito dall'utente il 2026-12-20) e le definizioni di YA-CONTEST. Esclusi quelli già presenti o in lavorazione (EU DX, REF, UBA DX, Volta RTTY, contest RSGB, YOTA).
+
+## Contest HF, VHF e digitali (166)
+
+- 10-10 Int. 10-10 Day Sprint
+- 10-10 Int. Summer Contest, SSB
+- 10-10 Int. Winter Contest, SSB
+- 4 States QRP Group Second Sunday Sprint
+- AGB NEMIGA Contest
+- AGB New Year Snowball Contest
+- AGB-Party Contest
+- AGCW Happy New Year Contest
+- AGCW QRP Contest
+- AGCW QRP/QRP Party
+- AGCW Semi-Automatic Key Evening
+- AGCW Straight Key Party
+- AGCW YL-CW Party
+- ALARA Contest
+- ARRL 10 GHz and Up Contest
+- ARRL 222 MHz and Up Distance Contest
+- ARRL Field Day
+- ARRL Inter. Digital Contest
+- ARRL January VHF Contest
+- ARRL June VHF Contest
+- ARRL Kids Day
+- ARRL Rookie Roundup, CW
+- ARRL Rookie Roundup, RTTY
+- ARRL Rookie Roundup, SSB
+- ARRL School Club Roundup
+- ARRL September VHF Contest
+- ARRL Sweepstakes Contest, CW
+- ARRL Sweepstakes Contest, SSB
+- ARS Flight of the Bumblebees
+- ARS Spartan Sprint
+- Africa FT4 DX Contest
+- All Austrian 160-Meter Contest
+- Asia-Pacific Fall Sprint, CW
+- Asia-Pacific Spring Sprint, CW
+- Asia-Pacific Sprint, SSB
+- Balkan HF Contest
+- Baltic Contest
+- Bucharest Digital Contest
+- CQ-M International DX Contest
+- CQ-WE Contest
+- CVA DX Contest, CW
+- CVA DX Contest, SSB
+- CWOps CW Open
+- DARC 10-Meter Contest
+- DARC Christmas Contest
+- DIG QSO Party, CW
+- DIG QSO Party, SSB
+- Dutch PACC Contest
+- Dutch PACCdigi Contest
+- EA PSK63 Contest
+- EA-QRP CW Contest
+- ES Open HF Championship
+- EU PSK DX Contest
+- EUCW 160m Contest
+- FT Challenge
+- FYBO Winter QRP Sprint
+- GACW WWSA CW DX Contest
+- German Telegraphy Contest
+- HA3NS Sprint Memorial Contest
+- Helvetia Contest
+- High Speed Club CW Contest
+- Homebrew and Oldtime Equipment Party
+- Hungarian DX Contest
+- Hungarian Straight Key Contest
+- IARU Region 1 70 MHz Contest
+- IARU Region 1 Field Day, CW
+- IARU Region 1 Field Day, SSB
+- IG-RY World Wide RTTY Contest
+- JARL WW RTTY Contest
+- JIDX CW Contest
+- JIDX Phone Contest
+- K1USN SST Open
+- KCJ Topband Contest
+- Keyman's Club of Japan Contest
+- LABRE DX Contest
+- LZ DX Contest
+- LZ International 6-Meter Contest
+- MI QRP Labor Day CW Sprint
+- MIE 33 Contest
+- Makrothen RTTY Contest
+- Marconi Club ARI Loano QSO Party Day
+- Marconi Club ARI Loano Slow CW QSO Party
+- Marconi Memorial HF Contest
+- NJQRP Skeeter Hunt
+- NRAU-Baltic Contest, CW
+- NRAU-Baltic Contest, SSB
+- NSARA Contest
+- NTC QSO Party
+- NZART Memorial Contest
+- NZART Sangster Shield Contest
+- North American QSO Party, CW
+- North American QSO Party, RTTY
+- North American QSO Party, SSB
+- North American Sprint, CW
+- North American Sprint, RTTY
+- Novice Rig Roundup
+- OK DX RTTY Contest
+- OK/OM DX Contest, SSB
+- Oceania DX Contest, CW
+- Open Ukraine RTTY Championship
+- PODXS 070 Club 160m Great Pumpkin Sprint
+- PODXS 070 Club 40m Firecracker Sprint
+- PODXS 070 Club Jay Hudak Memorial 80m Sprint
+- PODXS 070 Club PSKFest
+- PODXS 070 Club St Patrick's Day Contest
+- PODXS 070 Club Three Day Weekend Contest
+- PODXS 070 Club Triple Play Low Band Sprint
+- PODXS 070 Club Valentine Sprint
+- PRO CW Contest
+- PRO Digi Contest
+- Pajajaran Bogor DX Contest
+- Peanut Power QRP Sprint
+- Portugal Day Contest
+- QRP ARCI Fall QSO Party
+- QRP ARCI Holiday Homebrew Sprint
+- QRP ARCI Hootowl Sprint
+- QRP ARCI Spring QSO Party
+- QRP ARCI Summer Homebrew Sprint
+- QRP ARCI Topband Sprint
+- RAC Canada Day Contest
+- RAC Winter Contest
+- RAEM Contest
+- RCC Cup
+- Run for the Bacon QRP Contest
+- SARL HF CW Contest
+- SARL HF Digital Contest
+- SARL HF Phone Contest
+- SARL Hamnet 40m Simulated Emerg Contest
+- SARL VHF/UHF FM Contest
+- SARTG New Year RTTY Contest
+- SBMS 2.3 GHz and Up Contest and Club Challenge
+- SKCC Sprint
+- SKCC Weekend Sprintathon
+- SMIRK Contest
+- SP DX Contest
+- Scandinavian Activity Contest, CW
+- Scandinavian Activity Contest, SSB
+- South America 10 Meter Contest
+- South American Integration Contest CW
+- TA VHF/UHF Contest
+- TRC DX Contest
+- TRC Digi Contest
+- Tisza Cup CW Contest
+- Trans-Tasman Low-Bands Challenge
+- U.S. Islands QSO Party
+- UBA PSK63 Prefix Contest
+- UFT QRP Contest
+- URC DX RTTY Contest
+- VK Shires Contest
+- Venezuelan Ind. Day Contest
+- WW PMC Contest
+- Wake-Up! QRP Sprint
+- Washington State Salmon Run
+- Winter Field Day
+- Wisconsin Parks on the Air
+- Worked All Germany Contest
+- Worked All Provinces of China DX Contest
+- World Time Zone Challenge
+- World Wide Digi DX Contest
+- World Wide Holyland Contest
+- YB DX Contest
+- YB DX RTTY Contest
+- YB ORARI DX Contest
+- YLRL YL-OM Contest
+- YO DX HF Contest
+- YU DX Contest
+
+## QSO Party di stati USA e province canadesi (45)
+
+- 7th Call Area QSO Party
+- Alabama QSO Party
+- Arizona QSO Party
+- Arkansas QSO Party
+- Atlantic Canada QSO Party
+- British Columbia QSO Party
+- California QSO Party
+- Canadian Prairies QSO Party
+- Colorado QSO Party
+- Delaware QSO Party
+- Florida QSO Party
+- Georgia QSO Party
+- Hawaii QSO Party
+- Idaho QSO Party
+- Illinois QSO Party
+- Indiana QSO Party
+- Iowa QSO Party
+- Kansas QSO Party
+- Kentucky QSO Party
+- Louisiana QSO Party
+- Maine QSO Party
+- Maryland-DC QSO Party
+- Michigan QSO Party
+- Minnesota QSO Party
+- Mississippi QSO Party
+- Missouri QSO Party
+- New England QSO Party
+- New Hampshire QSO Party
+- New Mexico QSO Party
+- New York QSO Party
+- North Carolina QSO Party
+- Ohio QSO Party
+- Oklahoma QSO Party
+- Ontario QSO Party
+- Pennsylvania QSO Party
+- Quebec QSO Party
+- SARL 80m QSO Party
+- South Carolina QSO Party
+- South Dakota QSO Party
+- Tennessee QSO Party
+- Texas QSO Party
+- Vermont QSO Party
+- Virginia QSO Party
+- West Virginia QSO Party
+- Wisconsin QSO Party

@@ -383,9 +383,10 @@ public class KenwoodLanTests
         // uscita AI della radio con un ## in mezzo: a Hamlib arriva solo la parte CAT
         radio.Push("##TI1;FA00014000000;");
         Assert.Equal("FA00014000000;", ReadReply(";"));
-        Assert.True(bridge.BytesToPort >= 20 && bridge.BytesToClient >= 42);
+        // i contatori li aggiorna il thread del ponte dopo aver consegnato i byte: si aspetta (sotto carico arrivano dopo)
+        Assert.True(WaitFor(() => bridge.BytesToPort >= 20 && bridge.BytesToClient >= 42), $"{bridge.BytesToPort} / {bridge.BytesToClient}");
         port.Release();
         Assert.False(port.IsOpen);
-        Assert.Equal(KenwoodLanStatus.Disconnected, t.Status);
+        Assert.True(WaitFor(() => t.Status == KenwoodLanStatus.Disconnected), t.Status.ToString());
     }
 }

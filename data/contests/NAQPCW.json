@@ -1,0 +1,98 @@
+{
+ "id": "NAQPCW",
+ "name": "North American QSO Party CW",
+ "cabrillo": "NAQP-CW",
+ "sponsor": "NCJ - National Contest Journal (ARRL)",
+ "rulesUrl": "https://ncjweb.com/NAQP-Rules.pdf",
+ "rulesVersion": "2027 (NCJ ottobre/novembre 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "2° weekend completo di gennaio e 1° weekend completo di agosto, 18:00–05:59 UTC (2027: 9–10 gennaio, 7–8 agosto); single-op max 10 delle 12 ore, pause ≥ 30 min",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "continents": [
+    "NA"
+   ],
+   "countries": [
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "NA": [
+   "name",
+   "state"
+  ],
+  "*": [
+   "name"
+  ]
+ },
+ "rcvd": {
+  "NA": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "loc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese NA"
+   }
+  ],
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "NA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "NA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "loc",
+   "label": "Stato/Prov./Paese NA",
+   "source": "rcvd:loc",
+   "per": "band",
+   "when": {
+    "his": "NA"
+   },
+   "exclude": [
+    "DX"
+   ]
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Regole NCJ 2027 (valgono per CW, SSB e RTTY). Scambio: nome + località (stato USA, provincia canadese o prefisso DXCC per gli altri paesi del Nord America) per le stazioni nordamericane; solo il nome per le altre (imposta il nome nei dati della stazione; le stazioni NA mettono stato/provincia in Sezione). Valido solo un QSO in cui almeno una delle due stazioni è nordamericana (Nord America secondo la lista DXCC ARRL, più le Hawaii): i QSO tra due stazioni non NA valgono 0. Ogni stazione una volta per banda, 1 QSO = 1 punto. Moltiplicatori per banda: 50 stati + DC, 13 province/territori canadesi e gli altri paesi DXCC nordamericani (prefisso DXCC nel campo località); i paesi fuori dal Nord America e i /MM /AM valgono solo come QSO (località \"DX\"). Punteggio = QSO × moltiplicatori. Bande 160–10 m. Potenza massima 100 W (oltre: check log); QRP ≤ 5 W. Novità 2027: tutto lo scambio va ricevuto in aria. Log Cabrillo entro 5 giorni su ncjweb.com/naqplogsubmit."
+}

@@ -1,0 +1,134 @@
+{
+ "id": "WASALMONRUN",
+ "name": "Washington State Salmon Run",
+ "cabrillo": "WA-SALMON-RUN",
+ "sponsor": "WWDXC - Western Washington DX Club",
+ "rulesUrl": "https://salmonrun.wwdxc.org/rules/",
+ "rulesVersion": "regole agg. 22-07-2024 (in vigore per il 2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo weekend completo di settembre: 16:00Z sabato – 07:00Z domenica e 16:00–24:00Z domenica (2026: 19–20 settembre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "WA": {
+   "field": "qth",
+   "regex": "^(ADA|ASO|BEN|CHE|CLAL|CLAR|COL|COW|DOU|FER|FRA|GAR|GRAN|GRAY|ISL|JEFF|KING|KITS|KITT|KLI|LEW|LIN|MAS|OKA|PAC|PEND|PIE|SAN|SKAG|SKAM|SNO|SPO|STE|THU|WAH|WAL|WHA|WHI|YAK)$",
+   "myStates": [
+    "WA"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "WA": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea WA/Stato/Prov./DXCC",
+    "list": "wa_counties"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!WA",
+    "his": "!WA"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea WA",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "WA"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "WA",
+    "his": "W/VE&!WA"
+   },
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WV|WI|WY|NS|QC|ON|MB|SK|AB|BC|NT|NB|NL|NU|YT|PE)$"
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "my": "WA",
+    "his": "!W/VE"
+   }
+  },
+  {
+   "id": "bonusW7DX",
+   "label": "Bonus W7DX",
+   "source": "call",
+   "per": "mode",
+   "regex": "^W7DX$",
+   "bonusPoints": 500,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Fuori dallo stato di Washington si lavorano solo stazioni WA. Scambio: le stazioni WA RS(T) + contea (sigla dell'elenco ufficiale, es. KING, nel campo Provincia; stato WA in Sezione/Stato), USA RS(T) + stato, Canada RS(T) + provincia, DX RS(T) + prefisso DXCC (mettilo in Sezione, es. I). Punti: 3 in CW, 2 in fonia; stessa stazione una volta per banda e modo (di nuovo se cambia contea). Moltiplicatori una sola volta in tutto il contest: per chi è fuori dallo stato le 39 contee WA; per le stazioni WA contee, 49 stati (DC conta come MD), 13 province e al massimo 10 paesi DXCC (il limite di 10 non è controllato dal programma). W7DX: 500 punti di bonus per modo (massimo 1000), aggiunti dopo la moltiplicazione. Punteggio = punti × moltiplicatori + bonus. Log Cabrillo WA-SALMON-RUN con l'email nell'intestazione, sul modulo web WWDXC entro 2 settimane."
+}

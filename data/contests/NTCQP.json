@@ -1,0 +1,80 @@
+{
+ "id": "NTCQP",
+ "name": "NTC QSO Party",
+ "cabrillo": "NTC-QP",
+ "sponsor": "NTC - Nederlandse Telegrafie Club",
+ "rulesUrl": "https://pi4ntc.nl/ntcqp/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo giovedì di ogni mese, 19:00–20:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "CLUB": {
+   "callSuffixes": [
+    "PF6NTC",
+    "PG6NTC",
+    "PI4NTC"
+   ]
+  },
+  "MEMBER": {
+   "field": "nr",
+   "regex": "^\\d+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "name",
+   "memberNm"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr NTC / NM"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "CLUB"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Non è un contest ma un'ora di attività CW, qualsiasi tasto (categorie: tasto elettronico o meccanico). Si chiama \"CQ NTC\". Scambio minimo: RST e nome; i soci NTC aggiungono il numero NTC (in \"Club e numero socio\"), gli altri passano NM. Solo 80, 40 e 20 m; stessa stazione una volta per banda. Punti: PF6NTC, PG6NTC e PI4NTC 3, soci NTC 2, altri 1; nessun moltiplicatore. Nei mesi pari ci sono bonus per QSO, una volta per banda (febbraio stazioni olandesi +1, aprile tedesche +1, giugno non soci +5, agosto QSO in QRP +3, ottobre stazioni non PA +1, dicembre speciale San Nicola): non calcolati dal programma. Log Cabrillo (CONTEST: NTC-QP) sul sito NTC entro la domenica successiva."
+}

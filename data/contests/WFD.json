@@ -1,0 +1,104 @@
+{
+ "id": "WFD",
+ "name": "Winter Field Day",
+ "cabrillo": "WFD",
+ "sponsor": "WFDA - Winter Field Day Association",
+ "rulesUrl": "https://winterfieldday.org/sop.php",
+ "rulesVersion": "2027 (regole v3) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "quarto weekend completo di gennaio, 16:00Z sabato – 21:59Z domenica (2027: 23–24 gennaio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "RTTY",
+  "PSK",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "1.25m",
+  "70cm",
+  "33cm",
+  "23cm"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "KP4",
+    "VE"
+   ]
+  },
+  "MX": {
+   "countries": [
+    "XE"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE": [
+   "memberOpt",
+   "section"
+  ],
+  "MX": [
+   "memberOpt",
+   "text:MX"
+  ],
+  "*": [
+   "memberOpt",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "cls",
+    "kind": "text",
+    "label": "Classe+categoria (es. 2M)"
+   },
+   {
+    "id": "sec",
+    "kind": "section",
+    "label": "Sezione ARRL/RAC, MX o DX",
+    "list": "arrl_sections"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Evento di preparazione alle emergenze (massimo 100 W PEP). Scambio: classe (numero di trasmettitori che possono trasmettere insieme) + categoria (H casa, I interno, O esterno, M mobile), es. 2M, da mettere in \"Club e numero socio\", e sezione ARRL/RAC (USA e Canada), MX (Messico) o DX (tutti gli altri). Tutte le bande tranne 60, 30, 17 e 12 m; niente modi WSJT (FT8, FT4...), ripetitori o collegamenti via internet. Stessa stazione una volta per banda e gruppo di modi (fonia, CW, digitale): fonia 1 punto, CW e digitale 2. Punteggio = punti QSO × (moltiplicatore degli obiettivi + 1): gli obiettivi (alimentazione alternativa, fuori casa, più antenne, SSTV, Winlink, bollettino, 6/12 bande, più modi, QRP, 6 ore continue...) si dichiarano all'invio del log e non sono calcolati dal programma. Log Cabrillo (CONTEST: WFD, X-EXCHANGE con classe e categoria) o ADIF su winterfieldday.org entro il 1° marzo."
+}

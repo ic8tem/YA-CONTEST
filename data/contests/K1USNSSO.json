@@ -1,0 +1,98 @@
+{
+ "id": "K1USNSSO",
+ "name": "K1USN Slow Speed Open (SST Open)",
+ "cabrillo": "K1USN-SSO",
+ "sponsor": "K1USN Radio Club",
+ "rulesUrl": "https://www.k1usn.com/sso_rules.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "secondo venerdì di settembre, 20:00–23:59 UTC (2026: 11 settembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "K1USN": {
+   "callSuffixes": [
+    "K1USN"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE": [
+   "name",
+   "state"
+  ],
+  "*": [
+   "name",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Stato/Prov./DX"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "K1USN"
+   },
+   "points": 51
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "W/VE"
+   },
+   "exclude": [
+    "DX"
+   ]
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "his": "!W/VE"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Scambio: nome + stato (USA) o provincia (Canada); le stazioni DX passano nome + \"DX\" (non il prefisso). Ogni stazione una volta per banda (160–10 m, niente WARC), 1 punto per QSO. Moltiplicatori (una volta nel contest): stati USA e province canadesi, più i paesi DXCC fuori da USA continentali e Canada (KH6 e KL7 sono DX); le stazioni DX non contano K e VE come paesi, solo stati e province. QSO con K1USN: 50 punti in più (51 in tutto), una volta per banda; i punti bonus entrano nella moltiplicazione. Si chiama \"CQ SSO\". Punteggio = punti × moltiplicatore di velocità × moltiplicatori; il moltiplicatore di velocità (velocità massima usata: ≤ 20 wpm ×1, ≤ 15 wpm ×2, ≤ 10 wpm ×3) si dichiara nel modulo di 3830scores.com e il programma non lo applica. Nessun log da inviare: punteggio su 3830scores.com entro 2 giorni. Nessun nome Cabrillo ufficiale (log ADIF per uso personale)."
+}

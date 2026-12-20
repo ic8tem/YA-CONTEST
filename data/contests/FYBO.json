@@ -1,0 +1,90 @@
+{
+ "id": "FYBO",
+ "name": "AZ ScQRPions FYBO Winter QRP Sprint",
+ "cabrillo": "FYBO",
+ "sponsor": "Arizona ScQRPions",
+ "rulesUrl": "https://azscqrpions.org/wp-content/uploads/2018/01/FYBO_General-Near-Forever-Rules.pdf",
+ "rulesVersion": "regolamento permanente (FYBO General Near-Forever Rules) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato di febbraio, 14:00–24:00 UTC (2027: 6 febbraio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "name",
+   "power"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "pwr",
+    "kind": "power",
+    "label": "Potenza"
+   },
+   {
+    "id": "temp",
+    "kind": "text",
+    "label": "Temperatura °F"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "spc",
+   "label": "Stato/Prov./Paese",
+   "source": "rcvd:spc",
+   "per": "band"
+  },
+  {
+   "id": "bonusNQ7RP",
+   "label": "Bonus NQ7RP",
+   "source": "call",
+   "per": "band",
+   "regex": "^NQ7RP$",
+   "bonusPoints": 100,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "adif",
+ "notes": "QRP (massimo 5 W), CW, SSB o digitale, niente WARC; si può lavorare chiunque. Scambio: RST, stato/provincia/paese, nome, potenza e temperatura in °F nella posizione dell'operatore (al chiuso la temperatura interna): la temperatura va aggiunta a mano. Stessa stazione una volta per banda (i modi non si distinguono), 1 punto per QSO; stati/province/paesi contano per banda. NQ7RP (anche /x): 100 punti per banda, aggiunti alla fine. Punteggio = QSO × SPC × moltiplicatore di temperatura (≥65 °F ×1, 50–64 ×2, 40–49 ×3, 30–39 ×4, 20–29 ×5, sotto 20 ×6) × campo × alimentazione alternativa × QRPp + bonus NQ7RP: i moltiplicatori di temperatura, campo, alimentazione e QRPp non sono calcolati dal programma. Punteggio sull'autolog di qrpcontest.com entro 30 giorni."
+}

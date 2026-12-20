@@ -1,0 +1,80 @@
+{
+ "id": "ARSFOBB",
+ "name": "ARS Flight of the Bumblebees",
+ "cabrillo": "ARS-FOBB",
+ "sponsor": "Adventure Radio Society",
+ "rulesUrl": "https://ars-qrp.com/FOBB/FOBB.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultima domenica di luglio e terza domenica di settembre, 17:00–21:00 UTC (2026: 20 settembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "BB": {
+   "callSuffixes": [
+    "/BB"
+   ]
+  }
+ },
+ "sent": {
+  "BB": [
+   "rst",
+   "state",
+   "memberOpt"
+  ],
+  "*": [
+   "rst",
+   "state",
+   "power"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr BB / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "bb",
+   "label": "Bumblebee",
+   "source": "rcvd:nr",
+   "per": "band",
+   "when": {
+    "his": "BB"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Evento QRP CW (massimo 5 W). Le \"Bumblebee\" operano all'aperto, aggiungono /BB al nominativo e passano RST, stato/provincia/paese e numero BB (richiesto sul sito ARS, valido per un solo evento: mettilo in \"Club e numero socio\"); le stazioni di casa passano RST, stato/provincia/paese e potenza. Stessa stazione una volta per banda. Punteggio = QSO totali × Bumblebee lavorate (la stessa BB su un'altra banda conta di nuovo) × 3: il programma dà 3 punti per QSO e conta come moltiplicatori i numeri BB diversi ricevuti dalle stazioni /BB, per banda (ogni Bumblebee ha un numero proprio). Senza Bumblebee 3830 conta 1 BB, il programma dà 0. Punteggio su 3830scores.com."
+}

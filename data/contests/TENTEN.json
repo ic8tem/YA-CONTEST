@@ -1,0 +1,68 @@
+{
+ "id": "TENTEN",
+ "name": "10-10 International QSO Party",
+ "cabrillo": "10-10-QSO-PARTY",
+ "sponsor": "10-10 International",
+ "rulesUrl": "https://www.ten-ten.org/qso-party-rules/",
+ "rulesVersion": "regole del 25-11-2025 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "Winter Phone: primo weekend completo di febbraio; Summer Phone: primo weekend completo di agosto (00:01 sabato – 23:59 UTC domenica); Sprint: 10 ottobre 00:01–23:59 UTC (tutti i modi)",
+ "modes": [
+  "SSB",
+  "FM",
+  "CW",
+  "DIGI"
+ ],
+ "bands": [
+  "10"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "MEMBER": {
+   "field": "nr",
+   "regex": "^0*[1-9]\\d*$"
+  }
+ },
+ "sent": {
+  "*": [
+   "name",
+   "memberOpt",
+   "state"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr 10-10"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "adif",
+ "notes": "Solo 10 m, contatti diretti (niente ripetitori, satelliti, Echolink). Winter e Summer Phone solo fonia (SSB, AM, FM); lo Sprint del 10 ottobre tutti i modi tranne quelli per segnali deboli. Scambio: nominativo, nome, numero 10-10 (il tuo in \"Club e numero socio\") e QTH (stato, provincia o paese); se l'altro non ha numero si scrive 0. 2 punti con chi passa un numero 10-10, 1 senza; ogni stazione una sola volta, qualunque sia il modo. Nessun moltiplicatore: punteggio = somma dei punti. I log valgono solo dai soci attivi (gli altri sono check log, tranne l'Open Season). Log con foglio riepilogativo e lista doppi (oltre 50 QSO) a tentencontest@ten-ten.org entro 8 giorni: il regolamento non prevede il Cabrillo (log ADIF per uso personale)."
+}

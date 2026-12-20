@@ -1,0 +1,90 @@
+{
+ "id": "PIGRUN",
+ "name": "Flying Pigs QRP Run for the Bacon",
+ "cabrillo": "RUN-FOR-THE-BACON",
+ "sponsor": "Flying Pigs QRP Club International",
+ "rulesUrl": "https://qrpcontest.com/pigrun/",
+ "rulesVersion": "regolamento in vigore · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terza domenica di ogni mese, 23:00Z domenica – 01:00Z lunedì (19–21 EDT; l'ora locale resta fissa al cambio dell'ora legale)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MEMBER": {
+   "field": "nr",
+   "regex": "^\\d+$"
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr FP / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MEMBER&!W/VE"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "spc",
+   "label": "Stato/Prov./Paese",
+   "source": "rcvd:spc",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Solo CW e QRP (massimo 5 W). Scambio: RST, stato/provincia/paese e numero Flying Pigs (i soci) o potenza (gli altri): metti numero o potenza in \"Club e numero socio\". Stessa stazione una volta per banda (160–10 m). Punti: socio 3, socio DX (fuori da USA e Canada) 5, non socio 1. Moltiplicatori: stati, province e paesi una volta in tutto. Punteggio = punti × SPC × 2 se si lavorano almeno 50 soci (la stessa \"piggie\" vale su più bande): il ×2 non è calcolato dal programma. Punteggio solo sull'autolog di qrpcontest.com."
+}

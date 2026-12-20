@@ -1,0 +1,122 @@
+{
+ "id": "RACCANADADAY",
+ "name": "RAC Canada Day Contest",
+ "cabrillo": "CANADA-DAY",
+ "sponsor": "RAC - Radio Amateurs of Canada",
+ "rulesUrl": "https://www.rac.ca/mivahih/2026/06/RAC_CanadaDayContestRules_2026.pdf",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "1° luglio, 00:00–23:59 UTC (2026: mercoledì 1 luglio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "RAC": {
+   "callSuffixes": [
+    "VA2RAC",
+    "VA3RAC",
+    "VE1RAC",
+    "VE3RHQ",
+    "VE4RAC",
+    "VE5RAC",
+    "VE6RAC",
+    "VE7RAC",
+    "VE8RAC",
+    "VE9RAC",
+    "VO1RAC",
+    "VO2RAC",
+    "VY0RAC",
+    "VY1RAC",
+    "VY2RAC"
+   ]
+  },
+  "VE": {
+   "countries": [
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "VE": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "VE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Prov./Terr.",
+    "list": "ve_provinces"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "RAC"
+   },
+   "points": 20
+  },
+  {
+   "when": {
+    "his": "VE"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "label": "Prov./Terr.",
+   "source": "rcvd:prov",
+   "per": "bandmode",
+   "when": {
+    "his": "VE"
+   },
+   "regex": "^(NS|QC|ON|MB|SK|AB|BC|NT|NB|NL|NU|YT|PE)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Stesso regolamento per Canada Day e Canada Winter. Scambio: le stazioni canadesi RS(T) + provincia o territorio (NS QC ON MB SK AB BC NT NB NL NU YT PE); VE0 (marittimi mobili) e stazioni fuori dal Canada RS(T) + progressivo. Punti: 10 per i QSO con stazioni canadesi o VE0, 20 con le stazioni ufficiali RAC (VA2RAC, VA3RAC, VE1RAC, VE3RHQ, VE4RAC … VY2RAC), 2 con le stazioni fuori dal Canada (anche tra due stazioni non canadesi). Ogni stazione una volta per modo (CW e fonia) su ciascuna delle 8 bande (160–10 m, 6 e 2 m; niente WARC); CW solo nei segmenti CW e fonia nei segmenti fonia; niente ripetitori. Moltiplicatori: le 13 province e territori, una volta per banda e per modo (massimo 13 per banda/modo). Punteggio = punti × moltiplicatori (con zero moltiplicatori l'organizzatore conta 1: il programma no). I VE0 valgono 10 punti ma non sono moltiplicatori: il programma li conta come DX (2 punti), correggi a mano. Single-op all band: obbligatorio almeno un QSO in entrambi i modi. Log in formato Cabrillo RAC su contest.rac.ca."
+}

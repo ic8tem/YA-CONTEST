@@ -1,0 +1,102 @@
+{
+ "id": "MIQRPLABORDAY",
+ "name": "Michigan QRP Club Labor Day CW Sprint",
+ "cabrillo": "MI-QRP-LABOR-DAY",
+ "sponsor": "Michigan QRP Club",
+ "rulesUrl": "https://miqrp.squarespace.com/contest",
+ "rulesVersion": "regolamento in vigore · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo lunedì di settembre (Labor Day), 23:00Z lunedì – 03:00Z martedì",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MEMBER": {
+   "field": "nr",
+   "regex": "^\\d+$"
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr socio / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "W/VE"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 4
+  }
+ ],
+ "mults": [
+  {
+   "id": "spc",
+   "label": "Stato/Prov./Paese",
+   "source": "rcvd:spc",
+   "per": "band"
+  },
+  {
+   "id": "bonusWQ8RP",
+   "label": "Bonus WQ8RP",
+   "source": "call",
+   "per": "band",
+   "regex": "^WQ8RP$",
+   "bonusPoints": 25,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Sprint QRP in CW sulle frequenze QRP (niente WARC). Scambio: RST, stato/provincia/paese e numero socio MI-QRP (i soci) o potenza (gli altri): metti numero o potenza in \"Club e numero socio\". Stessa stazione una volta per banda; punti: 5 con un socio (numero ricevuto), 2 con un non socio W o VE, 4 con un non socio DX. Moltiplicatori: stati, province e paesi diversi per banda. Bonus 25 punti per banda lavorando WQ8RP, aggiunti dopo la moltiplicazione. Il regolamento scrive \"QSO (per banda) × SPC (per banda) + bonus\": il programma moltiplica i punti totali per i moltiplicatori totali; se si intende la somma dei prodotti banda per banda, il punteggio è più basso. Log Cabrillo (il regolamento consiglia di usare il formato QRP ARCI e correggere l'intestazione: nessun nome Cabrillo ufficiale) per email a N8LJ entro 14 giorni."
+}

@@ -1,0 +1,57 @@
+{
+ "id": "ARSSPARTAN",
+ "name": "ARS Spartan Sprint",
+ "cabrillo": "ARS-SPARTAN-SPRINT",
+ "sponsor": "Adventure Radio Society",
+ "rulesUrl": "https://ars-qrp.com/Spartan_Sprint/Spartan_Sprint.html",
+ "rulesVersion": "agg. 15-04-2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo lunedì di ogni mese, 20:00–22:00 ora della costa est USA (01:00–03:00Z martedì; l'ora locale resta fissa)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "power"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov."
+   },
+   {
+    "id": "pwr",
+    "kind": "power",
+    "label": "Potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "adif",
+ "notes": "Sprint QRP CW (massimo 5 W; si possono lavorare anche stazioni non QRP). Scambio: RST, stato o provincia, potenza. Stessa stazione una volta per banda. Punteggio = numero di QSO ÷ peso della stazione in libbre (tutto tranne antenna e cavo; stazione di casa = 30 lb, categoria \"Tubby\"): il programma mostra solo il numero di QSO, la divisione si fa sul modulo di 3830scores.com."
+}

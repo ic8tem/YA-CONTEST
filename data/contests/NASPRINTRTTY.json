@@ -1,0 +1,96 @@
+{
+ "id": "NASPRINTRTTY",
+ "name": "North American Sprint RTTY",
+ "cabrillo": "NA-SPRINT-RTTY",
+ "sponsor": "NCJ - National Contest Journal (ARRL)",
+ "rulesUrl": "https://ncjweb.com/Sprint-Rules.pdf",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "domenica 00:00–03:59 UTC (sabato sera in Nord America): 2027 14 marzo e 19 settembre",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NA": {
+   "continents": [
+    "NA"
+   ],
+   "countries": [
+    "KH6"
+   ]
+  }
+ },
+ "sent": {
+  "NA": [
+   "serial",
+   "name",
+   "state"
+  ],
+  "*": [
+   "serial",
+   "name",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "NA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "NA"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "mults": [
+  {
+   "id": "qth",
+   "label": "Stato/Prov./Paese NA",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "NA"
+   },
+   "exclude": [
+    "DX"
+   ]
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: progressivo da 1, nome e località (stato, provincia o paese; fuori dal Nord America si può passare \"DX\"); nome dai dati della stazione, stato/provincia in Sezione. Valido solo un QSO tra una stazione nordamericana e un'altra (Nord America come nel CQ WW, più KH6; FP, 4U1UN, VP9 e OX sono NA): tra due stazioni non NA vale 0. Stessa stazione una volta per banda (80, 40, 20 m). Punteggio = QSO validi × moltiplicatori, contati una sola volta nel contest: stati USA + DC, 13 province/territori canadesi, altri paesi nordamericani (USA e Canada non contano come paesi; KH6 conta come stato HI); i paesi fuori dal Nord America non sono moltiplicatori. Regola del QSY: chi chiama CQ o QRZ può fare un solo QSO e poi deve spostarsi di almeno 1 kHz (5 kHz per chiamare CQ): il programma non lo controlla. Solo single-op, niente spotting. Log Cabrillo entro 5 giorni su ncjweb.com/sprintlogsubmit."
+}

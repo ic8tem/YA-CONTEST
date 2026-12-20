@@ -1,0 +1,72 @@
+{
+ "id": "4SQRPSSS",
+ "name": "Four States QRP Group Second Sunday Sprint",
+ "cabrillo": "4SQRP-SSS",
+ "sponsor": "Four States QRP Group (4SQRP)",
+ "rulesUrl": "https://www.4sqrp.com/SSS/sss_rules_revised_02_2026.pdf",
+ "rulesVersion": "revisione 02/2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "seconda domenica di ogni mese, 19:00–21:00 ora centrale USA (01:00–03:00Z lunedì con CST, 00:00–02:00Z con CDT)",
+ "modes": [
+  "CW",
+  "SSB",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "MEMBER": {
+   "field": "nr",
+   "regex": "^\\d+$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr 4SQRP / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MEMBER"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "adif",
+ "notes": "QRP: CW e digitale massimo 5 W, SSB massimo 10 W PEP; valgono solo i QSO con stazioni anch'esse QRP. Scambio: RST, stato/provincia/paese e numero socio 4SQRP o potenza (metti numero o potenza in \"Club e numero socio\"). Stazioni una volta per banda (160–10 m); CW, SSB e digitale sulla stessa banda contano come bande diverse. 2 punti per QSO con un socio 4SQRP (numero ricevuto), 1 con un non socio. Nessun moltiplicatore: punteggio = somma dei punti. Punteggio sull'autolog di qrpcontest.com/4sqrp entro il martedì successivo."
+}

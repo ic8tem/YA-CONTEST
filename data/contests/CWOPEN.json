@@ -1,0 +1,60 @@
+{
+ "id": "CWOPEN",
+ "name": "CWops CW Open",
+ "cabrillo": "CW-OPEN",
+ "sponsor": "CWops - The CW Operators' Club",
+ "rulesUrl": "https://cwops.org/cwops-tests/cw-open/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo sabato di settembre, tre sessioni separate: 00:00–03:59, 12:00–15:59, 20:00–23:59 UTC (2026: 5 settembre)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "serial",
+   "name"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "call",
+   "label": "Nominativo",
+   "source": "call",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Tre sessioni di 4 ore, ognuna con punteggio a sé: crea un contest (log) separato per ogni sessione; il progressivo riparte da 001 in ogni sessione. Scambio: progressivo + nome (dai dati della stazione). 1 punto per QSO; stessa stazione una volta per banda per sessione (i doppi restano nel log, valgono 0). Moltiplicatore: ogni nominativo diverso, la prima volta che lo si lavora nella sessione. Punteggio = punti × moltiplicatori; la somma delle sessioni è una classifica a parte. Solo single-op (QRP ≤ 5 W, Low ≤ 100 W, High); cluster, skimmer e RBN ammessi. Log Cabrillo separato per sessione (es. K3XYZ1.log) su cwops.contesting.com entro la data indicata (2026: 27 settembre). Il regolamento non indica il nome Cabrillo del contest: \"CW-OPEN\" è un'ipotesi DA VERIFICARE."
+}

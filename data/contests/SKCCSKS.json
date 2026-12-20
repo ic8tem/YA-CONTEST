@@ -1,0 +1,126 @@
+{
+ "id": "SKCCSKS",
+ "name": "SKCC Straight Key Sprint (SKS)",
+ "cabrillo": "SKCC-SKS",
+ "sponsor": "SKCC - Straight Key Century Club",
+ "rulesUrl": "https://www.skccgroup.com/operating_activities/weekday_sprint/",
+ "rulesVersion": "regolamento in vigore (pagina aggiornata il 28-11-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "quarto mercoledì del mese, 00:00–02:00 UTC (martedì sera in USA)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "C": {
+   "field": "skcc",
+   "regex": "^\\d+C$"
+  },
+  "T": {
+   "field": "skcc",
+   "regex": "^\\d+T$"
+  },
+  "S": {
+   "field": "skcc",
+   "regex": "^\\d+S$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "name",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese (SPC)"
+   },
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "skcc",
+    "kind": "text",
+    "label": "Nr SKCC"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "spc",
+   "label": "Stato/Prov./Paese",
+   "source": "rcvd:spc",
+   "per": "contest"
+  },
+  {
+   "id": "bonusC",
+   "label": "Bonus Centurion",
+   "source": "call",
+   "per": "contest",
+   "when": {
+    "his": "C"
+   },
+   "bonusPoints": 5,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonusT",
+   "label": "Bonus Tribune",
+   "source": "call",
+   "per": "contest",
+   "when": {
+    "his": "T"
+   },
+   "bonusPoints": 10,
+   "bandWeight": {
+    "*": 0
+   }
+  },
+  {
+   "id": "bonusS",
+   "label": "Bonus Senator",
+   "source": "call",
+   "per": "contest",
+   "when": {
+    "his": "S"
+   },
+   "bonusPoints": 15,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "adif",
+ "notes": "Scambio: RST, QTH (stato USA o provincia canadese a 2 lettere; gli altri paesi il codice SPC a 3 lettere dell'elenco SKCC: metti il tuo in Sezione), nome e numero SKCC con il suffisso C, T o S per Centurion, Tribune e Senator (il tuo in \"Club e numero socio\"; chi non è socio passa \"NONE\"). I soci SKCC devono usare tasto verticale, sideswiper o bug. 1 punto per stazione per banda; moltiplicatori: stati, province e paesi (SPC) una sola volta nell'evento. Bonus una volta per stazione nell'evento: 5 punti per ogni Centurion, 10 per ogni Tribune, 15 per ogni Senator (riconosciuti dal suffisso del numero SKCC ricevuto). Punteggio = punti × moltiplicatori + bonus. Stazione bonus designata del mese (cambia ogni volta, vedi la pagina SKS): 25 punti per ogni banda su cui la si lavora, da aggiungere a mano. Evento non assistito (niente cluster, RBN, sked page). Nessun log: punteggio sul modulo web SKCC entro la domenica successiva."
+}

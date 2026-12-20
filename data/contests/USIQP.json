@@ -1,0 +1,138 @@
+{
+ "id": "USIQP",
+ "name": "U.S. Islands QSO Party",
+ "cabrillo": "USI-QSO-PARTY",
+ "sponsor": "U.S. Islands Awards Program",
+ "rulesUrl": "https://usislands.org/qso-party-rules/",
+ "rulesVersion": "2026 (agg. 01-01-2026) · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ultimo weekend completo di agosto, 12:00Z sabato – 03:00Z domenica (15 ore; 2026: 29–30 agosto)",
+ "modes": [
+  "CW",
+  "SSB",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "ISLAND": {
+   "field": "usi_iota",
+   "regex": "^[A-Z]{2}\\d{3}[A-Z]?$"
+  },
+  "US": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7"
+   ]
+  }
+ },
+ "sent": {
+  "US": [
+   "rst",
+   "state",
+   "iota"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "st",
+    "kind": "state",
+    "label": "Stato/DX",
+    "list": "us_states"
+   },
+   {
+    "id": "usi_iota",
+    "kind": "text",
+    "label": "Nr USI (isola)",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!ISLAND",
+    "his": "!ISLAND"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "his": "ISLAND"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "mode": [
+     "DIG"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "st",
+   "label": "Stato",
+   "source": "rcvd:st",
+   "per": "mode",
+   "when": {
+    "his": "ISLAND"
+   },
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$"
+  },
+  {
+   "id": "st",
+   "label": "Stato",
+   "source": "rcvd:st",
+   "per": "mode",
+   "when": {
+    "my": "ISLAND"
+   },
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$"
+  },
+  {
+   "id": "usi",
+   "label": "Isola USI",
+   "source": "rcvd:usi_iota",
+   "per": "mode",
+   "regex": "^[A-Z]{2}\\d{3}[A-Z]?$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Le stazioni sulle isole USA lavorano tutti; le altre (anche i DX) solo le stazioni sulle isole. Scambio: RST e QTH: stato (o locatore in digitale, da convertire nello stato), numero USI dell'isola (es. WI087L), oppure DX. Nel programma il numero USI ricevuto va nel suo campo e lo stato nel campo Stato; se operi da un'isola USA metti il tuo numero USI nel campo IOTA dei dati della stazione. Punti: 5 per un QSO con un'isola, altrimenti 2 in CW, 2 in digitale, 1 in fonia; stessa stazione una volta per banda e modo. Moltiplicatori, una volta per modo indipendentemente dalla banda: stati e isole USI (un'isola vale due: lo stato e l'isola; territori e protettorati contano come isole); DX non è moltiplicatore. Punteggio = punti × moltiplicatori. Log Cabrillo (accettati anche CSV, testo, ADIF) con il modulo di iscrizione a ns4j@usislands.org entro la fine di settembre; il regolamento non indica il nome Cabrillo (\"USI-QSO-PARTY\" è un'ipotesi)."
+}

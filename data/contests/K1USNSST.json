@@ -1,0 +1,87 @@
+{
+ "id": "K1USNSST",
+ "name": "K1USN Slow Speed Test (SST)",
+ "cabrillo": "K1USN-SST",
+ "sponsor": "K1USN Radio Club",
+ "rulesUrl": "https://www.k1usn.com/sst_rules.html",
+ "rulesVersion": "regolamento in vigore · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "ogni lunedì 00:00–01:00 UTC e ogni venerdì 20:00–21:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "W/VE": {
+   "countries": [
+    "K",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "W/VE": [
+   "name",
+   "state"
+  ],
+  "*": [
+   "name",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Stato/Prov./DX"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "W/VE"
+   },
+   "exclude": [
+    "DX"
+   ]
+  },
+  {
+   "id": "dxcc",
+   "label": "DXCC",
+   "source": "dxcc",
+   "per": "contest",
+   "when": {
+    "his": "!W/VE"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Velocità massima 20 wpm (meglio più lenti). Scambio: nome + stato (USA) o provincia (Canada); le stazioni DX passano nome + \"DX\" (non il prefisso). Ogni stazione una volta per banda (160–10 m, niente WARC), 1 punto per QSO. Moltiplicatori (una volta nel contest): stati USA e province canadesi, più i paesi DXCC fuori da USA continentali e Canada (KH6 e KL7 sono DX); le stazioni DX non contano K e VE come paesi, solo stati e province. Si chiama \"CQ SST\". Punteggio = QSO × moltiplicatori. Nessun log da inviare: punteggio su 3830scores.com entro 2 giorni. Nessun nome Cabrillo ufficiale (log ADIF per uso personale)."
+}

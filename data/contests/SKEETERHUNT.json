@@ -1,0 +1,88 @@
+{
+ "id": "SKEETERHUNT",
+ "name": "NJQRP Skeeter Hunt",
+ "cabrillo": "NJQRP-SKEETER-HUNT",
+ "sponsor": "NJQRP Club",
+ "rulesUrl": "https://www.qsl.net/w2lj/",
+ "rulesVersion": "DA VERIFICARE · la pagina ufficiale riporta ancora le regole dell'edizione 2025 (14ª, 17 agosto 2025); controllate il 2026-12-20",
+ "when": "una domenica di agosto, 17:00–21:00 UTC (2025: 17 agosto)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SKEETER": {
+   "field": "nr",
+   "regex": "^\\d+$"
+  },
+  "QRP": {
+   "field": "nr",
+   "regex": "^(0?\\.\\d+|[0-4](\\.\\d+)?|5(\\.0+)?)W$|^\\d{1,4}MW$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "state",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "spc",
+    "kind": "qth",
+    "label": "Stato/Prov./Paese"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr Skeeter / potenza"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "SKEETER"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "his": "QRP"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "spc",
+   "label": "Stato/Prov./Paese",
+   "source": "rcvd:spc",
+   "per": "contest"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "QRP: massimo 5 W in CW e 10 W in SSB. Scambio: RST, stato/provincia/paese e numero Skeeter (le stazioni Skeeter, numero chiesto a w2ljqrp@gmail.com) oppure la potenza (gli altri): metti numero o potenza (es. 5W) in \"Club e numero socio\". Punti: 3 con una stazione Skeeter (numero ricevuto), 2 con una stazione QRP non Skeeter (potenza ricevuta ≤ 5 W, scritta con la W: 5W, 500MW), 1 con le stazioni QRO. Stessa stazione su più bande; stati/province/paesi una sola volta come moltiplicatori. Punteggio = punti × moltiplicatori × moltiplicatore di classe (×1 casa commerciale, ×2 casa autocostruito/kit, ×3 portatile commerciale, ×4 portatile autocostruito/kit) + 1000 punti \"Blackjack\" se le cifre di area dei nominativi lavorati (0 = 10) sommano esattamente 21: classe e bonus non sono calcolati dal programma. Il regolamento non dice se la stessa stazione vale di nuovo in un altro modo sulla stessa banda: il programma la considera doppia. Si invia solo un riepilogo per email entro 14 giorni (niente ADIF o Cabrillo)."
+}

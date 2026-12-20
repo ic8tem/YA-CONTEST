@@ -12,6 +12,14 @@
     "OK",
     "OM"
    ]
+  },
+  "RU/BY": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
   }
  },
  "sent": {
@@ -116,5 +124,283 @@
   "10"
  ],
  "dupe": "band",
- "notes": "Copia della definizione CW con il modo SSB: regolamento SSB non letto (okomdx.crk.cz irraggiungibile il 2026-12-20). Scambio: OK/OM RS + sigla dell'okres; gli altri RS + progressivo. Ricontrollare data, punti e moltiplicatori."
+ "notes": "Copia della definizione CW con il modo SSB: regolamento SSB non letto (okomdx.crk.cz irraggiungibile il 2026-12-20). Scambio: OK/OM RS + sigla dell'okres; gli altri RS + progressivo. Ricontrollare data, punti e moltiplicatori.",
+ "rules": {
+  "source": "http://okomdx.crk.cz/index.php?page=SSB-rules-english (OK-OM DX SSB Contest 2026, sito ufficiale ČRK raggiunto via http), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "RU/BY"
+    },
+    "reason": "OK-OM DX: per dichiarazione del ČRK i QSO con stazioni di Russia e Bielorussia sono annullati"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Cluster ammessi, autospot vietato; un solo segnale alla volta; cambi di banda liberi."
+   },
+   {
+    "id": "SOSB160-HP",
+    "label": "Singolo operatore monobanda 160 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB80-HP",
+    "label": "Singolo operatore monobanda 80 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "SSB",
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB40-HP",
+    "label": "Singolo operatore monobanda 40 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "SSB",
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB20-HP",
+    "label": "Singolo operatore monobanda 20 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "SSB",
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB15-HP",
+    "label": "Singolo operatore monobanda 15 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "SSB",
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB10-HP",
+    "label": "Singolo operatore monobanda 10 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "SSB",
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Cluster ammessi, autospot vietato; un solo segnale alla volta; cambi di banda liberi."
+   },
+   {
+    "id": "SOSB160-LP",
+    "label": "Singolo operatore monobanda 160 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB80-LP",
+    "label": "Singolo operatore monobanda 80 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB40-LP",
+    "label": "Singolo operatore monobanda 40 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB20-LP",
+    "label": "Singolo operatore monobanda 20 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB15-LP",
+    "label": "Singolo operatore monobanda 15 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB10-LP",
+    "label": "Singolo operatore monobanda 10 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Cluster ammessi, autospot vietato; un solo segnale alla volta; cambi di banda liberi."
+   },
+   {
+    "id": "SOSB160-QRP",
+    "label": "Singolo operatore monobanda 160 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB80-QRP",
+    "label": "Singolo operatore monobanda 80 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB40-QRP",
+    "label": "Singolo operatore monobanda 40 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB20-QRP",
+    "label": "Singolo operatore monobanda 20 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB15-QRP",
+    "label": "Singolo operatore monobanda 15 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "SOSB10-QRP",
+    "label": "Singolo operatore monobanda 10 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore tutte le bande un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "tenMinuteRule": true,
+    "notes": "Regola dei 10 minuti dal primo QSO sulla banda; una seconda banda (\"multiplier\") solo per nuovi moltiplicatori, anch'essa con la regola dei 10 minuti. I QSO in violazione restano nel log e non contano. Progressivo unico o per banda."
+   },
+   {
+    "id": "MO2T",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxBandChangesPerHour": 8,
+    "notes": "Al massimo due segnali su bande diverse; 8 cambi di banda per ora d'orologio per ciascun trasmettitore; identificativo del trasmettitore in ogni QSO; progressivi per banda o per trasmettitore."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL singolo operatore tutte le bande",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Log elettronico per e-mail a okomdxc [at] crk.cz (consigliato SWL DQR Log di SP7DQR)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://okomdx.crk.cz",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, solo dalla pagina web (se impossibile: okomdx@crk.cz), con categoria e indirizzo completo nell'intestazione. 2026: entro il 19 aprile 23:59 UTC. Non cancellare i doppi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -113,5 +113,371 @@
   "15",
   "10"
  ],
- "dupe": "band"
+ "dupe": "band",
+ "rules": {
+  "source": "2026 CQ World-Wide WPX Contest rules, https://www.cqwpx.com/rules.htm, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48,
+   "maxOperatingHours": 36,
+   "minOffTimeMinutes": 60
+  },
+  "categories": [
+   {
+    "id": "SO-AB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting."
+   },
+   {
+    "id": "SO-160M-HP",
+    "label": "Singolo operatore monobanda 160 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-80M-HP",
+    "label": "Singolo operatore monobanda 80 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-40M-HP",
+    "label": "Singolo operatore monobanda 40 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-20M-HP",
+    "label": "Singolo operatore monobanda 20 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-15M-HP",
+    "label": "Singolo operatore monobanda 15 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-10M-HP",
+    "label": "Singolo operatore monobanda 10 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-AB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting."
+   },
+   {
+    "id": "SO-160M-LP",
+    "label": "Singolo operatore monobanda 160 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-80M-LP",
+    "label": "Singolo operatore monobanda 80 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-40M-LP",
+    "label": "Singolo operatore monobanda 40 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-20M-LP",
+    "label": "Singolo operatore monobanda 20 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-15M-LP",
+    "label": "Singolo operatore monobanda 15 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-10M-LP",
+    "label": "Singolo operatore monobanda 10 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-AB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting."
+   },
+   {
+    "id": "SO-160M-QRP",
+    "label": "Singolo operatore monobanda 160 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-80M-QRP",
+    "label": "Singolo operatore monobanda 80 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-40M-QRP",
+    "label": "Singolo operatore monobanda 40 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-20M-QRP",
+    "label": "Singolo operatore monobanda 20 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-15M-QRP",
+    "label": "Singolo operatore monobanda 15 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "SO-10M-QRP",
+    "label": "Singolo operatore monobanda 10 m QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Assistenza per trovare QSO ammessa; nessun limite ai cambi di banda; un solo segnale alla volta; vietato il self-spotting. Monobanda: nel log vanno anche i QSO delle altre bande (contano solo quelli della banda dichiarata)."
+   },
+   {
+    "id": "OVL-TB-WIRES",
+    "label": "Overlay Tribander/Single Element (TB-WIRES)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "overlay": "TB-WIRES",
+    "notes": "Un solo tribanda (una sola linea di alimentazione) per 10, 15 e 20 m e antenne a un elemento su 40, 80 e 160 m; vietate antenne di ricezione separate."
+   },
+   {
+    "id": "OVL-ROOKIE",
+    "label": "Overlay Rookie (licenza da meno di 3 anni)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "overlay": "ROOKIE",
+    "notes": "Data della prima licenza nel SOAPBOX; classifica come tutte le bande, divisa in alta e bassa potenza (QRP compresi)."
+   },
+   {
+    "id": "OVL-CLASSIC",
+    "label": "Overlay Classic (una radio, niente assistenza, max 24 ore)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "overlay": "CLASSIC",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Una sola radio, nessuna assistenza, al massimo 24 delle 48 ore (pause di almeno 60 minuti; oltre le 24 ore contano solo le prime); vietato ricevere mentre si trasmette."
+   },
+   {
+    "id": "OVL-YOUTH",
+    "label": "Overlay Youth (fino a 25 anni)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "overlay": "YOUTH",
+    "notes": "Età all'inizio del contest; data o anno di nascita nel SOAPBOX."
+   },
+   {
+    "id": "MS-HP",
+    "label": "Multi-operatore un trasmettitore alta potenza (MULTI-ONE)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 48,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo segnale alla volta; al massimo 10 cambi di banda per ora d'orologio; un'unica numerazione progressiva."
+   },
+   {
+    "id": "MS-LP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (MULTI-ONE, 100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxOperatingHours": 48,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo segnale alla volta; al massimo 10 cambi di banda per ora d'orologio; un'unica numerazione progressiva."
+   },
+   {
+    "id": "M2",
+    "label": "Multi-operatore due trasmettitori (MULTI-TWO)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 48,
+    "maxBandChangesPerHour": 8,
+    "notes": "Due segnali al massimo, su bande diverse; ogni trasmettitore al massimo 8 cambi di banda per ora d'orologio; trasmettitore nella colonna 81 del Cabrillo; progressivi separati per ogni banda; massimo 1500 W per segnale."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori (MULTI-UNLIMITED)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 48,
+    "notes": "Fino a 6 segnali, uno per banda; progressivi separati per ogni banda; massimo 1500 W per segnale."
+   },
+   {
+    "id": "MD",
+    "label": "Multi-operatore distribuito (MULTI-DISTRIBUTED)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 48,
+    "notes": "Fino a 6 segnali, uno per banda, da luoghi diversi nello stesso paese DXCC e zona CQ; CATEGORY-STATION: DISTRIBUTED; progressivi separati per ogni banda; massimo 1500 W per segnale."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Senza punteggio; il log non viene reso pubblico."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "minKHz": 1800,
+    "maxKHz": 1810,
+    "forbidden": true,
+    "reason": "CQ WPX: per le stazioni della Regione ITU 1 vietato trasmettere sotto 1810 kHz"
+   },
+   {
+    "band": "40",
+    "minKHz": 7200,
+    "maxKHz": 7300,
+    "forbidden": true,
+    "reason": "CQ WPX: per le stazioni della Regione ITU 1 vietato trasmettere sopra 7200 kHz nel weekend SSB"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.cqwpx.com/logcheck/",
+   "deadlineDays": 2,
+   "format": "cabrillo",
+   "notes": "Entro 48 ore dalla fine (2026: SSB 31 marzo, CW 2 giugno, 23:59 UTC). Solo caricamento web; le stazioni USA indicano lo stato in LOCATION."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

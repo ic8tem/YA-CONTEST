@@ -70,5 +70,40 @@
  },
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Gli OM lavorano solo le YL (chiamano \"CQ YL\") e le YL solo gli OM (\"CQ OM\"): il programma non distingue, registra solo i QSO validi. Fonia e CW sono contest separati (il digitale conta come CW): fai un log per modo. Scambio: progressivo, RS(T) e sezione ARRL / provincia VE / paese DXCC (il tuo in Sezione, es. I). 1 punto per stazione per banda e modo; moltiplicatori: sezioni, province e paesi diversi, una volta per modo indipendentemente dalla banda. Punteggio = QSO × moltiplicatori × fattore di potenza (≤ 5 W ×3, ≤ 100 W ×1,5, oltre ×1; senza potenza dichiarata nel log nessun fattore). Niente WARC, ripetitori o net. Log (Cabrillo consigliato) sul sito YLRL o a vicepresident@ylrl.org; nome Cabrillo non indicato dal regolamento (\"YLRL-YL-OM\" è un'ipotesi)."
+ "notes": "Gli OM lavorano solo le YL (chiamano \"CQ YL\") e le YL solo gli OM (\"CQ OM\"): il programma non distingue, registra solo i QSO validi. Fonia e CW sono contest separati (il digitale conta come CW): fai un log per modo. Scambio: progressivo, RS(T) e sezione ARRL / provincia VE / paese DXCC (il tuo in Sezione, es. I). 1 punto per stazione per banda e modo; moltiplicatori: sezioni, province e paesi diversi, una volta per modo indipendentemente dalla banda. Punteggio = QSO × moltiplicatori × fattore di potenza (≤ 5 W ×3, ≤ 100 W ×1,5, oltre ×1; senza potenza dichiarata nel log nessun fattore). Niente WARC, ripetitori o net. Log (Cabrillo consigliato) sul sito YLRL o a vicepresident@ylrl.org; nome Cabrillo non indicato dal regolamento (\"YLRL-YL-OM\" è un'ipotesi).",
+ "rules": {
+  "source": "YLRL YL-OM Contest (edizione 13–14 febbraio 2027), https://ylrl.net/contests/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48,
+   "maxOperatingHours": 36,
+   "minOffTimeMinutes": 30
+  },
+  "categories": [
+   {
+    "id": "YL",
+    "label": "YL (chiamano CQ OM)",
+    "notes": "Le YL lavorano solo gli OM. Fonia e CW (digitale compreso) sono contest separati: un log per modo. Fattore di potenza: ≤5 W ×3, fino a 100 W ×1,5, oltre 100 W ×1 (senza potenza nel log nessun fattore). Pause di 30 minuti o più indicate nel log."
+   },
+   {
+    "id": "OM",
+    "label": "OM (chiamano CQ YL)",
+    "notes": "Gli OM lavorano solo le YL. Fonia e CW (digitale compreso) sono contest separati: un log per modo. Fattore di potenza: ≤5 W ×3, fino a 100 W ×1,5, oltre 100 W ×1. Pause di 30 minuti o più indicate nel log."
+   },
+   {
+    "id": "YL-GROUP",
+    "label": "Gruppo/club YL",
+    "notes": "Classifica a parte per gruppi o club YL. Un log per modo; potenza e pause indicate nel log."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ylrl.net/contest-submission/",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Cabrillo consigliato; in alternativa email al vicepresidente YLRL (vicepresident@ylrl.org). Nel log: propria sezione/provincia/paese, potenza usata e pause di 30 minuti o più. Un log separato per fonia e per CW."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

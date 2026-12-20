@@ -64,5 +64,120 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo CW, 80–10 m. Chiamata CQ PCC. Scambio: RST + progressivo da 001. Punti: QSO con il proprio paese DXCC 1, con un altro paese 2. Moltiplicatori: prefissi WPX diversi per banda, esclusi tutti i prefissi del proprio paese DXCC. Punteggio = punti di tutte le bande × somma dei moltiplicatori di tutte le bande. Ogni stazione una volta per banda. Cambio banda solo dopo almeno 5 minuti (tranne SO2R): ogni violazione costa l'1% del punteggio (non controllato dal programma). Categorie C&T (club e team), SO2R, SO-HP, SO-LP (100 W), SO-80/40/20/15/10, SWL, CL; dal 2027 niente più categorie M (soci). Log Cabrillo come allegato a pcc@proradiocontestclub.com entro la domenica successiva alle 24:00 UTC (2027: 12 dicembre); oggetto \"PRO CW Contest (categoria)\", file con il solo nominativo; indica nel log indirizzo postale ed e-mail. Il regolamento consiglia N1MM con il modulo UDC PRO-CW-Contest."
+ "notes": "Solo CW, 80–10 m. Chiamata CQ PCC. Scambio: RST + progressivo da 001. Punti: QSO con il proprio paese DXCC 1, con un altro paese 2. Moltiplicatori: prefissi WPX diversi per banda, esclusi tutti i prefissi del proprio paese DXCC. Punteggio = punti di tutte le bande × somma dei moltiplicatori di tutte le bande. Ogni stazione una volta per banda. Cambio banda solo dopo almeno 5 minuti (tranne SO2R): ogni violazione costa l'1% del punteggio (non controllato dal programma). Categorie C&T (club e team), SO2R, SO-HP, SO-LP (100 W), SO-80/40/20/15/10, SWL, CL; dal 2027 niente più categorie M (soci). Log Cabrillo come allegato a pcc@proradiocontestclub.com entro la domenica successiva alle 24:00 UTC (2027: 12 dicembre); oggetto \"PRO CW Contest (categoria)\", file con il solo nominativo; indica nel log indirizzo postale ed e-mail. Il regolamento consiglia N1MM con il modulo UDC PRO-CW-Contest.",
+ "rules": {
+  "source": "Pro CW Contest (PCC) 2027, 26ª edizione, https://proradiocontestclub.com/PCC%20Rules.html (revisione del 20-11-2026), verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "C&T",
+    "label": "Club e team (un nominativo, un TX su tutte le bande, potenza autorizzata)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Stazioni di club con qualunque numero di operatori e bande, o team dallo stesso luogo. Cambio di banda solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO2R",
+    "label": "Singolo operatore SO2R tutte le bande",
+    "operator": "SINGLE-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Almeno due bande confermate; qualunque potenza autorizzata; nessun obbligo di pausa al cambio banda."
+   },
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Almeno due bande confermate. Si può concorrere anche in una o più SO-banda con almeno 250 QSO validi in tutto e 125 per categoria. Cambio di banda solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Almeno due bande confermate. Si può concorrere anche in una o più SO-banda con almeno 250 QSO validi in tutto e 125 per categoria. Cambio di banda solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-80",
+    "label": "Singolo operatore monobanda 80 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Un solo TX, qualunque potenza autorizzata."
+   },
+   {
+    "id": "SO-40",
+    "label": "Singolo operatore monobanda 40 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "mode": "CW",
+    "notes": "Un solo TX, qualunque potenza autorizzata."
+   },
+   {
+    "id": "SO-20",
+    "label": "Singolo operatore monobanda 20 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "mode": "CW",
+    "notes": "Un solo TX, qualunque potenza autorizzata."
+   },
+   {
+    "id": "SO-15",
+    "label": "Singolo operatore monobanda 15 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "mode": "CW",
+    "notes": "Un solo TX, qualunque potenza autorizzata."
+   },
+   {
+    "id": "SO-10",
+    "label": "Singolo operatore monobanda 10 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "mode": "CW",
+    "notes": "Un solo TX, qualunque potenza autorizzata."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL tutte le bande",
+    "transmitter": "SWL",
+    "mode": "CW",
+    "notes": "Penalità se lo stesso nominativo compare più volte sulla stessa banda."
+   },
+   {
+    "id": "CL",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "pcc@proradiocontestclub.com",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro la domenica successiva alle 24:00 UTC (2027: 12 dicembre). Un solo log allegato anche con più categorie; oggetto \"PRO CW Contest (categoria)\"; file chiamato col solo nominativo; indirizzo postale ed e-mail nell'intestazione Cabrillo. Ora UTC, scambi inviati e ricevuti completi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

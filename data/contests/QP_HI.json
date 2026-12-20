@@ -139,5 +139,74 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + distretto a 3 lettere (HI), stato/provincia (W/VE), \"DX\"; in FT8/FT4 si può passare il quadrato a 4 caratteri (gli organizzatori ricavano il moltiplicatore dal nominativo: non modellato). 2 punti in SSB, 3 in CW e digitale; ogni stazione una volta per banda e modo (CW, SSB, digitale). Fuori HI si lavorano solo stazioni HI; moltiplicatori i 14 distretti per banda (massimo 84). Stazioni HI: distretti + stati (con DC) + province + DXCC, una volta sola. Non modellati: stazioni che cambiano distretto (es. AH7RF/KOH), confini di distretto (due QSO)."
+ "notes": "Scambio: rapporto + distretto a 3 lettere (HI), stato/provincia (W/VE), \"DX\"; in FT8/FT4 si può passare il quadrato a 4 caratteri (gli organizzatori ricavano il moltiplicatore dal nominativo: non modellato). 2 punti in SSB, 3 in CW e digitale; ogni stazione una volta per banda e modo (CW, SSB, digitale). Fuori HI si lavorano solo stazioni HI; moltiplicatori i 14 distretti per banda (massimo 84). Stazioni HI: distretti + stati (con DC) + province + DXCC, una volta sola. Non modellati: stazioni che cambiano distretto (es. AH7RF/KOH), confini di distretto (due QSO).",
+ "rules": {
+  "source": "Hawai'i QSO Party Rules 2026, https://www.hawaiiqsoparty.org/rules-page/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "HQP: le stazioni fuori dalle Hawai'i collegano solo stazioni delle Hawai'i"
+   }
+  ],
+  "timing": {
+   "durationHours": 36
+  },
+  "categories": [
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Spotting ammesso e incoraggiato. Ogni stazione una volta per banda e modo (CW, SSB, digitale)."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Spotting ammesso e incoraggiato. Ogni stazione una volta per banda e modo (CW, SSB, digitale)."
+   },
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (1500 W o limite legale)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Spotting ammesso e incoraggiato. Ogni stazione una volta per banda e modo (CW, SSB, digitale)."
+   },
+   {
+    "id": "MM-LP",
+    "label": "Multi-operatore più stazioni bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Spotting ammesso e incoraggiato. Ogni stazione una volta per banda e modo (CW, SSB, digitale)."
+   },
+   {
+    "id": "MM-HP",
+    "label": "Multi-operatore più stazioni alta potenza (1500 W o limite legale)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Spotting ammesso e incoraggiato. Ogni stazione una volta per banda e modo (CW, SSB, digitale)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://hqp.contesting.com/hqpsubmitlog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo elettronico, Cabrillo 3, sulla pagina di caricamento HQP."
+  }
+ }
 }

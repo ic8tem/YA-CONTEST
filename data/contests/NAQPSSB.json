@@ -94,5 +94,99 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Regole NCJ 2027 (valgono per CW, SSB e RTTY). Scambio: nome + località (stato USA, provincia canadese o prefisso DXCC per gli altri paesi del Nord America) per le stazioni nordamericane; solo il nome per le altre (imposta il nome nei dati della stazione; le stazioni NA mettono stato/provincia in Sezione). Valido solo un QSO in cui almeno una delle due stazioni è nordamericana (Nord America secondo la lista DXCC ARRL, più le Hawaii): i QSO tra due stazioni non NA valgono 0. Ogni stazione una volta per banda, 1 QSO = 1 punto. Moltiplicatori per banda: 50 stati + DC, 13 province/territori canadesi e gli altri paesi DXCC nordamericani (prefisso DXCC nel campo località); i paesi fuori dal Nord America e i /MM /AM valgono solo come QSO (località \"DX\"). Punteggio = QSO × moltiplicatori. Bande 160–10 m. Potenza massima 100 W (oltre: check log); QRP ≤ 5 W. Novità 2027: tutto lo scambio va ricevuto in aria. Log Cabrillo entro 5 giorni su ncjweb.com/naqplogsubmit."
+ "notes": "Regole NCJ 2027 (valgono per CW, SSB e RTTY). Scambio: nome + località (stato USA, provincia canadese o prefisso DXCC per gli altri paesi del Nord America) per le stazioni nordamericane; solo il nome per le altre (imposta il nome nei dati della stazione; le stazioni NA mettono stato/provincia in Sezione). Valido solo un QSO in cui almeno una delle due stazioni è nordamericana (Nord America secondo la lista DXCC ARRL, più le Hawaii): i QSO tra due stazioni non NA valgono 0. Ogni stazione una volta per banda, 1 QSO = 1 punto. Moltiplicatori per banda: 50 stati + DC, 13 province/territori canadesi e gli altri paesi DXCC nordamericani (prefisso DXCC nel campo località); i paesi fuori dal Nord America e i /MM /AM valgono solo come QSO (località \"DX\"). Punteggio = QSO × moltiplicatori. Bande 160–10 m. Potenza massima 100 W (oltre: check log); QRP ≤ 5 W. Novità 2027: tutto lo scambio va ricevuto in aria. Log Cabrillo entro 5 giorni su ncjweb.com/naqplogsubmit.",
+ "rules": {
+  "source": "https://ncjweb.com/NAQP-Rules.pdf (Rules: 2027 North American QSO Party, NCJ ottobre/novembre 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!NA",
+     "his": "!NA"
+    },
+    "reason": "NAQP: valido solo un QSO in cui almeno una stazione è nordamericana"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore non assistito (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxOperatingHours": 10,
+    "minOffTimeMinutes": 30,
+    "notes": "Vietate informazioni di spotting da qualsiasi fonte, autospot e spot di altri. Al massimo 10 delle 12 ore; pause di almeno 30 minuti (tra due QSO consecutivi almeno 31 minuti). Un solo segnale alla volta. Overlay Limited Antennas (novità 2027, senza premi): solo antenne a un elemento (verticale, filare end-fed o dipolo singolo) entro 50 piedi d'altezza."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore non assistito QRP (fino a 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "maxOperatingHours": 10,
+    "minOffTimeMinutes": 30,
+    "notes": "Al massimo 10 delle 12 ore; pause di almeno 30 minuti (tra due QSO consecutivi almeno 31 minuti). Un solo segnale alla volta. Overlay Limited Antennas (novità 2027, senza premi): solo antenne a un elemento (verticale, filare end-fed o dipolo singolo) entro 50 piedi d'altezza."
+   },
+   {
+    "id": "SOA-LP",
+    "label": "Singolo operatore assistito (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxOperatingHours": 10,
+    "minOffTimeMinutes": 30,
+    "notes": "Spotting ammesso, anche autospot; vietati i contatti sollecitati sui social. Al massimo 10 delle 12 ore; pause di almeno 30 minuti (tra due QSO consecutivi almeno 31 minuti). Un solo segnale alla volta. Overlay Limited Antennas (novità 2027, senza premi): solo antenne a un elemento (verticale, filare end-fed o dipolo singolo) entro 50 piedi d'altezza."
+   },
+   {
+    "id": "SOA-QRP",
+    "label": "Singolo operatore assistito QRP (fino a 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "maxOperatingHours": 10,
+    "minOffTimeMinutes": 30,
+    "notes": "Al massimo 10 delle 12 ore; pause di almeno 30 minuti (tra due QSO consecutivi almeno 31 minuti). Un solo segnale alla volta. Overlay Limited Antennas (novità 2027, senza premi): solo antenne a un elemento (verticale, filare end-fed o dipolo singolo) entro 50 piedi d'altezza."
+   },
+   {
+    "id": "M2",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "tenMinuteRule": true,
+    "notes": "Al massimo due segnali su bande diverse, entrambi possono lavorare chiunque; ogni trasmettitore resta su una banda almeno 10 minuti dal primo QSO (i QSO prima non contano). Tutte le 12 ore. Un solo nome per tutto il contest; con un solo operatore si passa a SOA."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog (anche oltre 100 W o High Power)",
+    "operator": "CHECKLOG",
+    "notes": "Chi usa più di 100 W o dichiara High Power diventa check log."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.ncjweb.com/naqplogsubmit",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Upload Cabrillo dal modulo web (novità 2027: entro 5 giorni). 2027: gennaio entro le 06:00 UTC del 22, agosto entro le 06:00 UTC del 27. Tutto lo scambio va ricevuto in aria. Bust e NIL tolti con penalità di un QSO."
+  }
+ }
 }

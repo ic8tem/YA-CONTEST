@@ -135,5 +135,219 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (BC), stato/provincia (W/VE, KH6 e KL7 come stati) o \"DX\". 2 punti in fonia, 4 in CW; ogni stazione una volta per banda e modo. Fuori BC si lavorano solo stazioni BC; moltiplicatori i 43 distretti, una volta per banda e modo. Stazioni BC: distretti + 13 province (BC con il primo distretto) + 50 stati (DC con MD), per banda e modo. Bonus 20 punti per ogni QSO con VA7ODX, aggiunti dopo i moltiplicatori. Log Cabrillo BC-QSO-PARTY entro 14 giorni su bcqp.contesting.com."
+ "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (BC), stato/provincia (W/VE, KH6 e KL7 come stati) o \"DX\". 2 punti in fonia, 4 in CW; ogni stazione una volta per banda e modo. Fuori BC si lavorano solo stazioni BC; moltiplicatori i 43 distretti, una volta per banda e modo. Stazioni BC: distretti + 13 province (BC con il primo distretto) + 50 stati (DC con MD), per banda e modo. Bonus 20 punti per ogni QSO con VA7ODX, aggiunti dopo i moltiplicatori. Log Cabrillo BC-QSO-PARTY entro 14 giorni su bcqp.contesting.com.",
+ "rules": {
+  "source": "British Columbia QSO Party Rules 2027, https://orcadxcc.org/bcqp_rules.html (aggiornato il 05-02-2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "BCQP: le stazioni fuori dalla British Columbia collegano solo stazioni della BC"
+   },
+   {
+    "when": {
+     "utc": "04:00-15:59"
+    },
+    "reason": "BCQP: pausa tra i due periodi (04:00–15:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 32,
+   "maxOperatingHours": 20
+  },
+  "categories": [
+   {
+    "id": "SOAB-CW-HIGH",
+    "label": "Singolo operatore tutte le bande, CW, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-CW-LOW",
+    "label": "Singolo operatore tutte le bande, CW, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-CW-QRP",
+    "label": "Singolo operatore tutte le bande, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-SSB-HIGH",
+    "label": "Singolo operatore tutte le bande, fonia, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-SSB-LOW",
+    "label": "Singolo operatore tutte le bande, fonia, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-SSB-QRP",
+    "label": "Singolo operatore tutte le bande, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-MIXED-HIGH",
+    "label": "Singolo operatore tutte le bande, misto, alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-MIXED-LOW",
+    "label": "Singolo operatore tutte le bande, misto, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "SOAB-MIXED-QRP",
+    "label": "Singolo operatore tutte le bande, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-CW-HIGH",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), CW, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-CW-LOW",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), CW, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-CW-QRP",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), CW, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-SSB-HIGH",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), fonia, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-SSB-LOW",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), fonia, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-SSB-QRP",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), fonia, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-MIXED-HIGH",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), misto, alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-MIXED-LOW",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), misto, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   },
+   {
+    "id": "MOAB-MIXED-QRP",
+    "label": "Multi-operatore tutte le bande (multi-multi o multi-single), misto, QRP (5 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Spot da cluster e skimmer ammessi; vietati self-spotting e richieste di spot. Chi opera in remoto lo indica nel soapbox."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://bcqp.contesting.com/bcqpsubmitlog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo obbligatorio, file NOMINATIVO.LOG. Log cartacei solo sotto i 25 QSO, spediti entro 14 giorni con il foglio riassuntivo."
+  }
+ }
 }

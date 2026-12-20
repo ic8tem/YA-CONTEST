@@ -156,5 +156,270 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Scambio: RS(T) + età dell'operatore (multi-op: età media); chi non vuole dirla passa 01: sostituire text:01 con la propria età. Non asiatici: valgono solo i QSO con l'Asia (160 m 3 punti, 80 e 10 m 2, altre bande 1); moltiplicatori = prefissi WPX asiatici per banda. Asiatici: stessa entità 0 punti e niente moltiplicatore; Asia 3/2/1, fuori Asia 9/6/3 (160 / 80 e 10 / altre); moltiplicatori = entità DXCC per banda. Punteggio: somma punti × somma moltiplicatori. JD1 Ogasawara è Asia, JD1 Minami Torishima Oceania; la Turchia conta come Asia solo per TA asiatica. Le stazioni militari USA in Giappone (KA2...) non danno punti ai non asiatici: non gestito. Le stazioni /MM in alto mare possono lavorare solo l'Asia: valgono come QSO tra asiatici e non danno moltiplicatori (non gestito). Categorie: single-op monobanda o all band HIGH/LOW (LOW ≤100 W), all band 24 ore (solo le prime 24 h di attività, pause ≥60 min fuori dal conteggio; CATEGORY-TIME: 24-HOURS), multi-op single TX (con trasmettitore moltiplicatori e regola dei 10 minuti) e multi TX; per i single band il punteggio è quello della sola banda. Niente QSO cross-band o cross-mode. Cabrillo: CONTEST: AADX-SSB; log entro 10 giorni (2026: 16 settembre) su contest.jarl.org/upload-aa o aaph@jarl.org."
+ "notes": "Scambio: RS(T) + età dell'operatore (multi-op: età media); chi non vuole dirla passa 01: sostituire text:01 con la propria età. Non asiatici: valgono solo i QSO con l'Asia (160 m 3 punti, 80 e 10 m 2, altre bande 1); moltiplicatori = prefissi WPX asiatici per banda. Asiatici: stessa entità 0 punti e niente moltiplicatore; Asia 3/2/1, fuori Asia 9/6/3 (160 / 80 e 10 / altre); moltiplicatori = entità DXCC per banda. Punteggio: somma punti × somma moltiplicatori. JD1 Ogasawara è Asia, JD1 Minami Torishima Oceania; la Turchia conta come Asia solo per TA asiatica. Le stazioni militari USA in Giappone (KA2...) non danno punti ai non asiatici: non gestito. Le stazioni /MM in alto mare possono lavorare solo l'Asia: valgono come QSO tra asiatici e non danno moltiplicatori (non gestito). Categorie: single-op monobanda o all band HIGH/LOW (LOW ≤100 W), all band 24 ore (solo le prime 24 h di attività, pause ≥60 min fuori dal conteggio; CATEGORY-TIME: 24-HOURS), multi-op single TX (con trasmettitore moltiplicatori e regola dei 10 minuti) e multi TX; per i single band il punteggio è quello della sola banda. Niente QSO cross-band o cross-mode. Cabrillo: CONTEST: AADX-SSB; log entro 10 giorni (2026: 16 settembre) su contest.jarl.org/upload-aa o aaph@jarl.org.",
+ "rules": {
+  "source": "67th All Asian DX Contest Rule 2026, https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!AS",
+     "his": "!AS"
+    },
+    "reason": "All Asian: per le stazioni non asiatiche valgono solo i QSO con stazioni asiatiche"
+   },
+   {
+    "when": {
+     "my": "AS",
+     "his": "AS",
+     "rel": "sameCountry"
+    },
+    "reason": "All Asian: i QSO tra stazioni asiatiche della stessa entità non danno punti né moltiplicatori"
+   }
+  ],
+  "timing": {
+   "durationHours": 48
+  },
+  "categories": [
+   {
+    "id": "SO160HP",
+    "label": "Singolo operatore monobanda 160 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO80HP",
+    "label": "Singolo operatore monobanda 80 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "SSB",
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO40HP",
+    "label": "Singolo operatore monobanda 40 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "SSB",
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO20HP",
+    "label": "Singolo operatore monobanda 20 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "SSB",
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO15HP",
+    "label": "Singolo operatore monobanda 15 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "SSB",
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO10HP",
+    "label": "Singolo operatore monobanda 10 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "SSB",
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO160LP",
+    "label": "Singolo operatore monobanda 160 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO80LP",
+    "label": "Singolo operatore monobanda 80 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO40LP",
+    "label": "Singolo operatore monobanda 40 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO20LP",
+    "label": "Singolo operatore monobanda 20 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO15LP",
+    "label": "Singolo operatore monobanda 15 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SO10LP",
+    "label": "Singolo operatore monobanda 10 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Conta solo la banda scelta; nel log anche i QSO sulle altre bande."
+   },
+   {
+    "id": "SOABHP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SOABLP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOABHP24",
+    "label": "Singolo operatore tutte le bande 24 ore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Valgono solo le prime 24 ore di attività; una pausa di 60 minuti o più senza QSO è off-time (CATEGORY-TIME: 24-HOURS)."
+   },
+   {
+    "id": "SOABLP24",
+    "label": "Singolo operatore tutte le bande 24 ore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Valgono solo le prime 24 ore di attività; una pausa di 60 minuti o più senza QSO è off-time (CATEGORY-TIME: 24-HOURS)."
+   },
+   {
+    "id": "MSHP",
+    "label": "Multi-operatore un trasmettitore alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "tenMinuteRule": true,
+    "notes": "Un trasmettitore run; un secondo (moltiplicatori) solo su un'altra banda e solo per nuovi moltiplicatori, ciascuno con la regola dei 10 minuti come nel CQ WW. Nel log va indicato il trasmettitore di ogni QSO. Tutto entro un cerchio di 500 m."
+   },
+   {
+    "id": "MSLP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "tenMinuteRule": true,
+    "notes": "Un trasmettitore run; un secondo (moltiplicatori) solo su un'altra banda e solo per nuovi moltiplicatori, ciascuno con la regola dei 10 minuti come nel CQ WW. Nel log va indicato il trasmettitore di ogni QSO. Tutto entro un cerchio di 500 m."
+   },
+   {
+    "id": "MMHP",
+    "label": "Multi-operatore più trasmettitori alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Un solo segnale per banda alla volta. Tutto entro un cerchio di 500 m."
+   },
+   {
+    "id": "MMLP",
+    "label": "Multi-operatore più trasmettitori bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda alla volta. Tutto entro un cerchio di 500 m."
+   },
+   {
+    "id": "SOJR",
+    "label": "Singolo operatore Junior (solo stazioni JA, fino a 19 anni)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Solo stazioni JA; età da indicare nel SOAPBOX."
+   },
+   {
+    "id": "SOSV",
+    "label": "Singolo operatore Senior (solo stazioni JA, da 70 anni)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Solo stazioni JA; età da indicare nel SOAPBOX."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.jarl.org/upload-aa",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "In alternativa per e-mail a aaph@jarl.org. Cabrillo o formato elettronico JARL; cartaceo solo se scritto a mano e fino a 100 QSO."
+  }
+ }
 }

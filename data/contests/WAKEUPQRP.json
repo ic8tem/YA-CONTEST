@@ -67,5 +67,42 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "QRP: massimo 5 W d'uscita; solo CW su 40 e 20 m vicino alle frequenze QRP; tutti lavorano tutti. Scambio: RST reale, progressivo da 001 (continuo nei 4 periodi) e il SUFFISSO della stazione collegata prima (\"QRP\" al primo QSO), es. 579 006 XXX: il suffisso da inviare va aggiunto a mano nei messaggi. Regola sprint: dopo ogni QSO chi tiene la frequenza deve spostarsi. La stessa stazione si può ricollegare in un altro periodo di 30 minuti (06:00, 06:30, 07:00, 07:30), oppure nello stesso periodo su un'altra banda. Punti: 1 per km tra le due stazioni, calcolati dai giudici dai locatori: il programma li calcola solo se scrivi il locatore del corrispondente (non fa parte dello scambio), con i km arrotondati tra i centri dei locatori. Moltiplicatori: ogni stazione nuova su ogni banda. Punteggio = km × moltiplicatori (calcolato dai giudici). Log Cabrillo (CONTEST: WAKEUP, con LOCATION = il tuo locatore, nome, indirizzo, potenza, radio e antenne) a ru-qrp-club@mail.ru entro 7 giorni, nominativo nell'oggetto."
+ "notes": "QRP: massimo 5 W d'uscita; solo CW su 40 e 20 m vicino alle frequenze QRP; tutti lavorano tutti. Scambio: RST reale, progressivo da 001 (continuo nei 4 periodi) e il SUFFISSO della stazione collegata prima (\"QRP\" al primo QSO), es. 579 006 XXX: il suffisso da inviare va aggiunto a mano nei messaggi. Regola sprint: dopo ogni QSO chi tiene la frequenza deve spostarsi. La stessa stazione si può ricollegare in un altro periodo di 30 minuti (06:00, 06:30, 07:00, 07:30), oppure nello stesso periodo su un'altra banda. Punti: 1 per km tra le due stazioni, calcolati dai giudici dai locatori: il programma li calcola solo se scrivi il locatore del corrispondente (non fa parte dello scambio), con i km arrotondati tra i centri dei locatori. Moltiplicatori: ogni stazione nuova su ogni banda. Punteggio = km × moltiplicatori (calcolato dai giudici). Log Cabrillo (CONTEST: WAKEUP, con LOCATION = il tuo locatore, nome, indirizzo, potenza, radio e antenne) a ru-qrp-club@mail.ru entro 7 giorni, nominativo nell'oggetto.",
+ "rules": {
+  "source": "Rules: \"Wake-Up! QRP Sprint\" (RU-QRP Club, pagina aggiornata il 2018-11-28), http://qrp.ru/contest/wakeup/333-wakeup-eng, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "PH",
+      "DIG"
+     ]
+    },
+    "reason": "Wake-Up! QRP Sprint: solo CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "Partecipante QRP (massimo 5 W)",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Il regolamento non prevede altre categorie: tutti massimo 5 W d'uscita, solo CW su 40 e 20 m vicino alle frequenze QRP. Regola sprint: dopo ogni QSO chi aveva la frequenza deve spostarsi. Quattro periodi di 30 minuti."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "ru-qrp-club@mail.ru",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "File nominativo.cbr, .log o .txt in allegato, nominativo nell'oggetto; nell'intestazione locatore (LOCATION), nome, indirizzo, email, potenza, radio e antenne."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

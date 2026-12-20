@@ -109,5 +109,140 @@
   "10"
  ],
  "dupe": "band",
- "notes": "EA (anche EA6/EA8/EA9) passano RS(T) + provincia; EF0F (S.M. il Re) passa SMR; gli altri RS(T) + progressivo da 001. Punti: EA-EA 2, EA-DX 1, DX-DX 1, DX-EA 3. Moltiplicatori per banda: entità EADX-100 (qui DXCC), 52 province EA e SMR. Punteggio: punti × somma dei moltiplicatori di tutte le bande. Niente bande WARC. Nome Cabrillo dall'esempio del regolamento."
+ "notes": "EA (anche EA6/EA8/EA9) passano RS(T) + provincia; EF0F (S.M. il Re) passa SMR; gli altri RS(T) + progressivo da 001. Punti: EA-EA 2, EA-DX 1, DX-DX 1, DX-EA 3. Moltiplicatori per banda: entità EADX-100 (qui DXCC), 52 province EA e SMR. Punteggio: punti × somma dei moltiplicatori di tutte le bande. Niente bande WARC. Nome Cabrillo dall'esempio del regolamento.",
+ "rules": {
+  "source": "https://concursos.ure.es/en/s-m-el-rey-de-espana-ssb/bases/ (bases 2026) + Reglamento General de Concursos HF URE (https://concursos.ure.es/en/reglamento-general-concursos-hf/), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "EA al massimo 1000 W (regolamento generale URE); DX il limite legale del proprio paese. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Classifiche separate EA e DX."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Le stazioni EA non aggiungono /QRP al nominativo in aria. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SOAB-YOUTH",
+    "label": "Singolo operatore tutte le bande giovani (fino a 25 anni)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "overlay": "YOUTH",
+    "notes": "Età massima 25 anni. Nel Cabrillo: SINGLE-OP ALL YOUTH. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO160",
+    "label": "Singolo operatore monobanda 160 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "160M",
+    "mode": "SSB",
+    "notes": "Nel log anche i QSO sulle altre bande; si concorre solo per la banda scelta. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO80",
+    "label": "Singolo operatore monobanda 80 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "SSB",
+    "notes": "Nel log anche i QSO sulle altre bande; si concorre solo per la banda scelta. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO40",
+    "label": "Singolo operatore monobanda 40 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "mode": "SSB",
+    "notes": "Nel log anche i QSO sulle altre bande; si concorre solo per la banda scelta. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO20",
+    "label": "Singolo operatore monobanda 20 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "mode": "SSB",
+    "notes": "Nel log anche i QSO sulle altre bande; si concorre solo per la banda scelta. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO15",
+    "label": "Singolo operatore monobanda 15 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "mode": "SSB",
+    "notes": "Nel log anche i QSO sulle altre bande; si concorre solo per la banda scelta. Classifiche separate EA e DX."
+   },
+   {
+    "id": "SO10",
+    "label": "Singolo operatore monobanda 10 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "mode": "SSB",
+    "notes": "Nel log anche i QSO sulle altre bande; si concorre solo per la banda scelta. Classifiche separate EA e DX."
+   },
+   {
+    "id": "MM-HP",
+    "label": "Multi-operatore più trasmettitori alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Un solo segnale per banda alla volta; un solo log con progressivo unico (001, 002…), non un log per banda; tutti gli operatori nel log. Nel Cabrillo: MULTI-MULTI ALL HIGH. Classifiche separate EA e DX."
+   },
+   {
+    "id": "MM-LP",
+    "label": "Multi-operatore più trasmettitori bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda alla volta; un solo log con progressivo unico. Nel Cabrillo: MULTI-MULTI ALL LOW. Classifiche separate EA e DX."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://concursos.ure.es/en/logs/",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Cabrillo caricato sul sito URE (problemi: hf@ure.es). 2026: entro il 13 luglio. Dopo la scadenza il log vale come checklog. Doppi da lasciare nel log, non penalizzati."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

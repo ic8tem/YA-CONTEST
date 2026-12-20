@@ -138,5 +138,52 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti possono partecipare e collegare tutti, DX compresi. Scambio: RST, classe (I = individuale, C = club o gruppo non scolastico, S = scuola) e stato USA, provincia/territorio canadese o \"DX\" (nel Cabrillo). Scrivi la classe in \"Club e numero socio\" e lo stato (o DX) in \"Sezione\". Stessa stazione una volta per banda e per modo (fonia, CW, digitale). Fonia 1 punto, CW e digitale 2. Moltiplicatore = stati + province/territori + entità DXCC (KL7 e KH6 come stati, KP4/KP2 e altri possedimenti come DX) + 2 × club collegati + 5 × scuole collegate; punteggio = punti × moltiplicatore. Tutte le bande tranne 60, 30, 17 e 12 m; niente ripetitori. Resoconto online entro 15 giorni (CATEGORY-STATION: CLASS-I, CLASS-C, CLASS-S-..)."
+ "notes": "Tutti possono partecipare e collegare tutti, DX compresi. Scambio: RST, classe (I = individuale, C = club o gruppo non scolastico, S = scuola) e stato USA, provincia/territorio canadese o \"DX\" (nel Cabrillo). Scrivi la classe in \"Club e numero socio\" e lo stato (o DX) in \"Sezione\". Stessa stazione una volta per banda e per modo (fonia, CW, digitale). Fonia 1 punto, CW e digitale 2. Moltiplicatore = stati + province/territori + entità DXCC (KL7 e KH6 come stati, KP4/KP2 e altri possedimenti come DX) + 2 × club collegati + 5 × scuole collegate; punteggio = punti × moltiplicatore. Tutte le bande tranne 60, 30, 17 e 12 m; niente ripetitori. Resoconto online entro 15 giorni (CATEGORY-STATION: CLASS-I, CLASS-C, CLASS-S-..).",
+ "rules": {
+  "source": "ARRL School Club Roundup, regolamento sulla pagina https://www.arrl.org/school-club-roundup (sessioni 2027) e specifica Cabrillo 0.96, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 107,
+   "maxOperatingHours": 24,
+   "minOffTimeMinutes": 10
+  },
+  "categories": [
+   {
+    "id": "CLASS-I",
+    "label": "Classe I – individuale / singolo operatore (non club)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo trasmettitore. Al massimo 6 ore ogni 24 e 24 ore in tutto; pause segnate di almeno 10 minuti non contano."
+   },
+   {
+    "id": "CLASS-C",
+    "label": "Classe C – club o gruppo multi-operatore (non scolastico)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo trasmettitore; un solo nominativo per tutto il periodo. Al massimo 6 ore ogni 24 e 24 ore in tutto."
+   },
+   {
+    "id": "CLASS-S",
+    "label": "Classe S – scuola (dalla primaria all'università)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Stazione operata da una scuola; un solo trasmettitore. Classifiche: elementari, medie, superiori, college/università. Al massimo 6 ore ogni 24 e 24 ore in tutto."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 146515,
+    "maxKHz": 146525,
+    "forbidden": true,
+    "reason": "School Club Roundup: vietata la frequenza di chiamata nazionale 146,52 MHz (solo frequenze simplex riconosciute, niente ripetitori)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contests.arrl.org",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Modulo di invio online (consigliato Cabrillo SCR) o per posta (School Club Roundup, ARRL Contest Desk, 225 Main St, Newington CT 06111, USA) entro 15 giorni dalla fine. Indicare classe, tipo di scuola, numero di operatori e ore."
+  }
+ }
 }

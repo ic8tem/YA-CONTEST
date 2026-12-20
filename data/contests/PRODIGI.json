@@ -71,5 +71,140 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tre modi digitali: RTTY 45 baud, BPSK63 e FT4; la stessa stazione si può lavorare una volta per banda in ciascun modo (fino a tre QSO per banda). 80–10 m nei segmenti dei modi usati. Nel log i modi vanno scritti RY (RTTY45), PK (PSK63) e FT4, non altrimenti: il Cabrillo del programma usa questi codici. Chiamata CQ PDC. Scambio: RST + progressivo da 001. Punti: proprio paese DXCC 1, altro paese 2. Moltiplicatori: prefissi WPX diversi, una volta per banda indipendentemente dal modo, esclusi i prefissi del proprio paese. Punteggio = punti di tutte le bande e modi × somma dei prefissi. Cambio di banda o di modo solo dopo almeno 5 minuti (tranne SO2R): ogni violazione costa l'1% (non controllato). Categorie SO2R, SO-HP, SO-LP (100 W), SO-PSK63, SO-FT4, SO-RTTY45, SO-80/40/20/15/10, C&T, SWL, CL; dal 2027 niente categorie M. Un solo log Cabrillo con tutti i QSO (gli FT4 possono stare in fondo) come allegato a pdc@proradiocontestclub.com entro la domenica successiva alle 24:00 UTC (2027: 24 gennaio); oggetto \"PRO DIGI Contest: (NOMINATIVO, categoria)\". Stazioni senza log valide solo se in almeno 15 log; differenza di orario oltre 3 minuti = QSO annullato. Programmi consigliati: N1MM (UDC PCC_NM) per RTTY e PSK, MSHV per FT4."
+ "notes": "Tre modi digitali: RTTY 45 baud, BPSK63 e FT4; la stessa stazione si può lavorare una volta per banda in ciascun modo (fino a tre QSO per banda). 80–10 m nei segmenti dei modi usati. Nel log i modi vanno scritti RY (RTTY45), PK (PSK63) e FT4, non altrimenti: il Cabrillo del programma usa questi codici. Chiamata CQ PDC. Scambio: RST + progressivo da 001. Punti: proprio paese DXCC 1, altro paese 2. Moltiplicatori: prefissi WPX diversi, una volta per banda indipendentemente dal modo, esclusi i prefissi del proprio paese. Punteggio = punti di tutte le bande e modi × somma dei prefissi. Cambio di banda o di modo solo dopo almeno 5 minuti (tranne SO2R): ogni violazione costa l'1% (non controllato). Categorie SO2R, SO-HP, SO-LP (100 W), SO-PSK63, SO-FT4, SO-RTTY45, SO-80/40/20/15/10, C&T, SWL, CL; dal 2027 niente categorie M. Un solo log Cabrillo con tutti i QSO (gli FT4 possono stare in fondo) come allegato a pdc@proradiocontestclub.com entro la domenica successiva alle 24:00 UTC (2027: 24 gennaio); oggetto \"PRO DIGI Contest: (NOMINATIVO, categoria)\". Stazioni senza log valide solo se in almeno 15 log; differenza di orario oltre 3 minuti = QSO annullato. Programmi consigliati: N1MM (UDC PCC_NM) per RTTY e PSK, MSHV per FT4.",
+ "rules": {
+  "source": "PRO DIGI Contest (PDC) 2027, 8ª edizione, https://proradiocontestclub.com/PDC%20Rules.html (revisione del 17-12-2026), verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO2R",
+    "label": "Singolo operatore SO2R",
+    "operator": "SINGLE-OP",
+    "transmitter": "TWO",
+    "mode": "DIGI",
+    "notes": "Almeno due bande o due modi confermati; qualunque potenza autorizzata; nessun obbligo di pausa al cambio."
+   },
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "notes": "Almeno due bande o due modi confermati. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Almeno due bande o due modi confermati. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-PSK63",
+    "label": "Singolo operatore solo BPSK63",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di bande. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-FT4",
+    "label": "Singolo operatore solo FT4",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di bande. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-RTTY45",
+    "label": "Singolo operatore solo RTTY 45 baud",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "notes": "Qualunque numero di bande. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-80",
+    "label": "Singolo operatore monobanda 80 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di modi, un solo TX, qualunque potenza autorizzata. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-40",
+    "label": "Singolo operatore monobanda 40 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di modi, un solo TX, qualunque potenza autorizzata. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-20",
+    "label": "Singolo operatore monobanda 20 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di modi, un solo TX, qualunque potenza autorizzata. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-15",
+    "label": "Singolo operatore monobanda 15 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di modi, un solo TX, qualunque potenza autorizzata. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SO-10",
+    "label": "Singolo operatore monobanda 10 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "mode": "DIGI",
+    "notes": "Qualunque numero di modi, un solo TX, qualunque potenza autorizzata. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "C&T",
+    "label": "Club e team (un nominativo, un TX su tutte le bande, potenza autorizzata)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "notes": "Stazioni di club con qualunque numero di operatori, modi e bande, o team dallo stesso luogo. Cambio di banda o di modo solo dopo una pausa di almeno 5 minuti: ogni violazione costa l'1% del punteggio (oltre il 50% squalifica)."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "mode": "DIGI",
+    "notes": "Lo stesso nominativo una volta per banda e modo."
+   },
+   {
+    "id": "CL",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "pdc@proradiocontestclub.com",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro la domenica successiva alle 24:00 UTC (2027: 24 gennaio). Un solo log Cabrillo allegato con tutti i QSO in ordine cronologico (gli FT4 possono stare in fondo); modi scritti FT4, RY (RTTY45) e PK (PSK63); niente .ZIP, .ADI o .JPG; oggetto \"PRO DIGI Contest: (NOMINATIVO, categoria)\"; file col solo nominativo. Le categorie monomodo e monobanda si possono aggiungere con almeno 100 QSO validi e 50 per categoria."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

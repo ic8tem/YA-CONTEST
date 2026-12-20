@@ -129,5 +129,60 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: contea a 3 lettere (ID), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX; qui \"I\"); l’RST non fa più parte dello scambio. 1 punto in fonia, 2 in CW e digitale (niente FT8); ogni stazione una volta per banda e modo. 160–10 m senza WARC. Fuori ID: moltiplicatori le 44 contee, una volta per modo. Stazioni ID: stati (ID compreso) + province + DXCC, una volta per modo (le contee non contano). Il regolamento dice anche che \"tutti i QSO QRP valgono 5 punti\" e parla di un \"Mode multiplier\" senza definirlo: non modellati (DA VERIFICARE). Non modellati: mobili che cambiano contea, confini di contea (2 QSO e 2 moltiplicatori), bonus per le contee dormienti. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: contea a 3 lettere (ID), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX; qui \"I\"); l’RST non fa più parte dello scambio. 1 punto in fonia, 2 in CW e digitale (niente FT8); ogni stazione una volta per banda e modo. 160–10 m senza WARC. Fuori ID: moltiplicatori le 44 contee, una volta per modo. Stazioni ID: stati (ID compreso) + province + DXCC, una volta per modo (le contee non contano). Il regolamento dice anche che \"tutti i QSO QRP valgono 5 punti\" e parla di un \"Mode multiplier\" senza definirlo: non modellati (DA VERIFICARE). Non modellati: mobili che cambiano contea, confini di contea (2 QSO e 2 moltiplicatori), bonus per le contee dormienti. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Idaho QSO Party Rules 2026, https://www.idahoqsoparty.org/rules.htm e https://www.idahoqsoparty.org/logs.htm, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "utc": "04:00-13:59"
+    },
+    "reason": "IDQP: pausa tra i due periodi (04:00–13:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 34,
+   "maxOperatingHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Una persona opera e registra. Potenza (tutte le categorie): QRP 5 W, bassa 150 W, alta oltre 150 W (log senza potenza = alta). Modo: misto, fonia, CW o digitale (niente FT8 e simili). Tutti i QSO QRP valgono 5 punti."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo segnale alla volta (contano come operatori solo quelli alla radio). Potenza (tutte le categorie): QRP 5 W, bassa 150 W, alta oltre 150 W (log senza potenza = alta). Modo: misto, fonia, CW o digitale (niente FT8 e simili). Tutti i QSO QRP valgono 5 punti."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Un solo trasmettitore per banda e modo alla volta. Potenza (tutte le categorie): QRP 5 W, bassa 150 W, alta oltre 150 W (log senza potenza = alta). Modo: misto, fonia, CW o digitale (niente FT8 e simili). Tutti i QSO QRP valgono 5 punti."
+   },
+   {
+    "id": "ROVER-IN",
+    "label": "Mobile/rover in Idaho",
+    "notes": "Stazione autonoma capace di muoversi, qualunque numero di operatori; un solo log con la contea di ogni QSO. Potenza (tutte le categorie): QRP 5 W, bassa 150 W, alta oltre 150 W (log senza potenza = alta). Modo: misto, fonia, CW o digitale (niente FT8 e simili). Tutti i QSO QRP valgono 5 punti."
+   },
+   {
+    "id": "ROVER-OUT",
+    "label": "Mobile/rover fuori stato",
+    "notes": "Stazione autonoma capace di muoversi, qualunque numero di operatori. Potenza (tutte le categorie): QRP 5 W, bassa 150 W, alta oltre 150 W (log senza potenza = alta). Modo: misto, fonia, CW o digitale (niente FT8 e simili). Tutti i QSO QRP valgono 5 punti."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://idqp.contesting.com/idqpsubmitlog.php",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo con l'indirizzo e-mail nell'intestazione; log cartacei solo sotto i 10 QSO, per posta (Magic Valley ARC - IDQP Logs, PO Box 5892, Twin Falls, ID 83303)."
+  }
+ }
 }

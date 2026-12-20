@@ -254,5 +254,173 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + sigla stato/contea a 5 lettere (stazioni del 7° distretto: AZ, ID, MT, NV, OR, UT, WA, WY; es. AZMCP = Maricopa, Arizona), RS(T) + stato/provincia a 2 lettere (W/VE, anche KH6/KL7) o \"DX\" (tutti gli altri). Le stazioni del 7° distretto lavorano tutti, gli altri solo stazioni del 7° distretto (QSO tra non-7: 0 punti). 2 punti in fonia, 3 in CW, 4 in digitale (qualsiasi modo computer-computer, ma niente FT8/FT4 e modi WSJT); ogni stazione una volta per banda e modo (CW, fonia e digitale contano separatamente). 160–10 m senza WARC; CW e digitale solo nei segmenti CW/dati. Fuori dal 7° distretto: moltiplicatori le 259 contee (AZ 15, ID 44, MT 56, NV 17, OR 36, UT 29, WA 39, WY 23), una volta sola. Stazioni del 7° distretto: 50 stati (gli 8 stati del 7° distretto contano con la prima contea di quello stato) + 13 province (VE1–9, VO, VY0–2) + altre entità DXCC, una volta sola; il tetto di 10 DXCC NON è modellato (oltre il decimo va tolto a mano). Le province contano come sigla a 2 lettere (AB, BC, ...). Non modellati: stazioni su confine di contea (sigle multiple \"UTRIC/IDBEA\" o \"ORDES/JEF\": il regolamento le conta come più QSO per entrambe le stazioni; qui registrare un QSO per contea), mobili del 7° distretto e stazioni di altri QSO party concomitanti (NEQP, INQP, DEQP) che si rilavorano cambiando contea, scambi di altri QSO party (es. \"WORMA\" vale MA). Log Cabrillo (preferito) su https://7qp.contesting.com entro il 13 maggio; niente invio via e-mail. Nome Cabrillo \"7QP\" (indicato dal sito ufficiale nelle istruzioni per TR Log); il regolamento non dice cosa mettere nel campo LOCATION (il modulo di invio chiede a parte se si opera dentro o fuori dal 7° distretto). Il sito ufficiale risponde solo in http (https non raggiungibile il 2026-12-20)."
+ "notes": "Scambio: RS(T) + sigla stato/contea a 5 lettere (stazioni del 7° distretto: AZ, ID, MT, NV, OR, UT, WA, WY; es. AZMCP = Maricopa, Arizona), RS(T) + stato/provincia a 2 lettere (W/VE, anche KH6/KL7) o \"DX\" (tutti gli altri). Le stazioni del 7° distretto lavorano tutti, gli altri solo stazioni del 7° distretto (QSO tra non-7: 0 punti). 2 punti in fonia, 3 in CW, 4 in digitale (qualsiasi modo computer-computer, ma niente FT8/FT4 e modi WSJT); ogni stazione una volta per banda e modo (CW, fonia e digitale contano separatamente). 160–10 m senza WARC; CW e digitale solo nei segmenti CW/dati. Fuori dal 7° distretto: moltiplicatori le 259 contee (AZ 15, ID 44, MT 56, NV 17, OR 36, UT 29, WA 39, WY 23), una volta sola. Stazioni del 7° distretto: 50 stati (gli 8 stati del 7° distretto contano con la prima contea di quello stato) + 13 province (VE1–9, VO, VY0–2) + altre entità DXCC, una volta sola; il tetto di 10 DXCC NON è modellato (oltre il decimo va tolto a mano). Le province contano come sigla a 2 lettere (AB, BC, ...). Non modellati: stazioni su confine di contea (sigle multiple \"UTRIC/IDBEA\" o \"ORDES/JEF\": il regolamento le conta come più QSO per entrambe le stazioni; qui registrare un QSO per contea), mobili del 7° distretto e stazioni di altri QSO party concomitanti (NEQP, INQP, DEQP) che si rilavorano cambiando contea, scambi di altri QSO party (es. \"WORMA\" vale MA). Log Cabrillo (preferito) su https://7qp.contesting.com entro il 13 maggio; niente invio via e-mail. Nome Cabrillo \"7QP\" (indicato dal sito ufficiale nelle istruzioni per TR Log); il regolamento non dice cosa mettere nel campo LOCATION (il modulo di invio chiede a parte se si opera dentro o fuori dal 7° distretto). Il sito ufficiale risponde solo in http (https non raggiungibile il 2026-12-20).",
+ "rules": {
+  "source": "7QP 2026 Rules, http://7qp.org/new/Page.asp?content=rules (data in calce 02/09/2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "7QP: le stazioni fuori dal 7° distretto collegano solo stazioni del 7° distretto (AZ, ID, MT, NV, OR, UT, WA, WY)"
+   }
+  ],
+  "timing": {
+   "durationHours": 18
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH-CW",
+    "label": "Singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "SO-HIGH-SSB",
+    "label": "Singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB"
+   },
+   {
+    "id": "SO-HIGH-DIGI",
+    "label": "Singolo operatore alta potenza, digitale",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "DIGI"
+   },
+   {
+    "id": "SO-HIGH-MIXED",
+    "label": "Singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-LOW-CW",
+    "label": "Singolo operatore bassa potenza (<100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-LOW-SSB",
+    "label": "Singolo operatore bassa potenza (<100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-LOW-DIGI",
+    "label": "Singolo operatore bassa potenza (<100 W), digitale",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-LOW-MIXED",
+    "label": "Singolo operatore bassa potenza (<100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-QRP-CW",
+    "label": "Singolo operatore QRP (<5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-QRP-SSB",
+    "label": "Singolo operatore QRP (<5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-QRP-DIGI",
+    "label": "Singolo operatore QRP (<5 W), digitale",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Singolo operatore QRP (<5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "MS-HP",
+    "label": "Multi-operatore un trasmettitore alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH"
+   },
+   {
+    "id": "MS-LP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (<100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Nessuna distinzione di modo o potenza."
+   },
+   {
+    "id": "EXP",
+    "label": "County Expedition (solo stazioni del 7° distretto)",
+    "notes": "Postazione temporanea con antenne installate per il contest: single-county o county-line, singolo operatore, multi-single o multi-multi; oppure 'open' (qualunque altra, anche con cambi di luogo). Linea di contea: entro 150 m (500 piedi)."
+   },
+   {
+    "id": "MOB-SO",
+    "label": "Mobile singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Stazione autonoma capace di muoversi; l'operatore fa tutto (operare, registrare, guidare), senza aiuti. Alta o bassa potenza; CW, fonia o misto."
+   },
+   {
+    "id": "MOB-MS",
+    "label": "Mobile multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Ogni altra operazione mobile. Alta o bassa potenza; CW, fonia o misto. APRS ammesso (solo posizione e nominativo)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://7qp.contesting.com/7qpsubmitlog.php",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Entro il 13 maggio (10 giorni nel 2026). Cabrillo preferito; log di testo non Cabrillo con un modulo web; niente più e-mail. Un solo log per nominativo. Spotting e self-spotting ammessi in tutte le categorie; modi WSJT non ammessi; tutta la stazione entro un cerchio di 300 m (1000 piedi)."
+  }
+ }
 }

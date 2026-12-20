@@ -90,5 +90,169 @@
   }
  ],
  "dupe": "band",
- "notes": "Solo RTTY (nel Cabrillo il modo è RY). Stessa stazione una volta per banda. Scambio: W/VE RST + stato USA o provincia canadese; DX RST + progressivo da 1. Ogni QSO vale 1 punto. Moltiplicatori una sola volta in tutto il contest (non per banda): stati USA + DC, province e territori canadesi + LB (Labrador), entità DXCC esclusi USA e Canada (KH6 e KL7 contano come DXCC). Punteggio: punti × moltiplicatori. Le stazioni /MM e /AM fuori da USA e Canada valgono solo come QSO, senza moltiplicatore (il programma non lo distingue: controlla a mano). Single-op: valgono solo le prime 24 ore di trasmissione. Log Cabrillo su contest-log-submission.arrl.org entro 7 giorni."
+ "notes": "Solo RTTY (nel Cabrillo il modo è RY). Stessa stazione una volta per banda. Scambio: W/VE RST + stato USA o provincia canadese; DX RST + progressivo da 1. Ogni QSO vale 1 punto. Moltiplicatori una sola volta in tutto il contest (non per banda): stati USA + DC, province e territori canadesi + LB (Labrador), entità DXCC esclusi USA e Canada (KH6 e KL7 contano come DXCC). Punteggio: punti × moltiplicatori. Le stazioni /MM e /AM fuori da USA e Canada valgono solo come QSO, senza moltiplicatore (il programma non lo distingue: controlla a mano). Single-op: valgono solo le prime 24 ore di trasmissione. Log Cabrillo su contest-log-submission.arrl.org entro 7 giorni.",
+ "rules": {
+  "source": "ARRL RTTY Roundup Rules v3.0b (categorie v1.5 del 25/08/2022), https://contests.arrl.org/ContestRules/RTTY-RU-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 30
+  },
+  "categories": [
+   {
+    "id": "SOQRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 5,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 30,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso. Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
+   },
+   {
+    "id": "SOLP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 30,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso. Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
+   },
+   {
+    "id": "SOHP",
+    "label": "Singolo operatore alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 30,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso. Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
+   },
+   {
+    "id": "SOUQRP",
+    "label": "Singolo operatore Unlimited (assistito) QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 5,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 30,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche). Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
+   },
+   {
+    "id": "SOULP",
+    "label": "Singolo operatore Unlimited (assistito) bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 30,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche). Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
+   },
+   {
+    "id": "SOUHP",
+    "label": "Singolo operatore Unlimited (assistito) alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 30,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche). Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
+   },
+   {
+    "id": "MSLP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo segnale alla volta. Massimo 10 cambi di banda per ora d'orologio (in caso contrario si passa a MM). Tutte le 30 ore."
+   },
+   {
+    "id": "MSHP",
+    "label": "Multi-operatore un trasmettitore alta potenza (1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo segnale alla volta. Massimo 10 cambi di banda per ora d'orologio (in caso contrario si passa a MM). Tutte le 30 ore."
+   },
+   {
+    "id": "M2",
+    "label": "Multi-operatore due trasmettitori (alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 6,
+    "notes": "Due segnali al massimo, su bande diverse; 6 cambi di banda per ora d'orologio per ciascun trasmettitore (in caso contrario si passa a MM). Una stazione una volta per banda qualunque sia il trasmettitore; nel log il trasmettitore di ogni QSO."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori (alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale per banda alla volta."
+   },
+   {
+    "id": "LIMITED-ANT",
+    "label": "Overlay Antenne limitate",
+    "operator": "SINGLE-OP",
+    "notes": "Overlay Antenne limitate: solo antenne a un elemento (una verticale, un filo end-fed o un dipolo) alte al massimo 50 piedi (15 m). Solo per le categorie singolo operatore."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest-log-submission.arrl.org",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro 7 giorni dalla fine (23:59 UTC). Log cartaceo: ARRL, 225 Main St, Newington CT 06111, USA. QSO con modo RY nel Cabrillo. Niente operazione automatica."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

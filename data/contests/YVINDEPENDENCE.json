@@ -89,5 +89,114 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Modi SSB, CW e FT4; stessa stazione una volta per banda e per modo. Scambio: RS(T) + progressivo da 001. Punti: proprio paese 1, stesso continente 3, altro continente 5. Moltiplicatori per banda (indipendenti dal modo): i 9 circuiti venezuelani (cifra del nominativo YV/YW/YY/4M) + paesi DXCC/WAE, compreso il proprio. Punteggio: somma dei punti × somma dei moltiplicatori. Vietato l'autospot. QSO unici non validi. Categorie: mono-op monobanda o multibanda (SSB, CW, FT4 o misto), multi-op un TX solo misto, SWL. Log Cabrillo o ADIF per e-mail (allegato non compresso, oggetto «nome contest, nominativo») a contestyv.hf@gmail.com entro il 31 luglio. Le bandi 2026 non sono ancora pubblicate: verificare data e regole della nuova edizione. Nome CONTEST: del Cabrillo non indicato nel regolamento: YV-INDEPENDENCE da confermare."
+ "notes": "Modi SSB, CW e FT4; stessa stazione una volta per banda e per modo. Scambio: RS(T) + progressivo da 001. Punti: proprio paese 1, stesso continente 3, altro continente 5. Moltiplicatori per banda (indipendenti dal modo): i 9 circuiti venezuelani (cifra del nominativo YV/YW/YY/4M) + paesi DXCC/WAE, compreso il proprio. Punteggio: somma dei punti × somma dei moltiplicatori. Vietato l'autospot. QSO unici non validi. Categorie: mono-op monobanda o multibanda (SSB, CW, FT4 o misto), multi-op un TX solo misto, SWL. Log Cabrillo o ADIF per e-mail (allegato non compresso, oggetto «nome contest, nominativo») a contestyv.hf@gmail.com entro il 31 luglio. Le bandi 2026 non sono ancora pubblicate: verificare data e regole della nuova edizione. Nome CONTEST: del Cabrillo non indicato nel regolamento: YV-INDEPENDENCE da confermare.",
+ "rules": {
+  "source": "Bases del Concurso Internacional Independencia de Venezuela (Radio Club Venezolano), edizione 2025 (ultima pubblicata), https://radioyv.club/recursos/instructivos/bases-concurso-independencia-de-venezuela.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "RTTY",
+      "PSK",
+      "FT8"
+     ]
+    },
+    "reason": "Indipendenza del Venezuela: solo SSB, CW e FT4"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOSB-SSB",
+    "label": "Singolo operatore monobanda SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "notes": "Una sola banda; i QSO sulle altre bande vanno lasciati nel log (conta solo la banda e il modo dell'intestazione)."
+   },
+   {
+    "id": "SOSB-CW",
+    "label": "Singolo operatore monobanda CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Una sola banda; i QSO sulle altre bande vanno lasciati nel log (conta solo la banda e il modo dell'intestazione)."
+   },
+   {
+    "id": "SOSB-FT4",
+    "label": "Singolo operatore monobanda FT4",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "notes": "Una sola banda; i QSO sulle altre bande vanno lasciati nel log (conta solo la banda e il modo dell'intestazione)."
+   },
+   {
+    "id": "SOSB-MIX",
+    "label": "Singolo operatore monobanda misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Una sola banda; i QSO sulle altre bande vanno lasciati nel log (conta solo la banda e il modo dell'intestazione)."
+   },
+   {
+    "id": "SOMB-SSB",
+    "label": "Singolo operatore multibanda SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SOMB-CW",
+    "label": "Singolo operatore multibanda CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SOMB-FT4",
+    "label": "Singolo operatore multibanda FT4",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI"
+   },
+   {
+    "id": "SOMB-MIX",
+    "label": "Singolo operatore multibanda misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "MOMB-MIX",
+    "label": "Multi-operatore multibanda un trasmettitore, misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SWL",
+    "label": "SWL multibanda misto",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Una stazione al massimo due volte per banda e modo (una come stazione principale, una come corrispondente)."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "contestyv.hf@gmail.com",
+   "format": "cabrillo",
+   "notes": "Cabrillo o ADIF in allegato non compresso, oggetto «nome del contest, nominativo», file NOMINATIVO.log/.cbr/.adi; entro il 31 luglio. Per premi mondiali o continentali serve la frequenza esatta di ogni QSO."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

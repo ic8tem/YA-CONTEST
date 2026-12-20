@@ -44,5 +44,109 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Solo FT4: 80 m 3575–3578 kHz, 40 m 7047,5–7050 kHz (uscire dai segmenti = squalifica). Tutti lavorano tutti, ogni stazione una volta per banda. Scambio: rapporto + progressivo da 0001 (unico o per banda): in WSJT-X usa il modo ARRL RTTY Roundup con scambio \"DX\", in MSHV l'attività \"Bucuresti Digital Contest\". Chiamata CQ BU. 1 punto per QSO, nessun moltiplicatore: punteggio = numero di QSO validi. Categorie SO-LP (max 100 W) e SO-QRP (max 5 W) su 80, 40 o 80+40 m, SO2R-LP. Orario oltre 5 minuti di differenza, nominativo o scambio errati annullano il QSO per entrambi; i doppi non sono penalizzati e vanno lasciati nel log. Log Cabrillo (nome file = nominativo) a bucurestidigital@gmail.com entro 7 giorni, nell'oggetto il nominativo."
+ "notes": "Solo FT4: 80 m 3575–3578 kHz, 40 m 7047,5–7050 kHz (uscire dai segmenti = squalifica). Tutti lavorano tutti, ogni stazione una volta per banda. Scambio: rapporto + progressivo da 0001 (unico o per banda): in WSJT-X usa il modo ARRL RTTY Roundup con scambio \"DX\", in MSHV l'attività \"Bucuresti Digital Contest\". Chiamata CQ BU. 1 punto per QSO, nessun moltiplicatore: punteggio = numero di QSO validi. Categorie SO-LP (max 100 W) e SO-QRP (max 5 W) su 80, 40 o 80+40 m, SO2R-LP. Orario oltre 5 minuti di differenza, nominativo o scambio errati annullano il QSO per entrambi; i doppi non sono penalizzati e vanno lasciati nel log. Log Cabrillo (nome file = nominativo) a bucurestidigital@gmail.com entro 7 giorni, nell'oggetto il nominativo.",
+ "rules": {
+  "source": "Bucuresti Digital 2026 (49ª edizione), regolamento inglese e romeno, https://yo3test201x.blogspot.com/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A – SO-LP 80 m",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "LP = massimo 100 W di uscita. Anche in monobanda si è invitati a operare su entrambe le bande e a inviare il log completo."
+   },
+   {
+    "id": "B",
+    "label": "B – SO-LP 40 m",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "LP = massimo 100 W di uscita. Anche in monobanda si è invitati a operare su entrambe le bande e a inviare il log completo."
+   },
+   {
+    "id": "C",
+    "label": "C – SO-LP 80+40 m",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "LP = massimo 100 W di uscita."
+   },
+   {
+    "id": "D",
+    "label": "D – SO-QRP 80 m",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "QRP = massimo 5 W di uscita. Anche in monobanda si è invitati a operare su entrambe le bande e a inviare il log completo."
+   },
+   {
+    "id": "E",
+    "label": "E – SO-QRP 40 m",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "40M",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "QRP = massimo 5 W di uscita. Anche in monobanda si è invitati a operare su entrambe le bande e a inviare il log completo."
+   },
+   {
+    "id": "F",
+    "label": "F – SO-QRP 80+40 m",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "QRP = massimo 5 W di uscita."
+   },
+   {
+    "id": "G",
+    "label": "G – SO2R LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "LP = massimo 100 W di uscita. Un solo segnale trasmesso alla volta."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "Solo nel regolamento romeno: log con entrambi i nominativi e i controlli scambiati; la stessa stazione ascoltata vale al massimo 5 QSO."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "minKHz": 3575,
+    "maxKHz": 3578,
+    "forbidden": false,
+    "reason": "Bucuresti Digital: FT4 solo 3575–3578 kHz (uscire dal segmento = squalifica)"
+   },
+   {
+    "band": "40",
+    "minKHz": 7047.5,
+    "maxKHz": 7050,
+    "forbidden": false,
+    "reason": "Bucuresti Digital: FT4 solo 7047,5–7050 kHz (uscire dal segmento = squalifica)"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "bucurestidigital@gmail.com",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo; nome del file = nominativo (es. YO3XYZ.log); nell'oggetto dell'e-mail il nominativo usato. Non togliere i doppi dal log. Nessun limite ai cambi di banda; un solo segnale alla volta."
+  }
+ }
 }

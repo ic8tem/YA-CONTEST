@@ -117,5 +117,159 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: nome + contea a 3 lettere (MN), nome + stato/provincia (W/VE), solo il nome (DX: il corrispondente registra \"DX\"). 2 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo; 160–10 m senza WARC. Fuori MN si lavorano solo stazioni MN; moltiplicatori le 87 contee, una volta sola. Stazioni MN: contee + 49 stati + DC + 13 province + 1 DX. Non modellati: mobili/rover che cambiano contea (si rilavorano; firmano es. W0AA/DAK). Log Cabrillo su mnqp.contesting.com entro 14 giorni. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: nome + contea a 3 lettere (MN), nome + stato/provincia (W/VE), solo il nome (DX: il corrispondente registra \"DX\"). 2 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo; 160–10 m senza WARC. Fuori MN si lavorano solo stazioni MN; moltiplicatori le 87 contee, una volta sola. Stazioni MN: contee + 49 stati + DC + 13 province + 1 DX. Non modellati: mobili/rover che cambiano contea (si rilavorano; firmano es. W0AA/DAK). Log Cabrillo su mnqp.contesting.com entro 14 giorni. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Minnesota QSO Party Rules Rev 30 (13-08-2024), https://www.w0aa.org/wp-content/docs/mnqp/MNQP_Contest_Rules.pdf (regolamento in vigore), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "MNQP: le stazioni W/VE e DX fuori dal Minnesota collegano le stazioni del Minnesota"
+   }
+  ],
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "MN-SO-MIXED",
+    "label": "Minnesota singolo operatore misto (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "MN-SO-QRP",
+    "label": "Minnesota singolo operatore misto QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "MN-SO-SSB",
+    "label": "Minnesota singolo operatore fonia (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "MN-SO-CW",
+    "label": "Minnesota singolo operatore CW (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "MN-MO",
+    "label": "Minnesota multi-operatore (uno o due trasmettitori, 100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "MN-MOBILE",
+    "label": "Minnesota mobile (un trasmettitore, 100 W)",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Da due o più contee; stazione e antenne sul veicolo, capace di operare in movimento; autista e operatore dello stesso veicolo non si collegano tra loro. Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "MN-ROVER",
+    "label": "Minnesota rover (un trasmettitore, 100 W)",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Da fermo in almeno due contee (anche in movimento tra una sosta e l'altra, con antenne diverse). Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "WVE-SO-LP",
+    "label": "W/VE singolo operatore misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "WVE-SO-HP",
+    "label": "W/VE singolo operatore misto alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "WVE-SO-QRP",
+    "label": "W/VE singolo operatore misto QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "WVE-SO-SSB",
+    "label": "W/VE singolo operatore fonia (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "WVE-SO-CW",
+    "label": "W/VE singolo operatore CW (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "WVE-MO",
+    "label": "W/VE multi-operatore (uno o due trasmettitori, 1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   },
+   {
+    "id": "DX",
+    "label": "DX unlimited",
+    "notes": "Bande 160–10 m senza WARC; spotting e self-spotting ammessi. Per più classi servono nominativi diversi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://mnqp.contesting.com/mnqpsubmitlog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo obbligatorio (NOMINATIVO.LOG o .CBR). Log cartacei per posta (MNQP, 4745-170th Lane NE, Ham Lake, MN 55304-5233) entro 14 giorni."
+  }
+ }
 }

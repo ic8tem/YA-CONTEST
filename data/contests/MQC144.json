@@ -64,5 +64,37 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Se la mia stazione è QRP impostare la potenza ≤5 W: il raddoppio vale per tutti i QSO (da configurare). Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest."
+ "notes": "Se la mia stazione è QRP impostare la potenza ≤5 W: il raddoppio vale per tutti i QSO (da configurare). Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
+ "rules": {
+  "source": "https://contest.ari.it/rules/regolamentomqc2026.pdf (Regolamento 2° Contest MQC 144 MHz 2026, Mountain QRP Club), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "144 MHz stazioni fisse e portatili QRP (fino a 5 W)",
+    "power": "QRP",
+    "band": "2M",
+    "powerMaxW": 5,
+    "notes": "Si passa QRP dopo il locatore. Vietato il suffisso /QRP nel nominativo (QSO scartati)."
+   },
+   {
+    "id": "QRO",
+    "label": "144 MHz stazioni fisse e portatili QRO (oltre 5 W)",
+    "band": "2M",
+    "notes": "Si passa QRO dopo il locatore. Consigliato usare la potenza minima necessaria con le stazioni QRP."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "File EDI (ContestHQB, QARTest 15.6.1 o altro software che generi un EDI valido) sul robot di contest.ari.it, sezione Altri Contest 2026; 2026: entro il 21 giugno (nel PDF è scritto per errore 2065). Informazioni: iq3qc(at)mountainqrp.it. Frequenze consigliate: chiamata QRO 144,150-144,325, QRP 144,330-144,395 MHz. Nominativo invariato per tutto il contest."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

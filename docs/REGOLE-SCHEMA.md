@@ -32,7 +32,7 @@ dell'organizzatore.
 | `forbidden[]` | QSO non ammessi; `when` è una condizione come quelle di `points` (`my`, `his`, `rel`, `band`, `mode`, `utc`; tipi da `stationTypes`), `reason` il testo per l'operatore | avviso ⚠ sotto il nominativo; conteggio nella verifica |
 | `timing` | `durationHours` durata, `maxOperatingHours` ore di attività massime, `minOffTimeMinutes` pausa minima perché conti come off-time | ore usate e pause nella verifica |
 | `categories[]` | categorie ammesse: `id`, `label`, campi Cabrillo (`operator`, `transmitter`, `power`, `assisted`, `band`, `mode`, `overlay`), `powerMaxW`, limiti di tempo propri, `tenMinuteRule`, `maxBandChangesPerHour`, `notes` | la categoria dell'intestazione Cabrillo si confronta con questa lista; i limiti della categoria valgono nella verifica |
-| `segments[]` | `forbidden: true` = tratto vietato; `forbidden: false` = per quel modo il contest si fa solo qui (fuori = avviso) | avviso ⚠ sotto il nominativo; conteggio nella verifica |
+| `segments[]` | `forbidden: true` = tratto vietato; `forbidden: false` = per quel modo il contest si fa solo qui (fuori = avviso); `when` facoltativo = a chi vale (es. solo Regione 1: `{"my": "R1"}` con il tipo `R1` in `stationTypes`, per esempio `{"continents": ["EU", "AF"]}`) | avviso ⚠ sotto il nominativo; conteggio nella verifica |
 | `submission` | `method` (web, email, robot, other), `address`, `deadlineDays` dalla fine, `format` (cabrillo, edi, adif), `notes` | nella verifica |
 | `checks` | `serialIncreasing`: i progressivi ricevuti da una stazione devono crescere | conteggio nella verifica |
 

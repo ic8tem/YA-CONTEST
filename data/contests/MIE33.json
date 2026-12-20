@@ -136,5 +136,464 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Contest della prefettura di Mie (Giappone), 4 ore. Un italiano è «stazione fuori prefettura» (県外局) e può lavorare solo stazioni di Mie (ME, anche JL = ragazzi e YL di Mie) e stazioni «kenjin» (MEJ, originari di Mie che operano fuori). Scambio: RS(T) + età dell'operatore (00 se non la si vuole dire: sostituire text:00 con la propria età), seguita da ME per le stazioni di Mie o MEJ per i kenjin (es. 59954ME); nel campo ME/MEJ scrivi il suffisso ricevuto. Punti: con stazioni ME o JL 3, con stazioni MEJ 1, tra stazioni fuori prefettura non vale. Per le stazioni di Mie (Stato ME o JL) e i kenjin (MEJ) anche i QSO con le stazioni fuori prefettura valgono 1. Moltiplicatori: età diverse per banda (00 compreso). Punteggio: somma dei punti delle bande × somma dei moltiplicatori delle bande. Stessa stazione una volta per banda anche cambiando modo; vietati crossband, crossmode e ripetitori. Tutte le bande tranne 60/30/17/12 m; FM solo da 28 MHz in su. CQ: le stazioni fuori prefettura chiamano «CQ MEX TEST». Log JARL (log + summary) per posta entro il 31 maggio a JARL Mie, 〒514-0052 三重県津市神納町11-25 長谷川方, o per e-mail a log-contest@jarl-mie.com nel formato elettronico JARL. Premio al primo di ogni paese fuori dal Giappone. Nome CONTEST: del Cabrillo non previsto (si usa il formato JARL): MIE33 da confermare."
+ "notes": "Contest della prefettura di Mie (Giappone), 4 ore. Un italiano è «stazione fuori prefettura» (県外局) e può lavorare solo stazioni di Mie (ME, anche JL = ragazzi e YL di Mie) e stazioni «kenjin» (MEJ, originari di Mie che operano fuori). Scambio: RS(T) + età dell'operatore (00 se non la si vuole dire: sostituire text:00 con la propria età), seguita da ME per le stazioni di Mie o MEJ per i kenjin (es. 59954ME); nel campo ME/MEJ scrivi il suffisso ricevuto. Punti: con stazioni ME o JL 3, con stazioni MEJ 1, tra stazioni fuori prefettura non vale. Per le stazioni di Mie (Stato ME o JL) e i kenjin (MEJ) anche i QSO con le stazioni fuori prefettura valgono 1. Moltiplicatori: età diverse per banda (00 compreso). Punteggio: somma dei punti delle bande × somma dei moltiplicatori delle bande. Stessa stazione una volta per banda anche cambiando modo; vietati crossband, crossmode e ripetitori. Tutte le bande tranne 60/30/17/12 m; FM solo da 28 MHz in su. CQ: le stazioni fuori prefettura chiamano «CQ MEX TEST». Log JARL (log + summary) per posta entro il 31 maggio a JARL Mie, 〒514-0052 三重県津市神納町11-25 長谷川方, o per e-mail a log-contest@jarl-mie.com nel formato elettronico JARL. Premio al primo di ogni paese fuori dal Giappone. Nome CONTEST: del Cabrillo non previsto (si usa il formato JARL): MIE33 da confermare.",
+ "rules": {
+  "source": "https://www.ztv.ne.jp/isoda/33/annual/49/49rule.pdf (第49回オール三重33コンテスト実施要綱, 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!MIEIN&!KENJIN",
+     "his": "!HME&!HMEJ"
+    },
+    "reason": "MIE 33: una stazione fuori prefettura può collegare solo stazioni di Mie (ME, anche JL) e kenjin (MEJ); QSO tra stazioni fuori prefettura non validi"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "XA1",
+    "label": "CW e fonia (電信電話部門): singolo operatore multibanda, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA2-1.9",
+    "label": "CW e fonia (電信電話部門): singolo operatore 1.9 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA2-3.5",
+    "label": "CW e fonia (電信電話部門): singolo operatore 3.5 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA2-7",
+    "label": "CW e fonia (電信電話部門): singolo operatore 7 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA2-21",
+    "label": "CW e fonia (電信電話部門): singolo operatore 21 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA2-50",
+    "label": "CW e fonia (電信電話部門): singolo operatore 50 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA2-144",
+    "label": "CW e fonia (電信電話部門): singolo operatore 144 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XA3",
+    "label": "CW e fonia (電信電話部門): singolo operatore modo FM, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Solo QSO in F3E da 28 MHz in su."
+   },
+   {
+    "id": "XA4",
+    "label": "CW e fonia (電信電話部門): multi-operatore multibanda, stazione di Mie (県内局)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Vietato operare da più luoghi; un solo segnale per banda."
+   },
+   {
+    "id": "XA5",
+    "label": "CW e fonia (電信電話部門): SWL multibanda, stazione di Mie (県内局)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XB1",
+    "label": "CW e fonia (電信電話部門): singolo operatore multibanda, stazione JL di Mie (ragazzi fino alla scuola media e YL, 県内JL局)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC1",
+    "label": "CW e fonia (電信電話部門): singolo operatore multibanda, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC2-1.9",
+    "label": "CW e fonia (電信電話部門): singolo operatore 1.9 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC2-3.5",
+    "label": "CW e fonia (電信電話部門): singolo operatore 3.5 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC2-7",
+    "label": "CW e fonia (電信電話部門): singolo operatore 7 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC2-21",
+    "label": "CW e fonia (電信電話部門): singolo operatore 21 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC2-50",
+    "label": "CW e fonia (電信電話部門): singolo operatore 50 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC2-144",
+    "label": "CW e fonia (電信電話部門): singolo operatore 144 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XC3",
+    "label": "CW e fonia (電信電話部門): singolo operatore modo FM, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Solo QSO in F3E da 28 MHz in su."
+   },
+   {
+    "id": "XC4",
+    "label": "CW e fonia (電信電話部門): multi-operatore multibanda, stazione kenjin fuori prefettura (県人局)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Vietato operare da più luoghi; un solo segnale per banda."
+   },
+   {
+    "id": "XC5",
+    "label": "CW e fonia (電信電話部門): SWL multibanda, stazione kenjin fuori prefettura (県人局)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "XD1",
+    "label": "CW e fonia (電信電話部門): singolo operatore multibanda, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD2-1.9",
+    "label": "CW e fonia (電信電話部門): singolo operatore 1.9 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD2-3.5",
+    "label": "CW e fonia (電信電話部門): singolo operatore 3.5 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD2-7",
+    "label": "CW e fonia (電信電話部門): singolo operatore 7 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD2-21",
+    "label": "CW e fonia (電信電話部門): singolo operatore 21 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD2-50",
+    "label": "CW e fonia (電信電話部門): singolo operatore 50 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD2-144",
+    "label": "CW e fonia (電信電話部門): singolo operatore 144 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD3",
+    "label": "CW e fonia (電信電話部門): singolo operatore modo FM, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Solo QSO in F3E da 28 MHz in su. Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD4",
+    "label": "CW e fonia (電信電話部門): multi-operatore multibanda, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Vietato operare da più luoghi; un solo segnale per banda. Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "XD5",
+    "label": "CW e fonia (電信電話部門): SWL multibanda, stazione fuori prefettura (県外局, anche estera)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CA1",
+    "label": "solo CW (電信部門): singolo operatore multibanda, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "CA2-1.9",
+    "label": "solo CW (電信部門): singolo operatore 1.9 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "CW"
+   },
+   {
+    "id": "CA2-3.5",
+    "label": "solo CW (電信部門): singolo operatore 3.5 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW"
+   },
+   {
+    "id": "CA2-7",
+    "label": "solo CW (電信部門): singolo operatore 7 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "CW"
+   },
+   {
+    "id": "CA2-21",
+    "label": "solo CW (電信部門): singolo operatore 21 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "CW"
+   },
+   {
+    "id": "CA2-50",
+    "label": "solo CW (電信部門): singolo operatore 50 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "mode": "CW"
+   },
+   {
+    "id": "CA2-144",
+    "label": "solo CW (電信部門): singolo operatore 144 MHz, stazione di Mie (県内局)",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "CW"
+   },
+   {
+    "id": "CA4",
+    "label": "solo CW (電信部門): multi-operatore multibanda, stazione di Mie (県内局)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Vietato operare da più luoghi; un solo segnale per banda."
+   },
+   {
+    "id": "CA5",
+    "label": "solo CW (電信部門): SWL multibanda, stazione di Mie (県内局)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "CB1",
+    "label": "solo CW (電信部門): singolo operatore multibanda, stazione JL di Mie (ragazzi fino alla scuola media e YL, 県内JL局)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "CC1",
+    "label": "solo CW (電信部門): singolo operatore multibanda, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "CC2-1.9",
+    "label": "solo CW (電信部門): singolo operatore 1.9 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "CW"
+   },
+   {
+    "id": "CC2-3.5",
+    "label": "solo CW (電信部門): singolo operatore 3.5 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW"
+   },
+   {
+    "id": "CC2-7",
+    "label": "solo CW (電信部門): singolo operatore 7 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "CW"
+   },
+   {
+    "id": "CC2-21",
+    "label": "solo CW (電信部門): singolo operatore 21 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "CW"
+   },
+   {
+    "id": "CC2-50",
+    "label": "solo CW (電信部門): singolo operatore 50 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "mode": "CW"
+   },
+   {
+    "id": "CC2-144",
+    "label": "solo CW (電信部門): singolo operatore 144 MHz, stazione kenjin fuori prefettura (県人局)",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "CW"
+   },
+   {
+    "id": "CC4",
+    "label": "solo CW (電信部門): multi-operatore multibanda, stazione kenjin fuori prefettura (県人局)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Vietato operare da più luoghi; un solo segnale per banda."
+   },
+   {
+    "id": "CC5",
+    "label": "solo CW (電信部門): SWL multibanda, stazione kenjin fuori prefettura (県人局)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "CD1",
+    "label": "solo CW (電信部門): singolo operatore multibanda, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD2-1.9",
+    "label": "solo CW (電信部門): singolo operatore 1.9 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD2-3.5",
+    "label": "solo CW (電信部門): singolo operatore 3.5 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD2-7",
+    "label": "solo CW (電信部門): singolo operatore 7 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD2-21",
+    "label": "solo CW (電信部門): singolo operatore 21 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD2-50",
+    "label": "solo CW (電信部門): singolo operatore 50 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD2-144",
+    "label": "solo CW (電信部門): singolo operatore 144 MHz, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD4",
+    "label": "solo CW (電信部門): multi-operatore multibanda, stazione fuori prefettura (県外局, anche estera)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Vietato operare da più luoghi; un solo segnale per banda. Categoria di una stazione italiana (fuori prefettura)."
+   },
+   {
+    "id": "CD5",
+    "label": "solo CW (電信部門): SWL multibanda, stazione fuori prefettura (県外局, anche estera)",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Categoria di una stazione italiana (fuori prefettura)."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "log-contest@jarl-mie.com",
+   "deadlineDays": 26,
+   "format": "other",
+   "notes": "Log e summary in formato JARL (elettronico secondo le regole della commissione contest JARL), un solo settore per stazione; in alternativa per posta a JARL 三重県支部, 〒514-0052 三重県津市神納町11-25 長谷川方 (busta \"コンテストログ在中\"). 2026: entro il 31 maggio (timbro postale). Vietati crossband, crossmode, ripetitori e due segnali contemporanei sulla stessa banda (o per i singoli operatori)."
+  }
+ }
 }

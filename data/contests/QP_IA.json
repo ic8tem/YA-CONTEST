@@ -130,5 +130,115 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 3 lettere (IA), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW e digitale (FT8/FT4 non ammessi: non passano lo scambio); ogni stazione una volta per banda e modo. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori una volta sola: fuori IA le 99 contee; stazioni IA contee + stati (IA compreso) + province; i DX valgono solo punti. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori IA non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea (si rilavorano). Nome Cabrillo IAQP dal modello Cabrillo degli organizzatori (iaqp-cab-tpl-2021-05-19.txt)."
+ "notes": "Scambio: RS(T) + contea a 3 lettere (IA), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW e digitale (FT8/FT4 non ammessi: non passano lo scambio); ogni stazione una volta per banda e modo. Tutte le bande tranne 60, 30, 17 e 12 m (qui fino ai 70 cm). Moltiplicatori una volta sola: fuori IA le 99 contee; stazioni IA contee + stati (IA compreso) + province; i DX valgono solo punti. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori IA non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea (si rilavorano). Nome Cabrillo IAQP dal modello Cabrillo degli organizzatori (iaqp-cab-tpl-2021-05-19.txt).",
+ "rules": {
+  "source": "Iowa QSO Party — 2026 Rules, https://w0yl.com/IAQP, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "IAQP: le stazioni fuori dall'Iowa collegano le stazioni dell'Iowa"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "IA-SO-FIXED",
+    "label": "Iowa singolo operatore fisso (5–150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-MO-FIXED",
+    "label": "Iowa multi-operatore fisso (5–150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-SO-MOBILE",
+    "label": "Iowa singolo operatore mobile/rover (5–150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Da uno o più luoghi; nuova stazione in ogni contea. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-MO-MOBILE",
+    "label": "Iowa multi-operatore mobile/rover (5–150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Da uno o più luoghi; nuova stazione in ogni contea. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-SO-PORTABLE",
+    "label": "Iowa singolo operatore portatile (5–150 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Un solo luogo temporaneo lontano da stazioni fisse. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-MO-PORTABLE",
+    "label": "Iowa multi-operatore portatile (5–150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Un solo luogo temporaneo lontano da stazioni fisse. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "OUT",
+    "label": "Fuori stato (USA e Canada, 5–150 W)",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Singoli e multi-operatore insieme. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-QRP",
+    "label": "Iowa QRP (5 W)",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Singoli e multi-operatore insieme. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "OUT-QRP",
+    "label": "Fuori stato QRP (5 W)",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Singoli e multi-operatore insieme. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "IA-HP",
+    "label": "Iowa alta potenza (oltre 150 W, un solo luogo fisso)",
+    "power": "HIGH",
+    "notes": "Singoli e multi-operatore insieme. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "OUT-HP",
+    "label": "Fuori stato alta potenza (oltre 150 W, un solo luogo fisso)",
+    "power": "HIGH",
+    "notes": "Singoli e multi-operatore insieme. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   },
+   {
+    "id": "DX",
+    "label": "DX (fuori da USA e Canada, qualunque potenza legale)",
+    "notes": "Singoli e multi-operatore insieme. Spotting (anche self-spotting) ammesso. Satellite ammesso, ripetitori e reti no. Classe non modificabile una volta scelta; multi o singolo dipende dal numero di operatori, non di radio."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://iaqp.contesting.com/iaqpsubmitlog.php",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Entro le 04:45Z del 20 ottobre 2026 (circa 30 giorni). Cabrillo fortemente preferito; log cartacei solo fino a 10 QSO, per posta."
+  }
+ }
 }

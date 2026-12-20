@@ -148,5 +148,228 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea a 3 lettere (KS), stato/provincia o \"DX\". 2 punti in fonia, 3 in CW e RTTY; ogni stazione una volta per banda e modo (FT4/FT8 hanno una classifica separata senza moltiplicatori: non modellata). 80–10 m e 6 m. Moltiplicatori una volta sola: fuori KS le 105 contee; stazioni KS 50 stati (KS con la prima contea) + 13 province + 1 DX (massimo 64). Bonus 100 punti una volta sola per KS0KS, dopo i moltiplicatori. Fuori KS si lavorano solo stazioni KS. Non modellati: mobili/rover che cambiano contea, confini di contea, stazioni 1×1 (solo premi). Log su ksqp.contesting.com entro il 1° ottobre. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: rapporto + contea a 3 lettere (KS), stato/provincia o \"DX\". 2 punti in fonia, 3 in CW e RTTY; ogni stazione una volta per banda e modo (FT4/FT8 hanno una classifica separata senza moltiplicatori: non modellata). 80–10 m e 6 m. Moltiplicatori una volta sola: fuori KS le 105 contee; stazioni KS 50 stati (KS con la prima contea) + 13 province + 1 DX (massimo 64). Bonus 100 punti una volta sola per KS0KS, dopo i moltiplicatori. Fuori KS si lavorano solo stazioni KS. Non modellati: mobili/rover che cambiano contea, confini di contea, stazioni 1×1 (solo premi). Log su ksqp.contesting.com entro il 1° ottobre. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2026 Kansas QSO Party Rules (PDF), https://ksqsoparty.org/rules/KSQPRules2026.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "KSQP: le stazioni fuori dal Kansas collegano le stazioni del Kansas"
+   },
+   {
+    "when": {
+     "utc": "02:00-13:59"
+    },
+    "reason": "KSQP: pausa tra i due periodi (02:00–13:59Z della domenica)"
+   }
+  ],
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 18
+  },
+  "categories": [
+   {
+    "id": "SO-HP-CW",
+    "label": "Singolo operatore alta potenza (>100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "SO-LP-CW",
+    "label": "Singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "SO-HP-SSB",
+    "label": "Singolo operatore alta potenza (>100 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "SO-LP-SSB",
+    "label": "Singolo operatore bassa potenza (100 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "SO-HP-MIXED",
+    "label": "Singolo operatore alta potenza (>100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "SO-LP-MIXED",
+    "label": "Singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore (non club)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza legale, multi/multi ammesso, un solo luogo. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "YOUTH",
+    "label": "Youth (fino a 17 anni)",
+    "notes": "Qualunque potenza, singolo o multi-operatore, un solo segnale; ammesso un control operator per i giovani senza licenza. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-CLUB",
+    "label": "Club del Kansas",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza; ammesse operazioni distribuite tra i soci; niente trasmissioni simultanee sulla stessa banda e modo; un solo log. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-MOB-SO-CW",
+    "label": "Kansas mobile singolo operatore (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Capace di muoversi mentre opera; ammessi confini di contea e un autista. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-MOB-SO-SSB",
+    "label": "Kansas mobile singolo operatore (100 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Capace di muoversi mentre opera; ammessi confini di contea e un autista. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-MOB-SO-MIXED",
+    "label": "Kansas mobile singolo operatore (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Capace di muoversi mentre opera; ammessi confini di contea e un autista. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-MOB-MO",
+    "label": "Kansas mobile multi-operatore (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale, qualunque modo. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-MOB-UNL",
+    "label": "Kansas mobile unlimited",
+    "notes": "Oltre 100 W e/o multi/multi, qualunque modo. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-PORTABLE",
+    "label": "Kansas portatile",
+    "notes": "Qualunque potenza, multi/multi ammesso; un luogo al giorno, senza rete elettrica. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-EXPEDITION",
+    "label": "Kansas expedition",
+    "notes": "Qualunque potenza, multi/multi ammesso; un luogo al giorno, con rete elettrica. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-ROVER-CW",
+    "label": "Kansas rover (100 W), CW",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Singolo o multi-operatore; stazione fissa in più di due luoghi, niente operazioni in movimento; ammesso un autista. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-ROVER-SSB",
+    "label": "Kansas rover (100 W), SSB",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Singolo o multi-operatore; stazione fissa in più di due luoghi, niente operazioni in movimento; ammesso un autista. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "KS-ROVER-MIXED",
+    "label": "Kansas rover (100 W), misto",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Singolo o multi-operatore; stazione fissa in più di due luoghi, niente operazioni in movimento; ammesso un autista. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "BORDER",
+    "label": "Stati confinanti (CO, NE, MO, OK)",
+    "notes": "Nuova categoria ufficiale citata nelle novità 2026 (non dettagliata). Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "CANADA",
+    "label": "Canada",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Qualunque potenza legale, un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "DX",
+    "label": "DX",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Qualunque potenza legale, un solo segnale. Spotting ammesso in tutte le categorie."
+   },
+   {
+    "id": "FT",
+    "label": "FT4/FT8 singolo operatore (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Facoltativa in aggiunta a un'altra categoria: log separato NOMINATIVO_FT.LOG (testo, ADIF o Cabrillo) con il locatore; classifica per numero di QSO senza moltiplicatori; i QSO FT4/8 non vanno nel log principale. Spotting ammesso in tutte le categorie."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ksqp.contesting.com/ksqpsubmitlog.php",
+   "deadlineDays": 32,
+   "format": "cabrillo",
+   "notes": "Entro il 1° ottobre (32 giorni nel 2026). Cabrillo caricato sul sito (preferito); il log FT4/8 per e-mail a logs@ksqsoparty.org; log cartacei per posta (c/o W0BH, PO Box 746, Hesston KS 67062). Un solo log per nominativo più uno FT4/8."
+  }
+ }
 }

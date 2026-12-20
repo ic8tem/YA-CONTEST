@@ -137,5 +137,204 @@
   "LOW": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 3 lettere (FL), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KP4; qui \"I\"). 1 punto in fonia, 2 in CW, per banda; niente digitali, niente 160/80 m. Moltiplicatori una volta per modo: fuori FL le 67 contee; stazioni FL 50 stati (FL compresa) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza sul punteggio: ×3 fino a 5 W, ×2 fino a 100 W. Fuori FL si lavorano solo stazioni FL. Non modellati: mobili/expedition che cambiano contea (si rilavorano), confini di contea (un QSO per contea), stazioni 1×1 dello Spelling Bee."
+ "notes": "Scambio: RS(T) + contea a 3 lettere (FL), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KP4; qui \"I\"). 1 punto in fonia, 2 in CW, per banda; niente digitali, niente 160/80 m. Moltiplicatori una volta per modo: fuori FL le 67 contee; stazioni FL 50 stati (FL compresa) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza sul punteggio: ×3 fino a 5 W, ×2 fino a 100 W. Fuori FL si lavorano solo stazioni FL. Non modellati: mobili/expedition che cambiano contea (si rilavorano), confini di contea (un QSO per contea), stazioni 1×1 dello Spelling Bee.",
+ "rules": {
+  "source": "Florida QSO Party Rules 2026, https://floridaqsoparty.org/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "FQP: le stazioni fuori dalla Florida collegano le stazioni della Florida"
+   },
+   {
+    "when": {
+     "utc": "02:00-11:59"
+    },
+    "reason": "FQP: pausa tra i due periodi (02:00–11:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 20
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Stazione fissa: singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "notes": "Vietato lo spotting: se usato, il log passa a singolo operatore assistito. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Stazione fissa: singolo operatore bassa potenza (≤100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 100,
+    "notes": "Vietato lo spotting: se usato, il log passa a singolo operatore assistito. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Stazione fissa: singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 5,
+    "notes": "Vietato lo spotting: se usato, il log passa a singolo operatore assistito. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SOA-HP",
+    "label": "Stazione fissa: singolo operatore assistito alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "notes": "Spotting ammesso; un solo segnale alla volta. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SOA-LP",
+    "label": "Stazione fissa: singolo operatore assistito bassa potenza (≤100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "powerMaxW": 100,
+    "notes": "Spotting ammesso; un solo segnale alla volta. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SOA-QRP",
+    "label": "Stazione fissa: singolo operatore assistito QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "powerMaxW": 5,
+    "notes": "Spotting ammesso; un solo segnale alla volta. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MS-HP",
+    "label": "Stazione fissa: multi-operatore un trasmettitore alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MS-LP",
+    "label": "Stazione fissa: multi-operatore un trasmettitore bassa potenza (≤100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MS-QRP",
+    "label": "Stazione fissa: multi-operatore un trasmettitore QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MM-HP",
+    "label": "Stazione fissa: multi-operatore più trasmettitori alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "notes": "Un solo segnale per banda e modo. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MM-LP",
+    "label": "Stazione fissa: multi-operatore più trasmettitori bassa potenza (≤100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale per banda e modo. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MM-QRP",
+    "label": "Stazione fissa: multi-operatore più trasmettitori QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale per banda e modo. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MOB-SO",
+    "label": "Mobile singolo operatore senza autista",
+    "operator": "SINGLE-OP",
+    "notes": "Solo stazioni della Florida, da almeno due contee; la stessa persona opera e guida. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MOB-SOD",
+    "label": "Mobile singolo operatore con autista",
+    "operator": "SINGLE-OP",
+    "notes": "Solo stazioni della Florida, da almeno due contee. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MOB-MS",
+    "label": "Mobile multi-single",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Solo stazioni della Florida, da almeno due contee. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "MOB-MM",
+    "label": "Mobile multi-multi",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Solo stazioni della Florida, da almeno due contee. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "EXPEDITION",
+    "label": "Expedition (portatile)",
+    "notes": "Solo stazioni della Florida; antenne temporanee, uno o più operatori. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SCHOOL",
+    "label": "Scuola",
+    "notes": "Dalla stazione del campus; operatori studenti, docenti, personale ed ex studenti. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "NOVICE-TECH",
+    "label": "Novice/Technician",
+    "notes": "Operatori con licenza Novice o Technician (anche overlay Cabrillo). Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "1X1",
+    "label": "Stazioni speciali 1×1 (Spelling Bee)",
+    "notes": "Punteggio = numero di QSO, niente moltiplicatori. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "Registrare ora, banda, nominativi e scambi di entrambe le stazioni. Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG",
+    "notes": " Solo fonia e CW (niente digitale). Fattore di potenza: fino a 5 W ×3, fino a 100 W ×2, oltre ×1 (senza indicazione = alta potenza). Nessun limite ai cambi di banda; vietati self-spotting e richieste di spot."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://fqp.contesting.com/fqpsubmitlog.php",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Caricamento web preferito; anche e-mail a logs@floridaqsoparty.org o log cartacei per posta. Overlay Cabrillo per Novice/Technician, SWL, Rookie, YL, under 25."
+  }
+ }
 }

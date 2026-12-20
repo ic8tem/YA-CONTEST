@@ -130,5 +130,310 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Fuori dallo stato di Washington si lavorano solo stazioni WA. Scambio: le stazioni WA RS(T) + contea (sigla dell'elenco ufficiale, es. KING, nel campo Provincia; stato WA in Sezione/Stato), USA RS(T) + stato, Canada RS(T) + provincia, DX RS(T) + prefisso DXCC (mettilo in Sezione, es. I). Punti: 3 in CW, 2 in fonia; stessa stazione una volta per banda e modo (di nuovo se cambia contea). Moltiplicatori una sola volta in tutto il contest: per chi è fuori dallo stato le 39 contee WA; per le stazioni WA contee, 49 stati (DC conta come MD), 13 province e al massimo 10 paesi DXCC (il limite di 10 non è controllato dal programma). W7DX: 500 punti di bonus per modo (massimo 1000), aggiunti dopo la moltiplicazione. Punteggio = punti × moltiplicatori + bonus. Log Cabrillo WA-SALMON-RUN con l'email nell'intestazione, sul modulo web WWDXC entro 2 settimane."
+ "notes": "Fuori dallo stato di Washington si lavorano solo stazioni WA. Scambio: le stazioni WA RS(T) + contea (sigla dell'elenco ufficiale, es. KING, nel campo Provincia; stato WA in Sezione/Stato), USA RS(T) + stato, Canada RS(T) + provincia, DX RS(T) + prefisso DXCC (mettilo in Sezione, es. I). Punti: 3 in CW, 2 in fonia; stessa stazione una volta per banda e modo (di nuovo se cambia contea). Moltiplicatori una sola volta in tutto il contest: per chi è fuori dallo stato le 39 contee WA; per le stazioni WA contee, 49 stati (DC conta come MD), 13 province e al massimo 10 paesi DXCC (il limite di 10 non è controllato dal programma). W7DX: 500 punti di bonus per modo (massimo 1000), aggiunti dopo la moltiplicazione. Punteggio = punti × moltiplicatori + bonus. Log Cabrillo WA-SALMON-RUN con l'email nell'intestazione, sul modulo web WWDXC entro 2 settimane.",
+ "rules": {
+  "source": "Washington Salmon Run Rules (WWDXC, aggiornate il 2024-07-22, in vigore per il 2026), https://salmonrun.wwdxc.org/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!WA",
+     "his": "!WA"
+    },
+    "reason": "Salmon Run: fuori dallo stato di Washington si lavorano solo stazioni dello stato di Washington"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Salmon Run: solo fonia e CW (niente FT8/FT4)"
+   },
+   {
+    "when": {
+     "utc": "07:00-15:59"
+    },
+    "reason": "Salmon Run: pausa tra le 07:00 e le 16:00 UTC"
+   }
+  ],
+  "timing": {
+   "durationHours": 32
+  },
+  "categories": [
+   {
+    "id": "WA-SOAB-CW-HP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, CW, alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH"
+   },
+   {
+    "id": "WA-SOAB-CW-LP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, CW, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "WA-SOAB-CW-QRP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "WA-SOAB-PH-HP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, fonia, alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH"
+   },
+   {
+    "id": "WA-SOAB-PH-LP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, fonia, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "WA-SOAB-PH-QRP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "WA-SOAB-MIX-HP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, misto, alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH"
+   },
+   {
+    "id": "WA-SOAB-MIX-LP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, misto, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "WA-SOAB-MIX-QRP",
+    "label": "Singolo operatore tutte le bande dello stato di Washington, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "NONWA-SOAB-CW-HP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, CW, alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-CW-LP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, CW, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-CW-QRP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, CW, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-PH-HP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, fonia, alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-PH-LP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, fonia, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-PH-QRP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, fonia, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-MIX-HP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, misto, alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-MIX-LP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, misto, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "NONWA-SOAB-MIX-QRP",
+    "label": "Singolo operatore tutte le bande fuori dallo stato di Washington, misto, QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Anche le stazioni mobili fuori dallo stato di Washington."
+   },
+   {
+    "id": "MOST-WA",
+    "label": "Multi-operatore un trasmettitore, stato di Washington (non club)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Da una stazione fissa permanente; solo misto, nessuna classe di potenza."
+   },
+   {
+    "id": "MOST-NONWA",
+    "label": "Multi-operatore un trasmettitore, fuori dallo stato di Washington",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Da una stazione fissa permanente; solo misto, nessuna classe di potenza."
+   },
+   {
+    "id": "WA-CLUB-MOST",
+    "label": "Club dello stato di Washington, multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Stazione fissa permanente, nominativo del club, operatori soci del club; solo misto."
+   },
+   {
+    "id": "WA-CLUB-MO2T",
+    "label": "Club dello stato di Washington, multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Stazione fissa permanente, nominativo del club, operatori soci; ammessi più modi sulla stessa banda."
+   },
+   {
+    "id": "MOB-CW",
+    "label": "Mobile nello stato di Washington, CW",
+    "mode": "CW",
+    "notes": "Singolo operatore, assistito o multi-operatore; stazione autonoma capace di muoversi, nessun supporto a terra per le antenne (altrimenti Expedition). Cambiando contea si può essere ricollegati."
+   },
+   {
+    "id": "MOB-PH",
+    "label": "Mobile nello stato di Washington, fonia",
+    "mode": "SSB",
+    "notes": "Singolo operatore, assistito o multi-operatore; stazione autonoma capace di muoversi, nessun supporto a terra per le antenne (altrimenti Expedition). Cambiando contea si può essere ricollegati."
+   },
+   {
+    "id": "MOB-MIX",
+    "label": "Mobile nello stato di Washington, misto",
+    "mode": "MIXED",
+    "notes": "Singolo operatore, assistito o multi-operatore; stazione autonoma capace di muoversi, nessun supporto a terra per le antenne (altrimenti Expedition). Cambiando contea si può essere ricollegati."
+   },
+   {
+    "id": "EXP-SOST",
+    "label": "Spedizione in una contea WA, singolo operatore un trasmettitore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Da luoghi che non siano stazioni permanenti, con antenne portatili montate per il contest; solo misto."
+   },
+   {
+    "id": "EXP-MOST",
+    "label": "Spedizione in una contea WA, multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Antenne portatili montate per il contest; solo misto."
+   },
+   {
+    "id": "EXP-MO2T",
+    "label": "Spedizione in una contea WA, multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "mode": "MIXED",
+    "notes": "Antenne portatili montate per il contest; ammessi più modi contemporanei sulla stessa banda."
+   },
+   {
+    "id": "UNLIMITED",
+    "label": "Unlimited",
+    "transmitter": "UNLIMITED",
+    "notes": "Remoto, operazioni distribuite e qualsiasi aiuto; trasmettitori e antenne nella stessa località moltiplicatore. Allegare una descrizione."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://srlogs.wwdxc.org/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Entro due settimane dalla fine; Cabrillo (3.0 preferito) con EMAIL: e, per il club, CLUB:. I QSO di confine tra contee vanno registrati come due QSO. ADIF e log su carta non vengono valutati."
+  }
+ }
 }

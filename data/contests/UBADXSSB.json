@@ -215,5 +215,272 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Stessa stazione una volta per banda. Scambio: belgi RS(T) + progressivo + sezione UBA (XXX per i non soci, UBA per ON4UBA/ON4DIG/ON4YLC; scrivila in Stazione › Sezione); tutti gli altri RS(T) + progressivo da 001. Stazioni fuori dal Belgio: QSO con belgi 10 punti, con paesi DXCC dell'Unione Europea 3 punti, altri 1 punto; moltiplicatori per banda: sezioni UBA (XXX non vale), prefissi belgi (ON4, OO5, OP4, OT6...) e paesi DXCC dell'UE (elenco del regolamento: 5B 9A 9H CT CT3 CU DL EA EA6 EA8 EI ES F FG FM FR FY HA I IS LX LY LZ OE OH OH0 OJ0 OK OM OZ PA S5 SM SP SV SV5 SV9 SV/A TK YL YO). Stazioni belghe: belgi 1 punto, UE 2, altri 3; moltiplicatori per banda: paesi DXCC e sezioni UBA. QSO con Russia e Bielorussia: 0 punti e nessun moltiplicatore. Punteggio: punti × moltiplicatori. Non calcolato dal programma: il bonus per i non belgi pari alla percentuale di QSO con il Belgio applicata ai punti dei QSO belgi (es. 50 QSO ON su 320 = 15,6% di 500 punti = +78), aggiunto dopo il controllo dei log. Log Cabrillo (con MODE: e EMAIL: nell'intestazione; i belgi anche CATEGORY-TIME) su contestupload.uba.be entro 83 ore."
+ "notes": "Stessa stazione una volta per banda. Scambio: belgi RS(T) + progressivo + sezione UBA (XXX per i non soci, UBA per ON4UBA/ON4DIG/ON4YLC; scrivila in Stazione › Sezione); tutti gli altri RS(T) + progressivo da 001. Stazioni fuori dal Belgio: QSO con belgi 10 punti, con paesi DXCC dell'Unione Europea 3 punti, altri 1 punto; moltiplicatori per banda: sezioni UBA (XXX non vale), prefissi belgi (ON4, OO5, OP4, OT6...) e paesi DXCC dell'UE (elenco del regolamento: 5B 9A 9H CT CT3 CU DL EA EA6 EA8 EI ES F FG FM FR FY HA I IS LX LY LZ OE OH OH0 OJ0 OK OM OZ PA S5 SM SP SV SV5 SV9 SV/A TK YL YO). Stazioni belghe: belgi 1 punto, UE 2, altri 3; moltiplicatori per banda: paesi DXCC e sezioni UBA. QSO con Russia e Bielorussia: 0 punti e nessun moltiplicatore. Punteggio: punti × moltiplicatori. Non calcolato dal programma: il bonus per i non belgi pari alla percentuale di QSO con il Belgio applicata ai punti dei QSO belgi (es. 50 QSO ON su 320 = 15,6% di 500 punti = +78), aggiunto dopo il controllo dei log. Log Cabrillo (con MODE: e EMAIL: nell'intestazione; i belgi anche CATEGORY-TIME) su contestupload.uba.be entro 83 ore.",
+ "rules": {
+  "source": "UBA DX Contest 2027, https://www.uba.be/en/hf/contest-rules/uba-dx-contest, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "RU/BY"
+    },
+    "reason": "UBA DX: i QSO con Russia e Bielorussia valgono 0 punti e nessun moltiplicatore"
+   },
+   {
+    "when": {
+     "my": "RU/BY"
+    },
+    "reason": "UBA DX: le stazioni di Russia e Bielorussia sono escluse dalla partecipazione"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "ON-AH",
+    "label": "Belgi: singolo operatore 6 ore alta potenza tutte le bande",
+    "power": "HIGH",
+    "maxOperatingHours": 6,
+    "notes": "Solo stazioni in Belgio (HAREC). CATEGORY-TIME: 6-HOURS nel Cabrillo.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-AL",
+    "label": "Belgi: singolo operatore 6 ore bassa potenza (100 W) tutte le bande",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 6,
+    "notes": "Solo stazioni in Belgio (HAREC e ON2). CATEGORY-TIME: 6-HOURS.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-BH",
+    "label": "Belgi: singolo operatore 12 ore alta potenza tutte le bande",
+    "power": "HIGH",
+    "maxOperatingHours": 12,
+    "notes": "Solo stazioni in Belgio (HAREC). CATEGORY-TIME: 12-HOURS.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-BL",
+    "label": "Belgi: singolo operatore 12 ore bassa potenza (100 W) tutte le bande",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "notes": "Solo stazioni in Belgio (HAREC e ON2). CATEGORY-TIME: 12-HOURS.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-CH",
+    "label": "Belgi: singolo operatore 24 ore alta potenza tutte le bande",
+    "power": "HIGH",
+    "notes": "Solo stazioni in Belgio (HAREC). CATEGORY-TIME: 24-HOURS.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-CL",
+    "label": "Belgi: singolo operatore 24 ore bassa potenza (100 W) tutte le bande",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo stazioni in Belgio (HAREC e ON2). CATEGORY-TIME: 24-HOURS.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-D",
+    "label": "Belgi: multi-operatore tutte le bande",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "tenMinuteRule": true,
+    "notes": "La stazione run resta almeno 10 minuti su una banda dal primo QSO; ammessa una stazione moltiplicatori, solo per moltiplicatori su un'altra banda."
+   },
+   {
+    "id": "ON-E",
+    "label": "Belgi: singolo operatore QRP tutte le bande (10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "maxOperatingHours": 18,
+    "notes": "Massimo 18 ore di attività (HAREC, ON2, ON3).",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-BASE",
+    "label": "Belgi: singolo operatore licenza base 24 ore",
+    "notes": "Solo stazioni ON3 operate da titolari di licenza base.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "ON-F",
+    "label": "Belgi: SWL (ONL) tutte le bande",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "notes": "Log via email a contest@uba.be."
+   },
+   {
+    "id": "A10HP",
+    "label": "Singolo operatore 10 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "power": "HIGH",
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A10LP",
+    "label": "Singolo operatore 10 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A15HP",
+    "label": "Singolo operatore 15 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "power": "HIGH",
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A15LP",
+    "label": "Singolo operatore 15 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A20HP",
+    "label": "Singolo operatore 20 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "power": "HIGH",
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A20LP",
+    "label": "Singolo operatore 20 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A40HP",
+    "label": "Singolo operatore 40 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "power": "HIGH",
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A40LP",
+    "label": "Singolo operatore 40 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A80HP",
+    "label": "Singolo operatore 80 m alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "power": "HIGH",
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "A80LP",
+    "label": "Singolo operatore 80 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazioni fuori dal Belgio. I QSO sulle altre bande vanno lasciati nello stesso log."
+   },
+   {
+    "id": "CHP",
+    "label": "Singolo operatore alta potenza tutte le bande",
+    "power": "HIGH",
+    "notes": "Stazioni fuori dal Belgio.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "CLP",
+    "label": "Singolo operatore bassa potenza (100 W) tutte le bande",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazioni fuori dal Belgio.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "D",
+    "label": "Multi-operatore tutte le bande",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "tenMinuteRule": true,
+    "notes": "Stazioni fuori dal Belgio. La stazione run resta almeno 10 minuti su una banda dal primo QSO; ammessa una stazione moltiplicatori, solo per moltiplicatori su un'altra banda."
+   },
+   {
+    "id": "E",
+    "label": "Singolo operatore QRP tutte le bande (10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "maxOperatingHours": 18,
+    "notes": "Stazioni fuori dal Belgio; massimo 18 ore di attività.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL"
+   },
+   {
+    "id": "F",
+    "label": "SWL tutte le bande",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "notes": "Stazioni fuori dal Belgio. Log via email a contest@uba.be."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contestupload.uba.be/",
+   "deadlineDays": 3,
+   "format": "cabrillo",
+   "notes": "Entro 83 ore dalla fine (2027: SSB 3 febbraio, CW 3 marzo, 23:59 UTC). Nell'intestazione MODE: e EMAIL:; i belgi anche CATEGORY-TIME (6, 12 o 24-HOURS). SWL via email a contest@uba.be."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -125,5 +125,189 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: progressivo + contea a 4 lettere (stazioni CA), stato/provincia o \"DX\" (fuori CA). 3 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo. Fuori CA si lavorano solo stazioni CA (QSO tra non-CA: 0 punti). Moltiplicatori fuori CA: 58 contee (una volta sola). Stazioni CA: 50 stati (CA con la prima contea) + 13 province, al massimo 58 conteggiati (tetto non modellato); i DX valgono solo punti. Non modellati: mobili che cambiano contea (si rilavorano: qui risultano doppi) e stazioni su confine di contea (registrare un QSO per contea). Nome Cabrillo: nome standard WWROF, il regolamento non lo indica."
+ "notes": "Scambio: progressivo + contea a 4 lettere (stazioni CA), stato/provincia o \"DX\" (fuori CA). 3 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo. Fuori CA si lavorano solo stazioni CA (QSO tra non-CA: 0 punti). Moltiplicatori fuori CA: 58 contee (una volta sola). Stazioni CA: 50 stati (CA con la prima contea) + 13 province, al massimo 58 conteggiati (tetto non modellato); i DX valgono solo punti. Non modellati: mobili che cambiano contea (si rilavorano: qui risultano doppi) e stazioni su confine di contea (registrare un QSO per contea). Nome Cabrillo: nome standard WWROF, il regolamento non lo indica.",
+ "rules": {
+  "source": "Rules: 2026 California QSO Party (CQP), https://cqp.org/Rules.html (aggiornato il 19-07-2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "CQP: i QSO tra stazioni fuori dalla California non contano"
+   }
+  ],
+  "timing": {
+   "durationHours": 30
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "maxOperatingHours": 24,
+    "notes": "Pause di almeno 15 minuti; vietati spotting (RBN, cluster, reti di contea, skimmer), self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
+    "minOffTimeMinutes": 15
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "notes": "Pause di almeno 15 minuti; vietati spotting (RBN, cluster, reti di contea, skimmer), self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
+    "minOffTimeMinutes": 15
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "powerMaxW": 5,
+    "maxOperatingHours": 24,
+    "notes": "Pause di almeno 15 minuti; vietati spotting (RBN, cluster, reti di contea, skimmer), self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
+    "minOffTimeMinutes": 15
+   },
+   {
+    "id": "SOA-HP",
+    "label": "Singolo operatore assistito alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "maxOperatingHours": 24,
+    "notes": "Pause di almeno 15 minuti; spotting ammesso, vietati self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
+    "minOffTimeMinutes": 15
+   },
+   {
+    "id": "SOA-LP",
+    "label": "Singolo operatore assistito bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "notes": "Pause di almeno 15 minuti; spotting ammesso, vietati self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
+    "minOffTimeMinutes": 15
+   },
+   {
+    "id": "SOA-QRP",
+    "label": "Singolo operatore assistito QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "powerMaxW": 5,
+    "maxOperatingHours": 24,
+    "notes": "Pause di almeno 15 minuti; spotting ammesso, vietati self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
+    "minOffTimeMinutes": 15
+   },
+   {
+    "id": "MS-HP",
+    "label": "Multi-operatore un trasmettitore alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "maxOperatingHours": 30,
+    "notes": "L'operatore che trasmette non si cambia prima di 10 minuti dalla sua prima trasmissione (nessun limite ai cambi di banda o modo); almeno due operatori che trasmettono; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "MS-LP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 30,
+    "notes": "L'operatore che trasmette non si cambia prima di 10 minuti dalla sua prima trasmissione (nessun limite ai cambi di banda o modo); almeno due operatori che trasmettono; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "MS-QRP",
+    "label": "Multi-operatore un trasmettitore QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 30,
+    "notes": "L'operatore che trasmette non si cambia prima di 10 minuti dalla sua prima trasmissione (nessun limite ai cambi di banda o modo); almeno due operatori che trasmettono; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "M2-HP",
+    "label": "Multi-operatore due trasmettitori alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "HIGH",
+    "maxOperatingHours": 30,
+    "notes": "I due operatori che trasmettono non si cambiano prima di 10 minuti dalla loro prima trasmissione; almeno due operatori che trasmettono; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "M2-LP",
+    "label": "Multi-operatore due trasmettitori bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 30,
+    "notes": "I due operatori che trasmettono non si cambiano prima di 10 minuti dalla loro prima trasmissione; almeno due operatori che trasmettono; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "M2-QRP",
+    "label": "Multi-operatore due trasmettitori QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 30,
+    "notes": "I due operatori che trasmettono non si cambiano prima di 10 minuti dalla loro prima trasmissione; almeno due operatori che trasmettono; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "MM-HP",
+    "label": "Multi-operatore più trasmettitori alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "maxOperatingHours": 30,
+    "notes": "Almeno tre operatori che trasmettono; nessun limite ai cambi di banda o modo; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "MM-LP",
+    "label": "Multi-operatore più trasmettitori bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 30,
+    "notes": "Almeno tre operatori che trasmettono; nessun limite ai cambi di banda o modo; vietati self-spotting e live streaming."
+   },
+   {
+    "id": "MM-QRP",
+    "label": "Multi-operatore più trasmettitori QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 30,
+    "notes": "Almeno tre operatori che trasmettono; nessun limite ai cambi di banda o modo; vietati self-spotting e live streaming."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://cqp.org/logsubmit-main.html",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Entro le 23:59 UTC del secondo lunedì dopo il contest (2026: 19 ottobre). Solo Cabrillo (niente carta, Excel o ADIF); modulo web preferito, oppure allegato e-mail. Si può reinviare: vale l'ultimo. Stazione entro un cerchio di 500 m."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

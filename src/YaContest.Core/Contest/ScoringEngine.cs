@@ -687,6 +687,8 @@ public sealed class ScoringEngine
     {
         if (Def.Rules?.Segments is not { Count: > 0 } segs || q.FreqKHz <= 0) return null;
         var mode = q.Mode.ToString();
+        var x = Prepare(q);
+        segs = segs.Where(s => s.When == null || Match(s.When, x)).ToList();   // es. segmenti della sola Regione 1
         bool ModeIs(BandSegment s) => s.Mode == null || s.Mode.Equals(mode, StringComparison.OrdinalIgnoreCase)
                                       || s.Mode.Equals("SSB", StringComparison.OrdinalIgnoreCase) && q.Mode is Mode.SSB or Mode.FM or Mode.AM;
         var onBand = segs.Where(s => s.Band.Equals(q.Band, StringComparison.OrdinalIgnoreCase) && ModeIs(s)).ToList();

@@ -54,5 +54,173 @@
   "method": "iaru"
  },
  "score": "sumPoints",
- "logFormat": "edi"
+ "logFormat": "edi",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "rules": {
+  "source": "Regolamenti Contest Alpe Adria VHF 2026 e Alpe Adria UHF-SHF 2026 (ARI-OVSV-HRS-ZRS), https://contest.ari.it/rules/regolamentoalpeadriavhf2026.pdf e https://contest.ari.it/rules/regolamentocontestalpeadriauhf2026.pdf, verificato il 2026-12-20; per il resto vale il regolamento IARU Regione 1",
+  "forbidden": [
+   {
+    "when": {
+     "his": "IT&PM"
+    },
+    "reason": "Alpe Adria: non sono validi i QSO con nominativi italiani /P o /M (usare il nominativo con la call-area, es. IU0XYZ/1)"
+   }
+  ],
+  "timing": {
+   "durationHours": 8
+  },
+  "categories": [
+   {
+    "id": "VHF-A",
+    "label": "VHF cat. A – fisse e portatili, potenza da licenza",
+    "band": "2M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "VHF-B",
+    "label": "VHF cat. B – solo CW, fisse e portatili, potenza da licenza",
+    "band": "2M",
+    "mode": "CW"
+   },
+   {
+    "id": "VHF-C",
+    "label": "VHF cat. C – fisse e portatili, massimo 100 W",
+    "band": "2M",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "VHF-D",
+    "label": "VHF cat. D – portatili QRP (5 W) sopra 1000 m s.l.m.",
+    "power": "QRP",
+    "band": "2M",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Apparati e antenne portatili, alimentazione indipendente dalla rete, niente installazioni preesistenti; montaggio non prima di 24 ore dall'inizio."
+   },
+   {
+    "id": "VHF-YOUNG",
+    "label": "VHF classifica YOUNG (meno di 25 anni)",
+    "band": "2M",
+    "notes": "In aggiunta a una delle categorie A–D; nel file EDI PClub=YOUNG."
+   },
+   {
+    "id": "UHF-A",
+    "label": "UHF-SHF cat. A – 70 cm (432 MHz)",
+    "band": "432",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-B",
+    "label": "UHF-SHF cat. B – 23 cm (1,2 GHz)",
+    "band": "1.2G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-C",
+    "label": "UHF-SHF cat. C – 13 cm (2,3 GHz)",
+    "band": "2.3G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-D",
+    "label": "UHF-SHF cat. D – 9 cm (3,4 GHz), non ammessa in Italia",
+    "band": "3.4G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-E",
+    "label": "UHF-SHF cat. E – 6 cm (5,7 GHz)",
+    "band": "5.7G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-F",
+    "label": "UHF-SHF cat. F – 3 cm (10 GHz)",
+    "band": "10G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-G",
+    "label": "UHF-SHF cat. G – 1,2 cm (24 GHz)",
+    "band": "24G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-H",
+    "label": "UHF-SHF cat. H – 6 mm (47 GHz)",
+    "band": "47G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-I",
+    "label": "UHF-SHF cat. I – 4 mm (76 GHz)",
+    "band": "75G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-J",
+    "label": "UHF-SHF cat. J – 3 mm (120 GHz)",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-K",
+    "label": "UHF-SHF cat. K – 2 mm (136 GHz)",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-L",
+    "label": "UHF-SHF cat. L – 1 mm (248 GHz)",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-YOUNG",
+    "label": "UHF-SHF classifica YOUNG (meno di 25 anni, 70 cm)",
+    "band": "432",
+    "notes": "Nel file EDI PClub=YOUNG."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 144000,
+    "maxKHz": 144399,
+    "forbidden": false,
+    "reason": "Alpe Adria VHF: solo 144,000–144,399 MHz (QRP da 144,350 in su, QRO sotto: raccomandazione)"
+   },
+   {
+    "band": "70cm",
+    "mode": "FM",
+    "minKHz": 430000,
+    "maxKHz": 440000,
+    "forbidden": true,
+    "reason": "Alpe Adria UHF: FM ammessa solo oltre 1 GHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Log EDI (standard IARU) dalla pagina Log-Upload (Altri Contest) entro 8 giorni. Log in ritardo o compilati male = control log. UHF-SHF: se i QSO doppi superano il 3% del totale il log è squalificato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

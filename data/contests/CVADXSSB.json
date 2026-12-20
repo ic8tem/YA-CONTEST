@@ -114,5 +114,315 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo SSB, 160–10 m senza WARC; la stessa stazione si lavora una volta per banda. Scambio: brasiliani RS(T) + sigla dello stato (27 UF, es. 599 SP); gli altri RS(T) + continente (EU per l'Italia); le stazioni militari di qualsiasi paese RS(T) + MIL (scrivi MIL in Stazione › Club e numero socio: vale per i non brasiliani; un militare brasiliano deve correggere lo scambio a mano, il motore gli propone lo stato). Punti: stesso paese 2, stesso continente 3, continenti diversi 4. Moltiplicatori per banda: stati brasiliani + paesi (DXCC; il regolamento non esclude il proprio paese, quindi lo contiamo). Punteggio: punti × (stati + paesi). Chiamata 'CQ CVA', autospot libero. Categorie: SOSB (no QRP), SOAB HP/LP/QRP, SODB (solo 10 e 80 m, LP, da indicare nel LOGCHECKER), RAEB A/B/C (solo brasiliani, SOAB), SOAB MIL, MULTI-ONE, MULTI-ONE-OM (IF/IP, niente remoto), MULTI-TWO (due segnali su bande diverse, trasmettitore in colonna 81), CVA DX Adventure (portatile/outdoor, CATEGORY-STATION: EXPEDITION, foto a organizacao@cvadx.org); overlay ROOKIE, YOUTH, YL (da dichiarare nel SOAPBOX). Penalità: nominativo o scambio sbagliati = QSO perso per chi ha sbagliato; orario diverso di oltre 5 minuti = QSO perso per entrambi (non applicabili dal motore). Log Cabrillo 3.0 (.log/.txt/.cab) solo dal modulo su https://cvadx.org/envio-de-logs/ con e-mail nell'intestazione; i brasiliani mettono la sigla dello stato in LOCATION (gli altri DX). Scadenza: la pagina web dice 23:59 UTC del 5° giorno dopo il modo, il PDF inglese v1.1 dice 7° giorno: invia entro il 5°. Nome CONTEST: del Cabrillo non indicato nel regolamento: CVA-DX-SSB da confermare (N1MM/DXLog, obbligatori aggiornati)."
+ "notes": "Solo SSB, 160–10 m senza WARC; la stessa stazione si lavora una volta per banda. Scambio: brasiliani RS(T) + sigla dello stato (27 UF, es. 599 SP); gli altri RS(T) + continente (EU per l'Italia); le stazioni militari di qualsiasi paese RS(T) + MIL (scrivi MIL in Stazione › Club e numero socio: vale per i non brasiliani; un militare brasiliano deve correggere lo scambio a mano, il motore gli propone lo stato). Punti: stesso paese 2, stesso continente 3, continenti diversi 4. Moltiplicatori per banda: stati brasiliani + paesi (DXCC; il regolamento non esclude il proprio paese, quindi lo contiamo). Punteggio: punti × (stati + paesi). Chiamata 'CQ CVA', autospot libero. Categorie: SOSB (no QRP), SOAB HP/LP/QRP, SODB (solo 10 e 80 m, LP, da indicare nel LOGCHECKER), RAEB A/B/C (solo brasiliani, SOAB), SOAB MIL, MULTI-ONE, MULTI-ONE-OM (IF/IP, niente remoto), MULTI-TWO (due segnali su bande diverse, trasmettitore in colonna 81), CVA DX Adventure (portatile/outdoor, CATEGORY-STATION: EXPEDITION, foto a organizacao@cvadx.org); overlay ROOKIE, YOUTH, YL (da dichiarare nel SOAPBOX). Penalità: nominativo o scambio sbagliati = QSO perso per chi ha sbagliato; orario diverso di oltre 5 minuti = QSO perso per entrambi (non applicabili dal motore). Log Cabrillo 3.0 (.log/.txt/.cab) solo dal modulo su https://cvadx.org/envio-de-logs/ con e-mail nell'intestazione; i brasiliani mettono la sigla dello stato in LOCATION (gli altri DX). Scadenza: la pagina web dice 23:59 UTC del 5° giorno dopo il modo, il PDF inglese v1.1 dice 7° giorno: invia entro il 5°. Nome CONTEST: del Cabrillo non indicato nel regolamento: CVA-DX-SSB da confermare (N1MM/DXLog, obbligatori aggiornati).",
+ "rules": {
+  "source": "Regulamento do 67º Concurso Verde e Amarelo (CVA DX HF Contest 2026, aggiornamento 03-08-2026), https://cvadx.org/regulamento/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 27
+  },
+  "categories": [
+   {
+    "id": "SOSB-160M-HP",
+    "label": "Singolo operatore monobanda 160 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-80M-HP",
+    "label": "Singolo operatore monobanda 80 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-40M-HP",
+    "label": "Singolo operatore monobanda 40 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-20M-HP",
+    "label": "Singolo operatore monobanda 20 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-15M-HP",
+    "label": "Singolo operatore monobanda 15 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-10M-HP",
+    "label": "Singolo operatore monobanda 10 m alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-160M-LP",
+    "label": "Singolo operatore monobanda 160 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-80M-LP",
+    "label": "Singolo operatore monobanda 80 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-40M-LP",
+    "label": "Singolo operatore monobanda 40 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "40M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-20M-LP",
+    "label": "Singolo operatore monobanda 20 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "20M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-15M-LP",
+    "label": "Singolo operatore monobanda 15 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "15M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOSB-10M-LP",
+    "label": "Singolo operatore monobanda 10 m bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "10M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Niente QRP in monobanda."
+   },
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SODB",
+    "label": "Singolo operatore due bande (10 e 80 m) bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Solo 10 e 80 m; la categoria va indicata nel LOGCHECKER."
+   },
+   {
+    "id": "RAEB",
+    "label": "RAEB classi A, B, C (solo brasiliani)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Solo brasiliani nella lista CRAEC; operano come SOAB; categoria nel SOAPBOX (RAEB-A, RAEB-B, RAEB-C)."
+   },
+   {
+    "id": "SOAB-MIL-HP",
+    "label": "Singolo operatore tutte le bande militare alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Militari di qualsiasi paese (in servizio, riserva, congedo); passano RS(T) + MIL. Niente QRP."
+   },
+   {
+    "id": "SOAB-MIL-LP",
+    "label": "Singolo operatore tutte le bande militare bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Militari di qualsiasi paese (in servizio, riserva, congedo); passano RS(T) + MIL. Niente QRP."
+   },
+   {
+    "id": "MULTI-ONE",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Un solo segnale; obbligatoria (non esclusiva) per le associazioni con nominativo proprio."
+   },
+   {
+    "id": "MULTI-ONE-OM-IF",
+    "label": "Multi-operatore un trasmettitore, stazione militare fissa (OM IF)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Dentro un'organizzazione militare di qualsiasi paese; vietato l'esercizio remoto; un solo segnale."
+   },
+   {
+    "id": "MULTI-ONE-OM-IP",
+    "label": "Multi-operatore un trasmettitore, stazione militare provvisoria (OM IP)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Dentro un'organizzazione militare di qualsiasi paese; vietato l'esercizio remoto; un solo segnale."
+   },
+   {
+    "id": "MULTI-TWO",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Al massimo due segnali, su bande diverse; trasmettitore di ogni QSO nella colonna 81 del Cabrillo."
+   },
+   {
+    "id": "ADV-SO-LP",
+    "label": "CVA DX Adventure singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Stazione temporanea all'aperto (parchi, spiagge, montagne, isole…); CATEGORY-STATION: EXPEDITION; foto di stazione, antenne e luogo a organizacao@cvadx.org."
+   },
+   {
+    "id": "ADV-SO-QRP",
+    "label": "CVA DX Adventure singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Stazione temporanea all'aperto (parchi, spiagge, montagne, isole…); CATEGORY-STATION: EXPEDITION; foto di stazione, antenne e luogo a organizacao@cvadx.org."
+   },
+   {
+    "id": "ADV-MULTI-LP",
+    "label": "CVA DX Adventure multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Stazione temporanea all'aperto (parchi, spiagge, montagne, isole…); CATEGORY-STATION: EXPEDITION; foto di stazione, antenne e luogo a organizacao@cvadx.org."
+   },
+   {
+    "id": "OVL-ROOKIE",
+    "label": "Overlay Rookie (singolo operatore, 100 W)",
+    "operator": "SINGLE-OP",
+    "overlay": "ROOKIE",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Licenza da 3 anni o meno e mai partecipato al CVA; nel SOAPBOX data della prima licenza (AAAA-MM-GG) e dichiarazione di prima partecipazione."
+   },
+   {
+    "id": "OVL-YOUTH",
+    "label": "Overlay Teen/Youth (fino a 17 anni, 100 W)",
+    "operator": "SINGLE-OP",
+    "overlay": "YOUTH",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Data di nascita (AAAA-MM-GG) nel SOAPBOX."
+   },
+   {
+    "id": "OVL-YL",
+    "label": "Overlay YL (alta o bassa potenza, no QRP)",
+    "overlay": "YL",
+    "mode": "SSB",
+    "notes": "Qualsiasi categoria; nel SOAPBOX YL-A, YL-B, YL-C (brasiliane) o YL-DX."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://cvadx.org/envio-de-logs",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Entro le 23:59 UTC del 5° giorno dopo il modo (la pagina web; il PDF inglese v1.1 dice 7 giorni). Cabrillo 3.0 con l'e-mail del mittente nell'intestazione; i brasiliani mettono lo stato in LOCATION. Penalità: nominativo o scambio sbagliati = QSO perso per chi ha sbagliato; orari diversi di oltre 5 minuti = QSO perso per entrambi."
+  }
+ }
 }

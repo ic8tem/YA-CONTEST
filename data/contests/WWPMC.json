@@ -90,5 +90,194 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti; sono stazioni PMC quelle che abitano entro 50 km dal centro di una Peace Messenger City, i soci di club con sede entro 50 km da una PMC, o chi trasmette in portatile da una PMC (in Italia: ASI Assisi, COM Como, FIR Firenze, MZO Marzabotto, MIL Milano, RAV Ravenna, ROM Roma; elenco completo ww_pmc). Se sei una stazione PMC scrivi la sigla di 3 lettere in Stazione › Club e numero socio: verrà inviata al posto della zona CQ. Scambio: stazioni non PMC RS(T) + zona CQ, stazioni PMC RS(T) + sigla PMC. Punti: non PMC–non PMC 5 a testa; PMC–non PMC: 5 alla PMC, 25 alla non PMC; PMC–PMC di sigle diverse 10 a testa; PMC–PMC con la stessa sigla 5 a testa (il programma conta 10 anche in questo caso: correggi a mano o lascia fare al log checker). Moltiplicatori: sigle PMC per banda e per modo (CW e SSB separati). Punteggio = somma dei punti × moltiplicatori. 160–10 m, CW e SSB (frequenze consigliate nel regolamento). Categorie PMC e NONPMC: single-op HP (1500 W), LP (100 W) CW/SSB/MIX, QRP (5 W) solo MIX; multi-op solo MIX HP. Self-spot ammesso solo in SSB. Log Cabrillo entro 7 giorni su https://www.vhfmanager.net/modules/log_reception.php?ContestID=471."
+ "notes": "Tutti lavorano tutti; sono stazioni PMC quelle che abitano entro 50 km dal centro di una Peace Messenger City, i soci di club con sede entro 50 km da una PMC, o chi trasmette in portatile da una PMC (in Italia: ASI Assisi, COM Como, FIR Firenze, MZO Marzabotto, MIL Milano, RAV Ravenna, ROM Roma; elenco completo ww_pmc). Se sei una stazione PMC scrivi la sigla di 3 lettere in Stazione › Club e numero socio: verrà inviata al posto della zona CQ. Scambio: stazioni non PMC RS(T) + zona CQ, stazioni PMC RS(T) + sigla PMC. Punti: non PMC–non PMC 5 a testa; PMC–non PMC: 5 alla PMC, 25 alla non PMC; PMC–PMC di sigle diverse 10 a testa; PMC–PMC con la stessa sigla 5 a testa (il programma conta 10 anche in questo caso: correggi a mano o lascia fare al log checker). Moltiplicatori: sigle PMC per banda e per modo (CW e SSB separati). Punteggio = somma dei punti × moltiplicatori. 160–10 m, CW e SSB (frequenze consigliate nel regolamento). Categorie PMC e NONPMC: single-op HP (1500 W), LP (100 W) CW/SSB/MIX, QRP (5 W) solo MIX; multi-op solo MIX HP. Self-spot ammesso solo in SSB. Log Cabrillo entro 7 giorni su https://www.vhfmanager.net/modules/log_reception.php?ContestID=471.",
+ "rules": {
+  "source": "WW PMC contest rules (S59DCD, novembre 2015, tuttora pubblicato), https://www.s59dcd.si/index.php/sl/ww-pmc/ww-pmc-contest-rules, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "PMC-SO-HP-CW",
+    "label": "Stazione pmc, singolo operatore alta potenza (1500 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-SO-HP-SSB",
+    "label": "Stazione pmc, singolo operatore alta potenza (1500 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-SO-HP-MIX",
+    "label": "Stazione pmc, singolo operatore alta potenza (1500 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-SO-LP-CW",
+    "label": "Stazione pmc, singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-SO-LP-SSB",
+    "label": "Stazione pmc, singolo operatore bassa potenza (100 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-SO-LP-MIX",
+    "label": "Stazione pmc, singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-SO-QRP-MIX",
+    "label": "Stazione pmc, singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "PMC-MO",
+    "label": "Stazione pmc, multi-operatore (alta potenza, misto)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Qualsiasi numero di operatori; un solo segnale per banda alla volta."
+   },
+   {
+    "id": "NONPMC-SO-HP-CW",
+    "label": "Stazione non pmc, singolo operatore alta potenza (1500 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-SO-HP-SSB",
+    "label": "Stazione non pmc, singolo operatore alta potenza (1500 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-SO-HP-MIX",
+    "label": "Stazione non pmc, singolo operatore alta potenza (1500 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-SO-LP-CW",
+    "label": "Stazione non pmc, singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-SO-LP-SSB",
+    "label": "Stazione non pmc, singolo operatore bassa potenza (100 W), SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-SO-LP-MIX",
+    "label": "Stazione non pmc, singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-SO-QRP-MIX",
+    "label": "Stazione non pmc, singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta; nessun limite di tempo o di cambi di banda; cluster, skimmer e decoder CW ammessi."
+   },
+   {
+    "id": "NONPMC-MO",
+    "label": "Stazione non pmc, multi-operatore (alta potenza, misto)",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Qualsiasi numero di operatori; un solo segnale per banda alla volta."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.vhfmanager.net/modules/log_reception.php?ContestID=471",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo dal link di caricamento entro 7 giorni dalla fine."
+  }
+ }
 }

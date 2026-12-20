@@ -134,5 +134,92 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Le stazioni sulle isole USA lavorano tutti; le altre (anche i DX) solo le stazioni sulle isole. Scambio: RST e QTH: stato (o locatore in digitale, da convertire nello stato), numero USI dell'isola (es. WI087L), oppure DX. Nel programma il numero USI ricevuto va nel suo campo e lo stato nel campo Stato; se operi da un'isola USA metti il tuo numero USI nel campo IOTA dei dati della stazione. Punti: 5 per un QSO con un'isola, altrimenti 2 in CW, 2 in digitale, 1 in fonia; stessa stazione una volta per banda e modo. Moltiplicatori, una volta per modo indipendentemente dalla banda: stati e isole USI (un'isola vale due: lo stato e l'isola; territori e protettorati contano come isole); DX non è moltiplicatore. Punteggio = punti × moltiplicatori. Log Cabrillo (accettati anche CSV, testo, ADIF) con il modulo di iscrizione a ns4j@usislands.org entro la fine di settembre; il regolamento non indica il nome Cabrillo (\"USI-QSO-PARTY\" è un'ipotesi)."
+ "notes": "Le stazioni sulle isole USA lavorano tutti; le altre (anche i DX) solo le stazioni sulle isole. Scambio: RST e QTH: stato (o locatore in digitale, da convertire nello stato), numero USI dell'isola (es. WI087L), oppure DX. Nel programma il numero USI ricevuto va nel suo campo e lo stato nel campo Stato; se operi da un'isola USA metti il tuo numero USI nel campo IOTA dei dati della stazione. Punti: 5 per un QSO con un'isola, altrimenti 2 in CW, 2 in digitale, 1 in fonia; stessa stazione una volta per banda e modo. Moltiplicatori, una volta per modo indipendentemente dalla banda: stati e isole USI (un'isola vale due: lo stato e l'isola; territori e protettorati contano come isole); DX non è moltiplicatore. Punteggio = punti × moltiplicatori. Log Cabrillo (accettati anche CSV, testo, ADIF) con il modulo di iscrizione a ns4j@usislands.org entro la fine di settembre; il regolamento non indica il nome Cabrillo (\"USI-QSO-PARTY\" è un'ipotesi).",
+ "rules": {
+  "source": "U.S. Islands QSO Party Rules 2026 (pagina aggiornata il 2026-01-01), https://usislands.org/qso-party-rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!ISLAND",
+     "his": "!ISLAND"
+    },
+    "reason": "US Islands QSO Party: le stazioni non su isole USA lavorano solo le stazioni sulle isole"
+   }
+  ],
+  "timing": {
+   "durationHours": 15
+  },
+  "categories": [
+   {
+    "id": "ISLAND-FIXED-QRP",
+    "label": "Isola fissa, QRP (5 W o meno)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Stazione fissa di residenti su un'isola USA (anche Hawaii, territori e protettorati); singolo o multi-operatore. Un solo trasmettitore; tutte le partecipazioni sono in modo misto.",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "ISLAND-FIXED-QRO",
+    "label": "Isola fissa, QRO (oltre 5 W)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Stazione fissa di residenti su un'isola USA (anche Hawaii, territori e protettorati); singolo o multi-operatore. Un solo trasmettitore; tutte le partecipazioni sono in modo misto."
+   },
+   {
+    "id": "ISLAND-EXPEDITION-QRP",
+    "label": "Spedizione su isola, QRP (5 W o meno)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Tutta l'attrezzatura portata su una sola isola; stazione montata e smontata entro 30 giorni; singolo o multi-operatore. Un solo trasmettitore; tutte le partecipazioni sono in modo misto.",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "ISLAND-EXPEDITION-QRO",
+    "label": "Spedizione su isola, QRO (oltre 5 W)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Tutta l'attrezzatura portata su una sola isola; stazione montata e smontata entro 30 giorni; singolo o multi-operatore. Un solo trasmettitore; tutte le partecipazioni sono in modo misto."
+   },
+   {
+    "id": "ISLAND-ROVER-QRP",
+    "label": "Rover tra isole, QRP (5 W o meno)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Portatile o mobile su più isole con un solo trasmettitore: un log per isola più il riepilogo dei punteggi sommati. Un solo trasmettitore; tutte le partecipazioni sono in modo misto.",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "ISLAND-ROVER-QRO",
+    "label": "Rover tra isole, QRO (oltre 5 W)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Portatile o mobile su più isole con un solo trasmettitore: un log per isola più il riepilogo dei punteggi sommati. Un solo trasmettitore; tutte le partecipazioni sono in modo misto."
+   },
+   {
+    "id": "NON-ISLAND-QRP",
+    "label": "Non isola, QRP (5 W o meno)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Stazioni fisse, portatili o mobili nei 49 stati USA (non Hawaii) e DX: lavorano solo le stazioni sulle isole USA. Un solo trasmettitore; tutte le partecipazioni sono in modo misto.",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "NON-ISLAND-QRO",
+    "label": "Non isola, QRO (oltre 5 W)",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Stazioni fisse, portatili o mobili nei 49 stati USA (non Hawaii) e DX: lavorano solo le stazioni sulle isole USA. Un solo trasmettitore; tutte le partecipazioni sono in modo misto."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "ns4j@usislands.org",
+   "format": "cabrillo",
+   "notes": "Con il modulo ufficiale di iscrizione e punteggio, entro l'ultimo giorno di settembre. Cabrillo richiesto (accettati CSV, testo, ADIF); email valida, classe di potenza e categoria, numeri e nomi delle isole, nominativi degli operatori multi-op, indirizzo postale. I locatori dei QSO digitali vanno convertiti in stato."
+  }
+ }
 }

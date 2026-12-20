@@ -89,5 +89,77 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Contest tra i paesi nordici e baltici (ES, JW, JX, LA, LY, OH, OH0, OJ0, OX, OY, OZ, SM, TF, YL): una stazione italiana non partecipa e i QSO con stazioni di altri paesi non valgono. La parte CW è un contest separato (log e progressivi distinti da quelli dell'altra parte); esiste anche una classifica MIXED. Solo 80 e 40 m, in contemporanea; i QSO fuori dai limiti di frequenza valgono 0. Scambio: RS(T) + progressivo da 001 + sigla di 2 lettere della regione (fylke/län/maakond...) dove si trova la stazione (elenco nrau_regions; scrivila in Stazione › Provincia). Ogni stazione una volta per banda. Punti: 2 per QSO corretto (1 se lo scambio ricevuto è errato: lo decide il log checker); stazioni senza log valgono solo se compaiono in almeno 10 log. Moltiplicatori: regioni per banda. Punteggio = punti × moltiplicatori delle due bande. Categorie A single-op HP, B single-op LP (max 100 W), C multi-op. Log Cabrillo sul sito nraubaltic.eu entro 7 giorni, separati per CW e SSB; lasciare i doppi nel log. Gara anche tra nazioni (somma di tutti i punteggi CW e SSB del paese)."
+ "notes": "Contest tra i paesi nordici e baltici (ES, JW, JX, LA, LY, OH, OH0, OJ0, OX, OY, OZ, SM, TF, YL): una stazione italiana non partecipa e i QSO con stazioni di altri paesi non valgono. La parte CW è un contest separato (log e progressivi distinti da quelli dell'altra parte); esiste anche una classifica MIXED. Solo 80 e 40 m, in contemporanea; i QSO fuori dai limiti di frequenza valgono 0. Scambio: RS(T) + progressivo da 001 + sigla di 2 lettere della regione (fylke/län/maakond...) dove si trova la stazione (elenco nrau_regions; scrivila in Stazione › Provincia). Ogni stazione una volta per banda. Punti: 2 per QSO corretto (1 se lo scambio ricevuto è errato: lo decide il log checker); stazioni senza log valgono solo se compaiono in almeno 10 log. Moltiplicatori: regioni per banda. Punteggio = punti × moltiplicatori delle due bande. Categorie A single-op HP, B single-op LP (max 100 W), C multi-op. Log Cabrillo sul sito nraubaltic.eu entro 7 giorni, separati per CW e SSB; lasciare i doppi nel log. Gara anche tra nazioni (somma di tutti i punteggi CW e SSB del paese).",
+ "rules": {
+  "source": "https://www.nraubaltic.eu/rules (regolamento in vigore, edizione 2027), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!NB"
+    },
+    "reason": "NRAU-Baltic: contest riservato alle stazioni di ES, JW, JX, LA, LY, OH, OH0, OJ0, OX, OY, OZ, SM, TF, YL"
+   },
+   {
+    "when": {
+     "his": "!NB"
+    },
+    "reason": "NRAU-Baltic: valgono solo i QSO con stazioni dei paesi nordici e baltici"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A – Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW"
+   },
+   {
+    "id": "B",
+    "label": "B – Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "C",
+    "label": "C – Multi-operatore",
+    "operator": "MULTI-OP",
+    "mode": "CW",
+    "notes": "Possono usare progressivi separati per banda."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "NRAU-Baltic CW: 80 m solo 3510–3560 kHz (fuori 0 punti)"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7010,
+    "maxKHz": 7060,
+    "forbidden": false,
+    "reason": "NRAU-Baltic CW: 40 m solo 7010–7060 kHz (fuori 0 punti)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.nraubaltic.eu",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Il regolamento non indica dove inviare il log (sito nraubaltic.eu). Log Cabrillo separati per CW e SSB (progressivi distinti), solo elettronici; lasciare nel log tutti i QSO, doppi compresi. Nel modello del regolamento la categoria si scrive come \"CATEGORY: A - Single Operator HP\"."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

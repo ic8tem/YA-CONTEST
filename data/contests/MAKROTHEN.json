@@ -41,5 +41,112 @@
  },
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Scambio: solo il quadrato a 4 caratteri (niente RST obbligatorio), sempre lo stesso; non riempire i locatori da banche dati (log con locatori a 6 caratteri rifiutati). Punti: km tra i centri dei quadrati (sfera di raggio 6378,16 km) troncati; 40 m × 1,5 e 80 m × 2, troncati di nuovo; stesso quadrato 100 punti su qualsiasi banda senza fattore. Nessun moltiplicatore: punteggio = somma dei punti. Stessa stazione una volta per banda (non togliere i doppi dal log). Cabrillo: CONTEST: MAKROTHEN-RTTY, RST facoltativo; QSO entro le finestre orarie e con orologio esatto (±2 min)."
+ "notes": "Scambio: solo il quadrato a 4 caratteri (niente RST obbligatorio), sempre lo stesso; non riempire i locatori da banche dati (log con locatori a 6 caratteri rifiutati). Punti: km tra i centri dei quadrati (sfera di raggio 6378,16 km) troncati; 40 m × 1,5 e 80 m × 2, troncati di nuovo; stesso quadrato 100 punti su qualsiasi banda senza fattore. Nessun moltiplicatore: punteggio = somma dei punti. Stessa stazione una volta per banda (non togliere i doppi dal log). Cabrillo: CONTEST: MAKROTHEN-RTTY, RST facoltativo; QSO entro le finestre orarie e con orologio esatto (±2 min).",
+ "rules": {
+  "source": "https://www.pl259.org/makrothen/makrothen-rules/ (regolamento per l'edizione 2027) + pagina Log Template, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 40,
+   "maxOperatingHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO1-LP",
+    "label": "Singolo operatore, un ricetrasmettitore, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO1-HP",
+    "label": "Singolo operatore, un ricetrasmettitore, alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "SOM-LP",
+    "label": "Singolo operatore, più ricetrasmettitori, bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "SOAPBOX: 'SO/Multi'. Un solo segnale e una sola stazione in run per banda; vietati CQ alternati sulla stessa banda."
+   },
+   {
+    "id": "SOM-HP",
+    "label": "Singolo operatore, più ricetrasmettitori, alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "notes": "SOAPBOX: 'SO/Multi'. Un solo segnale e una sola stazione in run per banda; vietati CQ alternati sulla stessa banda."
+   },
+   {
+    "id": "MO1-LP",
+    "label": "Multi-operatore, un ricetrasmettitore, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "SOAPBOX: 'MO/Single'."
+   },
+   {
+    "id": "MO1-HP",
+    "label": "Multi-operatore, un ricetrasmettitore, alta potenza (1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "notes": "SOAPBOX: 'MO/Single'."
+   },
+   {
+    "id": "MOM-LP",
+    "label": "Multi-operatore, più ricetrasmettitori, bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "SOAPBOX: 'MO/Multi'. Un solo segnale e una sola stazione in run per banda."
+   },
+   {
+    "id": "MOM-HP",
+    "label": "Multi-operatore, più ricetrasmettitori, alta potenza (1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 1500,
+    "notes": "SOAPBOX: 'MO/Multi'. Un solo segnale e una sola stazione in run per banda."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.pl259.org/makrothen/log-submission/",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo (CONTEST: MAKROTHEN-RTTY), un log unico per i tre periodi (sab 00-08, sab 16-24, dom 08-16 UTC); 2027: entro il 20 ottobre 23:59 UTC. Non togliere i doppi. Orologio esatto: errori oltre ±2 minuti = checklog. Locatori ricevuti a 6 caratteri = log rifiutato. Ogni azione (QSY, chiamata, registrazione) deve partire da un operatore umano."
+  }
+ }
 }

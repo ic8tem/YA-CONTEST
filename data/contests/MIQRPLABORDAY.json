@@ -98,5 +98,18 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Sprint QRP in CW sulle frequenze QRP (niente WARC). Scambio: RST, stato/provincia/paese e numero socio MI-QRP (i soci) o potenza (gli altri): metti numero o potenza in \"Club e numero socio\". Stessa stazione una volta per banda; punti: 5 con un socio (numero ricevuto), 2 con un non socio W o VE, 4 con un non socio DX. Moltiplicatori: stati, province e paesi diversi per banda. Bonus 25 punti per banda lavorando WQ8RP, aggiunti dopo la moltiplicazione. Il regolamento scrive \"QSO (per banda) × SPC (per banda) + bonus\": il programma moltiplica i punti totali per i moltiplicatori totali; se si intende la somma dei prodotti banda per banda, il punteggio è più basso. Log Cabrillo (il regolamento consiglia di usare il formato QRP ARCI e correggere l'intestazione: nessun nome Cabrillo ufficiale) per email a N8LJ entro 14 giorni."
+ "notes": "Sprint QRP in CW sulle frequenze QRP (niente WARC). Scambio: RST, stato/provincia/paese e numero socio MI-QRP (i soci) o potenza (gli altri): metti numero o potenza in \"Club e numero socio\". Stessa stazione una volta per banda; punti: 5 con un socio (numero ricevuto), 2 con un non socio W o VE, 4 con un non socio DX. Moltiplicatori: stati, province e paesi diversi per banda. Bonus 25 punti per banda lavorando WQ8RP, aggiunti dopo la moltiplicazione. Il regolamento scrive \"QSO (per banda) × SPC (per banda) + bonus\": il programma moltiplica i punti totali per i moltiplicatori totali; se si intende la somma dei prodotti banda per banda, il punteggio è più basso. Log Cabrillo (il regolamento consiglia di usare il formato QRP ARCI e correggere l'intestazione: nessun nome Cabrillo ufficiale) per email a N8LJ entro 14 giorni.",
+ "rules": {
+  "source": "https://miqrp.squarespace.com/contest (MI QRP Labor Day Sprint, regolamento in vigore), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "submission": {
+   "method": "email",
+   "address": "n8lj@arrl.net",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo (preferito) come allegato a Lee Dziekan N8LJ; intestazione corretta per l'evento MI QRP (con N1MM si usa il contest QRPARCI e si modifica l'intestazione) con nome, nominativo, indirizzo, descrizione dell'apparato e potenza. Frequenze QRP consigliate, niente WARC."
+  }
+ }
 }

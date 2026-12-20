@@ -108,5 +108,104 @@
    }
   }
  ],
- "notes": "Moltiplicatori: 48 stati USA contigui + DC, 14 province VE (VO1, VO2, NB, NS, PEI, VE2–VE8, VY1, VY0), paesi DXCC e WAE (KL7 e KH6 contano come paesi). Le zone CQ non sono moltiplicatori. Le stazioni /MM valgono 5 punti e nessun moltiplicatore. Cabrillo: LOCATION = DX fuori da USA/Canada."
+ "notes": "Moltiplicatori: 48 stati USA contigui + DC, 14 province VE (VO1, VO2, NB, NS, PEI, VE2–VE8, VY1, VY0), paesi DXCC e WAE (KL7 e KH6 contano come paesi). Le zone CQ non sono moltiplicatori. Le stazioni /MM valgono 5 punti e nessun moltiplicatore. Cabrillo: LOCATION = DX fuori da USA/Canada.",
+ "rules": {
+  "source": "The 2026 CQ World Wide 160-Meter Contest, https://cq160.com/rules.htm, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48,
+   "maxOperatingHours": 30,
+   "minOffTimeMinutes": 30
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "(A) Singolo operatore alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Nessuna assistenza per trovare QSO (cluster, skimmer, RBN, decoder CW). Nessun ricevitore fuori dalla sede principale. Un solo segnale trasmesso alla volta; una sola frequenza di CQ (niente flip-flop); vietati chat room e self-spotting."
+   },
+   {
+    "id": "SO-LP",
+    "label": "(B) Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Come (A) ma massimo 100 W. Un solo segnale trasmesso alla volta; una sola frequenza di CQ (niente flip-flop); vietati chat room e self-spotting."
+   },
+   {
+    "id": "QRP",
+    "label": "(C) QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Come (A) ma massimo 5 W; tutti i QRP possono usare l'assistenza. Un solo segnale trasmesso alla volta; una sola frequenza di CQ (niente flip-flop); vietati chat room e self-spotting."
+   },
+   {
+    "id": "SOA-HP",
+    "label": "(D) Singolo operatore assistito alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Assistenza ammessa; ammesso un solo ricevitore remoto (anche WebSDR) entro 100 km dal trasmettitore. Un solo segnale trasmesso alla volta; una sola frequenza di CQ (niente flip-flop); vietati chat room e self-spotting."
+   },
+   {
+    "id": "SOA-LP",
+    "label": "(E) Singolo operatore assistito bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "LOW",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Come (D) ma massimo 100 W. Un solo segnale trasmesso alla volta; una sola frequenza di CQ (niente flip-flop); vietati chat room e self-spotting."
+   },
+   {
+    "id": "MULTI",
+    "label": "(F) Multi-operatore, solo alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 40,
+    "minOffTimeMinutes": 30,
+    "notes": "Regole del singolo operatore assistito, ma senza ricevitori remoti; massimo 40 ore. Un solo segnale trasmesso alla volta; una sola frequenza di CQ (niente flip-flop); vietati chat room e self-spotting."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://cq160.com/logcheck/",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Entro 5 giorni dalla fine (2026: CW 30 gennaio, SSB 6 marzo, 22:00Z). Chi concorre per i premi deve registrare le frequenze esatte. Banda: 1810–2000 kHz in Regione ITU 1, 1800–2000 kHz nelle Regioni 2 e 3."
+  },
+  "segments": [
+   {
+    "band": "160",
+    "minKHz": 1800,
+    "maxKHz": 1810,
+    "forbidden": true,
+    "reason": "CQ 160: in Regione ITU 1 la banda del contest è 1810–2000 kHz"
+   }
+  ]
+ }
 }

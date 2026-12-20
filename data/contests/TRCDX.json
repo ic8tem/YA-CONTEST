@@ -84,5 +84,198 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Versione per i NON soci TRC (i soci usano la definizione 'soci TRC'). Scambio: RS(T) + progressivo; i soci TRC aggiungono TRC attaccato al numero (599 001TRC): scrivi il numero ricevuto così com'è (es. 012TRC). Punti: QSO con stazione TRC 10 (tra soci TRC 1); altro continente 2; stesso continente (anche stesso paese) 1. Ogni stazione una volta in CW e una in SSB su ogni banda. Moltiplicatori per banda e modo: paesi DXCC, più i paesi DXCC dei soci TRC lavorati (moltiplicatore separato). Punteggio: punti × (DXCC + DXCC TRC). Log Cabrillo su trcdx.org/upload-logs entro 7 giorni."
+ "notes": "Versione per i NON soci TRC (i soci usano la definizione 'soci TRC'). Scambio: RS(T) + progressivo; i soci TRC aggiungono TRC attaccato al numero (599 001TRC): scrivi il numero ricevuto così com'è (es. 012TRC). Punti: QSO con stazione TRC 10 (tra soci TRC 1); altro continente 2; stesso continente (anche stesso paese) 1. Ogni stazione una volta in CW e una in SSB su ogni banda. Moltiplicatori per banda e modo: paesi DXCC, più i paesi DXCC dei soci TRC lavorati (moltiplicatore separato). Punteggio: punti × (DXCC + DXCC TRC). Log Cabrillo su trcdx.org/upload-logs entro 7 giorni.",
+ "rules": {
+  "source": "TRC DX Contest Rules 2026 (Thracian Rose Club), https://trcdx.org/rules-trc-dx/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 36,
+   "maxOperatingHours": 24,
+   "minOffTimeMinutes": 60
+  },
+  "categories": [
+   {
+    "id": "SO/AB/MIX/HP",
+    "label": "Singolo operatore tutte le bande misto alta potenza",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/MIX/LP",
+    "label": "Singolo operatore tutte le bande misto bassa potenza (100 W)",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/CW/HP",
+    "label": "Singolo operatore tutte le bande CW alta potenza",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/CW/LP",
+    "label": "Singolo operatore tutte le bande CW bassa potenza (100 W)",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/SSB/HP",
+    "label": "Singolo operatore tutte le bande SSB alta potenza",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/SSB/LP",
+    "label": "Singolo operatore tutte le bande SSB bassa potenza (100 W)",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/TB/MIX/HP",
+    "label": "Singolo operatore tre bande misto alta potenza",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Si può operare su una, due o tre bande a scelta.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/TB/MIX/LP",
+    "label": "Singolo operatore tre bande misto bassa potenza (100 W)",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Si può operare su una, due o tre bande a scelta.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/10",
+    "label": "Singolo operatore monobanda 10 m misto",
+    "band": "10M",
+    "mode": "MIXED",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/15",
+    "label": "Singolo operatore monobanda 15 m misto",
+    "band": "15M",
+    "mode": "MIXED",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/20",
+    "label": "Singolo operatore monobanda 20 m misto",
+    "band": "20M",
+    "mode": "MIXED",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/40",
+    "label": "Singolo operatore monobanda 40 m misto",
+    "band": "40M",
+    "mode": "MIXED",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/80",
+    "label": "Singolo operatore monobanda 80 m misto",
+    "band": "80M",
+    "mode": "MIXED",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/160",
+    "label": "Singolo operatore monobanda 160 m misto",
+    "band": "160M",
+    "mode": "MIXED",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "MO/ST/AB/MIX",
+    "label": "Multi-operatore un trasmettitore tutte le bande misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Le stazioni multi-operatore possono operare per tutte le 36 ore; un solo segnale alla volta."
+   },
+   {
+    "id": "SO/AB/MIX/QRP",
+    "label": "Singolo operatore tutte le bande misto QRP (5 W)",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://trcdx.org/upload-logs/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro 7 giorni dalla fine (2026: 11 ottobre 23:59 UTC). In caso di problemi: logs-trcdxc@trcdx.org con il nominativo nell'oggetto. Nome file nominativo.log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

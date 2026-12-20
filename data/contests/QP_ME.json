@@ -127,5 +127,80 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea a 3 lettere (ME), stato/provincia (W/VE), \"DX\". Tutti lavorano tutti: 2 punti per i QSO con stazioni del Maine, 1 punto per gli altri (anche tra stazioni fuori ME e tra DX); ogni stazione una volta per banda e modo (CW e fonia). Moltiplicatori uguali per tutti, una volta per modo su ogni banda: 16 contee + 50 stati (qui il Maine con la prima contea, DA VERIFICARE; DC e MD sono un solo moltiplicatore: inviare MD) + 14 province (Terranova NF e Labrador LB separate, non NL) + DXCC. Non modellati: mobili che cambiano contea (si rilavorano), linee di contea (due QSO), divieto di CW nei segmenti fonia e viceversa. Log Cabrillo (obbligatorio da 10 QSO) a maineqsoparty@gmail.com entro il 12 ottobre 2026. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: rapporto + contea a 3 lettere (ME), stato/provincia (W/VE), \"DX\". Tutti lavorano tutti: 2 punti per i QSO con stazioni del Maine, 1 punto per gli altri (anche tra stazioni fuori ME e tra DX); ogni stazione una volta per banda e modo (CW e fonia). Moltiplicatori uguali per tutti, una volta per modo su ogni banda: 16 contee + 50 stati (qui il Maine con la prima contea, DA VERIFICARE; DC e MD sono un solo moltiplicatore: inviare MD) + 14 province (Terranova NF e Labrador LB separate, non NL) + DXCC. Non modellati: mobili che cambiano contea (si rilavorano), linee di contea (due QSO), divieto di CW nei segmenti fonia e viceversa. Log Cabrillo (obbligatorio da 10 QSO) a maineqsoparty@gmail.com entro il 12 ottobre 2026. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Maine QSO Party 2026, http://www.ws1sm.com/MEQP.html, verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   },
+   {
+    "id": "SO-MOBILE",
+    "label": "Singolo operatore mobile (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   },
+   {
+    "id": "MS-HP",
+    "label": "Multi-operatore un trasmettitore alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   },
+   {
+    "id": "MS-LP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza autorizzata. Spotting (anche skimmer e cluster) incoraggiato. CW e fonia (SSB, FM, AM); CW fuori dai sottobanda fonia e viceversa."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "maineqsoparty@gmail.com",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Entro il 12 ottobre 2026. Oltre 10 QSO solo Cabrillo per e-mail, con il tipo di log MEQP giusto (in stato / fuori stato); log cartacei con foglio riassuntivo e dupe sheet a WSSM, P.O. Box 1603, Scarborough, ME 04070."
+  }
+ }
 }

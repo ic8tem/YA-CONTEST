@@ -93,5 +93,116 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Solo 10 m: CW 28000–28190, SSB 28300–28700 kHz. Ogni stazione una sola volta (non per modo). Scambio: tedeschi RS(T) + progressivo + DOK (scrivilo in Stazione › Sezione; NM se non soci, non vale come moltiplicatore); gli altri RS(T) + progressivo. Se il corrispondente non dà il numero, registra 000. 1 punto per QSO; moltiplicatori: ogni paese WAE/DXCC e ogni DOK diverso, una volta sola. Punteggio = QSO validi × (DOK + paesi). Ammesso il DX cluster. Log Cabrillo (CONTEST: DARC-10, dagli esempi DARC: colonne numero e DOK inviati e ricevuti, '-' se manca il DOK) su dxhf2.darc.de/~d10mlog entro 7 giorni. La pagina del regolamento riporta ancora le date 2023: controlla data e scadenza prima del contest."
+ "notes": "Solo 10 m: CW 28000–28190, SSB 28300–28700 kHz. Ogni stazione una sola volta (non per modo). Scambio: tedeschi RS(T) + progressivo + DOK (scrivilo in Stazione › Sezione; NM se non soci, non vale come moltiplicatore); gli altri RS(T) + progressivo. Se il corrispondente non dà il numero, registra 000. 1 punto per QSO; moltiplicatori: ogni paese WAE/DXCC e ogni DOK diverso, una volta sola. Punteggio = QSO validi × (DOK + paesi). Ammesso il DX cluster. Log Cabrillo (CONTEST: DARC-10, dagli esempi DARC: colonne numero e DOK inviati e ricevuti, '-' se manca il DOK) su dxhf2.darc.de/~d10mlog entro 7 giorni. La pagina del regolamento riporta ancora le date 2023: controlla data e scadenza prima del contest.",
+ "rules": {
+  "source": "DARC 10m Contest, Ausschreibung 2027, https://www.darc.de/der-club/referate/conteste/darc-10m-contest/regeln/ (più Allgemeine Contestregeln DARC in vigore dal 01-01-2025), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "DL-SO-MIX-LP",
+    "label": "Singolo operatore misto bassa potenza (fino a 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "notes": "Solo stazioni con sede in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "powerMaxW": 100,
+    "band": "10M"
+   },
+   {
+    "id": "DL-SO-MIX-HP",
+    "label": "Singolo operatore misto alta potenza (oltre 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Solo stazioni con sede in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "band": "10M"
+   },
+   {
+    "id": "DL-SO-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (fino a 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "notes": "Solo stazioni con sede in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "powerMaxW": 100,
+    "band": "10M"
+   },
+   {
+    "id": "DL-SO-CW-HP",
+    "label": "Singolo operatore CW alta potenza (oltre 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Solo stazioni con sede in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "band": "10M"
+   },
+   {
+    "id": "DL-SO-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (fino a 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "notes": "Solo stazioni con sede in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "powerMaxW": 100,
+    "band": "10M"
+   },
+   {
+    "id": "DL-SO-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza (oltre 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Solo stazioni con sede in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "band": "10M"
+   },
+   {
+    "id": "DL-TRAINEE",
+    "label": "Trainee (solo Germania: prefissi DN1–DN8 e stazioni /T)",
+    "band": "10M",
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-MIX",
+    "label": "Singolo operatore misto (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "band": "10M",
+    "mode": "MIXED",
+    "notes": "Nessuna divisione di potenza. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-CW",
+    "label": "Singolo operatore CW (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "band": "10M",
+    "mode": "CW",
+    "notes": "Nessuna divisione di potenza. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-SSB",
+    "label": "Singolo operatore SSB (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "band": "10M",
+    "mode": "SSB",
+    "notes": "Nessuna divisione di potenza. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Solo per il controllo dei log, senza punteggio."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~d10mlog/upload.cgi",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "2027: entro il 17 gennaio 23:59 UTC. Tutti i QSO, anche i doppi, vanno lasciati nel log. Se il corrispondente non dà il numero, registrare 000."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

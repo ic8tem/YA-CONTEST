@@ -101,5 +101,136 @@
  "modes": [
   "CW"
  ],
- "dupe": "band"
+ "dupe": "band",
+ "rules": {
+  "source": "ARRL 160-Meter Contest Rules v1.2b (categorie v1.5 del 25/08/2022), https://contests.arrl.org/ContestRules/160M-Rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!W/VE",
+     "his": "!W/VE"
+    },
+    "reason": "ARRL 160: le stazioni DX possono collegare solo stazioni W/VE (anche KL7, KH6, KP1–KP5, KH0–KH9)"
+   }
+  ],
+  "timing": {
+   "durationHours": 42
+  },
+  "categories": [
+   {
+    "id": "SOQRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOLP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOHP",
+    "label": "Singolo operatore alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOUQRP",
+    "label": "Singolo operatore Unlimited (assistito) QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOULP",
+    "label": "Singolo operatore Unlimited (assistito) bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOUHP",
+    "label": "Singolo operatore Unlimited (assistito) alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "160M",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "MSLP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta."
+   },
+   {
+    "id": "MSHP",
+    "label": "Multi-operatore un trasmettitore alta potenza (1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta."
+   },
+   {
+    "id": "LIMITED-ANT",
+    "label": "Overlay Antenne limitate",
+    "operator": "SINGLE-OP",
+    "notes": "Overlay Antenne limitate: solo antenne a un elemento (una verticale, un filo end-fed o un dipolo) alte al massimo 50 piedi (15 m). Solo per le categorie singolo operatore."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest-log-submission.arrl.org",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro 7 giorni dalla fine (23:59 UTC). Log cartaceo: ARRL, 225 Main St, Newington CT 06111, USA. Fine del contest alle 15:59 UTC della domenica."
+  }
+ }
 }

@@ -49,5 +49,34 @@
    "label": "Quadrato"
   }
  ],
- "logFormat": "adif"
+ "logFormat": "adif",
+ "rules": {
+  "source": "ARI FT8 Activity Contest, Regolamento 2026, https://contest.ari.it/rules/regolamentoiacft8_2026.pdf, verificato il 2026-12-20; per quanto non citato vale il regolamento dei Trofei ARI",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "144",
+    "label": "Classifica 144 MHz (primo mercoledì del mese)",
+    "band": "2M",
+    "mode": "DIGI",
+    "notes": "FT8 a 144,174 MHz USB; niente EME, satelliti, ripetitori, Fox/Hound né Contest Mode."
+   },
+   {
+    "id": "432",
+    "label": "Classifica 432 MHz (secondo mercoledì del mese)",
+    "band": "432",
+    "mode": "DIGI",
+    "notes": "FT8 a 432,174 MHz USB; niente EME, satelliti, ripetitori, Fox/Hound né Contest Mode."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "adif",
+   "notes": "Log ADIF (.adi/.adif, anche il log completo del programma: il robot estrae la tornata) entro tre giorni dalla tornata. Il log è valido solo con almeno un QSO con una stazione italiana."
+  }
+ }
 }

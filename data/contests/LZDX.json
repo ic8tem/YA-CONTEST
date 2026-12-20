@@ -6,38 +6,284 @@
  "rulesUrl": "https://bfra.bg/event/573",
  "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: LZ-DX, quello usato dai logger)",
  "when": "penultimo weekend completo di novembre (una settimana prima del CQ WW CW), sab 12:00 – dom 11:59 UTC (2026: 21-22 novembre)",
- "modes": ["CW", "SSB"],
- "bands": ["80", "40", "20", "15", "10"],
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
  "dupe": "bandmode",
  "stationTypes": {
-  "LZ": { "countries": ["LZ"] }
+  "LZ": {
+   "countries": [
+    "LZ"
+   ]
+  }
  },
  "sent": {
-  "LZ": ["rst", "province"],
-  "*": ["rst", "ituzone"]
+  "LZ": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "ituzone"
+  ]
  },
  "rcvd": {
   "LZ": [
-   { "id": "rst", "kind": "rst", "label": "RST" },
-   { "id": "obl", "kind": "province", "label": "Provincia LZ", "list": "lz_districts" }
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "obl",
+    "kind": "province",
+    "label": "Provincia LZ",
+    "list": "lz_districts"
+   }
   ],
   "*": [
-   { "id": "rst", "kind": "rst", "label": "RST" },
-   { "id": "itu", "kind": "ituzone", "label": "Zona ITU" }
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "itu",
+    "kind": "ituzone",
+    "label": "Zona ITU"
+   }
   ]
  },
  "points": [
-  { "when": { "my": "LZ", "his": "LZ" }, "points": 1 },
-  { "when": { "his": "LZ" }, "points": 10 },
-  { "when": { "rel": "otherContinent" }, "points": 3 },
-  { "when": { "rel": "sameContinentAny" }, "points": 1 }
+  {
+   "when": {
+    "my": "LZ",
+    "his": "LZ"
+   },
+   "points": 1
+  },
+  {
+   "when": {
+    "his": "LZ"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "sameContinentAny"
+   },
+   "points": 1
+  }
  ],
  "mults": [
-  { "id": "itu", "source": "ituzone", "per": "band", "label": "Zona ITU", "when": { "his": "!LZ" } },
-  { "id": "obl", "source": "rcvd:obl", "per": "band", "label": "Provincia LZ", "when": { "my": "!LZ", "his": "LZ" } },
-  { "id": "dxcc", "source": "dxcc", "per": "band", "label": "Paese DXCC", "when": { "my": "LZ" } }
+  {
+   "id": "itu",
+   "source": "ituzone",
+   "per": "band",
+   "label": "Zona ITU",
+   "when": {
+    "his": "!LZ"
+   }
+  },
+  {
+   "id": "obl",
+   "source": "rcvd:obl",
+   "per": "band",
+   "label": "Provincia LZ",
+   "when": {
+    "my": "!LZ",
+    "his": "LZ"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC",
+   "when": {
+    "my": "LZ"
+   }
+  }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti; la stessa stazione una volta in CW e una in SSB per banda. Scambio: stazioni LZ RS(T) + sigla di 2 lettere della provincia (28, elenco lz_districts; scrivila in Stazione › Provincia); gli altri RS(T) + zona ITU. Punti: per gli stranieri 10 con LZ; per tutti 3 con un altro continente, 1 con il proprio continente (anche il proprio paese); LZ-LZ 1. Moltiplicatori per banda, indipendenti dal modo: stranieri zone ITU + province LZ; LZ zone ITU + paesi DXCC. Le zone ITU contano solo dalle stazioni non LZ (gli LZ passano la provincia; il regolamento non lo precisa). Punteggio = punti × moltiplicatori. Cluster/skimmer ammessi, autospot vietato. Log Cabrillo con frequenze esatte a lzdxc@bfra.bg entro 15 giorni (2026: entro il 7 dicembre)."
+ "notes": "Tutti lavorano tutti; la stessa stazione una volta in CW e una in SSB per banda. Scambio: stazioni LZ RS(T) + sigla di 2 lettere della provincia (28, elenco lz_districts; scrivila in Stazione › Provincia); gli altri RS(T) + zona ITU. Punti: per gli stranieri 10 con LZ; per tutti 3 con un altro continente, 1 con il proprio continente (anche il proprio paese); LZ-LZ 1. Moltiplicatori per banda, indipendenti dal modo: stranieri zone ITU + province LZ; LZ zone ITU + paesi DXCC. Le zone ITU contano solo dalle stazioni non LZ (gli LZ passano la provincia; il regolamento non lo precisa). Punteggio = punti × moltiplicatori. Cluster/skimmer ammessi, autospot vietato. Log Cabrillo con frequenze esatte a lzdxc@bfra.bg entro 15 giorni (2026: entro il 7 dicembre).",
+ "rules": {
+  "source": "https://bfra.bg/event/573 (LZ DX Contest 2026, testo bulgaro BFRA), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-MIXED-HP",
+    "label": "Singolo operatore tutte le bande MIXED alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Alta potenza: oltre 100 W, al massimo 1500 W o il limite della licenza."
+   },
+   {
+    "id": "SOAB-MIXED-LP",
+    "label": "Singolo operatore tutte le bande MIXED bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOAB-CW-HP",
+    "label": "Singolo operatore tutte le bande CW alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Alta potenza: oltre 100 W, al massimo 1500 W o il limite della licenza."
+   },
+   {
+    "id": "SOAB-CW-LP",
+    "label": "Singolo operatore tutte le bande CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOAB-SSB-HP",
+    "label": "Singolo operatore tutte le bande SSB alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Alta potenza: oltre 100 W, al massimo 1500 W o il limite della licenza."
+   },
+   {
+    "id": "SOAB-SSB-LP",
+    "label": "Singolo operatore tutte le bande SSB bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO10-HP",
+    "label": "Singolo operatore monobanda 10 m misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Le categorie monobanda sono solo alta potenza."
+   },
+   {
+    "id": "SO15-HP",
+    "label": "Singolo operatore monobanda 15 m misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Le categorie monobanda sono solo alta potenza."
+   },
+   {
+    "id": "SO20-HP",
+    "label": "Singolo operatore monobanda 20 m misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Le categorie monobanda sono solo alta potenza."
+   },
+   {
+    "id": "SO40-HP",
+    "label": "Singolo operatore monobanda 40 m misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Le categorie monobanda sono solo alta potenza."
+   },
+   {
+    "id": "SO80-HP",
+    "label": "Singolo operatore monobanda 80 m misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Le categorie monobanda sono solo alta potenza."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande misto QRP (10 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "operator": "SINGLE-OP",
+    "transmitter": "SWL",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "3 punti per due nominativi e due scambi ricevuti, 1 punto con uno solo degli scambi."
+   },
+   {
+    "id": "MOST",
+    "label": "Multi-operatore un trasmettitore tutte le bande misto alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "tenMinuteRule": true,
+    "notes": "Regola dei 10 minuti per i cambi di banda e/o di modo; la seconda postazione (mult) può trasmettere su un'altra banda solo per un nuovo moltiplicatore, anch'essa soggetta alla regola dei 10 minuti. Un solo segnale alla volta."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "lzdxc@bfra.bg",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, con frequenze esatte (1 kHz) per chi concorre ai premi; in alternativa caricamento web su http://bfra.bg:8080/WebEditor/. 2026: entro le 00:00 del 7 dicembre. Cluster/skimmer ammessi, autospot vietato; classifiche separate LZ e stranieri."
+  }
+ }
 }

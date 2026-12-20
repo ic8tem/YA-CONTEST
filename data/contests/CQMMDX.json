@@ -125,5 +125,107 @@
    }
   }
  ],
- "notes": "Scambio: RST + continente (EU, SA, NA, AS, AF, OC, AN) con suffisso: M soci CWJF, Q stazioni QRP, Y YL, C multi-operatore (scrivi la lettera in Stazione › Club e numero socio). QSO con stesso paese 1 punto; stesso continente 2 (4 in 40/80); altro continente 3 (6 in 40/80); con soci CWJF, QRP e YL 10 punti; /MM 3 punti e nessun moltiplicatore. Moltiplicatori: prefissi sudamericani per banda + paesi DXCC una volta sola. Log Cabrillo 3.0 a cwjf@cqmmdx.com entro il 31 maggio, file <call>.log."
+ "notes": "Scambio: RST + continente (EU, SA, NA, AS, AF, OC, AN) con suffisso: M soci CWJF, Q stazioni QRP, Y YL, C multi-operatore (scrivi la lettera in Stazione › Club e numero socio). QSO con stesso paese 1 punto; stesso continente 2 (4 in 40/80); altro continente 3 (6 in 40/80); con soci CWJF, QRP e YL 10 punti; /MM 3 punti e nessun moltiplicatore. Moltiplicatori: prefissi sudamericani per banda + paesi DXCC una volta sola. Log Cabrillo 3.0 a cwjf@cqmmdx.com entro il 31 maggio, file <call>.log.",
+ "rules": {
+  "source": "CQMM DX Contest, regolamento in inglese (valido dal 2027), Google Doc collegato da http://www.cqmmdx.com/rules, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 39,
+   "maxOperatingHours": 33,
+   "minOffTimeMinutes": 60
+  },
+  "categories": [
+   {
+    "id": "MS-HP",
+    "label": "Multi-operatore un trasmettitore tutte le bande alta potenza (1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 39,
+    "notes": "Stazione principale libera; una seconda stazione \"hunter\" su un'altra banda solo per nuovi moltiplicatori e senza chiamare CQ. Si passa la lettera C dopo il continente (es. 599 EUC). Cluster e skimmer ammessi."
+   },
+   {
+    "id": "MS-LP",
+    "label": "Multi-operatore un trasmettitore tutte le bande bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 39,
+    "notes": "Stazione principale libera; una seconda stazione \"hunter\" su un'altra banda solo per nuovi moltiplicatori e senza chiamare CQ. Si passa la lettera C dopo il continente (es. 599 EUC). Cluster e skimmer ammessi."
+   },
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Tutte le funzioni dal solo partecipante; cambi di banda liberi; un solo segnale alla volta; reti di allerta (cluster, skimmer) e autospot ammessi."
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Tutte le funzioni dal solo partecipante; cambi di banda liberi; un solo segnale alla volta; reti di allerta (cluster, skimmer) e autospot ammessi."
+   },
+   {
+    "id": "SOSB-HP",
+    "label": "Singolo operatore monobanda alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Si può operare su tutte le bande ma nel log va dichiarata la banda; i QSO delle altre bande vanno lasciati nel log (checklog). Tutte le funzioni dal solo partecipante; cambi di banda liberi; un solo segnale alla volta; reti di allerta (cluster, skimmer) e autospot ammessi."
+   },
+   {
+    "id": "SOSB-LP",
+    "label": "Singolo operatore monobanda bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Si può operare su tutte le bande ma nel log va dichiarata la banda; i QSO delle altre bande vanno lasciati nel log (checklog). Tutte le funzioni dal solo partecipante; cambi di banda liberi; un solo segnale alla volta; reti di allerta (cluster, skimmer) e autospot ammessi."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Niente /QRP nel nominativo: la Q si passa solo dopo il continente (es. 599 EUQ). Nessuna divisione per banda. Tutte le funzioni dal solo partecipante; cambi di banda liberi; un solo segnale alla volta; reti di allerta (cluster, skimmer) e autospot ammessi."
+   },
+   {
+    "id": "SOAB-YL",
+    "label": "Singolo operatore tutte le bande YL",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Nessuna divisione di potenza né di banda; si passa la Y dopo il continente (es. 599 EUY); compete anche nella categoria scelta. Tutte le funzioni dal solo partecipante; cambi di banda liberi; un solo segnale alla volta; reti di allerta (cluster, skimmer) e autospot ammessi."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "cwjf@cqmmdx.com",
+   "format": "cabrillo",
+   "notes": "Scadenza fissa: 31 maggio 23:59 UTC (i log fino al 15 giugno diventano checklog). Cabrillo 3.0, file <nominativo>.log, nell'oggetto il nominativo; nell'intestazione categoria e indirizzo postale completo. Ammessi log cartacei separati per banda (CWJF Group, Juiz de Fora, Brasile). Per i singoli operatori il riposo minimo totale è di 6 ore; ogni pausa conta solo se di almeno 60 minuti."
+  }
+ }
 }

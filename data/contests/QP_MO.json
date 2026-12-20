@@ -189,5 +189,234 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + contea a 3 lettere (MO), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW e digitale (un solo QSO digitale per banda; FT4/FT8 non ammessi). Fuori MO: moltiplicatori le 115 contee, una volta sola. Stazioni MO: contee + 49 stati + 13 province + 1 se si lavora almeno un DX. Punteggio = punti × moltiplicatori + bonus: 100 punti una volta per W0MA e per K0GQ; +1 punto per ogni QSO valido su 80/40 m tra le 14:00 e le 20:00Z (massimo 250, tetto non modellato); +100 per il log Cabrillo elettronico (non modellato). Non modellati: mobili/portatili che cambiano contea (si rilavorano), confini di contea, moltiplicatore delle contee attivate da mobili con 50 QSO. Nome Cabrillo: nome standard WWROF."
+ "notes": "Scambio: RST + contea a 3 lettere (MO), stato/provincia (W/VE), \"DX\". 1 punto in fonia, 2 in CW e digitale (un solo QSO digitale per banda; FT4/FT8 non ammessi). Fuori MO: moltiplicatori le 115 contee, una volta sola. Stazioni MO: contee + 49 stati + 13 province + 1 se si lavora almeno un DX. Punteggio = punti × moltiplicatori + bonus: 100 punti una volta per W0MA e per K0GQ; +1 punto per ogni QSO valido su 80/40 m tra le 14:00 e le 20:00Z (massimo 250, tetto non modellato); +100 per il log Cabrillo elettronico (non modellato). Non modellati: mobili/portatili che cambiano contea (si rilavorano), confini di contea, moltiplicatore delle contee attivate da mobili con 50 QSO. Nome Cabrillo: nome standard WWROF.",
+ "rules": {
+  "source": "2026 Missouri QSO Party Rules (PDF), https://www.w0ma.org/mo_qso_party/results/thisyear/moqp-2026-rules-final.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "utc": "04:00-13:59"
+    },
+    "reason": "MOQP: pausa tra i due periodi (04:00–13:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 20
+  },
+  "categories": [
+   {
+    "id": "MO-FIX-MO",
+    "label": "Missouri fissa multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza legale, multi/multi ammesso; una sola contea. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-FIX-SO-HP",
+    "label": "Missouri fissa singolo operatore alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-FIX-SO-LP",
+    "label": "Missouri fissa singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-FIX-SO-QRP",
+    "label": "Missouri fissa singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-EXP-MO",
+    "label": "Missouri expedition multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Luogo unico temporaneo, stazione entro 300 m. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-EXP-SO-HP",
+    "label": "Missouri expedition singolo operatore alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Luogo unico temporaneo, stazione entro 300 m. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-EXP-SO-LP",
+    "label": "Missouri expedition singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Luogo unico temporaneo, stazione entro 300 m. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-EXP-SO-QRP",
+    "label": "Missouri expedition singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Luogo unico temporaneo, stazione entro 300 m. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-MOB-UNL",
+    "label": "Missouri mobile unlimited (>150 W, multi/multi)",
+    "notes": "Da almeno due contee, anche in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-MOB-MO-LP",
+    "label": "Missouri mobile multi-operatore bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, anche in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-MOB-SO-LP-MIXED",
+    "label": "Missouri mobile singolo operatore bassa potenza (150 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, anche in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-MOB-SO-LP-CW",
+    "label": "Missouri mobile singolo operatore bassa potenza (150 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, anche in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-MOB-SO-LP-SSB",
+    "label": "Missouri mobile singolo operatore bassa potenza (150 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, anche in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-PORT-UNL",
+    "label": "Missouri portatile unlimited (>150 W, multi/multi)",
+    "notes": "Da almeno due contee, non in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-PORT-MO-LP",
+    "label": "Missouri portatile multi-operatore bassa potenza (150 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, non in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-PORT-SO-LP-MIXED",
+    "label": "Missouri portatile singolo operatore bassa potenza (150 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, non in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-PORT-SO-LP-CW",
+    "label": "Missouri portatile singolo operatore bassa potenza (150 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, non in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-PORT-SO-LP-SSB",
+    "label": "Missouri portatile singolo operatore bassa potenza (150 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Da almeno due contee, non in movimento. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "US-SO-HP",
+    "label": "Fuori Missouri (USA) singolo operatore alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "US-SO-LP",
+    "label": "Fuori Missouri (USA) singolo operatore bassa potenza (150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 150,
+    "notes": "Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "US-SO-QRP",
+    "label": "Fuori Missouri (USA) singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "US-MO",
+    "label": "Fuori Missouri multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza legale, multi/multi ammesso. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "CANADA",
+    "label": "Canada",
+    "notes": "Qualunque potenza legale, multi/multi ammesso. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "DX",
+    "label": "DX",
+    "notes": "Qualunque potenza legale, singolo o multi-operatore. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-SCHOOL",
+    "label": "Missouri club scolastico",
+    "notes": "Operatori: studenti e personale della scuola. Spotting e self-spotting ammessi; niente satellite, ripetitori, FT4/FT8. Una sola categoria; singoli operatori con un solo segnale alla volta."
+   },
+   {
+    "id": "MO-ROOKIE",
+    "label": "Missouri rookie (in aggiunta alla categoria)",
+    "notes": "Fino a 18 anni o licenza da meno di 3 anni; indicarlo nell'intestazione Cabrillo."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.w0ma.org/index.php/missouri-qso-party",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Entro 15 giorni, niente ritardi; log elettronici solo Cabrillo, niente carta; anche per e-mail a moqsoparty@w0ma.org. 100 punti di bonus per l'invio elettronico del Cabrillo. Categoria e potenza nell'intestazione."
+  }
+ }
 }

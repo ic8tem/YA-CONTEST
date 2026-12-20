@@ -126,5 +126,148 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 4 lettere (AL), stato/provincia (W/VE, anche KH6/KL7), prefisso del paese (DX, anche KP2/KP4; qui \"I\"). 2 punti per QSO in CW e in fonia; niente digitali; ogni stazione si può rilavorare su ogni banda e modo. 80–10 m senza WARC. Fuori AL si lavorano solo stazioni AL; moltiplicatori le 67 contee, una volta per modo (massimo 134 in misto). Stazioni AL, una volta per modo: 50 stati (AL con la prima contea, DC = MD) + 13 province + contee AL + DXCC (il regolamento elenca \"63 per modo, 67 contee, più i DXCC\": le contee AL valgono anche per le stazioni AL, DA VERIFICARE). Non modellati: mobili AL che cambiano contea (si rilavorano), finestre di frequenza dei mobili. Le linee di contea NON sono ammesse. Log Cabrillo entro 30 giorni per e-mail o con il modulo web del sito. Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea a 4 lettere (AL), stato/provincia (W/VE, anche KH6/KL7), prefisso del paese (DX, anche KP2/KP4; qui \"I\"). 2 punti per QSO in CW e in fonia; niente digitali; ogni stazione si può rilavorare su ogni banda e modo. 80–10 m senza WARC. Fuori AL si lavorano solo stazioni AL; moltiplicatori le 67 contee, una volta per modo (massimo 134 in misto). Stazioni AL, una volta per modo: 50 stati (AL con la prima contea, DC = MD) + 13 province + contee AL + DXCC (il regolamento elenca \"63 per modo, 67 contee, più i DXCC\": le contee AL valgono anche per le stazioni AL, DA VERIFICARE). Non modellati: mobili AL che cambiano contea (si rilavorano), finestre di frequenza dei mobili. Le linee di contea NON sono ammesse. Log Cabrillo entro 30 giorni per e-mail o con il modulo web del sito. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2026 AQP Rules, http://alabamacontestgroup.org/aqp/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "AQP: le stazioni fuori dall'Alabama collegano le stazioni dell'Alabama"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH-MIXED",
+    "label": "Singolo operatore alta potenza (>150 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LOW-MIXED",
+    "label": "Singolo operatore bassa potenza (150 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-HIGH-SSB",
+    "label": "Singolo operatore alta potenza (>150 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LOW-SSB",
+    "label": "Singolo operatore bassa potenza (150 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP-SSB",
+    "label": "Singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-HIGH-CW",
+    "label": "Singolo operatore alta potenza (>150 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LOW-CW",
+    "label": "Singolo operatore bassa potenza (150 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP-CW",
+    "label": "Singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MOB-SO",
+    "label": "Mobile singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore che opera, registra e guida. Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MOB-SOD",
+    "label": "Mobile singolo operatore con autista",
+    "operator": "SINGLE-OP",
+    "notes": "Autista che non opera e non aiuta in alcun modo. Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MOB-MO",
+    "label": "Mobile multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Più persone si dividono guida e operazioni. Potenza QRP 5 W, LP 150 W, HP oltre (log senza potenza = HP); modo misto, fonia o CW. Niente operazioni a cavallo di confini di contea; spotting e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://alabamacontestgroup.org/aqp/log-submission/",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, con il modulo online o per e-mail a logs@alabamaqsoparty.org. Le stazioni fuori stato che operano da più stati mandano un log per stato."
+  }
+ }
 }

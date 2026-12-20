@@ -59,5 +59,112 @@
  "cabrilloModes": {
   "PSK": "PS",
   "DIGI": "PS"
+ },
+ "rules": {
+  "source": "BARTG Sprint PSK63 Contest rules 2027 v1 (rev. 13-12-2026, G0FCT), https://bartg.org.uk/wp-content/uploads/2026/12/bartg-sprint-psk63-rules-2027-v1.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "SOE",
+    "label": "Singolo operatore Expert (più radio ammesse, potenza massima della licenza)",
+    "operator": "SINGLE-OP",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "PSK63",
+    "notes": "SO2R/SO3R ammessi; un solo segnale trasmesso alla volta; nessun limite ai cambi di banda. Tutte le classi sono assistite. Vietate le incursioni nei segmenti solo CW del band plan. Callsign USA fuori dalla propria area: suffisso /n obbligatorio."
+   },
+   {
+    "id": "SOAB",
+    "label": "Singolo operatore tutte le bande, radio singola, potenza massima della licenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "PSK63",
+    "notes": "Radio singola: dopo un QSO su una banda non si cambia banda per 5 minuti. Tutte le classi sono assistite. Vietate le incursioni nei segmenti solo CW del band plan. Callsign USA fuori dalla propria area: suffisso /n obbligatorio."
+   },
+   {
+    "id": "SOAB100",
+    "label": "Singolo operatore tutte le bande, radio singola, 100 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "PSK63",
+    "powerMaxW": 100,
+    "notes": "Radio singola: dopo un QSO su una banda non si cambia banda per 5 minuti. Tutte le classi sono assistite. Vietate le incursioni nei segmenti solo CW del band plan. Callsign USA fuori dalla propria area: suffisso /n obbligatorio."
+   },
+   {
+    "id": "SOABQRP",
+    "label": "Singolo operatore tutte le bande, radio singola, QRP 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "PSK63",
+    "powerMaxW": 5,
+    "notes": "Radio singola: dopo un QSO su una banda non si cambia banda per 5 minuti. Tutte le classi sono assistite. Vietate le incursioni nei segmenti solo CW del band plan. Callsign USA fuori dalla propria area: suffisso /n obbligatorio."
+   }
+  ],
+  "segments": [
+   {
+    "band": "10",
+    "minKHz": 28070,
+    "maxKHz": 28189,
+    "forbidden": false,
+    "reason": "BARTG PSK63: si opera solo 28070–28189 kHz; fuori i QSO valgono zero"
+   },
+   {
+    "band": "15",
+    "minKHz": 21070,
+    "maxKHz": 21148,
+    "forbidden": false,
+    "reason": "BARTG PSK63: si opera solo 21070–21148 kHz; fuori i QSO valgono zero"
+   },
+   {
+    "band": "20",
+    "minKHz": 14070,
+    "maxKHz": 14125,
+    "forbidden": false,
+    "reason": "BARTG PSK63: si opera solo 14070–14125 kHz; fuori i QSO valgono zero"
+   },
+   {
+    "band": "40",
+    "minKHz": 7040,
+    "maxKHz": 7125,
+    "forbidden": false,
+    "reason": "BARTG PSK63: si opera solo 7040–7125 kHz; fuori i QSO valgono zero"
+   },
+   {
+    "band": "80",
+    "minKHz": 3580,
+    "maxKHz": 3615,
+    "forbidden": false,
+    "reason": "BARTG PSK63: si opera solo 3580–3615 kHz; fuori i QSO valgono zero"
+   },
+   {
+    "band": "20",
+    "minKHz": 14099.5,
+    "maxKHz": 14100.5,
+    "forbidden": true,
+    "reason": "BARTG PSK63: 14100 kHz ±500 Hz (radiofari internazionali), QSO a zero punti e moltiplicatori"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://bartg.rsgbcc.org/cgi-bin/hfenter.pl",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Robot RSGB per BARTG; conferma via e-mail. Codice modo Cabrillo PS o PK. Chi punta ai primi cinque deve registrare la frequenza centrale reale di ogni QSO."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
  }
 }

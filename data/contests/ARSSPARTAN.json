@@ -53,5 +53,35 @@
  ],
  "score": "sumPoints",
  "logFormat": "adif",
- "notes": "Sprint QRP CW (massimo 5 W; si possono lavorare anche stazioni non QRP). Scambio: RST, stato o provincia, potenza. Stessa stazione una volta per banda. Punteggio = numero di QSO ÷ peso della stazione in libbre (tutto tranne antenna e cavo; stazione di casa = 30 lb, categoria \"Tubby\"): il programma mostra solo il numero di QSO, la divisione si fa sul modulo di 3830scores.com."
+ "notes": "Sprint QRP CW (massimo 5 W; si possono lavorare anche stazioni non QRP). Scambio: RST, stato o provincia, potenza. Stessa stazione una volta per banda. Punteggio = numero di QSO ÷ peso della stazione in libbre (tutto tranne antenna e cavo; stazione di casa = 30 lb, categoria \"Tubby\"): il programma mostra solo il numero di QSO, la divisione si fa sul modulo di 3830scores.com.",
+ "rules": {
+  "source": "Adventure Radio Society, Spartan Sprint, https://ars-qrp.com/Spartan_Sprint/Spartan_Sprint.html (pagina aggiornata il 15-04-2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "SKINNY",
+    "label": "Skinny (stazione leggera) QRP",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "notes": "Peso della stazione = tutto tranne antenna e cavo; punteggio = QSO ÷ peso in libbre."
+   },
+   {
+    "id": "TUBBY",
+    "label": "Tubby (stazione pesante / di casa) QRP",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "notes": "Stazione di casa (alimentatore, accordatore, tasto pesante): peso convenzionale 30 lb."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://3830scores.com",
+   "format": "other",
+   "notes": "Facoltativo: su 3830scores.com (ARS Spartan Sprint) si inseriscono peso della stazione e numero di QSO; nessun log da inviare."
+  }
+ }
 }

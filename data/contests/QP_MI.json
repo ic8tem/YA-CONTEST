@@ -124,5 +124,106 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RST + contea (MI), stato/provincia (W/VE, anche KH6/KL7), \"DX\" (fuori USA/Canada, anche KP2/KP4). 1 punto in SSB, 2 in CW; ogni stazione una volta per banda e modo. Fuori MI si lavorano solo stazioni MI; moltiplicatori le 83 contee, una volta per modo (CW e SSB separati). Stazioni MI: 83 contee + 49 stati + DC + 13 province + \"DX\" (uno), per modo. Non modellati: mobili/rover che cambiano contea (si rilavorano). Nome Cabrillo: nome standard WWROF, il regolamento non lo indica."
+ "notes": "Scambio: RST + contea (MI), stato/provincia (W/VE, anche KH6/KL7), \"DX\" (fuori USA/Canada, anche KP2/KP4). 1 punto in SSB, 2 in CW; ogni stazione una volta per banda e modo. Fuori MI si lavorano solo stazioni MI; moltiplicatori le 83 contee, una volta per modo (CW e SSB separati). Stazioni MI: 83 contee + 49 stati + DC + 13 province + \"DX\" (uno), per modo. Non modellati: mobili/rover che cambiano contea (si rilavorano). Nome Cabrillo: nome standard WWROF, il regolamento non lo indica.",
+ "rules": {
+  "source": "Michigan QSO Party Rules & Awards, https://miqp.org/index.php/rules/ (in vigore per il 2027), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "MiQP: le stazioni fuori dal Michigan possono collegare solo stazioni del Michigan"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Un solo nominativo; nessuna distinzione di potenza. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Un solo nominativo; nessuna distinzione di potenza. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Stazione autonoma capace di muoversi; un trasmettitore da 100 W al massimo; contea indicata per ogni QSO. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Da luoghi non permanenti in due o più contee, anche più operatori; 100 W, un solo segnale; spostamento minimo 150 m (500 piedi) per una nuova contea. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   },
+   {
+    "id": "EOC",
+    "label": "Emergency Operations Center (solo Michigan)",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Da una sede EOC; nessuna distinzione di trasmettitori, potenza o operatori. Tutte le categorie miste (CW e SSB) e tutte le bande 80–10 m. Spotting (cluster, RBN, skimmer) e self-spotting ammessi; nessuna classe assistita."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://miqp.org/index.php/submit-log/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo caricato sulla pagina di invio MiQP."
+  }
+ }
 }

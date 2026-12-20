@@ -56,5 +56,48 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tre sessioni di 4 ore, ognuna con punteggio a sé: crea un contest (log) separato per ogni sessione; il progressivo riparte da 001 in ogni sessione. Scambio: progressivo + nome (dai dati della stazione). 1 punto per QSO; stessa stazione una volta per banda per sessione (i doppi restano nel log, valgono 0). Moltiplicatore: ogni nominativo diverso, la prima volta che lo si lavora nella sessione. Punteggio = punti × moltiplicatori; la somma delle sessioni è una classifica a parte. Solo single-op (QRP ≤ 5 W, Low ≤ 100 W, High); cluster, skimmer e RBN ammessi. Log Cabrillo separato per sessione (es. K3XYZ1.log) su cwops.contesting.com entro la data indicata (2026: 27 settembre). Il regolamento non indica il nome Cabrillo del contest: \"CW-OPEN\" è un'ipotesi DA VERIFICARE."
+ "notes": "Tre sessioni di 4 ore, ognuna con punteggio a sé: crea un contest (log) separato per ogni sessione; il progressivo riparte da 001 in ogni sessione. Scambio: progressivo + nome (dai dati della stazione). 1 punto per QSO; stessa stazione una volta per banda per sessione (i doppi restano nel log, valgono 0). Moltiplicatore: ogni nominativo diverso, la prima volta che lo si lavora nella sessione. Punteggio = punti × moltiplicatori; la somma delle sessioni è una classifica a parte. Solo single-op (QRP ≤ 5 W, Low ≤ 100 W, High); cluster, skimmer e RBN ammessi. Log Cabrillo separato per sessione (es. K3XYZ1.log) su cwops.contesting.com entro la data indicata (2026: 27 settembre). Il regolamento non indica il nome Cabrillo del contest: \"CW-OPEN\" è un'ipotesi DA VERIFICARE.",
+ "rules": {
+  "source": "CWops – CW Open Competition 2026, https://cwops.org/cwops-tests/cw-open/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Cluster, skimmer, RBN e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Cluster, skimmer, RBN e self-spotting ammessi."
+   },
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (oltre 100 W, entro i limiti di legge)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Cluster, skimmer, RBN e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://cwops.contesting.com/",
+   "format": "cabrillo",
+   "notes": "Un log Cabrillo separato per ogni sessione (es. K3XYZ1.log, K3XYZ2.log, K3XYZ3.log); progressivo da 001 in ogni sessione; non togliere i doppi. Scadenza 2026: 27 settembre. Log cartacei non accettati."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

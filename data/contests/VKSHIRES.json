@@ -109,5 +109,102 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo SSB e CW. I VK passano RS(T) + sigla dello shire (es. 59 BU4, elenco ufficiale WIA vk_shires: scrivila in Stazione › Sezione); gli altri RS(T) + zona CQ. Fuori dall'Australia si lavorano solo i VK. 1 punto per QSO. Moltiplicatori per banda e modo: gli shire VK; i VK contano anche le zone CQ. Punteggio: punti × moltiplicatori. La stessa stazione si può rilavorare per banda e modo in ogni fascia di 4 ore (00, 04, 08, 12, 16, 20 UTC): il programma segna doppio il QSO ripetuto in un'altra fascia, va lasciato nel log. Rover: nuovo QSO e nuovi moltiplicatori quando cambia shire (non gestito). Log solo Cabrillo 3.0 su vklogchecker.com o a vkshires@wia.org.au entro 14 giorni."
+ "notes": "Solo SSB e CW. I VK passano RS(T) + sigla dello shire (es. 59 BU4, elenco ufficiale WIA vk_shires: scrivila in Stazione › Sezione); gli altri RS(T) + zona CQ. Fuori dall'Australia si lavorano solo i VK. 1 punto per QSO. Moltiplicatori per banda e modo: gli shire VK; i VK contano anche le zone CQ. Punteggio: punti × moltiplicatori. La stessa stazione si può rilavorare per banda e modo in ogni fascia di 4 ore (00, 04, 08, 12, 16, 20 UTC): il programma segna doppio il QSO ripetuto in un'altra fascia, va lasciato nel log. Rover: nuovo QSO e nuovi moltiplicatori quando cambia shire (non gestito). Log solo Cabrillo 3.0 su vklogchecker.com o a vkshires@wia.org.au entro 14 giorni.",
+ "rules": {
+  "source": "Contest Rules VK Shires 6–7 giugno 2026 (WIA, con le WIA General Rules), https://www.wia.org.au/members/contests/wavks/documents/2026%20rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!VK",
+     "his": "!VK"
+    },
+    "reason": "VK Shires: fuori dall'Australia si lavorano solo le stazioni VK"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "VK Shires: solo SSB e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "VK-SO",
+    "label": "VK singolo operatore tutte le bande tutti i modi",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta; cambi di banda e di modo liberi."
+   },
+   {
+    "id": "VK-SO-10W",
+    "label": "VK singolo operatore 10 W tutti i modi (Foundation e QRP)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 10
+   },
+   {
+    "id": "DX-SO",
+    "label": "DX singolo operatore tutte le bande tutti i modi",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Stazioni fuori dall'Australia: lavorano solo i VK; serve almeno una shire VK collegata."
+   },
+   {
+    "id": "VK-MULTI",
+    "label": "VK multi-operatore (massimo due trasmettitori)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "ROVER-VK-SO",
+    "label": "Rover VK singolo operatore tutte le bande tutti i modi",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Rover: deve attivare almeno due shire (può usare la rete elettrica); dentro la shire, non sul confine, con almeno 5 minuti tra i QSO quando cambia shire."
+   },
+   {
+    "id": "ROVER-VK-SO-10W",
+    "label": "Rover VK singolo operatore 10 W tutti i modi",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Rover: deve attivare almeno due shire (può usare la rete elettrica); dentro la shire, non sul confine, con almeno 5 minuti tra i QSO quando cambia shire."
+   },
+   {
+    "id": "ROVER-VK-MULTI",
+    "label": "Rover VK multi-operatore (massimo due trasmettitori)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Rover: deve attivare almeno due shire (può usare la rete elettrica); dentro la shire, non sul confine, con almeno 5 minuti tra i QSO quando cambia shire."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://vklogchecker.com",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo 3, intestazione non modificata, nome e cognome nel log; in alternativa email a vkshires@wia.org.au con il solo nominativo nell'oggetto."
+  }
+ }
 }

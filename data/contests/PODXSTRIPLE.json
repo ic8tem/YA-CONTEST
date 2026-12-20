@@ -82,5 +82,61 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Solo 160, 80 e 40 m; ogni stazione una volta per banda in tutti e tre i giorni (stessa stazione, stessa banda, altro giorno = doppio). Si chiama \"CQ Ø7Ø Sprint\". Un blocco di 6 ore consecutive per ogni giorno UTC, a scelta (dalle 18:00 in poi finisce alle 23:59): i QSO fuori dai blocchi non contano, va controllato a mano. Scambio: stato/provincia/paese (SPC; le stazioni fuori da USA e Canada mettono il proprio paese in Sezione). Moltiplicatori una sola volta nel contest: stati USA, province canadesi e paesi DXCC; la prima stazione USA, VE, KL7 o KH6 vale due moltiplicatori (paese e stato/provincia), come calcola il programma. Washington DC conta come MD (scrivi MD). Vale anche il proprio SPC. Punti: 40 m 1, 80 m 2, 160 m 3. Punteggio = punti × SPC. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni."
+ "notes": "Solo 160, 80 e 40 m; ogni stazione una volta per banda in tutti e tre i giorni (stessa stazione, stessa banda, altro giorno = doppio). Si chiama \"CQ Ø7Ø Sprint\". Un blocco di 6 ore consecutive per ogni giorno UTC, a scelta (dalle 18:00 in poi finisce alle 23:59): i QSO fuori dai blocchi non contano, va controllato a mano. Scambio: stato/provincia/paese (SPC; le stazioni fuori da USA e Canada mettono il proprio paese in Sezione). Moltiplicatori una sola volta nel contest: stati USA, province canadesi e paesi DXCC; la prima stazione USA, VE, KL7 o KH6 vale due moltiplicatori (paese e stato/provincia), come calcola il programma. Washington DC conta come MD (scrivi MD). Vale anche il proprio SPC. Punti: 40 m 1, 80 m 2, 160 m 3. Punteggio = punti × SPC. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni.",
+ "rules": {
+  "source": "Regole PODXS Ø7Ø Club (Triple Play Low Band Sprint & Doubleheader), pagina del contest http://www.podxs070.com/o7o-club-sponsored-contests/triple-play-low-band-sprint e General Contest Rules (\"Contest 2.0\") http://www.podxs070.com/o7o-club-sponsored-contests/general-contest-rules, edizione 2026, verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 72,
+   "maxOperatingHours": 18
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un blocco di 6 ore consecutive per ciascuna data UTC (inizio dalle 18:00 in poi = fino alle 23:59). Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "LOW",
+    "label": "Bassa potenza (25 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 25,
+    "notes": "Un blocco di 6 ore consecutive per ciascuna data UTC (inizio dalle 18:00 in poi = fino alle 23:59). Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "MEDIUM",
+    "label": "Media potenza (50 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "powerMaxW": 50,
+    "notes": "Un blocco di 6 ore consecutive per ciascuna data UTC (inizio dalle 18:00 in poi = fino alle 23:59). Categoria del club senza equivalente Cabrillo (il log è ADIF). Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "HIGH",
+    "label": "Alta potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "powerMaxW": 100,
+    "notes": "Un blocco di 6 ore consecutive per ciascuna data UTC (inizio dalle 18:00 in poi = fino alle 23:59). Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.podxs070.com/doubleheader-uploader",
+   "deadlineDays": 7,
+   "format": "adif",
+   "notes": "Solo ADIF tramite l'uploader del contest (attivo dall'inizio del contest). Log con troppi doppi diventano check log."
+  }
+ }
 }

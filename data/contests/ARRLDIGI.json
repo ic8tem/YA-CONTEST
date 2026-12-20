@@ -41,5 +41,169 @@
  },
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Tutti possono collegare tutti (DX compresi). Modi digitali escluso RTTY (FT8, FT4...); stessa stazione una volta per banda qualunque sia il modo. Scambio: quadrato locatore a 4 caratteri. Punti: 1 per QSO + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati: es. 1565 km = 1 + 4 = 5. Nessun moltiplicatore: punteggio = somma dei punti. Solo bassa potenza e QRP. Bande 160–6 m senza WARC. Cabrillo (modo DG) su contest-log-submission.arrl.org entro 7 giorni."
+ "notes": "Tutti possono collegare tutti (DX compresi). Modi digitali escluso RTTY (FT8, FT4...); stessa stazione una volta per banda qualunque sia il modo. Scambio: quadrato locatore a 4 caratteri. Punti: 1 per QSO + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati: es. 1565 km = 1 + 4 = 5. Nessun moltiplicatore: punteggio = somma dei punti. Solo bassa potenza e QRP. Bande 160–6 m senza WARC. Cabrillo (modo DG) su contest-log-submission.arrl.org entro 7 giorni.",
+ "rules": {
+  "source": "ARRL International Digital Contest Rules (categorie v1.1 del 08/02/2022), https://contests.arrl.org/ContestRules/Digital-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 30
+  },
+  "categories": [
+   {
+    "id": "SO1RQRP",
+    "label": "Singolo operatore una radio QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Una sola radio (TX e RX) alla volta. Massimo 24 ore su 30, pause (una o due) di almeno 60 minuti. Spotting ammesso."
+   },
+   {
+    "id": "SO1RQRP-8H",
+    "label": "Singolo operatore una radio QRP (5 W), tempo limitato (8 ore)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "maxOperatingHours": 8,
+    "minOffTimeMinutes": 60,
+    "notes": "Massimo 8 ore di attività."
+   },
+   {
+    "id": "SO1RLP",
+    "label": "Singolo operatore una radio bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Una sola radio (TX e RX) alla volta. Massimo 24 ore su 30, pause (una o due) di almeno 60 minuti. Spotting ammesso."
+   },
+   {
+    "id": "SO1RLP-8H",
+    "label": "Singolo operatore una radio bassa potenza (100 W), tempo limitato (8 ore)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 8,
+    "minOffTimeMinutes": 60,
+    "notes": "Massimo 8 ore di attività."
+   },
+   {
+    "id": "SO2RQRP",
+    "label": "Singolo operatore due radio QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Due radio, un solo segnale alla volta. Massimo 24 ore su 30, pause (una o due) di almeno 60 minuti. Spotting ammesso."
+   },
+   {
+    "id": "SO2RQRP-8H",
+    "label": "Singolo operatore due radio QRP (5 W), tempo limitato (8 ore)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "maxOperatingHours": 8,
+    "minOffTimeMinutes": 60,
+    "notes": "Massimo 8 ore di attività."
+   },
+   {
+    "id": "SO2RLP",
+    "label": "Singolo operatore due radio bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "notes": "Due radio, un solo segnale alla volta. Massimo 24 ore su 30, pause (una o due) di almeno 60 minuti. Spotting ammesso."
+   },
+   {
+    "id": "SO2RLP-8H",
+    "label": "Singolo operatore due radio bassa potenza (100 W), tempo limitato (8 ore)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 8,
+    "minOffTimeMinutes": 60,
+    "notes": "Massimo 8 ore di attività."
+   },
+   {
+    "id": "MSQRP",
+    "label": "Multi-operatore un trasmettitore QRP (5 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo trasmettitore (niente trasmettitore moltiplicatori), massimo 10 cambi di banda per ora d'orologio; tutte le 30 ore."
+   },
+   {
+    "id": "MSLP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxBandChangesPerHour": 10,
+    "notes": "Un solo trasmettitore (niente trasmettitore moltiplicatori), massimo 10 cambi di banda per ora d'orologio; tutte le 30 ore."
+   },
+   {
+    "id": "ENCLOSED-ANT",
+    "label": "Overlay Antenne interne",
+    "operator": "SINGLE-OP",
+    "notes": "Overlay Antenne interne: tutte le antenne dentro un edificio. Solo per le categorie singolo operatore."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest-log-submission.arrl.org",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo via web, niente log cartacei. Nessuna categoria alta potenza. Squadre (2–5 single-op entro 175 miglia) da registrare prima dell'inizio."
+  }
+ }
 }

@@ -91,5 +91,145 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo stazioni W/VE (USA, Canada, KL7, KH6, KP4, KP2): le stazioni DX non possono partecipare né dare punti. Ogni stazione si collega UNA sola volta in tutto il contest (non per banda). Scambio: progressivo, precedenza (Q = SO QRP, A = SO ≤100 W, B = SO alta potenza, U = Single Op Unlimited, M = multi-op, S = School Club), nominativo, check (ultime due cifre dell'anno della prima licenza) e sezione ARRL/RAC (85). Scrivi precedenza e check in \"Club e numero socio\" (es. \"A 79\") e la sezione in \"Sezione\": il nominativo va trasmesso a parte (macro). 2 punti per QSO; moltiplicatori = sezioni ARRL/RAC una volta sola; punteggio = punti × sezioni. Bande 160–10 m senza WARC. Log Cabrillo su contest-log-submission.arrl.org entro 7 giorni."
+ "notes": "Solo stazioni W/VE (USA, Canada, KL7, KH6, KP4, KP2): le stazioni DX non possono partecipare né dare punti. Ogni stazione si collega UNA sola volta in tutto il contest (non per banda). Scambio: progressivo, precedenza (Q = SO QRP, A = SO ≤100 W, B = SO alta potenza, U = Single Op Unlimited, M = multi-op, S = School Club), nominativo, check (ultime due cifre dell'anno della prima licenza) e sezione ARRL/RAC (85). Scrivi precedenza e check in \"Club e numero socio\" (es. \"A 79\") e la sezione in \"Sezione\": il nominativo va trasmesso a parte (macro). 2 punti per QSO; moltiplicatori = sezioni ARRL/RAC una volta sola; punteggio = punti × sezioni. Bande 160–10 m senza WARC. Log Cabrillo su contest-log-submission.arrl.org entro 7 giorni.",
+ "rules": {
+  "source": "ARRL November Sweepstakes Rules v2.2 (Entry Categories v1.6, Rules for Entry v1.3), https://contests.arrl.org/ContestRules/SS-Rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!W/VE"
+    },
+    "reason": "Sweepstakes: solo stazioni W/VE (USA e Canada) partecipano; le stazioni DX non danno né ricevono punti"
+   },
+   {
+    "when": {
+     "his": "!W/VE"
+    },
+    "reason": "Sweepstakes: le stazioni W/VE contano solo i QSO con altre stazioni W/VE"
+   }
+  ],
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 24,
+   "minOffTimeMinutes": 30
+  },
+  "categories": [
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W PEP), precedenza Q",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Niente spotting assistance. Overlay Limited Antennas ammesso (antenne a un elemento, dipolo/verticale/filo, non oltre 50 piedi)."
+   },
+   {
+    "id": "SO-LOW",
+    "label": "Singolo operatore bassa potenza (100 W PEP), precedenza A",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Niente spotting assistance. Overlay Limited Antennas ammesso (antenne a un elemento, dipolo/verticale/filo, non oltre 50 piedi)."
+   },
+   {
+    "id": "SO-HIGH",
+    "label": "Singolo operatore alta potenza (1500 W PEP), precedenza B",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Niente spotting assistance. Overlay Limited Antennas ammesso (antenne a un elemento, dipolo/verticale/filo, non oltre 50 piedi)."
+   },
+   {
+    "id": "SOU-QRP",
+    "label": "Singolo operatore Unlimited QRP (5 W PEP), precedenza U",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Spotting assistance ammessa. Overlay Limited Antennas ammesso."
+   },
+   {
+    "id": "SOU-LOW",
+    "label": "Singolo operatore Unlimited bassa potenza (100 W PEP), precedenza U",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Spotting assistance ammessa. Overlay Limited Antennas ammesso."
+   },
+   {
+    "id": "SOU-HIGH",
+    "label": "Singolo operatore Unlimited alta potenza (1500 W PEP), precedenza U",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Spotting assistance ammessa. Overlay Limited Antennas ammesso."
+   },
+   {
+    "id": "MS-LOW",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W PEP), precedenza M",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Spotting assistance ammessa; un solo segnale alla volta."
+   },
+   {
+    "id": "MS-HIGH",
+    "label": "Multi-operatore un trasmettitore alta potenza (1500 W PEP), precedenza M",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Spotting assistance ammessa; un solo segnale alla volta."
+   },
+   {
+    "id": "SCHOOL",
+    "label": "School Club, precedenza S",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Nessuna sottocategoria di potenza; operano solo studenti e personale dell'istituto, dalla stazione del campus; spotting ammesso."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest-log-submission.arrl.org",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro 7 giorni dalla fine (lunedì 02:59 UTC). Log cartacei non accettati. I log multi-op elencano tutti gli operatori in OPERATORS:."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

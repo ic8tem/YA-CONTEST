@@ -92,5 +92,65 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo SSB, 80/40/20 m (20 m 14200–14275, 40 m 7125–7225, 80 m 3700–3825 kHz fuori dalla finestra DX 3790–3800), stessa stazione una volta per banda. Scambio: nominativo del corrispondente, il proprio, progressivo da 1, nome e località (stato USA, provincia canadese o paese); fuori dal Nord America si passa \"DX\" (nome in Stazione, stato/provincia in Sezione). Valido solo un QSO tra una stazione nordamericana (Nord America come nel CQ WW, più KH6) e un'altra: tra due stazioni non NA vale 0. Punteggio = QSO validi × moltiplicatori (51 stati USA con DC, AK e HI; 13 province/territori canadesi; altri paesi nordamericani; USA e Canada non contano come paesi), contati una sola volta nel contest. Regola del QSY: chi sollecita un QSO (CQ, QRZ, completamento su frequenza ereditata) ne fa uno solo, poi deve spostarsi di almeno 1 kHz per chiamare o 5 kHz per fare CQ (il programma non lo controlla). Solo single-op, nessun aiuto di spotting. Log Cabrillo via Submit Log del sito entro 7 giorni; NIL penalizzati di un QSO."
+ "notes": "Solo SSB, 80/40/20 m (20 m 14200–14275, 40 m 7125–7225, 80 m 3700–3825 kHz fuori dalla finestra DX 3790–3800), stessa stazione una volta per banda. Scambio: nominativo del corrispondente, il proprio, progressivo da 1, nome e località (stato USA, provincia canadese o paese); fuori dal Nord America si passa \"DX\" (nome in Stazione, stato/provincia in Sezione). Valido solo un QSO tra una stazione nordamericana (Nord America come nel CQ WW, più KH6) e un'altra: tra due stazioni non NA vale 0. Punteggio = QSO validi × moltiplicatori (51 stati USA con DC, AK e HI; 13 province/territori canadesi; altri paesi nordamericani; USA e Canada non contano come paesi), contati una sola volta nel contest. Regola del QSY: chi sollecita un QSO (CQ, QRZ, completamento su frequenza ereditata) ne fa uno solo, poi deve spostarsi di almeno 1 kHz per chiamare o 5 kHz per fare CQ (il programma non lo controlla). Solo single-op, nessun aiuto di spotting. Log Cabrillo via Submit Log del sito entro 7 giorni; NIL penalizzati di un QSO.",
+ "rules": {
+  "source": "https://ssbsprint.com/rules/ (Rules: North American SSB Sprint, date 2027), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!NA",
+     "his": "!NA"
+    },
+    "reason": "NA SSB Sprint: valido solo un QSO tra una stazione nordamericana e un'altra"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Vietate le informazioni di spotting da qualsiasi fonte esterna. Un solo segnale alla volta. Regola del QSY: chi sollecita (CQ, QRZ, frequenza ereditata…) fa un solo QSO e poi si sposta di almeno 1 kHz (5 kHz per un nuovo CQ)."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Vietate le informazioni di spotting da qualsiasi fonte esterna. Un solo segnale alla volta. Regola del QSY: chi sollecita (CQ, QRZ, frequenza ereditata…) fa un solo QSO e poi si sposta di almeno 1 kHz (5 kHz per un nuovo CQ)."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Vietate le informazioni di spotting da qualsiasi fonte esterna. Un solo segnale alla volta. Regola del QSY: chi sollecita (CQ, QRZ, frequenza ereditata…) fa un solo QSO e poi si sposta di almeno 1 kHz (5 kHz per un nuovo CQ)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ssbsprint.com/submit-log-start/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Metodo preferito: modulo Submit Log del sito (file CALLSIGN.LOG, Cabrillo 2.x o 3.x); in alternativa CD o log cartaceo per posta al manager. NIL tolti con penalità di un QSO; riduzioni oltre il 5% possono portare alla squalifica. Frequenze consigliate: 14200-14275, 7125-7225, 3700-3825 kHz (fuori dalla finestra DX 3790-3800)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

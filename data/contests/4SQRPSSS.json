@@ -68,5 +68,27 @@
  ],
  "score": "sumPoints",
  "logFormat": "adif",
- "notes": "QRP: CW e digitale massimo 5 W, SSB massimo 10 W PEP; valgono solo i QSO con stazioni anch'esse QRP. Scambio: RST, stato/provincia/paese e numero socio 4SQRP o potenza (metti numero o potenza in \"Club e numero socio\"). Stazioni una volta per banda (160–10 m); CW, SSB e digitale sulla stessa banda contano come bande diverse. 2 punti per QSO con un socio 4SQRP (numero ricevuto), 1 con un non socio. Nessun moltiplicatore: punteggio = somma dei punti. Punteggio sull'autolog di qrpcontest.com/4sqrp entro il martedì successivo."
+ "notes": "QRP: CW e digitale massimo 5 W, SSB massimo 10 W PEP; valgono solo i QSO con stazioni anch'esse QRP. Scambio: RST, stato/provincia/paese e numero socio 4SQRP o potenza (metti numero o potenza in \"Club e numero socio\"). Stazioni una volta per banda (160–10 m); CW, SSB e digitale sulla stessa banda contano come bande diverse. 2 punti per QSO con un socio 4SQRP (numero ricevuto), 1 con un non socio. Nessun moltiplicatore: punteggio = somma dei punti. Punteggio sull'autolog di qrpcontest.com/4sqrp entro il martedì successivo.",
+ "rules": {
+  "source": "4SQRP Second Sunday Sprint rules (revised 02/2026), https://www.4sqrp.com/SSS/sss_rules_revised_02_2026.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "Partecipante QRP (categoria unica)",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "CW e digitale massimo 5 W, SSB massimo 10 W PEP. Valgono solo i QSO con stazioni anch'esse QRP: i QSO con stazioni QRO non contano. Bande 160-80-40-20-15-10 m; CW, SSB e digitale contano come bande diverse; i QSO CW vanno fatti nella parte CW della banda."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.qrpcontest.com/4sqrp",
+   "deadlineDays": 2,
+   "format": "other",
+   "notes": "AUTOLOG: solo riepilogo (QSO con soci e non soci), entro il martedì pomeriggio successivo; nessun file di log."
+  }
+ }
 }

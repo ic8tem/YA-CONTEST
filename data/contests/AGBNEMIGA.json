@@ -84,5 +84,91 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo 80 m (CW 3510–3555, SSB 3700–3750). Stazione lavorabile di nuovo in ogni periodo di 15 minuti (xx:00–14, 15–29, 30–44, 45–59) una volta in CW e una in SSB. Scambio: RS(T) + progressivo; i soci AGB aggiungono /numero socio (599001/060: qui il numero socio va nel terzo campo). Punti: stesso continente 1, altro continente 3, con soci AGB 5. Moltiplicatori: ogni socio AGB + ogni paese DXCC/WAE (una volta nel contest). Punteggio: punti × moltiplicatori. Fonte: solo vecchie copie su qsl.net/eu1eu (AGB, Activity Group of Belarus), nessuna pagina ufficiale attuale trovata."
+ "notes": "Solo 80 m (CW 3510–3555, SSB 3700–3750). Stazione lavorabile di nuovo in ogni periodo di 15 minuti (xx:00–14, 15–29, 30–44, 45–59) una volta in CW e una in SSB. Scambio: RS(T) + progressivo; i soci AGB aggiungono /numero socio (599001/060: qui il numero socio va nel terzo campo). Punti: stesso continente 1, altro continente 3, con soci AGB 5. Moltiplicatori: ogni socio AGB + ogni paese DXCC/WAE (una volta nel contest). Punteggio: punti × moltiplicatori. Fonte: solo vecchie copie su qsl.net/eu1eu (AGB, Activity Group of Belarus), nessuna pagina ufficiale attuale trovata.",
+ "rules": {
+  "source": "Fonte: solo la vecchia copia del regolamento su qsl.net/eu1eu (edizione 2005 (16 settembre 2005)), https://www.qsl.net/e/eu1eu/contest/agb_nemiga.htm; nessun regolamento ufficiale attuale trovato; verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A – Singolo operatore misto (CW+SSB), socio AGB",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "B",
+    "label": "B – Singolo operatore CW, socio AGB",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW"
+   },
+   {
+    "id": "C",
+    "label": "C – Singolo operatore SSB, socio AGB",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "SSB"
+   },
+   {
+    "id": "D",
+    "label": "D – Singolo operatore misto (CW+SSB)",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "E",
+    "label": "E – Singolo operatore CW",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "CW"
+   },
+   {
+    "id": "F",
+    "label": "F – Singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "SSB"
+   },
+   {
+    "id": "G",
+    "label": "G – Singolo operatore misto (CW+SSB) QRP (massimo 10 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 10
+   },
+   {
+    "id": "H",
+    "label": "H – Multi-operatore",
+    "operator": "MULTI-OP",
+    "band": "80M"
+   },
+   {
+    "id": "I",
+    "label": "I – SWL",
+    "transmitter": "SWL",
+    "notes": "Stesse regole delle stazioni trasmittenti; il nominativo di uno dei corrispondenti non più di 5 volte in ogni periodo di 15 minuti."
+   },
+   {
+    "id": "J",
+    "label": "J – Digitale (RTTY, PSK, AMTOR, PACTOR…)",
+    "mode": "DIGI"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "eu1eu@qsl.net",
+   "deadlineDays": 21,
+   "format": "other",
+   "notes": "Termine indicativo di 3 settimane. Log con ora UTC, modo, nominativo, rapporti inviato e ricevuto, moltiplicatori (solo la prima volta) e punti di ogni QSO. Anche per posta: EU1EU, P.O.Box 143, Minsk 220005, Bielorussia."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

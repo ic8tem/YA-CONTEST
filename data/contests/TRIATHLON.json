@@ -96,5 +96,111 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tre modi in sequenza nello stesso giorno: CW 00:00–07:59, SSB 08:00–15:59, RTTY 16:00–23:59 UTC (il programma non controlla le fasce orarie). 80–10 m senza WARC; tutti lavorano tutti. Scambio: RST + progressivo (anche i greci). Punti: stesso paese 1, stesso continente 2, altro continente 3, più 3 punti per ogni QSO con una stazione greca (SV, SV5, SV9, SV/A: da IK8 un greco vale 5). Doppi contati una volta (il programma: stessa stazione una volta per banda e modo). Moltiplicatori: paesi DXCC per banda e per modo + ogni stazione greca diversa una volta nel contest (il primo QSO con un paese greco vale quindi doppio). Punteggio = punti × moltiplicatori. Categorie SOABAM (tutti i modi), SOAB RTTY/SSB/CW, Team di tre operatori (uno per modo, da comunicare prima del contest). Un trasmettitore, max 8 cambi di banda per ora (più un trasmettitore moltiplicatori); cluster ammesso, self-spot vietato. Log Cabrillo (CONTEST: TRIATHLON-DX-CONTEST) a dxtriathlon@gmail.com entro fine febbraio, nominativo nell'oggetto. Regolamento senza data: ricontrollare prima del contest."
+ "notes": "Tre modi in sequenza nello stesso giorno: CW 00:00–07:59, SSB 08:00–15:59, RTTY 16:00–23:59 UTC (il programma non controlla le fasce orarie). 80–10 m senza WARC; tutti lavorano tutti. Scambio: RST + progressivo (anche i greci). Punti: stesso paese 1, stesso continente 2, altro continente 3, più 3 punti per ogni QSO con una stazione greca (SV, SV5, SV9, SV/A: da IK8 un greco vale 5). Doppi contati una volta (il programma: stessa stazione una volta per banda e modo). Moltiplicatori: paesi DXCC per banda e per modo + ogni stazione greca diversa una volta nel contest (il primo QSO con un paese greco vale quindi doppio). Punteggio = punti × moltiplicatori. Categorie SOABAM (tutti i modi), SOAB RTTY/SSB/CW, Team di tre operatori (uno per modo, da comunicare prima del contest). Un trasmettitore, max 8 cambi di banda per ora (più un trasmettitore moltiplicatori); cluster ammesso, self-spot vietato. Log Cabrillo (CONTEST: TRIATHLON-DX-CONTEST) a dxtriathlon@gmail.com entro fine febbraio, nominativo nell'oggetto. Regolamento senza data: ricontrollare prima del contest.",
+ "rules": {
+  "source": "TRIATHLON-DX-CONTEST Rules (regolamento senza data, cita le edizioni 2013/2014), https://triathlon-dx-contest.blogspot.com/p/rules.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW"
+     ],
+     "utc": "08:00-23:59"
+    },
+    "reason": "Triathlon: CW solo dalle 00:00 alle 07:59 UTC"
+   },
+   {
+    "when": {
+     "mode": [
+      "PH"
+     ],
+     "utc": "00:00-07:59"
+    },
+    "reason": "Triathlon: SSB solo dalle 08:00 alle 15:59 UTC"
+   },
+   {
+    "when": {
+     "mode": [
+      "PH"
+     ],
+     "utc": "16:00-23:59"
+    },
+    "reason": "Triathlon: SSB solo dalle 08:00 alle 15:59 UTC"
+   },
+   {
+    "when": {
+     "mode": [
+      "RTTY"
+     ],
+     "utc": "00:00-15:59"
+    },
+    "reason": "Triathlon: RTTY solo dalle 16:00 alle 23:59 UTC"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOABAM",
+    "label": "Singolo operatore tutte le bande tutti i modi",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "maxBandChangesPerHour": 8,
+    "notes": "Un trasmettitore, al massimo 8 cambi di banda per ora d'orologio; ammesso un secondo trasmettitore solo per nuovi moltiplicatori (anch'esso con 8 cambi l'ora, senza chiamare CQ), da indicare nel log."
+   },
+   {
+    "id": "SOABRTTY",
+    "label": "Singolo operatore tutte le bande solo RTTY",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "maxBandChangesPerHour": 8,
+    "notes": "Un trasmettitore, al massimo 8 cambi di banda per ora d'orologio; ammesso un secondo trasmettitore solo per nuovi moltiplicatori (anch'esso con 8 cambi l'ora, senza chiamare CQ), da indicare nel log."
+   },
+   {
+    "id": "SOABSSB",
+    "label": "Singolo operatore tutte le bande solo SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "maxBandChangesPerHour": 8,
+    "notes": "Un trasmettitore, al massimo 8 cambi di banda per ora d'orologio; ammesso un secondo trasmettitore solo per nuovi moltiplicatori (anch'esso con 8 cambi l'ora, senza chiamare CQ), da indicare nel log."
+   },
+   {
+    "id": "SOABCW",
+    "label": "Singolo operatore tutte le bande solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "maxBandChangesPerHour": 8,
+    "notes": "Un trasmettitore, al massimo 8 cambi di banda per ora d'orologio; ammesso un secondo trasmettitore solo per nuovi moltiplicatori (anch'esso con 8 cambi l'ora, senza chiamare CQ), da indicare nel log."
+   },
+   {
+    "id": "TEAM",
+    "label": "Team Triathlon (tre operatori, uno per modo)",
+    "notes": "Tre radioamatori, ognuno opera un solo modo; elenco del team a dxtriathlon@gmail.com prima dell'inizio. Si può mandare anche il proprio log come singolo modo."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "notes": "Log Cabrillo o ASCII con data, ora UTC, banda e le due stazioni ascoltate, più foglio riassuntivo."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "dxtriathlon@gmail.com",
+   "format": "cabrillo",
+   "notes": "Entro la fine di febbraio dello stesso anno; nominativo nell'oggetto; intestazione CONTEST: TRIATHLON-DX-CONTEST."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

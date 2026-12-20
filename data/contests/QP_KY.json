@@ -130,5 +130,387 @@
   "LOW": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 3 lettere (KY), stato (USA), provincia (Canada), \"DX\". 1 punto in fonia, 2 in CW; niente digitali; ogni stazione una volta per banda e modo. I QSO tra stazioni fuori KY non valgono. Moltiplicatori: le 120 contee (una volta sola: il regolamento non dice per banda o modo); stazioni KY anche stati (con DC) e province; i DX valgono solo punti. Punteggio = punti × moltiplicatori × fattore di potenza (×2 fino a 100 W, ×3 fino a 5 W) + 100 punti per ogni QSO con K4KCG (per banda e modo) + 100 per il log Cabrillo inviato in linea (non modellato). Regolamento 2027 in BOZZA: DA VERIFICARE prima della gara. Non modellati: mobili/expedition che cambiano contea, confini di contea (es. \"SCO/FAY\": due QSO). Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea a 3 lettere (KY), stato (USA), provincia (Canada), \"DX\". 1 punto in fonia, 2 in CW; niente digitali; ogni stazione una volta per banda e modo. I QSO tra stazioni fuori KY non valgono. Moltiplicatori: le 120 contee (una volta sola: il regolamento non dice per banda o modo); stazioni KY anche stati (con DC) e province; i DX valgono solo punti. Punteggio = punti × moltiplicatori × fattore di potenza (×2 fino a 100 W, ×3 fino a 5 W) + 100 punti per ogni QSO con K4KCG (per banda e modo) + 100 per il log Cabrillo inviato in linea (non modellato). Regolamento 2027 in BOZZA: DA VERIFICARE prima della gara. Non modellati: mobili/expedition che cambiano contea, confini di contea (es. \"SCO/FAY\": due QSO). Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2027 Kentucky QSO Party Rules (bozza pubblicata), https://kyqsoparty.org/rules/, verificato il 2026-12-20; categorie fuori Kentucky ricavate dall'elenco dei premi",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "KYQP: i QSO tra stazioni fuori dal Kentucky non contano"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "KY-SO-HP-CW",
+    "label": "Kentucky fissa singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-SO-LP-CW",
+    "label": "Kentucky fissa singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-SO-HP-SSB",
+    "label": "Kentucky fissa singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-SO-LP-SSB",
+    "label": "Kentucky fissa singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-SO-HP-MIXED",
+    "label": "Kentucky fissa singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-SO-LP-MIXED",
+    "label": "Kentucky fissa singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-QRP",
+    "label": "Kentucky fissa QRP (5 W, qualunque modo)",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MO",
+    "label": "Kentucky fissa multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Qualunque potenza e modo; club, scuole, EOC, gruppi. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-U-CW",
+    "label": "Kentucky mobile singolo operatore senza autista, CW",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "L'operatore guida; antenne usabili in movimento. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-A-CW",
+    "label": "Kentucky mobile singolo operatore con autista, CW",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Antenne usabili in movimento. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-U-SSB",
+    "label": "Kentucky mobile singolo operatore senza autista, fonia",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "L'operatore guida; antenne usabili in movimento. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-A-SSB",
+    "label": "Kentucky mobile singolo operatore con autista, fonia",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Antenne usabili in movimento. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-U-MIXED",
+    "label": "Kentucky mobile singolo operatore senza autista, misto",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "L'operatore guida; antenne usabili in movimento. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-A-MIXED",
+    "label": "Kentucky mobile singolo operatore con autista, misto",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "Antenne usabili in movimento. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-MOB-MO",
+    "label": "Kentucky mobile multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Due o più operatori, qualunque modo e autista. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-EXP-SO-1",
+    "label": "Kentucky expedition singolo operatore, una contea",
+    "operator": "SINGLE-OP",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-EXP-SO-N",
+    "label": "Kentucky expedition singolo operatore, più contee",
+    "operator": "SINGLE-OP",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-EXP-MO-1",
+    "label": "Kentucky expedition multi-operatore, una contea",
+    "operator": "MULTI-OP",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "KY-EXP-MO-N",
+    "label": "Kentucky expedition multi-operatore, più contee",
+    "operator": "MULTI-OP",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-HIGH-CW",
+    "label": "USA: singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-LOW-CW",
+    "label": "USA: singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-QRP-CW",
+    "label": "USA: singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-HIGH-SSB",
+    "label": "USA: singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-LOW-SSB",
+    "label": "USA: singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-QRP-SSB",
+    "label": "USA: singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-HIGH-MIXED",
+    "label": "USA: singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-LOW-MIXED",
+    "label": "USA: singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-SO-QRP-MIXED",
+    "label": "USA: singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "USA-MO",
+    "label": "USA: multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Qualunque potenza e modo. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-HIGH-CW",
+    "label": "Canada: singolo operatore alta potenza, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-LOW-CW",
+    "label": "Canada: singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-QRP-CW",
+    "label": "Canada: singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-HIGH-SSB",
+    "label": "Canada: singolo operatore alta potenza, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-LOW-SSB",
+    "label": "Canada: singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-QRP-SSB",
+    "label": "Canada: singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-HIGH-MIXED",
+    "label": "Canada: singolo operatore alta potenza, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-LOW-MIXED",
+    "label": "Canada: singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-SO-QRP-MIXED",
+    "label": "Canada: singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "VE-MO",
+    "label": "Canada: multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Qualunque potenza e modo. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "DX-SO-CW",
+    "label": "DX: singolo operatore, CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Qualunque potenza. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "DX-SO-SSB",
+    "label": "DX: singolo operatore, fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "SSB",
+    "notes": "Qualunque potenza. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "DX-SO-MIXED",
+    "label": "DX: singolo operatore, misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "MIXED",
+    "notes": "Qualunque potenza. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   },
+   {
+    "id": "DX-MO",
+    "label": "DX: multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Qualunque potenza e modo. Fattore di potenza: alta (>100 W) ×1, bassa (100 W) ×2, QRP (5 W) ×3. Spotting sempre ammesso, nessuna classe assistita. Niente digitale."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://kyqsoparty.org/logging/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Cabrillo caricato online entro 2 settimane (2027: 20 giugno 23:59Z); 100 punti di bonus per l'invio online. Orario di inizio 2027 ancora in discussione (forse 10 o 11 EDT, sempre 12 ore)."
+  }
+ }
 }

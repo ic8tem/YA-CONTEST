@@ -72,5 +72,60 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "adif",
- "notes": "Bande 160–6 m senza WARC, ogni stazione una volta per banda. Si chiama \"CQ 070 TDW\". Scambio: numero socio Ø7Ø (in \"Club e numero socio\"); chi non è socio passa 0000 (scrivi 0000 in \"Club e numero socio\"; se l'altro non passa il numero si registra 0000). 1 punto per QSO. Moltiplicatori: numeri Ø7Ø diversi lavorati (0000 compreso), una volta nel contest. Stazioni bonus 2026 (KC6ZTT, VA7GEM, N8TCP, KC3VPB, N3CHX, W3HF): 100 punti per ogni banda su cui le si lavora; l'elenco cambia ogni anno (vedi la pagina del contest). Punteggio = punti × numeri Ø7Ø + bonus. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni."
+ "notes": "Bande 160–6 m senza WARC, ogni stazione una volta per banda. Si chiama \"CQ 070 TDW\". Scambio: numero socio Ø7Ø (in \"Club e numero socio\"); chi non è socio passa 0000 (scrivi 0000 in \"Club e numero socio\"; se l'altro non passa il numero si registra 0000). 1 punto per QSO. Moltiplicatori: numeri Ø7Ø diversi lavorati (0000 compreso), una volta nel contest. Stazioni bonus 2026 (KC6ZTT, VA7GEM, N8TCP, KC3VPB, N3CHX, W3HF): 100 punti per ogni banda su cui le si lavora; l'elenco cambia ogni anno (vedi la pagina del contest). Punteggio = punti × numeri Ø7Ø + bonus. Solo BPSK31, contatti bilaterali, niente cross-band né ripetitori; niente WARC né 60 m. Categorie di potenza: QRP 5 W, Low 25 W, Medium 50 W, High 100 W. Log in formato ADIF (nessun Cabrillo) sull'uploader del club entro 7 giorni.",
+ "rules": {
+  "source": "Regole PODXS Ø7Ø Club (Three Day Weekend), pagina del contest http://www.podxs070.com/o7o-club-sponsored-contests/three-day-weekend e General Contest Rules (\"Contest 2.0\") http://www.podxs070.com/o7o-club-sponsored-contests/general-contest-rules, edizione 2026, verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 72
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "LOW",
+    "label": "Bassa potenza (25 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 25,
+    "notes": "Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "MEDIUM",
+    "label": "Media potenza (50 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "powerMaxW": 50,
+    "notes": "Categoria del club senza equivalente Cabrillo (il log è ADIF). Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   },
+   {
+    "id": "HIGH",
+    "label": "Alta potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "powerMaxW": 100,
+    "notes": "Ammesse anche stazioni di club con un solo operatore. Solo BPSK31, niente cross-band, cross-mode né ripetitori; un solo trasmettitore alla volta, un solo operatore (stazioni di club: operatori a turni senza sovrapposizione); cambio di nominativo sulla stessa stazione non prima di 2 ore; self-spotting ammesso, nessuna categoria assisted."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.podxs070.com/tdw-uploader",
+   "deadlineDays": 7,
+   "format": "adif",
+   "notes": "Solo ADIF tramite l'uploader del contest (attivo dall'inizio del contest). Log con troppi doppi diventano check log."
+  }
+ }
 }

@@ -86,5 +86,116 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "CW e SSB (categorie CW, SSB, MIX); stessa stazione su bande diverse e con modi diversi. Scambio: RS(T) + progressivo da 001. Punti: stesso continente 2 (Europa e Asia contano come un solo continente, Eurasia), continenti diversi 3. Moltiplicatori per banda: paesi della lista del diploma R-150-S (qui approssimati con DXCC + entità WAE); /MM non sono moltiplicatori. Punteggio: punti × moltiplicatori. Log Cabrillo solo via ua9qcq.com entro 10 giorni."
+ "notes": "CW e SSB (categorie CW, SSB, MIX); stessa stazione su bande diverse e con modi diversi. Scambio: RS(T) + progressivo da 001. Punti: stesso continente 2 (Europa e Asia contano come un solo continente, Eurasia), continenti diversi 3. Moltiplicatori per banda: paesi della lista del diploma R-150-S (qui approssimati con DXCC + entità WAE); /MM non sono moltiplicatori. Punteggio: punti × moltiplicatori. Log Cabrillo solo via ua9qcq.com entro 10 giorni.",
+ "rules": {
+  "source": "Регламент CQ-M International DX Contest 2026 (SRR, approvato il 06-05-2026), https://srr.ru/wp-content/uploads/2026/05/Reglament_MS_KV_CQ-M_2026.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOSB-CW",
+    "label": "SOSB CW – singolo operatore monobanda, solo CW",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOSB-SSB",
+    "label": "SOSB SSB – singolo operatore monobanda, solo SSB",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOSB-MIX",
+    "label": "SOSB MIX – singolo operatore monobanda, misto CW e SSB",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-CW",
+    "label": "SOAB CW – singolo operatore tutte le bande, solo CW",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-SSB",
+    "label": "SOAB SSB – singolo operatore tutte le bande, solo SSB",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-MIX",
+    "label": "SOAB MIX – singolo operatore tutte le bande, misto CW e SSB",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-QRP",
+    "label": "SOAB QRP – singolo operatore tutte le bande, fino a 5 W",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-CW-LP",
+    "label": "SOAB CW LP – singolo operatore tutte le bande, fino a 100 W",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-SSB-LP",
+    "label": "SOAB SSB LP – singolo operatore tutte le bande, fino a 100 W",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "SOAB-MIX-LP",
+    "label": "SOAB MIX LP – singolo operatore tutte le bande, fino a 100 W",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   },
+   {
+    "id": "MOST",
+    "label": "MOST – multi-operatore un trasmettitore, misto CW e SSB",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Un solo segnale alla volta; cluster pubblici ammessi, self-spotting vietato; ricevitori remoti fuori dalla stazione vietati; cambi di banda e di modo senza limiti."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://ua9qcq.com",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Solo dal sito web, niente log cartacei; 2026: entro le 11:59 UTC del 21 maggio. Orario diverso di oltre 3 minuti, scambio, banda o modo non coincidenti = QSO annullato per entrambi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

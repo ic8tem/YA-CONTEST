@@ -26,6 +26,11 @@
   "YL": {
    "field": "cat",
    "regex": "^YL$"
+  },
+  "OM": {
+   "field": "cat",
+   "regex": "^OM$",
+   "memberRegex": "^(?!(Y|YL|A|M|ALARA)$).*$"
   }
  },
  "sent": {
@@ -92,5 +97,27 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Le YL lavorano tutti, gli OM solo le YL. Scambio: RS(T) + progressivo da 001 + nome + ALARA (socia) / YL / OM: nel campo ALARA/YL/OM scrivi ALARA (o M) per le socie, YL per le YL non socie, OM per gli OM; l'invio è preimpostato «OM»: aggiungi il tuo nome (e scrivi YL se sei una YL). Punti in fonia: socia ALARA 5, YL non socia (anche gruppi Guide) 4, OM 3 (solo per le YL); in CW punti doppi. Nessun moltiplicatore: punteggio = somma dei punti. Tutte le bande HF tranne 160 m e WARC; valgono anche i QSO via Echolink (non gestiti). La stessa stazione si può rilavorare sulla stessa banda e modo dopo più di un'ora: il programma segna doppio il QSO ripetuto, va lasciato nel log. Log stampabile in Word o Excel (foglio di log ufficiale sul sito) con nome, indirizzo e punteggio, a contest@alara.org.au entro il 30 settembre. Nessun Cabrillo ufficiale: nome CONTEST: ALARA solo indicativo."
+ "notes": "Le YL lavorano tutti, gli OM solo le YL. Scambio: RS(T) + progressivo da 001 + nome + ALARA (socia) / YL / OM: nel campo ALARA/YL/OM scrivi ALARA (o M) per le socie, YL per le YL non socie, OM per gli OM; l'invio è preimpostato «OM»: aggiungi il tuo nome (e scrivi YL se sei una YL). Punti in fonia: socia ALARA 5, YL non socia (anche gruppi Guide) 4, OM 3 (solo per le YL); in CW punti doppi. Nessun moltiplicatore: punteggio = somma dei punti. Tutte le bande HF tranne 160 m e WARC; valgono anche i QSO via Echolink (non gestiti). La stessa stazione si può rilavorare sulla stessa banda e modo dopo più di un'ora: il programma segna doppio il QSO ripetuto, va lasciato nel log. Log stampabile in Word o Excel (foglio di log ufficiale sul sito) con nome, indirizzo e punteggio, a contest@alara.org.au entro il 30 settembre. Nessun Cabrillo ufficiale: nome CONTEST: ALARA solo indicativo.",
+ "rules": {
+  "source": "47th A.L.A.R.A. Contest 2027, https://www.alara.org.au/contests/index.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "OM",
+     "his": "OM"
+    },
+    "reason": "ALARA: gli OM lavorano solo le YL (QSO tra OM non validi)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "submission": {
+   "method": "email",
+   "address": "contest@alara.org.au",
+   "deadlineDays": 32,
+   "format": "other",
+   "notes": "Log stampabile con Word o Excel (foglio di log ufficiale sul sito) o cartaceo, con nome completo, nominativo, indirizzo e punteggio dichiarato; da ricevere entro il 30 settembre. Per posta: Alisha Ashley VK2FASH, 36 Brooklyn Drive, Bourkelands NSW 2650, Australia."
+  }
+ }
 }

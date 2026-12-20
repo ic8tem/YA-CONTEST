@@ -78,5 +78,106 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Parte telegrafia della DIG QSO Party (CW e SSB sono contest separati, come gli SWL). Orari e frequenze: sab 13:00–16:00 UTC 20/15/10 m (14000–14060, 21000–21070, 28000–28070 kHz); dom 07:00–09:00 UTC 80 m (3510–3560 kHz), 09:00–11:00 UTC 40 m (7000–7040 kHz). Chiamata CQ DIG. Scambio: RS(T) + numero di socio DIG; i non soci danno solo il rapporto (se sei socio scrivi il numero in Stazione › Club e numero socio, altrimenti lascialo vuoto). Ogni stazione una volta per banda. Punti: QSO con socio DIG 10, con non socio 1. Moltiplicatori: soci DIG diversi (una volta sola in tutto il contest) + paesi DXCC/WAE per banda. Punteggio = somma dei punti × (soci DIG + paesi). Log preferibilmente Cabrillo su https://dig-contest.de entro due settimane (problemi: DF1HPK, df1hpk@darc.de). Coppe ai vincitori, trofeo al migliore di ogni paese con almeno 10 log e alla migliore YL; attestati PDF per tutti."
+ "notes": "Parte telegrafia della DIG QSO Party (CW e SSB sono contest separati, come gli SWL). Orari e frequenze: sab 13:00–16:00 UTC 20/15/10 m (14000–14060, 21000–21070, 28000–28070 kHz); dom 07:00–09:00 UTC 80 m (3510–3560 kHz), 09:00–11:00 UTC 40 m (7000–7040 kHz). Chiamata CQ DIG. Scambio: RS(T) + numero di socio DIG; i non soci danno solo il rapporto (se sei socio scrivi il numero in Stazione › Club e numero socio, altrimenti lascialo vuoto). Ogni stazione una volta per banda. Punti: QSO con socio DIG 10, con non socio 1. Moltiplicatori: soci DIG diversi (una volta sola in tutto il contest) + paesi DXCC/WAE per banda. Punteggio = somma dei punti × (soci DIG + paesi). Log preferibilmente Cabrillo su https://dig-contest.de entro due settimane (problemi: DF1HPK, df1hpk@darc.de). Coppe ai vincitori, trofeo al migliore di ogni paese con almeno 10 log e alla migliore YL; attestati PDF per tutti.",
+ "rules": {
+  "source": "DIG QSO Party – HF, Rules effective from 2027, https://diplom-interessen-gruppe.info/wp-content/uploads/2026/11/DIG_QSO_Party_English.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "band": [
+      "20",
+      "15",
+      "10"
+     ],
+     "utc": "16:00-12:59"
+    },
+    "reason": "DIG QSO Party: 20, 15 e 10 m solo sabato 13:00–16:00 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "80"
+     ],
+     "utc": "09:00-06:59"
+    },
+    "reason": "DIG QSO Party: 80 m solo domenica 07:00–09:00 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "40"
+     ],
+     "utc": "11:00-08:59"
+    },
+    "reason": "DIG QSO Party: 40 m solo domenica 09:00–11:00 UTC"
+   }
+  ],
+  "timing": {
+   "durationHours": 22
+  },
+  "categories": [
+   {
+    "id": "HF-CW",
+    "label": "Partecipante telegrafia (CW)",
+    "mode": "CW",
+    "notes": "Classifica unica per la sezione CW; trofeo al migliore di ogni paese con almeno 10 log e alla migliore YL."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL",
+    "transmitter": "SWL",
+    "mode": "CW",
+    "notes": "Valgono solo QSO ascoltati per intero con almeno un socio DIG; al massimo 10 QSO con lo stesso socio; tra due soci 10 punti, socio–non socio 1 punto."
+   }
+  ],
+  "segments": [
+   {
+    "band": "20",
+    "mode": "CW",
+    "minKHz": 14000,
+    "maxKHz": 14060,
+    "forbidden": false,
+    "reason": "DIG QSO Party CW: su 20 m si opera solo nei segmenti del regolamento"
+   },
+   {
+    "band": "15",
+    "mode": "CW",
+    "minKHz": 21000,
+    "maxKHz": 21070,
+    "forbidden": false,
+    "reason": "DIG QSO Party CW: su 15 m si opera solo nei segmenti del regolamento"
+   },
+   {
+    "band": "10",
+    "mode": "CW",
+    "minKHz": 28000,
+    "maxKHz": 28070,
+    "forbidden": false,
+    "reason": "DIG QSO Party CW: su 10 m si opera solo nei segmenti del regolamento"
+   },
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "DIG QSO Party CW: su 80 m si opera solo nei segmenti del regolamento"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7000,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "DIG QSO Party CW: su 40 m si opera solo nei segmenti del regolamento"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dig-contest.de",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Preferibilmente Cabrillo; per problemi il contest manager DF1HPK (df1hpk@darc.de)."
+  }
+ }
 }

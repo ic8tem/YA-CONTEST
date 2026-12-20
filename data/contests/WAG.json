@@ -125,5 +125,186 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Valgono solo i QSO con stazioni tedesche (e tra tedeschi). Scambio: non tedeschi RS(T) + progressivo; tedeschi RS(T) + DOK (scrivilo in Stazione › Sezione), NM se non soci DARC/VFDB. Una stazione una volta per banda e per modo. Non tedeschi: 3 punti a QSO; moltiplicatori = distretti DARC (prima lettera del DOK, cifre iniziali dei DOK speciali saltate; NM non vale) per banda, una volta in CW e una in SSB (elenco dl_dok_districts). Tedeschi: 1 punto con DL, 3 con l'Europa, 5 DX; moltiplicatori = paesi DXCC/WAE (IG9/IH9 compresi) per banda e modo. Punteggio = punti × somma dei moltiplicatori. Segmenti senza contest per il JOTA (80 m CW 3560–3800, SSB 3650–3700; 40 m CW 7040–7200, SSB 7080–7130; 20 m CW 14060–14350, SSB 14100–14125 e 14280–14350; 15 m SSB 21350–21450; 10 m SSB 28225–28400 kHz). Vietato l'autospot; multi-op: cambio banda ogni 10 minuti salvo nuovi moltiplicatori. Log Cabrillo (CONTEST: WAG, come negli esempi DARC) sul DARC Contest Hub entro una settimana."
+ "notes": "Valgono solo i QSO con stazioni tedesche (e tra tedeschi). Scambio: non tedeschi RS(T) + progressivo; tedeschi RS(T) + DOK (scrivilo in Stazione › Sezione), NM se non soci DARC/VFDB. Una stazione una volta per banda e per modo. Non tedeschi: 3 punti a QSO; moltiplicatori = distretti DARC (prima lettera del DOK, cifre iniziali dei DOK speciali saltate; NM non vale) per banda, una volta in CW e una in SSB (elenco dl_dok_districts). Tedeschi: 1 punto con DL, 3 con l'Europa, 5 DX; moltiplicatori = paesi DXCC/WAE (IG9/IH9 compresi) per banda e modo. Punteggio = punti × somma dei moltiplicatori. Segmenti senza contest per il JOTA (80 m CW 3560–3800, SSB 3650–3700; 40 m CW 7040–7200, SSB 7080–7130; 20 m CW 14060–14350, SSB 14100–14125 e 14280–14350; 15 m SSB 21350–21450; 10 m SSB 28225–28400 kHz). Vietato l'autospot; multi-op: cambio banda ogni 10 minuti salvo nuovi moltiplicatori. Log Cabrillo (CONTEST: WAG, come negli esempi DARC) sul DARC Contest Hub entro una settimana.",
+ "rules": {
+  "source": "Worked All Germany (WAG) Contest rules 2026 (DARC, con le regole generali DARC), https://www.darc.de/der-club/referate/conteste/wag-contest/en/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!DL",
+     "his": "!DL"
+    },
+    "reason": "WAG: valgono solo i QSO con stazioni tedesche (e tra tedeschi)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-CW-HP",
+    "label": "Singolo operatore CW alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-MIX-LP",
+    "label": "Singolo operatore misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO-MIX-HP",
+    "label": "Singolo operatore misto alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH"
+   },
+   {
+    "id": "SO-MIX-QRP",
+    "label": "Singolo operatore misto QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "MULTI-OP",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "tenMinuteRule": true,
+    "notes": "Cambio di banda ogni 10 minuti salvo nuovi moltiplicatori; altri trasmettitori in parallelo solo per moltiplicatori su altre bande. Un QSO fatto per errore in violazione va marcato X-QSO: nel Cabrillo, non cancellato."
+   },
+   {
+    "id": "TRAINEE",
+    "label": "Trainee (solo stazioni dalla Germania)",
+    "notes": "Solo per stazioni dalla Germania. Dal 2025 non c'è più la categoria SWL."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3560,
+    "maxKHz": 3800,
+    "forbidden": true,
+    "reason": "WAG: 3560–3800 kHz senza contest (CW) per il JOTA"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3650,
+    "maxKHz": 3700,
+    "forbidden": true,
+    "reason": "WAG: 3650–3700 kHz senza contest (SSB) per il JOTA"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7040,
+    "maxKHz": 7200,
+    "forbidden": true,
+    "reason": "WAG: 7040–7200 kHz senza contest (CW) per il JOTA"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7080,
+    "maxKHz": 7130,
+    "forbidden": true,
+    "reason": "WAG: 7080–7130 kHz senza contest (SSB) per il JOTA"
+   },
+   {
+    "band": "20",
+    "mode": "CW",
+    "minKHz": 14060,
+    "maxKHz": 14350,
+    "forbidden": true,
+    "reason": "WAG: 14060–14350 kHz senza contest (CW) per il JOTA"
+   },
+   {
+    "band": "20",
+    "mode": "SSB",
+    "minKHz": 14100,
+    "maxKHz": 14125,
+    "forbidden": true,
+    "reason": "WAG: 14100–14125 kHz senza contest (SSB) per il JOTA"
+   },
+   {
+    "band": "20",
+    "mode": "SSB",
+    "minKHz": 14280,
+    "maxKHz": 14350,
+    "forbidden": true,
+    "reason": "WAG: 14280–14350 kHz senza contest (SSB) per il JOTA"
+   },
+   {
+    "band": "15",
+    "mode": "SSB",
+    "minKHz": 21350,
+    "maxKHz": 21450,
+    "forbidden": true,
+    "reason": "WAG: 21350–21450 kHz senza contest (SSB) per il JOTA"
+   },
+   {
+    "band": "10",
+    "mode": "SSB",
+    "minKHz": 28225,
+    "maxKHz": 28400,
+    "forbidden": true,
+    "reason": "WAG: 28225–28400 kHz senza contest (SSB) per il JOTA"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~waglog/upload.cgi?form=referat&lang=en",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "DARC Contest Hub, entro una settimana dalla fine (2026: 25 ottobre 21:59 UTC). Doppi da non cancellare."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

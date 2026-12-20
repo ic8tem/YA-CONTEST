@@ -56,5 +56,127 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti, solo CW, chiamata CQ MMC. Scambio RST + progressivo. Ogni QSO 1 punto; moltiplicatori: paesi della lista CQ WW, una volta per banda. Punteggio: somma dei punti × somma dei moltiplicatori. Cluster ammesso, vietato l'autospot. Single band solo high power (nel log anche i QSO sulle altre bande); multi-op un solo TX. Log Cabrillo YOURCALL.LOG/.CBR su www.arifano.it/uplog.php entro 14 giorni; la categoria si sceglie al caricamento."
+ "notes": "Tutti lavorano tutti, solo CW, chiamata CQ MMC. Scambio RST + progressivo. Ogni QSO 1 punto; moltiplicatori: paesi della lista CQ WW, una volta per banda. Punteggio: somma dei punti × somma dei moltiplicatori. Cluster ammesso, vietato l'autospot. Single band solo high power (nel log anche i QSO sulle altre bande); multi-op un solo TX. Log Cabrillo YOURCALL.LOG/.CBR su www.arifano.it/uplog.php entro 14 giorni; la categoria si sceglie al caricamento.",
+ "rules": {
+  "source": "https://www.arifano.it/contest_marconi.html (regolamento 2026, 30ª edizione, agg. 24 luglio 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-QRP",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SOSB160",
+    "label": "Singolo operatore monobanda 160 m (solo alta potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "160M",
+    "mode": "CW",
+    "notes": "Nel log anche i QSO sulle altre bande; conta solo la banda scelta al caricamento."
+   },
+   {
+    "id": "SOSB80",
+    "label": "Singolo operatore monobanda 80 m (solo alta potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Nel log anche i QSO sulle altre bande; conta solo la banda scelta al caricamento."
+   },
+   {
+    "id": "SOSB40",
+    "label": "Singolo operatore monobanda 40 m (solo alta potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "40M",
+    "mode": "CW",
+    "notes": "Nel log anche i QSO sulle altre bande; conta solo la banda scelta al caricamento."
+   },
+   {
+    "id": "SOSB20",
+    "label": "Singolo operatore monobanda 20 m (solo alta potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "20M",
+    "mode": "CW",
+    "notes": "Nel log anche i QSO sulle altre bande; conta solo la banda scelta al caricamento."
+   },
+   {
+    "id": "SOSB15",
+    "label": "Singolo operatore monobanda 15 m (solo alta potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "15M",
+    "mode": "CW",
+    "notes": "Nel log anche i QSO sulle altre bande; conta solo la banda scelta al caricamento."
+   },
+   {
+    "id": "SOSB10",
+    "label": "Singolo operatore monobanda 10 m (solo alta potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "10M",
+    "mode": "CW",
+    "notes": "Nel log anche i QSO sulle altre bande; conta solo la banda scelta al caricamento."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore tutte le bande (alta potenza, un trasmettitore)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Un solo trasmettitore, vietate le emissioni simultanee."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.arifano.it/uplog.php",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "File TUOCALL.LOG o TUOCALL.CBR; la categoria si sceglie al caricamento, il punteggio non serve. Cluster ammesso, autospot vietato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

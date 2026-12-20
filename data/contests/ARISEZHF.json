@@ -85,5 +85,174 @@
   "20",
   "15",
   "10"
- ]
+ ],
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "rules": {
+  "source": "Regolamento Contest delle Sezioni A.R.I. 2026 (PDF fornito dall'utente; caricamento log https://contest.ari.it/hf_web/index_hf.php), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!IT"
+    },
+    "reason": "Contest delle Sezioni: valgono solo i QSO con stazioni che operano dal territorio italiano con nominativi I* (non valgono ad es. 9A/I…)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A-HP",
+    "label": "A – Singolo operatore CW alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "A-LP",
+    "label": "A – Singolo operatore CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "B-HP",
+    "label": "B – Singolo operatore SSB alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "B-LP",
+    "label": "B – Singolo operatore SSB bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "C-HP",
+    "label": "C – Singolo operatore RTTY alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY"
+   },
+   {
+    "id": "C-LP",
+    "label": "C – Singolo operatore RTTY bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100
+   },
+   {
+    "id": "D-HP",
+    "label": "D – Singolo operatore misto alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Chi opera in più di un modo deve partecipare al misto."
+   },
+   {
+    "id": "D-LP",
+    "label": "D – Singolo operatore misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "E",
+    "label": "E – Multi-operatore un trasmettitore misto (solo alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Cambi di banda e modo in qualunque momento, ma vietate le trasmissioni simultanee."
+   },
+   {
+    "id": "F",
+    "label": "F – Multi-operatore più trasmettitori misto (solo alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Si opera contemporaneamente sulle 6 bande, sempre un solo segnale per banda."
+   },
+   {
+    "id": "G",
+    "label": "G – SWL singolo operatore misto",
+    "transmitter": "SWL",
+    "mode": "MIXED",
+    "notes": "Stesso nominativo come corrispondente al massimo 3 volte per banda; log entro 60 ore dalla fine."
+   },
+   {
+    "id": "ROOKIE",
+    "label": "Overlay Rookie (licenza da meno di 3 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "ROOKIE",
+    "notes": "Solo per le categorie A–D."
+   },
+   {
+    "id": "YOUTH",
+    "label": "Overlay Youth (meno di 25 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "YOUTH",
+    "notes": "Solo per le categorie A–D."
+   },
+   {
+    "id": "SEZ-IQ",
+    "label": "Overlay Sezione ARI (nominativo di sezione IQ)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "overlay": "SEZ-IQ",
+    "notes": "Solo per la categoria E."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "mode": "RTTY",
+    "minKHz": 1800,
+    "maxKHz": 2000,
+    "forbidden": true,
+    "reason": "Contest delle Sezioni: RTTY solo da 10 a 80 m"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it/hf_web/index_hf.php",
+   "deadlineDays": 6,
+   "format": "cabrillo",
+   "notes": "Solo upload web del Cabrillo; LOCATION: codice ASC della propria sezione. SWL entro 60 ore. Per i primi 5 posti serve la frequenza esatta. Vietato l'autospot."
+  }
+ }
 }

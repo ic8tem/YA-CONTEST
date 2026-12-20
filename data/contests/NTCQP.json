@@ -76,5 +76,30 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Non è un contest ma un'ora di attività CW, qualsiasi tasto (categorie: tasto elettronico o meccanico). Si chiama \"CQ NTC\". Scambio minimo: RST e nome; i soci NTC aggiungono il numero NTC (in \"Club e numero socio\"), gli altri passano NM. Solo 80, 40 e 20 m; stessa stazione una volta per banda. Punti: PF6NTC, PG6NTC e PI4NTC 3, soci NTC 2, altri 1; nessun moltiplicatore. Nei mesi pari ci sono bonus per QSO, una volta per banda (febbraio stazioni olandesi +1, aprile tedesche +1, giugno non soci +5, agosto QSO in QRP +3, ottobre stazioni non PA +1, dicembre speciale San Nicola): non calcolati dal programma. Log Cabrillo (CONTEST: NTC-QP) sul sito NTC entro la domenica successiva."
+ "notes": "Non è un contest ma un'ora di attività CW, qualsiasi tasto (categorie: tasto elettronico o meccanico). Si chiama \"CQ NTC\". Scambio minimo: RST e nome; i soci NTC aggiungono il numero NTC (in \"Club e numero socio\"), gli altri passano NM. Solo 80, 40 e 20 m; stessa stazione una volta per banda. Punti: PF6NTC, PG6NTC e PI4NTC 3, soci NTC 2, altri 1; nessun moltiplicatore. Nei mesi pari ci sono bonus per QSO, una volta per banda (febbraio stazioni olandesi +1, aprile tedesche +1, giugno non soci +5, agosto QSO in QRP +3, ottobre stazioni non PA +1, dicembre speciale San Nicola): non calcolati dal programma. Log Cabrillo (CONTEST: NTC-QP) sul sito NTC entro la domenica successiva.",
+ "rules": {
+  "source": "https://pi4ntc.nl/ntcqp/ (The NTC QSO Party, regolamento 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "ELECTRONIC",
+    "label": "Tasto elettronico (paddle con keyer o computer)",
+    "mode": "CW"
+   },
+   {
+    "id": "MECHANICAL",
+    "label": "Tasto meccanico (bug, tasto verticale, cootie/sideswiper)",
+    "mode": "CW"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://pi4ntc.nl/ntcqp/",
+   "deadlineDays": 3,
+   "format": "cabrillo",
+   "notes": "Cabrillo sul sito NTC (cliccando sul mese corrente nella barra laterale) entro la domenica dopo il QSO party; domande a ntcqp [at] pi4ntc.nl. Frequenze intorno a 3540-3560, 7020-7040, 14040-14060 kHz, nessun'altra banda; RST realistico, non sempre 5NN. Trofei di fine anno solo per i soci NTC."
+  }
+ }
 }

@@ -4030,5 +4030,108 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "CW e SSB (niente digitali), 160–10 m senza WARC; stessa stazione una volta per banda e per modo. Scambio: RST + codice del fuso orario in uso nel giorno del contest (ora legale compresa): HHMM + E (est) / W (ovest), 0000Z per UTC; l'Italia ad aprile passa 0200E. Il codice si invia in automatico per i paesi con un solo fuso presi dalla tabella del regolamento (0100E: G GM GW GI EI CT EA8 CN 3V 7X 5N; 0200E: I IS IT9 DL F EA PA SP SM LA HB ZS 5A SU; 0300E: YO SV LZ OH UR ES YL LY 5B 4X TA 5Z JY; 0530E: VU 4S; 0800E: BY BV VR 9V 9M2 DU V8; 0900E: JA HL); negli altri casi scrivi il tuo codice (es. 0400W) in «Club e numero socio»: le stazioni di paesi con più fusi (W, VE, VK, UA...) senza codice non fanno punti. Elenco dei codici validi in data/lists/wtzc_offsets.csv. Punti: 1 + ore intere della distanza più breve sul quadrante di 24 ore tra il tuo fuso e il suo (da 1 a 13); codice non valido = 0 punti e nessun moltiplicatore. Moltiplicatori: codici di fuso diversi per banda. LIMITE: il bonus «mirror» (+1 moltiplicatore per ogni HHMM lavorato sia in E sia in W, 0000Z escluso) NON è calcolato: aggiungilo a mano. Punteggio: punti × (moltiplicatori di banda + mirror). Solo singolo operatore; potenza HI (>100 W), LO (≤100 W), QRP (≤20 W); categorie CW/SSB/MX × HI/LO/QRP. Cluster e autospot ammessi, operazione remota vietata. Log Cabrillo 3.0 (CONTEST: WTZC) con il modulo «Submit Log» del sito entro 7 giorni."
+ "notes": "CW e SSB (niente digitali), 160–10 m senza WARC; stessa stazione una volta per banda e per modo. Scambio: RST + codice del fuso orario in uso nel giorno del contest (ora legale compresa): HHMM + E (est) / W (ovest), 0000Z per UTC; l'Italia ad aprile passa 0200E. Il codice si invia in automatico per i paesi con un solo fuso presi dalla tabella del regolamento (0100E: G GM GW GI EI CT EA8 CN 3V 7X 5N; 0200E: I IS IT9 DL F EA PA SP SM LA HB ZS 5A SU; 0300E: YO SV LZ OH UR ES YL LY 5B 4X TA 5Z JY; 0530E: VU 4S; 0800E: BY BV VR 9V 9M2 DU V8; 0900E: JA HL); negli altri casi scrivi il tuo codice (es. 0400W) in «Club e numero socio»: le stazioni di paesi con più fusi (W, VE, VK, UA...) senza codice non fanno punti. Elenco dei codici validi in data/lists/wtzc_offsets.csv. Punti: 1 + ore intere della distanza più breve sul quadrante di 24 ore tra il tuo fuso e il suo (da 1 a 13); codice non valido = 0 punti e nessun moltiplicatore. Moltiplicatori: codici di fuso diversi per banda. LIMITE: il bonus «mirror» (+1 moltiplicatore per ogni HHMM lavorato sia in E sia in W, 0000Z escluso) NON è calcolato: aggiungilo a mano. Punteggio: punti × (moltiplicatori di banda + mirror). Solo singolo operatore; potenza HI (>100 W), LO (≤100 W), QRP (≤20 W); categorie CW/SSB/MX × HI/LO/QRP. Cluster e autospot ammessi, operazione remota vietata. Log Cabrillo 3.0 (CONTEST: WTZC) con il modulo «Submit Log» del sito entro 7 giorni.",
+ "rules": {
+  "source": "WTZC – World Time Zone Challenge Rules (edizione 2026), https://wtzc-contest.com/rules, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "WTZC: i modi digitali non sono ammessi (solo CW e SSB)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "CWHI",
+    "label": "Singolo operatore CW alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "CWLO",
+    "label": "Singolo operatore CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "CWQRP",
+    "label": "Singolo operatore CW QRP (20 W)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 20,
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "SSBHI",
+    "label": "Singolo operatore SSB alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "power": "HIGH",
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "SSBLO",
+    "label": "Singolo operatore SSB bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "SSBQRP",
+    "label": "Singolo operatore SSB QRP (20 W)",
+    "operator": "SINGLE-OP",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 20,
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "MXHI",
+    "label": "Singolo operatore misto alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "MXLO",
+    "label": "Singolo operatore misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   },
+   {
+    "id": "MXQRP",
+    "label": "Singolo operatore misto QRP (20 W)",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 20,
+    "notes": "Solo singolo operatore, nessuna distinzione assistito/non assistito; cluster e autospot ammessi, operazione remota vietata."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://wtzc-contest.com/upload",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo 3.0 obbligatorio (CONTEST: WTZC); la categoria si sceglie nella pagina di invio."
+  }
+ }
 }

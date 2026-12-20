@@ -230,5 +230,108 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + provincia e contea/divisione a 5 lettere (NL, PE, NB, NS), provincia/stato (W/VE), \"DX\". 1 punto per QSO in ogni modo; niente digitali; ogni stazione una volta per banda e modo. Fuori dalla regione si lavorano solo stazioni atlantiche; moltiplicatori le 47 contee/divisioni per banda. Stazioni atlantiche: 13 province + 50 stati (DC = MD) per banda (la propria provincia con la prima stazione atlantica: il regolamento dice per banda e modo, qui per banda e una sola provincia \"di casa\", approssimazione); le contee e i DX non sono moltiplicatori. Bonus 5 punti una volta per banda e modo con le stazioni RAC e club (VE1RAC, VE9RAC, VY2RAC, VO1RAC, VO2RAC, VE0CNM, VE0MMA, VO1ACQ, VE9ACQ, VA1ACQ: \"VEOCNM\" nel regolamento letto come VE0CNM). Non modellati: mobili/portatili che cambiano contea, confini di contea. Log Cabrillo AC-QSO-PARTY entro 10 giorni su acqp.ca/logs."
+ "notes": "Scambio: RS(T) + provincia e contea/divisione a 5 lettere (NL, PE, NB, NS), provincia/stato (W/VE), \"DX\". 1 punto per QSO in ogni modo; niente digitali; ogni stazione una volta per banda e modo. Fuori dalla regione si lavorano solo stazioni atlantiche; moltiplicatori le 47 contee/divisioni per banda. Stazioni atlantiche: 13 province + 50 stati (DC = MD) per banda (la propria provincia con la prima stazione atlantica: il regolamento dice per banda e modo, qui per banda e una sola provincia \"di casa\", approssimazione); le contee e i DX non sono moltiplicatori. Bonus 5 punti una volta per banda e modo con le stazioni RAC e club (VE1RAC, VE9RAC, VY2RAC, VO1RAC, VO2RAC, VE0CNM, VE0MMA, VO1ACQ, VE9ACQ, VA1ACQ: \"VEOCNM\" nel regolamento letto come VE0CNM). Non modellati: mobili/portatili che cambiano contea, confini di contea. Log Cabrillo AC-QSO-PARTY entro 10 giorni su acqp.ca/logs.",
+ "rules": {
+  "source": "Atlantic Canada QSO Party 2026, regole B-V26.0.1, https://www.acqp.ca/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "ACQP: le stazioni fuori dall'Atlantic Canada collegano solo stazioni dell'Atlantic Canada (NL, PE, NB, NS)"
+   }
+  ],
+  "timing": {
+   "durationHours": 11
+  },
+  "categories": [
+   {
+    "id": "IN-SO-HP",
+    "label": "Atlantic Canada: singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "IN-SO-LP",
+    "label": "Atlantic Canada: singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "IN-SO-QRP",
+    "label": "Atlantic Canada: singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "IN-MOBILE",
+    "label": "Atlantic Canada: mobile",
+    "notes": "Uno o più operatori, qualunque potenza legale; antenne usabili in movimento, niente rete elettrica; attesi in almeno due contee/divisioni. Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "IN-PORTABLE",
+    "label": "Atlantic Canada: portatile",
+    "notes": "Uno o più operatori, qualunque potenza legale; antenne installate per l'evento, qualunque alimentazione. Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "IN-MULTI-CLUB",
+    "label": "Atlantic Canada: multi-club",
+    "notes": "Uno o più operatori, qualunque potenza legale. Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "IN-MO",
+    "label": "Atlantic Canada: multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Qualunque potenza legale. Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "OUT-SO-HP",
+    "label": "Fuori regione: singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "OUT-SO-LP",
+    "label": "Fuori regione: singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "OUT-SO-QRP",
+    "label": "Fuori regione: singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "OUT-MO",
+    "label": "Fuori regione: multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Qualunque potenza legale. Modo SSB, CW o misto; niente modi digitali. Spotting e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.acqp.ca/logs",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo caricato sul sito; niente altri formati né carta. Indicare il club nell'intestazione."
+  }
+ }
 }

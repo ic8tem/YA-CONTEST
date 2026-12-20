@@ -94,5 +94,85 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Sprint settimanale di 30 minuti (regole del NA CW Sprint con modifiche): 1810–1820, 3540–3545, 7040–7045, 14040–14045, 21040–21045 kHz. Scambio: progressivo, nome e località (stato/provincia; fuori dal Nord America \"DX\"). Valido solo un QSO con almeno una stazione nordamericana. Moltiplicatori come nel NAQP più DC (e 9Y/9Z, P4, PJ0-4/PJ9), contati per banda. Punteggio = QSO × somma dei moltiplicatori di ogni banda. Potenza massima 100 W; skimmer e cluster vietati; regola del QSY di 1 kHz per chi chiama e per chi risponde (il programma non la controlla); non si può rispondere a un CQ dopo le 03:00:00. Le regole possono cambiare di settimana in settimana (vedi la pagina \"Next NS\"). Niente log Cabrillo: il punteggio si pubblica su 3830scores.com entro 48 ore."
+ "notes": "Sprint settimanale di 30 minuti (regole del NA CW Sprint con modifiche): 1810–1820, 3540–3545, 7040–7045, 14040–14045, 21040–21045 kHz. Scambio: progressivo, nome e località (stato/provincia; fuori dal Nord America \"DX\"). Valido solo un QSO con almeno una stazione nordamericana. Moltiplicatori come nel NAQP più DC (e 9Y/9Z, P4, PJ0-4/PJ9), contati per banda. Punteggio = QSO × somma dei moltiplicatori di ogni banda. Potenza massima 100 W; skimmer e cluster vietati; regola del QSY di 1 kHz per chi chiama e per chi risponde (il programma non la controlla); non si può rispondere a un CQ dopo le 03:00:00. Le regole possono cambiare di settimana in settimana (vedi la pagina \"Next NS\"). Niente log Cabrillo: il punteggio si pubblica su 3830scores.com entro 48 ore.",
+ "rules": {
+  "source": "https://ncccsprint.com/rules.html (NS - CW Rules, regole \"nominali\" in vigore, che possono cambiare di settimana in settimana) + regole NCJ NA CW Sprint 2027 a cui rimandano, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!NA",
+     "his": "!NA"
+    },
+    "reason": "NCCC Sprint: valido solo un QSO tra una stazione nordamericana e un'altra"
+   }
+  ],
+  "timing": {
+   "durationHours": 0.5
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore, 100 W o meno",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Vietati skimmer e packet. Regola del QSY di 1 kHz sia per chi chiama CQ sia per chi risponde. Non si risponde a un CQ dopo le 03:00:00 UTC. Ridurre la velocità con le stazioni lente."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "mode": "CW",
+    "minKHz": 1810,
+    "maxKHz": 1820,
+    "forbidden": false,
+    "reason": "NCCC Sprint: su questa banda solo 1810–1820 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3540,
+    "maxKHz": 3545,
+    "forbidden": false,
+    "reason": "NCCC Sprint: su questa banda solo 3540–3545 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7040,
+    "maxKHz": 7045,
+    "forbidden": false,
+    "reason": "NCCC Sprint: su questa banda solo 7040–7045 kHz"
+   },
+   {
+    "band": "20",
+    "mode": "CW",
+    "minKHz": 14040,
+    "maxKHz": 14045,
+    "forbidden": false,
+    "reason": "NCCC Sprint: su questa banda solo 14040–14045 kHz"
+   },
+   {
+    "band": "15",
+    "mode": "CW",
+    "minKHz": 21040,
+    "maxKHz": 21045,
+    "forbidden": false,
+    "reason": "NCCC Sprint: su questa banda solo 21040–21045 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.3830scores.com",
+   "deadlineDays": 2,
+   "format": "other",
+   "notes": "Punteggio da pubblicare sul modulo 3830 (riflettore 3830) entro 48 ore per la classifica NS Ladder; accettato anche l'invio diretto a N6ZFO. Le regole della settimana sono sulla pagina Next NS."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

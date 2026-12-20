@@ -83,5 +83,50 @@
   }
  ],
  "noCallDatabases": true,
- "notes": "Punti: 2 con stazioni europee, 5 fuori Europa (continenti secondo le zone CQ). Moltiplicatori: paesi DXCC più sedi HQ delle associazioni IARU per banda (non per modo); AC, R1, R2, R3 al massimo 4 per banda; le HQ non contano come paesi. Scambio RST + zona ITU (UK = 27), solo 5NN come abbreviazione. Regola 12.5: niente Master.dta / Super Check Partial; il check partial mostra solo i nominativi già lavorati. Cabrillo con colonna trasmettitore 0/1; punteggio in tempo reale (contestonlinescore) obbligatorio."
+ "notes": "Punti: 2 con stazioni europee, 5 fuori Europa (continenti secondo le zone CQ). Moltiplicatori: paesi DXCC più sedi HQ delle associazioni IARU per banda (non per modo); AC, R1, R2, R3 al massimo 4 per banda; le HQ non contano come paesi. Scambio RST + zona ITU (UK = 27), solo 5NN come abbreviazione. Regola 12.5: niente Master.dta / Super Check Partial; il check partial mostra solo i nominativi già lavorati. Cabrillo con colonna trasmettitore 0/1; punteggio in tempo reale (contestonlinescore) obbligatorio.",
+ "rules": {
+  "source": "WRTC 2026 competition rules v1.12, https://www.wrtc2026.org/wp-content/uploads/2026/06/WRTC-2026-competition-rules-v1.12.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "band": [
+      "160"
+     ]
+    },
+    "reason": "WRTC 2026: solo 80, 40, 20, 15 e 10 m"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "WRTC 2026: solo CW e SSB"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "WRTC",
+    "label": "Squadra WRTC (due operatori, due radio)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "overlay": "WRTC",
+    "powerMaxW": 100,
+    "notes": "Radio A e B, 100 W ciascuna; le due radio trasmettono su bande diverse e, fatto un QSO su una banda, tutti i QSO di quella banda vanno fatti con la stessa radio. Vietati cluster, skimmer, database di nominativi e Super Check Partial. Nel Cabrillo colonna trasmettitore 0/1; punteggio in tempo reale obbligatorio."
+   }
+  ],
+  "submission": {
+   "method": "other",
+   "address": "arbitro della stazione",
+   "format": "cabrillo",
+   "notes": "Cabrillo consegnato all'arbitro entro le 12:30 UTC di domenica 12 luglio 2026, insieme al file nel formato del programma di log e alla registrazione audio stereo delle due radio."
+  }
+ }
 }

@@ -88,5 +88,141 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "80 m (CW 3510–3560, SSB 3610–3650 e 3700–3775 kHz) e 40 m (CW 7010–7040, SSB 7060–7100 e 7130–7200 kHz). Ogni stazione una volta per banda; nella classe MIXED anche una volta per modo (il programma conta banda + modo: nelle classi a modo singolo è lo stesso). Scambio: tedeschi RS(T) + DOK (in Stazione › Sezione) o NM se non soci DARC/VFDB; stazioni fuori DL RS(T) + progressivo. 1 punto per QSO; moltiplicatori: ogni DOK e ogni prefisso per banda (in MIXED per banda e modo); NM non vale. Punteggio = punti × moltiplicatori. Chi chiama CQ lascia la frequenza dopo il QSO; massimo 20 cambi di banda o di modo. Log Cabrillo via web upload dxhf2.darc.de/~xmaslog entro 7 giorni (2026: 2 gennaio 2027)."
+ "notes": "80 m (CW 3510–3560, SSB 3610–3650 e 3700–3775 kHz) e 40 m (CW 7010–7040, SSB 7060–7100 e 7130–7200 kHz). Ogni stazione una volta per banda; nella classe MIXED anche una volta per modo (il programma conta banda + modo: nelle classi a modo singolo è lo stesso). Scambio: tedeschi RS(T) + DOK (in Stazione › Sezione) o NM se non soci DARC/VFDB; stazioni fuori DL RS(T) + progressivo. 1 punto per QSO; moltiplicatori: ogni DOK e ogni prefisso per banda (in MIXED per banda e modo); NM non vale. Punteggio = punti × moltiplicatori. Chi chiama CQ lascia la frequenza dopo il QSO; massimo 20 cambi di banda o di modo. Log Cabrillo via web upload dxhf2.darc.de/~xmaslog entro 7 giorni (2026: 2 gennaio 2027).",
+ "rules": {
+  "source": "Rules of the DARC XMAS-Contest 2026, https://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/rules/ (più General Rules for DARC contests), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 2.5
+  },
+  "categories": [
+   {
+    "id": "SO-MIX-LP",
+    "label": "Singolo operatore misto bassa potenza (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "MIXED",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU. Nella classe MIXED ogni stazione si può lavorare una volta per banda e per modo.",
+    "powerMaxW": 100,
+    "band": "ALL"
+   },
+   {
+    "id": "SO-MIX-HP",
+    "label": "Singolo operatore misto alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU. Nella classe MIXED ogni stazione si può lavorare una volta per banda e per modo.",
+    "band": "ALL"
+   },
+   {
+    "id": "SO-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "CW",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "powerMaxW": 100,
+    "band": "ALL"
+   },
+   {
+    "id": "SO-CW-HP",
+    "label": "Singolo operatore CW alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "band": "ALL"
+   },
+   {
+    "id": "SO-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "mode": "SSB",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "powerMaxW": 100,
+    "band": "ALL"
+   },
+   {
+    "id": "SO-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU.",
+    "band": "ALL"
+   },
+   {
+    "id": "TRAINEE",
+    "label": "Trainee (solo stazioni tedesche: prefissi DN1–DN8 e /T)",
+    "notes": "Chi chiama CQ lascia la frequenza a chi ha risposto dopo ogni QSO. Al massimo 20 cambi di banda o di modo in tutto il contest. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Solo per il controllo dei log, senza punteggio."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3510,
+    "maxKHz": 3560,
+    "forbidden": false,
+    "reason": "DARC XMAS: CW su 80 m solo 3510–3560 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3610,
+    "maxKHz": 3650,
+    "forbidden": false,
+    "reason": "DARC XMAS: SSB su 80 m solo 3610–3650 e 3700–3775 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3700,
+    "maxKHz": 3775,
+    "forbidden": false,
+    "reason": "DARC XMAS: SSB su 80 m solo 3610–3650 e 3700–3775 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "DARC XMAS: CW su 40 m solo 7010–7040 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7060,
+    "maxKHz": 7100,
+    "forbidden": false,
+    "reason": "DARC XMAS: SSB su 40 m solo 7060–7100 e 7130–7200 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7130,
+    "maxKHz": 7200,
+    "forbidden": false,
+    "reason": "DARC XMAS: SSB su 40 m solo 7060–7100 e 7130–7200 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/logupload/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo via web upload; 2026: entro il 2 gennaio 2027. Domande: xmas-info@dxhf2.darc.de."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

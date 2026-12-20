@@ -77,5 +77,50 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Mini-contest settimanale di un'ora: ogni sessione è un contest a sé (crea un log per sessione). Aperto a tutti, non serve essere soci. Scambio: nome + numero socio CWops (in Stazione › Club e numero socio, solo cifre); i non soci nome + stato/provincia (USA e Canada, in Sezione) o prefisso DXCC (es. I); gli allievi CW Academy passano CWA. Chiamata \"CQ CWT\". 1 punto per QSO, stessa stazione una volta per banda (160–10 m senza WARC); moltiplicatore = ogni nominativo diverso, una volta nella sessione. Punteggio = QSO × nominativi. Cluster, skimmer, RBN e self-spot ammessi. Niente log da inviare: il punteggio si pubblica su 3830scores.com (CWT-1300, CWT-1900, CWT-0300, CWT-0700) entro 48 ore. Classe di potenza QRP, LP, HP. Il regolamento non indica un nome Cabrillo: \"CW-OPS\" (quello di DXLog/N1MM) è DA VERIFICARE."
+ "notes": "Mini-contest settimanale di un'ora: ogni sessione è un contest a sé (crea un log per sessione). Aperto a tutti, non serve essere soci. Scambio: nome + numero socio CWops (in Stazione › Club e numero socio, solo cifre); i non soci nome + stato/provincia (USA e Canada, in Sezione) o prefisso DXCC (es. I); gli allievi CW Academy passano CWA. Chiamata \"CQ CWT\". 1 punto per QSO, stessa stazione una volta per banda (160–10 m senza WARC); moltiplicatore = ogni nominativo diverso, una volta nella sessione. Punteggio = QSO × nominativi. Cluster, skimmer, RBN e self-spot ammessi. Niente log da inviare: il punteggio si pubblica su 3830scores.com (CWT-1300, CWT-1900, CWT-0300, CWT-0700) entro 48 ore. Classe di potenza QRP, LP, HP. Il regolamento non indica un nome Cabrillo: \"CW-OPS\" (quello di DXLog/N1MM) è DA VERIFICARE.",
+ "rules": {
+  "source": "CWops Tests (CWT) 2026, https://cwops.org/cwops-tests/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "QRP",
+    "label": "QRP",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "notes": "Cluster, skimmer, RBN e self-spotting ammessi."
+   },
+   {
+    "id": "LP",
+    "label": "Bassa potenza (LP)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "LOW",
+    "notes": "Cluster, skimmer, RBN e self-spotting ammessi."
+   },
+   {
+    "id": "HP",
+    "label": "Alta potenza (HP)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Cluster, skimmer, RBN e self-spotting ammessi."
+   },
+   {
+    "id": "ACADEMY",
+    "label": "Academy Single Op (allievi CW Academy)",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "notes": "Gli allievi CW Academy passano CWA al posto di stato/provincia/prefisso. Cluster, skimmer, RBN e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://3830scores.com",
+   "format": "other",
+   "notes": "Nessun log da inviare: si pubblica il punteggio su 3830scores.com per fascia (CWT-1300, CWT-1900, CWT-0300, CWT-0700) entro 48 ore, indicando classe di potenza ed eventuali SO2R/remoto."
+  }
+ }
 }

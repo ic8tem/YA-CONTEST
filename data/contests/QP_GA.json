@@ -126,5 +126,83 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 4 lettere (GA), stato (sigla postale), provincia o \"DX\". 1 punto in SSB, 2 in CW; niente digitali; ogni stazione una volta per banda e modo. Fuori GA si lavorano solo stazioni GA; moltiplicatori le 159 contee, una volta per modo (non per banda; massimo 318). Stazioni GA, una volta per modo: 50 stati (GA compresa, qui con la prima contea) + DC + 13 province (massimo 128); i DX valgono solo punti. Il regolamento non elenca le bande: qui quelle delle frequenze suggerite (160–10 m e 6 m). Non modellati: rover/portatili GA che cambiano contea (si rilavorano una volta per contea, banda e modo; firmano es. KU8E/HARR), linee di contea (due QSO). Log Cabrillo GA-QSO-PARTY entro due settimane dalla pagina di invio del sito (in caso di problemi a gqplogs@gaqsoparty.com)."
+ "notes": "Scambio: RS(T) + contea a 4 lettere (GA), stato (sigla postale), provincia o \"DX\". 1 punto in SSB, 2 in CW; niente digitali; ogni stazione una volta per banda e modo. Fuori GA si lavorano solo stazioni GA; moltiplicatori le 159 contee, una volta per modo (non per banda; massimo 318). Stazioni GA, una volta per modo: 50 stati (GA compresa, qui con la prima contea) + DC + 13 province (massimo 128); i DX valgono solo punti. Il regolamento non elenca le bande: qui quelle delle frequenze suggerite (160–10 m e 6 m). Non modellati: rover/portatili GA che cambiano contea (si rilavorano una volta per contea, banda e modo; firmano es. KU8E/HARR), linee di contea (due QSO). Log Cabrillo GA-QSO-PARTY entro due settimane dalla pagina di invio del sito (in caso di problemi a gqplogs@gaqsoparty.com).",
+ "rules": {
+  "source": "Georgia QSO Party Rules, https://gaqsoparty.com/georgia-qso-party-rules/ (regolamento in vigore, © 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "GQP: le stazioni fuori dalla Georgia non contano i QSO con stazioni non della Georgia o DX"
+   },
+   {
+    "when": {
+     "utc": "04:00-13:59"
+    },
+    "reason": "GQP: pausa tra i due periodi (04:00–13:59Z della domenica), non si opera"
+   }
+  ],
+  "timing": {
+   "durationHours": 30,
+   "maxOperatingHours": 20
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Una persona opera e registra. Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo nominativo, un trasmettitore alla volta. Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "M2",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "notes": "Un solo nominativo; al massimo due trasmettitori su bande o modi diversi (stessa banda ammessa, stesso modo no). Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover singolo operatore (solo Georgia)",
+    "operator": "SINGLE-OP",
+    "notes": "Mobile da almeno due contee con almeno un QSO per contea; antenna usabile in movimento; ammesso un autista che non opera. Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "ROVER-MS",
+    "label": "Rover multi-operatore multi-single (solo Georgia)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Mobile da almeno due contee con almeno un QSO per contea. Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "ROVER-M2",
+    "label": "Rover multi-operatore multi-2 (solo Georgia)",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "mode": "MIXED",
+    "notes": "Mobile da almeno due contee con almeno un QSO per contea; solo modo misto. Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   },
+   {
+    "id": "PORTABLE",
+    "label": "Portatile (solo Georgia)",
+    "notes": "Uno o più operatori, un nominativo, da almeno due contee con almeno un QSO per contea; antenna temporanea non usabile in movimento; un solo segnale alla volta. Potenza: QRP 5 W in CW e 10 W in SSB, bassa 150 W, alta oltre 150 W (senza indicazione = la più alta). Modo misto, SSB o CW; niente digitale. Spotting (APRS, RBN, cluster) e self-spotting ammessi in tutte le categorie."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://gaqsoparty.com/log-submission-2/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Entro due settimane dal weekend del contest. Solo Cabrillo (file NOMINATIVO.LOG), niente log cartacei; in caso di problemi allegato e-mail a gqplogs@gaqsoparty.com. I rover mandano un solo file con tutte le contee."
+  }
+ }
 }

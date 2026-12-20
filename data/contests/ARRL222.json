@@ -65,5 +65,38 @@
  },
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Tutti possono collegare tutti (le stazioni DX sono la regione 18). Bande da 222 MHz a 241 GHz, qualsiasi modo; niente EME, ripetitori né mobili aeronautici. Scambio: locatore a 6 caratteri al momento del QSO (rapporto facoltativo). Punti = km tra i centri dei locatori (arrotondati; stesso locatore = 1 km) × fattore di banda: 222 MHz ×2, 432 ×1, 902 ×4, 1296 ×2, 2,3 GHz ×6, 3,4 e 5,7 GHz ×10, 10 GHz ×6, da 24 GHz in su ×20. Punteggio = somma dei punti, nessun moltiplicatore. Stessa stazione una volta per banda da ciascun quadrato a 4 caratteri: i rover (/R) che cambiano quadrato si ricollegano (il programma li segna doppi) e, se ci sono più QSO tra gli stessi quadrati, vale quello più lungo. Bande oltre 47 GHz non gestite. Cabrillo su contest-log-submission.arrl.org entro 14 giorni. Nome Cabrillo ARRL-222: convenzione dei programmi, non indicata nel regolamento."
+ "notes": "Tutti possono collegare tutti (le stazioni DX sono la regione 18). Bande da 222 MHz a 241 GHz, qualsiasi modo; niente EME, ripetitori né mobili aeronautici. Scambio: locatore a 6 caratteri al momento del QSO (rapporto facoltativo). Punti = km tra i centri dei locatori (arrotondati; stesso locatore = 1 km) × fattore di banda: 222 MHz ×2, 432 ×1, 902 ×4, 1296 ×2, 2,3 GHz ×6, 3,4 e 5,7 GHz ×10, 10 GHz ×6, da 24 GHz in su ×20. Punteggio = somma dei punti, nessun moltiplicatore. Stessa stazione una volta per banda da ciascun quadrato a 4 caratteri: i rover (/R) che cambiano quadrato si ricollegano (il programma li segna doppi) e, se ci sono più QSO tra gli stessi quadrati, vale quello più lungo. Bande oltre 47 GHz non gestite. Cabrillo su contest-log-submission.arrl.org entro 14 giorni. Nome Cabrillo ARRL-222: convenzione dei programmi, non indicata nel regolamento.",
+ "rules": {
+  "source": "ARRL 222 MHz and Up Distance Contest Rules v1.03, https://contests.arrl.org/ContestRules/222-MHz-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOF",
+    "label": "Singolo operatore, stazione fissa",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo segnale per banda alla volta; la stazione fissa non cambia posizione. Nessuna categoria di potenza."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover",
+    "operator": "SINGLE-OP",
+    "notes": "Si sposta tra due o più quadrati; al massimo due operatori; /R in CW e digitale, «rover» in fonia; ricollegabile da ogni quadrato a 4 caratteri."
+   },
+   {
+    "id": "MOF",
+    "label": "Multi-operatore, stazione fissa",
+    "operator": "MULTI-OP",
+    "notes": "Nessuna sottocategoria né categoria di potenza."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest-log-submission.arrl.org",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Niente EME, ripetitori né aeromobili. Tra due quadrati a 4 caratteri sulla stessa banda conta un solo QSO (il più lungo)."
+  }
+ }
 }

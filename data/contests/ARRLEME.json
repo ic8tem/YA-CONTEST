@@ -54,5 +54,70 @@
    "label": "Quadrato"
   }
  ],
- "dupe": "band"
+ "dupe": "band",
+ "rules": {
+  "source": "ARRL International EME Contest Rules v2.0, https://contests.arrl.org/ContestRules/EME-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48
+  },
+  "categories": [
+   {
+    "id": "SO-AM-MB",
+    "label": "Singolo operatore tutti i modi, multibanda",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-AM-SB",
+    "label": "Singolo operatore tutti i modi, monobanda",
+    "operator": "SINGLE-OP",
+    "mode": "MIXED",
+    "notes": "Qualsiasi banda del periodo."
+   },
+   {
+    "id": "SO-CWPH-MB",
+    "label": "Singolo operatore solo CW/fonia, multibanda",
+    "operator": "SINGLE-OP",
+    "notes": "Solo CW e fonia."
+   },
+   {
+    "id": "SO-CWPH-SB",
+    "label": "Singolo operatore solo CW/fonia, monobanda (144, 432 o 1296 MHz)",
+    "operator": "SINGLE-OP",
+    "notes": "Solo CW e fonia; solo 144, 432 o 1296 MHz."
+   },
+   {
+    "id": "MO-AM-MB",
+    "label": "Multi-operatore tutti i modi, multibanda",
+    "operator": "MULTI-OP",
+    "mode": "MIXED"
+   },
+   {
+    "id": "MO-AM-SB",
+    "label": "Multi-operatore tutti i modi, monobanda",
+    "operator": "MULTI-OP",
+    "mode": "MIXED",
+    "notes": "Qualsiasi banda del periodo."
+   },
+   {
+    "id": "MO-CWPH-MB",
+    "label": "Multi-operatore solo CW/fonia, multibanda",
+    "operator": "MULTI-OP",
+    "notes": "Solo CW e fonia."
+   },
+   {
+    "id": "MO-CWPH-SB",
+    "label": "Multi-operatore solo CW/fonia, monobanda (144, 432 o 1296 MHz)",
+    "operator": "MULTI-OP",
+    "notes": "Solo CW e fonia; solo 144, 432 o 1296 MHz."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contests.arrl.org/arrlemescoresubmission.php",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Entro 30 giorni dalla fine dell'ultimo weekend, con il log completo di tutti i weekend; chi opera da più quadrati indica il quadrato in ogni riga QSO. Tutti i QSO via EME. Weekend 1–2: 2,3 GHz e oltre; weekend 3–4: 50–1296 MHz."
+  }
+ }
 }

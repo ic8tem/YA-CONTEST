@@ -140,5 +140,144 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Edizione CW (l'altra edizione è SSB il terzo sabato di aprile). 80–10 m senza WARC, 24 ore. Scambio: i non cinesi RS(T) + progressivo da 001, i cinesi RS(T) + sigla della provincia (34: BJ TJ HE SX NM LN JL HL SH JS ZJ AH FJ JX SD HA HB HN GD GX HI CQ SC GZ YN XZ SN GS QH NX XJ TW HK MO; elenco in data/lists/cn_prov.csv). Cina = BY, BV, VR, XX9, BS7 (Huangyan = HI), BV9P (Dongsha = TW). Punti per i non cinesi: stesso continente 1, altro continente 3, /MM e /AM 2 (senza moltiplicatore); ×2 su 40 e 10 m, ×4 su 80 m; poi ×2 se il corrispondente è cinese. Per i cinesi: Cina e Asia 1, altri continenti 3, stessi fattori di banda. Moltiplicatori per banda: province cinesi + entità DXCC. Punteggio: punti × (province + DXCC). Vietato l'autospot. Penalità: nominativo o scambio errato o NIL tolgono il doppio dei punti del QSO (non simulato). Log Cabrillo (nome file nominativo.log) su http://www.mulandxc.com/index/upload_log entro 7 giorni (o mulandxc@hotmail.com). Nome CONTEST WAPC-CW dal file UDC ufficiale del Mulan DX Club. Categorie HP/LP (≤100 W)/QRP (SSB ≤10 W, CW ≤5 W), SO/MS/M2/MM."
+ "notes": "Edizione CW (l'altra edizione è SSB il terzo sabato di aprile). 80–10 m senza WARC, 24 ore. Scambio: i non cinesi RS(T) + progressivo da 001, i cinesi RS(T) + sigla della provincia (34: BJ TJ HE SX NM LN JL HL SH JS ZJ AH FJ JX SD HA HB HN GD GX HI CQ SC GZ YN XZ SN GS QH NX XJ TW HK MO; elenco in data/lists/cn_prov.csv). Cina = BY, BV, VR, XX9, BS7 (Huangyan = HI), BV9P (Dongsha = TW). Punti per i non cinesi: stesso continente 1, altro continente 3, /MM e /AM 2 (senza moltiplicatore); ×2 su 40 e 10 m, ×4 su 80 m; poi ×2 se il corrispondente è cinese. Per i cinesi: Cina e Asia 1, altri continenti 3, stessi fattori di banda. Moltiplicatori per banda: province cinesi + entità DXCC. Punteggio: punti × (province + DXCC). Vietato l'autospot. Penalità: nominativo o scambio errato o NIL tolgono il doppio dei punti del QSO (non simulato). Log Cabrillo (nome file nominativo.log) su http://www.mulandxc.com/index/upload_log entro 7 giorni (o mulandxc@hotmail.com). Nome CONTEST WAPC-CW dal file UDC ufficiale del Mulan DX Club. Categorie HP/LP (≤100 W)/QRP (SSB ≤10 W, CW ≤5 W), SO/MS/M2/MM.",
+ "rules": {
+  "source": "The 2026 Worked All Provinces of China (WAPC) DX Contest – CW (Mulan DX Club), http://www.mulandxc.com/index/match_info?id=15&_locale=en_US, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "MM",
+    "label": "Multi-operatore multi-trasmettitore (alta potenza)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Trasmettitori senza limite, potenza non distinta; un solo segnale per banda alla volta."
+   },
+   {
+    "id": "M2",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Due bande contemporaneamente, un segnale per banda. Il regolamento la elenca tra le alta potenza ma al punto 5.2.2 (M2-L) la limita a 100 W."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore alta potenza",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH"
+   },
+   {
+    "id": "SOAB",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "band": "ALL",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; tutto (operazioni, log, spot) fatto dal solo operatore."
+   },
+   {
+    "id": "SOSB",
+    "label": "Singolo operatore monobanda alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Una sola banda (80, 40, 20, 15 o 10 m); niente targhe. Un solo segnale alla volta; tutto (operazioni, log, spot) fatto dal solo operatore."
+   },
+   {
+    "id": "MS-L",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "SOAB-FD-L",
+    "label": "Singolo operatore field tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "band": "ALL",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo partecipanti cinesi: antenne temporanee, niente alimentazione di rete, foto della stazione con il log."
+   },
+   {
+    "id": "SOAB-L",
+    "label": "Singolo operatore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "band": "ALL",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; tutto (operazioni, log, spot) fatto dal solo operatore."
+   },
+   {
+    "id": "SOSB-L",
+    "label": "Singolo operatore monobanda bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Una sola banda (80, 40, 20, 15 o 10 m); niente targhe."
+   },
+   {
+    "id": "SOAB-FD-Q",
+    "label": "Singolo operatore field tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Solo partecipanti cinesi: antenne temporanee, niente alimentazione di rete, foto della stazione con il log."
+   },
+   {
+    "id": "SOAB-Q",
+    "label": "Singolo operatore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta; tutto (operazioni, log, spot) fatto dal solo operatore."
+   },
+   {
+    "id": "SOSB-Q",
+    "label": "Singolo operatore monobanda QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Una sola banda (80, 40, 20, 15 o 10 m); niente targhe."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.mulandxc.com/index/upload_log?_locale=en_US",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro 7 giorni (2026: 2026-10-11 06:00 UTC); file nominativo.log. In alternativa email a mulandxc@hotmail.com con nominativo e categoria nell'oggetto e indirizzo postale nel testo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

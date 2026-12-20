@@ -35,6 +35,14 @@
    "continents": [
     "EU"
    ]
+  },
+  "RU/BY": {
+   "countries": [
+    "UA",
+    "UA2",
+    "UA9",
+    "EU"
+   ]
   }
  },
  "sent": {
@@ -248,5 +256,224 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti. Scambio: RS(T) + progressivo da 1 (unico su tutte le bande); le stazioni UK/EI (G, GD, GI, GJ, GM, GU, GW, EI) aggiungono il codice di distretto di 2 lettere (155 codici: i 129 distretti RSGB + 26 contee irlandesi, elenco ukei_districts). Nel Cabrillo i DX mettono '--' al posto del distretto (il programma lo invia; nel ricevuto dei DX il '--' non viene scritto). Se l'altro non passa il numero si logga 0. Punti (80/40 m e, tra parentesi, 20/15/10 m): UK/EI con Europa (UK/EI compresi) 4 (2), con DX extraeuropei 8 (4), doppi tra 01:00 e 04:59 UTC; europei con UK/EI 4 (2), con Europa 2 (1), con DX 4 (2); extraeuropei con UK/EI 8 (4), con Europa 4 (2), con DX 2 (1). Moltiplicatori per banda: paesi DXCC esclusi quelli UK/EI + distretti UK/EI (i QSO con UK/EI valgono solo come distretto). Punteggio: punti × moltiplicatori. Vietato l'autospot. Log Cabrillo con frequenze al kHz sul robot UKEICC entro 24 ore. Russia e Bielorussia non possono partecipare (i QSO con loro valgono)."
+ "notes": "Tutti lavorano tutti. Scambio: RS(T) + progressivo da 1 (unico su tutte le bande); le stazioni UK/EI (G, GD, GI, GJ, GM, GU, GW, EI) aggiungono il codice di distretto di 2 lettere (155 codici: i 129 distretti RSGB + 26 contee irlandesi, elenco ukei_districts). Nel Cabrillo i DX mettono '--' al posto del distretto (il programma lo invia; nel ricevuto dei DX il '--' non viene scritto). Se l'altro non passa il numero si logga 0. Punti (80/40 m e, tra parentesi, 20/15/10 m): UK/EI con Europa (UK/EI compresi) 4 (2), con DX extraeuropei 8 (4), doppi tra 01:00 e 04:59 UTC; europei con UK/EI 4 (2), con Europa 2 (1), con DX 4 (2); extraeuropei con UK/EI 8 (4), con Europa 4 (2), con DX 2 (1). Moltiplicatori per banda: paesi DXCC esclusi quelli UK/EI + distretti UK/EI (i QSO con UK/EI valgono solo come distretto). Punteggio: punti × moltiplicatori. Vietato l'autospot. Log Cabrillo con frequenze al kHz sul robot UKEICC entro 24 ore. Russia e Bielorussia non possono partecipare (i QSO con loro valgono).",
+ "rules": {
+  "source": "UK/EI DX Contests – 2026 Rules (UKEICC), https://www.ukeicc.com/dx-contest-rules.php, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "RU/BY"
+    },
+    "reason": "UK/EI DX: non si accettano log da Russia e Bielorussia (i QSO con loro valgono per gli altri)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-U-HIGH-24H",
+    "label": "Singolo operatore non assistito alta potenza (1500 W) 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Nessun aiuto di segnalazione dei QSO (cluster, skimmer…). Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-U-HIGH-12H",
+    "label": "Singolo operatore non assistito alta potenza (1500 W) 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Un solo segnale alla volta. Nessun aiuto di segnalazione dei QSO (cluster, skimmer…). Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-U-LOW-24H",
+    "label": "Singolo operatore non assistito bassa potenza (100 W) 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Nessun aiuto di segnalazione dei QSO (cluster, skimmer…). Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-U-LOW-12H",
+    "label": "Singolo operatore non assistito bassa potenza (100 W) 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Un solo segnale alla volta. Nessun aiuto di segnalazione dei QSO (cluster, skimmer…). Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-U-QRP-24H",
+    "label": "Singolo operatore non assistito QRP (5 W) 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Nessun aiuto di segnalazione dei QSO (cluster, skimmer…). Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-U-QRP-12H",
+    "label": "Singolo operatore non assistito QRP (5 W) 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Un solo segnale alla volta. Nessun aiuto di segnalazione dei QSO (cluster, skimmer…). Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-A-HIGH-24H",
+    "label": "Singolo operatore assistito alta potenza (1500 W) 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Cluster ammesso, autospot vietato. Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-A-HIGH-12H",
+    "label": "Singolo operatore assistito alta potenza (1500 W) 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Un solo segnale alla volta. Cluster ammesso, autospot vietato. Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-A-LOW-24H",
+    "label": "Singolo operatore assistito bassa potenza (100 W) 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Cluster ammesso, autospot vietato. Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-A-LOW-12H",
+    "label": "Singolo operatore assistito bassa potenza (100 W) 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Un solo segnale alla volta. Cluster ammesso, autospot vietato. Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-A-QRP-24H",
+    "label": "Singolo operatore assistito QRP (5 W) 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Cluster ammesso, autospot vietato. Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "SO-A-QRP-12H",
+    "label": "Singolo operatore assistito QRP (5 W) 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "maxOperatingHours": 12,
+    "minOffTimeMinutes": 60,
+    "notes": "Un solo segnale alla volta. Cluster ammesso, autospot vietato. Overlay facoltativi (scelti al caricamento sul robot): SINGLE-ELEMENT ANTENNA (una sola antenna per tutte le bande) e ROOKIE (licenza da 3 anni o meno)."
+   },
+   {
+    "id": "MULTI",
+    "label": "Multi-operatore (24 ore, alta potenza, assistito)",
+    "operator": "MULTI-OP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Più operatori, uno o più trasmettitori; un solo segnale per banda alla volta. Tutto entro un cerchio di 500 m."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3600,
+    "maxKHz": 3650,
+    "forbidden": false,
+    "reason": "UK/EI DX: in SSB su 80 m solo 3600–3650 e 3700–3800 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3700,
+    "maxKHz": 3800,
+    "forbidden": false,
+    "reason": "UK/EI DX: in SSB su 80 m solo 3600–3650 e 3700–3800 kHz"
+   },
+   {
+    "band": "20",
+    "mode": "SSB",
+    "minKHz": 14125,
+    "maxKHz": 14300,
+    "forbidden": false,
+    "reason": "UK/EI DX: in SSB su 20 m solo 14125–14300 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://logs.ukeicc.com/cgi-bin/hfenter.pl?Contest=DX%20SSB%20Contest",
+   "deadlineDays": 1,
+   "format": "cabrillo",
+   "notes": "Entro 24 ore dalla fine; un solo log con tutte le bande, QSO in ordine di progressivo inviato, frequenze al kHz (necessarie per i premi). Categorie e overlay si scelgono sul robot; il nome del team va nel campo 'Name of Group'."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

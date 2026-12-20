@@ -100,5 +100,54 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Evento di preparazione alle emergenze (massimo 100 W PEP). Scambio: classe (numero di trasmettitori che possono trasmettere insieme) + categoria (H casa, I interno, O esterno, M mobile), es. 2M, da mettere in \"Club e numero socio\", e sezione ARRL/RAC (USA e Canada), MX (Messico) o DX (tutti gli altri). Tutte le bande tranne 60, 30, 17 e 12 m; niente modi WSJT (FT8, FT4...), ripetitori o collegamenti via internet. Stessa stazione una volta per banda e gruppo di modi (fonia, CW, digitale): fonia 1 punto, CW e digitale 2. Punteggio = punti QSO × (moltiplicatore degli obiettivi + 1): gli obiettivi (alimentazione alternativa, fuori casa, più antenne, SSTV, Winlink, bollettino, 6/12 bande, più modi, QRP, 6 ore continue...) si dichiarano all'invio del log e non sono calcolati dal programma. Log Cabrillo (CONTEST: WFD, X-EXCHANGE con classe e categoria) o ADIF su winterfieldday.org entro il 1° marzo."
+ "notes": "Evento di preparazione alle emergenze (massimo 100 W PEP). Scambio: classe (numero di trasmettitori che possono trasmettere insieme) + categoria (H casa, I interno, O esterno, M mobile), es. 2M, da mettere in \"Club e numero socio\", e sezione ARRL/RAC (USA e Canada), MX (Messico) o DX (tutti gli altri). Tutte le bande tranne 60, 30, 17 e 12 m; niente modi WSJT (FT8, FT4...), ripetitori o collegamenti via internet. Stessa stazione una volta per banda e gruppo di modi (fonia, CW, digitale): fonia 1 punto, CW e digitale 2. Punteggio = punti QSO × (moltiplicatore degli obiettivi + 1): gli obiettivi (alimentazione alternativa, fuori casa, più antenne, SSTV, Winlink, bollettino, 6/12 bande, più modi, QRP, 6 ore continue...) si dichiarano all'invio del log e non sono calcolati dal programma. Log Cabrillo (CONTEST: WFD, X-EXCHANGE con classe e categoria) o ADIF su winterfieldday.org entro il 1° marzo.",
+ "rules": {
+  "source": "Winter Field Day 2027 rules (WFDA), https://winterfieldday.org/sop.php, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4"
+     ]
+    },
+    "reason": "Winter Field Day: i modi WSJT (FT8, FT4…) non sono ammessi"
+   }
+  ],
+  "timing": {
+   "durationHours": 30
+  },
+  "categories": [
+   {
+    "id": "H",
+    "label": "H – Stazione da casa",
+    "powerMaxW": 100,
+    "notes": "Dentro un'abitazione permanente. Classe = numero di trasmettitori che possono trasmettere insieme; massimo 100 W PEP per tutti. Nel Cabrillo CATEGORY-POWER: QRP (≤5 W CW/digitale, ≤10 W fonia) o LOW (≤100 W), X-EXCHANGE con classe e categoria. Niente operazione remota; tutto entro un cerchio di 300 m."
+   },
+   {
+    "id": "I",
+    "label": "I – Stazione al chiuso fuori casa",
+    "powerMaxW": 100,
+    "notes": "Edificio isolato su fondamenta permanenti (chiesa, EOC, sede del club, baita…). Classe = numero di trasmettitori che possono trasmettere insieme; massimo 100 W PEP per tutti. Nel Cabrillo CATEGORY-POWER: QRP (≤5 W CW/digitale, ≤10 W fonia) o LOW (≤100 W), X-EXCHANGE con classe e categoria. Niente operazione remota; tutto entro un cerchio di 300 m."
+   },
+   {
+    "id": "O",
+    "label": "O – Stazione all'aperto",
+    "powerMaxW": 100,
+    "notes": "Riparo parzialmente o del tutto esposto, senza impianti (tenda, gazebo, tavolo da picnic…). Classe = numero di trasmettitori che possono trasmettere insieme; massimo 100 W PEP per tutti. Nel Cabrillo CATEGORY-POWER: QRP (≤5 W CW/digitale, ≤10 W fonia) o LOW (≤100 W), X-EXCHANGE con classe e categoria. Niente operazione remota; tutto entro un cerchio di 300 m."
+   },
+   {
+    "id": "M",
+    "label": "M – Stazione mobile",
+    "powerMaxW": 100,
+    "notes": "Struttura mobile o che può diventarlo (camper, auto, rimorchio, barca…). Classe = numero di trasmettitori che possono trasmettere insieme; massimo 100 W PEP per tutti. Nel Cabrillo CATEGORY-POWER: QRP (≤5 W CW/digitale, ≤10 W fonia) o LOW (≤100 W), X-EXCHANGE con classe e categoria. Niente operazione remota; tutto entro un cerchio di 300 m."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.winterfieldday.org",
+   "format": "cabrillo",
+   "notes": "Modulo sul sito con file Cabrillo o ADIF, entro le 23:59 UTC del 1° marzo; niente log in ritardo. Gli obiettivi completati si dichiarano nel modulo. File nominativo.log o .txt."
+  }
+ }
 }

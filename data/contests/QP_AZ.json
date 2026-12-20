@@ -146,5 +146,157 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea a 3 lettere (AZ), stato o provincia/territorio a 2 lettere (W/VE), prefisso DXCC (DX; qui \"I\"). 1 punto in fonia, 2 in CW; ogni stazione fissa una volta per banda e modo (al massimo 12 QSO). Fuori AZ si lavorano solo stazioni AZ; moltiplicatori le 15 contee per banda e modo (massimo 180). Stazioni AZ, una volta per modo: 50 stati (AZ con la prima contea AZ, MD e DC insieme) + 13 province + DXCC; le contee non sono moltiplicatori per chi è in AZ. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con K7A. Non modellati: mobili/expedition che cambiano contea (si rilavorano) e linee di contea (un QSO per contea). Log Cabrillo entro 10 giorni (2026: 21 ottobre 00:00Z) con l’app web azqp.contesting.com. Nome Cabrillo non indicato dagli organizzatori: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea a 3 lettere (AZ), stato o provincia/territorio a 2 lettere (W/VE), prefisso DXCC (DX; qui \"I\"). 1 punto in fonia, 2 in CW; ogni stazione fissa una volta per banda e modo (al massimo 12 QSO). Fuori AZ si lavorano solo stazioni AZ; moltiplicatori le 15 contee per banda e modo (massimo 180). Stazioni AZ, una volta per modo: 50 stati (AZ con la prima contea AZ, MD e DC insieme) + 13 province + DXCC; le contee non sono moltiplicatori per chi è in AZ. Punteggio = punti × moltiplicatori + 100 punti una volta sola per il QSO con K7A. Non modellati: mobili/expedition che cambiano contea (si rilavorano) e linee di contea (un QSO per contea). Log Cabrillo entro 10 giorni (2026: 21 ottobre 00:00Z) con l’app web azqp.contesting.com. Nome Cabrillo non indicato dagli organizzatori: nome standard WWROF.",
+ "rules": {
+  "source": "2026 Arizona QSO Party Rules, https://www.azqp.org/rules (pagina con orario 2027), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "AZQP: le stazioni fuori dall'Arizona collegano solo stazioni dell'Arizona"
+   }
+  ],
+  "timing": {
+   "durationHours": 14
+  },
+  "categories": [
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "notes": "Nessuna distinzione di operatori, potenza o modo; stazione autonoma capace di muoversi in una o più contee dell'Arizona. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "EXP-MO",
+    "label": "Expedition multi-operatore (county-line o single-county)",
+    "operator": "MULTI-OP",
+    "notes": "Nessuna distinzione di trasmettitori, potenza o modo; postazione temporanea con antenne installate per il contest. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "EXP-SO",
+    "label": "Expedition singolo operatore (county-line o single-county)",
+    "operator": "SINGLE-OP",
+    "notes": "Nessuna distinzione di potenza o modo; postazione temporanea con antenne installate per il contest. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Nessuna distinzione di potenza o modo. Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MS-HP",
+    "label": "Multi-operatore un trasmettitore alta potenza (>100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MS-LP",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-HIGH-MIXED",
+    "label": "Singolo operatore alta potenza (>100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-HIGH-CW",
+    "label": "Singolo operatore alta potenza (>100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-HIGH-SSB",
+    "label": "Singolo operatore alta potenza (>100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LOW-MIXED",
+    "label": "Singolo operatore bassa potenza (100 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LOW-CW",
+    "label": "Singolo operatore bassa potenza (100 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-LOW-SSB",
+    "label": "Singolo operatore bassa potenza (100 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP-MIXED",
+    "label": "Singolo operatore QRP (5 W), misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP-CW",
+    "label": "Singolo operatore QRP (5 W), CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP-SSB",
+    "label": "Singolo operatore QRP (5 W), fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Spotting e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.azqp.org/logs",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Cabrillo con la Log Submission Web App, entro le 00:00Z del 10° giorno (2026: 21 ottobre)."
+  }
+ }
 }

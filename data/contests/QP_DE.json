@@ -185,5 +185,59 @@
   "LOW": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: rapporto + contea (DE: NDE, KDE, SDE), stato/provincia o \"DX\" (gli altri). Punti in HF: stazioni fuori DE 10 in fonia e 20 in CW/digitale; stazioni DE 1 in fonia e 2 in CW/digitale; dai 6 m in su per tutti 1 in fonia e 2 in CW/digitale (anche via ripetitore dentro il Delaware). Ogni stazione una volta per banda e modo (CW, fonia, digitale). Fuori DE si lavorano solo stazioni DE; moltiplicatori le 3 contee. Stazioni DE: stati + province + DXCC; i QSO tra stazioni DE valgono solo punti. Il regolamento dice \"Multipliers are counted only once\" e \"Multipliers are by Band\": qui una volta per banda (DA VERIFICARE). Punteggio × fattore di potenza (fino a 100 W ×2, fino a 5 W ×3) + 50 punti per il log elettronico (non modellato). FT8/FT4 con la modalità Field Day di WSJT-X (1A/2A/3A DE) in un secondo log Cabrillo: non modellato. Non modellati: mobili che cambiano contea, linee di contea (due QSO). Log per e-mail entro 30 giorni (il regolamento indica anche il 10 giugno). Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: rapporto + contea (DE: NDE, KDE, SDE), stato/provincia o \"DX\" (gli altri). Punti in HF: stazioni fuori DE 10 in fonia e 20 in CW/digitale; stazioni DE 1 in fonia e 2 in CW/digitale; dai 6 m in su per tutti 1 in fonia e 2 in CW/digitale (anche via ripetitore dentro il Delaware). Ogni stazione una volta per banda e modo (CW, fonia, digitale). Fuori DE si lavorano solo stazioni DE; moltiplicatori le 3 contee. Stazioni DE: stati + province + DXCC; i QSO tra stazioni DE valgono solo punti. Il regolamento dice \"Multipliers are counted only once\" e \"Multipliers are by Band\": qui una volta per banda (DA VERIFICARE). Punteggio × fattore di potenza (fino a 100 W ×2, fino a 5 W ×3) + 50 punti per il log elettronico (non modellato). FT8/FT4 con la modalità Field Day di WSJT-X (1A/2A/3A DE) in un secondo log Cabrillo: non modellato. Non modellati: mobili che cambiano contea, linee di contea (due QSO). Log per e-mail entro 30 giorni (il regolamento indica anche il 10 giugno). Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Delaware QSO Party, \"Current Rules\" https://fsarc.org/qsoparty/rules-2024.html (testo 2024, in vigore nel 2026), verificato il 2026-12-20; il regolamento non indica gli orari né le categorie oltre a potenza e multi-single",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "DEQP: le stazioni fuori dal Delaware collegano solo stazioni del Delaware"
+   }
+  ],
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore oltre 100 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Fattore di potenza sul punteggio: oltre 100 W ×1, fino a 100 W ×2, fino a 5 W ×3; log senza potenza = oltre 100 W. Self-spotting ammesso."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore fino a 100 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Fattore di potenza sul punteggio: oltre 100 W ×1, fino a 100 W ×2, fino a 5 W ×3; log senza potenza = oltre 100 W. Self-spotting ammesso."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore fino a 5 W",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Fattore di potenza sul punteggio: oltre 100 W ×1, fino a 100 W ×2, fino a 5 W ×3; log senza potenza = oltre 100 W. Self-spotting ammesso."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Unica categoria multi-operatore ammessa. Fattore di potenza sul punteggio: oltre 100 W ×1, fino a 100 W ×2, fino a 5 W ×3; log senza potenza = oltre 100 W. Self-spotting ammesso."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "qsoparty@gmail.com",
+   "deadlineDays": 30,
+   "format": "cabrillo",
+   "notes": "Il regolamento dice sia \"entro 30 giorni\" sia \"10 giugno\". Cabrillo (file NOMINATIVO.log o .cbr) per e-mail, nominativo e \"DE QSO Party Log\" nell'oggetto; 50 punti di bonus per l'invio elettronico. I QSO FT8/FT4 (overlay Field Day di WSJT-X) in un secondo file NOMINATIVO.cbr. Log cartacei solo sotto i 50 QSO, per posta (P.O. Box 1050, Newark, DE 19715-1050)."
+  }
+ }
 }

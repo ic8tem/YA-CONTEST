@@ -199,5 +199,237 @@
    },
    "points": 2
   }
- ]
+ ],
+ "rules": {
+  "source": "9A DX Contest Rules, ottobre 2026, https://9adx-contest.com/rules.php, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A01",
+    "label": "Singolo operatore tutte le bande, misto, alta potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "A02",
+    "label": "Singolo operatore tutte le bande, misto, bassa potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "A03",
+    "label": "Singolo operatore tutte le bande, misto, QRP – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "A04",
+    "label": "Singolo operatore tutte le bande, CW, alta potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "A05",
+    "label": "Singolo operatore tutte le bande, CW, bassa potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "A06",
+    "label": "Singolo operatore tutte le bande, SSB, alta potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "A07",
+    "label": "Singolo operatore tutte le bande, SSB, bassa potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "A08",
+    "label": "Singolo operatore monobanda, misto, alta potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Nel log tutti i QSO; conta solo la banda indicata nell'intestazione Cabrillo."
+   },
+   {
+    "id": "A09",
+    "label": "Singolo operatore due bande, misto, alta potenza – stazioni croate (9A)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Due bande a scelta; per le stazioni europee e 9A almeno una tra 160, 80 e 40 m, altrimenti il log passa in A01."
+   },
+   {
+    "id": "A10",
+    "label": "Multi-operatore un trasmettitore, misto, alta potenza – stazioni croate (9A)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "tenMinuteRule": true,
+    "notes": "Almeno 10 minuti su una banda (dal primo QSO); un secondo trasmettitore (MULT) solo su un'altra banda e solo per nuovi moltiplicatori, con la sua regola dei 10 minuti, senza chiamare CQ. Nel log va indicato RUN o MULT per ogni QSO."
+   },
+   {
+    "id": "B01",
+    "label": "Singolo operatore tutte le bande, misto, alta potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "B02",
+    "label": "Singolo operatore tutte le bande, misto, bassa potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "B03",
+    "label": "Singolo operatore tutte le bande, misto, QRP – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5
+   },
+   {
+    "id": "B04",
+    "label": "Singolo operatore tutte le bande, CW, alta potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "B05",
+    "label": "Singolo operatore tutte le bande, CW, bassa potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "B06",
+    "label": "Singolo operatore tutte le bande, SSB, alta potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "B07",
+    "label": "Singolo operatore tutte le bande, SSB, bassa potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100
+   },
+   {
+    "id": "B08",
+    "label": "Singolo operatore monobanda, misto, alta potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Nel log tutti i QSO; conta solo la banda indicata nell'intestazione Cabrillo."
+   },
+   {
+    "id": "B09",
+    "label": "Singolo operatore due bande, misto, alta potenza – stazioni internazionali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Due bande a scelta; per le stazioni europee e 9A almeno una tra 160, 80 e 40 m, altrimenti il log passa in B01."
+   },
+   {
+    "id": "B10",
+    "label": "Multi-operatore un trasmettitore, misto, alta potenza – stazioni internazionali",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "tenMinuteRule": true,
+    "notes": "Almeno 10 minuti su una banda (dal primo QSO); un secondo trasmettitore (MULT) solo su un'altra banda e solo per nuovi moltiplicatori, con la sua regola dei 10 minuti, senza chiamare CQ. Nel log va indicato RUN o MULT per ogni QSO."
+   },
+   {
+    "id": "YOUTH",
+    "label": "Sovrapposta YOUTH (meno di 26 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "YOUTH",
+    "notes": "Da aggiungere a una categoria single-op (A01–A09 o B01–B09) con CATEGORY-OVERLAY: YOUTH."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL (categoria comune 9A e non 9A)",
+    "transmitter": "SWL",
+    "notes": "1 punto per stazione una volta per banda e modo; nel log entrambi i nominativi e gli scambi; moltiplicatori come per le stazioni non 9A."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://9adx-contest.com",
+   "deadlineDays": 2,
+   "format": "cabrillo",
+   "notes": "Solo log elettronici Cabrillo (file nominativo.log) dalla pagina Log Upload, entro 48 ore (13:59 UTC del martedì). Nel log la frequenza esatta di ogni QSO, altrimenti niente premi. Oltre 1500 W solo check log. Autospot vietato in CW."
+  }
+ }
 }

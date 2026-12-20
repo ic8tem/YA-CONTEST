@@ -71,5 +71,203 @@
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
  "notes": "Solo 80 m (CW 3520–3550, SSB 3610–3660 kHz), max 100 W (QRP 5 W CW / 10 W SSB). Scambio RS(T) + progressivo da 001. SSB 1 punto, CW 2. Moltiplicatori: prefissi ZL, VK e dell'Oceania diversi per ciascun modo. Punteggio: punti × moltiplicatori. La stessa stazione si può lavorare una volta in SSB e una in CW in OGNI periodo di un'ora (08, 09, 10 UTC), non in QSO consecutivi: il programma segna come doppio il secondo QSO nello stesso modo anche se in un altro periodo, va lasciato nel log. Log Cabrillo a contests@nzart.org.nz entro il 31 luglio. Nome CONTEST: del Cabrillo non indicato dal regolamento (file UDC N1MM): da confermare. Stesso corrispondente rilavorabile in ogni ora (periodi di 60 minuti allineati all'ora UTC).",
- "dupePeriodMinutes": 60
+ "dupePeriodMinutes": 60,
+ "rules": {
+  "source": "https://nzart.org.nz/activities/contests/memorial-contest/ (NZART Memorial Contest, regolamento aggiornato al 7 dicembre 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "SO-MIXED-OPEN",
+    "label": "Singolo operatore, misto SSB e CW, Open (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "SO-MIXED-QRP",
+    "label": "Singolo operatore, misto SSB e CW, QRP (5 W CW / 10 W SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 10,
+    "notes": "QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "SO-CW-OPEN",
+    "label": "Singolo operatore, solo CW, Open (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "SO-CW-QRP",
+    "label": "Singolo operatore, solo CW, QRP (5 W CW / 10 W SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "SO-SSB-OPEN",
+    "label": "Singolo operatore, solo SSB, Open (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "SO-SSB-QRP",
+    "label": "Singolo operatore, solo SSB, QRP (5 W CW / 10 W SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 10,
+    "notes": "QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "SON-MIXED-OPEN",
+    "label": "Singolo operatore nuovo (licenza da meno di 36 mesi), misto SSB e CW, Open (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Indicare i mesi di licenza nel commento Cabrillo o nel summary. Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "SON-MIXED-QRP",
+    "label": "Singolo operatore nuovo (licenza da meno di 36 mesi), misto SSB e CW, QRP (5 W CW / 10 W SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 10,
+    "notes": "Indicare i mesi di licenza nel commento Cabrillo o nel summary. QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "SON-CW-OPEN",
+    "label": "Singolo operatore nuovo (licenza da meno di 36 mesi), solo CW, Open (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Indicare i mesi di licenza nel commento Cabrillo o nel summary. Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "SON-CW-QRP",
+    "label": "Singolo operatore nuovo (licenza da meno di 36 mesi), solo CW, QRP (5 W CW / 10 W SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Indicare i mesi di licenza nel commento Cabrillo o nel summary. QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "SON-SSB-OPEN",
+    "label": "Singolo operatore nuovo (licenza da meno di 36 mesi), solo SSB, Open (100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Indicare i mesi di licenza nel commento Cabrillo o nel summary. Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "SON-SSB-QRP",
+    "label": "Singolo operatore nuovo (licenza da meno di 36 mesi), solo SSB, QRP (5 W CW / 10 W SSB)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 10,
+    "notes": "Indicare i mesi di licenza nel commento Cabrillo o nel summary. QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "MO-MIXED-OPEN",
+    "label": "Multi-operatore (club/gruppi), misto SSB e CW, Open (100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "MO-MIXED-QRP",
+    "label": "Multi-operatore (club/gruppi), misto SSB e CW, QRP (5 W CW / 10 W SSB)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "MIXED",
+    "powerMaxW": 10,
+    "notes": "Un solo segnale alla volta. QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "MO-CW-OPEN",
+    "label": "Multi-operatore (club/gruppi), solo CW, Open (100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "MO-CW-QRP",
+    "label": "Multi-operatore (club/gruppi), solo CW, QRP (5 W CW / 10 W SSB)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. QRP: al massimo 5 W in CW e 10 W in SSB."
+   },
+   {
+    "id": "MO-SSB-OPEN",
+    "label": "Multi-operatore (club/gruppi), solo SSB, Open (100 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Nel logger si sceglie potenza \"Low\"."
+   },
+   {
+    "id": "MO-SSB-QRP",
+    "label": "Multi-operatore (club/gruppi), solo SSB, QRP (5 W CW / 10 W SSB)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "80M",
+    "mode": "SSB",
+    "powerMaxW": 10,
+    "notes": "Un solo segnale alla volta. QRP: al massimo 5 W in CW e 10 W in SSB."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "contests@nzart.org.nz",
+   "deadlineDays": 28,
+   "format": "cabrillo",
+   "notes": "Cabrillo (yourcall.log o yourcall.cbr) come allegato e-mail; log cartacei con summary a NZART Contest Manager, 38A Sneyd Street, Kaiapoi 7630. Arrivo entro il 31 luglio (dal 2027, primo sabato 3 luglio: 28 giorni). DX Cluster e RBN ammessi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

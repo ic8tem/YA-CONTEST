@@ -68,5 +68,35 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: soci del Marconi Club RST + MC e numero di socio senza spazio (599 MC123: scrivilo in Stazione › Club e numero socio); non soci RST + progressivo da 001 (lascia vuoto il campo socio). Punti: QSO con soci MC 5, con indipendenti 1; ogni stazione una volta per banda. Moltiplicatori: ogni socio MC lavorato, su ciascuna banda. Punteggio: punti × moltiplicatori. Chiamata CQ MCD. Log Cabrillo sul portale www.marconiclub.it entro il 7 gennaio 2027 (QSO senza tutti i campi = checklog). Due classifiche: soci MC e indipendenti."
+ "notes": "Scambio: soci del Marconi Club RST + MC e numero di socio senza spazio (599 MC123: scrivilo in Stazione › Club e numero socio); non soci RST + progressivo da 001 (lascia vuoto il campo socio). Punti: QSO con soci MC 5, con indipendenti 1; ogni stazione una volta per banda. Moltiplicatori: ogni socio MC lavorato, su ciascuna banda. Punteggio: punti × moltiplicatori. Chiamata CQ MCD. Log Cabrillo sul portale www.marconiclub.it entro il 7 gennaio 2027 (QSO senza tutti i campi = checklog). Due classifiche: soci MC e indipendenti.",
+ "rules": {
+  "source": "https://www.marconiclub.it/it/contest/qso-party-day/rules-qso-party-day (regolamento edizione 2027), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 14
+  },
+  "categories": [
+   {
+    "id": "MC",
+    "label": "Soci del Marconi Club A.R.I. Loano",
+    "mode": "CW",
+    "notes": "Classifica dei soci MC (scambio RST + MC e numero di socio)."
+   },
+   {
+    "id": "IND",
+    "label": "Stazioni indipendenti (non soci)",
+    "mode": "CW",
+    "notes": "Classifica delle stazioni non socie (scambio RST + progressivo da 001)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.marconiclub.it",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, caricato dal portale del Marconi Club; 2027: entro il 7 gennaio. Log senza data/ora UTC, banda, nominativo, scambio inviato e ricevuto = checklog. A parità di punti precede chi ha più QSO."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

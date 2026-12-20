@@ -117,5 +117,98 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo RTTY Baudot, 80–10 m secondo il band plan IARU. Chiamata CQ OK TEST. Scambio: RST + zona CQ. Punti: su 10, 15 e 20 m 1 per QSO nel proprio continente e 2 fuori continente; su 40 e 80 m 3 nel continente e 6 fuori. Moltiplicatori per banda: per le stazioni non OK/OL paesi DXCC + stazioni OK/OL diverse; per le stazioni OK/OL solo paesi DXCC. Punteggio = punti di tutte le bande × (paesi di tutte le bande + stazioni OK di tutte le bande). Per dichiarazione del ČRK sulla guerra in Ucraina, i log di Russia e Bielorussia non sono valutati e i QSO con queste stazioni sono annullati: qui valgono 0 punti e non sono moltiplicatori. Le stazioni senza log contano solo se compaiono in almeno 3 log. Categorie A1 single-op HP (>100 W), A2 single-op LP (<100 W), B single band, C multi-op un segnale, D SWL; A1, A2 e C possono cambiare banda una sola volta ogni 5 minuti (non controllato). Log Cabrillo su http://okrtty.crk.cz entro il 7° giorno dopo il contest (in caso di problemi: okrtty at crk.cz)."
+ "notes": "Solo RTTY Baudot, 80–10 m secondo il band plan IARU. Chiamata CQ OK TEST. Scambio: RST + zona CQ. Punti: su 10, 15 e 20 m 1 per QSO nel proprio continente e 2 fuori continente; su 40 e 80 m 3 nel continente e 6 fuori. Moltiplicatori per banda: per le stazioni non OK/OL paesi DXCC + stazioni OK/OL diverse; per le stazioni OK/OL solo paesi DXCC. Punteggio = punti di tutte le bande × (paesi di tutte le bande + stazioni OK di tutte le bande). Per dichiarazione del ČRK sulla guerra in Ucraina, i log di Russia e Bielorussia non sono valutati e i QSO con queste stazioni sono annullati: qui valgono 0 punti e non sono moltiplicatori. Le stazioni senza log contano solo se compaiono in almeno 3 log. Categorie A1 single-op HP (>100 W), A2 single-op LP (<100 W), B single band, C multi-op un segnale, D SWL; A1, A2 e C possono cambiare banda una sola volta ogni 5 minuti (non controllato). Log Cabrillo su http://okrtty.crk.cz entro il 7° giorno dopo il contest (in caso di problemi: okrtty at crk.cz).",
+ "rules": {
+  "source": "http://okrtty.crk.cz/index.php?page=english (Rules OK DX RTTY, edizione 2026) + dichiarazione ČRK sulla guerra in Ucraina nella pagina iniziale http://okrtty.crk.cz/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "RU/BY"
+    },
+    "reason": "OK DX RTTY: per dichiarazione del ČRK i QSO con stazioni di Russia e Bielorussia sono annullati"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A1",
+    "label": "A1 – Singolo operatore tutte le bande alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Cambio di banda al massimo una volta ogni 5 minuti."
+   },
+   {
+    "id": "A2",
+    "label": "A2 – Singolo operatore tutte le bande bassa potenza (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "Cambio di banda al massimo una volta ogni 5 minuti."
+   },
+   {
+    "id": "B10",
+    "label": "B – Singolo operatore monobanda 10 m",
+    "operator": "SINGLE-OP",
+    "band": "10M",
+    "mode": "RTTY"
+   },
+   {
+    "id": "B15",
+    "label": "B – Singolo operatore monobanda 15 m",
+    "operator": "SINGLE-OP",
+    "band": "15M",
+    "mode": "RTTY"
+   },
+   {
+    "id": "B20",
+    "label": "B – Singolo operatore monobanda 20 m",
+    "operator": "SINGLE-OP",
+    "band": "20M",
+    "mode": "RTTY"
+   },
+   {
+    "id": "B40",
+    "label": "B – Singolo operatore monobanda 40 m",
+    "operator": "SINGLE-OP",
+    "band": "40M",
+    "mode": "RTTY"
+   },
+   {
+    "id": "B80",
+    "label": "B – Singolo operatore monobanda 80 m",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "RTTY"
+   },
+   {
+    "id": "C",
+    "label": "C – Multi-operatore tutte le bande, un solo segnale",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Un solo segnale; cambio di banda al massimo una volta ogni 5 minuti."
+   },
+   {
+    "id": "D",
+    "label": "D – SWL",
+    "transmitter": "SWL",
+    "mode": "RTTY",
+    "notes": "Log in testo ASCII con data, ora, banda, nominativo e scambio della stazione ascoltata e nominativo del corrispondente, più summary."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://okrtty.crk.cz",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Upload Cabrillo (CONTEST: OK-DX-RTTY) sul sito entro il 7° giorno; solo in caso di problemi per e-mail a okrtty at crk.cz. 2026: entro il 26 dicembre 23:59:59. Le stazioni senza log contano solo se presenti in almeno 3 log. Classifiche separate OK/OL e resto del mondo."
+  }
+ }
 }

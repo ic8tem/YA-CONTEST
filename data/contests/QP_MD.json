@@ -132,5 +132,57 @@
   "LOW": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: solo nominativo e località, senza rapporto: contea/città a 3 lettere (MD e DC, Table 1), stato o provincia (W/VE), paese (DX; qui \"I\"). 1 punto in fonia, 3 in CW; ogni stazione una volta per banda e modo. 160–10 m senza WARC, 60 m e VHF. Fuori MD/DC si lavorano solo stazioni MDC; moltiplicatori le 25 località (23 contee + Baltimore City + DC), una volta sola. Stazioni MDC: 25 località + 49 stati (MD non conta) + 13 province + DXCC (esclusi USA, Canada, KH6, KL7). Punteggio = punti × fattore di potenza (QRP ×3, fino a 100 W ×2) × fattore di categoria × moltiplicatori + bonus: 50 punti per il QSO con W3VPR. Non modellati: fattore di categoria (Rover ×4, Portable ×3, Mobile ×2, Club e Fixed ×1: con Fixed il punteggio qui è giusto), bonus 500 punti per tutte le 25 località o 250 per 13, mobili che cambiano località (si rilavorano). Niente auto-spot. Log Cabrillo solo dal modulo web del sito AARC entro 14 giorni. Nome Cabrillo non indicato: MD-QSO-PARTY (DA VERIFICARE)."
+ "notes": "Scambio: solo nominativo e località, senza rapporto: contea/città a 3 lettere (MD e DC, Table 1), stato o provincia (W/VE), paese (DX; qui \"I\"). 1 punto in fonia, 3 in CW; ogni stazione una volta per banda e modo. 160–10 m senza WARC, 60 m e VHF. Fuori MD/DC si lavorano solo stazioni MDC; moltiplicatori le 25 località (23 contee + Baltimore City + DC), una volta sola. Stazioni MDC: 25 località + 49 stati (MD non conta) + 13 province + DXCC (esclusi USA, Canada, KH6, KL7). Punteggio = punti × fattore di potenza (QRP ×3, fino a 100 W ×2) × fattore di categoria × moltiplicatori + bonus: 50 punti per il QSO con W3VPR. Non modellati: fattore di categoria (Rover ×4, Portable ×3, Mobile ×2, Club e Fixed ×1: con Fixed il punteggio qui è giusto), bonus 500 punti per tutte le 25 località o 250 per 13, mobili che cambiano località (si rilavorano). Niente auto-spot. Log Cabrillo solo dal modulo web del sito AARC entro 14 giorni. Nome Cabrillo non indicato: MD-QSO-PARTY (DA VERIFICARE).",
+ "rules": {
+  "source": "The Fun Contest Maryland-DC QSO Party Rules v.5 (rivisto il 06-08-2024), https://w3vpr.org/wp/wp-content/uploads/2026/05/MDCQSOPartyRules_Revised_8-06-24_ras_v5.pdf (pubblicato per il 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "MDC QSO Party: le stazioni fuori da Maryland e DC hanno credito solo per i QSO con stazioni MDC"
+   }
+  ],
+  "timing": {
+   "durationHours": 14
+  },
+  "categories": [
+   {
+    "id": "CLUB",
+    "label": "Stazione di club",
+    "operator": "MULTI-OP",
+    "notes": "Fattore di categoria ×1. Un operatore e un trasmettitore con nominativo di club, oppure più operatori e trasmettitori con un solo nominativo; tutto da un unico luogo fisso. Potenza (la più alta usata): QRP 5 W ×3, bassa 100 W ×2, alta ×1. Solo fonia e CW; vietato il self-spotting; una sola categoria."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover",
+    "notes": "Fattore di categoria ×4. Stazione mobile o portatile del MDC da tre o più contee/città della tabella 1. Potenza (la più alta usata): QRP 5 W ×3, bassa 100 W ×2, alta ×1. Solo fonia e CW; vietato il self-spotting; una sola categoria."
+   },
+   {
+    "id": "PORTABLE",
+    "label": "Portatile",
+    "notes": "Fattore di categoria ×3. Postazione temporanea (anche mobile con antenne staccate dal veicolo). Potenza (la più alta usata): QRP 5 W ×3, bassa 100 W ×2, alta ×1. Solo fonia e CW; vietato il self-spotting; una sola categoria."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "notes": "Fattore di categoria ×2. Dall'interno di un veicolo, antenne sul veicolo, niente rete elettrica; qualunque numero di operatori e trasmettitori. Potenza (la più alta usata): QRP 5 W ×3, bassa 100 W ×2, alta ×1. Solo fonia e CW; vietato il self-spotting; una sola categoria."
+   },
+   {
+    "id": "FIXED",
+    "label": "Stazione fissa",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "notes": "Fattore di categoria ×1. Un operatore, un trasmettitore, luogo fisso. Potenza (la più alta usata): QRP 5 W ×3, bassa 100 W ×2, alta ×1. Solo fonia e CW; vietato il self-spotting; una sola categoria."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.w3vpr.org/QSO_Party_Submission_2024",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo con il modulo web, che deve contenere un log Cabrillo; niente log scritti a mano. L'indirizzo nel regolamento è quello dell'edizione 2024: controllare sul sito W3VPR."
+  }
+ }
 }

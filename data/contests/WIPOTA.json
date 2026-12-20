@@ -63,5 +63,51 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Tutte le bande tranne 60, 30, 17 e 12 m (il programma gestisce 160–70 cm); CW, fonia e digitale. Le stazioni in un parco del Wisconsin passano nominativo e numero del parco POTA (es. US-5579); tutte le altre solo il nominativo (lo scambio da inviare è vuoto). La stessa stazione si può lavorare su ogni banda una volta per modo, e i modi contano distinti (SSB e AM, FT8 e FT4 sono modi diversi). 1 punto per QSO. Moltiplicatori: parchi del Wisconsin diversi lavorati (elenco dei 349 parchi POTA del Wisconsin in data/lists/wi_pota.csv: i parchi di altri stati non valgono; scrivi il parco sempre nella stessa forma, meglio con il trattino, es. US-5579, perché US5579 e US-5579 contano come due valori). Chi opera da più parchi del Wisconsin aggiunge a mano ogni parco da cui ha fatto almeno 10 QSO. Punteggio = QSO × parchi WI. Potenza: nei parchi 100 W (QRP 5 W), altrove limite legale. Categorie: parco singolo trasmettitore, parco QRP, parco multi-trasmettitore, WI fuori parco, fuori dal Wisconsin. Log ADIF sulla pagina Logs di wipota.com entro la fine di settembre (nessun Cabrillo)."
+ "notes": "Tutte le bande tranne 60, 30, 17 e 12 m (il programma gestisce 160–70 cm); CW, fonia e digitale. Le stazioni in un parco del Wisconsin passano nominativo e numero del parco POTA (es. US-5579); tutte le altre solo il nominativo (lo scambio da inviare è vuoto). La stessa stazione si può lavorare su ogni banda una volta per modo, e i modi contano distinti (SSB e AM, FT8 e FT4 sono modi diversi). 1 punto per QSO. Moltiplicatori: parchi del Wisconsin diversi lavorati (elenco dei 349 parchi POTA del Wisconsin in data/lists/wi_pota.csv: i parchi di altri stati non valgono; scrivi il parco sempre nella stessa forma, meglio con il trattino, es. US-5579, perché US5579 e US-5579 contano come due valori). Chi opera da più parchi del Wisconsin aggiunge a mano ogni parco da cui ha fatto almeno 10 QSO. Punteggio = QSO × parchi WI. Potenza: nei parchi 100 W (QRP 5 W), altrove limite legale. Categorie: parco singolo trasmettitore, parco QRP, parco multi-trasmettitore, WI fuori parco, fuori dal Wisconsin. Log ADIF sulla pagina Logs di wipota.com entro la fine di settembre (nessun Cabrillo).",
+ "rules": {
+  "source": "Wisconsin Parks on the Air (WIPOTA) contest rules (FCARC, 2026-01-27), https://wipota.com/files/WIPOTA_contest_rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 7
+  },
+  "categories": [
+   {
+    "id": "PARK-ST",
+    "label": "In un parco del Wisconsin, un trasmettitore alla volta",
+    "transmitter": "ONE",
+    "powerMaxW": 100,
+    "notes": "Massimo 100 W nei parchi. Un parco alla volta: per cambiarlo spostarsi di almeno 10 miglia in linea d'aria."
+   },
+   {
+    "id": "PARK-QRP",
+    "label": "In un parco del Wisconsin, QRP un trasmettitore alla volta",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Massimo 5 W. Un parco alla volta (spostamenti di almeno 10 miglia)."
+   },
+   {
+    "id": "PARK-MULTI",
+    "label": "In un parco del Wisconsin, più trasmettitori simultanei",
+    "transmitter": "UNLIMITED",
+    "powerMaxW": 100,
+    "notes": "Massimo 100 W nei parchi."
+   },
+   {
+    "id": "WI",
+    "label": "Operatori del Wisconsin non in un parco",
+    "notes": "Potenza: limite di legge."
+   },
+   {
+    "id": "NON-WI",
+    "label": "Operatori fuori dal Wisconsin",
+    "notes": "Potenza: limite di legge."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://wipota.com",
+   "format": "adif",
+   "notes": "Pagina Logs del sito wipota.com, entro la fine di settembre. File ADIF con QSO_DATE, TIME_ON, CALL, MODE, BAND, STATION_CALLSIGN, MY_SIG_INFO (proprio parco) e SIG_INFO (parco del corrispondente)."
+  }
+ }
 }

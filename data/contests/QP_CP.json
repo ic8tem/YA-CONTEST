@@ -118,5 +118,78 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (VE4/VE5/VE6), stato/provincia o \"DX\" (gli altri). 1 punto per QSO in CW o SSB; ogni stazione una volta per banda e modo. I QSO tra stazioni fuori dalle province delle praterie non valgono. Moltiplicatori per banda: fuori CP i distretti (65 nella tabella attuale); stazioni CP 50 stati + 13 province (AB, SK e MB con il primo distretto di quella provincia: qui una sola provincia \"di casa\" per banda, approssimazione). I DX valgono solo punti. Non modellati: rover che cambiano distretto (si rilavorano), linee di distretto. Nome Cabrillo non indicato nel regolamento: CP-QSO-PARTY (DA VERIFICARE)."
+ "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (VE4/VE5/VE6), stato/provincia o \"DX\" (gli altri). 1 punto per QSO in CW o SSB; ogni stazione una volta per banda e modo. I QSO tra stazioni fuori dalle province delle praterie non valgono. Moltiplicatori per banda: fuori CP i distretti (65 nella tabella attuale); stazioni CP 50 stati + 13 province (AB, SK e MB con il primo distretto di quella provincia: qui una sola provincia \"di casa\" per banda, approssimazione). I DX valgono solo punti. Non modellati: rover che cambiano distretto (si rilavorano), linee di distretto. Nome Cabrillo non indicato nel regolamento: CP-QSO-PARTY (DA VERIFICARE).",
+ "rules": {
+  "source": "Rules: Canadian Prairies QSO Party, https://cpqp.ve6hams.ca/rules-2/ (titolo \"2025\", aggiornato l'08-03-2026, date 2026), verificato il 2026-12-20; la pagina non elenca le categorie in una sezione propria: qui quelle citate nel testo",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "CPQP: i QSO tra stazioni fuori da VE/VA 4, 5 e 6 non contano"
+   }
+  ],
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza (>100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Assistenza (spotting, RBN, cluster, skimmer) ammessa, self-spotting vietato; SO2R ammesso. Stazione entro un cerchio di 500 m (tranne i rover). Modi CW e fonia."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (<100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Assistenza (spotting, RBN, cluster, skimmer) ammessa, self-spotting vietato; SO2R ammesso. Stazione entro un cerchio di 500 m (tranne i rover). Modi CW e fonia."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Assistenza (spotting, RBN, cluster, skimmer) ammessa, self-spotting vietato; SO2R ammesso. Stazione entro un cerchio di 500 m (tranne i rover). Modi CW e fonia."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Più operatori con lo stesso nominativo da una sola stazione; più radio ma un solo trasmettitore attivo alla volta; nessuna regola dei 10 minuti. Assistenza (spotting, RBN, cluster, skimmer) ammessa, self-spotting vietato; SO2R ammesso. Stazione entro un cerchio di 500 m (tranne i rover). Modi CW e fonia."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover (solo VE/VA 4, 5, 6)",
+    "notes": "Da veicolo, senza rete elettrica, tra distretti federali diversi; almeno 10 QSO in almeno 2 distretti; su un confine un QSO per distretto. Assistenza (spotting, RBN, cluster, skimmer) ammessa, self-spotting vietato; SO2R ammesso. Stazione entro un cerchio di 500 m (tranne i rover). Modi CW e fonia."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "notes": "Da veicolo, senza rete elettrica; dichiara la potenza (alta >100 W, bassa <100 W, QRP ≤5 W) e va nella categoria singolo operatore corrispondente; stato mobile indicato nel log. Assistenza (spotting, RBN, cluster, skimmer) ammessa, self-spotting vietato; SO2R ammesso. Stazione entro un cerchio di 500 m (tranne i rover). Modi CW e fonia."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG",
+    "notes": "Anche le stazioni fisse fuori dal cerchio di 500 m (es. multi-op distribuite)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://cpqp.contesting.com/cpqpsubmitlog.php",
+   "deadlineDays": 15,
+   "format": "cabrillo",
+   "notes": "Cabrillo con il modulo della pagina Log Submission."
+  }
+ }
 }

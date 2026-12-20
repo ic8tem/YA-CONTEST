@@ -77,5 +77,55 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Solo 80 m, due sessioni di 4 ore. Scambio: le stazioni della Nuova Scozia RS(T) + contea (sigla nel campo Provincia), le altre RS(T) + numero progressivo. 1 punto per QSO; la stessa stazione vale una volta per modo (fonia, CW, digitale). Moltiplicatori: le 18 contee della Nuova Scozia (elenco ns_counties: nome senza spazi, es. CAPEBRETON), una volta per modo. Bonus (da aggiungere a mano, dopo la moltiplicazione): 10 punti per ogni stazione rover/field day lavorata in ogni modo; 100 punti alle stazioni portatili per ogni contea da cui operano. Il regolamento non dice se valgono i QSO tra due stazioni fuori dalla Nuova Scozia: il programma li conta 0. Log su carta, email o file di testo a VE1PJS entro 30 giorni (nessun formato Cabrillo previsto)."
+ "notes": "Solo 80 m, due sessioni di 4 ore. Scambio: le stazioni della Nuova Scozia RS(T) + contea (sigla nel campo Provincia), le altre RS(T) + numero progressivo. 1 punto per QSO; la stessa stazione vale una volta per modo (fonia, CW, digitale). Moltiplicatori: le 18 contee della Nuova Scozia (elenco ns_counties: nome senza spazi, es. CAPEBRETON), una volta per modo. Bonus (da aggiungere a mano, dopo la moltiplicazione): 10 punti per ogni stazione rover/field day lavorata in ogni modo; 100 punti alle stazioni portatili per ogni contea da cui operano. Il regolamento non dice se valgono i QSO tra due stazioni fuori dalla Nuova Scozia: il programma li conta 0. Log su carta, email o file di testo a VE1PJS entro 30 giorni (nessun formato Cabrillo previsto).",
+ "rules": {
+  "source": "https://qsl.net/n/nsara/nsara-contest-rules/ (NSARA Contest, regolamento aggiornato al 16 febbraio 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "PHONE",
+    "label": "Fonia",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "SSB",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   },
+   {
+    "id": "CW",
+    "label": "CW",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   },
+   {
+    "id": "DIGITAL",
+    "label": "Digitale (tutti i modi digitali tranne il CW)",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   },
+   {
+    "id": "MIXED",
+    "label": "Modo misto",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "MIXED",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "ve1pjs@eastlink.ca",
+   "deadlineDays": 30,
+   "format": "other",
+   "notes": "Al coordinatore Peter Surette VE1PJS (per posta: 20 Dresden Way, Debert, N.S. B0M 1G0): log cartaceo, testo semplice nell'e-mail, immagine o file ASCII/foglio di calcolo; un foglio per modo con stazione, ora (UTC o locale), modo, rapporto, contea o numero e bonus richiesti. Due sessioni: 08:00-12:00 e 14:00-18:00 AST. QSO nelle porzioni del band plan RAC per il modo usato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

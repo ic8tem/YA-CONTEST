@@ -80,5 +80,124 @@
    "label": "Provincia"
   }
  ],
- "notes": "Solo stazioni italiane; LOCATION: codice ASC della sezione."
+ "notes": "Solo stazioni italiane; LOCATION: codice ASC della sezione.",
+ "rules": {
+  "source": "Contest 40/80 2026 – Regolamento (Sezione ARI di Bologna), https://contest.ari.it/hf_web/rules/contest_40-80_2026.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!IT"
+    },
+    "reason": "Contest 40/80: valgono solo i QSO con stazioni che operano dal territorio italiano (non valgono ad es. 9A/I…)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A – Singolo operatore CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "B",
+    "label": "B – Singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "C",
+    "label": "C – Singolo operatore RTTY",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY"
+   },
+   {
+    "id": "D",
+    "label": "D – Singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Chi opera in più di un modo deve partecipare al misto."
+   },
+   {
+    "id": "E",
+    "label": "E – Singolo operatore 40 m misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "F",
+    "label": "F – Singolo operatore 80 m misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "G",
+    "label": "G – Multi-operatore un trasmettitore misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Cambi di banda e modo in qualunque momento, ma vietate le trasmissioni simultanee."
+   },
+   {
+    "id": "H",
+    "label": "H – Multi-operatore più trasmettitori misto",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Si opera contemporaneamente sulle due bande, sempre un solo segnale per banda."
+   },
+   {
+    "id": "I",
+    "label": "I – SWL singolo operatore misto",
+    "transmitter": "SWL",
+    "mode": "MIXED",
+    "notes": "Stesso nominativo come corrispondente al massimo 3 volte per banda; log entro 59 ore dalla fine."
+   },
+   {
+    "id": "ROOKIE",
+    "label": "Overlay Rookie (licenza da meno di 3 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "ROOKIE",
+    "notes": "Solo per le categorie A–F."
+   },
+   {
+    "id": "YOUTH",
+    "label": "Overlay Youth (meno di 25 anni)",
+    "operator": "SINGLE-OP",
+    "overlay": "YOUTH",
+    "notes": "Solo per le categorie A–F."
+   },
+   {
+    "id": "SEZ-IQ",
+    "label": "Overlay Sezione ARI (nominativo di sezione IQ)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "overlay": "SEZ-IQ",
+    "notes": "Solo per la categoria G."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it/hf_web/index_hf.php",
+   "deadlineDays": 6,
+   "format": "cabrillo",
+   "notes": "Solo upload web del Cabrillo; LOCATION: codice ASC della sezione (NM per i non soci). SWL entro 59 ore. Per i primi 5 posti serve la frequenza esatta. Vietato l'autospot."
+  }
+ }
 }

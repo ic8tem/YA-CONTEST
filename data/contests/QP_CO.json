@@ -185,5 +185,81 @@
   "LOW": 2
  },
  "logFormat": "cabrillo",
- "notes": "Scambio: nome + contea a 3 lettere (CO), nome + stato/provincia (W/VE, anche KH6/KL7), nome + prefisso DXCC (DX; qui \"I\"); senza RST. 1 punto in fonia, 2 in CW e digitale; QSO con stazioni DXCC fuori USA/Canada 2 e 4 punti. Tutte le bande tranne le WARC. Moltiplicatori una volta per modo: fuori CO le 64 contee; stazioni CO contee + 50 stati (CO con la prima contea) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza: ×3 fino a 5 W, ×2 fino a 150 W (qui fino a 100 W: tra 100 e 150 W va corretto a mano). Bonus 500 punti per QSO con AF0S e WA0VTU (qui per banda e modo). Non modellati: punteggio \"mixed\" come somma dei punteggi per modo, bonus 1000 punti per contea dei mobili/portatili, mobili che cambiano contea, confini di contea. Il regolamento sul sito è la Rev 18-1 del 2018 (DA VERIFICARE per l’anno in corso); nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: nome + contea a 3 lettere (CO), nome + stato/provincia (W/VE, anche KH6/KL7), nome + prefisso DXCC (DX; qui \"I\"); senza RST. 1 punto in fonia, 2 in CW e digitale; QSO con stazioni DXCC fuori USA/Canada 2 e 4 punti. Tutte le bande tranne le WARC. Moltiplicatori una volta per modo: fuori CO le 64 contee; stazioni CO contee + 50 stati (CO con la prima contea) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza: ×3 fino a 5 W, ×2 fino a 150 W (qui fino a 100 W: tra 100 e 150 W va corretto a mano). Bonus 500 punti per QSO con AF0S e WA0VTU (qui per banda e modo). Non modellati: punteggio \"mixed\" come somma dei punteggi per modo, bonus 1000 punti per contea dei mobili/portatili, mobili che cambiano contea, confini di contea. Il regolamento sul sito è la Rev 18-1 del 2018 (DA VERIFICARE per l’anno in corso); nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Colorado QSO Party Rules Rev 18-1 (17-07-2018), https://ppraa.org/downloads/coqp/COQP%20Rules.pdf (regolamento pubblicato sul sito nel 2026), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "COQP: le stazioni fuori dal Colorado collegano le stazioni del Colorado"
+   }
+  ],
+  "timing": {
+   "durationHours": 15
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore (in e fuori stato)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "assisted": "NON-ASSISTED",
+    "notes": "Una persona fa tutto; vietati aiutanti e reti di spotting; un solo segnale alla volta. Potenza: QRP 5 W (×3), bassa 150 W (×2), alta oltre 150 W (×1); log senza potenza = ×1. Modo: digitale, fonia, CW o misto."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore un trasmettitore (in e fuori stato)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Qualunque assistenza (operatori, logger, spotting); un solo segnale alla volta; niente multi-multi. Potenza: QRP 5 W (×3), bassa 150 W (×2), alta oltre 150 W (×1); log senza potenza = ×1. Modo: digitale, fonia, CW o misto."
+   },
+   {
+    "id": "MOB-SO",
+    "label": "Mobile singolo operatore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "powerMaxW": 150,
+    "notes": "Una persona opera, registra e guida; niente aiuti né spotting. Potenza: QRP 5 W (×3), oltre 5 W ×2; limite 150 W. Modo: digitale, fonia, CW o misto. Solo stazioni del Colorado; QSO da più di una contea."
+   },
+   {
+    "id": "MOB-MO",
+    "label": "Mobile multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "powerMaxW": 150,
+    "notes": "Chi registra, spotta o guida conta come operatore. Potenza: QRP 5 W (×3), oltre 5 W ×2; limite 150 W. Modo: digitale, fonia, CW o misto. Solo stazioni del Colorado; QSO da più di una contea."
+   },
+   {
+    "id": "PORT-SO",
+    "label": "Portatile singolo operatore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "powerMaxW": 150,
+    "notes": "Stazione temporanea, non da casa né dalla contea di casa; niente aiuti né spotting; un log per contea. Potenza: QRP 5 W (×3), oltre 5 W ×2; limite 150 W. Modo: digitale, fonia, CW o misto. Solo stazioni del Colorado; QSO da più di una contea."
+   },
+   {
+    "id": "PORT-MO",
+    "label": "Portatile multi-operatore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "powerMaxW": 150,
+    "notes": "Stazione temporanea, non da casa né dalla contea di casa; un solo segnale alla volta; un log per contea. Potenza: QRP 5 W (×3), oltre 5 W ×2; limite 150 W. Modo: digitale, fonia, CW o misto. Solo stazioni del Colorado; QSO da più di una contea."
+   },
+   {
+    "id": "SCHOOL",
+    "label": "Scuole (in e fuori stato)",
+    "notes": "Club radio di una scuola, dalla stazione del campus; operatori solo studenti, docenti, personale ed ex studenti. Potenza: QRP 5 W (×3), bassa 150 W (×2), alta oltre 150 W (×1); log senza potenza = ×1. Modo: digitale, fonia, CW o misto."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "coqplogs@ppraa.org",
+   "deadlineDays": 35,
+   "format": "cabrillo",
+   "notes": "Entro le 23:59 MDT del quinto sabato dopo il contest. Cabrillo come allegato, nominativo nell'oggetto; le stazioni del Colorado aggiungono la sigla della contea al nome del file (con '-'). Anche log cartacei per posta (PO Box 16521, Colorado Springs, CO 80935-6521) con i moduli del sito."
+  }
+ }
 }

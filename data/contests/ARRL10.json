@@ -96,5 +96,286 @@
     "his": "!W/VE/XE"
    }
   }
- ]
+ ],
+ "rules": {
+  "source": "ARRL 10-Meter Contest Rules v1.3b (categorie v1.6 del 22/11/2023), https://contests.arrl.org/ContestRules/10M-Rules.pdf, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48,
+   "maxOperatingHours": 36,
+   "minOffTimeMinutes": 30
+  },
+  "categories": [
+   {
+    "id": "SOQRP-MIXED",
+    "label": "Singolo operatore QRP (5 W) misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOLP-MIXED",
+    "label": "Singolo operatore bassa potenza (100 W) misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOHP-MIXED",
+    "label": "Singolo operatore alta potenza (1500 W) misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOUQRP-MIXED",
+    "label": "Singolo operatore Unlimited (assistito) QRP (5 W) misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOULP-MIXED",
+    "label": "Singolo operatore Unlimited (assistito) bassa potenza (100 W) misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOUHP-MIXED",
+    "label": "Singolo operatore Unlimited (assistito) alta potenza (1500 W) misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOQRP-CW",
+    "label": "Singolo operatore QRP (5 W) solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOLP-CW",
+    "label": "Singolo operatore bassa potenza (100 W) solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOHP-CW",
+    "label": "Singolo operatore alta potenza (1500 W) solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOUQRP-CW",
+    "label": "Singolo operatore Unlimited (assistito) QRP (5 W) solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOULP-CW",
+    "label": "Singolo operatore Unlimited (assistito) bassa potenza (100 W) solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOUHP-CW",
+    "label": "Singolo operatore Unlimited (assistito) alta potenza (1500 W) solo CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "CW",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOQRP-SSB",
+    "label": "Singolo operatore QRP (5 W) solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOLP-SSB",
+    "label": "Singolo operatore bassa potenza (100 W) solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOHP-SSB",
+    "label": "Singolo operatore alta potenza (1500 W) solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "NON-ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting non ammesso."
+   },
+   {
+    "id": "SOUQRP-SSB",
+    "label": "Singolo operatore Unlimited (assistito) QRP (5 W) solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOULP-SSB",
+    "label": "Singolo operatore Unlimited (assistito) bassa potenza (100 W) solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "SOUHP-SSB",
+    "label": "Singolo operatore Unlimited (assistito) alta potenza (1500 W) solo fonia",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "SSB",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche)."
+   },
+   {
+    "id": "MSLP-MIXED",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W) misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta."
+   },
+   {
+    "id": "MSHP-MIXED",
+    "label": "Multi-operatore un trasmettitore alta potenza (1500 W) misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "assisted": "ASSISTED",
+    "band": "ALL",
+    "mode": "MIXED",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale alla volta."
+   },
+   {
+    "id": "LIMITED-ANT",
+    "label": "Overlay Antenne limitate",
+    "operator": "SINGLE-OP",
+    "notes": "Overlay Antenne limitate: solo antenne a un elemento (una verticale, un filo end-fed o un dipolo) alte al massimo 50 piedi (15 m). Solo per le categorie singolo operatore."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "segments": [
+   {
+    "band": "10",
+    "mode": "CW",
+    "minKHz": 28000,
+    "maxKHz": 28300,
+    "forbidden": false,
+    "reason": "ARRL 10 m: i QSO in CW vanno fatti sotto 28,3 MHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest-log-submission.arrl.org",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro 7 giorni dalla fine (23:59 UTC). Log cartaceo: ARRL, 225 Main St, Newington CT 06111, USA."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

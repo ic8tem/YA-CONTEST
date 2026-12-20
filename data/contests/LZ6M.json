@@ -45,5 +45,51 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Solo 50 MHz, CW e SSB, secondo il band plan IARU R1 e la propria licenza (consigliato alle stazioni LZ: CW 50,080–50,110, SSB 50,120–50,250 MHz). Ogni stazione una volta sola indipendentemente dal modo; niente ripetitori, EME, VoIP. I doppi vanno marcati nel log, altrimenti sono penalizzati. Scambio: RS(T) + progressivo da 001 + locatore di 6 caratteri (es. 59005 KN22PR). Punti: 1 per km (calcolo IARU dai centri dei locatori); punteggio = somma dei km, senza moltiplicatori. Vietato cambiare locatore durante il contest. Categorie SO, MO (e SO LZ, MO LZ per i bulgari). Vengono classificati solo i partecipanti con almeno un QSO confermato con una stazione bulgara. Log EDI sul robot https://vhfcontest.bfra.bg/robot entro 8 giorni. Targa ai vincitori, attestato elettronico per tutti."
+ "notes": "Solo 50 MHz, CW e SSB, secondo il band plan IARU R1 e la propria licenza (consigliato alle stazioni LZ: CW 50,080–50,110, SSB 50,120–50,250 MHz). Ogni stazione una volta sola indipendentemente dal modo; niente ripetitori, EME, VoIP. I doppi vanno marcati nel log, altrimenti sono penalizzati. Scambio: RS(T) + progressivo da 001 + locatore di 6 caratteri (es. 59005 KN22PR). Punti: 1 per km (calcolo IARU dai centri dei locatori); punteggio = somma dei km, senza moltiplicatori. Vietato cambiare locatore durante il contest. Categorie SO, MO (e SO LZ, MO LZ per i bulgari). Vengono classificati solo i partecipanti con almeno un QSO confermato con una stazione bulgara. Log EDI sul robot https://vhfcontest.bfra.bg/robot entro 8 giorni. Targa ai vincitori, attestato elettronico per tutti.",
+ "rules": {
+  "source": "https://vhfcontest.bfra.bg/rules/lz-international-six-meters-rules (PDF \"LZ SIX meters rules\", edizione 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "notes": "Un solo trasmettitore attivo alla volta; locatore invariato per tutto il contest."
+   },
+   {
+    "id": "SO-LZ",
+    "label": "Singolo operatore, solo stazioni bulgare",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "notes": "Solo partecipanti LZ (classifica nazionale)."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "band": "6M",
+    "notes": "Un solo trasmettitore attivo alla volta; un solo nominativo per le stazioni di club."
+   },
+   {
+    "id": "MO-LZ",
+    "label": "Multi-operatore, solo stazioni bulgare",
+    "operator": "MULTI-OP",
+    "band": "6M",
+    "notes": "Solo partecipanti LZ (classifica nazionale)."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vhfcontest.bfra.bg/robot",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Doppi marcati chiaramente nel log, altrimenti penalizzati. Classificati solo i partecipanti con almeno un QSO confermato con una stazione bulgara. Niente ripetitori, EME, VoIP."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

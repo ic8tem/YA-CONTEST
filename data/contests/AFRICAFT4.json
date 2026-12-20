@@ -79,5 +79,47 @@
  "mults": [],
  "score": "sumPoints",
  "logFormat": "adif",
- "notes": "Solo FT4 standard (niente Fox/Hound né formati contest di WSJT-X), 80/40/20 m (3576, 7047,5, 14080 kHz), singolo operatore, max 100 W, un solo segnale. Scambio: rapporto + quadrato a 4 caratteri (se manca il quadrato nel log nessuna penalità). Punti per i non africani (es. Italia): 4 per ogni QSO con un'entità DXCC africana (lista ARRL continente AF), 0 con il resto del mondo. Per gli africani: tra entità africane diverse 6, dentro la stessa entità 4, con non africani 1 (al massimo 1/3 delle righe del log: limite NON applicato dal programma). Nessun moltiplicatore: punteggio = somma dei punti. Stessa stazione una volta per banda. Autospot ammesso. Log ADIF, Cabrillo (CONTEST: AFFT4, modo DG, riga AFRICA-BASED: Other per i non africani) o Excel, su https://mysarl.org.za/contests/uploads.php entro 5 giorni. Attestato di partecipazione con almeno 5 entità africane nel log."
+ "notes": "Solo FT4 standard (niente Fox/Hound né formati contest di WSJT-X), 80/40/20 m (3576, 7047,5, 14080 kHz), singolo operatore, max 100 W, un solo segnale. Scambio: rapporto + quadrato a 4 caratteri (se manca il quadrato nel log nessuna penalità). Punti per i non africani (es. Italia): 4 per ogni QSO con un'entità DXCC africana (lista ARRL continente AF), 0 con il resto del mondo. Per gli africani: tra entità africane diverse 6, dentro la stessa entità 4, con non africani 1 (al massimo 1/3 delle righe del log: limite NON applicato dal programma). Nessun moltiplicatore: punteggio = somma dei punti. Stessa stazione una volta per banda. Autospot ammesso. Log ADIF, Cabrillo (CONTEST: AFFT4, modo DG, riga AFRICA-BASED: Other per i non africani) o Excel, su https://mysarl.org.za/contests/uploads.php entro 5 giorni. Attestato di partecipazione con almeno 5 entità africane nel log.",
+ "rules": {
+  "source": "SARL Contest Manual 2027 v1.0, Africa FT4 DX Contest, https://mysarl.org.za/wp-content/uploads/2026/10/2027-Africa-FT4-DX-Contest.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!AF",
+     "his": "!AF"
+    },
+    "reason": "Africa FT4: per le stazioni non africane valgono solo i QSO con entità DXCC africane"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "AF",
+    "label": "Stazioni africane, singolo operatore FT4",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Massimo 100 W, un solo segnale alla volta; niente Fox/Hound né formati contest di WSJT-X. I QSO con stazioni non africane (1 punto) al massimo 1/3 delle righe del log."
+   },
+   {
+    "id": "NON-AF",
+    "label": "Stazioni non africane, singolo operatore FT4",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Massimo 100 W, un solo segnale alla volta; niente Fox/Hound né formati contest di WSJT-X. Valgono solo i QSO con entità africane."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://mysarl.org.za/contests/uploads.php",
+   "deadlineDays": 5,
+   "format": "adif",
+   "notes": "Ammessi foglio Excel SARL, ADIF o Cabrillo; caricamento dopo la fine del contest o nei 5 giorni successivi."
+  }
+ }
 }

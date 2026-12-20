@@ -98,5 +98,56 @@
  ],
  "score": "sumBandPointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Possono partecipare SOLO i radioamatori dei paesi balcanici (prefissi 4O, 5B, 9A, C4, E7, ER, H2, J4, LZ, P3, S5, SV-SZ, TA-TC, YM, YO-YR, YT, YU, Z3, Z6, ZA, ZC4): una stazione italiana non può partecipare. 80 e 40 m, CW e SSB; cambio banda solo dopo almeno 10 minuti sulla nuova banda. Ogni stazione una volta per banda indipendentemente dal modo. Scambio RS(T) + progressivo (continua cambiando banda o modo). Punti: QSO con stazione di categoria A 1, con stazione QRP (categoria B, max 10 W input, nominativo /QRP) 2; i QSO con stazioni non balcaniche qui valgono 0. Moltiplicatori per banda: prefissi balcanici, definiti dai PRIMI TRE caratteri del nominativo (LZ07KM conta LZ0, YO2014A conta YO2, SV0XCA/5 conta SV5): il programma usa il prefisso WPX, uguale tranne per i nominativi speciali con più cifre (es. LZ07KM → LZ07 invece di LZ0). Punteggio = punti 80 × molt. 80 + punti 40 × molt. 40. Categorie A (max 1000 W input) e B QRP (max 10 W input, /QRP dopo il nominativo). Log Cabrillo via e-mail entro una settimana (2024: bfra_hq@hotmail.com con copia a panayotdanev@yahoo.com); l'organizzatore cambia ogni anno, controlla il bando dell'anno."
+ "notes": "Possono partecipare SOLO i radioamatori dei paesi balcanici (prefissi 4O, 5B, 9A, C4, E7, ER, H2, J4, LZ, P3, S5, SV-SZ, TA-TC, YM, YO-YR, YT, YU, Z3, Z6, ZA, ZC4): una stazione italiana non può partecipare. 80 e 40 m, CW e SSB; cambio banda solo dopo almeno 10 minuti sulla nuova banda. Ogni stazione una volta per banda indipendentemente dal modo. Scambio RS(T) + progressivo (continua cambiando banda o modo). Punti: QSO con stazione di categoria A 1, con stazione QRP (categoria B, max 10 W input, nominativo /QRP) 2; i QSO con stazioni non balcaniche qui valgono 0. Moltiplicatori per banda: prefissi balcanici, definiti dai PRIMI TRE caratteri del nominativo (LZ07KM conta LZ0, YO2014A conta YO2, SV0XCA/5 conta SV5): il programma usa il prefisso WPX, uguale tranne per i nominativi speciali con più cifre (es. LZ07KM → LZ07 invece di LZ0). Punteggio = punti 80 × molt. 80 + punti 40 × molt. 40. Categorie A (max 1000 W input) e B QRP (max 10 W input, /QRP dopo il nominativo). Log Cabrillo via e-mail entro una settimana (2024: bfra_hq@hotmail.com con copia a panayotdanev@yahoo.com); l'organizzatore cambia ogni anno, controlla il bando dell'anno.",
+ "rules": {
+  "source": "11th Balkan HF Contest 2024, regolamento BFRA, https://bfra.bg/event/464 (ultimo testo pubblicato; l'organizzatore cambia ogni anno), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!BALKAN"
+    },
+    "reason": "Balkan HF: possono partecipare solo i radioamatori dei paesi balcanici"
+   },
+   {
+    "when": {
+     "his": "!BALKAN"
+    },
+    "reason": "Balkan HF: valgono solo i QSO con stazioni balcaniche"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Categoria A (potenza della licenza, max 1000 W input)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "powerMaxW": 1000,
+    "tenMinuteRule": true,
+    "notes": "Potenza di ingresso (input), non di uscita. Classifica unica per CW, SSB e misto. Dopo un cambio di banda almeno 10 minuti di attività sulla nuova banda."
+   },
+   {
+    "id": "B",
+    "label": "Categoria B QRP (max 10 W input, /QRP dopo il nominativo)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "tenMinuteRule": true,
+    "notes": "Si trasmette /QRP dopo il nominativo (es. LZ1US/QRP). Potenza di ingresso. Classifica unica per CW, SSB e misto. Dopo un cambio di banda almeno 10 minuti sulla nuova banda."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "bfra_hq@hotmail.com",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Edizione 2024: copia a panayotdanev@yahoo.com, scadenza domenica successiva. Ogni anno l'organizzatore può cambiare: controlla il bando dell'anno. Orari sbagliati di oltre 5 minuti = QSO a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

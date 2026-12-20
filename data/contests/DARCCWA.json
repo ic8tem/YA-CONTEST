@@ -86,5 +86,34 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Contest di addestramento CW di un'ora sugli 80 m, velocità consigliata 12–22 WPM. Ogni stazione una sola volta. Scambio: tedeschi RST + DOK (in Stazione › Sezione) o NM se non soci; fuori DL RST + progressivo da 001. 1 punto per QSO; moltiplicatori: ogni prefisso e ogni DOK una volta (NM non vale). Punteggio = punti × moltiplicatori. Unica classe SOP LP, un solo apparato, max 100 W. Log Cabrillo via https://dxhf2.darc.de/~accwlog/upload.cgi entro 7 giorni."
+ "notes": "Contest di addestramento CW di un'ora sugli 80 m, velocità consigliata 12–22 WPM. Ogni stazione una sola volta. Scambio: tedeschi RST + DOK (in Stazione › Sezione) o NM se non soci; fuori DL RST + progressivo da 001. 1 punto per QSO; moltiplicatori: ogni prefisso e ogni DOK una volta (NM non vale). Punteggio = punti × moltiplicatori. Unica classe SOP LP, un solo apparato, max 100 W. Log Cabrillo via https://dxhf2.darc.de/~accwlog/upload.cgi entro 7 giorni.",
+ "rules": {
+  "source": "DARC CW Ausbildungscontest, Ausschreibung (termini 2026), https://www.darc.de/der-club/referate/conteste/cwa/darc-cwa-ausschreibung/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "SOP-LP",
+    "label": "Singolo operatore bassa potenza, un solo apparato (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Contest di addestramento: velocità CW tra 12 e 22 WPM. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~accwlog/upload.cgi",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo elettronico, formato Cabrillo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

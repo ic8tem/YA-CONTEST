@@ -76,5 +76,37 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "adif",
- "notes": "Evento QRP CW (massimo 5 W). Le \"Bumblebee\" operano all'aperto, aggiungono /BB al nominativo e passano RST, stato/provincia/paese e numero BB (richiesto sul sito ARS, valido per un solo evento: mettilo in \"Club e numero socio\"); le stazioni di casa passano RST, stato/provincia/paese e potenza. Stessa stazione una volta per banda. Punteggio = QSO totali × Bumblebee lavorate (la stessa BB su un'altra banda conta di nuovo) × 3: il programma dà 3 punti per QSO e conta come moltiplicatori i numeri BB diversi ricevuti dalle stazioni /BB, per banda (ogni Bumblebee ha un numero proprio). Senza Bumblebee 3830 conta 1 BB, il programma dà 0. Punteggio su 3830scores.com."
+ "notes": "Evento QRP CW (massimo 5 W). Le \"Bumblebee\" operano all'aperto, aggiungono /BB al nominativo e passano RST, stato/provincia/paese e numero BB (richiesto sul sito ARS, valido per un solo evento: mettilo in \"Club e numero socio\"); le stazioni di casa passano RST, stato/provincia/paese e potenza. Stessa stazione una volta per banda. Punteggio = QSO totali × Bumblebee lavorate (la stessa BB su un'altra banda conta di nuovo) × 3: il programma dà 3 punti per QSO e conta come moltiplicatori i numeri BB diversi ricevuti dalle stazioni /BB, per banda (ogni Bumblebee ha un numero proprio). Senza Bumblebee 3830 conta 1 BB, il programma dà 0. Punteggio su 3830scores.com.",
+ "rules": {
+  "source": "Adventure Radio Society, Fall Flight of the Bumblebees, https://ars-qrp.com/FOBB/FOBB.html (pagina aggiornata il 19-08-2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "HOME",
+    "label": "Stazione di casa (Home) QRP",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Mai /BB nel nominativo. Si possono collegare anche stazioni non QRP, ma chi usa più di 5 W non può inviare il risultato."
+   },
+   {
+    "id": "BB",
+    "label": "Bumblebee (stazione portatile all'aperto) QRP",
+    "operator": "SINGLE-OP",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Aggiunge /BB al nominativo e passa il numero BB, valido per un solo evento (si richiede sul sito ARS)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://3830scores.com",
+   "format": "other",
+   "notes": "Facoltativo: su 3830scores.com (ARS FOBB, Home o Bumblebee) si inseriscono solo il totale dei QSO e il numero di Bumblebee lavorate; nessun log da inviare."
+  }
+ }
 }

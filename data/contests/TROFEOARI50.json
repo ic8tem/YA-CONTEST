@@ -46,5 +46,101 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest."
+ "notes": "Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IT9",
+    "IG9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "rules": {
+  "source": "Regolamento Trofeo ARI 50 MHz 2026 (XXVIII edizione), https://contest.ari.it/rules/regoltrofeiari50mhz2026.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "his": "IT&PM"
+    },
+    "reason": "Trofei ARI: i QSO con nominativi italiani /P o /M non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Trofeo ARI 50 MHz: solo CW e SSB, i QSO in modi digitali non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Trofeo ARI 50 MHz: solo CW e SSB"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "6F",
+    "label": "Stazioni fisse",
+    "band": "6M",
+    "notes": "Codice da scrivere in PSect del file EDI."
+   },
+   {
+    "id": "6P",
+    "label": "Stazioni portatili",
+    "band": "6M",
+    "notes": "Alimentazione autonoma, niente immobili o prefabbricati né antenne fisse; altrimenti classificata come fissa. Codice in PSect."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "mode": "CW",
+    "minKHz": 50030,
+    "maxKHz": 50300,
+    "forbidden": false,
+    "reason": "Trofeo ARI 50 MHz: band plan IARU R1, CW 50,030–50,300 MHz"
+   },
+   {
+    "band": "6",
+    "mode": "SSB",
+    "minKHz": 50100,
+    "maxKHz": 50300,
+    "forbidden": false,
+    "reason": "Trofeo ARI 50 MHz: band plan IARU R1, SSB 50,100–50,300 MHz"
+   },
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Trofeo ARI 50 MHz: 50,100–50,130 MHz solo per QSO intercontinentali"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "EDI IARU R1 con RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = 6F o 6P; TDate uguale alla data del contest. Nome consigliato categoria-nominativo.EDI (es. 6F-I7CSB.EDI)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

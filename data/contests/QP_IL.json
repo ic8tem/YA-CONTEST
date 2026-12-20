@@ -150,5 +150,68 @@
  ],
  "score": "pointsTimesMultsPlusBonus",
  "logFormat": "cabrillo",
- "notes": "Scambio: RS(T) + contea (IL, sigla a 4 lettere, LEE per Lee), stato, provincia o paese (gli altri; qui \"I\"). 1 punto in fonia, 2 in CW e digitale (FT4/FT8 non valgono); ogni stazione una volta per banda e modo (fonia e CW/digitale). 160–2 m senza WARC. Fuori IL: moltiplicatori le 102 contee, una volta sola. Stazioni IL: contee + stati + province + DXCC (massimo 5: tetto non modellato; Canada, KH6 e KL7 non sono DX). Bonus 100 punti per il QSO con W9AWE e 100 con W9OAB (stazioni del club 2025/2026: aggiornare le regole \"bonus_*\"), dopo i moltiplicatori. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori IL non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea, stazioni su confine di 2/3/4 contee (2/3/4 QSO). Log Cabrillo (niente ADIF) a n9jf@arrl.net entro il 4 novembre 2026 (mezzanotte ora centrale). Nome Cabrillo non indicato: nome standard WWROF."
+ "notes": "Scambio: RS(T) + contea (IL, sigla a 4 lettere, LEE per Lee), stato, provincia o paese (gli altri; qui \"I\"). 1 punto in fonia, 2 in CW e digitale (FT4/FT8 non valgono); ogni stazione una volta per banda e modo (fonia e CW/digitale). 160–2 m senza WARC. Fuori IL: moltiplicatori le 102 contee, una volta sola. Stazioni IL: contee + stati + province + DXCC (massimo 5: tetto non modellato; Canada, KH6 e KL7 non sono DX). Bonus 100 punti per il QSO con W9AWE e 100 con W9OAB (stazioni del club 2025/2026: aggiornare le regole \"bonus_*\"), dopo i moltiplicatori. Il regolamento non dice esplicitamente che i QSO tra stazioni fuori IL non valgono: qui valgono 0 (DA VERIFICARE). Non modellati: mobili/rover che cambiano contea, stazioni su confine di 2/3/4 contee (2/3/4 QSO). Log Cabrillo (niente ADIF) a n9jf@arrl.net entro il 4 novembre 2026 (mezzanotte ora centrale). Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Announcing the 2026 Illinois QSO Party (PDF, WIARC), https://w9awe.org/ilqp/, verificato il 2026-12-20",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 8
+  },
+  "categories": [
+   {
+    "id": "IL-FIXED-HP",
+    "label": "Illinois fissa alta potenza (oltre 100 W PEP)",
+    "power": "HIGH",
+    "notes": "Stazione permanente, una sola contea. Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "IL-FIXED-LP",
+    "label": "Illinois fissa bassa potenza (100 W PEP)",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Stazione permanente, una sola contea. Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "IL-PORTABLE",
+    "label": "Illinois portatile",
+    "notes": "Non permanente, antenne montate per il contest; anche su confine o incrocio di contee (non confini su corsi d'acqua). Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "IL-MOBILE",
+    "label": "Illinois mobile",
+    "notes": "Capace di muoversi; una contea alla volta (più contee insieme = rover). Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "IL-ROVER",
+    "label": "Illinois rover",
+    "notes": "Da più luoghi non permanenti; ammessi confini e incroci di contee; qualunque alimentazione. Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "OUT-HP",
+    "label": "Fuori Illinois alta potenza (oltre 100 W PEP)",
+    "power": "HIGH",
+    "notes": "Fissa, portatile o mobile. Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "OUT-LP",
+    "label": "Fuori Illinois bassa potenza (100 W PEP)",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Fissa, portatile o mobile. Self-spotting ammesso in tutte le categorie; un solo segnale alla volta (salvo Unlimited), SO2R ammesso. QRP (indicato nella classe): al massimo 5 W in CW/digitale o 10 W in SSB."
+   },
+   {
+    "id": "UNLIMITED",
+    "label": "Unlimited",
+    "transmitter": "UNLIMITED",
+    "notes": "Più segnali contemporanei da un solo luogo (categoria sperimentale)."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "n9jf@arrl.net",
+   "deadlineDays": 16,
+   "format": "cabrillo",
+   "notes": "Entro mezzanotte ora centrale del 4 novembre 2026. Cabrillo preferito (oppure il foglio Excel del sito), niente .adi/.adif; log cartacei con il foglio riassuntivo a WIARC, PO Box 3132, Quincy IL 62305-3132. QSO FT4/FT8 senza credito."
+  }
+ }
 }

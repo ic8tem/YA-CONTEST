@@ -72,5 +72,46 @@
  ],
  "score": "sumPoints",
  "logFormat": "cabrillo",
- "notes": "Solo stazioni del Nord America tra loro: le stazioni europee non possono partecipare (i QSO valgono 0). Bande da 10 GHz alla luce, solo vie terrestri (niente EME, satelliti, aeromobili). Scambio: locatore a 6 caratteri. Punti = km tra i centri dei locatori × fattore di banda (10 GHz ×1, 24 GHz ×2, 47 GHz ×3, 75 GHz ×4, da 122 GHz ×5) + 100 punti per ogni nominativo diverso per banda (non moltiplicati). Si può ricollegare la stessa stazione sulla stessa banda se uno dei due si è spostato di almeno 16 km (il programma li segna doppi: valuta a mano). Bande oltre 47 GHz non gestite. Resoconto su contests.arrl.org/arrl10gscoresubmission.php entro 30 giorni. Nome Cabrillo ARRL-10-GHZ (elenco WWROF)."
+ "notes": "Solo stazioni del Nord America tra loro: le stazioni europee non possono partecipare (i QSO valgono 0). Bande da 10 GHz alla luce, solo vie terrestri (niente EME, satelliti, aeromobili). Scambio: locatore a 6 caratteri. Punti = km tra i centri dei locatori × fattore di banda (10 GHz ×1, 24 GHz ×2, 47 GHz ×3, 75 GHz ×4, da 122 GHz ×5) + 100 punti per ogni nominativo diverso per banda (non moltiplicati). Si può ricollegare la stessa stazione sulla stessa banda se uno dei due si è spostato di almeno 16 km (il programma li segna doppi: valuta a mano). Bande oltre 47 GHz non gestite. Resoconto su contests.arrl.org/arrl10gscoresubmission.php entro 30 giorni. Nome Cabrillo ARRL-10-GHZ (elenco WWROF).",
+ "rules": {
+  "source": "ARRL 10 GHz and Up Contest Rules v3.0, https://contests.arrl.org/ContestRules/10-GHz-Rules.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!NA"
+    },
+    "reason": "ARRL 10 GHz: contest solo per stazioni del Nord America (la mia stazione è fuori dal Nord America)"
+   },
+   {
+    "when": {
+     "his": "!NA"
+    },
+    "reason": "ARRL 10 GHz: valgono solo i QSO con stazioni del Nord America"
+   }
+  ],
+  "timing": {
+   "durationHours": 47,
+   "maxOperatingHours": 42
+  },
+  "categories": [
+   {
+    "id": "10G",
+    "label": "Solo 10 GHz",
+    "band": "10G",
+    "notes": "Nessuna categoria singolo/multi né di potenza."
+   },
+   {
+    "id": "10G-UP",
+    "label": "10 GHz e superiori",
+    "notes": "Nessuna categoria singolo/multi né di potenza."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contests.arrl.org/arrl10gscoresubmission.php",
+   "deadlineDays": 30,
+   "format": "other",
+   "notes": "Entro 30 giorni dalla fine (07:59 UTC del lunedì); limite di 42 ore per ciascuno dei due weekend. Niente EME, satelliti né aeromobili; QSO su almeno 1 km. Si ricollega la stessa stazione sulla stessa banda solo se uno dei due si è spostato di almeno 16 km; stessa coppia di posizioni non su entrambi i weekend."
+  }
+ }
 }

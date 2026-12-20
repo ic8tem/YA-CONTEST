@@ -293,6 +293,8 @@ public sealed class BandSegment
     /// <summary>Vero: in questo tratto il contest non si fa. Falso: per il modo indicato il contest si fa solo qui.</summary>
     public bool Forbidden { get; set; }
     public string Reason { get; set; } = "";
+    /// <summary>A chi vale il segmento (es. solo Regione 1: {"my": "R1"} con il tipo R1 in stationTypes); null = a tutti.</summary>
+    public Condition? When { get; set; }
 }
 
 public sealed class LogSubmission

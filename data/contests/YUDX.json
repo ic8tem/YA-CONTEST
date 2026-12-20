@@ -115,5 +115,156 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Tutti lavorano tutti, 80–10 m secondo il band plan IARU R1 (vietato chiamare CQ nei segmenti DX), CW e SSB; la stessa stazione si può lavorare una volta in CW e una in SSB per banda. Chiamata CQ YU o TEST YU. Scambio: stazioni non YU RS(T) + progressivo; stazioni YU/YT RS(T) + sigla del distretto (es. 599 SBB; elenco yu_districts, scrivila in Stazione › Provincia). Punti: QSO con YU/YT 10, altro continente 4, stesso continente (escluso il proprio paese) 2, proprio paese 1; YU–YU 1. Moltiplicatori per banda indipendentemente dal modo: per gli stranieri paesi DXCC + distretti YU, per le stazioni YU solo paesi DXCC. Punteggio = punti × moltiplicatori; classifica YU separata. Categorie A SO-AB CW QRP (5 W), B/C SO-AB CW LP/HP, D/E SSB LP/HP, F/G Mixed LP/HP (LP 100 W, HP 1500 W), H–L single band Mixed, M MOST. Cluster e skimmer ammessi, self-spot ammesso. Differenza di orario oltre 3 minuti, nominativo o scambio errati = QSO non valido; un nuovo moltiplicatore senza log deve comparire in almeno altri due log. Log Cabrillo via web upload sul sito YUDXC (problemi: yudx@yu1srs.org.rs) entro 10 giorni (2026: entro il 7 ottobre 23:59 UTC); i doppi non sono penalizzati e vanno lasciati nel log."
+ "notes": "Tutti lavorano tutti, 80–10 m secondo il band plan IARU R1 (vietato chiamare CQ nei segmenti DX), CW e SSB; la stessa stazione si può lavorare una volta in CW e una in SSB per banda. Chiamata CQ YU o TEST YU. Scambio: stazioni non YU RS(T) + progressivo; stazioni YU/YT RS(T) + sigla del distretto (es. 599 SBB; elenco yu_districts, scrivila in Stazione › Provincia). Punti: QSO con YU/YT 10, altro continente 4, stesso continente (escluso il proprio paese) 2, proprio paese 1; YU–YU 1. Moltiplicatori per banda indipendentemente dal modo: per gli stranieri paesi DXCC + distretti YU, per le stazioni YU solo paesi DXCC. Punteggio = punti × moltiplicatori; classifica YU separata. Categorie A SO-AB CW QRP (5 W), B/C SO-AB CW LP/HP, D/E SSB LP/HP, F/G Mixed LP/HP (LP 100 W, HP 1500 W), H–L single band Mixed, M MOST. Cluster e skimmer ammessi, self-spot ammesso. Differenza di orario oltre 3 minuti, nominativo o scambio errati = QSO non valido; un nuovo moltiplicatore senza log deve comparire in almeno altri due log. Log Cabrillo via web upload sul sito YUDXC (problemi: yudx@yu1srs.org.rs) entro 10 giorni (2026: entro il 7 ottobre 23:59 UTC); i doppi non sono penalizzati e vanno lasciati nel log.",
+ "rules": {
+  "source": "International YUDX HF Contest – Rules for non-YU participants 2026 (SRS), https://yudx.yu1srs.org.rs/YUDXC_2026_EN.pdf, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "YU DX: solo CW e SSB"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A – Singolo operatore tutte le bande CW QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "B",
+    "label": "B – Singolo operatore tutte le bande CW bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "C",
+    "label": "C – Singolo operatore tutte le bande CW alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "D",
+    "label": "D – Singolo operatore tutte le bande SSB bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "E",
+    "label": "E – Singolo operatore tutte le bande SSB alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "F",
+    "label": "F – Singolo operatore tutte le bande misto bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "powerMaxW": 100
+   },
+   {
+    "id": "G",
+    "label": "G – Singolo operatore tutte le bande misto alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "powerMaxW": 1500
+   },
+   {
+    "id": "H",
+    "label": "H – Singolo operatore monobanda 80 m misto (qualsiasi potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "MIXED",
+    "notes": "I QSO sulle altre bande vanno lasciati nel log; conta solo la banda indicata nell'intestazione."
+   },
+   {
+    "id": "I",
+    "label": "I – Singolo operatore monobanda 40 m misto (qualsiasi potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "mode": "MIXED",
+    "notes": "I QSO sulle altre bande vanno lasciati nel log; conta solo la banda indicata nell'intestazione."
+   },
+   {
+    "id": "J",
+    "label": "J – Singolo operatore monobanda 20 m misto (qualsiasi potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "20M",
+    "mode": "MIXED",
+    "notes": "I QSO sulle altre bande vanno lasciati nel log; conta solo la banda indicata nell'intestazione."
+   },
+   {
+    "id": "K",
+    "label": "K – Singolo operatore monobanda 15 m misto (qualsiasi potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "15M",
+    "mode": "MIXED",
+    "notes": "I QSO sulle altre bande vanno lasciati nel log; conta solo la banda indicata nell'intestazione."
+   },
+   {
+    "id": "L",
+    "label": "L – Singolo operatore monobanda 10 m misto (qualsiasi potenza)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "10M",
+    "mode": "MIXED",
+    "notes": "I QSO sulle altre bande vanno lasciati nel log; conta solo la banda indicata nell'intestazione."
+   },
+   {
+    "id": "M",
+    "label": "M – Multi-operatore un trasmettitore tutte le bande misto",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://yudx.yu1srs.org.rs",
+   "deadlineDays": 10,
+   "format": "cabrillo",
+   "notes": "Caricamento web sul sito YUDXC (2026: entro il 7 ottobre 23:59 UTC); in caso di problemi email a yudx@yu1srs.org.rs. Un solo log per stazione; doppi da lasciare nel log. Le categorie monomodo lasciano nel log anche i QSO nell'altro modo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

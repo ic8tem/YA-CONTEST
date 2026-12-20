@@ -47,5 +47,179 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo FT4 e FT8; stessa stazione una volta per banda (FT4 o FT8, non entrambi). Scambio: quadrato a 4 caratteri. Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati (5541 km = 2). Moltiplicatori: campi del locatore (2 lettere) per banda. Punteggio: punti × somma dei campi di tutte le bande. Cabrillo: CONTEST: WW-DIGI, modo DG, LOCATION: DX per i non W/VE; upload su ww-digi.com/logcheck entro 48 ore. Vietati robot e QSO automatici."
+ "notes": "Solo FT4 e FT8; stessa stazione una volta per banda (FT4 o FT8, non entrambi). Scambio: quadrato a 4 caratteri. Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati (5541 km = 2). Moltiplicatori: campi del locatore (2 lettere) per banda. Punteggio: punti × somma dei campi di tutte le bande. Cabrillo: CONTEST: WW-DIGI, modo DG, LOCATION: DX per i non W/VE; upload su ww-digi.com/logcheck entro 48 ore. Vietati robot e QSO automatici.",
+ "rules": {
+  "source": "2026 World Wide Digi DX Contest Rules (WWROF), https://ww-digi.com/rules/, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "PH",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "WW Digi: solo FT4 e FT8"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-HIGH-AB",
+    "label": "Singolo operatore un trasmettitore tutte le bande alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Un solo segnale su una banda alla volta; ammessa ogni assistenza nella ricerca dei QSO."
+   },
+   {
+    "id": "SO-HIGH-SB",
+    "label": "Singolo operatore un trasmettitore monobanda alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Una sola banda (indicata nel Cabrillo); i QSO sulle altre bande vanno lasciati nel log."
+   },
+   {
+    "id": "SO-LOW-AB",
+    "label": "Singolo operatore un trasmettitore tutte le bande bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale su una banda alla volta; ammessa ogni assistenza nella ricerca dei QSO."
+   },
+   {
+    "id": "SO-LOW-SB",
+    "label": "Singolo operatore un trasmettitore monobanda bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Una sola banda (indicata nel Cabrillo); i QSO sulle altre bande vanno lasciati nel log."
+   },
+   {
+    "id": "SO-QRP-AB",
+    "label": "Singolo operatore un trasmettitore tutte le bande QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Un solo segnale su una banda alla volta; ammessa ogni assistenza nella ricerca dei QSO."
+   },
+   {
+    "id": "SO-QRP-SB",
+    "label": "Singolo operatore un trasmettitore monobanda QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "DIGI",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Una sola banda (indicata nel Cabrillo); i QSO sulle altre bande vanno lasciati nel log."
+   },
+   {
+    "id": "SO-UNL-HIGH",
+    "label": "Singolo operatore multi-trasmettitore alta potenza (1500 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "notes": "Le sei bande possono essere attive contemporaneamente."
+   },
+   {
+    "id": "SO-UNL-LOW",
+    "label": "Singolo operatore multi-trasmettitore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Le sei bande possono essere attive contemporaneamente."
+   },
+   {
+    "id": "SO-UNL-QRP",
+    "label": "Singolo operatore multi-trasmettitore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Le sei bande possono essere attive contemporaneamente."
+   },
+   {
+    "id": "MULTI-ONE-HIGH",
+    "label": "Multi-operatore un trasmettitore alta potenza (1500 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "HIGH",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 8,
+    "notes": "Un solo segnale alla volta, al massimo 8 cambi di banda per ora d'orologio."
+   },
+   {
+    "id": "MULTI-ONE-LOW",
+    "label": "Multi-operatore un trasmettitore bassa potenza (100 W)",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxBandChangesPerHour": 8,
+    "notes": "Un solo segnale alla volta, al massimo 8 cambi di banda per ora d'orologio."
+   },
+   {
+    "id": "MULTI-TWO",
+    "label": "Multi-operatore due trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "TWO",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 1500,
+    "maxBandChangesPerHour": 8,
+    "notes": "Due segnali su bande diverse; il log indica quale trasmettitore ha fatto ogni QSO; ogni segnale al massimo 8 cambi di banda per ora."
+   },
+   {
+    "id": "MULTI-UNLIMITED",
+    "label": "Multi-operatore multi-trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 1500,
+    "notes": "Le sei bande possono essere attive contemporaneamente."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ww-digi.com/logcheck/",
+   "deadlineDays": 2,
+   "format": "cabrillo",
+   "notes": "Entro 48 ore dalla fine (2026: 1° settembre 23:59 UTC). LOCATION: stato/provincia per USA e Canada, DX per gli altri. Vietati robot e sistemi autonomi: ogni QSO va avviato da un operatore."
+  }
+ }
 }

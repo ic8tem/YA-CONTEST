@@ -346,7 +346,7 @@
    "address": "http://www.hrvhf.net",
    "deadlineDays": 2,
    "format": "edi",
-   "notes": "Robot UKV www.hrvhf.net, rubrica Contest → Upload EDI, entro 8 giorni dal periodo; un EDI per banda con testata completa (nome o club, nominativo, indirizzo della licenza, posizione in gara, locatore, quota, categoria del robot 9A, e-mail RHBBS, operatori e aiutanti, ODX con locatore e QRB, apparati, numero QSO, punti, commento) e per ogni QSO data, ora UTC, nominativo, modo, rapporti e progressivi, locatore e QRB. I doppi restano nel log, segnati e a 0 punti. Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Un nominativo e un segnale per banda; RX e TX entro 500 m con lo stesso locatore."
+   "notes": "Robot UKV www.hrvhf.net, rubrica Contest → Upload EDI, entro 48 ore dalla fine del periodo (decisione IO HRS per il 2027, annunciata sul forum hrvhf.net il 19/12/2026; in alternativa solo EDI per e-mail); un EDI per banda con testata completa (nome o club, nominativo, indirizzo della licenza, posizione in gara, locatore, quota, categoria del robot 9A, e-mail RHBBS, operatori e aiutanti, ODX con locatore e QRB, apparati, numero QSO, punti, commento) e per ogni QSO data, ora UTC, nominativo, modo, rapporti e progressivi, locatore e QRB. I doppi restano nel log, segnati e a 0 punti. Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Un nominativo e un segnale per banda; RX e TX entro 500 m con lo stesso locatore."
   },
   "checks": {
    "serialIncreasing": true

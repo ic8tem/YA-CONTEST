@@ -282,6 +282,24 @@ public sealed partial class MainWindow
         RefreshRadio();
     }
 
+    /// <summary>Cambia modo da fuori (sked del modulo VHF), come Ctrl+F1/Ctrl+F2.</summary>
+    public void ApplyMode(Mode m) { if (m != _mode) ChangeMode(m); }
+
+    /// <summary>Scrive il locatore nel campo locatore del contest (se c'è), senza spostare la tastiera.</summary>
+    public bool PutLocator(string loc)
+    {
+        loc = (loc ?? "").Trim().ToUpperInvariant();
+        if (_session == null || loc.Length < 4) return false;
+        var fields = _session.Engine.FieldsFor(_call.Text ?? "");
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            if (fields[i].Kind is not ("locator" or "locator4")) continue;
+            _exch[i].Text = fields[i].Kind == "locator4" ? loc[..4] : loc;
+            return true;
+        }
+        return false;
+    }
+
     DispatcherTimer? _toastTimer;
 
     /// <summary>Messaggio nella barra di stato; sparisce dopo 8 secondi se nel frattempo non è stato sostituito.</summary>

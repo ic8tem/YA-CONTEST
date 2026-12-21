@@ -23,6 +23,8 @@ public sealed class MainLink : IDisposable
     public bool Connected => _tcp?.Connected == true;
     public event Action? Changed;
     public event Action? Lost;
+    /// <summary>QSO registrato nel principale (nominativo, banda): chiude gli sked con quella stazione.</summary>
+    public event Action<string, string>? QsoLogged;
 
     public MainLink(int port = 0) { _port = port > 0 ? port : VhfLinkServer.Port; }
 
@@ -78,7 +80,7 @@ public sealed class MainLink : IDisposable
                     foreach (var q in h.Qsos) Add(q.Call, q.Band);
                 }
                 break;
-            case "qso": lock (_lock) Add(S("call"), S("band")); break;
+            case "qso": lock (_lock) Add(S("call"), S("band")); QsoLogged?.Invoke(S("call"), S("band")); break;
             case "band": Band = S("band"); break;
             case "dx": DxCall = S("call"); break;
             default: return;
@@ -117,6 +119,9 @@ public sealed class MainLink : IDisposable
     public void Rotor(double az) => Send(new { t = "rotor", az });
     /// <summary>Frequenza annunciata nella chat (per il panadapter del principale).</summary>
     public void KstFreq(VhfLinkKstSpot s) => Send(s);
+    /// <summary>Vai allo sked: QSY, modo, nominativo e locatore nel campo, rotore.</summary>
+    public void SkedGo(VhfLinkSkedGo g) => Send(g);
+    public void SkedAlert(VhfLinkSkedAlert a) => Send(a);
 
     public void Dispose() { _cts.Cancel(); try { _tcp?.Dispose(); } catch { } }
 }

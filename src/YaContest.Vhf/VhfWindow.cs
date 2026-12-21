@@ -42,6 +42,8 @@ public sealed class VhfWindow : Window
     readonly TextBlock _dxTitle = new() { FontWeight = FontWeight.SemiBold, Foreground = Dx, FontSize = 15 };
     readonly CheckBox _hideWorked = new() { Content = "Nascondi già collegati" };
     readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
+    readonly SkedPanel _sked;
+    string _skedKey = "";
     string _sel = "";
     List<Aircraft> _planes = new();
     DateTime _planesAt;
@@ -93,6 +95,14 @@ public sealed class VhfWindow : Window
         DockPanel.SetDock(head, Dock.Top); users.Children.Add(head);
         users.Children.Add(Box("Utenti (verde = da collegare su questa banda, grigio = già collegato)", _userList));
 
+        // sked dalla chat (sotto gli utenti)
+        _sked = new SkedPanel(_s, UserLocator, SkedGo, SkedAlert);
+        var right = new Grid { RowDefinitions = new RowDefinitions("1*,Auto,1*") };
+        right.Children.Add(users);
+        var rs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(5, 0, 10, 0) }; Grid.SetRow(rs, 1); right.Children.Add(rs);
+        var skedBox = new Border { Background = Panel, CornerRadius = new CornerRadius(4), Margin = new Thickness(5, 0, 10, 10), Child = _sked };
+        Grid.SetRow(skedBox, 2); right.Children.Add(skedBox);
+
         // finestre di scatter
         var put = new Button { Content = "Metti nel campo (YA-CONTEST)" }; put.Click += (_, _) => PutInMain();
         var rot = new Button { Content = "Gira il rotore" }; rot.Click += (_, _) => Rotate();
@@ -107,14 +117,15 @@ public sealed class VhfWindow : Window
         Grid.SetColumnSpan(top, 3); grid.Children.Add(top);
         Grid.SetRow(chat, 1); grid.Children.Add(chat);
         var vs = new GridSplitter { Width = 4, Background = Panel }; Grid.SetRow(vs, 1); Grid.SetColumn(vs, 1); grid.Children.Add(vs);
-        Grid.SetRow(users, 1); Grid.SetColumn(users, 2); grid.Children.Add(users);
+        Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
         var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
         Grid.SetRow(air, 3); Grid.SetColumnSpan(air, 3); grid.Children.Add(air);
         Content = grid;
 
         _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
         _kst.Status += m => Dispatcher.UIThread.Post(() => { _kstState = m; UpdateStatus(); connect.Content = _kst.Connected ? "Scollega ON4KST" : "Collega ON4KST"; });
-        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); });
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); });
+        _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => _sked.OnQso(call, band));
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
         RestartAirScout();
         RenderWindows();
@@ -200,6 +211,7 @@ public sealed class VhfWindow : Window
         };
         if (c.History) tb.Opacity = 0.6;
         if (MainLink.Base(c.Call) != me) ForwardFreqs(c);
+        _sked.OnChat(c, me.Length >= 3 ? (_s.KstCall.Length > 0 ? _s.KstCall : _link.Hello.MyCall) : "", ContestBands(), Band);
         _chat.Add(tb);
         while (_chat.Count > 1500) _chat.RemoveAt(0);
         _chatList.ScrollIntoView(tb);
@@ -209,7 +221,7 @@ public sealed class VhfWindow : Window
     void ForwardFreqs(KstChat c)
     {
         if (!_link.Connected || (DateTime.UtcNow - c.TimeUtc).TotalMinutes > 30) return;
-        var bands = _link.Hello.Bands.Select(YaContest.Core.Model.Band.FromName).Where(b => b != null && b.LowKHz >= 50000).Select(b => b!).ToList();
+        var bands = ContestBands();
         var freqs = YaContest.Core.Net.KstFreq.Find(c.Text, bands.Count > 0 ? bands : null, Band);
         if (freqs.Count == 0) return;
         var loc = _users.TryGetValue(c.Call, out var u) && YaContest.Core.Geo.Locator.IsValid(u.Locator) ? u.Locator : YaContest.Core.Net.KstFreq.Locator(c.Text);
@@ -217,6 +229,39 @@ public sealed class VhfWindow : Window
         foreach (var f in freqs)
             _link.KstFreq(new YaContest.Core.Net.VhfLinkKstSpot { Call = c.Call, Loc = loc, FreqKHz = f, Text = text, TimeUtc = c.TimeUtc });
     }
+
+    /// <summary>Bande del contest da 50 MHz in su (vuoto = nessun contest: tutte).</summary>
+    List<YaContest.Core.Model.Band> ContestBands() =>
+        _link.Hello.Bands.Select(YaContest.Core.Model.Band.FromName).Where(b => b != null && b.LowKHz >= 50000).Select(b => b!).ToList();
+
+    /// <summary>Locatore della stazione dall'elenco utenti della chat ("" se non c'è).</summary>
+    string UserLocator(string call) =>
+        _users.TryGetValue(call, out var u) && YaContest.Core.Geo.Locator.IsValid(u.Locator) ? u.Locator
+        : _users.Values.FirstOrDefault(x => MainLink.Base(x.Call) == MainLink.Base(call) && YaContest.Core.Geo.Locator.IsValid(x.Locator))?.Locator ?? "";
+
+    /// <summary>Elenco degli sked della sessione aperta in YA-CONTEST (un file per log).</summary>
+    void LoadSkeds()
+    {
+        var h = _link.Hello;
+        var key = h.Session.Length > 0 ? h.Session : h.Contest.Length > 0 ? h.Contest : "sked";
+        if (key == _skedKey) return;
+        _skedKey = key;
+        var safe = new string(key.Select(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_' or '.' ? ch : '_').ToArray()).Trim('.');
+        if (safe.Length == 0) safe = "sked";
+        _sked.Load(Path.Combine(VhfSettings.SkedDir, safe + ".json"));
+    }
+
+    /// <summary>«Vai» su uno sked: il principale fa QSY, mette nominativo e locatore nel campo e gira il rotore.</summary>
+    void SkedGo(YaContest.Core.Net.Sked s, bool longPath)
+    {
+        if (!_link.Connected) return;
+        var loc = s.Locator.Length > 0 ? s.Locator : UserLocator(s.Call);
+        _link.SkedGo(new YaContest.Core.Net.VhfLinkSkedGo { Call = s.Call, Loc = loc, FreqKHz = s.FreqKHz, Mode = s.Mode, Rotate = _s.SkedRotate, LongPath = longPath });
+        if (_users.ContainsKey(s.Call)) Select(s.Call);
+    }
+
+    void SkedAlert(YaContest.Core.Net.Sked s, YaContest.Core.Net.SkedAlertStage st) =>
+        _link.SkedAlert(new YaContest.Core.Net.VhfLinkSkedAlert { Call = s.Call, FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Stage = st == YaContest.Core.Net.SkedAlertStage.At ? "at" : "before" });
 
     void RenderUsers()
     {
@@ -298,6 +343,7 @@ public sealed class VhfWindow : Window
     void OnTick()
     {
         _tick++;
+        _sked.Tick();
         if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return;
         // AirScout ogni 10 s; se non risponde da 30 s si usa il calcolo interno
         if (_as != null && _tick % 10 == 1) _as.AskPath(Band, _link.Hello.MyCall, _link.Hello.MyLoc, u.Call, u.Locator);

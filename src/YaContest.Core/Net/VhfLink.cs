@@ -1,7 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Collegamento locale con il modulo VHF (YA-CONTEST-VHF, secondo eseguibile per il secondo schermo).
 // JSON a righe su TCP 127.0.0.1:12071, solo loopback. Il principale fa da server:
-//   → {"t":"hello","myCall","myLoc","contest","bands":[..],"band","freqKHz","qsos":[{"call","loc","band"}]}  appena il modulo si collega
+//   → {"t":"hello","myCall","myLoc","contest","session","bands":[..],"band","freqKHz","qsos":[{"call","loc","band"}]}  appena il modulo si collega
 //   → {"t":"qso","call","loc","band"}   ogni QSO registrato (non i doppi)
 //   → {"t":"band","band","freqKHz"}      quando cambia la banda
 //   → {"t":"dx","call"}                  nominativo nel campo (la stazione che sto cercando)
@@ -9,7 +9,10 @@
 //   ← {"t":"call","call","loc"}          il modulo mette nominativo e locatore nel campo
 //   ← {"t":"rotor","az"}                 il modulo chiede di girare il rotore
 //   ← {"t":"kstfreq","call","loc","freqKHz","text","time"}   frequenza annunciata nella chat ON4KST (per il panadapter);
-//                                        un principale più vecchio ignora i tipi che non conosce
+//   ← {"t":"sked","call","loc","freqKHz","mode","rotate","longPath"}  clic su uno sked: QSY (frequenza vera), modo,
+//                                        nominativo e locatore nel campo, rotore verso il locatore (se chiesto)
+//   ← {"t":"skedalert","call","freqKHz","mode","time","stage"}  sked fra un minuto ("before") o adesso ("at")
+//                                        un principale più vecchio ignora i tipi che non conosce (e viceversa)
 // Il modulo VHF capisce che il principale è avviato perché questa porta risponde. YA_VHF_PORT (solo prove) cambia
 // la porta in entrambi, per due copie sulla stessa macchina.
 using System.Net;
@@ -33,6 +36,8 @@ public sealed class VhfLinkHello
     [JsonPropertyName("myCall")] public string MyCall { get; set; } = "";
     [JsonPropertyName("myLoc")] public string MyLoc { get; set; } = "";
     [JsonPropertyName("contest")] public string Contest { get; set; } = "";
+    /// <summary>Nome del file del log aperto (senza cartella né estensione): gli sked si salvano per sessione.</summary>
+    [JsonPropertyName("session")] public string Session { get; set; } = "";
     [JsonPropertyName("bands")] public List<string> Bands { get; set; } = new();
     [JsonPropertyName("band")] public string Band { get; set; } = "";
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }

@@ -1209,7 +1209,7 @@ Il modulo VHF è un secondo programma, **YA-CONTEST-VHF**, pensato per un second
 - la banda della radio;
 - il nominativo che stai scrivendo nel campo: se è nella chat, diventa la stazione scelta.
 
-Dal modulo puoi mandare a YA-CONTEST il nominativo scelto (**Metti nel campo**, o doppio clic sull'utente) e far girare il rotore verso di lui (**Gira il rotore**).
+Dal modulo puoi mandare a YA-CONTEST il nominativo scelto (**Metti nel campo**, o doppio clic sull'utente) e far girare il rotore verso di lui (**Gira il rotore**); dagli sked anche la frequenza e il modo (vedi **Sked** più sotto).
 
 ### Chat ON4KST
 
@@ -1220,6 +1220,24 @@ Serve un account su on4kst.org (nominativo e password). Scrivili in **Impostazio
 - **Invio** manda il messaggio; con **Diretto alla stazione scelta** diventa un «/cq NOMINATIVO …» per lei sola.
 
 > ATTENZIONE: Il modulo non scrive mai in chat da solo: ogni messaggio parte da te.
+
+### Sked
+
+Sotto gli utenti c'è il riquadro **Sked**. Il modulo legge i messaggi fra te e un'altra stazione (diretti, oppure pubblici con il tuo nominativo) e riconosce le proposte di sked con frequenza e ora, per esempio «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Per ogni sked: ora UTC, nominativo, locatore (dal messaggio o dall'elenco utenti), frequenza, banda, modo e stato.
+
+| Stato | Quando |
+|---|---|
+| proposto | una delle due stazioni ha proposto frequenza e ora |
+| confermato | è arrivato un «ok», «cfm», «rr», «va bene»… (anche nello stesso messaggio della proposta) |
+| fatto | il QSO con quella stazione su quella banda è nel log di YA-CONTEST, oppure in chat è arrivato «tnx qso» |
+| scaduto | sono passati 15 minuti dall'ora fissata senza QSO |
+
+- Un minuto prima dell'ora la riga diventa **arancione**, all'ora **viola** (per due minuti); compare un avviso sopra l'elenco e nella riga dei messaggi di YA-CONTEST. Con **Suono** si sente anche il suono di avviso del sistema.
+- **Vai** (o doppio clic sulla riga, o Invio): YA-CONTEST va sulla frequenza dello sked (quella vera: al transverter pensa il programma), mette il modo, il nominativo e il locatore nel campo e, con **Gira il rotore** attivo e un rotore configurato, gira l'antenna verso la stazione. **Maiusc+clic** su Vai (o la voce del menu col tasto destro) gira per il percorso lungo.
+- **Nuovo…**, **Modifica…** ed **Elimina** (o il tasto Canc) servono per gli sked presi a voce, per telefono o in un'altra chat. Col tasto destro puoi anche cambiare lo stato.
+- Gli sked si salvano per sessione, nella cartella `sked` del profilo: riaprendo lo stesso log ritrovi l'elenco.
+
+> NOTA: Il riconoscimento è prudente: un messaggio senza frequenza dentro le bande del contest, o senza un'ora o una parola da sked (sked, QRV, pse, try, ok…), non crea niente. Se manca uno sked, aggiungilo con **Nuovo…**.
 
 ### Aircraft scatter
 

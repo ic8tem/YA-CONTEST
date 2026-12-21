@@ -62,9 +62,11 @@ public sealed partial class MainWindow : Window
         _layout = ""; ApplyLayout(Bounds.Width);
     }
     readonly Button[] _fk = new Button[12];
-    readonly TextBlock _status = Ui.Text("", 12, false, "YaMuted", true);
+    readonly TextBlock _status = Ui.Text("", 20, true, "YaText", true);
     readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaMuted", true);
-    readonly TextBlock _scoreStatus = Ui.Text("", 12, true, "YaMult", true);
+    readonly TextBlock _scoreStatus = Ui.Text("", 26, true, "YaMult", true);
+    /// <summary>ODX nella striscia della radio, accanto allo stato della radio.</summary>
+    readonly TextBlock _odx = Ui.Text("", 20, true, "YaMult", true);
     readonly TextBlock _txLine = Ui.Text("", 12, false, "YaMult", true);
 
     // pannelli laterali (si spostano tra le disposizioni)
@@ -199,7 +201,7 @@ public sealed partial class MainWindow : Window
         _bandPanel.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
-        sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo);
+        sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); _odx.Margin = new Thickness(24, 0, 0, 0); sp.Children.Add(_odx);
         strip.Children.Add(sp);
         _modeBtn.Click += (_, _) => CycleMode();
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
@@ -210,13 +212,21 @@ public sealed partial class MainWindow : Window
         var stripB = new Border { Child = strip, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(stripB, Dock.Top); root.Children.Add(stripB);
 
+        // fascia del punteggio, in alto e grande: QSO, punti, moltiplicatori, ODX, rate; a destra il punteggio
+        var sum = new DockPanel { Height = 42, Margin = new Thickness(12, 0) };
+        _scoreStatus.VerticalAlignment = VerticalAlignment.Center; _status.VerticalAlignment = VerticalAlignment.Center;
+        _status.TextTrimming = TextTrimming.CharacterEllipsis;
+        DockPanel.SetDock(_scoreStatus, Dock.Right); sum.Children.Add(_scoreStatus); sum.Children.Add(_status);
+        var sumB = new Border { Child = sum, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
+        DockPanel.SetDock(sumB, Dock.Top); root.Children.Add(sumB);
+
         // barra di stato
         var st = new DockPanel { Height = 26, Margin = new Thickness(12, 0) };
         var stR = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
         stR.Children.Add(_txLine);
         DockPanel.SetDock(stR, Dock.Right); st.Children.Add(stR);
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
-        stL.Children.Add(_status); stL.Children.Add(_scoreStatus); stL.Children.Add(_ampStatus);
+        stL.Children.Add(_ampStatus);
         // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
         _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
         st.Children.Add(stL);
@@ -641,8 +651,13 @@ public sealed partial class MainWindow : Window
         Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}";
         var r = s.Score;
         RefreshRows(s, r);
-        _status.Text = $"QSO {r.Qsos}  Punti {r.Points:N0}  Molt. {r.Mults:0.#}" + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + (r.OdxKm > 0 ? $"  ODX {r.OdxCall} {r.OdxKm} km" : "") + $"  Rate {Rate(10)}/h";
+        _status.Text = $"QSO {r.Qsos}   Punti {r.Points:N0}" + (_session?.Def.Mults.Count > 0 ? $"   Molt. {r.Mults:0.#}" : "") + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + $"  Rate {Rate(10)}/h";
         _scoreStatus.Text = $"{r.Score:N0}";
+        // nella striscia della radio: nei contest VHF l'ODX, in HF il punteggio (che allora non si ripete nella fascia)
+        bool vhfDef = s.Def.Bands.Count > 0 && s.Def.Bands.All(b => ContestPicker.VhfBands.Contains(b));
+        _odx.Text = vhfDef ? (r.OdxKm > 0 ? $"ODX {r.OdxCall} {r.OdxKm} km" : "") : $"{r.Score:N0}";
+        _odx.FontSize = vhfDef ? 20 : 26;
+        _scoreStatus.IsVisible = vhfDef;
         _score.Update(s, Rate(10), Rate(100));
         _map.Update(s, _s.Station.Locator);
         _qtc.Refresh();
@@ -683,7 +698,9 @@ public sealed partial class MainWindow : Window
             Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 54 : Math.Clamp(12 + 9 * Math.Max(h.Length, 6), 70, 130));
         }
         Col("Pt", "Points", 48);
-        Col("Molt.", "Mults", 0);
+        // contest senza moltiplicatori ma con bonus (IAC: quadrato nuovo) → la colonna dice il bonus
+        bool bon = def?.Bonuses.Count > 0, mul = def == null || def.Mults.Count > 0;
+        Col(bon && !mul ? "Bonus" : bon ? "Molt./Bonus" : "Molt.", "Mults", 0);
     }
 
     /// <summary>
@@ -1470,10 +1487,19 @@ public sealed class LogRow
     public string[] R => Enumerable.Range(0, MaxFields).Select(i => i < Q.RcvdExch.Length ? Q.RcvdExch[i] : "").ToArray();
     public int Points => Q.Points;
     /// <summary>Moltiplicatori nuovi; «×2», «×3» quando il QSO ne vale più d'uno (es. paese e zona CQ).</summary>
-    public string Mults => Q.NewMults.Count switch
+    public string Mults
     {
-        0 => "",
-        1 => Q.NewMults[0],
-        var k => $"×{k}  " + string.Join(" · ", Q.NewMults),
-    };
+        get
+        {
+            var m = Q.NewMults.Count switch
+            {
+                0 => "",
+                1 => Q.NewMults[0],
+                var k => $"×{k}  " + string.Join(" · ", Q.NewMults),
+            };
+            if (Q.Bonuses.Count == 0) return m;
+            var b = "bonus " + string.Join(" · ", Q.Bonuses);
+            return m.Length > 0 ? m + " · " + b : b;
+        }
+    }
 }

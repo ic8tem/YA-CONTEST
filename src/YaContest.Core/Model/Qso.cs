@@ -52,6 +52,8 @@ public sealed class Qso
     public int Points { get; set; }
     public bool IsDupe { get; set; }
     public List<string> NewMults { get; } = new();
+    /// <summary>Bonus presi con questo QSO (es. «+500 JN63» per un quadrato nuovo nell'IAC).</summary>
+    public List<string> Bonuses { get; } = new();
     public string Country { get; set; } = "";
     public string Continent { get; set; } = "";
     public int CqZone { get; set; }

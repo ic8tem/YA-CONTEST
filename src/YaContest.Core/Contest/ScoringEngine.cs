@@ -582,7 +582,7 @@ public sealed class ScoringEngine
     void Accumulate(ScoreState st, Qso q)
     {
         if (q.TimeUtc > st.MaxTime) st.MaxTime = q.TimeUtc;
-        q.NewMults.Clear();
+        q.NewMults.Clear(); q.Bonuses.Clear();
         var x = Prepare(q);
         q.IsDupe = !st.Dupes.Add(DupeKey(q));
         if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
@@ -595,7 +595,7 @@ public sealed class ScoringEngine
         {
             if (!Match(b.When, x)) continue;
             var v = MultValue(b.Source, x);
-            if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && st.Bonuses.Add($"{b.Label}|{v}")) pts += bonus;
+            if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && st.Bonuses.Add($"{b.Label}|{v}")) { pts += bonus; q.Bonuses.Add($"+{bonus} {v}"); }
         }
         q.Points = pts; st.Points += pts; if (pts > 0) st.Valid++;
         // un QSO a 0 punti (es. UA/EW nello SP DX RTTY) non vale nemmeno come continente

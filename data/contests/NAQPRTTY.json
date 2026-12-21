@@ -106,7 +106,8 @@
    }
   ],
   "timing": {
-   "durationHours": 12
+   "durationHours": 12,
+   "notes": "Singolo operatore: 10 delle 12 ore; una pausa vale se fra due QSO consecutivi passano almeno 31 minuti (30 minuti interi senza QSO). Multi-two: tutte le 12 ore, 10 minuti per banda per trasmettitore. Fonte: NAQP Rules 2027 (NCJ ott./nov. 2026), verificato il 2026-12-21."
   },
   "categories": [
    {

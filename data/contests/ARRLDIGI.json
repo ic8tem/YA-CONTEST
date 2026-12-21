@@ -45,11 +45,14 @@
  "rules": {
   "source": "ARRL International Digital Contest Rules (categorie v1.1 del 08/02/2022), https://contests.arrl.org/ContestRules/Digital-Rules.pdf, verificato il 2026-12-20",
   "timing": {
-   "durationHours": 30
+   "durationHours": 30,
+   "provisional": true,
+   "notes": "Singolo operatore: 24 delle 30 ore (8 ore nella categoria da 8 ore), pause di almeno 60 minuti in una o due pause (dalla definizione: da confermare sul regolamento ARRL Digital)."
   },
   "categories": [
    {
     "id": "SO1RQRP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore una radio QRP (5 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -64,6 +67,7 @@
    },
    {
     "id": "SO1RQRP-8H",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore una radio QRP (5 W), tempo limitato (8 ore)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -78,6 +82,7 @@
    },
    {
     "id": "SO1RLP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore una radio bassa potenza (100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -92,6 +97,7 @@
    },
    {
     "id": "SO1RLP-8H",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore una radio bassa potenza (100 W), tempo limitato (8 ore)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -106,6 +112,7 @@
    },
    {
     "id": "SO2RQRP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore due radio QRP (5 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -120,6 +127,7 @@
    },
    {
     "id": "SO2RQRP-8H",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore due radio QRP (5 W), tempo limitato (8 ore)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -134,6 +142,7 @@
    },
    {
     "id": "SO2RLP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore due radio bassa potenza (100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -148,6 +157,7 @@
    },
    {
     "id": "SO2RLP-8H",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore due radio bassa potenza (100 W), tempo limitato (8 ore)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",

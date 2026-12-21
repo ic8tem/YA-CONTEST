@@ -1,0 +1,479 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Ore di attività e pause (off-time) secondo il regolamento: limiti per categoria, minuti di attività ricavati dal log,
+// pause valide e troppo corte, ore che restano, pause dichiarate dall'operatore, regola dei 10 minuti e cambi di banda.
+// Tutto puro (nessun orologio interno): l'ora attuale si passa dall'esterno, così si prova con i test.
+using System.Globalization;
+using System.Text.RegularExpressions;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+/// <summary>Pausa dichiarata dall'operatore (pulsanti «Inizio pausa» / «Fine pausa» o inserita a mano).</summary>
+public sealed class DeclaredPause
+{
+    public long Id { get; set; }
+    public DateTime StartUtc { get; set; }
+    /// <summary>null = pausa in corso.</summary>
+    public DateTime? EndUtc { get; set; }
+    public string Note { get; set; } = "";
+}
+
+/// <summary>Limiti di tempo che valgono per un contest e una categoria (dalla definizione, categoria prima del contest).</summary>
+public sealed class TimeLimits
+{
+    /// <summary>Pausa minima usata quando il regolamento limita le ore ma non dice quanto deve durare una pausa:
+    /// 30 minuti, la definizione generale delle regole ARRL («unless otherwise specified… at least 30 consecutive minutes»).</summary>
+    public const int DefaultMinOffMinutes = 30;
+
+    public double DurationHours { get; set; }
+    public double? MaxOperatingHours { get; set; }
+    /// <summary>Pausa minima effettiva (dal regolamento o <see cref="DefaultMinOffMinutes"/>).</summary>
+    public int MinOffMinutes { get; set; } = DefaultMinOffMinutes;
+    /// <summary>Vero se la pausa minima è scritta nel regolamento (falso = valore di serie).</summary>
+    public bool MinOffFromRules { get; set; }
+    public int? MaxOffPeriods { get; set; }
+    public int? MaxOperatingPeriods { get; set; }
+    public bool CalendarMinutes { get; set; }
+    /// <summary>Ora d'inizio UTC del contest (dalla definizione o dal testo «when»); null = sconosciuta.</summary>
+    public TimeSpan? StartTimeOfDay { get; set; }
+    public bool TenMinuteRule { get; set; }
+    public bool TenMinuteIncludesMode { get; set; }
+    public int? MaxBandChangesPerHour { get; set; }
+    /// <summary>Contatori dei cambi di banda e regola dei 10 minuti per trasmettitore (colonna radio del log) invece che per stazione.</summary>
+    public bool PerTransmitter { get; set; }
+    public bool Provisional { get; set; }
+    public string Notes { get; set; } = "";
+    public string Source { get; set; } = "";
+    public string CategoryId { get; set; } = "";
+    public string CategoryLabel { get; set; } = "";
+    public string CategoryNotes { get; set; } = "";
+
+    /// <summary>C'è davvero un limite di ore (non «48 su 48»).</summary>
+    public bool HasHourLimit => MaxOperatingHours is double m && (DurationHours <= 0 || m < DurationHours - 0.01);
+    public bool HasBandRules => TenMinuteRule || MaxBandChangesPerHour != null;
+
+    public static TimeLimits For(ContestDefinition def, string cabrilloCategory)
+    {
+        var r = def.Rules;
+        var t = r?.Timing;
+        var cat = RulesChecker.MatchCategory(def, cabrilloCategory);
+        var l = new TimeLimits
+        {
+            DurationHours = t?.DurationHours ?? 0,
+            MaxOperatingHours = cat?.MaxOperatingHours ?? t?.MaxOperatingHours,
+            MaxOffPeriods = cat?.MaxOffPeriods ?? t?.MaxOffPeriods,
+            MaxOperatingPeriods = cat?.MaxOperatingPeriods ?? t?.MaxOperatingPeriods,
+            CalendarMinutes = t?.CalendarMinutes == true,
+            TenMinuteRule = cat?.TenMinuteRule == true,
+            TenMinuteIncludesMode = cat?.TenMinuteIncludesMode == true,
+            MaxBandChangesPerHour = cat?.MaxBandChangesPerHour,
+            Provisional = t?.Provisional == true,
+            Notes = t?.Notes ?? "",
+            Source = r?.Source ?? "",
+            CategoryId = cat?.Id ?? "",
+            CategoryLabel = cat?.Label ?? "",
+            CategoryNotes = cat?.Notes ?? "",
+        };
+        var off = cat?.MinOffTimeMinutes ?? t?.MinOffTimeMinutes;
+        l.MinOffFromRules = off != null;
+        l.MinOffMinutes = off ?? DefaultMinOffMinutes;
+        // M2 e simili: «each transmitter»; multi-single CQ WW: run e mult con regole dei 10 minuti indipendenti
+        var tx = cat?.Transmitter?.ToUpperInvariant();
+        l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
+        l.StartTimeOfDay = ParseTime(t?.StartTimeUtc) ?? StartFromWhen(def.When);
+        return l;
+    }
+
+    static TimeSpan? ParseTime(string? s)
+    {
+        if (string.IsNullOrWhiteSpace(s)) return null;
+        var m = Regex.Match(s, @"^\s*([01]?\d|2[0-3])[:.]?([0-5]\d)\s*$");
+        return m.Success ? new TimeSpan(int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture), 0) : null;
+    }
+
+    /// <summary>Prima ora «HH:MM» (o «HHMM UTC», «HHMMZ») nel testo della data del contest.</summary>
+    public static TimeSpan? StartFromWhen(string? when)
+    {
+        if (string.IsNullOrEmpty(when)) return null;
+        var m = Regex.Match(when, @"(?<![\d/.])([01]\d|2[0-3])[:.]([0-5]\d)(?!\d)");
+        if (!m.Success) m = Regex.Match(when, @"(?<!\d)([01]\d|2[0-3])([0-5]\d)\s*(?:Z|UTC)", RegexOptions.IgnoreCase);
+        return m.Success ? new TimeSpan(int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture), 0) : null;
+    }
+
+    /// <summary>
+    /// Inizio del contest stimato: l'ultima volta che è scattata l'ora d'inizio prima del primo QSO (o di adesso, se il log è vuoto;
+    /// se manca meno di 3 ore all'ora d'inizio e il log è vuoto, la prossima). Senza ora d'inizio: l'ora intera del primo QSO.
+    /// </summary>
+    public DateTime GuessStart(DateTime? firstActivityUtc, DateTime nowUtc)
+    {
+        var refT = firstActivityUtc ?? nowUtc;
+        if (StartTimeOfDay is not TimeSpan tod)
+            return new DateTime(refT.Year, refT.Month, refT.Day, refT.Hour, 0, 0, DateTimeKind.Utc);
+        var cand = new DateTime(refT.Year, refT.Month, refT.Day, 0, 0, 0, DateTimeKind.Utc) + tod;
+        if (cand > refT) cand = cand.AddDays(-1);
+        if (firstActivityUtc == null && (cand.AddDays(1) - nowUtc).TotalHours < 3) cand = cand.AddDays(1);
+        // un QSO di pochi minuti prima dell'ora d'inizio (orologio avanti) non deve spostare il contest al giorno prima
+        if (firstActivityUtc != null && (cand.AddDays(1) - firstActivityUtc.Value).TotalMinutes <= 10) cand = cand.AddDays(1);
+        return cand;
+    }
+
+    /// <summary>Riassunto in italiano, una riga per regola.</summary>
+    public List<string> Summary()
+    {
+        var l = new List<string>();
+        if (CategoryLabel.Length > 0) l.Add($"Categoria: {CategoryLabel} ({CategoryId})");
+        if (DurationHours > 0) l.Add($"Durata del contest: {DurationHours:0.#} ore" + (StartTimeOfDay is TimeSpan s ? $", inizio alle {s:hh\\:mm} UTC" : ""));
+        if (HasHourLimit) l.Add($"Ore di attività al massimo: {MaxOperatingHours:0.#}" + (DurationHours > 0 ? $" su {DurationHours:0.#}" : ""));
+        else l.Add("Nessun limite di ore di attività per questa categoria");
+        if (HasHourLimit || MinOffFromRules)
+            l.Add(MinOffFromRules
+                ? $"Pausa (off-time) valida: almeno {MinOffMinutes} minuti senza QSO (fra due QSO lascia almeno {MinOffMinutes + 1} minuti)"
+                : $"Pausa minima non scritta nel regolamento: si usano {MinOffMinutes} minuti (regola generale ARRL)");
+        if (MaxOffPeriods is int mo) l.Add($"Pause al massimo: {mo} (le più lunghe; le altre contano come attività)");
+        if (MaxOperatingPeriods is int mp) l.Add($"Periodi di attività al massimo: {mp}");
+        if (CalendarMinutes) l.Add("Ogni minuto del contest è attività o pausa, anche prima del primo QSO e dopo l'ultimo");
+        if (TenMinuteRule) l.Add("Regola dei 10 minuti: si resta su una banda" + (TenMinuteIncludesMode ? " e un modo" : "") + " almeno 10 minuti dal primo QSO" + (PerTransmitter ? " (per trasmettitore)" : ""));
+        if (MaxBandChangesPerHour is int bc) l.Add($"Cambi di banda al massimo: {bc} per ora d'orologio" + (PerTransmitter ? " per trasmettitore" : ""));
+        if (Provisional) l.Add("Limiti provvisori: da confermare sul regolamento ufficiale");
+        return l;
+    }
+}
+
+/// <summary>Un tratto senza QSO.</summary>
+public sealed class OffPeriod
+{
+    public DateTime FromUtc { get; set; }
+    /// <summary>Fine esclusa (il minuto del QSO successivo, o la fine del contest, o adesso).</summary>
+    public DateTime ToUtc { get; set; }
+    public int Minutes { get; set; }
+    /// <summary>pausa | inizio | fine | in corso</summary>
+    public string Kind { get; set; } = "pausa";
+    /// <summary>Conta come pausa (off-time); falso = conta come attività.</summary>
+    public bool Counted { get; set; }
+    public string Note { get; set; } = "";
+}
+
+/// <summary>Stato di un trasmettitore per la regola dei 10 minuti e i cambi di banda.</summary>
+public sealed class TxBandStatus
+{
+    public int Radio { get; set; }
+    public string Band { get; set; } = "";
+    public Mode Mode { get; set; }
+    /// <summary>Primo QSO sulla banda (e modo) attuale.</summary>
+    public DateTime SinceUtc { get; set; }
+    /// <summary>Da quando si può cambiare banda senza violare la regola dei 10 minuti (null = regola non applicata).</summary>
+    public DateTime? FreeChangeAtUtc { get; set; }
+    public int ChangesThisHour { get; set; }
+    public int? MaxChangesPerHour { get; set; }
+    public int TenMinuteViolations { get; set; }
+    public int HoursOverChangeLimit { get; set; }
+}
+
+public sealed class PauseCheck
+{
+    public DeclaredPause Pause { get; set; } = new();
+    public int Minutes { get; set; }
+    public int QsosInside { get; set; }
+    public bool Valid { get; set; }
+    public string Message { get; set; } = "";
+}
+
+/// <summary>Risultato del calcolo: tutto quello che serve alla finestra «Ore di attività e pause».</summary>
+public sealed class TimeReport
+{
+    public TimeLimits Limits { get; set; } = new();
+    public DateTime StartUtc { get; set; }
+    public DateTime EndUtc { get; set; }
+    public DateTime NowUtc { get; set; }
+    public bool Started => NowUtc >= StartUtc;
+    public bool Ended => NowUtc >= EndUtc;
+    /// <summary>Minuti di attività (compresa la pausa in corso finché è più corta della minima: se riprendi adesso, conta come attività).</summary>
+    public int OnMinutes { get; set; }
+    public int? MaxMinutes { get; set; }
+    public int? RemainingMinutes => MaxMinutes is int m ? m - OnMinutes : null;
+    public bool Exhausted => RemainingMinutes is int r && r <= 0;
+    /// <summary>Tratti di attività (fine esclusa).</summary>
+    public List<(DateTime From, DateTime To)> OnPeriods { get; } = new();
+    /// <summary>Tratti senza QSO: pause valide, iniziali e finali, quelle troppo corte (Counted = false) e quella in corso.</summary>
+    public List<OffPeriod> OffPeriods { get; } = new();
+    public OffPeriod? Current { get; set; }
+    public int CountedOffPeriods { get; set; }
+    public int? OffPeriodsLeft { get; set; }
+    /// <summary>Minuto in cui le ore ammesse si sono esaurite (fine del minuto); null = non ancora.</summary>
+    public DateTime? LimitReachedAtUtc { get; set; }
+    public int QsosAfterLimit { get; set; }
+    public int QsosOutsideContest { get; set; }
+    /// <summary>Operando di continuo da adesso, ora in cui finiscono le ore ammesse (null = arrivi alla fine del contest).</summary>
+    public DateTime? StopAtIfContinuousUtc { get; set; }
+    /// <summary>Pausa che resta ancora da fare per non superare il limite operando fino alla fine.</summary>
+    public int? MandatoryOffMinutes { get; set; }
+    /// <summary>Ore UTC del giorno con meno QSO finora, ancora da venire nel contest (posti buoni per le pause).</summary>
+    public List<(int Hour, double QsoPerHour)> QuietHours { get; } = new();
+    public List<TxBandStatus> Transmitters { get; } = new();
+    public List<PauseCheck> Pauses { get; } = new();
+    public List<string> Warnings { get; } = new();
+    public List<string> Hints { get; } = new();
+
+    public static string Hm(int minutes) => minutes < 0 ? "−" + Hm(-minutes) : $"{minutes / 60}:{minutes % 60:00}";
+}
+
+public static class OperatingTimeCalc
+{
+    static DateTime Floor(DateTime t) => new(t.Year, t.Month, t.Day, t.Hour, t.Minute, 0, DateTimeKind.Utc);
+
+    /// <summary>
+    /// Ore di attività col metodo «a minuti» dei log checker: ogni minuto del contest è attività o pausa. Un minuto con almeno un QSO
+    /// (o QTC) è attività; una serie di minuti senza QSO è una pausa valida se dura almeno <see cref="TimeLimits.MinOffMinutes"/>
+    /// minuti, altrimenti conta come attività. Quindi con pausa minima 60 fra due QSO servono almeno 61 minuti (12:00 → 13:01);
+    /// 12:00 → 13:00 lascia solo 59 minuti liberi e la pausa non vale (così fanno NAQP e Stew Perry, e il calcolo resta prudente
+    /// per gli altri). Il tempo prima del primo QSO e dopo l'ultimo è pausa (non attività), salvo <see cref="TimeLimits.CalendarMinutes"/>.
+    /// </summary>
+    /// <param name="qsos">Il log (anche i doppi: un QSO registrato è attività).</param>
+    /// <param name="extraActivityUtc">Altra attività registrata (QTC del WAE).</param>
+    /// <param name="pauses">Pause dichiarate dall'operatore.</param>
+    /// <param name="nowUtc">Adesso (per il contest in corso).</param>
+    /// <param name="startOverrideUtc">Inizio del contest scelto dall'operatore; null = stimato.</param>
+    public static TimeReport Compute(TimeLimits lim, IReadOnlyList<Qso> qsos, IEnumerable<DateTime>? extraActivityUtc, IReadOnlyList<DeclaredPause>? pauses,
+        DateTime nowUtc, DateTime? startOverrideUtc = null)
+    {
+        var all = qsos.Select(q => q.TimeUtc).Concat(extraActivityUtc ?? Array.Empty<DateTime>()).Select(Floor).OrderBy(x => x).ToList();
+        var start = Floor(startOverrideUtc ?? lim.GuessStart(all.Count > 0 ? all[0] : null, nowUtc));
+        var durMin = (int)Math.Round((lim.DurationHours > 0 ? lim.DurationHours : 24) * 60);
+        var end = start.AddMinutes(durMin);
+        var rep = new TimeReport { Limits = lim, StartUtc = start, EndUtc = end, NowUtc = nowUtc };
+        if (lim.HasHourLimit) rep.MaxMinutes = (int)Math.Round(lim.MaxOperatingHours!.Value * 60);
+        int minOff = Math.Max(1, lim.MinOffMinutes);
+
+        // minuti attivi dentro il contest
+        rep.QsosOutsideContest = qsos.Count(q => q.TimeUtc < start.AddMinutes(-0.5) || q.TimeUtc >= end);
+        var act = all.Where(t => t >= start && t < end).Select(t => (int)(t - start).TotalMinutes).Distinct().ToList();
+        // orizzonte: fino ad adesso (contest in corso) o alla fine; mai prima dell'ultimo QSO (orologio indietro)
+        int nowIdx = (int)Math.Floor((nowUtc - start).TotalMinutes);
+        int horizon = Math.Clamp(nowIdx, 0, durMin);
+        if (act.Count > 0) horizon = Math.Max(horizon, act[^1] + 1);
+        bool ended = nowIdx >= durMin;
+
+        // stato di ogni minuto: 0 = ancora da venire, 1 = attività, 2 = pausa
+        var state = new byte[durMin];
+        if (act.Count > 0)
+        {
+            int first = act[0], last = act[^1];
+            for (int m = first; m <= last; m++) state[m] = 1;
+            // buchi interni
+            var gaps = new List<(int From, int Len)>();
+            for (int i = 1; i < act.Count; i++)
+            {
+                int free = act[i] - act[i - 1] - 1;
+                if (free > 0) gaps.Add((act[i - 1] + 1, free));
+            }
+            var valid = gaps.Where(g => g.Len >= minOff).ToList();
+            var counted = valid;
+            if (lim.MaxOffPeriods is int maxOff && valid.Count > maxOff)
+                counted = valid.OrderByDescending(g => g.Len).ThenBy(g => g.From).Take(maxOff).ToList();
+            var countedSet = counted.ToHashSet();
+            foreach (var g in gaps)
+            {
+                bool isValid = g.Len >= minOff, isCounted = countedSet.Contains(g);
+                if (isCounted) for (int m = g.From; m < g.From + g.Len; m++) state[m] = 2;
+                if (isCounted || isValid || g.Len >= Math.Max(10, minOff / 3))
+                    rep.OffPeriods.Add(new OffPeriod
+                    {
+                        FromUtc = start.AddMinutes(g.From), ToUtc = start.AddMinutes(g.From + g.Len), Minutes = g.Len, Kind = "pausa", Counted = isCounted,
+                        Note = isCounted ? "pausa valida" : isValid ? $"oltre le {lim.MaxOffPeriods} pause ammesse" : $"troppo corta (meno di {minOff} minuti)",
+                    });
+            }
+            rep.CountedOffPeriods = counted.Count;
+            // prima del primo QSO
+            if (first > 0)
+            {
+                bool c = !lim.CalendarMinutes || first >= minOff;
+                for (int m = 0; m < first; m++) state[m] = c ? (byte)2 : (byte)1;
+                rep.OffPeriods.Insert(0, new OffPeriod { FromUtc = start, ToUtc = start.AddMinutes(first), Minutes = first, Kind = "inizio", Counted = c, Note = c ? "prima del primo QSO" : "prima del primo QSO, troppo corta" });
+            }
+            // dopo l'ultimo QSO: fine del contest o pausa in corso
+            int tail = horizon - last - 1;
+            if (tail > 0)
+            {
+                bool c = ended ? (!lim.CalendarMinutes || tail >= minOff) : tail >= minOff;
+                for (int m = last + 1; m < horizon; m++) state[m] = c ? (byte)2 : (byte)1;
+                var op = new OffPeriod
+                {
+                    FromUtc = start.AddMinutes(last + 1), ToUtc = start.AddMinutes(horizon), Minutes = tail, Kind = ended ? "fine" : "in corso", Counted = c,
+                    Note = ended ? (c ? "dopo l'ultimo QSO" : "dopo l'ultimo QSO, troppo corta")
+                        : c ? "pausa in corso, già valida" : $"pausa in corso: diventa valida alle {start.AddMinutes(last + 1 + minOff):HH:mm} UTC",
+                };
+                rep.OffPeriods.Add(op);
+                if (!ended) rep.Current = op;
+            }
+        }
+        else if (horizon > 0)
+        {
+            for (int m = 0; m < horizon; m++) state[m] = 2;
+            var op = new OffPeriod { FromUtc = start, ToUtc = start.AddMinutes(horizon), Minutes = horizon, Kind = ended ? "fine" : "in corso", Counted = true, Note = "nessun QSO" };
+            rep.OffPeriods.Add(op);
+            if (!ended) rep.Current = op;
+        }
+
+        // attività: totale, tratti, limite raggiunto
+        int on = 0, runStart = -1;
+        int? limitIdx = null;
+        for (int m = 0; m <= durMin; m++)
+        {
+            bool isOn = m < durMin && state[m] == 1;
+            if (isOn)
+            {
+                on++;
+                if (runStart < 0) runStart = m;
+                if (rep.MaxMinutes is int mx && on == mx && limitIdx == null) limitIdx = m;
+            }
+            else if (runStart >= 0) { rep.OnPeriods.Add((start.AddMinutes(runStart), start.AddMinutes(m))); runStart = -1; }
+        }
+        rep.OnMinutes = on;
+        if (limitIdx is int li)
+        {
+            rep.LimitReachedAtUtc = start.AddMinutes(li + 1);
+            rep.QsosAfterLimit = qsos.Count(q => q.TimeUtc >= rep.LimitReachedAtUtc && q.TimeUtc < end);
+        }
+
+        // pause rimaste e piano per il resto del contest
+        int curCounted = rep.Current?.Counted == true && act.Count > 0 ? 1 : 0;
+        if (lim.MaxOffPeriods is int mxo) rep.OffPeriodsLeft = Math.Max(0, mxo - rep.CountedOffPeriods - curCounted);
+        int fromIdx = Math.Clamp(nowIdx, 0, durMin);
+        int left = durMin - fromIdx;
+        if (rep.RemainingMinutes is int rem && !ended)
+        {
+            if (rem <= 0) rep.StopAtIfContinuousUtc = nowUtc;
+            else if (rem < left) rep.StopAtIfContinuousUtc = start.AddMinutes(fromIdx + rem);
+            rep.MandatoryOffMinutes = Math.Max(0, left - Math.Max(rem, 0));
+        }
+
+        Warn(rep, lim, act, minOff);
+        CheckPauses(rep, qsos, pauses, act, start, minOff, nowUtc);
+        QuietHours(rep, qsos, start, end, nowUtc);
+        if (lim.HasBandRules) BandStatus(rep, lim, qsos, nowUtc);
+        return rep;
+    }
+
+    static void Warn(TimeReport rep, TimeLimits lim, List<int> act, int minOff)
+    {
+        if (rep.QsosOutsideContest > 0)
+            rep.Warnings.Add($"{rep.QsosOutsideContest} QSO fuori dall'orario del contest ({rep.StartUtc:dd/MM HH:mm}–{rep.EndUtc:dd/MM HH:mm} UTC): controlla l'inizio del contest o l'orologio.");
+        if (rep.RemainingMinutes is int rem && rem < 0)
+            rep.Warnings.Add($"Superate le ore di attività ammesse di {TimeReport.Hm(-rem)}: dalle {rep.LimitReachedAtUtc:HH:mm} UTC ({rep.QsosAfterLimit} QSO) i QSO rischiano di non contare (molti regolamenti contano solo le prime {lim.MaxOperatingHours:0.#} ore).");
+        else if (rep.Exhausted)
+            rep.Warnings.Add($"Ore di attività esaurite alle {rep.LimitReachedAtUtc:HH:mm} UTC: un altro QSO supera il limite.");
+        var notCounted = rep.OffPeriods.Where(p => p.Kind == "pausa" && !p.Counted).ToList();
+        int overMax = notCounted.Count(p => p.Minutes >= minOff);
+        if (overMax > 0)
+            rep.Warnings.Add($"{rep.CountedOffPeriods + overMax} pause valide ma ne sono ammesse {lim.MaxOffPeriods}: valgono le {lim.MaxOffPeriods} più lunghe, le altre {overMax} contano come attività.");
+        int shortN = notCounted.Count - overMax;
+        if (shortN > 0 && lim.HasHourLimit)
+            rep.Warnings.Add((shortN == 1 ? $"1 pausa più corta di {minOff} minuti: conta" : $"{shortN} pause più corte di {minOff} minuti: contano") + $" come attività ({TimeReport.Hm(notCounted.Where(p => p.Minutes < minOff).Sum(p => p.Minutes))} in tutto).");
+        if (lim.MaxOperatingPeriods is int mp)
+        {
+            int periods = rep.OnPeriods.Count;
+            if (periods > mp) rep.Warnings.Add($"{periods} periodi di attività, ne sono ammessi {mp} (separati da pause di almeno {minOff} minuti).");
+            else if (periods == mp && rep.Current?.Counted == true)
+                rep.Hints.Add($"Hai già usato i {mp} periodi di attività: se riprendi apri un periodo in più.");
+        }
+        if (rep.Current is { } cur && act.Count > 0 && !rep.Ended && lim.HasHourLimit)
+            rep.Hints.Add(cur.Counted
+                ? $"Pausa in corso da {TimeReport.Hm(cur.Minutes)}: è già valida."
+                : $"Pausa in corso da {cur.Minutes} min: vale come pausa solo dopo {minOff} minuti senza QSO, alle {cur.FromUtc.AddMinutes(minOff):HH:mm} UTC (se riprendi prima, conta come attività).");
+        if (rep.RemainingMinutes is int r2 && r2 > 0 && !rep.Ended)
+        {
+            if (rep.StopAtIfContinuousUtc is DateTime stop)
+                rep.Hints.Add($"Se operi senza fermarti le ore finiscono alle {stop:HH:mm} UTC; per arrivare alla fine del contest servono ancora {TimeReport.Hm(rep.MandatoryOffMinutes ?? 0)} di pausa, in pause di almeno {minOff} minuti.");
+            else rep.Hints.Add("Ti bastano le ore che restano per operare fino alla fine del contest senza altre pause.");
+            if (rep.OffPeriodsLeft is int ol && rep.MandatoryOffMinutes > 0)
+                rep.Hints.Add(ol == 0 ? "Non hai più pause a disposizione: ti conviene smettere in anticipo (dopo l'ultimo QSO il tempo non conta)." : $"Pause ancora a disposizione: {ol}.");
+        }
+    }
+
+    static void CheckPauses(TimeReport rep, IReadOnlyList<Qso> qsos, IReadOnlyList<DeclaredPause>? pauses, List<int> act, DateTime start, int minOff, DateTime nowUtc)
+    {
+        if (pauses == null) return;
+        foreach (var p in pauses.OrderBy(p => p.StartUtc))
+        {
+            var e = p.EndUtc ?? nowUtc;
+            var c = new PauseCheck { Pause = p, Minutes = (int)Math.Max(0, Math.Round((e - p.StartUtc).TotalMinutes)) };
+            c.QsosInside = qsos.Count(q => q.TimeUtc >= p.StartUtc && q.TimeUtc < e);
+            // tratto senza QSO che contiene la pausa dichiarata: è quello che giudica il log checker
+            int s = (int)Math.Floor((p.StartUtc - start).TotalMinutes), en = (int)Math.Ceiling((e - start).TotalMinutes);
+            int prev = act.Where(m => m < s).DefaultIfEmpty(int.MinValue).Max();
+            int next = act.Where(m => m >= s).DefaultIfEmpty(int.MaxValue).Min();
+            int freeFrom = prev == int.MinValue ? Math.Min(s, 0) : prev + 1;
+            if (c.QsosInside > 0)
+                c.Message = $"{c.QsosInside} QSO durante la pausa dichiarata: per il regolamento la pausa è interrotta.";
+            else if (next == int.MaxValue && p.EndUtc == null)
+            {
+                var validAt = start.AddMinutes(freeFrom + minOff);
+                c.Valid = nowUtc >= validAt;
+                c.Message = c.Valid ? "In corso, già valida." : $"In corso: valida dalle {validAt:HH:mm} UTC (ancora {Math.Max(1, (int)Math.Ceiling((validAt - nowUtc).TotalMinutes))} min).";
+            }
+            else
+            {
+                int freeTo = next == int.MaxValue ? Math.Max(en, 0) : next;
+                int free = freeTo - freeFrom;
+                c.Valid = free >= minOff;
+                c.Message = c.Valid ? (c.Minutes < minOff ? $"Valida: senza QSO per {TimeReport.Hm(free)} in tutto." : "Valida.")
+                    : $"Troppo corta: {free} min senza QSO, ne servono almeno {minOff}; conta come attività.";
+            }
+            if (c.QsosInside > 0) rep.Warnings.Add($"Pausa dichiarata delle {p.StartUtc:HH:mm}: {c.Message}");
+            rep.Pauses.Add(c);
+        }
+    }
+
+    static void QuietHours(TimeReport rep, IReadOnlyList<Qso> qsos, DateTime start, DateTime end, DateTime nowUtc)
+    {
+        if (rep.Ended || rep.OnMinutes < 240) return;
+        // QSO per ora del giorno, solo nelle ore in cui si è operato (minuti di attività)
+        var qPerHour = new double[24]; var onPerHour = new double[24];
+        foreach (var q in qsos.Where(q => !q.IsDupe && q.TimeUtc >= start && q.TimeUtc < end)) qPerHour[q.TimeUtc.Hour]++;
+        foreach (var (f, t) in rep.OnPeriods)
+            for (var m = f; m < t; m = m.AddMinutes(1)) onPerHour[m.Hour]++;
+        var future = new HashSet<int>();
+        for (var h = new DateTime(Math.Max(nowUtc.Ticks, start.Ticks), DateTimeKind.Utc); h < end; h = h.AddHours(1)) future.Add(h.Hour);
+        foreach (var h in Enumerable.Range(0, 24).Where(h => onPerHour[h] >= 30 && future.Contains(h))
+                     .Select(h => (h, rate: qPerHour[h] / (onPerHour[h] / 60))).OrderBy(x => x.rate).Take(3))
+            rep.QuietHours.Add((h.h, Math.Round(h.rate, 1)));
+    }
+
+    static void BandStatus(TimeReport rep, TimeLimits lim, IReadOnlyList<Qso> qsos, DateTime nowUtc)
+    {
+        var hourStart = new DateTime(nowUtc.Year, nowUtc.Month, nowUtc.Day, nowUtc.Hour, 0, 0, DateTimeKind.Utc);
+        foreach (var g in qsos.Where(q => !q.IsDupe).GroupBy(q => lim.PerTransmitter ? q.Radio : 0).OrderBy(g => g.Key))
+        {
+            var list = g.OrderBy(q => q.TimeUtc).ToList();
+            string Key(Qso q) => lim.TenMinuteIncludesMode ? q.Band + "|" + q.Mode : q.Band;
+            var st = new TxBandStatus { Radio = g.Key, MaxChangesPerHour = lim.MaxBandChangesPerHour };
+            string? cur = null; DateTime since = default; string? prevBand = null;
+            var perHour = new Dictionary<DateTime, int>();
+            foreach (var q in list)
+            {
+                var k = Key(q);
+                if (cur == null) { cur = k; since = q.TimeUtc; }
+                else if (k != cur)
+                {
+                    if (lim.TenMinuteRule && (q.TimeUtc - since).TotalMinutes < 10) st.TenMinuteViolations++;
+                    else { cur = k; since = q.TimeUtc; }
+                }
+                if (prevBand != null && q.Band != prevBand)
+                {
+                    var h = new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc);
+                    perHour[h] = perHour.GetValueOrDefault(h) + 1;
+                }
+                prevBand = q.Band;
+            }
+            var lastQ = list[^1];
+            st.Band = lastQ.Band; st.Mode = lastQ.Mode; st.SinceUtc = since;
+            if (lim.TenMinuteRule) st.FreeChangeAtUtc = since.AddMinutes(10);
+            st.ChangesThisHour = perHour.GetValueOrDefault(hourStart);
+            if (lim.MaxBandChangesPerHour is int mx) st.HoursOverChangeLimit = perHour.Count(kv => kv.Value > mx);
+            rep.Transmitters.Add(st);
+            var who = lim.PerTransmitter ? $"Trasmettitore {g.Key}: " : "";
+            if (st.TenMinuteViolations > 0) rep.Warnings.Add($"{who}{st.TenMinuteViolations} QSO su un'altra banda prima dei 10 minuti.");
+            if (st.HoursOverChangeLimit > 0) rep.Warnings.Add($"{who}più di {lim.MaxBandChangesPerHour} cambi di banda in {st.HoursOverChangeLimit} ore d'orologio.");
+        }
+    }
+}

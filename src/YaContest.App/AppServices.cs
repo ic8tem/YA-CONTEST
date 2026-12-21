@@ -125,6 +125,7 @@ public sealed partial class AppServices : IDisposable
             _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => UpdateDatabasesAsync(quiet: true));
         ScheduleRulesCheck();
         ScheduleAppUpdateCheck();
+        ScheduleClockCheck();
         StartRadio();
         StartAmp();
         StartNetwork();
@@ -2282,6 +2283,7 @@ public sealed partial class AppServices : IDisposable
             var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
+        if (_ticks % 30 == 0) OffTimeTick();
         if (_ticks % 5 == 0 && _rtty != null)
         {
             try

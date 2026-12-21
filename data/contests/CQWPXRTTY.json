@@ -100,7 +100,9 @@
   "timing": {
    "durationHours": 48,
    "maxOperatingHours": 30,
-   "minOffTimeMinutes": 60
+   "minOffTimeMinutes": 60,
+   "startTimeUtc": "00:00",
+   "notes": "Singolo operatore: 30 delle 48 ore; pause di almeno 60 minuti senza QSO. Multi-operatore: tutte le 48 ore. Fonte: regolamento CQ WPX RTTY nella definizione; ora d'inizio 00:00 UTC del sabato."
   },
   "categories": [
    {

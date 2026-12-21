@@ -30,8 +30,8 @@ dell'organizzatore.
 |---|---|---|
 | `source` | regolamento usato per questa sezione: URL, versione/anno, data della verifica | mostrato nella verifica |
 | `forbidden[]` | QSO non ammessi; `when` è una condizione come quelle di `points` (`my`, `his`, `rel`, `band`, `mode`, `utc`; tipi da `stationTypes`), `reason` il testo per l'operatore | avviso ⚠ sotto il nominativo; conteggio nella verifica |
-| `timing` | `durationHours` durata, `maxOperatingHours` ore di attività massime, `minOffTimeMinutes` pausa minima perché conti come off-time | ore usate e pause nella verifica |
-| `categories[]` | categorie ammesse: `id`, `label`, campi Cabrillo (`operator`, `transmitter`, `power`, `assisted`, `band`, `mode`, `overlay`), `powerMaxW`, limiti di tempo propri, `tenMinuteRule`, `maxBandChangesPerHour`, `notes` | la categoria dell'intestazione Cabrillo si confronta con questa lista; i limiti della categoria valgono nella verifica |
+| `timing` | `durationHours` durata, `maxOperatingHours` ore di attività massime, `minOffTimeMinutes` pausa minima perché conti come off-time, `startTimeUtc` ora d'inizio «HH:mm» (se manca si legge da `when`), `maxOffPeriods` pause al massimo (ARRL RTTY Roundup: 2, valgono le più lunghe), `maxOperatingPeriods` periodi di attività al massimo (VHF 6 ore: 2), `calendarMinutes` ogni minuto è attività o pausa anche all'inizio e alla fine (Stew Perry), `provisional` limiti da confermare, `notes` spiegazione in italiano con la fonte | finestra **Visualizza › Ore di attività e pause** (Ctrl+O) e verifica |
+| `categories[]` | categorie ammesse: `id`, `label`, campi Cabrillo (`operator`, `transmitter`, `power`, `assisted`, `band`, `mode`, `overlay`), `powerMaxW`, limiti di tempo propri (`maxOperatingHours`, `minOffTimeMinutes`, `maxOffPeriods`, `maxOperatingPeriods`), `tenMinuteRule` (con `tenMinuteIncludesMode` se vale anche per il modo, IARU HF), `maxBandChangesPerHour`, `notes` | la categoria dell'intestazione Cabrillo si confronta con questa lista; i limiti della categoria valgono nella verifica |
 | `segments[]` | `forbidden: true` = tratto vietato; `forbidden: false` = per quel modo il contest si fa solo qui (fuori = avviso); `when` facoltativo = a chi vale (es. solo Regione 1: `{"my": "R1"}` con il tipo `R1` in `stationTypes`, per esempio `{"continents": ["EU", "AF"]}`) | avviso ⚠ sotto il nominativo; conteggio nella verifica |
 | `submission` | `method` (web, email, robot, other), `address`, `deadlineDays` dalla fine, `format` (cabrillo, edi, adif), `notes` | nella verifica |
 | `checks` | `serialIncreasing`: i progressivi ricevuti da una stazione devono crescere | conteggio nella verifica |
@@ -41,5 +41,7 @@ Regole per chi compila:
 - Solo dal **regolamento ufficiale** più recente (sito dell'organizzatore). Se un punto non è scritto, non metterlo.
 - Le condizioni di `forbidden` usano i tipi di stazione già definiti in `stationTypes`; se ne serve uno nuovo, aggiungilo lì.
 - Le bande con il nome usato dal programma: "160", "80", "40", "20", "15", "10", "6", "2" (i 2 m), "70cm"…
+- I limiti di tempo di `timing` valgono per tutte le categorie che non hanno i propri: se il limite è solo del singolo operatore, scrivi nelle categorie multi `"maxOperatingHours"` pari alla durata (WAE).
+- Il calcolo delle ore è «a minuti» come i log checker: una pausa vale se ci sono almeno `minOffTimeMinutes` minuti interi senza QSO (fra due QSO 1 minuto in più: 12:00 → 13:01 per 60 minuti).
 - Se il regolamento non ha limiti di tempo, niente `timing`; se non ha la regola dei 10 minuti, niente `tenMinuteRule`.
 - I testi (`label`, `reason`, `notes`) in italiano.

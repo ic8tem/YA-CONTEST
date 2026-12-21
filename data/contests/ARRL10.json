@@ -102,7 +102,9 @@
   "timing": {
    "durationHours": 48,
    "maxOperatingHours": 36,
-   "minOffTimeMinutes": 30
+   "minOffTimeMinutes": 30,
+   "startTimeUtc": "00:00",
+   "notes": "Tutte le stazioni: al massimo 36 delle 48 ore; pause di almeno 30 minuti. Fonte: ARRL 10-Meter Contest Rules v2.0, verificato il 2026-12-21."
   },
   "categories": [
    {

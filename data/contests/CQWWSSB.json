@@ -84,7 +84,9 @@
  "rules": {
   "source": "2026 CQ World-Wide DX Contest rules, https://www.cqww.com/rules.htm, verificato il 2026-12-20",
   "timing": {
-   "durationHours": 48
+   "durationHours": 48,
+   "startTimeUtc": "00:00",
+   "notes": "Singolo operatore: nessun limite di ore né di cambi di banda. Classic: 24 delle 48 ore, pause di almeno 60 minuti, oltre contano solo le prime 24. Multi-single: regola dei 10 minuti (run e mult indipendenti, dal primo QSO sulla banda); multi-two: 8 cambi di banda per ora d'orologio per trasmettitore. Fonte: cqww.com/rules.htm, verificato il 2026-12-21."
   },
   "categories": [
    {

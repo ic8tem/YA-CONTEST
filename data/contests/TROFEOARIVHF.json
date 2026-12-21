@@ -111,7 +111,8 @@
    }
   ],
   "timing": {
-   "durationHours": 24
+   "durationHours": 24,
+   "notes": "Categorie 59 e 60: al massimo 6 ore dal primo QSO in non più di due periodi separati da almeno 2 ore di pausa; contano solo i QSO delle 6 ore."
   },
   "categories": [
    {
@@ -146,6 +147,7 @@
    },
    {
     "id": "59",
+    "maxOperatingPeriods": 2,
     "label": "144 MHz singolo/multi-operatore 6 ore",
     "band": "2M",
     "maxOperatingHours": 6,
@@ -182,6 +184,7 @@
    },
    {
     "id": "60",
+    "maxOperatingPeriods": 2,
     "label": "432 MHz singolo/multi-operatore 6 ore",
     "band": "432",
     "maxOperatingHours": 6,

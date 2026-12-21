@@ -18,6 +18,10 @@ public sealed class ContestSession
     public StationInfo Me { get; }
     public List<Qso> Log { get; } = new();
     public List<Qtc> Qtcs { get; } = new();
+    /// <summary>Pause dichiarate dall'operatore (finestra «Ore di attività e pause»), salvate nel log.</summary>
+    public List<DeclaredPause> Pauses { get; } = new();
+    /// <summary>Inizio del contest scelto dall'operatore; null = stimato dal regolamento e dal primo QSO.</summary>
+    public DateTime? StartOverrideUtc { get; private set; }
     public string FilePath { get; }
     public ScoreResult Score { get; private set; } = new();
     readonly Stack<(string op, string json)> _undo = new();
@@ -66,7 +70,11 @@ public sealed class ContestSession
         return n;
     }
 
-    sealed class Rec { public string Op { get; set; } = ""; public Qso? Q { get; set; } public Qtc? T { get; set; } public long Id { get; set; } }
+    sealed class Rec
+    {
+        public string Op { get; set; } = ""; public Qso? Q { get; set; } public Qtc? T { get; set; } public long Id { get; set; }
+        public DeclaredPause? P { get; set; } public DateTime? S { get; set; }
+    }
     static readonly JsonSerializerOptions J = new() { IncludeFields = false };
 
     void Replay()
@@ -84,6 +92,9 @@ public sealed class ContestSession
                 case "del": Log.RemoveAll(x => x.Id == r.Id); break;
                 case "qtc" when r.T != null: Qtcs.Add(r.T); break;
                 case "qtcdel": Qtcs.RemoveAll(x => x.Id == r.Id); break;
+                case "pause" when r.P != null: Pauses.RemoveAll(x => x.Id == r.P.Id); Pauses.Add(r.P); break;
+                case "pausedel": Pauses.RemoveAll(x => x.Id == r.Id); break;
+                case "start": StartOverrideUtc = r.S; break;
             }
         }
     }
@@ -162,6 +173,32 @@ public sealed class ContestSession
         Qtcs.Add(t);
         Append(new Rec { Op = "qtc", T = t });
         RescoreAppended();
+    }
+
+    // ------------------------------------------------------------------ pause dichiarate e inizio del contest
+
+    /// <summary>Aggiunge o modifica una pausa dichiarata (Id 0 = nuova).</summary>
+    public DeclaredPause SavePause(DeclaredPause p)
+    {
+        if (p.Id == 0) p.Id = Pauses.Count == 0 ? 1 : Pauses.Max(x => x.Id) + 1;
+        Pauses.RemoveAll(x => x.Id == p.Id);
+        Pauses.Add(p);
+        Append(new Rec { Op = "pause", P = p });
+        return p;
+    }
+
+    public void DeletePause(long id)
+    {
+        if (Pauses.RemoveAll(x => x.Id == id) > 0) Append(new Rec { Op = "pausedel", Id = id });
+    }
+
+    /// <summary>Pausa dichiarata ancora aperta (senza fine), se c'è.</summary>
+    public DeclaredPause? OpenPause => Pauses.Where(p => p.EndUtc == null).OrderByDescending(p => p.StartUtc).FirstOrDefault();
+
+    public void SetStartOverride(DateTime? startUtc)
+    {
+        StartOverrideUtc = startUtc;
+        Append(new Rec { Op = "start", S = startUtc });
     }
 
     /// <summary>Cosa ha annullato l'ultimo Undo (es. "inserimento di DL1ABC"), per il messaggio all'operatore.</summary>

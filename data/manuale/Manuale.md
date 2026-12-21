@@ -371,6 +371,24 @@ La finestra **Modifica QSO**:
 
 Si modifica una copia: il QSO nel log cambia solo con OK. L'annulla vale per inserimenti, modifiche e cancellazioni fatti da quando il log è aperto.
 
+### Ore di attività e pause (Ctrl+O)
+
+Molti regolamenti limitano le ore di attività del singolo operatore: CQ WPX 36 ore su 48, WAE 36 su 48, ARRL 10 m 36 su 48, Sweepstakes 24 su 30 (tutte le stazioni), ARRL RTTY Roundup 24 su 30 con al massimo due pause, NAQP 10 su 12, IOTA 12 su 24 nella categoria 12 ore, CQ WW e WPX «Classic» 24 su 48, VHF «6 ore» in al massimo due periodi. CQ WW, ARRL DX e IARU HF non hanno limiti. **Visualizza › Ore di attività e pause** (Ctrl+O) mostra, per la categoria scelta in *Dati e categoria di questo contest*:
+
+- le regole: ore massime, pausa minima, numero massimo di pause o di periodi, regola dei 10 minuti e cambi di banda per ora nei multi, con la fonte del regolamento (i limiti non ancora confermati sono segnati come provvisori);
+- in grande le ore usate, quelle che restano (verde, arancio sotto i 30 minuti, rosso quando sono finite), la pausa in corso e quanta pausa devi ancora fare per arrivare alla fine;
+- la linea del tempo del contest: attività in blu, pause valide in verde, buchi troppo corti (che contano come attività) in arancio, pause dichiarate sopra la barra, «adesso» in rosso;
+- l'elenco dei tratti senza QSO, con quelli che valgono come pausa e quelli che no;
+- i consigli: a che ora finiscono le ore se operi senza fermarti, quante pause restano, le ore del giorno con meno QSO finora (le migliori per fermarsi).
+
+**Come si contano.** Come fanno i log checker, ogni minuto con almeno un QSO (o un QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo: per una pausa di 60 minuti, da un QSO alle 12:00 il successivo alle 13:01 o dopo (12:00 → 13:00 lascia solo 59 minuti liberi). Il tempo prima del primo QSO e dopo l'ultimo è pausa; nello Stew Perry anche quei minuti contano come attività se il buco è più corto di 30 minuti. Nell'ARRL RTTY Roundup valgono solo le due pause più lunghe. Se superi il limite, il programma dice da che ora e quanti QSO rischiano di non contare (molti regolamenti contano solo le prime ore).
+
+**Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu.
+
+Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avviso nella barra in basso (si spegne nella stessa finestra).
+
+**Orologio.** All'avvio il programma chiede l'ora a un server NTP (pool.ntp.org, poi time.google.com) e avvisa se l'orologio del PC sbaglia di più di 2 secondi, dicendo di quanto: va corretto in Windows prima del contest, perché gli orari dei QSO vengono dal PC. L'ora del PC non viene cambiata. Il controllo si spegne, o si rifà subito, nella finestra delle ore di attività; se la rete non c'è o la porta UDP 123 è chiusa, non succede nulla.
+
 ## 6. Macro F1–F12
 
 I tasti F1–F12 (o i pulsanti a destra della riga di inserimento) mandano la macro del modo attuale: CW, RTTY (anche PSK e gli altri modi digitali) o il messaggio vocale in SSB, FM e AM. Sul pulsante compare l'etichetta della macro.
@@ -1073,7 +1091,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
-| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES) |
+| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati); Apri cartella messaggi vocali (`voce`) |
 | Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Controlla aggiornamenti del programma, Controllo automatico sì/no; file di diagnosi; Informazioni e crediti |
 
@@ -1096,6 +1114,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Ctrl+Home / Ctrl+Fine | primo / ultimo QSO del log |
 | Alt+E | esce dal programma |
 | Ctrl+A | fa apparire o scomparire la band map / cluster |
+| Ctrl+O | ore di attività e pause (capitolo 5) |
 | Ctrl+B / Ctrl+Maiusc+B | gira il rotore verso la stazione / ferma il rotore |
 | Alt+F3 | spot al cluster del nominativo nel campo (o dell'ultimo QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: il proprio nominativo sulla frequenza attuale (controllare che il regolamento lo ammetta) |

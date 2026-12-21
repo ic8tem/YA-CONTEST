@@ -149,7 +149,11 @@ public sealed class Settings
     // ---- fine panadapter ----
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
     public int CwWaterfallSeconds { get; set; } = 10;
-    public bool RulesMonthlyCheck { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
+    public bool RulesMonthlyCheck { get; set; } = true;
+    /// <summary>All'avvio si confronta l'orologio del PC con un server NTP (avviso se lo scarto supera 2 secondi).</summary>
+    public bool ClockCheckNtp { get; set; } = true;
+    /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
+    public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
     public int LogVisibleRows { get; set; }             // righe del log a vista (0 = tutte, 5, 10, 15, 20): il resto a testo e cascata // secondi visibili nella cascata orizzontale
     public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     /// <summary>In CW il progressivo si manda con gli zeri iniziali (001); spento = 1 (comandi LZ / NOLZ come QARTest).</summary>

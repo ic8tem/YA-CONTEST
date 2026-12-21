@@ -41,7 +41,9 @@
   "timing": {
    "durationHours": 24,
    "maxOperatingHours": 14,
-   "minOffTimeMinutes": 30
+   "minOffTimeMinutes": 30,
+   "calendarMinutes": true,
+   "notes": "Al massimo 14 ore; pause di almeno 30 minuti «di calendario» senza QSO: ogni minuto delle 24 ore è attività o pausa, quindi anche un buco corto all'inizio o alla fine conta come attività. Fonte: kkn.net/stew (rev. 31/05/2025)."
   },
   "categories": [
    {

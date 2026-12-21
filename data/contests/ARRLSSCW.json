@@ -111,7 +111,8 @@
   "timing": {
    "durationHours": 30,
    "maxOperatingHours": 24,
-   "minOffTimeMinutes": 30
+   "minOffTimeMinutes": 30,
+   "notes": "Tutte le stazioni, anche multi: al massimo 24 delle 30 ore (ascolto compreso); il periodo inizia col primo QSO, poi ogni pausa deve durare almeno 30 minuti; i QSO dopo 24 ore di attività non contano. Fonte: November Sweepstakes Rules v2.2, verificato il 2026-12-21."
   },
   "categories": [
    {

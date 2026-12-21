@@ -89,6 +89,20 @@ public sealed class Settings
     public int RttyWfContrast { get; set; } = 50;
     public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
     public int CwPitchHz { get; set; } = 600;
+    // SDRplay in ricezione per il CW (API SDRplay installata a parte): solo SDR oppure diversity con l'audio della radio
+    public bool SdrplayOn { get; set; }
+    public bool SdrplayDiversity { get; set; } = true;
+    public int SdrplayGainReduction { get; set; } = 40;      // dB (20–59)
+    public int SdrplayLna { get; set; } = 2;
+    public bool SdrplayAgc { get; set; }
+    public double SdrplayRate { get; set; } = 192000;
+    // transverter: la radio (o l'SDR) lavora sulla frequenza intermedia; RF = IF + LO (Invertito: RF = LO − IF)
+    public bool RigXvtrOn { get; set; }
+    public double RigXvtrLoMHz { get; set; } = 116;
+    public bool RigXvtrInverted { get; set; }
+    public bool SdrXvtrOn { get; set; }
+    public double SdrXvtrLoMHz { get; set; } = 116;
+    public bool SdrXvtrInverted { get; set; }
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
     public int CwWaterfallSeconds { get; set; } = 10;
     public bool RulesMonthlyCheck { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali

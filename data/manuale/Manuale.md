@@ -623,6 +623,25 @@ Per Icom e Kenwood in rete scrivi indirizzo IP, porta (0 = standard: Icom 50001,
 
 > ATTENZIONE: L'audio in rete è da provare: i formati sono presi da wfview e open890. Con il Kenwood, se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.
 
+### SDRplay in ricezione CW e diversity
+
+Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può affiancare la radio nella ricezione del CW. Serve l'API di SDRplay, che si installa dal sito di SDRplay: non è inclusa in YA-CONTEST. Si accende in **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW**, con il decodificatore CW acceso.
+
+- L'SDR segue la frequenza della radio da solo. Il suo centro sta 25 kHz a lato del segnale, così il disturbo al centro non lo copre; si ricentra solo quando il segnale esce dalla banda ricevuta.
+- Dall'IQ si ricava il canale CW, con il filtro largo come quello della radio e alla stessa nota (pitch).
+- **Diversity** accesa: radio e SDR lavorano insieme. Il programma misura di continuo il ritardo fra i due (scheda audio contro USB) e lo compensa; ogni 10 ms il decodificatore ascolta il ricevitore con il segnale migliore, e cambia in meno di un quinto di secondo quando uno dei due va in evanescenza. Nella riga del CW si vede chi sta ricevendo, il rapporto segnale/rumore dei due e il ritardo.
+- Diversity spenta: il decodificatore ascolta solo l'SDR.
+
+> NOTA: La diversity lavora con l'audio della radio dalla scheda audio. Con le radio in rete (audio LAN) si può usare l'SDR da solo.
+
+### Transverter
+
+In **Impostazioni › Radio, keyer e audio… › Transverter**:
+
+- **Sulla radio**: la radio lavora sulla frequenza intermedia (es. 28 MHz) e il transverter porta in banda (es. 144 MHz con oscillatore a 116 MHz). Il programma mostra, registra e manda al cluster la frequenza vera; quando cambi frequenza (bandmap, campo nominativo, macro) alla radio arriva la frequenza intermedia giusta.
+- **Sull'SDR**: lo stesso, per un SDR che riceve dietro un suo transverter.
+- **Oscillatore sopra**: per i transverter in cui la frequenza vera è oscillatore meno IF.
+
 ### PTT e ritardi
 
 | PTT | Come |

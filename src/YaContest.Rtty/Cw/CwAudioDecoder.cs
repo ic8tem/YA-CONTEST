@@ -194,6 +194,19 @@ public sealed class CwAudioDecoder : IDisposable
     /// <summary>Velocità fissa in WPM; 0 = automatica.</summary>
     public int FixedWpm { get => _rx.Decoder.FixedWpm; set => _rx.Decoder.FixedWpm = value; }
 
+    /// <summary>
+    /// Diversity (SDR): l'audio catturato dalla scheda passa da qui prima del decodificatore e ne esce combinato con
+    /// l'altro ricevitore. Null = audio della radio diretto.
+    /// </summary>
+    public Func<float[], int, int, float[]>? Combine { get; set; }
+
+    /// <summary>Audio della radio: passa dalla diversity, se c'è, e poi al decodificatore.</summary>
+    public void FeedRadio(float[] samples, int count, int rate)
+    {
+        if (Combine is { } comb) { var y = comb(samples, count, rate); if (y.Length > 0) Feed(y, y.Length, rate); }
+        else Feed(samples, count, rate);
+    }
+
     /// <summary>Audio mono (−1..1) a <paramref name="rate"/> Hz, da qualunque sorgente.</summary>
     public void Feed(float[] samples, int count, int rate)
     {
@@ -223,7 +236,7 @@ public sealed class CwAudioDecoder : IDisposable
             int n;
             while ((n = cap.ReadRaw(_buf)) > 0)
             {
-                Feed(_buf, n, cap.SampleRate);
+                FeedRadio(_buf, n, cap.SampleRate);
                 if (n < _buf.Length) break;
             }
         }

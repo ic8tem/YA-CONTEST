@@ -58,6 +58,7 @@ jobs:
       - run: sudo apt-get install -y libhamlib4 || true
       - run: dotnet test tests/YaContest.Tests -c Release
       - run: dotnet test tests/YaContest.Vhf.Tests -c Release
+      - run: dotnet test tests/YaContest.Sdr.Tests -c Release
 
   package:
     runs-on: ubuntu-22.04

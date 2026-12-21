@@ -189,6 +189,8 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
+    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv;
+    readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
     {
@@ -240,6 +242,21 @@ public sealed class RadioDialog : FormDialog
             "Abbreviazioni del CW per i numeri: si possono scrivere nel campo del progressivo ricevuto, il log registra le cifre.");
         _cwFilter = Row("Filtro CW della radio (Hz)", Num(s.CwFilterHz, 100, 3000), "Larghezza del filtro impostato sulla radio (es. 500): il decodificatore aggancia il segnale dentro questa banda e la cascata la mostra.");
         _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
+        Section("SDRplay in ricezione CW (facoltativo, come NBMODES)");
+        var api = AppServices.SdrplayInstalled;
+        _sdrOn = Row("Usa un RSP SDRplay", new CheckBox { IsChecked = s.SdrplayOn, IsEnabled = api || s.SdrplayOn, Content = api ? "l'SDR segue la frequenza della radio" : "API SDRplay non installata (si scarica dal sito di SDRplay)" },
+            "Serve il decodificatore CW acceso. L'API SDRplay non è inclusa in YA-CONTEST.");
+        _sdrDiv = Row("Diversity", new CheckBox { IsChecked = s.SdrplayDiversity, Content = "radio + SDR: a ogni istante il ricevitore migliore" }, "Spenta: il decodificatore ascolta solo l'SDR.");
+        _sdrGr = Row("Riduzione di guadagno (dB)", Num(s.SdrplayGainReduction, 20, 59));
+        _sdrLna = Row("Stato LNA", Num(s.SdrplayLna, 0, 9), "0 = guadagno massimo; più alto = più attenuazione (dipende dal modello di RSP).");
+        _sdrAgc = Row("AGC dell'SDR", new CheckBox { IsChecked = s.SdrplayAgc });
+        Section("Transverter");
+        _rigXvtr = Row("Sulla radio", new CheckBox { IsChecked = s.RigXvtrOn, Content = "la radio lavora sulla frequenza intermedia" }, "Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
+        _rigXvtrLo = Row("Oscillatore della radio (MHz)", new NumericUpDown { Value = (decimal)s.RigXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
+        _rigXvtrInv = Row("", new CheckBox { IsChecked = s.RigXvtrInverted, Content = "oscillatore sopra (RF = oscillatore − IF)" });
+        _sdrXvtr = Row("Sull'SDR", new CheckBox { IsChecked = s.SdrXvtrOn, Content = "l'SDR riceve dietro un suo transverter" });
+        _sdrXvtrLo = Row("Oscillatore dell'SDR (MHz)", new NumericUpDown { Value = (decimal)s.SdrXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
+        _sdrXvtrInv = Row("", new CheckBox { IsChecked = s.SdrXvtrInverted, Content = "oscillatore sopra (RF = oscillatore − IF)" });
         Section("Audio");
         var ins = new List<string> { "predefinito" }; var outs = new List<string> { "predefinito" };
         try { ins.AddRange(YaContest.Rtty.RttyEngine.CaptureDevices().Select(d => d.Name)); outs.AddRange(YaContest.Rtty.RttyEngine.PlaybackDevices().Select(d => d.Name)); } catch { }
@@ -294,6 +311,10 @@ public sealed class RadioDialog : FormDialog
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
         if (_s.RenderMode != oldRender && Owner is MainWindow mw) mw.Toast("Disegno " + (_s.RenderMode == "software" ? "software" : "automatico") + ": vale dal prossimo avvio");
         _s.CwDecoder = _cwDec.IsChecked == true; _s.CutNumbers = _cutNr.IsChecked == true; if (CwAudioDecoder.DeepAvailable) _s.CwDeep = _cwDeep.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
+        _s.SdrplayOn = _sdrOn.IsChecked == true; _s.SdrplayDiversity = _sdrDiv.IsChecked == true; _s.SdrplayAgc = _sdrAgc.IsChecked == true;
+        _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);
+        _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
+        _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
         _s.Save();

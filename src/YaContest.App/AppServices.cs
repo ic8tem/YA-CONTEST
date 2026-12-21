@@ -564,8 +564,8 @@ public sealed partial class AppServices : IDisposable
 
         if (_rig != null)
         {
-            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { _w.SetRadio(r.FreqKHz, null); Remember(r.FreqKHz); } }); };
-            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? r.FreqKHz : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); });
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); });
             _rig.StatusChanged += (st, msg) => Ui(() => _w.RefreshAll());
             var rig = _rig;
             _ = Task.Run(async () =>
@@ -759,7 +759,7 @@ public sealed partial class AppServices : IDisposable
     public void SetFrequency(double khz)
     {
         Remember(_w.FreqKHz);
-        if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetFreqAsync(khz));
+        if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
         Remember(khz);
     }
@@ -1245,7 +1245,7 @@ public sealed partial class AppServices : IDisposable
             {
                 // audio dalla radio in rete: niente scheda audio, i campioni arrivano da LanAudioIn
                 var d = _cwRx = new CwAudioDecoder(_s.CwPitchHz);
-                Action<float[], int, int> feed = (x, n, rate) => { if (_cwRx == d) d.Feed(x, n, rate); };
+                Action<float[], int, int> feed = (x, n, rate) => { if (_cwRx == d) d.FeedRadio(x, n, rate); };
                 LanAudioIn += feed;
                 _cwLanFeed = feed;
             }
@@ -1276,6 +1276,7 @@ public sealed partial class AppServices : IDisposable
             _cwRx.SearchHz = half;
             _cwRx.AutoTrack = true;
             wf.SetRange(_s.CwPitchHz - half * 1.3 - 50, _s.CwPitchHz + half * 1.3 + 50);
+            StartSdr(_cwRx);
             var rx = _cwRx;
             rx.Receiver.SpectrumRow += (row, sec) => { wf.Add(row, sec); wf.DecodeHz = rx.DecodeHz; };
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
@@ -1306,6 +1307,7 @@ public sealed partial class AppServices : IDisposable
 
     void StopCwRx()
     {
+        StopSdr();
         if (_cwLanFeed != null) { LanAudioIn -= _cwLanFeed; _cwLanFeed = null; }
         _cwTimer?.Stop(); _cwTimer = null;
         if (_cwRx != null) { Safe(() => _cwRx.Dispose()); _cwRx = null; }
@@ -2045,11 +2047,12 @@ public sealed partial class AppServices : IDisposable
         _ticks++;
         _radioSnapshot = new N1mmRadioInfo
         {
-            FreqKHz = _w.FreqKHz, TxFreqKHz = _rig?.TxFreqKHz ?? _w.FreqKHz, Mode = _w.CurrentMode.ToString(),
+            FreqKHz = _w.FreqKHz, TxFreqKHz = _rig?.TxFreqKHz is double tx && tx > 0 ? RigToRf(tx) : _w.FreqKHz, Mode = _w.CurrentMode.ToString(),
             MyCall = _s.Station.Call, OpCall = _s.Station.Call, IsSplit = _rig?.Split ?? false,
             Rotors = _rotor?.Name ?? "",
         };
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
+        if (_ticks % 2 == 0) SdrFollow();
         if (_vhf != null && _vhf.Clients > 0)
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
@@ -2069,7 +2072,7 @@ public sealed partial class AppServices : IDisposable
         }
         if (_ticks % 5 == 0 && _cwRx != null)
         {
-            try { _w.Digital.SetStatus(CwStatus()); } catch { }
+            try { _w.Digital.SetStatus(CwStatus() + SdrStatus()); } catch { }
         }
         if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
     }

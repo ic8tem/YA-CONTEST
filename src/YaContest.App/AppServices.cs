@@ -69,6 +69,7 @@ public sealed partial class AppServices : IDisposable
     VhfLinkServer? _vhf;
     QsoRouter? _router;
     string _vhfBand = "", _vhfDx = "";
+    double _vhfRotAz = double.NaN;
     WsjtxServer? _wsjtx;
     ScoreUploader? _upload;
     ClubLogClient? _clublog;
@@ -2189,7 +2190,7 @@ public sealed partial class AppServices : IDisposable
 
     VhfLinkHello VhfHello()
     {
-        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz };
+        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = _rotor?.AzimuthDeg };
         var sess = _w.Session;
         if (sess != null)
         {
@@ -2279,6 +2280,7 @@ public sealed partial class AppServices : IDisposable
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
             var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
+            if (_rotor?.AzimuthDeg is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
         if (_ticks % 5 == 0 && _rtty != null)

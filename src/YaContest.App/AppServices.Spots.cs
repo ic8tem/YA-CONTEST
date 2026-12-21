@@ -15,6 +15,8 @@ public sealed partial class AppServices
     {
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
+        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»)
+        if (_vhf != null && s.FreqKHz >= 50000 && _vhf.Clients > 0) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
         if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;   // bande fuori dal contest
         var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
         var mode = ExplicitSpotMode(s);

@@ -46,6 +46,30 @@ public sealed class VhfSettings
     /// <summary>Suono di sistema agli avvisi (un minuto prima e all'ora).</summary>
     public bool SkedSound { get; set; } = true;
 
+    // strumenti VHF (linguette Tropo, Nel fascio, Multibanda, MS/EME)
+    /// <summary>Larghezza del fascio a −3 dB per banda (gradi).</summary>
+    public Dictionary<string, double> BeamWidths { get; set; } = new() { ["6"] = 60, ["4"] = 50, ["2"] = 30, ["70cm"] = 20, ["23cm"] = 12, ["13cm"] = 8, ["3cm"] = 4 };
+    public double BeamMaxKm { get; set; } = 1500;
+    /// <summary>Nel fascio anche le stazioni delle banche dati dei locatori (non solo chat e cluster).</summary>
+    public bool BeamUseDb { get; set; } = true;
+    /// <summary>Scaricare le mappe tropo (Hepburn, F5LEN) come fa LIVETROPOVHF.</summary>
+    public bool TropoDownload { get; set; } = true;
+    /// <summary>Regioni delle mappe (chiavi di LIVETROPOVHF, separate da virgola).</summary>
+    public string TropoRegions { get; set; } = "hep_eur,f5_eu";
+    /// <summary>"media", "hepburn" o "f5len" (come in LIVETROPOVHF).</summary>
+    public string TropoSource { get; set; } = "media";
+    /// <summary>Cartella di un LIVETROPOVHF installato (portatile): se ha mappe recenti in Dati si usano quelle.</summary>
+    public string LiveTropoDir { get; set; } = "";
+    /// <summary>Messaggio di QSY dell'aiuto multibanda ({freq} in MHz, {call}, {band}).</summary>
+    public string QsyTemplate { get; set; } = "QSY {freq}?";
+    /// <summary>Frequenze di QSY per banda, es. "70cm=432.200;23cm=1296.200" (vuoto = valori tipici).</summary>
+    public string QsyFreqs { get; set; } = "";
+    /// <summary>Gli sked multibanda partono fra questi minuti, uno ogni banda.</summary>
+    public int MultibandSkedMinutes { get; set; } = 3;
+    public double EmeMinEl { get; set; } = 5;
+    /// <summary>Ultimo locatore scelto per MS/EME.</summary>
+    public string MsEmeLocator { get; set; } = "";
+
     // finestra
     public double Width { get; set; } = 1400;
     public double Height { get; set; } = 900;

@@ -125,7 +125,9 @@
   "timing": {
    "durationHours": 48,
    "maxOperatingHours": 36,
-   "minOffTimeMinutes": 60
+   "minOffTimeMinutes": 60,
+   "startTimeUtc": "00:00",
+   "notes": "Singolo operatore: 36 delle 48 ore; pause di almeno 60 minuti senza QSO. Multi-operatore: tutte le 48 ore; multi-single al massimo 10 cambi di banda per ora d'orologio, multi-two 8 per trasmettitore. Classic: 24 ore, oltre contano solo le prime 24. Fonte: cqwpx.com/rules.htm (2026), verificato il 2026-12-21."
   },
   "categories": [
    {

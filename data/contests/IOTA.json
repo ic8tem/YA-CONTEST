@@ -91,7 +91,8 @@
  "rules": {
   "source": "RSGB IOTA Contest rules 2026 (25-26 luglio 2026, aggiornate il 10 febbraio 2026), https://www.rsgbcc.org/hf/rules/2026/riota.shtml, verificato il 2026-12-20",
   "timing": {
-   "durationHours": 24
+   "durationHours": 24,
+   "notes": "Categoria 12 ore: anche non continue; una volta iniziato, pause di almeno 60 minuti. 24 ore e multi-operatore: nessun limite. Fonte: RSGB IOTA Contest rules 2026, verificato il 2026-12-21."
   },
   "categories": [
    {

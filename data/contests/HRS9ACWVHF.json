@@ -109,6 +109,7 @@
    },
    {
     "id": "6H",
+    "maxOperatingPeriods": 2,
     "label": "E – 6 ore 144 MHz",
     "band": "2M",
     "mode": "CW",

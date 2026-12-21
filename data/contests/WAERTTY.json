@@ -93,7 +93,9 @@
   "timing": {
    "durationHours": 48,
    "maxOperatingHours": 36,
-   "minOffTimeMinutes": 60
+   "minOffTimeMinutes": 60,
+   "startTimeUtc": "00:00",
+   "notes": "Singolo operatore: 36 delle 48 ore; pause di almeno 60 minuti senza QSO né QTC (anche i QTC sono attività). Multi-operatore: tutte le 48 ore, cambio di banda ogni 10 minuti. Il vecchio limite di «tre periodi» non c'è più nel regolamento attuale. Fonte: WAE DX Contest rules (DARC), verificato il 2026-12-21."
   },
   "categories": [
    {
@@ -123,6 +125,7 @@
    },
    {
     "id": "MULTI-OP",
+    "maxOperatingHours": 48,
     "label": "Multi-operatore",
     "operator": "MULTI-OP",
     "band": "ALL",

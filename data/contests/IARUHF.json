@@ -96,7 +96,9 @@
  "rules": {
   "source": "IARU HF World Championship Rules v1.21 (ARRL), con Entry Categories v1.1 e Rules for Entry v1.04, https://contests.arrl.org/ContestRules/IARU-HF-Rules.pdf, verificato il 2026-12-20",
   "timing": {
-   "durationHours": 24
+   "durationHours": 24,
+   "startTimeUtc": "12:00",
+   "notes": "Nessun limite di ore in nessuna categoria. Multi-single: almeno 10 minuti su una banda e un modo prima di cambiare, dal primo QSO. Fonte: IARU HF Championship Rules v1.21, verificato il 2026-12-21."
   },
   "categories": [
    {
@@ -324,6 +326,7 @@
    },
    {
     "id": "MS",
+    "tenMinuteIncludesMode": true,
     "label": "Multi-operatore un trasmettitore (misto, alta potenza)",
     "operator": "MULTI-OP",
     "transmitter": "ONE",

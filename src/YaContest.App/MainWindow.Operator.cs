@@ -48,7 +48,8 @@ public sealed partial class MainWindow
         if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }                                   // nota del QSO
         if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato
         if (e.Key is Key.R or Key.S or Key.Z or Key.M && e.KeyModifiers == KeyModifiers.Alt) { ShowPanel(_score); return true; }
-        if (e.Key == Key.M && e.KeyModifiers == KeyModifiers.Control) { OpenMultWindow(); return true; }   // moltiplicatori per banda e modo     // rate, sommario, zone, moltiplicatori
+        if (e.Key == Key.M && e.KeyModifiers == KeyModifiers.Control) { OpenMultWindow(); return true; }
+        if (e.Key == Key.O && e.KeyModifiers == KeyModifiers.Control) { OpenOffTimeWindow(); return true; }   // ore di attività e pause   // moltiplicatori per banda e modo     // rate, sommario, zone, moltiplicatori
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
         if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)

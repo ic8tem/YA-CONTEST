@@ -122,7 +122,9 @@
  "rules": {
   "source": "2026 CQ World-Wide RTTY DX Contest rules, https://www.cqwwrtty.com/rules.htm, verificato il 2026-12-20",
   "timing": {
-   "durationHours": 48
+   "durationHours": 48,
+   "startTimeUtc": "00:00",
+   "notes": "Singolo operatore: nessun limite di ore. Classic: 24 delle 48 ore, pause di almeno 60 minuti. Multi: 8 cambi di banda per ora d'orologio."
   },
   "categories": [
    {

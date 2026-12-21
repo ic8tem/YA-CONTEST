@@ -316,6 +316,7 @@ public sealed partial class MainWindow : Window
         view.ItemsSource = new object[]
         {
             Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
+            Item("Ore di attività e pause…", OpenOffTimeWindow, G(Key.O, KeyModifiers.Control)),
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
@@ -1687,6 +1688,17 @@ public sealed partial class MainWindow : Window
     }
 
     MultWindow? _multWin;
+    OffTimeWindow? _offWin;
+
+    /// <summary>Visualizza › Ore di attività e pause (Ctrl+O).</summary>
+    void OpenOffTimeWindow()
+    {
+        if (_session == null) { Toast("Apri prima un contest"); return; }
+        if (_offWin != null) { _offWin.Fill(); _offWin.Activate(); return; }
+        _offWin = new OffTimeWindow(this);
+        _offWin.Closed += (_, _) => _offWin = null;
+        _offWin.Show(this);
+    }
     /// <summary>Finestra dei moltiplicatori collegati per banda e per modo (si aggiorna da sola dopo ogni QSO).</summary>
     void OpenMultWindow()
     {

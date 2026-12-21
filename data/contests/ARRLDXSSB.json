@@ -127,7 +127,9 @@
    }
   ],
   "timing": {
-   "durationHours": 48
+   "durationHours": 48,
+   "startTimeUtc": "00:00",
+   "notes": "Nessun limite di ore in nessuna categoria. Multi-single: 10 cambi di banda per ora d'orologio; multi-two: 6 per trasmettitore (altrimenti si passa a multi-multi). Fonte: ARRL International DX Contest Rules v2.0, verificato il 2026-12-21."
   },
   "categories": [
    {

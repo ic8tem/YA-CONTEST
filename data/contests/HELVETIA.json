@@ -112,6 +112,7 @@
   "categories": [
    {
     "id": "SOAB-CW-HP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore CW alta potenza (max 1000 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -124,6 +125,7 @@
    },
    {
     "id": "SOAB-CW-LP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore CW bassa potenza (max 100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -136,6 +138,7 @@
    },
    {
     "id": "SOAB-SSB-HP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore SSB alta potenza (max 1000 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -148,6 +151,7 @@
    },
    {
     "id": "SOAB-SSB-LP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore SSB bassa potenza (max 100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -160,6 +164,7 @@
    },
    {
     "id": "SOAB-MIX-QRP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore CW + SSB + digitali QRP",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -172,6 +177,7 @@
    },
    {
     "id": "SOAB-MIX-LP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore CW + SSB + digitali bassa potenza (max 100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -184,6 +190,7 @@
    },
    {
     "id": "SOAB-MIX-HP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore CW + SSB + digitali alta potenza (max 1000 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",

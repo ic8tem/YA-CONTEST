@@ -68,6 +68,7 @@
    },
    {
     "id": "6H",
+    "maxOperatingPeriods": 2,
     "label": "6 ore",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,

@@ -94,11 +94,13 @@
  "rules": {
   "source": "ARRL RTTY Roundup Rules v3.0b (categorie v1.5 del 25/08/2022), https://contests.arrl.org/ContestRules/RTTY-RU-Rules.pdf, verificato il 2026-12-20",
   "timing": {
-   "durationHours": 30
+   "durationHours": 30,
+   "notes": "Singolo operatore: 24 delle 30 ore; dopo il primo QSO al massimo 6 ore di pausa in una o due pause di almeno 30 minuti: il log checker prende le 2 pause più lunghe, le altre e quelle più corte contano come attività; il tempo prima del primo QSO e dopo l'ultimo non conta. Si calcola il punteggio sulle prime 24 ore. Multi: tutte le 30 ore. Fonte: ARRL RTTY Roundup, pagina del contest, verificato il 2026-12-21."
   },
   "categories": [
    {
     "id": "SOQRP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore QRP (5 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -113,6 +115,7 @@
    },
    {
     "id": "SOLP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore bassa potenza (100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -127,6 +130,7 @@
    },
    {
     "id": "SOHP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore alta potenza (1500 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -141,6 +145,7 @@
    },
    {
     "id": "SOUQRP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore Unlimited (assistito) QRP (5 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -155,6 +160,7 @@
    },
    {
     "id": "SOULP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore Unlimited (assistito) bassa potenza (100 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",
@@ -169,6 +175,7 @@
    },
    {
     "id": "SOUHP",
+    "maxOffPeriods": 2,
     "label": "Singolo operatore Unlimited (assistito) alta potenza (1500 W)",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",

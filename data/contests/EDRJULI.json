@@ -96,6 +96,7 @@
    },
    {
     "id": "C 6M",
+    "maxOperatingPeriods": 2,
     "label": "6M – C sezione 6 ore (singolo o multi)",
     "band": "6M",
     "maxOperatingHours": 6,
@@ -118,6 +119,7 @@
    },
    {
     "id": "C 4M",
+    "maxOperatingPeriods": 2,
     "label": "4M – C sezione 6 ore (singolo o multi)",
     "band": "4M",
     "maxOperatingHours": 6,
@@ -140,6 +142,7 @@
    },
    {
     "id": "C 2M",
+    "maxOperatingPeriods": 2,
     "label": "2M – C sezione 6 ore (singolo o multi)",
     "band": "2M",
     "maxOperatingHours": 6,
@@ -162,6 +165,7 @@
    },
    {
     "id": "C 432",
+    "maxOperatingPeriods": 2,
     "label": "432 – C sezione 6 ore (singolo o multi)",
     "band": "432",
     "maxOperatingHours": 6,
@@ -184,6 +188,7 @@
    },
    {
     "id": "C 1.2G",
+    "maxOperatingPeriods": 2,
     "label": "1.2G – C sezione 6 ore (singolo o multi)",
     "band": "1.2G",
     "maxOperatingHours": 6,
@@ -206,6 +211,7 @@
    },
    {
     "id": "C 2.3G",
+    "maxOperatingPeriods": 2,
     "label": "2.3G – C sezione 6 ore (singolo o multi)",
     "band": "2.3G",
     "maxOperatingHours": 6,
@@ -228,6 +234,7 @@
    },
    {
     "id": "C 3.4G",
+    "maxOperatingPeriods": 2,
     "label": "3.4G – C sezione 6 ore (singolo o multi)",
     "band": "3.4G",
     "maxOperatingHours": 6,
@@ -250,6 +257,7 @@
    },
    {
     "id": "C 5.7G",
+    "maxOperatingPeriods": 2,
     "label": "5.7G – C sezione 6 ore (singolo o multi)",
     "band": "5.7G",
     "maxOperatingHours": 6,
@@ -272,6 +280,7 @@
    },
    {
     "id": "C 10G",
+    "maxOperatingPeriods": 2,
     "label": "10G – C sezione 6 ore (singolo o multi)",
     "band": "10G",
     "maxOperatingHours": 6,
@@ -294,6 +303,7 @@
    },
    {
     "id": "C 24G",
+    "maxOperatingPeriods": 2,
     "label": "24G – C sezione 6 ore (singolo o multi)",
     "band": "24G",
     "maxOperatingHours": 6,

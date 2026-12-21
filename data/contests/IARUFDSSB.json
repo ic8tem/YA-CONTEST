@@ -113,6 +113,7 @@
   "categories": [
    {
     "id": "SO-QRP-A",
+    "maxOffPeriods": 3,
     "label": "Portatile singolo operatore QRP (max 5 W), assistito",
     "operator": "SINGLE-OP",
     "transmitter": "ONE",

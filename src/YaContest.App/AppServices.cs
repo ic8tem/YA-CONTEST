@@ -126,6 +126,7 @@ public sealed partial class AppServices : IDisposable
             _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => UpdateDatabasesAsync(quiet: true));
         ScheduleRulesCheck();
         ScheduleAppUpdateCheck();
+        ScheduleClockCheck();
         StartRadio();
         StartAmp();
         StartNetwork();
@@ -2284,6 +2285,7 @@ public sealed partial class AppServices : IDisposable
             if (_rotor?.AzimuthDeg is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
+        if (_ticks % 30 == 0) OffTimeTick();
         if (_ticks % 5 == 0 && _rtty != null)
         {
             try

@@ -126,6 +126,7 @@
    },
    {
     "id": "SO6H-FIXED",
+    "maxOperatingPeriods": 2,
     "label": "6 ore — Single Operator — Fixed",
     "operator": "SINGLE-OP",
     "band": "6M",
@@ -135,6 +136,7 @@
    },
    {
     "id": "SO6H-PORTABLE",
+    "maxOperatingPeriods": 2,
     "label": "6 ore — Single Operator — Portable",
     "operator": "SINGLE-OP",
     "band": "6M",

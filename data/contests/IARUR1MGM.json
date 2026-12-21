@@ -71,6 +71,7 @@
    },
    {
     "id": "6H-MGM",
+    "maxOperatingPeriods": 2,
     "label": "6 ore MGM",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,

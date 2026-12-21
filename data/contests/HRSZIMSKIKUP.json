@@ -238,6 +238,7 @@
    },
    {
     "id": "6H 144",
+    "maxOperatingPeriods": 2,
     "label": "6 ore 144 MHz",
     "band": "2M",
     "maxOperatingHours": 6,
@@ -246,6 +247,7 @@
    },
    {
     "id": "6H 432",
+    "maxOperatingPeriods": 2,
     "label": "6 ore 432 MHz",
     "band": "432",
     "maxOperatingHours": 6,

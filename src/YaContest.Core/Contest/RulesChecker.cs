@@ -135,14 +135,16 @@ public static class RulesChecker
         var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
         foreach (var g in segs.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO fuori segmento: {g.Key}.");
 
-        // tempi
-        double? maxH = cat?.MaxOperatingHours ?? r.Timing?.MaxOperatingHours;
-        int? off = cat?.MinOffTimeMinutes ?? r.Timing?.MinOffTimeMinutes;
-        if (maxH != null || off != null)
+        // tempi: ore di attività e pause col metodo a minuti dei log checker (OperatingTimeCalc)
+        var lim = TimeLimits.For(def, cabrilloCategory);
+        if ((lim.HasHourLimit || lim.MinOffFromRules || lim.MaxOperatingPeriods != null) && log.Count > 0)
         {
-            var (h, br) = OperatingTime(valid, off ?? 0);
-            msgs.Add($"Attività: {h:0.0} ore" + (maxH != null ? $" su {maxH:0.#} ammesse" : "") + (off != null ? $", {br.Count} pause di almeno {off} minuti" : "") + ".");
-            if (maxH != null && h > maxH + 0.01) msgs.Add($"Superate le ore di attività ammesse di {h - maxH:0.0}: vanno indicate le pause o tolti dei QSO.");
+            var now = contestEndUtc ?? log.Max(q => q.TimeUtc).AddDays(30);
+            lim.TenMinuteRule = false; lim.MaxBandChangesPerHour = null;   // regola dei 10 minuti e cambi di banda: più sotto
+            var rep = OperatingTimeCalc.Compute(lim, log, null, null, now);
+            msgs.Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
+                + $", {rep.CountedOffPeriods} pause di almeno {lim.MinOffMinutes} minuti" + (rep.OnPeriods.Count > 1 ? $", {rep.OnPeriods.Count} periodi di attività" : "") + ".");
+            foreach (var w in rep.Warnings) msgs.Add(w);
         }
 
         // singolo operatore nei contest VHF e oltre: una banda alla volta, fa fede l'orario del log

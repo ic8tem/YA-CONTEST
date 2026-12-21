@@ -925,6 +925,7 @@ public sealed class HelpDialog : Window
         ("Canc", "cancella il QSO selezionato"),
         ("Ctrl+Maiusc+S", "modifica il QSO selezionato o l'ultimo (progressivo)"),
         ("Alt+R / S / Z / M", "riquadro Punti (rate, sommario, zone, moltiplicatori)"),
+        ("Ctrl+O", "ore di attività e pause: ore usate e che restano, pause valide, inizio/fine pausa"),
         ("Alt+H", "questa finestra"),
         ("Alt+E", "esce dal programma"),
         ("", "COMANDI NEL CAMPO NOMINATIVO (+ Invio)"),

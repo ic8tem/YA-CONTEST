@@ -59,7 +59,8 @@
  "rules": {
   "source": "IARU Region 1 VHF Handbook 11.01, cap. 9 «Regolamento IARU R1 per le gare 50/70 MHz, 145 MHz e UHF/µW (GC 2023)», pp. 65-70 (traduzione italiana in PDF fornita dall'utente), verificato il 2026-12-20",
   "timing": {
-   "durationHours": 24
+   "durationHours": 24,
+   "notes": "Sezione 6 ore: al massimo 6 ore in non più di due periodi, separati da una pausa di oltre 2 ore; le altre sezioni: tutte le 24 ore. Fonte: IARU R1 VHF Handbook 11.01, cap. 9."
   },
   "categories": [
    {
@@ -92,6 +93,7 @@
    },
    {
     "id": "6H",
+    "maxOperatingPeriods": 2,
     "label": "6 ore",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,

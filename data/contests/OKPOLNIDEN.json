@@ -93,6 +93,7 @@
    },
    {
     "id": "6H SO",
+    "maxOperatingPeriods": 2,
     "label": "6 ore singolo operatore (145 e 435 MHz)",
     "operator": "SINGLE-OP",
     "maxOperatingHours": 6,
@@ -101,6 +102,7 @@
    },
    {
     "id": "6H MO",
+    "maxOperatingPeriods": 2,
     "label": "6 ore multi-operatore (145 e 435 MHz)",
     "operator": "MULTI-OP",
     "maxOperatingHours": 6,

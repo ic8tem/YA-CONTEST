@@ -262,6 +262,20 @@ public sealed class ContestTiming
     public double? MaxOperatingHours { get; set; }
     /// <summary>Pausa minima perché conti come «off-time» (es. 60 minuti); null = nessuna regola.</summary>
     public int? MinOffTimeMinutes { get; set; }
+    /// <summary>Ora d'inizio UTC «HH:mm» (es. "00:00", "12:00"); null = dal testo di <c>when</c> o dal primo QSO.</summary>
+    public string? StartTimeUtc { get; set; }
+    /// <summary>Pause (off-time) al massimo, contando solo quelle fra il primo e l'ultimo QSO (ARRL RTTY Roundup: 2; il log checker
+    /// prende le più lunghe e le altre contano come attività); null = nessun limite.</summary>
+    public int? MaxOffPeriods { get; set; }
+    /// <summary>Periodi di attività al massimo (VHF «6 ore»: 2 periodi separati da una pausa di almeno MinOffTimeMinutes); null = nessun limite.</summary>
+    public int? MaxOperatingPeriods { get; set; }
+    /// <summary>Ogni minuto del contest è attività o pausa (Stew Perry): anche i minuti prima del primo QSO e dopo l'ultimo
+    /// contano come attività se il buco è più corto della pausa minima.</summary>
+    public bool CalendarMinutes { get; set; }
+    /// <summary>Limiti da confermare sul regolamento ufficiale (mostrati come «provvisori»).</summary>
+    public bool Provisional { get; set; }
+    /// <summary>Spiegazione delle regole sui tempi (in italiano), mostrata nella finestra delle ore di attività.</summary>
+    public string Notes { get; set; } = "";
 }
 
 public sealed class CategoryRule
@@ -285,8 +299,13 @@ public sealed class CategoryRule
     public int? MinOffTimeMinutes { get; set; }
     /// <summary>Regola dei 10 minuti (multi-single): una banda per almeno 10 minuti dal primo QSO su di essa.</summary>
     public bool TenMinuteRule { get; set; }
+    /// <summary>La regola dei 10 minuti vale anche per il cambio di modo (IARU HF: «band and mode»).</summary>
+    public bool TenMinuteIncludesMode { get; set; }
     /// <summary>Cambi di banda al massimo per ora d'orologio (es. 8); null = nessun limite.</summary>
     public int? MaxBandChangesPerHour { get; set; }
+    /// <summary>Pause al massimo e periodi di attività al massimo propri della categoria (vedi <see cref="ContestTiming"/>).</summary>
+    public int? MaxOffPeriods { get; set; }
+    public int? MaxOperatingPeriods { get; set; }
     public string Notes { get; set; } = "";
 }
 

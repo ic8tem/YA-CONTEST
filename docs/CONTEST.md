@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-425 contest: **285 HF** (anche quelli che hanno in più i 6 m o le VHF) e **140 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
+427 contest: **287 HF** (anche quelli che hanno in più i 6 m o le VHF) e **140 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
 
 «Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). «Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log (File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.
 
@@ -77,6 +77,7 @@
 | CQ WW DX SSB | CQ | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://www.cqww.com/rules.htm) | verificate, regolamento completo | `CQ-WW-SSB` | `CQWWSSB.json` |
 | CQ WW RTTY DX | CQ | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.cqwwrtty.com/rules.htm) | verificate, regolamento completo | `CQ-WW-RTTY` | `CQWWRTTY.json` |
 | CQ-M International DX Contest (Миру-Мир) | SRR | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://srr.ru/wp-content/uploads/2026/05/Reglament_MS_KV_CQ-M_2026.pdf) | da verificare, regolamento completo | `CQ-M` | `CQM.json` |
+| CQ-WE Contest (Western Electric / Bell System) | CRES-ARC (Columbus Retired Employees of Bell Labs ARC) | 160/80/40/20/15/10 m, 50/144/432 MHz | CW/SSB/FM/AM/RTTY/PSK/DIGI | [regolamento 2026](https://w8zpf.com/cqwe-contest-rules/) | verificate, regolamento completo | `CQ-WE` | `CQWE.json` |
 | CQMM DX Contest (CQ Manchester Mineira) | CWJF Group | 80/40/20/15/10 m | CW | [regolamento 2027](http://www.cqmmdx.com) | verificate, regolamento completo | `CQMMDX` | `CQMMDX.json` |
 | CVA DX Contest CW (Concurso Verde e Amarelo) | CRAEC (Clube de Radioamadores da Escola de Comunicações dell'Esercito brasiliano) con contestBR | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://cvadx.org/regulamento/) | verificate, regolamento completo | `CVA-DX-CW` | `CVADXCW.json` |
 | CVA DX Contest SSB (Concurso Verde e Amarelo) | CRAEC (Clube de Radioamadores da Escola de Comunicações dell'Esercito brasiliano) con contestBR | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://cvadx.org/regulamento/) | verificate, regolamento completo | `CVA-DX-SSB` | `CVADXSSB.json` |
@@ -262,6 +263,7 @@
 | UBA PSK63 Prefix Contest | UBA | 80/40/20/15/10 m | PSK | [regolamento 2027](https://www.uba.be/en/hf/contest-rules/uba-psk63-prefix-contest) | da verificare, regolamento completo | `UBA-PSK63-PREFIX` | `UBAPSK63.json` |
 | UK/EI DX Contest CW | UKEICC (UK & Ireland Contest Club) | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.ukeicc.com/dx-contest-rules.php) | da verificare, regolamento completo | `UKEIDX-CW` | `UKEIDXCW.json` |
 | UK/EI DX Contest SSB | UKEICC (UK & Ireland Contest Club) | 80/40/20/15/10 m | SSB | [regolamento 2026](https://www.ukeicc.com/dx-contest-rules.php) | da verificare, regolamento completo | `UKEIDX-SSB` | `UKEIDXSSB.json` |
+| URC DX RTTY Contest (Unicom Radio Club) | Unicom Radio Club | 160/80/40/20/15/10 m | RTTY | [regolamento 2026](https://unicomradioclub.com/urc-dx-rtty-contest/contest-rules/) | verificate, regolamento completo | `URC-DX-RY` | `URCDXRTTY.json` |
 | Venezuelan Independence Day Contest (Concurso Independencia de Venezuela) | Radio Club Venezolano (YV5AJ) | 80/40/20/15/10 m | SSB/CW/FT4 | [regolamento 2025](https://radioyv.club/recursos/instructivos/bases-concurso-independencia-de-venezuela.pdf) | verificate, regolamento completo | `YV-INDEPENDENCE` | `YVINDEPENDENCE.json` |
 | Vermont QSO Party | Radio Amateurs of Northern Vermont (RANV) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2027](https://www.ranv.org/vtqso.html) | verificate (dettagli nelle note), regolamento completo | `VT-QSO-PARTY` | `QP_VT.json` |
 | Virginia QSO Party (VQP) | Sterling Park Amateur Radio Club (SPARC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2027](https://www.qsl.net/sterling/VA_QSO_Party/2027_VQP/2027_VAQP_Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `VA-QSO-PARTY` | `QP_VA.json` |

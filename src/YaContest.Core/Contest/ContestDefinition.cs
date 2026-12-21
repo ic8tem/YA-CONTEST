@@ -155,6 +155,8 @@ public sealed class PointRule
 {
     public Condition When { get; set; } = new();
     public int Points { get; set; }
+    /// <summary>Punti presi dal valore numerico di un campo ricevuto (CQ-WE: gli «anni di servizio»); se assente o non numerico, Points.</summary>
+    public string? FromField { get; set; }
     /// <summary>Tabella dei punti per zona CQ: riga = mia zona, colonna = zona del corrispondente (dallo scambio),
     /// entrambe da 1. Se presente sostituisce Points; zona fuori tabella = 0 punti (Volta RTTY).</summary>
     public List<List<int>>? CqZoneTable { get; set; }

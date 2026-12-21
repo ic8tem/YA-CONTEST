@@ -1898,8 +1898,18 @@ public sealed partial class AppServices : IDisposable
     public void SendChat(string text) => _link?.SendChat(text);
 
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
+    /// <summary>Segmenti dei beacon (kHz, frequenza vera): si ascolta per collaudare la frequenza, ma non si trasmette.</summary>
+    static readonly (double Lo, double Hi)[] BeaconSegments = { (144400, 144500), (432400, 432490), (1296800, 1296994) };
+
+    public static bool InBeaconSegment(double rfKHz) => BeaconSegments.Any(b => rfKHz >= b.Lo && rfKHz <= b.Hi);
+
     async Task<bool> TxGate()
     {
+        if (_s.TxBlockBeacons && InBeaconSegment(_w.FreqKHz))
+        {
+            Ui(() => _w.Toast($"Trasmissione bloccata: {_w.FreqKHz / 1000:0.000} MHz è nel segmento dei beacon (si ascolta, non si trasmette)"));
+            return false;
+        }
         // amplificatore: banda ammessa? (STBY confermato, blocco o avviso secondo le impostazioni)
         if (_ampGuard is { } g)
         {

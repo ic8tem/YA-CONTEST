@@ -103,10 +103,16 @@ public sealed class Settings
     public bool SdrplayAgc { get; set; }
     public double SdrplayRate { get; set; } = 192000;
     // transverter: la radio (o l'SDR) lavora sulla frequenza intermedia; RF = IF + LO (Invertito: RF = LO − IF)
+    /// <summary>Niente trasmissione nei segmenti dei beacon (144.400–144.500, 432.400–432.490, 1296.800–1296.994 MHz): si può ascoltare, non trasmettere.</summary>
+    public bool TxBlockBeacons { get; set; } = true;
     public bool RigXvtrOn { get; set; }
     public double RigXvtrLoMHz { get; set; } = 116;
     public bool RigXvtrInverted { get; set; }
     public bool SdrXvtrOn { get; set; }
+    /// <summary>L'SDR è collegato sulla IF del transverter della radio: si sintonizza su RF − oscillatore come la radio (vale se l'SDR non ha un suo transverter).</summary>
+    public bool SdrXvtrSameAsRig { get; set; } = true;
+    /// <summary>LO lock come in SDRuno: il centro (LO) dell'SDR resta fermo e si sposta solo il canale; si ricentra solo se la frequenza esce dalla banda ricevuta.</summary>
+    public bool SdrplayLoLock { get; set; } = true;
     public double SdrXvtrLoMHz { get; set; } = 116;
     public bool SdrXvtrInverted { get; set; }
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda

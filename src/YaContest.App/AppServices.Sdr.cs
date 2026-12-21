@@ -17,7 +17,9 @@ public sealed partial class AppServices
     const double SdrSideOffsetHz = 25000;   // il centro dell'SDR sta a lato del segnale: niente componente continua sopra
 
     Transverter RigXvtr => new(_s.RigXvtrOn, _s.RigXvtrLoMHz * 1e6, _s.RigXvtrInverted);
-    Transverter SdrXvtr => new(_s.SdrXvtrOn, _s.SdrXvtrLoMHz * 1e6, _s.SdrXvtrInverted);
+    // l'SDR dietro il transverter della radio (sulla sua IF) fa la stessa sottrazione: niente 144350 sull'SDR, ma RF − oscillatore
+    Transverter SdrXvtr => _s.SdrXvtrOn ? new(true, _s.SdrXvtrLoMHz * 1e6, _s.SdrXvtrInverted)
+                         : _s.SdrXvtrSameAsRig ? RigXvtr : Transverter.None;
 
     /// <summary>Frequenza vera (kHz) da quella letta sulla radio (IF del transverter).</summary>
     public double RigToRf(double ifKHz) => RigXvtr.ToRf(ifKHz * 1000) / 1000;
@@ -76,7 +78,10 @@ public sealed partial class AppServices
         {
             var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
             var off = ifHz - _sdrCenterHz;
-            if (Math.Abs(off) > dev.SampleRate * 0.35 || Math.Abs(off) < 5000)
+            // LO lock (come SDRuno): il centro resta fermo finché la frequenza è dentro la banda ricevuta;
+            // senza LO lock si ricentra anche per non stare sulla componente continua
+            bool recenter = _s.SdrplayLoLock ? Math.Abs(off) > dev.SampleRate * 0.45 : Math.Abs(off) > dev.SampleRate * 0.35 || Math.Abs(off) < 5000;
+            if (recenter)
             {
                 _sdrCenterHz = ifHz + SdrSideOffsetHz;
                 if (dev.SetCenterHz(_sdrCenterHz)) off = -SdrSideOffsetHz;

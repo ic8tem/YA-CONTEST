@@ -1,0 +1,100 @@
+{
+ "id": "CQWE",
+ "name": "CQ-WE Contest (Western Electric / Bell System)",
+ "cabrillo": "CQ-WE",
+ "sponsor": "CRES-ARC (Columbus Retired Employees of Bell Labs ARC)",
+ "rulesUrl": "https://w8zpf.com/cqwe-contest-rules/",
+ "rulesVersion": "CQWE Contest Rules 2026 (aggiornate l'11-04-2026; PDF della pagina caricato dall'utente) · verificato il 2026-12-21",
+ "when": "secondo weekend completo di novembre, da sabato 19:00Z a lunedì 05:00Z, in quattro sessioni: sabato 19–23Z CW e digitale, domenica 01–05Z fonia, domenica 19–23Z fonia, lunedì 01–05Z CW e digitale. 2026: 14–16 novembre; 2027 (dalla regola): 13–15 novembre",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "RTTY",
+  "PSK",
+  "DIGI"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2",
+  "70cm"
+ ],
+ "dupe": "bandmode",
+ "sent": {
+  "*": [
+   "name",
+   "section",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "name",
+    "kind": "text",
+    "label": "Nome"
+   },
+   {
+    "id": "loc",
+    "kind": "text",
+    "label": "Location code",
+    "regex": "^[A-Z0-9]{2}$"
+   },
+   {
+    "id": "yrs",
+    "kind": "number",
+    "label": "Anni di servizio"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {},
+   "points": 0,
+   "fromField": "yrs"
+  }
+ ],
+ "mults": [
+  {
+   "id": "loc",
+   "source": "rcvd:loc",
+   "per": "mode",
+   "label": "Location code"
+  }
+ ],
+ "score": "sumModePointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Gara degli ex e attuali dipendenti del «Bell System» (AT&T, Bell Labs, Western Electric, compagnie telefoniche locali e derivate). I partecipanti Bell lavorano tutti; i non-Bell solo stazioni Bell (il programma non lo controlla). Scambio: nominativo, nome, Location Code (dalla pagina Location Code; i non-Bell passano ZZ) e anni di servizio (i non-Bell: numero di CQ-WE a cui hanno partecipato, compreso quello in corso). Nel programma: nome in Stazione › Nome, Location Code in Stazione › Sezione, anni in Stazione › Club e numero socio. Tre categorie di modo: CW, PHONE (SSB, FM, AM, D-STAR voce), DIGITAL (RTTY, PSK, D-STAR dati…). Ogni stazione una volta per banda e categoria. Punti di un QSO = anni di servizio ricevuti. Moltiplicatore = Location Code diversi per categoria. Punteggio di categoria = somma dei punti × Location Code di quella categoria; totale = somma delle tre categorie (calcolato così dal programma). Bonus di 100 punti in CW e in fonia (almeno 5 QSO) a chi manda il log col logger ufficiale o con N1MM: non calcolato. Vietati ripetitori, digipeater, gateway, cross-band e richieste di QSO fuori radio; non si lavora la stessa stazione di seguito sulla stessa banda in un'altra categoria; i dati (nome, location, anni) non si cambiano in gara. QRP: ≤5 W PEP in CW e digitale, ≤10 W in fonia per tutta la gara.",
+ "rules": {
+  "source": "CQWE Contest Rules, https://w8zpf.com/cqwe-contest-rules/ (PDF della pagina caricato dall'utente), verificato il 2026-12-21",
+  "categories": [
+   {
+    "id": "SINGLE",
+    "label": "Singolo operatore (unica categoria di partecipazione)",
+    "operator": "SINGLE-OP",
+    "band": "ALL"
+   },
+   {
+    "id": "QRP",
+    "label": "Singolo operatore QRP (≤5 W CW/digitale, ≤10 W fonia)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "ALL"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "National Coordinator CQ-WE (indirizzo sulla pagina delle regole)",
+   "format": "cabrillo",
+   "notes": "Log Cabrillo (da N1MM, nome CQWE-AAAA-NOMINATIVO.log) o XML del logger N4HAI come allegato e-mail al National Coordinator; nell'oggetto contest, anno, nominativo e scambio (es. CQ-WE 2026 – W2EQ – Tom MT 17). Termine: timbro o consegna entro il 1° dicembre dell'anno della gara."
+  }
+ }
+}

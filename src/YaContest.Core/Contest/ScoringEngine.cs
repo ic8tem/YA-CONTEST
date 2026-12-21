@@ -293,7 +293,11 @@ public sealed class ScoringEngine
             return (int)Math.Round(pts);
         }
         foreach (var r in Def.Points)
-            if (Match(r.When, x)) return r.CqZoneTable != null ? TablePoints(r.CqZoneTable, Me.CqZone, x.Q.CqZone) : r.Points;
+            if (Match(r.When, x))
+            {
+                if (r.FromField != null && int.TryParse(Field(x, r.FromField), out var fv)) return Math.Max(0, fv);
+                return r.CqZoneTable != null ? TablePoints(r.CqZoneTable, Me.CqZone, x.Q.CqZone) : r.Points;
+            }
         return 0;
     }
 
@@ -511,6 +515,8 @@ public sealed class ScoringEngine
         public readonly HashSet<string> Bonuses = new(StringComparer.OrdinalIgnoreCase);
         public readonly HashSet<string> Continents = new(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, BandScore> ByBand = new();
+        /// <summary>Punti e moltiplicatori per categoria di modo (CW, fonia, digitale): per i contest che sommano i punteggi delle categorie.</summary>
+        public readonly Dictionary<string, (long Pts, int Mults)> ByModeCat = new();
         public readonly Dictionary<string, int> BonusCounts = new(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, HashSet<string>> ExtraBands = new(StringComparer.OrdinalIgnoreCase);
         public readonly HashSet<string> ExtraDone = new(StringComparer.OrdinalIgnoreCase);
@@ -596,6 +602,7 @@ public sealed class ScoringEngine
         if (pts > 0 && !string.IsNullOrEmpty(q.Continent)) st.Continents.Add(q.Continent);
         if (!st.ByBand.TryGetValue(q.Band, out var bs)) st.ByBand[q.Band] = bs = new BandScore { Band = q.Band };
         bs.Qsos++; bs.Points += pts;
+        var mcat = ModeGroup(q.Mode); var mc = st.ByModeCat.GetValueOrDefault(mcat); st.ByModeCat[mcat] = (mc.Pts + pts, mc.Mults);
         foreach (var (r, v) in MultValues(x))
         {
             var mk = MultKey(r, q, v);
@@ -622,6 +629,7 @@ public sealed class ScoringEngine
             st.WeightedMults += w;
             st.MultsById[r.Id] = st.MultsById.GetValueOrDefault(r.Id) + 1;
             bs.Mults[r.Id] = bs.Mults.GetValueOrDefault(r.Id) + 1;
+            var mm = st.ByModeCat.GetValueOrDefault(mcat); st.ByModeCat[mcat] = (mm.Pts, mm.Mults + 1);
         }
         if (q.DistanceKm > st.OdxKm) { st.OdxKm = q.DistanceKm; st.OdxCall = q.Call; }
     }
@@ -651,6 +659,7 @@ public sealed class ScoringEngine
             "pointsTimesMultsPlusBonus" => (long)Math.Round(points * weightedMults * factor) + bonusPts,   // QSO party: bonus dopo i moltiplicatori
             "qsosTimesPointsTimesMults" => (long)Math.Round(valid * points * weightedMults),
             "sumBandPointsTimesMults" => res.ByBand.Sum(b => (long)b.Points * b.Mults.Values.Sum()),
+            "sumModePointsTimesMults" => st.ByModeCat.Values.Sum(c => c.Pts * c.Mults),
             "qsoPlusQtcTimesMults" => (long)Math.Round((valid + res.Qtcs) * weightedMults),
             "pointsTimesMultsTimesContinents" => (long)Math.Round(points * weightedMults * Math.Max(1, res.Continents)),
             _ => (long)Math.Round(points * (Def.Mults.Count == 0 ? 1 : weightedMults) * factor),
@@ -662,6 +671,7 @@ public sealed class ScoringEngine
             "pointsTimesMultsPlusBonus" => (factor != 1 ? $"{points} × {weightedMults} × {factor}" : $"{points} × {weightedMults}") + $" + {bonusPts}",
             "qsosTimesPointsTimesMults" => $"{valid} × {points} × {weightedMults}",
             "sumBandPointsTimesMults" => string.Join(" + ", res.ByBand.Select(b => $"{b.Points} × {b.Mults.Values.Sum()}")),
+            "sumModePointsTimesMults" => string.Join(" + ", st.ByModeCat.OrderBy(k => k.Key).Select(k => $"{k.Key} {k.Value.Pts} × {k.Value.Mults}")),
             "qsoPlusQtcTimesMults" => $"({valid} + {res.Qtcs}) × {weightedMults}",
             "pointsTimesMultsTimesContinents" => $"{points} × {weightedMults} × {res.Continents}",
             _ => Def.Mults.Count == 0 ? $"{points}" : $"{points} × {weightedMults}",

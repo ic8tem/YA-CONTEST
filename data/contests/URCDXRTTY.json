@@ -1,0 +1,542 @@
+{
+ "id": "URCDXRTTY",
+ "name": "URC DX RTTY Contest (Unicom Radio Club)",
+ "cabrillo": "URC-DX-RY",
+ "sponsor": "Unicom Radio Club",
+ "rulesUrl": "https://unicomradioclub.com/urc-dx-rtty-contest/contest-rules/",
+ "rulesVersion": "Regolamento URC DX RTTY Contest (PDF della pagina regole, salvato il 21/12/2026, caricato dall'utente) · verificato il 2026-12-21",
+ "when": "primo venerdì di ottobre, 00:00–23:59 UTC (24 ore). 2027: venerdì 1 ottobre; 2028: 6 ottobre; 2029: 5 ottobre; 2030: 4 ottobre",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "section"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "terr",
+    "kind": "text",
+    "label": "Territorio",
+    "regex": "^[A-Z]{3}$"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "MM"
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "160"
+    ]
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "80"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "40"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "20"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "15"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "sameContinent",
+    "band": [
+     "10"
+    ]
+   },
+   "points": 3
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "160"
+    ]
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "80"
+    ]
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "40"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "20"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "15"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "otherContinent",
+    "band": [
+     "10"
+    ]
+   },
+   "points": 5
+  }
+ ],
+ "mults": [
+  {
+   "id": "terr",
+   "source": "rcvd:terr",
+   "per": "band",
+   "label": "Territorio",
+   "when": {
+    "his": "!MM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Gara RTTY 45,45 baud (shift 170 Hz) dell'Unicom Radio Club: tutti con tutti, 24 ore il primo venerdì di ottobre. Scambio: RST + codice del proprio territorio a 3 lettere dalla URC Territories List (1157 territori, es. SCO Scozia, GLN Grande Londra, SBU Bulgaria meridionale): va scritto in Stazione › Sezione. Le stazioni marittime mobili passano MMS, valgono 3 punti su ogni banda e non sono moltiplicatori. Punti per banda (160/80/40/20/15/10 m): stesso continente altro territorio 5/3/2/2/2/3, altro continente 10/6/4/4/4/5, stesso territorio 1 su ogni banda (il programma non conosce l'elenco dei territori e dà a questi QSO i punti dello stesso continente: correggere a mano o lasciare al log checker). Bonus socio URC: +3 punti per ogni QSO con un socio, per banda (elenco soci non incluso). Moltiplicatori: territori diversi per banda. Punteggio = punti totali × territori di tutte le bande. Stessa stazione una volta per banda. Cluster ammessi in ogni categoria. Categorie con codice da scrivere nel CATEGORY del Cabrillo (44 in tutto): SOAB 24 h/12 h/LF/HF, SOSB per banda, MOST e MOMT (OM aperte, YM giovani ≤18 anni), in HP ≥100 W, LP 11–99 W, QRP ≤10 W; SWL e CHECK. Nella 12 ore valgono 12 ore dal primo QSO; i QSO fuori categoria restano nel log ma non contano. Segmenti consigliati: 10 m 28,080–28,200, 15 m 21,080–21,150, 20 m 14,080–14,150, 40 m 7,025–7,100, 80 m 3,570–3,600, 160 m 1,838–1,843 MHz; stare lontani dai beacon NCDXF e da WSPR/QRSS.",
+ "rules": {
+  "source": "URC DX RTTY Contest Rules, https://unicomradioclub.com/urc-dx-rtty-contest/contest-rules/ (PDF della pagina caricato dall'utente), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "PH"
+     ]
+    },
+    "reason": "URC DX RTTY: solo RTTY 45,45 baud"
+   },
+   {
+    "when": {
+     "mode": [
+      "PSK"
+     ]
+    },
+    "reason": "URC DX RTTY: solo RTTY 45,45 baud"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SOAB-HP-24",
+    "label": "Singolo op. tutte le bande 24 ore, alta potenza (≥100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "SOAB-LP-24",
+    "label": "Singolo op. tutte le bande 24 ore, bassa potenza (11–99 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOAB-QRP-24",
+    "label": "Singolo op. tutte le bande 24 ore, QRP (≤10 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOAB-HP-12",
+    "label": "Singolo op. tutte le bande 12 ore, alta potenza (≥100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "maxOperatingHours": 12
+   },
+   {
+    "id": "SOAB-LP-12",
+    "label": "Singolo op. tutte le bande 12 ore, bassa potenza (11–99 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99,
+    "maxOperatingHours": 12
+   },
+   {
+    "id": "SOAB-QRP-12",
+    "label": "Singolo op. tutte le bande 12 ore, QRP (≤10 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10,
+    "maxOperatingHours": 12
+   },
+   {
+    "id": "SOAB-HP-LF",
+    "label": "Singolo op. bande basse 160–40 m, alta potenza (≥100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "SOAB-LP-LF",
+    "label": "Singolo op. bande basse 160–40 m, bassa potenza (11–99 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOAB-QRP-LF",
+    "label": "Singolo op. bande basse 160–40 m, QRP (≤10 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOAB-HP-HF",
+    "label": "Singolo op. bande alte 20–10 m, alta potenza (≥100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "SOAB-LP-HF",
+    "label": "Singolo op. bande alte 20–10 m, bassa potenza (11–99 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOAB-QRP-HF",
+    "label": "Singolo op. bande alte 20–10 m, QRP (≤10 W)",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "MOST-OM-HP",
+    "label": "Multi op. un trasmettitore, alta potenza (≥100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "MOST-OM-LP",
+    "label": "Multi op. un trasmettitore, bassa potenza (11–99 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "MOST-OM-QRP",
+    "label": "Multi op. un trasmettitore, QRP (≤10 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "MOST-YM-HP",
+    "label": "Multi op. un trasmettitore, giovani ≤18 anni, alta potenza (≥100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "MOST-YM-LP",
+    "label": "Multi op. un trasmettitore, giovani ≤18 anni, bassa potenza (11–99 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "MOST-YM-QRP",
+    "label": "Multi op. un trasmettitore, giovani ≤18 anni, QRP (≤10 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "MOMT-OM-HP",
+    "label": "Multi op. più trasmettitori, alta potenza (≥100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "MOMT-OM-LP",
+    "label": "Multi op. più trasmettitori, bassa potenza (11–99 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "MOMT-OM-QRP",
+    "label": "Multi op. più trasmettitori, QRP (≤10 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "MOMT-YM-HP",
+    "label": "Multi op. più trasmettitori, giovani ≤18 anni, alta potenza (≥100 W)",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "ALL"
+   },
+   {
+    "id": "MOMT-YM-LP",
+    "label": "Multi op. più trasmettitori, giovani ≤18 anni, bassa potenza (11–99 W)",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "powerMaxW": 99
+   },
+   {
+    "id": "MOMT-YM-QRP",
+    "label": "Multi op. più trasmettitori, giovani ≤18 anni, QRP (≤10 W)",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "band": "ALL",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOSB-HP-160",
+    "label": "Singolo op. 160 m, HP",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "160M"
+   },
+   {
+    "id": "SOSB-LP-160",
+    "label": "Singolo op. 160 m, LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "160M",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOSB-QRP-160",
+    "label": "Singolo op. 160 m, QRP",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "160M",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOSB-HP-80",
+    "label": "Singolo op. 80 m, HP",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "80M"
+   },
+   {
+    "id": "SOSB-LP-80",
+    "label": "Singolo op. 80 m, LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "80M",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOSB-QRP-80",
+    "label": "Singolo op. 80 m, QRP",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "80M",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOSB-HP-40",
+    "label": "Singolo op. 40 m, HP",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "40M"
+   },
+   {
+    "id": "SOSB-LP-40",
+    "label": "Singolo op. 40 m, LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "40M",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOSB-QRP-40",
+    "label": "Singolo op. 40 m, QRP",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "40M",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOSB-HP-20",
+    "label": "Singolo op. 20 m, HP",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "20M"
+   },
+   {
+    "id": "SOSB-LP-20",
+    "label": "Singolo op. 20 m, LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "20M",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOSB-QRP-20",
+    "label": "Singolo op. 20 m, QRP",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "20M",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOSB-HP-15",
+    "label": "Singolo op. 15 m, HP",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "15M"
+   },
+   {
+    "id": "SOSB-LP-15",
+    "label": "Singolo op. 15 m, LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "15M",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOSB-QRP-15",
+    "label": "Singolo op. 15 m, QRP",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "15M",
+    "powerMaxW": 10
+   },
+   {
+    "id": "SOSB-HP-10",
+    "label": "Singolo op. 10 m, HP",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "10M"
+   },
+   {
+    "id": "SOSB-LP-10",
+    "label": "Singolo op. 10 m, LP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "10M",
+    "powerMaxW": 99
+   },
+   {
+    "id": "SOSB-QRP-10",
+    "label": "Singolo op. 10 m, QRP",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "band": "10M",
+    "powerMaxW": 10
+   },
+   {
+    "id": "CHECK",
+    "label": "Check log (non in classifica)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://unicomradioclub.com/urc-dx-rtty-contest/",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Cabrillo 3.0 con CONTEST: URC-DX-RY, caricato dalla pagina Log Upload entro 5 giorni dalla fine; si può ricaricare un log corretto prima della scadenza (vale l'ultimo)."
+  }
+ }
+}

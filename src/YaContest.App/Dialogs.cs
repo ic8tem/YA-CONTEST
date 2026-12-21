@@ -203,7 +203,7 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
-    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv;
+    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
@@ -264,10 +264,13 @@ public sealed class RadioDialog : FormDialog
         _sdrGr = Row("Riduzione di guadagno (dB)", Num(s.SdrplayGainReduction, 20, 59));
         _sdrLna = Row("Stato LNA", Num(s.SdrplayLna, 0, 9), "0 = guadagno massimo; più alto = più attenuazione (dipende dal modello di RSP).");
         _sdrAgc = Row("AGC dell'SDR", new CheckBox { IsChecked = s.SdrplayAgc });
+        _sdrLoLock = Row("LO lock", new CheckBox { IsChecked = s.SdrplayLoLock, Content = "centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)" }, "Si ricentra solo se la frequenza esce dalla banda ricevuta.");
         Section("Transverter");
+        _txBeacons = Row("Beacon", new CheckBox { IsChecked = s.TxBlockBeacons, Content = "niente trasmissione nei segmenti beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)" }, "Si può andare ad ascoltare i beacon per collaudare la frequenza; la trasmissione lì viene bloccata.");
         _rigXvtr = Row("Sulla radio", new CheckBox { IsChecked = s.RigXvtrOn, Content = "la radio lavora sulla frequenza intermedia" }, "Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
         _rigXvtrLo = Row("Oscillatore della radio (MHz)", new NumericUpDown { Value = (decimal)s.RigXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
         _rigXvtrInv = Row("", new CheckBox { IsChecked = s.RigXvtrInverted, Content = "oscillatore sopra (RF = oscillatore − IF)" });
+        _sdrSameXvtr = Row("SDR sulla IF della radio", new CheckBox { IsChecked = s.SdrXvtrSameAsRig, Content = "l'SDR usa il transverter della radio (RF − oscillatore)" }, "Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 116 MHz → l'SDR va a 28,350 MHz. Vale se sotto non è attivo un transverter dell'SDR.");
         _sdrXvtr = Row("Sull'SDR", new CheckBox { IsChecked = s.SdrXvtrOn, Content = "l'SDR riceve dietro un suo transverter" });
         _sdrXvtrLo = Row("Oscillatore dell'SDR (MHz)", new NumericUpDown { Value = (decimal)s.SdrXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
         _sdrXvtrInv = Row("", new CheckBox { IsChecked = s.SdrXvtrInverted, Content = "oscillatore sopra (RF = oscillatore − IF)" });
@@ -360,7 +363,7 @@ public sealed class RadioDialog : FormDialog
         _s.SdrplayOn = _sdrOn.IsChecked == true; _s.SdrplayDiversity = _sdrDiv.IsChecked == true; _s.SdrplayAgc = _sdrAgc.IsChecked == true;
         _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
-        _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
+        _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
         _s.Save();

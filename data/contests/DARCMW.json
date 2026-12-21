@@ -1,0 +1,130 @@
+{
+ "id": "DARCMW",
+ "name": "DARC Mikrowellen-Wettbewerb (giugno, IARU R1 Microwave) 1,3 GHz e oltre",
+ "cabrillo": "DARC-MICROWAVE",
+ "sponsor": "DARC (Referat Conteste; contest manager DK3WE e DM6EE)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007002/",
+ "rulesVersion": "DARC Mikrowellen-Wettbewerb – Ausschreibung 2027 (https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007002/) + FAQ UKW · verificato il 2026-12-21",
+ "when": "primo weekend completo di giugno, sabato 14:00 – domenica 13:59 UTC (2027: 5–6 giugno, pubblicato dal DARC)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Versione tedesca del contest microonde IARU Regione 1 di giugno (negli altri paesi: OEVSVMIKRO per l'Austria, HRS9AMW per la Croazia); i contest subregionali di marzo, maggio e luglio del DARC sono in DARCVUS. 2027: 5/6 14:00 UTC – 6/6 13:59 UTC. Possono partecipare in classifica solo le stazioni che operano dal territorio della Germania; per gli altri i QSO con stazioni tedesche valgono nei propri contest nazionali (log come Checklog). Bande 1,3–2,3–3,4–5,7–10–24–47–76–122–134–245 GHz e oltre 300 GHz (quest'ultima non gestita dal programma); ogni banda è una classifica a sé; la postazione può cambiare da una banda all'altra. Modi SSB, CW, FM (oltre 300 GHz anche AM); QSO crossmode ammessi; niente ripetitori attivi né EME. Una stazione una volta per banda. Scambio: RS(T) + progressivo da 001 per ogni banda + locatore a 6 caratteri. Punti: 1 per km (metodo IARU), punteggio di banda = somma dei km, nessun moltiplicatore né fattore di banda. Classi: Single Operator, Multi Operator, Trainee (nominativi di formazione DN1–DN8 e stazioni /T), Checklog. DX cluster, skimmer CW e chat ammessi solo per combinare i QSO, vietato scambiare dati del QSO. Log EDI (REG1TEST) separato per ogni banda sul DARC-Contest-Hub entro la domenica successiva alle 23:59 UTC (2027: 13/6). Nel file EDI (FAQ DARC): PSect=Single, Multi o Checklog; PClub = DOK (NM per i non soci); PBand nella forma «1,3 GHz». Risultati e diplomi sul DARC-Contest-Hub (2026: risultato finale del 4/7/2026); valgono per il DARC UKW-Contestpokal e le Clubmeisterschaften. Valgono le «Allgemeine Contestregeln des DARC». Il regolamento non prevede classi di potenza né la classe 6 ore.",
+ "rules": {
+  "source": "DARC Mikrowellen-Wettbewerb Ausschreibung 2027 https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007002/ e risultati https://dxhf2.darc.de//~ukwlog/user.cgi?form=referat&lang=de&fc=ukwres (letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "DARC Mikrowellen-Wettbewerb: solo SSB, CW e FM"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "DARC Mikrowellen-Wettbewerb: AM ammesso solo oltre 300 GHz"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "Single",
+    "label": "Single Operator",
+    "operator": "SINGLE-OP",
+    "notes": "Solo stazioni che operano dalla Germania."
+   },
+   {
+    "id": "Multi",
+    "label": "Multi Operator",
+    "operator": "MULTI-OP",
+    "notes": "Solo stazioni che operano dalla Germania."
+   },
+   {
+    "id": "Trainee",
+    "label": "Trainee (nominativi di formazione)",
+    "notes": "Nominativi di formazione (prefissi DN1–DN8 e stazioni /T); il codice PSect non è indicato dalla FAQ DARC."
+   },
+   {
+    "id": "Checklog",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Anche per le stazioni fuori dalla Germania."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~ukwlog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Un file EDI (REG1TEST) per banda sul DARC-Contest-Hub entro la domenica dopo il contest alle 23:59 UTC (2027: 13/6)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

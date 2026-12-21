@@ -42,6 +42,17 @@ public class KstSkedTests
     [InlineData("sked 432.260 en 5 min", 432260, 21, 15, "")]
     [InlineData("tentamos 144.395 às 2130", 144395, 21, 30, "")]
     [InlineData("qrv 144.305 agora", 144305, 21, 10, "")]
+    // ceco, slovacco, bulgaro, greco (alfabeto proprio e lettere latine)
+    [InlineData("zkusíme 144.310 v 2130 cw", 144310, 21, 30, "CW")]
+    [InlineData("sked 432.270 za 5 minut", 432270, 21, 15, "")]
+    [InlineData("skúsime 144.315 o 2140", 144315, 21, 40, "")]
+    [InlineData("qrv 144.325 hneď", 144325, 21, 10, "")]
+    [InlineData("пробваме 144.335 в 2130 cw", 144335, 21, 30, "CW")]
+    [InlineData("sked 432.280 след 5 минути", 432280, 21, 15, "")]
+    [InlineData("qrv 144.345 sega", 144345, 21, 10, "")]
+    [InlineData("δοκιμάζουμε 144.355 στις 2130 ssb", 144355, 21, 30, "SSB")]
+    [InlineData("sked 432.290 σε 5 λεπτά", 432290, 21, 15, "")]
+    [InlineData("qrv 144.365 tora", 144365, 21, 10, "")]
     [InlineData("try 144.390 fsk441 2150z", 144390, 21, 50, "FSK441")]
     [InlineData("pse qrv 144.360 msk", 144360, 21, 10, "MSK144")]
     [InlineData("sked .370 cw 2135z", 144370, 21, 35, "CW")]
@@ -125,6 +136,10 @@ public class KstSkedTests
     [InlineData("köszönöm a qso-t")]
     [InlineData("gracias por el qso")]
     [InlineData("obrigado pelo qso")]
+    [InlineData("díky za qso")]
+    [InlineData("ďakujem za qso")]
+    [InlineData("благодаря за qso")]
+    [InlineData("ευχαριστώ για το qso")]
     public void Qso_fatto(string text) => Assert.Equal(SkedHintKind.Done, P("9A2AA", "IC8TEM", text)!.Kind);
 
     // negativi: niente sked
@@ -146,6 +161,9 @@ public class KstSkedTests
     [InlineData("9A2AA", "IC8TEM", "nažalost nisam qrv 144.300")]
     [InlineData("9A2AA", "IC8TEM", "lo siento, no qrv 432.200")]
     [InlineData("9A2AA", "IC8TEM", "sajnos nem qrv 144.300")]
+    [InlineData("9A2AA", "IC8TEM", "bohužel nejsem qrv 144.300")]
+    [InlineData("9A2AA", "IC8TEM", "съжалявам, не съм qrv 432.200")]
+    [InlineData("9A2AA", "IC8TEM", "δυστυχώς δεν είμαι qrv 144.300")]
     [InlineData("9A2AA", "IC8TEM", "21.12.2026 test")]
     [InlineData("9A2AA", "IC8TEM", "")]
     public void Niente_sked(string from, string to, string text) => Assert.True(SkedParser.Parse(from, to, text, Me, Msg, null, "2") is null or { Kind: not SkedHintKind.Proposal });

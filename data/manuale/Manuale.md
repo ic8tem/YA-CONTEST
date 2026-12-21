@@ -142,7 +142,9 @@ Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) l
 
 Nei contest VHF la mappa è facoltativa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (di serie sì).
 
-Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, FT4) e in CW col decodificatore acceso. Il riquadro **QTC** compare solo nei contest che hanno i QTC (WAE). Nei contest con i locatori la mappa è quella dei locatori.
+Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, FT4) e in CW col decodificatore acceso. Il riquadro **QTC** compare solo nei contest che hanno i QTC (WAE). Nei contest con i locatori la mappa è quella dei locatori. La mappa dei locatori si sposta trascinandola col mouse; la rotella cambia lo zoom (resta fermo il punto sotto il mouse); doppio clic = di nuovo centrata sul tuo locatore. Nel titolo della mappa: **Etichette** (nomi dei quadrati, quando c'è posto) e **Confini** (coste e confini di Stato, anche sulle mappe delle zone); le scelte restano. La scelta **Stati USA** mostra i 50 stati (Alaska e Hawaii nel riquadro in basso): verdi quelli lavorati (dallo scambio ricevuto), con il conto in basso.
+
+**Fascia del punteggio.** Sotto la striscia della radio, in grande: QSO, punti, moltiplicatori (se il contest li ha), QTC e rate. Nella striscia della radio, accanto allo stato della radio: nei contest VHF l'**ODX** (nominativo e km) con il punteggio a destra nella fascia; in HF il **punteggio**. Nel log l'ultima colonna mostra i moltiplicatori nuovi e, nei contest con bonus (IAC: quadrato nuovo), il bonus preso con quel QSO (es. «bonus +500 JN61»).
 
 **Righe del log.** Clic destro su una riga del log apre la finestra di modifica di quel QSO (OK salva, Annulla lascia com'era; il punteggio si ricalcola da capo in ogni caso). Clic destro sullo spazio vuoto del log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20). Lo stesso da **Impostazioni › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
 
@@ -664,7 +666,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 - **righe/s**: velocità della cascata (da 2 a 40 righe al secondo);
 - **media**: media dello spettro su circa N righe (1 = nessuna): una linea più calma fa vedere meglio i segnali deboli;
-- **colori** della cascata: classica, fuoco, grigi, fosforo, arcobaleno.
+- **colori** della cascata: **blu notte** (di serie) e **NBMODES default**, le stesse di NBMODES-IC8TEM, poi classica, fuoco, grigi, fosforo, arcobaleno; la linea dello spettro è verde come in NBMODES-IC8TEM.
 - **scala fissa** (non si adatta da sola): il **livello di base** (dB) è il colore più scuro della cascata e il fondo dello spettro, la **dinamica** (dB) va dal livello di base al colore più chiaro. **base − / base +** (o **Maiusc + rotella**) spostano il livello di base, la **rotella** cambia la dinamica; **base = rumore** mette una volta il livello di base appena sotto il rumore di adesso, poi resta fisso. La casella **Auto** (di serie spenta) fa seguire il rumore al livello di base. Livello e dinamica restano salvati.
 
 All'apertura la cascata si riempie dall'alto: sotto c'è il colore più basso della tavolozza finché la storia non arriva in fondo.

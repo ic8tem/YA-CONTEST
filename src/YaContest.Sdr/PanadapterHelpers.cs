@@ -6,11 +6,32 @@ namespace YaContest.Sdr;
 public static class WaterfallPalette
 {
     /// <summary>Nomi delle tavolozze, nell'ordine in cui si offrono all'operatore.</summary>
-    public static readonly string[] Names = { "classica", "fuoco", "grigi", "fosforo", "arcobaleno" };
+    public static readonly string[] Names = { "blu notte", "NBMODES default", "classica", "fuoco", "grigi", "fosforo", "arcobaleno" };
+
+    // tavolozze di NBMODES-IC8TEM (Palettes/*.pal, GPL-3): colori di riferimento distribuiti in modo uniforme sui 256 livelli
+    static readonly int[,] BluNotte = { { 10, 16, 42 }, { 14, 24, 66 }, { 28, 52, 140 }, { 56, 92, 196 }, { 84, 118, 216 }, { 190, 118, 46 }, { 222, 170, 76 }, { 240, 214, 118 }, { 255, 244, 206 } };
+    static readonly int[,] NbmDefault = { { 0, 0, 0 }, { 0, 6, 136 }, { 0, 19, 198 }, { 0, 32, 239 }, { 172, 167, 105 }, { 194, 198, 49 }, { 225, 228, 107 }, { 255, 255, 0 }, { 255, 51, 0 } };
+
+    static int[] FromStops(int[,] c)
+    {
+        var p = new int[256]; int n = c.GetLength(0);
+        for (int i = 0; i < 256; i++)
+        {
+            double x = i / 255.0 * (n - 1); int a = Math.Min((int)x, n - 2); double f = x - a;
+            int Ch(int k) => (int)Math.Round(c[a, k] + (c[a + 1, k] - c[a, k]) * f);
+            p[i] = unchecked((int)(0xFF000000 | ((uint)Ch(0) << 16) | ((uint)Ch(1) << 8) | (uint)Ch(2)));
+        }
+        return p;
+    }
 
     /// <summary>256 colori ARGB (0xFFRRGGBB) dal più debole al più forte; nome sconosciuto = "classica".</summary>
     public static int[] Build(string? name)
     {
+        switch ((name ?? "").ToLowerInvariant())
+        {
+            case "blu notte": return FromStops(BluNotte);
+            case "nbmodes default": return FromStops(NbmDefault);
+        }
         var p = new int[256];
         for (int i = 0; i < 256; i++)
         {

@@ -338,7 +338,7 @@ public sealed class PanadapterView : Control
                 if (c == 0) g.BeginFigure(new Point(x, y), false); else g.LineTo(new Point(x, y));
             }
         }
-        ctx.DrawGeometry(null, new Pen(new SolidColorBrush(Color.FromRgb(0x7F, 0xD8, 0xFF)), 1), geo);
+        ctx.DrawGeometry(null, new Pen(new SolidColorBrush(Color.FromRgb(0, 255, 0)), 1), geo);   // spettro verde come in NBMODES-IC8TEM
         // cascata (riga nuova in alto)
         int wfRows = Math.Max(1, Math.Min(Rows, (int)(h - wfTop)));
         if (_bmp == null || _bmp.PixelSize.Width != Cols || _bmp.PixelSize.Height != wfRows)

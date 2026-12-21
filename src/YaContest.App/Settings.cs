@@ -120,7 +120,7 @@ public sealed class Settings
     // ---- Panadapter SDRplay (spettro e cascata): velocità, media, colori, spot ed elenco laterale ----
     public int PanWfRowsPerSec { get; set; } = 12;      // righe della cascata al secondo (2–40)
     public int PanAvg { get; set; } = 3;                // media dello spettro: 1 = nessuna, N = esponenziale su circa N righe
-    public string PanPalette { get; set; } = "classica"; // tavolozza della cascata (WaterfallPalette.Names)
+    public string PanPalette { get; set; } = "blu notte"; // tavolozza della cascata (WaterfallPalette.Names)
     public bool PanSpots { get; set; } = true;           // etichette degli spot (cluster e ON4KST) sopra lo spettro
     public bool PanSideList { get; set; } = true;        // nei contest VHF: colonna con chat ON4KST e spot della banda
     public double PanFloorDb { get; set; } = -100;       // scala fissa: livello di base (dB) = colore più scuro della cascata
@@ -167,6 +167,9 @@ public sealed class Settings
     public string SkipAppVersion { get; set; } = "";
     /// <summary>Scelta del contest a tabella (una riga per contest, colonne ordinabili) invece che a elenco.</summary>
     public bool ContestPickerTable { get; set; }
+    /// <summary>Mappa dei locatori: nomi dei quadrati (JN70…) e coste/confini.</summary>
+    public bool MapLocatorLabels { get; set; } = true;
+    public bool MapBorders { get; set; } = true;
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
     /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
     public bool ShowVhfMap { get; set; } = true;

@@ -131,9 +131,14 @@ public class PanadapterHelperTests
             Assert.Equal(256, p.Length);
             Assert.All(p, c => Assert.Equal(0xFF, (c >> 24) & 0xFF));
             Assert.True(WaterfallPalette.Luma(p[0]) < 20, n);
-            Assert.True(WaterfallPalette.Luma(p[255]) > WaterfallPalette.Luma(p[128]), n);
+            // la «Default» di NBMODES finisce in rosso (più scuro del giallo): conta solo che i forti non siano neri
+            if (n != "NBMODES default") Assert.True(WaterfallPalette.Luma(p[255]) > WaterfallPalette.Luma(p[128]), n);
+            else Assert.True(WaterfallPalette.Luma(p[255]) > WaterfallPalette.Luma(p[0]) + 50, n);
         }
         Assert.Equal(WaterfallPalette.Build("classica"), WaterfallPalette.Build("sconosciuta"));
+        // blu notte come in NBMODES-IC8TEM (Palettes/Blu_notte.pal): primo e ultimo colore
+        Assert.Equal(unchecked((int)0xFF0A102A), WaterfallPalette.Build("blu notte")[0]);
+        Assert.Equal(unchecked((int)0xFFFFF4CE), WaterfallPalette.Build("blu notte")[255]);
     }
 
     [Fact]

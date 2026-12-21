@@ -83,6 +83,7 @@ public sealed partial class MainWindow : Window
     public MainWindow(Settings s)
     {
         _s = s;
+        _map.Bind(s);
         ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? (s.Language ?? "it") : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
         Title = "YA-CONTEST";

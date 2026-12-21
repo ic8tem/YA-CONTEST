@@ -636,11 +636,25 @@ public sealed class QtcPanel : UserControl
 public sealed class MapPanel : UserControl
 {
     readonly MapCanvas _canvas = new();
-    readonly ComboBox _kind = new() { FontSize = 11, ItemsSource = new[] { "Locatori (VHF)", "Zone CQ", "Zone ITU" }, SelectedIndex = 0 };
+    readonly ComboBox _kind = new() { FontSize = 11, ItemsSource = new[] { "Locatori (VHF)", "Zone CQ", "Zone ITU", "Stati USA" }, SelectedIndex = 0 };
+    readonly CheckBox _labels = new() { Content = "Etichette", FontSize = 11, IsChecked = true }, _borders = new() { Content = "Confini", FontSize = 11, IsChecked = true };
+    Settings? _s;
     public MapPanel()
     {
         _kind.SelectionChanged += (_, _) => { _canvas.Kind = (MapKind)_kind.SelectedIndex; _canvas.InvalidateVisual(); };
-        Content = Ui.Panel("Mappa", _canvas, _kind, manualChapter: 3);
+        ToolTip.SetTip(_labels, "Nomi dei quadrati dei locatori (JN70…) sulla mappa");
+        ToolTip.SetTip(_borders, "Coste e confini di Stato");
+        _labels.IsCheckedChanged += (_, _) => { _canvas.ShowLabels = _labels.IsChecked == true; if (_s != null) { _s.MapLocatorLabels = _canvas.ShowLabels; _s.Save(); } _canvas.InvalidateVisual(); };
+        _borders.IsCheckedChanged += (_, _) => { _canvas.ShowBorders = _borders.IsChecked == true; if (_s != null) { _s.MapBorders = _canvas.ShowBorders; _s.Save(); } _canvas.InvalidateVisual(); };
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _labels, _borders, _kind } };
+        Content = Ui.Panel("Mappa", _canvas, right, manualChapter: 3);
+    }
+    /// <summary>Le scelte della mappa (etichette, confini) restano nelle impostazioni.</summary>
+    public void Bind(Settings s)
+    {
+        _labels.IsChecked = s.MapLocatorLabels; _borders.IsChecked = s.MapBorders;
+        _canvas.ShowLabels = s.MapLocatorLabels; _canvas.ShowBorders = s.MapBorders;
+        _s = s;
     }
     public MapKind Kind { get => _canvas.Kind; set => _kind.SelectedIndex = (int)value; }
     public void Update(ContestSession s, string myLoc) { _canvas.Log = s.Log; _canvas.MyLoc = myLoc; _canvas.InvalidateVisual(); }
@@ -650,7 +664,39 @@ public sealed class MapPanel : UserControl
     public void SetCurrent(int cqZone, int ituZone) { if (_canvas.CurCq == cqZone && _canvas.CurItu == ituZone) return; _canvas.CurCq = cqZone; _canvas.CurItu = ituZone; _canvas.InvalidateVisual(); }
 }
 
-public enum MapKind { Locators, CqZones, ItuZones }
+public enum MapKind { Locators, CqZones, ItuZones, UsStates }
+
+/// <summary>I 50 stati USA (Natural Earth 1:50m admin-1, pubblico dominio; Alaska e Hawaii nel riquadro in basso).</summary>
+public sealed class UsStateMap
+{
+    public sealed record State(string Code, string Name, double LabelLon, double LabelLat, double CenterLon, double CenterLat, List<List<(double lon, double lat)>> Rings);
+    public List<State> States { get; } = new();
+    static UsStateMap? _map; static bool _tried;
+    public static UsStateMap? Map { get { if (!_tried) { _tried = true; _map = Load(); } return _map; } }
+    public static readonly HashSet<string> Codes = new(StringComparer.OrdinalIgnoreCase);
+
+    static UsStateMap? Load()
+    {
+        try
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "data", "maps", "usstates.json");
+            if (!File.Exists(path)) return null;
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+            var m = new UsStateMap();
+            foreach (var st in doc.RootElement.GetProperty("states").EnumerateArray())
+            {
+                var lab = st.GetProperty("label");
+                var rings = st.GetProperty("rings").EnumerateArray().Select(r => r.EnumerateArray().Select(pt => (pt[0].GetDouble(), pt[1].GetDouble())).ToList()).ToList();
+                var code = st.GetProperty("code").GetString() ?? "";
+                var cen = st.TryGetProperty("center", out var c) ? c : lab;
+                m.States.Add(new State(code, st.GetProperty("name").GetString() ?? "", lab[0].GetDouble(), lab[1].GetDouble(), cen[0].GetDouble(), cen[1].GetDouble(), rings));
+                Codes.Add(code);
+            }
+            return m;
+        }
+        catch (Exception ex) { Diagnostics.Write("Mappa stati USA", ex); return null; }
+    }
+}
 
 /// <summary>Confini delle zone CQ e ITU (GeoJSON di HB9HIL, licenza MIT, semplificati).</summary>
 /// <summary>Coste e confini di Stato (Natural Earth 1:50m, pubblico dominio) per la mappa dei locatori.</summary>
@@ -723,11 +769,51 @@ public sealed class MapCanvas : Control
     public MapKind Kind { get; set; }
     /// <summary>Coste e confini di Stato sulla mappa dei locatori.</summary>
     public bool ShowBorders { get; set; } = true;
+    /// <summary>Nomi dei quadrati dei locatori (se c'è posto).</summary>
+    public bool ShowLabels { get; set; } = true;
     public int CurCq { get; set; }
     public int CurItu { get; set; }
 
+    // mappa dei locatori: trascinando col mouse si ricentra, la rotella cambia lo zoom (verso il punto sotto il mouse),
+    // doppio clic = di nuovo centrata su di me
+    double _zoom = 1, _panLon, _panLat, _kx = 1, _ky = 1, _lon0, _lat1;
+    Point? _drag;
+
+    public MapCanvas()
+    {
+        Cursor = new Cursor(StandardCursorType.SizeAll);
+        ToolTip.SetTip(this, "Trascina per spostare la mappa · rotella = zoom · doppio clic = di nuovo centrata sul tuo locatore");
+        PointerPressed += (_, e) => { if (Kind == MapKind.Locators && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) { _drag = e.GetPosition(this); e.Pointer.Capture(this); } };
+        PointerReleased += (_, e) => { _drag = null; e.Pointer.Capture(null); };
+        PointerMoved += (_, e) =>
+        {
+            if (_drag is not { } d) return;
+            var p = e.GetPosition(this);
+            _panLon -= (p.X - d.X) / _kx; _panLat += (p.Y - d.Y) / _ky;
+            _drag = p; InvalidateVisual();
+        };
+        PointerWheelChanged += (_, e) =>
+        {
+            if (Kind != MapKind.Locators) return;
+            var p = e.GetPosition(this);
+            // il punto sotto il mouse resta fermo
+            double lon = _lon0 + p.X / _kx, lat = _lat1 - p.Y / _ky;
+            double nz = Math.Clamp(_zoom * (e.Delta.Y > 0 ? 1.25 : 0.8), 0.25, 12);
+            double f = nz / _zoom; _zoom = nz;
+            double nkx = _kx * f, nky = _ky * f;
+            double nlon0 = lon - p.X / nkx, nlat1 = lat + p.Y / nky;
+            // ricalcolo diretto del centro: il centro nuovo è a metà della vista nuova
+            var (mlon, mlat) = Locator.IsValid(MyLoc) ? Locator.Center(MyLoc) : (0.0, 0.0);
+            _panLon = nlon0 + Bounds.Width / nkx / 2 - mlon;
+            _panLat = nlat1 - Bounds.Height / nky / 2 - mlat;
+            e.Handled = true; InvalidateVisual();
+        };
+        DoubleTapped += (_, _) => { _zoom = 1; _panLon = _panLat = 0; InvalidateVisual(); };
+    }
+
     public override void Render(DrawingContext ctx)
     {
+        if (Kind == MapKind.UsStates) { RenderUsStates(ctx); return; }
         if (Kind != MapKind.Locators) { RenderZones(ctx); return; }
         var b = Bounds;
         ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
@@ -736,10 +822,11 @@ public sealed class MapCanvas : Control
         // una sola scala in km per X e Y (la longitudine si stringe con cos(lat)): i cerchi delle distanze restano cerchi.
         // Vista di almeno ±13° di longitudine o ±6,5° di latitudine attorno a me, secondo la forma del riquadro.
         double cosLat = Math.Max(0.2, Math.Cos(mlat * Math.PI / 180));
-        double ky = Math.Min(b.Width / (26 * cosLat), b.Height / 13);   // pixel per grado di latitudine
+        double ky = Math.Min(b.Width / (26 * cosLat), b.Height / 13) * _zoom;   // pixel per grado di latitudine
         double kx = ky * cosLat;                                         // pixel per grado di longitudine
         double spanLon = b.Width / kx, spanLat = b.Height / ky;
-        double lon0 = mlon - spanLon / 2, lat1 = mlat + spanLat / 2;
+        double lon0 = mlon + _panLon - spanLon / 2, lat1 = Math.Clamp(mlat + _panLat, -85, 85) + spanLat / 2;
+        _kx = kx; _ky = ky; _lon0 = lon0; _lat1 = lat1;
         Point P(double lon, double lat) => new((lon - lon0) * kx, (lat1 - lat) * ky);
         var grid = new Pen(new SolidColorBrush(Color.Parse("#23394A")), 0.6);
         var worked = Log.Where(q => !q.IsDupe).Select(q => q.Exch(2).Length >= 4 ? q.Exch(2)[..4] : q.RcvdExch.FirstOrDefault(x => Locator.IsValid(x) && x.Length >= 4)?[..4]).Where(x => x != null).ToHashSet();
@@ -749,7 +836,7 @@ public sealed class MapCanvas : Control
                 var sq = Locator.FromLonLat(lo + 1, la + 0.5)[..4];
                 var r = new Rect(P(lo, la + 1), P(lo + 2, la));
                 ctx.DrawRectangle(worked.Contains(sq) ? new SolidColorBrush(Color.Parse("#1F4A3A")) : null, grid, r);
-                if (kx > 30) DrawText(ctx, sq, r.TopLeft + new Point(3, 2), 9, new SolidColorBrush(Color.Parse("#A9BCCB")));
+                if (ShowLabels && kx > 18) DrawText(ctx, sq, r.TopLeft + new Point(3, 2), kx > 30 ? 9 : 8, new SolidColorBrush(Color.Parse("#A9BCCB")));
             }
         // coste e confini di Stato (solo le linee che cadono nella vista)
         if (ShowBorders && BorderMap.Map is { } bm)
@@ -808,6 +895,58 @@ public sealed class MapCanvas : Control
     }
 
     /// <summary>Planisfero con le zone CQ o ITU: zone lavorate colorate, zona del nominativo in corso evidenziata.</summary>
+    /// <summary>Stati USA: quelli lavorati in verde, quello del nominativo in inserimento in giallo (dallo scambio ricevuto).</summary>
+    public string CurState { get; set; } = "";
+
+    void RenderUsStates(DrawingContext ctx)
+    {
+        var b = Bounds;
+        ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
+        var map = UsStateMap.Map;
+        if (map == null) { DrawText(ctx, "File degli stati USA non trovato (data/maps/usstates.json)", new Point(12, 12), 12, Brushes.White); return; }
+        // equirettangolare con la longitudine stretta a 38° N: da −125 a −66 di longitudine, da 22 a 50 di latitudine
+        double lonL = -126, lonR = -65, latT = 50, latB = 22, cx = Math.Cos(38 * Math.PI / 180);
+        double k = Math.Min(b.Width / ((lonR - lonL) * cx), b.Height / (latT - latB));
+        double ox = (b.Width - (lonR - lonL) * cx * k) / 2, oy = (b.Height - (latT - latB) * k) / 2;
+        Point P(double lon, double lat) => new(ox + (lon - lonL) * cx * k, oy + (latT - lat) * k);
+        var worked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in Log.Where(q => !q.IsDupe))
+            foreach (var x in q.RcvdExch)
+                if (x.Length == 2 && UsStateMap.Codes.Contains(x)) worked.Add(x);
+        var border = new Pen(new SolidColorBrush(Color.Parse("#4A6A82")), 0.8);
+        var fillW = new SolidColorBrush(Color.Parse("#1F4A3A"));
+        var fillCur = new SolidColorBrush(Color.Parse("#F2B84B"), 0.45);
+        foreach (var st in map.States)
+            foreach (var r in st.Rings)
+            {
+                var geo = new StreamGeometry();
+                using (var g = geo.Open())
+                {
+                    g.BeginFigure(P(r[0].lon, r[0].lat), true);
+                    for (int i = 1; i < r.Count; i++) g.LineTo(P(r[i].lon, r[i].lat));
+                    g.EndFigure(true);
+                }
+                ctx.DrawGeometry(st.Code.Equals(CurState, StringComparison.OrdinalIgnoreCase) ? fillCur : worked.Contains(st.Code) ? fillW : null, border, geo);
+            }
+        var lead = new Pen(new SolidColorBrush(Color.Parse("#6F8BA0")), 0.6);
+        // stati piccoli (nord-est): la sigla sta fuori, a destra in colonna, con una linea fino allo stato
+        var small = map.States.Where(st => st.Rings.Sum(r => r.Count) > 0 && st.CenterLon > -80 && st.CenterLat > 37 && st.Code is "VT" or "NH" or "MA" or "RI" or "CT" or "NJ" or "DE" or "MD").OrderByDescending(st => st.CenterLat).ToList();
+        double colX = P(-67.5, 0).X + 14, y0 = P(0, 45.5).Y;
+        foreach (var st in map.States)
+        {
+            IBrush brush = worked.Contains(st.Code) ? Brushes.White : new SolidColorBrush(Color.Parse("#A9BCCB"));
+            int si = small.IndexOf(st);
+            if (si >= 0)
+            {
+                var at = new Point(colX, y0 + si * 15);
+                ctx.DrawLine(lead, P(st.CenterLon, st.CenterLat), at + new Point(-2, 6));
+                DrawText(ctx, st.Code, at, 9, brush);
+            }
+            else DrawText(ctx, st.Code, P(st.CenterLon, st.CenterLat) - new Point(7, 7), k > 18 ? 11 : 9, brush);
+        }
+        DrawText(ctx, $"Stati lavorati: {worked.Count}/50", new Point(8, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+    }
+
     void RenderZones(DrawingContext ctx)
     {
         var b = Bounds;
@@ -850,6 +989,30 @@ public sealed class MapCanvas : Control
                 }
                 ctx.DrawGeometry(z.Number == cur ? fillCur : worked.Contains(z.Number) ? fillW : null, border, geo);
             }
+        }
+        // coste e confini di Stato anche sulle mappe delle zone (sotto i numeri)
+        if (ShowBorders && BorderMap.Map is { } bm)
+        {
+            var coast = new Pen(new SolidColorBrush(Color.Parse("#8FB3CC"), 0.9), 0.8);
+            var state = new Pen(new SolidColorBrush(Color.Parse("#8FB3CC"), 0.55), 0.5, new DashStyle(new double[] { 3, 2 }, 0));
+            foreach (var ln in bm.Lines)
+            {
+                if (ln.MaxLat < latBot || ln.MinLat > latTop) continue;
+                var geo = new StreamGeometry();
+                using (var g = geo.Open())
+                {
+                    g.BeginFigure(P(ln.Pts[0], ln.Pts[1]), false);
+                    for (int i = 2; i + 1 < ln.Pts.Length; i += 2)
+                    {
+                        if (Math.Abs(ln.Pts[i] - ln.Pts[i - 2]) > 180) { g.EndFigure(false); g.BeginFigure(P(ln.Pts[i], ln.Pts[i + 1]), false); continue; }
+                        g.LineTo(P(ln.Pts[i], ln.Pts[i + 1]));
+                    }
+                }
+                ctx.DrawGeometry(null, ln.Coast ? coast : state, geo);
+            }
+        }
+        foreach (var z in map.Zones)
+        {
             var lp = P(z.LabelLon, z.LabelLat);
             DrawText(ctx, z.Number.ToString(), lp - new Point(6, 7), k > 2.5 ? 11 : 9, worked.Contains(z.Number) ? Brushes.White : new SolidColorBrush(Color.Parse("#A9BCCB")));
         }

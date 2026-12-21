@@ -104,7 +104,8 @@ public sealed partial class MainWindow : Window
         Opened += (_, _) =>
         {
             // su schermi piccoli la finestra non deve uscire dallo schermo
-            if (Screens.ScreenFromWindow(this) is { } scr)
+            // (non con la finestra ingrandita: Windows la tiene di proposito 8 px oltre i bordi; spostarla scopre una striscia di desktop)
+            if (WindowState == WindowState.Normal && Screens.ScreenFromWindow(this) is { } scr)
             {
                 var wa = scr.WorkingArea.Size.ToSize(scr.Scaling);
                 bool tooBig = Width >= wa.Width - 8 || Height >= wa.Height - 8;
@@ -117,8 +118,9 @@ public sealed partial class MainWindow : Window
                 int x = Math.Clamp(Position.X, r.X, Math.Max(r.X, r.Right - pw)), y = Math.Clamp(Position.Y, r.Y, Math.Max(r.Y, r.Bottom - ph));
                 if (x != Position.X || y != Position.Y) Position = new PixelPoint(x, y);
                 if (tooBig && Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") is null or "") WindowState = WindowState.Maximized;
-                if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1") { Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
             }
+            if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1" && Screens.ScreenFromWindow(this) is { } ts)
+            { var wa = ts.WorkingArea.Size.ToSize(ts.Scaling); Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
             OpenContest(_s.LastContest, _s.LastLogFile);
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);

@@ -4,8 +4,8 @@
  "cabrillo": "FT8-ACTIVITY",
  "sponsor": "QSO Banat Association, YO2KQT",
  "rulesUrl": "https://ft8activity.eu/rules/",
- "rulesVersion": "Regolamento 2026 su ft8activity.eu (con le novità dal 2024) · verificato il 2026-12-21 con Chromium; calendario 2027 non ancora pubblicato",
- "when": "mercoledì 17:00–21:00 UTC, 12 turni l'anno per banda: 144 MHz il 1°, 432 MHz il 2°, 1296 MHz il 3° mercoledì del mese. 2026 concluso (ultimo turno 16/12/2026); 2027 non ancora in calendario (se ripete lo schema: 144 MHz 6/1, 432 MHz 13/1, 1296 MHz 20/1…)",
+ "rulesVersion": "Regolamento 2026 su ft8activity.eu (con le novità dal 2024) · verificato il 2026-12-21 con Chromium; schema 2027 (1°/2°/3° mercoledì) confermato da IC8TEM",
+ "when": "mercoledì 17:00–21:00 UTC, 12 turni l'anno per banda: 144 MHz il 1°, 432 MHz il 2°, 1296 MHz il 3° mercoledì del mese (schema confermato per il 2027). 2027 — 144 MHz: 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432 MHz: 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12; 1296 MHz: 20/1, 17/2, 17/3, 21/4, 19/5, 16/6, 21/7, 18/8, 15/9, 20/10, 17/11, 15/12",
  "modes": [
   "FT8",
   "FT4"

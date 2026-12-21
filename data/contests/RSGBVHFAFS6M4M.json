@@ -1,0 +1,172 @@
+{
+ "id": "RSGBVHFAFS6M4M",
+ "name": "RSGB 50/70 MHz AFS Contests",
+ "cabrillo": "RSGB-VHF-AFS-LOW",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=2nd50MHz",
+ "rulesVersion": "RSGB 2027: regole 50MHz AFS Contest e 70MHz AFS Contest (contest_rules.pl?year=2027&contest=2nd50MHz, 2nd70MHz), bonus B6, regola speciale S3 e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "2027: 70 MHz domenica 19 settembre 09:00–12:00 UTC (3 ore); 50 MHz domenica 17 ottobre 09:00–13:00 UTC (4 ore)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "UK": {
+   "countries": [
+    "G",
+    "GM",
+    "GW",
+    "GI",
+    "GD",
+    "GU",
+    "GJ"
+   ]
+  }
+ },
+ "sent": {
+  "UK": [
+   "rst",
+   "serial",
+   "locator",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "UK": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "pc",
+    "kind": "text",
+    "label": "Postcode"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC (bonus 200)",
+   "bonusPoints": 200
+  },
+  {
+   "id": "pc",
+   "source": "rcvd:pc",
+   "per": "band",
+   "label": "Area postale UK (bonus 200)",
+   "bonusPoints": 200,
+   "when": {
+    "his": "UK"
+   },
+   "regex": "^[A-Z]{2}$"
+  },
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (bonus 200)",
+   "bonusPoints": 200
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Contest RSGB per le società affiliate a 4 m (settembre, 3 ore) e 6 m (ottobre, 4 ore), ognuno classificato a sé. Modi: SSB, CW, FM, AM, JT6M, FSK441. Scambio: RS(T) + progressivo + locatore a 6 caratteri; le stazioni UK&CD aggiungono l'area postale. Punti: 1 per km + bonus B6. Scambio con area postale: le stazioni UK&CD aggiungono le prime 2 lettere del codice postale (es. EN da EN5 7JE; un'iniziale di una sola lettera si completa a 2, es. B6 9AA → BM): il programma invia il campo «Provincia» della stazione come area postale (impostarlo a 2 lettere). Bonus B6: 200 punti per ogni paese DXCC, area postale UK e quadrato grande (es. IO91) diversi su ogni banda. Le aree scozzesi valgono fino a 3 volte, BT (Irlanda del Nord) fino a 6 volte, TD 3 volte (General Rule 7c): il programma le conta una volta sola. Nominativi speciali da contest UK non ammessi. Sezioni SF e O. Contest delle società affiliate (S3): aperto ai singoli (soci RSGB) e alle squadre di una società affiliata RSGB (fino a 4 stazioni per squadra, tutte in UK&CD; i soci della società non devono essere per forza soci RSGB); categoria Local (entro 80 km dal Virtual Meeting Place) o General; i risultati contano per l'AFS Super League. Nessuno può rappresentare più di una società né usare più di un nominativo. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 2027 https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=2nd50MHz e https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=2nd70MHz, bonus B6, regola speciale S3, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "categories": [
+   {
+    "id": "SF",
+    "label": "Single Op Fixed",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore dall'indirizzo principale della stazione indicato nella licenza."
+   },
+   {
+    "id": "O",
+    "label": "Open",
+    "notes": "Tutte le stazioni multi-operatore e i singoli operatori che non operano dall'indirizzo principale della licenza (solo se non c'è la sezione SO)."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Finestra DX 50,100–50,130 MHz: solo QSO intercontinentali",
+    "when": {
+     "rel": "sameContinentAny"
+    }
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log. Indicare la società affiliata e il codice postale o locatore della propria sede o di casa al caricamento del log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

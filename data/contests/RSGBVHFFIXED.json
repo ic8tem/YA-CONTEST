@@ -1,0 +1,117 @@
+{
+ "id": "RSGBVHFFIXED",
+ "name": "RSGB VHF Fixed Station Contest",
+ "cabrillo": "RSGB-VHF-FIXED",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=nfdfixed",
+ "rulesVersion": "RSGB 2027: regole VHF Fixed Station Contest (contest_rules.pl?year=2027&contest=nfdfixed), bonus B7 (mults.pl?year=2027&mult=B7) e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "in contemporanea con il VHF NFD; 2027: 3-4 luglio, 50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest RSGB per stazioni fisse in contemporanea con il VHF National Field Day. Orari per banda: 50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC (il programma non controlla gli orari per banda). Modi: SSB, CW, FM, AM, JT6M, FSK441. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore a 6 caratteri. Punti: 1 per km; in più (B7) 500 punti per ogni QSO con una stazione portatile delle Isole Britanniche (G/EI) che partecipa al VHF NFD o al Backpackers (elenco delle stazioni NFD registrate: https://www.rsgbcc.org/cgi-bin/vhfposted.pl?Contest=VHF%20NFD%20Registration, non completo): il bonus è calcolato solo dal giudice e il programma NON lo conteggia. Nominativi speciali da contest UK non ammessi. Sezioni FSO, FSR, FSQ. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole VHF Fixed Station Contest 2027 (https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=nfdfixed), bonus B7, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "FSO",
+    "label": "Fixed Station Open",
+    "notes": "Solo stazioni fisse dall'indirizzo principale indicato nella licenza; fino a 5 bande (50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC). Potenza della licenza standard, nessuna restrizione d'antenna."
+   },
+   {
+    "id": "FSR",
+    "label": "Fixed Station Restricted",
+    "powerMaxW": 100,
+    "notes": "Solo stazioni fisse dall'indirizzo principale indicato nella licenza; fino a 5 bande (50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC). Al massimo 100 W PEP al trasmettitore (50 W a 4 m); una sola antenna per banda (niente stack/bayed/slot/collineari né commutazione); parabole/backfire fino a 2 m."
+   },
+   {
+    "id": "FSQ",
+    "label": "Fixed Station QRP",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Solo stazioni fisse dall'indirizzo principale indicato nella licenza; fino a 5 bande (50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC). Al massimo 10 W PEP al trasmettitore; una sola antenna per banda; parabole/backfire fino a 2 m."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Finestra DX 50,100–50,130 MHz: solo QSO intercontinentali",
+    "when": {
+     "rel": "sameContinentAny"
+    }
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

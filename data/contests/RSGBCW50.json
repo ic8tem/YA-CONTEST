@@ -1,0 +1,113 @@
+{
+ "id": "RSGBCW50",
+ "name": "RSGB 50 MHz Contest CW",
+ "cabrillo": "RSGB-50-CW",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=cw50MHz",
+ "rulesVersion": "RSGB 2027: regole 50MHz Contest CW (contest_rules.pl?year=2027&contest=cw50MHz), VHF CW Championship e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "2027: domenica 27 giugno, 09:00–12:00 UTC (3 ore), 50 MHz",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest RSGB di 3 ore a 6 m solo in CW. Scambio: RST + progressivo da 001 + locatore a 6 caratteri. Punti: 1 per km, nessun bonus. Nominativi speciali da contest UK non ammessi. Sezioni AO, AR (≤100 W, una sola antenna), AL (≤10 W, una sola antenna). Certificato annuale al miglior punteggio complessivo nei tre contest VHF CW RSGB (4 m, 6 m e 2 m Marconi): VHF CW Championship, solo stazioni UK, somma dei punteggi normalizzati. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 50MHz Contest CW 2027 (https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=cw50MHz), VHF CW Championship, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "SSB",
+      "FM",
+      "AM",
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest solo CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "AO",
+    "label": "Open",
+    "notes": "Condizioni di licenza standard (niente permessi di alta potenza), nessuna restrizione d'antenna."
+   },
+   {
+    "id": "AR",
+    "label": "Restricted",
+    "powerMaxW": 100,
+    "notes": "Al massimo 100 W PEP (50 W a 4 m) all'uscita dello stadio finale; una sola antenna per tutto il contest, niente antenne in stack/bayed/slot."
+   },
+   {
+    "id": "AL",
+    "label": "Low Power",
+    "power": "LOW",
+    "powerMaxW": 10,
+    "notes": "Al massimo 10 W PEP all'uscita dello stadio finale; una sola antenna per tutto il contest, niente stack/bayed/slot; backfire o parabole fino a 2 m di diametro."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Finestra DX 50,100–50,130 MHz: solo QSO intercontinentali",
+    "when": {
+     "rel": "sameContinentAny"
+    }
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

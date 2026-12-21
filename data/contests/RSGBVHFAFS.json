@@ -1,0 +1,95 @@
+{
+ "id": "RSGBVHFAFS",
+ "name": "RSGB 144/432 MHz AFS Contests",
+ "cabrillo": "RSGB-VHF-AFS",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=afs144MHz",
+ "rulesVersion": "RSGB 2027: regole 144MHz AFS e 432MHz AFS (contest_rules.pl?year=2027&contest=afs144MHz, afs432MHz), regola speciale S3 e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "2027: 432 MHz domenica 7 febbraio 09:00–13:00 UTC; 144 MHz domenica 5 dicembre 10:00–14:00 UTC (4 ore ciascuno)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest RSGB di 4 ore per le società affiliate, uno a 70 cm (febbraio) e uno a 2 m (dicembre), ognuno classificato a sé. Modi: SSB, CW, FM, AM, JT6M, FSK441. Scambio: RS(T) + progressivo da 001 + locatore a 6 caratteri. Punti: 1 per km, nessun bonus. Nominativi speciali da contest UK non ammessi. Sezioni SF e O. Contest delle società affiliate (S3): aperto ai singoli (soci RSGB) e alle squadre di una società affiliata RSGB (fino a 4 stazioni per squadra, tutte in UK&CD; i soci della società non devono essere per forza soci RSGB); categoria Local (entro 80 km dal Virtual Meeting Place) o General; i risultati contano per l'AFS Super League. Nessuno può rappresentare più di una società né usare più di un nominativo. Trofeo G3MEH alla società vincitrice (144 MHz). Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 2027 https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=afs144MHz e https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=afs432MHz, regola speciale S3, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "SF",
+    "label": "Single Op Fixed",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore dall'indirizzo principale della stazione indicato nella licenza."
+   },
+   {
+    "id": "O",
+    "label": "Open",
+    "notes": "Tutte le stazioni multi-operatore e i singoli operatori che non operano dall'indirizzo principale della licenza (solo se non c'è la sezione SO)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log. Indicare la società affiliata e il codice postale o locatore della propria sede o di casa al caricamento del log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

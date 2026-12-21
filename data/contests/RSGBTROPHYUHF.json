@@ -1,0 +1,109 @@
+{
+ "id": "RSGBTROPHYUHF",
+ "name": "RSGB Trophy Contests 432 MHz, 1,2, 2,3 e 10 GHz",
+ "cabrillo": "RSGB-UHF-TROPHY",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=70cmstrophy",
+ "rulesVersion": "RSGB 2027: regole 432MHz Trophy, 1.2GHz Trophy, 2.3GHz Trophy, 10GHz Trophy Contest (contest_rules.pl?year=2027&contest=70cmstrophy, 23cmstrophy, 13cmstrophy, 3cmstrophy), bonus B4, regola S6, VHF Championship e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "2027: 432 MHz sabato 1 maggio 14:00–20:00 UTC (6 ore); 10 GHz domenica 23 maggio 08:00–14:00 UTC (6 ore); 1,2 GHz e 2,3 GHz sabato 2 ottobre 14:00–22:00 UTC (8 ore)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "70cm",
+  "23cm",
+  "13cm",
+  "3cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (bonus 500)",
+   "bonusPoints": 500,
+   "when": {
+    "band": [
+     "23cm",
+     "13cm"
+    ]
+   }
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Contest «Trophy» RSGB monobanda (ognuno è un contest a sé e vale per il VHF Championship): 432 MHz (1 maggio, 6 ore, in contemporanea con il May 432 MHz–245 GHz), 10 GHz (23 maggio, 6 ore), 1,2 GHz e 2,3 GHz (2 ottobre, 8 ore, in contemporanea con l'Oct 432 MHz–245 GHz). Modi: SSB, CW, FM, AM, JT6M, FSK441. Scambio: RS(T) + progressivo da 001 + locatore a 6 caratteri. Punti: 1 per km; solo a 1,2 e 2,3 GHz in più 500 punti per il primo QSO con ogni quadrato grande (B4). Nominativi speciali da contest UK ammessi. Sezioni O e SF. S6: chi fa anche il contest di 24 ore contemporaneo manda un log per il Trophy e uno per il 24 ore. Trofei: 1951 Council Cup (432), VHF Contest Committee Cup (1,2 GHz), G6ZR Memorial Microwave Trophy (2,3 GHz), 10GHz Contest Trophy. Il programma somma le bande in un solo punteggio: per la classifica ogni banda è separata. Durata: 6 ore (432 MHz, 10 GHz) o 8 ore (1,2/2,3 GHz): non impostata nel programma. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 2027 https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=70cmstrophy, https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=23cmstrophy, https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=13cmstrophy, https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=3cmstrophy, bonus B4, regola S6, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "categories": [
+   {
+    "id": "O",
+    "label": "Open",
+    "notes": "Tutte le stazioni multi-operatore e i singoli operatori che non operano dall'indirizzo principale della licenza (solo se non c'è la sezione SO)."
+   },
+   {
+    "id": "SF",
+    "label": "Single Op Fixed",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore dall'indirizzo principale della stazione indicato nella licenza."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

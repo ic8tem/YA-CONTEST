@@ -1,0 +1,132 @@
+{
+ "id": "RSGBXMAS",
+ "name": "RSGB Christmas Cumulatives 50/70/144/432 MHz",
+ "cabrillo": "RSGB-XMAS",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=xmasfun1",
+ "rulesVersion": "RSGB 2027: regole 50/70/144/432MHz Christmas Contest (contest_rules.pl?year=2027&contest=xmasfun1, xmasfun2, xmasfun3, xmasfun4), bonus B8 (mults.pl?year=2027&mult=B8), Christmas Cumulatives (special.pl) e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "fine dicembre, 15:00–17:00 UTC (2 ore): 2026 27/12 50 MHz, 28/12 70 MHz, 29/12 144 MHz, 30/12 432 MHz; 2027 27/12 50 MHz, 28/12 70 MHz, 29/12 144 MHz, 30/12 432 MHz",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC (bonus 200)",
+   "bonusPoints": 200
+  },
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (bonus 200)",
+   "bonusPoints": 200
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Quattro contest natalizi di 2 ore, uno per banda in giorni diversi (6 m, 4 m, 2 m, 70 cm); la classifica Christmas Cumulatives somma i punteggi normalizzati di ogni evento (tutte le sezioni unite). Modi: SSB, CW, FM, AM, JT6M, FSK441. Scambio: RS(T) + progressivo da 001 + locatore a 6 caratteri. Punti: 1 per km + bonus B8: 200 punti per ogni paese DXCC e ogni quadrato grande (es. IO91) diversi lavorati su ogni banda. Nominativi speciali da contest UK non ammessi. Sezioni AR, AO, AL. Il programma somma le bande in un solo punteggio: per la classifica ogni banda è un evento separato. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 2027 https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=xmasfun1, https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=xmasfun2, https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=xmasfun3, https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=xmasfun4, bonus B8, Christmas Cumulatives https://www.rsgbcc.org/cgi-bin/special.pl?year=2027&rule=Christmas%20Cumulatives, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "AR",
+    "label": "Restricted",
+    "powerMaxW": 100,
+    "notes": "Al massimo 100 W PEP (50 W a 4 m) all'uscita dello stadio finale; una sola antenna per tutto il contest, niente antenne in stack/bayed/slot."
+   },
+   {
+    "id": "AO",
+    "label": "Open",
+    "notes": "Condizioni di licenza standard (niente permessi di alta potenza), nessuna restrizione d'antenna."
+   },
+   {
+    "id": "AL",
+    "label": "Low Power",
+    "power": "LOW",
+    "powerMaxW": 10,
+    "notes": "Al massimo 10 W PEP all'uscita dello stadio finale; una sola antenna per tutto il contest, niente stack/bayed/slot; backfire o parabole fino a 2 m di diametro."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Finestra DX 50,100–50,130 MHz: solo QSO intercontinentali",
+    "when": {
+     "rel": "sameContinentAny"
+    }
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

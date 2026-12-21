@@ -1,0 +1,133 @@
+{
+ "id": "RSGBVHFNFD",
+ "name": "RSGB VHF National Field Day",
+ "cabrillo": "RSGB-VHF-NFD",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=VHFNFD",
+ "rulesVersion": "RSGB: regole VHF National Field Day (contest_rules.pl?year=2027&contest=VHFNFD, che a dicembre 2026 riporta ancora il testo «2026 Rules»; date 2027 dal calendario VHF 2027 https://www.rsgbcc.org/cgi-bin/readcal.pl?year=2027) e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "1° weekend di luglio; 2027: 3-4 luglio, 50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Field Day VHF della RSGB per gruppi in portatile. Orari per banda: 50 MHz sabato 14:00–22:00, 70 MHz domenica 08:00–14:00, 144, 432 MHz e 1,3 GHz da sabato 14:00 a domenica 14:00 UTC (il programma non controlla gli orari per banda). Tutta l'attrezzatura (antenne e ricoveri compresi) montata non più di 48 ore prima; solo ricoveri portatili; alimentazione da generatore sul posto, batterie, vento o sole. Partecipano soci RSGB o gruppi di soci e società affiliate (soci AFS non RSGB: dichiarazione di un responsabile della società nei commenti del log); premi solo per gruppi nelle Isole Britanniche (esclusa l'Irlanda), certificato al miglior straniero. Registrazione facoltativa ma consigliata (aiuta le stazioni del VHF Fixed Station Contest, che hanno 500 punti di bonus per ogni QSO con le stazioni NFD). Scambio su ogni banda: rapporto + progressivo da 001 su ogni banda + locatore a 6 caratteri. Punti: 1 per km in tutte le sezioni; classifica complessiva con la somma dei punteggi normalizzati delle bande (le 4 migliori in Open, Restricted e Mix & Match; tutte e 3 in Single Transmitter). Oltre alle bande scelte non si può operare su altre bande nemmeno per il talk-back (sezioni R, L, M, MS). Ispezioni del Contest Committee possibili in ogni momento. Trofei Surrey (O), Martlesham (R), Arthur Watts (L), G5BY (M), Tartan Trophy, Cockenzie Quaich e Scottish Trophy per le stazioni scozzesi. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole VHF NFD (https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=VHFNFD, testo «VHF National Field Day 2026 Rules»), calendario VHF 2027, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "O",
+    "label": "Open",
+    "operator": "MULTI-OP",
+    "notes": "Potenza della licenza standard; qualsiasi banda, contano i 4 migliori punteggi normalizzati."
+   },
+   {
+    "id": "R",
+    "label": "Restricted",
+    "operator": "MULTI-OP",
+    "powerMaxW": 100,
+    "notes": "Al massimo 100 W PEP al trasmettitore (50 W a 4 m); elemento attivo a non più di 10 m dal suolo; una sola antenna per banda (niente stack/bayed/collineari né commutazione; niente Yagi/Quad con alimentazione a slot; parabole/backfire fino a 2 m); fino a 5 bande, contano le 4 migliori."
+   },
+   {
+    "id": "L",
+    "label": "Low Power",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 25,
+    "notes": "Al massimo 25 W PEP al trasmettitore (10 W a 4 m); elemento attivo a non più di 10 m dal suolo; una sola antenna per banda; fino a 3 bande; a 2 m non più di 16 ore di attività con pause di almeno 1 ora."
+   },
+   {
+    "id": "M",
+    "label": "Mix and Match",
+    "operator": "MULTI-OP",
+    "notes": "Ogni banda in una sezione diversa (O, R o L) scelta alla registrazione; almeno una stazione (2 se 5 bande) in una sezione diversa dalle altre; fino a 5 bande, contano le 4 migliori; 2 m in Low Power al massimo 16 ore."
+   },
+   {
+    "id": "MS",
+    "label": "Single Transmitter",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Solo portatili; fino a 3 bande scelte alla registrazione, un solo segnale alla volta; potenza massima PEP: 100 W a 6 m, 50 W a 4 m, 100 W a 2 m, 50 W a 70 cm, 10 W a 23 cm; tutte le antenne su un solo palo, una per banda, niente stack/bayed, parabole/backfire fino a 2 m, elemento attivo a non più di 12 m dal suolo; contano tutti e 3 i punteggi normalizzati."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Finestra DX 50,100–50,130 MHz: solo QSO intercontinentali",
+    "when": {
+     "rel": "sameContinentAny"
+    }
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro 7 giorni dalla fine del contest sul portale RSGB (o con il sistema di log via web), un log per banda; formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

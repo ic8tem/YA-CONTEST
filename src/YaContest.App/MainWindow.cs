@@ -278,6 +278,7 @@ public sealed partial class MainWindow : Window
             Item("Disposizione pannelli…", () => _ = new LayoutDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RelayoutNow))),
             Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; ApplyScale(); }))),
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
+            Item("Panadapter SDRplay…", OpenPanadapter),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
@@ -424,6 +425,19 @@ public sealed partial class MainWindow : Window
     /// <summary>Ctrl+A (come QARTest): band map / cluster fa apparire o scomparire il riquadro.</summary>
     bool _bandmapHidden;
     GridLength? _bandmapColWidth;
+
+    PanadapterWindow? _panWin;
+
+    /// <summary>Panadapter SDRplay in una finestra a parte (si può mettere su un altro schermo).</summary>
+    void OpenPanadapter()
+    {
+        if (Services == null) return;
+        if (_panWin != null) { _panWin.Activate(); return; }
+        if (!Services.OpenPanadapter()) return;
+        _panWin = new PanadapterWindow(Services, this);
+        _panWin.Closed += (_, _) => _panWin = null;
+        _panWin.Show();
+    }
 
     void ToggleBandmap()
     {
@@ -703,6 +717,7 @@ public sealed partial class MainWindow : Window
         // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
         if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); }
         else _spots.RigMoved();
+        _panWin?.RigMoved();
     }
 
     void RefreshRadio()

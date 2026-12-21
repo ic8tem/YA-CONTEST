@@ -28,21 +28,41 @@ public sealed partial class AppServices
 
     public static bool SdrplayInstalled => Sdrplay.ApiInstalled();
 
+    // panadapter: spettro largo dall'IQ; il dispositivo si apre anche senza il decodificatore CW
+    IqSpectrum? _pan;
+    /// <summary>Una riga dello spettro del panadapter: dB per bin, centro dell'SDR (Hz, frequenza IF dell'SDR), campionamento.</summary>
+    public event Action<float[], double, double>? PanadapterRow;
+    public bool SdrRunning => _sdr != null;
+
+    /// <summary>Frequenza vera (kHz) di un punto dello spettro dell'SDR (Hz sulla IF dell'SDR).</summary>
+    public double SdrIfToRfKHz(double ifHz) => SdrXvtr.ToRf(ifHz) / 1000;
+
+    Sdrplay? OpenSdrDevice()
+    {
+        if (_sdr != null) return _sdr;
+        var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
+        _sdrCenterHz = ifHz + SdrSideOffsetHz;
+        var dev = new Sdrplay();
+        dev.Open(_sdrCenterHz, _s.SdrplayRate, Math.Clamp(_s.SdrplayGainReduction, 20, 59), Math.Clamp(_s.SdrplayLna, 0, 9), _s.SdrplayAgc);
+        dev.Samples += (i, q, n) => _pan?.Push(i, q, n, dev.SampleRate);
+        _sdr = dev;
+        return dev;
+    }
+
     void StartSdr(CwAudioDecoder? d)
     {
         if (!_s.SdrplayOn || d == null) return;
         if (_lanAudio != null && _s.SdrplayDiversity) { _w.Toast("SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete"); return; }
         try
         {
+            var dev = OpenSdrDevice()!;
             var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
-            _sdrCenterHz = ifHz + SdrSideOffsetHz;
-            var dev = new Sdrplay();
-            dev.Open(_sdrCenterHz, _s.SdrplayRate, Math.Clamp(_s.SdrplayGainReduction, 20, 59), Math.Clamp(_s.SdrplayLna, 0, 9), _s.SdrplayAgc);
             int rate = d.CaptureRate > 0 ? d.CaptureRate : 12000;
-            var ch = new IqCwChannel(dev.SampleRate, ifHz - _sdrCenterHz, _s.CwPitchHz, rate, Math.Clamp(_s.CwFilterHz, 200, 2400));
+            var ch = new IqCwChannel(dev.SampleRate, ifHz - dev.CenterHz, _s.CwPitchHz, rate, Math.Clamp(_s.CwFilterHz, 200, 2400));
             var div = _s.SdrplayDiversity ? new DiversityCombiner(rate, _s.CwPitchHz) : null;
             dev.Samples += (i, q, n) =>
             {
+                if (_sdrCh != ch) return;   // canale CW chiuso (il dispositivo può restare aperto per il panadapter)
                 var y = ch.Process(i, q, n);
                 if (div != null) div.PushB(y, y.Length);
                 else lock (_sdrOnly) { foreach (var v in y) _sdrOnly.Enqueue(v); while (_sdrOnly.Count > rate * 2) _sdrOnly.Dequeue(); }
@@ -50,7 +70,7 @@ public sealed partial class AppServices
             d.Combine = div != null
                 ? (x, n, r) => { div.PushA(x, n); return div.Pull(); }
                 : (x, n, r) => { lock (_sdrOnly) { var a = _sdrOnly.ToArray(); _sdrOnly.Clear(); return a; } };   // solo SDR
-            _sdr = dev; _sdrCh = ch; _div = div;
+            _sdrCh = ch; _div = div;
             _w.Toast($"SDRplay {dev.Serial}: {(div != null ? "diversity con la radio" : "ricezione CW dall'SDR")} · {dev.SampleRate / 1000:0} kS/s");
         }
         catch (Exception ex)
@@ -64,16 +84,79 @@ public sealed partial class AppServices
     void StopSdr()
     {
         if (_cwRx != null) _cwRx.Combine = null;
-        Safe(() => _sdr?.Dispose());
-        _sdr = null; _sdrCh = null; _div = null;
+        _sdrCh = null; _div = null;
         lock (_sdrOnly) _sdrOnly.Clear();
+        if (_pan != null) return;   // il panadapter è aperto: il dispositivo resta acceso
+        Safe(() => _sdr?.Dispose());
+        _sdr = null;
+    }
+
+    /// <summary>Apre il panadapter: accende l'SDR se non lo è già (anche fuori dal CW).</summary>
+    public bool OpenPanadapter()
+    {
+        bool fake = Environment.GetEnvironmentVariable("YA_FAKE_SDR") == "1";   // solo per i test senza RSP
+        if (!fake && !SdrplayInstalled) { _w.Toast("Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"); return false; }
+        if (!fake && !_s.SdrplayOn) { _w.Toast("Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio"); return false; }
+        try
+        {
+            if (_pan == null)
+            {
+                _pan = new IqSpectrum(4096, 12);
+                _pan.Row += r => { var d = _sdr; if (d != null) PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); else if (_fakeRate > 0) PanadapterRow?.Invoke(r, _fakeCenter, _fakeRate); };
+            }
+            if (fake) { StartFakeSdr(); return true; }
+            OpenSdrDevice();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Diagnostics.Write("SDRplay", ex);
+            _w.Toast("Panadapter: " + ErrorText.Of(ex));
+            _pan = null; return false;
+        }
+    }
+
+    double _fakeCenter, _fakeRate;
+    CancellationTokenSource? _fakeCts;
+
+    /// <summary>IQ simulato (rumore + qualche portante CW intorno alla frequenza della radio) per provare il panadapter senza RSP.</summary>
+    void StartFakeSdr()
+    {
+        _fakeCts?.Cancel(); _fakeCts = new CancellationTokenSource(); var ct = _fakeCts.Token;
+        _fakeRate = 192000; _fakeCenter = SdrXvtr.ToIf(_w.FreqKHz * 1000) + SdrSideOffsetHz;
+        double rf0 = _w.FreqKHz;
+        var tones = new[] { -30.0, -12.5, 0.0, 4.2, 18.0, 41.0 }.Select(k => SdrXvtr.ToIf((rf0 + k) * 1000) - _fakeCenter).ToArray();
+        _ = Task.Run(async () =>
+        {
+            var rnd = new Random(1); long n0 = 0; const int blk = 4096;
+            var i = new float[blk]; var q = new float[blk];
+            while (!ct.IsCancellationRequested)
+            {
+                for (int k = 0; k < blk; k++)
+                {
+                    double t = (n0 + k) / _fakeRate, re = (rnd.NextDouble() - 0.5) * 0.02, im = (rnd.NextDouble() - 0.5) * 0.02;
+                    foreach (var f in tones) { re += 0.01 * Math.Cos(2 * Math.PI * f * t); im += 0.01 * Math.Sin(2 * Math.PI * f * t); }
+                    i[k] = (float)re; q[k] = (float)im;
+                }
+                n0 += blk;
+                _pan?.Push(i, q, blk, _fakeRate);
+                await Task.Delay((int)(1000.0 * blk / _fakeRate), ct).ConfigureAwait(false);
+            }
+        }, ct);
+    }
+
+    public void ClosePanadapter()
+    {
+        _pan = null;
+        _fakeCts?.Cancel(); _fakeCts = null; _fakeRate = 0;
+        if (_sdrCh == null) { Safe(() => _sdr?.Dispose()); _sdr = null; }   // acceso solo per il panadapter
     }
 
     /// <summary>L'SDR segue la radio: si sposta il canale dentro la banda ricevuta e si ricentra solo quando serve.</summary>
     void SdrFollow()
     {
         var dev = _sdr; var ch = _sdrCh;
-        if (dev == null || ch == null) return;
+        if (dev == null) return;
         try
         {
             var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
@@ -87,7 +170,7 @@ public sealed partial class AppServices
                 if (dev.SetCenterHz(_sdrCenterHz)) off = -SdrSideOffsetHz;
                 else off = ifHz - dev.CenterHz;
             }
-            ch.Offset = off;
+            if (ch != null) ch.Offset = off;
         }
         catch (Exception ex) { Diagnostics.Write("SDRplay", ex); }
     }

@@ -636,6 +636,16 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 > NOTA: La diversity lavora con l'audio della radio dalla scheda audio. Con le radio in rete (audio LAN) si può usare l'SDR da solo.
 
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** apre una finestra a parte (si può spostare su un altro schermo) con lo spettro (sopra) e la cascata (sotto) di tutta la banda ricevuta dall'SDR (192 kHz di serie), anche fuori dal CW: se l'SDR non è già acceso, si accende per il panadapter.
+
+- la scala in alto è nella frequenza vera, anche con i transverter (della radio o dell'SDR);
+- la **linea arancione** è la frequenza della radio; sotto il mouse una linea tratteggiata dice la frequenza del punto;
+- **clic** su un segnale: la radio va su quella frequenza (con il transverter della radio, sulla IF giusta);
+- **rotella**: contrasto della cascata (gamma da 20 a 100 dB);
+- con **LO lock** acceso la finestra resta ferma mentre la radio si sposta dentro la banda ricevuta; si sposta solo quando la frequenza esce dai bordi.
+
+Chiudendo la finestra l'SDR si spegne, se non serve al CW.
+
 ### Transverter
 
 In **Impostazioni › Radio, keyer e audio… › Transverter**:

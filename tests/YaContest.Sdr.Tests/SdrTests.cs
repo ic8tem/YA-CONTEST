@@ -101,4 +101,21 @@ public class SdrTests
         Assert.True(bestTot > 50);
         Assert.True(best < bestTot / 10, $"{best}/{bestTot} blocchi di tono persi");
     }
+
+    [Fact]
+    public void Panadapter_tono_al_suo_posto()
+    {
+        // tono complesso a +24 kHz dal centro con 192 kS/s: il picco deve cadere nel bin di +24 kHz (destra del centro)
+        const double rate = 192000, f = 24000; const int n = 4096 * 8;
+        var i = new float[n]; var q = new float[n];
+        for (int k = 0; k < n; k++) { i[k] = (float)Math.Cos(2 * Math.PI * f * k / rate); q[k] = (float)Math.Sin(2 * Math.PI * f * k / rate); }
+        var sp = new IqSpectrum(4096, 12);
+        float[]? row = null; sp.Row += r => row = r;
+        sp.Push(i, q, n, rate);
+        Assert.NotNull(row);
+        int peak = Array.IndexOf(row!, row!.Max());
+        Assert.InRange(IqSpectrum.BinOffsetHz(peak, 4096, rate), f - 100, f + 100);
+        Assert.True(row!.Max() - row!.OrderBy(v => v).ElementAt(row!.Length / 2) > 40);   // picco ben sopra il fondo
+    }
 }
+

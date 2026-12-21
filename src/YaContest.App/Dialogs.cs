@@ -275,7 +275,8 @@ public sealed class RadioDialog : FormDialog
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
-    readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
+    readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn;
+    readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
     readonly CheckBox _rotAuto = new() { Content = "Gira da solo verso la stazione quando il suo locatore è noto" };
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -335,6 +336,12 @@ public sealed class RadioDialog : FormDialog
             "Abbreviazioni del CW per i numeri: si possono scrivere nel campo del progressivo ricevuto, il log registra le cifre.");
         _cwFilter = Row("Filtro CW della radio (Hz)", Num(s.CwFilterHz, 100, 3000), "Larghezza del filtro impostato sulla radio (es. 500): il decodificatore aggancia il segnale dentro questa banda e la cascata la mostra.");
         _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
+        _cwAutoCall = Row("Nominativo dal decodificatore", new CheckBox { IsChecked = s.CwDecoderAutoCall, Content = "in S&P il nominativo riconosciuto va da solo nel campo vuoto" },
+            "Il nominativo che chiama CQ/TEST (o ripetuto) viene evidenziato nel testo ricevuto e proposto sotto il campo («Dal decodificatore: W3RJ (CQ)») e nella band map come spot SKM. In RUN il campo non si tocca mai: basta un clic.");
+        _askOn = Row("Skimmer audio (banda passante del ricevitore)", new CheckBox { IsChecked = s.AudioSkimmerOn, Content = "decodifica insieme tutti i CW dentro il filtro della radio (~3 kHz)" },
+            "Oltre alla stazione sul pitch, i nominativi che chiamano CQ o TEST (o ripetuti) nell'audio della radio vanno nella band map come spot SKM alla loro frequenza vera. Per vederne di più conviene il filtro largo (2,4–3 kHz).");
+        _askCh = Row("Canali dello skimmer audio", Num(s.AudioSkimmerMaxChannels, 1, 16), "Segnali decodificati insieme, i più forti per primi.");
+        _askSnr = Row("SNR minimo dello skimmer audio (dB)", Num(s.AudioSkimmerMinSnrDb, 4, 30), "Un segnale si decodifica solo se supera il rumore di tanto (canale di circa 30 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.");
         Section("SDRplay in ricezione CW (facoltativo, come NBMODES)");
         var api = AppServices.SdrplayInstalled;
         _sdrOn = Row("Usa un RSP SDRplay", new CheckBox { IsChecked = s.SdrplayOn, IsEnabled = api || s.SdrplayOn, Content = api ? "l'SDR segue la frequenza della radio" : "API SDRplay non installata (si scarica dal sito di SDRplay)" },
@@ -464,6 +471,8 @@ public sealed class RadioDialog : FormDialog
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
         if (_s.RenderMode != oldRender && Owner is MainWindow mw) mw.Toast("Disegno " + (_s.RenderMode == "software" ? "software" : "automatico") + ": vale dal prossimo avvio");
         _s.CwDecoder = _cwDec.IsChecked == true; _s.CutNumbers = _cutNr.IsChecked == true; if (CwAudioDecoder.DeepAvailable) _s.CwDeep = _cwDeep.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
+        _s.CwDecoderAutoCall = _cwAutoCall.IsChecked == true; _s.AudioSkimmerOn = _askOn.IsChecked == true;
+        _s.AudioSkimmerMaxChannels = (int)(_askCh.Value ?? 8); _s.AudioSkimmerMinSnrDb = (double)(_askSnr.Value ?? 10);
         _s.SdrplayOn = _sdrOn.IsChecked == true; _s.SdrplayDiversity = _sdrDiv.IsChecked == true; _s.SdrplayAgc = _sdrAgc.IsChecked == true;
         _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);
         _s.PanWfRowsPerSec = (int)(_panSpeed.Value ?? 12); _s.PanAvg = (int)(_panAvg.Value ?? 3); _s.PanPalette = _panPal.SelectedItem as string ?? "classica"; _s.PanSpots = _panSpots.IsChecked == true; _s.PanSideList = _panSide.IsChecked == true; _s.PanFloorDb = (double)(_panFloor.Value ?? -100); _s.PanRangeDb = (double)(_panRange.Value ?? 50); _s.PanAutoFloor = _panAuto.IsChecked == true;

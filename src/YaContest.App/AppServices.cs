@@ -1403,6 +1403,7 @@ public sealed partial class AppServices : IDisposable
             _cwRx.AutoTrack = true;
             wf.SetRange(_s.CwPitchHz - half * 1.3 - 50, _s.CwPitchHz + half * 1.3 + 50);
             StartSdr(_cwRx);
+            StartAudioSkimmer(_cwRx);   // tutti i CW della banda passante, non solo quello al pitch
             var rx = _cwRx;
             rx.Receiver.SpectrumRow += (row, sec) => { wf.Add(row, sec); wf.DecodeHz = rx.DecodeHz; };
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
@@ -1433,6 +1434,8 @@ public sealed partial class AppServices : IDisposable
 
     void StopCwRx()
     {
+        StopAudioSkimmer();
+        _cwPick?.Reset(); _w.Digital.ClearMarkedCalls(); _w.ClearDecodedCall();
         StopSdr();
         if (_cwLanFeed != null) { LanAudioIn -= _cwLanFeed; _cwLanFeed = null; }
         _cwTimer?.Stop(); _cwTimer = null;
@@ -1445,8 +1448,13 @@ public sealed partial class AppServices : IDisposable
         string s;
         try { s = _cwRx.Poll(); }
         catch (Exception ex) { _w.Digital.SetStatus("CW: " + ex.Message); return; }
+        CheckCwQsy();
         // mentre si trasmette il decodificatore sente il proprio segnale: il suo testo non va mescolato all'eco
-        if (s.Length > 0 && _cw?.IsSending != true) _w.Digital.Append(s);
+        if (s.Length > 0 && _cw?.IsSending != true)
+        {
+            _w.Digital.Append(s);
+            try { OnCwDecodedText(s); } catch (Exception ex) { Diagnostics.Write("Nominativi dal CW", ex); }
+        }
     }
 
     string CwStatus()
@@ -2282,7 +2290,7 @@ public sealed partial class AppServices : IDisposable
         }
         if (_ticks % 5 == 0 && _cwRx != null)
         {
-            try { _w.Digital.SetStatus(CwStatus() + SdrStatus()); } catch { }
+            try { _w.Digital.SetStatus(CwStatus() + SdrStatus() + AudioSkimmerStatus); } catch { }
         }
         if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
     }

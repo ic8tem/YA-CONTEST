@@ -98,6 +98,12 @@ public sealed class Settings
     public int RttyWfContrast { get; set; } = 50;
     public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
     public int CwPitchHz { get; set; } = 600;
+    /// <summary>In S&amp;P il nominativo riconosciuto dal decodificatore CW va da solo nel campo vuoto (in RUN è solo proposto).</summary>
+    public bool CwDecoderAutoCall { get; set; } = true;
+    // skimmer audio: tutti i CW nella banda passante del ricevitore (~3 kHz) decodificati insieme, spot «SKM» anche in HF
+    public bool AudioSkimmerOn { get; set; } = true;
+    public int AudioSkimmerMaxChannels { get; set; } = 8;     // segnali decodificati insieme (1–16), i più forti
+    public double AudioSkimmerMinSnrDb { get; set; } = 10;    // dB sopra il rumore (canale di circa 30 Hz) per aprire un canale
     // SDRplay in ricezione per il CW (API SDRplay installata a parte): solo SDR oppure diversity con l'audio della radio
     public bool SdrplayOn { get; set; }
     public bool SdrplayDiversity { get; set; } = true;

@@ -97,7 +97,7 @@ public sealed partial class MainWindow
 
     // ------------------------------------------------------------------ controllo dello scambio
     ValueLists? _lists;
-    ValueLists Lists => _lists ??= LoadLists();
+    public ValueLists Lists => _lists ??= LoadLists();
 
     static ValueLists LoadLists()
     {
@@ -193,6 +193,9 @@ public sealed partial class MainWindow
                 if (v.Length == 0) continue;
                 switch (fields[i].Kind)
                 {
+                    case "iota" when Services != null:
+                        foreach (var w in Services.Iotas.Warnings(call, v, Services.ExpectedIota(call))) res.Add((i, "IOTA: " + w));
+                        break;
                     case "locator" or "locator4":
                         var known = Services?.KnownLocator(call);
                         if (known != null && known.Length >= 4 && v.Length >= 4)
@@ -229,6 +232,71 @@ public sealed partial class MainWindow
         }
         catch { }
         return res;
+    }
+
+    // ------------------------------------------------------------------ IOTA e moltiplicatore nell'altro modo
+    string _info1Base = "", _info2Base = "", _info2Res = "YaNew";
+
+    /// <summary>
+    /// Campo IOTA vuoto: si propone il riferimento atteso (log, call history, spot del cluster, paese DXCC con un solo gruppo).
+    /// Se il valore è ancora quello proposto e il nominativo cambia, si aggiorna; se l'operatore l'ha scritto, resta il suo.
+    /// </summary>
+    void PrefillIota(string call)
+    {
+        if (_session == null || Services == null) return;
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            if (fields[i].Kind != "iota") continue;
+            var tb = _exch[i];
+            var cur = tb.Text ?? "";
+            bool auto = _autoZone.TryGetValue(tb, out var prev) && prev == cur;
+            if (cur.Length > 0 && !auto) return;
+            var exp = Services.ExpectedIota(call)?.Ref ?? "";
+            _autoZone[tb] = exp;
+            if (cur != exp) tb.Text = exp;
+            return;
+        }
+    }
+
+    /// <summary>
+    /// Sotto il nominativo: "EU-013 · nome del gruppo" se il campo IOTA ha un riferimento, avvisi se il riferimento non torna
+    /// (non esiste, è di un altro paese, per quel nominativo ne risulta un altro) e il moltiplicatore che manca nell'altro modo
+    /// ("IOTA EU-005 lavorata in CW su 20 m, manca in SSB").
+    /// </summary>
+    void UpdateIotaInfo(string call)
+    {
+        if (_session == null || Services == null || call.Length < 3) return;
+        var warn = new List<string>();
+        string? desc = null;
+        try
+        {
+            var vals = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray();
+            var fields = _session.Engine.FieldsFor(call, vals);
+            int ii = fields.ToList().FindIndex(f => f.Kind == "iota");
+            if (ii >= 0 && ii < vals.Length)
+            {
+                var iotas = Services.Iotas;
+                desc = iotas.Describe(vals[ii]);
+                if (desc != null && !iotas.HasList) desc += " (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)";
+                warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
+            }
+            List<OtherModeMult> om;
+            lock (_session.Log) om = _session.Engine.OtherModeMults(Candidate(), _session.Log);
+            warn.AddRange(om.Select(o => o.Message));
+        }
+        catch (Exception ex) { Diagnostics.Write("IOTA", ex); }
+        _info1.Text = desc != null ? (_info1Base.Length > 0 ? _info1Base + " · " : "") + desc : _info1Base;
+        if (warn.Count > 0)
+        {
+            _info2.Text = "⚠ " + string.Join(" · ", warn) + "   " + _info2Base;
+            _info2.Res(TextBlock.ForegroundProperty, "YaMult");
+        }
+        else
+        {
+            _info2.Text = _info2Base;
+            _info2.Res(TextBlock.ForegroundProperty, _info2Res);
+        }
     }
 
     // ------------------------------------------------------------------ zone da cty.dat

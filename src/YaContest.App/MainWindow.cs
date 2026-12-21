@@ -342,7 +342,12 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Sub("Banche dati",
                 Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
-                Item("Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…", () => OpenFolder(AppServices.DataDir))),
+                Item("Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…", () => OpenFolder(AppServices.DataDir)),
+                new Separator(),
+                // elenco IOTA ufficiale: per uso personale non commerciale, lo scarica l'utente (non è incluso nel programma)
+                Item("Elenco IOTA: pagina Downloads di iota-world.org…", () => { try { _ = Launcher.LaunchUriAsync(new Uri(AppServices.IotaDownloadPage)); } catch { } Toast("Scarica groups.json e dxcc_matches_one_iota.json e mettili nella cartella delle banche dati"); }),
+                Item("Elenco IOTA: apri la cartella dove metterlo…", () => { OpenFolder(AppServices.DataDir); Toast($"Metti qui groups.json e dxcc_matches_one_iota.json (da iota-world.org, Downloads): {AppServices.DataDir}"); }),
+                Item("Ricarica le banche dati (anche l'elenco IOTA)", () => Services?.ReloadDatabases())),
             Item("Apri cartella messaggi vocali (a.wav … z.wav, 0.wav … 9.wav)…", () => OpenFolder(AppServices.VoiceDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
@@ -1160,19 +1165,8 @@ public sealed partial class MainWindow : Window
         if (ev.CqZone > 0) parts.Add($"zona CQ {ev.CqZone}");
         if (ev.DistanceKm is int km) parts.Add($"{km:N0} km");
         if (ev.Azimuth is int az) parts.Add($"{az}°");
-        _info1.Text = string.Join(" · ", parts);
-        _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
-        // come N1MM: verde se il nominativo vale due o più moltiplicatori diversi (es. paese e zona), rosso se ne vale uno
-        int mc = ev.IsDupe ? 0 : MultCount(ev);
-        var multColor = mc >= 2 ? "YaMult2" : mc == 1 ? "YaMult1" : null;
-        _info2.Res(TextBlock.ForegroundProperty, ev.IsDupe ? "YaDupe" : multColor ?? "YaNew");
-        _call.Res(TextBox.ForegroundProperty, multColor ?? "YaText");
-        if (ev.RuleWarnings.Count > 0)
-        {
-            // regolamento: QSO non ammesso o fuori segmento (si può registrare lo stesso)
-            _info2.Text = "⚠ " + string.Join(" · ", ev.RuleWarnings) + "   " + _info2.Text;
-            _info2.Res(TextBlock.ForegroundProperty, "YaMult");
-        }
+        _info1.Text = _info1Base = string.Join(" · ", parts);
+        ShowEvaluation(ev);
         _lastEv = ev;
         // rotazione automatica (Impostazioni › Radio › Rotore): dopo 1,2 s senza scrivere, verso il locatore noto
         if (_s.RotorAuto && Services?.HasRotor == true && ev.Azimuth is int azNow)
@@ -1187,6 +1181,8 @@ public sealed partial class MainWindow : Window
         var hist = Services?.HistoryFor(call);
         if (hist != null) PrefillFromHistory(hist);
         PrefillLocator(call);
+        PrefillIota(call);
+        UpdateIotaInfo(call);
         if (Services != null && _s.QrzLookup && call.Length >= 3)
         {
             // dopo una pausa di scrittura, per non chiedere a QRZ ogni lettera
@@ -1231,11 +1227,35 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    /// <summary>Seconda riga sotto i campi (doppio / nuovo moltiplicatore / punti, avvisi del regolamento) e colore del nominativo.</summary>
+    void ShowEvaluation(Evaluation ev)
+    {
+        _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
+        // come N1MM: verde se il nominativo vale due o più moltiplicatori diversi (es. paese e zona), rosso se ne vale uno
+        int mc = ev.IsDupe ? 0 : MultCount(ev);
+        var multColor = mc >= 2 ? "YaMult2" : mc == 1 ? "YaMult1" : null;
+        _info2Res = ev.IsDupe ? "YaDupe" : multColor ?? "YaNew";
+        _call.Res(TextBox.ForegroundProperty, multColor ?? "YaText");
+        if (ev.RuleWarnings.Count > 0)
+        {
+            // regolamento: QSO non ammesso o fuori segmento (si può registrare lo stesso)
+            _info2.Text = "⚠ " + string.Join(" · ", ev.RuleWarnings) + "   " + _info2.Text;
+            _info2Res = "YaMult";
+        }
+        _info2.Res(TextBlock.ForegroundProperty, _info2Res);
+        _info2Base = _info2.Text;
+    }
+
     void OnExchangeChanged()
     {
         if (_session == null || (_call.Text ?? "").Length < 3) return;
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
-        if (ev.DistanceKm is int km) _info1.Text = $"{ev.Country} · {km:N0} km · {ev.Azimuth}° · {ev.Points} punti";
+        // lo scambio può cambiare punti e moltiplicatori (IOTA, provincia, locatore...): si aggiorna la seconda riga
+        ShowEvaluation(ev);
+        _lastEv = ev;
+        SetBandStatus(ev);
+        if (ev.DistanceKm is int km) _info1.Text = _info1Base = $"{ev.Country} · {km:N0} km · {ev.Azimuth}° · {ev.Points} punti";
+        UpdateIotaInfo((_call.Text ?? "").Trim().ToUpperInvariant());
     }
 
     Evaluation? _lastEv;

@@ -211,7 +211,9 @@ public sealed partial class AppServices : IDisposable
                 }
             }
             _scp = scp;
+            LoadIota(notes);
             LoadHistoryForContest();
+            InvalidateSpotHints();
         }
         catch (Exception ex) { Diagnostics.Write("Banche dati", ex); }
         DataStatus = notes.Count == 0 ? "Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in " + DataDir + " oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)" : "Banche dati: " + string.Join(", ", notes);
@@ -2245,7 +2247,9 @@ public sealed partial class AppServices : IDisposable
     {
         Safe(() => _vhf?.SendHello());
         if (_s.MultiOpEnabled && _w.Session != null && _link?.Log != null) { StopLink(); StartLink(); }   // il log condiviso è per contest
-        _ = Task.Run(LoadHistoryForContest);
+        _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
+        InvalidateSpotHints();
+        CheckIotaForContest();
         UpdateScoreXml();
         UpdateRx(_w.CurrentMode);
         _w.SpotsPanel.Owner = _w;

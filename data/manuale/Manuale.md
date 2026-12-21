@@ -102,8 +102,11 @@ Dentro la cartella del profilo:
 | `CALL3*` | locatori dei nominativi (VHF) |
 | `*VHF*.csv` | locatori dei nominativi (VHF) |
 | `*EME*.txt` | locatori delle stazioni EME |
+| `groups.json`, `dxcc_matches_one_iota.json` | elenco ufficiale IOTA: nome del gruppo, controllo del riferimento, riferimento proposto (vedi sotto) |
 
-Le banche dati si leggono all'avvio, in sottofondo.
+Le banche dati si leggono all'avvio, in sottofondo; **Impostazioni › Banche dati › Ricarica le banche dati** le rilegge senza riavviare.
+
+**Elenco IOTA.** I file ufficiali di iota-world.org sono per uso personale non commerciale, quindi non sono nel pacchetto e il programma non li scarica da solo. Scaricali tu dalla pagina **Downloads** di iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…**): servono `groups.json` e `dxcc_matches_one_iota.json`. Mettili nella cartella `dati` (**Elenco IOTA: apri la cartella dove metterlo…**) e ricarica le banche dati. Se mancano, aprendo un contest con il campo IOTA compare una volta l'avviso con il rimedio; il programma funziona lo stesso, senza nomi dei gruppi e senza il controllo dei riferimenti.
 
 ## 3. La finestra principale
 
@@ -317,7 +320,18 @@ Poi ci sono gli **avvisi morbidi**, gli errori più frequenti nei controlli dei 
 - progressivo molto più alto di quelli ricevuti nelle ultime due ore (servono almeno 10 QSO);
 - in VHF, distanza oltre 1500 km.
 
+- IOTA: riferimento che non esiste nell'elenco, di un altro paese DXCC rispetto al nominativo, o diverso da quello che risulta per quel nominativo (dal log, dalla call history, da uno spot del cluster o dal paese).
+
 Al primo Invio compare l'avviso (in giallo, con «Invio di nuovo per registrare»); al secondo Invio il QSO si registra.
+
+### IOTA: gruppo e moltiplicatore nell'altro modo
+
+Nei contest con il campo IOTA (RSGB IOTA):
+
+- quando il campo ha un riferimento, nella prima riga sotto i campi compare **riferimento · nome del gruppo** (es. «EU-017 · Eolie (Aeolian) Islands»); serve l'elenco IOTA nella cartella `dati` (capitolo 2);
+- scritto il nominativo, il campo IOTA vuoto si compila da solo con il riferimento atteso: prima quello del log del contest, poi la call history, poi l'ultimo spot del cluster con il riferimento nel commento, infine il paese DXCC se coincide con un solo gruppo IOTA (es. G = EU-005). Se lo correggi, resta il tuo;
+- in giallo gli avvisi: riferimento inesistente, di un altro paese DXCC, diverso da quello atteso;
+- nei contest in cui lo stesso moltiplicatore conta per banda **e per modo** (IOTA: CW e SSB), se il riferimento è lavorato in un modo e non nell'altro compare per esempio «IOTA EU-005 lavorata in CW su 20 m, manca in SSB»: è il momento di chiedere un QSY in fonia, o di ricordarsene quando la stazione passa in SSB.
 
 ### Comandi nel campo nominativo
 
@@ -835,7 +849,9 @@ Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ulti
 - **Ctrl+A**: fa apparire o scomparire la band map (nella disposizione grande la colonna si chiude e il log si allarga);
 - in **Impostazioni › Rete…**, sezione **Band map**: l'**ordine** (frequenze crescenti o decrescenti dall'alto verso il basso) e gli **spazi liberi**: se la casella è attiva, le zone della banda lontane da ogni spot almeno 500 Hz (CW, RTTY, digitali) o 3,5 kHz (SSB, AM, FM) si colorano col colore scelto (di serie verde trasparente, #3338B000); i due valori si cambiano lì. Sono calcolati solo dagli spot ricevuti: uno spazio senza spot non è per forza libero in aria;
 
-- colori come in N1MM: in verde chi vale almeno due moltiplicatori diversi, in rosso chi ne vale uno, in azzurro i nuovi, in grigio barrati i doppi; lo stato si ricalcola sul log a ogni cambiamento;
+- colori come in N1MM: in verde chi vale almeno due moltiplicatori diversi, in rosso chi ne vale uno, in azzurro i nuovi, in grigio barrati i doppi; lo stato si ricalcola sul log a ogni cambiamento, per banda e per modo;
+- **il commento dello spot conta**: il programma ci legge i valori dello scambio che servono al contest aperto e li usa per dire se lo spot è un moltiplicatore. Riconosce i riferimenti IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), i locatori («JN61FW»; con due locatori nella forma «IO91<ES>JN70» vale il secondo, quello della stazione spottata), le zone CQ («Z14», «zone 14», «CQZ 14») e ITU («ITU 28»), i codici degli elenchi del contest (province, stati USA, province VE, sezioni…) quando nel commento ce n'è uno solo o c'è la parola chiave («PROV NA», «STATE IN», «DOK P03»). Le parole comuni che somigliano a codici (IN, OR, ME, NA, TO…) valgono solo dopo la parola chiave. Quello che uno spot ha detto resta noto per la stazione anche quando arriva uno spot dopo senza commento (es. dall'RBN); se il commento non dice nulla valgono il log, la call history, il paese (IOTA) e i locatori noti;
+- nei contest IOTA accanto al nominativo c'è il riferimento letto; se il moltiplicatore è già lavorato nel modo dello spot ma manca nell'altro modo sulla stessa banda compare **→SSB** (o **→CW**), e all'arrivo dello spot un breve messaggio in basso («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Vale per tutti i contest i cui moltiplicatori contano per modo;
 - gli spot di bande fuori dal contest non entrano; gli spot di modi fuori dal contest non si mostrano (il modo è quello dichiarato dallo spot, altrimenti si deduce dalla frequenza);
 - **clic** su uno spot: QSY, nominativo nel campo e passaggio in S&P, come N1MM;
 - **Ctrl+Su / Ctrl+Giù**: spot precedente o successivo sulla banda, saltando i doppi.
@@ -1057,8 +1073,8 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
-| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter SDRplay; Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES) |
-| Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`); Apri cartella messaggi vocali (`voce`) |
+| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES) |
+| Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati); Apri cartella messaggi vocali (`voce`) |
 | Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Controlla aggiornamenti del programma, Controllo automatico sì/no; file di diagnosi; Informazioni e crediti |
 
 ## 16. Tasti rapidi

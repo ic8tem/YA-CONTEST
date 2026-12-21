@@ -45,17 +45,18 @@ public class ScoringTests_Dach
         Assert.Equal(48, r.Score);
     }
 
-    [Fact] public void Darc10_OncePerContest()
+    [Fact] public void Darc10_OncePerMode2027()
     {
         var e = new ScoringEngine(Def("DARC10"), new StationInfo { Call = "IK8ABC" }, Cty);
         var r = e.Score(new[] {
             Q("DL1ABC", "10", Mode.CW, "599", "5", "C25"), Q("DK2XY", "10", Mode.SSB, "59", "7", "NM"),
             Q("DL1ABC", "10", Mode.SSB, "59", "8", "C25"), Q("F5ABC", "10", Mode.CW, "599", "12"),
             Q("DJ4BB", "10", Mode.CW, "599", "3", "C25") });
-        Assert.Equal(1, r.Dupes);
-        Assert.Equal(4, r.Points);
-        Assert.Equal(3, r.Mults);   // C25 + DL + F
-        Assert.Equal(12, r.Score);
+        // Ausschreibung 2027: una volta per modo, DOK e paesi per modo
+        Assert.Equal(0, r.Dupes);
+        Assert.Equal(5, r.Points);
+        Assert.Equal(5, r.Mults);   // CW: C25 DL F; SSB: C25 DL
+        Assert.Equal(25, r.Score);
     }
 
     [Fact] public void Xmas_DokAndPrefixPerBandMode()

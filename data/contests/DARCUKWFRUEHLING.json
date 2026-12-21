@@ -1,0 +1,135 @@
+{
+ "id": "DARCUKWFRUEHLING",
+ "name": "DARC UKW-Frühlingswettbewerb",
+ "cabrillo": "DARC-UKW-FRUEHLING",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007000/",
+ "rulesVersion": "DARC Ausschreibung 2027 UKW-Frühlingswettbewerb (https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007000/) · verificato il 2026-12-21 (log EDI: il nome Cabrillo non serve, quello indicato è solo un identificativo interno)",
+ "when": "un sabato di inizio aprile, 12:00–15:59 UTC (2026: 4 aprile; 2027: 3 aprile)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest UKW di 4 ore (12:00–15:59 UTC) di un sabato di aprile. Bande 145 e 435 MHz, 1,3–2,3–3,4–5,7–10–24–47–76–122–134–245 GHz e oltre 300 GHz (quest'ultima non prevista nel programma); ognuna è una classifica a sé. In classifica solo stazioni che operano dal territorio della Germania; la postazione può cambiare da una banda all'altra. Potenza d'uscita max 100 W. Modi SSB, CW, FM (oltre 300 GHz anche AM); crossmode ammesso; niente ripetitori attivi né EME. Una stazione una volta per banda. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore a 6 caratteri. Punti: 1 per km (metodo IARU); punteggio di banda = somma dei km, nessun moltiplicatore. Classi: Single Operator, Multi Operator, Trainee (DN1–DN8 e /T), Checklog. Cluster, skimmer e chat ammessi solo per combinare i QSO. Log EDI separato per banda sul DARC-Contest-Hub entro 7 giorni (2027: 10 aprile 23:59 UTC). Valgono le «Allgemeine Contestregeln des DARC».",
+ "rules": {
+  "source": "DARC Ausschreibung 2027 UKW-Frühlingswettbewerb https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007000/, più FAQ UKW DARC, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "DARC UKW-Frühlingswettbewerb: solo SSB, CW e FM"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "DARC UKW-Frühlingswettbewerb: AM ammesso solo oltre 300 GHz"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "Single",
+    "label": "Single Operator (max 100 W)",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 100,
+    "notes": "Solo stazioni che operano dalla Germania."
+   },
+   {
+    "id": "Multi",
+    "label": "Multi Operator (max 100 W)",
+    "operator": "MULTI-OP",
+    "powerMaxW": 100,
+    "notes": "Solo stazioni che operano dalla Germania; in MOpe1/MOpe2 i nominativi personali degli operatori."
+   },
+   {
+    "id": "Trainee",
+    "label": "Trainee (nominativi di formazione DN1–DN8 e /T)",
+    "powerMaxW": 100,
+    "notes": "La FAQ DARC sul formato EDI elenca per PSect solo Single, Multi e Checklog: il codice per questa classe non è indicato."
+   },
+   {
+    "id": "Checklog",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo (anche per le stazioni fuori dalla Germania)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~ukwlog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Un file EDI (REG1TEST) per banda sul DARC-Contest-Hub (Log Upload). Campi essenziali (FAQ UKW DARC): PCall, PWWLo, RCall, MOpe1/MOpe2, PBand («145 MHz», «2,3 GHz»…), PSect (Single, Multi, Checklog), PClub (DOK, NM per i non soci). 2027: entro il 10 aprile 23:59 UTC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

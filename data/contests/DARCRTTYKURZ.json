@@ -1,0 +1,183 @@
+{
+ "id": "DARCRTTYKURZ",
+ "name": "DARC RTTY-Kurzcontest",
+ "cabrillo": "DARC-RTTY-SHORT",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/rtty-kurz/rtty-rules/",
+ "rulesVersion": "Ausschreibung DARC RTTY-Kurzcontest 2027 · verificato il 2026-12-21 (nome Cabrillo non indicato dal regolamento: DARC-RTTY-SHORT è quello di DXLog, il DARC-Contest-Hub lo riscrive come «ShortRY»; DA VERIFICARE)",
+ "when": "secondo martedì del primo mese di ogni trimestre, 18:00–19:29 UTC (2027: 12 gennaio, 13 aprile, 13 luglio, 12 ottobre)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dok",
+   "source": "rcvd:dok",
+   "per": "band",
+   "label": "DOK",
+   "when": {
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Contest RTTY (45,45 baud) di 90 minuti, quattro volte l'anno (2° martedì di gennaio, aprile, luglio, ottobre, 18:00–19:29 UTC). Bande 80 e 40 m; ogni stazione una volta per banda. Scambio: tedeschi RST + DOK (in Stazione › Sezione; NM se non soci, non vale come moltiplicatore); fuori DL RST + progressivo da 001 (se il corrispondente non dà il numero si registra 000). 1 punto per QSO; moltiplicatori: ogni prefisso e ogni DOK una volta per banda. Punteggio = punti × moltiplicatori. Classi Single Operator Low Power (≤100 W) e QRP (≤5 W); Trainee (solo DL: DN1–DN8 e /T); classifiche separate DL e fuori DL. Log Cabrillo sul DARC-Contest-Hub entro 7 giorni. Classifica annuale = somma delle 4 gare. Valgono le «Allgemeine Contestregeln» DARC.",
+ "rules": {
+  "source": "DARC RTTY-Kurzcontest, Ausschreibung (termini 2027) https://www.darc.de/der-club/referate/conteste/rtty-kurz/rtty-rules/, più Allgemeine Contestregeln DARC, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM",
+      "PSK",
+      "FT8",
+      "FT4",
+      "DIGI"
+     ]
+    },
+    "reason": "DARC RTTY-Kurzcontest: solo RTTY 45,45 baud"
+   }
+  ],
+  "timing": {
+   "durationHours": 1.5
+  },
+  "categories": [
+   {
+    "id": "DL-SO-LP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "Classifica separata per le stazioni in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "DL-SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 5,
+    "notes": "Classifica separata per le stazioni in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "DL-TRAINEE",
+    "label": "Trainee (solo Germania: prefissi DN1–DN8 e stazioni /T)",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W) (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 100,
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W) (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "RTTY",
+    "powerMaxW": 5,
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Solo per il controllo dei log, senza punteggio (il regolamento non lo nomina: valgono le regole generali DARC)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~shortrylog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo. 2027: entro il 20 gennaio, 21 aprile, 21 luglio, 20 ottobre 23:59 UTC. Se il corrispondente non dà il numero, registrare 000."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "id": "DARCAUSBILDUNG",
+ "name": "DARC Ausbildungscontest (AC)",
+ "cabrillo": "AC",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ausbildungscontest/ac-ausschreibung/",
+ "rulesVersion": "Ausschreibung DARC Ausbildungscontest 2026 + calendario DARC Conteste 2027 · verificato il 2026-12-21 (nome Cabrillo non indicato dal regolamento: «AC» è quello che il DARC-Contest-Hub scrive nei log pubblicati, DA VERIFICARE; il regolamento ammette anche le impostazioni WAG del programma di log)",
+ "when": "un sabato di ottobre (lo stesso del WAG), 12:00–14:29 UTC (2026: 17 ottobre; 2027: 16 ottobre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  },
+  "TRAINEE": {
+   "callSuffixes": [
+    "/T"
+   ]
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "TRAINEE"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "district",
+   "source": "firstLetter:dok",
+   "per": "bandmode",
+   "label": "Distretto DOK",
+   "when": {
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "waeDxcc",
+   "per": "bandmode",
+   "label": "DXCC/WAE"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Contest di addestramento per principianti e nominativi di formazione, CW e SSB su 80 e 40 m, 2 ore e mezza (12:00–14:29 UTC). Vietati i tratti 80 m CW 3560–3800 e SSB 3650–3700 kHz, 40 m CW 7040–7200 e SSB 7080–7130 kHz (le stazioni DO non possono usare i 40 m). Ogni stazione una volta per banda in CW e una in SSB. Scambio: soci DARC/VFDB RS(T) + DOK (in Stazione › Sezione; niente DOK speciali), non soci in DL «NM», stazioni estere RS(T) + progressivo. Punti: 1 per QSO, 2 con una stazione con nominativo di formazione (DN) o licenza principianti (DO): il programma riconosce solo i nominativi /T, i QSO con DN1–DN8 e DO vanno contati a mano (il motore non ha un tipo stazione per prefisso del nominativo). Moltiplicatori per banda e modo: ogni distretto DARC (in genere la prima lettera del DOK; NM non vale) e ogni paese DXCC/WAE. Punteggio = punti × moltiplicatori. Classi assegnate dalla valutazione: Einsteiger (DN1–DN8, /T o licenza DO), Fortgeschrittene (le altre stazioni tedesche), stazioni estere; nel log indicare la potenza (Low, High, QRP), in classifica QRP (≤5 W) e Low (≤100 W) sono contrassegnate. Checklog graditi. Log Cabrillo sul DARC-Contest-Hub (2026: entro il 25 ottobre; il calendario 2027 indica il 24 ottobre 2027). Valgono le «Allgemeine DARC Contestregeln».",
+ "rules": {
+  "source": "DARC Ausbildungscontest, Ausschreibung 2026 https://www.darc.de/der-club/referate/conteste/ausbildungscontest/ac-ausschreibung/ (data 2027 dal calendario DARC Conteste 2027), più Allgemeine DARC Contestregeln, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM",
+      "RTTY",
+      "PSK",
+      "FT8",
+      "FT4",
+      "DIGI"
+     ]
+    },
+    "reason": "Ausbildungscontest: solo CW e SSB"
+   }
+  ],
+  "timing": {
+   "durationHours": 2.5
+  },
+  "categories": [
+   {
+    "id": "EINSTEIGER",
+    "label": "Einsteiger: nominativi di formazione DN1–DN8, /T o licenza DO (Germania)",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Classe assegnata automaticamente dalla valutazione; in CATEGORY indicare la potenza usata (Low power, High power o QRP). Le stazioni DO non possono usare i 40 m. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "FORTGESCHRITTENE",
+    "label": "Fortgeschrittene: tutte le altre stazioni tedesche",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Classe assegnata automaticamente; QRP (≤5 W) e Low Power (≤100 W) contrassegnati in classifica. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "AUSLAND",
+    "label": "Stazioni dall'estero",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Classe assegnata automaticamente; scambio RS(T) + progressivo. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Graditi."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3560,
+    "maxKHz": 3800,
+    "forbidden": true,
+    "reason": "Ausbildungscontest: tratto vietato per non disturbare chi non partecipa"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3650,
+    "maxKHz": 3700,
+    "forbidden": true,
+    "reason": "Ausbildungscontest: tratto vietato per non disturbare chi non partecipa"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7040,
+    "maxKHz": 7200,
+    "forbidden": true,
+    "reason": "Ausbildungscontest: tratto vietato per non disturbare chi non partecipa"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7080,
+    "maxKHz": 7130,
+    "forbidden": true,
+    "reason": "Ausbildungscontest: tratto vietato per non disturbare chi non partecipa"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~aclog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Cabrillo; in CATEGORY la potenza (Low power, High power, QRP). 2026: entro il 25 ottobre 23:59 UTC (il calendario 2026 diceva 31 ottobre); 2027: 24 ottobre 23:59 UTC secondo il calendario DARC. Graditi anche log con pochi QSO."
+  }
+ }
+}

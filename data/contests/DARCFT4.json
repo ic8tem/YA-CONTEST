@@ -1,0 +1,151 @@
+{
+ "id": "DARCFT4",
+ "name": "DARC FT4 Contest",
+ "cabrillo": "FT4",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ft4-contest/ft4-rules/",
+ "rulesVersion": "Ausschreibung DARC FT4-Contest (termini 2026) + calendario DARC Conteste 2027 (https://www.darc.de/der-club/referate/conteste/darc-conteste/darc-ct/) · verificato il 2026-12-21 (nome Cabrillo non indicato dal regolamento: «FT4» è quello che il DARC-Contest-Hub scrive nei log pubblicati, DA VERIFICARE)",
+ "when": "secondo martedì del secondo mese di ogni trimestre, 19:00–20:29 UTC (2027: 9 febbraio, 11 maggio, 10 agosto, 9 novembre)",
+ "modes": [
+  "FT4"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto (dB)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Contest FT4 di 90 minuti, quattro volte l'anno (2° martedì di febbraio, maggio, agosto, novembre, 19:00–20:29 UTC). Bande 80 m (3576, 3579 e 3582 kHz USB) e 40 m (7047,5 kHz USB). Ogni stazione una volta per banda. Scambio: rapporto in dB (quello vero, non 599) + quadrato del locatore a 4 caratteri (es. JN49). 1 punto per QSO; moltiplicatori: ogni prefisso una volta per banda. Punteggio = punti × moltiplicatori. Classi SOP LP (max 100 W) e SOP QRP (max 5 W), un solo apparato; Trainee (solo DL: DN1–DN8 e /T); classifiche separate DL e fuori DL. Vietato il modo Fox (DXpedition). Usare il nominativo semplice, senza /P, /QRP o nominativi speciali lunghi (altrimenti il CQ non porta il locatore). Log solo elettronico Cabrillo (modo DG) sul DARC-Contest-Hub entro 7 giorni; il DARC offre un convertitore web ADIF→Cabrillo. Conta per la classifica annuale FT4 (somma delle 4 gare). Valgono le «Allgemeine Contestregeln» DARC.",
+ "rules": {
+  "source": "DARC FT4-Contest, Ausschreibung https://www.darc.de/der-club/referate/conteste/ft4-contest/ft4-rules/ (termini 2026; date 2027 dal calendario DARC Conteste 2027), più Allgemeine Contestregeln DARC, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM",
+      "RTTY",
+      "PSK",
+      "FT8",
+      "DIGI"
+     ]
+    },
+    "reason": "DARC FT4-Contest: solo FT4"
+   }
+  ],
+  "timing": {
+   "durationHours": 1.5
+  },
+  "categories": [
+   {
+    "id": "DL-SO-LP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "FT4",
+    "powerMaxW": 100,
+    "notes": "Classifica separata per le stazioni in Germania. Un solo apparato; modo Fox non ammesso. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "DL-SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "FT4",
+    "powerMaxW": 5,
+    "notes": "Classifica separata per le stazioni in Germania. Un solo apparato; modo Fox non ammesso. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "DL-TRAINEE",
+    "label": "Trainee (solo Germania: prefissi DN1–DN8 e stazioni /T)",
+    "band": "ALL",
+    "mode": "FT4",
+    "notes": "Un solo apparato; modo Fox non ammesso. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W) (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "FT4",
+    "powerMaxW": 100,
+    "notes": "Un solo apparato; modo Fox non ammesso. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W) (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "FT4",
+    "powerMaxW": 5,
+    "notes": "Un solo apparato; modo Fox non ammesso. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Solo per il controllo dei log, senza punteggio (il regolamento non lo nomina: valgono le regole generali DARC)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~ft4log/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo (convertitore ADIF→Cabrillo sul sito DARC). Rapporti SNR reali e locatori a 4 caratteri nel Cabrillo. 2027: entro il 16 febbraio, 18 maggio, 17 agosto, 16 novembre 23:59 UTC (il calendario DARC indica per novembre «16.10.2027», evidente refuso)."
+  }
+ }
+}

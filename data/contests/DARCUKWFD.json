@@ -1,0 +1,114 @@
+{
+ "id": "DARCUKWFD",
+ "name": "DARC UKW-Winter-Fieldday e UKW-Sommer-Fieldday",
+ "cabrillo": "DARC-UKW-FD",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest0070/",
+ "rulesVersion": "DARC Ausschreibung 2027 UKW-Winter-Fieldday (https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest0070/) e UKW-Sommer-Fieldday (https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007004/) · verificato il 2026-12-21 (log EDI: il nome Cabrillo non serve, quello indicato è solo un identificativo interno)",
+ "when": "Winter: primo weekend di febbraio (2027: sab 6/2 23 cm 09:00–10:59 UTC, 13/9/6 cm 11:00–13:29; dom 7/2 70 cm 09:00–10:59, 2 m 11:00–12:59). Sommer: primo weekend completo di agosto (2027: sab 7/8 23 cm 07:00–09:29 UTC, 13/9/6 cm 09:30–12:29; dom 8/8 70 cm 07:00–09:29, 2 m 09:30–11:59)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Due fieldday UKW del DARC per stazioni portatili, con le stesse regole: Winter-Fieldday nel primo weekend di febbraio (in contemporanea con il Bayerischer Bergtag) e Sommer-Fieldday nel primo weekend completo di agosto. Ogni banda ha la sua sessione (orari 2027 nel campo «Quando»): sabato 1,3 GHz e poi 2,3/3,4/5,7 GHz, domenica 435 MHz e poi 145 MHz. In classifica solo stazioni che operano in portatile dal territorio della Germania, con il suffisso /p obbligatorio; la postazione può cambiare da una banda all'altra; i QSO con le stazioni fisse valgono (le fisse sono invitate a dare punti). Alimentazione non dalla rete pubblica; potenza d'uscita max 15 W. Modi SSB, CW, FM; crossmode ammesso; niente ripetitori attivi né EME. Una stazione una volta per banda. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore a 6 caratteri. Punti: 1 per km (metodo IARU); punteggio di banda = somma dei km, nessun moltiplicatore; ogni banda è una classifica. Classi: Single Operator, Trainee (DN1–DN8 e /T), Checklog. Cluster, skimmer e chat ammessi solo per combinare i QSO. Log EDI separato per banda sul DARC-Contest-Hub entro la domenica successiva alle 23:59 UTC (2027: 14/2 e 15/8). Valgono le «Allgemeine Contestregeln des DARC». Il programma non controlla le sessioni per banda né la potenza.",
+ "rules": {
+  "source": "DARC Ausschreibung 2027 UKW-Winter-Fieldday https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest0070/ e UKW-Sommer-Fieldday https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007004/, più FAQ UKW DARC, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK",
+      "AM"
+     ]
+    },
+    "reason": "DARC UKW-Fieldday: solo SSB, CW e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 29
+  },
+  "categories": [
+   {
+    "id": "Single",
+    "label": "Single Operator (portatile /p, max 15 W, senza rete elettrica)",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 15,
+    "notes": "Solo stazioni portatili dalla Germania con suffisso /p. Il Winter-Fieldday dura dal sabato 09:00 alla domenica 12:59 UTC, il Sommer-Fieldday dal sabato 07:00 alla domenica 11:59 UTC, ma ogni banda ha solo la sua sessione di 2–3 ore."
+   },
+   {
+    "id": "Trainee",
+    "label": "Trainee (nominativi di formazione DN1–DN8 e /T)",
+    "powerMaxW": 15,
+    "notes": "Stesse condizioni (portatile /p, 15 W, senza rete). La FAQ DARC sul formato EDI elenca per PSect solo Single, Multi e Checklog: il codice per questa classe non è indicato."
+   },
+   {
+    "id": "Checklog",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo (anche per le stazioni fisse)."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~ukwlog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Un file EDI (REG1TEST) per banda sul DARC-Contest-Hub (Log Upload). Campi essenziali (FAQ UKW DARC): PCall con /P, PWWLo, RCall, PBand («145 MHz», «1,3 GHz»…), PSect (Single o Checklog), PClub (DOK, NM per i non soci). 2027: Winter entro il 14 febbraio, Sommer entro il 15 agosto 23:59 UTC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

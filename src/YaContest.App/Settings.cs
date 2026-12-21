@@ -227,8 +227,13 @@ public sealed class Settings
     /// <summary>Versione delle impostazioni, per le conversioni una tantum.</summary>
     public int SettingsVersion { get; set; }
 
+    /// <summary>Vie d'invio dei QSO via UDP (HamConnect/N1MM, log di stazione in formato WSJT-X, ADIF semplice).</summary>
+    public List<YaContest.Core.Net.QsoRoute>? QsoRoutes { get; set; }
+
     void FillDefaults()
     {
+        // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
+        QsoRoutes ??= YaContest.Core.Net.QsoRoute.Defaults(N1mmUdp, N1mmUdpTarget);
         if (SettingsVersion < 2)
         {
             // 0.1.2: la ricezione da WSJT-X era accesa per default e occupava la porta 2237 anche a chi non la usa

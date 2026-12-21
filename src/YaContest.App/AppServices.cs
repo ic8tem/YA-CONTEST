@@ -66,6 +66,7 @@ public sealed partial class AppServices : IDisposable
     ClusterClient? _cluster;
     N1mmBroadcaster? _n1mm;
     VhfLinkServer? _vhf;
+    QsoRouter? _router;
     string _vhfBand = "", _vhfDx = "";
     WsjtxServer? _wsjtx;
     ScoreUploader? _upload;
@@ -146,6 +147,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _cluster?.Dispose()); _cluster = null;
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
         Safe(() => _vhf?.Dispose()); _vhf = null;
+        Safe(() => _router?.Dispose()); _router = null;
         Safe(() => _wsjtx?.Dispose()); _wsjtx = null;
         Safe(() => _upload?.Dispose()); _upload = null;
         Safe(() => _clCts?.Cancel()); _clCts = null; _clublog = null;
@@ -1532,6 +1534,9 @@ public sealed partial class AppServices : IDisposable
             }
             catch (Exception ex) { Diagnostics.Write("UDP N1MM", ex); }
         }
+        // vie d'invio dei QSO via UDP (HamConnect, log di stazione, altre istanze)
+        try { _router = new QsoRouter(_s.QsoRoutes ?? new()); if (_router.Count == 0) { _router.Dispose(); _router = null; } }
+        catch (Exception ex) { Diagnostics.Write("Vie d'invio QSO", ex); _router = null; }
         // modulo VHF (secondo eseguibile): collegamento locale
         if (_s.VhfLink)
         {
@@ -1550,7 +1555,7 @@ public sealed partial class AppServices : IDisposable
             {
                 var mc = System.Net.IPAddress.TryParse(_s.WsjtxMulticast.Trim(), out var g) ? g : null;
                 _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc);
-                _wsjtx.QsoLogged += m => Ui(() => LogFromWsjtx(m));
+                _wsjtx.QsoLogged += m => { if (m.Id != QsoRouter.ClientId) Ui(() => LogFromWsjtx(m)); };   // mai i propri QSO rimandati indietro
                 // con un client WSJT-X attivo le decodifiche si mostrano sempre (anche se la radio dice USB/DATA)
                 _wsjtx.Decoded += d => Ui(() => { _wsjtxSeen = DateTime.UtcNow; _w.Digital.Append($"\n{d.Snr,3} {d.DeltaFrequency,4} {d.Message}"); });
                 _wsjtx.Status += st => Ui(() =>
@@ -1814,8 +1819,18 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Multi-op QSO", ex); }
     }
 
-    public void OnQsoUpdated(Qso q) { try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); } }
-    public void OnQsoDeleted(long id) { try { _link?.PublishDelete(id); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); } }
+    public void OnQsoUpdated(Qso q)
+    {
+        try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
+        if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, _s.Station, ContestNameForUdp()));
+    }
+    public void OnQsoDeleted(Qso q)
+    {
+        try { _link?.PublishDelete(q.Id); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
+        if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, _s.Station, ContestNameForUdp()));
+    }
+
+    string ContestNameForUdp() => _w.Session == null ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
     public void SendChat(string text) => _link?.SendChat(text);
 
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
@@ -2015,12 +2030,13 @@ public sealed partial class AppServices : IDisposable
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
+        // i QSO via UDP passano dalle vie d'invio (il messaggio N1MM del QSO compreso: niente doppioni)
         try
         {
-            if (_n1mm != null && _w.Session != null)
-                _n1mm.SendContact(N1mmContact.FromQso(q, _s.Station.Call, _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id));
+            if (_router != null && _w.Session != null)
+                _router.Logged(q, _s.Station, ContestNameForUdp(), new YaContest.Core.Export.AdifOptions { ContestId = ContestNameForUdp(), ProgramVersion = Version });
         }
-        catch (Exception ex) { Diagnostics.Write("UDP contatto", ex); }
+        catch (Exception ex) { Diagnostics.Write("Vie d'invio QSO", ex); }
         UpdateScoreXml();
     }
 

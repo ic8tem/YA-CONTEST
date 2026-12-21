@@ -83,6 +83,8 @@ public sealed class Qtc
 /// <summary>Dati della propria stazione.</summary>
 public sealed class StationInfo
 {
+    /// <summary>Copia superficiale (es. per mandare un QSO con il nominativo di una stazione speciale).</summary>
+    public StationInfo Copy() => (StationInfo)MemberwiseClone();
     public string Call { get; set; } = "";
     public string Locator { get; set; } = "";
     public int CqZone { get; set; }

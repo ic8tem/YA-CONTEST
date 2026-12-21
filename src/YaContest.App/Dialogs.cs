@@ -8,6 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using YaContest.Core.Contest;
 using YaContest.Core.Model;
+using YaContest.Core.Net;
 using YaContest.Radio.Audio;
 using Avalonia.Threading;
 
@@ -330,6 +331,44 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _cluster2;
     readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
+    readonly List<QsoRoute> _routes = new();
+    readonly StackPanel _routePanel;
+    void FillRoutes()
+    {
+        _routePanel.Children.Clear();
+        foreach (var r in _routes.ToList())
+        {
+            var on = new CheckBox { IsChecked = r.Enabled, VerticalAlignment = VerticalAlignment.Center };
+            var name = new TextBox { Text = r.Name, Width = 230, Watermark = "Nome" };
+            var fmt = new ComboBox { ItemsSource = RouteFormats.Select(f => f.Label).ToList(), SelectedIndex = Math.Max(0, Array.FindIndex(RouteFormats, f => f.Key == r.Format)), Width = 150 };
+            var target = new TextBox { Text = r.Target, Width = 205, Watermark = "host:porta (più destinazioni con ;)" };
+            var call = new TextBox { Text = r.StationCall, Width = 140, Watermark = "nominativo di stazione" };
+            ToolTip.SetTip(call, "Nominativo di stazione per questa via (es. stazione speciale di un Award); vuoto = il tuo");
+            var del = new Button { Content = "✕" };
+            on.IsCheckedChanged += (_, _) => r.Enabled = on.IsChecked == true;
+            name.TextChanged += (_, _) => r.Name = name.Text ?? "";
+            fmt.SelectionChanged += (_, _) => { if (fmt.SelectedIndex >= 0) r.Format = RouteFormats[fmt.SelectedIndex].Key; };
+            target.TextChanged += (_, _) => r.Target = (target.Text ?? "").Trim();
+            call.TextChanged += (_, _) => r.StationCall = (call.Text ?? "").Trim().ToUpperInvariant();
+            del.Click += (_, _) => { _routes.Remove(r); FillRoutes(); };
+            // due righe: il riquadro delle impostazioni è stretto
+            _routePanel.Children.Add(new Border
+            {
+                BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = new SolidColorBrush(Color.FromArgb(60, 128, 128, 128)), Padding = new Thickness(0, 2, 0, 6),
+                Child = new StackPanel
+                {
+                    Spacing = 4,
+                    Children =
+                    {
+                        new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { on, name, fmt } },
+                        new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(28, 0, 0, 0), Children = { target, call, del } },
+                    }
+                }
+            });
+        }
+    }
+
+    static readonly (string Key, string Label)[] RouteFormats = { ("n1mm", "N1MM (XML)"), ("wsjtx", "WSJT-X ADIF"), ("adif", "ADIF") };
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
@@ -349,12 +388,22 @@ public sealed class NetworkDialog : FormDialog
         _cluster2 = Row("Indirizzo tuo n. 2", Tb(s.ClusterCustom2), "host:porta.");
         _auto = Row("Connetti all'avvio", new CheckBox { IsChecked = s.ClusterAutoConnect });
         Section("Altri programmi");
-        _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "contactinfo, RadioInfo, spot" });
+        _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)" });
         _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap).");
         _vhfLink = Row("Collegamento modulo VHF", new CheckBox { IsChecked = s.VhfLink, Content = "YA-CONTEST-VHF (chat ON4KST, aircraft scatter)" }, "Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.");
         _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
         _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
         _wmc = Row("Indirizzo multicast", Tb(s.WsjtxMulticast), "Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.");
+        Section("Vie d'invio dei QSO (UDP)");
+        _routes = (s.QsoRoutes ?? new()).Select(r => new QsoRoute { Name = r.Name, Enabled = r.Enabled, Format = r.Format, Target = r.Target, StationCall = r.StationCall }).ToList();
+        _routePanel = new StackPanel { Spacing = 4 };
+        var addRoute = new Button { Content = "Aggiungi una via" };
+        addRoute.Click += (_, _) => { _routes.Add(new QsoRoute { Name = "Altro log", Enabled = true, Format = "wsjtx", Target = "127.0.0.1:2238" }); FillRoutes(); };
+        Row("Vie", new StackPanel { Spacing = 6, Children = { _routePanel, addRoute } },
+            "Ogni QSO registrato parte su tutte le vie accese. N1MM: HamConnect di HamAward (127.0.0.1:12060) e programmi come N1MM, con correzioni e cancellazioni. " +
+            "WSJT-X ADIF: log di stazione che ricevono da WSJT-X (es. 127.0.0.1:2237). ADIF: testo ADIF di un QSO. Nominativo di stazione: per un Award (stazione speciale); vuoto = il tuo. " +
+            "Non mandare alla stessa porta su cui YA-CONTEST riceve da WSJT-X.");
+        FillRoutes();
         Section("Punteggio online");
         _upload = Row("Invia il punteggio", new CheckBox { IsChecked = s.ScoreUpload });
         _mins = Row("Ogni (minuti)", Num(s.ScoreUploadMinutes, 2, 60));
@@ -399,7 +448,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.N1mmUdpTarget = _udp.Text ?? "";
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? "";
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();

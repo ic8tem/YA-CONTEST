@@ -763,7 +763,19 @@ Tutto in **Impostazioni › Rete…**; con OK i collegamenti ripartono.
 
 ### Altri programmi (UDP)
 
-**Messaggi UDP come N1MM** (di serie acceso, verso 127.0.0.1:12060): contactinfo a ogni QSO, RadioInfo ogni secondo, spot. Servono a programmi come HamContestMap, rotori e statistiche.
+**Messaggi UDP come N1MM** (verso 127.0.0.1:12060): RadioInfo ogni secondo e spot, per programmi come HamContestMap, rotori e statistiche. I QSO partono dalle vie d'invio.
+
+**Vie d'invio dei QSO**: ogni QSO registrato parte su tutte le vie accese, quante se ne vogliono, ciascuna con il suo formato, indirizzo e porta (più destinazioni con «;»):
+
+| Formato | Per | Note |
+|---|---|---|
+| N1MM (XML) | HamConnect di HamAward (127.0.0.1:12060), N1MM e programmi che lo leggono | anche le correzioni e le cancellazioni dei QSO |
+| WSJT-X ADIF | log di stazione che ricevono i QSO da WSJT-X (es. Log4OM sulla 2237), altre istanze di log | come il messaggio «Logged ADIF» di WSJT-X |
+| ADIF | log che accettano un QSO in ADIF via UDP | testo ADIF puro |
+
+Il **nominativo di stazione** di una via sostituisce il tuo in quella via: serve per un Award su HamAward, che vuole il nominativo della stazione speciale. Di serie ci sono due vie: HamConnect/N1MM e il log di stazione sulla 2237 (spenta).
+
+> ATTENZIONE: Non mandare una via alla stessa porta su cui YA-CONTEST riceve da WSJT-X: due programmi sulla stessa macchina non possono ascoltare la stessa porta (salvo multicast). I QSO di YA-CONTEST che tornano indietro vengono comunque ignorati.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (di serie spento, porta 2237): le decodifiche compaiono nel Testo ricevuto, i QSO registrati da WSJT-X entrano da soli nel log («Registrato da …»), con il locatore decodificato se lo scambio non lo contiene; lo stesso QSO arrivato due volte si scarta. Il modo segue WSJT-X. Se la porta è già usata da un altro programma (JTAlert, GridTracker, un altro logger) usa l'**Indirizzo multicast** 224.0.0.1, lo stesso in WSJT-X (Impostazioni › Reporting › UDP Server): così ricevono tutti.
 

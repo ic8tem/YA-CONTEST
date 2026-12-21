@@ -1140,7 +1140,7 @@ public sealed partial class MainWindow : Window
 
     void DeleteSelected()
     {
-        if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q.Id); }
+        if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q); }
     }
 
 

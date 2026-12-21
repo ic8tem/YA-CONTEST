@@ -35,6 +35,63 @@ public sealed class MultWindow : Window
         Fill();
     }
 
+    /// <summary>
+    /// Riepilogo di un tipo di moltiplicatore: quanti lavorati su quanti possibili e quali mancano, quando l'insieme è noto
+    /// (elenchi del contest: province, stati USA, sezioni…; zone CQ/ITU; IOTA per continente dall'elenco ufficiale).
+    /// </summary>
+    void Summary(ContestSession s, YaContest.Core.Contest.MultRule rule, IEnumerable<string> workedVals)
+    {
+        var worked = new HashSet<string>(workedVals, StringComparer.OrdinalIgnoreCase);
+        List<(string Code, string Name)>? all = null; string? iotaField = null;
+        if (rule.Source == "cqzone") all = Enumerable.Range(1, 40).Select(n => (n.ToString(), "")).ToList();
+        else if (rule.Source == "ituzone") all = Enumerable.Range(1, 90).Select(n => (n.ToString(), "")).ToList();
+        else if (rule.Source.StartsWith("rcvd:"))
+        {
+            var fid = rule.Source[5..];
+            var f = s.Def.Rcvd.Values.SelectMany(l => l).FirstOrDefault(x => x.Id == fid);
+            if (f?.Kind == "iota") iotaField = fid;
+            else if (f?.List is { } ln && _w.Lists.Has(ln))
+                all = _w.Lists.Codes(ln).Select(c => (c, _w.Lists.Name(ln, c))).ToList();
+            else if (f?.Kind is "state" && UsStateMap.Map != null)
+                all = UsStateMap.Map.States.Select(x => (x.Code, x.Name)).ToList();
+        }
+        if (iotaField != null)
+        {
+            var db = _w.Services?.IotaDb;
+            if (db == null) { _body.Children.Add(Ui.Text("Riepilogo per continente: manca l'elenco IOTA (Impostazioni › Banche dati).", 12, false, "YaMuted")); return; }
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("70,110,110,*") };
+            int r = 0;
+            void Row(string a, string b, string c, string d, bool head = false)
+            {
+                grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                var cells = new[] { a, b, c, d };
+                for (int i = 0; i < 4; i++) { var tb = Ui.Text(cells[i], 12, head, head ? "YaMuted" : "YaText", !head); tb.Margin = new Thickness(2, 1); Grid.SetRow(tb, r); Grid.SetColumn(tb, i); grid.Children.Add(tb); }
+                r++;
+            }
+            Row("Cont.", "Lavorati", "Gruppi", "% lavorati", true);
+            foreach (var cont in new[] { "EU", "AF", "AS", "NA", "OC", "SA", "AN" })
+            {
+                var groups = db.Groups.Where(gq => gq.Ref.StartsWith(cont + "-")).ToList();
+                int w = groups.Count(gq => worked.Contains(gq.Ref));
+                Row(cont, w.ToString(), groups.Count.ToString(), groups.Count == 0 ? "" : $"{100.0 * w / groups.Count:0.0} %");
+            }
+            _body.Children.Add(grid);
+            return;
+        }
+        if (all == null || all.Count == 0) return;
+        var missing = all.Where(x => !worked.Contains(x.Code)).ToList();
+        _body.Children.Add(Ui.Text($"Lavorati {all.Count - missing.Count} su {all.Count}; mancano {missing.Count}", 12, true, "YaText"));
+        if (missing.Count == 0 || missing.Count > 400) return;
+        var wp = new WrapPanel();
+        foreach (var (code, name) in missing)
+        {
+            var tb = Ui.Text(code, 12, false, "YaMuted", true); tb.Margin = new Thickness(0, 0, 10, 2);
+            if (name.Length > 0) ToolTip.SetTip(tb, name);
+            wp.Children.Add(tb);
+        }
+        _body.Children.Add(wp);
+    }
+
     static string ModeCol(Mode m) => m switch { Mode.CW => "CW", Mode.SSB or Mode.FM or Mode.AM => "SSB", _ => "DIG" };
 
     public void Fill()
@@ -64,6 +121,7 @@ public sealed class MultWindow : Window
             if (!table.TryGetValue(rule.Id, out var t) || t.Vals.Count == 0)
             {
                 _body.Children.Add(Ui.Text($"{label}: nessuno ancora", 13, true, "YaMult"));
+                Summary(s, rule, Array.Empty<string>());
                 continue;
             }
             var vals = t.Vals.Where(kv => f.Length == 0 || kv.Key.Contains(f, StringComparison.OrdinalIgnoreCase)).OrderBy(kv => int.TryParse(kv.Key, out var n) ? n : int.MaxValue).ThenBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).ToList();
@@ -95,6 +153,7 @@ public sealed class MultWindow : Window
             for (int i = 0; i < bands.Count; i++) Cell(row, 1 + i, t.Vals.Count(kv => kv.Value.B.Contains(bands[i])).ToString(), true);
             for (int i = 0; i < modes.Count; i++) Cell(row, 2 + bands.Count + i, t.Vals.Count(kv => kv.Value.M.Contains(modes[i])).ToString(), true);
             _body.Children.Add(g);
+            Summary(s, rule, t.Vals.Keys);
             _ = cols;
         }
     }

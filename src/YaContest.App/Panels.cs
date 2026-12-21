@@ -706,7 +706,7 @@ public sealed class QtcPanel : UserControl
 public sealed class MapPanel : UserControl
 {
     readonly MapCanvas _canvas = new();
-    readonly ComboBox _kind = new() { FontSize = 11, ItemsSource = new[] { "Locatori (VHF)", "Zone CQ", "Zone ITU", "Stati USA" }, SelectedIndex = 0 };
+    readonly ComboBox _kind = new() { FontSize = 11, ItemsSource = new[] { "Locatori (VHF)", "Zone CQ", "Zone ITU", "Stati USA", "Isole IOTA" }, SelectedIndex = 0 };
     readonly CheckBox _labels = new() { Content = "Etichette", FontSize = 11, IsChecked = true }, _borders = new() { Content = "Confini", FontSize = 11, IsChecked = true };
     Settings? _s;
     public MapPanel()
@@ -734,7 +734,7 @@ public sealed class MapPanel : UserControl
     public void SetCurrent(int cqZone, int ituZone) { if (_canvas.CurCq == cqZone && _canvas.CurItu == ituZone) return; _canvas.CurCq = cqZone; _canvas.CurItu = ituZone; _canvas.InvalidateVisual(); }
 }
 
-public enum MapKind { Locators, CqZones, ItuZones, UsStates }
+public enum MapKind { Locators, CqZones, ItuZones, UsStates, IotaIslands }
 
 /// <summary>I 50 stati USA (Natural Earth 1:50m admin-1, pubblico dominio; Alaska e Hawaii nel riquadro in basso).</summary>
 public sealed class UsStateMap
@@ -903,6 +903,7 @@ public sealed class MapCanvas : Control
     public override void Render(DrawingContext ctx)
     {
         if (Kind == MapKind.UsStates) { RenderUsStates(ctx); return; }
+        if (Kind == MapKind.IotaIslands) { RenderIota(ctx); return; }
         if (Kind != MapKind.Locators) { RenderZones(ctx); return; }
         var b = Bounds;
         ctx.FillRectangle(Themes.Brush("YaMapBg"), new Rect(b.Size));
@@ -1011,6 +1012,55 @@ public sealed class MapCanvas : Control
     /// <summary>Planisfero con le zone CQ o ITU: zone lavorate colorate, zona del nominativo in corso evidenziata.</summary>
     /// <summary>Stati USA: quelli lavorati in verde, quello del nominativo in inserimento in giallo (dallo scambio ricevuto).</summary>
     public string CurState { get; set; } = "";
+
+    /// <summary>Elenco IOTA ufficiale (se caricato dall'utente): lo fornisce la finestra principale.</summary>
+    public static Func<YaContest.Core.Data.Iota?>? IotaProvider { get; set; }
+
+    /// <summary>Planisfero con i gruppi IOTA: lavorati in evidenza, gli altri come puntini; conto per continente.</summary>
+    void RenderIota(DrawingContext ctx)
+    {
+        var b = Bounds;
+        ctx.FillRectangle(Themes.Brush("YaMapBg"), new Rect(b.Size));
+        var db = IotaProvider?.Invoke();
+        if (db == null) { DrawText(ctx, "Manca l'elenco IOTA (groups.json): Impostazioni › Banche dati", new Point(12, 12), 12, Themes.Brush("YaMapTextStrong")); return; }
+        double latTop = 85, latBot = -70, w = b.Width, h = b.Height;
+        double k = Math.Min(w / 360, h / (latTop - latBot));
+        double ox = (w - 360 * k) / 2, oy = (h - (latTop - latBot) * k) / 2;
+        Point P(double lon, double lat) => new(ox + (lon + 180) * k, oy + (latTop - Math.Clamp(lat, latBot, latTop)) * k);
+        if (ShowBorders && BorderMap.Map is { } bm)
+        {
+            var coast = new Pen(Themes.Brush("YaMapLine"), 0.7);
+            foreach (var ln in bm.Lines.Where(l => l.Coast))
+            {
+                var geo = new StreamGeometry();
+                using (var g = geo.Open())
+                {
+                    g.BeginFigure(P(ln.Pts[0], ln.Pts[1]), false);
+                    for (int i = 2; i + 1 < ln.Pts.Length; i += 2)
+                    {
+                        if (Math.Abs(ln.Pts[i] - ln.Pts[i - 2]) > 180) { g.EndFigure(false); g.BeginFigure(P(ln.Pts[i], ln.Pts[i + 1]), false); continue; }
+                        g.LineTo(P(ln.Pts[i], ln.Pts[i + 1]));
+                    }
+                }
+                ctx.DrawGeometry(null, coast, geo);
+            }
+        }
+        var worked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in Log.Where(q => !q.IsDupe))
+            foreach (var x in q.RcvdExch)
+                if (YaContest.Core.Data.Iota.Normalize(x) is { } r) worked.Add(r);
+        var dim = Themes.Brush("YaMapText");
+        var hot = Themes.Brush("YaMult");
+        foreach (var g in db.Groups)
+        {
+            var c = P((g.LonMin + g.LonMax) / 2, (g.LatMin + g.LatMax) / 2);
+            if (worked.Contains(g.Ref)) ctx.DrawEllipse(hot, null, c, 4, 4);
+            else ctx.DrawEllipse(dim, null, c, 1.2, 1.2);
+        }
+        var parts = new[] { "EU", "AF", "AS", "NA", "OC", "SA", "AN" }
+            .Select(cn => $"{cn} {worked.Count(r => r.StartsWith(cn + "-"))}/{db.Groups.Count(g => g.Ref.StartsWith(cn + "-"))}");
+        DrawText(ctx, $"Gruppi IOTA lavorati: {worked.Count} · " + string.Join("  ", parts), new Point(8, b.Height - 20), 12, hot);
+    }
 
     void RenderUsStates(DrawingContext ctx)
     {

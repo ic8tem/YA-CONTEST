@@ -92,6 +92,7 @@ public sealed partial class MainWindow : Window
     {
         _s = s;
         _map.Bind(s);
+        MapCanvas.IotaProvider = () => Services?.IotaDb;
         ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? (s.Language ?? "it") : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
         Title = "YA-CONTEST";

@@ -1,0 +1,134 @@
+{
+ "id": "MARCONIVHF",
+ "name": "Marconi Memorial Contest VHF 144 MHz CW",
+ "cabrillo": "MARCONI-VHF",
+ "sponsor": "ARI (Marconi Plate offerta da ARI Bologna)",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8507-53d-marconi-memorial-contest-vhf.html",
+ "rulesVersion": "53° Marconi Memorial Contest VHF 2025 (PDF https://www.ari.it/images/stories/VHF2025/regolmmc2025-ita.pdf) · verificato il 2026-12-21; il regolamento 2026 (54ª edizione) non è pubblicato sul sito ARI",
+ "when": "primo fine settimana completo di novembre, sabato 14:00 – domenica 14:00 UTC",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Solo CW (A1A) a 144 MHz, band plan IARU R1. Scambio RST + progressivo da 001 + locatore completo (599023 JN54QL). Ogni stazione una sola volta; i doppi vanno segnalati e valgono zero. 1 punto/km (formula non indicata: qui come i Trofei ARI, metodo 'ari'); punteggio finale da indicare nel log. Niente ripetitori né EME. Un solo trasmettitore in banda alla volta; tutta la stazione entro 500 m di diametro, stessa località per tutto il contest; stazioni remote ammesse (locatore del trasmettitore), un operatore una sola stazione. Errori nel nominativo o nei dati: tolto il QRB di quel QSO; QSO incompleti o con orario sbagliato di oltre 10 minuti annullati. Per la classifica italiana valgono anche le regole dei Trofei ARI (es. non validi i QSO con italiani /P o /M).",
+ "rules": {
+  "source": "Regolamento 53° Marconi Memorial Contest VHF 2025, https://www.ari.it/contest-vhf-up/trofei-ari/8507-53d-marconi-memorial-contest-vhf.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "PH",
+      "DIG"
+     ]
+    },
+    "reason": "Marconi Memorial VHF: solo CW (A1A)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "01",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Senza alcuna assistenza al PC o alla radio."
+   },
+   {
+    "id": "02",
+    "label": "Multi operatore",
+    "operator": "MULTI-OP",
+    "band": "2M",
+    "mode": "CW"
+   },
+   {
+    "id": "59",
+    "label": "6 ore (singolo o multi)",
+    "band": "2M",
+    "mode": "CW",
+    "maxOperatingHours": 6,
+    "notes": "Sei ore consecutive dal primo QSO; si può continuare ma si dichiara solo il punteggio delle prime sei ore. Per la classifica IARU indicare se singolo o multi e il punteggio su tutte le ore."
+   },
+   {
+    "id": "MS",
+    "label": "Multi operatore singolo sistema d'antenna",
+    "operator": "MULTI-OP",
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Una sola antenna o un gruppo di antenne orientate nella stessa direzione, per trasmettere e ricevere."
+   },
+   {
+    "id": "LP",
+    "label": "Singolo operatore Low Power singolo sistema",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "2M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Massimo 100 W PEP per tutto il contest, un solo sistema d'antenna."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Log EDI sul sito ARI entro le 23:59 del primo mercoledì dopo il contest; reinvio possibile entro la scadenza."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

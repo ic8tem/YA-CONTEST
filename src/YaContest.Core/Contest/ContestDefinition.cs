@@ -46,6 +46,8 @@ public sealed class ContestDefinition
     /// <remarks>Anche: qsosTimesPointsTimesMults (Volta RTTY: QSO validi × somma dei punti × moltiplicatori);
     /// sumBandPointsTimesMults (AGCW QRP/QRP-Party: somma per banda di punti della banda × moltiplicatori della banda).</remarks>
     public string Score { get; set; } = "pointsTimesMults";
+    /// <summary>Si somma ai moltiplicatori prima del calcolo (Field Day di Ferragosto: km × (referenze + 1)); di serie 0.</summary>
+    public double MultOffset { get; set; }
     /// <summary>Limiti delle classi di potenza per <see cref="PowerScoreFactor"/>: QRP fino a QrpMaxW, LOW fino a LowPowerMaxW.</summary>
     public double QrpMaxW { get; set; } = 5;
     public double LowPowerMaxW { get; set; } = 100;

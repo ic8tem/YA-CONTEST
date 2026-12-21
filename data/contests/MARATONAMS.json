@@ -1,0 +1,83 @@
+{
+ "id": "MARATONAMS",
+ "name": "Maratona ARI Meteor Scatter VHF (50/70/144 MHz)",
+ "cabrillo": "MARATONA-MS",
+ "sponsor": "ARI (Manageriato VHF) / ARI Firenze",
+ "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8621-3a-maratona-ari-meteor-scatter-vhf.html",
+ "rulesVersion": "3ª edizione 2026 (5–15 agosto 2026) · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato",
+ "when": "durante le Perseidi (2026: dal 5 agosto 00:00 al 15 agosto 23:59 UTC)",
+ "modes": [
+  "CW",
+  "SSB",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "score": "sumPoints",
+ "logFormat": "adif",
+ "notes": "Punti = distanza in km tra le due stazioni (formula non indicata: qui come QARTest, metodo 'ari'). Un solo QSO per stazione indipendentemente dal modo; classifica unica per ogni banda, quindi il controllo dei doppi è per banda. Non valgono i QSO con QRB sotto i 600 km (il programma non lo controlla) né quelli non via meteor scatter (tropo, Es). Modi validi: MSK144, JT6M, JTMS, FSK441, SSB, CW (nel programma i digitali come DIGI). Scambio: nominativi completi, rapporti e roger finali (RRRR); il locatore non si scambia via radio ma va nel log. Chat e cluster solo per sked e per spot di QSO completati, mai per dati del QSO. Centri attività: 50,200 SSB/CW, 50,280 MSK144, 50,320 JT6M, 70,174 MSK144, 70,200 SSB/CW, 144,200 SSB/CW, 144,360 MSK144 (solo random, sked altrove).",
+ "rules": {
+  "source": "Regolamento 3ª Maratona ARI Meteor Scatter VHF 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8621-3a-maratona-ari-meteor-scatter-vhf.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Maratona MS: modi validi MSK144, JT6M, JTMS, FSK441, SSB, CW"
+   }
+  ],
+  "categories": [
+   {
+    "id": "6M",
+    "label": "50 MHz (categoria unica)",
+    "band": "6M",
+    "notes": "Indipendentemente da potenza, antenne, fissa o portatile."
+   },
+   {
+    "id": "4M",
+    "label": "70 MHz (categoria unica)",
+    "band": "4M"
+   },
+   {
+    "id": "2M",
+    "label": "144 MHz (categoria unica)",
+    "band": "2M"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.maratona50mhz/maratonams",
+   "format": "adif",
+   "notes": "Log ADIF (nominativo, rapporti inviato e ricevuto, locator) entro il 31 agosto sulla pagina dedicata (l'indirizzo è scritto così nel regolamento, senza dominio di primo livello: probabilmente www.maratona50mhz.it/maratonams)."
+  }
+ }
+}

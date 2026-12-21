@@ -234,6 +234,15 @@ public sealed class ScoringEngine
         return m.Success ? m.Groups[1].Value.ToUpperInvariant() + "-" + m.Groups[2].Value.PadLeft(3, '0') : (s ?? "").Trim().ToUpperInvariant();
     }
 
+    /// <summary>Anello di quadrati fra due locatori: max(differenza di quadrati in longitudine, in latitudine) + 1.</summary>
+    public static int SquareRing(string a, string b)
+    {
+        static (int X, int Y) Sq(string l) { l = l.ToUpperInvariant(); return ((l[0] - 'A') * 10 + (l[2] - '0'), (l[1] - 'A') * 10 + (l[3] - '0')); }
+        var (ax, ay) = Sq(a); var (bx, by) = Sq(b);
+        int dx = Math.Abs(ax - bx); dx = Math.Min(dx, 180 - dx);   // giro del mondo in longitudine
+        return Math.Max(dx, Math.Abs(ay - by)) + 1;
+    }
+
     int BasePoints(Ctx x)
     {
         if (Def.Distance?.Method == "raem") return RaemPoints(x);
@@ -264,6 +273,10 @@ public sealed class ScoringEngine
                     // Verificato su 162 QSO di 4 log EDI: coincide su tutti.
                     x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
                     pts = x.Q.DistanceKm; break;
+                case "squareRing":
+                    // Contest Lombardia: anelli di quadrati (locatore a 4 caratteri) attorno al proprio: 1 punto nello stesso
+                    // quadrato, 2 negli 8 vicini, 3 nell'anello dopo e così via
+                    pts = SquareRing(Me.Locator, loc); break;
                 case "arrl":
                     // ARRL 222 MHz e Up / 10 GHz e Up: km tra i centri dei locatori arrotondati, stesso locatore = 1 km
                     // (verificato sull'esempio del regolamento 222 MHz: 147, 5, 346, 347, 1 km)
@@ -618,7 +631,7 @@ public sealed class ScoringEngine
     {
         var res = new ScoreResult { Qsos = st.Qsos, Dupes = st.Dupes_, OdxKm = st.OdxKm, OdxCall = st.OdxCall, Generation = st.Generation };
         foreach (var (k, v) in st.MultsById) res.MultsById[k] = v;
-        long points = st.Points, bonusPts = st.BonusPts; int valid = st.Valid; double weightedMults = st.WeightedMults;
+        long points = st.Points, bonusPts = st.BonusPts; int valid = st.Valid; double weightedMults = st.WeightedMults + Def.MultOffset;   // es. Ferragosto: km × (referenze + 1)
         res.Qtcs = qtcs?.Count() ?? 0;
         res.Points = points;
         res.Bonus = bonusPts;

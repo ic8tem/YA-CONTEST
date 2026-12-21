@@ -1,0 +1,153 @@
+{
+ "id": "FERRAGOSTOFD",
+ "name": "Field Day di Ferragosto «Città di Magenta» 50/144/432 MHz",
+ "cabrillo": "FERRAGOSTO",
+ "sponsor": "ARI Magenta / Mountain QRP Club",
+ "rulesUrl": "https://www.arimagenta.it/2025/08/13/field-day-di-ferragosto-citta-di-magenta-memorial-mauro-anelli-iz2flx/",
+ "rulesVersion": "edizione 2026 (pagina aggiornata il 27 luglio 2026; uguale a https://www.ari.it/component/content/article/312-altri-regolamenti/8771-field-day-di-ferragosto-citta-di-magenta-memorial-mauro-anelli-iz2flx-.html; il PDF linkato è ancora quello 2025) · verificato il 2026-12-21",
+ "when": "15 agosto, 07:00–11:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "ref",
+    "kind": "text",
+    "label": "Ref. cima",
+    "optional": true
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "mults": [
+  {
+   "id": "ref",
+   "source": "rcvd:ref",
+   "per": "contest",
+   "label": "Referenza"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "edi",
+ "notes": "1 punto/km indipendentemente dalla banda; ogni stazione una volta per banda qualunque sia il modo (cambio di modo solo da SSB a CW per finire un QSO). Moltiplicatori: le referenze Cime Italiane (WxM) e SOTA, già referenziate prima del 15 agosto, passate dalle stazioni QP (QRP portatili); le cime solo estere non valgono; una stazione P non può passare la referenza. Punteggio = somma dei QRB × (referenze collegate + 1): il «+1» il programma non lo sa fare (con zero referenze mostra 0), e nemmeno il bonus di quota delle stazioni QP. Se si collega la stessa referenza su più bande: non indicato se conta una volta (qui una volta sola). Log unico per F, P, FM, QF, QP con progressivo continuo tra 50, 144 e 432 MHz (non per banda). FM: 145,500 e 433,500 MHz (±50 kHz, passo 12,5), niente ripetitori; consigliato evitare 144,295–144,305 e 432,295–432,305 MHz. Distanza come QARTest (metodo 'ari'), da confermare.",
+ "rules": {
+  "source": "Regolamento Field Day di Ferragosto «Città di Magenta» Memorial Mauro Anelli IZ2FLX 2026, https://www.arimagenta.it/2025/08/13/field-day-di-ferragosto-citta-di-magenta-memorial-mauro-anelli-iz2flx/, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Field Day di Ferragosto: solo CW, SSB, FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "F",
+    "label": "VHF-UHF fisso (50/144/432)",
+    "notes": "Log unico per le tre bande."
+   },
+   {
+    "id": "P",
+    "label": "VHF-UHF portatile (50/144/432)",
+    "notes": "Fuori dall'abitazione in licenza, niente antenne già installate su immobili né strutture permanenti; roulotte, auto, tende, camper ammessi. Seconda casa, albergo, B&B: fissa."
+   },
+   {
+    "id": "FM",
+    "label": "FM portatile o fisso (max 10 W)",
+    "mode": "FM",
+    "powerMaxW": 10
+   },
+   {
+    "id": "4F",
+    "label": "430 MHz only fisso",
+    "band": "432"
+   },
+   {
+    "id": "4P",
+    "label": "430 MHz only portatile",
+    "band": "432"
+   },
+   {
+    "id": "QF",
+    "label": "QRP fisso (50/144/432)",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "QP",
+    "label": "QRP portatile (50/144/432)",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Alimentazione solo da batterie e/o pannelli solari, all'aperto (tenda, auto, rifugio). Da una cima referenziata passa la referenza (moltiplicatore per i corrispondenti) e ha un bonus legato alla quota."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Field Day di Ferragosto: 50,100–50,130 MHz (finestra intercontinentale) escluso"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "contest(at)arimagenta.it",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "File EDI rinominato Categoria_Nominativo.EDI (es. F_IW2NTF.EDI, QP_IW2NTF.EDI) entro 7 giorni. Consigliati JContestLogHQB o QARTest (dalla 12.8.1)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ },
+ "multOffset": 1
+}

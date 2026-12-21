@@ -124,6 +124,20 @@ public class ScoringTests
         Assert.Equal(0, ii.Points); Assert.Equal(0, ii.Mults);
     }
 
+    [Fact] public void Lombardia_anelli_di_quadrati()
+    {
+        Assert.Equal(1, ScoringEngine.SquareRing("JN45AA", "JN45XX"));
+        Assert.Equal(2, ScoringEngine.SquareRing("JN45AA", "JN56AA"));
+        Assert.Equal(3, ScoringEngine.SquareRing("JN45", "JN63"));
+        Assert.Equal(2, ScoringEngine.SquareRing("JN49", "JO40"));   // attraverso il bordo del campo
+    }
+
+    [Fact] public void Ferragosto_km_per_referenze_piu_uno()
+    {
+        var d = Def("FERRAGOSTOFD");
+        Assert.Equal(1, d.MultOffset);
+    }
+
     [Fact] public void Holyland_punti_e_moltiplicatori()
     {
         var e = new ScoringEngine(Def("HOLYLAND"), new StationInfo { Call = "IC8TEM" }, Cty);

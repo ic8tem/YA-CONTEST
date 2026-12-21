@@ -1,0 +1,124 @@
+{
+ "id": "SICILIAFD",
+ "name": "Field Day Sicilia VHF 144 MHz",
+ "cabrillo": "FD-SICILIA",
+ "sponsor": "Comitato Regionale ARI Sicilia",
+ "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8772-field-day-sicilia-vhf-2026-memorial-iw9afi-mario-scandura.html",
+ "rulesVersion": "Field Day Sicilia VHF 2026 – Memorial IW9AFI, sezione 144 MHz · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 22 agosto)",
+ "when": "penultima domenica di agosto, 07:00–15:00 UTC (2026: 23 agosto; 2027: 22 agosto)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SIC": {
+   "countries": [
+    "IT9",
+    "IG9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "his": "SIC"
+   },
+   "factor": 2
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "1 punto/km; i QSO con stazioni ubicate e operanti in Sicilia o nelle isole della zona 9 valgono il doppio (punteggio = QRB totale + QRB con le stazioni siciliane). Conta il luogo di trasmissione: I4XYZ/9 vale doppio, IT9WXZ/5 no; il programma riconosce la Sicilia dal prefisso (paese IT9 o IG9 nel cty.dat): verificare i casi /9 e /x. Ogni stazione una volta sola, in SSB o in CW. Nel log va solo il QRB complessivo, senza moltiplicatori: il punteggio lo calcola il comitato. Non si cambia nominativo durante la gara (nominativo/call-area facoltativo fuori dal QTH). Per il resto regolamento dei Trofei ARI VHF e, se manca, IARU Regione 1. Distanza come QARTest (metodo 'ari'), da confermare.",
+ "rules": {
+  "source": "Regolamento Field Day Sicilia VHF 2026 (sezione 144 MHz), https://www.ari.it/component/content/article/312-altri-regolamenti/8772-field-day-sicilia-vhf-2026-memorial-iw9afi-mario-scandura.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Field Day Sicilia: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Field Day Sicilia: solo SSB e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 8
+  },
+  "categories": [
+   {
+    "id": "1A",
+    "label": "Stazione fissa",
+    "band": "2M"
+   },
+   {
+    "id": "1B",
+    "label": "Stazione portatile",
+    "band": "2M",
+    "notes": "Alimentazione autonoma, non installata in modo permanente o semipermanente in immobili, niente antenne permanenti."
+   },
+   {
+    "id": "1C",
+    "label": "Stazioni siciliane da postazione fissa",
+    "band": "2M",
+    "notes": "Residenti o in portatile in Sicilia e isole siciliane."
+   },
+   {
+    "id": "1D",
+    "label": "Stazioni siciliane in portatile",
+    "band": "2M"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.arisicilia.it",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Upload sul sito del C.R. ARI Sicilia entro 8 giorni (conferma automatica via e-mail, reinvio possibile entro la scadenza); i log in ritardo diventano control log. Consigliato QARTest (impostazione Field Day Sicilia 144). Informazioni: fielddaysicilia(at)arisicilia.it."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

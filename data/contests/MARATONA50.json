@@ -1,0 +1,98 @@
+{
+ "id": "MARATONA50",
+ "name": "Maratona 50 MHz Memorial Roberto Rossi I5RRE",
+ "cabrillo": "MARATONA-50",
+ "sponsor": "ARI Firenze",
+ "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8599-maratona-50-mhz-memorial-qroberto-rossi-i5rre.html",
+ "rulesVersion": "edizione 2026 (1 maggio – 31 luglio 2026) · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato",
+ "when": "dal 1 maggio 00:00 al 31 luglio 23:59 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "mode",
+ "sent": {
+  "*": [
+   "rst",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "mode",
+   "label": "Square",
+   "when": {
+    "mode": [
+     "CW",
+     "SSB"
+    ]
+   }
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "DXCC"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "ATTENZIONE: il punteggio ufficiale è punti QSO × square (CW+SSB) × paesi DXCC (es. 100 × 50 × 10 = 50.000) e ogni QSO che dà un nuovo moltiplicatore vale 10 punti invece di 1: il programma moltiplica i punti per la SOMMA di square e DXCC e non dà i 10 punti, quindi il punteggio mostrato è solo indicativo. Square = locatore a 4 caratteri, un moltiplicatore per ogni modo analogico (JN53 in SSB + JN53 in CW = 2); DXCC una volta sola. Una stazione dallo stesso locatore una volta per modo (SSB, CW, DIG); nei modi digitali vale un solo QSO per paese DXCC (i successivi sono nulli: il programma non lo controlla). Le stazioni portatili si possono ricollegare in SSB/CW solo da un locatore diverso e in un giorno diverso. In SSB/CW serve il locatore a 6 caratteri, in digitale bastano 4. Niente ripetitori, cross-band, satelliti, EME. Validi anche i QSO fatti in altri contest nella stessa categoria.",
+ "rules": {
+  "source": "Regolamento Maratona 50 MHz – Memorial Roberto Rossi I5RRE 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8599-maratona-50-mhz-memorial-qroberto-rossi-i5rre.html, verificato il 2026-12-21",
+  "categories": [
+   {
+    "id": "SOHP",
+    "label": "Singolo operatore alta potenza (oltre 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "6M"
+   },
+   {
+    "id": "SOLP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W)",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "6M",
+    "powerMaxW": 100,
+    "notes": "Anche un solo QSO con potenza superiore (pure in altri contest) fa passare alla SOHP."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.maratona50mhz.it",
+   "format": "adif",
+   "notes": "Log on-line (credenziali via maratona50mhz(at)gmail.com con CALL, LOCATOR, CATEGORIA, NOME) o import ADIF con data, ora UTC, nominativo, rapporti dato e ricevuto, modo e locatore ricevuto. Aggiornare almeno una volta al mese: i QSO di un mese si caricano entro il giorno 10 del mese successivo (ultimo aggiornamento 10 agosto; nel testo 2026 è scritto per errore 10/08/2024). QSO doppi, nominativi o locatori errati non contano ma non sono penalizzati."
+  }
+ }
+}

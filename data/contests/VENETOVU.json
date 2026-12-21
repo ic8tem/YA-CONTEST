@@ -1,0 +1,142 @@
+{
+ "id": "VENETOVU",
+ "name": "Contest Veneto V-U-SHF (144, 432, 1296 MHz)",
+ "cabrillo": "VENETO",
+ "sponsor": "Comitato Regionale ARI Veneto / ARI Montebelluna",
+ "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8699-contest-veneto-v-u-shf-2026.html",
+ "rulesVersion": "Contest Veneto V-U-SHF 2026 – Memorial I3ZHN (PDF https://www.ari.it/images/stories/VHF2026/veneto-vhf-uhf.pdf) · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 8 maggio UHF & Sup 12:00–16:00, 9 maggio VHF 07:00–11:00 UTC)",
+ "when": "maggio: sabato 432/1296 MHz (2026: 9 maggio 11:00–16:00 UTC), domenica 144 MHz (2026: 10 maggio 07:00–11:00 UTC)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "factor": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadratone"
+  }
+ ],
+ "score": "sumBandPointsTimesMults",
+ "logFormat": "edi",
+ "notes": "1 punto/km, ×2 se il QSO è in CW; ogni stazione una volta per banda indipendentemente dal modo. Moltiplicatori: quadratoni (locatore a 4 caratteri) collegati la prima volta; log separati per banda, quindi il programma calcola banda per banda km × quadratoni e somma. Categoria 2Q (QRP ≤5 W): i QSO con soci dell'I QRP Club valgono doppio (elenco su www.arimontebelluna.it): il programma non lo sa fare. Potenza della categoria 2Q non controllata. Soci ARI: codice Sezione nella riga PClub dell'EDI (es. W02) per il Trofeo Sezioni (vince la Sezione con più partecipanti). Ammesso nominativo/call-area fuori dal proprio QTH, ma mai cambiare nominativo durante la gara. Distanza come QARTest (metodo 'ari'), da confermare su un log reale.",
+ "rules": {
+  "source": "Regolamento Contest Veneto V-U-SHF 2026 – Memorial I3ZHN Silvio Mazzon, https://www.ari.it/component/content/article/312-altri-regolamenti/8699-contest-veneto-v-u-shf-2026.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Veneto: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest Veneto: solo SSB e CW"
+   }
+  ],
+  "categories": [
+   {
+    "id": "2F",
+    "label": "144 MHz stazioni fisse",
+    "band": "2M"
+   },
+   {
+    "id": "2P",
+    "label": "144 MHz stazioni portatili",
+    "band": "2M",
+    "notes": "Tipo Field-Day: alimentazione autonoma, non da immobili, niente antenne permanenti (roulotte, camper, tenda, auto ammessi); altrimenti fissa."
+   },
+   {
+    "id": "2Q",
+    "label": "144 MHz QRP fisse/portatili (5 W)",
+    "band": "2M",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Categoria sperimentale; i QSO con soci I QRP Club valgono doppio."
+   },
+   {
+    "id": "3F",
+    "label": "432 MHz (fisse e portatili)",
+    "band": "432"
+   },
+   {
+    "id": "4F",
+    "label": "1296 MHz (fisse e portatili)",
+    "band": "1.2G"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.arimontebelluna.it",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Contest robot sul sito di ARI Montebelluna; 2026: entro il 17 maggio. Un file EDI per banda con la categoria e il codice Sezione ARI in PClub. Informazioni: contestveneto(at)arimontebelluna.it."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

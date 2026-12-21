@@ -138,7 +138,7 @@ Med **Impostazioni › Disposizione pannelli…** (Inställningar › Panellayou
 
 Panelen **Testo ricevuto** (Mottagen text) visas bara i digitala trafiksätt (RTTY, PSK, FT8, FT4) och i CW med avkodaren påslagen. Panelen **QTC** visas bara i contester med QTC (WAE). I contester med lokatorer är kartan lokatorkartan.
 
-**Loggrader.** Högerklick på loggen öppnar en meny där du väljer hur många rader som syns (alla, senaste 5, 10, 15, 20), med Redigera och Ta bort för QSO:t under pekaren. **Impostazioni › Righe del log: … — cambia** (Inställningar › Loggrader: … — ändra) växlar i tur och ordning mellan alla, senaste 5, 10, 15, 20. Med ett tal får loggen höjden av så många rader och resten av utrymmet går till den mottagna texten och vattenfallet.
+**Loggrader.** Högerklick på en loggrad öppnar redigeringsfönstret för det QSO:t (OK sparar, Avbryt lämnar det som det var; poängen räknas om från början i båda fallen). Högerklick på den tomma delen av loggen öppnar en meny där du väljer hur många rader som syns (alla, senaste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Inställningar › Loggrader: … — ändra) växlar i tur och ordning mellan alla, senaste 5, 10, 15, 20. Med ett tal får loggen höjden av så många rader och resten av utrymmet går till den mottagna texten och vattenfallet.
 
 ### Anpassad layout i zoner
 

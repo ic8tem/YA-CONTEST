@@ -138,7 +138,7 @@ With **Impostazioni › Disposizione pannelli…** (Settings › Pane layout…)
 
 The **Testo ricevuto** (Received text) pane appears only in digital modes (RTTY, PSK, FT8, FT4) and in CW with the decoder on. The **QTC** pane appears only in contests that have QTCs (WAE). In contests with locators the map is the locator map.
 
-**Log rows.** Right click on the log opens a menu to choose how many rows to show (all, last 5, 10, 15, 20), with Edit and Delete for the QSO under the pointer. **Impostazioni › Righe del log: … — cambia** (Settings › Log rows: … — change) cycles through all, last 5, 10, 15, 20. With a number the log takes the height of those rows and the rest of the space goes to the received text and the waterfall.
+**Log rows.** Right click on a log row opens the edit window for that QSO (OK saves, Cancel leaves it as it was; the score is recalculated from scratch either way). Right click on the empty part of the log opens the menu to choose how many rows to show (all, last 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Settings › Log rows: … — change) cycles through all, last 5, 10, 15, 20. With a number the log takes the height of those rows and the rest of the space goes to the received text and the waterfall.
 
 ### Custom zone layout
 

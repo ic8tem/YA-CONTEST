@@ -138,7 +138,7 @@ Met **Impostazioni › Disposizione pannelli…** (Instellingen › Indeling van
 
 Het paneel **Testo ricevuto** (Ontvangen tekst) verschijnt alleen in digitale modi (RTTY, PSK, FT8, FT4) en in CW met de decoder aan. Het paneel **QTC** verschijnt alleen in contests met QTC's (WAE). In contests met locators is de kaart de locatorkaart.
 
-**Logregels.** Rechtsklikken op het log opent een menu om te kiezen hoeveel rijen zichtbaar zijn (alle, laatste 5, 10, 15, 20), met Bewerken en Verwijderen voor het QSO onder de aanwijzer. **Impostazioni › Righe del log: … — cambia** (Instellingen › Logregels: … — wijzigen) wisselt beurtelings tussen alle, laatste 5, 10, 15, 20. Met een getal krijgt het log de hoogte van dat aantal regels en gaat de rest van de ruimte naar de ontvangen tekst en de waterval.
+**Logregels.** Rechtsklikken op een logregel opent het bewerkingsvenster van die QSO (OK slaat op, Annuleren laat alles zoals het was; de score wordt in elk geval opnieuw berekend). Rechtsklikken op het lege deel van het log opent een menu om te kiezen hoeveel rijen zichtbaar zijn (alle, laatste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Instellingen › Logregels: … — wijzigen) wisselt beurtelings tussen alle, laatste 5, 10, 15, 20. Met een getal krijgt het log de hoogte van dat aantal regels en gaat de rest van de ruimte naar de ontvangen tekst en de waterval.
 
 ### Aangepaste indeling in zones
 

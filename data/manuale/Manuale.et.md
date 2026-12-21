@@ -138,7 +138,7 @@ Kui **Impostazioni › Disposizione pannelli…** (Seaded › Paneelide paigutus
 
 Paneel **Testo ricevuto** (Vastuvõetud tekst) ilmub ainult digirežiimides (RTTY, PSK, FT8, FT4) ja CW-s sisselülitatud dekoodriga. Paneel **QTC** ilmub ainult QTC-ga võistlustel (WAE). Lokaatoritega võistlustel on kaart lokaatorite kaart.
 
-**Logi read.** Paremklõps logil avab menüü, kus valida, mitu rida näha (kõik, viimased 5, 10, 15, 20), koos kursori all oleva QSO muutmise ja kustutamisega. **Impostazioni › Righe del log: … — cambia** (Seaded › Logi read: … — muuda) lülitab järjest: kõik, viimased 5, 10, 15, 20. Arvu korral võtab logi nende ridade kõrguse ja ülejäänud ruum läheb vastuvõetud tekstile ja koskvaatele.
+**Logi read.** Paremklõps logi real avab selle QSO muutmise akna (OK salvestab, Loobu jätab nii nagu oli; punktid arvutatakse igal juhul algusest uuesti). Paremklõps logi tühjal osal avab menüü, kus valida, mitu rida näha (kõik, viimased 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Seaded › Logi read: … — muuda) lülitab järjest: kõik, viimased 5, 10, 15, 20. Arvu korral võtab logi nende ridade kõrguse ja ülejäänud ruum läheb vastuvõetud tekstile ja koskvaatele.
 
 ### Kohandatud tsoonipaigutus
 

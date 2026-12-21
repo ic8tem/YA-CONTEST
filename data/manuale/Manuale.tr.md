@@ -138,7 +138,7 @@ Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 1
 
 **Testo ricevuto** (Alınan metin) paneli yalnızca dijital modlarda (RTTY, PSK, FT8, FT4) ve çözücü açıkken CW'de görünür. **QTC** paneli yalnızca QTC'li yarışmalarda (WAE) görünür. Lokatörlü yarışmalarda harita, lokatör haritasıdır.
 
-**Log satırları.** Log üzerinde sağ tıklama, kaç satırın görüneceğini seçmek için bir menü açar (tümü, son 5, 10, 15, 20); işaretçinin altındaki QSO için Düzenle ve Sil de vardır. **Impostazioni › Righe del log: … — cambia** (Ayarlar › Log satırları: … — değiştir) sırayla tümü, son 5, 10, 15, 20 arasında geçiş yapar. Bir sayı seçildiğinde log o satırların yüksekliğini alır, kalan alan alınan metne ve şelaleye gider.
+**Log satırları.** Log satırına sağ tıklama o QSO'nun düzenleme penceresini açar (Tamam kaydeder, İptal olduğu gibi bırakır; puan her durumda baştan yeniden hesaplanır). Logun boş kısmına sağ tıklama, kaç satırın görüneceğini seçmek için menüyü açar (tümü, son 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Ayarlar › Log satırları: … — değiştir) sırayla tümü, son 5, 10, 15, 20 arasında geçiş yapar. Bir sayı seçildiğinde log o satırların yüksekliğini alır, kalan alan alınan metne ve şelaleye gider.
 
 ### Özel bölge yerleşimi
 

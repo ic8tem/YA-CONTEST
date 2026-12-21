@@ -138,7 +138,7 @@ Mit **Impostazioni › Disposizione pannelli…** (Einstellungen › Anordnung d
 
 Der Bereich **Testo ricevuto** (Empfangener Text) erscheint nur in den digitalen Betriebsarten (RTTY, PSK, FT8, FT4) und in CW bei eingeschaltetem Decoder. Der Bereich **QTC** erscheint nur in Contests mit QTCs (WAE). In Contests mit Locatoren ist die Karte die Locator-Karte.
 
-**Logzeilen.** Ein Rechtsklick auf das Log öffnet ein Menü, in dem man wählt, wie viele Zeilen sichtbar sind (alle, letzte 5, 10, 15, 20), dazu Bearbeiten und Löschen für das QSO unter dem Mauszeiger. **Impostazioni › Righe del log: … — cambia** (Einstellungen › Logzeilen: … — ändern) schaltet der Reihe nach zwischen alle, letzte 5, 10, 15, 20 um. Mit einer Zahl nimmt das Log die Höhe dieser Zeilen ein, der restliche Platz geht an den empfangenen Text und den Wasserfall.
+**Logzeilen.** Ein Rechtsklick auf eine Logzeile öffnet das Bearbeitungsfenster dieses QSO (OK speichert, Abbrechen lässt alles wie es war; die Punktzahl wird in jedem Fall neu berechnet). Ein Rechtsklick auf den leeren Teil des Logs öffnet das Menü, in dem man wählt, wie viele Zeilen sichtbar sind (alle, letzte 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Einstellungen › Logzeilen: … — ändern) schaltet der Reihe nach zwischen alle, letzte 5, 10, 15, 20 um. Mit einer Zahl nimmt das Log die Höhe dieser Zeilen ein, der restliche Platz geht an den empfangenen Text und den Wasserfall.
 
 ### Benutzerdefinierte Zonen-Anordnung
 

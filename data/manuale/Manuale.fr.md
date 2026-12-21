@@ -138,7 +138,7 @@ Avec **Impostazioni › Disposizione pannelli…** (Paramètres › Disposition 
 
 Le panneau **Testo ricevuto** (Texte reçu) n'apparaît que dans les modes numériques (RTTY, PSK, FT8, FT4) et en CW avec le décodeur activé. Le panneau **QTC** n'apparaît que dans les concours qui ont des QTC (WAE). Dans les concours avec locators, la carte est celle des locators.
 
-**Lignes du log.** Un clic droit sur le log ouvre un menu pour choisir combien de lignes afficher (toutes, les 5, 10, 15, 20 dernières), avec Modifier et Supprimer pour le QSO sous le pointeur. **Impostazioni › Righe del log: … — cambia** (Paramètres › Lignes du log : … — changer) passe tour à tour entre toutes, les 5, 10, 15, 20 dernières. Avec un nombre, le log prend la hauteur de ces lignes et le reste de l'espace va au texte reçu et à la cascade.
+**Lignes du log.** Un clic droit sur une ligne du log ouvre la fenêtre de modification de ce QSO (OK enregistre, Annuler le laisse tel quel ; le score est recalculé depuis le début dans tous les cas). Un clic droit sur la partie vide du log ouvre le menu pour choisir combien de lignes afficher (toutes, les 5, 10, 15, 20 dernières). **Impostazioni › Righe del log: … — cambia** (Paramètres › Lignes du log : … — changer) passe tour à tour entre toutes, les 5, 10, 15, 20 dernières. Avec un nombre, le log prend la hauteur de ces lignes et le reste de l'espace va au texte reçu et à la cascade.
 
 ### Disposition par zones personnalisée
 

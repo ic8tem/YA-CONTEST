@@ -138,7 +138,7 @@ Med **Impostazioni › Disposizione pannelli…** (Innstillinger › Paneloppset
 
 Panelet **Testo ricevuto** (Mottatt tekst) vises bare i digitale moduser (RTTY, PSK, FT8, FT4) og i CW med dekoderen slått på. Panelet **QTC** vises bare i tester med QTC (WAE). I tester med lokatorer er kartet lokatorkartet.
 
-**Logglinjer.** Høyreklikk på loggen åpner en meny der du velger hvor mange rader som vises (alle, siste 5, 10, 15, 20), med Rediger og Slett for QSO-en under pekeren. **Impostazioni › Righe del log: … — cambia** (Innstillinger › Logglinjer: … — endre) veksler etter tur mellom alle, siste 5, 10, 15, 20. Med et tall får loggen høyden av så mange linjer, og resten av plassen går til den mottatte teksten og fossefallet.
+**Logglinjer.** Høyreklikk på en loggrad åpner redigeringsvinduet for den QSO-en (OK lagrer, Avbryt lar den være som før; poengsummen beregnes på nytt fra bunnen i alle tilfeller). Høyreklikk på den tomme delen av loggen åpner en meny der du velger hvor mange rader som vises (alle, siste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Innstillinger › Logglinjer: … — endre) veksler etter tur mellom alle, siste 5, 10, 15, 20. Med et tall får loggen høyden av så mange linjer, og resten av plassen går til den mottatte teksten og fossefallet.
 
 ### Tilpasset oppsett i soner
 

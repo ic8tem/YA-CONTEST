@@ -138,7 +138,7 @@ Vinstra megin: `QSO`, `Punti` (stig), `Molt.` (margfaldarar), `QTC`, `ODX` (VHF)
 
 Spjaldið **Testo ricevuto** (Móttekinn texti) birtist aðeins í stafrænum sendingarháttum (RTTY, PSK, FT8, FT4) og í CW þegar kveikt er á afkóðaranum. Spjaldið **QTC** birtist aðeins í keppnum með QTC (WAE). Í keppnum með lokatorum er kortið lokatorakort.
 
-**Línur dagbókar.** Hægri smellur á dagbókina opnar valmynd til að velja hve margar línur sjást (allar, síðustu 5, 10, 15, 20), með Breyta og Eyða fyrir QSO-ið undir bendlinum. **Impostazioni › Righe del log: … — cambia** (Stillingar › Línur dagbókar: … — breyta) skiptir til skiptis milli allra, síðustu 5, 10, 15, 20. Með tölu fær dagbókin hæð þess línufjölda og afgangurinn af plássinu fer í móttekinn texta og fossritið.
+**Línur dagbókar.** Hægri smellur á línu í dagbókinni opnar breytingaglugga fyrir það QSO (Í lagi vistar, Hætta við skilur það eftir eins og það var; stigin eru alltaf reiknuð upp á nýtt). Hægri smellur á tóma hluta dagbókarinnar opnar valmynd til að velja hve margar línur sjást (allar, síðustu 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Stillingar › Línur dagbókar: … — breyta) skiptir til skiptis milli allra, síðustu 5, 10, 15, 20. Með tölu fær dagbókin hæð þess línufjölda og afgangurinn af plássinu fer í móttekinn texta og fossritið.
 
 ### Sérsniðin uppröðun í svæði
 

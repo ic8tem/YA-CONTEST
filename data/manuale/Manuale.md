@@ -976,7 +976,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Ctrl+T | tune (solo in CW) |
 | Ctrl+Home / Ctrl+Fine | primo / ultimo QSO del log |
 | Alt+E | esce dal programma |
-| Ctrl+A | porta in vista la band map / cluster |
+| Ctrl+A | fa apparire o scomparire la band map / cluster |
 | Ctrl+B / Ctrl+Maiusc+B | gira il rotore verso la stazione / ferma il rotore |
 | Alt+F3 | spot al cluster del nominativo nel campo (o dell'ultimo QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: il proprio nominativo sulla frequenza attuale (controllare che il regolamento lo ammetta) |

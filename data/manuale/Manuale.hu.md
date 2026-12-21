@@ -138,7 +138,7 @@ Ha az **Impostazioni › Disposizione pannelli…** (Beállítások › Panelelr
 
 A **Testo ricevuto** (Vett szöveg) panel csak digitális üzemmódokban (RTTY, PSK, FT8, FT4) és bekapcsolt dekóderrel CW-ben jelenik meg. A **QTC** panel csak a QTC-t használó versenyekben (WAE) jelenik meg. Lokátoros versenyekben a térkép a lokátortérkép.
 
-**Naplósorok.** A naplóra jobb gombbal kattintva menü nyílik, ahol kiválasztható, hány sor látszik (mind, utolsó 5, 10, 15, 20), a mutató alatti QSO szerkesztésével és törlésével. Az **Impostazioni › Righe del log: … — cambia** (Beállítások › Naplósorok: … — módosítás) sorban vált: mind, utolsó 5, 10, 15, 20. Szám esetén a napló ennyi sor magasságát foglalja el, a maradék hely a vett szövegé és a vízesésé.
+**Naplósorok.** A napló egy sorára jobb gombbal kattintva megnyílik az adott QSO szerkesztőablaka (OK ment, Mégse változatlanul hagyja; a pontszám minden esetben elölről újraszámolódik). A napló üres részére jobb gombbal kattintva menü nyílik, ahol kiválasztható, hány sor látszik (mind, utolsó 5, 10, 15, 20). Az **Impostazioni › Righe del log: … — cambia** (Beállítások › Naplósorok: … — módosítás) sorban vált: mind, utolsó 5, 10, 15, 20. Szám esetén a napló ennyi sor magasságát foglalja el, a maradék hely a vett szövegé és a vízesésé.
 
 ### Egyéni zónás elrendezés
 

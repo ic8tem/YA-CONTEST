@@ -138,7 +138,7 @@ Cu **Impostazioni › Disposizione pannelli…** (Setări › Aranjarea panouril
 
 Panoul **Testo ricevuto** (Text recepționat) apare doar în modurile digitale (RTTY, PSK, FT8, FT4) și în CW cu decodorul pornit. Panoul **QTC** apare doar în concursurile cu QTC (WAE). În concursurile cu locatoare harta este cea a locatoarelor.
 
-**Rândurile logului.** Clic dreapta pe log deschide un meniu pentru a alege câte rânduri se văd (toate, ultimele 5, 10, 15, 20), cu Modifică și Șterge pentru QSO-ul de sub cursor. **Impostazioni › Righe del log: … — cambia** (Setări › Rânduri în log: … — schimbă) trece pe rând prin toate, ultimele 5, 10, 15, 20. Cu un număr, logul ia înălțimea acelor rânduri, iar restul spațiului merge la textul recepționat și la cascadă.
+**Rândurile logului.** Clic dreapta pe un rând din log deschide fereastra de modificare a acelui QSO (OK salvează, Anulează îl lasă cum era; punctajul se recalculează de la zero în orice caz). Clic dreapta pe partea goală a logului deschide meniul pentru a alege câte rânduri se văd (toate, ultimele 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Setări › Rânduri în log: … — schimbă) trece pe rând prin toate, ultimele 5, 10, 15, 20. Cu un număr, logul ia înălțimea acelor rânduri, iar restul spațiului merge la textul recepționat și la cascadă.
 
 ### Aranjare personalizată pe zone
 

@@ -138,7 +138,7 @@ Con **Impostazioni › Disposizione pannelli…** (Configuración › Disposici�
 
 El panel **Testo ricevuto** (Texto recibido) aparece solo en los modos digitales (RTTY, PSK, FT8, FT4) y en CW con el decodificador activado. El panel **QTC** aparece solo en los concursos que tienen QTC (WAE). En los concursos con localizadores el mapa es el de los localizadores.
 
-**Filas del log.** El clic derecho sobre el log abre un menú para elegir cuántas filas ver (todas, últimas 5, 10, 15, 20), con Editar y Borrar para el QSO bajo el puntero. **Impostazioni › Righe del log: … — cambia** (Configuración › Filas del log: … — cambiar) alterna entre todas, últimas 5, 10, 15, 20. Con un número el log toma la altura de esas filas y el resto del espacio va al texto recibido y a la cascada.
+**Filas del log.** El clic derecho sobre una fila del log abre la ventana de edición de ese QSO (Aceptar guarda, Cancelar lo deja como estaba; la puntuación se recalcula desde cero en cualquier caso). El clic derecho sobre la parte vacía del log abre el menú para elegir cuántas filas ver (todas, últimas 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Configuración › Filas del log: … — cambiar) alterna entre todas, últimas 5, 10, 15, 20. Con un número el log toma la altura de esas filas y el resto del espacio va al texto recibido y a la cascada.
 
 ### Disposición por zonas personalizada
 

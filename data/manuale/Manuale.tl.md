@@ -138,7 +138,7 @@ Kapag ang **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng
 
 Ang panel na **Testo ricevuto** (Natanggap na teksto) ay lumalabas lamang sa mga digital mode (RTTY, PSK, FT8, FT4) at sa CW kapag naka-on ang decoder. Ang panel na **QTC** ay lumalabas lamang sa mga contest na may QTC (WAE). Sa mga contest na may locator, mapa ng mga locator ang mapa.
 
-**Mga hanay ng log.** Ang right click sa log ay nagbubukas ng menu para piliin kung ilang hanay ang makikita (lahat, huling 5, 10, 15, 20), kasama ang Edit at Delete para sa QSO sa ilalim ng pointer. Ang **Impostazioni › Righe del log: … — cambia** (Mga setting › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
+**Mga hanay ng log.** Ang right click sa isang hanay ng log ay nagbubukas ng window para i-edit ang QSO na iyon (OK para i-save, Cancel para iwan gaya ng dati; muling kinukuwenta ang iskor mula sa simula sa alinmang kaso). Ang right click sa bakanteng bahagi ng log ay nagbubukas ng menu para piliin kung ilang hanay ang makikita (lahat, huling 5, 10, 15, 20). Ang **Impostazioni › Righe del log: … — cambia** (Mga setting › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
 
 ### Pasadyang ayos ng mga zone
 

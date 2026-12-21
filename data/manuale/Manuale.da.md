@@ -138,7 +138,7 @@ Med **Impostazioni › Disposizione pannelli…** (Indstillinger › Panellayout
 
 Panelet **Testo ricevuto** (Modtaget tekst) vises kun i digitale modes (RTTY, PSK, FT8, FT4) og i CW med dekoderen tændt. Panelet **QTC** vises kun i contests med QTC'er (WAE). I contests med lokatorer er kortet lokatorkortet.
 
-**Loglinjer.** Højreklik på loggen åbner en menu, hvor du vælger hvor mange rækker der vises (alle, sidste 5, 10, 15, 20), med Rediger og Slet for QSO'en under markøren. **Impostazioni › Righe del log: … — cambia** (Indstillinger › Loglinjer: … — skift) skifter på skift mellem alle, sidste 5, 10, 15, 20. Med et tal får loggen højden af det antal linjer, og resten af pladsen går til den modtagne tekst og vandfaldet.
+**Loglinjer.** Højreklik på en logrække åbner redigeringsvinduet for den QSO (OK gemmer, Annuller lader den være som før; pointene genberegnes fra bunden under alle omstændigheder). Højreklik på den tomme del af loggen åbner menuen, hvor du vælger hvor mange rækker der vises (alle, sidste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Indstillinger › Loglinjer: … — skift) skifter på skift mellem alle, sidste 5, 10, 15, 20. Med et tal får loggen højden af det antal linjer, og resten af pladsen går til den modtagne tekst og vandfaldet.
 
 ### Brugerdefineret layout i zoner
 

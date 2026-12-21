@@ -364,7 +364,7 @@ public sealed partial class MainWindow : Window
         foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? 112 : lay == "medium" ? 140 : 170;
         TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
 
-        if (_s.CustomLayout) { BuildCustomLayout(digital, qtc); return; }
+        if (_s.CustomLayout) { BuildCustomLayout(digital, qtc); ApplyBandmapVisibility(); return; }
         if (lay == "compact")
         {
             _main.ColumnDefinitions = new ColumnDefinitions("*,330");
@@ -418,6 +418,30 @@ public sealed partial class MainWindow : Window
             Grid.SetRow(_tabs, 1); right.Children.Add(_tabs);
             Grid.SetColumn(right, 2); _main.Children.Add(right);
         }
+        ApplyBandmapVisibility();
+    }
+
+    /// <summary>Ctrl+A (come QARTest): band map / cluster fa apparire o scomparire il riquadro.</summary>
+    bool _bandmapHidden;
+
+    void ToggleBandmap()
+    {
+        _bandmapHidden = !_bandmapHidden;
+        ApplyBandmapVisibility();
+        if (!_bandmapHidden) ShowPanel(_spots);
+        Toast(_bandmapHidden ? "Band map nascosta (Ctrl+A per mostrarla)" : "Band map visibile");
+    }
+
+    void ApplyBandmapVisibility()
+    {
+        // in una scheda si nasconde la scheda; in una colonna il riquadro stesso
+        if (_spots.Parent is TabItem ti)
+        {
+            ti.IsVisible = !_bandmapHidden; _spots.IsVisible = true;
+            if (_bandmapHidden && ti.Parent is TabControl tc && tc.SelectedItem == ti)
+                tc.SelectedItem = tc.Items.OfType<TabItem>().FirstOrDefault(x => x != ti && x.IsVisible);
+        }
+        else _spots.IsVisible = !_bandmapHidden;
     }
 
     // ------------------------------------------------------------------ disposizione a zone scelte dall'utente

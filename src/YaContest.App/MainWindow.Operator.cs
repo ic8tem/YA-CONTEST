@@ -34,7 +34,7 @@ public sealed partial class MainWindow
         }
         if (e.Key == Key.E && e.KeyModifiers == KeyModifiers.Alt) { Close(); return true; }   // esce dal programma
         var ca = KeyModifiers.Control | KeyModifiers.Alt;
-        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Control) { ShowPanel(_spots); return true; }                       // band map / cluster
+        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Control) { ToggleBandmap(); return true; }                        // band map: appare / scompare
         if (e.Key == Key.B && e.KeyModifiers == KeyModifiers.Control) { Services?.RotateToCurrent(); return true; }             // puntamento rotore
         if (e.Key == Key.B && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.StopRotor(); return true; }   // stop rotore
         if (e.Key == Key.F3 && e.KeyModifiers == KeyModifiers.Alt)

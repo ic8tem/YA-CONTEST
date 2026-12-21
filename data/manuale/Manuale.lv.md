@@ -138,7 +138,7 @@ Ja **Impostazioni › Disposizione pannelli…** (Iestatījumi › Paneļu izkā
 
 Panelis **Testo ricevuto** (Uztvertais teksts) parādās tikai digitālajos režīmos (RTTY, PSK, FT8, FT4) un CW režīmā ar ieslēgtu dekoderu. Panelis **QTC** parādās tikai sacensībās ar QTC (WAE). Sacensībās ar lokatoriem karte ir lokatoru karte.
 
-**Žurnāla rindas.** Labais klikšķis uz žurnāla atver izvēlni, kur izvēlas, cik rindu rādīt (visas, pēdējās 5, 10, 15, 20), ar zem rādītāja esošā QSO labošanu un dzēšanu. **Impostazioni › Righe del log: … — cambia** (Iestatījumi › Žurnāla rindas: … — mainīt) pēc kārtas pārslēdz: visas, pēdējās 5, 10, 15, 20. Ar skaitli žurnāls aizņem šo rindu augstumu, bet atlikusī vieta tiek uztvertajam tekstam un ūdenskritumam.
+**Žurnāla rindas.** Labais klikšķis uz žurnāla rindas atver šī QSO labošanas logu (Labi saglabā, Atcelt atstāj kā bija; punkti jebkurā gadījumā tiek pārrēķināti no sākuma). Labais klikšķis uz žurnāla tukšās daļas atver izvēlni, kur izvēlas, cik rindu rādīt (visas, pēdējās 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Iestatījumi › Žurnāla rindas: … — mainīt) pēc kārtas pārslēdz: visas, pēdējās 5, 10, 15, 20. Ar skaitli žurnāls aizņem šo rindu augstumu, bet atlikusī vieta tiek uztvertajam tekstam un ūdenskritumam.
 
 ### Pielāgots izkārtojums pa zonām
 

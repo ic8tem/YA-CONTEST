@@ -138,7 +138,7 @@ Bila **Impostazioni › Disposizione pannelli…** (Pengaturan › Tata letak pa
 
 Panel **Testo ricevuto** (Teks diterima) hanya muncul pada mode digital (RTTY, PSK, FT8, FT4) dan pada CW dengan dekoder aktif. Panel **QTC** hanya muncul pada kontes yang memakai QTC (WAE). Pada kontes dengan lokator, peta yang dipakai adalah peta lokator.
 
-**Baris log.** Klik kanan pada log membuka menu untuk memilih berapa baris yang ditampilkan (semua, 5, 10, 15, 20 terakhir), dengan Edit dan Hapus untuk QSO di bawah penunjuk. **Impostazioni › Righe del log: … — cambia** (Pengaturan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
+**Baris log.** Klik kanan pada baris log membuka jendela edit QSO tersebut (OK menyimpan, Batal membiarkannya seperti semula; skor dihitung ulang dari awal dalam kedua kasus). Klik kanan pada bagian log yang kosong membuka menu untuk memilih berapa baris yang ditampilkan (semua, 5, 10, 15, 20 terakhir). **Impostazioni › Righe del log: … — cambia** (Pengaturan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
 
 ### Tata letak zona kustom
 

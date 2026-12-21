@@ -138,7 +138,7 @@ Kai **Impostazioni › Disposizione pannelli…** (Nustatymai › Skydelių išd
 
 Skydelis **Testo ricevuto** (Priimtas tekstas) rodomas tik skaitmeniniuose režimuose (RTTY, PSK, FT8, FT4) ir CW režime, kai įjungtas dekoderis. Skydelis **QTC** rodomas tik varžybose su QTC (WAE). Varžybose su lokatoriais žemėlapis yra lokatorių žemėlapis.
 
-**Žurnalo eilutės.** Dešiniuoju pelės mygtuku spustelėjus žurnalą atsiveria meniu, kuriame pasirenkama, kiek eilučių rodyti (visas, paskutines 5, 10, 15, 20), su po žymekliu esančio QSO redagavimu ir trynimu. **Impostazioni › Righe del log: … — cambia** (Nustatymai › Žurnalo eilutės: … — keisti) paeiliui perjungia: visos, paskutinės 5, 10, 15, 20. Pasirinkus skaičių, žurnalas užima tų eilučių aukštį, o likusi vieta tenka priimtam tekstui ir kriokliui.
+**Žurnalo eilutės.** Dešiniuoju pelės mygtuku spustelėjus žurnalo eilutę atsiveria to QSO redagavimo langas (Gerai išsaugo, Atšaukti palieka kaip buvo; taškai bet kuriuo atveju perskaičiuojami iš naujo). Spustelėjus tuščią žurnalo dalį atsiveria meniu, kuriame pasirenkama, kiek eilučių rodyti (visas, paskutines 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Nustatymai › Žurnalo eilutės: … — keisti) paeiliui perjungia: visos, paskutinės 5, 10, 15, 20. Pasirinkus skaičių, žurnalas užima tų eilučių aukštį, o likusi vieta tenka priimtam tekstui ir kriokliui.
 
 ### Pasirinktinis išdėstymas zonomis
 

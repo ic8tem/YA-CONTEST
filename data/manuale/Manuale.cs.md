@@ -138,7 +138,7 @@ Je-li v **Impostazioni › Disposizione pannelli…** (Nastavení › Rozvržen�
 
 Panel **Testo ricevuto** (Přijatý text) se zobrazí jen v digitálních druzích provozu (RTTY, PSK, FT8, FT4) a v CW se zapnutým dekodérem. Panel **QTC** se zobrazí jen v závodech s QTC (WAE). V závodech s lokátory je mapa mapou lokátorů.
 
-**Řádky deníku.** Klepnutí pravým tlačítkem na log otevře nabídku, kde zvolíte, kolik řádků zobrazit (vše, posledních 5, 10, 15, 20), s úpravou a smazáním QSO pod ukazatelem. **Impostazioni › Righe del log: … — cambia** (Nastavení › Řádky deníku: … — změnit) postupně přepíná: všechny, posledních 5, 10, 15, 20. S číslem zabere deník výšku těchto řádků a zbytek místa připadne přijatému textu a vodopádu.
+**Řádky deníku.** Klepnutí pravým tlačítkem na řádek logu otevře okno pro úpravu toho QSO (OK uloží, Zrušit ponechá beze změny; skóre se v každém případě přepočítá od začátku). Klepnutí pravým tlačítkem na prázdnou část logu otevře nabídku, kolik řádků zobrazit (vše, posledních 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Nastavení › Řádky deníku: … — změnit) postupně přepíná: všechny, posledních 5, 10, 15, 20. S číslem zabere deník výšku těchto řádků a zbytek místa připadne přijatému textu a vodopádu.
 
 ### Vlastní rozvržení do oblastí
 

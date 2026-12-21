@@ -1,0 +1,186 @@
+{
+ "id": "UKSMGSUMMER",
+ "name": "UKSMG Summer Es Contest (50 MHz)",
+ "cabrillo": "UKSMG-SUMMER",
+ "sponsor": "UKSMG (UK Six Metre Group)",
+ "rulesUrl": "https://uksmg.org/page/uksmg-summer-es-contest-rules",
+ "rulesVersion": "UKSMG Summer Es Contest 2027 (regolamento sul sito UKSMG) · verificato il 2026-12-21",
+ "when": "24 ore a giugno, dal sabato 13:00 UTC alla domenica 13:00 UTC (2027: 19–20 giugno, data cambiata rispetto al solito primo weekend di giugno; 2026: 6–7 giugno)",
+ "modes": [
+  "SSB",
+  "CW",
+  "FM",
+  "AM",
+  "RTTY"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "mem",
+    "kind": "number",
+    "label": "Socio UKSMG",
+    "optional": true
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "contest",
+   "label": "DXCC (500 punti)",
+   "bonusPoints": 500
+  },
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "contest",
+   "label": "Quadrato (500 punti)",
+   "bonusPoints": 500
+  },
+  {
+   "id": "mem",
+   "source": "rcvd:mem",
+   "per": "contest",
+   "label": "Socio UKSMG (500 punti)",
+   "bonusPoints": 500,
+   "regex": "^[0-9]+$"
+  },
+  {
+   "id": "comm",
+   "source": "call",
+   "per": "contest",
+   "label": "Stazione del Comitato (1000 punti)",
+   "bonusPoints": 1000,
+   "regex": "^(G5KW|G4IFX|EA5NW|G3OIL|SA4BKD|M1ABK|G0GCQ|G4FVP|G8FXM|G0VUH|G3XDV)(/.*)?$"
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Contest di 24 ore sui 6 m aperto a tutti (iscrizione UKSMG non richiesta). Scambio: RS(T) + progressivo da 001 + locatore a 6 caratteri + numero di socio UKSMG (obbligatorio se l'operatore, o uno degli operatori di una multi, è socio; i non soci non lo passano). Se il corrispondente passa solo 4 caratteri (es. FN41, uso nordamericano) il QSO vale e la distanza si calcola dal centro del quadrato grande; chi partecipa deve comunque passare 6 caratteri. Punteggio = km totali + 500 × DXCC + 500 × quadrati grandi (4 caratteri) + 500 × numeri di socio diversi + 1000 per ogni stazione del Comitato lavorata (G5KW, G4IFX, EA5NW, G3OIL, SA4BKD, M1ABK, G0GCQ, G4FVP, G8FXM, G0VUH, G3XDV; mandano solo checklog). Il programma conta DXCC, quadrati, soci e stazioni del Comitato una volta nel contest come bonus (pointsPlusBonus); il regolamento non dice se i quadrati/DXCC si contano una volta sola nel contest: sui 6 m c'è una sola banda, quindi è lo stesso. Il regolamento non indica come si arrotondano i km né il metodo: si usa quello IARU (1 punto per km); i log sono giudicati con il software RSGB. Modi ammessi SSB, CW, FM, AM, SSTV e RTTY (SSTV non è un modo del programma); MGM (FT8, FT4, JT…) non ammessi. Niente QSO via ripetitori, riflettori attivi o passivi, EME, cross-band, aeronautical mobile; meteor scatter ammesso se tutto lo scambio avviene in aria. Cluster e chat ammessi, ma vietati l'autospot e il completamento dello scambio fuori banda. Niente frequenza di «run» nella finestra intercontinentale 50,100–50,130 MHz né sotto 50,080 MHz (in 50,100–50,130 si può rispondere a stazioni intercontinentali che non fanno il contest). Remote ammesso con operatore presente al trasmettitore o al terminale di controllo. Il nome del contest per il Cabrillo non è indicato dal regolamento (log EDI REG1TEST preferito).",
+ "rules": {
+  "source": "UKSMG Summer Es Contest Rules 2027, https://uksmg.org/page/uksmg-summer-es-contest-rules (e pagina contest https://uksmg.org/page/contest-page), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "PSK"
+     ]
+    },
+    "reason": "UKSMG Summer Es: MGM non ammessi (solo SSB, CW, FM, AM, SSTV, RTTY)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO-FIXED",
+    "label": "Single Operator — Fixed",
+    "operator": "SINGLE-OP",
+    "band": "6M"
+   },
+   {
+    "id": "SO-PORTABLE",
+    "label": "Single Operator — Portable",
+    "operator": "SINGLE-OP",
+    "band": "6M"
+   },
+   {
+    "id": "MO",
+    "label": "Multi Operator — Fixed e Portable",
+    "operator": "MULTI-OP",
+    "band": "6M"
+   },
+   {
+    "id": "SO6H-FIXED",
+    "label": "6 ore — Single Operator — Fixed",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Al massimo 6 ore: un periodo continuo di 6 ore che inizia all'ora esatta (es. 1500–2100) oppure due segmenti separati da almeno un'ora di pausa. Niente QSO di contest fuori dal periodo scelto; progressivo da 001 all'inizio del periodo."
+   },
+   {
+    "id": "SO6H-PORTABLE",
+    "label": "6 ore — Single Operator — Portable",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Come la 6 ore fissa: un periodo continuo di 6 ore dall'ora esatta o due segmenti separati da almeno un'ora; progressivo da 001 all'inizio del periodo."
+   },
+   {
+    "id": "QRP",
+    "label": "QRP (max 5 W) — tutte le stazioni",
+    "band": "6M",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "band": "6M"
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50000,
+    "maxKHz": 50080,
+    "forbidden": true,
+    "reason": "UKSMG Summer Es: il contest non si fa sotto 50,080 MHz"
+   },
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "UKSMG Summer Es: niente CQ/run nella finestra intercontinentale 50,100–50,130 MHz (ammesso solo rispondere a stazioni intercontinentali che non fanno il contest)"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://logs.uksmg.org/cgi-bin/vhfenter.pl?Contest=UKSMG%20Summer%20Contest",
+   "deadlineDays": 44,
+   "format": "edi",
+   "notes": "Entro il 3 agosto 2027 con il sistema di invio online (metodo preferito). Accettati EDI IARU R1 (REG1TEST, preferito) e Cabrillo V3; altri formati o log cartacei solo dopo accordi con contest@uksmg.org. Punteggio dichiarato inseribile su https://logs.uksmg.org/cgi-bin/claim.pl (non sostituisce il log). Log SWL: contattare il Contest Manager. Risultati annunciati all'AGM e sul sito UKSMG."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

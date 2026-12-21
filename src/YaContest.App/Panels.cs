@@ -7,6 +7,7 @@ using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
@@ -778,12 +779,31 @@ public sealed class MapCanvas : Control
     // doppio clic = di nuovo centrata su di me
     double _zoom = 1, _panLon, _panLat, _kx = 1, _ky = 1, _lon0, _lat1;
     Point? _drag;
+    // clic su un pallino: dettagli del QSO per 15 secondi
+    readonly List<(Point P, Qso Q)> _dots = new();
+    Qso? _info; Point _infoAt; DispatcherTimer? _infoTimer;
 
     public MapCanvas()
     {
         Cursor = new Cursor(StandardCursorType.SizeAll);
         ToolTip.SetTip(this, "Trascina per spostare la mappa · rotella = zoom · doppio clic = di nuovo centrata sul tuo locatore");
-        PointerPressed += (_, e) => { if (Kind == MapKind.Locators && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) { _drag = e.GetPosition(this); e.Pointer.Capture(this); } };
+        PointerPressed += (_, e) =>
+        {
+            if (Kind != MapKind.Locators || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+            var at = e.GetPosition(this);
+            var hit = _dots.Where(d => Math.Abs(d.P.X - at.X) <= 7 && Math.Abs(d.P.Y - at.Y) <= 7)
+                           .OrderBy(d => Math.Abs(d.P.X - at.X) + Math.Abs(d.P.Y - at.Y)).Select(d => (Qso?)d.Q).FirstOrDefault();
+            if (hit != null)
+            {
+                _info = hit; _infoAt = at;
+                _infoTimer?.Stop();
+                _infoTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+                _infoTimer.Tick += (_, _) => { _infoTimer?.Stop(); _info = null; InvalidateVisual(); };
+                _infoTimer.Start();
+                InvalidateVisual(); return;
+            }
+            _drag = at; e.Pointer.Capture(this);
+        };
         PointerReleased += (_, e) => { _drag = null; e.Pointer.Capture(null); };
         PointerMoved += (_, e) =>
         {
@@ -873,6 +893,7 @@ public sealed class MapCanvas : Control
             ctx.DrawGeometry(new SolidColorBrush(Color.Parse("#F2B84B"), 0.12), new Pen(new SolidColorBrush(Color.Parse("#F2B84B"), 0.5)), geo);
         }
         var odx = Log.Where(q => !q.IsDupe).OrderByDescending(q => q.DistanceKm).FirstOrDefault();
+        _dots.Clear();
         foreach (var q in Log.Where(q => !q.IsDupe))
         {
             var loc = q.RcvdExch.FirstOrDefault(x => x.Length >= 4 && Locator.IsValid(x));
@@ -882,6 +903,8 @@ public sealed class MapCanvas : Control
             var col = q == odx ? Color.Parse("#F2B84B") : Color.Parse("#7CC4FF");
             ctx.DrawLine(new Pen(new SolidColorBrush(col, 0.85), q == odx ? 2 : 1.2), me, p);
             ctx.DrawEllipse(new SolidColorBrush(col), null, p, 3.5, 3.5);
+            _dots.Add((p, q));
+            if (ReferenceEquals(q, _info)) _infoAt = p;
         }
         foreach (var (call, loc) in Spots)
         {
@@ -892,6 +915,28 @@ public sealed class MapCanvas : Control
         ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 2), me, 6, 6);
         DrawText(ctx, MyLoc.ToUpperInvariant(), me + new Point(9, -7), 12, Brushes.White);
         if (odx != null && odx.DistanceKm > 0) DrawText(ctx, $"ODX {odx.Call} {odx.DistanceKm} km", new Point(10, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+        if (_info is { } iq && Log.Contains(iq)) DrawQsoInfo(ctx, iq, _infoAt, b);
+    }
+
+    /// <summary>Riquadro con i dettagli del QSO cliccato sulla mappa (resta 15 s).</summary>
+    void DrawQsoInfo(DrawingContext ctx, Qso q, Point at, Rect b)
+    {
+        var lines = new List<string>
+        {
+            q.Call,
+            $"{q.TimeUtc:yyyy-MM-dd HH:mm} UTC · {q.Band} · {q.Mode}",
+            $"inviato {q.SentExch}",
+            $"ricevuto {string.Join(" ", q.RcvdExch)}",
+            (q.DistanceKm > 0 ? $"{q.DistanceKm} km · " : "") + $"{q.Points} punti" + (q.Bonuses.Count > 0 ? " · bonus " + string.Join(" ", q.Bonuses) : ""),
+        };
+        var fts = lines.Select((l, i) => new FormattedText(l, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+            new Typeface(Ui.Mono, FontStyle.Normal, i == 0 ? FontWeight.Bold : FontWeight.Normal), i == 0 ? 14 : 11, i == 0 ? Brushes.White : new SolidColorBrush(Color.Parse("#C9D6E0")))).ToList();
+        double w = fts.Max(f => f.Width) + 16, h = fts.Sum(f => f.Height + 2) + 12;
+        double x = Math.Clamp(at.X + 12, 4, Math.Max(4, b.Width - w - 4)), y = Math.Clamp(at.Y - h - 8, 4, Math.Max(4, b.Height - h - 4));
+        ctx.DrawRectangle(new SolidColorBrush(Color.Parse("#E6101C26")), new Pen(new SolidColorBrush(Color.Parse("#F2B84B")), 1), new Rect(x, y, w, h), 4, 4);
+        double yy = y + 6;
+        foreach (var f in fts) { ctx.DrawText(f, new Point(x + 8, yy)); yy += f.Height + 2; }
+        ctx.DrawEllipse(null, new Pen(new SolidColorBrush(Color.Parse("#F2B84B")), 2), at, 7, 7);
     }
 
     /// <summary>Planisfero con le zone CQ o ITU: zone lavorate colorate, zona del nominativo in corso evidenziata.</summary>

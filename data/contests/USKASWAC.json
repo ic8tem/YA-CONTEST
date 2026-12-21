@@ -1,0 +1,107 @@
+{
+ "id": "USKASWAC",
+ "name": "SwAC – Swiss Activity Contest (USKA) VHF/UHF/SHF [PROVVISORIO]",
+ "cabrillo": "SWAC",
+ "sponsor": "USKA (Union Schweizerischer Kurzwellen Amateure), coordinatore SwAC Marco PY7ZC / HB9OCR",
+ "rulesUrl": "https://uska.ch/en/download/swac-reglement-eng/",
+ "rulesVersion": "Solo pagina USKA SwAC (testo in EN/DE/IT); «SwAC Reglement ENG» del 07.10.2026 e «SwAC 2027 — Kalender» del 04.12.2026 NON letti (download protetto da controllo anti-bot) · definizione PROVVISORIA, verificato il 2026-12-21",
+ "when": "tutto l'anno; sessioni VHF/UHF/SHF il 1°, 2° e 3° martedì e giovedì del mese (dalla pagina USKA); quale banda in quale sera, orari e durata: non indicato (sono nel calendario/regolamento non consultabili). 2027 (date calcolate dalla regola della pagina, NON dal calendario 2027): gen mar 5/12/19, gio 7/14/21; feb mar 2/9/16, gio 4/11/18; mar mar 2/9/16, gio 4/11/18; apr mar 6/13/20, gio 1/8/15; mag mar 4/11/18, gio 6/13/20; giu mar 1/8/15, gio 3/10/17; lug mar 6/13/20, gio 1/8/15; ago mar 3/10/17, gio 5/12/19; set mar 7/14/21, gio 2/9/16; ott mar 5/12/19, gio 7/14/21; nov mar 2/9/16, gio 4/11/18; dic mar 7/14/21, gio 2/9/16",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "DEFINIZIONE PROVVISORIA. Regolamento e calendario 2027 non consultabili: i download USKA richiedono un controllo anti-bot (Cloudflare Turnstile) che non è stato aggirato. Dalla pagina USKA: contest di attività USKA che dura tutto l'anno su VHF/UHF/SHF e onde corte; ogni mese più sessioni brevi a 2 m, 70 cm, 23 cm e 50 MHz (CW + SSB), il 1°, 2° e 3° martedì e giovedì del mese, più sessioni HF a integrazione (regole HF non indicate, non modellate). Risultati in classifiche mensili e annuali per banda: 1HB = 50 MHz, 2HB = 144 MHz, 3HB = 432 MHz, 4HB = 1296 MHz. Log in formato EDI per e-mail a swac@uska.ch. Ipotesi del programma, da verificare sul regolamento: scambio RST + progressivo + locatore (quello che il formato EDI registra) e punteggio = somma dei km (metodo IARU) senza moltiplicatori. Orari delle sessioni, assegnazione delle bande ai giorni, numerazione dei progressivi, moltiplicatori, categorie (singolo/multi, potenza), scadenza dei log: non indicato. Le date 2027 sono calcolate dalla regola della pagina e vanno confrontate con il calendario ufficiale 2027. Non modellati: HB9HQ (squadra svizzera nell'IARU HF Championship, già coperto da IARUHF) e HB9WARD (attivazione per il World Amateur Radio Day, non un contest).",
+ "rules": {
+  "source": "Pagina USKA SwAC https://uska.ch/en/radio-amateurs/radio-sport/special-contests-mw-vhf/swac-swiss-activity-contest/ (letta con Chromium); regolamento https://uska.ch/en/download/swac-reglement-eng/ e calendario https://uska.ch/de/download/swac-2027-kalender/ non consultabili (controllo anti-bot); verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "SwAC: la pagina USKA indica solo CW e SSB"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM"
+     ]
+    },
+    "reason": "SwAC: la pagina USKA indica solo CW e SSB"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "SwAC: la pagina USKA indica solo CW e SSB"
+   }
+  ],
+  "categories": [
+   {
+    "id": "1HB",
+    "label": "1HB – 50 MHz",
+    "band": "6M",
+    "notes": "Classifica mensile e annuale per banda; suddivisione per operatori/potenza non indicata."
+   },
+   {
+    "id": "2HB",
+    "label": "2HB – 144 MHz",
+    "band": "2M",
+    "notes": "Classifica mensile e annuale per banda; suddivisione per operatori/potenza non indicata."
+   },
+   {
+    "id": "3HB",
+    "label": "3HB – 432 MHz",
+    "band": "432",
+    "notes": "Classifica mensile e annuale per banda; suddivisione per operatori/potenza non indicata."
+   },
+   {
+    "id": "4HB",
+    "label": "4HB – 1296 MHz",
+    "band": "1.2G",
+    "notes": "Classifica mensile e annuale per banda; suddivisione per operatori/potenza non indicata."
+   }
+  ]
+ }
+}

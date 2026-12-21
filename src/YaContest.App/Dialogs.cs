@@ -187,6 +187,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
+    readonly CheckBox _score;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
@@ -240,6 +241,14 @@ public sealed class ContestHeaderDialog : FormDialog
         _cStation = Row("Stazione", Combo(new[] { "FIXED", "PORTABLE", "MOBILE", "ROVER", "ROVER-LIMITED", "ROVER-UNLIMITED", "EXPEDITION", "HQ", "SCHOOL", "EXPLORER" }, c.Station));
         _cOverlay = Row("Overlay", Combo(new[] { None, "CLASSIC", "ROOKIE", "YOUTH", "TB-WIRES", "NOVICE-TECH", "OVER-50" }, Or(c.Overlay)));
         _cTime = Row("Tempo", Combo(new[] { None, "6-HOURS", "8-HOURS", "12-HOURS", "24-HOURS" }, Or(c.Time)), "Solo se il regolamento prevede categorie a tempo.");
+        Section("Punteggio online");
+        var os = s.OnlineScore ??= new OnlineScoreSettings();
+        _score = Row("Invia il punteggio", new CheckBox
+        {
+            IsChecked = os.Contests.Contains(contestId, StringComparer.OrdinalIgnoreCase),
+            Content = os.AllContests ? "Già acceso per tutti i contest (Impostazioni › Rete)" : "Pubblica il punteggio di questo contest durante la gara",
+            IsEnabled = !os.AllContests,
+        }, "Spento di serie. Manda ogni pochi minuti nominativo, categoria e punteggio (QSO, punti e moltiplicatori per banda) ai server scelti in Impostazioni › Rete › Punteggio online. Il log non viene inviato.");
     }
 
     string CategoryText()
@@ -263,6 +272,7 @@ public sealed class ContestHeaderDialog : FormDialog
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
+        if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
         _s.UseContest(_id);
         _s.Save();
     }
@@ -494,7 +504,7 @@ public sealed class NetworkDialog : FormDialog
     readonly List<ClusterCatalog.Entry> _clusters;
     readonly ComboBox _clusterCb;
     readonly TextBox _cluster2;
-    readonly TextBox _cluster, _udp, _servers, _backup, _clEmail, _clCall, _clKey, _wmc;
+    readonly TextBox _cluster, _udp, _servers, _backup, _cosbUser, _cosbPass, _runUser, _runPass, _custUser, _custPass, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
     readonly List<QsoRoute> _routes = new();
     readonly StackPanel _routePanel;
@@ -537,11 +547,13 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _bmDesc, _bmGaps;
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins;
-    public NetworkDialog(Settings s, YaContest.Core.Contest.ContestDefinition? contest = null) : base("Rete", 680, 760)
+    readonly string? _contestId;
+
+    public NetworkDialog(Settings s, YaContest.Core.Contest.ContestDefinition? contest = null, string? scoreStatus = null, Func<Task<string>>? sendScoreNow = null) : base("Rete", 680, 760)
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
@@ -579,9 +591,48 @@ public sealed class NetworkDialog : FormDialog
             "Non mandare alla stessa porta su cui YA-CONTEST riceve da WSJT-X.");
         FillRoutes();
         Section("Punteggio online");
-        _upload = Row("Invia il punteggio", new CheckBox { IsChecked = s.ScoreUpload });
-        _mins = Row("Ogni (minuti)", Num(s.ScoreUploadMinutes, 2, 60));
-        _servers = Row("Server (uno per riga)", new TextBox { Text = string.Join("\n", s.ScoreServers), AcceptsReturn = true, Height = 70 }, "cqcontest.ru: il certificato del sito era scaduto il 19/12/2026, indirizzo da confermare.");
+        var os = s.OnlineScore ??= new OnlineScoreSettings();
+        _contestId = contest?.Id;
+        Row("Cosa si invia", new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap,
+            Text = "Di serie non si invia niente. Se lo accendi, ogni pochi minuti YA-CONTEST manda ai server che scegli il punteggio dichiarato: " +
+                   "nominativo, operatori, club, categoria (anche ASSISTED o NON-ASSISTED), zone, sezione/provincia, locatore e, per banda, QSO, punti e moltiplicatori. " +
+                   "Non manda il log, né i nominativi collegati, né e-mail o indirizzo. Il punteggio appare in classifiche pubbliche durante la gara.",
+        });
+        _upThis = Row("Questo contest", new CheckBox
+        {
+            IsChecked = contest != null && os.Contests.Contains(contest.Id, StringComparer.OrdinalIgnoreCase),
+            IsEnabled = contest != null,
+            Content = contest != null ? $"Invia il punteggio di {contest.Name}" : "Apri prima un contest",
+        }, "Si può accendere anche da Impostazioni › Dati e categoria di questo contest.");
+        _upload = Row("Tutti i contest", new CheckBox { IsChecked = os.AllContests, Content = "Invia il punteggio in ogni contest che apro" });
+        _mins = Row("Ogni (minuti)", Num(os.Minutes, 2, 60), "Minimo 2 minuti. Se un invio non riesce, si ritenta dopo 1, 2, 4… minuti, mai più spesso dell'intervallo scelto.");
+        _upCosb = Row("contestonlinescore.com", new CheckBox { IsChecked = os.Cosb, Content = "Contest Online ScoreBoard (COSB)" },
+            "Profilo gratuito su contestonlinescore.com/profile: nominativo e password qui sotto (autenticazione HTTP Basic). COSB inoltra i punteggi agli altri tabelloni.");
+        _cosbUser = Row("Nominativo COSB", Tb(os.CosbUser, true), "Il nominativo principale del profilo: autentica anche gli altri nominativi del profilo.");
+        _cosbPass = Row("Password COSB", new TextBox { Text = os.CosbPassword, PasswordChar = '•' });
+        _upScope = Row("contestscope.com", new CheckBox { IsChecked = os.ContestScope, Content = "ContestScope (riceve da contestonlinescore.com)" },
+            "ContestScope non ha un indirizzo d'invio: mostra i punteggi arrivati a contestonlinescore.com. Spuntarlo accende l'invio a COSB.");
+        _upRun = Row("contest.run", new CheckBox { IsChecked = os.ContestRun, Content = "Live Score di contest.run (R4WW)" },
+            "Senza utente e password l'invio è anonimo e il nominativo appare in parte nascosto; con un utente registrato (gratuito) il punteggio è protetto. " +
+            "Indirizzo documentato: http://contest.run (non cifrato: la password viaggia in chiaro).");
+        _runUser = Row("Utente contest.run", Tb(os.ContestRunUser, true), "Di solito il nominativo; deve coincidere con quello del contest.");
+        _runPass = Row("Password contest.run", new TextBox { Text = os.ContestRunPassword, PasswordChar = '•' });
+        _servers = Row("Altri server (uno per riga)", new TextBox { Text = string.Join("\n", os.CustomUrls), AcceptsReturn = true, Height = 60, Watermark = "es. https://hamscore.com/postxml/" },
+            "Server che accettano lo stesso XML <dynamicresults> (POST text/xml).");
+        _custUser = Row("Utente altri server", Tb(os.CustomUser));
+        _custPass = Row("Password altri server", new TextBox { Text = os.CustomPassword, PasswordChar = '•' });
+        var stTxt = new TextBlock { Text = scoreStatus ?? "", TextWrapping = TextWrapping.Wrap };
+        var now = new Button { Content = "Invia ora", IsEnabled = sendScoreNow != null };
+        now.Click += async (_, _) =>
+        {
+            if (sendScoreNow == null) return;
+            now.IsEnabled = false; stTxt.Text = "Invio…";
+            try { stTxt.Text = await sendScoreNow(); } catch (Exception ex) { stTxt.Text = ErrorText.Of(ex); }
+            finally { now.IsEnabled = true; }
+        };
+        Row("Ultimo invio", new StackPanel { Spacing = 4, Children = { stTxt, now } }, "«Invia ora» usa le impostazioni già salvate: dopo una modifica premi prima OK.");
         Section("Backup");
         _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
         Section("Club Log");
@@ -623,8 +674,16 @@ public sealed class NetworkDialog : FormDialog
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
                        : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? "";
-        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
-        _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
+        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
+        var os = _s.OnlineScore ??= new OnlineScoreSettings();
+        os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
+        if (_contestId != null) os.SetEnabledFor(_contestId, _upThis.IsChecked == true);
+        os.ContestScope = _upScope.IsChecked == true; os.Cosb = _upCosb.IsChecked == true || os.ContestScope; os.ContestRun = _upRun.IsChecked == true;
+        os.CosbUser = (_cosbUser.Text ?? "").Trim().ToUpperInvariant(); os.CosbPassword = _cosbPass.Text ?? "";
+        os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
+        os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+        os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
+        _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";

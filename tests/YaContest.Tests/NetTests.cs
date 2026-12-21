@@ -249,39 +249,165 @@ public class NetTests
     sealed class FakeHandler : HttpMessageHandler
     {
         public HttpStatusCode Status = HttpStatusCode.OK;
+        public string Body = "";
         public bool Throw;
         public List<string> Bodies { get; } = new();
+        public List<HttpRequestMessage> Requests { get; } = new();
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             if (Throw) throw new HttpRequestException("rete assente");
+            Requests.Add(request);
             Bodies.Add(await request.Content!.ReadAsStringAsync());
-            return new HttpResponseMessage(Status);
+            return new HttpResponseMessage(Status) { Content = new StringContent(Body) };
         }
     }
 
     [Fact]
-    public async Task ScoreUploader_PostsQueuesAndNeverThrows()
+    public async Task ScoreRequest_Cosb_PostXmlWithBasicAuth()
+    {
+        var s = ScoreServer.Cosb("ik0abc", "segreta");
+        using var req = ScoreUploader.BuildRequest(s, "<dynamicresults/>", "1.2.3");
+        Assert.Equal(HttpMethod.Post, req.Method);
+        Assert.Equal("https://contestonlinescore.com/post/", req.RequestUri!.ToString());
+        Assert.Equal("text/xml", req.Content!.Headers.ContentType!.MediaType);
+        Assert.Equal("utf-8", req.Content.Headers.ContentType.CharSet);
+        Assert.Equal("<dynamicresults/>", await req.Content.ReadAsStringAsync());
+        Assert.Equal("Basic", req.Headers.Authorization!.Scheme);
+        Assert.Equal("IK0ABC:segreta", Encoding.UTF8.GetString(Convert.FromBase64String(req.Headers.Authorization.Parameter!)));
+        Assert.Contains("YA-CONTEST/1.2.3", req.Headers.UserAgent.ToString());
+    }
+
+    [Fact]
+    public async Task ScoreRequest_ContestRun_AnonymousAndAuthenticated()
+    {
+        var anon = ScoreServer.ContestRun("", "");
+        using var r1 = ScoreUploader.BuildRequest(anon, "<x/>");
+        Assert.Equal(HttpMethod.Post, r1.Method);
+        Assert.Equal("http://contest.run/", r1.RequestUri!.ToString());
+        Assert.Null(r1.Headers.Authorization);
+        Assert.Equal("text/xml", r1.Content!.Headers.ContentType!.MediaType);
+        using var r2 = ScoreUploader.BuildRequest(ScoreServer.ContestRun("ik0abc", "pw"), "<x/>");
+        Assert.Equal("ik0abc:pw", Encoding.UTF8.GetString(Convert.FromBase64String(r2.Headers.Authorization!.Parameter!)));
+        // formato form "xml=" (come TR4W) per i server che lo chiedono
+        using var r3 = ScoreUploader.BuildRequest(new ScoreServer { Url = "https://example.org/post", Format = ScorePostFormat.FormXml }, "<a>1</a>");
+        Assert.Equal("application/x-www-form-urlencoded", r3.Content!.Headers.ContentType!.MediaType);
+        Assert.Equal("xml=%3Ca%3E1%3C%2Fa%3E", await r3.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public void ScoreServer_ContestIdsPerService()
+    {
+        var cosb = ScoreServer.Cosb("", ""); var run = ScoreServer.ContestRun("", ""); var other = new ScoreServer();
+        Assert.Equal("CQ-WW-CW", cosb.ContestIdFor("CQ-WW-CW"));
+        Assert.Equal("ARI-SEZIONI", cosb.ContestIdFor("ARI-SEZ"));
+        Assert.Equal("ARI-SEZIONI", run.ContestIdFor("ARI-SEZ"));
+        Assert.Equal("VHF-REG-1", cosb.ContestIdFor("IARU-R1-VHF", "2M"));
+        Assert.Equal("REG1-145", run.ContestIdFor("IARU-R1-VHF", "2M"));
+        Assert.Equal("REG1-50", run.ContestIdFor("IARU-R1-VHF", "6M"));
+        Assert.Equal("REG1-FD-CW", run.ContestIdFor("IARU-FD-R1-DARC-CW"));
+        Assert.Equal("ARI-SEZ", other.ContestIdFor("ARI-SEZ"));
+    }
+
+    [Fact]
+    public void ScoreResponses_InItalian()
+    {
+        var cosb = ScoreServer.Cosb("A", "b");
+        Assert.True(ScoreUploader.Interpret(cosb, HttpStatusCode.OK, "{\"status\":200,\"status_message\":\"OK-Full\"}").Ok);
+        var closed = ScoreUploader.Interpret(cosb, HttpStatusCode.OK, "{\"status\":404,\"status_message\":\"Error! Contest is closed or is not valid\"}");
+        Assert.False(closed.Ok); Assert.False(closed.Retry); Assert.Contains("contest chiuso", closed.Message);
+        Assert.Contains("nominativo mancante", ScoreUploader.Interpret(cosb, HttpStatusCode.OK, "{\"status\":405,\"status_message\":\"Error! Empty call\"}").Message);
+        Assert.Contains("password", ScoreUploader.Interpret(cosb, HttpStatusCode.Unauthorized, "").Message);
+        Assert.True(ScoreUploader.Interpret(cosb, HttpStatusCode.ServiceUnavailable, "").Retry);
+        var run = ScoreServer.ContestRun("", "");
+        Assert.True(ScoreUploader.Interpret(run, HttpStatusCode.OK, "OK-Full").Ok);
+        Assert.Contains("Category-power not found", ScoreUploader.Interpret(run, HttpStatusCode.BadRequest, "Category-power not found").Message);
+        Assert.Contains("non supportato", ScoreUploader.Interpret(run, HttpStatusCode.NotFound, "").Message);
+        Assert.Contains("autenticazione", ScoreUploader.Interpret(run, HttpStatusCode.Forbidden, "").Message);
+        Assert.False(ScoreUploader.Interpret(run, HttpStatusCode.Unauthorized, "").Retry);
+        Assert.True(ScoreUploader.Interpret(run, HttpStatusCode.InternalServerError, "").Retry);
+    }
+
+    [Fact]
+    public async Task ScoreUploader_IntervalBackoffAndNeverThrows()
     {
         var h = new FakeHandler { Throw = true };
-        using var up = new ScoreUploader(new HttpClient(h));
-        Assert.Equal(2, up.Servers.Count);
-        Assert.False(up.Servers[1].Enabled);                 // cqcontest.ru: URL da configurare
+        var now = new DateTime(2026, 12, 21, 12, 0, 0, DateTimeKind.Utc);
+        using var up = new ScoreUploader(new HttpClient(h)) { UtcNow = () => now };
+        Assert.Empty(up.Servers);                               // nessun server finché l'utente non sceglie
+        Assert.False(await up.UploadAsync("<x/>"));
+        Assert.Contains("Nessun server", up.LastStatus);
         up.Interval = TimeSpan.FromSeconds(10); Assert.Equal(TimeSpan.FromMinutes(2), up.Interval);
         up.Interval = TimeSpan.FromHours(5); Assert.Equal(TimeSpan.FromMinutes(60), up.Interval);
-        Assert.False(await up.UploadAsync("<dynamicresults>1</dynamicresults>"));
+        up.Interval = TimeSpan.FromMinutes(5);
+        var srv = ScoreServer.Cosb("IK0ABC", "pw");
+        up.Servers.Add(srv);
+        string? Xml(ScoreServer _) => "<dynamicresults>1</dynamicresults>";
+        // rete assente: ritenta dopo 1, poi 2, poi 4 minuti, mai oltre l'intervallo
+        await up.RunDueAsync(Xml);
         Assert.Contains("non raggiungibile", up.LastStatus);
         Assert.Equal(1, up.PendingCount);
-        h.Throw = false;
-        Assert.True(await up.UploadAsync("<dynamicresults>2</dynamicresults>"));
+        Assert.Equal(now.AddMinutes(1), up.NextAttemptUtc(srv));
+        await up.RunDueAsync(Xml);                              // non è ancora ora: nessun tentativo
+        Assert.Equal(now.AddMinutes(1), up.NextAttemptUtc(srv));
+        now = now.AddMinutes(1); await up.RunDueAsync(Xml);
+        Assert.Equal(now.AddMinutes(2), up.NextAttemptUtc(srv));
+        now = now.AddMinutes(2); await up.RunDueAsync(Xml);
+        Assert.Equal(now.AddMinutes(4), up.NextAttemptUtc(srv));
+        now = now.AddMinutes(4); await up.RunDueAsync(Xml);
+        Assert.Equal(now.AddMinutes(5), up.NextAttemptUtc(srv)); // 8 > 5: limitato all'intervallo
+        // la rete torna: invio riuscito, il prossimo dopo l'intervallo
+        h.Throw = false; h.Body = "{\"status\":200,\"status_message\":\"OK-Full\"}";
+        now = now.AddMinutes(5); await up.RunDueAsync(Xml);
         Assert.Equal(0, up.PendingCount);
         Assert.Single(h.Bodies);
-        Assert.StartsWith("xml=", h.Bodies[0]);
-        Assert.Contains("%3Cdynamicresults%3E2", h.Bodies[0]);
-        Assert.NotNull(up.LastSuccessUtc);
-        h.Status = HttpStatusCode.InternalServerError;
-        Assert.False(await up.UploadAsync("<x/>"));
-        Assert.Contains("HTTP 500", up.LastStatus);
-        up.Servers.Clear();
-        Assert.False(await up.UploadAsync("<x/>"));
+        Assert.Equal("<dynamicresults>1</dynamicresults>", h.Bodies[0]);
+        Assert.Contains("OK", up.LastStatus);
+        Assert.Equal(now, up.LastSuccessUtc);
+        Assert.Equal(now.AddMinutes(5), up.NextAttemptUtc(srv));
+        now = now.AddMinutes(1); await up.RunDueAsync(Xml);
+        Assert.Single(h.Bodies);                                // rispetta l'intervallo
+        // errore definitivo (contest chiuso): niente raffiche, si riprova solo all'intervallo
+        h.Body = "{\"status\":404,\"status_message\":\"Error! Contest is closed or is not valid\"}";
+        now = now.AddMinutes(4); await up.RunDueAsync(Xml);
+        Assert.Contains("contest chiuso", up.LastStatus);
+        Assert.Equal(now.AddMinutes(5), up.NextAttemptUtc(srv));
+        // nulla da inviare (invio spento per il contest aperto): nessuna richiesta
+        now = now.AddMinutes(5); await up.RunDueAsync(_ => null);
+        Assert.Equal(2, h.Bodies.Count);
+    }
+
+    [Fact]
+    public void OnlineScore_OffByDefaultAndPerContest()
+    {
+        var s = new OnlineScoreSettings();
+        Assert.False(s.AllContests);
+        Assert.False(s.AnyEnabled);
+        Assert.False(s.IsEnabledFor("CQWWCW"));
+        Assert.False(s.ContestRun);
+        s.SetEnabledFor("CQWWCW", true);
+        Assert.True(s.IsEnabledFor("cqwwcw"));
+        Assert.False(s.IsEnabledFor("ARIDX"));                  // i contest nuovi restano spenti
+        s.SetEnabledFor("CQWWCW", false);
+        Assert.False(s.AnyEnabled);
+        // ContestScope non ha un indirizzo suo: accende COSB
+        var servers = new OnlineScoreSettings { Cosb = false, ContestScope = true, ContestRun = true, CustomUrls = { "https://hamscore.com/postxml/", "non un url" } }.BuildServers();
+        Assert.Equal(new[] { ScoreService.Cosb, ScoreService.ContestRun, ScoreService.Custom }, servers.Select(x => x.Service).ToArray());
+        Assert.Equal("hamscore.com", servers[2].Name);
+    }
+
+    [Fact]
+    public void OnlineScore_MigrationFromLegacySettings()
+    {
+        // impostazioni nuove o vecchie senza invio: resta tutto spento e nessun avviso
+        var (fresh, n0) = OnlineScoreSettings.FromLegacy(false, 5, new[] { "https://contestonlinescore.com/post/" });
+        Assert.False(fresh.AnyEnabled); Assert.Null(n0); Assert.True(fresh.Cosb);
+        // invio acceso a mano dall'utente (il vecchio interruttore era spento di serie): la scelta resta, con un avviso
+        var (old, n1) = OnlineScoreSettings.FromLegacy(true, 1, new[] { "https://contestonlinescore.com/post/", "https://example.org/score" });
+        Assert.True(old.AllContests); Assert.NotNull(n1);
+        Assert.Equal(2, old.Minutes);                           // minimo 2 minuti
+        Assert.True(old.Cosb); Assert.False(old.ContestRun);
+        Assert.Equal(new[] { "https://example.org/score" }, old.CustomUrls);
+        var (run, _) = OnlineScoreSettings.FromLegacy(true, 10, new[] { "http://contest.run" });
+        Assert.False(run.Cosb); Assert.True(run.ContestRun); Assert.Empty(run.CustomUrls);
     }
 }

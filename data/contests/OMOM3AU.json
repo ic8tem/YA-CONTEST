@@ -1,0 +1,117 @@
+{
+ "id": "OMOM3AU",
+ "name": "Memoriál Ondreja Oravca OM3AU (SZR)",
+ "cabrillo": "OM-OM3AU",
+ "sponsor": "SZR (Slovenský zväz rádioamatérov), VKV komisia",
+ "rulesUrl": "https://vkv.szr.sk/stranky/podmienky/memorial_om3au.html",
+ "rulesVersion": "Podmienky Memoriálu OM3AU (pagina SZR) e Všeobecné podmienky pretekov a súťaží na VKV valide dal 16-04-2025 · verificato il 2026-12-21",
+ "when": "primo weekend completo di giugno, sabato 14:00 – domenica 14:00 UTC (2027: 5–6 giugno), insieme al contest microonde",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest slovacco organizzato dalla SZR in memoria di Ondrej Oravec, OM3AU, con risultati ogni anno (2026 compreso); classificate le stazioni slovacche e straniere. Si svolge nel weekend del contest microonde IARU (che usa le bande da 1,3 GHz: definizione OKMIKROVLNY per la Cechia). Bande 144 e 432 MHz (sul portale «145» e «435»). Categorie: 1. 144 MHz single, 2. 144 MHz multi, 3. 432 MHz single, 4. 432 MHz multi (più check-log). Modi CW e fonia. Scambio: RS(T) + progressivo da 001 (per banda) + locatore WW a 6 caratteri. Punti: 1 per km, 1 punto nello stesso locatore piccolo; risultato = somma dei punti. Per il resto valgono le condizioni generali VKV SZR (dal 16-04-2025): 111,2 km/grado, punteggio ricalcolato dal valutatore; una stazione una volta per banda; stazione entro 500 m, senza cambiare posto (remote con le stesse regole); single = un operatore senza aiuto esterno, nemmeno per fissare sked; un segnale per banda; non valgono cross-band, EME e ripetitori; DX cluster (anche RBN) e ON4KST ammessi, vietato l'autospot e chiedere o confermare parti del codice in chat; QSO annullato per errori in nominativo, rapporto, progressivo o locatore o per orario sbagliato di oltre 10 minuti; esclusione se gli errori fanno perdere ai corrispondenti oltre il 30% dei QSO. Log EDI per banda entro il primo mercoledì dopo il contest alle 23:59:59 UTC tramite il modulo web di vkv.szr.sk (eccezionalmente via e-mail a vkvlogy@gmail.com); log in altri formati solo per controllo.",
+ "rules": {
+  "source": "SZR VKV komisia, Memoriál Ondreja Oravca OM3AU, https://vkv.szr.sk/stranky/podmienky/memorial_om3au.html, e Všeobecné podmienky pretekov a súťaží na VKV (dal 16-04-2025), https://vkv.szr.sk/stranky/podmienky/vseob_podm.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Memoriál OM3AU: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "1",
+    "label": "144 MHz singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Un operatore senza alcun aiuto esterno."
+   },
+   {
+    "id": "2",
+    "label": "144 MHz multi-operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": ""
+   },
+   {
+    "id": "3",
+    "label": "432 MHz singolo operatore",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Un operatore senza alcun aiuto esterno."
+   },
+   {
+    "id": "4",
+    "label": "432 MHz multi-operatore",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": ""
+   },
+   {
+    "id": "CHECK",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://vkv.szr.sk",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Un log EDI per banda entro il primo mercoledì dopo il contest (23:59:59 UTC) tramite il modulo web di vkv.szr.sk; eccezionalmente via e-mail a vkvlogy@gmail.com."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

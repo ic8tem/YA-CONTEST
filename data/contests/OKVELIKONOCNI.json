@@ -1,0 +1,231 @@
+{
+ "id": "OKVELIKONOCNI",
+ "name": "Velikonoční závod (Radioklub Tanvald OK1KKT)",
+ "cabrillo": "OK-VELIKONOCNI",
+ "sponsor": "Radioklub Tanvald (OK1KKT)",
+ "rulesUrl": "http://ok1kkt.cz/podminky.php",
+ "rulesVersion": "Velikonoční závod – Podmínky (valide dal 22 aprile 2013), pagina http://ok1kkt.cz/podminky.php · verificato il 2026-12-21",
+ "when": "domenica di Pasqua, 08:00–14:00 UTC (2027: 28 marzo); segue la gara dei ragazzi 14:00–15:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest di Pasqua del Radioklub Tanvald (OK1KKT), con risultati pubblicati ogni anno (2026 provvisori). Bande da 144 MHz a 76 GHz, ognuna con categorie SO e MO (1–20). Valgono anche i QSO con stazioni che non partecipano, che però devono passare il codice completo con progressivo (000 non è un progressivo valido: QSO annullato). Modi: CW e fonia secondo le raccomandazioni IARU R1. Stazione entro un cerchio di 500 m, senza cambiare posto; DX cluster libero; un segnale per banda; più stazioni possono trasmettere dallo stesso posto. Non valgono EME, cross-band e ripetitori. Una stazione una sola volta per banda; i doppi vanno segnati (RPT, DUPE) a 0 punti: un doppio contato costa 10 volte i suoi punti (penalità che il programma non applica). Scambio: RS(T) + progressivo da 001 su ogni banda + locatore WW. Punti: 1 per km (111,2 km/grado, WGS-84), 1 punto nello stesso locatore; nessun moltiplicatore. Log solo EDI (REG1TEST), uno per banda, entro il 10° giorno solo tramite il modulo web su ok1kkt.cz (Velikonoční závod → Poslat deník); chi non compare nei risultati provvisori non è classificato. QSO annullato per errori nel codice ricevuto o orario sbagliato di oltre 10 minuti; esclusione per oltre il 10% di distanze calcolate male, dati falsi o comportamento antisportivo. Premi: «grande uovo» al record di punti sommando tutte le bande, «piccole uova» ai primi tre SO e MO (con almeno 15 stazioni; il primo con almeno 5), alla migliore stazione straniera e al miglior NOVICE (scrivere NOVICE nel campo [Remarks] dell'EDI). Velikonoční závod dětí (gara dei ragazzi) 14:00–15:00 UTC subito dopo: max 10 W, solo operatori sotto i 18 anni (data di nascita in [Remarks]), classifica assoluta sommando le bande; per farla basta usare questa definizione nell'ora 14–15.",
+ "rules": {
+  "source": "Radioklub Tanvald OK1KKT, Velikonoční závod – Podmínky (dal 22-04-2013), http://ok1kkt.cz/podminky.php, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Velikonoční závod: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "1",
+    "label": "144 MHz singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "2",
+    "label": "144 MHz multi-operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "3",
+    "label": "432 MHz singolo operatore",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "4",
+    "label": "432 MHz multi-operatore",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "5",
+    "label": "1,3 GHz singolo operatore",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "6",
+    "label": "1,3 GHz multi-operatore",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "7",
+    "label": "2,3 GHz singolo operatore",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "8",
+    "label": "2,3 GHz multi-operatore",
+    "band": "2.3G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "9",
+    "label": "3,4 GHz singolo operatore",
+    "band": "3.4G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "10",
+    "label": "3,4 GHz multi-operatore",
+    "band": "3.4G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "11",
+    "label": "5,7 GHz singolo operatore",
+    "band": "5.7G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "12",
+    "label": "5,7 GHz multi-operatore",
+    "band": "5.7G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "13",
+    "label": "10 GHz singolo operatore",
+    "band": "10G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "14",
+    "label": "10 GHz multi-operatore",
+    "band": "10G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "15",
+    "label": "24 GHz singolo operatore",
+    "band": "24G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "16",
+    "label": "24 GHz multi-operatore",
+    "band": "24G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "17",
+    "label": "47 GHz singolo operatore",
+    "band": "47G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "18",
+    "label": "47 GHz multi-operatore",
+    "band": "47G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   },
+   {
+    "id": "19",
+    "label": "76 GHz singolo operatore",
+    "band": "75G",
+    "operator": "SINGLE-OP",
+    "notes": "Senza alcun aiuto esterno (apparati, antenne, log, packet)."
+   },
+   {
+    "id": "20",
+    "label": "76 GHz multi-operatore",
+    "band": "75G",
+    "operator": "MULTI-OP",
+    "notes": "Tutte le altre stazioni."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://ok1kkt.cz",
+   "deadlineDays": 10,
+   "format": "edi",
+   "notes": "Un log EDI per banda, solo tramite il modulo web su ok1kkt.cz (Velikonoční závod → Poslat deník); problemi: ok1miq@volny.cz."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "id": "OKQRPZIMNI",
+ "name": "Zimní QRP závod na VKV (ČAV)",
+ "cabrillo": "OK-QRP-ZIMNI",
+ "sponsor": "ČAV – Českoslovenští amatéři vysílači",
+ "rulesUrl": "https://ok5cav.cz/index.php/zimni-qrp-zavod-pravidla/",
+ "rulesVersion": "Zimní QRP závod – propozice valide dal 1° gennaio 2011 (pagina ČAV del 29-01-2020) · verificato il 2026-12-21",
+ "when": "domenica del primo weekend completo di febbraio: 432 MHz 09:00–11:00 UTC, 144 MHz 11:00–13:00 UTC (2027: 7 febbraio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "70cm",
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest QRP invernale internazionale indetto dai ČAV, con risultati ogni anno (2026 compreso). Due bande in orari diversi: 432 MHz 09–11 UTC e 144 MHz 11–13 UTC. Modi CW e fonia secondo le raccomandazioni IARU R1. Corrente elettrica ammessa sul posto, ma tutti gli apparati (RTX, rotore, PC…) vanno alimentati solo da fonti chimiche (batterie), ricaricabili durante il contest solo con celle solari, Peltier o generatori a forza umana; antenne montate al più presto il venerdì prima. Progressivo da 001 su ogni banda. Stazione in un posto qualsiasi, tutta entro un cerchio di 500 m, senza cambiare posto; vietati RX/TX remoti; un segnale per volta; più stazioni possono trasmettere dallo stesso posto. Potenza massima 10 W (somma degli stadi finali). Non valgono EME, cross-band e ripetitori. Una stazione una sola volta per banda; i doppi vanno segnati (RPT, DUPE) a 0 punti. DX cluster, chat e telefono non limitati. Scambio: RS(T) + progressivo da 001 + locatore WW; anche chi non partecipa deve passare il codice completo; 000 non è un progressivo valido (QSO annullato). Punti: 1 per km (111,2 km/grado, WGS-84), 1 punto nello stesso locatore; nessun moltiplicatore. QSO annullato per qualsiasi errore nel codice ricevuto o orario sbagliato di oltre 10 minuti. Log EDI (REG1TEST) oppure cartaceo (fotocopia leggibile o scansione con i punti segnati), via e-mail a qrp@seznam.cz o per posta a Miroslav Bečev, Neustupného 1831, 155 00 Praha 5. Classifica per ogni banda e generale (somma dei punti delle due bande), singoli e multi insieme; diploma ai primi tre. Log entro il 10° giorno.",
+ "rules": {
+  "source": "ČAV, Zimní QRP závod, https://ok5cav.cz/index.php/zimni-qrp-zavod-pravidla/, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Zimní QRP závod: solo CW e fonia"
+   },
+   {
+    "when": {
+     "band": [
+      "70cm"
+     ],
+     "utc": "11:00-12:59"
+    },
+    "reason": "Zimní QRP závod: 432 MHz solo 09:00–11:00 UTC"
+   },
+   {
+    "when": {
+     "band": [
+      "2"
+     ],
+     "utc": "09:00-10:59"
+    },
+    "reason": "Zimní QRP závod: 144 MHz solo 11:00–13:00 UTC"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "144",
+    "label": "144 MHz QRP (≤10 W, a batteria)",
+    "band": "2M",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Singoli e multi classificati insieme."
+   },
+   {
+    "id": "432",
+    "label": "432 MHz QRP (≤10 W, a batteria)",
+    "band": "432",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Singoli e multi classificati insieme."
+   },
+   {
+    "id": "ALL",
+    "label": "Classifica generale (144 + 432 MHz)",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Somma dei punti delle due bande."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "qrp@seznam.cz",
+   "deadlineDays": 10,
+   "format": "edi",
+   "notes": "Log EDI o cartaceo entro il 10° giorno via e-mail a qrp@seznam.cz o per posta a Miroslav Bečev, Neustupného 1831, 155 00 Praha 5."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ },
+ "qrpMaxW": 10
+}

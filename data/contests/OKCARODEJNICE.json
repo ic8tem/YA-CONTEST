@@ -1,0 +1,146 @@
+{
+ "id": "OKCARODEJNICE",
+ "name": "Pohotovostní závod pálení čarodějnic (OK1SRD)",
+ "cabrillo": "OK-CARODEJNICE",
+ "sponsor": "OK1SRD",
+ "rulesUrl": "http://ok1srd.hrnek.cz/carodej/carodej.php?show",
+ "rulesVersion": "Podmínky na http://ok1srd.hrnek.cz/carodej/carodej.php?show (con la nota 2023) · verificato il 2026-12-21",
+ "when": "ogni 30 aprile, 18:00–20:00 UTC (20–22 ora legale ceca)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "80"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "FIREYL": {
+   "field": "nr",
+   "regex": "(?i)^(?=.*OHE[NŇ])(?=.*YL)"
+  },
+  "FIRE": {
+   "field": "nr",
+   "regex": "(?i)OHE[NŇ]"
+  },
+  "YL": {
+   "field": "nr",
+   "regex": "(?i)YL"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr / OHEŇ / YL"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore (facolt.)",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "FIREYL"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "his": "FIRE"
+   },
+   "points": 5
+  },
+  {
+   "when": {
+    "his": "YL"
+   },
+   "points": 2
+  },
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "adif",
+ "notes": "Contest per la festa del «rogo delle streghe» (pálení čarodějnic), organizzato e valutato da OK1SRD, con risultati ogni anno (2026 compreso). Chiamata «Čarodějnice závod», in CW «C TEST». Categorie: 144 MHz e 3,5 MHz, ognuna SO e MO (le stazioni di club sempre MO). Modi FM, SSB, CW secondo licenza. Scambio: RS(T) + progressivo; chi trasmette accanto a un falò acceso passa la parola OHEŇ al posto del numero, le stazioni operate da YL/XYL aggiungono YL; altri dati (locatore, nome, QTH) facoltativi. Punti: QSO con qualsiasi stazione, anche non in gara, 1 punto; con stazione operata da YL/XYL 2 punti; con stazione al falò 5 punti; con YL/XYL al falò 10 punti (il programma li ricava dal campo Nr ricevuto: OHEŇ/OHEN → 5, YL → 2, entrambi → 10). Chi trasmette dal falò aggiunge 5 punti al totale di ogni categoria in cui ha fatto almeno un QSO (bonus non calcolato dal programma). Nessun moltiplicatore: risultato = somma dei punti. QSO via ripetitore non validi (si può fissare un QSO diretto); DX cluster ammesso. Doppi non indicati (il programma: una volta per banda). Log entro 10 giorni a OK1SRD per posta o e-mail (pepadoma@seznam.cz); EDI, ADIF ed Excel graditi ma non obbligatori. Il programma esporta in ADIF perché il formato EDI non prevede la banda 3,5 MHz. Limite: il programma invia sempre il progressivo; al falò va passato OHEŇ a voce/in CW.",
+ "rules": {
+  "source": "OK1SRD, Pohotovostní závod pálení čarodějnic, http://ok1srd.hrnek.cz/carodej/carodej.php?show, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Pálení čarodějnic: solo FM, SSB e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "144 SO",
+    "label": "144 MHz singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": ""
+   },
+   {
+    "id": "144 MO",
+    "label": "144 MHz multi-operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Le stazioni di club sono sempre MO."
+   },
+   {
+    "id": "3,5 SO",
+    "label": "3,5 MHz singolo operatore",
+    "band": "80M",
+    "operator": "SINGLE-OP",
+    "notes": ""
+   },
+   {
+    "id": "3,5 MO",
+    "label": "3,5 MHz multi-operatore",
+    "band": "80M",
+    "operator": "MULTI-OP",
+    "notes": "Le stazioni di club sono sempre MO."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "pepadoma@seznam.cz",
+   "deadlineDays": 10,
+   "format": "adif",
+   "notes": "Entro 10 giorni a OK1SRD per posta o e-mail; EDI, ADIF ed Excel graditi ma non obbligatori."
+  },
+  "checks": {
+   "serialIncreasing": false
+  }
+ }
+}

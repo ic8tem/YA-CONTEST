@@ -1,0 +1,110 @@
+{
+ "id": "OKMIKROVLNY",
+ "name": "Mikrovlnný závod (ČRK, contest microonde di giugno)",
+ "cabrillo": "OK-MIKROVLNY",
+ "sponsor": "ČRK (Český radioklub)",
+ "rulesUrl": "https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449",
+ "rulesVersion": "Všeobecné podmínky závodů na VKV (VPZVKV_2025_final.pdf, valide dal 1° gennaio 2025), pagina https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu · verificato il 2026-12-21",
+ "when": "primo weekend completo di giugno, sabato 14:00 – domenica 14:00 UTC (2027: 5–6 giugno)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest microonde di giugno (IARU R1) organizzato in Cechia dal Český radioklub con le «Condizioni generali dei contest VHF» (VPZVKV, dal 1° gennaio 2025). Solo bande da 1,3 GHz in su: 1,3–2,4–3,4–5,7–10–24–47–76–120–134–245 GHz (sul portale vkvzavody.crk.cz le classifiche sono solo da 1,3 GHz; 145/435 MHz nello stesso weekend sono del Memoriál OM3AU slovacco, definizione OMOM3AU). Nel 2026 il portale ČRK lo ha chiamato «Memoriál Pavla Šíra – OK1AIY» (6–7 giugno 2026), con le stesse regole. Scambio RS(T) + progressivo da 001 per banda + locatore WW a 6 caratteri; una stazione una volta per banda; 1 punto per km (111,2 km/grado), 1 punto nello stesso locatore, nessun moltiplicatore; punteggio ricalcolato dal valutatore. Categorie SO, MO, CHECK per banda (niente LP/QRP né 6 ore, che il regolamento prevede solo a 145/435 MHz). Modi CW e fonia; non valgono EME, cross-band e ripetitori. Stazione entro 500 m, un segnale per banda, cluster/chat ammessi ma niente autospot né scambio del codice fuori banda. Log EDI per banda (05/06 = 1,3 GHz, 07/08 = 2,4 GHz, 09/10 = 3,4 GHz, 11/12 = 5,7 GHz, 13/14 = 10 GHz, 15/16 = 24 GHz, 17/18 = 47 GHz, 19/20 = 76 GHz, 21–26 = 120/134/245 GHz) entro il mercoledì sul portale vkvzavody.crk.cz. Vale per il Campionato ceco VKV (MČR).",
+ "rules": {
+  "source": "ČRK, Všeobecné podmínky závodů na VKV (valide dal 1° gennaio 2025), https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449; bande e categorie dal portale https://vkvzavody.crk.cz (2025–2026), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Mikrovlnný závod: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore, stesso nominativo su tutte le bande, senza aiuto esterno (anche per rotazione antenne, log, accesso ai cluster o sked fissati da altri)."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Più operatori, stesso nominativo su tutte le bande; nel file EDI almeno un operatore in MOpe1/MOpe2."
+   },
+   {
+    "id": "CHECK",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log inviato solo per controllo, senza classifica."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vkvzavody.crk.cz",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Un file EDI per banda, nome «NN»+nominativo.edi (05/06 = SO/MO 1,3 GHz … 25/26 = 245 GHz), PBand nel formato «1.3 GHz», «2.4 GHz»…; entro il mercoledì dopo il contest sul portale vkvzavody.crk.cz (riserva vkvzavody@crk.cz)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

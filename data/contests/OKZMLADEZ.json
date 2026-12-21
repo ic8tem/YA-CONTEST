@@ -1,0 +1,104 @@
+{
+ "id": "OKZMLADEZ",
+ "name": "Závod mládeže na VKV (ČRK)",
+ "cabrillo": "OK-ZAVOD-MLADEZE",
+ "sponsor": "ČRK (Český radioklub)",
+ "rulesUrl": "https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/zavod-mladeze-na-vkv",
+ "rulesVersion": "Podmínky Závod mládeže na VKV (pagina ČRK) e Všeobecné podmínky závodů na VKV 2025 · verificato il 2026-12-21",
+ "when": "domenica del primo weekend completo di agosto, 07:00–13:00 UTC (2027: 8 agosto)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest nazionale per i giovani del Český radioklub, solo 144 MHz (sul portale «145 MHz»). Classificati solo operatori sotto i 18 anni il giorno del contest; contano i QSO con tutti, anche con stazioni che non partecipano e straniere. Categorie: singolo operatore 144 MHz 10 W e multi operatore 144 MHz 10 W (nel multi nessun operatore può avere 18 anni o più). Nel log nome, cognome e data di nascita di tutti gli operatori. Postazione e alimentazione libere. Scambio: RS(T) + progressivo da 001 + locatore WW; un solo QSO valido con ogni stazione. Valgono anche i QSO con stazioni che non partecipano e non passano il progressivo: in quel caso si scrive 999 come numero. Per il resto valgono le Condizioni generali VKV del ČRK (2025): 1 punto per km (111,2 km/grado), 1 punto nello stesso locatore, nessun moltiplicatore; stazione entro 500 m; cluster/chat ammessi ma niente autospot né scambio del codice fuori banda; log EDI entro la 3ª giornata sul portale vkvzavody.crk.cz (riserva vkvzavody@crk.cz). Il programma non conosce l'età degli operatori: va scritta nel log a mano. Lo stesso giorno e alla stessa ora c'è il Letní QRP závod (OKQRPLETNI).",
+ "rules": {
+  "source": "ČRK, Závod mládeže na VKV, https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/zavod-mladeze-na-vkv, e Všeobecné podmínky závodů na VKV 2025, https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Závod mládeže: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore 144 MHz 10 W",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Un operatore sotto i 18 anni, senza alcun aiuto esterno."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore 144 MHz 10 W",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "powerMaxW": 10,
+    "notes": "Tutti gli operatori sotto i 18 anni."
+   },
+   {
+    "id": "CHECK",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vkvzavody.crk.cz",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Log EDI entro il mercoledì dopo il contest sul portale vkvzavody.crk.cz, con nome, cognome e data di nascita degli operatori."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

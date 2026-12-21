@@ -1,0 +1,128 @@
+{
+ "id": "OKSUBREG1",
+ "name": "I. subregionální závod (ČRK)",
+ "cabrillo": "OK-SUBREG-1",
+ "sponsor": "ČRK (Český radioklub)",
+ "rulesUrl": "https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449",
+ "rulesVersion": "Všeobecné podmínky závodů na VKV (VPZVKV_2025_final.pdf, valide dal 1° gennaio 2025), pagina https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu · verificato il 2026-12-21",
+ "when": "primo weekend completo di marzo, sabato 14:00 – domenica 14:00 UTC (2027: 6–7 marzo)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "I. Contest subregionale IARU R1 organizzato in Cechia dal Český radioklub con le «Condizioni generali dei contest VHF» (VPZVKV, valide dal 1° gennaio 2025), le stesse del Polní den. Classifica nazionale solo per le stazioni che operano dal territorio ceco; i log delle altre servono per il controllo. Bande: 145 e 435 MHz, 1,3–2,4–3,4–5,7–10–24–47–76–120–134–245 GHz, ognuna con classifica propria. Modi: CW e fonia nei segmenti IARU R1. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore WW a 6 caratteri; una stazione una sola volta per banda (vale il primo QSO completo e corretto, i doppi non vanno segnati). Punti: 1 per km (111,2 km/grado, WGS-84), 1 punto nello stesso locatore; nessun moltiplicatore; il punteggio ufficiale è quello ricalcolato dal valutatore. Categorie: SO, MO, CHECK; a 145 e 435 MHz classifiche LP (≤100 W) e QRP (≤5 W) assegnate in automatico dalla potenza SPowe del file EDI, e categorie 6 ore (PSect=6H SO / 6H MO, file 61–64) come nei risultati 2026 del portale vkvzavody.crk.cz. Per la classifica IARU LP va scritto PSect=SO-LP o MO-LP. Non valgono EME, cross-band e ripetitori. Un solo segnale per banda; stazione entro un cerchio di 500 m, senza cambiare posto; remote con le stesse regole. Cluster e chat ammessi, vietati autospot, sked via telefono/e-mail e scambio di parti del codice fuori banda. Log EDI ([REG1TEST;1]) uno per banda, nome «NN»+nominativo.edi, entro la 3ª giornata (mercoledì) sul portale vkvzavody.crk.cz (riserva vkvzavody@crk.cz). QSO annullato per qualsiasi errore in nominativo, rapporto, progressivo o locatore (3ª cifra dell'RST e suffisso /p non contano); log escluso se oltre il 30% dei QSO ha l'orario sbagliato di più di 10 minuti. Vale per il Campionato ceco VKV (MČR). Si svolge in marzo, insieme ai subregionali degli altri paesi IARU R1 (in OM: SZR).",
+ "rules": {
+  "source": "ČRK, Všeobecné podmínky závodů na VKV (valide dal 1° gennaio 2025), https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449; categorie dal portale https://vkvzavody.crk.cz (risultati 2026), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "I. subregionální závod: solo CW e fonia (i modi digitali hanno il contest OK Activity MGM)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore, stesso nominativo su tutte le bande, senza aiuto esterno (anche per rotazione antenne, log, accesso ai cluster o sked fissati da altri). A 145 e 435 MHz classifiche LP (≤100 W) e QRP (≤5 W) dalla potenza dichiarata nel file EDI."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Più operatori, stesso nominativo su tutte le bande; nel file EDI almeno un operatore in MOpe1/MOpe2. A 145 e 435 MHz classifiche LP (≤100 W) e QRP (≤5 W) dalla potenza dichiarata."
+   },
+   {
+    "id": "6H SO",
+    "label": "6 ore singolo operatore (145 e 435 MHz)",
+    "operator": "SINGLE-OP",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Solo a 145 e 435 MHz (PSect=6H SO, file 61/63): 6 ore in al massimo due parti, pausa di almeno 2 ore; i QSO fatti dopo vanno lasciati nel log e sono tolti in automatico dalla classifica 6 ore."
+   },
+   {
+    "id": "6H MO",
+    "label": "6 ore multi-operatore (145 e 435 MHz)",
+    "operator": "MULTI-OP",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Solo a 145 e 435 MHz (PSect=6H MO, file 62/64): 6 ore in al massimo due parti, pausa di almeno 2 ore."
+   },
+   {
+    "id": "CHECK",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log inviato solo per controllo, senza classifica."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vkvzavody.crk.cz",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Un file EDI per banda, nome «NN»+nominativo.edi (01/02 = SO/MO 145 MHz, 03/04 = 435 MHz, 05/06 = 1,3 GHz, 07/08 = 2,4 GHz, 09/10 = 3,4 GHz, 11/12 = 5,7 GHz, 13/14 = 10 GHz, 15/16 = 24 GHz, 17/18 = 47 GHz, 19/20 = 76 GHz, 21/22 = 120 GHz, 23/24 = 134 GHz, 25/26 = 245 GHz); testata obbligatoria TName, TDate, PCall, PWWLo, PSect (SO, MO o CHECK), RCall, MOpe1/2, PBand nel formato «145 MHz», «1.3 GHz», «2.4 GHz»…, RHBBS, SPowe, SAnte, SAntH. Entro il mercoledì dopo il contest sul portale vkvzavody.crk.cz (riserva: vkvzavody@crk.cz)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -58,7 +58,7 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Polní den (Field Day) = III. contest subregionale della IARU R1, organizzato in Cechia dal Český radioklub con le «Condizioni generali dei contest VHF» (VPZVKV, dal 1° gennaio 2025); le stesse regole valgono per il I. subregionale (marzo), il II. (maggio) e il contest microonde (giugno), primo weekend completo del mese 14:00–14:00 UTC. Classifica nazionale solo per le stazioni che operano dal territorio ceco: i log delle altre stazioni servono per il controllo. Bande: 145 e 435 MHz, 1,3–2,4–3,4–5,7–10–24–47–76–120–134–245 GHz (50 e 70 MHz solo nei contest IARU R1 50/70). Modi: tutti i modi CW e fonia nei segmenti IARU R1. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore WW a 6 caratteri; una stazione una sola volta per banda (vale il primo QSO completo e corretto; i doppi non vanno segnati). Punti: 1 per km (fattore 111,2 km/grado, WGS-84), 1 punto nello stesso locatore; nessun moltiplicatore, punteggio = somma dei km; il punteggio ufficiale è quello ricalcolato dal valutatore. Categorie: SO, MO, CHECK; a 145 e 435 MHz classifiche aggiuntive LP (≤100 W) e QRP (≤5 W) assegnate automaticamente dalla potenza dichiarata (SPowe) nel file EDI. Non valgono EME, cross-band e ripetitori terrestri o satellitari. Un solo segnale per banda; tutta la stazione entro un cerchio di 500 m di diametro, senza cambiare posto; remote ammesso con le stesse regole. Cluster e chat (ON4KST) ammessi, ma vietati l'autospot e qualsiasi scambio di parti del codice fuori banda; vietati telefono/e-mail per fissare sked. Log EDI ([REG1TEST;1]) uno per banda con nome file «NN»+nominativo.edi (es. 01OK1XXX.edi = SO 145 MHz, 02 = MO 145, 03/04 = 435 MHz, 05/06 = 1,3 GHz…), PBand nel formato dei regolamenti («145 MHz», «1.3 GHz», «2.4 GHz»…), entro la 3ª giornata (mercoledì) sul portale vkvzavody.crk.cz (in caso di guasto e-mail vkvzavody@crk.cz). QSO annullato per qualsiasi errore in nominativo, rapporto, progressivo o locatore (la 3ª cifra dell'RST e il suffisso /p non contano). Log escluso se oltre il 30% dei QSO ha l'orario sbagliato di più di 10 minuti. Per gli stranieri il log vale come controllo (o va mandato al proprio VHF manager se il paese organizza lo stesso subregionale).",
+ "notes": "Polní den (Field Day) = III. contest subregionale della IARU R1, organizzato in Cechia dal Český radioklub con le «Condizioni generali dei contest VHF» (VPZVKV, dal 1° gennaio 2025); le stesse regole valgono per il I. subregionale (marzo), il II. (maggio) e il contest microonde (giugno), primo weekend completo del mese 14:00–14:00 UTC. Classifica nazionale solo per le stazioni che operano dal territorio ceco: i log delle altre stazioni servono per il controllo. Bande: 145 e 435 MHz, 1,3–2,4–3,4–5,7–10–24–47–76–120–134–245 GHz (50 e 70 MHz solo nei contest IARU R1 50/70). Modi: tutti i modi CW e fonia nei segmenti IARU R1. Scambio: RS(T) + progressivo da 001 su ogni banda + locatore WW a 6 caratteri; una stazione una sola volta per banda (vale il primo QSO completo e corretto; i doppi non vanno segnati). Punti: 1 per km (fattore 111,2 km/grado, WGS-84), 1 punto nello stesso locatore; nessun moltiplicatore, punteggio = somma dei km; il punteggio ufficiale è quello ricalcolato dal valutatore. Categorie: SO, MO, CHECK; a 145 e 435 MHz classifiche aggiuntive LP (≤100 W) e QRP (≤5 W) assegnate automaticamente dalla potenza dichiarata (SPowe) nel file EDI, e categorie 6 ore (PSect=6H SO / 6H MO, file 61–64: 6 ore in al massimo due parti con pausa di almeno 2 ore), presenti nei risultati 2026 del portale vkvzavody.crk.cz. Non valgono EME, cross-band e ripetitori terrestri o satellitari. Un solo segnale per banda; tutta la stazione entro un cerchio di 500 m di diametro, senza cambiare posto; remote ammesso con le stesse regole. Cluster e chat (ON4KST) ammessi, ma vietati l'autospot e qualsiasi scambio di parti del codice fuori banda; vietati telefono/e-mail per fissare sked. Log EDI ([REG1TEST;1]) uno per banda con nome file «NN»+nominativo.edi (es. 01OK1XXX.edi = SO 145 MHz, 02 = MO 145, 03/04 = 435 MHz, 05/06 = 1,3 GHz…), PBand nel formato dei regolamenti («145 MHz», «1.3 GHz», «2.4 GHz»…), entro la 3ª giornata (mercoledì) sul portale vkvzavody.crk.cz (in caso di guasto e-mail vkvzavody@crk.cz). QSO annullato per qualsiasi errore in nominativo, rapporto, progressivo o locatore (la 3ª cifra dell'RST e il suffisso /p non contano). Log escluso se oltre il 30% dei QSO ha l'orario sbagliato di più di 10 minuti. Per gli stranieri il log vale come controllo (o va mandato al proprio VHF manager se il paese organizza lo stesso subregionale).",
  "rules": {
   "source": "ČRK, Všeobecné podmínky závodů na VKV (valide dal 1° gennaio 2025), https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449, verificato il 2026-12-21",
   "forbidden": [
@@ -90,6 +90,22 @@
     "label": "Multi-operatore",
     "operator": "MULTI-OP",
     "notes": "Più operatori, stesso nominativo su tutte le bande; nel file EDI almeno un operatore in MOpe1/MOpe2. A 145 e 435 MHz classifiche LP (≤100 W) e QRP (≤5 W) dalla potenza dichiarata."
+   },
+   {
+    "id": "6H SO",
+    "label": "6 ore singolo operatore (145 e 435 MHz)",
+    "operator": "SINGLE-OP",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Solo a 145 e 435 MHz (PSect=6H SO, file 61/63): 6 ore in al massimo due parti, pausa di almeno 2 ore; i QSO fatti dopo vanno lasciati nel log e sono tolti in automatico dalla classifica 6 ore."
+   },
+   {
+    "id": "6H MO",
+    "label": "6 ore multi-operatore (145 e 435 MHz)",
+    "operator": "MULTI-OP",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Solo a 145 e 435 MHz (PSect=6H MO, file 62/64): 6 ore in al massimo due parti, pausa di almeno 2 ore."
    },
    {
     "id": "CHECK",

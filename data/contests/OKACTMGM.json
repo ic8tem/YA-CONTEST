@@ -1,0 +1,175 @@
+{
+ "id": "OKACTMGM",
+ "name": "OK Activity MGM (ČRK) 144/432/1296 MHz",
+ "cabrillo": "OK-ACTIVITY-MGM",
+ "sponsor": "ČRK (Český radioklub), valutazione Radioklub OK1KPA",
+ "rulesUrl": "https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/ok-activity-mgm",
+ "rulesVersion": "Podmínky OK Activity MGM approvate dal consiglio ČRK, valide dal 1° settembre 2026 (pagina ufficiale ČRK) · verificato il 2026-12-21",
+ "when": "mercoledì 17:00–21:00 UTC: 144 MHz il primo mercoledì del mese, 432 MHz il secondo, 1296 MHz il terzo. 2027 – 144: 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432: 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12; 1296: 20/1, 17/2, 17/3, 21/4, 19/5, 16/6, 21/7, 18/8, 15/9, 20/10, 17/11, 15/12",
+ "modes": [
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto (dB)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "squareRing"
+ },
+ "pointAdds": [
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato"
+  }
+ ],
+ "score": "sumBandPointsTimesMults",
+ "logFormat": "edi",
+ "notes": "Contest internazionale mensile per i modi digitali (MGM: FT4, FT8, JT65, Q65…) del Český radioklub, valutato da OK1KPA (vkvpa.hamradio.cz): mercoledì 17–21 UTC, 144 MHz il primo mercoledì del mese, 432 MHz il secondo, 1296 MHz il terzo; stranieri nelle categorie DX (7–12). Modi MGM nei segmenti IARU R1; non valgono EME, MS, cross-band e ripetitori. Scambio: rapporto (anche in dB) + locatore WW (bastano 4 caratteri). Una stazione una sola volta per banda, qualunque sia il modo; un solo segnale per banda. Punti per QSO in base al quadrato grande (4 caratteri): 2 nel proprio quadrato, 3 nei confinanti e 1 in più per ogni anello successivo. Moltiplicatori: i quadrati grandi lavorati sulla banda, compreso il proprio, che per regolamento conta SEMPRE anche se non lavorato (il programma lo conta solo se lavorato: aggiungere 1). Risultato = somma dei punti × somma dei moltiplicatori. Log EDI o ADIF entro il 3° giorno (il sabato dopo) solo tramite il robot http://vkvpa.hamradio.cz; facoltativo indicare QRP (≤5 W) o LP (≤100 W). Classifica di ogni turno e annuale; diploma al vincitore di ogni categoria (ai primi tre con più di 15 stazioni). Valgono anche i punti 3, 8–12, 15, 25–28 delle condizioni generali VKV del ČRK (stazione entro 500 m, cluster/chat ammessi ma niente autospot né scambio di dati del QSO fuori banda, niente sked via telefono/e-mail, esclusione se oltre il 30% dei QSO ha l'orario sbagliato di più di 10 minuti). Limite del programma: con un locatore ricevuto non valido il QSO prende 1 punto invece di 0.",
+ "rules": {
+  "source": "ČRK, OK Activity MGM (condizioni in vigore dal 1° settembre 2026), https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/ok-activity-mgm, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "OK Activity MGM: solo modi digitali generati da macchina (FT4, FT8, JT65, Q65…)"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "1",
+    "label": "144 MHz singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK; nella classifica si possono vedere a parte QRP (≤5 W) e LP (≤100 W)."
+   },
+   {
+    "id": "2",
+    "label": "144 MHz multi-operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK; nella classifica si possono vedere a parte QRP (≤5 W) e LP (≤100 W)."
+   },
+   {
+    "id": "3",
+    "label": "432 MHz singolo operatore",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK; nella classifica si possono vedere a parte QRP (≤5 W) e LP (≤100 W)."
+   },
+   {
+    "id": "4",
+    "label": "432 MHz multi-operatore",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK; nella classifica si possono vedere a parte QRP (≤5 W) e LP (≤100 W)."
+   },
+   {
+    "id": "5",
+    "label": "1,3 GHz singolo operatore",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK; nella classifica si possono vedere a parte QRP (≤5 W) e LP (≤100 W)."
+   },
+   {
+    "id": "6",
+    "label": "1,3 GHz multi-operatore",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK; nella classifica si possono vedere a parte QRP (≤5 W) e LP (≤100 W)."
+   },
+   {
+    "id": "7",
+    "label": "144 MHz singolo operatore DX",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere."
+   },
+   {
+    "id": "8",
+    "label": "144 MHz multi-operatore DX",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere."
+   },
+   {
+    "id": "9",
+    "label": "432 MHz singolo operatore DX",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere."
+   },
+   {
+    "id": "10",
+    "label": "432 MHz multi-operatore DX",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere."
+   },
+   {
+    "id": "11",
+    "label": "1,3 GHz singolo operatore DX",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere."
+   },
+   {
+    "id": "12",
+    "label": "1,3 GHz multi-operatore DX",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://vkvpa.hamradio.cz",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Log EDI o ADIF di ogni turno entro il 3° giorno (il primo sabato dopo il contest) solo tramite il robot http://vkvpa.hamradio.cz; facoltativo indicare QRP (≤5 W) o LP (≤100 W)."
+  },
+  "checks": {
+   "serialIncreasing": false
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "id": "OKVANOCNI",
+ "name": "Vánoční závod (OK1KHK, 145 MHz)",
+ "cabrillo": "OK-VANOCNI",
+ "sponsor": "Radioklub OK1KHK Hradec Králové",
+ "rulesUrl": "https://vanocnizavod.nagano.cz/",
+ "rulesVersion": "Pagina ufficiale vanocnizavod.nagano.cz (edizione 2026: condizioni generali VKV del ČRK valide dal 1° maggio 2021; precedenti condizioni proprie del 20-12-2019) · verificato il 2026-12-21",
+ "when": "ogni 26 dicembre in due tappe, 08:00–11:00 e 12:00–15:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest di Natale organizzato dal 1959 dal radioclub OK1KHK di Hradec Králové (valuta OK1UCI). Solo 145 MHz, CW, SSB e FM, due tappe 08–11 e 12–15 UTC dallo stesso QTH. Categorie SINGLE, MULTI e CHECK (nel log EDI scrivere SINGLE o MULTI). La pagina 2026 dice che valgono le «Condizioni generali dei contest VKV» del ČRK in vigore dal 1° maggio 2021: scambio RS(T) + progressivo + locatore WW, 1 punto per km (111,2 km/grado), 1 punto nello stesso locatore, nessun moltiplicatore, una stazione una sola volta (il programma: una volta in tutto il contest), stazione entro 500 m, DX cluster e chat ammessi ma niente autospot né scambio del codice fuori banda, niente ripetitori, EME e cross-band. Le vecchie condizioni proprie (2019) permettevano di rilavorare la stessa stazione nella seconda tappa con la numerazione che prosegue e vietavano cluster e chat: la pagina attuale non lo ripete, quindi non è applicato (se l'organizzatore lo conferma, il doppio va permesso per tappa). Log EDI tramite il robot del sito vanocnizavod.nagano.cz (aperto dal 26/12 alle 08:00 UTC; termine non indicato sulla pagina: le condizioni ČRK 2021 dicono l'8° giorno, quelle 2019 10 giorni; nel 2025 il robot ha accettato log fino al 5 gennaio). Le stazioni straniere sono classificate insieme (risultati OK/OM).",
+ "rules": {
+  "source": "OK1KHK, https://vanocnizavod.nagano.cz/ e Všeobecné podmínky závodů na VKV 2021 (https://vanocnizavod.nagano.cz/download/VPZ_VKV_2021-04.pdf), condizioni 2019 (https://vanocnizavod.nagano.cz/download/podminky_VZ_2019.pdf), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Vánoční závod: solo CW e fonia"
+   },
+   {
+    "when": {
+     "utc": "11:00-11:59"
+    },
+    "reason": "Vánoční závod: pausa tra le tappe (08–11 e 12–15 UTC)"
+   }
+  ],
+  "timing": {
+   "durationHours": 7
+  },
+  "categories": [
+   {
+    "id": "SINGLE",
+    "label": "Singolo operatore 145 MHz",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore senza aiuto esterno."
+   },
+   {
+    "id": "MULTI",
+    "label": "Multi-operatore 145 MHz",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Più operatori, stesso nominativo."
+   },
+   {
+    "id": "CHECK",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo (anche i log non EDI)."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vanocnizavod.nagano.cz/",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Log EDI tramite il robot del sito; termine non indicato sulla pagina 2026 (8 giorni secondo le condizioni ČRK 2021, 10 secondo le condizioni 2019). Indicare indirizzo, e-mail e telefono nel file EDI."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -680,32 +680,100 @@ public sealed class QsoEditDialog : FormDialog
 
 public sealed class HelpDialog : Window
 {
+    // una riga per comando: tasto a sinistra, cosa fa a destra ("" = titolo di sezione)
+    static readonly (string Key, string What)[] Rows =
+    {
+        ("", "INSERIMENTO"),
+        ("Invio (ESM, come N1MM)", "Run: campo vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = QSO B4 (F6)"),
+        ("", "S&P: nominativo = mio call (F4); scambio completo = scambio (F2) e registra"),
+        ("Invio (stile CT/QARTest)", "registra il QSO"),
+        ("Ins", "suo call + scambio (stile CT)"),
+        ("+", "TU e registra (stile CT)"),
+        ("Ctrl+Invio", "registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco)"),
+        ("Spazio / Tab", "campo successivo (salta l'RST già compilato)"),
+        ("Maiusc+Tab", "campo precedente"),
+        ("Alt+W", "cancella la riga"),
+        ("Alt+U", "Run / S&P"),
+        ("Alt+N", "nota del QSO in corso"),
+        ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
+        ("", "TRASMISSIONE"),
+        ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
+        ("Esc", "ferma la trasmissione (anche TUNE e CQ automatico)"),
+        ("Ctrl+T", "tune (solo CW)"),
+        ("PagSu / PagGiù", "velocità CW +2 / −2 WPM"),
+        ("Alt+F9 / Alt+F10", "velocità CW −2 / +2 WPM"),
+        ("Ctrl+K o Alt+K", "in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero"),
+        ("Ctrl+Z", "modalità QTC (WAE), anche dal riquadro QTC"),
+        ("", "RADIO, BANDA E MODO"),
+        ("Ctrl+F1 / Ctrl+F2", "modo avanti / indietro"),
+        ("Alt+F1 / Alt+F2", "banda avanti / indietro"),
+        ("Ctrl+PagSu / Ctrl+PagGiù", "RIT"),
+        ("Ctrl+B", "gira il rotore verso la stazione"),
+        ("Ctrl+Maiusc+B", "ferma il rotore"),
+        ("Alt+L / Alt+Maiusc+L", "rotore verso la stazione / percorso lungo"),
+        ("", "CLUSTER E BAND MAP"),
+        ("Ctrl+A", "band map: appare / scompare"),
+        ("Ctrl+Su / Ctrl+Giù", "spot precedente / successivo non doppio (passa in S&P)"),
+        ("Alt+F3", "spot al cluster"),
+        ("Ctrl+Alt+F3", "self-spot (controlla che il regolamento lo ammetta)"),
+        ("Alt+T", "comando al cluster"),
+        ("", "LOG E RIQUADRI"),
+        ("Ctrl+Home / Ctrl+Fine", "primo / ultimo QSO"),
+        ("Clic destro su una riga", "modifica del QSO (OK / Annulla), il punteggio si ricalcola"),
+        ("Clic destro sul log vuoto", "quante righe del log vedere"),
+        ("Doppio clic", "modifica il QSO"),
+        ("Canc", "cancella il QSO selezionato"),
+        ("Ctrl+Maiusc+S", "modifica il QSO selezionato o l'ultimo (progressivo)"),
+        ("Alt+R / S / Z / M", "riquadro Punti (rate, sommario, zone, moltiplicatori)"),
+        ("Alt+H", "questa finestra"),
+        ("Alt+E", "esce dal programma"),
+        ("", "COMANDI NEL CAMPO NOMINATIVO (+ Invio)"),
+        ("14025.3 / 025.3", "QSY alla frequenza"),
+        ("CW SSB RTTY FT8 FT4 PSK", "cambio modo"),
+        ("BM", "band map: appare / scompare"),
+        ("RPT / RPTn / NORPT", "CQ automatico acceso (n = pausa in secondi) / spento"),
+        ("CWA / NOCWA", "numeri abbreviati nel progressivo CW / cifre"),
+        ("LZ / NOLZ", "progressivo CW con / senza zeri iniziali"),
+        ("RUN / MULT", "multi-operatore: questo PC è RUN / MULT"),
+        ("OPON", "cambia l'operatore"),
+        ("IMPORTCAB", "importa un log Cabrillo o ADIF"),
+        ("SAVELOGX", "copia del log nell'unità X (Windows)"),
+        ("CLEARLOG", "cancella tutto il log (conferma con CANCELLA)"),
+        ("", "TESTO RICEVUTO (RTTY, CW, PSK)"),
+        ("Clic su una parola", "nominativo"),
+        ("Maiusc+clic o un numero", "campo dello scambio"),
+        ("Trascina", "seleziona"),
+        ("", "ALTRO"),
+        ("Lettere, cifre, Invio", "dopo un clic su log, schede o mappa tornano nel campo nominativo"),
+    };
+
     public HelpDialog()
     {
-        Title = "Tasti rapidi"; Width = 640; Height = 600; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Title = "Tasti rapidi"; Width = 760; Height = 680; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
-        Content = new ScrollViewer { Content = new SelectableTextBlock { Margin = new Thickness(16), FontSize = 13, TextWrapping = TextWrapping.Wrap, Text =
-@"INSERIMENTO
-Invio (ESM, come N1MM) — Run: vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = QSO B4 (F6).
-                         S&P: nominativo = mio call (F4); scambio completo = scambio (F2) e registra.
-Invio (stile CT/QARTest) — registra il QSO; Ins = suo call + scambio; + = TU e registra.
-Ctrl+Invio — registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco).
-Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
-F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione. Ctrl+F1/Ctrl+F2 — modo avanti/indietro. Alt+F1/Alt+F2 — banda avanti/indietro. Alt+F9/Alt+F10 — velocità CW −2/+2 WPM. Ctrl+T — tune (CW). Ctrl+Home/Ctrl+Fine — primo/ultimo QSO. Alt+H — questi tasti. Alt+E — esce. Ctrl+A — band map (appare/scompare). Ctrl+B / Ctrl+Maiusc+B — rotore verso la stazione / stop. Alt+F3 — spot al cluster. Ctrl+Alt+F3 — self-spot. Alt+T — comando al cluster. Alt+N — nota del QSO. Ctrl+Maiusc+S — modifica il QSO (progressivo). Alt+R/S/Z/M — riquadro Punti. Clic destro su una riga del log — modifica del QSO.
-Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
-Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT. Ctrl+K o Alt+K — in CW tastiera CW (si scrive e i caratteri partono subito col PTT chiuso; Invio chiude, Esc ferma); in RTTY il riquadro del testo libero (Invio trasmette).
-Dopo un clic sul log, sulle schede o sulla mappa basta scrivere: lettere, cifre e Invio tornano nel campo nominativo.
-Alt+L — gira il rotore verso la stazione (Alt+Maiusc+L percorso lungo). Le banche dati (Master.dta, MASTER.SCP, call history, CALL3) vanno nella cartella indicata in Impostazioni.
-Nel campo nominativo: una frequenza (es. 14025.3 o 025.3) = QSY; CW, SSB, RTTY, FT8 = cambio modo.
-
-TESTO RICEVUTO (RTTY, CW, PSK)
-Clic su una parola = nominativo; Maiusc+clic o un numero = campo dello scambio; trascina per selezionare.
-
-LOG
-Doppio clic = modifica il QSO. Canc = cancella. Il punteggio si ricalcola sempre da solo.
-
-DISPOSIZIONI
-Finestra < 1200 px: pannelli a schede. 1200–1700 px: Check fisso + schede. Oltre: tutto visibile." } };
+        var g = new Grid { ColumnDefinitions = new ColumnDefinitions("230,*"), Margin = new Thickness(16, 10) };
+        int r = 0;
+        foreach (var (key, what) in Rows)
+        {
+            g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            if (key.Length == 0 && what.ToUpperInvariant() == what)
+            {
+                // titolo di sezione su tutta la riga
+                var h = new TextBlock { Text = what, FontWeight = FontWeight.Bold, FontSize = 13, Margin = new Thickness(0, r == 0 ? 0 : 12, 0, 4) };
+                h.Res(TextBlock.ForegroundProperty, "YaMult");
+                Grid.SetRow(h, r); Grid.SetColumnSpan(h, 2); g.Children.Add(h);
+            }
+            else
+            {
+                var k = new SelectableTextBlock { Text = key, FontFamily = Ui.Mono, FontWeight = FontWeight.Bold, FontSize = 13, Margin = new Thickness(0, 2, 12, 2), TextWrapping = TextWrapping.Wrap };
+                var w = new SelectableTextBlock { Text = what, FontSize = 13, Margin = new Thickness(0, 2), TextWrapping = TextWrapping.Wrap };
+                k.Res(TextBlock.ForegroundProperty, "YaText"); w.Res(TextBlock.ForegroundProperty, "YaText");
+                Grid.SetRow(k, r); Grid.SetRow(w, r); Grid.SetColumn(w, 1);
+                g.Children.Add(k); g.Children.Add(w);
+            }
+            r++;
+        }
+        Content = new ScrollViewer { Content = g };
     }
 }
 

@@ -249,6 +249,10 @@ public sealed class Settings
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
     public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
 
+    /// <summary>Nominativo e locatore generali (Impostazioni › Stazione): valgono in ogni contest che non ne ha di suoi.</summary>
+    public string GeneralCall { get; set; } = "";
+    public string GeneralLocator { get; set; } = "";
+
     /// <summary>
     /// Carica nei dati della stazione e nella categoria quelli del contest <paramref name="id"/>; la prima volta il
     /// contest parte dai valori in uso.
@@ -261,6 +265,10 @@ public sealed class Settings
         if (!ContestHeaders.TryGetValue(id, out var h))
             ContestHeaders[id] = h = new ContestHeader { Name = Station.Name, Email = Station.Email, Club = Station.Club, Operators = Station.Operators, Category = Category };
         Station.Name = h.Name; Station.Email = h.Email; Station.Club = h.Club; Station.Operators = h.Operators; Category = h.Category;
+        // nominativo e locatore del contest (se scelti), altrimenti quelli generali
+        var call = h.Call.Length > 0 ? h.Call : GeneralCall; var loc = h.Locator.Length > 0 ? h.Locator : GeneralLocator;
+        if (!string.Equals(Station.Call, call, StringComparison.OrdinalIgnoreCase)) { Station.Country = ""; Station.Continent = ""; }
+        Station.Call = call; Station.Locator = loc;
         return h;
     }
 
@@ -288,6 +296,9 @@ public sealed class Settings
     {
         // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
         PanelFonts ??= new();
+        // 0.3.1: nominativo e locatore generali separati da quelli di ogni contest
+        if (GeneralCall.Length == 0) GeneralCall = Station.Call;
+        if (GeneralLocator.Length == 0) GeneralLocator = Station.Locator;
         QsoRoutes ??= YaContest.Core.Net.QsoRoute.Defaults(N1mmUdp, N1mmUdpTarget);
         if (SettingsVersion < 2)
         {
@@ -326,4 +337,7 @@ public sealed class ContestHeader
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
     /// <summary>Contest con log EDI: sezione del regolamento (id della categoria, es. "01", "1E", "S1", "SO"), scritta in PSect.</summary>
     public string EdiSection { get; set; } = "";
+    /// <summary>Nominativo e locatore usati in questo contest; vuoti = quelli generali di Impostazioni › Stazione.</summary>
+    public string Call { get; set; } = "";
+    public string Locator { get; set; } = "";
 }

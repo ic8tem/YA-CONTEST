@@ -46,6 +46,10 @@ public sealed partial class MainWindow : Window
     readonly DataGrid _grid = new() { IsReadOnly = true, CanUserSortColumns = false, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column, FontFamily = Ui.Mono, SelectionMode = DataGridSelectionMode.Single };
     readonly TextBox _call = new() { FontFamily = Ui.Mono, FontSize = 22, FontWeight = FontWeight.Bold, Width = 210, Height = 38, Watermark = "Nominativo" };
     readonly StackPanel _exchPanel = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    // parte inviata della riga di inserimento: RST tx (si può cambiare), poi in grassetto progressivo e altri dati inviati
+    readonly TextBox _sentRstBox = new() { Width = 64, Height = 38, FontSize = 20, Tag = "rsttx", IsTabStop = false };
+    readonly StackPanel _sentInfo = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    string SentRstDefault => _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
     readonly List<TextBox> _exch = new();
     readonly TextBlock _info1 = Ui.Text("", 12, true);
     readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
@@ -67,6 +71,8 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _scoreStatus = Ui.Text("", 26, true, "YaMult", true);
     /// <summary>ODX nella striscia della radio, accanto allo stato della radio.</summary>
     readonly TextBlock _odx = Ui.Text("", 20, true, "YaMult", true);
+    /// <summary>Nominativo e locatore con cui si opera in questo contest, prima della frequenza.</summary>
+    readonly TextBlock _meInfo = Ui.Text("", 20, true, "YaText", true);
     readonly TextBlock _txLine = Ui.Text("", 12, false, "YaMult", true);
 
     // pannelli laterali (si spostano tra le disposizioni)
@@ -202,7 +208,8 @@ public sealed partial class MainWindow : Window
         _bandPanel.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
-        sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); _odx.Margin = new Thickness(24, 0, 0, 0); sp.Children.Add(_odx);
+        _meInfo.Margin = new Thickness(0, 0, 10, 0); _meInfo.VerticalAlignment = VerticalAlignment.Center;
+        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); _odx.Margin = new Thickness(24, 0, 0, 0); sp.Children.Add(_odx);
         strip.Children.Add(sp);
         _modeBtn.Click += (_, _) => CycleMode();
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
@@ -299,7 +306,7 @@ public sealed partial class MainWindow : Window
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Panadapter SDRplay…", OpenPanadapter),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
+            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => { if (_session != null) OpenContest(_session.Def.Id, _session.FilePath); Services?.OnContestChanged(); }); }); }),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
@@ -767,8 +774,13 @@ public sealed partial class MainWindow : Window
         _panWin?.RigMoved();
     }
 
+    string _sentInfoKey = "";
     void RefreshRadio()
     {
+        // il progressivo da inviare dipende dalla banda (VHF) e dal modo (RST): si aggiorna solo quando cambiano
+        _meInfo.Text = _session == null ? "" : $"{_session.Me.Call} {_session.Me.Locator}".Trim().ToUpperInvariant();
+        var sk = CurrentBand + "|" + _mode + "|" + (_session?.Log.Count ?? 0);
+        if (sk != _sentInfoKey) { _sentInfoKey = sk; UpdateSentInfo(); }
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
@@ -933,6 +945,11 @@ public sealed partial class MainWindow : Window
         if (_exch.Count == fields.Count && _exch.Select(t => t.Tag as string).SequenceEqual(fields.Select(f => f.Id))) return;
         var old = _exch.Select(t => t.Text).ToList();
         _exchPanel.Children.Clear(); _exch.Clear();
+        // prima quello che invio: RST tx, numero e altri dati (in grassetto), poi quello che ricevo
+        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
+        _exchPanel.Children.Add(Labeled("RST tx", _sentRstBox));
+        _exchPanel.Children.Add(_sentInfo);
+        UpdateSentInfo();
         foreach (var f in fields)
         {
             var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
@@ -949,14 +966,36 @@ public sealed partial class MainWindow : Window
             tb.TextChanged += (_, _) => OnExchangeChanged();
             if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
-            _exchPanel.Children.Add(Labeled(f.Label.Length > 0 ? f.Label : f.Id, tb));
+            var lab = f.Label.Length > 0 ? f.Label : f.Id;
+            if (f.Kind == "rst") lab = "RST rx"; else if (f.Kind == "serial") lab = lab + " rx";
+            _exchPanel.Children.Add(Labeled(lab, tb));
         }
         PrefillRst();
+    }
+
+    /// <summary>Progressivo e altri dati che invio (provincia, zona…), in grassetto accanto all'RST tx.</summary>
+    void UpdateSentInfo()
+    {
+        _sentInfo.Children.Clear();
+        if (_session == null) return;
+        var spec = _session.Def.SentFor("*");
+        var toks = _session.Engine.SentExchange(_session.NextSerial(CurrentBand), _mode).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < toks.Length; i++)
+        {
+            var kind = i < spec.Count ? spec[i] : "";
+            if (kind is "rst" or "locator" or "locator4") continue;   // l'RST ha la sua casella; il proprio locatore non serve vederlo
+            var label = kind switch { "serial" => "Nr tx", "province" => "Prov. tx", "asc" => "ASC tx", "cqzone" => "Zona CQ tx", "ituzone" => "Zona ITU tx", "" => "tx", _ => kind + " tx" };
+            var t = new TextBlock { Text = toks[i], FontFamily = Ui.Mono, FontSize = 20, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 6, 4, 0) };
+            t.Res(TextBlock.ForegroundProperty, "YaMult");
+            _sentInfo.Children.Add(Labeled(label, t));
+        }
     }
 
     void PrefillRst()
     {
         if (_session == null) return;
+        if (string.IsNullOrEmpty(_sentRstBox.Text) || (_sentRstBox.Text is "59" or "599" && _sentRstBox.Text != SentRstDefault)) _sentRstBox.Text = SentRstDefault;
+        UpdateSentInfo();
         var fields = _session.Engine.FieldsFor(_call.Text?.Length >= 2 ? _call.Text : "XX0XX");
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
@@ -1101,7 +1140,11 @@ public sealed partial class MainWindow : Window
                     if (f[i].Kind == "serial") q.RcvdExch[i] = ScoringEngine.CutNumbers(q.RcvdExch[i]);
             int ri = f.ToList().FindIndex(x => x.Kind == "rst");
             q.RcvdRst = ri >= 0 && ri < q.RcvdExch.Length ? q.RcvdExch[ri] : "";
-            q.SentRst = _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+            var txRst = (_sentRstBox.Text ?? "").Trim();
+            q.SentRst = txRst.Length > 0 ? txRst : SentRstDefault;
+            // RST tx cambiato a mano: anche lo scambio inviato lo riporta (es. 599 a una stazione in SSB)
+            var se = q.SentExch.Split(' ').ToList();
+            if (se.Count > 0 && se[0] is "59" or "599") { se[0] = q.SentRst; q.SentExch = string.Join(" ", se); }
         }
         return q;
     }
@@ -1162,6 +1205,7 @@ public sealed partial class MainWindow : Window
         _pendingNote = "";
         _call.Text = "";
         foreach (var t in _exch) t.Text = "";
+        _sentRstBox.Text = SentRstDefault;
         _autoZone.Clear();
         PrefillRst();
         _map.SetCurrent(0, 0);

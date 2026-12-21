@@ -230,7 +230,7 @@ Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica
 
 ### Dati e categoria di questo contest
 
-**Impostazioni › Dati e categoria di questo contest…** contiene l'intestazione del Cabrillo, dell'EDI e del punteggio online. Ogni contest ha i suoi valori; la prima volta parte da quelli in uso.
+**Impostazioni › Dati e categoria di questo contest…** contiene l'intestazione del Cabrillo, dell'EDI e del punteggio online. In cima, **Stazione in questo contest**: nominativo e locatore usati solo in questo contest (di serie quelli generali di **Impostazioni › Stazione**; per esempio un nominativo speciale o un locatore in portatile). Nella striscia della radio, prima della frequenza, compaiono nominativo e locatore del contest aperto. Ogni contest ha i suoi valori; la prima volta parte da quelli in uso.
 
 | Casella | Cosa fa |
 |---|---|
@@ -258,7 +258,7 @@ Scrivi il nominativo: tutto va in maiuscolo da solo. Da 3 caratteri compaiono so
 2. **DOPPIO su questa banda** (grigio), oppure **Nuovo moltiplicatore: …**, oppure **Nuovo · n punti**. Il nominativo si colora come in N1MM: **verde** se vale almeno due moltiplicatori diversi (es. zona CQ e paese), **rosso** se ne vale uno, barrato se è un doppio;
 3. con QRZ.com attivo, nome, città, locatore, QSL manager e LoTW (capitolo 13).
 
-I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Il campo RST si compila da solo con 599 (59 in fonia) e segue il cambio di modo: passando da CW a SSB il 599 diventa 59 e viceversa (un rapporto scritto da te, diverso da 59/599, resta). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto.
+I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Nella riga di inserimento, dopo il nominativo, c'è prima quello che invii: **RST tx** (si può cambiare, per esempio in un QSO misto CW/SSB) e in grassetto il **numero** e gli altri dati inviati quando il contest li prevede; poi quello che ricevi (**RST rx**, numero, locatore, moltiplicatore). Il campo RST si compila da solo con 599 (59 in fonia) e segue il cambio di modo: passando da CW a SSB il 599 diventa 59 e viceversa (un rapporto scritto da te, diverso da 59/599, resta). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto.
 
 **Spostarsi fra i campi.** Spazio o Tab: campo successivo; in avanti si salta il campo RST già compilato. Maiusc+Tab: campo precedente.
 

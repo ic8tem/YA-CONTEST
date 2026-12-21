@@ -125,8 +125,8 @@ public sealed class StationDialog : FormDialog
     {
         _s = s; var st = s.Station;
         Section("La tua stazione");
-        _call = Row("Nominativo", Tb(st.Call, true));
-        _loc = Row("Locatore (6 caratteri)", Tb(st.Locator, true), "Serve per distanze, azimut e contest VHF.");
+        _call = Row("Nominativo", Tb(s.GeneralCall.Length > 0 ? s.GeneralCall : st.Call, true), "Generale: vale in ogni contest; un contest può averne uno suo (Impostazioni › Dati e categoria di questo contest).");
+        _loc = Row("Locatore (6 caratteri)", Tb(s.GeneralLocator.Length > 0 ? s.GeneralLocator : st.Locator, true), "Serve per distanze, azimut e contest VHF. Anche questo si può cambiare per un solo contest.");
         _cq = Row("Zona CQ", Num(st.CqZone, 0, 40), "Ricavata dal nominativo (cty.dat); cambiala solo se operi da un'altra zona.");
         _itu = Row("Zona ITU", Num(st.ItuZone, 0, 90));
         // zone dal nominativo, subito e a ogni cambio del nominativo
@@ -172,6 +172,8 @@ public sealed class StationDialog : FormDialog
         st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.LicenseYear = (int)(_licYear.Value ?? 0); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? "";
         st.Country = ""; st.Continent = "";
+        _s.GeneralCall = st.Call; _s.GeneralLocator = st.Locator;
+        if (_s.LastContest.Length > 0) _s.UseContest(_s.LastContest);   // il contest aperto può avere nominativo e locatore suoi
         _s.Save();
     }
 }
@@ -181,7 +183,7 @@ public sealed class ContestHeaderDialog : FormDialog
 {
     readonly Settings _s;
     readonly string _id;
-    readonly TextBox _name, _email, _club, _ops;
+    readonly TextBox _name, _email, _club, _ops, _hCall, _hLoc;
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
     readonly List<CategoryRule> _ediCats = new();
@@ -192,6 +194,9 @@ public sealed class ContestHeaderDialog : FormDialog
         _s = s; _id = contestId;
         var h = s.UseContest(contestId);
         var st = new { Name = h.Name, Email = h.Email, Club = h.Club, Operators = h.Operators };
+        Section("Stazione in questo contest");
+        _hCall = Row("Nominativo", Tb(h.Call.Length > 0 ? h.Call : s.GeneralCall, true), $"Di serie quello generale ({s.GeneralCall}); cambiato qui vale solo in questo contest.");
+        _hLoc = Row("Locatore", Tb(h.Locator.Length > 0 ? h.Locator : s.GeneralLocator, true), $"Di serie quello generale ({s.GeneralLocator}); es. in portatile da un altro quadrato.");
         Section("Per l'intestazione dei log");
         _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
         // contest con log EDI (VHF in Europa): la sezione è quella del regolamento, scritta nel campo PSect
@@ -228,6 +233,9 @@ public sealed class ContestHeaderDialog : FormDialog
     protected override void Apply()
     {
         var h = _s.UseContest(_id);
+        var nc = (_hCall.Text ?? "").Trim().ToUpperInvariant(); var nl = (_hLoc.Text ?? "").Trim().ToUpperInvariant();
+        h.Call = nc == _s.GeneralCall.ToUpperInvariant() ? "" : nc;        // uguale a quello generale = segue quello generale
+        h.Locator = nl == _s.GeneralLocator.ToUpperInvariant() ? "" : nl;
         h.Name = _name.Text ?? ""; h.Email = _email.Text ?? ""; h.Club = _club.Text ?? ""; h.Operators = (_ops.Text ?? "").Trim().ToUpperInvariant();
         // parole non gestite qui (es. DXPEDITION per l'IOTA) restano nella categoria salvata
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();

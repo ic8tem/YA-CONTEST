@@ -1,0 +1,237 @@
+{
+ "id": "SSAJULHF",
+ "name": "SSA Jultest HF (25 dicembre)",
+ "cabrillo": "SSA-JULTEST",
+ "sponsor": "SSA (Sveriges Sändareamatörer)",
+ "rulesUrl": "https://hfcontest.ssa.se/ssa-jt/regler.html",
+ "rulesVersion": "Regler för SSA Jultest, aggiornamento 2026-11-18 (nuovo orario 08:00–09:30 UTC e classe Insteg); formato Cabrillo da https://hfcontest.ssa.se/ssa-jt/ssa-jt-cabrillo.html (2022-11-12) · verificato il 2026-12-21",
+ "when": "25 dicembre (Natale), 08:00–09:30 UTC (2027: sabato 25 dicembre)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "SM": {
+   "countries": [
+    "SM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "grp",
+    "kind": "text",
+    "label": "Gruppo 5 lettere"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "!SM"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Contest nazionale svedese di Natale della SSA sul KV (dal 2026 dura 90 minuti, 08:00–09:30 UTC; QSO validi da 0800 a 0929). 80 e 40 m: CW 3525–3575 e 7010–7040 kHz, SSB 3650–3750 e 7060–7130 kHz. Chiamata «TEST SM SM5XYZ». Scambio: RST + progressivo da 001 + gruppo di 5 lettere che cambia a ogni QSO (es. 599 017 LUCIA; niente Å, Ä, Ö). ATTENZIONE: il programma non genera il gruppo di lettere da inviare (manca nel motore uno scambio inviato che cambi a ogni QSO): va scritto a mano e il Cabrillo va completato con il gruppo inviato (colonna ex2 del modello SSA). Ogni stazione svedese una volta per banda e per modo (massimo 4 QSO con la stessa stazione); 2 punti per QSO; nessun moltiplicatore; punteggio = somma dei punti. Nominativo ricevuto sbagliato = 0 punti; un errore in rapporto, progressivo o gruppo = −1 punto, più errori = 0 (non calcolato dal programma). Nominativi unici (senza log o con meno di 5 QSO) 0 punti. Log Cabrillo (CONTEST: SSA-JULTEST, modi CW/PH) su https://hfcontest.ssa.se/ entro il 2 gennaio. Diploma scaricabile per tutti. Vale per la SSA HF Contest Cup.",
+ "rules": {
+  "source": "Regler för SSA JULTEST (aggiornamento 2026-11-18), https://hfcontest.ssa.se/ssa-jt/regler.html, e annuncio https://www.ssa.se/hf/nya-regler-i-ssa-jultest-den-25-december/, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!SM"
+    },
+    "reason": "SSA Jultest: contest nazionale svedese, contano le stazioni svedesi"
+   }
+  ],
+  "timing": {
+   "durationHours": 1.5
+  },
+  "categories": [
+   {
+    "id": "SO-CW-LOW",
+    "label": "Singolo operatore CW bassa potenza",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "LOW",
+    "notes": "Il regolamento non indica il limite tra LP e HP."
+   },
+   {
+    "id": "SO-CW-HIGH",
+    "label": "Singolo operatore CW alta potenza",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "HIGH",
+    "notes": "Il regolamento non indica il limite tra LP e HP."
+   },
+   {
+    "id": "SO-CW-QRP",
+    "label": "Singolo operatore CW QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-CW-INSTEG",
+    "label": "Singolo operatore Insteg (licenza svedese d'ingresso) CW",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Classe nuova dal 2026. Come indicarla nell'intestazione Cabrillo: non indicato (la pagina Cabrillo del 2022 non la prevede)."
+   },
+   {
+    "id": "SO-SSB-LOW",
+    "label": "Singolo operatore SSB bassa potenza",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "LOW",
+    "notes": "Il regolamento non indica il limite tra LP e HP."
+   },
+   {
+    "id": "SO-SSB-HIGH",
+    "label": "Singolo operatore SSB alta potenza",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "HIGH",
+    "notes": "Il regolamento non indica il limite tra LP e HP."
+   },
+   {
+    "id": "SO-SSB-QRP",
+    "label": "Singolo operatore SSB QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-SSB-INSTEG",
+    "label": "Singolo operatore Insteg (licenza svedese d'ingresso) SSB",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Classe nuova dal 2026. Come indicarla nell'intestazione Cabrillo: non indicato (la pagina Cabrillo del 2022 non la prevede)."
+   },
+   {
+    "id": "SO-MIXED-LOW",
+    "label": "Singolo operatore MIXED bassa potenza",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "LOW",
+    "notes": "Il regolamento non indica il limite tra LP e HP."
+   },
+   {
+    "id": "SO-MIXED-HIGH",
+    "label": "Singolo operatore MIXED alta potenza",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "HIGH",
+    "notes": "Il regolamento non indica il limite tra LP e HP."
+   },
+   {
+    "id": "SO-MIXED-QRP",
+    "label": "Singolo operatore MIXED QRP (max 5 W)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-MIXED-INSTEG",
+    "label": "Singolo operatore Insteg (licenza svedese d'ingresso) MIXED",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Classe nuova dal 2026. Come indicarla nell'intestazione Cabrillo: non indicato (la pagina Cabrillo del 2022 non la prevede)."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3525,
+    "maxKHz": 3575,
+    "forbidden": false,
+    "reason": "SSA Jultest CW: 3525–3575 e 7010–7040 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "SSA Jultest CW: 3525–3575 e 7010–7040 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3650,
+    "maxKHz": 3750,
+    "forbidden": false,
+    "reason": "SSA Jultest SSB: 3650–3750 e 7060–7130 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7060,
+    "maxKHz": 7130,
+    "forbidden": false,
+    "reason": "SSA Jultest SSB: 3650–3750 e 7060–7130 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://hfcontest.ssa.se/ssa-jt/robot/",
+   "deadlineDays": 8,
+   "format": "cabrillo",
+   "notes": "Entro il 2 gennaio (8 giorni dopo la gara). Cabrillo 3.0 con CONTEST: SSA-JULTEST, CATEGORY-OPERATOR SINGLE-OP o CHECKLOG, CATEGORY-POWER HIGH/LOW/QRP, CATEGORY-MODE CW/SSB/MIXED; riga QSO con RST, progressivo e gruppo di 5 lettere sia inviati sia ricevuti. Se il rapporto non è 599/59 scriverlo corretto nel log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

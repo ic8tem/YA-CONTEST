@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-400 contest: **281 HF** (anche quelli che hanno in più i 6 m o le VHF) e **119 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
+404 contest: **285 HF** (anche quelli che hanno in più i 6 m o le VHF) e **119 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
 
 «Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). «Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log (File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.
 
@@ -243,6 +243,10 @@
 | South Dakota QSO Party (SDQP) | Prairie Dog Amateur Radio Club (PDARC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2027](https://pdarc.org/sd-qso-party) | verificate (dettagli nelle note), regolamento completo | `SD-QSO-PARTY` | `QP_SD.json` |
 | SP DX Contest | PZK (Polski Związek Krótkofalowców) e SP DX Club | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://spdxcontest.pzk.org.pl/2026/rules.php) | verificate, regolamento completo | `SPDX` | `SPDX.json` |
 | SP DX RTTY Contest | PK RVG / PZK | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://pkrvg.org/strona,spdxrttyen.html) | verificate, regolamento completo | `SPDX-RTTY` | `SPDXRTTY.json` |
+| SSA Jultest HF (25 dicembre) | SSA (Sveriges Sändareamatörer) | 80/40 m | CW/SSB | [regolamento 2026](https://hfcontest.ssa.se/ssa-jt/regler.html) | verificate, regolamento completo | `SSA-JULTEST` | `SSAJULHF.json` |
+| SSA Månadstest (MT) CW | SSA (Sveriges Sändareamatörer) | 80/40 m | CW | [regolamento 2026](https://hfcontest.ssa.se/ssa-mt/regler.html) | verificate, regolamento completo | `SSA-MT-CW` | `SSAMTCW.json` |
+| SSA Månadstest (MT) SSB | SSA (Sveriges Sändareamatörer) | 80/40 m | SSB | [regolamento 2026](https://hfcontest.ssa.se/ssa-mt/regler.html) | verificate, regolamento completo | `SSA-MT-SSB` | `SSAMTSSB.json` |
+| SSA Portabeltest (SMP) | SSA (Sveriges Sändareamatörer) | 80/40 m | CW/SSB | [regolamento 2025](https://hfcontest.ssa.se/ssa-smp/regler.html) | verificate, regolamento completo | `SMP` | `SSAPORTABEL.json` |
 | Stew Perry Topband Distance Challenge | BARC | 160 m | CW | [regolamento 2025](https://www.kkn.net/stew/stew_rules.html) | verificate, regolamento completo | `STEW-PERRY` | `STEWPERRY.json` |
 | Tennessee QSO Party | Tennessee Contest Group | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://tnqp.org/wp-content/uploads/2026/08/Tennessee-QSO-Party-2026-Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `TN-QSO-PARTY` | `QP_TN.json` |
 | Texas QSO Party | Texas DX Society | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://txqp.net/?page_id=23) | verificate (dettagli nelle note), regolamento completo | `TX-QSO-PARTY` | `QP_TX.json` |

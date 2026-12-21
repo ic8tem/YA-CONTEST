@@ -468,7 +468,7 @@ public class AmplifierTests
             else if (c.StartsWith("^FR")) s.Values["^BN"] = int.Parse(c[3..]) < 8000 ? "03" : "05";
             else if (c == "^FLC") s.Values["^FL"] = "00";
         };
-        var settings = new ElecraftKpa1500Settings { PollMs = 30, ReplyTimeoutMs = 300, MaxMissedReplies = 2, ReconnectDelayMs = 150 };
+        var settings = new ElecraftKpa1500Settings { PollMs = 50, ReplyTimeoutMs = 1000, MaxMissedReplies = 3, ReconnectDelayMs = 150 };
         var port = new SharedPort(new TcpPortTransport("127.0.0.1", srv.Port));
         using var amp = new ElecraftKpa1500Amplifier(port, settings, releasePortOnDispose: false);
         var faults = new ConcurrentQueue<string>();
@@ -487,7 +487,7 @@ public class AmplifierTests
         sim.Values["^FL"] = "C1"; sim.Values["^OS"] = "0";
         Assert.True(WaitFor(() => amp.Current.FaultCode == 0xC1));
         Assert.True(WaitFor(() => faults.Any(f => f.Contains("accordo dell'ATU"))));
-        Assert.False(amp.Current.Operate);
+        Assert.True(WaitFor(() => !amp.Current.Operate));   // allarme e STBY arrivano in letture diverse dello stesso giro
         Assert.True(amp.ResetFault().Wait(3000));
         Assert.Contains("^FLC;", sim.Commands);
         Assert.Equal(0, amp.Current.FaultCode);

@@ -1,0 +1,355 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Sked dalla chat ON4KST: riconoscimento prudente delle proposte ("sked 144.360 at 2130", "QRV 432.200 in 5 min",
+// "1296.200 20:45z", "ok 144.370 cw 21.30") nei messaggi fra me e un'altra stazione, ed elenco degli sked con stato,
+// avvisi (un minuto prima e all'ora) e salvataggio. Tutto puro: niente rete né interfaccia.
+using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Net;
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum SkedStatus { Proposto, Confermato, Fatto, Scaduto }
+
+public sealed class Sked
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N")[..12];
+    public string Call { get; set; } = "";
+    public string Locator { get; set; } = "";
+    public DateTime TimeUtc { get; set; }
+    /// <summary>Frequenza vera (RF) in kHz.</summary>
+    public double FreqKHz { get; set; }
+    public string Band { get; set; } = "";
+    /// <summary>"CW", "SSB", "FM", "FT8", "FT4", "MSK144", "Q65"... oppure "" se non detto.</summary>
+    public string Mode { get; set; } = "";
+    public SkedStatus Status { get; set; } = SkedStatus.Proposto;
+    /// <summary>Messaggio della chat da cui viene (vuoto se inserito a mano).</summary>
+    public string Text { get; set; } = "";
+    public bool Manual { get; set; }
+    public bool AlertedBefore { get; set; }
+    public bool AlertedAt { get; set; }
+    public DateTime UpdatedUtc { get; set; }
+
+    [JsonIgnore] public bool Open => Status is SkedStatus.Proposto or SkedStatus.Confermato;
+
+    public static string StatusText(SkedStatus s) => s switch
+    {
+        SkedStatus.Proposto => "proposto", SkedStatus.Confermato => "confermato", SkedStatus.Fatto => "fatto", _ => "scaduto",
+    };
+}
+
+public enum SkedHintKind { Proposal, Confirm, Done }
+
+/// <summary>Quello che un messaggio della chat dice di uno sked con <see cref="Call"/>.</summary>
+public sealed record SkedHint(SkedHintKind Kind, string Call, string Locator, DateTime? TimeUtc, double? FreqKHz, string Mode, bool Confirm, bool TimeIsNow, string Text);
+
+public static class SkedParser
+{
+    const RegexOptions O = RegexOptions.CultureInvariant | RegexOptions.IgnoreCase;
+    // nominativo nel testo (lettere prima e dopo la cifra), eventualmente /P
+    static readonly Regex CallRx = new(@"(?<![\w/])((?:[A-Z]{1,2}|\d[A-Z])\d{1,4}[A-Z]{1,4}(?:/[A-Z0-9]{1,4})?)(?![\w/])", O);
+    static readonly Regex NotCall = new(@"^(?:in|at|um|ab|nw)\d+(?:m|min|mins|z|utc)?$|^[A-R]{2}\d{2}[A-X]{2}$|^(?:ft|jt|msk|fsk|q)\d", O);
+    static readonly Regex Prefix = new(@"^\s*(?:\(\s*([A-Z0-9/]{3,})\s*\)|/cq\s+([A-Z0-9/]{3,}))\s*", O);
+
+    // ore: 21:30, 21.30, 21h30 (z / utc facoltativi)
+    static readonly Regex HhMmSep = new(@"(?<![\d.,:])([01]?\d|2[0-3])[:.h]([0-5]\d)(?!\d|[.,:]\d)\s*(?:z|utc|gmt)?(?![a-z])", O);
+    // ore senza separatore: solo con "at 2130", "@2130", "um 2130", "alle 2130", "ore 2130" oppure "2130z"/"2130 utc"
+    static readonly Regex HhMmAt = new(@"(?:(?<![a-z])(?:at|um|alle|ore|ab|for|qrv|time)\s*|@\s*)([01]\d|2[0-3])([0-5]\d)(?![\d.,])", O);
+    static readonly Regex HhMmZ = new(@"(?<![\w.,:])([01]\d|2[0-3])([0-5]\d)\s*(?:z|utc|gmt)(?![a-z])", O);
+    static readonly Regex HhMmBare = new(@"(?<![\w.,:])([01]\d|2[0-3])([0-5]\d)(?![\w.,])", O);
+    static readonly Regex InMin = new(@"(?<![a-z])(?:in|within|tra|fra|entro|nach)\s*(\d{1,3})\s*(?:m|min|mins|minute|minutes|minuti|minuto|minuten|')(?![a-z])", O);
+    static readonly Regex NowRx = new(@"(?<![a-z])(?:now|nw|asap|right\s+now|adesso|subito|jetzt|sofort)(?![a-z])", O);
+    static readonly Regex ModeRx = new(@"(?<![a-z0-9])(cw|ssb|usb|lsb|fm|ft8|ft4|msk144|msk|q65|jt65|fsk441|jt6m)(?![a-z0-9])", O);
+    static readonly Regex KeyRx = new(@"(?<![a-z])(?:skeds?|skd|sched|qrv|try|pse|plz|please|qrg|qsy|listen(?:ing)?|calling|call\s+you|beam|ok|cfm|probiere?n?|versuch|proviamo|prova|ascolto|chiamo)(?![a-z])", O);
+    static readonly Regex ConfirmRx = new(@"(?<![a-z])(?:ok|okay|cfm|confirmed?|agreed?|fb|rr+|roger|yes|yep|sure|si|sì|va\s+bene|d'accordo|einverstanden|ja|gerne|alles\s+klar)(?![a-z])", O);
+    static readonly Regex DoneRx = new(@"(?<![a-z])(?:t(?:n|h)x\s+(?:fer\s+|for\s+)?(?:the\s+|nice\s+|fb\s+)?qso|tks\s+(?:fer\s+|for\s+)?qso|thanks?\s+(?:for\s+)?(?:the\s+)?qso|qso\s+(?:ok|complete|cpl|done|fatto|completo)|grazie\s+(?:del|per\s+il)\s+qso|danke\s+f(?:ü|ue)r\s+(?:das\s+|den\s+)?qso|vy\s+tnx\s+qso)(?![a-z])", O);
+    static readonly Regex NegRx = new(@"(?<![a-z0-9.,])(?:73|qsl|nil|sri|sorry|qrt|cancel(?:l?ed)?|annullato|no\s+sked|not\s+qrv|no\s+qrv|nicht\s+qrv|non\s+qrv|leider)(?![a-z0-9])", O);
+    static readonly Regex BandWord = new(@"(?<![\w.,])(?:(6|4|2)\s?m|(70|33|23|13|9|6|3)\s?cm|(50|70|144|432|1296|2320|3400|5760|10368)(?:\s?mhz)?)(?![\w]|[.,]\d)", O);
+
+    static string Base(string call)
+    {
+        var parts = call.ToUpperInvariant().Split('/');
+        return parts.OrderByDescending(p => p.Length).First();
+    }
+
+    static string? BandHint(string text)
+    {
+        var m = BandWord.Match(text);
+        if (!m.Success) return null;
+        if (m.Groups[1].Success) return m.Groups[1].Value;
+        if (m.Groups[2].Success) return m.Groups[2].Value + "cm";
+        return m.Groups[3].Value switch
+        {
+            "50" => "6", "70" => "4", "144" => "2", "432" => "70cm", "1296" => "23cm", "2320" => "13cm", "3400" => "9cm", "5760" => "6cm", _ => "3cm",
+        };
+    }
+
+    /// <summary>Modo scritto nel testo, in forma normalizzata ("CW", "SSB", "MSK144"...), "" se non c'è.</summary>
+    public static string ModeOf(string text)
+    {
+        var m = ModeRx.Match(text ?? "");
+        if (!m.Success) return "";
+        return m.Groups[1].Value.ToUpperInvariant() switch { "USB" or "LSB" => "SSB", "MSK" => "MSK144", var x => x };
+    }
+
+    /// <summary>
+    /// Ora UTC dello sked scritta nel testo ("21:30", "2130z", "at 2130", "in 5 min", "now"), riferita all'ora del
+    /// messaggio: un'ora già passata da più di 2 ore vale per il giorno dopo. Null se non c'è.
+    /// </summary>
+    public static DateTime? TimeOf(string text, DateTime msgUtc, out bool now) => TimeOf(text, msgUtc, false, out now);
+
+    /// <param name="bare">Accetta anche "2135" da solo (nelle conferme brevi senza frequenza: "ok 2135").</param>
+    public static DateTime? TimeOf(string text, DateTime msgUtc, bool bare, out bool now)
+    {
+        now = false;
+        text ??= "";
+        var cands = new List<(int Pos, DateTime T, bool Now)>();
+        DateTime At(int h, int mi)
+        {
+            var t = new DateTime(msgUtc.Year, msgUtc.Month, msgUtc.Day, h, mi, 0, DateTimeKind.Utc);
+            if (t < msgUtc.AddHours(-2)) t = t.AddDays(1);
+            else if (t > msgUtc.AddHours(20)) t = t.AddDays(-1);
+            return t;
+        }
+        foreach (var rx in bare ? new[] { HhMmSep, HhMmAt, HhMmZ, HhMmBare } : new[] { HhMmSep, HhMmAt, HhMmZ })
+            foreach (Match m in rx.Matches(text))
+                cands.Add((m.Index, At(int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture)), false));
+        foreach (Match m in InMin.Matches(text))
+            if (int.TryParse(m.Groups[1].Value, out var n) && n <= 180) cands.Add((m.Index, msgUtc.AddMinutes(n), false));
+        var nm = NowRx.Match(text);
+        if (nm.Success) cands.Add((nm.Index, msgUtc, true));
+        if (cands.Count == 0) return null;
+        var c = cands.OrderBy(x => x.Pos).First();
+        now = c.Now;
+        return new DateTime(c.T.Year, c.T.Month, c.T.Day, c.T.Hour, c.T.Minute, c.Now ? c.T.Second : 0, DateTimeKind.Utc);
+    }
+
+    /// <summary>
+    /// Interpreta un messaggio della chat. <paramref name="from"/> = chi scrive, <paramref name="to"/> = destinatario
+    /// dei messaggi diretti ("" o "0" = a tutti). Si considerano solo i messaggi fra me e un'altra stazione: diretti
+    /// (da me o a me) oppure pubblici che nominano me (o, se li scrivo io, un'altra stazione). Null = niente sked.
+    /// </summary>
+    public static SkedHint? Parse(string from, string to, string text, string myCall, DateTime msgUtc,
+        IEnumerable<Band>? bands = null, string? currentBand = null)
+    {
+        if (string.IsNullOrWhiteSpace(text) || string.IsNullOrWhiteSpace(myCall) || string.IsNullOrWhiteSpace(from)) return null;
+        var me = Base(myCall.Trim());
+        text = text.Trim();
+        to = (to ?? "").Trim().ToUpperInvariant();
+        if (to == "0") to = "";
+        // «(DEST) testo» del telnet e «/cq DEST testo» dei messaggi diretti
+        var p = Prefix.Match(text);
+        if (p.Success)
+        {
+            if (to.Length == 0) to = (p.Groups[1].Success ? p.Groups[1].Value : p.Groups[2].Value).ToUpperInvariant();
+            text = text[p.Length..].Trim();
+        }
+        bool fromMe = Base(from) == me;
+        var calls = CallRx.Matches(text).Select(m => m.Groups[1].Value.ToUpperInvariant()).Where(c => !NotCall.IsMatch(c)).ToList();
+        string other;
+        if (fromMe)
+        {
+            if (to.Length > 0 && Base(to) != me) other = to;
+            else if (calls.FirstOrDefault(c => Base(c) != me) is { } c) other = c;
+            else return null;
+        }
+        else
+        {
+            bool toMe = to.Length > 0 ? Base(to) == me : calls.Any(c => Base(c) == me);
+            if (!toMe) return null;
+            other = from.Trim().ToUpperInvariant();
+        }
+        if (other.Length < 3) return null;
+
+        // i nominativi non devono confondersi con ore e frequenze
+        var clean = CallRx.Replace(text, m => NotCall.IsMatch(m.Groups[1].Value) ? m.Value : " ");
+        var loc = fromMe ? "" : KstFreq.Locator(clean);
+        if (loc.Length > 0) clean = clean.Replace(loc, " ", StringComparison.OrdinalIgnoreCase);
+        var mode = ModeOf(clean);
+        if (DoneRx.IsMatch(clean)) return new SkedHint(SkedHintKind.Done, other, loc, null, null, mode, false, false, text);
+        if (NegRx.IsMatch(clean)) return null;
+        var bl = (bands ?? KstFreq.VhfBands).ToList();
+        var hint = BandHint(clean);
+        var freqs = KstFreq.Find(clean, bl, hint ?? currentBand);
+        var time = TimeOf(clean, msgUtc, out var isNow);
+        bool confirm = ConfirmRx.IsMatch(clean);
+        if (freqs.Count == 0)
+        {
+            // solo conferma ("ok", "cfm 2130", "rr tnx"): messaggio breve, diretto o che mi nomina
+            if (confirm && clean.Length <= 40)
+            {
+                time ??= TimeOf(clean, msgUtc, true, out isNow);
+                return new SkedHint(SkedHintKind.Confirm, other, loc, time, null, mode, true, isNow, text);
+            }
+            return null;
+        }
+        if (time == null && !KeyRx.IsMatch(clean)) return null;
+        if (time == null) { time = new DateTime(msgUtc.Year, msgUtc.Month, msgUtc.Day, msgUtc.Hour, msgUtc.Minute, msgUtc.Second, DateTimeKind.Utc); isNow = true; }
+        return new SkedHint(SkedHintKind.Proposal, other, loc, time, freqs[0], mode, confirm, isNow, text);
+    }
+}
+
+public enum SkedAlertStage { Before, At }
+
+/// <summary>Elenco degli sked di una sessione (thread dell'interfaccia: nessun lock).</summary>
+public sealed class SkedBook
+{
+    /// <summary>Uno sked non fatto diventa "scaduto" quando sono passati questi minuti dall'ora fissata.</summary>
+    public const int ExpireMinutes = 15;
+
+    public List<Sked> Items { get; set; } = new();
+
+    static string Base(string call)
+    {
+        var parts = call.ToUpperInvariant().Split('/');
+        return parts.OrderByDescending(p => p.Length).First();
+    }
+
+    static bool Same(string a, string b) => Base(a) == Base(b);
+
+    /// <summary>Applica quello che dice un messaggio; restituisce lo sked creato o cambiato (null = niente da fare).</summary>
+    public Sked? Apply(SkedHint h, DateTime now, string locatorIfKnown = "")
+    {
+        var loc = h.Locator.Length > 0 ? h.Locator : locatorIfKnown;
+        switch (h.Kind)
+        {
+            case SkedHintKind.Proposal when h.FreqKHz is double f && h.TimeUtc is DateTime t:
+            {
+                var band = Band.FromKHz(f)?.Name ?? "";
+                var s = Items.Where(x => x.Open && Same(x.Call, h.Call) && x.Band == band).OrderByDescending(x => x.UpdatedUtc).FirstOrDefault();
+                if (s == null)
+                {
+                    s = new Sked { Call = h.Call, Band = band };
+                    Items.Add(s);
+                }
+                else if (h.TimeIsNow && !h.Confirm && Math.Abs((s.TimeUtc - t).TotalMinutes) < 30 && Math.Abs(s.FreqKHz - f) < 0.05)
+                {
+                    // "QRV now" sulla stessa frequenza di uno sked già fissato: resta l'ora fissata
+                    t = s.TimeUtc < now ? t : s.TimeUtc;
+                }
+                bool changed = s.FreqKHz != f || s.TimeUtc != t;
+                if (s.TimeUtc != t) { s.AlertedBefore = s.AlertedAt = false; }
+                s.FreqKHz = Math.Round(f, 1); s.TimeUtc = t;
+                if (h.Mode.Length > 0) s.Mode = h.Mode;
+                if (loc.Length > 0) s.Locator = loc;
+                s.Status = h.Confirm ? SkedStatus.Confermato : changed ? SkedStatus.Proposto : s.Status;
+                s.Text = h.Text.Length > 200 ? h.Text[..200] : h.Text;
+                s.UpdatedUtc = now;
+                MarkPastAlerts(s, now);
+                return s;
+            }
+            case SkedHintKind.Confirm:
+            {
+                var s = Items.Where(x => x.Open && Same(x.Call, h.Call) && x.TimeUtc > now.AddMinutes(-ExpireMinutes)).OrderByDescending(x => x.UpdatedUtc).FirstOrDefault();
+                if (s == null) return null;
+                if (h.TimeUtc is DateTime t && !h.TimeIsNow && t != s.TimeUtc) { s.TimeUtc = t; s.AlertedBefore = s.AlertedAt = false; MarkPastAlerts(s, now); }
+                if (h.Mode.Length > 0) s.Mode = h.Mode;
+                if (loc.Length > 0 && s.Locator.Length == 0) s.Locator = loc;
+                s.Status = SkedStatus.Confermato; s.UpdatedUtc = now;
+                return s;
+            }
+            case SkedHintKind.Done:
+            {
+                Sked? last = null;
+                foreach (var s in Items.Where(x => x.Open && Same(x.Call, h.Call) && x.TimeUtc <= now.AddMinutes(10)))
+                { s.Status = SkedStatus.Fatto; s.UpdatedUtc = now; last = s; }
+                return last;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Uno sked arrivato a ora già passata non suona più di un avviso.</summary>
+    static void MarkPastAlerts(Sked s, DateTime now)
+    {
+        if (now >= s.TimeUtc) s.AlertedBefore = true;
+        if (now >= s.TimeUtc.AddMinutes(2)) s.AlertedAt = true;
+    }
+
+    /// <summary>QSO registrato nel log: gli sked aperti con quella stazione su quella banda diventano "fatto".</summary>
+    public List<Sked> MarkWorked(string call, string band, DateTime now)
+    {
+        var res = new List<Sked>();
+        foreach (var s in Items.Where(x => x.Open && Same(x.Call, call) && (band.Length == 0 || x.Band == band) && x.TimeUtc <= now.AddMinutes(30)))
+        { s.Status = SkedStatus.Fatto; s.UpdatedUtc = now; res.Add(s); }
+        return res;
+    }
+
+    /// <summary>Avvisi da dare adesso (un minuto prima e all'ora) e sked scaduti; da chiamare ogni secondo.</summary>
+    public List<(Sked Sked, SkedAlertStage Stage)> Tick(DateTime now, out bool changed)
+    {
+        changed = false;
+        var res = new List<(Sked, SkedAlertStage)>();
+        foreach (var s in Items)
+        {
+            if (!s.Open) continue;
+            if (now > s.TimeUtc.AddMinutes(ExpireMinutes)) { s.Status = SkedStatus.Scaduto; s.UpdatedUtc = now; changed = true; continue; }
+            if (!s.AlertedAt && now >= s.TimeUtc)
+            {
+                s.AlertedAt = s.AlertedBefore = true; changed = true;
+                if (now < s.TimeUtc.AddMinutes(2)) res.Add((s, SkedAlertStage.At));
+            }
+            else if (!s.AlertedBefore && now >= s.TimeUtc.AddSeconds(-60))
+            { s.AlertedBefore = true; changed = true; res.Add((s, SkedAlertStage.Before)); }
+        }
+        return res;
+    }
+
+    /// <summary>Prossimo sked aperto (anche appena iniziato, fino a 2 minuti dopo l'ora).</summary>
+    public Sked? Next(DateTime now) => Items.Where(x => x.Open && x.TimeUtc >= now.AddMinutes(-2)).OrderBy(x => x.TimeUtc).FirstOrDefault();
+
+    public IEnumerable<Sked> Sorted() => Items.OrderBy(x => x.Open ? 0 : 1).ThenBy(x => x.TimeUtc);
+
+    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+
+    public string ToJson() => JsonSerializer.Serialize(this, Opts);
+
+    public static SkedBook FromJson(string json)
+    {
+        try { return JsonSerializer.Deserialize<SkedBook>(json, Opts) ?? new(); } catch (JsonException) { return new(); }
+    }
+
+    public static SkedBook Load(string path)
+    {
+        try { return File.Exists(path) ? FromJson(File.ReadAllText(path)) : new(); } catch (IOException) { return new(); } catch (UnauthorizedAccessException) { return new(); }
+    }
+
+    public void Save(string path)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            var tmp = path + ".tmp";
+            File.WriteAllText(tmp, ToJson());
+            File.Move(tmp, path, true);
+        }
+        catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+}
+
+/// <summary>Messaggio "sked" del modulo VHF: QSY, nominativo nel campo e rotore verso la stazione.</summary>
+public sealed class VhfLinkSkedGo
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "sked";
+    [JsonPropertyName("call")] public string Call { get; set; } = "";
+    [JsonPropertyName("loc")] public string Loc { get; set; } = "";
+    /// <summary>Frequenza vera (RF): la conversione del transverter la fa il principale.</summary>
+    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    [JsonPropertyName("mode")] public string Mode { get; set; } = "";
+    [JsonPropertyName("rotate")] public bool Rotate { get; set; }
+    [JsonPropertyName("longPath")] public bool LongPath { get; set; }
+}
+
+/// <summary>Messaggio "skedalert": avviso di uno sked (un minuto prima o all'ora) da mostrare anche nel principale.</summary>
+public sealed class VhfLinkSkedAlert
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "skedalert";
+    [JsonPropertyName("call")] public string Call { get; set; } = "";
+    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    [JsonPropertyName("mode")] public string Mode { get; set; } = "";
+    [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
+    /// <summary>"before" = fra un minuto, "at" = adesso.</summary>
+    [JsonPropertyName("stage")] public string Stage { get; set; } = "before";
+}

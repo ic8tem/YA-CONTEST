@@ -2183,6 +2183,7 @@ public sealed partial class AppServices : IDisposable
         if (sess != null)
         {
             h.Contest = sess.Def.Name; h.Bands = sess.Def.Bands.ToList();
+            h.Session = Path.GetFileNameWithoutExtension(sess.FilePath ?? "");
             lock (sess.Log) h.Qsos = sess.Log.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
         }
         return h;
@@ -2196,6 +2197,8 @@ public sealed partial class AppServices : IDisposable
         {
             if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
+            else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
+            else if (t == "skedalert") SkedAlert(e);
             else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { _ = _rotor.SetAzimuthAsync(Bearing.Norm360(az)); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }

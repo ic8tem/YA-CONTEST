@@ -40,6 +40,12 @@ public sealed class VhfSettings
     public double KFactor { get; set; } = 4.0 / 3;
     public double CorridorKm { get; set; } = 25;
 
+    // sked
+    /// <summary>Al clic su «Vai» il principale gira anche il rotore verso la stazione (se un rotore è configurato).</summary>
+    public bool SkedRotate { get; set; } = true;
+    /// <summary>Suono di sistema agli avvisi (un minuto prima e all'ora).</summary>
+    public bool SkedSound { get; set; } = true;
+
     // finestra
     public double Width { get; set; } = 1400;
     public double Height { get; set; } = 900;
@@ -57,6 +63,8 @@ public sealed class VhfSettings
     }
     static string FilePath => Path.Combine(ConfigDir, "modulo-vhf.json");
     public static string DemDir => Path.Combine(ConfigDir, "dem");
+    /// <summary>Elenchi degli sked, un file per sessione (log) di YA-CONTEST.</summary>
+    public static string SkedDir => Path.Combine(ConfigDir, "sked");
     static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
     public static VhfSettings Load()

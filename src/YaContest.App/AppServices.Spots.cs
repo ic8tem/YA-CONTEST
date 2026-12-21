@@ -11,8 +11,23 @@ public sealed partial class AppServices
     public bool ClusterConnected => _cluster?.IsConnected == true;
     public bool ClusterConfigured => _cluster != null;
 
+    readonly HashSet<string> _assistWarned = new();
+
+    /// <summary>
+    /// Categoria NON-ASSISTED ma arrivano spot (cluster, RBN, skimmer): solo un avviso, una volta per fonte e per contest.
+    /// Il regolamento di quasi tutti i contest considera «assistito» chi usa cluster, RBN o skimmer.
+    /// </summary>
+    void NoteAssistance(string source)
+    {
+        if (!string.Equals(ParseCategory(_s.Category).Assisted, "NON-ASSISTED", StringComparison.OrdinalIgnoreCase)) return;
+        var key = (_w.Session?.Def.Id ?? "") + "|" + source;
+        if (!_assistWarned.Add(key)) return;
+        Ui(() => _w.Toast($"⚠ Categoria NON-ASSISTED ma {source} è attivo: per il regolamento è ASSISTED. Cambia la categoria (Impostazioni › Dati e categoria di questo contest) o spegni {source}."));
+    }
+
     void AddSpot(Spot s)
     {
+        NoteAssistance(s.IsRbn ? "l'RBN" : "il cluster");
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
         if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;   // bande fuori dal contest

@@ -2246,6 +2246,7 @@ public sealed partial class AppServices : IDisposable
     public void OnContestChanged()
     {
         Safe(() => _vhf?.SendHello());
+        _assistWarned.Clear();   // nuovo contest o categoria cambiata: l'avviso NON-ASSISTED può ripresentarsi
         if (_s.MultiOpEnabled && _w.Session != null && _link?.Log != null) { StopLink(); StartLink(); }   // il log condiviso è per contest
         _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
         InvalidateSpotHints();

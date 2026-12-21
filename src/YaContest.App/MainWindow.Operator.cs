@@ -264,6 +264,38 @@ public sealed partial class MainWindow
     /// (non esiste, è di un altro paese, per quel nominativo ne risulta un altro) e il moltiplicatore che manca nell'altro modo
     /// ("IOTA EU-005 lavorata in CW su 20 m, manca in SSB").
     /// </summary>
+    // paesi con più zone CQ/ITU: cty.dat dà solo quella di serie, quindi il confronto vale solo con la call history
+    static readonly HashSet<string> MultiZone = new(StringComparer.OrdinalIgnoreCase) { "K", "VE", "UA9", "VK", "BY", "PY", "LU", "CE", "JA", "ZL", "UN", "XE", "OA", "YB", "VU" };
+
+    /// <summary>
+    /// Zona CQ/ITU scritta diversa da quella attesa (cty.dat, o call history nei paesi con più zone): solo un avviso,
+    /// la zona scritta resta valida (la stazione può essersi spostata).
+    /// </summary>
+    List<string> ZoneWarnings(string call, IList<YaContest.Core.Contest.ExchangeField> fields, string[] vals)
+    {
+        var res = new List<string>();
+        var m = _cty?.Lookup(call);
+        var h = Services?.HistoryFor(call);
+        string? Hist(params string[] keys)
+        {
+            if (h == null) return null;
+            foreach (var k in keys) foreach (var kv in h) if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out _)) return kv.Value;
+            return null;
+        }
+        for (int i = 0; i < fields.Count && i < vals.Length; i++)
+        {
+            bool cq = fields[i].Kind == "cqzone", itu = fields[i].Kind == "ituzone";
+            if (!cq && !itu || !int.TryParse(vals[i], out var got)) continue;
+            var hv = cq ? Hist("CQZone", "CQZ", "Zone", "CQ") : Hist("ITUZone", "ITUZ", "ITU");
+            int? exp = hv != null ? int.Parse(hv) : null;
+            string from = "call history";
+            if (exp == null && m != null && !MultiZone.Contains(m.Entity.MainPrefix)) { exp = cq ? m.CqZone : m.ItuZone; from = "cty.dat"; }
+            if (exp is int e && e > 0 && e != got)
+                res.Add($"zona {(cq ? "CQ" : "ITU")} {got}: attesa {e} ({from}) — accettata come scritta");
+        }
+        return res;
+    }
+
     void UpdateIotaInfo(string call)
     {
         if (_session == null || Services == null || call.Length < 3) return;
@@ -281,6 +313,7 @@ public sealed partial class MainWindow
                 if (desc != null && !iotas.HasList) desc += " (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)";
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
+            warn.AddRange(ZoneWarnings(call, fields, vals));
             List<OtherModeMult> om;
             lock (_session.Log) om = _session.Engine.OtherModeMults(Candidate(), _session.Log);
             warn.AddRange(om.Select(o => o.Message));

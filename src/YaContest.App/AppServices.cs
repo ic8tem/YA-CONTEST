@@ -139,9 +139,10 @@ public sealed partial class AppServices : IDisposable
         StartNetwork();
         OnContestChanged();
         _w.RefreshAll();
+        PanadapterSourceChanged();   // sorgente del panadapter cambiata dalle impostazioni
     }
 
-    public void Dispose() => StopAll();
+    public void Dispose() { StopAll(); CloseIcomIq(); }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
 
     int _startGen;
 
@@ -2242,6 +2243,7 @@ public sealed partial class AppServices : IDisposable
             Rotors = _rotor?.Name ?? "",
         };
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
+        PanFollowRig();
         if (_ticks % 2 == 0) { SdrFollow(); UpdateSkimmer(); }
         if (_vhf != null && _vhf.Clients > 0)
         {

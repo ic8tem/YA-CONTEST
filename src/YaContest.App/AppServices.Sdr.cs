@@ -32,12 +32,13 @@ public sealed partial class AppServices
     IqSpectrum? _pan;
     /// <summary>Una riga dello spettro del panadapter: dB per bin, centro dell'SDR (Hz, frequenza IF dell'SDR), campionamento.</summary>
     public event Action<float[], double, double>? PanadapterRow;
-    public bool SdrRunning => _sdr != null;
+    /// <summary>La sorgente del panadapter è accesa (SDRplay o IC-7610).</summary>
+    public bool SdrRunning => PanDevice != null;
 
-    /// <summary>Frequenza vera (kHz) di un punto dello spettro dell'SDR (Hz sulla IF dell'SDR).</summary>
-    public double SdrIfToRfKHz(double ifHz) => SdrXvtr.ToRf(ifHz) / 1000;
-    /// <summary>Frequenza sulla IF dell'SDR (Hz) per una frequenza vera (kHz).</summary>
-    public double SdrRfToIfHz(double rfKHz) => SdrXvtr.ToIf(rfKHz * 1000);
+    /// <summary>Frequenza vera (kHz) di un punto dello spettro del panadapter (Hz sulla IF della sorgente I/Q).</summary>
+    public double SdrIfToRfKHz(double ifHz) => PanXvtr.ToRf(ifHz) / 1000;
+    /// <summary>Frequenza sulla IF della sorgente I/Q del panadapter (Hz) per una frequenza vera (kHz).</summary>
+    public double SdrRfToIfHz(double rfKHz) => PanXvtr.ToIf(rfKHz * 1000);
 
     Sdrplay? OpenSdrDevice()
     {
@@ -46,7 +47,7 @@ public sealed partial class AppServices
         _sdrCenterHz = ifHz + SdrSideOffsetHz;
         var dev = new Sdrplay();
         dev.Open(_sdrCenterHz, _s.SdrplayRate, Math.Clamp(_s.SdrplayGainReduction, 20, 59), Math.Clamp(_s.SdrplayLna, 0, 9), _s.SdrplayAgc);
-        dev.Samples += (i, q, n) => { _pan?.Push(i, q, n, dev.SampleRate); _skim?.Push(i, q, n); };
+        dev.Samples += (i, q, n) => { if (PanFromIcom) return; _pan?.Push(i, q, n, dev.SampleRate); _skim?.Push(i, q, n); };   // con l'IC-7610 il panadapter è suo
         _sdr = dev;
         UpdateSkimmer();
         return dev;
@@ -89,15 +90,16 @@ public sealed partial class AppServices
         if (_cwRx != null) _cwRx.Combine = null;
         _sdrCh = null; _div = null;
         lock (_sdrOnly) _sdrOnly.Clear();
-        if (_pan != null) return;   // il panadapter è aperto: il dispositivo resta acceso
+        if (_pan != null && !PanFromIcom) return;   // il panadapter è aperto: il dispositivo resta acceso
         Safe(() => _sdr?.Dispose());
         _sdr = null;
-        StopSkimmer();
+        if (PanDevice == null) StopSkimmer();
     }
 
     /// <summary>Apre il panadapter: accende l'SDR se non lo è già (anche fuori dal CW).</summary>
     public bool OpenPanadapter()
     {
+        if (PanFromIcom) return OpenIcomPanadapter();
         bool fake = Environment.GetEnvironmentVariable("YA_FAKE_SDR") == "1";   // solo per i test senza RSP
         if (!fake && !SdrplayInstalled) { _w.Toast("Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"); return false; }
         if (!fake && !_s.SdrplayOn) { _w.Toast("Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio"); return false; }
@@ -106,7 +108,7 @@ public sealed partial class AppServices
             if (_pan == null)
             {
                 _pan = new IqSpectrum(4096, Math.Clamp(_s.PanWfRowsPerSec, 2, 40));
-                _pan.Row += r => { var d = _sdr; if (d != null) PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); else if (_fakeRate > 0) PanadapterRow?.Invoke(r, _fakeCenter, _fakeRate); };
+                _pan.Row += r => { var d = PanDevice; if (d != null) PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); else if (_fakeRate > 0) PanadapterRow?.Invoke(r, _fakeCenter, _fakeRate); };
             }
             if (fake) { StartFakeSdr(); UpdateSkimmer(); return true; }
             OpenSdrDevice();
@@ -164,8 +166,9 @@ public sealed partial class AppServices
     {
         _pan = null;
         _fakeCts?.Cancel(); _fakeCts = null; _fakeRate = 0;
+        CloseIcomIq();
         if (_sdrCh == null) { Safe(() => _sdr?.Dispose()); _sdr = null; }   // acceso solo per il panadapter
-        if (_sdr == null) StopSkimmer();
+        if (PanDevice == null) StopSkimmer();
     }
 
     /// <summary>L'SDR segue la radio: si sposta il canale dentro la banda ricevuta e si ricentra solo quando serve.</summary>
@@ -185,7 +188,7 @@ public sealed partial class AppServices
                 _sdrCenterHz = ifHz + SdrSideOffsetHz;
                 if (dev.SetCenterHz(_sdrCenterHz)) off = -SdrSideOffsetHz;
                 else off = ifHz - dev.CenterHz;
-                _skim?.Retune();   // le portanti sono altrove nello spettro
+                if (!PanFromIcom) _skim?.Retune();   // le portanti sono altrove nello spettro
             }
             if (ch != null) ch.Offset = off;
         }

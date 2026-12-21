@@ -314,7 +314,7 @@ public sealed partial class MainWindow : Window
             Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
-            Item("Panadapter SDRplay…", OpenPanadapter),
+            Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
             new Separator(),
             mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
@@ -535,7 +535,7 @@ public sealed partial class MainWindow : Window
 
     PanadapterWindow? _panWin;
 
-    /// <summary>Panadapter SDRplay in una finestra a parte (si può mettere su un altro schermo).</summary>
+    /// <summary>Panadapter (SDRplay o IC-7610) in una finestra a parte (si può mettere su un altro schermo).</summary>
     void OpenPanadapter()
     {
         if (Services == null) return;
@@ -545,6 +545,9 @@ public sealed partial class MainWindow : Window
         _panWin.Closed += (_, _) => _panWin = null;
         _panWin.Show();
     }
+
+    /// <summary>Chiude la finestra del panadapter (sorgente cambiata che non parte).</summary>
+    public void ClosePanadapterWindow() => _panWin?.Close();
 
     void ToggleBandmap()
     {
@@ -848,6 +851,7 @@ public sealed partial class MainWindow : Window
         // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
         if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); }
         else _spots.RigMoved();
+        Services?.PanFollowRig();   // IC-7610: il centro dell'I/Q è la frequenza della radio
         _panWin?.RigMoved();
     }
 

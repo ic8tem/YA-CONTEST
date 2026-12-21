@@ -1,9 +1,10 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Skimmer CW nei contest VHF: finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR) tutto il CW della banda
+// Skimmer CW nei contest VHF (con l'IC-7610 come sorgente I/Q anche in HF): finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR) tutto il CW della banda
 // ricevuta si decodifica e i nominativi vanno nella band map come spot «SKM». I nominativi che finiscono in /B e
 // quelli nei segmenti dei beacon sono beacon: si possono andare ad ascoltare, non si lavorano.
 using YaContest.Core.Model;
 using YaContest.Rtty.Cw;
+using YaContest.Sdr;
 
 namespace YaContest.App;
 
@@ -26,14 +27,15 @@ public sealed partial class AppServices
     /// <summary>Lo skimmer gira (per la riga di stato del panadapter): canali aperti e nominativi trovati.</summary>
     public string SkimmerStatus => _skim == null ? "" : $"skimmer CW: {_skim.Channels().Count} canali, {_skimDecodes} spot";
 
-    double SkimRate => _sdr?.SampleRate ?? _fakeRate;
-    double SkimCenterHz => _sdr?.CenterHz ?? _fakeCenter;
+    double SkimRate => PanFromIcom ? (_icom != null ? Ic7610Iq.Rate / IcomSkimDecim : 0) : _sdr?.SampleRate ?? _fakeRate;
+    double SkimCenterHz => PanDevice?.CenterHz ?? _fakeCenter;
 
     /// <summary>Accende, spegne o aggiorna lo skimmer secondo l'SDR, il contest e le impostazioni (ogni 2 s e quando l'SDR si apre).</summary>
     public void UpdateSkimmer()
     {
         double rate = SkimRate;
-        bool want = _s.SkimmerOn && rate > 0 && VhfContestActive;
+        // con l'IC-7610 anche in HF (la banda ricevuta è larga ±960 kHz intorno alla frequenza della radio)
+        bool want = _s.SkimmerOn && rate > 0 && (VhfContestActive || PanFromIcom && _icom != null);
         var sk = _skim;
         if (!want || (sk != null && Math.Abs(sk.SampleRate - rate) > 1))
         {

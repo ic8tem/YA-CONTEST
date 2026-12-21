@@ -745,7 +745,9 @@ public sealed class ContestPicker : Window
 public sealed class QsoEditDialog : FormDialog
 {
     readonly Qso _orig; readonly Qso _q; readonly ContestSession _s;
-    readonly TextBox _call, _exch, _freq, _time, _sentExch, _sentNr;
+    readonly TextBox _call, _freq, _time, _sentExch, _sentNr, _sentRst;
+    readonly List<(TextBox Box, string Kind)> _rcvd = new();
+    readonly TextBox? _rcvdExtra;
     readonly ComboBox _mode;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
@@ -755,9 +757,19 @@ public sealed class QsoEditDialog : FormDialog
         _freq = Row("Frequenza (kHz)", Tb(q.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
-        _exch = Row("Scambio ricevuto (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Select(x => x.Length == 0 ? "-" : x)), true), "Un campo vuoto si scrive «-», così i campi seguenti restano al loro posto.");
+        // scambio ricevuto: un campo per voce del regolamento (RST, locatore, numero…), come i campi separati dell'ADIF
+        var fields = s.Engine.FieldsFor(q.Call, q.RcvdExch);
+        for (int i = 0; i < fields.Count; i++)
+        {
+            var f = fields[i];
+            var label = "Ricevuto: " + (f.Label.Length > 0 ? f.Label : f.Id);
+            _rcvd.Add((Row(label, Tb(i < q.RcvdExch.Length ? q.RcvdExch[i] : "", true)), f.Kind));
+        }
+        if (q.RcvdExch.Length > fields.Count || fields.Count == 0)
+            _rcvdExtra = Row("Ricevuto: altro (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Skip(fields.Count)), true));
+        _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
-        _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015).");
+        _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015); cambiando l'RST inviato si aggiorna anche qui.");
     }
     protected override void Apply()
     {
@@ -765,7 +777,21 @@ public sealed class QsoEditDialog : FormDialog
         if (double.TryParse((_freq.Text ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f)) { _q.FreqKHz = f; _q.Band = Band.FromKHz(f)?.Name ?? _q.Band; }
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
-        _q.RcvdExch = (_exch.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x == "-" ? "" : x).ToArray();
+        var rc = _rcvd.Select(r => (r.Box.Text ?? "").Trim().ToUpperInvariant()).ToList();
+        if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
+        while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);
+        _q.RcvdExch = rc.ToArray();
+        int ri = _rcvd.FindIndex(r => r.Kind == "rst");
+        if (ri >= 0) _q.RcvdRst = ri < _q.RcvdExch.Length ? _q.RcvdExch[ri] : "";
+        var newRst = (_sentRst.Text ?? "").Trim();
+        if (newRst != _orig.SentRst)
+        {
+            // lo scambio inviato contiene il vecchio RST: si aggiorna insieme (se non l'hai già cambiato a mano)
+            var se0 = (_sentExch.Text ?? "").Trim().ToUpperInvariant();
+            if (se0 == _orig.SentExch && _orig.SentRst.Length > 0)
+                _sentExch.Text = string.Join(" ", se0.Split(' ').Select((t, k) => k == 0 && t == _orig.SentRst ? newRst : t));
+            _q.SentRst = newRst;
+        }
         if (int.TryParse((_sentNr.Text ?? "").Trim(), out var nr) && nr >= 0)
         {
             // se lo scambio inviato contiene il vecchio progressivo e non è stato toccato, si aggiorna insieme

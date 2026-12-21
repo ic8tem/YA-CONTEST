@@ -344,7 +344,8 @@ La finestra **Modifica QSO**:
 | Frequenza (kHz) | la banda si ricalcola dalla frequenza |
 | Modo | modo del QSO |
 | Nominativo | |
-| Scambio ricevuto (separato da spazi) | un campo vuoto si scrive «-», così i campi seguenti restano al loro posto |
+| Ricevuto: RST, Ricevuto: Locatore, … | una casella per ogni voce dello scambio del contest (come i campi separati dell'ADIF: RST_RCVD, SRX, GRIDSQUARE…); se il QSO ha valori in più compare **Ricevuto: altro** |
+| RST inviato | se lo cambi e non tocchi lo scambio inviato, anche lo scambio si aggiorna (RST_SENT nell'ADIF) |
 | Progressivo inviato | se cambi il numero e non tocchi lo scambio inviato, anche lo scambio si aggiorna |
 | Scambio inviato | come compare nel Cabrillo (es. 599 015) |
 

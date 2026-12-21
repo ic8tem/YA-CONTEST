@@ -138,7 +138,7 @@ Ha az **Impostazioni › Disposizione pannelli…** (Beállítások › Panelelr
 
 A **Testo ricevuto** (Vett szöveg) panel csak digitális üzemmódokban (RTTY, PSK, FT8, FT4) és bekapcsolt dekóderrel CW-ben jelenik meg. A **QTC** panel csak a QTC-t használó versenyekben (WAE) jelenik meg. Lokátoros versenyekben a térkép a lokátortérkép.
 
-**Naplósorok.** Az **Impostazioni › Righe del log: … — cambia** (Beállítások › Naplósorok: … — módosítás) sorban vált: mind, utolsó 5, 10, 15, 20. Szám esetén a napló ennyi sor magasságát foglalja el, a maradék hely a vett szövegé és a vízesésé.
+**Naplósorok.** A naplóra jobb gombbal kattintva menü nyílik, ahol kiválasztható, hány sor látszik (mind, utolsó 5, 10, 15, 20), a mutató alatti QSO szerkesztésével és törlésével. Az **Impostazioni › Righe del log: … — cambia** (Beállítások › Naplósorok: … — módosítás) sorban vált: mind, utolsó 5, 10, 15, 20. Szám esetén a napló ennyi sor magasságát foglalja el, a maradék hely a vett szövegé és a vízesésé.
 
 ### Egyéni zónás elrendezés
 
@@ -439,7 +439,8 @@ Bekapcsolt **Decodificatore CW** (CW-dekóder; alapértelmezés szerint be) eset
 
 | Egér | Hatás |
 |---|---|
-| kattintás egy nyomra | a dekóder erre a frekvenciára áll |
+| kattintás egy nyomra | csatlakoztatott rádiónál a rádió a jelre hangol, így a jel a pitch-re esik (zéró lebegés); rádió nélkül a dekóder erre a frekvenciára áll |
+| jobb kattintás egy nyomra | split: az adási frekvencia a kattintott jelre kerül, a vétel marad, ahol van; jobb kattintás a pitch vonalára = split ki |
 | görgő | látható másodpercek (3 és 20 között): kevesebb másodperc = gyorsabb görgetés és szélesebb jelek |
 | Ctrl + görgő | intenzitás |
 | Shift + görgő | az erős jelek fehérje: 0-nál a skála a zöldnél véget ér |

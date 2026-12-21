@@ -138,7 +138,7 @@ Med **Impostazioni › Disposizione pannelli…** (Indstillinger › Panellayout
 
 Panelet **Testo ricevuto** (Modtaget tekst) vises kun i digitale modes (RTTY, PSK, FT8, FT4) og i CW med dekoderen tændt. Panelet **QTC** vises kun i contests med QTC'er (WAE). I contests med lokatorer er kortet lokatorkortet.
 
-**Loglinjer.** **Impostazioni › Righe del log: … — cambia** (Indstillinger › Loglinjer: … — skift) skifter på skift mellem alle, sidste 5, 10, 15, 20. Med et tal får loggen højden af det antal linjer, og resten af pladsen går til den modtagne tekst og vandfaldet.
+**Loglinjer.** Højreklik på loggen åbner en menu, hvor du vælger hvor mange rækker der vises (alle, sidste 5, 10, 15, 20), med Rediger og Slet for QSO'en under markøren. **Impostazioni › Righe del log: … — cambia** (Indstillinger › Loglinjer: … — skift) skifter på skift mellem alle, sidste 5, 10, 15, 20. Med et tal får loggen højden af det antal linjer, og resten af pladsen går til den modtagne tekst og vandfaldet.
 
 ### Brugerdefineret layout i zoner
 
@@ -439,7 +439,8 @@ Med **Decodificatore CW** (CW-dekoder) slået til (standard) viser panelet **Tes
 
 | Mus | Virkning |
 |---|---|
-| klik på et spor | dekoderen flytter til den frekvens |
+| klik på et spor | med radioen tilsluttet flytter radioen sig til signalet, som lander på pitch (zero beat); uden radio flytter dekoderen til den frekvens |
+| højreklik på et spor | split: sendefrekvensen går til det klikkede signal, modtagelsen bliver, hvor den er; højreklik på pitch-linjen = split slået fra |
 | scrollhjul | synlige sekunder (fra 3 til 20): færre sekunder = ruller hurtigere og tegnene er bredere |
 | Ctrl + scrollhjul | intensitet |
 | Shift + scrollhjul | hvidt for stærke signaler: ved 0 stopper skalaen ved grønt |

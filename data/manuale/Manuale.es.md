@@ -138,7 +138,7 @@ Con **Impostazioni › Disposizione pannelli…** (Configuración › Disposici�
 
 El panel **Testo ricevuto** (Texto recibido) aparece solo en los modos digitales (RTTY, PSK, FT8, FT4) y en CW con el decodificador activado. El panel **QTC** aparece solo en los concursos que tienen QTC (WAE). En los concursos con localizadores el mapa es el de los localizadores.
 
-**Filas del log.** **Impostazioni › Righe del log: … — cambia** (Configuración › Filas del log: … — cambiar) alterna entre todas, últimas 5, 10, 15, 20. Con un número el log toma la altura de esas filas y el resto del espacio va al texto recibido y a la cascada.
+**Filas del log.** El clic derecho sobre el log abre un menú para elegir cuántas filas ver (todas, últimas 5, 10, 15, 20), con Editar y Borrar para el QSO bajo el puntero. **Impostazioni › Righe del log: … — cambia** (Configuración › Filas del log: … — cambiar) alterna entre todas, últimas 5, 10, 15, 20. Con un número el log toma la altura de esas filas y el resto del espacio va al texto recibido y a la cascada.
 
 ### Disposición por zonas personalizada
 
@@ -439,7 +439,8 @@ Con **Decodificatore CW** (Decodificador CW) activado (por defecto), en modo CW 
 
 | Ratón | Efecto |
 |---|---|
-| clic en una traza | el decodificador se desplaza a esa frecuencia |
+| clic en una traza | con la radio conectada, la radio se desplaza sobre la señal, que cae en el pitch (batido cero); sin radio, el decodificador se desplaza a esa frecuencia |
+| clic derecho en una traza | split: la frecuencia de transmisión va a la señal pulsada, la recepción se queda donde está; clic derecho en la línea del pitch = split apagado |
 | rueda | segundos visibles (de 3 a 20): menos segundos = desplazamiento más rápido y signos más anchos |
 | Ctrl + rueda | intensidad |
 | Shift + rueda | blanco de las señales fuertes: a 0 la escala se detiene en el verde |

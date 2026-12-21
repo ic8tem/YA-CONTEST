@@ -138,7 +138,7 @@ With **Impostazioni › Disposizione pannelli…** (Settings › Pane layout…)
 
 The **Testo ricevuto** (Received text) pane appears only in digital modes (RTTY, PSK, FT8, FT4) and in CW with the decoder on. The **QTC** pane appears only in contests that have QTCs (WAE). In contests with locators the map is the locator map.
 
-**Log rows.** **Impostazioni › Righe del log: … — cambia** (Settings › Log rows: … — change) cycles through all, last 5, 10, 15, 20. With a number the log takes the height of those rows and the rest of the space goes to the received text and the waterfall.
+**Log rows.** Right click on the log opens a menu to choose how many rows to show (all, last 5, 10, 15, 20), with Edit and Delete for the QSO under the pointer. **Impostazioni › Righe del log: … — cambia** (Settings › Log rows: … — change) cycles through all, last 5, 10, 15, 20. With a number the log takes the height of those rows and the rest of the space goes to the received text and the waterfall.
 
 ### Custom zone layout
 
@@ -439,7 +439,8 @@ With **Decodificatore CW** (CW decoder) on (the default), in CW mode the **Testo
 
 | Mouse | Effect |
 |---|---|
-| click on a trace | the decoder moves to that frequency |
+| click on a trace | with the radio connected, the radio moves onto the signal, which lands on the pitch (zero beat); without a radio, the decoder moves to that frequency |
+| right click on a trace | split: the transmit frequency goes to the clicked signal, reception stays where it is; right click on the pitch line = split off |
 | wheel | visible seconds (from 3 to 20): fewer seconds = faster scrolling and wider elements |
 | Ctrl + wheel | intensity |
 | Shift + wheel | white for strong signals: at 0 the scale stops at green |

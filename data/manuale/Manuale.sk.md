@@ -138,7 +138,7 @@ Ak je v **Impostazioni › Disposizione pannelli…** (Nastavenia › Rozloženi
 
 Panel **Testo ricevuto** (Prijatý text) sa zobrazí len v digitálnych druhoch prevádzky (RTTY, PSK, FT8, FT4) a v CW so zapnutým dekodérom. Panel **QTC** sa zobrazí len v pretekoch s QTC (WAE). V pretekoch s lokátormi je mapa mapou lokátorov.
 
-**Riadky denníka.** **Impostazioni › Righe del log: … — cambia** (Nastavenia › Riadky denníka: … — zmeniť) postupne prepína: všetky, posledných 5, 10, 15, 20. S číslom zaberie denník výšku týchto riadkov a zvyšok miesta pripadne prijatému textu a vodopádu.
+**Riadky denníka.** Kliknutie pravým tlačidlom na log otvorí ponuku, kde zvolíte, koľko riadkov zobraziť (všetky, posledných 5, 10, 15, 20), s úpravou a zmazaním QSO pod ukazovateľom. **Impostazioni › Righe del log: … — cambia** (Nastavenia › Riadky denníka: … — zmeniť) postupne prepína: všetky, posledných 5, 10, 15, 20. S číslom zaberie denník výšku týchto riadkov a zvyšok miesta pripadne prijatému textu a vodopádu.
 
 ### Vlastné rozloženie do oblastí
 
@@ -439,7 +439,8 @@ So zapnutým **Decodificatore CW** (Dekodér CW; predvolene zapnutý) v druhu pr
 
 | Myš | Účinok |
 |---|---|
-| kliknutie na stopu | dekodér sa preladí na túto frekvenciu |
+| kliknutie na stopu | s pripojenou stanicou sa stanica preladí na signál, ktorý padne na pitch (nulové zázneje); bez stanice sa dekodér preladí na túto frekvenciu |
+| kliknutie pravým tlačidlom na stopu | split: vysielacia frekvencia ide na kliknutý signál, príjem zostáva, kde je; pravé tlačidlo na čiare pitch = split vypnutý |
 | koliesko | viditeľné sekundy (od 3 do 20): menej sekúnd = rýchlejší posun a širšie značky |
 | Ctrl + koliesko | intenzita |
 | Shift + koliesko | biela pri silných signáloch: pri 0 končí stupnica na zelenej |

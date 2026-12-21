@@ -138,7 +138,7 @@ Bila **Impostazioni › Disposizione pannelli…** (Pengaturan › Tata letak pa
 
 Panel **Testo ricevuto** (Teks diterima) hanya muncul pada mode digital (RTTY, PSK, FT8, FT4) dan pada CW dengan dekoder aktif. Panel **QTC** hanya muncul pada kontes yang memakai QTC (WAE). Pada kontes dengan lokator, peta yang dipakai adalah peta lokator.
 
-**Baris log.** **Impostazioni › Righe del log: … — cambia** (Pengaturan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
+**Baris log.** Klik kanan pada log membuka menu untuk memilih berapa baris yang ditampilkan (semua, 5, 10, 15, 20 terakhir), dengan Edit dan Hapus untuk QSO di bawah penunjuk. **Impostazioni › Righe del log: … — cambia** (Pengaturan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
 
 ### Tata letak zona kustom
 
@@ -439,7 +439,8 @@ Dengan **Decodificatore CW** (Dekoder CW) aktif (bawaan), dalam mode CW panel **
 
 | Mouse | Efek |
 |---|---|
-| klik pada jejak sinyal | dekoder pindah ke frekuensi itu |
+| klik pada jejak sinyal | dengan radio tersambung, radio pindah ke sinyal sehingga sinyal jatuh di pitch (zero beat); tanpa radio, dekoder pindah ke frekuensi itu |
+| klik kanan pada jejak sinyal | split: frekuensi pancar pindah ke sinyal yang diklik, penerimaan tetap di tempatnya; klik kanan pada garis pitch = split mati |
 | roda | detik yang terlihat (3 sampai 20): lebih sedikit detik = bergulir lebih cepat dan tanda lebih lebar |
 | Ctrl + roda | intensitas |
 | Shift + roda | putih untuk sinyal kuat: pada 0 skala berhenti di hijau |

@@ -138,7 +138,7 @@ Avec **Impostazioni › Disposizione pannelli…** (Paramètres › Disposition 
 
 Le panneau **Testo ricevuto** (Texte reçu) n'apparaît que dans les modes numériques (RTTY, PSK, FT8, FT4) et en CW avec le décodeur activé. Le panneau **QTC** n'apparaît que dans les concours qui ont des QTC (WAE). Dans les concours avec locators, la carte est celle des locators.
 
-**Lignes du log.** **Impostazioni › Righe del log: … — cambia** (Paramètres › Lignes du log : … — changer) passe tour à tour entre toutes, les 5, 10, 15, 20 dernières. Avec un nombre, le log prend la hauteur de ces lignes et le reste de l'espace va au texte reçu et à la cascade.
+**Lignes du log.** Un clic droit sur le log ouvre un menu pour choisir combien de lignes afficher (toutes, les 5, 10, 15, 20 dernières), avec Modifier et Supprimer pour le QSO sous le pointeur. **Impostazioni › Righe del log: … — cambia** (Paramètres › Lignes du log : … — changer) passe tour à tour entre toutes, les 5, 10, 15, 20 dernières. Avec un nombre, le log prend la hauteur de ces lignes et le reste de l'espace va au texte reçu et à la cascade.
 
 ### Disposition par zones personnalisée
 
@@ -439,7 +439,8 @@ Avec **Decodificatore CW** (Décodeur CW) activé (par défaut), en mode CW le p
 
 | Souris | Effet |
 |---|---|
-| clic sur une trace | le décodeur se déplace sur cette fréquence |
+| clic sur une trace | avec la radio connectée, la radio se cale sur le signal, qui tombe sur le pitch (battement nul) ; sans radio, le décodeur se déplace sur cette fréquence |
+| clic droit sur une trace | split : la fréquence d'émission va sur le signal cliqué, la réception reste où elle est ; clic droit sur la ligne du pitch = split coupé |
 | molette | secondes visibles (de 3 à 20) : moins de secondes = défilement plus rapide et signes plus larges |
 | Ctrl + molette | intensité |
 | Shift + molette | blanc des signaux forts : à 0 l'échelle s'arrête au vert |

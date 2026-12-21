@@ -138,7 +138,7 @@ Kui **Impostazioni › Disposizione pannelli…** (Seaded › Paneelide paigutus
 
 Paneel **Testo ricevuto** (Vastuvõetud tekst) ilmub ainult digirežiimides (RTTY, PSK, FT8, FT4) ja CW-s sisselülitatud dekoodriga. Paneel **QTC** ilmub ainult QTC-ga võistlustel (WAE). Lokaatoritega võistlustel on kaart lokaatorite kaart.
 
-**Logi read.** **Impostazioni › Righe del log: … — cambia** (Seaded › Logi read: … — muuda) lülitab järjest: kõik, viimased 5, 10, 15, 20. Arvu korral võtab logi nende ridade kõrguse ja ülejäänud ruum läheb vastuvõetud tekstile ja koskvaatele.
+**Logi read.** Paremklõps logil avab menüü, kus valida, mitu rida näha (kõik, viimased 5, 10, 15, 20), koos kursori all oleva QSO muutmise ja kustutamisega. **Impostazioni › Righe del log: … — cambia** (Seaded › Logi read: … — muuda) lülitab järjest: kõik, viimased 5, 10, 15, 20. Arvu korral võtab logi nende ridade kõrguse ja ülejäänud ruum läheb vastuvõetud tekstile ja koskvaatele.
 
 ### Kohandatud tsoonipaigutus
 
@@ -439,7 +439,8 @@ Kui **Decodificatore CW** (CW-dekooder) on sees (vaikimisi), näitab CW-režiimi
 
 | Hiir | Toime |
 |---|---|
-| klõps jäljel | dekooder liigub sellele sagedusele |
+| klõps jäljel | ühendatud raadioga liigub raadio signaalile, mis jääb pitch'ile (nullvõnge); raadiota liigub dekooder sellele sagedusele |
+| paremklõps jäljel | split: saatesagedus läheb klõpsatud signaalile, vastuvõtt jääb paigale; paremklõps pitch'i joonel = split välja |
 | ratas | nähtavad sekundid (3 kuni 20): vähem sekundeid = kerib kiiremini ja märgid on laiemad |
 | Ctrl + ratas | intensiivsus |
 | Shift + ratas | tugevate signaalide valgesus: 0 juures lõpeb skaala rohelisega |

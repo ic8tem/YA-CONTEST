@@ -138,7 +138,7 @@ Je-li v **Impostazioni › Disposizione pannelli…** (Nastavení › Rozvržen�
 
 Panel **Testo ricevuto** (Přijatý text) se zobrazí jen v digitálních druzích provozu (RTTY, PSK, FT8, FT4) a v CW se zapnutým dekodérem. Panel **QTC** se zobrazí jen v závodech s QTC (WAE). V závodech s lokátory je mapa mapou lokátorů.
 
-**Řádky deníku.** **Impostazioni › Righe del log: … — cambia** (Nastavení › Řádky deníku: … — změnit) postupně přepíná: všechny, posledních 5, 10, 15, 20. S číslem zabere deník výšku těchto řádků a zbytek místa připadne přijatému textu a vodopádu.
+**Řádky deníku.** Klepnutí pravým tlačítkem na log otevře nabídku, kde zvolíte, kolik řádků zobrazit (vše, posledních 5, 10, 15, 20), s úpravou a smazáním QSO pod ukazatelem. **Impostazioni › Righe del log: … — cambia** (Nastavení › Řádky deníku: … — změnit) postupně přepíná: všechny, posledních 5, 10, 15, 20. S číslem zabere deník výšku těchto řádků a zbytek místa připadne přijatému textu a vodopádu.
 
 ### Vlastní rozvržení do oblastí
 
@@ -439,7 +439,8 @@ Se zapnutým **Decodificatore CW** (Dekodér CW; výchozí zapnuto) v druhu prov
 
 | Myš | Účinek |
 |---|---|
-| klepnutí na stopu | dekodér se přeladí na tento kmitočet |
+| klepnutí na stopu | s připojeným transceiverem se transceiver přeladí na signál, který padne na pitch (zero beat); bez transceiveru se dekodér přeladí na tento kmitočet |
+| klepnutí pravým tlačítkem na stopu | split: vysílací kmitočet jde na klepnutý signál, příjem zůstává, kde je; pravé tlačítko na čáře pitch = split vypnut |
 | kolečko | viditelné sekundy (od 3 do 20): méně sekund = rychlejší posun a širší značky |
 | Ctrl + kolečko | intenzita |
 | Shift + kolečko | bílá u silných signálů: při 0 končí stupnice na zelené |

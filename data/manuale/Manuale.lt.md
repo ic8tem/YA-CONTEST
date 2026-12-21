@@ -138,7 +138,7 @@ Kai **Impostazioni › Disposizione pannelli…** (Nustatymai › Skydelių išd
 
 Skydelis **Testo ricevuto** (Priimtas tekstas) rodomas tik skaitmeniniuose režimuose (RTTY, PSK, FT8, FT4) ir CW režime, kai įjungtas dekoderis. Skydelis **QTC** rodomas tik varžybose su QTC (WAE). Varžybose su lokatoriais žemėlapis yra lokatorių žemėlapis.
 
-**Žurnalo eilutės.** **Impostazioni › Righe del log: … — cambia** (Nustatymai › Žurnalo eilutės: … — keisti) paeiliui perjungia: visos, paskutinės 5, 10, 15, 20. Pasirinkus skaičių, žurnalas užima tų eilučių aukštį, o likusi vieta tenka priimtam tekstui ir kriokliui.
+**Žurnalo eilutės.** Dešiniuoju pelės mygtuku spustelėjus žurnalą atsiveria meniu, kuriame pasirenkama, kiek eilučių rodyti (visas, paskutines 5, 10, 15, 20), su po žymekliu esančio QSO redagavimu ir trynimu. **Impostazioni › Righe del log: … — cambia** (Nustatymai › Žurnalo eilutės: … — keisti) paeiliui perjungia: visos, paskutinės 5, 10, 15, 20. Pasirinkus skaičių, žurnalas užima tų eilučių aukštį, o likusi vieta tenka priimtam tekstui ir kriokliui.
 
 ### Pasirinktinis išdėstymas zonomis
 
@@ -439,7 +439,8 @@ Kai įjungtas **Decodificatore CW** (CW dekoderis; numatytasis), CW režime skyd
 
 | Pelė | Poveikis |
 |---|---|
-| spustelėjimas ant pėdsako | dekoderis persikelia į tą dažnį |
+| spustelėjimas ant pėdsako | prijungus radiją, radija persiderina į signalą, kuris atsiduria ties pitch (nulinis mušimas); be radijos dekoderis persikelia į tą dažnį |
+| dešinysis spustelėjimas ant pėdsako | split: siuntimo dažnis pereina į spustelėtą signalą, priėmimas lieka, kur buvo; dešinysis spustelėjimas ant pitch linijos = split išjungtas |
 | ratukas | matomos sekundės (nuo 3 iki 20): mažiau sekundžių = slenka greičiau, ženklai platesni |
 | Ctrl + ratukas | intensyvumas |
 | Shift + ratukas | stiprių signalų baltumas: ties 0 skalė baigiasi žalia |

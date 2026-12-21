@@ -138,7 +138,7 @@ Gdy w **Impostazioni › Disposizione pannelli…** (Ustawienia › Układ panel
 
 Panel **Testo ricevuto** (Tekst odebrany) pojawia się tylko w emisjach cyfrowych (RTTY, PSK, FT8, FT4) oraz w CW z włączonym dekoderem. Panel **QTC** pojawia się tylko w zawodach z QTC (WAE). W zawodach z lokatorami mapa jest mapą lokatorów.
 
-**Wiersze logu.** **Impostazioni › Righe del log: … — cambia** (Ustawienia › Wiersze logu: … — zmień) przełącza kolejno: wszystkie, ostatnie 5, 10, 15, 20. Przy liczbie log zajmuje wysokość tych wierszy, a reszta miejsca przypada tekstowi odebranemu i wodospadowi.
+**Wiersze logu.** Kliknięcie prawym przyciskiem w log otwiera menu wyboru liczby widocznych wierszy (wszystkie, ostatnie 5, 10, 15, 20), z edycją i usunięciem QSO pod wskaźnikiem. **Impostazioni › Righe del log: … — cambia** (Ustawienia › Wiersze logu: … — zmień) przełącza kolejno: wszystkie, ostatnie 5, 10, 15, 20. Przy liczbie log zajmuje wysokość tych wierszy, a reszta miejsca przypada tekstowi odebranemu i wodospadowi.
 
 ### Własny układ stref
 
@@ -439,7 +439,8 @@ Przy włączonym **Decodificatore CW** (Dekoder CW; domyślnie włączony) w emi
 
 | Mysz | Efekt |
 |---|---|
-| kliknięcie śladu | dekoder przestraja się na tę częstotliwość |
+| kliknięcie śladu | przy podłączonym radiu radio przestraja się na sygnał, który trafia na pitch (zero beat); bez radia dekoder przestraja się na tę częstotliwość |
+| kliknięcie prawym przyciskiem śladu | split: częstotliwość nadawania idzie na kliknięty sygnał, odbiór zostaje tam, gdzie jest; prawy przycisk na linii pitch = split wyłączony |
 | kółko | widoczne sekundy (od 3 do 20): mniej sekund = szybsze przewijanie i szersze znaki |
 | Ctrl + kółko | intensywność |
 | Shift + kółko | biel silnych sygnałów: przy 0 skala kończy się na zielonym |

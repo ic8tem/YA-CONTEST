@@ -138,7 +138,7 @@ Ja **Impostazioni › Disposizione pannelli…** (Iestatījumi › Paneļu izkā
 
 Panelis **Testo ricevuto** (Uztvertais teksts) parādās tikai digitālajos režīmos (RTTY, PSK, FT8, FT4) un CW režīmā ar ieslēgtu dekoderu. Panelis **QTC** parādās tikai sacensībās ar QTC (WAE). Sacensībās ar lokatoriem karte ir lokatoru karte.
 
-**Žurnāla rindas.** **Impostazioni › Righe del log: … — cambia** (Iestatījumi › Žurnāla rindas: … — mainīt) pēc kārtas pārslēdz: visas, pēdējās 5, 10, 15, 20. Ar skaitli žurnāls aizņem šo rindu augstumu, bet atlikusī vieta tiek uztvertajam tekstam un ūdenskritumam.
+**Žurnāla rindas.** Labais klikšķis uz žurnāla atver izvēlni, kur izvēlas, cik rindu rādīt (visas, pēdējās 5, 10, 15, 20), ar zem rādītāja esošā QSO labošanu un dzēšanu. **Impostazioni › Righe del log: … — cambia** (Iestatījumi › Žurnāla rindas: … — mainīt) pēc kārtas pārslēdz: visas, pēdējās 5, 10, 15, 20. Ar skaitli žurnāls aizņem šo rindu augstumu, bet atlikusī vieta tiek uztvertajam tekstam un ūdenskritumam.
 
 ### Pielāgots izkārtojums pa zonām
 
@@ -439,7 +439,8 @@ Ja ieslēgts **Decodificatore CW** (CW dekoders; noklusējums), CW režīmā pan
 
 | Pele | Efekts |
 |---|---|
-| klikšķis uz pēdas | dekoders pārvietojas uz šo frekvenci |
+| klikšķis uz pēdas | ar pieslēgtu raidītāju tas pārskaņojas uz signālu, kas nonāk uz pitch (nulles sitiens); bez raidītāja dekoders pārvietojas uz šo frekvenci |
+| labais klikšķis uz pēdas | split: raidīšanas frekvence pāriet uz noklikšķināto signālu, uztveršana paliek, kur ir; labais klikšķis uz pitch līnijas = split izslēgts |
 | ritenītis | redzamās sekundes (no 3 līdz 20): mazāk sekunžu = ritina ātrāk, zīmes platākas |
 | Ctrl + ritenītis | intensitāte |
 | Shift + ritenītis | spēcīgo signālu baltums: pie 0 skala beidzas ar zaļo |

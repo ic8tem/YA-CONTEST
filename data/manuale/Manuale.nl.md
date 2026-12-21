@@ -138,7 +138,7 @@ Met **Impostazioni › Disposizione pannelli…** (Instellingen › Indeling van
 
 Het paneel **Testo ricevuto** (Ontvangen tekst) verschijnt alleen in digitale modi (RTTY, PSK, FT8, FT4) en in CW met de decoder aan. Het paneel **QTC** verschijnt alleen in contests met QTC's (WAE). In contests met locators is de kaart de locatorkaart.
 
-**Logregels.** **Impostazioni › Righe del log: … — cambia** (Instellingen › Logregels: … — wijzigen) wisselt beurtelings tussen alle, laatste 5, 10, 15, 20. Met een getal krijgt het log de hoogte van dat aantal regels en gaat de rest van de ruimte naar de ontvangen tekst en de waterval.
+**Logregels.** Rechtsklikken op het log opent een menu om te kiezen hoeveel rijen zichtbaar zijn (alle, laatste 5, 10, 15, 20), met Bewerken en Verwijderen voor het QSO onder de aanwijzer. **Impostazioni › Righe del log: … — cambia** (Instellingen › Logregels: … — wijzigen) wisselt beurtelings tussen alle, laatste 5, 10, 15, 20. Met een getal krijgt het log de hoogte van dat aantal regels en gaat de rest van de ruimte naar de ontvangen tekst en de waterval.
 
 ### Aangepaste indeling in zones
 
@@ -439,7 +439,8 @@ Met **Decodificatore CW** (CW-decoder) aan (standaard) toont het paneel **Testo 
 
 | Muis | Effect |
 |---|---|
-| klik op een spoor | de decoder verplaatst zich naar die frequentie |
+| klik op een spoor | met de radio aangesloten verschuift de radio naar het signaal, dat op de pitch valt (zero beat); zonder radio verplaatst de decoder zich naar die frequentie |
+| rechtsklik op een spoor | split: de zendfrequentie gaat naar het aangeklikte signaal, de ontvangst blijft waar hij is; rechtsklik op de pitch-lijn = split uit |
 | scrollwiel | zichtbare seconden (van 3 tot 20): minder seconden = loopt sneller en de tekens zijn breder |
 | Ctrl + scrollwiel | intensiteit |
 | Shift + scrollwiel | wit van sterke signalen: bij 0 stopt de schaal bij groen |

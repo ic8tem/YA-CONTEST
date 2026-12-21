@@ -138,7 +138,7 @@ Mit **Impostazioni › Disposizione pannelli…** (Einstellungen › Anordnung d
 
 Der Bereich **Testo ricevuto** (Empfangener Text) erscheint nur in den digitalen Betriebsarten (RTTY, PSK, FT8, FT4) und in CW bei eingeschaltetem Decoder. Der Bereich **QTC** erscheint nur in Contests mit QTCs (WAE). In Contests mit Locatoren ist die Karte die Locator-Karte.
 
-**Logzeilen.** **Impostazioni › Righe del log: … — cambia** (Einstellungen › Logzeilen: … — ändern) schaltet der Reihe nach zwischen alle, letzte 5, 10, 15, 20 um. Mit einer Zahl nimmt das Log die Höhe dieser Zeilen ein, der restliche Platz geht an den empfangenen Text und den Wasserfall.
+**Logzeilen.** Ein Rechtsklick auf das Log öffnet ein Menü, in dem man wählt, wie viele Zeilen sichtbar sind (alle, letzte 5, 10, 15, 20), dazu Bearbeiten und Löschen für das QSO unter dem Mauszeiger. **Impostazioni › Righe del log: … — cambia** (Einstellungen › Logzeilen: … — ändern) schaltet der Reihe nach zwischen alle, letzte 5, 10, 15, 20 um. Mit einer Zahl nimmt das Log die Höhe dieser Zeilen ein, der restliche Platz geht an den empfangenen Text und den Wasserfall.
 
 ### Benutzerdefinierte Zonen-Anordnung
 
@@ -439,7 +439,8 @@ Mit eingeschaltetem **Decodificatore CW** (CW-Decoder) (Standard) zeigt der Bere
 
 | Maus | Wirkung |
 |---|---|
-| Klick auf eine Spur | der Decoder wechselt auf diese Frequenz |
+| Klick auf eine Spur | mit angeschlossenem Funkgerät stellt sich das Gerät auf das Signal, das dann auf der Tonhöhe (Pitch) liegt (Schwebungsnull); ohne Funkgerät wechselt der Decoder auf diese Frequenz |
+| Rechtsklick auf eine Spur | Split: die Sendefrequenz geht auf das angeklickte Signal, der Empfang bleibt, wo er ist; Rechtsklick auf die Pitch-Linie = Split aus |
 | Mausrad | sichtbare Sekunden (3 bis 20): weniger Sekunden = schnellerer Lauf und breitere Zeichen |
 | Ctrl + Mausrad | Intensität |
 | Shift + Mausrad | Weiß der starken Signale: bei 0 endet die Skala bei Grün |

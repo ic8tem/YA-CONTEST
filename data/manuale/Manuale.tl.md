@@ -138,7 +138,7 @@ Kapag ang **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng
 
 Ang panel na **Testo ricevuto** (Natanggap na teksto) ay lumalabas lamang sa mga digital mode (RTTY, PSK, FT8, FT4) at sa CW kapag naka-on ang decoder. Ang panel na **QTC** ay lumalabas lamang sa mga contest na may QTC (WAE). Sa mga contest na may locator, mapa ng mga locator ang mapa.
 
-**Mga hanay ng log.** Ang **Impostazioni › Righe del log: … — cambia** (Mga setting › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
+**Mga hanay ng log.** Ang right click sa log ay nagbubukas ng menu para piliin kung ilang hanay ang makikita (lahat, huling 5, 10, 15, 20), kasama ang Edit at Delete para sa QSO sa ilalim ng pointer. Ang **Impostazioni › Righe del log: … — cambia** (Mga setting › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
 
 ### Pasadyang ayos ng mga zone
 
@@ -439,7 +439,8 @@ Kapag naka-on ang **Decodificatore CW** (CW decoder) (default) sa CW mode, ipina
 
 | Mouse | Epekto |
 |---|---|
-| click sa isang trace | lumilipat ang decoder sa frequency na iyon |
+| click sa isang trace | kapag nakakonekta ang radyo, lilipat ang radyo sa signal para tumapat ito sa pitch (zero beat); kung walang radyo, lilipat ang decoder sa frequency na iyon |
+| right click sa isang trace | split: lilipat ang transmit frequency sa na-click na signal, mananatili ang reception kung nasaan ito; right click sa linya ng pitch = split off |
 | scroll wheel | nakikitang segundo (mula 3 hanggang 20): mas kaunting segundo = mas mabilis na pag-scroll at mas malapad na tanda |
 | Ctrl + scroll wheel | intensity |
 | Shift + scroll wheel | puti ng malalakas na signal: sa 0, humihinto ang iskala sa berde |

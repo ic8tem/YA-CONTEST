@@ -138,7 +138,7 @@ Met **Impostazioni › Disposizione pannelli…** (Instellings › Paneeluitleg�
 
 Die paneel **Testo ricevuto** (Ontvangde teks) verskyn net in digitale modusse (RTTY, PSK, FT8, FT4) en in CW met die dekodeerder aan. Die paneel **QTC** verskyn net in kompetisies met QTC's (WAE). In kompetisies met lokators is die kaart die lokatorkaart.
 
-**Logboekreëls.** **Impostazioni › Righe del log: … — cambia** (Instellings › Logboekreëls: … — verander) wissel beurtelings tussen almal, laaste 5, 10, 15, 20. Met 'n getal kry die logboek die hoogte van soveel reëls en die res van die ruimte gaan na die ontvangde teks en die waterval.
+**Logboekreëls.** Regsklik op die log open 'n kieslys om te kies hoeveel rye om te wys (almal, laaste 5, 10, 15, 20), met Wysig en Skrap vir die QSO onder die wyser. **Impostazioni › Righe del log: … — cambia** (Instellings › Logboekreëls: … — verander) wissel beurtelings tussen almal, laaste 5, 10, 15, 20. Met 'n getal kry die logboek die hoogte van soveel reëls en die res van die ruimte gaan na die ontvangde teks en die waterval.
 
 ### Pasgemaakte uitleg in sones
 
@@ -439,7 +439,8 @@ Met **Decodificatore CW** (CW-dekodeerder) aan (verstek) wys die paneel **Testo 
 
 | Muis | Effek |
 |---|---|
-| klik op 'n spoor | die dekodeerder skuif na daardie frekwensie |
+| klik op 'n spoor | met die radio gekoppel skuif die radio na die sein, wat op die toonhoogte (pitch) val (zero beat); sonder radio skuif die dekodeerder na daardie frekwensie |
+| regsklik op 'n spoor | split: die sendfrekwensie gaan na die geklikte sein, ontvangs bly waar dit is; regsklik op die pitch-lyn = split af |
 | rolwiel | sigbare sekondes (van 3 tot 20): minder sekondes = loop vinniger en die tekens is breër |
 | Ctrl + rolwiel | intensiteit |
 | Shift + rolwiel | wit van sterk seine: by 0 stop die skaal by groen |

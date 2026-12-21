@@ -138,7 +138,7 @@ Med **Impostazioni › Disposizione pannelli…** (Inställningar › Panellayou
 
 Panelen **Testo ricevuto** (Mottagen text) visas bara i digitala trafiksätt (RTTY, PSK, FT8, FT4) och i CW med avkodaren påslagen. Panelen **QTC** visas bara i contester med QTC (WAE). I contester med lokatorer är kartan lokatorkartan.
 
-**Loggrader.** **Impostazioni › Righe del log: … — cambia** (Inställningar › Loggrader: … — ändra) växlar i tur och ordning mellan alla, senaste 5, 10, 15, 20. Med ett tal får loggen höjden av så många rader och resten av utrymmet går till den mottagna texten och vattenfallet.
+**Loggrader.** Högerklick på loggen öppnar en meny där du väljer hur många rader som syns (alla, senaste 5, 10, 15, 20), med Redigera och Ta bort för QSO:t under pekaren. **Impostazioni › Righe del log: … — cambia** (Inställningar › Loggrader: … — ändra) växlar i tur och ordning mellan alla, senaste 5, 10, 15, 20. Med ett tal får loggen höjden av så många rader och resten av utrymmet går till den mottagna texten och vattenfallet.
 
 ### Anpassad layout i zoner
 
@@ -439,7 +439,8 @@ Med **Decodificatore CW** (CW-avkodare) påslagen (standard) visar panelen **Tes
 
 | Mus | Effekt |
 |---|---|
-| klick på ett spår | avkodaren flyttar till den frekvensen |
+| klick på ett spår | med radion ansluten flyttar sig radion till signalen, som hamnar på pitch (nollsvävning); utan radio flyttar avkodaren till den frekvensen |
+| högerklick på ett spår | split: sändfrekvensen går till den klickade signalen, mottagningen stannar där den är; högerklick på pitch-linjen = split av |
 | scrollhjul | synliga sekunder (från 3 till 20): färre sekunder = rullar snabbare och tecknen blir bredare |
 | Ctrl + scrollhjul | intensitet |
 | Shift + scrollhjul | vitt för starka signaler: vid 0 stannar skalan vid grönt |

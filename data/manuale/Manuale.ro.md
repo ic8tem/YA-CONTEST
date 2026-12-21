@@ -138,7 +138,7 @@ Cu **Impostazioni › Disposizione pannelli…** (Setări › Aranjarea panouril
 
 Panoul **Testo ricevuto** (Text recepționat) apare doar în modurile digitale (RTTY, PSK, FT8, FT4) și în CW cu decodorul pornit. Panoul **QTC** apare doar în concursurile cu QTC (WAE). În concursurile cu locatoare harta este cea a locatoarelor.
 
-**Rândurile logului.** **Impostazioni › Righe del log: … — cambia** (Setări › Rânduri în log: … — schimbă) trece pe rând prin toate, ultimele 5, 10, 15, 20. Cu un număr, logul ia înălțimea acelor rânduri, iar restul spațiului merge la textul recepționat și la cascadă.
+**Rândurile logului.** Clic dreapta pe log deschide un meniu pentru a alege câte rânduri se văd (toate, ultimele 5, 10, 15, 20), cu Modifică și Șterge pentru QSO-ul de sub cursor. **Impostazioni › Righe del log: … — cambia** (Setări › Rânduri în log: … — schimbă) trece pe rând prin toate, ultimele 5, 10, 15, 20. Cu un număr, logul ia înălțimea acelor rânduri, iar restul spațiului merge la textul recepționat și la cascadă.
 
 ### Aranjare personalizată pe zone
 
@@ -439,7 +439,8 @@ Cu **Decodificatore CW** (Decodor CW) pornit (implicit), în modul CW panoul **T
 
 | Mouse | Efect |
 |---|---|
-| clic pe o urmă | decodorul trece pe acea frecvență |
+| clic pe o urmă | cu stația conectată, stația se mută pe semnal, care ajunge pe pitch (bătăi zero); fără stație, decodorul trece pe acea frecvență |
+| clic dreapta pe o urmă | split: frecvența de emisie trece pe semnalul pe care s-a dat clic, recepția rămâne unde este; clic dreapta pe linia pitch = split oprit |
 | rotiță | secunde vizibile (de la 3 la 20): mai puține secunde = derulează mai repede și semnele sunt mai late |
 | Ctrl + rotiță | intensitate |
 | Shift + rotiță | albul semnalelor puternice: la 0 scala se oprește la verde |

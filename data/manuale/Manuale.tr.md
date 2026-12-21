@@ -138,7 +138,7 @@ Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 1
 
 **Testo ricevuto** (Alınan metin) paneli yalnızca dijital modlarda (RTTY, PSK, FT8, FT4) ve çözücü açıkken CW'de görünür. **QTC** paneli yalnızca QTC'li yarışmalarda (WAE) görünür. Lokatörlü yarışmalarda harita, lokatör haritasıdır.
 
-**Log satırları.** **Impostazioni › Righe del log: … — cambia** (Ayarlar › Log satırları: … — değiştir) sırayla tümü, son 5, 10, 15, 20 arasında geçiş yapar. Bir sayı seçildiğinde log o satırların yüksekliğini alır, kalan alan alınan metne ve şelaleye gider.
+**Log satırları.** Log üzerinde sağ tıklama, kaç satırın görüneceğini seçmek için bir menü açar (tümü, son 5, 10, 15, 20); işaretçinin altındaki QSO için Düzenle ve Sil de vardır. **Impostazioni › Righe del log: … — cambia** (Ayarlar › Log satırları: … — değiştir) sırayla tümü, son 5, 10, 15, 20 arasında geçiş yapar. Bir sayı seçildiğinde log o satırların yüksekliğini alır, kalan alan alınan metne ve şelaleye gider.
 
 ### Özel bölge yerleşimi
 
@@ -439,7 +439,8 @@ Yapılandırılmış bir CW keyer gerekir; başka bir modda program «Tastiera C
 
 | Fare | Etki |
 |---|---|
-| bir ize tıklama | çözücü o frekansa geçer |
+| bir ize tıklama | telsiz bağlıyken telsiz sinyale kayar ve sinyal pitch'e oturur (sıfır vuru); telsiz yoksa çözücü o frekansa geçer |
+| bir ize sağ tıklama | split: gönderme frekansı tıklanan sinyale gider, alış olduğu yerde kalır; pitch çizgisine sağ tıklama = split kapalı |
 | tekerlek | görünen saniyeler (3'ten 20'ye): daha az saniye = daha hızlı kayar ve işaretler daha geniştir |
 | Ctrl + tekerlek | yoğunluk |
 | Shift + tekerlek | güçlü sinyallerin beyazı: 0'da ölçek yeşilde durur |

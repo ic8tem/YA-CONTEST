@@ -646,8 +646,23 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 - la **linea arancione** è la frequenza della radio; sotto il mouse una linea tratteggiata dice la frequenza del punto;
 - **clic** su un segnale: la radio va su quella frequenza (con il transverter della radio, sulla IF giusta);
 - **zoom**: pulsanti **+ / −** in alto o **Ctrl + rotella**, da ×1 (tutta la banda ricevuta) a ×32; ingrandito, la vista segue la frequenza della radio;
-- **rotella**: contrasto della cascata (gamma da 20 a 100 dB);
+- **rotella**: dinamica della scala (da 20 a 100 dB); **Maiusc + rotella**: livello di base;
 - con **LO lock** acceso la finestra resta ferma mentre la radio si sposta dentro la banda ricevuta; si sposta solo quando la frequenza esce dai bordi.
+
+**Split dal panadapter.** **Tasto destro** su un punto dello spettro: la radio trasmette su quella frequenza e resta in ricezione dove si trova (split con il VFO B, via Hamlib o rigctld). La frequenza di trasmissione è la **linea rossa tratteggiata** (con «TX» e la frequenza in basso e nella barra in alto). Per spegnere lo split: **tasto destro sulla linea rossa** oppure il pulsante **Split off**. Se la trasmissione nei segmenti dei beacon è bloccata (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon**), lo split in quei segmenti viene rifiutato con un avviso; in split il blocco dei beacon controlla la frequenza di trasmissione, non quella di ricezione. Niente split durante la trasmissione.
+
+**Spot sullo spettro.** Gli spot del cluster compaiono sopra lo spettro alla loro frequenza, come nella band map: nominativo in colore secondo lo stato (moltiplicatore, doppio barrato, nuovo), etichette disposte su più righe per non sovrapporsi (quelle che non trovano posto restano un trattino sulla frequenza). **Clic sul nominativo** = QSY, nominativo nel campo e S&P, come nella band map; il mouse sopra l'etichetta dice chi l'ha spottata e il commento. La casella **Spot** nella barra le nasconde.
+
+**Contest VHF: chat ON4KST e cluster.** Con il modulo **YA-CONTEST-VHF** aperto e collegato alla chat ON4KST, i messaggi che contengono una frequenza della banda del contest («QRV 144.300», «cq 144,050 cw», «144300», anche l'abbreviazione «.370» che vale nella banda attuale) arrivano al panadapter: la stazione compare sullo spettro con l'etichetta **viola** e un riquadro. Nei contest VHF (bande da 50 MHz in su) a destra c'è una **colonna** con i messaggi ON4KST con frequenza (segnati KST) e gli spot del cluster della banda, i più recenti in alto; un clic su una riga = QSY e nominativo nel campo. La casella **Elenco** la mostra o la nasconde.
+
+**Velocità, media e colori.** Nella barra del panadapter, e in **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay**:
+
+- **righe/s**: velocità della cascata (da 2 a 40 righe al secondo);
+- **media**: media dello spettro su circa N righe (1 = nessuna): una linea più calma fa vedere meglio i segnali deboli;
+- **colori** della cascata: classica, fuoco, grigi, fosforo, arcobaleno.
+- **scala fissa** (non si adatta da sola): il **livello di base** (dB) è il colore più scuro della cascata e il fondo dello spettro, la **dinamica** (dB) va dal livello di base al colore più chiaro. **base − / base +** (o **Maiusc + rotella**) spostano il livello di base, la **rotella** cambia la dinamica; **base = rumore** mette una volta il livello di base appena sotto il rumore di adesso, poi resta fisso. La casella **Auto** (di serie spenta) fa seguire il rumore al livello di base. Livello e dinamica restano salvati.
+
+All'apertura la cascata si riempie dall'alto: sotto c'è il colore più basso della tavolozza finché la storia non arriva in fondo.
 
 Chiudendo la finestra l'SDR si spegne, se non serve al CW.
 

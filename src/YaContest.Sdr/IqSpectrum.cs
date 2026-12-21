@@ -9,7 +9,9 @@ namespace YaContest.Sdr;
 public sealed class IqSpectrum
 {
     public int Size { get; }
-    public double RowsPerSecond { get; }
+    double _rps;
+    /// <summary>Righe della cascata al secondo (si può cambiare mentre gira: vale dalla riga successiva).</summary>
+    public double RowsPerSecond { get => _rps; set { _rps = Math.Clamp(value, 0.5, 100); _rate = 0; } }
     public event Action<float[]>? Row;
 
     readonly float[] _win, _re, _im, _bufI, _bufQ;
@@ -20,7 +22,7 @@ public sealed class IqSpectrum
     public IqSpectrum(int size = 4096, double rowsPerSecond = 12)
     {
         if (size < 64 || (size & (size - 1)) != 0) throw new ArgumentException("la FFT vuole una potenza di 2", nameof(size));
-        Size = size; RowsPerSecond = rowsPerSecond;
+        Size = size; _rps = Math.Clamp(rowsPerSecond, 0.5, 100);
         _win = new float[size]; _re = new float[size]; _im = new float[size]; _bufI = new float[size]; _bufQ = new float[size];
         _acc = new double[size];
         for (int i = 0; i < size; i++) _win[i] = (float)(0.5 - 0.5 * Math.Cos(2 * Math.PI * i / (size - 1)));

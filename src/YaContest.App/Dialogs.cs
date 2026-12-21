@@ -204,6 +204,8 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
+    // panadapter
+    readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
@@ -265,6 +267,15 @@ public sealed class RadioDialog : FormDialog
         _sdrLna = Row("Stato LNA", Num(s.SdrplayLna, 0, 9), "0 = guadagno massimo; più alto = più attenuazione (dipende dal modello di RSP).");
         _sdrAgc = Row("AGC dell'SDR", new CheckBox { IsChecked = s.SdrplayAgc });
         _sdrLoLock = Row("LO lock", new CheckBox { IsChecked = s.SdrplayLoLock, Content = "centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)" }, "Si ricentra solo se la frequenza esce dalla banda ricevuta.");
+        Section("Panadapter SDRplay (spettro e cascata)");
+        _panSpeed = Row("Velocità della cascata (righe/s)", Num(s.PanWfRowsPerSec, 2, 40), "Righe nuove al secondo: più alta = la cascata scorre più in fretta (anche dalla barra del panadapter).");
+        _panAvg = Row("Media dello spettro", Num(s.PanAvg, 1, 20), "1 = nessuna media; N = media esponenziale su circa N righe: linea più calma, segnali deboli più visibili.");
+        _panPal = Row("Colori della cascata", Combo(YaContest.Sdr.WaterfallPalette.Names, YaContest.Sdr.WaterfallPalette.Names.Contains(s.PanPalette) ? s.PanPalette : "classica"));
+        _panFloor = Row("Livello di base (dB)", Num(s.PanFloorDb, -160, 0), "Scala fissa: sotto questo livello la cascata è del colore più scuro. Più alto = rumore più scuro (anche Maiusc + rotella e «base −/+» nel panadapter).");
+        _panRange = Row("Dinamica (dB)", Num(s.PanRangeDb, 20, 100), "Dal livello di base al colore più chiaro (anche la rotella nel panadapter).");
+        _panAuto = Row("Livello di base automatico", new CheckBox { IsChecked = s.PanAutoFloor, Content = "segue il rumore (di serie spento: scala fissa)" });
+        _panSpots = Row("Spot sul panadapter", new CheckBox { IsChecked = s.PanSpots, Content = "nominativi del cluster e della chat ON4KST sopra lo spettro" }, "Clic sul nominativo = QSY e nominativo nel campo, come nella band map. In viola le stazioni annunciate nella chat ON4KST (modulo VHF).");
+        _panSide = Row("Elenco laterale (VHF)", new CheckBox { IsChecked = s.PanSideList, Content = "nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della banda" });
         Section("Transverter");
         _txBeacons = Row("Beacon", new CheckBox { IsChecked = s.TxBlockBeacons, Content = "niente trasmissione nei segmenti beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)" }, "Si può andare ad ascoltare i beacon per collaudare la frequenza; la trasmissione lì viene bloccata.");
         _rigXvtr = Row("Sulla radio", new CheckBox { IsChecked = s.RigXvtrOn, Content = "la radio lavora sulla frequenza intermedia" }, "Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
@@ -362,6 +373,7 @@ public sealed class RadioDialog : FormDialog
         _s.CwDecoder = _cwDec.IsChecked == true; _s.CutNumbers = _cutNr.IsChecked == true; if (CwAudioDecoder.DeepAvailable) _s.CwDeep = _cwDeep.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
         _s.SdrplayOn = _sdrOn.IsChecked == true; _s.SdrplayDiversity = _sdrDiv.IsChecked == true; _s.SdrplayAgc = _sdrAgc.IsChecked == true;
         _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);
+        _s.PanWfRowsPerSec = (int)(_panSpeed.Value ?? 12); _s.PanAvg = (int)(_panAvg.Value ?? 3); _s.PanPalette = _panPal.SelectedItem as string ?? "classica"; _s.PanSpots = _panSpots.IsChecked == true; _s.PanSideList = _panSide.IsChecked == true; _s.PanFloorDb = (double)(_panFloor.Value ?? -100); _s.PanRangeDb = (double)(_panRange.Value ?? 50); _s.PanAutoFloor = _panAuto.IsChecked == true;
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;

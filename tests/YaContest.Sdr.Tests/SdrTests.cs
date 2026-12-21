@@ -119,3 +119,36 @@ public class SdrTests
     }
 }
 
+
+public class PanadapterHelperTests
+{
+    [Fact]
+    public void Tavolozze_opache_e_dal_buio_alla_luce()
+    {
+        foreach (var n in WaterfallPalette.Names)
+        {
+            var p = WaterfallPalette.Build(n);
+            Assert.Equal(256, p.Length);
+            Assert.All(p, c => Assert.Equal(0xFF, (c >> 24) & 0xFF));
+            Assert.True(WaterfallPalette.Luma(p[0]) < 20, n);
+            Assert.True(WaterfallPalette.Luma(p[255]) > WaterfallPalette.Luma(p[128]), n);
+        }
+        Assert.Equal(WaterfallPalette.Build("classica"), WaterfallPalette.Build("sconosciuta"));
+    }
+
+    [Fact]
+    public void Etichette_senza_sovrapposizioni()
+    {
+        var labels = new List<(double X, double W)> { (100, 40), (110, 40), (120, 40), (300, 40), (5, 40), (995, 40) };
+        var r = SpectrumLabels.Place(labels, 1000, 2);
+        Assert.Equal(0, r[4].Row); Assert.Equal(0, r[4].Left);          // tenuta dentro a sinistra
+        Assert.Equal(960, r[5].Left);                                   // e a destra
+        Assert.Equal(0, r[0].Row); Assert.Equal(1, r[1].Row);           // vicine: righe diverse
+        Assert.Equal(-1, r[2].Row);                                     // terza vicina con due righe: niente posto
+        Assert.Equal(0, r[3].Row);
+        // nessuna coppia nella stessa riga si tocca
+        var placed = labels.Select((l, i) => (l.W, r[i].Row, r[i].Left)).Where(p => p.Row >= 0).ToList();
+        foreach (var a in placed) foreach (var b in placed)
+            if (!a.Equals(b) && a.Row == b.Row) Assert.True(a.Left + a.W <= b.Left || b.Left + b.W <= a.Left);
+    }
+}

@@ -128,7 +128,16 @@ public sealed class ManualWindow : Window
     {
         _body.Children.Clear();
         var (title, lines) = _chapters[i];
-        _body.Children.Add(new TextBlock { Text = _title, FontSize = 12, Opacity = 0.7 });
+        // in testa: icona del programma e titolo del manuale
+        var head = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 10 };
+        try
+        {
+            using var st = Avalonia.Platform.AssetLoader.Open(new Uri("avares://YA-CONTEST/Assets/Icon/icon-256.png"));
+            head.Children.Add(new Image { Source = new Avalonia.Media.Imaging.Bitmap(st), Width = 40, Height = 40 });
+        }
+        catch { }
+        head.Children.Add(new TextBlock { Text = _title, FontSize = 12, Opacity = 0.7, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+        _body.Children.Add(head);
         _body.Children.Add(new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
         string filter = (_search.Text ?? "").Trim();
         var para = new List<string>();

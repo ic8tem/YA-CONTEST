@@ -3,7 +3,11 @@
 # Manuale (data/manuale/Manuale*.md, formato semplice) → HTML da stampare in PDF con Chromium (tools/manuale/pdf.js).
 # Formato: # titolo, ## capitolo, ### paragrafo, #### sottoparagrafo, "- " elenchi, "1. " elenchi numerati,
 # tabelle | a | b | con riga |---|, "> NOTA:" / "> ATTENZIONE:" (o "> ℹ" / "> ⚠" nelle traduzioni), **grassetto**, `codice`.
-import html, re, sys
+import base64, html, os, re, sys
+
+# icona del programma in copertina (src/YaContest.App/Assets/Icon/icon-256.png)
+_ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "YaContest.App", "Assets", "Icon", "icon-256.png")
+LOGO = ('<img class="logo" alt="" src="data:image/png;base64,' + base64.b64encode(open(_ICON, "rb").read()).decode() + '">') if os.path.exists(_ICON) else ""
 
 RTL = {"ar", "he", "ur"}
 
@@ -38,7 +42,7 @@ def convert(md, lang):
         m = re.match(r"^(#{1,4}) (.*)", l)
         if m:
             flush(); n = len(m.group(1))
-            if n == 1: title = m.group(2); out.append(f'<h1 class="cover">{inline(m.group(2))}</h1>'); continue
+            if n == 1: title = m.group(2); out.append(LOGO + f'<h1 class="cover">{inline(m.group(2))}</h1>'); continue
             out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); continue
         if l.startswith("> "):
             flush(); t = l[2:]
@@ -65,7 +69,9 @@ def convert(md, lang):
     css = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
 body { font-family: 'Inter','Noto Sans','DejaVu Sans',sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
+img.logo { display: block; width: 46mm; height: 46mm; margin: 30mm 0 0; }
 h1.cover { font-size: 26pt; margin: 40mm 0 8mm; }
+img.logo + h1.cover { margin-top: 10mm; }
 h2 { font-size: 17pt; page-break-before: always; border-bottom: 2px solid #1b6fd1; padding-bottom: 3px; }
 h3 { font-size: 13pt; margin-top: 14pt; } h4 { font-size: 11pt; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.5pt; }

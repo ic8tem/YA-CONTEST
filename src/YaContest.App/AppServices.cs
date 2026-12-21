@@ -941,7 +941,8 @@ public sealed partial class AppServices : IDisposable
         var shown = text.Replace("<", "").Replace(">", "");
         bool live = HookEcho();
         _txEchoLive = false;
-        Ui(() => { _w.Digital.BeginTx(); if (!live) _w.Digital.TxChars(shown); });
+        int echoStart = 0; bool sentOk = false;
+        Ui(() => { _w.Digital.BeginTx(); echoStart = _cwEchoCount; if (!live) _w.Digital.TxChars(shown); });
         if (!await TxGate().ConfigureAwait(false)) return;
         try
         {
@@ -962,15 +963,32 @@ public sealed partial class AppServices : IDisposable
                         }
                         else seg.Append(c);
                     }
-                    if (seg.Length > 0) await _cw!.SendAsync(seg.ToString()).ConfigureAwait(false);
+                    sentOk = seg.Length == 0 || await _cw!.SendAsync(seg.ToString()).ConfigureAwait(false);
                 }
                 finally { _cw?.SetSpeed(base0); }
                 return;
             }
-            await _cw!.SendAsync(text + " ").ConfigureAwait(false);
+            sentOk = await _cw!.SendAsync(text + " ").ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
-        finally { TxDone(); Ui(() => _w.Digital.EndTx()); }
+        finally
+        {
+            TxDone();
+            Ui(() =>
+            {
+                // messaggio trasmesso tutto ma l'eco non ha detto tutti i caratteri: si completa la riga col testo mancante
+                if (live && sentOk)
+                {
+                    var want = shown.TrimEnd(); int got = _cwEchoCount - echoStart;
+                    if (got < want.Length)
+                    {
+                        var rest = want[Math.Max(0, got)..].TrimStart();
+                        if (rest.Length > 0) { _w.Digital.TxChars(rest); Diagnostics.Write($"Eco CW: {got} caratteri su {want.Length} («{want}»)", null); }
+                    }
+                }
+                _w.Digital.EndTx();
+            });
+        }
     }
 
     async Task SendRtty(string text)
@@ -1413,7 +1431,8 @@ public sealed partial class AppServices : IDisposable
         string s;
         try { s = _cwRx.Poll(); }
         catch (Exception ex) { _w.Digital.SetStatus("CW: " + ex.Message); return; }
-        if (s.Length > 0) _w.Digital.Append(s);
+        // mentre si trasmette il decodificatore sente il proprio segnale: il suo testo non va mescolato all'eco
+        if (s.Length > 0 && _cw?.IsSending != true) _w.Digital.Append(s);
     }
 
     string CwStatus()
@@ -1988,6 +2007,7 @@ public sealed partial class AppServices : IDisposable
 
     // ------------------------------------------------------------------ eco del testo trasmesso
     object? _echoCw, _echoFsk;
+    int _cwEchoCount;   // caratteri d'eco del keyer CW arrivati (sul thread dell'interfaccia)
     volatile bool _txEchoLive;
 
     /// <summary>Si aggancia una volta all'eco dei keyer (CW, FSK); vero se il keyer CW dice cosa esce carattere per carattere.</summary>
@@ -1996,7 +2016,7 @@ public sealed partial class AppServices : IDisposable
         if (_cw is { } k && !ReferenceEquals(_echoCw, k))
         {
             _echoCw = k;
-            k.Echo += c => { if (ReferenceEquals(_cw, k)) { _txEchoLive = true; Ui(() => _w.Digital.TxChars(c.ToString())); } };
+            k.Echo += c => { if (ReferenceEquals(_cw, k)) { _txEchoLive = true; Ui(() => { _cwEchoCount++; _w.Digital.TxChars(c.ToString()); }); } };
         }
         if (_fsk is { } f && !ReferenceEquals(_echoFsk, f))
         {

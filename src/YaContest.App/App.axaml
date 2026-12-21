@@ -42,47 +42,51 @@
       <Setter Property="MinHeight" Value="20"/>
       <Setter Property="FontSize" Value="13"/>
     </Style>
+    <!-- barra dei menu sulla barra scura (come la barra blu di NBMODES): voci principali coi testi della barra -->
+    <Style Selector="Menu.bar > MenuItem">
+      <Setter Property="Foreground" Value="{DynamicResource YaBarText}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource YaBarBtn}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:selected /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource YaBarBtn}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:open /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource YaBarBtn}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource YaBarText}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:selected /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource YaBarText}"/>
+    </Style>
   </Application.Styles>
   <Application.Resources>
     <ResourceDictionary>
       <FontFamily x:Key="YaMonoFont">avares://YA-CONTEST/Assets/Fonts#Roboto Mono</FontFamily>
       <FontFamily x:Key="YaSansFont">avares://YA-CONTEST/Assets/Fonts#Inter</FontFamily>
-      <ResourceDictionary.ThemeDictionaries>
-        <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="YaBg" Color="#10161D"/>
-          <SolidColorBrush x:Key="YaBar" Color="#0B1015"/>
-          <SolidColorBrush x:Key="YaStrip" Color="#151D26"/>
-          <SolidColorBrush x:Key="YaPanel" Color="#131B23"/>
-          <SolidColorBrush x:Key="YaBorder" Color="#222D39"/>
-          <SolidColorBrush x:Key="YaText" Color="#E6EDF3"/>
-          <SolidColorBrush x:Key="YaMuted" Color="#AEB9C5"/>
-          <SolidColorBrush x:Key="YaMult" Color="#F2B84B"/>
-          <SolidColorBrush x:Key="YaMult1" Color="#FF5C5C"/>
-          <SolidColorBrush x:Key="YaMult2" Color="#4BD97A"/>
-          <SolidColorBrush x:Key="YaMultBg" Color="#3A2A0C"/>
-          <SolidColorBrush x:Key="YaNew" Color="#7CC4FF"/>
-          <SolidColorBrush x:Key="YaNewBg" Color="#14293D"/>
-          <SolidColorBrush x:Key="YaDupe" Color="#7D8996"/>
-          <SolidColorBrush x:Key="YaInput" Color="#0B1015"/>
-        </ResourceDictionary>
-        <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="YaBg" Color="#F4F6F8"/>
-          <SolidColorBrush x:Key="YaBar" Color="#E3E8ED"/>
-          <SolidColorBrush x:Key="YaStrip" Color="#FFFFFF"/>
-          <SolidColorBrush x:Key="YaPanel" Color="#FAFBFC"/>
-          <SolidColorBrush x:Key="YaBorder" Color="#D3DAE1"/>
-          <SolidColorBrush x:Key="YaText" Color="#17202A"/>
-          <SolidColorBrush x:Key="YaMuted" Color="#55606B"/>
-          <SolidColorBrush x:Key="YaMult" Color="#9A5B00"/>
-          <SolidColorBrush x:Key="YaMult1" Color="#C62828"/>
-          <SolidColorBrush x:Key="YaMult2" Color="#1B7F3A"/>
-          <SolidColorBrush x:Key="YaMultBg" Color="#FCEFD6"/>
-          <SolidColorBrush x:Key="YaNew" Color="#0B62A8"/>
-          <SolidColorBrush x:Key="YaNewBg" Color="#E2F0FB"/>
-          <SolidColorBrush x:Key="YaDupe" Color="#6B7580"/>
-          <SolidColorBrush x:Key="YaInput" Color="#FFFFFF"/>
-        </ResourceDictionary>
-      </ResourceDictionary.ThemeDictionaries>
+      <!-- colori dei temi: Themes.cs (i sei temi di NBMODES-IC8TEM) li imposta all'avvio e a ogni cambio dal menu
+           Visualizza › Tema; qui solo i valori di partenza del tema «Notte» -->
+      <SolidColorBrush x:Key="YaBg" Color="#0B1220"/>
+      <SolidColorBrush x:Key="YaBar" Color="#060B16"/>
+      <SolidColorBrush x:Key="YaBarBorder" Color="#24314F"/>
+      <SolidColorBrush x:Key="YaBarText" Color="#DBE4F5"/>
+      <SolidColorBrush x:Key="YaBarMuted" Color="#7F8DB0"/>
+      <SolidColorBrush x:Key="YaBarBtn" Color="#2E4870"/>
+      <SolidColorBrush x:Key="YaStrip" Color="#1A2640"/>
+      <SolidColorBrush x:Key="YaPanel" Color="#121B2E"/>
+      <SolidColorBrush x:Key="YaBorder" Color="#24314F"/>
+      <SolidColorBrush x:Key="YaText" Color="#DBE4F5"/>
+      <SolidColorBrush x:Key="YaMuted" Color="#7F8DB0"/>
+      <SolidColorBrush x:Key="YaMult" Color="#FFB340"/>
+      <SolidColorBrush x:Key="YaMult1" Color="#FF6B6B"/>
+      <SolidColorBrush x:Key="YaMult2" Color="#3DDC84"/>
+      <SolidColorBrush x:Key="YaMultBg" Color="#4A3A1A"/>
+      <SolidColorBrush x:Key="YaNew" Color="#5FA8FF"/>
+      <SolidColorBrush x:Key="YaNewBg" Color="#162846"/>
+      <SolidColorBrush x:Key="YaDupe" Color="#7584A8"/>
+      <SolidColorBrush x:Key="YaInput" Color="#121B2E"/>
     </ResourceDictionary>
   </Application.Resources>
 </Application>

@@ -28,9 +28,14 @@ public sealed class BandMapView : Control
     readonly List<(Rect Box, SpotItem Spot)> _hits = new();
 
     Settings? S => Owner?.Settings;
-    /// <summary>Beacon (ambra) e segno degli spot dello skimmer CW (azzurro), uguali nel panadapter.</summary>
+    /// <summary>Beacon (ambra) e segno degli spot dello skimmer CW (azzurro) sul fondo scuro del panadapter.</summary>
     public static readonly IBrush BeaconBrush = new SolidColorBrush(Color.Parse("#FFC857"));
     public static readonly IBrush SkimmerBrush = new SolidColorBrush(Color.Parse("#64B5F6"));
+    // nella band map gli stessi colori, più scuri sui temi chiari (si leggono sul fondo bianco o pastello)
+    static readonly IBrush BeaconOnLight = new SolidColorBrush(Color.Parse("#A86B00"));
+    static readonly IBrush SkimmerOnLight = new SolidColorBrush(Color.Parse("#1565C0"));
+    static IBrush Beacon => Themes.Current.IsDark ? BeaconBrush : BeaconOnLight;
+    static IBrush Skimmer => Themes.Current.IsDark ? SkimmerBrush : SkimmerOnLight;
     double Kpp => Math.Clamp(S?.BandmapKHzPerPixel ?? 0.04, 0.005, 2);
     bool Desc => S?.BandmapDescending == true;
 
@@ -130,7 +135,7 @@ public sealed class BandMapView : Control
             var (s, status, bust) = it.i;
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
-            var color = s.IsBeacon ? BeaconBrush : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
+            var color = s.IsBeacon ? Beacon : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
                       : status == "doppio" ? Br("YaDupe", Brushes.Gray) : Br("YaNew", text);
             ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, it.y), new Point(RulerW + 6, ly + LineH / 2));
             var call = new FormattedText(s.Call + (bust != null ? "?" : ""), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
@@ -142,7 +147,7 @@ public sealed class BandMapView : Control
                 double d = 3.5 * k, cy = ly + LineH / 2;
                 var g = new StreamGeometry();
                 using (var gc = g.Open()) { gc.BeginFigure(new Point(x + d, cy - d), true); gc.LineTo(new Point(x + 2 * d, cy)); gc.LineTo(new Point(x + d, cy + d)); gc.LineTo(new Point(x, cy)); gc.EndFigure(true); }
-                ctx.DrawGeometry(s.IsBeacon ? BeaconBrush : SkimmerBrush, null, g);
+                ctx.DrawGeometry(s.IsBeacon ? Beacon : Skimmer, null, g);
                 x += 2 * d + 4;
             }
             ctx.DrawText(call, new Point(x, ly));

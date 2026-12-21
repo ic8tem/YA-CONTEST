@@ -69,7 +69,7 @@ public sealed class CheckPanel : UserControl
         return t;
     }
 
-    static readonly IBrush ChangedBrush = new SolidColorBrush(Color.FromRgb(255, 90, 90));
+    static IBrush ChangedBrush => Themes.Brush("YaMult1");
 
     /// <summary>Posizioni (nel nominativo candidato) dei caratteri diversi da quanto scritto, dal dettaglio dell'N+1.</summary>
     static HashSet<int> ChangedPositions(string edit, int len)
@@ -400,7 +400,9 @@ public sealed class DigitalPanel : UserControl
 
     /// <summary>Tratti di testo trasmesso: posizione e lunghezza nel testo.</summary>
     readonly List<(int Start, int Len)> _tx = new();
-    static readonly IBrush TxBrush = new SolidColorBrush(Color.FromRgb(255, 120, 120));
+    // testo trasmesso, conversioni e ripetizioni: colori chiari sui temi scuri, più scuri sui temi chiari
+    static readonly IBrush TxDark = new SolidColorBrush(Color.FromRgb(255, 120, 120)), TxLight = new SolidColorBrush(Color.FromRgb(198, 40, 40));
+    static IBrush TxBrush => Themes.Current.IsDark ? TxDark : TxLight;
 
     void AppendCore(string chars, bool tx)
     {
@@ -431,7 +433,7 @@ public sealed class DigitalPanel : UserControl
 
     /// <summary>Parole convertite col tasto destro (lettere ↔ cifre): posizione nel testo, testo nuovo, testo ricevuto.</summary>
     readonly List<(int Start, string Conv, string Orig)> _conv = new();
-    static readonly IBrush ConvBrush = new SolidColorBrush(Color.FromRgb(255, 170, 70));
+    static IBrush ConvBrush => Themes.Brush("YaMult");
 
     void ShowText()
     {
@@ -459,7 +461,8 @@ public sealed class DigitalPanel : UserControl
         _text.Inlines = inl;
     }
 
-    static readonly IBrush RepeatBrush = new SolidColorBrush(Color.FromRgb(110, 220, 255));
+    static readonly IBrush RepeatDark = new SolidColorBrush(Color.FromRgb(110, 220, 255)), RepeatLight = new SolidColorBrush(Color.FromRgb(2, 119, 189));
+    static IBrush RepeatBrush => Themes.Current.IsDark ? RepeatDark : RepeatLight;
 
     /// <summary>Parola (senza spazi) sotto il puntatore: inizio e fine nel testo.</summary>
     (int a, int b)? WordAt(PointerEventArgs e)
@@ -848,8 +851,8 @@ public sealed class MapCanvas : Control
         if (Kind == MapKind.UsStates) { RenderUsStates(ctx); return; }
         if (Kind != MapKind.Locators) { RenderZones(ctx); return; }
         var b = Bounds;
-        ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
-        if (!Locator.IsValid(MyLoc)) { DrawText(ctx, "Imposta il tuo locatore in Impostazioni › Stazione", new Point(12, 12), 12, Brushes.White); return; }
+        ctx.FillRectangle(Themes.Brush("YaMapBg"), new Rect(b.Size));
+        if (!Locator.IsValid(MyLoc)) { DrawText(ctx, "Imposta il tuo locatore in Impostazioni › Stazione", new Point(12, 12), 12, Themes.Brush("YaMapTextStrong")); return; }
         var (mlon, mlat) = Locator.Center(MyLoc);
         // una sola scala in km per X e Y (la longitudine si stringe con cos(lat)): i cerchi delle distanze restano cerchi.
         // Vista di almeno ±13° di longitudine o ±6,5° di latitudine attorno a me, secondo la forma del riquadro.
@@ -860,21 +863,21 @@ public sealed class MapCanvas : Control
         double lon0 = mlon + _panLon - spanLon / 2, lat1 = Math.Clamp(mlat + _panLat, -85, 85) + spanLat / 2;
         _kx = kx; _ky = ky; _lon0 = lon0; _lat1 = lat1;
         Point P(double lon, double lat) => new((lon - lon0) * kx, (lat1 - lat) * ky);
-        var grid = new Pen(new SolidColorBrush(Color.Parse("#23394A")), 0.6);
+        var grid = new Pen(Themes.Brush("YaMapGrid"), 0.6);
         var worked = Log.Where(q => !q.IsDupe).Select(q => q.Exch(2).Length >= 4 ? q.Exch(2)[..4] : q.RcvdExch.FirstOrDefault(x => Locator.IsValid(x) && x.Length >= 4)?[..4]).Where(x => x != null).ToHashSet();
         for (double lo = Math.Floor(lon0 / 2) * 2; lo < lon0 + spanLon; lo += 2)
             for (double la = Math.Max(-90, Math.Floor(lat1 - spanLat)); la < Math.Min(90, lat1); la += 1)
             {
                 var sq = Locator.FromLonLat(lo + 1, la + 0.5)[..4];
                 var r = new Rect(P(lo, la + 1), P(lo + 2, la));
-                ctx.DrawRectangle(worked.Contains(sq) ? new SolidColorBrush(Color.Parse("#1F4A3A")) : null, grid, r);
-                if (ShowLabels && kx > 18) DrawText(ctx, sq, r.TopLeft + new Point(3, 2), kx > 30 ? 9 : 8, new SolidColorBrush(Color.Parse("#A9BCCB")));
+                ctx.DrawRectangle(worked.Contains(sq) ? Themes.Brush("YaMapWorked") : null, grid, r);
+                if (ShowLabels && kx > 18) DrawText(ctx, sq, r.TopLeft + new Point(3, 2), kx > 30 ? 9 : 8, Themes.Brush("YaMapText"));
             }
         // coste e confini di Stato (solo le linee che cadono nella vista)
         if (ShowBorders && BorderMap.Map is { } bm)
         {
-            var coast = new Pen(new SolidColorBrush(Color.Parse("#7FA3BC")), 1.1);
-            var border = new Pen(new SolidColorBrush(Color.Parse("#9DB3C4")), 0.8, new DashStyle(new double[] { 5, 3 }, 0));
+            var coast = new Pen(Themes.Brush("YaMapLine"), 1.1);
+            var border = new Pen(Themes.Brush("YaMapLine2"), 0.8, new DashStyle(new double[] { 5, 3 }, 0));
             double vLon1 = lon0 + spanLon, vLat0 = lat1 - spanLat;
             foreach (var ln in bm.Lines)
             {
@@ -889,12 +892,12 @@ public sealed class MapCanvas : Control
             }
         }
         var me = P(mlon, mlat);
-        var ring = new Pen(new SolidColorBrush(Color.Parse("#3B5468")), 1, new DashStyle(new double[] { 4, 4 }, 0));
+        var ring = new Pen(Themes.Brush("YaMapLine2", 0.7), 1, new DashStyle(new double[] { 4, 4 }, 0));
         foreach (var km in new[] { 250, 500, 750, 1000 })
         {
             double rx = km / (111.2 * Math.Cos(mlat * Math.PI / 180)) * kx, ry = km / 111.2 * ky;
             ctx.DrawEllipse(null, ring, me, rx, ry);
-            DrawText(ctx, $"{km} km", me + new Point(rx * 0.71 + 3, -ry * 0.71 - 12), 10, new SolidColorBrush(Color.Parse("#8DA3B3")));
+            DrawText(ctx, $"{km} km", me + new Point(rx * 0.71 + 3, -ry * 0.71 - 12), 10, Themes.Brush("YaMapText"));
         }
         if (RotorAz is double az)
         {
@@ -902,7 +905,7 @@ public sealed class MapCanvas : Control
             Point D(double a) => me + new Point(L * Math.Sin(a * Math.PI / 180), -L * Math.Cos(a * Math.PI / 180));
             var geo = new StreamGeometry();
             using (var g = geo.Open()) { g.BeginFigure(me, true); g.LineTo(D(az - 15)); g.LineTo(D(az + 15)); g.EndFigure(true); }
-            ctx.DrawGeometry(new SolidColorBrush(Color.Parse("#F2B84B"), 0.12), new Pen(new SolidColorBrush(Color.Parse("#F2B84B"), 0.5)), geo);
+            ctx.DrawGeometry(Themes.Brush("YaMult", 0.12), new Pen(Themes.Brush("YaMult", 0.5)), geo);
         }
         var odx = Log.Where(q => !q.IsDupe).OrderByDescending(q => q.DistanceKm).FirstOrDefault();
         _dots.Clear();
@@ -912,7 +915,7 @@ public sealed class MapCanvas : Control
             if (loc == null) continue;
             var (lo, la) = Locator.Center(loc);
             var p = P(lo, la);
-            var col = q == odx ? Color.Parse("#F2B84B") : Color.Parse("#7CC4FF");
+            var col = q == odx ? Themes.Col("YaMult") : Themes.Col("YaAccent");
             ctx.DrawLine(new Pen(new SolidColorBrush(col, 0.85), q == odx ? 2 : 1.2), me, p);
             ctx.DrawEllipse(new SolidColorBrush(col), null, p, 3.5, 3.5);
             _dots.Add((p, q));
@@ -925,8 +928,8 @@ public sealed class MapCanvas : Control
             ctx.DrawRectangle(null, new Pen(new SolidColorBrush(Color.Parse("#C792EA")), 2), new Rect(P(lo, la) - new Point(4, 4), new Size(8, 8)));
         }
         ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 2), me, 6, 6);
-        DrawText(ctx, MyLoc.ToUpperInvariant(), me + new Point(9, -7), 12, Brushes.White);
-        if (odx != null && odx.DistanceKm > 0) DrawText(ctx, $"ODX {odx.Call} {odx.DistanceKm} km", new Point(10, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+        DrawText(ctx, MyLoc.ToUpperInvariant(), me + new Point(9, -7), 12, Themes.Brush("YaMapTextStrong"));
+        if (odx != null && odx.DistanceKm > 0) DrawText(ctx, $"ODX {odx.Call} {odx.DistanceKm} km", new Point(10, b.Height - 20), 12, Themes.Brush("YaMult"));
         if (_info is { } iq && Log.Contains(iq)) DrawQsoInfo(ctx, iq, _infoAt, b);
     }
 
@@ -942,13 +945,13 @@ public sealed class MapCanvas : Control
             (q.DistanceKm > 0 ? $"{q.DistanceKm} km · " : "") + $"{q.Points} punti" + (q.Bonuses.Count > 0 ? " · bonus " + string.Join(" ", q.Bonuses) : ""),
         };
         var fts = lines.Select((l, i) => new FormattedText(l, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-            new Typeface(Ui.Mono, FontStyle.Normal, i == 0 ? FontWeight.Bold : FontWeight.Normal), i == 0 ? 14 : 11, i == 0 ? Brushes.White : new SolidColorBrush(Color.Parse("#C9D6E0")))).ToList();
+            new Typeface(Ui.Mono, FontStyle.Normal, i == 0 ? FontWeight.Bold : FontWeight.Normal), i == 0 ? 14 : 11, i == 0 ? Themes.Brush("YaText") : Themes.Brush("YaText2"))).ToList();
         double w = fts.Max(f => f.Width) + 16, h = fts.Sum(f => f.Height + 2) + 12;
         double x = Math.Clamp(at.X + 12, 4, Math.Max(4, b.Width - w - 4)), y = Math.Clamp(at.Y - h - 8, 4, Math.Max(4, b.Height - h - 4));
-        ctx.DrawRectangle(new SolidColorBrush(Color.Parse("#E6101C26")), new Pen(new SolidColorBrush(Color.Parse("#F2B84B")), 1), new Rect(x, y, w, h), 4, 4);
+        ctx.DrawRectangle(new SolidColorBrush(Themes.WithAlpha(Themes.Col("YaPanel"), 0xE6)), new Pen(Themes.Brush("YaMult"), 1), new Rect(x, y, w, h), 4, 4);
         double yy = y + 6;
         foreach (var f in fts) { ctx.DrawText(f, new Point(x + 8, yy)); yy += f.Height + 2; }
-        ctx.DrawEllipse(null, new Pen(new SolidColorBrush(Color.Parse("#F2B84B")), 2), at, 7, 7);
+        ctx.DrawEllipse(null, new Pen(Themes.Brush("YaMult"), 2), at, 7, 7);
     }
 
     /// <summary>Planisfero con le zone CQ o ITU: zone lavorate colorate, zona del nominativo in corso evidenziata.</summary>
@@ -958,9 +961,9 @@ public sealed class MapCanvas : Control
     void RenderUsStates(DrawingContext ctx)
     {
         var b = Bounds;
-        ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
+        ctx.FillRectangle(Themes.Brush("YaMapBg"), new Rect(b.Size));
         var map = UsStateMap.Map;
-        if (map == null) { DrawText(ctx, "File degli stati USA non trovato (data/maps/usstates.json)", new Point(12, 12), 12, Brushes.White); return; }
+        if (map == null) { DrawText(ctx, "File degli stati USA non trovato (data/maps/usstates.json)", new Point(12, 12), 12, Themes.Brush("YaMapTextStrong")); return; }
         // equirettangolare con la longitudine stretta a 38° N: da −125 a −66 di longitudine, da 22 a 50 di latitudine
         double lonL = -126, lonR = -65, latT = 50, latB = 22, cx = Math.Cos(38 * Math.PI / 180);
         double k = Math.Min(b.Width / ((lonR - lonL) * cx), b.Height / (latT - latB));
@@ -970,9 +973,9 @@ public sealed class MapCanvas : Control
         foreach (var q in Log.Where(q => !q.IsDupe))
             foreach (var x in q.RcvdExch)
                 if (x.Length == 2 && UsStateMap.Codes.Contains(x)) worked.Add(x);
-        var border = new Pen(new SolidColorBrush(Color.Parse("#4A6A82")), 0.8);
-        var fillW = new SolidColorBrush(Color.Parse("#1F4A3A"));
-        var fillCur = new SolidColorBrush(Color.Parse("#F2B84B"), 0.45);
+        var border = new Pen(Themes.Brush("YaMapLine"), 0.8);
+        var fillW = Themes.Brush("YaMapWorked");
+        var fillCur = Themes.Brush("YaMult", 0.45);
         foreach (var st in map.States)
             foreach (var r in st.Rings)
             {
@@ -985,13 +988,13 @@ public sealed class MapCanvas : Control
                 }
                 ctx.DrawGeometry(st.Code.Equals(CurState, StringComparison.OrdinalIgnoreCase) ? fillCur : worked.Contains(st.Code) ? fillW : null, border, geo);
             }
-        var lead = new Pen(new SolidColorBrush(Color.Parse("#6F8BA0")), 0.6);
+        var lead = new Pen(Themes.Brush("YaMapLine2"), 0.6);
         // stati piccoli (nord-est): la sigla sta fuori, a destra in colonna, con una linea fino allo stato
         var small = map.States.Where(st => st.Rings.Sum(r => r.Count) > 0 && st.CenterLon > -80 && st.CenterLat > 37 && st.Code is "VT" or "NH" or "MA" or "RI" or "CT" or "NJ" or "DE" or "MD").OrderByDescending(st => st.CenterLat).ToList();
         double colX = P(-67.5, 0).X + 14, y0 = P(0, 45.5).Y;
         foreach (var st in map.States)
         {
-            IBrush brush = worked.Contains(st.Code) ? Brushes.White : new SolidColorBrush(Color.Parse("#A9BCCB"));
+            IBrush brush = worked.Contains(st.Code) ? Themes.Brush("YaMapTextStrong") : Themes.Brush("YaMapText");
             int si = small.IndexOf(st);
             if (si >= 0)
             {
@@ -1001,16 +1004,16 @@ public sealed class MapCanvas : Control
             }
             else DrawText(ctx, st.Code, P(st.CenterLon, st.CenterLat) - new Point(7, 7), k > 18 ? 11 : 9, brush);
         }
-        DrawText(ctx, $"Stati lavorati: {worked.Count}/50", new Point(8, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
+        DrawText(ctx, $"Stati lavorati: {worked.Count}/50", new Point(8, b.Height - 20), 12, Themes.Brush("YaMult"));
     }
 
     void RenderZones(DrawingContext ctx)
     {
         var b = Bounds;
-        ctx.FillRectangle(new SolidColorBrush(Color.Parse("#0D1F2D")), new Rect(b.Size));
+        ctx.FillRectangle(Themes.Brush("YaMapBg"), new Rect(b.Size));
         bool cq = Kind == MapKind.CqZones;
         var map = cq ? ZoneMap.Cq : ZoneMap.Itu;
-        if (map == null) { DrawText(ctx, "File delle zone non trovato (data/maps)", new Point(12, 12), 12, Brushes.White); return; }
+        if (map == null) { DrawText(ctx, "File delle zone non trovato (data/maps)", new Point(12, 12), 12, Themes.Brush("YaMapTextStrong")); return; }
         // proiezione equirettangolare, latitudini da -60 a +85 (le zone polari restano visibili ai bordi)
         double latTop = 85, latBot = -60, w = b.Width, h = b.Height;
         double k = Math.Min(w / 360, h / (latTop - latBot));
@@ -1024,9 +1027,9 @@ public sealed class MapCanvas : Control
             if (z > 0) worked.Add(z);
         }
         int cur = cq ? CurCq : CurItu;
-        var border = new Pen(new SolidColorBrush(Color.Parse("#4A6A82")), 0.8);
-        var fillW = new SolidColorBrush(Color.Parse("#1F4A3A"));
-        var fillCur = new SolidColorBrush(Color.Parse("#F2B84B"), 0.45);
+        var border = new Pen(Themes.Brush("YaMapLine"), 0.8);
+        var fillW = Themes.Brush("YaMapWorked");
+        var fillCur = Themes.Brush("YaMult", 0.45);
         foreach (var z in map.Zones)
         {
             foreach (var r in z.Rings)
@@ -1050,8 +1053,8 @@ public sealed class MapCanvas : Control
         // coste e confini di Stato anche sulle mappe delle zone (sotto i numeri)
         if (ShowBorders && BorderMap.Map is { } bm)
         {
-            var coast = new Pen(new SolidColorBrush(Color.Parse("#8FB3CC"), 0.9), 0.8);
-            var state = new Pen(new SolidColorBrush(Color.Parse("#8FB3CC"), 0.55), 0.5, new DashStyle(new double[] { 3, 2 }, 0));
+            var coast = new Pen(Themes.Brush("YaMapLine", 0.9), 0.8);
+            var state = new Pen(Themes.Brush("YaMapLine", 0.55), 0.5, new DashStyle(new double[] { 3, 2 }, 0));
             foreach (var ln in bm.Lines)
             {
                 if (ln.MaxLat < latBot || ln.MinLat > latTop) continue;
@@ -1071,7 +1074,7 @@ public sealed class MapCanvas : Control
         foreach (var z in map.Zones)
         {
             var lp = P(z.LabelLon, z.LabelLat);
-            DrawText(ctx, z.Number.ToString(), lp - new Point(6, 7), k > 2.5 ? 11 : 9, worked.Contains(z.Number) ? Brushes.White : new SolidColorBrush(Color.Parse("#A9BCCB")));
+            DrawText(ctx, z.Number.ToString(), lp - new Point(6, 7), k > 2.5 ? 11 : 9, worked.Contains(z.Number) ? Themes.Brush("YaMapTextStrong") : Themes.Brush("YaMapText"));
         }
         if (Locator.IsValid(MyLoc))
         {
@@ -1079,8 +1082,8 @@ public sealed class MapCanvas : Control
             ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 1.5), P(mlon, mlat), 4, 4);
         }
         var tot = cq ? 40 : 90;
-        DrawText(ctx, $"{(cq ? "Zone CQ" : "Zone ITU")} lavorate: {worked.Count}/{tot}" + (cur > 0 ? $" · in corso: {cur}" : ""), new Point(10, b.Height - 20), 12, new SolidColorBrush(Color.Parse("#F2B84B")));
-        DrawText(ctx, "Confini: HB9HIL (MIT)", new Point(Math.Max(4, b.Width - 140), 4), 9, new SolidColorBrush(Color.Parse("#8DA3B3")));
+        DrawText(ctx, $"{(cq ? "Zone CQ" : "Zone ITU")} lavorate: {worked.Count}/{tot}" + (cur > 0 ? $" · in corso: {cur}" : ""), new Point(10, b.Height - 20), 12, Themes.Brush("YaMult"));
+        DrawText(ctx, "Confini: HB9HIL (MIT)", new Point(Math.Max(4, b.Width - 140), 4), 9, Themes.Brush("YaMapText"));
     }
 
     /// <summary>Scritta sulla mappa col carattere della sezione «Mappa»; quelle in fondo restano dentro il riquadro.</summary>

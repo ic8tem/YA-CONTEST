@@ -141,4 +141,5 @@ public sealed class HamlibRig : RigBase
     protected override void DoSetRit(int hz) => H.SetRitHz(hz);
     protected override void DoSendMorse(string text) => H.SendMorse(text);
     protected override void DoStopMorse() => H.StopMorse();
+    protected override int? DoGetCwPitch() => H.GetLevelInt(HamlibNative.RIG_LEVEL_CWPITCH);
 }

@@ -59,6 +59,7 @@ public abstract class RigBase : DeviceWorker, IRig
     protected abstract void DoSetRit(int hz);
     protected virtual void DoSendMorse(string text) => throw new NotSupportedException("questa radio non invia CW via CAT");
     protected virtual void DoStopMorse() { }
+    protected virtual int? DoGetCwPitch() => null;
 
     public Task SetFreqAsync(double khz)
     {
@@ -92,6 +93,7 @@ public abstract class RigBase : DeviceWorker, IRig
     public Task SetRitAsync(int hz) => Enqueue(() => { DoSetRit(hz); Publish(_s with { RitHz = hz }); });
     public Task SendMorseAsync(string text) => Enqueue(() => DoSendMorse(text));
     public Task StopMorseAsync() => Enqueue(DoStopMorse);
+    public Task<int?> GetCwPitchAsync() => Enqueue(() => { try { return DoGetCwPitch(); } catch { return (int?)null; } });
 }
 
 /// <summary>Nessuna radio collegata: la frequenza la scrive l'operatore.</summary>
@@ -122,5 +124,6 @@ public sealed class NoRig : IRig
     public Task SetRitAsync(int hz) { RitHz = hz; return Task.CompletedTask; }
     public Task SendMorseAsync(string text) => Task.FromException(new NotSupportedException("nessuna radio collegata"));
     public Task StopMorseAsync() => Task.CompletedTask;
+    public Task<int?> GetCwPitchAsync() => Task.FromResult<int?>(null);
     public void Dispose() { }
 }

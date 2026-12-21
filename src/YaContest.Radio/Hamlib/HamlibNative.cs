@@ -71,6 +71,8 @@ public static class HamlibNative
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SetRitFn(IntPtr rig, uint vfo, CLong rit);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int GetRitFn(IntPtr rig, uint vfo, out CLong rit);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SetFuncFn(IntPtr rig, uint vfo, ulong func, int status);
+    // rig_get_level(RIG*, vfo_t, setting_t (uint64), value_t*): value_t è un'unione (int/float/puntatori), 16 byte bastano
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int GetLevelFn(IntPtr rig, uint vfo, ulong level, IntPtr val);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SendMorseFn(IntPtr rig, uint vfo, [MarshalAs(UnmanagedType.LPStr)] string msg);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int VfoFn(IntPtr rig, uint vfo);
 
@@ -88,6 +90,9 @@ public static class HamlibNative
     static CapsCptrFn? _capsCptr;
     static SetFreqFn? _setFreq; static GetFreqFn? _getFreq; static SetModeFn? _setMode; static GetModeFn? _getMode;
     static SetVfoFn? _setVfo; static GetVfoFn? _getVfo; static SetPttFn? _setPtt; static GetPttFn? _getPtt;
+    static GetLevelFn? _getLevel;
+    /// <summary>RIG_LEVEL_CWPITCH (bit 11 di setting_t): nota del CW in Hz, valore intero.</summary>
+    public const ulong RIG_LEVEL_CWPITCH = 1UL << 11;
     static SetSplitFreqFn? _setSplitFreq; static GetSplitFreqFn? _getSplitFreq; static SetSplitVfoFn? _setSplitVfo; static GetSplitVfoFn? _getSplitVfo;
     static SetRitFn? _setRit; static GetRitFn? _getRit; static SetFuncFn? _setFunc; static SendMorseFn? _sendMorse; static VfoFn? _stopMorse;
     static RotGetPosFn? _rotGet; static RotSetPosFn? _rotSet;
@@ -170,6 +175,7 @@ public static class HamlibNative
         _setSplitFreq = F<SetSplitFreqFn>("rig_set_split_freq"); _getSplitFreq = Opt<GetSplitFreqFn>("rig_get_split_freq");
         _setSplitVfo = F<SetSplitVfoFn>("rig_set_split_vfo"); _getSplitVfo = Opt<GetSplitVfoFn>("rig_get_split_vfo");
         _setRit = F<SetRitFn>("rig_set_rit"); _getRit = Opt<GetRitFn>("rig_get_rit"); _setFunc = Opt<SetFuncFn>("rig_set_func");
+        _getLevel = Opt<GetLevelFn>("rig_get_level");
         _sendMorse = Opt<SendMorseFn>("rig_send_morse"); _stopMorse = Opt<VfoFn>("rig_stop_morse");
 
         _rotInit = F<InitFn>("rot_init"); _rotTok = F<TokenLookupFn>("rot_token_lookup"); _rotConf = F<SetConfFn>("rot_set_conf");
@@ -322,6 +328,18 @@ public static class HamlibNative
         {
             if (_getSplitFreq == null) return null;
             lock (_lock) return _getSplitFreq(H, vfo, out double f) == RIG_OK ? f : null;
+        }
+        /// <summary>Livello intero della radio (es. RIG_LEVEL_CWPITCH); null se Hamlib o la radio non lo danno.</summary>
+        public int? GetLevelInt(ulong level, uint vfo = RIG_VFO_CURR)
+        {
+            if (_getLevel == null) return null;
+            var buf = Marshal.AllocHGlobal(16);
+            try
+            {
+                for (int i = 0; i < 16; i++) Marshal.WriteByte(buf, i, 0);
+                lock (_lock) return _getLevel(H, vfo, level, buf) == RIG_OK ? Marshal.ReadInt32(buf) : null;
+            }
+            finally { Marshal.FreeHGlobal(buf); }
         }
         public void SetSplit(bool on, uint rxVfo = RIG_VFO_CURR, uint txVfo = RIG_VFO_B) { lock (_lock) Check(_setSplitVfo!(H, rxVfo, on ? RIG_SPLIT_ON : RIG_SPLIT_OFF, txVfo), "split"); }
         public bool? GetSplit(uint rxVfo = RIG_VFO_CURR)

@@ -38,6 +38,8 @@ public interface IRig : IDisposable
     /// <summary>Split acceso/spento; con txKHz imposta anche la frequenza di trasmissione.</summary>
     Task SetSplitAsync(bool on, double? txKHz = null);
     Task SetRitAsync(int hz);
+    /// <summary>Nota (pitch) del CW impostata sulla radio, in Hz (livello CWPITCH di Hamlib); null se la radio non la dà.</summary>
+    Task<int?> GetCwPitchAsync();
     /// <summary>CW inviato dalla radio stessa (comando CAT), se la radio e Hamlib lo permettono.</summary>
     Task SendMorseAsync(string text);
     Task StopMorseAsync();

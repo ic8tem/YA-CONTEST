@@ -574,8 +574,8 @@ public sealed partial class AppServices : IDisposable
         if (_rig != null)
         {
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
-            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); });
-            _rig.StatusChanged += (st, msg) => Ui(() => _w.RefreshAll());
+            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); });
+            _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); if (st == DeviceStatus.Connected) _ = ReadRigPitchAsync(); });
             var rig = _rig;
             _ = Task.Run(async () =>
             {
@@ -1276,6 +1276,26 @@ public sealed partial class AppServices : IDisposable
         var want = m is Mode.CW && _s.CwDecoder && _w.Session != null;
         if (want && _cwRx == null) StartCwRx();
         else if (!want && _cwRx != null) StopCwRx();
+    }
+
+    /// <summary>
+    /// Pitch del CW dalla radio (Hamlib, livello CWPITCH), appena la radio è collegata e a ogni passaggio in CW:
+    /// decodificatore, cascata e clic sul segnale usano così la stessa nota della radio invece del valore fisso.
+    /// </summary>
+    async Task ReadRigPitchAsync()
+    {
+        var rig = _rig;
+        if (rig == null || rig.Status != DeviceStatus.Connected) return;
+        int? p;
+        try { p = await rig.GetCwPitchAsync().ConfigureAwait(false); } catch { return; }
+        if (p is not int hz || hz < 200 || hz > 1500) return;   // la radio non lo dà (o valore strano): resta quello delle impostazioni
+        Ui(() =>
+        {
+            if (hz == _s.CwPitchHz) return;
+            _s.CwPitchHz = hz; _s.Save();
+            _w.Toast($"Pitch CW letto dalla radio: {hz} Hz");
+            if (_cwRx != null) { StopCwRx(); UpdateRx(_w.CurrentMode); }   // il decodificatore riparte sulla nota nuova
+        });
     }
 
     void StartCwRx()

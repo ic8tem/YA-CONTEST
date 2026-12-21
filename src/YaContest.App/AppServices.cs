@@ -284,6 +284,23 @@ public sealed partial class AppServices : IDisposable
                 r.EnsureSuccessStatusCode();
                 var data = await r.Content.ReadAsByteArrayAsync();
                 if (data.Length < 1000) throw new InvalidDataException("file troppo corto");
+                // il server può rispondere con una pagina HTML (anti-bot, errore): mai sostituire il file buono con quella
+                var head = System.Text.Encoding.Latin1.GetString(data, 0, Math.Min(data.Length, 4000));
+                if (head.Contains("<html", StringComparison.OrdinalIgnoreCase) || head.Contains("<!DOCTYPE", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("il server ha risposto con una pagina web invece del file");
+                if (path.EndsWith("cty.dat", StringComparison.OrdinalIgnoreCase))
+                {
+                    var text = System.Text.Encoding.Latin1.GetString(data);
+                    int entities = 0;
+                    try { entities = YaContest.Core.Geo.CtyDat.Parse(text).Entities.Count; } catch { }
+                    if (entities < 300) throw new InvalidDataException($"cty.dat non valido ({entities} paesi)");
+                }
+                else if (path.EndsWith(".SCP", StringComparison.OrdinalIgnoreCase))
+                {
+                    var lines = System.Text.Encoding.Latin1.GetString(data).Split('\n');
+                    int calls = lines.Count(l => l.Length >= 3 && !l.StartsWith("#") && l.Trim().All(ch => char.IsLetterOrDigit(ch) || ch == '/'));
+                    if (calls < 10000) throw new InvalidDataException($"MASTER.SCP non valido ({calls} nominativi)");
+                }
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 await File.WriteAllBytesAsync(path + ".tmp", data);
                 File.Move(path + ".tmp", path, true);
@@ -297,7 +314,7 @@ public sealed partial class AppServices : IDisposable
         try { Directory.CreateDirectory(Settings.ConfigDir); File.WriteAllText(tagsPath, System.Text.Json.JsonSerializer.Serialize(tags)); } catch { }
         if (done.Count == 0) { if (same.Count > 0 && !quiet) _w.Toast("Già aggiornati: " + string.Join(", ", same)); return; }
         await Task.Run(LoadDatabases);
-        _w.ReloadCty();
+        Ui(() => _w.ReloadCty());   // l'interfaccia si tocca solo dal suo thread
         _w.Toast("Aggiornati: " + string.Join(", ", done));
     }
 

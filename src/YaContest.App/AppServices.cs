@@ -124,6 +124,7 @@ public sealed partial class AppServices : IDisposable
         if (_s.AutoUpdateDatabases && (_s.LastDbUpdate is not { } last || DateTime.UtcNow - last > TimeSpan.FromDays(7)))
             _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => UpdateDatabasesAsync(quiet: true));
         ScheduleRulesCheck();
+        ScheduleAppUpdateCheck();
         StartRadio();
         StartAmp();
         StartNetwork();

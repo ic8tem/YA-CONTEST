@@ -149,6 +149,10 @@ public sealed class Settings
     /// <summary>All'avvio scarica cty.dat e MASTER.SCP aggiornati se l'ultimo controllo ha più di 7 giorni.</summary>
     public bool AutoUpdateDatabases { get; set; } = true;
     public DateTime? LastDbUpdate { get; set; }
+    /// <summary>All'avvio controlla (al massimo una volta al giorno) se c'è una versione nuova del programma su GitHub.</summary>
+    public bool AutoCheckAppUpdates { get; set; } = true;
+    public DateTime? LastAppUpdateCheck { get; set; }
+    public string SkipAppVersion { get; set; } = "";
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
     /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
     public bool ShowVhfMap { get; set; } = true;

@@ -13,6 +13,14 @@ using YaContest.Core.Export;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
 
+// log sintetico per i test della finestra «Andamento del rate» (troppo lento registrarlo dall'interfaccia):
+// dotnet run -- synthlog <data/> <file.yalog> <contestId> <call> <locator> <ore dall'inizio> <QSO> [seme] [anni indietro]
+if (args.Length > 0 && args[0] == "synthlog")
+{
+    SynthLog.Make(args[1], args[2], args[3], args[4], args[5], double.Parse(args[6], System.Globalization.CultureInfo.InvariantCulture),
+        int.Parse(args[7]), args.Length > 8 ? int.Parse(args[8]) : 1, args.Length > 9 ? int.Parse(args[9]) : 0);
+    return 0;
+}
 var dataDir = args.Length > 0 ? args[0] : Path.Combine(AppContext.BaseDirectory, "data");
 var outDir = args.Length > 1 ? args[1] : Path.Combine(Path.GetTempPath(), "ya-e2e-out");
 Directory.CreateDirectory(outDir);
@@ -134,3 +142,64 @@ for (int a = 2; a + 3 < args.Length; a += 4)
 
 Console.WriteLine(fails == 0 ? "TUTTO OK" : $"{fails} controlli falliti");
 return fails == 0 ? 0 : 1;
+
+
+static class SynthLog
+{
+    static readonly (string Pfx, int Zone)[] Pool =
+    {
+        ("DL", 14), ("G", 14), ("F", 14), ("I", 15), ("OK", 15), ("UA", 16), ("JA", 25), ("W", 5), ("VE", 4), ("PY", 11), ("LU", 13),
+        ("VK", 30), ("ZS", 38), ("EA", 14), ("SP", 15), ("OH", 15), ("SM", 14), ("YO", 20), ("LZ", 20), ("UR", 16), ("4X", 20),
+        ("9A", 15), ("HA", 15), ("ON", 14), ("PA", 14), ("K", 5), ("N", 4), ("YB", 28), ("BY", 24), ("CE", 12), ("EI", 14),
+    };
+
+    /// <summary>Log CQ WW di prova: rate che sale e scende nelle ore (sera alta, notte bassa), bande secondo l'ora,
+    /// run e S&amp;P. Inizio = ora intera di <paramref name="hoursAgo"/> ore fa (spostato indietro di <paramref name="yearsBack"/> anni).</summary>
+    public static void Make(string dataDir, string file, string contestId, string call, string loc, double hoursAgo, int count, int seed, int yearsBack)
+    {
+        var cty = CtyDat.Load(Path.Combine(dataDir, "cty.dat"));
+        var def = ContestDefinition.LoadFolder(Path.Combine(dataDir, "contests")).First(d => d.Id == contestId);
+        if (File.Exists(file)) File.Delete(file);
+        var me = new StationInfo { Call = call, Locator = loc, CqZone = 15, ItuZone = 28 };
+        var s = new ContestSession(def, me, cty, file);
+        var rnd = new Random(seed);
+        var now = DateTime.UtcNow;
+        var start = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0, DateTimeKind.Utc).AddHours(-Math.Floor(hoursAgo)).AddYears(-yearsBack);
+        var end = now.AddYears(-yearsBack).AddMinutes(-1);
+        // peso di ogni minuto: rate variabile secondo l'ora UTC
+        var span = (int)(end - start).TotalMinutes;
+        var w = new double[span];
+        for (int m = 0; m < span; m++)
+        {
+            int h = start.AddMinutes(m).Hour;
+            w[m] = h is >= 12 and <= 21 ? 1.6 : h is >= 2 and <= 5 ? 0.35 : 1.0;
+            if (rnd.NextDouble() < 0.02) w[m] *= 4;   // qualche pile-up
+        }
+        double tot = w.Sum();
+        var times = new List<DateTime>();
+        for (int i = 0; i < count; i++)
+        {
+            double x = rnd.NextDouble() * tot; int m = 0;
+            for (; m < span - 1 && x > w[m]; m++) x -= w[m];
+            times.Add(start.AddMinutes(m).AddSeconds(rnd.Next(60)));
+        }
+        times.Sort();
+        var qs = new List<Qso>();
+        int nr = 0;
+        foreach (var t in times)
+        {
+            int h = t.Hour;
+            string band = h is >= 21 or <= 5 ? (rnd.NextDouble() < 0.5 ? "40" : rnd.NextDouble() < 0.6 ? "80" : "160")
+                : h is >= 8 and <= 16 ? (rnd.NextDouble() < 0.45 ? "15" : rnd.NextDouble() < 0.5 ? "10" : "20")
+                : (rnd.NextDouble() < 0.6 ? "20" : "40");
+            var b = Band.FromName(band)!;
+            var (pfx, zone) = Pool[rnd.Next(Pool.Length)];
+            var c = pfx + rnd.Next(1, 10) + (char)('A' + rnd.Next(26)) + (char)('A' + rnd.Next(26)) + (char)('A' + rnd.Next(26));
+            nr++;
+            qs.Add(new Qso { TimeUtc = t, Band = band, FreqKHz = b.LowKHz + 20 + rnd.Next(30), Mode = Mode.CW, Call = c, RcvdRst = "599",
+                RcvdExch = new[] { "599", zone.ToString() }, SentRst = "599", SentNr = nr, SentExch = "599 15", IsRun = rnd.NextDouble() < (h is >= 12 and <= 21 ? 0.8 : 0.45), Operator = call });
+        }
+        s.AddRange(qs);
+        Console.WriteLine($"{file}: {s.Log.Count} QSO, punteggio {s.Score.Score}, da {times[0]:u} a {times[^1]:u}");
+    }
+}

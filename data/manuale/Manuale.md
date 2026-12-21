@@ -205,6 +205,16 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 **Moltiplicatori per banda e per modo** (**Visualizza › Moltiplicatori per banda e per modo…** o **Ctrl+M**): una finestra con una tabella per ogni tipo di moltiplicatore (paese, zona, IOTA, provincia…); per ogni valore collegato un segno di spunta nelle colonne delle bande e dei modi (CW, SSB, DIG) dove l'hai già lavorato, e in fondo i totali. Si aggiorna da sola a ogni QSO; la casella **Cerca** filtra (es. DL, 14, EU-031). Sotto ogni tabella c'è il riepilogo: quanti ne hai lavorati su quanti possibili e l'elenco di quelli che mancano, quando l'insieme è noto (province, stati USA, sezioni e gli altri elenchi del contest; zone CQ 1–40 e ITU 1–90); nell'IOTA, con l'elenco ufficiale caricato, il conto per continente (EU, AF, AS, NA, OC, SA, AN). Nella mappa, la scelta **Isole IOTA** mostra i gruppi lavorati in arancio su tutti i gruppi dell'elenco.
 
+**Andamento del rate** (**Visualizza › Andamento del rate…** o **Ctrl+R**): una finestra che si aggiorna da sola dopo ogni QSO (e ogni 30 secondi, perché il rate degli ultimi minuti cambia anche senza QSO nuovi). I doppi non contano.
+
+- In alto i rate in QSO/ora: **ultimi 10 QSO** e **ultimi 100 QSO** (come nella barra di stato: i QSO diviso il tempo dal più vecchio di essi ad adesso), **ultimi 60 minuti**, **ultimi 10 minuti**, e i **migliori 60 minuti** e **migliori 10 minuti** del contest con l'ora in cui sono finiti.
+- Il grafico in alto: i QSO di ogni ora UTC, divisi per **banda**, per **modo** o in **run / S&P** (scelta **Barre**). Colori fissi e distinguibili anche da chi non vede bene i colori; oltre otto bande o modi le ultime vanno in «altre». Passando col mouse su un'ora compare il dettaglio: QSO, punti, moltiplicatori nuovi, la divisione per banda/modo, run e S&P, i cumulati e, se c'è, il log precedente alla stessa ora.
+- Il grafico sotto, con lo stesso asse del tempo: i **QSO**, i **punti dei QSO** o il **punteggio** cumulati (scelta **Cumulato**). La linea a puntini prosegue fino alla fine del contest al rate degli ultimi 60 minuti.
+- **Confronta con**: un log dello stesso contest (di solito quello dell'anno prima) dalla cartella dei log, oppure **Altro file…**; si vede tratteggiato, allineato per ore dall'inizio, con i QSO o i punti cumulati. **Togli** lo nasconde.
+- Le tabelle **Per banda** e **Per modo**: QSO, punti, moltiplicatori nuovi, quota sul totale e QSO dell'ultima ora.
+- **Proiezione a fine contest**: inizio (l'ora intera del primo QSO) e fine (dalla durata del regolamento, se la definizione la indica), rate medio e attuale, quanti QSO a fine gara al rate attuale e al rate medio, e un punteggio stimato con i moltiplicatori di adesso (in realtà crescono ancora: è una stima prudente).
+- **Obiettivo**: scrivi un numero di QSO o di punti; la finestra dice quanti ne mancano e che rate serve fino alla fine, confrontandolo con quello attuale. L'obiettivo resta salvato.
+
 **Punteggio.** Tabella per banda con QSO, punti e una colonna per ogni tipo di moltiplicatore, poi i totali, il punteggio, la formula, (dai 50 MHz in su) le colonne **Media pt** (punti per QSO, con il calcolo del regolamento) e **Media km** (media reale della distanza, senza moltiplicatori né punti bonus), i doppi, il rate sugli ultimi 10 e 100 QSO e la durata.
 
 **Bandmap e cluster.** Gli spot della banda attuale degli ultimi 30 minuti su un righello di frequenze cliccabile (capitolo 11).
@@ -1091,7 +1101,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
-| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
+| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati); Apri cartella messaggi vocali (`voce`) |
 | Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Controlla aggiornamenti del programma, Controllo automatico sì/no; file di diagnosi; Informazioni e crediti |
 
@@ -1122,6 +1132,8 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+N | nota per il QSO in corso (resta nel log) |
 | Ctrl+Maiusc+S | modifica il QSO selezionato o l'ultimo (progressivo inviato) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | porta in vista il riquadro Punti (rate, sommario, zone, moltiplicatori) |
+| Ctrl+R | finestra «Andamento del rate» (QSO per ora, migliori 60/10 minuti, proiezione, obiettivo) |
+| Ctrl+M | finestra dei moltiplicatori per banda e per modo |
 | Alt+W | cancella la riga di inserimento |
 | Alt+U | RUN / S&P |
 | Ctrl+Maiusc+Z | annulla l'ultima modifica al log |

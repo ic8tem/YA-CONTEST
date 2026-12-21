@@ -277,6 +277,7 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
+    readonly CheckBox _rotAuto = new() { Content = "Gira da solo verso la stazione quando il suo locatore è noto" };
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn; readonly NumericUpDown _skimCh, _skimSnr;
@@ -390,10 +391,12 @@ public sealed class RadioDialog : FormDialog
         _ampAuto = Row("", new CheckBox { IsChecked = s.AmpAutoOperate, Content = "Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)" });
         _ampContestWarn = Row("", new CheckBox { IsChecked = s.AmpContestBandWarn, Content = "Avvisa quando la banda non è del contest aperto (solo avviso)" });
         Section("Rotore");
-        _rotor = Row("Tipo", Combo(new[] { "none", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "pstrotator = comandi UDP a PstRotator o YA-ROT (porta 12000); n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
+        _rotor = Row("Tipo", Combo(new[] { "none", "ya-rot", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
         _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
         _rotPort = Row("Porta rotore", Combo(ports, s.RotorPort));
         _rotHost = Row("Indirizzo UDP", Tb(s.RotorHost));
+        _rotAuto.IsChecked = s.RotorAuto;
+        Row("Rotazione automatica", _rotAuto, "Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.");
     }
 
     static readonly Dictionary<string, string> RigTypes = new()
@@ -456,7 +459,7 @@ public sealed class RadioDialog : FormDialog
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
-        _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? "";
+        _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? ""; _s.RotorAuto = _rotAuto.IsChecked == true;
         _s.Save();
     }
 }

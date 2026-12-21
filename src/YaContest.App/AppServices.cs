@@ -736,7 +736,8 @@ public sealed partial class AppServices : IDisposable
                 case "prosistel": _rotor = new ProsistelRotator(Acquire(_s.RotorPort, 9600)); break;
                 case "dcu1": _rotor = new Dcu1Rotator(Acquire(_s.RotorPort, 4800)); break;
                 case "pstrotator":
-                    var (h, p) = HostPort(_s.RotorHost, 12000);
+                case "ya-rot":   // YA-ROT ascolta i comandi PstRotator su 12000 e risponde con la posizione su 12001
+                    var (h, p) = HostPort(_s.RotorType == "ya-rot" && _s.RotorHost.Trim().Length == 0 ? "127.0.0.1:12000" : _s.RotorHost, 12000);
                     _rotor = new UdpRotator(RotatorUdpFormat.PstRotator, h, p); break;
                 case "n1mm":
                     var (h2, p2) = HostPort(_s.RotorHost, 12040);
@@ -753,6 +754,20 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>Gira il rotore verso la stazione nel campo nominativo (Alt+L).</summary>
+    public bool HasRotor => _rotor != null;
+    double? _lastAutoAz;
+
+    /// <summary>Rotazione automatica (facoltativa): gira verso l'azimut dato se è cambiato di più di 3°.</summary>
+    public void AutoRotate(double az)
+    {
+        if (_rotor == null || !_s.RotorAuto) return;
+        az = Bearing.Norm360(az);
+        if (_lastAutoAz is double l && Math.Abs(((az - l + 540) % 360) - 180) < 3) return;
+        _lastAutoAz = az;
+        _ = _rotor.SetAzimuthAsync(az);
+        _w.Toast($"Rotore → {az:0}° (automatico)");
+    }
+
     public void RotateToCurrent(bool longPath = false)
     {
         if (_rotor == null || _w.Session == null) { _w.Toast("Nessun rotore configurato"); return; }

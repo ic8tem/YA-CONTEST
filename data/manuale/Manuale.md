@@ -765,8 +765,11 @@ Le bande del contest **non bloccano mai** l'amplificatore: fuori contest si lavo
 |---|---|
 | hamlib | modello Hamlib del rotore, porta |
 | gs232, spid, easycomm, prosistel, dcu1 | porta seriale |
-| pstrotator | comandi UDP a PstRotator o YA-ROT (di serie 127.0.0.1:12000) |
+| ya-rot | YA-ROT sullo stesso PC: comandi UDP sulla porta 12000 e posizione di ritorno sulla 12001 (in YA-ROT dev'essere attivo l'ascolto «PstRotator»); YA-ROT può avere dietro qualunque rotore |
+| pstrotator | comandi UDP a PstRotator (di serie 127.0.0.1:12000) |
 | n1mm | formato UDP di N1MM (porta 12040) |
+
+**Rotazione automatica** (facoltativa, casella in Impostazioni › Radio, linguetta Rotore): quando il locatore della stazione nel campo nominativo è noto (scritto, dalla call history o dalla chat KST), dopo 1,2 secondi senza scrivere il rotore gira da solo verso di lei; non si muove per differenze sotto i 3°.
 
 **Alt+L** gira il rotore verso la stazione nel campo nominativo (dall'azimut del paese o dal locatore); **Alt+Maiusc+L** percorso lungo. L'azimut compare nello stato della radio e sulla mappa dei locatori.
 

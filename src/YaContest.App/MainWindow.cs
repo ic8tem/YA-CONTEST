@@ -852,6 +852,7 @@ public sealed partial class MainWindow : Window
     }
 
     string _sentInfoKey = "";
+    DispatcherTimer? _autoRotTimer;
     void RefreshRadio()
     {
         // il progressivo da inviare dipende dalla banda (VHF) e dal modo (RST): si aggiorna solo quando cambiano
@@ -1144,6 +1145,14 @@ public sealed partial class MainWindow : Window
             _info2.Res(TextBlock.ForegroundProperty, "YaMult");
         }
         _lastEv = ev;
+        // rotazione automatica (Impostazioni › Radio › Rotore): dopo 1,2 s senza scrivere, verso il locatore noto
+        if (_s.RotorAuto && Services?.HasRotor == true && ev.Azimuth is int azNow)
+        {
+            _autoRotTimer?.Stop();
+            _autoRotTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };
+            _autoRotTimer.Tick += (_, _) => { _autoRotTimer?.Stop(); if (_lastEv?.Azimuth is int a) Services?.AutoRotate(a); };
+            _autoRotTimer.Start();
+        }
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
         var hist = Services?.HistoryFor(call);

@@ -156,6 +156,8 @@ public sealed class Settings
     public int RotorHamlibModel { get; set; } = 1;
     public string RotorPort { get; set; } = "";
     public string RotorHost { get; set; } = "127.0.0.1:12000";
+    /// <summary>Gira il rotore da solo verso la stazione appena il suo locatore è noto (campo, call history, chat KST).</summary>
+    public bool RotorAuto { get; set; }
 
     // Rete
     public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";

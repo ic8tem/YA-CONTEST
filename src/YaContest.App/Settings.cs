@@ -20,7 +20,7 @@ public sealed class Settings
     static string FilePath => Path.Combine(ConfigDir, "impostazioni.json");
 
     public StationInfo Station { get; set; } = new();
-    /// <summary>Tema dell'interfaccia: uno dei sei di NBMODES (Themes.All); «dark»/«light» dei file vecchi si convertono all'avvio.</summary>
+    /// <summary>Tema dell'interfaccia: uno dei temi di Themes.All (sei di NBMODES più Arancione, Verde, Rosso); «dark»/«light» dei file vecchi si convertono all'avvio.</summary>
     public string Theme { get; set; } = Themes.DefaultKey;
     public string Language { get; set; } = "it";
     /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>

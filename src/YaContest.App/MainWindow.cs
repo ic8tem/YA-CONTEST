@@ -1053,19 +1053,22 @@ public sealed partial class MainWindow : Window
         menu.Open(_modeBtn);
     }
 
-    /// <summary>Visualizza › Tema: i sei temi di NBMODES-IC8TEM, segno sul tema in uso, cambio dal vivo.</summary>
+    /// <summary>Visualizza › Tema: i sei temi di NBMODES-IC8TEM e i tre di YA-CONTEST, segno sul tema in uso, cambio dal vivo.</summary>
     MenuItem ThemeMenu()
     {
         var sub = new MenuItem { Header = "Tema" };
         var items = new List<MenuItem>();
+        var source = new List<object>();
         foreach (var t in Themes.All)
         {
             var key = t.Key;
+            if (key == "Arancione") source.Add(new Separator());   // dopo i sei di NBMODES, i tre di YA-CONTEST
             var it = new MenuItem { Header = t.Key + (t.IsDark ? "  (scuro)" : ""), ToggleType = MenuItemToggleType.Radio, GroupName = "ya-theme", IsChecked = key == Themes.Current.Key };
             it.Click += (_, _) => { SetTheme(key); foreach (var m in items) m.IsChecked = ReferenceEquals(m, it); };
             items.Add(it);
+            source.Add(it);
         }
-        sub.ItemsSource = items;
+        sub.ItemsSource = source;
         return sub;
     }
 

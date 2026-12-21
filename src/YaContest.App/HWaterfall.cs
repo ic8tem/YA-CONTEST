@@ -76,7 +76,10 @@ namespace YaContest.App
         /// <summary>Rotella: nuovi secondi visibili o nuova intensità (da salvare).</summary>
         public event Action? ViewChanged;
         public double BitmapOpacity { get; set; } = 1;
+        /// <summary>Clic sinistro su un segnale: frequenza audio cliccata (Hz).</summary>
         public event Action<double>? FrequencyClicked;
+        /// <summary>Clic destro su un segnale: frequenza audio cliccata (Hz), per lo split in trasmissione.</summary>
+        public event Action<double>? SplitClicked;
 
         /// <summary>
         /// Banda mostrata: il filtro della radio attorno al pitch (con un po' di margine), da 100 a 1990 Hz.
@@ -303,7 +306,10 @@ namespace YaContest.App
             double y = e.GetPosition(this).Y;
             if (y > h) return;
             double hz = MaxHz - y / h * (MaxHz - MinHz);
-            FrequencyClicked?.Invoke(Math.Round(hz));
+            var pt = e.GetCurrentPoint(this).Properties;
+            if (pt.IsRightButtonPressed) SplitClicked?.Invoke(Math.Round(hz));
+            else if (pt.IsLeftButtonPressed) FrequencyClicked?.Invoke(Math.Round(hz));
+            e.Handled = true;
         }
     }
 }

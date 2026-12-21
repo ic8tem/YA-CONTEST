@@ -1,0 +1,91 @@
+{
+ "id": "HRS9AVHFQRP",
+ "name": "9A VHF QRP Contest (HRS) 144 MHz",
+ "cabrillo": "9A-VHF-QRP",
+ "sponsor": "HRS (Hrvatski radioamaterski savez)",
+ "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-vhf-qrp-contest",
+ "rulesVersion": "PROVVISORIA: regolamento non reperibile (pagina hrvhf.net in 404 al 2026-12-21); dati da calendario UKV HRS 2027, risultati 2013–2018 e regole generali HRS 2027 · da verificare",
+ "when": "sabato di metà giugno, 08:00–13:00 UTC (calendario HRS 2027: sabato 19 giugno 2027)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "DEFINIZIONE PROVVISORIA, da verificare quando HRS ripubblica il regolamento (il link del calendario 2027 porta a una pagina 404). Gara HRS su 144 MHz per stazioni QRP: nei risultati 2013–2018 un'unica categoria «A – QRP do 10 W (145 MHz)». Ultima edizione con risultati: 2018; rimessa in calendario per il 2027 (sabato 19/06, 08–13 UTC, 5 ore). Scambio: RS(T), progressivo da 001, locatore a 6 caratteri. Punti: 1 km = 1 punto (metodo IARU, come le altre gare HRS). Modi supposti CW e SSB secondo il band plan IARU R1. Regole generali HRS 2027: self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo ogni 10 minuti; log EDI sul robot UKV (www.hrvhf.net → Contest → Upload EDI, in via eccezionale EDI per e-mail) entro il primo mercoledì dopo la gara alle 23:59 UTC.",
+ "rules": {
+  "source": "Calendario UKV HRS 2027 (UKV_KALENDAR.pdf), risultati https://www.hrvhf.net/upload/9A_VHF_QRP2018.html, decisioni IO HRS 2027 https://www.hrvhf.net/forum/index.php?topic=4298.0, verificato il 2026-12-21 (regolamento originale non reperibile)",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "9A VHF QRP: solo CW e SSB (da verificare)"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "A – QRP fino a 10 W (145 MHz)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "2M"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 4,
+   "format": "edi",
+   "notes": "Log EDI sul robot UKV HRS entro il primo mercoledì dopo la gara alle 23:59 UTC (regole generali HRS 2027)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

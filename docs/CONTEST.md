@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-328 contest: **275 HF** (anche quelli che hanno in più i 6 m o le VHF) e **53 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
+329 contest: **275 HF** (anche quelli che hanno in più i 6 m o le VHF) e **54 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
 
 «Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). «Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log (File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.
 
@@ -292,6 +292,7 @@
 | 9A CW VHF Contest (HRS) 144 MHz | HRS (Hrvatski radioamaterski savez) | 144 MHz | CW | [regolamento 2027](https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-cw-vhf-contest) | verificate, regolamento completo | EDI (`9A-CW-VHF`) | `HRS9ACWVHF.json` |
 | 9A Digital Activity Contest (HRS DAC) FT8/FT4 144/432/1296 MHz | HRS (Hrvatski radioamaterski savez) | 144/432 MHz, 1,3 GHz | FT8/FT4 | [regolamento 2027](https://www.hrvhf.net/index.php/9a-digital-activity-contest) | verificate, regolamento completo | ADIF (`9A-DAC`) | `HRSDAC.json` |
 | 9A Microwave Contest (HRS) 1,3 GHz e oltre | HRS (Hrvatski radioamaterski savez) | 1,3/2,3/3,4/5,7/10/24/47/76/122/134/241 GHz | CW/SSB/FM | [regolamento 2027](https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-microwave-contest) | verificate, regolamento completo | EDI (`9A-MICROWAVE`) | `HRS9AMW.json` |
+| 9A VHF QRP Contest (HRS) 144 MHz | HRS (Hrvatski radioamaterski savez) | 144 MHz | CW/SSB | [regolamento 2026](https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-vhf-qrp-contest) | da verificare, regolamento completo | EDI (`9A-VHF-QRP`) | `HRS9AVHFQRP.json` |
 | AGCW VHF/UHF Contest (solo CW) | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 144/432 MHz | CW | [regolamento 2026](https://www.agcw.de/contest/vhf-uhf/) | verificate, regolamento completo | EDI (`AGCW-VHF-UHF`) | `AGCWVHF.json` |
 | Alpe Adria VHF / UHF-SHF | ARI, ÖVSV, HRS, ZRS | 144/432 MHz, 1,3/2,3/3,4/5,7/10/24/47/76/122/134/241 GHz | CW/SSB/FM | [regolamento 2026](https://contest.ari.it/regolamenti.php) | verificate, regolamento completo | EDI (`ALPEADRIA`) | `ALPEADRIA.json` |
 | Apulia VHF QRP Test 144 MHz (Memorial Sergio Mezzina) | ARI Molfetta / I QRP Club | 144 MHz | SSB/CW | [regolamento 2027](http://www.arimontebelluna.it/pdf/APULIA-2027.pdf) | verificate, regolamento completo | EDI (`APULIA-QRP`) | `APULIAQRP.json` |

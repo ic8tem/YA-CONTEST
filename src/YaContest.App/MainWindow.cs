@@ -228,6 +228,13 @@ public sealed partial class MainWindow : Window
         // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
         BuildLogColumns(null);
         _grid.DoubleTapped += (_, _) => EditSelected();
+        // tasto destro sul log: scelta delle righe a vista (la riga sotto il puntatore diventa la selezionata)
+        _grid.AddHandler(PointerReleasedEvent, (_, e) =>
+        {
+            if (e.InitialPressMouseButton != MouseButton.Right) return;
+            if ((e.Source as Control)?.DataContext is LogRow r) _grid.SelectedItem = r;
+            LogMenu(); e.Handled = true;
+        }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
         _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
         root.Children.Add(_main);
@@ -262,7 +269,7 @@ public sealed partial class MainWindow : Window
         edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
         var conf = new MenuItem { Header = "Impostazioni" };
         MenuItem? enterItem = null, rowsItem = null;
-        string RowsLabel() => $"Righe del log: {(_s.LogVisibleRows > 0 ? $"ultime {_s.LogVisibleRows}" : "tutte")} — cambia";
+        string RowsLabel() => RowsLabelFor(_s.LogVisibleRows);
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
         {
@@ -274,12 +281,10 @@ public sealed partial class MainWindow : Window
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
-            rowsItem = Item(RowsLabel(), () =>
+            _rowsItem = rowsItem = Item(RowsLabel(), () =>
             {
-                int[] opts = { 0, 5, 10, 15, 20 };
-                _s.LogVisibleRows = opts[(Array.IndexOf(opts, _s.LogVisibleRows) + 1) % opts.Length];
-                _s.Save(); rowsItem!.Header = RowsLabel(); ApplyLayout(Bounds.Width);
-                if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null);
+                int[] opts = LogRowOptions;
+                SetLogRows(opts[(Array.IndexOf(opts, _s.LogVisibleRows) + 1) % opts.Length]);
             }),
             Item("Tema chiaro / scuro", ToggleTheme),
             new Separator(),
@@ -754,6 +759,39 @@ public sealed partial class MainWindow : Window
         Services?.SetMode(_mode);
         _layout = ""; ApplyLayout(Bounds.Width);
         RefreshRadio(); BuildExchangeFields(_call.Text ?? "");
+    }
+
+    static readonly int[] LogRowOptions = { 0, 5, 10, 15, 20 };
+    MenuItem? _rowsItem;
+
+    static string RowsLabelFor(int n) => $"Righe del log: {(n > 0 ? $"ultime {n}" : "tutte")} — cambia";
+
+    /// <summary>Quante righe del log tenere a vista (0 = tutte): il resto della colonna va a testo e cascata.</summary>
+    void SetLogRows(int n)
+    {
+        _s.LogVisibleRows = n; _s.Save();
+        if (_rowsItem != null) _rowsItem.Header = RowsLabelFor(n);
+        ApplyLayout(Bounds.Width);
+        if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null);
+    }
+
+    /// <summary>Tasto destro sul log: quante righe vedere, modifica e cancellazione del QSO selezionato.</summary>
+    void LogMenu()
+    {
+        var menu = new ContextMenu();
+        var head = new MenuItem { Header = "Righe del log a vista", IsEnabled = false };
+        menu.Items.Add(head);
+        foreach (var n in LogRowOptions)
+        {
+            int nn = n;
+            var it = new MenuItem { Header = (n == _s.LogVisibleRows ? "● " : "   ") + (n > 0 ? $"ultime {n}" : "tutte (riempie lo spazio)") };
+            it.Click += (_, _) => SetLogRows(nn);
+            menu.Items.Add(it);
+        }
+        menu.Items.Add(new Separator());
+        var ed = new MenuItem { Header = "Modifica QSO selezionato", IsEnabled = _grid.SelectedItem != null }; ed.Click += (_, _) => EditSelected(); menu.Items.Add(ed);
+        var del = new MenuItem { Header = "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
+        menu.Open(_grid);
     }
 
     /// <summary>Tasto destro sul pulsante del modo: tutti i modi, anche quelli che il contest non prevede.</summary>

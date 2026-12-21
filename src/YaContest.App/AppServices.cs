@@ -88,7 +88,9 @@ public sealed partial class AppServices : IDisposable
     {
         _w = w; _s = s;
         // clic sulla cascata: CW = aggancio del segnale; RTTY (cascata verticale) = sintonia a metà tra mark e space
-        _w.Digital.Waterfall.FrequencyClicked += hz => { if (_cwRx != null) _cwRx.PitchHz = hz; };
+        // CW: clic sinistro = la radio si sposta sul segnale (che finisce sul pitch); clic destro = split TX sul segnale
+        _w.Digital.Waterfall.FrequencyClicked += CwTuneToAudio;
+        _w.Digital.Waterfall.SplitClicked += CwSplitToAudio;
         _w.Digital.RttyWaterfall.CentreClicked += hz => _rttyRetune?.Invoke(hz);
         _w.Digital.FreeTextSend += t => Transmit(t, Mode.RTTY);   // riquadro del testo libero RTTY (Invio)
         _w.Digital.RttyWaterfall.HamClicked += () => _rttyRetune?.Invoke(_s.RttyMark + _s.RttyShift / 2.0);
@@ -762,6 +764,38 @@ public sealed partial class AppServices : IDisposable
     }
 
     static string ModeKey(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "PH" : m == Mode.CW ? "CW" : "DG";
+
+    /// <summary>Frequenza RF (kHz) del segnale udito a audioHz con il pitch CW attuale (CWR: banda laterale rovesciata).</summary>
+    double CwAudioToKHz(double audioHz)
+    {
+        int sign = string.Equals(_rig?.RawMode, "CWR", StringComparison.OrdinalIgnoreCase) ? -1 : 1;
+        return _w.FreqKHz + sign * (audioHz - _s.CwPitchHz) / 1000.0;   // il pitch della radio (impostazioni) è l'offset fra portante e nota
+    }
+
+    bool RigReady => _rig != null && _rig.Status == DeviceStatus.Connected && _w.FreqKHz > 0;
+
+    void CwTuneToAudio(double audioHz)
+    {
+        if (!RigReady || _rig!.Ptt) { if (_cwRx != null) _cwRx.PitchHz = audioHz; return; }   // senza radio: solo il decoder segue il segnale
+        double khz = Math.Round(CwAudioToKHz(audioHz), 2);
+        SetFrequency(khz);
+        if (_cwRx != null) _cwRx.PitchHz = _s.CwPitchHz;   // dopo lo spostamento il segnale cade sul pitch
+    }
+
+    void CwSplitToAudio(double audioHz)
+    {
+        if (!RigReady) { _w.Toast("Split: radio non collegata"); return; }
+        if (_rig!.Ptt) return;   // mai comandi alla radio durante la trasmissione
+        if (_rig.Split && Math.Abs(audioHz - _s.CwPitchHz) <= 15)
+        {   // clic destro sul proprio pitch = split spento
+            _ = Run(() => _rig.SetSplitAsync(false));
+            _w.Toast("Split spento");
+            return;
+        }
+        double khz = Math.Round(CwAudioToKHz(audioHz), 2);
+        _ = Run(() => _rig!.SetSplitAsync(true, RigToIf(khz)));
+        _w.Toast($"Split: TX {khz:0.00} kHz");
+    }
 
     public void SetFrequency(double khz)
     {

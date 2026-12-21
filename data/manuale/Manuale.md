@@ -138,7 +138,7 @@ Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) l
 
 Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, FT4) e in CW col decodificatore acceso. Il riquadro **QTC** compare solo nei contest che hanno i QTC (WAE). Nei contest con i locatori la mappa è quella dei locatori.
 
-**Righe del log.** **Impostazioni › Righe del log: … — cambia** passa a turno fra tutte, ultime 5, 10, 15, 20. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
+**Righe del log.** Clic destro sul log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20), con anche Modifica e Cancella del QSO sotto il puntatore. Lo stesso da **Impostazioni › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
 
 ### Disposizione a zone personalizzata
 
@@ -439,7 +439,8 @@ Con **Decodificatore CW** acceso (di serie) in modo CW il riquadro **Testo ricev
 
 | Mouse | Effetto |
 |---|---|
-| clic su una traccia | il decodificatore si sposta su quella frequenza |
+| clic su una traccia | con la radio collegata la radio si sposta sul segnale, che va a cadere sul pitch (zero beat); senza radio il decodificatore si sposta su quella frequenza |
+| clic destro su una traccia | split: la frequenza di trasmissione va sul segnale cliccato, la ricezione resta dov'è; clic destro sulla riga del pitch = split spento |
 | rotella | secondi visibili (da 3 a 20): meno secondi = scorre più veloce e i segni sono più larghi |
 | Ctrl + rotella | intensità |
 | Maiusc + rotella | bianco dei segnali forti: a 0 la scala si ferma al verde |

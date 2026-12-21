@@ -1,0 +1,234 @@
+{
+ "id": "ZRSUKV",
+ "name": "ZRS UKV tekmovanje (marzo, maggio, giugno, luglio) 144 MHz e oltre",
+ "cabrillo": "ZRS-UKV",
+ "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
+ "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",
+ "rulesVersion": "Pravila ZRS UKV tekmovanj 2025 (in vigore dal 1.1.2025; nessuna versione 2026/2027 pubblicata su slovhf.net) · verificato il 2026-12-21",
+ "when": "primo sabato e domenica di marzo, maggio, giugno e luglio, sabato 14:00 – domenica 13:59 UTC (ZRS marčevsko, majsko, junijsko e julijsko UKV tekmovanje; coincidono con il I e II subregionale IARU, la gara microonde e il III subregionale). 2027 (dalla regola «primo sabato e domenica del mese»): 6–7/3, 1–2/5, 5–6/6, 3–4/7",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "S5": {
+   "countries": [
+    "S5"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "70cm": 5,
+   "23cm": 10,
+   "13cm": 20,
+   "9cm": 20,
+   "6cm": 20,
+   "3cm": 20,
+   "1.2cm": 50,
+   "6mm": 50,
+   "4mm": 50,
+   "2.5mm": 50,
+   "2mm": 50,
+   "1.2mm": 50
+  }
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Fattori solo per la classifica generale (il programma li applica sempre): 144 MHz ×1, 432 MHz ×5, 1296 MHz ×10, 2,3–10 GHz ×20, 24 GHz e oltre ×50; la classifica di ogni banda è in km semplici. Possono partecipare tutti i radioamatori che operano dal territorio della Slovenia; gli sloveni che operano dall'estero sono solo in classifica informativa (gli stranieri non sono in classifica ZRS: per loro vale la gara IARU/internazionale contemporanea, quando c'è). Scambio: RS(T), progressivo da 001 per ogni banda, locatore a 6 caratteri; QSO con locatore a 4 caratteri non validi. Punti: 1 per km (km troncati + 1, da centro a centro del sottoquadrato, fattore 111,2 – metodo IARU). Una sola volta per banda con ogni stazione (fissa, portatile o mobile); i doppi restano nel log segnati e a 0 punti. Errore su nominativo, locatore, rapporto o progressivo: 0 punti per chi ha ricevuto male. Non valgono: ripetitori attivi, EME, modi digitali, HSCW e FM su 144 e 432 MHz. Un solo trasmettitore per banda; tutta l'attrezzatura entro un cerchio di 500 m di diametro; non si cambia località. Multi operatore anche come gruppo con nominativi diversi per banda (nome del gruppo nel log, punteggi sommati nella classifica generale). Classifica per banda e generale (A multi, B singolo; la C rientra nella B). Log solo EDI sul robot ZRS https://www.vhfmanager.net/ entro il primo mercoledì dopo la gara alle 23:59 UTC. Premio speciale YOUNG (sotto i 26 anni) nella classifica generale B. Reclami a vhfctest@hamradio.si.",
+ "rules": {
+  "source": "Pravila ZRS UKV tekmovanj (UO ZRS 27.11.2024, in vigore dal 1.1.2025), PDF https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf (caricato dall'utente; slovhf.net blocca i download automatici), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "ZRS UKV: i QSO in modi digitali (e HSCW) non valgono"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM"
+     ],
+     "band": [
+      "2",
+      "70cm"
+     ]
+    },
+    "reason": "ZRS UKV: i QSO in FM su 144 e 432 MHz non valgono"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A 2M",
+    "label": "2M – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "2M"
+   },
+   {
+    "id": "B 2M",
+    "label": "2M – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "2M"
+   },
+   {
+    "id": "C 2M",
+    "label": "2M – C un operatore fino a 100 W PEP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "2M"
+   },
+   {
+    "id": "A 432",
+    "label": "432 – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "432"
+   },
+   {
+    "id": "B 432",
+    "label": "432 – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "432"
+   },
+   {
+    "id": "C 432",
+    "label": "432 – C un operatore fino a 100 W PEP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "432"
+   },
+   {
+    "id": "A 1.2G",
+    "label": "1.2G – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "1.2G"
+   },
+   {
+    "id": "B 1.2G",
+    "label": "1.2G – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "1.2G"
+   },
+   {
+    "id": "A 2.3G",
+    "label": "2.3G – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "2.3G"
+   },
+   {
+    "id": "B 2.3G",
+    "label": "2.3G – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "2.3G"
+   },
+   {
+    "id": "A 3.4G",
+    "label": "3.4G – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "3.4G"
+   },
+   {
+    "id": "B 3.4G",
+    "label": "3.4G – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "3.4G"
+   },
+   {
+    "id": "A 5.7G",
+    "label": "5.7G – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "5.7G"
+   },
+   {
+    "id": "B 5.7G",
+    "label": "5.7G – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "5.7G"
+   },
+   {
+    "id": "A 10G",
+    "label": "10G – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "10G"
+   },
+   {
+    "id": "B 10G",
+    "label": "10G – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "10G"
+   },
+   {
+    "id": "A 24G",
+    "label": "24G – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "24G"
+   },
+   {
+    "id": "B 24G",
+    "label": "24G – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "24G"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.vhfmanager.net/",
+   "deadlineDays": 4,
+   "format": "edi",
+   "notes": "Solo EDI con foglio riassuntivo completo (TName, TDate, PCall, PWWLo, PAdr1, PSect, PBand, PClub, RName, RAdr, MOpe, SPowe, CQSOs, CQSOP, CToSc, STXEq, SRXEq, SAnte, ODX, RHBBS) sul robot ZRS entro il primo mercoledì dopo la gara, 23:59 UTC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

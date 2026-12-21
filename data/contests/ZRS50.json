@@ -1,0 +1,108 @@
+{
+ "id": "ZRS50",
+ "name": "ZRS 50 MHz tekmovanje",
+ "cabrillo": "ZRS-50",
+ "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
+ "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",
+ "rulesVersion": "Pravila ZRS UKV tekmovanj 2025 (in vigore dal 1.1.2025; nessuna versione 2026/2027 pubblicata su slovhf.net) · verificato il 2026-12-21",
+ "when": "terzo sabato e domenica di giugno, 14:00–13:59 UTC, in contemporanea con l'IARU R1 50 MHz Contest. 2027: 19–20/6",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "S5": {
+   "countries": [
+    "S5"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Solo 50 MHz, categorie A (più operatori) e B (un operatore) SSB/CW, in contemporanea con l'IARU R1 50 MHz. Anche qui vale solo il locatore a 6 caratteri. Possono partecipare tutti i radioamatori che operano dal territorio della Slovenia; gli sloveni che operano dall'estero sono solo in classifica informativa (gli stranieri non sono in classifica ZRS: per loro vale la gara IARU/internazionale contemporanea, quando c'è). Scambio: RS(T), progressivo da 001 per ogni banda, locatore a 6 caratteri; QSO con locatore a 4 caratteri non validi. Punti: 1 per km (km troncati + 1, da centro a centro del sottoquadrato, fattore 111,2 – metodo IARU). Una sola volta per banda con ogni stazione (fissa, portatile o mobile); i doppi restano nel log segnati e a 0 punti. Errore su nominativo, locatore, rapporto o progressivo: 0 punti per chi ha ricevuto male. Non valgono: ripetitori attivi, EME, modi digitali, HSCW e FM su 144 e 432 MHz. Un solo trasmettitore per banda; tutta l'attrezzatura entro un cerchio di 500 m di diametro; non si cambia località. Multi operatore anche come gruppo con nominativi diversi per banda (nome del gruppo nel log, punteggi sommati nella classifica generale). Classifica per banda e generale (A multi, B singolo; la C rientra nella B). Log solo EDI sul robot ZRS https://www.vhfmanager.net/ entro il primo mercoledì dopo la gara alle 23:59 UTC. Premio speciale YOUNG (sotto i 26 anni) nella classifica generale B. Reclami a vhfctest@hamradio.si.",
+ "rules": {
+  "source": "Pravila ZRS UKV tekmovanj (UO ZRS 27.11.2024, in vigore dal 1.1.2025), PDF https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf (caricato dall'utente; slovhf.net blocca i download automatici), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "ZRS UKV: i QSO in modi digitali (e HSCW) non valgono"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM"
+     ],
+     "band": [
+      "2",
+      "70cm"
+     ]
+    },
+    "reason": "ZRS UKV: i QSO in FM su 144 e 432 MHz non valgono"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A 6M",
+    "label": "6M – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "6M"
+   },
+   {
+    "id": "B 6M",
+    "label": "6M – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "6M"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.vhfmanager.net/",
+   "deadlineDays": 4,
+   "format": "edi",
+   "notes": "Solo EDI con foglio riassuntivo completo (TName, TDate, PCall, PWWLo, PAdr1, PSect, PBand, PClub, RName, RAdr, MOpe, SPowe, CQSOs, CQSOP, CToSc, STXEq, SRXEq, SAnte, ODX, RHBBS) sul robot ZRS entro il primo mercoledì dopo la gara, 23:59 UTC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

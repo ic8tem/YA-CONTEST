@@ -1,0 +1,116 @@
+{
+ "id": "ZRSSEPT",
+ "name": "ZRS septembrsko UKV tekmovanje 144 MHz",
+ "cabrillo": "ZRS-SEPT",
+ "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
+ "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",
+ "rulesVersion": "Pravila ZRS UKV tekmovanj 2025 (in vigore dal 1.1.2025; nessuna versione 2026/2027 pubblicata su slovhf.net) · verificato il 2026-12-21",
+ "when": "primo sabato e domenica di settembre, 14:00–13:59 UTC, in contemporanea con l'IARU R1 VHF Contest. 2027: 4–5/9",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "S5": {
+   "countries": [
+    "S5"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Solo 144 MHz, in contemporanea con l'IARU R1 VHF: il log va al robot ZRS, che lo inoltra anche all'IARU. Possono partecipare tutti i radioamatori che operano dal territorio della Slovenia; gli sloveni che operano dall'estero sono solo in classifica informativa (gli stranieri non sono in classifica ZRS: per loro vale la gara IARU/internazionale contemporanea, quando c'è). Scambio: RS(T), progressivo da 001 per ogni banda, locatore a 6 caratteri; QSO con locatore a 4 caratteri non validi. Punti: 1 per km (km troncati + 1, da centro a centro del sottoquadrato, fattore 111,2 – metodo IARU). Una sola volta per banda con ogni stazione (fissa, portatile o mobile); i doppi restano nel log segnati e a 0 punti. Errore su nominativo, locatore, rapporto o progressivo: 0 punti per chi ha ricevuto male. Non valgono: ripetitori attivi, EME, modi digitali, HSCW e FM su 144 e 432 MHz. Un solo trasmettitore per banda; tutta l'attrezzatura entro un cerchio di 500 m di diametro; non si cambia località. Multi operatore anche come gruppo con nominativi diversi per banda (nome del gruppo nel log, punteggi sommati nella classifica generale). Classifica per banda e generale (A multi, B singolo; la C rientra nella B). Log solo EDI sul robot ZRS https://www.vhfmanager.net/ entro il primo mercoledì dopo la gara alle 23:59 UTC. Premio speciale YOUNG (sotto i 26 anni) nella classifica generale B. Reclami a vhfctest@hamradio.si.",
+ "rules": {
+  "source": "Pravila ZRS UKV tekmovanj (UO ZRS 27.11.2024, in vigore dal 1.1.2025), PDF https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf (caricato dall'utente; slovhf.net blocca i download automatici), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "ZRS UKV: i QSO in modi digitali (e HSCW) non valgono"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM"
+     ],
+     "band": [
+      "2",
+      "70cm"
+     ]
+    },
+    "reason": "ZRS UKV: i QSO in FM su 144 e 432 MHz non valgono"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A 2M",
+    "label": "2M – A più operatori",
+    "operator": "MULTI-OP",
+    "band": "2M"
+   },
+   {
+    "id": "B 2M",
+    "label": "2M – B un operatore",
+    "operator": "SINGLE-OP",
+    "band": "2M"
+   },
+   {
+    "id": "C 2M",
+    "label": "2M – C un operatore fino a 100 W PEP",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "2M"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.vhfmanager.net/",
+   "deadlineDays": 4,
+   "format": "edi",
+   "notes": "Solo EDI con foglio riassuntivo completo (TName, TDate, PCall, PWWLo, PAdr1, PSect, PBand, PClub, RName, RAdr, MOpe, SPowe, CQSOs, CQSOP, CToSc, STXEq, SRXEq, SAnte, ODX, RHBBS) sul robot ZRS entro il primo mercoledì dopo la gara, 23:59 UTC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

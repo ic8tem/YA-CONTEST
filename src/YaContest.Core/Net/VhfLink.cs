@@ -6,6 +6,8 @@
 //   → {"t":"band","band","freqKHz"}      quando cambia la banda
 //   → {"t":"dx","call"}                  nominativo nel campo (la stazione che sto cercando)
 //   → {"t":"contest"} + nuovo hello      quando si apre un altro contest
+//   → {"t":"rotaz","az"}                 azimut attuale del rotore (quando cambia di almeno 1°; anche "rotorAz" nell'hello)
+//   → {"t":"spot","call","loc","freqKHz","time"}  spot del cluster da 50 MHz in su (loc = locatore nel commento o "")
 //   ← {"t":"call","call","loc"}          il modulo mette nominativo e locatore nel campo
 //   ← {"t":"rotor","az"}                 il modulo chiede di girare il rotore
 //   ← {"t":"kstfreq","call","loc","freqKHz","text","time"}   frequenza annunciata nella chat ON4KST (per il panadapter);
@@ -42,6 +44,8 @@ public sealed class VhfLinkHello
     [JsonPropertyName("band")] public string Band { get; set; } = "";
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
     [JsonPropertyName("qsos")] public List<VhfLinkQso> Qsos { get; set; } = new();
+    /// <summary>Azimut del rotore se ce n'è uno configurato (null = nessun rotore o posizione non nota).</summary>
+    [JsonPropertyName("rotorAz")] public double? RotorAz { get; set; }
 }
 
 /// <summary>Stazione che nella chat ON4KST ha scritto una frequenza (es. "QRV 144.300"): va sul panadapter.</summary>
@@ -135,6 +139,10 @@ public sealed class VhfLinkServer : IDisposable
     public void SendQso(string call, string loc, string band) => Broadcast(new { t = "qso", call, loc, band });
     public void SendBand(string band, double freqKHz) => Broadcast(new { t = "band", band, freqKHz });
     public void SendDx(string call) => Broadcast(new { t = "dx", call });
+    /// <summary>Azimut attuale del rotore (per «chi è nel mio fascio»).</summary>
+    public void SendRotor(double az) => Broadcast(new { t = "rotaz", az = Math.Round(az, 1) });
+    /// <summary>Spot del cluster da 50 MHz in su, con il locatore se il commento lo dice.</summary>
+    public void SendSpot(string call, string loc, double freqKHz, DateTime timeUtc) => Broadcast(new { t = "spot", call, loc, freqKHz, time = timeUtc });
     /// <summary>Nuovo contest aperto: si rimanda l'hello completo.</summary>
     public void SendHello() => Broadcast(_hello());
 

@@ -16,10 +16,18 @@ public sealed class MainLink : IDisposable
     readonly object _lock = new();
     // nominativo → bande lavorate (senza i doppi)
     readonly Dictionary<string, HashSet<string>> _worked = new(StringComparer.OrdinalIgnoreCase);
+    // banda → quadrati (4 caratteri) già collegati
+    readonly Dictionary<string, HashSet<string>> _squares = new(StringComparer.OrdinalIgnoreCase);
+    // spot del cluster da 50 MHz in su (ultima ora), per nominativo
+    readonly Dictionary<string, LinkSpot> _spots = new(StringComparer.OrdinalIgnoreCase);
 
     public VhfLinkHello Hello { get; private set; } = new();
     public string Band { get; private set; } = "";
     public string DxCall { get; private set; } = "";
+    /// <summary>Azimut del rotore detto da YA-CONTEST (null = nessun rotore o principale più vecchio).</summary>
+    public double? RotorAz { get; private set; }
+    /// <summary>Cambio dell'azimut del rotore.</summary>
+    public event Action<double>? RotorChanged;
     public bool Connected => _tcp?.Connected == true;
     public event Action? Changed;
     public event Action? Lost;
@@ -76,11 +84,25 @@ public sealed class MainLink : IDisposable
                 var h = JsonSerializer.Deserialize<VhfLinkHello>(line) ?? new();
                 lock (_lock)
                 {
-                    Hello = h; Band = h.Band; _worked.Clear();
-                    foreach (var q in h.Qsos) Add(q.Call, q.Band);
+                    Hello = h; Band = h.Band; _worked.Clear(); _squares.Clear();
+                    if (h.RotorAz is double ra) RotorAz = ra;
+                    foreach (var q in h.Qsos) Add(q.Call, q.Band, q.Loc);
                 }
                 break;
-            case "qso": lock (_lock) Add(S("call"), S("band")); QsoLogged?.Invoke(S("call"), S("band")); break;
+            case "qso": lock (_lock) Add(S("call"), S("band"), S("loc")); QsoLogged?.Invoke(S("call"), S("band")); break;
+            case "rotaz" when e.TryGetProperty("az", out var az) && az.TryGetDouble(out var a): RotorAz = a; RotorChanged?.Invoke(a); return;
+            case "spot":
+                var sp = new LinkSpot(S("call").ToUpperInvariant(), S("loc").ToUpperInvariant(), e.TryGetProperty("freqKHz", out var fk) && fk.TryGetDouble(out var f) ? f : 0,
+                    e.TryGetProperty("time", out var tm) && tm.TryGetDateTime(out var dt) ? dt.ToUniversalTime() : DateTime.UtcNow);
+                if (sp.Call.Length < 3) return;
+                lock (_lock)
+                {
+                    // un locatore già noto da uno spot precedente resta anche se il nuovo commento non lo ripete
+                    if (sp.Loc.Length == 0 && _spots.TryGetValue(sp.Call, out var old)) sp = sp with { Loc = old.Loc };
+                    _spots[sp.Call] = sp;
+                    foreach (var k in _spots.Where(kv => DateTime.UtcNow - kv.Value.TimeUtc > TimeSpan.FromMinutes(60)).Select(kv => kv.Key).ToList()) _spots.Remove(k);
+                }
+                return;
             case "band": Band = S("band"); break;
             case "dx": DxCall = S("call"); break;
             default: return;
@@ -88,9 +110,14 @@ public sealed class MainLink : IDisposable
         Changed?.Invoke();
     }
 
-    void Add(string call, string band)
+    void Add(string call, string band, string loc = "")
     {
         if (call.Length == 0) return;
+        if (loc.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(loc))
+        {
+            if (!_squares.TryGetValue(band, out var sq)) _squares[band] = sq = new(StringComparer.OrdinalIgnoreCase);
+            sq.Add(loc[..4].ToUpperInvariant());
+        }
         var key = Base(call);
         if (!_worked.TryGetValue(key, out var s)) _worked[key] = s = new(StringComparer.OrdinalIgnoreCase);
         s.Add(band);
@@ -114,6 +141,15 @@ public sealed class MainLink : IDisposable
         lock (_lock) return _worked.TryGetValue(Base(call), out var s) ? s.ToList() : Array.Empty<string>();
     }
 
+    /// <summary>Quadrati (4 caratteri) già collegati sulla banda.</summary>
+    public HashSet<string> WorkedSquares(string band)
+    {
+        lock (_lock) return _squares.TryGetValue(band, out var s) ? new HashSet<string>(s, StringComparer.OrdinalIgnoreCase) : new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Spot del cluster dell'ultima ora (da 50 MHz in su).</summary>
+    public List<LinkSpot> Spots { get { lock (_lock) return _spots.Values.ToList(); } }
+
     void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o)); } catch { } }
     public void PutCall(string call, string loc) => Send(new { t = "call", call, loc });
     public void Rotor(double az) => Send(new { t = "rotor", az });
@@ -125,3 +161,6 @@ public sealed class MainLink : IDisposable
 
     public void Dispose() { _cts.Cancel(); try { _tcp?.Dispose(); } catch { } }
 }
+
+/// <summary>Spot del cluster ricevuto da YA-CONTEST.</summary>
+public sealed record LinkSpot(string Call, string Loc, double FreqKHz, DateTime TimeUtc);

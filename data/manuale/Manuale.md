@@ -1287,3 +1287,31 @@ Se usi AirScout di DL2ALF, attiva il suo server nelle opzioni di AirScout (UDP, 
 Senza AirScout il modulo può controllare anche la visibilità ottica sul terreno, tua e del DX verso l'aereo, con il modello digitale Copernicus (GLO-90, circa 90 m; GLO-30 a richiesta). Le tessere si scaricano solo se attivi **Scarica il terreno Copernicus** e solo lungo il percorso; restano nella cartella `dem` del profilo. In **Impostazioni…** scegli anche l'altezza della tua antenna e il fattore k (4/3 di serie).
 
 > NOTA: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### Strumenti VHF: Tropo, Nel fascio, Multibanda, MS / EME
+
+In basso, accanto alla linguetta **Aircraft scatter**, ci sono quattro linguette di aiuto per il contest. Le impostazioni stanno in fondo a **Impostazioni…** del modulo, nella parte «Strumenti VHF».
+
+**Tropo** — previsione della propagazione troposferica per le prossime 72 ore, calcolata con il motore di **LIVETROPOVHF** di IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): le mappe dell'indice tropo di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org) si leggono colore per colore e si campionano lungo il cerchio massimo dal tuo locatore verso i paesi principali (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Nord Africa…).
+
+- La tabella ha una riga per direzione (azimut e distanza) e una colonna ogni 6 ore; il numero è l'indice medio sul percorso, con i colori della legenda di Hepburn. «Fino a» è la distanza fin dove la media resta da 3 in su.
+- La rosa a sinistra mostra le stesse direzioni all'ora scelta in **Ora**: il raggio colorato arriva fin dove il condotto resta aperto.
+- In alto la migliore apertura prevista, con l'azimut a cui girare l'antenna e le bande da provare (indice 2–4: 144; 4–6: anche 432; 6–8: anche 1296; da 8: condotto, anche le microonde), limitate alle bande del contest.
+- Clic su una riga (o sul raggio): dettagli e **Gira il rotore** verso quella direzione.
+- Le mappe si scaricano come fa LIVETROPOVHF (stesse pagine, stessi file, ogni 6 ore) e si conservano nella cartella `tropo` del profilo: riaprendo il modulo entro 6 ore non si riscaricano. Se indichi la cartella di un **LIVETROPOVHF** installato e lì ci sono mappe recenti (cartella `Dati`), il modulo usa quelle senza scaricare niente; **Apri LIVETROPOVHF** avvia il programma per la mappa completa e gli spot in tempo reale.
+
+> NOTA: L'indice è una previsione modellistica: conferma sempre con i beacon e con gli spot del cluster.
+
+**Nel fascio** — chi c'è adesso dentro il lobo dell'antenna. L'azimut arriva dal rotore di YA-CONTEST (con **Segui il rotore**); senza rotore lo scegli a mano. La larghezza del fascio per banda si imposta in **Impostazioni…** (di serie 30° sui 144, 20° sui 432, 12° sui 1296).
+
+- Fonti: utenti della chat ON4KST (in grassetto), spot del cluster da 50 MHz in su con locatore (dal commento o dalle banche dati), banche dati dei locatori (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, dalle stesse cartelle di YA-CONTEST).
+- In grigio chi hai già collegato sulla banda attuale, in arancione con ★ i quadrati nuovi; in fondo l'elenco dei quadrati nuovi in quella direzione. Ordine per punti (prima i nuovi) o per distanza.
+- Un clic su una riga mette nominativo e locatore nel campo di YA-CONTEST.
+
+**Multibanda** — dopo ogni QSO compaiono le bande più alte del contest con quella stazione: già fatte o da fare, dove risulta attiva (chat ON4KST adesso, database EME/GHz, log dei contest precedenti nella cartella dei log) e i punti (km IARU). Clic su una banda per preparare il messaggio (di serie «QSY 432.200?», modificabile). **Invia in chat e crea gli sked** lo manda in privato nella chat ON4KST e aggiunge all'elenco Sked una voce per ogni banda da fare (la prima fra 3 minuti, poi ogni 3); **Solo sked** non scrive in chat.
+
+**MS / EME** — scrivi il locatore del corrispondente (o scegli una stazione nella chat).
+
+- A sinistra i prossimi massimi degli sciami meteorici principali (Quadrantidi, Liridi, Eta Aquaridi, Arietidi e Zeta Perseidi diurne, Delta Aquaridi Sud, Perseidi, Draconidi, Orionidi, Leonidi, Geminidi, Ursidi), con data calcolata ogni anno dalla longitudine solare e ZHR dal calendario dell'IMO (International Meteor Organization). Clic su uno sciame per sceglierlo.
+- Al centro, ora per ora, la posizione del radiante vista dal punto medio del collegamento e una stima della resa (in giallo le ore migliori): il radiante deve essere sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso. Il lato dice da che parte spostare l'antenna di qualche grado.
+- A destra la Luna (azimut ed elevazione da te e dal corrispondente) e le finestre EME delle prossime 48 ore, cioè quando la Luna è sopra l'elevazione minima (di serie 5°) da entrambe le stazioni. La posizione della Luna viene da LIVETROPOVHF (precisione di circa 0,3°).

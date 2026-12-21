@@ -43,6 +43,7 @@ public sealed class VhfWindow : Window
     readonly CheckBox _hideWorked = new() { Content = "Nascondi già collegati" };
     readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
     readonly SkedPanel _sked;
+    readonly Tools.VhfTools _tools;   // linguette Tropo, Nel fascio, Multibanda, MS/EME
     string _skedKey = "";
     string _sel = "";
     List<Aircraft> _planes = new();
@@ -70,7 +71,7 @@ public sealed class VhfWindow : Window
         var connect = new Button { Content = "Collega ON4KST" };
         connect.Click += (_, _) => ToggleKst(connect);
         var settings = new Button { Content = "Impostazioni…" };
-        settings.Click += async (_, _) => { if (await new VhfSettingsDialog(_s).ShowDialog<bool>(this)) { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); } };
+        settings.Click += async (_, _) => { if (await new VhfSettingsDialog(_s).ShowDialog<bool>(this)) { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools?.SettingsChanged(); } };
         var top = new DockPanel { Margin = new Thickness(10, 8), LastChildFill = true };
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _hideWorked, connect, settings } };
         DockPanel.SetDock(btns, Dock.Right); top.Children.Add(btns); top.Children.Add(_status);
@@ -119,13 +120,19 @@ public sealed class VhfWindow : Window
         var vs = new GridSplitter { Width = 4, Background = Panel }; Grid.SetRow(vs, 1); Grid.SetColumn(vs, 1); grid.Children.Add(vs);
         Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
         var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
-        Grid.SetRow(air, 3); Grid.SetColumnSpan(air, 3); grid.Children.Add(air);
+        // in basso: aircraft scatter e le linguette degli strumenti VHF
+        _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList());
+        var bottomTabs = new TabControl { Margin = new Thickness(10, 0, 10, 10) };
+        air.Margin = new Thickness(0);
+        bottomTabs.Items.Add(new TabItem { Header = "Aircraft scatter", Content = air, FontSize = 13 });
+        foreach (var tab in _tools.Tabs) bottomTabs.Items.Add(tab);
+        Grid.SetRow(bottomTabs, 3); Grid.SetColumnSpan(bottomTabs, 3); grid.Children.Add(bottomTabs);
         Content = grid;
 
         _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
         _kst.Status += m => Dispatcher.UIThread.Post(() => { _kstState = m; UpdateStatus(); connect.Content = _kst.Connected ? "Scollega ON4KST" : "Collega ON4KST"; });
-        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); });
-        _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => _sked.OnQso(call, band));
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
+        _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => { _sked.OnQso(call, band); _tools.OnQso(call, band); });
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
         RestartAirScout();
         RenderWindows();
@@ -139,7 +146,7 @@ public sealed class VhfWindow : Window
         Closing += (_, _) =>
         {
             _s.Width = Width; _s.Height = Height; _s.X = Position.X; _s.Y = Position.Y; _s.Save();
-            _timer.Stop(); _fetchCts?.Cancel(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
+            _timer.Stop(); _fetchCts?.Cancel(); _tools.Dispose(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
         };
         // a finestra chiusa il modulo esce davvero (nessun thread di rete deve tenerlo in vita)
         Closed += (_, _) =>
@@ -293,6 +300,7 @@ public sealed class VhfWindow : Window
         }
         _userList.ItemsSource = items;
         UpdateStatus();
+        _tools?.OnUsersChanged();
     }
 
     void Select(string call)
@@ -300,6 +308,7 @@ public sealed class VhfWindow : Window
         if (call == _sel) return;
         _sel = call; _asLast = null; _planesAt = default;
         _dxTitle.Text = TryDx(out var u) ? $"{u.Call} {u.Locator}" : call;
+        _tools.OnSelected(call, TryDx(out var su) ? su.Locator : "");
         RenderUsers(); RenderWindows();
         _tick = 0;
     }
@@ -344,6 +353,7 @@ public sealed class VhfWindow : Window
     {
         _tick++;
         _sked.Tick();
+        _tools.Tick();
         if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return;
         // AirScout ogni 10 s; se non risponde da 30 s si usa il calcolo interno
         if (_as != null && _tick % 10 == 1) _as.AskPath(Band, _link.Hello.MyCall, _link.Hello.MyLoc, u.Call, u.Locator);

@@ -126,6 +126,15 @@ public sealed class SkedPanel : DockPanel
         Save(); Render();
     }
 
+    /// <summary>Sked aggiunto da un'altra parte del modulo (aiuto multibanda): non doppio se ce n'è già uno aperto sulla stessa banda.</summary>
+    public bool AddManual(Sked s)
+    {
+        if (Book.Items.Any(x => x.Open && MainLink.Base(x.Call) == MainLink.Base(s.Call) && x.Band == s.Band)) return false;
+        s.Manual = true; s.UpdatedUtc = DateTime.UtcNow;
+        Book.Items.Add(s); Save(); Render();
+        return true;
+    }
+
     /// <summary>QSO registrato in YA-CONTEST: lo sked con la stazione su quella banda è fatto.</summary>
     public void OnQso(string call, string band)
     {

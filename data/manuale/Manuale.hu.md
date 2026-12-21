@@ -190,7 +190,7 @@ A **Tema chiaro / scuro** (Világos / sötét téma, Impostazioni menü) azonnal
 
 **Punteggio (pontszámítás).** Sávonkénti táblázat QSO-kkal, pontokkal és minden szorzótípusnak egy oszloppal, majd az összegek, a pontszám, a képlet, a duplák, a rate az utolsó 10 és 100 QSO alapján és az időtartam.
 
-**Bandmap e cluster (sávtérkép és cluster).** Az aktuális sáv utolsó 30 percének spotjai, frekvencia szerint rendezve (11. fejezet).
+**Bandmap e cluster (sávtérkép és cluster).** Az aktuális sáv utolsó 30 percének spotjai, kattintható frekvenciavonalzón (11. fejezet).
 
 **Mappa (térkép).** Három nézet a panel legördülő menüjéből: **Locatori (VHF)** (lokátorok, URH), **Zone CQ** (CQ-zónák), **Zone ITU** (ITU-zónák). A kezdő nézet a versenytől függ.
 
@@ -624,6 +624,41 @@ Hálózati Icom és Kenwood esetén írja be a rádió IP-címét, portját (0 =
 
 > ⚠ Figyelem: A hálózati hang még kipróbálandó: a formátumok a wfview-ból és az open890-ből származnak. Kenwoodnál, ha egy másik program (ARCP-890) csatlakozik a rádióhoz, a rádió elutasítja a kapcsolatot.
 
+### SDRplay a CW-vételben és diversity
+
+Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segítheti a rádiót a CW-vételben. Szükség van az SDRplay API-ra, amely az SDRplay honlapjáról telepíthető: nem része a YA-CONTEST-nek. Bekapcsolása: **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Beállítások › Rádió, billentyűző és hang… › SDRplay a CW-vételben), bekapcsolt CW-dekóderrel.
+
+- Az SDR magától követi a rádió frekvenciáját. A közepe 25 kHz-cel a jel mellett van, így a középen lévő zavar nem takarja el.
+- **LO lock** (alapértelmezés szerint bekapcsolva, mint az SDRuno LO LOCK gombja): az SDR közepe (LO) egy helyben marad, és csak a csatorna mozdul; csak akkor középre igazít újra, ha a frekvencia kilép a vett sávból. Kikapcsolva: akkor is újra középre igazít, ha a jel a középhez közelít.
+- Az IQ-ból áll elő a CW-csatorna, a rádióéval azonos szélességű szűrővel és ugyanazon a hangmagasságon (pitch).
+- **Diversity** bekapcsolva: a rádió és az SDR együtt dolgozik. A program folyamatosan méri a kettő közötti késleltetést (hangkártya kontra USB), és kiegyenlíti; 10 ms-onként a dekóder a jobb jelű vevőt hallgatja, és egy ötöd másodpercnél rövidebb idő alatt vált, ha valamelyik elhalkul (fading). A CW-sorban látszik, melyik vesz éppen, mindkettő jel-zaj viszonya és a késleltetés.
+- Diversity kikapcsolva: a dekóder csak az SDR-t hallgatja.
+
+> ℹ Megjegyzés: A diversity a rádió hangkártyáról érkező hangjával működik. Hálózati rádióknál (LAN-hang) az SDR önmagában használható.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Beállítások › SDRplay panadapter…) külön ablakot nyit (áthelyezhető egy másik képernyőre) az SDR által vett teljes sáv (alapértelmezés szerint 192 kHz) spektrumával (fent) és vízesésével (lent), CW-n kívül is: ha az SDR még nincs bekapcsolva, a panadapterhez bekapcsol.
+
+- a fenti skála a valódi frekvenciát mutatja, transzverterekkel is (a rádióéval vagy az SDR-ével);
+- a **narancssárga vonal** a rádió frekvenciája; az egér alatt szaggatott vonal mutatja az adott pont frekvenciáját;
+- **kattintás** egy jelre: a rádió arra a frekvenciára áll (a rádió transzverterével a helyes KF-re);
+- **egérgörgő**: a vízesés kontrasztja (20 és 100 dB közötti tartomány);
+- bekapcsolt **LO lock** mellett az ablak áll, miközben a rádió a vett sávon belül mozog; csak akkor mozdul el, ha a frekvencia kilép a széleken.
+
+Az ablak bezárásakor az SDR kikapcsol, ha nincs rá szükség a CW-hez.
+
+### Transzverter
+
+**Impostazioni › Radio, keyer e audio… › Transverter** (Beállítások › Rádió, billentyűző és hang… › Transzverter):
+
+- **Sulla radio** (A rádión): a rádió a középfrekvencián dolgozik (pl. 28 MHz), és a transzverter viszi a sávba (pl. 144 MHz 116 MHz-es oszcillátorral). A program a valódi frekvenciát mutatja, naplózza és küldi a clusterbe; amikor frekvenciát vált (sávtérkép, hívójelmező, makrók), a rádió a helyes középfrekvenciát kapja.
+- **SDR sulla IF della radio** (SDR a rádió KF-jén) (alapértelmezés szerint bekapcsolva): a rádió transzverterének középfrekvenciájára kötött SDR ugyanazt a kivonást végzi, RF − oszcillátor: 144,350 MHz és 116 MHz-es oszcillátor esetén az SDR 28,350 MHz-re áll, nem 144,350-re.
+- **Sull'SDR** (Az SDR-en): saját transzvertere mögött vevő SDR (elsőbbsége van a fenti jelölőnégyzettel szemben).
+- **Oscillatore sopra** (Oszcillátor felül): olyan transzverterekhez, amelyeknél a valódi frekvencia oszcillátor mínusz KF.
+
+### Jeladók (beaconök)
+
+**Impostazioni › Radio, keyer e audio…** (Beállítások › Rádió, billentyűző és hang…) ablakban a **Beacon** (Jeladó) jelölőnégyzet (alapértelmezés szerint bekapcsolva) letiltja az adást a jeladók szakaszaiban: 144,400–144,500, 432,400–432,490 és 1296,800–1296,994 MHz (valódi frekvencia, transzverterrel is). Oda lehet menni hallgatózni, hogy ellenőrizze a frekvenciát; ha adni próbál (makrók, CW, beszéd, TUNE), figyelmeztetés jelenik meg, és a rádió nem megy adásba.
+
 ### PTT és késleltetések
 
 | PTT | Hogyan |
@@ -694,9 +729,16 @@ Versenyben az RBN-folyam percenként több száz spot: jobb egy közeli csomópo
 
 ### A sávtérkép
 
-A **Bandmap e cluster** (Sávtérkép és cluster) panel az aktuális sáv utolsó 30 percének spotjait mutatja (legfeljebb 120-at), frekvencia szerint rendezve:
+A **Bandmap e cluster** (Sávtérkép és cluster) panel az aktuális sáv utolsó 30 percének spotjait mutatja (legfeljebb 200-at) a saját frekvenciájukon, függőleges vonalzón, mint a QARTestben:
 
-- sárgával a szorzók, világoskékkel az újak, szürkén áthúzva a duplák; az állapot minden változáskor újraszámolódik a napló alapján;
+- **vonalzó bal oldalon** a frekvenciákkal; **kattintás a vonalzóra**: a rádió arra a frekvenciára áll (az egér alatti tipp megmutatja, hová);
+- **narancssárga vonal**: a rádió frekvenciája; a sávtérkép követi;
+- **egérgörgő**: görgeti a sávot; **Ctrl + görgő** vagy a címsor **+ / −** gombjai: nagyítás (a beállítás megmarad);
+- az egymáshoz közeli feliratok nem fedik egymást: egy sorral lejjebb kerülnek, egy kis vonallal, amely a valódi frekvenciára mutat;
+- **Ctrl+A**: megjeleníti vagy elrejti a sávtérképet (a nagy elrendezésben az oszlop bezárul, és a napló kiszélesedik);
+- a **Impostazioni › Rete…** (Beállítások › Hálózat…) ablakban, **Band map** szakasz: a **sorrend** (frekvenciák fentről lefelé növekvő vagy csökkenő sorrendben) és a **szabad helyek**: ha a jelölőnégyzet be van kapcsolva, a sáv azon részei, amelyek minden spottól legalább 500 Hz-re (CW, RTTY, digitális) vagy 3,5 kHz-re (SSB, AM, FM) vannak, a választott színnel színeződnek (alapértelmezés szerint átlátszó zöld, #3338B000); mindkét érték ott módosítható. Csak a beérkezett spotokból számolódnak: egy spot nélküli hely nem feltétlenül szabad az éterben;
+
+- színek, mint az N1MM-ben: zölddel azok, akik legalább két különböző szorzót érnek, pirossal azok, akik egyet, világoskékkel az újak, szürkén áthúzva a duplák; az állapot minden változáskor újraszámolódik a napló alapján;
 - a versenyen kívüli sávok spotjai nem kerülnek be; a versenyen kívüli üzemmódok spotjai nem látszanak (az üzemmód a spotban megadott, ennek hiányában a frekvenciából következik);
 - **kattintás** egy spotra: QSY, a hívójel a mezőbe kerül, és S&P-re vált, mint az N1MM-ben;
 - **Ctrl+↑ / Ctrl+↓**: előző vagy következő spot a sávon, a duplákat átugorva.
@@ -917,6 +959,20 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | + | CT-stílus: F3 (TU) és rögzítés |
 | F1–F12 | CW/RTTY-makrók vagy hangüzenetek |
 | Esc | leállítja az adást (a TUNE-t és a hangüzenetsort is), bárhol legyen a fókusz |
+| Ctrl+F1 / Ctrl+F2 | következő / előző üzemmód a verseny üzemmódjai közül (mint a QARTest) |
+| Alt+F1 / Alt+F2 | következő / előző sáv a verseny sávjai közül |
+| Alt+F9 / Alt+F10 | CW-sebesség −2 / +2 WPM |
+| Ctrl+T | tune (csak CW-ben) |
+| Ctrl+Home / Ctrl+End | a napló első / utolsó QSO-ja |
+| Alt+E | kilép a programból |
+| Ctrl+A | megjeleníti vagy elrejti a sávtérképet / clustert |
+| Ctrl+B / Ctrl+Shift+B | az állomás felé forgat / megállítja a forgatót |
+| Alt+F3 | spot a clusterbe a mezőben lévő hívójelről (vagy az utolsó QSO-ról) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: a saját hívójel az aktuális frekvencián (ellenőrizze, hogy a szabályzat megengedi-e) |
+| Alt+T | parancs a clusternek |
+| Alt+N | megjegyzés a folyamatban lévő QSO-hoz (a naplóban marad) |
+| Ctrl+Shift+S | szerkeszti a kijelölt vagy az utolsó QSO-t (küldött sorszám) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | előhozza a Punti (pontok) panelt (rate, összesítés, zónák, szorzók) |
 | Alt+W | törli a beviteli sort |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | visszavonja a napló utolsó módosítását |
@@ -928,7 +984,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+L | forgatás az állomás felé |
 | Alt+Shift+L | forgatás, hosszú út |
 | Delete (a naplóban) | törli a kijelölt QSO-t |
-| Ctrl+F1 | a gyorsbillentyűk ablaka (**Aiuto › Tasti rapidi**, Súgó › Gyorsbillentyűk is) |
+| Alt+H | a gyorsbillentyűk ablaka (**Aiuto › Tasti rapidi**, Súgó › Gyorsbillentyűk is) |
 
 | Egér | Hol | Mit csinál |
 |---|---|---|

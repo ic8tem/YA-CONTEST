@@ -190,7 +190,7 @@ Czcionka interfejsu działa w pełni od następnego uruchomienia; rozmiar i czci
 
 **Punteggio (punktacja).** Tabela według pasm z QSO, punktami i kolumną dla każdego rodzaju mnożnika, dalej sumy, wynik, wzór, duplikaty, tempo z ostatnich 10 i 100 QSO oraz czas trwania.
 
-**Bandmap e cluster (mapa pasma i klaster).** Spoty z bieżącego pasma z ostatnich 30 minut, w kolejności częstotliwości (rozdział 11).
+**Bandmap e cluster (mapa pasma i klaster).** Spoty z bieżącego pasma z ostatnich 30 minut, na klikalnej linijce częstotliwości (rozdział 11).
 
 **Mappa (mapa).** Trzy widoki, z rozwijanego menu panelu: **Locatori (VHF)** (lokatory, UKF), **Zone CQ** (strefy CQ), **Zone ITU** (strefy ITU). Widok początkowy zależy od zawodów.
 
@@ -624,6 +624,41 @@ Dla sieciowych Icom i Kenwood wpisz adres IP, port (0 = standardowy: Icom 50001,
 
 > ⚠ Ostrzeżenie: Audio sieciowe wymaga jeszcze testów: formaty zaczerpnięto z wfview i open890. W przypadku Kenwooda, jeśli z radiem połączony jest inny program (ARCP-890), radio odrzuca połączenie.
 
+### SDRplay w odbiorze CW i diversity
+
+Podobnie jak w NBMODES-IC8TEM, odbiornik SDRplay (RSP1A, RSPdx, RSPduo…) może wspierać radio w odbiorze CW. Potrzebne jest API SDRplay, które instaluje się ze strony SDRplay: nie jest dołączone do YA-CONTEST. Włącza się je w **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Ustawienia › Radio, kluczownik i audio… › SDRplay w odbiorze CW), przy włączonym dekoderze CW.
+
+- SDR sam podąża za częstotliwością radia. Jego środek leży 25 kHz obok sygnału, aby zakłócenie w środku go nie przykrywało.
+- **LO lock** (domyślnie włączone, jak przycisk LO LOCK w SDRuno): środek (LO) SDR stoi w miejscu i przesuwa się tylko kanał; ponowne wyśrodkowanie następuje tylko wtedy, gdy częstotliwość wyjdzie poza odbierane pasmo. Wyłączone: wyśrodkowuje się także wtedy, gdy sygnał zbliży się do środka.
+- Z IQ uzyskuje się kanał CW, z filtrem tak szerokim jak w radiu i na tym samym tonie (pitch).
+- **Diversity** włączone: radio i SDR pracują razem. Program na bieżąco mierzy opóźnienie między nimi (karta dźwiękowa kontra USB) i je kompensuje; co 10 ms dekoder słucha odbiornika z lepszym sygnałem i przełącza się w mniej niż jedną piątą sekundy, gdy jeden z nich wpada w zanik. W wierszu CW widać, który odbiera, stosunek sygnału do szumu obu i opóźnienie.
+- Diversity wyłączone: dekoder słucha tylko SDR.
+
+> ℹ Uwaga: Diversity działa z dźwiękiem radia z karty dźwiękowej. Przy radiach sieciowych (dźwięk przez LAN) można używać samego SDR.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Ustawienia › Panadapter SDRplay…) otwiera osobne okno (można je przenieść na inny ekran) z widmem (u góry) i wodospadem (u dołu) całego pasma odbieranego przez SDR (domyślnie 192 kHz), także poza CW: jeśli SDR nie jest jeszcze włączony, włącza się dla panadaptera.
+
+- skala u góry jest w prawdziwej częstotliwości, także z transwerterami (radia lub SDR);
+- **pomarańczowa linia** to częstotliwość radia; pod myszą przerywana linia podaje częstotliwość danego punktu;
+- **kliknięcie** sygnału: radio przechodzi na tę częstotliwość (z transwerterem radia — na właściwą p.cz.);
+- **kółko myszy**: kontrast wodospadu (zakres od 20 do 100 dB);
+- przy włączonym **LO lock** okno stoi w miejscu, gdy radio przesuwa się wewnątrz odbieranego pasma; przesuwa się dopiero, gdy częstotliwość wyjdzie poza krawędzie.
+
+Po zamknięciu okna SDR się wyłącza, jeśli nie jest potrzebny do CW.
+
+### Transwerter
+
+W **Impostazioni › Radio, keyer e audio… › Transverter** (Ustawienia › Radio, kluczownik i audio… › Transwerter):
+
+- **Sulla radio** (Na radiu): radio pracuje na częstotliwości pośredniej (np. 28 MHz), a transwerter przenosi na pasmo (np. 144 MHz z oscylatorem 116 MHz). Program pokazuje, zapisuje i wysyła do klastra prawdziwą częstotliwość; gdy zmieniasz częstotliwość (mapa pasma, pole znaku, makra), radio dostaje właściwą częstotliwość pośrednią.
+- **SDR sulla IF della radio** (SDR na p.cz. radia) (domyślnie włączone): SDR podłączony do częstotliwości pośredniej transwertera radia wykonuje to samo odejmowanie, RF − oscylator: przy 144,350 MHz i oscylatorze 116 MHz SDR idzie na 28,350 MHz, a nie na 144,350.
+- **Sull'SDR** (Na SDR): SDR odbierający za własnym transwerterem (ma pierwszeństwo przed polem powyżej).
+- **Oscillatore sopra** (Oscylator powyżej): dla transwerterów, w których prawdziwa częstotliwość to oscylator minus p.cz.
+
+### Radiolatarnie (beacony)
+
+W **Impostazioni › Radio, keyer e audio…** (Ustawienia › Radio, kluczownik i audio…) pole **Beacon** (Radiolatarnia) (domyślnie włączone) blokuje nadawanie w segmentach radiolatarni: 144,400–144,500, 432,400–432,490 i 1296,800–1296,994 MHz (prawdziwa częstotliwość, także z transwerterem). Można tam pójść posłuchać, aby sprawdzić częstotliwość; przy próbie nadawania (makra, CW, głos, TUNE) pojawia się ostrzeżenie i radio nie przechodzi na nadawanie.
+
 ### PTT i opóźnienia
 
 | PTT | Jak |
@@ -694,9 +729,16 @@ W zawodach strumień RBN to setki spotów na minutę: lepiej użyć bliskiego w�
 
 ### Bandmapa
 
-Panel **Bandmap e cluster** (Mapa pasma i klaster) pokazuje spoty z bieżącego pasma z ostatnich 30 minut (najwyżej 120), w kolejności częstotliwości:
+Panel **Bandmap e cluster** (Mapa pasma i klaster) pokazuje spoty z bieżącego pasma z ostatnich 30 minut (najwyżej 200) na ich częstotliwości, na pionowej linijce jak w QARTest:
 
-- na żółto mnożniki, na błękitno nowe, na szaro i przekreślone duplikaty; stan jest przeliczany względem logu przy każdej zmianie;
+- **linijka po lewej** z częstotliwościami; **kliknięcie linijki**: radio przechodzi na tę częstotliwość (podpowiedź pod myszą mówi dokąd);
+- **pomarańczowa linia**: częstotliwość radia; mapa pasma podąża za nią;
+- **kółko myszy**: przewija pasmo; **Ctrl + kółko** lub przyciski **+ / −** w tytule: powiększenie (wybór jest zapamiętywany);
+- bliskie etykiety nie nachodzą na siebie: schodzą o wiersz niżej, z kreską wskazującą prawdziwą częstotliwość;
+- **Ctrl+A**: pokazuje lub ukrywa mapę pasma (w dużym układzie kolumna się zamyka, a log się poszerza);
+- w **Impostazioni › Rete…** (Ustawienia › Sieć…), sekcja **Band map**: **kolejność** (częstotliwości rosnące lub malejące od góry do dołu) i **wolne miejsca**: jeśli pole jest zaznaczone, części pasma oddalone od każdego spotu o co najmniej 500 Hz (CW, RTTY, cyfrowe) lub 3,5 kHz (SSB, AM, FM) są barwione wybranym kolorem (domyślnie przezroczysta zieleń, #3338B000); obie wartości zmienia się tam. Są liczone wyłącznie z odebranych spotów: miejsce bez spotów nie musi być wolne w eterze;
+
+- kolory jak w N1MM: na zielono ci, którzy są warci co najmniej dwóch różnych mnożników, na czerwono ci, którzy są warci jednego, na błękitno nowe, na szaro i przekreślone duplikaty; stan jest przeliczany względem logu przy każdej zmianie;
 - spoty z pasm spoza zawodów nie są przyjmowane; spoty emisji spoza zawodów nie są pokazywane (emisja to ta zadeklarowana w spocie, a w przeciwnym razie wynika z częstotliwości);
 - **kliknięcie** spotu: QSY, znak w polu i przejście na S&P, jak w N1MM;
 - **Ctrl+↑ / Ctrl+↓**: poprzedni lub następny spot na paśmie, z pominięciem duplikatów.
@@ -917,6 +959,20 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | + | styl CT: F3 (TU) i zapis |
 | F1–F12 | makra CW/RTTY lub komunikaty głosowe |
 | Esc | zatrzymuje nadawanie (także TUNE i kolejkę komunikatów głosowych), niezależnie od fokusu |
+| Ctrl+F1 / Ctrl+F2 | następna / poprzednia emisja spośród emisji zawodów (jak QARTest) |
+| Alt+F1 / Alt+F2 | następne / poprzednie pasmo spośród pasm zawodów |
+| Alt+F9 / Alt+F10 | szybkość CW −2 / +2 WPM |
+| Ctrl+T | tune (tylko w CW) |
+| Ctrl+Home / Ctrl+End | pierwsze / ostatnie QSO w logu |
+| Alt+E | zamyka program |
+| Ctrl+A | pokazuje lub ukrywa mapę pasma / klaster |
+| Ctrl+B / Ctrl+Shift+B | obraca rotor w stronę stacji / zatrzymuje rotor |
+| Alt+F3 | spot do klastra dla znaku w polu (lub dla ostatniego QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: własny znak na bieżącej częstotliwości (sprawdź, czy regulamin na to pozwala) |
+| Alt+T | polecenie do klastra |
+| Alt+N | notatka do bieżącego QSO (zostaje w logu) |
+| Ctrl+Shift+S | edytuje zaznaczone lub ostatnie QSO (wysłany numer kolejny) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | wysuwa na wierzch panel Punti (punkty) (rate, podsumowanie, strefy, mnożniki) |
 | Alt+W | czyści wiersz wprowadzania |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | cofa ostatnią zmianę w logu |
@@ -928,7 +984,7 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | Alt+L | rotor w kierunku stacji |
 | Alt+Shift+L | rotor, droga długa |
 | Del (w logu) | usuwa zaznaczone QSO |
-| Ctrl+F1 | okno skrótów klawiszowych (także **Aiuto › Tasti rapidi**, Pomoc › Skróty klawiszowe) |
+| Alt+H | okno skrótów klawiszowych (także **Aiuto › Tasti rapidi**, Pomoc › Skróty klawiszowe) |
 
 | Mysz | Gdzie | Działanie |
 |---|---|---|

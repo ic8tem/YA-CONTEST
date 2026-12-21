@@ -190,7 +190,7 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 **Punteggio** (Skor). Bant başına QSO, puanlar ve her çarpan türü için bir sütun içeren tablo, ardından toplamlar, skor, formül, tekrarlar, son 10 ve 100 QSO üzerinden rate ve süre.
 
-**Bandmap e cluster** (Bandmap ve cluster). Mevcut bandın son 30 dakikadaki spotları, frekans sırasına göre (bölüm 11).
+**Bandmap e cluster** (Bandmap ve cluster). Mevcut bandın son 30 dakikadaki spotları, tıklanabilir bir frekans cetveli üzerinde (bölüm 11).
 
 **Mappa** (Harita). Panelin açılır menüsünden üç görünüm: **Locatori (VHF)** (Lokatörler), **Zone CQ** (CQ zonları), **Zone ITU** (ITU zonları). Başlangıç görünümü yarışmaya bağlıdır.
 
@@ -624,6 +624,41 @@ Ağdaki Icom ve Kenwood için telsizin IP adresini, portunu (0 = standart: Icom 
 
 > ⚠ Dikkat: Ağ üzerinden ses henüz denenmelidir: biçimler wfview ve open890'dan alınmıştır. Kenwood ile, başka bir program (ARCP-890) telsize bağlıysa telsiz bağlantıyı reddeder.
 
+### CW alımında SDRplay ve diversity
+
+NBMODES-IC8TEM'de olduğu gibi, bir SDRplay alıcısı (RSP1A, RSPdx, RSPduo…) CW alımında telsize eşlik edebilir. SDRplay'in sitesinden kurulan SDRplay API'si gerekir: YA-CONTEST'e dahil değildir. **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Ayarlar › Telsiz, keyer ve ses… › CW alımında SDRplay) içinden, CW kod çözücü açıkken açılır.
+
+- SDR telsizin frekansını kendiliğinden izler. Merkezi sinyalin 25 kHz yanında durur, böylece merkezdeki parazit onu örtmez.
+- **LO lock** (varsayılan olarak açık, SDRuno'daki LO LOCK düğmesi gibi): SDR'nin merkezi (LO) sabit kalır ve yalnızca kanal kayar; yalnızca frekans alınan bandın dışına çıktığında yeniden ortalanır. Kapalı: sinyal merkeze yaklaştığında da yeniden ortalanır.
+- IQ'dan CW kanalı elde edilir; filtre telsizinki kadar geniş ve aynı notadadır (pitch).
+- **Diversity** açık: telsiz ve SDR birlikte çalışır. Program ikisi arasındaki gecikmeyi (ses kartına karşı USB) sürekli ölçer ve telafi eder; her 10 ms'de kod çözücü sinyali daha iyi olan alıcıyı dinler ve ikisinden biri sönümlendiğinde (fading) saniyenin beşte birinden kısa sürede geçiş yapar. CW satırında hangisinin aldığı, ikisinin sinyal/gürültü oranı ve gecikme görünür.
+- Diversity kapalı: kod çözücü yalnızca SDR'yi dinler.
+
+> ℹ Not: Diversity, telsizin ses kartından gelen sesiyle çalışır. Ağ üzerindeki telsizlerle (LAN ses) SDR tek başına kullanılabilir.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Ayarlar › SDRplay panadapter…) ayrı bir pencere açar (başka bir ekrana taşınabilir); içinde SDR'nin aldığı tüm bandın (varsayılan 192 kHz) spektrumu (üstte) ve şelalesi (altta) vardır, CW dışında da: SDR zaten açık değilse panadapter için açılır.
+
+- üstteki ölçek gerçek frekanstadır, transverterlerle de (telsizin veya SDR'nin);
+- **turuncu çizgi** telsizin frekansıdır; farenin altında kesikli bir çizgi o noktanın frekansını gösterir;
+- bir sinyale **tıklama**: telsiz o frekansa gider (telsizin transverteriyle doğru ara frekansa);
+- **fare tekerleği**: şelalenin kontrastı (20 ile 100 dB arası);
+- **LO lock** açıkken telsiz alınan bandın içinde hareket ederken pencere sabit kalır; yalnızca frekans kenarlardan çıktığında kayar.
+
+Pencere kapatılınca SDR, CW için gerekmiyorsa kapanır.
+
+### Transverter
+
+**Impostazioni › Radio, keyer e audio… › Transverter** (Ayarlar › Telsiz, keyer ve ses… › Transverter) içinde:
+
+- **Sulla radio** (Telsizde): telsiz ara frekansta çalışır (ör. 28 MHz) ve transverter banda taşır (ör. 116 MHz osilatörle 144 MHz). Program gerçek frekansı gösterir, loglar ve cluster'a gönderir; frekansı değiştirdiğinizde (bandmap, çağrı işareti alanı, makrolar) telsize doğru ara frekans gider.
+- **SDR sulla IF della radio** (Telsizin ara frekansındaki SDR) (varsayılan olarak açık): telsizin transverterinin ara frekansına bağlı SDR aynı çıkarmayı yapar, RF − osilatör: 144,350 MHz ve 116 MHz osilatörle SDR 144,350'ye değil, 28,350 MHz'e gider.
+- **Sull'SDR** (SDR'de): kendi transverterinin arkasında alan bir SDR (yukarıdaki kutuya göre önceliklidir).
+- **Oscillatore sopra** (Osilatör üstte): gerçek frekansın osilatör eksi ara frekans olduğu transverterler için.
+
+### Beaconlar
+
+**Impostazioni › Radio, keyer e audio…** (Ayarlar › Telsiz, keyer ve ses…) içindeki **Beacon** kutusu (varsayılan olarak açık) beacon bölümlerinde yayını engeller: 144,400–144,500, 432,400–432,490 ve 1296,800–1296,994 MHz (gerçek frekans, transverterle de). Frekansı denetlemek için oraya gidip dinleyebilirsiniz; yayın yapmaya çalışırsanız (makrolar, CW, ses, TUNE) bir uyarı çıkar ve telsiz yayına geçmez.
+
 ### PTT ve gecikmeler
 
 | PTT | Nasıl |
@@ -694,9 +729,16 @@ Yarışmada RBN akışı dakikada yüzlerce spottur: sunucu tarafında filtreler
 
 ### Bandmap
 
-**Bandmap e cluster** (Bandmap ve cluster) paneli, mevcut bandın son 30 dakikadaki spotlarını (en fazla 120) frekans sırasına göre gösterir:
+**Bandmap e cluster** (Bandmap ve cluster) paneli, mevcut bandın son 30 dakikadaki spotlarını (en fazla 200) kendi frekanslarında, QARTest'teki gibi dikey bir cetvel üzerinde gösterir:
 
-- çarpanlar sarı, yeniler açık mavi, tekrarlar gri ve üstü çizili; durum her değişiklikte loga göre yeniden hesaplanır;
+- **solda cetvel**, frekanslarla; **cetvele tıklama**: telsiz o frekansa gider (farenin altındaki ipucu nereye gideceğini söyler);
+- **turuncu çizgi**: telsizin frekansı; bandmap onu izler;
+- **fare tekerleği**: bandı kaydırır; **Ctrl + tekerlek** veya başlıktaki **+ / −** düğmeleri: yakınlaştırma (seçim korunur);
+- yakın etiketler üst üste binmez: gerçek frekansı gösteren bir çizgiyle bir satır aşağı inerler;
+- **Ctrl+A**: bandmap'i gösterir veya gizler (büyük yerleşimde sütun kapanır ve log genişler);
+- **Impostazioni › Rete…** (Ayarlar › Ağ…) içinde, **Band map** bölümü: **sıra** (yukarıdan aşağıya artan veya azalan frekanslar) ve **boş alanlar**: kutu işaretliyse, bandın her spottan en az 500 Hz (CW, RTTY, dijital) veya 3,5 kHz (SSB, AM, FM) uzaktaki bölgeleri seçilen renkle boyanır (varsayılan saydam yeşil, #3338B000); iki değer de orada değiştirilir. Yalnızca alınan spotlardan hesaplanırlar: spotsuz bir alan havada mutlaka boş değildir;
+
+- renkler N1MM'deki gibi: en az iki farklı çarpan değerinde olanlar yeşil, bir çarpan değerinde olanlar kırmızı, yeniler açık mavi, tekrarlar gri ve üstü çizili; durum her değişiklikte loga göre yeniden hesaplanır;
 - yarışma dışındaki bantların spotları girmez; yarışma dışındaki modların spotları gösterilmez (mod, spotun bildirdiği moddur, yoksa frekanstan çıkarılır);
 - bir spota **tıklama**: N1MM gibi QSY, çağrı işareti alana ve S&P'ye geçiş;
 - **Ctrl+↑ / Ctrl+↓**: tekrarları atlayarak banttaki önceki veya sonraki spot.
@@ -917,6 +959,20 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | + | CT tarzı: F3 (TU) ve kaydet |
 | F1–F12 | CW/RTTY makroları veya sesli mesajlar |
 | Esc | odak nerede olursa olsun gönderimi durdurur (TUNE ve sesli mesaj kuyruğu da) |
+| Ctrl+F1 / Ctrl+F2 | yarışmanın modları arasında sonraki / önceki mod (QARTest gibi) |
+| Alt+F1 / Alt+F2 | yarışmanın bantları arasında sonraki / önceki bant |
+| Alt+F9 / Alt+F10 | CW hızı −2 / +2 WPM |
+| Ctrl+T | tune (yalnızca CW'de) |
+| Ctrl+Home / Ctrl+End | logun ilk / son QSO'su |
+| Alt+E | programdan çıkar |
+| Ctrl+A | bandmap / cluster'ı gösterir veya gizler |
+| Ctrl+B / Ctrl+Shift+B | rotoru istasyona çevirir / rotoru durdurur |
+| Alt+F3 | alandaki çağrı işareti (veya son QSO) için cluster'a spot |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: kendi çağrı işaretiniz mevcut frekansta (kuralların buna izin verdiğini kontrol edin) |
+| Alt+T | cluster'a komut |
+| Alt+N | devam eden QSO için not (logda kalır) |
+| Ctrl+Shift+S | seçili QSO'yu veya sonuncuyu düzenler (gönderilen sıra numarası) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | Punti (Puanlar) panelini öne getirir (rate, özet, bölgeler, çarpanlar) |
 | Alt+W | giriş satırını temizler |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | logdaki son değişikliği geri alır |
@@ -928,7 +984,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+L | rotor istasyona doğru |
 | Alt+Shift+L | rotor, uzun yol |
 | Del (logda) | seçili QSO'yu siler |
-| Ctrl+F1 | kısayol tuşları penceresi (ayrıca **Aiuto › Tasti rapidi**, Yardım › Kısayol tuşları) |
+| Alt+H | kısayol tuşları penceresi (ayrıca **Aiuto › Tasti rapidi**, Yardım › Kısayol tuşları) |
 
 | Fare | Nerede | Ne yapar |
 |---|---|---|

@@ -190,7 +190,7 @@ Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; groot
 
 **Telling.** Tabel per band met QSO's, punte en 'n kolom vir elke soort vermenigvuldiger, dan die totale, die telling, die formule, die duplikate, die rate oor die laaste 10 en 100 QSO's en die duur.
 
-**Bandmap en cluster.** Die spots van die huidige band uit die laaste 30 minute, in volgorde van frekwensie (hoofstuk 11).
+**Bandmap en cluster.** Die spots van die huidige band uit die laaste 30 minute, op 'n klikbare frekwensieliniaal (hoofstuk 11).
 
 **Kaart.** Drie aansigte, uit die paneel se aftrekkieslys: **Locatori (VHF)** (Lokators), **Zone CQ** (CQ-sones), **Zone ITU** (ITU-sones). Die beginaansig hang van die kompetisie af.
 
@@ -624,6 +624,41 @@ Vir Icom en Kenwood oor die netwerk tik jy die radio se IP-adres, poort (0 = sta
 
 > ⚠ Waarskuwing: Die netwerkklank moet nog getoets word: die formate is van wfview en open890 geneem. By die Kenwood weier die radio die verbinding as 'n ander program (ARCP-890) aan die radio gekoppel is.
 
+### SDRplay in CW-ontvangs en diversity
+
+Soos in NBMODES-IC8TEM kan 'n SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) die radio by CW-ontvangs bystaan. Die SDRplay-API is nodig, wat van die SDRplay-webwerf geïnstalleer word: dit is nie by YA-CONTEST ingesluit nie. Dit word aangeskakel in **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Instellings › Radio, keyer en klank… › SDRplay in CW-ontvangs), met die CW-dekodeerder aan.
+
+- Die SDR volg die frekwensie van die radio vanself. Sy middel lê 25 kHz langs die sein, sodat die steuring in die middel dit nie bedek nie.
+- **LO lock** (by verstek aan, soos die LO LOCK-knoppie van SDRuno): die middel (LO) van die SDR bly staan en net die kanaal skuif; dit hersentreer slegs wanneer die frekwensie die ontvangde band verlaat. Af: dit hersentreer ook wanneer die sein naby die middel kom.
+- Uit die IQ word die CW-kanaal verkry, met die filter so breed soos dié van die radio en op dieselfde toon (pitch).
+- **Diversity** aan: radio en SDR werk saam. Die program meet voortdurend die vertraging tussen die twee (klankkaart teenoor USB) en vergoed daarvoor; elke 10 ms luister die dekodeerder na die ontvanger met die beter sein, en skakel binne minder as 'n vyfde van 'n sekonde oor wanneer een van die twee wegdyn. In die CW-reël sien jy wie ontvang, die sein-tot-geraas-verhouding van albei en die vertraging.
+- Diversity af: die dekodeerder luister net na die SDR.
+
+> ℹ Nota: Diversity werk met die klank van die radio vanaf die klankkaart. Met netwerkradio's (LAN-klank) kan die SDR alleen gebruik word.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Instellings › SDRplay-panadapter…) maak 'n aparte venster oop (dit kan na 'n ander skerm geskuif word) met die spektrum (bo) en die waterval (onder) van die hele band wat die SDR ontvang (192 kHz by verstek), ook buite CW: as die SDR nog nie aan is nie, word dit vir die panadapter aangeskakel.
+
+- die skaal bo is in die ware frekwensie, ook met transverters (dié van die radio of van die SDR);
+- die **oranje lyn** is die frekwensie van die radio; onder die muis gee 'n stippellyn die frekwensie van daardie punt;
+- **klik** op 'n sein: die radio gaan na daardie frekwensie (met die radio se transverter, na die regte IF);
+- **muiswiel**: kontras van die waterval (bereik van 20 tot 100 dB);
+- met **LO lock** aan bly die venster stil terwyl die radio binne die ontvangde band beweeg; dit skuif net wanneer die frekwensie by die rande uitgaan.
+
+As die venster gesluit word, skakel die SDR af, tensy dit vir CW nodig is.
+
+### Transverter
+
+In **Impostazioni › Radio, keyer e audio… › Transverter** (Instellings › Radio, keyer en klank… › Transverter):
+
+- **Sulla radio** (Op die radio): die radio werk op die tussenfrekwensie (bv. 28 MHz) en die transverter bring dit na die band (bv. 144 MHz met 'n ossillator op 116 MHz). Die program wys, log en stuur die ware frekwensie na die cluster; wanneer jy frekwensie verander (bandmap, roepnaamveld, makro's) ontvang die radio die regte tussenfrekwensie.
+- **SDR sulla IF della radio** (SDR op die IF van die radio) (by verstek aan): die SDR wat aan die tussenfrekwensie van die radio se transverter gekoppel is, doen dieselfde aftrekking, RF − ossillator: met 144,350 MHz en 'n ossillator op 116 MHz gaan die SDR na 28,350 MHz, nie na 144,350 nie.
+- **Sull'SDR** (Op die SDR): 'n SDR wat agter sy eie transverter ontvang (het voorrang bo die blokkie hierbo).
+- **Oscillatore sopra** (Ossillator bo): vir transverters waar die ware frekwensie ossillator min IF is.
+
+### Bakens
+
+In **Impostazioni › Radio, keyer e audio…** (Instellings › Radio, keyer en klank…) blokkeer die blokkie **Beacon** (Baken) (by verstek aan) uitsending in die bakensegmente: 144,400–144,500, 432,400–432,490 en 1296,800–1296,994 MHz (ware frekwensie, ook met die transverter). Jy kan daarheen gaan luister om die frekwensie te toets; as jy probeer uitsaai (makro's, CW, stem, TUNE) verskyn 'n waarskuwing en die radio gaan nie oor na uitsending nie.
+
 ### PTT en vertragings
 
 | PTT | Hoe |
@@ -694,9 +729,16 @@ Tydens 'n kompetisie is die RBN-stroom honderde spots per minuut: liewer 'n naby
 
 ### Die bandmap
 
-Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huidige band uit die laaste 30 minute (hoogstens 120), in volgorde van frekwensie:
+Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huidige band uit die laaste 30 minute (hoogstens 200) op hul frekwensie, op 'n vertikale liniaal soos in QARTest:
 
-- in geel die vermenigvuldigers, in ligblou die nuwes, in grys deurgehaal die duplikate; die status word by elke verandering teen die logboek herbereken;
+- **liniaal links** met die frekwensies; **klik op die liniaal**: die radio gaan na daardie frekwensie (die wenk onder die muis sê waarheen);
+- **oranje lyn**: die frekwensie van die radio; die bandmap volg dit;
+- **muiswiel**: blaai deur die band; **Ctrl + muiswiel** of die knoppies **+ / −** in die titel: zoem (die keuse bly behou);
+- etikette naby mekaar oorvleuel nie: hulle skuif een reël af, met 'n strepie wat na die ware frekwensie wys;
+- **Ctrl+A**: wys of versteek die bandmap (in die groot uitleg sluit die kolom en word die logboek breër);
+- in **Impostazioni › Rete…** (Instellings › Netwerk…), afdeling **Band map**: die **volgorde** (frekwensies stygend of dalend van bo na onder) en die **vrye ruimtes**: as die blokkie aangevink is, word die dele van die band wat minstens 500 Hz (CW, RTTY, digitaal) of 3,5 kHz (SSB, AM, FM) van enige spot af is in die gekose kleur ingekleur (verstek deursigtige groen, #3338B000); albei waardes word daar verander. Hulle word slegs uit die ontvangde spots bereken: 'n ruimte sonder spots is nie noodwendig vry in die lug nie;
+
+- kleure soos in N1MM: in groen wie minstens twee verskillende vermenigvuldigers werd is, in rooi wie een werd is, in ligblou die nuwes, in grys deurgehaal die duplikate; die status word by elke verandering teen die logboek herbereken;
 - spots van bande buite die kompetisie kom nie in nie; spots van modusse buite die kompetisie word nie gewys nie (die modus is dié wat deur die spot verklaar word, anders word dit uit die frekwensie afgelei);
 - **klik** op 'n spot: QSY, roepsein in die veld en oorskakeling na S&P, soos N1MM;
 - **Ctrl+↑ / Ctrl+↓**: vorige of volgende spot op die band, met die duplikate oorgeslaan.
@@ -917,6 +959,20 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | + | CT-styl: F3 (TU) en log |
 | F1–F12 | CW-/RTTY-makro's of stemboodskappe |
 | Esc | stop die uitsending (ook TUNE en die tou van stemboodskappe), waar die fokus ook al is |
+| Ctrl+F1 / Ctrl+F2 | volgende / vorige modus onder dié van die kompetisie (soos QARTest) |
+| Alt+F1 / Alt+F2 | volgende / vorige band onder dié van die kompetisie |
+| Alt+F9 / Alt+F10 | CW-spoed −2 / +2 WPM |
+| Ctrl+T | tune (slegs in CW) |
+| Ctrl+Home / Ctrl+End | eerste / laaste QSO van die logboek |
+| Alt+E | sluit die program af |
+| Ctrl+A | wys of versteek die bandmap / cluster |
+| Ctrl+B / Ctrl+Shift+B | draai die rotor na die stasie / stop die rotor |
+| Alt+F3 | spot na die cluster van die roepnaam in die veld (of van die laaste QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: jou eie roepnaam op die huidige frekwensie (kontroleer dat die reëls dit toelaat) |
+| Alt+T | opdrag aan die cluster |
+| Alt+N | nota vir die huidige QSO (bly in die logboek) |
+| Ctrl+Shift+S | wysig die gekose QSO of die laaste een (gestuurde volgnommer) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | bring die paneel Punti (Punte) in sig (rate, opsomming, sones, vermenigvuldigers) |
 | Alt+W | maak die invoerreël skoon |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ontdoen die laaste wysiging aan die logboek |
@@ -928,7 +984,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Alt+L | rotor na die stasie |
 | Alt+Shift+L | rotor, lang pad |
 | Del (op die logboek) | skrap die gekose QSO |
-| Ctrl+F1 | venster met kortpadsleutels (ook **Aiuto › Tasti rapidi**, Hulp › Kortpadsleutels) |
+| Alt+H | venster met kortpadsleutels (ook **Aiuto › Tasti rapidi**, Hulp › Kortpadsleutels) |
 
 | Muis | Waar | Wat dit doen |
 |---|---|---|

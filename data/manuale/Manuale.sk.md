@@ -190,7 +190,7 @@ Písmo rozhrania platí naplno od ďalšieho spustenia; veľkosť a neproporcion
 
 **Punteggio (bodovanie).** Tabuľka po pásmach so spojeniami, bodmi a stĺpcom pre každý typ násobiča, potom súčty, skóre, vzorec, duplicitné spojenia, rate z posledných 10 a 100 spojení a trvanie.
 
-**Bandmap e cluster (mapa pásma a cluster).** Spoty z aktuálneho pásma za posledných 30 minút, zoradené podľa frekvencie (kapitola 11).
+**Bandmap e cluster (mapa pásma a cluster).** Spoty z aktuálneho pásma za posledných 30 minút, na klikateľnom frekvenčnom pravítku (kapitola 11).
 
 **Mappa (mapa).** Tri pohľady z rozbaľovacej ponuky panelu: **Locatori (VHF)** (lokátory, VKV), **Zone CQ** (zóny CQ), **Zone ITU** (zóny ITU). Východiskový pohľad závisí od pretekov.
 
@@ -624,6 +624,41 @@ Pri sieťových Icomoch a Kenwoodoch zadajte IP adresu, port (0 = štandardný: 
 
 > ⚠ Upozornenie: Zvuk cez sieť treba ešte vyskúšať: formáty sú prevzaté z wfview a open890. Ak je ku Kenwoodu pripojený iný program (ARCP-890), transceiver pripojenie odmietne.
 
+### SDRplay pri príjme CW a diversity
+
+Rovnako ako v NBMODES-IC8TEM môže prijímač SDRplay (RSP1A, RSPdx, RSPduo…) doplniť transceiver pri príjme CW. Je potrebné API SDRplay, ktoré sa inštaluje z webu SDRplay: nie je súčasťou YA-CONTEST. Zapína sa v **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Nastavenia › Transceiver, kľúčovač a zvuk… › SDRplay pri príjme CW), so zapnutým dekodérom CW.
+
+- SDR sleduje frekvenciu transceivera samo. Jeho stred leží 25 kHz vedľa signálu, aby ho rušenie v strede nezakrylo.
+- **LO lock** (predvolene zapnuté, ako tlačidlo LO LOCK v SDRuno): stred (LO) SDR zostáva na mieste a posúva sa len kanál; znova sa vystredí len vtedy, keď frekvencia opustí prijímané pásmo. Vypnuté: vystredí sa aj vtedy, keď sa signál priblíži k stredu.
+- Z IQ sa získa kanál CW, s filtrom rovnako širokým ako pri transceiveri a na rovnakom tóne (pitch).
+- **Diversity** zapnutá: transceiver a SDR pracujú spolu. Program priebežne meria oneskorenie medzi nimi (zvuková karta proti USB) a vyrovnáva ho; každých 10 ms dekodér počúva prijímač s lepším signálom a prepne za menej ako pätinu sekundy, keď jeden z nich zasiahne únik. V riadku CW vidno, ktorý prijíma, odstup signálu od šumu pri oboch a oneskorenie.
+- Diversity vypnutá: dekodér počúva len SDR.
+
+> ℹ Poznámka: Diversity pracuje so zvukom transceivera zo zvukovej karty. Pri sieťových transceiveroch (zvuk cez LAN) sa dá použiť samotné SDR.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Nastavenia › Panadapter SDRplay…) otvorí samostatné okno (dá sa presunúť na inú obrazovku) so spektrom (hore) a vodopádom (dole) celého pásma prijímaného SDR (predvolene 192 kHz), aj mimo CW: ak SDR ešte nebeží, zapne sa kvôli panadapteru.
+
+- stupnica hore je v skutočnej frekvencii, aj s transvertormi (transceivera alebo SDR);
+- **oranžová čiara** je frekvencia transceivera; pod myšou ukazuje prerušovaná čiara frekvenciu daného bodu;
+- **klik** na signál: transceiver prejde na tú frekvenciu (s transvertorom transceivera na správnu medzifrekvenciu);
+- **koliesko myši**: kontrast vodopádu (rozsah 20 až 100 dB);
+- so zapnutým **LO lock** okno stojí, kým sa transceiver pohybuje vnútri prijímaného pásma; posunie sa, až keď frekvencia opustí okraje.
+
+Po zatvorení okna sa SDR vypne, ak nie je potrebné pre CW.
+
+### Transvertor
+
+V **Impostazioni › Radio, keyer e audio… › Transverter** (Nastavenia › Transceiver, kľúčovač a zvuk… › Transvertor):
+
+- **Sulla radio** (Na transceiveri): transceiver pracuje na medzifrekvencii (napr. 28 MHz) a transvertor ju prevádza do pásma (napr. 144 MHz s oscilátorom 116 MHz). Program zobrazuje, zapisuje a posiela do clustera skutočnú frekvenciu; keď meníte frekvenciu (mapa pásma, pole značky, makrá), dostane transceiver správnu medzifrekvenciu.
+- **SDR sulla IF della radio** (SDR na medzifrekvencii transceivera) (predvolene zapnuté): SDR pripojené na medzifrekvenciu transvertora transceivera robí rovnaké odčítanie, RF − oscilátor: pri 144,350 MHz a oscilátore 116 MHz ide SDR na 28,350 MHz, nie na 144,350.
+- **Sull'SDR** (Na SDR): SDR, ktoré prijíma za vlastným transvertorom (má prednosť pred políčkom vyššie).
+- **Oscillatore sopra** (Oscilátor hore): pre transvertory, pri ktorých je skutočná frekvencia oscilátor mínus medzifrekvencia.
+
+### Majáky
+
+V **Impostazioni › Radio, keyer e audio…** (Nastavenia › Transceiver, kľúčovač a zvuk…) políčko **Beacon** (Maják) (predvolene zapnuté) blokuje vysielanie v úsekoch majákov: 144,400–144,500, 432,400–432,490 a 1296,800–1296,994 MHz (skutočná frekvencia, aj s transvertorom). Dá sa tam ísť počúvať a overiť si frekvenciu; pri pokuse vysielať (makrá, CW, hlas, TUNE) sa objaví upozornenie a transceiver neprejde na vysielanie.
+
 ### PTT a oneskorenia
 
 | PTT | Ako |
@@ -694,9 +729,16 @@ V pretekoch je tok RBN stovky spotov za minútu: lepší je blízky uzol s filtr
 
 ### Bandmapa
 
-Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálneho pásma za posledných 30 minút (najviac 120), zoradené podľa frekvencie:
+Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálneho pásma za posledných 30 minút (najviac 200) na ich frekvencii, na zvislom pravítku ako v QARTeste:
 
-- nažlto násobiče, svetlomodro nové, sivo a prečiarknuto duplicitné; stav sa prepočíta podľa denníka pri každej zmene;
+- **pravítko vľavo** s frekvenciami; **klik na pravítko**: transceiver prejde na tú frekvenciu (tip pod myšou ukazuje kam);
+- **oranžová čiara**: frekvencia transceivera; mapa pásma ju sleduje;
+- **koliesko myši**: posúva pásmo; **Ctrl + koliesko** alebo tlačidlá **+ / −** v titulku: zoom (voľba sa pamätá);
+- blízke popisy sa neprekrývajú: posunú sa o riadok nižšie, s čiarkou, ktorá ukazuje na skutočnú frekvenciu;
+- **Ctrl+A**: zobrazí alebo skryje mapu pásma (vo veľkom rozložení sa stĺpec zatvorí a denník sa rozšíri);
+- v **Impostazioni › Rete…** (Nastavenia › Sieť…), oddiel **Band map**: **poradie** (frekvencie vzostupne alebo zostupne zhora nadol) a **voľné miesta**: ak je políčko zaškrtnuté, časti pásma vzdialené od každého spotu aspoň 500 Hz (CW, RTTY, digitálne) alebo 3,5 kHz (SSB, AM, FM) sa zafarbia zvolenou farbou (predvolená priehľadná zelená, #3338B000); obe hodnoty sa menia tam. Počítajú sa len z prijatých spotov: miesto bez spotov nemusí byť na pásme naozaj voľné;
+
+- farby ako v N1MM: nazeleno tí, ktorí majú hodnotu aspoň dvoch rôznych násobičov, načerveno tí, ktorí majú hodnotu jedného, svetlomodro nové, sivo a prečiarknuto duplicitné; stav sa prepočíta podľa denníka pri každej zmene;
 - spoty z pásiem mimo pretekov sa neprijímajú; spoty druhov prevádzky mimo pretekov sa nezobrazujú (druh prevádzky je ten uvedený v spote, inak sa odvodí z frekvencie);
 - **kliknutie** na spot: QSY, značka do poľa a prepnutie do S&P, ako v N1MM;
 - **Ctrl+↑ / Ctrl+↓**: predchádzajúci alebo ďalší spot na pásme, duplicitné sa preskočia.
@@ -917,6 +959,20 @@ Sekcie **Macro CW** (Makrá CW) a **Macro RTTY** (Makrá RTTY) (každá 12 riadk
 | + | štýl CT: F3 (TU) a uloží |
 | F1–F12 | makrá CW/RTTY alebo hlasové správy |
 | Esc | zastaví vysielanie (aj TUNE a front hlasových správ), nech je fokus kdekoľvek |
+| Ctrl+F1 / Ctrl+F2 | ďalší / predchádzajúci druh prevádzky z tých v pretekoch (ako QARTest) |
+| Alt+F1 / Alt+F2 | ďalšie / predchádzajúce pásmo z tých v pretekoch |
+| Alt+F9 / Alt+F10 | rýchlosť CW −2 / +2 WPM |
+| Ctrl+T | tune (len v CW) |
+| Ctrl+Home / Ctrl+End | prvé / posledné QSO v denníku |
+| Alt+E | ukončí program |
+| Ctrl+A | zobrazí alebo skryje mapu pásma / cluster |
+| Ctrl+B / Ctrl+Shift+B | natočí rotátor k stanici / zastaví rotátor |
+| Alt+F3 | spot do clustera pre značku v poli (alebo pre posledné QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: vlastná značka na aktuálnej frekvencii (overte, či to podmienky dovoľujú) |
+| Alt+T | príkaz pre cluster |
+| Alt+N | poznámka k prebiehajúcemu QSO (zostane v denníku) |
+| Ctrl+Shift+S | upraví vybrané alebo posledné QSO (odoslané poradové číslo) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | prenesie do popredia panel Punti (body) (rate, súhrn, zóny, násobiče) |
 | Alt+W | vymaže riadok zadávania |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | vráti poslednú zmenu denníka |
@@ -928,7 +984,7 @@ Sekcie **Macro CW** (Makrá CW) a **Macro RTTY** (Makrá RTTY) (každá 12 riadk
 | Alt+L | rotátor na stanicu |
 | Alt+Shift+L | rotátor, dlhá cesta |
 | Delete (v denníku) | zmaže vybrané spojenie |
-| Ctrl+F1 | okno klávesových skratiek (aj **Aiuto › Tasti rapidi**, Pomocník › Klávesové skratky) |
+| Alt+H | okno klávesových skratiek (aj **Aiuto › Tasti rapidi**, Pomocník › Klávesové skratky) |
 
 | Myš | Kde | Čo robí |
 |---|---|---|

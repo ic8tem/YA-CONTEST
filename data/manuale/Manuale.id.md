@@ -190,7 +190,7 @@ Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar t
 
 **Skor.** Tabel per band dengan QSO, poin, dan satu kolom untuk tiap jenis multiplier, lalu total, skor, rumus, dupe, rate dari 10 dan 100 QSO terakhir, serta durasi.
 
-**Bandmap dan cluster.** Spot band saat ini dari 30 menit terakhir, diurutkan menurut frekuensi (bab 11).
+**Bandmap dan cluster.** Spot band saat ini dari 30 menit terakhir, pada penggaris frekuensi yang dapat diklik (bab 11).
 
 **Peta.** Tiga tampilan, dari menu tarik-turun panel: **Locatori (VHF)** (Lokator), **Zone CQ** (Zona CQ), **Zone ITU** (Zona ITU). Tampilan awal bergantung pada kontes.
 
@@ -624,6 +624,41 @@ Untuk Icom dan Kenwood lewat jaringan, isi alamat IP, port (0 = standar: Icom 50
 
 > ⚠ Perhatian: Audio lewat jaringan masih perlu diuji: formatnya diambil dari wfview dan open890. Pada Kenwood, jika program lain (ARCP-890) terhubung ke radio, radio menolak koneksi.
 
+### SDRplay pada penerimaan CW dan diversity
+
+Seperti di NBMODES-IC8TEM, penerima SDRplay (RSP1A, RSPdx, RSPduo…) dapat mendampingi radio dalam penerimaan CW. Diperlukan API SDRplay, yang dipasang dari situs SDRplay: tidak disertakan dalam YA-CONTEST. Diaktifkan di **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Pengaturan › Radio, keyer, dan audio… › SDRplay pada penerimaan CW), dengan dekoder CW menyala.
+
+- SDR mengikuti frekuensi radio dengan sendirinya. Pusatnya berada 25 kHz di samping sinyal, agar gangguan di pusat tidak menutupinya.
+- **LO lock** (bawaan aktif, seperti tombol LO LOCK di SDRuno): pusat (LO) SDR tetap diam dan hanya kanal yang bergeser; dipusatkan ulang hanya saat frekuensi keluar dari band yang diterima. Nonaktif: dipusatkan ulang juga saat sinyal mendekati pusat.
+- Dari IQ diperoleh kanal CW, dengan filter selebar filter radio dan pada nada yang sama (pitch).
+- **Diversity** aktif: radio dan SDR bekerja bersama. Program terus mengukur penundaan di antara keduanya (kartu suara versus USB) dan mengompensasinya; setiap 10 ms dekoder mendengarkan penerima dengan sinyal yang lebih baik, dan berpindah dalam kurang dari seperlima detik ketika salah satunya mengalami fading. Di baris CW terlihat siapa yang sedang menerima, rasio sinyal/derau keduanya, dan penundaannya.
+- Diversity nonaktif: dekoder hanya mendengarkan SDR.
+
+> ℹ Catatan: Diversity bekerja dengan audio radio dari kartu suara. Dengan radio jaringan (audio LAN) SDR dapat dipakai sendiri.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Pengaturan › Panadapter SDRplay…) membuka jendela terpisah (dapat dipindah ke layar lain) dengan spektrum (atas) dan waterfall (bawah) dari seluruh band yang diterima SDR (bawaan 192 kHz), juga di luar CW: jika SDR belum menyala, ia dinyalakan untuk panadapter.
+
+- skala di atas dalam frekuensi sebenarnya, juga dengan transverter (milik radio atau milik SDR);
+- **garis oranye** adalah frekuensi radio; di bawah mouse sebuah garis putus-putus menunjukkan frekuensi titik itu;
+- **klik** pada sinyal: radio pindah ke frekuensi itu (dengan transverter radio, ke IF yang benar);
+- **roda mouse**: kontras waterfall (rentang 20 sampai 100 dB);
+- dengan **LO lock** aktif jendela tetap diam selama radio bergerak di dalam band yang diterima; jendela hanya bergeser ketika frekuensi keluar dari tepinya.
+
+Saat jendela ditutup SDR dimatikan, jika tidak diperlukan untuk CW.
+
+### Transverter
+
+Di **Impostazioni › Radio, keyer e audio… › Transverter** (Pengaturan › Radio, keyer, dan audio… › Transverter):
+
+- **Sulla radio** (Di radio): radio bekerja pada frekuensi antara (mis. 28 MHz) dan transverter membawanya ke band (mis. 144 MHz dengan osilator 116 MHz). Program menampilkan, mencatat, dan mengirim ke cluster frekuensi yang sebenarnya; saat Anda mengganti frekuensi (bandmap, kolom callsign, makro) radio menerima frekuensi antara yang benar.
+- **SDR sulla IF della radio** (SDR pada IF radio) (bawaan aktif): SDR yang tersambung pada frekuensi antara transverter radio melakukan pengurangan yang sama, RF − osilator: dengan 144,350 MHz dan osilator 116 MHz SDR pergi ke 28,350 MHz, bukan ke 144,350.
+- **Sull'SDR** (Di SDR): SDR yang menerima di belakang transverternya sendiri (didahulukan atas kotak di atas).
+- **Oscillatore sopra** (Osilator di atas): untuk transverter yang frekuensi sebenarnya adalah osilator dikurangi IF.
+
+### Beacon
+
+Di **Impostazioni › Radio, keyer e audio…** (Pengaturan › Radio, keyer, dan audio…) kotak **Beacon** (bawaan aktif) memblokir pemancaran di segmen beacon: 144,400–144,500, 432,400–432,490 dan 1296,800–1296,994 MHz (frekuensi sebenarnya, juga dengan transverter). Anda boleh ke sana untuk mendengarkan guna menguji frekuensi; jika Anda mencoba memancar (makro, CW, suara, TUNE) muncul peringatan dan radio tidak masuk ke pemancaran.
+
 ### PTT dan tunda
 
 | PTT | Cara |
@@ -694,9 +729,16 @@ Selama kontes, aliran RBN mencapai ratusan spot per menit: lebih baik node terde
 
 ### Bandmap
 
-Panel **Bandmap e cluster** (Bandmap dan cluster) menampilkan spot band saat ini dari 30 menit terakhir (paling banyak 120), diurutkan menurut frekuensi:
+Panel **Bandmap e cluster** (Bandmap dan cluster) menampilkan spot band saat ini dari 30 menit terakhir (paling banyak 200) pada frekuensinya, di atas penggaris vertikal seperti di QARTest:
 
-- multiplier kuning, baru biru muda, dupe abu-abu dicoret; status dihitung ulang dari log pada setiap perubahan;
+- **penggaris di kiri** dengan frekuensi; **klik pada penggaris**: radio pindah ke frekuensi itu (tooltip di bawah mouse menunjukkan ke mana);
+- **garis oranye**: frekuensi radio; bandmap mengikutinya;
+- **roda mouse**: menggulir band; **Ctrl + roda** atau tombol **+ / −** di judul: zoom (pilihan disimpan);
+- label yang berdekatan tidak saling menimpa: turun satu baris, dengan garis kecil yang menunjuk ke frekuensi sebenarnya;
+- **Ctrl+A**: menampilkan atau menyembunyikan bandmap (pada tata letak besar kolomnya tertutup dan log melebar);
+- di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Band map**: **urutan** (frekuensi naik atau turun dari atas ke bawah) dan **ruang kosong**: jika kotak dicentang, bagian band yang berjarak setidaknya 500 Hz (CW, RTTY, digital) atau 3,5 kHz (SSB, AM, FM) dari setiap spot diwarnai dengan warna yang dipilih (bawaan hijau transparan, #3338B000); kedua nilai diubah di sana. Dihitung hanya dari spot yang diterima: ruang tanpa spot belum tentu kosong di udara;
+
+- warna seperti di N1MM: hijau untuk yang bernilai setidaknya dua multiplier berbeda, merah untuk yang bernilai satu, biru muda untuk yang baru, abu-abu dicoret untuk dupe; status dihitung ulang dari log pada setiap perubahan;
 - spot dari band di luar kontes tidak masuk; spot dari mode di luar kontes tidak ditampilkan (mode adalah yang dinyatakan spot, jika tidak ditebak dari frekuensi);
 - **klik** pada spot: QSY, callsign masuk ke kolom, dan pindah ke S&P, seperti N1MM;
 - **Ctrl+Up / Ctrl+Down**: spot sebelumnya atau berikutnya di band, melewati dupe.
@@ -917,6 +959,20 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | + | gaya CT: F3 (TU) dan mencatat |
 | F1–F12 | makro CW/RTTY atau pesan suara |
 | Esc | menghentikan pemancaran (juga TUNE dan antrean pesan suara), di mana pun fokus berada |
+| Ctrl+F1 / Ctrl+F2 | mode berikutnya / sebelumnya di antara mode kontes (seperti QARTest) |
+| Alt+F1 / Alt+F2 | band berikutnya / sebelumnya di antara band kontes |
+| Alt+F9 / Alt+F10 | kecepatan CW −2 / +2 WPM |
+| Ctrl+T | tune (hanya di CW) |
+| Ctrl+Home / Ctrl+End | QSO pertama / terakhir di log |
+| Alt+E | keluar dari program |
+| Ctrl+A | menampilkan atau menyembunyikan bandmap / cluster |
+| Ctrl+B / Ctrl+Shift+B | memutar rotator ke arah stasiun / menghentikan rotator |
+| Alt+F3 | spot ke cluster untuk callsign di kolom (atau QSO terakhir) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: callsign sendiri di frekuensi saat ini (periksa apakah peraturan mengizinkannya) |
+| Alt+T | perintah ke cluster |
+| Alt+N | catatan untuk QSO yang sedang berlangsung (tetap di log) |
+| Ctrl+Shift+S | mengedit QSO yang dipilih atau yang terakhir (nomor urut terkirim) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | menampilkan panel Punti (Poin) (rate, ringkasan, zona, multiplier) |
 | Alt+W | mengosongkan baris input |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | membatalkan perubahan terakhir pada log |
@@ -928,7 +984,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Alt+L | rotator ke arah stasiun |
 | Alt+Shift+L | rotator, long path |
 | Del (pada log) | menghapus QSO yang dipilih |
-| Ctrl+F1 | jendela tombol pintas (juga **Aiuto › Tasti rapidi** = Bantuan › Tombol pintas) |
+| Alt+H | jendela tombol pintas (juga **Aiuto › Tasti rapidi** = Bantuan › Tombol pintas) |
 
 | Mouse | Di mana | Fungsi |
 |---|---|---|

@@ -190,7 +190,7 @@ Saskarnes fonts pilnībā stājas spēkā no nākamās palaišanas; izmērs un f
 
 **Punteggio** (Rezultāts). Tabula pa diapazoniem ar QSO, punktiem un kolonnu katram reizinātāja veidam, tālāk kopsummas, rezultāts, formula, atkārtotie, temps pēdējiem 10 un 100 QSO un ilgums.
 
-**Bandmap e cluster** (Bandmap un klasteris). Pašreizējā diapazona pēdējo 30 minūšu spoti, sakārtoti pēc frekvences (11. nodaļa).
+**Bandmap e cluster** (Bandmap un klasteris). Pašreizējā diapazona pēdējo 30 minūšu spoti, uz klikšķināma frekvenču lineāla (11. nodaļa).
 
 **Mappa** (Karte). Trīs skati, izvēlami paneļa nolaižamajā izvēlnē: **Locatori (VHF)** (Lokatori), **Zone CQ** (CQ zonas), **Zone ITU** (ITU zonas). Sākotnējais skats ir atkarīgs no sacensībām.
 
@@ -624,6 +624,41 @@ Tīkla Icom un Kenwood raiduztvērējiem ierakstiet IP adresi, portu (0 = standa
 
 > ⚠ Uzmanību: Audio tīklā vēl jāizmēģina: formāti ņemti no wfview un open890. Ar Kenwood, ja raiduztvērējam pieslēgta cita programma (ARCP-890), raiduztvērējs savienojumu noraida.
 
+### SDRplay CW uztveršanā un diversity
+
+Kā NBMODES-IC8TEM, SDRplay uztvērējs (RSP1A, RSPdx, RSPduo…) var palīdzēt raiduztvērējam CW uztveršanā. Vajadzīgs SDRplay API, ko instalē no SDRplay vietnes: tas nav iekļauts YA-CONTEST. To ieslēdz **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Iestatījumi › Raiduztvērējs, manipulators un audio… › SDRplay CW uztveršanā), ar ieslēgtu CW dekoderi.
+
+- SDR pats seko raiduztvērēja frekvencei. Tā centrs atrodas 25 kHz blakus signālam, lai traucējums centrā to neaizsegtu.
+- **LO lock** (pēc noklusējuma ieslēgts, kā SDRuno poga LO LOCK): SDR centrs (LO) paliek uz vietas un pārvietojas tikai kanāls; no jauna centrē tikai tad, kad frekvence iziet no uztveramās joslas. Izslēgts: no jauna centrē arī tad, kad signāls tuvojas centram.
+- No IQ iegūst CW kanālu, ar filtru tikpat platu kā raiduztvērējam un tajā pašā tonī (pitch).
+- **Diversity** ieslēgta: raiduztvērējs un SDR strādā kopā. Programma nepārtraukti mēra aizturi starp abiem (skaņas karte pret USB) un to kompensē; ik pēc 10 ms dekoderis klausās uztvērēju ar labāko signālu un pārslēdzas ātrāk nekā piektdaļā sekundes, kad viens no abiem izbalē (fading). CW rindā redzams, kurš uztver, abu signāla un trokšņa attiecība un aizture.
+- Diversity izslēgta: dekoderis klausās tikai SDR.
+
+> ℹ Piezīme: Diversity strādā ar raiduztvērēja audio no skaņas kartes. Ar tīkla raiduztvērējiem (LAN audio) SDR var izmantot vienu pašu.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Iestatījumi › SDRplay panadapters…) atver atsevišķu logu (to var pārvietot uz citu ekrānu) ar visas SDR uztvertās joslas (pēc noklusējuma 192 kHz) spektru (augšā) un ūdenskritumu (apakšā), arī ārpus CW: ja SDR vēl nav ieslēgts, tas tiek ieslēgts panadapteram.
+
+- skala augšā ir patiesajā frekvencē, arī ar transverteriem (raiduztvērēja vai SDR);
+- **oranžā līnija** ir raiduztvērēja frekvence; zem peles raustīta līnija rāda šī punkta frekvenci;
+- **klikšķis** uz signāla: raiduztvērējs pāriet uz šo frekvenci (ar raiduztvērēja transverteru – uz pareizo starpfrekvenci);
+- **peles ritenītis**: ūdenskrituma kontrasts (diapazons no 20 līdz 100 dB);
+- ar ieslēgtu **LO lock** logs paliek uz vietas, kamēr raiduztvērējs pārvietojas uztvertās joslas iekšienē; tas pārvietojas tikai tad, kad frekvence iziet ārpus malām.
+
+Aizverot logu, SDR izslēdzas, ja tas nav vajadzīgs CW.
+
+### Transverters
+
+**Impostazioni › Radio, keyer e audio… › Transverter** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Transverters):
+
+- **Sulla radio** (Uz raiduztvērēja): raiduztvērējs strādā starpfrekvencē (piem., 28 MHz), un transverters pārnes uz diapazonu (piem., 144 MHz ar oscilatoru 116 MHz). Programma rāda, reģistrē un sūta uz klasteri patieso frekvenci; kad maināt frekvenci (bandmap, izsaukuma signāla lauks, makro), raiduztvērējs saņem pareizo starpfrekvenci.
+- **SDR sulla IF della radio** (SDR uz raiduztvērēja starpfrekvences) (pēc noklusējuma ieslēgts): SDR, kas pieslēgts raiduztvērēja transvertera starpfrekvencei, veic to pašu atņemšanu, RF − oscilators: ar 144,350 MHz un oscilatoru 116 MHz SDR pāriet uz 28,350 MHz, nevis uz 144,350.
+- **Sull'SDR** (Uz SDR): SDR, kas uztver aiz sava transvertera (tam ir priekšroka pār rūtiņu augstāk).
+- **Oscillatore sopra** (Oscilators augšā): transverteriem, kuros patiesā frekvence ir oscilators mīnus starpfrekvence.
+
+### Bākas (beacons)
+
+**Impostazioni › Radio, keyer e audio…** (Iestatījumi › Raiduztvērējs, manipulators un audio…) rūtiņa **Beacon** (Bāka) (pēc noklusējuma ieslēgta) bloķē raidīšanu bāku segmentos: 144,400–144,500, 432,400–432,490 un 1296,800–1296,994 MHz (patiesā frekvence, arī ar transverteru). Tur var aiziet paklausīties, lai pārbaudītu frekvenci; ja mēģināt raidīt (makro, CW, balss, TUNE), parādās brīdinājums un raiduztvērējs nepāriet uz raidīšanu.
+
 ### PTT un aiztures
 
 | PTT | Kā |
@@ -694,9 +729,16 @@ Sacensību laikā RBN plūsma ir simtiem spotu minūtē: labāk tuvs mezgls ar f
 
 ### Bandmap
 
-Panelis **Bandmap e cluster** (Bandmap un klasteris) rāda pašreizējā diapazona pēdējo 30 minūšu spotus (ne vairāk kā 120), sakārtotus pēc frekvences:
+Panelis **Bandmap e cluster** (Bandmap un klasteris) rāda pašreizējā diapazona pēdējo 30 minūšu spotus (ne vairāk kā 200) to frekvencē, uz vertikāla lineāla kā QARTest:
 
-- reizinātāji dzeltenā, jaunie gaiši zilā, atkārtotie pelēkā pārsvītroti; statuss tiek pārrēķināts pēc žurnāla pie katras izmaiņas;
+- **lineāls kreisajā pusē** ar frekvencēm; **klikšķis uz lineāla**: raiduztvērējs pāriet uz šo frekvenci (padoms zem peles rāda, uz kurieni);
+- **oranža līnija**: raiduztvērēja frekvence; bandmap tai seko;
+- **peles ritenītis**: ritina diapazonu; **Ctrl + ritenītis** vai pogas **+ / −** virsrakstā: tālummaiņa (izvēle saglabājas);
+- tuvas etiķetes nepārklājas: tās nolaižas par vienu rindu zemāk, ar svītriņu, kas norāda uz patieso frekvenci;
+- **Ctrl+A**: parāda vai paslēpj bandmap (lielajā izkārtojumā kolonna aizveras un žurnāls kļūst platāks);
+- **Impostazioni › Rete…** (Iestatījumi › Tīkls…), sadaļā **Band map**: **secība** (frekvences augošā vai dilstošā secībā no augšas uz leju) un **brīvās vietas**: ja rūtiņa ir atzīmēta, diapazona daļas, kas no jebkura spota ir vismaz 500 Hz (CW, RTTY, digitālie) vai 3,5 kHz (SSB, AM, FM) attālumā, tiek iekrāsotas izvēlētajā krāsā (pēc noklusējuma caurspīdīgi zaļā, #3338B000); abas vērtības maina tur. Tās aprēķina tikai no saņemtajiem spotiem: vieta bez spotiem ēterā ne vienmēr ir brīva;
+
+- krāsas kā N1MM: zaļā tie, kas ir vērti vismaz divus dažādus reizinātājus, sarkanā tie, kas ir vērti vienu, gaiši zilā jaunie, pelēkā pārsvītroti atkārtotie; statuss tiek pārrēķināts pēc žurnāla pie katras izmaiņas;
 - spoti no diapazoniem ārpus sacensībām netiek pieņemti; spoti režīmos ārpus sacensībām netiek rādīti (režīms ir tas, ko norāda spots, citādi to nosaka pēc frekvences);
 - **klikšķis** uz spota: QSY, izsaukuma signāls laukā un pārslēgšana uz S&P, kā N1MM;
 - **Ctrl+↑ / Ctrl+↓**: iepriekšējais vai nākamais spots diapazonā, izlaižot atkārtotos.
@@ -917,6 +959,20 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | + | CT stils: F3 (TU) un ierakstīt |
 | F1–F12 | CW/RTTY makro vai balss ziņojumi |
 | Esc | aptur raidīšanu (arī TUNE un balss ziņojumu rindu), neatkarīgi no fokusa |
+| Ctrl+F1 / Ctrl+F2 | nākamais / iepriekšējais režīms no sacensību režīmiem (kā QARTest) |
+| Alt+F1 / Alt+F2 | nākamais / iepriekšējais diapazons no sacensību diapazoniem |
+| Alt+F9 / Alt+F10 | CW ātrums −2 / +2 WPM |
+| Ctrl+T | tune (tikai CW) |
+| Ctrl+Home / Ctrl+End | pirmais / pēdējais žurnāla QSO |
+| Alt+E | iziet no programmas |
+| Ctrl+A | parāda vai paslēpj bandmap / klasteri |
+| Ctrl+B / Ctrl+Shift+B | pagriež rotatoru pret staciju / aptur rotatoru |
+| Alt+F3 | spots klasterim par laukā esošo izsaukuma signālu (vai pēdējā QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: savs izsaukuma signāls pašreizējā frekvencē (pārbaudiet, vai nolikums to atļauj) |
+| Alt+T | komanda klasterim |
+| Alt+N | piezīme notiekošajam QSO (paliek žurnālā) |
+| Ctrl+Shift+S | rediģē izvēlēto vai pēdējo QSO (nosūtītais kārtas numurs) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | parāda paneli Punti (Punkti) (rate, kopsavilkums, zonas, reizinātāji) |
 | Alt+W | notīra ievades rindu |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atsauc pēdējo žurnāla izmaiņu |
@@ -928,7 +984,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Alt+L | rotators uz staciju |
 | Alt+Shift+L | rotators, garais ceļš |
 | Del (žurnālā) | dzēš atlasīto QSO |
-| Ctrl+F1 | īsinājumtaustiņu logs (arī **Aiuto › Tasti rapidi**, Palīdzība › Īsinājumtaustiņi) |
+| Alt+H | īsinājumtaustiņu logs (arī **Aiuto › Tasti rapidi**, Palīdzība › Īsinājumtaustiņi) |
 
 | Pele | Kur | Ko dara |
 |---|---|---|

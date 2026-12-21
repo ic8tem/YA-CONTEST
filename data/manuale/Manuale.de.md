@@ -190,7 +190,7 @@ Die Oberflächenschrift wirkt vollständig ab dem nächsten Start; Größe und S
 
 **Punteggio (Punktzahl).** Tabelle pro Band mit QSOs, Punkten und einer Spalte für jeden Multiplikatortyp, dann die Summen, die Punktzahl, die Formel, die Doppel, die Rate über die letzten 10 und 100 QSOs und die Dauer.
 
-**Bandmap e cluster (Bandmap und Cluster).** Die Spots des aktuellen Bands aus den letzten 30 Minuten, nach Frequenz sortiert (Kapitel 11).
+**Bandmap e cluster (Bandmap und Cluster).** Die Spots des aktuellen Bands aus den letzten 30 Minuten, auf einem anklickbaren Frequenzlineal (Kapitel 11).
 
 **Mappa (Karte).** Drei Ansichten, über das Auswahlmenü des Bereichs: **Locatori (VHF)** (Locatoren (UKW)), **Zone CQ** (CQ-Zonen), **Zone ITU** (ITU-Zonen). Die Startansicht hängt vom Contest ab.
 
@@ -624,6 +624,41 @@ Für Icom und Kenwood im Netzwerk geben Sie IP-Adresse, Port (0 = Standard: Icom
 
 > ⚠ Achtung: Das Netzwerk-Audio ist noch zu erproben: Die Formate stammen aus wfview und open890. Beim Kenwood weist das Funkgerät die Verbindung ab, wenn ein anderes Programm (ARCP-890) mit ihm verbunden ist.
 
+### SDRplay beim CW-Empfang und Diversity
+
+Wie in NBMODES-IC8TEM kann ein SDRplay-Empfänger (RSP1A, RSPdx, RSPduo…) das Funkgerät beim CW-Empfang unterstützen. Dazu wird die SDRplay-API benötigt, die von der SDRplay-Website installiert wird: sie ist nicht in YA-CONTEST enthalten. Eingeschaltet wird er unter **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Einstellungen › Funkgerät, Keyer und Audio… › SDRplay beim CW-Empfang), bei eingeschaltetem CW-Decoder.
+
+- Das SDR folgt der Frequenz des Funkgeräts von selbst. Seine Mitte liegt 25 kHz neben dem Signal, damit die Störung in der Mitte es nicht überdeckt.
+- **LO lock** (standardmäßig an, wie die Schaltfläche LO LOCK in SDRuno): die Mitte (LO) des SDR bleibt stehen und nur der Kanal verschiebt sich; neu zentriert wird nur, wenn die Frequenz das empfangene Band verlässt. Aus: es wird auch neu zentriert, wenn sich das Signal der Mitte nähert.
+- Aus den IQ-Daten wird der CW-Kanal gewonnen, mit einem Filter so breit wie das des Funkgeräts und auf demselben Ton (Pitch).
+- **Diversity** an: Funkgerät und SDR arbeiten zusammen. Das Programm misst laufend die Verzögerung zwischen beiden (Soundkarte gegen USB) und gleicht sie aus; alle 10 ms hört der Decoder auf den Empfänger mit dem besseren Signal und wechselt in weniger als einer Fünftelsekunde, wenn einer der beiden in ein Fading gerät. In der CW-Zeile sieht man, wer gerade empfängt, den Signal-Rausch-Abstand beider und die Verzögerung.
+- Diversity aus: der Decoder hört nur auf das SDR.
+
+> ℹ Hinweis: Diversity arbeitet mit dem Audio des Funkgeräts über die Soundkarte. Bei Funkgeräten im Netzwerk (LAN-Audio) kann das SDR allein verwendet werden.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Einstellungen › Panadapter SDRplay…) öffnet ein eigenes Fenster (es lässt sich auf einen anderen Bildschirm verschieben) mit dem Spektrum (oben) und dem Wasserfall (unten) des gesamten vom SDR empfangenen Bereichs (standardmäßig 192 kHz), auch außerhalb von CW: ist das SDR noch nicht eingeschaltet, wird es für den Panadapter eingeschaltet.
+
+- die Skala oben zeigt die wahre Frequenz, auch mit Transvertern (dem des Funkgeräts oder dem des SDR);
+- die **orange Linie** ist die Frequenz des Funkgeräts; unter der Maus zeigt eine gestrichelte Linie die Frequenz dieser Stelle;
+- **Klick** auf ein Signal: das Funkgerät geht auf diese Frequenz (mit dem Transverter des Funkgeräts auf die richtige ZF);
+- **Mausrad**: Kontrast des Wasserfalls (Bereich von 20 bis 100 dB);
+- bei eingeschaltetem **LO lock** bleibt das Fenster stehen, während sich das Funkgerät innerhalb des empfangenen Bereichs bewegt; es verschiebt sich erst, wenn die Frequenz die Ränder verlässt.
+
+Beim Schließen des Fensters wird das SDR ausgeschaltet, sofern es nicht für CW gebraucht wird.
+
+### Transverter
+
+Unter **Impostazioni › Radio, keyer e audio… › Transverter** (Einstellungen › Funkgerät, Keyer und Audio… › Transverter):
+
+- **Sulla radio** (Am Funkgerät): das Funkgerät arbeitet auf der Zwischenfrequenz (z. B. 28 MHz) und der Transverter setzt ins Band um (z. B. 144 MHz mit Oszillator auf 116 MHz). Das Programm zeigt, loggt und meldet an den Cluster die wahre Frequenz; wenn Sie die Frequenz wechseln (Bandmap, Rufzeichenfeld, Makros), erhält das Funkgerät die richtige Zwischenfrequenz.
+- **SDR sulla IF della radio** (SDR auf der ZF des Funkgeräts) (standardmäßig an): das an der Zwischenfrequenz des Transverters des Funkgeräts angeschlossene SDR rechnet ebenso, HF − Oszillator: bei 144,350 MHz und Oszillator 116 MHz geht das SDR auf 28,350 MHz, nicht auf 144,350.
+- **Sull'SDR** (Am SDR): ein SDR, das hinter einem eigenen Transverter empfängt (hat Vorrang vor dem Kästchen darüber).
+- **Oscillatore sopra** (Oszillator oberhalb): für Transverter, bei denen die wahre Frequenz Oszillator minus ZF ist.
+
+### Baken
+
+Unter **Impostazioni › Radio, keyer e audio…** (Einstellungen › Funkgerät, Keyer und Audio…) sperrt das Kästchen **Beacon** (Bake) (standardmäßig an) das Senden in den Bakensegmenten: 144,400–144,500, 432,400–432,490 und 1296,800–1296,994 MHz (wahre Frequenz, auch mit Transverter). Man kann dort zuhören, um die Frequenz zu überprüfen; versucht man zu senden (Makros, CW, Sprache, TUNE), erscheint ein Hinweis und das Funkgerät geht nicht auf Sendung.
+
 ### PTT und Verzögerungen
 
 | PTT | Wie |
@@ -694,9 +729,16 @@ Im Contest umfasst der RBN-Strom Hunderte von Spots pro Minute: besser ein naher
 
 ### Die Bandmap
 
-Der Bereich **Bandmap e cluster** (Bandmap und Cluster) zeigt die Spots des aktuellen Bands aus den letzten 30 Minuten (höchstens 120), nach Frequenz sortiert:
+Der Bereich **Bandmap e cluster** (Bandmap und Cluster) zeigt die Spots des aktuellen Bands aus den letzten 30 Minuten (höchstens 200) auf ihrer Frequenz, auf einem senkrechten Lineal wie in QARTest:
 
-- Multiplikatoren gelb, neue hellblau, Doppel grau und durchgestrichen; der Status wird bei jeder Änderung anhand des Logs neu berechnet;
+- **Lineal links** mit den Frequenzen; **Klick auf das Lineal**: das Funkgerät geht auf diese Frequenz (der Tooltip unter der Maus zeigt, wohin);
+- **orange Linie**: die Frequenz des Funkgeräts; die Bandmap folgt ihr;
+- **Mausrad**: blättert durch das Band; **Ctrl + Mausrad** oder die Schaltflächen **+ / −** im Titel: Zoom (die Einstellung bleibt erhalten);
+- nahe beieinander liegende Beschriftungen überlappen sich nicht: sie rücken eine Zeile nach unten, mit einem Strich, der auf die wahre Frequenz zeigt;
+- **Ctrl+A**: blendet die Bandmap ein oder aus (in der großen Anordnung schließt sich die Spalte und das Log wird breiter);
+- in **Impostazioni › Rete…** (Einstellungen › Netzwerk…), Abschnitt **Band map**: die **Reihenfolge** (Frequenzen von oben nach unten steigend oder fallend) und die **freien Bereiche**: Ist das Kästchen aktiviert, werden die Bereiche des Bands, die mindestens 500 Hz (CW, RTTY, digital) oder 3,5 kHz (SSB, AM, FM) von jedem Spot entfernt sind, in der gewählten Farbe eingefärbt (standardmäßig transparentes Grün, #3338B000); beide Werte werden dort geändert. Sie werden nur aus den empfangenen Spots berechnet: ein Bereich ohne Spots ist auf dem Band nicht unbedingt frei;
+
+- Farben wie in N1MM: grün, wer mindestens zwei verschiedene Multiplikatoren wert ist, rot, wer einen wert ist, hellblau die neuen, grau und durchgestrichen die Doppel; der Status wird bei jeder Änderung anhand des Logs neu berechnet;
 - Spots auf Bändern außerhalb des Contests werden nicht übernommen; Spots in Betriebsarten außerhalb des Contests werden nicht angezeigt (die Betriebsart ist die vom Spot angegebene, sonst wird sie aus der Frequenz abgeleitet);
 - **Klick** auf einen Spot: QSY, Rufzeichen ins Feld und Wechsel auf S&P, wie bei N1MM;
 - **Ctrl+↑ / Ctrl+↓**: vorheriger oder nächster Spot auf dem Band, Doppel werden übersprungen.
@@ -917,6 +959,20 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | + | CT-Stil: F3 (TU) und loggt |
 | F1–F12 | CW/RTTY-Makros oder Sprachnachrichten |
 | Esc | stoppt die Sendung (auch TUNE und die Warteschlange der Sprachnachrichten), egal wo der Fokus ist |
+| Ctrl+F1 / Ctrl+F2 | Betriebsart vor / zurück unter denen des Contests (wie in QARTest) |
+| Alt+F1 / Alt+F2 | Band vor / zurück unter denen des Contests |
+| Alt+F9 / Alt+F10 | CW-Geschwindigkeit −2 / +2 WPM |
+| Ctrl+T | Tune (nur in CW) |
+| Ctrl+Pos1 / Ctrl+Ende | erstes / letztes QSO des Logs |
+| Alt+E | beendet das Programm |
+| Ctrl+A | blendet die Bandmap / den Cluster ein oder aus |
+| Ctrl+B / Ctrl+Shift+B | dreht den Rotor zur Station / hält den Rotor an |
+| Alt+F3 | Spot an den Cluster für das Rufzeichen im Feld (oder für das letzte QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | Self-Spot: das eigene Rufzeichen auf der aktuellen Frequenz (prüfen, ob die Ausschreibung es erlaubt) |
+| Alt+T | Befehl an den Cluster |
+| Alt+N | Notiz zum laufenden QSO (bleibt im Log) |
+| Ctrl+Shift+S | bearbeitet das ausgewählte oder das letzte QSO (gesendete laufende Nummer) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | holt den Bereich Punti (Punkte) nach vorn (Rate, Übersicht, Zonen, Multiplikatoren) |
 | Alt+W | löscht die Eingabezeile |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | macht die letzte Änderung am Log rückgängig |
@@ -928,7 +984,7 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | Alt+L | Rotor zur Station |
 | Alt+Shift+L | Rotor, langer Weg |
 | Entf (im Log) | löscht das ausgewählte QSO |
-| Ctrl+F1 | Fenster der Tastenkürzel (auch **Aiuto › Tasti rapidi** (Hilfe › Tastenkürzel)) |
+| Alt+H | Fenster der Tastenkürzel (auch **Aiuto › Tasti rapidi** (Hilfe › Tastenkürzel)) |
 
 | Maus | Wo | Funktion |
 |---|---|---|

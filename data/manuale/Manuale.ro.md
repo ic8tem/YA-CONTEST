@@ -190,7 +190,7 @@ Fontul interfeței se aplică complet de la următoarea pornire; mărimea și sp
 
 **Punteggio** (Punctaj). Tabel pe benzi cu QSO, puncte și câte o coloană pentru fiecare tip de multiplicator, apoi totalurile, punctajul, formula, dublurile, rata pe ultimele 10 și 100 de QSO-uri și durata.
 
-**Bandmap e cluster** (Bandmap și cluster). Spoturile de pe banda curentă din ultimele 30 de minute, în ordinea frecvenței (capitolul 11).
+**Bandmap e cluster** (Bandmap și cluster). Spoturile de pe banda curentă din ultimele 30 de minute, pe o riglă de frecvențe pe care se poate face clic (capitolul 11).
 
 **Mappa** (Hartă). Trei vederi, din meniul derulant al panoului: **Locatori (VHF)** (Locatoare), **Zone CQ** (Zone CQ), **Zone ITU** (Zone ITU). Vederea inițială depinde de concurs.
 
@@ -624,6 +624,41 @@ Pentru Icom și Kenwood în rețea scrie adresa IP, portul (0 = standard: Icom 5
 
 > ⚠ Atenție: Audio în rețea este încă de testat: formatele sunt preluate din wfview și open890. Cu Kenwood, dacă alt program (ARCP-890) este conectat la stație, stația refuză conexiunea.
 
+### SDRplay la recepția CW și diversity
+
+Ca în NBMODES-IC8TEM, un receptor SDRplay (RSP1A, RSPdx, RSPduo…) poate însoți stația la recepția CW. Este nevoie de API-ul SDRplay, care se instalează de pe site-ul SDRplay: nu este inclus în YA-CONTEST. Se activează din **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Setări › Stație, keyer și audio… › SDRplay la recepția CW), cu decodorul CW pornit.
+
+- SDR-ul urmărește singur frecvența stației. Centrul lui stă la 25 kHz lângă semnal, astfel încât perturbația din centru să nu-l acopere.
+- **LO lock** (implicit activ, ca butonul LO LOCK din SDRuno): centrul (LO) SDR-ului rămâne pe loc și se mută doar canalul; se recentrează doar când frecvența iese din banda recepționată. Dezactivat: se recentrează și când semnalul se apropie de centru.
+- Din IQ se obține canalul CW, cu filtrul la fel de larg ca al stației și pe aceeași notă (pitch).
+- **Diversity** activ: stația și SDR-ul lucrează împreună. Programul măsoară continuu întârzierea dintre cele două (placa de sunet față de USB) și o compensează; la fiecare 10 ms decodorul ascultă receptorul cu semnalul mai bun și comută în mai puțin de o cincime de secundă când unul dintre ele intră în fading. Pe rândul CW se vede cine recepționează, raportul semnal/zgomot al ambelor și întârzierea.
+- Diversity dezactivat: decodorul ascultă doar SDR-ul.
+
+> ℹ Notă: Diversity lucrează cu audio-ul stației de pe placa de sunet. Cu stațiile în rețea (audio LAN) se poate folosi doar SDR-ul.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Setări › Panadapter SDRplay…) deschide o fereastră separată (se poate muta pe alt ecran) cu spectrul (sus) și cascada (jos) întregii benzi recepționate de SDR (implicit 192 kHz), și în afara CW: dacă SDR-ul nu e deja pornit, pornește pentru panadapter.
+
+- scala de sus este în frecvența adevărată, și cu transverterele (al stației sau al SDR-ului);
+- **linia portocalie** este frecvența stației; sub mouse o linie punctată arată frecvența punctului;
+- **clic** pe un semnal: stația trece pe acea frecvență (cu transverterul stației, pe FI corectă);
+- **rotița**: contrastul cascadei (interval de la 20 la 100 dB);
+- cu **LO lock** activ fereastra rămâne pe loc cât timp stația se mută în interiorul benzii recepționate; se mută doar când frecvența iese din margini.
+
+La închiderea ferestrei SDR-ul se oprește, dacă nu e necesar pentru CW.
+
+### Transverter
+
+În **Impostazioni › Radio, keyer e audio… › Transverter** (Setări › Stație, keyer și audio… › Transverter):
+
+- **Sulla radio** (Pe stație): stația lucrează pe frecvența intermediară (de ex. 28 MHz) și transverterul duce în bandă (de ex. 144 MHz cu oscilator pe 116 MHz). Programul afișează, înregistrează și trimite în cluster frecvența adevărată; când schimbi frecvența (bandmap, câmpul indicativului, macro-uri) stația primește frecvența intermediară corectă.
+- **SDR sulla IF della radio** (SDR pe FI a stației) (implicit activ): SDR-ul conectat pe frecvența intermediară a transverterului stației face aceeași scădere, RF − oscilator: cu 144,350 MHz și oscilator de 116 MHz SDR-ul merge pe 28,350 MHz, nu pe 144,350.
+- **Sull'SDR** (Pe SDR): un SDR care recepționează în spatele propriului transverter (are prioritate față de bifa de mai sus).
+- **Oscillatore sopra** (Oscilator deasupra): pentru transverterele la care frecvența adevărată este oscilator minus FI.
+
+### Balize (beacon)
+
+În **Impostazioni › Radio, keyer e audio…** (Setări › Stație, keyer și audio…) bifa **Beacon** (Baliză) (implicit activă) blochează emisia în segmentele balizelor: 144,400–144,500, 432,400–432,490 și 1296,800–1296,994 MHz (frecvența adevărată, și cu transverterul). Se poate merge acolo pentru ascultare, ca verificare a frecvenței; dacă încerci să emiți (macro-uri, CW, voce, TUNE) apare un avertisment și stația nu trece pe emisie.
+
 ### PTT și întârzieri
 
 | PTT | Cum |
@@ -694,9 +729,16 @@ Starea apare în bara de jos: OPER/STBY/TX, banda, puterea, SWR, temperatura și
 
 ### Bandmap
 
-Panoul **Bandmap e cluster** (Bandmap și cluster) arată spoturile de pe banda curentă din ultimele 30 de minute (cel mult 120), în ordinea frecvenței:
+Panoul **Bandmap e cluster** (Bandmap și cluster) arată spoturile de pe banda curentă din ultimele 30 de minute (cel mult 200) la frecvența lor, pe o riglă verticală ca în QARTest:
 
-- în galben multiplicatorii, în albastru deschis cei noi, în gri tăiat dublurile; starea se recalculează pe baza logului la fiecare schimbare;
+- **rigla din stânga** cu frecvențele; **clic pe riglă**: stația trece pe acea frecvență (indiciul de sub mouse spune unde);
+- **linia portocalie**: frecvența stației; bandmap-ul o urmărește;
+- **rotița**: derulează banda; **Ctrl + rotiță** sau butoanele **+ / −** din titlu: zoom (alegerea rămâne);
+- etichetele apropiate nu se suprapun: coboară cu un rând, cu o liniuță care arată frecvența adevărată;
+- **Ctrl+A**: afișează sau ascunde bandmap-ul (în dispunerea mare coloana se închide și logul se lărgește);
+- în **Impostazioni › Rete…** (Setări › Rețea…), secțiunea **Band map**: **ordinea** (frecvențe crescătoare sau descrescătoare de sus în jos) și **spațiile libere**: dacă bifa este activă, zonele benzii aflate la cel puțin 500 Hz (CW, RTTY, digitale) sau 3,5 kHz (SSB, AM, FM) de orice spot se colorează cu culoarea aleasă (implicit verde transparent, #3338B000); cele două valori se schimbă acolo. Sunt calculate doar din spoturile primite: un spațiu fără spoturi nu este neapărat liber în eter;
+
+- culori ca în N1MM: în verde cei care valorează cel puțin doi multiplicatori diferiți, în roșu cei care valorează unul, în albastru deschis cei noi, în gri tăiat dublurile; starea se recalculează pe baza logului la fiecare schimbare;
 - spoturile de pe benzi din afara concursului nu intră; spoturile în moduri din afara concursului nu se afișează (modul este cel declarat de spot, altfel se deduce din frecvență);
 - **clic** pe un spot: QSY, indicativul în câmp și trecere în S&P, ca în N1MM;
 - **Ctrl+↑ / Ctrl+↓**: spotul anterior sau următor de pe bandă, sărind peste dubluri.
@@ -917,6 +959,20 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | + | stil CT: F3 (TU) și înregistrează |
 | F1–F12 | macro-uri CW/RTTY sau mesaje vocale |
 | Esc | oprește emisia (și TUNE și coada mesajelor vocale), oriunde ar fi focusul |
+| Ctrl+F1 / Ctrl+F2 | modul următor / anterior dintre cele ale concursului (ca în QARTest) |
+| Alt+F1 / Alt+F2 | banda următoare / anterioară dintre cele ale concursului |
+| Alt+F9 / Alt+F10 | viteza CW −2 / +2 WPM |
+| Ctrl+T | tune (doar în CW) |
+| Ctrl+Home / Ctrl+End | primul / ultimul QSO din log |
+| Alt+E | închide programul |
+| Ctrl+A | afișează sau ascunde bandmap-ul / clusterul |
+| Ctrl+B / Ctrl+Shift+B | rotește rotorul spre stație / oprește rotorul |
+| Alt+F3 | spot în cluster pentru indicativul din câmp (sau pentru ultimul QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: propriul indicativ pe frecvența curentă (verifică dacă regulamentul îl permite) |
+| Alt+T | comandă către cluster |
+| Alt+N | notă pentru QSO-ul în curs (rămâne în log) |
+| Ctrl+Shift+S | modifică QSO-ul selectat sau ultimul (numărul de ordine trimis) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | aduce în față panoul Punti (Puncte) (rate, sumar, zone, multiplicatori) |
 | Alt+W | șterge rândul de introducere |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | anulează ultima modificare a logului |
@@ -928,7 +984,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Alt+L | rotorul spre stație |
 | Alt+Shift+L | rotorul, drumul lung |
 | Del (pe log) | șterge QSO-ul selectat |
-| Ctrl+F1 | fereastra tastelor rapide (și **Aiuto › Tasti rapidi**, Ajutor › Taste rapide) |
+| Alt+H | fereastra tastelor rapide (și **Aiuto › Tasti rapidi**, Ajutor › Taste rapide) |
 
 | Mouse | Unde | Ce face |
 |---|---|---|

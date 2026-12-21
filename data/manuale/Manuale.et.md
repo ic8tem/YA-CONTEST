@@ -190,7 +190,7 @@ Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fi
 
 **Punteggio** (Tulemus). Tabel sagedusalade kaupa QSO-de, punktide ja iga kordajatüübi veeruga, seejärel kogusummad, tulemus, valem, kordused, tempo viimase 10 ja 100 QSO põhjal ning kestus.
 
-**Bandmap e cluster** (Bandmap ja klaster). Praeguse sagedusala viimase 30 minuti spotid sageduse järjekorras (11. peatükk).
+**Bandmap e cluster** (Bandmap ja klaster). Praeguse sagedusala viimase 30 minuti spotid klõpsataval sagedusjoonlaual (11. peatükk).
 
 **Mappa** (Kaart). Kolm vaadet, paneeli rippmenüüst: **Locatori (VHF)** (Lokaatorid), **Zone CQ** (CQ-tsoonid), **Zone ITU** (ITU-tsoonid). Algvaade sõltub võistlusest.
 
@@ -624,6 +624,41 @@ Võrgus olevate Icomi ja Kenwoodi jaoks kirjutage transiiveri IP-aadress, port (
 
 > ⚠ Tähelepanu: Heli üle võrgu on veel katsetamisel: vormingud on võetud wfview'st ja open890-st. Kenwoodi puhul, kui transiiveriga on ühendatud teine programm (ARCP-890), keeldub transiiver ühendusest.
 
+### SDRplay CW vastuvõtul ja diversity
+
+Nagu NBMODES-IC8TEM-is, võib SDRplay vastuvõtja (RSP1A, RSPdx, RSPduo…) transiiverit CW vastuvõtul toetada. Vaja on SDRplay API-t, mis paigaldatakse SDRplay veebilehelt: see ei kuulu YA-CONTESTi koosseisu. See lülitatakse sisse kohas **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Seaded › Transiiver, manipulaator ja heli… › SDRplay CW vastuvõtul), kui CW dekooder on sees.
+
+- SDR järgib transiiveri sagedust ise. Selle kese on signaalist 25 kHz kõrval, et keskel olev häire seda ei kataks.
+- **LO lock** (vaikimisi sees, nagu SDRuno nupp LO LOCK): SDR-i kese (LO) jääb paigale ja liigub ainult kanal; uuesti tsentreeritakse ainult siis, kui sagedus väljub vastuvõetavast ribast. Väljas: uuesti tsentreeritakse ka siis, kui signaal läheneb keskele.
+- IQ-andmetest saadakse CW kanal, filtriga sama laiaga kui transiiveril ja samal toonil (pitch).
+- **Diversity** sees: transiiver ja SDR töötavad koos. Programm mõõdab pidevalt nende kahe vahelist viivitust (helikaart USB vastu) ja kompenseerib selle; iga 10 ms järel kuulab dekooder parema signaaliga vastuvõtjat ja vahetab vähem kui viiendiku sekundiga, kui üks kahest hääbub (fading). CW real on näha, kumb võtab vastu, mõlema signaali-müra suhe ja viivitus.
+- Diversity väljas: dekooder kuulab ainult SDR-i.
+
+> ℹ Märkus: Diversity töötab transiiveri heliga helikaardilt. Võrgus olevate transiiveritega (LAN-heli) saab kasutada SDR-i üksi.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Seaded › SDRplay panadapter…) avab eraldi akna (seda saab teisele ekraanile liigutada) kogu SDR-i vastuvõetava riba spektri (üleval) ja koseriba (all) kuvaga (vaikimisi 192 kHz), ka väljaspool CW-d: kui SDR ei ole veel sees, lülitatakse see panadapteri jaoks sisse.
+
+- ülal olev skaala on tegelikus sageduses, ka transverteritega (transiiveri või SDR-i omaga);
+- **oranž joon** on transiiveri sagedus; hiire all näitab punktiirjoon selle punkti sagedust;
+- **klõps** signaalil: transiiver läheb sellele sagedusele (transiiveri transverteriga õigele vahesagedusele);
+- **hiireratas**: koseriba kontrastsus (vahemik 20 kuni 100 dB);
+- kui **LO lock** on sees, jääb aken paigale, kuni transiiver liigub vastuvõetava riba sees; see nihkub ainult siis, kui sagedus väljub servadest.
+
+Akna sulgemisel lülitub SDR välja, kui seda CW jaoks vaja ei ole.
+
+### Transverter
+
+Kohas **Impostazioni › Radio, keyer e audio… › Transverter** (Seaded › Transiiver, manipulaator ja heli… › Transverter):
+
+- **Sulla radio** (Transiiveril): transiiver töötab vahesagedusel (nt 28 MHz) ja transverter viib sagedusalale (nt 144 MHz ostsillaatoriga 116 MHz). Programm näitab, logib ja saadab klastrisse tegeliku sageduse; kui muudate sagedust (bandmap, kutsungiväli, makrod), saab transiiver õige vahesageduse.
+- **SDR sulla IF della radio** (SDR transiiveri vahesagedusel) (vaikimisi sees): transiiveri transverteri vahesagedusele ühendatud SDR teeb sama lahutamise, RF − ostsillaator: 144,350 MHz ja ostsillaatori 116 MHz korral läheb SDR sagedusele 28,350 MHz, mitte 144,350.
+- **Sull'SDR** (SDR-il): SDR, mis võtab vastu oma transverteri taga (on ülaltoodud kasti ees eelisjärjekorras).
+- **Oscillatore sopra** (Ostsillaator üleval): transverteritele, mille puhul tegelik sagedus on ostsillaator miinus vahesagedus.
+
+### Majakad (beacons)
+
+Kohas **Impostazioni › Radio, keyer e audio…** (Seaded › Transiiver, manipulaator ja heli…) blokeerib kast **Beacon** (Majakas) (vaikimisi sees) saatmise majakate lõikudes: 144,400–144,500, 432,400–432,490 ja 1296,800–1296,994 MHz (tegelik sagedus, ka transverteriga). Sinna võib minna kuulama, et sagedust kontrollida; kui proovite saata (makrod, CW, hääl, TUNE), ilmub hoiatus ja transiiver ei lähe saatele.
+
 ### PTT ja viited
 
 | PTT | Kuidas |
@@ -694,9 +729,16 @@ Võistluse ajal on RBN-voog sadu spotte minutis: parem on lähedal asuv sõlm se
 
 ### Bandmap
 
-Paneel **Bandmap e cluster** (Bandmap ja klaster) näitab praeguse sagedusala viimase 30 minuti spotte (kuni 120) sageduse järjekorras:
+Paneel **Bandmap e cluster** (Bandmap ja klaster) näitab praeguse sagedusala viimase 30 minuti spotte (kuni 200) nende sagedusel, vertikaalsel joonlaual nagu QARTestis:
 
-- kordajad kollased, uued helesinised, kordused hallid ja läbikriipsutatud; olek arvutatakse logi põhjal iga muudatuse järel ümber;
+- **joonlaud vasakul** sagedustega; **klõps joonlaual**: transiiver läheb sellele sagedusele (hiire all olev vihje ütleb, kuhu);
+- **oranž joon**: transiiveri sagedus; bandmap järgib seda;
+- **hiireratas**: kerib sagedusala; **Ctrl + hiireratas** või nupud **+ / −** pealkirjas: suum (valik jääb meelde);
+- lähestikku olevad sildid ei kattu: need liiguvad rea võrra alla, kriipsuga, mis osutab tegelikule sagedusele;
+- **Ctrl+A**: näitab või peidab bandmapi (suures paigutuses veerg sulgub ja logi laieneb);
+- **Impostazioni › Rete…** (Seaded › Võrk…), jaotis **Band map**: **järjestus** (sagedused ülalt alla kasvavalt või kahanevalt) ja **vabad alad**: kui kast on märgitud, värvitakse sagedusala need osad, mis on igast spotist vähemalt 500 Hz (CW, RTTY, digitaalsed) või 3,5 kHz (SSB, AM, FM) kaugusel, valitud värviga (vaikimisi läbipaistev roheline, #3338B000); mõlemat väärtust muudetakse seal. Need arvutatakse ainult saadud spottide põhjal: ilma spottideta ala ei ole eetris tingimata vaba;
+
+- värvid nagu N1MM-is: roheliselt need, kes annavad vähemalt kaks eri kordajat, punaselt need, kes annavad ühe, helesiniselt uued, hallilt ja läbikriipsutatult kordused; olek arvutatakse logi põhjal iga muudatuse järel ümber;
 - võistluseväliste sagedusalade spotte vastu ei võeta; võistluseväliste režiimide spotte ei kuvata (režiim on spotis märgitu, muidu tuletatakse sagedusest);
 - **klõps** spotil: QSY, kutsung väljale ja üleminek S&P-le, nagu N1MM-is;
 - **Ctrl+↑ / Ctrl+↓**: eelmine või järgmine spot sagedusalal, kordusi vahele jättes.
@@ -917,6 +959,20 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | + | CT-stiil: F3 (TU) ja salvesta |
 | F1–F12 | CW/RTTY makrod või häälsõnumid |
 | Esc | peatab saatmise (ka TUNE ja häälsõnumite järjekorra), ükskõik kus fookus on |
+| Ctrl+F1 / Ctrl+F2 | järgmine / eelmine režiim võistluse omade seast (nagu QARTest) |
+| Alt+F1 / Alt+F2 | järgmine / eelmine sagedusala võistluse omade seast |
+| Alt+F9 / Alt+F10 | CW kiirus −2 / +2 WPM |
+| Ctrl+T | tune (ainult CW-s) |
+| Ctrl+Home / Ctrl+End | logi esimene / viimane QSO |
+| Alt+E | väljub programmist |
+| Ctrl+A | näitab või peidab bandmapi / klastri |
+| Ctrl+B / Ctrl+Shift+B | pöörab rotaatori jaama suunas / peatab rotaatori |
+| Alt+F3 | spot klastrisse väljal oleva kutsungi kohta (või viimase QSO kohta) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: oma kutsung praegusel sagedusel (kontrollige, kas reeglid seda lubavad) |
+| Alt+T | käsk klastrile |
+| Alt+N | märkus käimasoleva QSO kohta (jääb logisse) |
+| Ctrl+Shift+S | muudab valitud või viimast QSO-d (saadetud järjekorranumber) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | toob nähtavale paneeli Punti (Punktid) (rate, kokkuvõte, tsoonid, kordajad) |
 | Alt+W | tühjendab sisestusrea |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | võtab logi viimase muudatuse tagasi |
@@ -928,7 +984,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Alt+L | rotaator jaama suunas |
 | Alt+Shift+L | rotaator, pikk tee |
 | Del (logis) | kustutab valitud QSO |
-| Ctrl+F1 | kiirklahvide aken (ka **Aiuto › Tasti rapidi**, Abi › Kiirklahvid) |
+| Alt+H | kiirklahvide aken (ka **Aiuto › Tasti rapidi**, Abi › Kiirklahvid) |
 
 | Hiir | Kus | Mida teeb |
 |---|---|---|

@@ -190,7 +190,7 @@ Letur viðmótsins gildir að fullu frá næstu ræsingu; stærð og jafnbreitt 
 
 **Stig.** Tafla eftir tíðnisviðum með QSO, stigum og einum dálki fyrir hverja tegund margfaldara, síðan samtölur, heildarstig, formúlan, tvítekningar, rate yfir síðustu 10 og 100 QSO og tímalengd.
 
-**Bandmap og cluster.** Spot á núverandi tíðnisviði frá síðustu 30 mínútum, raðað eftir tíðni (kafli 11).
+**Bandmap og cluster.** Spot á núverandi tíðnisviði frá síðustu 30 mínútum, á smellanlegri tíðnistiku (kafli 11).
 
 **Kort.** Þrjár sýnir, úr fellivalmynd spjaldsins: **Locatori (VHF)** (Lokatorar), **Zone CQ** (CQ-svæði), **Zone ITU** (ITU-svæði). Upphafssýnin fer eftir keppninni.
 
@@ -624,6 +624,41 @@ Fyrir Icom og Kenwood um net slærð þú inn IP-vistfang, tengi (0 = staðlað:
 
 > ⚠ Varúð: Nethljóðið á eftir að prófa: sniðin eru tekin úr wfview og open890. Með Kenwood hafnar stöðin tengingunni ef annað forrit (ARCP-890) er tengt við stöðina.
 
+### SDRplay í CW-móttöku og diversity
+
+Eins og í NBMODES-IC8TEM getur SDRplay-viðtæki (RSP1A, RSPdx, RSPduo…) stutt stöðina í CW-móttöku. Til þess þarf API frá SDRplay, sem er sett upp af vefsíðu SDRplay: það fylgir ekki YA-CONTEST. Kveikt er á því í **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Stillingar › Stöð, keyer og hljóð… › SDRplay í CW-móttöku), með kveikt á CW-afkóðaranum.
+
+- SDR-tækið fylgir tíðni stöðvarinnar sjálfkrafa. Miðja þess er 25 kHz til hliðar við merkið, svo truflunin í miðjunni hylji það ekki.
+- **LO lock** (sjálfgefið kveikt, eins og hnappurinn LO LOCK í SDRuno): miðja (LO) SDR-tækisins helst kyrr og aðeins rásin færist; það er aðeins miðjað upp á nýtt þegar tíðnin fer út fyrir móttekna sviðið. Slökkt: það er líka miðjað upp á nýtt þegar merkið nálgast miðjuna.
+- Úr IQ-gögnunum fæst CW-rásin, með síu jafnbreiða og síu stöðvarinnar og á sama tóni (pitch).
+- **Diversity** kveikt: stöð og SDR vinna saman. Forritið mælir stöðugt seinkunina milli þeirra (hljóðkort á móti USB) og jafnar hana út; á 10 ms fresti hlustar afkóðarinn á viðtækið með betra merkið, og skiptir á innan við fimmtungi úr sekúndu þegar annað þeirra dofnar (fading). Í CW-línunni sést hvort tekur á móti, hlutfall merkis og suðs hjá báðum og seinkunin.
+- Diversity slökkt: afkóðarinn hlustar aðeins á SDR-tækið.
+
+> ℹ Athugasemd: Diversity vinnur með hljóði stöðvarinnar frá hljóðkortinu. Með nettengdum stöðvum (LAN-hljóð) má nota SDR-tækið eitt og sér.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Stillingar › SDRplay-panadapter…) opnar sérstakan glugga (það má færa hann á annan skjá) með rófinu (efst) og fossinum (neðst) fyrir allt sviðið sem SDR-tækið tekur á móti (sjálfgefið 192 kHz), líka utan CW: ef ekki er þegar kveikt á SDR-tækinu er kveikt á því fyrir panadapterinn.
+
+- kvarðinn efst er í raunverulegu tíðninni, líka með transverterum (stöðvarinnar eða SDR-tækisins);
+- **appelsínugula línan** er tíðni stöðvarinnar; undir músinni sýnir punktalína tíðni þess punkts;
+- **smellur** á merki: stöðin fer á þá tíðni (með transverter stöðvarinnar, á réttu millitíðnina);
+- **músarhjól**: birtuskil fossins (frá 20 til 100 dB);
+- með kveikt á **LO lock** helst glugginn kyrr meðan stöðin færist innan móttekna sviðsins; hann færist aðeins þegar tíðnin fer út fyrir jaðrana.
+
+Þegar glugganum er lokað slokknar á SDR-tækinu, ef það þarf ekki fyrir CW.
+
+### Transverter
+
+Í **Impostazioni › Radio, keyer e audio… › Transverter** (Stillingar › Stöð, keyer og hljóð… › Transverter):
+
+- **Sulla radio** (Á stöðinni): stöðin vinnur á millitíðninni (t.d. 28 MHz) og transverterinn færir upp á tíðnisviðið (t.d. 144 MHz með sveifli á 116 MHz). Forritið sýnir, skráir og sendir í cluster raunverulegu tíðnina; þegar þú skiptir um tíðni (bandmap, kallmerkjareitur, fjölvi) fær stöðin réttu millitíðnina.
+- **SDR sulla IF della radio** (SDR á millitíðni stöðvarinnar) (sjálfgefið kveikt): SDR-tækið sem er tengt á millitíðni transverters stöðvarinnar gerir sama frádrátt, RF − sveifill: með 144,350 MHz og sveifli á 116 MHz fer SDR-tækið á 28,350 MHz, ekki á 144,350.
+- **Sull'SDR** (Á SDR-tækinu): SDR-tæki sem tekur á móti á bak við eigin transverter (gengur fyrir reitnum hér að ofan).
+- **Oscillatore sopra** (Sveifill fyrir ofan): fyrir transvertera þar sem raunveruleg tíðni er sveifill mínus millitíðni.
+
+### Vitar (beacons)
+
+Í **Impostazioni › Radio, keyer e audio…** (Stillingar › Stöð, keyer og hljóð…) lokar reiturinn **Beacon** (Viti) (sjálfgefið kveikt) fyrir sendingu á vitasviðunum: 144,400–144,500, 432,400–432,490 og 1296,800–1296,994 MHz (raunveruleg tíðni, líka með transverter). Það má fara þangað og hlusta til að prófa tíðnina; ef reynt er að senda (fjölvi, CW, tal, TUNE) birtist viðvörun og stöðin fer ekki í sendingu.
+
 ### PTT og tafir
 
 | PTT | Hvernig |
@@ -694,9 +729,16 @@ Staðan birtist í stikunni neðst: OPER/STBY/TX, tíðnisvið, afl, SWR, hitast
 
 ### Bandmap
 
-Spjaldið **Bandmap e cluster** (Bandmap og cluster) sýnir spot á núverandi tíðnisviði frá síðustu 30 mínútum (mest 120), raðað eftir tíðni:
+Spjaldið **Bandmap e cluster** (Bandmap og cluster) sýnir spot á núverandi tíðnisviði frá síðustu 30 mínútum (mest 200) á sinni tíðni, á lóðréttri stiku eins og í QARTest:
 
-- margfaldarar í gulu, ný í ljósbláu, tvítekningar í gráu og yfirstrikaðar; staðan er endurreiknuð út frá dagbókinni við hverja breytingu;
+- **stika til vinstri** með tíðnunum; **smellur á stikuna**: stöðin fer á þá tíðni (ábendingin undir músinni segir hvert);
+- **appelsínugul lína**: tíðni stöðvarinnar; bandmap fylgir henni;
+- **músarhjól**: flettir um tíðnisviðið; **Ctrl + músarhjól** eða hnapparnir **+ / −** í titlinum: aðdráttur (valið helst);
+- merki sem eru nálægt hvert öðru skarast ekki: þau færast eina línu niður, með striki sem bendir á raunverulegu tíðnina;
+- **Ctrl+A**: sýnir eða felur bandmap (í stóru uppsetningunni lokast dálkurinn og dagbókin breikkar);
+- í **Impostazioni › Rete…** (Stillingar › Net…), hlutanum **Band map**: **röðin** (tíðnir hækkandi eða lækkandi ofan frá og niður) og **laus svæði**: ef hakað er í reitinn eru þau svæði tíðnisviðsins sem eru minnst 500 Hz (CW, RTTY, stafræn) eða 3,5 kHz (SSB, AM, FM) frá öllum spotum lituð með völdum lit (sjálfgefið gegnsær grænn, #3338B000); bæði gildin eru stillt þar. Þau eru reiknuð eingöngu út frá mótteknum spotum: svæði án spota er ekki endilega laust í loftinu;
+
+- litir eins og í N1MM: í grænu þeir sem gefa minnst tvo ólíka margfaldara, í rauðu þeir sem gefa einn, í ljósbláu ný, í gráu og yfirstrikaðar tvítekningar; staðan er endurreiknuð út frá dagbókinni við hverja breytingu;
 - spot á tíðnisviðum utan keppninnar eru ekki tekin með; spot í sendingarháttum utan keppninnar eru ekki sýnd (sendingarhátturinn er sá sem tilgreindur er í spotinu, annars er hann leiddur af tíðninni);
 - **smellur** á spot: QSY, kallmerki í reitinn og skipt yfir í S&P, eins og í N1MM;
 - **Ctrl+↑ / Ctrl+↓**: fyrra eða næsta spot á tíðnisviðinu, og hoppað yfir tvítekningar.
@@ -917,6 +959,20 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | + | CT-stíll: F3 (TU) og skrá |
 | F1–F12 | CW-/RTTY-fjölvar eða talskilaboð |
 | Esc | stöðvar sendinguna (einnig TUNE og biðröð talskilaboða), hvar sem fókusinn er |
+| Ctrl+F1 / Ctrl+F2 | næsti / fyrri hamur meðal þeirra sem keppnin hefur (eins og QARTest) |
+| Alt+F1 / Alt+F2 | næsta / fyrra tíðnisvið meðal þeirra sem keppnin hefur |
+| Alt+F9 / Alt+F10 | CW-hraði −2 / +2 WPM |
+| Ctrl+T | tune (aðeins í CW) |
+| Ctrl+Home / Ctrl+End | fyrsta / síðasta QSO dagbókarinnar |
+| Alt+E | lokar forritinu |
+| Ctrl+A | sýnir eða felur bandmap / cluster |
+| Ctrl+B / Ctrl+Shift+B | snýr loftnetinu að stöðinni / stöðvar snúninginn |
+| Alt+F3 | spot í cluster fyrir kallmerkið í reitnum (eða síðasta QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: eigið kallmerki á núverandi tíðni (athugið hvort reglurnar leyfi það) |
+| Alt+T | skipun til cluster |
+| Alt+N | athugasemd við yfirstandandi QSO (helst í dagbókinni) |
+| Ctrl+Shift+S | breytir völdu QSO eða því síðasta (sent raðnúmer) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | dregur fram spjaldið Punti (Stig) (rate, yfirlit, svæði, margfaldarar) |
 | Alt+W | hreinsar innsláttarlínuna |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | afturkallar síðustu breytingu á dagbókinni |
@@ -928,7 +984,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Alt+L | loftnetinu snúið að stöðinni |
 | Alt+Shift+L | loftnetinu snúið, long path |
 | Del (í dagbókinni) | eyðir völdu QSO |
-| Ctrl+F1 | gluggi með flýtilyklum (einnig **Aiuto › Tasti rapidi**, Hjálp › Flýtilyklar) |
+| Alt+H | gluggi með flýtilyklum (einnig **Aiuto › Tasti rapidi**, Hjálp › Flýtilyklar) |
 
 | Mús | Hvar | Hvað hún gerir |
 |---|---|---|

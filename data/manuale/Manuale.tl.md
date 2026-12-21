@@ -190,7 +190,7 @@ Ang **Tema chiaro / scuro** (Maliwanag / madilim na tema, sa menu na Impostazion
 
 **Punteggio** (Iskor). Talahanayan bawat banda na may QSO, puntos at isang kolum para sa bawat uri ng multiplier, pagkatapos ang mga kabuuan, ang iskor, ang pormula, ang mga dupe, ang rate sa huling 10 at 100 QSO at ang tagal.
 
-**Bandmap e cluster.** Ang mga spot ng kasalukuyang banda sa huling 30 minuto, ayon sa pagkakasunod ng frequency (kabanata 11).
+**Bandmap e cluster.** Ang mga spot ng kasalukuyang banda sa huling 30 minuto, sa isang ruler ng frequency na puwedeng i-click (kabanata 11).
 
 **Mappa** (Mapa). Tatlong view, mula sa drop-down na menu ng panel: **Locatori (VHF)** (Mga locator), **Zone CQ** (Mga CQ zone), **Zone ITU** (Mga ITU zone). Ang panimulang view ay nakadepende sa contest.
 
@@ -624,6 +624,41 @@ Para sa Icom at Kenwood sa network, isulat ang IP address, port (0 = standard: I
 
 > ⚠ Pansin: Sinusubok pa ang audio sa network: ang mga format ay kinuha mula sa wfview at open890. Sa Kenwood, kung may ibang programa (ARCP-890) na nakakonekta sa radyo, tinatanggihan ng radyo ang koneksyon.
 
+### SDRplay sa pagtanggap ng CW at diversity
+
+Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RSPdx, RSPduo…) ang radyo sa pagtanggap ng CW. Kailangan ang API ng SDRplay, na ini-install mula sa website ng SDRplay: hindi ito kasama sa YA-CONTEST. Binubuksan ito sa **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Mga setting › Radyo, keyer at audio… › SDRplay sa pagtanggap ng CW), na nakabukas ang CW decoder.
+
+- Kusang sinusundan ng SDR ang frequency ng radyo. Ang gitna nito ay nasa 25 kHz sa gilid ng signal, para hindi ito matakpan ng ingay sa gitna.
+- **LO lock** (nakabukas bilang default, gaya ng button na LO LOCK ng SDRuno): nananatili ang gitna (LO) ng SDR at ang channel lang ang gumagalaw; muling nagse-center lang kapag lumabas ang frequency sa natatanggap na banda. Nakasara: muling nagse-center din kapag lumapit ang signal sa gitna.
+- Mula sa IQ kinukuha ang CW channel, na may filter na kasinlapad ng sa radyo at nasa parehong nota (pitch).
+- **Diversity** nakabukas: magkasamang gumagana ang radyo at SDR. Patuloy na sinusukat ng programa ang delay ng dalawa (sound card laban sa USB) at binabayaran ito; bawat 10 ms pinakikinggan ng decoder ang receiver na may mas magandang signal, at lumilipat sa loob ng wala pang ikalimang bahagi ng segundo kapag nag-fading ang isa sa dalawa. Sa linya ng CW makikita kung alin ang tumatanggap, ang signal-to-noise ratio ng dalawa at ang delay.
+- Diversity nakasara: SDR lang ang pinakikinggan ng decoder.
+
+> ℹ Paalala: Gumagana ang diversity sa audio ng radyo mula sa sound card. Sa mga radyong nasa network (LAN audio) puwedeng gamitin ang SDR nang mag-isa.
+
+**Panadapter.** Binubuksan ng **Impostazioni › Panadapter SDRplay…** (Mga setting › SDRplay panadapter…) ang isang hiwalay na window (puwedeng ilipat sa ibang screen) na may spectrum (sa itaas) at waterfall (sa ibaba) ng buong bandang tinatanggap ng SDR (192 kHz bilang default), pati sa labas ng CW: kung hindi pa nakabukas ang SDR, binubuksan ito para sa panadapter.
+
+- nasa tunay na frequency ang scale sa itaas, pati may transverter (ng radyo o ng SDR);
+- ang **kulay-kahel na linya** ay ang frequency ng radyo; sa ilalim ng mouse, may putol-putol na linyang nagsasabi ng frequency ng puntong iyon;
+- **click** sa isang signal: lilipat ang radyo sa frequency na iyon (kapag may transverter ang radyo, sa tamang IF);
+- **gulong ng mouse**: contrast ng waterfall (mula 20 hanggang 100 dB);
+- kapag nakabukas ang **LO lock**, nananatili ang window habang gumagalaw ang radyo sa loob ng tinatanggap na banda; gumagalaw lang ito kapag lumabas ang frequency sa mga gilid.
+
+Kapag isinara ang window, pinapatay ang SDR kung hindi ito kailangan sa CW.
+
+### Transverter
+
+Sa **Impostazioni › Radio, keyer e audio… › Transverter** (Mga setting › Radyo, keyer at audio… › Transverter):
+
+- **Sulla radio** (Sa radyo): gumagana ang radyo sa intermediate frequency (hal. 28 MHz) at dinadala ito ng transverter sa banda (hal. 144 MHz na may oscillator sa 116 MHz). Ipinapakita, itinatala at ipinapadala ng programa sa cluster ang tunay na frequency; kapag nagpalit ka ng frequency (band map, field ng callsign, macro) ang tamang intermediate frequency ang dumarating sa radyo.
+- **SDR sulla IF della radio** (SDR sa IF ng radyo) (nakabukas bilang default): ang SDR na nakakonekta sa intermediate frequency ng transverter ng radyo ay gumagawa ng parehong pagbabawas, RF − oscillator: sa 144,350 MHz at oscillator na 116 MHz pupunta ang SDR sa 28,350 MHz, hindi sa 144,350.
+- **Sull'SDR** (Sa SDR): isang SDR na tumatanggap sa likod ng sarili nitong transverter (nangingibabaw sa kahon sa itaas).
+- **Oscillatore sopra** (Oscillator sa itaas): para sa mga transverter na ang tunay na frequency ay oscillator bawas IF.
+
+### Mga beacon
+
+Sa **Impostazioni › Radio, keyer e audio…** (Mga setting › Radyo, keyer at audio…) hinaharangan ng kahong **Beacon** (nakabukas bilang default) ang pag-transmit sa mga segment ng beacon: 144,400–144,500, 432,400–432,490 at 1296,800–1296,994 MHz (tunay na frequency, pati may transverter). Puwede kang pumunta roon para makinig at subukin ang frequency; kung susubukan mong mag-transmit (macro, CW, boses, TUNE) may lalabas na babala at hindi magta-transmit ang radyo.
+
 ### PTT at mga antala
 
 | PTT | Paano |
@@ -694,9 +729,16 @@ Sa contest, ang daloy ng RBN ay daan-daang spot bawat minuto: mas mabuti ang mal
 
 ### Ang bandmap
 
-Ipinapakita ng panel na **Bandmap e cluster** ang mga spot ng kasalukuyang banda sa huling 30 minuto (hanggang 120), ayon sa pagkakasunod ng frequency:
+Ipinapakita ng panel na **Bandmap e cluster** ang mga spot ng kasalukuyang banda sa huling 30 minuto (hanggang 200) sa kani-kanilang frequency, sa isang patayong ruler gaya ng sa QARTest:
 
-- dilaw ang mga multiplier, mapusyaw na asul ang mga bago, kulay-abo at may guhit ang mga dupe; kinukuwenta muli ang kalagayan batay sa log sa bawat pagbabago;
+- **ruler sa kaliwa** na may mga frequency; **click sa ruler**: lilipat ang radyo sa frequency na iyon (sinasabi ng tooltip sa ilalim ng mouse kung saan);
+- **kulay-kahel na linya**: ang frequency ng radyo; sinusundan ito ng band map;
+- **gulong ng mouse**: ini-scroll ang banda; **Ctrl + gulong** o ang mga button na **+ / −** sa pamagat: zoom (nananatili ang napili);
+- hindi nagpapatong ang magkakalapit na label: bumababa sila nang isang linya, na may guhit na nakaturo sa tunay na frequency;
+- **Ctrl+A**: ipinapakita o itinatago ang band map (sa malaking layout nagsasara ang column at lumalapad ang log);
+- sa **Impostazioni › Rete…** (Mga setting › Network…), seksiyong **Band map**: ang **pagkakasunod** (pataas o pababang frequency mula itaas hanggang ibaba) at ang **mga bakanteng puwang**: kung naka-check ang kahon, kinukulayan ng napiling kulay ang mga bahagi ng banda na hindi bababa sa 500 Hz (CW, RTTY, digital) o 3,5 kHz (SSB, AM, FM) ang layo sa anumang spot (default na transparent na berde, #3338B000); doon binabago ang dalawang value. Kinukuwenta lang ang mga ito mula sa mga natanggap na spot: ang puwang na walang spot ay hindi tiyak na bakante sa ere;
+
+- mga kulay gaya ng sa N1MM: berde ang may halagang hindi bababa sa dalawang magkaibang multiplier, pula ang may halagang isa, mapusyaw na asul ang mga bago, kulay-abo at may guhit ang mga dupe; kinukuwenta muli ang kalagayan batay sa log sa bawat pagbabago;
 - hindi pumapasok ang mga spot ng mga bandang wala sa contest; hindi ipinapakita ang mga spot ng mga mode na wala sa contest (ang mode ay ang idineklara ng spot, kung wala ay hinuhulaan mula sa frequency);
 - **click** sa isang spot: QSY, call sign sa field at paglipat sa S&P, tulad ng N1MM;
 - **Ctrl+Up / Ctrl+Down**: naunang o susunod na spot sa banda, nilalaktawan ang mga dupe.
@@ -917,6 +959,20 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | + | estilong CT: F3 (TU) at itinatala |
 | F1–F12 | CW/RTTY macro o mga voice message |
 | Esc | pinahihinto ang pagpapadala (pati TUNE at pila ng mga voice message), nasaan man ang focus |
+| Ctrl+F1 / Ctrl+F2 | susunod / naunang mode sa mga mode ng contest (gaya ng QARTest) |
+| Alt+F1 / Alt+F2 | susunod / naunang banda sa mga banda ng contest |
+| Alt+F9 / Alt+F10 | bilis ng CW −2 / +2 WPM |
+| Ctrl+T | tune (sa CW lang) |
+| Ctrl+Home / Ctrl+End | una / huling QSO ng log |
+| Alt+E | lumalabas sa programa |
+| Ctrl+A | ipinapakita o itinatago ang band map / cluster |
+| Ctrl+B / Ctrl+Shift+B | iniikot ang rotator papunta sa istasyon / pinahihinto ang rotator |
+| Alt+F3 | spot sa cluster ng callsign sa field (o ng huling QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: ang sariling callsign sa kasalukuyang frequency (tiyaking pinapayagan ito ng patakaran) |
+| Alt+T | utos sa cluster |
+| Alt+N | tala para sa kasalukuyang QSO (nananatili sa log) |
+| Ctrl+Shift+S | ine-edit ang napiling QSO o ang huli (ipinadalang serial) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | inilalabas ang panel na Punti (rate, buod, mga zone, mga multiplier) |
 | Alt+W | binubura ang linya ng pagpasok |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ina-undo ang huling pagbabago sa log |
@@ -928,7 +984,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Alt+L | rotator patungo sa istasyon |
 | Alt+Shift+L | rotator, long path |
 | Del (sa log) | binubura ang napiling QSO |
-| Ctrl+F1 | window ng mga shortcut key (pati **Aiuto › Tasti rapidi**, Tulong › Mga shortcut key) |
+| Alt+H | window ng mga shortcut key (pati **Aiuto › Tasti rapidi**, Tulong › Mga shortcut key) |
 
 | Mouse | Saan | Ginagawa |
 |---|---|---|

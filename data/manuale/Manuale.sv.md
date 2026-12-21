@@ -190,7 +190,7 @@ Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast te
 
 **Poäng.** Tabell per band med QSO, poäng och en kolumn för varje typ av multiplikator, sedan summorna, poängsumman, formeln, dubbletterna, raten över de senaste 10 och 100 QSO:na och tiden.
 
-**Bandmap och kluster.** Spottar på aktuellt band från de senaste 30 minuterna, i frekvensordning (kapitel 11).
+**Bandmap och kluster.** Spottar på aktuellt band från de senaste 30 minuterna, på en klickbar frekvenslinjal (kapitel 11).
 
 **Karta.** Tre vyer, från panelens rullgardinsmeny: **Locatori (VHF)** (Lokatorer), **Zone CQ** (CQ-zoner), **Zone ITU** (ITU-zoner). Startvyn beror på contesten.
 
@@ -624,6 +624,41 @@ För Icom och Kenwood via nätverk anger du radions IP-adress, port (0 = standar
 
 > ⚠ Varning: Nätverksljudet är ännu inte provat: formaten är hämtade från wfview och open890. Med Kenwood vägrar radion anslutningen om ett annat program (ARCP-890) är anslutet till radion.
 
+### SDRplay vid CW-mottagning och diversity
+
+Som i NBMODES-IC8TEM kan en SDRplay-mottagare (RSP1A, RSPdx, RSPduo…) stödja radion vid CW-mottagning. Det krävs SDRplays API, som installeras från SDRplays webbplats: det ingår inte i YA-CONTEST. Det slås på i **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Inställningar › Radio, keyer och ljud… › SDRplay vid CW-mottagning), med CW-avkodaren påslagen.
+
+- SDR:en följer radions frekvens av sig själv. Dess mitt ligger 25 kHz vid sidan av signalen, så att störningen i mitten inte täcker den.
+- **LO lock** (på som standard, som knappen LO LOCK i SDRuno): SDR:ens mitt (LO) står still och bara kanalen flyttas; den centreras om bara när frekvensen lämnar det mottagna bandet. Av: den centreras om även när signalen närmar sig mitten.
+- Ur IQ-datan tas CW-kanalen fram, med filtret lika brett som radions och på samma ton (pitch).
+- **Diversity** på: radio och SDR arbetar tillsammans. Programmet mäter hela tiden fördröjningen mellan de två (ljudkort mot USB) och kompenserar för den; var 10:e ms lyssnar avkodaren på mottagaren med bäst signal, och växlar på under en femtedels sekund när en av de två får fading. På CW-raden syns vem som tar emot, signal/brus-förhållandet för båda och fördröjningen.
+- Diversity av: avkodaren lyssnar bara på SDR:en.
+
+> ℹ Obs: Diversity arbetar med radions ljud från ljudkortet. Med nätverksradioer (LAN-ljud) kan SDR:en användas ensam.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Inställningar › SDRplay-panadapter…) öppnar ett eget fönster (det kan flyttas till en annan skärm) med spektrumet (överst) och vattenfallet (nederst) för hela bandet som SDR:en tar emot (192 kHz som standard), även utanför CW: om SDR:en inte redan är på slås den på för panadaptern.
+
+- skalan överst är i den verkliga frekvensen, även med transvertrar (radions eller SDR:ens);
+- den **orange linjen** är radions frekvens; under musen visar en streckad linje frekvensen i punkten;
+- **klick** på en signal: radion går till den frekvensen (med radions transverter, till rätt MF);
+- **mushjul**: vattenfallets kontrast (område från 20 till 100 dB);
+- med **LO lock** på står fönstret stilla medan radion flyttar sig inom det mottagna bandet; det flyttas bara när frekvensen lämnar kanterna.
+
+När fönstret stängs slås SDR:en av, om den inte behövs för CW.
+
+### Transverter
+
+I **Impostazioni › Radio, keyer e audio… › Transverter** (Inställningar › Radio, keyer och ljud… › Transverter):
+
+- **Sulla radio** (På radion): radion arbetar på mellanfrekvensen (t.ex. 28 MHz) och transvertern för upp till bandet (t.ex. 144 MHz med oscillator på 116 MHz). Programmet visar, loggar och skickar den verkliga frekvensen till klustret; när du byter frekvens (bandmap, anropsfält, makron) får radion rätt mellanfrekvens.
+- **SDR sulla IF della radio** (SDR på radions MF) (på som standard): den SDR som är ansluten till mellanfrekvensen på radions transverter gör samma subtraktion, RF − oscillator: med 144,350 MHz och oscillator på 116 MHz går SDR:en till 28,350 MHz, inte till 144,350.
+- **Sull'SDR** (På SDR:en): en SDR som tar emot bakom en egen transverter (har företräde framför rutan ovan).
+- **Oscillatore sopra** (Oscillator över): för transvertrar där den verkliga frekvensen är oscillator minus MF.
+
+### Fyrar (beacons)
+
+I **Impostazioni › Radio, keyer e audio…** (Inställningar › Radio, keyer och ljud…) spärrar rutan **Beacon** (Fyr) (på som standard) sändning i fyrsegmenten: 144,400–144,500, 432,400–432,490 och 1296,800–1296,994 MHz (verklig frekvens, även med transvertern). Man kan gå dit och lyssna för att kontrollera frekvensen; försöker man sända (makron, CW, tal, TUNE) visas en varning och radion går inte över till sändning.
+
 ### PTT och fördröjningar
 
 | PTT | Hur |
@@ -694,9 +729,16 @@ Under en contest är RBN-flödet hundratals spottar i minuten: hellre en närlig
 
 ### Bandmap
 
-Panelen **Bandmap e cluster** (Bandmap och kluster) visar spottar på aktuellt band från de senaste 30 minuterna (högst 120), i frekvensordning:
+Panelen **Bandmap e cluster** (Bandmap och kluster) visar spottar på aktuellt band från de senaste 30 minuterna (högst 200) på sin frekvens, på en lodrät linjal som i QARTest:
 
-- i gult multiplikatorerna, i ljusblått de nya, i grått överstrukna dubbletterna; statusen räknas om mot loggen vid varje ändring;
+- **linjal till vänster** med frekvenserna; **klick på linjalen**: radion går till den frekvensen (verktygstipset under musen visar vart);
+- **orange linje**: radions frekvens; bandmappen följer den;
+- **mushjul**: bläddrar genom bandet; **Ctrl + mushjul** eller knapparna **+ / −** i rubriken: zoom (valet sparas);
+- etiketter nära varandra överlappar inte: de flyttas en rad ned, med ett streck som pekar på den verkliga frekvensen;
+- **Ctrl+A**: visar eller döljer bandmappen (i den stora layouten stängs kolumnen och loggen blir bredare);
+- i **Impostazioni › Rete…** (Inställningar › Nätverk…), avsnittet **Band map**: **ordningen** (frekvenser stigande eller fallande uppifrån och ned) och de **lediga områdena**: om rutan är markerad färgas de delar av bandet som ligger minst 500 Hz (CW, RTTY, digitala) eller 3,5 kHz (SSB, AM, FM) från varje spot med den valda färgen (som standard genomskinligt grönt, #3338B000); båda värdena ändras där. De beräknas bara utifrån de mottagna spottarna: ett område utan spottar är inte nödvändigtvis ledigt i luften;
+
+- färger som i N1MM: i grönt de som är värda minst två olika multiplikatorer, i rött de som är värda en, i ljusblått de nya, i grått överstrukna dubbletterna; statusen räknas om mot loggen vid varje ändring;
 - spottar på band utanför contesten tas inte med; spottar i trafiksätt utanför contesten visas inte (trafiksättet är det som anges i spotten, annars härleds det från frekvensen);
 - **klick** på en spot: QSY, anropssignal i fältet och byte till S&P, som N1MM;
 - **Ctrl+↑ / Ctrl+↓**: föregående eller nästa spot på bandet, dubbletter hoppas över.
@@ -917,6 +959,20 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | + | CT-stil: F3 (TU) och logga |
 | F1–F12 | CW-/RTTY-makron eller röstmeddelanden |
 | Esc | stoppar sändningen (även TUNE och kön av röstmeddelanden), var fokus än är |
+| Ctrl+F1 / Ctrl+F2 | nästa / föregående trafiksätt bland contestens (som QARTest) |
+| Alt+F1 / Alt+F2 | nästa / föregående band bland contestens |
+| Alt+F9 / Alt+F10 | CW-hastighet −2 / +2 WPM |
+| Ctrl+T | tune (bara i CW) |
+| Ctrl+Home / Ctrl+End | första / sista QSO i loggen |
+| Alt+E | avslutar programmet |
+| Ctrl+A | visar eller döljer bandmap / kluster |
+| Ctrl+B / Ctrl+Shift+B | vrider rotorn mot stationen / stoppar rotorn |
+| Alt+F3 | spot till klustret för anropssignalen i fältet (eller för senaste QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: den egna anropssignalen på aktuell frekvens (kontrollera att reglerna tillåter det) |
+| Alt+T | kommando till klustret |
+| Alt+N | anteckning för pågående QSO (stannar i loggen) |
+| Ctrl+Shift+S | redigerar valt QSO eller det senaste (skickat löpnummer) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | tar fram panelen Punti (Poäng) (rate, sammanfattning, zoner, multiplikatorer) |
 | Alt+W | rensar inmatningsraden |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ångrar den senaste ändringen i loggen |
@@ -928,7 +984,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Alt+L | rotorn mot stationen |
 | Alt+Shift+L | rotorn, long path |
 | Del (i loggen) | tar bort det markerade QSO:t |
-| Ctrl+F1 | fönster med kortkommandon (även **Aiuto › Tasti rapidi**, Hjälp › Kortkommandon) |
+| Alt+H | fönster med kortkommandon (även **Aiuto › Tasti rapidi**, Hjälp › Kortkommandon) |
 
 | Mus | Var | Vad den gör |
 |---|---|---|

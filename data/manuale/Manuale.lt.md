@@ -190,7 +190,7 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 
 **Punteggio** (Rezultatas). Lentelė pagal diapazonus su QSO, taškais ir po stulpelį kiekvienam daugiklio tipui, toliau sumos, rezultatas, formulė, pakartotiniai, tempas per paskutinius 10 ir 100 QSO bei trukmė.
 
-**Bandmap e cluster** (Bandmap ir klasteris). Dabartinio diapazono paskutinių 30 minučių spotai, surikiuoti pagal dažnį (11 skyrius).
+**Bandmap e cluster** (Bandmap ir klasteris). Dabartinio diapazono paskutinių 30 minučių spotai, spustelimoje dažnių liniuotėje (11 skyrius).
 
 **Mappa** (Žemėlapis). Trys vaizdai, pasirenkami skydelio išskleidžiamajame meniu: **Locatori (VHF)** (Lokatoriai), **Zone CQ** (CQ zonos), **Zone ITU** (ITU zonos). Pradinis vaizdas priklauso nuo varžybų.
 
@@ -624,6 +624,41 @@ Tinklo Icom ir Kenwood transiveriams įrašykite IP adresą, prievadą (0 = stan
 
 > ⚠ Dėmesio: Garsas per tinklą dar turi būti išbandytas: formatai paimti iš wfview ir open890. Su Kenwood, jei prie transiverio prijungta kita programa (ARCP-890), transiveris atmeta ryšį.
 
+### SDRplay CW priėmime ir diversity
+
+Kaip NBMODES-IC8TEM, SDRplay imtuvas (RSP1A, RSPdx, RSPduo…) gali padėti transiveriui priimant CW. Reikia SDRplay API, kuri įdiegiama iš SDRplay svetainės: ji neįtraukta į YA-CONTEST. Įjungiama **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Nustatymai › Transiveris, manipuliatorius ir garsas… › SDRplay CW priėmime), kai CW dekoderis įjungtas.
+
+- SDR pats seka transiverio dažnį. Jo centras yra 25 kHz šalia signalo, kad trikdis centre jo neuždengtų.
+- **LO lock** (numatytai įjungta, kaip SDRuno mygtukas LO LOCK): SDR centras (LO) lieka vietoje ir juda tik kanalas; iš naujo centruojama tik tada, kai dažnis išeina iš priimamos juostos. Išjungta: centruojama ir tada, kai signalas priartėja prie centro.
+- Iš IQ gaunamas CW kanalas, su filtru tokio pat pločio kaip transiverio ir tuo pačiu tonu (pitch).
+- **Diversity** įjungta: transiveris ir SDR dirba kartu. Programa nuolat matuoja vėlinimą tarp jų (garso plokštė prieš USB) ir jį kompensuoja; kas 10 ms dekoderis klausosi imtuvo su geresniu signalu ir persijungia greičiau nei per penktadalį sekundės, kai vienas iš jų nusilpsta (fading). CW eilutėje matyti, kuris priima, abiejų signalo ir triukšmo santykis bei vėlinimas.
+- Diversity išjungta: dekoderis klausosi tik SDR.
+
+> ℹ Pastaba: Diversity veikia su transiverio garsu iš garso plokštės. Su tinklo transiveriais (LAN garsas) SDR galima naudoti vieną.
+
+**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Nustatymai › SDRplay panadapteris…) atveria atskirą langą (jį galima perkelti į kitą ekraną) su viso SDR priimamo ruožo (numatytai 192 kHz) spektru (viršuje) ir kriokliu (apačioje), ir ne CW režime: jei SDR dar neįjungtas, jis įjungiamas panadapteriui.
+
+- skalė viršuje rodo tikrąjį dažnį, ir su transverteriais (transiverio ar SDR);
+- **oranžinė linija** yra transiverio dažnis; po pele punktyrinė linija rodo to taško dažnį;
+- **spustelėjimas** ant signalo: transiveris pereina į tą dažnį (su transiverio transverteriu – į teisingą tarpinį dažnį);
+- **pelės ratukas**: krioklio kontrastas (intervalas nuo 20 iki 100 dB);
+- kai **LO lock** įjungtas, langas lieka vietoje, kol transiveris juda priimamo ruožo viduje; jis pasislenka tik tada, kai dažnis išeina už kraštų.
+
+Uždarius langą SDR išjungiamas, jei jo nereikia CW.
+
+### Transverteris
+
+**Impostazioni › Radio, keyer e audio… › Transverter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Transverteris):
+
+- **Sulla radio** (Ant transiverio): transiveris dirba tarpiniu dažniu (pvz., 28 MHz), o transverteris perkelia į diapazoną (pvz., 144 MHz su 116 MHz osciliatoriumi). Programa rodo, registruoja ir siunčia į klasterį tikrąjį dažnį; kai keičiate dažnį (bandmap, šaukinio laukas, makrokomandos), transiveris gauna teisingą tarpinį dažnį.
+- **SDR sulla IF della radio** (SDR ant transiverio tarpinio dažnio) (numatytai įjungta): SDR, prijungtas prie transiverio transverterio tarpinio dažnio, atlieka tą pačią atimtį, RF − osciliatorius: esant 144,350 MHz ir 116 MHz osciliatoriui SDR eina į 28,350 MHz, ne į 144,350.
+- **Sull'SDR** (Ant SDR): SDR, priimantis už savo transverterio (turi pirmenybę prieš aukščiau esantį langelį).
+- **Oscillatore sopra** (Osciliatorius viršuje): transverteriams, kuriuose tikrasis dažnis yra osciliatorius minus tarpinis dažnis.
+
+### Švyturiai (beacons)
+
+**Impostazioni › Radio, keyer e audio…** (Nustatymai › Transiveris, manipuliatorius ir garsas…) langelis **Beacon** (Švyturys) (numatytai įjungtas) blokuoja siuntimą švyturių ruožuose: 144,400–144,500, 432,400–432,490 ir 1296,800–1296,994 MHz (tikrasis dažnis, ir su transverteriu). Ten galima nueiti paklausyti, kad patikrintumėte dažnį; jei bandote siųsti (makrokomandos, CW, balsas, TUNE), pasirodo įspėjimas ir transiveris nepereina į siuntimą.
+
 ### PTT ir delsos
 
 | PTT | Kaip |
@@ -694,9 +729,16 @@ Varžybų metu RBN srautas siekia šimtus spotų per minutę: geriau artimas maz
 
 ### Bandmap
 
-Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono paskutinių 30 minučių spotus (ne daugiau kaip 120), surikiuotus pagal dažnį:
+Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono paskutinių 30 minučių spotus (ne daugiau kaip 200) jų dažnyje, vertikalioje liniuotėje kaip QARTest:
 
-- daugikliai geltonai, nauji žydrai, pakartotiniai pilkai perbraukti; būsena perskaičiuojama pagal žurnalą po kiekvieno pakeitimo;
+- **liniuotė kairėje** su dažniais; **spustelėjimas liniuotėje**: transiveris pereina į tą dažnį (patarimas po pele rodo, kur);
+- **oranžinė linija**: transiverio dažnis; bandmap seka jį;
+- **pelės ratukas**: slenka diapazonu; **Ctrl + ratukas** arba mygtukai **+ / −** pavadinime: mastelis (pasirinkimas išlieka);
+- artimos etiketės nepersidengia: jos nusileidžia viena eilute žemiau, su brūkšneliu, rodančiu tikrąjį dažnį;
+- **Ctrl+A**: parodo arba paslepia bandmap (dideliame išdėstyme stulpelis užsidaro ir žurnalas praplatėja);
+- **Impostazioni › Rete…** (Nustatymai › Tinklas…), skyriuje **Band map**: **tvarka** (dažniai didėjantys arba mažėjantys iš viršaus į apačią) ir **laisvi tarpai**: jei langelis pažymėtas, diapazono sritys, nutolusios nuo bet kurio spoto bent 500 Hz (CW, RTTY, skaitmeniniai) arba 3,5 kHz (SSB, AM, FM), nuspalvinamos pasirinkta spalva (numatyta permatoma žalia, #3338B000); abi reikšmės keičiamos ten. Jie skaičiuojami tik iš gautų spotų: tarpas be spotų eteryje nebūtinai laisvas;
+
+- spalvos kaip N1MM: žaliai tie, kurie verti bent dviejų skirtingų daugiklių, raudonai tie, kurie verti vieno, žydrai nauji, pilkai perbraukti pakartotiniai; būsena perskaičiuojama pagal žurnalą po kiekvieno pakeitimo;
 - spotai iš varžybose nenaudojamų diapazonų nepriimami; spotai varžybose nenaudojamais režimais nerodomi (režimas yra spote nurodytas, kitu atveju nustatomas pagal dažnį);
 - **spustelėjimas** ant spoto: QSY, šaukinys į lauką ir perjungimas į S&P, kaip N1MM;
 - **Ctrl+↑ / Ctrl+↓**: ankstesnis arba kitas spotas diapazone, praleidžiant pakartotinius.
@@ -917,6 +959,20 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | + | CT stilius: F3 (TU) ir įrašyti |
 | F1–F12 | CW/RTTY makrokomandos arba balso pranešimai |
 | Esc | sustabdo siuntimą (taip pat TUNE ir balso pranešimų eilę), kad ir kur būtų fokusas |
+| Ctrl+F1 / Ctrl+F2 | kita / ankstesnė moduliacija iš varžybų turimų (kaip QARTest) |
+| Alt+F1 / Alt+F2 | kitas / ankstesnis diapazonas iš varžybų turimų |
+| Alt+F9 / Alt+F10 | CW greitis −2 / +2 WPM |
+| Ctrl+T | tune (tik CW) |
+| Ctrl+Home / Ctrl+End | pirmas / paskutinis žurnalo QSO |
+| Alt+E | išeina iš programos |
+| Ctrl+A | parodo arba paslepia bandmap / klasterį |
+| Ctrl+B / Ctrl+Shift+B | pasuka sukimo įrenginį į stotį / sustabdo sukimo įrenginį |
+| Alt+F3 | spotas į klasterį apie lauke esantį šaukinį (arba paskutinio QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: savo šaukinys dabartiniame dažnyje (patikrinkite, ar nuostatai tai leidžia) |
+| Alt+T | komanda klasteriui |
+| Alt+N | pastaba vykstančiam QSO (lieka žurnale) |
+| Ctrl+Shift+S | redaguoja pasirinktą arba paskutinį QSO (išsiųstas eilės numeris) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | parodo skydelį Punti (Taškai) (rate, suvestinė, zonos, daugikliai) |
 | Alt+W | išvalo įvedimo eilutę |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atšaukia paskutinį žurnalo pakeitimą |
@@ -928,7 +984,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+L | sukimo įrenginys į stotį |
 | Alt+Shift+L | sukimo įrenginys, ilgasis kelias |
 | Del (žurnale) | ištrina pažymėtą QSO |
-| Ctrl+F1 | sparčiųjų klavišų langas (taip pat **Aiuto › Tasti rapidi**, Pagalba › Spartieji klavišai) |
+| Alt+H | sparčiųjų klavišų langas (taip pat **Aiuto › Tasti rapidi**, Pagalba › Spartieji klavišai) |
 
 | Pelė | Kur | Ką daro |
 |---|---|---|

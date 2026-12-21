@@ -43,6 +43,9 @@ public static class AdifWriter
         Mode.PSK => ("PSK", "PSK31"),
         Mode.FT8 => ("FT8", ""),
         Mode.FT4 => ("MFSK", "FT4"),
+        Mode.MSK144 => ("MSK144", ""),
+        Mode.JT6M => ("JT6M", ""),
+        Mode.FSK441 => ("FSK441", ""),
         _ => ("DATA", ""),
     };
 
@@ -176,7 +179,8 @@ public static class AdifReader
         return m switch
         {
             "CW" => Mode.CW, "SSB" or "USB" or "LSB" => Mode.SSB, "FM" => Mode.FM, "AM" => Mode.AM, "RTTY" => Mode.RTTY,
-            "PSK" or "PSK31" or "PSK63" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => Mode.DIGI,
+            "PSK" or "PSK31" or "PSK63" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4,
+            "MSK144" => Mode.MSK144, "JT6M" => Mode.JT6M, "FSK441" => Mode.FSK441, _ => Mode.DIGI,
         };
     }
 }

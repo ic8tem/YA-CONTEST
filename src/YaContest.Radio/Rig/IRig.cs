@@ -101,7 +101,7 @@ public static class RigModes
             Mode.AM => "AM",
             Mode.FM => "FM",
             Mode.RTTY => o.RttyAsAfsk ? "PKTLSB" : "RTTY",
-            Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI => o.DigitalUsesDataMode ? "PKTUSB" : "USB",
+            Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI or Mode.MSK144 or Mode.JT6M or Mode.FSK441 => o.DigitalUsesDataMode ? "PKTUSB" : "USB",
             _ => "USB",
         };
     }

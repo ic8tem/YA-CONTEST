@@ -184,6 +184,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly Settings _s;
     readonly string _id;
     readonly TextBox _name, _email, _club, _ops, _hCall, _hLoc;
+    readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
     readonly List<CategoryRule> _ediCats = new();
@@ -197,6 +198,24 @@ public sealed class ContestHeaderDialog : FormDialog
         Section("Stazione in questo contest");
         _hCall = Row("Nominativo", Tb(h.Call.Length > 0 ? h.Call : s.GeneralCall, true), $"Di serie quello generale ({s.GeneralCall}); cambiato qui vale solo in questo contest.");
         _hLoc = Row("Locatore", Tb(h.Locator.Length > 0 ? h.Locator : s.GeneralLocator, true), $"Di serie quello generale ({s.GeneralLocator}); es. in portatile da un altro quadrato.");
+        if (def != null && (def.Bands.Count > 1 || MainWindow.AllContestModes(def).Count > 1))
+        {
+            // bande e modi che usi: i pulsanti delle bande e il cambio di modo propongono solo questi
+            Section("Bande e modi che usi");
+            WrapPanel Checks(IEnumerable<string> items, List<string> picked, List<CheckBox> into)
+            {
+                var wp = new WrapPanel();
+                foreach (var it in items)
+                {
+                    var cb = new CheckBox { Content = it, Tag = it, IsChecked = picked.Count == 0 || picked.Contains(it, StringComparer.OrdinalIgnoreCase), Margin = new Thickness(0, 0, 12, 0) };
+                    into.Add(cb); wp.Children.Add(cb);
+                }
+                return wp;
+            }
+            Row("Bande", Checks(def.Bands, h.Bands, _bandChecks), "Tutte spuntate = tutte quelle del regolamento.");
+            Row("Modi", Checks(MainWindow.AllContestModes(def).Select(m => m.ToString()), h.Modes, _modeChecks),
+                "Nei contest VHF «DIGI» comprende FT8, FT4 e il meteor scatter (MSK144, JT6M, FSK441); se il regolamento ammette i modi digitali solo a 50 MHz, sulle altre bande il QSO viene segnalato.");
+        }
         Section("Per l'intestazione dei log");
         _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
         // contest con log EDI (VHF in Europa): la sezione è quella del regolamento, scritta nel campo PSect
@@ -236,6 +255,9 @@ public sealed class ContestHeaderDialog : FormDialog
         var nc = (_hCall.Text ?? "").Trim().ToUpperInvariant(); var nl = (_hLoc.Text ?? "").Trim().ToUpperInvariant();
         h.Call = nc == _s.GeneralCall.ToUpperInvariant() ? "" : nc;        // uguale a quello generale = segue quello generale
         h.Locator = nl == _s.GeneralLocator.ToUpperInvariant() ? "" : nl;
+        static List<string> Picked(List<CheckBox> cbs) => cbs.All(c => c.IsChecked == true) ? new() : cbs.Where(c => c.IsChecked == true).Select(c => (string)c.Tag!).ToList();
+        if (_bandChecks.Count > 0) h.Bands = Picked(_bandChecks);
+        if (_modeChecks.Count > 0) h.Modes = Picked(_modeChecks);
         h.Name = _name.Text ?? ""; h.Email = _email.Text ?? ""; h.Club = _club.Text ?? ""; h.Operators = (_ops.Text ?? "").Trim().ToUpperInvariant();
         // parole non gestite qui (es. DXPEDITION per l'IOTA) restano nella categoria salvata
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();

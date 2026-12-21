@@ -2,7 +2,7 @@
 namespace YaContest.Core.Model;
 
 /// <summary>Modo operativo come lo intende un contest.</summary>
-public enum Mode { CW, SSB, FM, AM, RTTY, PSK, FT8, FT4, DIGI }
+public enum Mode { CW, SSB, FM, AM, RTTY, PSK, FT8, FT4, DIGI, MSK144, JT6M, FSK441 }
 
 /// <summary>Una banda radioamatoriale, identificata dal nome usato nei log (es. "20", "2m").</summary>
 public sealed record Band(string Name, double LowKHz, double HighKHz, string CabrilloFreq)

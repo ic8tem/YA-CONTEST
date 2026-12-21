@@ -1757,7 +1757,7 @@ public sealed partial class AppServices : IDisposable
     {
         var s = _w.Session;
         if (s == null || m.DxCall.Length < 3) return;
-        var mode = m.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, "MSK144" or "Q65" or "JT65" => Mode.DIGI, _ => Mode.DIGI };
+        var mode = m.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, "MSK144" => Mode.MSK144, "JT6M" => Mode.JT6M, "FSK441" => Mode.FSK441, _ => Mode.DIGI };
         var khz = m.TxFrequencyHz / 1000.0;
         var q = new Qso
         {

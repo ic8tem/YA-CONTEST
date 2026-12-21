@@ -64,7 +64,7 @@ public static class EdiWriter
     public static int ModeCode(Mode m) => m switch
     {
         Mode.SSB => 1, Mode.CW => 2, Mode.AM => 5, Mode.FM => 6,
-        Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI => 7,
+        Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI or Mode.MSK144 or Mode.JT6M or Mode.FSK441 => 7,
         _ => 0,
     };
 

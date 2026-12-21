@@ -814,6 +814,14 @@ public sealed class ScoringEngine
     }
 
     /// <summary>Scambio da inviare, già composto (es. "599 15", "59 001 JN70FQ").</summary>
+    /// <summary>Moltiplicatori che un QSO porta (tipo, valore), anche se non nuovi: per la tabella per banda e per modo.</summary>
+    public List<(string Id, string Label, string Value)> MultValuesOf(Qso q)
+    {
+        var x = Prepare(q);
+        return MultValues(x).Where(t => t.Value.Length > 0)
+            .Select(t => (t.Rule.Id, t.Rule.Label.Length > 0 ? t.Rule.Label : t.Rule.Id, t.Value)).ToList();
+    }
+
     public string SentExchange(int serial, Mode mode)
     {
         var my = _myTypes.Count > 0 ? _myTypes : new List<string> { "*" };

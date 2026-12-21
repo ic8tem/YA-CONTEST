@@ -170,6 +170,8 @@ public sealed class Settings
     /// <summary>Mappa dei locatori: nomi dei quadrati (JN70…) e coste/confini.</summary>
     public bool MapLocatorLabels { get; set; } = true;
     public bool MapBorders { get; set; } = true;
+    /// <summary>Larghezze delle colonne scelte trascinando le divisioni, per disposizione automatica.</summary>
+    public Dictionary<string, string> AutoLayoutWidths { get; set; } = new();
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
     /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
     public bool ShowVhfMap { get; set; } = true;
@@ -340,4 +342,7 @@ public sealed class ContestHeader
     /// <summary>Nominativo e locatore usati in questo contest; vuoti = quelli generali di Impostazioni › Stazione.</summary>
     public string Call { get; set; } = "";
     public string Locator { get; set; } = "";
+    /// <summary>Bande e modi che usi in questo contest (vuoto = tutti quelli del regolamento).</summary>
+    public List<string> Bands { get; set; } = new();
+    public List<string> Modes { get; set; } = new();
 }

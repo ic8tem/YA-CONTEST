@@ -142,6 +142,8 @@ Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) l
 
 Nei contest VHF la mappa è facoltativa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (di serie sì).
 
+Fra una colonna e l'altra c'è una divisione da trascinare col mouse per allargare o stringere le colonne (band map, log, check, punti/mappa); le larghezze scelte restano, per ogni disposizione.
+
 Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, FT4) e in CW col decodificatore acceso. Il riquadro **QTC** compare solo nei contest che hanno i QTC (WAE). Nei contest con i locatori la mappa è quella dei locatori. La mappa dei locatori si sposta trascinandola col mouse; la rotella cambia lo zoom (resta fermo il punto sotto il mouse); doppio clic = di nuovo centrata sul tuo locatore. Un clic su un pallino mostra per 15 secondi i dettagli del QSO: nominativo, ora, banda, modo, scambio inviato e ricevuto, km, punti e bonus. Nel titolo della mappa: **Etichette** (nomi dei quadrati, quando c'è posto) e **Confini** (coste e confini di Stato, anche sulle mappe delle zone); le scelte restano. La scelta **Stati USA** mostra i 50 stati (Alaska e Hawaii nel riquadro in basso): verdi quelli lavorati (dallo scambio ricevuto), con il conto in basso.
 
 **Fascia del punteggio.** Sotto la striscia della radio, in grande: QSO, punti, moltiplicatori (se il contest li ha), QTC e rate. Nella striscia della radio, accanto allo stato della radio: nei contest VHF l'**ODX** (nominativo e km) con il punteggio a destra nella fascia; in HF il **punteggio**. Nel log l'ultima colonna mostra i moltiplicatori nuovi e, nei contest con bonus (IAC: quadrato nuovo), il bonus preso con quel QSO (es. «bonus +500 JN61»).
@@ -197,6 +199,8 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 **Log.** Colonne: UTC, Banda, Modo, Nominativo (con «(dupe)» per i doppi), Inviato, poi un campo ricevuto per colonna con le etichette del contest, Pt (punti) e Molt. (moltiplicatori nuovi; «×2», «×3» se il QSO ne porta più d'uno). Doppio clic su una riga: modifica del QSO. Canc: cancella il QSO selezionato. Dopo un clic sul log basta scrivere: lettere, cifre e Invio tornano nel campo del nominativo.
 
 **Check partial.** Quattro gruppi: nominativi di MASTER.SCP/Master.dta che contengono quello che scrivi (quello identico in colore), **N+1** (nominativi che differiscono di un segno, ordinati per l'errore tipico del modo), **Nel log** (ultimi QSO con nominativi simili; in grigio quelli sulla banda attuale), **Call history / locatore**. Clic su un nominativo: va nel campo del nominativo.
+
+**Moltiplicatori per banda e per modo** (**Modifica › Moltiplicatori per banda e per modo…** o **Ctrl+M**): una finestra con una tabella per ogni tipo di moltiplicatore (paese, zona, IOTA, provincia…); per ogni valore collegato un segno di spunta nelle colonne delle bande e dei modi (CW, SSB, DIG) dove l'hai già lavorato, e in fondo i totali. Si aggiorna da sola a ogni QSO; la casella **Cerca** filtra (es. DL, 14, EU-031).
 
 **Punteggio.** Tabella per banda con QSO, punti e una colonna per ogni tipo di moltiplicatore, poi i totali, il punteggio, la formula, (dai 50 MHz in su) le colonne **Media pt** (punti per QSO, con il calcolo del regolamento) e **Media km** (media reale della distanza, senza moltiplicatori né punti bonus), i doppi, il rate sugli ultimi 10 e 100 QSO e la durata.
 

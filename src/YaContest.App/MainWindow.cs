@@ -293,7 +293,7 @@ public sealed partial class MainWindow : Window
             Item("Esci", Close),
         };
         var edit = new MenuItem { Header = "Modifica" };
-        edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
+        edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected), Item("Moltiplicatori per banda e per modo…", OpenMultWindow, new KeyGesture(Key.M, KeyModifiers.Control)) };
         var conf = new MenuItem { Header = "Impostazioni" };
         MenuItem? enterItem = null, rowsItem = null, mapItem = null;
         string MapLabel() => $"Mappa nei contest VHF: {(_s.ShowVhfMap ? "sì" : "no")} — cambia";
@@ -459,7 +459,40 @@ public sealed partial class MainWindow : Window
             Grid.SetRow(_tabs, 1); right.Children.Add(_tabs);
             Grid.SetColumn(right, 2); _main.Children.Add(right);
         }
+        AddColumnSplitters($"{lay}|{(vhf && _s.ShowVhfMap ? "vhfmap" : "std")}");
         ApplyBandmapVisibility();
+    }
+
+    /// <summary>
+    /// Disposizioni automatiche: fra una colonna e l'altra una divisione da trascinare col mouse; le larghezze
+    /// scelte restano (per disposizione: compatta, media, larga, con o senza mappa VHF).
+    /// </summary>
+    void AddColumnSplitters(string key)
+    {
+        int n = _main.ColumnDefinitions.Count;
+        if (_s.AutoLayoutWidths.TryGetValue(key, out var saved))
+        {
+            var parts = saved.Split(',');
+            if (parts.Length == n)
+                for (int i = 0; i < n; i++)
+                    if (parts[i] != "*" && double.TryParse(parts[i], System.Globalization.NumberStyles.Float, CultureInfo.InvariantCulture, out var w) && w >= 60)
+                        _main.ColumnDefinitions[i].Width = new GridLength(w);
+        }
+        for (int i = 1; i < n; i++)
+        {
+            var sp = new GridSplitter
+            {
+                ResizeDirection = GridResizeDirection.Columns, Width = 6, HorizontalAlignment = HorizontalAlignment.Left,
+                Background = Brushes.Transparent, ZIndex = 10,
+            };
+            ToolTip.SetTip(sp, "Trascina per allargare o stringere le colonne");
+            Grid.SetColumn(sp, i); _main.Children.Add(sp);
+            sp.DragCompleted += (_, _) =>
+            {
+                var ws = _main.ColumnDefinitions.Select((c, j) => c.Width.IsStar ? "*" : (j == 0 && _bandmapHidden && _bandmapColWidth is { } bw ? bw.Value : c.ActualWidth).ToString("0", CultureInfo.InvariantCulture));
+                _s.AutoLayoutWidths[key] = string.Join(",", ws); _s.Save();
+            };
+        }
     }
 
     /// <summary>Ctrl+A (come QARTest): band map / cluster fa apparire o scomparire il riquadro.</summary>
@@ -632,7 +665,7 @@ public sealed partial class MainWindow : Window
     }
 
     static string ModeGroup(Mode m) => m switch { Mode.SSB or Mode.FM or Mode.AM => "SSB", Mode.CW => "CW", Mode.RTTY => "RTTY", Mode.FT8 => "FT8", Mode.FT4 => "FT4", _ => "DIGI" };
-    static Mode ParseMode(string s) => s.ToUpperInvariant() switch { "CW" => Mode.CW, "SSB" or "PH" => Mode.SSB, "FM" => Mode.FM, "RTTY" or "RY" => Mode.RTTY, "PSK" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => Mode.DIGI };
+    static Mode ParseMode(string s) => s.ToUpperInvariant() switch { "CW" => Mode.CW, "SSB" or "PH" => Mode.SSB, "FM" => Mode.FM, "RTTY" or "RY" => Mode.RTTY, "PSK" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4, "MSK144" => Mode.MSK144, "JT6M" => Mode.JT6M, "FSK441" => Mode.FSK441, _ => Mode.DIGI };
 
     async Task PickContest()
     {
@@ -667,6 +700,7 @@ public sealed partial class MainWindow : Window
         _odx.FontSize = vhfDef ? 20 : 26;
         _scoreStatus.IsVisible = vhfDef;
         _score.Update(s, Rate(10), Rate(100));
+        _multWin?.Fill();
         _map.Update(s, _s.Station.Locator);
         _qtc.Refresh();
         RefreshRadio();
@@ -691,7 +725,16 @@ public sealed partial class MainWindow : Window
             _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 90 });
         // larghezze minime; le colonne si allargano da sole sul contenuto (UTC intero, IOTA EU-121…)
         Col("UTC", "Time", 86); Col("Banda", "Band", 54); Col("Modo", "Mode", 54); Col("Nominativo", "Call", 104);
-        Col("Inviato", "Sent", 84);
+        // inviato diviso come il ricevuto: RST tx, Nr tx e l'eventuale moltiplicatore che invio (IOTA, provincia, zona…);
+        // il proprio locatore (uguale in tutti i QSO) non ha colonna
+        var sentSpec = def?.SentFor("*") ?? new List<string> { "rst", "serial" };
+        for (int i = 0; i < sentSpec.Count && i < LogRow.MaxFields; i++)
+        {
+            var k = sentSpec[i];
+            if (k is "locator" or "locator4") continue;
+            var h = k switch { "rst" => "RST tx", "serial" => "Nr tx", "cqzone" => "Zona tx", "ituzone" => "ITU tx", "province" => "Prov. tx", "asc" => "ASC tx", "iota" => "IOTA tx", _ => k + " tx" };
+            Col(h, $"S[{i}]", k == "rst" ? 54 : k == "serial" ? 60 : 80);
+        }
         // campi ricevuti: per posizione, con le etichette di tutti i tipi di stazione (es. «Stato/Potenza»)
         var specs = def == null || def.Rcvd.Count == 0
             ? new List<List<ExchangeField>> { new() { new ExchangeField { Id = "rst", Kind = "rst", Label = "RST" }, new ExchangeField { Id = "nr", Kind = "serial", Label = "Nr" } } }
@@ -699,7 +742,7 @@ public sealed partial class MainWindow : Window
         int n = specs.Max(l => l.Count);
         for (int i = 0; i < n && i < LogRow.MaxFields; i++)
         {
-            var labels = specs.Where(l => i < l.Count).Select(l => l[i].Kind == "rst" ? "RST" : l[i].Label.Length > 0 ? l[i].Label : l[i].Id)
+            var labels = specs.Where(l => i < l.Count).Select(l => l[i].Kind == "rst" ? "RST rx" : l[i].Kind == "serial" ? "Nr rx" : l[i].Label.Length > 0 ? l[i].Label : l[i].Id)
                               .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             var h = string.Join("/", labels);
             bool rst = specs.All(l => i >= l.Count || l[i].Kind == "rst");
@@ -844,17 +887,41 @@ public sealed partial class MainWindow : Window
     string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
 
     /// <summary>Modi del contest aperto; «DIGI» vale come RTTY e PSK.</summary>
+    /// <summary>Modi del contest, ristretti a quelli scelti in «Dati e categoria di questo contest» (se scelti).</summary>
     List<Mode> ContestModes()
     {
+        var all = AllContestModes(_session?.Def);
+        var pick = _session == null ? null : _s.ContestHeaders.GetValueOrDefault(_session.Def.Id)?.Modes;
+        var sel = pick is { Count: > 0 } ? all.Where(m => pick.Contains(m.ToString(), StringComparer.OrdinalIgnoreCase)).ToList() : all;
+        return sel.Count > 0 ? sel : all;
+    }
+
+    /// <summary>Tutti i modi ammessi dal contest; nei contest VHF «DIGI» vuol dire FT8, FT4 e i modi del meteor scatter (MSK144, JT6M, FSK441).</summary>
+    public static List<Mode> AllContestModes(ContestDefinition? def)
+    {
         var modes = new List<Mode>();
-        foreach (var m in _session?.Def.Modes ?? new List<string> { "CW" })
+        bool vhf = def != null && def.Bands.Count > 0 && def.Bands.All(b => ContestPicker.VhfBands.Contains(b));
+        foreach (var m in def?.Modes ?? new List<string> { "CW" })
         {
-            if (m.Equals("DIGI", StringComparison.OrdinalIgnoreCase)) { modes.Add(Mode.RTTY); modes.Add(Mode.PSK); }
+            if (m.Equals("DIGI", StringComparison.OrdinalIgnoreCase))
+            {
+                if (vhf) modes.AddRange(new[] { Mode.FT8, Mode.FT4, Mode.MSK144, Mode.JT6M, Mode.FSK441 });
+                else { modes.Add(Mode.RTTY); modes.Add(Mode.PSK); }
+            }
             else modes.Add(ParseMode(m));
         }
         modes = modes.Distinct().ToList();
         if (modes.Count == 0) modes.Add(Mode.CW);
         return modes;
+    }
+
+    /// <summary>Bande del contest, ristrette a quelle scelte per questo contest (se scelte).</summary>
+    List<string> ContestBands()
+    {
+        if (_session == null) return new();
+        var pick = _s.ContestHeaders.GetValueOrDefault(_session.Def.Id)?.Bands;
+        var sel = pick is { Count: > 0 } ? _session.Def.Bands.Where(b => pick.Contains(b, StringComparer.OrdinalIgnoreCase)).ToList() : _session.Def.Bands.ToList();
+        return sel.Count > 0 ? sel : _session.Def.Bands.ToList();
     }
 
     void CycleMode(int dir = 1)
@@ -868,7 +935,7 @@ public sealed partial class MainWindow : Window
     void StepBand(int dir)
     {
         if (_session == null || _session.Def.Bands.Count == 0) return;
-        var bands = _session.Def.Bands;
+        var bands = ContestBands();
         var i = bands.IndexOf(CurrentBand);
         var nb = bands[i < 0 ? 0 : ((i + dir) % bands.Count + bands.Count) % bands.Count];
         Services?.QsyBand(nb);
@@ -920,7 +987,7 @@ public sealed partial class MainWindow : Window
     {
         var allowed = ContestModes();
         var menu = new ContextMenu();
-        foreach (var m in new[] { Mode.CW, Mode.SSB, Mode.RTTY, Mode.PSK, Mode.FT8, Mode.FT4, Mode.FM })
+        foreach (var m in new[] { Mode.CW, Mode.SSB, Mode.RTTY, Mode.PSK, Mode.FT8, Mode.FT4, Mode.FM, Mode.MSK144, Mode.JT6M, Mode.FSK441 })
         {
             var mm = m;
             var it = new MenuItem { Header = (m == _mode ? "● " : "   ") + m + (allowed.Contains(m) ? "" : "   (non previsto dal regolamento: QSO a 0 punti)") };
@@ -1103,7 +1170,7 @@ public sealed partial class MainWindow : Window
     {
         _bandPanel.Children.Clear();
         if (_session == null) return;
-        foreach (var b in _session.Def.Bands.Take(10))
+        foreach (var b in ContestBands().Take(12))
         {
             var cur = b == CurrentBand;
             var st = ev?.BandStatus.GetValueOrDefault(b) ?? "";
@@ -1493,6 +1560,17 @@ public sealed partial class MainWindow : Window
         return it;
     }
 
+    MultWindow? _multWin;
+    /// <summary>Finestra dei moltiplicatori collegati per banda e per modo (si aggiorna da sola dopo ogni QSO).</summary>
+    void OpenMultWindow()
+    {
+        if (_session == null) return;
+        if (_multWin != null) { _multWin.Fill(); _multWin.Activate(); return; }
+        _multWin = new MultWindow(this);
+        _multWin.Closed += (_, _) => _multWin = null;
+        _multWin.Show(this);
+    }
+
     void OpenFolder(string dir)
     {
         try
@@ -1530,6 +1608,8 @@ public sealed class LogRow
         }
     }
     public const int MaxFields = 8;
+    /// <summary>Campi inviati (dallo scambio inviato), uno per colonna.</summary>
+    public string[] S { get { var t = Sent.Split(' ', StringSplitOptions.RemoveEmptyEntries); return Enumerable.Range(0, MaxFields).Select(i => i < t.Length ? t[i] : "").ToArray(); } }
     /// <summary>Campi ricevuti, uno per colonna.</summary>
     public string[] R => Enumerable.Range(0, MaxFields).Select(i => i < Q.RcvdExch.Length ? Q.RcvdExch[i] : "").ToArray();
     public int Points => Q.Points;

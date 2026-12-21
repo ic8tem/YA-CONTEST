@@ -244,7 +244,7 @@ public sealed class SpotPanel : UserControl
         _view.Band = band;
         _view.Items = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true))
             .OrderBy(x => x.FreqKHz).Take(200)
-            .Select(s => { var st = svc?.SpotStatus(s) ?? ""; return (s, st, st == "doppio" ? null : svc?.BustedHint(s)); }).ToList();
+            .Select(s => { var st = svc?.SpotStatus(s) ?? ""; return (s, st, st == "doppio" ? null : svc?.BustedHint(s), svc?.SpotExtra(s) ?? ""); }).ToList();
         _view.EmptyMessage = svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
             : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
             : "Cluster non collegato: Impostazioni › Rete.";

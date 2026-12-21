@@ -21,7 +21,9 @@ public sealed class BandMapView : Control
     double LineH => Math.Round(17 * K);
     FontFamily Fam => PanelFontScope.Family(this) ?? Ui.Mono;
     public MainWindow? Owner { get; set; }
-    public IReadOnlyList<(SpotItem Spot, string Status, string? Bust)> Items { get; set; } = Array.Empty<(SpotItem, string, string?)>();
+    /// <summary>Spot da disegnare: stato (doppio / molt. / nuovo), nominativo probabile se lo spot sembra sbagliato, ed Extra =
+    /// riferimento letto nel commento e modo in cui il moltiplicatore manca (es. "EU-005 →SSB").</summary>
+    public IReadOnlyList<(SpotItem Spot, string Status, string? Bust, string Extra)> Items { get; set; } = Array.Empty<(SpotItem, string, string?, string)>();
     public string? Band { get; set; }
     public string EmptyMessage { get; set; } = "";
     double _offsetKHz;                       // spostamento con la rotella rispetto alla frequenza della radio
@@ -127,7 +129,7 @@ public sealed class BandMapView : Control
         double last = double.NegativeInfinity;
         foreach (var it in Items.Select(i => (i, y: Y(i.Spot.FreqKHz, top))).Where(t => t.y >= -LineH && t.y <= h + LineH).OrderBy(t => t.y))
         {
-            var (s, status, bust) = it.i;
+            var (s, status, bust, extra) = it.i;
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
             var color = s.IsBeacon ? BeaconBrush : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
@@ -149,6 +151,7 @@ public sealed class BandMapView : Control
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
             var st = status.Length > 0 ? status : "";
             if (bust != null) st = "forse " + bust;
+            if (extra.Length > 0) st = st.Length > 0 ? st + " · " + extra : extra;
             if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";
             if (st.Length > 0)
             {

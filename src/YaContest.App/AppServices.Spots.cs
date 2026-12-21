@@ -18,7 +18,13 @@ public sealed partial class AppServices
         if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;   // bande fuori dal contest
         var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
         var mode = ExplicitSpotMode(s);
-        _w.SpotsPanel.Add(new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode));
+        var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode);
+        if (session != null)
+        {
+            SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
+            if (SpotAllowed(item)) ToastOtherMode(item);
+        }
+        _w.SpotsPanel.Add(item);
     }
 
     /// <summary>Modo dichiarato dallo spot (campo modo, commento, RBN = CW se non dice altro), "" se non si sa.</summary>
@@ -101,7 +107,8 @@ public sealed partial class AppServices
         if (session == null || band == null) return "";
         try
         {
-            var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = ModeForEvaluation(SpotMode(s), _w.CurrentMode), Call = s.Call, RcvdExch = Array.Empty<string>() };
+            // scambio presunto: dal commento dello spot ("IOTA EU-123", locatore, zona...) e da quanto già si sa della stazione
+            var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = ModeForEvaluation(SpotMode(s), _w.CurrentMode), Call = s.Call, RcvdExch = SpotExchange(s) };
             var ev = session.Engine.Evaluate(q, session.Log);
             return ev.IsDupe ? "doppio" : MainWindow.MultCount(ev) >= 2 ? "molt.2" : MainWindow.MultCount(ev) == 1 ? "molt." : "nuovo";
         }

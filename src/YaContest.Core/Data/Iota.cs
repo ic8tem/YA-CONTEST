@@ -4,7 +4,12 @@ using System.Text.RegularExpressions;
 
 namespace YaContest.Core.Data;
 
-public sealed record IotaGroup(string Ref, string Name, int Dxcc, double LatMin, double LatMax, double LonMin, double LonMax);
+/// <param name="Dxcc">Primo paese DXCC del gruppo (0 se non indicato).</param>
+/// <param name="Dxccs">Tutti i paesi DXCC del gruppo: in groups.json "dxcc_num" può essere un elenco ("223,294,279" per EU-005 Great Britain).</param>
+public sealed record IotaGroup(string Ref, string Name, int Dxcc, double LatMin, double LatMax, double LonMin, double LonMax, IReadOnlyList<int>? Dxccs = null)
+{
+    public IReadOnlyList<int> AllDxcc => Dxccs ?? (Dxcc > 0 ? new[] { Dxcc } : Array.Empty<int>());
+}
 
 /// <summary>
 /// Riferimenti IOTA dai file JSON ufficiali (groups.json, dxcc_matches_one_iota.json di iota-world.org).
@@ -39,8 +44,9 @@ public sealed class Iota
             {
                 var r = Normalize(Str(e, "refno"));
                 if (r == null) continue;
-                io._groups[r] = new IotaGroup(r, Str(e, "name"), Int(Str(e, "dxcc_num")),
-                    Dbl(Str(e, "latitude_min")), Dbl(Str(e, "latitude_max")), Dbl(Str(e, "longitude_min")), Dbl(Str(e, "longitude_max")));
+                var dx = Str(e, "dxcc_num").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(Int).Where(n => n > 0).ToArray();
+                io._groups[r] = new IotaGroup(r, Str(e, "name"), dx.Length > 0 ? dx[0] : 0,
+                    Dbl(Str(e, "latitude_min")), Dbl(Str(e, "latitude_max")), Dbl(Str(e, "longitude_min")), Dbl(Str(e, "longitude_max")), dx);
             }
         }
         if (dxccMatchesJson != null)
@@ -71,10 +77,10 @@ public sealed class Iota
     /// <summary>Per le entità DXCC che coincidono con un solo gruppo IOTA restituisce il riferimento (es. per precompilare).</summary>
     public string? OnlyIotaForDxcc(int dxcc) => _dxccOne.TryGetValue(dxcc, out var r) ? r : null;
 
-    public IEnumerable<IotaGroup> ForDxcc(int dxcc) => _groups.Values.Where(g => g.Dxcc == dxcc);
+    public IEnumerable<IotaGroup> ForDxcc(int dxcc) => _groups.Values.Where(g => g.AllDxcc.Contains(dxcc));
 
     /// <summary>Come elenco di valori ammessi per <see cref="ValueLists"/>.</summary>
-    public IEnumerable<ListEntry> AsListEntries() => _groups.Values.Select(g => new ListEntry(g.Ref, g.Name, new[] { g.Dxcc.ToString() }));
+    public IEnumerable<ListEntry> AsListEntries() => _groups.Values.Select(g => new ListEntry(g.Ref, g.Name, new[] { string.Join(",", g.AllDxcc) }));
 
     static string Str(JsonElement e, string p) =>
         e.TryGetProperty(p, out var v) ? (v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : v.ToString()) : "";

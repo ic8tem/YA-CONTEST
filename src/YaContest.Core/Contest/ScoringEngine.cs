@@ -83,7 +83,7 @@ public sealed class ScoringEngine
         foreach (var (name, t) in def.StationTypes)
             if (t.Field != null && !_myTypes.Contains(name))
             {
-                var mine = t.Field.Contains("iota", StringComparison.OrdinalIgnoreCase) ? me.IotaRef : null;
+                var mine = t.Field.Contains("iota", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(me.IotaRef) ? NormIota(me.IotaRef) : null;
                 if (!string.IsNullOrEmpty(mine) && (t.Regex == null || Rx(t.Regex).IsMatch(mine))) _myTypes.Add(name);
             }
         // tipi della mia stazione dati dalla potenza o da "Club e numero socio" (classi AGCW, YL)
@@ -116,7 +116,8 @@ public sealed class ScoringEngine
             if (t.Field != null && fields != null)
             {
                 int i = fields.ToList().FindIndex(f => f.Id == t.Field);
-                var v = i >= 0 && i < rcvd.Length ? rcvd[i] : "";
+                var v = i >= 0 && i < rcvd.Length ? rcvd[i] ?? "" : "";
+                if (i >= 0 && fields[i].Kind == "iota" && v.Length > 0) v = NormIota(v);   // "EU5" scritto a mano = EU-005: è un'isola
                 ok = ok || (t.Regex != null ? Rx(t.Regex).IsMatch(v) : v.Length > 0);
             }
             if (ok) res.Add(name);
@@ -813,6 +814,60 @@ public sealed class ScoringEngine
         return ev;
     }
 
+    /// <summary>Gruppi di modo del contest ("CW", "PH", "DIG") nell'ordine della definizione.</summary>
+    public IReadOnlyList<string> ModeGroups => Def.Modes.Select(m => m.ToUpperInvariant() switch
+    {
+        "CW" => "CW",
+        "SSB" or "PH" or "USB" or "LSB" or "FM" or "AM" => "PH",
+        _ => "DIG",
+    }).Distinct().ToList();
+
+    static Mode RepresentativeMode(string group) => group switch { "CW" => Mode.CW, "PH" => Mode.SSB, _ => Mode.RTTY };
+
+    /// <summary>Nome del gruppo di modo per i messaggi: "CW", "SSB", "DIGI".</summary>
+    public static string ModeGroupName(string group) => group switch { "PH" => "SSB", "DIG" => "DIGI", _ => group };
+
+    /// <summary>
+    /// Moltiplicatori che contano per modo (Per = bandmode o mode, es. IOTA) già lavorati in almeno un modo e mancanti in un
+    /// altro modo del contest, per il QSO candidato (nominativo, banda e scambio): "EU-005 lavorata in CW su 20 m, manca in SSB".
+    /// </summary>
+    public List<OtherModeMult> OtherModeMults(Qso candidate, IReadOnlyCollection<Qso> log)
+    {
+        var res = new List<OtherModeMult>();
+        var groups = ModeGroups;
+        if (groups.Count < 2 || !Def.Mults.Any(r => r.Per is "bandmode" or "mode")) return res;
+        var have = HaveMults(log);
+        foreach (var g in groups)
+        {
+            var probe = new Qso { Call = candidate.Call, Band = candidate.Band, Mode = RepresentativeMode(g), FreqKHz = candidate.FreqKHz, RcvdExch = candidate.RcvdExch, TimeUtc = candidate.TimeUtc };
+            var px = Prepare(probe);
+            foreach (var (r, v) in MultValues(px))
+            {
+                if (r.Per is not ("bandmode" or "mode")) continue;
+                var label = r.Label.Length > 0 ? r.Label : r.Id;
+                var item = res.FirstOrDefault(o => o.RuleId == r.Id && o.Value == v);
+                if (item == null) res.Add(item = new OtherModeMult(r.Id, label, v, r.Per == "bandmode" ? candidate.Band : "", new(), new()));
+                (have.Contains(MultKey(r, probe, v)) ? item.WorkedModes : item.MissingModes).Add(g);
+            }
+        }
+        res.RemoveAll(o => o.WorkedModes.Count == 0 || o.MissingModes.Count == 0);
+        return res;
+    }
+
+    /// <summary>Chiavi dei moltiplicatori già nel log (dallo stato dell'ultimo calcolo, se vale per questo log).</summary>
+    HashSet<string> HaveMults(IReadOnlyCollection<Qso> log)
+    {
+        var st = StateFor(log);
+        if (st != null) return st.Mults;
+        var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in log.Where(q => !q.IsDupe))
+        {
+            var qx = Prepare(q);
+            foreach (var (r, v) in MultValues(qx)) have.Add(MultKey(r, q, v));
+        }
+        return have;
+    }
+
     /// <summary>Scambio da inviare, già composto (es. "599 15", "59 001 JN70FQ").</summary>
     /// <summary>Moltiplicatori che un QSO porta (tipo, valore), anche se non nuovi: per la tabella per banda e per modo.</summary>
     public List<(string Id, string Label, string Value)> MultValuesOf(Qso q)
@@ -909,4 +964,12 @@ public sealed class ScoringEngine
         types = TypesOf(call, m?.Entity.MainPrefix ?? "", m?.Continent ?? "", f, rcvd ?? Array.Empty<string>());
         return Def.RcvdFor(types);
     }
+}
+
+/// <summary>Un moltiplicatore per modo lavorato in alcuni modi e mancante in altri (gruppi "CW", "PH", "DIG").</summary>
+public sealed record OtherModeMult(string RuleId, string Label, string Value, string Band, List<string> WorkedModes, List<string> MissingModes)
+{
+    /// <summary>"IOTA EU-005 lavorata in CW su 20 m, manca in SSB".</summary>
+    public string Message =>
+        $"{Label} {Value} lavorata in {string.Join("/", WorkedModes.Select(ScoringEngine.ModeGroupName))}{(Band.Length > 0 ? $" su {Band} m" : "")}, manca in {string.Join("/", MissingModes.Select(ScoringEngine.ModeGroupName))}";
 }

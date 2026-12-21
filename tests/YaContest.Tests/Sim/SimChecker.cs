@@ -144,7 +144,12 @@ public static class SimChecker
     /// <summary>Le note dicono che i /MM non valgono come moltiplicatore (CQ 160, CQMM, PACC...).</summary>
     public static bool NotesSayMmNoMult(ContestDefinition def) =>
         (def.Notes ?? "").Split('.', ';').Any(x => x.Contains("/MM") && x.Contains("moltiplicator", StringComparison.OrdinalIgnoreCase)
+            && !x.Contains("zona", StringComparison.OrdinalIgnoreCase)
             && System.Text.RegularExpressions.Regex.IsMatch(x, @"\b(nessun|niente|senza|non)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+
+    /// <summary>CQ WW e simili: le /MM non hanno DXCC e valgono solo come zona.</summary>
+    public static bool NotesSayMmZoneOnly(ContestDefinition def) =>
+        (def.Notes ?? "").Split('.', ';').Any(x => x.Contains("/MM") && x.Contains("zona", StringComparison.OrdinalIgnoreCase) && x.Contains("moltiplicator", StringComparison.OrdinalIgnoreCase));
 
     static void CheckPlausibility(ContestDefinition def, SimStation st, SimLog log, ScoreResult sc, SimResult res)
     {
@@ -179,6 +184,11 @@ public static class SimChecker
         {
             foreach (var q in log.Qsos.Where(q => log.MmIds.Contains(q.Id) && !q.IsDupe && q.NewMults.Count > 0).Take(2))
                 res.P("MM-MULT", $"{Fmt(q)} conta come moltiplicatore: {string.Join(", ", q.NewMults)}");
+        }
+        if (log.MmIds.Count > 0 && NotesSayMmZoneOnly(def))
+        {
+            foreach (var q in log.Qsos.Where(q => log.MmIds.Contains(q.Id) && !q.IsDupe && q.NewMults.Any(m => !m.StartsWith("Zona", StringComparison.OrdinalIgnoreCase))).Take(2))
+                res.P("MM-COUNTRY", $"{Fmt(q)} /MM conta come paese: {string.Join(", ", q.NewMults)}");
         }
         if (res.ScoreMs > 1500) res.P("PERF", $"punteggio di {log.Qsos.Count} QSO in {res.ScoreMs} ms");
     }

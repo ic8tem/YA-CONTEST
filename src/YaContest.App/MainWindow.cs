@@ -295,7 +295,7 @@ public sealed partial class MainWindow : Window
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
-        help.ItemsSource = new object[] { Item("Manuale d'uso", () => new ManualWindow().Show(this), new KeyGesture(Key.F1, KeyModifiers.Shift)), Item("Manuale in PDF (da stampare)", OpenManualPdf), Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.F1, KeyModifiers.Control)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
+        help.ItemsSource = new object[] { Item("Manuale d'uso", () => new ManualWindow().Show(this), new KeyGesture(Key.F1, KeyModifiers.Shift)), Item("Manuale in PDF (da stampare)", OpenManualPdf), Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.H, KeyModifiers.Alt)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
         return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
     }
 
@@ -746,11 +746,21 @@ public sealed partial class MainWindow : Window
         return modes;
     }
 
-    void CycleMode()
+    void CycleMode(int dir = 1)
     {
         var modes = ContestModes();
         var i = modes.IndexOf(_mode);
-        ChangeMode(modes[(i + 1) % modes.Count]);
+        ChangeMode(modes[((i + dir) % modes.Count + modes.Count) % modes.Count]);
+    }
+
+    /// <summary>Alt+F1/Alt+F2 come QARTest: banda successiva/precedente fra quelle del contest.</summary>
+    void StepBand(int dir)
+    {
+        if (_session == null || _session.Def.Bands.Count == 0) return;
+        var bands = _session.Def.Bands;
+        var i = bands.IndexOf(CurrentBand);
+        var nb = bands[i < 0 ? 0 : ((i + dir) % bands.Count + bands.Count) % bands.Count];
+        Services?.QsyBand(nb);
     }
 
     void ChangeMode(Mode m)

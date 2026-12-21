@@ -65,4 +65,24 @@ public class RulesCheckerTests
         var def = new ContestDefinition { Id = "T", Rules = new ContestRules { Categories = { new CategoryRule { Id = "Single 144 HP", Label = "a" }, new CategoryRule { Id = "Multi 144 HP", Label = "b" } } } };
         Assert.Equal("Multi 144 HP", RulesChecker.MatchCategory(def, "Multi 144 HP SINGLE-OP")!.Id);
     }
+
+    static Qso Qv(string call, string band, int min, int sec, params string[] x) => new() { Call = call, Band = band, Mode = Mode.SSB, RcvdExch = x, TimeUtc = new DateTime(2027, 7, 3, 14, min, sec, DateTimeKind.Utc) };
+
+    [Fact]
+    public void Vhf_progressivo_per_banda_non_e_errore()
+    {
+        // stessa stazione: 144 MHz nr 150, poi 432 MHz nr 3 (il progressivo riparte su ogni banda)
+        var log = new[] { Qv("S51ZZ", "2", 0, 0, "59", "150", "JN76JG"), Qv("S51ZZ", "70cm", 5, 0, "59", "3", "JN76JG") };
+        Assert.Empty(RulesChecker.SerialNotIncreasing(log, q => 1, perBand: true));
+        Assert.Single(RulesChecker.SerialNotIncreasing(log, q => 1, perBand: false));
+    }
+
+    [Fact]
+    public void Singolo_operatore_una_banda_alla_volta()
+    {
+        var ok = new[] { Qv("A1", "2", 0, 0), Qv("A2", "70cm", 0, 30), Qv("A3", "70cm", 2, 0), Qv("A4", "2", 3, 0) };
+        Assert.Empty(RulesChecker.SingleOpOverlaps(ok));
+        var bad = new[] { Qv("A1", "2", 0, 0), Qv("A2", "70cm", 0, 20), Qv("A3", "2", 0, 40) };
+        Assert.Single(RulesChecker.SingleOpOverlaps(bad));
+    }
 }

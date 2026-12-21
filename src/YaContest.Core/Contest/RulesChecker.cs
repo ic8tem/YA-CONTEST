@@ -85,7 +85,18 @@ public static class RulesChecker
 
     /// <summary>Progressivi ricevuti che non crescono, per nominativo. <paramref name="serialIndex"/> dà la posizione del
     /// progressivo nello scambio ricevuto (dal campo di tipo «serial»); senza, il primo numero che non sia un RST.</summary>
-    public static List<Qso> SerialNotIncreasing(IReadOnlyList<Qso> log, Func<Qso, int>? serialIndex = null)
+    /// <summary>Singolo operatore: QSO in cui si torna a una banda dopo un QSO su un'altra, tutto entro lo stesso minuto (A, B, A):
+    /// segno di trasmissione su due bande in contemporanea. Un solo cambio di banda nel minuto è normale.</summary>
+    public static List<Qso> SingleOpOverlaps(IReadOnlyList<Qso> log)
+    {
+        var q = log.OrderBy(x => x.TimeUtc).ToList();
+        var bad = new List<Qso>();
+        for (int i = 2; i < q.Count; i++)
+            if (q[i].Band == q[i - 2].Band && q[i - 1].Band != q[i].Band && (q[i].TimeUtc - q[i - 2].TimeUtc).TotalSeconds < 60) bad.Add(q[i]);
+        return bad;
+    }
+
+    public static List<Qso> SerialNotIncreasing(IReadOnlyList<Qso> log, Func<Qso, int>? serialIndex = null, bool perBand = false)
     {
         var bad = new List<Qso>();
         var last = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -96,8 +107,10 @@ public static class RulesChecker
             if (i >= 0) { if (i < q.RcvdExch.Length && int.TryParse(q.RcvdExch[i], out var v)) nr = v; }
             else nr = q.RcvdExch.Where(e => !IsRst(e)).Select(e => int.TryParse(e, out var v) ? v : (int?)null).FirstOrDefault(v => v != null);
             if (nr is not int n) continue;
-            if (last.TryGetValue(q.Call, out var prev) && n <= prev) bad.Add(q);
-            last[q.Call] = n;
+            // VHF e oltre: il progressivo riparte da 001 su ogni banda, quindi si confronta per stazione e banda
+            var key = perBand ? q.Call + "|" + q.Band : q.Call;
+            if (last.TryGetValue(key, out var prev) && n <= prev) bad.Add(q);
+            last[key] = n;
         }
         return bad;
     }
@@ -132,6 +145,13 @@ public static class RulesChecker
             if (maxH != null && h > maxH + 0.01) msgs.Add($"Superate le ore di attività ammesse di {h - maxH:0.0}: vanno indicate le pause o tolti dei QSO.");
         }
 
+        // singolo operatore nei contest VHF e oltre: una banda alla volta, fa fede l'orario del log
+        if ((cat?.Operator ?? (cabrilloCategory.Contains("SINGLE-OP", StringComparison.OrdinalIgnoreCase) ? "SINGLE-OP" : null)) == "SINGLE-OP" && def.Distance != null && def.Bands.Count > 1)
+        {
+            var par = SingleOpOverlaps(valid);
+            if (par.Count > 0) msgs.Add($"Singolo operatore: {par.Count} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {string.Join(", ", par.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.");
+        }
+
         // multi-operatore
         if (cat?.TenMinuteRule == true)
         {
@@ -147,7 +167,7 @@ public static class RulesChecker
         // scambio
         if (r.Checks?.SerialIncreasing == true)
         {
-            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"));
+            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.Distance != null);
             if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
         }
 

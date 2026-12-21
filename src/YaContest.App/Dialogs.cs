@@ -679,7 +679,7 @@ Invio (ESM, come N1MM) — Run: vuoto = CQ (F1); nominativo = suo call + scambio
 Invio (stile CT/QARTest) — registra il QSO; Ins = suo call + scambio; + = TU e registra.
 Ctrl+Invio — registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco).
 Spazio / Tab — campo successivo (salta l'RST già compilato). Maiusc+Tab — campo precedente.
-F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione.
+F1–F12 — macro (CW, RTTY) o messaggi vocali (SSB). Esc — ferma la trasmissione. Ctrl+F1/Ctrl+F2 — modo avanti/indietro. Alt+F1/Alt+F2 — banda avanti/indietro. Alt+F9/Alt+F10 — velocità CW −2/+2 WPM. Ctrl+T — tune (CW). Ctrl+Home/Ctrl+Fine — primo/ultimo QSO. Alt+H — questi tasti. Alt+E — esce.
 Alt+W — cancella la riga. Alt+U — Run / S&P. Ctrl+Maiusc+Z — annulla l'ultima modifica al log.
 Ctrl+Z — modalità QTC (WAE), anche dal riquadro QTC. Ctrl+Su/Giù — spot precedente/successivo non doppio (passa in S&P). PagSu/PagGiù — velocità CW ±2 WPM. Ctrl+PagSu/PagGiù — RIT. Ctrl+K o Alt+K — in CW tastiera CW (si scrive e i caratteri partono subito col PTT chiuso; Invio chiude, Esc ferma); in RTTY il riquadro del testo libero (Invio trasmette).
 Dopo un clic sul log, sulle schede o sulla mappa basta scrivere: lettere, cifre e Invio tornano nel campo nominativo.

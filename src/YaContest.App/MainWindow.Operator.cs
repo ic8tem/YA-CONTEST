@@ -15,13 +15,24 @@ public sealed partial class MainWindow
 {
     // ------------------------------------------------------------------ tasti validi ovunque nella finestra
     /// <summary>
-    /// Tasti che non dipendono dal campo col fuoco: Ctrl+Maiusc+Z, Ctrl+F1, Ctrl+Z (QTC). Poi, se il fuoco è sul log,
+    /// Tasti che non dipendono dal campo col fuoco: Ctrl+Maiusc+Z, tasti stile QARTest (Ctrl/Alt+F1, F2…), Ctrl+Z (QTC). Poi, se il fuoco è sul log,
     /// sulle schede o sulla mappa, le lettere e l'Invio tornano al campo nominativo invece di perdersi.
     /// </summary>
     bool GlobalKey(KeyEventArgs e)
     {
         if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { UndoLast(); return true; }
-        if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Control) { _ = new HelpDialog().ShowDialog(this); return true; }
+        // tasti come QARTest (le macro restano su F1–F12 senza modificatori)
+        if (e.Key == Key.H && e.KeyModifiers == KeyModifiers.Alt) { _ = new HelpDialog().ShowDialog(this); return true; }
+        if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Control) { CycleMode(e.Key == Key.F1 ? 1 : -1); return true; }   // modo avanti/indietro
+        if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Alt) { StepBand(e.Key == Key.F1 ? 1 : -1); return true; }      // banda avanti/indietro
+        if (e.Key is Key.F9 or Key.F10 && e.KeyModifiers == KeyModifiers.Alt) { Services?.ChangeCwSpeed(e.Key == Key.F10 ? 2 : -2); return true; }   // velocità CW ±2 WPM
+        if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Control && _mode == Mode.CW) { Services?.ToggleTune(); return true; }    // tune (solo CW)
+        if (e.Key is Key.Home or Key.End && e.KeyModifiers == KeyModifiers.Control && _rows.Count > 0)
+        {   // primo / ultimo QSO del log
+            var r = e.Key == Key.Home ? _rows[0] : _rows[^1];
+            _grid.SelectedItem = r; _grid.ScrollIntoView(r, null); return true;
+        }
+        if (e.Key == Key.E && e.KeyModifiers == KeyModifiers.Alt) { Close(); return true; }   // esce dal programma
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
         if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)

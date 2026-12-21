@@ -970,6 +970,12 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | + | stile CT: F3 (TU) e registra |
 | F1–F12 | macro CW/RTTY o messaggi vocali |
 | Esc | ferma la trasmissione (anche TUNE e coda dei messaggi vocali), ovunque sia il fuoco |
+| Ctrl+F1 / Ctrl+F2 | modo avanti / indietro fra quelli del contest (come QARTest) |
+| Alt+F1 / Alt+F2 | banda avanti / indietro fra quelle del contest |
+| Alt+F9 / Alt+F10 | velocità CW −2 / +2 WPM |
+| Ctrl+T | tune (solo in CW) |
+| Ctrl+Home / Ctrl+Fine | primo / ultimo QSO del log |
+| Alt+E | esce dal programma |
 | Alt+W | cancella la riga di inserimento |
 | Alt+U | RUN / S&P |
 | Ctrl+Maiusc+Z | annulla l'ultima modifica al log |
@@ -981,7 +987,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+L | rotore verso la stazione |
 | Alt+Maiusc+L | rotore, percorso lungo |
 | Canc (sul log) | cancella il QSO selezionato |
-| Ctrl+F1 | finestra dei tasti rapidi (anche **Aiuto › Tasti rapidi**) |
+| Alt+H | finestra dei tasti rapidi (anche **Aiuto › Tasti rapidi**) |
 
 | Mouse | Dove | Cosa fa |
 |---|---|---|

@@ -245,7 +245,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF �
 輸入呼號：全部自動轉為大寫。輸入 3 個字元後，輸入欄下方出現三行：
 
 1. 國家/實體、大洲、CQ 分區、距離（km）和方位角；
-2. **DOPPIO su questa banda**（本波段重複，灰色），或 **Nuovo moltiplicatore: …**（新乘數，黃色），或 **Nuovo · n punti**（新 · n 分）；
+2. **DOPPIO su questa banda**（本波段重複，灰色），或 **Nuovo moltiplicatore: …**（新乘數），或 **Nuovo · n punti**（新 · n 分）。呼號的顏色與 N1MM 相同：值至少兩個不同乘數時（例如 CQ 分區和國家）為**綠色**，值一個時為**紅色**，重複時加刪除線；
 3. 啟用 QRZ.com 時，顯示姓名、城市、網格座標、QSL 管理員和 LoTW（第 13 章）。
 
 交換資訊欄隨競賽而變；如果規則有規定，也隨呼號而變（例如 W/VE 或 DX）。RST 欄自動填入 599（話音為 59）。CQ 和 ITU 分區欄根據 cty.dat 填寫；如果你修改了分區，將保留你的值。呼號歷史會用已知的交換資訊填充空欄。
@@ -704,6 +704,28 @@ QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接�
 
 > ⚠ 注意: 放大器協定是用依據官方文件建構的模擬器測試的，沒有在真實放大器上測試。詳情見 `docs/AMPLIFICATORI.md`、`docs/ITALAB.md`、`docs/ACOM.md`。
 
+#### 功率放大器的波段
+
+功率放大器只在**允許的**波段上工作：型號支援的波段，減去你在 **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli**（設定 › 電台、電鍵器和音訊… › 功率放大器 › 功率放大器排除的波段） 中排除的波段（例如沒有天線的 6 m，或你不想在那裡用功率放大器的 60 m：在 Italab 上 60 m 經過 40 m 的濾波器，由你決定）。
+
+| 型號 | 支援的波段 |
+|---|---|
+| ACOM S 系列、KPA500、KPA1500、SPE Expert、Italab | 160–6 m，含 60 m |
+| ACOM 2000A | 160–10 m，不含 60 m 和 6 m |
+| PowerGenius XL | 160–6 m，不含 60 m |
+
+當電台轉到不允許的波段時，依照 **Fuori dalle bande ammesse**（允許波段之外）的設定：
+
+- **STBY automatico**（自動 STBY）（預設）：功率放大器進入 STBY，不經功率放大器發射；不向該波段傳送任何波段命令。程式每次發射（CW、RTTY、語音、CW 鍵盤）之前，都會等待功率放大器確認 STBY：如果一秒內沒有確認，就不發射。
+- **Blocca la trasmissione del programma**（禁止程式發射）：在你回到允許的波段之前沒有 PTT。
+- **Solo avviso**（僅警告）。
+
+開啟 **Rimetti OPER**（恢復 OPER）後，回到允許的波段時功率放大器會自動回到 OPER，但僅限於 STBY 是由程式設定的、沒有警報、且功率放大器已確認正確波段之後。發射期間從不傳送波段、STBY 或 OPER 命令。
+
+競賽的波段**從不阻止**功率放大器：競賽之外也可以為獎狀通聯，包括 WARC 和 60 m。開啟 **Avvisa quando la banda non è del contest aperto**（波段不屬於已開啟的競賽時警告）時只顯示警告。
+
+> ⚠ 注意: 程式只控制經過它的發射。腳踏開關 PTT、VOX 或接在電台上的電鍵，以及自行跟隨電台的功率放大器（CAT、BCD、Flex），都不在控制之內：程式只能把功率放大器置於 STBY。要可靠地阻止需要硬體（例如 KPA500 和 KPA1500 的 INHIBIT 線）。
+
 ### 天線旋轉器
 
 | 類型 | 連線 |
@@ -787,7 +809,19 @@ QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接�
 
 ### 其他程式（UDP）
 
-**Messaggi UDP come N1MM**（與 N1MM 相同的 UDP 訊息，預設開啟，發往 127.0.0.1:12060）：每個 QSO 的 contactinfo、每秒的 RadioInfo、報告。供 HamContestMap、旋轉器和統計程式等使用。
+**Messaggi UDP come N1MM**（N1MM 式 UDP 訊息）（傳往 127.0.0.1:12060）：每秒的 RadioInfo 和報告，供 HamContestMap、旋轉器和統計等程式使用。QSO 透過傳送通道送出。
+
+**Vie d'invio dei QSO**（QSO 傳送通道）：每個記錄的 QSO 都從所有開啟的通道送出，數量不限，每個通道有自己的格式、位址和連接埠（多個目標用 «;» 分隔）：
+
+| 格式 | 用於 | 說明 |
+|---|---|---|
+| N1MM (XML) | HamAward 的 HamConnect（127.0.0.1:12060）、N1MM 及讀取它的程式 | 也傳送 QSO 的修改和刪除 |
+| WSJT-X ADIF | 從 WSJT-X 接收 QSO 的電台日誌（例如 2237 上的 Log4OM）、其他日誌執行個體 | 與 WSJT-X 的 «Logged ADIF» 訊息相同 |
+| ADIF | 透過 UDP 接收 ADIF 格式 QSO 的日誌 | 純 ADIF 文字 |
+
+通道的 **nominativo di stazione**（電台呼號）在該通道上取代你的呼號：用於 HamAward 上需要特殊電台呼號的 Award。預設有兩個通道：HamConnect/N1MM 和 2237 上的電台日誌（關閉）。
+
+> ⚠ 注意: 不要把通道傳往 YA-CONTEST 接收 WSJT-X 資料的同一個連接埠：同一台機器上的兩個程式不能監聽同一個連接埠（多點傳播除外）。YA-CONTEST 自己送出又返回的 QSO 無論如何都會被忽略。
 
 **WSJT-X / JTDX / MSHV / NBMODES**（預設關閉，連線埠 2237）：解碼結果顯示在接收文字中，WSJT-X 記錄的 QSO 會自動進入日誌（«Registrato da …»，即「由 … 記錄」）；如果交換資訊中沒有網格座標，則使用解碼得到的網格座標；同一 QSO 收到兩次時丟棄。模式跟隨 WSJT-X。如果連線埠已被其他程式（JTAlert、GridTracker、其他日誌軟體）佔用，請使用 **Indirizzo multicast**（群播位址）224.0.0.1，並在 WSJT-X 中設定相同位址（Settings › Reporting › UDP Server）：這樣大家都能收到。
 
@@ -986,6 +1020,24 @@ Cabrillo 的特殊之處（依各競賽規則）：
 | Del（在日誌上） | 刪除所選 QSO |
 | Alt+H | 快捷鍵視窗（也可用 **Aiuto › Tasti rapidi**，即說明 › 快捷鍵） |
 
+**Comandi nel campo nominativo**（呼號欄中的命令）（與 QARTest 相同：輸入後按 Enter 確認）：
+
+| 命令 | 作用 |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | 切換模式 |
+| BM | 顯示或隱藏頻段圖（= Ctrl+A） |
+| RPT / NORPT | 自動 CQ 開 / 關：RPT 開啟時，在 RUN 中按 F1（或在呼號欄為空時按 Enter）開始 CQ，訊息結束後停頓 3 s 自動重複；一旦輸入呼號、按 Esc、使用其他巨集、切換到 S&P 或輸入 NORPT 即停止 |
+| RPTn | 與 RPT 相同，但停頓 n 秒（例如 RPT5），並作為設定保留 |
+| CWABBREV 或 CWA | CW 序號中的縮寫數字，每次命令進入下一步：無 → 0 = T → 0 = T 和 9 = N |
+| NOCWABBREV 或 NOCWA | CW 序號使用數字（599 仍為 5NN） |
+| LEADINGZERO 或 LZ / NOLEADINGZERO 或 NOLZ | CW 序號帶或不帶前導零（001 / 1） |
+| IMPORTCAB | 匯入 Cabrillo 或 ADIF 日誌 |
+| RUN / MULT | 多操作員：本機為 RUN（TX1）或 MULT（TX2） |
+| OPON | 變更目前操作員（寫入 QSO） |
+| CLEARLOG | 輸入 CANCELLA 確認後刪除日誌中的全部 QSO |
+| SAVELOGX | 將日誌複製到磁碟機 X 的根目錄（僅 Windows），例如 SAVELOGE |
+| 一個數字 | QSY：以 kHz 為單位的頻率（或僅目前波段內的 kHz） |
+
 | 滑鼠 | 位置 | 作用 |
 |---|---|---|
 | 按一下 / 右鍵 | 模式按鈕 | 下一個模式 / 所有模式 |
@@ -1066,7 +1118,58 @@ YA-CONTEST 是自由軟體：GNU General Public License v3.0 或更高版本（�
 | 介面 | Avalonia（MIT）；字型 Inter 和 Roboto Mono（SIL Open Font License） |
 | RTTY 思路 | MMTTY（AFC、ATC、瀑布圖），G3YYD 的 2Tone（升餘弦、單音靜音、Repeat Match） |
 | 語音訊息 | 與 WavPTT 相同 |
+| VHF 模組 | ON4KST 聊天和 aircraft scatter 來自 NBMODES-IC8TEM（GPL-3，IC8TEM）；ON4KST 協定格式來自 DO5AMF 的 KST4Contest（GPL-3）；AirScout 的 UDP 格式來自 DL2ALF；地形 Copernicus DEM（DLR、Airbus、歐盟/ESA） |
 | 靈感來源 | QARTest（IK3QAR）、N1MM Logger+、CT（K1EA） |
 | 競賽規則 | 來自主辦方的官方規則 |
 
 **Aiuto › Informazioni e crediti**（說明 › 關於和致謝）在程式內顯示版本和致謝。
+
+## 20. VHF 模組：ON4KST 聊天和 aircraft scatter
+
+VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的第二個螢幕。它與 YA-CONTEST 一起安裝（開始功能表中：«YA-CONTEST VHF»），但只有在 YA-CONTEST 已經執行時才會啟動：否則顯示警告並關閉。這樣主程式保持輕巧。
+
+> ℹ 說明: 兩個程式之間的連線是本機的（127.0.0.1，連接埠 12071）。在 **Impostazioni › Rete e cluster… › Collegamento modulo VHF**（設定 › 網路和叢集… › VHF 模組連線）中開啟（預設開啟）。
+
+### 從 YA-CONTEST 取得的內容
+
+- 你的呼號和網格座標、競賽及其波段；
+- 日誌：已經與誰通聯、在哪些波段；
+- 電台的波段；
+- 你正在呼號欄中輸入的呼號：如果它在聊天中，就成為所選電台。
+
+在模組中可以把所選呼號傳送給 YA-CONTEST（**Metti nel campo**（放入呼號欄），或按兩下該使用者），並把旋轉器轉向它（**Gira il rotore**（轉動旋轉器））。
+
+### ON4KST 聊天
+
+需要 on4kst.org 的帳戶（呼號和密碼）。在模組的 **Impostazioni…**（設定…）中填寫；密碼以明文傳輸，所以請使用僅用於聊天的密碼。聊天室依波段自動選擇（50/70 MHz、144/432 MHz、微波…），也可手動選擇。
+
+- 左側是訊息：給你的為橙色，所選電台的為黃色，你自己的為灰色。
+- 右側是使用者清單，含網格座標、IARU 距離（km）、方位角、下一個 aircraft scatter 視窗（✈）和已通聯的波段。在目前波段還需通聯的為**綠色**，已通聯的為**灰色**；不在的為斜體。**Nascondi già collegati**（隱藏已通聯）把他們從清單中移除。
+- **Enter** 傳送訊息；開啟 **Diretto alla stazione scelta**（直接傳給所選電台）時，它變成只傳給該電台的 «/cq 呼號 …»。
+
+> ⚠ 注意: 模組從不自行在聊天中發言：每則訊息都由你送出。
+
+### Aircraft scatter
+
+選定電台後，模組會尋找在接下來 15 分鐘內從雙方無線電視距上方、靠近路徑（25 km 走廊）經過的飛機。對每架飛機顯示開始時間、持續時間、航班、飛行高度層、與路徑的距離，以及從你和從 DX 看去的仰角。現在開啟的視窗為紫色，3 分鐘內開啟的為紅色。**Testo AS in chat**（AS 文字到聊天）用下一個視窗準備一則訊息，供你檢查後傳送。
+
+飛機資料來源，依以下順序嘗試：
+
+| 來源 | 需要什麼 |
+|---|---|
+| VRS 伺服器（Virtual Radar Server） | 位址、使用者名稱和密碼；**Importa il file .feed di AirScout**（匯入 AirScout 的 .feed 檔案）可從你已在 AirScout 中使用的檔案讀取 |
+| airplanes.live | 一個 API 金鑰（目前的方案需付費） |
+| adsb.fi | 不需要：開放資料，僅限個人使用 |
+| OpenSky | 你帳戶的 client_id 和 client_secret；請求會消耗每日額度 |
+
+憑證保存在這台電腦上你的設定檔中的 `modulo-vhf.json` 檔案裡：不會進入日誌或診斷檔案。
+
+### AirScout
+
+如果你使用 DL2ALF 的 AirScout，請在 AirScout 的選項中開啟其伺服器（UDP，連接埠 9872）：模組向它請求到所選電台的路徑，並顯示最近的飛機及其«潛力»（100 = 現在可用，50 = 可能變得可用）。**Mostra in AirScout**（在 AirScout 中顯示）在其地圖上開啟該路徑。如果 AirScout 30 秒沒有回應，模組使用內部計算。
+
+### 地形（Copernicus）
+
+沒有 AirScout 時，模組也能用 Copernicus 數位模型（GLO-90，約 90 m；可依需求使用 GLO-30）檢查你和 DX 到飛機越過地形的視線。只有開啟 **Scarica il terreno Copernicus**（下載 Copernicus 地形）時才會下載圖塊，而且只沿路徑下載；它們保存在設定檔的 `dem` 資料夾中。在 **Impostazioni…**（設定…）中還可設定你的天線高度和 k 係數（預設 4/3）。
+
+> ℹ 說明: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

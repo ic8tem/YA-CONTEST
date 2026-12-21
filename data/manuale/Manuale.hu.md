@@ -245,7 +245,7 @@ A kategória a többoperátoros üzemben az adási szabályok kiválasztására 
 Írja be a hívójelet: minden magától nagybetűssé válik. 3 karaktertől a mezők alatt három sor jelenik meg:
 
 1. ország, kontinens, CQ-zóna, távolság km-ben és azimut;
-2. **DOPPIO su questa banda** (dupla ezen a sávon, szürkével), vagy **Nuovo moltiplicatore: …** (új szorzó, sárgával), vagy **Nuovo · n punti** (új · n pont);
+2. **DOPPIO su questa banda** (dupla ezen a sávon, szürkével), vagy **Nuovo moltiplicatore: …** (új szorzó), vagy **Nuovo · n punti** (új · n pont). A hívójel úgy színeződik, mint az N1MM-ben: **zöld**, ha legalább két különböző szorzót ér (pl. CQ-zóna és ország), **piros**, ha egyet ér, áthúzott, ha dupla;
 3. bekapcsolt QRZ.com esetén név, város, lokátor, QSL manager és LoTW (13. fejezet).
 
 A versenyszám mezői a versenytől és – ha a kiírás így rendelkezik – a hívójeltől függően változnak (pl. W/VE vagy DX). Az RST mező magától kitöltődik 599-cel (fóniában 59-cel). A CQ- és ITU-zóna mezői a cty.dat-ból töltődnek ki; ha javítja a zónát, az Öné marad. A call history a már ismert versenyszámmal tölti ki az üres mezőket.
@@ -704,6 +704,28 @@ Az állapot az alsó sávban jelenik meg: OPER/STBY/TX, sáv, teljesítmény, á
 
 > ⚠ Figyelem: Az erősítőprotokollokat a hivatalos dokumentáció alapján épített szimulátorokkal próbálták ki, nem valódi erősítővel. Részletek: `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Az erősítő sávjai
+
+Az erősítő csak az **engedélyezett** sávokon dolgozik: azokon, amelyeket a modell lefed, kivéve azokat, amelyeket kizár itt: **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Beállítások › Rádió, billentyűző és hang… › Erősítő › Az erősítőből kizárt sávok) (például a 6 m antenna nélkül, vagy a 60 m, ha ott nem akarja az erősítőt: az Italabon a 60 m a 40 m-es szűrőn megy át, és ez az Ön döntése).
+
+| Modell | Lefedett sávok |
+|---|---|
+| ACOM S sorozat, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, a 60 m-rel együtt |
+| ACOM 2000A | 160–10 m, 60 és 6 m nélkül |
+| PowerGenius XL | 160–6 m, 60 m nélkül |
+
+Ha a rádió nem engedélyezett sávra megy, a **Fuori dalle bande ammesse** (Az engedélyezett sávokon kívül) beállítás szerint:
+
+- **STBY automatico** (Automatikus STBY) (alapértelmezés): az erősítő STBY-ba megy, és nélküle ad; arra a sávra semmilyen sávparancs nem megy. A program minden adása előtt (CW, RTTY, hang, CW-billentyűzet) a program megvárja, hogy az erősítő visszaigazolja az STBY-t: ha egy másodpercen belül nem igazolja vissza, nem ad.
+- **Blocca la trasmissione del programma** (A program adásának tiltása): nincs PTT, amíg vissza nem tér egy engedélyezett sávra.
+- **Solo avviso** (Csak figyelmeztetés).
+
+A **Rimetti OPER** (OPER visszaállítása) beállítással az erősítő engedélyezett sávra visszatérve magától visszamegy OPER-be, de csak ha az STBY-t a program állította be, riasztás nélkül, és miután az erősítő visszaigazolta a helyes sávot. Adás közben soha nincs sáv-, STBY- vagy OPER-parancs.
+
+A verseny sávjai **soha nem tiltják** le az erősítőt: versenyen kívül diplomákért is forgalmazunk, a WARC- és a 60 m-es sávval együtt. Az **Avvisa quando la banda non è del contest aperto** (Figyelmeztetés, ha a sáv nem a megnyitott versenyé) beállítással csak figyelmeztetés jelenik meg.
+
+> ⚠ Figyelem: A program csak a rajta keresztül menő adásokat ellenőrzi. A lábkapcsolós PTT, a VOX vagy a rádióhoz csatlakoztatott billentyű, valamint a rádiót maguktól követő erősítők (CAT, BCD, Flex) kikerülik az ellenőrzést: a program csak STBY-ba tudja tenni az erősítőt. Biztos tiltáshoz hardver kell (például a KPA500 és a KPA1500 INHIBIT vonala).
+
 ### Forgatók
 
 | Típus | Csatlakozás |
@@ -787,7 +809,19 @@ Minden az **Impostazioni › Rete…** (Beállítások › Hálózat…) ablakba
 
 ### Más programok (UDP)
 
-**Messaggi UDP come N1MM** (UDP-üzenetek mint az N1MM-ben; alapértelmezés szerint be, a 127.0.0.1:12060 címre): contactinfo minden QSO-nál, RadioInfo másodpercenként, spotok. Olyan programoknak kellenek, mint a HamContestMap, a forgatók és a statisztikák.
+**Messaggi UDP come N1MM** (N1MM-szerű UDP-üzenetek) (a 127.0.0.1:12060 címre): RadioInfo másodpercenként és spotok, olyan programoknak, mint a HamContestMap, forgatók és statisztikák. A QSO-k a küldési utakon mennek ki.
+
+**Vie d'invio dei QSO** (QSO-k küldési útjai): minden naplózott QSO az összes bekapcsolt úton kimegy, ahányat csak akar, mindegyik saját formátummal, címmel és porttal (több cél «;»-vel elválasztva):
+
+| Formátum | Kinek | Megjegyzés |
+|---|---|---|
+| N1MM (XML) | a HamAward HamConnectje (127.0.0.1:12060), az N1MM és az azt olvasó programok | a QSO-k javításai és törlései is |
+| WSJT-X ADIF | állomásnaplók, amelyek a WSJT-X-től kapják a QSO-kat (pl. Log4OM a 2237-en), más naplópéldányok | mint a WSJT-X «Logged ADIF» üzenete |
+| ADIF | naplók, amelyek UDP-n ADIF-ben fogadnak QSO-t | tiszta ADIF-szöveg |
+
+Egy út **nominativo di stazione** (állomás hívójele) mezője azon az úton felváltja az Önét: egy HamAward Awardhoz kell, amely a különleges állomás hívójelét kéri. Alapértelmezés szerint két út van: HamConnect/N1MM és az állomásnapló a 2237-en (kikapcsolva).
+
+> ⚠ Figyelem: Ne küldjön utat ugyanarra a portra, amelyen a YA-CONTEST a WSJT-X-től fogad: ugyanazon a gépen két program nem figyelheti ugyanazt a portot (kivéve multicast esetén). A YA-CONTEST visszaérkező saját QSO-it a program mindenképp figyelmen kívül hagyja.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (alapértelmezés szerint ki, 2237-es port): a dekódolások a Testo ricevuto (Vett szöveg) panelen jelennek meg, a WSJT-X által rögzített QSO-k maguktól bekerülnek a naplóba («Registrato da …», «Rögzítette: …»), a dekódolt lokátorral, ha a versenyszám nem tartalmazza; a kétszer érkezett ugyanazon QSO-t eldobja. Az üzemmód a WSJT-X-et követi. Ha a portot már egy másik program használja (JTAlert, GridTracker, másik napló), használja a 224.0.0.1 **Indirizzo multicast** (Multicast-cím) beállítást, ugyanezt a WSJT-X-ben is (Settings › Reporting › UDP Server): így mindenki vesz.
 
@@ -986,6 +1020,24 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Delete (a naplóban) | törli a kijelölt QSO-t |
 | Alt+H | a gyorsbillentyűk ablaka (**Aiuto › Tasti rapidi**, Súgó › Gyorsbillentyűk is) |
 
+**Comandi nel campo nominativo** (Parancsok a hívójelmezőben) (mint a QARTestben: beírjuk és Enterrel nyugtázzuk):
+
+| Parancs | Hatás |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | üzemmódot vált |
+| BM | megjeleníti vagy elrejti a sávtérképet (= Ctrl+A) |
+| RPT / NORPT | automatikus CQ be / ki: bekapcsolt RPT mellett, RUN-ban az F1 (vagy üres mezőnél az Enter) elindítja a CQ-t, amely az üzenet végétől számított 3 s szünet után magától ismétlődik; leáll, amint hívójelet ír, Esc-re, másik makróra, S&P-re váltáskor vagy NORPT-re |
+| RPTn | mint az RPT, n másodperces szünettel (pl. RPT5), ami beállításként megmarad |
+| CWABBREV vagy CWA | rövidített számjegyek a CW sorszámban, minden parancs a következő lépésre visz: semmi → 0 = T → 0 = T és 9 = N |
+| NOCWABBREV vagy NOCWA | CW sorszám számjegyekkel (az 599 marad 5NN) |
+| LEADINGZERO vagy LZ / NOLEADINGZERO vagy NOLZ | CW sorszám vezető nullákkal vagy nélkülük (001 / 1) |
+| IMPORTCAB | Cabrillo vagy ADIF naplót importál |
+| RUN / MULT | több operátor: ez a gép RUN (TX1) vagy MULT (TX2) |
+| OPON | az aktuális operátort váltja (bekerül a QSO-kba) |
+| CLEARLOG | törli a napló összes QSO-ját, miután megerősítésként beírta: CANCELLA |
+| SAVELOGX | a napló másolata az X meghajtó gyökerébe (csak Windows), pl. SAVELOGE |
+| egy szám | QSY: frekvencia kHz-ben (vagy csak a kHz az aktuális sávon belül) |
+
 | Egér | Hol | Mit csinál |
 |---|---|---|
 | kattintás / jobb gomb | üzemmódgomb | következő üzemmód / minden üzemmód |
@@ -1066,7 +1118,58 @@ A YA-CONTEST szabad szoftver: GNU General Public License v3.0 vagy újabb (`LICE
 | Felület | Avalonia (MIT); Inter és Roboto Mono betűtípus (SIL Open Font License) |
 | Ötletek az RTTY-hez | MMTTY (AFC, ATC, vízesés), G3YYD 2Tone-ja (raised cosine, egy hang némítása, Repeat Match) |
 | Hangüzenetek | mint a WavPTT |
+| VHF-modul | ON4KST-chat és aircraft scatter az NBMODES-IC8TEM-ből (GPL-3, IC8TEM); az ON4KST-protokoll formátuma DO5AMF KST4Contestjéből (GPL-3); DL2ALF AirScoutjának UDP-formátuma; Copernicus DEM domborzat (DLR, Airbus, EU/ESA) |
 | Inspiráció | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Versenyszabályok | a szervezők hivatalos versenykiírásaiból |
 
 Az **Aiuto › Informazioni e crediti** (Súgó › Névjegy és köszönetnyilvánítás) a programon belül mutatja a verziót és a köszönetnyilvánítást.
+
+## 20. VHF-modul: ON4KST-chat és aircraft scatter
+
+A VHF-modul egy második program, a **YA-CONTEST-VHF**, amely VHF/UHF-versenyek alatt egy második képernyőre készült. A YA-CONTEST-tel együtt települ (a Start menüben: «YA-CONTEST VHF»), de csak akkor indul el, ha a YA-CONTEST már fut: különben figyelmeztet és bezárul. Így a főprogram könnyű marad.
+
+> ℹ Megjegyzés: A két program közti kapcsolat helyi (127.0.0.1, 12071-es port). Bekapcsolása: **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Beállítások › Hálózat és cluster… › VHF-modul kapcsolata) (alapértelmezés szerint bekapcsolva).
+
+### Amit a YA-CONTEST-től átvesz
+
+- az Ön hívójelét és lokátorát, a versenyt és annak sávjait;
+- a naplót: kivel és mely sávokon dolgozott már;
+- a rádió sávját;
+- a mezőbe éppen beírt hívójelet: ha a chatben van, ő lesz a kiválasztott állomás.
+
+A modulból elküldheti a kiválasztott hívójelet a YA-CONTEST-nek (**Metti nel campo** (Mezőbe tesz), vagy dupla kattintás a felhasználón), és felé forgathatja a forgatót (**Gira il rotore** (Forgató indítása)).
+
+### ON4KST-chat
+
+Szükség van egy on4kst.org-fiókra (hívójel és jelszó). Ezeket a modul **Impostazioni…** (Beállítások…) ablakában adja meg; a jelszó titkosítás nélkül utazik, ezért csak a chathez használt jelszót adjon meg. A szoba a sáv alapján magától választódik (50/70 MHz, 144/432 MHz, mikrohullám…), vagy kézzel.
+
+- Bal oldalon az üzenetek: narancssárgával az Önnek szólók, sárgával a kiválasztott állomáséi, szürkével a sajátjai.
+- Jobb oldalon a felhasználók lokátorral, IARU-távolsággal km-ben, azimuttal, a következő aircraft scatter ablakkal (✈) és a már dolgozott sávokkal. **Zölddel** azok, akikkel az aktuális sávon még dolgozni kell, **szürkével** azok, akikkel már megvan; dőlt betűvel a távol lévők. A **Nascondi già collegati** (Már dolgozottak elrejtése) kiveszi őket a listából.
+- Az **Enter** elküldi az üzenetet; a **Diretto alla stazione scelta** (Közvetlenül a kiválasztott állomásnak) beállítással «/cq HÍVÓJEL …» lesz belőle csak neki.
+
+> ⚠ Figyelem: A modul soha nem ír magától a chatbe: minden üzenetet Ön küld.
+
+### Aircraft scatter
+
+Egy állomás kiválasztása után a modul megkeresi azokat a repülőgépeket, amelyek a következő 15 percben mindkét állomás rádióhorizontja felett haladnak el, az útvonal közelében (25 km-es folyosó). Mindegyiknél mutatja a kezdetet, az időtartamot, a járatot, a repülési szintet, az útvonaltól mért távolságot és az Ön, illetve a DX felől látott elevációt. Lilával a most nyitott ablakok, pirossal a 3 percen belül nyílók. A **Testo AS in chat** (AS-szöveg a chatbe) üzenetet készít a következő ablakkal, amelyet átolvas és elküld.
+
+A repülőgépek forrásai, ebben a sorrendben kipróbálva:
+
+| Forrás | Mi kell hozzá |
+|---|---|
+| VRS-szerver (Virtual Radar Server) | cím, felhasználó és jelszó; az **Importa il file .feed di AirScout** (AirScout .feed fájl importálása) abból a fájlból olvassa be őket, amelyet már az AirScouttal használ |
+| airplanes.live | egy API-kulcs (a csomagok ma fizetősek) |
+| adsb.fi | semmi: nyílt adatok, csak személyes használatra |
+| OpenSky | a fiókja client_id és client_secret adata; a lekérdezések napi krediteket fogyasztanak |
+
+A hitelesítő adatok a profilja `modulo-vhf.json` fájljában maradnak, ezen a számítógépen: nem kerülnek sem naplókba, sem diagnosztikai fájlokba.
+
+### AirScout
+
+Ha DL2ALF AirScoutját használja, kapcsolja be a szerverét az AirScout beállításaiban (UDP, 9872-es port): a modul elkéri tőle az útvonalat a kiválasztott állomásig, és mutatja a legközelebbi repülőgépeket a «potenciáljukkal» (100 = most hasznos, 50 = azzá válhat). A **Mostra in AirScout** (Megjelenítés az AirScoutban) megnyitja az útvonalat a térképén. Ha az AirScout 30 másodpercig nem válaszol, a modul a belső számítást használja.
+
+### Domborzat (Copernicus)
+
+AirScout nélkül a modul a domborzat feletti optikai rálátást is ellenőrizheti, az Önét és a DX-ét a repülőgépre, a Copernicus digitális modellel (GLO-90, kb. 90 m; GLO-30 kérésre). A csempék csak akkor töltődnek le, ha bekapcsolja a **Scarica il terreno Copernicus** (Copernicus-domborzat letöltése) beállítást, és csak az útvonal mentén; a profil `dem` mappájában maradnak. Az **Impostazioni…** (Beállítások…) ablakban az antennája magasságát és a k-tényezőt (alapértelmezés szerint 4/3) is megadja.
+
+> ℹ Megjegyzés: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

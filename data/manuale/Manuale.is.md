@@ -245,7 +245,7 @@ Flokkurinn er einnig notaður með mörgum stjórnendum til að velja sendireglu
 Skrifaðu kallmerkið: allt breytist sjálfkrafa í hástafi. Frá 3 táknum birtast þrjár línur undir reitunum:
 
 1. land, heimsálfa, CQ-svæði, fjarlægð í km og stefna;
-2. **DOPPIO su questa banda** (TVÍTEKIÐ á þessu tíðnisviði, grátt), eða **Nuovo moltiplicatore: …** (Nýr margfaldari: …, gult), eða **Nuovo · n punti** (Nýtt · n stig);
+2. **DOPPIO su questa banda** (TVÍTEKIÐ á þessu tíðnisviði, grátt), eða **Nuovo moltiplicatore: …** (Nýr margfaldari: …), eða **Nuovo · n punti** (Nýtt · n stig). Kallmerkið er litað eins og í N1MM: **grænt** ef það gefur minnst tvo ólíka margfaldara (t.d. CQ-svæði og land), **rautt** ef það gefur einn, yfirstrikað ef það er tvítekið;
 3. þegar QRZ.com er virkt: nafn, borg, lokator, QSL-umsjónarmaður og LoTW (kafli 13).
 
 Skiptareitirnir breytast eftir keppninni og, ef reglurnar gera ráð fyrir því, eftir kallmerkinu (t.d. W/VE eða DX). RST-reiturinn fyllist sjálfkrafa með 599 (59 í tali). Reitir CQ- og ITU-svæðis fyllast úr cty.dat; ef þú leiðréttir svæðið helst þitt gildi. Call history fyllir tóma reiti með þegar þekktum skiptiupplýsingum.
@@ -704,6 +704,28 @@ Staðan birtist í stikunni neðst: OPER/STBY/TX, tíðnisvið, afl, SWR, hitast
 
 > ⚠ Varúð: Samskiptareglur magnaranna hafa verið prófaðar með hermum sem byggðir eru á opinberu skjölunum, ekki á raunverulegum magnara. Nánar í `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Tíðnisvið magnarans
+
+Magnarinn vinnur aðeins á **leyfðum** tíðnisviðum: þeim sem gerðin nær yfir, að frádregnum þeim sem þú útilokar í **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Stillingar › Stöð, keyer og hljóð… › Magnari › Tíðnisvið útilokuð fyrir magnarann) (til dæmis 6 m án loftnets, eða 60 m ef þú vilt ekki magnarann þar: á Italab fara 60 m í gegnum 40 m-síuna og það er þitt val).
+
+| Gerð | Tíðnisvið |
+|---|---|
+| ACOM S-röð, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, 60 m meðtalin |
+| ACOM 2000A | 160–10 m, án 60 og 6 m |
+| PowerGenius XL | 160–6 m, án 60 m |
+
+Þegar stöðin fer á tíðnisvið sem er ekki leyft, fer eftir **Fuori dalle bande ammesse** (Utan leyfðra tíðnisviða):
+
+- **STBY automatico** (Sjálfvirkt STBY) (sjálfgefið): magnarinn fer í STBY og sent er án hans; engin tíðnisviðsskipun á það svið. Fyrir hverja sendingu forritsins (CW, RTTY, tal, CW-lyklaborð) bíður forritið eftir að magnarinn staðfesti STBY: ef hann staðfestir það ekki innan einnar sekúndu er ekki sent.
+- **Blocca la trasmissione del programma** (Loka fyrir sendingu forritsins): ekkert PTT fyrr en þú ert aftur á leyfðu tíðnisviði.
+- **Solo avviso** (Aðeins viðvörun).
+
+Með **Rimetti OPER** (Endurheimta OPER) fer magnarinn sjálfur aftur í OPER þegar komið er aftur á leyfilegt tíðnisvið, en aðeins ef forritið setti STBY, án viðvörunar og eftir að magnarinn hefur staðfest rétt tíðnisvið. Aldrei skipanir um tíðnisvið, STBY eða OPER meðan sent er.
+
+Tíðnisvið keppninnar **loka aldrei** fyrir magnarann: utan keppni er líka unnið fyrir viðurkenningar, WARC og 60 m meðtalin. Með **Avvisa quando la banda non è del contest aperto** (Vara við þegar tíðnisviðið er ekki í opinni keppni) birtist aðeins viðvörun.
+
+> ⚠ Varúð: Forritið stjórnar aðeins sendingum sem fara í gegnum það. Fótrofa-PTT, VOX eða lykill tengdur stöðinni, og magnarar sem fylgja stöðinni sjálfir (CAT, BCD, Flex), sleppa undan stjórninni: forritið getur aðeins sett magnarann í STBY. Örugg lokun krefst vélbúnaðar (til dæmis INHIBIT-línunnar á KPA500 og KPA1500).
+
 ### Snúningsmótorar
 
 | Gerð | Tenging |
@@ -787,7 +809,19 @@ Allt í **Impostazioni › Rete…** (Stillingar › Net…); með OK fara tengi
 
 ### Önnur forrit (UDP)
 
-**Messaggi UDP come N1MM** (UDP-skilaboð eins og í N1MM, sjálfgefið kveikt, til 127.0.0.1:12060): contactinfo við hvert QSO, RadioInfo á hverri sekúndu, spot. Þau nýtast forritum eins og HamContestMap, snúningsmótorum og tölfræði.
+**Messaggi UDP come N1MM** (UDP-skilaboð eins og N1MM) (til 127.0.0.1:12060): RadioInfo á hverri sekúndu og spot, fyrir forrit eins og HamContestMap, snúninga og tölfræði. QSO fara út um sendileiðirnar.
+
+**Vie d'invio dei QSO** (Sendileiðir QSO): hvert skráð QSO fer út á öllum leiðum sem kveikt er á, eins mörgum og óskað er, hver með sitt snið, vistfang og gátt (fleiri viðtakendur með «;»):
+
+| Snið | Fyrir | Athugasemdir |
+|---|---|---|
+| N1MM (XML) | HamConnect frá HamAward (127.0.0.1:12060), N1MM og forrit sem lesa það | einnig leiðréttingar og eyðingar QSO |
+| WSJT-X ADIF | stöðvardagbækur sem taka við QSO frá WSJT-X (t.d. Log4OM á 2237), önnur tilvik dagbóka | eins og skilaboðin «Logged ADIF» frá WSJT-X |
+| ADIF | dagbækur sem taka við QSO í ADIF um UDP | hreinn ADIF-texti |
+
+**nominativo di stazione** (kallmerki stöðvar) leiðar kemur í stað þíns á þeirri leið: það nýtist fyrir Award á HamAward, sem vill kallmerki sérstöðvarinnar. Sjálfgefið eru tvær leiðir: HamConnect/N1MM og stöðvardagbókin á 2237 (slökkt).
+
+> ⚠ Varúð: Sendu ekki leið á sömu gátt og YA-CONTEST tekur við frá WSJT-X: tvö forrit á sömu vél geta ekki hlustað á sömu gátt (nema með multicast). Eigin QSO YA-CONTEST sem koma til baka eru hvort sem er hunsuð.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (sjálfgefið slökkt, tengi 2237): afkóðanirnar birtast í Testo ricevuto (Móttekinn texti), QSO sem WSJT-X skráir fara sjálfkrafa í dagbókina («Registrato da …», Skráð af …), með afkóðaða lokatornum ef skiptiupplýsingarnar innihalda hann ekki; sama QSO sem berst tvisvar er hent. Sendingarhátturinn fylgir WSJT-X. Ef tengið er þegar í notkun hjá öðru forriti (JTAlert, GridTracker, öðru dagbókarforriti) skaltu nota **Indirizzo multicast** (Multicast-vistfang) 224.0.0.1, það sama í WSJT-X (Settings › Reporting › UDP Server): þannig taka allir á móti.
 
@@ -986,6 +1020,24 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Del (í dagbókinni) | eyðir völdu QSO |
 | Alt+H | gluggi með flýtilyklum (einnig **Aiuto › Tasti rapidi**, Hjálp › Flýtilyklar) |
 
+**Comandi nel campo nominativo** (Skipanir í kallmerkjareitnum) (eins og í QARTest: þær eru skrifaðar og staðfestar með Enter):
+
+| Skipun | Áhrif |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | skiptir um ham |
+| BM | sýnir eða felur bandmap (= Ctrl+A) |
+| RPT / NORPT | sjálfvirkt CQ kveikt / slökkt: með RPT kveikt, í RUN, ræsir F1 (eða Enter með tóman reit) CQ, sem endurtekur sig sjálft eftir 3 s hlé frá lokum skilaboðanna; það stöðvast um leið og kallmerki er skrifað, með Esc, með öðrum fjölva, með því að skipta yfir í S&P eða með NORPT |
+| RPTn | eins og RPT með n sekúndna hléi (t.d. RPT5), sem helst sem stilling |
+| CWABBREV eða CWA | styttar tölur í CW-raðnúmerinu, hver skipun fer í næsta þrep: engar → 0 = T → 0 = T og 9 = N |
+| NOCWABBREV eða NOCWA | CW-raðnúmer með tölustöfum (599 helst 5NN) |
+| LEADINGZERO eða LZ / NOLEADINGZERO eða NOLZ | CW-raðnúmer með eða án núlla í byrjun (001 / 1) |
+| IMPORTCAB | flytur inn Cabrillo- eða ADIF-dagbók |
+| RUN / MULT | fjölstjórnendur: þessi tölva er RUN (TX1) eða MULT (TX2) |
+| OPON | skiptir um núverandi stjórnanda (fer í QSO) |
+| CLEARLOG | eyðir öllum QSO í dagbókinni, eftir að CANCELLA hefur verið skrifað til staðfestingar |
+| SAVELOGX | afrit af dagbókinni í rót drifs X (aðeins Windows), t.d. SAVELOGE |
+| tala | QSY: tíðni í kHz (eða aðeins kHz innan núverandi tíðnisviðs) |
+
 | Mús | Hvar | Hvað hún gerir |
 |---|---|---|
 | smellur / hægri smellur | sendingarháttarhnappur | næsti sendingarháttur / allir sendingarhættir |
@@ -1066,7 +1118,58 @@ YA-CONTEST er frjáls hugbúnaður: GNU General Public License v3.0 eða síðar
 | Viðmót | Avalonia (MIT); leturgerðirnar Inter og Roboto Mono (SIL Open Font License) |
 | Hugmyndir fyrir RTTY | MMTTY (AFC, ATC, fossrit), 2Tone eftir G3YYD (raised cosine, þöggun eins tóns, Repeat Match) |
 | Talskilaboð | eins og í WavPTT |
+| VHF-eining | ON4KST-spjall og aircraft scatter úr NBMODES-IC8TEM (GPL-3, IC8TEM); snið ON4KST-samskiptareglunnar úr KST4Contest eftir DO5AMF (GPL-3); UDP-snið AirScout eftir DL2ALF; landslag Copernicus DEM (DLR, Airbus, ESB/ESA) |
 | Innblástur | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Keppnisreglur | úr opinberum reglum skipuleggjenda |
 
 **Aiuto › Informazioni e crediti** (Hjálp › Um forritið og þakkir) sýnir útgáfu og þakkir inni í forritinu.
+
+## 20. VHF-eining: ON4KST-spjall og aircraft scatter
+
+VHF-einingin er annað forrit, **YA-CONTEST-VHF**, ætlað fyrir annan skjá í VHF/UHF-keppnum. Hún er sett upp með YA-CONTEST (í Start-valmyndinni: «YA-CONTEST VHF») en ræsist aðeins ef YA-CONTEST er þegar í gangi: annars birtist viðvörun og hún lokast. Þannig helst aðalforritið létt.
+
+> ℹ Athugasemd: Tengingin milli forritanna tveggja er staðbundin (127.0.0.1, gátt 12071). Kveikt er á henni í **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Stillingar › Net og cluster… › Tenging VHF-einingar) (sjálfgefið kveikt).
+
+### Það sem hún sækir til YA-CONTEST
+
+- kallmerkið þitt og staðsetningu (locator), keppnina og tíðnisvið hennar;
+- dagbókina: hverja þú hefur þegar haft samband við og á hvaða tíðnisviðum;
+- tíðnisvið stöðvarinnar;
+- kallmerkið sem þú ert að skrifa í reitinn: ef það er í spjallinu verður það valin stöð.
+
+Úr einingunni geturðu sent valið kallmerki til YA-CONTEST (**Metti nel campo** (Setja í reitinn), eða tvísmellt á notandann) og snúið loftnetinu að honum (**Gira il rotore** (Snúa loftnetinu)).
+
+### ON4KST-spjall
+
+Þú þarft aðgang á on4kst.org (kallmerki og lykilorð). Skrifaðu þau í **Impostazioni…** (Stillingar…) einingarinnar; lykilorðið fer ódulkóðað, svo notaðu lykilorð sem er aðeins fyrir spjallið. Herbergið er valið sjálfkrafa eftir tíðnisviði (50/70 MHz, 144/432 MHz, örbylgjur…) eða handvirkt.
+
+- Til vinstri skilaboðin: í appelsínugulu þau til þín, í gulu þau frá valinni stöð, í gráu þín eigin.
+- Til hægri notendurnir með staðsetningu, IARU-fjarlægð í km, stefnu, næsta aircraft scatter-glugga (✈) og tíðnisvið sem þegar er búið að hafa samband á. Í **grænu** þeir sem eftir er að ná á núverandi tíðnisviði, í **gráu** þeir sem þegar er búið að ná; skáletraðir þeir sem eru fjarverandi. **Nascondi già collegati** (Fela þá sem búið er að ná) tekur þá af listanum.
+- **Enter** sendir skilaboðin; með **Diretto alla stazione scelta** (Beint til valinnar stöðvar) verða þau «/cq KALLMERKI …» aðeins fyrir hana.
+
+> ⚠ Varúð: Einingin skrifar aldrei sjálf í spjallið: öll skilaboð koma frá þér.
+
+### Aircraft scatter
+
+Þegar stöð er valin leitar einingin að flugvélum sem á næstu 15 mínútum fara yfir útvarpssjóndeildarhring ykkar beggja, nálægt leiðinni (25 km gangur). Fyrir hverja sýnir hún upphaf, lengd, flug, flughæð, fjarlægð frá leiðinni og hæðarhorn séð frá þér og frá DX. Í fjólubláu gluggar sem eru opnir núna, í rauðu þeir sem opnast innan 3 mínútna. **Testo AS in chat** (AS-texti í spjall) undirbýr skilaboð með næsta glugga, til að lesa yfir og senda.
+
+Heimildir um flugvélar, reyndar í þessari röð:
+
+| Heimild | Það sem þarf |
+|---|---|
+| VRS-þjónn (Virtual Radar Server) | vistfang, notandi og lykilorð; **Importa il file .feed di AirScout** (Flytja inn .feed-skrá AirScout) les þau úr skránni sem þú notar þegar með AirScout |
+| airplanes.live | API-lykill (áskriftir kosta í dag) |
+| adsb.fi | ekkert: opin gögn, aðeins til einkanota |
+| OpenSky | client_id og client_secret aðgangsins þíns; fyrirspurnir nota daglegar inneignir |
+
+Innskráningarupplýsingarnar haldast í skránni `modulo-vhf.json` í prófílnum þínum, á þessari tölvu: þær enda hvorki í dagbókum (logs) né greiningarskrám.
+
+### AirScout
+
+Ef þú notar AirScout eftir DL2ALF, kveiktu á þjóni þess í stillingum AirScout (UDP, gátt 9872): einingin biður það um leiðina að valinni stöð og sýnir næstu flugvélar með «möguleika» sínum (100 = nothæft núna, 50 = getur orðið það). **Mostra in AirScout** (Sýna í AirScout) opnar leiðina á korti þess. Ef AirScout svarar ekki í 30 sekúndur notar einingin innri útreikninginn.
+
+### Landslag (Copernicus)
+
+Án AirScout getur einingin líka athugað sjónlínu yfir landslagið, þína og DX að flugvélinni, með stafræna líkaninu Copernicus (GLO-90, um 90 m; GLO-30 eftir óskum). Reitirnir eru aðeins sóttir ef þú kveikir á **Scarica il terreno Copernicus** (Sækja Copernicus-landslag) og aðeins meðfram leiðinni; þeir haldast í möppunni `dem` í prófílnum. Í **Impostazioni…** (Stillingar…) velurðu líka hæð loftnetsins þíns og k-stuðulinn (4/3 sjálfgefið).
+
+> ℹ Athugasemd: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

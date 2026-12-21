@@ -245,7 +245,7 @@ Kategorija taip pat naudojama keliems operatoriams pasirinkti siuntimo taisykles
 Įrašykite šaukinį: viskas savaime virsta didžiosiomis raidėmis. Nuo 3 simbolių po laukais atsiranda trys eilutės:
 
 1. šalis, žemynas, CQ zona, atstumas km ir azimutas;
-2. **DOPPIO su questa banda** (PAKARTOTINIS šiame diapazone; pilka), arba **Nuovo moltiplicatore: …** (Naujas daugiklis; geltona), arba **Nuovo · n punti** (Naujas · n taškų);
+2. **DOPPIO su questa banda** (PAKARTOTINIS šiame diapazone; pilka), arba **Nuovo moltiplicatore: …** (Naujas daugiklis), arba **Nuovo · n punti** (Naujas · n taškų). Šaukinys nuspalvinamas kaip N1MM: **žaliai**, jei vertas bent dviejų skirtingų daugiklių (pvz., CQ zona ir šalis), **raudonai**, jei vertas vieno, perbrauktas, jei pakartotinis;
 3. kai įjungtas QRZ.com, vardas, miestas, lokatorius, QSL manager ir LoTW (13 skyrius).
 
 Kontrolinio numerio laukai keičiasi pagal varžybas ir, jei numato nuostatai, pagal šaukinį (pvz., W/VE arba DX). RST laukas savaime užpildomas 599 (telefonijoje 59). CQ ir ITU zonų laukai užpildomi iš cty.dat; jei zoną pataisote, lieka jūsų reikšmė. Call history užpildo tuščius laukus jau žinomu kontroliniu numeriu.
@@ -704,6 +704,28 @@ Būsena rodoma apatinėje juostoje: OPER/STBY/TX, diapazonas, galia, SWR, temper
 
 > ⚠ Dėmesio: Stiprintuvų protokolai išbandyti su simuliatoriais, sukurtais pagal oficialius dokumentus, o ne su tikru stiprintuvu. Išsamiau `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Stiprintuvo diapazonai
+
+Stiprintuvas dirba tik **leidžiamuose** diapazonuose: tuose, kuriuos apima modelis, atėmus tuos, kuriuos išskiriate **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Stiprintuvas › Stiprintuvui išskirti diapazonai) (pavyzdžiui, 6 m be antenos arba 60 m, jei ten nenorite stiprintuvo: Italab 60 m eina per 40 m filtrą, ir tai jūsų pasirinkimas).
+
+| Modelis | Apimami diapazonai |
+|---|---|
+| ACOM S serija, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, įskaitant 60 m |
+| ACOM 2000A | 160–10 m, be 60 ir 6 m |
+| PowerGenius XL | 160–6 m, be 60 m |
+
+Kai transiveris pereina į neleidžiamą diapazoną, veikiama pagal **Fuori dalle bande ammesse** (Už leidžiamų diapazonų):
+
+- **STBY automatico** (Automatinis STBY) (numatytasis): stiprintuvas pereina į STBY ir siunčiama be jo; jokios diapazono komandos tam diapazonui. Prieš kiekvieną programos siuntimą (CW, RTTY, balsas, CW klaviatūra) programa laukia, kol stiprintuvas patvirtins STBY: jei per sekundę nepatvirtina, nesiunčiama.
+- **Blocca la trasmissione del programma** (Blokuoti programos siuntimą): jokio PTT, kol negrįšite į leidžiamą diapazoną.
+- **Solo avviso** (Tik įspėjimas).
+
+Su **Rimetti OPER** (Grąžinti OPER) stiprintuvas grįžus į leidžiamą diapazoną pats grįžta į OPER, bet tik jei STBY buvo nustatęs programa, be aliarmų ir stiprintuvui patvirtinus teisingą diapazoną. Siunčiant niekada nesiunčiamos diapazono, STBY ar OPER komandos.
+
+Varžybų diapazonai **niekada neblokuoja** stiprintuvo: ne varžybų metu dirbama ir diplomams, įskaitant WARC ir 60 m. Su **Avvisa quando la banda non è del contest aperto** (Įspėti, kai diapazonas nepriklauso atidarytoms varžyboms) pasirodo tik įspėjimas.
+
+> ⚠ Dėmesio: Programa kontroliuoja tik tuos siuntimus, kurie eina per ją. Kojinio jungiklio PTT, VOX ar prie transiverio prijungtas raktas bei stiprintuvai, kurie patys seka transiverį (CAT, BCD, Flex), išvengia kontrolės: programa gali tik perjungti stiprintuvą į STBY. Patikimam blokavimui reikia aparatinės įrangos (pavyzdžiui, KPA500 ir KPA1500 INHIBIT linijos).
+
 ### Sukimo įrenginiai
 
 | Tipas | Ryšys |
@@ -787,7 +809,19 @@ Viskas lange **Impostazioni › Rete…** (Nustatymai › Tinklas…); paspaudus
 
 ### Kitos programos (UDP)
 
-**Messaggi UDP come N1MM** (UDP pranešimai kaip N1MM; numatytasis įjungta, į 127.0.0.1:12060): contactinfo po kiekvieno QSO, RadioInfo kas sekundę, spotai. Naudojami tokioms programoms kaip HamContestMap, sukimo įrenginiams ir statistikai.
+**Messaggi UDP come N1MM** (UDP pranešimai kaip N1MM) (į 127.0.0.1:12060): RadioInfo kas sekundę ir spotai, programoms kaip HamContestMap, sukimo įrenginiams ir statistikai. QSO siunčiami siuntimo keliais.
+
+**Vie d'invio dei QSO** (QSO siuntimo keliai): kiekvienas užregistruotas QSO išsiunčiamas visais įjungtais keliais, kiek tik norite, kiekvienas su savo formatu, adresu ir prievadu (kelios paskirties vietos su «;»):
+
+| Formatas | Kam | Pastabos |
+|---|---|---|
+| N1MM (XML) | HamAward HamConnect (127.0.0.1:12060), N1MM ir jį skaitančioms programoms | taip pat QSO pataisymai ir ištrynimai |
+| WSJT-X ADIF | stoties žurnalams, kurie priima QSO iš WSJT-X (pvz., Log4OM prievade 2237), kitiems žurnalo egzemplioriams | kaip WSJT-X pranešimas «Logged ADIF» |
+| ADIF | žurnalams, kurie priima QSO ADIF formatu per UDP | grynas ADIF tekstas |
+
+Kelio **nominativo di stazione** (stoties šaukinys) tame kelyje pakeičia jūsų šaukinį: tai skirta HamAward Award, kuriam reikia specialiosios stoties šaukinio. Numatytai yra du keliai: HamConnect/N1MM ir stoties žurnalas prievade 2237 (išjungtas).
+
+> ⚠ Dėmesio: Nesiųskite kelio į tą patį prievadą, kuriuo YA-CONTEST priima iš WSJT-X: dvi programos tame pačiame kompiuteryje negali klausytis to paties prievado (išskyrus multicast). Grįžtantys paties YA-CONTEST QSO bet kuriuo atveju ignoruojami.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (numatytasis išjungta, prievadas 2237): dekodavimai rodomi Testo ricevuto (Priimtas tekstas), WSJT-X įrašyti QSO savaime patenka į žurnalą («Registrato da …», Įrašė …), su dekoduotu lokatoriumi, jei kontroliniame numeryje jo nėra; tas pats QSO, atėjęs du kartus, atmetamas. Režimas seka WSJT-X. Jei prievadą jau naudoja kita programa (JTAlert, GridTracker, kita žurnalo programa), naudokite **Indirizzo multicast** (Multicast adresas) 224.0.0.1, tą patį ir WSJT-X (Settings › Reporting › UDP Server): taip gauna visos.
 
@@ -986,6 +1020,24 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Del (žurnale) | ištrina pažymėtą QSO |
 | Alt+H | sparčiųjų klavišų langas (taip pat **Aiuto › Tasti rapidi**, Pagalba › Spartieji klavišai) |
 
+**Comandi nel campo nominativo** (Komandos šaukinio lauke) (kaip QARTest: įrašomos ir patvirtinamos Enter):
+
+| Komanda | Poveikis |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | pakeičia moduliaciją |
+| BM | parodo arba paslepia bandmap (= Ctrl+A) |
+| RPT / NORPT | automatinis CQ įjungtas / išjungtas: kai RPT įjungtas, RUN režime F1 (arba Enter su tuščiu lauku) paleidžia CQ, kuris pats kartojasi po 3 s pauzės nuo pranešimo pabaigos; jis sustoja, kai tik įrašomas šaukinys, su Esc, su kita makrokomanda, perėjus į S&P arba su NORPT |
+| RPTn | kaip RPT su n sekundžių pauze (pvz., RPT5), kuri lieka kaip nustatymas |
+| CWABBREV arba CWA | sutrumpinti skaičiai CW eilės numeryje, kiekviena komanda pereina į kitą žingsnį: jokių → 0 = T → 0 = T ir 9 = N |
+| NOCWABBREV arba NOCWA | CW eilės numeris skaitmenimis (599 lieka 5NN) |
+| LEADINGZERO arba LZ / NOLEADINGZERO arba NOLZ | CW eilės numeris su pradiniais nuliais arba be jų (001 / 1) |
+| IMPORTCAB | importuoja Cabrillo arba ADIF žurnalą |
+| RUN / MULT | keli operatoriai: šis kompiuteris yra RUN (TX1) arba MULT (TX2) |
+| OPON | pakeičia dabartinį operatorių (įrašomas į QSO) |
+| CLEARLOG | ištrina visus žurnalo QSO, patvirtinimui įrašius CANCELLA |
+| SAVELOGX | žurnalo kopija disko X šaknyje (tik Windows), pvz., SAVELOGE |
+| skaičius | QSY: dažnis kHz (arba tik kHz dabartiniame diapazone) |
+
 | Pelė | Kur | Ką daro |
 |---|---|---|
 | spustelėjimas / dešinysis spustelėjimas | režimo mygtukas | kitas režimas / visi režimai |
@@ -1066,7 +1118,58 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | Sąsaja | Avalonia (MIT); šriftai Inter ir Roboto Mono (SIL Open Font License) |
 | RTTY idėjos | MMTTY (AFC, ATC, krioklys), G3YYD 2Tone (raised cosine, vieno tono mute, Repeat Match) |
 | Balso pranešimai | kaip WavPTT |
+| VHF modulis | ON4KST pokalbiai ir aircraft scatter iš NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protokolo formatas iš DO5AMF KST4Contest (GPL-3); DL2ALF AirScout UDP formatas; reljefas Copernicus DEM (DLR, Airbus, ES/ESA) |
 | Įkvėpimas | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Varžybų taisyklės | iš oficialių organizatorių nuostatų |
 
 **Aiuto › Informazioni e crediti** (Pagalba › Informacija ir padėkos) programoje rodo versiją ir padėkas.
+
+## 20. VHF modulis: ON4KST pokalbiai ir aircraft scatter
+
+VHF modulis yra antra programa, **YA-CONTEST-VHF**, skirta antram ekranui per VHF/UHF varžybas. Ji įdiegiama kartu su YA-CONTEST (meniu Start: «YA-CONTEST VHF»), bet paleidžiama tik jei YA-CONTEST jau veikia: kitaip parodomas įspėjimas ir ji užsidaro. Taip pagrindinė programa lieka lengva.
+
+> ℹ Pastaba: Ryšys tarp dviejų programų yra vietinis (127.0.0.1, prievadas 12071). Jis įjungiamas **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Nustatymai › Tinklas ir klasteris… › VHF modulio ryšys) (numatytai įjungtas).
+
+### Ką jis gauna iš YA-CONTEST
+
+- jūsų šaukinį ir lokatorių, varžybas ir jų diapazonus;
+- žurnalą: su kuo jau užmezgėte ryšį ir kuriuose diapazonuose;
+- transiverio diapazoną;
+- šaukinį, kurį rašote lauke: jei jis yra pokalbiuose, jis tampa pasirinkta stotimi.
+
+Iš modulio galite nusiųsti pasirinktą šaukinį į YA-CONTEST (**Metti nel campo** (Įrašyti į lauką) arba dukart spustelėkite naudotoją) ir pasukti sukimo įrenginį į jį (**Gira il rotore** (Pasukti antenas)).
+
+### ON4KST pokalbiai
+
+Reikia paskyros on4kst.org (šaukinys ir slaptažodis). Įrašykite juos modulio **Impostazioni…** (Nustatymai…); slaptažodis perduodamas atviru tekstu, todėl naudokite jį tik pokalbiams. Kambarys parenkamas automatiškai pagal diapazoną (50/70 MHz, 144/432 MHz, mikrobangos…) arba rankiniu būdu.
+
+- Kairėje pranešimai: oranžiniai skirti jums, geltoni pasirinktos stoties, pilki jūsų.
+- Dešinėje naudotojai su lokatoriumi, IARU atstumu km, azimutu, kitu aircraft scatter langu (✈) ir jau dirbtais diapazonais. **Žaliai** tie, su kuriais dabartiniame diapazone dar reikia užmegzti ryšį, **pilkai** tie, su kuriais jau užmegztas; kursyvu nesantys. **Nascondi già collegati** (Slėpti jau dirbtus) pašalina juos iš sąrašo.
+- **Enter** siunčia pranešimą; su **Diretto alla stazione scelta** (Tiesiogiai pasirinktai stočiai) jis tampa «/cq ŠAUKINYS …» tik jai.
+
+> ⚠ Dėmesio: Modulis niekada pats nerašo į pokalbius: kiekvienas pranešimas siunčiamas jūsų.
+
+### Aircraft scatter
+
+Pasirinkus stotį, modulis ieško lėktuvų, kurie per artimiausias 15 minučių praskris virš abiejų radijo horizonto netoli trasos (25 km koridorius). Kiekvienam rodoma pradžia, trukmė, skrydis, skrydžio lygis, atstumas nuo trasos ir pakilimo kampas, matomas iš jūsų ir iš DX. Violetiniai dabar atviri langai, raudoni tie, kurie atsidaro per 3 minutes. **Testo AS in chat** (AS tekstas į pokalbius) paruošia pranešimą su kitu langu, kurį perskaitote ir išsiunčiate.
+
+Lėktuvų šaltiniai, bandomi šia tvarka:
+
+| Šaltinis | Ko reikia |
+|---|---|
+| VRS serveris (Virtual Radar Server) | adresas, naudotojas ir slaptažodis; **Importa il file .feed di AirScout** (Importuoti AirScout .feed failą) nuskaito juos iš failo, kurį jau naudojate su AirScout |
+| airplanes.live | API raktas (planai šiandien mokami) |
+| adsb.fi | nieko: atviri duomenys, tik asmeniniam naudojimui |
+| OpenSky | jūsų paskyros client_id ir client_secret; užklausos naudoja dienos kreditus |
+
+Prisijungimo duomenys lieka jūsų profilio faile `modulo-vhf.json`, šiame kompiuteryje: jie nepatenka nei į žurnalus, nei į diagnostikos failus.
+
+### AirScout
+
+Jei naudojate DL2ALF AirScout, įjunkite jo serverį AirScout parinktyse (UDP, prievadas 9872): modulis paprašo jo trasos iki pasirinktos stoties ir rodo artimiausius lėktuvus su jų «potencialu» (100 = naudinga dabar, 50 = gali tapti). **Mostra in AirScout** (Rodyti AirScout) atidaro trasą jo žemėlapyje. Jei AirScout neatsako 30 sekundžių, modulis naudoja vidinį skaičiavimą.
+
+### Reljefas (Copernicus)
+
+Be AirScout modulis taip pat gali patikrinti optinį matomumą virš reljefo, jūsų ir DX iki lėktuvo, naudodamas skaitmeninį modelį Copernicus (GLO-90, apie 90 m; GLO-30 pageidaujant). Plytelės atsisiunčiamos tik jei įjungiate **Scarica il terreno Copernicus** (Atsisiųsti Copernicus reljefą) ir tik palei trasą; jos lieka profilio aplanke `dem`. Modulio **Impostazioni…** (Nustatymai…) taip pat pasirenkate savo antenos aukštį ir k koeficientą (numatytai 4/3).
+
+> ℹ Pastaba: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

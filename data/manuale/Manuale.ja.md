@@ -245,7 +245,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）は、IC8TEM が開発した HF・VH
 コールサインを入力します。すべて自動的に大文字になります。3 文字以上になると、入力欄の下に 3 行が表示されます：
 
 1. エンティティ、大陸、CQ ゾーン、距離（km）と方位。
-2. **DOPPIO su questa banda**（このバンドでデュープ、灰色）、または **Nuovo moltiplicatore: …**（新規マルチ、黄色）、または **Nuovo · n punti**（新規 · n 点）。
+2. **DOPPIO su questa banda**（このバンドでデュープ、灰色）、または **Nuovo moltiplicatore: …**（新規マルチ）、または **Nuovo · n punti**（新規 · n 点）。コールサインは N1MM と同じように色が付きます：異なるマルチを 2 つ以上もたらす場合（例：CQ ゾーンとエンティティ）は**緑**、1 つなら**赤**、デュープなら取り消し線。
 3. QRZ.com が有効な場合、名前、市町村、ロケーター、QSL マネージャー、LoTW（第 13 章）。
 
 ナンバー交換欄はコンテストによって、また規約で定められていればコールサイン（例：W/VE か DX か）によって変わります。RST 欄は自動的に 599（電話では 59）が入ります。CQ ゾーンと ITU ゾーンの欄は cty.dat から入ります。ゾーンを修正した場合は、その値が保持されます。コールヒストリーは空欄を既知のナンバーで埋めます。
@@ -704,6 +704,28 @@ NBMODES-IC8TEM と同様に、SDRplay 受信機（RSP1A、RSPdx、RSPduo…）�
 
 > ⚠ 注意: リニアアンプのプロトコルは、公式ドキュメントに基づいて作ったシミュレーターで試験したもので、実機では試験していません。詳細は `docs/AMPLIFICATORI.md`、`docs/ITALAB.md`、`docs/ACOM.md` にあります。
 
+#### アンプのバンド
+
+アンプは**許可された**バンドでだけ動作します：機種が対応するバンドから、**Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli**（設定 › リグ、キーヤー、オーディオ… › アンプ › アンプから除外するバンド） で除外したバンドを引いたものです（例えばアンテナのない 6 m、あるいはそこでアンプを使いたくない 60 m。Italab では 60 m は 40 m のフィルターを通るので、判断はユーザーに任されます）。
+
+| 機種 | 対応バンド |
+|---|---|
+| ACOM S シリーズ、KPA500、KPA1500、SPE Expert、Italab | 160–6 m（60 m を含む） |
+| ACOM 2000A | 160–10 m（60 m と 6 m を除く） |
+| PowerGenius XL | 160–6 m（60 m を除く） |
+
+リグが許可されていないバンドに移ったときは、**Fuori dalle bande ammesse**（許可バンド外）の設定に従います：
+
+- **STBY automatico**（自動 STBY）（既定）：アンプは STBY になり、アンプなしで送信します。そのバンドへのバンドコマンドは送りません。プログラムの各送信（CW、RTTY、音声、CW キーボード）の前に、プログラムはアンプが STBY を確認するのを待ちます。1 秒以内に確認がなければ送信しません。
+- **Blocca la trasmissione del programma**（プログラムの送信を禁止）：許可されたバンドに戻るまで PTT は出ません。
+- **Solo avviso**（警告のみ）。
+
+**Rimetti OPER**（OPER に戻す）をオンにすると、許可されたバンドに戻ったときアンプは自動で OPER に戻ります。ただし STBY をプログラムが入れた場合に限り、アラームがなく、アンプが正しいバンドを確認した後です。送信中にバンド、STBY、OPER のコマンドを送ることは決してありません。
+
+コンテストのバンドがアンプを**止めることはありません**：コンテスト外でもアワードのために運用でき、WARC や 60 m も含まれます。**Avvisa quando la banda non è del contest aperto**（開いているコンテストのバンドでないとき警告）をオンにすると、警告が出るだけです。
+
+> ⚠ 注意: プログラムが制御できるのは、プログラムを通る送信だけです。フットスイッチの PTT、VOX、リグにつないだキー、そしてリグに自動で追従するアンプ（CAT、BCD、Flex）は制御の外にあります。プログラムにできるのはアンプを STBY にすることだけです。確実に止めるにはハードウェアが必要です（例えば KPA500 と KPA1500 の INHIBIT ライン）。
+
 ### ローテーター
 
 | 種類 | 接続 |
@@ -787,7 +809,19 @@ NBMODES-IC8TEM と同様に、SDRplay 受信機（RSP1A、RSPdx、RSPduo…）�
 
 ### 他のプログラム（UDP）
 
-**Messaggi UDP come N1MM**（N1MM 互換 UDP メッセージ、既定でオン、宛先 127.0.0.1:12060）：QSO ごとの contactinfo、毎秒の RadioInfo、スポット。HamContestMap、ローテーター、統計ソフトなどで使います。
+**Messaggi UDP come N1MM**（N1MM 形式の UDP メッセージ）（宛先 127.0.0.1:12060）：毎秒の RadioInfo とスポット。HamContestMap、ローテーター、統計などのプログラム向けです。QSO は送信経路から送られます。
+
+**Vie d'invio dei QSO**（QSO の送信経路）：記録した QSO はオンになっているすべての経路から送られます。経路はいくつでも作れ、それぞれに形式、アドレス、ポートがあります（宛先を複数にするには「;」で区切ります）：
+
+| 形式 | 送り先 | 備考 |
+|---|---|---|
+| N1MM (XML) | HamAward の HamConnect（127.0.0.1:12060）、N1MM およびそれを読むプログラム | QSO の修正と削除も送ります |
+| WSJT-X ADIF | WSJT-X から QSO を受け取る局ログ（例：2237 の Log4OM）、他のログのインスタンス | WSJT-X の「Logged ADIF」メッセージと同じ |
+| ADIF | UDP で ADIF の QSO を受け付けるログ | 素の ADIF テキスト |
+
+経路の **nominativo di stazione**（局のコールサイン）は、その経路で自分のコールサインの代わりに使われます。特別局のコールサインを求める HamAward の Award 用です。既定では経路が 2 つあります：HamConnect/N1MM と 2237 の局ログ（オフ）。
+
+> ⚠ 注意: YA-CONTEST が WSJT-X から受信しているのと同じポートに経路を向けないでください。同じマシンの 2 つのプログラムが同じポートを待ち受けることはできません（マルチキャストを除く）。戻ってきた YA-CONTEST 自身の QSO はいずれにせよ無視されます。
 
 **WSJT-X / JTDX / MSHV / NBMODES**（既定でオフ、ポート 2237）：デコード結果が受信テキストに表示され、WSJT-X で記録した QSO が自動的にログに入ります（「Registrato da …」＝… により記録）。ナンバーにロケーターが含まれない場合は、デコードしたロケーターを使います。同じ QSO が 2 回届いた場合は破棄します。モードは WSJT-X に従います。ポートがすでに他のプログラム（JTAlert、GridTracker、他のロガー）で使われている場合は、**Indirizzo multicast**（マルチキャストアドレス）224.0.0.1 を使い、WSJT-X 側も同じにします（Settings › Reporting › UDP Server）。こうすれば全員が受信できます。
 
@@ -986,6 +1020,24 @@ OK でコンテストが開き直され、得点が再計算されます。
 | Del（ログ上） | 選択した QSO を削除 |
 | Alt+H | ショートカットキーのウィンドウ（**Aiuto › Tasti rapidi**＝ヘルプ › ショートカットキー からも） |
 
+**Comandi nel campo nominativo**（コールサイン欄のコマンド）（QARTest と同様：入力して Enter で確定）：
+
+| コマンド | 効果 |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | モードを切り替える |
+| BM | バンドマップの表示／非表示（= Ctrl+A） |
+| RPT / NORPT | 自動 CQ のオン／オフ：RPT がオンのとき、RUN で F1（または空欄で Enter）を押すと CQ が始まり、メッセージ終了から 3 s の間をおいて自動で繰り返します。コールサインを入力したとき、Esc、別のマクロ、S&P への切り替え、または NORPT で止まります |
+| RPTn | RPT と同じで間隔が n 秒（例：RPT5）。設定として保存されます |
+| CWABBREV または CWA | CW シリアル番号の短縮数字。コマンドのたびに次の段階へ：なし → 0 = T → 0 = T と 9 = N |
+| NOCWABBREV または NOCWA | CW シリアル番号を数字で送る（599 は 5NN のまま） |
+| LEADINGZERO または LZ / NOLEADINGZERO または NOLZ | CW シリアル番号の先頭ゼロあり／なし（001 / 1） |
+| IMPORTCAB | Cabrillo または ADIF のログを読み込む |
+| RUN / MULT | マルチオペ：この PC は RUN（TX1）または MULT（TX2） |
+| OPON | 現在のオペレーターを変更（QSO に記録されます） |
+| CLEARLOG | 確認のため CANCELLA と入力した後、ログのすべての QSO を削除 |
+| SAVELOGX | ドライブ X のルートにログのコピー（Windows のみ）。例：SAVELOGE |
+| 数字 | QSY：kHz 単位の周波数（または現在のバンド内の kHz だけ） |
+
 | マウス | 場所 | 機能 |
 |---|---|---|
 | クリック / 右クリック | モードボタン | 次のモード / すべてのモード |
@@ -1066,7 +1118,58 @@ YA-CONTEST はフリーソフトウェアです：GNU General Public License v3.
 | ユーザーインターフェース | Avalonia（MIT）。フォント Inter と Roboto Mono（SIL Open Font License） |
 | RTTY のアイデア | MMTTY（AFC、ATC、ウォーターフォール）、G3YYD の 2Tone（レイズドコサイン、片トーンミュート、Repeat Match） |
 | 音声メッセージ | WavPTT と同様 |
+| VHF モジュール | ON4KST チャットと aircraft scatter は NBMODES-IC8TEM から（GPL-3、IC8TEM）。ON4KST プロトコルの形式は DO5AMF の KST4Contest から（GPL-3）。AirScout の UDP 形式は DL2ALF。地形は Copernicus DEM（DLR、Airbus、EU/ESA） |
 | 参考にしたソフト | QARTest（IK3QAR）、N1MM Logger+、CT（K1EA） |
 | コンテストのルール | 主催者の公式規約から |
 
 **Aiuto › Informazioni e crediti**（ヘルプ › 情報とクレジット）で、プログラム内にバージョンとクレジットが表示されます。
+
+## 20. VHF モジュール：ON4KST チャットと aircraft scatter
+
+VHF モジュールは 2 つ目のプログラム **YA-CONTEST-VHF** で、VHF/UHF コンテスト中に 2 台目の画面で使うためのものです。YA-CONTEST と一緒にインストールされますが（スタートメニュー：「YA-CONTEST VHF」）、YA-CONTEST がすでに起動しているときだけ起動します。そうでなければ警告を出して終了します。こうしてメインプログラムを軽く保ちます。
+
+> ℹ 注: 2 つのプログラムの接続はローカルです（127.0.0.1、ポート 12071）。**Impostazioni › Rete e cluster… › Collegamento modulo VHF**（設定 › ネットワークとクラスター… › VHF モジュールとの接続）でオンにします（既定でオン）。
+
+### YA-CONTEST から受け取るもの
+
+- 自局のコールサインとロケーター、コンテストとそのバンド。
+- ログ：すでに交信した局とそのバンド。
+- リグのバンド。
+- 入力欄に入力中のコールサイン：チャットにいれば、それが選択局になります。
+
+モジュールから選択したコールサインを YA-CONTEST に送れます（**Metti nel campo**（入力欄に入れる）、またはユーザーをダブルクリック）。その局へローテーターを回すこともできます（**Gira il rotore**（ローテーターを回す））。
+
+### ON4KST チャット
+
+on4kst.org のアカウント（コールサインとパスワード）が必要です。モジュールの **Impostazioni…**（設定…）に入力します。パスワードは暗号化されずに送られるので、チャット専用のものを使ってください。ルームはバンドから自動で選ばれます（50/70 MHz、144/432 MHz、マイクロ波…）が、手で選ぶこともできます。
+
+- 左側はメッセージ：自分宛てはオレンジ、選択局のものは黄色、自分のものは灰色。
+- 右側はユーザーの一覧：ロケーター、IARU 距離（km）、方位、次の aircraft scatter のウィンドウ（✈）、交信済みのバンド。現在のバンドでまだ交信していない局は**緑**、交信済みは**灰色**、不在の局は斜体。**Nascondi già collegati**（交信済みを隠す）で一覧から外せます。
+- **Enter** でメッセージを送信します。**Diretto alla stazione scelta**（選択局に直接）をオンにすると、その局だけ宛ての「/cq コールサイン …」になります。
+
+> ⚠ 注意: モジュールが自分からチャットに書き込むことはありません。メッセージはすべてユーザーが送ります。
+
+### Aircraft scatter
+
+局を選ぶと、モジュールは今後 15 分のあいだに両局の電波水平線の上を、経路の近く（幅 25 km の回廊）で通過する航空機を探します。各機について、開始時刻、継続時間、便名、フライトレベル、経路からの距離、自局と DX から見た仰角を表示します。いま開いているウィンドウは紫、3 分以内に開くものは赤です。**Testo AS in chat**（AS テキストをチャットへ）は次のウィンドウを含むメッセージを用意します。読み直してから送信してください。
+
+航空機データの取得元。この順に試します：
+
+| 取得元 | 必要なもの |
+|---|---|
+| VRS サーバー（Virtual Radar Server） | アドレス、ユーザー、パスワード。**Importa il file .feed di AirScout**（AirScout の .feed ファイルを読み込む）で、AirScout ですでに使っているファイルから読み込めます |
+| airplanes.live | API キー（現在は有料プラン） |
+| adsb.fi | 不要：オープンデータ、個人利用のみ |
+| OpenSky | アカウントの client_id と client_secret。リクエストは 1 日のクレジットを消費します |
+
+認証情報はこのコンピューター上のプロファイルにあるファイル `modulo-vhf.json` に保存されます。ログや診断ファイルには入りません。
+
+### AirScout
+
+DL2ALF の AirScout を使っている場合は、AirScout のオプションでそのサーバーをオンにしてください（UDP、ポート 9872）。モジュールは選択局までの経路を AirScout に問い合わせ、近くの航空機をその「ポテンシャル」（100 = いま使える、50 = 使えるようになる可能性あり）とともに表示します。**Mostra in AirScout**（AirScout で表示）でその地図に経路を開きます。AirScout が 30 秒応答しないと、モジュールは内部の計算を使います。
+
+### 地形（Copernicus）
+
+AirScout がなくても、モジュールは Copernicus のデジタルモデル（GLO-90、約 90 m。要望に応じて GLO-30）を使い、自局と DX から航空機への地形越しの見通しを確認できます。タイルは **Scarica il terreno Copernicus**（Copernicus の地形をダウンロード）をオンにした場合だけ、経路沿いの分だけダウンロードされ、プロファイルの `dem` フォルダーに保存されます。**Impostazioni…**（設定…）では自局アンテナの高さと k 係数（既定 4/3）も設定します。
+
+> ℹ 注: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

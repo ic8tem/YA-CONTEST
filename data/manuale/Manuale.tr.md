@@ -245,7 +245,7 @@ Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanıl�
 Çağrı işaretini yazın: her şey kendiliğinden büyük harfe dönüşür. 3 karakterden itibaren alanların altında üç satır belirir:
 
 1. ülke, kıta, CQ zonu, km cinsinden mesafe ve azimut;
-2. **DOPPIO su questa banda** (BU BANTTA TEKRAR; gri), veya **Nuovo moltiplicatore: …** (Yeni çarpan; sarı), veya **Nuovo · n punti** (Yeni · n puan);
+2. **DOPPIO su questa banda** (BU BANTTA TEKRAR; gri), veya **Nuovo moltiplicatore: …** (Yeni çarpan), veya **Nuovo · n punti** (Yeni · n puan). Çağrı işareti N1MM'deki gibi renklenir: en az iki farklı çarpan değerindeyse (ör. CQ bölgesi ve ülke) **yeşil**, bir çarpan değerindeyse **kırmızı**, tekrar ise üstü çizili;
 3. QRZ.com etkinse ad, şehir, lokatör, QSL manager ve LoTW (bölüm 13).
 
 Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işaretine göre (örn. W/VE veya DX) değişir. RST alanı kendiliğinden 599 (fonide 59) ile doldurulur. CQ ve ITU zon alanları cty.dat'tan doldurulur; zonu düzeltirseniz sizinki kalır. Call history boş alanları önceden bilinen değişimle doldurur.
@@ -704,6 +704,28 @@ Durum alt çubukta görünür: OPER/STBY/TX, bant, güç, SWR, sıcaklık ve ola
 
 > ⚠ Dikkat: Amplifikatör protokolleri gerçek bir amplifikatörde değil, resmi belgelere dayanarak oluşturulmuş simülatörlerle denenmiştir. Ayrıntılar `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md` içinde.
 
+#### Amplifikatörün bantları
+
+Amplifikatör yalnızca **izin verilen** bantlarda çalışır: modelin kapsadığı bantlar, **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Ayarlar › Telsiz, keyer ve ses… › Amplifikatör › Amplifikatör için hariç tutulan bantlar) içinde hariç tuttuklarınız çıkarılarak (örneğin antensiz 6 m, ya da orada amplifikatör istemiyorsanız 60 m: Italab'da 60 m, 40 m filtresinden geçer ve bu sizin seçiminizdir).
+
+| Model | Kapsanan bantlar |
+|---|---|
+| ACOM S serisi, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, 60 m dahil |
+| ACOM 2000A | 160–10 m, 60 ve 6 m hariç |
+| PowerGenius XL | 160–6 m, 60 m hariç |
+
+Telsiz izin verilmeyen bir banda geçtiğinde, **Fuori dalle bande ammesse** (İzin verilen bantların dışında) ayarına göre:
+
+- **STBY automatico** (Otomatik STBY) (varsayılan): amplifikatör STBY'ye geçer ve onsuz yayın yapılır; o banda hiçbir bant komutu gönderilmez. Programın her yayınından önce (CW, RTTY, ses, CW klavyesi) program amplifikatörün STBY'yi onaylamasını bekler: bir saniye içinde onaylamazsa yayın yapmaz.
+- **Blocca la trasmissione del programma** (Programın yayınını engelle): izin verilen bir banda dönene kadar PTT yok.
+- **Solo avviso** (Yalnızca uyarı).
+
+**Rimetti OPER** (OPER'e geri al) ile amplifikatör izin verilen bir banda dönüldüğünde kendiliğinden OPER'e döner, ama yalnızca STBY'yi program koymuşsa, alarm yoksa ve amplifikatör doğru bandı onayladıktan sonra. Yayın sırasında asla bant, STBY veya OPER komutu gönderilmez.
+
+Yarışmanın bantları amplifikatörü **asla engellemez**: yarışma dışında diplomalar için de çalışılır, WARC ve 60 m dahil. **Avvisa quando la banda non è del contest aperto** (Bant açık yarışmanın bandı değilse uyar) ile yalnızca bir uyarı çıkar.
+
+> ⚠ Dikkat: Program yalnızca kendisinden geçen yayınları denetler. Ayak pedallı PTT, VOX veya telsize bağlı bir anahtar ve telsizi kendiliğinden izleyen amplifikatörler (CAT, BCD, Flex) bu denetimin dışında kalır: program amplifikatörü yalnızca STBY'ye alabilir. Güvenli bir engelleme için donanım gerekir (örneğin KPA500 ve KPA1500'ün INHIBIT hattı).
+
 ### Rotorlar
 
 | Tür | Bağlantı |
@@ -787,7 +809,19 @@ Hepsi **Impostazioni › Rete…** (Ayarlar › Ağ…) içinde; OK ile bağlant
 
 ### Diğer programlar (UDP)
 
-**Messaggi UDP come N1MM** (N1MM gibi UDP mesajları; varsayılan açık, 127.0.0.1:12060'a): her QSO'da contactinfo, her saniye RadioInfo, spotlar. HamContestMap gibi programlar, rotorlar ve istatistikler için kullanılır.
+**Messaggi UDP come N1MM** (N1MM gibi UDP mesajları) (127.0.0.1:12060 adresine): her saniye RadioInfo ve spotlar; HamContestMap, rotorlar ve istatistik gibi programlar için. QSO'lar gönderim yollarından çıkar.
+
+**Vie d'invio dei QSO** (QSO gönderim yolları): kaydedilen her QSO açık olan tüm yollardan çıkar; istediğiniz kadar yol olabilir, her biri kendi biçimi, adresi ve portuyla («;» ile birden fazla hedef):
+
+| Biçim | Kimin için | Notlar |
+|---|---|---|
+| N1MM (XML) | HamAward'ın HamConnect'i (127.0.0.1:12060), N1MM ve onu okuyan programlar | QSO düzeltmeleri ve silmeleri de |
+| WSJT-X ADIF | QSO'ları WSJT-X'ten alan istasyon logları (ör. 2237'de Log4OM), diğer log kopyaları | WSJT-X'in «Logged ADIF» mesajı gibi |
+| ADIF | UDP üzerinden ADIF biçiminde QSO kabul eden loglar | saf ADIF metni |
+
+Bir yolun **nominativo di stazione** (istasyon çağrı işareti) alanı o yolda sizinkinin yerine geçer: HamAward'da özel istasyonun çağrı işaretini isteyen bir Award için kullanılır. Varsayılan olarak iki yol vardır: HamConnect/N1MM ve 2237'deki istasyon logu (kapalı).
+
+> ⚠ Dikkat: Bir yolu, YA-CONTEST'in WSJT-X'ten veri aldığı porta göndermeyin: aynı makinedeki iki program aynı portu dinleyemez (multicast hariç). YA-CONTEST'in geri dönen kendi QSO'ları zaten yok sayılır.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (varsayılan kapalı, port 2237): çözümlemeler Testo ricevuto (Alınan metin) içinde görünür, WSJT-X'in kaydettiği QSO'lar loga kendiliğinden girer («Registrato da …», … tarafından kaydedildi), değişim içermiyorsa çözülen lokatörle; iki kez gelen aynı QSO atılır. Mod WSJT-X'i izler. Port başka bir program (JTAlert, GridTracker, başka bir logger) tarafından zaten kullanılıyorsa **Indirizzo multicast** (Multicast adresi) 224.0.0.1'i kullanın, WSJT-X'te de aynısını (Settings › Reporting › UDP Server): böylece hepsi alır.
 
@@ -986,6 +1020,24 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Del (logda) | seçili QSO'yu siler |
 | Alt+H | kısayol tuşları penceresi (ayrıca **Aiuto › Tasti rapidi**, Yardım › Kısayol tuşları) |
 
+**Comandi nel campo nominativo** (Çağrı işareti alanındaki komutlar) (QARTest'teki gibi: yazılır ve Enter ile onaylanır):
+
+| Komut | Etki |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | modu değiştirir |
+| BM | bandmap'i gösterir veya gizler (= Ctrl+A) |
+| RPT / NORPT | otomatik CQ açık / kapalı: RPT açıkken, RUN'da F1 (veya alan boşken Enter) CQ'yu başlatır; CQ mesajın bitiminden 3 s duraklamadan sonra kendiliğinden tekrarlanır; bir çağrı işareti yazılınca, Esc ile, başka bir makroyla, S&P'ye geçince veya NORPT ile durur |
+| RPTn | RPT gibi, n saniyelik duraklamayla (ör. RPT5); bu değer ayar olarak kalır |
+| CWABBREV veya CWA | CW sıra numarasında kısaltılmış rakamlar, her komut bir sonraki adıma geçer: hiçbiri → 0 = T → 0 = T ve 9 = N |
+| NOCWABBREV veya NOCWA | rakamlarla CW sıra numarası (599, 5NN olarak kalır) |
+| LEADINGZERO veya LZ / NOLEADINGZERO veya NOLZ | başında sıfırlı veya sıfırsız CW sıra numarası (001 / 1) |
+| IMPORTCAB | bir Cabrillo veya ADIF logu içe aktarır |
+| RUN / MULT | çok operatörlü: bu PC RUN (TX1) veya MULT (TX2) |
+| OPON | mevcut operatörü değiştirir (QSO'lara yazılır) |
+| CLEARLOG | onay için CANCELLA yazdıktan sonra logdaki tüm QSO'ları siler |
+| SAVELOGX | logun X sürücüsünün köküne kopyası (yalnızca Windows), ör. SAVELOGE |
+| bir sayı | QSY: kHz cinsinden frekans (veya yalnızca mevcut bant içindeki kHz) |
+
 | Fare | Nerede | Ne yapar |
 |---|---|---|
 | tıklama / sağ tıklama | mod düğmesi | sonraki mod / tüm modlar |
@@ -1066,7 +1118,58 @@ YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası 
 | Arayüz | Avalonia (MIT); Inter ve Roboto Mono yazı tipleri (SIL Open Font License) |
 | RTTY fikirleri | MMTTY (AFC, ATC, şelale), G3YYD'nin 2Tone'u (raised cosine, tek ton mute, Repeat Match) |
 | Sesli mesajlar | WavPTT gibi |
+| VHF modülü | NBMODES-IC8TEM'den ON4KST sohbeti ve aircraft scatter (GPL-3, IC8TEM); DO5AMF'nin KST4Contest'inden ON4KST protokol biçimi (GPL-3); DL2ALF'nin AirScout UDP biçimi; Copernicus DEM arazi verisi (DLR, Airbus, AB/ESA) |
 | İlham | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Yarışma kuralları | organizatörlerin resmi kurallarından |
 
 **Aiuto › Informazioni e crediti** (Yardım › Bilgi ve katkılar) program içinde sürümü ve katkıları gösterir.
+
+## 20. VHF modülü: ON4KST sohbeti ve aircraft scatter
+
+VHF modülü ikinci bir programdır, **YA-CONTEST-VHF**; VHF/UHF yarışmalarında ikinci bir ekran için tasarlanmıştır. YA-CONTEST ile birlikte kurulur (Başlat menüsünde: «YA-CONTEST VHF») ama yalnızca YA-CONTEST zaten çalışıyorsa açılır: aksi halde bir uyarı verip kapanır. Böylece ana program hafif kalır.
+
+> ℹ Not: İki program arasındaki bağlantı yereldir (127.0.0.1, port 12071). **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Ayarlar › Ağ ve cluster… › VHF modülü bağlantısı) içinden açılır (varsayılan olarak açık).
+
+### YA-CONTEST'ten neleri alır
+
+- çağrı işaretinizi ve lokatörünüzü, yarışmayı ve bantlarını;
+- logu: kiminle ve hangi bantlarda zaten görüştüğünüzü;
+- telsizin bandını;
+- alana yazmakta olduğunuz çağrı işaretini: sohbette varsa seçili istasyon olur.
+
+Modülden seçili çağrı işaretini YA-CONTEST'e gönderebilir (**Metti nel campo** (Alana koy) veya kullanıcıya çift tıklama) ve rotoru ona çevirebilirsiniz (**Gira il rotore** (Rotoru çevir)).
+
+### ON4KST sohbeti
+
+on4kst.org üzerinde bir hesap gerekir (çağrı işareti ve parola). Bunları modülün **Impostazioni…** (Ayarlar…) bölümüne yazın; parola şifrelenmeden gider, bu yüzden yalnızca sohbet için bir parola kullanın. Oda banda göre kendiliğinden seçilir (50/70 MHz, 144/432 MHz, mikrodalga…) ya da elle.
+
+- Solda mesajlar: turuncu olanlar size, sarı olanlar seçili istasyona ait, gri olanlar sizin.
+- Sağda kullanıcılar; lokatör, km cinsinden IARU mesafesi, azimut, bir sonraki aircraft scatter penceresi (✈) ve zaten çalışılmış bantlarla. Mevcut bantta henüz çalışılacak olanlar **yeşil**, zaten çalışılmış olanlar **gri**; uzakta olanlar italik. **Nascondi già collegati** (Çalışılmışları gizle) onları listeden çıkarır.
+- **Enter** mesajı gönderir; **Diretto alla stazione scelta** (Doğrudan seçili istasyona) ile yalnızca ona yönelik bir «/cq ÇAĞRI …» olur.
+
+> ⚠ Dikkat: Modül sohbete asla kendiliğinden yazmaz: her mesaj sizden çıkar.
+
+### Aircraft scatter
+
+Bir istasyon seçildiğinde modül, önümüzdeki 15 dakika içinde her ikinizin de radyo ufkunun üzerinden, yolun yakınından (25 km koridor) geçecek uçakları arar. Her biri için başlangıcı, süreyi, uçuşu, uçuş seviyesini, yola olan mesafeyi ve sizden ve DX'ten görülen yükselme açısını gösterir. Şu an açık pencereler mor, 3 dakika içinde açılacaklar kırmızı. **Testo AS in chat** (Sohbete AS metni) bir sonraki pencereyle bir mesaj hazırlar; okuyup gönderirsiniz.
+
+Uçak kaynakları, bu sırayla denenir:
+
+| Kaynak | Ne gerekir |
+|---|---|
+| VRS sunucusu (Virtual Radar Server) | adres, kullanıcı ve parola; **Importa il file .feed di AirScout** (AirScout .feed dosyasını içe aktar) bunları AirScout ile zaten kullandığınız dosyadan okur |
+| airplanes.live | bir API anahtarı (planlar bugün ücretli) |
+| adsb.fi | hiçbir şey: açık veri, yalnızca kişisel kullanım için |
+| OpenSky | hesabınızın client_id ve client_secret bilgileri; istekler günlük kredi tüketir |
+
+Kimlik bilgileri profilinizdeki `modulo-vhf.json` dosyasında, bu bilgisayarda kalır: ne loglara ne de tanı dosyalarına girer.
+
+### AirScout
+
+DL2ALF'nin AirScout'unu kullanıyorsanız, AirScout seçeneklerinde sunucusunu açın (UDP, port 9872): modül ondan seçili istasyona giden yolu ister ve en yakın uçakları «potansiyelleriyle» gösterir (100 = şimdi kullanışlı, 50 = olabilir). **Mostra in AirScout** (AirScout'ta göster) yolu onun haritasında açar. AirScout 30 saniye yanıt vermezse modül dahili hesaplamayı kullanır.
+
+### Arazi (Copernicus)
+
+AirScout olmadan modül, sizin ve DX'in uçağa olan, arazi üzerindeki optik görüşünü de Copernicus dijital modeliyle (GLO-90, yaklaşık 90 m; istek üzerine GLO-30) denetleyebilir. Karolar yalnızca **Scarica il terreno Copernicus** (Copernicus arazisini indir) açıksa ve yalnızca yol boyunca indirilir; profilin `dem` klasöründe kalır. **Impostazioni…** (Ayarlar…) bölümünde anteninizin yüksekliğini ve k katsayısını da (varsayılan 4/3) seçersiniz.
+
+> ℹ Not: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

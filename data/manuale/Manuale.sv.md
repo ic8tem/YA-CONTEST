@@ -245,7 +245,7 @@ Klassen används också vid multioperatör för att välja sändningsreglerna (k
 Skriv anropssignalen: allt blir automatiskt versaler. Från 3 tecken visas tre rader under fälten:
 
 1. land, kontinent, CQ-zon, avstånd i km och azimut;
-2. **DOPPIO su questa banda** (DUBBLETT på detta band, grått), eller **Nuovo moltiplicatore: …** (Ny multiplikator: …, gult), eller **Nuovo · n punti** (Ny · n poäng);
+2. **DOPPIO su questa banda** (DUBBLETT på detta band, grått), eller **Nuovo moltiplicatore: …** (Ny multiplikator: …), eller **Nuovo · n punti** (Ny · n poäng). Anropssignalen färgas som i N1MM: **grönt** om den är värd minst två olika multiplikatorer (t.ex. CQ-zon och land), **rött** om den är värd en, överstruken om den är en dubblett;
 3. med QRZ.com aktivt: namn, ort, lokator, QSL-manager och LoTW (kapitel 13).
 
 Utväxlingsfälten ändras efter contesten och, om regelverket föreskriver det, efter anropssignalen (t.ex. W/VE eller DX). RST-fältet fylls i automatiskt med 599 (59 i telefoni). Fälten för CQ- och ITU-zon fylls i från cty.dat; om du rättar zonen behålls din. Call history fyller i de tomma fälten med den redan kända utväxlingen.
@@ -704,6 +704,28 @@ Statusen visas i fältet längst ned: OPER/STBY/TX, band, effekt, SVF, temperatu
 
 > ⚠ Varning: Slutstegens protokoll har provats med simulatorer byggda utifrån de officiella dokumenten, inte på ett riktigt slutsteg. Detaljer i `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Förstärkarens band
+
+Förstärkaren arbetar bara på de **tillåtna** banden: de som modellen täcker, minus de som du utesluter i **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Inställningar › Radio, keyer och ljud… › Förstärkare › Band uteslutna för slutsteget) (till exempel 6 m utan antenn, eller 60 m om du inte vill ha slutsteget där: på Italab går 60 m genom 40 m-filtret och det är ditt val).
+
+| Modell | Täckta band |
+|---|---|
+| ACOM S-serien, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, inklusive 60 m |
+| ACOM 2000A | 160–10 m, utan 60 och 6 m |
+| PowerGenius XL | 160–6 m, utan 60 m |
+
+När radion går till ett band som inte är tillåtet gäller **Fuori dalle bande ammesse** (Utanför de tillåtna banden):
+
+- **STBY automatico** (Automatisk STBY) (standard): slutsteget går till STBY och man sänder utan det; inget bandkommando mot det bandet. Före varje sändning från programmet (CW, RTTY, tal, CW-tangentbord) väntar programmet på att slutsteget bekräftar STBY: bekräftar det inte inom en sekund, sänder programmet inte.
+- **Blocca la trasmissione del programma** (Spärra programmets sändning): ingen PTT förrän du är tillbaka på ett tillåtet band.
+- **Solo avviso** (Bara varning).
+
+Med **Rimetti OPER** (Återställ OPER) går slutsteget själv tillbaka till OPER när du återvänder till ett tillåtet band, men bara om STBY sattes av programmet, utan larm och efter att slutsteget bekräftat rätt band. Aldrig band-, STBY- eller OPER-kommandon under sändning.
+
+Contestens band **spärrar aldrig** förstärkaren: utanför contesten kör man även för diplom, inklusive WARC och 60 m. Med **Avvisa quando la banda non è del contest aperto** (Varna när bandet inte hör till den öppna contesten) visas bara en varning.
+
+> ⚠ Varning: Programmet kontrollerar bara de sändningar som går genom det. Fotomkopplar-PTT, VOX eller en nyckel ansluten till radion, och förstärkare som själva följer radion (CAT, BCD, Flex), undgår kontrollen: programmet kan bara sätta slutsteget i STBY. En säker spärr kräver hårdvara (till exempel INHIBIT-ledningen på KPA500 och KPA1500).
+
 ### Rotorer
 
 | Typ | Anslutning |
@@ -787,7 +809,19 @@ Allt i **Impostazioni › Rete…** (Inställningar › Nätverk…); med OK sta
 
 ### Andra program (UDP)
 
-**Messaggi UDP come N1MM** (UDP-meddelanden som N1MM, standard påslaget, till 127.0.0.1:12060): contactinfo vid varje QSO, RadioInfo varje sekund, spottar. De används av program som HamContestMap, rotorer och statistik.
+**Messaggi UDP come N1MM** (UDP-meddelanden som N1MM) (till 127.0.0.1:12060): RadioInfo varje sekund och spottar, för program som HamContestMap, rotorer och statistik. QSO:erna skickas via sändningsvägarna.
+
+**Vie d'invio dei QSO** (Sändningsvägar för QSO:er): varje loggat QSO skickas ut på alla påslagna vägar, så många man vill, var och en med eget format, adress och port (flera mottagare med «;»):
+
+| Format | För | Anmärkningar |
+|---|---|---|
+| N1MM (XML) | HamConnect från HamAward (127.0.0.1:12060), N1MM och program som läser det | även rättelser och raderingar av QSO:er |
+| WSJT-X ADIF | stationsloggar som tar emot QSO:er från WSJT-X (t.ex. Log4OM på 2237), andra logginstanser | som meddelandet «Logged ADIF» från WSJT-X |
+| ADIF | loggar som tar emot ett QSO i ADIF via UDP | ren ADIF-text |
+
+En vägs **nominativo di stazione** (stationsanropssignal) ersätter din egen på den vägen: den används för ett Award på HamAward, som vill ha specialstationens anropssignal. Som standard finns två vägar: HamConnect/N1MM och stationsloggen på 2237 (av).
+
+> ⚠ Varning: Skicka inte en väg till samma port som YA-CONTEST tar emot från WSJT-X på: två program på samma maskin kan inte lyssna på samma port (utom med multicast). YA-CONTEST:s egna QSO:er som kommer tillbaka ignoreras i alla fall.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (standard avslaget, port 2237): avkodningarna visas i Testo ricevuto (Mottagen text), QSO som loggats av WSJT-X hamnar automatiskt i loggen («Registrato da …», Loggat av …), med den avkodade lokatorn om utväxlingen inte innehåller den; samma QSO som kommer två gånger kasseras. Trafiksättet följer WSJT-X. Om porten redan används av ett annat program (JTAlert, GridTracker, en annan loggare), använd **Indirizzo multicast** (Multicastadress) 224.0.0.1, samma i WSJT-X (Settings › Reporting › UDP Server): så tar alla emot.
 
@@ -986,6 +1020,24 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Del (i loggen) | tar bort det markerade QSO:t |
 | Alt+H | fönster med kortkommandon (även **Aiuto › Tasti rapidi**, Hjälp › Kortkommandon) |
 
+**Comandi nel campo nominativo** (Kommandon i anropsfältet) (som i QARTest: skriv dem och bekräfta med Enter):
+
+| Kommando | Verkan |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | byter trafiksätt |
+| BM | visar eller döljer bandmappen (= Ctrl+A) |
+| RPT / NORPT | automatiskt CQ på / av: med RPT på, i RUN, startar F1 (eller Enter med tomt fält) CQ:t, som upprepas av sig självt efter en paus på 3 s från meddelandets slut; det stoppar så fort du skriver en anropssignal, med Esc, med ett annat makro, vid byte till S&P eller med NORPT |
+| RPTn | som RPT med en paus på n sekunder (t.ex. RPT5), som sparas som inställning |
+| CWABBREV eller CWA | förkortade siffror i CW-löpnumret, varje kommando går till nästa steg: inga → 0 = T → 0 = T och 9 = N |
+| NOCWABBREV eller NOCWA | CW-löpnummer med siffror (599 förblir 5NN) |
+| LEADINGZERO eller LZ / NOLEADINGZERO eller NOLZ | CW-löpnummer med eller utan inledande nollor (001 / 1) |
+| IMPORTCAB | importerar en Cabrillo- eller ADIF-logg |
+| RUN / MULT | multi-operatör: den här datorn är RUN (TX1) eller MULT (TX2) |
+| OPON | byter aktuell operatör (följer med i QSO:erna) |
+| CLEARLOG | raderar alla QSO:er i loggen, efter att du skrivit CANCELLA som bekräftelse |
+| SAVELOGX | kopia av loggen i roten av enhet X (bara Windows), t.ex. SAVELOGE |
+| ett tal | QSY: frekvens i kHz (eller bara kHz inom aktuellt band) |
+
 | Mus | Var | Vad den gör |
 |---|---|---|
 | klick / högerklick | trafiksättsknapp | nästa trafiksätt / alla trafiksätt |
@@ -1066,7 +1118,58 @@ YA-CONTEST är fri programvara: GNU General Public License v3.0 eller senare (fi
 | Gränssnitt | Avalonia (MIT); typsnitten Inter och Roboto Mono (SIL Open Font License) |
 | Idéer för RTTY | MMTTY (AFC, ATC, vattenfall), 2Tone av G3YYD (raised cosine, mute av en ton, Repeat Match) |
 | Röstmeddelanden | som WavPTT |
+| VHF-modul | ON4KST-chatt och aircraft scatter från NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST-protokollets format från KST4Contest av DO5AMF (GPL-3); AirScouts UDP-format av DL2ALF; terräng Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspiration | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Contestregler | från arrangörernas officiella regelverk |
 
 **Aiuto › Informazioni e crediti** (Hjälp › Om och tack) visar version och tack inne i programmet.
+
+## 20. VHF-modul: ON4KST-chatt och aircraft scatter
+
+VHF-modulen är ett andra program, **YA-CONTEST-VHF**, tänkt för en andra skärm under VHF/UHF-contester. Den installeras tillsammans med YA-CONTEST (i Start-menyn: «YA-CONTEST VHF») men startar bara om YA-CONTEST redan körs: annars visas en varning och den stängs. Så förblir huvudprogrammet lätt.
+
+> ℹ Obs: Förbindelsen mellan de två programmen är lokal (127.0.0.1, port 12071). Den slås på i **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Inställningar › Nätverk och kluster… › Anslutning till VHF-modul) (på som standard).
+
+### Vad den hämtar från YA-CONTEST
+
+- din anropssignal och din lokator, contesten och dess band;
+- loggen: vilka du redan har kört och på vilka band;
+- radions band;
+- anropssignalen du skriver i fältet: om den finns i chatten blir den den valda stationen.
+
+Från modulen kan du skicka den valda anropssignalen till YA-CONTEST (**Metti nel campo** (Sätt i fältet), eller dubbelklicka på användaren) och vrida rotorn mot stationen (**Gira il rotore** (Vrid rotorn)).
+
+### ON4KST-chatt
+
+Du behöver ett konto på on4kst.org (anropssignal och lösenord). Skriv in dem i modulens **Impostazioni…** (Inställningar…); lösenordet skickas i klartext, så använd ett som bara är för chatten. Rummet väljs automatiskt utifrån bandet (50/70 MHz, 144/432 MHz, mikrovågor…) eller för hand.
+
+- Till vänster meddelandena: i orange de till dig, i gult de från den valda stationen, i grått dina egna.
+- Till höger användarna med lokator, IARU-avstånd i km, azimut, nästa aircraft scatter-fönster (✈) och redan körda band. I **grönt** de som återstår på aktuellt band, i **grått** de som redan är körda; kursivt de som är borta. **Nascondi già collegati** (Dölj redan körda) tar bort dem från listan.
+- **Enter** skickar meddelandet; med **Diretto alla stazione scelta** (Direkt till vald station) blir det ett «/cq ANROPSSIGNAL …» bara till den.
+
+> ⚠ Varning: Modulen skriver aldrig i chatten på egen hand: varje meddelande skickas av dig.
+
+### Aircraft scatter
+
+När en station är vald letar modulen efter de flygplan som under de närmaste 15 minuterna passerar över radiohorisonten för er båda, nära vägen (korridor på 25 km). För varje plan visas start, längd, flight, flygnivå, avstånd från vägen och elevationen sedd från dig och från DX:en. I lila de fönster som är öppna nu, i rött de som öppnas inom 3 minuter. **Testo AS in chat** (AS-text i chatten) förbereder ett meddelande med nästa fönster, att läsa igenom och skicka.
+
+Källorna för flygplanen, provade i denna ordning:
+
+| Källa | Vad som behövs |
+|---|---|
+| VRS-server (Virtual Radar Server) | adress, användare och lösenord; **Importa il file .feed di AirScout** (Importera AirScouts .feed-fil) läser dem från filen du redan använder med AirScout |
+| airplanes.live | en API-nyckel (abonnemangen är i dag betalda) |
+| adsb.fi | ingenting: öppna data, bara för personligt bruk |
+| OpenSky | client_id och client_secret för ditt konto; förfrågningarna förbrukar dagliga krediter |
+
+Inloggningsuppgifterna stannar i filen `modulo-vhf.json` i din profil, på den här datorn: de hamnar varken i loggar eller i diagnosfiler.
+
+### AirScout
+
+Om du använder AirScout av DL2ALF, slå på dess server i AirScouts inställningar (UDP, port 9872): modulen frågar den om vägen till den valda stationen och visar de närmaste flygplanen med deras «potential» (100 = användbart nu, 50 = kan bli det). **Mostra in AirScout** (Visa i AirScout) öppnar vägen på dess karta. Om AirScout inte svarar på 30 sekunder använder modulen den interna beräkningen.
+
+### Terräng (Copernicus)
+
+Utan AirScout kan modulen också kontrollera fri sikt över terrängen, din och DX:ens mot flygplanet, med den digitala modellen Copernicus (GLO-90, cirka 90 m; GLO-30 på begäran). Rutorna laddas bara ned om du slår på **Scarica il terreno Copernicus** (Ladda ned Copernicus-terräng), och bara längs vägen; de stannar i mappen `dem` i profilen. I **Impostazioni…** (Inställningar…) väljer du också höjden på din antenn och k-faktorn (4/3 som standard).
+
+> ℹ Obs: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

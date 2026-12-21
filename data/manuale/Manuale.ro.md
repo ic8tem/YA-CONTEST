@@ -245,7 +245,7 @@ Categoria servește și la multi-operator pentru alegerea regulilor de emisie (c
 Scrie indicativul: totul trece singur în majuscule. De la 3 caractere apar sub câmpuri trei rânduri:
 
 1. țara, continentul, zona CQ, distanța în km și azimutul;
-2. **DOPPIO su questa banda** (DUBLURĂ pe această bandă; gri), sau **Nuovo moltiplicatore: …** (Multiplicator nou; galben), sau **Nuovo · n punti** (Nou · n puncte);
+2. **DOPPIO su questa banda** (DUBLURĂ pe această bandă; gri), sau **Nuovo moltiplicatore: …** (Multiplicator nou), sau **Nuovo · n punti** (Nou · n puncte). Indicativul se colorează ca în N1MM: **verde** dacă valorează cel puțin doi multiplicatori diferiți (de ex. zona CQ și țara), **roșu** dacă valorează unul, tăiat dacă este dublură;
 3. cu QRZ.com activ, numele, orașul, locatorul, QSL managerul și LoTW (capitolul 13).
 
 Câmpurile schimbului se schimbă în funcție de concurs și, dacă regulamentul prevede, în funcție de indicativ (ex. W/VE sau DX). Câmpul RST se completează singur cu 599 (59 în fonie). Câmpurile zonei CQ și ITU se completează din cty.dat; dacă corectezi zona, rămâne valoarea ta. Call history completează câmpurile goale cu schimbul deja cunoscut.
@@ -704,6 +704,28 @@ Starea apare în bara de jos: OPER/STBY/TX, banda, puterea, SWR, temperatura și
 
 > ⚠ Atenție: Protocoalele amplificatoarelor au fost testate cu simulatoare construite pe baza documentației oficiale, nu pe un amplificator real. Detalii în `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Benzile amplificatorului
+
+Amplificatorul lucrează doar pe benzile **admise**: cele pe care le acoperă modelul, minus cele pe care le excluzi în **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Setări › Stație, keyer și audio… › Amplificator › Benzi excluse pentru amplificator) (de exemplu 6 m fără antenă, sau 60 m dacă nu vrei amplificatorul acolo: la Italab 60 m trece prin filtrul de 40 m și este alegerea ta).
+
+| Model | Benzi acoperite |
+|---|---|
+| ACOM seria S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, inclusiv 60 m |
+| ACOM 2000A | 160–10 m, fără 60 și 6 m |
+| PowerGenius XL | 160–6 m, fără 60 m |
+
+Când stația trece pe o bandă neadmisă, conform **Fuori dalle bande ammesse** (În afara benzilor admise):
+
+- **STBY automatico** (STBY automat) (implicit): amplificatorul trece în STBY și se emite fără el; nicio comandă de bandă spre acea bandă. Înainte de fiecare emisie a programului (CW, RTTY, voce, tastatură CW) programul așteaptă ca amplificatorul să confirme STBY: dacă nu-l confirmă într-o secundă, nu emite.
+- **Blocca la trasmissione del programma** (Blochează emisia programului): niciun PTT până nu revii pe o bandă admisă.
+- **Solo avviso** (Doar avertisment).
+
+Cu **Rimetti OPER** (Repune OPER) amplificatorul revine singur în OPER la întoarcerea pe o bandă admisă, dar doar dacă STBY a fost pus de program, fără alarme și după ce amplificatorul a confirmat banda corectă. Niciodată comenzi de bandă, STBY sau OPER în timpul emisiei.
+
+Benzile concursului **nu blochează niciodată** amplificatorul: în afara concursului se lucrează și pentru diplome, inclusiv WARC și 60 m. Cu **Avvisa quando la banda non è del contest aperto** (Avertizează când banda nu este a concursului deschis) apare doar un avertisment.
+
+> ⚠ Atenție: Programul controlează doar emisiile care trec prin el. PTT-ul cu pedală, VOX-ul sau manipulatorul conectat la stație, și amplificatoarele care urmăresc singure stația (CAT, BCD, Flex), scapă controlului: programul poate doar să pună amplificatorul în STBY. Pentru o blocare sigură e nevoie de hardware (de exemplu linia INHIBIT a KPA500 și KPA1500).
+
 ### Rotoare
 
 | Tip | Conexiune |
@@ -787,7 +809,19 @@ Totul în **Impostazioni › Rete…** (Setări › Rețea…); cu OK conexiunil
 
 ### Alte programe (UDP)
 
-**Messaggi UDP come N1MM** (Mesaje UDP ca N1MM; implicit pornit, spre 127.0.0.1:12060): contactinfo la fiecare QSO, RadioInfo în fiecare secundă, spoturi. Sunt utile pentru programe ca HamContestMap, rotoare și statistici.
+**Messaggi UDP come N1MM** (Mesaje UDP ca N1MM) (spre 127.0.0.1:12060): RadioInfo în fiecare secundă și spoturi, pentru programe ca HamContestMap, rotoare și statistici. QSO-urile pleacă prin căile de trimitere.
+
+**Vie d'invio dei QSO** (Căi de trimitere a QSO-urilor): fiecare QSO înregistrat pleacă pe toate căile activate, câte vrei, fiecare cu formatul, adresa și portul său (mai multe destinații cu «;»):
+
+| Format | Pentru | Note |
+|---|---|---|
+| N1MM (XML) | HamConnect din HamAward (127.0.0.1:12060), N1MM și programele care îl citesc | și corecturile și ștergerile de QSO |
+| WSJT-X ADIF | loguri de stație care primesc QSO-urile de la WSJT-X (ex. Log4OM pe 2237), alte instanțe de log | ca mesajul «Logged ADIF» al WSJT-X |
+| ADIF | loguri care acceptă un QSO în ADIF prin UDP | text ADIF pur |
+
+**nominativo di stazione** (indicativul stației) al unei căi îl înlocuiește pe al tău pe acea cale: servește pentru un Award pe HamAward, care vrea indicativul stației speciale. Implicit sunt două căi: HamConnect/N1MM și logul de stație pe 2237 (dezactivată).
+
+> ⚠ Atenție: Nu trimite o cale pe același port pe care YA-CONTEST primește de la WSJT-X: două programe pe aceeași mașină nu pot asculta același port (în afară de multicast). QSO-urile proprii ale YA-CONTEST care se întorc sunt oricum ignorate.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (implicit oprit, port 2237): decodările apar în Testo ricevuto (Text recepționat), QSO-urile înregistrate de WSJT-X intră singure în log («Registrato da …», Înregistrat de …), cu locatorul decodat dacă schimbul nu îl conține; același QSO sosit de două ori este eliminat. Modul urmează WSJT-X. Dacă portul este deja folosit de alt program (JTAlert, GridTracker, alt logger), folosește **Indirizzo multicast** (Adresă multicast) 224.0.0.1, aceeași în WSJT-X (Settings › Reporting › UDP Server): astfel primesc toate.
 
@@ -986,6 +1020,24 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Del (pe log) | șterge QSO-ul selectat |
 | Alt+H | fereastra tastelor rapide (și **Aiuto › Tasti rapidi**, Ajutor › Taste rapide) |
 
+**Comandi nel campo nominativo** (Comenzi în câmpul indicativului) (ca în QARTest: se scriu și se confirmă cu Enter):
+
+| Comandă | Efect |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | schimbă modul |
+| BM | afișează sau ascunde bandmap-ul (= Ctrl+A) |
+| RPT / NORPT | CQ automat pornit / oprit: cu RPT pornit, în RUN, F1 (sau Enter cu câmpul gol) pornește CQ-ul, care se repetă singur după o pauză de 3 s de la sfârșitul mesajului; se oprește imediat ce scrii un indicativ, cu Esc, cu alt macro, trecând în S&P sau cu NORPT |
+| RPTn | ca RPT cu o pauză de n secunde (de ex. RPT5), care rămâne ca setare |
+| CWABBREV sau CWA | cifre abreviate în numărul de ordine CW, fiecare comandă trece la pasul următor: niciuna → 0 = T → 0 = T și 9 = N |
+| NOCWABBREV sau NOCWA | număr de ordine CW cu cifre (599 rămâne 5NN) |
+| LEADINGZERO sau LZ / NOLEADINGZERO sau NOLZ | număr de ordine CW cu sau fără zerouri inițiale (001 / 1) |
+| IMPORTCAB | importă un log Cabrillo sau ADIF |
+| RUN / MULT | multi-operator: acest PC este RUN (TX1) sau MULT (TX2) |
+| OPON | schimbă operatorul curent (intră în QSO-uri) |
+| CLEARLOG | șterge toate QSO-urile din log, după ce scrii CANCELLA pentru confirmare |
+| SAVELOGX | copie a logului în rădăcina unității X (doar Windows), de ex. SAVELOGE |
+| un număr | QSY: frecvența în kHz (sau doar kHz în banda curentă) |
+
 | Mouse | Unde | Ce face |
 |---|---|---|
 | clic / clic dreapta | butonul modului | modul următor / toate modurile |
@@ -1066,7 +1118,58 @@ YA-CONTEST este software liber: GNU General Public License v3.0 sau ulterioară 
 | Interfață | Avalonia (MIT); fonturi Inter și Roboto Mono (SIL Open Font License) |
 | Idei pentru RTTY | MMTTY (AFC, ATC, cascadă), 2Tone de G3YYD (raised cosine, mute pe un ton, Repeat Match) |
 | Mesaje vocale | ca în WavPTT |
+| Modul VHF | chat ON4KST și aircraft scatter din NBMODES-IC8TEM (GPL-3, IC8TEM); formatul protocolului ON4KST din KST4Contest de DO5AMF (GPL-3); formatul UDP al AirScout de DL2ALF; teren Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Inspirație | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Regulile concursurilor | din regulamentele oficiale ale organizatorilor |
 
 **Aiuto › Informazioni e crediti** (Ajutor › Informații și credite) arată versiunea și creditele în program.
+
+## 20. Modul VHF: chat ON4KST și aircraft scatter
+
+Modulul VHF este un al doilea program, **YA-CONTEST-VHF**, gândit pentru un al doilea ecran în timpul concursurilor VHF/UHF. Se instalează împreună cu YA-CONTEST (în meniul Start: «YA-CONTEST VHF») dar pornește doar dacă YA-CONTEST rulează deja: altfel afișează un avertisment și se închide. Astfel programul principal rămâne ușor.
+
+> ℹ Notă: Legătura dintre cele două programe este locală (127.0.0.1, portul 12071). Se activează din **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Setări › Rețea și cluster… › Legătura cu modulul VHF) (activă implicit).
+
+### Ce preia din YA-CONTEST
+
+- indicativul și locatorul tău, concursul și benzile lui;
+- logul: cu cine ai lucrat deja și pe ce benzi;
+- banda stației;
+- indicativul pe care îl scrii în câmp: dacă este în chat, devine stația aleasă.
+
+Din modul poți trimite către YA-CONTEST indicativul ales (**Metti nel campo** (Pune în câmp), sau dublu clic pe utilizator) și poți roti rotorul spre el (**Gira il rotore** (Rotește rotorul)).
+
+### Chat ON4KST
+
+E nevoie de un cont pe on4kst.org (indicativ și parolă). Scrie-le în **Impostazioni…** (Setări…) ale modulului; parola circulă necriptată, așa că folosește una doar pentru chat. Camera se alege singură după bandă (50/70 MHz, 144/432 MHz, microunde…) sau manual.
+
+- În stânga mesajele: în portocaliu cele pentru tine, în galben cele ale stației alese, în gri ale tale.
+- În dreapta utilizatorii cu locator, distanța IARU în km, azimut, următoarea fereastră de aircraft scatter (✈) și benzile deja lucrate. În **verde** cei de lucrat pe banda curentă, în **gri** cei deja lucrați; cu italice cei absenți. **Nascondi già collegati** (Ascunde pe cei deja lucrați) îi scoate din listă.
+- **Enter** trimite mesajul; cu **Diretto alla stazione scelta** (Direct către stația aleasă) devine un «/cq INDICATIV …» doar pentru ea.
+
+> ⚠ Atenție: Modulul nu scrie niciodată singur în chat: fiecare mesaj pleacă de la tine.
+
+### Aircraft scatter
+
+Odată aleasă o stație, modulul caută avioanele care în următoarele 15 minute trec deasupra orizontului radio al amândurora, aproape de traseu (coridor de 25 km). Pentru fiecare arată începutul, durata, zborul, nivelul de zbor, distanța față de traseu și elevația văzută de tine și de DX. În violet ferestrele deschise acum, în roșu cele care se deschid în 3 minute. **Testo AS in chat** (Text AS în chat) pregătește un mesaj cu următoarea fereastră, de recitit și trimis.
+
+Sursele avioanelor, încercate în această ordine:
+
+| Sursă | Ce trebuie |
+|---|---|
+| server VRS (Virtual Radar Server) | adresă, utilizator și parolă; **Importa il file .feed di AirScout** (Importă fișierul .feed din AirScout) le citește din fișierul pe care îl folosești deja cu AirScout |
+| airplanes.live | o cheie API (azi planurile sunt cu plată) |
+| adsb.fi | nimic: date deschise, doar pentru uz personal |
+| OpenSky | client_id și client_secret ale contului tău; cererile consumă credite zilnice |
+
+Datele de acces rămân în fișierul `modulo-vhf.json` din profilul tău, pe acest calculator: nu ajung în loguri și nici în fișierele de diagnoză.
+
+### AirScout
+
+Dacă folosești AirScout de DL2ALF, activează serverul lui în opțiunile AirScout (UDP, portul 9872): modulul îi cere traseul spre stația aleasă și arată avioanele cele mai apropiate cu «potențialul» lor (100 = util acum, 50 = poate deveni). **Mostra in AirScout** (Arată în AirScout) deschide traseul pe harta lui. Dacă AirScout nu răspunde timp de 30 de secunde, modulul folosește calculul intern.
+
+### Teren (Copernicus)
+
+Fără AirScout modulul poate verifica și vizibilitatea directă peste teren, a ta și a DX-ului spre avion, cu modelul digital Copernicus (GLO-90, circa 90 m; GLO-30 la cerere). Plăcile se descarcă doar dacă activezi **Scarica il terreno Copernicus** (Descarcă terenul Copernicus) și doar de-a lungul traseului; rămân în dosarul `dem` al profilului. În **Impostazioni…** (Setări…) alegi și înălțimea antenei tale și factorul k (implicit 4/3).
+
+> ℹ Notă: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

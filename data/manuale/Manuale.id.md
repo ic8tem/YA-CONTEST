@@ -245,7 +245,7 @@ Kategori juga dipakai oleh multi-operator untuk memilih aturan pemancaran (bab 1
 Ketik callsign: semuanya otomatis menjadi huruf besar. Mulai 3 karakter, tiga baris muncul di bawah kolom:
 
 1. negara, benua, zona CQ, jarak dalam km dan azimut;
-2. **DOPPIO su questa banda** (DUPE di band ini, abu-abu), atau **Nuovo moltiplicatore: …** (Multiplier baru, kuning), atau **Nuovo · n punti** (Baru · n poin);
+2. **DOPPIO su questa banda** (DUPE di band ini, abu-abu), atau **Nuovo moltiplicatore: …** (Multiplier baru), atau **Nuovo · n punti** (Baru · n poin). Callsign diwarnai seperti di N1MM: **hijau** jika bernilai setidaknya dua multiplier berbeda (mis. zona CQ dan negara), **merah** jika bernilai satu, dicoret jika dupe;
 3. jika QRZ.com aktif, nama, kota, lokator, QSL manager, dan LoTW (bab 13).
 
 Kolom exchange berubah menurut kontes dan, jika peraturan mengaturnya, menurut callsign (mis. W/VE atau DX). Kolom RST terisi sendiri dengan 599 (59 di phone). Kolom zona CQ dan ITU diisi dari cty.dat; jika Anda mengoreksi zona, nilai Anda yang dipakai. Call history mengisi kolom kosong dengan exchange yang sudah diketahui.
@@ -704,6 +704,28 @@ Status tampil di bilah bawah: OPER/STBY/TX, band, daya, SWR, suhu, dan gangguan 
 
 > ⚠ Perhatian: Protokol amplifier diuji dengan simulator yang dibuat berdasarkan dokumen resmi, bukan dengan amplifier sungguhan. Rincian ada di `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Band amplifier
+
+Amplifier hanya bekerja pada band yang **diizinkan**: band yang dicakup model, dikurangi band yang Anda kecualikan di **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Pengaturan › Radio, keyer, dan audio… › Amplifier › Band yang dikecualikan untuk amplifier) (misalnya 6 m tanpa antena, atau 60 m jika Anda tidak ingin amplifier di sana: pada Italab 60 m lewat filter 40 m dan itu pilihan Anda).
+
+| Model | Band yang dicakup |
+|---|---|
+| ACOM seri S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, termasuk 60 m |
+| ACOM 2000A | 160–10 m, tanpa 60 dan 6 m |
+| PowerGenius XL | 160–6 m, tanpa 60 m |
+
+Ketika radio pindah ke band yang tidak diizinkan, sesuai **Fuori dalle bande ammesse** (Di luar band yang diizinkan):
+
+- **STBY automatico** (STBY otomatis) (bawaan): amplifier masuk STBY dan pemancaran berjalan tanpanya; tidak ada perintah band ke band itu. Sebelum setiap pemancaran oleh program (CW, RTTY, suara, keyboard CW) program menunggu amplifier mengonfirmasi STBY: jika tidak dikonfirmasi dalam satu detik, program tidak memancar.
+- **Blocca la trasmissione del programma** (Blokir pemancaran program): tidak ada PTT sampai Anda kembali ke band yang diizinkan.
+- **Solo avviso** (Hanya peringatan).
+
+Dengan **Rimetti OPER** (Kembalikan OPER) amplifier kembali sendiri ke OPER saat Anda kembali ke band yang diizinkan, tetapi hanya jika STBY dipasang oleh program, tanpa alarm, dan setelah amplifier mengonfirmasi band yang benar. Tidak pernah ada perintah band, STBY, atau OPER selama memancar.
+
+Band kontes **tidak pernah memblokir** amplifier: di luar kontes Anda juga bekerja untuk diploma, termasuk WARC dan 60 m. Dengan **Avvisa quando la banda non è del contest aperto** (Peringatkan jika band bukan band kontes yang dibuka) hanya muncul peringatan.
+
+> ⚠ Perhatian: Program hanya mengendalikan pemancaran yang melewatinya. PTT pedal, VOX atau key yang tersambung ke radio, dan amplifier yang mengikuti radio sendiri (CAT, BCD, Flex), lolos dari kendali itu: program hanya bisa memasang amplifier ke STBY. Untuk pemblokiran yang aman diperlukan perangkat keras (misalnya jalur INHIBIT pada KPA500 dan KPA1500).
+
 ### Rotator
 
 | Jenis | Koneksi |
@@ -787,7 +809,19 @@ Semuanya di **Impostazioni › Rete…** (Pengaturan › Jaringan…); dengan OK
 
 ### Program lain (UDP)
 
-**Messaggi UDP come N1MM** (Pesan UDP seperti N1MM, bawaan aktif, ke 127.0.0.1:12060): contactinfo pada setiap QSO, RadioInfo setiap detik, spot. Dipakai oleh program seperti HamContestMap, rotator, dan statistik.
+**Messaggi UDP come N1MM** (Pesan UDP seperti N1MM) (ke 127.0.0.1:12060): RadioInfo setiap detik dan spot, untuk program seperti HamContestMap, rotator, dan statistik. QSO dikirim melalui jalur pengiriman.
+
+**Vie d'invio dei QSO** (Jalur pengiriman QSO): setiap QSO yang dicatat dikirim lewat semua jalur yang aktif, sebanyak yang Anda mau, masing-masing dengan format, alamat, dan port sendiri (beberapa tujuan dengan «;»):
+
+| Format | Untuk | Catatan |
+|---|---|---|
+| N1MM (XML) | HamConnect dari HamAward (127.0.0.1:12060), N1MM dan program yang membacanya | juga koreksi dan penghapusan QSO |
+| WSJT-X ADIF | log stasiun yang menerima QSO dari WSJT-X (mis. Log4OM di 2237), instance log lainnya | seperti pesan «Logged ADIF» dari WSJT-X |
+| ADIF | log yang menerima QSO dalam ADIF lewat UDP | teks ADIF murni |
+
+**nominativo di stazione** (callsign stasiun) dari sebuah jalur menggantikan callsign Anda di jalur itu: berguna untuk Award di HamAward, yang menginginkan callsign stasiun khusus. Bawaannya ada dua jalur: HamConnect/N1MM dan log stasiun di 2237 (nonaktif).
+
+> ⚠ Perhatian: Jangan kirim jalur ke port yang sama tempat YA-CONTEST menerima dari WSJT-X: dua program di mesin yang sama tidak bisa mendengarkan port yang sama (kecuali dengan multicast). QSO milik YA-CONTEST sendiri yang kembali tetap diabaikan.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (bawaan mati, port 2237): hasil dekode tampil di Teks diterima, QSO yang dicatat WSJT-X masuk sendiri ke log («Registrato da …» = Dicatat oleh …), dengan lokator hasil dekode jika exchange tidak memuatnya; QSO yang sama yang datang dua kali dibuang. Mode mengikuti WSJT-X. Jika port sudah dipakai program lain (JTAlert, GridTracker, logger lain) gunakan **Indirizzo multicast** (Alamat multicast) 224.0.0.1, yang sama juga di WSJT-X (Settings › Reporting › UDP Server): dengan begitu semua bisa menerima.
 
@@ -986,6 +1020,24 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Del (pada log) | menghapus QSO yang dipilih |
 | Alt+H | jendela tombol pintas (juga **Aiuto › Tasti rapidi** = Bantuan › Tombol pintas) |
 
+**Comandi nel campo nominativo** (Perintah di kolom callsign) (seperti di QARTest: diketik lalu dikonfirmasi dengan Enter):
+
+| Perintah | Efek |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | mengganti mode |
+| BM | menampilkan atau menyembunyikan bandmap (= Ctrl+A) |
+| RPT / NORPT | CQ otomatis aktif / nonaktif: dengan RPT aktif, dalam RUN, F1 (atau Enter dengan kolom kosong) memulai CQ, yang berulang sendiri setelah jeda 3 s dari akhir pesan; berhenti begitu Anda mengetik callsign, dengan Esc, dengan makro lain, saat pindah ke S&P atau dengan NORPT |
+| RPTn | seperti RPT dengan jeda n detik (mis. RPT5), yang tetap tersimpan sebagai pengaturan |
+| CWABBREV atau CWA | angka singkatan dalam nomor urut CW, setiap perintah maju ke langkah berikutnya: tidak ada → 0 = T → 0 = T dan 9 = N |
+| NOCWABBREV atau NOCWA | nomor urut CW dengan angka (599 tetap 5NN) |
+| LEADINGZERO atau LZ / NOLEADINGZERO atau NOLZ | nomor urut CW dengan atau tanpa nol di depan (001 / 1) |
+| IMPORTCAB | mengimpor log Cabrillo atau ADIF |
+| RUN / MULT | multi-operator: PC ini RUN (TX1) atau MULT (TX2) |
+| OPON | mengganti operator saat ini (masuk ke QSO) |
+| CLEARLOG | menghapus semua QSO di log, setelah Anda mengetik CANCELLA sebagai konfirmasi |
+| SAVELOGX | salinan log di root drive X (hanya Windows), mis. SAVELOGE |
+| sebuah angka | QSY: frekuensi dalam kHz (atau hanya kHz di dalam band saat ini) |
+
 | Mouse | Di mana | Fungsi |
 |---|---|---|
 | klik / klik kanan | tombol mode | mode berikutnya / semua mode |
@@ -1066,7 +1118,58 @@ YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau ya
 | Antarmuka | Avalonia (MIT); font Inter dan Roboto Mono (SIL Open Font License) |
 | Ide untuk RTTY | MMTTY (AFC, ATC, waterfall), 2Tone dari G3YYD (raised cosine, mute satu nada, Repeat Match) |
 | Pesan suara | seperti WavPTT |
+| Modul VHF | chat ON4KST dan aircraft scatter dari NBMODES-IC8TEM (GPL-3, IC8TEM); format protokol ON4KST dari KST4Contest karya DO5AMF (GPL-3); format UDP AirScout karya DL2ALF; medan Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Inspirasi | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Aturan kontes | dari peraturan resmi penyelenggara |
 
 **Aiuto › Informazioni e crediti** (Bantuan › Informasi dan kredit) menampilkan versi dan kredit di dalam program.
+
+## 20. Modul VHF: chat ON4KST dan aircraft scatter
+
+Modul VHF adalah program kedua, **YA-CONTEST-VHF**, untuk layar kedua selama kontes VHF/UHF. Modul ini dipasang bersama YA-CONTEST (di menu Start: «YA-CONTEST VHF») tetapi hanya berjalan jika YA-CONTEST sudah berjalan: jika tidak, muncul peringatan lalu tertutup. Dengan begitu program utama tetap ringan.
+
+> ℹ Catatan: Koneksi antara kedua program bersifat lokal (127.0.0.1, port 12071). Diaktifkan di **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Pengaturan › Jaringan dan cluster… › Koneksi modul VHF) (bawaan aktif).
+
+### Yang diambil dari YA-CONTEST
+
+- callsign dan locator Anda, kontes dan band-bandnya;
+- log: siapa saja yang sudah Anda hubungi dan di band mana;
+- band radio;
+- callsign yang sedang Anda ketik di kolom: jika ada di chat, ia menjadi stasiun pilihan.
+
+Dari modul Anda dapat mengirim callsign pilihan ke YA-CONTEST (**Metti nel campo** (Taruh di kolom), atau klik ganda pada pengguna) dan memutar rotator ke arahnya (**Gira il rotore** (Putar rotator)).
+
+### Chat ON4KST
+
+Diperlukan akun di on4kst.org (callsign dan kata sandi). Tuliskan di **Impostazioni…** (Pengaturan…) modul; kata sandi dikirim tanpa enkripsi, jadi gunakan satu yang khusus untuk chat. Ruang dipilih otomatis berdasarkan band (50/70 MHz, 144/432 MHz, gelombang mikro…) atau secara manual.
+
+- Di kiri pesan-pesan: oranye untuk Anda, kuning dari stasiun pilihan, abu-abu milik Anda.
+- Di kanan para pengguna dengan locator, jarak IARU dalam km, azimut, jendela aircraft scatter berikutnya (✈) dan band yang sudah dihubungi. **Hijau** untuk yang masih perlu dihubungi di band saat ini, **abu-abu** untuk yang sudah; miring untuk yang sedang tidak ada. **Nascondi già collegati** (Sembunyikan yang sudah dihubungi) menghapus mereka dari daftar.
+- **Enter** mengirim pesan; dengan **Diretto alla stazione scelta** (Langsung ke stasiun pilihan) pesan menjadi «/cq CALLSIGN …» hanya untuk stasiun itu.
+
+> ⚠ Perhatian: Modul tidak pernah menulis di chat dengan sendirinya: setiap pesan berasal dari Anda.
+
+### Aircraft scatter
+
+Setelah stasiun dipilih, modul mencari pesawat yang dalam 15 menit ke depan melintas di atas cakrawala radio kedua stasiun, dekat jalurnya (koridor 25 km). Untuk masing-masing ditampilkan awal, durasi, penerbangan, flight level, jarak dari jalur, dan elevasi yang terlihat dari Anda dan dari DX. Ungu untuk jendela yang terbuka sekarang, merah untuk yang terbuka dalam 3 menit. **Testo AS in chat** (Teks AS ke chat) menyiapkan pesan dengan jendela berikutnya, untuk dibaca ulang lalu dikirim.
+
+Sumber data pesawat, dicoba dengan urutan ini:
+
+| Sumber | Yang diperlukan |
+|---|---|
+| server VRS (Virtual Radar Server) | alamat, pengguna, dan kata sandi; **Importa il file .feed di AirScout** (Impor berkas .feed AirScout) membacanya dari berkas yang sudah Anda pakai dengan AirScout |
+| airplanes.live | sebuah kunci API (paketnya kini berbayar) |
+| adsb.fi | tidak ada: data terbuka, hanya untuk penggunaan pribadi |
+| OpenSky | client_id dan client_secret akun Anda; permintaan memakai kredit harian |
+
+Kredensial tetap berada di berkas `modulo-vhf.json` profil Anda, di komputer ini: tidak masuk ke log maupun berkas diagnostik.
+
+### AirScout
+
+Jika Anda memakai AirScout karya DL2ALF, aktifkan servernya di opsi AirScout (UDP, port 9872): modul meminta jalur ke stasiun pilihan dan menampilkan pesawat terdekat dengan «potensi»-nya (100 = berguna sekarang, 50 = bisa menjadi berguna). **Mostra in AirScout** (Tampilkan di AirScout) membuka jalur di petanya. Jika AirScout tidak menjawab selama 30 detik, modul memakai perhitungan internal.
+
+### Medan (Copernicus)
+
+Tanpa AirScout modul juga dapat memeriksa garis pandang di atas medan, milik Anda dan milik DX ke pesawat, dengan model digital Copernicus (GLO-90, sekitar 90 m; GLO-30 atas permintaan). Petak hanya diunduh jika Anda mengaktifkan **Scarica il terreno Copernicus** (Unduh medan Copernicus) dan hanya di sepanjang jalur; petak disimpan di folder `dem` profil. Di **Impostazioni…** (Pengaturan…) Anda juga memilih tinggi antena dan faktor k (bawaan 4/3).
+
+> ℹ Catatan: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

@@ -245,7 +245,7 @@ Kategória slúži aj pri prevádzke viacerých operátorov na voľbu pravidiel 
 Napíšte značku: všetko sa samo prevedie na veľké písmená. Od 3 znakov sa pod poľami zobrazia tri riadky:
 
 1. krajina, kontinent, zóna CQ, vzdialenosť v km a azimut;
-2. **DOPPIO su questa banda** (duplicitné na tomto pásme, sivo), alebo **Nuovo moltiplicatore: …** (nový násobič, nažlto), alebo **Nuovo · n punti** (nové · n bodov);
+2. **DOPPIO su questa banda** (duplicitné na tomto pásme, sivo), alebo **Nuovo moltiplicatore: …** (nový násobič), alebo **Nuovo · n punti** (nové · n bodov). Značka sa zafarbí ako v N1MM: **nazeleno**, ak má hodnotu aspoň dvoch rôznych násobičov (napr. zóna CQ a krajina), **načerveno**, ak má hodnotu jedného, prečiarknutá, ak je duplicitná;
 3. so zapnutým QRZ.com meno, mesto, lokátor, QSL manažér a LoTW (kapitola 13).
 
 Polia súťažného kódu sa menia podľa pretekov a, ak to propozície určujú, podľa značky (napr. W/VE alebo DX). Pole RST sa samo vyplní hodnotou 599 (59 vo fónii). Polia zóny CQ a ITU sa vyplnia z cty.dat; ak zónu opravíte, zostane vaša. Call history vyplní prázdne polia už známym súťažným kódom.
@@ -704,6 +704,28 @@ Stav sa zobrazí v spodnej lište: OPER/STBY/TX, pásmo, výkon, PSV, teplota a 
 
 > ⚠ Upozornenie: Protokoly zosilňovačov boli vyskúšané so simulátormi postavenými podľa oficiálnej dokumentácie, nie na skutočnom zosilňovači. Podrobnosti v `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Pásma zosilňovača
+
+Zosilňovač pracuje len na **povolených** pásmach: tých, ktoré model pokrýva, okrem tých, ktoré vylúčite v **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Nastavenia › Transceiver, kľúčovač a zvuk… › Zosilňovač › Pásma vylúčené pre PA) (napríklad 6 m bez antény alebo 60 m, ak tam PA nechcete: pri Italabe idú 60 m cez filter pre 40 m a je to vaša voľba).
+
+| Model | Pokryté pásma |
+|---|---|
+| ACOM rad S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, vrátane 60 m |
+| ACOM 2000A | 160–10 m, bez 60 a 6 m |
+| PowerGenius XL | 160–6 m, bez 60 m |
+
+Keď transceiver prejde na nepovolené pásmo, platí voľba **Fuori dalle bande ammesse** (Mimo povolených pásiem):
+
+- **STBY automatico** (Automatické STBY) (predvolené): PA prejde do STBY a vysiela sa bez neho; žiadny príkaz pásma pre to pásmo. Pred každým vysielaním programu (CW, RTTY, hlas, CW klávesnica) program čaká, kým PA STBY potvrdí: ak ho nepotvrdí do jednej sekundy, nevysiela.
+- **Blocca la trasmissione del programma** (Blokovať vysielanie programu): žiadne PTT, kým sa nevrátite na povolené pásmo.
+- **Solo avviso** (Len upozornenie).
+
+S voľbou **Rimetti OPER** (Obnoviť OPER) sa PA po návrate na povolené pásmo sám vráti do OPER, ale len ak STBY nastavil program, bez alarmov a potom, čo PA potvrdil správne pásmo. Nikdy príkazy pásma, STBY ani OPER počas vysielania.
+
+Pásma pretekov zosilňovač **nikdy neblokujú**: mimo pretekov sa pracuje aj pre diplomy, vrátane WARC a 60 m. S voľbou **Avvisa quando la banda non è del contest aperto** (Upozorniť, keď pásmo nepatrí otvoreným pretekom) sa objaví len upozornenie.
+
+> ⚠ Upozornenie: Program kontroluje len vysielania, ktoré idú cez neho. PTT nožným spínačom, VOX alebo kľúč pripojený k transceiveru a zosilňovače, ktoré samy sledujú transceiver (CAT, BCD, Flex), kontrole unikajú: program môže PA len prepnúť do STBY. Na spoľahlivé blokovanie je potrebný hardvér (napríklad linka INHIBIT pri KPA500 a KPA1500).
+
 ### Rotátory
 
 | Typ | Pripojenie |
@@ -787,7 +809,19 @@ Všetko v **Impostazioni › Rete…** (Nastavenia › Sieť…); po OK sa spoje
 
 ### Ostatné programy (UDP)
 
-**Messaggi UDP come N1MM** (Správy UDP ako v N1MM; predvolene zapnuté, na 127.0.0.1:12060): contactinfo pri každom spojení, RadioInfo každú sekundu, spoty. Slúžia programom ako HamContestMap, rotátorom a štatistikám.
+**Messaggi UDP come N1MM** (UDP správy ako N1MM) (na 127.0.0.1:12060): RadioInfo každú sekundu a spoty, pre programy ako HamContestMap, rotátory a štatistiky. QSO odchádzajú odosielacími cestami.
+
+**Vie d'invio dei QSO** (Odosielacie cesty QSO): každé zapísané QSO odchádza po všetkých zapnutých cestách, koľkých chcete, každá s vlastným formátom, adresou a portom (viac cieľov oddelených «;»):
+
+| Formát | Pre | Poznámky |
+|---|---|---|
+| N1MM (XML) | HamConnect od HamAward (127.0.0.1:12060), N1MM a programy, ktoré ho čítajú | aj opravy a mazania QSO |
+| WSJT-X ADIF | staničné denníky, ktoré prijímajú QSO z WSJT-X (napr. Log4OM na 2237), ďalšie inštancie denníka | ako správa «Logged ADIF» z WSJT-X |
+| ADIF | denníky, ktoré prijímajú QSO v ADIF cez UDP | čistý text ADIF |
+
+**nominativo di stazione** (značka stanice) danej cesty nahradí na tej ceste vašu: slúži pre Award na HamAward, ktorý chce značku špeciálnej stanice. Predvolene sú dve cesty: HamConnect/N1MM a staničný denník na 2237 (vypnutá).
+
+> ⚠ Upozornenie: Neposielajte cestu na rovnaký port, na ktorom YA-CONTEST prijíma z WSJT-X: dva programy na tom istom počítači nemôžu počúvať ten istý port (okrem multicastu). Vlastné QSO YA-CONTEST, ktoré sa vrátia, sa tak či tak ignorujú.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (predvolene vypnuté, port 2237): dekódovania sa objavujú v Testo ricevuto (Prijatý text), spojenia uložené vo WSJT-X sa samy zapíšu do denníka («Registrato da …», «Zapísané z …»), s dekódovaným lokátorom, ak ho súťažný kód neobsahuje; to isté spojenie prijaté dvakrát sa zahodí. Druh prevádzky sa riadi WSJT-X. Ak port už používa iný program (JTAlert, GridTracker, iný denník), použite **Indirizzo multicast** (Adresa multicast) 224.0.0.1, rovnakú vo WSJT-X (Settings › Reporting › UDP Server): tak prijímajú všetci.
 
@@ -986,6 +1020,24 @@ Sekcie **Macro CW** (Makrá CW) a **Macro RTTY** (Makrá RTTY) (každá 12 riadk
 | Delete (v denníku) | zmaže vybrané spojenie |
 | Alt+H | okno klávesových skratiek (aj **Aiuto › Tasti rapidi**, Pomocník › Klávesové skratky) |
 
+**Comandi nel campo nominativo** (Príkazy v poli značky) (ako v QARTeste: napíšu sa a potvrdia Enterom):
+
+| Príkaz | Účinok |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | zmení druh prevádzky |
+| BM | zobrazí alebo skryje mapu pásma (= Ctrl+A) |
+| RPT / NORPT | automatické CQ zapnuté / vypnuté: so zapnutým RPT v režime RUN spustí F1 (alebo Enter s prázdnym poľom) CQ, ktoré sa samo opakuje po pauze 3 s od konca správy; zastaví sa, len čo napíšete značku, klávesom Esc, iným makrom, prechodom do S&P alebo príkazom NORPT |
+| RPTn | ako RPT s pauzou n sekúnd (napr. RPT5), ktorá zostane ako nastavenie |
+| CWABBREV alebo CWA | skrátené číslice v poradovom čísle CW, každý príkaz prejde na ďalší krok: žiadne → 0 = T → 0 = T a 9 = N |
+| NOCWABBREV alebo NOCWA | poradové číslo CW číslicami (599 zostáva 5NN) |
+| LEADINGZERO alebo LZ / NOLEADINGZERO alebo NOLZ | poradové číslo CW s úvodnými nulami alebo bez nich (001 / 1) |
+| IMPORTCAB | importuje denník Cabrillo alebo ADIF |
+| RUN / MULT | viac operátorov: tento počítač je RUN (TX1) alebo MULT (TX2) |
+| OPON | zmení aktuálneho operátora (zapisuje sa do QSO) |
+| CLEARLOG | zmaže všetky QSO denníka potom, čo na potvrdenie napíšete CANCELLA |
+| SAVELOGX | kópia denníka do koreňa jednotky X (len Windows), napr. SAVELOGE |
+| číslo | QSY: frekvencia v kHz (alebo len kHz v rámci aktuálneho pásma) |
+
 | Myš | Kde | Čo robí |
 |---|---|---|
 | kliknutie / pravé tlačidlo | tlačidlo druhu prevádzky | ďalší druh prevádzky / všetky druhy prevádzky |
@@ -1066,7 +1118,58 @@ YA-CONTEST je slobodný softvér: GNU General Public License v3.0 alebo novšia 
 | Rozhranie | Avalonia (MIT); písma Inter a Roboto Mono (SIL Open Font License) |
 | Nápady pre RTTY | MMTTY (AFC, ATC, vodopád), 2Tone od G3YYD (raised cosine, potlačenie jedného tónu, Repeat Match) |
 | Hlasové správy | ako WavPTT |
+| Modul VHF | chat ON4KST a aircraft scatter z NBMODES-IC8TEM (GPL-3, IC8TEM); formát protokolu ON4KST z KST4Contest od DO5AMF (GPL-3); formát UDP AirScoutu od DL2ALF; terén Copernicus DEM (DLR, Airbus, EÚ/ESA) |
 | Inšpirácia | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Pravidlá pretekov | z oficiálnych propozícií usporiadateľov |
 
 **Aiuto › Informazioni e crediti** (Pomocník › O programe a poďakovania) zobrazí verziu a poďakovania priamo v programe.
+
+## 20. Modul VHF: chat ON4KST a aircraft scatter
+
+Modul VHF je druhý program, **YA-CONTEST-VHF**, určený pre druhú obrazovku počas pretekov VHF/UHF. Inštaluje sa spolu s YA-CONTEST (v ponuke Štart: «YA-CONTEST VHF»), ale spustí sa len vtedy, keď YA-CONTEST už beží: inak zobrazí upozornenie a zavrie sa. Hlavný program tak zostáva ľahký.
+
+> ℹ Poznámka: Spojenie medzi oboma programami je miestne (127.0.0.1, port 12071). Zapína sa v **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Nastavenia › Sieť a cluster… › Spojenie s modulom VHF) (predvolene zapnuté).
+
+### Čo preberá z YA-CONTEST
+
+- vašu značku a lokátor, preteky a ich pásma;
+- denník: s kým ste už nadviazali spojenie a na ktorých pásmach;
+- pásmo transceivera;
+- značku, ktorú píšete do poľa: ak je v chate, stane sa vybranou stanicou.
+
+Z modulu môžete vybranú značku poslať do YA-CONTEST (**Metti nel campo** (Vložiť do poľa) alebo dvojklik na používateľa) a natočiť k nej rotátor (**Gira il rotore** (Natočiť rotátor)).
+
+### Chat ON4KST
+
+Je potrebný účet na on4kst.org (značka a heslo). Zadajte ich v **Impostazioni…** (Nastavenia…) modulu; heslo sa prenáša nešifrovane, použite preto také, ktoré je len pre chat. Miestnosť sa vyberie sama podľa pásma (50/70 MHz, 144/432 MHz, mikrovlny…) alebo ručne.
+
+- Vľavo správy: naoranžovo tie pre vás, nažlto tie od vybranej stanice, sivo vaše.
+- Vpravo používatelia s lokátorom, vzdialenosťou IARU v km, azimutom, ďalším oknom aircraft scatter (✈) a pásmami, kde už je spojenie. **Nazeleno** tí, s ktorými treba na aktuálnom pásme ešte nadviazať spojenie, **sivo** tí, s ktorými už je; kurzívou neprítomní. **Nascondi già collegati** (Skryť už nadviazané) ich odstráni zo zoznamu.
+- **Enter** odošle správu; s voľbou **Diretto alla stazione scelta** (Priamo vybranej stanici) sa z nej stane «/cq ZNAČKA …» len pre ňu.
+
+> ⚠ Upozornenie: Modul nikdy nepíše do chatu sám: každá správa odchádza od vás.
+
+### Aircraft scatter
+
+Po výbere stanice modul hľadá lietadlá, ktoré v najbližších 15 minútach preletia nad rádiovým horizontom oboch staníc v blízkosti trasy (koridor 25 km). Pri každom ukáže začiatok, trvanie, let, letovú hladinu, vzdialenosť od trasy a eleváciu z vášho pohľadu a z pohľadu DX. Fialovo okná otvorené práve teraz, načerveno tie, ktoré sa otvoria do 3 minút. **Testo AS in chat** (Text AS do chatu) pripraví správu s ďalším oknom, ktorú si prečítate a odošlete.
+
+Zdroje lietadiel, skúšané v tomto poradí:
+
+| Zdroj | Čo je potrebné |
+|---|---|
+| server VRS (Virtual Radar Server) | adresa, používateľ a heslo; **Importa il file .feed di AirScout** (Importovať súbor .feed z AirScoutu) ich načíta zo súboru, ktorý už používate s AirScoutom |
+| airplanes.live | kľúč API (tarify sú dnes platené) |
+| adsb.fi | nič: otvorené dáta, len na osobné použitie |
+| OpenSky | client_id a client_secret vášho účtu; dopyty spotrebúvajú denné kredity |
+
+Prihlasovacie údaje zostávajú v súbore `modulo-vhf.json` vášho profilu, na tomto počítači: nedostanú sa do denníkov ani do diagnostických súborov.
+
+### AirScout
+
+Ak používate AirScout od DL2ALF, zapnite jeho server v nastaveniach AirScoutu (UDP, port 9872): modul sa ho opýta na trasu k vybranej stanici a ukáže najbližšie lietadlá s ich «potenciálom» (100 = užitočné teraz, 50 = môže sa stať užitočným). **Mostra in AirScout** (Zobraziť v AirScoute) otvorí trasu v jeho mape. Ak AirScout neodpovie 30 sekúnd, modul použije vnútorný výpočet.
+
+### Terén (Copernicus)
+
+Bez AirScoutu vie modul overiť aj priamu viditeľnosť cez terén, vašu aj DX k lietadlu, pomocou digitálneho modelu Copernicus (GLO-90, asi 90 m; GLO-30 na požiadanie). Dlaždice sa sťahujú len vtedy, ak zapnete **Scarica il terreno Copernicus** (Stiahnuť terén Copernicus), a len pozdĺž trasy; zostávajú v priečinku `dem` profilu. V **Impostazioni…** (Nastavenia…) zvolíte aj výšku svojej antény a činiteľ k (predvolene 4/3).
+
+> ℹ Poznámka: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

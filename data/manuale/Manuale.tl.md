@@ -245,7 +245,7 @@ Ginagamit din ang kategorya ng multi-operator para piliin ang mga patakaran sa p
 Isulat ang call sign: kusang nagiging malalaking titik ang lahat. Mula 3 karakter, lumalabas sa ilalim ng mga field ang tatlong linya:
 
 1. bansa, kontinente, CQ zone, distansya sa km at azimuth;
-2. **DOPPIO su questa banda** (dupe sa bandang ito, kulay-abo), o **Nuovo moltiplicatore: …** (bagong multiplier, dilaw), o **Nuovo · n punti** (bago · n puntos);
+2. **DOPPIO su questa banda** (dupe sa bandang ito, kulay-abo), o **Nuovo moltiplicatore: …** (bagong multiplier), o **Nuovo · n punti** (bago · n puntos). Kinukulayan ang callsign gaya ng sa N1MM: **berde** kung may halagang hindi bababa sa dalawang magkaibang multiplier (hal. CQ zone at bansa), **pula** kung isa, may guhit kung dupe;
 3. kapag aktibo ang QRZ.com, pangalan, lungsod, locator, QSL manager at LoTW (kabanata 13).
 
 Nagbabago ang mga field ng exchange ayon sa contest at, kung itinatakda ng regulasyon, ayon sa call sign (hal. W/VE o DX). Kusang napupunan ang RST field ng 599 (59 sa phone). Ang mga field ng CQ at ITU zone ay napupunan mula sa cty.dat; kung itatama mo ang zone, ang sa iyo ang mananatili. Pinupunan ng call history ang mga bakanteng field ng dati nang kilalang exchange.
@@ -704,6 +704,28 @@ Lumalabas ang kalagayan sa ibabang bar: OPER/STBY/TX, banda, power, SWR, tempera
 
 > ⚠ Pansin: Ang mga protocol ng mga amplifier ay sinubok gamit ang mga simulator na binuo mula sa mga opisyal na dokumento, hindi sa totoong amplifier. Mga detalye sa `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Mga banda ng amplifier
+
+Gumagana lang ang amplifier sa mga **pinapayagang** banda: ang mga sakop ng modelo, bawas ang mga ibinubukod mo sa **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Mga setting › Radyo, keyer at audio… › Amplifier › Mga bandang hindi isinasama para sa amp) (halimbawa ang 6 m na walang antena, o ang 60 m kung ayaw mo ng amp doon: sa Italab dumaraan ang 60 m sa filter ng 40 at ikaw ang magpapasya).
+
+| Modelo | Mga sakop na banda |
+|---|---|
+| ACOM serye S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, kasama ang 60 m |
+| ACOM 2000A | 160–10 m, wala ang 60 at 6 m |
+| PowerGenius XL | 160–6 m, wala ang 60 m |
+
+Kapag lumipat ang radyo sa bandang hindi pinapayagan, ayon sa **Fuori dalle bande ammesse** (Labas sa pinapayagang banda):
+
+- **STBY automatico** (Awtomatikong STBY) (default): napupunta ang amp sa STBY at nagta-transmit nang wala ito; walang band command papunta sa bandang iyon. Bago ang bawat transmission ng programa (CW, RTTY, boses, CW keyboard) hinihintay ng programa na kumpirmahin ng amp ang STBY: kung hindi ito makumpirma sa loob ng isang segundo, hindi magta-transmit.
+- **Blocca la trasmissione del programma** (Harangan ang transmission ng programa): walang PTT hanggang hindi ka bumabalik sa pinapayagang banda.
+- **Solo avviso** (Babala lang).
+
+Sa **Rimetti OPER** (Ibalik ang OPER) kusang bumabalik ang amp sa OPER pagbalik sa pinapayagang banda, pero kung ang programa lang ang naglagay ng STBY, walang alarma at pagkatapos makumpirma ng amp ang tamang banda. Hindi kailanman nagpapadala ng band, STBY o OPER command habang nagta-transmit.
+
+Ang mga banda ng contest ay **hindi kailanman humaharang** sa amplifier: sa labas ng contest nag-o-operate din para sa mga award, kasama ang WARC at 60 m. Sa **Avvisa quando la banda non è del contest aperto** (Magbabala kapag ang banda ay hindi sa nakabukas na contest) babala lang ang lumalabas.
+
+> ⚠ Pansin: Kinokontrol lang ng programa ang mga transmission na dumaraan dito. Ang PTT na pedal, VOX o key na nakakonekta sa radyo, at ang mga amplifier na kusang sumusunod sa radyo (CAT, BCD, Flex), ay nakakalusot sa kontrol: ang kaya lang ng programa ay ilagay ang amp sa STBY. Para sa tiyak na pagharang kailangan ng hardware (halimbawa ang INHIBIT line ng KPA500 at KPA1500).
+
 ### Mga rotator
 
 | Uri | Koneksyon |
@@ -787,7 +809,19 @@ Lahat ay nasa **Impostazioni › Rete…** (Mga setting › Network…); sa OK, 
 
 ### Ibang mga programa (UDP)
 
-**Messaggi UDP come N1MM** (Mga UDP message tulad ng N1MM, naka-on bilang default, papunta sa 127.0.0.1:12060): contactinfo sa bawat QSO, RadioInfo bawat segundo, mga spot. Kapaki-pakinabang ito sa mga programang tulad ng HamContestMap, mga rotator at estadistika.
+**Messaggi UDP come N1MM** (Mga UDP message gaya ng N1MM) (papunta sa 127.0.0.1:12060): RadioInfo bawat segundo at mga spot, para sa mga programang gaya ng HamContestMap, rotator at estadistika. Ang mga QSO ay ipinapadala sa mga daanan ng pagpapadala.
+
+**Vie d'invio dei QSO** (Mga daanan ng pagpapadala ng QSO): bawat naitalang QSO ay ipinapadala sa lahat ng nakabukas na daanan, kahit ilan, bawat isa may sariling format, address at port (ilang destinasyon na pinaghihiwalay ng «;»):
+
+| Format | Para sa | Paalala |
+|---|---|---|
+| N1MM (XML) | HamConnect ng HamAward (127.0.0.1:12060), N1MM at mga programang bumabasa nito | pati ang mga pagwawasto at pagbura ng QSO |
+| WSJT-X ADIF | mga log ng istasyon na tumatanggap ng QSO mula sa WSJT-X (hal. Log4OM sa 2237), iba pang instance ng log | gaya ng mensaheng «Logged ADIF» ng WSJT-X |
+| ADIF | mga log na tumatanggap ng QSO sa ADIF via UDP | purong ADIF text |
+
+Ang **nominativo di stazione** (callsign ng istasyon) ng isang daanan ang pumapalit sa iyo sa daanang iyon: para ito sa isang Award sa HamAward, na humihingi ng callsign ng espesyal na istasyon. Bilang default may dalawang daanan: HamConnect/N1MM at ang log ng istasyon sa 2237 (nakasara).
+
+> ⚠ Pansin: Huwag magpadala ng daanan sa parehong port kung saan tumatanggap ang YA-CONTEST mula sa WSJT-X: hindi puwedeng makinig ang dalawang programa sa iisang makina sa parehong port (maliban kung multicast). Ang sariling mga QSO ng YA-CONTEST na bumabalik ay binabalewala pa rin.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (naka-off bilang default, port 2237): lumalabas ang mga decode sa Testo ricevuto (Natanggap na teksto), ang mga QSO na itinala ng WSJT-X ay kusang pumapasok sa log («Registrato da …», Itinala ni …), kasama ang na-decode na locator kung wala ito sa exchange; ang parehong QSO na dumating nang dalawang beses ay itinatapon. Sumusunod ang mode sa WSJT-X. Kung ginagamit na ng ibang programa ang port (JTAlert, GridTracker, ibang logger), gamitin ang **Indirizzo multicast** (Multicast address) 224.0.0.1, pareho rin sa WSJT-X (Impostazioni › Reporting › UDP Server): sa ganitong paraan, lahat ay tumatanggap.
 
@@ -986,6 +1020,24 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Del (sa log) | binubura ang napiling QSO |
 | Alt+H | window ng mga shortcut key (pati **Aiuto › Tasti rapidi**, Tulong › Mga shortcut key) |
 
+**Comandi nel campo nominativo** (Mga utos sa field ng callsign) (gaya ng sa QARTest: tina-type at kinukumpirma gamit ang Enter):
+
+| Utos | Epekto |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | nagpapalit ng mode |
+| BM | ipinapakita o itinatago ang band map (= Ctrl+A) |
+| RPT / NORPT | awtomatikong CQ bukas / sarado: kapag bukas ang RPT, sa RUN, sinisimulan ng F1 (o Enter kapag walang laman ang field) ang CQ, na kusang umuulit pagkatapos ng 3 s na hinto mula sa dulo ng mensahe; humihinto ito sa sandaling mag-type ka ng callsign, sa Esc, sa ibang macro, paglipat sa S&P o sa NORPT |
+| RPTn | gaya ng RPT na may hintong n segundo (hal. RPT5), na nananatiling setting |
+| CWABBREV o CWA | pinaikling mga numero sa CW serial, bawat utos ay lumilipat sa susunod na hakbang: wala → 0 = T → 0 = T at 9 = N |
+| NOCWABBREV o NOCWA | CW serial na may mga digit (nananatiling 5NN ang 599) |
+| LEADINGZERO o LZ / NOLEADINGZERO o NOLZ | CW serial na may o walang mga zero sa unahan (001 / 1) |
+| IMPORTCAB | nag-i-import ng Cabrillo o ADIF na log |
+| RUN / MULT | multi-operator: ang PC na ito ay RUN (TX1) o MULT (TX2) |
+| OPON | pinapalitan ang kasalukuyang operator (napupunta sa mga QSO) |
+| CLEARLOG | binubura ang lahat ng QSO sa log, pagkatapos mong i-type ang CANCELLA bilang kumpirmasyon |
+| SAVELOGX | kopya ng log sa root ng drive X (Windows lang), hal. SAVELOGE |
+| isang numero | QSY: frequency sa kHz (o ang kHz lang sa loob ng kasalukuyang banda) |
+
 | Mouse | Saan | Ginagawa |
 |---|---|---|
 | click / right-click | button ng mode | susunod na mode / lahat ng mode |
@@ -1066,7 +1118,58 @@ Ang YA-CONTEST ay malayang software: GNU General Public License v3.0 o mas bagon
 | Interface | Avalonia (MIT); mga font na Inter at Roboto Mono (SIL Open Font License) |
 | Mga ideya para sa RTTY | MMTTY (AFC, ATC, waterfall), 2Tone ni G3YYD (raised cosine, mute ng isang tono, Repeat Match) |
 | Mga voice message | tulad ng WavPTT |
+| VHF module | ON4KST chat at aircraft scatter mula sa NBMODES-IC8TEM (GPL-3, IC8TEM); format ng ON4KST protocol mula sa KST4Contest ni DO5AMF (GPL-3); UDP format ng AirScout ni DL2ALF; terrain Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspirasyon | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Mga patakaran ng contest | mula sa mga opisyal na regulasyon ng mga organizer |
 
 Ipinapakita ng **Aiuto › Informazioni e crediti** (Tulong › Impormasyon at pagkilala) ang bersyon at pagkilala sa loob ng programa.
+
+## 20. VHF module: ON4KST chat at aircraft scatter
+
+Ang VHF module ay pangalawang programa, ang **YA-CONTEST-VHF**, para sa pangalawang screen sa mga VHF/UHF contest. Kasama itong ini-install ng YA-CONTEST (sa Start menu: «YA-CONTEST VHF») pero tumatakbo lang kung tumatakbo na ang YA-CONTEST: kung hindi, may babala at magsasara ito. Sa ganitong paraan nananatiling magaan ang pangunahing programa.
+
+> ℹ Paalala: Lokal ang koneksyon ng dalawang programa (127.0.0.1, port 12071). Binubuksan ito sa **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Mga setting › Network at cluster… › Koneksyon ng VHF module) (nakabukas bilang default).
+
+### Ang kinukuha nito sa YA-CONTEST
+
+- ang iyong callsign at locator, ang contest at ang mga banda nito;
+- ang log: kung sino na ang nakausap mo at sa aling mga banda;
+- ang banda ng radyo;
+- ang callsign na tina-type mo sa field: kung nasa chat ito, ito ang nagiging napiling istasyon.
+
+Mula sa module maaari mong ipadala sa YA-CONTEST ang napiling callsign (**Metti nel campo** (Ilagay sa field), o i-double click ang user) at iikot ang rotator papunta sa kanya (**Gira il rotore** (Iikot ang rotator)).
+
+### ON4KST chat
+
+Kailangan ng account sa on4kst.org (callsign at password). Isulat ang mga ito sa **Impostazioni…** (Mga setting…) ng module; hindi naka-encrypt ang password, kaya gumamit ng password na para lang sa chat. Kusang pinipili ang room ayon sa banda (50/70 MHz, 144/432 MHz, microwave…) o mano-mano.
+
+- Sa kaliwa ang mga mensahe: kulay-kahel ang para sa iyo, dilaw ang mula sa napiling istasyon, kulay-abo ang sa iyo.
+- Sa kanan ang mga user na may locator, IARU distance sa km, azimuth, susunod na aircraft scatter window (✈) at mga bandang nakausap na. **Berde** ang mga kailangan pang makausap sa kasalukuyang banda, **kulay-abo** ang mga nakausap na; naka-italic ang mga wala. Inaalis sila sa listahan ng **Nascondi già collegati** (Itago ang mga nakausap na).
+- Ipinapadala ng **Enter** ang mensahe; sa **Diretto alla stazione scelta** (Diretso sa napiling istasyon) nagiging «/cq CALLSIGN …» ito para sa kanya lang.
+
+> ⚠ Pansin: Hindi kailanman kusang sumusulat sa chat ang module: bawat mensahe ay galing sa iyo.
+
+### Aircraft scatter
+
+Kapag may napiling istasyon, hinahanap ng module ang mga eroplanong dadaan sa ibabaw ng radio horizon ninyong dalawa sa susunod na 15 minuto, malapit sa path (corridor na 25 km). Para sa bawat isa ipinapakita ang simula, tagal, flight, flight level, layo mula sa path at elevation mula sa iyo at mula sa DX. Kulay-ube ang mga window na bukas ngayon, pula ang mga magbubukas sa loob ng 3 minuto. Naghahanda ang **Testo AS in chat** (AS text sa chat) ng mensaheng may susunod na window, na babasahin mo muna bago ipadala.
+
+Ang mga pinagkukunan ng eroplano, sinusubukan sa ganitong pagkakasunod:
+
+| Pinagkukunan | Ang kailangan |
+|---|---|
+| VRS server (Virtual Radar Server) | address, user at password; binabasa ito ng **Importa il file .feed di AirScout** (I-import ang .feed file ng AirScout) mula sa file na gamit mo na sa AirScout |
+| airplanes.live | isang API key (may bayad na ang mga plano ngayon) |
+| adsb.fi | wala: bukas na data, para sa personal na gamit lang |
+| OpenSky | client_id at client_secret ng account mo; kumokonsumo ng daily credit ang mga request |
+
+Nananatili ang mga credential sa file na `modulo-vhf.json` ng profile mo, sa computer na ito: hindi napupunta sa mga log o sa mga diagnostic file.
+
+### AirScout
+
+Kung gumagamit ka ng AirScout ni DL2ALF, buksan ang server nito sa mga opsyon ng AirScout (UDP, port 9872): hinihingi ng module ang path papunta sa napiling istasyon at ipinapakita ang mga pinakamalapit na eroplano kasama ang kanilang «potential» (100 = magagamit ngayon, 50 = puwedeng maging magagamit). Binubuksan ng **Mostra in AirScout** (Ipakita sa AirScout) ang path sa mapa nito. Kung hindi sumagot ang AirScout sa loob ng 30 segundo, ang internal na kalkulasyon ang gagamitin ng module.
+
+### Terrain (Copernicus)
+
+Kahit walang AirScout, kayang suriin ng module ang line of sight sa ibabaw ng terrain, ang sa iyo at sa DX papunta sa eroplano, gamit ang digital model na Copernicus (GLO-90, mga 90 m; GLO-30 kapag hiniling). Dina-download lang ang mga tile kung bubuksan mo ang **Scarica il terreno Copernicus** (I-download ang Copernicus terrain) at sa kahabaan lang ng path; nananatili ang mga ito sa folder na `dem` ng profile. Sa **Impostazioni…** (Mga setting…) pinipili mo rin ang taas ng antena mo at ang k factor (4/3 bilang default).
+
+> ℹ Paalala: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

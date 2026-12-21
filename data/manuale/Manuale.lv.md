@@ -245,7 +245,7 @@ Kategorija tiek izmantota arī vairāku operatoru režīmā, lai izvēlētos rai
 Ierakstiet izsaukuma signālu: viss automātiski pārvēršas lielajos burtos. No 3 rakstzīmēm zem laukiem parādās trīs rindas:
 
 1. valsts, kontinents, CQ zona, attālums km un azimuts;
-2. **DOPPIO su questa banda** (ATKĀRTOTS šajā diapazonā; pelēks), vai **Nuovo moltiplicatore: …** (Jauns reizinātājs; dzeltens), vai **Nuovo · n punti** (Jauns · n punkti);
+2. **DOPPIO su questa banda** (ATKĀRTOTS šajā diapazonā; pelēks), vai **Nuovo moltiplicatore: …** (Jauns reizinātājs), vai **Nuovo · n punti** (Jauns · n punkti). Izsaukuma signāls tiek iekrāsots kā N1MM: **zaļš**, ja tas ir vērts vismaz divus dažādus reizinātājus (piem., CQ zona un valsts), **sarkans**, ja vienu, pārsvītrots, ja tas ir atkārtots;
 3. ja ieslēgts QRZ.com, vārds, pilsēta, lokators, QSL manager un LoTW (13. nodaļa).
 
 Kontrolnumura lauki mainās atkarībā no sacensībām un, ja nolikums to paredz, atkarībā no izsaukuma signāla (piem., W/VE vai DX). RST lauks automātiski tiek aizpildīts ar 599 (telefonijā 59). CQ un ITU zonu lauki tiek aizpildīti no cty.dat; ja zonu izlabojat, paliek jūsu vērtība. Call history aizpilda tukšos laukus ar jau zināmo kontrolnumuru.
@@ -704,6 +704,28 @@ Statuss redzams apakšējā joslā: OPER/STBY/TX, diapazons, jauda, SWR, tempera
 
 > ⚠ Uzmanību: Pastiprinātāju protokoli ir pārbaudīti ar simulatoriem, kas veidoti pēc oficiālajiem dokumentiem, nevis ar īstu pastiprinātāju. Sīkāk `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Pastiprinātāja diapazoni
+
+Pastiprinātājs strādā tikai **atļautajos** diapazonos: tajos, ko aptver modelis, atskaitot tos, kurus izslēdzat **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Pastiprinātājs › Pastiprinātājam izslēgtie diapazoni) (piemēram, 6 m bez antenas vai 60 m, ja tur nevēlaties pastiprinātāju: Italab 60 m iet caur 40 m filtru, un tā ir jūsu izvēle).
+
+| Modelis | Aptvertie diapazoni |
+|---|---|
+| ACOM S sērija, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, ieskaitot 60 m |
+| ACOM 2000A | 160–10 m, bez 60 un 6 m |
+| PowerGenius XL | 160–6 m, bez 60 m |
+
+Kad raiduztvērējs pāriet uz neatļautu diapazonu, rīkojas atbilstoši **Fuori dalle bande ammesse** (Ārpus atļautajiem diapazoniem):
+
+- **STBY automatico** (Automātisks STBY) (noklusējums): pastiprinātājs pāriet uz STBY un raida bez tā; nekādas diapazona komandas uz šo diapazonu. Pirms katras programmas raidīšanas (CW, RTTY, balss, CW tastatūra) programma gaida, līdz pastiprinātājs apstiprina STBY: ja tas neapstiprina sekundes laikā, raidīšana nenotiek.
+- **Blocca la trasmissione del programma** (Bloķēt programmas raidīšanu): nekāda PTT, kamēr neatgriežaties atļautā diapazonā.
+- **Solo avviso** (Tikai brīdinājums).
+
+Ar **Rimetti OPER** (Atjaunot OPER) pastiprinātājs, atgriežoties atļautā diapazonā, pats atgriežas OPER, bet tikai tad, ja STBY bija iestatījusi programma, bez trauksmēm un pēc tam, kad pastiprinātājs ir apstiprinājis pareizo diapazonu. Raidīšanas laikā nekad netiek sūtītas diapazona, STBY vai OPER komandas.
+
+Sacensību diapazoni pastiprinātāju **nekad nebloķē**: ārpus sacensībām strādā arī diplomiem, ieskaitot WARC un 60 m. Ar **Avvisa quando la banda non è del contest aperto** (Brīdināt, ja diapazons nav atvērto sacensību diapazons) parādās tikai brīdinājums.
+
+> ⚠ Uzmanību: Programma kontrolē tikai tos raidījumus, kas iet caur to. Kājas slēdža PTT, VOX vai pie raiduztvērēja pieslēgta atslēga, kā arī pastiprinātāji, kas paši seko raiduztvērējam (CAT, BCD, Flex), izvairās no kontroles: programma var tikai pārslēgt pastiprinātāju uz STBY. Drošai bloķēšanai vajadzīga aparatūra (piemēram, KPA500 un KPA1500 INHIBIT līnija).
+
 ### Rotatori
 
 | Tips | Savienojums |
@@ -787,7 +809,19 @@ Viss logā **Impostazioni › Rete…** (Iestatījumi › Tīkls…); ar OK savi
 
 ### Citas programmas (UDP)
 
-**Messaggi UDP come N1MM** (UDP ziņojumi kā N1MM; pēc noklusējuma ieslēgts, uz 127.0.0.1:12060): contactinfo pēc katra QSO, RadioInfo katru sekundi, spoti. Noder tādām programmām kā HamContestMap, rotatoriem un statistikai.
+**Messaggi UDP come N1MM** (UDP ziņojumi kā N1MM) (uz 127.0.0.1:12060): RadioInfo katru sekundi un spoti, programmām kā HamContestMap, rotatoriem un statistikai. QSO tiek sūtīti pa sūtīšanas ceļiem.
+
+**Vie d'invio dei QSO** (QSO sūtīšanas ceļi): katrs reģistrētais QSO tiek sūtīts pa visiem ieslēgtajiem ceļiem, cik vien vēlaties, katrs ar savu formātu, adresi un portu (vairāki adresāti ar «;»):
+
+| Formāts | Kam | Piezīmes |
+|---|---|---|
+| N1MM (XML) | HamAward HamConnect (127.0.0.1:12060), N1MM un programmām, kas to lasa | arī QSO labojumi un dzēšanas |
+| WSJT-X ADIF | stacijas žurnāliem, kas saņem QSO no WSJT-X (piem., Log4OM portā 2237), citiem žurnāla eksemplāriem | kā WSJT-X ziņojums «Logged ADIF» |
+| ADIF | žurnāliem, kas pieņem QSO ADIF formātā caur UDP | tīrs ADIF teksts |
+
+Ceļa **nominativo di stazione** (stacijas izsaukuma signāls) šajā ceļā aizstāj jūsējo: tas noder HamAward Award, kam vajadzīgs speciālās stacijas izsaukuma signāls. Pēc noklusējuma ir divi ceļi: HamConnect/N1MM un stacijas žurnāls portā 2237 (izslēgts).
+
+> ⚠ Uzmanību: Nesūtiet ceļu uz to pašu portu, kurā YA-CONTEST saņem no WSJT-X: divas programmas vienā datorā nevar klausīties vienu un to pašu portu (izņemot multicast). YA-CONTEST pašu QSO, kas atgriežas, jebkurā gadījumā tiek ignorēti.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (pēc noklusējuma izslēgts, ports 2237): dekodējumi parādās Testo ricevuto (Uztvertais teksts), WSJT-X ierakstītie QSO automātiski nonāk žurnālā («Registrato da …», Ierakstījis …), ar dekodēto lokatoru, ja kontrolnumurā tā nav; tas pats QSO, kas pienāk divreiz, tiek atmests. Režīms seko WSJT-X. Ja portu jau izmanto cita programma (JTAlert, GridTracker, cita žurnāla programma), lietojiet **Indirizzo multicast** (Multicast adrese) 224.0.0.1, to pašu arī WSJT-X (Settings › Reporting › UDP Server): tā saņem visas.
 
@@ -986,6 +1020,24 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Del (žurnālā) | dzēš atlasīto QSO |
 | Alt+H | īsinājumtaustiņu logs (arī **Aiuto › Tasti rapidi**, Palīdzība › Īsinājumtaustiņi) |
 
+**Comandi nel campo nominativo** (Komandas izsaukuma signāla laukā) (kā QARTest: tās ieraksta un apstiprina ar Enter):
+
+| Komanda | Darbība |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | maina režīmu |
+| BM | parāda vai paslēpj bandmap (= Ctrl+A) |
+| RPT / NORPT | automātisks CQ ieslēgts / izslēgts: ar ieslēgtu RPT, RUN režīmā F1 (vai Enter ar tukšu lauku) palaiž CQ, kas pats atkārtojas pēc 3 s pauzes no ziņojuma beigām; tas apstājas, tiklīdz ieraksta izsaukuma signālu, ar Esc, ar citu makro, pārejot uz S&P vai ar NORPT |
+| RPTn | kā RPT ar n sekunžu pauzi (piem., RPT5), kas paliek kā iestatījums |
+| CWABBREV vai CWA | saīsināti cipari CW kārtas numurā, katra komanda pāriet uz nākamo soli: nekādi → 0 = T → 0 = T un 9 = N |
+| NOCWABBREV vai NOCWA | CW kārtas numurs ar cipariem (599 paliek 5NN) |
+| LEADINGZERO vai LZ / NOLEADINGZERO vai NOLZ | CW kārtas numurs ar vai bez sākuma nullēm (001 / 1) |
+| IMPORTCAB | importē Cabrillo vai ADIF žurnālu |
+| RUN / MULT | vairāki operatori: šis dators ir RUN (TX1) vai MULT (TX2) |
+| OPON | maina pašreizējo operatoru (tiek ierakstīts QSO) |
+| CLEARLOG | izdzēš visus žurnāla QSO pēc tam, kad apstiprinājumam ierakstīts CANCELLA |
+| SAVELOGX | žurnāla kopija diska X saknē (tikai Windows), piem., SAVELOGE |
+| skaitlis | QSY: frekvence kHz (vai tikai kHz pašreizējā diapazonā) |
+
 | Pele | Kur | Ko dara |
 |---|---|---|
 | klikšķis / labais klikšķis | režīma poga | nākamais režīms / visi režīmi |
@@ -1066,7 +1118,58 @@ YA-CONTEST ir brīva programmatūra: GNU General Public License v3.0 vai jaunāk
 | Saskarne | Avalonia (MIT); fonti Inter un Roboto Mono (SIL Open Font License) |
 | RTTY idejas | MMTTY (AFC, ATC, ūdenskritums), G3YYD 2Tone (raised cosine, viena toņa mute, Repeat Match) |
 | Balss ziņojumi | kā WavPTT |
+| VHF modulis | ON4KST tērzēšana un aircraft scatter no NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protokola formāts no DO5AMF KST4Contest (GPL-3); DL2ALF AirScout UDP formāts; reljefs Copernicus DEM (DLR, Airbus, ES/ESA) |
 | Iedvesma | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Sacensību noteikumi | no organizatoru oficiālajiem nolikumiem |
 
 **Aiuto › Informazioni e crediti** (Palīdzība › Informācija un pateicības) programmā rāda versiju un pateicības.
+
+## 20. VHF modulis: ON4KST tērzēšana un aircraft scatter
+
+VHF modulis ir otra programma, **YA-CONTEST-VHF**, paredzēta otram ekrānam VHF/UHF sacensību laikā. To instalē kopā ar YA-CONTEST (izvēlnē Start: «YA-CONTEST VHF»), bet tā startē tikai tad, ja YA-CONTEST jau darbojas: citādi parādās brīdinājums un tā aizveras. Tā galvenā programma paliek viegla.
+
+> ℹ Piezīme: Savienojums starp abām programmām ir lokāls (127.0.0.1, ports 12071). To ieslēdz **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Iestatījumi › Tīkls un klasteris… › VHF moduļa savienojums) (pēc noklusējuma ieslēgts).
+
+### Ko tas ņem no YA-CONTEST
+
+- jūsu izsaukuma signālu un lokatoru, sacensības un to diapazonus;
+- žurnālu: ar ko jau esat nodibinājis sakarus un kuros diapazonos;
+- raiduztvērēja diapazonu;
+- izsaukuma signālu, ko rakstāt laukā: ja tas ir tērzēšanā, tas kļūst par izvēlēto staciju.
+
+No moduļa varat nosūtīt izvēlēto izsaukuma signālu uz YA-CONTEST (**Metti nel campo** (Ielikt laukā) vai dubultklikšķis uz lietotāja) un pagriezt rotatoru pret to (**Gira il rotore** (Pagriezt rotatoru)).
+
+### ON4KST tērzēšana
+
+Vajadzīgs konts on4kst.org (izsaukuma signāls un parole). Ierakstiet tos moduļa **Impostazioni…** (Iestatījumi…); parole tiek pārsūtīta atklātā tekstā, tāpēc izmantojiet tādu, kas ir tikai tērzēšanai. Istaba tiek izvēlēta automātiski pēc diapazona (50/70 MHz, 144/432 MHz, mikroviļņi…) vai manuāli.
+
+- Kreisajā pusē ziņojumi: oranžā jums adresētie, dzeltenā izvēlētās stacijas, pelēkā jūsējie.
+- Labajā pusē lietotāji ar lokatoru, IARU attālumu km, azimutu, nākamo aircraft scatter logu (✈) un jau strādātajiem diapazoniem. **Zaļā** tie, ar kuriem pašreizējā diapazonā vēl jānodibina sakari, **pelēkā** tie, ar kuriem jau ir; slīprakstā prombūtnē esošie. **Nascondi già collegati** (Paslēpt jau strādātos) izņem tos no saraksta.
+- **Enter** nosūta ziņojumu; ar **Diretto alla stazione scelta** (Tieši izvēlētajai stacijai) tas kļūst par «/cq IZSAUKUMS …» tikai tai.
+
+> ⚠ Uzmanību: Modulis nekad pats neraksta tērzēšanā: katru ziņojumu sūtāt jūs.
+
+### Aircraft scatter
+
+Kad stacija izvēlēta, modulis meklē lidmašīnas, kas nākamo 15 minūšu laikā šķērso abu radiohorizontu netālu no trases (25 km koridors). Katrai rāda sākumu, ilgumu, reisu, lidojuma līmeni, attālumu no trases un pacēluma leņķi, kā redzams no jums un no DX. Violetā pašlaik atvērtie logi, sarkanā tie, kas atveras 3 minūšu laikā. **Testo AS in chat** (AS teksts tērzēšanā) sagatavo ziņojumu ar nākamo logu, ko pārlasīt un nosūtīt.
+
+Lidmašīnu avoti, mēģināti šādā secībā:
+
+| Avots | Kas vajadzīgs |
+|---|---|
+| VRS serveris (Virtual Radar Server) | adrese, lietotājs un parole; **Importa il file .feed di AirScout** (Importēt AirScout .feed failu) nolasa tos no faila, ko jau izmantojat ar AirScout |
+| airplanes.live | API atslēga (plāni šodien ir maksas) |
+| adsb.fi | nekas: atvērti dati, tikai personiskai lietošanai |
+| OpenSky | jūsu konta client_id un client_secret; pieprasījumi patērē dienas kredītus |
+
+Akreditācijas dati paliek jūsu profila failā `modulo-vhf.json`, šajā datorā: tie nenonāk ne žurnālos, ne diagnostikas failos.
+
+### AirScout
+
+Ja izmantojat DL2ALF AirScout, ieslēdziet tā serveri AirScout opcijās (UDP, ports 9872): modulis prasa tam trasi līdz izvēlētajai stacijai un rāda tuvākās lidmašīnas ar to «potenciālu» (100 = noderīga tagad, 50 = var kļūt). **Mostra in AirScout** (Rādīt AirScout) atver trasi tā kartē. Ja AirScout neatbild 30 sekundes, modulis izmanto iekšējo aprēķinu.
+
+### Reljefs (Copernicus)
+
+Bez AirScout modulis var arī pārbaudīt tiešo redzamību pār reljefu, jūsu un DX līdz lidmašīnai, ar digitālo modeli Copernicus (GLO-90, ap 90 m; GLO-30 pēc pieprasījuma). Flīzes tiek lejupielādētas tikai tad, ja ieslēdzat **Scarica il terreno Copernicus** (Lejupielādēt Copernicus reljefu), un tikai gar trasi; tās paliek profila mapē `dem`. Moduļa **Impostazioni…** (Iestatījumi…) izvēlaties arī savas antenas augstumu un k koeficientu (pēc noklusējuma 4/3).
+
+> ℹ Piezīme: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

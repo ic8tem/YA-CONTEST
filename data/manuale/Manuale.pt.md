@@ -245,7 +245,7 @@ A categoria serve também ao multioperador para escolher as regras de transmiss�
 Escreva o indicativo: tudo passa automaticamente a maiúsculas. A partir de 3 caracteres aparecem três linhas por baixo dos campos:
 
 1. país, continente, zona CQ, distância em km e azimute;
-2. **DOPPIO su questa banda** (DUPLICADO nesta banda) (cinzento), ou **Nuovo moltiplicatore: …** (Novo multiplicador: …) (amarelo), ou **Nuovo · n punti** (Novo · n pontos);
+2. **DOPPIO su questa banda** (DUPLICADO nesta banda) (cinzento), ou **Nuovo moltiplicatore: …** (Novo multiplicador: …), ou **Nuovo · n punti** (Novo · n pontos). O indicativo é colorido como no N1MM: **verde** se vale pelo menos dois multiplicadores diferentes (ex. zona CQ e país), **vermelho** se vale um, riscado se é um duplicado;
 3. com o QRZ.com ativo, nome, cidade, locator, QSL manager e LoTW (capítulo 13).
 
 Os campos da troca mudam conforme o concurso e, se o regulamento o previr, conforme o indicativo (p. ex. W/VE ou DX). O campo RST preenche-se sozinho com 599 (59 em fonia). Os campos da zona CQ e ITU preenchem-se a partir do cty.dat; se corrigir a zona, fica a sua. A call history preenche os campos vazios com a troca já conhecida.
@@ -704,6 +704,28 @@ O estado aparece na barra inferior: OPER/STBY/TX, banda, potência, ROE, tempera
 
 > ⚠ Atenção: Os protocolos dos amplificadores foram testados com simuladores construídos a partir dos documentos oficiais, não num amplificador real. Pormenores em `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Bandas do amplificador
+
+O amplificador trabalha só nas bandas **admitidas**: as que o modelo cobre, menos as que exclui em **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Definições › Rádio, manipulador e áudio… › Amplificador › Bandas excluídas para o amplificador) (por exemplo os 6 m sem antena, ou os 60 m se não quiser o amplificador aí: no Italab os 60 m passam pelo filtro dos 40 e a escolha é sua).
+
+| Modelo | Bandas cobertas |
+|---|---|
+| ACOM série S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, incluindo 60 m |
+| ACOM 2000A | 160–10 m, sem 60 nem 6 m |
+| PowerGenius XL | 160–6 m, sem 60 m |
+
+Quando o rádio vai para uma banda não admitida, conforme **Fuori dalle bande ammesse** (Fora das bandas admitidas):
+
+- **STBY automatico** (STBY automático) (predefinido): o amplificador passa a STBY e transmite-se sem ele; nenhum comando de banda para essa banda. Antes de cada transmissão do programa (CW, RTTY, voz, teclado CW) o programa espera que o amplificador confirme o STBY: se não o confirmar dentro de um segundo, não transmite.
+- **Blocca la trasmissione del programma** (Bloquear a transmissão do programa): nenhum PTT até voltar a uma banda admitida.
+- **Solo avviso** (Só aviso).
+
+Com **Rimetti OPER** (Repor OPER) o amplificador volta sozinho a OPER ao regressar a uma banda admitida, mas só se o STBY tiver sido posto pelo programa, sem alarmes e depois de o amplificador ter confirmado a banda certa. Nunca comandos de banda, STBY ou OPER durante a transmissão.
+
+As bandas do concurso **nunca bloqueiam** o amplificador: fora do concurso trabalha-se também para diplomas, incluindo WARC e 60 m. Com **Avvisa quando la banda non è del contest aperto** (Avisar quando a banda não é do concurso aberto) aparece só um aviso.
+
+> ⚠ Atenção: O programa controla só as transmissões que passam por ele. PTT de pedal, VOX ou manipulador ligado ao rádio, e os amplificadores que seguem o rádio sozinhos (CAT, BCD, Flex), escapam ao controlo: o programa só pode pôr o amplificador em STBY. Para um bloqueio seguro é preciso hardware (por exemplo a linha INHIBIT do KPA500 e do KPA1500).
+
 ### Rotores
 
 | Tipo | Ligação |
@@ -787,7 +809,19 @@ Tudo em **Impostazioni › Rete…** (Definições › Rede…); com OK as liga�
 
 ### Outros programas (UDP)
 
-**Messaggi UDP come N1MM** (Mensagens UDP como o N1MM) (ligado por predefinição, para 127.0.0.1:12060): contactinfo a cada QSO, RadioInfo a cada segundo, spots. Servem a programas como o HamContestMap, a rotores e a estatísticas.
+**Messaggi UDP come N1MM** (Mensagens UDP como o N1MM) (para 127.0.0.1:12060): RadioInfo a cada segundo e spots, para programas como HamContestMap, rotores e estatísticas. Os QSO saem pelas vias de envio.
+
+**Vie d'invio dei QSO** (Vias de envio dos QSO): cada QSO registado sai por todas as vias ligadas, tantas quantas se queira, cada uma com o seu formato, endereço e porta (vários destinos com «;»):
+
+| Formato | Para | Notas |
+|---|---|---|
+| N1MM (XML) | HamConnect do HamAward (127.0.0.1:12060), N1MM e programas que o leem | também as correções e apagamentos de QSO |
+| WSJT-X ADIF | logs de estação que recebem os QSO do WSJT-X (ex. Log4OM na 2237), outras instâncias de log | como a mensagem «Logged ADIF» do WSJT-X |
+| ADIF | logs que aceitam um QSO em ADIF por UDP | texto ADIF puro |
+
+O **nominativo di stazione** (indicativo de estação) de uma via substitui o seu nessa via: serve para um Award no HamAward, que quer o indicativo da estação especial. Por predefinição há duas vias: HamConnect/N1MM e o log de estação na 2237 (desligada).
+
+> ⚠ Atenção: Não envie uma via para a mesma porta em que o YA-CONTEST recebe do WSJT-X: dois programas na mesma máquina não podem escutar a mesma porta (salvo com multicast). Os QSO do YA-CONTEST que voltam para trás são de qualquer modo ignorados.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (desligado por predefinição, porta 2237): as descodificações aparecem no Testo ricevuto (Texto recebido), os QSO registados pelo WSJT-X entram sozinhos no log («Registrato da …» (Registado por …)), com o locator descodificado se a troca não o contiver; o mesmo QSO chegado duas vezes é descartado. O modo segue o WSJT-X. Se a porta já estiver a ser usada por outro programa (JTAlert, GridTracker, outro logger) use o **Indirizzo multicast** (Endereço multicast) 224.0.0.1, o mesmo no WSJT-X (Settings › Reporting › UDP Server): assim todos recebem.
 
@@ -986,6 +1020,24 @@ Secções **Macro CW** (Macros CW) e **Macro RTTY** (Macros RTTY) (12 linhas cad
 | Delete (no log) | apaga o QSO selecionado |
 | Alt+H | janela dos atalhos de teclado (também **Aiuto › Tasti rapidi** (Ajuda › Atalhos de teclado)) |
 
+**Comandi nel campo nominativo** (Comandos no campo do indicativo) (como no QARTest: escrevem-se e confirmam-se com Enter):
+
+| Comando | Efeito |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | muda de modo |
+| BM | faz aparecer ou desaparecer o bandmap (= Ctrl+A) |
+| RPT / NORPT | CQ automático ligado / desligado: com RPT ligado, em RUN, F1 (ou Enter com o campo vazio) inicia o CQ, que se repete sozinho após uma pausa de 3 s a partir do fim da mensagem; para logo que se escreve um indicativo, com Esc, com outra macro, ao passar para S&P ou com NORPT |
+| RPTn | como RPT com uma pausa de n segundos (ex. RPT5), que fica como definição |
+| CWABBREV ou CWA | números abreviados no número de série CW, cada comando passa ao passo seguinte: nenhum → 0 = T → 0 = T e 9 = N |
+| NOCWABBREV ou NOCWA | número de série CW com algarismos (599 continua 5NN) |
+| LEADINGZERO ou LZ / NOLEADINGZERO ou NOLZ | número de série CW com ou sem zeros à esquerda (001 / 1) |
+| IMPORTCAB | importa um log Cabrillo ou ADIF |
+| RUN / MULT | multioperador: este PC é RUN (TX1) ou MULT (TX2) |
+| OPON | muda o operador atual (vai para os QSO) |
+| CLEARLOG | apaga todos os QSO do log, depois de escrever CANCELLA para confirmar |
+| SAVELOGX | cópia do log na raiz da unidade X (só Windows), ex. SAVELOGE |
+| um número | QSY: frequência em kHz (ou só os kHz dentro da banda atual) |
+
 | Rato | Onde | O que faz |
 |---|---|---|
 | clique / botão direito | botão do modo | modo seguinte / todos os modos |
@@ -1066,7 +1118,58 @@ O YA-CONTEST é software livre: GNU General Public License v3.0 ou posterior (fi
 | Interface | Avalonia (MIT); tipos de letra Inter e Roboto Mono (SIL Open Font License) |
 | Ideias para o RTTY | MMTTY (AFC, ATC, cascata), 2Tone de G3YYD (raised cosine, silenciamento de um tom, Repeat Match) |
 | Mensagens de voz | como o WavPTT |
+| Módulo VHF | chat ON4KST e aircraft scatter do NBMODES-IC8TEM (GPL-3, IC8TEM); formato do protocolo ON4KST do KST4Contest de DO5AMF (GPL-3); formato UDP do AirScout de DL2ALF; terreno Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Inspiração | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Regras dos concursos | dos regulamentos oficiais dos organizadores |
 
 **Aiuto › Informazioni e crediti** (Ajuda › Informações e créditos) mostra a versão e os créditos dentro do programa.
+
+## 20. Módulo VHF: chat ON4KST e aircraft scatter
+
+O módulo VHF é um segundo programa, **YA-CONTEST-VHF**, pensado para um segundo ecrã durante os concursos VHF/UHF. Instala-se juntamente com o YA-CONTEST (no menu Iniciar: «YA-CONTEST VHF») mas só arranca se o YA-CONTEST já estiver em execução: caso contrário mostra um aviso e fecha-se. Assim o programa principal continua leve.
+
+> ℹ Nota: A ligação entre os dois programas é local (127.0.0.1, porta 12071). Ativa-se em **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Definições › Rede e cluster… › Ligação do módulo VHF) (ligada por predefinição).
+
+### O que recebe do YA-CONTEST
+
+- o seu indicativo e o seu locator, o concurso e as suas bandas;
+- o log: com quem já contactou e em que bandas;
+- a banda do rádio;
+- o indicativo que está a escrever no campo: se estiver no chat, passa a ser a estação escolhida.
+
+A partir do módulo pode enviar ao YA-CONTEST o indicativo escolhido (**Metti nel campo** (Pôr no campo), ou duplo clique no utilizador) e rodar o rotor para ele (**Gira il rotore** (Rodar o rotor)).
+
+### Chat ON4KST
+
+É preciso uma conta em on4kst.org (indicativo e palavra-passe). Escreva-os nas **Impostazioni…** (Definições…) do módulo; a palavra-passe viaja em claro, por isso use uma só para o chat. A sala é escolhida automaticamente conforme a banda (50/70 MHz, 144/432 MHz, micro-ondas…) ou à mão.
+
+- À esquerda as mensagens: a laranja as dirigidas a si, a amarelo as da estação escolhida, a cinzento as suas.
+- À direita os utilizadores com locator, distância IARU em km, azimute, próxima janela de aircraft scatter (✈) e bandas já contactadas. A **verde** quem falta contactar na banda atual, a **cinzento** quem já foi contactado; em itálico os ausentes. **Nascondi già collegati** (Ocultar já contactados) retira-os da lista.
+- **Enter** envia a mensagem; com **Diretto alla stazione scelta** (Direto à estação escolhida) passa a ser um «/cq INDICATIVO …» só para ela.
+
+> ⚠ Atenção: O módulo nunca escreve no chat sozinho: cada mensagem parte de si.
+
+### Aircraft scatter
+
+Escolhida uma estação, o módulo procura os aviões que nos próximos 15 minutos passam acima do horizonte rádio de ambas, perto do percurso (corredor de 25 km). Para cada um mostra o início, a duração, o voo, o nível de voo, a distância ao percurso e a elevação vista de si e do DX. A violeta as janelas abertas agora, a vermelho as que abrem dentro de 3 minutos. **Testo AS in chat** (Texto AS no chat) prepara uma mensagem com a próxima janela, para reler e enviar.
+
+As fontes dos aviões, tentadas por esta ordem:
+
+| Fonte | O que é preciso |
+|---|---|
+| servidor VRS (Virtual Radar Server) | endereço, utilizador e palavra-passe; **Importa il file .feed di AirScout** (Importar o ficheiro .feed do AirScout) lê-os do ficheiro que já usa com o AirScout |
+| airplanes.live | uma chave API (hoje os planos são pagos) |
+| adsb.fi | nada: dados abertos, só para uso pessoal |
+| OpenSky | client_id e client_secret da sua conta; os pedidos consomem créditos diários |
+
+As credenciais ficam no ficheiro `modulo-vhf.json` do seu perfil, neste computador: não vão parar aos logs nem aos ficheiros de diagnóstico.
+
+### AirScout
+
+Se usa o AirScout de DL2ALF, ative o servidor dele nas opções do AirScout (UDP, porta 9872): o módulo pede-lhe o percurso até à estação escolhida e mostra os aviões mais próximos com o seu «potencial» (100 = útil agora, 50 = pode vir a ser). **Mostra in AirScout** (Mostrar no AirScout) abre o percurso no mapa dele. Se o AirScout não responder durante 30 segundos, o módulo usa o cálculo interno.
+
+### Terreno (Copernicus)
+
+Sem o AirScout o módulo pode também verificar a visibilidade ótica sobre o terreno, a sua e a do DX até ao avião, com o modelo digital Copernicus (GLO-90, cerca de 90 m; GLO-30 a pedido). Os mosaicos só são descarregados se ativar **Scarica il terreno Copernicus** (Descarregar o terreno Copernicus) e só ao longo do percurso; ficam na pasta `dem` do perfil. Nas **Impostazioni…** (Definições…) escolhe também a altura da sua antena e o fator k (4/3 por predefinição).
+
+> ℹ Nota: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

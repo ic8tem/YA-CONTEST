@@ -245,7 +245,7 @@ Kategooriat kasutatakse ka mitme operaatori režiimis saatmisreeglite valimiseks
 Kirjutage kutsung: kõik muutub ise suurtähtedeks. Alates 3 märgist ilmub väljade alla kolm rida:
 
 1. riik, kontinent, CQ-tsoon, kaugus km-des ja asimuut;
-2. **DOPPIO su questa banda** (KORDUS sellel sagedusalal; hall), või **Nuovo moltiplicatore: …** (Uus kordaja; kollane), või **Nuovo · n punti** (Uus · n punkti);
+2. **DOPPIO su questa banda** (KORDUS sellel sagedusalal; hall), või **Nuovo moltiplicatore: …** (Uus kordaja), või **Nuovo · n punti** (Uus · n punkti). Kutsung värvitakse nagu N1MM-is: **roheline**, kui see annab vähemalt kaks eri kordajat (nt CQ-tsoon ja maa), **punane**, kui see annab ühe, läbikriipsutatud, kui see on kordus;
 3. kui QRZ.com on sees, nimi, linn, lokaator, QSL manager ja LoTW (13. peatükk).
 
 Kontrollnumbri väljad muutuvad sõltuvalt võistlusest ja, kui juhend nii ette näeb, sõltuvalt kutsungist (nt W/VE või DX). RST-väli täidetakse ise väärtusega 599 (kõnes 59). CQ- ja ITU-tsooni väljad täidetakse cty.dat-ist; kui tsooni parandate, jääb teie väärtus. Call history täidab tühjad väljad juba teadaoleva kontrollnumbriga.
@@ -704,6 +704,28 @@ Olek kuvatakse alumisel ribal: OPER/STBY/TX, sagedusala, võimsus, SWR, temperat
 
 > ⚠ Tähelepanu: Võimendite protokolle on katsetatud ametlike dokumentide põhjal ehitatud simulaatoritega, mitte päris võimendiga. Üksikasjad failides `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Võimendi sagedusalad
+
+Võimendi töötab ainult **lubatud** sagedusaladel: nendel, mida mudel katab, välja arvatud need, mille välistate kohas **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Seaded › Transiiver, manipulaator ja heli… › Võimendi › Võimendi jaoks välistatud sagedusalad) (näiteks 6 m ilma antennita või 60 m, kui te ei soovi seal võimendit: Italabil läheb 60 m läbi 40 m filtri ja see on teie valik).
+
+| Mudel | Kaetud sagedusalad |
+|---|---|
+| ACOM S-seeria, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, k.a 60 m |
+| ACOM 2000A | 160–10 m, ilma 60 ja 6 m-ta |
+| PowerGenius XL | 160–6 m, ilma 60 m-ta |
+
+Kui transiiver läheb sagedusalale, mis pole lubatud, toimitakse vastavalt valikule **Fuori dalle bande ammesse** (Väljaspool lubatud sagedusalasid):
+
+- **STBY automatico** (Automaatne STBY) (vaikimisi): võimendi läheb STBY-sse ja saadetakse ilma selleta; sellele sagedusalale sagedusala käsku ei saadeta. Enne programmi iga saadet (CW, RTTY, hääl, CW klaviatuur) ootab programm, kuni võimendi STBY kinnitab: kui see ei kinnita ühe sekundi jooksul, saadet ei toimu.
+- **Blocca la trasmissione del programma** (Blokeeri programmi saade): PTT puudub, kuni olete tagasi lubatud sagedusalal.
+- **Solo avviso** (Ainult hoiatus).
+
+Valikuga **Rimetti OPER** (Taasta OPER) läheb võimendi lubatud sagedusalale naastes ise tagasi OPER-isse, kuid ainult siis, kui STBY pani programm, alarmideta ja pärast seda, kui võimendi on õige sagedusala kinnitanud. Saate ajal ei saadeta kunagi sagedusala, STBY ega OPER käske.
+
+Võistluse sagedusalad ei **blokeeri** võimendit **kunagi**: väljaspool võistlust töötatakse ka diplomite jaoks, k.a WARC ja 60 m. Valikuga **Avvisa quando la banda non è del contest aperto** (Hoiata, kui sagedusala ei kuulu avatud võistlusse) ilmub ainult hoiatus.
+
+> ⚠ Tähelepanu: Programm kontrollib ainult neid saateid, mis lähevad läbi tema. Jalglüliti PTT, VOX või transiiveriga ühendatud võti ning võimendid, mis järgivad transiiverit ise (CAT, BCD, Flex), jäävad kontrolli alt välja: programm saab võimendi panna ainult STBY-sse. Kindlaks blokeerimiseks on vaja riistvara (näiteks KPA500 ja KPA1500 INHIBIT-liini).
+
 ### Rotaatorid
 
 | Tüüp | Ühendus |
@@ -787,7 +809,19 @@ Kõik aknas **Impostazioni › Rete…** (Seaded › Võrk…); OK-ga käivituva
 
 ### Muud programmid (UDP)
 
-**Messaggi UDP come N1MM** (UDP-sõnumid nagu N1MM; vaikimisi sees, aadressile 127.0.0.1:12060): contactinfo iga QSO järel, RadioInfo iga sekund, spotid. Neid kasutavad sellised programmid nagu HamContestMap, rotaatorid ja statistika.
+**Messaggi UDP come N1MM** (UDP-sõnumid nagu N1MM) (aadressile 127.0.0.1:12060): RadioInfo iga sekund ja spotid, programmidele nagu HamContestMap, rotaatorid ja statistika. QSO-d lähevad välja saateteede kaudu.
+
+**Vie d'invio dei QSO** (QSO-de saateteed): iga logitud QSO läheb välja kõigil sisselülitatud teedel, nii paljudel kui soovite, igaühel oma vorming, aadress ja port (mitu sihtkohta eraldatakse «;»):
+
+| Vorming | Kellele | Märkused |
+|---|---|---|
+| N1MM (XML) | HamAwardi HamConnect (127.0.0.1:12060), N1MM ja seda lugevad programmid | ka QSO-de parandused ja kustutamised |
+| WSJT-X ADIF | jaamalogid, mis võtavad QSO-sid vastu WSJT-X-ist (nt Log4OM pordil 2237), teised logi eksemplarid | nagu WSJT-X-i sõnum «Logged ADIF» |
+| ADIF | logid, mis võtavad UDP kaudu vastu QSO ADIF-vormingus | puhas ADIF-tekst |
+
+Tee **nominativo di stazione** (jaama kutsung) asendab sellel teel teie oma: see on mõeldud HamAwardi Awardi jaoks, mis soovib erijaama kutsungit. Vaikimisi on kaks teed: HamConnect/N1MM ja jaamalogi pordil 2237 (väljas).
+
+> ⚠ Tähelepanu: Ärge saatke teed samale pordile, millel YA-CONTEST võtab vastu WSJT-X-ilt: kaks programmi samas masinas ei saa kuulata sama porti (välja arvatud multicastiga). YA-CONTESTi enda tagasi tulevaid QSO-sid eiratakse igal juhul.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (vaikimisi väljas, port 2237): dekodeeringud ilmuvad paneelile Testo ricevuto (Vastuvõetud tekst), WSJT-X-i salvestatud QSO-d lähevad ise logisse («Registrato da …», Salvestanud …), dekodeeritud lokaatoriga, kui kontrollnumber seda ei sisalda; kaks korda saabunud sama QSO jäetakse kõrvale. Režiim järgib WSJT-X-i. Kui porti kasutab juba teine programm (JTAlert, GridTracker, teine logiprogramm), kasutage **Indirizzo multicast** (Multicast-aadress) 224.0.0.1, sama ka WSJT-X-is (Settings › Reporting › UDP Server): nii saavad kõik.
 
@@ -986,6 +1020,24 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Del (logis) | kustutab valitud QSO |
 | Alt+H | kiirklahvide aken (ka **Aiuto › Tasti rapidi**, Abi › Kiirklahvid) |
 
+**Comandi nel campo nominativo** (Käsud kutsungiväljal) (nagu QARTestis: kirjutatakse ja kinnitatakse Enteriga):
+
+| Käsk | Toime |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | vahetab režiimi |
+| BM | näitab või peidab bandmapi (= Ctrl+A) |
+| RPT / NORPT | automaatne CQ sees / väljas: kui RPT on sees, RUN-režiimis käivitab F1 (või Enter tühja väljaga) CQ, mis kordub ise pärast 3 s pausi sõnumi lõpust; see peatub kohe, kui kirjutatakse kutsung, Esc-ga, teise makroga, S&P-le üleminekul või NORPT-ga |
+| RPTn | nagu RPT n-sekundilise pausiga (nt RPT5), mis jääb seadeks |
+| CWABBREV või CWA | lühendatud numbrid CW järjekorranumbris, iga käsk viib järgmisele sammule: ei midagi → 0 = T → 0 = T ja 9 = N |
+| NOCWABBREV või NOCWA | CW järjekorranumber numbritega (599 jääb 5NN-ks) |
+| LEADINGZERO või LZ / NOLEADINGZERO või NOLZ | CW järjekorranumber eesnullidega või ilma (001 / 1) |
+| IMPORTCAB | impordib Cabrillo või ADIF logi |
+| RUN / MULT | mitme operaatoriga: see arvuti on RUN (TX1) või MULT (TX2) |
+| OPON | vahetab praeguse operaatori (läheb QSO-desse) |
+| CLEARLOG | kustutab logist kõik QSO-d pärast seda, kui olete kinnituseks kirjutanud CANCELLA |
+| SAVELOGX | logi koopia ketta X juurkausta (ainult Windows), nt SAVELOGE |
+| arv | QSY: sagedus kHz-des (või ainult kHz praeguse sagedusala piires) |
+
 | Hiir | Kus | Mida teeb |
 |---|---|---|
 | klõps / paremklõps | režiiminupp | järgmine režiim / kõik režiimid |
@@ -1066,7 +1118,58 @@ YA-CONTEST on vaba tarkvara: GNU General Public License v3.0 või uuem (fail `LI
 | Kasutajaliides | Avalonia (MIT); fondid Inter ja Roboto Mono (SIL Open Font License) |
 | RTTY ideed | MMTTY (AFC, ATC, koskvaade), G3YYD 2Tone (raised cosine, ühe tooni mute, Repeat Match) |
 | Häälsõnumid | nagu WavPTT |
+| VHF moodul | ON4KST vestlus ja aircraft scatter NBMODES-IC8TEM-ist (GPL-3, IC8TEM); ON4KST protokolli vorming DO5AMF-i KST4Contestist (GPL-3); DL2ALF-i AirScouti UDP-vorming; maastik Copernicus DEM (DLR, Airbus, EL/ESA) |
 | Inspiratsioon | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Võistluste reeglid | korraldajate ametlikest juhenditest |
 
 **Aiuto › Informazioni e crediti** (Abi › Teave ja tänuavaldused) näitab programmis versiooni ja tänuavaldusi.
+
+## 20. VHF moodul: ON4KST vestlus ja aircraft scatter
+
+VHF moodul on teine programm, **YA-CONTEST-VHF**, mõeldud teisele ekraanile VHF/UHF võistluste ajal. See paigaldatakse koos YA-CONTESTiga (Start-menüüs: «YA-CONTEST VHF»), kuid käivitub ainult siis, kui YA-CONTEST juba töötab: muidu ilmub hoiatus ja see sulgub. Nii jääb põhiprogramm kergeks.
+
+> ℹ Märkus: Kahe programmi vaheline ühendus on kohalik (127.0.0.1, port 12071). See lülitatakse sisse kohas **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Seaded › Võrk ja klaster… › VHF mooduli ühendus) (vaikimisi sees).
+
+### Mida see YA-CONTESTilt võtab
+
+- teie kutsungi ja lokaatori, võistluse ja selle sagedusalad;
+- logi: kellega olete juba side pidanud ja millistel sagedusaladel;
+- transiiveri sagedusala;
+- kutsungi, mida väljale kirjutate: kui see on vestluses, saab sellest valitud jaam.
+
+Moodulist saate valitud kutsungi saata YA-CONTESTile (**Metti nel campo** (Pane väljale) või topeltklõps kasutajal) ja pöörata rotaatori tema poole (**Gira il rotore** (Pööra rotaatorit)).
+
+### ON4KST vestlus
+
+Vaja on kontot saidil on4kst.org (kutsung ja parool). Kirjutage need mooduli **Impostazioni…** (Seaded…) alla; parool liigub krüpteerimata, seega kasutage parooli ainult vestluse jaoks. Tuba valitakse sagedusala järgi automaatselt (50/70 MHz, 144/432 MHz, mikrolained…) või käsitsi.
+
+- Vasakul sõnumid: oranžid teile saadetud, kollased valitud jaama omad, hallid teie omad.
+- Paremal kasutajad lokaatori, IARU kauguse (km), asimuudi, järgmise aircraft scatter akna (✈) ja juba töötatud sagedusaladega. **Roheliselt** need, kellega praegusel sagedusalal tuleb veel side pidada, **hallilt** need, kellega on juba side peetud; kaldkirjas eemalolijad. **Nascondi già collegati** (Peida juba töötatud) eemaldab need loendist.
+- **Enter** saadab sõnumi; valikuga **Diretto alla stazione scelta** (Otse valitud jaamale) saab sellest «/cq KUTSUNG …» ainult temale.
+
+> ⚠ Tähelepanu: Moodul ei kirjuta kunagi ise vestlusesse: iga sõnum tuleb teilt.
+
+### Aircraft scatter
+
+Kui jaam on valitud, otsib moodul lennukeid, mis järgmise 15 minuti jooksul mõlema raadiohorisondi kohal tee lähedalt mööduvad (25 km koridor). Igaühe kohta näitab see algust, kestust, lendu, lennutasandit, kaugust teest ja kõrgusnurka teie ja DX-i poolt vaadatuna. Lillad on praegu avatud aknad, punased need, mis avanevad 3 minuti jooksul. **Testo AS in chat** (AS-tekst vestlusesse) valmistab ette sõnumi järgmise aknaga, mida üle lugeda ja saata.
+
+Lennukite allikad, proovitakse selles järjekorras:
+
+| Allikas | Mida on vaja |
+|---|---|
+| VRS server (Virtual Radar Server) | aadress, kasutaja ja parool; **Importa il file .feed di AirScout** (Impordi AirScouti .feed-fail) loeb need failist, mida juba AirScoutiga kasutate |
+| airplanes.live | API võti (paketid on praegu tasulised) |
+| adsb.fi | mitte midagi: avaandmed, ainult isiklikuks kasutuseks |
+| OpenSky | teie konto client_id ja client_secret; päringud kulutavad päevaseid krediite |
+
+Mandaadid jäävad teie profiili faili `modulo-vhf.json`, selles arvutis: need ei satu logidesse ega diagnostikafailidesse.
+
+### AirScout
+
+Kui kasutate DL2ALF-i AirScouti, lülitage selle server AirScouti seadetes sisse (UDP, port 9872): moodul küsib sealt teed valitud jaamani ja näitab lähimaid lennukeid koos nende «potentsiaaliga» (100 = praegu kasulik, 50 = võib selleks saada). **Mostra in AirScout** (Näita AirScoutis) avab tee selle kaardil. Kui AirScout 30 sekundi jooksul ei vasta, kasutab moodul sisemist arvutust.
+
+### Maastik (Copernicus)
+
+Ilma AirScoutita saab moodul kontrollida ka otsenähtavust üle maastiku, teie ja DX-i oma lennukini, digitaalse mudeliga Copernicus (GLO-90, umbes 90 m; GLO-30 soovi korral). Ruudud laaditakse alla ainult siis, kui lülitate sisse **Scarica il terreno Copernicus** (Laadi alla Copernicuse maastik), ja ainult tee ulatuses; need jäävad profiili kausta `dem`. Mooduli **Impostazioni…** (Seaded…) all valite ka oma antenni kõrguse ja k-teguri (vaikimisi 4/3).
+
+> ℹ Märkus: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

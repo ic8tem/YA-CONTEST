@@ -1007,6 +1007,18 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+N | nota per il QSO in corso (resta nel log) |
 | Ctrl+Maiusc+S | modifica il QSO selezionato o l'ultimo (progressivo inviato) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | porta in vista il riquadro Punti (rate, sommario, zone, moltiplicatori) |
+| Alt+W | cancella la riga di inserimento |
+| Alt+U | RUN / S&P |
+| Ctrl+Maiusc+Z | annulla l'ultima modifica al log |
+| Ctrl+Z | modalità QTC (solo nei contest con i QTC) |
+| Ctrl+K, Alt+K | in CW la tastiera CW; in RTTY il riquadro del testo libero |
+| Ctrl+Su / Ctrl+Giù | spot precedente / successivo non doppio (passa in S&P) |
+| PagSu / PagGiù | velocità CW ±2 WPM |
+| Ctrl+PagSu / Ctrl+PagGiù | RIT ±100 Hz |
+| Alt+L | rotore verso la stazione |
+| Alt+Maiusc+L | rotore, percorso lungo |
+| Canc (sul log) | cancella il QSO selezionato |
+| Alt+H | finestra dei tasti rapidi (anche **Aiuto › Tasti rapidi**) |
 
 **Comandi nel campo nominativo** (come QARTest: si scrivono e si conferma con Invio):
 
@@ -1025,18 +1037,6 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | CLEARLOG | cancella tutti i QSO del log, dopo aver scritto CANCELLA per conferma |
 | SAVELOGX | copia del log nella radice dell'unità X (solo Windows), es. SAVELOGE |
 | un numero | QSY: frequenza in kHz (o solo i kHz dentro la banda attuale) |
-| Alt+W | cancella la riga di inserimento |
-| Alt+U | RUN / S&P |
-| Ctrl+Maiusc+Z | annulla l'ultima modifica al log |
-| Ctrl+Z | modalità QTC (solo nei contest con i QTC) |
-| Ctrl+K, Alt+K | in CW la tastiera CW; in RTTY il riquadro del testo libero |
-| Ctrl+Su / Ctrl+Giù | spot precedente / successivo non doppio (passa in S&P) |
-| PagSu / PagGiù | velocità CW ±2 WPM |
-| Ctrl+PagSu / Ctrl+PagGiù | RIT ±100 Hz |
-| Alt+L | rotore verso la stazione |
-| Alt+Maiusc+L | rotore, percorso lungo |
-| Canc (sul log) | cancella il QSO selezionato |
-| Alt+H | finestra dei tasti rapidi (anche **Aiuto › Tasti rapidi**) |
 
 | Mouse | Dove | Cosa fa |
 |---|---|---|

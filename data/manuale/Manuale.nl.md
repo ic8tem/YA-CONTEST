@@ -245,7 +245,7 @@ De categorie dient ook bij multi-operator om de zendregels te kiezen (hoofdstuk 
 Typ de roepnaam: alles wordt automatisch in hoofdletters gezet. Vanaf 3 tekens verschijnen onder de velden drie regels:
 
 1. land, continent, CQ-zone, afstand in km en azimut;
-2. **DOPPIO su questa banda** (DUBBEL op deze band, grijs), of **Nuovo moltiplicatore: …** (Nieuwe multiplier: …, geel), of **Nuovo · n punti** (Nieuw · n punten);
+2. **DOPPIO su questa banda** (DUBBEL op deze band, grijs), of **Nuovo moltiplicatore: …** (Nieuwe multiplier: …), of **Nuovo · n punti** (Nieuw · n punten). De roepnaam krijgt een kleur zoals in N1MM: **groen** als hij minstens twee verschillende multipliers waard is (bv. CQ-zone en land), **rood** als hij er één waard is, doorgestreept als hij dubbel is;
 3. met QRZ.com actief: naam, plaats, locator, QSL-manager en LoTW (hoofdstuk 13).
 
 De uitwisselingsvelden veranderen naargelang de contest en, als het reglement dat voorziet, naargelang de roepnaam (bv. W/VE of DX). Het RST-veld wordt automatisch ingevuld met 599 (59 in telefonie). De velden voor de CQ- en ITU-zone worden ingevuld uit de cty.dat; als je de zone corrigeert, blijft de jouwe staan. De call history vult de lege velden in met de al bekende uitwisseling.
@@ -704,6 +704,28 @@ De status verschijnt in de balk onderaan: OPER/STBY/TX, band, vermogen, SWR, tem
 
 > ⚠ Let op: De protocollen van de eindtrappen zijn getest met simulators die zijn gebouwd op basis van de officiële documenten, niet met een echte eindtrap. Details in `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Banden van de versterker
+
+De versterker werkt alleen op de **toegestane** banden: die het model dekt, min die je uitsluit in **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Instellingen › Radio, keyer en audio… › Versterker › Uitgesloten banden voor de PA) (bijvoorbeeld 6 m zonder antenne, of 60 m als je de PA daar niet wilt: bij de Italab gaat 60 m via het 40 m-filter en dat is jouw keuze).
+
+| Model | Gedekte banden |
+|---|---|
+| ACOM S-serie, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, inclusief 60 m |
+| ACOM 2000A | 160–10 m, zonder 60 en 6 m |
+| PowerGenius XL | 160–6 m, zonder 60 m |
+
+Als de radio naar een niet-toegestane band gaat, volgens **Fuori dalle bande ammesse** (Buiten de toegestane banden):
+
+- **STBY automatico** (Automatisch STBY) (standaard): de PA gaat in STBY en je zendt zonder; geen bandcommando naar die band. Vóór elke uitzending van het programma (CW, RTTY, spraak, CW-toetsenbord) wacht het programma tot de PA het STBY bevestigt: bevestigt hij het niet binnen een seconde, dan zendt het niet.
+- **Blocca la trasmissione del programma** (Zenden van het programma blokkeren): geen PTT tot je terug bent op een toegestane band.
+- **Solo avviso** (Alleen waarschuwing).
+
+Met **Rimetti OPER** (OPER herstellen) gaat de PA vanzelf terug naar OPER bij terugkeer op een toegestane band, maar alleen als het STBY door het programma was gezet, zonder alarmen en nadat de PA de juiste band heeft bevestigd. Nooit band-, STBY- of OPER-commando's tijdens het zenden.
+
+De banden van de contest **blokkeren** de versterker **nooit**: buiten de contest werk je ook voor diploma's, inclusief WARC en 60 m. Met **Avvisa quando la banda non è del contest aperto** (Waarschuwen als de band niet bij de geopende contest hoort) verschijnt alleen een waarschuwing.
+
+> ⚠ Let op: Het programma controleert alleen de uitzendingen die via het programma gaan. PTT met voetschakelaar, VOX of een seinsleutel aan de radio, en versterkers die de radio zelf volgen (CAT, BCD, Flex), ontsnappen aan die controle: het programma kan de PA alleen in STBY zetten. Voor een veilige blokkering is hardware nodig (bijvoorbeeld de INHIBIT-lijn van de KPA500 en de KPA1500).
+
 ### Rotors
 
 | Type | Aansluiting |
@@ -787,7 +809,19 @@ Alles in **Impostazioni › Rete…** (Instellingen › Netwerk…); met OK star
 
 ### Andere programma's (UDP)
 
-**Messaggi UDP come N1MM** (UDP-berichten zoals N1MM, standaard aan, naar 127.0.0.1:12060): contactinfo bij elke QSO, RadioInfo elke seconde, spots. Ze dienen voor programma's zoals HamContestMap, rotors en statistieken.
+**Messaggi UDP come N1MM** (UDP-berichten zoals N1MM) (naar 127.0.0.1:12060): RadioInfo elke seconde en spots, voor programma's als HamContestMap, rotors en statistieken. De QSO's gaan via de verzendroutes.
+
+**Vie d'invio dei QSO** (Verzendroutes van de QSO's): elk gelogd QSO gaat over alle ingeschakelde routes, zoveel als je wilt, elk met eigen formaat, adres en poort (meerdere bestemmingen met «;»):
+
+| Formaat | Voor | Opmerkingen |
+|---|---|---|
+| N1MM (XML) | HamConnect van HamAward (127.0.0.1:12060), N1MM en programma's die het lezen | ook correcties en verwijderingen van QSO's |
+| WSJT-X ADIF | stationslogs die QSO's van WSJT-X ontvangen (bv. Log4OM op 2237), andere log-instanties | zoals het bericht «Logged ADIF» van WSJT-X |
+| ADIF | logs die een QSO in ADIF via UDP accepteren | pure ADIF-tekst |
+
+De **nominativo di stazione** (stationsroepnaam) van een route vervangt de jouwe op die route: dat dient voor een Award op HamAward, dat de roepnaam van het speciale station wil. Standaard zijn er twee routes: HamConnect/N1MM en het stationslog op 2237 (uit).
+
+> ⚠ Let op: Stuur een route niet naar dezelfde poort waarop YA-CONTEST van WSJT-X ontvangt: twee programma's op dezelfde machine kunnen niet naar dezelfde poort luisteren (behalve met multicast). Eigen QSO's van YA-CONTEST die terugkomen worden hoe dan ook genegeerd.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (standaard uit, poort 2237): de decoderingen verschijnen in Testo ricevuto (Ontvangen tekst), de QSO's die door WSJT-X worden gelogd, komen automatisch in het log («Registrato da …», Gelogd door …), met de gedecodeerde locator als de uitwisseling die niet bevat; dezelfde QSO die twee keer binnenkomt, wordt weggegooid. De modus volgt WSJT-X. Als de poort al door een ander programma wordt gebruikt (JTAlert, GridTracker, een andere logger), gebruik dan het **Indirizzo multicast** (Multicastadres) 224.0.0.1, hetzelfde in WSJT-X (Settings › Reporting › UDP Server): zo ontvangen ze allemaal.
 
@@ -986,6 +1020,24 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 | Del (in het log) | verwijdert de geselecteerde QSO |
 | Alt+H | venster met sneltoetsen (ook **Aiuto › Tasti rapidi**, Help › Sneltoetsen) |
 
+**Comandi nel campo nominativo** (Commando's in het roepnaamveld) (zoals in QARTest: intypen en bevestigen met Enter):
+
+| Commando | Effect |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | wisselt van mode |
+| BM | toont of verbergt de bandmap (= Ctrl+A) |
+| RPT / NORPT | automatische CQ aan / uit: met RPT aan, in RUN, start F1 (of Enter met leeg veld) de CQ, die zichzelf herhaalt na een pauze van 3 s vanaf het einde van het bericht; hij stopt zodra je een roepnaam typt, met Esc, met een andere macro, bij overgang naar S&P of met NORPT |
+| RPTn | zoals RPT met een pauze van n seconden (bv. RPT5), die als instelling bewaard blijft |
+| CWABBREV of CWA | afgekorte cijfers in het CW-volgnummer, elk commando gaat naar de volgende stap: geen → 0 = T → 0 = T en 9 = N |
+| NOCWABBREV of NOCWA | CW-volgnummer met cijfers (599 blijft 5NN) |
+| LEADINGZERO of LZ / NOLEADINGZERO of NOLZ | CW-volgnummer met of zonder voorloopnullen (001 / 1) |
+| IMPORTCAB | importeert een Cabrillo- of ADIF-log |
+| RUN / MULT | multi-operator: deze pc is RUN (TX1) of MULT (TX2) |
+| OPON | wijzigt de huidige operator (gaat in de QSO's) |
+| CLEARLOG | wist alle QSO's van het log, nadat je CANCELLA hebt getypt ter bevestiging |
+| SAVELOGX | kopie van het log in de hoofdmap van station X (alleen Windows), bv. SAVELOGE |
+| een getal | QSY: frequentie in kHz (of alleen de kHz binnen de huidige band) |
+
 | Muis | Waar | Wat het doet |
 |---|---|---|
 | klik / rechtsklik | modusknop | volgende modus / alle modi |
@@ -1066,7 +1118,58 @@ YA-CONTEST is vrije software: GNU General Public License v3.0 of later (bestand 
 | Interface | Avalonia (MIT); lettertypen Inter en Roboto Mono (SIL Open Font License) |
 | Ideeën voor RTTY | MMTTY (AFC, ATC, waterval), 2Tone van G3YYD (raised cosine, mute van één toon, Repeat Match) |
 | Spraakberichten | zoals WavPTT |
+| VHF-module | ON4KST-chat en aircraft scatter uit NBMODES-IC8TEM (GPL-3, IC8TEM); formaat van het ON4KST-protocol uit KST4Contest van DO5AMF (GPL-3); UDP-formaat van AirScout van DL2ALF; terrein Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspiratie | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Contestregels | uit de officiële reglementen van de organisatoren |
 
 **Aiuto › Informazioni e crediti** (Help › Info en credits) toont versie en credits in het programma.
+
+## 20. VHF-module: ON4KST-chat en aircraft scatter
+
+De VHF-module is een tweede programma, **YA-CONTEST-VHF**, bedoeld voor een tweede scherm tijdens VHF/UHF-contests. Hij wordt samen met YA-CONTEST geïnstalleerd (in het Startmenu: «YA-CONTEST VHF») maar start alleen als YA-CONTEST al draait: anders volgt een waarschuwing en sluit hij. Zo blijft het hoofdprogramma licht.
+
+> ℹ Opmerking: De verbinding tussen de twee programma's is lokaal (127.0.0.1, poort 12071). Ze wordt ingeschakeld in **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Instellingen › Netwerk en cluster… › Verbinding VHF-module) (standaard aan).
+
+### Wat hij van YA-CONTEST overneemt
+
+- je roepnaam en je locator, de contest en zijn banden;
+- het log: wie je al gewerkt hebt en op welke banden;
+- de band van de radio;
+- de roepnaam die je in het veld typt: staat hij in de chat, dan wordt hij het gekozen station.
+
+Vanuit de module kun je de gekozen roepnaam naar YA-CONTEST sturen (**Metti nel campo** (In het veld zetten), of dubbelklik op de gebruiker) en de rotor naar hem laten draaien (**Gira il rotore** (Rotor draaien)).
+
+### ON4KST-chat
+
+Je hebt een account op on4kst.org nodig (roepnaam en wachtwoord). Vul ze in bij de **Impostazioni…** (Instellingen…) van de module; het wachtwoord gaat onversleuteld over de lijn, gebruik er dus een alleen voor de chat. De kamer wordt vanzelf gekozen op basis van de band (50/70 MHz, 144/432 MHz, microgolven…) of met de hand.
+
+- Links de berichten: in oranje die voor jou, in geel die van het gekozen station, in grijs die van jezelf.
+- Rechts de gebruikers met locator, IARU-afstand in km, azimut, volgend aircraft-scattervenster (✈) en al gewerkte banden. In **groen** wie op de huidige band nog gewerkt moet worden, in **grijs** wie al gewerkt is; cursief wie afwezig is. **Nascondi già collegati** (Al gewerkte verbergen) haalt ze uit de lijst.
+- **Enter** verstuurt het bericht; met **Diretto alla stazione scelta** (Rechtstreeks aan het gekozen station) wordt het een «/cq ROEPNAAM …» alleen voor dat station.
+
+> ⚠ Let op: De module schrijft nooit uit zichzelf in de chat: elk bericht komt van jou.
+
+### Aircraft scatter
+
+Na het kiezen van een station zoekt de module de vliegtuigen die in de komende 15 minuten boven de radiohorizon van beide stations langs het pad vliegen (corridor van 25 km). Voor elk toont hij begin, duur, vlucht, vliegniveau, afstand tot het pad en de elevatie gezien vanaf jou en vanaf de DX. In paars de vensters die nu open zijn, in rood die binnen 3 minuten opengaan. **Testo AS in chat** (AS-tekst in de chat) maakt een bericht met het volgende venster klaar, om na te lezen en te versturen.
+
+De bronnen van de vliegtuigen, in deze volgorde geprobeerd:
+
+| Bron | Wat nodig is |
+|---|---|
+| VRS-server (Virtual Radar Server) | adres, gebruiker en wachtwoord; **Importa il file .feed di AirScout** (.feed-bestand van AirScout importeren) leest ze uit het bestand dat je al met AirScout gebruikt |
+| airplanes.live | een API-sleutel (de abonnementen zijn tegenwoordig betaald) |
+| adsb.fi | niets: open data, alleen voor persoonlijk gebruik |
+| OpenSky | client_id en client_secret van je account; de verzoeken verbruiken dagelijkse credits |
+
+De inloggegevens blijven in het bestand `modulo-vhf.json` van je profiel, op deze computer: ze komen niet in logs of in diagnosebestanden terecht.
+
+### AirScout
+
+Als je AirScout van DL2ALF gebruikt, schakel dan de server ervan in bij de opties van AirScout (UDP, poort 9872): de module vraagt het pad naar het gekozen station op en toont de dichtstbijzijnde vliegtuigen met hun «potentieel» (100 = nu bruikbaar, 50 = kan het worden). **Mostra in AirScout** (Tonen in AirScout) opent het pad op de kaart ervan. Als AirScout 30 seconden niet antwoordt, gebruikt de module de interne berekening.
+
+### Terrein (Copernicus)
+
+Zonder AirScout kan de module ook het optische zicht over het terrein controleren, dat van jou en van de DX naar het vliegtuig, met het digitale model Copernicus (GLO-90, ongeveer 90 m; GLO-30 op verzoek). De tegels worden alleen gedownload als je **Scarica il terreno Copernicus** (Copernicus-terrein downloaden) inschakelt, en alleen langs het pad; ze blijven in de map `dem` van het profiel. In de **Impostazioni…** (Instellingen…) kies je ook de hoogte van je antenne en de k-factor (standaard 4/3).
+
+> ℹ Opmerking: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

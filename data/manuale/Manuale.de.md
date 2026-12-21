@@ -245,7 +245,7 @@ Die Kategorie dient auch dem Multi-Operator-Betrieb zur Wahl der Senderegeln (Ka
 Geben Sie das Rufzeichen ein: Alles wird automatisch in Großbuchstaben umgewandelt. Ab 3 Zeichen erscheinen unter den Feldern drei Zeilen:
 
 1. Land, Kontinent, CQ-Zone, Entfernung in km und Azimut;
-2. **DOPPIO su questa banda** (DOPPEL auf diesem Band) (grau) oder **Nuovo moltiplicatore: …** (Neuer Multiplikator: …) (gelb) oder **Nuovo · n punti** (Neu · n Punkte);
+2. **DOPPIO su questa banda** (DOPPEL auf diesem Band) (grau) oder **Nuovo moltiplicatore: …** (Neuer Multiplikator: …) oder **Nuovo · n punti** (Neu · n Punkte). Das Rufzeichen wird wie in N1MM eingefärbt: **grün**, wenn es mindestens zwei verschiedene Multiplikatoren wert ist (z. B. CQ-Zone und Land), **rot**, wenn es einen wert ist, durchgestrichen, wenn es ein Doppel ist;
 3. bei aktivem QRZ.com Name, Ort, Locator, QSL-Manager und LoTW (Kapitel 13).
 
 Die Felder des Austauschs ändern sich je nach Contest und, falls die Ausschreibung es vorsieht, je nach Rufzeichen (z. B. W/VE oder DX). Das RST-Feld wird automatisch mit 599 (59 in Fonie) ausgefüllt. Die Felder für CQ- und ITU-Zone werden aus der cty.dat gefüllt; korrigieren Sie die Zone, bleibt Ihr Wert erhalten. Die Call History füllt leere Felder mit dem bereits bekannten Austausch.
@@ -704,6 +704,28 @@ Der Status erscheint in der unteren Leiste: OPER/STBY/TX, Band, Leistung, SWR, T
 
 > ⚠ Achtung: Die Endstufenprotokolle wurden mit Simulatoren getestet, die nach den offiziellen Dokumenten gebaut wurden, nicht an einer echten Endstufe. Details in `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Bänder des Verstärkers
+
+Der Verstärker arbeitet nur auf den **zugelassenen** Bändern: denen, die das Modell abdeckt, abzüglich derer, die Sie unter **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Einstellungen › Funkgerät, Keyer und Audio… › Verstärker › Für die PA ausgeschlossene Bänder) ausschließen (zum Beispiel 6 m ohne Antenne, oder 60 m, wenn Sie die PA dort nicht wollen: beim Italab laufen die 60 m über das 40-m-Filter, und das ist Ihre Entscheidung).
+
+| Modell | Abgedeckte Bänder |
+|---|---|
+| ACOM S-Serie, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, einschließlich 60 m |
+| ACOM 2000A | 160–10 m, ohne 60 und 6 m |
+| PowerGenius XL | 160–6 m, ohne 60 m |
+
+Geht das Funkgerät auf ein nicht zugelassenes Band, gilt die Einstellung **Fuori dalle bande ammesse** (Außerhalb der zugelassenen Bänder):
+
+- **STBY automatico** (Automatisches STBY) (Standard): die PA geht auf STBY und es wird ohne sie gesendet; kein Bandbefehl für dieses Band. Vor jeder Aussendung des Programms (CW, RTTY, Sprache, CW-Tastatur) wartet das Programm, bis die PA das STBY bestätigt: bestätigt sie es nicht innerhalb einer Sekunde, wird nicht gesendet.
+- **Blocca la trasmissione del programma** (Senden des Programms sperren): kein PTT, bis Sie wieder auf einem zugelassenen Band sind.
+- **Solo avviso** (Nur Hinweis).
+
+Mit **Rimetti OPER** (OPER wiederherstellen) geht die PA bei der Rückkehr auf ein zugelassenes Band von selbst wieder auf OPER, aber nur, wenn das STBY vom Programm gesetzt wurde, ohne Alarme und nachdem die PA das richtige Band bestätigt hat. Niemals Band-, STBY- oder OPER-Befehle während des Sendens.
+
+Die Bänder des Contests **sperren** den Verstärker **nie**: außerhalb des Contests wird auch für Diplome gearbeitet, einschließlich WARC und 60 m. Mit **Avvisa quando la banda non è del contest aperto** (Hinweis, wenn das Band nicht zum geöffneten Contest gehört) erscheint nur ein Hinweis.
+
+> ⚠ Achtung: Das Programm kontrolliert nur die Aussendungen, die über es laufen. Fußschalter-PTT, VOX oder eine am Funkgerät angeschlossene Taste sowie Verstärker, die dem Funkgerät selbst folgen (CAT, BCD, Flex), entziehen sich der Kontrolle: das Programm kann die PA nur auf STBY setzen. Für eine sichere Sperre braucht es Hardware (zum Beispiel die INHIBIT-Leitung von KPA500 und KPA1500).
+
 ### Rotoren
 
 | Typ | Verbindung |
@@ -787,7 +809,19 @@ Alles in **Impostazioni › Rete…** (Einstellungen › Netzwerk…); mit OK st
 
 ### Andere Programme (UDP)
 
-**Messaggi UDP come N1MM** (UDP-Meldungen wie N1MM) (standardmäßig ein, an 127.0.0.1:12060): contactinfo bei jedem QSO, RadioInfo jede Sekunde, Spots. Sie dienen Programmen wie HamContestMap, Rotoren und Statistiken.
+**Messaggi UDP come N1MM** (UDP-Meldungen wie N1MM) (an 127.0.0.1:12060): RadioInfo jede Sekunde und Spots, für Programme wie HamContestMap, Rotoren und Statistiken. Die QSOs gehen über die Sendewege hinaus.
+
+**Vie d'invio dei QSO** (Sendewege der QSOs): jedes geloggte QSO geht auf allen eingeschalteten Wegen hinaus, beliebig vielen, jeder mit eigenem Format, eigener Adresse und eigenem Port (mehrere Ziele mit «;»):
+
+| Format | Für | Hinweise |
+|---|---|---|
+| N1MM (XML) | HamConnect von HamAward (127.0.0.1:12060), N1MM und Programme, die es lesen | auch Korrekturen und Löschungen von QSOs |
+| WSJT-X ADIF | Stationslogs, die QSOs von WSJT-X empfangen (z. B. Log4OM auf 2237), andere Log-Instanzen | wie die Meldung «Logged ADIF» von WSJT-X |
+| ADIF | Logs, die ein QSO in ADIF per UDP annehmen | reiner ADIF-Text |
+
+Das **nominativo di stazione** (Stationsrufzeichen) eines Wegs ersetzt auf diesem Weg Ihr eigenes: das dient für ein Award auf HamAward, das das Rufzeichen der Sonderstation verlangt. Standardmäßig gibt es zwei Wege: HamConnect/N1MM und das Stationslog auf 2237 (aus).
+
+> ⚠ Achtung: Schicken Sie keinen Weg an denselben Port, auf dem YA-CONTEST von WSJT-X empfängt: zwei Programme auf demselben Rechner können nicht denselben Port abhören (außer mit Multicast). Eigene QSOs von YA-CONTEST, die zurückkommen, werden ohnehin ignoriert.
 
 **WSJT-X / JTDX / MSHV / NBMODES** (standardmäßig aus, Port 2237): Die Dekodierungen erscheinen im Testo ricevuto (Empfangener Text), die von WSJT-X geloggten QSOs kommen automatisch ins Log («Registrato da …» (Geloggt von …)), mit dem dekodierten Locator, falls der Austausch ihn nicht enthält; dasselbe zweimal angekommene QSO wird verworfen. Die Betriebsart folgt WSJT-X. Ist der Port bereits von einem anderen Programm belegt (JTAlert, GridTracker, ein anderes Logprogramm), verwenden Sie die **Indirizzo multicast** (Multicast-Adresse) 224.0.0.1, dieselbe in WSJT-X (Settings › Reporting › UDP Server): So empfangen alle.
 
@@ -986,6 +1020,24 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | Entf (im Log) | löscht das ausgewählte QSO |
 | Alt+H | Fenster der Tastenkürzel (auch **Aiuto › Tasti rapidi** (Hilfe › Tastenkürzel)) |
 
+**Comandi nel campo nominativo** (Befehle im Rufzeichenfeld) (wie in QARTest: eintippen und mit Enter bestätigen):
+
+| Befehl | Wirkung |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | wechselt die Betriebsart |
+| BM | blendet die Bandmap ein oder aus (= Ctrl+A) |
+| RPT / NORPT | automatischer CQ ein / aus: mit RPT ein, im RUN, startet F1 (oder Enter bei leerem Feld) den CQ, der sich nach einer Pause von 3 s ab Ende der Meldung von selbst wiederholt; er stoppt, sobald ein Rufzeichen geschrieben wird, mit Esc, mit einem anderen Makro, beim Wechsel auf S&P oder mit NORPT |
+| RPTn | wie RPT mit einer Pause von n Sekunden (z. B. RPT5), die als Einstellung erhalten bleibt |
+| CWABBREV oder CWA | abgekürzte Ziffern in der CW-Seriennummer, jeder Befehl geht einen Schritt weiter: keine → 0 = T → 0 = T und 9 = N |
+| NOCWABBREV oder NOCWA | CW-Seriennummer mit Ziffern (599 bleibt 5NN) |
+| LEADINGZERO oder LZ / NOLEADINGZERO oder NOLZ | CW-Seriennummer mit oder ohne führende Nullen (001 / 1) |
+| IMPORTCAB | importiert ein Cabrillo- oder ADIF-Log |
+| RUN / MULT | Multi-OP: dieser PC ist RUN (TX1) oder MULT (TX2) |
+| OPON | wechselt den aktuellen Operator (wird in die QSOs eingetragen) |
+| CLEARLOG | löscht alle QSOs des Logs, nachdem zur Bestätigung CANCELLA eingegeben wurde |
+| SAVELOGX | Kopie des Logs ins Stammverzeichnis von Laufwerk X (nur Windows), z. B. SAVELOGE |
+| eine Zahl | QSY: Frequenz in kHz (oder nur die kHz innerhalb des aktuellen Bands) |
+
 | Maus | Wo | Funktion |
 |---|---|---|
 | Klick / Rechtsklick | Betriebsarttaste | nächste Betriebsart / alle Betriebsarten |
@@ -1066,7 +1118,58 @@ YA-CONTEST ist freie Software: GNU General Public License v3.0 oder später (Dat
 | Oberfläche | Avalonia (MIT); Schriften Inter und Roboto Mono (SIL Open Font License) |
 | Ideen für RTTY | MMTTY (AFC, ATC, Wasserfall), 2Tone von G3YYD (Raised Cosine, Stummschalten eines Tons, Repeat Match) |
 | Sprachnachrichten | wie WavPTT |
+| VHF-Modul | ON4KST-Chat und Aircraft Scatter aus NBMODES-IC8TEM (GPL-3, IC8TEM); Format des ON4KST-Protokolls aus KST4Contest von DO5AMF (GPL-3); UDP-Format von AirScout von DL2ALF; Gelände Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspiration | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Contest-Regeln | aus den offiziellen Ausschreibungen der Veranstalter |
 
 **Aiuto › Informazioni e crediti** (Hilfe › Info und Danksagungen) zeigt Version und Danksagungen im Programm.
+
+## 20. VHF-Modul: ON4KST-Chat und Aircraft Scatter
+
+Das VHF-Modul ist ein zweites Programm, **YA-CONTEST-VHF**, gedacht für einen zweiten Bildschirm bei VHF/UHF-Contesten. Es wird zusammen mit YA-CONTEST installiert (im Startmenü: «YA-CONTEST VHF»), startet aber nur, wenn YA-CONTEST bereits läuft: sonst erscheint ein Hinweis und es schließt sich. So bleibt das Hauptprogramm schlank.
+
+> ℹ Hinweis: Die Verbindung zwischen den beiden Programmen ist lokal (127.0.0.1, Port 12071). Sie wird eingeschaltet unter **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Einstellungen › Netzwerk und Cluster… › Verbindung zum VHF-Modul) (standardmäßig an).
+
+### Was es von YA-CONTEST übernimmt
+
+- Ihr Rufzeichen und Ihren Locator, den Contest und seine Bänder;
+- das Log: wen Sie schon gearbeitet haben und auf welchen Bändern;
+- das Band des Funkgeräts;
+- das Rufzeichen, das Sie gerade im Feld schreiben: ist es im Chat, wird es zur gewählten Station.
+
+Aus dem Modul können Sie das gewählte Rufzeichen an YA-CONTEST schicken (**Metti nel campo** (Ins Feld setzen) oder Doppelklick auf den Benutzer) und den Rotor auf ihn drehen (**Gira il rotore** (Rotor drehen)).
+
+### ON4KST-Chat
+
+Nötig ist ein Konto auf on4kst.org (Rufzeichen und Passwort). Tragen Sie sie in den **Impostazioni…** (Einstellungen…) des Moduls ein; das Passwort wird im Klartext übertragen, verwenden Sie also eines nur für den Chat. Der Raum wird anhand des Bands automatisch gewählt (50/70 MHz, 144/432 MHz, Mikrowellen…) oder von Hand.
+
+- Links die Nachrichten: orange die an Sie, gelb die der gewählten Station, grau Ihre eigenen.
+- Rechts die Benutzer mit Locator, IARU-Entfernung in km, Azimut, nächstem Aircraft-Scatter-Fenster (✈) und bereits gearbeiteten Bändern. **Grün**, wer auf dem aktuellen Band noch zu arbeiten ist, **grau**, wer schon gearbeitet ist; kursiv, wer abwesend ist. **Nascondi già collegati** (Bereits gearbeitete ausblenden) nimmt sie aus der Liste.
+- **Enter** sendet die Nachricht; mit **Diretto alla stazione scelta** (An die gewählte Station) wird daraus ein «/cq RUFZEICHEN …» nur für sie.
+
+> ⚠ Achtung: Das Modul schreibt nie von selbst in den Chat: jede Nachricht geht von Ihnen aus.
+
+### Aircraft Scatter
+
+Ist eine Station gewählt, sucht das Modul die Flugzeuge, die in den nächsten 15 Minuten über dem Funkhorizont beider Stationen nahe am Pfad vorbeifliegen (Korridor von 25 km). Für jedes zeigt es Beginn, Dauer, Flug, Flugfläche, Abstand vom Pfad und die Elevation von Ihnen und vom DX aus gesehen. Violett die jetzt offenen Fenster, rot die, die sich innerhalb von 3 Minuten öffnen. **Testo AS in chat** (AS-Text in den Chat) bereitet eine Nachricht mit dem nächsten Fenster vor, zum Durchlesen und Absenden.
+
+Die Quellen für die Flugzeuge, in dieser Reihenfolge versucht:
+
+| Quelle | Was nötig ist |
+|---|---|
+| VRS-Server (Virtual Radar Server) | Adresse, Benutzer und Passwort; **Importa il file .feed di AirScout** (.feed-Datei von AirScout importieren) liest sie aus der Datei, die Sie schon mit AirScout verwenden |
+| airplanes.live | ein API-Schlüssel (die Tarife sind heute kostenpflichtig) |
+| adsb.fi | nichts: offene Daten, nur für den persönlichen Gebrauch |
+| OpenSky | client_id und client_secret Ihres Kontos; die Abfragen verbrauchen Tagesguthaben |
+
+Die Zugangsdaten bleiben in der Datei `modulo-vhf.json` Ihres Profils, auf diesem Computer: sie landen weder in Logs noch in Diagnosedateien.
+
+### AirScout
+
+Wenn Sie AirScout von DL2ALF verwenden, schalten Sie dessen Server in den Optionen von AirScout ein (UDP, Port 9872): das Modul fragt ihn nach dem Pfad zur gewählten Station und zeigt die nächsten Flugzeuge mit ihrem «Potenzial» (100 = jetzt nutzbar, 50 = kann es werden). **Mostra in AirScout** (In AirScout zeigen) öffnet den Pfad auf seiner Karte. Antwortet AirScout 30 Sekunden lang nicht, verwendet das Modul die interne Berechnung.
+
+### Gelände (Copernicus)
+
+Ohne AirScout kann das Modul auch die Sichtverbindung über das Gelände prüfen, Ihre und die des DX zum Flugzeug, mit dem digitalen Modell Copernicus (GLO-90, etwa 90 m; GLO-30 auf Wunsch). Die Kacheln werden nur heruntergeladen, wenn Sie **Scarica il terreno Copernicus** (Copernicus-Gelände herunterladen) einschalten, und nur entlang des Pfads; sie bleiben im Ordner `dem` des Profils. In den **Impostazioni…** (Einstellungen…) wählen Sie auch die Höhe Ihrer Antenne und den k-Faktor (standardmäßig 4/3).
+
+> ℹ Hinweis: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

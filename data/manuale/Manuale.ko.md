@@ -245,7 +245,7 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 콜사인을 입력합니다. 모두 자동으로 대문자가 됩니다. 3글자부터 입력란 아래에 세 줄이 나타납니다:
 
 1. 엔티티, 대륙, CQ 존, 거리(km)와 방위각.
-2. **DOPPIO su questa banda**(이 밴드에서 중복, 회색), 또는 **Nuovo moltiplicatore: …**(새 멀티플라이어, 노란색), 또는 **Nuovo · n punti**(신규 · n점).
+2. **DOPPIO su questa banda**(이 밴드에서 중복, 회색), 또는 **Nuovo moltiplicatore: …**(새 멀티플라이어), 또는 **Nuovo · n punti**(신규 · n점). 콜사인은 N1MM처럼 색이 붙습니다: 서로 다른 멀티플라이어를 2개 이상 주면(예: CQ 존과 엔티티) **초록**, 1개면 **빨강**, 중복이면 취소선.
 3. QRZ.com이 켜져 있으면 이름, 도시, 로케이터, QSL 매니저, LoTW(13장).
 
 교환 정보 입력란은 콘테스트에 따라, 그리고 규정에 있으면 콜사인(예: W/VE 또는 DX)에 따라 바뀝니다. RST 입력란은 자동으로 599(음성에서는 59)가 채워집니다. CQ 존과 ITU 존 입력란은 cty.dat에서 채워지며, 존을 고치면 고친 값이 유지됩니다. 콜 히스토리는 빈 입력란을 이미 알려진 교환 정보로 채웁니다.
@@ -704,6 +704,28 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 > ⚠ 주의: 앰프 프로토콜은 공식 문서를 바탕으로 만든 시뮬레이터로 시험했으며 실제 앰프로는 시험하지 않았습니다. 자세한 내용은 `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`에 있습니다.
 
+#### 앰프의 밴드
+
+앰프는 **허용된** 밴드에서만 동작합니다: 모델이 지원하는 밴드에서 **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli**(설정 › 무선기, 키어, 오디오… › 앰프 › 앰프에서 제외할 밴드)에서 제외한 밴드를 뺀 것입니다(예: 안테나가 없는 6 m, 또는 거기서 앰프를 쓰고 싶지 않은 60 m. Italab에서는 60 m가 40 m 필터를 지나므로 판단은 사용자에게 맡깁니다).
+
+| 모델 | 지원 밴드 |
+|---|---|
+| ACOM S 시리즈, KPA500, KPA1500, SPE Expert, Italab | 160–6 m(60 m 포함) |
+| ACOM 2000A | 160–10 m(60 m와 6 m 제외) |
+| PowerGenius XL | 160–6 m(60 m 제외) |
+
+무선기가 허용되지 않은 밴드로 가면 **Fuori dalle bande ammesse**(허용 밴드 밖) 설정에 따릅니다:
+
+- **STBY automatico**(자동 STBY)(기본): 앰프는 STBY가 되고 앰프 없이 송신합니다. 그 밴드로 밴드 명령을 보내지 않습니다. 프로그램의 각 송신(CW, RTTY, 음성, CW 키보드) 전에 프로그램은 앰프가 STBY를 확인할 때까지 기다립니다. 1초 안에 확인하지 않으면 송신하지 않습니다.
+- **Blocca la trasmissione del programma**(프로그램 송신 차단): 허용된 밴드로 돌아갈 때까지 PTT가 없습니다.
+- **Solo avviso**(경고만).
+
+**Rimetti OPER**(OPER 복귀)를 켜면 허용된 밴드로 돌아왔을 때 앰프가 스스로 OPER로 돌아갑니다. 단, STBY를 프로그램이 넣었고, 경보가 없으며, 앰프가 올바른 밴드를 확인한 뒤일 때만입니다. 송신 중에는 밴드, STBY, OPER 명령을 절대 보내지 않습니다.
+
+콘테스트 밴드는 앰프를 **절대 막지 않습니다**: 콘테스트 밖에서도 어워드를 위해 운용하며, WARC와 60 m도 포함됩니다. **Avvisa quando la banda non è del contest aperto**(열린 콘테스트의 밴드가 아니면 경고)를 켜면 경고만 나옵니다.
+
+> ⚠ 주의: 프로그램은 자신을 거치는 송신만 제어합니다. 풋 스위치 PTT, VOX, 무선기에 연결된 키, 그리고 무선기를 스스로 따라가는 앰프(CAT, BCD, Flex)는 제어 밖에 있습니다: 프로그램은 앰프를 STBY로 둘 수만 있습니다. 확실히 막으려면 하드웨어가 필요합니다(예: KPA500과 KPA1500의 INHIBIT 라인).
+
 ### 로테이터
 
 | 종류 | 연결 |
@@ -787,7 +809,19 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 ### 다른 프로그램(UDP)
 
-**Messaggi UDP come N1MM**(N1MM 방식 UDP 메시지, 기본 켜짐, 127.0.0.1:12060으로): QSO마다 contactinfo, 매초 RadioInfo, 스팟. HamContestMap, 로테이터, 통계 프로그램 등에서 씁니다.
+**Messaggi UDP come N1MM**(N1MM 방식 UDP 메시지)(127.0.0.1:12060으로): 매초 RadioInfo와 스팟. HamContestMap, 로테이터, 통계 같은 프로그램용입니다. QSO는 전송 경로로 나갑니다.
+
+**Vie d'invio dei QSO**(QSO 전송 경로): 기록한 QSO는 켜져 있는 모든 경로로 나갑니다. 경로는 원하는 만큼 만들 수 있고, 각각 형식, 주소, 포트가 있습니다(목적지가 여럿이면 «;»로 구분):
+
+| 형식 | 대상 | 비고 |
+|---|---|---|
+| N1MM (XML) | HamAward의 HamConnect(127.0.0.1:12060), N1MM 및 이를 읽는 프로그램 | QSO 수정과 삭제도 보냄 |
+| WSJT-X ADIF | WSJT-X에서 QSO를 받는 국 로그(예: 2237의 Log4OM), 다른 로그 인스턴스 | WSJT-X의 «Logged ADIF» 메시지와 같음 |
+| ADIF | UDP로 ADIF QSO를 받는 로그 | 순수 ADIF 텍스트 |
+
+경로의 **nominativo di stazione**(국 콜사인)는 그 경로에서 내 콜사인 대신 쓰입니다: 특별국의 콜사인을 요구하는 HamAward의 Award용입니다. 기본으로 경로가 두 개 있습니다: HamConnect/N1MM과 2237의 국 로그(꺼짐).
+
+> ⚠ 주의: YA-CONTEST가 WSJT-X에서 받는 것과 같은 포트로 경로를 보내지 마세요: 같은 컴퓨터의 두 프로그램은 같은 포트를 들을 수 없습니다(멀티캐스트 제외). 되돌아온 YA-CONTEST 자신의 QSO는 어쨌든 무시됩니다.
 
 **WSJT-X / JTDX / MSHV / NBMODES**(기본 꺼짐, 포트 2237): 디코딩 결과가 수신 텍스트에 나오고, WSJT-X가 기록한 QSO가 자동으로 로그에 들어갑니다(«Registrato da …» = …가 기록). 교환 정보에 로케이터가 없으면 디코딩한 로케이터를 씁니다. 같은 QSO가 두 번 오면 버립니다. 모드는 WSJT-X를 따릅니다. 포트를 다른 프로그램(JTAlert, GridTracker, 다른 로거)이 이미 쓰고 있으면 **Indirizzo multicast**(멀티캐스트 주소) 224.0.0.1을 쓰고, WSJT-X에도 같게 설정합니다(Settings › Reporting › UDP Server). 그러면 모두 받을 수 있습니다.
 
@@ -986,6 +1020,24 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 | Del(로그에서) | 선택한 QSO 삭제 |
 | Alt+H | 단축키 창(**Aiuto › Tasti rapidi** = 도움말 › 단축키 에서도) |
 
+**Comandi nel campo nominativo**(콜사인 입력란 명령)(QARTest와 같음: 입력하고 Enter로 확정):
+
+| 명령 | 효과 |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | 모드 변경 |
+| BM | 밴드맵 표시/숨기기(= Ctrl+A) |
+| RPT / NORPT | 자동 CQ 켜기/끄기: RPT가 켜져 있으면 RUN에서 F1(또는 빈 입력란에서 Enter)이 CQ를 시작하고, 메시지가 끝난 뒤 3 s 쉬고 저절로 반복합니다. 콜사인을 입력하거나, Esc, 다른 매크로, S&P로 전환, NORPT로 멈춥니다 |
+| RPTn | RPT와 같되 간격이 n초(예: RPT5)이며, 설정으로 남습니다 |
+| CWABBREV 또는 CWA | CW 일련번호의 약식 숫자, 명령할 때마다 다음 단계로: 없음 → 0 = T → 0 = T와 9 = N |
+| NOCWABBREV 또는 NOCWA | CW 일련번호를 숫자로(599는 5NN 그대로) |
+| LEADINGZERO 또는 LZ / NOLEADINGZERO 또는 NOLZ | CW 일련번호 앞자리 0 있음/없음(001 / 1) |
+| IMPORTCAB | Cabrillo 또는 ADIF 로그 가져오기 |
+| RUN / MULT | 멀티 오퍼레이터: 이 PC는 RUN(TX1) 또는 MULT(TX2) |
+| OPON | 현재 오퍼레이터 변경(QSO에 기록됨) |
+| CLEARLOG | 확인을 위해 CANCELLA를 입력한 뒤 로그의 모든 QSO 삭제 |
+| SAVELOGX | 드라이브 X의 루트에 로그 사본(Windows만), 예: SAVELOGE |
+| 숫자 | QSY: kHz 단위 주파수(또는 현재 밴드 안의 kHz만) |
+
 | 마우스 | 위치 | 기능 |
 |---|---|---|
 | 클릭 / 오른쪽 클릭 | 모드 버튼 | 다음 모드 / 모든 모드 |
@@ -1066,7 +1118,58 @@ YA-CONTEST는 자유 소프트웨어입니다: GNU General Public License v3.0 �
 | 인터페이스 | Avalonia(MIT). 글꼴 Inter와 Roboto Mono(SIL Open Font License) |
 | RTTY 아이디어 | MMTTY(AFC, ATC, 워터폴), G3YYD의 2Tone(레이즈드 코사인, 한쪽 톤 뮤트, Repeat Match) |
 | 음성 메시지 | WavPTT 방식 |
+| VHF 모듈 | ON4KST 채팅과 aircraft scatter는 NBMODES-IC8TEM에서(GPL-3, IC8TEM); ON4KST 프로토콜 형식은 DO5AMF의 KST4Contest에서(GPL-3); AirScout의 UDP 형식은 DL2ALF; 지형 Copernicus DEM(DLR, Airbus, EU/ESA) |
 | 참고한 프로그램 | QARTest(IK3QAR), N1MM Logger+, CT(K1EA) |
 | 콘테스트 규칙 | 주최 측 공식 규정에서 |
 
 **Aiuto › Informazioni e crediti**(도움말 › 정보와 크레딧)는 프로그램 안에서 버전과 크레딧을 보여 줍니다.
+
+## 20. VHF 모듈: ON4KST 채팅과 aircraft scatter
+
+VHF 모듈은 두 번째 프로그램 **YA-CONTEST-VHF**로, VHF/UHF 콘테스트 중 두 번째 화면에서 쓰기 위한 것입니다. YA-CONTEST와 함께 설치되지만(시작 메뉴: «YA-CONTEST VHF»), YA-CONTEST가 이미 실행 중일 때만 시작됩니다. 그렇지 않으면 경고를 내고 닫힙니다. 이렇게 해서 주 프로그램을 가볍게 유지합니다.
+
+> ℹ 참고: 두 프로그램의 연결은 로컬입니다(127.0.0.1, 포트 12071). **Impostazioni › Rete e cluster… › Collegamento modulo VHF**(설정 › 네트워크와 클러스터… › VHF 모듈 연결)에서 켭니다(기본으로 켜짐).
+
+### YA-CONTEST에서 가져오는 것
+
+- 내 콜사인과 로케이터, 콘테스트와 그 밴드;
+- 로그: 이미 교신한 국과 그 밴드;
+- 무선기의 밴드;
+- 입력란에 쓰고 있는 콜사인: 채팅에 있으면 그 국이 선택국이 됩니다.
+
+모듈에서 선택한 콜사인을 YA-CONTEST로 보낼 수 있고(**Metti nel campo**(입력란에 넣기), 또는 사용자 더블 클릭) 로테이터를 그쪽으로 돌릴 수 있습니다(**Gira il rotore**(로테이터 돌리기)).
+
+### ON4KST 채팅
+
+on4kst.org 계정(콜사인과 비밀번호)이 필요합니다. 모듈의 **Impostazioni…**(설정…)에 입력하세요. 비밀번호는 암호화 없이 전송되므로 채팅 전용 비밀번호를 쓰세요. 방은 밴드에 따라 자동으로 고르거나(50/70 MHz, 144/432 MHz, 마이크로파…) 직접 고릅니다.
+
+- 왼쪽은 메시지: 나에게 온 것은 주황, 선택국의 것은 노랑, 내 것은 회색.
+- 오른쪽은 사용자 목록: 로케이터, IARU 거리(km), 방위, 다음 aircraft scatter 창(✈), 이미 교신한 밴드. 현재 밴드에서 아직 교신하지 않은 국은 **초록**, 교신한 국은 **회색**, 자리에 없는 국은 기울임꼴. **Nascondi già collegati**(교신한 국 숨기기)로 목록에서 뺍니다.
+- **Enter**로 메시지를 보냅니다. **Diretto alla stazione scelta**(선택국에 직접)를 켜면 그 국에게만 가는 «/cq 콜사인 …»이 됩니다.
+
+> ⚠ 주의: 모듈은 스스로 채팅에 쓰지 않습니다: 모든 메시지는 사용자가 보냅니다.
+
+### Aircraft scatter
+
+국을 선택하면 모듈은 앞으로 15분 동안 두 국의 전파 수평선 위를, 경로 가까이(폭 25 km의 회랑)로 지나갈 항공기를 찾습니다. 각 항공기마다 시작, 지속 시간, 편명, 비행 고도, 경로로부터의 거리, 나와 DX에서 본 앙각을 보여 줍니다. 지금 열려 있는 창은 보라, 3분 안에 열리는 창은 빨강입니다. **Testo AS in chat**(AS 텍스트를 채팅으로)은 다음 창을 담은 메시지를 준비합니다. 다시 읽고 보내세요.
+
+항공기 데이터의 출처, 이 순서로 시도합니다:
+
+| 출처 | 필요한 것 |
+|---|---|
+| VRS 서버(Virtual Radar Server) | 주소, 사용자, 비밀번호. **Importa il file .feed di AirScout**(AirScout .feed 파일 가져오기)로 AirScout에서 이미 쓰는 파일에서 읽어 옵니다 |
+| airplanes.live | API 키(현재는 유료 요금제) |
+| adsb.fi | 필요 없음: 공개 데이터, 개인 용도만 |
+| OpenSky | 계정의 client_id와 client_secret. 요청은 하루 크레딧을 소모합니다 |
+
+인증 정보는 이 컴퓨터의 프로필에 있는 파일 `modulo-vhf.json`에 남습니다: 로그나 진단 파일에는 들어가지 않습니다.
+
+### AirScout
+
+DL2ALF의 AirScout를 쓴다면 AirScout 옵션에서 그 서버를 켜세요(UDP, 포트 9872): 모듈은 선택국까지의 경로를 AirScout에 묻고, 가까운 항공기를 그 «잠재력»(100 = 지금 쓸 만함, 50 = 쓸 만해질 수 있음)과 함께 보여 줍니다. **Mostra in AirScout**(AirScout에서 보기)는 그 지도에 경로를 엽니다. AirScout가 30초 동안 응답하지 않으면 모듈은 내부 계산을 씁니다.
+
+### 지형(Copernicus)
+
+AirScout가 없어도 모듈은 Copernicus 디지털 모델(GLO-90, 약 90 m; 요청 시 GLO-30)로 나와 DX에서 항공기까지 지형 너머의 가시선을 확인할 수 있습니다. 타일은 **Scarica il terreno Copernicus**(Copernicus 지형 내려받기)를 켰을 때만, 경로를 따라서만 내려받으며, 프로필의 `dem` 폴더에 남습니다. **Impostazioni…**(설정…)에서 내 안테나 높이와 k 계수(기본 4/3)도 정합니다.
+
+> ℹ 참고: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

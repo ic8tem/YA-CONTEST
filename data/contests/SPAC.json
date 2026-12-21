@@ -1,0 +1,229 @@
+{
+ "id": "SPAC",
+ "name": "SPAC – SP Activity Contest (PK-UKF, Polonia) 50 MHz–24 GHz",
+ "cabrillo": "SPAC",
+ "sponsor": "PK-UKF (Polski Klub UKF)",
+ "rulesUrl": "http://spac.pk-ukf.pl/docs/SPAC_pl_2018.pdf",
+ "rulesVersion": "Regulamin SPAC (PL) e SPAC Rules – Open Class (EN), «Zaktualizowano / Updated 2018.08.27», ancora quelli pubblicati sul robot http://spac.pk-ukf.pl nel dicembre 2026 (nessuna versione 2026/2027) · verificato il 2026-12-21",
+ "when": "ogni mese, 19:00–23:00 ora polacca (18:00–22:00 UTC da novembre a marzo, 17:00–21:00 UTC da aprile a ottobre): 144 MHz 1° martedì, 432 MHz 2° martedì, 1,3 GHz 3° martedì, microonde (2,3 GHz e oltre) 4° martedì, 50 MHz 2° giovedì, 70 MHz 3° giovedì. 2027 (calcolate dalla regola; coincidono con il calendario PK-UKF 2027 v1.02 tranne gennaio, dove il calendario mette 50 MHz il 7/1 e 70 MHz il 14/1): 144 MHz 5/1, 2/2, 2/3, 6/4, 4/5, 1/6, 6/7, 3/8, 7/9, 5/10, 2/11, 7/12; 432 MHz 12/1, 9/2, 9/3, 13/4, 11/5, 8/6, 13/7, 10/8, 14/9, 12/10, 9/11, 14/12; 1,3 GHz 19/1, 16/2, 16/3, 20/4, 18/5, 15/6, 20/7, 17/8, 21/9, 19/10, 16/11, 21/12; microonde 26/1, 23/2, 23/3, 27/4, 25/5, 22/6, 27/7, 24/8, 28/9, 26/10, 23/11, 28/12; 50 MHz 14/1, 11/2, 11/3, 8/4, 13/5, 10/6, 8/7, 12/8, 9/9, 14/10, 11/11, 9/12; 70 MHz 21/1, 18/2, 18/3, 15/4, 20/5, 17/6, 15/7, 19/8, 16/9, 21/10, 18/11, 16/12",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SP": {
+   "countries": [
+    "SP"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "13cm": 2,
+   "9cm": 3,
+   "6cm": 4,
+   "3cm": 5,
+   "1.2cm": 6
+  }
+ },
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato WWL (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Contest mensile di attività del Polski Klub UKF, negli stessi giorni e con regole simili al NAC nordico (stesso software di robot fornito dalla SSA). Regolamento polacco per le stazioni che operano dalla Polonia, regolamento inglese «Open Class» per tutti gli altri. Orario: 19:00–23:00 ora locale polacca, cioè 18:00–22:00 UTC con l'ora solare e 17:00–21:00 UTC con l'ora legale (2027: dal 28/3 al 31/10). Bande e giorni: 144 MHz 1° martedì, 432 MHz 2° martedì, 1,3 GHz 3° martedì, 2,3 GHz e oltre 4° martedì, 50 MHz 2° giovedì, 70 MHz 3° giovedì. Sezioni: classe aperta per ogni banda 50, 70, 144, 432 MHz, 1,3 GHz e microonde (multibanda, ma un log separato per ogni banda); singolo e multi operatore nella stessa sezione; il robot classifica a parte le stazioni polacche e quelle «Open». Modi: solo CW, SSB e FM; non valgono QSO in modi digitali (MGM, WSJT…), via ripetitori attivi, satelliti o EME. Ogni stazione vale una volta per banda (anche /M, /A, /P); i doppi non vanno cancellati ma lasciati nel log a 0 punti. Scambio: RS(T) reale + locatore (es. 579 KO28WV), nessun numero progressivo. Punti: 50, 70, 144, 432 MHz e 1,3 GHz 1 punto per km + 500 punti bonus per ogni quadrato WWL (4 caratteri) lavorato; microonde: km × moltiplicatore di banda (1,3 GHz ×1, 2,3 GHz ×2, 3,4 ×3, 5,7 ×4, 10 ×5, 24 ×6 «e così via»: per 47 GHz e oltre il valore non è indicato) + 500 per WWL «indipendentemente dalla banda» (il bonus non è moltiplicato; il programma lo conta per banda, come i log separati per banda); stesso quadratino (JO91aa–JO91aa) 1 punto. Open Class: il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre territorio polacco (JO74, KN19…); il regolamento polacco chiede almeno un QSO con una stazione polacca. Classifica annuale sulle 9 migliori gare; diplomi ai primi tre di ogni sezione e alla migliore stazione di ogni paese. Log solo EDI (REG1TEST) caricato sul robot http://spac.pk-ukf.pl/?upload=true entro 7 giorni dalla gara (il calendario del robot accetta i log fino al mercoledì della settimana dopo, 23:59 UTC). Risultati sul robot (anni 2017–2026, ultime classifiche dicembre 2026) e riepiloghi annuali su https://pk-ukf.pl/zawody/zawody-spac/ (fino al 2025). LIMITI DEL PROGRAMMA: l'obbligo di almeno un QSO con una stazione polacca non è controllato; le date di gennaio 2027 del calendario PK-UKF (50 MHz il 1° giovedì) non seguono la regola.",
+ "rules": {
+  "source": "Regulamin SPAC http://spac.pk-ukf.pl/docs/SPAC_pl_2018.pdf, SPAC Rules Open Class http://spac.pk-ukf.pl/docs/SPAC_rules_EN_2018.pdf, robot e calendario http://spac.pk-ukf.pl/?calendar=true, calendario PK-UKF 2027 https://pk-ukf.pl/kalendarz-zawodow-2027/ (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "SPAC: i QSO in modi digitali (MGM) non valgono; ammessi solo CW, SSB e FM"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "SPAC: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "SP 6M",
+    "label": "50 MHz – stazioni polacche",
+    "band": "6M",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione."
+   },
+   {
+    "id": "OPEN 6M",
+    "label": "50 MHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "6M",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 4M",
+    "label": "70 MHz – stazioni polacche",
+    "band": "4M",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione."
+   },
+   {
+    "id": "OPEN 4M",
+    "label": "70 MHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "4M",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 2M",
+    "label": "144 MHz – stazioni polacche",
+    "band": "2M",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione."
+   },
+   {
+    "id": "OPEN 2M",
+    "label": "144 MHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "2M",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 432",
+    "label": "432 MHz – stazioni polacche",
+    "band": "432",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione."
+   },
+   {
+    "id": "OPEN 432",
+    "label": "432 MHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "432",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 1.2G",
+    "label": "1,3 GHz – stazioni polacche",
+    "band": "1.2G",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione."
+   },
+   {
+    "id": "OPEN 1.2G",
+    "label": "1,3 GHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "1.2G",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 2.3G",
+    "label": "2,3 GHz – stazioni polacche (sezione microonde)",
+    "band": "2.3G",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione. Gara microonde del 4° martedì, un log separato per ogni banda."
+   },
+   {
+    "id": "OPEN 2.3G",
+    "label": "2,3 GHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "2.3G",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 3.4G",
+    "label": "3,4 GHz – stazioni polacche (sezione microonde)",
+    "band": "3.4G",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione. Gara microonde del 4° martedì, un log separato per ogni banda."
+   },
+   {
+    "id": "OPEN 3.4G",
+    "label": "3,4 GHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "3.4G",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 5.7G",
+    "label": "5,7 GHz – stazioni polacche (sezione microonde)",
+    "band": "5.7G",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione. Gara microonde del 4° martedì, un log separato per ogni banda."
+   },
+   {
+    "id": "OPEN 5.7G",
+    "label": "5,7 GHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "5.7G",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 10G",
+    "label": "10 GHz – stazioni polacche (sezione microonde)",
+    "band": "10G",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione. Gara microonde del 4° martedì, un log separato per ogni banda."
+   },
+   {
+    "id": "OPEN 10G",
+    "label": "10 GHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "10G",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   },
+   {
+    "id": "SP 24G",
+    "label": "24 GHz – stazioni polacche (sezione microonde)",
+    "band": "24G",
+    "notes": "Stazioni che operano dalla Polonia (sezioni nazionali del robot, es. «144 MHz – Sekcja C»); singolo e multi operatore nella stessa sezione. Gara microonde del 4° martedì, un log separato per ogni banda."
+   },
+   {
+    "id": "OPEN 24G",
+    "label": "24 GHz – Open Class (stazioni fuori dalla Polonia)",
+    "band": "24G",
+    "notes": "Radioamatori fuori dalla Polonia; il log deve contenere almeno un QSO con una stazione polacca in un quadrato che copre il territorio polacco. Singolo e multi operatore insieme."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://spac.pk-ukf.pl/?upload=true",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Solo EDI REG1TEST, un log per ogni banda (anche per le microonde), caricato sul robot SPAC entro 7 giorni dalla gara; il calendario del robot indica come termine il mercoledì della settimana successiva alle 23:59 UTC."
+  }
+ }
+}

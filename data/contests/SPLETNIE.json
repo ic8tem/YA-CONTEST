@@ -1,0 +1,155 @@
+{
+ "id": "SPLETNIE",
+ "name": "Zawody Letnie im. SP6LB (PK-UKF, Polonia) 50 MHz–241 GHz",
+ "cabrillo": "SP-LETNIE",
+ "sponsor": "PK-UKF (Polski Klub UKF)",
+ "rulesUrl": "http://vhfcontests.pk-ukf.pl/?document=Zawody_Letnie",
+ "rulesVersion": "Regulamin Zawodów Letnich im. Zdzisława Bieńkowskiego SP6LB (PK-UKF, settembre 2019) + regolamento IARU R1 VHF 2023 (traduzione PK-UKF) · verificato il 2026-12-21",
+ "when": "primo weekend di agosto, sabato 14:00 – domenica 14:00 UTC. 2027 (dal calendario PK-UKF 2027 v1.02): 7–8/8",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SP": {
+   "countries": [
+    "SP"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "6mm": 2,
+   "4mm": 3,
+   "2.5mm": 4,
+   "2mm": 8,
+   "1.2mm": 10
+  }
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Gara estiva in memoria di Zdzisław Bieńkowski SP6LB, del PK-UKF. Partecipano tutti i radioamatori con licenza da 50 MHz a 241 GHz; bande, categorie, rapporti e punti «secondo il regolamento generale UKF IARU R1» (il regolamento del 2019 cita la versione 2018; il calendario 2027 rimanda alla versione 2023). Regole del regolamento IARU R1 VHF/UHF/microonde (traduzione PK-UKF 2023), che dal 2018 (conferenza di Landshut) vale anche per i subregionali e la gara microonde di giugno. Scambio: RS(T) + progressivo da 001 per ogni banda + locatore a 6 caratteri. Punti: 1 per km (km troncati + 1, centri dei quadratini, 111,2 km/grado), nessun moltiplicatore; per il gruppo millimetrico 24 GHz ×1, 47 GHz ×2, 76 GHz ×3, 122 GHz ×4, 134 GHz ×8, 245 GHz ×10 (i fattori compaiono anche nelle classifiche del robot polacco). Una stazione una sola volta per banda; doppi nel log segnati e senza punti. Modi: CW, SSB, FM/PM (niente modi digitali, MGM solo nelle gare IARU 50/70 MHz MGM); non valgono ripetitori attivi ed EME; vietato ottenere parti dello scambio fuori banda (chat, cluster, telefono…), autospot ammesso nelle chat ma non nei DX cluster. Un solo segnale per banda; stazione entro 500 m, senza cambiare località; licenze speciali di alta potenza solo check-log. Qualsiasi errore nei dati ricevuti annulla il QSO. Per le stazioni estere è richiesto almeno un QSO con una stazione che opera dal territorio polacco. I QSO tra stazioni polacche valgono solo se confermati dal log dell'altra stazione polacca; i QSO con stazioni estere che non mandano il log valgono comunque. Nelle classifiche 2025–2026 compaiono 145 MHz e 1,3 GHz; categorie del robot SO, SO-LP, MO, MO-LP, 6H, CHECKLOG; diploma al vincitore di ogni categoria. Log EDI sul robot http://vhfcontests.pk-ukf.pl entro il secondo lunedì dopo la gara secondo il regolamento (il calendario PK-UKF indica 3 giorni, cioè il mercoledì); i log in ritardo possono servire per il controllo. Risultati provvisori entro 8 settimane, reclami entro 7 giorni, definitivi entro 10 settimane. Risultati sul robot per il 2024, 2025 e 2026 (http://vhfcontests.pk-ukf.pl/?year=2026&month=8). LIMITI DEL PROGRAMMA: l'obbligo del QSO con una stazione polacca non è controllato; il programma somma le bande in un solo punteggio.",
+ "rules": {
+  "source": "Regulamin Zawodów Letnich im. SP6LB http://vhfcontests.pk-ukf.pl/?document=Zawody_Letnie (PDF), regolamento IARU R1 2023 in polacco https://pk-ukf.pl/wp-content/uploads/2024/03/Regulamin_zawodow_VUSHF_R1-IARU_2023_PL.pdf, robot http://vhfcontests.pk-ukf.pl, calendario https://pk-ukf.pl/kalendarz-zawodow-2027/ (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Regolamento IARU R1: modi digitali (MGM) non ammessi in questa gara"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Regolamento IARU R1: ammessi solo CW, SSB e FM/PM"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore, stesso nominativo su tutte le bande, senza aiuto operativo di altre persone (regolamento IARU R1)."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Fino a 100 W PEP e un solo sistema d'antenna (direzionale o omnidirezionale), lo stesso in trasmissione e ricezione. Nel regolamento IARU solo a 145 e 435 MHz."
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "notes": "Più operatori, stesso nominativo su tutte le bande; un solo segnale per banda alla volta."
+   },
+   {
+    "id": "MO-LP",
+    "label": "Multi-operatore bassa potenza",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Fino a 100 W PEP e un solo sistema d'antenna. Nel regolamento IARU solo a 145 e 435 MHz."
+   },
+   {
+    "id": "6H",
+    "label": "6 ore",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Qualsiasi numero di operatori, solo 50, 145 e 435 MHz: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore; mandare il log completo, il robot estrae le 6 ore."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://vhfcontests.pk-ukf.pl/?upload=true",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Un file EDI (REG1TEST) per banda con almeno PCall, PWWLo, PSect (SO, SO-LP, MO, MO-LP, 6H), PBand, RCall/MOpe1…, RHBBS, SPowe, SAnte; scadenza secondo il regolamento il secondo lunedì dopo la gara (il calendario PK-UKF 2027 indica 11/8, 3 giorni); log in ritardo usati per il controllo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

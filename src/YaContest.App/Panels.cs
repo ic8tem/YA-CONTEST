@@ -635,6 +635,35 @@ public sealed class MapPanel : UserControl
 public enum MapKind { Locators, CqZones, ItuZones }
 
 /// <summary>Confini delle zone CQ e ITU (GeoJSON di HB9HIL, licenza MIT, semplificati).</summary>
+/// <summary>Coste e confini di Stato (Natural Earth 1:50m, pubblico dominio) per la mappa dei locatori.</summary>
+public sealed class BorderMap
+{
+    public sealed record Line(bool Coast, float[] Pts, float MinLon, float MaxLon, float MinLat, float MaxLat);
+    public List<Line> Lines { get; } = new();
+    static BorderMap? _map; static bool _tried;
+    public static BorderMap? Map { get { if (!_tried) { _tried = true; _map = Load(); } return _map; } }
+
+    static BorderMap? Load()
+    {
+        try
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "data", "maps", "borders.json");
+            if (!File.Exists(path)) return null;
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+            var m = new BorderMap();
+            foreach (var l in doc.RootElement.GetProperty("lines").EnumerateArray())
+            {
+                var pts = l.GetProperty("p").EnumerateArray().Select(v => (float)v.GetDouble()).ToArray();
+                float a = float.MaxValue, b = float.MinValue, c = float.MaxValue, d = float.MinValue;
+                for (int i = 0; i + 1 < pts.Length; i += 2) { a = Math.Min(a, pts[i]); b = Math.Max(b, pts[i]); c = Math.Min(c, pts[i + 1]); d = Math.Max(d, pts[i + 1]); }
+                m.Lines.Add(new Line(l.GetProperty("k").GetString() == "coast", pts, a, b, c, d));
+            }
+            return m;
+        }
+        catch (Exception ex) { Diagnostics.Write("Mappa confini", ex); return null; }
+    }
+}
+
 public sealed class ZoneMap
 {
     public sealed record Zone(int Number, string Name, double LabelLat, double LabelLon, List<List<(double lon, double lat)>> Rings);
@@ -674,6 +703,8 @@ public sealed class MapCanvas : Control
     public List<(string call, string loc)> Spots { get; set; } = new();
 
     public MapKind Kind { get; set; }
+    /// <summary>Coste e confini di Stato sulla mappa dei locatori.</summary>
+    public bool ShowBorders { get; set; } = true;
     public int CurCq { get; set; }
     public int CurItu { get; set; }
 
@@ -702,6 +733,24 @@ public sealed class MapCanvas : Control
                 ctx.DrawRectangle(worked.Contains(sq) ? new SolidColorBrush(Color.Parse("#1F4A3A")) : null, grid, r);
                 if (kx > 30) DrawText(ctx, sq, r.TopLeft + new Point(3, 2), 9, new SolidColorBrush(Color.Parse("#A9BCCB")));
             }
+        // coste e confini di Stato (solo le linee che cadono nella vista)
+        if (ShowBorders && BorderMap.Map is { } bm)
+        {
+            var coast = new Pen(new SolidColorBrush(Color.Parse("#7FA3BC")), 1.1);
+            var border = new Pen(new SolidColorBrush(Color.Parse("#9DB3C4")), 0.8, new DashStyle(new double[] { 5, 3 }, 0));
+            double vLon1 = lon0 + spanLon, vLat0 = lat1 - spanLat;
+            foreach (var ln in bm.Lines)
+            {
+                if (ln.MaxLon < lon0 || ln.MinLon > vLon1 || ln.MaxLat < vLat0 || ln.MinLat > lat1) continue;
+                var geo = new StreamGeometry();
+                using (var g = geo.Open())
+                {
+                    g.BeginFigure(P(ln.Pts[0], ln.Pts[1]), false);
+                    for (int i = 2; i + 1 < ln.Pts.Length; i += 2) g.LineTo(P(ln.Pts[i], ln.Pts[i + 1]));
+                }
+                ctx.DrawGeometry(null, ln.Coast ? coast : border, geo);
+            }
+        }
         var me = P(mlon, mlat);
         var ring = new Pen(new SolidColorBrush(Color.Parse("#3B5468")), 1, new DashStyle(new double[] { 4, 4 }, 0));
         foreach (var km in new[] { 250, 500, 750, 1000 })

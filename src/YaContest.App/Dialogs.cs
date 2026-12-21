@@ -616,24 +616,38 @@ public sealed class MacroDialog : FormDialog
 
 public sealed class ContestPicker : Window
 {
+    static int _scope;   // l'ultima scelta resta finché il programma è aperto
+    static readonly HashSet<string> VhfBands = new(StringComparer.OrdinalIgnoreCase) { "6", "4", "2", "1.25m", "70cm", "33cm", "23cm", "13cm", "9cm", "6cm", "3cm", "1.2cm", "6mm", "4mm", "2.5mm", "2mm", "1.2mm" };
+    /// <summary>HF se ha almeno una banda HF (anche con in più 6 m o VHF); altrimenti VHF/UHF/SHF.</summary>
+    static bool IsHf(ContestDefinition d) => d.Bands.Count == 0 || d.Bands.Any(b => !VhfBands.Contains(b));
+
     public ContestPicker(IReadOnlyList<ContestDefinition> defs)
     {
         Title = "Nuovo contest"; Width = 760; Height = 600; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
-        var filter = new TextBox { Watermark = "Cerca (nome o codice Cabrillo)", Margin = new Thickness(12) };
+        var filter = new TextBox { Watermark = "Cerca (nome o codice Cabrillo)" };
+        // ambito: HF (anche quelli con in più i 6 m o le VHF) oppure solo VHF/UHF/microonde, come in docs/CONTEST.md
+        var scope = new ComboBox { ItemsSource = new[] { "Tutti", "HF", "VHF / UHF / SHF" }, SelectedIndex = _scope, Width = 170, Margin = new Thickness(8, 0, 0, 0) };
+        var top = new DockPanel { Margin = new Thickness(12) };
+        DockPanel.SetDock(scope, Dock.Right); top.Children.Add(scope); top.Children.Add(filter);
         var list = new ListBox { Margin = new Thickness(12, 0) };
         void Fill()
         {
             var f = (filter.Text ?? "").Trim();
-            list.ItemsSource = defs.Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase))
+            int sc = Math.Max(0, scope.SelectedIndex);
+            list.ItemsSource = defs.Where(d => sc == 0 || (sc == 1) == IsHf(d))
+                .Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase))
                 .Select(d => new ListBoxItem { Tag = d.Id, Content = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 } }).ToList();
         }
-        filter.TextChanged += (_, _) => Fill(); Fill();
+        filter.TextChanged += (_, _) => Fill();
+        scope.SelectionChanged += (_, _) => { _scope = Math.Max(0, scope.SelectedIndex); Fill(); };
+        Fill();
+        Opened += (_, _) => filter.Focus();
         var ok = new Button { Content = "Apri", IsDefault = true, Width = 100 };
         ok.Click += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
         list.DoubleTapped += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
         var dp = new DockPanel();
-        DockPanel.SetDock(filter, Dock.Top); dp.Children.Add(filter);
+        DockPanel.SetDock(top, Dock.Top); dp.Children.Add(top);
         var b = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12) }; b.Children.Add(ok);
         DockPanel.SetDock(b, Dock.Bottom); dp.Children.Add(b);
         dp.Children.Add(list);

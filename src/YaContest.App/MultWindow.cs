@@ -57,7 +57,7 @@ public sealed class MultWindow : Window
                 bm.B.Add(q.Band); bm.M.Add(ModeCol(q.Mode));
             }
         var f = (_filter.Text ?? "").Trim();
-        var ok = new SolidColorBrush(Color.Parse("#4CC38A"));
+        var ok = Themes.Brush("YaMult2");
         foreach (var rule in s.Def.Mults.GroupBy(m => m.Id).Select(g => g.First()))
         {
             var label = rule.Label.Length > 0 ? rule.Label : rule.Id;

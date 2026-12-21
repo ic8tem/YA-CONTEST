@@ -34,8 +34,8 @@ public sealed partial class MainWindow : Window
     string _layout = "";
 
     // controlli principali
-    readonly TextBlock _title = Ui.Text("", 12);
-    readonly TextBlock _clock = Ui.Text("", 12, false, "YaMult", true);
+    readonly TextBlock _title = Ui.Text("", 12, false, "YaBarText");
+    readonly TextBlock _clock = Ui.Text("", 12, false, "YaBarAccent", true);
     readonly TextBlock _freq = Ui.Text("", 26, true, "YaText", true);
     readonly Button _modeBtn = new() { Padding = new Thickness(8, 2), FontSize = 12 };
     readonly Button _runBtn = new() { Padding = new Thickness(8, 2), FontSize = 12, FontWeight = FontWeight.Bold };
@@ -67,13 +67,13 @@ public sealed partial class MainWindow : Window
     }
     readonly Button[] _fk = new Button[12];
     readonly TextBlock _status = Ui.Text("", 20, true, "YaText", true);
-    readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaMuted", true);
+    readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     readonly TextBlock _scoreStatus = Ui.Text("", 26, true, "YaMult", true);
     /// <summary>ODX nella striscia della radio, accanto allo stato della radio.</summary>
     readonly TextBlock _odx = Ui.Text("", 20, true, "YaMult", true);
     /// <summary>Nominativo e locatore con cui si opera in questo contest, prima della frequenza.</summary>
     readonly TextBlock _meInfo = Ui.Text("", 20, true, "YaText", true);
-    readonly TextBlock _txLine = Ui.Text("", 12, false, "YaMult", true);
+    readonly TextBlock _txLine = Ui.Text("", 12, false, "YaBarAccent", true);
 
     // pannelli laterali (si spostano tra le disposizioni)
     readonly CheckPanel _check;
@@ -200,7 +200,7 @@ public sealed partial class MainWindow : Window
         right.Children.Add(_title); right.Children.Add(_clock);
         DockPanel.SetDock(right, Dock.Right); top.Children.Add(right);
         top.Children.Add(menu);
-        var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
+        var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
 
         // striscia radio
@@ -235,7 +235,7 @@ public sealed partial class MainWindow : Window
         // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
         _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
         st.Children.Add(stL);
-        var stB = new Border { Child = st, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
+        var stB = new Border { Child = st, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(stB, Dock.Bottom); root.Children.Add(stB);
 
         // riga di inserimento
@@ -325,7 +325,7 @@ public sealed partial class MainWindow : Window
             }),
             Item("Disposizione pannelli…", () => _ = new LayoutDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RelayoutNow))),
             Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; PanelFontScope.Init(_s); PanelFontScope.Refresh(this); ApplyScale(); }))),
-            Item("Tema chiaro / scuro", ToggleTheme),
+            ThemeMenu(),
         };
         var conf = new MenuItem { Header = "Impostazioni" };
         conf.ItemsSource = new object[]
@@ -361,7 +361,9 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)),
         };
-        return new Menu { ItemsSource = new[] { file, edit, view, conf, help }, VerticalAlignment = VerticalAlignment.Center };
+        var bar = new Menu { ItemsSource = new[] { file, edit, view, conf, help }, VerticalAlignment = VerticalAlignment.Center };
+        bar.Classes.Add("bar");   // voci principali coi colori della barra scura (App.axaml)
+        return bar;
     }
 
     Control BuildEntry()
@@ -836,7 +838,7 @@ public sealed partial class MainWindow : Window
     public void SetAmpStatus(string text, bool alarm = false)
     {
         _ampStatus.Text = text;
-        _ampStatus.Res(TextBlock.ForegroundProperty, alarm ? "YaDupe" : "YaMuted");
+        _ampStatus.Res(TextBlock.ForegroundProperty, alarm ? "YaDupe" : "YaBarMuted");
         ToolTip.SetTip(_ampStatus, text.Length > 0 ? "Clic: OPER/STBY · Ctrl+clic: reset degli allarmi" : null);
     }
 
@@ -1036,10 +1038,26 @@ public sealed partial class MainWindow : Window
         menu.Open(_modeBtn);
     }
 
-    void ToggleTheme()
+    /// <summary>Visualizza › Tema: i sei temi di NBMODES-IC8TEM, segno sul tema in uso, cambio dal vivo.</summary>
+    MenuItem ThemeMenu()
     {
-        _s.Theme = _s.Theme == "light" ? "dark" : "light";
-        if (Application.Current != null) Application.Current.RequestedThemeVariant = _s.Theme == "light" ? ThemeVariant.Light : ThemeVariant.Dark;
+        var sub = new MenuItem { Header = "Tema" };
+        var items = new List<MenuItem>();
+        foreach (var t in Themes.All)
+        {
+            var key = t.Key;
+            var it = new MenuItem { Header = t.Key + (t.IsDark ? "  (scuro)" : ""), ToggleType = MenuItemToggleType.Radio, GroupName = "ya-theme", IsChecked = key == Themes.Current.Key };
+            it.Click += (_, _) => { SetTheme(key); foreach (var m in items) m.IsChecked = ReferenceEquals(m, it); };
+            items.Add(it);
+        }
+        sub.ItemsSource = items;
+        return sub;
+    }
+
+    void SetTheme(string key)
+    {
+        _s.Theme = Themes.Normalize(key);
+        Themes.Apply(_s.Theme);
         _s.Save();
     }
 

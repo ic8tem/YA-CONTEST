@@ -43,7 +43,8 @@ public sealed class ManualWindow : Window
 
     static readonly IBrush NoteBg = new SolidColorBrush(Color.FromArgb(40, 80, 160, 255));
     static readonly IBrush WarnBg = new SolidColorBrush(Color.FromArgb(46, 255, 150, 40));
-    static readonly IBrush CodeBg = new SolidColorBrush(Color.FromArgb(40, 255, 255, 255));
+    // fondo del codice e righe delle tabelle: bianco velato sui temi scuri, nero velato sui chiari
+    static IBrush CodeBg => Themes.Current.IsDark ? new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)) : new SolidColorBrush(Color.FromArgb(26, 0, 0, 0));
 
     /// <summary>Apre il manuale al capitolo numero <paramref name="chapterNumber"/> (vale in tutte le lingue).</summary>
     public ManualWindow(int chapterNumber) : this((string?)null)

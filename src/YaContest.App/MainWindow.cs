@@ -316,6 +316,7 @@ public sealed partial class MainWindow : Window
         view.ItemsSource = new object[]
         {
             Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
+            Item("Andamento del rate…", OpenRateWindow, G(Key.R, KeyModifiers.Control)),
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
@@ -752,6 +753,7 @@ public sealed partial class MainWindow : Window
         _scoreStatus.IsVisible = vhfDef;
         _score.Update(s, Rate(10), Rate(100));
         _multWin?.Fill();
+        _rateWin?.Fill();
         _map.Update(s, _s.Station.Locator);
         _qtc.Refresh();
         RefreshRadio();
@@ -1681,6 +1683,17 @@ public sealed partial class MainWindow : Window
         var it = new MenuItem { Header = L() };
         it.Click += (_, _) => { _s.AutoCheckAppUpdates = !_s.AutoCheckAppUpdates; _s.Save(); it.Header = L(); };
         return it;
+    }
+
+    RateWindow? _rateWin;
+    /// <summary>Finestra «Andamento del rate» (Ctrl+R): si aggiorna da sola dopo ogni QSO.</summary>
+    void OpenRateWindow()
+    {
+        if (_session == null) return;
+        if (_rateWin != null) { _rateWin.Fill(); _rateWin.Activate(); return; }
+        _rateWin = new RateWindow(this);
+        _rateWin.Closed += (_, _) => _rateWin = null;
+        _rateWin.Show(this);
     }
 
     MultWindow? _multWin;

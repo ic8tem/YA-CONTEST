@@ -185,6 +185,9 @@ public sealed class Settings
     public DateTime? LastDbUpdate { get; set; }
     /// <summary>All'avvio controlla (al massimo una volta al giorno) se c'è una versione nuova del programma su GitHub.</summary>
     public bool AutoCheckAppUpdates { get; set; } = true;
+    /// <summary>Obiettivo della finestra «Andamento del rate» (0 = nessuno), in QSO o in punti.</summary>
+    public long RateTarget { get; set; }
+    public bool RateTargetIsScore { get; set; }
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
     /// <summary>Scelta del contest a tabella (una riga per contest, colonne ordinabili) invece che a elenco.</summary>

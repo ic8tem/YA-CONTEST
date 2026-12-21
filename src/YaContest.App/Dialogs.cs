@@ -925,6 +925,8 @@ public sealed class HelpDialog : Window
         ("Canc", "cancella il QSO selezionato"),
         ("Ctrl+Maiusc+S", "modifica il QSO selezionato o l'ultimo (progressivo)"),
         ("Alt+R / S / Z / M", "riquadro Punti (rate, sommario, zone, moltiplicatori)"),
+        ("Ctrl+R", "finestra «Andamento del rate» (grafico per ora, migliori 60/10 minuti, proiezione, obiettivo)"),
+        ("Ctrl+M", "moltiplicatori per banda e per modo"),
         ("Alt+H", "questa finestra"),
         ("Alt+E", "esce dal programma"),
         ("", "COMANDI NEL CAMPO NOMINATIVO (+ Invio)"),

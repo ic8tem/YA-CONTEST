@@ -1,0 +1,107 @@
+{
+ "id": "HRSBJELOVAR",
+ "name": "UKV contest «Bjelovar» (ex «Bilogora», RK Nikola Tesla) 144 MHz",
+ "cabrillo": "9A-BJELOVAR",
+ "sponsor": "Radio klub «Nikola Tesla» Bjelovar 9A1GIJ/9A9D",
+ "rulesUrl": "https://rk-nikolatesla.hr/?page_id=1698",
+ "rulesVersion": "Pravila UKV contesta «Bjelovar» sul sito del RK «Nikola Tesla» (pagine 1698 e 7251, in vigore nel 2026), annuncio del 15-09-2026 e articolo hrvhf.net «UKV contest Bjelovar» (2025) · verificato il 2026-12-21",
+ "when": "ultima domenica di settembre, 07:00–10:00 UTC (non fa parte del 9A Activity). 2026: 27/9; 2027 (presunta): 26/9",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Radio klub «Nikola Tesla» Bjelovar 9A1GIJ/9A9D per la Giornata della città di Bjelovar. È l'erede del contest «Bilogora», che si faceva la terza domenica di agosto con l'8° periodo del 9A Activity (categorie A, B, C solo FM, D stazioni fuori 9A): dal 2024 si chiama «Bjelovar», si fa l'ultima domenica di settembre e dura 3 ore, 07:00–10:00 UTC. La pagina «Bilogora» su hrvhf.net è quindi superata. Solo 144 MHz, band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi (obbligatoria per tutte le stazioni di club e associazioni, qualunque modo abbiano usato), C solo FM; A e C solo per stazioni personali. La stazione del club organizzatore 9A9D è fuori classifica. Il regolamento non dice chi può partecipare (nessuna categoria per gli stranieri). Log EDI sul robot UKV HRS (https://www.hamradio.hr/vhfrobot/upload_edi.php) entro 8 giorni. Risultati non ufficiali sul robot entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; per il resto vale il regolamento IARU R1 per i contest VHF. Premi: coppa o targa ai primi di ogni categoria, diploma a chi invia il log in tempo. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://rk-nikolatesla.hr/?page_id=1698 e https://rk-nikolatesla.hr/?page_id=7251 (lette con Chromium), https://www.hrvhf.net/index.php/9a-activity-contest/bilogora (vecchio regolamento «Bilogora»), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Bjelovar: ammessi solo CW, SSB e FM (il digitale ha il 9A DAC)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Bjelovar: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Singolo operatore, tutti i modi",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Solo stazioni personali (private)."
+   },
+   {
+    "id": "B",
+    "label": "Multi operatore, tutti i modi (club)",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Obbligatoria per tutte le stazioni di club, associazioni e società di radioamatori, qualunque modo abbiano usato."
+   },
+   {
+    "id": "C",
+    "label": "Solo FM",
+    "band": "2M",
+    "mode": "FM",
+    "notes": "Solo stazioni personali (private)."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Solo EDI, sul robot UKV HRS (www.hrvhf.net → Contest → Upload EDI) entro 8 giorni dalla gara. Testata EDI con categoria, locatore e dichiarazione di rispetto del regolamento e dell'ham spirit. I doppi restano nel log a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

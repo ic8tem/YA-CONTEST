@@ -1,0 +1,118 @@
+{
+ "id": "HRSPOLJANAFM",
+ "name": "POLJANA FM CONTEST (RK Poljana, Lipik) 144 MHz FM",
+ "cabrillo": "9A-POLJANAFM",
+ "sponsor": "Radio klub «Poljana» 9A1CCS, Lipik",
+ "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/poljana1",
+ "rulesVersion": "Pravila VHF Contesta «POLJANA FM CONTEST» 2025 (RK Poljana, 10-01-2025) su hrvhf.net e annuncio «POLJANA FM CONTEST 2026» (stesse regole del 2025, log per e-mail) · verificato il 2026-12-21",
+ "when": "domenica del 10° periodo del 9A Activity (terza domenica di ottobre), 07:00–12:00 UTC. 2025: 19/10; 2026: 18/10; 2027 (presunta, non annunciata): 17/10",
+ "modes": [
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Radio klub «Poljana» 9A1CCS (Lipik) con il 10° periodo del 9A Activity (ottobre), 07:00–12:00 UTC. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU, ma entrano in classifica solo le stazioni 9A. Solo FM sulla banda dei 2 m (144 MHz) secondo il band plan IARU R1; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione; i doppi restano nel log, segnati e a 0 punti. Categorie (solo 9A, tutte solo FM): A singolo operatore (stazioni personali), B multi operatore (associazioni e club), C giovani fino a 20 anni, D donne. Log: il regolamento 2025 chiede l'EDI sul robot UKV www.hrvhf.net entro 8 giorni; l'annuncio 2026 chiede invece di inviare il log come NOMINATIVO.EDI per e-mail a 9a1ccs@9a1ccs.hr, e anche chi fa il 9A Activity e ha lavorato in FM deve mandarlo per entrare in classifica. Risultati non ufficiali sul robot entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; per il resto regolamento IARU R1 e regole generali UKV HRS. Premi: targa al primo di ogni categoria, diploma ai primi cinque (hamfest a Lipik in dicembre, annullato nel 2026: premi da ritirare alla segreteria HRS), altri diplomi scaricabili dal server del club. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/poljana1 e annunci su https://www.hrvhf.net/ («POLJANA FM CONTEST 2026», hamfest 2026), letti con Chromium, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "AM",
+      "DIG"
+     ]
+    },
+    "reason": "Poljana FM Contest: gara solo FM, valgono solo i QSO in FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Singolo operatore, solo FM",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Solo stazioni personali 9A."
+   },
+   {
+    "id": "B",
+    "label": "Multi operatore, solo FM",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "mode": "FM",
+    "notes": "Solo associazioni e club 9A."
+   },
+   {
+    "id": "C",
+    "label": "Giovani fino a 20 anni, solo FM",
+    "band": "2M",
+    "overlay": "YOUTH",
+    "mode": "FM",
+    "notes": "Solo stazioni 9A."
+   },
+   {
+    "id": "D",
+    "label": "Donne, solo FM",
+    "band": "2M",
+    "overlay": "YL",
+    "mode": "FM",
+    "notes": "Solo stazioni 9A."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "9a1ccs@9a1ccs.hr",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Nel 2026: log NOMINATIVO.EDI per e-mail a 9a1ccs@9a1ccs.hr (anche chi ha lavorato in FM nel 9A Activity, per entrare in classifica). Il regolamento 2025 indicava il robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni. I doppi restano nel log a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

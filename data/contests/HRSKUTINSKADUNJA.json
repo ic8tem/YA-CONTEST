@@ -1,0 +1,140 @@
+{
+ "id": "HRSKUTINSKADUNJA",
+ "name": "UKV natjecanje «Kutinska dunja» (RK Kutina) 144 MHz",
+ "cabrillo": "9A-KUTINSKADUNJA",
+ "sponsor": "Radio klub «Kutina» 9A1FAB, con HRS",
+ "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/kutinska-dunja",
+ "rulesVersion": "Pravila «Kutinska dunja 2026» (RK Kutina 9A1FAB, co-organizzatore HRS) su hrvhf.net · verificato il 2026-12-21",
+ "when": "terza domenica di settembre, 07:00–12:00 UTC, con il 9° periodo del 9A Activity (Giornata della città di Kutina). 2026: 20/9; 2027 (presunta, non annunciata): 19/9",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Radio klub «Kutina» 9A1FAB con l'HRS, per la Giornata della città di Kutina, la terza domenica di settembre (9° periodo del 9A Activity), 07:00–12:00 UTC. Possono partecipare le stazioni licenziate croate e quelle dei paesi della Regione 1 IARU, ma tutte le categorie sono riservate agli operatori 9A (nessuna classifica per gli stranieri). Solo 144 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza; un solo segnale sulla banda; non si può cambiare località. Scambio: RS(T) + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore alta potenza, B singolo operatore bassa potenza (fino a 100 W e un solo sistema d'antenna), C multi operatore alta potenza, D multi operatore bassa potenza (fino a 100 W, un solo sistema d'antenna), E solo FM, F solo YL. Log EDI sul robot UKV www.hrvhf.net (Contest → Upload EDI); il regolamento 2026 non indica una scadenza (vale quella del robot; per il 9A Activity 2027 48 ore). Risultati non ufficiali su hrvhf.net, reclami entro 15 giorni dalla pubblicazione. Premi: diploma e targa o coppa ai primi tre di ogni categoria; diplomi PDF per tutti su fab-kutina.hr. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/kutinska-dunja (letto con Chromium, regolamento 2026), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Kutinska dunja: ammessi solo CW, SSB e FM (il digitale ha il 9A DAC)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Kutinska dunja: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Singolo operatore, alta potenza",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "notes": "Solo operatori 9A. Potenza secondo legge e classe di licenza."
+   },
+   {
+    "id": "B",
+    "label": "Singolo operatore, bassa potenza",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo operatori 9A. Fino a 100 W e un solo sistema d'antenna (direttivo o omnidirezionale)."
+   },
+   {
+    "id": "C",
+    "label": "Multi operatore, alta potenza",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "notes": "Solo operatori 9A. Potenza secondo legge e classe di licenza."
+   },
+   {
+    "id": "D",
+    "label": "Multi operatore, bassa potenza",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Solo operatori 9A. Fino a 100 W e un solo sistema d'antenna (direttivo o omnidirezionale)."
+   },
+   {
+    "id": "E",
+    "label": "Solo FM",
+    "band": "2M",
+    "mode": "FM",
+    "notes": "Solo operatori 9A."
+   },
+   {
+    "id": "F",
+    "label": "Solo YL",
+    "band": "2M",
+    "overlay": "YL",
+    "notes": "Solo operatrici 9A."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "format": "edi",
+   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → Upload EDI). Il regolamento 2026 non indica una scadenza: caricare subito (per il 9A Activity 2027 entro 48 ore). Testata EDI con categoria, locatore e dichiarazione di rispetto del regolamento e dell'ham spirit. I doppi restano nel log a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -210,6 +210,10 @@ public sealed partial class MainWindow : Window
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
         _meInfo.Margin = new Thickness(0, 0, 10, 0); _meInfo.VerticalAlignment = VerticalAlignment.Center;
         sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); _odx.Margin = new Thickness(24, 0, 0, 0); sp.Children.Add(_odx);
+        // accanto al punteggio (o all'ODX): QSO, punti, moltiplicatori e rate, in grande
+        _status.Margin = new Thickness(20, 0, 0, 0); _status.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_status);
+        _scoreStatus.Margin = new Thickness(20, 0, 0, 0); _scoreStatus.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_scoreStatus);   // VHF: punteggio dopo l'ODX
+        _radioInfo.VerticalAlignment = VerticalAlignment.Center; _radioInfo.MaxWidth = 340; _radioInfo.TextWrapping = TextWrapping.Wrap;
         strip.Children.Add(sp);
         _modeBtn.Click += (_, _) => CycleMode();
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
@@ -220,13 +224,6 @@ public sealed partial class MainWindow : Window
         var stripB = new Border { Child = strip, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(stripB, Dock.Top); root.Children.Add(stripB);
 
-        // fascia del punteggio, in alto e grande: QSO, punti, moltiplicatori, ODX, rate; a destra il punteggio
-        var sum = new DockPanel { Height = 42, Margin = new Thickness(12, 0) };
-        _scoreStatus.VerticalAlignment = VerticalAlignment.Center; _status.VerticalAlignment = VerticalAlignment.Center;
-        _status.TextTrimming = TextTrimming.CharacterEllipsis;
-        DockPanel.SetDock(_scoreStatus, Dock.Right); sum.Children.Add(_scoreStatus); sum.Children.Add(_status);
-        var sumB = new Border { Child = sum, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBorder");
-        DockPanel.SetDock(sumB, Dock.Top); root.Children.Add(sumB);
 
         // barra di stato
         var st = new DockPanel { Height = 26, Margin = new Thickness(12, 0) };
@@ -843,7 +840,10 @@ public sealed partial class MainWindow : Window
         }
         _runBtn.Res(Button.BackgroundProperty, _run ? "YaMult" : "YaNewBg");
         if (_run) _runBtn.Foreground = Brushes.Black; else _runBtn.ClearValue(Button.ForegroundProperty);
-        _radioInfo.Text = Services?.RadioStatus ?? "";
+        // stato della radio su due righe: la radio, poi PTT/CW/altro
+        var rs = Services?.RadioStatus ?? "";
+        int cut = rs.IndexOf(" · ", StringComparison.Ordinal);
+        _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
         for (int i = 0; i < 12; i++)
         {
             var key = $"{MacroGroup()}.F{i + 1}";

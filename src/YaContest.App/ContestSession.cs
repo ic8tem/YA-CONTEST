@@ -30,7 +30,40 @@ public sealed class ContestSession
         Def = def; Me = me; FilePath = filePath;
         Engine = new ScoringEngine(def, me, cty);
         if (File.Exists(filePath)) Replay();
+        FillMissingSent();
         Rescore();
+    }
+
+    /// <summary>
+    /// QSO senza lo scambio inviato (log importati da altri programmi, es. ADIF di QARTest senza STX): si ricompone
+    /// col regolamento del contest — RST del modo, progressivo (per banda nei contest a distanza, in ordine di tempo) e
+    /// gli altri campi della stazione — così si vede nel log e finisce nelle esportazioni.
+    /// </summary>
+    public int FillMissingSent()
+    {
+        int n = 0;
+        bool serial = Def.Sent.Values.Any(l => l.Contains("serial"));
+        bool perBand = Def.Distance != null;
+        var counters = new Dictionary<string, int>();
+        foreach (var q in Log.OrderBy(q => q.TimeUtc))
+        {
+            var key = perBand ? q.Band : "";
+            int last = counters.GetValueOrDefault(key);
+            if (q.SentNr > 0) { counters[key] = Math.Max(last, q.SentNr); }
+            if (q.SentExch.Length > 0) continue;
+            if (serial && q.SentNr <= 0) { q.SentNr = last + 1; counters[key] = q.SentNr; }
+            var se = Engine.SentExchange(q.SentNr, q.Mode);
+            if (q.SentRst.Length > 0)
+            {
+                // l'RST inviato registrato vale più di quello di serie del modo
+                var parts = se.Split(' ').ToList();
+                if (parts.Count > 0 && parts[0] is "59" or "599") parts[0] = q.SentRst;
+                se = string.Join(" ", parts);
+            }
+            else q.SentRst = q.Mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+            q.SentExch = se; n++;
+        }
+        return n;
     }
 
     sealed class Rec { public string Op { get; set; } = ""; public Qso? Q { get; set; } public Qtc? T { get; set; } public long Id { get; set; } }

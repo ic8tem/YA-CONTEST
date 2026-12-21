@@ -1470,7 +1470,9 @@ public sealed class LogRow
     public string Band => Q.Band;
     public string Mode => Q.Mode.ToString();
     public string Call => Q.Call + (Q.IsDupe ? " (dupe)" : "");
-    public string Sent => Q.SentExch;
+    /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
+    public string Sent => Q.SentExch.Length > 0 ? Q.SentExch
+        : string.Join(" ", new[] { Q.SentRst, Q.SentNr > 0 ? Q.SentNr.ToString(Q.SentNr > 999 ? "0000" : "000") : "" }.Where(x => x.Length > 0));
     public string Rcvd => string.Join(" ", Q.RcvdExch);
     public string SentRst => Q.SentRst;
     /// <summary>Scambio inviato senza l'RST (progressivo, zona, provincia…).</summary>

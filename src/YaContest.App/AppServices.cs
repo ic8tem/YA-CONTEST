@@ -234,6 +234,18 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>Scarica cty.dat (AD1C, country-files.com) e MASTER.SCP (supercheckpartial.com) e li ricarica.</summary>
+    /// <summary>Marca e modello della radio dal numero Hamlib (es. 2043 → «Kenwood TS-590SG»); se non si trova, «Hamlib numero».</summary>
+    string RigName(int model)
+    {
+        try
+        {
+            var e = RigCatalog.Load(_s.HamlibPath).FirstOrDefault(x => x.Model == model);
+            if (e != null) return $"{e.Manufacturer} {e.Name}".Trim();
+        }
+        catch { }
+        return "Hamlib " + model;
+    }
+
     public bool HasMasterDb => _scp.Count > 0;
 
     public async Task UpdateDatabasesAsync(bool quiet = false)
@@ -452,6 +464,15 @@ public sealed partial class AppServices : IDisposable
         : _s.CwKeyer is "dtr" or "rts" && _s.CwPort.Length > 0 ? _s.CwPort
         : _s.RigPort;
 
+    /// <summary>
+    /// Porta del CW su DTR/RTS: quella scelta; se vuota e il PTT va su DTR/RTS di un'altra porta scelta, quella del PTT
+    /// (interfacce a due linee, es. COM5: DTR = CW, RTS = PTT); altrimenti quella del CAT.
+    /// </summary>
+    string CwLinePortName =>
+        _s.CwPort.Length > 0 ? _s.CwPort
+        : _s.PttMethod is "dtr" or "rts" && _s.PttPort.Length > 0 ? _s.PttPort
+        : _s.RigPort;
+
     // ================================================================== regolamenti: controllo mensile
     public static string RulesStorePath => Path.Combine(Settings.ConfigDir, "regolamenti.json");
     bool _rulesRunning;
@@ -530,7 +551,7 @@ public sealed partial class AppServices : IDisposable
                 case "hamlib":
                     if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
                     { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
-                    var o = new HamlibRigOptions { Model = _s.HamlibModel, PttType = _s.PttMethod == "cat" ? HamlibPttType.Rig : HamlibPttType.None };
+                    var o = new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = _s.PttMethod == "cat" ? HamlibPttType.Rig : HamlibPttType.None };
                     if (_s.HamlibModel > 10 && _s.RigPort.Length > 0)
                     {
                         if (_s.RigShareThroughBridge) { _rigPort = Acquire(_s.RigPort, _s.RigBaud); o.SharedPort = _rigPort; }
@@ -554,7 +575,7 @@ public sealed partial class AppServices : IDisposable
                     _lanPort = new SharedPort(lan);
                     if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan));
                     int model = is990 || _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
-                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, DisplayName = RigName(model), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
                     break;
                 }
                 case "icom-lan":
@@ -571,7 +592,7 @@ public sealed partial class AppServices : IDisposable
                     if (_s.RigLanAudio && icom.Audio != null) AttachLanAudio(icom.Audio);
                     icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(icom);
-                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
                     break;
                 }
                 case "rigctld":
@@ -634,7 +655,7 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "dtr":
                 case "rts":
-                    var kp = LinePort(_s.CwPort.Length > 0 ? _s.CwPort : _s.RigPort);
+                    var kp = LinePort(CwLinePortName);
                     if (kp != null)
                     {
                         // se il PTT usa la stessa linea del keyer non serve un PTT separato
@@ -761,6 +782,7 @@ public sealed partial class AppServices : IDisposable
                 if (_rig.Split && _rig.TxFreqKHz is double tx) parts.Add($"split TX {tx:0.00}");
             }
             if (_ritHz != 0) parts.Add($"RIT {_ritHz:+0;-0} Hz");
+            if (_ptt != null && _ptt.Method is PttMethod.Dtr or PttMethod.Rts) parts.Add(_ptt.Name);
             if (_cw != null) parts.Add($"{_cw.Name} {_s.CwWpm} wpm");
             if (_rotor?.AzimuthDeg is double az) parts.Add($"rotore {az:0}°");
             if (_rttyError.Length > 0) parts.Add(_rttyError);
@@ -2402,7 +2424,7 @@ public sealed partial class AppServices : IDisposable
             L("Contest", () => _w.Session?.Def.Id ?? "(nessuno)");
             L("QSO nel log", () => _w.Session?.Log.Count ?? 0);
             L("Banche dati", () => DataStatus);
-            L("Radio", () => $"{_s.RigType} modello Hamlib {_s.HamlibModel} {_s.RigPort} {_s.RigBaud} baud, PTT {_s.PttMethod}, CW {_s.CwKeyer}");
+            L("Radio", () => $"{_s.RigType} {RigName(_s.HamlibModel)} (modello Hamlib {_s.HamlibModel}) {_s.RigPort} {_s.RigBaud} baud, PTT {_s.PttMethod}, CW {_s.CwKeyer}");
             using var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Create);
             void Add(string name, string text)
             {

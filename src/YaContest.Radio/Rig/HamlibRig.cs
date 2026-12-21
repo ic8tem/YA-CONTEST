@@ -15,6 +15,8 @@ public sealed class HamlibRigOptions
 {
     /// <summary>Numero del modello Hamlib (es. 3073 = IC-7300, 1 = finta radio di prova).</summary>
     public int Model { get; set; } = 1;
+    /// <summary>Nome della radio da mostrare (marca e modello); vuoto = «Hamlib numero».</summary>
+    public string DisplayName { get; set; } = "";
     /// <summary>Porta condivisa già aperta da YA-CONTEST (con il ponte). Se presente, <see cref="Pathname"/> è ignorato.</summary>
     public SharedPort? SharedPort { get; set; }
     /// <summary>Percorso diretto per Hamlib quando non si usa la porta condivisa.</summary>
@@ -41,9 +43,9 @@ public sealed class HamlibRig : RigBase
     int _pollCount;
     bool _splitReadable = true, _ritReadable = true;
 
-    public HamlibRig(HamlibRigOptions o) : base("Hamlib " + o.Model) { _o = o; }
+    public HamlibRig(HamlibRigOptions o) : base(o.DisplayName.Length > 0 ? o.DisplayName : "Hamlib " + o.Model) { _o = o; }
 
-    public override string Name => $"Hamlib {_o.Model}" + (_o.SharedPort != null ? " su " + _o.SharedPort.Name : _o.Pathname != "" ? " su " + _o.Pathname : "");
+    public override string Name => (_o.DisplayName.Length > 0 ? _o.DisplayName : $"Hamlib {_o.Model}") + (_o.SharedPort != null ? " su " + _o.SharedPort.Name : _o.Pathname != "" ? " su " + _o.Pathname : "");
     public override bool CanSendMorse => HamlibNative.IsLoaded && HamlibNative.CanSendMorse;
     /// <summary>Il ponte in uso (null con il percorso diretto).</summary>
     public HamlibBridge? Bridge => _bridge;

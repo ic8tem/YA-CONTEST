@@ -155,6 +155,8 @@ public sealed class Settings
     public bool AutoCheckAppUpdates { get; set; } = true;
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
+    /// <summary>Scelta del contest a tabella (una riga per contest, colonne ordinabili) invece che a elenco.</summary>
+    public bool ContestPickerTable { get; set; }
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
     /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
     public bool ShowVhfMap { get; set; } = true;

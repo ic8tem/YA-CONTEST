@@ -618,7 +618,7 @@ public sealed partial class MainWindow : Window
 
     async Task PickContest()
     {
-        var dlg = new ContestPicker(_defs);
+        var dlg = new ContestPicker(_defs, _s);
         var id = await dlg.ShowDialog<string?>(this);
         if (id != null) OpenContest(id, Path.Combine(Settings.LogDir, $"{id}_{DateTime.UtcNow:yyyyMMdd_HHmm}.yalog"));
     }

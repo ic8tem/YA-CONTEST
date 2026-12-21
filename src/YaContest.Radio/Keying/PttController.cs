@@ -31,6 +31,8 @@ public sealed class PttController : IDisposable
     }
 
     public PttMethod Method { get; }
+    /// <summary>Descrizione breve per la barra di stato (es. «PTT su RTS di COM5»).</summary>
+    public string Name => Method is PttMethod.Dtr or PttMethod.Rts && _port != null ? $"PTT su {Method.ToString().ToUpperInvariant()} di {_port.Name}" : $"PTT {Method.ToString().ToUpperInvariant()}";
     /// <summary>Attesa dopo aver alzato il PTT (ms).</summary>
     public int LeadMs { get; set; } = 30;
     /// <summary>Tempo per cui il PTT resta alzato dopo l'ultimo rilascio (ms).</summary>

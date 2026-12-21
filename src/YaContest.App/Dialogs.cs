@@ -245,7 +245,7 @@ public sealed class RadioDialog : FormDialog
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
-        _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = stessa porta del CAT.");
+        _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60), "Resta fissa: si cambia con PagSu/PagGiù (±2 WPM).");
         _cwWeight = Row("Peso del CW", Num(s.CwWeight, 25, 75), "50 = normale (linea = 3 punti); più alto = segni più pesanti. Vale per DTR/RTS, WinKeyer e audio.");
         _tci = Row("Audio e PTT via TCI", new CheckBox { IsChecked = s.TxAudioTci, Content = "SunSDR / ExpertSDR (come WavPTT)" }, "Messaggi vocali, AFSK e TUNE in RTTY vanno alla radio via TCI, PTT compreso, invece che dalla scheda audio.");
@@ -630,26 +630,68 @@ public sealed class ContestPicker : Window
     /// <summary>HF se ha almeno una banda HF (anche con in più 6 m o VHF); altrimenti VHF/UHF/SHF.</summary>
     static bool IsHf(ContestDefinition d) => d.Bands.Count == 0 || d.Bands.Any(b => !VhfBands.Contains(b));
 
-    public ContestPicker(IReadOnlyList<ContestDefinition> defs)
+    static int _sortCol, _sortDir = 1;   // vista a tabella: colonna e verso dell'ordinamento
+
+    public ContestPicker(IReadOnlyList<ContestDefinition> defs, Settings? settings = null)
     {
-        Title = "Nuovo contest"; Width = 760; Height = 600; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Title = "Nuovo contest"; Width = 980; Height = 640; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var filter = new TextBox { Watermark = "Cerca (nome o codice Cabrillo)" };
         // ambito: HF (anche quelli con in più i 6 m o le VHF) oppure solo VHF/UHF/microonde, come in docs/CONTEST.md
         var scope = new ComboBox { ItemsSource = new[] { "Tutti", "HF", "VHF / UHF / SHF" }, SelectedIndex = _scope, Width = 170, Margin = new Thickness(8, 0, 0, 0) };
+        // vista: elenco (due righe per contest) o tabella (una riga, colonne ordinabili); la scelta resta nelle impostazioni
+        var view = new ComboBox { ItemsSource = new[] { "Vista: elenco", "Vista: tabella" }, SelectedIndex = settings?.ContestPickerTable == true ? 1 : 0, Width = 150, Margin = new Thickness(8, 0, 0, 0) };
         var top = new DockPanel { Margin = new Thickness(12) };
+        DockPanel.SetDock(view, Dock.Right); top.Children.Add(view);
         DockPanel.SetDock(scope, Dock.Right); top.Children.Add(scope); top.Children.Add(filter);
         var list = new ListBox { Margin = new Thickness(12, 0) };
+        const string Cols = "3*,1.3*,1.3*,1.6*,4*";
+        string[] heads = { "Contest", "Cabrillo", "Modi", "Bande", "Quando" };
+        var header = new Grid { ColumnDefinitions = new ColumnDefinitions(Cols), Margin = new Thickness(24, 0, 30, 4) };
+        static string Bands(ContestDefinition d) => string.Join(" ", d.Bands);
+        static string WhenShort(ContestDefinition d) => d.When.Split('\n')[0];
+        Func<ContestDefinition, string>[] key = { d => d.Name, d => d.Cabrillo, d => string.Join("/", d.Modes), Bands, WhenShort };
+        bool Table() => view.SelectedIndex == 1;
         void Fill()
         {
             var f = (filter.Text ?? "").Trim();
             int sc = Math.Max(0, scope.SelectedIndex);
-            list.ItemsSource = defs.Where(d => sc == 0 || (sc == 1) == IsHf(d))
-                .Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase))
-                .Select(d => new ListBoxItem { Tag = d.Id, Content = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 } }).ToList();
+            var sel = defs.Where(d => sc == 0 || (sc == 1) == IsHf(d))
+                .Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase));
+            header.IsVisible = Table();
+            if (!Table())
+            {
+                list.ItemsSource = sel.Select(d => new ListBoxItem { Tag = d.Id, Content = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 } }).ToList();
+                return;
+            }
+            sel = _sortDir > 0 ? sel.OrderBy(key[_sortCol], StringComparer.CurrentCultureIgnoreCase) : sel.OrderByDescending(key[_sortCol], StringComparer.CurrentCultureIgnoreCase);
+            list.ItemsSource = sel.Select(d =>
+            {
+                var g = new Grid { ColumnDefinitions = new ColumnDefinitions(Cols) };
+                for (int i = 0; i < heads.Length; i++)
+                {
+                    var t = new TextBlock { Text = key[i](d), FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
+                    ToolTip.SetTip(t, i == 4 ? d.When + "\n" + d.RulesVersion : key[i](d));
+                    Grid.SetColumn(t, i); g.Children.Add(t);
+                }
+                return new ListBoxItem { Tag = d.Id, Content = g, Padding = new Thickness(12, 3) };
+            }).ToList();
         }
+        void Heads()
+        {
+            header.Children.Clear();
+            for (int i = 0; i < heads.Length; i++)
+            {
+                int col = i;
+                var hb = new Button { Content = heads[i] + (col == _sortCol ? (_sortDir > 0 ? " ▲" : " ▼") : ""), FontSize = 12, FontWeight = FontWeight.Bold, Background = Brushes.Transparent, Padding = new Thickness(0, 2), HorizontalAlignment = HorizontalAlignment.Left };
+                hb.Click += (_, _) => { if (_sortCol == col) _sortDir = -_sortDir; else { _sortCol = col; _sortDir = 1; } Heads(); Fill(); };
+                Grid.SetColumn(hb, i); header.Children.Add(hb);
+            }
+        }
+        Heads();
         filter.TextChanged += (_, _) => Fill();
         scope.SelectionChanged += (_, _) => { _scope = Math.Max(0, scope.SelectedIndex); Fill(); };
+        view.SelectionChanged += (_, _) => { if (settings != null) { settings.ContestPickerTable = Table(); settings.Save(); } Fill(); };
         Fill();
         Opened += (_, _) => filter.Focus();
         var ok = new Button { Content = "Apri", IsDefault = true, Width = 100 };
@@ -657,6 +699,7 @@ public sealed class ContestPicker : Window
         list.DoubleTapped += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
         var dp = new DockPanel();
         DockPanel.SetDock(top, Dock.Top); dp.Children.Add(top);
+        DockPanel.SetDock(header, Dock.Top); dp.Children.Add(header);
         var b = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12) }; b.Children.Add(ok);
         DockPanel.SetDock(b, Dock.Bottom); dp.Children.Add(b);
         dp.Children.Add(list);

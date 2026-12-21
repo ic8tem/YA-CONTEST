@@ -209,7 +209,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 ### Nuovo contest
 
-**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
+**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. A destra si sceglie l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e la vista: **elenco** (due righe per contest, di serie) o **tabella** (una riga per contest con le colonne Contest, Cabrillo, Modi, Bande, Quando; un clic sul titolo di una colonna ordina, un altro clic inverte; il testo completo compare passando col mouse). La vista scelta resta. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
 
 All'avvio il programma riapre l'ultimo contest e l'ultimo log. Se si apre un contest senza un log indicato, il file è `CODICE_AAAA.yalog`.
 
@@ -930,7 +930,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Coda del PTT (ms) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) | vuota | capitolo 10 |
 | Manipolazione CW | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer | vuota | vuota = porta del CAT |
+| Porta CW / Winkeyer | vuota | vuota = porta del PTT se il PTT è su DTR/RTS di un'altra porta (interfaccia a due linee: DTR = CW, RTS = PTT), altrimenti porta del CAT |
 | Velocità CW (WPM) | 28 | 10–60; poi si cambia con PagSu/PagGiù |
 | Peso del CW | 50 | 25–75 |
 | Audio e PTT via TCI | spenta | SunSDR / ExpertSDR: messaggi vocali, AFSK e TUNE in RTTY via TCI, PTT compreso |

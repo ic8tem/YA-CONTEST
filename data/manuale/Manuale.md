@@ -81,18 +81,18 @@ Dentro la cartella del profilo:
 2. **File › Nuovo contest…**: scegli il contest (capitolo 4).
 3. **Impostazioni › Radio, keyer e audio…**: collegamento della radio, PTT, CW, RTTY, audio.
 4. **Impostazioni › Rete…**: cluster, UDP, punteggio online.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati**.
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**.
 6. Per la fonia: **Impostazioni › Macro e messaggi vocali…**.
 
 ### Aggiornare le banche dati
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** scarica `cty.dat` da country-files.com (AD1C) e `MASTER.SCP` da supercheckpartial.com. I file vanno nel profilo; il programma li rilegge subito e riapre il contest, così paesi e punti si ricalcolano. Un messaggio nella barra in basso dice cosa è stato aggiornato.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** scarica `cty.dat` da country-files.com (AD1C) e `MASTER.SCP` da supercheckpartial.com. I file vanno nel profilo; il programma li rilegge subito e riapre il contest, così paesi e punti si ricalcolano. Un messaggio nella barra in basso dice cosa è stato aggiornato.
 
 **Aggiornamenti del programma.** A ogni avvio (dopo 15 secondi) e poi ogni 6 ore, YA-CONTEST guarda su GitHub se c'è una versione più nuova (anche di prova). Se c'è, una finestra la propone: su Windows **Scarica e installa** scarica il setup giusto (64 bit o Windows 7 32 bit) e lo avvia, il programma si chiude e log e impostazioni restano; sugli altri sistemi si apre la pagina della release. **Salta questa versione** non la propone più all'avvio. **Aiuto › Controlla aggiornamenti del programma** fa il controllo a mano; **Aiuto › Controllo automatico degli aggiornamenti** lo accende o lo spegne.
 
 **Banche dati incluse.** Il pacchetto contiene già `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatori VHF) e `vhfdb_eme_ghz.txt` (EME e GHz), nella cartella `data/db` del programma: il check partial, l'N+1 e i locatori funzionano subito. Un file con lo stesso nome nella cartella `dati` del profilo prende il posto di quello incluso. Al primo avvio, e poi ogni 7 giorni, il programma scarica da solo `cty.dat` e `MASTER.SCP` aggiornati (in silenzio; solo se c'è qualcosa di nuovo compare un messaggio). I locatori VHF del robot IARU non si scaricano da soli, perché il sito non lo permette ai programmi: resta la copia inclusa finché non ne metti una nuova nella cartella `dati`. Se il check partial non trova nessuna banca dati, nel riquadro compare un avviso con il rimedio.
 
-**Impostazioni › Apri cartella banche dati…** apre la cartella `dati`. Puoi copiarci a mano:
+**Impostazioni › Banche dati › Apri cartella banche dati…** apre la cartella `dati`. Puoi copiarci a mano:
 
 | File | Uso |
 |---|---|
@@ -132,7 +132,7 @@ A sinistra: `QSO`, `Punti`, `Molt.`, `QTC`, `ODX` (VHF), `Rate` sugli ultimi 10 
 
 ### Disposizione automatica
 
-Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) la disposizione dipende dalla larghezza della finestra, divisa per la dimensione scelta in Caratteri e dimensione:
+Con **Visualizza › Disposizione pannelli…** su «automatica» (di serie) la disposizione dipende dalla larghezza della finestra, divisa per la dimensione scelta in Caratteri e dimensione:
 
 | Larghezza | Disposizione |
 |---|---|
@@ -140,7 +140,7 @@ Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) l
 | 1200–1700 px (media) | a sinistra la band map; log, Check partial fisso, schede (Mappa, QTC, Punti) |
 | oltre 1700 px (larga) | a sinistra la band map; al centro il log con sotto testo ricevuto e QTC affiancati; a destra Check in alto e schede in basso (nei contest VHF con la mappa: mappa grande in alto a destra, Check e Punti in schede sotto) |
 
-Nei contest VHF la mappa è facoltativa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (di serie sì).
+Nei contest VHF la mappa è facoltativa: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (di serie sì).
 
 Fra una colonna e l'altra c'è una divisione da trascinare col mouse per allargare o stringere le colonne (band map, log, check, punti/mappa); le larghezze scelte restano, per ogni disposizione.
 
@@ -148,11 +148,11 @@ Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, F
 
 **Fascia del punteggio.** Sotto la striscia della radio, in grande: QSO, punti, moltiplicatori (se il contest li ha), QTC e rate. Nella striscia della radio, accanto allo stato della radio: nei contest VHF l'**ODX** (nominativo e km) con il punteggio a destra nella fascia; in HF il **punteggio**. Nel log l'ultima colonna mostra i moltiplicatori nuovi e, nei contest con bonus (IAC: quadrato nuovo), il bonus preso con quel QSO (es. «bonus +500 JN61»).
 
-**Righe del log.** Clic destro su una riga del log apre la finestra di modifica di quel QSO (OK salva, Annulla lascia com'era; il punteggio si ricalcola da capo in ogni caso). Clic destro sullo spazio vuoto del log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20). Lo stesso da **Impostazioni › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
+**Righe del log.** Clic destro su una riga del log apre la finestra di modifica di quel QSO (OK salva, Annulla lascia com'era; il punteggio si ricalcola da capo in ogni caso). Clic destro sullo spazio vuoto del log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20). Lo stesso da **Visualizza › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
 
 ### Disposizione a zone personalizzata
 
-In **Impostazioni › Disposizione pannelli…** spunta **Personalizzata** e scegli una zona per ogni pannello:
+In **Visualizza › Disposizione pannelli…** spunta **Personalizzata** e scegli una zona per ogni pannello:
 
 | Zona | Posizione |
 |---|---|
@@ -179,7 +179,7 @@ Più pannelli nella stessa zona diventano schede. Una zona vuota sparisce; senza
 
 ### Caratteri e dimensione
 
-**Impostazioni › Caratteri e dimensione…**:
+**Visualizza › Caratteri e dimensione…**:
 
 | Casella | Cosa fa |
 |---|---|
@@ -192,7 +192,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 **Per sezione della finestra.** Sotto le caselle generali c'è una tabella con una riga per ogni parte della finestra: Log, Bandmap e cluster, Check partial, Testo ricevuto (RTTY/CW), Punti, QTC, Mappa e Riga di inserimento (nominativo, campi dello scambio e le righe di informazione sotto; i tasti F1–F12 no). Per ognuna scegli il **carattere** («come il resto» = quello generale) e la **dimensione** in punti, riferita al testo principale della sezione (per esempio i nominativi del check partial o il campo del nominativo); «auto» = dimensione di serie, scritta tra parentesi. Il resto della sezione (titoli, intestazioni, campi) cresce o cala in proporzione, compresi i nominativi disegnati nella bandmap e le scritte della mappa. L'anteprima mostra la scelta; **Ripristina** riporta una riga a «come il resto / auto», **Ripristina tutte le sezioni** le riporta tutte. Le scelte valgono subito dopo OK, senza riavviare, e si sommano alla Dimensione generale (%).
 
-**Tema chiaro / scuro** (menu Impostazioni) cambia subito i colori; di serie il tema è scuro.
+**Tema chiaro / scuro** (menu Visualizza) cambia subito i colori; di serie il tema è scuro.
 
 ### I pannelli
 
@@ -200,7 +200,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 **Check partial.** Quattro gruppi: nominativi di MASTER.SCP/Master.dta che contengono quello che scrivi (quello identico in colore), **N+1** (nominativi che differiscono di un segno, ordinati per l'errore tipico del modo), **Nel log** (ultimi QSO con nominativi simili; in grigio quelli sulla banda attuale), **Call history / locatore**. Clic su un nominativo: va nel campo del nominativo.
 
-**Moltiplicatori per banda e per modo** (**Modifica › Moltiplicatori per banda e per modo…** o **Ctrl+M**): una finestra con una tabella per ogni tipo di moltiplicatore (paese, zona, IOTA, provincia…); per ogni valore collegato un segno di spunta nelle colonne delle bande e dei modi (CW, SSB, DIG) dove l'hai già lavorato, e in fondo i totali. Si aggiorna da sola a ogni QSO; la casella **Cerca** filtra (es. DL, 14, EU-031).
+**Moltiplicatori per banda e per modo** (**Visualizza › Moltiplicatori per banda e per modo…** o **Ctrl+M**): una finestra con una tabella per ogni tipo di moltiplicatore (paese, zona, IOTA, provincia…); per ogni valore collegato un segno di spunta nelle colonne delle bande e dei modi (CW, SSB, DIG) dove l'hai già lavorato, e in fondo i totali. Si aggiorna da sola a ogni QSO; la casella **Cerca** filtra (es. DL, 14, EU-031).
 
 **Punteggio.** Tabella per banda con QSO, punti e una colonna per ogni tipo di moltiplicatore, poi i totali, il punteggio, la formula, (dai 50 MHz in su) le colonne **Media pt** (punti per QSO, con il calcolo del regolamento) e **Media km** (media reale della distanza, senza moltiplicatori né punti bonus), i doppi, il rate sugli ultimi 10 e 100 QSO e la durata.
 
@@ -230,7 +230,7 @@ Quando apri un contest:
 
 ### Il file del log
 
-Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica, cancellazione e QTC è una riga scritta subito su disco. Se il PC si spegne si perde al massimo il QSO in corso; una riga rimasta a metà dopo un crash si salta alla rilettura. **Impostazioni › Apri cartella dei log** apre la cartella.
+Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica, cancellazione e QTC è una riga scritta subito su disco. Se il PC si spegne si perde al massimo il QSO in corso; una riga rimasta a metà dopo un crash si salta alla rilettura. **File › Apri cartella dei log** apre la cartella.
 
 ### Dati e categoria di questo contest
 
@@ -337,7 +337,7 @@ Il punteggio si ricalcola da solo a ogni QSO, modifica o cancellazione. I doppi 
 
 | Azione | Come |
 |---|---|
-| Modificare un QSO | doppio clic sulla riga, o **Modifica › Modifica QSO selezionato** |
+| Modificare un QSO | doppio clic sulla riga, o **Modifica › Modifica QSO selezionato (o l'ultimo)** |
 | Cancellare un QSO | Canc sulla riga, o **Modifica › Cancella QSO selezionato** |
 | Annullare l'ultima modifica | **Ctrl+Maiusc+Z**, o **Modifica › Annulla ultima modifica al log** |
 | Cancellare la riga di inserimento | **Alt+W** |
@@ -402,7 +402,7 @@ Nella sezione RTTY della finestra delle macro c'è **A capo automatico — A cap
 
 ### Importare le macro di N1MM
 
-**File › Importa macro N1MM (.mc)…** legge uno o più file `.mc`. Si usano i tasti F1–F12 della prima sezione (RUN); le macro S&P che seguono non si leggono. Il gruppo si ricava così: file con WAV o con «SSB» nel nome → messaggi vocali; «Digi» o «RTTY» nel nome, o `{TX}` nel testo → RTTY; altrimenti CW. Le variabili di N1MM si convertono (`{SENTRST}` → 599, `#` → `{NR}`); quelle che YA-CONTEST non conosce si tolgono.
+**File › Importa › Macro N1MM (.mc)…** legge uno o più file `.mc`. Si usano i tasti F1–F12 della prima sezione (RUN); le macro S&P che seguono non si leggono. Il gruppo si ricava così: file con WAV o con «SSB» nel nome → messaggi vocali; «Digi» o «RTTY» nel nome, o `{TX}` nel testo → RTTY; altrimenti CW. Le variabili di N1MM si convertono (`{SENTRST}` → 599, `#` → `{NR}`); quelle che YA-CONTEST non conosce si tolgono.
 
 ## 7. CW
 
@@ -651,7 +651,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 > NOTA: La diversity lavora con l'audio della radio dalla scheda audio. Con le radio in rete (audio LAN) si può usare l'SDR da solo.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** apre una finestra a parte (si può spostare su un altro schermo) con lo spettro (sopra) e la cascata (sotto) di tutta la banda ricevuta dall'SDR (192 kHz di serie), anche fuori dal CW: se l'SDR non è già acceso, si accende per il panadapter.
+**Panadapter.** **Visualizza › Panadapter SDRplay…** apre una finestra a parte (si può spostare su un altro schermo) con lo spettro (sopra) e la cascata (sotto) di tutta la banda ricevuta dall'SDR (192 kHz di serie), anche fuori dal CW: se l'SDR non è già acceso, si accende per il panadapter.
 
 - la scala in alto è nella frequenza vera, anche con i transverter (della radio o dell'SDR);
 - la **linea arancione** è la frequenza della radio; sotto il mouse una linea tratteggiata dice la frequenza del punto;
@@ -874,7 +874,7 @@ Il **nominativo di stazione** di una via sostituisce il tuo in quella via: serve
 
 Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel contest **DXpedition**; con **Anche nei contest** in tutti i contest. Senza rete i QSO restano in coda e partono quando torna. Servono **E-mail**, **Password** (meglio la «Application Password» di Club Log), **Nominativo del log** (vuoto = quello della stazione) e la **Chiave API**, che Club Log dà su richiesta al suo helpdesk.
 
-**Impostazioni › Invia tutto il log a Club Log** manda tutto il log in un file: per il primo invio o dopo una lunga assenza di rete.
+**File › Invia tutto il log a Club Log** manda tutto il log in un file: per il primo invio o dopo una lunga assenza di rete.
 
 ### QRZ.com
 
@@ -884,14 +884,14 @@ Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel c
 
 ## 14. Esportazioni e invio del log
 
-Menu **File**:
+Menu **File › Esporta**:
 
 | Voce | File |
 |---|---|
-| Esporta Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 con l'intestazione e la categoria del contest, il punteggio dichiarato e i QTC |
-| Esporta ADIF… | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… | un file `NOMINATIVO_banda.edi` per banda (REG1TEST), nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
-| Esporta CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 con l'intestazione e la categoria del contest, il punteggio dichiarato e i QTC |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | un file `NOMINATIVO_banda.edi` per banda (REG1TEST), nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punti e moltiplicatori per banda, doppi, QTC, ODX, punteggio |
 
@@ -904,7 +904,7 @@ Particolarità del Cabrillo, secondo i regolamenti:
 - colonna del trasmettitore per WRTC e multi-two;
 - CQ WW RTTY: «DX» per le stazioni fuori da USA e Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Importare.** **File › Importa Cabrillo/ADIF…** aggiunge i QSO al contest aperto, saltando quelli già presenti (stesso nominativo, banda, modo e orario). **File › Importa definizione N1MM (.udc)…** aggiunge un contest (salvato in `contest` nel profilo): controlla punti e moltiplicatori, l'UDC non li descrive tutti.
+**Importare.** **File › Importa › Log Cabrillo o ADIF…** aggiunge i QSO al contest aperto, saltando quelli già presenti (stesso nominativo, banda, modo e orario). **File › Importa › Definizione di contest N1MM (.udc)…** aggiunge un contest (salvato in `contest` nel profilo): controlla punti e moltiplicatori, l'UDC non li descrive tutti.
 
 L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file Cabrillo (o EDI) esportato.
 
@@ -1009,18 +1009,15 @@ Il significato è nei capitoli 11, 12 e 13.
 
 Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anche **A capo automatico**) e **Fonia (SSB)**: capitoli 6 e 9. La finestra si apre anche col tasto destro su un pulsante F.
 
-### Le voci dirette del menu Impostazioni
+### I menu in breve
 
-| Voce | Cosa fa |
+| Menu | Voci |
 |---|---|
-| Invio: … — cambia | ESM ↔ stile CT/QARTest |
-| Righe del log: … — cambia | tutte, ultime 5, 10, 15, 20 |
-| Tema chiaro / scuro | cambia il tema |
-| Scarica cty.dat e MASTER.SCP aggiornati | capitolo 2 |
-| Invia tutto il log a Club Log | capitolo 13 |
-| Apri cartella banche dati… | cartella `dati` |
-| Apri cartella messaggi vocali… | cartella `voce` |
-| Apri cartella dei log | cartella `log` |
+| File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
+| Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
+| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter SDRplay; Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES) |
+| Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`); Apri cartella messaggi vocali (`voce`) |
+| Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Controlla aggiornamenti del programma, Controllo automatico sì/no; file di diagnosi; Informazioni e crediti |
 
 ## 16. Tasti rapidi
 

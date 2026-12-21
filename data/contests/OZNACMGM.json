@@ -1,0 +1,135 @@
+{
+ "id": "OZNACMGM",
+ "name": "NAC MGM OZ – test di attività digitali EDR (mercoledì) 144/432/1296 MHz",
+ "cabrillo": "NAC-MGM",
+ "sponsor": "EDR (Experimenterende Danske Radioamatører), VUSHF-udvalget",
+ "rulesUrl": "https://vushf.dk/nac-mgm/",
+ "rulesVersion": "NAC MGM regler gældende fra 1 januar 2023 (pagina «NAC MGM (2025)», ultimo aggiornamento 29/12/2022, https://vushf.dk/nac-mgm/) + annuncio «Nye regler for OZ MGM testerne fra 1 januar 2023» del 20/11/2022 + annuncio del 1/12/2024 (dal 2026 il digitale di 144 MHz e oltre si fa il mercoledì); nessuna versione 2026/2027 separata · verificato il 2026-12-21",
+ "when": "1°, 2° e 3° mercoledì di ogni mese, 17:00–21:00 UTC (19–23 ora legale danese, 18–22 ora solare): 144 MHz 1° mercoledì, 432 MHz 2° mercoledì, 1,3 GHz 3° mercoledì (stessi orari dell'FT8 Activity europeo). 2027 (calcolate dalla regola): 144 MHz 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432 MHz 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12; 1,3 GHz 20/1, 17/2, 17/3, 21/4, 19/5, 16/6, 21/7, 18/8, 15/9, 20/10, 17/11, 15/12",
+ "modes": [
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato WWL (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Test mensili di attività in modi digitali (MGM) dell'EDR, nati come versione danese del test FT8 europeo e gestiti dal robot NAC di vushf.dk (gare «NAC-MGM-144», «NAC-MGM-432», «NAC-MGM-1296»). Aperti a tutti i radioamatori con licenza in Danimarca (per gli altri non indicato: le stazioni straniere si possono collegare). Ogni banda è una gara a sé con classifica e classifica annuale sui 9 migliori test (il programma somma tutto). Classi per potenza: MGML Low Power (2 m fino a 100 W, 70 cm fino a 50 W, 23 cm fino a 10 W) e MGMH High Power (oltre questi limiti). Modi: tutti i modi MGM (generati dalla macchina) ammessi dalla licenza; FT8 senza contest mode; vietati ripetitori attivi, satelliti ed EME; skeds e autospot ammessi secondo le regole abituali; vietati i programmi che completano i QSO in automatico. Scambio: nominativo, rapporto reale del modo usato (es. -9) e locatore a 4 caratteri (es. OZ5TG -9 JO55); nessun progressivo. Punti: 1 punto per km dal proprio locatore a 6 caratteri al centro del quadrato a 4 caratteri del corrispondente (il robot corregge i punti se nel log c'è il locatore completo) + 500 punti per ogni quadrato WWL lavorato. L'annuncio del 2022 parla invece di distanza tra i centri dei due quadrati a 4 caratteri: il programma segue il testo del regolamento (proprio locatore completo). Ogni stazione vale una volta per banda (anche /A, /P); i doppi restano nel log a 0 punti, chi reclama punti per un doppio perde 10 volte i punti reclamati. I log sono controllati a campione: vale il dato inviato, un errore annulla il QSO; un log con lo stesso rapporto in tutti i QSO può essere rifiutato. Log EDI (REG1TEST) sul robot EDR vushf.dk/contest entro l'8° giorno dopo il test (dopo è rifiutato), con PBand della banda (144 MHz, 432 MHz, 1,3 GHz) e PSect MGML o MGMH; indicare in PClub la sezione locale EDR per il campionato delle sezioni (punti ×1 a 144 MHz, ×3 a 432 MHz, ×5 a 1296 MHz). Diploma EDR ai primi 3 di ogni sezione. Dal 2027 nel NAC del martedì (file NAC) i digitali sono di nuovo ammessi nelle ultime 2 ore da 144 MHz in su; il test MGM del mercoledì resta nel calendario del robot (risultati fino a novembre 2026). Reclami a nac@vushf.dk con «NAC» nell'oggetto.",
+ "rules": {
+  "source": "NAC MGM regler (EDR) https://vushf.dk/nac-mgm/, annunci https://vushf.dk/nye-regler-for-oz-mgm-testerne-fra-1-januar-2023/ e https://vushf.dk/nye-regler-for-50-og-70-mhz-aktivitetstesterne-fra-1-1-2025-og-opdeling-i-digitale-og-analoge-tester-fra-2026/, risultati sul robot https://vushf.dk/contest/?contest=2469 (NAC-MGM 144 MHz novembre 2026), tutti letti con Chromium, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM",
+      "PH"
+     ]
+    },
+    "reason": "NAC MGM: solo modi digitali generati dalla macchina (FT8, FT4, MSK144, Q65…)"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "MGML 2M",
+    "label": "144 MHz – MGML Low Power (fino a 100 W)",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "2M",
+    "mode": "DIGI",
+    "notes": "PBand=144 MHz, PSect=MGML."
+   },
+   {
+    "id": "MGMH 2M",
+    "label": "144 MHz – MGMH High Power (oltre 100 W)",
+    "power": "HIGH",
+    "band": "2M",
+    "mode": "DIGI",
+    "notes": "PBand=144 MHz, PSect=MGMH."
+   },
+   {
+    "id": "MGML 432",
+    "label": "432 MHz – MGML Low Power (fino a 50 W)",
+    "power": "LOW",
+    "powerMaxW": 50,
+    "band": "432",
+    "mode": "DIGI",
+    "notes": "PBand=432 MHz, PSect=MGML."
+   },
+   {
+    "id": "MGMH 432",
+    "label": "432 MHz – MGMH High Power (oltre 50 W)",
+    "power": "HIGH",
+    "band": "432",
+    "mode": "DIGI",
+    "notes": "PBand=432 MHz, PSect=MGMH."
+   },
+   {
+    "id": "MGML 1.2G",
+    "label": "1,3 GHz – MGML Low Power (fino a 10 W)",
+    "power": "LOW",
+    "powerMaxW": 10,
+    "band": "1.2G",
+    "mode": "DIGI",
+    "notes": "PBand=1,3 GHz, PSect=MGML."
+   },
+   {
+    "id": "MGMH 1.2G",
+    "label": "1,3 GHz – MGMH High Power (oltre 10 W)",
+    "power": "HIGH",
+    "band": "1.2G",
+    "mode": "DIGI",
+    "notes": "PBand=1,3 GHz, PSect=MGMH."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vushf.dk/contest",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Un log EDI (REG1TEST) per test sul robot EDR entro l'8° giorno; PBand e PSect (MGML/MGMH) corretti, altrimenti il log è rifiutato. PClub = sezione locale EDR per il campionato delle sezioni."
+  }
+ }
+}

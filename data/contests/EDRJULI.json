@@ -1,0 +1,315 @@
+{
+ "id": "EDRJULI",
+ "name": "EDR VHF-UHF-SHF Juli contest (NRAU, Danimarca) 50 MHz e oltre",
+ "cabrillo": "EDR-JULI",
+ "sponsor": "EDR (Experimenterende Danske Radioamatører), VUSHF-udvalget, per la NRAU",
+ "rulesUrl": "https://vushf.dk/contest/edr-juli-contest/",
+ "rulesVersion": "EDR's VHF-UHF-SHF Juli contest, regolamento PDF del 2018 (EN https://vushf.dk/vushf/wp-content/uploads/2018/04/EDR-Juli-vushf-test-uk.pdf, DK https://vushf.dk/vushf/wp-content/uploads/2018/04/EDR-Juli-vushf-test.pdf), ancora quello collegato dalla pagina della gara; nessuna versione 2026/2027 pubblicata · verificato il 2026-12-21",
+ "when": "primo weekend completo di luglio, sabato 14:00 – domenica 14:00 UTC (24 ore; la sezione C conta al massimo 6 ore). 2026: 4–5/7 (inizio sul robot 2026-07-04 16:00 ora danese); 2027 (calcolato dalla regola): 3–4/7",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato WWL (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Gara nordica annuale di luglio della NRAU organizzata dall'EDR (il weekend di luglio del calendario NRAU: SRAL marzo, SSA maggio, EDR luglio, NRRL settembre e ottobre). Invitati tutti i radioamatori con licenza di Åland, Danimarca, Fær Øer, Finlandia, Islanda, Norvegia e Svezia; per le stazioni di altri paesi il regolamento non indica nulla (non indicato). Sezioni: A singolo operatore, B multi operatore, C sezione 6 ore (singolo o multi); premi ai primi 3 di ogni sezione per ogni banda (ogni banda è una classifica a sé, il programma somma tutto in un solo punteggio). Bande: tutte le bande VHF/UHF/SHF da 50 MHz in su; tutti i modi secondo i band plan IARU Region 1 (nessun limite sui digitali indicato); vietati ripetitori attivi ed EME. Scambio: RS(T) + progressivo da 001 + locatore (per banda: un log separato per ogni banda). Punti: 1 punto per km + 500 punti bonus per ogni quadrato WWL (4 caratteri) per banda; a differenza del NAC il regolamento non prevede moltiplicatori di banda per le microonde. Una stazione vale una volta per banda (regola generale EDR, il regolamento non la ripete). Sezione 6 ore: al massimo due periodi, pausa tra i due superiore a 2 ore; il robot considera solo i QSO delle 6 ore combinate e accetta il log completo. Log EDI (REG1TEST) sul robot EDR http://vushf.dk/contest entro il secondo lunedì dopo il weekend della gara, con PBand della banda e PSect = A, B o C e orari UTC, altrimenti il log è rifiutato. Risultati sul robot vushf.dk/contest (sezioni «EDR July single/multi/6 Hours VUHF», pubblicati per 2024, 2025 e 2026; nel 2026 pochissimi partecipanti). I punti della gara di luglio si sommano anche al campionato delle sezioni locali EDR (afdelingsmesterskab). Informazioni: contest@vushf.dk. LIMITI DEL PROGRAMMA: la sezione C è controllata solo come limite di 6 ore di attività con pause di almeno 2 ore; il programma non sceglie da solo le 6 ore migliori né controlla il massimo di due periodi (lo fa il robot). Valgono anche le EDR Basic Contest Rules (https://vushf.dk/contest/basic-contest-rules/).",
+ "rules": {
+  "source": "EDR's VHF-UHF-SHF Juli contest (PDF 2018, inglese e danese, letti con Chromium) https://vushf.dk/contest/edr-juli-contest/, risultati 2024–2026 sul robot https://vushf.dk/contest/?year=2026&month=7 (EDR July single VUHF https://vushf.dk/contest/?contest=2497), verificato il 2026-12-21",
+  "forbidden": [],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A 6M",
+    "label": "6M – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "6M",
+    "notes": "Log EDI con PBand=50 MHz e PSect=A."
+   },
+   {
+    "id": "B 6M",
+    "label": "6M – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "6M",
+    "notes": "Log EDI con PBand=50 MHz e PSect=B."
+   },
+   {
+    "id": "C 6M",
+    "label": "6M – C sezione 6 ore (singolo o multi)",
+    "band": "6M",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 4M",
+    "label": "4M – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "4M",
+    "notes": "Log EDI con PBand=70 MHz e PSect=A."
+   },
+   {
+    "id": "B 4M",
+    "label": "4M – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "4M",
+    "notes": "Log EDI con PBand=70 MHz e PSect=B."
+   },
+   {
+    "id": "C 4M",
+    "label": "4M – C sezione 6 ore (singolo o multi)",
+    "band": "4M",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 2M",
+    "label": "2M – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "2M",
+    "notes": "Log EDI con PBand=144 MHz e PSect=A."
+   },
+   {
+    "id": "B 2M",
+    "label": "2M – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "2M",
+    "notes": "Log EDI con PBand=144 MHz e PSect=B."
+   },
+   {
+    "id": "C 2M",
+    "label": "2M – C sezione 6 ore (singolo o multi)",
+    "band": "2M",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 432",
+    "label": "432 – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "432",
+    "notes": "Log EDI con PBand=432 MHz e PSect=A."
+   },
+   {
+    "id": "B 432",
+    "label": "432 – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "432",
+    "notes": "Log EDI con PBand=432 MHz e PSect=B."
+   },
+   {
+    "id": "C 432",
+    "label": "432 – C sezione 6 ore (singolo o multi)",
+    "band": "432",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 1.2G",
+    "label": "1.2G – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "1.2G",
+    "notes": "Log EDI con PBand=1,3 GHz e PSect=A."
+   },
+   {
+    "id": "B 1.2G",
+    "label": "1.2G – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "1.2G",
+    "notes": "Log EDI con PBand=1,3 GHz e PSect=B."
+   },
+   {
+    "id": "C 1.2G",
+    "label": "1.2G – C sezione 6 ore (singolo o multi)",
+    "band": "1.2G",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 2.3G",
+    "label": "2.3G – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "2.3G",
+    "notes": "Log EDI con PBand=2,3 GHz e PSect=A."
+   },
+   {
+    "id": "B 2.3G",
+    "label": "2.3G – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "2.3G",
+    "notes": "Log EDI con PBand=2,3 GHz e PSect=B."
+   },
+   {
+    "id": "C 2.3G",
+    "label": "2.3G – C sezione 6 ore (singolo o multi)",
+    "band": "2.3G",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 3.4G",
+    "label": "3.4G – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "3.4G",
+    "notes": "Log EDI con PBand=3,4 GHz e PSect=A."
+   },
+   {
+    "id": "B 3.4G",
+    "label": "3.4G – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "3.4G",
+    "notes": "Log EDI con PBand=3,4 GHz e PSect=B."
+   },
+   {
+    "id": "C 3.4G",
+    "label": "3.4G – C sezione 6 ore (singolo o multi)",
+    "band": "3.4G",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 5.7G",
+    "label": "5.7G – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "5.7G",
+    "notes": "Log EDI con PBand=5,7 GHz e PSect=A."
+   },
+   {
+    "id": "B 5.7G",
+    "label": "5.7G – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "5.7G",
+    "notes": "Log EDI con PBand=5,7 GHz e PSect=B."
+   },
+   {
+    "id": "C 5.7G",
+    "label": "5.7G – C sezione 6 ore (singolo o multi)",
+    "band": "5.7G",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 10G",
+    "label": "10G – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "10G",
+    "notes": "Log EDI con PBand=10 GHz e PSect=A."
+   },
+   {
+    "id": "B 10G",
+    "label": "10G – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "10G",
+    "notes": "Log EDI con PBand=10 GHz e PSect=B."
+   },
+   {
+    "id": "C 10G",
+    "label": "10G – C sezione 6 ore (singolo o multi)",
+    "band": "10G",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   },
+   {
+    "id": "A 24G",
+    "label": "24G – A singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "24G",
+    "notes": "Log EDI con PBand=24 GHz e PSect=A."
+   },
+   {
+    "id": "B 24G",
+    "label": "24G – B multi operatore",
+    "operator": "MULTI-OP",
+    "band": "24G",
+    "notes": "Log EDI con PBand=24 GHz e PSect=B."
+   },
+   {
+    "id": "C 24G",
+    "label": "24G – C sezione 6 ore (singolo o multi)",
+    "band": "24G",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 120,
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vushf.dk/contest",
+   "format": "edi",
+   "notes": "Un log EDI (REG1TEST) per banda sul robot EDR entro il secondo lunedì dopo il weekend della gara (circa 8 giorni dalla fine); PBand della banda (es. «144 MHz») e PSect = A, B o C, orari UTC: se non corrispondono il log è rifiutato. Il log deve contenere data, ora UTC, RS(T) e progressivo inviati, RS(T) e progressivo ricevuti, locatore.",
+   "deadlineDays": 8
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

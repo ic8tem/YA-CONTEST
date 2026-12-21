@@ -8,14 +8,26 @@ namespace YaContest.App;
 
 public partial class App : Application
 {
+    /// <summary>Icona del programma (finestre aperte dopo l'avvio).</summary>
+    public static Avalonia.Controls.WindowIcon? AppIcon { get; private set; }
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
     {
         var settings = Settings.Load();
         RequestedThemeVariant = settings.Theme == "light" ? ThemeVariant.Light : ThemeVariant.Dark;
+        // icona in tutte le finestre (su Windows l'eseguibile la ha già; su Linux e macOS serve qui)
+        try
+        {
+            using var st = Avalonia.Platform.AssetLoader.Open(new Uri("avares://YA-CONTEST/Assets/Icon/icon-256.png"));
+            var icon = new Avalonia.Controls.WindowIcon(st);
+            AppIcon = icon;
+            Avalonia.Controls.Window.WindowOpenedEvent.AddClassHandler<Avalonia.Controls.Window>((w, _) => w.Icon ??= icon);
+        }
+        catch (Exception ex) { Diagnostics.Write("Icona", ex); }
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.MainWindow = new MainWindow(settings);
+            desktop.MainWindow = new MainWindow(settings) { Icon = AppIcon };
         base.OnFrameworkInitializationCompleted();
     }
 }

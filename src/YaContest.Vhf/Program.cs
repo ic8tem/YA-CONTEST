@@ -27,6 +27,13 @@ public sealed class VhfApp : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        try
+        {
+            using var st = Avalonia.Platform.AssetLoader.Open(new Uri("avares://YA-CONTEST-VHF/Assets/icon-256.png"));
+            var icon = new WindowIcon(st);
+            Control.LoadedEvent.AddClassHandler<Window>((w, _) => w.Icon ??= icon);
+        }
+        catch { }
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d)
         {
             d.ShutdownMode = ShutdownMode.OnMainWindowClose;

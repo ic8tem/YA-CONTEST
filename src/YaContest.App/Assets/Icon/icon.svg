@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15293A"/><stop offset="1" stop-color="#0A1620"/></linearGradient></defs>
+  <clipPath id="k"><rect x="8" y="8" width="240" height="240" rx="48"/></clipPath>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#bg)"/>
+  <g clip-path="url(#k)">
+  <!-- cerchi delle distanze attorno all'antenna -->
+  <g fill="none" stroke="#3B5468" stroke-width="4" stroke-dasharray="10 8"><circle cx="128" cy="92" r="52"/><circle cx="128" cy="92" r="92"/></g>
+  <!-- linee dei QSO dall'antenna -->
+  <g stroke="#7CC4FF" stroke-width="5" stroke-linecap="round"><path d="M128 92 L58 52"/><path d="M128 92 L206 60"/><path d="M128 92 L210 150"/></g>
+  <path d="M128 92 L36 132" stroke="#F2B84B" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#7CC4FF"><circle cx="58" cy="52" r="9"/><circle cx="206" cy="60" r="9"/><circle cx="210" cy="150" r="9"/></g>
+  <circle cx="36" cy="132" r="11" fill="#F2B84B"/>
+  <!-- traliccio -->
+  <path d="M128 92 L102 226 M128 92 L154 226 M107 196 L149 196 M112 166 L144 166 M117 136 L139 136 M107 196 L144 166 M112 166 L139 136 M149 196 L112 166 M144 166 L117 136" stroke="#C9D6E0" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- yagi -->
+  <path d="M84 92 H172 M92 78 V106 M112 74 V110 M132 72 V112 M152 74 V110 M168 78 V106" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

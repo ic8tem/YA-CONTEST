@@ -8,7 +8,12 @@
     <RootNamespace>YaContest.Vhf</RootNamespace>
     <AssemblyName>YA-CONTEST-VHF</AssemblyName>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>..\YaContest.App\Assets\Icon\icon.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- stessa icona del programma principale, anche nelle finestre (Linux, macOS) -->
+    <AvaloniaResource Include="..\YaContest.App\Assets\Icon\icon-256.png" Link="Assets\icon-256.png" />
+  </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="YaContest.Vhf.Tests" />
   </ItemGroup>

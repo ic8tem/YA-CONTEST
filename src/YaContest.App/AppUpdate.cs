@@ -46,12 +46,24 @@ public sealed partial class AppServices
         RuntimeInformation.ProcessArchitecture == Architecture.X86 || Environment.OSVersion.Version.Major < 10 ? "-win7-x86-setup.exe" : "-win-x64-setup.exe";
 
     /// <summary>All'avvio: controlla se l'ultimo controllo ha più di un giorno (si può spegnere nelle impostazioni).</summary>
+    /// <summary>
+    /// All'avvio (dopo 15 s) e poi ogni 6 ore finché il programma resta aperto: una versione uscita in giornata si vede
+    /// subito al riavvio. Si spegne in Aiuto › Controllo automatico degli aggiornamenti.
+    /// </summary>
     void ScheduleAppUpdateCheck()
     {
-        if (!_s.AutoCheckAppUpdates) return;
-        if (_s.LastAppUpdateCheck is { } last && DateTime.UtcNow - last < TimeSpan.FromDays(1)) return;
-        _ = Task.Delay(TimeSpan.FromSeconds(15)).ContinueWith(_ => CheckAppUpdateAsync(false));
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(15)).ConfigureAwait(false);
+            while (true)
+            {
+                if (_s.AutoCheckAppUpdates) { try { await CheckAppUpdateAsync(false).ConfigureAwait(false); } catch { } }
+                await Task.Delay(TimeSpan.FromHours(6)).ConfigureAwait(false);
+            }
+        });
     }
+
+    string _offered = "";
 
     public async Task CheckAppUpdateAsync(bool manual)
     {
@@ -76,7 +88,8 @@ public sealed partial class AppServices
             if (manual) _w.Toast($"YA-CONTEST {Version} è l'ultima versione");
             return;
         }
-        if (!manual && _s.SkipAppVersion == rel.Tag) return;
+        if (!manual && (_s.SkipAppVersion == rel.Tag || _offered == rel.Tag)) return;   // «Più tardi»: non di nuovo nella stessa sessione
+        _offered = rel.Tag;
         Dispatcher.UIThread.Post(() => ShowUpdateDialog(rel));
     }
 

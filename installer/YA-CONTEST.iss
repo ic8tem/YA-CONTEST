@@ -19,6 +19,7 @@
 #endif
 
 [Setup]
+SetupIconFile=..\src\YaContest.App\Assets\Icon\icon.ico
 AppId={{FAABF228-C023-4782-8110-4CD2B9732753}
 AppName=YA-CONTEST
 AppVersion={#AppVersion}

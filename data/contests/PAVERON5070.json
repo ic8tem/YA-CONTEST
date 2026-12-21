@@ -1,0 +1,111 @@
+{
+ "id": "PAVERON5070",
+ "name": "VERON 50 MHz (giugno) e 70 MHz (luglio) SSB/CW",
+ "cabrillo": "VERON-50-70",
+ "sponsor": "VERON (Vereniging voor Experimenteel Radio Onderzoek in Nederland), commissie VHF-en-hoger",
+ "rulesUrl": "https://vhf-uhf.veron.nl/wp-content/uploads/2024/01/Reglement-VERON-Contest-VHF-en-hoger-V2024.pdf",
+ "rulesVersion": "Reglement VERON VHF/UHF/SHF Contesten (in vigore dal 1-1-2024, versie 2023-11-07; ancora l'ultimo pubblicato su https://vhf-uhf.veron.nl/contesten/rules-en-logs/, nessuna versione 2026/2027) · verificato il 2026-12-21",
+ "when": "50 MHz: 3° weekend completo di giugno; 70 MHz: 3° weekend completo di luglio; sabato 14:00 – domenica 14:00 UTC, in contemporanea con i contest IARU R1 50 MHz e 70 MHz. 2027 (dalla regola): 50 MHz 19–20/6, 70 MHz 17–18/7 (2026: 20–21/6 e 18–19/7 sul robot)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "4"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NL": {
+   "countries": [
+    "PA"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Mini-campionato VERON 50/70 MHz SSB/CW in 2 gare: la classifica finale per sezione somma i punti della gara 50 MHz (giugno) e di quella 70 MHz (luglio). Sezioni SO (singolo operatore) e MO (più operatori). A 50 MHz, se il corrispondente fuori Regione 1 dà solo 4 caratteri di locatore, si aggiunge «MM». Regole comuni (reglement VERON VHF-en-hoger 2024): gare di 24 ore, sabato 14:00 – domenica 14:00 UTC. Stazione: un nominativo, al massimo un trasmettitore per banda, antenne in territorio olandese in un unico locatore; partecipante con licenza valida nei Paesi Bassi e log con almeno 1 QSO. Modi: telefonia (SSB J3E, FM F3E, PM G3E) e CW; niente digitali (solo nelle gare MGM 50/70 MHz). Rispettare il band plan IARU. Scambio: RS(T) + progressivo a 3 cifre da 001 per ogni banda + locatore a 6 caratteri. Ogni stazione vale una volta per banda per weekend; valgono le riflessioni passive (Es, MS, aereo, pioggia, tropo), non l'EME. Punti: km tra i centri dei locatori secondo le regole IARU R1; punteggio di banda = somma dei km. Se in una sezione c'è un solo partecipante passa alla sezione superiore; con meno di 2 partecipanti non si fa classifica. Log: EDI REG1TEST, un file per banda e per weekend, sul robot VERON https://vhf-uhf.veron.nl/contesten/contestrobot/ (contestrobot.pe1itr.com) entro la prima domenica dopo la gara alle 23:59:59 UTC; obbligatori SPowe e SAnte, per i multi operatore MOpe1 con i nominativi separati da spazi; tutti i QSO nel log, quelli non validi (non doppi) con data/ora, nominativo (anche «ERROR») e progressivo dato e 0 punti. Controllo dei log solo sui log stessi (niente registrazioni audio): un dato ricevuto diverso dal log del corrispondente o un QSO assente nel suo log annulla il QSO (tolleranza solo sui suffissi /P, /A, /MM, /AM); i QSO senza log del corrispondente sono validi salvo evidenti errori. I log delle gare che coincidono con quelle IARU R1 sono inoltrati dal contest manager al robot IARU (salvo rinuncia) con la conversione delle sezioni A→SO, B→MO, C→SO-LP (o SO con più di un sistema d'antenna), D→SO, N→SO-LP/SO, SO→SO, MO→MO; per MO-LP o 6H scrivere al contest manager. Chi vuole la sola classifica IARU deve caricare il log sul robot IARU entro il mercoledì dopo la gara (dal 2024). Risultati sul sito https://vhf-uhf.veron.nl/contesten/contest-uitslagen-2/ e in Electron. Risultati: es. https://vhf-uhf.veron.nl/wp-content/uploads/2024/09/uitslag-veron-50mhz-202406.pdf (15–16/6/2024; il 70 MHz 2023 e 2024 senza partecipanti) e claim 2026 sul robot (50 MHz 20–21/6, 70 MHz 18–19/7/2026). Il programma somma le due bande come la classifica finale; le gare sono in weekend diversi.",
+ "rules": {
+  "source": "Reglement VERON Contest VHF en hoger V2024 https://vhf-uhf.veron.nl/wp-content/uploads/2024/01/Reglement-VERON-Contest-VHF-en-hoger-V2024.pdf, pagine https://vhf-uhf.veron.nl/contesten/over-contesten/ e https://vhf-uhf.veron.nl/contesten/rules-en-logs/, calendario e claim del robot https://contestrobot.pe1itr.com/claim.php (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG",
+      "AM"
+     ]
+    },
+    "reason": "VERON 50/70 MHz SSB/CW: solo SSB, FM (PM) e CW (i digitali hanno le gare MGM di aprile e maggio)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO 6M",
+    "label": "50 MHz – SO singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "6M"
+   },
+   {
+    "id": "MO 6M",
+    "label": "50 MHz – MO più operatori",
+    "operator": "MULTI-OP",
+    "band": "6M"
+   },
+   {
+    "id": "SO 4M",
+    "label": "70 MHz – SO singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "4M"
+   },
+   {
+    "id": "MO 4M",
+    "label": "70 MHz – MO più operatori",
+    "operator": "MULTI-OP",
+    "band": "4M"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vhf-uhf.veron.nl/contesten/contestrobot/",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log EDI REG1TEST sul robot VERON entro la prima domenica dopo la gara alle 23:59:59 UTC (SPowe, SAnte; MOpe1 per i multi); inoltrato dal contest manager al robot IARU R1."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

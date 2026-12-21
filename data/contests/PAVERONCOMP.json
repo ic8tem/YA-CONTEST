@@ -1,0 +1,162 @@
+{
+ "id": "PAVERONCOMP",
+ "name": "VERON competitie VHF-UHF-SHF (marzo, maggio, giugno, luglio, settembre, ottobre) 144 MHz e oltre",
+ "cabrillo": "VERON-COMPETITIE",
+ "sponsor": "VERON (Vereniging voor Experimenteel Radio Onderzoek in Nederland), commissie VHF-en-hoger",
+ "rulesUrl": "https://vhf-uhf.veron.nl/wp-content/uploads/2024/01/Reglement-VERON-Contest-VHF-en-hoger-V2024.pdf",
+ "rulesVersion": "Reglement VERON VHF/UHF/SHF Contesten (in vigore dal 1-1-2024, versie 2023-11-07; ancora l'ultimo pubblicato su https://vhf-uhf.veron.nl/contesten/rules-en-logs/, nessuna versione 2026/2027) · verificato il 2026-12-21",
+ "when": "1° weekend completo (sabato e domenica nello stesso mese) di marzo, maggio, giugno, luglio, settembre e ottobre, sabato 14:00 – domenica 14:00 UTC, in contemporanea con i contest IARU R1 (I, II e III subregionale, microonde di giugno, IARU 144 MHz di settembre, IARU UHF e oltre di ottobre): marzo, maggio, giugno e luglio 144 MHz e oltre, settembre solo 144 MHz, ottobre 432 MHz e oltre. 2027 (dalla regola): 6–7/3, 1–2/5, 5–6/6, 3–4/7, 4–5/9, 2–3/10 (2026: 7–8/3, 2–3/5, 6–7/6, 4–5/7, 5–6/9, 3–4/10 sul robot)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NL": {
+   "countries": [
+    "PA"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Campionato nazionale olandese VHF e oltre in 6 gare; ogni gara e ogni banda hanno la propria classifica in km. Per la competitie, in ogni gara e banda il primo (qualunque sezione) riceve 1000 punti competitie e gli altri in proporzione al proprio punteggio (con 1, 2 o 3 log sulla banda il massimo è 250, 500 o 750); dopo ottobre si sommano i punti delle 6 gare per sezione. Bande: marzo, maggio e luglio 144 MHz e oltre; giugno anche (IARU microonde da 1,3 GHz; il robot VERON la chiama «VERON 144 MHz en hoger»); settembre solo 144 MHz; ottobre 432 MHz e oltre (le bande oltre 47 GHz non sono elencate dal regolamento: qui come nei subregionali IARU). Nel 1° weekend completo di giugno e di settembre la gara di 144 MHz vale anche per la Velddag VERON (HF + 144 MHz; i km si aggiungono al punteggio HF solo su richiesta a velddag@veron.nl, regolamento https://veron.nl/wp-content/uploads/2026/03/Reglement_VERON-Velddag_2026.pdf). Regole comuni (reglement VERON VHF-en-hoger 2024): gare di 24 ore, sabato 14:00 – domenica 14:00 UTC. Stazione: un nominativo, al massimo un trasmettitore per banda, antenne in territorio olandese in un unico locatore; partecipante con licenza valida nei Paesi Bassi e log con almeno 1 QSO. Modi: telefonia (SSB J3E, FM F3E, PM G3E) e CW; niente digitali (solo nelle gare MGM 50/70 MHz). Rispettare il band plan IARU. Scambio: RS(T) + progressivo a 3 cifre da 001 per ogni banda + locatore a 6 caratteri. Ogni stazione vale una volta per banda per weekend; valgono le riflessioni passive (Es, MS, aereo, pioggia, tropo), non l'EME. Punti: km tra i centri dei locatori secondo le regole IARU R1; punteggio di banda = somma dei km. Se in una sezione c'è un solo partecipante passa alla sezione superiore; con meno di 2 partecipanti non si fa classifica. Log: EDI REG1TEST, un file per banda e per weekend, sul robot VERON https://vhf-uhf.veron.nl/contesten/contestrobot/ (contestrobot.pe1itr.com) entro la prima domenica dopo la gara alle 23:59:59 UTC; obbligatori SPowe e SAnte, per i multi operatore MOpe1 con i nominativi separati da spazi; tutti i QSO nel log, quelli non validi (non doppi) con data/ora, nominativo (anche «ERROR») e progressivo dato e 0 punti. Controllo dei log solo sui log stessi (niente registrazioni audio): un dato ricevuto diverso dal log del corrispondente o un QSO assente nel suo log annulla il QSO (tolleranza solo sui suffissi /P, /A, /MM, /AM); i QSO senza log del corrispondente sono validi salvo evidenti errori. I log delle gare che coincidono con quelle IARU R1 sono inoltrati dal contest manager al robot IARU (salvo rinuncia) con la conversione delle sezioni A→SO, B→MO, C→SO-LP (o SO con più di un sistema d'antenna), D→SO, N→SO-LP/SO, SO→SO, MO→MO; per MO-LP o 6H scrivere al contest manager. Chi vuole la sola classifica IARU deve caricare il log sul robot IARU entro il mercoledì dopo la gara (dal 2024). Risultati sul sito https://vhf-uhf.veron.nl/contesten/contest-uitslagen-2/ e in Electron. Risultati: es. https://vhf-uhf.veron.nl/wp-content/uploads/2024/12/competitie-veron-144mhz-en-hoger-2024.pdf e claim 2026 sul robot (marzo–ottobre 2026). LIMITI DEL PROGRAMMA: le bande ammesse in settembre (solo 144 MHz) e ottobre (da 432 MHz) e la nazionalità non sono controllate; i punti competitie si calcolano solo a classifica fatta.",
+ "rules": {
+  "source": "Reglement VERON Contest VHF en hoger V2024 https://vhf-uhf.veron.nl/wp-content/uploads/2024/01/Reglement-VERON-Contest-VHF-en-hoger-V2024.pdf, pagine https://vhf-uhf.veron.nl/contesten/over-contesten/ e https://vhf-uhf.veron.nl/contesten/rules-en-logs/, calendario e claim del robot https://contestrobot.pe1itr.com/claim.php (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG",
+      "AM"
+     ]
+    },
+    "reason": "VERON competitie: solo SSB, FM (PM) e CW; i modi digitali valgono solo nelle gare MGM 50/70 MHz"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A 2M",
+    "label": "A – 144 MHz singolo operatore > 100 W",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "2M"
+   },
+   {
+    "id": "C 2M",
+    "label": "C – 144 MHz singolo operatore ≤ 100 W",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "2M",
+    "notes": "Inoltrato all'IARU come SO-LP se con un solo sistema d'antenna, altrimenti SO."
+   },
+   {
+    "id": "N 2M",
+    "label": "N – 144 MHz singolo operatore ≤ 25 W",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 25,
+    "band": "2M",
+    "notes": "Inoltrato all'IARU come SO-LP se con un solo sistema d'antenna, altrimenti SO."
+   },
+   {
+    "id": "A 432",
+    "label": "A – 432 MHz singolo operatore > 100 W",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "432"
+   },
+   {
+    "id": "C 432",
+    "label": "C – 432 MHz singolo operatore ≤ 100 W",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "432",
+    "notes": "Inoltrato all'IARU come SO-LP se con un solo sistema d'antenna, altrimenti SO."
+   },
+   {
+    "id": "N 432",
+    "label": "N – 432 MHz singolo operatore ≤ 25 W",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 25,
+    "band": "432",
+    "notes": "Inoltrato all'IARU come SO-LP se con un solo sistema d'antenna, altrimenti SO."
+   },
+   {
+    "id": "B",
+    "label": "B – 144 MHz e oltre, più operatori",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "notes": "Anche gruppo di stazioni con nominativi propri da località diverse che si dividono le bande (Pclub= nel log EDI con il nominativo del gruppo); nel gruppo mai due nominativi sulla stessa banda."
+   },
+   {
+    "id": "D",
+    "label": "D – 1,2 GHz e oltre, singolo operatore",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "notes": "Un log EDI per ogni banda da 1,3 GHz in su."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vhf-uhf.veron.nl/contesten/contestrobot/",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Un log EDI REG1TEST per banda sul robot VERON entro la prima domenica dopo la gara alle 23:59:59 UTC (SPowe, SAnte; MOpe1 per i multi; Pclub= per i gruppi della sezione B). Il contest manager inoltra i log all'IARU R1 (sezioni convertite); per la sola gara IARU il termine sul robot IARU è il mercoledì dopo la gara."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

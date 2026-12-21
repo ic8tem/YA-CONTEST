@@ -1,0 +1,200 @@
+{
+ "id": "ONCONTESTVHF",
+ "name": "UBA ON Contest – parti VHF 6 m e 2 m (sezione MCL)",
+ "cabrillo": "ON-CONTEST",
+ "sponsor": "UBA (Union Royale Belge des Amateurs-Émetteurs), sezione MCL Mechelen",
+ "rulesUrl": "https://www.uba.be/en/hf/contest-rules/on-contest",
+ "rulesVersion": "ON Contest 2026 (46ª edizione, regolamento sulla pagina UBA; nessuna edizione 2027 ancora pubblicata) · verificato il 2026-12-21",
+ "when": "domenica mattina 07:00–10:00 UTC, due parti VHF separate: 6 m in settembre e 2 m in ottobre (la parte HF 80/40 m è nelle domeniche in mezzo). 2026: 6 m 27/9, 2 m 18/10. 2027: date non ancora pubblicate (non indicato)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "ON": {
+   "countries": [
+    "ON"
+   ]
+  }
+ },
+ "sent": {
+  "ON": [
+   "rst",
+   "serial",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "ON": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "sec",
+    "kind": "text",
+    "label": "Sez. UBA",
+    "list": "uba_sections"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!ON",
+    "his": "!ON"
+   },
+   "points": 0
+  },
+  {
+   "when": {},
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "sec",
+   "source": "rcvd:sec",
+   "per": "band",
+   "label": "Sez. UBA",
+   "when": {
+    "my": "ON",
+    "his": "ON"
+   },
+   "exclude": [
+    "XXX"
+   ],
+   "regex": "^[A-Z]{3}$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "bandmode",
+   "label": "DXCC (non ON)",
+   "when": {
+    "my": "ON",
+    "his": "!ON"
+   }
+  },
+  {
+   "id": "secx",
+   "source": "rcvd:sec",
+   "per": "bandmode",
+   "label": "Sez. UBA",
+   "when": {
+    "my": "!ON",
+    "his": "ON"
+   },
+   "exclude": [
+    "XXX"
+   ],
+   "regex": "^[A-Z]{3}$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest nazionale belga in quattro parti (6 m fonia/CW, 80/40 m SSB, 80/40 m CW, 2 m fonia/CW); qui solo le due parti VHF, ognuna con classifica propria. Chiamata «CQ ON Contest». Scambio: stazioni in Belgio RS(T) + progressivo da 001 + sezione UBA (XXX per i non soci; ON4UB, ON4UBA, ON4DIG e ON4YLC danno «UBA»); stazioni estere RS(T) + progressivo. Solo chi opera dal Belgio dà la sezione come moltiplicatore. A 6 e 2 m ogni stazione si può lavorare sia in fonia sia in CW. Punti: 3 per QSO. Moltiplicatori: per le stazioni belghe 1 per ogni sezione UBA per banda + 1 per ogni paese DXCC (non ON) per banda e modo; per le stazioni estere 1 per ogni sezione UBA per banda e modo; XXX non è moltiplicatore. Punteggio = punti QSO × moltiplicatori. Le stazioni estere (e le ON che operano dall'estero) possono lavorare solo stazioni belghe: i QSO tra stazioni non belghe valgono 0 punti. Contano al massimo 10 QSO con soci della propria sezione (le note lo indicano «per banda per 40/80 m»; gli altri valgono 0 punti). Singolo e multi operatore (un trasmettitore) nella stessa categoria; categorie: a stazioni ON, a2 ON QRP (max 5 W CW / 10 W SSB, «QRP» nell'intestazione), b ONL (SWL soci UBA), d stazioni estere, e SWL esteri. Classifica per sezioni UBA: somma dei punteggi della sezione × numero di log della regione / numero di soci, diviso per il logaritmo del numero di soci. QSO non presenti nel log del corrispondente, con nominativo o rapporto errato valgono 0, senza penalità. Log solo Cabrillo entro 5 giorni dalla parte, caricati su https://contestupload.uba.be/ (supportano il contest SD di EI5DI e N1MM+); certificato PDF per e-mail a tutti. Il nome CONTEST: del Cabrillo non è indicato dal regolamento (qui ON-CONTEST). Risultati 2026 con le parti 6 m e 2 m su https://www.uba.be/hf/contest-results/on-contest-mcl-2026. LIMITI DEL PROGRAMMA: il limite dei 10 QSO con la propria sezione non è applicato; la regola sulle ON che operano dall'estero non è controllata.",
+ "rules": {
+  "source": "ON Contest 2026 https://www.uba.be/en/hf/contest-rules/on-contest, calendario VHF UBA https://www.uba.be/fr/v-u-shf/calendrier-des-contests, risultati https://www.uba.be/hf/contest-results/on-contest-mcl-2026, upload https://contestupload.uba.be/ (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!ON",
+     "his": "!ON"
+    },
+    "reason": "ON Contest: le stazioni estere possono lavorare solo stazioni belghe"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "ON Contest VHF: solo fonia e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "ON 6M",
+    "label": "6 m – stazioni ON",
+    "band": "6M",
+    "notes": "Singolo e multi operatore (un trasmettitore) nella stessa categoria."
+   },
+   {
+    "id": "ON-QRP 6M",
+    "label": "6 m – stazioni ON QRP (CW 5 W, fonia 10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "6M",
+    "notes": "Scrivere «QRP» nell'intestazione del log; massimo 5 W in CW e 10 W in fonia."
+   },
+   {
+    "id": "DX 6M",
+    "label": "6 m – stazioni estere",
+    "band": "6M",
+    "notes": "Valgono solo i QSO con stazioni belghe."
+   },
+   {
+    "id": "ON 2M",
+    "label": "2 m – stazioni ON",
+    "band": "2M",
+    "notes": "Singolo e multi operatore (un trasmettitore) nella stessa categoria."
+   },
+   {
+    "id": "ON-QRP 2M",
+    "label": "2 m – stazioni ON QRP (CW 5 W, fonia 10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "2M",
+    "notes": "Scrivere «QRP» nell'intestazione del log; massimo 5 W in CW e 10 W in fonia."
+   },
+   {
+    "id": "DX 2M",
+    "label": "2 m – stazioni estere",
+    "band": "2M",
+    "notes": "Valgono solo i QSO con stazioni belghe."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contestupload.uba.be/",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, niente log cartacei, entro 5 giorni dalla parte (2026: 6 m entro il 2/10, 2 m entro il 23/10). La ricevuta conferma solo l'arrivo; vale l'ultimo log inviato; i log incompleti diventano check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

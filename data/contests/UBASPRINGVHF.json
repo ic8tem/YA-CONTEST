@@ -1,0 +1,198 @@
+{
+ "id": "UBASPRINGVHF",
+ "name": "UBA Spring Contest (Lentecontest, sezione DST) – parti VHF 2 m e 6 m",
+ "cabrillo": "UBASPRING",
+ "sponsor": "UBA (Union Royale Belge des Amateurs-Émetteurs), sezione DST Diest",
+ "rulesUrl": "https://springcontest.on4dst.be/rules/rulebook_en_2026.pdf",
+ "rulesVersion": "UBA Spring Contest 2026 (43ª edizione; rulebook EN 2026 su springcontest.on4dst.be e pagina https://www.uba.be/en/hf/contest-rules/spring-contest-dst; nessuna edizione 2027 ancora pubblicata) · verificato il 2026-12-21",
+ "when": "domenica 07:00–11:00 UTC in marzo, due parti VHF separate. 2026: 2 m fonia/CW 1/3, 6 m fonia/CW 15/3 (80 m CW 8/3 e 80 m fonia 22/3 sono le parti HF). 2027: date non ancora pubblicate (non indicato; l'ordine delle parti è cambiato nel 2026)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "6",
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "ON": {
+   "countries": [
+    "ON"
+   ]
+  }
+ },
+ "sent": {
+  "ON": [
+   "rst",
+   "serial",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "ON": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "sec",
+    "kind": "text",
+    "label": "Sez. UBA",
+    "list": "uba_sections"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!ON",
+    "his": "!ON"
+   },
+   "points": 0
+  },
+  {
+   "when": {},
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "sec",
+   "source": "rcvd:sec",
+   "per": "band",
+   "label": "Sez. UBA (anche XXX e UBA)",
+   "when": {
+    "his": "ON"
+   },
+   "regex": "^[A-Z]{3}$"
+  },
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC (non ON)",
+   "when": {
+    "my": "ON",
+    "his": "!ON"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest di primavera della UBA in quattro parti (2 m, 80 m CW, 6 m, 80 m fonia), ognuna con classifica propria; qui solo le parti VHF 2 m e 6 m fonia/CW. Chiamata «CQ UBA contest». Scambio: stazioni ON RS(T) + progressivo da 001 + sezione UBA (XXX per i non soci, UBA per le stazioni nazionali ON4UB e ON4UBA); stazioni estere RS(T) + progressivo. Il progressivo è unico, qualunque sia il modo. Solo QSO diretti via radio (point to point). Punti: 3 per QSO. Moltiplicatori: ogni sezione UBA ricevuta, compresi i gruppi XXX e UBA; per le sole stazioni ON anche ogni paese DXCC tranne ON. Punteggio = punti × moltiplicatori. Le stazioni estere possono lavorare solo stazioni ON: i QSO tra stazioni non belghe valgono 0 punti. Il regolamento non dice se la stessa stazione si può rilavorare in un altro modo (qui: una volta per banda). Classifiche: stazioni ON, ON QRP, estere, estere QRP, SWL ON, SWL estere (QRP: massimo 5 W CW / 10 W fonia, «QRP» nell'intestazione); classifica per sezioni UBA (VHF 2 m + 6 m) = somma dei punteggi della sezione × numero di log / numero di soci (al 1/3/2024). Premio a ogni vincitore con almeno 25 QSO validi e almeno 3 partecipanti nella classifica. Log solo Cabrillo (file MYCALL.CBR o .LOG; intestazione con nominativo, nome e indirizzo completo, e-mail, sezione UBA, parte del contest, stazione e potenza) entro 2 settimane da ogni parte su https://springcontest.on4dst.be/ (una volta accettato non si può più cambiare); squalifica oltre il 5% di QSO errati o con più log della stessa persona per parte. Il regolamento consiglia N1MM con il tipo di log «UBASPRING»: qui usato come nome Cabrillo. Risultati: «Uitslag Springcontest 2025» su https://www.on4dst.be/lentecontest.html; log 2026 ricevuti su https://springcontest.on4dst.be/overview.php (2 m: 10 log, 6 m: 16 log).",
+ "rules": {
+  "source": "UBA Spring Contest 2026 rulebook https://springcontest.on4dst.be/rules/rulebook_en_2026.pdf, pagina UBA https://www.uba.be/en/hf/contest-rules/spring-contest-dst, https://www.on4dst.be/lentecontest.html, https://springcontest.on4dst.be/overview.php (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!ON",
+     "his": "!ON"
+    },
+    "reason": "UBA Spring Contest: le stazioni estere possono lavorare solo stazioni ON"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "UBA Spring Contest VHF: solo fonia e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "ON 2M",
+    "label": "2 m – stazioni ON",
+    "band": "2M",
+    "notes": "Singolo e multi operatore (un trasmettitore) nella stessa categoria."
+   },
+   {
+    "id": "ON-QRP 2M",
+    "label": "2 m – stazioni ON QRP (CW 5 W, fonia 10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "2M",
+    "notes": "Scrivere «QRP» nell'intestazione del log; massimo 5 W in CW e 10 W in fonia."
+   },
+   {
+    "id": "DX 2M",
+    "label": "2 m – stazioni estere",
+    "band": "2M",
+    "notes": "Valgono solo i QSO con stazioni belghe."
+   },
+   {
+    "id": "DX-QRP 2M",
+    "label": "2 m – stazioni estere QRP (CW 5 W, fonia 10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "2M",
+    "notes": "Valgono solo i QSO con stazioni belghe; «QRP» nell'intestazione del log."
+   },
+   {
+    "id": "ON 6M",
+    "label": "6 m – stazioni ON",
+    "band": "6M",
+    "notes": "Singolo e multi operatore (un trasmettitore) nella stessa categoria."
+   },
+   {
+    "id": "ON-QRP 6M",
+    "label": "6 m – stazioni ON QRP (CW 5 W, fonia 10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "6M",
+    "notes": "Scrivere «QRP» nell'intestazione del log; massimo 5 W in CW e 10 W in fonia."
+   },
+   {
+    "id": "DX 6M",
+    "label": "6 m – stazioni estere",
+    "band": "6M",
+    "notes": "Valgono solo i QSO con stazioni belghe."
+   },
+   {
+    "id": "DX-QRP 6M",
+    "label": "6 m – stazioni estere QRP (CW 5 W, fonia 10 W)",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "band": "6M",
+    "notes": "Valgono solo i QSO con stazioni belghe; «QRP» nell'intestazione del log."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://springcontest.on4dst.be/",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, niente log cartacei, entro 2 settimane dalla parte; i log incompleti diventano check-log; un solo log per persona e parte."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "UKUGLOWBAND",
+ "name": "UKuG Low Band Cumulatives (1,3 / 2,3 / 3,4 GHz)",
+ "cabrillo": "UKUG-LOWBAND",
+ "sponsor": "UK Microwave Group (UKuG) – Contest Manager Pete Walsh G1DFL",
+ "rulesUrl": "https://www.microwavers.org/files/2027-mwrules_v2.pdf",
+ "rulesVersion": "UKuG General Contest Rules 2027 v2 (09-11-2026), regola speciale S1, calendario 2027 v2 · verificato il 2026-12-21",
+ "when": "5 eventi di domenica: marzo e novembre 10:00–15:00 UTC, aprile, maggio e giugno 09:00–14:00 UTC. 2027: 7/3 (10–15), 4/4, 2/5, 6/6 (09–14), 7/11 (10–15)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "DIGI"
+ ],
+ "bands": [
+  "23cm",
+  "13cm",
+  "9cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Serie S1 (Low Band Cumulatives) dello UK Microwave Group: 5 eventi di 5 ore su 1,3 GHz, 2,30 GHz, 2,32 GHz e 3,4 GHz; si può operare tutto il periodo o una parte. Locatore a 6 caratteri obbligatorio. Roving (cambio di località) NON ammesso. A maggio l'evento si sovrappone al RSGB May UHF: chi partecipa a entrambi non deve ripartire da 001. Ogni evento ha classifica propria; campionato annuale per banda sui 3 migliori punteggi normalizzati su 5, campione assoluto dai punteggi normalizzati di tutte le bande; contribuisce al Microwave Championship complessivo. LIMITE DEL PROGRAMMA: 2,30 GHz e 2,32 GHz sono due bande distinte per UKuG (classifiche separate, un QSO per stazione su ciascuna) ma nel programma sono entrambe «13cm», per cui un secondo QSO con la stessa stazione sull'altro segmento appare come doppio. Una entry per banda per evento. Regole generali UKuG 2027: aperto a tutti (non serve essere soci RSGB/UKuG); le stazioni europee fuori dal Regno Unito (G, GW, GM, GI, GD, GU, GJ) compaiono nelle classifiche ma non ricevono i premi UKuG. Stazione da casa o portatile; nelle gare multibanda tutte le stazioni di un'entry entro un cerchio di 1000 m; operatore remoto ammesso (vale il locatore della stazione); un operatore una sola stazione per banda. Ogni banda e ogni evento hanno classifica separata; sono sempre ammesse entry monobanda. Un solo QSO con punti per banda con ogni stazione, indipendentemente dal suffisso (/A, /P, /M); niente ripetitori, satelliti, internet (EchoLink) o EME; i QSO con gli operatori elencati nel proprio foglio riassuntivo non valgono. Condivisione dell'attrezzatura («pass the mic») ammessa: QSO di operatori diversi con la stessa stazione distante distanziati di almeno 60 minuti, da annunciare in aria e nei commenti del log. Punti: 1 punto per km (arrotondato per eccesso) per i QSO bilaterali sulle microonde, metà punti per i QSO unilaterali (crossband): il programma non distingue i QSO unilaterali e li conta pieni. Scambio: RS(T) + progressivo da 001 (separato per ogni banda) + locatore a 6 (o 8) caratteri, da scambiare via microonde per i QSO bilaterali; le stazioni UK devono usare il prefisso regionale e i suffissi /A, /M, /P fuori dall'indirizzo registrato. Tutti i modi ammessi (SSB, CW, FM NB/WB, digitali come OOK48, Q65). Talkback libero (altre bande, ON4KST, Zello, telefono, WhatsApp…) per organizzare il QSO, ma lo scambio dei QSO bilaterali va copiato solo via microonde. Log entro 7 giorni dalla sessione sul portale https://microwave.rsgbcc.org/cgi-bin/vhfenter.pl (testo ASCII, RSGB, Cabrillo, SDV/G0GJV o EDI REG1TEST; MINOS consigliato); log cartacei con l'editor on-line http://microwave.rsgbcc.org/cgi-bin/cover.pl; check-log graditi. Registrazioni audio non accettate; decisione del giudice definitiva. Certificati PDF per tutti; trofei consegnati alla Martlesham Roundtable.",
+ "rules": {
+  "source": "UKuG General Contest Rules 2027 v2 (approvate dal comitato UKuG il 09-11-2026, G1DFL), https://www.microwavers.org/files/2027-mwrules_v2.pdf; calendario 2027 v2 https://www.microwavers.org/files/contest-calendar_2027_v2.pdf e https://microwave.rsgbcc.org/cgi-bin/readcal.pl?year=2027; risultati https://microwave.rsgbcc.org/cgi-bin/vhfresults.pl (letti con Chromium), verificato il 2026-12-21",
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "1.3",
+    "label": "1,3 GHz Open",
+    "band": "1.2G",
+    "notes": "Sezione Open unica, nessuna restrizione di potenza o antenna. Trofeo G4EAT al primo."
+   },
+   {
+    "id": "2.30",
+    "label": "2,30 GHz Open",
+    "band": "2.3G",
+    "notes": "Sezione Open unica, nessuna restrizione di potenza o antenna. Segmento 2300–2302 MHz (serve la NoV Ofcom; registrare la stazione presso pssramateurs@ofcom.org.uk)."
+   },
+   {
+    "id": "2.32",
+    "label": "2,32 GHz Open",
+    "band": "2.3G",
+    "notes": "Sezione Open unica, nessuna restrizione di potenza o antenna. Segmento 2320 MHz."
+   },
+   {
+    "id": "3.4",
+    "label": "3,4 GHz Open",
+    "band": "3.4G",
+    "notes": "Sezione Open unica, nessuna restrizione di potenza o antenna."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://microwave.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Un log per banda per evento sul portale microonde RSGB/UKuG entro 7 giorni dalla sessione; formati accettati: ASCII, RSGB, Cabrillo, SDV, G0GJV, EDI REG1TEST. Indicare nei commenti eventuale uso di attrezzatura condivisa."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

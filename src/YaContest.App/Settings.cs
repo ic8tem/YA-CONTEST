@@ -208,6 +208,9 @@ public sealed class Settings
     /// Carica nei dati della stazione e nella categoria quelli del contest <paramref name="id"/>; la prima volta il
     /// contest parte dai valori in uso.
     /// </summary>
+    /// <summary>Sezione EDI scelta per il contest (vuota se non scelta).</summary>
+    public string EdiSectionFor(string id) => ContestHeaders.TryGetValue(id, out var h) ? h.EdiSection : "";
+
     public ContestHeader UseContest(string id)
     {
         if (!ContestHeaders.TryGetValue(id, out var h))
@@ -275,4 +278,6 @@ public sealed class ContestHeader
     public string Club { get; set; } = "";
     public string Operators { get; set; } = "";
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
+    /// <summary>Contest con log EDI: sezione del regolamento (id della categoria, es. "01", "1E", "S1", "SO"), scritta in PSect.</summary>
+    public string EdiSection { get; set; } = "";
 }

@@ -4,7 +4,7 @@
  "cabrillo": "VENETO",
  "sponsor": "Comitato Regionale ARI Veneto / ARI Montebelluna",
  "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8699-contest-veneto-v-u-shf-2026.html",
- "rulesVersion": "Contest Veneto V-U-SHF 2026 – Memorial I3ZHN (PDF https://www.ari.it/images/stories/VHF2026/veneto-vhf-uhf.pdf) · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 8 maggio UHF & Sup 12:00–16:00, 9 maggio VHF 07:00–11:00 UTC)",
+ "rulesVersion": "Contest Veneto V-U-SHF 2026 – Memorial I3ZHN Silvio Mazzon (PDF https://www.ari.it/images/stories/VHF2026/veneto-vhf-uhf.pdf) · verificato il 2026-12-21 sul PDF fornito dall'operatore; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 8 maggio UHF & Sup 12:00–16:00, 9 maggio VHF 07:00–11:00 UTC)",
  "when": "maggio: sabato 432/1296 MHz (2026: 9 maggio 11:00–16:00 UTC), domenica 144 MHz (2026: 10 maggio 07:00–11:00 UTC)",
  "modes": [
   "SSB",
@@ -75,9 +75,9 @@
  ],
  "score": "sumBandPointsTimesMults",
  "logFormat": "edi",
- "notes": "1 punto/km, ×2 se il QSO è in CW; ogni stazione una volta per banda indipendentemente dal modo. Moltiplicatori: quadratoni (locatore a 4 caratteri) collegati la prima volta; log separati per banda, quindi il programma calcola banda per banda km × quadratoni e somma. Categoria 2Q (QRP ≤5 W): i QSO con soci dell'I QRP Club valgono doppio (elenco su www.arimontebelluna.it): il programma non lo sa fare. Potenza della categoria 2Q non controllata. Soci ARI: codice Sezione nella riga PClub dell'EDI (es. W02) per il Trofeo Sezioni (vince la Sezione con più partecipanti). Ammesso nominativo/call-area fuori dal proprio QTH, ma mai cambiare nominativo durante la gara. Distanza come QARTest (metodo 'ari'), da confermare su un log reale.",
+ "notes": "1 punto/km, ×2 se il QSO è in CW; ogni stazione una volta per banda indipendentemente dal modo. Moltiplicatori: quadratoni (locatore a 4 caratteri) collegati la prima volta; log separati per banda, quindi il programma calcola banda per banda km × quadratoni e somma. Categoria 2Q (QRP ≤5 W): i QSO con soci dell'I QRP Club valgono doppio (elenco su www.arimontebelluna.it): il programma non lo sa fare. Potenza della categoria 2Q non controllata. Soci ARI: codice Sezione nella riga PClub dell'EDI (es. W02) per il Trofeo Sezioni (vince la Sezione con più partecipanti). Ammesso nominativo/call-area fuori dal proprio QTH, ma mai cambiare nominativo durante la gara. Distanza come QARTest (metodo 'ari'), da confermare su un log reale. Premi: primi tre con almeno 12 log per categoria, altrimenti solo il primo. Squalifiche e riduzioni per abusi decise dagli organizzatori, inappellabili.",
  "rules": {
-  "source": "Regolamento Contest Veneto V-U-SHF 2026 – Memorial I3ZHN Silvio Mazzon, https://www.ari.it/component/content/article/312-altri-regolamenti/8699-contest-veneto-v-u-shf-2026.html, verificato il 2026-12-21",
+  "source": "Regolamento Contest Veneto V-U-SHF 2026 – Memorial I3ZHN Silvio Mazzon (Comitato Regionale Veneto, gestito da ARI Montebelluna), PDF fornito dall'operatore, verificato il 2026-12-21",
   "forbidden": [
    {
     "when": {
@@ -101,13 +101,15 @@
    {
     "id": "2F",
     "label": "144 MHz stazioni fisse",
-    "band": "2M"
+    "band": "2M",
+    "maxOperatingHours": 4
    },
    {
     "id": "2P",
     "label": "144 MHz stazioni portatili",
     "band": "2M",
-    "notes": "Tipo Field-Day: alimentazione autonoma, non da immobili, niente antenne permanenti (roulotte, camper, tenda, auto ammessi); altrimenti fissa."
+    "notes": "Tipo Field-Day: alimentazione autonoma, non da immobili, niente antenne permanenti (roulotte, camper, tenda, auto ammessi); altrimenti fissa.",
+    "maxOperatingHours": 4
    },
    {
     "id": "2Q",
@@ -115,17 +117,20 @@
     "band": "2M",
     "power": "QRP",
     "powerMaxW": 5,
-    "notes": "Categoria sperimentale; i QSO con soci I QRP Club valgono doppio."
+    "notes": "Categoria sperimentale; i QSO con soci I QRP Club valgono doppio.",
+    "maxOperatingHours": 4
    },
    {
     "id": "3F",
     "label": "432 MHz (fisse e portatili)",
-    "band": "432"
+    "band": "432",
+    "maxOperatingHours": 5
    },
    {
     "id": "4F",
     "label": "1296 MHz (fisse e portatili)",
-    "band": "1.2G"
+    "band": "1.2G",
+    "maxOperatingHours": 5
    }
   ],
   "submission": {

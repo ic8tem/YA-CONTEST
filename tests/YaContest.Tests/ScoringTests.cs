@@ -245,6 +245,16 @@ public class ScoringTests
         foreach (var d in all) { var e = new ScoringEngine(d, new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty); e.Score(Array.Empty<Qso>()); }
     }
 
+    /// <summary>La banda delle categorie è un codice Cabrillo (come AppServices.CategoryBands): «144» non verrebbe mai riconosciuto.</summary>
+    [Fact] public void Bande_delle_categorie_in_codice_Cabrillo()
+    {
+        var ok = new HashSet<string> { "ALL", "160M", "80M", "40M", "20M", "15M", "10M", "6M", "4M", "2M", "222", "432", "902", "1.2G", "2.3G", "3.4G", "5.7G", "10G", "24G", "47G", "75G", "122G", "134G", "241G", "LIGHT", "VHF-3-BAND", "VHF-FM-ONLY" };
+        var bad = ContestDefinition.LoadFolder(Path.Combine(Root, "data", "contests"))
+            .SelectMany(d => (d.Rules?.Categories ?? new()).Where(c => !string.IsNullOrEmpty(c.Band) && !ok.Contains(c.Band!)).Select(c => $"{d.Id}:{c.Id}={c.Band}"))
+            .ToList();
+        Assert.True(bad.Count == 0, string.Join(", ", bad));
+    }
+
     [Fact] public void AllAsian_NonAsian_Points_And_Wpx()
     {
         var e = new ScoringEngine(Def("AADXCW"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);

@@ -2042,6 +2042,18 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
 
+    /// <summary>
+    /// Sezione per il campo PSect dell'EDI: quella scelta in «Dati e categoria», altrimenti la categoria del regolamento
+    /// che corrisponde alla categoria scelta, altrimenti SINGLE/MULTI.
+    /// </summary>
+    string EdiSection(ContestDefinition def)
+    {
+        var sec = _s.EdiSectionFor(def.Id);
+        if (sec.Length > 0) return sec;
+        if (RulesChecker.MatchCategory(def, _s.Category) is { } c) return c.Id;
+        return _s.Category.ToUpperInvariant().Contains("MULTI") ? "MULTI" : "SINGLE";
+    }
+
     public void OnQsoLogged(Qso q)
     {
         if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
@@ -2203,7 +2215,7 @@ public sealed partial class AppServices : IDisposable
                     var o = new EdiOptions
                     {
                         TName = s.Def.Name, StartDate = log.FirstOrDefault()?.TimeUtc, EndDate = log.LastOrDefault()?.TimeUtc,
-                        PSect = _s.Category.ToUpperInvariant().Contains("MULTI") ? "MULTI" : "SINGLE", PClub = _s.Station.Club, RName = _s.Station.Name, RCall = _s.Station.Call,
+                        PSect = EdiSection(s.Def), PClub = _s.Station.Club, RName = _s.Station.Name, RCall = _s.Station.Call,
                         RAdr1 = _s.Station.Address,
                     };
                     var files = EdiWriter.WriteAll(_s.Station, o, log);

@@ -139,16 +139,28 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly string _id;
     readonly TextBox _name, _email, _club, _ops;
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
+    readonly ComboBox? _cEdi;
+    readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
-    public ContestHeaderDialog(Settings s, string contestId, string contestName) : base("Dati e categoria — " + contestName, 640, 640)
+    public ContestHeaderDialog(Settings s, string contestId, string contestName, ContestDefinition? def = null) : base("Dati e categoria — " + contestName, 640, 640)
     {
         _s = s; _id = contestId;
         var h = s.UseContest(contestId);
         var st = new { Name = h.Name, Email = h.Email, Club = h.Club, Operators = h.Operators };
         Section("Per l'intestazione dei log");
         _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
-        Section("Categoria (intestazione Cabrillo, EDI e punteggio online)");
+        // contest con log EDI (VHF in Europa): la sezione è quella del regolamento, scritta nel campo PSect
+        if (def != null && string.Equals(def.LogFormat, "edi", StringComparison.OrdinalIgnoreCase) && def.Rules?.Categories is { Count: > 0 } cats)
+        {
+            Section("Sezione del contest (file EDI)");
+            _ediCats.AddRange(cats);
+            var items = new List<string> { None }; items.AddRange(cats.Select(x => $"{x.Id} – {x.Label}"));
+            var cur = cats.FirstOrDefault(x => string.Equals(x.Id, h.EdiSection, StringComparison.OrdinalIgnoreCase));
+            _cEdi = Row("Sezione", Combo(items, cur != null ? $"{cur.Id} – {cur.Label}" : None),
+                "Va nel campo PSect del file EDI e nel controllo del regolamento. Le scelte qui sotto servono solo al punteggio online.");
+        }
+        Section(_cEdi != null ? "Categoria per il punteggio online" : "Categoria (intestazione Cabrillo, EDI e punteggio online)");
         var c = AppServices.ParseCategory(h.Category);
         static string Or(string v) => v.Length > 0 ? v : None;
         _cOp = Row("Operatore", Combo(new[] { "SINGLE-OP", "MULTI-OP", "CHECKLOG" }, c.Operator));
@@ -176,6 +188,7 @@ public sealed class ContestHeaderDialog : FormDialog
         // parole non gestite qui (es. DXPEDITION per l'IOTA) restano nella categoria salvata
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
+        if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
         _s.UseContest(_id);
         _s.Save();
     }

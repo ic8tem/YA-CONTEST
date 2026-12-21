@@ -4,7 +4,7 @@
  "cabrillo": "CIOCIARIA",
  "sponsor": "Liri DXer's Team / ARI Cassino",
  "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8765-xxxix-field-day-ciociaria-vhf-2026.html",
- "rulesVersion": "XXXIX Field Day Ciociaria VHF 2026 · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 25 luglio)",
+ "rulesVersion": "XXXIX Field Day Ciociaria VHF 2026 · verificato il 2026-12-21 sul PDF fornito dall'operatore; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 25 luglio)",
  "when": "quarta domenica di luglio, 07:00–12:00 UTC (2026: 26 luglio; 2027: 25 luglio)",
  "modes": [
   "SSB",
@@ -100,7 +100,7 @@
   },
   {
    "when": {
-    "his": "JOLLY"
+    "his": "JOLLY&!FR"
    },
    "factor": 2
   }
@@ -118,9 +118,9 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "edi",
- "notes": "1 punto/km, 2 punti/km con le stazioni che trasmettono dalla provincia di Frosinone e con la stazione jolly IW3GST. Moltiplicatori: province italiane lavorate, una volta sola indipendentemente dal modo. Punteggio = somma dei punti QRB × province. La stessa stazione si può collegare in SSB e in CW; log e progressivi unici, non separati per modo. Le stazioni italiane passano la sigla della provincia da cui trasmettono, gli stranieri no. Chiamata: «CQ Field Day» in SSB, «CQ FDC» in CW. Qualunque errore annulla il QSO; i doppi valgono zero. Ammesso nominativo/call-area fuori dal proprio QTH. Per il resto vale il regolamento dei Trofei ARI. Distanza come QARTest (metodo 'ari'), da confermare.",
+ "notes": "1 punto/km, 2 punti/km con le stazioni che trasmettono dalla provincia di Frosinone e con la stazione jolly IW3GST. Moltiplicatori: province italiane lavorate, una volta sola indipendentemente dal modo. Punteggio = somma dei punti QRB × province. La stessa stazione si può collegare in SSB e in CW; log e progressivi unici, non separati per modo. Le stazioni italiane passano la sigla della provincia da cui trasmettono, gli stranieri no. Chiamata: «CQ Field Day» in SSB, «CQ FDC» in CW. Qualunque errore annulla il QSO; i doppi valgono zero. Ammesso nominativo/call-area fuori dal proprio QTH. Per il resto vale il regolamento dei Trofei ARI. Il ×2 della stazione jolly vale «come se fosse una stazione che trasmette dalla provincia di Frosinone», quindi non si somma al ×2 di Frosinone (massimo ×2). La jolly IW3GST è riconosciuta solo con il nominativo esatto (senza /P o /area). Distanza come QARTest (metodo 'ari'), da confermare.",
  "rules": {
-  "source": "Regolamento XXXIX Field Day Ciociaria VHF 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8765-xxxix-field-day-ciociaria-vhf-2026.html, verificato il 2026-12-21",
+  "source": "Regolamento XXXIX Field Day Ciociaria VHF 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8765-xxxix-field-day-ciociaria-vhf-2026.html, PDF fornito dall'operatore, verificato il 2026-12-21",
   "forbidden": [
    {
     "when": {
@@ -147,18 +147,22 @@
    {
     "id": "1A",
     "label": "Stazioni fisse",
-    "band": "2M"
+    "band": "2M",
+    "maxOperatingHours": 5
    },
    {
     "id": "2A",
     "label": "Stazioni portatili",
     "band": "2M",
-    "notes": "Alimentazione autonoma, niente immobili con caratteristiche permanenti o semipermanenti, niente antenne già installate; altrimenti 1A."
+    "notes": "Alimentazione autonoma, niente immobili con caratteristiche permanenti o semipermanenti, niente antenne già installate; altrimenti 1A.",
+    "maxOperatingHours": 5
    },
    {
     "id": "3A",
     "label": "SWL (categoria unica)",
-    "band": "2M"
+    "band": "2M",
+    "maxOperatingHours": 5,
+    "transmitter": "SWL"
    }
   ],
   "submission": {
@@ -166,7 +170,7 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 8,
    "format": "edi",
-   "notes": "Upload sul sito ARI nazionale (pagine del contesting VHF) entro 8 giorni; il formato non è scritto, il robot ARI accetta EDI. Informazioni: fielddayciociaria(at)gmail.com."
+   "notes": "Upload sul sito ARI nazionale, pagine del contesting VHF, entro 8 giorni dal Field Day; il formato non è scritto (il robot ARI accetta EDI). Qualunque errore nei dati di un QSO lo annulla; i doppi valgono zero. Informazioni e problemi di upload: fielddayciociaria(at)gmail.com."
   },
   "checks": {
    "serialIncreasing": true

@@ -270,7 +270,7 @@ public sealed partial class MainWindow : Window
             Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; ApplyScale(); }))),
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
+            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.OnContestChanged()); }); }),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
@@ -703,7 +703,7 @@ public sealed partial class MainWindow : Window
     {
         if (_session == null) { Toast("Apri prima un contest"); return; }
         List<string> msgs;
-        try { msgs = YaContest.Core.Contest.RulesChecker.Check(_session.Engine, _session.Log.ToList(), _s.Category); }
+        try { msgs = YaContest.Core.Contest.RulesChecker.Check(_session.Engine, _session.Log.ToList(), (_s.EdiSectionFor(_session.Def.Id) + " " + _s.Category).Trim()); }
         catch (Exception ex) { msgs = new List<string> { "Verifica non riuscita: " + ex.Message }; }
         var sp = new StackPanel { Margin = new Thickness(16), Spacing = 8, MaxWidth = 760 };
         sp.Children.Add(Ui.Text($"{_session.Def.Name} · categoria {_s.Category}", 15, true));

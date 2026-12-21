@@ -102,14 +102,14 @@
    {
     "id": "144F",
     "label": "144 MHz stazione fissa",
-    "band": "144",
+    "band": "2M",
     "maxOperatingHours": 5,
     "notes": "Tornata del 3 gennaio 2027, 09:00–14:00 UTC. Il regolamento non dà codici: nome del file nominativo_144F.edi."
    },
    {
     "id": "144P",
     "label": "144 MHz stazione portatile",
-    "band": "144",
+    "band": "2M",
     "maxOperatingHours": 5,
     "notes": "Tornata del 3 gennaio 2027, 09:00–14:00 UTC. Portatile: alimentazione autonoma e antenne non fisse; chi ha antenne su supporti fissi e/o alimentazione da rete fuori dalla propria abitazione è classificato fisso."
    },

@@ -117,13 +117,13 @@
    {
     "id": "01",
     "label": "144 MHz singolo operatore",
-    "band": "144",
+    "band": "2M",
     "operator": "SINGLE-OP"
    },
    {
     "id": "LP",
     "label": "144 MHz singolo operatore LP singolo sistema",
-    "band": "144",
+    "band": "2M",
     "operator": "SINGLE-OP",
     "power": "LOW",
     "powerMaxW": 100,
@@ -132,13 +132,13 @@
    {
     "id": "02",
     "label": "144 MHz multi-operatore multi sistema",
-    "band": "144",
+    "band": "2M",
     "operator": "MULTI-OP"
    },
    {
     "id": "MS",
     "label": "144 MHz multi-operatore LP singolo sistema",
-    "band": "144",
+    "band": "2M",
     "operator": "MULTI-OP",
     "power": "LOW",
     "powerMaxW": 100,
@@ -147,7 +147,7 @@
    {
     "id": "59",
     "label": "144 MHz singolo/multi-operatore 6 ore",
-    "band": "144",
+    "band": "2M",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
     "notes": "Al massimo 6 ore dal primo QSO, in non più di due periodi separati da una pausa di almeno 2 ore; contano solo i QSO nelle 6 ore. Non si può partecipare ad altra categoria sulla stessa banda. Si invia il log completo con PSect=59."
@@ -155,7 +155,7 @@
    {
     "id": "QRP",
     "label": "144 MHz QRP",
-    "band": "144",
+    "band": "2M",
     "operator": "SINGLE-OP",
     "power": "QRP",
     "powerMaxW": 5,
@@ -164,7 +164,7 @@
    {
     "id": "CW",
     "label": "144 MHz Only CW",
-    "band": "144",
+    "band": "2M",
     "mode": "CW",
     "notes": "Solo emissione CW; le categorie non sono cumulabili (una sola categoria per banda)."
    },

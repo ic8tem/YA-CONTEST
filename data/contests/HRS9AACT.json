@@ -4,7 +4,7 @@
  "cabrillo": "9A-ACTIVITY",
  "sponsor": "HRS (Hrvatski radioamaterski savez)",
  "rulesUrl": "https://www.hamradio.hr/download/Pravila_UKV_natjecanja_IZMJENE.pdf",
- "rulesVersion": "Pravila UKV natjecanja \"9A Activity Contest\" (PDF HRS del 15-12-2021, ancora quello pubblicato; calendario HRS 2027) · verificato sul regolamento ufficiale il 2026-12-20",
+ "rulesVersion": "Pravila UKV natjecanja \"9A Activity Contest\" (HRS, documento del 15-12-2021) e UKV kalendar HRS 2027 · verificato il 2026-12-21 sul PDF fornito dall'operatore",
  "when": "terza domenica del mese, da gennaio a novembre (11 periodi), 07:00–12:00 UTC; il 6° periodo (giugno, in concomitanza con l'Alpe Adria UHF e l'IARU 50/70) fino alle 15:00 UTC. 2027: 17/1, 21/2, 21/3, 18/4, 16/5, 20/6 (07–15), 18/7, 15/8, 19/9, 17/10, 21/11",
  "modes": [
   "CW",
@@ -22,7 +22,11 @@
   "6cm",
   "3cm",
   "1.2cm",
-  "6mm"
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
  ],
  "dupe": "band",
  "sent": {
@@ -56,5 +60,298 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Organizza HRS (Hrvatski radioamaterski savez), commissione UKV. Partecipano le stazioni licenziate croate e dei paesi membri IARU. 11 periodi: terza domenica del mese da gennaio a novembre, 07:00–12:00 UTC (6° periodo di giugno fino alle 15:00 UTC per la sovrapposizione con l'Alpe Adria). Bande: tutte quelle VHF/UHF/microonde assegnate in 9A da 50 MHz a 250 GHz (50, 70, 144, 432 MHz, 1,3–2,3–3,4–5,7–10–24–47–76–122–144–248 GHz; nel programma fino a 47 GHz), ognuna è una gara a sé. Categorie robot 9A per banda: S (singolo operatore) e M (multi operatore), a 145 e 435 MHz anche LP (≤100 W) e a 145 MHz anche FM (S3FM/M3FM); es. S3 = single op 144, M3LP = multi op 144 LP, S4 = single op 432. Qualsiasi aiuto (antenne, log...) fa passare a multi operatore; i nominativi di club solo multi operatore; aumentare la potenza o aggiungere operatori in un periodo obbliga a cambiare categoria. Un nominativo e un segnale per banda; RX e TX entro 500 m con lo stesso locatore. Modi CW, SSB, FM secondo il band plan IARU R1; non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band (il digitale ha il contest separato 9A DAC FT8, mercoledì 17–21 UTC). Scambio: RST + progressivo da 001 a ogni periodo, separato per banda (nel 6° periodo a 50/70 MHz può proseguire la numerazione dell'IARU 50/70) + locatore WW. Punti: 1 km = 1 punto; una sola volta per banda con lo stesso corrispondente qualunque sia il modo; i doppi vanno lasciati nel log, segnati e a 0 punti. A 50 MHz un locatore di 4 caratteri si completa con MM (JN75MM). Nessun moltiplicatore: punteggio = somma dei km. Log EDI, uno per banda, con testata completa (nome o club, nominativo, indirizzo, posizione in gara, locatore, quota, categoria, e-mail RHBBS, operatori, ODX, apparati, numero QSO e punti) e per ogni QSO data, ora UTC, nominativo, modo, rapporti e progressivi, locatore e QRB; caricamento sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni dal periodo. Reclami entro 8 giorni dai risultati provvisori. Classifica finale per banda sommando i periodi (almeno 3 periodi), 9A e stranieri separati; classifica generale con punti percentuali di tutte le bande. Distanza calcolata col metodo IARU (centri dei locatori, 111,2 km/grado): il regolamento dice solo '1 km = 1 punto', da confermare sul robot HRS."
+ "notes": "Organizza HRS (Hrvatski radioamaterski savez), commissione UKV. Partecipano le stazioni licenziate croate e dei paesi membri IARU. 11 periodi: terza domenica del mese da gennaio a novembre, 07:00–12:00 UTC (6° periodo di giugno fino alle 15:00 UTC per la sovrapposizione con l'Alpe Adria). Bande: tutte quelle VHF/UHF/microonde assegnate in 9A da 50 MHz a 250 GHz (50, 70, 144, 432 MHz, 1,3–2,3–3,4–5,7–10–24–47–76–120–144–248 GHz; nel programma 4mm = 76 GHz, 2.5mm = 120 GHz, 2mm = 144 GHz, 1.2mm = 248 GHz), ognuna è una gara a sé. Categorie robot 9A per banda: S (singolo operatore) e M (multi operatore), a 145 e 435 MHz anche LP (≤100 W) e a 145 MHz anche FM (S3FM/M3FM); es. S3 = single op 144, M3LP = multi op 144 LP, S4 = single op 432. Qualsiasi aiuto (antenne, log...) fa passare a multi operatore; i nominativi di club solo multi operatore; aumentare la potenza o aggiungere operatori in un periodo obbliga a cambiare categoria. Un nominativo e un segnale per banda; RX e TX entro 500 m con lo stesso locatore. Modi CW, SSB, FM secondo il band plan IARU R1; non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band (il digitale ha il contest separato 9A DAC FT8, mercoledì 17–21 UTC). Scambio: RST + progressivo da 001 a ogni periodo, separato per banda (nel 6° periodo a 50/70 MHz può proseguire la numerazione dell'IARU 50/70) + locatore WW. Punti: 1 km = 1 punto; una sola volta per banda con lo stesso corrispondente qualunque sia il modo; i doppi vanno lasciati nel log, segnati e a 0 punti. A 50 MHz un locatore di 4 caratteri si completa con MM (JN75MM); il programma lo accetta anche a 70 MHz, dove il regolamento non lo prevede. Nessun moltiplicatore: punteggio = somma dei km. Log EDI, uno per banda, con testata completa (nome o club, nominativo, indirizzo, posizione in gara, locatore, quota, categoria, e-mail RHBBS, operatori, ODX, apparati, numero QSO e punti) e per ogni QSO data, ora UTC, nominativo, modo, rapporti e progressivi, locatore e QRB; caricamento sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni dal periodo. Reclami entro 8 giorni dai risultati provvisori. Classifica finale per banda sommando i periodi (almeno 3 periodi), 9A e stranieri separati; classifica generale con punti percentuali di tutte le bande. Distanza calcolata col metodo IARU (centri dei locatori, 111,2 km/grado): il regolamento dice solo '1 km = 1 punto', da confermare sul robot HRS. Sanzioni, penalità e casi dubbi: «Opća pravila UKV natjecanja HRS-a» (regole generali HRS), non fornite: non indicate qui. Potenza in alta potenza: limiti di legge del paese e della classe di licenza. Uso della chat KST ammesso con ham spirit (la commissione può squalificare chi ne abusa). Reclami con registrazione MP3; ricorso al Comitato esecutivo HRS entro 3 giorni. Il calendario HRS 2027 riporta per aprile–ottobre un'ora locale sfalsata di 2 ore rispetto all'UTC: vale l'orario UTC 07:00–12:00.",
+ "rules": {
+  "source": "Pravila UKV natjecanja \"9A Activity Contest\" (HRS, 15-12-2021), https://www.hamradio.hr/download/Pravila_UKV_natjecanja_IZMJENE.pdf, PDF fornito dall'operatore, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "9A Activity: ammessi solo CW, SSB e FM (il digitale ha il 9A DAC)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "9A Activity: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "categories": [
+   {
+    "id": "S1",
+    "label": "50 MHz singolo operatore",
+    "band": "6M",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M1",
+    "label": "50 MHz multi operatore",
+    "band": "6M",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S2",
+    "label": "70 MHz singolo operatore",
+    "band": "4M",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M2",
+    "label": "70 MHz multi operatore",
+    "band": "4M",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S3",
+    "label": "144 MHz singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "S3LP",
+    "label": "144 MHz singolo operatore bassa potenza",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza della stazione non oltre 100 W; aumentarla in un qualsiasi periodo obbliga a passare in alta potenza. Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "S3FM",
+    "label": "144 MHz singolo operatore FM",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Categoria FM a 144 MHz (S3FM/M3FM); il regolamento non dice altro. Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M3",
+    "label": "144 MHz multi operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "M3LP",
+    "label": "144 MHz multi operatore bassa potenza",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza della stazione non oltre 100 W; aumentarla in un qualsiasi periodo obbliga a passare in alta potenza. Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "M3FM",
+    "label": "144 MHz multi operatore FM",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "mode": "FM",
+    "notes": "Categoria FM a 144 MHz (S3FM/M3FM); il regolamento non dice altro. Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S4",
+    "label": "432 MHz singolo operatore",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "S4LP",
+    "label": "432 MHz singolo operatore bassa potenza",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza della stazione non oltre 100 W; aumentarla in un qualsiasi periodo obbliga a passare in alta potenza. Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M4",
+    "label": "432 MHz multi operatore",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "M4LP",
+    "label": "432 MHz multi operatore bassa potenza",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza della stazione non oltre 100 W; aumentarla in un qualsiasi periodo obbliga a passare in alta potenza. Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S5",
+    "label": "1,3 GHz singolo operatore",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M5",
+    "label": "1,3 GHz multi operatore",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S6",
+    "label": "2,3 GHz singolo operatore",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M6",
+    "label": "2,3 GHz multi operatore",
+    "band": "2.3G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S7",
+    "label": "3,4 GHz singolo operatore",
+    "band": "3.4G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M7",
+    "label": "3,4 GHz multi operatore",
+    "band": "3.4G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S8",
+    "label": "5,7 GHz singolo operatore",
+    "band": "5.7G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M8",
+    "label": "5,7 GHz multi operatore",
+    "band": "5.7G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S9",
+    "label": "10 GHz singolo operatore",
+    "band": "10G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M9",
+    "label": "10 GHz multi operatore",
+    "band": "10G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori. Nel regolamento la riga dice per errore «multi op 432»."
+   },
+   {
+    "id": "S10",
+    "label": "24 GHz singolo operatore",
+    "band": "24G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M10",
+    "label": "24 GHz multi operatore",
+    "band": "24G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S11",
+    "label": "47 GHz singolo operatore",
+    "band": "47G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M11",
+    "label": "47 GHz multi operatore",
+    "band": "47G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S12",
+    "label": "76 GHz singolo operatore",
+    "band": "75G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M12",
+    "label": "76 GHz multi operatore",
+    "band": "75G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S13",
+    "label": "120 GHz singolo operatore",
+    "band": "122G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M13",
+    "label": "120 GHz multi operatore",
+    "band": "122G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "S14",
+    "label": "144 GHz singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore. Banda 142–148 GHz: non c'è un valore Cabrillo CATEGORY-BAND corrispondente."
+   },
+   {
+    "id": "M14",
+    "label": "144 GHz multi operatore",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori. Banda 142–148 GHz: non c'è un valore Cabrillo CATEGORY-BAND corrispondente."
+   },
+   {
+    "id": "S15",
+    "label": "248 GHz singolo operatore",
+    "band": "241G",
+    "operator": "SINGLE-OP",
+    "notes": "Qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a multi operatore."
+   },
+   {
+    "id": "M15",
+    "label": "248 GHz multi operatore",
+    "band": "241G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://www.hrvhf.net",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Robot UKV www.hrvhf.net, rubrica Contest → Upload EDI, entro 8 giorni dal periodo; un EDI per banda con testata completa (nome o club, nominativo, indirizzo della licenza, posizione in gara, locatore, quota, categoria del robot 9A, e-mail RHBBS, operatori e aiutanti, ODX con locatore e QRB, apparati, numero QSO, punti, commento) e per ogni QSO data, ora UTC, nominativo, modo, rapporti e progressivi, locatore e QRB. I doppi restano nel log, segnati e a 0 punti. Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Un nominativo e un segnale per banda; RX e TX entro 500 m con lo stesso locatore."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

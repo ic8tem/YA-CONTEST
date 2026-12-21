@@ -3,8 +3,8 @@
  "name": "ARI FT8 Activity Contest",
  "cabrillo": "ARI-FT8",
  "sponsor": "ARI",
- "rulesUrl": "https://contest.ari.it/rules/regolamentoiacft8_2026.pdf",
- "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/8944.html",
+ "rulesVersion": "Regolamento 2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
  "modes": [
   "FT8"
  ],
@@ -51,7 +51,7 @@
  ],
  "logFormat": "adif",
  "rules": {
-  "source": "ARI FT8 Activity Contest, Regolamento 2026, https://contest.ari.it/rules/regolamentoiacft8_2026.pdf, verificato il 2026-12-20; per quanto non citato vale il regolamento dei Trofei ARI",
+  "source": "ARI FT8 Activity Contest, Regolamento 2027, https://www.ari.it/contest-vhf-up/8944.html, verificato il 2026-12-21; per quanto non citato vale il regolamento dei Trofei ARI",
   "timing": {
    "durationHours": 3
   },
@@ -76,7 +76,31 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "adif",
-   "notes": "Log ADIF (.adi/.adif, anche il log completo del programma: il robot estrae la tornata) entro tre giorni dalla tornata. Il log è valido solo con almeno un QSO con una stazione italiana."
+   "notes": "Log ADIF (.adi/.adif, anche il log completo del programma: il robot estrae la tornata) tramite contest.ari.it entro tre giorni dalla tornata. Il log è valido solo con almeno un QSO con una stazione italiana."
+  },
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "PH"
+     ]
+    },
+    "reason": "ARI FT8 Activity: valgono solo i QSO in FT8"
+   }
+  ]
+ },
+ "when": "144 MHz 1° mercoledì, 432 MHz 2° mercoledì del mese; aprile–ottobre 17:00–20:00 UTC, novembre–marzo 18:00–21:00 UTC",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IT9",
+    "IG9"
+   ]
   }
- }
+ },
+ "score": "pointsTimesMults",
+ "notes": "Regolamento 2027: aperto ai soli OM italiani. FT8 a 144,174 e 432,174 MHz USB; niente EME, satelliti, ripetitori, Fox/Hound né Contest Mode. Scambio: rapporto + quadrato a 4 caratteri (procedura FT8 standard). Punti: 1 per QSO completo; moltiplicatori = quadrati (4 caratteri) diversi; punteggio = punti × moltiplicatori. Il log vale solo con almeno un QSO con una stazione italiana. Classifica annuale = somma dei mensili × mesi di partecipazione. Si tiene insieme al «VHF-UHF FT8 Activity» della QSO BANAT Association (YO2KQT). Per quanto non citato vale il regolamento dei Trofei ARI. Nella tabella del calendario 2027 da settembre a dicembre le due colonne riportano la stessa data (8/8, 13/13, 10/10, 8/8) e a marzo il termine è indicato alle 20:00: fa fede la regola 1° e 2° mercoledì."
 }

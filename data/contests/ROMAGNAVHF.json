@@ -1,0 +1,166 @@
+{
+ "id": "ROMAGNAVHF",
+ "name": "Contest Romagna VHF-UHF-SHF",
+ "cabrillo": "ROMAGNA",
+ "sponsor": "ARI – sezioni del Gruppo Romagna",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8950.html",
+ "rulesVersion": "68ª edizione 2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
+ "when": "2027: 144 MHz domenica 3 gennaio 09:00–14:00 UTC; 432 MHz sabato 6 febbraio 09:00–14:00 UTC; 1296 MHz–47 GHz domenica 7 febbraio 09:00–15:00 UTC",
+ "modes": [
+  "SSB",
+  "CW",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {},
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "points": [],
+ "distance": {
+  "method": "ari",
+  "bandFactor": {
+   "13cm": 2,
+   "6cm": 3,
+   "1.2cm": 5,
+   "6mm": 10
+  }
+ },
+ "mults": [],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Tre tornate (144, 432, 1296 MHz e sup.), contest manager Michele IZ4GWE. Scambio RS(T) + progressivo + locatore a 6 caratteri. Modi SSB e CW; FM ammessa da 10 GHz in su. Punti: 1 per km (il testo cita 432 MHz, 1296 MHz e 10 GHz; per i 144 MHz il fattore non è indicato, qui ×1); 2,3 GHz ×2, 5,7 GHz ×3, 24 GHz ×5, da 47 GHz ×10; nessun moltiplicatore. Bande SHF: un log per banda con progressivi da 1; il manager somma i punti di banda × coefficienti (gradito un riepilogo). QSO con errori di nominativo, rapporto, locatore o orario oltre 10 minuti non conteggiati; un doppio non dichiarato toglie i suoi punti (il programma segnala i doppi ma non sottrae). Premi ai primi 3 per categoria e ai 3 migliori romagnoli (sezioni del Gruppo Romagna, da indicare nel log). Premi speciali: Overall (tutte le tornate, 50 MHz compreso, somma dei QRB), miglior DX a 144 MHz (Memorial I4PWL), QSO più lontano con IQ4RA a 144 e 432 MHz. La tornata 50 MHz (2 gennaio) è il Contest Romagna del Trofeo ARI 50 MHz (definizione TROFEOARI50). Distanza come QARTest (metodo 'ari'); da confermare su un log reale di questo contest.",
+ "rules": {
+  "source": "68ª edizione Contest Romagna 2027, https://www.ari.it/contest-vhf-up/trofei-ari/8950.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Romagna: solo SSB e CW (FM da 10 GHz)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Contest Romagna: solo SSB e CW (FM da 10 GHz)"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM"
+     ],
+     "band": [
+      "2",
+      "70cm",
+      "23cm",
+      "13cm",
+      "6cm"
+     ]
+    },
+    "reason": "Contest Romagna: FM ammessa solo da 10 GHz in su"
+   }
+  ],
+  "categories": [
+   {
+    "id": "144F",
+    "label": "144 MHz stazione fissa",
+    "band": "144",
+    "maxOperatingHours": 5,
+    "notes": "Tornata del 3 gennaio 2027, 09:00–14:00 UTC. Il regolamento non dà codici: nome del file nominativo_144F.edi."
+   },
+   {
+    "id": "144P",
+    "label": "144 MHz stazione portatile",
+    "band": "144",
+    "maxOperatingHours": 5,
+    "notes": "Tornata del 3 gennaio 2027, 09:00–14:00 UTC. Portatile: alimentazione autonoma e antenne non fisse; chi ha antenne su supporti fissi e/o alimentazione da rete fuori dalla propria abitazione è classificato fisso."
+   },
+   {
+    "id": "432F",
+    "label": "432 MHz stazione fissa",
+    "band": "432",
+    "maxOperatingHours": 5,
+    "notes": "Tornata del 6 febbraio 2027, 09:00–14:00 UTC. Nome del file es. IZ4GWE_432F.edi."
+   },
+   {
+    "id": "432P",
+    "label": "432 MHz stazione portatile",
+    "band": "432",
+    "maxOperatingHours": 5,
+    "notes": "Tornata del 6 febbraio 2027, 09:00–14:00 UTC. Portatile: alimentazione autonoma e antenne non fisse; chi ha antenne su supporti fissi e/o alimentazione da rete fuori dalla propria abitazione è classificato fisso."
+   },
+   {
+    "id": "1296F",
+    "label": "1296/2300/5700 MHz stazione fissa (un log per banda)",
+    "maxOperatingHours": 6,
+    "notes": "Tornata del 7 febbraio 2027, 09:00–15:00 UTC; numerazione separata da 1 per ogni banda."
+   },
+   {
+    "id": "1296P",
+    "label": "1296/2300/5700 MHz stazione portatile (un log per banda)",
+    "maxOperatingHours": 6,
+    "notes": "Tornata del 7 febbraio 2027, 09:00–15:00 UTC; numerazione separata da 1 per ogni banda. Portatile: alimentazione autonoma e antenne non fisse; chi ha antenne su supporti fissi e/o alimentazione da rete fuori dalla propria abitazione è classificato fisso."
+   },
+   {
+    "id": "10GF",
+    "label": "10 GHz e sup. stazione fissa (un log per banda)",
+    "maxOperatingHours": 6,
+    "notes": "Tornata del 7 febbraio 2027, 09:00–15:00 UTC; numerazione separata da 1 per ogni banda."
+   },
+   {
+    "id": "10GP",
+    "label": "10 GHz e sup. stazione portatile (un log per banda)",
+    "maxOperatingHours": 6,
+    "notes": "Tornata del 7 febbraio 2027, 09:00–15:00 UTC; numerazione separata da 1 per ogni banda. Portatile: alimentazione autonoma e antenne non fisse; chi ha antenne su supporti fissi e/o alimentazione da rete fuori dalla propria abitazione è classificato fisso."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "romagna@iz4gwe.it",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Solo EDI per email entro 8 giorni dal contest; file nominativo_banda + F (fisso) o P (portatile), es. IZ4GWE_432F.edi, IZ4GWE_2300P. Per il Romagna 144 si può caricare il log anche su contest.ari.it. SHF: un log per banda; gradito un riepilogo dei punti × coefficienti. I romagnoli indicano nel log la sezione."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

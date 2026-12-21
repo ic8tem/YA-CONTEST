@@ -4,7 +4,7 @@
  "cabrillo": "ARI-SEZ-VUSHF",
  "sponsor": "ARI",
  "rulesUrl": "https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html",
- "rulesVersion": "2026 · verificato sulla pagina ufficiale ARI il 2026-12-19",
+ "rulesVersion": "regolamento 2026 (l'unico pubblicato sulla pagina ufficiale ARI; date 2027 dal calendario ARI) · verificato il 2026-12-21",
  "modes": [
   "CW",
   "SSB"
@@ -17,7 +17,11 @@
   "6cm",
   "3cm",
   "1.2cm",
-  "6mm"
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
  ],
  "stationTypes": {
   "IT": {
@@ -70,7 +74,11 @@
    "6cm": 3,
    "3cm": 4,
    "1.2cm": 5,
-   "6mm": 6
+   "6mm": 6,
+   "4mm": 6,
+   "2.5mm": 6,
+   "2mm": 6,
+   "1.2mm": 6
   }
  },
  "mults": [
@@ -86,7 +94,7 @@
  ],
  "logFormat": "edi",
  "dupe": "band",
- "when": "144 MHz: domenica di metà marzo 09–15 UTC; 432 MHz e superiori: domenica di metà aprile 08–12 UTC",
+ "when": "144 MHz: domenica di metà marzo 09:00–15:00 UTC (2027: 21 marzo); 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC (2027: 11 aprile)",
  "pointFactors": [
   {
    "when": {
@@ -95,15 +103,32 @@
    "factor": 0
   }
  ],
- "notes": "Validi solo i QSO con stazioni in Italia (i QSO con l'estero valgono 0). Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Log EDI con il codice della propria sezione. Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
+ "notes": "Regolamento 2026 (il 2027 non è ancora pubblicato; il calendario 2027 conferma le tornate del 21 marzo e dell'11 aprile, manager IU4FNO). Validi solo i QSO con stazioni in Italia (con l'estero 0 punti). Scambio RS(T) + progressivo + locatore + codice della sezione ARI (i non soci non lo passano). Punti per km: 144, 432 e 1,2 GHz ×1, 2,3 ×2, 5,7 ×3, 10 ×4, 24 ×5, 47 GHz e sup. ×6; la banda 3,4 GHz non è nel regolamento. Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Categoria 3A/3B unica per 1,2 GHz e sup. con progressivi distinti per banda. Classifica sezioni (1A+1B) + 3×(2A+2B) + 5×(3A+3B) per gruppi A/B/C calcolata dall'organizzazione. Per quanto non previsto vale il regolamento del Trofeo ARI dell'anno. Distanza come QARTest (metodo 'ari').",
  "rules": {
-  "source": "Contest delle Sezioni ARI V-U-SHF 2026, https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html, verificato il 2026-12-20",
+  "source": "Contest delle Sezioni ARI V-U-SHF 2026, https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html, verificato il 2026-12-21 (regolamento 2027 non ancora pubblicato)",
   "forbidden": [
    {
     "when": {
      "his": "!IT"
     },
     "reason": "Contest Sezioni V-U-SHF: valgono solo i QSO con stazioni in Italia (punti zero con l'estero)"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Sezioni V-U-SHF: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest Sezioni V-U-SHF: solo SSB e CW"
    }
   ],
   "categories": [
@@ -147,7 +172,7 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "edi",
-   "notes": "Entro le 23:59 del mercoledì dopo ciascuna tornata (2026: 18 marzo e 15 aprile). Log EDI con il codice della propria sezione ben evidenziato. Solo SSB e CW; niente ripetitori, transponder, link o EME. Vietato cambiare nominativo durante la gara."
+   "notes": "Tramite contest.ari.it entro le 23:59 del mercoledì dopo ciascuna tornata (2026: 18 marzo e 15 aprile; scadenze 2027 non ancora pubblicate). Log EDI secondo il regolamento dei Trofei ARI, con il codice della propria sezione ben evidenziato. Niente ripetitori, transponder, link o EME. Vietato cambiare nominativo durante la gara."
   },
   "checks": {
    "serialIncreasing": true

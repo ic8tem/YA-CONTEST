@@ -1,27 +1,26 @@
 {
  "id": "TROFEOARIVHF",
- "name": "Trofeo ARI VHF-UHF-Microonde",
+ "name": "Trofeo ARI VHF-UHF & Microwave",
  "cabrillo": "TROFEOARIVHF",
  "sponsor": "ARI",
- "rulesUrl": "https://contest.ari.it/regolamenti.php",
- "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
- "when": "primo weekend completo del mese (marzo–novembre), 14:00–13:59Z",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8947.html",
+ "rulesVersion": "64° Trofeo ARI 2027 VHF-UHF & Microwave (pagina ufficiale ARI) · verificato il 2026-12-21",
+ "when": "primo fine settimana completo del mese, sabato 14:00 – domenica 13:59 UTC. 2027 (calendario ARI): Città di Livorno 6–7 marzo (144 MHz e sup.), Contest Lario 1–2 maggio (144 MHz e sup.), Contest Canavese 5–6 giugno (regolamento: 1,3 GHz e sup.; il calendario indica 432 MHz e sup.), Contest Apulia 3–4 luglio (144 MHz e sup.), IARU R1 VHF 4–5 settembre (144 MHz), IARU R1 UHF & Up 2–3 ottobre (432 MHz e sup.), Marconi Memorial 144 MHz CW 6–7 novembre",
  "modes": [
   "CW",
   "SSB",
   "FM"
  ],
  "bands": [
-  "6",
-  "4",
   "2",
   "70cm",
   "23cm",
   "13cm",
-  "9cm",
   "6cm",
   "3cm",
-  "1.2cm"
+  "1.2cm",
+  "6mm",
+  "4mm"
  ],
  "dupe": "band",
  "sent": {
@@ -55,7 +54,7 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
+ "notes": "Regolamento 2027: 1 punto per km, punteggio = somma dei QRB, nessun moltiplicatore; un log EDI per banda. Bande 2027: 144, 432 MHz, 1,3 / 2,3 / 5,7 / 10 / 24 / 47 / 76 GHz (50, 70 MHz e 3,4 GHz non sono più nei Trofei). Gare valide: Città di Livorno (Sez. Livorno, 144 MHz e sup.), Contest Lario (Sez. Como, 144 MHz e sup.), Contest Canavese (Sez. Rivarolo Canavese, 1,3 GHz e sup.), Contest Apulia (Sez. Molfetta, 144 MHz e sup.), IARU R1 VHF (144 MHz) e IARU R1 UHF & Up (432 MHz e sup.), Marconi Memorial 144 MHz CW (Sez. Bologna). Scambio RS(T) + progressivo da 001 + locatore a 6 caratteri. CW e SSB; FM solo oltre i 2,3 GHz; niente digitali, ripetitori, transponder, satelliti, EME; un solo segnale per banda in ogni istante; obbligatorio il band plan ARI. QSO con nominativi italiani /P o /M non validi; vietato cambiare nominativo (anche /call-area) durante la gara. Frequenza di appoggio microonde 432,350 MHz. Chat e cluster: vietato completare il QSO con altri mezzi; self-spotting ammesso ovunque tranne sul DX Cluster. Classifica Overall (2 o più bande dai 432 MHz, percentuale sul vincitore di banda) e classifica per area (Nord, Centro, Sud secondo i quadrati JN/JM) calcolate dal manager. Classifica Trofeo: partecipare nella stessa categoria ad almeno tutte le gare meno una. Per quanto non specificato vale il regolamento IARU R1. Il Marconi Memorial è solo CW: il programma non distingue le gare e non lo controlla. Distanza come QARTest (metodo 'ari'), verificata su log EDI di altri contest ARI.",
  "stationTypes": {
   "IT": {
    "countries": [
@@ -73,7 +72,7 @@
   }
  },
  "rules": {
-  "source": "Regolamento 63° Trofeo A.R.I. 2026 VHF-UHF & Microwave, https://contest.ari.it/rules/regoltrofeiarivhfeup2026.pdf, verificato il 2026-12-20",
+  "source": "64° Trofeo A.R.I. 2027 VHF-UHF & Microwave, regolamento, https://www.ari.it/contest-vhf-up/trofei-ari/8947.html (sostituisce ogni precedente), verificato il 2026-12-21",
   "forbidden": [
    {
     "when": {
@@ -128,7 +127,7 @@
     "operator": "SINGLE-OP",
     "power": "LOW",
     "powerMaxW": 100,
-    "notes": "Massimo 100 W PEP e un solo sistema d'antenna (anche array orientato in una sola direzione) per tutto il contest."
+    "notes": "Per tutto il contest massimo 100 W PEP e un solo sistema d'antenna (antenna singola o array orientato in una sola direzione)."
    },
    {
     "id": "02",
@@ -143,7 +142,7 @@
     "operator": "MULTI-OP",
     "power": "LOW",
     "powerMaxW": 100,
-    "notes": "Massimo 100 W PEP, un solo sistema d'antenna in TX e RX."
+    "notes": "Massimo 100 W PEP, un solo sistema d'antenna in TX e RX (antenna singola o array orientato in una sola direzione)."
    },
    {
     "id": "59",
@@ -151,7 +150,7 @@
     "band": "144",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore dal primo QSO, divise in non più di due periodi separati da una pausa di almeno 2 ore; contano solo i QSO nelle 6 ore. Si invia comunque il log completo con PSect=59."
+    "notes": "Al massimo 6 ore dal primo QSO, in non più di due periodi separati da una pausa di almeno 2 ore; contano solo i QSO nelle 6 ore. Non si può partecipare ad altra categoria sulla stessa banda. Si invia il log completo con PSect=59."
    },
    {
     "id": "QRP",
@@ -163,18 +162,11 @@
     "notes": "Singolo operatore, massimo 5 W PEP, un solo sistema d'antenna."
    },
    {
-    "id": "SPR",
-    "label": "144 MHz Sprint 50",
+    "id": "CW",
+    "label": "144 MHz Only CW",
     "band": "144",
-    "operator": "SINGLE-OP",
-    "notes": "Vince chi fa 50 QSO validi nel minor tempo (minuti tra il 1° e il 50° QSO), indipendentemente dal QRB."
-   },
-   {
-    "id": "TOP",
-    "label": "144 MHz Top 20",
-    "band": "144",
-    "operator": "SINGLE-OP",
-    "notes": "Contano solo i 20 migliori QSO validi per QRB."
+    "mode": "CW",
+    "notes": "Solo emissione CW; le categorie non sono cumulabili (una sola categoria per banda)."
    },
    {
     "id": "03",
@@ -203,7 +195,7 @@
     "operator": "SINGLE-OP",
     "power": "LOW",
     "powerMaxW": 100,
-    "notes": "Massimo 100 W PEP e un solo sistema d'antenna."
+    "notes": "Per tutto il contest massimo 100 W PEP e un solo sistema d'antenna (antenna singola o array orientato in una sola direzione)."
    },
    {
     "id": "05",
@@ -293,7 +285,7 @@
     "id": "SWL",
     "label": "SWL (log separato per banda)",
     "transmitter": "SWL",
-    "notes": "Al massimo tre ascolti della stessa stazione; log in foglio Excel a trofei_vuhf@ari.it."
+    "notes": "Log distinti per banda; al massimo tre ascolti della stessa stazione, con nominativo e rapporti passati al corrispondente, data, ora, banda e modo; foglio Excel per email a trofei_vuhf@ari.it."
    }
   ],
   "submission": {
@@ -301,7 +293,7 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "edi",
-   "notes": "Entro le 23:59 del primo mercoledì dopo il contest; un log EDI per banda, con RCall, RHBBS (email), SAnte, SPowe (numero senza unità), elenco operatori per i multi-op, PSect = codice di categoria, TDate uguale alla data del contest. SWL: foglio Excel a trofei_vuhf@ari.it."
+   "notes": "Entro le 23:59 del primo mercoledì dopo il contest, solo EDI IARU R1, un log per banda. Obbligatori RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = codice di categoria; TDate e date dei QSO uguali alla data del contest. Log in ritardo, senza progressivi/orari/rapporti/locatore o con orari non UTC = control log. SWL: foglio Excel a trofei_vuhf@ari.it."
   },
   "checks": {
    "serialIncreasing": true

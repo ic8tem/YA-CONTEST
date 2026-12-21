@@ -1,0 +1,85 @@
+{
+ "id": "PILEUPVHF",
+ "name": "Pile-Up Contest VHF",
+ "cabrillo": "PILEUPVHF",
+ "sponsor": "ARI Brianza (Lissone)",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8949.html",
+ "rulesVersion": "2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
+ "when": "domenica 17 gennaio 2027, 10:00–11:00 UTC",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {},
+ "sent": {
+  "*": [
+   "rst",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "points": [],
+ "distance": {
+  "method": "ari"
+ },
+ "mults": [],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest di un'ora sui 144 MHz, contest manager Marco Pavia IK2CFR. Scambio RST + locatore in stile I.A.C. (es. 59 JN45OO), senza progressivo; il testo non dice se il locatore debba essere di 6 caratteri. SSB e CW; niente EME, satellite o ripetitori. Categoria unica. Punti: 1 per km, totale = somma dei QRB. Qualsiasi errore annulla il QSO. Diploma ai primi tre e alla stazione con più QSO (esclusa la prima). Il regolamento non dice se un doppio sia ammesso in un altro modo: qui una stazione una volta. Distanza come QARTest (metodo 'ari'), da confermare su un log reale.",
+ "rules": {
+  "source": "Pile-Up Contest VHF, regolamento ARI Brianza, https://www.ari.it/contest-vhf-up/trofei-ari/8949.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Pile-Up Contest VHF: modi digitali non ammessi (solo SSB e CW)"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Pile-Up Contest VHF: solo SSB e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "UNICA",
+    "label": "Categoria unica",
+    "band": "144"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 1,
+   "format": "edi",
+   "notes": "Log EDI completo (data e ora di ogni QSO) tramite contest.ari.it entro le 23:59 del lunedì successivo (il regolamento parla di 36 ore dalla fine). Controllo automatico dei log."
+  }
+ }
+}

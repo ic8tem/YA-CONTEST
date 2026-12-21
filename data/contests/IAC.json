@@ -4,8 +4,8 @@
  "cabrillo": "IAC",
  "sponsor": "ARI",
  "rulesUrl": "https://www.ari.it/contest-vhf-up/iac/8943.html",
- "rulesVersion": "2027 · dal regolamento ufficiale",
- "when": "144 1° martedì, 432 2° martedì, 1296 3° martedì, 2,3G+ 4° martedì, 50 2° giovedì, 70 3° giovedì; apr–ott 17–21Z, nov–mar 18–22Z",
+ "rulesVersion": "I.A.C. 2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
+ "when": "144 MHz 1° martedì, 432 MHz 2° martedì, 1296 MHz 3° martedì, 2,3 GHz e sup. 4° martedì, 50 MHz 2° giovedì, 70 MHz 3° giovedì (subordinato alla concessione della banda); aprile–ottobre 17:00–21:00 UTC, novembre–marzo 18:00–22:00 UTC",
  "modes": [
   "CW",
   "SSB",
@@ -21,9 +21,11 @@
   "9cm",
   "6cm",
   "3cm",
-  "1.2cm"
+  "1.2cm",
+  "6mm",
+  "4mm"
  ],
- "dupe": "contest",
+ "dupe": "band",
  "stationTypes": {
   "MM": {
    "callSuffixes": [
@@ -57,7 +59,9 @@
    "13cm": 2,
    "6cm": 3,
    "3cm": 1,
-   "1.2cm": 5
+   "1.2cm": 5,
+   "6mm": 5,
+   "4mm": 5
   }
  },
  "bonuses": [
@@ -126,9 +130,9 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Locatore a 6 caratteri obbligatorio; una stazione per tornata in qualsiasi modo. Classifiche percentuali calcolate dal comitato. Distanza calcolata come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali. Regolamento 2027: SSB e CW su tutte le bande; digitali (JT6M, MSK144, FSK441) solo a 50 MHz; FM non prevista.",
+ "notes": "Regolamento 2027. Scambio RST + locatore a 6 caratteri (QSO con locatore a 4 caratteri non validi). Un solo QSO con una stazione per tornata, in qualsiasi modo (la tornata 2,3 GHz e sup. vale banda per banda: per questo il controllo dei doppi è per banda). SSB e CW su tutte le bande, cross-mode ammesso; solo a 50 MHz anche JT6M, MSK144, FSK441 con scambio completo e rapporti reali. Niente EME, satelliti, ripetitori. Vietato aggiungere /QRP, /P o /M al proprio nominativo (control log). Punti: 1 per km; da 50 a 1296 MHz bonus per ogni primo QSO con un quadrato italiano (250/500/1000), non con le stazioni /MM; nessun bonus da 2,3 GHz. Categoria 5IT/5EC: fattori 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e sup. ×5; il fattore della banda 3,4 GHz non è indicato (qui ×1). Classifiche 50 e 70 MHz in percentuale sul vincitore (LP/HP) calcolate dal comitato; il programma mostra solo punti QRB + bonus. Classifiche LP (<100 W) e HP per 1IT-2IT-3IT; classifica annuale = somma dei mensili × mesi di partecipazione (+1 per IARU e Trofei); classifica sezioni con PClub = codice sezione (es. T01) e fattori di banda propri. Il log vale solo con almeno un QSO con una stazione italiana. Distanza come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali.",
  "rules": {
-  "source": "I.A.C. - Italian Activity Contest 2027, regolamento ARI, https://www.ari.it/contest-vhf-up/iac/8943.html (annulla e sostituisce i precedenti), verificato il 2026-12-20",
+  "source": "I.A.C. - Italian Activity Contest 2027, regolamento ARI, https://www.ari.it/contest-vhf-up/iac/8943.html (annulla e sostituisce i precedenti), verificato il 2026-12-21",
   "timing": {
    "durationHours": 4
   },
@@ -207,7 +211,7 @@
     "id": "NEWBIE",
     "label": "Sottocategoria Newbie",
     "overlay": "NOVICE",
-    "notes": "Licenza da meno di tre anni (dopo il 1° gennaio 2024) o meno di 26 anni al 1° gennaio 2024; da indicare nel campo [Remarks] dell'EDI."
+    "notes": "Licenza da meno di tre anni (dopo il 1° gennaio 2024), qualunque età, oppure meno di 26 anni al 1° gennaio 2024; da indicare nel campo [Remarks] dell'EDI."
    },
    {
     "id": "PORTATILE",
@@ -220,7 +224,39 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "edi",
-   "notes": "Solo EDI, entro tre giorni dalla tornata. Il log deve contenere almeno un QSO con una stazione italiana. QSO con locatore a 4 caratteri non validi; niente EME, satellite o ripetitori. Orario: aprile-ottobre 17-21 UTC, novembre-marzo 18-22 UTC."
-  }
+   "notes": "Solo EDI, tramite contest.ari.it entro tre giorni dalla tornata. Il log deve contenere almeno un QSO con una stazione italiana. Categoria 5IT/5EC: un file EDI per banda con PSect 51IT/51EC (2,3 GHz), 52 (5,7), 53 (10), 54 (24), 55 (47 GHz)… Sottocategorie NEWBIE/PORTATILE nel campo [Remarks]; per la classifica sezioni PClub = codice sezione. Orario: aprile–ottobre 17–21 UTC, novembre–marzo 18–22 UTC."
+  },
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ],
+     "band": [
+      "4",
+      "2",
+      "70cm",
+      "23cm",
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm"
+     ]
+    },
+    "reason": "IAC: i modi digitali (JT6M, MSK144, FSK441) sono ammessi solo a 50 MHz"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "IAC: modi ammessi SSB e CW (a 50 MHz anche JT6M, MSK144, FSK441)"
+   }
+  ]
  }
 }

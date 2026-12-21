@@ -1,31 +1,35 @@
 {
  "id": "LAZIOVHF",
- "name": "Contest Lazio 50/144/432 MHz",
+ "name": "Contest Lazio 144/432 MHz",
  "cabrillo": "LAZIO",
  "sponsor": "ARI Roma",
- "rulesUrl": "https://www.ariroma.it/wp/wp-content/uploads/2021/04/Regolamento-Contest-Lazio-144-MHz-2021.pdf",
- "rulesVersion": "regolamento 144 MHz 2021 (ARI Roma) · letto il 2026-12-20; verificato sul punteggio del log EDI Lazio dell'utente (×4)",
- "when": "tornate separate a 50, 144 e 432 MHz (es. 144 MHz: 25 aprile 2021, 0800–1200 UTC)",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/altri/8660-contest-lazio-144-mhz-2026.html",
+ "rulesVersion": "Contest Lazio 144 MHz e 432 MHz 2026 (ARI Roma, pagine ufficiali ARI; 432 MHz: https://www.ari.it/contest-vhf-up/trofei-ari/8661.html) · verificato il 2026-12-21",
+ "when": "144 MHz 08:00–12:00 UTC e 432 MHz 12:00–15:00 UTC nello stesso giorno (2026: 19 aprile; calendario ARI 2027: 1° agosto)",
  "modes": [
   "SSB",
   "CW"
  ],
  "bands": [
-  "6",
   "2",
   "70cm"
  ],
  "dupe": "band",
  "sent": {
-  "*": [
+  "IT": [
    "rst",
    "serial",
    "locator",
    "province"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "locator"
   ]
  },
  "rcvd": {
-  "*": [
+  "IT": [
    {
     "id": "rst",
     "kind": "rst",
@@ -45,8 +49,24 @@
     "id": "prov",
     "kind": "province",
     "label": "Prov.",
-    "list": "it_prov",
-    "optional": true
+    "list": "it_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
    }
   ]
  },
@@ -56,17 +76,79 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Punti = QRB in km × il coefficiente più alto tra le due stazioni: Nord (I1, IX1, I2, I3, IN3, IV3, I4) ×1, Centro (I5, I6, IØ Umbria) ×2, Sud e Lazio (I7, I8, IT9, ISØ, IØ Lazio) ×4, estero ×2. Una stazione una sola volta (SSB o CW), niente modi digitali. Scambio RS(T) + progressivo + locatore a 6 caratteri + provincia (gli stranieri non la passano). Log EDI con la provincia in testata; soci ARI del Lazio indicano la Sezione.",
+ "notes": "Regolamento 2026 di ARI Roma (contest manager I0XJ), uguale per 144 e 432 MHz salvo orario e codici di categoria. Punti di ogni QSO = QRB in km × il coefficiente più alto tra le due stazioni: Area Nord (I1, IX1, I2, I3, IN3, IV3, I4) ×1, Area Centro (I5, I6, IØ Umbria) ×2, Area Sud e Lazio (I7, I8, IT9, ISØ, IØ Lazio) ×4, estero ×2; totale = somma. Il programma lo calcola (italianAreaFactor): l'area viene dal nominativo (con /n conta l'area indicata) e per IØ dalla provincia (PG e TR = Umbria, le altre = Lazio), per la mia stazione dalla provincia impostata nei dati di stazione. Scambio RS(T) + progressivo + locatore a 6 caratteri + sigla della provincia (gli stranieri la lasciano in bianco). Una stazione una sola volta per banda, in SSB o CW; niente digitali, ripetitori, transponder, satelliti, EME. Vietato cambiare nominativo o locatore durante la gara; lo stesso operatore non può partecipare sia con il nominativo di sezione sia con il proprio. Log EDI con la provincia in testata; i soci ARI del Lazio indicano la sezione (Trofeo delle Sezioni del Lazio, che somma le tornate 50, 144 e 432 MHz: del 50 MHz non c'è regolamento né data nelle pagine lette). Per quanto non indicato valgono i regolamenti dei Trofei ARI. Distanza come QARTest (metodo 'ari'), verificata sul punteggio di un log EDI Lazio (×4).",
  "rules": {
-  "source": "FONTE: riassunto già presente nelle notes della definizione (dal regolamento 144 MHz 2021 di ARI Roma, https://www.ariroma.it/wp/wp-content/uploads/2021/04/Regolamento-Contest-Lazio-144-MHz-2021.pdf); il sito ariroma.it non è raggiungibile (connessione chiusa, 2026-12-20) e non si è trovato un regolamento più recente: categorie, durata e scadenza non indicate",
+  "source": "Contest Lazio 144 MHz 2026, https://www.ari.it/contest-vhf-up/altri/8660-contest-lazio-144-mhz-2026.html e Contest Lazio 432 MHz 2026, https://www.ari.it/contest-vhf-up/trofei-ari/8661.html (ARI Roma), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Lazio: modi digitali non ammessi (solo SSB e CW)"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest Lazio: solo SSB e CW"
+   }
+  ],
+  "categories": [
+   {
+    "id": "01",
+    "label": "144 MHz SSB & CW stazione fissa",
+    "band": "144",
+    "maxOperatingHours": 4,
+    "notes": "Tornata 08:00–12:00 UTC."
+   },
+   {
+    "id": "02",
+    "label": "144 MHz SSB & CW stazione portatile (max 50 W)",
+    "band": "144",
+    "powerMaxW": 50,
+    "maxOperatingHours": 4,
+    "notes": "Tornata 08:00–12:00 UTC. Alimentazione autonoma, niente immobili o prefabbricati (ammessi roulotte, tenda, auto, camper), niente antenne installate in modo permanente, massimo 50 W in uscita; altrimenti classificata come fissa."
+   },
+   {
+    "id": "03",
+    "label": "432 MHz SSB & CW stazione fissa",
+    "band": "432",
+    "maxOperatingHours": 3,
+    "notes": "Tornata 12:00–15:00 UTC."
+   },
+   {
+    "id": "04",
+    "label": "432 MHz SSB & CW stazione portatile (max 50 W)",
+    "band": "432",
+    "powerMaxW": 50,
+    "maxOperatingHours": 3,
+    "notes": "Tornata 12:00–15:00 UTC. Alimentazione autonoma, niente immobili o prefabbricati (ammessi roulotte, tenda, auto, camper), niente antenne installate in modo permanente, massimo 50 W in uscita; altrimenti classificata come fissa."
+   }
+  ],
   "submission": {
-   "method": "other",
-   "address": "",
+   "method": "web",
+   "address": "https://www.ariroma.it",
+   "deadlineDays": 8,
    "format": "edi",
-   "notes": "Log EDI con la provincia in testata; i soci ARI del Lazio indicano la Sezione. Indirizzo e scadenza non riportati nel riassunto: vedere il regolamento ARI Roma dell'anno. Una stazione una sola volta (SSB o CW), niente modi digitali."
+   "notes": "Log EDI caricato sulla pagina Log upload del sito www.ariroma.it entro 8 giorni dal contest, con la sigla della provincia indicata separatamente in testata; i soci ARI del Lazio indicano la sezione. QSO con errori di nominativo, rapporto, locatore o con orario sbagliato di oltre 10 minuti annullati."
   },
   "checks": {
    "serialIncreasing": true
+  }
+ },
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IT9",
+    "IG9"
+   ]
   }
  }
 }

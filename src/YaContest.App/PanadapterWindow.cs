@@ -23,7 +23,17 @@ public sealed class PanadapterWindow : Window
         Title = "YA-CONTEST — panadapter SDRplay"; Width = 1100; Height = 420;
         this.Res(BackgroundProperty, "YaPanel");
         _view = new PanadapterView(svc, w);
-        Content = _view;
+        var zin = new Button { Content = "+", Padding = new Thickness(8, 0) }; var zout = new Button { Content = "−", Padding = new Thickness(8, 0) };
+        var lbl = new TextBlock { VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, Margin = new Thickness(8, 0) };
+        lbl.Res(TextBlock.ForegroundProperty, "YaText");
+        void Upd() => lbl.Text = _view.ZoomLabel;
+        zin.Click += (_, _) => { _view.Zoom(+1); Upd(); }; zout.Click += (_, _) => { _view.Zoom(-1); Upd(); };
+        _view.ZoomChanged += Upd; Upd();
+        ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
+        var bar = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 4, Margin = new Thickness(6, 4), Children = { zout, zin, lbl } };
+        var dock = new DockPanel();
+        DockPanel.SetDock(bar, Dock.Top); dock.Children.Add(bar); dock.Children.Add(_view);
+        Content = dock;
         _onRow = (row, center, rate) => Dispatcher.UIThread.Post(() => _view.AddRow(row, center, rate));
         svc.PanadapterRow += _onRow;
         Closed += (_, _) => { svc.PanadapterRow -= _onRow; svc.ClosePanadapter(); };
@@ -47,6 +57,26 @@ public sealed class PanadapterView : Control
     readonly int[] _pal = BuildPalette();
     double _hoverX = -1;
     public double RangeDb { get; set; } = 50;
+    static readonly int[] Zooms = { 1, 2, 4, 8, 16, 32 };
+    int _zi;
+    double _viewLo = double.NaN;   // primo Hz (IF dell'SDR) mostrato: se cambia, la cascata riparte
+    public event Action? ZoomChanged;
+    double ViewSpan => _rate / Zooms[_zi];
+    public string ZoomLabel => _rate > 0 ? $"×{Zooms[_zi]} · {ViewSpan / 1000:0.#} kHz" : $"×{Zooms[_zi]}";
+
+    public void Zoom(int dir)
+    {
+        _zi = Math.Clamp(_zi + dir, 0, Zooms.Length - 1);
+        _count = 0; _viewLo = double.NaN;
+        ZoomChanged?.Invoke(); InvalidateVisual();
+    }
+
+    /// <summary>Centro della vista (Hz IF): la frequenza della radio, tenuta dentro la banda ricevuta.</summary>
+    double ViewCenter()
+    {
+        double half = (_rate - ViewSpan) / 2, rig = _svc.SdrRfToIfHz(_w.FreqKHz);
+        return Math.Clamp(rig, _centerIf - half, _centerIf + half);
+    }
 
     public PanadapterView(AppServices svc, MainWindow w)
     {
@@ -59,12 +89,19 @@ public sealed class PanadapterView : Control
     public void AddRow(float[] bins, double centerIfHz, double rate)
     {
         if (rate != _rate || Math.Abs(centerIfHz - _centerIf) > 1) { _count = 0; }   // cambiato centro: la cascata riparte
+        bool firstRate = _rate <= 0;
         _centerIf = centerIfHz; _rate = rate;
+        if (firstRate) ZoomChanged?.Invoke();
+        // finestra mostrata (con lo zoom): se si sposta di più di una colonna la cascata riparte
+        double lo = ViewCenter() - ViewSpan / 2;
+        if (double.IsNaN(_viewLo) || Math.Abs(lo - _viewLo) > ViewSpan / Cols) { _viewLo = lo; _count = 0; }
         var row = _hist[_head = (_head - 1 + Rows) % Rows];
-        double per = (double)bins.Length / Cols;
+        int n = bins.Length;
+        double binOf(double ifHz) => (ifHz - _centerIf) / _rate * n + n / 2.0;
         for (int c = 0; c < Cols; c++)
         {
-            int a = (int)(c * per), b = Math.Max(a + 1, (int)((c + 1) * per));
+            int a = Math.Clamp((int)Math.Floor(binOf(_viewLo + c * ViewSpan / Cols)), 0, n - 1);
+            int b = Math.Clamp(Math.Max(a + 1, (int)Math.Ceiling(binOf(_viewLo + (c + 1) * ViewSpan / Cols))), 1, n);
             float m = float.MinValue;
             for (int k = a; k < b && k < bins.Length; k++) if (bins[k] > m) m = bins[k];
             row[c] = m;
@@ -79,7 +116,7 @@ public sealed class PanadapterView : Control
     }
 
     // x (pixel) ↔ frequenza IF dell'SDR (Hz) ↔ frequenza vera (kHz)
-    double XToIf(double x, double w) => _centerIf + (x / Math.Max(1, w) - 0.5) * _rate;
+    double XToIf(double x, double w) => (double.IsNaN(_viewLo) ? _centerIf - _rate / 2 : _viewLo) + x / Math.Max(1, w) * (double.IsNaN(_viewLo) ? _rate : ViewSpan);
     double RfToX(double rfKHz, double w)
     {
         // l'inverso passa per due punti della scala (vale anche con il transverter a oscillatore sopra)
@@ -105,13 +142,13 @@ public sealed class PanadapterView : Control
         var tf = new Typeface(Ui.Mono);
         double f0 = _svc.SdrIfToRfKHz(XToIf(0, w)), f1 = _svc.SdrIfToRfKHz(XToIf(w, w));
         double span = Math.Abs(f1 - f0);
-        double[] steps = { 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000 };
+        double[] steps = { 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000 };
         double step = steps.FirstOrDefault(s => s / span * w >= 90, 1000);
         for (double f = Math.Ceiling(Math.Min(f0, f1) / step) * step; f <= Math.Max(f0, f1); f += step)
         {
             double x = RfToX(f, w);
             ctx.DrawLine(new Pen(muted, 1), new Point(x, AxisH - 4), new Point(x, AxisH));
-            var lbl = new FormattedText((f / 1000).ToString(step < 1000 ? "0.000" : "0.0", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10, text);
+            var lbl = new FormattedText((f / 1000).ToString(step < 1 ? "0.0000" : step < 1000 ? "0.000" : "0.0", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10, text);
             ctx.DrawText(lbl, new Point(x - lbl.Width / 2, 1));
         }
         // spettro
@@ -174,7 +211,8 @@ public sealed class PanadapterView : Control
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
-        RangeDb = Math.Clamp(RangeDb + (e.Delta.Y > 0 ? -5 : 5), 20, 100);   // rotella = contrasto
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Zoom(e.Delta.Y > 0 ? 1 : -1);          // Ctrl + rotella = zoom
+        else RangeDb = Math.Clamp(RangeDb + (e.Delta.Y > 0 ? -5 : 5), 20, 100);                   // rotella = contrasto
         InvalidateVisual(); e.Handled = true;
     }
 

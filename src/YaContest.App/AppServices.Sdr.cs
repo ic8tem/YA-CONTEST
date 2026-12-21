@@ -36,6 +36,8 @@ public sealed partial class AppServices
 
     /// <summary>Frequenza vera (kHz) di un punto dello spettro dell'SDR (Hz sulla IF dell'SDR).</summary>
     public double SdrIfToRfKHz(double ifHz) => SdrXvtr.ToRf(ifHz) / 1000;
+    /// <summary>Frequenza sulla IF dell'SDR (Hz) per una frequenza vera (kHz).</summary>
+    public double SdrRfToIfHz(double rfKHz) => SdrXvtr.ToIf(rfKHz * 1000);
 
     Sdrplay? OpenSdrDevice()
     {

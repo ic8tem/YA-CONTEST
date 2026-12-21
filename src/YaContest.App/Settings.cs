@@ -147,6 +147,8 @@ public sealed class Settings
     public string ClusterCustom2 { get; set; } = "";
     public bool ClusterAutoConnect { get; set; }
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
+    /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
+    public bool ShowVhfMap { get; set; } = true;
     public bool BandmapDescending { get; set; }               // true = frequenze che scendono dall'alto in basso
     public bool BandmapShowGaps { get; set; }                 // evidenzia gli spazi senza spot
     public string BandmapGapColor { get; set; } = "#3338B000"; // colore degli spazi liberi (#AARRGGBB)

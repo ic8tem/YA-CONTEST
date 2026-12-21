@@ -132,9 +132,11 @@ Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) l
 
 | Larghezza | Disposizione |
 |---|---|
-| meno di 1200 px (compatta) | log a sinistra, sotto il testo ricevuto nei modi digitali; a destra schede: Check, QTC, Punti, Cluster, Mappa |
-| 1200–1700 px (media) | log, Check partial fisso, schede (Mappa nei contest VHF, QTC, Punti, Cluster) |
-| oltre 1700 px (larga) | a sinistra il Cluster (nei contest VHF la Mappa, larga); al centro il log con sotto testo ricevuto e QTC affiancati; a destra Check in alto e schede in basso |
+| meno di 1200 px (compatta) | a sinistra la band map; poi il log, sotto il testo ricevuto nei modi digitali; a destra schede: Check, QTC, Punti, Mappa |
+| 1200–1700 px (media) | a sinistra la band map; log, Check partial fisso, schede (Mappa, QTC, Punti) |
+| oltre 1700 px (larga) | a sinistra la band map; al centro il log con sotto testo ricevuto e QTC affiancati; a destra Check in alto e schede in basso (nei contest VHF con la mappa: mappa grande in alto a destra, Check e Punti in schede sotto) |
+
+Nei contest VHF la mappa è facoltativa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (di serie sì).
 
 Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, FT4) e in CW col decodificatore acceso. Il riquadro **QTC** compare solo nei contest che hanno i QTC (WAE). Nei contest con i locatori la mappa è quella dei locatori.
 
@@ -641,6 +643,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 - la scala in alto è nella frequenza vera, anche con i transverter (della radio o dell'SDR);
 - la **linea arancione** è la frequenza della radio; sotto il mouse una linea tratteggiata dice la frequenza del punto;
 - **clic** su un segnale: la radio va su quella frequenza (con il transverter della radio, sulla IF giusta);
+- **zoom**: pulsanti **+ / −** in alto o **Ctrl + rotella**, da ×1 (tutta la banda ricevuta) a ×32; ingrandito, la vista segue la frequenza della radio;
 - **rotella**: contrasto della cascata (gamma da 20 a 100 dB);
 - con **LO lock** acceso la finestra resta ferma mentre la radio si sposta dentro la banda ricevuta; si sposta solo quando la frequenza esce dai bordi.
 
@@ -757,6 +760,7 @@ Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ulti
 - **linea arancione**: la frequenza della radio; la band map la segue;
 - **rotella**: scorre la banda; **Ctrl + rotella** o i pulsanti **+ / −** nel titolo: zoom (la scelta resta);
 - le etichette vicine non si sovrappongono: scendono di una riga, con un trattino che punta alla frequenza vera;
+- in tutte le disposizioni automatiche la band map è la prima colonna a sinistra;
 - **Ctrl+A**: fa apparire o scomparire la band map (nella disposizione grande la colonna si chiude e il log si allarga);
 - in **Impostazioni › Rete…**, sezione **Band map**: l'**ordine** (frequenze crescenti o decrescenti dall'alto verso il basso) e gli **spazi liberi**: se la casella è attiva, le zone della banda lontane da ogni spot almeno 500 Hz (CW, RTTY, digitali) o 3,5 kHz (SSB, AM, FM) si colorano col colore scelto (di serie verde trasparente, #3338B000); i due valori si cambiano lì. Sono calcolati solo dagli spot ricevuti: uno spazio senza spot non è per forza libero in aria;
 

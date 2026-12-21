@@ -271,7 +271,8 @@ public sealed partial class MainWindow : Window
         var edit = new MenuItem { Header = "Modifica" };
         edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected) };
         var conf = new MenuItem { Header = "Impostazioni" };
-        MenuItem? enterItem = null, rowsItem = null;
+        MenuItem? enterItem = null, rowsItem = null, mapItem = null;
+        string MapLabel() => $"Mappa nei contest VHF: {(_s.ShowVhfMap ? "sì" : "no")} — cambia";
         string RowsLabel() => RowsLabelFor(_s.LogVisibleRows);
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         conf.ItemsSource = new object[]
@@ -285,6 +286,7 @@ public sealed partial class MainWindow : Window
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
+            mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
             {
                 int[] opts = LogRowOptions;
@@ -357,7 +359,7 @@ public sealed partial class MainWindow : Window
         bool vhf = _session != null && IsLocatorContest(_session.Def);
         bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
         bool qtc = _session?.Def.Qtc?.Enabled == true;
-        var key = $"{lay}|{vhf}|{digital}|{qtc}|{_s.LogVisibleRows}|{(_s.CustomLayout ? string.Join(",", _s.PanelZones.OrderBy(k => k.Key).Select(k => k.Key + k.Value)) : "auto")}";
+        var key = $"{lay}|{vhf}|{digital}|{qtc}|{_s.LogVisibleRows}|{_s.ShowVhfMap}|{(_s.CustomLayout ? string.Join(",", _s.PanelZones.OrderBy(k => k.Key).Select(k => k.Key + k.Value)) : "auto")}";
         if (key == _layout) return;
         _layout = key;
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
@@ -367,41 +369,44 @@ public sealed partial class MainWindow : Window
         TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
 
         if (_s.CustomLayout) { BuildCustomLayout(digital, qtc); ApplyBandmapVisibility(); return; }
+        // band map sempre nella prima colonna a sinistra; la mappa VHF solo se scelta (Impostazioni › Mappa nei contest VHF)
+        bool mapTab = !vhf || _s.ShowVhfMap;
+        Grid LogAndDigital(string normalRows)
+        {
+            var g = new Grid { RowDefinitions = new RowDefinitions(digital ? LogRowsDef(normalRows) : "*") };
+            g.Children.Add(_logBox);
+            if (digital) { Grid.SetRow(_digital, 1); g.Children.Add(_digital); }
+            return g;
+        }
         if (lay == "compact")
         {
-            _main.ColumnDefinitions = new ColumnDefinitions("*,330");
-            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? LogRowsDef("*,190") : "*") };
-            left.Children.Add(_logBox);
-            if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
-            _main.Children.Add(left);
+            _main.ColumnDefinitions = new ColumnDefinitions("200,*,330");
+            _main.Children.Add(_spots);
+            var left = LogAndDigital("*,190");
+            Grid.SetColumn(left, 1); _main.Children.Add(left);
             _tabs.Items.Add(Tab("Check", _check));
             if (qtc) _tabs.Items.Add(Tab("QTC", _qtc));
-            if (vhf) _tabs.Items.Add(Tab("Mappa", _map));
             _tabs.Items.Add(Tab("Punti", _score));
-            _tabs.Items.Add(Tab("Cluster", _spots));
-            if (!vhf) _tabs.Items.Add(Tab("Mappa", _map));
-            Grid.SetColumn(_tabs, 1); _main.Children.Add(_tabs);
+            if (mapTab) _tabs.Items.Add(Tab("Mappa", _map));
+            Grid.SetColumn(_tabs, 2); _main.Children.Add(_tabs);
         }
         else if (lay == "medium")
         {
-            _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "*,220,400" : "*,290,330");
-            var left = new Grid { RowDefinitions = new RowDefinitions(digital ? LogRowsDef("*,220") : "*") };
-            left.Children.Add(_logBox);
-            if (digital) { Grid.SetRow(_digital, 1); left.Children.Add(_digital); }
-            _main.Children.Add(left);
-            Grid.SetColumn(_check, 1); _main.Children.Add(_check);
-            if (vhf) _tabs.Items.Add(Tab("Mappa", _map));
+            _main.ColumnDefinitions = new ColumnDefinitions(vhf && _s.ShowVhfMap ? "230,*,240,400" : "230,*,260,310");
+            _main.Children.Add(_spots);
+            var left = LogAndDigital("*,220");
+            Grid.SetColumn(left, 1); _main.Children.Add(left);
+            Grid.SetColumn(_check, 2); _main.Children.Add(_check);
+            if (vhf && _s.ShowVhfMap) _tabs.Items.Add(Tab("Mappa", _map));
             if (qtc) _tabs.Items.Add(Tab("QTC", _qtc));
             _tabs.Items.Add(Tab("Punti", _score));
-            _tabs.Items.Add(Tab("Cluster", _spots));
             if (!vhf) _tabs.Items.Add(Tab("Mappa", _map));
-            Grid.SetColumn(_tabs, 2); _main.Children.Add(_tabs);
+            Grid.SetColumn(_tabs, 3); _main.Children.Add(_tabs);
         }
         else
         {
-            _main.ColumnDefinitions = new ColumnDefinitions(vhf ? "780,*,330" : "360,*,340");
-            var leftCol = vhf ? (Control)_map : _spots;
-            _main.Children.Add(leftCol);
+            _main.ColumnDefinitions = new ColumnDefinitions(vhf && _s.ShowVhfMap ? "330,*,620" : "330,*,340");
+            _main.Children.Add(_spots);
             var center = new Grid { RowDefinitions = new RowDefinitions(digital || qtc ? LogRowsDef("*,300") : "*") };
             center.Children.Add(_logBox);
             if (digital || qtc)
@@ -412,11 +417,20 @@ public sealed partial class MainWindow : Window
                 Grid.SetRow(bottom, 1); center.Children.Add(bottom);
             }
             Grid.SetColumn(center, 1); _main.Children.Add(center);
-            var right = new Grid { RowDefinitions = new RowDefinitions("*,*") };
-            right.Children.Add(_check);
-            _tabs.Items.Add(Tab("Punti", _score));
-            if (vhf) _tabs.Items.Add(Tab("Cluster", _spots));
-            else _tabs.Items.Add(Tab("Mappa", _map));
+            // VHF con la mappa: mappa grande in alto a destra, check e punti in schede sotto
+            var right = new Grid { RowDefinitions = new RowDefinitions(vhf && _s.ShowVhfMap ? "3*,2*" : "*,*") };
+            if (vhf && _s.ShowVhfMap)
+            {
+                right.Children.Add(_map);
+                _tabs.Items.Add(Tab("Check", _check));
+                _tabs.Items.Add(Tab("Punti", _score));
+            }
+            else
+            {
+                right.Children.Add(_check);
+                _tabs.Items.Add(Tab("Punti", _score));
+                if (mapTab) _tabs.Items.Add(Tab("Mappa", _map));
+            }
             Grid.SetRow(_tabs, 1); right.Children.Add(_tabs);
             Grid.SetColumn(right, 2); _main.Children.Add(right);
         }

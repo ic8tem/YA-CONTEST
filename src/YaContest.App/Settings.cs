@@ -122,6 +122,8 @@ public sealed class Settings
     public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     /// <summary>In CW il progressivo si manda con gli zeri iniziali (001); spento = 1 (comandi LZ / NOLZ come QARTest).</summary>
     public bool CwSerialLeadingZeros { get; set; } = true;
+    /// <summary>Pausa (s) fra la fine di un CQ (F1) e il CQ successivo con la ripetizione automatica (comandi RPT / NORPT).</summary>
+    public double CqRepeatSeconds { get; set; } = 3;
     /// <summary>Operatore attuale (comando OPON): va nel campo Operatore dei QSO; vuoto = il nominativo della stazione.</summary>
     public string CurrentOperator { get; set; } = "";
     public bool CutNumbers { get; set; } = true;     // progressivi con le abbreviazioni del CW: N=9, T=0, A=1

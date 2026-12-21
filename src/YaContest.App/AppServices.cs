@@ -2018,7 +2018,9 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); }
+    /// <summary>Fine di una trasmissione (macro CW/RTTY o messaggio vocale), sul thread dell'interfaccia: serve alla ripetizione del CQ.</summary>
+    public event Action? TxFinished;
+    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); Ui(() => TxFinished?.Invoke()); }
 
     bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.QrzAllContests);
 

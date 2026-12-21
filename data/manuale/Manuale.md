@@ -1014,6 +1014,8 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | CW, SSB, RTTY, FT8, FT4, PSK | cambia modo |
 | BM | fa apparire o scomparire la band map (= Ctrl+A) |
+| RPT / NORPT | CQ automatico acceso / spento: con RPT acceso, in RUN, F1 (o Invio col campo vuoto) fa partire il CQ, che si ripete da solo dopo una pausa di 3 s dalla fine del messaggio; si ferma appena si scrive un nominativo, con Esc, con un'altra macro, passando in S&P o con NORPT |
+| RPTn | come RPT con una pausa di n secondi (es. RPT5), che resta come impostazione |
 | CWABBREV o CWA | numeri abbreviati nel progressivo CW, a ogni comando il passo successivo: nessuno → 0 = T → 0 = T e 9 = N |
 | NOCWABBREV o NOCWA | progressivo CW con le cifre (599 resta 5NN) |
 | LEADINGZERO o LZ / NOLEADINGZERO o NOLZ | progressivo CW con o senza zeri iniziali (001 / 1) |

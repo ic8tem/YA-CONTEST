@@ -122,6 +122,7 @@ public sealed partial class MainWindow : Window
             OpenContest(_s.LastContest, _s.LastLogFile);
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
+            Services.TxFinished += OnTxFinished;
             Services.Start();
             if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_s.LastContest, _s.LastLogFile)));
             _call.Focus();
@@ -200,7 +201,7 @@ public sealed partial class MainWindow : Window
         _modeBtn.Click += (_, _) => CycleMode();
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
         ToolTip.SetTip(_modeBtn, "Clic: modo successivo del contest · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio");
-        _runBtn.Click += (_, _) => { _run = !_run; RefreshRadio(); _call.Focus(); };
+        _runBtn.Click += (_, _) => { _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); _call.Focus(); };
         _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
         ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
         var stripB = new Border { Child = strip, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
@@ -917,6 +918,7 @@ public sealed partial class MainWindow : Window
 
     void OnCallChanged()
     {
+        if (_cqLoop && !string.IsNullOrWhiteSpace(_call.Text)) StopCqLoop();   // qualcuno ha risposto: il CQ automatico si ferma
         // con minuscole Ui.Upper riscrive subito il testo in maiuscolo e l'evento torna: si lavora una volta sola
         var raw = _call.Text ?? "";
         if (raw != raw.ToUpperInvariant()) return;
@@ -1148,7 +1150,7 @@ public sealed partial class MainWindow : Window
         if (e.KeyModifiers.HasFlag(KeyModifiers.Alt) && e.Key is not (Key.LeftAlt or Key.RightAlt)) _altCombo = true;
         if (e.Key >= Key.F1 && e.Key <= Key.F12 && e.KeyModifiers == KeyModifiers.None) { SendFKey(e.Key - Key.F1 + 1); e.Handled = true; return; }
         // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
-        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
+        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (GlobalKey(e)) { e.Handled = true; return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
         switch (e.Key)
@@ -1166,7 +1168,7 @@ public sealed partial class MainWindow : Window
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
-            case Key.U when e.KeyModifiers == KeyModifiers.Alt: _run = !_run; RefreshRadio(); e.Handled = true; break;
+            case Key.U when e.KeyModifiers == KeyModifiers.Alt: _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); e.Handled = true; break;
             case Key.Up when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(-1); e.Handled = true; break;
             case Key.Down when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(1); e.Handled = true; break;
             case Key.PageUp when e.KeyModifiers == KeyModifiers.Control: Services?.Rit(+1); e.Handled = true; break;
@@ -1197,6 +1199,10 @@ public sealed partial class MainWindow : Window
         switch (c)
         {
             case "BM": ToggleBandmap(); return true;                                            // = Ctrl+A
+            case "RPT":
+                _rpt = true; Toast($"CQ automatico: F1 si ripete ogni {_s.CqRepeatSeconds:0.#} s dopo la fine del CQ (si ferma scrivendo un nominativo, con Esc o NORPT)");
+                return true;
+            case "NORPT": _rpt = false; StopCqLoop(); Toast("CQ automatico spento"); return true;
             case "CWABBREV" or "CWA":
                 // numeri abbreviati nel progressivo CW: a ogni comando il passo successivo (nessuno → 0=T → 0=T e 9=N)
                 _s.CwCutNumbers = _s.CwCutNumbers switch { "" => "T", "T" => "TN", _ => "" }; _s.Save();
@@ -1234,6 +1240,13 @@ public sealed partial class MainWindow : Window
                 }));
                 return true;
             }
+        }
+        // RPTn: CQ automatico con una pausa di n secondi (es. RPT5)
+        if (c.StartsWith("RPT") && double.TryParse(c[3..].Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sec) && sec > 0)
+        {
+            _s.CqRepeatSeconds = Math.Clamp(sec, 0.5, 60); _s.Save(); _rpt = true;
+            Toast($"CQ automatico: pausa di {_s.CqRepeatSeconds:0.#} s fra un CQ e l'altro");
+            return true;
         }
         // SAVELOGX: copia del log nella radice dell'unità X (Windows), come QARTest
         if (c.Length == 9 && c.StartsWith("SAVELOG") && char.IsLetter(c[7]) && c[8] == ':' || c.Length == 8 && c.StartsWith("SAVELOG") && char.IsLetter(c[7]))
@@ -1287,8 +1300,32 @@ public sealed partial class MainWindow : Window
 
     string Macro(int k) => _s.Macros.GetValueOrDefault($"{MacroGroup()}.F{k}") ?? "";
 
-    void SendFKey(int k)
+    // ------------------------------------------------------------------ CQ automatico (RPT / NORPT come QARTest)
+    bool _rpt, _cqLoop;
+    DispatcherTimer? _rptTimer;
+
+    void StopCqLoop() { _cqLoop = false; _rptTimer?.Stop(); }
+
+    void OnTxFinished()
     {
+        if (!_rpt || !_cqLoop) return;
+        _rptTimer?.Stop();
+        _rptTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Math.Clamp(_s.CqRepeatSeconds, 0.5, 60)) };
+        _rptTimer.Tick += (_, _) =>
+        {
+            _rptTimer?.Stop();
+            // si ripete solo se si è ancora in RUN, col campo nominativo vuoto e senza un'altra macro nel frattempo
+            if (_rpt && _cqLoop && _run && string.IsNullOrWhiteSpace(_call.Text)) SendFKey(1, fromLoop: true);
+            else StopCqLoop();
+        };
+        _rptTimer.Start();
+    }
+
+    void SendFKey(int k) => SendFKey(k, fromLoop: false);
+
+    void SendFKey(int k, bool fromLoop)
+    {
+        if (!fromLoop) { if (k == 1 && _rpt && _run) _cqLoop = true; else StopCqLoop(); }
         var text = Macro(k);
         if (MacroGroup() == "SSB") { Services?.PlayVoice(k, Expand("!")); _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return; }
         if (text.Contains("{WIPE}")) { Wipe(); return; }

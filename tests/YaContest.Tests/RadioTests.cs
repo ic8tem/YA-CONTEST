@@ -635,6 +635,15 @@ public class RadioTests
         }
         finally { try { proc.Kill(); } catch { } }
     }
+
+    [Fact]
+    public void Durata_del_CW_PARIS()
+    {
+        // PARIS = 43 unità senza lo spazio finale di parola; a 20 WPM un punto dura 60 ms
+        Assert.Equal(43 * 60, YaContest.Radio.Keying.MorseTiming.DurationMs("PARIS", 20));
+        Assert.Equal((43 + 7 + 43) * 60, YaContest.Radio.Keying.MorseTiming.DurationMs("PARIS PARIS", 20));
+    }
+
 }
 
 /// <summary>IC-7300 simulato (CI-V, indirizzo 0x94, controller 0xE0) per provare Hamlib attraverso il ponte.</summary>
@@ -719,3 +728,4 @@ sealed class CivSimulator
         }
     }
 }
+

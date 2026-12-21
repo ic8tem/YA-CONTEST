@@ -194,7 +194,14 @@ public sealed class RigCwKeyer : ICwKeyer
     {
         if (!_rig.CanSendMorse) throw new NotSupportedException("questa radio o questa versione di Hamlib non inviano CW via CAT");
         IsSending = true; SendingChanged?.Invoke(true);
-        try { await _rig.SendMorseAsync(text.ToUpperInvariant()).ConfigureAwait(false); return true; }
+        try
+        {
+            await _rig.SendMorseAsync(text.ToUpperInvariant()).ConfigureAwait(false);
+            // la radio accetta il testo subito e lo trasmette dopo: si aspetta la durata stimata, così chi aspetta
+            // la fine del messaggio (es. il CQ automatico) non riparte mentre la radio sta ancora trasmettendo
+            await Task.Delay(MorseTiming.DurationMs(text, _wpm)).ConfigureAwait(false);
+            return true;
+        }
         finally { IsSending = false; SendingChanged?.Invoke(false); }
     }
 
@@ -203,3 +210,36 @@ public sealed class RigCwKeyer : ICwKeyer
     public void SetSpeed(int wpm) => _wpm = wpm;
     public void Dispose() { }
 }
+
+/// <summary>Durata del CW (PARIS: un punto = 1200/WPM ms; linea 3, spazio fra elementi 1, fra caratteri 3, fra parole 7).</summary>
+public static class MorseTiming
+{
+    static readonly Dictionary<char, string> Code = new()
+    {
+        ['A'] = ".-", ['B'] = "-...", ['C'] = "-.-.", ['D'] = "-..", ['E'] = ".", ['F'] = "..-.", ['G'] = "--.", ['H'] = "....", ['I'] = "..",
+        ['J'] = ".---", ['K'] = "-.-", ['L'] = ".-..", ['M'] = "--", ['N'] = "-.", ['O'] = "---", ['P'] = ".--.", ['Q'] = "--.-", ['R'] = ".-.",
+        ['S'] = "...", ['T'] = "-", ['U'] = "..-", ['V'] = "...-", ['W'] = ".--", ['X'] = "-..-", ['Y'] = "-.--", ['Z'] = "--..",
+        ['0'] = "-----", ['1'] = ".----", ['2'] = "..---", ['3'] = "...--", ['4'] = "....-", ['5'] = ".....", ['6'] = "-....", ['7'] = "--...",
+        ['8'] = "---..", ['9'] = "----.", ['/'] = "-..-.", ['?'] = "..--..", ['='] = "-...-", ['.'] = ".-.-.-", [','] = "--..--", ['+'] = ".-.-.",
+    };
+
+    /// <summary>Millisecondi per trasmettere <paramref name="text"/> a <paramref name="wpm"/> parole al minuto.</summary>
+    public static int DurationMs(string text, int wpm)
+    {
+        double dit = 1200.0 / Math.Clamp(wpm, 5, 60);
+        int units = 0;
+        foreach (var w in (text ?? "").ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (units > 0) units += 7;
+            int ci = 0;
+            foreach (var ch in w)
+            {
+                if (!Code.TryGetValue(ch, out var c)) continue;
+                if (ci++ > 0) units += 3;
+                for (int k = 0; k < c.Length; k++) units += (c[k] == '-' ? 3 : 1) + (k > 0 ? 1 : 0);
+            }
+        }
+        return (int)Math.Round(units * dit);
+    }
+}
+

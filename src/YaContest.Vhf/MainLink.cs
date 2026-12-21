@@ -1,6 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Lato modulo del collegamento locale con YA-CONTEST (vedi YaContest.Core.Net.VhfLink): riceve log, banda e
-// nominativo cercato; manda "metti nel campo" e "gira il rotore".
+// nominativo cercato; manda "metti nel campo", "gira il rotore" e le frequenze annunciate nella chat ON4KST.
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
@@ -24,11 +24,12 @@ public sealed class MainLink : IDisposable
     public event Action? Changed;
     public event Action? Lost;
 
-    public MainLink(int port = VhfLinkServer.DefaultPort) { _port = port; }
+    public MainLink(int port = 0) { _port = port > 0 ? port : VhfLinkServer.Port; }
 
     /// <summary>True se YA-CONTEST risponde sulla porta del collegamento (cioè è avviato).</summary>
-    public static async Task<bool> MainRunningAsync(int port = VhfLinkServer.DefaultPort, int timeoutMs = 1500)
+    public static async Task<bool> MainRunningAsync(int port = 0, int timeoutMs = 1500)
     {
+        if (port <= 0) port = VhfLinkServer.Port;
         try { using var c = new TcpClient(); using var cts = new CancellationTokenSource(timeoutMs); await c.ConnectAsync("127.0.0.1", port, cts.Token); return true; }
         catch { return false; }
     }
@@ -114,6 +115,8 @@ public sealed class MainLink : IDisposable
     void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o)); } catch { } }
     public void PutCall(string call, string loc) => Send(new { t = "call", call, loc });
     public void Rotor(double az) => Send(new { t = "rotor", az });
+    /// <summary>Frequenza annunciata nella chat (per il panadapter del principale).</summary>
+    public void KstFreq(VhfLinkKstSpot s) => Send(s);
 
     public void Dispose() { _cts.Cancel(); try { _tcp?.Dispose(); } catch { } }
 }

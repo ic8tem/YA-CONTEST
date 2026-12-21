@@ -8,7 +8,10 @@
 //   → {"t":"contest"} + nuovo hello      quando si apre un altro contest
 //   ← {"t":"call","call","loc"}          il modulo mette nominativo e locatore nel campo
 //   ← {"t":"rotor","az"}                 il modulo chiede di girare il rotore
-// Il modulo VHF capisce che il principale è avviato perché questa porta risponde.
+//   ← {"t":"kstfreq","call","loc","freqKHz","text","time"}   frequenza annunciata nella chat ON4KST (per il panadapter);
+//                                        un principale più vecchio ignora i tipi che non conosce
+// Il modulo VHF capisce che il principale è avviato perché questa porta risponde. YA_VHF_PORT (solo prove) cambia
+// la porta in entrambi, per due copie sulla stessa macchina.
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -36,9 +39,23 @@ public sealed class VhfLinkHello
     [JsonPropertyName("qsos")] public List<VhfLinkQso> Qsos { get; set; } = new();
 }
 
+/// <summary>Stazione che nella chat ON4KST ha scritto una frequenza (es. "QRV 144.300"): va sul panadapter.</summary>
+public sealed class VhfLinkKstSpot
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "kstfreq";
+    [JsonPropertyName("call")] public string Call { get; set; } = "";
+    [JsonPropertyName("loc")] public string Loc { get; set; } = "";
+    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    [JsonPropertyName("text")] public string Text { get; set; } = "";
+    /// <summary>Ora UTC del messaggio (ISO 8601).</summary>
+    [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
+}
+
 public sealed class VhfLinkServer : IDisposable
 {
     public const int DefaultPort = 12071;
+    /// <summary>Porta in uso: <see cref="DefaultPort"/>, oppure YA_VHF_PORT solo per le prove (due copie sulla stessa macchina).</summary>
+    public static int Port => int.TryParse(Environment.GetEnvironmentVariable("YA_VHF_PORT"), out var p) && p is > 1024 and < 65536 ? p : DefaultPort;
     readonly Func<VhfLinkHello> _hello;
     readonly int _port;
     TcpListener? _listener;
@@ -50,7 +67,7 @@ public sealed class VhfLinkServer : IDisposable
     public event Action<string, JsonElement>? Command;
     public int Clients { get { lock (_lock) return _clients.Count; } }
 
-    public VhfLinkServer(Func<VhfLinkHello> hello, int port = DefaultPort) { _hello = hello; _port = port; }
+    public VhfLinkServer(Func<VhfLinkHello> hello, int port = 0) { _hello = hello; _port = port > 0 ? port : Port; }
 
     public void Start()
     {

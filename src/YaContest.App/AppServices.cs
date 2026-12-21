@@ -825,9 +825,7 @@ public sealed partial class AppServices : IDisposable
             _w.Toast("Split spento");
             return;
         }
-        double khz = Math.Round(CwAudioToKHz(audioHz), 2);
-        _ = Run(() => _rig!.SetSplitAsync(true, RigToIf(khz)));
-        _w.Toast($"Split: TX {khz:0.00} kHz");
+        SetSplitTx(Math.Round(CwAudioToKHz(audioHz), 2));   // anche qui niente TX nei segmenti dei beacon
     }
 
     public void SetFrequency(double khz)
@@ -1977,9 +1975,10 @@ public sealed partial class AppServices : IDisposable
 
     async Task<bool> TxGate()
     {
-        if (_s.TxBlockBeacons && InBeaconSegment(_w.FreqKHz))
+        var txKHz = SplitTxKHz ?? _w.FreqKHz;   // in split si trasmette sulla frequenza di TX
+        if (_s.TxBlockBeacons && InBeaconSegment(txKHz))
         {
-            Ui(() => _w.Toast($"Trasmissione bloccata: {_w.FreqKHz / 1000:0.000} MHz è nel segmento dei beacon (si ascolta, non si trasmette)"));
+            Ui(() => _w.Toast($"Trasmissione bloccata: {txKHz / 1000:0.000} MHz è nel segmento dei beacon (si ascolta, non si trasmette)"));
             return false;
         }
         // amplificatore: banda ammessa? (STBY confermato, blocco o avviso secondo le impostazioni)
@@ -2181,6 +2180,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
+            else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
             else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { _ = _rotor.SetAzimuthAsync(Bearing.Norm360(az)); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }

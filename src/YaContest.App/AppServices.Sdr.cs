@@ -103,7 +103,7 @@ public sealed partial class AppServices
         {
             if (_pan == null)
             {
-                _pan = new IqSpectrum(4096, 12);
+                _pan = new IqSpectrum(4096, Math.Clamp(_s.PanWfRowsPerSec, 2, 40));
                 _pan.Row += r => { var d = _sdr; if (d != null) PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); else if (_fakeRate > 0) PanadapterRow?.Invoke(r, _fakeCenter, _fakeRate); };
             }
             if (fake) { StartFakeSdr(); return true; }

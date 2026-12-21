@@ -199,9 +199,23 @@ public sealed class VhfWindow : Window
             Text = $"{c.TimeUtc:HHmm} {c.Call,-9} " + (c.Direct && !c.Text.StartsWith("(") ? $"({c.To}) " : "") + c.Text,
         };
         if (c.History) tb.Opacity = 0.6;
+        if (MainLink.Base(c.Call) != me) ForwardFreqs(c);
         _chat.Add(tb);
         while (_chat.Count > 1500) _chat.RemoveAt(0);
         _chatList.ScrollIntoView(tb);
+    }
+
+    /// <summary>Frequenze scritte nel messaggio (dentro le bande del contest) al panadapter di YA-CONTEST.</summary>
+    void ForwardFreqs(KstChat c)
+    {
+        if (!_link.Connected || (DateTime.UtcNow - c.TimeUtc).TotalMinutes > 30) return;
+        var bands = _link.Hello.Bands.Select(YaContest.Core.Model.Band.FromName).Where(b => b != null && b.LowKHz >= 50000).Select(b => b!).ToList();
+        var freqs = YaContest.Core.Net.KstFreq.Find(c.Text, bands.Count > 0 ? bands : null, Band);
+        if (freqs.Count == 0) return;
+        var loc = _users.TryGetValue(c.Call, out var u) && YaContest.Core.Geo.Locator.IsValid(u.Locator) ? u.Locator : YaContest.Core.Net.KstFreq.Locator(c.Text);
+        var text = c.Text.Length > 200 ? c.Text[..200] : c.Text;
+        foreach (var f in freqs)
+            _link.KstFreq(new YaContest.Core.Net.VhfLinkKstSpot { Call = c.Call, Loc = loc, FreqKHz = f, Text = text, TimeUtc = c.TimeUtc });
     }
 
     void RenderUsers()

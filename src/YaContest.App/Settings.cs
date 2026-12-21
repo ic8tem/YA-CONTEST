@@ -117,6 +117,16 @@ public sealed class Settings
     public bool SdrplayLoLock { get; set; } = true;
     public double SdrXvtrLoMHz { get; set; } = 116;
     public bool SdrXvtrInverted { get; set; }
+    // ---- Panadapter SDRplay (spettro e cascata): velocità, media, colori, spot ed elenco laterale ----
+    public int PanWfRowsPerSec { get; set; } = 12;      // righe della cascata al secondo (2–40)
+    public int PanAvg { get; set; } = 3;                // media dello spettro: 1 = nessuna, N = esponenziale su circa N righe
+    public string PanPalette { get; set; } = "classica"; // tavolozza della cascata (WaterfallPalette.Names)
+    public bool PanSpots { get; set; } = true;           // etichette degli spot (cluster e ON4KST) sopra lo spettro
+    public bool PanSideList { get; set; } = true;        // nei contest VHF: colonna con chat ON4KST e spot della banda
+    public double PanFloorDb { get; set; } = -100;       // scala fissa: livello di base (dB) = colore più scuro della cascata
+    public double PanRangeDb { get; set; } = 50;         // scala fissa: dinamica (dB) dal livello di base al colore più chiaro
+    public bool PanAutoFloor { get; set; }               // livello di base che segue il rumore (di serie spento)
+    // ---- fine panadapter ----
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
     public int CwWaterfallSeconds { get; set; } = 10;
     public bool RulesMonthlyCheck { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali

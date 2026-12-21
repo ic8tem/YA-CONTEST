@@ -132,9 +132,11 @@ Ha az **Impostazioni › Disposizione pannelli…** (Beállítások › Panelelr
 
 | Szélesség | Elrendezés |
 |---|---|
-| 1200 px alatt (kompakt) | napló balra, alatta digitális üzemmódokban a vett szöveg; jobbra fülek: Check, QTC, Punti, Cluster, Mappa (pontok, cluster, térkép) |
-| 1200–1700 px (közepes) | napló, rögzített Check partial, fülek (Mappa az URH-versenyekben, QTC, Punti, Cluster) |
-| 1700 px felett (széles) | balra a Cluster (URH-versenyekben a széles Mappa); középen a napló, alatta egymás mellett a vett szöveg és a QTC; jobbra fent a Check, lent a fülek |
+| 1200 px alatt (kompakt) | balra a sávtérkép; utána a napló, alatta digitális üzemmódokban a vett szöveg; jobbra fülek: Check, QTC, Punti, Mappa (pontok, térkép) |
+| 1200–1700 px (közepes) | balra a sávtérkép; napló, rögzített Check partial, fülek (Mappa, QTC, Punti) |
+| 1700 px felett (széles) | balra a sávtérkép; középen a napló, alatta egymás mellett a vett szöveg és a QTC; jobbra fent a Check, lent a fülek (URH-versenyekben térképpel: nagy térkép jobbra fent, alatta fülekben a Check és a Punti) |
+
+URH-versenyekben a térkép elhagyható: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Beállítások › Térkép URH-versenyekben: igen/nem — módosítás) (alapértelmezés: igen).
 
 A **Testo ricevuto** (Vett szöveg) panel csak digitális üzemmódokban (RTTY, PSK, FT8, FT4) és bekapcsolt dekóderrel CW-ben jelenik meg. A **QTC** panel csak a QTC-t használó versenyekben (WAE) jelenik meg. Lokátoros versenyekben a térkép a lokátortérkép.
 
@@ -641,6 +643,7 @@ Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segíth
 - a fenti skála a valódi frekvenciát mutatja, transzverterekkel is (a rádióéval vagy az SDR-ével);
 - a **narancssárga vonal** a rádió frekvenciája; az egér alatt szaggatott vonal mutatja az adott pont frekvenciáját;
 - **kattintás** egy jelre: a rádió arra a frekvenciára áll (a rádió transzverterével a helyes KF-re);
+- **nagyítás**: fent a **+ / −** gombok vagy **Ctrl + görgő**, ×1-től (a teljes vett sáv) ×32-ig; nagyítva a nézet követi a rádió frekvenciáját;
 - **egérgörgő**: a vízesés kontrasztja (20 és 100 dB közötti tartomány);
 - bekapcsolt **LO lock** mellett az ablak áll, miközben a rádió a vett sávon belül mozog; csak akkor mozdul el, ha a frekvencia kilép a széleken.
 
@@ -757,6 +760,7 @@ A **Bandmap e cluster** (Sávtérkép és cluster) panel az aktuális sáv utols
 - **narancssárga vonal**: a rádió frekvenciája; a sávtérkép követi;
 - **egérgörgő**: görgeti a sávot; **Ctrl + görgő** vagy a címsor **+ / −** gombjai: nagyítás (a beállítás megmarad);
 - az egymáshoz közeli feliratok nem fedik egymást: egy sorral lejjebb kerülnek, egy kis vonallal, amely a valódi frekvenciára mutat;
+- minden automatikus elrendezésben a sávtérkép az első oszlop balra;
 - **Ctrl+A**: megjeleníti vagy elrejti a sávtérképet (a nagy elrendezésben az oszlop bezárul, és a napló kiszélesedik);
 - a **Impostazioni › Rete…** (Beállítások › Hálózat…) ablakban, **Band map** szakasz: a **sorrend** (frekvenciák fentről lefelé növekvő vagy csökkenő sorrendben) és a **szabad helyek**: ha a jelölőnégyzet be van kapcsolva, a sáv azon részei, amelyek minden spottól legalább 500 Hz-re (CW, RTTY, digitális) vagy 3,5 kHz-re (SSB, AM, FM) vannak, a választott színnel színeződnek (alapértelmezés szerint átlátszó zöld, #3338B000); mindkét érték ott módosítható. Csak a beérkezett spotokból számolódnak: egy spot nélküli hely nem feltétlenül szabad az éterben;
 

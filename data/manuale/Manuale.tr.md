@@ -132,9 +132,11 @@ Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 1
 
 | Genişlik | Yerleşim |
 |---|---|
-| 1200 px'ten az (kompakt) | solda log, dijital modlarda altında alınan metin; sağda sekmeler: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Puanlar, Cluster, Harita) |
-| 1200–1700 px (orta) | log, sabit Check partial, sekmeler (VHF yarışmalarında Mappa, QTC, Punti, Cluster) |
-| 1700 px'ten fazla (geniş) | solda Cluster (VHF yarışmalarında geniş Mappa); ortada log, altında yan yana alınan metin ve QTC; sağda üstte Check, altta sekmeler |
+| 1200 px'ten az (kompakt) | solda bandmap; sonra log, dijital modlarda altında alınan metin; sağda sekmeler: Check, QTC, Punti, Mappa (Check, QTC, Puanlar, Harita) |
+| 1200–1700 px (orta) | solda bandmap; log, sabit Check partial, sekmeler (Mappa, QTC, Punti) |
+| 1700 px'ten fazla (geniş) | solda bandmap; ortada log, altında yan yana alınan metin ve QTC; sağda üstte Check, altta sekmeler (haritalı VHF yarışmalarında: sağ üstte büyük harita, altında sekmelerde Check ve Punti) |
+
+VHF yarışmalarında harita isteğe bağlıdır: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Ayarlar › VHF yarışmalarında harita: evet/hayır — değiştir) (varsayılan evet).
 
 **Testo ricevuto** (Alınan metin) paneli yalnızca dijital modlarda (RTTY, PSK, FT8, FT4) ve çözücü açıkken CW'de görünür. **QTC** paneli yalnızca QTC'li yarışmalarda (WAE) görünür. Lokatörlü yarışmalarda harita, lokatör haritasıdır.
 
@@ -641,6 +643,7 @@ NBMODES-IC8TEM'de olduğu gibi, bir SDRplay alıcısı (RSP1A, RSPdx, RSPduo…)
 - üstteki ölçek gerçek frekanstadır, transverterlerle de (telsizin veya SDR'nin);
 - **turuncu çizgi** telsizin frekansıdır; farenin altında kesikli bir çizgi o noktanın frekansını gösterir;
 - bir sinyale **tıklama**: telsiz o frekansa gider (telsizin transverteriyle doğru ara frekansa);
+- **yakınlaştırma**: üstteki **+ / −** düğmeleri veya **Ctrl + tekerlek**, ×1'den (alınan bandın tamamı) ×32'ye kadar; yakınlaştırıldığında görünüm telsizin frekansını izler;
 - **fare tekerleği**: şelalenin kontrastı (20 ile 100 dB arası);
 - **LO lock** açıkken telsiz alınan bandın içinde hareket ederken pencere sabit kalır; yalnızca frekans kenarlardan çıktığında kayar.
 
@@ -757,6 +760,7 @@ Yarışmada RBN akışı dakikada yüzlerce spottur: sunucu tarafında filtreler
 - **turuncu çizgi**: telsizin frekansı; bandmap onu izler;
 - **fare tekerleği**: bandı kaydırır; **Ctrl + tekerlek** veya başlıktaki **+ / −** düğmeleri: yakınlaştırma (seçim korunur);
 - yakın etiketler üst üste binmez: gerçek frekansı gösteren bir çizgiyle bir satır aşağı inerler;
+- tüm otomatik yerleşimlerde bandmap soldaki ilk sütundur;
 - **Ctrl+A**: bandmap'i gösterir veya gizler (büyük yerleşimde sütun kapanır ve log genişler);
 - **Impostazioni › Rete…** (Ayarlar › Ağ…) içinde, **Band map** bölümü: **sıra** (yukarıdan aşağıya artan veya azalan frekanslar) ve **boş alanlar**: kutu işaretliyse, bandın her spottan en az 500 Hz (CW, RTTY, dijital) veya 3,5 kHz (SSB, AM, FM) uzaktaki bölgeleri seçilen renkle boyanır (varsayılan saydam yeşil, #3338B000); iki değer de orada değiştirilir. Yalnızca alınan spotlardan hesaplanırlar: spotsuz bir alan havada mutlaka boş değildir;
 

@@ -146,6 +146,9 @@ public sealed class Settings
     public string ClusterCustom1 { get; set; } = "";   // indirizzi scritti dall'utente (host:porta)
     public string ClusterCustom2 { get; set; } = "";
     public bool ClusterAutoConnect { get; set; }
+    /// <summary>All'avvio scarica cty.dat e MASTER.SCP aggiornati se l'ultimo controllo ha più di 7 giorni.</summary>
+    public bool AutoUpdateDatabases { get; set; } = true;
+    public DateTime? LastDbUpdate { get; set; }
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
     /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
     public bool ShowVhfMap { get; set; } = true;

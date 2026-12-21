@@ -103,6 +103,8 @@ public sealed class CheckPanel : UserControl
         var f = frag.Trim().ToUpperInvariant();
         foreach (var c in svc?.Partial(frag, 24) ?? Array.Empty<string>())
             _scp.Children.Add(Call(c, svc!.CallStatus(c), c.Equals(f, StringComparison.OrdinalIgnoreCase)));
+        if (svc != null && !svc.HasMasterDb)
+            _scp.Children.Add(Ui.Text("Nessun MASTER.SCP / Master.dta caricato: Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati, oppure metti i file nella cartella delle banche dati", 11, false, "YaMuted"));
         if (frag.Length >= 3)
             foreach (var c in svc?.NPlusOneDetailed(frag, _w.CurrentMode, 8) ?? Array.Empty<YaContest.Core.Data.ScpCandidate>())
                 _n1.Children.Add(Call(c.Call, svc!.CallStatus(c.Call), false, ChangedPositions(c.Edit, c.Call.Length)));
@@ -139,7 +141,13 @@ public sealed class ScorePanel : UserControl
     {
         var r = s.Score;
         var multIds = s.Def.Mults.Select(m => m.Id).Distinct().ToList();
-        var cols = 3 + multIds.Count;
+        // dai 50 MHz in su: media dei punti per QSO e media reale dei km (solo distanza, senza moltiplicatori né bonus)
+        bool avg = r.ByBand.Any(b => ContestPicker.VhfBands.Contains(b.Band));
+        var valid = s.Log.Where(q => !q.IsDupe && q.DistanceKm > 0).ToList();
+        string AvgKm(IEnumerable<Qso> qs) { var l = qs.ToList(); return l.Count == 0 ? "" : (l.Sum(q => q.DistanceKm) / l.Count).ToString("N0"); }
+        string AvgPt(long pts, int n) => n == 0 ? "" : ((double)pts / n).ToString("N1");
+        int avgCol = 3 + multIds.Count;
+        var cols = 3 + multIds.Count + (avg ? 2 : 0);
         _table.Children.Clear();
         _table.ColumnDefinitions = new ColumnDefinitions(string.Join(",", Enumerable.Repeat("*", cols)));
         _table.RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", r.ByBand.Count + 2)));
@@ -151,15 +159,24 @@ public sealed class ScorePanel : UserControl
         }
         Cell(0, 0, "Banda", true); Cell(0, 1, "QSO", true); Cell(0, 2, "Punti", true);
         for (int i = 0; i < multIds.Count; i++) Cell(0, 3 + i, s.Def.Mults.First(m => m.Id == multIds[i]).Label is { Length: > 0 } l ? l : multIds[i], true);
+        if (avg) { Cell(0, avgCol, "Media pt", true); Cell(0, avgCol + 1, "Media km", true); }
         int row = 1;
         foreach (var b in r.ByBand)
         {
             Cell(row, 0, b.Band); Cell(row, 1, b.Qsos.ToString()); Cell(row, 2, b.Points.ToString("N0"));
             for (int i = 0; i < multIds.Count; i++) Cell(row, 3 + i, b.Mults.GetValueOrDefault(multIds[i]).ToString());
+            if (avg && ContestPicker.VhfBands.Contains(b.Band))
+            { Cell(row, avgCol, AvgPt(b.Points, b.Qsos)); Cell(row, avgCol + 1, AvgKm(valid.Where(q => q.Band == b.Band))); }
             row++;
         }
         Cell(row, 0, "Tot.", true); Cell(row, 1, r.Qsos.ToString(), true); Cell(row, 2, r.Points.ToString("N0"), true);
         for (int i = 0; i < multIds.Count; i++) Cell(row, 3 + i, r.MultsById.GetValueOrDefault(multIds[i]).ToString(), true);
+        if (avg)
+        {
+            var vb = r.ByBand.Where(b => ContestPicker.VhfBands.Contains(b.Band)).ToList();
+            Cell(row, avgCol, AvgPt(vb.Sum(b => (long)b.Points), vb.Sum(b => b.Qsos)), true);
+            Cell(row, avgCol + 1, AvgKm(valid.Where(q => ContestPicker.VhfBands.Contains(q.Band))), true);
+        }
         _total.Text = r.Score.ToString("N0");
         _formula.Text = r.Formula + (r.Dupes > 0 ? $" · {r.Dupes} doppi" : "");
         var first = s.Log.Count > 0 ? s.Log.Min(q => q.TimeUtc) : DateTime.UtcNow;

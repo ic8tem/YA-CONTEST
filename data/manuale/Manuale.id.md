@@ -132,9 +132,11 @@ Bila **Impostazioni › Disposizione pannelli…** (Pengaturan › Tata letak pa
 
 | Lebar | Tata letak |
 |---|---|
-| kurang dari 1200 px (ringkas) | log di kiri, di bawahnya teks diterima pada mode digital; di kanan tab: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Poin, Cluster, Peta) |
-| 1200–1700 px (sedang) | log, Check partial (partial check) tetap, tab (Mappa pada kontes VHF, QTC, Punti, Cluster) |
-| lebih dari 1700 px (lebar) | di kiri Cluster (pada kontes VHF Mappa, lebar); di tengah log dengan teks diterima dan QTC berdampingan di bawahnya; di kanan Check di atas dan tab di bawah |
+| kurang dari 1200 px (ringkas) | di kiri bandmap; lalu log, di bawahnya teks diterima pada mode digital; di kanan tab: Check, QTC, Punti, Mappa (Check, QTC, Poin, Peta) |
+| 1200–1700 px (sedang) | di kiri bandmap; log, Check partial (partial check) tetap, tab (Mappa, QTC, Punti) |
+| lebih dari 1700 px (lebar) | di kiri bandmap; di tengah log dengan teks diterima dan QTC berdampingan di bawahnya; di kanan Check di atas dan tab di bawah (pada kontes VHF dengan peta: peta besar di kanan atas, Check dan Punti dalam tab di bawahnya) |
+
+Pada kontes VHF peta bersifat opsional: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Pengaturan › Peta pada kontes VHF: ya/tidak — ganti) (bawaan ya).
 
 Panel **Testo ricevuto** (Teks diterima) hanya muncul pada mode digital (RTTY, PSK, FT8, FT4) dan pada CW dengan dekoder aktif. Panel **QTC** hanya muncul pada kontes yang memakai QTC (WAE). Pada kontes dengan lokator, peta yang dipakai adalah peta lokator.
 
@@ -641,6 +643,7 @@ Seperti di NBMODES-IC8TEM, penerima SDRplay (RSP1A, RSPdx, RSPduo…) dapat mend
 - skala di atas dalam frekuensi sebenarnya, juga dengan transverter (milik radio atau milik SDR);
 - **garis oranye** adalah frekuensi radio; di bawah mouse sebuah garis putus-putus menunjukkan frekuensi titik itu;
 - **klik** pada sinyal: radio pindah ke frekuensi itu (dengan transverter radio, ke IF yang benar);
+- **zoom**: tombol **+ / −** di atas atau **Ctrl + roda**, dari ×1 (seluruh band yang diterima) sampai ×32; saat diperbesar, tampilan mengikuti frekuensi radio;
 - **roda mouse**: kontras waterfall (rentang 20 sampai 100 dB);
 - dengan **LO lock** aktif jendela tetap diam selama radio bergerak di dalam band yang diterima; jendela hanya bergeser ketika frekuensi keluar dari tepinya.
 
@@ -757,6 +760,7 @@ Panel **Bandmap e cluster** (Bandmap dan cluster) menampilkan spot band saat ini
 - **garis oranye**: frekuensi radio; bandmap mengikutinya;
 - **roda mouse**: menggulir band; **Ctrl + roda** atau tombol **+ / −** di judul: zoom (pilihan disimpan);
 - label yang berdekatan tidak saling menimpa: turun satu baris, dengan garis kecil yang menunjuk ke frekuensi sebenarnya;
+- pada semua tata letak otomatis bandmap adalah kolom pertama di kiri;
 - **Ctrl+A**: menampilkan atau menyembunyikan bandmap (pada tata letak besar kolomnya tertutup dan log melebar);
 - di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Band map**: **urutan** (frekuensi naik atau turun dari atas ke bawah) dan **ruang kosong**: jika kotak dicentang, bagian band yang berjarak setidaknya 500 Hz (CW, RTTY, digital) atau 3,5 kHz (SSB, AM, FM) dari setiap spot diwarnai dengan warna yang dipilih (bawaan hijau transparan, #3338B000); kedua nilai diubah di sana. Dihitung hanya dari spot yang diterima: ruang tanpa spot belum tentu kosong di udara;
 

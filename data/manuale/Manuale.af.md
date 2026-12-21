@@ -132,9 +132,11 @@ Met **Impostazioni › Disposizione pannelli…** (Instellings › Paneeluitleg�
 
 | Breedte | Uitleg |
 |---|---|
-| minder as 1200 px (kompak) | logboek links, daaronder die ontvangde teks in digitale modusse; regs oortjies: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Punte, Cluster, Kaart) |
-| 1200–1700 px (medium) | logboek, vaste Check partial, oortjies (Mappa in VHF-kompetisies, QTC, Punti, Cluster) |
-| meer as 1700 px (breed) | links die Cluster (in VHF-kompetisies die Mappa, breed); in die middel die logboek met ontvangde teks en QTC langs mekaar daaronder; regs Check bo en oortjies onder |
+| minder as 1200 px (kompak) | links die bandmap; dan die logboek, daaronder die ontvangde teks in digitale modusse; regs oortjies: Check, QTC, Punti, Mappa (Check, QTC, Punte, Kaart) |
+| 1200–1700 px (medium) | links die bandmap; logboek, vaste Check partial, oortjies (Mappa, QTC, Punti) |
+| meer as 1700 px (breed) | links die bandmap; in die middel die logboek met ontvangde teks en QTC langs mekaar daaronder; regs Check bo en oortjies onder (in VHF-kompetisies met die kaart: groot kaart regs bo, Check en Punti in oortjies daaronder) |
+
+In VHF-kompetisies is die kaart opsioneel: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Instellings › Kaart in VHF-kompetisies: ja/nee — verander) (verstek ja).
 
 Die paneel **Testo ricevuto** (Ontvangde teks) verskyn net in digitale modusse (RTTY, PSK, FT8, FT4) en in CW met die dekodeerder aan. Die paneel **QTC** verskyn net in kompetisies met QTC's (WAE). In kompetisies met lokators is die kaart die lokatorkaart.
 
@@ -641,6 +643,7 @@ Soos in NBMODES-IC8TEM kan 'n SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) die ra
 - die skaal bo is in die ware frekwensie, ook met transverters (dié van die radio of van die SDR);
 - die **oranje lyn** is die frekwensie van die radio; onder die muis gee 'n stippellyn die frekwensie van daardie punt;
 - **klik** op 'n sein: die radio gaan na daardie frekwensie (met die radio se transverter, na die regte IF);
+- **zoem**: knoppies **+ / −** bo of **Ctrl + muiswiel**, van ×1 (die hele ontvangde band) tot ×32; ingezoem volg die aansig die frekwensie van die radio;
 - **muiswiel**: kontras van die waterval (bereik van 20 tot 100 dB);
 - met **LO lock** aan bly die venster stil terwyl die radio binne die ontvangde band beweeg; dit skuif net wanneer die frekwensie by die rande uitgaan.
 
@@ -757,6 +760,7 @@ Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huid
 - **oranje lyn**: die frekwensie van die radio; die bandmap volg dit;
 - **muiswiel**: blaai deur die band; **Ctrl + muiswiel** of die knoppies **+ / −** in die titel: zoem (die keuse bly behou);
 - etikette naby mekaar oorvleuel nie: hulle skuif een reël af, met 'n strepie wat na die ware frekwensie wys;
+- in alle outomatiese uitlegte is die bandmap die eerste kolom links;
 - **Ctrl+A**: wys of versteek die bandmap (in die groot uitleg sluit die kolom en word die logboek breër);
 - in **Impostazioni › Rete…** (Instellings › Netwerk…), afdeling **Band map**: die **volgorde** (frekwensies stygend of dalend van bo na onder) en die **vrye ruimtes**: as die blokkie aangevink is, word die dele van die band wat minstens 500 Hz (CW, RTTY, digitaal) of 3,5 kHz (SSB, AM, FM) van enige spot af is in die gekose kleur ingekleur (verstek deursigtige groen, #3338B000); albei waardes word daar verander. Hulle word slegs uit die ontvangde spots bereken: 'n ruimte sonder spots is nie noodwendig vry in die lug nie;
 

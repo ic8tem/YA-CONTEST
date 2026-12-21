@@ -132,9 +132,11 @@ Kui **Impostazioni › Disposizione pannelli…** (Seaded › Paneelide paigutus
 
 | Laius | Paigutus |
 |---|---|
-| alla 1200 px (kompaktne) | logi vasakul, digirežiimides selle all vastuvõetud tekst; paremal sakid: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Punktid, Klaster, Kaart) |
-| 1200–1700 px (keskmine) | logi, fikseeritud Check partial, sakid (VHF-võistlustel Mappa, QTC, Punti, Cluster) |
-| üle 1700 px (lai) | vasakul Cluster (VHF-võistlustel lai Mappa); keskel logi, selle all kõrvuti vastuvõetud tekst ja QTC; paremal üleval Check ja all sakid |
+| alla 1200 px (kompaktne) | vasakul bandmap; siis logi, digirežiimides selle all vastuvõetud tekst; paremal sakid: Check, QTC, Punti, Mappa (Check, QTC, Punktid, Kaart) |
+| 1200–1700 px (keskmine) | vasakul bandmap; logi, fikseeritud Check partial, sakid (Mappa, QTC, Punti) |
+| üle 1700 px (lai) | vasakul bandmap; keskel logi, selle all kõrvuti vastuvõetud tekst ja QTC; paremal üleval Check ja all sakid (VHF-võistlustel kaardiga: suur kaart paremal üleval, Check ja Punti selle all sakkides) |
+
+VHF-võistlustel on kaart valikuline: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Seaded › Kaart VHF-võistlustel: jah/ei — muuda) (vaikimisi jah).
 
 Paneel **Testo ricevuto** (Vastuvõetud tekst) ilmub ainult digirežiimides (RTTY, PSK, FT8, FT4) ja CW-s sisselülitatud dekoodriga. Paneel **QTC** ilmub ainult QTC-ga võistlustel (WAE). Lokaatoritega võistlustel on kaart lokaatorite kaart.
 
@@ -641,6 +643,7 @@ Nagu NBMODES-IC8TEM-is, võib SDRplay vastuvõtja (RSP1A, RSPdx, RSPduo…) tran
 - ülal olev skaala on tegelikus sageduses, ka transverteritega (transiiveri või SDR-i omaga);
 - **oranž joon** on transiiveri sagedus; hiire all näitab punktiirjoon selle punkti sagedust;
 - **klõps** signaalil: transiiver läheb sellele sagedusele (transiiveri transverteriga õigele vahesagedusele);
+- **suum**: nupud **+ / −** üleval või **Ctrl + hiireratas**, ×1-st (kogu vastuvõetav sagedusala) kuni ×32-ni; suurendatult järgib vaade transiiveri sagedust;
 - **hiireratas**: koseriba kontrastsus (vahemik 20 kuni 100 dB);
 - kui **LO lock** on sees, jääb aken paigale, kuni transiiver liigub vastuvõetava riba sees; see nihkub ainult siis, kui sagedus väljub servadest.
 
@@ -757,6 +760,7 @@ Paneel **Bandmap e cluster** (Bandmap ja klaster) näitab praeguse sagedusala vi
 - **oranž joon**: transiiveri sagedus; bandmap järgib seda;
 - **hiireratas**: kerib sagedusala; **Ctrl + hiireratas** või nupud **+ / −** pealkirjas: suum (valik jääb meelde);
 - lähestikku olevad sildid ei kattu: need liiguvad rea võrra alla, kriipsuga, mis osutab tegelikule sagedusele;
+- kõigis automaatsetes paigutustes on bandmap esimene veerg vasakul;
 - **Ctrl+A**: näitab või peidab bandmapi (suures paigutuses veerg sulgub ja logi laieneb);
 - **Impostazioni › Rete…** (Seaded › Võrk…), jaotis **Band map**: **järjestus** (sagedused ülalt alla kasvavalt või kahanevalt) ja **vabad alad**: kui kast on märgitud, värvitakse sagedusala need osad, mis on igast spotist vähemalt 500 Hz (CW, RTTY, digitaalsed) või 3,5 kHz (SSB, AM, FM) kaugusel, valitud värviga (vaikimisi läbipaistev roheline, #3338B000); mõlemat väärtust muudetakse seal. Need arvutatakse ainult saadud spottide põhjal: ilma spottideta ala ei ole eetris tingimata vaba;
 

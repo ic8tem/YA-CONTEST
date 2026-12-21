@@ -132,9 +132,11 @@ Med **Impostazioni › Disposizione pannelli…** (Indstillinger › Panellayout
 
 | Bredde | Layout |
 |---|---|
-| under 1200 px (kompakt) | log til venstre, under den den modtagne tekst i digitale modes; til højre faneblade: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Point, Cluster, Kort) |
-| 1200–1700 px (mellem) | log, fast Check partial, faneblade (Mappa i VHF-contests, QTC, Punti, Cluster) |
-| over 1700 px (bred) | til venstre Cluster (i VHF-contests Mappa, bred); i midten loggen med modtaget tekst og QTC side om side nedenunder; til højre Check øverst og faneblade nederst |
+| under 1200 px (kompakt) | til venstre bandmappet; så loggen, under den den modtagne tekst i digitale modes; til højre faneblade: Check, QTC, Punti, Mappa (Check, QTC, Point, Kort) |
+| 1200–1700 px (mellem) | til venstre bandmappet; log, fast Check partial, faneblade (Mappa, QTC, Punti) |
+| over 1700 px (bred) | til venstre bandmappet; i midten loggen med modtaget tekst og QTC side om side nedenunder; til højre Check øverst og faneblade nederst (i VHF-contests med kortet: stort kort øverst til højre, Check og Punti i faneblade nedenunder) |
+
+I VHF-contests er kortet valgfrit: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Indstillinger › Kort i VHF-contests: ja/nej — skift) (standard ja).
 
 Panelet **Testo ricevuto** (Modtaget tekst) vises kun i digitale modes (RTTY, PSK, FT8, FT4) og i CW med dekoderen tændt. Panelet **QTC** vises kun i contests med QTC'er (WAE). I contests med lokatorer er kortet lokatorkortet.
 
@@ -641,6 +643,7 @@ Som i NBMODES-IC8TEM kan en SDRplay-modtager (RSP1A, RSPdx, RSPduo…) støtte r
 - skalaen øverst er i den rigtige frekvens, også med transvertere (radioens eller SDR'ens);
 - den **orange linje** er radioens frekvens; under musen viser en stiplet linje frekvensen for punktet;
 - **klik** på et signal: radioen går til den frekvens (med radioens transverter til den rigtige MF);
+- **zoom**: knapperne **+ / −** øverst eller **Ctrl + musehjul**, fra ×1 (hele det modtagne bånd) til ×32; forstørret følger visningen radioens frekvens;
 - **musehjul**: vandfaldets kontrast (område fra 20 til 100 dB);
 - med **LO lock** slået til står vinduet stille, mens radioen flytter sig inden for det modtagne bånd; det flytter sig først, når frekvensen forlader kanterne.
 
@@ -757,6 +760,7 @@ Panelet **Bandmap e cluster** (Bandmap og cluster) viser spots på det aktuelle 
 - **orange linje**: radioens frekvens; bandmappet følger den;
 - **musehjul**: ruller gennem båndet; **Ctrl + musehjul** eller knapperne **+ / −** i titlen: zoom (valget huskes);
 - etiketter tæt på hinanden overlapper ikke: de rykker en linje ned, med en streg der peger på den rigtige frekvens;
+- i alle automatiske layouts er bandmappet den første kolonne til venstre;
 - **Ctrl+A**: viser eller skjuler bandmappet (i det store layout lukkes kolonnen og loggen bliver bredere);
 - i **Impostazioni › Rete…** (Indstillinger › Netværk…), afsnittet **Band map**: **rækkefølgen** (stigende eller faldende frekvenser oppefra og ned) og de **frie områder**: hvis feltet er markeret, farves de dele af båndet, der ligger mindst 500 Hz (CW, RTTY, digitale) eller 3,5 kHz (SSB, AM, FM) fra ethvert spot, med den valgte farve (som standard gennemsigtig grøn, #3338B000); begge værdier ændres der. De beregnes kun ud fra de modtagne spots: et område uden spots er ikke nødvendigvis frit i luften;
 

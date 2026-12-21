@@ -132,9 +132,11 @@ Com **Impostazioni › Disposizione pannelli…** (Definições › Disposição
 
 | Largura | Disposição |
 |---|---|
-| menos de 1200 px (compacta) | log à esquerda, por baixo o texto recebido nos modos digitais; à direita separadores: Check, QTC, Punti (Pontos), Cluster, Mappa (Mapa) |
-| 1200–1700 px (média) | log, Check partial fixo, separadores (Mappa nos concursos VHF, QTC, Punti, Cluster) |
-| mais de 1700 px (larga) | à esquerda o Cluster (nos concursos VHF o Mapa, largo); ao centro o log com, por baixo, o texto recebido e os QTC lado a lado; à direita Check em cima e separadores em baixo |
+| menos de 1200 px (compacta) | à esquerda o bandmap; depois o log, por baixo o texto recebido nos modos digitais; à direita separadores: Check, QTC, Punti (Pontos), Mappa (Mapa) |
+| 1200–1700 px (média) | à esquerda o bandmap; log, Check partial fixo, separadores (Mappa, QTC, Punti) |
+| mais de 1700 px (larga) | à esquerda o bandmap; ao centro o log com, por baixo, o texto recebido e os QTC lado a lado; à direita Check em cima e separadores em baixo (nos concursos VHF com o mapa: mapa grande em cima à direita, Check e Punti em separadores por baixo) |
+
+Nos concursos VHF o mapa é facultativo: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Definições › Mapa nos concursos VHF: sim/não — mudar) (por omissão sim).
 
 O painel **Testo ricevuto** (Texto recebido) só aparece nos modos digitais (RTTY, PSK, FT8, FT4) e em CW com o descodificador ligado. O painel **QTC** só aparece nos concursos que têm QTC (WAE). Nos concursos com locators o mapa é o dos locators.
 
@@ -641,6 +643,7 @@ Como no NBMODES-IC8TEM, um recetor SDRplay (RSP1A, RSPdx, RSPduo…) pode acompa
 - a escala em cima está na frequência real, também com os transverters (do rádio ou do SDR);
 - a **linha laranja** é a frequência do rádio; sob o rato uma linha tracejada indica a frequência do ponto;
 - **clique** num sinal: o rádio vai para essa frequência (com o transverter do rádio, para a FI certa);
+- **zoom**: botões **+ / −** em cima ou **Ctrl + roda**, de ×1 (toda a banda recebida) a ×32; ampliada, a vista segue a frequência do rádio;
 - **roda do rato**: contraste da cascata (gama de 20 a 100 dB);
 - com o **LO lock** ligado a janela fica parada enquanto o rádio se desloca dentro da banda recebida; só se desloca quando a frequência sai dos limites.
 
@@ -757,6 +760,7 @@ O painel **Bandmap e cluster** mostra os spots da banda atual dos últimos 30 mi
 - **linha laranja**: a frequência do rádio; o bandmap segue-a;
 - **roda do rato**: percorre a banda; **Ctrl + roda** ou os botões **+ / −** no título: zoom (a escolha mantém-se);
 - as etiquetas próximas não se sobrepõem: descem uma linha, com um traço que aponta para a frequência real;
+- em todas as disposições automáticas o bandmap é a primeira coluna à esquerda;
 - **Ctrl+A**: faz aparecer ou desaparecer o bandmap (na disposição grande a coluna fecha-se e o log alarga-se);
 - em **Impostazioni › Rete…** (Definições › Rede…), secção **Band map**: a **ordem** (frequências crescentes ou decrescentes de cima para baixo) e os **espaços livres**: se a caixa estiver ativa, as zonas da banda afastadas de qualquer spot pelo menos 500 Hz (CW, RTTY, digitais) ou 3,5 kHz (SSB, AM, FM) são coloridas com a cor escolhida (por predefinição verde transparente, #3338B000); os dois valores alteram-se aí. São calculados apenas a partir dos spots recebidos: um espaço sem spots não está forçosamente livre no ar;
 

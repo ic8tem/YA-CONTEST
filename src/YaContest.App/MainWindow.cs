@@ -727,7 +727,7 @@ public sealed partial class MainWindow : Window
     {
         var oldBand = CurrentBand;
         _freqKHz = khz;
-        if (mode != null && mode != _mode) { _mode = mode.Value; ApplyLayout(Bounds.Width); }
+        if (mode != null && mode != _mode) { _mode = mode.Value; ApplyLayout(Bounds.Width); PrefillRst(); }
         RefreshRadio();
         // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
         if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); }
@@ -835,7 +835,7 @@ public sealed partial class MainWindow : Window
         _mode = m;
         Services?.SetMode(_mode);
         _layout = ""; ApplyLayout(Bounds.Width);
-        RefreshRadio(); BuildExchangeFields(_call.Text ?? "");
+        RefreshRadio(); BuildExchangeFields(_call.Text ?? ""); PrefillRst();
     }
 
     static readonly int[] LogRowOptions = { 0, 5, 10, 15, 20 };
@@ -927,7 +927,12 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         var fields = _session.Engine.FieldsFor(_call.Text?.Length >= 2 ? _call.Text : "XX0XX");
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
-            if (fields[i].Kind == "rst" && string.IsNullOrEmpty(_exch[i].Text)) _exch[i].Text = _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+        {
+            if (fields[i].Kind != "rst") continue;
+            var want = _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+            // vuoto, o rimasto col rapporto di serie dell'altro modo (cambio di modo): si rimette quello giusto
+            if (string.IsNullOrEmpty(_exch[i].Text) || (_exch[i].Text is "59" or "599" && _exch[i].Text != want)) _exch[i].Text = want;
+        }
     }
 
     void OnCallChanged()
@@ -1287,7 +1292,7 @@ public sealed partial class MainWindow : Window
         }
         if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando
         if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
-        { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); return; }
+        { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
         if (_s.EnterMode == "ct") { if (ExchangeComplete() && ExchangeValidOrWarn(force)) LogIt(); return; }
         // ESM
         var ev = call.Length >= 3 && _session != null ? _session.Engine.Evaluate(Candidate(), _session.Log) : null;

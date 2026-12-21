@@ -132,9 +132,11 @@ Kapag ang **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng
 
 | Lapad | Ayos |
 |---|---|
-| mas mababa sa 1200 px (compact) | log sa kaliwa, sa ilalim ang natanggap na teksto sa mga digital mode; sa kanan mga tab: Check, QTC, Punti, Cluster, Mappa |
-| 1200–1700 px (katamtaman) | log, nakapirming Check partial, mga tab (Mappa sa mga VHF contest, QTC, Punti, Cluster) |
-| higit sa 1700 px (malapad) | sa kaliwa ang Cluster (sa mga VHF contest ang mapa Mappa, malapad); sa gitna ang log at sa ilalim ang natanggap na teksto at QTC magkatabi; sa kanan ang Check sa itaas at mga tab sa ibaba |
+| mas mababa sa 1200 px (compact) | sa kaliwa ang band map; sunod ang log, sa ilalim ang natanggap na teksto sa mga digital mode; sa kanan mga tab: Check, QTC, Punti, Mappa |
+| 1200–1700 px (katamtaman) | sa kaliwa ang band map; log, nakapirming Check partial, mga tab (Mappa, QTC, Punti) |
+| higit sa 1700 px (malapad) | sa kaliwa ang band map; sa gitna ang log at sa ilalim ang natanggap na teksto at QTC magkatabi; sa kanan ang Check sa itaas at mga tab sa ibaba (sa mga VHF contest na may mapa: malaking mapa sa kanang itaas, Check at Punti sa mga tab sa ilalim nito) |
+
+Sa mga VHF contest, opsyonal ang mapa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Mga setting › Mapa sa mga VHF contest: oo/hindi — palitan) (default ay oo).
 
 Ang panel na **Testo ricevuto** (Natanggap na teksto) ay lumalabas lamang sa mga digital mode (RTTY, PSK, FT8, FT4) at sa CW kapag naka-on ang decoder. Ang panel na **QTC** ay lumalabas lamang sa mga contest na may QTC (WAE). Sa mga contest na may locator, mapa ng mga locator ang mapa.
 
@@ -641,6 +643,7 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 - nasa tunay na frequency ang scale sa itaas, pati may transverter (ng radyo o ng SDR);
 - ang **kulay-kahel na linya** ay ang frequency ng radyo; sa ilalim ng mouse, may putol-putol na linyang nagsasabi ng frequency ng puntong iyon;
 - **click** sa isang signal: lilipat ang radyo sa frequency na iyon (kapag may transverter ang radyo, sa tamang IF);
+- **zoom**: mga button na **+ / −** sa itaas o **Ctrl + gulong**, mula ×1 (buong natanggap na banda) hanggang ×32; kapag naka-zoom, sinusundan ng view ang frequency ng radyo;
 - **gulong ng mouse**: contrast ng waterfall (mula 20 hanggang 100 dB);
 - kapag nakabukas ang **LO lock**, nananatili ang window habang gumagalaw ang radyo sa loob ng tinatanggap na banda; gumagalaw lang ito kapag lumabas ang frequency sa mga gilid.
 
@@ -757,6 +760,7 @@ Ipinapakita ng panel na **Bandmap e cluster** ang mga spot ng kasalukuyang banda
 - **kulay-kahel na linya**: ang frequency ng radyo; sinusundan ito ng band map;
 - **gulong ng mouse**: ini-scroll ang banda; **Ctrl + gulong** o ang mga button na **+ / −** sa pamagat: zoom (nananatili ang napili);
 - hindi nagpapatong ang magkakalapit na label: bumababa sila nang isang linya, na may guhit na nakaturo sa tunay na frequency;
+- sa lahat ng awtomatikong layout, ang band map ang unang column sa kaliwa;
 - **Ctrl+A**: ipinapakita o itinatago ang band map (sa malaking layout nagsasara ang column at lumalapad ang log);
 - sa **Impostazioni › Rete…** (Mga setting › Network…), seksiyong **Band map**: ang **pagkakasunod** (pataas o pababang frequency mula itaas hanggang ibaba) at ang **mga bakanteng puwang**: kung naka-check ang kahon, kinukulayan ng napiling kulay ang mga bahagi ng banda na hindi bababa sa 500 Hz (CW, RTTY, digital) o 3,5 kHz (SSB, AM, FM) ang layo sa anumang spot (default na transparent na berde, #3338B000); doon binabago ang dalawang value. Kinukuwenta lang ang mga ito mula sa mga natanggap na spot: ang puwang na walang spot ay hindi tiyak na bakante sa ere;
 

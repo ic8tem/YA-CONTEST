@@ -617,7 +617,7 @@ public sealed class MacroDialog : FormDialog
 public sealed class ContestPicker : Window
 {
     static int _scope;   // l'ultima scelta resta finché il programma è aperto
-    static readonly HashSet<string> VhfBands = new(StringComparer.OrdinalIgnoreCase) { "6", "4", "2", "1.25m", "70cm", "33cm", "23cm", "13cm", "9cm", "6cm", "3cm", "1.2cm", "6mm", "4mm", "2.5mm", "2mm", "1.2mm" };
+    internal static readonly HashSet<string> VhfBands = new(StringComparer.OrdinalIgnoreCase) { "6", "4", "2", "1.25m", "70cm", "33cm", "23cm", "13cm", "9cm", "6cm", "3cm", "1.2cm", "6mm", "4mm", "2.5mm", "2mm", "1.2mm" };
     /// <summary>HF se ha almeno una banda HF (anche con in più 6 m o VHF); altrimenti VHF/UHF/SHF.</summary>
     static bool IsHf(ContestDefinition d) => d.Bands.Count == 0 || d.Bands.Any(b => !VhfBands.Contains(b));
 

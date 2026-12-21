@@ -132,9 +132,11 @@ Je-li v **Impostazioni › Disposizione pannelli…** (Nastavení › Rozvržen�
 
 | Šířka | Rozvržení |
 |---|---|
-| méně než 1200 px (kompaktní) | deník vlevo, pod ním přijatý text v digitálních druzích provozu; vpravo karty: Check, QTC, Punti, Cluster, Mappa (body, cluster, mapa) |
-| 1200–1700 px (střední) | deník, pevný Check partial, karty (Mappa ve VKV závodech, QTC, Punti, Cluster) |
-| přes 1700 px (široké) | vlevo Cluster (ve VKV závodech široká Mappa); uprostřed deník, pod ním vedle sebe přijatý text a QTC; vpravo Check nahoře a karty dole |
+| méně než 1200 px (kompaktní) | vlevo mapa pásma; pak deník, pod ním přijatý text v digitálních druzích provozu; vpravo karty: Check, QTC, Punti, Mappa (body, mapa) |
+| 1200–1700 px (střední) | vlevo mapa pásma; deník, pevný Check partial, karty (Mappa, QTC, Punti) |
+| přes 1700 px (široké) | vlevo mapa pásma; uprostřed deník, pod ním vedle sebe přijatý text a QTC; vpravo Check nahoře a karty dole (ve VKV závodech s mapou: velká mapa vpravo nahoře, Check a Punti v kartách pod ní) |
+
+Ve VKV závodech je mapa volitelná: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Nastavení › Mapa ve VKV závodech: ano/ne — změnit) (výchozí ano).
 
 Panel **Testo ricevuto** (Přijatý text) se zobrazí jen v digitálních druzích provozu (RTTY, PSK, FT8, FT4) a v CW se zapnutým dekodérem. Panel **QTC** se zobrazí jen v závodech s QTC (WAE). V závodech s lokátory je mapa mapou lokátorů.
 
@@ -641,6 +643,7 @@ Stejně jako v NBMODES-IC8TEM může přijímač SDRplay (RSP1A, RSPdx, RSPduo�
 - stupnice nahoře je ve skutečném kmitočtu, i s transvertory (transceiveru nebo SDR);
 - **oranžová čára** je kmitočet transceiveru; pod myší ukazuje přerušovaná čára kmitočet daného bodu;
 - **klik** na signál: transceiver přejde na ten kmitočet (s transvertorem transceiveru na správnou mezifrekvenci);
+- **zoom**: tlačítka **+ / −** nahoře nebo **Ctrl + kolečko**, od ×1 (celé přijímané pásmo) do ×32; při zvětšení pohled sleduje kmitočet transceiveru;
 - **kolečko myši**: kontrast vodopádu (rozsah 20 až 100 dB);
 - se zapnutým **LO lock** okno stojí, zatímco se transceiver pohybuje uvnitř přijímaného pásma; posune se, až když kmitočet opustí okraje.
 
@@ -757,6 +760,7 @@ Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálního
 - **oranžová čára**: kmitočet transceiveru; mapa pásma ho sleduje;
 - **kolečko myši**: posouvá pásmo; **Ctrl + kolečko** nebo tlačítka **+ / −** v titulku: zoom (volba se pamatuje);
 - blízké popisky se nepřekrývají: posunou se o řádek níž, s čárkou, která ukazuje na skutečný kmitočet;
+- ve všech automatických rozloženích je mapa pásma prvním sloupcem vlevo;
 - **Ctrl+A**: zobrazí nebo skryje mapu pásma (ve velkém rozložení se sloupec zavře a deník se rozšíří);
 - v **Impostazioni › Rete…** (Nastavení › Síť…), oddíl **Band map**: **pořadí** (kmitočty vzestupně nebo sestupně shora dolů) a **volná místa**: je-li políčko zaškrtnuté, části pásma vzdálené od každého spotu nejméně 500 Hz (CW, RTTY, digitální) nebo 3,5 kHz (SSB, AM, FM) se obarví zvolenou barvou (výchozí průhledná zelená, #3338B000); obě hodnoty se mění tamtéž. Počítají se jen z přijatých spotů: místo bez spotů nemusí být na pásmu skutečně volné;
 

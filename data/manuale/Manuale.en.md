@@ -132,9 +132,11 @@ With **Impostazioni › Disposizione pannelli…** (Settings › Pane layout…)
 
 | Width | Layout |
 |---|---|
-| less than 1200 px (compact) | log on the left, with the received text below it in digital modes; tabs on the right: Check, QTC, Punti (Points), Cluster, Mappa (Map) |
-| 1200–1700 px (medium) | log, fixed Check partial, tabs (Mappa in VHF contests, QTC, Punti, Cluster) |
-| over 1700 px (wide) | the Cluster on the left (in VHF contests the Map, wide); in the centre the log with received text and QTC side by side below it; on the right Check at the top and tabs at the bottom |
+| less than 1200 px (compact) | the band map on the left; then the log, with the received text below it in digital modes; tabs on the right: Check, QTC, Punti (Points), Mappa (Map) |
+| 1200–1700 px (medium) | the band map on the left; log, fixed Check partial, tabs (Mappa, QTC, Punti) |
+| over 1700 px (wide) | the band map on the left; in the centre the log with received text and QTC side by side below it; on the right Check at the top and tabs at the bottom (in VHF contests with the map: large map at the top right, Check and Punti in tabs below it) |
+
+In VHF contests the map is optional: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Settings › Map in VHF contests: yes/no — change) (default yes).
 
 The **Testo ricevuto** (Received text) pane appears only in digital modes (RTTY, PSK, FT8, FT4) and in CW with the decoder on. The **QTC** pane appears only in contests that have QTCs (WAE). In contests with locators the map is the locator map.
 
@@ -641,6 +643,7 @@ As in NBMODES-IC8TEM, an SDRplay receiver (RSP1A, RSPdx, RSPduo…) can work alo
 - the scale at the top is in the real frequency, also with transverters (the radio's or the SDR's);
 - the **orange line** is the radio's frequency; under the mouse a dashed line gives the frequency of that point;
 - **click** on a signal: the radio goes to that frequency (with the radio's transverter, to the right IF);
+- **zoom**: **+ / −** buttons at the top or **Ctrl + wheel**, from ×1 (the whole received band) to ×32; when zoomed in, the view follows the radio's frequency;
 - **wheel**: waterfall contrast (range from 20 to 100 dB);
 - with **LO lock** on the window stays still while the radio moves within the received band; it moves only when the frequency leaves the edges.
 
@@ -757,6 +760,7 @@ The **Bandmap e cluster** (Bandmap and cluster) pane shows the spots on the curr
 - **orange line**: the radio's frequency; the band map follows it;
 - **wheel**: scrolls the band; **Ctrl + wheel** or the **+ / −** buttons in the title: zoom (the choice is kept);
 - nearby labels do not overlap: they move down one line, with a dash pointing to the real frequency;
+- in all automatic layouts the band map is the first column on the left;
 - **Ctrl+A**: shows or hides the band map (in the large layout the column closes and the log widens);
 - in **Impostazioni › Rete…** (Settings › Network…), section **Band map**: the **order** (frequencies increasing or decreasing from top to bottom) and the **free spaces**: if the box is ticked, the parts of the band at least 500 Hz (CW, RTTY, digital) or 3.5 kHz (SSB, AM, FM) away from any spot are coloured with the chosen colour (default transparent green, #3338B000); both values are changed there. They are worked out only from the spots received: a gap without spots is not necessarily free on the air;
 

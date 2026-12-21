@@ -88,6 +88,8 @@ Dentro la cartella del profilo:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** scarica `cty.dat` da country-files.com (AD1C) e `MASTER.SCP` da supercheckpartial.com. I file vanno nel profilo; il programma li rilegge subito e riapre il contest, così paesi e punti si ricalcolano. Un messaggio nella barra in basso dice cosa è stato aggiornato.
 
+**Banche dati incluse.** Il pacchetto contiene già `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatori VHF) e `vhfdb_eme_ghz.txt` (EME e GHz), nella cartella `data/db` del programma: il check partial, l'N+1 e i locatori funzionano subito. Un file con lo stesso nome nella cartella `dati` del profilo prende il posto di quello incluso. Al primo avvio, e poi ogni 7 giorni, il programma scarica da solo `cty.dat` e `MASTER.SCP` aggiornati (in silenzio; solo se c'è qualcosa di nuovo compare un messaggio). I locatori VHF del robot IARU non si scaricano da soli, perché il sito non lo permette ai programmi: resta la copia inclusa finché non ne metti una nuova nella cartella `dati`. Se il check partial non trova nessuna banca dati, nel riquadro compare un avviso con il rimedio.
+
 **Impostazioni › Apri cartella banche dati…** apre la cartella `dati`. Puoi copiarci a mano:
 
 | File | Uso |
@@ -190,7 +192,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 **Check partial.** Quattro gruppi: nominativi di MASTER.SCP/Master.dta che contengono quello che scrivi (quello identico in colore), **N+1** (nominativi che differiscono di un segno, ordinati per l'errore tipico del modo), **Nel log** (ultimi QSO con nominativi simili; in grigio quelli sulla banda attuale), **Call history / locatore**. Clic su un nominativo: va nel campo del nominativo.
 
-**Punteggio.** Tabella per banda con QSO, punti e una colonna per ogni tipo di moltiplicatore, poi i totali, il punteggio, la formula, i doppi, il rate sugli ultimi 10 e 100 QSO e la durata.
+**Punteggio.** Tabella per banda con QSO, punti e una colonna per ogni tipo di moltiplicatore, poi i totali, il punteggio, la formula, (dai 50 MHz in su) le colonne **Media pt** (punti per QSO, con il calcolo del regolamento) e **Media km** (media reale della distanza, senza moltiplicatori né punti bonus), i doppi, il rate sugli ultimi 10 e 100 QSO e la durata.
 
 **Bandmap e cluster.** Gli spot della banda attuale degli ultimi 30 minuti su un righello di frequenze cliccabile (capitolo 11).
 
@@ -250,7 +252,7 @@ Scrivi il nominativo: tutto va in maiuscolo da solo. Da 3 caratteri compaiono so
 2. **DOPPIO su questa banda** (grigio), oppure **Nuovo moltiplicatore: …**, oppure **Nuovo · n punti**. Il nominativo si colora come in N1MM: **verde** se vale almeno due moltiplicatori diversi (es. zona CQ e paese), **rosso** se ne vale uno, barrato se è un doppio;
 3. con QRZ.com attivo, nome, città, locatore, QSL manager e LoTW (capitolo 13).
 
-I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Il campo RST si compila da solo con 599 (59 in fonia). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto.
+I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Il campo RST si compila da solo con 599 (59 in fonia) e segue il cambio di modo: passando da CW a SSB il 599 diventa 59 e viceversa (un rapporto scritto da te, diverso da 59/599, resta). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto.
 
 **Spostarsi fra i campi.** Spazio o Tab: campo successivo; in avanti si salta il campo RST già compilato. Maiusc+Tab: campo precedente.
 
@@ -857,7 +859,7 @@ Menu **File**:
 |---|---|
 | Esporta Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 con l'intestazione e la categoria del contest, il punteggio dichiarato e i QTC |
 | Esporta ADIF… | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… | un file `NOMINATIVO_banda.edi` per banda (REG1TEST), nella cartella che scegli |
+| Esporta EDI (VHF)… | un file `NOMINATIVO_banda.edi` per banda (REG1TEST), nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
 | Esporta CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punti e moltiplicatori per banda, doppi, QTC, ODX, punteggio |

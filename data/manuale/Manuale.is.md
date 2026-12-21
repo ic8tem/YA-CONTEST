@@ -132,9 +132,11 @@ Vinstra megin: `QSO`, `Punti` (stig), `Molt.` (margfaldarar), `QTC`, `ODX` (VHF)
 
 | Breidd | Uppröðun |
 |---|---|
-| undir 1200 px (þétt) | dagbók vinstra megin, undir henni móttekinn texti í stafrænum sendingarháttum; hægra megin flipar: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Stig, Cluster, Kort) |
-| 1200–1700 px (miðlungs) | dagbók, föst Check partial, flipar (Mappa í VHF-keppnum, QTC, Punti, Cluster) |
-| yfir 1700 px (breitt) | vinstra megin Cluster (í VHF-keppnum Mappa, breitt); í miðju dagbókin með móttekinn texta og QTC hlið við hlið fyrir neðan; hægra megin Check efst og flipar neðst |
+| undir 1200 px (þétt) | vinstra megin bandmap; síðan dagbók, undir henni móttekinn texti í stafrænum sendingarháttum; hægra megin flipar: Check, QTC, Punti, Mappa (Check, QTC, Stig, Kort) |
+| 1200–1700 px (miðlungs) | vinstra megin bandmap; dagbók, föst Check partial, flipar (Mappa, QTC, Punti) |
+| yfir 1700 px (breitt) | vinstra megin bandmap; í miðju dagbókin með móttekinn texta og QTC hlið við hlið fyrir neðan; hægra megin Check efst og flipar neðst (í VHF-keppnum með kortinu: stórt kort efst til hægri, Check og Punti í flipum fyrir neðan) |
+
+Í VHF-keppnum er kortið valfrjálst: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Stillingar › Kort í VHF-keppnum: já/nei — breyta) (sjálfgefið já).
 
 Spjaldið **Testo ricevuto** (Móttekinn texti) birtist aðeins í stafrænum sendingarháttum (RTTY, PSK, FT8, FT4) og í CW þegar kveikt er á afkóðaranum. Spjaldið **QTC** birtist aðeins í keppnum með QTC (WAE). Í keppnum með lokatorum er kortið lokatorakort.
 
@@ -641,6 +643,7 @@ Eins og í NBMODES-IC8TEM getur SDRplay-viðtæki (RSP1A, RSPdx, RSPduo…) stut
 - kvarðinn efst er í raunverulegu tíðninni, líka með transverterum (stöðvarinnar eða SDR-tækisins);
 - **appelsínugula línan** er tíðni stöðvarinnar; undir músinni sýnir punktalína tíðni þess punkts;
 - **smellur** á merki: stöðin fer á þá tíðni (með transverter stöðvarinnar, á réttu millitíðnina);
+- **aðdráttur**: hnapparnir **+ / −** efst eða **Ctrl + músarhjól**, frá ×1 (allt móttekna tíðnisviðið) upp í ×32; í aðdrætti fylgir sýnin tíðni stöðvarinnar;
 - **músarhjól**: birtuskil fossins (frá 20 til 100 dB);
 - með kveikt á **LO lock** helst glugginn kyrr meðan stöðin færist innan móttekna sviðsins; hann færist aðeins þegar tíðnin fer út fyrir jaðrana.
 
@@ -757,6 +760,7 @@ Spjaldið **Bandmap e cluster** (Bandmap og cluster) sýnir spot á núverandi t
 - **appelsínugul lína**: tíðni stöðvarinnar; bandmap fylgir henni;
 - **músarhjól**: flettir um tíðnisviðið; **Ctrl + músarhjól** eða hnapparnir **+ / −** í titlinum: aðdráttur (valið helst);
 - merki sem eru nálægt hvert öðru skarast ekki: þau færast eina línu niður, með striki sem bendir á raunverulegu tíðnina;
+- í öllum sjálfvirkum uppsetningum er bandmap fyrsti dálkurinn vinstra megin;
 - **Ctrl+A**: sýnir eða felur bandmap (í stóru uppsetningunni lokast dálkurinn og dagbókin breikkar);
 - í **Impostazioni › Rete…** (Stillingar › Net…), hlutanum **Band map**: **röðin** (tíðnir hækkandi eða lækkandi ofan frá og niður) og **laus svæði**: ef hakað er í reitinn eru þau svæði tíðnisviðsins sem eru minnst 500 Hz (CW, RTTY, stafræn) eða 3,5 kHz (SSB, AM, FM) frá öllum spotum lituð með völdum lit (sjálfgefið gegnsær grænn, #3338B000); bæði gildin eru stillt þar. Þau eru reiknuð eingöngu út frá mótteknum spotum: svæði án spota er ekki endilega laust í loftinu;
 

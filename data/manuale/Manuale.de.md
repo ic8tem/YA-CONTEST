@@ -132,9 +132,11 @@ Mit **Impostazioni › Disposizione pannelli…** (Einstellungen › Anordnung d
 
 | Breite | Anordnung |
 |---|---|
-| unter 1200 px (kompakt) | Log links, darunter der empfangene Text in den digitalen Betriebsarten; rechts Registerkarten: Check, QTC, Punti (Punkte), Cluster, Mappa (Karte) |
-| 1200–1700 px (mittel) | Log, fester Check Partial, Registerkarten (Mappa in UKW-Contests, QTC, Punti, Cluster) |
-| über 1700 px (breit) | links der Cluster (in UKW-Contests die Karte, breit); in der Mitte das Log mit empfangenem Text und QTC nebeneinander darunter; rechts oben Check und unten Registerkarten |
+| unter 1200 px (kompakt) | links die Bandmap; dann das Log, darunter der empfangene Text in den digitalen Betriebsarten; rechts Registerkarten: Check, QTC, Punti (Punkte), Mappa (Karte) |
+| 1200–1700 px (mittel) | links die Bandmap; Log, fester Check Partial, Registerkarten (Mappa, QTC, Punti) |
+| über 1700 px (breit) | links die Bandmap; in der Mitte das Log mit empfangenem Text und QTC nebeneinander darunter; rechts oben Check und unten Registerkarten (in UKW-Contests mit Karte: große Karte oben rechts, Check und Punti in Registerkarten darunter) |
+
+In UKW-Contests ist die Karte optional: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Einstellungen › Karte in UKW-Contests: ja/nein — ändern) (Standard ja).
 
 Der Bereich **Testo ricevuto** (Empfangener Text) erscheint nur in den digitalen Betriebsarten (RTTY, PSK, FT8, FT4) und in CW bei eingeschaltetem Decoder. Der Bereich **QTC** erscheint nur in Contests mit QTCs (WAE). In Contests mit Locatoren ist die Karte die Locator-Karte.
 
@@ -641,6 +643,7 @@ Wie in NBMODES-IC8TEM kann ein SDRplay-Empfänger (RSP1A, RSPdx, RSPduo…) das 
 - die Skala oben zeigt die wahre Frequenz, auch mit Transvertern (dem des Funkgeräts oder dem des SDR);
 - die **orange Linie** ist die Frequenz des Funkgeräts; unter der Maus zeigt eine gestrichelte Linie die Frequenz dieser Stelle;
 - **Klick** auf ein Signal: das Funkgerät geht auf diese Frequenz (mit dem Transverter des Funkgeräts auf die richtige ZF);
+- **Zoom**: Schaltflächen **+ / −** oben oder **Ctrl + Mausrad**, von ×1 (das ganze empfangene Band) bis ×32; vergrößert folgt die Ansicht der Frequenz des Funkgeräts;
 - **Mausrad**: Kontrast des Wasserfalls (Bereich von 20 bis 100 dB);
 - bei eingeschaltetem **LO lock** bleibt das Fenster stehen, während sich das Funkgerät innerhalb des empfangenen Bereichs bewegt; es verschiebt sich erst, wenn die Frequenz die Ränder verlässt.
 
@@ -757,6 +760,7 @@ Der Bereich **Bandmap e cluster** (Bandmap und Cluster) zeigt die Spots des aktu
 - **orange Linie**: die Frequenz des Funkgeräts; die Bandmap folgt ihr;
 - **Mausrad**: blättert durch das Band; **Ctrl + Mausrad** oder die Schaltflächen **+ / −** im Titel: Zoom (die Einstellung bleibt erhalten);
 - nahe beieinander liegende Beschriftungen überlappen sich nicht: sie rücken eine Zeile nach unten, mit einem Strich, der auf die wahre Frequenz zeigt;
+- in allen automatischen Anordnungen ist die Bandmap die erste Spalte links;
 - **Ctrl+A**: blendet die Bandmap ein oder aus (in der großen Anordnung schließt sich die Spalte und das Log wird breiter);
 - in **Impostazioni › Rete…** (Einstellungen › Netzwerk…), Abschnitt **Band map**: die **Reihenfolge** (Frequenzen von oben nach unten steigend oder fallend) und die **freien Bereiche**: Ist das Kästchen aktiviert, werden die Bereiche des Bands, die mindestens 500 Hz (CW, RTTY, digital) oder 3,5 kHz (SSB, AM, FM) von jedem Spot entfernt sind, in der gewählten Farbe eingefärbt (standardmäßig transparentes Grün, #3338B000); beide Werte werden dort geändert. Sie werden nur aus den empfangenen Spots berechnet: ein Bereich ohne Spots ist auf dem Band nicht unbedingt frei;
 

@@ -137,6 +137,20 @@ public class SimulationTests
         Assert.Contains("CQSOP=0\r\n", txt);
     }
 
+    [Theory]
+    [InlineData(Mode.SSB, "59", "59", 1)]
+    [InlineData(Mode.CW, "599", "599", 2)]
+    [InlineData(Mode.SSB, "59", "599", 3)]   // trasmetto in fonia, ricevo in CW
+    [InlineData(Mode.CW, "599", "59", 4)]    // trasmetto in CW, ricevo in fonia
+    [InlineData(Mode.FM, "59", "599", 6)]
+    public void Edi_ModoMistoDaiRapporti(Mode m, string sent, string rcvd, int code)
+    {
+        var q = new Qso { Call = "S51ABC", Band = "2", Mode = m, SentRst = sent, TimeUtc = new DateTime(2026, 3, 15, 9, 0, 0, DateTimeKind.Utc), RcvdExch = new[] { rcvd, "001", "JN76EB" }, DistanceKm = 512 };
+        Assert.Equal(code, EdiWriter.ModeCode(q, rcvd));
+        var txt = EdiWriter.Write(new StationInfo { Call = "IC8TEM", Locator = "JN70DS" }, new EdiOptions(), "2", new[] { q });
+        Assert.Contains($";S51ABC;{code};{sent};", txt);
+    }
+
     [Fact]
     public void Bug_Evaluate_SenzaBonusIac()
     {

@@ -132,9 +132,11 @@ Kai **Impostazioni › Disposizione pannelli…** (Nustatymai › Skydelių išd
 
 | Plotis | Išdėstymas |
 |---|---|
-| mažiau nei 1200 px (kompaktiškas) | žurnalas kairėje, skaitmeniniuose režimuose po juo priimtas tekstas; dešinėje kortelės: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Taškai, Klasteris, Žemėlapis) |
-| 1200–1700 px (vidutinis) | žurnalas, fiksuotas Check partial, kortelės (VHF varžybose Mappa, QTC, Punti, Cluster) |
-| daugiau nei 1700 px (platus) | kairėje Cluster (VHF varžybose platus Mappa); centre žurnalas, po juo greta priimtas tekstas ir QTC; dešinėje viršuje Check, apačioje kortelės |
+| mažiau nei 1200 px (kompaktiškas) | kairėje bandmap; toliau žurnalas, skaitmeniniuose režimuose po juo priimtas tekstas; dešinėje kortelės: Check, QTC, Punti, Mappa (Check, QTC, Taškai, Žemėlapis) |
+| 1200–1700 px (vidutinis) | kairėje bandmap; žurnalas, fiksuotas Check partial, kortelės (Mappa, QTC, Punti) |
+| daugiau nei 1700 px (platus) | kairėje bandmap; centre žurnalas, po juo greta priimtas tekstas ir QTC; dešinėje viršuje Check, apačioje kortelės (VHF varžybose su žemėlapiu: didelis žemėlapis viršuje dešinėje, Check ir Punti kortelėse po juo) |
+
+VHF varžybose žemėlapis neprivalomas: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Nustatymai › Žemėlapis VHF varžybose: taip/ne — keisti) (numatytasis taip).
 
 Skydelis **Testo ricevuto** (Priimtas tekstas) rodomas tik skaitmeniniuose režimuose (RTTY, PSK, FT8, FT4) ir CW režime, kai įjungtas dekoderis. Skydelis **QTC** rodomas tik varžybose su QTC (WAE). Varžybose su lokatoriais žemėlapis yra lokatorių žemėlapis.
 
@@ -641,6 +643,7 @@ Kaip NBMODES-IC8TEM, SDRplay imtuvas (RSP1A, RSPdx, RSPduo…) gali padėti tran
 - skalė viršuje rodo tikrąjį dažnį, ir su transverteriais (transiverio ar SDR);
 - **oranžinė linija** yra transiverio dažnis; po pele punktyrinė linija rodo to taško dažnį;
 - **spustelėjimas** ant signalo: transiveris pereina į tą dažnį (su transiverio transverteriu – į teisingą tarpinį dažnį);
+- **mastelis**: mygtukai **+ / −** viršuje arba **Ctrl + ratukas**, nuo ×1 (visas priimamas diapazonas) iki ×32; padidinus vaizdas seka transiverio dažnį;
 - **pelės ratukas**: krioklio kontrastas (intervalas nuo 20 iki 100 dB);
 - kai **LO lock** įjungtas, langas lieka vietoje, kol transiveris juda priimamo ruožo viduje; jis pasislenka tik tada, kai dažnis išeina už kraštų.
 
@@ -757,6 +760,7 @@ Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono 
 - **oranžinė linija**: transiverio dažnis; bandmap seka jį;
 - **pelės ratukas**: slenka diapazonu; **Ctrl + ratukas** arba mygtukai **+ / −** pavadinime: mastelis (pasirinkimas išlieka);
 - artimos etiketės nepersidengia: jos nusileidžia viena eilute žemiau, su brūkšneliu, rodančiu tikrąjį dažnį;
+- visuose automatiniuose išdėstymuose bandmap yra pirmasis stulpelis kairėje;
 - **Ctrl+A**: parodo arba paslepia bandmap (dideliame išdėstyme stulpelis užsidaro ir žurnalas praplatėja);
 - **Impostazioni › Rete…** (Nustatymai › Tinklas…), skyriuje **Band map**: **tvarka** (dažniai didėjantys arba mažėjantys iš viršaus į apačią) ir **laisvi tarpai**: jei langelis pažymėtas, diapazono sritys, nutolusios nuo bet kurio spoto bent 500 Hz (CW, RTTY, skaitmeniniai) arba 3,5 kHz (SSB, AM, FM), nuspalvinamos pasirinkta spalva (numatyta permatoma žalia, #3338B000); abi reikšmės keičiamos ten. Jie skaičiuojami tik iš gautų spotų: tarpas be spotų eteryje nebūtinai laisvas;
 

@@ -132,9 +132,11 @@ Cu **Impostazioni › Disposizione pannelli…** (Setări › Aranjarea panouril
 
 | Lățime | Aranjare |
 |---|---|
-| sub 1200 px (compactă) | logul în stânga, dedesubt textul recepționat în modurile digitale; în dreapta file: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Puncte, Cluster, Hartă) |
-| 1200–1700 px (medie) | log, Check partial fix, file (Mappa în concursurile VHF, QTC, Punti, Cluster) |
-| peste 1700 px (lată) | în stânga Clusterul (în concursurile VHF Mappa, lată); la mijloc logul, cu textul recepționat și QTC alăturate dedesubt; în dreapta Check sus și filele jos |
+| sub 1200 px (compactă) | în stânga bandmap-ul; apoi logul, dedesubt textul recepționat în modurile digitale; în dreapta file: Check, QTC, Punti, Mappa (Check, QTC, Puncte, Hartă) |
+| 1200–1700 px (medie) | în stânga bandmap-ul; log, Check partial fix, file (Mappa, QTC, Punti) |
+| peste 1700 px (lată) | în stânga bandmap-ul; la mijloc logul, cu textul recepționat și QTC alăturate dedesubt; în dreapta Check sus și filele jos (în concursurile VHF cu harta: hartă mare sus în dreapta, Check și Punti în file dedesubt) |
+
+În concursurile VHF harta este opțională: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Setări › Hartă în concursurile VHF: da/nu — schimbă) (implicit da).
 
 Panoul **Testo ricevuto** (Text recepționat) apare doar în modurile digitale (RTTY, PSK, FT8, FT4) și în CW cu decodorul pornit. Panoul **QTC** apare doar în concursurile cu QTC (WAE). În concursurile cu locatoare harta este cea a locatoarelor.
 
@@ -641,6 +643,7 @@ Ca în NBMODES-IC8TEM, un receptor SDRplay (RSP1A, RSPdx, RSPduo…) poate înso
 - scala de sus este în frecvența adevărată, și cu transverterele (al stației sau al SDR-ului);
 - **linia portocalie** este frecvența stației; sub mouse o linie punctată arată frecvența punctului;
 - **clic** pe un semnal: stația trece pe acea frecvență (cu transverterul stației, pe FI corectă);
+- **zoom**: butoanele **+ / −** sus sau **Ctrl + rotiță**, de la ×1 (toată banda recepționată) la ×32; mărită, vederea urmărește frecvența stației;
 - **rotița**: contrastul cascadei (interval de la 20 la 100 dB);
 - cu **LO lock** activ fereastra rămâne pe loc cât timp stația se mută în interiorul benzii recepționate; se mută doar când frecvența iese din margini.
 
@@ -757,6 +760,7 @@ Panoul **Bandmap e cluster** (Bandmap și cluster) arată spoturile de pe banda 
 - **linia portocalie**: frecvența stației; bandmap-ul o urmărește;
 - **rotița**: derulează banda; **Ctrl + rotiță** sau butoanele **+ / −** din titlu: zoom (alegerea rămâne);
 - etichetele apropiate nu se suprapun: coboară cu un rând, cu o liniuță care arată frecvența adevărată;
+- în toate dispunerile automate bandmap-ul este prima coloană din stânga;
 - **Ctrl+A**: afișează sau ascunde bandmap-ul (în dispunerea mare coloana se închide și logul se lărgește);
 - în **Impostazioni › Rete…** (Setări › Rețea…), secțiunea **Band map**: **ordinea** (frecvențe crescătoare sau descrescătoare de sus în jos) și **spațiile libere**: dacă bifa este activă, zonele benzii aflate la cel puțin 500 Hz (CW, RTTY, digitale) sau 3,5 kHz (SSB, AM, FM) de orice spot se colorează cu culoarea aleasă (implicit verde transparent, #3338B000); cele două valori se schimbă acolo. Sunt calculate doar din spoturile primite: un spațiu fără spoturi nu este neapărat liber în eter;
 

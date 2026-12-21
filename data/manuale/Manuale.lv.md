@@ -132,9 +132,11 @@ Ja **Impostazioni › Disposizione pannelli…** (Iestatījumi › Paneļu izkā
 
 | Platums | Izkārtojums |
 |---|---|
-| mazāk par 1200 px (kompakts) | žurnāls kreisajā pusē, digitālajos režīmos zem tā uztvertais teksts; labajā pusē cilnes: Check, QTC, Punti, Cluster, Mappa (Check, QTC, Punkti, Klasteris, Karte) |
-| 1200–1700 px (vidējs) | žurnāls, fiksēts Check partial, cilnes (VHF sacensībās Mappa, QTC, Punti, Cluster) |
-| vairāk par 1700 px (plats) | kreisajā pusē Cluster (VHF sacensībās plata Mappa); centrā žurnāls, zem tā blakus uztvertais teksts un QTC; labajā pusē augšā Check, apakšā cilnes |
+| mazāk par 1200 px (kompakts) | kreisajā pusē bandmap; tad žurnāls, digitālajos režīmos zem tā uztvertais teksts; labajā pusē cilnes: Check, QTC, Punti, Mappa (Check, QTC, Punkti, Karte) |
+| 1200–1700 px (vidējs) | kreisajā pusē bandmap; žurnāls, fiksēts Check partial, cilnes (Mappa, QTC, Punti) |
+| vairāk par 1700 px (plats) | kreisajā pusē bandmap; centrā žurnāls, zem tā blakus uztvertais teksts un QTC; labajā pusē augšā Check, apakšā cilnes (VHF sacensībās ar karti: liela karte augšā pa labi, Check un Punti cilnēs zem tās) |
+
+VHF sacensībās karte nav obligāta: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Iestatījumi › Karte VHF sacensībās: jā/nē — mainīt) (pēc noklusējuma jā).
 
 Panelis **Testo ricevuto** (Uztvertais teksts) parādās tikai digitālajos režīmos (RTTY, PSK, FT8, FT4) un CW režīmā ar ieslēgtu dekoderu. Panelis **QTC** parādās tikai sacensībās ar QTC (WAE). Sacensībās ar lokatoriem karte ir lokatoru karte.
 
@@ -641,6 +643,7 @@ Kā NBMODES-IC8TEM, SDRplay uztvērējs (RSP1A, RSPdx, RSPduo…) var palīdzēt
 - skala augšā ir patiesajā frekvencē, arī ar transverteriem (raiduztvērēja vai SDR);
 - **oranžā līnija** ir raiduztvērēja frekvence; zem peles raustīta līnija rāda šī punkta frekvenci;
 - **klikšķis** uz signāla: raiduztvērējs pāriet uz šo frekvenci (ar raiduztvērēja transverteru – uz pareizo starpfrekvenci);
+- **tālummaiņa**: pogas **+ / −** augšā vai **Ctrl + ritenītis**, no ×1 (viss uztvertais diapazons) līdz ×32; palielinātā skatā attēls seko raiduztvērēja frekvencei;
 - **peles ritenītis**: ūdenskrituma kontrasts (diapazons no 20 līdz 100 dB);
 - ar ieslēgtu **LO lock** logs paliek uz vietas, kamēr raiduztvērējs pārvietojas uztvertās joslas iekšienē; tas pārvietojas tikai tad, kad frekvence iziet ārpus malām.
 
@@ -757,6 +760,7 @@ Panelis **Bandmap e cluster** (Bandmap un klasteris) rāda pašreizējā diapazo
 - **oranža līnija**: raiduztvērēja frekvence; bandmap tai seko;
 - **peles ritenītis**: ritina diapazonu; **Ctrl + ritenītis** vai pogas **+ / −** virsrakstā: tālummaiņa (izvēle saglabājas);
 - tuvas etiķetes nepārklājas: tās nolaižas par vienu rindu zemāk, ar svītriņu, kas norāda uz patieso frekvenci;
+- visos automātiskajos izkārtojumos bandmap ir pirmā kolonna kreisajā pusē;
 - **Ctrl+A**: parāda vai paslēpj bandmap (lielajā izkārtojumā kolonna aizveras un žurnāls kļūst platāks);
 - **Impostazioni › Rete…** (Iestatījumi › Tīkls…), sadaļā **Band map**: **secība** (frekvences augošā vai dilstošā secībā no augšas uz leju) un **brīvās vietas**: ja rūtiņa ir atzīmēta, diapazona daļas, kas no jebkura spota ir vismaz 500 Hz (CW, RTTY, digitālie) vai 3,5 kHz (SSB, AM, FM) attālumā, tiek iekrāsotas izvēlētajā krāsā (pēc noklusējuma caurspīdīgi zaļā, #3338B000); abas vērtības maina tur. Tās aprēķina tikai no saņemtajiem spotiem: vieta bez spotiem ēterā ne vienmēr ir brīva;
 

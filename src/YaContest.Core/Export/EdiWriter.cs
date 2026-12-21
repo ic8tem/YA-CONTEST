@@ -68,6 +68,24 @@ public static class EdiWriter
         _ => 0,
     };
 
+    /// <summary>
+    /// Codice di modo EDI del QSO, anche misto: in SSB/CW il modo di ciascun lato si ricava dal rapporto
+    /// (2 cifre = fonia, 3 cifre = CW): 1 SSB/SSB, 2 CW/CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB.
+    /// </summary>
+    public static int ModeCode(Qso q, string rcvdRst)
+    {
+        if (q.Mode is not (Mode.SSB or Mode.CW)) return ModeCode(q.Mode);
+        static bool? IsCw(string r)
+        {
+            var d = r.Trim();
+            if (d.Length == 0 || !d.All(char.IsDigit)) return null;
+            return d.Length == 3 ? true : d.Length == 2 ? false : null;
+        }
+        bool tx = IsCw(q.SentRst) ?? (q.Mode == Mode.CW);
+        bool rx = IsCw(rcvdRst) ?? tx;
+        return (tx, rx) switch { (false, false) => 1, (true, true) => 2, (false, true) => 3, _ => 4 };
+    }
+
     /// <summary>Campi ricevuti dedotti da RcvdRst/RcvdExch: RST, numero (solo cifre), locatore (4–6 car.), resto come scambio.</summary>
     public static (string Rst, string Nr, string Exch, string Wwl) DefaultFields(Qso q)
     {
@@ -128,7 +146,7 @@ public static class EdiWriter
             lines.Add(string.Join(";", new[]
             {
                 q.TimeUtc.ToString("yyMMdd", CultureInfo.InvariantCulture), q.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture),
-                err ? "ERROR" : q.Call.ToUpperInvariant(), err ? "" : ModeCode(q.Mode).ToString(CultureInfo.InvariantCulture),
+                err ? "ERROR" : q.Call.ToUpperInvariant(), err ? "" : ModeCode(q, rst).ToString(CultureInfo.InvariantCulture),
                 err ? "" : q.SentRst, q.SentNr > 0 ? q.SentNr.ToString(q.SentNr > 999 ? "0000" : "000", CultureInfo.InvariantCulture) : "",
                 err ? "" : rst, err ? "" : Nr(nr), err ? "" : Max6(Ascii(exch)), err ? "" : wwl,
                 p.ToString(CultureInfo.InvariantCulture), nE, nW, nD, q.IsDupe ? "D" : "",

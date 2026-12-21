@@ -120,6 +120,9 @@ public sealed partial class AppServices : IDisposable
     public void Start()
     {
         _ = Task.Run(LoadDatabases);
+        // banche dati incluse nel pacchetto: al primo avvio (e poi ogni 7 giorni) si aggiornano da internet dove è permesso
+        if (_s.AutoUpdateDatabases && (_s.LastDbUpdate is not { } last || DateTime.UtcNow - last > TimeSpan.FromDays(7)))
+            _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => UpdateDatabasesAsync(quiet: true));
         ScheduleRulesCheck();
         StartRadio();
         StartAmp();
@@ -184,12 +187,16 @@ public sealed partial class AppServices : IDisposable
             Directory.CreateDirectory(DataDir);
             var scp = new ScpDatabase();
             var appData = Path.Combine(AppContext.BaseDirectory, "data");
-            foreach (var dir in new[] { DataDir, appData })
+            // prima la cartella dell'utente, poi le copie incluse nel pacchetto (data/db): un file con lo stesso nome
+            // nella cartella dell'utente (scaricato o messo da lui) sostituisce quello incluso
+            var seen = new HashSet<string>();
+            foreach (var dir in new[] { DataDir, appData, Path.Combine(appData, "db") })
             {
                 if (!Directory.Exists(dir)) continue;
                 foreach (var f in Directory.EnumerateFiles(dir))
                 {
                     var name = Path.GetFileName(f).ToUpperInvariant();
+                    if (!seen.Add(name)) continue;
                     try
                     {
                         if (name.EndsWith(".DTA")) { scp.LoadMasterDta(MasterDta.Load(f), name.Contains("VHF")); notes.Add(name); }
@@ -205,7 +212,7 @@ public sealed partial class AppServices : IDisposable
             LoadHistoryForContest();
         }
         catch (Exception ex) { Diagnostics.Write("Banche dati", ex); }
-        DataStatus = notes.Count == 0 ? "Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in " + DataDir + ")" : "Banche dati: " + string.Join(", ", notes);
+        DataStatus = notes.Count == 0 ? "Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in " + DataDir + " oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)" : "Banche dati: " + string.Join(", ", notes);
     }
 
     /// <summary>Call history: prima quella col nome del contest (es. CQWW_history.txt), poi quella generica.</summary>
@@ -226,7 +233,9 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>Scarica cty.dat (AD1C, country-files.com) e MASTER.SCP (supercheckpartial.com) e li ricarica.</summary>
-    public async Task UpdateDatabasesAsync()
+    public bool HasMasterDb => _scp.Count > 0;
+
+    public async Task UpdateDatabasesAsync(bool quiet = false)
     {
         var files = new (string url, string path)[]
         {
@@ -262,10 +271,11 @@ public sealed partial class AppServices : IDisposable
                 if (r.Content.Headers.LastModified is { } when) tags[url + "|lm"] = when.ToString("R"); else tags.Remove(url + "|lm");
                 done.Add(Path.GetFileName(path));
             }
-            catch (Exception ex) { Diagnostics.Write("Aggiornamento " + url, ex); _w.Toast($"{Path.GetFileName(path)} non scaricato: {ErrorText.Of(ex)}"); }
+            catch (Exception ex) { Diagnostics.Write("Aggiornamento " + url, ex); if (!quiet) _w.Toast($"{Path.GetFileName(path)} non scaricato: {ErrorText.Of(ex)}"); }
         }
+        if (done.Count + same.Count > 0) { _s.LastDbUpdate = DateTime.UtcNow; try { _s.Save(); } catch { } }
         try { Directory.CreateDirectory(Settings.ConfigDir); File.WriteAllText(tagsPath, System.Text.Json.JsonSerializer.Serialize(tags)); } catch { }
-        if (done.Count == 0) { if (same.Count > 0) _w.Toast("Già aggiornati: " + string.Join(", ", same)); return; }
+        if (done.Count == 0) { if (same.Count > 0 && !quiet) _w.Toast("Già aggiornati: " + string.Join(", ", same)); return; }
         await Task.Run(LoadDatabases);
         _w.ReloadCty();
         _w.Toast("Aggiornati: " + string.Join(", ", done));

@@ -132,9 +132,11 @@ Gdy w **Impostazioni › Disposizione pannelli…** (Ustawienia › Układ panel
 
 | Szerokość | Układ |
 |---|---|
-| poniżej 1200 px (kompaktowy) | log po lewej, pod nim tekst odebrany w emisjach cyfrowych; po prawej karty: Check, QTC, Punti, Cluster, Mappa (punkty, klaster, mapa) |
-| 1200–1700 px (średni) | log, stały Check partial, karty (Mappa w zawodach UKF, QTC, Punti, Cluster) |
-| powyżej 1700 px (szeroki) | po lewej Cluster (w zawodach UKF szeroka Mappa); pośrodku log, pod nim obok siebie tekst odebrany i QTC; po prawej Check u góry i karty na dole |
+| poniżej 1200 px (kompaktowy) | po lewej mapa pasma; dalej log, pod nim tekst odebrany w emisjach cyfrowych; po prawej karty: Check, QTC, Punti, Mappa (punkty, mapa) |
+| 1200–1700 px (średni) | po lewej mapa pasma; log, stały Check partial, karty (Mappa, QTC, Punti) |
+| powyżej 1700 px (szeroki) | po lewej mapa pasma; pośrodku log, pod nim obok siebie tekst odebrany i QTC; po prawej Check u góry i karty na dole (w zawodach UKF z mapą: duża mapa w prawym górnym rogu, Check i Punti w kartach pod nią) |
+
+W zawodach UKF mapa jest opcjonalna: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Ustawienia › Mapa w zawodach UKF: tak/nie — zmień) (domyślnie tak).
 
 Panel **Testo ricevuto** (Tekst odebrany) pojawia się tylko w emisjach cyfrowych (RTTY, PSK, FT8, FT4) oraz w CW z włączonym dekoderem. Panel **QTC** pojawia się tylko w zawodach z QTC (WAE). W zawodach z lokatorami mapa jest mapą lokatorów.
 
@@ -641,6 +643,7 @@ Podobnie jak w NBMODES-IC8TEM, odbiornik SDRplay (RSP1A, RSPdx, RSPduo…) może
 - skala u góry jest w prawdziwej częstotliwości, także z transwerterami (radia lub SDR);
 - **pomarańczowa linia** to częstotliwość radia; pod myszą przerywana linia podaje częstotliwość danego punktu;
 - **kliknięcie** sygnału: radio przechodzi na tę częstotliwość (z transwerterem radia — na właściwą p.cz.);
+- **powiększenie**: przyciski **+ / −** u góry lub **Ctrl + kółko**, od ×1 (całe odbierane pasmo) do ×32; po powiększeniu widok podąża za częstotliwością radia;
 - **kółko myszy**: kontrast wodospadu (zakres od 20 do 100 dB);
 - przy włączonym **LO lock** okno stoi w miejscu, gdy radio przesuwa się wewnątrz odbieranego pasma; przesuwa się dopiero, gdy częstotliwość wyjdzie poza krawędzie.
 
@@ -757,6 +760,7 @@ Panel **Bandmap e cluster** (Mapa pasma i klaster) pokazuje spoty z bieżącego 
 - **pomarańczowa linia**: częstotliwość radia; mapa pasma podąża za nią;
 - **kółko myszy**: przewija pasmo; **Ctrl + kółko** lub przyciski **+ / −** w tytule: powiększenie (wybór jest zapamiętywany);
 - bliskie etykiety nie nachodzą na siebie: schodzą o wiersz niżej, z kreską wskazującą prawdziwą częstotliwość;
+- we wszystkich układach automatycznych mapa pasma jest pierwszą kolumną po lewej;
 - **Ctrl+A**: pokazuje lub ukrywa mapę pasma (w dużym układzie kolumna się zamyka, a log się poszerza);
 - w **Impostazioni › Rete…** (Ustawienia › Sieć…), sekcja **Band map**: **kolejność** (częstotliwości rosnące lub malejące od góry do dołu) i **wolne miejsca**: jeśli pole jest zaznaczone, części pasma oddalone od każdego spotu o co najmniej 500 Hz (CW, RTTY, cyfrowe) lub 3,5 kHz (SSB, AM, FM) są barwione wybranym kolorem (domyślnie przezroczysta zieleń, #3338B000); obie wartości zmienia się tam. Są liczone wyłącznie z odebranych spotów: miejsce bez spotów nie musi być wolne w eterze;
 

@@ -3,8 +3,8 @@
  "name": "Vecchiacchi Memorial Day (VMD) VHF/UHF/SHF",
  "cabrillo": "VECCHIACCHI",
  "sponsor": "ARI Lucca",
- "rulesUrl": "http://www.arilucca.it/regolamento.html",
- "rulesVersion": "62ª edizione 2026 (19° Memorial I5MMC Rino Lencioni; PDF http://www.arilucca.it/files/Regolamento-VMD-2026.pdf) · verificato sul regolamento ufficiale il 2026-12-20",
+ "rulesUrl": "https://www.arilucca.it/files/Regolamento-VMD-2026.pdf",
+ "rulesVersion": "62ª edizione 2026 (19° Memorial I5MMC Rino Lencioni), regolamento ufficiale ARI Lucca in PDF (https://www.arilucca.it/files/Regolamento-VMD-2026.pdf) · verificato il 2026-12-21",
  "when": "primo weekend di dicembre (2026: 5–6 dicembre): sabato sezione VHF 144 MHz 14:00–22:00 UTC; domenica sezioni UHF (432 MHz) e SHF (1296 MHz–47 GHz) 08:00–12:00 UTC",
  "modes": [
   "SSB",
@@ -158,5 +158,102 @@
  ],
  "score": "pointsTimesMults",
  "logFormat": "edi",
- "notes": "Organizza ARI Lucca (contest manager Iacopo Lencioni IK5AMB, vmd2024@arilucca.it); intitolato a Francesco Vecchiacchi e, a titolo permanente, al fondatore I5MMC Rino Lencioni. Aperto a radioamatori e SWL autorizzati; la stessa stazione può partecipare a più categorie purché su bande diverse. Orari: sabato (2026: 5 dicembre) sezione VHF 144 MHz 14:00–22:00 UTC; domenica (6 dicembre) sezioni UHF 432 MHz e SHF 08:00–12:00 UTC. Modi SSB e CW nel rispetto del band plan (niente FM né digitali). Categorie: 144 MHz fisse (1E), portatili (1G), SWL; 432 MHz fisse (2E), portatili (2G), SWL; SHF 1296 MHz–2,3–5,7–10–24–47 GHz fisse (3E), portatili (3G), SWL. Portatili: fuori dal QTH della licenza, alimentazione autonoma, niente antenne/pali/tralicci già installati né strutture abitative permanenti (ammessi auto, camper, roulotte, tende); altrimenti si va tra le fisse. Scambio: RS(T) + progressivo + locatore + sigla automobilistica della provincia (gli stranieri non la passano). Un nominativo una sola volta per banda. Punti: 1 punto per km per QSO; in SHF km × coefficiente di banda (1296 ×1, 2,3 GHz ×2, 5,7 GHz ×3, 10 GHz ×4, 24 GHz ×5, 47 GHz ×6). Moltiplicatori: ogni provincia italiana e ogni paese ARRL/DXCC, contati la prima volta per ogni modo di emissione (SSB e CW separati); per una stazione italiana valgono sia la provincia sia il paese. In SHF province e paesi contano una volta per modo senza tenere conto della banda. Punteggio = somma dei km (SHF: km pesati) × somma dei moltiplicatori SSB+CW. SWL: stazione ascoltata, rapporto, progressivo, locatore, provincia, corrispondente e rapporto d'ascolto, al massimo tre ascolti con lo stesso corrispondente. Log EDI separati per sezione (VHF, UHF; per l'SHF un solo log cronologico con la banda di ogni QSO), con le province nel file; upload sul robot ARI (contest.ari.it → Contest VHF e superiori → Altri contest) indicato dal sito www.arilucca.it, entro 5 giorni dal contest (nel 2024 erano 8). Premi ai primi tre di ogni categoria; premio speciale 144 e 432 MHz al miglior portatile da almeno 1000 m con al massimo 5 W non già tra i primi tre; classifica 'Sezioni Toscane' (somma dei soci che indicano la Sezione nel log, almeno 2 log per banda, esclusa ARI Lucca). Chat e cluster liberi con ham spirit. Nel programma: punteggio = punti totali × moltiplicatori totali, quindi corretto per un log di una sola sezione (VHF, UHF o SHF); distanza come QARTest (metodo 'ari', come gli altri contest sul robot ARI), da confermare su un log reale."
+ "notes": "Organizza ARI Lucca (contest manager Iacopo Lencioni IK5AMB, vmd2024@arilucca.it); intitolato a Francesco Vecchiacchi e, a titolo permanente, al fondatore I5MMC Rino Lencioni. Aperto a radioamatori e SWL autorizzati; la stessa stazione può partecipare a più categorie purché su bande diverse. Orari: sabato (2026: 5 dicembre) sezione VHF 144 MHz 14:00–22:00 UTC; domenica (6 dicembre) sezioni UHF 432 MHz e SHF 08:00–12:00 UTC. Modi SSB e CW nel rispetto del band plan (niente FM né digitali). Categorie: 144 MHz fisse (1E), portatili (1G), SWL; 432 MHz fisse (2E), portatili (2G), SWL; SHF 1296 MHz–2,3–5,7–10–24–47 GHz fisse (3E), portatili (3G), SWL. Portatili: fuori dal QTH della licenza, alimentazione autonoma, niente antenne/pali/tralicci già installati né strutture abitative permanenti (ammessi auto, camper, roulotte, tende); altrimenti si va tra le fisse. Scambio: RS(T) + progressivo + locatore + sigla automobilistica della provincia (gli stranieri non la passano). Un nominativo una sola volta per banda. Punti: 1 punto per km per QSO; in SHF km × coefficiente di banda (1296 ×1, 2,3 GHz ×2, 5,7 GHz ×3, 10 GHz ×4, 24 GHz ×5, 47 GHz ×6). Moltiplicatori: ogni provincia italiana e ogni paese ARRL/DXCC, contati la prima volta per ogni modo di emissione (SSB e CW separati); per una stazione italiana valgono sia la provincia sia il paese. In SHF province e paesi contano una volta per modo senza tenere conto della banda. Punteggio = somma dei km (SHF: km pesati) × somma dei moltiplicatori SSB+CW. SWL: stazione ascoltata, rapporto, progressivo, locatore, provincia, corrispondente e rapporto d'ascolto, al massimo tre ascolti con lo stesso corrispondente. Log EDI separati per sezione (VHF, UHF; per l'SHF un solo log cronologico con la banda di ogni QSO), con le province nel file; upload nella sezione dedicata del sito ufficiale www.arilucca.it entro 5 giorni dal contest (problemi di caricamento, log SWL e informazioni: vmd2024@arilucca.it); software consigliati JLog (IZ5HQB) e QARTest (IK3QAR), con un altro programma controllare che le province compaiano nel file EDI. Premi ai primi tre di ogni categoria; premio speciale 144 e 432 MHz al miglior portatile da almeno 1000 m con al massimo 5 W non già tra i primi tre; classifica 'Sezioni Toscane' (somma dei soci che indicano la Sezione nel log, almeno 2 log per banda, esclusa ARI Lucca). Chat e cluster liberi con ham spirit. Nel programma: punteggio = punti totali × moltiplicatori totali, quindi corretto per un log di una sola sezione (VHF, UHF o SHF); distanza come QARTest (metodo 'ari', come gli altri contest sul robot ARI), da confermare su un log reale. Moltiplicatori SHF, punteggio SHF e premio speciale verificati sul PDF ufficiale completo (Regolamento-VMD-2026.pdf): nella sezione SHF province e paesi contano la prima volta per modo di emissione senza tenere conto della banda, e la somma dei QRB è sostituita dai km × coefficiente di banda; il premio speciale (portatile da almeno 1000 m, max 5 W, non già tra i primi tre) vale per 144 e 432 MHz, un premio per i 2 m e uno per i 70 cm. La classifica 'Sezioni Toscane' non compare nel PDF ufficiale (viene dalla pagina web letta il 2026-12-20). SWL: nel log anche QRB, moltiplicatori e punteggio finale. Limiti non indicati: potenza (salvo il premio speciale ≤5 W), cluster/chat (solo ham spirit).",
+ "rules": {
+  "source": "Regolamento 62ª edizione Vecchiacchi Memorial Day 5–6 dicembre 2026 (ARI Lucca), https://www.arilucca.it/files/Regolamento-VMD-2026.pdf, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Vecchiacchi: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Vecchiacchi: solo SSB e CW"
+   }
+  ],
+  "categories": [
+   {
+    "id": "1E",
+    "label": "144 MHz stazioni fisse",
+    "band": "2M",
+    "maxOperatingHours": 8,
+    "notes": "Sezione VHF, sabato 14:00–22:00 UTC."
+   },
+   {
+    "id": "1G",
+    "label": "144 MHz stazioni portatili",
+    "band": "2M",
+    "maxOperatingHours": 8,
+    "notes": "Sezione VHF, sabato 14:00–22:00 UTC. Portatile: fuori dal QTH della licenza, alimentazione autonoma (batteria, generatore…), niente antenne già installate, pali o tralicci permanenti, niente strutture abitative permanenti (case, container); ammessi auto, camper, roulotte e tende. Altrimenti è classificata fissa."
+   },
+   {
+    "id": "1SWL",
+    "label": "144 MHz SWL",
+    "band": "2M",
+    "transmitter": "SWL",
+    "maxOperatingHours": 8,
+    "notes": "Il regolamento non dà un codice. SWL: nominativo ascoltato, suo rapporto, progressivo, locatore, provincia, nominativo e rapporto del corrispondente; al massimo tre ascolti con lo stesso corrispondente; data, ora GMT, banda, QRB, moltiplicatori e punteggio finale."
+   },
+   {
+    "id": "2E",
+    "label": "432 MHz stazioni fisse",
+    "band": "432",
+    "maxOperatingHours": 4,
+    "notes": "Sezione UHF, domenica 08:00–12:00 UTC."
+   },
+   {
+    "id": "2G",
+    "label": "432 MHz stazioni portatili",
+    "band": "432",
+    "maxOperatingHours": 4,
+    "notes": "Sezione UHF, domenica 08:00–12:00 UTC. Portatile: fuori dal QTH della licenza, alimentazione autonoma (batteria, generatore…), niente antenne già installate, pali o tralicci permanenti, niente strutture abitative permanenti (case, container); ammessi auto, camper, roulotte e tende. Altrimenti è classificata fissa."
+   },
+   {
+    "id": "2SWL",
+    "label": "432 MHz SWL",
+    "band": "432",
+    "transmitter": "SWL",
+    "maxOperatingHours": 4,
+    "notes": "Il regolamento non dà un codice. SWL: nominativo ascoltato, suo rapporto, progressivo, locatore, provincia, nominativo e rapporto del corrispondente; al massimo tre ascolti con lo stesso corrispondente; data, ora GMT, banda, QRB, moltiplicatori e punteggio finale."
+   },
+   {
+    "id": "3E",
+    "label": "SHF 1296 MHz–47 GHz stazioni fisse",
+    "maxOperatingHours": 4,
+    "notes": "Sezione SHF (1296 MHz, 2,3, 5,7, 10, 24, 47 GHz), domenica 08:00–12:00 UTC; un solo log cronologico con la banda di ogni QSO."
+   },
+   {
+    "id": "3G",
+    "label": "SHF 1296 MHz–47 GHz stazioni portatili",
+    "maxOperatingHours": 4,
+    "notes": "Sezione SHF, domenica 08:00–12:00 UTC; un solo log cronologico con la banda di ogni QSO. Portatile: fuori dal QTH della licenza, alimentazione autonoma (batteria, generatore…), niente antenne già installate, pali o tralicci permanenti, niente strutture abitative permanenti (case, container); ammessi auto, camper, roulotte e tende. Altrimenti è classificata fissa."
+   },
+   {
+    "id": "3SWL",
+    "label": "SHF 1296 MHz–47 GHz SWL",
+    "transmitter": "SWL",
+    "maxOperatingHours": 4,
+    "notes": "Il regolamento non dà un codice. SWL: nominativo ascoltato, suo rapporto, progressivo, locatore, provincia, nominativo e rapporto del corrispondente; al massimo tre ascolti con lo stesso corrispondente; data, ora GMT, banda, QRB, moltiplicatori e punteggio finale."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://www.arilucca.it",
+   "deadlineDays": 5,
+   "format": "edi",
+   "notes": "Upload nella sezione dedicata del sito www.arilucca.it entro 5 giorni dal contest; log EDI separati per sezione (VHF, UHF), per l'SHF un solo log in ordine cronologico con la banda di ogni QSO; le province devono comparire nel file. Problemi di caricamento e log SWL: vmd2024@arilucca.it. File con estensione .EDI; software consigliati JLog (IZ5HQB) e QARTest (IK3QAR). I soci toscani indicano la Sezione nel log (classifica Sezioni Toscane: dalla pagina web, non nel PDF)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
 }

@@ -1,0 +1,136 @@
+{
+ "id": "REFCDFTHF",
+ "name": "Championnat de France THF (Coupe du REF, parte THF)",
+ "cabrillo": "REF-CDF-THF",
+ "sponsor": "REF (Commission des concours)",
+ "rulesUrl": "https://concours.r-e-f.org/reglements/actuels/reg_cdfthf_fr_20251222.pdf",
+ "rulesVersion": "Règlement Championnat de France THF del 22 dicembre 2025 e Règles communes THF del 18 dicembre 2026 (https://concours.r-e-f.org/reglements/actuels/regles_communes_THF_fr_20261218.pdf) · verificato il 2026-12-21",
+ "when": "primo sabato di giugno 14:00 UTC – domenica 14:00 UTC (2027: 5–6 giugno)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "FR": {
+   "countries": [
+    "F",
+    "TK"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "pointFactors": [
+  {
+   "when": {
+    "my": "FR",
+    "his": "FR"
+   },
+   "factor": 4
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Terza parte della Coupe du REF (dopo HF CW e HF fonia), la gara più importante dell'anno per le stazioni francesi, aperta agli stranieri. Dal primo sabato di giugno 14:00 UTC alla domenica 14:00 UTC, da 144 MHz in su. Scambio: RS(T) + progressivo da 001 separato per ogni banda + locatore. Punti per banda: per le stazioni francesi 4 punti/km per un QSO con una stazione F o TK e 1 punto/km con una stazione straniera; per le stazioni straniere valgono solo i QSO con stazioni francesi, a 1 punto/km (nel programma: ×4 solo se entrambe le stazioni sono F/TK; il tipo FR = paesi DXCC F e TK, quindi i DOM-TOM con altro prefisso DXCC contano come esteri). Distanza con l'algoritmo IARU, 1 punto nello stesso quadratino. Classifica generale: punti di ogni banda × 1 a 144 MHz, 3 a 432 MHz, 5 a 1296 MHz, 10 a 2,3 GHz, 10 a 5,7 GHz «etc.» (coefficienti delle altre bande non scritti); totale = somma delle bande. Il programma NON applica questi coefficienti (falserebbero i punti per banda del file EDI): il punteggio mostrato è la somma dei punti di banda. Classifiche per banda e generali mono-operatore e multi-operatore con la classe di potenza A (≤20 W), B (>20 e ≤100 W), C (>100 W, anche senza potenza nel log); SWL ammessi (stesso calcolo, stessa stazione una volta per banda, la stessa stazione corrispondente al massimo 5 volte per banda a 15 minuti di distanza). Classifica dei dipartimenti per la Coupe du REF: conta una stazione attiva solo con almeno 20 QSO; premi materiali solo con almeno 20 QSO validi. Règles communes THF: stazione entro un cerchio di 500 m di raggio, la stessa stazione (fissa, mobile o portatile) una sola volta per banda; gli operatori di una multi-op non possono collegare la propria multi-op; un operatore umano deve cambiare frequenza, chiamare e registrare (niente robot); niente QSO via sonde, satelliti, ripetitori o cross-band; un solo segnale per banda; lasciare libere le frequenze di chiamata DX (es. 144,050, 144,300, 144,370 MHz). Cluster e reti DX in questo contest solo per prove di collegamento da 1,2 GHz in su; vietati autospot, scambio o conferma di dati del QSO e telefono/VoIP per sollecitare QSO. Log EDI REG1TEST separato per banda entro il primo mercoledì dopo il contest (mezzanotte ora francese) sulla pagina http://concours.r-e-f.org/tools/upload/thf.php. In caso di parità: (punti × bande usate) / QSO validi.",
+ "rules": {
+  "source": "REF, Championnat de France THF (22-12-2025) https://concours.r-e-f.org/reglements/actuels/reg_cdfthf_fr_20251222.pdf e Règles communes THF (18-12-2026) https://concours.r-e-f.org/reglements/actuels/regles_communes_THF_fr_20261218.pdf, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!FR",
+     "his": "!FR"
+    },
+    "reason": "Championnat de France THF: per le stazioni straniere valgono solo i QSO con stazioni francesi (F, TK)"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Championnat de France THF: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "MONO",
+    "label": "Mono-operatore (classe A, B o C)",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore svolge tutte le funzioni di operazione e registrazione dei QSO per tutto il contest. Classe di potenza dalla potenza dichiarata nel log: A ≤20 W, B >20 e ≤100 W, C >100 W (C anche se la potenza manca). Il regolamento non indica il codice PSect da usare nel file EDI."
+   },
+   {
+    "id": "MULTI",
+    "label": "Multi-operatore (classe A, B o C)",
+    "operator": "MULTI-OP",
+    "notes": "Ogni stazione che non risponde alla definizione di mono-operatore. Classe di potenza A ≤20 W, B >20 e ≤100 W, C >100 W. Il regolamento non indica il codice PSect da usare nel file EDI."
+   },
+   {
+    "id": "SWL",
+    "label": "Ascoltatori (SWL)",
+    "transmitter": "SWL",
+    "notes": "Stazione ascoltata una volta per banda; annotare il corrispondente (al massimo 5 volte per banda a 15 minuti di distanza), il rapporto che si passerebbe e quello passato dalla stazione ascoltata."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "http://concours.r-e-f.org/tools/upload/thf.php",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Un file EDI REG1TEST per banda, entro il primo mercoledì dopo il contest a mezzanotte (ora legale francese), sulla pagina di caricamento del REF; nessun altro formato o modo di invio è ammesso; le righe dei QSO non vanno corrette dopo il contest con dati esterni. Indicare la potenza (classe A/B/C)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

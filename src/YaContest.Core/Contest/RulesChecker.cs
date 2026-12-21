@@ -22,6 +22,8 @@ public static class RulesChecker
                 if (words.Contains(f.ToUpperInvariant())) n += 2; else n -= 1;
             }
             if (words.Contains(c.Id.ToUpperInvariant())) n += 5;
+            // sezioni con spazi nel nome (robot HRS: «Single 144 HP»): conta la stringa intera
+            else if (c.Id.Contains(' ') && (" " + cabrilloCategory.ToUpperInvariant() + " ").Contains(" " + c.Id.ToUpperInvariant() + " ")) n += 5;
             return n;
         }
         var best = cats.OrderByDescending(Score).First();

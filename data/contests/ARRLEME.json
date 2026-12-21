@@ -5,7 +5,7 @@
  "sponsor": "ARRL",
  "rulesUrl": "https://contests.arrl.org/ContestRules/EME-Rules.pdf",
  "rulesVersion": "v2.0 · verificato sul regolamento ufficiale il 2026-12-19",
- "when": "4 weekend: 2,3 GHz+ fine agosto e fine settembre; 50–1296 MHz ottobre e novembre",
+ "when": "4 weekend, date fissate ogni anno dall'ARRL: 2027 2,3 GHz e oltre 28–29 agosto e 25–26 settembre, 50–1296 MHz 23–24 ottobre e un weekend di novembre da annunciare (2026: 8–9 agosto, 5–6 settembre, 31 ottobre–1 novembre, 28–29 novembre)",
  "modes": [
   "CW",
   "SSB",

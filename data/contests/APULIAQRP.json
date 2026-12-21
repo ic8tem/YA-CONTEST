@@ -1,11 +1,11 @@
 {
  "id": "APULIAQRP",
- "name": "Apulia VHF QRP Test 144 MHz",
+ "name": "Apulia VHF QRP Test 144 MHz (Memorial Sergio Mezzina)",
  "cabrillo": "APULIA-QRP",
  "sponsor": "ARI Molfetta / I QRP Club",
- "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8767-30d-apulia-vhf-qrp-test-2026.html",
- "rulesVersion": "30° Apulia VHF QRP Test 2026 · verificato il 2026-12-21; regolamento 2027 (18 luglio 2027) non ancora pubblicato",
- "when": "una domenica di luglio, 07:00–13:00 UTC (2026: 19 luglio; calendario ARI 2027: 18 luglio)",
+ "rulesUrl": "http://www.arimontebelluna.it/pdf/APULIA-2027.pdf",
+ "rulesVersion": "31° Apulia VHF QRP Test 2027 · verificato il 2026-12-21",
+ "when": "una domenica di luglio, 07:00–13:00 UTC (2027: 18 luglio)",
  "modes": [
   "SSB",
   "CW"
@@ -64,9 +64,9 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "1 punto/km; i QSO con soci dell'I QRP Club (che passano il numero di socio dopo il locatore) valgono QRB × 2, anche con nominativi di sezione/speciali (IQ, IB, II, IO, IP, IY) se un operatore socio si identifica col numero. Se sono socio, il mio numero va aggiunto a mano allo scambio inviato. Ripetizione della stessa stazione in SSB e CW: non indicato (qui una volta sola); log unico SSB e CW. Non sono accettati log con tutti i rapporti 59/599: passare rapporti reali. Fuori dal QTH di licenza dichiarare la call area (I8ZZZ/4), non se si resta nella propria. Per il resto valgono le norme dei Trofei ARI. Distanza come QARTest (metodo 'ari'), da confermare.",
+ "notes": "1 punto/km; le stazioni QRO (cat. 04) possono contare solo i QSO con stazioni QRP; i QSO con soci dell'I QRP Club (che passano il numero di socio dopo il locatore) valgono QRB × 2, anche con nominativi di sezione/speciali (IQ, IB, II, IO, IP, IY) se un operatore socio si identifica col numero. Se sono socio, il mio numero va aggiunto a mano allo scambio inviato. Ripetizione della stessa stazione in SSB e CW: non indicato (qui una volta sola); log unico SSB e CW. Non sono accettati log con tutti i rapporti 59/599: passare rapporti reali. Fuori dal QTH di licenza dichiarare la call area (I8ZZZ/4), non se si resta nella propria. Per il resto valgono le norme dei Trofei ARI. Distanza come QARTest (metodo 'ari'), da confermare.",
  "rules": {
-  "source": "Regolamento 30° Apulia VHF QRP Test 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8767-30d-apulia-vhf-qrp-test-2026.html, verificato il 2026-12-21",
+  "source": "Regolamento 31° Apulia VHF QRP Test 2027, http://www.arimontebelluna.it/pdf/APULIA-2027.pdf, verificato il 2026-12-21",
   "forbidden": [
    {
     "when": {
@@ -113,18 +113,17 @@
    },
    {
     "id": "04",
-    "label": "Club di Sezione (IQ) fino a 5 W",
+    "label": "Singolo o multi operatore QRO (potenza da licenza)",
     "band": "2M",
-    "power": "QRP",
-    "powerMaxW": 5
+    "power": "HIGH"
    }
   ],
   "submission": {
    "method": "robot",
-   "address": "Log Contest Robot sul sito della Sezione ARI di Molfetta",
+   "address": "https://contest.ari.it/user_elenco_contest.php (Log Contest Robot ARI)",
    "deadlineDays": 8,
    "format": "edi",
-   "notes": "Unico log SSB e CW in EDI, nome file categoria_nominativo.edi (es. 02_IK7HIN.edi), entro 8 giorni (secondo lunedì dopo la gara). Informazioni: apuliavhfqrptest(at)virgilio.it."
+   "notes": "Unico log SSB e CW in EDI, nome file categoria_nominativo.edi (es. 02_IK7HIN.edi), entro 8 giorni (secondo lunedì dopo la gara), tramite il Log Contest Robot sul sito ARI nazionale. Classifiche per categoria più 3 classifiche miglior DX per le categorie QRP."
   },
   "checks": {
    "serialIncreasing": true

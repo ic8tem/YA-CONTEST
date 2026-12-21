@@ -1,0 +1,131 @@
+{
+ "id": "HRS9ACWVHF",
+ "name": "9A CW VHF Contest (HRS) 144 MHz",
+ "cabrillo": "9A-CW-VHF",
+ "sponsor": "HRS (Hrvatski radioamaterski savez)",
+ "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-cw-vhf-contest",
+ "rulesVersion": "«Pravila natjecanja 9A CW VHF Contest», pagina su hrvhf.net (in vigore per il 2027), sezioni del robot UKV HRS (edizione 2026), calendario UKV HRS 2027 · verificato il 2026-12-21",
+ "when": "primo weekend completo di novembre, sabato 14:00 – domenica 14:00 UTC (stesse ore del Marconi Memorial VHF Contest). 2027: 6–7 novembre",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza HRS (direttore 9A2KK). Si svolge in contemporanea con il Marconi Memorial VHF Contest (ARI, definizione MARCONIVHF): stesso log, caricato sul robot UKV HRS che gestisce entrambi. Il regolamento ammette le stazioni licenziate croate (il robot classifica anche le straniere). Solo CW (A1A); EME, meteor scatter e satellite non valgono. Un solo QSO con la stessa stazione in tutto il contest, fissa, portatile o mobile che sia; i doppi vanno segnati e non danno punti. Scambio: RST, progressivo da 001 per tutto il contest, locatore WW. Punti: 1 km = 1 punto (metodo IARU); il punteggio dichiarato va in testa al log. DX cluster e reti simili (ON4KST) ammessi; self-spot permesso alla prima chiamata CQ su una nuova frequenza e poi al massimo una volta ogni 10 minuti. Categorie: A singolo operatore alta potenza, B singolo operatore bassa potenza (fino a 100 W), C multi operatore alta potenza, D multi operatore bassa potenza, E 6 ore 144 MHz (uno o più operatori, al massimo due blocchi con pausa di oltre 2 ore); sul robot si chiamano SO, SO-LP, MO, MO-LP e 6H. Qualsiasi aiuto fa passare a multi operatore; i nominativi di club solo multi operatore. Log EDI con i dati standard e foglio riassuntivo con la dichiarazione di rispetto del regolamento e dell'ham spirit; invio sul robot UKV (www.hrvhf.net → Contest → Upload EDI; in via eccezionale per e-mail all'amministratore) entro il primo mercoledì dopo il contest alle 23:59 UTC. Ogni violazione del regolamento o del band plan IARU R1 comporta la squalifica; un nominativo, rapporto o progressivo ricevuto errato fa perdere i punti a entrambe le stazioni. Premi: coppa e diploma alle prime tre stazioni 9A di ognuna delle cinque categorie; diploma stampabile dal robot per chi invia il log.",
+ "rules": {
+  "source": "9A CW VHF Contest, https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-cw-vhf-contest (letto con Chromium), sezioni del robot https://www.hamradio.hr/vhfrobot/index.php?What=p&CID=2026-11-07, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "PH",
+      "DIG"
+     ]
+    },
+    "reason": "9A CW VHF: ammessa solo la telegrafia (CW, A1A)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "A – Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "SO-LP",
+    "label": "B – Singolo operatore bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Potenza d'uscita fino a 100 W. Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "MO",
+    "label": "C – Multi operatore alta potenza",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "MO-LP",
+    "label": "D – Multi operatore bassa potenza",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "band": "2M",
+    "mode": "CW",
+    "notes": "Potenza d'uscita fino a 100 W. Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "6H",
+    "label": "E – 6 ore 144 MHz",
+    "band": "2M",
+    "mode": "CW",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 121,
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "EDI con i dati standard e il foglio riassuntivo con la dichiarazione; entro il primo mercoledì dopo il contest alle 23:59 UTC sul robot UKV HRS (in via eccezionale per e-mail all'amministratore del robot)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

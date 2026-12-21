@@ -58,4 +58,11 @@ public class RulesCheckerTests
         Assert.Equal("SO-CW-LP", RulesChecker.MatchCategory(def, "SINGLE-OP ALL LOW CW")?.Id);
         Assert.Equal("MOST", RulesChecker.MatchCategory(def, "MULTI-OP ONE HIGH MIXED")?.Id);
     }
+
+    [Fact]
+    public void Sezione_con_spazi_nel_nome()
+    {
+        var def = new ContestDefinition { Id = "T", Rules = new ContestRules { Categories = { new CategoryRule { Id = "Single 144 HP", Label = "a" }, new CategoryRule { Id = "Multi 144 HP", Label = "b" } } } };
+        Assert.Equal("Multi 144 HP", RulesChecker.MatchCategory(def, "Multi 144 HP SINGLE-OP")!.Id);
+    }
 }

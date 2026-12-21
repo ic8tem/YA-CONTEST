@@ -1,0 +1,239 @@
+{
+ "id": "HRS9AMW",
+ "name": "9A Microwave Contest (HRS) 1,3 GHz e oltre",
+ "cabrillo": "9A-MICROWAVE",
+ "sponsor": "HRS (Hrvatski radioamaterski savez)",
+ "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-microwave-contest",
+ "rulesVersion": "«Pravila natjecanja 9A Microwave Contest», pagina su hrvhf.net (in vigore per il 2027), sezioni del robot UKV HRS (edizione 2026), calendario UKV HRS 2027 · verificato il 2026-12-21",
+ "when": "primo weekend completo di giugno, da sabato 14:00 UTC a domenica 13:59 UTC. 2027: 5–6 giugno",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "13cm": 5,
+   "9cm": 10,
+   "6cm": 20,
+   "3cm": 30,
+   "1.2cm": 50,
+   "6mm": 100,
+   "4mm": 200,
+   "2.5mm": 500,
+   "2mm": 500,
+   "1.2mm": 500
+  }
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza HRS (direttore 9A4EK). Possono partecipare tutte le stazioni licenziate della Regione 1 IARU, nei limiti della propria licenza; in classifica entrano solo le stazioni croate. Un solo trasmettitore e una sola frequenza per banda; band plan IARU R1; tutta l'attrezzatura nello stesso locatore ed entro 500 m per tutto il contest. I gruppi usano un solo nominativo su tutte le bande (vietato ai membri usarne altri) e stanno in multi operatore. Categorie per banda (singolo = 1, multi = 2) con coefficiente: A 1296 MHz ×1, B 2,3 GHz ×5, C 3,4 GHz ×10, D 5,7 GHz ×20, E 10 GHz ×30, F 24 GHz ×50, G 47 GHz ×100, H 74 GHz ×200, I 122/135/245 GHz e laser 477 THz ×500. Classifica generale (singolo e multi) automatica: somma di km × coefficiente di tutte le bande; si partecipa in una o più bande ma sempre nella stessa categoria. Scambio: nominativo, RST, progressivo da 001 separato per banda, locatore a 6 caratteri (in categoria I anche a 10, ma la distanza si calcola sui 6 caratteri); QSO incompleti o errati vengono cancellati. Un QSO per banda con la stessa stazione qualunque sia il modo; i doppi vanno segnati e non danno punti; cross-band non valido. Modi SSB, CW e FM; potenza secondo la licenza. Distanza = 111,2 × arccos(sin Bm·sin Bn + cos Bm·cos Bn·cos(Lm−Ln)) (metodo IARU); punti = km × coefficiente della banda. DX cluster e reti simili (ON4KST) ammessi; self-spot permesso alla prima chiamata CQ su una nuova frequenza e poi al massimo una volta ogni 10 minuti. Log solo EDI, uno per banda, più il foglio riassuntivo per banda e quello generale (con l'e-mail per i risultati); ora in UTC; i log vengono girati alle altre associazioni per il cross-check. Invio sul robot UKV (www.hrvhf.net → Contest → Upload EDI; in via eccezionale per e-mail all'amministratore) entro il primo mercoledì dopo il contest alle 23:59 UTC. Risultati dichiarati entro 3 giorni; reclami scritti entro 8 giorni dai risultati non ufficiali; definitivi dopo 15 giorni senza reclami. Squalifica per comportamenti contrari all'ham spirit e alle regole IARU R1 (QSO inventati, cambio di località, nominativo errato fuori sede, doppi conteggiati…); servono almeno 3 segnalazioni scritte. Il laser (477 THz) e la banda dei 135 GHz non hanno una banda nel programma. Premi: targa e medaglie ai primi tre della generale, diplomi ai primi dieci della generale e ai primi tre di ogni banda.",
+ "rules": {
+  "source": "9A Microwave Contest, https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-microwave-contest (letto con Chromium), sezioni del robot https://www.hamradio.hr/vhfrobot/index.php?What=p&CID=2026-06-06, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "9A Microwave: ammessi solo SSB, CW e FM"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "9A Microwave: ammessi solo SSB, CW e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A1",
+    "label": "1296 MHz singolo operatore (coefficiente 1)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "1.2G"
+   },
+   {
+    "id": "A2",
+    "label": "1296 MHz multi operatore (coefficiente 1)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "1.2G"
+   },
+   {
+    "id": "B1",
+    "label": "2,3 GHz singolo operatore (coefficiente 5)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "2.3G"
+   },
+   {
+    "id": "B2",
+    "label": "2,3 GHz multi operatore (coefficiente 5)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "2.3G"
+   },
+   {
+    "id": "C1",
+    "label": "3,4 GHz singolo operatore (coefficiente 10)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "3.4G"
+   },
+   {
+    "id": "C2",
+    "label": "3,4 GHz multi operatore (coefficiente 10)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "3.4G"
+   },
+   {
+    "id": "D1",
+    "label": "5,7 GHz singolo operatore (coefficiente 20)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "5.7G"
+   },
+   {
+    "id": "D2",
+    "label": "5,7 GHz multi operatore (coefficiente 20)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "5.7G"
+   },
+   {
+    "id": "E1",
+    "label": "10 GHz singolo operatore (coefficiente 30)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "10G"
+   },
+   {
+    "id": "E2",
+    "label": "10 GHz multi operatore (coefficiente 30)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "10G"
+   },
+   {
+    "id": "F1",
+    "label": "24 GHz singolo operatore (coefficiente 50)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "24G"
+   },
+   {
+    "id": "F2",
+    "label": "24 GHz multi operatore (coefficiente 50)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "24G"
+   },
+   {
+    "id": "G1",
+    "label": "47 GHz singolo operatore (coefficiente 100)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "47G"
+   },
+   {
+    "id": "G2",
+    "label": "47 GHz multi operatore (coefficiente 100)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "47G"
+   },
+   {
+    "id": "H1",
+    "label": "74 GHz singolo operatore (coefficiente 200)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "75G"
+   },
+   {
+    "id": "H2",
+    "label": "74 GHz multi operatore (coefficiente 200)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi).",
+    "band": "75G"
+   },
+   {
+    "id": "I1",
+    "label": "122, 135, 245 GHz e laser 477 THz singolo operatore (coefficiente 500)",
+    "operator": "SINGLE-OP",
+    "notes": "Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi). Nel programma: 2.5mm (122 GHz), 2mm e 1.2mm; per la categoria I si può usare il locatore a 10 caratteri, ma la distanza si calcola sui 6."
+   },
+   {
+    "id": "I2",
+    "label": "122, 135, 245 GHz e laser 477 THz multi operatore (coefficiente 500)",
+    "operator": "MULTI-OP",
+    "notes": "Comprende i gruppi di più persone che usano un solo nominativo. Si può partecipare in più sottocategorie (bande) ma sempre nella stessa categoria (singolo o multi). Nel programma: 2.5mm (122 GHz), 2mm e 1.2mm; per la categoria I si può usare il locatore a 10 caratteri, ma la distanza si calcola sui 6."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Solo EDI (non valgono log scritti a mano o altri formati), uno per banda, con fogli riassuntivi per banda e generale; entro il primo mercoledì dopo il contest alle 23:59 UTC sul robot UKV HRS (in via eccezionale per e-mail all'amministratore del robot)."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

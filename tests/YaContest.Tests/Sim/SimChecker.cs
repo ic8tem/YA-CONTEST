@@ -155,7 +155,8 @@ public static class SimChecker
         if (sc.Score < 0) res.P("SCORE-NEG", $"{sc.Score}");
         var valid = log.Qsos.Where(q => !q.IsDupe).ToList();
         foreach (var q in valid.Where(q => q.Points < 0).Take(2)) res.P("PTS-NEG", Fmt(q) + $" = {q.Points}");
-        int maxPts = def.Distance != null ? 60000 : 200;
+        // Con i fattori di banda (es. ×100 sulle mm) i QSO lunghi del simulatore superano di molto 60000.
+        int maxPts = def.Distance != null ? (int)Math.Max(60000, 3000 * def.Distance.BandFactor.Values.DefaultIfEmpty(1).Max()) : 200;
         foreach (var q in valid.Where(q => q.Points > maxPts).Take(2)) res.P("PTS-RANGE", Fmt(q) + $" = {q.Points}");
         if (!zeroOk && valid.Count > 0 && valid.Count(q => q.Points > 0) == 0)
             res.P("PTS-FEW", $"solo {valid.Count(q => q.Points > 0)} QSO su {valid.Count} con punti > 0");
@@ -308,7 +309,9 @@ public static class SimChecker
             var why = new List<string>();
             if (!string.Equals(a.Call, b.Call, StringComparison.OrdinalIgnoreCase)) why.Add($"call {b.Call}");
             if (a.Band != b.Band) why.Add($"banda {b.Band}");
-            if (SimGenerator.ModeGroup(a.Mode) != SimGenerator.ModeGroup(b.Mode) || (a.Mode is Mode.RTTY) != (b.Mode is Mode.RTTY)) why.Add($"modo {b.Mode}");
+            // contest che scrivono DG per tutti i digitali (ARRL VHF): il Cabrillo non distingue più RTTY, che torna DIGI
+            bool dgOnly = def.CabrilloModes.TryGetValue("RTTY", out var rc) && rc == "DG";
+            if (SimGenerator.ModeGroup(a.Mode) != SimGenerator.ModeGroup(b.Mode) || (!dgOnly && (a.Mode is Mode.RTTY) != (b.Mode is Mode.RTTY))) why.Add($"modo {b.Mode}");
             if (a.TimeUtc.ToString("yyyyMMddHHmm") != b.TimeUtc.ToString("yyyyMMddHHmm")) why.Add($"ora {b.TimeUtc:HHmm}");
             var expS = Pad(sent(a), ns); var expR = Pad(rcvd(a), nr);
             if (o.PointsColumn) expR.Add(a.Points.ToString("000"));

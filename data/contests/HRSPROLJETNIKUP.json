@@ -1,0 +1,267 @@
+{
+ "id": "HRSPROLJETNIKUP",
+ "name": "Hrvatski proljetni UKV kup (HRS) – Coppa primaverile croata VHF/UHF/SHF",
+ "cabrillo": "9A-PROLJETNIKUP",
+ "sponsor": "HRS (Hrvatski radioamaterski savez)",
+ "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/hrvatski-proljetni-ukv-kup",
+ "rulesVersion": "Pagina regolamento «Hrvatski proljetni UKV kup» su hrvhf.net (in vigore per il 2027) + «Opća pravila 24 satnih UKV natjecanja» HRS, sezioni del robot UKV HRS (2026), calendario UKV HRS 2027 · verificato il 2026-12-21",
+ "when": "primo weekend completo di maggio, da sabato 14:00 UTC a domenica 14:00 UTC (24 ore). 2027: 1–2 maggio",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "70cm": 5,
+   "23cm": 10,
+   "13cm": 20,
+   "9cm": 30,
+   "6cm": 30,
+   "3cm": 30,
+   "1.2cm": 100,
+   "6mm": 100,
+   "4mm": 100,
+   "2.5mm": 100,
+   "2mm": 100,
+   "1.2mm": 100
+  }
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza HRS, commissione UKV. Direttore del contest 9A3TN. Valgono le regole generali HRS per i contest UKV di 24 ore. Partecipazione libera; nella classifica ufficiale entrano solo le stazioni che operano dal territorio croato. Bande: 144 MHz, 432 MHz, 1,3 – 2,3 – 3,4 – 5,6 – 10 GHz e 24 GHz e oltre (classifiche A–H per banda); 50 e 70 MHz non previsti. Categorie: singolo operatore e multi operatore, ognuna in alta e bassa potenza (≤100 W, solo a 144 e 432 MHz), più la categoria 6 ore (144 e 432 MHz, uno o più operatori, al massimo due blocchi con pausa di oltre 2 ore, esclusa dalla generale). Scambio (regole generali): RS(T), progressivo da 001 separato per banda, locatore a 6 caratteri; Modi: il regolamento chiede solo il rispetto del band plan, non elenca i modi (nessun divieto esplicito del digitale): nel programma CW, SSB e FM. Punti: 1 km = 1 punto; da 432 MHz in su i km si moltiplicano per il coefficiente della banda (432 ×5, 1296 ×10, 2,3 GHz ×20, 3,4 ×30, 5,6 ×30, 10 ×30, 24 GHz e oltre ×100), come mostra anche il robot per ogni sezione; la classifica generale somma i punti di due o più bande. Distanza col metodo IARU (centri dei locatori, 111,2 km/grado). DX cluster e reti simili (ON4KST) ammessi; self-spot permesso alla prima chiamata CQ su una nuova frequenza e poi al massimo una volta ogni 10 minuti. Log EDI, uno per banda, con testata completa (nome o club, nominativo, indirizzo della licenza, località e locatore, quota, categoria, operatori e aiutanti, ODX con locatore e QRB, apparati, numero QSO, punti, commento) e per ogni QSO data, ora UTC, nominativo, modo, rapporti e progressivi, locatore, QRB; caricamento sul robot UKV (www.hrvhf.net → Contest → Upload EDI; in via eccezionale per e-mail all'amministratore del robot) entro il primo mercoledì dopo il contest alle 23:59 UTC. Le sezioni del robot si chiamano «Single 144 HP», «Multi 432 LP», «Single 1,3», «Single 2,4» (= 2,3 GHz), «Single 24UP», «6H 144» ecc.: sono gli id delle categorie qui sotto. Premi: targa ai vincitori di ogni categoria per banda (con almeno due stazioni), coppa/targa e medaglie ai primi tre della generale, targa alla migliore YL. I punti della generale contano anche per il «Hrvatski UKV Super Kup» (somma dei tre kup: invernale, primaverile ed estivo). Regole generali HRS («Opća pravila 24 satnih UKV natjecanja», https://www.hrvhf.net/index.php/pravila-ukv-natjecanja): in controllo si annullano i doppi, i QSO con nominativo errato (/P, /M, /QRP non contano), i NIL, i QSO con progressivo, rapporto o locatore ricevuti errati; non si può cambiare località durante la gara; /P facoltativo (il robot lo ignora); numero di RX/TX libero ma un solo segnale per banda alla volta, tutti entro 500 m con lo stesso locatore; i nominativi di club solo multi operatore; le stazioni che operano dal territorio croato si classificano come croate. Prove audio/video valide solo se consegnate prima della scadenza dei log. Bassa potenza: fino a 100 W e un solo sistema d'antenna (direttivo o omnidirezionale). Reclami ai risultati non ufficiali entro 7 giorni; ricorso al Comitato esecutivo HRS.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/hrvatski-proljetni-ukv-kup e https://www.hrvhf.net/index.php/pravila-ukv-natjecanja (lette con Chromium), sezioni del robot https://www.hamradio.hr/vhfrobot/index.php (edizione 2026), verificato il 2026-12-21",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "Single 144 HP",
+    "label": "144 MHz singolo operatore alta potenza",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 144 LP",
+    "label": "144 MHz singolo operatore bassa potenza",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza d'uscita fino a 100 W. Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 432 HP",
+    "label": "432 MHz singolo operatore alta potenza",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 432 LP",
+    "label": "432 MHz singolo operatore bassa potenza",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza d'uscita fino a 100 W. Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 1,3",
+    "label": "1,3 GHz singolo operatore",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 2,4",
+    "label": "2,3 GHz singolo operatore",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 3,4",
+    "label": "3,4 GHz singolo operatore",
+    "band": "3.4G",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 5,6",
+    "label": "5,6 GHz singolo operatore",
+    "band": "5.7G",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 10",
+    "label": "10 GHz singolo operatore",
+    "band": "10G",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori."
+   },
+   {
+    "id": "Single 24UP",
+    "label": "24 GHz e oltre singolo operatore",
+    "operator": "SINGLE-OP",
+    "notes": "Un solo operatore: qualsiasi aiuto (stazione, rotazione antenne, log…) fa passare a più operatori. Raggruppa tutte le bande da 24 GHz in su."
+   },
+   {
+    "id": "Multi 144 HP",
+    "label": "144 MHz multi operatore alta potenza",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 144 LP",
+    "label": "144 MHz multi operatore bassa potenza",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza d'uscita fino a 100 W. Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 432 HP",
+    "label": "432 MHz multi operatore alta potenza",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "power": "HIGH",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 432 LP",
+    "label": "432 MHz multi operatore bassa potenza",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Potenza d'uscita fino a 100 W. Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 1,3",
+    "label": "1,3 GHz multi operatore",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 2,4",
+    "label": "2,3 GHz multi operatore",
+    "band": "2.3G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 3,4",
+    "label": "3,4 GHz multi operatore",
+    "band": "3.4G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 5,6",
+    "label": "5,6 GHz multi operatore",
+    "band": "5.7G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 10",
+    "label": "10 GHz multi operatore",
+    "band": "10G",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori."
+   },
+   {
+    "id": "Multi 24UP",
+    "label": "24 GHz e oltre multi operatore",
+    "operator": "MULTI-OP",
+    "notes": "Comprende tutti i nominativi di club, qualunque sia il numero di operatori. Raggruppa tutte le bande da 24 GHz in su."
+   },
+   {
+    "id": "6H 144",
+    "label": "6 ore 144 MHz",
+    "band": "2M",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 121,
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore. Esclusa dalla classifica generale."
+   },
+   {
+    "id": "6H 432",
+    "label": "6 ore 432 MHz",
+    "band": "432",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 121,
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore. Esclusa dalla classifica generale."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Robot UKV HRS (www.hrvhf.net → Contest → Upload EDI), un EDI per banda (NOMINATIVO.EDI, max 80 KB), entro il primo mercoledì dopo il contest alle 23:59 UTC; controllare sul robot PSect (categoria) e PBand prima di confermare. In via eccezionale EDI per e-mail all'amministratore del robot."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

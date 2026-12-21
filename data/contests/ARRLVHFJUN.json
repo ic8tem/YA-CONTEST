@@ -4,14 +4,17 @@
  "cabrillo": "ARRL-VHF-JUN",
  "sponsor": "ARRL",
  "rulesUrl": "https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf",
- "rulesVersion": "v1.2 · verificato sul regolamento ufficiale il 2026-12-20",
- "when": "secondo weekend completo di giugno, sab 18:00 – lun 02:59 UTC",
+ "rulesVersion": "ARRL Jan-Jun-Sep VHF Contest Rules v1.2, verificato il 2026-12-21 sul PDF fornito dall'operatore",
+ "when": "secondo weekend completo di giugno (2027: 12–14 giugno, da contests.arrl.org/calendar.php; il calendario PDF riporta per errore 13–15, che sono le date 2026), sab 18:00 – lun 02:59 UTC (33 h, nessun limite di attività)",
  "modes": [
   "CW",
   "SSB",
   "FM",
+  "AM",
   "FT8",
   "FT4",
+  "RTTY",
+  "PSK",
   "DIGI"
  ],
  "bands": [
@@ -26,14 +29,36 @@
   "6cm",
   "3cm",
   "1.2cm",
-  "6mm"
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
  ],
  "dupe": "band",
  "stationTypes": {
   "W/VE": {
    "countries": [
     "K",
-    "VE"
+    "VE",
+    "KL",
+    "KH0",
+    "KH1",
+    "KH2",
+    "KH3",
+    "KH4",
+    "KH5",
+    "KH6",
+    "KH7K",
+    "KH8",
+    "KH8/s",
+    "KH9",
+    "KP1",
+    "KP2",
+    "KP4",
+    "KP5",
+    "CY9",
+    "CY0"
    ]
   },
   "ROVER": {
@@ -62,6 +87,12 @@
   ]
  },
  "points": [
+  {
+   "when": {
+    "his": "AM"
+   },
+   "points": 0
+  },
   {
    "when": {
     "my": "!W/VE",
@@ -110,7 +141,8 @@
    "per": "band",
    "label": "Quadrati",
    "when": {
-    "my": "W/VE"
+    "my": "W/VE",
+    "his": "!AM"
    }
   },
   {
@@ -120,22 +152,22 @@
    "label": "Quadrati",
    "when": {
     "my": "!W/VE",
-    "his": "W/VE"
+    "his": "W/VE&!AM"
    }
   }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Le stazioni W/VE collegano tutti; le stazioni DX (es. Italia, ma anche KL7/KH6) solo stazioni W/VE: un QSO DX–DX vale 0. Qualsiasi banda da 50 MHz in su e qualsiasi modo; scambio: quadrato a 4 caratteri (rapporto facoltativo). Punti: 50 e 144 MHz 1, 222 e 432 MHz 2, 902 e 1296 MHz 3, da 2,3 GHz in su 4. Moltiplicatori = quadrati diversi per banda; punteggio = punti × moltiplicatori. Rover (/R): si possono ricollegare da ogni quadrato in cui si spostano (il programma li segna doppi: tienili, valgono), e il rover aggiunge al totale 1 moltiplicatore per ogni quadrato da cui ha trasmesso (da aggiungere a mano). Bande sopra 47 GHz non gestite. Cabrillo su contest-log-submission.arrl.org entro 10 giorni. Nome Cabrillo ARRL-VHF-JUN: convenzione dei programmi, non indicata nel regolamento.",
+ "notes": "ARRL giugno VHF. Le stazioni W/VE collegano tutti; le stazioni DX (es. Italia) solo stazioni W/VE: un QSO DX–DX vale 0. Per la pagina ARRL del contest KH0–KH9, KL7, KP1–KP5, CY9 e CY0 contano come W/VE e si possono collegare dalle stazioni DX. Qualsiasi banda da 50 MHz in su e qualsiasi modo (niente QSO cross-band, niente ripetitori/gateway); scambio: quadrato a 4 caratteri (rapporto facoltativo). Punti: 50 e 144 MHz 1, 222 e 432 MHz 2, 902 e 1296 MHz 3, da 2,3 GHz in su 4. Moltiplicatori = quadrati diversi per banda; punteggio = punti × moltiplicatori. Ogni stazione si collega una volta per banda da ciascun quadrato. Rover (/R in CW e digitale, «rover» in fonia): si ricollegano da ogni quadrato in cui si spostano (il programma lo sa: il quadrato del rover entra nella chiave dei doppi). Se il rover sei TU: al cambio di quadrato aggiorna il locatore; i QSO ripetuti con le stesse stazioni dal nuovo quadrato il programma li segna doppi: tienili, valgono; e al punteggio va aggiunto 1 moltiplicatore per ogni quadrato da cui hai completato almeno un QSO (da aggiungere a mano). I QSO con stazioni aeronautiche mobili (/AM) non valgono. Multi-operatore: niente QSO con i propri operatori sotto 2,3 GHz. Rover classico/limitato: max 100 QSO con uno stesso altro rover. Vietato chiamare CQ alternato su due frequenze della stessa banda e modo; un solo segnale per banda (niente multi-stream FT8 DXpedition). Spotting e chat permessi a tutte le categorie per annunciarsi, trovare stazioni e puntare le antenne, ma non per completare un QSO già iniziato. 50 MHz: 50,110 è la frequenza di chiamata DX in SSB (le W/VE vi rispondono solo); W/VE chiamano CQ DX 50,100–50,125; CW 50,080–50,100; FT8 50,313, FT4 50,318. Una stazione su un confine tra quadrati ne dichiara uno solo; per cambiarlo deve spostarsi di almeno 100 m. Sopra 300 GHz (luce) non gestito dal programma. Log Cabrillo (modi CW, PH, FM, DG) solo online su contest-log-submission.arrl.org entro 10 giorni dalla fine; dal 30 settembre 2026 non si accettano più log cartacei. Nel Cabrillo le stazioni fuori USA/Canada scrivono LOCATION: DX. Nome Cabrillo ARRL-VHF-JUN (dagli esempi Cabrillo della pagina ARRL).",
  "rules": {
-  "source": "ARRL January, June, and September VHF Contest Rules v1.2 (Entry Categories for VHF+ v1.03, Rules for Entry v1.06), https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf, verificato il 2026-12-20",
+  "source": "ARRL January, June, and September VHF Contest Rules v1.2 (Entry Categories for VHF+ v1.03, Rules for Entry v1.06, Log Submission Rules v1.01, Definitions and Glossary v1.06), PDF fornito dall'operatore (https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf); pagine www.arrl.org/june-vhf e contests.arrl.org/calendar.php aperte il 2026-12-21; verificato il 2026-12-21",
   "forbidden": [
    {
     "when": {
      "my": "!W/VE",
      "his": "!W/VE"
     },
-    "reason": "ARRL VHF: le stazioni DX possono collegare solo stazioni W/VE"
+    "reason": "ARRL VHF: le stazioni DX possono collegare solo stazioni W/VE (KH0–9, KL7, KP1–5, CY9, CY0 compresi)"
    },
    {
     "when": {
@@ -155,68 +187,73 @@
     "power": "LOW",
     "band": "ALL",
     "powerMaxW": 200,
-    "notes": "200 W PEP su 50 e 144 MHz, 100 W su 222 e 432 MHz, 50 W da 902 MHz in su. Analogico solo CW/SSB/FM o tutti i modi (sottocategorie All Mode e Analog Only)."
+    "notes": "200 W PEP su 50 e 144 MHz, 100 W su 222 e 432 MHz, 50 W da 902 MHz in su. Tutte le bande. Sottocategorie All Mode e Analog Only (solo CW/SSB/AM/FM): si sceglie all'invio del log."
    },
    {
     "id": "SOHP",
-    "label": "Singolo operatore alta potenza (1500 W PEP)",
+    "label": "Singolo operatore alta potenza",
     "operator": "SINGLE-OP",
     "power": "HIGH",
     "band": "ALL",
     "powerMaxW": 1500,
-    "notes": "Analogico solo CW/SSB/FM o tutti i modi (sottocategorie All Mode e Analog Only)."
+    "notes": "1500 W PEP o il massimo della propria licenza, se minore. Tutte le bande. Sottocategorie All Mode e Analog Only (solo CW/SSB/AM/FM): si sceglie all'invio del log."
    },
    {
     "id": "SOP",
     "label": "Singolo operatore portatile (10 W PEP)",
     "operator": "SINGLE-OP",
+    "power": "QRP",
     "band": "ALL",
     "powerMaxW": 10,
-    "notes": "Alimentazione, apparati e antenne portatili, fuori dalla stazione fissa; non ci si sposta oltre il cerchio di 500 m. Analogico solo CW/SSB/FM o tutti i modi (sottocategorie All Mode e Analog Only)."
+    "notes": "Alimentazione, apparati e antenne portatili, lontano da una stazione fissa permanente; non ci si sposta fuori dal cerchio di 500 m iniziale. Nel Cabrillo CATEGORY-STATION: PORTABLE. Sottocategorie All Mode e Analog Only (solo CW/SSB/AM/FM): si sceglie all'invio del log."
    },
    {
     "id": "SO3B",
     "label": "Singolo operatore 3 bande (50, 144, 432 MHz)",
     "operator": "SINGLE-OP",
+    "band": "VHF-3-BAND",
     "powerMaxW": 100,
-    "notes": "Solo 50, 144 e 432 MHz; 100 W PEP su 50 e 144 MHz, 50 W su 432 MHz. Analogico solo CW/SSB/FM o tutti i modi (sottocategorie All Mode e Analog Only)."
+    "notes": "Solo 50, 144 e 432 MHz; 100 W PEP su 50 e 144 MHz, 50 W su 432 MHz. Sottocategorie All Mode e Analog Only (solo CW/SSB/AM/FM): si sceglie all'invio del log."
    },
    {
     "id": "SOFM",
     "label": "Singolo operatore solo FM",
     "operator": "SINGLE-OP",
+    "band": "VHF-FM-ONLY",
     "mode": "FM",
     "powerMaxW": 100,
-    "notes": "Solo FM; bande 50, 144, 222, 432, 902 MHz e 1,2 GHz; 100 W PEP."
+    "notes": "Tutti i QSO in FM (fonia FM o equivalente); bande 50, 144, 222, 432, 902 MHz e 1,2 GHz; 100 W PEP su tutte le bande."
    },
    {
     "id": "R",
     "label": "Rover classico",
-    "notes": "Al massimo due operatori; tutto l'equipaggiamento sul veicolo; nessuna sottocategoria di potenza; al massimo 100 QSO con uno stesso altro rover; /R in CW e digitale, \"rover\" in fonia."
+    "notes": "Nel Cabrillo CATEGORY-STATION: ROVER. Al massimo due operatori (chi guida non opera); un solo nominativo per veicolo; tutto l'equipaggiamento sul veicolo; nessuna sottocategoria di potenza; tutte le bande; al massimo 100 QSO con uno stesso altro rover; /R in CW e digitale, «rover» in fonia. Si può inviare anche un log separato da stazione fissa singolo operatore."
    },
    {
     "id": "RL",
     "label": "Rover limitato",
     "powerMaxW": 200,
-    "notes": "Regole del rover classico; solo le quattro bande più basse del contest; potenza come singolo operatore bassa potenza (200 W su 50/144, 100 W su 222/432)."
+    "notes": "Nel Cabrillo CATEGORY-STATION: ROVER-LIMITED. Regole del rover classico; solo le quattro bande più basse (50, 144, 222, 432 MHz); potenza del singolo operatore bassa potenza (200 W PEP su 50/144, 100 W su 222/432)."
    },
    {
     "id": "RU",
     "label": "Rover illimitato",
-    "notes": "Anche più di due operatori; niente obbligo di trasportare tutto né limite dei 100 QSO con un altro rover; non vale per la classifica club."
+    "notes": "Nel Cabrillo CATEGORY-STATION: ROVER-UNLIMITED. Regole del rover classico, ma anche più di due operatori, senza obbligo di trasportare tutto e senza il limite dei 100 QSO con un altro rover; non vale per la classifica club."
    },
    {
     "id": "UM",
     "label": "Multi-operatore illimitato",
     "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
     "band": "ALL",
-    "notes": "Nessuna sottocategoria di potenza. Niente QSO con i propri operatori, salvo sopra 2,3 GHz con stazioni complete distinte."
+    "notes": "Tutte le bande; nessuna sottocategoria di potenza. Niente QSO con i propri operatori, salvo sopra 2,3 GHz con stazioni complete distinte. Elenco completo degli operatori in OPERATORS:."
    },
    {
     "id": "LM",
     "label": "Multi-operatore limitato",
     "operator": "MULTI-OP",
-    "notes": "Al massimo quattro bande nel log (si può operare su tutte, ma vanno inviati i QSO di tutte le bande usate). Niente QSO con i propri operatori, salvo sopra 2,3 GHz."
+    "transmitter": "LIMITED",
+    "notes": "Regole del multi-operatore illimitato; si opera su tutte le bande ma il punteggio conta al massimo quattro bande, e vanno inviati i QSO di tutte le bande usate. Elenco completo degli operatori in OPERATORS:."
    },
    {
     "id": "CHECKLOG",
@@ -229,7 +266,10 @@
    "address": "https://contest-log-submission.arrl.org",
    "deadlineDays": 10,
    "format": "cabrillo",
-   "notes": "Entro 10 giorni dalla fine (02:59 o 03:59 UTC). Ammessi anche log cartacei, spediti all'ARRL."
+   "notes": "Entro 10 giorni dalla fine (02:59 UTC del lunedì). Solo online: dal 30 settembre 2026 l'ARRL non accetta più log cartacei (pagina del contest; il PDF v1.2 li ammette ancora). Il modulo web accetta Cabrillo o ADIF; il formato ufficiale è Cabrillo."
   }
+ },
+ "cabrilloModes": {
+  "RTTY": "DG"
  }
 }

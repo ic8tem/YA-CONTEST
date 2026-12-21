@@ -1,0 +1,386 @@
+{
+ "id": "OKPA",
+ "name": "VKV Provozní aktiv (ČRK) 144 MHz–76 GHz",
+ "cabrillo": "OK-PROVOZNI-AKTIV",
+ "sponsor": "ČRK (Český radioklub), valutazione Radioklub OK1KPA",
+ "rulesUrl": "https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/vkv-provozni-aktiv",
+ "rulesVersion": "Podmínky VKV Provozní aktiv approvate dal consiglio ČRK, valide dal 1° gennaio 2023 (pagina ufficiale ČRK) · verificato il 2026-12-21",
+ "when": "ogni terza domenica del mese, 08:00–11:00 UTC (2027: 17/1, 21/2, 21/3, 18/4, 16/5, 20/6, 18/7, 15/8, 19/9, 17/10, 21/11, 19/12)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "squareRing"
+ },
+ "pointAdds": [
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato"
+  }
+ ],
+ "score": "sumBandPointsTimesMults",
+ "logFormat": "edi",
+ "notes": "Contest internazionale mensile di attività del Český radioklub, valutato dal Radioklub OK1KPA (vkvpa.hamradio.cz): ogni terza domenica del mese 08:00–11:00 UTC; le stazioni straniere sono classificate nelle categorie DX (21–40). Bande 144 MHz–76 GHz, ognuna con classifica propria. Modi CW e fonia (SSB, FM) nei segmenti IARU R1; non valgono EME, cross-band e ripetitori. Scambio: RS(T) + progressivo da 001 + locatore WW (chi partecipa contemporaneamente a un altro contest può continuare la sua numerazione; valgono anche i QSO con stazioni che non fanno il contest, che devono passare almeno RS(T) e locatore). Una stazione una sola volta per banda, qualunque sia il modo; un solo segnale per banda. Punti per QSO in base al quadrato grande del locatore (4 caratteri): 2 punti nel proprio quadrato, 3 nei quadrati confinanti e 1 punto in più per ogni anello successivo (il programma: anelli di quadrati + 1). Moltiplicatori: i quadrati grandi lavorati su ogni banda, compreso il proprio, che per regolamento conta SEMPRE anche se non lavorato (il programma lo conta solo se lavorato: aggiungere 1 per banda). Risultato per ogni banda = somma dei punti × somma dei moltiplicatori; il programma somma i risultati delle bande. Log EDI di ogni turno entro il 5° giorno (il venerdì dopo il contest) solo tramite il robot http://vkvpa.hamradio.cz; classifica di ogni turno e annuale (contano i turni con log EDI). Valgono anche i punti 3, 8, 9, 10, 11, 12, 15, 25–28 delle condizioni generali ČRK (stazione entro 500 m, cluster/chat ammessi ma niente autospot né scambio di dati del QSO fuori banda, niente sked via telefono/e-mail, esclusione se oltre il 30% dei QSO ha l'orario sbagliato di più di 10 minuti). Coincide con il 9A Activity Contest (HRS, 07:00–12:00 UTC) e con l'S5 Maraton. Limite del programma: con un locatore ricevuto non valido il QSO prende 1 punto (il +1 viene aggiunto comunque) invece di 0.",
+ "rules": {
+  "source": "ČRK, VKV Provozní aktiv (condizioni in vigore dal 1° gennaio 2023), https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/vkv-provozni-aktiv, e Všeobecné podmínky závodů na VKV 2025 (punti 3, 8–12, 15, 25–28), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK",
+      "AM"
+     ]
+    },
+    "reason": "Provozní aktiv: solo CW e fonia (SSB, FM)"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "1",
+    "label": "144 MHz singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "2",
+    "label": "144 MHz multi-operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "3",
+    "label": "432 MHz singolo operatore",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "4",
+    "label": "432 MHz multi-operatore",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "5",
+    "label": "1,3 GHz singolo operatore",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "6",
+    "label": "1,3 GHz multi-operatore",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "7",
+    "label": "2,3 GHz singolo operatore",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "8",
+    "label": "2,3 GHz multi-operatore",
+    "band": "2.3G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "9",
+    "label": "3,4 GHz singolo operatore",
+    "band": "3.4G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "10",
+    "label": "3,4 GHz multi-operatore",
+    "band": "3.4G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "11",
+    "label": "5,7 GHz singolo operatore",
+    "band": "5.7G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "12",
+    "label": "5,7 GHz multi-operatore",
+    "band": "5.7G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "13",
+    "label": "10 GHz singolo operatore",
+    "band": "10G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "14",
+    "label": "10 GHz multi-operatore",
+    "band": "10G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "15",
+    "label": "24 GHz singolo operatore",
+    "band": "24G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "16",
+    "label": "24 GHz multi-operatore",
+    "band": "24G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "17",
+    "label": "47 GHz singolo operatore",
+    "band": "47G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "18",
+    "label": "47 GHz multi-operatore",
+    "band": "47G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "19",
+    "label": "76 GHz singolo operatore",
+    "band": "75G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "20",
+    "label": "76 GHz multi-operatore",
+    "band": "75G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni OK. Nella categoria si possono vedere a parte le stazioni con potenza dichiarata fino a 5 W (QRP) e 100 W (LP)."
+   },
+   {
+    "id": "21",
+    "label": "144 MHz singolo operatore DX",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "22",
+    "label": "144 MHz multi-operatore DX",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "23",
+    "label": "432 MHz singolo operatore DX",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "24",
+    "label": "432 MHz multi-operatore DX",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "25",
+    "label": "1,3 GHz singolo operatore DX",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "26",
+    "label": "1,3 GHz multi-operatore DX",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "27",
+    "label": "2,3 GHz singolo operatore DX",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "28",
+    "label": "2,3 GHz multi-operatore DX",
+    "band": "2.3G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "29",
+    "label": "3,4 GHz singolo operatore DX",
+    "band": "3.4G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "30",
+    "label": "3,4 GHz multi-operatore DX",
+    "band": "3.4G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "31",
+    "label": "5,7 GHz singolo operatore DX",
+    "band": "5.7G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "32",
+    "label": "5,7 GHz multi-operatore DX",
+    "band": "5.7G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "33",
+    "label": "10 GHz singolo operatore DX",
+    "band": "10G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "34",
+    "label": "10 GHz multi-operatore DX",
+    "band": "10G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "35",
+    "label": "24 GHz singolo operatore DX",
+    "band": "24G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "36",
+    "label": "24 GHz multi-operatore DX",
+    "band": "24G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "37",
+    "label": "47 GHz singolo operatore DX",
+    "band": "47G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "38",
+    "label": "47 GHz multi-operatore DX",
+    "band": "47G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "39",
+    "label": "76 GHz singolo operatore DX",
+    "band": "75G",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   },
+   {
+    "id": "40",
+    "label": "76 GHz multi-operatore DX",
+    "band": "75G",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni straniere (categorie DX)."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "http://vkvpa.hamradio.cz",
+   "deadlineDays": 5,
+   "format": "edi",
+   "notes": "Log EDI di ogni turno entro il 5° giorno dopo il contest (il primo venerdì) solo tramite il robot del valutatore http://vkvpa.hamradio.cz. Per un periodo limitato si accetta anche un semplice rapporto (nominativo, locatore, numero di QSO, punti, moltiplicatori, categoria, nome, e-mail, telefono; facoltativo QRP ≤5 W), ma solo i turni con log EDI contano per la classifica annuale."
+  },
+  "checks": {
+   "serialIncreasing": false
+  }
+ }
+}

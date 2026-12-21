@@ -88,7 +88,7 @@ Im Profilordner:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** lädt `cty.dat` von country-files.com (AD1C) und `MASTER.SCP` von supercheckpartial.com herunter. Die Dateien kommen ins Profil; das Programm liest sie sofort neu ein und öffnet den Contest erneut, sodass Länder und Punkte neu berechnet werden. Eine Meldung in der unteren Leiste zeigt, was aktualisiert wurde.
 
-**Programm-Updates.** Beim Start, höchstens einmal am Tag, prüft YA-CONTEST auf GitHub, ob es eine neuere Version gibt (auch Testversionen). Wenn ja, bietet ein Fenster sie an: unter Windows lädt **Scarica e installa** (Herunterladen und installieren) das passende Setup (64 Bit oder Windows 7 32 Bit) herunter und startet es, das Programm schließt sich, Logs und Einstellungen bleiben erhalten; auf anderen Systemen öffnet sich die Release-Seite. **Salta questa versione** (Diese Version überspringen) bietet sie beim Start nicht mehr an. **Aiuto › Controlla aggiornamenti del programma** (Hilfe › Nach Programm-Updates suchen) prüft von Hand; **Aiuto › Controllo automatico degli aggiornamenti** (Hilfe › Automatische Update-Prüfung) schaltet die Prüfung ein oder aus.
+**Programm-Updates.** Bei jedem Start (nach 15 Sekunden) und danach alle 6 Stunden prüft YA-CONTEST auf GitHub, ob es eine neuere Version gibt (auch Testversionen). Wenn ja, bietet ein Fenster sie an: unter Windows lädt **Scarica e installa** (Herunterladen und installieren) das passende Setup (64 Bit oder Windows 7 32 Bit) herunter und startet es, das Programm schließt sich, Logs und Einstellungen bleiben erhalten; auf anderen Systemen öffnet sich die Release-Seite. **Salta questa versione** (Diese Version überspringen) bietet sie beim Start nicht mehr an. **Aiuto › Controlla aggiornamenti del programma** (Hilfe › Nach Programm-Updates suchen) prüft von Hand; **Aiuto › Controllo automatico degli aggiornamenti** (Hilfe › Automatische Update-Prüfung) schaltet die Prüfung ein oder aus.
 
 **Mitgelieferte Datenbanken.** Das Paket enthält bereits `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-Locatoren) und `vhfdb_eme_ghz.txt` (EME und GHz) im Ordner `data/db` des Programms: Check partial, N+1 und Locatoren funktionieren sofort. Eine gleichnamige Datei im Ordner `dati` des Profils ersetzt die mitgelieferte. Beim ersten Start und danach alle 7 Tage lädt das Programm selbst aktuelle `cty.dat` und `MASTER.SCP` herunter (still; nur wenn es etwas Neues gibt, erscheint eine Meldung). Die VHF-Locatoren des IARU-Robots werden nicht automatisch heruntergeladen, weil die Website das Programmen nicht erlaubt: Die mitgelieferte Kopie bleibt, bis Sie eine neue in den Ordner `dati` legen. Findet Check partial keine Datenbank, erscheint im Bereich ein Hinweis mit der Abhilfe.
 
@@ -765,8 +765,11 @@ Die Bänder des Contests **sperren** den Verstärker **nie**: außerhalb des Con
 |---|---|
 | hamlib | Hamlib-Modell des Rotors, Port |
 | gs232, spid, easycomm, prosistel, dcu1 | serieller Port |
-| pstrotator | UDP-Befehle an PstRotator oder YA-ROT (Standard 127.0.0.1:12000) |
+| ya-rot | YA-ROT auf demselben PC: UDP-Befehle auf Port 12000 und Rückmeldung der Position auf 12001 (in YA-ROT muss der «PstRotator»-Empfang aktiv sein); hinter YA-ROT kann jeder beliebige Rotor stehen |
+| pstrotator | UDP-Befehle an PstRotator (Standard 127.0.0.1:12000) |
 | n1mm | UDP-Format von N1MM (Port 12040) |
+
+**Automatisches Drehen** (optional, Kästchen unter Impostazioni › Radio (Einstellungen › Funkgerät), Reiter Rotore (Rotor)): Ist der Locator der Station im Rufzeichenfeld bekannt (eingetippt, aus der Call History oder aus dem KST-Chat), dreht der Rotor nach 1,2 Sekunden ohne Eingabe von selbst in ihre Richtung; bei Abweichungen unter 3° bewegt er sich nicht.
 
 **Alt+L** dreht den Rotor zur Station im Rufzeichenfeld (nach dem Azimut des Landes oder dem Locator); **Alt+Shift+L** langer Weg (Long Path). Der Azimut erscheint im Status des Funkgeräts und auf der Locator-Karte.
 
@@ -904,6 +907,10 @@ Besonderheiten des Cabrillo, je nach Ausschreibung:
 **Importieren.** **File › Importa Cabrillo/ADIF…** (Datei › Cabrillo/ADIF importieren…) fügt die QSOs dem geöffneten Contest hinzu und überspringt bereits vorhandene (gleiches Rufzeichen, Band, Betriebsart und Uhrzeit). **File › Importa definizione N1MM (.udc)…** (Datei › N1MM-Definition importieren (.udc)…) fügt einen Contest hinzu (gespeichert in `contest` im Profil): Prüfen Sie Punkte und Multiplikatoren, die UDC beschreibt nicht alle.
 
 Das Log wird über die Website des Veranstalters oder per E-Mail eingesandt, mit der exportierten Cabrillo-Datei (oder EDI-Datei).
+
+### EDI-Logs zum Einsenden vorbereiten
+
+**File › Prepara i log EDI per l'invio…** (Datei › EDI-Logs zum Einsenden vorbereiten…) schreibt sofort eine EDI-Datei für jedes gearbeitete Band in `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (mit **Cambia cartella…** (Ordner ändern…) wählen Sie einen anderen), dazu den Bericht `NOMINATIVO_CONTEST_controllo.txt`, und prüft sie so, wie es die Auswerte-Robots tun (IARU/ARI-Robot, VHFcc, UBN-Berichte). Oben die Zusammenfassung pro Band: QSOs, Doppel, Punkte, Punktzahl, ODX, Sektion und Kategorie. Darunter die Hinweise, Band für Band und Fehler zuerst: fehlende, ungültige oder 4-stellige Locatoren; Locator, der von dem in den Datenbanken (Call History, MasterVHF, CALL3, vhf.csv: beide werden angezeigt) oder von dem derselben Station auf einem anderen Band abweicht; Locator gleich Ihrem; Frequenz außerhalb des Bands der Datei; nicht markierte Doppel; QSOs außerhalb der Daten oder länger als die Contestdauer; RST und laufende Nummern fehlend, nicht numerisch, wiederholt oder mit Lücken; Betriebsartcode, der nicht zu den RST passt; ungültige Rufzeichen; unvollständiger Kopf (PCall, PWWLo, PSect, PBand, RName, E-Mail in RHBBS, Operatoren bei Multi-Operator, TName); Punkte, Summen und ODX neu berechnet; ungewöhnliche Entfernungen auf den Mikrowellen. In Europa wird der Locator während des Contests nicht gewechselt: ein mit einem anderen Locator gesendetes QSO oder Dateien verschiedener Bänder mit unterschiedlichem PWWLo sind Fehler. Ein Klick auf einen Hinweis wählt das QSO im Log aus (Doppelklick im Log, um es zu korrigieren); dann **Ricontrolla e riscrivi** (Erneut prüfen und neu schreiben). Ist die Sektion der Ausschreibung nicht gewählt, sagt es das Fenster, und **Dati e categoria…** (Daten und Kategorie…) lässt sie wählen. **Apri cartella** (Ordner öffnen) zeigt die Dateien, die bereit zum Hochladen auf die Website des Contests sind.
 
 ## 15. Einstellungen, ein Fenster nach dem anderen
 

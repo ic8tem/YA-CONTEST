@@ -88,6 +88,10 @@ Profiili kaustas:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** laadib `cty.dat` alla saidilt country-files.com (AD1C) ja `MASTER.SCP` saidilt supercheckpartial.com. Failid lähevad profiili; programm loeb need kohe uuesti sisse ja avab võistluse uuesti, nii et riigid ja punktid arvutatakse ümber. Alumise riba teade ütleb, mida uuendati.
 
+**Programmi uuendused.** Igal käivitamisel (15 sekundi pärast) ja seejärel iga 6 tunni järel kontrollib YA-CONTEST GitHubist, kas on uuem versioon (ka testversioon). Kui on, pakub aken seda: Windowsis laadib **Scarica e installa** (Laadi alla ja paigalda) alla õige paigaldusfaili (64-bitine või Windows 7 32-bitine) ja käivitab selle, programm sulgub ning logid ja seaded jäävad alles; teistes süsteemides avaneb väljalaske leht. **Salta questa versione** (Jäta see versioon vahele) ei paku seda käivitamisel enam. **Aiuto › Controlla aggiornamenti del programma** (Abi › Otsi programmi uuendusi) teeb kontrolli käsitsi; **Aiuto › Controllo automatico degli aggiornamenti** (Abi › Automaatne uuenduste kontroll) lülitab selle sisse või välja.
+
+**Kaasasolevad andmebaasid.** Pakett sisaldab juba faile `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UKV lokaatorid) ja `vhfdb_eme_ghz.txt` (EME ja GHz) programmi kaustas `data/db`: check partial, N+1 ja lokaatorid töötavad kohe. Sama nimega fail profiili kaustas `dati` asendab kaasasoleva. Esimesel käivitamisel ja seejärel iga 7 päeva järel laadib programm ise alla uuendatud `cty.dat` ja `MASTER.SCP` (vaikselt; teade ilmub ainult siis, kui on midagi uut). IARU roboti UKV lokaatoreid ei laadita ise alla, sest sait ei luba seda programmidele: alles jääb kaasasolev koopia, kuni panete uue kausta `dati`. Kui check partial ei leia ühtki andmebaasi, ilmub paneelile hoiatus koos lahendusega.
+
 **Impostazioni › Apri cartella banche dati…** (Seaded › Ava andmebaaside kaust…) avab kausta `dati`. Sinna saate käsitsi kopeerida:
 
 | Fail | Kasutus |
@@ -138,7 +142,11 @@ Kui **Impostazioni › Disposizione pannelli…** (Seaded › Paneelide paigutus
 
 VHF-võistlustel on kaart valikuline: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Seaded › Kaart VHF-võistlustel: jah/ei — muuda) (vaikimisi jah).
 
-Paneel **Testo ricevuto** (Vastuvõetud tekst) ilmub ainult digirežiimides (RTTY, PSK, FT8, FT4) ja CW-s sisselülitatud dekoodriga. Paneel **QTC** ilmub ainult QTC-ga võistlustel (WAE). Lokaatoritega võistlustel on kaart lokaatorite kaart.
+Veergude vahel on eraldaja, mida hiirega lohistades saab veerge laiemaks või kitsamaks teha (band map, logi, check, punktid/kaart); valitud laiused jäävad alles, iga paigutuse jaoks.
+
+Paneel **Testo ricevuto** (Vastuvõetud tekst) ilmub ainult digirežiimides (RTTY, PSK, FT8, FT4) ja CW-s sisselülitatud dekoodriga. Paneel **QTC** ilmub ainult QTC-ga võistlustel (WAE). Lokaatoritega võistlustel on kaart lokaatorite kaart. Lokaatorikaarti liigutatakse hiirega lohistades; hiireratas muudab suurendust (hiire all olev punkt jääb paigale); topeltklõps = taas teie lokaatori keskele. Klõps täpil näitab 15 sekundit QSO üksikasju: kutsung, aeg, sagedusala, režiim, saadetud ja vastuvõetud kontrollnumber, km, punktid ja boonus. Kaardi pealkirjas: **Etichette** (Sildid) (ruutude nimed, kui ruumi on) ja **Confini** (Piirid) (rannajooned ja riigipiirid, ka tsoonikaartidel); valikud jäävad alles. Valik **Stati USA** (USA osariigid) näitab 50 osariiki (Alaska ja Hawaii all kastis): rohelised on töötatud (vastuvõetud kontrollnumbri järgi), all loendur.
+
+**Tulemuseriba.** Raadioriba all, suurelt: QSO-d, punktid, kordajad (kui võistlusel neid on), QTC-d ja tempo. Raadioribal raadio oleku kõrval: UKV-võistlustel **ODX** (kutsung ja km), tulemus riba paremas servas; KL-il **tulemus**. Logis näitab viimane veerg uusi kordajaid ja boonustega võistlustel (IAC: uus ruut) selle QSO-ga saadud boonust (nt «bonus +500 JN61»).
 
 **Logi read.** Paremklõps logi real avab selle QSO muutmise akna (OK salvestab, Loobu jätab nii nagu oli; punktid arvutatakse igal juhul algusest uuesti). Paremklõps logi tühjal osal avab menüü, kus valida, mitu rida näha (kõik, viimased 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Seaded › Logi read: … — muuda) lülitab järjest: kõik, viimased 5, 10, 15, 20. Arvu korral võtab logi nende ridade kõrguse ja ülejäänud ruum läheb vastuvõetud tekstile ja koskvaatele.
 
@@ -182,6 +190,8 @@ Mitu paneeli samas tsoonis muutuvad sakkideks. Tühi tsoon kaob; kui keskosa pol
 
 Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fikseeritud laiusega font kohe (mõned väljad järgmisel käivitamisel).
 
+**Akna osade kaupa.** Üldiste väljade all on tabel, kus akna igal osal on oma rida: Logi, Bandmap ja cluster, Check partial, Vastuvõetud tekst (RTTY/CW), Punktid, QTC, Kaart ja Sisestusrida (kutsung, kontrollnumbri väljad ja nende all olevad inforead; klahvid F1–F12 mitte). Igaühe jaoks valige **font** («come il resto» (nagu ülejäänu) = üldine) ja **suurus** punktides, mis käib osa põhiteksti kohta (näiteks check partiali kutsungid või kutsungiväli); «auto» = vaikesuurus, sulgudes kirjas. Ülejäänud osa (pealkirjad, päised, väljad) kasvab või kahaneb proportsionaalselt, kaasa arvatud bandmapis joonistatud kutsungid ja kaardi kirjad. Eelvaade näitab valikut; **Ripristina** (Lähtesta) viib rea tagasi väärtusele «come il resto / auto», **Ripristina tutte le sezioni** (Lähtesta kõik osad) viib tagasi kõik. Valikud kehtivad kohe pärast OK-d, ilma taaskäivituseta, ja liituvad üldise Suurusega (%).
+
 **Tema chiaro / scuro** (Hele / tume teema, menüü Impostazioni) muudab värvid kohe; vaikimisi on teema tume.
 
 ### Paneelid
@@ -190,7 +200,9 @@ Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fi
 
 **Check partial.** Neli rühma: MASTER.SCP/Master.dta kutsungid, mis sisaldavad kirjutatut (täpne vaste värviga), **N+1** (kutsungid, mis erinevad ühe märgi võrra, järjestatud režiimile tüüpilise vea järgi), **Nel log** (Logis; viimased sarnaste kutsungitega QSO-d; praeguse sagedusala omad hallid), **Call history / locatore** (Call history / lokaator). Klõps kutsungil: see läheb kutsungi välja.
 
-**Punteggio** (Tulemus). Tabel sagedusalade kaupa QSO-de, punktide ja iga kordajatüübi veeruga, seejärel kogusummad, tulemus, valem, kordused, tempo viimase 10 ja 100 QSO põhjal ning kestus.
+**Kordajad sagedusalade ja režiimide kaupa** (**Modifica › Moltiplicatori per banda e per modo…** (Muuda › Kordajad sagedusalade ja režiimide kaupa…) või **Ctrl+M**): aken, kus igal kordajatüübil (riik, tsoon, IOTA, provints…) on oma tabel; iga töötatud väärtuse juures linnuke nende sagedusalade ja režiimide (CW, SSB, DIG) veerus, kus olete selle juba töötanud, ja all kogusummad. See uueneb iga QSO järel ise; kast **Cerca** (Otsi) filtreerib (nt DL, 14, EU-031).
+
+**Punteggio** (Tulemus). Tabel sagedusalade kaupa QSO-de, punktide ja iga kordajatüübi veeruga, seejärel kogusummad, tulemus, valem, (alates 50 MHz) veerud **Media pt** (Keskm. p) (punktid QSO kohta, juhendi arvutuse järgi) ja **Media km** (Keskm. km) (tegelik keskmine kaugus, ilma kordajate ja boonuspunktideta), kordused, tempo viimase 10 ja 100 QSO põhjal ning kestus.
 
 **Bandmap e cluster** (Bandmap ja klaster). Praeguse sagedusala viimase 30 minuti spotid klõpsataval sagedusjoonlaual (11. peatükk).
 
@@ -203,7 +215,7 @@ Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fi
 
 ### Uus võistlus
 
-**File › Nuovo contest…** (Fail › Uus võistlus…) avab võistluste nimekirja. Kasti **Cerca** (Otsi) kirjutage osa nimest või Cabrillo koodist. Igal real on nimi, Cabrillo kood, režiimid, periood ja juhendi versioon. **Apri** (Ava) või topeltklõps: võistlus avatakse uue logiga `CODICE_AAAAMMGG_HHMM.yalog` logide kaustas.
+**File › Nuovo contest…** (Fail › Uus võistlus…) avab võistluste nimekirja. Kasti **Cerca** (Otsi) kirjutage osa nimest või Cabrillo koodist. Igal real on nimi, Cabrillo kood, režiimid, periood ja juhendi versioon. Paremal valitakse ulatus (**Tutti** (Kõik), **HF**, **VHF / UHF / SHF**) ja vaade: **loend** (kaks rida võistluse kohta, vaikimisi) või **tabel** (üks rida võistluse kohta veergudega Võistlus, Cabrillo, Režiimid, Sagedusalad, Millal; klõps veeru pealkirjal sorteerib, teine klõps pöörab järjestuse ümber; terve tekst ilmub hiirega üle liikudes). Valitud vaade jääb alles. **Apri** (Ava) või topeltklõps: võistlus avatakse uue logiga `CODICE_AAAAMMGG_HHMM.yalog` logide kaustas.
 
 Käivitamisel avab programm uuesti viimase võistluse ja viimase logi. Kui võistlus avatakse ilma määratud logita, on fail `CODICE_AAAA.yalog`.
 
@@ -222,7 +234,7 @@ Logi `.yalog` on tekstifail, millele ainult lisatakse: iga sisestus, muudatus, k
 
 ### Selle võistluse andmed ja kategooria
 
-**Impostazioni › Dati e categoria di questo contest…** (Seaded › Selle võistluse andmed ja kategooria…) sisaldab Cabrillo, EDI ja veebitulemuse päist. Igal võistlusel on oma väärtused; esimesel korral võetakse aluseks kasutusel olevad.
+**Impostazioni › Dati e categoria di questo contest…** (Seaded › Selle võistluse andmed ja kategooria…) sisaldab Cabrillo, EDI ja veebitulemuse päist. Üleval on **Stazione in questo contest** (Jaam selles võistluses): kutsung ja lokaator, mida kasutatakse ainult selles võistluses (vaikimisi üldised **Impostazioni › Stazione** (Seaded › Jaam) alt; näiteks erikutsung või portatiivne lokaator). Raadioribal on sageduse ees avatud võistluse kutsung ja lokaator. Igal võistlusel on oma väärtused; esimesel korral võetakse aluseks kasutusel olevad.
 
 | Väli | Mida teeb |
 |---|---|
@@ -250,7 +262,7 @@ Kirjutage kutsung: kõik muutub ise suurtähtedeks. Alates 3 märgist ilmub väl
 2. **DOPPIO su questa banda** (KORDUS sellel sagedusalal; hall), või **Nuovo moltiplicatore: …** (Uus kordaja), või **Nuovo · n punti** (Uus · n punkti). Kutsung värvitakse nagu N1MM-is: **roheline**, kui see annab vähemalt kaks eri kordajat (nt CQ-tsoon ja maa), **punane**, kui see annab ühe, läbikriipsutatud, kui see on kordus;
 3. kui QRZ.com on sees, nimi, linn, lokaator, QSL manager ja LoTW (13. peatükk).
 
-Kontrollnumbri väljad muutuvad sõltuvalt võistlusest ja, kui juhend nii ette näeb, sõltuvalt kutsungist (nt W/VE või DX). RST-väli täidetakse ise väärtusega 599 (kõnes 59). CQ- ja ITU-tsooni väljad täidetakse cty.dat-ist; kui tsooni parandate, jääb teie väärtus. Call history täidab tühjad väljad juba teadaoleva kontrollnumbriga.
+Kontrollnumbri väljad muutuvad sõltuvalt võistlusest ja, kui juhend nii ette näeb, sõltuvalt kutsungist (nt W/VE või DX). Sisestusreal on kutsungi järel kõigepealt see, mida saadate: **RST tx** (saab muuta, näiteks segatud CW/SSB QSO-s) ning paksus kirjas **number** ja muud saadetavad andmed, kui võistlus neid nõuab; seejärel see, mida vastu võtate (**RST rx**, number, lokaator, kordaja). RST-väli täidetakse ise väärtusega 599 (kõnes 59) ja järgib režiimi vahetust: CW-lt SSB-le minnes saab 599-st 59 ja vastupidi (teie enda kirjutatud raport, mis pole 59/599, jääb alles). CQ- ja ITU-tsooni väljad täidetakse cty.dat-ist; kui tsooni parandate, jääb teie väärtus. Call history täidab tühjad väljad juba teadaoleva kontrollnumbriga.
 
 **Väljade vahel liikumine.** Tühik või Tab: järgmine väli; edasi liikudes jäetakse juba täidetud RST-väli vahele. Shift+Tab: eelmine väli.
 
@@ -338,7 +350,8 @@ Aken **Modifica QSO** (QSO muutmine):
 | Frequenza (kHz) (Sagedus) | sagedusala arvutatakse sageduse järgi ümber |
 | Modo (Režiim) | QSO režiim |
 | Nominativo (Kutsung) | |
-| Scambio ricevuto (separato da spazi) (Saadud kontrollnumber, tühikutega eraldatud) | tühi väli kirjutatakse kui «-», et järgmised väljad jääksid oma kohale |
+| Ricevuto: RST, Ricevuto: Locatore, … (Vastu võetud: RST, Vastu võetud: Lokaator, …) | üks väli iga võistluse kontrollnumbri osa jaoks (nagu ADIF-i eraldi väljad: RST_RCVD, SRX, GRIDSQUARE…); kui QSO-l on lisaväärtusi, ilmub **Ricevuto: altro** (Vastu võetud: muu) |
+| RST inviato (Saadetud RST) | kui seda muudate ja saadetud kontrollnumbrit ei puuduta, uueneb ka kontrollnumber (RST_SENT ADIF-is) |
 | Progressivo inviato (Saadetud järjekorranumber) | kui muudate numbrit ja ei puutu saadetud kontrollnumbrit, uuendatakse ka kontrollnumbrit |
 | Scambio inviato (Saadetud kontrollnumber) | nii, nagu see on Cabrillos (nt 599 015) |
 
@@ -644,8 +657,25 @@ Nagu NBMODES-IC8TEM-is, võib SDRplay vastuvõtja (RSP1A, RSPdx, RSPduo…) tran
 - **oranž joon** on transiiveri sagedus; hiire all näitab punktiirjoon selle punkti sagedust;
 - **klõps** signaalil: transiiver läheb sellele sagedusele (transiiveri transverteriga õigele vahesagedusele);
 - **suum**: nupud **+ / −** üleval või **Ctrl + hiireratas**, ×1-st (kogu vastuvõetav sagedusala) kuni ×32-ni; suurendatult järgib vaade transiiveri sagedust;
-- **hiireratas**: koseriba kontrastsus (vahemik 20 kuni 100 dB);
+- **hiireratas**: skaala dünaamika (20 kuni 100 dB); **Shift + hiireratas**: baastase;
 - kui **LO lock** on sees, jääb aken paigale, kuni transiiver liigub vastuvõetava riba sees; see nihkub ainult siis, kui sagedus väljub servadest.
+
+**Split panadapterist.** **Paremklõps** spektri punktil: raadio saadab sellel sagedusel ja jääb vastuvõtule sinna, kus on (split VFO B-ga, Hamlibi või rigctld kaudu). Saatesagedus on **punane punktiirjoon** (all ja ülemisel ribal «TX» ja sagedus). Spliti väljalülitamiseks: **paremklõps punasel joonel** või nupp **Split off**. Kui saatmine majakate lõikudes on blokeeritud (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Seaded › Transiiver, manipulaator ja heli… › Transverter › Majakad)), lükatakse split neis lõikudes hoiatusega tagasi; splitis kontrollib majakablokeering saatesagedust, mitte vastuvõtusagedust. Saatmise ajal splitti ei tehta.
+
+**Spotid spektril.** Clusteri spotid ilmuvad spektri kohale oma sagedusele, nagu band mapis: kutsung oleku järgi värvitud (kordaja, kordus läbi kriipsutatud, uus), sildid mitmele reale jaotatud, et need ei kattuks (mis ruumi ei leia, jäävad sagedusele kriipsuna). **Klõps kutsungil** = QSY, kutsung välja ja S&P, nagu band mapis; hiir sildi kohal näitab, kes spotis, ja kommentaari. Riba kast **Spot** peidab need.
+
+**UKV-võistlused: ON4KST vestlus ja cluster.** Kui moodul **YA-CONTEST-VHF** on avatud ja ühendatud ON4KST vestlusega, jõuavad võistluse sagedusala sagedust sisaldavad sõnumid («QRV 144.300», «cq 144,050 cw», «144300», ka lühend «.370», mis kehtib praegusel sagedusalal) panadapterisse: jaam ilmub spektrile **lilla** sildi ja raamiga. UKV-võistlustel (sagedusalad alates 50 MHz) on paremal **veerg** sagedusega ON4KST sõnumite (märgitud KST) ja sagedusala clusteri spotidega, uusimad üleval; klõps real = QSY ja kutsung välja. Kast **Elenco** (Loend) näitab või peidab selle.
+
+**Kiirus, keskmistamine ja värvid.** Panadapteri ribal ja **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Seaded › Transiiver, manipulaator ja heli… › SDRplay panadapter) all:
+
+- **righe/s** (rida/s): koseriba kiirus (2 kuni 40 rida sekundis);
+- **media** (keskmine): spektri keskmistamine umbes N rea peale (1 = puudub): rahulikum joon näitab nõrku signaale paremini;
+- koseriba **colori** (värvid): **blu notte** (öösinine) (vaikimisi) ja **NBMODES default**, samad mis NBMODES-IC8TEM-is, seejärel klassikaline, tuli, hallid, fosfor, vikerkaar; spektrijoon on roheline nagu NBMODES-IC8TEM-is.
+- **scala fissa** (fikseeritud skaala) (ei kohandu ise): **baastase** (dB) on koseriba tumedaim värv ja spektri põhi, **dünaamika** (dB) ulatub baastasemest heledaima värvini. **base − / base +** (või **Shift + hiireratas**) nihutavad baastaset, **hiireratas** muudab dünaamikat; **base = rumore** (baas = müra) seab baastaseme üks kord praegusest mürast veidi allapoole, seejärel jääb see paigale. Kast **Auto** (vaikimisi väljas) paneb baastaseme mürale järgnema. Tase ja dünaamika jäävad salvestatuks.
+
+Avamisel täitub koseriba ülalt: allpool on paleti madalaim värv, kuni ajalugu jõuab alla.
+
+**CW skimmer (UKV-võistlused).** UKV-võistlustel, kuni SDR võtab vastu (panadapter avatud või CW vastuvõtt SDR-ist), dekodeerib YA-CONTEST ise kogu vastuvõetava sagedusala CW-d: leiab mürast kõrgemal olevad kitsad kandjad (tugevaimad esimesena, vaikimisi kuni 12 korraga), dekodeerib igaühe klassikalise dekoodriga ja eraldab neist kutsungid. Kutsung jõuab band mapi ainult siis, kui see on vastu võetud kaks korda, või üks kord pärast CQ, TEST või DE, kui MASTER.SCP seda tunneb; kohe järel saadetud lokaator läheb kõrvale (SKM JN45). Skimmeri spotidel on kutsungi ees **helesinine romb** ja paremal «SKM» koos kiirusega; panadapteris on sildil punktiirraam ja külgveerus tähis SKM. Sagedus on kandja tegelik sagedus (transverteritega). Kutsungid, mis lõpevad **/B**-ga, on **majakad**, ja seda on ka kõik dekodeeringud majakate lõikudes (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **merevaigukarva**, kaldkirjas, sõnaga «beacon»; need pole uued ega kordajad, Ctrl+Üles/Alla jätab need vahele ja klõps viib ainult raadio neid kuulama, ilma kutsungita väljal. Panadapteri riba kast **Skimmer** lülitab selle sisse või välja (kõrval: avatud kanalid ja leitud kutsungid); **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Seaded › Transiiver, manipulaator ja heli… › SDRplay panadapter) all on ka **kanalite** arv ja **minimaalne SNR** (vaikimisi 10 dB, mõõdetud umbes 100 Hz kanalis). Dekodeerimine tuleb hästi toime signaalidega alates umbes 6 dB üle müra 500 Hz ribas; sellest allpool või tugeva QSB ja ebaühtlase käsitsi manipuleerimise korral võib see märke kaotada või valesti lugeda: «?»-ga kutsung band mapis võib olla vale (seda pole MASTER.SCP-s, kuid sarnane on).
 
 Akna sulgemisel lülitub SDR välja, kui seda CW jaoks vaja ei ole.
 
@@ -735,8 +765,11 @@ Võistluse sagedusalad ei **blokeeri** võimendit **kunagi**: väljaspool võist
 |---|---|
 | hamlib | rotaatori Hamlibi mudel, port |
 | gs232, spid, easycomm, prosistel, dcu1 | jadaport |
-| pstrotator | UDP-käsud PstRotatorile või YA-ROT-ile (vaikimisi 127.0.0.1:12000) |
+| ya-rot | YA-ROT samas arvutis: UDP-käsud pordile 12000 ja tagasi saadetud asend pordil 12001 (YA-ROT-is peab olema sisse lülitatud «PstRotator» kuulamine); YA-ROT-i taga võib olla ükskõik milline rootor |
+| pstrotator | UDP-käsud PstRotatorile (vaikimisi 127.0.0.1:12000) |
 | n1mm | N1MM-i UDP-vorming (port 12040) |
+
+**Automaatne pööramine** (valikuline, kast Impostazioni › Radio (Seaded › Transiiver) vahekaardil Rotore (Rootor)): kui kutsunguväljal oleva jaama lokaator on teada (kirjutatud, call historyst või KST vestlusest), pöörab rootor pärast 1,2 sekundit ilma kirjutamiseta ise selle poole; alla 3° erinevuse korral see ei liigu.
 
 **Alt+L** pöörab rotaatori kutsungi väljal oleva jaama suunas (riigi asimuudi või lokaatori järgi); **Alt+Shift+L** pikka teed pidi. Asimuut kuvatakse transiiveri olekus ja lokaatorite kaardil.
 
@@ -857,7 +890,7 @@ Menüü **File** (Fail):
 |---|---|
 | Esporta Cabrillo… (Ekspordi Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 võistluse päise ja kategooriaga, deklareeritud tulemuse ja QTC-dega |
 | Esporta ADIF… (Ekspordi ADIF…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (Ekspordi EDI) | üks fail `NOMINATIVO_banda.edi` sagedusala kohta (REG1TEST), teie valitud kaustas |
+| Esporta EDI (VHF)… (Ekspordi EDI) | üks fail `NOMINATIVO_banda.edi` sagedusala kohta (REG1TEST), teie valitud kaustas; iga SSB/CW QSO režiim tuletatakse kahest raportist (2 numbrit = kõne, 3 numbrit = CW): 1 SSB, 2 CW, 3 saadetud SSB ja vastu võetud CW, 4 saadetud CW ja vastu võetud SSB. Segatud QSO puhul piisab vastuvõetud raporti parandamisest |
 | Esporta CSV (Excel)… (Ekspordi CSV) | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-sildid, CSV printimiseks) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Tulemuse kokkuvõte…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-d, punktid ja kordajad sagedusalade kaupa, kordused, QTC, ODX, tulemus |
@@ -874,6 +907,10 @@ Cabrillo eripärad juhendite järgi:
 **Importimine.** **File › Importa Cabrillo/ADIF…** (Fail › Impordi Cabrillo/ADIF…) lisab QSO-d avatud võistlusele, jättes vahele juba olemasolevad (sama kutsung, sagedusala, režiim ja aeg). **File › Importa definizione N1MM (.udc)…** (Fail › Impordi N1MM-i kirjeldus) lisab võistluse (salvestatakse profiilis kausta `contest`): kontrollige punkte ja kordajaid, UDC ei kirjelda kõiki.
 
 Logi saatmine korraldajale toimub tema veebilehe kaudu või e-postiga, eksporditud Cabrillo (või EDI) failiga.
+
+### EDI-logide ettevalmistamine saatmiseks
+
+**File › Prepara i log EDI per l'invio…** (Fail › Valmista EDI-logid saatmiseks ette…) kirjutab kohe iga töötatud sagedusala kohta ühe EDI-faili kausta `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (nupuga **Cambia cartella…** (Muuda kausta…) valite teise), lisaks aruande `NOMINATIVO_CONTEST_controllo.txt`, ja kontrollib neid nii, nagu teevad kontrollrobotid (IARU/ARI robot, VHFcc, UBN aruanded). Üleval kokkuvõte sagedusalade kaupa: QSO-d, kordused, punktid, tulemus, ODX, sektsioon ja kategooria. Selle all märkused, sagedusala kaupa ja esmalt vead: puuduvad, vigased või 4-märgilised lokaatorid; lokaator, mis erineb andmebaasides olevast (call history, MasterVHF, CALL3, vhf.csv: näidatakse mõlemat) või sama jaama poolt teisel sagedusalal antust; teie omaga sama lokaator; sagedus väljaspool faili sagedusala; märkimata kordused; QSO-d väljaspool kuupäevi või võistluse kestusest pikemad; puuduvad, mittenumbrilised, korduvad või lünkadega RST-d ja järjekorranumbrid; režiimikood, mis ei klapi RST-dega; vigased kutsungid; puudulik päis (PCall, PWWLo, PSect, PBand, RName, e-post RHBBS-is, operaatorid mitme operaatori korral, TName); ümberarvutatud punktid, summad ja ODX; ebatavalised kaugused mikrolainetel. Euroopas võistluse ajal lokaatorit ei vahetata: teise lokaatoriga saadetud QSO või eri sagedusalade erineva PWWLo-ga failid on vead. Klõps märkusel valib QSO logis (topeltklõps logis selle parandamiseks); seejärel **Ricontrolla e riscrivi** (Kontrolli uuesti ja kirjuta üle). Kui juhendi sektsiooni pole valitud, ütleb aken seda ja **Dati e categoria…** (Andmed ja kategooria…) laseb selle valida. **Apri cartella** (Ava kaust) näitab faile, mis on valmis võistluse veebisaidile üleslaadimiseks.
 
 ## 15. Seaded, üks aken korraga
 
@@ -924,7 +961,7 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 | Coda del PTT (ms) (PTT saba) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) (PTT-port) | tühi | 10. peatükk |
 | Manipolazione CW (CW manipuleerimine) | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer (CW / Winkeyeri port) | tühi | tühi = CAT-port |
+| Porta CW / Winkeyer (CW / Winkeyeri port) | tühi | tühi = PTT port, kui PTT on teise pordi DTR/RTS-il (kahe liiniga liides: DTR = CW, RTS = PTT), muidu CAT-port |
 | Velocità CW (WPM) (CW kiirus) | 28 | 10–60; hiljem muudetakse PgUp/PgDn-ga |
 | Peso del CW (CW kaal) | 50 | 25–75 |
 | Audio e PTT via TCI (Heli ja PTT üle TCI) | väljas | SunSDR / ExpertSDR: häälsõnumid, AFSK ja TUNE RTTY-s üle TCI, koos PTT-ga |

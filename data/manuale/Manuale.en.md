@@ -88,7 +88,7 @@ Inside the profile folder:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** downloads `cty.dat` from country-files.com (AD1C) and `MASTER.SCP` from supercheckpartial.com. The files go into the profile; the program reloads them at once and reopens the contest, so countries and points are recalculated. A message in the bottom bar says what was updated.
 
-**Program updates.** At startup, at most once a day, YA-CONTEST checks on GitHub whether there is a newer version (test versions included). If there is, a window offers it: on Windows **Scarica e installa** (Download and install) downloads the right setup (64-bit or Windows 7 32-bit) and starts it, the program closes and logs and settings are kept; on other systems the release page opens. **Salta questa versione** (Skip this version) stops offering it at startup. **Aiuto › Controlla aggiornamenti del programma** (Help › Check for program updates) runs the check by hand; **Aiuto › Controllo automatico degli aggiornamenti** (Help › Automatic update check) turns it on or off.
+**Program updates.** At every start (after 15 seconds) and then every 6 hours, YA-CONTEST checks on GitHub whether there is a newer version (test versions included). If there is, a window offers it: on Windows **Scarica e installa** (Download and install) downloads the right setup (64-bit or Windows 7 32-bit) and starts it, the program closes and logs and settings are kept; on other systems the release page opens. **Salta questa versione** (Skip this version) stops offering it at startup. **Aiuto › Controlla aggiornamenti del programma** (Help › Check for program updates) runs the check by hand; **Aiuto › Controllo automatico degli aggiornamenti** (Help › Automatic update check) turns it on or off.
 
 **Included databases.** The package already contains `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF locators) and `vhfdb_eme_ghz.txt` (EME and GHz), in the program's `data/db` folder: check partial, N+1 and locators work right away. A file with the same name in the profile's `dati` folder takes the place of the included one. At the first start, and then every 7 days, the program downloads updated `cty.dat` and `MASTER.SCP` by itself (silently; a message appears only if there is something new). The VHF locators of the IARU robot are not downloaded automatically, because the site does not allow it to programs: the included copy stays until you put a new one in the `dati` folder. If check partial finds no database, a warning with the remedy appears in the pane.
 
@@ -765,8 +765,11 @@ The contest bands **never block** the amplifier: outside the contest you also op
 |---|---|
 | hamlib | Hamlib rotator model, port |
 | gs232, spid, easycomm, prosistel, dcu1 | serial port |
-| pstrotator | UDP commands to PstRotator or YA-ROT (default 127.0.0.1:12000) |
+| ya-rot | YA-ROT on the same PC: UDP commands on port 12000 and return position on 12001 (in YA-ROT the «PstRotator» listener must be active); YA-ROT can have any rotator behind it |
+| pstrotator | UDP commands to PstRotator (default 127.0.0.1:12000) |
 | n1mm | N1MM UDP format (port 12040) |
+
+**Automatic rotation** (optional, box in Impostazioni › Radio (Settings › Radio), Rotore (Rotator) tab): when the locator of the station in the callsign field is known (typed, from the call history or from the KST chat), after 1.2 seconds without typing the rotator turns toward it by itself; it does not move for differences below 3°.
 
 **Alt+L** turns the rotator toward the station in the callsign field (from the country's azimuth or from the locator); **Alt+Shift+L** long path. The azimuth appears in the radio status and on the locator map.
 
@@ -904,6 +907,10 @@ Cabrillo specifics, according to the rules:
 **Importing.** **File › Importa Cabrillo/ADIF…** (File › Import Cabrillo/ADIF…) adds the QSOs to the open contest, skipping those already present (same callsign, band, mode and time). **File › Importa definizione N1MM (.udc)…** (File › Import N1MM definition (.udc)…) adds a contest (saved in `contest` in the profile): check points and multipliers, the UDC does not describe them all.
 
 The log is submitted to the organiser through their website or by e-mail, with the exported Cabrillo (or EDI) file.
+
+### Preparing the EDI logs for submission
+
+**File › Prepara i log EDI per l'invio…** (File › Prepare EDI logs for submission…) immediately writes one EDI file for each band worked in `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (with **Cambia cartella…** (Change folder…) you choose another one), plus the report `NOMINATIVO_CONTEST_controllo.txt`, and checks them as the log-checking robots do (IARU/ARI robot, VHFcc, UBN reports). At the top, the summary per band: QSOs, dupes, points, score, ODX, section and category. Below, the findings, band by band and errors first: missing, invalid or 4-character locators; locator different from the one in the databases (call history, MasterVHF, CALL3, vhf.csv: both are shown) or from the one given by the same station on another band; locator equal to yours; frequency outside the band of the file; unmarked dupes; QSOs outside the dates or longer than the contest duration; RST and serial numbers missing, non-numeric, repeated or with gaps; mode code that does not match the RSTs; invalid callsigns; incomplete header (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operators for multi-operator, TName); points, totals and ODX recalculated; unusual distances on the microwaves. In Europe the locator is not changed during the contest: a QSO sent with another locator, or files of different bands with different PWWLo, are errors. A click on a finding selects the QSO in the log (double-click on the log to correct it); then **Ricontrolla e riscrivi** (Check again and rewrite). If the rules section has not been chosen, the window says so and **Dati e categoria…** (Data and category…) lets you choose it. **Apri cartella** (Open folder) shows the files ready to upload to the contest website.
 
 ## 15. Settings, one window at a time
 

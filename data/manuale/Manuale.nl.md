@@ -88,6 +88,10 @@ In de profielmap:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** downloadt `cty.dat` van country-files.com (AD1C) en `MASTER.SCP` van supercheckpartial.com. De bestanden komen in het profiel; het programma leest ze meteen opnieuw in en heropent de contest, zodat landen en punten opnieuw worden berekend. Een bericht in de balk onderaan meldt wat is bijgewerkt.
 
+**Programma-updates.** Bij elke start (na 15 seconden) en daarna elke 6 uur kijkt YA-CONTEST op GitHub of er een nieuwere versie is (ook testversies). Zo ja, dan stelt een venster die voor: op Windows downloadt **Scarica e installa** (Downloaden en installeren) de juiste setup (64 bit of Windows 7 32 bit) en start die, het programma sluit en logs en instellingen blijven bewaard; op andere systemen opent de releasepagina. **Salta questa versione** (Deze versie overslaan) stelt haar niet meer voor bij het opstarten. **Aiuto › Controlla aggiornamenti del programma** (Help › Controleren op programma-updates) doet de controle met de hand; **Aiuto › Controllo automatico degli aggiornamenti** (Help › Automatische updatecontrole) zet die aan of uit.
+
+**Meegeleverde databases.** Het pakket bevat al `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-locators) en `vhfdb_eme_ghz.txt` (EME en GHz), in de map `data/db` van het programma: check partial, N+1 en de locators werken meteen. Een bestand met dezelfde naam in de map `dati` van het profiel neemt de plaats in van het meegeleverde. Bij de eerste start, en daarna elke 7 dagen, downloadt het programma zelf bijgewerkte `cty.dat` en `MASTER.SCP` (stil; alleen als er iets nieuws is verschijnt een melding). De VHF-locators van de IARU-robot worden niet vanzelf gedownload, omdat de site dat programma's niet toestaat: de meegeleverde kopie blijft tot je een nieuwe in de map `dati` zet. Als check partial geen enkele database vindt, verschijnt in het venster een waarschuwing met de oplossing.
+
 **Impostazioni › Apri cartella banche dati…** (Instellingen › Map met databases openen…) opent de map `dati`. Je kunt er met de hand naartoe kopiëren:
 
 | Bestand | Gebruik |
@@ -138,7 +142,11 @@ Met **Impostazioni › Disposizione pannelli…** (Instellingen › Indeling van
 
 In VHF-contests is de kaart optioneel: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Instellingen › Kaart in VHF-contests: ja/nee — wijzigen) (standaard ja).
 
-Het paneel **Testo ricevuto** (Ontvangen tekst) verschijnt alleen in digitale modi (RTTY, PSK, FT8, FT4) en in CW met de decoder aan. Het paneel **QTC** verschijnt alleen in contests met QTC's (WAE). In contests met locators is de kaart de locatorkaart.
+Tussen de kolommen zit een scheiding die je met de muis versleept om de kolommen breder of smaller te maken (band map, log, check, punten/kaart); de gekozen breedtes blijven bewaard, voor elke indeling.
+
+Het paneel **Testo ricevuto** (Ontvangen tekst) verschijnt alleen in digitale modi (RTTY, PSK, FT8, FT4) en in CW met de decoder aan. Het paneel **QTC** verschijnt alleen in contests met QTC's (WAE). In contests met locators is de kaart de locatorkaart. De locatorkaart verschuif je door ze met de muis te slepen; het muiswiel verandert de zoom (het punt onder de muis blijft staan); dubbelklik = weer gecentreerd op je locator. Een klik op een stip toont 15 seconden lang de details van de QSO: roepnaam, tijd, band, mode, verzonden en ontvangen uitwisseling, km, punten en bonus. In de titel van de kaart: **Etichette** (Labels) (namen van de vakken, als er ruimte is) en **Confini** (Grenzen) (kusten en landsgrenzen, ook op de zonekaarten); de keuzes blijven bewaard. De keuze **Stati USA** (VS-staten) toont de 50 staten (Alaska en Hawaii in het kader onderaan): groen de gewerkte (uit de ontvangen uitwisseling), met de telling onderaan.
+
+**Scorebalk.** Onder de radiobalk, groot: QSO's, punten, multipliers (als de contest die heeft), QTC's en rate. In de radiobalk, naast de status van de radio: in VHF-contests de **ODX** (roepnaam en km), met de score rechts in de balk; op HF de **score**. In het log toont de laatste kolom de nieuwe multipliers en, in contests met bonus (IAC: nieuw vak), de bonus die met die QSO is behaald (bv. «bonus +500 JN61»).
 
 **Logregels.** Rechtsklikken op een logregel opent het bewerkingsvenster van die QSO (OK slaat op, Annuleren laat alles zoals het was; de score wordt in elk geval opnieuw berekend). Rechtsklikken op het lege deel van het log opent een menu om te kiezen hoeveel rijen zichtbaar zijn (alle, laatste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Instellingen › Logregels: … — wijzigen) wisselt beurtelings tussen alle, laatste 5, 10, 15, 20. Met een getal krijgt het log de hoogte van dat aantal regels en gaat de rest van de ruimte naar de ontvangen tekst en de waterval.
 
@@ -182,6 +190,8 @@ Meerdere panelen in dezelfde zone worden tabbladen. Een lege zone verdwijnt; zon
 
 Het lettertype van de interface geldt volledig vanaf de volgende start; grootte en vaste breedte direct (sommige velden vanaf de volgende start).
 
+**Per deel van het venster.** Onder de algemene vakken staat een tabel met een rij voor elk deel van het venster: Log, Bandmap en cluster, Check partial, Ontvangen tekst (RTTY/CW), Punten, QTC, Kaart en Invoerregel (roepnaam, uitwisselingsvelden en de informatieregels eronder; de toetsen F1–F12 niet). Kies voor elk het **lettertype** («come il resto» (zoals de rest) = het algemene) en de **grootte** in punten, betrokken op de hoofdtekst van het deel (bijvoorbeeld de roepnamen van check partial of het roepnaamveld); «auto» = standaardgrootte, tussen haakjes vermeld. De rest van het deel (titels, kopteksten, velden) groeit of krimpt naar verhouding mee, ook de in de bandmap getekende roepnamen en de teksten van de kaart. Het voorbeeld toont de keuze; **Ripristina** (Herstellen) zet een rij terug op «come il resto / auto», **Ripristina tutte le sezioni** (Alle delen herstellen) zet ze allemaal terug. De keuzes gelden direct na OK, zonder herstart, en komen bovenop de algemene Grootte (%).
+
 **Tema chiaro / scuro** (Licht / donker thema, menu Impostazioni) verandert de kleuren meteen; standaard is het thema donker.
 
 ### De panelen
@@ -190,7 +200,9 @@ Het lettertype van de interface geldt volledig vanaf de volgende start; grootte 
 
 **Check partial.** Vier groepen: roepnamen uit MASTER.SCP/Master.dta die bevatten wat je typt (de identieke in kleur), **N+1** (roepnamen die één teken verschillen, gesorteerd naar de typische fout van de modus), **Nel log** (In het log: laatste QSO's met gelijkende roepnamen; in grijs die op de huidige band), **Call history / locatore** (Call history / locator). Klik op een roepnaam: hij gaat naar het roepnaamveld.
 
-**Score.** Tabel per band met QSO's, punten en een kolom voor elk type multiplier, dan de totalen, de score, de formule, de dubbele verbindingen, de rate over de laatste 10 en 100 QSO's en de duur.
+**Multipliers per band en per mode** (**Modifica › Moltiplicatori per banda e per modo…** (Bewerken › Multipliers per band en per mode…) of **Ctrl+M**): een venster met een tabel voor elk type multiplier (land, zone, IOTA, provincie…); voor elke gewerkte waarde een vinkje in de kolommen van de banden en modes (CW, SSB, DIG) waarin je hem al hebt gewerkt, en onderaan de totalen. Het wordt bij elke QSO vanzelf bijgewerkt; het vak **Cerca** (Zoeken) filtert (bv. DL, 14, EU-031).
+
+**Score.** Tabel per band met QSO's, punten en een kolom voor elk type multiplier, dan de totalen, de score, de formule, (vanaf 50 MHz) de kolommen **Media pt** (Gem. pnt) (punten per QSO, met de berekening van het reglement) en **Media km** (Gem. km) (echt gemiddelde van de afstand, zonder multipliers of bonuspunten), de dubbele verbindingen, de rate over de laatste 10 en 100 QSO's en de duur.
 
 **Bandmap en cluster.** De spots van de huidige band uit de laatste 30 minuten, op een klikbare frequentieliniaal (hoofdstuk 11).
 
@@ -203,7 +215,7 @@ Het lettertype van de interface geldt volledig vanaf de volgende start; grootte 
 
 ### Nieuwe contest
 
-**File › Nuovo contest…** (Bestand › Nieuwe contest…) opent de lijst met contests. Typ in het veld **Cerca** (Zoeken) een deel van de naam of van de Cabrillo-code. Elke regel toont naam, Cabrillo-code, modi, periode en versie van het reglement. **Apri** (Openen) of dubbelklik: de contest opent met een nieuw log, `CODICE_AAAAMMGG_HHMM.yalog` in de logmap.
+**File › Nuovo contest…** (Bestand › Nieuwe contest…) opent de lijst met contests. Typ in het veld **Cerca** (Zoeken) een deel van de naam of van de Cabrillo-code. Elke regel toont naam, Cabrillo-code, modi, periode en versie van het reglement. Rechts kies je het bereik (**Tutti** (Alle), **HF**, **VHF / UHF / SHF**) en de weergave: **lijst** (twee regels per contest, standaard) of **tabel** (één regel per contest met de kolommen Contest, Cabrillo, Modes, Banden, Wanneer; een klik op een kolomtitel sorteert, nog een klik keert om; de volledige tekst verschijnt als je er met de muis over gaat). De gekozen weergave blijft bewaard. **Apri** (Openen) of dubbelklik: de contest opent met een nieuw log, `CODICE_AAAAMMGG_HHMM.yalog` in de logmap.
 
 Bij het opstarten heropent het programma de laatste contest en het laatste log. Als een contest wordt geopend zonder opgegeven log, is het bestand `CODICE_AAAA.yalog`.
 
@@ -222,7 +234,7 @@ Het `.yalog`-log is een tekstbestand waaraan alleen wordt toegevoegd: elke invoe
 
 ### Gegevens en categorie van deze contest
 
-**Impostazioni › Dati e categoria di questo contest…** (Instellingen › Gegevens en categorie van deze contest…) bevat de header van de Cabrillo, van de EDI en van de online score. Elke contest heeft zijn eigen waarden; de eerste keer wordt uitgegaan van de waarden die in gebruik zijn.
+**Impostazioni › Dati e categoria di questo contest…** (Instellingen › Gegevens en categorie van deze contest…) bevat de header van de Cabrillo, van de EDI en van de online score. Bovenaan, **Stazione in questo contest** (Station in deze contest): roepnaam en locator die alleen in deze contest worden gebruikt (standaard de algemene uit **Impostazioni › Stazione** (Instellingen › Station); bijvoorbeeld een speciale roepnaam of een portable locator). In de radiobalk, vóór de frequentie, verschijnen roepnaam en locator van de geopende contest. Elke contest heeft zijn eigen waarden; de eerste keer wordt uitgegaan van de waarden die in gebruik zijn.
 
 | Veld | Wat het doet |
 |---|---|
@@ -250,7 +262,7 @@ Typ de roepnaam: alles wordt automatisch in hoofdletters gezet. Vanaf 3 tekens v
 2. **DOPPIO su questa banda** (DUBBEL op deze band, grijs), of **Nuovo moltiplicatore: …** (Nieuwe multiplier: …), of **Nuovo · n punti** (Nieuw · n punten). De roepnaam krijgt een kleur zoals in N1MM: **groen** als hij minstens twee verschillende multipliers waard is (bv. CQ-zone en land), **rood** als hij er één waard is, doorgestreept als hij dubbel is;
 3. met QRZ.com actief: naam, plaats, locator, QSL-manager en LoTW (hoofdstuk 13).
 
-De uitwisselingsvelden veranderen naargelang de contest en, als het reglement dat voorziet, naargelang de roepnaam (bv. W/VE of DX). Het RST-veld wordt automatisch ingevuld met 599 (59 in telefonie). De velden voor de CQ- en ITU-zone worden ingevuld uit de cty.dat; als je de zone corrigeert, blijft de jouwe staan. De call history vult de lege velden in met de al bekende uitwisseling.
+De uitwisselingsvelden veranderen naargelang de contest en, als het reglement dat voorziet, naargelang de roepnaam (bv. W/VE of DX). In de invoerregel staat na de roepnaam eerst wat je verzendt: **RST tx** (aan te passen, bijvoorbeeld in een gemengde CW/SSB-QSO) en vet het **nummer** en de andere verzonden gegevens als de contest die voorschrijft; daarna wat je ontvangt (**RST rx**, nummer, locator, multiplier). Het RST-veld wordt automatisch ingevuld met 599 (59 in telefonie) en volgt de wisseling van mode: van CW naar SSB wordt 599 59 en omgekeerd (een rapport dat je zelf hebt geschreven, anders dan 59/599, blijft staan). De velden voor de CQ- en ITU-zone worden ingevuld uit de cty.dat; als je de zone corrigeert, blijft de jouwe staan. De call history vult de lege velden in met de al bekende uitwisseling.
 
 **Tussen de velden bewegen.** Spatie of Tab: volgend veld; vooruit wordt het al ingevulde RST-veld overgeslagen. Shift+Tab: vorig veld.
 
@@ -338,7 +350,8 @@ Het venster **Modifica QSO** (QSO bewerken):
 | Frequenza (kHz) (Frequentie) | de band wordt uit de frequentie herberekend |
 | Modo (Modus) | modus van de QSO |
 | Nominativo (Roepnaam) | |
-| Scambio ricevuto (separato da spazi) (Ontvangen uitwisseling, gescheiden door spaties) | een leeg veld schrijf je als «-», zodat de volgende velden op hun plaats blijven |
+| Ricevuto: RST, Ricevuto: Locatore, … (Ontvangen: RST, Ontvangen: Locator, …) | een vak voor elk onderdeel van de uitwisseling van de contest (zoals de aparte ADIF-velden: RST_RCVD, SRX, GRIDSQUARE…); heeft de QSO extra waarden, dan verschijnt **Ricevuto: altro** (Ontvangen: overig) |
+| RST inviato (Verzonden RST) | als je die verandert en de verzonden uitwisseling niet aanraakt, wordt ook de uitwisseling bijgewerkt (RST_SENT in de ADIF) |
 | Progressivo inviato (Verzonden volgnummer) | als je het nummer wijzigt en de verzonden uitwisseling niet aanraakt, wordt ook de uitwisseling bijgewerkt |
 | Scambio inviato (Verzonden uitwisseling) | zoals het in de Cabrillo verschijnt (bv. 599 015) |
 
@@ -644,8 +657,25 @@ Net als in NBMODES-IC8TEM kan een SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) de
 - de **oranje lijn** is de frequentie van de radio; onder de muis geeft een gestippelde lijn de frequentie van dat punt;
 - **klik** op een signaal: de radio gaat naar die frequentie (met de transverter van de radio, naar de juiste MF);
 - **zoom**: knoppen **+ / −** bovenaan of **Ctrl + muiswiel**, van ×1 (de hele ontvangen band) tot ×32; ingezoomd volgt de weergave de frequentie van de radio;
-- **muiswiel**: contrast van de waterval (bereik van 20 tot 100 dB);
+- **muiswiel**: dynamiek van de schaal (van 20 tot 100 dB); **Shift + muiswiel**: basisniveau;
 - met **LO lock** aan blijft het venster staan terwijl de radio binnen de ontvangen band beweegt; het verschuift pas als de frequentie buiten de randen komt.
+
+**Split vanuit de panadapter.** **Rechtsklik** op een punt van het spectrum: de radio zendt op die frequentie en blijft ontvangen waar hij is (split met VFO B, via Hamlib of rigctld). De zendfrequentie is de **rode stippellijn** (met «TX» en de frequentie onderaan en in de bovenste balk). Split uitzetten: **rechtsklik op de rode lijn** of de knop **Split off**. Als zenden in de bakensegmenten geblokkeerd is (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Instellingen › Radio, keyer en audio… › Transverter › Bakens)), wordt split in die segmenten met een waarschuwing geweigerd; in split controleert de bakenblokkering de zendfrequentie, niet de ontvangstfrequentie. Geen split tijdens het zenden.
+
+**Spots op het spectrum.** De clusterspots verschijnen boven het spectrum op hun frequentie, zoals in de band map: roepnaam in kleur volgens de status (multiplier, dubbel doorgestreept, nieuw), labels over meerdere regels verdeeld zodat ze niet overlappen (die geen plaats vinden blijven een streepje op de frequentie). **Klik op de roepnaam** = QSY, roepnaam in het veld en S&P, zoals in de band map; de muis boven het label vertelt wie hem gespot heeft en het commentaar. Het vak **Spot** in de balk verbergt ze.
+
+**VHF-contests: ON4KST-chat en cluster.** Met de module **YA-CONTEST-VHF** open en verbonden met de ON4KST-chat komen berichten met een frequentie in de contestband («QRV 144.300», «cq 144,050 cw», «144300», ook de afkorting «.370», die in de huidige band geldt) bij de panadapter: het station verschijnt op het spectrum met een **paars** label en een kader. In VHF-contests (banden vanaf 50 MHz) staat rechts een **kolom** met de ON4KST-berichten met frequentie (gemarkeerd KST) en de clusterspots van de band, de nieuwste bovenaan; een klik op een regel = QSY en roepnaam in het veld. Het vak **Elenco** (Lijst) toont of verbergt hem.
+
+**Snelheid, middeling en kleuren.** In de balk van de panadapter, en in **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Instellingen › Radio, keyer en audio… › Panadapter SDRplay):
+
+- **righe/s** (regels/s): snelheid van de waterval (van 2 tot 40 regels per seconde);
+- **media** (middeling): middeling van het spectrum over ongeveer N regels (1 = geen): een rustiger lijn maakt zwakke signalen beter zichtbaar;
+- **colori** (kleuren) van de waterval: **blu notte** (nachtblauw) (standaard) en **NBMODES default**, dezelfde als in NBMODES-IC8TEM, daarna klassiek, vuur, grijs, fosfor, regenboog; de spectrumlijn is groen zoals in NBMODES-IC8TEM.
+- **scala fissa** (vaste schaal) (past zich niet vanzelf aan): het **basisniveau** (dB) is de donkerste kleur van de waterval en de bodem van het spectrum, de **dynamiek** (dB) loopt van het basisniveau tot de lichtste kleur. **base − / base +** (of **Shift + muiswiel**) verschuiven het basisniveau, het **muiswiel** verandert de dynamiek; **base = rumore** (basis = ruis) zet het basisniveau één keer net onder de huidige ruis, daarna blijft het vast. Het vak **Auto** (standaard uit) laat het basisniveau de ruis volgen. Niveau en dynamiek worden bewaard.
+
+Bij het openen vult de waterval zich van boven: daaronder staat de laagste kleur van het palet tot de geschiedenis onderaan aankomt.
+
+**CW-skimmer (VHF-contests).** In VHF-contests decodeert YA-CONTEST, zolang de SDR ontvangt (panadapter open of CW-ontvangst via de SDR), zelf de CW van de hele ontvangen band: hij vindt de smalle draaggolven boven de ruis (de sterkste eerst, standaard tot 12 tegelijk), decodeert elke draaggolf met de klassieke decoder en haalt er de roepnamen uit. Een roepnaam komt alleen in de band map als hij twee keer ontvangen is, of één keer na CQ, TEST of DE als MASTER.SCP hem kent; de locator die direct daarna wordt gezonden komt ernaast (SKM JN45). De skimmerspots hebben een **lichtblauwe ruit** vóór de roepnaam en «SKM» met de snelheid rechts; in de panadapter heeft het label een gestippeld kader en in de zijkolom de afkorting SKM. De frequentie is de echte van de draaggolf (met transverters). Roepnamen die op **/B** eindigen zijn **bakens**, en dat zijn ook alle decoderingen in de bakensegmenten (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **amber**, cursief, met het woord «beacon»; ze zijn nieuw noch multiplier, Ctrl+Omhoog/Omlaag slaat ze over en de klik brengt alleen de radio erheen om te luisteren, zonder roepnaam in het veld. Het vak **Skimmer** in de balk van de panadapter zet hem aan of uit (ernaast: open kanalen en gevonden roepnamen); in **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Instellingen › Radio, keyer en audio… › Panadapter SDRplay) staan ook het aantal **kanalen** en de **minimale SNR** (standaard 10 dB, gemeten in het kanaal van ongeveer 100 Hz). De decodering kan goed overweg met signalen vanaf ongeveer 6 dB boven de ruis in 500 Hz; daaronder, of met sterke QSB en onregelmatig handseinen, kan hij tekens verliezen of verkeerd lezen: een roepnaam met «?» in de band map is misschien fout (hij staat niet in MASTER.SCP, maar een vergelijkbare wel).
 
 Bij het sluiten van het venster gaat de SDR uit, als hij niet nodig is voor CW.
 
@@ -735,8 +765,11 @@ De banden van de contest **blokkeren** de versterker **nooit**: buiten de contes
 |---|---|
 | hamlib | Hamlib-model van de rotor, poort |
 | gs232, spid, easycomm, prosistel, dcu1 | seriële poort |
-| pstrotator | UDP-commando's naar PstRotator of YA-ROT (standaard 127.0.0.1:12000) |
+| ya-rot | YA-ROT op dezelfde pc: UDP-commando's op poort 12000 en teruggemelde positie op 12001 (in YA-ROT moet het luisteren «PstRotator» aan staan); achter YA-ROT kan elke rotor zitten |
+| pstrotator | UDP-commando's naar PstRotator (standaard 127.0.0.1:12000) |
 | n1mm | UDP-formaat van N1MM (poort 12040) |
+
+**Automatisch draaien** (optioneel, vakje in Impostazioni › Radio (Instellingen › Radio), tabblad Rotore (Rotor)): als de locator van het station in het roepnaamveld bekend is (getypt, uit de call history of uit de KST-chat), draait de rotor na 1,2 seconde zonder typen vanzelf naar dat station; bij verschillen onder 3° beweegt hij niet.
 
 **Alt+L** draait de rotor naar het station in het roepnaamveld (uit de azimut van het land of uit de locator); **Alt+Shift+L** lange weg. De azimut verschijnt in de status van de radio en op de locatorkaart.
 
@@ -857,7 +890,7 @@ Menu **File** (Bestand):
 |---|---|
 | Esporta Cabrillo… (Cabrillo exporteren…) | `NOMINATIVO.log`, Cabrillo 3 met de header en de categorie van de contest, de opgegeven score en de QTC's |
 | Esporta ADIF… (ADIF exporteren…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (EDI exporteren (VHF)…) | één bestand `NOMINATIVO_banda.edi` per band (REG1TEST), in de map die je kiest |
+| Esporta EDI (VHF)… (EDI exporteren (VHF)…) | één bestand `NOMINATIVO_banda.edi` per band (REG1TEST), in de map die je kiest; de mode van elke QSO in SSB/CW wordt afgeleid uit de twee rapporten (2 cijfers = telefonie, 3 cijfers = CW): 1 SSB, 2 CW, 3 verzonden SSB en ontvangen CW, 4 verzonden CW en ontvangen SSB. Voor een gemengde QSO volstaat het om het ontvangen rapport te corrigeren |
 | Esporta CSV (Excel)… (CSV exporteren (Excel)…) | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-labels (CSV om af te drukken)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Samenvatting score…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO's, punten en multipliers per band, dubbele verbindingen, QTC, ODX, score |
@@ -874,6 +907,10 @@ Bijzonderheden van de Cabrillo, volgens de reglementen:
 **Importeren.** **File › Importa Cabrillo/ADIF…** (Bestand › Cabrillo/ADIF importeren…) voegt de QSO's toe aan de geopende contest, waarbij al aanwezige QSO's worden overgeslagen (zelfde roepnaam, band, modus en tijd). **File › Importa definizione N1MM (.udc)…** (Bestand › N1MM-definitie importeren (.udc)…) voegt een contest toe (opgeslagen in `contest` in het profiel): controleer punten en multipliers, de UDC beschrijft ze niet allemaal.
 
 Het log stuur je naar de organisator via diens website of per e-mail, met het geëxporteerde Cabrillo- (of EDI-)bestand.
+
+### De EDI-logs voorbereiden voor inzending
+
+**File › Prepara i log EDI per l'invio…** (Bestand › EDI-logs voorbereiden voor inzending…) schrijft meteen een EDI-bestand voor elke gewerkte band in `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (met **Cambia cartella…** (Map wijzigen…) kies je een andere), plus het rapport `NOMINATIVO_CONTEST_controllo.txt`, en controleert ze zoals de controlerobots doen (IARU/ARI-robot, VHFcc, UBN-rapporten). Bovenaan het overzicht per band: QSO's, dubbele, punten, score, ODX, sectie en categorie. Daaronder de meldingen, band per band en eerst de fouten: ontbrekende, ongeldige of 4-tekens locators; locator anders dan die in de databases (call history, MasterVHF, CALL3, vhf.csv: beide worden getoond) of dan die door hetzelfde station op een andere band is gegeven; locator gelijk aan de jouwe; frequentie buiten de band van het bestand; niet gemarkeerde dubbele; QSO's buiten de data of langer dan de duur van de contest; RST en volgnummers ontbrekend, niet numeriek, herhaald of met gaten; modecode die niet klopt met de RST's; ongeldige roepnamen; onvolledige header (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operators bij multi-operator, TName); punten, totalen en ODX herberekend; ongebruikelijke afstanden op de microgolven. In Europa verandert de locator niet tijdens de contest: een QSO verzonden met een andere locator, of bestanden van verschillende banden met verschillende PWWLo, zijn fouten. Een klik op een melding selecteert de QSO in het log (dubbelklik in het log om hem te corrigeren); daarna **Ricontrolla e riscrivi** (Opnieuw controleren en herschrijven). Als de sectie van het reglement niet gekozen is, zegt het venster dat en laat **Dati e categoria…** (Gegevens en categorie…) haar kiezen. **Apri cartella** (Map openen) toont de bestanden die klaar zijn om naar de website van de contest te uploaden.
 
 ## 15. Instellingen, venster voor venster
 
@@ -924,7 +961,7 @@ Met OK wordt de contest heropend en worden de punten herberekend.
 | Coda del PTT (ms) (PTT-naloop) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) (PTT-poort) | leeg | hoofdstuk 10 |
 | Manipolazione CW (CW-seinen) | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer (CW-/Winkeyer-poort) | leeg | leeg = CAT-poort |
+| Porta CW / Winkeyer (CW-/Winkeyer-poort) | leeg | leeg = PTT-poort als de PTT op DTR/RTS van een andere poort zit (interface met twee lijnen: DTR = CW, RTS = PTT), anders CAT-poort |
 | Velocità CW (WPM) (CW-snelheid) | 28 | 10–60; daarna te wijzigen met PgUp/PgDn |
 | Peso del CW (CW-gewicht) | 50 | 25–75 |
 | Audio e PTT via TCI (Audio en PTT via TCI) | uit | SunSDR / ExpertSDR: spraakberichten, AFSK en TUNE in RTTY via TCI, PTT inbegrepen |

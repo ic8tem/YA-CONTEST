@@ -88,6 +88,10 @@ I profilmappen:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** hämtar `cty.dat` från country-files.com (AD1C) och `MASTER.SCP` från supercheckpartial.com. Filerna hamnar i profilen; programmet läser in dem direkt och öppnar contesten igen, så att länder och poäng räknas om. Ett meddelande i fältet längst ned talar om vad som har uppdaterats.
 
+**Programuppdateringar.** Vid varje start (efter 15 sekunder) och sedan var 6:e timme kontrollerar YA-CONTEST på GitHub om det finns en nyare version (även testversioner). Om det gör det erbjuder ett fönster den: på Windows hämtar **Scarica e installa** (Hämta och installera) rätt setup (64 bitar eller Windows 7 32 bitar) och startar den, programmet stängs och loggar och inställningar behålls; på andra system öppnas release-sidan. **Salta questa versione** (Hoppa över den här versionen) erbjuder den inte längre vid start. **Aiuto › Controlla aggiornamenti del programma** (Hjälp › Sök efter programuppdateringar) gör kontrollen för hand; **Aiuto › Controllo automatico degli aggiornamenti** (Hjälp › Automatisk uppdateringskontroll) slår på eller av den.
+
+**Medföljande databaser.** Paketet innehåller redan `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokatorer) och `vhfdb_eme_ghz.txt` (EME och GHz) i programmets mapp `data/db`: check partial, N+1 och lokatorerna fungerar direkt. En fil med samma namn i profilens mapp `dati` ersätter den medföljande. Vid första starten, och sedan var 7:e dag, hämtar programmet själv uppdaterade `cty.dat` och `MASTER.SCP` (tyst; bara om det finns något nytt visas ett meddelande). VHF-lokatorerna från IARU-roboten hämtas inte automatiskt, eftersom webbplatsen inte tillåter det för program: den medföljande kopian ligger kvar tills du lägger en ny i mappen `dati`. Om check partial inte hittar någon databas visas en varning med åtgärden i panelen.
+
 **Impostazioni › Apri cartella banche dati…** (Inställningar › Öppna databasmappen…) öppnar mappen `dati`. Du kan kopiera dit manuellt:
 
 | Fil | Användning |
@@ -138,7 +142,11 @@ Med **Impostazioni › Disposizione pannelli…** (Inställningar › Panellayou
 
 I VHF-contester är kartan valfri: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Inställningar › Karta i VHF-contester: ja/nej — ändra) (standard ja).
 
-Panelen **Testo ricevuto** (Mottagen text) visas bara i digitala trafiksätt (RTTY, PSK, FT8, FT4) och i CW med avkodaren påslagen. Panelen **QTC** visas bara i contester med QTC (WAE). I contester med lokatorer är kartan lokatorkartan.
+Mellan kolumnerna finns en avdelare som man drar med musen för att göra kolumnerna bredare eller smalare (band map, logg, check, poäng/karta); de valda bredderna behålls, för varje layout.
+
+Panelen **Testo ricevuto** (Mottagen text) visas bara i digitala trafiksätt (RTTY, PSK, FT8, FT4) och i CW med avkodaren påslagen. Panelen **QTC** visas bara i contester med QTC (WAE). I contester med lokatorer är kartan lokatorkartan. Lokatorkartan flyttas genom att dra den med musen; mushjulet ändrar zoomen (punkten under musen står still); dubbelklick = centrerad på din lokator igen. Ett klick på en prick visar i 15 sekunder detaljerna om QSO:t: anropssignal, tid, band, mode, skickad och mottagen utväxling, km, poäng och bonus. I kartans titel: **Etichette** (Etiketter) (rutornas namn, när det finns plats) och **Confini** (Gränser) (kuster och landsgränser, även på zonkartorna); valen behålls. Valet **Stati USA** (USA-stater) visar de 50 delstaterna (Alaska och Hawaii i rutan längst ner): gröna är de körda (enligt den mottagna utväxlingen), med antalet längst ner.
+
+**Poängrad.** Under radioraden, i stor stil: QSO, poäng, multiplikatorer (om contesten har sådana), QTC och rate. I radioraden, bredvid radions status: i VHF-contester **ODX** (anropssignal och km), med poängsumman till höger i raden; på HF **poängsumman**. I loggen visar sista kolumnen de nya multiplikatorerna och, i contester med bonus (IAC: ny ruta), bonusen som togs med det QSO:t (t.ex. «bonus +500 JN61»).
 
 **Loggrader.** Högerklick på en loggrad öppnar redigeringsfönstret för det QSO:t (OK sparar, Avbryt lämnar det som det var; poängen räknas om från början i båda fallen). Högerklick på den tomma delen av loggen öppnar en meny där du väljer hur många rader som syns (alla, senaste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Inställningar › Loggrader: … — ändra) växlar i tur och ordning mellan alla, senaste 5, 10, 15, 20. Med ett tal får loggen höjden av så många rader och resten av utrymmet går till den mottagna texten och vattenfallet.
 
@@ -182,6 +190,8 @@ Flera paneler i samma zon blir flikar. En tom zon försvinner; utan mitten tar d
 
 Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast teckenbredd direkt (vissa fält från nästa start).
 
+**Per del av fönstret.** Under de allmänna rutorna finns en tabell med en rad för varje del av fönstret: Logg, Bandmap och cluster, Check partial, Mottagen text (RTTY/CW), Poäng, QTC, Karta och Inmatningsrad (anropssignal, utväxlingsfält och informationsraderna under; inte tangenterna F1–F12). För varje del väljer du **typsnitt** («come il resto» (som resten) = det allmänna) och **storlek** i punkter, räknat på delens huvudtext (till exempel anropssignalerna i check partial eller anropssignalfältet); «auto» = standardstorlek, angiven inom parentes. Resten av delen (titlar, rubriker, fält) växer eller krymper i proportion, även anropssignalerna som ritas i bandmap och kartans texter. Förhandsvisningen visar valet; **Ripristina** (Återställ) återställer en rad till «come il resto / auto», **Ripristina tutte le sezioni** (Återställ alla delar) återställer alla. Valen gäller direkt efter OK, utan omstart, och läggs till den allmänna Storleken (%).
+
 **Tema chiaro / scuro** (Ljust / mörkt tema, menyn Impostazioni) byter färgerna direkt; som standard är temat mörkt.
 
 ### Panelerna
@@ -190,7 +200,9 @@ Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast te
 
 **Check partial.** Fyra grupper: anropssignaler från MASTER.SCP/Master.dta som innehåller det du skriver (den identiska i färg), **N+1** (anropssignaler som skiljer sig med ett tecken, sorterade efter trafiksättets typiska fel), **Nel log** (I loggen: senaste QSO med liknande anropssignaler; i grått de på aktuellt band), **Call history / locatore** (Call history / lokator). Klick på en anropssignal: den hamnar i anropssignalfältet.
 
-**Poäng.** Tabell per band med QSO, poäng och en kolumn för varje typ av multiplikator, sedan summorna, poängsumman, formeln, dubbletterna, raten över de senaste 10 och 100 QSO:na och tiden.
+**Multiplikatorer per band och per mode** (**Modifica › Moltiplicatori per banda e per modo…** (Redigera › Multiplikatorer per band och per mode…) eller **Ctrl+M**): ett fönster med en tabell för varje typ av multiplikator (land, zon, IOTA, provins…); för varje körd värde en bock i kolumnerna för de band och moder (CW, SSB, DIG) där du redan har kört det, och längst ner summorna. Det uppdateras av sig självt vid varje QSO; rutan **Cerca** (Sök) filtrerar (t.ex. DL, 14, EU-031).
+
+**Poäng.** Tabell per band med QSO, poäng och en kolumn för varje typ av multiplikator, sedan summorna, poängsumman, formeln, (från 50 MHz och uppåt) kolumnerna **Media pt** (Snitt poäng) (poäng per QSO, med regelverkets beräkning) och **Media km** (Snitt km) (verkligt medelvärde av avståndet, utan multiplikatorer eller bonuspoäng), dubbletterna, raten över de senaste 10 och 100 QSO:na och tiden.
 
 **Bandmap och kluster.** Spottar på aktuellt band från de senaste 30 minuterna, på en klickbar frekvenslinjal (kapitel 11).
 
@@ -203,7 +215,7 @@ Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast te
 
 ### Ny contest
 
-**File › Nuovo contest…** (Arkiv › Ny contest…) öppnar listan över contester. Skriv en del av namnet eller Cabrillo-koden i fältet **Cerca** (Sök). Varje rad visar namn, Cabrillo-kod, trafiksätt, period och regelverkets version. **Apri** (Öppna) eller dubbelklick: contesten öppnas med en ny logg, `CODICE_AAAAMMGG_HHMM.yalog` i loggmappen.
+**File › Nuovo contest…** (Arkiv › Ny contest…) öppnar listan över contester. Skriv en del av namnet eller Cabrillo-koden i fältet **Cerca** (Sök). Varje rad visar namn, Cabrillo-kod, trafiksätt, period och regelverkets version. Till höger väljer man omfång (**Tutti** (Alla), **HF**, **VHF / UHF / SHF**) och vy: **lista** (två rader per contest, standard) eller **tabell** (en rad per contest med kolumnerna Contest, Cabrillo, Moder, Band, När; ett klick på en kolumnrubrik sorterar, ett till klick vänder ordningen; hela texten visas när man håller musen över). Den valda vyn behålls. **Apri** (Öppna) eller dubbelklick: contesten öppnas med en ny logg, `CODICE_AAAAMMGG_HHMM.yalog` i loggmappen.
 
 Vid start öppnar programmet den senaste contesten och den senaste loggen igen. Om en contest öppnas utan angiven logg blir filen `CODICE_AAAA.yalog`.
 
@@ -222,7 +234,7 @@ När du öppnar en contest:
 
 ### Uppgifter och klass för denna contest
 
-**Impostazioni › Dati e categoria di questo contest…** (Inställningar › Uppgifter och klass för denna contest…) innehåller huvudet för Cabrillo, EDI och onlinepoäng. Varje contest har sina egna värden; första gången utgår de från dem som används.
+**Impostazioni › Dati e categoria di questo contest…** (Inställningar › Uppgifter och klass för denna contest…) innehåller huvudet för Cabrillo, EDI och onlinepoäng. Överst, **Stazione in questo contest** (Station i denna contest): anropssignal och lokator som bara används i denna contest (som standard de allmänna från **Impostazioni › Stazione** (Inställningar › Station); till exempel en specialsignal eller en portabel lokator). I radioraden, före frekvensen, visas anropssignal och lokator för den öppna contesten. Varje contest har sina egna värden; första gången utgår de från dem som används.
 
 | Fält | Vad det gör |
 |---|---|
@@ -250,7 +262,7 @@ Skriv anropssignalen: allt blir automatiskt versaler. Från 3 tecken visas tre r
 2. **DOPPIO su questa banda** (DUBBLETT på detta band, grått), eller **Nuovo moltiplicatore: …** (Ny multiplikator: …), eller **Nuovo · n punti** (Ny · n poäng). Anropssignalen färgas som i N1MM: **grönt** om den är värd minst två olika multiplikatorer (t.ex. CQ-zon och land), **rött** om den är värd en, överstruken om den är en dubblett;
 3. med QRZ.com aktivt: namn, ort, lokator, QSL-manager och LoTW (kapitel 13).
 
-Utväxlingsfälten ändras efter contesten och, om regelverket föreskriver det, efter anropssignalen (t.ex. W/VE eller DX). RST-fältet fylls i automatiskt med 599 (59 i telefoni). Fälten för CQ- och ITU-zon fylls i från cty.dat; om du rättar zonen behålls din. Call history fyller i de tomma fälten med den redan kända utväxlingen.
+Utväxlingsfälten ändras efter contesten och, om regelverket föreskriver det, efter anropssignalen (t.ex. W/VE eller DX). I inmatningsraden kommer efter anropssignalen först det du skickar: **RST tx** (kan ändras, till exempel i ett blandat CW/SSB-QSO) och i fetstil **numret** och övriga skickade uppgifter när contesten kräver dem; sedan det du tar emot (**RST rx**, nummer, lokator, multiplikator). RST-fältet fylls i automatiskt med 599 (59 i telefoni) och följer bytet av mode: när man går från CW till SSB blir 599 till 59 och tvärtom (en rapport du själv har skrivit, annan än 59/599, ligger kvar). Fälten för CQ- och ITU-zon fylls i från cty.dat; om du rättar zonen behålls din. Call history fyller i de tomma fälten med den redan kända utväxlingen.
 
 **Flytta mellan fälten.** Mellanslag eller Tab: nästa fält; framåt hoppas det redan ifyllda RST-fältet över. Shift+Tab: föregående fält.
 
@@ -338,7 +350,8 @@ Fönstret **Modifica QSO** (Redigera QSO):
 | Frequenza (kHz) (Frekvens) | bandet räknas om utifrån frekvensen |
 | Modo (Trafiksätt) | QSO:ts trafiksätt |
 | Nominativo (Anropssignal) | |
-| Scambio ricevuto (separato da spazi) (Mottagen utväxling, åtskild med mellanslag) | ett tomt fält skrivs «-», så att följande fält stannar på sin plats |
+| Ricevuto: RST, Ricevuto: Locatore, … (Mottaget: RST, Mottaget: Lokator, …) | en ruta för varje del av contestens utväxling (som ADIF:s separata fält: RST_RCVD, SRX, GRIDSQUARE…); har QSO:t fler värden visas **Ricevuto: altro** (Mottaget: övrigt) |
+| RST inviato (Skickad RST) | ändrar du den utan att röra den skickade utväxlingen uppdateras även utväxlingen (RST_SENT i ADIF) |
 | Progressivo inviato (Sänt löpnummer) | om du ändrar numret och inte rör den sända utväxlingen uppdateras även utväxlingen |
 | Scambio inviato (Sänd utväxling) | som den visas i Cabrillo (t.ex. 599 015) |
 
@@ -644,8 +657,25 @@ Som i NBMODES-IC8TEM kan en SDRplay-mottagare (RSP1A, RSPdx, RSPduo…) stödja 
 - den **orange linjen** är radions frekvens; under musen visar en streckad linje frekvensen i punkten;
 - **klick** på en signal: radion går till den frekvensen (med radions transverter, till rätt MF);
 - **zoom**: knapparna **+ / −** överst eller **Ctrl + mushjul**, från ×1 (hela det mottagna bandet) till ×32; inzoomad följer vyn radions frekvens;
-- **mushjul**: vattenfallets kontrast (område från 20 till 100 dB);
+- **mushjul**: skalans dynamik (från 20 till 100 dB); **Shift + mushjul**: basnivå;
 - med **LO lock** på står fönstret stilla medan radion flyttar sig inom det mottagna bandet; det flyttas bara när frekvensen lämnar kanterna.
+
+**Split från panadaptern.** **Högerklick** på en punkt i spektrumet: radion sänder på den frekvensen och står kvar på mottagning där den är (split med VFO B, via Hamlib eller rigctld). Sändfrekvensen är den **röda streckade linjen** (med «TX» och frekvensen längst ner och i den övre raden). För att slå av split: **högerklick på den röda linjen** eller knappen **Split off**. Om sändning i fyrsegmenten är spärrad (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Inställningar › Radio, keyer och ljud… › Transverter › Fyrar)) avvisas split i de segmenten med en varning; i split kontrollerar fyrspärren sändfrekvensen, inte mottagningsfrekvensen. Ingen split under sändning.
+
+**Spottar på spektrumet.** Clusterspottarna visas ovanför spektrumet på sin frekvens, som i band map: anropssignal i färg efter status (multiplikator, dubblett överstruken, ny), etiketter fördelade på flera rader så att de inte överlappar (de som inte får plats blir ett streck på frekvensen). **Klick på anropssignalen** = QSY, anropssignal i fältet och S&P, som i band map; musen över etiketten visar vem som spottade och kommentaren. Rutan **Spot** i raden döljer dem.
+
+**VHF-contester: ON4KST-chatt och cluster.** Med modulen **YA-CONTEST-VHF** öppen och ansluten till ON4KST-chatten når meddelanden med en frekvens i contestbandet («QRV 144.300», «cq 144,050 cw», «144300», även förkortningen «.370», som gäller i aktuellt band) fram till panadaptern: stationen visas på spektrumet med **lila** etikett och en ram. I VHF-contester (band från 50 MHz och uppåt) finns till höger en **kolumn** med ON4KST-meddelandena med frekvens (märkta KST) och bandets clusterspottar, de senaste överst; ett klick på en rad = QSY och anropssignal i fältet. Rutan **Elenco** (Lista) visar eller döljer den.
+
+**Hastighet, medelvärde och färger.** I panadapterns rad, och i **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Inställningar › Radio, keyer och ljud… › SDRplay-panadapter):
+
+- **righe/s** (rader/s): vattenfallets hastighet (från 2 till 40 rader per sekund);
+- **media** (medelvärde): spektrumet medelvärdesbildas över ungefär N rader (1 = inget): en lugnare linje gör svaga signaler lättare att se;
+- vattenfallets **colori** (färger): **blu notte** (nattblå) (standard) och **NBMODES default**, samma som i NBMODES-IC8TEM, sedan klassisk, eld, grå, fosfor, regnbåge; spektrumlinjen är grön som i NBMODES-IC8TEM.
+- **scala fissa** (fast skala) (anpassar sig inte själv): **basnivån** (dB) är vattenfallets mörkaste färg och spektrumets botten, **dynamiken** (dB) går från basnivån till den ljusaste färgen. **base − / base +** (eller **Shift + mushjul**) flyttar basnivån, **mushjulet** ändrar dynamiken; **base = rumore** (bas = brus) lägger en gång basnivån strax under det nuvarande bruset, sedan ligger den fast. Rutan **Auto** (av som standard) låter basnivån följa bruset. Nivå och dynamik sparas.
+
+Vid öppning fylls vattenfallet uppifrån: nedanför finns palettens lägsta färg tills historiken når botten.
+
+**CW-skimmer (VHF-contester).** I VHF-contester avkodar YA-CONTEST, så länge SDR:en tar emot (panadapter öppen eller CW-mottagning från SDR:en), själv CW i hela det mottagna bandet: den hittar de smala bärvågorna över bruset (de starkaste först, som standard upp till 12 samtidigt), avkodar var och en med den klassiska avkodaren och tar fram anropssignalerna. En anropssignal kommer bara in i band map om den har tagits emot två gånger, eller en gång efter CQ, TEST eller DE om MASTER.SCP känner till den; lokatorn som sänds direkt efter hamnar bredvid (SKM JN45). Skimmerspottar har en **ljusblå romb** före anropssignalen och «SKM» med hastigheten till höger; i panadaptern har etiketten en streckad ram och i sidokolumnen förkortningen SKM. Frekvensen är bärvågens verkliga (med transvertrar). Anropssignaler som slutar på **/B** är **fyrar**, och det är även alla avkodningar i fyrsegmenten (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): i **bärnsten**, kursivt, med ordet «beacon»; de är varken nya eller multiplikatorer, Ctrl+Upp/Ned hoppar över dem och klicket tar bara radion dit för att lyssna, utan anropssignal i fältet. Rutan **Skimmer** i panadapterns rad slår på eller av den (bredvid: öppna kanaler och hittade anropssignaler); i **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Inställningar › Radio, keyer och ljud… › SDRplay-panadapter) finns också antalet **kanaler** och **minsta SNR** (10 dB som standard, mätt i kanalen på ungefär 100 Hz). Avkodningen klarar bra signaler från ungefär 6 dB över bruset i 500 Hz; därunder, eller med kraftig QSB och oregelbunden handnyckling, kan den tappa tecken eller läsa fel: en anropssignal med «?» i band map är kanske fel (den finns inte i MASTER.SCP men en liknande gör det).
 
 När fönstret stängs slås SDR:en av, om den inte behövs för CW.
 
@@ -735,8 +765,11 @@ Contestens band **spärrar aldrig** förstärkaren: utanför contesten kör man 
 |---|---|
 | hamlib | rotorns Hamlib-modell, port |
 | gs232, spid, easycomm, prosistel, dcu1 | serieport |
-| pstrotator | UDP-kommandon till PstRotator eller YA-ROT (standard 127.0.0.1:12000) |
+| ya-rot | YA-ROT på samma dator: UDP-kommandon på port 12000 och återrapporterad position på 12001 (i YA-ROT måste lyssningen «PstRotator» vara aktiv); bakom YA-ROT kan vilken rotor som helst sitta |
+| pstrotator | UDP-kommandon till PstRotator (standard 127.0.0.1:12000) |
 | n1mm | N1MM:s UDP-format (port 12040) |
+
+**Automatisk vridning** (valfri, ruta i Impostazioni › Radio (Inställningar › Radio), fliken Rotore (Rotor)): när lokatorn för stationen i anropssignalfältet är känd (inskriven, från call history eller från KST-chatten) vrider sig rotorn själv mot den efter 1,2 sekunder utan skrivande; den rör sig inte för skillnader under 3°.
 
 **Alt+L** vrider rotorn mot stationen i anropssignalfältet (utifrån landets azimut eller lokatorn); **Alt+Shift+L** long path. Azimuten visas i radions status och på lokatorkartan.
 
@@ -857,7 +890,7 @@ Menyn **File** (Arkiv):
 |---|---|
 | Esporta Cabrillo… (Exportera Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 med contestens huvud och klass, den uppgivna poängen och QTC:na |
 | Esporta ADIF… (Exportera ADIF…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (Exportera EDI (VHF)…) | en fil `NOMINATIVO_banda.edi` per band (REG1TEST), i den mapp du väljer |
+| Esporta EDI (VHF)… (Exportera EDI (VHF)…) | en fil `NOMINATIVO_banda.edi` per band (REG1TEST), i den mapp du väljer; varje QSO:s mode i SSB/CW härleds ur de två rapporterna (2 siffror = telefoni, 3 siffror = CW): 1 SSB, 2 CW, 3 sänt SSB och mottaget CW, 4 sänt CW och mottaget SSB. För ett blandat QSO räcker det att rätta den mottagna rapporten |
 | Esporta CSV (Excel)… (Exportera CSV (Excel)…) | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-etiketter (CSV för utskrift)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Poängsammanfattning…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, poäng och multiplikatorer per band, dubbletter, QTC, ODX, poängsumma |
@@ -874,6 +907,10 @@ Särdrag i Cabrillo, enligt regelverken:
 **Import.** **File › Importa Cabrillo/ADIF…** (Arkiv › Importera Cabrillo/ADIF…) lägger till QSO:na i den öppna contesten och hoppar över dem som redan finns (samma anropssignal, band, trafiksätt och tid). **File › Importa definizione N1MM (.udc)…** (Arkiv › Importera N1MM-definition (.udc)…) lägger till en contest (sparad i `contest` i profilen): kontrollera poäng och multiplikatorer, UDC beskriver inte alla.
 
 Loggen skickas till arrangören via arrangörens webbplats eller per e-post, med den exporterade Cabrillo- (eller EDI-)filen.
+
+### Förbereda EDI-loggarna för insändning
+
+**File › Prepara i log EDI per l'invio…** (Arkiv › Förbered EDI-loggar för insändning…) skriver direkt en EDI-fil för varje kört band i `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (med **Cambia cartella…** (Byt mapp…) väljer du en annan), plus rapporten `NOMINATIVO_CONTEST_controllo.txt`, och kontrollerar dem som rättningsrobotarna gör (IARU/ARI-robot, VHFcc, UBN-rapporter). Överst sammanfattningen per band: QSO, dubbletter, poäng, poängsumma, ODX, sektion och klass. Därunder anmärkningarna, band för band och felen först: saknade, ogiltiga eller 4-teckens lokatorer; lokator som skiljer sig från den i databaserna (call history, MasterVHF, CALL3, vhf.csv: båda visas) eller från den som samma station gett på ett annat band; lokator lika med din; frekvens utanför filens band; omarkerade dubbletter; QSO utanför datumen eller längre än contestens längd; RST och löpnummer som saknas, inte är numeriska, upprepas eller har luckor; modekod som inte stämmer med RST; ogiltiga anropssignaler; ofullständigt huvud (PCall, PWWLo, PSect, PBand, RName, e-post i RHBBS, operatörer vid multioperatör, TName); poäng, summor och ODX omräknade; ovanliga avstånd på mikrovågorna. I Europa byts inte lokatorn under contesten: ett QSO skickat med en annan lokator, eller filer för olika band med olika PWWLo, är fel. Ett klick på en anmärkning markerar QSO:t i loggen (dubbelklicka i loggen för att rätta det); sedan **Ricontrolla e riscrivi** (Kontrollera igen och skriv om). Om regelverkets sektion inte valts säger fönstret det och **Dati e categoria…** (Uppgifter och klass…) låter dig välja den. **Apri cartella** (Öppna mapp) visar filerna som är klara att ladda upp på contestens webbplats.
 
 ## 15. Inställningar, ett fönster i taget
 
@@ -924,7 +961,7 @@ Med OK öppnas contesten igen och poängen räknas om.
 | Coda del PTT (ms) (PTT-efterhäng) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) (PTT-port) | tom | kapitel 10 |
 | Manipolazione CW (CW-nyckling) | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer (CW-/Winkeyer-port) | tom | tom = CAT-porten |
+| Porta CW / Winkeyer (CW-/Winkeyer-port) | tom | tom = PTT-porten om PTT ligger på DTR/RTS på en annan port (gränssnitt med två linjer: DTR = CW, RTS = PTT), annars CAT-porten |
 | Velocità CW (WPM) (CW-hastighet) | 28 | 10–60; ändras sedan med PgUp/PgDn |
 | Peso del CW (CW-vikt) | 50 | 25–75 |
 | Audio e PTT via TCI (Ljud och PTT via TCI) | av | SunSDR / ExpertSDR: röstmeddelanden, AFSK och TUNE i RTTY via TCI, PTT inräknad |

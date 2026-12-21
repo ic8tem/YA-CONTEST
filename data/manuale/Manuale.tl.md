@@ -88,6 +88,10 @@ Sa loob ng folder ng profile:
 
 Ang **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Mga setting › I-download ang bagong cty.dat at MASTER.SCP) ay nagda-download ng `cty.dat` mula sa country-files.com (AD1C) at ng `MASTER.SCP` mula sa supercheckpartial.com. Napupunta ang mga file sa profile; binabasa agad muli ng programa ang mga ito at muling binubuksan ang contest, kaya muling kinukuwenta ang mga bansa at puntos. May mensahe sa ibabang bar na nagsasabi kung ano ang na-update.
 
+**Mga update ng programa.** Sa bawat pagbukas (pagkalipas ng 15 segundo) at pagkatapos bawat 6 na oras, tinitingnan ng YA-CONTEST sa GitHub kung may mas bagong bersyon (kasama ang mga pansubok). Kung mayroon, iniaalok ito ng isang window: sa Windows, dina-download ng **Scarica e installa** (I-download at i-install) ang tamang setup (64-bit o Windows 7 32-bit) at pinapatakbo ito, nagsasara ang programa at nananatili ang mga log at setting; sa ibang sistema, nagbubukas ang pahina ng release. Hindi na ito iaalok sa pagbukas kapag pinili ang **Salta questa versione** (Laktawan ang bersyong ito). Ginagawa nang mano-mano ng **Aiuto › Controlla aggiornamenti del programma** (Tulong › Tingnan ang mga update ng programa) ang pagsusuri; ino-on o ino-off ito ng **Aiuto › Controllo automatico degli aggiornamenti** (Tulong › Awtomatikong pagsusuri ng update).
+
+**Mga kasamang database.** Kasama na sa package ang `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (mga VHF locator) at `vhfdb_eme_ghz.txt` (EME at GHz), sa folder na `data/db` ng programa: gumagana agad ang check partial, ang N+1 at ang mga locator. Ang file na may parehong pangalan sa folder na `dati` ng profile ang papalit sa kasama. Sa unang pagbukas, at pagkatapos bawat 7 araw, kusang dina-download ng programa ang mga bagong `cty.dat` at `MASTER.SCP` (tahimik; may mensahe lamang kung may bago). Hindi kusang dina-download ang mga VHF locator ng robot ng IARU, dahil hindi ito pinapayagan ng site sa mga programa: nananatili ang kasamang kopya hanggang maglagay ka ng bago sa folder na `dati`. Kung walang mahanap na database ang check partial, may lalabas na babala sa panel kasama ang lunas.
+
 Ang **Impostazioni › Apri cartella banche dati…** (Mga setting › Buksan ang folder ng database…) ay nagbubukas ng folder na `dati`. Maaari mong kopyahin dito nang mano-mano:
 
 | File | Gamit |
@@ -138,7 +142,11 @@ Kapag ang **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng
 
 Sa mga VHF contest, opsyonal ang mapa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Mga setting › Mapa sa mga VHF contest: oo/hindi — palitan) (default ay oo).
 
-Ang panel na **Testo ricevuto** (Natanggap na teksto) ay lumalabas lamang sa mga digital mode (RTTY, PSK, FT8, FT4) at sa CW kapag naka-on ang decoder. Ang panel na **QTC** ay lumalabas lamang sa mga contest na may QTC (WAE). Sa mga contest na may locator, mapa ng mga locator ang mapa.
+Sa pagitan ng mga kolum ay may divider na hinihila gamit ang mouse para palaparin o paliitin ang mga kolum (band map, log, check, puntos/mapa); nananatili ang napiling lapad, para sa bawat layout.
+
+Ang panel na **Testo ricevuto** (Natanggap na teksto) ay lumalabas lamang sa mga digital mode (RTTY, PSK, FT8, FT4) at sa CW kapag naka-on ang decoder. Ang panel na **QTC** ay lumalabas lamang sa mga contest na may QTC (WAE). Sa mga contest na may locator, mapa ng mga locator ang mapa. Inililipat ang mapa ng mga locator sa paghila nito gamit ang mouse; binabago ng gulong ang zoom (hindi gumagalaw ang puntong nasa ilalim ng mouse); double-click = muling nakagitna sa iyong locator. Ang click sa isang tuldok ay nagpapakita nang 15 segundo ng mga detalye ng QSO: call sign, oras, banda, mode, ipinadala at natanggap na exchange, km, puntos at bonus. Sa pamagat ng mapa: **Etichette** (Mga label) (mga pangalan ng mga square, kapag may puwang) at **Confini** (Mga hangganan) (mga baybayin at hangganan ng mga bansa, pati sa mga mapa ng zone); nananatili ang mga pinili. Ipinapakita ng pagpiling **Stati USA** (Mga estado ng USA) ang 50 estado (Alaska at Hawaii sa kahon sa ibaba): berde ang mga nakuha na (mula sa natanggap na exchange), may bilang sa ibaba.
+
+**Guhit ng iskor.** Sa ilalim ng guhit ng radyo, malalaki: QSO, puntos, mga multiplier (kung mayroon ang contest), QTC at rate. Sa guhit ng radyo, katabi ng status ng radyo: sa mga VHF contest ang **ODX** (call sign at km), na nasa kanan ng guhit ang iskor; sa HF ang **iskor**. Sa log, ipinapakita ng huling kolum ang mga bagong multiplier at, sa mga contest na may bonus (IAC: bagong square), ang bonus na nakuha sa QSO na iyon (hal. «bonus +500 JN61»).
 
 **Mga hanay ng log.** Ang right click sa isang hanay ng log ay nagbubukas ng window para i-edit ang QSO na iyon (OK para i-save, Cancel para iwan gaya ng dati; muling kinukuwenta ang iskor mula sa simula sa alinmang kaso). Ang right click sa bakanteng bahagi ng log ay nagbubukas ng menu para piliin kung ilang hanay ang makikita (lahat, huling 5, 10, 15, 20). Ang **Impostazioni › Righe del log: … — cambia** (Mga setting › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
 
@@ -182,6 +190,8 @@ Ang ilang panel sa iisang zone ay nagiging mga tab. Nawawala ang walang lamang z
 
 Ang font ng interface ay buong umiiral mula sa susunod na pagpapatakbo; ang laki at fixed-width na font ay agad (ilang field mula sa susunod na pagpapatakbo).
 
+**Bawat bahagi ng window.** Sa ilalim ng mga pangkalahatang kahon ay may talahanayan na may isang hanay para sa bawat bahagi ng window: Log, Bandmap at cluster, Check partial, Natanggap na teksto (RTTY/CW), Puntos, QTC, Mapa at Linya ng input (call sign, mga field ng exchange at ang mga linya ng impormasyon sa ilalim; hindi kasama ang mga key na F1–F12). Para sa bawat isa, piliin ang **font** («come il resto» (tulad ng iba) = ang pangkalahatan) at ang **laki** sa points, batay sa pangunahing teksto ng bahagi (halimbawa ang mga call sign ng check partial o ang field ng call sign); «auto» = default na laki, nakasulat sa panaklong. Lumalaki o lumiliit nang proporsiyonal ang natitirang bahagi (mga pamagat, header, field), pati ang mga call sign na iginuguhit sa bandmap at ang mga sulat sa mapa. Ipinapakita ng preview ang pinili; ibinabalik ng **Ripristina** (I-reset) ang isang hanay sa «come il resto / auto», ibinabalik ng **Ripristina tutte le sezioni** (I-reset ang lahat ng bahagi) ang lahat. Agad na umiiral ang mga pinili pagkatapos ng OK, nang hindi nire-restart, at idinaragdag sa pangkalahatang Laki (%).
+
 Ang **Tema chiaro / scuro** (Maliwanag / madilim na tema, sa menu na Impostazioni) ay agad nagpapalit ng mga kulay; default ang madilim na tema.
 
 ### Ang mga panel
@@ -190,7 +200,9 @@ Ang **Tema chiaro / scuro** (Maliwanag / madilim na tema, sa menu na Impostazion
 
 **Check partial.** Apat na grupo: mga call sign ng MASTER.SCP/Master.dta na naglalaman ng tina-type mo (may kulay ang eksaktong tugma), **N+1** (mga call sign na naiiba ng isang tanda, nakaayos ayon sa karaniwang mali ng mode), **Nel log** (Sa log: mga huling QSO na may kahawig na call sign; kulay-abo ang nasa kasalukuyang banda), **Call history / locatore** (call history / locator). Click sa isang call sign: napupunta ito sa field ng call sign.
 
-**Punteggio** (Iskor). Talahanayan bawat banda na may QSO, puntos at isang kolum para sa bawat uri ng multiplier, pagkatapos ang mga kabuuan, ang iskor, ang pormula, ang mga dupe, ang rate sa huling 10 at 100 QSO at ang tagal.
+**Mga multiplier ayon sa banda at mode** (**Modifica › Moltiplicatori per banda e per modo…** (Edit › Mga multiplier ayon sa banda at mode…) o **Ctrl+M**): isang window na may talahanayan para sa bawat uri ng multiplier (bansa, zone, IOTA, lalawigan…); para sa bawat nakuhang halaga, may tsek sa mga kolum ng mga banda at mode (CW, SSB, DIG) kung saan mo na ito nakuha, at sa ibaba ang mga kabuuan. Kusa itong nag-a-update sa bawat QSO; sinasala ng kahong **Cerca** (Hanapin) (hal. DL, 14, EU-031).
+
+**Punteggio** (Iskor). Talahanayan bawat banda na may QSO, puntos at isang kolum para sa bawat uri ng multiplier, pagkatapos ang mga kabuuan, ang iskor, ang pormula, (mula 50 MHz pataas) ang mga kolum na **Media pt** (Avg puntos) (puntos bawat QSO, ayon sa kalkulasyon ng regulasyon) at **Media km** (Avg km) (tunay na average ng distansya, walang multiplier o bonus na puntos), ang mga dupe, ang rate sa huling 10 at 100 QSO at ang tagal.
 
 **Bandmap e cluster.** Ang mga spot ng kasalukuyang banda sa huling 30 minuto, sa isang ruler ng frequency na puwedeng i-click (kabanata 11).
 
@@ -203,7 +215,7 @@ Ang **Tema chiaro / scuro** (Maliwanag / madilim na tema, sa menu na Impostazion
 
 ### Bagong contest
 
-Ang **File › Nuovo contest…** (File › Bagong contest…) ay nagbubukas ng listahan ng mga contest. Sa kahong **Cerca** (Hanapin) isulat ang bahagi ng pangalan o ng Cabrillo code. Ipinapakita ng bawat hanay ang pangalan, Cabrillo code, mga mode, panahon at bersyon ng regulasyon. **Apri** (Buksan) o double-click: bubukas ang contest na may bagong log, `CODICE_AAAAMMGG_HHMM.yalog` sa folder ng mga log.
+Ang **File › Nuovo contest…** (File › Bagong contest…) ay nagbubukas ng listahan ng mga contest. Sa kahong **Cerca** (Hanapin) isulat ang bahagi ng pangalan o ng Cabrillo code. Ipinapakita ng bawat hanay ang pangalan, Cabrillo code, mga mode, panahon at bersyon ng regulasyon. Sa kanan pinipili ang saklaw (**Tutti** (Lahat), **HF**, **VHF / UHF / SHF**) at ang view: **listahan** (dalawang hanay bawat contest, default) o **talahanayan** (isang hanay bawat contest na may mga kolum na Contest, Cabrillo, Mga mode, Mga banda, Kailan; ang click sa pamagat ng kolum ay nag-aayos, isa pang click ay bumabaligtad; lumalabas ang buong teksto kapag itinapat ang mouse). Nananatili ang napiling view. **Apri** (Buksan) o double-click: bubukas ang contest na may bagong log, `CODICE_AAAAMMGG_HHMM.yalog` sa folder ng mga log.
 
 Sa pagsisimula, muling binubuksan ng programa ang huling contest at ang huling log. Kung binuksan ang contest nang walang tinukoy na log, ang file ay `CODICE_AAAA.yalog`.
 
@@ -222,7 +234,7 @@ Ang `.yalog` na log ay isang text file na dinadagdagan lamang: bawat entry, pagb
 
 ### Datos at kategorya ng contest na ito
 
-Ang **Impostazioni › Dati e categoria di questo contest…** (Mga setting › Datos at kategorya ng contest na ito…) ay naglalaman ng header ng Cabrillo, ng EDI at ng online na iskor. Bawat contest ay may sariling mga halaga; sa unang pagkakataon nagsisimula ito sa mga kasalukuyang ginagamit.
+Ang **Impostazioni › Dati e categoria di questo contest…** (Mga setting › Datos at kategorya ng contest na ito…) ay naglalaman ng header ng Cabrillo, ng EDI at ng online na iskor. Sa itaas, **Stazione in questo contest** (Istasyon sa contest na ito): call sign at locator na ginagamit lamang sa contest na ito (default ang mga pangkalahatan mula sa **Impostazioni › Stazione** (Mga setting › Istasyon); halimbawa isang espesyal na call sign o locator na portable). Sa guhit ng radyo, bago ang frequency, lumalabas ang call sign at locator ng nakabukas na contest. Bawat contest ay may sariling mga halaga; sa unang pagkakataon nagsisimula ito sa mga kasalukuyang ginagamit.
 
 | Kahon | Ginagawa |
 |---|---|
@@ -250,7 +262,7 @@ Isulat ang call sign: kusang nagiging malalaking titik ang lahat. Mula 3 karakte
 2. **DOPPIO su questa banda** (dupe sa bandang ito, kulay-abo), o **Nuovo moltiplicatore: …** (bagong multiplier), o **Nuovo · n punti** (bago · n puntos). Kinukulayan ang callsign gaya ng sa N1MM: **berde** kung may halagang hindi bababa sa dalawang magkaibang multiplier (hal. CQ zone at bansa), **pula** kung isa, may guhit kung dupe;
 3. kapag aktibo ang QRZ.com, pangalan, lungsod, locator, QSL manager at LoTW (kabanata 13).
 
-Nagbabago ang mga field ng exchange ayon sa contest at, kung itinatakda ng regulasyon, ayon sa call sign (hal. W/VE o DX). Kusang napupunan ang RST field ng 599 (59 sa phone). Ang mga field ng CQ at ITU zone ay napupunan mula sa cty.dat; kung itatama mo ang zone, ang sa iyo ang mananatili. Pinupunan ng call history ang mga bakanteng field ng dati nang kilalang exchange.
+Nagbabago ang mga field ng exchange ayon sa contest at, kung itinatakda ng regulasyon, ayon sa call sign (hal. W/VE o DX). Sa linya ng input, pagkatapos ng call sign, nauuna ang ipinapadala mo: **RST tx** (puwedeng palitan, halimbawa sa isang halong CW/SSB na QSO) at naka-bold ang **numero** at iba pang datos na ipinapadala kapag hinihingi ng contest; pagkatapos ang natatanggap mo (**RST rx**, numero, locator, multiplier). Kusang napupunan ang RST field ng 599 (59 sa phone) at sumusunod sa pagpapalit ng mode: mula CW patungong SSB nagiging 59 ang 599 at pabaligtad (nananatili ang report na ikaw mismo ang sumulat, na hindi 59/599). Ang mga field ng CQ at ITU zone ay napupunan mula sa cty.dat; kung itatama mo ang zone, ang sa iyo ang mananatili. Pinupunan ng call history ang mga bakanteng field ng dati nang kilalang exchange.
 
 **Paglipat sa pagitan ng mga field.** Space o Tab: susunod na field; sa pag-abante, nilalaktawan ang napunang RST field. Shift+Tab: naunang field.
 
@@ -338,7 +350,8 @@ Ang window na **Modifica QSO** (Baguhin ang QSO):
 | Frequenza (kHz) | kinukuwenta muli ang banda mula sa frequency |
 | Modo | mode ng QSO |
 | Nominativo | |
-| Scambio ricevuto (separato da spazi) | ang walang lamang field ay isinusulat na «-», para manatili sa lugar ang mga kasunod na field |
+| Ricevuto: RST, Ricevuto: Locatore, … | isang kahon para sa bawat bahagi ng exchange ng contest (tulad ng magkakahiwalay na field ng ADIF: RST_RCVD, SRX, GRIDSQUARE…); kung may sobrang halaga ang QSO, lumalabas ang **Ricevuto: altro** (Natanggap: iba pa) |
+| RST inviato | kung papalitan mo ito at hindi gagalawin ang ipinadalang exchange, naa-update din ang exchange (RST_SENT sa ADIF) |
 | Progressivo inviato | kung babaguhin mo ang numero at hindi gagalawin ang ipinadalang exchange, maa-update din ang exchange |
 | Scambio inviato | gaya ng lumalabas sa Cabrillo (hal. 599 015) |
 
@@ -644,8 +657,25 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 - ang **kulay-kahel na linya** ay ang frequency ng radyo; sa ilalim ng mouse, may putol-putol na linyang nagsasabi ng frequency ng puntong iyon;
 - **click** sa isang signal: lilipat ang radyo sa frequency na iyon (kapag may transverter ang radyo, sa tamang IF);
 - **zoom**: mga button na **+ / −** sa itaas o **Ctrl + gulong**, mula ×1 (buong natanggap na banda) hanggang ×32; kapag naka-zoom, sinusundan ng view ang frequency ng radyo;
-- **gulong ng mouse**: contrast ng waterfall (mula 20 hanggang 100 dB);
+- **gulong ng mouse**: dynamic range ng scale (mula 20 hanggang 100 dB); **Shift + gulong ng mouse**: base level;
 - kapag nakabukas ang **LO lock**, nananatili ang window habang gumagalaw ang radyo sa loob ng tinatanggap na banda; gumagalaw lang ito kapag lumabas ang frequency sa mga gilid.
+
+**Split mula sa panadapter.** **Right-click** sa isang punto ng spectrum: nagta-transmit ang radyo sa frequency na iyon at nananatiling tumatanggap kung nasaan ito (split gamit ang VFO B, sa pamamagitan ng Hamlib o rigctld). Ang frequency ng pag-transmit ay ang **pulang putol-putol na linya** (may «TX» at ang frequency sa ibaba at sa itaas na bar). Para patayin ang split: **right-click sa pulang linya** o ang button na **Split off**. Kung naka-block ang pag-transmit sa mga segment ng beacon (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Mga setting › Radyo, keyer at audio… › Transverter › Beacon)), tinatanggihan nang may babala ang split sa mga segment na iyon; sa split, ang frequency ng pag-transmit ang sinusuri ng block ng beacon, hindi ang sa pagtanggap. Walang split habang nagta-transmit.
+
+**Mga spot sa spectrum.** Lumalabas ang mga spot ng cluster sa itaas ng spectrum sa kanilang frequency, gaya sa band map: call sign na may kulay ayon sa status (multiplier, dupe na may guhit, bago), mga label na nakaayos sa ilang linya para hindi magpatong (ang mga walang puwang ay nananatiling gitling sa frequency). **Click sa call sign** = QSY, call sign sa field at S&P, gaya sa band map; sinasabi ng mouse sa ibabaw ng label kung sino ang nag-spot at ang komento. Itinatago sila ng kahong **Spot** sa bar.
+
+**Mga VHF contest: chat ng ON4KST at cluster.** Kapag nakabukas ang module na **YA-CONTEST-VHF** at nakakonekta sa chat ng ON4KST, ang mga mensaheng may frequency sa banda ng contest («QRV 144.300», «cq 144,050 cw», «144300», pati ang daglat na «.370», na umiiral sa kasalukuyang banda) ay umaabot sa panadapter: lumalabas ang istasyon sa spectrum na may **lilang** label at kahon. Sa mga VHF contest (mga banda mula 50 MHz pataas) may **kolum** sa kanan na may mga mensahe ng ON4KST na may frequency (may markang KST) at ang mga spot ng cluster sa banda, ang pinakabago sa itaas; click sa isang linya = QSY at call sign sa field. Ipinapakita o itinatago ito ng kahong **Elenco** (Listahan).
+
+**Bilis, average at mga kulay.** Sa bar ng panadapter, at sa **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Mga setting › Radyo, keyer at audio… › SDRplay panadapter):
+
+- **righe/s** (linya/s): bilis ng waterfall (mula 2 hanggang 40 linya bawat segundo);
+- **media** (average): average ng spectrum sa humigit-kumulang N linya (1 = wala): mas kalmadong linya ang nagpapakita nang mas mabuti sa mahihinang signal;
+- **colori** (mga kulay) ng waterfall: **blu notte** (asul ng gabi) (default) at **NBMODES default**, katulad ng sa NBMODES-IC8TEM, pagkatapos klasiko, apoy, abo, phosphor, bahaghari; berde ang linya ng spectrum gaya sa NBMODES-IC8TEM.
+- **scala fissa** (nakapirming scale) (hindi kusang umaangkop): ang **base level** (dB) ang pinakamadilim na kulay ng waterfall at ang ilalim ng spectrum, ang **dynamic range** (dB) ay mula sa base level hanggang sa pinakamaliwanag na kulay. Inililipat ng **base − / base +** (o **Shift + gulong ng mouse**) ang base level, binabago ng **gulong ng mouse** ang dynamic range; inilalagay ng **base = rumore** (base = ingay) nang isang beses ang base level sa ilalim lamang ng kasalukuyang ingay, pagkatapos ay nananatili itong nakapirmi. Pinasusunod ng kahong **Auto** (patay bilang default) ang base level sa ingay. Nananatiling naka-save ang level at dynamic range.
+
+Sa pagbukas, napupuno ang waterfall mula sa itaas: sa ilalim ay ang pinakamababang kulay ng palette hanggang umabot sa ibaba ang kasaysayan.
+
+**CW skimmer (mga VHF contest).** Sa mga VHF contest, habang tumatanggap ang SDR (bukas ang panadapter o may pagtanggap ng CW mula sa SDR), kusang dine-decode ng YA-CONTEST ang CW ng buong natanggap na banda: hinahanap nito ang makikitid na carrier sa itaas ng ingay (ang pinakamalalakas muna, hanggang 12 nang sabay bilang default), dine-decode ang bawat isa gamit ang klasikong decoder at kinukuha ang mga call sign. Pumapasok lamang ang isang call sign sa band map kung dalawang beses itong natanggap, o isang beses pagkatapos ng CQ, TEST o DE kung kilala ito ng MASTER.SCP; ang locator na ipinadala kaagad pagkatapos ay inilalagay sa tabi (SKM JN45). May **mapusyaw na asul na diyamante** ang mga spot ng skimmer sa harap ng call sign at «SKM» na may bilis sa kanan; sa panadapter, may putol-putol na kahon ang label at sa kolum sa gilid ang markang SKM. Ang frequency ay ang tunay na frequency ng carrier (kasama ang mga transverter). Ang mga call sign na nagtatapos sa **/B** ay mga **beacon**, gayundin ang lahat ng decode sa mga segment ng beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): kulay **amber**, naka-italic, may salitang «beacon»; hindi sila bago at hindi multiplier, nilalaktawan sila ng Ctrl+Up/Down at dinadala lamang ng click ang radyo para pakinggan sila, nang walang call sign sa field. Ino-on o ino-off ito ng kahong **Skimmer** sa bar ng panadapter (sa tabi: mga bukas na channel at mga nahanap na call sign); sa **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Mga setting › Radyo, keyer at audio… › SDRplay panadapter) naroon din ang bilang ng mga **channel** at ang **minimum na SNR** (10 dB bilang default, sinusukat sa channel na humigit-kumulang 100 Hz). Mahusay ang pag-decode sa mga signal mula humigit-kumulang 6 dB sa itaas ng ingay sa 500 Hz; sa ibaba nito, o kapag malakas ang QSB at hindi regular ang manu-manong pag-key, maaari itong mawalan ng mga character o magkamali: ang call sign na may «?» sa band map ay maaaring mali (wala ito sa MASTER.SCP pero may kahawig).
 
 Kapag isinara ang window, pinapatay ang SDR kung hindi ito kailangan sa CW.
 
@@ -735,8 +765,11 @@ Ang mga banda ng contest ay **hindi kailanman humaharang** sa amplifier: sa laba
 |---|---|
 | hamlib | Hamlib model ng rotator, port |
 | gs232, spid, easycomm, prosistel, dcu1 | serial port |
-| pstrotator | mga UDP command sa PstRotator o YA-ROT (default 127.0.0.1:12000) |
+| ya-rot | YA-ROT sa parehong PC: mga UDP command sa port 12000 at ibinabalik na posisyon sa 12001 (sa YA-ROT dapat naka-on ang pakikinig na «PstRotator»); puwedeng nasa likod ng YA-ROT ang kahit anong rotator |
+| pstrotator | mga UDP command sa PstRotator (default 127.0.0.1:12000) |
 | n1mm | UDP format ng N1MM (port 12040) |
+
+**Awtomatikong pag-ikot** (opsiyonal, kahon sa Impostazioni › Radio (Mga setting › Radyo), tab na Rotore (Rotator)): kapag kilala ang locator ng istasyon sa field ng call sign (tina-type, mula sa call history o mula sa KST chat), pagkalipas ng 1,2 segundo nang walang pagta-type, kusang iikot ang rotator patungo rito; hindi ito gumagalaw para sa pagkakaibang mas mababa sa 3°.
 
 Ang **Alt+L** ay umiikot ng rotator patungo sa istasyon sa field ng call sign (mula sa azimuth ng bansa o mula sa locator); **Alt+Shift+L** long path. Lumalabas ang azimuth sa kalagayan ng radyo at sa mapa ng mga locator.
 
@@ -857,7 +890,7 @@ Menu na **File**:
 |---|---|
 | Esporta Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 kasama ang header at kategorya ng contest, ang idineklarang iskor at ang mga QTC |
 | Esporta ADIF… | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… | isang file na `NOMINATIVO_banda.edi` bawat banda (REG1TEST), sa folder na pipiliin mo |
+| Esporta EDI (VHF)… | isang file na `NOMINATIVO_banda.edi` bawat banda (REG1TEST), sa folder na pipiliin mo; ang mode ng bawat QSO sa SSB/CW ay kinukuha mula sa dalawang report (2 digit = phone, 3 digit = CW): 1 SSB, 2 CW, 3 ipinadalang SSB at natanggap na CW, 4 ipinadalang CW at natanggap na SSB. Para sa halong QSO, sapat nang itama ang natanggap na report |
 | Esporta CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, puntos at multiplier bawat banda, mga dupe, QTC, ODX, iskor |
@@ -874,6 +907,10 @@ Mga katangian ng Cabrillo, ayon sa mga regulasyon:
 **Pag-import.** Ang **File › Importa Cabrillo/ADIF…** (File › I-import ang Cabrillo/ADIF…) ay nagdaragdag ng mga QSO sa bukas na contest, nilalaktawan ang mga naroon na (parehong call sign, banda, mode at oras). Ang **File › Importa definizione N1MM (.udc)…** (File › I-import ang kahulugan ng N1MM…) ay nagdaragdag ng contest (naka-save sa `contest` sa profile): suriin ang puntos at multiplier, hindi lahat ay inilalarawan ng UDC.
 
 Ang pagpapadala ng log sa organizer ay ginagawa mula sa website nito o sa email, gamit ang na-export na Cabrillo (o EDI) na file.
+
+### Paghahanda ng mga EDI log para ipadala
+
+Agad na sinusulat ng **File › Prepara i log EDI per l'invio…** (File › Ihanda ang mga EDI log para ipadala…) ang isang EDI file para sa bawat bandang nagamit sa `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (sa **Cambia cartella…** (Palitan ang folder…) pipili ka ng iba), kasama ang report na `NOMINATIVO_CONTEST_controllo.txt`, at sinusuri ang mga ito gaya ng ginagawa ng mga robot na tagasuri (robot ng IARU/ARI, VHFcc, mga report ng UBN). Sa itaas ang buod bawat banda: QSO, dupe, puntos, iskor, ODX, seksyon at kategorya. Sa ibaba ang mga puna, banda-banda at nauuna ang mga mali: mga locator na kulang, hindi wasto o 4 na character; locator na iba sa nasa mga database (call history, MasterVHF, CALL3, vhf.csv: parehong ipinapakita) o sa ibinigay ng parehong istasyon sa ibang banda; locator na kapareho ng sa iyo; frequency na labas sa banda ng file; mga dupe na walang marka; mga QSO na labas sa mga petsa o mas mahaba sa tagal ng contest; mga RST at serial number na kulang, hindi numero, inulit o may puwang; mode code na hindi tugma sa mga RST; mga hindi wastong call sign; kulang na header (PCall, PWWLo, PSect, PBand, RName, e-mail sa RHBBS, mga operator para sa multi-operator, TName); muling kinuwentang puntos, kabuuan at ODX; di-pangkaraniwang distansya sa microwave. Sa Europa hindi binabago ang locator habang may contest: ang QSO na ipinadala gamit ang ibang locator, o mga file ng magkakaibang banda na may magkakaibang PWWLo, ay mga mali. Ang click sa isang puna ay pumipili sa QSO sa log (double-click sa log para itama ito); pagkatapos **Ricontrolla e riscrivi** (Suriin muli at isulat muli). Kung hindi pa napipili ang seksyon ng regulasyon, sinasabi ito ng window at ipinapapili ito ng **Dati e categoria…** (Datos at kategorya…). Ipinapakita ng **Apri cartella** (Buksan ang folder) ang mga file na handa nang i-upload sa site ng contest.
 
 ## 15. Mga setting, isang window sa isang pagkakataon
 
@@ -924,7 +961,7 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 | Coda del PTT (ms) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) | walang laman | kabanata 10 |
 | Manipolazione CW | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer | walang laman | walang laman = port ng CAT |
+| Porta CW / Winkeyer | walang laman | walang laman = port ng PTT kung nasa DTR/RTS ng ibang port ang PTT (interface na may dalawang linya: DTR = CW, RTS = PTT), kung hindi port ng CAT |
 | Velocità CW (WPM) | 28 | 10–60; pagkatapos ay binabago gamit ang PgUp/PgDn |
 | Peso del CW | 50 | 25–75 |
 | Audio e PTT via TCI | naka-off | SunSDR / ExpertSDR: mga voice message, AFSK at TUNE sa RTTY sa pamamagitan ng TCI, kasama ang PTT |

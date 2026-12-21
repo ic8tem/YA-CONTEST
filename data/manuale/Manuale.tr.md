@@ -88,6 +88,10 @@ Profil klasörünün içinde:
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati**, `cty.dat` dosyasını country-files.com'dan (AD1C) ve `MASTER.SCP` dosyasını supercheckpartial.com'dan indirir. Dosyalar profile gider; program bunları hemen yeniden okur ve yarışmayı yeniden açar, böylece ülkeler ve puanlar yeniden hesaplanır. Alt çubuktaki bir mesaj neyin güncellendiğini söyler.
 
+**Program güncellemeleri.** Her açılışta (15 saniye sonra) ve ardından her 6 saatte bir YA-CONTEST GitHub'da daha yeni bir sürüm (test sürümleri dahil) olup olmadığına bakar. Varsa bir pencere bunu önerir: Windows'ta **Scarica e installa** (İndir ve kur) doğru kurulum dosyasını (64 bit veya Windows 7 32 bit) indirip çalıştırır, program kapanır, log'lar ve ayarlar korunur; diğer sistemlerde sürüm sayfası açılır. **Salta questa versione** (Bu sürümü atla) onu açılışta artık önermez. **Aiuto › Controlla aggiornamenti del programma** (Yardım › Program güncellemelerini denetle) denetimi elle yapar; **Aiuto › Controllo automatico degli aggiornamenti** (Yardım › Otomatik güncelleme denetimi) onu açar veya kapatır.
+
+**Dahili veritabanları.** Paket zaten `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF lokatörleri) ve `vhfdb_eme_ghz.txt` (EME ve GHz) dosyalarını programın `data/db` klasöründe içerir: check partial, N+1 ve lokatörler hemen çalışır. Profilin `dati` klasöründe aynı adlı bir dosya, dahili olanın yerini alır. İlk açılışta ve sonra her 7 günde bir program güncel `cty.dat` ve `MASTER.SCP` dosyalarını kendisi indirir (sessizce; yalnızca yeni bir şey varsa bir mesaj görünür). IARU robotunun VHF lokatörleri kendiliğinden indirilmez, çünkü site buna programlar için izin vermez: `dati` klasörüne yenisini koyana kadar dahili kopya kalır. Check partial hiçbir veritabanı bulamazsa panelde çözümüyle birlikte bir uyarı görünür.
+
 **Impostazioni › Apri cartella banche dati…** (Ayarlar › Veritabanı klasörünü aç…) `dati` klasörünü açar. Buraya elle kopyalayabilirsiniz:
 
 | Dosya | Kullanım |
@@ -138,7 +142,11 @@ Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 1
 
 VHF yarışmalarında harita isteğe bağlıdır: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Ayarlar › VHF yarışmalarında harita: evet/hayır — değiştir) (varsayılan evet).
 
-**Testo ricevuto** (Alınan metin) paneli yalnızca dijital modlarda (RTTY, PSK, FT8, FT4) ve çözücü açıkken CW'de görünür. **QTC** paneli yalnızca QTC'li yarışmalarda (WAE) görünür. Lokatörlü yarışmalarda harita, lokatör haritasıdır.
+Sütunlar arasında, sütunları (band map, log, check, puanlar/harita) genişletmek veya daraltmak için fareyle sürüklenen bir ayırıcı vardır; seçilen genişlikler her yerleşim için korunur.
+
+**Testo ricevuto** (Alınan metin) paneli yalnızca dijital modlarda (RTTY, PSK, FT8, FT4) ve çözücü açıkken CW'de görünür. **QTC** paneli yalnızca QTC'li yarışmalarda (WAE) görünür. Lokatörlü yarışmalarda harita, lokatör haritasıdır. Lokatör haritası fareyle sürüklenerek kaydırılır; tekerlek yakınlaştırmayı değiştirir (farenin altındaki nokta sabit kalır); çift tıklama = yeniden kendi lokatörünüze ortalanır. Bir noktaya tıklamak QSO ayrıntılarını 15 saniye gösterir: çağrı işareti, saat, bant, mod, gönderilen ve alınan değişim, km, puan ve bonus. Harita başlığında: **Etichette** (Etiketler) (yer olduğunda karelerin adları) ve **Confini** (Sınırlar) (kıyılar ve devlet sınırları, zon haritalarında da); seçimler korunur. **Stati USA** (ABD eyaletleri) seçimi 50 eyaleti gösterir (Alaska ve Hawaii alttaki kutuda): çalışılanlar yeşil (alınan değişime göre), sayı altta.
+
+**Skor şeridi.** Telsiz şeridinin altında, büyük yazıyla: QSO, puan, çarpanlar (yarışmada varsa), QTC ve rate. Telsiz şeridinde, telsizin durumunun yanında: VHF yarışmalarında **ODX** (çağrı işareti ve km), skor şeridin sağında; HF'de **skor**. Log'da son sütun yeni çarpanları ve bonuslu yarışmalarda (IAC: yeni kare) o QSO ile alınan bonusu gösterir (örn. «bonus +500 JN61»).
 
 **Log satırları.** Log satırına sağ tıklama o QSO'nun düzenleme penceresini açar (Tamam kaydeder, İptal olduğu gibi bırakır; puan her durumda baştan yeniden hesaplanır). Logun boş kısmına sağ tıklama, kaç satırın görüneceğini seçmek için menüyü açar (tümü, son 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Ayarlar › Log satırları: … — değiştir) sırayla tümü, son 5, 10, 15, 20 arasında geçiş yapar. Bir sayı seçildiğinde log o satırların yüksekliğini alır, kalan alan alınan metne ve şelaleye gider.
 
@@ -182,6 +190,8 @@ Aynı bölgedeki birden fazla panel sekmeye dönüşür. Boş bir bölge kaybolu
 
 Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; boyut ve sabit aralıklı yazı tipi hemen (bazı alanlar bir sonraki açılıştan itibaren).
 
+**Pencere bölümüne göre.** Genel kutuların altında pencerenin her bölümü için bir satırı olan bir tablo vardır: Log, Bandmap ve cluster, Check partial, Alınan metin (RTTY/CW), Puanlar, QTC, Harita ve Giriş satırı (çağrı işareti, değişim alanları ve altındaki bilgi satırları; F1–F12 tuşları hariç). Her biri için **yazı tipini** («come il resto» (geri kalanı gibi) = genel olan) ve bölümün ana metnine göre punto cinsinden **boyutu** seçin (örneğin check partial'daki çağrı işaretleri veya çağrı işareti alanı); «auto» = varsayılan boyut, parantez içinde yazılı. Bölümün geri kalanı (başlıklar, üst bilgiler, alanlar) orantılı olarak büyür veya küçülür; bandmap'te çizilen çağrı işaretleri ve haritanın yazıları da buna dahildir. Önizleme seçimi gösterir; **Ripristina** (Sıfırla) bir satırı «come il resto / auto» değerine döndürür, **Ripristina tutte le sezioni** (Tüm bölümleri sıfırla) hepsini döndürür. Seçimler OK'den hemen sonra, yeniden başlatmadan geçerli olur ve genel Boyut'a (%) eklenir.
+
 **Tema chiaro / scuro** (Açık / koyu tema, Impostazioni menüsü) renkleri hemen değiştirir; varsayılan tema koyudur.
 
 ### Paneller
@@ -190,7 +200,9 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 **Check partial.** Dört grup: MASTER.SCP/Master.dta'dan yazdığınızı içeren çağrı işaretleri (tam eşleşen renkli), **N+1** (bir işaret farklı olan çağrı işaretleri, modun tipik hatasına göre sıralı), **Nel log** (Logda; benzer çağrı işaretli son QSO'lar; mevcut banttakiler gri), **Call history / locatore** (Call history / lokatör). Bir çağrı işaretine tıklama: çağrı işareti alanına gider.
 
-**Punteggio** (Skor). Bant başına QSO, puanlar ve her çarpan türü için bir sütun içeren tablo, ardından toplamlar, skor, formül, tekrarlar, son 10 ve 100 QSO üzerinden rate ve süre.
+**Banda ve moda göre çarpanlar** (**Modifica › Moltiplicatori per banda e per modo…** (Düzen › Banda ve moda göre çarpanlar…) veya **Ctrl+M**): her çarpan türü (ülke, zon, IOTA, il…) için bir tablo içeren bir pencere; çalışılan her değer için, onu zaten çalıştığınız bant ve mod (CW, SSB, DIG) sütunlarında bir onay işareti, altta da toplamlar. Her QSO'da kendiliğinden güncellenir; **Cerca** (Ara) kutusu süzer (örn. DL, 14, EU-031).
+
+**Punteggio** (Skor). Bant başına QSO, puanlar ve her çarpan türü için bir sütun içeren tablo, ardından toplamlar, skor, formül, (50 MHz ve üstünde) **Media pt** (Ort. puan) (QSO başına puan, kurallardaki hesapla) ve **Media km** (Ort. km) (çarpan ve bonus puanı olmadan gerçek ortalama mesafe) sütunları, tekrarlar, son 10 ve 100 QSO üzerinden rate ve süre.
 
 **Bandmap e cluster** (Bandmap ve cluster). Mevcut bandın son 30 dakikadaki spotları, tıklanabilir bir frekans cetveli üzerinde (bölüm 11).
 
@@ -203,7 +215,7 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 ### Yeni yarışma
 
-**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Her satır ad, Cabrillo kodu, modlar, dönem ve kural sürümünü gösterir. **Apri** (Aç) veya çift tıklama: yarışma, log klasöründe yeni bir log ile, `CODICE_AAAAMMGG_HHMM.yalog`, açılır.
+**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Her satır ad, Cabrillo kodu, modlar, dönem ve kural sürümünü gösterir. Sağda kapsam (**Tutti** (Tümü), **HF**, **VHF / UHF / SHF**) ve görünüm seçilir: **liste** (yarışma başına iki satır, varsayılan) veya **tablo** (yarışma başına bir satır; Yarışma, Cabrillo, Modlar, Bantlar, Ne zaman sütunlarıyla; bir sütun başlığına tıklamak sıralar, bir tıklama daha ters çevirir; tam metin fareyle üzerine gelince görünür). Seçilen görünüm korunur. **Apri** (Aç) veya çift tıklama: yarışma, log klasöründe yeni bir log ile, `CODICE_AAAAMMGG_HHMM.yalog`, açılır.
 
 Açılışta program son yarışmayı ve son logu yeniden açar. Belirtilmiş bir log olmadan bir yarışma açılırsa dosya `CODICE_AAAA.yalog` olur.
 
@@ -222,7 +234,7 @@ Bir yarışma açtığınızda:
 
 ### Bu yarışmanın bilgileri ve kategorisi
 
-**Impostazioni › Dati e categoria di questo contest…** (Ayarlar › Bu yarışmanın bilgileri ve kategorisi…) Cabrillo, EDI ve çevrimiçi skor başlığını içerir. Her yarışmanın kendi değerleri vardır; ilk seferde kullanımdaki değerlerden başlar.
+**Impostazioni › Dati e categoria di questo contest…** (Ayarlar › Bu yarışmanın bilgileri ve kategorisi…) Cabrillo, EDI ve çevrimiçi skor başlığını içerir. En üstte **Stazione in questo contest** (Bu yarışmadaki istasyon): yalnızca bu yarışmada kullanılan çağrı işareti ve lokatör (varsayılan olarak **Impostazioni › Stazione** (Ayarlar › İstasyon) içindeki genel olanlar; örneğin özel bir çağrı işareti veya portatif bir lokatör). Telsiz şeridinde, frekanstan önce açık yarışmanın çağrı işareti ve lokatörü görünür. Her yarışmanın kendi değerleri vardır; ilk seferde kullanımdaki değerlerden başlar.
 
 | Kutu | Ne yapar |
 |---|---|
@@ -250,7 +262,7 @@ Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanıl�
 2. **DOPPIO su questa banda** (BU BANTTA TEKRAR; gri), veya **Nuovo moltiplicatore: …** (Yeni çarpan), veya **Nuovo · n punti** (Yeni · n puan). Çağrı işareti N1MM'deki gibi renklenir: en az iki farklı çarpan değerindeyse (ör. CQ bölgesi ve ülke) **yeşil**, bir çarpan değerindeyse **kırmızı**, tekrar ise üstü çizili;
 3. QRZ.com etkinse ad, şehir, lokatör, QSL manager ve LoTW (bölüm 13).
 
-Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işaretine göre (örn. W/VE veya DX) değişir. RST alanı kendiliğinden 599 (fonide 59) ile doldurulur. CQ ve ITU zon alanları cty.dat'tan doldurulur; zonu düzeltirseniz sizinki kalır. Call history boş alanları önceden bilinen değişimle doldurur.
+Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işaretine göre (örn. W/VE veya DX) değişir. Giriş satırında çağrı işaretinden sonra önce gönderdikleriniz gelir: **RST tx** (değiştirilebilir, örneğin karışık bir CW/SSB QSO'sunda) ve yarışma gerektiriyorsa kalın yazıyla **numara** ve gönderilen diğer bilgiler; sonra aldıklarınız (**RST rx**, numara, lokatör, çarpan). RST alanı kendiliğinden 599 (fonide 59) ile doldurulur ve mod değişikliğini izler: CW'den SSB'ye geçerken 599, 59 olur ve tersi (sizin yazdığınız, 59/599'dan farklı bir rapor kalır). CQ ve ITU zon alanları cty.dat'tan doldurulur; zonu düzeltirseniz sizinki kalır. Call history boş alanları önceden bilinen değişimle doldurur.
 
 **Alanlar arasında gezinme.** Boşluk veya Tab: sonraki alan; ileri giderken önceden doldurulmuş RST alanı atlanır. Shift+Tab: önceki alan.
 
@@ -338,7 +350,8 @@ Skor her QSO, değişiklik veya silmede kendiliğinden yeniden hesaplanır. Tekr
 | Frequenza (kHz) (Frekans) | bant frekanstan yeniden hesaplanır |
 | Modo (Mod) | QSO'nun modu |
 | Nominativo (Çağrı işareti) | |
-| Scambio ricevuto (separato da spazi) (Alınan değişim, boşlukla ayrılmış) | boş bir alan «-» olarak yazılır, böylece sonraki alanlar yerlerinde kalır |
+| Ricevuto: RST, Ricevuto: Locatore, … (Alınan: RST, Alınan: Lokatör, …) | yarışma değişiminin her öğesi için bir kutu (ADIF'in ayrı alanları gibi: RST_RCVD, SRX, GRIDSQUARE…); QSO'nun fazladan değerleri varsa **Ricevuto: altro** (Alınan: diğer) görünür |
+| RST inviato (Gönderilen RST) | değiştirir ve gönderilen değişime dokunmazsanız değişim de güncellenir (ADIF'te RST_SENT) |
 | Progressivo inviato (Gönderilen seri numarası) | numarayı değiştirir ve gönderilen değişime dokunmazsanız değişim de güncellenir |
 | Scambio inviato (Gönderilen değişim) | Cabrillo'da göründüğü gibi (örn. 599 015) |
 
@@ -644,8 +657,25 @@ NBMODES-IC8TEM'de olduğu gibi, bir SDRplay alıcısı (RSP1A, RSPdx, RSPduo…)
 - **turuncu çizgi** telsizin frekansıdır; farenin altında kesikli bir çizgi o noktanın frekansını gösterir;
 - bir sinyale **tıklama**: telsiz o frekansa gider (telsizin transverteriyle doğru ara frekansa);
 - **yakınlaştırma**: üstteki **+ / −** düğmeleri veya **Ctrl + tekerlek**, ×1'den (alınan bandın tamamı) ×32'ye kadar; yakınlaştırıldığında görünüm telsizin frekansını izler;
-- **fare tekerleği**: şelalenin kontrastı (20 ile 100 dB arası);
+- **fare tekerleği**: ölçeğin dinamiği (20 ile 100 dB arası); **Shift + fare tekerleği**: taban seviyesi;
 - **LO lock** açıkken telsiz alınan bandın içinde hareket ederken pencere sabit kalır; yalnızca frekans kenarlardan çıktığında kayar.
+
+**Panadapter'den split.** Spektrumun bir noktasına **sağ tıklama**: telsiz o frekansta gönderir ve olduğu yerde almaya devam eder (VFO B ile split, Hamlib veya rigctld üzerinden). Gönderme frekansı **kırmızı kesikli çizgidir** (altta ve üst çubukta «TX» ve frekansla). Split'i kapatmak için: **kırmızı çizgiye sağ tıklama** veya **Split off** düğmesi. Beacon segmentlerinde gönderme engelliyse (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Ayarlar › Telsiz, keyer ve ses… › Transverter › Beacon'lar)), o segmentlerde split bir uyarıyla reddedilir; split'te beacon engeli alma frekansını değil, gönderme frekansını denetler. Gönderme sırasında split olmaz.
+
+**Spektrum üzerinde spotlar.** Cluster spotları, band map'teki gibi, kendi frekanslarında spektrumun üstünde görünür: duruma göre renkli çağrı işareti (çarpan, tekrar üstü çizili, yeni), üst üste binmemeleri için birkaç satıra dağıtılmış etiketler (yer bulamayanlar frekansta bir çizgi olarak kalır). **Çağrı işaretine tıklama** = QSY, çağrı işareti alana ve S&P, band map'teki gibi; fare etiketin üzerindeyken spotu kimin verdiğini ve yorumu gösterir. Çubuktaki **Spot** kutusu onları gizler.
+
+**VHF yarışmaları: ON4KST sohbeti ve cluster.** **YA-CONTEST-VHF** modülü açık ve ON4KST sohbetine bağlıyken, yarışma bandında bir frekans içeren mesajlar («QRV 144.300», «cq 144,050 cw», «144300», geçerli bantta geçerli olan «.370» kısaltması da) panadapter'e ulaşır: istasyon spektrumda **mor** bir etiket ve bir çerçeveyle görünür. VHF yarışmalarında (50 MHz ve üstü bantlar) sağda, frekans içeren ON4KST mesajlarını (KST işaretli) ve bandın cluster spotlarını gösteren bir **sütun** vardır, en yeniler üstte; bir satıra tıklama = QSY ve çağrı işareti alana. **Elenco** (Liste) kutusu onu gösterir veya gizler.
+
+**Hız, ortalama ve renkler.** Panadapter çubuğunda ve **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Ayarlar › Telsiz, keyer ve ses… › SDRplay panadapter) içinde:
+
+- **righe/s** (satır/s): şelalenin hızı (saniyede 2 ile 40 satır arası);
+- **media** (ortalama): spektrumun yaklaşık N satır üzerinden ortalaması (1 = yok): daha sakin bir çizgi zayıf sinyalleri daha iyi gösterir;
+- şelalenin **colori** (renkleri): **blu notte** (gece mavisi) (varsayılan) ve **NBMODES default**, NBMODES-IC8TEM'dekilerle aynı, sonra klasik, ateş, griler, fosfor, gökkuşağı; spektrum çizgisi NBMODES-IC8TEM'deki gibi yeşildir.
+- **scala fissa** (sabit ölçek) (kendiliğinden uyum sağlamaz): **taban seviyesi** (dB) şelalenin en koyu rengi ve spektrumun dibidir, **dinamik** (dB) taban seviyesinden en açık renge kadar uzanır. **base − / base +** (veya **Shift + fare tekerleği**) taban seviyesini kaydırır, **fare tekerleği** dinamiği değiştirir; **base = rumore** (taban = gürültü) taban seviyesini bir kez şimdiki gürültünün hemen altına koyar, sonra sabit kalır. **Auto** kutusu (varsayılan kapalı) taban seviyesinin gürültüyü izlemesini sağlar. Seviye ve dinamik kaydedilir.
+
+Açılışta şelale yukarıdan dolar: geçmiş aşağıya ulaşana kadar altta paletin en düşük rengi bulunur.
+
+**CW skimmer (VHF yarışmaları).** VHF yarışmalarında, SDR aldığı sürece (panadapter açık veya SDR'den CW alımı), YA-CONTEST alınan bandın tamamındaki CW'yi kendisi çözer: gürültünün üstündeki dar taşıyıcıları bulur (önce en güçlüler, varsayılan olarak aynı anda en fazla 12), her birini klasik çözücüyle çözer ve çağrı işaretlerini çıkarır. Bir çağrı işareti band map'e ancak iki kez alındıysa ya da MASTER.SCP onu tanıyorsa CQ, TEST veya DE'den sonra bir kez alındıysa girer; hemen ardından gönderilen lokatör yanına konur (SKM JN45). Skimmer spotlarında çağrı işaretinin önünde **açık mavi bir eşkenar dörtgen** ve sağda hızla birlikte «SKM» vardır; panadapter'de etiketin kesikli bir çerçevesi, yan sütunda da SKM kısaltması bulunur. Frekans, taşıyıcının gerçek frekansıdır (transverter'larla birlikte). **/B** ile biten çağrı işaretleri **beacon'dır**, beacon segmentlerindeki (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) tüm çözümler de öyledir: **kehribar** renginde, italik, «beacon» yazısıyla; ne yeni ne çarpandırlar, Ctrl+Yukarı/Aşağı onları atlar ve tıklama yalnızca telsizi onları dinlemeye götürür, alana çağrı işareti koymadan. Panadapter çubuğundaki **Skimmer** kutusu onu açar veya kapatır (yanında: açık kanallar ve bulunan çağrı işaretleri); **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Ayarlar › Telsiz, keyer ve ses… › SDRplay panadapter) içinde ayrıca **kanal** sayısı ve **en düşük SNR** vardır (varsayılan 10 dB, yaklaşık 100 Hz'lik kanalda ölçülür). Çözme, 500 Hz'de gürültünün yaklaşık 6 dB üstündeki sinyallerde iyi çalışır; bunun altında ya da güçlü QSB ve düzensiz elle manipülasyonda karakterleri kaybedebilir veya yanlış okuyabilir: band map'te «?» olan bir çağrı işareti belki yanlıştır (MASTER.SCP'de yok ama benzeri var).
 
 Pencere kapatılınca SDR, CW için gerekmiyorsa kapanır.
 
@@ -735,8 +765,11 @@ Yarışmanın bantları amplifikatörü **asla engellemez**: yarışma dışınd
 |---|---|
 | hamlib | rotorun Hamlib modeli, port |
 | gs232, spid, easycomm, prosistel, dcu1 | seri port |
-| pstrotator | PstRotator veya YA-ROT'a UDP komutları (varsayılan 127.0.0.1:12000) |
+| ya-rot | Aynı PC'de YA-ROT: 12000 portunda UDP komutları ve 12001'de geri bildirilen konum (YA-ROT'ta «PstRotator» dinlemesi açık olmalı); YA-ROT'un arkasında herhangi bir rotor olabilir |
+| pstrotator | PstRotator'a UDP komutları (varsayılan 127.0.0.1:12000) |
 | n1mm | N1MM UDP biçimi (port 12040) |
+
+**Otomatik döndürme** (isteğe bağlı, Impostazioni › Radio (Ayarlar › Telsiz) içinde Rotore (Rotor) sekmesindeki kutu): çağrı işareti alanındaki istasyonun lokatörü biliniyorsa (yazılmış, call history'den veya KST sohbetinden), 1,2 saniye yazılmadığında rotor kendiliğinden ona döner; 3°'nin altındaki farklarda hareket etmez.
 
 **Alt+L** rotoru çağrı işareti alanındaki istasyona doğru çevirir (ülkenin azimutundan veya lokatörden); **Alt+Shift+L** uzun yol. Azimut, telsiz durumunda ve lokatör haritasında görünür.
 
@@ -857,7 +890,7 @@ Bir yolun **nominativo di stazione** (istasyon çağrı işareti) alanı o yolda
 |---|---|
 | Esporta Cabrillo… (Cabrillo dışa aktar…) | `NOMINATIVO.log`, yarışmanın başlığı ve kategorisi, beyan edilen skor ve QTC'lerle Cabrillo 3 |
 | Esporta ADIF… (ADIF dışa aktar…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (EDI dışa aktar) | seçtiğiniz klasörde bant başına bir `NOMINATIVO_banda.edi` dosyası (REG1TEST) |
+| Esporta EDI (VHF)… (EDI dışa aktar) | seçtiğiniz klasörde bant başına bir `NOMINATIVO_banda.edi` dosyası (REG1TEST); SSB/CW'deki her QSO'nun modu iki rapordan çıkarılır (2 hane = foni, 3 hane = CW): 1 SSB, 2 CW, 3 gönderilen SSB ve alınan CW, 4 gönderilen CW ve alınan SSB. Karışık bir QSO için alınan raporu düzeltmek yeterlidir |
 | Esporta CSV (Excel)… (CSV dışa aktar) | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL etiketleri, yazdırma için CSV) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Skor özeti…) | `NOMINATIVO_CONTEST_riepilogo.txt`: bant başına QSO, puan ve çarpanlar, tekrarlar, QTC, ODX, skor |
@@ -874,6 +907,10 @@ Kurallara göre Cabrillo'nun özellikleri:
 **İçe aktarma.** **File › Importa Cabrillo/ADIF…** (Dosya › Cabrillo/ADIF içe aktar…) QSO'ları açık yarışmaya ekler, zaten mevcut olanları (aynı çağrı işareti, bant, mod ve saat) atlar. **File › Importa definizione N1MM (.udc)…** (Dosya › N1MM tanımını içe aktar) bir yarışma ekler (profilde `contest` içine kaydedilir): puanları ve çarpanları kontrol edin, UDC hepsini tanımlamaz.
 
 Logun organizatöre gönderilmesi, dışa aktarılan Cabrillo (veya EDI) dosyasıyla organizatörün sitesinden veya e-postayla yapılır.
+
+### EDI loglarını göndermeye hazırlama
+
+**File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) çalışılan her bant için hemen bir EDI dosyasını `Documenti/YA-CONTEST/EDI/CONTEST_DATA` içine yazar (**Cambia cartella…** (Klasörü değiştir…) ile başka bir klasör seçersiniz), ayrıca `NOMINATIVO_CONTEST_controllo.txt` raporunu yazar ve bunları değerlendirme robotlarının yaptığı gibi denetler (IARU/ARI robotu, VHFcc, UBN raporları). Üstte bant başına özet: QSO, tekrarlar, puanlar, skor, ODX, bölüm ve kategori. Altında uyarılar, bant bant ve önce hatalar: eksik, geçersiz veya 4 karakterli lokatörler; veritabanlarındakinden (call history, MasterVHF, CALL3, vhf.csv: ikisi de görünür) veya aynı istasyonun başka bir bantta verdiğinden farklı lokatör; sizinkiyle aynı lokatör; dosyanın bandı dışında frekans; işaretlenmemiş tekrarlar; tarihlerin dışında veya yarışma süresinden uzun QSO'lar; eksik, sayısal olmayan, tekrarlanan veya boşluklu RST ve sıra numaraları; RST'lerle uyuşmayan mod kodu; geçersiz çağrı işaretleri; eksik başlık (PCall, PWWLo, PSect, PBand, RName, RHBBS'de e-posta, çok operatörlü için operatörler, TName); yeniden hesaplanan puanlar, toplamlar ve ODX; mikrodalgalarda alışılmadık mesafeler. Avrupa'da lokatör yarışma sırasında değiştirilmez: başka bir lokatörle gönderilen bir QSO veya farklı PWWLo'ya sahip farklı bantların dosyaları hatadır. Bir uyarıya tıklamak QSO'yu log'da seçer (düzeltmek için log'da çift tıklayın); sonra **Ricontrolla e riscrivi** (Yeniden denetle ve yeniden yaz). Kuralların bölümü seçilmemişse pencere bunu söyler ve **Dati e categoria…** (Bilgiler ve kategori…) onu seçtirir. **Apri cartella** (Klasörü aç) yarışma sitesine yüklenmeye hazır dosyaları gösterir.
 
 ## 15. Ayarlar, her seferinde bir pencere
 
@@ -924,7 +961,7 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 | Coda del PTT (ms) (PTT kuyruğu) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) (PTT portu) | boş | bölüm 10 |
 | Manipolazione CW (CW manipülasyonu) | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer (CW / Winkeyer portu) | boş | boş = CAT portu |
+| Porta CW / Winkeyer (CW / Winkeyer portu) | boş | boş = PTT başka bir portun DTR/RTS'sindeyse PTT portu (iki hatlı arayüz: DTR = CW, RTS = PTT), değilse CAT portu |
 | Velocità CW (WPM) (CW hızı) | 28 | 10–60; sonra PgUp/PgDn ile değiştirilir |
 | Peso del CW (CW ağırlığı) | 50 | 25–75 |
 | Audio e PTT via TCI (TCI üzerinden ses ve PTT) | kapalı | SunSDR / ExpertSDR: sesli mesajlar, AFSK ve RTTY'de TUNE, TCI üzerinden, PTT dahil |

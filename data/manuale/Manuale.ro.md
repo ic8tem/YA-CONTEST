@@ -88,6 +88,10 @@ Setările, logurile și bazele de date nu stau în dosarul programului, ci în d
 
 **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** descarcă `cty.dat` de pe country-files.com (AD1C) și `MASTER.SCP` de pe supercheckpartial.com. Fișierele ajung în profil; programul le recitește imediat și redeschide concursul, astfel încât țările și punctele se recalculează. Un mesaj în bara de jos spune ce a fost actualizat.
 
+**Actualizările programului.** La fiecare pornire (după 15 secunde) și apoi la fiecare 6 ore, YA-CONTEST verifică pe GitHub dacă există o versiune mai nouă (inclusiv de test). Dacă există, o fereastră o propune: pe Windows **Scarica e installa** (Descarcă și instalează) descarcă setup-ul potrivit (64 de biți sau Windows 7 32 de biți) și îl pornește, programul se închide, iar logurile și setările rămân; pe celelalte sisteme se deschide pagina release-ului. **Salta questa versione** (Sari peste această versiune) nu o mai propune la pornire. **Aiuto › Controlla aggiornamenti del programma** (Ajutor › Caută actualizări ale programului) face verificarea manual; **Aiuto › Controllo automatico degli aggiornamenti** (Ajutor › Verificare automată a actualizărilor) o pornește sau o oprește.
+
+**Baze de date incluse.** Pachetul conține deja `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatoare VHF) și `vhfdb_eme_ghz.txt` (EME și GHz), în dosarul `data/db` al programului: check partial, N+1 și locatoarele funcționează imediat. Un fișier cu același nume în dosarul `dati` al profilului îl înlocuiește pe cel inclus. La prima pornire, apoi la fiecare 7 zile, programul descarcă singur `cty.dat` și `MASTER.SCP` actualizate (în liniște; apare un mesaj doar dacă e ceva nou). Locatoarele VHF ale robotului IARU nu se descarcă singure, pentru că site-ul nu permite asta programelor: rămâne copia inclusă până când pui una nouă în dosarul `dati`. Dacă check partial nu găsește nicio bază de date, în panou apare un avertisment cu remediul.
+
 **Impostazioni › Apri cartella banche dati…** (Setări › Deschide dosarul bazelor de date…) deschide dosarul `dati`. Poți copia acolo manual:
 
 | Fișier | Utilizare |
@@ -138,7 +142,11 @@ Cu **Impostazioni › Disposizione pannelli…** (Setări › Aranjarea panouril
 
 În concursurile VHF harta este opțională: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Setări › Hartă în concursurile VHF: da/nu — schimbă) (implicit da).
 
-Panoul **Testo ricevuto** (Text recepționat) apare doar în modurile digitale (RTTY, PSK, FT8, FT4) și în CW cu decodorul pornit. Panoul **QTC** apare doar în concursurile cu QTC (WAE). În concursurile cu locatoare harta este cea a locatoarelor.
+Între o coloană și alta există un separator care se trage cu mouse-ul pentru a lărgi sau îngusta coloanele (band map, log, check, puncte/hartă); lățimile alese rămân, pentru fiecare dispunere.
+
+Panoul **Testo ricevuto** (Text recepționat) apare doar în modurile digitale (RTTY, PSK, FT8, FT4) și în CW cu decodorul pornit. Panoul **QTC** apare doar în concursurile cu QTC (WAE). În concursurile cu locatoare harta este cea a locatoarelor. Harta locatoarelor se mută trăgând-o cu mouse-ul; rotița schimbă zoomul (punctul de sub mouse rămâne pe loc); dublu clic = din nou centrată pe locatorul tău. Un clic pe un punct arată timp de 15 secunde detaliile QSO-ului: indicativ, oră, bandă, mod, schimb trimis și primit, km, puncte și bonus. În titlul hărții: **Etichette** (Etichete) (numele pătratelor, când e loc) și **Confini** (Granițe) (coaste și granițe de stat, și pe hărțile zonelor); alegerile rămân. Alegerea **Stati USA** (Statele SUA) arată cele 50 de state (Alaska și Hawaii în caseta de jos): verzi cele lucrate (din schimbul primit), cu numărătoarea jos.
+
+**Banda punctajului.** Sub banda stației, cu litere mari: QSO-uri, puncte, multiplicatori (dacă concursul îi are), QTC și rată. În banda stației, lângă starea stației: în concursurile VHF **ODX** (indicativ și km), cu punctajul în dreapta în bandă; în HF **punctajul**. În log ultima coloană arată multiplicatorii noi și, în concursurile cu bonus (IAC: pătrat nou), bonusul obținut cu acel QSO (ex. «bonus +500 JN61»).
 
 **Rândurile logului.** Clic dreapta pe un rând din log deschide fereastra de modificare a acelui QSO (OK salvează, Anulează îl lasă cum era; punctajul se recalculează de la zero în orice caz). Clic dreapta pe partea goală a logului deschide meniul pentru a alege câte rânduri se văd (toate, ultimele 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Setări › Rânduri în log: … — schimbă) trece pe rând prin toate, ultimele 5, 10, 15, 20. Cu un număr, logul ia înălțimea acelor rânduri, iar restul spațiului merge la textul recepționat și la cascadă.
 
@@ -182,6 +190,8 @@ Mai multe panouri în aceeași zonă devin file. O zonă goală dispare; fără 
 
 Fontul interfeței se aplică complet de la următoarea pornire; mărimea și spațierea fixă imediat (unele câmpuri de la următoarea pornire).
 
+**Pe secțiuni ale ferestrei.** Sub casetele generale există un tabel cu un rând pentru fiecare parte a ferestrei: Log, Bandmap și cluster, Check partial, Text primit (RTTY/CW), Puncte, QTC, Hartă și Rândul de introducere (indicativul, câmpurile schimbului și rândurile de informații de dedesubt; tastele F1–F12 nu). Pentru fiecare alegi **fontul** («come il resto» (ca restul) = cel general) și **mărimea** în puncte, raportată la textul principal al secțiunii (de exemplu indicativele din check partial sau câmpul indicativului); «auto» = mărimea implicită, scrisă între paranteze. Restul secțiunii (titluri, antete, câmpuri) crește sau scade proporțional, inclusiv indicativele desenate în bandmap și textele hărții. Previzualizarea arată alegerea; **Ripristina** (Resetează) readuce un rând la «come il resto / auto», **Ripristina tutte le sezioni** (Resetează toate secțiunile) le readuce pe toate. Alegerile sunt valabile imediat după OK, fără repornire, și se adună la Mărimea generală (%).
+
 **Tema chiaro / scuro** (Temă deschisă / întunecată, meniul Impostazioni) schimbă imediat culorile; implicit tema este întunecată.
 
 ### Panourile
@@ -190,7 +200,9 @@ Fontul interfeței se aplică complet de la următoarea pornire; mărimea și sp
 
 **Check partial.** Patru grupuri: indicativele din MASTER.SCP/Master.dta care conțin ce scrii (cel identic colorat), **N+1** (indicative care diferă printr-un semn, ordonate după eroarea tipică a modului), **Nel log** (În log; ultimele QSO-uri cu indicative asemănătoare; în gri cele de pe banda curentă), **Call history / locatore** (Call history / locator). Clic pe un indicativ: trece în câmpul indicativului.
 
-**Punteggio** (Punctaj). Tabel pe benzi cu QSO, puncte și câte o coloană pentru fiecare tip de multiplicator, apoi totalurile, punctajul, formula, dublurile, rata pe ultimele 10 și 100 de QSO-uri și durata.
+**Multiplicatori pe bandă și pe mod** (**Modifica › Moltiplicatori per banda e per modo…** (Editare › Multiplicatori pe bandă și pe mod…) sau **Ctrl+M**): o fereastră cu un tabel pentru fiecare tip de multiplicator (țară, zonă, IOTA, provincie…); pentru fiecare valoare lucrată, o bifă în coloanele benzilor și modurilor (CW, SSB, DIG) în care ai lucrat-o deja, iar jos totalurile. Se actualizează singură la fiecare QSO; caseta **Cerca** (Caută) filtrează (ex. DL, 14, EU-031).
+
+**Punteggio** (Punctaj). Tabel pe benzi cu QSO, puncte și câte o coloană pentru fiecare tip de multiplicator, apoi totalurile, punctajul, formula, (de la 50 MHz în sus) coloanele **Media pt** (Medie pct) (puncte pe QSO, cu calculul din regulament) și **Media km** (Medie km) (media reală a distanței, fără multiplicatori și fără puncte bonus), dublurile, rata pe ultimele 10 și 100 de QSO-uri și durata.
 
 **Bandmap e cluster** (Bandmap și cluster). Spoturile de pe banda curentă din ultimele 30 de minute, pe o riglă de frecvențe pe care se poate face clic (capitolul 11).
 
@@ -203,7 +215,7 @@ Fontul interfeței se aplică complet de la următoarea pornire; mărimea și sp
 
 ### Concurs nou
 
-**File › Nuovo contest…** (Fișier › Concurs nou…) deschide lista concursurilor. În caseta **Cerca** (Caută) scrie o parte din nume sau din codul Cabrillo. Fiecare rând arată numele, codul Cabrillo, modurile, perioada și versiunea regulamentului. **Apri** (Deschide) sau dublu clic: se deschide concursul cu un log nou, `CODICE_AAAAMMGG_HHMM.yalog` în dosarul logurilor.
+**File › Nuovo contest…** (Fișier › Concurs nou…) deschide lista concursurilor. În caseta **Cerca** (Caută) scrie o parte din nume sau din codul Cabrillo. Fiecare rând arată numele, codul Cabrillo, modurile, perioada și versiunea regulamentului. În dreapta se alege domeniul (**Tutti** (Toate), **HF**, **VHF / UHF / SHF**) și vizualizarea: **listă** (două rânduri pe concurs, implicit) sau **tabel** (un rând pe concurs cu coloanele Concurs, Cabrillo, Moduri, Benzi, Când; un clic pe titlul unei coloane sortează, încă un clic inversează; textul complet apare când treci cu mouse-ul). Vizualizarea aleasă rămâne. **Apri** (Deschide) sau dublu clic: se deschide concursul cu un log nou, `CODICE_AAAAMMGG_HHMM.yalog` în dosarul logurilor.
 
 La pornire programul redeschide ultimul concurs și ultimul log. Dacă se deschide un concurs fără un log indicat, fișierul este `CODICE_AAAA.yalog`.
 
@@ -222,7 +234,7 @@ Logul `.yalog` este un fișier text în care doar se adaugă: fiecare introducer
 
 ### Datele și categoria acestui concurs
 
-**Impostazioni › Dati e categoria di questo contest…** (Setări › Datele și categoria acestui concurs…) conține antetul pentru Cabrillo, EDI și punctajul online. Fiecare concurs are propriile valori; prima dată pornește de la cele în uz.
+**Impostazioni › Dati e categoria di questo contest…** (Setări › Datele și categoria acestui concurs…) conține antetul pentru Cabrillo, EDI și punctajul online. Sus, **Stazione in questo contest** (Stația în acest concurs): indicativul și locatorul folosite doar în acest concurs (implicit cele generale din **Impostazioni › Stazione** (Setări › Stație); de exemplu un indicativ special sau un locator în portabil). În banda stației, înaintea frecvenței, apar indicativul și locatorul concursului deschis. Fiecare concurs are propriile valori; prima dată pornește de la cele în uz.
 
 | Casetă | Ce face |
 |---|---|
@@ -250,7 +262,7 @@ Scrie indicativul: totul trece singur în majuscule. De la 3 caractere apar sub 
 2. **DOPPIO su questa banda** (DUBLURĂ pe această bandă; gri), sau **Nuovo moltiplicatore: …** (Multiplicator nou), sau **Nuovo · n punti** (Nou · n puncte). Indicativul se colorează ca în N1MM: **verde** dacă valorează cel puțin doi multiplicatori diferiți (de ex. zona CQ și țara), **roșu** dacă valorează unul, tăiat dacă este dublură;
 3. cu QRZ.com activ, numele, orașul, locatorul, QSL managerul și LoTW (capitolul 13).
 
-Câmpurile schimbului se schimbă în funcție de concurs și, dacă regulamentul prevede, în funcție de indicativ (ex. W/VE sau DX). Câmpul RST se completează singur cu 599 (59 în fonie). Câmpurile zonei CQ și ITU se completează din cty.dat; dacă corectezi zona, rămâne valoarea ta. Call history completează câmpurile goale cu schimbul deja cunoscut.
+Câmpurile schimbului se schimbă în funcție de concurs și, dacă regulamentul prevede, în funcție de indicativ (ex. W/VE sau DX). În rândul de introducere, după indicativ, vine mai întâi ce trimiți: **RST tx** (se poate schimba, de exemplu într-un QSO mixt CW/SSB) și îngroșat **numărul** și celelalte date trimise, când concursul le prevede; apoi ce primești (**RST rx**, număr, locator, multiplicator). Câmpul RST se completează singur cu 599 (59 în fonie) și urmează schimbarea modului: trecând de la CW la SSB, 599 devine 59 și invers (un raport scris de tine, diferit de 59/599, rămâne). Câmpurile zonei CQ și ITU se completează din cty.dat; dacă corectezi zona, rămâne valoarea ta. Call history completează câmpurile goale cu schimbul deja cunoscut.
 
 **Deplasarea între câmpuri.** Spațiu sau Tab: câmpul următor; înainte se sare peste câmpul RST deja completat. Shift+Tab: câmpul anterior.
 
@@ -338,7 +350,8 @@ Fereastra **Modifica QSO** (Modificare QSO):
 | Frequenza (kHz) (Frecvență) | banda se recalculează din frecvență |
 | Modo (Mod) | modul QSO-ului |
 | Nominativo (Indicativ) | |
-| Scambio ricevuto (separato da spazi) (Schimb recepționat, separat prin spații) | un câmp gol se scrie «-», astfel câmpurile următoare rămân la locul lor |
+| Ricevuto: RST, Ricevuto: Locatore, … (Primit: RST, Primit: Locator, …) | o casetă pentru fiecare element al schimbului concursului (ca în câmpurile separate ale ADIF: RST_RCVD, SRX, GRIDSQUARE…); dacă QSO-ul are valori în plus apare **Ricevuto: altro** (Primit: altele) |
+| RST inviato (RST trimis) | dacă îl schimbi și nu atingi schimbul trimis, se actualizează și schimbul (RST_SENT în ADIF) |
 | Progressivo inviato (Număr de ordine trimis) | dacă schimbi numărul și nu atingi schimbul trimis, se actualizează și schimbul |
 | Scambio inviato (Schimb trimis) | așa cum apare în Cabrillo (ex. 599 015) |
 
@@ -644,8 +657,25 @@ Ca în NBMODES-IC8TEM, un receptor SDRplay (RSP1A, RSPdx, RSPduo…) poate înso
 - **linia portocalie** este frecvența stației; sub mouse o linie punctată arată frecvența punctului;
 - **clic** pe un semnal: stația trece pe acea frecvență (cu transverterul stației, pe FI corectă);
 - **zoom**: butoanele **+ / −** sus sau **Ctrl + rotiță**, de la ×1 (toată banda recepționată) la ×32; mărită, vederea urmărește frecvența stației;
-- **rotița**: contrastul cascadei (interval de la 20 la 100 dB);
+- **rotița**: dinamica scalei (de la 20 la 100 dB); **Shift + rotița**: nivelul de bază;
 - cu **LO lock** activ fereastra rămâne pe loc cât timp stația se mută în interiorul benzii recepționate; se mută doar când frecvența iese din margini.
+
+**Split din panadapter.** **Clic dreapta** pe un punct al spectrului: stația transmite pe acea frecvență și rămâne în recepție acolo unde este (split cu VFO B, prin Hamlib sau rigctld). Frecvența de transmisie este **linia roșie punctată** (cu «TX» și frecvența jos și în bara de sus). Pentru a opri split-ul: **clic dreapta pe linia roșie** sau butonul **Split off**. Dacă transmisia în segmentele balizelor este blocată (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Setări › Stație, keyer și audio… › Transverter › Balize)), split-ul în acele segmente este refuzat cu un avertisment; în split, blocarea balizelor verifică frecvența de transmisie, nu pe cea de recepție. Fără split în timpul transmisiei.
+
+**Spoturi pe spectru.** Spoturile din cluster apar deasupra spectrului pe frecvența lor, ca în band map: indicativul colorat după stare (multiplicator, dublură tăiată, nou), etichete așezate pe mai multe rânduri ca să nu se suprapună (cele care nu găsesc loc rămân o liniuță pe frecvență). **Clic pe indicativ** = QSY, indicativul în câmp și S&P, ca în band map; mouse-ul deasupra etichetei arată cine l-a spotat și comentariul. Caseta **Spot** din bară le ascunde.
+
+**Concursuri VHF: chat ON4KST și cluster.** Cu modulul **YA-CONTEST-VHF** deschis și conectat la chatul ON4KST, mesajele care conțin o frecvență din banda concursului («QRV 144.300», «cq 144,050 cw», «144300», și prescurtarea «.370», valabilă în banda curentă) ajung la panadapter: stația apare pe spectru cu eticheta **violet** și un chenar. În concursurile VHF (benzi de la 50 MHz în sus), în dreapta există o **coloană** cu mesajele ON4KST cu frecvență (marcate KST) și spoturile din cluster ale benzii, cele mai recente sus; un clic pe un rând = QSY și indicativul în câmp. Caseta **Elenco** (Listă) o arată sau o ascunde.
+
+**Viteză, medie și culori.** În bara panadapterului și în **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Setări › Stație, keyer și audio… › Panadapter SDRplay):
+
+- **righe/s** (rânduri/s): viteza cascadei (de la 2 la 40 de rânduri pe secundă);
+- **media** (medie): media spectrului pe aproximativ N rânduri (1 = deloc): o linie mai liniștită face semnalele slabe mai vizibile;
+- **colori** (culorile) cascadei: **blu notte** (albastru de noapte) (implicit) și **NBMODES default**, aceleași ca în NBMODES-IC8TEM, apoi clasică, foc, nuanțe de gri, fosfor, curcubeu; linia spectrului este verde ca în NBMODES-IC8TEM.
+- **scala fissa** (scală fixă) (nu se adaptează singură): **nivelul de bază** (dB) este culoarea cea mai închisă a cascadei și fundul spectrului, **dinamica** (dB) merge de la nivelul de bază la culoarea cea mai deschisă. **base − / base +** (sau **Shift + rotița**) mută nivelul de bază, **rotița** schimbă dinamica; **base = rumore** (bază = zgomot) pune o dată nivelul de bază chiar sub zgomotul de acum, apoi rămâne fix. Caseta **Auto** (implicit oprită) face nivelul de bază să urmeze zgomotul. Nivelul și dinamica rămân salvate.
+
+La deschidere cascada se umple de sus: dedesubt este culoarea cea mai joasă a paletei până când istoricul ajunge jos.
+
+**Skimmer CW (concursuri VHF).** În concursurile VHF, cât timp SDR-ul recepționează (panadapter deschis sau recepție CW din SDR), YA-CONTEST decodează singur CW-ul din toată banda recepționată: găsește purtătoarele înguste de deasupra zgomotului (cele mai puternice întâi, până la 12 deodată implicit), decodează fiecare cu decodorul clasic și extrage indicativele. Un indicativ intră în band map doar dacă a fost recepționat de două ori, sau o dată după CQ, TEST sau DE dacă MASTER.SCP îl cunoaște; locatorul transmis imediat după merge alături (SKM JN45). Spoturile skimmerului au un **romb albastru deschis** în fața indicativului și «SKM» cu viteza în dreapta; în panadapter eticheta are un chenar punctat, iar în coloana laterală sigla SKM. Frecvența este cea reală a purtătoarei (cu transverterele). Indicativele care se termină în **/B** sunt **balize**, la fel toate decodările din segmentele balizelor (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): în **chihlimbariu**, cursiv, cu scrisul «beacon»; nu sunt nici noi, nici multiplicatori, Ctrl+Sus/Jos le sare, iar clicul doar duce stația să le asculte, fără indicativ în câmp. Caseta **Skimmer** din bara panadapterului îl pornește sau îl oprește (alături: canale deschise și indicative găsite); în **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Setări › Stație, keyer și audio… › Panadapter SDRplay) se află și numărul de **canale** și **SNR-ul minim** (10 dB implicit, măsurat în canalul de aproximativ 100 Hz). Decodarea face față bine semnalelor de la aproximativ 6 dB peste zgomot în 500 Hz; sub acest nivel, sau cu QSB puternic și manipulare manuală neregulată, poate pierde caractere sau le poate greși: un indicativ cu «?» în band map este poate greșit (nu este în MASTER.SCP, dar unul asemănător este).
 
 La închiderea ferestrei SDR-ul se oprește, dacă nu e necesar pentru CW.
 
@@ -735,8 +765,11 @@ Benzile concursului **nu blochează niciodată** amplificatorul: în afara concu
 |---|---|
 | hamlib | modelul Hamlib al rotorului, portul |
 | gs232, spid, easycomm, prosistel, dcu1 | port serial |
-| pstrotator | comenzi UDP către PstRotator sau YA-ROT (implicit 127.0.0.1:12000) |
+| ya-rot | YA-ROT pe același PC: comenzi UDP pe portul 12000 și poziția de retur pe 12001 (în YA-ROT trebuie să fie activă ascultarea «PstRotator»); în spatele YA-ROT poate fi orice rotor |
+| pstrotator | comenzi UDP către PstRotator (implicit 127.0.0.1:12000) |
 | n1mm | format UDP N1MM (port 12040) |
+
+**Rotire automată** (opțională, casetă în Impostazioni › Radio (Setări › Stație), fila Rotore (Rotor)): când locatorul stației din câmpul indicativului este cunoscut (scris, din call history sau din chatul KST), după 1,2 secunde fără tastare rotorul se întoarce singur spre ea; nu se mișcă pentru diferențe sub 3°.
 
 **Alt+L** rotește rotorul spre stația din câmpul indicativului (după azimutul țării sau după locator); **Alt+Shift+L** pe drumul lung. Azimutul apare în starea stației și pe harta locatoarelor.
 
@@ -857,7 +890,7 @@ Meniul **File** (Fișier):
 |---|---|
 | Esporta Cabrillo… (Exportă Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 cu antetul și categoria concursului, punctajul declarat și QTC-urile |
 | Esporta ADIF… (Exportă ADIF…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (Exportă EDI) | câte un fișier `NOMINATIVO_banda.edi` pe bandă (REG1TEST), în dosarul pe care îl alegi |
+| Esporta EDI (VHF)… (Exportă EDI) | câte un fișier `NOMINATIVO_banda.edi` pe bandă (REG1TEST), în dosarul pe care îl alegi; modul fiecărui QSO în SSB/CW se deduce din cele două rapoarte (2 cifre = fonie, 3 cifre = CW): 1 SSB, 2 CW, 3 transmis SSB și primit CW, 4 transmis CW și primit SSB. Pentru un QSO mixt e suficient să corectezi raportul primit |
 | Esporta CSV (Excel)… (Exportă CSV) | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (Etichete QSL, CSV pentru tipărire) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Rezumatul punctajului…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-uri, puncte și multiplicatori pe bandă, dubluri, QTC, ODX, punctaj |
@@ -874,6 +907,10 @@ Particularități ale Cabrillo, conform regulamentelor:
 **Import.** **File › Importa Cabrillo/ADIF…** (Fișier › Importă Cabrillo/ADIF…) adaugă QSO-urile la concursul deschis, sărind peste cele deja prezente (același indicativ, bandă, mod și oră). **File › Importa definizione N1MM (.udc)…** (Fișier › Importă definiție N1MM) adaugă un concurs (salvat în `contest` în profil): verifică punctele și multiplicatorii, UDC nu le descrie pe toate.
 
 Trimiterea logului către organizator se face de pe site-ul acestuia sau prin e-mail, cu fișierul Cabrillo (sau EDI) exportat.
+
+### Pregătirea logurilor EDI pentru trimitere
+
+**File › Prepara i log EDI per l'invio…** (Fișier › Pregătește logurile EDI pentru trimitere…) scrie imediat câte un fișier EDI pentru fiecare bandă lucrată în `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (cu **Cambia cartella…** (Schimbă dosarul…) alegi altul), plus raportul `NOMINATIVO_CONTEST_controllo.txt`, și le verifică așa cum fac roboții de corectare (robotul IARU/ARI, VHFcc, rapoartele UBN). Sus, rezumatul pe bandă: QSO-uri, dubluri, puncte, punctaj, ODX, secțiune și categorie. Dedesubt, semnalările, bandă cu bandă și întâi erorile: locatoare lipsă, invalide sau de 4 caractere; locator diferit de cel din bazele de date (call history, MasterVHF, CALL3, vhf.csv: se văd amândouă) sau de cel dat de aceeași stație pe altă bandă; locator egal cu al tău; frecvență în afara benzii fișierului; dubluri nemarcate; QSO-uri în afara datelor sau mai lungi decât durata concursului; RST și numere de ordine lipsă, nenumerice, repetate sau cu goluri; cod de mod care nu se potrivește cu RST-urile; indicative invalide; antet incomplet (PCall, PWWLo, PSect, PBand, RName, e-mail în RHBBS, operatori pentru multi-operator, TName); puncte, totaluri și ODX recalculate; distanțe neobișnuite pe microunde. În Europa locatorul nu se schimbă în timpul concursului: un QSO trimis cu alt locator, sau fișiere ale unor benzi diferite cu PWWLo diferite, sunt erori. Un clic pe o semnalare selectează QSO-ul în log (dublu clic pe log pentru a-l corecta); apoi **Ricontrolla e riscrivi** (Verifică din nou și rescrie). Dacă secțiunea din regulament nu a fost aleasă, fereastra o spune și **Dati e categoria…** (Date și categorie…) te lasă s-o alegi. **Apri cartella** (Deschide dosarul) arată fișierele gata de încărcat pe site-ul concursului.
 
 ## 15. Setări, câte o fereastră pe rând
 
@@ -924,7 +961,7 @@ Cu OK concursul se redeschide și punctele se recalculează.
 | Coda del PTT (ms) (Coada PTT) | 30 | 0–2000 |
 | Porta PTT (DTR/RTS) (Port PTT) | gol | capitolul 10 |
 | Manipolazione CW (Manipulare CW) | none | none, winkeyer, dtr, rts, audio, cat |
-| Porta CW / Winkeyer (Port CW / Winkeyer) | gol | gol = portul CAT |
+| Porta CW / Winkeyer (Port CW / Winkeyer) | gol | gol = portul PTT dacă PTT-ul este pe DTR/RTS al altui port (interfață cu două linii: DTR = CW, RTS = PTT), altfel portul CAT |
 | Velocità CW (WPM) (Viteză CW) | 28 | 10–60; apoi se schimbă cu PgUp/PgDn |
 | Peso del CW (Ponderea CW) | 50 | 25–75 |
 | Audio e PTT via TCI (Audio și PTT prin TCI) | oprit | SunSDR / ExpertSDR: mesaje vocale, AFSK și TUNE în RTTY prin TCI, inclusiv PTT |

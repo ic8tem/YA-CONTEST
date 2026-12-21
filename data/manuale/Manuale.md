@@ -1247,7 +1247,7 @@ Serve un account su on4kst.org (nominativo e password). Scrivili in **Impostazio
 
 ### Sked
 
-Sotto gli utenti c'è il riquadro **Sked**. Il modulo legge i messaggi fra te e un'altra stazione (diretti, oppure pubblici con il tuo nominativo) e riconosce le proposte di sked con frequenza e ora, per esempio «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Per ogni sked: ora UTC, nominativo, locatore (dal messaggio o dall'elenco utenti), frequenza, banda, modo e stato.
+Sotto gli utenti c'è il riquadro **Sked**. Il modulo legge i messaggi fra te e un'altra stazione (diretti, oppure pubblici con il tuo nominativo) e riconosce le proposte di sked con frequenza e ora, per esempio «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Capisce le parole degli sked (proposte, conferme, «grazie del QSO», rinunce, «fra 5 minuti», «adesso») in inglese, italiano, tedesco, francese, olandese/fiammingo, polacco, croato, serbo, sloveno, rumeno, ungherese, spagnolo e portoghese. Per ogni sked: ora UTC, nominativo, locatore (dal messaggio o dall'elenco utenti), frequenza, banda, modo e stato.
 
 | Stato | Quando |
 |---|---|

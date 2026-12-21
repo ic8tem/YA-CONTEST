@@ -338,7 +338,7 @@ public sealed partial class MainWindow : Window
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             new Separator(),
-            Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
@@ -551,11 +551,22 @@ public sealed partial class MainWindow : Window
 
     PanadapterWindow? _panWin;
 
+    /// <summary>Impostazioni › Radio, keyer e audio, aperte sulla linguetta <paramref name="tab"/> (es. «Transverter»).</summary>
+    public void OpenRadioSettings(string? tab = null)
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+        _ = new RadioDialog(_s, this) { InitialTab = tab }.ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); });
+    }
+
     /// <summary>Panadapter (SDRplay o IC-7610) in una finestra a parte (si può mettere su un altro schermo).</summary>
-    void OpenPanadapter()
+    async void OpenPanadapter()
     {
         if (Services == null) return;
         if (_panWin != null) { _panWin.Activate(); return; }
+        // l'SDR è in prestito al modulo VHF: lo si chiede indietro (un solo programma alla volta apre il dispositivo)
+        if (Services.SdrLentToVhf && !await Services.ReclaimSdrFromVhfAsync()) return;
+        if (_panWin != null) return;
         if (!Services.OpenPanadapter()) return;
         _panWin = new PanadapterWindow(Services, this);
         _panWin.Closed += (_, _) => _panWin = null;
@@ -870,6 +881,7 @@ public sealed partial class MainWindow : Window
         else _spots.RigMoved();
         Services?.PanFollowRig();   // IC-7610: il centro dell'I/Q è la frequenza della radio
         _panWin?.RigMoved();
+        Services?.SendVhfRig();     // panadapter nel modulo VHF: linea della radio subito al posto giusto
     }
 
     string _sentInfoKey = "";

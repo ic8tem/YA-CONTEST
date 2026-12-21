@@ -44,6 +44,7 @@ public sealed class VhfWindow : Window
     readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
     readonly SkedPanel _sked;
     readonly Tools.VhfTools _tools;   // linguette Tropo, Nel fascio, Multibanda, MS/EME
+    readonly VhfPanadapter _pan;
     string _skedKey = "";
     string _sel = "";
     List<Aircraft> _planes = new();
@@ -120,11 +121,13 @@ public sealed class VhfWindow : Window
         var vs = new GridSplitter { Width = 4, Background = Panel }; Grid.SetRow(vs, 1); Grid.SetColumn(vs, 1); grid.Children.Add(vs);
         Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
         var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
-        // in basso: aircraft scatter e le linguette degli strumenti VHF
+        // in basso: aircraft scatter, panadapter (SDRplay o IC-7610, preso in prestito da YA-CONTEST) e gli strumenti VHF
         _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList());
+        _pan = new VhfPanadapter(_s, _link);
         var bottomTabs = new TabControl { Margin = new Thickness(10, 0, 10, 10) };
         air.Margin = new Thickness(0);
         bottomTabs.Items.Add(new TabItem { Header = "Aircraft scatter", Content = air, FontSize = 13 });
+        bottomTabs.Items.Add(new TabItem { Header = "Panadapter", Content = _pan, FontSize = 13 });
         foreach (var tab in _tools.Tabs) bottomTabs.Items.Add(tab);
         Grid.SetRow(bottomTabs, 3); Grid.SetColumnSpan(bottomTabs, 3); grid.Children.Add(bottomTabs);
         Content = grid;
@@ -146,6 +149,7 @@ public sealed class VhfWindow : Window
         Closing += (_, _) =>
         {
             _s.Width = Width; _s.Height = Height; _s.X = Position.X; _s.Y = Position.Y; _s.Save();
+            _pan.Shutdown();   // l'SDR torna libero per YA-CONTEST
             _timer.Stop(); _fetchCts?.Cancel(); _tools.Dispose(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
         };
         // a finestra chiusa il modulo esce davvero (nessun thread di rete deve tenerlo in vita)

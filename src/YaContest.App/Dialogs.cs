@@ -41,6 +41,9 @@ public abstract class FormDialog : Window
 
     readonly List<(int Row, string Title)> _sections = new();
 
+    /// <summary>Linguetta da mostrare all'apertura (inizio del titolo della sezione, es. «Transverter»).</summary>
+    public string? InitialTab { get; set; }
+
     void MakeTabs(DockPanel dp, ScrollViewer scroll)
     {
         var tabs = new TabControl { Margin = new Thickness(8, 4, 8, 0) };
@@ -64,7 +67,9 @@ public abstract class FormDialog : Window
             var full = starts[i].Title; var cut = full.IndexOfAny(new[] { '(', ':', ';' });
             var head = (cut > 0 ? full[..cut] : full).Trim(); if (head.Length > 26) head = head[..25] + "…";
             var ht = new TextBlock { Text = head, FontSize = 13 }; if (head != full) ToolTip.SetTip(ht, full);
-            tabs.Items.Add(new TabItem { Header = ht, Content = new ScrollViewer { Content = g } });
+            var tab = new TabItem { Header = ht, Content = new ScrollViewer { Content = g } };
+            tabs.Items.Add(tab);
+            if (InitialTab is { Length: > 0 } it && full.StartsWith(it, StringComparison.OrdinalIgnoreCase)) tabs.SelectedItem = tab;
         }
         dp.Children.Remove(scroll);
         dp.Children.Add(tabs);
@@ -291,7 +296,7 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _rotAuto = new() { Content = "Gira da solo verso la stazione quando il suo locatore è noto" };
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
-    readonly ComboBox _panSrc; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
+    readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
     static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)" };
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn; readonly NumericUpDown _skimCh, _skimSnr;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
@@ -363,7 +368,10 @@ public sealed class RadioDialog : FormDialog
         _sdrLoLock = Row("LO lock", new CheckBox { IsChecked = s.SdrplayLoLock, Content = "centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)" }, "Si ricentra solo se la frequenza esce dalla banda ricevuta.");
         Section("Panadapter (spettro e cascata)");
         _panSrc = Row("Sorgente I/Q", Combo(PanSources.Values, PanSources.GetValueOrDefault(s.PanSource, PanSources[Settings.PanSourceSdrplay])),
-            "SDRplay: l'RSP della scheda «SDRplay in ricezione CW». IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere).");
+            "SDRplay: l'RSP della scheda «SDRplay in ricezione CW». IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). " +
+            "L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.");
+        _panVhf = Row("Panadapter nel modulo VHF", new CheckBox { IsChecked = s.PanLendToVhf, Content = "cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter" },
+            "Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.");
         var d3xx = AppServices.D3xxInstalled(s.Ic7610D3xxPath);
         _d3xxPath = Row("IC-7610: libreria D3XX", Tb(s.Ic7610D3xxPath),
             (d3xx ? "Libreria D3XX trovata. " : "Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). ") +
@@ -487,6 +495,7 @@ public sealed class RadioDialog : FormDialog
         _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);
         _s.PanWfRowsPerSec = (int)(_panSpeed.Value ?? 12); _s.PanAvg = (int)(_panAvg.Value ?? 3); _s.PanPalette = _panPal.SelectedItem as string ?? "classica"; _s.PanSpots = _panSpots.IsChecked == true; _s.PanSideList = _panSide.IsChecked == true; _s.PanFloorDb = (double)(_panFloor.Value ?? -100); _s.PanRangeDb = (double)(_panRange.Value ?? 50); _s.PanAutoFloor = _panAuto.IsChecked == true;
         _s.PanSource = PanSources.FirstOrDefault(kv => kv.Value == _panSrc.SelectedItem as string).Key ?? Settings.PanSourceSdrplay;
+        _s.PanLendToVhf = _panVhf.IsChecked == true;
         _s.Ic7610D3xxPath = (_d3xxPath.Text ?? "").Trim(); _s.Ic7610CenterOffsetHz = (double)(_icomOffset.Value ?? 0); _s.Ic7610InvertIq = _icomInvert.IsChecked == true;
         _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;

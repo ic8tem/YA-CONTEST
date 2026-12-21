@@ -56,6 +56,7 @@ public sealed partial class AppServices
     void StartSdr(CwAudioDecoder? d)
     {
         if (!_s.SdrplayOn || d == null) return;
+        if (_sdrLentToVhf) { _w.Toast("SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)"); return; }
         if (_lanAudio != null && _s.SdrplayDiversity) { _w.Toast("SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete"); return; }
         try
         {
@@ -99,6 +100,7 @@ public sealed partial class AppServices
     /// <summary>Apre il panadapter: accende l'SDR se non lo è già (anche fuori dal CW).</summary>
     public bool OpenPanadapter()
     {
+        if (_sdrLentToVhf) { _w.Toast("Panadapter: l'SDR è in uso dal modulo VHF"); return false; }
         if (PanFromIcom) return OpenIcomPanadapter();
         bool fake = Environment.GetEnvironmentVariable("YA_FAKE_SDR") == "1";   // solo per i test senza RSP
         if (!fake && !SdrplayInstalled) { _w.Toast("Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"); return false; }

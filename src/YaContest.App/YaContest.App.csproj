@@ -24,5 +24,6 @@
     <ProjectReference Include="..\YaContest.Radio\YaContest.Radio.csproj" />
     <ProjectReference Include="..\YaContest.Rtty\YaContest.Rtty.csproj" />
     <ProjectReference Include="..\YaContest.Sdr\YaContest.Sdr.csproj" />
+    <ProjectReference Include="..\YaContest.Panadapter\YaContest.Panadapter.csproj" />
   </ItemGroup>
 </Project>

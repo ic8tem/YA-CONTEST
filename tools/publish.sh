@@ -22,7 +22,8 @@ pub() {   # pub <rid> <nome> [proprietà msbuild…]
   dotnet publish src/YaContest.App -c Release -r "$rid" --self-contained true \
     -p:YarttyRid="$rid" -p:DebugType=none -p:PublishReadyToRun=true -o "$dir" "$@" >/dev/null
   # modulo VHF opzionale (YA-CONTEST-VHF): stessa cartella, stesso runtime
-  dotnet publish src/YaContest.Vhf -c Release -r "$rid" --self-contained true \
+  # (con il panadapter porta anche YaContest.Sdr/Rtty: la libreria nativa RTTY è quella dello stesso RID)
+  dotnet publish src/YaContest.Vhf -c Release -r "$rid" --self-contained true -p:YarttyRid="$rid" \
     -p:DebugType=none -p:PublishReadyToRun=true -o "$dir" "$@" >/dev/null
   cp README.md LICENSE "$dir/" 2>/dev/null || true
   cp docs/CONTEST.md "$dir/CONTEST.md" 2>/dev/null || true

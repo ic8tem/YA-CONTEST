@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace YaContest.Vhf;
 
-public sealed class VhfSettings
+public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
 {
     // ON4KST
     public string KstCall { get; set; } = "";
@@ -69,6 +69,15 @@ public sealed class VhfSettings
     public double EmeMinEl { get; set; } = 5;
     /// <summary>Ultimo locatore scelto per MS/EME.</summary>
     public string MsEmeLocator { get; set; } = "";
+    // panadapter (la sorgente e i transverter arrivano da YA-CONTEST; qui solo l'aspetto e lo skimmer)
+    public int PanWfRowsPerSec { get; set; } = 12;
+    public int PanAvg { get; set; } = 3;
+    public string PanPalette { get; set; } = "blu notte";
+    public bool PanSpots { get; set; } = true;
+    public double PanFloorDb { get; set; } = -100;
+    public double PanRangeDb { get; set; } = 50;
+    public bool PanAutoFloor { get; set; }
+    public bool SkimmerOn { get; set; } = true;
 
     // finestra
     public double Width { get; set; } = 1400;

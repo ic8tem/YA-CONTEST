@@ -47,6 +47,12 @@ public sealed class Settings
     public int AmpBaud { get; set; }                    // 0 = velocità standard del modello
     public string AmpHost { get; set; } = "";           // per KPA1500/SPE via rete e PowerGenius XL
     public int AmpTcpPort { get; set; }                 // 0 = standard
+    // confinamento delle bande dell'amplificatore: bande escluse dall'operatore (oltre a quelle non coperte dal modello),
+    // azione fuori banda (stby | block | warn), OPER rimesso da solo dopo uno STBY del programma, avviso fuori contest
+    public List<string> AmpExcludedBands { get; set; } = new();
+    public string AmpOutOfBand { get; set; } = "stby";
+    public bool AmpAutoOperate { get; set; } = true;
+    public bool AmpContestBandWarn { get; set; }
     public bool AmpFollowBand { get; set; } = true;     // banda dell'ampli dalla frequenza della radio     // Kenwood KNS: account amministratore (altrimenti utente registrato)
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;

@@ -40,6 +40,7 @@ public sealed partial class AppServices : IDisposable
     readonly List<SharedPort> _ports = new();
     SharedPort? _rigPort;
     AmpAdapter? _amp;
+    AmpBandGuard? _ampGuard;
     SharedPort? _lanPort;
     YaContest.Radio.Ports.ILanAudio? _lanAudio;   // audio della radio in rete (se scelto)
     event Action<float[], int, int>? LanAudioIn;   // campioni dalla rete, già sul thread dell'interfaccia   // radio in rete (Kenwood KNS, Icom): porta propria, non del gestore delle COM
@@ -163,7 +164,7 @@ public sealed partial class AppServices : IDisposable
         _ports.Clear(); _rigPort = null;
         Safe(() => _lanAudio?.Dispose()); _lanAudio = null;
         Safe(() => _lanPort?.Dispose()); _lanPort = null;
-        Safe(() => _amp?.Dispose()); _amp = null; _w.SetAmpStatus("");
+        Safe(() => _amp?.Dispose()); _amp = null; _ampGuard = null; _w.SetAmpStatus("");
     }
 
     static void Safe(Action a) { try { a(); } catch (Exception ex) { Diagnostics.Write("Arresto", ex); } }
@@ -481,7 +482,11 @@ public sealed partial class AppServices : IDisposable
             var a = AmpAdapter.Create(_s);
             if (a == null) return;
             _amp = a;
-            a.Changed += v => Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0));
+            var g = _ampGuard = new AmpBandGuard(a, () => new AmpBandOptions
+            {
+                AmpType = _s.AmpType, Excluded = _s.AmpExcludedBands ?? new(), Action = _s.AmpOutOfBand, AutoOperate = _s.AmpAutoOperate, ContestWarn = _s.AmpContestBandWarn,
+            }, () => _w.Session?.Def.Bands, m => Ui(() => _w.Toast(m)));
+            a.Changed += v => { Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0)); try { g.OnStateChanged(); } catch { } };
             a.Alert += m => Ui(() => _w.Toast(m));
             _w.SetAmpStatus(a.View.Compact());
             _ = a.StartAsync().ContinueWith(t => { if (t.IsFaulted) Ui(() => _w.SetAmpStatus("Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception), true)); });
@@ -566,7 +571,7 @@ public sealed partial class AppServices : IDisposable
 
         if (_rig != null)
         {
-            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
             _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); });
             _rig.StatusChanged += (st, msg) => Ui(() => _w.RefreshAll());
             var rig = _rig;
@@ -1836,14 +1841,27 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     async Task<bool> TxGate()
     {
-        try { _amp?.SetTransmitting(true); } catch { }   // l'ampli non cambia banda mentre si trasmette
+        // amplificatore: banda ammessa? (STBY confermato, blocco o avviso secondo le impostazioni)
+        if (_ampGuard is { } g)
+        {
+            var (ok, msg) = await g.BeforeTransmitAsync(RigToIf(_w.FreqKHz)).ConfigureAwait(false);
+            if (msg.Length > 0) Ui(() => _w.Toast(msg));
+            if (!ok) return false;
+        }
+        SetAmpTx(true);   // l'ampli non cambia banda mentre si trasmette
         var l = _link;
         if (l == null) return true;
         bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
         var d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false);
-        if (!d.Allowed) { Ui(() => _w.Toast(d.Reason)); return false; }
+        // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
+        if (!d.Allowed) { SetAmpTx(false); Ui(() => _w.Toast(d.Reason)); return false; }
         if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
         return true;
+    }
+
+    void SetAmpTx(bool tx)
+    {
+        try { if (_ampGuard != null) _ampGuard.SetTransmitting(tx); else _amp?.SetTransmitting(tx); } catch { }
     }
 
     // ------------------------------------------------------------------ eco del testo trasmesso
@@ -1931,7 +1949,7 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } try { _amp?.SetTransmitting(false); } catch { } }
+    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); }
 
     bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.QrzAllContests);
 

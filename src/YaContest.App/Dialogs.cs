@@ -273,6 +273,17 @@ public sealed class RadioDialog : FormDialog
         _ampHost = Row("Indirizzo IP (ampli in rete)", Tb(s.AmpHost), "PowerGenius XL, KPA1500 o SPE via rete; vuoto = porta COM.");
         _ampTcp = Row("Porta di rete (0 = standard)", Num(s.AmpTcpPort, 0, 65535));
         _ampFollow = Row("Banda automatica", new CheckBox { IsChecked = s.AmpFollowBand, Content = "L'ampli segue la banda della radio (mai durante la trasmissione)" });
+        // bande dell'amplificatore: quelle coperte dal modello si possono escludere una per una
+        _ampExcluded = new HashSet<string>(s.AmpExcludedBands, StringComparer.OrdinalIgnoreCase);
+        _ampBandsPanel = new WrapPanel();
+        Row("Bande escluse per l'ampli", _ampBandsPanel, "Spunta le bande su cui l'ampli non deve lavorare (es. 6 m senza antenna, 60 m). Le bande che il modello non copre sono già escluse. " +
+            "Le bande del contest non bloccano mai: fuori contest si lavora anche per i diplomi.");
+        _ampType.SelectionChanged += (_, _) => FillAmpBands();
+        FillAmpBands();
+        _ampAction = Row("Fuori dalle bande ammesse", Combo(AmpActions.Select(a => a.Label), AmpActions.FirstOrDefault(a => a.Key == s.AmpOutOfBand).Label ?? AmpActions[0].Label),
+            "STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.");
+        _ampAuto = Row("", new CheckBox { IsChecked = s.AmpAutoOperate, Content = "Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)" });
+        _ampContestWarn = Row("", new CheckBox { IsChecked = s.AmpContestBandWarn, Content = "Avvisa quando la banda non è del contest aperto (solo avviso)" });
         Section("Rotore");
         _rotor = Row("Tipo", Combo(new[] { "none", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "pstrotator = comandi UDP a PstRotator o YA-ROT (porta 12000); n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
         _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
@@ -290,7 +301,26 @@ public sealed class RadioDialog : FormDialog
     readonly TextBox _lanHost, _lanUser, _lanPass, _ampHost;
     readonly ComboBox _ampType, _ampPort;
     readonly NumericUpDown _ampBaud, _ampTcp;
-    readonly CheckBox _ampFollow;
+    readonly CheckBox _ampFollow, _ampAuto, _ampContestWarn;
+    readonly ComboBox _ampAction;
+    readonly WrapPanel _ampBandsPanel;
+    HashSet<string> _ampExcluded;
+    static readonly (string Key, string Label)[] AmpActions = { ("stby", "STBY automatico"), ("block", "blocca la trasmissione del programma"), ("warn", "solo avviso") };
+
+    void FillAmpBands()
+    {
+        _ampBandsPanel.Children.Clear();
+        var type = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none";
+        var covered = YaContest.Core.Model.AmpBandPolicy.CoveredBands(type);
+        if (covered.Count == 0) { _ampBandsPanel.Children.Add(new TextBlock { Text = "(scegli il modello)", Opacity = 0.6 }); return; }
+        foreach (var b in covered)
+        {
+            var cb = new CheckBox { Content = YaContest.Core.Model.AmpBandPolicy.Label(b), IsChecked = _ampExcluded.Contains(b), Margin = new Thickness(0, 0, 10, 0) };
+            var band = b;
+            cb.IsCheckedChanged += (_, _) => { if (cb.IsChecked == true) _ampExcluded.Add(band); else _ampExcluded.Remove(band); };
+            _ampBandsPanel.Children.Add(cb);
+        }
+    }
     readonly CheckBox _lanAdmin, _lanAudio;
     readonly NumericUpDown _lanPort;
 
@@ -304,6 +334,8 @@ public sealed class RadioDialog : FormDialog
         _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true; _s.RigLanAudio = _lanAudio.IsChecked == true;
         _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
+        _s.AmpExcludedBands = _ampExcluded.OrderBy(b => b).ToList(); _s.AmpAutoOperate = _ampAuto.IsChecked == true; _s.AmpContestBandWarn = _ampContestWarn.IsChecked == true;
+        _s.AmpOutOfBand = AmpActions.FirstOrDefault(a => a.Label == _ampAction.SelectedItem as string).Key ?? "stby";
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";

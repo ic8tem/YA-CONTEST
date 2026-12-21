@@ -687,6 +687,28 @@ Lo stato compare nella barra in basso: OPER/STBY/TX, banda, potenza, ROS, temper
 
 > ATTENZIONE: I protocolli degli amplificatori sono stati provati con simulatori costruiti sui documenti ufficiali, non su un amplificatore vero. Dettagli in `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
+#### Bande dell'amplificatore
+
+L'amplificatore lavora solo sulle bande **ammesse**: quelle che il modello copre, meno quelle che escludi tu in **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (per esempio i 6 m senza antenna, o i 60 m se non vuoi l'ampli lì: sull'Italab i 60 m passano dal filtro dei 40 ed è una tua scelta).
+
+| Modello | Bande coperte |
+|---|---|
+| ACOM serie S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, 60 m compresi |
+| ACOM 2000A | 160–10 m, senza 60 e 6 m |
+| PowerGenius XL | 160–6 m, senza 60 m |
+
+Quando la radio va su una banda non ammessa, secondo **Fuori dalle bande ammesse**:
+
+- **STBY automatico** (di serie): l'ampli va in STBY e si trasmette senza; nessun comando di banda verso quella banda. Prima di ogni trasmissione del programma (CW, RTTY, voce, tastiera CW) il programma aspetta che l'ampli confermi lo STBY: se non lo conferma entro un secondo, non trasmette.
+- **Blocca la trasmissione del programma**: niente PTT finché non torni su una banda ammessa.
+- **Solo avviso**.
+
+Con **Rimetti OPER** l'ampli torna in OPER da solo al ritorno su una banda ammessa, ma solo se lo STBY l'aveva messo il programma, senza allarmi e dopo che l'ampli ha confermato la banda giusta. Mai comandi di banda, STBY o OPER mentre si trasmette.
+
+Le bande del contest **non bloccano mai** l'amplificatore: fuori contest si lavora anche per i diplomi, WARC e 60 m compresi. Con **Avvisa quando la banda non è del contest aperto** compare solo un avviso.
+
+> ATTENZIONE: Il programma controlla solo le trasmissioni che passano da lui. PTT a pedale, VOX o tasto collegato alla radio, e gli amplificatori che seguono la radio da soli (CAT, BCD, Flex), sfuggono al controllo: il programma può solo mettere l'ampli in STBY. Per un blocco sicuro serve l'hardware (per esempio la linea INHIBIT del KPA500 e del KPA1500).
+
 ### Rotori
 
 | Tipo | Collegamento |

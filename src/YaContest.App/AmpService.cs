@@ -31,8 +31,13 @@ public sealed record AmpView(
 }
 
 /// <summary>Adattatore comune.</summary>
-public abstract class AmpAdapter : IDisposable
+public abstract class AmpAdapter : IDisposable, IAmpTarget
 {
+    bool IAmpTarget.Connected => View.Connected;
+    bool? IAmpTarget.Operate => View.Operate;
+    bool IAmpTarget.Transmitting => View.Transmitting;
+    string IAmpTarget.Band => View.Band;
+    string IAmpTarget.Fault => View.Fault;
     public event Action<AmpView>? Changed;
     public event Action<string>? Alert;
     public AmpView View { get; protected set; } = AmpView.Off("in collegamento…");
@@ -99,7 +104,10 @@ sealed class AcomAdapter : AmpAdapter
     public override Task StartAsync() => _a.StartAsync();
     public override Task SetOperate(bool on) => on ? _a.OperateAsync() : _a.StandbyAsync();
     public override Task Reset() => _a.ResetErrorsAsync();
-    public override void FollowKHz(double khz) => _a.SetRigFrequencyKhz(khz);
+    volatile bool _tx;
+    /// <summary>Anche il PTT del programma conta: niente frequenze nuove all'ACOM mentre si trasmette.</summary>
+    public override void SetTransmitting(bool tx) => _tx = tx;
+    public override void FollowKHz(double khz) { if (!_tx) _a.SetRigFrequencyKhz(khz); }
     public override void Dispose() => _a.Dispose();
 }
 
@@ -111,6 +119,7 @@ sealed class GenericAdapter : AmpAdapter
     readonly Func<double, Task> _band;
     readonly bool _follow;
     string _lastBand = "";
+    volatile bool _tx;
 
     public GenericAdapter(Settings s)
     {
@@ -162,13 +171,21 @@ sealed class GenericAdapter : AmpAdapter
     public override Task StartAsync() => _open();
     public override Task SetOperate(bool on) => on ? _operate() : _standby();
     public override Task Reset() => _reset();
+    /// <summary>Anche il PTT del programma conta come trasmissione (non solo lo stato letto dall'amplificatore).</summary>
+    public override void SetTransmitting(bool tx) => _tx = tx;
+
     public override void FollowKHz(double khz)
     {
-        if (!_follow || View.Transmitting) return;
+        if (!_follow || _tx || View.Transmitting) return;
         var b = YaContest.Core.Model.Band.FromKHz(khz)?.Name ?? "";
         if (b.Length == 0 || b == _lastBand) return;
-        _lastBand = b;
-        _ = _band(khz).ContinueWith(t => { if (t.IsFaulted && t.Exception?.InnerException is not NotSupportedException) Warn("Ampli: cambio banda non riuscito"); });
+        // la banda si ricorda solo se il comando riesce: se fallisce, al giro dopo si riprova
+        _ = _band(khz).ContinueWith(t =>
+        {
+            if (!t.IsFaulted) { _lastBand = b; return; }
+            if (t.Exception?.InnerException is NotSupportedException) { _lastBand = b; return; }   // PGXL: segue la radio da solo
+            Warn("Ampli: cambio banda non riuscito");
+        });
     }
     public override void Dispose() => _amp.Dispose();
 }

@@ -464,6 +464,10 @@ Il menu a tendina nel titolo del riquadro sceglie i secondi visibili: 3, 5, 8, 1
 
 Il testo decodificato non mostra gli orari; con gli orari UTC va nel file `log/decodifica_AAAAMMGG.txt`.
 
+**Nominativi dal decodificatore.** Il programma legge il testo decodificato e ne ricava il nominativo anche quando arriva «impastato», come succede con i segnali veri: in «CQCQW3RJ W3R J W3RJ» stacca CQ incollato davanti, riattacca i pezzi spezzati («W3R J» → W3RJ) e tiene la forma ripetuta più volte. Un nominativo vale se è arrivato due volte o dopo CQ, TEST, DE o QRZ; il MASTER.SCP, la call history e il log lo confermano (uno che i database non conoscono deve essere sia ripetuto sia dopo CQ). Quando lo riconosce, il nominativo diventa **verde** nel testo ricevuto (il clic su «CQCQW3RJ» mette W3RJ nel campo), sotto il campo e in cima al check partial compare **«Dal decodificatore: W3RJ (CQ)»** (clic = nel campo) e nella band map nasce uno spot **SKM** alla sua frequenza. In **S&P**, se il campo nominativo è vuoto, il nominativo ci va da solo (casella **Nominativo dal decodificatore**, di serie accesa; mai per un doppio); in **RUN** il campo non si tocca: basta un clic. Dopo un QSY di più di 150 Hz si ricomincia da capo.
+
+**Skimmer audio (banda passante del ricevitore).** Con la casella di serie accesa, lo stesso audio della radio va anche a uno skimmer che decodifica **insieme tutti i CW dentro il filtro** (da 200 a 3200 Hz di nota, fino a 8 segnali, i più forti per primi, separati anche di soli 70 Hz), non solo quello sul pitch. I nominativi che chiamano **CQ o TEST** (es. «CQ IZ0JNY», «TEST IZ0JNY») o che si ripetono vanno nella band map come spot **SKM** (rombo azzurro, «SKM nn wpm»), alla frequenza vera: dial + (nota − pitch), rovesciato in CW-R. Per vederne di più conviene il filtro largo (2,4–3 kHz); mentre si trasmette lo skimmer non ascolta e a ogni QSY riparte. La riga di stato del riquadro dice quanti canali sono aperti e quanti spot ha dato. Regge bene i segnali puliti da circa 5 dB sopra il rumore in 500 Hz (circa 10 dB nel suo canale di 31 Hz), anche a 38 WPM; con QRM, QSB forte o manipolazione a mano irregolare può perdere o sbagliare caratteri, per questo vale solo ciò che si ripete o segue CQ/TEST.
+
 ## 8. RTTY
 
 ### Trasmissione
@@ -978,6 +982,10 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Numeri abbreviati | acceso | nel progressivo ricevuto N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) | 500 | larghezza del filtro della radio: il decodificatore cerca lì e la cascata la mostra |
 | Pitch CW (Hz) | 600 | tono del CW in ricezione impostato sulla radio |
+| Nominativo dal decodificatore | acceso | in S&P il nominativo riconosciuto va da solo nel campo vuoto; in RUN è solo proposto |
+| Skimmer audio (banda passante del ricevitore) | acceso | decodifica insieme tutti i CW dentro il filtro della radio e li mette nella band map (SKM) |
+| Canali dello skimmer audio | 8 | segnali decodificati insieme (1–16) |
+| SNR minimo dello skimmer audio (dB) | 10 | 4–30; più basso = più segnali deboli ma più errori |
 
 **Audio**: **Ingresso (dalla radio)** e **Uscita (verso la radio)**, di serie le schede predefinite.
 

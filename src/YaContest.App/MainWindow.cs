@@ -54,6 +54,8 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _info1 = Ui.Text("", 12, true);
     readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
     readonly TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
+    readonly TextBlock _infoDec = Ui.Text("", 12, true, "YaNew");   // nominativo dal decodificatore CW (clic = nel campo)
+    string _decCall = "";
     CancellationTokenSource? _qrzCts;
     // macro in 3 righe × 4 colonne, a destra dei campi di inserimento
     readonly UniformGrid _fkeys = new() { Columns = 4, Rows = 3, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
@@ -373,7 +375,10 @@ public sealed partial class MainWindow : Window
         row.Children.Add(_exchPanel);
         left.Children.Add(row);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
-        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3);
+        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec);
+        _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
+        ToolTip.SetTip(_infoDec, "Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo");
+        _infoDec.PointerPressed += (_, _) => { if (_decCall.Length > 0) PutText(_decCall); };
         left.Children.Add(info);
         PanelFontScope.SetKey(left, "entry");   // nominativo, scambio e informazioni (le macro F1–F12 no)
         box.Children.Add(left);
@@ -1118,6 +1123,7 @@ public sealed partial class MainWindow : Window
         var raw = _call.Text ?? "";
         if (raw != raw.ToUpperInvariant()) return;
         var call = raw.Trim().ToUpperInvariant();
+        ShowDecodedHint();
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);
@@ -1316,6 +1322,8 @@ public sealed partial class MainWindow : Window
     public void Wipe()
     {
         _pendingNote = "";
+        // registrato (o cancellato) proprio il nominativo proposto dal decodificatore: la proposta è chiusa
+        if (_decCall.Length > 0 && string.Equals((_call.Text ?? "").Trim(), _decCall, StringComparison.OrdinalIgnoreCase)) ClearDecodedCall();
         _call.Text = "";
         foreach (var t in _exch) t.Text = "";
         _sentRstBox.Text = SentRstDefault;
@@ -1324,6 +1332,31 @@ public sealed partial class MainWindow : Window
         _map.SetCurrent(0, 0);
         _call.Focus();
     }
+
+    /// <summary>
+    /// Nominativo riconosciuto dal decodificatore CW (perché: CQ, TEST, DE, QRZ o ripetuto): si mostra sotto il campo e
+    /// nel check partial («Dal decodificatore: W3RJ (CQ)»). In S&amp;P, con il campo vuoto, va da solo nel campo
+    /// (Impostazioni › Radio, di serie acceso; non se è un doppio); in RUN il campo non si tocca: basta un clic.
+    /// </summary>
+    public void OfferDecodedCall(string call, string why)
+    {
+        _decCall = call;
+        _check.SetDecoded(call, why);
+        bool auto = !_run && _s.CwDecoderAutoCall && string.IsNullOrWhiteSpace(_call.Text) && _session != null && !_qtc.Active
+                    && Services?.CallStatus(call) != "dupe";
+        if (auto) PutText(call, focus: false);
+        ShowDecodedHint();
+    }
+
+    void ShowDecodedHint()
+    {
+        bool show = _decCall.Length > 0 && !string.Equals((_call.Text ?? "").Trim(), _decCall, StringComparison.OrdinalIgnoreCase);
+        _infoDec.IsVisible = show;
+        _infoDec.Text = show ? $"Dal decodificatore: {_decCall}" + (_run ? " — clic per il campo" : "") : "";
+    }
+
+    /// <summary>QSY o decodificatore chiuso: la proposta del decodificatore non vale più.</summary>
+    public void ClearDecodedCall() { _decCall = ""; _check.SetDecoded("", ""); ShowDecodedHint(); }
 
     /// <summary>Riceve un nominativo (o un altro dato) cliccato nel testo RTTY/CW o in uno spot.</summary>
     public void PutText(string text, bool toExchange = false, bool focus = true)

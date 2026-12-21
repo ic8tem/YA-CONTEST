@@ -207,10 +207,17 @@ public sealed class CwAudioDecoder : IDisposable
         else Feed(samples, count, rate);
     }
 
+    /// <summary>
+    /// Copia dell'audio che entra nel decodificatore (tutta la banda passante del ricevitore), per lo skimmer audio:
+    /// campioni, quanti, frequenza di campionamento. Chi la riceve non deve trattenere l'array.
+    /// </summary>
+    public Action<float[], int, int>? AudioTap { get; set; }
+
     /// <summary>Audio mono (−1..1) a <paramref name="rate"/> Hz, da qualunque sorgente.</summary>
     public void Feed(float[] samples, int count, int rate)
     {
         if (count <= 0) return;
+        try { AudioTap?.Invoke(samples, count, rate); } catch { }
         lock (_rx) _rx.Process(samples, count, rate);
 #if DEEPCW
         var q = _deepQ;

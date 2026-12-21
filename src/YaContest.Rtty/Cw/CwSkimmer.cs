@@ -10,7 +10,7 @@ namespace YaContest.Rtty.Cw;
 /// Un nominativo decodificato dallo skimmer: offset dal centro dell'SDR (Hz), velocità e rapporto segnale/rumore;
 /// Repeated = ricevuto due volte (non solo dopo CQ/DE): più affidabile.
 /// </summary>
-public sealed record SkimmerSpot(double OffsetHz, string Call, string Locator, bool Beacon, double Wpm, double SnrDb, string Text, bool Repeated = true);
+public sealed record SkimmerSpot(double OffsetHz, string Call, string Locator, bool Beacon, double Wpm, double SnrDb, string Text, bool Repeated = true, string Why = "");
 
 /// <summary>Stato di un canale dello skimmer (per la diagnosi e le prove).</summary>
 public sealed record SkimmerChannelInfo(double OffsetHz, double SnrDb, double Wpm, string Text);
@@ -34,6 +34,15 @@ public sealed class CwSkimmer : IDisposable
     public int MaxChannels { get; set; }
     /// <summary>Rapporto segnale/rumore minimo (dB, picco della portante sul rumore medio nel bin) per aprire un canale.</summary>
     public double MinSnrDb { get; set; }
+    /// <summary>
+    /// Audio reale (banda passante del ricevitore) invece dell'IQ: si usano solo le frequenze positive tra
+    /// <see cref="AudioMinHz"/> e <see cref="AudioMaxHz"/> e l'offset dello spot è la nota audio (Hz).
+    /// </summary>
+    public bool RealInput { get; }
+    public double AudioMinHz { get; } = 200;
+    public double AudioMaxHz { get; } = 3200;
+    /// <summary>Il nominativo è nei database? (solo audio reale: i nominativi si cercano con <see cref="CwCallPicker"/>).</summary>
+    public Func<string, bool?>? Known { get; set; }
 
     /// <summary>Nominativo trovato (sul thread dello skimmer).</summary>
     public event Action<SkimmerSpot>? Spot;
@@ -45,13 +54,14 @@ public sealed class CwSkimmer : IDisposable
     readonly double[] _pow, _avg, _hold, _work;
     readonly float[][] _recent; int _recentPos;   // ultime potenze per l'inviluppo smussato della rivelazione
     int _frames;
-    readonly int _edge, _detectEvery;
+    readonly int _edge, _detectEvery, _lo, _hi;   // bin esaminati per le portanti: _lo…_hi
     readonly Dictionary<int, Channel> _ch = new();
     double _noiseHold = 1e-30, _noiseAvg = 1e-30;
     readonly object _lock = new();
 
     // thread di lavoro
-    readonly BlockingCollection<(float[] I, float[] Q, int N)>? _q;
+    readonly BlockingCollection<(float[] I, float[]? Q, int N, int Rate)>? _q;
+    StreamResampler? _rs;
     readonly Thread? _thread;
     int _resetRequested;
 
@@ -60,6 +70,7 @@ public sealed class CwSkimmer : IDisposable
         public int Bin;
         public readonly CwDecoder Dec;
         public readonly SkimmerCalls Calls = new();
+        public CwCallPicker? Picker;
         public readonly StringBuilder Word = new(), Text = new();
         public int IdleFrames, Age;
         public bool LastKey;
@@ -68,11 +79,23 @@ public sealed class CwSkimmer : IDisposable
     }
 
     public CwSkimmer(double sampleRate, int maxChannels = 12, double minSnrDb = 10, bool threaded = true)
+        : this(sampleRate, maxChannels, minSnrDb, threaded, false, 0, 0) { }
+
+    /// <summary>
+    /// Skimmer sull'audio reale del ricevitore (8 kHz: canali di 31 Hz, regge due CW a 70 Hz e 40 WPM): decodifica i CW tra <paramref name="minHz"/> e
+    /// <paramref name="maxHz"/> di nota; gli spot hanno come offset la nota audio.
+    /// </summary>
+    public static CwSkimmer ForAudio(double sampleRate, int maxChannels = 8, double minSnrDb = 10, bool threaded = true, double minHz = 200, double maxHz = 3200)
+        => new(sampleRate, maxChannels, minSnrDb, threaded, true, minHz, maxHz);
+
+    CwSkimmer(double sampleRate, int maxChannels, double minSnrDb, bool threaded, bool real, double minHz, double maxHz)
     {
         if (sampleRate < 8000) throw new ArgumentOutOfRangeException(nameof(sampleRate));
         SampleRate = sampleRate; MaxChannels = Math.Clamp(maxChannels, 1, 64); MinSnrDb = minSnrDb;
-        // bin di non più di ~125 Hz (a 192 kS/s: 2048 punti, 94 Hz)
-        int n = 256; while (sampleRate / n > 125 && n < 65536) n *= 2;
+        RealInput = real;
+        if (real) { AudioMinHz = Math.Max(100, minHz); AudioMaxHz = Math.Min(maxHz, sampleRate / 2 - 300); }
+        // bin di non più di ~125 Hz (a 192 kS/s: 2048 punti, 94 Hz); audio: ~50 Hz (a 8 kHz: 256 punti, 31 Hz, finestra di 32 ms)
+        int n = 256; while (sampleRate / n > (real ? 50 : 125) && n < 65536) n *= 2;
         FftSize = n;
         int hop = n / 2; while (hop > 32 && 1000.0 * hop / sampleRate > 6) hop /= 2;
         Hop = hop;
@@ -81,10 +104,16 @@ public sealed class CwSkimmer : IDisposable
         _pow = new double[n]; _avg = new double[n]; _hold = new double[n]; _work = new double[n];
         _recent = new float[4][]; for (int i = 0; i < _recent.Length; i++) _recent[i] = new float[n];
         _edge = Math.Max(4, n / 12);                                  // bordi della banda (filtro dell'SDR) esclusi
+        if (real)
+        {
+            _lo = n / 2 + Math.Max(5, (int)Math.Ceiling(AudioMinHz / BinHz));
+            _hi = n / 2 + Math.Min(n / 2 - 5, (int)Math.Floor(AudioMaxHz / BinHz));
+        }
+        else { _lo = _edge; _hi = n - _edge - 1; }
         _detectEvery = Math.Max(1, (int)Math.Round(250 / TickMs));    // rivelazione delle portanti 4 volte al secondo
         if (threaded)
         {
-            _q = new BlockingCollection<(float[], float[], int)>(new ConcurrentQueue<(float[], float[], int)>());
+            _q = new BlockingCollection<(float[], float[]?, int, int)>(new ConcurrentQueue<(float[], float[]?, int, int)>());
             _thread = new Thread(Worker) { IsBackground = true, Name = "CW skimmer", Priority = ThreadPriority.BelowNormal };
             _thread.Start();
         }
@@ -100,7 +129,32 @@ public sealed class CwSkimmer : IDisposable
         if (_q.Count * (double)n > SampleRate * 2) { Interlocked.Exchange(ref _resetRequested, 1); return; }
         var ci = new float[n]; var cq = new float[n];
         Array.Copy(i, ci, n); Array.Copy(q, cq, n);
-        try { _q.Add((ci, cq, n)); } catch (InvalidOperationException) { }
+        try { _q.Add((ci, cq, n, 0)); } catch (InvalidOperationException) { }
+    }
+
+    /// <summary>
+    /// Audio reale mono (skimmer creato con <see cref="ForAudio"/>) a <paramref name="rate"/> Hz (0 = <see cref="SampleRate"/>):
+    /// se è diversa si ricampiona sul thread dello skimmer (la scheda audio a 48 kHz non pesa sul chiamante).
+    /// </summary>
+    public void PushAudio(float[] x, int n, int rate = 0)
+    {
+        if (n <= 0) return;
+        if (!RealInput) throw new InvalidOperationException("skimmer IQ: usare Push(i, q, n)");
+        if (_q == null) { ProcessAudio(x, n, rate); return; }
+        if (_q.IsAddingCompleted) return;
+        double r = rate > 0 ? rate : SampleRate;
+        if (_q.Count * (double)n > r * 2) { Interlocked.Exchange(ref _resetRequested, 1); return; }
+        var c = new float[n]; Array.Copy(x, c, n);
+        try { _q.Add((c, null, n, rate)); } catch (InvalidOperationException) { }
+    }
+
+    void ProcessAudio(float[] x, int n, int rate)
+    {
+        int sr = (int)Math.Round(SampleRate);
+        if (rate <= 0 || rate == sr) { Process(x, null, n); return; }
+        if (_rs == null || _rs.InRate != rate) _rs = new StreamResampler(rate, sr);
+        var y = _rs.Process(x, n);
+        if (y.Length > 0) Process(y, null, y.Length);
     }
 
     /// <summary>Blocchi IQ in coda per il thread di lavoro (0 senza thread).</summary>
@@ -111,7 +165,11 @@ public sealed class CwSkimmer : IDisposable
 
     void Worker()
     {
-        try { foreach (var b in _q!.GetConsumingEnumerable()) Process(b.I, b.Q, b.N); }
+        try
+        {
+            foreach (var b in _q!.GetConsumingEnumerable())
+                if (RealInput) ProcessAudio(b.I, b.N, b.Rate); else Process(b.I, b.Q, b.N);
+        }
         catch (Exception) { }
     }
 
@@ -132,14 +190,14 @@ public sealed class CwSkimmer : IDisposable
         return (bin + d - FftSize / 2) * BinHz;
     }
 
-    void Process(float[] i, float[] q, int n)
+    void Process(float[] i, float[]? q, int n)
     {
         lock (_lock)
         {
             if (Interlocked.Exchange(ref _resetRequested, 0) == 1) ResetState();
             for (int k = 0; k < n; k++)
             {
-                _ringI[_ringPos] = i[k]; _ringQ[_ringPos] = q[k];
+                _ringI[_ringPos] = i[k]; _ringQ[_ringPos] = q == null ? 0f : q[k];
                 if (++_ringPos == FftSize) _ringPos = 0;
                 if (++_sinceHop < Hop) continue;
                 _sinceHop = 0;
@@ -200,11 +258,18 @@ public sealed class CwSkimmer : IDisposable
             if (c.Word.Length > 0)
             {
                 var w = c.Word.ToString(); c.Word.Clear();
+                if (c.Picker != null)
+                {
+                    foreach (var p in c.Picker.AddWord(w))
+                        Spot?.Invoke(new SkimmerSpot(Math.Round(CarrierOffset(c.Bin)), p.Call, "", SkimmerCalls.IsBeacon(p.Call), Math.Round(c.Dec.Wpm), Math.Round(c.SnrDb), c.Text.ToString().Trim(), p.Count >= 2, p.Why));
+                    goto text;
+                }
                 foreach (var sc in c.Calls.AddWord(w))
                     Spot?.Invoke(new SkimmerSpot(Math.Round(CarrierOffset(c.Bin)), sc.Call, sc.Locator, sc.Beacon, Math.Round(c.Dec.Wpm), Math.Round(c.SnrDb), c.Text.ToString().Trim(), sc.Repeated));
             }
         }
         else c.Word.Append(s);
+        text:
         c.Text.Append(s);
         if (c.Text.Length > 160) c.Text.Remove(0, c.Text.Length - 160);
     }
@@ -214,18 +279,18 @@ public sealed class CwSkimmer : IDisposable
         int n = FftSize, half = n / 2;
         // rumore: mediana dei bin (la maggior parte è solo rumore), sia del massimo smussato sia della media
         int m = 0;
-        for (int j = _edge; j < n - _edge; j++) _work[m++] = _hold[j];
+        for (int j = _lo; j <= _hi; j++) _work[m++] = _hold[j];
         Array.Sort(_work, 0, m);
         _noiseHold = Math.Max(1e-30, _work[m / 2]);
         m = 0;
-        for (int j = _edge; j < n - _edge; j++) _work[m++] = _avg[j];
+        for (int j = _lo; j <= _hi; j++) _work[m++] = _avg[j];
         Array.Sort(_work, 0, m);
         _noiseAvg = Math.Max(1e-30, _work[m / 2]);
         NoiseHoldDb = 10 * Math.Log10(_noiseHold / _noiseAvg);
 
         double need = Math.Pow(10, MinSnrDb / 10);
         var cand = new List<(int Bin, double Hold)>();
-        for (int j = _edge; j < n - _edge; j++)
+        for (int j = _lo; j <= _hi; j++)
         {
             if (Math.Abs(j - half) <= 2) continue;                      // componente continua dell'SDR
             double h = _hold[j];
@@ -236,10 +301,15 @@ public sealed class CwSkimmer : IDisposable
             if (!max) continue;
             // stretta: a ±4 bin almeno 10 dB più bassa (niente fonia, niente gobbe di rumore)
             // (o comunque già al livello del rumore, per le portanti deboli)
-            if (_hold[j - 4] > h * 0.1 && _hold[j - 4] > _noiseHold * 2 || _hold[j + 4] > h * 0.1 && _hold[j + 4] > _noiseHold * 2) continue;
+            if (RealInput)
+            {
+                // audio: un altro CW vicino (100 Hz) non deve far scartare questo: basta una valle da ciascun lato entro 4 bin
+                if (!Valley(j, -1, h) || !Valley(j, 1, h)) continue;
+            }
+            else if (_hold[j - 4] > h * 0.1 && _hold[j - 4] > _noiseHold * 2 || _hold[j + 4] > h * 0.1 && _hold[j + 4] > _noiseHold * 2) continue;
             // immagine di un segnale molto più forte dall'altra parte del centro
             int mir = 2 * half - j;
-            if (mir > 0 && mir < n && _hold[mir] > h * 300) continue;
+            if (!RealInput && mir > 0 && mir < n && _hold[mir] > h * 300) continue;
             cand.Add((j, h));
         }
         cand.Sort((a, b) => b.Hold.CompareTo(a.Hold));
@@ -267,9 +337,21 @@ public sealed class CwSkimmer : IDisposable
                 _ch.Remove(weakest.Bin);
             }
             var ch = new Channel(bin, TickMs) { SnrDb = 10 * Math.Log10(hold / _noiseAvg) };
+            if (RealInput) ch.Picker = new CwCallPicker { Known = Known };
             ch.Dec.Text += s => OnText(ch, s);
             _ch[bin] = ch;
         }
+    }
+
+    /// <summary>Da un lato della portante (dir = ±1), entro 4 bin, il livello scende di 10 dB o fino al rumore.</summary>
+    bool Valley(int j, int dir, double h)
+    {
+        for (int d = 2; d <= 4; d++)
+        {
+            double v = _hold[j + dir * d];
+            if (v <= h * 0.1 || v <= _noiseHold * 2) return true;
+        }
+        return false;
     }
 
     public void Dispose()

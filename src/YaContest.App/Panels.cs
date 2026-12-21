@@ -21,17 +21,33 @@ public sealed class CheckPanel : UserControl
     readonly WrapPanel _scp = new(), _n1 = new(), _log = new(), _inLoc = new();
     readonly TextBlock _inLocTitle = Ui.Text("", 11, true, "YaMuted");
     readonly TextBlock _hist = Ui.Text("", 13, false, "YaText", true);
+    readonly TextBlock _decoded = Ui.Text("", 13, true, "YaNew", true);
 
     public CheckPanel(MainWindow w)
     {
         _w = w;
         var sp = new StackPanel { Margin = new Thickness(10), Spacing = 6 };
+        // nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo
+        _decoded.IsVisible = false; _decoded.Cursor = new Cursor(StandardCursorType.Hand);
+        ToolTip.SetTip(_decoded, "Nominativo riconosciuto nel testo del decodificatore CW: clic = nel campo nominativo");
+        _decoded.PointerPressed += (_, _) => { if (_decodedCall.Length > 0) _w.PutText(_decodedCall); };
+        sp.Children.Add(_decoded);
         sp.Children.Add(Ui.Text("MASTER.SCP / Master.dta", 11, true, "YaMuted")); sp.Children.Add(_scp);
         sp.Children.Add(Ui.Text("N+1 (ordinati per errore tipico del modo)", 11, true, "YaMuted")); sp.Children.Add(_n1);
         sp.Children.Add(Ui.Text("Nel log", 11, true, "YaMuted")); sp.Children.Add(_log);
         sp.Children.Add(Ui.Text("Call history / locatore", 11, true, "YaMuted")); sp.Children.Add(_hist);
         sp.Children.Add(_inLocTitle); sp.Children.Add(_inLoc);
         Content = Ui.Panel("Check partial", new ScrollViewer { Content = sp }, manualChapter: 5);
+    }
+
+    string _decodedCall = "";
+
+    /// <summary>Nominativo riconosciuto dal decodificatore CW («Dal decodificatore: W3RJ (CQ)»); vuoto = nasconde.</summary>
+    public void SetDecoded(string call, string why)
+    {
+        _decodedCall = call;
+        _decoded.IsVisible = call.Length > 0;
+        _decoded.Text = call.Length > 0 ? $"Dal decodificatore: {call} ({why})" : "";
     }
 
     /// <summary>Colore del nominativo secondo lo stato rispetto al log (come N1MM e Win-Test).</summary>
@@ -444,6 +460,14 @@ public sealed class DigitalPanel : UserControl
             int j = t.IndexOf('}', i);
             if (j > i && j - i < 40 && t.IndexOf('\n', i, j - i) < 0) marks.Add((i, j - i + 1, RepeatBrush));
         }
+        // nominativi riconosciuti dal decodificatore CW (solo nel testo ricevuto, non nel trasmesso)
+        foreach (var c in _marked)
+            for (int i = t.IndexOf(c, StringComparison.Ordinal); i >= 0; i = t.IndexOf(c, i + c.Length, StringComparison.Ordinal))
+            {
+                bool before = i == 0 || !char.IsLetterOrDigit(t[i - 1]) || IsGlue(t, i);
+                bool after = i + c.Length >= t.Length || !char.IsLetterOrDigit(t[i + c.Length]);
+                if (before && after && !_tx.Any(x => i >= x.Start && i < x.Start + x.Len)) marks.Add((i, c.Length, CallBrush));
+            }
         if (marks.Count == 0) { _text.Inlines?.Clear(); _text.Text = t; return; }
         var inl = new InlineCollection();
         int pos = 0;
@@ -460,6 +484,30 @@ public sealed class DigitalPanel : UserControl
     }
 
     static readonly IBrush RepeatBrush = new SolidColorBrush(Color.FromRgb(110, 220, 255));
+    static readonly IBrush CallBrush = new SolidColorBrush(Color.FromRgb(120, 230, 120));
+
+    /// <summary>Nominativi riconosciuti dal decodificatore CW: evidenziati nel testo (anche dentro «CQCQW3RJ»).</summary>
+    readonly List<string> _marked = new();
+
+    /// <summary>Evidenzia un nominativo riconosciuto nel testo ricevuto (gli ultimi 8).</summary>
+    public void MarkCall(string call)
+    {
+        if (string.IsNullOrWhiteSpace(call) || _marked.Contains(call)) return;
+        _marked.Add(call);
+        if (_marked.Count > 8) _marked.RemoveAt(0);
+        ShowText();
+    }
+
+    /// <summary>QSY o decodificatore chiuso: niente più evidenziati.</summary>
+    public void ClearMarkedCalls() { if (_marked.Count == 0) return; _marked.Clear(); ShowText(); }
+
+    /// <summary>Davanti al nominativo c'è CQ/TEST/DE/QRZ incollato («CQCQW3RJ»).</summary>
+    static bool IsGlue(string t, int i)
+    {
+        int a = i;
+        while (a > 0 && char.IsLetterOrDigit(t[a - 1])) a--;
+        return a < i && YaContest.Rtty.Cw.CwCallPicker.IsContextWord(t[a..i].ToUpperInvariant());
+    }
 
     /// <summary>Parola (senza spazi) sotto il puntatore: inizio e fine nel testo.</summary>
     (int a, int b)? WordAt(PointerEventArgs e)
@@ -503,7 +551,12 @@ public sealed class DigitalPanel : UserControl
         var sel = _text.SelectedText;
         string word;
         if (!string.IsNullOrWhiteSpace(sel)) word = sel.Trim();
-        else if (WordAt(e) is { } span) word = _buf.ToString(span.a, span.b - span.a);
+        else if (WordAt(e) is { } span)
+        {
+            word = _buf.ToString(span.a, span.b - span.a);
+            // «CQCQW3RJ» con W3RJ riconosciuto: va nel campo W3RJ
+            if (!e.KeyModifiers.HasFlag(KeyModifiers.Shift) && _marked.LastOrDefault(c => word.ToUpperInvariant().EndsWith(c, StringComparison.Ordinal)) is { } mc) word = mc;
+        }
         else return;
         word = new string(word.Where(c => char.IsLetterOrDigit(c) || c == '/').ToArray());
         if (word.Length == 0) return;

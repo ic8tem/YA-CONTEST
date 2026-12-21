@@ -32,8 +32,42 @@ public abstract class FormDialog : Window
         btns.Children.Add(cancel); btns.Children.Add(ok);
         var dp = new DockPanel();
         DockPanel.SetDock(btns, Dock.Bottom); dp.Children.Add(btns);
-        dp.Children.Add(new ScrollViewer { Content = Form });
+        var scroll = new ScrollViewer { Content = Form };
+        dp.Children.Add(scroll);
         Content = dp;
+        // finestre lunghe: ogni sezione diventa una linguetta (le righe prima della prima sezione vanno in «Generale»)
+        Opened += (_, _) => { if (_sections.Count >= 3) MakeTabs(dp, scroll); };
+    }
+
+    readonly List<(int Row, string Title)> _sections = new();
+
+    void MakeTabs(DockPanel dp, ScrollViewer scroll)
+    {
+        var tabs = new TabControl { Margin = new Thickness(8, 4, 8, 0) };
+        var starts = _sections.ToList();
+        if (starts[0].Row > 0) starts.Insert(0, (0, "Generale"));
+        var all = Form.Children.ToList();
+        Form.Children.Clear();
+        for (int i = 0; i < starts.Count; i++)
+        {
+            int from = starts[i].Row, to = i + 1 < starts.Count ? starts[i + 1].Row : int.MaxValue;
+            var g = new Grid { ColumnDefinitions = new ColumnDefinitions("220,*"), Margin = new Thickness(16, 8) };
+            int r = 0;
+            foreach (var grp in all.Where(c => Grid.GetRow(c) >= from && Grid.GetRow(c) < to).GroupBy(Grid.GetRow).OrderBy(x => x.Key))
+            {
+                if (_sections.Any(x => x.Row == grp.Key)) continue;   // il titolo della sezione è ora la linguetta
+                g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                foreach (var c in grp) { Grid.SetRow(c, r); g.Children.Add(c); }
+                r++;
+            }
+            if (r == 0) continue;
+            var full = starts[i].Title; var cut = full.IndexOfAny(new[] { '(', ':', ';' });
+            var head = (cut > 0 ? full[..cut] : full).Trim(); if (head.Length > 26) head = head[..25] + "…";
+            var ht = new TextBlock { Text = head, FontSize = 13 }; if (head != full) ToolTip.SetTip(ht, full);
+            tabs.Items.Add(new TabItem { Header = ht, Content = new ScrollViewer { Content = g } });
+        }
+        dp.Children.Remove(scroll);
+        dp.Children.Add(tabs);
     }
 
     protected abstract void Apply();
@@ -62,6 +96,7 @@ public abstract class FormDialog : Window
 
     protected void Section(string title)
     {
+        _sections.Add((_row, title));
         Form.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         var t = Ui.Text(title, 13, true, "YaMult"); t.Margin = new Thickness(0, 14, 0, 4);
         Grid.SetRow(t, _row); Grid.SetColumnSpan(t, 2); Form.Children.Add(t);

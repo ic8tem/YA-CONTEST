@@ -1,309 +1,331 @@
 # Contest supportati da YA-CONTEST
 
-Elenco generato da `tools/gen_contest_list.py` dai 303 file in `data/contests/`.
+316 contest: **275 HF** (anche quelli che hanno in più i 6 m o le VHF) e **41 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
 
-| Codice Cabrillo | Contest | Modi | Regole | File |
-|---|---|---|---|---|
-| `10-10-QSO-PARTY` (log ADIF) | 10-10 International QSO Party | SSB/FM/CW/DIGI | verificate | `TENTEN.json` |
-| `7QP` | 7th Call Area QSO Party (7QP) | CW/SSB/RTTY/PSK | verificate | `QP_7QP.json` |
-| `9A-DX` | 9A DX Contest | CW/SSB | verificate | `9ADX.json` |
-| `AFFT4` (log ADIF) | Africa FT4 DX Contest | FT4 | verificate | `AFRICAFT4.json` |
-| `AGB-NEMIGA` | AGB NEMIGA Contest | CW/SSB | da verificare | `AGBNEMIGA.json` |
-| `AGB-NYSB` | AGB New Year Snowball Contest | CW/SSB | da verificare | `AGBNYSB.json` |
-| `AGB-PARTY` | AGB Party Contest | CW/SSB | da verificare | `AGBPARTY.json` |
-| `AGCW-HTP` | AGCW Handtastenparty (Straight Key Party) | CW | da verificare | `AGCWHTP.json` |
-| `AGCW-HNY` | AGCW Happy New Year Contest | CW | da verificare | `AGCWHNY.json` |
-| `AGCW-QRP` | AGCW QRP Contest | CW | da verificare | `AGCWQRP.json` |
-| `AGCW-QRP-PARTY` | AGCW QRP/QRP-Party | CW | da verificare | `AGCWQRPP.json` |
-| `AGCW-STA` | AGCW Schlackertastenabend (Semi-Automatic Key Evening) | CW | da verificare | `AGCWSTA.json` |
-| `AGCW-VHF-UHF` (log EDI) | AGCW VHF/UHF Contest (solo CW) | CW | verificate | `AGCWVHF.json` |
-| `AGCW-YL` | AGCW YL-CW-Party | CW | verificate | `AGCWYL.json` |
-| `AL-QSO-PARTY` | Alabama QSO Party (AQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_AL.json` |
-| `ALARA` | ALARA Contest (Australian Ladies Amateur Radio Association) | SSB/CW | verificate | `ALARA.json` |
-| `A. VOLTA RTTY` | Alessandro Volta RTTY DX Contest | RTTY | verificate (punteggio confermato sui risultati 2026) | `VOLTARTTY.json` |
-| `AADX-CW` | All Asian DX CW | CW | verificate | `AADXCW.json` |
-| `AADX-SSB` | All Asian DX Phone | SSB | verificate | `AADXSSB.json` |
-| `AOEC-160` | All Austrian 160m Contest (AOEC 160m) | CW | da verificare | `AOEC160.json` |
-| `ALPEADRIA` (log EDI) | Alpe Adria VHF / UHF-SHF | CW/SSB/FM | verificate | `ALPEADRIA.json` |
-| `ARI-FT8` (log ADIF) | ARI FT8 Activity Contest | FT8 | verificate | `ARIFT8.json` |
-| `ARI-DX` | ARI International DX | CW/SSB/RTTY | verificate (regolamento 2026 per stranieri) | `ARIDX.json` |
-| `AZ-QSO-PARTY` | Arizona QSO Party (AZQP) | CW/SSB | verificate | `QP_AZ.json` |
-| `AR-QSO-PARTY` | Arkansas QSO Party (ARQP) | CW/SSB/RTTY | verificate | `QP_AR.json` |
-| `ARRL-10-GHZ` | ARRL 10 GHz and Up Contest | CW/SSB/FM/DIGI | verificate | `ARRL10G.json` |
-| `ARRL-10` | ARRL 10-Meter | CW/SSB | verificate | `ARRL10.json` |
-| `ARRL-160` | ARRL 160-Meter | CW | verificate | `ARRL160.json` |
-| `ARRL-222` | ARRL 222 MHz and Up Distance Contest | CW/SSB/FM/FT8/FT4/DIGI | verificate | `ARRL222.json` |
-| `ARRL-FD` | ARRL Field Day | CW/SSB/FM/RTTY/FT8/FT4/PSK/DIGI | verificate | `ARRLFD.json` |
-| `ARRL-DIGI` | ARRL International Digital Contest | FT8/FT4/PSK/DIGI | verificate | `ARRLDIGI.json` |
-| `ARRL-DX-CW` | ARRL International DX CW | CW | verificate | `ARRLDXCW.json` |
-| `ARRL-DX-SSB` | ARRL International DX SSB | SSB | verificate | `ARRLDXSSB.json` |
-| `ARRL-EME` | ARRL International EME | CW/SSB/DIGI/FT8 | verificate | `ARRLEME.json` |
-| `ARRL-VHF-JAN` | ARRL January VHF Contest | CW/SSB/FM/FT8/FT4/DIGI | verificate | `ARRLVHFJAN.json` |
-| `ARRL-VHF-JUN` | ARRL June VHF Contest | CW/SSB/FM/FT8/FT4/DIGI | verificate | `ARRLVHFJUN.json` |
-| `ARRL-KIDS-DAY` | ARRL Kids Day | SSB/FM/CW/DIGI | verificate | `ARRLKIDS.json` |
-| `ARRL-SS-CW` | ARRL November Sweepstakes CW | CW | verificate | `ARRLSSCW.json` |
-| `ARRL-SS-SSB` | ARRL November Sweepstakes Phone | SSB | verificate | `ARRLSSSSB.json` |
-| `ARRL-RR-CW` | ARRL Rookie Roundup CW | CW | verificate | `ARRLRRCW.json` |
-| `ARRL-RR-RTTY` | ARRL Rookie Roundup RTTY | RTTY | verificate | `ARRLRRRTTY.json` |
-| `ARRL-RR-SSB` | ARRL Rookie Roundup SSB | SSB | verificate | `ARRLRRSSB.json` |
-| `ARRL-RTTY` | ARRL RTTY Roundup | RTTY | verificate | `ARRLRTTY.json` |
-| `ARRL-SCR` | ARRL School Club Roundup | CW/SSB/FM/RTTY/PSK/FT8/FT4/DIGI | verificate | `ARRLSCR.json` |
-| `ARRL-VHF-SEP` | ARRL September VHF Contest | CW/SSB/FM/FT8/FT4/DIGI | verificate | `ARRLVHFSEP.json` |
-| `ARS-FOBB` (log ADIF) | ARS Flight of the Bumblebees | CW | verificate | `ARSFOBB.json` |
-| `ARS-SPARTAN-SPRINT` (log ADIF) | ARS Spartan Sprint | CW | verificate | `ARSSPARTAN.json` |
-| `AP-SPRINT` | Asia-Pacific Sprint CW | CW | verificate | `APSPRINTCW.json` |
-| `AP-SPRINT` | Asia-Pacific Sprint SSB | SSB | verificate | `APSPRINTSSB.json` |
-| `AC-QSO-PARTY` | Atlantic Canada QSO Party (ACQP) | CW/SSB | verificate | `QP_AC.json` |
-| `FYBO` (log ADIF) | AZ ScQRPions FYBO Winter QRP Sprint | CW/SSB/DIGI | verificate | `FYBO.json` |
-| `BALKAN-HF` | Balkan HF Contest | CW/SSB | da verificare | `BALKANHF.json` |
-| `BALTIC-CONTEST` | Baltic Contest | CW/SSB | verificate | `BALTIC.json` |
-| `BARTG-RTTY` | BARTG HF RTTY | RTTY | verificate | `BARTGHF.json` |
-| `BARTG-SPRINT` | BARTG RTTY Sprint | RTTY | verificate | `BARTGSPRINT.json` |
-| `BARTG-SPRINT75` | BARTG Sprint 75 (RTTY 75 baud) | RTTY | verificate | `BARTGSPRINT75.json` |
-| `BARTG-PSK63` | BARTG Sprint PSK63 | PSK | verificate | `BARTGPSK63.json` |
-| `BC-QSO-PARTY` | British Columbia QSO Party (BCQP) | CW/SSB | verificate | `QP_BC.json` |
-| `BUCURESTI-DIGITAL` | Bucureşti Digital Contest (FT4) | FT4 | verificate | `BUCURESTIDIGI.json` |
-| `CA-QSO-PARTY` | California QSO Party (CQP) | CW/SSB | verificate | `QP_CA.json` |
-| `CP-QSO-PARTY` | Canadian Prairies QSO Party (CPQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_CP.json` |
-| `REF-CW` | Championnat de France HF "Coupe du REF" CW | CW | verificate | `REFCW.json` |
-| `REF-SSB` | Championnat de France HF "Coupe du REF" SSB | SSB | verificate | `REFSSB.json` |
-| `CO-QSO-PARTY` | Colorado QSO Party (COQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_CO.json` |
-| `UFT-QRP` | Concours QRP-UFT (UFT QRP Contest) | CW | verificate | `UFTQRP.json` |
-| `EA-QRP` | Concurso EA-QRP CW | CW | da verificare | `EAQRP.json` |
-| `ARI-40-80` | Contest ARI 40/80 | CW/SSB/RTTY | verificate | `ARI4080.json` |
-| `ARI-SEZ` | Contest delle Sezioni ARI HF | CW/SSB/RTTY | dal regolamento fornito | `ARISEZHF.json` |
-| `ARI-SEZ-VUSHF` (log EDI) | Contest delle Sezioni ARI V-U-SHF | CW/SSB | verificate | `SEZVUSHF.json` |
-| `INORC` (log ADIF) | Contest INORC (Biagio Venanzoni IK0PRH memorial) | CW | verificate | `INORC.json` |
-| `LAZIO` (log EDI) | Contest Lazio 50/144/432 MHz | SSB/CW | verificate (regolamento 2021 + log reale) | `LAZIOVHF.json` |
-| `MQC` (log EDI) | Contest MQC 144 MHz | CW/SSB | verificate | `MQC144.json` |
-| `CQ-WPX-CW` | CQ WPX CW | CW | verificate | `CQWPXCW.json` |
-| `CQ-WPX-RTTY` | CQ WPX RTTY | RTTY | verificate | `CQWPXRTTY.json` |
-| `CQ-WPX-SSB` | CQ WPX SSB | SSB | verificate | `CQWPXSSB.json` |
-| `CQ-160-CW` | CQ WW 160-Meter CW | CW | verificate | `CQ160CW.json` |
-| `CQ-160-SSB` | CQ WW 160-Meter SSB | SSB | verificate | `CQ160SSB.json` |
-| `CQ-WW-CW` | CQ WW DX CW | CW | verificate | `CQWWCW.json` |
-| `CQ-WW-SSB` | CQ WW DX SSB | SSB | verificate | `CQWWSSB.json` |
-| `CQ-WW-RTTY` | CQ WW RTTY DX | RTTY | verificate | `CQWWRTTY.json` |
-| `CQ-VHF-SSBCW` | CQ WW VHF (SSB/CW/FM) | SSB/CW/FM | verificate | `CQVHFSSBCW.json` |
-| `CQ-VHF-DIGI` | CQ WW VHF Digitale | FT8/FT4/DIGI | verificate | `CQVHFDIGI.json` |
-| `CQ-M` | CQ-M International DX Contest (Миру-Мир) | CW/SSB | da verificare | `CQM.json` |
-| `CQMMDX` | CQMM DX Contest (CQ Manchester Mineira) | CW | dal regolamento (PDF fornito dall'utente) | `CQMMDX.json` |
-| `CVA-DX-CW` | CVA DX Contest CW (Concurso Verde e Amarelo) | CW | verificate | `CVADXCW.json` |
-| `CVA-DX-SSB` | CVA DX Contest SSB (Concurso Verde e Amarelo) | SSB | verificate | `CVADXSSB.json` |
-| `CW-OPEN` | CWops CW Open | CW | verificate, qualche dettaglio da controllare (vedi note) | `CWOPEN.json` |
-| `CW-OPS` | CWops Test (CWT) | CW | verificate, qualche dettaglio da controllare (vedi note) | `CWT.json` |
-| `DARC-10` | DARC 10-Meter Contest | CW/SSB | da verificare | `DARC10.json` |
-| `AUSBILDUNG` | DARC CW Ausbildungscontest | CW | da verificare | `DARCCWA.json` |
-| `EASTER` | DARC Ostercontest (Easter Contest) | CW/SSB | da verificare | `DARCEASTER.json` |
-| `DARC-XMAS` | DARC Weihnachtswettbewerb (XMAS Contest) | CW/SSB | da verificare | `DARCXMAS.json` |
-| `DE-QSO-PARTY` | Delaware QSO Party (DEQP) | CW/SSB/RTTY/FT8/FT4 | verificate, qualche dettaglio da controllare (vedi note) | `QP_DE.json` |
-| `DTC` | Deutscher Telegrafie Contest (DTC) | CW | da verificare | `DTC.json` |
-| `DIG-CW` | DIG QSO Party HF CW | CW | da verificare | `DIGCW.json` |
-| `DIG-SSB` | DIG QSO Party HF SSB | SSB | da verificare | `DIGSSB.json` |
-| `PACC` | Dutch PACC Contest | CW/SSB | verificate | `PACC.json` |
-| `PACCDIGI` | Dutch PACCdigi Contest (RTTY e FT4/FT8) | RTTY/FT8/FT4 | da verificare | `PACCDIGI.json` |
-| `DX` | DX / QSO generici | CW/SSB/RTTY/FT8 | — | `DX.json` |
-| `DXPEDITION` | DXpedition | CW/SSB/RTTY/FT8/FT4 | — | `DXPEDITION.json` |
-| `EA-PSK` | EA PSK63 | PSK | verificate | `EAPSK63.json` |
-| `EARTTY` | EA RTTY | RTTY | verificate | `EARTTY.json` |
-| `ES-OPEN` | ES Open HF Championship | CW/SSB | verificate | `ESOPEN.json` |
-| `EUDXC` | EU DX Contest (European Union DX Contest) | CW/SSB | verificate | `EUDX.json` |
-| `EU-PSK-DX` | EU PSK DX Contest | PSK | verificate | `EUPSKDX.json` |
-| `EUCW-160M` | EUCW 160m Contest (concours EUCW-UFT ON5ME) | CW | verificate | `EUCW160.json` |
-| `EUHFC` | European HF Championship | CW/SSB | da verificare | `EUHFC.json` |
-| `FL-QSO-PARTY` | Florida QSO Party | CW/SSB | verificate | `QP_FL.json` |
-| `RUN-FOR-THE-BACON` (log ADIF) | Flying Pigs QRP Run for the Bacon | CW | verificate | `PIGRUN.json` |
-| `4SQRP-SSS` (log ADIF) | Four States QRP Group Second Sunday Sprint | CW/SSB/DIGI | verificate | `4SQRPSSS.json` |
-| `WWSA` | GACW WWSA CW DX Contest (World Wide South America) | CW | verificate | `GACWWWSA.json` |
-| `GA-QSO-PARTY` | Georgia QSO Party (GQP) | CW/SSB | verificate | `QP_GA.json` |
-| `HA-DX` | HA-DX Contest (Hungarian DX Contest) | CW/SSB | verificate | `HADX.json` |
-| `HA3NS` | HA3NS Sprint CW Memorial (HACWG) | CW | da verificare | `HA3NS.json` |
-| `HI-QSO-PARTY` | Hawai'i QSO Party (HQP) | CW/SSB/RTTY/FT8/FT4 | verificate | `QP_HI.json` |
-| `HELVETIA` | Helvetia Contest (H26) | CW/SSB/RTTY/PSK | da verificare | `HELVETIA.json` |
-| `HEMUS144` (log EDI) | Hemus VHF 144 MHz | CW/SSB/FM | da verificare (scheda WA7BNM) | `HEMUS144.json` |
-| `HSC` | HSC CW Contest | CW | da verificare | `HSC.json` |
-| `HSKC` | Hungarian Straight Key Contest (HSKC) | CW | verificate | `HSKC.json` |
-| `IAC` (log EDI) | IAC - Italian Activity Contest | CW/SSB/FM/DIGI | verificate | `IAC.json` |
-| `IARU-HF` | IARU HF World Championship | CW/SSB | verificate | `IARUHF.json` |
-| `IARU-R1-MGM` (log ADIF) | IARU R1 50/70 MHz MGM | FT8/FT4/DIGI | verificate | `IARUR1MGM.json` |
-| `IARU-R1-VHF` (log EDI) | IARU R1 50/70/145 MHz e UHF/µW (CW/SSB) | CW/SSB/FM | verificate | `IARUR1VHF.json` |
-| `IARU-R1-70` (log EDI) | IARU R1 70 MHz Contest (CW/SSB) | CW/SSB | verificate | `IARUR170.json` |
-| `IARU-FD-R1-DARC-CW` | IARU Region 1 Field Day CW (regole DARC) | CW | verificate | `IARUFDCW.json` |
-| `IARU-FD-R1-DARC-SSB` | IARU Region 1 Field Day SSB (regole DARC) | SSB | da verificare | `IARUFDSSB.json` |
-| `ID-QSO-PARTY` | Idaho QSO Party (IDQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_ID.json` |
-| `IG-WW-RY` | IG-RY World Wide RTTY Contest | RTTY | da verificare | `IGRYRTTY.json` |
-| `IL-QSO-PARTY` | Illinois QSO Party (ILQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_IL.json` |
-| `IN-QSO-PARTY` | Indiana QSO Party (INQP) | CW/SSB | verificate | `QP_IN.json` |
-| `FT-CHALLENGE` | International FT Challenge | FT4/FT8 | verificate | `FTCHALLENGE.json` |
-| `INC` | International Naval Contest (INC) | CW/SSB | verificate | `INC.json` |
-| `IAQP` | Iowa QSO Party (IAQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_IA.json` |
-| `JARL-NYP` | JARL New Year QSO Party | CW/SSB/FM/AM/RTTY/PSK | da verificare | `JARLNYP.json` |
-| `JARL-WW-RTTY` | JARL World Wide RTTY Contest | RTTY | verificate | `JARLRTTY.json` |
-| `JIDX-CW` | JIDX CW (Japan International DX) | CW | verificate | `JIDXCW.json` |
-| `JIDX-PH` | JIDX Phone (Japan International DX) | SSB | verificate | `JIDXSSB.json` |
-| `K1USN-SSO` (log ADIF) | K1USN Slow Speed Open (SST Open) | CW | verificate | `K1USNSSO.json` |
-| `K1USN-SST` (log ADIF) | K1USN Slow Speed Test (SST) | CW | verificate | `K1USNSST.json` |
-| `KS-QSO-PARTY` | Kansas QSO Party (KSQP) | CW/SSB/RTTY | verificate | `QP_KS.json` |
-| `KCJ` | KCJ Contest (Keymen's Club of Japan) | CW | verificate | `KCJ.json` |
-| `KCJ-TOPBAND` | KCJ Top Band Contest | CW | verificate | `KCJTOP.json` |
-| `KY-QSO-PARTY` | Kentucky QSO Party (KYQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_KY.json` |
-| `LABRE-DX` | LABRE DX Contest | CW/SSB | verificate | `LABREDX.json` |
-| `LA-QSO-PARTY` | Louisiana QSO Party (LAQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_LA.json` |
-| `LZ-DX` | LZ DX Contest | CW/SSB | verificate | `LZDX.json` |
-| `LZ-SIX` (log EDI) | LZ International SIX meters (50 MHz) | CW/SSB | verificate | `LZ6M.json` |
-| `ME-QSO-PARTY` | Maine QSO Party (MEQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_ME.json` |
-| `MAKROTHEN-RTTY` | Makrothen RTTY Contest | RTTY | verificate | `MAKROTHEN.json` |
-| `MCD-QSO-PARTY` | Marconi Club ARI Loano QSO Party Day | CW | da verificare | `MCQPD.json` |
-| `MC-SLOW-CW` | Marconi Club ARI Loano Slow CW QSO Party | CW | da verificare | `MCSLOWCW.json` |
-| `MMC` | Marconi Memorial Contest HF CW | CW | da verificare | `MARCONIHF.json` |
-| `MD-QSO-PARTY` | Maryland-DC QSO Party (MDC QSO Party) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_MD.json` |
-| `MI-QRP-LABOR-DAY` | Michigan QRP Club Labor Day CW Sprint | CW | verificate | `MIQRPLABORDAY.json` |
-| `MI-QSO-PARTY` | Michigan QSO Party (MiQP) | CW/SSB | verificate | `QP_MI.json` |
-| `MIE33` | MIE 33 Contest (オール三重33コンテスト) | CW/SSB/FM/AM | verificate | `MIE33.json` |
-| `MN-QSO-PARTY` | Minnesota QSO Party (MNQP) | CW/SSB | verificate | `QP_MN.json` |
-| `MS-QSO-PARTY` | Mississippi QSO Party (MSQP) | CW/SSB/RTTY/FT8/FT4 | verificate, qualche dettaglio da controllare (vedi note) | `QP_MS.json` |
-| `MO-QSO-PARTY` | Missouri QSO Party (MOQP) | CW/SSB/RTTY | verificate | `QP_MO.json` |
-| `XE-RTTY` | México RTTY International Contest | RTTY | verificate | `MEXICORTTY.json` |
-| `NCCC-SPRINT-CW` | NCCC Sprint (NS) CW | CW | da verificare | `NCCCSPRINT.json` |
-| `NEQP` | New England QSO Party (NEQP) | CW/SSB/RTTY | verificate | `QP_NE.json` |
-| `NH-QSO-PARTY` | New Hampshire QSO Party (NHQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_NH.json` |
-| `NM-QSO-PARTY` | New Mexico QSO Party (NMQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_NM.json` |
-| `NY-QSO-PARTY` | New York QSO Party (NYQP) | CW/SSB/RTTY | verificate | `QP_NY.json` |
-| `NJQRP-SKEETER-HUNT` (log ADIF) | NJQRP Skeeter Hunt | CW/SSB | da verificare | `SKEETERHUNT.json` |
-| `NAQP-CW` | North American QSO Party CW | CW | verificate | `NAQPCW.json` |
-| `NAQP-RTTY` | North American QSO Party RTTY | RTTY | verificate | `NAQPRTTY.json` |
-| `NAQP-SSB` | North American QSO Party SSB | SSB | verificate | `NAQPSSB.json` |
-| `NA-SPRINT-CW` | North American Sprint CW | CW | verificate | `NASPRINTCW.json` |
-| `NA-SPRINT-RTTY` | North American Sprint RTTY | RTTY | verificate | `NASPRINTRTTY.json` |
-| `NA-SPRINT-SSB` | North American SSB Sprint | SSB | da verificare | `NASPRINTSSB.json` |
-| `NC-QSO-PARTY` | North Carolina QSO Party (NCQP) | CW/SSB/RTTY | verificate | `QP_NC.json` |
-| `NRAU-CW` | NRAU-Baltic Contest CW | CW | da verificare | `NRAUBALTICCW.json` |
-| `NRAU-SSB` | NRAU-Baltic Contest SSB | SSB | da verificare | `NRAUBALTICSSB.json` |
-| `NSARA` (log ADIF) | NSARA Contest (Nova Scotia) | SSB/CW/DIGI | verificate | `NSARA.json` |
-| `NTC-QP` | NTC QSO Party | CW | verificate | `NTCQP.json` |
-| `NZART-MEMORIAL` | NZART Memorial Contest | CW/SSB | verificate | `NZARTMEM.json` |
-| `SANGSTER-SHIELD` | NZART Sangster Shield (QRP CW) | CW | verificate | `SANGSTER.json` |
-| `OCEANIA-DX-CW` | Oceania DX CW | CW | verificate | `OCDXCW.json` |
-| `OCEANIA-DX-SSB` | Oceania DX Phone | SSB | da verificare (scheda WA7BNM) | `OCDXSSB.json` |
-| `OH-QSO-PARTY` | Ohio QSO Party (OhQP) | CW/SSB | verificate | `QP_OH.json` |
-| `OK-DX-RTTY` | OK DX RTTY Contest | RTTY | verificate | `OKDXRTTY.json` |
-| `OK-OM-DX` | OK/OM DX Contest CW | CW | da verificare (scheda WA7BNM) | `OKOMDXCW.json` |
-| `OK-OM-DX` | OK/OM DX Contest SSB | SSB | da verificare | `OKOMDXSSB.json` |
-| `OK-QSO-PARTY` | Oklahoma QSO Party (OKQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_OK.json` |
-| `ON-QSO-PARTY` | Ontario QSO Party (OQP) | CW/SSB | verificate | `QP_ON.json` |
-| `OPEN-UKR-RTTY` | Open Ukraine RTTY Championship | RTTY | da verificare | `OPENUKRRTTY.json` |
-| `PA-QSO-PARTY` | Pennsylvania QSO Party | CW/SSB | verificate | `QP_PA.json` |
-| `PODXS070-160` (log ADIF) | PODXS 070 Club 160m Great Pumpkin Sprint | PSK | verificate | `PODXS160.json` |
-| `PODXS070-40` (log ADIF) | PODXS 070 Club 40m Firecracker Sprint | PSK | verificate | `PODXS40.json` |
-| `PODXS070-80` (log ADIF) | PODXS 070 Club Jay Hudak Memorial 80m Sprint | PSK | verificate | `PODXS80.json` |
-| `PODXS070-PSKFEST` (log ADIF) | PODXS 070 Club PSKFest | PSK | verificate | `PODXSPSKFEST.json` |
-| `PODXS070-STPAT` (log ADIF) | PODXS 070 Club St. Patrick's Day Contest | PSK | verificate | `PODXSSTPAT.json` |
-| `PODXS070-TDW` (log ADIF) | PODXS 070 Club Three Day Weekend Contest | PSK | verificate | `PODXSTDW.json` |
-| `PODXS070-TRIPLE` (log ADIF) | PODXS 070 Club Triple Play Low Band Sprint | PSK | verificate | `PODXSTRIPLE.json` |
-| `PODXS070-VALENTINE` (log ADIF) | PODXS 070 Club Valentine Sprint | PSK | verificate | `PODXSVALENTINE.json` |
-| `PORTUGAL-DAY` | Portugal Day Contest | CW/SSB | da verificare | `PORTUGALDAY.json` |
-| `PCC` | PRO CW Contest (PCC) | CW | da verificare | `PROCW.json` |
-| `PDC` | PRO DIGI Contest (PDC) | RTTY/PSK/FT4 | da verificare | `PRODIGI.json` |
-| `QRPARCI-FALL` (log ADIF) | QRP ARCI Fall QSO Party | CW | verificate | `QRPARCIFALL.json` |
-| `QRPARCI-HOLIDAYHB` (log ADIF) | QRP ARCI Holiday Spirits Homebrew Sprint | CW | verificate | `QRPARCIHOLIDAYHB.json` |
-| `QRPARCI-HOOTOWL` (log ADIF) | QRP ARCI Hoot Owl Shootout Sprint | CW | verificate | `QRPARCIHOOTOWL.json` |
-| `QRPARCI-SPRING` (log ADIF) | QRP ARCI Spring QSO Party | CW | verificate | `QRPARCISPRING.json` |
-| `QRPARCI-SUMMERHB` (log ADIF) | QRP ARCI Summer Homebrew Sprint | CW | verificate | `QRPARCISUMMERHB.json` |
-| `QRPARCI-TOPBAND` (log ADIF) | QRP ARCI Top Band Sprint | CW/SSB | verificate | `QRPARCITOPBAND.json` |
-| `QC-QSO-PARTY` | Québec QSO Party (QCQP) | CW/SSB | verificate, qualche dettaglio da controllare (vedi note) | `QP_QC.json` |
-| `CANADA-DAY` | RAC Canada Day Contest | CW/SSB | verificate | `RACCANADADAY.json` |
-| `CANADA-WINTER` | RAC Canada Winter Contest | CW/SSB | verificate | `RACWINTER.json` |
-| `RAEM` | RAEM Contest (Memoriale E.T. Krenkel) | CW | verificate | `RAEM.json` |
-| `RDAC` | RDA Contest (Russian Districts Award) | CW/SSB | verificate | `RDAC.json` |
-| `REF-160` | REF 160 mètres (Trophée F8EX) | CW | da verificare | `REF160.json` |
-| `RSGB-CLUB-CALLS` | RSGB 1.8 MHz AFS (Club Calls) | SSB/CW | verificate | `RSGBCLUBCALLS.json` |
-| `RSGB-160` | RSGB 1.8 MHz Contest | CW/SSB | verificate | `RSGB160.json` |
-| `RSGB-80M-AUT` | RSGB 80m Autumn Series (CW/SSB/Data) | CW/SSB/RTTY/PSK | verificate | `RSGB80AUT.json` |
-| `RSGB-80M-CC` | RSGB 80m Club Championship (CW/SSB/Data) | CW/SSB/RTTY/PSK | verificate | `RSGB80CC.json` |
-| `RSGB-AFS-CW` | RSGB AFS 80m-40m CW | CW | verificate | `RSGBAFSCW.json` |
-| `RSGB-AFS-DATA` | RSGB AFS 80m-40m Datamodes | RTTY/PSK | verificate | `RSGBAFSDATA.json` |
-| `RSGB-AFS-SSB` | RSGB AFS 80m-40m SSB | SSB | verificate | `RSGBAFSSSB.json` |
-| `RSGB-COMMONWEALTH` | RSGB Commonwealth Contest (BERU) | CW | verificate | `RSGBCOMMONWEALTH.json` |
-| `RSGB-80M-CC` | RSGB Eclipse 3.5 MHz CW Contest | CW | verificate | `RSGBECLIPSECW.json` |
-| `RSGB-FT4` | RSGB Eclipse FT8 Contest | FT8 | verificate | `RSGBECLIPSEFT8.json` |
-| `RSGB-FT4` | RSGB FT4 Contest Series | FT4 | verificate | `RSGBFT4.json` |
-| `RSGB-FT4` | RSGB FT4 International Activity Day | FT4 | verificate | `RSGBFT4IAD.json` |
-| `RSGB-LOW-POWER` | RSGB International Low Power Contest | CW | verificate | `RSGBLOWPOWER.json` |
-| `RSGB-IOTA` | RSGB IOTA Contest | CW/SSB | verificate | `IOTA.json` |
-| `RSGB-NFD` | RSGB National Field Day (CW) | CW | verificate | `RSGBNFD.json` |
-| `RSGB-SSB-FD` | RSGB SSB Field Day | SSB | verificate | `RSGBSSBFD.json` |
-| `RDXC` | Russian DX Contest | CW/SSB | verificate | `RDXC.json` |
-| `RUS-WW-DIGI` | Russian WW Digital Contest | RTTY/PSK | verificate | `RUSWWDIGI.json` |
-| `RUS-WW-MM` | Russian WW MultiMode Contest | CW/SSB/RTTY/PSK | verificate | `RUSWWMM.json` |
-| `RUS-WW-PSK` | Russian WW PSK Contest | PSK | verificate | `RUSWWPSK.json` |
-| `EA-MAJESTAD-CW` | S.M. El Rey de España CW | CW | verificate | `KINGEACW.json` |
-| `EA-MAJESTAD-SSB` | S.M. El Rey de España SSB | SSB | verificate | `KINGEASSB.json` |
-| `SA10M` | SA 10 Meter Contest (South America 10 m) | CW/SSB | verificate | `SA10M.json` |
-| `SARL-80M-QSO` (log ADIF) | SARL 80 m QSO Party (80 m QSO Challenge) | SSB | verificate | `SARL80QSO.json` |
-| `SARL-HAMNET` (log ADIF) | SARL HAMNET 40 m Simulated Emergency Contest | SSB | verificate | `SARLHAMNET.json` |
-| `SARL-HF-CW` | SARL HF CW Contest | CW | verificate | `SARLHFCW.json` |
-| `SARL-HF-DG` | SARL HF Digital Contest | FT4/FT8 | verificate | `SARLHFDIGI.json` |
-| `SARL-HF-PH` | SARL HF Phone Contest | SSB | verificate | `SARLHFPH.json` |
-| `SARL-VHF-FM` (log ADIF) | SARL VHF/UHF FM Mode Contest | FM | verificate | `SARLVHFFM.json` |
-| `SARTG-NY-RTTY` | SARTG New Year RTTY Contest | RTTY | verificate | `SARTGNY.json` |
-| `SARTG-RTTY` | SARTG WW RTTY | RTTY | verificate | `SARTGRTTY.json` |
-| `SBMS-2GHZ` (log ADIF) | SBMS 2.3 GHz and Up Contest and Club Challenge | CW/SSB/FM/DIGI | verificate | `SBMS2G.json` |
-| `SAC-CW` | Scandinavian Activity Contest CW | CW | verificate | `SACCW.json` |
-| `SAC-SSB` | Scandinavian Activity Contest SSB | SSB | verificate | `SACSSB.json` |
-| `SKCC-SKS` (log ADIF) | SKCC Straight Key Sprint (SKS) | CW | verificate | `SKCCSKS.json` |
-| `SKCC-WES` (log ADIF) | SKCC Weekend Sprintathon (WES) | CW | verificate | `SKCCWES.json` |
-| `SMIRK` (log ADIF) | SMIRK Contest (Six Meter International Radio Klub) | CW/SSB/FM/AM/FT8/FT4/DIGI | verificate | `SMIRK.json` |
-| `SACW` | South American Integration Contest CW (SACW) | CW | verificate | `SACW.json` |
-| `SC-QSO-PARTY` | South Carolina QSO Party (SCQP) | CW/SSB/RTTY/FT8/FT4 | verificate | `QP_SC.json` |
-| `SD-QSO-PARTY` | South Dakota QSO Party (SDQP) | CW/SSB/RTTY/FT8/FT4 | verificate, qualche dettaglio da controllare (vedi note) | `QP_SD.json` |
-| `SPDX` | SP DX Contest | CW/SSB | verificate | `SPDX.json` |
-| `SPDX-RTTY` | SP DX RTTY Contest | RTTY | verificate | `SPDXRTTY.json` |
-| `STEW-PERRY` | Stew Perry Topband Distance Challenge | CW | verificate | `STEWPERRY.json` |
-| `TA-VHF-UHF` (log EDI) | TA VHF-UHF Contest (TRAC) | CW/SSB/FM | verificate | `TAVHFUHF.json` |
-| `TN-QSO-PARTY` | Tennessee QSO Party | CW/SSB/RTTY | verificate | `QP_TN.json` |
-| `TX-QSO-PARTY` | Texas QSO Party | CW/SSB/RTTY | verificate | `QP_TX.json` |
-| `TISZA-CUP` | Tisza Cup International HF Contest | CW/SSB | verificate | `TISZACUP.json` |
-| `TRC-DIGI` | TRC Digi Contest | RTTY | verificate | `TRCDIGI.json` |
-| `TRC-DIGI` | TRC Digi Contest – soci TRC | RTTY | verificate | `TRCDIGITRC.json` |
-| `TRC-DX` | TRC DX Contest | CW/SSB | verificate | `TRCDX.json` |
-| `TRC-DX` | TRC DX Contest – soci TRC | CW/SSB | verificate | `TRCDXTRC.json` |
-| `TRIATHLON-DX-CONTEST` | Triathlon DX Contest | CW/SSB/RTTY | verificate | `TRIATHLON.json` |
-| `TROFEOARI50` (log EDI) | Trofeo ARI 50 MHz | CW/SSB/FM | verificate | `TROFEOARI50.json` |
-| `TROFEOARIVHF` (log EDI) | Trofeo ARI VHF-UHF-Microonde | CW/SSB/FM | verificate | `TROFEOARIVHF.json` |
-| `USI-QSO-PARTY` | U.S. Islands QSO Party | CW/SSB/DIGI | verificate | `USIQP.json` |
-| `UBA-CW` | UBA DX Contest CW | CW | verificate (bonus % QSO belgi non calcolato) | `UBADXCW.json` |
-| `UBA-SSB` | UBA DX Contest SSB | SSB | verificate (bonus % QSO belgi non calcolato) | `UBADXSSB.json` |
-| `UBA-PSK63-PREFIX` | UBA PSK63 Prefix Contest | PSK | da verificare | `UBAPSK63.json` |
-| `UKEIDX-CW` | UK/EI DX Contest CW | CW | da verificare | `UKEIDXCW.json` |
-| `UKEIDX-SSB` | UK/EI DX Contest SSB | SSB | da verificare | `UKEIDXSSB.json` |
-| `YV-INDEPENDENCE` | Venezuelan Independence Day Contest (Concurso Independencia de Venezuela) | SSB/CW/FT4 | verificate | `YVINDEPENDENCE.json` |
-| `VT-QSO-PARTY` | Vermont QSO Party | CW/SSB/RTTY/FT8/FT4 | verificate | `QP_VT.json` |
-| `VA-QSO-PARTY` | Virginia QSO Party (VQP) | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_VA.json` |
-| `DARC-WAEDC-CW` | WAE DX CW | CW | verificate | `WAECW.json` |
-| `DARC-WAEDC-RTTY` | WAE DX RTTY | RTTY | verificate | `WAERTTY.json` |
-| `DARC-WAEDC-SSB` | WAE DX SSB | SSB | verificate | `WAESSB.json` |
-| `WAKEUP` | Wake-Up! QRP Sprint | CW | verificate | `WAKEUPQRP.json` |
-| `WA-SALMON-RUN` | Washington State Salmon Run | CW/SSB | verificate | `WASALMONRUN.json` |
-| `WV-QSO-PARTY` | West Virginia QSO Party | CW/SSB/RTTY | verificate, qualche dettaglio da controllare (vedi note) | `QP_WV.json` |
-| `WIA-TRANS TASMAN` | WIA Trans-Tasman Low-Bands Contest | CW/SSB/RTTY/PSK | verificate | `TRANSTASMAN.json` |
-| `WIA-VK SHIRES` | WIA VK Shires Contest | CW/SSB | verificate | `VKSHIRES.json` |
-| `WFD` | Winter Field Day | CW/SSB/FM/RTTY/PSK/DIGI | verificate | `WFD.json` |
-| `WIPOTA` (log ADIF) | Wisconsin Parks on the Air (WIPOTA) | CW/SSB/AM/FM/RTTY/PSK/FT8/FT4/DIGI | verificate | `WIPOTA.json` |
-| `WI-QSO-PARTY` | Wisconsin QSO Party (WIQP) | CW/SSB/RTTY | verificate | `QP_WI.json` |
-| `WAG` | Worked All Germany (WAG) | CW/SSB | verificate | `WAG.json` |
-| `WAPC-CW` | Worked All Provinces of China DX Contest CW | CW | verificate | `WAPCCW.json` |
-| `WAPC-SSB` | Worked All Provinces of China DX Contest SSB | SSB | verificate | `WAPCSSB.json` |
-| `WTZC` | World Time Zone Challenge | CW/SSB | verificate | `WTZC.json` |
-| `WW-DIGI` | World Wide Digi DX Contest | FT4/FT8 | verificate | `WWDIGI.json` |
-| `HOLYLAND` | World Wide Holyland DX Contest | CW/SSB | da verificare | `HOLYLAND.json` |
-| `IARU-HF` | WRTC 2026 (IARU HF Championship) | CW/SSB | dal regolamento WRTC 2026 | `WRTC2026.json` |
-| `WWPMC` | WW PMC Contest (Peace Messenger Cities) | CW/SSB | verificate | `WWPMC.json` |
-| `YB DX Contest` | YB DX Contest (SSB) | SSB | verificate | `YBDXSSB.json` |
-| `YB DX Contest` | YB DX RTTY Contest | RTTY | verificate | `YBDXRTTY.json` |
-| `ORARI-DX` | YB ORARI DX Contest (North Jakarta ORARI DX Contest) | SSB | verificate | `YBORARIDX.json` |
-| `YBDXPI` | YBDXPI FT8 Contest | FT8 | da verificare (scheda WA7BNM) | `YBDXPIFT8.json` |
-| `YLRL-YL-OM` | YLRL YL-OM Contest | CW/SSB/DIGI | verificate | `YLRLYLOM.json` |
-| `YO-DX-HF` | YO DX HF Contest | CW/SSB | verificate | `YODXHF.json` |
-| `YOTA` | YOTA Contest (Youngsters On The Air) | CW/SSB | verificate | `YOTA.json` |
-| `YU-DX` | YU DX Contest (International YUDX HF Contest) | CW/SSB | verificate | `YUDX.json` |
-| `GC` | Yuri Gagarin International DX Contest (Gagarin Cup) | CW/SSB | da verificare | `GAGARIN.json` |
+«Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). «Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log (File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.
+
+## HF
+
+| Contest | Sponsor | Bande | Modi | Regolamento | Regole nel programma | Log | File |
+|---|---|---|---|---|---|---|---|
+| 10-10 International QSO Party | 10-10 International | 10 m | SSB/FM/CW/DIGI | [regolamento 2025](https://www.ten-ten.org/qso-party-rules/) | verificate, regolamento completo | ADIF (`10-10-QSO-PARTY`) | `TENTEN.json` |
+| 7th Call Area QSO Party (7QP) | Central Oregon DX Club (CODXC) e comitato dei coordinatori degli 8 stati | 160/80/40/20/15/10 m | CW/SSB/RTTY/PSK | [regolamento 2026](http://7qp.org/new/Page.asp?content=rules) | verificate (dettagli nelle note), regolamento completo | `7QP` | `QP_7QP.json` |
+| 9A DX Contest | HRS (Hrvatski radioamaterski savez) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://9adx-contest.com/rules.php) | verificate, regolamento completo | `9A-DX` | `9ADX.json` |
+| Africa FT4 DX Contest | SARL / West Rand Amateur Radio Club (contest@zs6wr.co.za) | 80/40/20 m | FT4 | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/10/2027-Africa-FT4-DX-Contest.pdf) | verificate, regolamento completo | ADIF (`AFFT4`) | `AFRICAFT4.json` |
+| AGB NEMIGA Contest | AGB (Activity Group of Belarus) | 80 m | CW/SSB | [regolamento 2002](https://www.qsl.net/e/eu1eu/contest/contests.htm) | da verificare, regolamento completo | `AGB-NEMIGA` | `AGBNEMIGA.json` |
+| AGB New Year Snowball Contest | AGB (Activity Group of Belarus) | 80 m | CW/SSB | [regolamento 2002](https://www.qsl.net/e/eu1eu/contest/contests.htm) | da verificare, regolamento completo | `AGB-NYSB` | `AGBNYSB.json` |
+| AGB Party Contest | AGB (Activity Group of Belarus) | 80 m | CW/SSB | [regolamento 2002](https://www.qsl.net/eu1eu/agb_party.htm) | da verificare, regolamento completo | `AGB-PARTY` | `AGBPARTY.json` |
+| AGCW Handtastenparty (Straight Key Party) | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 80/40 m | CW | [regolamento 2027](https://www.agcw.de/contest/htp/htp-en/) | da verificare, regolamento completo | `AGCW-HTP` | `AGCWHTP.json` |
+| AGCW Happy New Year Contest | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 80/40/20 m | CW | [regolamento 2027](https://www.agcw.de/contest/hnyc/hnyc-engl/) | da verificare, regolamento completo | `AGCW-HNY` | `AGCWHNY.json` |
+| AGCW QRP Contest | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 80/40/20/15/10 m | CW | [regolamento 2027](https://www.agcw.de/contest/qrp/qrp-c-engl/) | da verificare, regolamento completo | `AGCW-QRP` | `AGCWQRP.json` |
+| AGCW QRP/QRP-Party | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 80/40/20/15/10 m | CW | [regolamento 2027](https://www.agcw.de/contest/qrp-qrp/qrp-qrp-party/) | da verificare, regolamento completo | `AGCW-QRP-PARTY` | `AGCWQRPP.json` |
+| AGCW Schlackertastenabend (Semi-Automatic Key Evening) | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 80/40 m | CW | [regolamento 2027](https://www.agcw.de/contest/sta/) | da verificare, regolamento completo | `AGCW-STA` | `AGCWSTA.json` |
+| AGCW YL-CW-Party | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 80 m | CW | [regolamento 2027](https://www.agcw.de/contest/yl-cw-party/yl-cw-party-engl/) | verificate, regolamento completo | `AGCW-YL` | `AGCWYL.json` |
+| Alabama QSO Party (AQP) | Alabama Contest Group | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](http://alabamacontestgroup.org/aqp/rules/) | verificate (dettagli nelle note), regolamento completo | `AL-QSO-PARTY` | `QP_AL.json` |
+| ALARA Contest (Australian Ladies Amateur Radio Association) | ALARA | 80/40/20/15/10 m | SSB/CW | [regolamento 2027](https://www.alara.org.au/contests/index.html) | verificate, regolamento completo | `ALARA` | `ALARA.json` |
+| Alessandro Volta RTTY DX Contest | SSB and RTTY Club di Como, A.R.I. | 80/40/20/15/10 m | RTTY | [regolamento 2025](https://www.contestvolta.it/rules.pdf) | verificate (dettagli nelle note), regolamento completo | `A. VOLTA RTTY` | `VOLTARTTY.json` |
+| All Asian DX CW | JARL | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html) | verificate, regolamento completo | `AADX-CW` | `AADXCW.json` |
+| All Asian DX Phone | JARL | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html) | verificate, regolamento completo | `AADX-SSB` | `AADXSSB.json` |
+| All Austrian 160m Contest (AOEC 160m) | ÖVSV (Österreichischer Versuchssenderverband) | 160 m | CW | [regolamento 2026](https://workplace.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/HF-Referat-Downloads/Regeln_Aoec_160m_2026.pdf) | da verificare, regolamento completo | `AOEC-160` | `AOEC160.json` |
+| ARI International DX | ARI | 80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2026](https://contest.ari.it/hf_web/index_hf.php) | verificate, regolamento completo | `ARI-DX` | `ARIDX.json` |
+| Arizona QSO Party (AZQP) | Arizona QSO Party (ARRL Arizona Section) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.azqp.org/rules) | verificate (dettagli nelle note), regolamento completo | `AZ-QSO-PARTY` | `QP_AZ.json` |
+| Arkansas QSO Party (ARQP) | Noise Blankers Radio Group | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY | [regolamento 2026](https://arkqp.com/arkansas-qso-party-rules/) | verificate (dettagli nelle note), regolamento completo | `AR-QSO-PARTY` | `QP_AR.json` |
+| ARRL 10-Meter | ARRL | 10 m | CW/SSB | [regolamento 2026](https://www.arrl.org/10-meter) | verificate, regolamento completo | `ARRL-10` | `ARRL10.json` |
+| ARRL 160-Meter | ARRL | 160 m | CW | [regolamento 2026](https://contests.arrl.org/ContestRules/160M-Rules.pdf) | verificate, regolamento completo | `ARRL-160` | `ARRL160.json` |
+| ARRL Field Day | ARRL | 160/80/40/20/15/10 m, 50/144/222/432/902 MHz, 1,3/2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM/RTTY/FT8/FT4/PSK/DIGI | [regolamento 2026](https://www.arrl.org/files/file/Field-Day/2026/2026-Field-Day-Rules.pdf) | verificate, regolamento completo | `ARRL-FD` | `ARRLFD.json` |
+| ARRL International Digital Contest | ARRL | 160/80/40/20/15/10 m, 50 MHz | FT8/FT4/PSK/DIGI | [regolamento 2026](https://contests.arrl.org/ContestRules/Digital-Rules.pdf) | verificate, regolamento completo | `ARRL-DIGI` | `ARRLDIGI.json` |
+| ARRL International DX CW | ARRL | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://contests.arrl.org/ContestRules/DX-Rules.pdf) | verificate, regolamento completo | `ARRL-DX-CW` | `ARRLDXCW.json` |
+| ARRL International DX SSB | ARRL | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://contests.arrl.org/ContestRules/DX-Rules.pdf) | verificate, regolamento completo | `ARRL-DX-SSB` | `ARRLDXSSB.json` |
+| ARRL Kids Day | ARRL | 80/40/20/17/15/12/10 m, 50/144/432 MHz | SSB/FM/CW/DIGI | [regolamento 2026](https://www.arrl.org/kids-day) | verificate, regolamento completo | `ARRL-KIDS-DAY` | `ARRLKIDS.json` |
+| ARRL November Sweepstakes CW | ARRL | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://contests.arrl.org/ContestRules/SS-Rules.pdf) | verificate, regolamento completo | `ARRL-SS-CW` | `ARRLSSCW.json` |
+| ARRL November Sweepstakes Phone | ARRL | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://contests.arrl.org/ContestRules/SS-Rules.pdf) | verificate, regolamento completo | `ARRL-SS-SSB` | `ARRLSSSSB.json` |
+| ARRL Rookie Roundup CW | ARRL | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.arrl.org/rookie-roundup) | verificate, regolamento completo | `ARRL-RR-CW` | `ARRLRRCW.json` |
+| ARRL Rookie Roundup RTTY | ARRL | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.arrl.org/rookie-roundup) | verificate, regolamento completo | `ARRL-RR-RTTY` | `ARRLRRRTTY.json` |
+| ARRL Rookie Roundup SSB | ARRL | 80/40/20/15/10 m | SSB | [regolamento 2026](https://www.arrl.org/rookie-roundup) | verificate, regolamento completo | `ARRL-RR-SSB` | `ARRLRRSSB.json` |
+| ARRL RTTY Roundup | ARRL | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://contests.arrl.org/ContestRules/RTTY-RU-Rules.pdf) | verificate, regolamento completo | `ARRL-RTTY` | `ARRLRTTY.json` |
+| ARRL School Club Roundup | ARRL | 160/80/40/20/15/10 m, 50/144/222/432/902 MHz, 1,3 GHz | CW/SSB/FM/RTTY/PSK/FT8/FT4/DIGI | [regolamento 2026](https://www.arrl.org/school-club-roundup) | verificate, regolamento completo | `ARRL-SCR` | `ARRLSCR.json` |
+| ARS Flight of the Bumblebees | Adventure Radio Society | 80/40/20/15/10 m | CW | [regolamento 2026](https://ars-qrp.com/FOBB/FOBB.html) | verificate, regolamento completo | ADIF (`ARS-FOBB`) | `ARSFOBB.json` |
+| ARS Spartan Sprint | Adventure Radio Society | 80/40/20/15/10 m | CW | [regolamento 2026](https://ars-qrp.com/Spartan_Sprint/Spartan_Sprint.html) | verificate, regolamento completo | ADIF (`ARS-SPARTAN-SPRINT`) | `ARSSPARTAN.json` |
+| Asia-Pacific Sprint CW | Asia-Pacific Sprint Contest Committee (JSFC) | 40/20/15 m | CW | [regolamento 2024](https://jsfc.org/apsprint/aprule.txt) | verificate, regolamento completo | `AP-SPRINT` | `APSPRINTCW.json` |
+| Asia-Pacific Sprint SSB | Asia-Pacific Sprint Contest Committee (JSFC) | 20/15 m | SSB | [regolamento 2024](https://jsfc.org/apsprint/aprule.txt) | verificate, regolamento completo | `AP-SPRINT` | `APSPRINTSSB.json` |
+| Atlantic Canada QSO Party (ACQP) | Atlantic Canada QSO Party (acqp.ca) | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.acqp.ca/rules/) | verificate (dettagli nelle note), regolamento completo | `AC-QSO-PARTY` | `QP_AC.json` |
+| AZ ScQRPions FYBO Winter QRP Sprint | Arizona ScQRPions | 160/80/40/20/15/10 m | CW/SSB/DIGI | [regolamento 2018](https://azscqrpions.org/wp-content/uploads/2018/01/FYBO_General-Near-Forever-Rules.pdf) | verificate, regolamento completo | ADIF (`FYBO`) | `FYBO.json` |
+| Balkan HF Contest | Federazioni balcaniche a rotazione (2024 e 2026: BFRA, Bulgaria) | 80/40 m | CW/SSB | [regolamento 2024](https://bfra.bg/event/464) | da verificare, regolamento completo | `BALKAN-HF` | `BALKANHF.json` |
+| Baltic Contest | LRSF (Lietuvos radijo sporto federacija) | 80 m | CW/SSB | [regolamento 2026](https://www.lrsf.lt/wp-content/uploads/2026/04/BC-2026-61th-BALTIC-CONTEST.pdf) | verificate, regolamento completo | `BALTIC-CONTEST` | `BALTIC.json` |
+| BARTG HF RTTY | BARTG | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://bartg.org.uk/bartg-hf-rtty-contest/) | verificate, regolamento completo | `BARTG-RTTY` | `BARTGHF.json` |
+| BARTG RTTY Sprint | BARTG | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://bartg.org.uk/bartg-sprint-contest/) | verificate, regolamento completo | `BARTG-SPRINT` | `BARTGSPRINT.json` |
+| BARTG Sprint 75 (RTTY 75 baud) | BARTG | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://bartg.org.uk/bartg-sprint75-contests/) | verificate, regolamento completo | `BARTG-SPRINT75` | `BARTGSPRINT75.json` |
+| BARTG Sprint PSK63 | BARTG | 80/40/20/15/10 m | PSK | [regolamento 2027](https://bartg.org.uk/bartg-sprint-psk63-contest/) | verificate, regolamento completo | `BARTG-PSK63` | `BARTGPSK63.json` |
+| British Columbia QSO Party (BCQP) | Orca DX and Contest Club | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2027](https://orcadxcc.org/bcqp_rules.html) | verificate, regolamento completo | `BC-QSO-PARTY` | `QP_BC.json` |
+| Bucureşti Digital Contest (FT4) | Societatea Română a Radioamatorilor – YO3KSR | 80/40 m | FT4 | [regolamento 2026](https://yo3test201x.blogspot.com/) | verificate, regolamento completo | `BUCURESTI-DIGITAL` | `BUCURESTIDIGI.json` |
+| California QSO Party (CQP) | NCCC (Northern California Contest Club) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://cqp.org/Rules.html) | verificate (dettagli nelle note), regolamento completo | `CA-QSO-PARTY` | `QP_CA.json` |
+| Canadian Prairies QSO Party (CPQP) | Canadian Prairies QSO Party (cpqp.ve6hams.ca) | 40/20/15/10 m | CW/SSB | [regolamento 2026](https://cpqp.ve6hams.ca/rules-2/) | verificate (dettagli nelle note), regolamento completo | `CP-QSO-PARTY` | `QP_CP.json` |
+| Championnat de France HF "Coupe du REF" CW | REF (Réseau des Émetteurs Français) | 80/40/20/15/10 m | CW | [regolamento 2027](https://concours.r-e-f.org/reglements/actuels/reg_cdfhf_fr_20261218.pdf) | verificate, regolamento completo | `REF-CW` | `REFCW.json` |
+| Championnat de France HF "Coupe du REF" SSB | REF (Réseau des Émetteurs Français) | 80/40/20/15/10 m | SSB | [regolamento 2027](https://concours.r-e-f.org/reglements/actuels/reg_cdfhf_fr_20261218.pdf) | verificate, regolamento completo | `REF-SSB` | `REFSSB.json` |
+| Colorado QSO Party (COQP) | Pikes Peak Radio Amateur Association (PPRAA) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2018](https://ppraa.org/downloads/coqp/COQP%20Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `CO-QSO-PARTY` | `QP_CO.json` |
+| Concours QRP-UFT (UFT QRP Contest) | UFT (Union Française des Télégraphistes) | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.uft.net/activites-et-concours/concours-qrp-uft/) | verificate, regolamento completo | `UFT-QRP` | `UFTQRP.json` |
+| Concurso EA-QRP CW | EA-QRP Club | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.eaqrp.com/index.php/2-uncategorised/312-concurso-eaqrp-cw-2026) | da verificare, regolamento completo | `EA-QRP` | `EAQRP.json` |
+| Contest ARI 40/80 | ARI | 80/40 m | CW/SSB/RTTY | [regolamento 2026](https://contest.ari.it/hf_web/rules/contest_40-80_2026.pdf) | verificate, regolamento completo | `ARI-40-80` | `ARI4080.json` |
+| Contest delle Sezioni ARI HF | ARI | 160/80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2026](https://contest.ari.it/hf_web/index_hf.php) | verificate, regolamento completo | `ARI-SEZ` | `ARISEZHF.json` |
+| Contest INORC (Biagio Venanzoni IK0PRH memorial) | I.N.O.R.C. - Italian Naval Old Rhythmers Club | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.inorc.it/wp/2026/10/20/6087/) | verificate, regolamento completo | ADIF (`INORC`) | `INORC.json` |
+| CQ WPX CW | CQ | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.cqwpx.com/rules.htm) | verificate, regolamento completo | `CQ-WPX-CW` | `CQWPXCW.json` |
+| CQ WPX RTTY | CQ | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.cqwpxrtty.com/rules.htm) | verificate, regolamento completo | `CQ-WPX-RTTY` | `CQWPXRTTY.json` |
+| CQ WPX SSB | CQ | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://www.cqwpx.com/rules.htm) | verificate, regolamento completo | `CQ-WPX-SSB` | `CQWPXSSB.json` |
+| CQ WW 160-Meter CW | CQ / WWROF | 160 m | CW | [regolamento 2026](https://cq160.com/rules.htm) | verificate, regolamento completo | `CQ-160-CW` | `CQ160CW.json` |
+| CQ WW 160-Meter SSB | CQ / WWROF | 160 m | SSB | [regolamento 2026](https://cq160.com/rules.htm) | verificate, regolamento completo | `CQ-160-SSB` | `CQ160SSB.json` |
+| CQ WW DX CW | CQ | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.cqww.com/rules.htm) | verificate, regolamento completo | `CQ-WW-CW` | `CQWWCW.json` |
+| CQ WW DX SSB | CQ | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://www.cqww.com/rules.htm) | verificate, regolamento completo | `CQ-WW-SSB` | `CQWWSSB.json` |
+| CQ WW RTTY DX | CQ | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.cqwwrtty.com/rules.htm) | verificate, regolamento completo | `CQ-WW-RTTY` | `CQWWRTTY.json` |
+| CQ-M International DX Contest (Миру-Мир) | SRR | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://srr.ru/wp-content/uploads/2026/05/Reglament_MS_KV_CQ-M_2026.pdf) | da verificare, regolamento completo | `CQ-M` | `CQM.json` |
+| CQMM DX Contest (CQ Manchester Mineira) | CWJF Group | 80/40/20/15/10 m | CW | [regolamento 2027](http://www.cqmmdx.com) | verificate, regolamento completo | `CQMMDX` | `CQMMDX.json` |
+| CVA DX Contest CW (Concurso Verde e Amarelo) | CRAEC (Clube de Radioamadores da Escola de Comunicações dell'Esercito brasiliano) con contestBR | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://cvadx.org/regulamento/) | verificate, regolamento completo | `CVA-DX-CW` | `CVADXCW.json` |
+| CVA DX Contest SSB (Concurso Verde e Amarelo) | CRAEC (Clube de Radioamadores da Escola de Comunicações dell'Esercito brasiliano) con contestBR | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://cvadx.org/regulamento/) | verificate, regolamento completo | `CVA-DX-SSB` | `CVADXSSB.json` |
+| CWops CW Open | CWops - The CW Operators' Club | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://cwops.org/cwops-tests/cw-open/) | verificate (dettagli nelle note), regolamento completo | `CW-OPEN` | `CWOPEN.json` |
+| CWops Test (CWT) | CWops - The CW Operators' Club | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://cwops.org/cwops-tests/) | verificate (dettagli nelle note), regolamento completo | `CW-OPS` | `CWT.json` |
+| DARC 10-Meter Contest | DARC (Deutscher Amateur-Radio-Club) | 10 m | CW/SSB | [regolamento 2023](https://www.darc.de/der-club/referate/conteste/darc-10m-contest/regeln/) | da verificare, regolamento completo | `DARC-10` | `DARC10.json` |
+| DARC CW Ausbildungscontest | DARC (Deutscher Amateur-Radio-Club) | 80 m | CW | [regolamento 2026](https://www.darc.de/der-club/referate/conteste/cwa/darc-cwa-ausschreibung/) | da verificare, regolamento completo | `AUSBILDUNG` | `DARCCWA.json` |
+| DARC Ostercontest (Easter Contest) | DARC (Deutscher Amateur-Radio-Club) | 80/40 m | CW/SSB | [regolamento 2026](https://www.darc.de/der-club/referate/conteste/ostercontest/regeln/) | da verificare, regolamento completo | `EASTER` | `DARCEASTER.json` |
+| DARC Weihnachtswettbewerb (XMAS Contest) | DARC (Deutscher Amateur-Radio-Club) | 80/40 m | CW/SSB | [regolamento 2026](https://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/rules/) | da verificare, regolamento completo | `DARC-XMAS` | `DARCXMAS.json` |
+| Delaware QSO Party (DEQP) | First State Amateur Radio Club (FSARC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2024](https://fsarc.org/qsoparty/rules-2024.html) | verificate (dettagli nelle note), regolamento completo | `DE-QSO-PARTY` | `QP_DE.json` |
+| Deutscher Telegrafie Contest (DTC) | AGCW-DL con HSC | 80/40 m | CW | [regolamento 2027](https://www.agcw.de/contest/dtc/) | da verificare, regolamento completo | `DTC` | `DTC.json` |
+| DIG QSO Party HF CW | DIG (Diplom-Interessen-Gruppe) | 80/40/20/15/10 m | CW | [regolamento 2026](https://diplom-interessen-gruppe.info/wp-content/uploads/2026/11/DIG_QSO_Party_English.pdf) | da verificare, regolamento completo | `DIG-CW` | `DIGCW.json` |
+| DIG QSO Party HF SSB | DIG (Diplom-Interessen-Gruppe) | 80/40/20/15/10 m | SSB | [regolamento 2026](https://diplom-interessen-gruppe.info/wp-content/uploads/2026/11/DIG_QSO_Party_English.pdf) | da verificare, regolamento completo | `DIG-SSB` | `DIGSSB.json` |
+| Dutch PACC Contest | VERON (Vereniging voor Experimenteel Radio Onderzoek in Nederland) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2025](https://veron.nl/wp-content/uploads/2025/12/PACC_2026_rules_eng.pdf) | verificate, regolamento completo | `PACC` | `PACC.json` |
+| Dutch PACCdigi Contest (RTTY e FT4/FT8) | VERON | 160/80/40/20/15/10 m | RTTY/FT8/FT4 | [regolamento 2026](https://veron.nl/vereniging/commissies-en-werkgroepen/traffic-bureau/hf-contesten/paccdigi-rules/) | da verificare, regolamento completo | `PACCDIGI` | `PACCDIGI.json` |
+| EA PSK63 | URE | 80/40/20/15/10 m | PSK | [regolamento 2026](https://concursos.ure.es/en/eapsk63/bases/) | verificate, regolamento completo | `EA-PSK` | `EAPSK63.json` |
+| EA RTTY | URE | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://concursos.ure.es/en/eartty/bases/) | verificate, regolamento completo | `EARTTY` | `EARTTY.json` |
+| ES Open HF Championship | ERAÜ (Eesti Raadioamatööride Ühing) | 80/40 m | CW/SSB | [regolamento 2026](https://www.erau.ee/images/LL/ES-Open_rules.pdf) | verificate, regolamento completo | `ES-OPEN` | `ESOPEN.json` |
+| EU DX Contest (European Union DX Contest) | EUDXCC | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2027](https://www.eudx-contest.com/rules/) | verificate, regolamento completo | `EUDXC` | `EUDX.json` |
+| EU PSK DX Contest | European PSK Club (EPC) | 80/40/20/15/10 m | PSK | [regolamento 2025](https://eupsk.club/eupskdx/eupskdxrules.pdf) | verificate, regolamento completo | `EU-PSK-DX` | `EUPSKDX.json` |
+| EUCW 160m Contest (concours EUCW-UFT ON5ME) | UFT per l'EUCW (European CW Association) | 160 m | CW | [regolamento 2027](https://www.uft.net/activites-et-concours/concours-eucw-uft-on5me/) | verificate, regolamento completo | `EUCW-160M` | `EUCW160.json` |
+| European HF Championship | SRJ | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf) | da verificare, regolamento completo | `EUHFC` | `EUHFC.json` |
+| Florida QSO Party | Florida Contest Group | 40/20/15/10 m | CW/SSB | [regolamento 2026](https://floridaqsoparty.org/rules/) | verificate (dettagli nelle note), regolamento completo | `FL-QSO-PARTY` | `QP_FL.json` |
+| Flying Pigs QRP Run for the Bacon | Flying Pigs QRP Club International | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://qrpcontest.com/pigrun/) | verificate, regolamento completo | ADIF (`RUN-FOR-THE-BACON`) | `PIGRUN.json` |
+| Four States QRP Group Second Sunday Sprint | Four States QRP Group (4SQRP) | 160/80/40/20/15/10 m | CW/SSB/DIGI | [regolamento 2026](https://www.4sqrp.com/SSS/sss_rules_revised_02_2026.pdf) | verificate, regolamento completo | ADIF (`4SQRP-SSS`) | `4SQRPSSS.json` |
+| GACW WWSA CW DX Contest (World Wide South America) | GACW – Grupo Argentino de CW | 80/40/20/15/10 m | CW | [regolamento 2024](https://gacw.ar/wp-content/uploads/2024/02/WWSA_Reglas_Ingles.pdf) | verificate, regolamento completo | `WWSA` | `GACWWWSA.json` |
+| Georgia QSO Party (GQP) | Southeastern Contest Club (SECC) e Southeast DX Club (SEDXC) | 160/80/40/20/15/10 m, 50 MHz | CW/SSB | [regolamento 2026](https://gaqsoparty.com/georgia-qso-party-rules/) | verificate (dettagli nelle note), regolamento completo | `GA-QSO-PARTY` | `QP_GA.json` |
+| HA-DX Contest (Hungarian DX Contest) | MRASZ (Magyar Rádióamatőr Szövetség) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2027](https://ha-dx.com/en/contest-rules) | verificate, regolamento completo | `HA-DX` | `HADX.json` |
+| HA3NS Sprint CW Memorial (HACWG) | HACWG (Hungarian CW Group) / MRASZ | 80/40 m | CW | [regolamento 2026](https://mrasz.hu/magyar-radioamator-szovetseg/hirek-tartalomjegyzeke/12-verseny-hirek/787-ha3ns-sprint-cw-emlekverseny-2026) | da verificare, regolamento completo | `HA3NS` | `HA3NS.json` |
+| Hawai'i QSO Party (HQP) | Hawaii QSO Party | 160/80/40/20/15/10 m | CW/SSB/RTTY/FT8/FT4 | [regolamento 2026](https://www.hawaiiqsoparty.org/rules-page/) | verificate (dettagli nelle note), regolamento completo | `HI-QSO-PARTY` | `QP_HI.json` |
+| Helvetia Contest (H26) | USKA (Union Schweizerischer Kurzwellen-Amateure) | 160/80/40/20/15/10 m | CW/SSB/RTTY/PSK | [regolamento 2021](https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/KW_Contest_Reglement_2021_01_30_DE.pdf) | da verificare, regolamento completo | `HELVETIA` | `HELVETIA.json` |
+| HSC CW Contest | HSC (High Speed Club) | 80/40/20/15/10 m | CW | [regolamento 2027](https://hsc.lima-city.de/en/contests.html) | da verificare, regolamento completo | `HSC` | `HSC.json` |
+| Hungarian Straight Key Contest (HSKC) | HA8KW, HA8ZE, HA2NA (hskc.ha8kux.com) | 80 m | CW | [regolamento 2026](https://hskc.ha8kux.com/en/contest-rules) | verificate, regolamento completo | `HSKC` | `HSKC.json` |
+| IARU HF World Championship | ARRL/IARU | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://contests.arrl.org/ContestRules/IARU-HF-Rules.pdf) | verificate, regolamento completo | `IARU-HF` | `IARUHF.json` |
+| IARU Region 1 Field Day CW (regole DARC) | DARC / IARU Regione 1 | 160/80/40/20/15/10 m | CW | [regolamento 2027](https://www.darc.de/der-club/referate/conteste/iaru-region-1-fieldday/rules/) | verificate, regolamento completo | `IARU-FD-R1-DARC-CW` | `IARUFDCW.json` |
+| IARU Region 1 Field Day SSB (regole DARC) | DARC / IARU Regione 1 | 160/80/40/20/15/10 m | SSB | [regolamento 2027](https://www.darc.de/der-club/referate/conteste/iaru-region-1-fieldday/rules/) | da verificare, regolamento completo | `IARU-FD-R1-DARC-SSB` | `IARUFDSSB.json` |
+| Idaho QSO Party (IDQP) | Idaho QSO Party | 160/80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2026](https://www.idahoqsoparty.org/rules.htm) | verificate (dettagli nelle note), regolamento completo | `ID-QSO-PARTY` | `QP_ID.json` |
+| IG-RY World Wide RTTY Contest | IG-RY (Interest Group RTTY) | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://www.ig-ry.de/ig-ry-ww-contest) | da verificare, regolamento completo | `IG-WW-RY` | `IGRYRTTY.json` |
+| Illinois QSO Party (ILQP) | Western Illinois Amateur Radio Club (WIARC) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY | [regolamento 2026](https://w9awe.org/ilqp/) | verificate (dettagli nelle note), regolamento completo | `IL-QSO-PARTY` | `QP_IL.json` |
+| Indiana QSO Party (INQP) | Hoosier DX and Contest Club (HDXCC) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](http://www.hdxcc.org/inqp/rules.html) | verificate (dettagli nelle note), regolamento completo | `IN-QSO-PARTY` | `QP_IN.json` |
+| International FT Challenge | rttycontesting.com (W0YK, AA5AU) | 80/40/20/15/10 m | FT4/FT8 | [regolamento 2026](https://www.rttycontesting.com/ft-challenge/rules/) | verificate, regolamento completo | `FT-CHALLENGE` | `FTCHALLENGE.json` |
+| International Naval Contest (INC) | Club navali a rotazione (2025: ARMI) | 80/40/20/15/10 m | CW/SSB | [regolamento 2025](https://www.marinefreunde.com/eng/inc.html) | verificate, regolamento completo | `INC` | `INC.json` |
+| Iowa QSO Party (IAQP) | Story County Amateur Radio Club (W0YL) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://w0yl.com/IAQP) | verificate (dettagli nelle note), regolamento completo | `IAQP` | `QP_IA.json` |
+| JARL New Year QSO Party | JARL | 160/80/40/30/20/17/15/12/10 m, 50/144/432 MHz, 1,3/2,3/5,7/10 GHz | CW/SSB/FM/AM/RTTY/PSK | [regolamento 2027](https://www.jarl.org/English/4_Library/A-4-3_Contests/qsoparty_rule_eng.html) | da verificare, regolamento completo | `JARL-NYP` | `JARLNYP.json` |
+| JARL World Wide RTTY Contest | JARL | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.jarl.org/English/4_Library/A-4-3_Contests/rtty_rules_en.html) | verificate, regolamento completo | `JARL-WW-RTTY` | `JARLRTTY.json` |
+| JIDX CW (Japan International DX) | JIDX Contest Committee | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://jidx.org/jidxrule-e.html) | verificate, regolamento completo | `JIDX-CW` | `JIDXCW.json` |
+| JIDX Phone (Japan International DX) | JIDX Contest Committee | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://jidx.org/jidxrule-e.html) | verificate, regolamento completo | `JIDX-PH` | `JIDXSSB.json` |
+| K1USN Slow Speed Open (SST Open) | K1USN Radio Club | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.k1usn.com/sso_rules.html) | verificate, regolamento completo | ADIF (`K1USN-SSO`) | `K1USNSSO.json` |
+| K1USN Slow Speed Test (SST) | K1USN Radio Club | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.k1usn.com/sst_rules.html) | verificate, regolamento completo | ADIF (`K1USN-SST`) | `K1USNSST.json` |
+| Kansas QSO Party (KSQP) | Kansas QSO Party (Santa Fe Trail ARC e sponsor) | 80/40/20/15/10 m, 50 MHz | CW/SSB/RTTY | [regolamento 2026](https://ksqsoparty.org/rules/KSQPRules2026.pdf) | verificate (dettagli nelle note), regolamento completo | `KS-QSO-PARTY` | `QP_KS.json` |
+| KCJ Contest (Keymen's Club of Japan) | Keymen's Club of Japan (KCJ) | 160/80/40/20/15/10 m, 50 MHz | CW | [regolamento 2026](https://kcj-cw.com/contest/rule/2026_47_kcj_dx_t.pdf) | verificate, regolamento completo | `KCJ` | `KCJ.json` |
+| KCJ Top Band Contest | Keymen's Club of Japan (KCJ) | 160 m | CW | [regolamento 2027](https://kcj-cw.com/contest/rule/2027_43_top_dx_t.pdf) | verificate, regolamento completo | `KCJ-TOPBAND` | `KCJTOP.json` |
+| Kentucky QSO Party (KYQP) | Kentucky Contest Group | 80/40/20/15/10 m, 50/144 MHz | CW/SSB | [regolamento 2027](https://kyqsoparty.org/rules/) | verificate (dettagli nelle note), regolamento completo | `KY-QSO-PARTY` | `QP_KY.json` |
+| LABRE DX Contest | LABRE (Liga de Amadores Brasileiros de Rádio Emissão) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.labre.org.br/contest/wp-content/uploads/2026/07/Regulamento-Contest-LABRE-DX-2026-Ingles-v3.pdf) | verificate, regolamento completo | `LABRE-DX` | `LABREDX.json` |
+| Louisiana QSO Party (LAQP) | Louisiana Contest Club | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY | [regolamento 2025](https://laqp.louisianacontestclub.org/laqso-rules-htm/) | verificate (dettagli nelle note), regolamento completo | `LA-QSO-PARTY` | `QP_LA.json` |
+| LZ DX Contest | BFRA (Българска федерация на радиолюбителите) | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://bfra.bg/event/573) | verificate, regolamento completo | `LZ-DX` | `LZDX.json` |
+| Maine QSO Party (MEQP) | Wireless Society of Southern Maine (WS1SM) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](http://www.ws1sm.com/MEQP.html) | verificate (dettagli nelle note), regolamento completo | `ME-QSO-PARTY` | `QP_ME.json` |
+| Makrothen RTTY Contest | Pizza Lovers 259 (PL259) | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://www.pl259.org/makrothen/makrothen-rules/) | verificate, regolamento completo | `MAKROTHEN-RTTY` | `MAKROTHEN.json` |
+| Marconi Club ARI Loano QSO Party Day | Marconi Club A.R.I. Loano | 80/40/20 m | CW | [regolamento 2027](https://www.marconiclub.it/it/contest/qso-party-day/rules-qso-party-day) | da verificare, regolamento completo | `MCD-QSO-PARTY` | `MCQPD.json` |
+| Marconi Club ARI Loano Slow CW QSO Party | Marconi Club A.R.I. Loano | 80/40/20 m | CW | [regolamento 2027](https://www.marconiclub.it/it/contest/slow-cw-qso-party/rules-slow-cw-qso-party) | da verificare, regolamento completo | `MC-SLOW-CW` | `MCSLOWCW.json` |
+| Marconi Memorial Contest HF CW | ARI Fano | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.arifano.it/contest_marconi.html) | da verificare, regolamento completo | `MMC` | `MARCONIHF.json` |
+| Maryland-DC QSO Party (MDC QSO Party) | Anne Arundel Radio Club (AARC, W3VPR) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://w3vpr.org/wp/wp-content/uploads/2026/05/MDCQSOPartyRules_Revised_8-06-24_ras_v5.pdf) | verificate (dettagli nelle note), regolamento completo | `MD-QSO-PARTY` | `QP_MD.json` |
+| Michigan QRP Club Labor Day CW Sprint | Michigan QRP Club | 160/80/40/20/15/10 m, 50 MHz | CW | [regolamento 2026](https://miqrp.squarespace.com/contest) | verificate, regolamento completo | `MI-QRP-LABOR-DAY` | `MIQRPLABORDAY.json` |
+| Michigan QSO Party (MiQP) | Mad River Radio Club | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://miqp.org/index.php/rules/) | verificate (dettagli nelle note), regolamento completo | `MI-QSO-PARTY` | `QP_MI.json` |
+| MIE 33 Contest (オール三重33コンテスト) | JARL Mie Prefecture Branch (JARL三重県支部) | 160/80/40/20/15/10 m, 50/144/432 MHz, 1,3/2,3/5,7/10 GHz | CW/SSB/FM/AM | [regolamento 2026](https://www.ztv.ne.jp/isoda/33/annual/49/49rule.pdf) | verificate, regolamento completo | `MIE33` | `MIE33.json` |
+| Minnesota QSO Party (MNQP) | Minnesota Wireless Association (W0AA) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2024](https://www.w0aa.org/wp-content/docs/mnqp/MNQP_Contest_Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `MN-QSO-PARTY` | `QP_MN.json` |
+| Mississippi QSO Party (MSQP) | Vicksburg Amateur Radio Club (ARRL Mississippi Section) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2025](https://arrlmiss.org/wp-content/uploads/2025/12/2026-MS-QSO-PARTY-RULES-FINAL.pdf) | verificate (dettagli nelle note), regolamento completo | `MS-QSO-PARTY` | `QP_MS.json` |
+| Missouri QSO Party (MOQP) | BEARS-St. Louis (Boeing Employees ARS) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://www.w0ma.org/mo_qso_party/results/thisyear/moqp-2026-rules-final.pdf) | verificate (dettagli nelle note), regolamento completo | `MO-QSO-PARTY` | `QP_MO.json` |
+| México RTTY International Contest | FMRE | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://rtty.fmre.mx/reglas/Rules_FMRE_RTTY_2026.pdf) | verificate, regolamento completo | `XE-RTTY` | `MEXICORTTY.json` |
+| NCCC Sprint (NS) CW | NCCC - Northern California Contest Club | 160/80/40/20/15 m | CW | [regolamento 2026](https://ncccsprint.com/rules.html) | da verificare, regolamento completo | `NCCC-SPRINT-CW` | `NCCCSPRINT.json` |
+| New England QSO Party (NEQP) | New England QSO Party | 80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2026](https://neqp.org/rules/) | verificate (dettagli nelle note), regolamento completo | `NEQP` | `QP_NE.json` |
+| New Hampshire QSO Party (NHQP) | W1WQM (Wireless Society of Southern Maine / NH QSO Party) | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://w1wqm.org/wp-content/uploads/2026/08/NHQP_Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `NH-QSO-PARTY` | `QP_NH.json` |
+| New Mexico QSO Party (NMQP) | New Mexico QSO Party (club ospite 2027: High Desert ARC of New Mexico) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY | [regolamento 2026](https://www.newmexicoqsoparty.org/wp/details/rules/) | verificate (dettagli nelle note), regolamento completo | `NM-QSO-PARTY` | `QP_NM.json` |
+| New York QSO Party (NYQP) | New York QSO Party | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://nyqp.org/wordpress/wp-content/uploads/2026/09/2026-New-York-QSO-Party-Rules-v1.1-2026-09-25.pdf) | verificate (dettagli nelle note), regolamento completo | `NY-QSO-PARTY` | `QP_NY.json` |
+| NJQRP Skeeter Hunt | NJQRP Club | 80/40/20/15/10 m | CW/SSB | [regolamento 2025](https://www.qsl.net/w2lj/) | da verificare, regolamento completo | ADIF (`NJQRP-SKEETER-HUNT`) | `SKEETERHUNT.json` |
+| North American QSO Party CW | NCJ - National Contest Journal (ARRL) | 160/80/40/20/15/10 m | CW | [regolamento 2027](https://ncjweb.com/NAQP-Rules.pdf) | verificate, regolamento completo | `NAQP-CW` | `NAQPCW.json` |
+| North American QSO Party RTTY | NCJ - National Contest Journal (ARRL) | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://ncjweb.com/NAQP-Rules.pdf) | verificate, regolamento completo | `NAQP-RTTY` | `NAQPRTTY.json` |
+| North American QSO Party SSB | NCJ - National Contest Journal (ARRL) | 160/80/40/20/15/10 m | SSB | [regolamento 2027](https://ncjweb.com/NAQP-Rules.pdf) | verificate, regolamento completo | `NAQP-SSB` | `NAQPSSB.json` |
+| North American Sprint CW | NCJ - National Contest Journal (ARRL) | 80/40/20 m | CW | [regolamento 2027](https://ncjweb.com/Sprint-Rules.pdf) | verificate, regolamento completo | `NA-SPRINT-CW` | `NASPRINTCW.json` |
+| North American Sprint RTTY | NCJ - National Contest Journal (ARRL) | 80/40/20 m | RTTY | [regolamento 2027](https://ncjweb.com/Sprint-Rules.pdf) | verificate, regolamento completo | `NA-SPRINT-RTTY` | `NASPRINTRTTY.json` |
+| North American SSB Sprint | North American SSB Sprint (ssbsprint.com) | 80/40/20 m | SSB | [regolamento 2027](https://ssbsprint.com/rules/) | da verificare, regolamento completo | `NA-SPRINT-SSB` | `NASPRINTSSB.json` |
+| North Carolina QSO Party (NCQP) | North Carolina QSO Party Committee (RARS) | 80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY | [regolamento 2027](https://ncqsoparty.org/rules/) | verificate (dettagli nelle note), regolamento completo | `NC-QSO-PARTY` | `QP_NC.json` |
+| NRAU-Baltic Contest CW | NRAU e associazioni baltiche (2027: ERAU, Estonia) | 80/40 m | CW | [regolamento 2027](https://www.nraubaltic.eu/rules) | da verificare, regolamento completo | `NRAU-CW` | `NRAUBALTICCW.json` |
+| NRAU-Baltic Contest SSB | NRAU e associazioni baltiche (2027: ERAU, Estonia) | 80/40 m | SSB | [regolamento 2027](https://www.nraubaltic.eu/rules) | da verificare, regolamento completo | `NRAU-SSB` | `NRAUBALTICSSB.json` |
+| NSARA Contest (Nova Scotia) | NSARA - Nova Scotia Amateur Radio Association | 80 m | SSB/CW/DIGI | [regolamento 2026](https://qsl.net/n/nsara/nsara-contest-rules/) | verificate, regolamento completo | `NSARA` | `NSARA.json` |
+| NTC QSO Party | NTC - Nederlandse Telegrafie Club | 80/40/20 m | CW | [regolamento 2026](https://pi4ntc.nl/ntcqp/) | verificate, regolamento completo | `NTC-QP` | `NTCQP.json` |
+| NZART Memorial Contest | NZART | 80 m | CW/SSB | [regolamento 2026](https://nzart.org.nz/activities/contests/memorial-contest/) | verificate, regolamento completo | `NZART-MEMORIAL` | `NZARTMEM.json` |
+| NZART Sangster Shield (QRP CW) | NZART | 80 m | CW | [regolamento 2026](https://www.nzart.org.nz/activities/contests/sangster-shield) | verificate, regolamento completo | `SANGSTER-SHIELD` | `SANGSTER.json` |
+| Oceania DX CW | Oceania DX Contest Committee (WIA/NZART) | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.oceaniadxcontest.com/wp-content/uploads/2026/07/ocdx26-rules-0.pdf) | verificate, regolamento completo | `OCEANIA-DX-CW` | `OCDXCW.json` |
+| Oceania DX Phone | Oceania DX Contest Committee (WIA/NZART) | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://www.oceaniadxcontest.com/wp-content/uploads/2026/07/ocdx26-rules-0.pdf) | verificate, regolamento completo | `OCEANIA-DX-SSB` | `OCDXSSB.json` |
+| Ohio QSO Party (OhQP) | Mad River Radio Club | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.ohqp.org/index.php/rules/) | verificate (dettagli nelle note), regolamento completo | `OH-QSO-PARTY` | `QP_OH.json` |
+| OK DX RTTY Contest | ČRK (Český radioklub) | 80/40/20/15/10 m | RTTY | [regolamento 2026](http://okrtty.crk.cz/index.php?page=english) | verificate, regolamento completo | `OK-DX-RTTY` | `OKDXRTTY.json` |
+| OK/OM DX Contest CW | CRK | 160/80/40/20/15/10 m | CW | [regolamento 2026](http://okomdx.crk.cz/index.php?page=CW-rules-english) | verificate, regolamento completo | `OK-OM-DX` | `OKOMDXCW.json` |
+| OK/OM DX Contest SSB | CRK | 160/80/40/20/15/10 m | SSB | [regolamento 2026](http://okomdx.crk.cz/index.php?page=SSB-rules-english) | verificate, regolamento completo | `OK-OM-DX` | `OKOMDXSSB.json` |
+| Oklahoma QSO Party (OKQP) | Oklahoma QSO Party (K5CM) | 80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY | [regolamento 2026](http://www.k5cm.com/okqp2026rules.pdf) | verificate (dettagli nelle note), regolamento completo | `OK-QSO-PARTY` | `QP_OK.json` |
+| Ontario QSO Party (OQP) | Contest Club Ontario (CCO) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB | [regolamento 2026](https://va3cco.com/oqp/rules.htm) | verificate (dettagli nelle note), regolamento completo | `ON-QSO-PARTY` | `QP_ON.json` |
+| Open Ukraine RTTY Championship | UARL (manager UT1HT) | 160/80 m | RTTY | [regolamento 2001](https://www.qsl.net/ru3rq/rules/urrtty.htm) | da verificare, regolamento completo | `OPEN-UKR-RTTY` | `OPENUKRRTTY.json` |
+| Pennsylvania QSO Party | PA QSO Party Association | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB | [regolamento 2026](https://www.paqso.org/files/PAQSO_Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `PA-QSO-PARTY` | `QP_PA.json` |
+| PODXS 070 Club 160m Great Pumpkin Sprint | PODXS Ø7Ø Club (PSK31) | 160 m | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/160m-great-pumpkin-sprint) | verificate, regolamento completo | ADIF (`PODXS070-160`) | `PODXS160.json` |
+| PODXS 070 Club 40m Firecracker Sprint | PODXS Ø7Ø Club (PSK31) | 40 m | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/40m-firecracker-sprint) | verificate, regolamento completo | ADIF (`PODXS070-40`) | `PODXS40.json` |
+| PODXS 070 Club Jay Hudak Memorial 80m Sprint | PODXS Ø7Ø Club (PSK31) | 80 m | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/jay-hudak-memorial-80m-sprint) | verificate, regolamento completo | ADIF (`PODXS070-80`) | `PODXS80.json` |
+| PODXS 070 Club PSKFest | PODXS Ø7Ø Club (PSK31) | 80/40/20/15/10 m | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/pskfest) | verificate, regolamento completo | ADIF (`PODXS070-PSKFEST`) | `PODXSPSKFEST.json` |
+| PODXS 070 Club St. Patrick's Day Contest | PODXS Ø7Ø Club (PSK31) | 160/80/40/20/15/10 m, 50 MHz | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/saint-patrick-s-day-contest) | verificate, regolamento completo | ADIF (`PODXS070-STPAT`) | `PODXSSTPAT.json` |
+| PODXS 070 Club Three Day Weekend Contest | PODXS Ø7Ø Club (PSK31) | 160/80/40/20/15/10 m, 50 MHz | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/three-day-weekend) | verificate, regolamento completo | ADIF (`PODXS070-TDW`) | `PODXSTDW.json` |
+| PODXS 070 Club Triple Play Low Band Sprint | PODXS Ø7Ø Club (PSK31) | 160/80/40 m | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/triple-play-low-band-sprint) | verificate, regolamento completo | ADIF (`PODXS070-TRIPLE`) | `PODXSTRIPLE.json` |
+| PODXS 070 Club Valentine Sprint | PODXS Ø7Ø Club (PSK31) | 160/80/40 m | PSK | [regolamento 2026](http://www.podxs070.com/o7o-club-sponsored-contests/valentine-sprint) | verificate, regolamento completo | ADIF (`PODXS070-VALENTINE`) | `PODXSVALENTINE.json` |
+| Portugal Day Contest | REP (Rede dos Emissores Portugueses) | 80/40/20/15/10 m | CW/SSB | [regolamento 2023](https://portugaldaycontest.rep.pt/rules_regras/Portugal_Day_Contest_EN.pdf) | da verificare, regolamento completo | `PORTUGAL-DAY` | `PORTUGALDAY.json` |
+| PRO CW Contest (PCC) | PRO RADIO CONTEST CLUB (YO2RR) | 80/40/20/15/10 m | CW | [regolamento 2027](https://proradiocontestclub.com/PCC%20Rules.html) | da verificare, regolamento completo | `PCC` | `PROCW.json` |
+| PRO DIGI Contest (PDC) | PRO RADIO CONTEST CLUB (YO2RR) | 80/40/20/15/10 m | RTTY/PSK/FT4 | [regolamento 2027](https://proradiocontestclub.com/PDC%20Rules.html) | da verificare, regolamento completo | `PDC` | `PRODIGI.json` |
+| QRP ARCI Fall QSO Party | QRP ARCI (QRP Amateur Radio Club International) | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://qrparci.org/contest/fall-qso-party) | verificate, regolamento completo | ADIF (`QRPARCI-FALL`) | `QRPARCIFALL.json` |
+| QRP ARCI Holiday Spirits Homebrew Sprint | QRP ARCI (QRP Amateur Radio Club International) | 160/80/40/20/15/10 m | CW | [regolamento 2025](https://qrparci.org/holiday-homebrew-sprint/) | verificate, regolamento completo | ADIF (`QRPARCI-HOLIDAYHB`) | `QRPARCIHOLIDAYHB.json` |
+| QRP ARCI Hoot Owl Shootout Sprint | QRP ARCI (QRP Amateur Radio Club International) | 160/80/40/20/15/10 m | CW | [regolamento 2025](https://qrparci.org/contest/hoot-owl-sprint) | verificate, regolamento completo | ADIF (`QRPARCI-HOOTOWL`) | `QRPARCIHOOTOWL.json` |
+| QRP ARCI Spring QSO Party | QRP ARCI (QRP Amateur Radio Club International) | 160/80/40/20/15/10 m | CW | [regolamento 2025](https://qrparci.org/contest/spring-qso-party) | verificate, regolamento completo | ADIF (`QRPARCI-SPRING`) | `QRPARCISPRING.json` |
+| QRP ARCI Summer Homebrew Sprint | QRP ARCI (QRP Amateur Radio Club International) | 160/80/40/20/15/10 m | CW | [regolamento 2025](https://qrparci.org/contest/summer-homebrew-sprint/) | verificate, regolamento completo | ADIF (`QRPARCI-SUMMERHB`) | `QRPARCISUMMERHB.json` |
+| QRP ARCI Top Band Sprint | QRP ARCI (QRP Amateur Radio Club International) | 160 m | CW/SSB | [regolamento 2025](https://qrparci.org/topbandsprint/) | verificate, regolamento completo | ADIF (`QRPARCI-TOPBAND`) | `QRPARCITOPBAND.json` |
+| Québec QSO Party (QCQP) | Club Radio Amateur de l'Outaouais (CRAO) | 80/40/20/15/10 m, 50/144 MHz | CW/SSB | [regolamento 2026](https://quebecqsoparty.org/rules-quebec-qso-party/) | verificate (dettagli nelle note), regolamento completo | `QC-QSO-PARTY` | `QP_QC.json` |
+| RAC Canada Day Contest | RAC - Radio Amateurs of Canada | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB | [regolamento 2026](https://www.rac.ca/mivahih/2026/06/RAC_CanadaDayContestRules_2026.pdf) | verificate, regolamento completo | `CANADA-DAY` | `RACCANADADAY.json` |
+| RAC Canada Winter Contest | RAC - Radio Amateurs of Canada | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB | [regolamento 2026](https://www.rac.ca/mivahih/2026/10/RAC_CanadaWinterContestRules_2026.pdf) | verificate, regolamento completo | `CANADA-WINTER` | `RACWINTER.json` |
+| RAEM Contest (Memoriale E.T. Krenkel) | SRR | 80/40/20/15/10 m | CW | [regolamento 2026](https://raem.srr.ru/rules/) | verificate, regolamento completo | `RAEM` | `RAEM.json` |
+| RDA Contest (Russian Districts Award) | Tambov Award Group (RA3R, R1CF, R3DFE) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2025](https://rdaward.org/rdac1.htm) | verificate, regolamento completo | `RDAC` | `RDAC.json` |
+| REF 160 mètres (Trophée F8EX) | REF (Réseau des Émetteurs Français) | 160 m | CW | [regolamento 2026](https://concours.r-e-f.org/reglements/actuels/reg_ref160_fr_20260421.pdf) | da verificare, regolamento completo | `REF-160` | `REF160.json` |
+| RSGB 1.8 MHz AFS (Club Calls) | RSGB | 160 m | SSB/CW | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rclubcalls.shtml) | verificate, regolamento completo | `RSGB-CLUB-CALLS` | `RSGBCLUBCALLS.json` |
+| RSGB 1.8 MHz Contest | RSGB | 160 m | CW/SSB | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/r160m.shtml) | verificate, regolamento completo | `RSGB-160` | `RSGB160.json` |
+| RSGB 80m Autumn Series (CW/SSB/Data) | RSGB | 80 m | CW/SSB/RTTY/PSK | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rautumn.shtml) | verificate, regolamento completo | `RSGB-80M-AUT` | `RSGB80AUT.json` |
+| RSGB 80m Club Championship (CW/SSB/Data) | RSGB | 80 m | CW/SSB/RTTY/PSK | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/r80mcc.shtml) | verificate, regolamento completo | `RSGB-80M-CC` | `RSGB80CC.json` |
+| RSGB AFS 80m-40m CW | RSGB | 80/40 m | CW | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rafs.shtml) | verificate, regolamento completo | `RSGB-AFS-CW` | `RSGBAFSCW.json` |
+| RSGB AFS 80m-40m Datamodes | RSGB | 80/40 m | RTTY/PSK | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rafs.shtml) | verificate (dettagli nelle note), regolamento completo | `RSGB-AFS-DATA` | `RSGBAFSDATA.json` |
+| RSGB AFS 80m-40m SSB | RSGB | 80/40 m | SSB | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rafs.shtml) | verificate, regolamento completo | `RSGB-AFS-SSB` | `RSGBAFSSSB.json` |
+| RSGB Commonwealth Contest (BERU) | RSGB | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rcwc.shtml) | verificate, regolamento completo | `RSGB-COMMONWEALTH` | `RSGBCOMMONWEALTH.json` |
+| RSGB Eclipse 3.5 MHz CW Contest | RSGB | 80 m | CW | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/r_eclipse_cw.shtml) | verificate, regolamento completo | `RSGB-80M-CC` | `RSGBECLIPSECW.json` |
+| RSGB Eclipse FT8 Contest | RSGB | 40 m | FT8 | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/r_eclipse_ft8.shtml) | verificate, regolamento completo | `RSGB-FT4` | `RSGBECLIPSEFT8.json` |
+| RSGB FT4 Contest Series | RSGB | 80/40/20/15/10 m | FT4 | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/r80m_ft4.shtml) | verificate, regolamento completo | `RSGB-FT4` | `RSGBFT4.json` |
+| RSGB FT4 International Activity Day | RSGB | 160/80/40/20/15/10 m | FT4 | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rallband_ft4.shtml) | verificate (dettagli nelle note), regolamento completo | `RSGB-FT4` | `RSGBFT4IAD.json` |
+| RSGB International Low Power Contest | RSGB | 80/40/20 m | CW | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rqrp.shtml) | verificate, regolamento completo | `RSGB-LOW-POWER` | `RSGBLOWPOWER.json` |
+| RSGB IOTA Contest | RSGB | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/riota.shtml) | verificate, regolamento completo | `RSGB-IOTA` | `IOTA.json` |
+| RSGB National Field Day (CW) | RSGB | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rnfd.shtml) | verificate, regolamento completo | `RSGB-NFD` | `RSGBNFD.json` |
+| RSGB SSB Field Day | RSGB | 80/40/20/15/10 m | SSB | [regolamento 2026](https://www.rsgbcc.org/hf/rules/2026/rnfd.shtml) | verificate, regolamento completo | `RSGB-SSB-FD` | `RSGBSSBFD.json` |
+| Russian DX Contest | SRR | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2027](https://www.rdxc.org/rules_eng) | verificate, regolamento completo | `RDXC` | `RDXC.json` |
+| Russian WW Digital Contest | RDRC - Russian Digital Radio Club (РЦРК) | 160/80/40/20/15/10 m | RTTY/PSK | [regolamento 2026](https://www.rdrclub.ru/russian-ww-digital-contest/50-rus-ww-digi) | verificate, regolamento completo | `RUS-WW-DIGI` | `RUSWWDIGI.json` |
+| Russian WW MultiMode Contest | RDRC - Russian Digital Radio Club (РЦРК) | 160/80/40/20/15/10 m | CW/SSB/RTTY/PSK | [regolamento 2026](https://www.rdrclub.ru/russian-ww-multimode-contest/158-rus-ww-multimode) | verificate, regolamento completo | `RUS-WW-MM` | `RUSWWMM.json` |
+| Russian WW PSK Contest | RDRC - Russian Digital Radio Club (РЦРК) | 160/80/40/20/15/10 m | PSK | [regolamento 2027](https://www.rdrclub.ru/russian-ww-psk-contest/46-rus-ww-psk) | verificate, regolamento completo | `RUS-WW-PSK` | `RUSWWPSK.json` |
+| S.M. El Rey de España CW | URE | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://concursos.ure.es/en/s-m-el-rey-de-espana-cw/bases/) | verificate, regolamento completo | `EA-MAJESTAD-CW` | `KINGEACW.json` |
+| S.M. El Rey de España SSB | URE | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://concursos.ure.es/en/s-m-el-rey-de-espana-ssb/bases/) | verificate, regolamento completo | `EA-MAJESTAD-SSB` | `KINGEASSB.json` |
+| SA 10 Meter Contest (South America 10 m) | SA 10 metros Contest (comitato argentino) | 10 m | CW/SSB | [regolamento 2026](https://sa10m.com.ar/wp/rules/) | verificate, regolamento completo | `SA10M` | `SA10M.json` |
+| SARL 80 m QSO Party (80 m QSO Challenge) | SARL / ZS Link Group (zslinkgroup@gmail.com) | 80 m | SSB | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf) | verificate, regolamento completo | ADIF (`SARL-80M-QSO`) | `SARL80QSO.json` |
+| SARL HAMNET 40 m Simulated Emergency Contest | SARL / HAMNET (contest@peham.co.za) | 40 m | SSB | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf) | verificate, regolamento completo | ADIF (`SARL-HAMNET`) | `SARLHAMNET.json` |
+| SARL HF CW Contest | SARL – South African Radio League (Contest Working Group) | 80/40/20 m | CW | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf) | verificate, regolamento completo | `SARL-HF-CW` | `SARLHFCW.json` |
+| SARL HF Digital Contest | SARL – South African Radio League (Contest Working Group) | 80/40/20 m | FT4/FT8 | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf) | verificate, regolamento completo | `SARL-HF-DG` | `SARLHFDIGI.json` |
+| SARL HF Phone Contest | SARL – South African Radio League (Contest Working Group) | 80/40/20 m | SSB | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf) | verificate, regolamento completo | `SARL-HF-PH` | `SARLHFPH.json` |
+| SARTG New Year RTTY Contest | SARTG | 80/40 m | RTTY | [regolamento 2027](https://www.sartg.com/contest/nyrules.htm) | verificate, regolamento completo | `SARTG-NY-RTTY` | `SARTGNY.json` |
+| SARTG WW RTTY | SARTG | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.sartg.com/contest/wwrules.htm) | verificate, regolamento completo | `SARTG-RTTY` | `SARTGRTTY.json` |
+| Scandinavian Activity Contest CW | NRAU (Nordic Radio Amateur Union) | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.sactest.net/blog/scandinavian-activity-contest-2026-rules/) | verificate, regolamento completo | `SAC-CW` | `SACCW.json` |
+| Scandinavian Activity Contest SSB | NRAU (Nordic Radio Amateur Union) | 80/40/20/15/10 m | SSB | [regolamento 2026](https://www.sactest.net/blog/scandinavian-activity-contest-2026-rules/) | verificate, regolamento completo | `SAC-SSB` | `SACSSB.json` |
+| SKCC Straight Key Sprint (SKS) | SKCC - Straight Key Century Club | 160/80/40/20/15/10 m, 50 MHz | CW | [regolamento 2026](https://www.skccgroup.com/operating_activities/weekday_sprint/) | verificate, regolamento completo | ADIF (`SKCC-SKS`) | `SKCCSKS.json` |
+| SKCC Weekend Sprintathon (WES) | SKCC - Straight Key Century Club | 160/80/40/20/15/10 m, 50 MHz | CW | [regolamento 2026](https://www.skccgroup.com/operating_activities/weekend_sprintathon/) | verificate, regolamento completo | ADIF (`SKCC-WES`) | `SKCCWES.json` |
+| South American Integration Contest CW (SACW) | CWSP – Grupo de CW de São Paulo | 80/40/15/10 m | CW | [regolamento 2021](https://sacw.cwsp.com.br/en/2021/09/21/for-reading/) | verificate, regolamento completo | `SACW` | `SACW.json` |
+| South Carolina QSO Party (SCQP) | Columbia Amateur Radio Club (con Swamp Fox Contest Group e YCARS) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2026](https://scqso.com/wp-content/uploads/2026/02/SCQPRULES2024_0126.pdf) | verificate (dettagli nelle note), regolamento completo | `SC-QSO-PARTY` | `QP_SC.json` |
+| South Dakota QSO Party (SDQP) | Prairie Dog Amateur Radio Club (PDARC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2027](https://pdarc.org/sd-qso-party) | verificate (dettagli nelle note), regolamento completo | `SD-QSO-PARTY` | `QP_SD.json` |
+| SP DX Contest | PZK (Polski Związek Krótkofalowców) e SP DX Club | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://spdxcontest.pzk.org.pl/2026/rules.php) | verificate, regolamento completo | `SPDX` | `SPDX.json` |
+| SP DX RTTY Contest | PK RVG / PZK | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://pkrvg.org/strona,spdxrttyen.html) | verificate, regolamento completo | `SPDX-RTTY` | `SPDXRTTY.json` |
+| Stew Perry Topband Distance Challenge | BARC | 160 m | CW | [regolamento 2025](https://www.kkn.net/stew/stew_rules.html) | verificate, regolamento completo | `STEW-PERRY` | `STEWPERRY.json` |
+| Tennessee QSO Party | Tennessee Contest Group | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://tnqp.org/wp-content/uploads/2026/08/Tennessee-QSO-Party-2026-Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `TN-QSO-PARTY` | `QP_TN.json` |
+| Texas QSO Party | Texas DX Society | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://txqp.net/?page_id=23) | verificate (dettagli nelle note), regolamento completo | `TX-QSO-PARTY` | `QP_TX.json` |
+| Tisza Cup International HF Contest | Debrecen University Radio Club (HG0UD), HA0KDA, Comune di Debrecen | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.tiszacup.eu/index.php/en/contest-rules) | verificate, regolamento completo | `TISZA-CUP` | `TISZACUP.json` |
+| TRC Digi Contest | Thracian Rose Club (LZ) | 160/80/40/20/15/10 m | RTTY | [regolamento 2026](https://trcdx.org/rules-trc-digi/) | verificate, regolamento completo | `TRC-DIGI` | `TRCDIGI.json` |
+| TRC Digi Contest – soci TRC | Thracian Rose Club (LZ) | 160/80/40/20/15/10 m | RTTY | [regolamento 2026](https://trcdx.org/rules-trc-digi/) | verificate, regolamento completo | `TRC-DIGI` | `TRCDIGITRC.json` |
+| TRC DX Contest | Thracian Rose Club (LZ) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://trcdx.org/rules-trc-dx/) | verificate, regolamento completo | `TRC-DX` | `TRCDX.json` |
+| TRC DX Contest – soci TRC | Thracian Rose Club (LZ) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://trcdx.org/rules-trc-dx/) | verificate, regolamento completo | `TRC-DX` | `TRCDXTRC.json` |
+| Triathlon DX Contest | Triathlon DX Contest Committee (Grecia) | 80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2013](https://triathlon-dx-contest.blogspot.com/p/rules.html) | verificate, regolamento completo | `TRIATHLON-DX-CONTEST` | `TRIATHLON.json` |
+| U.S. Islands QSO Party | U.S. Islands Awards Program | 160/80/40/20/15/10 m, 50 MHz | CW/SSB/DIGI | [regolamento 2026](https://usislands.org/qso-party-rules/) | verificate, regolamento completo | `USI-QSO-PARTY` | `USIQP.json` |
+| UBA DX Contest CW | UBA (Union Royale Belge des Amateurs-Émetteurs) | 80/40/20/15/10 m | CW | [regolamento 2027](https://www.uba.be/en/hf/contest-rules/uba-dx-contest) | verificate, regolamento completo | `UBA-CW` | `UBADXCW.json` |
+| UBA DX Contest SSB | UBA (Union Royale Belge des Amateurs-Émetteurs) | 80/40/20/15/10 m | SSB | [regolamento 2027](https://www.uba.be/en/hf/contest-rules/uba-dx-contest) | verificate, regolamento completo | `UBA-SSB` | `UBADXSSB.json` |
+| UBA PSK63 Prefix Contest | UBA | 80/40/20/15/10 m | PSK | [regolamento 2027](https://www.uba.be/en/hf/contest-rules/uba-psk63-prefix-contest) | da verificare, regolamento completo | `UBA-PSK63-PREFIX` | `UBAPSK63.json` |
+| UK/EI DX Contest CW | UKEICC (UK & Ireland Contest Club) | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.ukeicc.com/dx-contest-rules.php) | da verificare, regolamento completo | `UKEIDX-CW` | `UKEIDXCW.json` |
+| UK/EI DX Contest SSB | UKEICC (UK & Ireland Contest Club) | 80/40/20/15/10 m | SSB | [regolamento 2026](https://www.ukeicc.com/dx-contest-rules.php) | da verificare, regolamento completo | `UKEIDX-SSB` | `UKEIDXSSB.json` |
+| Venezuelan Independence Day Contest (Concurso Independencia de Venezuela) | Radio Club Venezolano (YV5AJ) | 80/40/20/15/10 m | SSB/CW/FT4 | [regolamento 2025](https://radioyv.club/recursos/instructivos/bases-concurso-independencia-de-venezuela.pdf) | verificate, regolamento completo | `YV-INDEPENDENCE` | `YVINDEPENDENCE.json` |
+| Vermont QSO Party | Radio Amateurs of Northern Vermont (RANV) | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/RTTY/FT8/FT4 | [regolamento 2027](https://www.ranv.org/vtqso.html) | verificate (dettagli nelle note), regolamento completo | `VT-QSO-PARTY` | `QP_VT.json` |
+| Virginia QSO Party (VQP) | Sterling Park Amateur Radio Club (SPARC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2027](https://www.qsl.net/sterling/VA_QSO_Party/2027_VQP/2027_VAQP_Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `VA-QSO-PARTY` | `QP_VA.json` |
+| WAE DX CW | DARC | 80/40/20/15/10 m | CW | [regolamento 2025](https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/) | verificate, regolamento completo | `DARC-WAEDC-CW` | `WAECW.json` |
+| WAE DX RTTY | DARC | 80/40/20/15/10 m | RTTY | [regolamento 2025](https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/) | verificate, regolamento completo | `DARC-WAEDC-RTTY` | `WAERTTY.json` |
+| WAE DX SSB | DARC | 80/40/20/15/10 m | SSB | [regolamento 2025](https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/) | verificate, regolamento completo | `DARC-WAEDC-SSB` | `WAESSB.json` |
+| Wake-Up! QRP Sprint | RU-QRP Club | 40/20 m | CW | [regolamento 2018](http://qrp.ru/contest/wakeup/333-wakeup-eng) | verificate, regolamento completo | `WAKEUP` | `WAKEUPQRP.json` |
+| Washington State Salmon Run | WWDXC - Western Washington DX Club | 160/80/40/20/15/10 m, 50 MHz | CW/SSB | [regolamento 2024](https://salmonrun.wwdxc.org/rules/) | verificate, regolamento completo | `WA-SALMON-RUN` | `WASALMONRUN.json` |
+| West Virginia QSO Party | West Virginia State Amateur Radio Council | 80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2026](https://www.qsl.net/wvqp/2026rules.pdf) | verificate (dettagli nelle note), regolamento completo | `WV-QSO-PARTY` | `QP_WV.json` |
+| WIA Trans-Tasman Low-Bands Contest | WIA | 160/80/40 m | CW/SSB/RTTY/PSK | [regolamento 2026](https://wia.org.au/members/contests/transtasman) | verificate, regolamento completo | `WIA-TRANS TASMAN` | `TRANSTASMAN.json` |
+| WIA VK Shires Contest | WIA | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.wia.org.au/members/contests/wavks/documents/2026%20rules.pdf) | verificate, regolamento completo | `WIA-VK SHIRES` | `VKSHIRES.json` |
+| Winter Field Day | WFDA - Winter Field Day Association | 160/80/40/20/15/10 m, 50/144/222/432/902 MHz, 1,3 GHz | CW/SSB/FM/RTTY/PSK/DIGI | [regolamento 2027](https://winterfieldday.org/sop.php) | verificate, regolamento completo | `WFD` | `WFD.json` |
+| Wisconsin Parks on the Air (WIPOTA) | Fox Cities Amateur Radio Club (FCARC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/AM/FM/RTTY/PSK/FT8/FT4/DIGI | [regolamento 2026](https://wipota.com/files/WIPOTA_contest_rules.pdf) | verificate, regolamento completo | ADIF (`WIPOTA`) | `WIPOTA.json` |
+| Wisconsin QSO Party (WIQP) | West Allis Radio Amateur Club (WARAC) | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://warac.org/wqp/wiqp_rules.htm) | verificate (dettagli nelle note), regolamento completo | `WI-QSO-PARTY` | `QP_WI.json` |
+| Worked All Germany (WAG) | DARC (Deutscher Amateur-Radio-Club) | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.darc.de/der-club/referate/conteste/wag-contest/en/rules/) | verificate, regolamento completo | `WAG` | `WAG.json` |
+| Worked All Provinces of China DX Contest CW | Mulan DX Club | 80/40/20/15/10 m | CW | [regolamento 2026](http://www.mulandxc.com/index/match_info?id=15&_locale=en_US) | verificate, regolamento completo | `WAPC-CW` | `WAPCCW.json` |
+| Worked All Provinces of China DX Contest SSB | Mulan DX Club | 80/40/20/15/10 m | SSB | [regolamento 2026](http://www.mulandxc.com/index/match_info?id=13&_locale=en_US) | verificate, regolamento completo | `WAPC-SSB` | `WAPCSSB.json` |
+| World Time Zone Challenge | WTZC Committee | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://wtzc-contest.com/rules) | verificate, regolamento completo | `WTZC` | `WTZC.json` |
+| World Wide Digi DX Contest | WWROF | 160/80/40/20/15/10 m | FT4/FT8 | [regolamento 2026](https://ww-digi.com/rules/) | verificate, regolamento completo | `WW-DIGI` | `WWDIGI.json` |
+| World Wide Holyland DX Contest | IARC (Israel Amateur Radio Club) | 80/40/20/15/10 m | CW/SSB | [regolamento 2027](https://tools.iarc.org/wwhc/#/rules) | verificate, regolamento completo | `HOLYLAND` | `HOLYLAND.json` |
+| WRTC 2026 (IARU HF Championship) | WRTC 2026 | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.wrtc2026.org/) | verificate, regolamento completo | `IARU-HF` | `WRTC2026.json` |
+| WW PMC Contest (Peace Messenger Cities) | Radioklub Slovenj Gradec S59DCD | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2015](https://www.s59dcd.si/index.php/sl/ww-pmc/ww-pmc-contest-rules) | verificate, regolamento completo | `WWPMC` | `WWPMC.json` |
+| YB DX Contest (SSB) | YB DX Contest Committee (Indonesia) | 80/40/20/15/10 m | SSB | [regolamento 2027](https://ybdxcontest.com/) | verificate, regolamento completo | `YB DX Contest` | `YBDXSSB.json` |
+| YB DX RTTY Contest | YB DX Contest Committee (Indonesia) | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://rtty.ybdxcontest.com/) | verificate, regolamento completo | `YB DX Contest` | `YBDXRTTY.json` |
+| YB ORARI DX Contest (North Jakarta ORARI DX Contest) | ORARI Lokal Jakarta Utara | 80/40/20/15/10 m | SSB | [regolamento 2026](https://www.oraricontest.id/rules/) | verificate, regolamento completo | `ORARI-DX` | `YBORARIDX.json` |
+| YBDXPI FT8 Contest | YBDXPI (YB DX Persatuan Indonesia) | 160/80/40/20/15/10 m | FT8 | [regolamento 2026](https://contest.ybdxpi.net/ft8/rules/) | verificate, regolamento completo | `YBDXPI` | `YBDXPIFT8.json` |
+| YLRL YL-OM Contest | YLRL - Young Ladies' Radio League | 160/80/40/20/15/10 m, 50/144 MHz | CW/SSB/DIGI | [regolamento 2027](https://ylrl.net/contests/) | verificate, regolamento completo | `YLRL-YL-OM` | `YLRLYLOM.json` |
+| YO DX HF Contest | FRR (Federaţia Română de Radioamatorism) | 80/40/20/15/10 m | CW/SSB | [regolamento 2024](https://www.hamradio.ro/wp-content/uploads/2024/01/Regulament-YODX-si-CNUSMB.pdf) | verificate, regolamento completo | `YO-DX-HF` | `YODXHF.json` |
+| YOTA Contest (Youngsters On The Air) | IARU R1 Youth Working Group / MRASZ | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://yotacontest.mrasz.org/rules-2026/english) | verificate, regolamento completo | `YOTA` | `YOTA.json` |
+| YU DX Contest (International YUDX HF Contest) | SRS (Savez radio-amatera Srbije) | 80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://yudx.yu1srs.org.rs/YUDXC_2026_EN.pdf) | verificate, regolamento completo | `YU-DX` | `YUDX.json` |
+| Yuri Gagarin International DX Contest (Gagarin Cup) | «Planet of radio», organizzazione radioamatoriale di Lipetsk | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://gccontest.ru/en/rules-gc-2026/) | da verificare, regolamento completo | `GC` | `GAGARIN.json` |
+
+## VHF, UHF e microonde
+
+| Contest | Sponsor | Bande | Modi | Regolamento | Regole nel programma | Log | File |
+|---|---|---|---|---|---|---|---|
+| 9A Activity Contest (HRS) VHF/UHF/SHF | HRS (Hrvatski radioamaterski savez) | 50/70/144/432 MHz, 1,3/2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM | [regolamento 2021](https://www.hamradio.hr/download/Pravila_UKV_natjecanja_IZMJENE.pdf) | verificate | EDI (`9A-ACTIVITY`) | `HRS9AACT.json` |
+| AGCW VHF/UHF Contest (solo CW) | AGCW-DL (Arbeitsgemeinschaft Telegrafie) | 144/432 MHz | CW | [regolamento 2026](https://www.agcw.de/contest/vhf-uhf/) | verificate, regolamento completo | EDI (`AGCW-VHF-UHF`) | `AGCWVHF.json` |
+| Alpe Adria VHF / UHF-SHF | ARI, ÖVSV, HRS, ZRS | 144/432 MHz, 1,3/2,3/3,4/5,7/10/24/47/76/122/134/241 GHz | CW/SSB/FM | [regolamento 2026](https://contest.ari.it/regolamenti.php) | verificate, regolamento completo | EDI (`ALPEADRIA`) | `ALPEADRIA.json` |
+| Apulia VHF QRP Test 144 MHz | ARI Molfetta / I QRP Club | 144 MHz | SSB/CW | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8767-30d-apulia-vhf-qrp-test-2026.html) | verificate, regolamento completo | EDI (`APULIA-QRP`) | `APULIAQRP.json` |
+| ARI FT8 Activity Contest | ARI | 144/432 MHz | FT8 | [regolamento 2027](https://www.ari.it/contest-vhf-up/8944.html) | verificate, regolamento completo | ADIF (`ARI-FT8`) | `ARIFT8.json` |
+| ARRL 10 GHz and Up Contest | ARRL | 10/24/47 GHz | CW/SSB/FM/DIGI | [regolamento 2026](https://contests.arrl.org/ContestRules/10-GHz-Rules.pdf) | verificate, regolamento completo | `ARRL-10-GHZ` | `ARRL10G.json` |
+| ARRL 222 MHz and Up Distance Contest | ARRL | 222/432/902 MHz, 1,3/2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM/FT8/FT4/DIGI | [regolamento 2026](https://contests.arrl.org/ContestRules/222-MHz-Rules.pdf) | verificate, regolamento completo | `ARRL-222` | `ARRL222.json` |
+| ARRL International EME | ARRL | 50/70/144/432 MHz, 1,3/2,3/3,4/5,7/10/24 GHz | CW/SSB/DIGI/FT8 | [regolamento 2026](https://contests.arrl.org/ContestRules/EME-Rules.pdf) | verificate, regolamento completo | `ARRL-EME` | `ARRLEME.json` |
+| ARRL January VHF Contest | ARRL | 50/144/222/432/902 MHz, 1,3/2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM/FT8/FT4/DIGI | [regolamento 2026](https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf) | verificate, regolamento completo | `ARRL-VHF-JAN` | `ARRLVHFJAN.json` |
+| ARRL June VHF Contest | ARRL | 50/144/222/432/902 MHz, 1,3/2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM/FT8/FT4/DIGI | [regolamento 2026](https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf) | verificate, regolamento completo | `ARRL-VHF-JUN` | `ARRLVHFJUN.json` |
+| ARRL September VHF Contest | ARRL | 50/144/222/432/902 MHz, 1,3/2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM/FT8/FT4/DIGI | [regolamento 2026](https://contests.arrl.org/ContestRules/JanJunSep-VHF-Rules.pdf) | verificate, regolamento completo | `ARRL-VHF-SEP` | `ARRLVHFSEP.json` |
+| Contest delle Province Italiane 50 MHz | ARI Fidenza | 50 MHz | SSB/CW | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8774-25d-edizione-contest-delle-province-italiane-50-mhz.html) | verificate, regolamento completo | `PROVINCE-50` | `PROVINCE50.json` |
+| Contest delle Sezioni ARI V-U-SHF | ARI | 144/432 MHz, 1,3/2,3/5,7/10/24/47/76/122/134/241 GHz | CW/SSB | [regolamento 2026](https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html) | verificate, regolamento completo | EDI (`ARI-SEZ-VUSHF`) | `SEZVUSHF.json` |
+| Contest Lazio 144/432 MHz | ARI Roma | 144/432 MHz | SSB/CW | [regolamento 2026](https://www.ari.it/contest-vhf-up/altri/8660-contest-lazio-144-mhz-2026.html) | verificate, regolamento completo | EDI (`LAZIO`) | `LAZIOVHF.json` |
+| Contest Lombardia 144 MHz | ARI Lissone (Sezione Brianza) | 144 MHz | SSB/CW | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8620-39d-contest-lombardia.html) | verificate, regolamento completo | EDI (`LOMBARDIA`) | `LOMBARDIA.json` |
+| Contest MQC 144 MHz | ARI | 144 MHz | CW/SSB | [regolamento 2026](https://contest.ari.it/rules/regolamentomqc2026.pdf) | verificate, regolamento completo | EDI (`MQC`) | `MQC144.json` |
+| Contest Romagna VHF-UHF-SHF | ARI – sezioni del Gruppo Romagna | 144/432 MHz, 1,3/2,3/5,7/10/24/47 GHz | SSB/CW/FM | [regolamento 2027](https://www.ari.it/contest-vhf-up/trofei-ari/8950.html) | verificate, regolamento completo | EDI (`ROMAGNA`) | `ROMAGNAVHF.json` |
+| Contest Veneto V-U-SHF (144, 432, 1296 MHz) | Comitato Regionale ARI Veneto / ARI Montebelluna | 144/432 MHz, 1,3 GHz | SSB/CW | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8699-contest-veneto-v-u-shf-2026.html) | verificate, regolamento completo | EDI (`VENETO`) | `VENETOVU.json` |
+| CQ WW VHF (SSB/CW/FM) | CQ / WWROF | 50/144 MHz | SSB/CW/FM | [regolamento 2026](https://cqww-vhf.com/rules/) | verificate, regolamento completo | `CQ-VHF-SSBCW` | `CQVHFSSBCW.json` |
+| CQ WW VHF Digitale | CQ / WWROF | 50/144 MHz | FT8/FT4/DIGI | [regolamento 2026](https://cqww-vhf.com/rules/) | verificate, regolamento completo | `CQ-VHF-DIGI` | `CQVHFDIGI.json` |
+| Field Day Ciociaria VHF 144 MHz | Liri DXer's Team / ARI Cassino | 144 MHz | SSB/CW | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8765-xxxix-field-day-ciociaria-vhf-2026.html) | verificate, regolamento completo | EDI (`CIOCIARIA`) | `CIOCIARIAFD.json` |
+| Field Day di Ferragosto «Città di Magenta» 50/144/432 MHz | ARI Magenta / Mountain QRP Club | 50/144/432 MHz | CW/SSB/FM | [regolamento 2025](https://www.arimagenta.it/2025/08/13/field-day-di-ferragosto-citta-di-magenta-memorial-mauro-anelli-iz2flx/) | verificate, regolamento completo | EDI (`FERRAGOSTO`) | `FERRAGOSTOFD.json` |
+| Field Day Sicilia VHF 144 MHz | Comitato Regionale ARI Sicilia | 144 MHz | SSB/CW | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8772-field-day-sicilia-vhf-2026-memorial-iw9afi-mario-scandura.html) | verificate, regolamento completo | EDI (`FD-SICILIA`) | `SICILIAFD.json` |
+| Hemus VHF 144 MHz |  | 144 MHz | CW/SSB/FM | [regolamento](https://contest.ari.it/regolamenti.php) | verificate, regolamento completo | EDI (`HEMUS144`) | `HEMUS144.json` |
+| IAC - Italian Activity Contest | ARI | 50/70/144/432 MHz, 1,3/2,3/3,4/5,7/10/24/47/76 GHz | CW/SSB/DIGI | [regolamento 2027](https://www.ari.it/contest-vhf-up/iac/8943.html) | verificate, regolamento completo | EDI (`IAC`) | `IAC.json` |
+| IARU R1 50/70 MHz MGM | IARU R1 | 50/70 MHz | FT8/FT4/DIGI | [regolamento 2026](https://www.iaru-r1.org/wp-content/uploads/2026/12/IARU-VHF-11.01.pdf) | verificate, regolamento completo | ADIF (`IARU-R1-MGM`) | `IARUR1MGM.json` |
+| IARU R1 50/70/145 MHz e UHF/µW (CW/SSB) | IARU R1 | 50/70/144/432 MHz, 1,3/2,3/3,4/5,7/10/24 GHz | CW/SSB/FM | [regolamento 2026](https://www.iaru-r1.org/wp-content/uploads/2026/12/IARU-VHF-11.01.pdf) | verificate, regolamento completo | EDI (`IARU-R1-VHF`) | `IARUR1VHF.json` |
+| IARU R1 70 MHz Contest (CW/SSB) | IARU R1 | 70 MHz | CW/SSB | [regolamento 2026](https://www.iaru-r1.org/wp-content/uploads/2026/12/IARU-VHF-11.01.pdf) | verificate, regolamento completo | EDI (`IARU-R1-70`) | `IARUR170.json` |
+| LZ International SIX meters (50 MHz) | Radio Club Lovech e BFRA (Bulgaria) | 50 MHz | CW/SSB | [regolamento 2026](https://vhfcontest.bfra.bg/rules/lz-international-six-meters-rules) | verificate, regolamento completo | EDI (`LZ-SIX`) | `LZ6M.json` |
+| Maratona 50 MHz Memorial Roberto Rossi I5RRE | ARI Firenze | 50 MHz | CW/SSB/FT8/FT4/DIGI | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8599-maratona-50-mhz-memorial-qroberto-rossi-i5rre.html) | verificate, regolamento completo | ADIF (`MARATONA-50`) | `MARATONA50.json` |
+| Maratona ARI Meteor Scatter VHF (50/70/144 MHz) | ARI (Manageriato VHF) / ARI Firenze | 50/70/144 MHz | CW/SSB/DIGI | [regolamento 2026](https://www.ari.it/component/content/article/312-altri-regolamenti/8621-3a-maratona-ari-meteor-scatter-vhf.html) | verificate, regolamento completo | ADIF (`MARATONA-MS`) | `MARATONAMS.json` |
+| Marconi Memorial Contest VHF 144 MHz CW | ARI (Marconi Plate offerta da ARI Bologna) | 144 MHz | CW | [regolamento 2025](https://www.ari.it/contest-vhf-up/trofei-ari/8507-53d-marconi-memorial-contest-vhf.html) | verificate, regolamento completo | EDI (`MARCONI-VHF`) | `MARCONIVHF.json` |
+| Pile-Up Contest UHF | ARI Brianza (Lissone) | 432 MHz | SSB/CW | [regolamento 2027](https://www.ari.it/contest-vhf-up/trofei-ari/8948.html) | verificate, regolamento completo | EDI (`PILEUPUHF`) | `PILEUPUHF.json` |
+| Pile-Up Contest VHF | ARI Brianza (Lissone) | 144 MHz | SSB/CW | [regolamento 2027](https://www.ari.it/contest-vhf-up/trofei-ari/8949.html) | verificate, regolamento completo | EDI (`PILEUPVHF`) | `PILEUPVHF.json` |
+| SARL VHF/UHF FM Mode Contest | SARL – South African Radio League | 50/144/432 MHz | FM | [regolamento 2026](https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf) | verificate, regolamento completo | ADIF (`SARL-VHF-FM`) | `SARLVHFFM.json` |
+| SBMS 2.3 GHz and Up Contest and Club Challenge | San Bernardino Microwave Society (SBMS) | 2,3/3,4/5,7/10/24/47 GHz | CW/SSB/FM/DIGI | [regolamento 2026](https://w6ife.com/Page/2GHzContest) | verificate, regolamento completo | ADIF (`SBMS-2GHZ`) | `SBMS2G.json` |
+| SMIRK Contest (Six Meter International Radio Klub) | SMIRK - Six Meter International Radio Klub | 50 MHz | CW/SSB/FM/AM/FT8/FT4/DIGI | [regolamento 2026](http://www.smirk.info/SMIRKContestRules2026.pdf) | verificate, regolamento completo | ADIF (`SMIRK`) | `SMIRK.json` |
+| TA VHF-UHF Contest (TRAC) | TRAC (Türkiye Radyo Amatörleri Cemiyeti) | 50/144/432 MHz | CW/SSB/FM | [regolamento 2026](https://trac.org.tr/tr/ta-vhf-uhf-contest-2026-english) | verificate, regolamento completo | EDI (`TA-VHF-UHF`) | `TAVHFUHF.json` |
+| Trofeo ARI 50 MHz | ARI | 50 MHz | CW/SSB | [regolamento 2027](https://www.ari.it/contest-vhf-up/trofei-ari/8945.html) | verificate, regolamento completo | EDI (`TROFEOARI50`) | `TROFEOARI50.json` |
+| Trofeo ARI VHF-UHF & Microwave | ARI | 144/432 MHz, 1,3/2,3/5,7/10/24/47/76 GHz | CW/SSB/FM | [regolamento 2027](https://www.ari.it/contest-vhf-up/trofei-ari/8947.html) | verificate, regolamento completo | EDI (`TROFEOARIVHF`) | `TROFEOARIVHF.json` |
+| Vecchiacchi Memorial Day (VMD) VHF/UHF/SHF | ARI Lucca | 144/432 MHz, 1,3/2,3/5,7/10/24/47 GHz | SSB/CW | [regolamento 2026](http://www.arilucca.it/regolamento.html) | verificate | EDI (`VECCHIACCHI`) | `VECCHIACCHI.json` |

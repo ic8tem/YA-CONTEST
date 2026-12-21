@@ -26,6 +26,16 @@ public sealed class MainLink : IDisposable
     /// <summary>QSO registrato nel principale (nominativo, banda): chiude gli sked con quella stazione.</summary>
     public event Action<string, string>? QsoLogged;
 
+    // ---- panadapter nel modulo (vedi YaContest.Core.Net/VhfLinkPan.cs); eventi sul thread di rete ----
+    /// <summary>Ultimo stato della radio dal principale (null finché non arriva: principale vecchio).</summary>
+    public VhfLinkRig? Rig { get; private set; }
+    /// <summary>Etichette del panadapter (cluster, chat ON4KST, skimmer) con lo stato sul log.</summary>
+    public VhfLinkPanSpots PanSpots { get; private set; } = new();
+    public event Action<VhfLinkRig>? RigChanged;
+    public event Action<VhfLinkSdrGrant>? SdrGrant;
+    public event Action<string>? SdrRevoke;
+    public event Action? PanSpotsChanged;
+
     public MainLink(int port = 0) { _port = port > 0 ? port : VhfLinkServer.Port; }
 
     /// <summary>True se YA-CONTEST risponde sulla porta del collegamento (cioè è avviato).</summary>
@@ -83,6 +93,10 @@ public sealed class MainLink : IDisposable
             case "qso": lock (_lock) Add(S("call"), S("band")); QsoLogged?.Invoke(S("call"), S("band")); break;
             case "band": Band = S("band"); break;
             case "dx": DxCall = S("call"); break;
+            case "rig": if (VhfLinkMsg.Parse<VhfLinkRig>(line) is { } rig) { Rig = rig; RigChanged?.Invoke(rig); } return;
+            case "sdrgrant": if (VhfLinkMsg.Parse<VhfLinkSdrGrant>(line) is { } g) SdrGrant?.Invoke(g); return;
+            case "sdrrevoke": SdrRevoke?.Invoke(S("reason")); return;
+            case "panspots": if (VhfLinkMsg.Parse<VhfLinkPanSpots>(line) is { } ps) { PanSpots = ps; PanSpotsChanged?.Invoke(); } return;
             default: return;
         }
         Changed?.Invoke();
@@ -114,7 +128,7 @@ public sealed class MainLink : IDisposable
         lock (_lock) return _worked.TryGetValue(Base(call), out var s) ? s.ToList() : Array.Empty<string>();
     }
 
-    void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o)); } catch { } }
+    void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o, o.GetType())); } catch { } }
     public void PutCall(string call, string loc) => Send(new { t = "call", call, loc });
     public void Rotor(double az) => Send(new { t = "rotor", az });
     /// <summary>Frequenza annunciata nella chat (per il panadapter del principale).</summary>
@@ -122,6 +136,15 @@ public sealed class MainLink : IDisposable
     /// <summary>Vai allo sked: QSY, modo, nominativo e locatore nel campo, rotore.</summary>
     public void SkedGo(VhfLinkSkedGo g) => Send(g);
     public void SkedAlert(VhfLinkSkedAlert a) => Send(a);
+    /// <summary>Il panadapter del modulo vuole l'SDR (il principale chiude il suo e risponde sdrgrant).</summary>
+    public void ClaimSdr(string source) => Send(new VhfLinkSdrClaim { Source = source });
+    public void ReleaseSdr() => Send(new { t = "sdrrelease" });
+    public void Qsy(double rfKHz) => Send(new VhfLinkFreq { T = "qsy", FreqKHz = rfKHz });
+    public void SplitTx(double rfKHz) => Send(new VhfLinkFreq { T = "splittx", FreqKHz = rfKHz });
+    public void SplitOff() => Send(new { t = "splitoff" });
+    public void GoSpot(string call, double rfKHz, string source) => Send(new VhfLinkGoSpot { Call = call, FreqKHz = rfKHz, Source = source });
+    public void SkimSpot(VhfLinkSkimSpot s) => Send(s);
+    public void OpenSettings(string page) => Send(new VhfLinkOpenSettings { Page = page });
 
     public void Dispose() { _cts.Cancel(); try { _tcp?.Dispose(); } catch { } }
 }

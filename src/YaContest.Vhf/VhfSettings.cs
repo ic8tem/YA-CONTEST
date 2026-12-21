@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace YaContest.Vhf;
 
-public sealed class VhfSettings
+public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
 {
     // ON4KST
     public string KstCall { get; set; } = "";
@@ -45,6 +45,16 @@ public sealed class VhfSettings
     public bool SkedRotate { get; set; } = true;
     /// <summary>Suono di sistema agli avvisi (un minuto prima e all'ora).</summary>
     public bool SkedSound { get; set; } = true;
+
+    // panadapter (la sorgente e i transverter arrivano da YA-CONTEST; qui solo l'aspetto e lo skimmer)
+    public int PanWfRowsPerSec { get; set; } = 12;
+    public int PanAvg { get; set; } = 3;
+    public string PanPalette { get; set; } = "blu notte";
+    public bool PanSpots { get; set; } = true;
+    public double PanFloorDb { get; set; } = -100;
+    public double PanRangeDb { get; set; } = 50;
+    public bool PanAutoFloor { get; set; }
+    public bool SkimmerOn { get; set; } = true;
 
     // finestra
     public double Width { get; set; } = 1400;

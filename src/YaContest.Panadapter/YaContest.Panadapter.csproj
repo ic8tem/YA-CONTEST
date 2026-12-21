@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Panadapter condiviso fra YA-CONTEST e il modulo YA-CONTEST-VHF: spettro e cascata (Avalonia), barra dei comandi,
+       sorgente I/Q (SDRplay o IC-7610) con lo skimmer CW, regola dell'IC-7610 sopra i 50 MHz (transverter). -->
+  <PropertyGroup>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <RootNamespace>YaContest.Panadapter</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YaContest.Core\YaContest.Core.csproj" />
+    <ProjectReference Include="..\YaContest.Sdr\YaContest.Sdr.csproj" />
+    <ProjectReference Include="..\YaContest.Rtty\YaContest.Rtty.csproj" />
+  </ItemGroup>
+</Project>

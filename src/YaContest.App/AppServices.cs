@@ -142,7 +142,7 @@ public sealed partial class AppServices : IDisposable
         PanadapterSourceChanged();   // sorgente del panadapter cambiata dalle impostazioni
     }
 
-    public void Dispose() { StopAll(); CloseIcomIq(); }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
+    public void Dispose() { StopAll(); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
 
     int _startGen;
 
@@ -154,7 +154,8 @@ public sealed partial class AppServices : IDisposable
         StopCwRx();
         Safe(() => _cluster?.Dispose()); _cluster = null;
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
-        Safe(() => _vhf?.Dispose()); _vhf = null;
+        // il collegamento col modulo VHF resta aperto (il modulo si chiuderebbe, col panadapter che ha in prestito l'SDR):
+        // si chiude solo se l'impostazione è spenta (StartNetwork) o all'uscita (Dispose)
         Safe(() => _router?.Dispose()); _router = null;
         Safe(() => _wsjtx?.Dispose()); _wsjtx = null;
         Safe(() => _upload?.Dispose()); _upload = null;
@@ -1673,12 +1674,14 @@ public sealed partial class AppServices : IDisposable
         try { _router = new QsoRouter(_s.QsoRoutes ?? new()); if (_router.Count == 0) { _router.Dispose(); _router = null; } }
         catch (Exception ex) { Diagnostics.Write("Vie d'invio QSO", ex); _router = null; }
         // modulo VHF (secondo eseguibile): collegamento locale
-        if (_s.VhfLink)
+        if (!_s.VhfLink) { Safe(() => _vhf?.Dispose()); _vhf = null; _sdrLentToVhf = false; }
+        else if (_vhf == null)
         {
             try
             {
                 _vhf = new VhfLinkServer(VhfHello);
                 _vhf.Command += (t, e) => Dispatcher.UIThread.Post(() => OnVhfCommand(t, e));
+                _vhf.ClientDropped += () => Dispatcher.UIThread.Post(OnVhfClientDropped);
                 _vhf.Start();
             }
             catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); _vhf = null; }
@@ -2189,6 +2192,7 @@ public sealed partial class AppServices : IDisposable
 
     VhfLinkHello VhfHello()
     {
+        _vhfRigSent = "";   // modulo appena collegato: lo stato della radio parte al prossimo secondo
         var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz };
         var sess = _w.Session;
         if (sess != null)
@@ -2207,6 +2211,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
+            else if (OnVhfPanCommand(t, e)) { }        // panadapter nel modulo VHF: SDR, QSY, split, spot, skimmer
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
             else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
             else if (t == "skedalert") SkedAlert(e);
@@ -2279,6 +2284,7 @@ public sealed partial class AppServices : IDisposable
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
             var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
+            VhfPanTick();
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
         if (_ticks % 5 == 0 && _rtty != null)

@@ -5,7 +5,7 @@ using YaContest.Core.Model;
 namespace YaContest.App;
 
 /// <summary>Un unico profilo di configurazione, salvato in JSON ed esportabile.</summary>
-public sealed class Settings
+public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
 {
     public static string ConfigDir
     {
@@ -128,6 +128,8 @@ public sealed class Settings
     public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610";
     /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay oppure l'uscita I/Q USB 3 dell'IC-7610.</summary>
     public string PanSource { get; set; } = PanSourceSdrplay;
+    /// <summary>Panadapter nel modulo VHF: quando YA-CONTEST-VHF apre il suo panadapter, qui l'SDR si chiude e passa a lui.</summary>
+    public bool PanLendToVhf { get; set; } = true;
     /// <summary>IC-7610: libreria D3XX di FTDI (file o cartella); vuoto = percorsi standard. Non è inclusa in YA-CONTEST.</summary>
     public string Ic7610D3xxPath { get; set; } = "";
     /// <summary>IC-7610: centro dell'I/Q rispetto alla frequenza della radio (Hz), da verificare alla prima prova.</summary>

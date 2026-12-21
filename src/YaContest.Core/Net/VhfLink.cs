@@ -13,6 +13,7 @@
 //                                        nominativo e locatore nel campo, rotore verso il locatore (se chiesto)
 //   ← {"t":"skedalert","call","freqKHz","mode","time","stage"}  sked fra un minuto ("before") o adesso ("at")
 //                                        un principale più vecchio ignora i tipi che non conosce (e viceversa)
+//   panadapter nel modulo (proprietà dell'SDR, stato della radio, etichette, QSY/split, skimmer): vedi VhfLinkPan.cs
 // Il modulo VHF capisce che il principale è avviato perché questa porta risponde. YA_VHF_PORT (solo prove) cambia
 // la porta in entrambi, per due copie sulla stessa macchina.
 using System.Net;
@@ -70,6 +71,8 @@ public sealed class VhfLinkServer : IDisposable
 
     /// <summary>Comando arrivato dal modulo VHF (t = "call" | "rotor"), sul thread di rete.</summary>
     public event Action<string, JsonElement>? Command;
+    /// <summary>Un modulo si è scollegato (sul thread di rete): chi aveva l'SDR in prestito lo lascia.</summary>
+    public event Action? ClientDropped;
     public int Clients { get { lock (_lock) return _clients.Count; } }
 
     public VhfLinkServer(Func<VhfLinkHello> hello, int port = 0) { _hello = hello; _port = port > 0 ? port : Port; }
@@ -119,8 +122,10 @@ public sealed class VhfLinkServer : IDisposable
 
     void Drop(TcpClient c)
     {
-        lock (_lock) _clients.RemoveAll(x => x.C == c);
+        int n;
+        lock (_lock) n = _clients.RemoveAll(x => x.C == c);
         try { c.Dispose(); } catch { }
+        if (n > 0) ClientDropped?.Invoke();
     }
 
     static void Write(StreamWriter w, object msg) => w.WriteLine(JsonSerializer.Serialize(msg, msg.GetType()));
@@ -135,6 +140,8 @@ public sealed class VhfLinkServer : IDisposable
     public void SendQso(string call, string loc, string band) => Broadcast(new { t = "qso", call, loc, band });
     public void SendBand(string band, double freqKHz) => Broadcast(new { t = "band", band, freqKHz });
     public void SendDx(string call) => Broadcast(new { t = "dx", call });
+    /// <summary>Messaggio qualsiasi a tutti i moduli collegati (panadapter: rig, panspots, sdrgrant, sdrrevoke).</summary>
+    public void Send(object msg) => Broadcast(msg);
     /// <summary>Nuovo contest aperto: si rimanda l'hello completo.</summary>
     public void SendHello() => Broadcast(_hello());
 

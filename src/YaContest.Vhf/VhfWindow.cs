@@ -43,6 +43,7 @@ public sealed class VhfWindow : Window
     readonly CheckBox _hideWorked = new() { Content = "Nascondi già collegati" };
     readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
     readonly SkedPanel _sked;
+    readonly VhfPanadapter _pan;
     string _skedKey = "";
     string _sel = "";
     List<Aircraft> _planes = new();
@@ -119,7 +120,10 @@ public sealed class VhfWindow : Window
         var vs = new GridSplitter { Width = 4, Background = Panel }; Grid.SetRow(vs, 1); Grid.SetColumn(vs, 1); grid.Children.Add(vs);
         Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
         var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
-        Grid.SetRow(air, 3); Grid.SetColumnSpan(air, 3); grid.Children.Add(air);
+        // sotto: aircraft scatter e panadapter (SDRplay o IC-7610, preso in prestito da YA-CONTEST) in due linguette
+        _pan = new VhfPanadapter(_s, _link);
+        var bottom = new TabControl { Items = { new TabItem { Header = "Aircraft scatter", Content = air }, new TabItem { Header = "Panadapter", Content = _pan } } };
+        Grid.SetRow(bottom, 3); Grid.SetColumnSpan(bottom, 3); grid.Children.Add(bottom);
         Content = grid;
 
         _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
@@ -139,6 +143,7 @@ public sealed class VhfWindow : Window
         Closing += (_, _) =>
         {
             _s.Width = Width; _s.Height = Height; _s.X = Position.X; _s.Y = Position.Y; _s.Save();
+            _pan.Shutdown();   // l'SDR torna libero per YA-CONTEST
             _timer.Stop(); _fetchCts?.Cancel(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
         };
         // a finestra chiusa il modulo esce davvero (nessun thread di rete deve tenerlo in vita)

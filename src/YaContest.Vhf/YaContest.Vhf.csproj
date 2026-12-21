@@ -24,5 +24,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YaContest.Core\YaContest.Core.csproj" />
+    <!-- panadapter condiviso (SDRplay o IC-7610, skimmer CW): porta con sé YaContest.Sdr e YaContest.Rtty (librerie native) -->
+    <ProjectReference Include="..\YaContest.Panadapter\YaContest.Panadapter.csproj" />
   </ItemGroup>
 </Project>

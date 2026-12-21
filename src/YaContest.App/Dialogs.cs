@@ -414,6 +414,9 @@ public sealed class NetworkDialog : FormDialog
     }
 
     static readonly (string Key, string Label)[] RouteFormats = { ("n1mm", "N1MM (XML)"), ("wsjtx", "WSJT-X ADIF"), ("adif", "ADIF") };
+    readonly CheckBox _bmDesc, _bmGaps;
+    readonly TextBox _bmColor;
+    readonly NumericUpDown _bmNarrow, _bmWide;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
@@ -432,6 +435,12 @@ public sealed class NetworkDialog : FormDialog
         _cluster = Row("Indirizzo tuo n. 1", Tb(s.ClusterCustom1.Length > 0 ? s.ClusterCustom1 : (_clusters.Any(c => c.Address == s.ClusterHost) ? "" : s.ClusterHost)), "host:porta, es. il nodo del tuo club.");
         _cluster2 = Row("Indirizzo tuo n. 2", Tb(s.ClusterCustom2), "host:porta.");
         _auto = Row("Connetti all'avvio", new CheckBox { IsChecked = s.ClusterAutoConnect });
+        Section("Band map");
+        _bmDesc = Row("Ordine", new CheckBox { IsChecked = s.BandmapDescending, Content = "Frequenze dall'alto verso il basso decrescenti" }, "Spento: la frequenza cresce scendendo (come QARTest). Il righello a sinistra si clicca per portare la radio su quella frequenza.");
+        _bmGaps = Row("Spazi liberi", new CheckBox { IsChecked = s.BandmapShowGaps, Content = "Mostra gli spazi senza spot dove chiamare CQ" }, "Calcolati dagli spot ricevuti: uno spazio senza spot non è per forza libero in aria.");
+        _bmColor = Row("Colore degli spazi", Tb(s.BandmapGapColor), "#AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).");
+        _bmNarrow = Row("Spazio minimo CW/RTTY/digitali (Hz)", Num(s.BandmapGapNarrowHz, 100, 10000));
+        _bmWide = Row("Spazio minimo SSB/AM/FM (Hz)", Num(s.BandmapGapWideHz, 500, 20000));
         Section("Altri programmi");
         _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)" });
         _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap).");
@@ -493,7 +502,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? "";
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? "";
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); _s.ScoreUpload = _upload.IsChecked == true; _s.ScoreUploadMinutes = (int)(_mins.Value ?? 5);
         _s.ScoreServers = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();

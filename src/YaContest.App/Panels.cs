@@ -174,11 +174,21 @@ public sealed record SpotItem(double FreqKHz, string Call, string Spotter, strin
 
 public sealed class SpotPanel : UserControl
 {
-    readonly StackPanel _list = new() { Margin = new Thickness(10, 4) };
+    readonly BandMapView _view = new();
     readonly List<SpotItem> _spots = new();
-    public MainWindow? Owner { get; set; }
+    MainWindow? _owner;
+    public MainWindow? Owner { get => _owner; set { _owner = value; _view.Owner = value; } }
+    string? _band;
 
-    public SpotPanel() => Content = Ui.Panel("Bandmap e cluster", new ScrollViewer { Content = _list }, manualChapter: 11);
+    public SpotPanel()
+    {
+        var zin = new Button { Content = "+", Padding = new Thickness(6, 0), FontSize = 12 };
+        var zout = new Button { Content = "−", Padding = new Thickness(6, 0), FontSize = 12 };
+        ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
+        zin.Click += (_, _) => _view.Zoom(1 / 1.5); zout.Click += (_, _) => _view.Zoom(1.5);
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, Children = { zin, zout } };
+        Content = Ui.Panel("Bandmap e cluster", _view, right, manualChapter: 11);
+    }
 
     public void Add(SpotItem s)
     {
@@ -190,40 +200,24 @@ public sealed class SpotPanel : UserControl
 
     public IReadOnlyList<SpotItem> Spots => _spots;
 
-    /// <summary>Disegna gli spot della banda (quella corrente se non indicata), nei modi del contest, con lo stato rispetto al log di adesso.</summary>
+    /// <summary>La frequenza della radio è cambiata: si ridisegna (la band map segue la radio).</summary>
+    public void RigMoved() => _view.InvalidateVisual();
+
+    /// <summary>Spot della banda (quella corrente se non indicata), nei modi del contest, con lo stato rispetto al log di adesso.</summary>
     public void Render(string? band = null)
     {
-        _list.Children.Clear();
         var now = DateTime.UtcNow;
         band ??= Owner?.CurrentBand;
+        if (band != _band) { _band = band; _view.ResetScroll(); }
         var svc = Owner?.Services;
-        foreach (var s in _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true)).OrderBy(x => x.FreqKHz).Take(120))
-        {
-            var status = svc?.SpotStatus(s) ?? "";
-            var bust = status == "doppio" ? null : svc?.BustedHint(s);
-            var row = new DockPanel { Margin = new Thickness(0, 2) };
-            if (bust != null) { status = "forse " + bust; ToolTip.SetTip(row, $"Spot forse sbagliato: {s.Call} non è nel MASTER.SCP, {bust} sì"); }
-            var st = Ui.Text(status, 11, false, "YaMuted"); DockPanel.SetDock(st, Dock.Right); row.Children.Add(st);
-            var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
-            p.Children.Add(Ui.Text(s.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), 13, false, "YaMuted", true));
-            // come N1MM: verde = due o più moltiplicatori nuovi diversi, rosso = uno
-            var c = Ui.Text(s.Call, 13, true, status == "molt.2" ? "YaMult2" : status == "molt." ? "YaMult1" : status == "doppio" ? "YaDupe" : "YaNew", true);
-            if (status == "doppio") c.TextDecorations = TextDecorations.Strikethrough;
-            if (bust != null) { c.FontStyle = FontStyle.Italic; c.Opacity = 0.7; }
-            p.Children.Add(c);
-            row.Children.Add(p);
-            row.Cursor = new Cursor(StandardCursorType.Hand);
-            var spot = s;
-            row.PointerPressed += (_, _) => Owner?.Services?.GoToSpot(spot);
-            _list.Children.Add(row);
-        }
-        if (_list.Children.Count == 0)
-        {
-            var msg = svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
-                : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
-                : "Cluster non collegato: Impostazioni › Rete.";
-            _list.Children.Add(Ui.Text(msg, 12, false, "YaMuted"));
-        }
+        _view.Band = band;
+        _view.Items = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true))
+            .OrderBy(x => x.FreqKHz).Take(200)
+            .Select(s => { var st = svc?.SpotStatus(s) ?? ""; return (s, st, st == "doppio" ? null : svc?.BustedHint(s)); }).ToList();
+        _view.EmptyMessage = svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
+            : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
+            : "Cluster non collegato: Impostazioni › Rete.";
+        _view.InvalidateVisual();
     }
 }
 

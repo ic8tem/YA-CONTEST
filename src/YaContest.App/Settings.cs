@@ -134,6 +134,13 @@ public sealed class Settings
     public string ClusterCustom1 { get; set; } = "";   // indirizzi scritti dall'utente (host:porta)
     public string ClusterCustom2 { get; set; } = "";
     public bool ClusterAutoConnect { get; set; }
+    // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
+    public bool BandmapDescending { get; set; }               // true = frequenze che scendono dall'alto in basso
+    public bool BandmapShowGaps { get; set; }                 // evidenzia gli spazi senza spot
+    public string BandmapGapColor { get; set; } = "#3338B000"; // colore degli spazi liberi (#AARRGGBB)
+    public int BandmapGapNarrowHz { get; set; } = 500;         // CW, RTTY e digitali
+    public int BandmapGapWideHz { get; set; } = 3500;          // SSB, AM, FM
+    public double BandmapKHzPerPixel { get; set; } = 0.04;     // zoom (pulsanti + e −)
     public bool N1mmUdp { get; set; } = true;
     /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>
     public bool VhfLink { get; set; } = true;

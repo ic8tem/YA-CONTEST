@@ -190,7 +190,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 **Punteggio.** Tabella per banda con QSO, punti e una colonna per ogni tipo di moltiplicatore, poi i totali, il punteggio, la formula, i doppi, il rate sugli ultimi 10 e 100 QSO e la durata.
 
-**Bandmap e cluster.** Gli spot della banda attuale degli ultimi 30 minuti, in ordine di frequenza (capitolo 11).
+**Bandmap e cluster.** Gli spot della banda attuale degli ultimi 30 minuti su un righello di frequenze cliccabile (capitolo 11).
 
 **Mappa.** Tre viste, dal menu a tendina del pannello: **Locatori (VHF)**, **Zone CQ**, **Zone ITU**. La vista di partenza dipende dal contest.
 
@@ -735,7 +735,14 @@ In contest il flusso RBN è di centinaia di spot al minuto: meglio un nodo vicin
 
 ### La bandmap
 
-Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ultimi 30 minuti (al massimo 120), in ordine di frequenza:
+Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ultimi 30 minuti (al massimo 200) alla loro frequenza, su un righello verticale come in QARTest:
+
+- **righello a sinistra** con le frequenze; **clic sul righello**: la radio va su quella frequenza (il suggerimento sotto il mouse dice dove);
+- **linea arancione**: la frequenza della radio; la band map la segue;
+- **rotella**: scorre la banda; **Ctrl + rotella** o i pulsanti **+ / −** nel titolo: zoom (la scelta resta);
+- le etichette vicine non si sovrappongono: scendono di una riga, con un trattino che punta alla frequenza vera;
+- **Ctrl+A**: fa apparire o scomparire la band map (nella disposizione grande la colonna si chiude e il log si allarga);
+- in **Impostazioni › Rete…**, sezione **Band map**: l'**ordine** (frequenze crescenti o decrescenti dall'alto verso il basso) e gli **spazi liberi**: se la casella è attiva, le zone della banda lontane da ogni spot almeno 500 Hz (CW, RTTY, digitali) o 3,5 kHz (SSB, AM, FM) si colorano col colore scelto (di serie verde trasparente, #3338B000); i due valori si cambiano lì. Sono calcolati solo dagli spot ricevuti: uno spazio senza spot non è per forza libero in aria;
 
 - colori come in N1MM: in verde chi vale almeno due moltiplicatori diversi, in rosso chi ne vale uno, in azzurro i nuovi, in grigio barrati i doppi; lo stato si ricalcola sul log a ogni cambiamento;
 - gli spot di bande fuori dal contest non entrano; gli spot di modi fuori dal contest non si mostrano (il modo è quello dichiarato dallo spot, altrimenti si deduce dalla frequenza);

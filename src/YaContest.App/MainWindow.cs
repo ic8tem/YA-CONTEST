@@ -360,7 +360,7 @@ public sealed partial class MainWindow : Window
         _layout = key;
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
         _tabs.Items.Clear();
-        _main.Children.Clear(); _main.ColumnDefinitions.Clear(); _main.RowDefinitions.Clear();
+        _main.Children.Clear(); _main.ColumnDefinitions.Clear(); _main.RowDefinitions.Clear(); _bandmapColWidth = null;
         foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? 112 : lay == "medium" ? 140 : 170;
         TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
 
@@ -423,6 +423,7 @@ public sealed partial class MainWindow : Window
 
     /// <summary>Ctrl+A (come QARTest): band map / cluster fa apparire o scomparire il riquadro.</summary>
     bool _bandmapHidden;
+    GridLength? _bandmapColWidth;
 
     void ToggleBandmap()
     {
@@ -441,7 +442,16 @@ public sealed partial class MainWindow : Window
             if (_bandmapHidden && ti.Parent is TabControl tc && tc.SelectedItem == ti)
                 tc.SelectedItem = tc.Items.OfType<TabItem>().FirstOrDefault(x => x != ti && x.IsVisible);
         }
-        else _spots.IsVisible = !_bandmapHidden;
+        else
+        {
+            _spots.IsVisible = !_bandmapHidden;
+            // band map in una colonna sua (disposizione grande): la colonna si chiude e il log si allarga
+            if (_spots.Parent == _main && Grid.GetColumn(_spots) is int c && c < _main.ColumnDefinitions.Count)
+            {
+                _bandmapColWidth ??= _main.ColumnDefinitions[c].Width;
+                _main.ColumnDefinitions[c].Width = _bandmapHidden ? new GridLength(0) : _bandmapColWidth.Value;
+            }
+        }
     }
 
     // ------------------------------------------------------------------ disposizione a zone scelte dall'utente
@@ -692,6 +702,7 @@ public sealed partial class MainWindow : Window
         RefreshRadio();
         // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
         if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); }
+        else _spots.RigMoved();
     }
 
     void RefreshRadio()

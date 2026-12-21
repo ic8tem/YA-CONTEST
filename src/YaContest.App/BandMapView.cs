@@ -1,0 +1,198 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+/// <summary>
+/// Band map grafica stile QARTest: righello delle frequenze a sinistra (clic = QSY della radio), spot alla loro
+/// frequenza con le etichette che non si sovrappongono, segno della frequenza della radio, ordine crescente o
+/// decrescente dall'alto, e a scelta gli spazi senza spot dove chiamare CQ.
+/// </summary>
+public sealed class BandMapView : Control
+{
+    const double RulerW = 72, LineH = 17;
+    public MainWindow? Owner { get; set; }
+    public IReadOnlyList<(SpotItem Spot, string Status, string? Bust)> Items { get; set; } = Array.Empty<(SpotItem, string, string?)>();
+    public string? Band { get; set; }
+    public string EmptyMessage { get; set; } = "";
+    double _offsetKHz;                       // spostamento con la rotella rispetto alla frequenza della radio
+    readonly List<(Rect Box, SpotItem Spot)> _hits = new();
+
+    Settings? S => Owner?.Settings;
+    double Kpp => Math.Clamp(S?.BandmapKHzPerPixel ?? 0.04, 0.005, 2);
+    bool Desc => S?.BandmapDescending == true;
+
+    public BandMapView() { ClipToBounds = true; Cursor = new Cursor(StandardCursorType.Arrow); }
+
+    public void ResetScroll() { _offsetKHz = 0; InvalidateVisual(); }
+
+    public void Zoom(double factor)
+    {
+        if (S == null) return;
+        S.BandmapKHzPerPixel = Math.Clamp(Kpp * factor, 0.005, 2); S.Save();
+        InvalidateVisual();
+    }
+
+    double Center()
+    {
+        double rig = Owner?.FreqKHz ?? 0;
+        var b = Band != null ? YaContest.Core.Model.Band.FromName(Band) : null;
+        if (b != null && (rig < b.LowKHz || rig > b.HighKHz)) rig = Items.Count > 0 ? Items[0].Spot.FreqKHz : b.LowKHz;
+        return rig + _offsetKHz;
+    }
+
+    // frequenza all'altezza y e viceversa
+    double TopKHz(double h) => Desc ? Center() + h / 2 * Kpp : Center() - h / 2 * Kpp;
+    double Y(double f, double top) => Desc ? (top - f) / Kpp : (f - top) / Kpp;
+    double F(double y, double top) => Desc ? top - y * Kpp : top + y * Kpp;
+
+    IBrush Br(string key, IBrush fallback) =>
+        this.TryFindResource(key, ActualThemeVariant, out var v) && v is IBrush b ? b : fallback;
+
+    static IBrush ParseColor(string s, IBrush fallback) =>
+        Color.TryParse((s ?? "").Trim(), out var c) ? new SolidColorBrush(c) : fallback;
+
+    public override void Render(DrawingContext ctx)
+    {
+        double w = Bounds.Width, h = Bounds.Height;
+        if (w < 10 || h < 10) return;
+        var text = Br("YaText", Brushes.White); var muted = Br("YaMuted", Brushes.Gray);
+        var panel = Br("YaPanel", Brushes.Black); var ruler = Br("YaBg", Brushes.DimGray);
+        var accent = Br("YaMult", Brushes.OrangeRed);
+        var tf = new Typeface(Ui.Mono);
+        double top = TopKHz(h);
+        double fLo = Math.Min(F(0, top), F(h, top)), fHi = Math.Max(F(0, top), F(h, top));
+        ctx.FillRectangle(panel, new Rect(0, 0, w, h));
+        ctx.FillRectangle(ruler, new Rect(0, 0, RulerW, h));
+
+        // spazi liberi per chiamare: centri distanti almeno «spazio minimo» da ogni spot, dentro la banda
+        var b = Band != null ? YaContest.Core.Model.Band.FromName(Band) : null;
+        if (S?.BandmapShowGaps == true && b != null)
+        {
+            var mode = Owner?.CurrentMode ?? Mode.CW;
+            double need = (mode is Mode.SSB or Mode.AM or Mode.FM ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
+            var gapBrush = ParseColor(S.BandmapGapColor, new SolidColorBrush(Color.FromArgb(0x33, 0x38, 0xB0, 0x00)));
+            var busy = Items.Select(i => i.Spot.FreqKHz).Where(f => f >= b.LowKHz && f <= b.HighKHz).OrderBy(f => f).ToList();
+            double from = b.LowKHz;
+            foreach (var f in busy.Append(b.HighKHz + need))
+            {
+                double to = f - need;
+                if (to > from) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
+                from = Math.Max(from, f + need);
+            }
+        }
+
+        // righello: passo principale scelto perché le etichette distino almeno ~70 px
+        double[] steps = { 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500 };
+        double major = steps.FirstOrDefault(s => s / Kpp >= 70, 500), minor = major / 5;
+        var tickPen = new Pen(muted, 1);
+        for (double f = Math.Floor(fLo / minor) * minor; f <= fHi + minor; f += minor)
+        {
+            double y = Y(f, top);
+            if (y < -1 || y > h + 1) continue;
+            bool isMajor = Math.Abs(f / major - Math.Round(f / major)) < 1e-6;
+            ctx.DrawLine(tickPen, new Point(RulerW - (isMajor ? 10 : 5), y), new Point(RulerW, y));
+            if (isMajor)
+            {
+                var lbl = (f / 1000).ToString(major < 1 ? "0.0000" : "0.000", CultureInfo.InvariantCulture);
+                var ft = new FormattedText(lbl, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 11, text);
+                ctx.DrawText(ft, new Point(RulerW - 12 - ft.Width, y - ft.Height / 2));
+            }
+        }
+        ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, 0), new Point(RulerW, h));
+
+        // frequenza della radio
+        double rig = Owner?.FreqKHz ?? 0;
+        if (rig >= fLo && rig <= fHi)
+        {
+            double y = Y(rig, top);
+            ctx.DrawLine(new Pen(accent, 2), new Point(0, y), new Point(w, y));
+        }
+
+        // spot: etichette in ordine verticale, spinte giù se si sovrappongono, con un trattino verso la frequenza vera
+        _hits.Clear();
+        double last = double.NegativeInfinity;
+        foreach (var it in Items.Select(i => (i, y: Y(i.Spot.FreqKHz, top))).Where(t => t.y >= -LineH && t.y <= h + LineH).OrderBy(t => t.y))
+        {
+            var (s, status, bust) = it.i;
+            double ly = Math.Max(it.y - LineH / 2, last + LineH);
+            last = ly;
+            var color = status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
+                      : status == "doppio" ? Br("YaDupe", Brushes.Gray) : Br("YaNew", text);
+            ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, it.y), new Point(RulerW + 6, ly + LineH / 2));
+            var call = new FormattedText(s.Call + (bust != null ? "?" : ""), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                new Typeface(Ui.Mono, bust != null ? FontStyle.Italic : FontStyle.Normal, FontWeight.Bold), 13, color);
+            double x = RulerW + 8;
+            ctx.DrawText(call, new Point(x, ly));
+            if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
+            var st = status.Length > 0 ? status : "";
+            if (bust != null) st = "forse " + bust;
+            if (st.Length > 0)
+            {
+                var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10, muted);
+                ctx.DrawText(sft, new Point(Math.Max(x + call.Width + 8, w - sft.Width - 4), ly + 2));
+            }
+            _hits.Add((new Rect(RulerW + 2, ly, w - RulerW - 2, LineH), s));
+        }
+        if (Items.Count == 0 && EmptyMessage.Length > 0)
+        {
+            var ft = new FormattedText(EmptyMessage, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans), 12, muted) { MaxTextWidth = Math.Max(40, w - RulerW - 16) };
+            ctx.DrawText(ft, new Point(RulerW + 8, 8));
+        }
+    }
+
+    void DrawSpan(DrawingContext ctx, IBrush br, double a, double b, double top, double w)
+    {
+        if (b <= a) return;
+        double y1 = Y(a, top), y2 = Y(b, top);
+        ctx.FillRectangle(br, new Rect(RulerW + 1, Math.Min(y1, y2), w - RulerW - 1, Math.Max(1, Math.Abs(y2 - y1))));
+    }
+
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        var p = e.GetCurrentPoint(this);
+        if (!p.Properties.IsLeftButtonPressed) return;
+        var pos = p.Position;
+        if (pos.X <= RulerW)
+        {
+            // clic sul righello: la radio va su quella frequenza
+            double f = Math.Round(F(pos.Y, TopKHz(Bounds.Height)), 2);
+            _offsetKHz = 0;
+            Owner?.Services?.SetFrequency(f);
+        }
+        else
+        {
+            var hit = _hits.FirstOrDefault(t => t.Box.Contains(pos));
+            if (hit.Spot != null) { _offsetKHz = 0; Owner?.Services?.GoToSpot(hit.Spot); }
+        }
+        e.Handled = true;
+        InvalidateVisual();
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        var pos = e.GetPosition(this);
+        Cursor = new Cursor(pos.X <= RulerW || _hits.Any(t => t.Box.Contains(pos)) ? StandardCursorType.Hand : StandardCursorType.Arrow);
+        ToolTip.SetTip(this, pos.X <= RulerW ? $"QSY a {F(pos.Y, TopKHz(Bounds.Height)).ToString("0.00", CultureInfo.InvariantCulture)} kHz" : null);
+    }
+
+    protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+    {
+        base.OnPointerWheelChanged(e);
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Zoom(e.Delta.Y > 0 ? 1 / 1.5 : 1.5);
+        else
+        {
+            // rotella: scorre la banda (40 px per scatto), nel verso dell'ordine scelto
+            _offsetKHz += (e.Delta.Y > 0 ? -1 : 1) * 40 * Kpp * (Desc ? -1 : 1);
+            InvalidateVisual();
+        }
+        e.Handled = true;
+    }
+}

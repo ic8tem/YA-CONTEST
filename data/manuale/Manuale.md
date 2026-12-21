@@ -651,7 +651,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 > NOTA: La diversity lavora con l'audio della radio dalla scheda audio. Con le radio in rete (audio LAN) si può usare l'SDR da solo.
 
-**Panadapter.** **Visualizza › Panadapter SDRplay…** apre una finestra a parte (si può spostare su un altro schermo) con lo spettro (sopra) e la cascata (sotto) di tutta la banda ricevuta dall'SDR (192 kHz di serie), anche fuori dal CW: se l'SDR non è già acceso, si accende per il panadapter.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** apre una finestra a parte (si può spostare su un altro schermo) con lo spettro (sopra) e la cascata (sotto) di tutta la banda ricevuta dall'SDR (192 kHz di serie), anche fuori dal CW: se l'SDR non è già acceso, si accende per il panadapter.
 
 - la scala in alto è nella frequenza vera, anche con i transverter (della radio o dell'SDR);
 - la **linea arancione** è la frequenza della radio; sotto il mouse una linea tratteggiata dice la frequenza del punto;
@@ -666,7 +666,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 **Contest VHF: chat ON4KST e cluster.** Con il modulo **YA-CONTEST-VHF** aperto e collegato alla chat ON4KST, i messaggi che contengono una frequenza della banda del contest («QRV 144.300», «cq 144,050 cw», «144300», anche l'abbreviazione «.370» che vale nella banda attuale) arrivano al panadapter: la stazione compare sullo spettro con l'etichetta **viola** e un riquadro. Nei contest VHF (bande da 50 MHz in su) a destra c'è una **colonna** con i messaggi ON4KST con frequenza (segnati KST) e gli spot del cluster della banda, i più recenti in alto; un clic su una riga = QSY e nominativo nel campo. La casella **Elenco** la mostra o la nasconde.
 
-**Velocità, media e colori.** Nella barra del panadapter, e in **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay**:
+**Velocità, media e colori.** Nella barra del panadapter, e in **Impostazioni › Radio, keyer e audio… › Panadapter**:
 
 - **righe/s**: velocità della cascata (da 2 a 40 righe al secondo);
 - **media**: media dello spettro su circa N righe (1 = nessuna): una linea più calma fa vedere meglio i segnali deboli;
@@ -675,9 +675,43 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 All'apertura la cascata si riempie dall'alto: sotto c'è il colore più basso della tavolozza finché la storia non arriva in fondo.
 
-**Skimmer CW (contest VHF).** Nei contest VHF, finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR), YA-CONTEST decodifica da solo il CW di tutta la banda ricevuta: trova le portanti strette sopra il rumore (le più forti per prime, fino a 12 insieme di serie), decodifica ognuna con il decodificatore classico e ne ricava i nominativi. Un nominativo entra nella band map solo se è stato ricevuto due volte, oppure una volta dopo CQ, TEST o DE se il MASTER.SCP lo conosce; il locatore trasmesso subito dopo va accanto (SKM JN45). Gli spot dello skimmer hanno un **rombo azzurro** davanti al nominativo e «SKM» con la velocità a destra; nel panadapter l'etichetta ha un riquadro tratteggiato e nella colonna laterale la sigla SKM. La frequenza è quella vera della portante (con i transverter). I nominativi che finiscono in **/B** sono **beacon**, e lo sono anche tutte le decodifiche nei segmenti dei beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **ambra**, in corsivo, con la scritta «beacon»; non sono né nuovi né moltiplicatori, Ctrl+Su/Giù li salta e il clic porta solo la radio ad ascoltarli, senza nominativo nel campo. La casella **Skimmer** nella barra del panadapter lo accende o lo spegne (accanto: canali aperti e nominativi trovati); in **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** ci sono anche il numero di **canali** e l'**SNR minimo** (10 dB di serie, misurato nel canale di circa 100 Hz). La decodifica regge bene i segnali da circa 6 dB sopra il rumore in 500 Hz; sotto, o con QSB forte e manipolazione a mano irregolare, può perdere caratteri o sbagliarli: un nominativo con «?» nella band map è forse sbagliato (non è nel MASTER.SCP ma uno simile sì).
+**Skimmer CW (contest VHF; con l'IC-7610 anche in HF).** Nei contest VHF, finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR), YA-CONTEST decodifica da solo il CW di tutta la banda ricevuta: trova le portanti strette sopra il rumore (le più forti per prime, fino a 12 insieme di serie), decodifica ognuna con il decodificatore classico e ne ricava i nominativi. Un nominativo entra nella band map solo se è stato ricevuto due volte, oppure una volta dopo CQ, TEST o DE se il MASTER.SCP lo conosce; il locatore trasmesso subito dopo va accanto (SKM JN45). Gli spot dello skimmer hanno un **rombo azzurro** davanti al nominativo e «SKM» con la velocità a destra; nel panadapter l'etichetta ha un riquadro tratteggiato e nella colonna laterale la sigla SKM. La frequenza è quella vera della portante (con i transverter). I nominativi che finiscono in **/B** sono **beacon**, e lo sono anche tutte le decodifiche nei segmenti dei beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **ambra**, in corsivo, con la scritta «beacon»; non sono né nuovi né moltiplicatori, Ctrl+Su/Giù li salta e il clic porta solo la radio ad ascoltarli, senza nominativo nel campo. La casella **Skimmer** nella barra del panadapter lo accende o lo spegne (accanto: canali aperti e nominativi trovati); in **Impostazioni › Radio, keyer e audio… › Panadapter** ci sono anche il numero di **canali** e l'**SNR minimo** (10 dB di serie, misurato nel canale di circa 100 Hz). La decodifica regge bene i segnali da circa 6 dB sopra il rumore in 500 Hz; sotto, o con QSB forte e manipolazione a mano irregolare, può perdere caratteri o sbagliarli: un nominativo con «?» nella band map è forse sbagliato (non è nel MASTER.SCP ma uno simile sì).
 
 Chiudendo la finestra l'SDR si spegne, se non serve al CW.
+
+### IC-7610: I/Q dalla porta USB 3 per panadapter e skimmer
+
+L'IC-7610 ha sul retro una presa **USB 3** che manda l'I/Q del ricevitore: 1,92 milioni di campioni al secondo, cioè circa **±960 kHz** intorno alla frequenza della radio. YA-CONTEST la può usare al posto di un SDRplay come sorgente del **panadapter** e dello **skimmer CW**: stesso spettro, cascata, etichette degli spot, clic = QSY, tasto destro = split, zoom. In HF si vede quasi una banda intera; in VHF, con la radio sulla IF di un transverter, la scala mostra le frequenze vere (144 MHz, non 28 MHz) grazie al transverter della radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**). Lo skimmer CW con l'IC-7610 lavora anche in HF, se la casella **Skimmer** è accesa, su circa ±200 kHz intorno alla frequenza della radio (l'I/Q per lo skimmer è ridotto a 480 kS/s per non pesare sul PC); nei contest VHF fa come con l'SDRplay. Il canale CW in diversity resta solo dell'SDRplay.
+
+**Cosa serve.**
+
+- Il **driver D3XX di FTDI** (la presa USB 3 dell'IC-7610 è un chip FTDI FT60x, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Lo installa l'utente dal sito FTDI (pagina «D3XX drivers»): su Windows FTD3XX.dll, su Linux libftd3xx.so, su macOS libftd3xx.dylib. **Non è incluso in YA-CONTEST** e il programma lo carica solo se c'è; senza, il panadapter IC-7610 dice che manca e il resto del programma funziona come sempre. Icom distribuisce il driver anche nel suo pacchetto I/Q per HDSDR (da verificare con la versione installata).
+- Un **buon cavo USB 3** collegato **direttamente** al PC, senza hub. Se il dispositivo sparisce dopo un po', ricollega il cavo o spegni e riaccendi la radio.
+- Il CAT della radio collegato come sempre (USB 2, LAN o COM): il centro dello spettro è la frequenza letta via CAT.
+- Nessun altro programma (HDSDR o simili) deve tenere aperta la porta I/Q nello stesso momento.
+
+**Impostazioni** (**Impostazioni › Radio, keyer e audio… › Panadapter**):
+
+- **Sorgente I/Q**: SDRplay oppure **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX**: vuoto = cerca la libreria nei percorsi standard; altrimenti il file (es. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) o la cartella che la contiene. Accanto c'è scritto se la libreria è stata trovata;
+- **IC-7610: spostamento del centro (Hz)** e **IC-7610: spettro invertito**: vedi sotto.
+
+All'apertura del panadapter YA-CONTEST apre la presa USB 3, accende l'uscita I/Q della radio (comando CI-V 1A 0B 01) e la spegne sempre alla chiusura (1A 0B 00), anche quando si esce dal programma. Se la radio non c'è o il cavo si stacca, il panadapter lo scrive e riprova da solo ogni 3 secondi. Quando la radio cambia frequenza il centro dello spettro la segue e la cascata scorre di lato invece di ripartire.
+
+**Da verificare alla prima prova con la radio.** Due cose non si sono potute provare senza un IC-7610:
+
+1. **Dove sta il centro.** YA-CONTEST considera centro dell'I/Q la frequenza della radio letta via CAT (VFO MAIN). Sintonizza un segnale noto (un beacon, una portante del calibratore, una stazione in CW a battimento zero) e guarda se la linea arancione della radio cade sul segnale. Se il segnale appare spostato di una quantità fissa, scrivi la differenza in **spostamento del centro (Hz)** (positiva se il centro dell'I/Q è sopra la frequenza della radio). Controlla anche se l'I/Q segue il ricevitore MAIN o il SUB e la frequenza mostrata dalla radio (ad esempio in CW o con il RIT); se segue il SUB, tieni la frequenza di lavoro sul MAIN.
+2. **Spettro invertito.** Alza la frequenza della radio di qualche kHz: i segnali sullo spettro devono spostarsi verso sinistra. Oppure metti la radio qualche kHz sotto un segnale noto: deve comparire a destra della linea arancione. Se è al contrario, spunta **spettro invertito**.
+
+**Linux: permessi sul dispositivo USB.** Senza permessi l'IC-7610 compare ma non si apre (il panadapter lo dice). Crea come amministratore il file `/etc/udev/rules.d/60-ic7610.rules` con una riga che dà l'accesso al gruppo del tuo utente, non a tutti (niente `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Poi `sudo udevadm control --reload-rules && sudo udevadm trigger`, controlla di essere nel gruppo (`groups`; se manca: `sudo usermod -aG plugdev $USER` e nuovo accesso) e ricollega il cavo. Al posto di `plugdev` puoi usare un gruppo apposta a cui appartiene solo il tuo utente.
+
+> NOTA: Il protocollo della presa USB 3 (comandi CI-V sul tubo 0x02, risposte sullo 0x82, I/Q a 16 bit sullo 0x84) è quello documentato da ic7610ftdi di Christoph Berg DF7CB (licenza MIT). Con YA_FAKE_IC7610=1 nell'ambiente il panadapter IC-7610 usa una radio simulata, per provare l'interfaccia senza radio.
 
 ### Transverter
 

@@ -280,6 +280,8 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _rotAuto = new() { Content = "Gira da solo verso la stazione quando il suo locatore è noto" };
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
+    readonly ComboBox _panSrc; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
+    static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)" };
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn; readonly NumericUpDown _skimCh, _skimSnr;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
@@ -342,7 +344,17 @@ public sealed class RadioDialog : FormDialog
         _sdrLna = Row("Stato LNA", Num(s.SdrplayLna, 0, 9), "0 = guadagno massimo; più alto = più attenuazione (dipende dal modello di RSP).");
         _sdrAgc = Row("AGC dell'SDR", new CheckBox { IsChecked = s.SdrplayAgc });
         _sdrLoLock = Row("LO lock", new CheckBox { IsChecked = s.SdrplayLoLock, Content = "centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)" }, "Si ricentra solo se la frequenza esce dalla banda ricevuta.");
-        Section("Panadapter SDRplay (spettro e cascata)");
+        Section("Panadapter (spettro e cascata)");
+        _panSrc = Row("Sorgente I/Q", Combo(PanSources.Values, PanSources.GetValueOrDefault(s.PanSource, PanSources[Settings.PanSourceSdrplay])),
+            "SDRplay: l'RSP della scheda «SDRplay in ricezione CW». IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere).");
+        var d3xx = AppServices.D3xxInstalled(s.Ic7610D3xxPath);
+        _d3xxPath = Row("IC-7610: libreria D3XX", Tb(s.Ic7610D3xxPath),
+            (d3xx ? "Libreria D3XX trovata. " : "Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). ") +
+            "Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.");
+        _icomOffset = Row("IC-7610: spostamento del centro (Hz)", Num(s.Ic7610CenterOffsetHz, -200000, 200000),
+            "Da verificare alla prima prova: 0 = il centro dell'I/Q è la frequenza della radio. Se una portante nota appare spostata, metti qui la differenza.");
+        _icomInvert = Row("IC-7610: spettro invertito", new CheckBox { IsChecked = s.Ic7610InvertIq, Content = "scambia sopra e sotto il centro" },
+            "Da verificare alla prima prova: se una portante sopra la frequenza della radio appare sotto, spunta qui.");
         _panSpeed = Row("Velocità della cascata (righe/s)", Num(s.PanWfRowsPerSec, 2, 40), "Righe nuove al secondo: più alta = la cascata scorre più in fretta (anche dalla barra del panadapter).");
         _panAvg = Row("Media dello spettro", Num(s.PanAvg, 1, 20), "1 = nessuna media; N = media esponenziale su circa N righe: linea più calma, segnali deboli più visibili.");
         _panPal = Row("Colori della cascata", Combo(YaContest.Sdr.WaterfallPalette.Names, YaContest.Sdr.WaterfallPalette.Names.Contains(s.PanPalette) ? s.PanPalette : "classica"));
@@ -351,7 +363,7 @@ public sealed class RadioDialog : FormDialog
         _panAuto = Row("Livello di base automatico", new CheckBox { IsChecked = s.PanAutoFloor, Content = "segue il rumore (di serie spento: scala fissa)" });
         _panSpots = Row("Spot sul panadapter", new CheckBox { IsChecked = s.PanSpots, Content = "nominativi del cluster e della chat ON4KST sopra lo spettro" }, "Clic sul nominativo = QSY e nominativo nel campo, come nella band map. In viola le stazioni annunciate nella chat ON4KST (modulo VHF).");
         _panSide = Row("Elenco laterale (VHF)", new CheckBox { IsChecked = s.PanSideList, Content = "nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della banda" });
-        _skimOn = Row("Skimmer CW (VHF)", new CheckBox { IsChecked = s.SkimmerOn, Content = "nei contest VHF decodifica il CW di tutta la banda ricevuta dall'SDR" },
+        _skimOn = Row("Skimmer CW", new CheckBox { IsChecked = s.SkimmerOn, Content = "nei contest VHF (con l'IC-7610 anche in HF) decodifica il CW di tutta la banda ricevuta" },
             "Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM; quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.");
         _skimCh = Row("Canali dello skimmer", Num(s.SkimmerMaxChannels, 4, 32), "Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).");
         _skimSnr = Row("SNR minimo dello skimmer (dB)", Num(s.SkimmerMinSnrDb, 4, 30), "Una portante si decodifica solo se supera il rumore di tanto (misurato nel canale di circa 100 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.");
@@ -455,6 +467,8 @@ public sealed class RadioDialog : FormDialog
         _s.SdrplayOn = _sdrOn.IsChecked == true; _s.SdrplayDiversity = _sdrDiv.IsChecked == true; _s.SdrplayAgc = _sdrAgc.IsChecked == true;
         _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);
         _s.PanWfRowsPerSec = (int)(_panSpeed.Value ?? 12); _s.PanAvg = (int)(_panAvg.Value ?? 3); _s.PanPalette = _panPal.SelectedItem as string ?? "classica"; _s.PanSpots = _panSpots.IsChecked == true; _s.PanSideList = _panSide.IsChecked == true; _s.PanFloorDb = (double)(_panFloor.Value ?? -100); _s.PanRangeDb = (double)(_panRange.Value ?? 50); _s.PanAutoFloor = _panAuto.IsChecked == true;
+        _s.PanSource = PanSources.FirstOrDefault(kv => kv.Value == _panSrc.SelectedItem as string).Key ?? Settings.PanSourceSdrplay;
+        _s.Ic7610D3xxPath = (_d3xxPath.Text ?? "").Trim(); _s.Ic7610CenterOffsetHz = (double)(_icomOffset.Value ?? 0); _s.Ic7610InvertIq = _icomInvert.IsChecked == true;
         _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;

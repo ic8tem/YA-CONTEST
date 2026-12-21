@@ -118,7 +118,16 @@ public sealed class Settings
     public bool SdrplayLoLock { get; set; } = true;
     public double SdrXvtrLoMHz { get; set; } = 116;
     public bool SdrXvtrInverted { get; set; }
-    // ---- Panadapter SDRplay (spettro e cascata): velocità, media, colori, spot ed elenco laterale ----
+    // ---- Panadapter (spettro e cascata): sorgente I/Q, velocità, media, colori, spot ed elenco laterale ----
+    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610";
+    /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay oppure l'uscita I/Q USB 3 dell'IC-7610.</summary>
+    public string PanSource { get; set; } = PanSourceSdrplay;
+    /// <summary>IC-7610: libreria D3XX di FTDI (file o cartella); vuoto = percorsi standard. Non è inclusa in YA-CONTEST.</summary>
+    public string Ic7610D3xxPath { get; set; } = "";
+    /// <summary>IC-7610: centro dell'I/Q rispetto alla frequenza della radio (Hz), da verificare alla prima prova.</summary>
+    public double Ic7610CenterOffsetHz { get; set; }
+    /// <summary>IC-7610: spettro invertito (segno di Q), da verificare alla prima prova; di serie spento.</summary>
+    public bool Ic7610InvertIq { get; set; }
     public int PanWfRowsPerSec { get; set; } = 12;      // righe della cascata al secondo (2–40)
     public int PanAvg { get; set; } = 3;                // media dello spettro: 1 = nessuna, N = esponenziale su circa N righe
     public string PanPalette { get; set; } = "blu notte"; // tavolozza della cascata (WaterfallPalette.Names)

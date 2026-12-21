@@ -41,7 +41,7 @@ public sealed class PanadapterWindow : Window
     {
         _svc = svc; _w = w;
         var s = w.Settings;
-        Title = "YA-CONTEST — panadapter SDRplay"; Width = 1200; Height = 460;
+        Title = "YA-CONTEST — panadapter " + svc.PanSourceName; Width = 1200; Height = 460;
         this.Res(BackgroundProperty, "YaPanel");
         _view = new PanadapterView(svc, w);
         var zin = new Button { Content = "+", Padding = new Thickness(8, 0) }; var zout = new Button { Content = "−", Padding = new Thickness(8, 0) };
@@ -88,7 +88,7 @@ public sealed class PanadapterWindow : Window
         _view.ScaleChanged += UpdScale; UpdScale();
         // skimmer CW (contest VHF): acceso/spento e stato
         var skim = new CheckBox { Content = "Skimmer", IsChecked = s.SkimmerOn, VerticalAlignment = VerticalAlignment.Center };
-        ToolTip.SetTip(skim, "Contest VHF: decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)");
+        ToolTip.SetTip(skim, "Contest VHF (con l'IC-7610 anche in HF): decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)");
         skim.IsCheckedChanged += (_, _) => { s.SkimmerOn = skim.IsChecked == true; s.Save(); svc.UpdateSkimmer(); };
         var skimLbl = new TextBlock { VerticalAlignment = VerticalAlignment.Center, FontSize = 11 };
         skimLbl.Res(TextBlock.ForegroundProperty, "YaMuted");
@@ -121,7 +121,7 @@ public sealed class PanadapterWindow : Window
         svc.PanadapterRow += _onRow;
         _onKst = () => { _view.RefreshSpots(); UpdateSide(); };
         svc.KstSpotsChanged += _onKst;
-        _timer.Tick += (_, _) => { UpdScale(); UpdSkim(); svc.ApplyPanadapterSettings(); _view.RefreshSpots(); UpdateSide(); UpdateSplit(); };   // anche le impostazioni cambiate dal dialogo
+        _timer.Tick += (_, _) => { Title = "YA-CONTEST — panadapter " + svc.PanSourceName; if (!_view.HasData) _view.InvalidateVisual(); UpdScale(); UpdSkim(); svc.ApplyPanadapterSettings(); _view.RefreshSpots(); UpdateSide(); UpdateSplit(); };   // anche le impostazioni cambiate dal dialogo
         _timer.Start();
         UpdateSide(); UpdateSplit();
         Closed += (_, _) => { _timer.Stop(); svc.PanadapterRow -= _onRow; svc.KstSpotsChanged -= _onKst; svc.ClosePanadapter(); };
@@ -214,6 +214,8 @@ public sealed class PanadapterView : Control
     double _viewLo = double.NaN;   // primo Hz (IF dell'SDR) mostrato: se cambia, la cascata riparte
     public event Action? ZoomChanged;
     double ViewSpan => _rate / Zooms[_zi];
+    /// <summary>È arrivata almeno una riga (altrimenti si mostra lo stato della sorgente).</summary>
+    public bool HasData => _rate > 0;
     public string ZoomLabel => _rate > 0 ? $"×{Zooms[_zi]} · {ViewSpan / 1000:0.#} kHz" : $"×{Zooms[_zi]}";
     static readonly IBrush KstBrush = new SolidColorBrush(Color.Parse("#C77DFF"));
     static readonly IBrush SplitBrush = new SolidColorBrush(Color.Parse("#FF3B3B"));
@@ -263,16 +265,36 @@ public sealed class PanadapterView : Control
         InvalidateVisual();
     }
 
+    /// <summary>Sposta la storia della cascata di <paramref name="sh"/> colonne (positivo = la vista va verso l'alto in frequenza).</summary>
+    void ShiftHistory(int sh)
+    {
+        const float empty = -300f;   // sotto qualunque livello di base: colore più scuro
+        void Shift(float[] a)
+        {
+            if (sh > 0) { Array.Copy(a, sh, a, 0, Cols - sh); Array.Fill(a, empty, Cols - sh, sh); }
+            else { Array.Copy(a, 0, a, -sh, Cols + sh); Array.Fill(a, empty, 0, -sh); }
+        }
+        for (int r = 0; r < _count; r++) Shift(_hist[(_head + r) % Rows]);
+        Shift(_last);
+    }
+
     /// <summary>Riga nuova (bin in dB, centro IF dell'SDR, campionamento): si riduce a <see cref="Cols"/> colonne col massimo.</summary>
     public void AddRow(float[] bins, double centerIfHz, double rate)
     {
-        if (rate != _rate || Math.Abs(centerIfHz - _centerIf) > 1) { _count = 0; }   // cambiato centro: la cascata riparte
+        // IC-7610: il centro segue la radio a ogni QSY, quindi la cascata scorre di lato invece di ripartire
+        bool follow = _svc.PanCenterFollowsRig && rate == _rate;
+        if (rate != _rate || !follow && Math.Abs(centerIfHz - _centerIf) > 1) { _count = 0; }   // cambiato centro: la cascata riparte
         bool firstRate = _rate <= 0;
         _centerIf = centerIfHz; _rate = rate;
         if (firstRate) { ZoomChanged?.Invoke(); RefreshSpots(); }
-        // finestra mostrata (con lo zoom): se si sposta di più di una colonna la cascata riparte
-        double lo = ViewCenter() - ViewSpan / 2;
-        if (double.IsNaN(_viewLo) || Math.Abs(lo - _viewLo) > ViewSpan / Cols) { _viewLo = lo; _count = 0; }
+        // finestra mostrata (con lo zoom): se si sposta di più di una colonna la cascata riparte (o scorre, vedi sopra)
+        double lo = ViewCenter() - ViewSpan / 2, colHz = ViewSpan / Cols;
+        if (double.IsNaN(_viewLo) || Math.Abs(lo - _viewLo) > colHz)
+        {
+            int sh = double.IsNaN(_viewLo) ? Cols : (int)Math.Round((lo - _viewLo) / colHz);
+            if (follow && _count > 0 && Math.Abs(sh) < Cols / 2) { ShiftHistory(sh); _viewLo += sh * colHz; }
+            else { _viewLo = lo; _count = 0; }
+        }
         var row = _hist[_head = (_head - 1 + Rows) % Rows];
         int n = bins.Length;
         // media dello spettro: esponenziale su circa N righe (N = 1: nessuna)
@@ -285,7 +307,7 @@ public sealed class PanadapterView : Control
             float m = float.MinValue;
             for (int k = a; k < b && k < bins.Length; k++) if (bins[k] > m) m = bins[k];
             row[c] = m;
-            _last[c] = _count == 0 ? m : _last[c] + alpha * (m - _last[c]);
+            _last[c] = _count == 0 || _last[c] < -299 ? m : _last[c] + alpha * (m - _last[c]);   // colonna appena entrata di lato: valore pieno
         }
         // fondo del rumore seguito piano: 20° percentile della riga
         var sorted = (float[])row.Clone(); Array.Sort(sorted);
@@ -317,7 +339,7 @@ public sealed class PanadapterView : Control
         ctx.FillRectangle(Brushes.Black, new Rect(0, 0, w, h));
         if (_rate <= 0)
         {
-            var ft = new FormattedText(_svc.SdrRunning ? "In attesa dei dati dell'SDR…" : "SDRplay spento", CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans), 13, muted);
+            var ft = new FormattedText(_svc.PanadapterWaitText, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans), 13, muted) { MaxTextWidth = Math.Max(100, w - 24) };
             ctx.DrawText(ft, new Point(12, 12)); return;
         }
         double specH = SpecH(h), wfTop = AxisH + specH;

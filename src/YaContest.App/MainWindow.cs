@@ -269,61 +269,98 @@ public sealed partial class MainWindow : Window
     {
         // solo InputGesture (scritta nel menu): i tasti rapidi li gestisce OnKey, così funzionano anche a menu mai aperto
         MenuItem Item(string h, Action a, KeyGesture? g = null) { var m = new MenuItem { Header = h }; m.Click += (_, _) => a(); if (g != null) m.InputGesture = g; return m; }
+        MenuItem Sub(string h, params object[] items) => new MenuItem { Header = h, ItemsSource = items };
+        static KeyGesture G(Key k, KeyModifiers m = KeyModifiers.None) => new(k, m);
         var file = new MenuItem { Header = "File" };
         file.ItemsSource = new object[]
         {
             Item("Nuovo contest…", () => _ = PickContest()),
             Item("Apri log…", () => _ = OpenLogFile()),
+            Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
+            new Separator(),
+            Sub("Esporta",
+                Item("Cabrillo…", () => _ = Services!.ExportAsync("cabrillo")),
+                Item("ADIF…", () => _ = Services!.ExportAsync("adif")),
+                Item("EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
+                Item("CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
+                Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
+                Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary"))),
+            Sub("Importa",
+                Item("Log Cabrillo o ADIF…", () => _ = Services!.ImportAsync()),
+                Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
+                Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
+            Item("Invia tutto il log a Club Log", () => _ = Services?.UploadLogToClubLogAsync()),
             new Separator(),
             Item("Verifica del regolamento…", ShowRulesCheck),
-            Item("Esporta Cabrillo…", () => _ = Services!.ExportAsync("cabrillo")),
-            Item("Esporta ADIF…", () => _ = Services!.ExportAsync("adif")),
-            Item("Esporta EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
-            Item("Esporta CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
-            Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
-            Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary")),
             new Separator(),
-            Item("Importa Cabrillo/ADIF…", () => _ = Services!.ImportAsync()),
-            Item("Importa definizione N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
-            Item("Importa macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync()),
-            new Separator(),
-            Item("Esci", Close),
+            Item("Esci", Close, G(Key.E, KeyModifiers.Alt)),
         };
         var edit = new MenuItem { Header = "Modifica" };
-        edit.ItemsSource = new object[] { Item("Annulla ultima modifica al log", UndoLast, new KeyGesture(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)), Item("Modifica QSO selezionato", EditSelected), Item("Cancella QSO selezionato", DeleteSelected), Item("Moltiplicatori per banda e per modo…", OpenMultWindow, new KeyGesture(Key.M, KeyModifiers.Control)) };
-        var conf = new MenuItem { Header = "Impostazioni" };
+        edit.ItemsSource = new object[]
+        {
+            Item("Annulla ultima modifica al log", UndoLast, G(Key.Z, KeyModifiers.Control | KeyModifiers.Shift)),
+            new Separator(),
+            Item("Modifica QSO selezionato (o l'ultimo)", EditSelectedOrLast, G(Key.S, KeyModifiers.Control | KeyModifiers.Shift)),
+            Item("Cancella QSO selezionato", DeleteSelected, G(Key.Delete)),
+            Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
+        };
         MenuItem? enterItem = null, rowsItem = null, mapItem = null;
         string MapLabel() => $"Mappa nei contest VHF: {(_s.ShowVhfMap ? "sì" : "no")} — cambia";
         string RowsLabel() => RowsLabelFor(_s.LogVisibleRows);
         string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
-        conf.ItemsSource = new object[]
+        var view = new MenuItem { Header = "Visualizza" };
+        view.ItemsSource = new object[]
         {
-            Item("Disposizione pannelli…", () => _ = new LayoutDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RelayoutNow))),
-            Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; PanelFontScope.Init(_s); PanelFontScope.Refresh(this); ApplyScale(); }))),
-            Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
+            Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
+            Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
+            Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter SDRplay…", OpenPanadapter),
-            Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => { if (_session != null) OpenContest(_session.Def.Id, _session.FilePath); Services?.OnContestChanged(); }); }); }),
-            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
-            Item("Macro e messaggi vocali…", () => OpenMacros(0)),
-            enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
+            new Separator(),
             mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
             {
                 int[] opts = LogRowOptions;
                 SetLogRows(opts[(Array.IndexOf(opts, _s.LogVisibleRows) + 1) % opts.Length]);
             }),
+            Item("Disposizione pannelli…", () => _ = new LayoutDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RelayoutNow))),
+            Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; PanelFontScope.Init(_s); PanelFontScope.Refresh(this); ApplyScale(); }))),
             Item("Tema chiaro / scuro", ToggleTheme),
+        };
+        var conf = new MenuItem { Header = "Impostazioni" };
+        conf.ItemsSource = new object[]
+        {
+            Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
+            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => { if (_session != null) OpenContest(_session.Def.Id, _session.FilePath); Services?.OnContestChanged(); }); }); }),
             new Separator(),
-            Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
-            Item("Invia tutto il log a Club Log", () => _ = Services?.UploadLogToClubLogAsync()),
-            Item("Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…", () => OpenFolder(AppServices.DataDir)),
+            Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Macro e messaggi vocali…", () => OpenMacros(0)),
+            enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
+            new Separator(),
+            Sub("Banche dati",
+                Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
+                Item("Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…", () => OpenFolder(AppServices.DataDir))),
             Item("Apri cartella messaggi vocali (a.wav … z.wav, 0.wav … 9.wav)…", () => OpenFolder(AppServices.VoiceDir)),
-            Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
-        help.ItemsSource = new object[] { Item("Manuale d'uso", () => new ManualWindow().Show(this), new KeyGesture(Key.F1, KeyModifiers.Shift)), Item("Manuale in PDF (da stampare)", OpenManualPdf), Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), new KeyGesture(Key.H, KeyModifiers.Alt)), Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)), Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)), Item("Controlla aggiornamenti del programma", () => _ = Services?.CheckAppUpdateAsync(true)), AppUpdItem(), Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()), Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)), Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)) };
-        return new Menu { ItemsSource = new[] { file, edit, conf, help }, VerticalAlignment = VerticalAlignment.Center };
+        help.ItemsSource = new object[]
+        {
+            Item("Manuale d'uso", () => new ManualWindow().Show(this), G(Key.F1, KeyModifiers.Shift)),
+            Item("Manuale in PDF (da stampare)", OpenManualPdf),
+            Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), G(Key.H, KeyModifiers.Alt)),
+            new Separator(),
+            Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
+            Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)),
+            new Separator(),
+            Item("Controlla aggiornamenti del programma", () => _ = Services?.CheckAppUpdateAsync(true)),
+            AppUpdItem(),
+            new Separator(),
+            Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()),
+            Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)),
+            new Separator(),
+            Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)),
+        };
+        return new Menu { ItemsSource = new[] { file, edit, view, conf, help }, VerticalAlignment = VerticalAlignment.Center };
     }
 
     Control BuildEntry()

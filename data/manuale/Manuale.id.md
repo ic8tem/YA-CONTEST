@@ -81,18 +81,18 @@ Isi folder profil:
 2. **File › Nuovo contest…** (File › Kontes baru…): pilih kontes (bab 4).
 3. **Impostazioni › Radio, keyer e audio…** (Pengaturan › Radio, keyer, dan audio…): koneksi radio, PTT, CW, RTTY, audio.
 4. **Impostazioni › Rete…** (Pengaturan › Jaringan…): cluster, UDP, skor online.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Pengaturan › Unduh cty.dat dan MASTER.SCP terbaru).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Pengaturan › Basis data › Unduh cty.dat dan MASTER.SCP terbaru).
 6. Untuk phone: **Impostazioni › Macro e messaggi vocali…** (Pengaturan › Makro dan pesan suara…).
 
 ### Memperbarui basis data
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** mengunduh `cty.dat` dari country-files.com (AD1C) dan `MASTER.SCP` dari supercheckpartial.com. File disimpan di profil; program langsung membacanya lagi dan membuka ulang kontes, sehingga negara dan poin dihitung ulang. Pesan di bilah bawah memberi tahu apa yang diperbarui.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** mengunduh `cty.dat` dari country-files.com (AD1C) dan `MASTER.SCP` dari supercheckpartial.com. File disimpan di profil; program langsung membacanya lagi dan membuka ulang kontes, sehingga negara dan poin dihitung ulang. Pesan di bilah bawah memberi tahu apa yang diperbarui.
 
 **Pembaruan program.** Setiap kali mulai (setelah 15 detik) lalu setiap 6 jam, YA-CONTEST memeriksa di GitHub apakah ada versi yang lebih baru (termasuk versi uji). Jika ada, sebuah jendela menawarkannya: di Windows **Scarica e installa** (Unduh dan pasang) mengunduh setup yang tepat (64 bit atau Windows 7 32 bit) lalu menjalankannya, program menutup dan log serta pengaturan tetap ada; di sistem lain halaman rilis dibuka. **Salta questa versione** (Lewati versi ini) tidak menawarkannya lagi saat mulai. **Aiuto › Controlla aggiornamenti del programma** (Bantuan › Periksa pembaruan program) melakukan pemeriksaan secara manual; **Aiuto › Controllo automatico degli aggiornamenti** (Bantuan › Pemeriksaan pembaruan otomatis) menyalakan atau mematikannya.
 
 **Basis data bawaan.** Paket sudah berisi `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokator VHF), dan `vhfdb_eme_ghz.txt` (EME dan GHz) di folder `data/db` program: partial check, N+1, dan lokator langsung berfungsi. File dengan nama yang sama di folder `dati` profil menggantikan yang bawaan. Saat pertama kali mulai, lalu setiap 7 hari, program sendiri mengunduh `cty.dat` dan `MASTER.SCP` terbaru (diam-diam; pesan hanya muncul jika ada yang baru). Lokator VHF dari robot IARU tidak diunduh otomatis, karena situsnya tidak mengizinkan program: salinan bawaan tetap dipakai sampai Anda menaruh yang baru di folder `dati`. Jika partial check tidak menemukan basis data apa pun, di panel muncul peringatan beserta solusinya.
 
-**Impostazioni › Apri cartella banche dati…** (Pengaturan › Buka folder basis data…) membuka folder `dati`. Anda bisa menyalin secara manual:
+**Impostazioni › Banche dati › Apri cartella banche dati…** (Pengaturan › Basis data › Buka folder basis data…) membuka folder `dati`. Anda bisa menyalin secara manual:
 
 | File | Kegunaan |
 |---|---|
@@ -102,8 +102,11 @@ Isi folder profil:
 | `CALL3*` | lokator callsign (VHF) |
 | `*VHF*.csv` | lokator callsign (VHF) |
 | `*EME*.txt` | lokator stasiun EME |
+| `groups.json`, `dxcc_matches_one_iota.json` | daftar resmi IOTA: nama grup, pemeriksaan referensi, referensi yang diusulkan (lihat di bawah) |
 
-Basis data dibaca saat program dimulai, di latar belakang.
+Basis data dibaca saat program dimulai, di latar belakang; **Impostazioni › Banche dati › Ricarica le banche dati** (Pengaturan › Basis data › Muat ulang basis data) membacanya lagi tanpa memulai ulang.
+
+**Daftar IOTA.** File resmi dari iota-world.org hanya untuk penggunaan pribadi non-komersial, jadi tidak disertakan dalam paket dan program tidak mengunduhnya sendiri. Unduh sendiri dari halaman **Downloads** di iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…** (Pengaturan › Basis data › Daftar IOTA: halaman Downloads iota-world.org…)): yang diperlukan adalah `groups.json` dan `dxcc_matches_one_iota.json`. Taruh di folder `dati` (**Elenco IOTA: apri la cartella dove metterlo…** (Daftar IOTA: buka folder tempat menaruhnya…)) lalu muat ulang basis data. Jika tidak ada, saat membuka kontes dengan kolom IOTA muncul sekali peringatan beserta solusinya; program tetap berjalan, tanpa nama grup dan tanpa pemeriksaan referensi.
 
 ## 3. Jendela utama
 
@@ -132,7 +135,7 @@ Di kiri: `QSO`, `Punti` (poin), `Molt.` (multiplier), `QTC`, `ODX` (VHF), `Rate`
 
 ### Tata letak otomatis
 
-Bila **Impostazioni › Disposizione pannelli…** (Pengaturan › Tata letak panel…) diatur ke «automatica» (otomatis, bawaan), tata letak bergantung pada lebar jendela dibagi ukuran yang dipilih di Caratteri e dimensione (Font dan ukuran):
+Bila **Visualizza › Disposizione pannelli…** (Tampilan › Tata letak panel…) diatur ke «automatica» (otomatis, bawaan), tata letak bergantung pada lebar jendela dibagi ukuran yang dipilih di Caratteri e dimensione (Font dan ukuran):
 
 | Lebar | Tata letak |
 |---|---|
@@ -140,7 +143,7 @@ Bila **Impostazioni › Disposizione pannelli…** (Pengaturan › Tata letak pa
 | 1200–1700 px (sedang) | di kiri bandmap; log, Check partial (partial check) tetap, tab (Mappa, QTC, Punti) |
 | lebih dari 1700 px (lebar) | di kiri bandmap; di tengah log dengan teks diterima dan QTC berdampingan di bawahnya; di kanan Check di atas dan tab di bawah (pada kontes VHF dengan peta: peta besar di kanan atas, Check dan Punti dalam tab di bawahnya) |
 
-Pada kontes VHF peta bersifat opsional: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Pengaturan › Peta pada kontes VHF: ya/tidak — ganti) (bawaan ya).
+Pada kontes VHF peta bersifat opsional: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Tampilan › Peta pada kontes VHF: ya/tidak — ganti) (bawaan ya).
 
 Di antara kolom ada pemisah yang dapat diseret dengan mouse untuk melebarkan atau menyempitkan kolom (band map, log, check, poin/peta); lebar yang dipilih tetap tersimpan, untuk setiap tata letak.
 
@@ -148,11 +151,11 @@ Panel **Testo ricevuto** (Teks diterima) hanya muncul pada mode digital (RTTY, P
 
 **Pita skor.** Di bawah pita radio, dengan huruf besar: QSO, poin, multiplier (jika kontes memilikinya), QTC, dan rate. Di pita radio, di samping status radio: pada kontes VHF **ODX** (callsign dan km), dengan skor di kanan pita; di HF **skor**. Di log, kolom terakhir menampilkan multiplier baru dan, pada kontes dengan bonus (IAC: kotak baru), bonus yang didapat dengan QSO itu (mis. «bonus +500 JN61»).
 
-**Baris log.** Klik kanan pada baris log membuka jendela edit QSO tersebut (OK menyimpan, Batal membiarkannya seperti semula; skor dihitung ulang dari awal dalam kedua kasus). Klik kanan pada bagian log yang kosong membuka menu untuk memilih berapa baris yang ditampilkan (semua, 5, 10, 15, 20 terakhir). **Impostazioni › Righe del log: … — cambia** (Pengaturan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
+**Baris log.** Klik kanan pada baris log membuka jendela edit QSO tersebut (OK menyimpan, Batal membiarkannya seperti semula; skor dihitung ulang dari awal dalam kedua kasus). Klik kanan pada bagian log yang kosong membuka menu untuk memilih berapa baris yang ditampilkan (semua, 5, 10, 15, 20 terakhir). **Visualizza › Righe del log: … — cambia** (Tampilan › Baris log: … — ganti) berganti secara bergiliran antara semua, 5, 10, 15, 20 terakhir. Dengan angka, tinggi log sesuai jumlah baris itu dan sisa ruang dipakai untuk teks diterima dan waterfall.
 
 ### Tata letak zona kustom
 
-Di **Impostazioni › Disposizione pannelli…** centang **Personalizzata** (Kustom) dan pilih zona untuk setiap panel:
+Di **Visualizza › Disposizione pannelli…** centang **Personalizzata** (Kustom) dan pilih zona untuk setiap panel:
 
 | Zona | Posisi |
 |---|---|
@@ -179,7 +182,7 @@ Beberapa panel di zona yang sama menjadi tab. Zona kosong menghilang; tanpa zona
 
 ### Font dan ukuran
 
-**Impostazioni › Caratteri e dimensione…** (Pengaturan › Font dan ukuran…):
+**Visualizza › Caratteri e dimensione…** (Tampilan › Font dan ukuran…):
 
 | Kotak | Fungsi |
 |---|---|
@@ -192,7 +195,7 @@ Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar t
 
 **Per bagian jendela.** Di bawah kotak umum ada tabel dengan satu baris untuk setiap bagian jendela: Log, Bandmap dan cluster, Check partial, Teks diterima (RTTY/CW), Poin, QTC, Peta, dan Baris input (callsign, kolom exchange, dan baris informasi di bawahnya; tombol F1–F12 tidak). Untuk masing-masing pilih **huruf** («come il resto» (seperti yang lain) = yang umum) dan **ukuran** dalam poin, mengacu pada teks utama bagian itu (misalnya callsign partial check atau kolom callsign); «auto» = ukuran bawaan, ditulis dalam kurung. Sisa bagian (judul, header, kolom) membesar atau mengecil secara proporsional, termasuk callsign yang digambar di bandmap dan tulisan di peta. Pratinjau menampilkan pilihan; **Ripristina** (Pulihkan) mengembalikan satu baris ke «come il resto / auto», **Ripristina tutte le sezioni** (Pulihkan semua bagian) mengembalikan semuanya. Pilihan berlaku langsung setelah OK, tanpa memulai ulang, dan ditambahkan ke Ukuran umum (%).
 
-**Tema chiaro / scuro** (Tema terang / gelap, menu Impostazioni) langsung mengganti warna; tema bawaan adalah gelap.
+**Tema** (menu Visualizza › Tema (Tampilan › Tema)) memilih salah satu dari enam tema NBMODES-IC8TEM: **Chiaro** (Terang), **Notte** (Malam), **Nero** (Hitam), **Pastello azzurro** (Biru pastel), **Malva** (Ungu muda) dan **Scia meteorica** (Jejak meteor) (Notte, Nero, dan Scia meteorica adalah tema gelap). Titik menandai tema yang dipakai; pergantian langsung berlaku, tanpa memulai ulang, juga untuk band map, peta, dan jendela dialog, dan tetap tersimpan. Tema bawaan adalah Notte; yang dulu memakai tema gelap lama mendapat Notte, yang memakai tema terang mendapat Chiaro.
 
 ### Panel-panel
 
@@ -200,7 +203,7 @@ Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar t
 
 **Partial check.** Empat kelompok: callsign dari MASTER.SCP/Master.dta yang mengandung apa yang Anda ketik (yang persis sama diberi warna), **N+1** (callsign yang berbeda satu karakter, diurutkan menurut kesalahan khas mode tersebut), **Nel log** (Di log: QSO terakhir dengan callsign serupa; yang di band saat ini berwarna abu-abu), **Call history / locatore** (Call history / lokator). Klik pada callsign: masuk ke kolom callsign.
 
-**Multiplier per band dan per mode** (**Modifica › Moltiplicatori per banda e per modo…** (Edit › Multiplier per band dan per mode…) atau **Ctrl+M**): jendela dengan satu tabel untuk setiap jenis multiplier (negara, zona, IOTA, provinsi…); untuk setiap nilai yang dikerjakan ada tanda centang di kolom band dan mode (CW, SSB, DIG) tempat Anda sudah mengerjakannya, dan total di bagian bawah. Jendela ini diperbarui sendiri pada setiap QSO; kotak **Cerca** (Cari) memfilter (mis. DL, 14, EU-031).
+**Multiplier per band dan per mode** (**Visualizza › Moltiplicatori per banda e per modo…** (Tampilan › Multiplier per band dan per mode…) atau **Ctrl+M**): jendela dengan satu tabel untuk setiap jenis multiplier (negara, zona, IOTA, provinsi…); untuk setiap nilai yang dikerjakan ada tanda centang di kolom band dan mode (CW, SSB, DIG) tempat Anda sudah mengerjakannya, dan total di bagian bawah. Jendela ini diperbarui sendiri pada setiap QSO; kotak **Cerca** (Cari) memfilter (mis. DL, 14, EU-031). Di bawah setiap tabel ada ringkasan: berapa yang sudah dikerjakan dari berapa yang mungkin dan daftar yang belum, bila himpunannya diketahui (provinsi, negara bagian AS, seksi, dan daftar lain dari kontes; zona CQ 1–40 dan ITU 1–90); pada IOTA, bila daftar resmi sudah dimuat, jumlah per benua (EU, AF, AS, NA, OC, SA, AN). Di peta, pilihan **Isole IOTA** (Pulau IOTA) menampilkan grup yang sudah dikerjakan dengan warna oranye di atas semua grup dalam daftar.
 
 **Skor.** Tabel per band dengan QSO, poin, dan satu kolom untuk tiap jenis multiplier, lalu total, skor, rumus, (dari 50 MHz ke atas) kolom **Media pt** (Rata-rata poin) (poin per QSO, dengan perhitungan peraturan) dan **Media km** (Rata-rata km) (rata-rata jarak sebenarnya, tanpa multiplier atau poin bonus), dupe, rate dari 10 dan 100 QSO terakhir, serta durasi.
 
@@ -230,7 +233,7 @@ Saat Anda membuka kontes:
 
 ### File log
 
-Log `.yalog` adalah file teks yang hanya ditambah: setiap input, edit, penghapusan, dan QTC adalah satu baris yang langsung ditulis ke disk. Jika PC mati, yang hilang paling banyak hanya QSO yang sedang berlangsung; baris yang tertulis setengah setelah crash dilewati saat dibaca ulang. **Impostazioni › Apri cartella dei log** (Pengaturan › Buka folder log) membuka folder tersebut.
+Log `.yalog` adalah file teks yang hanya ditambah: setiap input, edit, penghapusan, dan QTC adalah satu baris yang langsung ditulis ke disk. Jika PC mati, yang hilang paling banyak hanya QSO yang sedang berlangsung; baris yang tertulis setengah setelah crash dilewati saat dibaca ulang. **File › Apri cartella dei log** (File › Buka folder log) membuka folder tersebut.
 
 ### Data dan kategori kontes ini
 
@@ -317,7 +320,18 @@ Lalu ada **peringatan lunak**, untuk kesalahan yang paling sering ditemukan dala
 - nomor urut jauh lebih tinggi daripada yang diterima dalam dua jam terakhir (perlu minimal 10 QSO);
 - di VHF, jarak lebih dari 1500 km.
 
+- IOTA: referensi yang tidak ada di daftar, milik negara DXCC yang berbeda dari callsign, atau berbeda dari yang tercatat untuk callsign tersebut (dari log, call history, spot cluster, atau negaranya).
+
 Pada Enter pertama muncul peringatan (kuning, dengan «Invio di nuovo per registrare» = Enter sekali lagi untuk mencatat); pada Enter kedua QSO dicatat.
+
+### IOTA: grup dan multiplier di mode lain
+
+Pada kontes dengan kolom IOTA (RSGB IOTA):
+
+- bila kolom berisi referensi, di baris pertama di bawah kolom muncul **referensi · nama grup** (mis. «EU-017 · Eolie (Aeolian) Islands»); daftar IOTA harus ada di folder `dati` (bab 2);
+- setelah callsign diketik, kolom IOTA yang kosong terisi sendiri dengan referensi yang diharapkan: pertama dari log kontes, lalu call history, lalu spot cluster terakhir yang memuat referensi di komentarnya, terakhir negara DXCC jika cocok dengan satu grup IOTA saja (mis. G = EU-005). Jika Anda mengoreksinya, isian Anda yang dipakai;
+- peringatan berwarna kuning: referensi tidak ada, milik negara DXCC lain, berbeda dari yang diharapkan;
+- pada kontes yang multiplier-nya dihitung per band **dan per mode** (IOTA: CW dan SSB), jika referensi sudah dikerjakan di satu mode dan belum di mode lain, muncul misalnya «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 dikerjakan di CW pada 20 m, belum di SSB): saatnya meminta QSY ke phone, atau mengingatnya saat stasiun itu pindah ke SSB.
 
 ### Perintah di kolom callsign
 
@@ -337,7 +351,7 @@ Skor dihitung ulang sendiri pada setiap QSO, edit, atau penghapusan. Dupe tetap 
 
 | Tindakan | Cara |
 |---|---|
-| Mengedit QSO | klik ganda pada baris, atau **Modifica › Modifica QSO selezionato** (Edit › Edit QSO terpilih) |
+| Mengedit QSO | klik ganda pada baris, atau **Modifica › Modifica QSO selezionato (o l'ultimo)** (Edit › Edit QSO terpilih (atau yang terakhir)) |
 | Menghapus QSO | Del pada baris, atau **Modifica › Cancella QSO selezionato** (Edit › Hapus QSO terpilih) |
 | Membatalkan perubahan terakhir | **Ctrl+Shift+Z**, atau **Modifica › Annulla ultima modifica al log** (Edit › Batalkan perubahan terakhir pada log) |
 | Mengosongkan baris input | **Alt+W** |
@@ -402,7 +416,7 @@ Di bagian RTTY jendela makro ada **A capo automatico — A capo prima e dopo ogn
 
 ### Mengimpor makro N1MM
 
-**File › Importa macro N1MM (.mc)…** (File › Impor makro N1MM (.mc)…) membaca satu atau beberapa file `.mc`. Yang dipakai adalah tombol F1–F12 dari bagian pertama (RUN); makro S&P sesudahnya tidak dibaca. Kelompok ditentukan begini: file dengan WAV atau «SSB» di namanya → pesan suara; «Digi» atau «RTTY» di nama, atau `{TX}` di teks → RTTY; selain itu CW. Variabel N1MM dikonversi (`{SENTRST}` → 599, `#` → `{NR}`); yang tidak dikenal YA-CONTEST dibuang.
+**File › Importa › Macro N1MM (.mc)…** (File › Impor › Makro N1MM (.mc)…) membaca satu atau beberapa file `.mc`. Yang dipakai adalah tombol F1–F12 dari bagian pertama (RUN); makro S&P sesudahnya tidak dibaca. Kelompok ditentukan begini: file dengan WAV atau «SSB» di namanya → pesan suara; «Digi» atau «RTTY» di nama, atau `{TX}` di teks → RTTY; selain itu CW. Variabel N1MM dikonversi (`{SENTRST}` → 599, `#` → `{NR}`); yang tidak dikenal YA-CONTEST dibuang.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Dengan **Decodificatore CW** (Dekoder CW) aktif (bawaan), dalam mode CW panel **
 Menu tarik-turun di judul panel memilih detik yang terlihat: 3, 5, 8, 10, 15, 20 s (bawaan 10); pilihan disimpan.
 
 Teks hasil dekode tidak menampilkan waktu; dengan waktu UTC disimpan di file `log/decodifica_AAAAMMGG.txt`.
+
+**Callsign dari dekoder.** Program membaca teks hasil dekode dan mengambil callsign bahkan ketika datang «menempel», seperti yang terjadi pada sinyal sungguhan: pada «CQCQW3RJ W3R J W3RJ» ia memisahkan CQ yang menempel di depan, menyambung kembali potongan yang terpecah («W3R J» → W3RJ), dan memakai bentuk yang paling sering diulang. Sebuah callsign berlaku jika datang dua kali atau setelah CQ, TEST, DE, atau QRZ; MASTER.SCP, call history, dan log mengonfirmasinya (callsign yang tidak dikenal basis data harus diulang sekaligus datang setelah CQ). Bila dikenali, callsign menjadi **hijau** di teks yang diterima (klik pada «CQCQW3RJ» menaruh W3RJ di kolom), di bawah kolom dan di atas check partial muncul **«Dal decodificatore: W3RJ (CQ)»** (Dari dekoder) (klik = ke kolom) dan di band map muncul spot **SKM** pada frekuensinya. Dalam **S&P**, jika kolom callsign kosong, callsign masuk sendiri ke sana (kotak **Nominativo dal decodificatore** (Callsign dari dekoder), bawaannya menyala; tidak pernah untuk dupe); dalam **RUN** kolom tidak disentuh: cukup satu klik. Setelah QSY lebih dari 150 Hz, proses dimulai dari awal.
+
+**Skimmer audio (passband penerima).** Dengan kotak menyala (bawaan), audio yang sama dari radio juga dikirim ke skimmer yang mendekode **semua CW di dalam filter sekaligus** (nada 200 sampai 3200 Hz, hingga 8 sinyal, yang terkuat lebih dulu, bahkan yang hanya terpisah 70 Hz), tidak hanya yang ada di pitch. Callsign yang memanggil **CQ atau TEST** (mis. «CQ IZ0JNY», «TEST IZ0JNY») atau yang berulang masuk ke band map sebagai spot **SKM** (belah ketupat biru muda, «SKM nn wpm»), pada frekuensi sebenarnya: dial + (nada − pitch), terbalik di CW-R. Untuk melihat lebih banyak sebaiknya gunakan filter lebar (2,4–3 kHz); selama memancar skimmer tidak mendengarkan dan pada setiap QSY ia mulai ulang. Baris status panel menunjukkan berapa kanal yang terbuka dan berapa spot yang sudah dihasilkan. Ia menangani dengan baik sinyal bersih mulai sekitar 5 dB di atas derau dalam 500 Hz (sekitar 10 dB di kanalnya yang 31 Hz), bahkan pada 38 WPM; dengan QRM, QSB kuat, atau ketukan tangan yang tidak teratur ia bisa kehilangan atau salah membaca karakter, karena itu hanya yang berulang atau datang setelah CQ/TEST yang berlaku.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Seperti di NBMODES-IC8TEM, penerima SDRplay (RSP1A, RSPdx, RSPduo…) dapat mend
 
 > ℹ Catatan: Diversity bekerja dengan audio radio dari kartu suara. Dengan radio jaringan (audio LAN) SDR dapat dipakai sendiri.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Pengaturan › Panadapter SDRplay…) membuka jendela terpisah (dapat dipindah ke layar lain) dengan spektrum (atas) dan waterfall (bawah) dari seluruh band yang diterima SDR (bawaan 192 kHz), juga di luar CW: jika SDR belum menyala, ia dinyalakan untuk panadapter.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Tampilan › Panadapter (SDRplay / IC-7610)…) membuka jendela terpisah (dapat dipindah ke layar lain) dengan spektrum (atas) dan waterfall (bawah) dari seluruh band yang diterima SDR (bawaan 192 kHz), juga di luar CW: jika SDR belum menyala, ia dinyalakan untuk panadapter.
 
 - skala di atas dalam frekuensi sebenarnya, juga dengan transverter (milik radio atau milik SDR);
 - **garis oranye** adalah frekuensi radio; di bawah mouse sebuah garis putus-putus menunjukkan frekuensi titik itu;
@@ -666,7 +684,7 @@ Seperti di NBMODES-IC8TEM, penerima SDRplay (RSP1A, RSPdx, RSPduo…) dapat mend
 
 **Kontes VHF: chat ON4KST dan cluster.** Dengan modul **YA-CONTEST-VHF** terbuka dan terhubung ke chat ON4KST, pesan yang berisi frekuensi di band kontes («QRV 144.300», «cq 144,050 cw», «144300», juga singkatan «.370» yang berlaku di band saat ini) sampai ke panadapter: stasiun muncul di spektrum dengan label **ungu** dan bingkai. Pada kontes VHF (band dari 50 MHz ke atas) di kanan ada **kolom** berisi pesan ON4KST yang memuat frekuensi (ditandai KST) dan spot cluster di band itu, yang terbaru di atas; klik pada satu baris = QSY dan callsign ke kolom. Kotak **Elenco** (Daftar) menampilkan atau menyembunyikannya.
 
-**Kecepatan, rata-rata, dan warna.** Di bilah panadapter, dan di **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Pengaturan › Radio, keyer, dan audio… › Panadapter SDRplay):
+**Kecepatan, rata-rata, dan warna.** Di bilah panadapter, dan di **Impostazioni › Radio, keyer e audio… › Panadapter** (Pengaturan › Radio, keyer, dan audio… › Panadapter):
 
 - **righe/s** (baris/s): kecepatan waterfall (dari 2 sampai 40 baris per detik);
 - **media** (rata-rata): rata-rata spektrum atas sekitar N baris (1 = tidak ada): garis yang lebih tenang membuat sinyal lemah lebih terlihat;
@@ -675,9 +693,43 @@ Seperti di NBMODES-IC8TEM, penerima SDRplay (RSP1A, RSPdx, RSPduo…) dapat mend
 
 Saat dibuka, waterfall terisi dari atas: di bawahnya ada warna terendah palet sampai riwayat mencapai bagian bawah.
 
-**Skimmer CW (kontes VHF).** Pada kontes VHF, selama SDR menerima (panadapter terbuka atau penerimaan CW dari SDR), YA-CONTEST sendiri mendekode CW di seluruh band yang diterima: ia menemukan carrier sempit di atas derau (yang terkuat lebih dulu, bawaannya sampai 12 sekaligus), mendekode masing-masing dengan dekoder klasik, dan mengambil callsign-nya. Sebuah callsign masuk ke band map hanya jika diterima dua kali, atau sekali setelah CQ, TEST, atau DE jika MASTER.SCP mengenalnya; lokator yang dikirim tepat sesudahnya ditaruh di sampingnya (SKM JN45). Spot skimmer memiliki **belah ketupat biru muda** di depan callsign dan «SKM» beserta kecepatannya di kanan; di panadapter labelnya berbingkai putus-putus dan di kolom samping bertanda SKM. Frekuensinya adalah frekuensi sebenarnya dari carrier (dengan transverter). Callsign yang berakhir **/B** adalah **beacon**, demikian pula semua hasil dekode di segmen beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): berwarna **amber**, miring, dengan tulisan «beacon»; mereka bukan baru dan bukan multiplier, Ctrl+Atas/Bawah melewatinya, dan klik hanya membawa radio untuk mendengarkannya, tanpa callsign di kolom. Kotak **Skimmer** di bilah panadapter menyalakan atau mematikannya (di sampingnya: kanal yang terbuka dan callsign yang ditemukan); di **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Pengaturan › Radio, keyer, dan audio… › Panadapter SDRplay) juga ada jumlah **kanal** dan **SNR minimum** (bawaan 10 dB, diukur pada kanal sekitar 100 Hz). Dekode menangani dengan baik sinyal dari sekitar 6 dB di atas derau dalam 500 Hz; di bawah itu, atau dengan QSB kuat dan ketukan tangan yang tidak teratur, ia bisa kehilangan karakter atau salah membacanya: callsign dengan «?» di band map mungkin salah (tidak ada di MASTER.SCP tetapi yang mirip ada).
+**Skimmer CW (kontes VHF; dengan IC-7610 juga di HF).** Pada kontes VHF, selama SDR menerima (panadapter terbuka atau penerimaan CW dari SDR), YA-CONTEST sendiri mendekode CW di seluruh band yang diterima: ia menemukan carrier sempit di atas derau (yang terkuat lebih dulu, bawaannya sampai 12 sekaligus), mendekode masing-masing dengan dekoder klasik, dan mengambil callsign-nya. Sebuah callsign masuk ke band map hanya jika diterima dua kali, atau sekali setelah CQ, TEST, atau DE jika MASTER.SCP mengenalnya; lokator yang dikirim tepat sesudahnya ditaruh di sampingnya (SKM JN45). Spot skimmer memiliki **belah ketupat biru muda** di depan callsign dan «SKM» beserta kecepatannya di kanan; di panadapter labelnya berbingkai putus-putus dan di kolom samping bertanda SKM. Frekuensinya adalah frekuensi sebenarnya dari carrier (dengan transverter). Callsign yang berakhir **/B** adalah **beacon**, demikian pula semua hasil dekode di segmen beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): berwarna **amber**, miring, dengan tulisan «beacon»; mereka bukan baru dan bukan multiplier, Ctrl+Atas/Bawah melewatinya, dan klik hanya membawa radio untuk mendengarkannya, tanpa callsign di kolom. Kotak **Skimmer** di bilah panadapter menyalakan atau mematikannya (di sampingnya: kanal yang terbuka dan callsign yang ditemukan); di **Impostazioni › Radio, keyer e audio… › Panadapter** (Pengaturan › Radio, keyer, dan audio… › Panadapter) juga ada jumlah **kanal** dan **SNR minimum** (bawaan 10 dB, diukur pada kanal sekitar 100 Hz). Dekode menangani dengan baik sinyal dari sekitar 6 dB di atas derau dalam 500 Hz; di bawah itu, atau dengan QSB kuat dan ketukan tangan yang tidak teratur, ia bisa kehilangan karakter atau salah membacanya: callsign dengan «?» di band map mungkin salah (tidak ada di MASTER.SCP tetapi yang mirip ada).
 
 Saat jendela ditutup SDR dimatikan, jika tidak diperlukan untuk CW.
+
+### IC-7610: I/Q dari port USB 3 untuk panadapter dan skimmer
+
+IC-7610 memiliki soket **USB 3** di bagian belakang yang mengirimkan I/Q penerima: 1,92 juta sampel per detik, yaitu sekitar **±960 kHz** di sekitar frekuensi radio. YA-CONTEST dapat memakainya sebagai pengganti SDRplay untuk sumber **panadapter** dan **skimmer CW**: spektrum, waterfall, label spot yang sama, klik = QSY, tombol kanan = split, zoom. Di HF terlihat hampir satu band penuh; di VHF, dengan radio pada IF sebuah transverter, skala menampilkan frekuensi sebenarnya (144 MHz, bukan 28 MHz) berkat transverter radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Pengaturan › Radio, keyer, dan audio… › Transverter › Di radio)). Skimmer CW dengan IC-7610 juga bekerja di HF, jika kotak **Skimmer** menyala, pada sekitar ±200 kHz di sekitar frekuensi radio (I/Q untuk skimmer dikurangi menjadi 480 kS/s agar tidak membebani PC); pada kontes VHF ia bekerja seperti dengan SDRplay. Kanal CW diversity tetap hanya untuk SDRplay.
+
+**Yang diperlukan.**
+
+- **Driver D3XX dari FTDI** (soket USB 3 IC-7610 adalah chip FTDI FT60x, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Pengguna memasangnya sendiri dari situs FTDI (halaman «D3XX drivers»): di Windows FTD3XX.dll, di Linux libftd3xx.so, di macOS libftd3xx.dylib. **Tidak disertakan dalam YA-CONTEST** dan program hanya memuatnya jika ada; tanpa driver, panadapter IC-7610 memberi tahu bahwa driver tidak ada dan bagian lain program berjalan seperti biasa. Icom juga menyertakan driver ini dalam paket I/Q-nya untuk HDSDR (perlu diperiksa dengan versi yang terpasang).
+- **Kabel USB 3 yang bagus** yang terhubung **langsung** ke PC, tanpa hub. Jika perangkat hilang setelah beberapa saat, sambungkan ulang kabel atau matikan lalu nyalakan lagi radio.
+- CAT radio terhubung seperti biasa (USB 2, LAN, atau COM): pusat spektrum adalah frekuensi yang dibaca lewat CAT.
+- Tidak boleh ada program lain (HDSDR atau sejenisnya) yang membuka port I/Q pada saat yang sama.
+
+**Pengaturan** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Pengaturan › Radio, keyer, dan audio… › Panadapter)):
+
+- **Sorgente I/Q** (Sumber I/Q): SDRplay atau **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: pustaka D3XX): kosong = mencari pustaka di jalur standar; selain itu file-nya (mis. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) atau folder yang memuatnya. Di sampingnya tertulis apakah pustaka ditemukan;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: pergeseran pusat (Hz)) dan **IC-7610: spettro invertito** (IC-7610: spektrum terbalik): lihat di bawah.
+
+Saat panadapter dibuka, YA-CONTEST membuka soket USB 3, menyalakan keluaran I/Q radio (perintah CI-V 1A 0B 01) dan selalu mematikannya saat ditutup (1A 0B 00), juga saat keluar dari program. Jika radio tidak ada atau kabel terlepas, panadapter menuliskannya dan mencoba lagi sendiri setiap 3 detik. Saat radio berganti frekuensi, pusat spektrum mengikutinya dan waterfall bergeser ke samping alih-alih mulai dari awal.
+
+**Perlu diperiksa pada uji pertama dengan radio.** Dua hal belum bisa diuji tanpa IC-7610:
+
+1. **Letak pusat.** YA-CONTEST menganggap pusat I/Q adalah frekuensi radio yang dibaca lewat CAT (VFO MAIN). Tala sebuah sinyal yang diketahui (beacon, carrier kalibrator, stasiun CW pada zero beat) dan lihat apakah garis oranye radio jatuh tepat pada sinyal. Jika sinyal tampak bergeser sejumlah tetap, tulis selisihnya di **spostamento del centro (Hz)** (pergeseran pusat (Hz)) (positif jika pusat I/Q berada di atas frekuensi radio). Periksa juga apakah I/Q mengikuti penerima MAIN atau SUB dan frekuensi yang ditampilkan radio (misalnya di CW atau dengan RIT); jika mengikuti SUB, tetapkan frekuensi kerja di MAIN.
+2. **Spektrum terbalik.** Naikkan frekuensi radio beberapa kHz: sinyal di spektrum harus bergeser ke kiri. Atau setel radio beberapa kHz di bawah sinyal yang diketahui: sinyal harus muncul di kanan garis oranye. Jika kebalikannya, centang **spettro invertito** (spektrum terbalik).
+
+**Linux: izin pada perangkat USB.** Tanpa izin, IC-7610 terlihat tetapi tidak bisa dibuka (panadapter memberitahukannya). Sebagai administrator buat file `/etc/udev/rules.d/60-ic7610.rules` dengan satu baris yang memberi akses ke grup pengguna Anda, bukan ke semua orang (jangan `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Lalu `sudo udevadm control --reload-rules && sudo udevadm trigger`, pastikan Anda termasuk dalam grup (`groups`; jika belum: `sudo usermod -aG plugdev $USER` lalu login ulang) dan sambungkan ulang kabel. Sebagai ganti `plugdev` Anda dapat memakai grup khusus yang anggotanya hanya pengguna Anda.
+
+> ℹ Catatan: Protokol soket USB 3 (perintah CI-V pada pipe 0x02, balasan pada 0x82, I/Q 16 bit pada 0x84) adalah yang didokumentasikan oleh ic7610ftdi karya Christoph Berg DF7CB (lisensi MIT). Dengan YA_FAKE_IC7610=1 di environment, panadapter IC-7610 memakai radio simulasi, untuk mencoba antarmuka tanpa radio.
 
 ### Transverter
 
@@ -797,7 +849,9 @@ Panel **Bandmap e cluster** (Bandmap dan cluster) menampilkan spot band saat ini
 - **Ctrl+A**: menampilkan atau menyembunyikan bandmap (pada tata letak besar kolomnya tertutup dan log melebar);
 - di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Band map**: **urutan** (frekuensi naik atau turun dari atas ke bawah) dan **ruang kosong**: jika kotak dicentang, bagian band yang berjarak setidaknya 500 Hz (CW, RTTY, digital) atau 3,5 kHz (SSB, AM, FM) dari setiap spot diwarnai dengan warna yang dipilih (bawaan hijau transparan, #3338B000); kedua nilai diubah di sana. Dihitung hanya dari spot yang diterima: ruang tanpa spot belum tentu kosong di udara;
 
-- warna seperti di N1MM: hijau untuk yang bernilai setidaknya dua multiplier berbeda, merah untuk yang bernilai satu, biru muda untuk yang baru, abu-abu dicoret untuk dupe; status dihitung ulang dari log pada setiap perubahan;
+- warna seperti di N1MM: hijau untuk yang bernilai setidaknya dua multiplier berbeda, merah untuk yang bernilai satu, biru muda untuk yang baru, abu-abu dicoret untuk dupe; status dihitung ulang dari log pada setiap perubahan, per band dan per mode;
+- **komentar spot ikut dihitung**: program membaca di dalamnya nilai pertukaran yang diperlukan kontes yang terbuka dan memakainya untuk menentukan apakah spot itu multiplier. Ia mengenali referensi IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokator («JN61FW»; dengan dua lokator dalam bentuk «IO91<ES>JN70» yang berlaku adalah yang kedua, milik stasiun yang di-spot), zona CQ («Z14», «zone 14», «CQZ 14») dan ITU («ITU 28»), kode-kode dari daftar kontes (provinsi, negara bagian AS, provinsi VE, seksi…) bila di komentar hanya ada satu atau ada kata kuncinya («PROV NA», «STATE IN», «DOK P03»). Kata umum yang mirip kode (IN, OR, ME, NA, TO…) hanya berlaku setelah kata kunci. Apa yang dikatakan sebuah spot tetap diketahui untuk stasiun itu walaupun kemudian datang spot tanpa komentar (mis. dari RBN); jika komentar tidak menyebut apa-apa, yang berlaku adalah log, call history, negara (IOTA), dan lokator yang diketahui;
+- pada kontes IOTA di samping callsign ada referensi yang terbaca; jika multiplier sudah dikerjakan di mode spot tetapi belum di mode lain pada band yang sama, muncul **→SSB** (atau **→CW**), dan saat spot datang muncul pesan singkat di bawah («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Ini berlaku untuk semua kontes yang multiplier-nya dihitung per mode;
 - spot dari band di luar kontes tidak masuk; spot dari mode di luar kontes tidak ditampilkan (mode adalah yang dinyatakan spot, jika tidak ditebak dari frekuensi);
 - **klik** pada spot: QSY, callsign masuk ke kolom, dan pindah ke S&P, seperti N1MM;
 - **Ctrl+Up / Ctrl+Down**: spot sebelumnya atau berikutnya di band, melewati dupe.
@@ -874,7 +928,7 @@ Semuanya di **Impostazioni › Rete…** (Pengaturan › Jaringan…); dengan OK
 
 Dengan **Invia i QSO a Club Log** (Kirim QSO ke Club Log), setiap QSO yang baru dicatat dikirim ke clublog.org pada kontes **DXpedition**; dengan **Anche nei contest** (Juga di kontes) pada semua kontes. Tanpa jaringan, QSO tetap di antrean dan dikirim saat jaringan kembali. Diperlukan **E-mail**, **Password** (sebaiknya «Application Password» Club Log), **Nominativo del log** (Callsign log; kosong = callsign stasiun), dan **Chiave API** (Kunci API), yang diberikan Club Log atas permintaan ke helpdesk-nya.
 
-**Impostazioni › Invia tutto il log a Club Log** (Pengaturan › Kirim seluruh log ke Club Log) mengirim seluruh log dalam satu file: untuk pengiriman pertama atau setelah lama tanpa jaringan.
+**File › Invia tutto il log a Club Log** (File › Kirim seluruh log ke Club Log) mengirim seluruh log dalam satu file: untuk pengiriman pertama atau setelah lama tanpa jaringan.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ Dengan **Invia i QSO a Club Log** (Kirim QSO ke Club Log), setiap QSO yang baru 
 
 ## 14. Ekspor dan pengiriman log
 
-Menu **File**:
+Menu **File › Esporta** (File › Ekspor):
 
 | Item | File |
 |---|---|
-| Esporta Cabrillo… (Ekspor Cabrillo) | `NOMINATIVO.log`, Cabrillo 3 dengan header dan kategori kontes, skor yang diklaim, dan QTC |
-| Esporta ADIF… (Ekspor ADIF) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (Ekspor EDI) | satu file `NOMINATIVO_banda.edi` per band (REG1TEST), di folder yang Anda pilih; mode setiap QSO dalam SSB/CW diturunkan dari kedua laporan (2 digit = phone, 3 digit = CW): 1 SSB, 2 CW, 3 dikirim SSB dan diterima CW, 4 dikirim CW dan diterima SSB. Untuk QSO campuran cukup perbaiki laporan yang diterima |
-| Esporta CSV (Excel)… (Ekspor CSV) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 dengan header dan kategori kontes, skor yang diklaim, dan QTC |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | satu file `NOMINATIVO_banda.edi` per band (REG1TEST), di folder yang Anda pilih; mode setiap QSO dalam SSB/CW diturunkan dari kedua laporan (2 digit = phone, 3 digit = CW): 1 SSB, 2 CW, 3 dikirim SSB dan diterima CW, 4 dikirim CW dan diterima SSB. Untuk QSO campuran cukup perbaiki laporan yang diterima |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (Label QSL, CSV untuk dicetak) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Ringkasan skor) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, poin, dan multiplier per band, dupe, QTC, ODX, skor |
 
@@ -904,7 +958,7 @@ Kekhususan Cabrillo, sesuai peraturan:
 - kolom pemancar untuk WRTC dan multi-two;
 - CQ WW RTTY: «DX» untuk stasiun di luar AS dan Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Impor.** **File › Importa Cabrillo/ADIF…** (File › Impor Cabrillo/ADIF…) menambahkan QSO ke kontes yang terbuka, melewati yang sudah ada (callsign, band, mode, dan waktu yang sama). **File › Importa definizione N1MM (.udc)…** (File › Impor definisi N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya.
+**Impor.** **File › Importa › Log Cabrillo o ADIF…** (File › Impor › Log Cabrillo atau ADIF…) menambahkan QSO ke kontes yang terbuka, melewati yang sudah ada (callsign, band, mode, dan waktu yang sama). **File › Importa › Definizione di contest N1MM (.udc)…** (File › Impor › Definisi kontes N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya.
 
 Pengiriman log ke penyelenggara dilakukan lewat situsnya atau lewat e-mail, dengan file Cabrillo (atau EDI) yang diekspor.
 
@@ -982,6 +1036,10 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 | Numeri abbreviati (Angka singkat) | aktif | pada nomor urut yang diterima N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) (Filter CW radio) | 500 | lebar filter radio: dekoder mencari di situ dan waterfall menampilkannya |
 | Pitch CW (Hz) | 600 | nada CW saat menerima yang diatur di radio |
+| Nominativo dal decodificatore (Callsign dari dekoder) | menyala | dalam S&P callsign yang dikenali masuk sendiri ke kolom yang kosong; dalam RUN hanya diusulkan |
+| Skimmer audio (banda passante del ricevitore) (Skimmer audio, passband penerima) | menyala | mendekode sekaligus semua CW di dalam filter radio dan menaruhnya di band map (SKM) |
+| Canali dello skimmer audio (Kanal skimmer audio) | 8 | sinyal yang didekode sekaligus (1–16) |
+| SNR minimo dello skimmer audio (dB) (SNR minimum skimmer audio, dB) | 10 | 4–30; lebih rendah = lebih banyak sinyal lemah tetapi lebih banyak kesalahan |
 
 **Audio**: **Ingresso (dalla radio)** (Input (dari radio)) dan **Uscita (verso la radio)** (Output (ke radio)), bawaannya kartu suara default.
 
@@ -1009,18 +1067,15 @@ Maknanya ada di bab 11, 12, dan 13.
 
 Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12 baris; di bagian RTTY juga ada **A capo automatico** (Baris baru otomatis)) dan **Fonia (SSB)** (Phone (SSB)): bab 6 dan 9. Jendela ini juga terbuka dengan klik kanan pada tombol F.
 
-### Item langsung di menu Impostazioni (Pengaturan)
+### Ringkasan menu
 
-| Item | Fungsi |
+| Menu | Item |
 |---|---|
-| Invio: … — cambia (Enter: … — ganti) | ESM ↔ gaya CT/QARTest |
-| Righe del log: … — cambia (Baris log: … — ganti) | semua, 5, 10, 15, 20 terakhir |
-| Tema chiaro / scuro (Tema terang / gelap) | mengganti tema |
-| Scarica cty.dat e MASTER.SCP aggiornati (Unduh cty.dat dan MASTER.SCP terbaru) | bab 2 |
-| Invia tutto il log a Club Log (Kirim seluruh log ke Club Log) | bab 13 |
-| Apri cartella banche dati… (Buka folder basis data…) | folder `dati` |
-| Apri cartella messaggi vocali… (Buka folder pesan suara…) | folder `voce` |
-| Apri cartella dei log (Buka folder log) | folder `log` |
+| File | Kontes baru, Buka log, Buka folder log; **Esporta** (Ekspor: Cabrillo, ADIF, EDI, CSV, label QSL, ringkasan skor); **Importa** (Impor: log Cabrillo atau ADIF, definisi N1MM, makro N1MM); Kirim seluruh log ke Club Log; Siapkan log EDI untuk dikirim; Pemeriksaan peraturan; Keluar (Alt+E) |
+| Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
+| Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES) |
+| Impostazioni (Pengaturan) | Stasiun; Data dan kategori kontes ini; Radio, keyer, dan audio; Jaringan; Makro dan pesan suara; Enter: ESM ↔ gaya CT/QARTest; **Banche dati** (Basis data: unduh cty.dat dan MASTER.SCP, buka folder `dati`, daftar IOTA: halaman unduhan dan folder, muat ulang basis data); Buka folder pesan suara (`voce`) |
+| Aiuto (Bantuan) | Panduan penggunaan (Shift+F1), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Periksa pembaruan program, Pemeriksaan otomatis ya/tidak; file diagnostik; Tentang dan kredit |
 
 ## 16. Tombol pintas
 
@@ -1178,7 +1233,7 @@ Modul VHF adalah program kedua, **YA-CONTEST-VHF**, untuk layar kedua selama kon
 - band radio;
 - callsign yang sedang Anda ketik di kolom: jika ada di chat, ia menjadi stasiun pilihan.
 
-Dari modul Anda dapat mengirim callsign pilihan ke YA-CONTEST (**Metti nel campo** (Taruh di kolom), atau klik ganda pada pengguna) dan memutar rotator ke arahnya (**Gira il rotore** (Putar rotator)).
+Dari modul Anda dapat mengirim callsign pilihan ke YA-CONTEST (**Metti nel campo** (Taruh di kolom), atau klik ganda pada pengguna) dan memutar rotator ke arahnya (**Gira il rotore** (Putar rotator)); dari sked juga frekuensi dan mode-nya (lihat **Sked** di bawah).
 
 ### Chat ON4KST
 
@@ -1189,6 +1244,24 @@ Diperlukan akun di on4kst.org (callsign dan kata sandi). Tuliskan di **Impostazi
 - **Enter** mengirim pesan; dengan **Diretto alla stazione scelta** (Langsung ke stasiun pilihan) pesan menjadi «/cq CALLSIGN …» hanya untuk stasiun itu.
 
 > ⚠ Perhatian: Modul tidak pernah menulis di chat dengan sendirinya: setiap pesan berasal dari Anda.
+
+### Sked
+
+Di bawah daftar pengguna ada panel **Sked**. Modul membaca pesan antara Anda dan stasiun lain (langsung, atau publik yang memuat callsign Anda) dan mengenali usulan sked dengan frekuensi dan waktu, misalnya «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Ia memahami kata-kata sked (usulan, konfirmasi, «terima kasih atas QSO-nya», pembatalan, «5 menit lagi», «sekarang») dalam bahasa Inggris, Italia, Jerman, Prancis, Belanda/Flam, Polandia, Kroasia, Serbia, Slovenia, Rumania, Hongaria, Spanyol, Portugis, Ceko, Slowakia, Bulgaria, dan Yunani (juga yang ditulis dengan huruf Latin). Untuk setiap sked: waktu UTC, callsign, lokator (dari pesan atau dari daftar pengguna), frekuensi, band, mode, dan status.
+
+| Status | Kapan |
+|---|---|
+| proposto (diusulkan) | salah satu dari dua stasiun mengusulkan frekuensi dan waktu |
+| confermato (dikonfirmasi) | sudah datang «ok», «cfm», «rr», «va bene»… (juga dalam pesan yang sama dengan usulannya) |
+| fatto (selesai) | QSO dengan stasiun itu di band itu ada di log YA-CONTEST, atau di chat sudah datang «tnx qso» |
+| scaduto (kedaluwarsa) | sudah lewat 15 menit dari waktu yang disepakati tanpa QSO |
+
+- Satu menit sebelum waktunya baris menjadi **oranye**, pada waktunya **ungu** (selama dua menit); muncul peringatan di atas daftar dan di baris pesan YA-CONTEST. Dengan **Suono** (Suara) terdengar juga bunyi peringatan sistem.
+- **Vai** (Pergi) (atau klik ganda pada baris, atau Enter): YA-CONTEST pindah ke frekuensi sked (yang sebenarnya: transverter diurus oleh program), menyetel mode, menaruh callsign dan lokator di kolom dan, bila **Gira il rotore** (Putar rotator) aktif dan rotator sudah dikonfigurasi, memutar antena ke arah stasiun. **Shift+klik** pada Vai (atau item menu klik kanan) memutar lewat jalur panjang.
+- **Nuovo…** (Baru…), **Modifica…** (Edit…) dan **Elimina** (Hapus) (atau tombol Del) dipakai untuk sked yang disepakati lewat suara, telepon, atau chat lain. Dengan klik kanan Anda juga dapat mengubah statusnya.
+- Sked disimpan per sesi, di folder `sked` di profil: saat membuka kembali log yang sama, daftarnya muncul lagi.
+
+> ℹ Catatan: Pengenalan dilakukan dengan hati-hati: pesan tanpa frekuensi di dalam band kontes, atau tanpa waktu atau kata sked (sked, QRV, pse, try, ok…), tidak menghasilkan apa-apa. Jika ada sked yang terlewat, tambahkan dengan **Nuovo…** (Baru…).
 
 ### Aircraft scatter
 

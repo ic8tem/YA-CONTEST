@@ -81,18 +81,18 @@ W folderze profilu:
 2. **File › Nuovo contest…** (Plik › Nowe zawody…): wybierz zawody (rozdział 4).
 3. **Impostazioni › Radio, keyer e audio…** (Ustawienia › Radio, kluczownik i audio…): połączenie z radiem, PTT, CW, RTTY, audio.
 4. **Impostazioni › Rete…** (Ustawienia › Sieć…): klaster, UDP, wynik online.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Ustawienia › Pobierz aktualne cty.dat i MASTER.SCP).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Ustawienia › Bazy danych › Pobierz aktualne cty.dat i MASTER.SCP).
 6. Dla fonii: **Impostazioni › Macro e messaggi vocali…** (Ustawienia › Makra i komunikaty głosowe…).
 
 ### Aktualizacja baz danych
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Ustawienia › Pobierz aktualne cty.dat i MASTER.SCP) pobiera `cty.dat` z country-files.com (AD1C) i `MASTER.SCP` z supercheckpartial.com. Pliki trafiają do profilu; program od razu je wczytuje i ponownie otwiera zawody, więc kraje i punkty są przeliczane. Komunikat na dolnym pasku mówi, co zostało zaktualizowane.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Ustawienia › Bazy danych › Pobierz aktualne cty.dat i MASTER.SCP) pobiera `cty.dat` z country-files.com (AD1C) i `MASTER.SCP` z supercheckpartial.com. Pliki trafiają do profilu; program od razu je wczytuje i ponownie otwiera zawody, więc kraje i punkty są przeliczane. Komunikat na dolnym pasku mówi, co zostało zaktualizowane.
 
 **Aktualizacje programu.** Przy każdym uruchomieniu (po 15 sekundach) i potem co 6 godzin YA-CONTEST sprawdza na GitHubie, czy jest nowsza wersja (także testowa). Jeśli jest, okno ją proponuje: w Windows **Scarica e installa** (Pobierz i zainstaluj) pobiera właściwy instalator (64-bitowy lub dla Windows 7 32-bitowy) i go uruchamia, program się zamyka, a logi i ustawienia zostają; w innych systemach otwiera się strona wydania. **Salta questa versione** (Pomiń tę wersję) przestaje ją proponować przy uruchomieniu. **Aiuto › Controlla aggiornamenti del programma** (Pomoc › Sprawdź aktualizacje programu) wykonuje sprawdzenie ręcznie; **Aiuto › Controllo automatico degli aggiornamenti** (Pomoc › Automatyczne sprawdzanie aktualizacji) włącza je lub wyłącza.
 
 **Dołączone bazy danych.** Pakiet zawiera już `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokatory UKF) i `vhfdb_eme_ghz.txt` (EME i GHz) w folderze programu `data/db`: check partial, N+1 i lokatory działają od razu. Plik o tej samej nazwie w folderze `dati` profilu zastępuje dołączony. Przy pierwszym uruchomieniu, a potem co 7 dni, program sam pobiera aktualne `cty.dat` i `MASTER.SCP` (po cichu; komunikat pojawia się tylko, gdy jest coś nowego). Lokatory UKF z robota IARU nie pobierają się same, bo strona nie pozwala na to programom: zostaje dołączona kopia, dopóki nie umieścisz nowej w folderze `dati`. Jeśli check partial nie znajdzie żadnej bazy danych, w panelu pojawia się ostrzeżenie z rozwiązaniem.
 
-**Impostazioni › Apri cartella banche dati…** (Ustawienia › Otwórz folder baz danych…) otwiera folder `dati`. Można do niego ręcznie skopiować:
+**Impostazioni › Banche dati › Apri cartella banche dati…** (Ustawienia › Bazy danych › Otwórz folder baz danych…) otwiera folder `dati`. Można do niego ręcznie skopiować:
 
 | Plik | Zastosowanie |
 |---|---|
@@ -102,8 +102,11 @@ W folderze profilu:
 | `CALL3*` | lokatory znaków (UKF) |
 | `*VHF*.csv` | lokatory znaków (UKF) |
 | `*EME*.txt` | lokatory stacji EME |
+| `groups.json`, `dxcc_matches_one_iota.json` | oficjalna lista IOTA: nazwa grupy, kontrola numeru referencyjnego, proponowany numer (zob. niżej) |
 
-Bazy danych są wczytywane przy uruchomieniu, w tle.
+Bazy danych są wczytywane przy uruchomieniu, w tle; **Impostazioni › Banche dati › Ricarica le banche dati** (Ustawienia › Bazy danych › Wczytaj ponownie bazy danych) wczytuje je ponownie bez restartu.
+
+**Lista IOTA.** Oficjalne pliki z iota-world.org są przeznaczone do osobistego, niekomercyjnego użytku, dlatego nie ma ich w pakiecie i program nie pobiera ich sam. Pobierz je samodzielnie ze strony **Downloads** serwisu iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…** (Ustawienia › Bazy danych › Lista IOTA: strona Downloads iota-world.org…)): potrzebne są `groups.json` i `dxcc_matches_one_iota.json`. Umieść je w folderze `dati` (**Elenco IOTA: apri la cartella dove metterlo…** (Lista IOTA: otwórz folder, do którego należy ją włożyć…)) i wczytaj ponownie bazy danych. Jeśli ich brakuje, przy otwarciu zawodów z polem IOTA raz pojawia się ostrzeżenie z rozwiązaniem; program działa mimo to, bez nazw grup i bez kontroli numerów referencyjnych.
 
 ## 3. Okno główne
 
@@ -132,7 +135,7 @@ Po lewej: `QSO`, `Punti` (punkty), `Molt.` (mnożniki), `QTC`, `ODX` (UKF), `Rat
 
 ### Układ automatyczny
 
-Gdy w **Impostazioni › Disposizione pannelli…** (Ustawienia › Układ paneli…) wybrano «automatica» (automatyczny, domyślnie), układ zależy od szerokości okna podzielonej przez rozmiar wybrany w Caratteri e dimensione (Czcionki i rozmiar):
+Gdy w **Visualizza › Disposizione pannelli…** (Widok › Układ paneli…) wybrano «automatica» (automatyczny, domyślnie), układ zależy od szerokości okna podzielonej przez rozmiar wybrany w Caratteri e dimensione (Czcionki i rozmiar):
 
 | Szerokość | Układ |
 |---|---|
@@ -140,7 +143,7 @@ Gdy w **Impostazioni › Disposizione pannelli…** (Ustawienia › Układ panel
 | 1200–1700 px (średni) | po lewej mapa pasma; log, stały Check partial, karty (Mappa, QTC, Punti) |
 | powyżej 1700 px (szeroki) | po lewej mapa pasma; pośrodku log, pod nim obok siebie tekst odebrany i QTC; po prawej Check u góry i karty na dole (w zawodach UKF z mapą: duża mapa w prawym górnym rogu, Check i Punti w kartach pod nią) |
 
-W zawodach UKF mapa jest opcjonalna: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Ustawienia › Mapa w zawodach UKF: tak/nie — zmień) (domyślnie tak).
+W zawodach UKF mapa jest opcjonalna: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Widok › Mapa w zawodach UKF: tak/nie — zmień) (domyślnie tak).
 
 Między kolumnami jest separator, który przeciąga się myszą, aby poszerzyć lub zwęzić kolumny (band map, log, check, punkty/mapa); wybrane szerokości zostają zapamiętane, dla każdego układu.
 
@@ -148,11 +151,11 @@ Panel **Testo ricevuto** (Tekst odebrany) pojawia się tylko w emisjach cyfrowyc
 
 **Pasek wyniku.** Pod paskiem radia, dużymi cyframi: QSO, punkty, mnożniki (jeśli zawody je mają), QTC i tempo. W pasku radia, obok stanu radia: w zawodach UKF **ODX** (znak i km), z wynikiem po prawej w pasku; na KF **wynik**. W logu ostatnia kolumna pokazuje nowe mnożniki oraz, w zawodach z bonusami (IAC: nowy kwadrat), bonus zdobyty tym QSO (np. «bonus +500 JN61»).
 
-**Wiersze logu.** Kliknięcie prawym przyciskiem wiersza logu otwiera okno edycji tego QSO (OK zapisuje, Anuluj zostawia bez zmian; wynik jest zawsze przeliczany od nowa). Kliknięcie prawym przyciskiem pustej części logu otwiera menu wyboru liczby widocznych wierszy (wszystkie, ostatnie 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Ustawienia › Wiersze logu: … — zmień) przełącza kolejno: wszystkie, ostatnie 5, 10, 15, 20. Przy liczbie log zajmuje wysokość tych wierszy, a reszta miejsca przypada tekstowi odebranemu i wodospadowi.
+**Wiersze logu.** Kliknięcie prawym przyciskiem wiersza logu otwiera okno edycji tego QSO (OK zapisuje, Anuluj zostawia bez zmian; wynik jest zawsze przeliczany od nowa). Kliknięcie prawym przyciskiem pustej części logu otwiera menu wyboru liczby widocznych wierszy (wszystkie, ostatnie 5, 10, 15, 20). **Visualizza › Righe del log: … — cambia** (Widok › Wiersze logu: … — zmień) przełącza kolejno: wszystkie, ostatnie 5, 10, 15, 20. Przy liczbie log zajmuje wysokość tych wierszy, a reszta miejsca przypada tekstowi odebranemu i wodospadowi.
 
 ### Własny układ stref
 
-W **Impostazioni › Disposizione pannelli…** (Ustawienia › Układ paneli…) zaznacz **Personalizzata** (Własny) i wybierz strefę dla każdego panelu:
+W **Visualizza › Disposizione pannelli…** (Widok › Układ paneli…) zaznacz **Personalizzata** (Własny) i wybierz strefę dla każdego panelu:
 
 | Strefa | Położenie |
 |---|---|
@@ -179,7 +182,7 @@ Kilka paneli w tej samej strefie staje się kartami. Pusta strefa znika; bez śr
 
 ### Czcionki i rozmiar
 
-**Impostazioni › Caratteri e dimensione…** (Ustawienia › Czcionki i rozmiar…):
+**Visualizza › Caratteri e dimensione…** (Widok › Czcionki i rozmiar…):
 
 | Pole | Działanie |
 |---|---|
@@ -192,7 +195,7 @@ Czcionka interfejsu działa w pełni od następnego uruchomienia; rozmiar i czci
 
 **Według części okna.** Pod polami ogólnymi jest tabela z jednym wierszem dla każdej części okna: Log, Bandmap i cluster, Check partial, Tekst odebrany (RTTY/CW), Punkty, QTC, Mapa i Wiersz wprowadzania (znak, pola wymiany i wiersze informacji poniżej; klawisze F1–F12 nie). Dla każdej wybierz **czcionkę** («come il resto» (jak reszta) = ogólna) i **rozmiar** w punktach, odniesiony do głównego tekstu części (na przykład znaków w check partial lub pola znaku); «auto» = rozmiar domyślny, podany w nawiasie. Reszta części (tytuły, nagłówki, pola) rośnie lub maleje proporcjonalnie, łącznie ze znakami rysowanymi w bandmap i napisami mapy. Podgląd pokazuje wybór; **Ripristina** (Przywróć) przywraca wiersz do «come il resto / auto», **Ripristina tutte le sezioni** (Przywróć wszystkie części) przywraca wszystkie. Wybory obowiązują od razu po OK, bez ponownego uruchamiania, i sumują się z ogólnym Rozmiarem (%).
 
-**Tema chiaro / scuro** (Motyw jasny / ciemny, menu Impostazioni) od razu zmienia kolory; domyślnie motyw jest ciemny.
+**Tema** (Motyw) (menu Visualizza › Tema (Widok › Motyw)) wybiera jeden z sześciu motywów NBMODES-IC8TEM: **Chiaro** (Jasny), **Notte** (Noc), **Nero** (Czarny), **Pastello azzurro** (Pastelowy błękit), **Malva** (Lila) i **Scia meteorica** (Ślad meteoru) (Notte, Nero i Scia meteorica są ciemne). Kropka oznacza używany motyw; zmiana działa od razu, bez restartu, także w band map, na mapach i w oknach dialogowych, i pozostaje zapisana. Domyślnym motywem jest Notte; kto używał starego ciemnego motywu, dostaje Notte, kto jasnego – Chiaro.
 
 ### Panele
 
@@ -200,7 +203,7 @@ Czcionka interfejsu działa w pełni od następnego uruchomienia; rozmiar i czci
 
 **Check partial.** Cztery grupy: znaki z MASTER.SCP/Master.dta zawierające to, co wpisujesz (identyczny wyróżniony kolorem), **N+1** (znaki różniące się jednym znakiem, posortowane według typowego dla emisji błędu), **Nel log** (w logu: ostatnie QSO z podobnymi znakami; na szaro te z bieżącego pasma), **Call history / locatore** (call history / lokator). Kliknięcie znaku: trafia do pola znaku.
 
-**Mnożniki według pasma i emisji** (**Modifica › Moltiplicatori per banda e per modo…** (Edycja › Mnożniki według pasma i emisji…) lub **Ctrl+M**): okno z tabelą dla każdego rodzaju mnożnika (kraj, strefa, IOTA, prowincja…); dla każdej zaliczonej wartości znacznik w kolumnach pasm i emisji (CW, SSB, DIG), na których już ją zaliczyłeś, a na dole sumy. Aktualizuje się samo przy każdym QSO; pole **Cerca** (Szukaj) filtruje (np. DL, 14, EU-031).
+**Mnożniki według pasma i emisji** (**Visualizza › Moltiplicatori per banda e per modo…** (Widok › Mnożniki według pasma i emisji…) lub **Ctrl+M**): okno z tabelą dla każdego rodzaju mnożnika (kraj, strefa, IOTA, prowincja…); dla każdej zaliczonej wartości znacznik w kolumnach pasm i emisji (CW, SSB, DIG), na których już ją zaliczyłeś, a na dole sumy. Aktualizuje się samo przy każdym QSO; pole **Cerca** (Szukaj) filtruje (np. DL, 14, EU-031). Pod każdą tabelą jest podsumowanie: ile zaliczyłeś z ilu możliwych i lista brakujących, gdy zbiór jest znany (prowincje, stany USA, sekcje i inne listy zawodów; strefy CQ 1–40 i ITU 1–90); w IOTA, po wczytaniu oficjalnej listy, liczba według kontynentów (EU, AF, AS, NA, OC, SA, AN). Na mapie opcja **Isole IOTA** (Wyspy IOTA) pokazuje zaliczone grupy na pomarańczowo na tle wszystkich grup z listy.
 
 **Punteggio (punktacja).** Tabela według pasm z QSO, punktami i kolumną dla każdego rodzaju mnożnika, dalej sumy, wynik, wzór, (od 50 MHz w górę) kolumny **Media pt** (Śr. pkt) (punkty na QSO, według obliczenia z regulaminu) i **Media km** (Śr. km) (rzeczywista średnia odległość, bez mnożników i punktów bonusowych), duplikaty, tempo z ostatnich 10 i 100 QSO oraz czas trwania.
 
@@ -230,7 +233,7 @@ Przy otwieraniu zawodów:
 
 ### Plik logu
 
-Log `.yalog` to plik tekstowy, do którego tylko się dopisuje: każde wprowadzenie, edycja, usunięcie i QTC to wiersz od razu zapisywany na dysk. Jeśli komputer się wyłączy, traci się najwyżej bieżące QSO; wiersz urwany po awarii jest pomijany przy ponownym odczycie. **Impostazioni › Apri cartella dei log** (Ustawienia › Otwórz folder logów) otwiera folder.
+Log `.yalog` to plik tekstowy, do którego tylko się dopisuje: każde wprowadzenie, edycja, usunięcie i QTC to wiersz od razu zapisywany na dysk. Jeśli komputer się wyłączy, traci się najwyżej bieżące QSO; wiersz urwany po awarii jest pomijany przy ponownym odczycie. **File › Apri cartella dei log** (Plik › Otwórz folder logów) otwiera folder.
 
 ### Dane i kategoria tych zawodów
 
@@ -317,7 +320,18 @@ Dalej są **łagodne ostrzeżenia** — najczęstsze błędy wykrywane przy spra
 - numer kolejny znacznie wyższy od odebranych w ostatnich dwóch godzinach (potrzeba co najmniej 10 QSO);
 - na UKF odległość ponad 1500 km.
 
+- IOTA: numer referencyjny, którego nie ma na liście, należący do innego kraju DXCC niż znak, lub inny niż ten, który wynika dla tego znaku (z logu, call history, spotu z klastra lub z kraju).
+
 Przy pierwszym Enter pojawia się ostrzeżenie (na żółto, z «Invio di nuovo per registrare» — Enter ponownie, aby zapisać); przy drugim Enter QSO zostaje zapisane.
+
+### IOTA: grupa i mnożnik na drugiej emisji
+
+W zawodach z polem IOTA (RSGB IOTA):
+
+- gdy pole zawiera numer referencyjny, w pierwszym wierszu pod polami pojawia się **numer · nazwa grupy** (np. «EU-017 · Eolie (Aeolian) Islands»); potrzebna jest lista IOTA w folderze `dati` (rozdział 2);
+- po wpisaniu znaku puste pole IOTA wypełnia się samo oczekiwanym numerem: najpierw z logu zawodów, potem z call history, potem z ostatniego spotu z klastra z numerem w komentarzu, wreszcie z kraju DXCC, jeśli odpowiada on jednej grupie IOTA (np. G = EU-005). Jeśli go poprawisz, zostaje twój;
+- na żółto ostrzeżenia: nieistniejący numer, z innego kraju DXCC, inny niż oczekiwany;
+- w zawodach, w których ten sam mnożnik liczy się według pasma **i emisji** (IOTA: CW i SSB), jeśli numer został zaliczony na jednej emisji, a na drugiej nie, pojawia się np. «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 zaliczona na CW na 20 m, brak na SSB): to moment, by poprosić o QSY na fonię albo zapamiętać to, gdy stacja przejdzie na SSB.
 
 ### Polecenia w polu znaku
 
@@ -337,7 +351,7 @@ Wynik przelicza się sam przy każdym QSO, edycji lub usunięciu. Duplikaty zost
 
 | Czynność | Jak |
 |---|---|
-| Edytować QSO | dwukrotne kliknięcie wiersza lub **Modifica › Modifica QSO selezionato** (Edycja › Edytuj zaznaczone QSO) |
+| Edytować QSO | dwukrotne kliknięcie wiersza lub **Modifica › Modifica QSO selezionato (o l'ultimo)** (Edycja › Edytuj zaznaczone (lub ostatnie) QSO) |
 | Usunąć QSO | Del na wierszu lub **Modifica › Cancella QSO selezionato** (Edycja › Usuń zaznaczone QSO) |
 | Cofnąć ostatnią zmianę | **Ctrl+Shift+Z** lub **Modifica › Annulla ultima modifica al log** (Edycja › Cofnij ostatnią zmianę w logu) |
 | Wyczyścić wiersz wprowadzania | **Alt+W** |
@@ -402,7 +416,7 @@ W sekcji RTTY okna makr jest **A capo automatico — A capo prima e dopo ogni ma
 
 ### Import makr N1MM
 
-**File › Importa macro N1MM (.mc)…** (Plik › Importuj makra N1MM (.mc)…) wczytuje jeden lub kilka plików `.mc`. Używane są klawisze F1–F12 pierwszej sekcji (RUN); kolejne makra S&P nie są wczytywane. Grupa ustalana jest tak: plik z WAV lub z «SSB» w nazwie → komunikaty głosowe; «Digi» lub «RTTY» w nazwie albo `{TX}` w treści → RTTY; w pozostałych przypadkach CW. Zmienne N1MM są konwertowane (`{SENTRST}` → 599, `#` → `{NR}`); te, których YA-CONTEST nie zna, są usuwane.
+**File › Importa › Macro N1MM (.mc)…** (Plik › Importuj › Makra N1MM (.mc)…) wczytuje jeden lub kilka plików `.mc`. Używane są klawisze F1–F12 pierwszej sekcji (RUN); kolejne makra S&P nie są wczytywane. Grupa ustalana jest tak: plik z WAV lub z «SSB» w nazwie → komunikaty głosowe; «Digi» lub «RTTY» w nazwie albo `{TX}` w treści → RTTY; w pozostałych przypadkach CW. Zmienne N1MM są konwertowane (`{SENTRST}` → 599, `#` → `{NR}`); te, których YA-CONTEST nie zna, są usuwane.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Przy włączonym **Decodificatore CW** (Dekoder CW; domyślnie włączony) w emi
 Menu rozwijane w tytule panelu wybiera widoczne sekundy: 3, 5, 8, 10, 15, 20 s (domyślnie 10); wybór jest zapamiętywany.
 
 Zdekodowany tekst nie pokazuje czasu; z czasem UTC trafia do pliku `log/decodifica_AAAAMMGG.txt`.
+
+**Znaki z dekodera.** Program czyta zdekodowany tekst i wydobywa z niego znak nawet wtedy, gdy przychodzi «sklejony», jak to bywa przy prawdziwych sygnałach: w «CQCQW3RJ W3R J W3RJ» odcina przyklejone z przodu CQ, łączy rozbite kawałki («W3R J» → W3RJ) i zostawia formę powtarzaną najczęściej. Znak jest ważny, jeśli przyszedł dwa razy lub po CQ, TEST, DE albo QRZ; MASTER.SCP, call history i log go potwierdzają (znak nieznany bazom danych musi być i powtórzony, i po CQ). Gdy zostanie rozpoznany, znak staje się **zielony** w tekście odebranym (kliknięcie «CQCQW3RJ» wstawia W3RJ do pola), pod polem i na górze check partial pojawia się **«Dal decodificatore: W3RJ (CQ)»** (Z dekodera) (kliknięcie = do pola), a w band map powstaje spot **SKM** na jego częstotliwości. W **S&P**, jeśli pole znaku jest puste, znak trafia tam sam (pole **Nominativo dal decodificatore** (Znak z dekodera), domyślnie włączone; nigdy dla duplikatu); w **RUN** pole pozostaje nietknięte: wystarczy jedno kliknięcie. Po QSY o więcej niż 150 Hz wszystko zaczyna się od nowa.
+
+**Skimmer audio (pasmo przepustowe odbiornika).** Przy włączonym polu (domyślnie) ten sam dźwięk z radia trafia także do skimmera, który dekoduje **naraz wszystkie sygnały CW w filtrze** (od 200 do 3200 Hz tonu, do 8 sygnałów, najsilniejsze najpierw, nawet oddalone tylko o 70 Hz), nie tylko ten na pitchu. Znaki wołające **CQ lub TEST** (np. «CQ IZ0JNY», «TEST IZ0JNY») albo powtarzające się trafiają do band map jako spoty **SKM** (jasnoniebieski romb, «SKM nn wpm»), na rzeczywistej częstotliwości: dial + (ton − pitch), odwrotnie w CW-R. Aby widzieć ich więcej, warto użyć szerokiego filtra (2,4–3 kHz); podczas nadawania skimmer nie słucha, a przy każdym QSY startuje od nowa. Wiersz stanu panelu pokazuje, ile kanałów jest otwartych i ile spotów podał. Dobrze radzi sobie z czystymi sygnałami od około 5 dB ponad szumem w 500 Hz (około 10 dB w jego kanale 31 Hz), nawet przy 38 WPM; przy QRM, silnym QSB lub nieregularnym kluczowaniu ręcznym może gubić lub mylić znaki, dlatego liczy się tylko to, co się powtarza lub następuje po CQ/TEST.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Podobnie jak w NBMODES-IC8TEM, odbiornik SDRplay (RSP1A, RSPdx, RSPduo…) może
 
 > ℹ Uwaga: Diversity działa z dźwiękiem radia z karty dźwiękowej. Przy radiach sieciowych (dźwięk przez LAN) można używać samego SDR.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Ustawienia › Panadapter SDRplay…) otwiera osobne okno (można je przenieść na inny ekran) z widmem (u góry) i wodospadem (u dołu) całego pasma odbieranego przez SDR (domyślnie 192 kHz), także poza CW: jeśli SDR nie jest jeszcze włączony, włącza się dla panadaptera.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Widok › Panadapter (SDRplay / IC-7610)…) otwiera osobne okno (można je przenieść na inny ekran) z widmem (u góry) i wodospadem (u dołu) całego pasma odbieranego przez SDR (domyślnie 192 kHz), także poza CW: jeśli SDR nie jest jeszcze włączony, włącza się dla panadaptera.
 
 - skala u góry jest w prawdziwej częstotliwości, także z transwerterami (radia lub SDR);
 - **pomarańczowa linia** to częstotliwość radia; pod myszą przerywana linia podaje częstotliwość danego punktu;
@@ -666,7 +684,7 @@ Podobnie jak w NBMODES-IC8TEM, odbiornik SDRplay (RSP1A, RSPdx, RSPduo…) może
 
 **Zawody UKF: czat ON4KST i cluster.** Gdy moduł **YA-CONTEST-VHF** jest otwarty i połączony z czatem ON4KST, wiadomości zawierające częstotliwość z pasma zawodów («QRV 144.300», «cq 144,050 cw», «144300», także skrót «.370», ważny w bieżącym paśmie) trafiają do panadaptera: stacja pojawia się na widmie z **fioletową** etykietą i ramką. W zawodach UKF (pasma od 50 MHz w górę) po prawej jest **kolumna** z wiadomościami ON4KST z częstotliwością (oznaczonymi KST) i spotami clustra z pasma, najnowsze u góry; kliknięcie wiersza = QSY i znak w polu. Pole **Elenco** (Lista) ją pokazuje lub ukrywa.
 
-**Szybkość, uśrednianie i kolory.** W pasku panadaptera oraz w **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Ustawienia › Radio, kluczownik i audio… › Panadapter SDRplay):
+**Szybkość, uśrednianie i kolory.** W pasku panadaptera oraz w **Impostazioni › Radio, keyer e audio… › Panadapter** (Ustawienia › Radio, kluczownik i audio… › Panadapter):
 
 - **righe/s** (wiersze/s): szybkość wodospadu (od 2 do 40 wierszy na sekundę);
 - **media** (średnia): uśrednianie widma z około N wierszy (1 = brak): spokojniejsza linia lepiej pokazuje słabe sygnały;
@@ -675,9 +693,43 @@ Podobnie jak w NBMODES-IC8TEM, odbiornik SDRplay (RSP1A, RSPdx, RSPduo…) może
 
 Po otwarciu wodospad wypełnia się od góry: poniżej jest najniższy kolor palety, dopóki historia nie dojdzie do dołu.
 
-**Skimmer CW (zawody UKF).** W zawodach UKF, dopóki SDR odbiera (otwarty panadapter lub odbiór CW z SDR), YA-CONTEST sam dekoduje CW w całym odbieranym paśmie: znajduje wąskie nośne ponad szumem (najsilniejsze najpierw, domyślnie do 12 naraz), dekoduje każdą klasycznym dekoderem i wydobywa z nich znaki. Znak trafia do band map tylko wtedy, gdy został odebrany dwa razy albo raz po CQ, TEST lub DE, jeśli zna go MASTER.SCP; lokator nadany zaraz potem trafia obok (SKM JN45). Spoty skimmera mają **jasnoniebieski romb** przed znakiem i «SKM» z prędkością po prawej; w panadapterze etykieta ma przerywaną ramkę, a w kolumnie bocznej skrót SKM. Częstotliwość to rzeczywista częstotliwość nośnej (z transwerterami). Znaki kończące się na **/B** to **beacony**, tak jak wszystkie dekodowania w segmentach beaconów (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): w kolorze **bursztynowym**, kursywą, z napisem «beacon»; nie są ani nowe, ani mnożnikami, Ctrl+Góra/Dół je pomija, a kliknięcie tylko przestraja radio, by ich posłuchać, bez znaku w polu. Pole **Skimmer** w pasku panadaptera włącza go lub wyłącza (obok: otwarte kanały i znalezione znaki); w **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Ustawienia › Radio, kluczownik i audio… › Panadapter SDRplay) są też liczba **kanałów** i **minimalny SNR** (domyślnie 10 dB, mierzony w kanale o szerokości około 100 Hz). Dekodowanie dobrze radzi sobie z sygnałami od około 6 dB ponad szumem w 500 Hz; poniżej tego, lub przy silnym QSB i nieregularnym kluczowaniu ręcznym, może gubić znaki lub je mylić: znak z «?» w band map jest być może błędny (nie ma go w MASTER.SCP, ale jest podobny).
+**Skimmer CW (zawody UKF; z IC-7610 także na KF).** W zawodach UKF, dopóki SDR odbiera (otwarty panadapter lub odbiór CW z SDR), YA-CONTEST sam dekoduje CW w całym odbieranym paśmie: znajduje wąskie nośne ponad szumem (najsilniejsze najpierw, domyślnie do 12 naraz), dekoduje każdą klasycznym dekoderem i wydobywa z nich znaki. Znak trafia do band map tylko wtedy, gdy został odebrany dwa razy albo raz po CQ, TEST lub DE, jeśli zna go MASTER.SCP; lokator nadany zaraz potem trafia obok (SKM JN45). Spoty skimmera mają **jasnoniebieski romb** przed znakiem i «SKM» z prędkością po prawej; w panadapterze etykieta ma przerywaną ramkę, a w kolumnie bocznej skrót SKM. Częstotliwość to rzeczywista częstotliwość nośnej (z transwerterami). Znaki kończące się na **/B** to **beacony**, tak jak wszystkie dekodowania w segmentach beaconów (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): w kolorze **bursztynowym**, kursywą, z napisem «beacon»; nie są ani nowe, ani mnożnikami, Ctrl+Góra/Dół je pomija, a kliknięcie tylko przestraja radio, by ich posłuchać, bez znaku w polu. Pole **Skimmer** w pasku panadaptera włącza go lub wyłącza (obok: otwarte kanały i znalezione znaki); w **Impostazioni › Radio, keyer e audio… › Panadapter** (Ustawienia › Radio, kluczownik i audio… › Panadapter) są też liczba **kanałów** i **minimalny SNR** (domyślnie 10 dB, mierzony w kanale o szerokości około 100 Hz). Dekodowanie dobrze radzi sobie z sygnałami od około 6 dB ponad szumem w 500 Hz; poniżej tego, lub przy silnym QSB i nieregularnym kluczowaniu ręcznym, może gubić znaki lub je mylić: znak z «?» w band map jest być może błędny (nie ma go w MASTER.SCP, ale jest podobny).
 
 Po zamknięciu okna SDR się wyłącza, jeśli nie jest potrzebny do CW.
+
+### IC-7610: I/Q z portu USB 3 dla panadaptera i skimmera
+
+IC-7610 ma z tyłu gniazdo **USB 3**, które wysyła I/Q odbiornika: 1,92 miliona próbek na sekundę, czyli około **±960 kHz** wokół częstotliwości radia. YA-CONTEST może go używać zamiast SDRplay jako źródła **panadaptera** i **skimmera CW**: to samo widmo, wodospad, etykiety spotów, kliknięcie = QSY, prawy przycisk = split, zoom. Na KF widać prawie całe pasmo; na UKF, gdy radio pracuje na p.cz. transwertera, skala pokazuje rzeczywiste częstotliwości (144 MHz, nie 28 MHz) dzięki ustawieniu transwertera radia (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Ustawienia › Radio, kluczownik i audio… › Transwerter › W radiu)). Skimmer CW z IC-7610 działa także na KF, jeśli pole **Skimmer** jest włączone, w zakresie około ±200 kHz wokół częstotliwości radia (I/Q dla skimmera jest zredukowane do 480 kS/s, by nie obciążać komputera); w zawodach UKF działa tak jak z SDRplay. Kanał CW w diversity pozostaje tylko dla SDRplay.
+
+**Co jest potrzebne.**
+
+- **Sterownik D3XX firmy FTDI** (gniazdo USB 3 w IC-7610 to układ FTDI FT60x, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Instaluje go użytkownik ze strony FTDI (strona «D3XX drivers»): w Windows FTD3XX.dll, w Linuksie libftd3xx.so, w macOS libftd3xx.dylib. **Nie jest dołączony do YA-CONTEST** i program ładuje go tylko wtedy, gdy jest dostępny; bez niego panadapter IC-7610 informuje, że go brakuje, a reszta programu działa jak zawsze. Icom rozpowszechnia sterownik także w swoim pakiecie I/Q dla HDSDR (do sprawdzenia z zainstalowaną wersją).
+- **Dobry kabel USB 3** podłączony **bezpośrednio** do komputera, bez huba. Jeśli urządzenie po jakimś czasie znika, podłącz ponownie kabel lub wyłącz i włącz radio.
+- CAT radia podłączony jak zwykle (USB 2, LAN lub COM): środkiem widma jest częstotliwość odczytana przez CAT.
+- Żaden inny program (HDSDR lub podobny) nie może w tym samym czasie trzymać otwartego portu I/Q.
+
+**Ustawienia** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Ustawienia › Radio, kluczownik i audio… › Panadapter)):
+
+- **Sorgente I/Q** (źródło I/Q): SDRplay lub **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: biblioteka D3XX): puste = biblioteka jest szukana w standardowych ścieżkach; w przeciwnym razie plik (np. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) lub zawierający ją folder. Obok widać, czy biblioteka została znaleziona;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: przesunięcie środka (Hz)) i **IC-7610: spettro invertito** (IC-7610: odwrócone widmo): zob. niżej.
+
+Przy otwarciu panadaptera YA-CONTEST otwiera gniazdo USB 3, włącza wyjście I/Q radia (komenda CI-V 1A 0B 01) i zawsze wyłącza je przy zamknięciu (1A 0B 00), także przy wyjściu z programu. Jeśli radia nie ma lub kabel się odłączy, panadapter to wypisuje i sam ponawia próbę co 3 sekundy. Gdy radio zmienia częstotliwość, środek widma podąża za nią, a wodospad przesuwa się w bok, zamiast zaczynać od nowa.
+
+**Do sprawdzenia przy pierwszej próbie z radiem.** Dwóch rzeczy nie dało się sprawdzić bez IC-7610:
+
+1. **Gdzie jest środek.** YA-CONTEST przyjmuje za środek I/Q częstotliwość radia odczytaną przez CAT (VFO MAIN). Dostrój znany sygnał (beacon, nośną kalibratora, stację CW na zero dudnień) i sprawdź, czy pomarańczowa linia radia wypada na sygnale. Jeśli sygnał jest przesunięty o stałą wartość, wpisz różnicę w **spostamento del centro (Hz)** (przesunięcie środka (Hz)) (dodatnią, jeśli środek I/Q jest powyżej częstotliwości radia). Sprawdź też, czy I/Q podąża za odbiornikiem MAIN czy SUB i za częstotliwością pokazywaną przez radio (na przykład w CW lub z RIT); jeśli podąża za SUB, trzymaj częstotliwość pracy na MAIN.
+2. **Odwrócone widmo.** Podnieś częstotliwość radia o kilka kHz: sygnały na widmie powinny przesunąć się w lewo. Albo ustaw radio kilka kHz poniżej znanego sygnału: powinien pojawić się na prawo od pomarańczowej linii. Jeśli jest odwrotnie, zaznacz **spettro invertito** (odwrócone widmo).
+
+**Linux: uprawnienia do urządzenia USB.** Bez uprawnień IC-7610 jest widoczny, ale się nie otwiera (panadapter to zgłasza). Jako administrator utwórz plik `/etc/udev/rules.d/60-ic7610.rules` z wierszem, który daje dostęp grupie twojego użytkownika, a nie wszystkim (żadnego `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Następnie `sudo udevadm control --reload-rules && sudo udevadm trigger`, sprawdź, czy należysz do grupy (`groups`; jeśli nie: `sudo usermod -aG plugdev $USER` i ponowne zalogowanie) i podłącz ponownie kabel. Zamiast `plugdev` możesz użyć osobnej grupy, do której należy tylko twój użytkownik.
+
+> ℹ Uwaga: Protokół gniazda USB 3 (komendy CI-V w potoku 0x02, odpowiedzi w 0x82, 16-bitowe I/Q w 0x84) to ten opisany przez ic7610ftdi Christopha Berga DF7CB (licencja MIT). Z YA_FAKE_IC7610=1 w środowisku panadapter IC-7610 używa symulowanego radia, aby można było wypróbować interfejs bez radia.
 
 ### Transwerter
 
@@ -797,7 +849,9 @@ Panel **Bandmap e cluster** (Mapa pasma i klaster) pokazuje spoty z bieżącego 
 - **Ctrl+A**: pokazuje lub ukrywa mapę pasma (w dużym układzie kolumna się zamyka, a log się poszerza);
 - w **Impostazioni › Rete…** (Ustawienia › Sieć…), sekcja **Band map**: **kolejność** (częstotliwości rosnące lub malejące od góry do dołu) i **wolne miejsca**: jeśli pole jest zaznaczone, części pasma oddalone od każdego spotu o co najmniej 500 Hz (CW, RTTY, cyfrowe) lub 3,5 kHz (SSB, AM, FM) są barwione wybranym kolorem (domyślnie przezroczysta zieleń, #3338B000); obie wartości zmienia się tam. Są liczone wyłącznie z odebranych spotów: miejsce bez spotów nie musi być wolne w eterze;
 
-- kolory jak w N1MM: na zielono ci, którzy są warci co najmniej dwóch różnych mnożników, na czerwono ci, którzy są warci jednego, na błękitno nowe, na szaro i przekreślone duplikaty; stan jest przeliczany względem logu przy każdej zmianie;
+- kolory jak w N1MM: na zielono ci, którzy są warci co najmniej dwóch różnych mnożników, na czerwono ci, którzy są warci jednego, na błękitno nowe, na szaro i przekreślone duplikaty; stan jest przeliczany względem logu przy każdej zmianie, według pasma i emisji;
+- **komentarz spotu się liczy**: program odczytuje z niego wartości wymiany potrzebne w otwartych zawodach i na ich podstawie ocenia, czy spot jest mnożnikiem. Rozpoznaje numery IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatory («JN61FW»; przy dwóch lokatorach w postaci «IO91<ES>JN70» liczy się drugi, stacji spotowanej), strefy CQ («Z14», «zone 14», «CQZ 14») i ITU («ITU 28»), kody z list zawodów (prowincje, stany USA, prowincje VE, sekcje…), gdy w komentarzu jest tylko jeden lub występuje słowo kluczowe («PROV NA», «STATE IN», «DOK P03»). Zwykłe słowa podobne do kodów (IN, OR, ME, NA, TO…) liczą się tylko po słowie kluczowym. To, co podał spot, pozostaje znane dla stacji nawet wtedy, gdy później przyjdzie spot bez komentarza (np. z RBN); jeśli komentarz nic nie mówi, obowiązują log, call history, kraj (IOTA) i znane lokatory;
+- w zawodach IOTA obok znaku widać odczytany numer; jeśli mnożnik jest już zaliczony na emisji spotu, ale brakuje go na drugiej emisji na tym samym paśmie, pojawia się **→SSB** (lub **→CW**), a po nadejściu spotu krótki komunikat na dole («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Dotyczy to wszystkich zawodów, w których mnożniki liczą się według emisji;
 - spoty z pasm spoza zawodów nie są przyjmowane; spoty emisji spoza zawodów nie są pokazywane (emisja to ta zadeklarowana w spocie, a w przeciwnym razie wynika z częstotliwości);
 - **kliknięcie** spotu: QSY, znak w polu i przejście na S&P, jak w N1MM;
 - **Ctrl+↑ / Ctrl+↓**: poprzedni lub następny spot na paśmie, z pominięciem duplikatów.
@@ -874,7 +928,7 @@ Wszystko w **Impostazioni › Rete…** (Ustawienia › Sieć…); po OK połąc
 
 Z **Invia i QSO a Club Log** (Wysyłaj QSO do Club Log) każde właśnie zapisane QSO trafia do clublog.org w zawodach **DXpedition**; z **Anche nei contest** (Także w zawodach) we wszystkich zawodach. Bez sieci QSO czekają w kolejce i wychodzą, gdy sieć wróci. Potrzebne są **E-mail**, **Password** (Hasło; najlepiej «Application Password» Club Log), **Nominativo del log** (Znak logu; puste = znak stacji) i **Chiave API** (Klucz API), który Club Log wydaje na prośbę skierowaną do swojego helpdesku.
 
-**Impostazioni › Invia tutto il log a Club Log** (Ustawienia › Wyślij cały log do Club Log) wysyła cały log w jednym pliku: przy pierwszym wysłaniu lub po długim braku sieci.
+**File › Invia tutto il log a Club Log** (Plik › Wyślij cały log do Club Log) wysyła cały log w jednym pliku: przy pierwszym wysłaniu lub po długim braku sieci.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ Z **Invia i QSO a Club Log** (Wysyłaj QSO do Club Log) każde właśnie zapisan
 
 ## 14. Eksport i wysyłanie logu
 
-Menu **File** (Plik):
+Menu **File › Esporta** (Plik › Eksportuj):
 
 | Pozycja | Plik |
 |---|---|
-| Esporta Cabrillo… (eksport Cabrillo) | `NOMINATIVO.log`, Cabrillo 3 z nagłówkiem i kategorią zawodów, deklarowanym wynikiem i QTC |
-| Esporta ADIF… (eksport ADIF) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (eksport EDI, UKF) | jeden plik `NOMINATIVO_banda.edi` na pasmo (REG1TEST), w wybranym folderze; emisja każdego QSO w SSB/CW wynika z dwóch raportów (2 cyfry = fonia, 3 cyfry = CW): 1 SSB, 2 CW, 3 nadane SSB i odebrane CW, 4 nadane CW i odebrane SSB. Dla mieszanego QSO wystarczy poprawić odebrany raport |
-| Esporta CSV (Excel)… (eksport CSV) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 z nagłówkiem i kategorią zawodów, deklarowanym wynikiem i QTC |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | jeden plik `NOMINATIVO_banda.edi` na pasmo (REG1TEST), w wybranym folderze; emisja każdego QSO w SSB/CW wynika z dwóch raportów (2 cyfry = fonia, 3 cyfry = CW): 1 SSB, 2 CW, 3 nadane SSB i odebrane CW, 4 nadane CW i odebrane SSB. Dla mieszanego QSO wystarczy poprawić odebrany raport |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (etykiety QSL, CSV do druku) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (podsumowanie wyniku) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punkty i mnożniki według pasm, duplikaty, QTC, ODX, wynik |
 
@@ -904,7 +958,7 @@ Szczegóły Cabrillo zgodnie z regulaminami:
 - kolumna nadajnika dla WRTC i multi-two;
 - CQ WW RTTY: «DX» dla stacji spoza USA i Kanady; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa Cabrillo/ADIF…** (Plik › Importuj Cabrillo/ADIF…) dodaje QSO do otwartych zawodów, pomijając te już obecne (ten sam znak, pasmo, emisja i czas). **File › Importa definizione N1MM (.udc)…** (Plik › Importuj definicję N1MM (.udc)…) dodaje zawody (zapisane w `contest` w profilu): sprawdź punkty i mnożniki, UDC nie opisuje wszystkich.
+**Import.** **File › Importa › Log Cabrillo o ADIF…** (Plik › Importuj › Log Cabrillo lub ADIF…) dodaje QSO do otwartych zawodów, pomijając te już obecne (ten sam znak, pasmo, emisja i czas). **File › Importa › Definizione di contest N1MM (.udc)…** (Plik › Importuj › Definicja zawodów N1MM (.udc)…) dodaje zawody (zapisane w `contest` w profilu): sprawdź punkty i mnożniki, UDC nie opisuje wszystkich.
 
 Log wysyła się organizatorowi przez jego stronę lub e-mailem, z wyeksportowanym plikiem Cabrillo (lub EDI).
 
@@ -982,6 +1036,10 @@ Po OK zawody otwierają się ponownie, a punkty są przeliczane.
 | Numeri abbreviati (skrócone cyfry) | włączone | w odebranym numerze kolejnym N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) (filtr CW radia, Hz) | 500 | szerokość filtra radia: dekoder szuka w jej obrębie, a wodospad ją pokazuje |
 | Pitch CW (Hz) (ton CW, Hz) | 600 | ton CW przy odbiorze ustawiony w radiu |
+| Nominativo dal decodificatore (znak z dekodera) | włączone | w S&P rozpoznany znak trafia sam do pustego pola; w RUN jest tylko proponowany |
+| Skimmer audio (banda passante del ricevitore) (skimmer audio, pasmo przepustowe odbiornika) | włączone | dekoduje naraz wszystkie sygnały CW w filtrze radia i umieszcza je w band map (SKM) |
+| Canali dello skimmer audio (kanały skimmera audio) | 8 | sygnały dekodowane naraz (1–16) |
+| SNR minimo dello skimmer audio (dB) (minimalny SNR skimmera audio, dB) | 10 | 4–30; niższy = więcej słabych sygnałów, ale więcej błędów |
 
 **Audio**: **Ingresso (dalla radio)** (Wejście, z radia) i **Uscita (verso la radio)** (Wyjście, do radia), domyślnie domyślne karty dźwiękowe.
 
@@ -1009,18 +1067,15 @@ Znaczenie pól jest opisane w rozdziałach 11, 12 i 13.
 
 Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w sekcji RTTY także **A capo automatico**, automatyczny nowy wiersz) oraz **Fonia (SSB)** (Fonia, SSB): rozdziały 6 i 9. Okno otwiera się także prawym przyciskiem myszy na przycisku F.
 
-### Bezpośrednie pozycje menu Impostazioni (Ustawienia)
+### Menu w skrócie
 
-| Pozycja | Działanie |
+| Menu | Pozycje |
 |---|---|
-| Invio: … — cambia (Enter: … — zmień) | ESM ↔ styl CT/QARTest |
-| Righe del log: … — cambia (wiersze logu: … — zmień) | wszystkie, ostatnie 5, 10, 15, 20 |
-| Tema chiaro / scuro (motyw jasny / ciemny) | zmienia motyw |
-| Scarica cty.dat e MASTER.SCP aggiornati (pobierz aktualne cty.dat i MASTER.SCP) | rozdział 2 |
-| Invia tutto il log a Club Log (wyślij cały log do Club Log) | rozdział 13 |
-| Apri cartella banche dati… (otwórz folder baz danych) | folder `dati` |
-| Apri cartella messaggi vocali… (otwórz folder komunikatów głosowych) | folder `voce` |
-| Apri cartella dei log (otwórz folder logów) | folder `log` |
+| File (Plik) | Nowe zawody, Otwórz log, Otwórz folder logów; **Esporta** (Eksportuj: Cabrillo, ADIF, EDI, CSV, etykiety QSL, podsumowanie wyniku); **Importa** (Importuj: log Cabrillo lub ADIF, definicja N1MM, makra N1MM); Wyślij cały log do Club Log; Przygotuj logi EDI do wysłania; Sprawdzenie regulaminu; Zakończ (Alt+E) |
+| Modifica (Edycja) | Cofnij ostatnią zmianę w logu (Ctrl+Shift+Z); Edytuj zaznaczone lub ostatnie QSO (Ctrl+Shift+S); Usuń zaznaczone QSO (Del); Notatka do bieżącego QSO (Alt+N) |
+| Visualizza (Widok) | Mnożniki według pasma i emisji (Ctrl+M); Wynik (Alt+S); Pokaż/ukryj band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa w zawodach UKF tak/nie; Wiersze logu (wszystkie, ostatnie 5, 10, 15, 20); Układ paneli; Czcionki i rozmiar; **Tema** (Motyw: sześć motywów NBMODES) |
+| Impostazioni (Ustawienia) | Stacja; Dane i kategoria tych zawodów; Radio, kluczownik i audio; Sieć; Makra i komunikaty głosowe; Enter: ESM ↔ styl CT/QARTest; **Banche dati** (Bazy danych: pobierz cty.dat i MASTER.SCP, otwórz folder `dati`, lista IOTA: strona pobierania i folder, wczytaj ponownie bazy danych); Otwórz folder komunikatów głosowych (`voce`) |
+| Aiuto (Pomoc) | Instrukcja obsługi (Shift+F1), Instrukcja w PDF, Skróty klawiszowe (Alt+H); Zmienione regulaminy, Sprawdź regulaminy teraz; Sprawdź aktualizacje programu, Automatyczne sprawdzanie tak/nie; plik diagnostyczny; Informacje i podziękowania |
 
 ## 16. Skróty klawiszowe
 
@@ -1178,7 +1233,7 @@ Moduł VHF to drugi program, **YA-CONTEST-VHF**, przeznaczony na drugi ekran pod
 - pasmo radia;
 - znak, który wpisujesz w polu: jeśli jest na czacie, staje się wybraną stacją.
 
-Z modułu możesz wysłać wybrany znak do YA-CONTEST (**Metti nel campo** (Wstaw do pola) lub dwuklik na użytkowniku) i obrócić rotor w jego stronę (**Gira il rotore** (Obróć rotor)).
+Z modułu możesz wysłać wybrany znak do YA-CONTEST (**Metti nel campo** (Wstaw do pola) lub dwuklik na użytkowniku) i obrócić rotor w jego stronę (**Gira il rotore** (Obróć rotor)); ze skedów także częstotliwość i emisję (zob. **Sked** niżej).
 
 ### Czat ON4KST
 
@@ -1189,6 +1244,24 @@ Potrzebne jest konto na on4kst.org (znak i hasło). Wpisz je w **Impostazioni…
 - **Enter** wysyła wiadomość; z opcją **Diretto alla stazione scelta** (Bezpośrednio do wybranej stacji) staje się ona «/cq ZNAK …» tylko dla niej.
 
 > ⚠ Ostrzeżenie: Moduł nigdy sam nie pisze na czacie: każda wiadomość wychodzi od ciebie.
+
+### Sked
+
+Pod listą użytkowników znajduje się panel **Sked**. Moduł czyta wiadomości między tobą a inną stacją (bezpośrednie lub publiczne z twoim znakiem) i rozpoznaje propozycje skedów z częstotliwością i godziną, na przykład «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Rozumie słowa używane przy skedach (propozycje, potwierdzenia, «dzięki za QSO», rezygnacje, «za 5 minut», «teraz») po angielsku, włosku, niemiecku, francusku, niderlandzku/flamandzku, polsku, chorwacku, serbsku, słoweńsku, rumuńsku, węgiersku, hiszpańsku, portugalsku, czesku, słowacku, bułgarsku i grecku (także zapisane literami łacińskimi). Dla każdego skedu: godzina UTC, znak, lokator (z wiadomości lub z listy użytkowników), częstotliwość, pasmo, emisja i stan.
+
+| Stan | Kiedy |
+|---|---|
+| proposto (zaproponowany) | jedna z dwóch stacji zaproponowała częstotliwość i godzinę |
+| confermato (potwierdzony) | przyszło «ok», «cfm», «rr», «va bene»… (także w tej samej wiadomości co propozycja) |
+| fatto (zrobiony) | QSO z tą stacją na tym paśmie jest w logu YA-CONTEST albo na czacie przyszło «tnx qso» |
+| scaduto (wygasły) | minęło 15 minut od ustalonej godziny bez QSO |
+
+- Minutę przed godziną wiersz staje się **pomarańczowy**, o czasie **fioletowy** (przez dwie minuty); pojawia się ostrzeżenie nad listą i w wierszu komunikatów YA-CONTEST. Z włączonym **Suono** (Dźwięk) słychać też systemowy dźwięk ostrzeżenia.
+- **Vai** (Idź) (lub dwuklik na wierszu, lub Enter): YA-CONTEST przechodzi na częstotliwość skedu (rzeczywistą: o transwerter dba program), ustawia emisję, wstawia znak i lokator do pola i, przy włączonym **Gira il rotore** (Obróć rotor) i skonfigurowanym rotorze, obraca antenę w stronę stacji. **Shift+kliknięcie** na Vai (lub pozycja menu pod prawym przyciskiem) obraca antenę długą drogą (long path).
+- **Nuovo…** (Nowy…), **Modifica…** (Edytuj…) i **Elimina** (Usuń) (lub klawisz Del) służą do skedów umówionych głosem, przez telefon lub na innym czacie. Prawym przyciskiem można też zmienić stan.
+- Skedy zapisują się dla każdej sesji, w folderze `sked` profilu: po ponownym otwarciu tego samego logu lista wraca.
+
+> ℹ Uwaga: Rozpoznawanie jest ostrożne: wiadomość bez częstotliwości w pasmach zawodów albo bez godziny lub słowa skedowego (sked, QRV, pse, try, ok…) niczego nie tworzy. Jeśli brakuje jakiegoś skedu, dodaj go przyciskiem **Nuovo…** (Nowy…).
 
 ### Aircraft scatter
 

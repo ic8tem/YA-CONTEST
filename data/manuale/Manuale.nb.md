@@ -81,18 +81,18 @@ I profilmappen:
 2. **File › Nuovo contest…** (Fil › Ny test…): velg testen (kapittel 4).
 3. **Impostazioni › Radio, keyer e audio…** (Innstillinger › Radio, keyer og lyd…): tilkobling av radioen, PTT, CW, RTTY, lyd.
 4. **Impostazioni › Rete…** (Innstillinger › Nettverk…): cluster, UDP, nettbasert poengsum.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Innstillinger › Last ned oppdatert cty.dat og MASTER.SCP).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Innstillinger › Databaser › Last ned oppdatert cty.dat og MASTER.SCP).
 6. For telefoni: **Impostazioni › Macro e messaggi vocali…** (Innstillinger › Makroer og talemeldinger…).
 
 ### Oppdatere databasene
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** laster ned `cty.dat` fra country-files.com (AD1C) og `MASTER.SCP` fra supercheckpartial.com. Filene legges i profilen; programmet leser dem inn igjen med en gang og åpner testen på nytt, slik at land og poeng beregnes på nytt. En melding i linjen nederst forteller hva som er oppdatert.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laster ned `cty.dat` fra country-files.com (AD1C) og `MASTER.SCP` fra supercheckpartial.com. Filene legges i profilen; programmet leser dem inn igjen med en gang og åpner testen på nytt, slik at land og poeng beregnes på nytt. En melding i linjen nederst forteller hva som er oppdatert.
 
 **Programoppdateringer.** Ved hver oppstart (etter 15 sekunder) og deretter hver 6. time sjekker YA-CONTEST på GitHub om det finnes en nyere versjon (også testversjoner). Hvis det gjør det, tilbyr et vindu den: på Windows laster **Scarica e installa** (Last ned og installer) ned riktig setup (64-bit eller Windows 7 32-bit) og starter den, programmet lukkes, og logger og innstillinger beholdes; på andre systemer åpnes release-siden. **Salta questa versione** (Hopp over denne versjonen) tilbyr den ikke lenger ved oppstart. **Aiuto › Controlla aggiornamenti del programma** (Hjelp › Se etter programoppdateringer) gjør sjekken for hånd; **Aiuto › Controllo automatico degli aggiornamenti** (Hjelp › Automatisk oppdateringssjekk) slår den av eller på.
 
 **Medfølgende databaser.** Pakken inneholder allerede `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokatorer) og `vhfdb_eme_ghz.txt` (EME og GHz) i programmets mappe `data/db`: check partial, N+1 og lokatorene virker med en gang. En fil med samme navn i profilens mappe `dati` erstatter den medfølgende. Ved første oppstart, og deretter hver 7. dag, laster programmet selv ned oppdaterte `cty.dat` og `MASTER.SCP` (i stillhet; bare hvis det er noe nytt, vises en melding). VHF-lokatorene fra IARU-roboten lastes ikke ned automatisk, fordi nettstedet ikke tillater det for programmer: den medfølgende kopien blir værende til du legger en ny i mappen `dati`. Hvis check partial ikke finner noen database, vises en advarsel med løsningen i panelet.
 
-**Impostazioni › Apri cartella banche dati…** (Innstillinger › Åpne databasemappen…) åpner mappen `dati`. Du kan kopiere dit manuelt:
+**Impostazioni › Banche dati › Apri cartella banche dati…** (Innstillinger › Databaser › Åpne databasemappen…) åpner mappen `dati`. Du kan kopiere dit manuelt:
 
 | Fil | Bruk |
 |---|---|
@@ -102,8 +102,11 @@ I profilmappen:
 | `CALL3*` | kallesignalenes lokatorer (VHF) |
 | `*VHF*.csv` | kallesignalenes lokatorer (VHF) |
 | `*EME*.txt` | EME-stasjonenes lokatorer |
+| `groups.json`, `dxcc_matches_one_iota.json` | offisiell IOTA-liste: gruppens navn, kontroll av referansen, foreslått referanse (se nedenfor) |
 
-Databasene leses inn ved oppstart, i bakgrunnen.
+Databasene leses inn ved oppstart, i bakgrunnen; **Impostazioni › Banche dati › Ricarica le banche dati** (Innstillinger › Databaser › Last databasene på nytt) leser dem inn igjen uten omstart.
+
+**IOTA-liste.** De offisielle filene fra iota-world.org er for personlig, ikke-kommersiell bruk, så de er ikke med i pakken, og programmet laster dem ikke ned selv. Last dem ned selv fra siden **Downloads** på iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…** (Innstillinger › Databaser › IOTA-liste: Downloads-siden på iota-world.org…)): du trenger `groups.json` og `dxcc_matches_one_iota.json`. Legg dem i mappen `dati` (**Elenco IOTA: apri la cartella dove metterlo…** (IOTA-liste: åpne mappen den skal i…)) og last databasene på nytt. Mangler de, vises advarselen med løsningen én gang når du åpner en test med IOTA-feltet; programmet virker likevel, uten gruppenavn og uten kontroll av referansene.
 
 ## 3. Hovedvinduet
 
@@ -132,7 +135,7 @@ Til venstre: `QSO`, `Punti` (poeng), `Molt.` (multiplikatorer), `QTC`, `ODX` (VH
 
 ### Automatisk oppsett
 
-Med **Impostazioni › Disposizione pannelli…** (Innstillinger › Paneloppsett…) satt til «automatica» (automatisk, standard) avhenger oppsettet av vinduets bredde, delt på størrelsen valgt i Caratteri e dimensione (Skrifttyper og størrelse):
+Med **Visualizza › Disposizione pannelli…** (Vis › Paneloppsett…) satt til «automatica» (automatisk, standard) avhenger oppsettet av vinduets bredde, delt på størrelsen valgt i Caratteri e dimensione (Skrifttyper og størrelse):
 
 | Bredde | Oppsett |
 |---|---|
@@ -140,7 +143,7 @@ Med **Impostazioni › Disposizione pannelli…** (Innstillinger › Paneloppset
 | 1200–1700 px (middels) | til venstre bandmappet; logg, fast Check partial, faner (Mappa, QTC, Punti) |
 | over 1700 px (bred) | til venstre bandmappet; i midten loggen med mottatt tekst og QTC side om side under; til høyre Check øverst og faner nederst (i VHF-tester med kartet: stort kart øverst til høyre, Check og Punti i faner under) |
 
-I VHF-tester er kartet valgfritt: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Innstillinger › Kart i VHF-tester: ja/nei — endre) (standard ja).
+I VHF-tester er kartet valgfritt: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Vis › Kart i VHF-tester: ja/nei — endre) (standard ja).
 
 Mellom kolonnene er det en skillelinje du drar med musen for å gjøre kolonnene bredere eller smalere (band map, logg, check, poeng/kart); de valgte breddene beholdes, for hver layout.
 
@@ -148,11 +151,11 @@ Panelet **Testo ricevuto** (Mottatt tekst) vises bare i digitale moduser (RTTY, 
 
 **Poenglinje.** Under radiolinjen, med store tall: QSO-er, poeng, multiplikatorer (hvis testen har dem), QTC-er og rate. I radiolinjen, ved siden av radioens status: i VHF-tester **ODX** (kallesignal og km), med poengsummen til høyre i linjen; på HF **poengsummen**. I loggen viser den siste kolonnen de nye multiplikatorene og, i tester med bonus (IAC: ny rute), bonusen som ble oppnådd med den QSO-en (f.eks. «bonus +500 JN61»).
 
-**Logglinjer.** Høyreklikk på en loggrad åpner redigeringsvinduet for den QSO-en (OK lagrer, Avbryt lar den være som før; poengsummen beregnes på nytt fra bunnen i alle tilfeller). Høyreklikk på den tomme delen av loggen åpner en meny der du velger hvor mange rader som vises (alle, siste 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Innstillinger › Logglinjer: … — endre) veksler etter tur mellom alle, siste 5, 10, 15, 20. Med et tall får loggen høyden av så mange linjer, og resten av plassen går til den mottatte teksten og fossefallet.
+**Logglinjer.** Høyreklikk på en loggrad åpner redigeringsvinduet for den QSO-en (OK lagrer, Avbryt lar den være som før; poengsummen beregnes på nytt fra bunnen i alle tilfeller). Høyreklikk på den tomme delen av loggen åpner en meny der du velger hvor mange rader som vises (alle, siste 5, 10, 15, 20). **Visualizza › Righe del log: … — cambia** (Vis › Logglinjer: … — endre) veksler etter tur mellom alle, siste 5, 10, 15, 20. Med et tall får loggen høyden av så mange linjer, og resten av plassen går til den mottatte teksten og fossefallet.
 
 ### Tilpasset oppsett i soner
 
-I **Impostazioni › Disposizione pannelli…** krysser du av for **Personalizzata** (Tilpasset) og velger en sone for hvert panel:
+I **Visualizza › Disposizione pannelli…** krysser du av for **Personalizzata** (Tilpasset) og velger en sone for hvert panel:
 
 | Sone | Plassering |
 |---|---|
@@ -179,7 +182,7 @@ Flere paneler i samme sone blir faner. En tom sone forsvinner; uten midte tar de
 
 ### Skrifttyper og størrelse
 
-**Impostazioni › Caratteri e dimensione…** (Innstillinger › Skrifttyper og størrelse…):
+**Visualizza › Caratteri e dimensione…** (Vis › Skrifttyper og størrelse…):
 
 | Felt | Hva det gjør |
 |---|---|
@@ -192,7 +195,7 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 **Per del av vinduet.** Under de generelle feltene er det en tabell med én rad for hver del av vinduet: Logg, Bandmap og cluster, Check partial, Mottatt tekst (RTTY/CW), Poeng, QTC, Kart og Inntastingslinje (kallesignal, utvekslingsfelt og informasjonslinjene under; ikke tastene F1–F12). For hver velger du **skrifttype** («come il resto» (som resten) = den generelle) og **størrelse** i punkter, regnet for hovedteksten i delen (for eksempel kallesignalene i check partial eller kallesignalfeltet); «auto» = standardstørrelse, skrevet i parentes. Resten av delen (titler, overskrifter, felt) vokser eller krymper forholdsmessig, også kallesignalene som tegnes i bandmap og tekstene på kartet. Forhåndsvisningen viser valget; **Ripristina** (Tilbakestill) setter en rad tilbake til «come il resto / auto», **Ripristina tutte le sezioni** (Tilbakestill alle deler) setter alle tilbake. Valgene gjelder straks etter OK, uten omstart, og kommer i tillegg til den generelle Størrelse (%).
 
-**Tema chiaro / scuro** (Lyst / mørkt tema, menyen Impostazioni) endrer fargene med en gang; som standard er temaet mørkt.
+**Tema** (Tema) (menyen Visualizza › Tema (Vis › Tema)) velger ett av de seks temaene fra NBMODES-IC8TEM: **Chiaro** (Lyst), **Notte** (Natt), **Nero** (Svart), **Pastello azzurro** (Pastellblått), **Malva** (Lilla) og **Scia meteorica** (Meteorspor) (Notte, Nero og Scia meteorica er mørke). Prikken markerer temaet som er i bruk; byttet gjelder med en gang, uten omstart, også for band map, kart og dialogvinduer, og forblir lagret. Som standard er temaet Notte; den som brukte det gamle mørke temaet, får Notte, den som brukte det lyse, får Chiaro.
 
 ### Panelene
 
@@ -200,7 +203,7 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 **Check partial.** Fire grupper: kallesignaler fra MASTER.SCP/Master.dta som inneholder det du skriver (det identiske i farge), **N+1** (kallesignaler som skiller seg med ett tegn, sortert etter den typiske feilen for modusen), **Nel log** (I loggen: siste QSO-er med lignende kallesignaler; i grått de på gjeldende bånd), **Call history / locatore** (Call history / lokator). Klikk på et kallesignal: det settes inn i kallesignalfeltet.
 
-**Multiplikatorer per bånd og per modus** (**Modifica › Moltiplicatori per banda e per modo…** (Rediger › Multiplikatorer per bånd og per modus…) eller **Ctrl+M**): et vindu med en tabell for hver type multiplikator (land, sone, IOTA, provins…); for hver kjørt verdi en hake i kolonnene for de bånd og moduser (CW, SSB, DIG) der du allerede har kjørt den, og nederst totalene. Det oppdaterer seg selv ved hver QSO; feltet **Cerca** (Søk) filtrerer (f.eks. DL, 14, EU-031).
+**Multiplikatorer per bånd og per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Vis › Multiplikatorer per bånd og per modus…) eller **Ctrl+M**): et vindu med en tabell for hver type multiplikator (land, sone, IOTA, provins…); for hver kjørt verdi en hake i kolonnene for de bånd og moduser (CW, SSB, DIG) der du allerede har kjørt den, og nederst totalene. Det oppdaterer seg selv ved hver QSO; feltet **Cerca** (Søk) filtrerer (f.eks. DL, 14, EU-031). Under hver tabell står en oppsummering: hvor mange du har kjørt av hvor mange mulige, og listen over dem som mangler, når mengden er kjent (provinser, amerikanske delstater, seksjoner og testens andre lister; CQ-soner 1–40 og ITU-soner 1–90); i IOTA, med den offisielle listen lastet inn, antallet per kontinent (EU, AF, AS, NA, OC, SA, AN). På kartet viser valget **Isole IOTA** (IOTA-øyer) de kjørte gruppene i oransje over alle gruppene i listen.
 
 **Poengsum.** Tabell per bånd med QSO-er, poeng og en kolonne for hver type multiplikator, deretter totalene, poengsummen, formelen, (fra 50 MHz og opp) kolonnene **Media pt** (Snitt poeng) (poeng per QSO, med reglenes beregning) og **Media km** (Snitt km) (reelt gjennomsnitt av avstanden, uten multiplikatorer eller bonuspoeng), dublettene, raten over de siste 10 og 100 QSO-ene og varigheten.
 
@@ -230,7 +233,7 @@ Når du åpner en test:
 
 ### Loggfilen
 
-`.yalog`-loggen er en tekstfil som det bare legges til i: hver innlegging, endring, sletting og QTC er en linje som skrives straks til disk. Hvis PC-en slår seg av, mister du høyst QSO-en som pågår; en linje som er halvferdig etter et krasj, hoppes over ved ny innlesing. **Impostazioni › Apri cartella dei log** (Innstillinger › Åpne loggmappen) åpner mappen.
+`.yalog`-loggen er en tekstfil som det bare legges til i: hver innlegging, endring, sletting og QTC er en linje som skrives straks til disk. Hvis PC-en slår seg av, mister du høyst QSO-en som pågår; en linje som er halvferdig etter et krasj, hoppes over ved ny innlesing. **File › Apri cartella dei log** (Fil › Åpne loggmappen) åpner mappen.
 
 ### Data og klasse for denne testen
 
@@ -317,7 +320,18 @@ Deretter kommer de **myke advarslene**, for feilene som oftest finnes ved loggko
 - løpenummer mye høyere enn dem som er mottatt de siste to timene (krever minst 10 QSO-er);
 - på VHF: avstand over 1500 km.
 
+- IOTA: referanse som ikke finnes i listen, som hører til et annet DXCC-land enn kallesignalet, eller som avviker fra den som er kjent for kallesignalet (fra loggen, call history, en klusterspot eller landet).
+
 Ved første Enter vises advarselen (i gult, med «Invio di nuovo per registrare», Enter igjen for å logge); ved andre Enter logges QSO-en.
+
+### IOTA: gruppe og multiplikator i den andre modusen
+
+I tester med IOTA-feltet (RSGB IOTA):
+
+- når feltet har en referanse, vises **referanse · gruppenavn** på første linje under feltene (f.eks. «EU-017 · Eolie (Aeolian) Islands»); IOTA-listen må ligge i mappen `dati` (kapittel 2);
+- når kallesignalet er skrevet, fylles det tomme IOTA-feltet ut av seg selv med den forventede referansen: først den fra testloggen, så call history, så den siste klusterspotten med referansen i kommentaren, til slutt DXCC-landet hvis det svarer til én enkelt IOTA-gruppe (f.eks. G = EU-005). Retter du den, blir din stående;
+- i gult advarslene: referanse som ikke finnes, som hører til et annet DXCC-land, som avviker fra den forventede;
+- i tester der samme multiplikator teller per bånd **og per modus** (IOTA: CW og SSB) vises for eksempel «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 kjørt i CW på 20 m, mangler i SSB) hvis referansen er kjørt i den ene modusen og ikke i den andre: da er det tid for å be om QSY til telefoni, eller å huske det når stasjonen går over til SSB.
 
 ### Kommandoer i kallesignalfeltet
 
@@ -337,7 +351,7 @@ Poengsummen beregnes automatisk på nytt ved hver QSO, endring eller sletting. D
 
 | Handling | Slik |
 |---|---|
-| Redigere en QSO | dobbeltklikk på linjen, eller **Modifica › Modifica QSO selezionato** (Rediger › Rediger valgt QSO) |
+| Redigere en QSO | dobbeltklikk på linjen, eller **Modifica › Modifica QSO selezionato (o l'ultimo)** (Rediger › Rediger valgt QSO (eller den siste)) |
 | Slette en QSO | Del på linjen, eller **Modifica › Cancella QSO selezionato** (Rediger › Slett valgt QSO) |
 | Angre siste endring | **Ctrl+Shift+Z**, eller **Modifica › Annulla ultima modifica al log** (Rediger › Angre siste endring i loggen) |
 | Tømme innleggingslinjen | **Alt+W** |
@@ -402,7 +416,7 @@ I RTTY-delen av makrovinduet finnes **A capo automatico — A capo prima e dopo 
 
 ### Importere makroer fra N1MM
 
-**File › Importa macro N1MM (.mc)…** (Fil › Importer N1MM-makroer (.mc)…) leser én eller flere `.mc`-filer. Tastene F1–F12 fra første del (RUN) brukes; S&P-makroene som følger, leses ikke. Gruppen bestemmes slik: fil med WAV eller med «SSB» i navnet → talemeldinger; «Digi» eller «RTTY» i navnet, eller `{TX}` i teksten → RTTY; ellers CW. N1MMs variabler konverteres (`{SENTRST}` → 599, `#` → `{NR}`); de som YA-CONTEST ikke kjenner, fjernes.
+**File › Importa › Macro N1MM (.mc)…** (Fil › Importer › N1MM-makroer (.mc)…) leser én eller flere `.mc`-filer. Tastene F1–F12 fra første del (RUN) brukes; S&P-makroene som følger, leses ikke. Gruppen bestemmes slik: fil med WAV eller med «SSB» i navnet → talemeldinger; «Digi» eller «RTTY» i navnet, eller `{TX}` i teksten → RTTY; ellers CW. N1MMs variabler konverteres (`{SENTRST}` → 599, `#` → `{NR}`); de som YA-CONTEST ikke kjenner, fjernes.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Med **Decodificatore CW** (CW-dekoder) slått på (standard) viser panelet **Tes
 Nedtrekksmenyen i panelets tittel velger synlige sekunder: 3, 5, 8, 10, 15, 20 s (standard 10); valget huskes.
 
 Den dekodede teksten viser ikke klokkeslett; med UTC-tider lagres den i filen `log/decodifica_AAAAMMGG.txt`.
+
+**Kallesignaler fra dekoderen.** Programmet leser den dekodede teksten og henter ut kallesignalet også når det kommer «sammenklistret», slik det skjer med virkelige signaler: i «CQCQW3RJ W3R J W3RJ» skiller det ut CQ som henger fast foran, setter sammen de oppdelte bitene («W3R J» → W3RJ) og beholder formen som gjentas oftest. Et kallesignal gjelder hvis det har kommet to ganger eller etter CQ, TEST, DE eller QRZ; MASTER.SCP, call history og loggen bekrefter det (ett som databasene ikke kjenner, må både være gjentatt og komme etter CQ). Når det gjenkjennes, blir kallesignalet **grønt** i den mottatte teksten (klikk på «CQCQW3RJ» setter W3RJ i feltet), under feltet og øverst i check partial vises **«Dal decodificatore: W3RJ (CQ)»** (Fra dekoderen) (klikk = i feltet), og i band map oppstår en **SKM**-spot på frekvensen. I **S&P** går kallesignalet av seg selv inn i feltet hvis det er tomt (feltet **Nominativo dal decodificatore** (Kallesignal fra dekoderen), på som standard; aldri for en dublett); i **RUN** røres ikke feltet: ett klikk er nok. Etter en QSY på mer enn 150 Hz begynner det forfra.
+
+**Lydskimmer (mottakerens passbånd).** Med feltet på (standard) går den samme lyden fra radioen også til en skimmer som dekoder **all CW innenfor filteret samtidig** (fra 200 til 3200 Hz tone, opptil 8 signaler, de sterkeste først, også bare 70 Hz fra hverandre), ikke bare den på pitchen. Kallesignaler som roper **CQ eller TEST** (f.eks. «CQ IZ0JNY», «TEST IZ0JNY») eller som gjentas, havner i band map som **SKM**-spotter (lyseblå rombe, «SKM nn wpm»), på den virkelige frekvensen: dial + (tone − pitch), snudd i CW-R. For å se flere lønner det seg med bredt filter (2,4–3 kHz); mens du sender, lytter ikke skimmeren, og ved hver QSY starter den på nytt. Statuslinjen i panelet viser hvor mange kanaler som er åpne og hvor mange spotter den har gitt. Den takler rene signaler godt fra ca. 5 dB over støyen i 500 Hz (ca. 10 dB i sin egen kanal på 31 Hz), også i 38 WPM; med QRM, kraftig QSB eller ujevn håndnøkling kan den miste eller feillese tegn, derfor gjelder bare det som gjentas eller følger etter CQ/TEST.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Som i NBMODES-IC8TEM kan en SDRplay-mottaker (RSP1A, RSPdx, RSPduo…) støtte r
 
 > ℹ Merk: Diversity arbeider med radioens lyd fra lydkortet. Med nettverksradioer (LAN-lyd) kan SDR-en brukes alene.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Innstillinger › SDRplay-panadapter…) åpner et eget vindu (det kan flyttes til en annen skjerm) med spekteret (øverst) og fossen (nederst) for hele båndet som SDR-en mottar (192 kHz som standard), også utenfor CW: hvis SDR-en ikke allerede er på, slås den på for panadapteren.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Vis › Panadapter (SDRplay / IC-7610)…) åpner et eget vindu (det kan flyttes til en annen skjerm) med spekteret (øverst) og fossen (nederst) for hele båndet som SDR-en mottar (192 kHz som standard), også utenfor CW: hvis SDR-en ikke allerede er på, slås den på for panadapteren.
 
 - skalaen øverst er i den virkelige frekvensen, også med transvertere (radioens eller SDR-ens);
 - den **oransje linjen** er radioens frekvens; under musen viser en stiplet linje frekvensen i punktet;
@@ -666,7 +684,7 @@ Som i NBMODES-IC8TEM kan en SDRplay-mottaker (RSP1A, RSPdx, RSPduo…) støtte r
 
 **VHF-tester: ON4KST-chat og cluster.** Med modulen **YA-CONTEST-VHF** åpen og koblet til ON4KST-chatten når meldinger med en frekvens i testbåndet («QRV 144.300», «cq 144,050 cw», «144300», også forkortelsen «.370», som gjelder i gjeldende bånd) frem til panadapteren: stasjonen vises på spekteret med **lilla** etikett og en ramme. I VHF-tester (bånd fra 50 MHz og opp) er det til høyre en **kolonne** med ON4KST-meldingene med frekvens (merket KST) og båndets clusterspotter, de nyeste øverst; et klikk på en linje = QSY og kallesignal i feltet. Feltet **Elenco** (Liste) viser eller skjuler den.
 
-**Hastighet, gjennomsnitt og farger.** I panadapterens linje, og i **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Innstillinger › Radio, keyer og lyd… › SDRplay-panadapter):
+**Hastighet, gjennomsnitt og farger.** I panadapterens linje, og i **Impostazioni › Radio, keyer e audio… › Panadapter** (Innstillinger › Radio, keyer og lyd… › Panadapter):
 
 - **righe/s** (linjer/s): fossens hastighet (fra 2 til 40 linjer i sekundet);
 - **media** (gjennomsnitt): spekteret midles over ca. N linjer (1 = ingen): en roligere linje gjør svake signaler lettere å se;
@@ -675,9 +693,43 @@ Som i NBMODES-IC8TEM kan en SDRplay-mottaker (RSP1A, RSPdx, RSPduo…) støtte r
 
 Ved åpning fylles fossen ovenfra: under er palettens laveste farge til historikken når bunnen.
 
-**CW-skimmer (VHF-tester).** I VHF-tester dekoder YA-CONTEST, så lenge SDR-en mottar (panadapter åpen eller CW-mottak fra SDR-en), selv CW i hele det mottatte båndet: den finner de smale bærebølgene over støyen (de sterkeste først, som standard opptil 12 samtidig), dekoder hver med den klassiske dekoderen og henter ut kallesignalene. Et kallesignal kommer bare i band map hvis det er mottatt to ganger, eller én gang etter CQ, TEST eller DE hvis MASTER.SCP kjenner det; lokatoren som sendes rett etter, kommer ved siden av (SKM JN45). Skimmerspotter har en **lyseblå rombe** foran kallesignalet og «SKM» med hastigheten til høyre; i panadapteren har etiketten en stiplet ramme og i sidekolonnen forkortelsen SKM. Frekvensen er bærebølgens virkelige (med transvertere). Kallesignaler som slutter på **/B**, er **fyr**, og det er også alle dekodinger i fyrsegmentene (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): i **rav**, i kursiv, med ordet «beacon»; de er verken nye eller multiplikatorer, Ctrl+Opp/Ned hopper over dem og klikket fører bare radioen dit for å lytte, uten kallesignal i feltet. Feltet **Skimmer** i panadapterens linje slår den på eller av (ved siden av: åpne kanaler og funne kallesignaler); i **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Innstillinger › Radio, keyer og lyd… › SDRplay-panadapter) finnes også antall **kanaler** og **minste SNR** (10 dB som standard, målt i kanalen på ca. 100 Hz). Dekodingen takler godt signaler fra ca. 6 dB over støyen i 500 Hz; under det, eller med kraftig QSB og ujevn håndnøkling, kan den miste tegn eller lese dem feil: et kallesignal med «?» i band map er kanskje feil (det står ikke i MASTER.SCP, men et lignende gjør det).
+**CW-skimmer (VHF-tester; med IC-7610 også på HF).** I VHF-tester dekoder YA-CONTEST, så lenge SDR-en mottar (panadapter åpen eller CW-mottak fra SDR-en), selv CW i hele det mottatte båndet: den finner de smale bærebølgene over støyen (de sterkeste først, som standard opptil 12 samtidig), dekoder hver med den klassiske dekoderen og henter ut kallesignalene. Et kallesignal kommer bare i band map hvis det er mottatt to ganger, eller én gang etter CQ, TEST eller DE hvis MASTER.SCP kjenner det; lokatoren som sendes rett etter, kommer ved siden av (SKM JN45). Skimmerspotter har en **lyseblå rombe** foran kallesignalet og «SKM» med hastigheten til høyre; i panadapteren har etiketten en stiplet ramme og i sidekolonnen forkortelsen SKM. Frekvensen er bærebølgens virkelige (med transvertere). Kallesignaler som slutter på **/B**, er **fyr**, og det er også alle dekodinger i fyrsegmentene (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): i **rav**, i kursiv, med ordet «beacon»; de er verken nye eller multiplikatorer, Ctrl+Opp/Ned hopper over dem og klikket fører bare radioen dit for å lytte, uten kallesignal i feltet. Feltet **Skimmer** i panadapterens linje slår den på eller av (ved siden av: åpne kanaler og funne kallesignaler); i **Impostazioni › Radio, keyer e audio… › Panadapter** (Innstillinger › Radio, keyer og lyd… › Panadapter) finnes også antall **kanaler** og **minste SNR** (10 dB som standard, målt i kanalen på ca. 100 Hz). Dekodingen takler godt signaler fra ca. 6 dB over støyen i 500 Hz; under det, eller med kraftig QSB og ujevn håndnøkling, kan den miste tegn eller lese dem feil: et kallesignal med «?» i band map er kanskje feil (det står ikke i MASTER.SCP, men et lignende gjør det).
 
 Når vinduet lukkes, slås SDR-en av hvis den ikke trengs til CW.
+
+### IC-7610: I/Q fra USB 3-porten til panadapter og skimmer
+
+IC-7610 har på baksiden en **USB 3**-kontakt som sender mottakerens I/Q: 1,92 millioner sampler per sekund, altså ca. **±960 kHz** rundt radioens frekvens. YA-CONTEST kan bruke den i stedet for en SDRplay som kilde for **panadapteren** og **CW-skimmeren**: samme spekter, foss, spotetiketter, klikk = QSY, høyreklikk = split, zoom. På HF ser du nesten et helt bånd; på VHF, med radioen på MF-en til en transverter, viser skalaen de virkelige frekvensene (144 MHz, ikke 28 MHz) takket være radioens transverter (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Innstillinger › Radio, keyer og lyd… › Transverter › På radioen)). CW-skimmeren virker med IC-7610 også på HF, hvis feltet **Skimmer** er på, over ca. ±200 kHz rundt radioens frekvens (I/Q-en til skimmeren reduseres til 480 kS/s for ikke å belaste PC-en); i VHF-tester virker den som med SDRplay. CW-kanalen i diversity gjelder fortsatt bare SDRplay.
+
+**Dette trengs.**
+
+- **D3XX-driveren fra FTDI** (USB 3-kontakten på IC-7610 er en FTDI FT60x-brikke, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Brukeren installerer den fra FTDIs nettsted (siden «D3XX drivers»): på Windows FTD3XX.dll, på Linux libftd3xx.so, på macOS libftd3xx.dylib. **Den følger ikke med YA-CONTEST**, og programmet laster den bare hvis den finnes; uten den sier IC-7610-panadapteren at den mangler, og resten av programmet virker som vanlig. Icom distribuerer driveren også i sin I/Q-pakke for HDSDR (må kontrolleres med den installerte versjonen).
+- En **god USB 3-kabel** koblet **direkte** til PC-en, uten hub. Hvis enheten forsvinner etter en stund, kobler du til kabelen på nytt eller slår radioen av og på.
+- Radioens CAT tilkoblet som vanlig (USB 2, LAN eller COM): midten av spekteret er frekvensen som leses via CAT.
+- Ingen andre programmer (HDSDR eller lignende) må holde I/Q-porten åpen samtidig.
+
+**Innstillinger** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Innstillinger › Radio, keyer og lyd… › Panadapter)):
+
+- **Sorgente I/Q** (I/Q-kilde): SDRplay eller **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: D3XX-bibliotek): tomt = biblioteket søkes i standardstiene; ellers filen (f.eks. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) eller mappen som inneholder den. Ved siden av står det om biblioteket er funnet;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: forskyvning av midten (Hz)) og **IC-7610: spettro invertito** (IC-7610: invertert spekter): se nedenfor.
+
+Når panadapteren åpnes, åpner YA-CONTEST USB 3-kontakten, slår på radioens I/Q-utgang (CI-V-kommando 1A 0B 01) og slår den alltid av ved lukking (1A 0B 00), også når du avslutter programmet. Hvis radioen ikke er der eller kabelen løsner, skriver panadapteren det og prøver på nytt av seg selv hvert 3. sekund. Når radioen skifter frekvens, følger midten av spekteret etter, og fossen glir til siden i stedet for å begynne på nytt.
+
+**Må kontrolleres ved første test med radioen.** To ting kunne ikke prøves uten en IC-7610:
+
+1. **Hvor midten er.** YA-CONTEST regner radioens frekvens lest via CAT (VFO MAIN) som midten av I/Q-en. Still inn et kjent signal (et fyr, en bærebølge fra kalibratoren, en CW-stasjon på nullsvevning) og se om radioens oransje linje faller på signalet. Hvis signalet vises forskjøvet med en fast verdi, skriver du forskjellen i **spostamento del centro (Hz)** (forskyvning av midten (Hz)) (positiv hvis midten av I/Q-en ligger over radioens frekvens). Kontroller også om I/Q-en følger MAIN- eller SUB-mottakeren og frekvensen radioen viser (for eksempel i CW eller med RIT); følger den SUB, holder du arbeidsfrekvensen på MAIN.
+2. **Invertert spekter.** Øk radioens frekvens med noen kHz: signalene på spekteret skal flytte seg mot venstre. Eller sett radioen noen kHz under et kjent signal: det skal vises til høyre for den oransje linjen. Er det motsatt, krysser du av for **spettro invertito** (invertert spekter).
+
+**Linux: tillatelser på USB-enheten.** Uten tillatelser vises IC-7610, men den åpnes ikke (panadapteren sier fra). Opprett som administrator filen `/etc/udev/rules.d/60-ic7610.rules` med en linje som gir tilgang til gruppen til brukeren din, ikke til alle (ingen `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Deretter `sudo udevadm control --reload-rules && sudo udevadm trigger`, kontroller at du er med i gruppen (`groups`; hvis ikke: `sudo usermod -aG plugdev $USER` og logg inn på nytt) og koble til kabelen på nytt. I stedet for `plugdev` kan du bruke en egen gruppe som bare brukeren din er medlem av.
+
+> ℹ Merk: Protokollen for USB 3-kontakten (CI-V-kommandoer på rør 0x02, svar på 0x82, 16-biters I/Q på 0x84) er den som er dokumentert av ic7610ftdi av Christoph Berg DF7CB (MIT-lisens). Med YA_FAKE_IC7610=1 i miljøet bruker IC-7610-panadapteren en simulert radio, slik at grensesnittet kan prøves uten radio.
 
 ### Transverter
 
@@ -797,7 +849,9 @@ Panelet **Bandmap e cluster** (Bandmap og cluster) viser spotter på gjeldende b
 - **Ctrl+A**: viser eller skjuler bandmappet (i den store layouten lukkes kolonnen og loggen blir bredere);
 - i **Impostazioni › Rete…** (Innstillinger › Nettverk…), delen **Band map**: **rekkefølgen** (stigende eller synkende frekvenser ovenfra og ned) og de **ledige områdene**: hvis boksen er krysset av, farges de delene av båndet som ligger minst 500 Hz (CW, RTTY, digitale) eller 3,5 kHz (SSB, AM, FM) fra enhver spot med den valgte fargen (som standard gjennomsiktig grønn, #3338B000); begge verdiene endres der. De beregnes bare ut fra spottene som er mottatt: et område uten spotter er ikke nødvendigvis ledig på lufta;
 
-- farger som i N1MM: i grønt de som er verdt minst to forskjellige multiplikatorer, i rødt de som er verdt én, i lyseblått de nye, i grått gjennomstreket dublettene; statusen beregnes på nytt mot loggen ved hver endring;
+- farger som i N1MM: i grønt de som er verdt minst to forskjellige multiplikatorer, i rødt de som er verdt én, i lyseblått de nye, i grått gjennomstreket dublettene; statusen beregnes på nytt mot loggen ved hver endring, per bånd og per modus;
+- **kommentaren i spotten teller**: programmet leser ut verdiene i utvekslingen som den åpne testen trenger, og bruker dem til å avgjøre om spotten er en multiplikator. Det gjenkjenner IOTA-referanser («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatorer («JN61FW»; med to lokatorer i formen «IO91<ES>JN70» gjelder den andre, den spottede stasjonens), CQ-soner («Z14», «zone 14», «CQZ 14») og ITU-soner («ITU 28»), kodene i testens lister (provinser, amerikanske delstater, VE-provinser, seksjoner…) når det bare er én i kommentaren eller nøkkelordet står der («PROV NA», «STATE IN», «DOK P03»). Vanlige ord som ligner koder (IN, OR, ME, NA, TO…) gjelder bare etter nøkkelordet. Det en spot har sagt, forblir kjent for stasjonen også når det kommer en senere spot uten kommentar (f.eks. fra RBN); sier kommentaren ingenting, gjelder loggen, call history, landet (IOTA) og de kjente lokatorene;
+- i IOTA-tester står den leste referansen ved siden av kallesignalet; er multiplikatoren allerede kjørt i spottens modus, men mangler i den andre modusen på samme bånd, vises **→SSB** (eller **→CW**), og når spotten kommer, en kort melding nederst («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Dette gjelder alle tester der multiplikatorene teller per modus;
 - spotter på bånd utenfor testen tas ikke med; spotter i moduser utenfor testen vises ikke (modusen er den som er oppgitt i spotten, ellers utledes den fra frekvensen);
 - **klikk** på en spot: QSY, kallesignal i feltet og bytte til S&P, som N1MM;
 - **Ctrl+↑ / Ctrl+↓**: forrige eller neste spot på båndet, dubletter hoppes over.
@@ -874,7 +928,7 @@ Alt i **Impostazioni › Rete…** (Innstillinger › Nettverk…); med OK start
 
 Med **Invia i QSO a Club Log** (Send QSO-er til Club Log) går hver nettopp loggede QSO til clublog.org i testen **DXpedition**; med **Anche nei contest** (Også i tester) i alle tester. Uten nettverk blir QSO-ene stående i køen og sendes når nettverket er tilbake. Det kreves **E-mail** (E-post), **Password** (Passord; helst Club Logs «Application Password»), **Nominativo del log** (Loggens kallesignal; tomt = stasjonens) og **Chiave API** (API-nøkkel), som Club Log gir ut på forespørsel til sin helpdesk.
 
-**Impostazioni › Invia tutto il log a Club Log** (Innstillinger › Send hele loggen til Club Log) sender hele loggen i én fil: for første opplasting eller etter et langt fravær av nettverk.
+**File › Invia tutto il log a Club Log** (Fil › Send hele loggen til Club Log) sender hele loggen i én fil: for første opplasting eller etter et langt fravær av nettverk.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ Med **Invia i QSO a Club Log** (Send QSO-er til Club Log) går hver nettopp logg
 
 ## 14. Eksport og innsending av loggen
 
-Menyen **File** (Fil):
+Menyen **File › Esporta** (Fil › Eksporter):
 
 | Valg | Fil |
 |---|---|
-| Esporta Cabrillo… (Eksporter Cabrillo…) | `NOMINATIVO.log`, Cabrillo 3 med testens hode og klasse, oppgitt poengsum og QTC-ene |
-| Esporta ADIF… (Eksporter ADIF…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (Eksporter EDI (VHF)…) | én fil `NOMINATIVO_banda.edi` per bånd (REG1TEST), i mappen du velger; modusen for hver QSO i SSB/CW utledes av de to rapportene (2 sifre = telefoni, 3 sifre = CW): 1 SSB, 2 CW, 3 sendt SSB og mottatt CW, 4 sendt CW og mottatt SSB. For en blandet QSO er det nok å rette den mottatte rapporten |
-| Esporta CSV (Excel)… (Eksporter CSV (Excel)…) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 med testens hode og klasse, oppgitt poengsum og QTC-ene |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | én fil `NOMINATIVO_banda.edi` per bånd (REG1TEST), i mappen du velger; modusen for hver QSO i SSB/CW utledes av de to rapportene (2 sifre = telefoni, 3 sifre = CW): 1 SSB, 2 CW, 3 sendt SSB og mottatt CW, 4 sendt CW og mottatt SSB. For en blandet QSO er det nok å rette den mottatte rapporten |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-etiketter (CSV for utskrift)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Poengsammendrag…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-er, poeng og multiplikatorer per bånd, dubletter, QTC, ODX, poengsum |
 
@@ -904,7 +958,7 @@ Særtrekk ved Cabrillo, i henhold til reglene:
 - senderkolonne for WRTC og multi-two;
 - CQ WW RTTY: «DX» for stasjoner utenfor USA og Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa Cabrillo/ADIF…** (Fil › Importer Cabrillo/ADIF…) legger QSO-ene til i den åpne testen og hopper over dem som allerede finnes (samme kallesignal, bånd, modus og tid). **File › Importa definizione N1MM (.udc)…** (Fil › Importer N1MM-definisjon (.udc)…) legger til en test (lagret i `contest` i profilen): kontroller poeng og multiplikatorer, UDC beskriver ikke alle.
+**Import.** **File › Importa › Log Cabrillo o ADIF…** (Fil › Importer › Cabrillo- eller ADIF-logg…) legger QSO-ene til i den åpne testen og hopper over dem som allerede finnes (samme kallesignal, bånd, modus og tid). **File › Importa › Definizione di contest N1MM (.udc)…** (Fil › Importer › N1MM-testdefinisjon (.udc)…) legger til en test (lagret i `contest` i profilen): kontroller poeng og multiplikatorer, UDC beskriver ikke alle.
 
 Loggen sendes til arrangøren via arrangørens nettsted eller per e-post, med den eksporterte Cabrillo- (eller EDI-)filen.
 
@@ -982,6 +1036,10 @@ Med OK åpnes testen på nytt, og poengene beregnes på nytt.
 | Numeri abbreviati (Forkortede tall) | på | i det mottatte løpenummeret N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) (Radioens CW-filter) | 500 | bredden på radioens filter: dekoderen søker der, og fossefallet viser det |
 | Pitch CW (Hz) (CW-pitch) | 600 | CW-tone ved mottak, innstilt på radioen |
+| Nominativo dal decodificatore (Kallesignal fra dekoderen) | på | i S&P går det gjenkjente kallesignalet av seg selv inn i det tomme feltet; i RUN blir det bare foreslått |
+| Skimmer audio (banda passante del ricevitore) (Lydskimmer, mottakerens passbånd) | på | dekoder all CW innenfor radioens filter samtidig og legger dem i band map (SKM) |
+| Canali dello skimmer audio (Lydskimmerens kanaler) | 8 | signaler som dekodes samtidig (1–16) |
+| SNR minimo dello skimmer audio (dB) (Lydskimmerens minste SNR, dB) | 10 | 4–30; lavere = flere svake signaler, men flere feil |
 
 **Audio** (Lyd): **Ingresso (dalla radio)** (Inngang (fra radioen)) og **Uscita (verso la radio)** (Utgang (til radioen)), som standard systemets standard lydkort.
 
@@ -1009,18 +1067,15 @@ Betydningen står i kapittel 11, 12 og 13.
 
 Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hver; i RTTY-delen også **A capo automatico**, Automatisk linjeskift) og **Fonia (SSB)** (Telefoni (SSB)): kapittel 6 og 9. Vinduet åpnes også med høyreklikk på en F-knapp.
 
-### De direkte valgene i menyen Impostazioni (Innstillinger)
+### Menyene i korte trekk
 
-| Valg | Hva det gjør |
+| Meny | Valg |
 |---|---|
-| Invio: … — cambia (Enter: … — endre) | ESM ↔ CT/QARTest-stil |
-| Righe del log: … — cambia (Logglinjer: … — endre) | alle, siste 5, 10, 15, 20 |
-| Tema chiaro / scuro (Lyst / mørkt tema) | bytter tema |
-| Scarica cty.dat e MASTER.SCP aggiornati (Last ned oppdatert cty.dat og MASTER.SCP) | kapittel 2 |
-| Invia tutto il log a Club Log (Send hele loggen til Club Log) | kapittel 13 |
-| Apri cartella banche dati… (Åpne databasemappen…) | mappen `dati` |
-| Apri cartella messaggi vocali… (Åpne mappen for talemeldinger…) | mappen `voce` |
-| Apri cartella dei log (Åpne loggmappen) | mappen `log` |
+| File (Fil) | Ny test, Åpne logg, Åpne loggmappen; **Esporta** (Eksporter: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, poengsammendrag); **Importa** (Importer: Cabrillo- eller ADIF-logg, N1MM-definisjon, N1MM-makroer); Send hele loggen til Club Log; Klargjør EDI-logger for innsending; Regelkontroll; Avslutt (Alt+E) |
+| Modifica (Rediger) | Angre siste endring i loggen (Ctrl+Shift+Z); Rediger valgt eller siste QSO (Ctrl+Shift+S); Slett valgt QSO (Del); Notat til pågående QSO (Alt+N) |
+| Visualizza (Vis) | Multiplikatorer per bånd og per modus (Ctrl+M); Poengsum (Alt+S); Vis/skjul band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Kart i VHF-tester ja/nei; Logglinjer (alle, siste 5, 10, 15, 20); Paneloppsett; Skrifttyper og størrelse; **Tema** (Tema: de seks temaene fra NBMODES) |
+| Impostazioni (Innstillinger) | Stasjon; Data og klasse for denne testen; Radio, keyer og lyd; Nettverk; Makroer og talemeldinger; Enter: ESM ↔ CT/QARTest-stil; **Banche dati** (Databaser: last ned cty.dat og MASTER.SCP, åpne mappen `dati`, IOTA-liste: nedlastingsside og mappe, last databasene på nytt); Åpne mappen for talemeldinger (`voce`) |
+| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1), Håndbok i PDF, Hurtigtaster (Alt+H); Endrede regler, Sjekk reglene nå; Se etter programoppdateringer, Automatisk sjekk på/av; diagnosefil; Om og takk |
 
 ## 16. Hurtigtaster
 
@@ -1178,7 +1233,7 @@ VHF-modulen er et annet program, **YA-CONTEST-VHF**, ment for en ekstra skjerm u
 - radioens bånd;
 - kallesignalet du skriver i feltet: hvis det er i chatten, blir det den valgte stasjonen.
 
-Fra modulen kan du sende det valgte kallesignalet til YA-CONTEST (**Metti nel campo** (Sett i feltet), eller dobbeltklikk på brukeren) og dreie rotoren mot stasjonen (**Gira il rotore** (Drei rotoren)).
+Fra modulen kan du sende det valgte kallesignalet til YA-CONTEST (**Metti nel campo** (Sett i feltet), eller dobbeltklikk på brukeren) og dreie rotoren mot stasjonen (**Gira il rotore** (Drei rotoren)); fra skedene også frekvensen og modusen (se **Sked** nedenfor).
 
 ### ON4KST-chat
 
@@ -1189,6 +1244,24 @@ Du trenger en konto på on4kst.org (kallesignal og passord). Skriv dem inn i mod
 - **Enter** sender meldingen; med **Diretto alla stazione scelta** (Direkte til valgt stasjon) blir den en «/cq KALLESIGNAL …» bare for den.
 
 > ⚠ Advarsel: Modulen skriver aldri i chatten på egen hånd: hver melding sendes av deg.
+
+### Sked
+
+Under brukerne finnes panelet **Sked**. Modulen leser meldingene mellom deg og en annen stasjon (direkte, eller offentlige med ditt kallesignal) og gjenkjenner sked-forslag med frekvens og tid, for eksempel «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Den forstår ordene som brukes i sked (forslag, bekreftelser, «takk for QSO», avlysninger, «om 5 minutter», «nå») på engelsk, italiensk, tysk, fransk, nederlandsk/flamsk, polsk, kroatisk, serbisk, slovensk, rumensk, ungarsk, spansk, portugisisk, tsjekkisk, slovakisk, bulgarsk og gresk (også skrevet med latinske bokstaver). For hver sked: UTC-tid, kallesignal, lokator (fra meldingen eller fra brukerlisten), frekvens, bånd, modus og status.
+
+| Status | Når |
+|---|---|
+| proposto (foreslått) | en av de to stasjonene har foreslått frekvens og tid |
+| confermato (bekreftet) | det har kommet et «ok», «cfm», «rr», «va bene»… (også i samme melding som forslaget) |
+| fatto (utført) | QSO-en med den stasjonen på det båndet står i YA-CONTEST-loggen, eller det har kommet «tnx qso» i chatten |
+| scaduto (utløpt) | det har gått 15 minutter fra avtalt tid uten QSO |
+
+- Ett minutt før tiden blir linjen **oransje**, på tiden **lilla** (i to minutter); det vises en advarsel over listen og i meldingslinjen i YA-CONTEST. Med **Suono** (Lyd) hører du også systemets varsellyd.
+- **Vai** (Gå) (eller dobbeltklikk på linjen, eller Enter): YA-CONTEST går til sked-frekvensen (den virkelige: programmet tar seg av transverteren), setter modusen, kallesignalet og lokatoren i feltet og dreier, med **Gira il rotore** (Drei rotoren) aktivert og en rotor konfigurert, antennen mot stasjonen. **Shift+klikk** på Vai (eller menyvalget med høyre museknapp) dreier via den lange veien.
+- **Nuovo…** (Ny…), **Modifica…** (Rediger…) og **Elimina** (Slett) (eller Del-tasten) brukes for sked avtalt muntlig, på telefon eller i en annen chat. Med høyre museknapp kan du også endre status.
+- Skedene lagres per økt, i mappen `sked` i profilen: åpner du den samme loggen igjen, finner du listen igjen.
+
+> ℹ Merk: Gjenkjenningen er forsiktig: en melding uten frekvens innenfor testens bånd, eller uten tid eller et sked-ord (sked, QRV, pse, try, ok…), lager ingenting. Mangler en sked, legger du den til med **Nuovo…** (Ny…).
 
 ### Aircraft scatter
 

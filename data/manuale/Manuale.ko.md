@@ -81,18 +81,18 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 2. **File › Nuovo contest…**(파일 › 새 콘테스트…): 콘테스트를 선택합니다(4장).
 3. **Impostazioni › Radio, keyer e audio…**(설정 › 무선기, 키어, 오디오…): 무선기 연결, PTT, CW, RTTY, 오디오.
 4. **Impostazioni › Rete…**(설정 › 네트워크…): 클러스터, UDP, 온라인 점수.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati**(설정 › 최신 cty.dat 및 MASTER.SCP 내려받기).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**(설정 › 데이터베이스 › 최신 cty.dat 및 MASTER.SCP 내려받기).
 6. 음성 모드용: **Impostazioni › Macro e messaggi vocali…**(설정 › 매크로와 음성 메시지…).
 
 ### 데이터베이스 업데이트
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati**는 country-files.com(AD1C)에서 `cty.dat`를, supercheckpartial.com에서 `MASTER.SCP`를 내려받습니다. 파일은 프로필에 저장되고, 프로그램이 곧바로 다시 읽어 콘테스트를 다시 열기 때문에 엔티티와 점수가 재계산됩니다. 무엇이 업데이트되었는지는 아래쪽 막대의 메시지로 알려 줍니다.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**는 country-files.com(AD1C)에서 `cty.dat`를, supercheckpartial.com에서 `MASTER.SCP`를 내려받습니다. 파일은 프로필에 저장되고, 프로그램이 곧바로 다시 읽어 콘테스트를 다시 열기 때문에 엔티티와 점수가 재계산됩니다. 무엇이 업데이트되었는지는 아래쪽 막대의 메시지로 알려 줍니다.
 
 **프로그램 업데이트.** 시작할 때마다(15초 후) 그리고 그 뒤 6시간마다 YA-CONTEST는 GitHub에서 더 새로운 버전(테스트 버전 포함)이 있는지 확인합니다. 있으면 창이 이를 제안합니다. Windows에서는 **Scarica e installa**(다운로드 및 설치)가 알맞은 설치 파일(64비트 또는 Windows 7 32비트)을 내려받아 실행하고, 프로그램은 종료되며 로그와 설정은 그대로 남습니다. 다른 시스템에서는 릴리스 페이지가 열립니다. **Salta questa versione**(이 버전 건너뛰기)를 누르면 시작할 때 더 이상 제안하지 않습니다. **Aiuto › Controlla aggiornamenti del programma**(도움말 › 프로그램 업데이트 확인)는 수동으로 확인하고, **Aiuto › Controllo automatico degli aggiornamenti**(도움말 › 업데이트 자동 확인)는 자동 확인을 켜거나 끕니다.
 
 **포함된 데이터베이스.** 패키지에는 이미 `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv`(VHF 로케이터), `vhfdb_eme_ghz.txt`(EME 및 GHz)가 프로그램의 `data/db` 폴더에 들어 있어 체크 파셜, N+1, 로케이터가 바로 동작합니다. 프로필의 `dati` 폴더에 같은 이름의 파일이 있으면 포함된 파일 대신 쓰입니다. 처음 시작할 때와 그 뒤 7일마다 프로그램이 최신 `cty.dat`과 `MASTER.SCP`를 스스로 내려받습니다(조용히 받으며, 새것이 있을 때만 메시지가 나타남). IARU 로봇의 VHF 로케이터는 사이트가 프로그램의 다운로드를 허용하지 않아 자동으로 받지 않습니다. `dati` 폴더에 새 파일을 넣을 때까지 포함된 사본이 쓰입니다. 체크 파셜이 데이터베이스를 하나도 찾지 못하면 패널에 해결 방법과 함께 경고가 나타납니다.
 
-**Impostazioni › Apri cartella banche dati…**(설정 › 데이터베이스 폴더 열기…)는 `dati` 폴더를 엽니다. 다음 파일을 직접 복사해 넣을 수 있습니다:
+**Impostazioni › Banche dati › Apri cartella banche dati…**(설정 › 데이터베이스 › 데이터베이스 폴더 열기…)는 `dati` 폴더를 엽니다. 다음 파일을 직접 복사해 넣을 수 있습니다:
 
 | 파일 | 용도 |
 |---|---|
@@ -102,8 +102,11 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 | `CALL3*` | 콜사인별 로케이터(VHF) |
 | `*VHF*.csv` | 콜사인별 로케이터(VHF) |
 | `*EME*.txt` | EME 스테이션의 로케이터 |
+| `groups.json`, `dxcc_matches_one_iota.json` | IOTA 공식 목록: 그룹 이름, 레퍼런스 확인, 레퍼런스 제안(아래 참조) |
 
-데이터베이스는 시작할 때 백그라운드에서 읽습니다.
+데이터베이스는 시작할 때 백그라운드에서 읽습니다. **Impostazioni › Banche dati › Ricarica le banche dati**(설정 › 데이터베이스 › 데이터베이스 다시 읽기)로 다시 시작하지 않고 다시 읽을 수 있습니다.
+
+**IOTA 목록.** iota-world.org의 공식 파일은 개인적·비상업적 용도로만 쓸 수 있어 패키지에 들어 있지 않으며, 프로그램이 스스로 내려받지도 않습니다. iota-world.org의 **Downloads** 페이지에서 직접 내려받으세요(**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…**(설정 › 데이터베이스 › IOTA 목록: iota-world.org의 Downloads 페이지…)). 필요한 파일은 `groups.json`과 `dxcc_matches_one_iota.json`입니다. 이 파일들을 `dati` 폴더에 넣고(**Elenco IOTA: apri la cartella dove metterlo…**(IOTA 목록: 넣을 폴더 열기…)) 데이터베이스를 다시 읽으세요. 파일이 없으면 IOTA 입력란이 있는 콘테스트를 열 때 해결 방법이 담긴 경고가 한 번 나타납니다. 프로그램은 그래도 동작하지만, 그룹 이름과 레퍼런스 확인은 없습니다.
 
 ## 3. 메인 창
 
@@ -132,7 +135,7 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 
 ### 자동 배치
 
-**Impostazioni › Disposizione pannelli…**(설정 › 패널 배치…)가 «automatica»(자동, 기본값)일 때, 배치는 창 너비를 Caratteri e dimensione(글꼴과 크기)에서 고른 배율로 나눈 값에 따라 정해집니다:
+**Visualizza › Disposizione pannelli…**(보기 › 패널 배치…)가 «automatica»(자동, 기본값)일 때, 배치는 창 너비를 Caratteri e dimensione(글꼴과 크기)에서 고른 배율로 나눈 값에 따라 정해집니다:
 
 | 너비 | 배치 |
 |---|---|
@@ -140,7 +143,7 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 | 1200–1700 px(중간) | 왼쪽에 밴드맵. 로그, 고정된 Check partial(파셜 체크), 탭(Mappa, QTC, Punti) |
 | 1700 px 초과(와이드) | 왼쪽에 밴드맵. 가운데 로그, 그 아래 수신 텍스트와 QTC를 나란히. 오른쪽 위에 Check, 아래에 탭(지도를 쓰는 VHF 콘테스트에서는: 오른쪽 위에 큰 지도, 그 아래 탭에 Check와 Punti) |
 
-VHF 콘테스트에서 지도는 선택 사항입니다: **Impostazioni › Mappa nei contest VHF: sì/no — cambia**(설정 › VHF 콘테스트의 지도: 예/아니요 — 변경)(기본값 예).
+VHF 콘테스트에서 지도는 선택 사항입니다: **Visualizza › Mappa nei contest VHF: sì/no — cambia**(보기 › VHF 콘테스트의 지도: 예/아니요 — 변경)(기본값 예).
 
 열과 열 사이에는 마우스로 끌어 열(밴드맵, 로그, 체크, 점수/지도)을 넓히거나 좁히는 구분선이 있습니다. 고른 너비는 배치마다 저장됩니다.
 
@@ -148,11 +151,11 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Impostazioni › Mapp
 
 **점수 띠.** 무선기 띠 아래에 크게: QSO, 점수, 멀티플라이어(콘테스트에 있으면), QTC, 레이트. 무선기 띠의 무선기 상태 옆에는 VHF 콘테스트에서 **ODX**(콜사인과 km)가 표시되고 점수는 띠의 오른쪽에 나옵니다. HF에서는 **점수**가 표시됩니다. 로그의 마지막 열에는 새 멀티플라이어와, 보너스가 있는 콘테스트(IAC: 새 그리드)에서는 그 QSO로 얻은 보너스(예: «bonus +500 JN61»)가 표시됩니다.
 
-**로그 줄 수.** 로그의 행을 오른쪽 클릭하면 그 QSO의 편집 창이 열립니다(확인은 저장, 취소는 그대로 둠; 어느 경우든 점수는 처음부터 다시 계산됩니다). 로그의 빈 부분을 오른쪽 클릭하면 표시할 행 수(전체, 최근 5, 10, 15, 20)를 고르는 메뉴가 열립니다. **Impostazioni › Righe del log: … — cambia**(설정 › 로그 줄 수: … — 변경)는 전체, 최근 5, 10, 15, 20줄을 차례로 전환합니다. 숫자를 고르면 로그가 그 줄 수만큼의 높이가 되고, 나머지 공간은 수신 텍스트와 워터폴에 쓰입니다.
+**로그 줄 수.** 로그의 행을 오른쪽 클릭하면 그 QSO의 편집 창이 열립니다(확인은 저장, 취소는 그대로 둠; 어느 경우든 점수는 처음부터 다시 계산됩니다). 로그의 빈 부분을 오른쪽 클릭하면 표시할 행 수(전체, 최근 5, 10, 15, 20)를 고르는 메뉴가 열립니다. **Visualizza › Righe del log: … — cambia**(보기 › 로그 줄 수: … — 변경)는 전체, 최근 5, 10, 15, 20줄을 차례로 전환합니다. 숫자를 고르면 로그가 그 줄 수만큼의 높이가 되고, 나머지 공간은 수신 텍스트와 워터폴에 쓰입니다.
 
 ### 영역별 사용자 배치
 
-**Impostazioni › Disposizione pannelli…**에서 **Personalizzata**(사용자 지정)를 체크하고 각 패널의 영역을 고릅니다:
+**Visualizza › Disposizione pannelli…**에서 **Personalizzata**(사용자 지정)를 체크하고 각 패널의 영역을 고릅니다:
 
 | 영역 | 위치 |
 |---|---|
@@ -179,7 +182,7 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Impostazioni › Mapp
 
 ### 글꼴과 크기
 
-**Impostazioni › Caratteri e dimensione…**(설정 › 글꼴과 크기…):
+**Visualizza › Caratteri e dimensione…**(보기 › 글꼴과 크기…):
 
 | 항목 | 기능 |
 |---|---|
@@ -192,7 +195,7 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Impostazioni › Mapp
 
 **창의 부분별.** 전체 설정 아래에 창의 각 부분마다 한 줄씩 있는 표가 있습니다: 로그, Bandmap 및 cluster, Check partial, 수신 텍스트(RTTY/CW), 점수, QTC, 지도, 입력 줄(콜사인, 교환 정보 입력란과 그 아래의 정보 줄. F1–F12 키는 제외). 각각 **글꼴**(«come il resto»(나머지와 같게) = 전체 글꼴)과 그 부분의 주 텍스트(예: 체크 파셜의 콜사인이나 콜사인 입력란)에 대한 **크기**(포인트)를 고릅니다. «auto» = 기본 크기로, 괄호 안에 표시됩니다. 그 부분의 나머지(제목, 머리글, 입력란)는 비례해서 커지거나 작아지며, 밴드맵에 그려지는 콜사인과 지도의 글자도 마찬가지입니다. 미리 보기에서 선택을 확인할 수 있습니다. **Ripristina**(초기화)는 한 줄을 «come il resto / auto»로 되돌리고, **Ripristina tutte le sezioni**(모든 부분 초기화)는 모두 되돌립니다. 선택은 OK를 누르면 다시 시작하지 않고 바로 적용되며, 전체 크기(%)에 더해집니다.
 
-**Tema chiaro / scuro**(밝은/어두운 테마, Impostazioni 메뉴)는 색을 즉시 바꿉니다. 기본은 어두운 테마입니다.
+**Tema**(테마)(Visualizza › Tema 메뉴(보기 › 테마))는 NBMODES-IC8TEM의 테마 6개 중 하나를 고릅니다: **Chiaro**(밝게), **Notte**(밤), **Nero**(검정), **Pastello azzurro**(파스텔 하늘색), **Malva**(연보라), **Scia meteorica**(유성 흔적)(Notte, Nero, Scia meteorica는 어두운 테마). 점이 사용 중인 테마를 표시합니다. 변경은 다시 시작하지 않아도 즉시 적용되며 밴드맵, 지도, 대화 상자에도 적용되고 저장됩니다. 기본 테마는 Notte입니다. 예전의 어두운 테마를 쓰던 사용자는 Notte를, 밝은 테마를 쓰던 사용자는 Chiaro를 쓰게 됩니다.
 
 ### 패널
 
@@ -200,7 +203,7 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Impostazioni › Mapp
 
 **파셜 체크.** 네 그룹: 입력한 문자열을 포함하는 MASTER.SCP/Master.dta 콜사인(완전히 같은 것은 색으로 표시), **N+1**(한 글자만 다른 콜사인, 모드별 전형적인 오류 순으로 정렬), **Nel log**(로그 안: 비슷한 콜사인의 최근 QSO, 현재 밴드의 것은 회색), **Call history / locatore**(콜 히스토리 / 로케이터). 콜사인 클릭: 콜사인 입력란으로 들어갑니다.
 
-**밴드별·모드별 멀티플라이어**(**Modifica › Moltiplicatori per banda e per modo…**(편집 › 밴드별·모드별 멀티플라이어…) 또는 **Ctrl+M**): 멀티플라이어 종류(국가, 존, IOTA, 도…)마다 표가 있는 창입니다. 교신한 각 값마다 이미 교신한 밴드와 모드(CW, SSB, DIG)의 열에 체크 표시가 있고, 아래에 합계가 있습니다. QSO마다 저절로 갱신되며, **Cerca**(검색) 입력란으로 거를 수 있습니다(예: DL, 14, EU-031).
+**밴드별·모드별 멀티플라이어**(**Visualizza › Moltiplicatori per banda e per modo…**(보기 › 밴드별·모드별 멀티플라이어…) 또는 **Ctrl+M**): 멀티플라이어 종류(국가, 존, IOTA, 도…)마다 표가 있는 창입니다. 교신한 각 값마다 이미 교신한 밴드와 모드(CW, SSB, DIG)의 열에 체크 표시가 있고, 아래에 합계가 있습니다. QSO마다 저절로 갱신되며, **Cerca**(검색) 입력란으로 거를 수 있습니다(예: DL, 14, EU-031). 각 표 아래에는 요약이 있습니다: 가능한 것 중 몇 개를 교신했는지, 그리고 집합이 알려져 있으면(도, 미국 주, 섹션 등 콘테스트의 목록, CQ 존 1–40과 ITU 존 1–90) 아직 없는 것의 목록입니다. IOTA에서는 공식 목록을 읽어 들였으면 대륙별(EU, AF, AS, NA, OC, SA, AN) 개수도 나옵니다. 지도에서 **Isole IOTA**(IOTA 섬)를 고르면 목록의 모든 그룹 위에 교신한 그룹이 주황색으로 표시됩니다.
 
 **점수.** 밴드별 표: QSO, 점수, 멀티플라이어 종류별 열. 이어서 합계, 총점, 계산식, (50 MHz 이상에서) **Media pt**(평균 점수)(QSO당 점수, 규정의 계산에 따름)와 **Media km**(평균 km)(멀티플라이어와 보너스 점수를 뺀 실제 평균 거리) 열, 중복, 최근 10 및 100 QSO 기준 레이트, 경과 시간.
 
@@ -230,7 +233,7 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Impostazioni › Mapp
 
 ### 로그 파일
 
-`.yalog` 로그는 추가 전용 텍스트 파일입니다. 입력, 편집, 삭제, QTC가 각각 한 줄씩 즉시 디스크에 기록됩니다. PC가 꺼져도 잃는 것은 최대 진행 중인 QSO 하나뿐입니다. 크래시로 반쯤 쓰인 줄은 다시 읽을 때 건너뜁니다. **Impostazioni › Apri cartella dei log**(설정 › 로그 폴더 열기)로 폴더를 엽니다.
+`.yalog` 로그는 추가 전용 텍스트 파일입니다. 입력, 편집, 삭제, QTC가 각각 한 줄씩 즉시 디스크에 기록됩니다. PC가 꺼져도 잃는 것은 최대 진행 중인 QSO 하나뿐입니다. 크래시로 반쯤 쓰인 줄은 다시 읽을 때 건너뜁니다. **File › Apri cartella dei log**(파일 › 로그 폴더 열기)로 폴더를 엽니다.
 
 ### 이 콘테스트의 정보와 부문
 
@@ -317,7 +320,18 @@ S&P일 때:
 - 일련번호가 최근 2시간 동안 받은 것보다 훨씬 큼(최소 10 QSO 필요).
 - VHF에서 거리가 1500 km 초과.
 
+- IOTA: 목록에 없는 레퍼런스, 콜사인과 다른 DXCC 엔티티의 레퍼런스, 또는 그 콜사인에 대해 알려진 것(로그, 콜 히스토리, 클러스터 스폿, 엔티티에서)과 다른 레퍼런스.
+
 첫 번째 Enter에서 경고가 나타납니다(노란색, «Invio di nuovo per registrare» = 기록하려면 Enter를 다시). 두 번째 Enter에서 QSO가 기록됩니다.
+
+### IOTA: 그룹과 다른 모드의 멀티플라이어
+
+IOTA 입력란이 있는 콘테스트(RSGB IOTA)에서:
+
+- 입력란에 레퍼런스가 있으면 입력란 아래 첫 줄에 **레퍼런스 · 그룹 이름**이 나타납니다(예: «EU-017 · Eolie (Aeolian) Islands»). `dati` 폴더에 IOTA 목록이 있어야 합니다(2장);
+- 콜사인을 입력하면 비어 있는 IOTA 입력란이 예상 레퍼런스로 저절로 채워집니다: 먼저 콘테스트 로그, 다음 콜 히스토리, 다음 코멘트에 레퍼런스가 있는 마지막 클러스터 스폿, 마지막으로 DXCC 엔티티가 IOTA 그룹 하나에만 해당하면 그것(예: G = EU-005). 직접 고치면 고친 값이 남습니다;
+- 경고는 노란색: 없는 레퍼런스, 다른 DXCC 엔티티의 레퍼런스, 예상과 다른 레퍼런스;
+- 같은 멀티플라이어를 밴드별 **그리고 모드별**로 세는 콘테스트(IOTA: CW와 SSB)에서는, 레퍼런스를 한 모드에서는 교신했지만 다른 모드에서는 하지 않았으면 예를 들어 «IOTA EU-005 lavorata in CW su 20 m, manca in SSB»(IOTA EU-005, 20 m CW에서 교신, SSB 없음)가 나타납니다: 음성으로 QSY를 요청하거나, 그 국이 SSB로 옮길 때 기억해 둘 때입니다.
 
 ### 콜사인 입력란의 명령
 
@@ -337,7 +351,7 @@ S&P일 때:
 
 | 작업 | 방법 |
 |---|---|
-| QSO 편집 | 줄을 더블 클릭, 또는 **Modifica › Modifica QSO selezionato**(편집 › 선택한 QSO 편집) |
+| QSO 편집 | 줄을 더블 클릭, 또는 **Modifica › Modifica QSO selezionato (o l'ultimo)**(편집 › 선택한 QSO(또는 마지막 QSO) 편집) |
 | QSO 삭제 | 줄에서 Del, 또는 **Modifica › Cancella QSO selezionato**(편집 › 선택한 QSO 삭제) |
 | 마지막 변경 취소 | **Ctrl+Shift+Z**, 또는 **Modifica › Annulla ultima modifica al log**(편집 › 로그의 마지막 변경 취소) |
 | 입력 줄 지우기 | **Alt+W** |
@@ -402,7 +416,7 @@ CW에서 599는 항상 5NN이 됩니다. 일련번호의 0과 9는 **Numeri tagl
 
 ### N1MM 매크로 가져오기
 
-**File › Importa macro N1MM (.mc)…**(파일 › N1MM 매크로 가져오기 (.mc)…)는 하나 이상의 `.mc` 파일을 읽습니다. 첫 번째 섹션(RUN)의 F1–F12 키를 쓰고, 그 뒤의 S&P 매크로는 읽지 않습니다. 그룹은 다음과 같이 정합니다: WAV가 있거나 이름에 «SSB»가 있는 파일 → 음성 메시지. 이름에 «Digi» 또는 «RTTY»가 있거나 본문에 `{TX}`가 있으면 → RTTY. 그 밖에는 CW. N1MM 변수는 변환되고(`{SENTRST}` → 599, `#` → `{NR}`), YA-CONTEST가 모르는 변수는 제거됩니다.
+**File › Importa › Macro N1MM (.mc)…**(파일 › 가져오기 › N1MM 매크로 (.mc)…)는 하나 이상의 `.mc` 파일을 읽습니다. 첫 번째 섹션(RUN)의 F1–F12 키를 쓰고, 그 뒤의 S&P 매크로는 읽지 않습니다. 그룹은 다음과 같이 정합니다: WAV가 있거나 이름에 «SSB»가 있는 파일 → 음성 메시지. 이름에 «Digi» 또는 «RTTY»가 있거나 본문에 `{TX}`가 있으면 → RTTY. 그 밖에는 CW. N1MM 변수는 변환되고(`{SENTRST}` → 599, `#` → `{NR}`), YA-CONTEST가 모르는 변수는 제거됩니다.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ CW 키어가 설정되어 있어야 합니다. 다른 모드에서는 «Tastiera
 패널 제목의 드롭다운 메뉴로 보이는 초를 고릅니다: 3, 5, 8, 10, 15, 20초(기본 10). 선택은 저장됩니다.
 
 디코딩한 텍스트에는 시각이 표시되지 않습니다. UTC 시각이 붙은 텍스트는 `log/decodifica_AAAAMMGG.txt` 파일에 저장됩니다.
+
+**디코더에서 얻은 콜사인.** 프로그램은 해독된 텍스트를 읽고, 실제 신호에서 흔히 그렇듯 «붙어서» 들어와도 콜사인을 뽑아냅니다: «CQCQW3RJ W3R J W3RJ»에서 앞에 붙은 CQ를 떼고, 끊어진 조각을 다시 잇고(«W3R J» → W3RJ), 가장 많이 반복된 형태를 택합니다. 콜사인은 두 번 들어왔거나 CQ, TEST, DE, QRZ 뒤에 들어왔을 때 유효합니다. MASTER.SCP, 콜 히스토리, 로그가 이를 뒷받침합니다(데이터베이스가 모르는 콜사인은 반복되고 CQ 뒤에도 있어야 합니다). 인식되면 수신 텍스트에서 콜사인이 **초록색**이 되고(«CQCQW3RJ»를 클릭하면 W3RJ가 입력란에 들어감), 입력란 아래와 파셜 체크 맨 위에 **«Dal decodificatore: W3RJ (CQ)»**(디코더에서)가 나타나며(클릭 = 입력란으로), 밴드맵의 그 주파수에 **SKM** 스폿이 생깁니다. **S&P**에서는 콜사인 입력란이 비어 있으면 콜사인이 저절로 들어갑니다(**Nominativo dal decodificatore**(디코더에서 얻은 콜사인) 상자, 기본값 켜짐; 중복에는 절대 넣지 않음). **RUN**에서는 입력란을 건드리지 않습니다: 클릭 한 번이면 됩니다. 150 Hz가 넘는 QSY 뒤에는 처음부터 다시 시작합니다.
+
+**오디오 스키머(수신기 통과 대역).** 기본값으로 켜져 있는 상자를 켜 두면 무선기의 같은 오디오가 스키머에도 가서, 피치에 있는 신호만이 아니라 **필터 안의 모든 CW를 동시에** 해독합니다(톤 200–3200 Hz, 최대 8개 신호, 강한 것부터, 70 Hz만 떨어져 있어도). **CQ나 TEST**를 부르거나(예: «CQ IZ0JNY», «TEST IZ0JNY») 반복되는 콜사인은 **SKM** 스폿(하늘색 마름모, «SKM nn wpm»)으로 실제 주파수에 밴드맵에 들어갑니다: 다이얼 + (톤 − 피치), CW-R에서는 반대. 더 많이 보려면 넓은 필터(2,4–3 kHz)가 좋습니다. 송신 중에는 스키머가 듣지 않고, QSY할 때마다 다시 시작합니다. 패널의 상태 줄에 열린 채널 수와 낸 스폿 수가 표시됩니다. 500 Hz에서 잡음보다 약 5 dB 위(31 Hz 채널에서 약 10 dB)의 깨끗한 신호는 38 WPM에서도 잘 처리합니다. QRM, 강한 QSB, 불규칙한 손 키잉에서는 문자를 놓치거나 잘못 읽을 수 있으므로, 반복되거나 CQ/TEST 뒤에 오는 것만 유효합니다.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 > ℹ 참고: Diversity는 사운드 카드에서 오는 무선기 오디오로 작동합니다. 네트워크 무선기(LAN 오디오)에서는 SDR만 단독으로 쓸 수 있습니다.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…**(설정 › SDRplay 팬어댑터…)는 별도 창(다른 화면으로 옮길 수 있음)을 열어, SDR이 수신하는 대역 전체(기본 192 kHz)의 스펙트럼(위)과 워터폴(아래)을 보여 줍니다. CW 밖에서도 쓸 수 있으며, SDR이 아직 켜져 있지 않으면 팬어댑터를 위해 켜집니다.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…**(보기 › 팬어댑터(SDRplay / IC-7610)…)는 별도 창(다른 화면으로 옮길 수 있음)을 열어, SDR이 수신하는 대역 전체(기본 192 kHz)의 스펙트럼(위)과 워터폴(아래)을 보여 줍니다. CW 밖에서도 쓸 수 있으며, SDR이 아직 켜져 있지 않으면 팬어댑터를 위해 켜집니다.
 
 - 위의 눈금은 실제 주파수입니다(무선기나 SDR의 트랜스버터 사용 시에도).
 - **주황색 선**은 무선기의 주파수입니다. 마우스 아래의 점선이 그 지점의 주파수를 알려 줍니다.
@@ -666,7 +684,7 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 **VHF 콘테스트: ON4KST 채팅과 클러스터.** **YA-CONTEST-VHF** 모듈이 열려 있고 ON4KST 채팅에 연결되어 있으면, 콘테스트 밴드의 주파수가 들어 있는 메시지(«QRV 144.300», «cq 144,050 cw», «144300», 현재 밴드에서 통하는 줄임말 «.370»도)가 팬어댑터에 도착하고, 국이 **보라색** 레이블과 테두리로 스펙트럼에 나타납니다. VHF 콘테스트(50 MHz 이상 밴드)에서는 오른쪽에 주파수가 있는 ON4KST 메시지(KST 표시)와 그 밴드의 클러스터 스폿을 보여 주는 **열**이 있으며, 최신 항목이 위에 있습니다. 줄을 클릭 = QSY하고 콜사인을 입력란에 넣습니다. **Elenco**(목록) 상자로 보이거나 숨깁니다.
 
-**속도, 평균, 색.** 팬어댑터의 막대와 **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay**(설정 › 무선기, 키어, 오디오… › SDRplay 팬어댑터)에서:
+**속도, 평균, 색.** 팬어댑터의 막대와 **Impostazioni › Radio, keyer e audio… › Panadapter**(설정 › 무선기, 키어, 오디오… › 팬어댑터)에서:
 
 - **righe/s**(줄/초): 워터폴 속도(초당 2~40줄).
 - **media**(평균): 스펙트럼을 약 N줄에 걸쳐 평균(1 = 평균 없음). 선이 차분해지면 약한 신호가 더 잘 보입니다.
@@ -675,9 +693,43 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 열면 워터폴은 위에서부터 채워지며, 기록이 바닥까지 내려올 때까지 아래에는 팔레트의 가장 낮은 색이 보입니다.
 
-**CW 스키머(VHF 콘테스트).** VHF 콘테스트에서 SDR이 수신하는 동안(팬어댑터가 열려 있거나 SDR에서 CW를 수신 중) YA-CONTEST는 수신 대역 전체의 CW를 스스로 해독합니다: 잡음 위의 좁은 반송파를 찾아(강한 것부터, 기본값으로 동시에 최대 12개) 각각을 기존 디코더로 해독하고 콜사인을 뽑아냅니다. 콜사인은 두 번 수신되었거나, MASTER.SCP가 알고 있으면 CQ, TEST, DE 뒤에 한 번 수신되었을 때만 밴드맵에 들어갑니다. 바로 뒤에 보낸 로케이터는 옆에 붙습니다(SKM JN45). 스키머 스폿은 콜사인 앞에 **하늘색 마름모**, 오른쪽에 속도와 함께 «SKM»이 붙습니다. 팬어댑터에서는 레이블에 점선 테두리가 있고 옆 열에는 SKM 표시가 있습니다. 주파수는 반송파의 실제 주파수입니다(트랜스버터 사용 시에도). **/B**로 끝나는 콜사인은 **비컨**이며, 비컨 구간(144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)의 해독 결과도 모두 비컨입니다: **호박색** 기울임꼴로 «beacon»이라고 표시되고, 새것도 멀티플라이어도 아니며, Ctrl+위/아래가 건너뛰고, 클릭하면 무선기가 들으러 갈 뿐 콜사인은 입력란에 들어가지 않습니다. 팬어댑터 막대의 **Skimmer** 상자로 켜고 끕니다(옆에: 열린 채널 수와 찾은 콜사인 수). **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay**(설정 › 무선기, 키어, 오디오… › SDRplay 팬어댑터)에는 **채널** 수와 **최소 SNR**(기본값 10 dB, 약 100 Hz 채널에서 측정)도 있습니다. 해독은 500 Hz에서 잡음보다 약 6 dB 위의 신호를 잘 처리합니다. 그보다 약하거나 QSB가 강하고 손으로 친 키잉이 불규칙하면 문자를 놓치거나 잘못 읽을 수 있습니다: 밴드맵에서 «?»가 붙은 콜사인은 틀렸을 수 있습니다(MASTER.SCP에는 없지만 비슷한 것이 있음).
+**CW 스키머(VHF 콘테스트; IC-7610이면 HF에서도).** VHF 콘테스트에서 SDR이 수신하는 동안(팬어댑터가 열려 있거나 SDR에서 CW를 수신 중) YA-CONTEST는 수신 대역 전체의 CW를 스스로 해독합니다: 잡음 위의 좁은 반송파를 찾아(강한 것부터, 기본값으로 동시에 최대 12개) 각각을 기존 디코더로 해독하고 콜사인을 뽑아냅니다. 콜사인은 두 번 수신되었거나, MASTER.SCP가 알고 있으면 CQ, TEST, DE 뒤에 한 번 수신되었을 때만 밴드맵에 들어갑니다. 바로 뒤에 보낸 로케이터는 옆에 붙습니다(SKM JN45). 스키머 스폿은 콜사인 앞에 **하늘색 마름모**, 오른쪽에 속도와 함께 «SKM»이 붙습니다. 팬어댑터에서는 레이블에 점선 테두리가 있고 옆 열에는 SKM 표시가 있습니다. 주파수는 반송파의 실제 주파수입니다(트랜스버터 사용 시에도). **/B**로 끝나는 콜사인은 **비컨**이며, 비컨 구간(144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)의 해독 결과도 모두 비컨입니다: **호박색** 기울임꼴로 «beacon»이라고 표시되고, 새것도 멀티플라이어도 아니며, Ctrl+위/아래가 건너뛰고, 클릭하면 무선기가 들으러 갈 뿐 콜사인은 입력란에 들어가지 않습니다. 팬어댑터 막대의 **Skimmer** 상자로 켜고 끕니다(옆에: 열린 채널 수와 찾은 콜사인 수). **Impostazioni › Radio, keyer e audio… › Panadapter**(설정 › 무선기, 키어, 오디오… › 팬어댑터)에는 **채널** 수와 **최소 SNR**(기본값 10 dB, 약 100 Hz 채널에서 측정)도 있습니다. 해독은 500 Hz에서 잡음보다 약 6 dB 위의 신호를 잘 처리합니다. 그보다 약하거나 QSB가 강하고 손으로 친 키잉이 불규칙하면 문자를 놓치거나 잘못 읽을 수 있습니다: 밴드맵에서 «?»가 붙은 콜사인은 틀렸을 수 있습니다(MASTER.SCP에는 없지만 비슷한 것이 있음).
 
 창을 닫으면 CW에 필요하지 않은 경우 SDR이 꺼집니다.
+
+### IC-7610: 팬어댑터와 스키머를 위한 USB 3 포트의 I/Q
+
+IC-7610 뒷면에는 수신기의 I/Q를 보내는 **USB 3** 단자가 있습니다: 초당 192만 샘플, 즉 무선기 주파수 주위 약 **±960 kHz**입니다. YA-CONTEST는 SDRplay 대신 이를 **팬어댑터**와 **CW 스키머**의 소스로 쓸 수 있습니다: 같은 스펙트럼, 워터폴, 스폿 레이블, 클릭 = QSY, 오른쪽 버튼 = 스플릿, 확대. HF에서는 거의 한 밴드 전체가 보입니다. VHF에서 무선기를 트랜스버터의 IF에 두면, 무선기의 트랜스버터 설정(**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**(설정 › 무선기, 키어, 오디오… › 트랜스버터 › 무선기에서)) 덕분에 눈금에 실제 주파수(28 MHz가 아니라 144 MHz)가 표시됩니다. IC-7610의 CW 스키머는 **Skimmer** 상자가 켜져 있으면 HF에서도 무선기 주파수 주위 약 ±200 kHz에서 동작합니다(스키머용 I/Q는 PC 부담을 줄이려고 480 kS/s로 줄입니다). VHF 콘테스트에서는 SDRplay와 똑같이 동작합니다. 다이버시티 CW 채널은 계속 SDRplay 전용입니다.
+
+**필요한 것.**
+
+- **FTDI의 D3XX 드라이버**(IC-7610의 USB 3 단자는 FTDI FT60x 칩, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). 사용자가 FTDI 사이트(«D3XX drivers» 페이지)에서 설치합니다: Windows에서는 FTD3XX.dll, Linux에서는 libftd3xx.so, macOS에서는 libftd3xx.dylib. **YA-CONTEST에 포함되어 있지 않으며**, 프로그램은 드라이버가 있을 때만 불러옵니다. 없으면 IC-7610 팬어댑터가 드라이버가 없다고 알리고, 프로그램의 나머지는 평소처럼 동작합니다. Icom도 HDSDR용 I/Q 패키지에 드라이버를 함께 배포합니다(설치된 버전으로 확인 필요).
+- 허브 없이 PC에 **직접** 연결한 **좋은 USB 3 케이블**. 잠시 뒤 장치가 사라지면 케이블을 다시 연결하거나 무선기를 껐다 켜세요.
+- 평소처럼 연결한 무선기의 CAT(USB 2, LAN 또는 COM): 스펙트럼의 중심은 CAT으로 읽은 주파수입니다.
+- 다른 프로그램(HDSDR 등)이 같은 때에 I/Q 포트를 열고 있으면 안 됩니다.
+
+**설정**(**Impostazioni › Radio, keyer e audio… › Panadapter**(설정 › 무선기, 키어, 오디오… › 팬어댑터)):
+
+- **Sorgente I/Q**(I/Q 소스): SDRplay 또는 **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX**(IC-7610: D3XX 라이브러리): 비워 두면 표준 경로에서 라이브러리를 찾습니다. 아니면 파일(예: `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) 또는 그 파일이 있는 폴더. 옆에 라이브러리를 찾았는지 표시됩니다;
+- **IC-7610: spostamento del centro (Hz)**(IC-7610: 중심 이동 (Hz))와 **IC-7610: spettro invertito**(IC-7610: 스펙트럼 반전): 아래 참조.
+
+팬어댑터를 열면 YA-CONTEST는 USB 3 단자를 열고 무선기의 I/Q 출력을 켜며(CI-V 명령 1A 0B 01), 닫을 때는 항상 끕니다(1A 0B 00). 프로그램을 끝낼 때도 마찬가지입니다. 무선기가 없거나 케이블이 빠지면 팬어댑터가 그렇게 표시하고 3초마다 스스로 다시 시도합니다. 무선기가 주파수를 바꾸면 스펙트럼의 중심이 따라가고, 워터폴은 처음부터 다시 시작하지 않고 옆으로 흐릅니다.
+
+**무선기로 처음 시험할 때 확인할 것.** IC-7610 없이는 시험하지 못한 점이 두 가지 있습니다:
+
+1. **중심의 위치.** YA-CONTEST는 CAT으로 읽은 무선기 주파수(VFO MAIN)를 I/Q의 중심으로 봅니다. 알려진 신호(비컨, 교정기 반송파, 제로 비트의 CW 국)에 맞추고, 무선기의 주황색 선이 신호에 겹치는지 보세요. 신호가 일정한 양만큼 어긋나 보이면 그 차이를 **spostamento del centro (Hz)**(중심 이동 (Hz))에 적습니다(I/Q의 중심이 무선기 주파수보다 위면 양수). 또한 I/Q가 MAIN 수신기와 SUB 수신기 중 어느 쪽을, 그리고 무선기가 표시하는 주파수를(예: CW에서나 RIT를 쓸 때) 따라가는지도 확인하세요. SUB를 따라가면 운용 주파수를 MAIN에 두세요.
+2. **스펙트럼 반전.** 무선기 주파수를 몇 kHz 올립니다: 스펙트럼의 신호는 왼쪽으로 움직여야 합니다. 또는 무선기를 알려진 신호보다 몇 kHz 아래에 둡니다: 신호가 주황색 선의 오른쪽에 나타나야 합니다. 반대라면 **spettro invertito**(스펙트럼 반전)를 체크하세요.
+
+**Linux: USB 장치 권한.** 권한이 없으면 IC-7610이 보이기는 해도 열리지 않습니다(팬어댑터가 알려 줍니다). 관리자로 `/etc/udev/rules.d/60-ic7610.rules` 파일을 만들고, 모두가 아니라 자기 사용자의 그룹에 접근을 허용하는 줄을 넣으세요(`0666`은 쓰지 않음):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+그다음 `sudo udevadm control --reload-rules && sudo udevadm trigger`를 실행하고, 자신이 그룹에 속하는지 확인한 뒤(`groups`; 없으면 `sudo usermod -aG plugdev $USER` 후 다시 로그인) 케이블을 다시 연결하세요. `plugdev` 대신 자기 사용자만 속한 전용 그룹을 써도 됩니다.
+
+> ℹ 참고: USB 3 단자의 프로토콜(파이프 0x02의 CI-V 명령, 0x82의 응답, 0x84의 16비트 I/Q)은 Christoph Berg DF7CB의 ic7610ftdi(MIT 라이선스)가 문서화한 것입니다. 환경 변수에 YA_FAKE_IC7610=1을 넣으면 IC-7610 팬어댑터가 가상 무선기를 써서, 무선기 없이 인터페이스를 시험할 수 있습니다.
 
 ### 트랜스버터
 
@@ -797,7 +849,9 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 - **Ctrl+A**: 밴드맵 표시/숨기기(큰 배치에서는 열이 닫히고 로그가 넓어짐).
 - **Impostazioni › Rete…**(설정 › 네트워크…)의 **Band map** 섹션: **순서**(위에서 아래로 주파수 오름차순 또는 내림차순)와 **빈 구간**: 체크하면 어떤 스팟에서도 500 Hz(CW, RTTY, 디지털) 또는 3.5 kHz(SSB, AM, FM) 이상 떨어진 밴드 구간이 선택한 색으로 칠해집니다(기본은 투명한 초록, #3338B000). 두 값도 거기서 바꿉니다. 받은 스팟만으로 계산하므로, 스팟이 없는 구간이 실제 전파에서 비어 있다고는 할 수 없습니다.
 
-- 색은 N1MM과 같음: 서로 다른 멀티플라이어를 2개 이상 주는 국은 초록, 1개 주는 국은 빨강, 신규는 하늘색, 중복은 회색 취소선. 상태는 로그가 바뀔 때마다 재계산됩니다.
+- 색은 N1MM과 같음: 서로 다른 멀티플라이어를 2개 이상 주는 국은 초록, 1개 주는 국은 빨강, 신규는 하늘색, 중복은 회색 취소선. 상태는 로그가 바뀔 때마다 밴드별·모드별로 재계산됩니다.
+- **스폿의 코멘트도 반영됩니다**: 프로그램은 코멘트에서 열린 콘테스트에 필요한 교환 값을 읽어, 스폿이 멀티플라이어인지 판단하는 데 씁니다. IOTA 레퍼런스(«IOTA EU-123», «EU123», «EU-123 Isle of X»), 로케이터(«JN61FW»; «IO91<ES>JN70» 형태로 두 개가 있으면 스폿된 국의 것인 두 번째가 유효), CQ 존(«Z14», «zone 14», «CQZ 14»)과 ITU 존(«ITU 28»), 콘테스트 목록의 코드(도, 미국 주, VE 주, 섹션…)를 코멘트에 하나만 있거나 키워드가 있을 때(«PROV NA», «STATE IN», «DOK P03») 인식합니다. 코드처럼 보이는 흔한 단어(IN, OR, ME, NA, TO…)는 키워드 뒤에서만 유효합니다. 스폿이 알려 준 내용은 나중에 코멘트 없는 스폿(예: RBN에서)이 와도 그 국에 대해 계속 유지됩니다. 코멘트에 아무것도 없으면 로그, 콜 히스토리, 엔티티(IOTA), 알려진 로케이터가 쓰입니다;
+- IOTA 콘테스트에서는 콜사인 옆에 읽은 레퍼런스가 표시됩니다. 멀티플라이어를 스폿의 모드에서는 이미 교신했지만 같은 밴드의 다른 모드에서는 하지 않았으면 **→SSB**(또는 **→CW**)가 나타나고, 스폿이 들어올 때 아래에 짧은 메시지(«Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»)가 나옵니다. 멀티플라이어를 모드별로 세는 모든 콘테스트에 적용됩니다;
 - 콘테스트 밖 밴드의 스팟은 받지 않습니다. 콘테스트 밖 모드의 스팟은 표시하지 않습니다(모드는 스팟에 적힌 것, 없으면 주파수로 추정).
 - 스팟 **클릭**: N1MM처럼 QSY, 콜사인을 입력란에 넣고 S&P로 전환.
 - **Ctrl+Up / Ctrl+Down**: 중복을 건너뛰고 밴드의 이전 또는 다음 스팟으로.
@@ -874,7 +928,7 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 **Invia i QSO a Club Log**(QSO를 Club Log로 보내기)를 켜면 **DXpedition** 콘테스트에서 기록한 QSO가 바로 clublog.org로 갑니다. **Anche nei contest**(콘테스트에서도)를 켜면 모든 콘테스트에서 보냅니다. 네트워크가 없으면 QSO가 대기열에 남았다가 복구되면 전송됩니다. 필요한 것: **E-mail**, **Password**(Club Log의 «Application Password» 권장), **Nominativo del log**(로그 콜사인, 비우면 스테이션 콜사인), 그리고 Club Log 헬프데스크에 요청하면 발급되는 **Chiave API**(API 키).
 
-**Impostazioni › Invia tutto il log a Club Log**(설정 › 로그 전체를 Club Log로 보내기)는 로그 전체를 파일 하나로 보냅니다. 처음 보낼 때나 오랫동안 네트워크가 없었을 때 씁니다.
+**File › Invia tutto il log a Club Log**(파일 › 로그 전체를 Club Log로 보내기)는 로그 전체를 파일 하나로 보냅니다. 처음 보낼 때나 오랫동안 네트워크가 없었을 때 씁니다.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 
 ## 14. 내보내기와 로그 제출
 
-**File**(파일) 메뉴:
+**File › Esporta**(파일 › 내보내기) 메뉴:
 
 | 항목 | 파일 |
 |---|---|
-| Esporta Cabrillo…(Cabrillo 내보내기) | `NOMINATIVO.log`, 콘테스트 헤더와 부문, 신고 점수, QTC를 포함한 Cabrillo 3 |
-| Esporta ADIF…(ADIF 내보내기) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)…(EDI 내보내기) | 밴드마다 `NOMINATIVO_banda.edi` 파일 하나(REG1TEST), 고른 폴더에 저장. SSB/CW에서 각 QSO의 모드는 두 리포트로 정해집니다(2자리 = 음성, 3자리 = CW): 1 SSB, 2 CW, 3 SSB 송신·CW 수신, 4 CW 송신·SSB 수신. 혼합 QSO는 받은 리포트만 고치면 됩니다 |
-| Esporta CSV (Excel)…(CSV 내보내기) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, 콘테스트 헤더와 부문, 신고 점수, QTC를 포함한 Cabrillo 3 |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | 밴드마다 `NOMINATIVO_banda.edi` 파일 하나(REG1TEST), 고른 폴더에 저장. SSB/CW에서 각 QSO의 모드는 두 리포트로 정해집니다(2자리 = 음성, 3자리 = CW): 1 SSB, 2 CW, 3 SSB 송신·CW 수신, 4 CW 송신·SSB 수신. 혼합 QSO는 받은 리포트만 고치면 됩니다 |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)…(QSL 라벨, 인쇄용 CSV) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio…(점수 요약) | `NOMINATIVO_CONTEST_riepilogo.txt`: 밴드별 QSO, 점수, 멀티플라이어, 중복, QTC, ODX, 총점 |
 
@@ -904,7 +958,7 @@ NBMODES-IC8TEM처럼 SDRplay 수신기(RSP1A, RSPdx, RSPduo…)를 CW 수신에�
 - WRTC와 멀티 투에서는 송신기 열.
 - CQ WW RTTY: 미국과 캐나다 밖의 스테이션은 «DX». IOTA: CATEGORY-DXPEDITION.
 
-**가져오기.** **File › Importa Cabrillo/ADIF…**(파일 › Cabrillo/ADIF 가져오기…)는 열린 콘테스트에 QSO를 추가하며, 이미 있는 것(같은 콜사인, 밴드, 모드, 시각)은 건너뜁니다. **File › Importa definizione N1MM (.udc)…**(파일 › N1MM 정의 가져오기 (.udc)…)는 콘테스트를 추가합니다(프로필의 `contest`에 저장). UDC가 모든 것을 기술하지는 않으므로 점수와 멀티플라이어를 확인하세요.
+**가져오기.** **File › Importa › Log Cabrillo o ADIF…**(파일 › 가져오기 › Cabrillo 또는 ADIF 로그…)는 열린 콘테스트에 QSO를 추가하며, 이미 있는 것(같은 콜사인, 밴드, 모드, 시각)은 건너뜁니다. **File › Importa › Definizione di contest N1MM (.udc)…**(파일 › 가져오기 › N1MM 콘테스트 정의 (.udc)…)는 콘테스트를 추가합니다(프로필의 `contest`에 저장). UDC가 모든 것을 기술하지는 않으므로 점수와 멀티플라이어를 확인하세요.
 
 주최 측에 로그를 제출하는 것은 주최 측 웹사이트나 이메일로, 내보낸 Cabrillo(또는 EDI) 파일을 써서 합니다.
 
@@ -982,6 +1036,10 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 | Numeri abbreviati(축약 숫자) | 켜짐 | 받은 일련번호에서 N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz)(무선기 CW 필터) | 500 | 무선기 필터 폭: 디코더가 그 안에서 찾고 워터폴이 그것을 보여 줌 |
 | Pitch CW (Hz)(CW 피치) | 600 | 무선기에 설정한 수신 CW 톤 |
+| Nominativo dal decodificatore(디코더에서 얻은 콜사인) | 켜짐 | S&P에서는 인식된 콜사인이 빈 입력란에 저절로 들어가고, RUN에서는 제안만 합니다 |
+| Skimmer audio (banda passante del ricevitore)(오디오 스키머, 수신기 통과 대역) | 켜짐 | 무선기 필터 안의 모든 CW를 동시에 해독해 밴드맵에 넣습니다(SKM) |
+| Canali dello skimmer audio(오디오 스키머 채널 수) | 8 | 동시에 해독하는 신호 수(1–16) |
+| SNR minimo dello skimmer audio (dB)(오디오 스키머 최소 SNR, dB) | 10 | 4–30; 낮을수록 약한 신호가 늘지만 오류도 늘어남 |
 
 **Audio**(오디오): **Ingresso (dalla radio)**(입력(무선기에서))와 **Uscita (verso la radio)**(출력(무선기로)), 기본은 기본 사운드 장치.
 
@@ -1009,18 +1067,15 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 
 **Macro CW**(CW 매크로)와 **Macro RTTY**(RTTY 매크로) 섹션(각 12줄. RTTY 섹션에는 **A capo automatico**(자동 줄 바꿈)도 있음), 그리고 **Fonia (SSB)**(음성(SSB)) 섹션: 6장과 9장. 이 창은 F 버튼을 오른쪽 클릭해도 열립니다.
 
-### Impostazioni(설정) 메뉴의 직접 항목
+### 메뉴 한눈에 보기
 
-| 항목 | 기능 |
+| 메뉴 | 항목 |
 |---|---|
-| Invio: … — cambia(Enter: … — 변경) | ESM ↔ CT/QARTest 방식 |
-| Righe del log: … — cambia(로그 줄 수: … — 변경) | 전체, 최근 5, 10, 15, 20줄 |
-| Tema chiaro / scuro(밝은 / 어두운 테마) | 테마 변경 |
-| Scarica cty.dat e MASTER.SCP aggiornati(최신 cty.dat 및 MASTER.SCP 내려받기) | 2장 |
-| Invia tutto il log a Club Log(로그 전체를 Club Log로 보내기) | 13장 |
-| Apri cartella banche dati…(데이터베이스 폴더 열기…) | `dati` 폴더 |
-| Apri cartella messaggi vocali…(음성 메시지 폴더 열기…) | `voce` 폴더 |
-| Apri cartella dei log(로그 폴더 열기) | `log` 폴더 |
+| File(파일) | 새 콘테스트, 로그 열기, 로그 폴더 열기; **Esporta**(내보내기: Cabrillo, ADIF, EDI, CSV, QSL 라벨, 점수 요약); **Importa**(가져오기: Cabrillo 또는 ADIF 로그, N1MM 정의, N1MM 매크로); 로그 전체를 Club Log로 보내기; EDI 로그 제출 준비; 규정 검사; 끝내기(Alt+E) |
+| Modifica(편집) | 로그의 마지막 변경 취소(Ctrl+Shift+Z); 선택한 QSO 또는 마지막 QSO 편집(Ctrl+Shift+S); 선택한 QSO 삭제(Del); 진행 중인 QSO 메모(Alt+N) |
+| Visualizza(보기) | 밴드별·모드별 멀티플라이어(Ctrl+M); 점수(Alt+S); 밴드맵 표시/숨기기(Ctrl+A); 팬어댑터(SDRplay / IC-7610); VHF 콘테스트의 지도 예/아니요; 로그 줄 수(전체, 최근 5, 10, 15, 20); 패널 배치; 글꼴과 크기; **Tema**(테마: NBMODES의 테마 6개) |
+| Impostazioni(설정) | 국; 이 콘테스트의 데이터와 부문; 무선기, 키어, 오디오; 네트워크; 매크로와 음성 메시지; Enter: ESM ↔ CT/QARTest 방식; **Banche dati**(데이터베이스: cty.dat 및 MASTER.SCP 내려받기, `dati` 폴더 열기, IOTA 목록: 내려받기 페이지와 폴더, 데이터베이스 다시 읽기); 음성 메시지 폴더 열기(`voce`) |
+| Aiuto(도움말) | 사용 설명서(Shift+F1), PDF 설명서, 단축키(Alt+H); 바뀐 규정, 지금 규정 확인; 프로그램 업데이트 확인, 자동 확인 켜기/끄기; 진단 파일; 정보와 감사의 글 |
 
 ## 16. 단축키
 
@@ -1178,7 +1233,7 @@ VHF 모듈은 두 번째 프로그램 **YA-CONTEST-VHF**로, VHF/UHF 콘테스�
 - 무선기의 밴드;
 - 입력란에 쓰고 있는 콜사인: 채팅에 있으면 그 국이 선택국이 됩니다.
 
-모듈에서 선택한 콜사인을 YA-CONTEST로 보낼 수 있고(**Metti nel campo**(입력란에 넣기), 또는 사용자 더블 클릭) 로테이터를 그쪽으로 돌릴 수 있습니다(**Gira il rotore**(로테이터 돌리기)).
+모듈에서 선택한 콜사인을 YA-CONTEST로 보낼 수 있고(**Metti nel campo**(입력란에 넣기), 또는 사용자 더블 클릭) 로테이터를 그쪽으로 돌릴 수 있습니다(**Gira il rotore**(로테이터 돌리기)). 스케드에서는 주파수와 모드도 보낼 수 있습니다(아래 **Sked** 참조).
 
 ### ON4KST 채팅
 
@@ -1189,6 +1244,24 @@ on4kst.org 계정(콜사인과 비밀번호)이 필요합니다. 모듈의 **Imp
 - **Enter**로 메시지를 보냅니다. **Diretto alla stazione scelta**(선택국에 직접)를 켜면 그 국에게만 가는 «/cq 콜사인 …»이 됩니다.
 
 > ⚠ 주의: 모듈은 스스로 채팅에 쓰지 않습니다: 모든 메시지는 사용자가 보냅니다.
+
+### Sked
+
+사용자 목록 아래에 **Sked** 패널이 있습니다. 모듈은 나와 다른 국 사이의 메시지(직접 메시지, 또는 내 콜사인이 들어간 공개 메시지)를 읽고, 주파수와 시각이 있는 스케드 제안을 인식합니다. 예: «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». 스케드의 말(제안, 확인, «QSO 감사», 취소, «5분 뒤», «지금»)을 영어, 이탈리아어, 독일어, 프랑스어, 네덜란드어/플라망어, 폴란드어, 크로아티아어, 세르비아어, 슬로베니아어, 루마니아어, 헝가리어, 스페인어, 포르투갈어, 체코어, 슬로바키아어, 불가리아어, 그리스어(라틴 문자로 쓴 것도)로 이해합니다. 각 스케드마다 UTC 시각, 콜사인, 로케이터(메시지 또는 사용자 목록에서), 주파수, 밴드, 모드, 상태가 표시됩니다.
+
+| 상태 | 조건 |
+|---|---|
+| proposto(제안됨) | 두 국 중 하나가 주파수와 시각을 제안함 |
+| confermato(확인됨) | «ok», «cfm», «rr», «va bene»… 등이 들어옴(제안과 같은 메시지 안에서도) |
+| fatto(완료) | 그 국과 그 밴드의 QSO가 YA-CONTEST 로그에 있거나, 채팅에 «tnx qso»가 들어옴 |
+| scaduto(만료) | 정한 시각부터 QSO 없이 15분이 지남 |
+
+- 시각 1분 전에 줄이 **주황색**, 시각이 되면 **보라색**(2분 동안)이 됩니다. 목록 위와 YA-CONTEST의 메시지 줄에 경고가 나타납니다. **Suono**(소리)를 켜면 시스템 경고음도 들립니다.
+- **Vai**(이동)(또는 줄을 더블 클릭, 또는 Enter): YA-CONTEST가 스케드 주파수(실제 주파수: 트랜스버터는 프로그램이 처리)로 가서 모드를 맞추고, 콜사인과 로케이터를 입력란에 넣으며, **Gira il rotore**(로테이터 돌리기)가 켜져 있고 로테이터가 설정되어 있으면 안테나를 그 국 쪽으로 돌립니다. Vai를 **Shift+클릭**하면(또는 오른쪽 버튼 메뉴 항목) 롱 패스로 돌립니다.
+- **Nuovo…**(새로 만들기…), **Modifica…**(편집…), **Elimina**(삭제)(또는 Del 키)는 음성, 전화, 다른 채팅으로 정한 스케드용입니다. 오른쪽 버튼으로 상태를 바꿀 수도 있습니다.
+- 스케드는 세션별로 프로필의 `sked` 폴더에 저장됩니다: 같은 로그를 다시 열면 목록이 돌아옵니다.
+
+> ℹ 참고: 인식은 신중하게 합니다: 콘테스트 밴드 안의 주파수가 없거나, 시각이나 스케드 단어(sked, QRV, pse, try, ok…)가 없는 메시지로는 아무것도 만들지 않습니다. 스케드가 빠졌으면 **Nuovo…**(새로 만들기…)로 추가하세요.
 
 ### Aircraft scatter
 

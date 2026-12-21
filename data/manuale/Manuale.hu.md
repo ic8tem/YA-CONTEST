@@ -81,18 +81,18 @@ A profilmappán belül:
 2. **File › Nuovo contest…** (Fájl › Új verseny…): válassza ki a versenyt (4. fejezet).
 3. **Impostazioni › Radio, keyer e audio…** (Beállítások › Rádió, billentyűző és hang…): a rádió csatlakoztatása, PTT, CW, RTTY, hang.
 4. **Impostazioni › Rete…** (Beállítások › Hálózat…): cluster, UDP, online pontszám.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Friss cty.dat és MASTER.SCP letöltése).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Adatbázisok › Friss cty.dat és MASTER.SCP letöltése).
 6. Fóniához: **Impostazioni › Macro e messaggi vocali…** (Beállítások › Makrók és hangüzenetek…).
 
 ### Az adatbázisok frissítése
 
-Az **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Friss cty.dat és MASTER.SCP letöltése) letölti a `cty.dat` fájlt a country-files.com-ról (AD1C) és a `MASTER.SCP` fájlt a supercheckpartial.com-ról. A fájlok a profilba kerülnek; a program azonnal újraolvassa őket és újranyitja a versenyt, így az országok és a pontok újraszámolódnak. Az alsó sávban egy üzenet jelzi, mi frissült.
+Az **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Adatbázisok › Friss cty.dat és MASTER.SCP letöltése) letölti a `cty.dat` fájlt a country-files.com-ról (AD1C) és a `MASTER.SCP` fájlt a supercheckpartial.com-ról. A fájlok a profilba kerülnek; a program azonnal újraolvassa őket és újranyitja a versenyt, így az országok és a pontok újraszámolódnak. Az alsó sávban egy üzenet jelzi, mi frissült.
 
 **Programfrissítések.** Minden induláskor (15 másodperc után), majd 6 óránként a YA-CONTEST megnézi a GitHubon, van-e újabb verzió (tesztverzió is). Ha van, egy ablak felajánlja: Windowson a **Scarica e installa** (Letöltés és telepítés) letölti a megfelelő telepítőt (64 bites vagy Windows 7 32 bites) és elindítja, a program bezárul, a naplók és a beállítások megmaradnak; más rendszereken a kiadás oldala nyílik meg. A **Salta questa versione** (Ennek a verziónak a kihagyása) után induláskor nem ajánlja fel többé. Az **Aiuto › Controlla aggiornamenti del programma** (Súgó › Programfrissítések keresése) kézzel végzi el az ellenőrzést; az **Aiuto › Controllo automatico degli aggiornamenti** (Súgó › Frissítések automatikus keresése) be- vagy kikapcsolja.
 
 **Mellékelt adatbázisok.** A csomag már tartalmazza a `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (URH lokátorok) és `vhfdb_eme_ghz.txt` (EME és GHz) fájlt a program `data/db` mappájában: a check partial, az N+1 és a lokátorok azonnal működnek. A profil `dati` mappájában lévő azonos nevű fájl a mellékelt helyébe lép. Az első induláskor, majd 7 naponta a program magától letölti a frissített `cty.dat` és `MASTER.SCP` fájlt (csendben; csak ha van valami új, jelenik meg üzenet). Az IARU robot URH lokátorai nem töltődnek le maguktól, mert a webhely ezt programoknak nem engedi: a mellékelt példány marad, amíg újat nem tesz a `dati` mappába. Ha a check partial nem talál adatbázist, a panelen figyelmeztetés jelenik meg a megoldással.
 
-Az **Impostazioni › Apri cartella banche dati…** (Beállítások › Adatbázismappa megnyitása…) megnyitja a `dati` mappát. Kézzel ide másolhatók:
+Az **Impostazioni › Banche dati › Apri cartella banche dati…** (Beállítások › Adatbázisok › Adatbázismappa megnyitása…) megnyitja a `dati` mappát. Kézzel ide másolhatók:
 
 | Fájl | Használat |
 |---|---|
@@ -102,8 +102,11 @@ Az **Impostazioni › Apri cartella banche dati…** (Beállítások › Adatbá
 | `CALL3*` | hívójelek lokátorai (URH) |
 | `*VHF*.csv` | hívójelek lokátorai (URH) |
 | `*EME*.txt` | EME-állomások lokátorai |
+| `groups.json`, `dxcc_matches_one_iota.json` | hivatalos IOTA-lista: a csoport neve, a hivatkozás ellenőrzése, javasolt hivatkozás (lásd lent) |
 
-Az adatbázisok beolvasása induláskor, a háttérben történik.
+Az adatbázisok beolvasása induláskor, a háttérben történik; az **Impostazioni › Banche dati › Ricarica le banche dati** (Beállítások › Adatbázisok › Adatbázisok újratöltése) újraolvassa őket újraindítás nélkül.
+
+**IOTA-lista.** Az iota-world.org hivatalos fájljai személyes, nem kereskedelmi használatra szólnak, ezért nincsenek a csomagban, és a program magától nem tölti le őket. Töltse le őket saját maga az iota-world.org **Downloads** oldaláról (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…** (Beállítások › Adatbázisok › IOTA-lista: az iota-world.org Downloads oldala…)): a `groups.json` és a `dxcc_matches_one_iota.json` kell. Tegye őket a `dati` mappába (**Elenco IOTA: apri la cartella dove metterlo…** (IOTA-lista: a célmappa megnyitása…)), és töltse újra az adatbázisokat. Ha hiányoznak, egy IOTA-mezős verseny megnyitásakor egyszer megjelenik a figyelmeztetés a teendővel; a program így is működik, csak a csoportnevek és a hivatkozások ellenőrzése nélkül.
 
 ## 3. A főablak
 
@@ -132,7 +135,7 @@ Balra: `QSO`, `Punti` (pontok), `Molt.` (szorzók), `QTC`, `ODX` (URH), `Rate` a
 
 ### Automatikus elrendezés
 
-Ha az **Impostazioni › Disposizione pannelli…** (Beállítások › Panelelrendezés…) értéke «automatica» (automatikus, alapértelmezett), az elrendezés az ablak szélességétől függ, elosztva a Caratteri e dimensione (Betűtípusok és méret) alatt választott mérettel:
+Ha az **Visualizza › Disposizione pannelli…** (Nézet › Panelelrendezés…) értéke «automatica» (automatikus, alapértelmezett), az elrendezés az ablak szélességétől függ, elosztva a Caratteri e dimensione (Betűtípusok és méret) alatt választott mérettel:
 
 | Szélesség | Elrendezés |
 |---|---|
@@ -140,7 +143,7 @@ Ha az **Impostazioni › Disposizione pannelli…** (Beállítások › Panelelr
 | 1200–1700 px (közepes) | balra a sávtérkép; napló, rögzített Check partial, fülek (Mappa, QTC, Punti) |
 | 1700 px felett (széles) | balra a sávtérkép; középen a napló, alatta egymás mellett a vett szöveg és a QTC; jobbra fent a Check, lent a fülek (URH-versenyekben térképpel: nagy térkép jobbra fent, alatta fülekben a Check és a Punti) |
 
-URH-versenyekben a térkép elhagyható: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Beállítások › Térkép URH-versenyekben: igen/nem — módosítás) (alapértelmezés: igen).
+URH-versenyekben a térkép elhagyható: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Nézet › Térkép URH-versenyekben: igen/nem — módosítás) (alapértelmezés: igen).
 
 Az oszlopok között egérrel húzható elválasztó van, amellyel az oszlopok (band map, napló, check, pontok/térkép) szélesebbé vagy keskenyebbé tehetők; a választott szélességek megmaradnak, minden elrendezéshez.
 
@@ -148,11 +151,11 @@ A **Testo ricevuto** (Vett szöveg) panel csak digitális üzemmódokban (RTTY, 
 
 **Pontszámsáv.** A rádiósáv alatt, nagy betűkkel: QSO-k, pontok, szorzók (ha a versenyben vannak), QTC-k és rate. A rádiósávban, a rádió állapota mellett: URH versenyekben az **ODX** (hívójel és km), a pontszám jobbra a sávban; rövidhullámon a **pontszám**. A naplóban az utolsó oszlop az új szorzókat mutatja, a bónuszos versenyekben (IAC: új négyzet) pedig az adott QSO-val szerzett bónuszt (pl. «bonus +500 JN61»).
 
-**Naplósorok.** A napló egy sorára jobb gombbal kattintva megnyílik az adott QSO szerkesztőablaka (OK ment, Mégse változatlanul hagyja; a pontszám minden esetben elölről újraszámolódik). A napló üres részére jobb gombbal kattintva menü nyílik, ahol kiválasztható, hány sor látszik (mind, utolsó 5, 10, 15, 20). Az **Impostazioni › Righe del log: … — cambia** (Beállítások › Naplósorok: … — módosítás) sorban vált: mind, utolsó 5, 10, 15, 20. Szám esetén a napló ennyi sor magasságát foglalja el, a maradék hely a vett szövegé és a vízesésé.
+**Naplósorok.** A napló egy sorára jobb gombbal kattintva megnyílik az adott QSO szerkesztőablaka (OK ment, Mégse változatlanul hagyja; a pontszám minden esetben elölről újraszámolódik). A napló üres részére jobb gombbal kattintva menü nyílik, ahol kiválasztható, hány sor látszik (mind, utolsó 5, 10, 15, 20). Az **Visualizza › Righe del log: … — cambia** (Nézet › Naplósorok: … — módosítás) sorban vált: mind, utolsó 5, 10, 15, 20. Szám esetén a napló ennyi sor magasságát foglalja el, a maradék hely a vett szövegé és a vízesésé.
 
 ### Egyéni zónás elrendezés
 
-Az **Impostazioni › Disposizione pannelli…** (Beállítások › Panelelrendezés…) ablakban jelölje be a **Personalizzata** (Egyéni) lehetőséget, és válasszon zónát minden panelnek:
+Az **Visualizza › Disposizione pannelli…** (Nézet › Panelelrendezés…) ablakban jelölje be a **Personalizzata** (Egyéni) lehetőséget, és válasszon zónát minden panelnek:
 
 | Zóna | Elhelyezkedés |
 |---|---|
@@ -179,7 +182,7 @@ Az ugyanabba a zónába tett panelek fülekké válnak. Az üres zóna eltűnik;
 
 ### Betűtípusok és méret
 
-**Impostazioni › Caratteri e dimensione…** (Beállítások › Betűtípusok és méret…):
+**Visualizza › Caratteri e dimensione…** (Nézet › Betűtípusok és méret…):
 
 | Mező | Mit csinál |
 |---|---|
@@ -192,7 +195,7 @@ A felület betűtípusa teljesen a következő indítástól érvényes; a mére
 
 **Ablakrészenként.** Az általános mezők alatt egy táblázat van, az ablak minden részének egy sorral: Napló, Bandmap és cluster, Check partial, Vett szöveg (RTTY/CW), Pontok, QTC, Térkép és Beviteli sor (hívójel, versenyszám-mezők és az alattuk lévő információs sorok; az F1–F12 billentyűk nem). Mindegyiknél válassza ki a **betűtípust** («come il resto» (mint a többi) = az általános) és a **méretet** pontban, a rész fő szövegére vonatkoztatva (például a check partial hívójeleire vagy a hívójelmezőre); «auto» = alapértelmezett méret, zárójelben feltüntetve. A rész többi eleme (címek, fejlécek, mezők) arányosan nő vagy csökken, a bandmapben rajzolt hívójelekkel és a térkép felirataival együtt. Az előnézet mutatja a választást; a **Ripristina** (Visszaállítás) egy sort «come il resto / auto» értékre állít vissza, a **Ripristina tutte le sezioni** (Minden rész visszaállítása) mindet. A választások OK után azonnal érvényesek, újraindítás nélkül, és hozzáadódnak az általános Mérethez (%).
 
-A **Tema chiaro / scuro** (Világos / sötét téma, Impostazioni menü) azonnal megváltoztatja a színeket; alapértelmezés szerint a téma sötét.
+A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8TEM hat témájának egyikét választja: **Chiaro** (Világos), **Notte** (Éjszaka), **Nero** (Fekete), **Pastello azzurro** (Pasztellkék), **Malva** (Mályva) és **Scia meteorica** (Meteornyom) (a Notte, a Nero és a Scia meteorica sötét). A pont a használt témát jelöli; a váltás azonnal érvényes, újraindítás nélkül, a band mapre, a térképekre és a párbeszédablakokra is, és mentve marad. Alapértelmezés szerint a téma Notte; aki a régi sötét témát használta, a Notte-t kapja, aki a világosat, a Chiaro-t.
 
 ### A panelek
 
@@ -200,7 +203,7 @@ A **Tema chiaro / scuro** (Világos / sötét téma, Impostazioni menü) azonnal
 
 **Check partial.** Négy csoport: a MASTER.SCP/Master.dta azon hívójelei, amelyek tartalmazzák a beírtakat (a pontosan egyező színesen), **N+1** (egy jelben eltérő hívójelek, az üzemmódra jellemző hiba szerint rendezve), **Nel log** (a naplóban: a hasonló hívójelű utolsó QSO-k; szürkével az aktuális sávon lévők), **Call history / locatore** (call history / lokátor). Kattintás egy hívójelre: a hívójelmezőbe kerül.
 
-**Szorzók sávonként és üzemmódonként** (**Modifica › Moltiplicatori per banda e per modo…** (Szerkesztés › Szorzók sávonként és üzemmódonként…) vagy **Ctrl+M**): ablak minden szorzótípushoz egy táblázattal (ország, zóna, IOTA, megye…); minden megdolgozott értéknél pipa azoknak a sávoknak és üzemmódoknak (CW, SSB, DIG) az oszlopában, ahol már megdolgozta, alul az összegekkel. Minden QSO-nál magától frissül; a **Cerca** (Keresés) mező szűr (pl. DL, 14, EU-031).
+**Szorzók sávonként és üzemmódonként** (**Visualizza › Moltiplicatori per banda e per modo…** (Nézet › Szorzók sávonként és üzemmódonként…) vagy **Ctrl+M**): ablak minden szorzótípushoz egy táblázattal (ország, zóna, IOTA, megye…); minden megdolgozott értéknél pipa azoknak a sávoknak és üzemmódoknak (CW, SSB, DIG) az oszlopában, ahol már megdolgozta, alul az összegekkel. Minden QSO-nál magától frissül; a **Cerca** (Keresés) mező szűr (pl. DL, 14, EU-031). Minden táblázat alatt összesítés áll: hányat dolgozott meg a lehetségesek közül, és a hiányzók listája, ha a halmaz ismert (megyék, USA-államok, szekciók és a verseny többi listája; CQ-zónák 1–40 és ITU-zónák 1–90); IOTA-nál, betöltött hivatalos listával, a kontinensenkénti szám (EU, AF, AS, NA, OC, SA, AN). A térképen az **Isole IOTA** (IOTA-szigetek) választás narancssárgával mutatja a megdolgozott csoportokat a lista összes csoportja fölött.
 
 **Punteggio (pontszámítás).** Sávonkénti táblázat QSO-kkal, pontokkal és minden szorzótípusnak egy oszloppal, majd az összegek, a pontszám, a képlet, (50 MHz-től felfelé) a **Media pt** (Átl. pont) (pont QSO-nként, a versenykiírás szerinti számítással) és a **Media km** (Átl. km) (a távolság valódi átlaga, szorzók és bónuszpontok nélkül) oszlop, a duplák, a rate az utolsó 10 és 100 QSO alapján és az időtartam.
 
@@ -230,7 +233,7 @@ Verseny megnyitásakor:
 
 ### A naplófájl
 
-A `.yalog` napló csak hozzáírásra szolgáló szövegfájl: minden bevitel, módosítás, törlés és QTC egy sor, amely azonnal lemezre íródik. Ha a számítógép kikapcsol, legfeljebb a folyamatban lévő QSO vész el; az összeomlás után félbemaradt sort újraolvasáskor kihagyja. Az **Impostazioni › Apri cartella dei log** (Beállítások › Naplómappa megnyitása) megnyitja a mappát.
+A `.yalog` napló csak hozzáírásra szolgáló szövegfájl: minden bevitel, módosítás, törlés és QTC egy sor, amely azonnal lemezre íródik. Ha a számítógép kikapcsol, legfeljebb a folyamatban lévő QSO vész el; az összeomlás után félbemaradt sort újraolvasáskor kihagyja. Az **File › Apri cartella dei log** (Fájl › Naplómappa megnyitása) megnyitja a mappát.
 
 ### A verseny adatai és kategóriája
 
@@ -317,7 +320,18 @@ Ezután jönnek a **lágy figyelmeztetések**, a naplóellenőrzések leggyakori
 - a sorszám sokkal magasabb az utolsó két órában vettekénél (legalább 10 QSO kell hozzá);
 - URH-n 1500 km feletti távolság.
 
+- IOTA: a listában nem létező hivatkozás, a hívójelétől eltérő DXCC-országé, vagy eltér attól, ami az adott hívójelhez ismert (a naplóból, a call historyból, egy cluster-spotból vagy az országból).
+
 Az első Enterre megjelenik a figyelmeztetés (sárgával, «Invio di nuovo per registrare» – Enter újra a rögzítéshez); a második Enterre a QSO rögzül.
+
+### IOTA: csoport és szorzó a másik üzemmódban
+
+Az IOTA-mezős versenyekben (RSGB IOTA):
+
+- ha a mezőben van hivatkozás, a mezők alatti első sorban megjelenik a **hivatkozás · csoportnév** (pl. «EU-017 · Eolie (Aeolian) Islands»); ehhez az IOTA-listának a `dati` mappában kell lennie (2. fejezet);
+- a hívójel beírása után az üres IOTA-mező magától kitöltődik a várt hivatkozással: először a verseny naplójából, aztán a call historyból, aztán az utolsó olyan cluster-spotból, amelynek megjegyzésében szerepel a hivatkozás, végül a DXCC-országból, ha az egyetlen IOTA-csoportnak felel meg (pl. G = EU-005). Ha kijavítja, az Öné marad;
+- sárgával a figyelmeztetések: nem létező hivatkozás, más DXCC-országé, eltér a várttól;
+- azokban a versenyekben, ahol ugyanaz a szorzó sávonként **és üzemmódonként** számít (IOTA: CW és SSB), ha a hivatkozást az egyik üzemmódban megdolgozta, a másikban nem, megjelenik például: «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 megdolgozva CW-n 20 m-en, SSB-n hiányzik): ilyenkor érdemes QSY-t kérni fóniára, vagy észben tartani, amikor az állomás SSB-re vált.
 
 ### Parancsok a hívójelmezőben
 
@@ -337,7 +351,7 @@ A pontszám minden QSO, módosítás vagy törlés után magától újraszámol�
 
 | Művelet | Hogyan |
 |---|---|
-| QSO módosítása | dupla kattintás a soron, vagy **Modifica › Modifica QSO selezionato** (Szerkesztés › Kijelölt QSO módosítása) |
+| QSO módosítása | dupla kattintás a soron, vagy **Modifica › Modifica QSO selezionato (o l'ultimo)** (Szerkesztés › Kijelölt QSO módosítása (vagy az utolsóé)) |
 | QSO törlése | Delete a soron, vagy **Modifica › Cancella QSO selezionato** (Szerkesztés › Kijelölt QSO törlése) |
 | Az utolsó módosítás visszavonása | **Ctrl+Shift+Z**, vagy **Modifica › Annulla ultima modifica al log** (Szerkesztés › A napló utolsó módosításának visszavonása) |
 | A beviteli sor törlése | **Alt+W** |
@@ -402,7 +416,7 @@ A makróablak RTTY szakaszában van az **A capo automatico — A capo prima e do
 
 ### N1MM-makrók importálása
 
-A **File › Importa macro N1MM (.mc)…** (Fájl › N1MM-makrók importálása (.mc)…) beolvas egy vagy több `.mc` fájlt. Az első szakasz (RUN) F1–F12 billentyűit használja; az utánuk következő S&P makrókat nem olvassa be. A csoportot így állapítja meg: WAV-ot vagy a nevében «SSB»-t tartalmazó fájl → hangüzenetek; «Digi» vagy «RTTY» a névben, vagy `{TX}` a szövegben → RTTY; egyébként CW. Az N1MM változói átalakulnak (`{SENTRST}` → 599, `#` → `{NR}`); amelyeket a YA-CONTEST nem ismer, azok törlődnek.
+A **File › Importa › Macro N1MM (.mc)…** (Fájl › Importálás › N1MM-makrók (.mc)…) beolvas egy vagy több `.mc` fájlt. Az első szakasz (RUN) F1–F12 billentyűit használja; az utánuk következő S&P makrókat nem olvassa be. A csoportot így állapítja meg: WAV-ot vagy a nevében «SSB»-t tartalmazó fájl → hangüzenetek; «Digi» vagy «RTTY» a névben, vagy `{TX}` a szövegben → RTTY; egyébként CW. Az N1MM változói átalakulnak (`{SENTRST}` → 599, `#` → `{NR}`); amelyeket a YA-CONTEST nem ismer, azok törlődnek.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Bekapcsolt **Decodificatore CW** (CW-dekóder; alapértelmezés szerint be) eset
 A panel címsorában lévő legördülő menü választja ki a látható másodperceket: 3, 5, 8, 10, 15, 20 s (alapértelmezés 10); a választás megmarad.
 
 A dekódolt szöveg nem mutat időpontokat; UTC-időpontokkal a `log/decodifica_AAAAMMGG.txt` fájlba kerül.
+
+**Hívójelek a dekóderből.** A program olvassa a dekódolt szöveget, és akkor is kinyeri belőle a hívójelet, ha «összegabalyodva» érkezik, ahogy valódi jeleknél történik: a «CQCQW3RJ W3R J W3RJ» szövegben leválasztja az elé tapadt CQ-t, összeilleszti a széttört darabokat («W3R J» → W3RJ), és a többször ismétlődő alakot tartja meg. Egy hívójel akkor érvényes, ha kétszer érkezett, vagy CQ, TEST, DE vagy QRZ után; a MASTER.SCP, a call history és a napló megerősíti (amelyet az adatbázisok nem ismernek, annak ismétlődnie is kell, és CQ után is kell állnia). Ha felismeri, a hívójel **zöld** lesz a vett szövegben (a «CQCQW3RJ»-re kattintva W3RJ kerül a mezőbe), a mező alatt és a check partial tetején megjelenik a **«Dal decodificatore: W3RJ (CQ)»** (A dekóderből) felirat (kattintás = a mezőbe), és a band mapben **SKM** spot keletkezik a frekvenciáján. **S&P**-ben, ha a hívójelmező üres, a hívójel magától odakerül (**Nominativo dal decodificatore** (Hívójel a dekóderből) mező, alapból bekapcsolva; duplánál soha); **RUN**-ban a mező érintetlen marad: elég egy kattintás. 150 Hz-nél nagyobb QSY után elölről kezdi.
+
+**Hang-skimmer (a vevő áteresztősávja).** Az alapból bekapcsolt mezővel a rádió ugyanazon hangja egy skimmerhez is eljut, amely **egyszerre dekódolja a szűrőn belüli összes CW-t** (200-tól 3200 Hz-es hangig, legfeljebb 8 jelet, a legerősebbeket először, akár csak 70 Hz-es távolságban), nem csak a pitch-en lévőt. A **CQ-t vagy TEST-et** hívó (pl. «CQ IZ0JNY», «TEST IZ0JNY») vagy ismétlődő hívójelek **SKM** spotként kerülnek a band mapbe (világoskék rombusz, «SKM nn wpm»), a valódi frekvencián: dial + (hang − pitch), CW-R-ben fordítva. Hogy többet lásson, érdemes széles szűrőt használni (2,4–3 kHz); adás közben a skimmer nem figyel, és minden QSY-nál újraindul. A panel állapotsora mutatja, hány csatorna van nyitva és hány spotot adott. Jól bírja a tiszta jeleket kb. 5 dB-től a zaj fölött 500 Hz-ben (kb. 10 dB a saját 31 Hz-es csatornájában), 38 WPM-en is; QRM, erős QSB vagy szabálytalan kézi billentyűzés mellett karaktereket veszíthet vagy téveszthet, ezért csak az számít, ami ismétlődik vagy CQ/TEST után jön.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segíth
 
 > ℹ Megjegyzés: A diversity a rádió hangkártyáról érkező hangjával működik. Hálózati rádióknál (LAN-hang) az SDR önmagában használható.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Beállítások › SDRplay panadapter…) külön ablakot nyit (áthelyezhető egy másik képernyőre) az SDR által vett teljes sáv (alapértelmezés szerint 192 kHz) spektrumával (fent) és vízesésével (lent), CW-n kívül is: ha az SDR még nincs bekapcsolva, a panadapterhez bekapcsol.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Nézet › Panadapter (SDRplay / IC-7610)…) külön ablakot nyit (áthelyezhető egy másik képernyőre) az SDR által vett teljes sáv (alapértelmezés szerint 192 kHz) spektrumával (fent) és vízesésével (lent), CW-n kívül is: ha az SDR még nincs bekapcsolva, a panadapterhez bekapcsol.
 
 - a fenti skála a valódi frekvenciát mutatja, transzverterekkel is (a rádióéval vagy az SDR-ével);
 - a **narancssárga vonal** a rádió frekvenciája; az egér alatt szaggatott vonal mutatja az adott pont frekvenciáját;
@@ -666,7 +684,7 @@ Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segíth
 
 **URH versenyek: ON4KST chat és cluster.** Ha a **YA-CONTEST-VHF** modul nyitva van és csatlakozik az ON4KST chathez, a verseny sávjába eső frekvenciát tartalmazó üzenetek («QRV 144.300», «cq 144,050 cw», «144300», a jelenlegi sávban érvényes «.370» rövidítés is) eljutnak a panadapterhez: az állomás **lila** felirattal és kerettel jelenik meg a spektrumon. URH versenyekben (50 MHz-től felfelé) jobbra egy **oszlop** van a frekvenciát tartalmazó ON4KST üzenetekkel (KST jelöléssel) és a sáv cluster spotjaival, a legújabbak felül; egy sorra kattintva = QSY és hívójel a mezőbe. Az **Elenco** (Lista) mező megjeleníti vagy elrejti.
 
-**Sebesség, átlagolás és színek.** A panadapter sávjában és az **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Beállítások › Rádió, billentyűző és hang… › SDRplay panadapter) helyen:
+**Sebesség, átlagolás és színek.** A panadapter sávjában és az **Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter) helyen:
 
 - **righe/s** (sor/s): a vízesés sebessége (2 és 40 sor/másodperc között);
 - **media** (átlag): a spektrum átlagolása kb. N sorra (1 = nincs): a nyugodtabb vonalon jobban látszanak a gyenge jelek;
@@ -675,9 +693,43 @@ Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segíth
 
 Megnyitáskor a vízesés felülről töltődik fel: alatta a paletta legalsó színe látszik, amíg az előzmények le nem érnek.
 
-**CW skimmer (URH versenyek).** URH versenyekben, amíg az SDR vesz (panadapter nyitva vagy CW-vétel az SDR-ről), a YA-CONTEST magától dekódolja a teljes vett sáv CW-jét: megkeresi a zaj fölötti keskeny vivőket (a legerősebbeket először, alapból egyszerre legfeljebb 12-t), mindegyiket a klasszikus dekóderrel dekódolja, és kinyeri belőlük a hívójeleket. Egy hívójel csak akkor kerül a band mapbe, ha kétszer vették, vagy egyszer CQ, TEST vagy DE után, ha a MASTER.SCP ismeri; a közvetlenül utána adott lokátor mellé kerül (SKM JN45). A skimmer spotjai előtt **világoskék rombusz** áll, jobbra «SKM» a sebességgel; a panadapterben a feliratnak szaggatott kerete van, az oldalsó oszlopban pedig SKM jelölése. A frekvencia a vivő valódi frekvenciája (transverterekkel is). A **/B**-re végződő hívójelek **jeladók**, és azok a jeladószegmensekben (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) lévő összes dekódolás is: **borostyánszínnel**, dőlten, «beacon» felirattal; nem újak és nem szorzók, a Ctrl+Fel/Le átugorja őket, a kattintás pedig csak odaviszi a rádiót meghallgatni őket, hívójel nélkül a mezőben. A panadapter sávjában lévő **Skimmer** mező be- vagy kikapcsolja (mellette: nyitott csatornák és talált hívójelek); az **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Beállítások › Rádió, billentyűző és hang… › SDRplay panadapter) helyen a **csatornák** száma és a **minimális SNR** is beállítható (alapból 10 dB, kb. 100 Hz-es csatornában mérve). A dekódolás jól bírja a 500 Hz-ben kb. 6 dB-lel a zaj fölötti jeleket; alatta, vagy erős QSB és szabálytalan kézi billentyűzés mellett, karaktereket veszíthet vagy téveszthet: a band mapben «?»-lel jelölt hívójel talán hibás (nincs a MASTER.SCP-ben, de egy hasonló igen).
+**CW skimmer (URH versenyek; az IC-7610-zel HF-en is).** URH versenyekben, amíg az SDR vesz (panadapter nyitva vagy CW-vétel az SDR-ről), a YA-CONTEST magától dekódolja a teljes vett sáv CW-jét: megkeresi a zaj fölötti keskeny vivőket (a legerősebbeket először, alapból egyszerre legfeljebb 12-t), mindegyiket a klasszikus dekóderrel dekódolja, és kinyeri belőlük a hívójeleket. Egy hívójel csak akkor kerül a band mapbe, ha kétszer vették, vagy egyszer CQ, TEST vagy DE után, ha a MASTER.SCP ismeri; a közvetlenül utána adott lokátor mellé kerül (SKM JN45). A skimmer spotjai előtt **világoskék rombusz** áll, jobbra «SKM» a sebességgel; a panadapterben a feliratnak szaggatott kerete van, az oldalsó oszlopban pedig SKM jelölése. A frekvencia a vivő valódi frekvenciája (transverterekkel is). A **/B**-re végződő hívójelek **jeladók**, és azok a jeladószegmensekben (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) lévő összes dekódolás is: **borostyánszínnel**, dőlten, «beacon» felirattal; nem újak és nem szorzók, a Ctrl+Fel/Le átugorja őket, a kattintás pedig csak odaviszi a rádiót meghallgatni őket, hívójel nélkül a mezőben. A panadapter sávjában lévő **Skimmer** mező be- vagy kikapcsolja (mellette: nyitott csatornák és talált hívójelek); az **Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter) helyen a **csatornák** száma és a **minimális SNR** is beállítható (alapból 10 dB, kb. 100 Hz-es csatornában mérve). A dekódolás jól bírja a 500 Hz-ben kb. 6 dB-lel a zaj fölötti jeleket; alatta, vagy erős QSB és szabálytalan kézi billentyűzés mellett, karaktereket veszíthet vagy téveszthet: a band mapben «?»-lel jelölt hívójel talán hibás (nincs a MASTER.SCP-ben, de egy hasonló igen).
 
 Az ablak bezárásakor az SDR kikapcsol, ha nincs rá szükség a CW-hez.
+
+### IC-7610: I/Q az USB 3 portról a panadapterhez és a skimmerhez
+
+Az IC-7610 hátoldalán van egy **USB 3** aljzat, amely a vevő I/Q-ját adja: másodpercenként 1,92 millió minta, azaz kb. **±960 kHz** a rádió frekvenciája körül. A YA-CONTEST egy SDRplay helyett ezt is használhatja a **panadapter** és a **CW skimmer** forrásaként: ugyanaz a spektrum, vízesés, spotfeliratok, kattintás = QSY, jobb gomb = split, nagyítás. HF-en szinte egy egész sáv látszik; URH-n, ha a rádió egy transzverter KF-jén van, a skála a valódi frekvenciákat mutatja (144 MHz, nem 28 MHz) a rádió transzverterének köszönhetően (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Beállítások › Rádió, billentyűző és hang… › Transzverter › A rádión)). Az IC-7610-zel a CW skimmer HF-en is működik, ha a **Skimmer** mező be van kapcsolva, a rádió frekvenciája körüli kb. ±200 kHz-en (a skimmer I/Q-ja 480 kS/s-ra csökken, hogy ne terhelje a PC-t); URH versenyekben ugyanúgy működik, mint az SDRplay-jel. A diversity CW-csatorna továbbra is csak SDRplay-jel megy.
+
+**Mi kell hozzá.**
+
+- Az **FTDI D3XX meghajtó** (az IC-7610 USB 3 aljzata egy FTDI FT60x chip, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). A felhasználó telepíti az FTDI oldaláról («D3XX drivers» oldal): Windowson FTD3XX.dll, Linuxon libftd3xx.so, macOS-en libftd3xx.dylib. **Nincs benne a YA-CONTEST-ben**, és a program csak akkor tölti be, ha megvan; nélküle az IC-7610 panadapter jelzi, hogy hiányzik, a program többi része pedig a szokásos módon működik. Az Icom a meghajtót a HDSDR-hez készült I/Q csomagjában is terjeszti (a telepített verzióval ellenőrizendő).
+- Egy **jó USB 3 kábel**, **közvetlenül** a PC-hez csatlakoztatva, hub nélkül. Ha az eszköz egy idő után eltűnik, csatlakoztassa újra a kábelt, vagy kapcsolja ki és be a rádiót.
+- A rádió CAT-ja a szokásos módon csatlakoztatva (USB 2, LAN vagy COM): a spektrum közepe a CAT-on olvasott frekvencia.
+- Más program (HDSDR vagy hasonló) nem tarthatja nyitva egyidejűleg az I/Q portot.
+
+**Beállítások** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter)):
+
+- **Sorgente I/Q** (I/Q forrás): SDRplay vagy **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: D3XX könyvtár): üres = a könyvtárat a szabványos útvonalakon keresi; egyébként a fájl (pl. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) vagy az azt tartalmazó mappa. Mellette olvasható, hogy a könyvtár megvan-e;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: középeltolás (Hz)) és **IC-7610: spettro invertito** (IC-7610: fordított spektrum): lásd lent.
+
+A panadapter megnyitásakor a YA-CONTEST megnyitja az USB 3 aljzatot, bekapcsolja a rádió I/Q kimenetét (CI-V parancs 1A 0B 01), és bezáráskor mindig kikapcsolja (1A 0B 00), a programból való kilépéskor is. Ha a rádió nincs ott vagy a kábel kilazul, a panadapter kiírja, és 3 másodpercenként magától újrapróbálja. Amikor a rádió frekvenciát vált, a spektrum közepe követi, a vízesés pedig oldalra csúszik ahelyett, hogy elölről kezdené.
+
+**Az első rádiós próbánál ellenőrizendő.** Két dolgot nem lehetett IC-7610 nélkül kipróbálni:
+
+1. **Hol van a közép.** A YA-CONTEST az I/Q közepének a rádió CAT-on olvasott frekvenciáját tekinti (VFO MAIN). Hangoljon egy ismert jelre (jeladó, kalibrátorvivő, nullázott CW-állomás), és nézze meg, hogy a rádió narancssárga vonala a jelre esik-e. Ha a jel állandó mértékkel eltolva látszik, írja a különbséget a **spostamento del centro (Hz)** (középeltolás (Hz)) mezőbe (pozitív, ha az I/Q közepe a rádió frekvenciája fölött van). Azt is ellenőrizze, hogy az I/Q a MAIN vagy a SUB vevőt követi-e, és a rádió által mutatott frekvenciát (például CW-ben vagy RIT-tel); ha a SUB-ot követi, a munkafrekvenciát tartsa a MAIN-en.
+2. **Fordított spektrum.** Emelje meg néhány kHz-cel a rádió frekvenciáját: a spektrumon a jeleknek balra kell elmozdulniuk. Vagy állítsa a rádiót néhány kHz-cel egy ismert jel alá: a narancssárga vonaltól jobbra kell megjelennie. Ha fordítva van, jelölje be a **spettro invertito** (fordított spektrum) mezőt.
+
+**Linux: jogosultságok az USB-eszközön.** Jogosultságok nélkül az IC-7610 megjelenik, de nem nyílik meg (a panadapter jelzi). Rendszergazdaként hozza létre a `/etc/udev/rules.d/60-ic7610.rules` fájlt egy sorral, amely a felhasználója csoportjának ad hozzáférést, nem mindenkinek (nincs `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Ezután `sudo udevadm control --reload-rules && sudo udevadm trigger`, ellenőrizze, hogy benne van-e a csoportban (`groups`; ha nincs: `sudo usermod -aG plugdev $USER` és új bejelentkezés), majd csatlakoztassa újra a kábelt. A `plugdev` helyett használhat egy külön csoportot is, amelynek csak az Ön felhasználója a tagja.
+
+> ℹ Megjegyzés: Az USB 3 aljzat protokollja (CI-V parancsok a 0x02 csövön, válaszok a 0x82-n, 16 bites I/Q a 0x84-en) az, amelyet Christoph Berg DF7CB ic7610ftdi projektje dokumentál (MIT licenc). Ha a környezetben YA_FAKE_IC7610=1 van megadva, az IC-7610 panadapter szimulált rádiót használ, így a felület rádió nélkül is kipróbálható.
 
 ### Transzverter
 
@@ -797,7 +849,9 @@ A **Bandmap e cluster** (Sávtérkép és cluster) panel az aktuális sáv utols
 - **Ctrl+A**: megjeleníti vagy elrejti a sávtérképet (a nagy elrendezésben az oszlop bezárul, és a napló kiszélesedik);
 - a **Impostazioni › Rete…** (Beállítások › Hálózat…) ablakban, **Band map** szakasz: a **sorrend** (frekvenciák fentről lefelé növekvő vagy csökkenő sorrendben) és a **szabad helyek**: ha a jelölőnégyzet be van kapcsolva, a sáv azon részei, amelyek minden spottól legalább 500 Hz-re (CW, RTTY, digitális) vagy 3,5 kHz-re (SSB, AM, FM) vannak, a választott színnel színeződnek (alapértelmezés szerint átlátszó zöld, #3338B000); mindkét érték ott módosítható. Csak a beérkezett spotokból számolódnak: egy spot nélküli hely nem feltétlenül szabad az éterben;
 
-- színek, mint az N1MM-ben: zölddel azok, akik legalább két különböző szorzót érnek, pirossal azok, akik egyet, világoskékkel az újak, szürkén áthúzva a duplák; az állapot minden változáskor újraszámolódik a napló alapján;
+- színek, mint az N1MM-ben: zölddel azok, akik legalább két különböző szorzót érnek, pirossal azok, akik egyet, világoskékkel az újak, szürkén áthúzva a duplák; az állapot minden változáskor újraszámolódik a napló alapján, sávonként és üzemmódonként;
+- **a spot megjegyzése számít**: a program kiolvassa belőle a megnyitott versenyhez szükséges csereértékeket, és ezek alapján dönti el, szorzó-e a spot. Felismeri az IOTA-hivatkozásokat («IOTA EU-123», «EU123», «EU-123 Isle of X»), a lokátorokat («JN61FW»; két lokátor esetén «IO91<ES>JN70» alakban a második számít, a spotolt állomásé), a CQ-zónákat («Z14», «zone 14», «CQZ 14») és az ITU-zónákat («ITU 28»), a verseny listáinak kódjait (megyék, USA-államok, VE-tartományok, szekciók…), ha a megjegyzésben csak egy van, vagy ott áll a kulcsszó («PROV NA», «STATE IN», «DOK P03»). A kódokra hasonlító gyakori szavak (IN, OR, ME, NA, TO…) csak a kulcsszó után számítanak. Amit egy spot közölt, az ismert marad az állomásra akkor is, ha később megjegyzés nélküli spot érkezik (pl. az RBN-ről); ha a megjegyzés semmit sem mond, a napló, a call history, az ország (IOTA) és az ismert lokátorok érvényesek;
+- IOTA versenyekben a hívójel mellett ott a kiolvasott hivatkozás; ha a szorzó a spot üzemmódjában már megvan, de ugyanazon a sávon a másik üzemmódban hiányzik, megjelenik a **→SSB** (vagy **→CW**), és a spot érkezésekor alul egy rövid üzenet («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Minden olyan versenyre érvényes, amelynek szorzói üzemmódonként számítanak;
 - a versenyen kívüli sávok spotjai nem kerülnek be; a versenyen kívüli üzemmódok spotjai nem látszanak (az üzemmód a spotban megadott, ennek hiányában a frekvenciából következik);
 - **kattintás** egy spotra: QSY, a hívójel a mezőbe kerül, és S&P-re vált, mint az N1MM-ben;
 - **Ctrl+↑ / Ctrl+↓**: előző vagy következő spot a sávon, a duplákat átugorva.
@@ -874,7 +928,7 @@ Az **Invia il punteggio** (Pontszám küldése) n percenként (alapértelmezés 
 
 Az **Invia i QSO a Club Log** (QSO-k küldése a Club Lognak) beállítással minden frissen rögzített QSO a **DXpedition** versenyben megy a clublog.org-ra; az **Anche nei contest** (Versenyekben is) beállítással minden versenyben. Hálózat nélkül a QSO-k sorban várnak, és a hálózat visszatérésekor mennek el. Kell hozzá **E-mail**, **Password** (Jelszó; inkább a Club Log «Application Password»-je), **Nominativo del log** (A napló hívójele; üres = az állomásé) és **Chiave API** (API-kulcs), amelyet a Club Log a helpdeskjénél kérve ad ki.
 
-Az **Impostazioni › Invia tutto il log a Club Log** (Beállítások › A teljes napló elküldése a Club Lognak) a teljes naplót egy fájlban küldi el: az első küldéshez vagy hosszú hálózatkiesés után.
+Az **File › Invia tutto il log a Club Log** (Fájl › A teljes napló elküldése a Club Lognak) a teljes naplót egy fájlban küldi el: az első küldéshez vagy hosszú hálózatkiesés után.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ Az **Impostazioni › Invia tutto il log a Club Log** (Beállítások › A telj
 
 ## 14. Exportálás és a napló beküldése
 
-**File** (Fájl) menü:
+**File › Esporta** (Fájl › Exportálás) menü:
 
 | Menüpont | Fájl |
 |---|---|
-| Esporta Cabrillo… (Cabrillo exportálása) | `NOMINATIVO.log`, Cabrillo 3 a verseny fejlécével és kategóriájával, a bejelentett pontszámmal és a QTC-kkel |
-| Esporta ADIF… (ADIF exportálása) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (EDI exportálása, URH) | sávonként egy `NOMINATIVO_banda.edi` fájl (REG1TEST), a választott mappában; az SSB/CW QSO-k üzemmódja a két riportból adódik (2 számjegy = fónia, 3 számjegy = CW): 1 SSB, 2 CW, 3 adás SSB és vétel CW, 4 adás CW és vétel SSB. Vegyes QSO-nál elég a vett riportot kijavítani |
-| Esporta CSV (Excel)… (CSV exportálása) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 a verseny fejlécével és kategóriájával, a bejelentett pontszámmal és a QTC-kkel |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | sávonként egy `NOMINATIVO_banda.edi` fájl (REG1TEST), a választott mappában; az SSB/CW QSO-k üzemmódja a két riportból adódik (2 számjegy = fónia, 3 számjegy = CW): 1 SSB, 2 CW, 3 adás SSB és vétel CW, 4 adás CW és vétel SSB. Vegyes QSO-nál elég a vett riportot kijavítani |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-címkék, CSV nyomtatáshoz) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (pontszám-összesítő) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-k, pontok és szorzók sávonként, duplák, QTC, ODX, pontszám |
 
@@ -904,7 +958,7 @@ A Cabrillo sajátosságai a versenykiírások szerint:
 - adóoszlop a WRTC és a multi-two esetén;
 - CQ WW RTTY: «DX» az USA-n és Kanadán kívüli állomásoknak; IOTA: CATEGORY-DXPEDITION.
 
-**Importálás.** A **File › Importa Cabrillo/ADIF…** (Fájl › Cabrillo/ADIF importálása…) hozzáadja a QSO-kat a megnyitott versenyhez, a már meglévőket (azonos hívójel, sáv, üzemmód és időpont) kihagyva. A **File › Importa definizione N1MM (.udc)…** (Fájl › N1MM-definíció importálása (.udc)…) hozzáad egy versenyt (a profil `contest` mappájába mentve): ellenőrizze a pontokat és a szorzókat, az UDC nem írja le mindet.
+**Importálás.** A **File › Importa › Log Cabrillo o ADIF…** (Fájl › Importálás › Cabrillo- vagy ADIF-napló…) hozzáadja a QSO-kat a megnyitott versenyhez, a már meglévőket (azonos hívójel, sáv, üzemmód és időpont) kihagyva. A **File › Importa › Definizione di contest N1MM (.udc)…** (Fájl › Importálás › N1MM versenydefiníció (.udc)…) hozzáad egy versenyt (a profil `contest` mappájába mentve): ellenőrizze a pontokat és a szorzókat, az UDC nem írja le mindet.
 
 A napló beküldése a szervezőnek az ő honlapján vagy e-mailben történik, az exportált Cabrillo- (vagy EDI-) fájllal.
 
@@ -982,6 +1036,10 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 | Numeri abbreviati (rövidített számok) | be | a vett sorszámban N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) (a rádió CW-szűrője, Hz) | 500 | a rádió szűrőjének szélessége: a dekóder ebben keres, a vízesés ezt mutatja |
 | Pitch CW (Hz) (CW-hangmagasság, Hz) | 600 | a rádión beállított vételi CW-hangmagasság |
+| Nominativo dal decodificatore (hívójel a dekóderből) | be | S&P-ben a felismert hívójel magától az üres mezőbe kerül; RUN-ban csak javaslat |
+| Skimmer audio (banda passante del ricevitore) (hang-skimmer, a vevő áteresztősávja) | be | egyszerre dekódolja a rádió szűrőjén belüli összes CW-t, és a band mapbe teszi őket (SKM) |
+| Canali dello skimmer audio (a hang-skimmer csatornái) | 8 | egyszerre dekódolt jelek (1–16) |
+| SNR minimo dello skimmer audio (dB) (a hang-skimmer minimális SNR-je, dB) | 10 | 4–30; alacsonyabb = több gyenge jel, de több hiba |
 
 **Audio** (Hang): **Ingresso (dalla radio)** (Bemenet, a rádióból) és **Uscita (verso la radio)** (Kimenet, a rádió felé), alapértelmezés szerint az alapértelmezett hangkártyák.
 
@@ -1009,18 +1067,15 @@ A mezők jelentése a 11., 12. és 13. fejezetben olvasható.
 
 A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindkettő 12 sor; az RTTY szakaszban az **A capo automatico**, automatikus sortörés is) és a **Fonia (SSB)** (Fónia, SSB): 6. és 9. fejezet. Az ablak egy F gombon jobb kattintással is megnyílik.
 
-### Az Impostazioni (Beállítások) menü közvetlen menüpontjai
+### A menük röviden
 
-| Menüpont | Mit csinál |
+| Menü | Menüpontok |
 |---|---|
-| Invio: … — cambia (Enter: … — módosítás) | ESM ↔ CT/QARTest stílus |
-| Righe del log: … — cambia (naplósorok: … — módosítás) | mind, utolsó 5, 10, 15, 20 |
-| Tema chiaro / scuro (világos / sötét téma) | témaváltás |
-| Scarica cty.dat e MASTER.SCP aggiornati (friss cty.dat és MASTER.SCP letöltése) | 2. fejezet |
-| Invia tutto il log a Club Log (a teljes napló elküldése a Club Lognak) | 13. fejezet |
-| Apri cartella banche dati… (adatbázismappa megnyitása) | `dati` mappa |
-| Apri cartella messaggi vocali… (hangüzenetmappa megnyitása) | `voce` mappa |
-| Apri cartella dei log (naplómappa megnyitása) | `log` mappa |
+| File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
+| Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
+| Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája) |
+| Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek; Enter: ESM ↔ CT/QARTest stílus; **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése); Hangüzenetmappa megnyitása (`voce`) |
+| Aiuto (Súgó) | Kézikönyv (Shift+F1), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések keresése, Automatikus ellenőrzés be/ki; diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
 
 ## 16. Gyorsbillentyűk
 
@@ -1178,7 +1233,7 @@ A VHF-modul egy második program, a **YA-CONTEST-VHF**, amely VHF/UHF-versenyek 
 - a rádió sávját;
 - a mezőbe éppen beírt hívójelet: ha a chatben van, ő lesz a kiválasztott állomás.
 
-A modulból elküldheti a kiválasztott hívójelet a YA-CONTEST-nek (**Metti nel campo** (Mezőbe tesz), vagy dupla kattintás a felhasználón), és felé forgathatja a forgatót (**Gira il rotore** (Forgató indítása)).
+A modulból elküldheti a kiválasztott hívójelet a YA-CONTEST-nek (**Metti nel campo** (Mezőbe tesz), vagy dupla kattintás a felhasználón), és felé forgathatja a forgatót (**Gira il rotore** (Forgató indítása)); a skedekből a frekvenciát és az üzemmódot is (lásd lent: **Sked**).
 
 ### ON4KST-chat
 
@@ -1189,6 +1244,24 @@ Szükség van egy on4kst.org-fiókra (hívójel és jelszó). Ezeket a modul **I
 - Az **Enter** elküldi az üzenetet; a **Diretto alla stazione scelta** (Közvetlenül a kiválasztott állomásnak) beállítással «/cq HÍVÓJEL …» lesz belőle csak neki.
 
 > ⚠ Figyelem: A modul soha nem ír magától a chatbe: minden üzenetet Ön küld.
+
+### Sked
+
+A felhasználók alatt található a **Sked** panel. A modul olvassa az Ön és egy másik állomás közötti üzeneteket (közvetlen, vagy nyilvános, az Ön hívójelével), és felismeri a frekvenciát és időpontot tartalmazó sked-javaslatokat, például «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Érti a skedek szavait (javaslatok, megerősítések, «köszönöm a QSO-t», lemondások, «5 perc múlva», «most») angolul, olaszul, németül, franciául, hollandul/flamandul, lengyelül, horvátul, szerbül, szlovénül, románul, magyarul, spanyolul, portugálul, csehül, szlovákul, bolgárul és görögül (latin betűkkel írva is). Minden skednél: UTC idő, hívójel, lokátor (az üzenetből vagy a felhasználólistából), frekvencia, sáv, üzemmód és állapot.
+
+| Állapot | Mikor |
+|---|---|
+| proposto (javasolt) | a két állomás egyike frekvenciát és időpontot javasolt |
+| confermato (megerősített) | megérkezett egy «ok», «cfm», «rr», «va bene»… (a javaslattal azonos üzenetben is) |
+| fatto (kész) | az adott állomással azon a sávon létrejött QSO benne van a YA-CONTEST naplójában, vagy a chatben megérkezett a «tnx qso» |
+| scaduto (lejárt) | a megbeszélt időpont óta 15 perc telt el QSO nélkül |
+
+- Egy perccel az időpont előtt a sor **narancssárga** lesz, az időpontban **lila** (két percig); figyelmeztetés jelenik meg a lista fölött és a YA-CONTEST üzenetsorában. A **Suono** (Hang) bekapcsolásával a rendszer figyelmeztető hangja is megszólal.
+- **Vai** (Indulás) (vagy dupla kattintás a soron, vagy Enter): a YA-CONTEST a sked frekvenciájára megy (a valódira: a transzverterrel a program foglalkozik), beállítja az üzemmódot, a mezőbe teszi a hívójelet és a lokátort, és bekapcsolt **Gira il rotore** (Forgató indítása) és beállított forgató esetén az antennát az állomás felé fordítja. **Shift+kattintás** a Vai gombon (vagy a jobb gombos menü megfelelő pontja) a hosszú úton fordít.
+- A **Nuovo…** (Új…), a **Modifica…** (Szerkesztés…) és az **Elimina** (Törlés) (vagy a Del billentyű) a szóban, telefonon vagy másik chatben megbeszélt skedekhez való. Jobb gombbal az állapot is módosítható.
+- A skedek munkamenetenként mentődnek, a profil `sked` mappájába: ugyanazt a naplót újra megnyitva a lista visszatér.
+
+> ℹ Megjegyzés: A felismerés óvatos: az az üzenet, amelyben nincs a verseny sávjaiba eső frekvencia, vagy nincs időpont vagy sked-szó (sked, QRV, pse, try, ok…), nem hoz létre semmit. Ha egy sked hiányzik, vegye fel a **Nuovo…** (Új…) gombbal.
 
 ### Aircraft scatter
 

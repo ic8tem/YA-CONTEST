@@ -81,18 +81,18 @@ Ve složce profilu:
 2. **File › Nuovo contest…** (Soubor › Nový závod…): vyberte závod (kapitola 4).
 3. **Impostazioni › Radio, keyer e audio…** (Nastavení › Transceiver, klíčovač a zvuk…): připojení transceiveru, PTT, CW, RTTY, zvuk.
 4. **Impostazioni › Rete…** (Nastavení › Síť…): cluster, UDP, online skóre.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Stáhnout aktuální cty.dat a MASTER.SCP).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Databáze › Stáhnout aktuální cty.dat a MASTER.SCP).
 6. Pro fone: **Impostazioni › Macro e messaggi vocali…** (Nastavení › Makra a hlasové zprávy…).
 
 ### Aktualizace databází
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Stáhnout aktuální cty.dat a MASTER.SCP) stáhne `cty.dat` z country-files.com (AD1C) a `MASTER.SCP` ze supercheckpartial.com. Soubory se uloží do profilu; program je ihned znovu načte a znovu otevře závod, takže se země i body přepočítají. Zpráva ve spodní liště řekne, co bylo aktualizováno.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Databáze › Stáhnout aktuální cty.dat a MASTER.SCP) stáhne `cty.dat` z country-files.com (AD1C) a `MASTER.SCP` ze supercheckpartial.com. Soubory se uloží do profilu; program je ihned znovu načte a znovu otevře závod, takže se země i body přepočítají. Zpráva ve spodní liště řekne, co bylo aktualizováno.
 
 **Aktualizace programu.** Při každém spuštění (po 15 sekundách) a pak každých 6 hodin YA-CONTEST zkontroluje na GitHubu, zda existuje novější verze (i testovací). Pokud ano, nabídne ji okno: ve Windows **Scarica e installa** (Stáhnout a nainstalovat) stáhne správný setup (64bitový nebo pro Windows 7 32bitový) a spustí ho, program se zavře a deníky i nastavení zůstanou; v ostatních systémech se otevře stránka vydání. **Salta questa versione** (Přeskočit tuto verzi) ji už při spuštění nenabízí. **Aiuto › Controlla aggiornamenti del programma** (Nápověda › Zkontrolovat aktualizace programu) provede kontrolu ručně; **Aiuto › Controllo automatico degli aggiornamenti** (Nápověda › Automatická kontrola aktualizací) ji zapne nebo vypne.
 
 **Přiložené databáze.** Balíček už obsahuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokátory VKV) a `vhfdb_eme_ghz.txt` (EME a GHz) ve složce programu `data/db`: check partial, N+1 a lokátory fungují hned. Soubor se stejným názvem ve složce profilu `dati` nahradí ten přiložený. Při prvním spuštění a pak každých 7 dní program sám stáhne aktuální `cty.dat` a `MASTER.SCP` (potichu; zpráva se objeví, jen když je něco nového). Lokátory VKV z robota IARU se samy nestahují, protože web to programům nedovoluje: zůstává přiložená kopie, dokud nevložíte novou do složky `dati`. Pokud check partial nenajde žádnou databázi, objeví se v panelu upozornění s nápravou.
 
-**Impostazioni › Apri cartella banche dati…** (Nastavení › Otevřít složku databází…) otevře složku `dati`. Můžete do ní ručně zkopírovat:
+**Impostazioni › Banche dati › Apri cartella banche dati…** (Nastavení › Databáze › Otevřít složku databází…) otevře složku `dati`. Můžete do ní ručně zkopírovat:
 
 | Soubor | Použití |
 |---|---|
@@ -102,8 +102,11 @@ Ve složce profilu:
 | `CALL3*` | lokátory značek (VKV) |
 | `*VHF*.csv` | lokátory značek (VKV) |
 | `*EME*.txt` | lokátory stanic EME |
+| `groups.json`, `dxcc_matches_one_iota.json` | oficiální seznam IOTA: název skupiny, kontrola reference, navržená reference (viz níže) |
 
-Databáze se načítají při spuštění, na pozadí.
+Databáze se načítají při spuštění, na pozadí; **Impostazioni › Banche dati › Ricarica le banche dati** (Nastavení › Databáze › Znovu načíst databáze) je načte znovu bez restartu.
+
+**Seznam IOTA.** Oficiální soubory z iota-world.org jsou určeny pro osobní nekomerční použití, proto nejsou v balíčku a program je sám nestahuje. Stáhněte si je sami ze stránky **Downloads** na iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…** (Nastavení › Databáze › Seznam IOTA: stránka Downloads na iota-world.org…)): potřebujete `groups.json` a `dxcc_matches_one_iota.json`. Uložte je do složky `dati` (**Elenco IOTA: apri la cartella dove metterlo…** (Seznam IOTA: otevřít složku, kam ho uložit…)) a databáze znovu načtěte. Pokud chybějí, při otevření závodu s polem IOTA se jednou zobrazí upozornění s nápravou; program funguje i tak, jen bez názvů skupin a bez kontroly referencí.
 
 ## 3. Hlavní okno
 
@@ -132,7 +135,7 @@ Vlevo: `QSO`, `Punti` (body), `Molt.` (násobiče), `QTC`, `ODX` (VKV), `Rate` z
 
 ### Automatické rozvržení
 
-Je-li v **Impostazioni › Disposizione pannelli…** (Nastavení › Rozvržení panelů…) zvoleno «automatica» (automatické, výchozí), rozvržení závisí na šířce okna dělené velikostí zvolenou v Caratteri e dimensione (Písma a velikost):
+Je-li v **Visualizza › Disposizione pannelli…** (Zobrazení › Rozvržení panelů…) zvoleno «automatica» (automatické, výchozí), rozvržení závisí na šířce okna dělené velikostí zvolenou v Caratteri e dimensione (Písma a velikost):
 
 | Šířka | Rozvržení |
 |---|---|
@@ -140,7 +143,7 @@ Je-li v **Impostazioni › Disposizione pannelli…** (Nastavení › Rozvržen�
 | 1200–1700 px (střední) | vlevo mapa pásma; deník, pevný Check partial, karty (Mappa, QTC, Punti) |
 | přes 1700 px (široké) | vlevo mapa pásma; uprostřed deník, pod ním vedle sebe přijatý text a QTC; vpravo Check nahoře a karty dole (ve VKV závodech s mapou: velká mapa vpravo nahoře, Check a Punti v kartách pod ní) |
 
-Ve VKV závodech je mapa volitelná: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Nastavení › Mapa ve VKV závodech: ano/ne — změnit) (výchozí ano).
+Ve VKV závodech je mapa volitelná: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Zobrazení › Mapa ve VKV závodech: ano/ne — změnit) (výchozí ano).
 
 Mezi sloupci je dělicí čára, kterou tažením myší sloupce rozšíříte nebo zúžíte (band map, deník, check, body/mapa); zvolené šířky zůstanou, pro každé rozložení.
 
@@ -148,11 +151,11 @@ Panel **Testo ricevuto** (Přijatý text) se zobrazí jen v digitálních druzí
 
 **Pruh skóre.** Pod pruhem transceiveru, velkým písmem: spojení, body, násobiče (pokud je závod má), QTC a rate. V pruhu transceiveru vedle stavu transceiveru: ve VKV závodech **ODX** (značka a km), se skóre vpravo v pruhu; na KV **skóre**. V deníku poslední sloupec ukazuje nové násobiče a v závodech s bonusy (IAC: nový čtverec) bonus získaný tímto spojením (např. «bonus +500 JN61»).
 
-**Řádky deníku.** Klepnutí pravým tlačítkem na řádek logu otevře okno pro úpravu toho QSO (OK uloží, Zrušit ponechá beze změny; skóre se v každém případě přepočítá od začátku). Klepnutí pravým tlačítkem na prázdnou část logu otevře nabídku, kolik řádků zobrazit (vše, posledních 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Nastavení › Řádky deníku: … — změnit) postupně přepíná: všechny, posledních 5, 10, 15, 20. S číslem zabere deník výšku těchto řádků a zbytek místa připadne přijatému textu a vodopádu.
+**Řádky deníku.** Klepnutí pravým tlačítkem na řádek logu otevře okno pro úpravu toho QSO (OK uloží, Zrušit ponechá beze změny; skóre se v každém případě přepočítá od začátku). Klepnutí pravým tlačítkem na prázdnou část logu otevře nabídku, kolik řádků zobrazit (vše, posledních 5, 10, 15, 20). **Visualizza › Righe del log: … — cambia** (Zobrazení › Řádky deníku: … — změnit) postupně přepíná: všechny, posledních 5, 10, 15, 20. S číslem zabere deník výšku těchto řádků a zbytek místa připadne přijatému textu a vodopádu.
 
 ### Vlastní rozvržení do oblastí
 
-V **Impostazioni › Disposizione pannelli…** (Nastavení › Rozvržení panelů…) zaškrtněte **Personalizzata** (Vlastní) a pro každý panel zvolte oblast:
+V **Visualizza › Disposizione pannelli…** (Zobrazení › Rozvržení panelů…) zaškrtněte **Personalizzata** (Vlastní) a pro každý panel zvolte oblast:
 
 | Oblast | Umístění |
 |---|---|
@@ -179,7 +182,7 @@ Více panelů ve stejné oblasti se stane kartami. Prázdná oblast zmizí; bez 
 
 ### Písma a velikost
 
-**Impostazioni › Caratteri e dimensione…** (Nastavení › Písma a velikost…):
+**Visualizza › Caratteri e dimensione…** (Zobrazení › Písma a velikost…):
 
 | Pole | Co dělá |
 |---|---|
@@ -192,7 +195,7 @@ Písmo rozhraní platí plně od příštího spuštění; velikost a neproporci
 
 **Podle částí okna.** Pod obecnými poli je tabulka s jedním řádkem pro každou část okna: Deník, Bandmap a cluster, Check partial, Přijatý text (RTTY/CW), Body, QTC, Mapa a Řádek zadávání (značka, pole soutěžního kódu a informační řádky pod nimi; klávesy F1–F12 ne). U každé zvolte **písmo** («come il resto» (jako zbytek) = obecné) a **velikost** v bodech, vztaženou k hlavnímu textu části (například značky v check partial nebo pole značky); «auto» = výchozí velikost, uvedená v závorce. Zbytek části (titulky, záhlaví, pole) se úměrně zvětší nebo zmenší, včetně značek kreslených v bandmap a popisků mapy. Náhled ukazuje volbu; **Ripristina** (Obnovit) vrátí řádek na «come il resto / auto», **Ripristina tutte le sezioni** (Obnovit všechny části) vrátí všechny. Volby platí hned po OK, bez restartu, a přičítají se k obecné Velikosti (%).
 
-**Tema chiaro / scuro** (Světlý / tmavý motiv, nabídka Impostazioni) ihned změní barvy; výchozí motiv je tmavý.
+**Tema** (nabídka Visualizza › Tema (Zobrazení › Motiv)) vybírá jeden ze šesti motivů NBMODES-IC8TEM: **Chiaro** (Světlý), **Notte** (Noc), **Nero** (Černý), **Pastello azzurro** (Pastelově modrý), **Malva** (Slézový) a **Scia meteorica** (Meteorická stopa) (Notte, Nero a Scia meteorica jsou tmavé). Tečka označuje použitý motiv; změna platí ihned, bez restartu, i pro band map, mapy a dialogová okna, a zůstává uložena. Výchozí motiv je Notte; kdo používal starý tmavý motiv, najde Notte, kdo světlý, najde Chiaro.
 
 ### Panely
 
@@ -200,7 +203,7 @@ Písmo rozhraní platí plně od příštího spuštění; velikost a neproporci
 
 **Check partial.** Čtyři skupiny: značky z MASTER.SCP/Master.dta, které obsahují to, co píšete (shodná barevně), **N+1** (značky lišící se jedním znakem, seřazené podle typické chyby daného druhu provozu), **Nel log** (v deníku: poslední spojení s podobnými značkami; šedě ta na aktuálním pásmu), **Call history / locatore** (call history / lokátor). Klepnutí na značku: přesune se do pole značky.
 
-**Násobiče podle pásma a druhu provozu** (**Modifica › Moltiplicatori per banda e per modo…** (Úpravy › Násobiče podle pásma a druhu provozu…) nebo **Ctrl+M**): okno s tabulkou pro každý typ násobiče (země, zóna, IOTA, provincie…); u každé navázané hodnoty zaškrtnutí ve sloupcích pásem a druhů provozu (CW, SSB, DIG), kde jste ji už navázali, a dole součty. Aktualizuje se samo při každém spojení; pole **Cerca** (Hledat) filtruje (např. DL, 14, EU-031).
+**Násobiče podle pásma a druhu provozu** (**Visualizza › Moltiplicatori per banda e per modo…** (Zobrazení › Násobiče podle pásma a druhu provozu…) nebo **Ctrl+M**): okno s tabulkou pro každý typ násobiče (země, zóna, IOTA, provincie…); u každé navázané hodnoty zaškrtnutí ve sloupcích pásem a druhů provozu (CW, SSB, DIG), kde jste ji už navázali, a dole součty. Aktualizuje se samo při každém spojení; pole **Cerca** (Hledat) filtruje (např. DL, 14, EU-031). Pod každou tabulkou je souhrn: kolik jste jich navázali z kolika možných a seznam chybějících, pokud je množina známá (provincie, státy USA, sekce a ostatní seznamy závodu; zóny CQ 1–40 a ITU 1–90); u IOTA s načteným oficiálním seznamem počet podle kontinentů (EU, AF, AS, NA, OC, SA, AN). V mapě volba **Isole IOTA** (ostrovy IOTA) zobrazí navázané skupiny oranžově nad všemi skupinami seznamu.
 
 **Punteggio (bodování).** Tabulka po pásmech se spojeními, body a sloupcem pro každý typ násobiče, pak součty, skóre, vzorec, (od 50 MHz výše) sloupce **Media pt** (Průměr b.) (body na spojení, podle výpočtu v propozicích) a **Media km** (Průměr km) (skutečný průměr vzdálenosti, bez násobičů a bonusových bodů), duplicitní spojení, rate z posledních 10 a 100 spojení a doba trvání.
 
@@ -230,7 +233,7 @@ Při otevření závodu:
 
 ### Soubor deníku
 
-Deník `.yalog` je textový soubor, do kterého se pouze připisuje: každé zadání, úprava, smazání a QTC je řádek okamžitě zapsaný na disk. Pokud se počítač vypne, ztratí se nejvýše rozpracované spojení; řádek zůstavší napůl po havárii se při opětovném čtení přeskočí. **Impostazioni › Apri cartella dei log** (Nastavení › Otevřít složku deníků) otevře složku.
+Deník `.yalog` je textový soubor, do kterého se pouze připisuje: každé zadání, úprava, smazání a QTC je řádek okamžitě zapsaný na disk. Pokud se počítač vypne, ztratí se nejvýše rozpracované spojení; řádek zůstavší napůl po havárii se při opětovném čtení přeskočí. **File › Apri cartella dei log** (Soubor › Otevřít složku deníků) otevře složku.
 
 ### Údaje a kategorie tohoto závodu
 
@@ -317,7 +320,18 @@ Dále jsou tu **měkká upozornění**, nejčastější chyby při vyhodnocován
 - pořadové číslo mnohem vyšší než přijatá za poslední dvě hodiny (je potřeba alespoň 10 spojení);
 - na VKV vzdálenost přes 1500 km.
 
+- IOTA: reference, která v seznamu neexistuje, patří k jiné zemi DXCC než značka, nebo se liší od té, která je pro tu značku známá (z deníku, z call history, ze spotu clusteru nebo ze země).
+
 Při prvním Enter se zobrazí upozornění (žlutě, s «Invio di nuovo per registrare» — znovu Enter pro uložení); při druhém Enter se spojení uloží.
+
+### IOTA: skupina a násobič v druhém druhu provozu
+
+V závodech s polem IOTA (RSGB IOTA):
+
+- když pole obsahuje referenci, v prvním řádku pod poli se zobrazí **reference · název skupiny** (např. «EU-017 · Eolie (Aeolian) Islands»); seznam IOTA musí být ve složce `dati` (kapitola 2);
+- po zadání značky se prázdné pole IOTA samo vyplní očekávanou referencí: nejprve z deníku závodu, pak z call history, pak z posledního spotu clusteru s referencí v komentáři, nakonec ze země DXCC, pokud odpovídá jediné skupině IOTA (např. G = EU-005). Pokud ji opravíte, zůstane vaše;
+- žlutě upozornění: neexistující reference, reference jiné země DXCC, reference odlišná od očekávané;
+- v závodech, kde se stejný násobič počítá podle pásma **i podle druhu provozu** (IOTA: CW a SSB), pokud je reference navázaná v jednom druhu provozu a ve druhém ne, zobrazí se například «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 navázána v CW na 20 m, chybí v SSB): je čas požádat o QSY na fone, nebo si to zapamatovat, až stanice přejde na SSB.
 
 ### Příkazy v poli značky
 
@@ -337,7 +351,7 @@ Skóre se samo přepočítá při každém spojení, úpravě nebo smazání. Du
 
 | Akce | Jak |
 |---|---|
-| Upravit spojení | dvojklik na řádek, nebo **Modifica › Modifica QSO selezionato** (Úpravy › Upravit vybrané spojení) |
+| Upravit spojení | dvojklik na řádek, nebo **Modifica › Modifica QSO selezionato (o l'ultimo)** (Úpravy › Upravit vybrané spojení (nebo poslední)) |
 | Smazat spojení | Delete na řádku, nebo **Modifica › Cancella QSO selezionato** (Úpravy › Smazat vybrané spojení) |
 | Vrátit poslední změnu | **Ctrl+Shift+Z**, nebo **Modifica › Annulla ultima modifica al log** (Úpravy › Vrátit poslední změnu deníku) |
 | Vymazat řádek zadávání | **Alt+W** |
@@ -402,7 +416,7 @@ V sekci RTTY okna maker je **A capo automatico — A capo prima e dopo ogni macr
 
 ### Import maker z N1MM
 
-**File › Importa macro N1MM (.mc)…** (Soubor › Importovat makra N1MM (.mc)…) načte jeden nebo více souborů `.mc`. Použijí se klávesy F1–F12 první sekce (RUN); následující makra S&P se nenačítají. Skupina se určí takto: soubor s WAV nebo se «SSB» v názvu → hlasové zprávy; «Digi» nebo «RTTY» v názvu, nebo `{TX}` v textu → RTTY; jinak CW. Proměnné N1MM se převedou (`{SENTRST}` → 599, `#` → `{NR}`); ty, které YA-CONTEST nezná, se odstraní.
+**File › Importa › Macro N1MM (.mc)…** (Soubor › Importovat › Makra N1MM (.mc)…) načte jeden nebo více souborů `.mc`. Použijí se klávesy F1–F12 první sekce (RUN); následující makra S&P se nenačítají. Skupina se určí takto: soubor s WAV nebo se «SSB» v názvu → hlasové zprávy; «Digi» nebo «RTTY» v názvu, nebo `{TX}` v textu → RTTY; jinak CW. Proměnné N1MM se převedou (`{SENTRST}` → 599, `#` → `{NR}`); ty, které YA-CONTEST nezná, se odstraní.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Se zapnutým **Decodificatore CW** (Dekodér CW; výchozí zapnuto) v druhu prov
 Rozbalovací nabídka v záhlaví panelu volí viditelné sekundy: 3, 5, 8, 10, 15, 20 s (výchozí 10); volba zůstane uložená.
 
 Dekódovaný text nezobrazuje časy; s časy UTC se zapisuje do souboru `log/decodifica_AAAAMMGG.txt`.
+
+**Značky z dekodéru.** Program čte dekódovaný text a vyčte z něj značku, i když přijde «slepená», jak se u skutečných signálů stává: v «CQCQW3RJ W3R J W3RJ» oddělí CQ přilepené na začátku, spojí rozdělené kousky («W3R J» → W3RJ) a ponechá tvar opakovaný nejčastěji. Značka platí, pokud přišla dvakrát nebo po CQ, TEST, DE či QRZ; MASTER.SCP, call history a deník ji potvrzují (značka, kterou databáze neznají, musí být opakovaná i po CQ). Když ji program rozpozná, značka v přijatém textu **zezelená** (klepnutí na «CQCQW3RJ» vloží W3RJ do pole), pod polem a nahoře v check partial se zobrazí **«Dal decodificatore: W3RJ (CQ)»** (Z dekodéru) (klepnutí = do pole) a v band map vznikne spot **SKM** na jejím kmitočtu. V **S&P**, je-li pole značky prázdné, značka se tam vloží sama (zaškrtávací pole **Nominativo dal decodificatore** (Značka z dekodéru), ve výchozím stavu zapnuté; nikdy pro duplicitní); v **RUN** se pole nemění: stačí klepnutí. Po QSY o více než 150 Hz se začíná znovu.
+
+**Zvukový skimmer (propustné pásmo přijímače).** Při zapnutém zaškrtávacím poli (výchozí) jde stejný zvuk z transceiveru také do skimmeru, který dekóduje **současně všechna CW uvnitř filtru** (tón od 200 do 3200 Hz, až 8 signálů, nejsilnější první, vzdálené i jen 70 Hz), nejen to na pitchi. Značky, které volají **CQ nebo TEST** (např. «CQ IZ0JNY», «TEST IZ0JNY») nebo se opakují, jdou do band map jako spoty **SKM** (světle modrý kosočtverec, «SKM nn wpm») na skutečném kmitočtu: dial + (tón − pitch), obráceně v CW-R. Abyste jich viděli víc, pomůže široký filtr (2,4–3 kHz); během vysílání skimmer neposlouchá a po každém QSY začíná znovu. Stavový řádek panelu ukazuje, kolik kanálů je otevřeno a kolik spotů dal. Čisté signály zvládá dobře zhruba od 5 dB nad šumem v 500 Hz (asi 10 dB v jeho kanálu 31 Hz), i při 38 WPM; při QRM, silném QSB nebo nepravidelném ručním klíčování může znaky ztratit nebo splést, proto platí jen to, co se opakuje nebo následuje po CQ/TEST.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Stejně jako v NBMODES-IC8TEM může přijímač SDRplay (RSP1A, RSPdx, RSPduo�
 
 > ℹ Poznámka: Diversity pracuje se zvukem transceiveru ze zvukové karty. U síťových transceiverů (zvuk po LAN) lze použít samotné SDR.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Nastavení › Panadapter SDRplay…) otevře samostatné okno (lze ho přesunout na jinou obrazovku) se spektrem (nahoře) a vodopádem (dole) celého pásma přijímaného SDR (výchozí 192 kHz), i mimo CW: pokud SDR ještě neběží, zapne se kvůli panadapteru.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Zobrazení › Panadapter (SDRplay / IC-7610)…) otevře samostatné okno (lze ho přesunout na jinou obrazovku) se spektrem (nahoře) a vodopádem (dole) celého pásma přijímaného SDR (výchozí 192 kHz), i mimo CW: pokud SDR ještě neběží, zapne se kvůli panadapteru.
 
 - stupnice nahoře je ve skutečném kmitočtu, i s transvertory (transceiveru nebo SDR);
 - **oranžová čára** je kmitočet transceiveru; pod myší ukazuje přerušovaná čára kmitočet daného bodu;
@@ -666,7 +684,7 @@ Stejně jako v NBMODES-IC8TEM může přijímač SDRplay (RSP1A, RSPdx, RSPduo�
 
 **VKV závody: chat ON4KST a cluster.** S otevřeným modulem **YA-CONTEST-VHF** připojeným k chatu ON4KST dorazí zprávy obsahující kmitočet v pásmu závodu («QRV 144.300», «cq 144,050 cw», «144300», i zkratka «.370», platná v aktuálním pásmu) do panadapteru: stanice se ve spektru objeví s **fialovým** popiskem a rámečkem. Ve VKV závodech (pásma od 50 MHz výše) je vpravo **sloupec** se zprávami ON4KST s kmitočtem (označené KST) a spoty clusteru z pásma, nejnovější nahoře; klik na řádek = QSY a značka do pole. Pole **Elenco** (Seznam) ho zobrazí nebo skryje.
 
-**Rychlost, průměrování a barvy.** V liště panadapteru a v **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Nastavení › Transceiver, klíčovač a zvuk… › Panadapter SDRplay):
+**Rychlost, průměrování a barvy.** V liště panadapteru a v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavení › Transceiver, klíčovač a zvuk… › Panadapter):
 
 - **righe/s** (řádky/s): rychlost vodopádu (2 až 40 řádků za sekundu);
 - **media** (průměr): průměrování spektra přes zhruba N řádků (1 = žádné): klidnější čára lépe ukáže slabé signály;
@@ -675,9 +693,43 @@ Stejně jako v NBMODES-IC8TEM může přijímač SDRplay (RSP1A, RSPdx, RSPduo�
 
 Po otevření se vodopád plní shora: dole je nejnižší barva palety, dokud historie nedojde až dolů.
 
-**CW skimmer (VKV závody).** Ve VKV závodech, dokud SDR přijímá (otevřený panadapter nebo příjem CW z SDR), YA-CONTEST sám dekóduje CW v celém přijímaném pásmu: najde úzké nosné nad šumem (nejsilnější první, ve výchozím stavu až 12 najednou), každou dekóduje klasickým dekodérem a získá z nich značky. Značka se do band map dostane jen tehdy, byla-li přijata dvakrát, nebo jednou po CQ, TEST nebo DE, pokud ji MASTER.SCP zná; lokátor vyslaný hned potom se přidá vedle (SKM JN45). Spoty skimmeru mají před značkou **světle modrý kosočtverec** a vpravo «SKM» s rychlostí; v panadapteru má popisek čárkovaný rámeček a v bočním sloupci zkratku SKM. Kmitočet je skutečný kmitočet nosné (s transvertory). Značky končící na **/B** jsou **majáky**, stejně jako všechna dekódování v segmentech majáků (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **jantarově**, kurzívou, s nápisem «beacon»; nejsou nové ani násobiče, Ctrl+Nahoru/Dolů je přeskočí a klik jen naladí transceiver k poslechu, bez značky v poli. Pole **Skimmer** v liště panadapteru ho zapne nebo vypne (vedle: otevřené kanály a nalezené značky); v **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Nastavení › Transceiver, klíčovač a zvuk… › Panadapter SDRplay) je také počet **kanálů** a **minimální SNR** (výchozí 10 dB, měřeno v kanálu o šířce asi 100 Hz). Dekódování dobře zvládá signály zhruba od 6 dB nad šumem v 500 Hz; pod tím, nebo při silném QSB a nepravidelném ručním klíčování, může znaky ztratit nebo splést: značka s «?» v band map je možná chybná (není v MASTER.SCP, ale podobná ano).
+**CW skimmer (VKV závody; s IC-7610 i na KV).** Ve VKV závodech, dokud SDR přijímá (otevřený panadapter nebo příjem CW z SDR), YA-CONTEST sám dekóduje CW v celém přijímaném pásmu: najde úzké nosné nad šumem (nejsilnější první, ve výchozím stavu až 12 najednou), každou dekóduje klasickým dekodérem a získá z nich značky. Značka se do band map dostane jen tehdy, byla-li přijata dvakrát, nebo jednou po CQ, TEST nebo DE, pokud ji MASTER.SCP zná; lokátor vyslaný hned potom se přidá vedle (SKM JN45). Spoty skimmeru mají před značkou **světle modrý kosočtverec** a vpravo «SKM» s rychlostí; v panadapteru má popisek čárkovaný rámeček a v bočním sloupci zkratku SKM. Kmitočet je skutečný kmitočet nosné (s transvertory). Značky končící na **/B** jsou **majáky**, stejně jako všechna dekódování v segmentech majáků (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **jantarově**, kurzívou, s nápisem «beacon»; nejsou nové ani násobiče, Ctrl+Nahoru/Dolů je přeskočí a klik jen naladí transceiver k poslechu, bez značky v poli. Pole **Skimmer** v liště panadapteru ho zapne nebo vypne (vedle: otevřené kanály a nalezené značky); v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavení › Transceiver, klíčovač a zvuk… › Panadapter) je také počet **kanálů** a **minimální SNR** (výchozí 10 dB, měřeno v kanálu o šířce asi 100 Hz). Dekódování dobře zvládá signály zhruba od 6 dB nad šumem v 500 Hz; pod tím, nebo při silném QSB a nepravidelném ručním klíčování, může znaky ztratit nebo splést: značka s «?» v band map je možná chybná (není v MASTER.SCP, ale podobná ano).
 
 Po zavření okna se SDR vypne, pokud není potřeba pro CW.
+
+### IC-7610: I/Q z portu USB 3 pro panadapter a skimmer
+
+IC-7610 má vzadu zásuvku **USB 3**, která posílá I/Q přijímače: 1,92 milionu vzorků za sekundu, tedy asi **±960 kHz** kolem kmitočtu transceiveru. YA-CONTEST ji může místo SDRplay použít jako zdroj pro **panadapter** a **CW skimmer**: stejné spektrum, vodopád, štítky spotů, klepnutí = QSY, pravé tlačítko = split, zoom. Na KV je vidět téměř celé pásmo; na VKV, s transceiverem na mezifrekvenci transvertoru, ukazuje stupnice skutečné kmitočty (144 MHz, ne 28 MHz) díky transvertoru transceiveru (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Nastavení › Transceiver, klíčovač a zvuk… › Transvertor › Na transceiveru)). CW skimmer s IC-7610 pracuje i na KV, je-li zaškrtnuto pole **Skimmer**, v rozsahu asi ±200 kHz kolem kmitočtu transceiveru (I/Q pro skimmer se snižuje na 480 kS/s, aby nezatěžovalo PC); ve VKV závodech funguje jako se SDRplay. Kanál CW v diversity zůstává jen pro SDRplay.
+
+**Co je potřeba.**
+
+- **Ovladač D3XX od FTDI** (zásuvka USB 3 na IC-7610 je čip FTDI FT60x, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Instaluje ho uživatel z webu FTDI (stránka «D3XX drivers»): ve Windows FTD3XX.dll, v Linuxu libftd3xx.so, v macOS libftd3xx.dylib. **Není součástí YA-CONTEST** a program ho načte, jen když je k dispozici; bez něj panadapter IC-7610 hlásí, že chybí, a zbytek programu funguje jako vždy. Icom ovladač distribuuje také ve svém balíčku I/Q pro HDSDR (nutno ověřit s nainstalovanou verzí).
+- **Dobrý kabel USB 3** připojený **přímo** k PC, bez rozbočovače. Pokud zařízení po čase zmizí, kabel znovu připojte nebo transceiver vypněte a zapněte.
+- CAT transceiveru připojený jako obvykle (USB 2, LAN nebo COM): střed spektra je kmitočet přečtený přes CAT.
+- Žádný jiný program (HDSDR apod.) nesmí mít port I/Q ve stejnou dobu otevřený.
+
+**Nastavení** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavení › Transceiver, klíčovač a zvuk… › Panadapter)):
+
+- **Sorgente I/Q** (zdroj I/Q): SDRplay nebo **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: knihovna D3XX): prázdné = hledat knihovnu ve standardních cestách; jinak soubor (např. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) nebo složka, která ji obsahuje. Vedle je uvedeno, zda byla knihovna nalezena;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: posun středu (Hz)) a **IC-7610: spettro invertito** (IC-7610: převrácené spektrum): viz níže.
+
+Při otevření panadapteru YA-CONTEST otevře zásuvku USB 3, zapne výstup I/Q transceiveru (příkaz CI-V 1A 0B 01) a při zavření ho vždy vypne (1A 0B 00), i při ukončení programu. Pokud transceiver chybí nebo se kabel odpojí, panadapter to vypíše a sám to zkouší znovu každé 3 sekundy. Když transceiver změní kmitočet, střed spektra ho následuje a vodopád se posune do strany, místo aby začínal znovu.
+
+**K ověření při první zkoušce s transceiverem.** Dvě věci se bez IC-7610 nedaly vyzkoušet:
+
+1. **Kde je střed.** YA-CONTEST považuje za střed I/Q kmitočet transceiveru přečtený přes CAT (VFO MAIN). Nalaďte známý signál (majáček, nosnou kalibrátoru, stanici CW naladěnou na nulový zázněj) a podívejte se, zda oranžová čára transceiveru padne na signál. Pokud se signál jeví posunutý o pevnou hodnotu, zapište rozdíl do **spostamento del centro (Hz)** (posun středu (Hz)) (kladný, je-li střed I/Q nad kmitočtem transceiveru). Zkontrolujte také, zda I/Q sleduje přijímač MAIN nebo SUB a kmitočet zobrazený transceiverem (například v CW nebo s RIT); pokud sleduje SUB, držte pracovní kmitočet na MAIN.
+2. **Převrácené spektrum.** Zvyšte kmitočet transceiveru o několik kHz: signály ve spektru se musí posunout doleva. Nebo nastavte transceiver několik kHz pod známý signál: musí se objevit vpravo od oranžové čáry. Pokud je to obráceně, zaškrtněte **spettro invertito** (převrácené spektrum).
+
+**Linux: oprávnění k zařízení USB.** Bez oprávnění se IC-7610 zobrazí, ale neotevře se (panadapter to oznámí). Jako správce vytvořte soubor `/etc/udev/rules.d/60-ic7610.rules` s řádkem, který dává přístup skupině vašeho uživatele, ne všem (žádné `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Pak `sudo udevadm control --reload-rules && sudo udevadm trigger`, zkontrolujte, že jste ve skupině (`groups`; pokud ne: `sudo usermod -aG plugdev $USER` a nové přihlášení), a kabel znovu připojte. Místo `plugdev` můžete použít vlastní skupinu, do které patří jen váš uživatel.
+
+> ℹ Poznámka: Protokol zásuvky USB 3 (příkazy CI-V na rouře 0x02, odpovědi na 0x82, 16bitové I/Q na 0x84) je ten, který zdokumentoval ic7610ftdi od Christopha Berga DF7CB (licence MIT). S YA_FAKE_IC7610=1 v prostředí používá panadapter IC-7610 simulovaný transceiver, aby šlo rozhraní vyzkoušet bez transceiveru.
 
 ### Transvertor
 
@@ -797,7 +849,9 @@ Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálního
 - **Ctrl+A**: zobrazí nebo skryje mapu pásma (ve velkém rozložení se sloupec zavře a deník se rozšíří);
 - v **Impostazioni › Rete…** (Nastavení › Síť…), oddíl **Band map**: **pořadí** (kmitočty vzestupně nebo sestupně shora dolů) a **volná místa**: je-li políčko zaškrtnuté, části pásma vzdálené od každého spotu nejméně 500 Hz (CW, RTTY, digitální) nebo 3,5 kHz (SSB, AM, FM) se obarví zvolenou barvou (výchozí průhledná zelená, #3338B000); obě hodnoty se mění tamtéž. Počítají se jen z přijatých spotů: místo bez spotů nemusí být na pásmu skutečně volné;
 
-- barvy jako v N1MM: zeleně ti, kdo mají cenu aspoň dvou různých násobičů, červeně ti, kdo mají cenu jednoho, světle modře nové, šedě a přeškrtnutě duplicitní; stav se přepočítá podle deníku při každé změně;
+- barvy jako v N1MM: zeleně ti, kdo mají cenu aspoň dvou různých násobičů, červeně ti, kdo mají cenu jednoho, světle modře nové, šedě a přeškrtnutě duplicitní; stav se přepočítá podle deníku při každé změně, podle pásma a druhu provozu;
+- **komentář spotu se počítá**: program v něm čte hodnoty výměny, které otevřený závod potřebuje, a podle nich určí, zda je spot násobič. Rozpozná reference IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokátory («JN61FW»; se dvěma lokátory ve tvaru «IO91<ES>JN70» platí druhý, lokátor spotované stanice), zóny CQ («Z14», «zone 14», «CQZ 14») a ITU («ITU 28»), kódy seznamů závodu (provincie, státy USA, provincie VE, sekce…), pokud je v komentáři jen jeden nebo je tam klíčové slovo («PROV NA», «STATE IN», «DOK P03»). Běžná slova podobná kódům (IN, OR, ME, NA, TO…) platí jen po klíčovém slově. Co spot řekl, zůstává pro stanici známé, i když později přijde spot bez komentáře (např. z RBN); pokud komentář nic neříká, platí deník, call history, země (IOTA) a známé lokátory;
+- v závodech IOTA je vedle značky přečtená reference; pokud je násobič už navázán v druhu provozu spotu, ale na stejném pásmu chybí v druhém druhu provozu, zobrazí se **→SSB** (nebo **→CW**) a při příchodu spotu krátká zpráva dole («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Platí pro všechny závody, jejichž násobiče se počítají podle druhu provozu;
 - spoty z pásem mimo závod se nepřijímají; spoty druhů provozu mimo závod se nezobrazují (druh provozu je ten uvedený ve spotu, jinak se odvodí z kmitočtu);
 - **klepnutí** na spot: QSY, značka do pole a přepnutí do S&P, jako v N1MM;
 - **Ctrl+↑ / Ctrl+↓**: předchozí nebo další spot na pásmu, duplicitní se přeskočí.
@@ -874,7 +928,7 @@ Vše v **Impostazioni › Rete…** (Nastavení › Síť…); po OK se spojení
 
 S **Invia i QSO a Club Log** (Odesílat spojení do Club Log) jde každé právě uložené spojení na clublog.org v závodě **DXpedition**; s **Anche nei contest** (I v závodech) ve všech závodech. Bez sítě zůstanou spojení ve frontě a odejdou, až se síť vrátí. Je potřeba **E-mail**, **Password** (Heslo; lépe «Application Password» Club Logu), **Nominativo del log** (Značka deníku; prázdné = značka stanice) a **Chiave API** (Klíč API), který Club Log vydá na žádost své podpory.
 
-**Impostazioni › Invia tutto il log a Club Log** (Nastavení › Odeslat celý deník do Club Log) odešle celý deník v jednom souboru: pro první odeslání nebo po dlouhém výpadku sítě.
+**File › Invia tutto il log a Club Log** (Soubor › Odeslat celý deník do Club Log) odešle celý deník v jednom souboru: pro první odeslání nebo po dlouhém výpadku sítě.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ S **Invia i QSO a Club Log** (Odesílat spojení do Club Log) jde každé práv�
 
 ## 14. Exporty a odeslání deníku
 
-Nabídka **File** (Soubor):
+Nabídka **File › Esporta** (Soubor › Export):
 
 | Položka | Soubor |
 |---|---|
-| Esporta Cabrillo… (export Cabrillo) | `NOMINATIVO.log`, Cabrillo 3 s hlavičkou a kategorií závodu, deklarovaným skóre a QTC |
-| Esporta ADIF… (export ADIF) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (export EDI, VKV) | jeden soubor `NOMINATIVO_banda.edi` na pásmo (REG1TEST), ve zvolené složce; druh provozu každého spojení v SSB/CW se odvodí z obou reportů (2 číslice = fone, 3 číslice = CW): 1 SSB, 2 CW, 3 vysíláno SSB a přijato CW, 4 vysíláno CW a přijato SSB. U smíšeného spojení stačí opravit přijatý report |
-| Esporta CSV (Excel)… (export CSV) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 s hlavičkou a kategorií závodu, deklarovaným skóre a QTC |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | jeden soubor `NOMINATIVO_banda.edi` na pásmo (REG1TEST), ve zvolené složce; druh provozu každého spojení v SSB/CW se odvodí z obou reportů (2 číslice = fone, 3 číslice = CW): 1 SSB, 2 CW, 3 vysíláno SSB a přijato CW, 4 vysíláno CW a přijato SSB. U smíšeného spojení stačí opravit přijatý report |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (štítky QSL, CSV pro tisk) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (souhrn skóre) | `NOMINATIVO_CONTEST_riepilogo.txt`: spojení, body a násobiče po pásmech, duplicitní, QTC, ODX, skóre |
 
@@ -904,7 +958,7 @@ Zvláštnosti Cabrillo podle propozic:
 - sloupec vysílače pro WRTC a multi-two;
 - CQ WW RTTY: «DX» pro stanice mimo USA a Kanadu; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa Cabrillo/ADIF…** (Soubor › Importovat Cabrillo/ADIF…) přidá spojení do otevřeného závodu, přičemž přeskočí již existující (stejná značka, pásmo, druh provozu a čas). **File › Importa definizione N1MM (.udc)…** (Soubor › Importovat definici N1MM (.udc)…) přidá závod (uložený v `contest` v profilu): zkontrolujte body a násobiče, UDC je nepopisuje všechny.
+**Import.** **File › Importa › Log Cabrillo o ADIF…** (Soubor › Importovat › Deník Cabrillo nebo ADIF…) přidá spojení do otevřeného závodu, přičemž přeskočí již existující (stejná značka, pásmo, druh provozu a čas). **File › Importa › Definizione di contest N1MM (.udc)…** (Soubor › Importovat › Definice závodu N1MM (.udc)…) přidá závod (uložený v `contest` v profilu): zkontrolujte body a násobiče, UDC je nepopisuje všechny.
 
 Deník se pořadateli odesílá přes jeho web nebo e-mailem, s exportovaným souborem Cabrillo (nebo EDI).
 
@@ -982,6 +1036,10 @@ Po OK se závod znovu otevře a body se přepočítají.
 | Numeri abbreviati (zkrácená čísla) | zapnuto | v přijatém pořadovém čísle N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) (CW filtr transceiveru, Hz) | 500 | šířka filtru transceiveru: dekodér v ní hledá a vodopád ji zobrazuje |
 | Pitch CW (Hz) (výška tónu CW, Hz) | 600 | výška tónu CW při příjmu nastavená na transceiveru |
+| Nominativo dal decodificatore (značka z dekodéru) | zapnuto | v S&P jde rozpoznaná značka sama do prázdného pole; v RUN je jen nabídnuta |
+| Skimmer audio (banda passante del ricevitore) (zvukový skimmer, propustné pásmo přijímače) | zapnuto | dekóduje současně všechna CW uvnitř filtru transceiveru a vkládá je do band map (SKM) |
+| Canali dello skimmer audio (kanály zvukového skimmeru) | 8 | současně dekódované signály (1–16) |
+| SNR minimo dello skimmer audio (dB) (minimální SNR zvukového skimmeru, dB) | 10 | 4–30; nižší = více slabých signálů, ale více chyb |
 
 **Audio** (Zvuk): **Ingresso (dalla radio)** (Vstup, z transceiveru) a **Uscita (verso la radio)** (Výstup, do transceiveru), výchozí jsou výchozí zvukové karty.
 
@@ -1009,18 +1067,15 @@ Význam polí je popsán v kapitolách 11, 12 a 13.
 
 Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků; v sekci RTTY také **A capo automatico**, automatický nový řádek) a **Fonia (SSB)** (Fone, SSB): kapitoly 6 a 9. Okno se otevře i pravým tlačítkem myši na tlačítku F.
 
-### Přímé položky nabídky Impostazioni (Nastavení)
+### Nabídky v kostce
 
-| Položka | Co dělá |
+| Nabídka | Položky |
 |---|---|
-| Invio: … — cambia (Enter: … — změnit) | ESM ↔ styl CT/QARTest |
-| Righe del log: … — cambia (řádky deníku: … — změnit) | všechny, posledních 5, 10, 15, 20 |
-| Tema chiaro / scuro (světlý / tmavý motiv) | změní motiv |
-| Scarica cty.dat e MASTER.SCP aggiornati (stáhnout aktuální cty.dat a MASTER.SCP) | kapitola 2 |
-| Invia tutto il log a Club Log (odeslat celý deník do Club Log) | kapitola 13 |
-| Apri cartella banche dati… (otevřít složku databází) | složka `dati` |
-| Apri cartella messaggi vocali… (otevřít složku hlasových zpráv) | složka `voce` |
-| Apri cartella dei log (otevřít složku deníků) | složka `log` |
+| File (Soubor) | Nový závod, Otevřít deník, Otevřít složku deníků; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, štítky QSL, souhrn skóre); **Importa** (Import: deník Cabrillo nebo ADIF, definice N1MM, makra N1MM); Odeslat celý deník do Club Log; Připravit deníky EDI k odeslání; Kontrola podle pravidel; Konec (Alt+E) |
+| Modifica (Úpravy) | Vrátit poslední změnu deníku (Ctrl+Shift+Z); Upravit vybrané nebo poslední spojení (Ctrl+Shift+S); Smazat vybrané spojení (Del); Poznámka k aktuálnímu spojení (Alt+N) |
+| Visualizza (Zobrazení) | Násobiče podle pásma a druhu provozu (Ctrl+M); Skóre (Alt+S); Band map zobrazit/skrýt (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa ve VKV závodech ano/ne; Řádky deníku (všechny, posledních 5, 10, 15, 20); Rozvržení panelů; Písma a velikost; **Tema** (Motiv: šest motivů NBMODES) |
+| Impostazioni (Nastavení) | Stanice; Údaje a kategorie tohoto závodu; Transceiver, klíčovač a zvuk; Síť; Makra a hlasové zprávy; Enter: ESM ↔ styl CT/QARTest; **Banche dati** (Databáze: stáhnout cty.dat a MASTER.SCP, otevřít složku `dati`, seznam IOTA: stránka ke stažení a složka, znovu načíst databáze); Otevřít složku hlasových zpráv (`voce`) |
+| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Zkontrolovat aktualizace programu, Automatická kontrola ano/ne; diagnostický soubor; O programu a poděkování |
 
 ## 16. Klávesové zkratky
 
@@ -1178,7 +1233,7 @@ Modul VHF je druhý program, **YA-CONTEST-VHF**, určený pro druhou obrazovku p
 - pásmo transceiveru;
 - značku, kterou píšete do pole: je-li v chatu, stane se vybranou stanicí.
 
-Z modulu můžete vybranou značku poslat do YA-CONTEST (**Metti nel campo** (Vložit do pole) nebo dvojklik na uživatele) a natočit k ní rotátor (**Gira il rotore** (Natočit rotátor)).
+Z modulu můžete vybranou značku poslat do YA-CONTEST (**Metti nel campo** (Vložit do pole) nebo dvojklik na uživatele) a natočit k ní rotátor (**Gira il rotore** (Natočit rotátor)); ze skedů také kmitočet a druh provozu (viz **Sked** níže).
 
 ### Chat ON4KST
 
@@ -1189,6 +1244,24 @@ Je potřeba účet na on4kst.org (značka a heslo). Zadejte je v **Impostazioni�
 - **Enter** odešle zprávu; s volbou **Diretto alla stazione scelta** (Přímo vybrané stanici) se z ní stane «/cq ZNAČKA …» jen pro ni.
 
 > ⚠ Upozornění: Modul nikdy nepíše do chatu sám: každá zpráva odchází od vás.
+
+### Sked
+
+Pod uživateli je panel **Sked**. Modul čte zprávy mezi vámi a jinou stanicí (přímé nebo veřejné s vaší značkou) a rozpoznává návrhy skedů s kmitočtem a časem, například «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Rozumí slovům skedů (návrhy, potvrzení, «díky za QSO», odmítnutí, «za 5 minut», «teď») v angličtině, italštině, němčině, francouzštině, nizozemštině/vlámštině, polštině, chorvatštině, srbštině, slovinštině, rumunštině, maďarštině, španělštině, portugalštině, češtině, slovenštině, bulharštině a řečtině (i psaných latinkou). Pro každý sked: čas UTC, značka, lokátor (ze zprávy nebo ze seznamu uživatelů), kmitočet, pásmo, druh provozu a stav.
+
+| Stav | Kdy |
+|---|---|
+| proposto (navržen) | jedna ze dvou stanic navrhla kmitočet a čas |
+| confermato (potvrzen) | přišlo «ok», «cfm», «rr», «va bene»… (i ve stejné zprávě jako návrh) |
+| fatto (hotovo) | spojení s tou stanicí na tom pásmu je v deníku YA-CONTEST, nebo v chatu přišlo «tnx qso» |
+| scaduto (prošlý) | od dohodnutého času uplynulo 15 minut bez spojení |
+
+- Minutu před časem řádek **zoranžoví**, v čase **zfialoví** (na dvě minuty); nad seznamem a v řádku zpráv YA-CONTEST se zobrazí upozornění. Se zaškrtnutým **Suono** (Zvuk) zazní i systémový výstražný zvuk.
+- **Vai** (Jdi) (nebo dvojklik na řádek, nebo Enter): YA-CONTEST přejde na kmitočet skedu (skutečný: o transvertor se postará program), nastaví druh provozu, vloží značku a lokátor do pole a se zapnutým **Gira il rotore** (Natočit rotátor) a nastaveným rotátorem natočí anténu ke stanici. **Shift+klepnutí** na Vai (nebo položka nabídky pravého tlačítka) natočí po dlouhé cestě.
+- **Nuovo…** (Nový…), **Modifica…** (Upravit…) a **Elimina** (Smazat) (nebo klávesa Del) slouží pro skedy domluvené hlasem, telefonem nebo v jiném chatu. Pravým tlačítkem lze také změnit stav.
+- Skedy se ukládají pro každou relaci, do složky `sked` v profilu: při opětovném otevření stejného deníku najdete seznam znovu.
+
+> ℹ Poznámka: Rozpoznávání je opatrné: zpráva bez kmitočtu v pásmech závodu, nebo bez času či slova skedu (sked, QRV, pse, try, ok…), nevytvoří nic. Pokud sked chybí, přidejte ho pomocí **Nuovo…** (Nový…).
 
 ### Aircraft scatter
 

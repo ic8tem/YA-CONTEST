@@ -81,18 +81,18 @@ Im Profilordner:
 2. **File › Nuovo contest…** (Datei › Neuer Contest…): den Contest wählen (Kapitel 4).
 3. **Impostazioni › Radio, keyer e audio…** (Einstellungen › Funkgerät, Keyer und Audio…): Verbindung zum Funkgerät, PTT, CW, RTTY, Audio.
 4. **Impostazioni › Rete…** (Einstellungen › Netzwerk…): Cluster, UDP, Online-Score.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Einstellungen › Aktuelle cty.dat und MASTER.SCP herunterladen).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Einstellungen › Datenbanken › Aktuelle cty.dat und MASTER.SCP herunterladen).
 6. Für Fonie: **Impostazioni › Macro e messaggi vocali…** (Einstellungen › Makros und Sprachnachrichten…).
 
 ### Datenbanken aktualisieren
 
-**Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** lädt `cty.dat` von country-files.com (AD1C) und `MASTER.SCP` von supercheckpartial.com herunter. Die Dateien kommen ins Profil; das Programm liest sie sofort neu ein und öffnet den Contest erneut, sodass Länder und Punkte neu berechnet werden. Eine Meldung in der unteren Leiste zeigt, was aktualisiert wurde.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** lädt `cty.dat` von country-files.com (AD1C) und `MASTER.SCP` von supercheckpartial.com herunter. Die Dateien kommen ins Profil; das Programm liest sie sofort neu ein und öffnet den Contest erneut, sodass Länder und Punkte neu berechnet werden. Eine Meldung in der unteren Leiste zeigt, was aktualisiert wurde.
 
 **Programm-Updates.** Bei jedem Start (nach 15 Sekunden) und danach alle 6 Stunden prüft YA-CONTEST auf GitHub, ob es eine neuere Version gibt (auch Testversionen). Wenn ja, bietet ein Fenster sie an: unter Windows lädt **Scarica e installa** (Herunterladen und installieren) das passende Setup (64 Bit oder Windows 7 32 Bit) herunter und startet es, das Programm schließt sich, Logs und Einstellungen bleiben erhalten; auf anderen Systemen öffnet sich die Release-Seite. **Salta questa versione** (Diese Version überspringen) bietet sie beim Start nicht mehr an. **Aiuto › Controlla aggiornamenti del programma** (Hilfe › Nach Programm-Updates suchen) prüft von Hand; **Aiuto › Controllo automatico degli aggiornamenti** (Hilfe › Automatische Update-Prüfung) schaltet die Prüfung ein oder aus.
 
 **Mitgelieferte Datenbanken.** Das Paket enthält bereits `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-Locatoren) und `vhfdb_eme_ghz.txt` (EME und GHz) im Ordner `data/db` des Programms: Check partial, N+1 und Locatoren funktionieren sofort. Eine gleichnamige Datei im Ordner `dati` des Profils ersetzt die mitgelieferte. Beim ersten Start und danach alle 7 Tage lädt das Programm selbst aktuelle `cty.dat` und `MASTER.SCP` herunter (still; nur wenn es etwas Neues gibt, erscheint eine Meldung). Die VHF-Locatoren des IARU-Robots werden nicht automatisch heruntergeladen, weil die Website das Programmen nicht erlaubt: Die mitgelieferte Kopie bleibt, bis Sie eine neue in den Ordner `dati` legen. Findet Check partial keine Datenbank, erscheint im Bereich ein Hinweis mit der Abhilfe.
 
-**Impostazioni › Apri cartella banche dati…** (Einstellungen › Datenbankordner öffnen…) öffnet den Ordner `dati`. Dorthin können Sie von Hand kopieren:
+**Impostazioni › Banche dati › Apri cartella banche dati…** (Einstellungen › Datenbanken › Datenbankordner öffnen…) öffnet den Ordner `dati`. Dorthin können Sie von Hand kopieren:
 
 | Datei | Verwendung |
 |---|---|
@@ -102,8 +102,11 @@ Im Profilordner:
 | `CALL3*` | Locator der Rufzeichen (UKW) |
 | `*VHF*.csv` | Locator der Rufzeichen (UKW) |
 | `*EME*.txt` | Locator der EME-Stationen |
+| `groups.json`, `dxcc_matches_one_iota.json` | offizielle IOTA-Liste: Gruppenname, Prüfung der Referenz, vorgeschlagene Referenz (siehe unten) |
 
-Die Datenbanken werden beim Start im Hintergrund gelesen.
+Die Datenbanken werden beim Start im Hintergrund gelesen; **Impostazioni › Banche dati › Ricarica le banche dati** (Einstellungen › Datenbanken › Datenbanken neu laden) liest sie ohne Neustart neu ein.
+
+**IOTA-Liste.** Die offiziellen Dateien von iota-world.org sind für den persönlichen, nicht kommerziellen Gebrauch bestimmt; deshalb sind sie nicht im Paket, und das Programm lädt sie nicht selbst herunter. Laden Sie sie selbst von der Seite **Downloads** von iota-world.org herunter (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…** (Einstellungen › Datenbanken › IOTA-Liste: Downloads-Seite von iota-world.org…)): Sie brauchen `groups.json` und `dxcc_matches_one_iota.json`. Legen Sie sie in den Ordner `dati` (**Elenco IOTA: apri la cartella dove metterlo…** (IOTA-Liste: Ordner zum Ablegen öffnen…)) und laden Sie die Datenbanken neu. Fehlen sie, erscheint beim Öffnen eines Contests mit IOTA-Feld einmal der Hinweis mit der Abhilfe; das Programm funktioniert trotzdem, ohne Gruppennamen und ohne Prüfung der Referenzen.
 
 ## 3. Das Hauptfenster
 
@@ -132,7 +135,7 @@ Links: `QSO`, `Punti` (Punkte), `Molt.` (Mult.), `QTC`, `ODX` (UKW), `Rate` übe
 
 ### Automatische Anordnung
 
-Mit **Impostazioni › Disposizione pannelli…** (Einstellungen › Anordnung der Bereiche…) auf «automatica» (automatisch) (Standard) hängt die Anordnung von der Fensterbreite ab, geteilt durch die in Caratteri e dimensione (Schriften und Größe) gewählte Größe:
+Mit **Visualizza › Disposizione pannelli…** (Ansicht › Anordnung der Bereiche…) auf «automatica» (automatisch) (Standard) hängt die Anordnung von der Fensterbreite ab, geteilt durch die in Caratteri e dimensione (Schriften und Größe) gewählte Größe:
 
 | Breite | Anordnung |
 |---|---|
@@ -140,7 +143,7 @@ Mit **Impostazioni › Disposizione pannelli…** (Einstellungen › Anordnung d
 | 1200–1700 px (mittel) | links die Bandmap; Log, fester Check Partial, Registerkarten (Mappa, QTC, Punti) |
 | über 1700 px (breit) | links die Bandmap; in der Mitte das Log mit empfangenem Text und QTC nebeneinander darunter; rechts oben Check und unten Registerkarten (in UKW-Contests mit Karte: große Karte oben rechts, Check und Punti in Registerkarten darunter) |
 
-In UKW-Contests ist die Karte optional: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Einstellungen › Karte in UKW-Contests: ja/nein — ändern) (Standard ja).
+In UKW-Contests ist die Karte optional: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Ansicht › Karte in UKW-Contests: ja/nein — ändern) (Standard ja).
 
 Zwischen den Spalten liegt ein Trenner, den man mit der Maus zieht, um die Spalten (Bandmap, Log, Check, Punkte/Karte) breiter oder schmaler zu machen; die gewählten Breiten bleiben erhalten, für jede Anordnung.
 
@@ -148,11 +151,11 @@ Der Bereich **Testo ricevuto** (Empfangener Text) erscheint nur in den digitalen
 
 **Punkteleiste.** Unter der Funkgeräteleiste, groß: QSOs, Punkte, Multiplikatoren (wenn der Contest welche hat), QTCs und Rate. In der Funkgeräteleiste, neben dem Status des Funkgeräts: in VHF-Contests das **ODX** (Rufzeichen und km), die Punktzahl rechts in der Leiste; auf KW die **Punktzahl**. Im Log zeigt die letzte Spalte die neuen Multiplikatoren und, in Contests mit Bonus (IAC: neues Feld), den mit diesem QSO erzielten Bonus (z. B. «bonus +500 JN61»).
 
-**Logzeilen.** Ein Rechtsklick auf eine Logzeile öffnet das Bearbeitungsfenster dieses QSO (OK speichert, Abbrechen lässt alles wie es war; die Punktzahl wird in jedem Fall neu berechnet). Ein Rechtsklick auf den leeren Teil des Logs öffnet das Menü, in dem man wählt, wie viele Zeilen sichtbar sind (alle, letzte 5, 10, 15, 20). **Impostazioni › Righe del log: … — cambia** (Einstellungen › Logzeilen: … — ändern) schaltet der Reihe nach zwischen alle, letzte 5, 10, 15, 20 um. Mit einer Zahl nimmt das Log die Höhe dieser Zeilen ein, der restliche Platz geht an den empfangenen Text und den Wasserfall.
+**Logzeilen.** Ein Rechtsklick auf eine Logzeile öffnet das Bearbeitungsfenster dieses QSO (OK speichert, Abbrechen lässt alles wie es war; die Punktzahl wird in jedem Fall neu berechnet). Ein Rechtsklick auf den leeren Teil des Logs öffnet das Menü, in dem man wählt, wie viele Zeilen sichtbar sind (alle, letzte 5, 10, 15, 20). **Visualizza › Righe del log: … — cambia** (Ansicht › Logzeilen: … — ändern) schaltet der Reihe nach zwischen alle, letzte 5, 10, 15, 20 um. Mit einer Zahl nimmt das Log die Höhe dieser Zeilen ein, der restliche Platz geht an den empfangenen Text und den Wasserfall.
 
 ### Benutzerdefinierte Zonen-Anordnung
 
-In **Impostazioni › Disposizione pannelli…** **Personalizzata** (Benutzerdefiniert) ankreuzen und für jeden Bereich eine Zone wählen:
+In **Visualizza › Disposizione pannelli…** **Personalizzata** (Benutzerdefiniert) ankreuzen und für jeden Bereich eine Zone wählen:
 
 | Zone | Position |
 |---|---|
@@ -179,7 +182,7 @@ Mehrere Bereiche in derselben Zone werden zu Registerkarten. Eine leere Zone ver
 
 ### Schriften und Größe
 
-**Impostazioni › Caratteri e dimensione…** (Einstellungen › Schriften und Größe…):
+**Visualizza › Caratteri e dimensione…** (Ansicht › Schriften und Größe…):
 
 | Feld | Funktion |
 |---|---|
@@ -192,7 +195,7 @@ Die Oberflächenschrift wirkt vollständig ab dem nächsten Start; Größe und S
 
 **Pro Fensterbereich.** Unter den allgemeinen Feldern steht eine Tabelle mit einer Zeile für jeden Teil des Fensters: Log, Bandmap und Cluster, Check partial, empfangener Text (RTTY/CW), Punkte, QTC, Karte und Eingabezeile (Rufzeichen, Austauschfelder und die Infozeilen darunter; nicht die Tasten F1–F12). Für jeden wählen Sie die **Schriftart** («come il resto» (wie der Rest) = die allgemeine) und die **Größe** in Punkt, bezogen auf den Haupttext des Bereichs (zum Beispiel die Rufzeichen im Check partial oder das Rufzeichenfeld); «auto» = Standardgröße, in Klammern angegeben. Der Rest des Bereichs (Titel, Überschriften, Felder) wächst oder schrumpft im Verhältnis mit, einschließlich der in der Bandmap gezeichneten Rufzeichen und der Beschriftungen der Karte. Die Vorschau zeigt die Auswahl; **Ripristina** (Zurücksetzen) setzt eine Zeile auf «come il resto / auto» zurück, **Ripristina tutte le sezioni** (Alle Bereiche zurücksetzen) setzt alle zurück. Die Auswahl gilt sofort nach OK, ohne Neustart, und kommt zur allgemeinen Größe (%) hinzu.
 
-**Tema chiaro / scuro** (Helles / dunkles Design) (Menü Impostazioni) ändert die Farben sofort; standardmäßig ist das Design dunkel.
+**Tema** (Thema) (Menü Visualizza › Tema (Ansicht › Thema)) wählt eines der sechs Themen von NBMODES-IC8TEM: **Chiaro** (Hell), **Notte** (Nacht), **Nero** (Schwarz), **Pastello azzurro** (Pastellblau), **Malva** (Malve) und **Scia meteorica** (Meteorspur) (Notte, Nero und Scia meteorica sind dunkel). Der Punkt markiert das aktive Thema; der Wechsel gilt sofort, ohne Neustart, auch für Bandmap, Karten und Dialogfenster, und bleibt gespeichert. Standard ist Notte; wer das alte dunkle Thema benutzte, findet Notte, wer das helle benutzte, findet Chiaro.
 
 ### Die Bereiche
 
@@ -200,7 +203,7 @@ Die Oberflächenschrift wirkt vollständig ab dem nächsten Start; Größe und S
 
 **Check partial.** Vier Gruppen: Rufzeichen aus MASTER.SCP/Master.dta, die das Eingegebene enthalten (das identische farbig), **N+1** (Rufzeichen, die sich um ein Zeichen unterscheiden, sortiert nach dem typischen Fehler der Betriebsart), **Nel log** (Im Log) (letzte QSOs mit ähnlichen Rufzeichen; grau die auf dem aktuellen Band), **Call history / locatore** (Call History / Locator). Klick auf ein Rufzeichen: es kommt ins Rufzeichenfeld.
 
-**Multiplikatoren nach Band und Betriebsart** (**Modifica › Moltiplicatori per banda e per modo…** (Bearbeiten › Multiplikatoren nach Band und Betriebsart…) oder **Ctrl+M**): ein Fenster mit einer Tabelle für jeden Multiplikatortyp (Land, Zone, IOTA, Provinz…); für jeden gearbeiteten Wert ein Häkchen in den Spalten der Bänder und Betriebsarten (CW, SSB, DIG), in denen Sie ihn schon gearbeitet haben, unten die Summen. Es aktualisiert sich bei jedem QSO selbst; das Feld **Cerca** (Suchen) filtert (z. B. DL, 14, EU-031).
+**Multiplikatoren nach Band und Betriebsart** (**Visualizza › Moltiplicatori per banda e per modo…** (Ansicht › Multiplikatoren nach Band und Betriebsart…) oder **Ctrl+M**): ein Fenster mit einer Tabelle für jeden Multiplikatortyp (Land, Zone, IOTA, Provinz…); für jeden gearbeiteten Wert ein Häkchen in den Spalten der Bänder und Betriebsarten (CW, SSB, DIG), in denen Sie ihn schon gearbeitet haben, unten die Summen. Es aktualisiert sich bei jedem QSO selbst; das Feld **Cerca** (Suchen) filtert (z. B. DL, 14, EU-031). Unter jeder Tabelle steht eine Übersicht: wie viele Sie von wie vielen möglichen gearbeitet haben und die Liste der fehlenden, wenn die Menge bekannt ist (Provinzen, US-Staaten, Sektionen und die anderen Listen des Contests; CQ-Zonen 1–40 und ITU-Zonen 1–90); beim IOTA, mit geladener offizieller Liste, die Zählung nach Kontinent (EU, AF, AS, NA, OC, SA, AN). In der Karte zeigt die Auswahl **Isole IOTA** (IOTA-Inseln) die gearbeiteten Gruppen in Orange über allen Gruppen der Liste.
 
 **Punteggio (Punktzahl).** Tabelle pro Band mit QSOs, Punkten und einer Spalte für jeden Multiplikatortyp, dann die Summen, die Punktzahl, die Formel, (ab 50 MHz) die Spalten **Media pt** (Mittel Pkt.) (Punkte pro QSO, nach der Berechnung der Ausschreibung) und **Media km** (Mittel km) (echter Mittelwert der Entfernung, ohne Multiplikatoren und Bonuspunkte), die Doppel, die Rate über die letzten 10 und 100 QSOs und die Dauer.
 
@@ -230,7 +233,7 @@ Beim Öffnen eines Contests:
 
 ### Die Logdatei
 
-Das Log `.yalog` ist eine Textdatei, an die nur angehängt wird: Jede Eingabe, Änderung, Löschung und jedes QTC ist eine Zeile, die sofort auf die Festplatte geschrieben wird. Geht der PC aus, geht höchstens das laufende QSO verloren; eine nach einem Absturz halb geschriebene Zeile wird beim erneuten Einlesen übersprungen. **Impostazioni › Apri cartella dei log** (Einstellungen › Logordner öffnen) öffnet den Ordner.
+Das Log `.yalog` ist eine Textdatei, an die nur angehängt wird: Jede Eingabe, Änderung, Löschung und jedes QTC ist eine Zeile, die sofort auf die Festplatte geschrieben wird. Geht der PC aus, geht höchstens das laufende QSO verloren; eine nach einem Absturz halb geschriebene Zeile wird beim erneuten Einlesen übersprungen. **File › Apri cartella dei log** (Datei › Logordner öffnen) öffnet den Ordner.
 
 ### Daten und Kategorie dieses Contests
 
@@ -317,7 +320,18 @@ Dann gibt es die **weichen Warnungen**, die häufigsten Fehler bei der Logprüfu
 - laufende Nummer viel höher als die in den letzten zwei Stunden empfangenen (mindestens 10 QSOs nötig);
 - auf UKW Entfernung über 1500 km.
 
+- IOTA: Referenz, die es in der Liste nicht gibt, die zu einem anderen DXCC-Gebiet als das Rufzeichen gehört oder die von der für dieses Rufzeichen bekannten abweicht (aus dem Log, der Call History, einem Cluster-Spot oder dem Land).
+
 Beim ersten Enter erscheint die Warnung (gelb, mit «Invio di nuovo per registrare» (Erneut Enter zum Loggen)); beim zweiten Enter wird das QSO geloggt.
+
+### IOTA: Gruppe und Multiplikator in der anderen Betriebsart
+
+In Contests mit IOTA-Feld (RSGB IOTA):
+
+- wenn das Feld eine Referenz enthält, erscheint in der ersten Zeile unter den Feldern **Referenz · Gruppenname** (z. B. «EU-017 · Eolie (Aeolian) Islands»); dazu muss die IOTA-Liste im Ordner `dati` liegen (Kapitel 2);
+- nach Eingabe des Rufzeichens füllt sich das leere IOTA-Feld selbst mit der erwarteten Referenz: zuerst die aus dem Contest-Log, dann die Call History, dann der letzte Cluster-Spot mit der Referenz im Kommentar, zuletzt das DXCC-Gebiet, wenn es genau einer IOTA-Gruppe entspricht (z. B. G = EU-005). Wenn Sie sie korrigieren, bleibt Ihre;
+- gelb die Warnungen: Referenz existiert nicht, gehört zu einem anderen DXCC-Gebiet, weicht von der erwarteten ab;
+- in Contests, in denen derselbe Multiplikator nach Band **und nach Betriebsart** zählt (IOTA: CW und SSB), erscheint, wenn die Referenz in einer Betriebsart gearbeitet ist und in der anderen nicht, zum Beispiel «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 in CW auf 20 m gearbeitet, fehlt in SSB): der Moment, um um einen QSY in Fonie zu bitten oder daran zu denken, wenn die Station auf SSB wechselt.
 
 ### Befehle im Rufzeichenfeld
 
@@ -337,7 +351,7 @@ Die Punktzahl wird bei jedem QSO, jeder Änderung oder Löschung automatisch neu
 
 | Aktion | Wie |
 |---|---|
-| Ein QSO ändern | Doppelklick auf die Zeile oder **Modifica › Modifica QSO selezionato** (Bearbeiten › Ausgewähltes QSO bearbeiten) |
+| Ein QSO ändern | Doppelklick auf die Zeile oder **Modifica › Modifica QSO selezionato (o l'ultimo)** (Bearbeiten › Ausgewähltes QSO bearbeiten (oder das letzte)) |
 | Ein QSO löschen | Entf auf der Zeile oder **Modifica › Cancella QSO selezionato** (Bearbeiten › Ausgewähltes QSO löschen) |
 | Die letzte Änderung rückgängig machen | **Ctrl+Shift+Z** oder **Modifica › Annulla ultima modifica al log** (Bearbeiten › Letzte Änderung am Log rückgängig) |
 | Die Eingabezeile löschen | **Alt+W** |
@@ -402,7 +416,7 @@ Im RTTY-Abschnitt des Makrofensters gibt es **A capo automatico — A capo prima
 
 ### N1MM-Makros importieren
 
-**File › Importa macro N1MM (.mc)…** (Datei › N1MM-Makros importieren (.mc)…) liest eine oder mehrere `.mc`-Dateien. Verwendet werden die Tasten F1–F12 des ersten Abschnitts (RUN); die folgenden S&P-Makros werden nicht gelesen. Die Gruppe wird so bestimmt: Dateien mit WAV oder «SSB» im Namen → Sprachnachrichten; «Digi» oder «RTTY» im Namen oder `{TX}` im Text → RTTY; sonst CW. Die N1MM-Variablen werden umgewandelt (`{SENTRST}` → 599, `#` → `{NR}`); solche, die YA-CONTEST nicht kennt, werden entfernt.
+**File › Importa › Macro N1MM (.mc)…** (Datei › Importieren › N1MM-Makros (.mc)…) liest eine oder mehrere `.mc`-Dateien. Verwendet werden die Tasten F1–F12 des ersten Abschnitts (RUN); die folgenden S&P-Makros werden nicht gelesen. Die Gruppe wird so bestimmt: Dateien mit WAV oder «SSB» im Namen → Sprachnachrichten; «Digi» oder «RTTY» im Namen oder `{TX}` im Text → RTTY; sonst CW. Die N1MM-Variablen werden umgewandelt (`{SENTRST}` → 599, `#` → `{NR}`); solche, die YA-CONTEST nicht kennt, werden entfernt.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Mit eingeschaltetem **Decodificatore CW** (CW-Decoder) (Standard) zeigt der Bere
 Das Auswahlmenü im Titel des Bereichs wählt die sichtbaren Sekunden: 3, 5, 8, 10, 15, 20 s (Standard 10); die Auswahl bleibt erhalten.
 
 Der dekodierte Text zeigt keine Uhrzeiten; mit UTC-Zeiten wird er in die Datei `log/decodifica_AAAAMMGG.txt` geschrieben.
+
+**Rufzeichen aus dem Decoder.** Das Programm liest den decodierten Text und gewinnt das Rufzeichen auch dann, wenn es «verklebt» ankommt, wie bei echten Signalen: in «CQCQW3RJ W3R J W3RJ» trennt es das vorn angeklebte CQ ab, fügt zerbrochene Teile zusammen («W3R J» → W3RJ) und behält die am häufigsten wiederholte Form. Ein Rufzeichen gilt, wenn es zweimal oder nach CQ, TEST, DE oder QRZ angekommen ist; MASTER.SCP, Call History und Log bestätigen es (eines, das die Datenbanken nicht kennen, muss sowohl wiederholt als auch nach CQ kommen). Wird es erkannt, wird das Rufzeichen im empfangenen Text **grün** (ein Klick auf «CQCQW3RJ» setzt W3RJ ins Feld), unter dem Feld und oben im Check Partial erscheint **«Dal decodificatore: W3RJ (CQ)»** (Vom Decoder) (Klick = ins Feld), und in der Bandmap entsteht auf seiner Frequenz ein **SKM**-Spot. In **S&P** kommt das Rufzeichen von selbst ins leere Rufzeichenfeld (Kästchen **Nominativo dal decodificatore** (Rufzeichen aus dem Decoder), standardmäßig an; nie bei einem Doppel); in **RUN** bleibt das Feld unberührt: ein Klick genügt. Nach einem QSY von mehr als 150 Hz beginnt alles von vorn.
+
+**Audio-Skimmer (Durchlassbereich des Empfängers).** Mit dem standardmäßig eingeschalteten Kästchen geht dasselbe Audio des Funkgeräts auch an einen Skimmer, der **alle CW-Signale im Filter gleichzeitig** decodiert (200 bis 3200 Hz Tonhöhe, bis zu 8 Signale, die stärksten zuerst, auch nur 70 Hz auseinander), nicht nur das auf dem Pitch. Rufzeichen, die **CQ oder TEST** rufen (z. B. «CQ IZ0JNY», «TEST IZ0JNY») oder sich wiederholen, kommen als **SKM**-Spots (hellblaue Raute, «SKM nn wpm») auf der wahren Frequenz in die Bandmap: Dial + (Ton − Pitch), umgekehrt in CW-R. Um mehr zu sehen, hilft ein breites Filter (2,4–3 kHz); beim Senden hört der Skimmer nicht zu, und bei jedem QSY beginnt er neu. Die Statuszeile des Bereichs zeigt, wie viele Kanäle offen sind und wie viele Spots er geliefert hat. Saubere Signale ab etwa 5 dB über dem Rauschen in 500 Hz (etwa 10 dB in seinem 31-Hz-Kanal) verarbeitet er gut, auch bei 38 WPM; bei QRM, starkem QSB oder unregelmäßiger Handtastung kann er Zeichen verlieren oder falsch lesen, deshalb gilt nur, was sich wiederholt oder auf CQ/TEST folgt.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Wie in NBMODES-IC8TEM kann ein SDRplay-Empfänger (RSP1A, RSPdx, RSPduo…) das 
 
 > ℹ Hinweis: Diversity arbeitet mit dem Audio des Funkgeräts über die Soundkarte. Bei Funkgeräten im Netzwerk (LAN-Audio) kann das SDR allein verwendet werden.
 
-**Panadapter.** **Impostazioni › Panadapter SDRplay…** (Einstellungen › Panadapter SDRplay…) öffnet ein eigenes Fenster (es lässt sich auf einen anderen Bildschirm verschieben) mit dem Spektrum (oben) und dem Wasserfall (unten) des gesamten vom SDR empfangenen Bereichs (standardmäßig 192 kHz), auch außerhalb von CW: ist das SDR noch nicht eingeschaltet, wird es für den Panadapter eingeschaltet.
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Ansicht › Panadapter (SDRplay / IC-7610)…) öffnet ein eigenes Fenster (es lässt sich auf einen anderen Bildschirm verschieben) mit dem Spektrum (oben) und dem Wasserfall (unten) des gesamten vom SDR empfangenen Bereichs (standardmäßig 192 kHz), auch außerhalb von CW: ist das SDR noch nicht eingeschaltet, wird es für den Panadapter eingeschaltet.
 
 - die Skala oben zeigt die wahre Frequenz, auch mit Transvertern (dem des Funkgeräts oder dem des SDR);
 - die **orange Linie** ist die Frequenz des Funkgeräts; unter der Maus zeigt eine gestrichelte Linie die Frequenz dieser Stelle;
@@ -666,7 +684,7 @@ Wie in NBMODES-IC8TEM kann ein SDRplay-Empfänger (RSP1A, RSPdx, RSPduo…) das 
 
 **VHF-Contests: ON4KST-Chat und Cluster.** Ist das Modul **YA-CONTEST-VHF** geöffnet und mit dem ON4KST-Chat verbunden, gelangen Nachrichten mit einer Frequenz des Contestbands («QRV 144.300», «cq 144,050 cw», «144300», auch die Abkürzung «.370», die im aktuellen Band gilt) zum Panadapter: Die Station erscheint auf dem Spektrum mit **violetter** Beschriftung und einem Kasten. In VHF-Contests (Bänder ab 50 MHz) gibt es rechts eine **Spalte** mit den ON4KST-Nachrichten mit Frequenz (mit KST markiert) und den Cluster-Spots des Bands, die neuesten oben; ein Klick auf eine Zeile = QSY und Rufzeichen ins Feld. Das Feld **Elenco** (Liste) blendet sie ein oder aus.
 
-**Geschwindigkeit, Mittelung und Farben.** In der Leiste des Panadapters und unter **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Einstellungen › Funkgerät, Keyer und Audio… › Panadapter SDRplay):
+**Geschwindigkeit, Mittelung und Farben.** In der Leiste des Panadapters und unter **Impostazioni › Radio, keyer e audio… › Panadapter** (Einstellungen › Funkgerät, Keyer und Audio… › Panadapter):
 
 - **righe/s** (Zeilen/s): Geschwindigkeit des Wasserfalls (von 2 bis 40 Zeilen pro Sekunde);
 - **media** (Mittelung): Mittelung des Spektrums über etwa N Zeilen (1 = keine): Eine ruhigere Linie lässt schwache Signale besser erkennen;
@@ -675,9 +693,43 @@ Wie in NBMODES-IC8TEM kann ein SDRplay-Empfänger (RSP1A, RSPdx, RSPduo…) das 
 
 Beim Öffnen füllt sich der Wasserfall von oben: Darunter steht die tiefste Farbe der Palette, bis die Historie unten ankommt.
 
-**CW-Skimmer (VHF-Contests).** In VHF-Contests dekodiert YA-CONTEST, solange das SDR empfängt (Panadapter offen oder CW-Empfang vom SDR), selbstständig das CW des gesamten empfangenen Bands: Es findet die schmalen Träger über dem Rauschen (die stärksten zuerst, standardmäßig bis zu 12 gleichzeitig), dekodiert jeden mit dem klassischen Decoder und gewinnt daraus die Rufzeichen. Ein Rufzeichen kommt nur in die Bandmap, wenn es zweimal empfangen wurde, oder einmal nach CQ, TEST oder DE, wenn MASTER.SCP es kennt; der direkt danach gesendete Locator kommt daneben (SKM JN45). Die Skimmer-Spots haben eine **hellblaue Raute** vor dem Rufzeichen und «SKM» mit der Geschwindigkeit rechts; im Panadapter hat die Beschriftung einen gestrichelten Kasten und in der Seitenspalte das Kürzel SKM. Die Frequenz ist die echte des Trägers (mit Transvertern). Rufzeichen, die auf **/B** enden, sind **Baken**, ebenso alle Dekodierungen in den Bakensegmenten (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **Bernstein**, kursiv, mit dem Wort «beacon»; sie sind weder neu noch Multiplikatoren, Ctrl+Auf/Ab überspringt sie und der Klick bringt nur das Funkgerät zum Abhören dorthin, ohne Rufzeichen ins Feld. Das Feld **Skimmer** in der Leiste des Panadapters schaltet ihn ein oder aus (daneben: offene Kanäle und gefundene Rufzeichen); unter **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Einstellungen › Funkgerät, Keyer und Audio… › Panadapter SDRplay) gibt es auch die Zahl der **Kanäle** und das **minimale SNR** (standardmäßig 10 dB, gemessen im Kanal von etwa 100 Hz). Die Dekodierung kommt gut mit Signalen ab etwa 6 dB über dem Rauschen in 500 Hz zurecht; darunter, oder bei starkem QSB und unregelmäßiger Handtastung, kann sie Zeichen verlieren oder falsch lesen: Ein Rufzeichen mit «?» in der Bandmap ist vielleicht falsch (es steht nicht in MASTER.SCP, aber ein ähnliches schon).
+**CW-Skimmer (UKW-Contests; mit dem IC-7610 auch auf KW).** In VHF-Contests dekodiert YA-CONTEST, solange das SDR empfängt (Panadapter offen oder CW-Empfang vom SDR), selbstständig das CW des gesamten empfangenen Bands: Es findet die schmalen Träger über dem Rauschen (die stärksten zuerst, standardmäßig bis zu 12 gleichzeitig), dekodiert jeden mit dem klassischen Decoder und gewinnt daraus die Rufzeichen. Ein Rufzeichen kommt nur in die Bandmap, wenn es zweimal empfangen wurde, oder einmal nach CQ, TEST oder DE, wenn MASTER.SCP es kennt; der direkt danach gesendete Locator kommt daneben (SKM JN45). Die Skimmer-Spots haben eine **hellblaue Raute** vor dem Rufzeichen und «SKM» mit der Geschwindigkeit rechts; im Panadapter hat die Beschriftung einen gestrichelten Kasten und in der Seitenspalte das Kürzel SKM. Die Frequenz ist die echte des Trägers (mit Transvertern). Rufzeichen, die auf **/B** enden, sind **Baken**, ebenso alle Dekodierungen in den Bakensegmenten (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **Bernstein**, kursiv, mit dem Wort «beacon»; sie sind weder neu noch Multiplikatoren, Ctrl+Auf/Ab überspringt sie und der Klick bringt nur das Funkgerät zum Abhören dorthin, ohne Rufzeichen ins Feld. Das Feld **Skimmer** in der Leiste des Panadapters schaltet ihn ein oder aus (daneben: offene Kanäle und gefundene Rufzeichen); unter **Impostazioni › Radio, keyer e audio… › Panadapter** (Einstellungen › Funkgerät, Keyer und Audio… › Panadapter) gibt es auch die Zahl der **Kanäle** und das **minimale SNR** (standardmäßig 10 dB, gemessen im Kanal von etwa 100 Hz). Die Dekodierung kommt gut mit Signalen ab etwa 6 dB über dem Rauschen in 500 Hz zurecht; darunter, oder bei starkem QSB und unregelmäßiger Handtastung, kann sie Zeichen verlieren oder falsch lesen: Ein Rufzeichen mit «?» in der Bandmap ist vielleicht falsch (es steht nicht in MASTER.SCP, aber ein ähnliches schon).
 
 Beim Schließen des Fensters wird das SDR ausgeschaltet, sofern es nicht für CW gebraucht wird.
+
+### IC-7610: I/Q über den USB-3-Anschluss für Panadapter und Skimmer
+
+Das IC-7610 hat auf der Rückseite eine **USB-3**-Buchse, die das I/Q des Empfängers liefert: 1,92 Millionen Abtastwerte pro Sekunde, also etwa **±960 kHz** um die Frequenz des Funkgeräts. YA-CONTEST kann sie statt eines SDRplay als Quelle für den **Panadapter** und den **CW-Skimmer** nutzen: dasselbe Spektrum, Wasserfall, Spot-Beschriftungen, Klick = QSY, rechte Taste = Split, Zoom. Auf KW sieht man fast ein ganzes Band; auf UKW, mit dem Funkgerät auf der ZF eines Transverters, zeigt die Skala die wahren Frequenzen (144 MHz, nicht 28 MHz) dank des Transverters des Funkgeräts (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Einstellungen › Funkgerät, Keyer und Audio… › Transverter › Am Funkgerät)). Der CW-Skimmer arbeitet mit dem IC-7610 auch auf KW, wenn das Kästchen **Skimmer** an ist, über etwa ±200 kHz um die Frequenz des Funkgeräts (das I/Q für den Skimmer wird auf 480 kS/s reduziert, um den PC nicht zu belasten); in UKW-Contests arbeitet er wie mit dem SDRplay. Der Diversity-CW-Kanal bleibt dem SDRplay vorbehalten.
+
+**Was Sie brauchen.**
+
+- Den **D3XX-Treiber von FTDI** (die USB-3-Buchse des IC-7610 ist ein FTDI-FT60x-Chip, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Der Benutzer installiert ihn von der FTDI-Website (Seite «D3XX drivers»): unter Windows FTD3XX.dll, unter Linux libftd3xx.so, unter macOS libftd3xx.dylib. **Er ist nicht in YA-CONTEST enthalten**, und das Programm lädt ihn nur, wenn er vorhanden ist; ohne ihn meldet der IC-7610-Panadapter, dass er fehlt, und der Rest des Programms funktioniert wie immer. Icom verteilt den Treiber auch in seinem I/Q-Paket für HDSDR (mit der installierten Version zu prüfen).
+- Ein **gutes USB-3-Kabel**, **direkt** am PC angeschlossen, ohne Hub. Verschwindet das Gerät nach einer Weile, stecken Sie das Kabel neu ein oder schalten Sie das Funkgerät aus und wieder ein.
+- Die CAT-Verbindung des Funkgeräts wie gewohnt (USB 2, LAN oder COM): die Mitte des Spektrums ist die per CAT gelesene Frequenz.
+- Kein anderes Programm (HDSDR oder ähnliche) darf den I/Q-Anschluss gleichzeitig offen halten.
+
+**Einstellungen** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Einstellungen › Funkgerät, Keyer und Audio… › Panadapter)):
+
+- **Sorgente I/Q** (I/Q-Quelle): SDRplay oder **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: D3XX-Bibliothek): leer = die Bibliothek in den Standardpfaden suchen; sonst die Datei (z. B. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) oder der Ordner, der sie enthält. Daneben steht, ob die Bibliothek gefunden wurde;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: Mittenverschiebung (Hz)) und **IC-7610: spettro invertito** (IC-7610: invertiertes Spektrum): siehe unten.
+
+Beim Öffnen des Panadapters öffnet YA-CONTEST die USB-3-Buchse, schaltet den I/Q-Ausgang des Funkgeräts ein (CI-V-Befehl 1A 0B 01) und schaltet ihn beim Schließen immer aus (1A 0B 00), auch beim Beenden des Programms. Ist das Funkgerät nicht da oder löst sich das Kabel, meldet der Panadapter das und versucht es alle 3 Sekunden von selbst erneut. Wechselt das Funkgerät die Frequenz, folgt die Mitte des Spektrums, und der Wasserfall verschiebt sich seitlich, statt neu zu beginnen.
+
+**Beim ersten Test mit dem Funkgerät zu prüfen.** Zwei Dinge ließen sich ohne IC-7610 nicht testen:
+
+1. **Wo die Mitte liegt.** YA-CONTEST nimmt als Mitte des I/Q die per CAT gelesene Frequenz des Funkgeräts (VFO MAIN). Stimmen Sie ein bekanntes Signal ab (eine Bake, einen Kalibrator-Träger, eine CW-Station auf Schwebungsnull) und prüfen Sie, ob die orange Linie des Funkgeräts auf das Signal fällt. Erscheint das Signal um einen festen Betrag verschoben, tragen Sie die Differenz in **spostamento del centro (Hz)** (Mittenverschiebung (Hz)) ein (positiv, wenn die Mitte des I/Q über der Frequenz des Funkgeräts liegt). Prüfen Sie auch, ob das I/Q dem Empfänger MAIN oder SUB folgt und der vom Funkgerät angezeigten Frequenz (etwa in CW oder mit RIT); folgt es dem SUB, halten Sie die Arbeitsfrequenz auf MAIN.
+2. **Invertiertes Spektrum.** Erhöhen Sie die Frequenz des Funkgeräts um einige kHz: die Signale im Spektrum müssen nach links wandern. Oder stellen Sie das Funkgerät einige kHz unter ein bekanntes Signal: es muss rechts der orangen Linie erscheinen. Ist es umgekehrt, haken Sie **spettro invertito** (invertiertes Spektrum) an.
+
+**Linux: Rechte auf dem USB-Gerät.** Ohne Rechte erscheint das IC-7610, lässt sich aber nicht öffnen (der Panadapter meldet es). Legen Sie als Administrator die Datei `/etc/udev/rules.d/60-ic7610.rules` mit einer Zeile an, die der Gruppe Ihres Benutzers Zugriff gibt, nicht allen (kein `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Danach `sudo udevadm control --reload-rules && sudo udevadm trigger`, prüfen Sie, dass Sie in der Gruppe sind (`groups`; falls nicht: `sudo usermod -aG plugdev $USER` und neu anmelden), und stecken Sie das Kabel neu ein. Statt `plugdev` können Sie eine eigene Gruppe verwenden, der nur Ihr Benutzer angehört.
+
+> ℹ Hinweis: Das Protokoll der USB-3-Buchse (CI-V-Befehle auf Pipe 0x02, Antworten auf 0x82, 16-Bit-I/Q auf 0x84) ist das von ic7610ftdi von Christoph Berg DF7CB dokumentierte (MIT-Lizenz). Mit YA_FAKE_IC7610=1 in der Umgebung verwendet der IC-7610-Panadapter ein simuliertes Funkgerät, um die Oberfläche ohne Funkgerät auszuprobieren.
 
 ### Transverter
 
@@ -797,7 +849,9 @@ Der Bereich **Bandmap e cluster** (Bandmap und Cluster) zeigt die Spots des aktu
 - **Ctrl+A**: blendet die Bandmap ein oder aus (in der großen Anordnung schließt sich die Spalte und das Log wird breiter);
 - in **Impostazioni › Rete…** (Einstellungen › Netzwerk…), Abschnitt **Band map**: die **Reihenfolge** (Frequenzen von oben nach unten steigend oder fallend) und die **freien Bereiche**: Ist das Kästchen aktiviert, werden die Bereiche des Bands, die mindestens 500 Hz (CW, RTTY, digital) oder 3,5 kHz (SSB, AM, FM) von jedem Spot entfernt sind, in der gewählten Farbe eingefärbt (standardmäßig transparentes Grün, #3338B000); beide Werte werden dort geändert. Sie werden nur aus den empfangenen Spots berechnet: ein Bereich ohne Spots ist auf dem Band nicht unbedingt frei;
 
-- Farben wie in N1MM: grün, wer mindestens zwei verschiedene Multiplikatoren wert ist, rot, wer einen wert ist, hellblau die neuen, grau und durchgestrichen die Doppel; der Status wird bei jeder Änderung anhand des Logs neu berechnet;
+- Farben wie in N1MM: grün, wer mindestens zwei verschiedene Multiplikatoren wert ist, rot, wer einen wert ist, hellblau die neuen, grau und durchgestrichen die Doppel; der Status wird bei jeder Änderung anhand des Logs neu berechnet, nach Band und nach Betriebsart;
+- **der Kommentar des Spots zählt**: Das Programm liest darin die Werte des Austauschs, die der geöffnete Contest braucht, und entscheidet damit, ob der Spot ein Multiplikator ist. Es erkennt IOTA-Referenzen («IOTA EU-123», «EU123», «EU-123 Isle of X»), Locator («JN61FW»; bei zwei Locatoren in der Form «IO91<ES>JN70» gilt der zweite, der der gespotteten Station), CQ-Zonen («Z14», «zone 14», «CQZ 14») und ITU-Zonen («ITU 28»), die Codes der Listen des Contests (Provinzen, US-Staaten, VE-Provinzen, Sektionen…), wenn im Kommentar nur einer steht oder das Schlüsselwort dabei ist («PROV NA», «STATE IN», «DOK P03»). Häufige Wörter, die wie Codes aussehen (IN, OR, ME, NA, TO…), gelten nur nach dem Schlüsselwort. Was ein Spot gesagt hat, bleibt für die Station bekannt, auch wenn später ein Spot ohne Kommentar kommt (z. B. vom RBN); sagt der Kommentar nichts, gelten Log, Call History, Land (IOTA) und bekannte Locatoren;
+- in IOTA-Contests steht neben dem Rufzeichen die gelesene Referenz; ist der Multiplikator in der Betriebsart des Spots schon gearbeitet, fehlt aber in der anderen auf demselben Band, erscheint **→SSB** (oder **→CW**), und beim Eintreffen des Spots eine kurze Meldung unten («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Das gilt für alle Contests, deren Multiplikatoren nach Betriebsart zählen;
 - Spots auf Bändern außerhalb des Contests werden nicht übernommen; Spots in Betriebsarten außerhalb des Contests werden nicht angezeigt (die Betriebsart ist die vom Spot angegebene, sonst wird sie aus der Frequenz abgeleitet);
 - **Klick** auf einen Spot: QSY, Rufzeichen ins Feld und Wechsel auf S&P, wie bei N1MM;
 - **Ctrl+↑ / Ctrl+↓**: vorheriger oder nächster Spot auf dem Band, Doppel werden übersprungen.
@@ -874,7 +928,7 @@ Das **nominativo di stazione** (Stationsrufzeichen) eines Wegs ersetzt auf diese
 
 Mit **Invia i QSO a Club Log** (QSOs an Club Log senden) geht jedes gerade geloggte QSO im Contest **DXpedition** an clublog.org; mit **Anche nei contest** (Auch in Contests) in allen Contests. Ohne Netzwerk bleiben die QSOs in der Warteschlange und gehen hinaus, sobald es zurück ist. Benötigt werden **E-mail**, **Password** (besser das «Application Password» von Club Log), **Nominativo del log** (Rufzeichen des Logs) (leer = das der Station) und der **Chiave API** (API-Schlüssel), den Club Log auf Anfrage über seinen Helpdesk vergibt.
 
-**Impostazioni › Invia tutto il log a Club Log** (Einstellungen › Ganzes Log an Club Log senden) sendet das ganze Log in einer Datei: für den ersten Upload oder nach längerem Netzausfall.
+**File › Invia tutto il log a Club Log** (Datei › Ganzes Log an Club Log senden) sendet das ganze Log in einer Datei: für den ersten Upload oder nach längerem Netzausfall.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ Mit **Invia i QSO a Club Log** (QSOs an Club Log senden) geht jedes gerade gelog
 
 ## 14. Exporte und Einsenden des Logs
 
-Menü **File** (Datei):
+Menü **File › Esporta** (Datei › Exportieren):
 
 | Menüpunkt | Datei |
 |---|---|
-| Esporta Cabrillo… (Cabrillo exportieren…) | `NOMINATIVO.log`, Cabrillo 3 mit Kopf und Kategorie des Contests, der beanspruchten Punktzahl und den QTCs |
-| Esporta ADIF… (ADIF exportieren…) | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… (EDI exportieren (UKW)…) | eine Datei `NOMINATIVO_banda.edi` pro Band (REG1TEST), im gewählten Ordner; die Betriebsart jedes QSO in SSB/CW ergibt sich aus den beiden Rapporten (2 Ziffern = Fonie, 3 Ziffern = CW): 1 SSB, 2 CW, 3 gesendet SSB und empfangen CW, 4 gesendet CW und empfangen SSB. Für ein gemischtes QSO genügt es, den empfangenen Rapport zu korrigieren |
-| Esporta CSV (Excel)… (CSV exportieren (Excel)…) | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 mit Kopf und Kategorie des Contests, der beanspruchten Punktzahl und den QTCs |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | eine Datei `NOMINATIVO_banda.edi` pro Band (REG1TEST), im gewählten Ordner; die Betriebsart jedes QSO in SSB/CW ergibt sich aus den beiden Rapporten (2 Ziffern = Fonie, 3 Ziffern = CW): 1 SSB, 2 CW, 3 gesendet SSB und empfangen CW, 4 gesendet CW und empfangen SSB. Für ein gemischtes QSO genügt es, den empfangenen Rapport zu korrigieren |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-Etiketten (CSV zum Drucken)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Zusammenfassung der Punktzahl…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSOs, Punkte und Multiplikatoren pro Band, Doppel, QTC, ODX, Punktzahl |
 
@@ -904,7 +958,7 @@ Besonderheiten des Cabrillo, je nach Ausschreibung:
 - Senderspalte für WRTC und Multi-Two;
 - CQ WW RTTY: «DX» für Stationen außerhalb von USA und Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Importieren.** **File › Importa Cabrillo/ADIF…** (Datei › Cabrillo/ADIF importieren…) fügt die QSOs dem geöffneten Contest hinzu und überspringt bereits vorhandene (gleiches Rufzeichen, Band, Betriebsart und Uhrzeit). **File › Importa definizione N1MM (.udc)…** (Datei › N1MM-Definition importieren (.udc)…) fügt einen Contest hinzu (gespeichert in `contest` im Profil): Prüfen Sie Punkte und Multiplikatoren, die UDC beschreibt nicht alle.
+**Importieren.** **File › Importa › Log Cabrillo o ADIF…** (Datei › Importieren › Cabrillo- oder ADIF-Log…) fügt die QSOs dem geöffneten Contest hinzu und überspringt bereits vorhandene (gleiches Rufzeichen, Band, Betriebsart und Uhrzeit). **File › Importa › Definizione di contest N1MM (.udc)…** (Datei › Importieren › N1MM-Contestdefinition (.udc)…) fügt einen Contest hinzu (gespeichert in `contest` im Profil): Prüfen Sie Punkte und Multiplikatoren, die UDC beschreibt nicht alle.
 
 Das Log wird über die Website des Veranstalters oder per E-Mail eingesandt, mit der exportierten Cabrillo-Datei (oder EDI-Datei).
 
@@ -982,6 +1036,10 @@ Mit OK wird der Contest neu geöffnet, und die Punkte werden neu berechnet.
 | Numeri abbreviati (Abgekürzte Zahlen) | ein | in der empfangenen laufenden Nummer N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) (CW-Filter des Funkgeräts (Hz)) | 500 | Breite des Filters im Funkgerät: Der Decoder sucht dort, und der Wasserfall zeigt sie |
 | Pitch CW (Hz) (CW-Tonhöhe (Hz)) | 600 | am Funkgerät eingestellte CW-Empfangstonhöhe |
+| Nominativo dal decodificatore (Rufzeichen aus dem Decoder) | an | in S&P kommt das erkannte Rufzeichen von selbst ins leere Feld; in RUN wird es nur vorgeschlagen |
+| Skimmer audio (banda passante del ricevitore) (Audio-Skimmer (Durchlassbereich des Empfängers)) | an | decodiert alle CW-Signale im Filter des Funkgeräts gleichzeitig und setzt sie in die Bandmap (SKM) |
+| Canali dello skimmer audio (Kanäle des Audio-Skimmers) | 8 | gleichzeitig decodierte Signale (1–16) |
+| SNR minimo dello skimmer audio (dB) (Mindest-SNR des Audio-Skimmers (dB)) | 10 | 4–30; niedriger = mehr schwache Signale, aber mehr Fehler |
 
 **Audio**: **Ingresso (dalla radio)** (Eingang (vom Funkgerät)) und **Uscita (verso la radio)** (Ausgang (zum Funkgerät)), standardmäßig die Standard-Soundkarten.
 
@@ -1009,18 +1067,15 @@ Die Bedeutung steht in den Kapiteln 11, 12 und 13.
 
 Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeilen; im RTTY-Abschnitt auch **A capo automatico** (Automatischer Zeilenumbruch)) und **Fonia (SSB)** (Fonie (SSB)): Kapitel 6 und 9. Das Fenster öffnet sich auch mit Rechtsklick auf eine F-Schaltfläche.
 
-### Die direkten Menüpunkte des Menüs Impostazioni
+### Die Menüs im Überblick
 
-| Menüpunkt | Funktion |
+| Menü | Menüpunkte |
 |---|---|
-| Invio: … — cambia (Enter: … — ändern) | ESM ↔ Stil CT/QARTest |
-| Righe del log: … — cambia (Logzeilen: … — ändern) | alle, letzte 5, 10, 15, 20 |
-| Tema chiaro / scuro (Helles / dunkles Design) | wechselt das Design |
-| Scarica cty.dat e MASTER.SCP aggiornati (Aktuelle cty.dat und MASTER.SCP herunterladen) | Kapitel 2 |
-| Invia tutto il log a Club Log (Ganzes Log an Club Log senden) | Kapitel 13 |
-| Apri cartella banche dati… (Datenbankordner öffnen…) | Ordner `dati` |
-| Apri cartella messaggi vocali… (Ordner für Sprachnachrichten öffnen…) | Ordner `voce` |
-| Apri cartella dei log (Logordner öffnen) | Ordner `log` |
+| File (Datei) | Neuer Contest, Log öffnen, Logordner öffnen; **Esporta** (Exportieren: Cabrillo, ADIF, EDI, CSV, QSL-Etiketten, Punkteübersicht); **Importa** (Importieren: Cabrillo- oder ADIF-Log, N1MM-Definition, N1MM-Makros); Ganzes Log an Club Log senden; EDI-Logs zur Einsendung vorbereiten; Regelprüfung; Beenden (Alt+E) |
+| Modifica (Bearbeiten) | Letzte Änderung am Log rückgängig (Ctrl+Shift+Z); Ausgewähltes oder letztes QSO bearbeiten (Ctrl+Shift+S); Ausgewähltes QSO löschen (Entf); Notiz zum laufenden QSO (Alt+N) |
+| Visualizza (Ansicht) | Multiplikatoren nach Band und Betriebsart (Ctrl+M); Punktestand (Alt+S); Bandmap ein/aus (Ctrl+A); Panadapter (SDRplay / IC-7610); Karte in UKW-Contests ja/nein; Logzeilen (alle, letzte 5, 10, 15, 20); Anordnung der Bereiche; Schriften und Größe; **Tema** (Thema: die sechs NBMODES-Themen) |
+| Impostazioni (Einstellungen) | Station; Daten und Kategorie dieses Contests; Funkgerät, Keyer und Audio; Netzwerk; Makros und Sprachnachrichten; Enter: ESM ↔ CT/QARTest-Stil; **Banche dati** (Datenbanken: cty.dat und MASTER.SCP herunterladen, Ordner `dati` öffnen, IOTA-Liste: Download-Seite und Ordner, Datenbanken neu laden); Ordner der Sprachnachrichten öffnen (`voce`) |
+| Aiuto (Hilfe) | Handbuch (Shift+F1), Handbuch als PDF, Tastenkürzel (Alt+H); Geänderte Regeln, Regeln jetzt prüfen; Programmaktualisierungen suchen, Automatische Prüfung ein/aus; Diagnosedatei; Info und Danksagungen |
 
 ## 16. Tastenkürzel
 
@@ -1178,7 +1233,7 @@ Das VHF-Modul ist ein zweites Programm, **YA-CONTEST-VHF**, gedacht für einen z
 - das Band des Funkgeräts;
 - das Rufzeichen, das Sie gerade im Feld schreiben: ist es im Chat, wird es zur gewählten Station.
 
-Aus dem Modul können Sie das gewählte Rufzeichen an YA-CONTEST schicken (**Metti nel campo** (Ins Feld setzen) oder Doppelklick auf den Benutzer) und den Rotor auf ihn drehen (**Gira il rotore** (Rotor drehen)).
+Aus dem Modul können Sie das gewählte Rufzeichen an YA-CONTEST schicken (**Metti nel campo** (Ins Feld setzen) oder Doppelklick auf den Benutzer) und den Rotor auf ihn drehen (**Gira il rotore** (Rotor drehen)); aus den Skeds auch Frequenz und Betriebsart (siehe **Sked** weiter unten).
 
 ### ON4KST-Chat
 
@@ -1189,6 +1244,24 @@ Nötig ist ein Konto auf on4kst.org (Rufzeichen und Passwort). Tragen Sie sie in
 - **Enter** sendet die Nachricht; mit **Diretto alla stazione scelta** (An die gewählte Station) wird daraus ein «/cq RUFZEICHEN …» nur für sie.
 
 > ⚠ Achtung: Das Modul schreibt nie von selbst in den Chat: jede Nachricht geht von Ihnen aus.
+
+### Sked
+
+Unter den Benutzern befindet sich der Bereich **Sked**. Das Modul liest die Nachrichten zwischen Ihnen und einer anderen Station (direkt oder öffentlich mit Ihrem Rufzeichen) und erkennt Sked-Vorschläge mit Frequenz und Uhrzeit, zum Beispiel «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Es versteht die Sked-Wörter (Vorschläge, Bestätigungen, «danke für das QSO», Absagen, «in 5 Minuten», «jetzt») auf Englisch, Italienisch, Deutsch, Französisch, Niederländisch/Flämisch, Polnisch, Kroatisch, Serbisch, Slowenisch, Rumänisch, Ungarisch, Spanisch, Portugiesisch, Tschechisch, Slowakisch, Bulgarisch und Griechisch (auch in lateinischen Buchstaben geschrieben). Für jedes Sked: UTC-Zeit, Rufzeichen, Locator (aus der Nachricht oder der Benutzerliste), Frequenz, Band, Betriebsart und Status.
+
+| Status | Wann |
+|---|---|
+| proposto (vorgeschlagen) | eine der beiden Stationen hat Frequenz und Uhrzeit vorgeschlagen |
+| confermato (bestätigt) | ein «ok», «cfm», «rr», «va bene»… ist angekommen (auch in derselben Nachricht wie der Vorschlag) |
+| fatto (erledigt) | das QSO mit dieser Station auf diesem Band steht im Log von YA-CONTEST, oder im Chat kam «tnx qso» |
+| scaduto (abgelaufen) | 15 Minuten nach der vereinbarten Zeit ohne QSO |
+
+- Eine Minute vor der Zeit wird die Zeile **orange**, zur Zeit **violett** (zwei Minuten lang); über der Liste und in der Meldungszeile von YA-CONTEST erscheint ein Hinweis. Mit **Suono** (Ton) hört man auch den Warnton des Systems.
+- **Vai** (Los) (oder Doppelklick auf die Zeile oder Enter): YA-CONTEST geht auf die Sked-Frequenz (die wahre: um den Transverter kümmert sich das Programm), stellt die Betriebsart ein, setzt Rufzeichen und Locator ins Feld und dreht, mit aktivem **Gira il rotore** (Rotor drehen) und konfiguriertem Rotor, die Antenne zur Station. **Shift+Klick** auf Vai (oder der Menüpunkt mit der rechten Taste) dreht über den langen Weg.
+- **Nuovo…** (Neu…), **Modifica…** (Bearbeiten…) und **Elimina** (Löschen) (oder die Taste Entf) dienen für Skeds, die per Sprache, Telefon oder in einem anderen Chat vereinbart wurden. Mit der rechten Taste können Sie auch den Status ändern.
+- Die Skeds werden pro Sitzung im Ordner `sked` des Profils gespeichert: öffnen Sie dasselbe Log wieder, finden Sie die Liste wieder.
+
+> ℹ Hinweis: Die Erkennung ist vorsichtig: eine Nachricht ohne Frequenz in den Bändern des Contests oder ohne Uhrzeit oder Sked-Wort (sked, QRV, pse, try, ok…) erzeugt nichts. Fehlt ein Sked, fügen Sie es mit **Nuovo…** (Neu…) hinzu.
 
 ### Aircraft Scatter
 

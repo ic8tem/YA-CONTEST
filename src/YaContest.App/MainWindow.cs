@@ -91,6 +91,7 @@ public sealed partial class MainWindow : Window
         _qtc = new QtcPanel(this);
         LoadData();
         Ui.InitFonts(_s);
+        PanelFontScope.Init(_s);
         FontFamily = Ui.Sans;
         // dimensione di tutta la finestra (Impostazioni › Caratteri)
         _zoom.Child = Build();
@@ -242,6 +243,9 @@ public sealed partial class MainWindow : Window
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
         _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
+        // caratteri per sezione (Impostazioni › Caratteri e dimensione)
+        PanelFontScope.SetKey(_logBox, "log"); PanelFontScope.SetKey(_check, "check"); PanelFontScope.SetKey(_score, "score");
+        PanelFontScope.SetKey(_spots, "spots"); PanelFontScope.SetKey(_digital, "digital"); PanelFontScope.SetKey(_qtc, "qtc"); PanelFontScope.SetKey(_map, "map");
         root.Children.Add(_main);
         return root;
     }
@@ -280,7 +284,7 @@ public sealed partial class MainWindow : Window
         conf.ItemsSource = new object[]
         {
             Item("Disposizione pannelli…", () => _ = new LayoutDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RelayoutNow))),
-            Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; ApplyScale(); }))),
+            Item("Caratteri e dimensione…", () => _ = new FontDialog(_s).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { Ui.InitFonts(_s); FontFamily = Ui.Sans; PanelFontScope.Init(_s); PanelFontScope.Refresh(this); ApplyScale(); }))),
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
             Item("Panadapter SDRplay…", OpenPanadapter),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
@@ -319,6 +323,7 @@ public sealed partial class MainWindow : Window
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3);
         left.Children.Add(info);
+        PanelFontScope.SetKey(left, "entry");   // nominativo, scambio e informazioni (le macro F1–F12 no)
         box.Children.Add(left);
         for (int i = 0; i < 12; i++)
         {
@@ -537,7 +542,7 @@ public sealed partial class MainWindow : Window
         }
         double share = Math.Clamp(_s.LayoutRightTopShare, 0.1, 0.9);
         var left = Zone("L");
-        var center = Stack(Zone("C"), Zone("B"), _s.LogVisibleRows > 0 && ZoneOf("log") == "C" ? $"{34 + _s.LogVisibleRows * 21},5,*" : $"*,5,{Math.Max(80, _s.LayoutBottomH)}",
+        var center = Stack(Zone("C"), Zone("B"), _s.LogVisibleRows > 0 && ZoneOf("log") == "C" ? $"{LogRowsHeight(_s.LogVisibleRows)},5,*" : $"*,5,{Math.Max(80, _s.LayoutBottomH)}",
             g => { if (g.RowDefinitions[2].ActualHeight > 0 && _s.LogVisibleRows == 0) { _s.LayoutBottomH = g.RowDefinitions[2].ActualHeight; _s.Save(); } });
         var right = Stack(Zone("R1"), Zone("R2"), $"{share.ToString(CultureInfo.InvariantCulture)}*,5,{(1 - share).ToString(CultureInfo.InvariantCulture)}*",
             g => { double a = g.RowDefinitions[0].ActualHeight, b = g.RowDefinitions[2].ActualHeight; if (a + b > 0) { _s.LayoutRightTopShare = a / (a + b); _s.Save(); } });
@@ -686,7 +691,14 @@ public sealed partial class MainWindow : Window
     /// al testo ricevuto e alla cascata. 0 = divisione normale.
     /// </summary>
     string LogRowsDef(string normal) =>
-        _s.LogVisibleRows > 0 ? $"{34 + _s.LogVisibleRows * 21},*" : normal;
+        _s.LogVisibleRows > 0 ? $"{LogRowsHeight(_s.LogVisibleRows)},*" : normal;
+
+    /// <summary>Altezza del log con N righe a vista, secondo il carattere scelto per il log.</summary>
+    static string LogRowsHeight(int rows)
+    {
+        double k = PanelFontScope.FactorFor("log");
+        return Math.Round(34 * Math.Max(1, k) + rows * 21 * k).ToString(CultureInfo.InvariantCulture);
+    }
 
     void RefreshRows(ContestSession s, ScoreResult r)
     {

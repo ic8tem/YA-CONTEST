@@ -149,12 +149,13 @@ public sealed class ScorePanel : UserControl
         int avgCol = 3 + multIds.Count;
         var cols = 3 + multIds.Count + (avg ? 2 : 0);
         _table.Children.Clear();
-        _table.ColumnDefinitions = new ColumnDefinitions(string.Join(",", Enumerable.Repeat("*", cols)));
+        // prima colonna (banda) larga quanto serve: con caratteri grandi le intestazioni non si sovrappongono
+        _table.ColumnDefinitions = new ColumnDefinitions("Auto," + string.Join(",", Enumerable.Repeat("*", cols - 1)));
         _table.RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", r.ByBand.Count + 2)));
         void Cell(int row, int col, string t, bool head = false)
         {
             var tb = Ui.Text(t, 12, head, head ? "YaMuted" : "YaText", !head);
-            tb.Margin = new Thickness(0, 2);
+            tb.Margin = new Thickness(0, 2, 8, 2);
             Grid.SetRow(tb, row); Grid.SetColumn(tb, col); _table.Children.Add(tb);
         }
         Cell(0, 0, "Banda", true); Cell(0, 1, "QSO", true); Cell(0, 2, "Punti", true);
@@ -862,9 +863,14 @@ public sealed class MapCanvas : Control
         DrawText(ctx, "Confini: HB9HIL (MIT)", new Point(Math.Max(4, b.Width - 140), 4), 9, new SolidColorBrush(Color.Parse("#8DA3B3")));
     }
 
-    static void DrawText(DrawingContext ctx, string s, Point p, double size, IBrush brush)
+    /// <summary>Scritta sulla mappa col carattere della sezione «Mappa»; quelle in fondo restano dentro il riquadro.</summary>
+    void DrawText(DrawingContext ctx, string s, Point p, double size, IBrush brush)
     {
-        var ft = new FormattedText(s, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Ui.Mono), size, brush);
+        var ft = new FormattedText(s, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+            new Typeface(PanelFontScope.Family(this) ?? Ui.Mono), size * PanelFontScope.Factor(this), brush);
+        var b = Bounds;
+        if (p.Y >= b.Height - 24) p = p.WithY(Math.Max(0, b.Height - 6 - ft.Height));
+        if (p.X >= b.Width - 150) p = p.WithX(Math.Max(4, b.Width - 6 - ft.Width));
         ctx.DrawText(ft, p);
     }
 }

@@ -186,6 +186,8 @@ Più pannelli nella stessa zona diventano schede. Una zona vuota sparisce; senza
 
 Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e spaziatura fissa subito (alcuni campi dal prossimo avvio).
 
+**Per sezione della finestra.** Sotto le caselle generali c'è una tabella con una riga per ogni parte della finestra: Log, Bandmap e cluster, Check partial, Testo ricevuto (RTTY/CW), Punti, QTC, Mappa e Riga di inserimento (nominativo, campi dello scambio e le righe di informazione sotto; i tasti F1–F12 no). Per ognuna scegli il **carattere** («come il resto» = quello generale) e la **dimensione** in punti, riferita al testo principale della sezione (per esempio i nominativi del check partial o il campo del nominativo); «auto» = dimensione di serie, scritta tra parentesi. Il resto della sezione (titoli, intestazioni, campi) cresce o cala in proporzione, compresi i nominativi disegnati nella bandmap e le scritte della mappa. L'anteprima mostra la scelta; **Ripristina** riporta una riga a «come il resto / auto», **Ripristina tutte le sezioni** le riporta tutte. Le scelte valgono subito dopo OK, senza riavviare, e si sommano alla Dimensione generale (%).
+
 **Tema chiaro / scuro** (menu Impostazioni) cambia subito i colori; di serie il tema è scuro.
 
 ### I pannelli

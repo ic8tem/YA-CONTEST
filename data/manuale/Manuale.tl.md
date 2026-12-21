@@ -81,18 +81,18 @@ Sa loob ng folder ng profile:
 2. **File › Nuovo contest…** (File › Bagong contest…): piliin ang contest (kabanata 4).
 3. **Impostazioni › Radio, keyer e audio…** (Mga setting › Radyo, keyer at audio…): koneksyon ng radyo, PTT, CW, RTTY, audio.
 4. **Impostazioni › Rete…** (Mga setting › Network…): cluster, UDP, online na iskor.
-5. **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Mga setting › I-download ang bagong cty.dat at MASTER.SCP).
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Mga setting › Mga database › I-download ang bagong cty.dat at MASTER.SCP).
 6. Para sa phone (boses): **Impostazioni › Macro e messaggi vocali…** (Mga setting › Mga macro at voice message…).
 
 ### Pag-update ng mga database
 
-Ang **Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati** (Mga setting › I-download ang bagong cty.dat at MASTER.SCP) ay nagda-download ng `cty.dat` mula sa country-files.com (AD1C) at ng `MASTER.SCP` mula sa supercheckpartial.com. Napupunta ang mga file sa profile; binabasa agad muli ng programa ang mga ito at muling binubuksan ang contest, kaya muling kinukuwenta ang mga bansa at puntos. May mensahe sa ibabang bar na nagsasabi kung ano ang na-update.
+Ang **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Mga setting › Mga database › I-download ang bagong cty.dat at MASTER.SCP) ay nagda-download ng `cty.dat` mula sa country-files.com (AD1C) at ng `MASTER.SCP` mula sa supercheckpartial.com. Napupunta ang mga file sa profile; binabasa agad muli ng programa ang mga ito at muling binubuksan ang contest, kaya muling kinukuwenta ang mga bansa at puntos. May mensahe sa ibabang bar na nagsasabi kung ano ang na-update.
 
 **Mga update ng programa.** Sa bawat pagbukas (pagkalipas ng 15 segundo) at pagkatapos bawat 6 na oras, tinitingnan ng YA-CONTEST sa GitHub kung may mas bagong bersyon (kasama ang mga pansubok). Kung mayroon, iniaalok ito ng isang window: sa Windows, dina-download ng **Scarica e installa** (I-download at i-install) ang tamang setup (64-bit o Windows 7 32-bit) at pinapatakbo ito, nagsasara ang programa at nananatili ang mga log at setting; sa ibang sistema, nagbubukas ang pahina ng release. Hindi na ito iaalok sa pagbukas kapag pinili ang **Salta questa versione** (Laktawan ang bersyong ito). Ginagawa nang mano-mano ng **Aiuto › Controlla aggiornamenti del programma** (Tulong › Tingnan ang mga update ng programa) ang pagsusuri; ino-on o ino-off ito ng **Aiuto › Controllo automatico degli aggiornamenti** (Tulong › Awtomatikong pagsusuri ng update).
 
 **Mga kasamang database.** Kasama na sa package ang `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (mga VHF locator) at `vhfdb_eme_ghz.txt` (EME at GHz), sa folder na `data/db` ng programa: gumagana agad ang check partial, ang N+1 at ang mga locator. Ang file na may parehong pangalan sa folder na `dati` ng profile ang papalit sa kasama. Sa unang pagbukas, at pagkatapos bawat 7 araw, kusang dina-download ng programa ang mga bagong `cty.dat` at `MASTER.SCP` (tahimik; may mensahe lamang kung may bago). Hindi kusang dina-download ang mga VHF locator ng robot ng IARU, dahil hindi ito pinapayagan ng site sa mga programa: nananatili ang kasamang kopya hanggang maglagay ka ng bago sa folder na `dati`. Kung walang mahanap na database ang check partial, may lalabas na babala sa panel kasama ang lunas.
 
-Ang **Impostazioni › Apri cartella banche dati…** (Mga setting › Buksan ang folder ng database…) ay nagbubukas ng folder na `dati`. Maaari mong kopyahin dito nang mano-mano:
+Ang **Impostazioni › Banche dati › Apri cartella banche dati…** (Mga setting › Mga database › Buksan ang folder ng database…) ay nagbubukas ng folder na `dati`. Maaari mong kopyahin dito nang mano-mano:
 
 | File | Gamit |
 |---|---|
@@ -102,8 +102,11 @@ Ang **Impostazioni › Apri cartella banche dati…** (Mga setting › Buksan an
 | `CALL3*` | mga locator ng mga call sign (VHF) |
 | `*VHF*.csv` | mga locator ng mga call sign (VHF) |
 | `*EME*.txt` | mga locator ng mga istasyong EME |
+| `groups.json`, `dxcc_matches_one_iota.json` | opisyal na listahan ng IOTA: pangalan ng grupo, pagsuri ng reference, iminumungkahing reference (tingnan sa ibaba) |
 
-Binabasa ang mga database sa pagsisimula, sa background.
+Binabasa ang mga database sa pagsisimula, sa background; muling binabasa ng **Impostazioni › Banche dati › Ricarica le banche dati** (Mga setting › Mga database › I-reload ang mga database) ang mga ito nang hindi nire-restart.
+
+**Listahan ng IOTA.** Ang mga opisyal na file ng iota-world.org ay para sa personal at hindi pangkomersyal na gamit, kaya wala ang mga ito sa package at hindi kusang dina-download ng programa. I-download mo ang mga ito mula sa pahinang **Downloads** ng iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…**): kailangan ang `groups.json` at `dxcc_matches_one_iota.json`. Ilagay ang mga ito sa folder na `dati` (**Elenco IOTA: apri la cartella dove metterlo…**, Listahan ng IOTA: buksan ang folder na paglalagyan) at i-reload ang mga database. Kung wala ang mga ito, sa pagbukas ng contest na may field na IOTA ay lalabas nang isang beses ang babala kasama ang lunas; gumagana pa rin ang programa, nang walang pangalan ng mga grupo at walang pagsuri ng mga reference.
 
 ## 3. Ang pangunahing window
 
@@ -132,7 +135,7 @@ Sa kaliwa: `QSO`, `Punti`, `Molt.`, `QTC`, `ODX` (VHF), `Rate` sa huling 10 QSO;
 
 ### Awtomatikong ayos
 
-Kapag ang **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng mga panel…) ay nasa «automatica» (awtomatiko, default), ang ayos ay nakadepende sa lapad ng window, hinati sa laking pinili sa Caratteri e dimensione (Mga font at laki):
+Kapag ang **Visualizza › Disposizione pannelli…** (View › Ayos ng mga panel…) ay nasa «automatica» (awtomatiko, default), ang ayos ay nakadepende sa lapad ng window, hinati sa laking pinili sa Caratteri e dimensione (Mga font at laki):
 
 | Lapad | Ayos |
 |---|---|
@@ -140,7 +143,7 @@ Kapag ang **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng
 | 1200–1700 px (katamtaman) | sa kaliwa ang band map; log, nakapirming Check partial, mga tab (Mappa, QTC, Punti) |
 | higit sa 1700 px (malapad) | sa kaliwa ang band map; sa gitna ang log at sa ilalim ang natanggap na teksto at QTC magkatabi; sa kanan ang Check sa itaas at mga tab sa ibaba (sa mga VHF contest na may mapa: malaking mapa sa kanang itaas, Check at Punti sa mga tab sa ilalim nito) |
 
-Sa mga VHF contest, opsyonal ang mapa: **Impostazioni › Mappa nei contest VHF: sì/no — cambia** (Mga setting › Mapa sa mga VHF contest: oo/hindi — palitan) (default ay oo).
+Sa mga VHF contest, opsyonal ang mapa: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (View › Mapa sa mga VHF contest: oo/hindi — palitan) (default ay oo).
 
 Sa pagitan ng mga kolum ay may divider na hinihila gamit ang mouse para palaparin o paliitin ang mga kolum (band map, log, check, puntos/mapa); nananatili ang napiling lapad, para sa bawat layout.
 
@@ -148,11 +151,11 @@ Ang panel na **Testo ricevuto** (Natanggap na teksto) ay lumalabas lamang sa mga
 
 **Guhit ng iskor.** Sa ilalim ng guhit ng radyo, malalaki: QSO, puntos, mga multiplier (kung mayroon ang contest), QTC at rate. Sa guhit ng radyo, katabi ng status ng radyo: sa mga VHF contest ang **ODX** (call sign at km), na nasa kanan ng guhit ang iskor; sa HF ang **iskor**. Sa log, ipinapakita ng huling kolum ang mga bagong multiplier at, sa mga contest na may bonus (IAC: bagong square), ang bonus na nakuha sa QSO na iyon (hal. «bonus +500 JN61»).
 
-**Mga hanay ng log.** Ang right click sa isang hanay ng log ay nagbubukas ng window para i-edit ang QSO na iyon (OK para i-save, Cancel para iwan gaya ng dati; muling kinukuwenta ang iskor mula sa simula sa alinmang kaso). Ang right click sa bakanteng bahagi ng log ay nagbubukas ng menu para piliin kung ilang hanay ang makikita (lahat, huling 5, 10, 15, 20). Ang **Impostazioni › Righe del log: … — cambia** (Mga setting › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
+**Mga hanay ng log.** Ang right click sa isang hanay ng log ay nagbubukas ng window para i-edit ang QSO na iyon (OK para i-save, Cancel para iwan gaya ng dati; muling kinukuwenta ang iskor mula sa simula sa alinmang kaso). Ang right click sa bakanteng bahagi ng log ay nagbubukas ng menu para piliin kung ilang hanay ang makikita (lahat, huling 5, 10, 15, 20). Ang **Visualizza › Righe del log: … — cambia** (View › Mga hanay ng log: … — palitan) ay nagpapalit-palit sa: lahat, huling 5, 10, 15, 20. Kapag may numero, kukunin ng log ang taas ng ganoong bilang ng hanay at ang natitirang espasyo ay mapupunta sa natanggap na teksto at sa waterfall.
 
 ### Pasadyang ayos ng mga zone
 
-Sa **Impostazioni › Disposizione pannelli…** (Mga setting › Ayos ng mga panel…) lagyan ng tsek ang **Personalizzata** (Pasadya) at pumili ng zone para sa bawat panel:
+Sa **Visualizza › Disposizione pannelli…** (View › Ayos ng mga panel…) lagyan ng tsek ang **Personalizzata** (Pasadya) at pumili ng zone para sa bawat panel:
 
 | Zone | Posisyon |
 |---|---|
@@ -179,7 +182,7 @@ Ang ilang panel sa iisang zone ay nagiging mga tab. Nawawala ang walang lamang z
 
 ### Mga font at laki
 
-**Impostazioni › Caratteri e dimensione…** (Mga setting › Mga font at laki…):
+**Visualizza › Caratteri e dimensione…** (View › Mga font at laki…):
 
 | Kahon | Ginagawa |
 |---|---|
@@ -192,7 +195,7 @@ Ang font ng interface ay buong umiiral mula sa susunod na pagpapatakbo; ang laki
 
 **Bawat bahagi ng window.** Sa ilalim ng mga pangkalahatang kahon ay may talahanayan na may isang hanay para sa bawat bahagi ng window: Log, Bandmap at cluster, Check partial, Natanggap na teksto (RTTY/CW), Puntos, QTC, Mapa at Linya ng input (call sign, mga field ng exchange at ang mga linya ng impormasyon sa ilalim; hindi kasama ang mga key na F1–F12). Para sa bawat isa, piliin ang **font** («come il resto» (tulad ng iba) = ang pangkalahatan) at ang **laki** sa points, batay sa pangunahing teksto ng bahagi (halimbawa ang mga call sign ng check partial o ang field ng call sign); «auto» = default na laki, nakasulat sa panaklong. Lumalaki o lumiliit nang proporsiyonal ang natitirang bahagi (mga pamagat, header, field), pati ang mga call sign na iginuguhit sa bandmap at ang mga sulat sa mapa. Ipinapakita ng preview ang pinili; ibinabalik ng **Ripristina** (I-reset) ang isang hanay sa «come il resto / auto», ibinabalik ng **Ripristina tutte le sezioni** (I-reset ang lahat ng bahagi) ang lahat. Agad na umiiral ang mga pinili pagkatapos ng OK, nang hindi nire-restart, at idinaragdag sa pangkalahatang Laki (%).
 
-Ang **Tema chiaro / scuro** (Maliwanag / madilim na tema, sa menu na Impostazioni) ay agad nagpapalit ng mga kulay; default ang madilim na tema.
+Ang **Tema** (menu na Visualizza › Tema, View › Tema) ay pumipili ng isa sa anim na tema ng NBMODES-IC8TEM: **Chiaro** (Maliwanag), **Notte** (Gabi), **Nero** (Itim), **Pastello azzurro** (Pastel na asul), **Malva** (Mauve) at **Scia meteorica** (Bakas ng meteor) (madilim ang Notte, Nero at Scia meteorica). Minamarkahan ng tuldok ang ginagamit na tema; agad na umiiral ang pagpapalit, nang hindi nire-restart, pati sa band map, mga mapa at mga dialog window, at nananatili itong naka-save. Default ang Notte; ang gumagamit ng lumang madilim na tema ay makakakita ng Notte, ang gumagamit ng maliwanag ay makakakita ng Chiaro.
 
 ### Ang mga panel
 
@@ -200,7 +203,7 @@ Ang **Tema chiaro / scuro** (Maliwanag / madilim na tema, sa menu na Impostazion
 
 **Check partial.** Apat na grupo: mga call sign ng MASTER.SCP/Master.dta na naglalaman ng tina-type mo (may kulay ang eksaktong tugma), **N+1** (mga call sign na naiiba ng isang tanda, nakaayos ayon sa karaniwang mali ng mode), **Nel log** (Sa log: mga huling QSO na may kahawig na call sign; kulay-abo ang nasa kasalukuyang banda), **Call history / locatore** (call history / locator). Click sa isang call sign: napupunta ito sa field ng call sign.
 
-**Mga multiplier ayon sa banda at mode** (**Modifica › Moltiplicatori per banda e per modo…** (Edit › Mga multiplier ayon sa banda at mode…) o **Ctrl+M**): isang window na may talahanayan para sa bawat uri ng multiplier (bansa, zone, IOTA, lalawigan…); para sa bawat nakuhang halaga, may tsek sa mga kolum ng mga banda at mode (CW, SSB, DIG) kung saan mo na ito nakuha, at sa ibaba ang mga kabuuan. Kusa itong nag-a-update sa bawat QSO; sinasala ng kahong **Cerca** (Hanapin) (hal. DL, 14, EU-031).
+**Mga multiplier ayon sa banda at mode** (**Visualizza › Moltiplicatori per banda e per modo…** (View › Mga multiplier ayon sa banda at mode…) o **Ctrl+M**): isang window na may talahanayan para sa bawat uri ng multiplier (bansa, zone, IOTA, lalawigan…); para sa bawat nakuhang halaga, may tsek sa mga kolum ng mga banda at mode (CW, SSB, DIG) kung saan mo na ito nakuha, at sa ibaba ang mga kabuuan. Kusa itong nag-a-update sa bawat QSO; sinasala ng kahong **Cerca** (Hanapin) (hal. DL, 14, EU-031). Sa ilalim ng bawat talahanayan ay may buod: ilan na ang nakuha mo sa ilang posible at ang listahan ng mga kulang pa, kapag kilala ang buong hanay (mga probinsya, estado ng US, seksyon at iba pang listahan ng contest; mga CQ zone 1–40 at ITU zone 1–90); sa IOTA, kapag naka-load ang opisyal na listahan, ang bilang ayon sa kontinente (EU, AF, AS, NA, OC, SA, AN). Sa mapa, ipinapakita ng pagpipiliang **Isole IOTA** (Mga isla ng IOTA) ang mga nakuhang grupo nang kulay-kahel sa ibabaw ng lahat ng grupo sa listahan.
 
 **Punteggio** (Iskor). Talahanayan bawat banda na may QSO, puntos at isang kolum para sa bawat uri ng multiplier, pagkatapos ang mga kabuuan, ang iskor, ang pormula, (mula 50 MHz pataas) ang mga kolum na **Media pt** (Avg puntos) (puntos bawat QSO, ayon sa kalkulasyon ng regulasyon) at **Media km** (Avg km) (tunay na average ng distansya, walang multiplier o bonus na puntos), ang mga dupe, ang rate sa huling 10 at 100 QSO at ang tagal.
 
@@ -230,7 +233,7 @@ Kapag nagbukas ka ng contest:
 
 ### Ang file ng log
 
-Ang `.yalog` na log ay isang text file na dinadagdagan lamang: bawat entry, pagbabago, pagbura at QTC ay isang linyang isinusulat agad sa disk. Kung mamatay ang PC, ang pinakamarami nang mawawala ay ang kasalukuyang QSO; ang linyang naiwang kalahati matapos ang crash ay nilalaktawan sa muling pagbasa. Ang **Impostazioni › Apri cartella dei log** (Mga setting › Buksan ang folder ng mga log) ay nagbubukas ng folder.
+Ang `.yalog` na log ay isang text file na dinadagdagan lamang: bawat entry, pagbabago, pagbura at QTC ay isang linyang isinusulat agad sa disk. Kung mamatay ang PC, ang pinakamarami nang mawawala ay ang kasalukuyang QSO; ang linyang naiwang kalahati matapos ang crash ay nilalaktawan sa muling pagbasa. Ang **File › Apri cartella dei log** (File › Buksan ang folder ng mga log) ay nagbubukas ng folder.
 
 ### Datos at kategorya ng contest na ito
 
@@ -317,7 +320,18 @@ Pagkatapos ay may mga **malambot na babala**, ang pinakamadalas na mali sa pagsu
 - serial number na mas mataas nang husto kaysa sa mga natanggap sa huling dalawang oras (kailangan ng hindi bababa sa 10 QSO);
 - sa VHF, distansyang higit sa 1500 km.
 
+- IOTA: reference na wala sa listahan, ng ibang bansang DXCC kaysa sa callsign, o iba sa lumalabas para sa callsign na iyon (mula sa log, sa call history, sa isang spot ng cluster o sa bansa).
+
 Sa unang Enter lumalabas ang babala (dilaw, may «Invio di nuovo per registrare», ibig sabihin Enter muli para itala); sa ikalawang Enter, naitatala ang QSO.
+
+### IOTA: grupo at multiplier sa kabilang mode
+
+Sa mga contest na may field na IOTA (RSGB IOTA):
+
+- kapag may reference ang field, sa unang hanay sa ilalim ng mga field ay lumalabas ang **riferimento · nome del gruppo** (reference · pangalan ng grupo) (hal. «EU-017 · Eolie (Aeolian) Islands»); kailangan ang listahan ng IOTA sa folder na `dati` (kabanata 2);
+- kapag naisulat na ang callsign, kusang napupunan ang walang lamang field na IOTA ng inaasahang reference: una ang mula sa log ng contest, saka ang call history, saka ang huling spot ng cluster na may reference sa komento, at sa huli ang bansang DXCC kung tumutugma ito sa iisang grupo ng IOTA (hal. G = EU-005). Kung itatama mo ito, ang iyo ang mananatili;
+- dilaw ang mga babala: reference na hindi umiiral, ng ibang bansang DXCC, iba sa inaasahan;
+- sa mga contest kung saan ang parehong multiplier ay binibilang ayon sa banda **at ayon sa mode** (IOTA: CW at SSB), kung nakuha ang reference sa isang mode pero hindi sa kabila, lalabas halimbawa ang «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (nakuha ang IOTA EU-005 sa CW sa 20 m, kulang sa SSB): ito ang sandali para humingi ng QSY sa phone, o tandaan ito kapag lumipat ang istasyon sa SSB.
 
 ### Mga utos sa field ng call sign
 
@@ -337,7 +351,7 @@ Kusang kinukuwenta muli ang iskor sa bawat QSO, pagbabago o pagbura. Nananatili 
 
 | Aksyon | Paano |
 |---|---|
-| Baguhin ang isang QSO | double-click sa hanay, o **Modifica › Modifica QSO selezionato** (Edit › Baguhin ang napiling QSO) |
+| Baguhin ang isang QSO | double-click sa hanay, o **Modifica › Modifica QSO selezionato (o l'ultimo)** (Edit › Baguhin ang napiling QSO (o ang huli)) |
 | Burahin ang isang QSO | Del sa hanay, o **Modifica › Cancella QSO selezionato** (Edit › Burahin ang napiling QSO) |
 | I-undo ang huling pagbabago | **Ctrl+Shift+Z**, o **Modifica › Annulla ultima modifica al log** (Edit › I-undo ang huling pagbabago sa log) |
 | Burahin ang linya ng pagpasok | **Alt+W** |
@@ -402,7 +416,7 @@ Sa seksyong RTTY ng window ng mga macro ay may **A capo automatico — A capo pr
 
 ### Pag-import ng mga macro ng N1MM
 
-Ang **File › Importa macro N1MM (.mc)…** (File › I-import ang mga macro ng N1MM…) ay nagbabasa ng isa o higit pang `.mc` na file. Ginagamit ang mga key na F1–F12 ng unang seksyon (RUN); hindi binabasa ang mga S&P macro na kasunod. Ganito tinutukoy ang grupo: file na may WAV o «SSB» sa pangalan → mga voice message; «Digi» o «RTTY» sa pangalan, o `{TX}` sa teksto → RTTY; kung hindi ay CW. Kino-convert ang mga variable ng N1MM (`{SENTRST}` → 599, `#` → `{NR}`); inaalis ang mga hindi kilala ng YA-CONTEST.
+Ang **File › Importa › Macro N1MM (.mc)…** (File › I-import › Mga macro ng N1MM…) ay nagbabasa ng isa o higit pang `.mc` na file. Ginagamit ang mga key na F1–F12 ng unang seksyon (RUN); hindi binabasa ang mga S&P macro na kasunod. Ganito tinutukoy ang grupo: file na may WAV o «SSB» sa pangalan → mga voice message; «Digi» o «RTTY» sa pangalan, o `{TX}` sa teksto → RTTY; kung hindi ay CW. Kino-convert ang mga variable ng N1MM (`{SENTRST}` → 599, `#` → `{NR}`); inaalis ang mga hindi kilala ng YA-CONTEST.
 
 ## 7. CW
 
@@ -463,6 +477,10 @@ Kapag naka-on ang **Decodificatore CW** (CW decoder) (default) sa CW mode, ipina
 Pinipili ng drop-down na menu sa pamagat ng panel ang nakikitang segundo: 3, 5, 8, 10, 15, 20 s (default 10); nananatili ang pinili.
 
 Hindi ipinapakita ng na-decode na teksto ang oras; kasama ang mga oras na UTC, napupunta ito sa file na `log/decodifica_AAAAMMGG.txt`.
+
+**Mga callsign mula sa decoder.** Binabasa ng programa ang na-decode na teksto at kinukuha ang callsign kahit dumating itong «magkakadikit», gaya ng nangyayari sa totoong mga signal: sa «CQCQW3RJ W3R J W3RJ» inihihiwalay nito ang CQ na nakadikit sa unahan, pinagdudugtong ang mga putol na bahagi («W3R J» → W3RJ) at pinananatili ang anyong pinakamaraming beses naulit. Tinatanggap ang callsign kung dumating ito nang dalawang beses o pagkatapos ng CQ, TEST, DE o QRZ; kinukumpirma ito ng MASTER.SCP, ng call history at ng log (ang hindi kilala ng mga database ay dapat parehong naulit at pagkatapos ng CQ). Kapag nakilala ito, nagiging **berde** ang callsign sa natanggap na teksto (ang pag-click sa «CQCQW3RJ» ay naglalagay ng W3RJ sa field), sa ilalim ng field at sa itaas ng check partial ay lumalabas ang **«Dal decodificatore: W3RJ (CQ)»** (Mula sa decoder; click = sa field) at sa band map ay may lalabas na spot na **SKM** sa frequency nito. Sa **S&P**, kung walang laman ang field ng callsign, kusang napupunta roon ang callsign (kahong **Nominativo dal decodificatore** (Callsign mula sa decoder), naka-on bilang default; hindi kailanman para sa dupe); sa **RUN** hindi ginagalaw ang field: sapat ang isang click. Pagkatapos ng QSY na higit sa 150 Hz, nagsisimula muli mula sa umpisa.
+
+**Audio skimmer (passband ng receiver).** Kapag naka-on ang kahon (default), napupunta rin ang parehong audio ng radyo sa isang skimmer na sabay-sabay na nagde-decode ng **lahat ng CW sa loob ng filter** (tono mula 200 hanggang 3200 Hz, hanggang 8 signal, nauuna ang pinakamalakas, kahit 70 Hz lang ang pagitan), hindi lang ang nasa pitch. Ang mga callsign na tumatawag ng **CQ o TEST** (hal. «CQ IZ0JNY», «TEST IZ0JNY») o umuulit ay napupunta sa band map bilang spot na **SKM** (mapusyaw na asul na rombo, «SKM nn wpm»), sa totoong frequency: dial + (tono − pitch), baligtad sa CW-R. Para makakita ng mas marami, mainam ang malapad na filter (2,4–3 kHz); habang nagta-transmit hindi nakikinig ang skimmer at nagsisimula itong muli sa bawat QSY. Sinasabi ng status line ng panel kung ilang channel ang bukas at ilang spot na ang naibigay. Mahusay nitong nakakayanan ang malilinis na signal mula mga 5 dB sa itaas ng ingay sa 500 Hz (mga 10 dB sa sarili nitong channel na 31 Hz), kahit sa 38 WPM; kapag may QRM, malakas na QSB o hindi pantay na manual na pag-key, maaari itong mawalan o magkamali ng mga character, kaya ang umuulit o sumusunod sa CQ/TEST lang ang tinatanggap.
 
 ## 8. RTTY
 
@@ -651,7 +669,7 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 
 > ℹ Paalala: Gumagana ang diversity sa audio ng radyo mula sa sound card. Sa mga radyong nasa network (LAN audio) puwedeng gamitin ang SDR nang mag-isa.
 
-**Panadapter.** Binubuksan ng **Impostazioni › Panadapter SDRplay…** (Mga setting › SDRplay panadapter…) ang isang hiwalay na window (puwedeng ilipat sa ibang screen) na may spectrum (sa itaas) at waterfall (sa ibaba) ng buong bandang tinatanggap ng SDR (192 kHz bilang default), pati sa labas ng CW: kung hindi pa nakabukas ang SDR, binubuksan ito para sa panadapter.
+**Panadapter.** Binubuksan ng **Visualizza › Panadapter (SDRplay / IC-7610)…** (View › Panadapter (SDRplay / IC-7610)…) ang isang hiwalay na window (puwedeng ilipat sa ibang screen) na may spectrum (sa itaas) at waterfall (sa ibaba) ng buong bandang tinatanggap ng SDR (192 kHz bilang default), pati sa labas ng CW: kung hindi pa nakabukas ang SDR, binubuksan ito para sa panadapter.
 
 - nasa tunay na frequency ang scale sa itaas, pati may transverter (ng radyo o ng SDR);
 - ang **kulay-kahel na linya** ay ang frequency ng radyo; sa ilalim ng mouse, may putol-putol na linyang nagsasabi ng frequency ng puntong iyon;
@@ -666,7 +684,7 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 
 **Mga VHF contest: chat ng ON4KST at cluster.** Kapag nakabukas ang module na **YA-CONTEST-VHF** at nakakonekta sa chat ng ON4KST, ang mga mensaheng may frequency sa banda ng contest («QRV 144.300», «cq 144,050 cw», «144300», pati ang daglat na «.370», na umiiral sa kasalukuyang banda) ay umaabot sa panadapter: lumalabas ang istasyon sa spectrum na may **lilang** label at kahon. Sa mga VHF contest (mga banda mula 50 MHz pataas) may **kolum** sa kanan na may mga mensahe ng ON4KST na may frequency (may markang KST) at ang mga spot ng cluster sa banda, ang pinakabago sa itaas; click sa isang linya = QSY at call sign sa field. Ipinapakita o itinatago ito ng kahong **Elenco** (Listahan).
 
-**Bilis, average at mga kulay.** Sa bar ng panadapter, at sa **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Mga setting › Radyo, keyer at audio… › SDRplay panadapter):
+**Bilis, average at mga kulay.** Sa bar ng panadapter, at sa **Impostazioni › Radio, keyer e audio… › Panadapter** (Mga setting › Radyo, keyer at audio… › Panadapter):
 
 - **righe/s** (linya/s): bilis ng waterfall (mula 2 hanggang 40 linya bawat segundo);
 - **media** (average): average ng spectrum sa humigit-kumulang N linya (1 = wala): mas kalmadong linya ang nagpapakita nang mas mabuti sa mahihinang signal;
@@ -675,9 +693,43 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 
 Sa pagbukas, napupuno ang waterfall mula sa itaas: sa ilalim ay ang pinakamababang kulay ng palette hanggang umabot sa ibaba ang kasaysayan.
 
-**CW skimmer (mga VHF contest).** Sa mga VHF contest, habang tumatanggap ang SDR (bukas ang panadapter o may pagtanggap ng CW mula sa SDR), kusang dine-decode ng YA-CONTEST ang CW ng buong natanggap na banda: hinahanap nito ang makikitid na carrier sa itaas ng ingay (ang pinakamalalakas muna, hanggang 12 nang sabay bilang default), dine-decode ang bawat isa gamit ang klasikong decoder at kinukuha ang mga call sign. Pumapasok lamang ang isang call sign sa band map kung dalawang beses itong natanggap, o isang beses pagkatapos ng CQ, TEST o DE kung kilala ito ng MASTER.SCP; ang locator na ipinadala kaagad pagkatapos ay inilalagay sa tabi (SKM JN45). May **mapusyaw na asul na diyamante** ang mga spot ng skimmer sa harap ng call sign at «SKM» na may bilis sa kanan; sa panadapter, may putol-putol na kahon ang label at sa kolum sa gilid ang markang SKM. Ang frequency ay ang tunay na frequency ng carrier (kasama ang mga transverter). Ang mga call sign na nagtatapos sa **/B** ay mga **beacon**, gayundin ang lahat ng decode sa mga segment ng beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): kulay **amber**, naka-italic, may salitang «beacon»; hindi sila bago at hindi multiplier, nilalaktawan sila ng Ctrl+Up/Down at dinadala lamang ng click ang radyo para pakinggan sila, nang walang call sign sa field. Ino-on o ino-off ito ng kahong **Skimmer** sa bar ng panadapter (sa tabi: mga bukas na channel at mga nahanap na call sign); sa **Impostazioni › Radio, keyer e audio… › Panadapter SDRplay** (Mga setting › Radyo, keyer at audio… › SDRplay panadapter) naroon din ang bilang ng mga **channel** at ang **minimum na SNR** (10 dB bilang default, sinusukat sa channel na humigit-kumulang 100 Hz). Mahusay ang pag-decode sa mga signal mula humigit-kumulang 6 dB sa itaas ng ingay sa 500 Hz; sa ibaba nito, o kapag malakas ang QSB at hindi regular ang manu-manong pag-key, maaari itong mawalan ng mga character o magkamali: ang call sign na may «?» sa band map ay maaaring mali (wala ito sa MASTER.SCP pero may kahawig).
+**CW skimmer (mga VHF contest; sa IC-7610 pati sa HF).** Sa mga VHF contest, habang tumatanggap ang SDR (bukas ang panadapter o may pagtanggap ng CW mula sa SDR), kusang dine-decode ng YA-CONTEST ang CW ng buong natanggap na banda: hinahanap nito ang makikitid na carrier sa itaas ng ingay (ang pinakamalalakas muna, hanggang 12 nang sabay bilang default), dine-decode ang bawat isa gamit ang klasikong decoder at kinukuha ang mga call sign. Pumapasok lamang ang isang call sign sa band map kung dalawang beses itong natanggap, o isang beses pagkatapos ng CQ, TEST o DE kung kilala ito ng MASTER.SCP; ang locator na ipinadala kaagad pagkatapos ay inilalagay sa tabi (SKM JN45). May **mapusyaw na asul na diyamante** ang mga spot ng skimmer sa harap ng call sign at «SKM» na may bilis sa kanan; sa panadapter, may putol-putol na kahon ang label at sa kolum sa gilid ang markang SKM. Ang frequency ay ang tunay na frequency ng carrier (kasama ang mga transverter). Ang mga call sign na nagtatapos sa **/B** ay mga **beacon**, gayundin ang lahat ng decode sa mga segment ng beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): kulay **amber**, naka-italic, may salitang «beacon»; hindi sila bago at hindi multiplier, nilalaktawan sila ng Ctrl+Up/Down at dinadala lamang ng click ang radyo para pakinggan sila, nang walang call sign sa field. Ino-on o ino-off ito ng kahong **Skimmer** sa bar ng panadapter (sa tabi: mga bukas na channel at mga nahanap na call sign); sa **Impostazioni › Radio, keyer e audio… › Panadapter** (Mga setting › Radyo, keyer at audio… › Panadapter) naroon din ang bilang ng mga **channel** at ang **minimum na SNR** (10 dB bilang default, sinusukat sa channel na humigit-kumulang 100 Hz). Mahusay ang pag-decode sa mga signal mula humigit-kumulang 6 dB sa itaas ng ingay sa 500 Hz; sa ibaba nito, o kapag malakas ang QSB at hindi regular ang manu-manong pag-key, maaari itong mawalan ng mga character o magkamali: ang call sign na may «?» sa band map ay maaaring mali (wala ito sa MASTER.SCP pero may kahawig).
 
 Kapag isinara ang window, pinapatay ang SDR kung hindi ito kailangan sa CW.
+
+### IC-7610: I/Q mula sa USB 3 port para sa panadapter at skimmer
+
+May **USB 3** na saksakan sa likod ng IC-7610 na nagpapadala ng I/Q ng receiver: 1,92 milyong sample bawat segundo, ibig sabihin mga **±960 kHz** sa paligid ng frequency ng radyo. Magagamit ito ng YA-CONTEST sa halip na SDRplay bilang pinagmumulan ng **panadapter** at ng **CW skimmer**: parehong spectrum, waterfall, mga label ng spot, click = QSY, right-click = split, zoom. Sa HF halos buong banda ang nakikita; sa VHF, kapag ang radyo ay nasa IF ng transverter, ipinapakita ng iskala ang totoong mga frequency (144 MHz, hindi 28 MHz) dahil sa transverter ng radyo (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Mga setting › Radyo, keyer at audio… › Transverter › Sa radyo). Gumagana rin sa HF ang CW skimmer gamit ang IC-7610, kung naka-on ang kahong **Skimmer**, sa mga ±200 kHz sa paligid ng frequency ng radyo (ibinababa sa 480 kS/s ang I/Q para sa skimmer para hindi mabigatan ang PC); sa mga VHF contest gumagana ito gaya ng sa SDRplay. Ang CW channel sa diversity ay nananatiling sa SDRplay lamang.
+
+**Ang kailangan.**
+
+- Ang **D3XX driver ng FTDI** (ang USB 3 na saksakan ng IC-7610 ay isang FTDI FT60x chip, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Ang user ang nag-i-install nito mula sa site ng FTDI (pahinang «D3XX drivers»): sa Windows FTD3XX.dll, sa Linux libftd3xx.so, sa macOS libftd3xx.dylib. **Hindi ito kasama sa YA-CONTEST** at nilo-load lang ito ng programa kung naroon; kung wala, sinasabi ng IC-7610 panadapter na kulang ito at gumagana ang natitirang bahagi ng programa gaya ng dati. Ipinamamahagi rin ng Icom ang driver sa sarili nitong I/Q package para sa HDSDR (suriin sa naka-install na bersyon).
+- Isang **mahusay na USB 3 cable** na nakakonekta **direkta** sa PC, walang hub. Kung mawala ang device pagkaraan ng ilang sandali, ikonekta muli ang cable o patayin at buhayin muli ang radyo.
+- Ang CAT ng radyo na nakakonekta gaya ng dati (USB 2, LAN o COM): ang gitna ng spectrum ay ang frequency na nababasa sa CAT.
+- Walang ibang programa (HDSDR o katulad) ang dapat magbukas ng I/Q port sa parehong oras.
+
+**Mga setting** (**Impostazioni › Radio, keyer e audio… › Panadapter**):
+
+- **Sorgente I/Q** (Pinagmumulan ng I/Q): SDRplay o **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: D3XX library): walang laman = hahanapin ang library sa mga karaniwang path; kung hindi, ang file (hal. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) o ang folder na naglalaman nito. Nakasulat sa tabi kung natagpuan ang library;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: paglipat ng gitna) at **IC-7610: spettro invertito** (IC-7610: baligtad na spectrum): tingnan sa ibaba.
+
+Sa pagbukas ng panadapter, binubuksan ng YA-CONTEST ang USB 3 na saksakan, binubuksan ang I/Q output ng radyo (CI-V command 1A 0B 01) at palagi itong pinapatay sa pagsara (1A 0B 00), pati kapag lumalabas sa programa. Kung wala ang radyo o natanggal ang cable, isinusulat ito ng panadapter at kusang sumusubok muli bawat 3 segundo. Kapag nagpalit ng frequency ang radyo, sinusundan ito ng gitna ng spectrum at dumudulas pagilid ang waterfall sa halip na magsimula muli.
+
+**Susuriin sa unang pagsubok sa radyo.** Dalawang bagay ang hindi nasubukan nang walang IC-7610:
+
+1. **Nasaan ang gitna.** Itinuturing ng YA-CONTEST na gitna ng I/Q ang frequency ng radyo na nababasa sa CAT (VFO MAIN). I-tune ang isang kilalang signal (isang beacon, carrier ng calibrator, istasyon sa CW na zero beat) at tingnan kung tumatama ang kulay-kahel na linya ng radyo sa signal. Kung lumilitaw na nailipat ang signal nang isang takdang halaga, isulat ang diperensya sa **spostamento del centro (Hz)** (positibo kung ang gitna ng I/Q ay nasa itaas ng frequency ng radyo). Suriin din kung sinusundan ng I/Q ang receiver na MAIN o SUB at ang frequency na ipinapakita ng radyo (halimbawa sa CW o may RIT); kung sinusundan nito ang SUB, panatilihin ang frequency ng trabaho sa MAIN.
+2. **Baligtad na spectrum.** Itaas nang ilang kHz ang frequency ng radyo: dapat lumipat pakaliwa ang mga signal sa spectrum. O ilagay ang radyo nang ilang kHz sa ibaba ng isang kilalang signal: dapat itong lumabas sa kanan ng kulay-kahel na linya. Kung baligtad, lagyan ng tsek ang **spettro invertito**.
+
+**Linux: mga pahintulot sa USB device.** Kung walang pahintulot, lumalabas ang IC-7610 pero hindi nabubuksan (sinasabi ito ng panadapter). Bilang administrator, gumawa ng file na `/etc/udev/rules.d/60-ic7610.rules` na may isang hanay na nagbibigay ng access sa grupo ng iyong user, hindi sa lahat (walang `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Pagkatapos ay `sudo udevadm control --reload-rules && sudo udevadm trigger`, suriin na kasapi ka ng grupo (`groups`; kung hindi: `sudo usermod -aG plugdev $USER` at mag-login muli) at ikonekta muli ang cable. Sa halip na `plugdev` maaari kang gumamit ng sariling grupo na ang user mo lang ang kasapi.
+
+> ℹ Paalala: Ang protocol ng USB 3 na saksakan (mga CI-V command sa pipe 0x02, mga sagot sa 0x82, 16-bit na I/Q sa 0x84) ay ang idinokumento ng ic7610ftdi ni Christoph Berg DF7CB (lisensyang MIT). Kapag may YA_FAKE_IC7610=1 sa environment, gumagamit ang IC-7610 panadapter ng simulated na radyo, para masubukan ang interface nang walang radyo.
 
 ### Transverter
 
@@ -797,7 +849,9 @@ Ipinapakita ng panel na **Bandmap e cluster** ang mga spot ng kasalukuyang banda
 - **Ctrl+A**: ipinapakita o itinatago ang band map (sa malaking layout nagsasara ang column at lumalapad ang log);
 - sa **Impostazioni › Rete…** (Mga setting › Network…), seksiyong **Band map**: ang **pagkakasunod** (pataas o pababang frequency mula itaas hanggang ibaba) at ang **mga bakanteng puwang**: kung naka-check ang kahon, kinukulayan ng napiling kulay ang mga bahagi ng banda na hindi bababa sa 500 Hz (CW, RTTY, digital) o 3,5 kHz (SSB, AM, FM) ang layo sa anumang spot (default na transparent na berde, #3338B000); doon binabago ang dalawang value. Kinukuwenta lang ang mga ito mula sa mga natanggap na spot: ang puwang na walang spot ay hindi tiyak na bakante sa ere;
 
-- mga kulay gaya ng sa N1MM: berde ang may halagang hindi bababa sa dalawang magkaibang multiplier, pula ang may halagang isa, mapusyaw na asul ang mga bago, kulay-abo at may guhit ang mga dupe; kinukuwenta muli ang kalagayan batay sa log sa bawat pagbabago;
+- mga kulay gaya ng sa N1MM: berde ang may halagang hindi bababa sa dalawang magkaibang multiplier, pula ang may halagang isa, mapusyaw na asul ang mga bago, kulay-abo at may guhit ang mga dupe; kinukuwenta muli ang kalagayan batay sa log sa bawat pagbabago, ayon sa banda at ayon sa mode;
+- **mahalaga ang komento ng spot**: binabasa rito ng programa ang mga value ng exchange na kailangan ng bukas na contest at ginagamit ang mga ito para sabihin kung multiplier ang spot. Kinikilala nito ang mga reference ng IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), ang mga locator («JN61FW»; kapag may dalawang locator sa anyong «IO91<ES>JN70», ang ikalawa ang ginagamit, ang sa na-spot na istasyon), ang mga CQ zone («Z14», «zone 14», «CQZ 14») at ITU zone («ITU 28»), ang mga code sa mga listahan ng contest (probinsya, estado ng US, probinsya ng VE, seksyon…) kapag iisa lang ang nasa komento o naroon ang keyword («PROV NA», «STATE IN», «DOK P03»). Ang mga karaniwang salitang kahawig ng code (IN, OR, ME, NA, TO…) ay tinatanggap lang pagkatapos ng keyword. Ang sinabi ng isang spot ay nananatiling alam para sa istasyon kahit dumating ang kasunod na spot na walang komento (hal. mula sa RBN); kung walang sinasabi ang komento, ang log, call history, bansa (IOTA) at mga kilalang locator ang ginagamit;
+- sa mga IOTA contest, nasa tabi ng callsign ang nabasang reference; kung nakuha na ang multiplier sa mode ng spot pero kulang pa sa kabilang mode sa parehong banda, lumalabas ang **→SSB** (o **→CW**), at pagdating ng spot ay may maikling mensahe sa ibaba («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Umiiral ito para sa lahat ng contest na ang mga multiplier ay binibilang ayon sa mode;
 - hindi pumapasok ang mga spot ng mga bandang wala sa contest; hindi ipinapakita ang mga spot ng mga mode na wala sa contest (ang mode ay ang idineklara ng spot, kung wala ay hinuhulaan mula sa frequency);
 - **click** sa isang spot: QSY, call sign sa field at paglipat sa S&P, tulad ng N1MM;
 - **Ctrl+Up / Ctrl+Down**: naunang o susunod na spot sa banda, nilalaktawan ang mga dupe.
@@ -874,7 +928,7 @@ Ang **Invia il punteggio** (Ipadala ang iskor) ay nagpapadala ng iskor bawat n m
 
 Gamit ang **Invia i QSO a Club Log** (Ipadala ang mga QSO sa Club Log), bawat QSO na kakaitala lang ay napupunta sa clublog.org sa **DXpedition** na contest; gamit ang **Anche nei contest** (Pati sa mga contest), sa lahat ng contest. Kapag walang network, nananatili ang mga QSO sa pila at ipinapadala pagbalik nito. Kailangan ang **E-mail**, **Password** (mas mabuti ang «Application Password» ng Club Log), **Nominativo del log** (Call sign ng log; walang laman = ang sa istasyon) at ang **Chiave API** (API key), na ibinibigay ng Club Log kapag hiniling sa helpdesk nito.
 
-Ang **Impostazioni › Invia tutto il log a Club Log** (Mga setting › Ipadala ang buong log sa Club Log) ay nagpapadala ng buong log sa isang file: para sa unang pagpapadala o pagkatapos ng mahabang pagkawala ng network.
+Ang **File › Invia tutto il log a Club Log** (File › Ipadala ang buong log sa Club Log) ay nagpapadala ng buong log sa isang file: para sa unang pagpapadala o pagkatapos ng mahabang pagkawala ng network.
 
 ### QRZ.com
 
@@ -884,14 +938,14 @@ Ang **Impostazioni › Invia tutto il log a Club Log** (Mga setting › Ipadala 
 
 ## 14. Mga export at pagpapadala ng log
 
-Menu na **File**:
+Menu na **File › Esporta** (File › I-export):
 
 | Item | File |
 |---|---|
-| Esporta Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 kasama ang header at kategorya ng contest, ang idineklarang iskor at ang mga QTC |
-| Esporta ADIF… | `NOMINATIVO_CONTEST.adi` |
-| Esporta EDI (VHF)… | isang file na `NOMINATIVO_banda.edi` bawat banda (REG1TEST), sa folder na pipiliin mo; ang mode ng bawat QSO sa SSB/CW ay kinukuha mula sa dalawang report (2 digit = phone, 3 digit = CW): 1 SSB, 2 CW, 3 ipinadalang SSB at natanggap na CW, 4 ipinadalang CW at natanggap na SSB. Para sa halong QSO, sapat nang itama ang natanggap na report |
-| Esporta CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 kasama ang header at kategorya ng contest, ang idineklarang iskor at ang mga QTC |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | isang file na `NOMINATIVO_banda.edi` bawat banda (REG1TEST), sa folder na pipiliin mo; ang mode ng bawat QSO sa SSB/CW ay kinukuha mula sa dalawang report (2 digit = phone, 3 digit = CW): 1 SSB, 2 CW, 3 ipinadalang SSB at natanggap na CW, 4 ipinadalang CW at natanggap na SSB. Para sa halong QSO, sapat nang itama ang natanggap na report |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, puntos at multiplier bawat banda, mga dupe, QTC, ODX, iskor |
 
@@ -904,7 +958,7 @@ Mga katangian ng Cabrillo, ayon sa mga regulasyon:
 - kolum ng transmitter para sa WRTC at multi-two;
 - CQ WW RTTY: «DX» para sa mga istasyong labas sa USA at Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Pag-import.** Ang **File › Importa Cabrillo/ADIF…** (File › I-import ang Cabrillo/ADIF…) ay nagdaragdag ng mga QSO sa bukas na contest, nilalaktawan ang mga naroon na (parehong call sign, banda, mode at oras). Ang **File › Importa definizione N1MM (.udc)…** (File › I-import ang kahulugan ng N1MM…) ay nagdaragdag ng contest (naka-save sa `contest` sa profile): suriin ang puntos at multiplier, hindi lahat ay inilalarawan ng UDC.
+**Pag-import.** Ang **File › Importa › Log Cabrillo o ADIF…** (File › I-import › Log na Cabrillo o ADIF…) ay nagdaragdag ng mga QSO sa bukas na contest, nilalaktawan ang mga naroon na (parehong call sign, banda, mode at oras). Ang **File › Importa › Definizione di contest N1MM (.udc)…** (File › I-import › Kahulugan ng contest ng N1MM…) ay nagdaragdag ng contest (naka-save sa `contest` sa profile): suriin ang puntos at multiplier, hindi lahat ay inilalarawan ng UDC.
 
 Ang pagpapadala ng log sa organizer ay ginagawa mula sa website nito o sa email, gamit ang na-export na Cabrillo (o EDI) na file.
 
@@ -982,6 +1036,10 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 | Numeri abbreviati | naka-on | sa natanggap na serial number N = 9, T = 0, A = 1 |
 | Filtro CW della radio (Hz) | 500 | lapad ng filter ng radyo: doon naghahanap ang decoder at ipinapakita ito ng waterfall |
 | Pitch CW (Hz) | 600 | tono ng CW sa pagtanggap na nakatakda sa radyo |
+| Nominativo dal decodificatore | naka-on | sa S&P kusang napupunta ang nakilalang callsign sa walang lamang field; sa RUN iminumungkahi lamang |
+| Skimmer audio (banda passante del ricevitore) | naka-on | sabay-sabay na dine-decode ang lahat ng CW sa loob ng filter ng radyo at inilalagay sa band map (SKM) |
+| Canali dello skimmer audio | 8 | mga signal na sabay na dine-decode (1–16) |
+| SNR minimo dello skimmer audio (dB) | 10 | 4–30; mas mababa = mas maraming mahinang signal pero mas maraming mali |
 
 **Audio**: **Ingresso (dalla radio)** (Input, mula sa radyo) at **Uscita (verso la radio)** (Output, papunta sa radyo), default ang mga default na card.
 
@@ -1009,18 +1067,15 @@ Ang kahulugan ay nasa mga kabanata 11, 12 at 13.
 
 Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTTY ay mayroon ding **A capo automatico**, awtomatikong bagong linya) at **Fonia (SSB)** (Phone): mga kabanata 6 at 9. Bumubukas din ang window sa right-click sa isang F button.
 
-### Mga direktang item ng menu na Impostazioni (Mga setting)
+### Ang mga menu sa madaling salita
 
-| Item | Ginagawa |
+| Menu | Mga item |
 |---|---|
-| Invio: … — cambia | ESM ↔ estilong CT/QARTest |
-| Righe del log: … — cambia | lahat, huling 5, 10, 15, 20 |
-| Tema chiaro / scuro | pinapalitan ang tema |
-| Scarica cty.dat e MASTER.SCP aggiornati | kabanata 2 |
-| Invia tutto il log a Club Log | kabanata 13 |
-| Apri cartella banche dati… | folder na `dati` |
-| Apri cartella messaggi vocali… | folder na `voce` |
-| Apri cartella dei log | folder na `log` |
+| File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E) |
+| Modifica | Bawiin ang huling pagbabago sa log (Ctrl+Maiusc+Z); Baguhin ang napiling QSO o ang huli (Ctrl+Maiusc+S); Burahin ang napiling QSO (Canc); Tala para sa kasalukuyang QSO (Alt+N) |
+| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES) |
+| Impostazioni | Istasyon; Datos at kategorya ng contest na ito; Radyo, keyer at audio; Network; Mga macro at voice message; Enter: ESM ↔ estilong CT/QARTest; **Banche dati** (Mga database: i-download ang cty.dat at MASTER.SCP, buksan ang folder na `dati`, listahan ng IOTA: pahina ng mga download at folder, i-reload ang mga database); Buksan ang folder ng mga voice message (`voce`) |
+| Aiuto | Manwal ng paggamit (Maiusc+F1), Manwal sa PDF, Mga shortcut key (Alt+H); Mga nagbagong patakaran, Suriin ngayon ang mga patakaran; Suriin ang mga update ng programa, Awtomatikong pagsuri oo/hindi; file ng diagnosis; Impormasyon at pagkilala |
 
 ## 16. Mga shortcut key
 
@@ -1178,7 +1233,7 @@ Ang VHF module ay pangalawang programa, ang **YA-CONTEST-VHF**, para sa pangalaw
 - ang banda ng radyo;
 - ang callsign na tina-type mo sa field: kung nasa chat ito, ito ang nagiging napiling istasyon.
 
-Mula sa module maaari mong ipadala sa YA-CONTEST ang napiling callsign (**Metti nel campo** (Ilagay sa field), o i-double click ang user) at iikot ang rotator papunta sa kanya (**Gira il rotore** (Iikot ang rotator)).
+Mula sa module maaari mong ipadala sa YA-CONTEST ang napiling callsign (**Metti nel campo** (Ilagay sa field), o i-double click ang user) at iikot ang rotator papunta sa kanya (**Gira il rotore** (Iikot ang rotator)); mula sa mga sked pati ang frequency at mode (tingnan ang **Sked** sa ibaba).
 
 ### ON4KST chat
 
@@ -1189,6 +1244,24 @@ Kailangan ng account sa on4kst.org (callsign at password). Isulat ang mga ito sa
 - Ipinapadala ng **Enter** ang mensahe; sa **Diretto alla stazione scelta** (Diretso sa napiling istasyon) nagiging «/cq CALLSIGN …» ito para sa kanya lang.
 
 > ⚠ Pansin: Hindi kailanman kusang sumusulat sa chat ang module: bawat mensahe ay galing sa iyo.
+
+### Sked
+
+Sa ilalim ng mga user ay naroon ang panel na **Sked**. Binabasa ng module ang mga mensahe sa pagitan mo at ng ibang istasyon (direkta, o pampubliko na may callsign mo) at kinikilala ang mga mungkahing sked na may frequency at oras, halimbawa «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Naiintindihan nito ang mga salita ng sked (mungkahi, kumpirmasyon, «salamat sa QSO», pag-atras, «sa loob ng 5 minuto», «ngayon») sa Ingles, Italyano, Aleman, Pranses, Olandes/Flemish, Polish, Croatian, Serbian, Slovenian, Romanian, Hungarian, Espanyol, Portuges, Czech, Slovak, Bulgarian at Griyego (pati nakasulat sa letrang Latin). Para sa bawat sked: oras na UTC, callsign, locator (mula sa mensahe o sa listahan ng mga user), frequency, banda, mode at kalagayan.
+
+| Kalagayan | Kailan |
+|---|---|
+| proposto | iminungkahi ng isa sa dalawang istasyon ang frequency at oras |
+| confermato | dumating ang «ok», «cfm», «rr», «va bene»… (pati sa parehong mensahe ng mungkahi) |
+| fatto | ang QSO sa istasyong iyon sa bandang iyon ay nasa log ng YA-CONTEST, o dumating sa chat ang «tnx qso» |
+| scaduto | lumipas ang 15 minuto mula sa itinakdang oras nang walang QSO |
+
+- Isang minuto bago ang oras, nagiging **kulay-kahel** ang hanay, sa oras mismo **lila** (nang dalawang minuto); lumalabas ang babala sa itaas ng listahan at sa linya ng mga mensahe ng YA-CONTEST. Kapag naka-on ang **Suono** (Tunog), maririnig din ang tunog ng babala ng system.
+- **Vai** (Pumunta; o double-click sa hanay, o Enter): pumupunta ang YA-CONTEST sa frequency ng sked (ang totoo: ang programa na ang bahala sa transverter), inilalagay ang mode, callsign at locator sa field at, kapag naka-on ang **Gira il rotore** (Iikot ang rotator) at may naka-configure na rotator, iniikot ang antenna papunta sa istasyon. Ang **Maiusc+click** sa Vai (o ang item sa right-click menu) ay umiikot sa long path.
+- Ang **Nuovo…** (Bago…), **Modifica…** (Baguhin…) at **Elimina** (Burahin; o ang key na Canc) ay para sa mga sked na napagkasunduan nang pasalita, sa telepono o sa ibang chat. Gamit ang right-click maaari mo ring palitan ang kalagayan.
+- Sine-save ang mga sked bawat session, sa folder na `sked` ng profile: sa muling pagbukas ng parehong log, makikita mo muli ang listahan.
+
+> ℹ Paalala: Maingat ang pagkilala: ang mensaheng walang frequency sa loob ng mga banda ng contest, o walang oras o salitang pang-sked (sked, QRV, pse, try, ok…), ay walang nalilikha. Kung may kulang na sked, idagdag ito gamit ang **Nuovo…** (Bago…).
 
 ### Aircraft scatter
 

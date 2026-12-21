@@ -138,7 +138,7 @@ Con **Impostazioni › Disposizione pannelli…** su «automatica» (di serie) l
 
 Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, FT4) e in CW col decodificatore acceso. Il riquadro **QTC** compare solo nei contest che hanno i QTC (WAE). Nei contest con i locatori la mappa è quella dei locatori.
 
-**Righe del log.** Clic destro sul log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20), con anche Modifica e Cancella del QSO sotto il puntatore. Lo stesso da **Impostazioni › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
+**Righe del log.** Clic destro su una riga del log apre la finestra di modifica di quel QSO (OK salva, Annulla lascia com'era; il punteggio si ricalcola da capo in ogni caso). Clic destro sullo spazio vuoto del log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20). Lo stesso da **Impostazioni › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
 
 ### Disposizione a zone personalizzata
 
@@ -976,6 +976,14 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Ctrl+T | tune (solo in CW) |
 | Ctrl+Home / Ctrl+Fine | primo / ultimo QSO del log |
 | Alt+E | esce dal programma |
+| Ctrl+A | porta in vista la band map / cluster |
+| Ctrl+B / Ctrl+Maiusc+B | gira il rotore verso la stazione / ferma il rotore |
+| Alt+F3 | spot al cluster del nominativo nel campo (o dell'ultimo QSO) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: il proprio nominativo sulla frequenza attuale (controllare che il regolamento lo ammetta) |
+| Alt+T | comando al cluster |
+| Alt+N | nota per il QSO in corso (resta nel log) |
+| Ctrl+Maiusc+S | modifica il QSO selezionato o l'ultimo (progressivo inviato) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | porta in vista il riquadro Punti (rate, sommario, zone, moltiplicatori) |
 | Alt+W | cancella la riga di inserimento |
 | Alt+U | RUN / S&P |
 | Ctrl+Maiusc+Z | annulla l'ultima modifica al log |

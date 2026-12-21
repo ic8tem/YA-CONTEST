@@ -33,6 +33,21 @@ public sealed partial class MainWindow
             _grid.SelectedItem = r; _grid.ScrollIntoView(r, null); return true;
         }
         if (e.Key == Key.E && e.KeyModifiers == KeyModifiers.Alt) { Close(); return true; }   // esce dal programma
+        var ca = KeyModifiers.Control | KeyModifiers.Alt;
+        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Control) { ShowPanel(_spots); return true; }                       // band map / cluster
+        if (e.Key == Key.B && e.KeyModifiers == KeyModifiers.Control) { Services?.RotateToCurrent(); return true; }             // puntamento rotore
+        if (e.Key == Key.B && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.StopRotor(); return true; }   // stop rotore
+        if (e.Key == Key.F3 && e.KeyModifiers == KeyModifiers.Alt)
+        {   // spot al cluster: il nominativo nel campo, altrimenti l'ultimo QSO
+            var c = (_call.Text ?? "").Trim();
+            if (c.Length == 0 && _rows.Count > 0) c = _rows[^1].Q.Call;
+            Services?.SpotCurrent(c); return true;
+        }
+        if (e.Key == Key.F3 && e.KeyModifiers == ca) { Services?.SelfSpot(); return true; }                                     // self-spot (AltGr+F3)
+        if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Alt) { AskClusterCommand(); return true; }                         // comando al cluster
+        if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }                                   // nota del QSO
+        if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato
+        if (e.Key is Key.R or Key.S or Key.Z or Key.M && e.KeyModifiers == KeyModifiers.Alt) { ShowPanel(_score); return true; }     // rate, sommario, zone, moltiplicatori
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
         if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)

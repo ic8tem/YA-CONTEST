@@ -1732,6 +1732,31 @@ public sealed partial class AppServices : IDisposable
         _w.Toast($"Registrato da {m.Id}: {q.Call}");
     }
 
+    /// <summary>Ferma il rotore (Ctrl+Maiusc+B, come QARTest).</summary>
+    public void StopRotor()
+    {
+        if (_rotor == null) { _w.Toast("Nessun rotore configurato"); return; }
+        try { _rotor.Stop(); _w.Toast("Rotore fermo"); } catch (Exception ex) { _w.Toast("Rotore: " + ErrorText.Of(ex)); }
+    }
+
+    /// <summary>Self-spot: il proprio nominativo sulla frequenza attuale (AltGr+F3 / Ctrl+Alt+F3). Molti regolamenti lo vietano.</summary>
+    public void SelfSpot()
+    {
+        if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
+        var cmd = string.Create(CultureInfo.InvariantCulture, $"DX {_w.FreqKHz:0.0} {_s.Station.Call} CQ");
+        _ = _cluster.SendAsync(cmd);
+        _w.Toast("Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
+    }
+
+    /// <summary>Comando qualsiasi al cluster (Alt+T, come QARTest).</summary>
+    public void ClusterCommand(string cmd)
+    {
+        if (string.IsNullOrWhiteSpace(cmd)) return;
+        if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
+        _ = _cluster.SendAsync(cmd.Trim());
+        _w.Toast("Al cluster: " + cmd.Trim());
+    }
+
     public void SpotCurrent(string call)
     {
         call = call.Trim().ToUpperInvariant();

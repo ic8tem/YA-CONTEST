@@ -232,8 +232,10 @@ public sealed partial class MainWindow : Window
         _grid.AddHandler(PointerReleasedEvent, (_, e) =>
         {
             if (e.InitialPressMouseButton != MouseButton.Right) return;
-            if ((e.Source as Control)?.DataContext is LogRow r) _grid.SelectedItem = r;
-            LogMenu(); e.Handled = true;
+            // tasto destro su una riga = modifica del QSO (OK / Annulla); sul resto del log = menu delle righe a vista
+            if ((e.Source as Control)?.DataContext is LogRow r) { _grid.SelectedItem = r; EditSelected(); }
+            else LogMenu();
+            e.Handled = true;
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
         _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
@@ -983,7 +985,7 @@ public sealed partial class MainWindow : Window
             TimeUtc = DateTime.UtcNow, FreqKHz = _freqKHz, Band = CurrentBand, Mode = _mode,
             Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
-            IsRun = _run, Operator = _s.Station.Call,
+            IsRun = _run, Operator = _s.Station.Call, Comment = _pendingNote,
         };
         if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
@@ -1019,8 +1021,42 @@ public sealed partial class MainWindow : Window
         Wipe();
     }
 
+    /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>
+    string _pendingNote = "";
+
+    void AskNote()
+    {
+        var d = new TextPromptDialog("Nota del QSO", $"Nota per il QSO in corso{(string.IsNullOrWhiteSpace(_call.Text) ? "" : " con " + _call.Text!.ToUpperInvariant())} (resta nel log):", _pendingNote);
+        _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        {
+            if (d.Result != null) { _pendingNote = d.Result; Toast(d.Result.Length > 0 ? "Nota: " + d.Result : "Nota tolta"); }
+            _call.Focus();
+        }));
+    }
+
+    void AskClusterCommand()
+    {
+        var d = new TextPromptDialog("Comando al cluster", "Comando da mandare al DX cluster (es. SH/DX 20, SH/WWV):");
+        _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { if (d.Result is { Length: > 0 } c) Services?.ClusterCommand(c); _call.Focus(); }));
+    }
+
+    /// <summary>Porta in primo piano un pannello (se è in una scheda, seleziona la scheda).</summary>
+    void ShowPanel(Control panel)
+    {
+        if (panel.Parent is TabItem ti && ti.Parent is TabControl tc) tc.SelectedItem = ti;
+        panel.BringIntoView();
+    }
+
+    /// <summary>Modifica del QSO selezionato, o dell'ultimo se nessuno è selezionato (Alt+F, Ctrl+Maiusc+S).</summary>
+    void EditSelectedOrLast()
+    {
+        if (_grid.SelectedItem == null && _rows.Count > 0) _grid.SelectedItem = _rows[^1];
+        EditSelected();
+    }
+
     public void Wipe()
     {
+        _pendingNote = "";
         _call.Text = "";
         foreach (var t in _exch) t.Text = "";
         _autoZone.Clear();
@@ -1183,6 +1219,8 @@ public sealed partial class MainWindow : Window
         {
             var q = s.Log.FirstOrDefault(x => x.Id == id);
             if (q != null) Services?.OnQsoUpdated(q);
+            s.Rescore();   // punteggio ricalcolato da capo in ogni caso, anche dopo Annulla
+            _call.Focus();
         }));
     }
 

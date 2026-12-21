@@ -285,6 +285,7 @@ public sealed partial class MainWindow : Window
                 Item("CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
                 Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
                 Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary"))),
+            Item("Prepara i log EDI per l'invio…", ShowEdiPackage),
             Sub("Importa",
                 Item("Log Cabrillo o ADIF…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
@@ -330,7 +331,7 @@ public sealed partial class MainWindow : Window
         conf.ItemsSource = new object[]
         {
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
-            Item("Dati e categoria di questo contest…", () => { if (_session == null) return; _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => { if (_session != null) OpenContest(_session.Def.Id, _session.FilePath); Services?.OnContestChanged(); }); }); }),
+            Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             new Separator(),
             Item("Radio, keyer e audio…", () => _ = new RadioDialog(_s, this).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
@@ -1616,6 +1617,38 @@ public sealed partial class MainWindow : Window
         _multWin.Closed += (_, _) => _multWin = null;
         _multWin.Show(this);
     }
+
+    /// <summary>Impostazioni › Dati e categoria di questo contest; con OK il contest si riapre e poi si chiama <paramref name="after"/>.</summary>
+    public void OpenContestHeader(Action? after = null)
+    {
+        if (_session == null) return;
+        _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t =>
+        {
+            if (t.Result) Dispatcher.UIThread.Post(() => { if (_session != null) OpenContest(_session.Def.Id, _session.FilePath); Services?.OnContestChanged(); after?.Invoke(); });
+        });
+    }
+
+    /// <summary>Seleziona nel log il QSO indicato e lo porta a vista.</summary>
+    public bool SelectQso(long id)
+    {
+        var r = _rows.FirstOrDefault(x => x.Q.Id == id);
+        if (r == null) return false;
+        _grid.SelectedItem = r; _grid.ScrollIntoView(r, null);
+        return true;
+    }
+
+    EdiPackageWindow? _ediWin;
+
+    /// <summary>File › Prepara i log EDI per l'invio: un file per banda in una cartella, controllati come fanno i robot.</summary>
+    void ShowEdiPackage()
+    {
+        if (_session == null || Services == null) { Toast("Apri prima un contest"); return; }
+        if (_ediWin is { IsVisible: true }) { _ediWin.Activate(); _ediWin.Rebuild(); return; }
+        _ediWin = new EdiPackageWindow(this, Services);
+        _ediWin.Show(this);
+    }
+
+    public void OpenFolderPublic(string dir) => OpenFolder(dir);
 
     void OpenFolder(string dir)
     {

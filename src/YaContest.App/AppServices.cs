@@ -2371,13 +2371,7 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "edi":
                 {
-                    var o = new EdiOptions
-                    {
-                        TName = s.Def.Name, StartDate = log.FirstOrDefault()?.TimeUtc, EndDate = log.LastOrDefault()?.TimeUtc,
-                        PSect = EdiSection(s.Def), PClub = _s.Station.Club, RName = _s.Station.Name, RCall = _s.Station.Call,
-                        RAdr1 = _s.Station.Address,
-                    };
-                    var files = EdiWriter.WriteAll(_s.Station, o, log);
+                    var files = EdiWriter.WriteAll(_s.Station, EdiOptionsFor(s, log), log);
                     if (files.Count == 0) { _w.Toast("Nessun QSO da esportare"); return; }
                     var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Cartella per i file EDI (uno per banda)" });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();

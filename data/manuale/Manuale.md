@@ -908,6 +908,10 @@ Particolarità del Cabrillo, secondo i regolamenti:
 
 L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file Cabrillo (o EDI) esportato.
 
+### Preparare i log EDI per l'invio
+
+**File › Prepara i log EDI per l'invio…** scrive subito un file EDI per ogni banda lavorata in `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (con **Cambia cartella…** ne scegli un'altra), più il rapporto `NOMINATIVO_CONTEST_controllo.txt`, e li controlla come fanno i robot di correzione (robot IARU/ARI, VHFcc, rapporti UBN). In alto il riepilogo per banda: QSO, doppi, punti, punteggio, ODX, sezione e categoria. Sotto le segnalazioni, banda per banda e prima gli errori: locatori mancanti, non validi o a 4 caratteri; locatore diverso da quello delle banche dati (call history, MasterVHF, CALL3, vhf.csv: si vedono tutti e due) o da quello dato dalla stessa stazione su un'altra banda; locatore uguale al tuo; frequenza fuori dalla banda del file; doppi non segnati; QSO fuori dalle date o più lunghi della durata del contest; RST e progressivi mancanti, non numerici, ripetuti o con buchi; codice di modo che non torna con gli RST; nominativi non validi; intestazione incompleta (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operatori per il multi-operatore, TName); punti, totali e ODX ricalcolati; distanze insolite sulle microonde. In Europa il locatore non si cambia durante il contest: un QSO inviato con un altro locatore, o file di bande diverse con PWWLo diversi, sono errori. Un clic su una segnalazione seleziona il QSO nel log (doppio clic sul log per correggerlo); poi **Ricontrolla e riscrivi**. Se la sezione del regolamento non è stata scelta, la finestra lo dice e **Dati e categoria…** la fa scegliere. **Apri cartella** mostra i file pronti da caricare sul sito del contest.
+
 ## 15. Impostazioni, una finestra alla volta
 
 ### Stazione

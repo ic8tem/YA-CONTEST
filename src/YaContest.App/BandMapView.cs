@@ -28,6 +28,9 @@ public sealed class BandMapView : Control
     readonly List<(Rect Box, SpotItem Spot)> _hits = new();
 
     Settings? S => Owner?.Settings;
+    /// <summary>Beacon (ambra) e segno degli spot dello skimmer CW (azzurro), uguali nel panadapter.</summary>
+    public static readonly IBrush BeaconBrush = new SolidColorBrush(Color.Parse("#FFC857"));
+    public static readonly IBrush SkimmerBrush = new SolidColorBrush(Color.Parse("#64B5F6"));
     double Kpp => Math.Clamp(S?.BandmapKHzPerPixel ?? 0.04, 0.005, 2);
     bool Desc => S?.BandmapDescending == true;
 
@@ -127,16 +130,26 @@ public sealed class BandMapView : Control
             var (s, status, bust) = it.i;
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
-            var color = status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
+            var color = s.IsBeacon ? BeaconBrush : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
                       : status == "doppio" ? Br("YaDupe", Brushes.Gray) : Br("YaNew", text);
             ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, it.y), new Point(RulerW + 6, ly + LineH / 2));
             var call = new FormattedText(s.Call + (bust != null ? "?" : ""), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                new Typeface(Fam, bust != null ? FontStyle.Italic : FontStyle.Normal, FontWeight.Bold), 13 * k, color);
+                new Typeface(Fam, bust != null || s.IsBeacon ? FontStyle.Italic : FontStyle.Normal, FontWeight.Bold), 13 * k, color);
             double x = RulerW + 8;
+            if (s.IsSkimmer)
+            {
+                // spot dello skimmer CW dell'SDR: rombo davanti al nominativo
+                double d = 3.5 * k, cy = ly + LineH / 2;
+                var g = new StreamGeometry();
+                using (var gc = g.Open()) { gc.BeginFigure(new Point(x + d, cy - d), true); gc.LineTo(new Point(x + 2 * d, cy)); gc.LineTo(new Point(x + d, cy + d)); gc.LineTo(new Point(x, cy)); gc.EndFigure(true); }
+                ctx.DrawGeometry(s.IsBeacon ? BeaconBrush : SkimmerBrush, null, g);
+                x += 2 * d + 4;
+            }
             ctx.DrawText(call, new Point(x, ly));
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
             var st = status.Length > 0 ? status : "";
             if (bust != null) st = "forse " + bust;
+            if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";
             if (st.Length > 0)
             {
                 var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, muted);

@@ -95,6 +95,7 @@ public sealed partial class AppServices
     /// moltiplicatori diversi, es. paese e zona), "nuovo" (o "" senza contest).</summary>
     public string SpotStatus(SpotItem s)
     {
+        if (s.IsBeacon) return "beacon";   // si ascolta, non si lavora: né nuovo né moltiplicatore
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
         if (session == null || band == null) return "";
@@ -117,7 +118,7 @@ public sealed partial class AppServices
     /// </summary>
     public string? BustedHint(SpotItem s)
     {
-        if (KnowsCall(s.Call) != false) return null;
+        if (s.IsBeacon || KnowsCall(s.Call) != false) return null;
         var session = _w.Session;
         if (session != null) lock (session.Log) if (session.Log.Any(q => string.Equals(q.Call, s.Call, StringComparison.OrdinalIgnoreCase))) return null;
         if (_bustScpCount != _scp.Count) { _bustCache.Clear(); _bustScpCount = _scp.Count; }
@@ -142,7 +143,7 @@ public sealed partial class AppServices
         if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
         var f = _w.FreqKHz;
         var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
-        var next = cand.FirstOrDefault(x => SpotStatus(x) != "doppio");
+        var next = cand.FirstOrDefault(x => SpotStatus(x) is not ("doppio" or "beacon"));
         if (next != null) GoToSpot(next);
         else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
     }
@@ -150,6 +151,13 @@ public sealed partial class AppServices
     /// <summary>Clic su uno spot (o Ctrl+Su/Giù): QSY, nominativo nel campo e S&amp;P, come N1MM.</summary>
     public void GoToSpot(SpotItem s)
     {
+        if (s.IsBeacon)
+        {
+            // beacon: si va solo ad ascoltare (il nominativo non va nel campo, la trasmissione lì resta bloccata)
+            SetFrequency(s.FreqKHz);
+            _w.Toast($"Beacon {s.Call} su {s.FreqKHz:0.00} kHz: in ascolto");
+            return;
+        }
         SetFrequency(s.FreqKHz);
         _w.SetRunMode(false);
         _w.PutText(s.Call);

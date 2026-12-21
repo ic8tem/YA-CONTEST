@@ -126,6 +126,10 @@ public sealed class Settings
     public double PanFloorDb { get; set; } = -100;       // scala fissa: livello di base (dB) = colore più scuro della cascata
     public double PanRangeDb { get; set; } = 50;         // scala fissa: dinamica (dB) dal livello di base al colore più chiaro
     public bool PanAutoFloor { get; set; }               // livello di base che segue il rumore (di serie spento)
+    // skimmer CW sull'IQ dell'SDR (solo nei contest VHF): nominativi decodificati come spot nella band map
+    public bool SkimmerOn { get; set; } = true;
+    public int SkimmerMaxChannels { get; set; } = 12;    // portanti decodificate insieme (4–32), le più forti
+    public double SkimmerMinSnrDb { get; set; } = 10;    // rapporto segnale/rumore minimo (dB nel canale) per aprire un canale
     // ---- fine panadapter ----
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
     public int CwWaterfallSeconds { get; set; } = 10;

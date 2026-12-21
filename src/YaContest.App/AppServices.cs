@@ -2242,7 +2242,7 @@ public sealed partial class AppServices : IDisposable
             Rotors = _rotor?.Name ?? "",
         };
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
-        if (_ticks % 2 == 0) SdrFollow();
+        if (_ticks % 2 == 0) { SdrFollow(); UpdateSkimmer(); }
         if (_vhf != null && _vhf.Clients > 0)
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }

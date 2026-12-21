@@ -46,8 +46,9 @@ public sealed partial class AppServices
         _sdrCenterHz = ifHz + SdrSideOffsetHz;
         var dev = new Sdrplay();
         dev.Open(_sdrCenterHz, _s.SdrplayRate, Math.Clamp(_s.SdrplayGainReduction, 20, 59), Math.Clamp(_s.SdrplayLna, 0, 9), _s.SdrplayAgc);
-        dev.Samples += (i, q, n) => _pan?.Push(i, q, n, dev.SampleRate);
+        dev.Samples += (i, q, n) => { _pan?.Push(i, q, n, dev.SampleRate); _skim?.Push(i, q, n); };
         _sdr = dev;
+        UpdateSkimmer();
         return dev;
     }
 
@@ -91,6 +92,7 @@ public sealed partial class AppServices
         if (_pan != null) return;   // il panadapter è aperto: il dispositivo resta acceso
         Safe(() => _sdr?.Dispose());
         _sdr = null;
+        StopSkimmer();
     }
 
     /// <summary>Apre il panadapter: accende l'SDR se non lo è già (anche fuori dal CW).</summary>
@@ -106,7 +108,7 @@ public sealed partial class AppServices
                 _pan = new IqSpectrum(4096, Math.Clamp(_s.PanWfRowsPerSec, 2, 40));
                 _pan.Row += r => { var d = _sdr; if (d != null) PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); else if (_fakeRate > 0) PanadapterRow?.Invoke(r, _fakeCenter, _fakeRate); };
             }
-            if (fake) { StartFakeSdr(); return true; }
+            if (fake) { StartFakeSdr(); UpdateSkimmer(); return true; }
             OpenSdrDevice();
             return true;
         }
@@ -128,6 +130,12 @@ public sealed partial class AppServices
         _fakeRate = 192000; _fakeCenter = SdrXvtr.ToIf(_w.FreqKHz * 1000) + SdrSideOffsetHz;
         double rf0 = _w.FreqKHz;
         var tones = new[] { -30.0, -12.5, 0.0, 4.2, 18.0, 41.0 }.Select(k => SdrXvtr.ToIf((rf0 + k) * 1000) - _fakeCenter).ToArray();
+        // con YA_FAKE_SDR_CW=1 (solo prove dello skimmer) le portanti sono manipolate in CW con testi da contest
+        var keying = Environment.GetEnvironmentVariable("YA_FAKE_SDR_CW") == "1"
+            ? new[] { ("CQ TEST IK1ABC IK1ABC JN45", 24.0), ("TEST OE3XYZ OE3XYZ JN88EF", 30.0), ("CQ TEST S51DX S51DX JN76", 20.0),
+                      ("CQ DE 9A2AA 9A2AA JN95", 26.0), ("TEST DL1ABC DL1ABC JO62", 22.0), ("VVV DE IQ8BB/B IQ8BB/B JN70MF", 16.0) }
+                .Select((x, n) => new YaContest.Rtty.Cw.MorseKeying(x.Item1, x.Item2, 1.0 + 0.3 * n)).ToArray()
+            : null;
         _ = Task.Run(async () =>
         {
             var rnd = new Random(1); long n0 = 0; const int blk = 4096;
@@ -137,11 +145,16 @@ public sealed partial class AppServices
                 for (int k = 0; k < blk; k++)
                 {
                     double t = (n0 + k) / _fakeRate, re = (rnd.NextDouble() - 0.5) * 0.02, im = (rnd.NextDouble() - 0.5) * 0.02;
-                    foreach (var f in tones) { re += 0.01 * Math.Cos(2 * Math.PI * f * t); im += 0.01 * Math.Sin(2 * Math.PI * f * t); }
+                    for (int j = 0; j < tones.Length; j++)
+                    {
+                        double f = tones[j], amp = keying == null ? 0.01 : 0.01 * keying[j].Envelope(t, 0.2 * j);
+                        if (amp > 0) { re += amp * Math.Cos(2 * Math.PI * f * t); im += amp * Math.Sin(2 * Math.PI * f * t); }
+                    }
                     i[k] = (float)re; q[k] = (float)im;
                 }
                 n0 += blk;
                 _pan?.Push(i, q, blk, _fakeRate);
+                _skim?.Push(i, q, blk);
                 await Task.Delay((int)(1000.0 * blk / _fakeRate), ct).ConfigureAwait(false);
             }
         }, ct);
@@ -152,6 +165,7 @@ public sealed partial class AppServices
         _pan = null;
         _fakeCts?.Cancel(); _fakeCts = null; _fakeRate = 0;
         if (_sdrCh == null) { Safe(() => _sdr?.Dispose()); _sdr = null; }   // acceso solo per il panadapter
+        if (_sdr == null) StopSkimmer();
     }
 
     /// <summary>L'SDR segue la radio: si sposta il canale dentro la banda ricevuta e si ricentra solo quando serve.</summary>
@@ -171,6 +185,7 @@ public sealed partial class AppServices
                 _sdrCenterHz = ifHz + SdrSideOffsetHz;
                 if (dev.SetCenterHz(_sdrCenterHz)) off = -SdrSideOffsetHz;
                 else off = ifHz - dev.CenterHz;
+                _skim?.Retune();   // le portanti sono altrove nello spettro
             }
             if (ch != null) ch.Offset = off;
         }

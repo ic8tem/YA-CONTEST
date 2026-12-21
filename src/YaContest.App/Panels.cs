@@ -188,8 +188,17 @@ public sealed class ScorePanel : UserControl
 }
 
 // ------------------------------------------------------------------ Spot (cluster / RBN / skimmer)
-/// <summary>Uno spot nella bandmap. Mode = modo dichiarato dallo spot ("" se non detto); lo stato doppio/molt./nuovo si calcola a ogni disegno.</summary>
-public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Mode);
+/// <summary>
+/// Uno spot nella bandmap. Mode = modo dichiarato dallo spot ("" se non detto); lo stato doppio/molt./nuovo si calcola a
+/// ogni disegno. Source: "" = cluster/RBN, <see cref="Skimmer"/> = skimmer CW dell'SDR, <see cref="Beacon"/> = beacon
+/// trovato dallo skimmer (si ascolta, non si lavora).
+/// </summary>
+public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Mode, string Source = "")
+{
+    public const string Skimmer = "skim", Beacon = "beacon";
+    public bool IsBeacon => Source == Beacon;
+    public bool IsSkimmer => Source is Skimmer or Beacon;
+}
 
 public sealed class SpotPanel : UserControl
 {
@@ -218,6 +227,9 @@ public sealed class SpotPanel : UserControl
     }
 
     public IReadOnlyList<SpotItem> Spots => _spots;
+
+    /// <summary>Toglie gli spot che soddisfano la condizione (senza ridisegnare: lo fa il prossimo <see cref="Add"/>).</summary>
+    public void Remove(Predicate<SpotItem> match) => _spots.RemoveAll(match);
 
     /// <summary>La frequenza della radio è cambiata: si ridisegna (la band map segue la radio).</summary>
     public void RigMoved() => _view.InvalidateVisual();

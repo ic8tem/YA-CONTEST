@@ -86,10 +86,17 @@ public sealed class PanadapterWindow : Window
         ToolTip.SetTip(auto, "Livello di base che segue il rumore (di serie spento: scala fissa)");
         auto.IsCheckedChanged += (_, _) => { s.PanAutoFloor = auto.IsChecked == true; s.Save(); UpdScale(); };
         _view.ScaleChanged += UpdScale; UpdScale();
+        // skimmer CW (contest VHF): acceso/spento e stato
+        var skim = new CheckBox { Content = "Skimmer", IsChecked = s.SkimmerOn, VerticalAlignment = VerticalAlignment.Center };
+        ToolTip.SetTip(skim, "Contest VHF: decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)");
+        skim.IsCheckedChanged += (_, _) => { s.SkimmerOn = skim.IsChecked == true; s.Save(); svc.UpdateSkimmer(); };
+        var skimLbl = new TextBlock { VerticalAlignment = VerticalAlignment.Center, FontSize = 11 };
+        skimLbl.Res(TextBlock.ForegroundProperty, "YaMuted");
+        void UpdSkim() => skimLbl.Text = svc.SkimmerStatus;
         var help = new TextBlock { Text = "clic = QSY · destro = split TX", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0), FontSize = 11 };
         help.Res(TextBlock.ForegroundProperty, "YaMuted");
         var bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 4),
-            Children = { zout, zin, lbl, speed, avg, pal, fDown, fUp, fNoise, auto, scaleLbl, spots, _sideChk, _splitOff, _splitLbl, help } };
+            Children = { zout, zin, lbl, speed, avg, pal, fDown, fUp, fNoise, auto, scaleLbl, spots, _sideChk, skim, skimLbl, _splitOff, _splitLbl, help } };
         foreach (var c in bar.Children) c.Margin = new Thickness(c is TextBlock ? 6 : 2, 1);   // la barra va a capo se la finestra è stretta
 
         // colonna laterale (contest VHF)
@@ -114,7 +121,7 @@ public sealed class PanadapterWindow : Window
         svc.PanadapterRow += _onRow;
         _onKst = () => { _view.RefreshSpots(); UpdateSide(); };
         svc.KstSpotsChanged += _onKst;
-        _timer.Tick += (_, _) => { UpdScale(); svc.ApplyPanadapterSettings(); _view.RefreshSpots(); UpdateSide(); UpdateSplit(); };   // anche le impostazioni cambiate dal dialogo
+        _timer.Tick += (_, _) => { UpdScale(); UpdSkim(); svc.ApplyPanadapterSettings(); _view.RefreshSpots(); UpdateSide(); UpdateSplit(); };   // anche le impostazioni cambiate dal dialogo
         _timer.Start();
         UpdateSide(); UpdateSplit();
         Closed += (_, _) => { _timer.Stop(); svc.PanadapterRow -= _onRow; svc.KstSpotsChanged -= _onKst; svc.ClosePanadapter(); };
@@ -156,7 +163,7 @@ public sealed class PanadapterWindow : Window
         foreach (var p in items)
         {
             var head = new TextBlock { FontFamily = Ui.Mono, FontSize = 12, FontWeight = FontWeight.Bold,
-                Text = $"{p.Spot.Time:HHmm} {p.Spot.Call,-10} {p.Spot.FreqKHz / 1000:0.000}" + (p.Kst ? "  KST" : "") };
+                Text = $"{p.Spot.Time:HHmm} {p.Spot.Call,-10} {p.Spot.FreqKHz / 1000:0.000}" + (p.Kst ? "  KST" : p.Spot.IsBeacon ? "  BCN" : p.Spot.IsSkimmer ? "  SKM" : "") };
             head.Foreground = PanadapterView.SpotBrush(this, p.Kst, p.Status);
             if (p.Status == "doppio") head.TextDecorations = TextDecorations.Strikethrough;
             var sub = new TextBlock { FontSize = 11, TextWrapping = TextWrapping.Wrap,
@@ -226,6 +233,7 @@ public sealed class PanadapterView : Control
     {
         IBrush Br(string key, IBrush fb) => e.TryFindResource(key, e is Control c ? c.ActualThemeVariant : null, out var v) && v is IBrush b ? b : fb;
         if (status == "doppio") return Br("YaDupe", Brushes.Gray);
+        if (status == "beacon") return BandMapView.BeaconBrush;
         if (kst) return KstBrush;
         return status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red) : Br("YaNew", Brushes.White);
     }
@@ -418,6 +426,7 @@ public sealed class PanadapterView : Control
             var box = new Rect(left, y, ft.Width + 4, LabelH - 1);
             ctx.FillRectangle(LabelBg, box);
             if (s.Kst || s.Status is "molt." or "molt.2") ctx.DrawRectangle(new Pen(s.Kst ? KstBrush : br, 1), box);
+            else if (s.Spot.IsSkimmer) ctx.DrawRectangle(new Pen(s.Spot.IsBeacon ? BandMapView.BeaconBrush : BandMapView.SkimmerBrush, 1, new DashStyle(new double[] { 2, 1 }, 0)), box);   // skimmer CW
             ctx.DrawText(ft, new Point(left + 2, y));
             if (s.Status == "doppio") ctx.DrawLine(new Pen(br, 1), new Point(left + 2, y + LabelH / 2), new Point(left + 2 + ft.Width, y + LabelH / 2));
             _hits.Add((box, s));
@@ -434,7 +443,7 @@ public sealed class PanadapterView : Control
         Cursor = new Cursor(hit != null ? StandardCursorType.Hand : StandardCursorType.Cross);
         ToolTip.SetTip(this, hit == null ? null
             : $"{hit.Spot.Call} {hit.Spot.FreqKHz.ToString("0.0", CultureInfo.InvariantCulture)} kHz · {(hit.Kst ? hit.Spot.Spotter : "da " + hit.Spot.Spotter)}" +
-              (hit.Text.Length > 0 ? " · " + hit.Text : "") + (hit.Status.Length > 0 ? " · " + hit.Status : "") + "\nclic = QSY e nominativo nel campo");
+              (hit.Text.Length > 0 ? " · " + hit.Text : "") + (hit.Status.Length > 0 ? " · " + hit.Status : "") + (hit.Spot.IsBeacon ? "\nclic = QSY per ascoltare il beacon" : "\nclic = QSY e nominativo nel campo"));
         InvalidateVisual(); base.OnPointerMoved(e);
     }
     protected override void OnPointerExited(PointerEventArgs e) { _hoverX = -1; InvalidateVisual(); base.OnPointerExited(e); }

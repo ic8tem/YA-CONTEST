@@ -210,9 +210,14 @@ public sealed class Settings
     public bool WsjtxUdp { get; set; }                // ricezione da WSJT-X/JTDX (porta UDP): facoltativa, spenta di default
     public int WsjtxPort { get; set; } = 2237;
     public string WsjtxMulticast { get; set; } = "";   // es. 224.0.0.1 (lo stesso impostato in WSJT-X): più programmi ricevono insieme
+    /// <summary>Punteggio online (Impostazioni › Rete): spento di serie, si accende per contest o per tutti.</summary>
+    public YaContest.Core.Net.OnlineScoreSettings? OnlineScore { get; set; }
+    /// <summary>Vecchie impostazioni (fino alla 0.x): lette una volta e convertite in <see cref="OnlineScore"/>.</summary>
     public bool ScoreUpload { get; set; }
     public int ScoreUploadMinutes { get; set; } = 5;
-    public List<string> ScoreServers { get; set; } = new() { "https://contestonlinescore.com/post/" };
+    public List<string> ScoreServers { get; set; } = new();
+    /// <summary>Avviso da mostrare una volta all'avvio dopo una conversione delle impostazioni (non salvato).</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string? StartupNotice { get; set; }
     public string BackupFolder { get; set; } = "";
     // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)
     public bool ClubLogEnabled { get; set; }
@@ -329,6 +334,13 @@ public sealed class Settings
             // 0.1.2: la ricezione da WSJT-X era accesa per default e occupava la porta 2237 anche a chi non la usa
             WsjtxUdp = false;
             SettingsVersion = 2;
+        }
+        if (OnlineScore == null)
+        {
+            // punteggio online: dalle vecchie impostazioni (ScoreUpload era spento di serie: se è acceso è una scelta dell'utente e resta)
+            var (os, notice) = YaContest.Core.Net.OnlineScoreSettings.FromLegacy(ScoreUpload, ScoreUploadMinutes, ScoreServers);
+            OnlineScore = os; StartupNotice = notice;
+            ScoreUpload = false; ScoreServers = new();
         }
         void D(string k, string v) { if (!Macros.ContainsKey(k)) Macros[k] = v; }
         // Run (CW / RTTY) — variabili come N1MM: * mio call, ! suo call, # progressivo, {EXCH} scambio

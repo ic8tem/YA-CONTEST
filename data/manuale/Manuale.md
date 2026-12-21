@@ -918,7 +918,38 @@ Il **nominativo di stazione** di una via sostituisce il tuo in quella via: serve
 
 ### Punteggio online
 
-**Invia il punteggio** manda il punteggio ogni n minuti (di serie 5, da 2 a 60) ai server scritti, uno per riga (di serie contestonlinescore.com). Servono nominativo e categoria.
+Il punteggio online pubblica il tuo punteggio dichiarato su tabelloni in tempo reale mentre il contest è in corso. **Di serie è spento**: YA-CONTEST non manda niente finché non lo accendi tu.
+
+**Come si accende.** In due modi, a scelta:
+
+- per un solo contest: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio**, oppure **Impostazioni › Rete… › Questo contest**;
+- per tutti i contest: **Impostazioni › Rete… › Tutti i contest**.
+
+I contest nuovi partono sempre spenti, a meno che tu non abbia scelto **Tutti i contest**.
+
+**Cosa si invia e a chi.** Ogni **n minuti** (di serie 5, da 2 a 60) parte un messaggio XML `<dynamicresults>`, lo stesso formato di N1MM, Win-Test, DXLog e QARTest. Contiene:
+
+- nominativo, operatori (solo i nominativi) e club;
+- la categoria del contest: operatore, assistenza (ASSISTED o NON-ASSISTED), bande, potenza, modo, trasmettitori, stazione, tempo e overlay;
+- zona CQ e ITU, sezione o provincia, prefisso DXCC e locatore;
+- per ogni banda QSO, punti e moltiplicatori; poi i totali e il punteggio.
+
+Il log non viene inviato: niente nominativi collegati, niente e-mail, niente indirizzo. Scegli i server:
+
+| Server | Come si invia | Account |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST a `https://contestonlinescore.com/post/`, XML in UTF-8, autenticazione HTTP Basic | Profilo gratuito su contestonlinescore.com/profile: **Nominativo COSB** e **Password COSB**. Il nominativo principale autentica anche gli altri nominativi del profilo. |
+| **contestscope.com** (ContestScope) | Nessun invio a parte: ContestScope mostra i punteggi arrivati a COSB | Spuntarlo accende COSB. L'account ContestScope serve solo per le viste personali (MY RACE, Cockpit). |
+| **contest.run** (Live Score di R4WW) | POST a `http://contest.run`, stesso XML | Facoltativo. Senza **utente** e **password** l'invio è anonimo e durante la gara il nominativo appare in parte nascosto. Con un utente registrato (gratuito, deve coincidere con il nominativo del contest) il punteggio è protetto. L'indirizzo documentato non è cifrato. |
+| **Altri server** | Uno per riga, stesso XML (es. `https://hamscore.com/postxml/`), con **Utente** e **Password** comuni | Secondo il server. |
+
+Alcuni contest hanno nomi diversi da un server all'altro, e YA-CONTEST li adatta da solo. Per esempio il Contest delle Sezioni ARI diventa ARI-SEZIONI. L'IARU R1 VHF diventa VHF-REG-1 su COSB e REG1-50, REG1-145 o REG1-432-UP su contest.run, secondo la banda della categoria.
+
+**Errori e ritentativi.** La barra mostra un avviso solo quando l'esito cambia. Gli avvisi sono in italiano: nominativo o password non accettati, contest chiuso o non riconosciuto, categoria rifiutata, server non raggiungibile. Senza rete, o con il server momentaneamente fuori uso, l'invio si ritenta dopo 1, 2, 4… minuti, mai più spesso dell'intervallo scelto. Gli errori che non si risolvono da soli, come una password sbagliata o un contest chiuso, si riprovano solo all'intervallo successivo. Conta solo l'ultimo punteggio: quelli intermedi non inviati si scartano. **Ultimo invio** mostra l'esito e **Invia ora** manda subito, con le impostazioni già salvate.
+
+> NOTA: Rispetto alle versioni precedenti l'invio è passato al formato documentato da contestonlinescore.com: XML grezzo con nominativo e password. Prima si inviava un campo di form senza autenticazione. Se avevi acceso **Invia il punteggio**, la scelta resta e vale per tutti i contest. Al primo avvio un avviso ricorda di inserire nominativo e password COSB. Se non l'avevi acceso, resta spento.
+
+> ATTENZIONE: Alcuni regolamenti limitano ciò che una stazione NON-ASSISTED può guardare durante la gara. ContestScope, per esempio, nasconde i dettagli di banda secondo la categoria dichiarata. Controlla il regolamento del contest.
 
 ### Backup
 
@@ -1055,7 +1086,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (elenco o indirizzo tuo), Indirizzo tuo n. 1 e n. 2, Connetti all'avvio |
 | Altri programmi | Messaggi UDP come N1MM e Destinazione; WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
-| Punteggio online | Invia il punteggio, Ogni (minuti), Server (uno per riga) |
+| Punteggio online | Questo contest, Tutti i contest, Ogni (minuti), contestonlinescore.com con Nominativo e Password COSB, contestscope.com, contest.run con Utente e Password, Altri server con Utente e Password, Ultimo invio e Invia ora |
 | Backup | Cartella di copia |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
 | QRZ.com | Cerca i nominativi, Utente, Password, Invia i QSO al logbook, Anche nei contest, Chiave API del logbook |

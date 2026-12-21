@@ -129,6 +129,7 @@ public sealed partial class AppServices : IDisposable
         StartAmp();
         StartNetwork();
         OnContestChanged();
+        if (_s.StartupNotice is { Length: > 0 } notice) { _s.StartupNotice = null; _s.Save(); _w.Toast(notice); }
     }
 
     public void Restart()
@@ -1713,23 +1714,7 @@ public sealed partial class AppServices : IDisposable
                          "Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.");
             }
         }
-        // Punteggio online
-        if (_s.ScoreUpload)
-        {
-            try
-            {
-                _upload = new ScoreUploader();
-                if (_s.ScoreServers.Count > 0)
-                {
-                    _upload.Servers.Clear();
-                    foreach (var url in _s.ScoreServers.Where(u => u.Trim().Length > 0))
-                        _upload.Servers.Add(new ScoreServer { Name = new Uri(url).Host, Url = url.Trim() });
-                }
-                _upload.Interval = TimeSpan.FromMinutes(_s.ScoreUploadMinutes);
-                _upload.Start(() => _scoreXml);
-            }
-            catch (Exception ex) { Diagnostics.Write("Punteggio online", ex); }
-        }
+        StartScoreUpload();
         // Club Log: QSO in tempo reale in modalità DXpedition (o in tutti i contest, se scelto)
         if (_s.ClubLogEnabled)
         {
@@ -2251,17 +2236,79 @@ public sealed partial class AppServices : IDisposable
         _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
         InvalidateSpotHints();
         CheckIotaForContest();
+        StartScoreUpload();   // acceso ora per questo contest (Dati e categoria)
         UpdateScoreXml();
         UpdateRx(_w.CurrentMode);
         _w.SpotsPanel.Owner = _w;
     }
 
+    /// <summary>Punteggio online: spento di serie; parte solo se l'utente l'ha acceso per un contest o per tutti.</summary>
+    void StartScoreUpload()
+    {
+        var os = _s.OnlineScore ??= new OnlineScoreSettings();
+        if (os.AnyEnabled && _upload == null)
+        {
+            try
+            {
+                _upload = new ScoreUploader { ProgramVersion = Version, Interval = TimeSpan.FromMinutes(os.Minutes) };
+                _upload.Servers.AddRange(os.BuildServers());
+                if (_upload.Servers.Count == 0) _w.Toast("Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punteggio online)");
+                else if (os.Cosb && os.CosbUser.Trim().Length == 0)
+                    _w.Toast("Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)");
+                _upload.StatusChanged += OnScoreStatus;
+                _upload.Start(ScoreXmlFor);
+            }
+            catch (Exception ex) { Diagnostics.Write("Punteggio online", ex); }
+        }
+    }
+
     void UpdateScoreXml()
     {
         var s = _w.Session;
-        if (s == null || _s.Station.Call.Length == 0) { _scoreXml = null; return; }
-        try { _scoreXml = ScoreXml.Build(ScoreXmlInfo.From(_s.Station, s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, Category()), s.Score); }
+        // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest
+        if (s == null || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
+        try
+        {
+            var cat = Category();
+            _scoreCategoryBand = cat.Band;
+            _scoreXml = ScoreXml.Build(ScoreXmlInfo.From(_s.Station, s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, cat, s.Def, Version), s.Score);
+        }
         catch (Exception ex) { Diagnostics.Write("Punteggio XML", ex); }
+    }
+
+    volatile string _scoreCategoryBand = "";
+
+    /// <summary>XML per un server: lo stesso per tutti, con il nome del contest usato da quel server.</summary>
+    string? ScoreXmlFor(ScoreServer server)
+    {
+        var xml = _scoreXml;
+        if (xml == null) return null;
+        var cab = _w.Session?.Def is { } d ? (d.Cabrillo.Length > 0 ? d.Cabrillo : d.Id) : "";
+        var id = server.ContestIdFor(cab, _scoreCategoryBand);
+        return id.Length > 0 && id != cab ? ScoreXml.WithContest(xml, id) : xml;
+    }
+
+    string _lastScoreError = "";
+    /// <summary>Stato del punteggio online, leggibile da Impostazioni › Rete.</summary>
+    public string ScoreUploadStatus => _upload?.LastStatus ?? (_s.OnlineScore?.AnyEnabled == true ? "In avvio" : "Spento");
+
+    void OnScoreStatus(string text, bool error)
+    {
+        // un avviso solo quando l'errore cambia (non a ogni tentativo)
+        var key = error ? System.Text.RegularExpressions.Regex.Replace(text, @"\d\d:\d\dZ", "") : "";
+        if (key == _lastScoreError) return;
+        _lastScoreError = key;
+        Dispatcher.UIThread.Post(() => _w.Toast(error ? "Punteggio online — " + text : "Punteggio online inviato: " + text));
+    }
+
+    /// <summary>«Invia ora» dalle impostazioni: un invio subito, fuori dall'intervallo.</summary>
+    public async Task<string> SendScoreNowAsync()
+    {
+        UpdateScoreXml();
+        if (_upload == null) return "Punteggio online spento";
+        if (_scoreXml == null) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
+        await _upload.UploadAsync(ScoreXmlFor).ConfigureAwait(false);
+        return _upload.LastStatus;
     }
 
     public void Tick()

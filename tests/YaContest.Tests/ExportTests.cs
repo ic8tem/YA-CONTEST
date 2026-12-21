@@ -175,6 +175,100 @@ public class ExportTests
         Assert.Equal("2024-11-23 12:00:00", x.Element("timestamp")!.Value);
     }
 
+    // Esempio della specifica di contestonlinescore (https://blog.contestonlinescore.com/online-scoring-xml-specification/), CQ WW SSB, ridotto
+    const string CosbSample = """
+        <?xml version="1.0"?>
+        <dynamicresults>
+         <contest>CQ-WW-SSB</contest>
+         <call>VA2WA</call>
+         <ops>VA2WA</ops>
+         <class power="HIGH" assisted = "NON-ASSISTED" transmitter="ONE" ops="SINGLE-OP" bands="ALL" mode="SSB" overlay="N/A"></class>
+         <club>Contest Group du Quebec</club>
+         <soft>My logger</soft>
+         <version>4.38</version>
+         <qth><dxcccountry>K</dxcccountry><cqzone>3</cqzone><iaruzone>6</iaruzone><arrlsection>WWA</arrlsection><stprvoth>WA</stprvoth><grid4>CN88</grid4></qth>
+         <breakdown>
+          <qso band="20" mode="PH">1413</qso>
+          <mult band="20" mode="PH" type="zone">36</mult>
+          <mult band="20" mode="PH" type="country">118</mult>
+          <point band="20" mode="PH">3632</point>
+          <qso band="total" mode="ALL">1413</qso>
+          <mult band="total" mode="ALL" type="zone">36</mult>
+          <mult band="total" mode="ALL" type="country">118</mult>
+          <point band="total" mode="ALL">3632</point>
+         </breakdown>
+         <score>559328</score>
+         <timestamp>2018-10-29 13:19:47</timestamp>
+        </dynamicresults>
+        """;
+
+    [Fact]
+    public void ScoreXml_MatchesDocumentedSchema()
+    {
+        var def = new ContestDefinition
+        {
+            Id = "CQWWSSB", Cabrillo = "CQ-WW-SSB",
+            Mults = { new MultRule { Id = "zone", Source = "cqzone" }, new MultRule { Id = "dxcc", Source = "dxcc" } },
+        };
+        var score = new ScoreResult { Qsos = 1413, Points = 3632, Score = 559328 };
+        var b20 = new BandScore { Band = "20m", Mode = "SSB", Qsos = 1413, Points = 3632 };
+        b20.Mults["zone"] = 36; b20.Mults["dxcc"] = 118;
+        score.ByBand.Add(b20);
+        score.MultsById["zone"] = 36; score.MultsById["dxcc"] = 118;
+        var me = new StationInfo { Call = "va2wa", Operators = "", Club = "Contest Group du Quebec", CqZone = 3, ItuZone = 6, Country = "K", Section = "WWA", State = "WA", Locator = "CN88" };
+        var cat = new ContestCategory { Operator = "SINGLE-OP", Assisted = "NON-ASSISTED", Band = "ALL", Mode = "SSB", Power = "HIGH", Transmitter = "ONE" };
+        var xml = ScoreXml.Build(ScoreXmlInfo.From(me, "CQ-WW-SSB", cat, def, "0.9.1"), score, new DateTime(2018, 10, 29, 13, 19, 47));
+        var ours = XDocument.Parse(xml).Root!; var doc = XDocument.Parse(CosbSample.Trim()).Root!;
+        // stessi elementi e stessi attributi di categoria della specifica
+        foreach (var e in doc.Elements()) Assert.NotNull(ours.Element(e.Name));
+        foreach (var a in doc.Element("class")!.Attributes()) Assert.Equal(a.Value, ours.Element("class")!.Attribute(a.Name)!.Value);
+        foreach (var e in doc.Element("qth")!.Elements()) Assert.Equal(e.Value, ours.Element("qth")!.Element(e.Name)!.Value);
+        // breakdown identico a quello dell'esempio (banda in metri senza "m", modo PH, tipi dei moltiplicatori in minuscolo)
+        static string[] Rows(XElement bd) => bd.Elements().Select(e => $"{e.Name}|{e.Attribute("band")!.Value}|{e.Attribute("mode")!.Value}|{e.Attribute("type")?.Value}|{e.Value}").OrderBy(x => x).ToArray();
+        Assert.Equal(Rows(doc.Element("breakdown")!), Rows(ours.Element("breakdown")!));
+        Assert.Equal("559328", ours.Element("score")!.Value);
+        Assert.Equal("2018-10-29 13:19:47", ours.Element("timestamp")!.Value);
+        Assert.Equal("YA-CONTEST", ours.Element("soft")!.Value);
+        Assert.Equal("0.9.1", ours.Element("version")!.Value);
+        Assert.Equal("VA2WA", ours.Element("ops")!.Value);       // senza operatori: il nominativo
+        // l'ultima riga del breakdown è il totale (come chiede la specifica: «summary at the end»)
+        Assert.Equal("total", ours.Element("breakdown")!.Elements().Last().Attribute("band")!.Value);
+    }
+
+    [Fact]
+    public void ScoreXml_VhfAndContestSpecificFields()
+    {
+        var def = new ContestDefinition
+        {
+            Id = "IARUR1VHF", Cabrillo = "IARU-R1-VHF",
+            Mults = { new MultRule { Id = "wwl", Source = "locator4" }, new MultRule { Id = "prov", Source = "rcvd:prov" }, new MultRule { Id = "hq", Source = "rcvd:hq", Label = "HQ" } },
+        };
+        var score = new ScoreResult { Qsos = 5, Points = 1234, Score = 1234 };
+        score.ByBand.Add(new BandScore { Band = "2m", Qsos = 3, Points = 1000 });
+        score.ByBand.Add(new BandScore { Band = "70cm", Qsos = 2, Points = 234 });
+        score.MultsById["wwl"] = 4; score.MultsById["prov"] = 2; score.MultsById["hq"] = 1;
+        var me = new StationInfo { Call = "IK0ABC", Operators = "ik0abc, IZ0XYZ  Mario", Locator = "JN61fw", Province = "RM", Country = "I" };
+        var cat = new ContestCategory { Operator = "MULTI-OP", Assisted = "ASSISTED", Band = "432", Mode = "MIXED", Power = "LOW", Transmitter = "ONE", Station = "PORTABLE", Time = "6-HOURS" };
+        var x = XDocument.Parse(ScoreXml.Build(ScoreXmlInfo.From(me, "IARU-R1-VHF", cat, def), score)).Root!;
+        Assert.Equal("IK0ABC,IZ0XYZ", x.Element("ops")!.Value);   // solo nominativi, separati da virgola
+        var c = x.Element("class")!;
+        Assert.Equal("ASSISTED", c.Attribute("assisted")!.Value);
+        Assert.Equal("0.70M", c.Attribute("bands")!.Value);
+        Assert.Equal("PORTABLE", c.Attribute("station")!.Value);
+        Assert.Equal("6-HOURS", c.Attribute("time")!.Value);
+        Assert.Equal("JN61FW", x.Element("qth")!.Element("grid6")!.Value);
+        Assert.Equal("RM", x.Element("qth")!.Element("stprvoth")!.Value);
+        var bd = x.Element("breakdown")!;
+        Assert.Equal("3", bd.Elements("qso").Single(e => e.Attribute("band")!.Value == "2").Value);
+        Assert.Equal("234", bd.Elements("point").Single(e => e.Attribute("band")!.Value == "0.70").Value);
+        string T(string type) => bd.Elements("mult").Single(e => e.Attribute("band")!.Value == "total" && e.Attribute("type")!.Value == type).Value;
+        Assert.Equal("4", T("gridsquare")); Assert.Equal("2", T("state")); Assert.Equal("1", T("hq"));
+        Assert.All(bd.Elements("mult"), e => Assert.Contains(e.Attribute("type")!.Value, ScoreXml.KnownMultTypes));
+        // stesso XML con il nome del contest di un altro server
+        var other = XDocument.Parse(ScoreXml.WithContest(ScoreXml.Build(ScoreXmlInfo.From(me, "IARU-R1-VHF", cat, def), score), "VHF-REG-1")).Root!;
+        Assert.Equal("VHF-REG-1", other.Element("contest")!.Value);
+    }
+
     [Fact]
     public void Cabrillo_IotaReferenceWithDash()
     {

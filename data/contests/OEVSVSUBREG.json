@@ -1,0 +1,242 @@
+{
+ "id": "OEVSVSUBREG",
+ "name": "ÖVSV Subregionaler Contest (UKW-Meisterschaft OE) 144 MHz e oltre",
+ "cabrillo": "OE-SUBREGIONAL",
+ "sponsor": "ÖVSV (Österreichischer Versuchssenderverband), UKW-Contest-Referat (OE3FKS)",
+ "rulesUrl": "https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/UKW-Contest-Downloads/ukw_contest_01_2022.pdf",
+ "rulesVersion": "Teilnahmebedingungen zur Österreichischen UKW-Meisterschaft (ÖVSV, valide dal 01-01-2022), risultati ÖVSV 2026, robot ukwauswertung.oevsv.at e iaru.oevsv.at, contest-kalender ÖVSV 2026 · verificato il 2026-12-21",
+ "when": "primo weekend completo di marzo, maggio e luglio, da sabato 14:00 UTC a domenica 14:00 UTC (1., 2. e 3. Subregionaler Contest). 2026: 7–8/3, 2–3/5, 4–5/7. 2027 (dalla regola, calendario ÖVSV 2027 non ancora pubblicato): 6–7/3, 1–2/5, 3–4/7",
+ "modes": [
+  "CW",
+  "SSB",
+  "AM",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "OE": {
+   "countries": [
+    "OE"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "70cm": 2,
+   "23cm": 4,
+   "13cm": 8
+  }
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Gare subregionali IARU R1 di marzo, maggio e luglio (2 m e oltre, CW/SSB) valide per la Österreichische UKW-Meisterschaft, con le regole e i fattori di banda ÖVSV. Nel programma 2.5mm = 122 GHz, 2mm = 134 GHz, 1.2mm = 241 GHz. Regole ÖVSV per la Österreichische UKW-Meisterschaft («Teilnahmebedingungen», valide dal 01-01-2022, UKW-Contestreferent Franz Koci OE3FKS): valgono per tutte le gare del referato UKW, anche quelle IARU R1. Per il campionato austriaco contano solo le stazioni austriache licenziate che operano dal territorio austriaco e sono soci ÖVSV per tutto l'anno; gli stranieri partecipano alla gara internazionale IARU R1 (stesso scambio, 1 punto/km senza fattori di banda: usare in quel caso la classifica internazionale). Campionati: VHF (2 m), UHF (70, 23, 13 cm), SHF (9, 6, 3 cm), EHF (1,2 cm e oltre); classi VHF e UHF: singolo operatore, singolo operatore QRP (30 W a 2 m e 70 cm, 10 W a 23 cm, 3 W a 13 cm), multi operatore; SHF ed EHF: all-operator. Le stazioni di club solo multi operatore. Scambio: RS(T) + progressivo a 3 cifre da 001 su ogni banda + locatore Maidenhead (6 caratteri). Un log EDI conforme IARU per banda con PSect=Single / Single QRP / Multi e PBand=145 MHz ecc. Modi: A1A (CW), A3A (AM), R3E/J3E (SSB), F3E/G3E (FM) e sopra 1 GHz anche F2A; nessun modo digitale. Non valgono EME, meteor scatter, satelliti e transponder/ripetitori. Ogni stazione una volta per banda: i doppi vanno segnati nel log e a 0 punti. Punti: km IARU (centri dei locatori, 111,2 km/grado) × fattore della banda: 145 MHz ×1, 435 MHz ×2, 1,3 GHz ×4, 2,3 GHz ×8, 5,7 GHz e oltre ×1; il regolamento non nomina 3,4 GHz, che nei risultati ÖVSV 2026 conta ×1. Nessun moltiplicatore; punteggio = somma dei punti per banda (ogni banda è una classifica a sé). Controllo dei QSO secondo le regole IARU in vigore. Un solo nominativo per tutte le bande e un solo trasmettitore per banda; cambio di località solo passando da una banda (finita) a un'altra. Ammesso il DX cluster (packet o Internet). Ispezione della stazione da parte del referente ammessa durante la gara. Il campionato annuale somma i 6 migliori risultati di ogni classe; plachette ai primi tre all'UKW-Treffen di gennaio. Log: entro la scadenza pubblicata con il calendario; il regolamento 2022 dice per e-mail a ukw-contest@oevsv.at, oggi i log OE si caricano sul robot ÖVSV https://ukwauswertung.oevsv.at (scadenza 2026: secondo lunedì dopo la gara alle 00:00 UTC, cioè 8 giorni). Per la classifica internazionale IARU il log va (anche) sul robot https://iaru.oevsv.at, che chiude il giovedì dopo la gara alle 00:00 UTC. Potenza e modi secondo la licenza. Il regolamento non tratta self-spot, chat ON4KST, sanzioni e reclami: per questi vale il regolamento IARU R1 (vedi definizione IARUR1VHF).",
+ "rules": {
+  "source": "Teilnahmebedingungen zur Österreichischen UKW-Meisterschaft, https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/UKW-Contest-Downloads/ukw_contest_01_2022.pdf; pagina https://www.oevsv.at/funkbetrieb/contests-wettbewerbe/contestsukw/ e risultati «2026 1. Subregionaler Contest» https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/UKW-Contest-Downloads/2026_bewerb_2026_1_Subregionaler_Contest.pdf (letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "UKW-Meisterschaft ÖVSV: ammessi solo CW, AM, SSB, FM (e F2A sopra 1 GHz), nessun modo digitale"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "VHF-SO",
+    "label": "VHF 2 m singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore: tutto il traffico, il log e ogni altra attività (anche il controllo del log) solo dal partecipante. Nel file EDI PSect=Single."
+   },
+   {
+    "id": "VHF-SO-QRP",
+    "label": "VHF 2 m singolo operatore QRP (≤30 W)",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 30,
+    "notes": "Singolo operatore QRP: potenza massima 30 W a 2 m e 70 cm, 10 W a 23 cm, 3 W a 13 cm; una sola gara fuori dalla classe QRP sposta il partecipante nella classe generale per l'anno. Nel file EDI PSect=Single QRP."
+   },
+   {
+    "id": "VHF-MO",
+    "label": "VHF 2 m multi operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Multi operatore; i nominativi di club solo qui. Nel file EDI PSect=Multi."
+   },
+   {
+    "id": "UHF-SO-435",
+    "label": "UHF 435 MHz singolo operatore",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore: tutto il traffico, il log e ogni altra attività (anche il controllo del log) solo dal partecipante. Nel file EDI PSect=Single."
+   },
+   {
+    "id": "UHF-SO-QRP-435",
+    "label": "UHF 435 MHz singolo operatore QRP (≤30 W)",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 30,
+    "notes": "Singolo operatore QRP: potenza massima 30 W a 2 m e 70 cm, 10 W a 23 cm, 3 W a 13 cm; una sola gara fuori dalla classe QRP sposta il partecipante nella classe generale per l'anno. Nel file EDI PSect=Single QRP."
+   },
+   {
+    "id": "UHF-MO-435",
+    "label": "UHF 435 MHz multi operatore",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Multi operatore; i nominativi di club solo qui. Nel file EDI PSect=Multi."
+   },
+   {
+    "id": "UHF-SO-1.3",
+    "label": "UHF 1,3 GHz singolo operatore",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore: tutto il traffico, il log e ogni altra attività (anche il controllo del log) solo dal partecipante. Nel file EDI PSect=Single."
+   },
+   {
+    "id": "UHF-SO-QRP-1.3",
+    "label": "UHF 1,3 GHz singolo operatore QRP (≤10 W)",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Singolo operatore QRP: potenza massima 30 W a 2 m e 70 cm, 10 W a 23 cm, 3 W a 13 cm; una sola gara fuori dalla classe QRP sposta il partecipante nella classe generale per l'anno. Nel file EDI PSect=Single QRP."
+   },
+   {
+    "id": "UHF-MO-1.3",
+    "label": "UHF 1,3 GHz multi operatore",
+    "band": "1.2G",
+    "operator": "MULTI-OP",
+    "notes": "Multi operatore; i nominativi di club solo qui. Nel file EDI PSect=Multi."
+   },
+   {
+    "id": "UHF-SO-2.3",
+    "label": "UHF 2,3 GHz singolo operatore",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "notes": "Singolo operatore: tutto il traffico, il log e ogni altra attività (anche il controllo del log) solo dal partecipante. Nel file EDI PSect=Single."
+   },
+   {
+    "id": "UHF-SO-QRP-2.3",
+    "label": "UHF 2,3 GHz singolo operatore QRP (≤3 W)",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 3,
+    "notes": "Singolo operatore QRP: potenza massima 30 W a 2 m e 70 cm, 10 W a 23 cm, 3 W a 13 cm; una sola gara fuori dalla classe QRP sposta il partecipante nella classe generale per l'anno. Nel file EDI PSect=Single QRP."
+   },
+   {
+    "id": "UHF-MO-2.3",
+    "label": "UHF 2,3 GHz multi operatore",
+    "band": "2.3G",
+    "operator": "MULTI-OP",
+    "notes": "Multi operatore; i nominativi di club solo qui. Nel file EDI PSect=Multi."
+   },
+   {
+    "id": "SHF-AO-3.4",
+    "label": "SHF 3,4 GHz all-operator",
+    "band": "3.4G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "SHF-AO-5.7",
+    "label": "SHF 5,7 GHz all-operator",
+    "band": "5.7G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "SHF-AO-10",
+    "label": "SHF 10 GHz all-operator",
+    "band": "10G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "EHF-AO-24",
+    "label": "EHF 24 GHz all-operator",
+    "band": "24G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "EHF-AO-47",
+    "label": "EHF 47 GHz all-operator",
+    "band": "47G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "EHF-AO-76",
+    "label": "EHF 76 GHz all-operator",
+    "band": "75G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "EHF-AO-122",
+    "label": "EHF 122 GHz all-operator",
+    "band": "122G",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore."
+   },
+   {
+    "id": "EHF-AO-134UP",
+    "label": "EHF 134 GHz e oltre all-operator",
+    "notes": "All-Operator: nessuna distinzione tra singolo e multi operatore. Il regolamento accorpa tutto da 122 GHz in su (fattore ×1); le classifiche 2026 arrivano a 122 GHz. Nessun codice Cabrillo per 134 GHz."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://ukwauswertung.oevsv.at",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Un log EDI per banda (PSect=Single, Single QRP o Multi; PBand=145 MHz…) sul robot ÖVSV ukwauswertung.oevsv.at entro la scadenza pubblicata (2026: secondo lunedì dopo la gara, 00:00 UTC); il regolamento 2022 indica l'e-mail ukw-contest@oevsv.at, che conferma la ricezione. Per la classifica internazionale IARU R1 caricare anche su https://iaru.oevsv.at (2026: entro il giovedì dopo la gara, 00:00 UTC). Doppi segnati e a 0 punti; niente EME, MS, satelliti, transponder."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

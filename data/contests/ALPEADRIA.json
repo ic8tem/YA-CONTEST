@@ -4,8 +4,8 @@
  "cabrillo": "ALPEADRIA",
  "sponsor": "ARI, ÖVSV, HRS, ZRS",
  "rulesUrl": "https://contest.ari.it/regolamenti.php",
- "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19",
- "when": "VHF 1° dom. agosto 06–13:59Z; UHF 3° dom. giugno 07–14:59Z",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19; confrontato con la pagina ÖVSV contestalpeadria (date 2027) e i regolamenti ÖVSV VHF 2026 / UHF-SHF 2019 il 2026-12-21",
+ "when": "VHF: domenica del primo weekend completo di agosto 06:00–13:59Z (2026: 2/8; 2027: 8/8); UHF-SHF: domenica del terzo weekend completo di giugno 07:00–14:59Z (2026: 21/6; 2027: 20/6)",
  "modes": [
   "CW",
   "SSB",
@@ -204,7 +204,7 @@
     "minKHz": 144000,
     "maxKHz": 144399,
     "forbidden": false,
-    "reason": "Alpe Adria VHF: solo 144,000–144,399 MHz (QRP da 144,350 in su, QRO sotto: raccomandazione)"
+    "reason": "Alpe Adria VHF: solo 144,000–144,399 MHz secondo il regolamento ARI 2026 (la versione inglese ÖVSV 2026 scrive 144,025–144,400 MHz); QRP da 144,350 in su, QRO sotto: raccomandazione"
    },
    {
     "band": "70cm",
@@ -220,7 +220,7 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 8,
    "format": "edi",
-   "notes": "Log EDI (standard IARU) dalla pagina Log-Upload (Altri Contest) entro 8 giorni. Log in ritardo o compilati male = control log. UHF-SHF: se i QSO doppi superano il 3% del totale il log è squalificato."
+   "notes": "Log EDI (standard IARU) dalla pagina Log-Upload (Altri Contest) entro 8 giorni. Log in ritardo o compilati male = control log. UHF-SHF: se i QSO doppi superano il 3% del totale il log è squalificato. Regolamento ÖVSV: chi abita in uno dei quattro paesi organizzatori manda il log al proprio contest manager nazionale (stazioni OE: upload su https://ukwauswertung.oevsv.at, scadenza secondo lunedì dopo la gara 00:00 UTC); gli altri per e-mail a uno degli organizzatori (oe8fnk at oevsv.at, alpeadria at hamradio.hr, alpeadria at ariudine.it, vhfctest at hamradio.si). Organizzatore di turno: 2026 ZRS, 2027 ÖVSV, 2028 HRS, 2029 ARI."
   },
   "checks": {
    "serialIncreasing": true

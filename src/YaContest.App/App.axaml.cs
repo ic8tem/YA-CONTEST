@@ -16,7 +16,7 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         var settings = Settings.Load();
-        // i sei temi di NBMODES-IC8TEM; i vecchi valori «dark»/«light» diventano «Notte»/«Chiaro»
+        // i sei temi di NBMODES-IC8TEM più Arancione, Verde e Rosso; i vecchi valori «dark»/«light» diventano «Notte»/«Chiaro»
         settings.Theme = Themes.Normalize(settings.Theme);
         Themes.Apply(settings.Theme);
         // icona in tutte le finestre (su Windows l'eseguibile la ha già; su Linux e macOS serve qui)

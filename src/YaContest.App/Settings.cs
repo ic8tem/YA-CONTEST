@@ -87,6 +87,8 @@ public sealed class Settings
     // Caratteri dell'interfaccia (Impostazioni › Caratteri): nome della famiglia («Inter» e «Roboto Mono» sono inclusi)
     public string FontUi { get; set; } = "Inter";
     public string FontMono { get; set; } = "Roboto Mono";
+    /// <summary>Carattere per sezione della finestra (chiave = sezione, vedi PanelFontScope.Sections): famiglia vuota e dimensione 0 = come il resto.</summary>
+    public Dictionary<string, PanelFont> PanelFonts { get; set; } = new();
     public int FontScale { get; set; } = 100;          // % di tutta la finestra  // Repeat Match (2Tone): parole ripetute combinate, tra { }          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
     public int RttyWfSpan { get; set; }                // vecchia larghezza unica della cascata RTTY: non più usata
     public int RttyWfSpanAudio { get; set; } = 600;    // larghezza con scheda audio / audio LAN (600, 500, 350 Hz)
@@ -263,6 +265,7 @@ public sealed class Settings
     void FillDefaults()
     {
         // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
+        PanelFonts ??= new();
         QsoRoutes ??= YaContest.Core.Net.QsoRoute.Defaults(N1mmUdp, N1mmUdpTarget);
         if (SettingsVersion < 2)
         {

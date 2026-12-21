@@ -15,7 +15,11 @@ namespace YaContest.App;
 /// </summary>
 public sealed class BandMapView : Control
 {
-    const double RulerW = 72, LineH = 17;
+    // misure che seguono il carattere scelto per la sezione «Bandmap e cluster»
+    double K => PanelFontScope.Factor(this);
+    double RulerW => Math.Round(72 * Math.Max(1, K));
+    double LineH => Math.Round(17 * K);
+    FontFamily Fam => PanelFontScope.Family(this) ?? Ui.Mono;
     public MainWindow? Owner { get; set; }
     public IReadOnlyList<(SpotItem Spot, string Status, string? Bust)> Items { get; set; } = Array.Empty<(SpotItem, string, string?)>();
     public string? Band { get; set; }
@@ -64,7 +68,8 @@ public sealed class BandMapView : Control
         var text = Br("YaText", Brushes.White); var muted = Br("YaMuted", Brushes.Gray);
         var panel = Br("YaPanel", Brushes.Black); var ruler = Br("YaBg", Brushes.DimGray);
         var accent = Br("YaMult", Brushes.OrangeRed);
-        var tf = new Typeface(Ui.Mono);
+        var tf = new Typeface(Fam);
+        double k = K;
         double top = TopKHz(h);
         double fLo = Math.Min(F(0, top), F(h, top)), fHi = Math.Max(F(0, top), F(h, top));
         ctx.FillRectangle(panel, new Rect(0, 0, w, h));
@@ -100,7 +105,7 @@ public sealed class BandMapView : Control
             if (isMajor)
             {
                 var lbl = (f / 1000).ToString(major < 1 ? "0.0000" : "0.000", CultureInfo.InvariantCulture);
-                var ft = new FormattedText(lbl, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 11, text);
+                var ft = new FormattedText(lbl, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 11 * k, text);
                 ctx.DrawText(ft, new Point(RulerW - 12 - ft.Width, y - ft.Height / 2));
             }
         }
@@ -126,7 +131,7 @@ public sealed class BandMapView : Control
                       : status == "doppio" ? Br("YaDupe", Brushes.Gray) : Br("YaNew", text);
             ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, it.y), new Point(RulerW + 6, ly + LineH / 2));
             var call = new FormattedText(s.Call + (bust != null ? "?" : ""), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                new Typeface(Ui.Mono, bust != null ? FontStyle.Italic : FontStyle.Normal, FontWeight.Bold), 13, color);
+                new Typeface(Fam, bust != null ? FontStyle.Italic : FontStyle.Normal, FontWeight.Bold), 13 * k, color);
             double x = RulerW + 8;
             ctx.DrawText(call, new Point(x, ly));
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
@@ -134,14 +139,14 @@ public sealed class BandMapView : Control
             if (bust != null) st = "forse " + bust;
             if (st.Length > 0)
             {
-                var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10, muted);
+                var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, muted);
                 ctx.DrawText(sft, new Point(Math.Max(x + call.Width + 8, w - sft.Width - 4), ly + 2));
             }
             _hits.Add((new Rect(RulerW + 2, ly, w - RulerW - 2, LineH), s));
         }
         if (Items.Count == 0 && EmptyMessage.Length > 0)
         {
-            var ft = new FormattedText(EmptyMessage, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans), 12, muted) { MaxTextWidth = Math.Max(40, w - RulerW - 16) };
+            var ft = new FormattedText(EmptyMessage, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanelFontScope.Family(this) ?? Ui.Sans), 12 * k, muted) { MaxTextWidth = Math.Max(40, w - RulerW - 16) };
             ctx.DrawText(ft, new Point(RulerW + 8, 8));
         }
     }

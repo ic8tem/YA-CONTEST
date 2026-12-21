@@ -51,6 +51,15 @@ public abstract class FormDialog : Window
         return c;
     }
 
+    /// <summary>Riga a tutta larghezza (tabelle).</summary>
+    protected T Wide<T>(T c) where T : Control
+    {
+        Form.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        Grid.SetRow(c, _row); Grid.SetColumnSpan(c, 2); Form.Children.Add(c);
+        _row++;
+        return c;
+    }
+
     protected void Section(string title)
     {
         Form.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
@@ -919,20 +928,26 @@ public sealed class RulesChangedDialog : Window
 
 
 
-/// <summary>Impostazioni › Caratteri e dimensione: carattere dell'interfaccia, carattere a spaziatura fissa, dimensione.</summary>
+/// <summary>
+/// Impostazioni › Caratteri e dimensione: carattere dell'interfaccia, carattere a spaziatura fissa, dimensione di tutta la
+/// finestra e, per ogni sezione della finestra (log, bandmap, check partial…), famiglia e dimensione proprie.
+/// </summary>
 public sealed class FontDialog : FormDialog
 {
     readonly Settings _s;
     readonly ComboBox _ui, _mono, _scale;
+    readonly Dictionary<string, (ComboBox Family, NumericUpDown Size)> _sec = new();
     static readonly string[] Scales = { "80 %", "90 %", "100 %", "110 %", "125 %", "140 %", "160 %" };
+    const string AsRest = "come il resto";
+    static readonly string IncSans = Ui.BundledSans + " (incluso, zero barrato)", IncMono = Ui.BundledMono + " (incluso, zero barrato)";
 
-    public FontDialog(Settings s) : base("Caratteri e dimensione", 620, 430)
+    public FontDialog(Settings s) : base("Caratteri e dimensione", 920, 660)
     {
         _s = s;
         var sys = new List<string>();
         try { sys = Avalonia.Media.FontManager.Current.SystemFonts.Select(f => f.Name).Where(n => !string.IsNullOrWhiteSpace(n)).Distinct().OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList(); } catch { }
-        var uiList = new List<string> { Ui.BundledSans + " (incluso, zero barrato)" }; uiList.AddRange(sys);
-        var monoList = new List<string> { Ui.BundledMono + " (incluso, zero barrato)" }; monoList.AddRange(sys);
+        var uiList = new List<string> { IncSans }; uiList.AddRange(sys);
+        var monoList = new List<string> { IncMono }; monoList.AddRange(sys);
         string Pick(List<string> l, string v) => l.FirstOrDefault(x => x == v) ?? l[0];
         _ui = Row("Interfaccia", Combo(uiList, s.FontUi == Ui.BundledSans ? uiList[0] : Pick(uiList, s.FontUi)), "Menu, pannelli, pulsanti, finestre.");
         _mono = Row("Spaziatura fissa", Combo(monoList, s.FontMono == Ui.BundledMono ? monoList[0] : Pick(monoList, s.FontMono)), "Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).");
@@ -944,7 +959,57 @@ public sealed class FontDialog : FormDialog
         var note = Ui.Text("Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e spaziatura fissa subito (alcuni campi dal prossimo avvio).", 11, false, "YaMuted");
         note.TextWrapping = TextWrapping.Wrap; note.MaxWidth = 360;
         Row("", note);
+
+        // ---- per sezione della finestra
+        Section("Per sezione della finestra");
+        var hint = Ui.Text("Ogni parte della finestra può avere un suo carattere e una sua dimensione (in punti, riferita al testo principale della sezione; "
+            + "il resto della sezione cresce in proporzione). «come il resto» e «auto» = come sopra. Vale subito, dopo OK.", 11, false, "YaMuted");
+        hint.TextWrapping = TextWrapping.Wrap;
+        Wide(hint);
+        var famList = new List<string> { AsRest, IncSans, IncMono }; famList.AddRange(sys);
+        var t = new Grid { ColumnDefinitions = new ColumnDefinitions("190,220,150,*,Auto"), Margin = new Thickness(0, 6, 0, 0) };
+        int r = 0;
+        void Cell(Control c, int col) { Grid.SetRow(c, r); Grid.SetColumn(c, col); c.Margin = new Thickness(0, 3, 8, 3); c.VerticalAlignment = VerticalAlignment.Center; t.Children.Add(c); }
+        t.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        Cell(Ui.Text("Sezione", 11, true, "YaMuted"), 0); Cell(Ui.Text("Carattere", 11, true, "YaMuted"), 1);
+        Cell(Ui.Text("Dimensione", 11, true, "YaMuted"), 2); Cell(Ui.Text("Anteprima", 11, true, "YaMuted"), 3);
+        foreach (var (key, name, refSize) in PanelFontScope.Sections)
+        {
+            r++; t.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            s.PanelFonts.TryGetValue(key, out var pf);
+            var famName = pf?.Family ?? "";
+            var fam = Combo(famList, famName == "" ? AsRest : famName == Ui.BundledSans ? IncSans : famName == Ui.BundledMono ? IncMono : famName);
+            fam.MinWidth = 0; fam.HorizontalAlignment = HorizontalAlignment.Stretch;
+            var size = new NumericUpDown { Minimum = 6, Maximum = 48, Increment = 1, FormatString = "0", Watermark = $"auto ({refSize:0})",
+                Value = pf is { Size: > 0 } ? (decimal)pf.Size : null, HorizontalAlignment = HorizontalAlignment.Stretch };
+            var pv = new TextBlock { Text = key == "spots" || key == "log" || key == "entry" || key == "check" ? "IC8TEM 599 0015" : "Aa 0123456789", VerticalAlignment = VerticalAlignment.Center };
+            pv.Res(TextBlock.ForegroundProperty, "YaText");
+            void Upd()
+            {
+                var f = FamName(fam.SelectedItem as string);
+                pv.FontFamily = f == "" ? (key is "log" or "spots" or "check" or "digital" or "entry" ? Ui.Mono : Ui.Sans) : SafeFamily(f);
+                pv.FontSize = (double)(size.Value ?? (decimal)refSize);
+            }
+            fam.SelectionChanged += (_, _) => Upd();
+            size.ValueChanged += (_, _) => Upd();
+            Upd();
+            var reset = new Button { Content = "Ripristina", FontSize = 11, Padding = new Thickness(8, 2) };
+            reset.Click += (_, _) => { fam.SelectedIndex = 0; size.Value = null; };
+            var lbl = Ui.Text(name, 12); lbl.TextWrapping = TextWrapping.Wrap;
+            // anteprima tagliata al suo spazio anche con caratteri grandi
+            var pvBox = new Border { Child = pv, ClipToBounds = true, MaxHeight = 60 };
+            Cell(lbl, 0); Cell(fam, 1); Cell(size, 2); Cell(pvBox, 3); Cell(reset, 4);
+            _sec[key] = (fam, size);
+        }
+        Wide(t);
+        var all = new Button { Content = "Ripristina tutte le sezioni", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 0) };
+        all.Click += (_, _) => { foreach (var (f, z) in _sec.Values) { f.SelectedIndex = 0; z.Value = null; } };
+        Wide(all);
     }
+
+    static Avalonia.Media.FontFamily SafeFamily(string n) { try { return Ui.Family(n); } catch { return Ui.Sans; } }
+
+    static string FamName(string? v) => v == null || v == AsRest ? "" : v == IncSans ? Ui.BundledSans : v == IncMono ? Ui.BundledMono : v;
 
     static string Name(ComboBox c, string bundled) { var v = c.SelectedItem as string ?? ""; return v.Contains("(incluso") ? bundled : v; }
 
@@ -953,6 +1018,13 @@ public sealed class FontDialog : FormDialog
         _s.FontUi = Name(_ui, Ui.BundledSans);
         _s.FontMono = Name(_mono, Ui.BundledMono);
         if (_scale.SelectedItem is string t && int.TryParse(t.Split(' ')[0], out var p)) _s.FontScale = p;
+        foreach (var (key, (fam, size)) in _sec)
+        {
+            var f = FamName(fam.SelectedItem as string);
+            double z = size.Value is decimal d ? (double)d : 0;
+            if (f == "" && z <= 0) _s.PanelFonts.Remove(key);
+            else _s.PanelFonts[key] = new PanelFont { Family = f, Size = z };
+        }
         _s.Save();
     }
 }

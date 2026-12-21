@@ -1035,7 +1035,7 @@ public sealed partial class MainWindow : Window
             TimeUtc = DateTime.UtcNow, FreqKHz = _freqKHz, Band = CurrentBand, Mode = _mode,
             Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
-            IsRun = _run, Operator = _s.Station.Call, Comment = _pendingNote,
+            IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
         };
         if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
@@ -1191,6 +1191,62 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    /// <summary>Comandi da scrivere nel campo nominativo e confermare con Invio, come in QARTest.</summary>
+    bool CallFieldCommand(string c)
+    {
+        switch (c)
+        {
+            case "BM": ToggleBandmap(); return true;                                            // = Ctrl+A
+            case "CWABBREV" or "CWA":
+                // numeri abbreviati nel progressivo CW: a ogni comando il passo successivo (nessuno → 0=T → 0=T e 9=N)
+                _s.CwCutNumbers = _s.CwCutNumbers switch { "" => "T", "T" => "TN", _ => "" }; _s.Save();
+                Toast(_s.CwCutNumbers switch { "T" => "CW: 0 → T nel progressivo", "TN" => "CW: 0 → T e 9 → N nel progressivo", _ => "CW: progressivo con le cifre (solo 599 → 5NN)" });
+                return true;
+            case "NOCWABBREV" or "NOCWA": _s.CwCutNumbers = ""; _s.Save(); Toast("CW: progressivo con le cifre (solo 599 → 5NN)"); return true;
+            case "LEADINGZERO" or "LZ": _s.CwSerialLeadingZeros = true; _s.Save(); Toast("CW: progressivo con gli zeri iniziali (001)"); return true;
+            case "NOLEADINGZERO" or "NOLZ": _s.CwSerialLeadingZeros = false; _s.Save(); Toast("CW: progressivo senza zeri iniziali (1)"); return true;
+            case "IMPORTCAB": _ = Services?.ImportAsync(); return true;
+            case "RUN": _s.MultiOpTx = 1; _s.Save(); Toast("Multi-op: questo PC è RUN (TX1)"); return true;
+            case "MULT": _s.MultiOpTx = 2; _s.Save(); Toast("Multi-op: questo PC è MULT (TX2)"); return true;
+            case "OPON":
+            {
+                var d = new TextPromptDialog("Operatore", "Nominativo dell'operatore che inizia adesso (vuoto = quello della stazione):", _s.CurrentOperator);
+                _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+                {
+                    if (d.Result != null) { _s.CurrentOperator = d.Result.ToUpperInvariant(); _s.Save(); Toast("Operatore: " + (_s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call)); }
+                    _call.Focus();
+                }));
+                return true;
+            }
+            case "CLEARLOG":
+            {
+                if (_session == null) return true;
+                var d = new TextPromptDialog("Cancella tutto il log", $"Si cancellano tutti i {_session.Log.Count} QSO di questo log. Per confermare scrivi CANCELLA:");
+                _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+                {
+                    if (d.Result?.ToUpperInvariant() == "CANCELLA" && _session is { } s)
+                    {
+                        foreach (var q in s.Log.ToList()) { s.Delete(q.Id); Services?.OnQsoDeleted(q); }
+                        Toast("Log cancellato (resta il file di backup, se attivo)");
+                    }
+                    else Toast("Log non cancellato");
+                    _call.Focus();
+                }));
+                return true;
+            }
+        }
+        // SAVELOGX: copia del log nella radice dell'unità X (Windows), come QARTest
+        if (c.Length == 9 && c.StartsWith("SAVELOG") && char.IsLetter(c[7]) && c[8] == ':' || c.Length == 8 && c.StartsWith("SAVELOG") && char.IsLetter(c[7]))
+        {
+            if (_session == null) return true;
+            var root = OperatingSystem.IsWindows() ? $"{c[7]}:\\" : null;
+            if (root == null) { Toast("SAVELOG: le lettere di unità esistono solo su Windows (usa Impostazioni › Rete › Backup)"); return true; }
+            try { _session.Backup(root); Toast($"Copia del log in {root}"); } catch (Exception ex) { Toast("SAVELOG: " + ex.Message); }
+            return true;
+        }
+        return false;
+    }
+
     /// <summary>Invio: ESM come N1MM, oppure stile CT/QARTest (Invio registra).</summary>
     void OnEnter(bool force = false)
     {
@@ -1202,6 +1258,7 @@ public sealed partial class MainWindow : Window
             { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.SetFrequency(f); _call.Text = ""; }
             return;
         }
+        if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando
         if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
         { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); return; }
         if (_s.EnterMode == "ct") { if (ExchangeComplete() && ExchangeValidOrWarn(force)) LogIt(); return; }
@@ -1254,6 +1311,11 @@ public sealed partial class MainWindow : Window
         var q = Candidate();
         var exch = _session?.Engine.SentExchange(q.SentNr, _mode) ?? "";
         var nr = q.SentNr.ToString("000");
+        if (_mode == Mode.CW && !_s.CwSerialLeadingZeros)
+        {   // NOLZ: progressivo senza zeri iniziali (001 → 1)
+            var plain = q.SentNr.ToString();
+            exch = string.Join(" ", exch.Split(' ').Select(t => t == nr ? plain : t)); nr = plain;
+        }
         if (_mode == Mode.CW) { exch = CutNumbers(exch, q.SentNr); nr = CutSerial(nr); }
         return text.Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
             .Replace("{NR}", nr).Replace("{LOC}", _s.Station.Locator)

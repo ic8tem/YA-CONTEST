@@ -1007,6 +1007,22 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+N | nota per il QSO in corso (resta nel log) |
 | Ctrl+Maiusc+S | modifica il QSO selezionato o l'ultimo (progressivo inviato) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | porta in vista il riquadro Punti (rate, sommario, zone, moltiplicatori) |
+
+**Comandi nel campo nominativo** (come QARTest: si scrivono e si conferma con Invio):
+
+| Comando | Effetto |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | cambia modo |
+| BM | fa apparire o scomparire la band map (= Ctrl+A) |
+| CWABBREV o CWA | numeri abbreviati nel progressivo CW, a ogni comando il passo successivo: nessuno → 0 = T → 0 = T e 9 = N |
+| NOCWABBREV o NOCWA | progressivo CW con le cifre (599 resta 5NN) |
+| LEADINGZERO o LZ / NOLEADINGZERO o NOLZ | progressivo CW con o senza zeri iniziali (001 / 1) |
+| IMPORTCAB | importa un log Cabrillo o ADIF |
+| RUN / MULT | multi-operatore: questo PC è RUN (TX1) o MULT (TX2) |
+| OPON | cambia l'operatore attuale (va nei QSO) |
+| CLEARLOG | cancella tutti i QSO del log, dopo aver scritto CANCELLA per conferma |
+| SAVELOGX | copia del log nella radice dell'unità X (solo Windows), es. SAVELOGE |
+| un numero | QSY: frequenza in kHz (o solo i kHz dentro la banda attuale) |
 | Alt+W | cancella la riga di inserimento |
 | Alt+U | RUN / S&P |
 | Ctrl+Maiusc+Z | annulla l'ultima modifica al log |

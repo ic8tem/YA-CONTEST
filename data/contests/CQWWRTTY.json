@@ -22,6 +22,11 @@
     "K",
     "VE"
    ]
+  },
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
   }
  },
  "sent": {
@@ -98,7 +103,10 @@
    "id": "country",
    "source": "waeDxcc",
    "per": "band",
-   "label": "Paese"
+   "label": "Paese",
+   "when": {
+    "his": "!MM"
+   }
   },
   {
    "id": "qth",
@@ -648,5 +656,6 @@
   "checks": {
    "zoneMatchesCall": true
   }
- }
+ },
+ "notes": " Le stazioni /MM (marittime mobili) non hanno DXCC: valgono solo come moltiplicatore di zona, mai come paese (applicato dal programma)."
 }

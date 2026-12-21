@@ -50,6 +50,15 @@ public class ScoringTests
         Assert.Equal(5 * 8, r.Score);
     }
 
+    [Fact] public void CqWw_MaritimeMobile_solo_zona()
+    {
+        // CQ WW: le /MM non hanno DXCC, contano solo come moltiplicatore di zona
+        var e = new ScoringEngine(Def("CQWWCW"), new StationInfo { Call = "IK8ABC" }, Cty);
+        var r = e.Score(new[] { Q("DL1ABC/MM", "20", Mode.CW, "599", "33"), Q("K3XYZ", "20", Mode.CW, "599", "05") });
+        Assert.Equal(2, r.Qsos);
+        Assert.Equal(3, r.Mults);   // zone 33 e 5 + paese K; nessun paese per la /MM
+    }
+
     [Fact] public void Cq160_Points_And_Mults()
     {
         var e = new ScoringEngine(Def("CQ160CW"), new StationInfo { Call = "IK8ABC", CqZone = 15 }, Cty);

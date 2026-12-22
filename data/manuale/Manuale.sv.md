@@ -195,7 +195,7 @@ Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast te
 
 **Per del av fönstret.** Under de allmänna rutorna finns en tabell med en rad för varje del av fönstret: Logg, Bandmap och cluster, Check partial, Mottagen text (RTTY/CW), Poäng, QTC, Karta och Inmatningsrad (anropssignal, utväxlingsfält och informationsraderna under; inte tangenterna F1–F12). För varje del väljer du **typsnitt** («come il resto» (som resten) = det allmänna) och **storlek** i punkter, räknat på delens huvudtext (till exempel anropssignalerna i check partial eller anropssignalfältet); «auto» = standardstorlek, angiven inom parentes. Resten av delen (titlar, rubriker, fält) växer eller krymper i proportion, även anropssignalerna som ritas i bandmap och kartans texter. Förhandsvisningen visar valet; **Ripristina** (Återställ) återställer en rad till «come il resto / auto», **Ripristina tutte le sezioni** (Återställ alla delar) återställer alla. Valen gäller direkt efter OK, utan omstart, och läggs till den allmänna Storleken (%).
 
-**Tema** (menyn Visualizza › Tema, Visa › Tema) väljer ett av NBMODES-IC8TEM:s sex teman: **Chiaro** (Ljust), **Notte** (Natt), **Nero** (Svart), **Pastello azzurro** (Pastellblått), **Malva** (Malva) och **Scia meteorica** (Meteorspår) (Notte, Nero och Scia meteorica är mörka). Pricken markerar temat som används; bytet gäller direkt, utan omstart, även för band map, kartor och dialogrutor, och sparas. Som standard är temat Notte; den som använde det gamla mörka temat får Notte, den som använde det ljusa får Chiaro.
+**Tema** (menyn Visualizza › Tema, Visa › Tema) väljer ett av NBMODES-IC8TEM:s sex teman: **Chiaro** (Ljust), **Notte** (Natt), **Nero** (Svart), **Pastello azzurro** (Pastellblått), **Malva** (Malva) och **Scia meteorica** (Meteorspår) (Notte, Nero och Scia meteorica är mörka), eller, efter skiljelinjen, ett av YA-CONTEST:s tre egna teman, alla mörka och tänkta för långa pass: **Arancione** (Orange: varm brun bakgrund, kontroller i orange, varningar i guldgult), **Verde** (Grönt: mörkgrön konsol, multiplikatorer i andra serien i limegrönt) och **Rosso** (Rött: nästan svart bakgrund med röda accenter, lite blått ljus: lämpligt för natten). I de tre temana förblir statusfärgerna åtskilda: ny anropssignal i ljusblått (i Rosso i blekt guld), ny multiplikator i rött, dubblett i grått och överstruken. Pricken markerar temat som används; bytet gäller direkt, utan omstart, även för band map, kartor och dialogrutor, och sparas. Som standard är temat Notte; den som använde det gamla mörka temat får Notte, den som använde det ljusa får Chiaro.
 
 ### Panelerna
 
@@ -204,6 +204,16 @@ Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast te
 **Check partial.** Fyra grupper: anropssignaler från MASTER.SCP/Master.dta som innehåller det du skriver (den identiska i färg), **N+1** (anropssignaler som skiljer sig med ett tecken, sorterade efter trafiksättets typiska fel), **Nel log** (I loggen: senaste QSO med liknande anropssignaler; i grått de på aktuellt band), **Call history / locatore** (Call history / lokator). Klick på en anropssignal: den hamnar i anropssignalfältet.
 
 **Multiplikatorer per band och per mode** (**Visualizza › Moltiplicatori per banda e per modo…** (Visa › Multiplikatorer per band och per mode…) eller **Ctrl+M**): ett fönster med en tabell för varje typ av multiplikator (land, zon, IOTA, provins…); för varje körd värde en bock i kolumnerna för de band och moder (CW, SSB, DIG) där du redan har kört det, och längst ner summorna. Det uppdateras av sig självt vid varje QSO; rutan **Cerca** (Sök) filtrerar (t.ex. DL, 14, EU-031). Under varje tabell finns en sammanfattning: hur många du har kört av hur många möjliga och listan över dem som saknas, när mängden är känd (provinser, amerikanska delstater, sektioner och contestens övriga listor; CQ-zoner 1–40 och ITU-zoner 1–90); i IOTA, med den officiella listan inläst, antalet per kontinent (EU, AF, AS, NA, OC, SA, AN). På kartan visar valet **Isole IOTA** (IOTA-öar) de körda grupperna i orange ovanpå alla grupper i listan.
+
+**Andamento del rate** (Rateförlopp) (**Visualizza › Andamento del rate…** (Visa › Rateförlopp…) eller **Ctrl+R**): ett fönster som uppdateras av sig självt efter varje QSO (och var 30:e sekund, eftersom raten för de senaste minuterna ändras även utan nya QSO). Dubbletter räknas inte.
+
+- Överst raterna i QSO/timme: **ultimi 10 QSO** (senaste 10 QSO) och **ultimi 100 QSO** (senaste 100 QSO) (som i statusfältet: antalet QSO delat med tiden från det äldsta av dem till nu), **ultimi 60 minuti** (senaste 60 minuterna), **ultimi 10 minuti** (senaste 10 minuterna), samt **migliori 60 minuti** (bästa 60 minuterna) och **migliori 10 minuti** (bästa 10 minuterna) i contesten med tiden då de slutade.
+- Det övre diagrammet: QSO för varje UTC-timme, uppdelade per **band**, per **mode** eller i **run / S&P** (valet **Barre** (Staplar)). Fasta färger som går att skilja åt även för den som ser färger dåligt; över åtta band eller moder hamnar de sista i «övriga». När du för musen över en timme visas detaljerna: QSO, poäng, nya multiplikatorer, uppdelningen per band/mode, run och S&P, de ackumulerade värdena och, om den finns, den tidigare loggen vid samma timme.
+- Diagrammet under, med samma tidsaxel: ackumulerade **QSO**, **QSO-poäng** eller **poäng** (valet **Cumulato** (Ackumulerat)). Den prickade linjen fortsätter till contestens slut med raten för de senaste 60 minuterna.
+- **Confronta con** (Jämför med): en logg från samma contest (oftast förra årets) från loggmappen, eller **Altro file…** (Annan fil…); den visas streckad, inriktad efter timmar från starten, med ackumulerade QSO eller poäng. **Togli** (Ta bort) döljer den.
+- Tabellerna **Per banda** (Per band) och **Per modo** (Per mode): QSO, poäng, nya multiplikatorer, andel av totalen och QSO under den senaste timmen.
+- **Proiezione a fine contest** (Prognos vid contestens slut): start (hela timmen för första QSO) och slut (från regelverkets längd, om definitionen anger den), genomsnittlig och aktuell rate, hur många QSO vid slutet med aktuell och med genomsnittlig rate, och en uppskattad poäng med nuvarande multiplikatorer (i verkligheten växer de fortfarande: det är en försiktig uppskattning).
+- **Obiettivo** (Mål): skriv ett antal QSO eller poäng; fönstret säger hur många som fattas och vilken rate som krävs till slutet, jämfört med den aktuella. Målet sparas.
 
 **Poäng.** Tabell per band med QSO, poäng och en kolumn för varje typ av multiplikator, sedan summorna, poängsumman, formeln, (från 50 MHz och uppåt) kolumnerna **Media pt** (Snitt poäng) (poäng per QSO, med regelverkets beräkning) och **Media km** (Snitt km) (verkligt medelvärde av avståndet, utan multiplikatorer eller bonuspoäng), dubbletterna, raten över de senaste 10 och 100 QSO:na och tiden.
 
@@ -370,6 +380,24 @@ Fönstret **Modifica QSO** (Redigera QSO):
 | Scambio inviato (Sänd utväxling) | som den visas i Cabrillo (t.ex. 599 015) |
 
 Du redigerar en kopia: QSO:t i loggen ändras först med OK. Ångra gäller för inmatningar, ändringar och borttagningar som gjorts sedan loggen öppnades.
+
+### Aktiva timmar och pauser (Ctrl+O)
+
+Många regelverk begränsar en enskild operatörs aktiva timmar: CQ WPX 36 timmar av 48, WAE 36 av 48, ARRL 10 m 36 av 48, Sweepstakes 24 av 30 (alla stationer), ARRL RTTY Roundup 24 av 30 med högst två pauser, NAQP 10 av 12, IOTA 12 av 24 i 12-timmarsklassen, CQ WW och WPX «Classic» 24 av 48, VHF «6 timmar» i högst två perioder. CQ WW, ARRL DX och IARU HF har inga gränser. **Visualizza › Ore di attività e pause** (Visa › Aktiva timmar och pauser) (Ctrl+O) visar, för den klass som valts i *Dati e categoria di questo contest* (Uppgifter och klass för denna contest):
+
+- reglerna: max antal timmar, minsta paus, högsta antal pauser eller perioder, 10-minutersregeln och bandbyten per timme för multi, med källan i regelverket (gränser som ännu inte bekräftats markeras som preliminära);
+- i stort de använda timmarna, de som återstår (grönt, orange under 30 minuter, rött när de är slut), pågående paus och hur mycket paus du fortfarande måste ta för att nå slutet;
+- contestens tidslinje: aktivitet i blått, giltiga pauser i grönt, för korta luckor (som räknas som aktivitet) i orange, deklarerade pauser ovanför stapeln, «nu» i rött;
+- listan över avsnitt utan QSO, med de som gäller som paus och de som inte gör det;
+- råden: när timmarna tar slut om du kör utan uppehåll, hur många pauser som återstår, de timmar på dygnet med minst QSO hittills (de bästa att stanna på).
+
+**Hur det räknas.** Som loggkontrollerna gör är varje minut med minst ett QSO (eller ett QTC i WAE) aktivitet; en serie minuter utan QSO är en giltig paus bara om den når minimilängden, annars räknas den som aktivitet. Lämna därför en minut mer än minimum mellan två QSO: för en paus på 60 minuter, efter ett QSO kl. 12:00 nästa kl. 13:01 eller senare (12:00 → 13:00 lämnar bara 59 fria minuter). Tiden före första QSO och efter det sista är paus; i Stew Perry räknas även de minuterna som aktivitet om luckan är kortare än 30 minuter. I ARRL RTTY Roundup gäller bara de två längsta pauserna. Om du överskrider gränsen säger programmet från vilken tid och hur många QSO som riskerar att inte räknas (många regelverk räknar bara de första timmarna).
+
+**Deklarerade pauser.** «Inizio pausa» (Paus börjar) och «Fine pausa» (Paus slutar) markerar pausen du tar; «Aggiungi pausa…» (Lägg till paus…) skriver in en för hand (`gg/mm hh:mm - gg/mm hh:mm`, eller bara `hh:mm - hh:mm`, med en anteckning efter semikolonet). Programmet säger om den är giltig, för kort eller om det finns ett QSO i den. Det är alltid loggens minuter utan QSO som räknas: att deklarera pausen hjälper dig att följa den. Contestens start tas från regelverket och första QSO; med «Cambia inizio…» (Ändra start…) väljer du den själv.
+
+När 30 och 10 minuters aktivitet återstår, och när de är slut, visas en varning i fältet nederst (stängs av i samma fönster).
+
+**Klocka.** Vid start frågar programmet en NTP-server om tiden (pool.ntp.org, sedan time.google.com) och varnar om datorns klocka går fel med mer än 2 sekunder, och säger hur mycket: den ska rättas i Windows före contesten, eftersom QSO-tiderna kommer från datorn. Datorns tid ändras inte. Kontrollen stängs av, eller görs om direkt, i fönstret för aktiva timmar; om nätverket saknas eller UDP-port 123 är stängd händer ingenting.
 
 ## 6. Makron F1–F12
 
@@ -918,7 +946,38 @@ En vägs **nominativo di stazione** (stationsanropssignal) ersätter din egen p�
 
 ### Onlinepoäng
 
-**Invia il punteggio** (Skicka poäng) skickar poängen var n:e minut (standard 5, från 2 till 60) till de angivna servrarna, en per rad (standard contestonlinescore.com). Anropssignal och klass krävs.
+Onlinepoäng publicerar din deklarerade poäng på resultattavlor i realtid medan contesten pågår. **Som standard är det avstängt**: YA-CONTEST skickar ingenting förrän du slår på det.
+
+**Så slår du på det.** På två sätt, valfritt:
+
+- för en enda contest: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Inställningar › Uppgifter och klass för denna contest… › Skicka poäng), eller **Impostazioni › Rete… › Questo contest** (Inställningar › Nätverk… › Denna contest);
+- för alla contester: **Impostazioni › Rete… › Tutti i contest** (Inställningar › Nätverk… › Alla contester).
+
+Nya contester startar alltid avstängda, om du inte har valt **Tutti i contest** (Alla contester).
+
+**Vad som skickas och till vem.** Var **n:e minut** (standard 5, från 2 till 60) skickas ett XML-meddelande `<dynamicresults>`, samma format som N1MM, Win-Test, DXLog och QARTest. Det innehåller:
+
+- anropssignal, operatörer (bara anropssignalerna) och klubb;
+- contestklassen: operatör, assistans (ASSISTED eller NON-ASSISTED), band, effekt, mode, sändare, station, tid och overlay;
+- CQ- och ITU-zon, sektion eller provins, DXCC-prefix och lokator;
+- för varje band QSO, poäng och multiplikatorer; sedan totalerna och poängen.
+
+Loggen skickas inte: inga körda anropssignaler, ingen e-post, ingen adress. Välj servrarna:
+
+| Server | Hur det skickas | Konto |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST till `https://contestonlinescore.com/post/`, XML i UTF-8, HTTP Basic-autentisering | Gratis profil på contestonlinescore.com/profile: **Nominativo COSB** (Anropssignal COSB) och **Password COSB** (Lösenord COSB). Huvudanropssignalen autentiserar även profilens andra anropssignaler. |
+| **contestscope.com** (ContestScope) | Ingen separat sändning: ContestScope visar poängen som kommit till COSB | Att bocka i den slår på COSB. ContestScope-kontot behövs bara för de personliga vyerna (MY RACE, Cockpit). |
+| **contest.run** (Live Score från R4WW) | POST till `http://contest.run`, samma XML | Valfritt. Utan **utente** (användare) och **password** (lösenord) är sändningen anonym och under contesten visas anropssignalen delvis dold. Med en registrerad användare (gratis, måste stämma med anropssignalen i contesten) är poängen skyddad. Den dokumenterade adressen är inte krypterad. |
+| **Altri server** (Andra servrar) | En per rad, samma XML (t.ex. `https://hamscore.com/postxml/`), med gemensamma **Utente** (Användare) och **Password** (Lösenord) | Beroende på servern. |
+
+Vissa contester har olika namn på olika servrar, och YA-CONTEST anpassar dem själv. Till exempel blir Contest delle Sezioni ARI ARI-SEZIONI. IARU R1 VHF blir VHF-REG-1 på COSB och REG1-50, REG1-145 eller REG1-432-UP på contest.run, beroende på klassens band.
+
+**Fel och nya försök.** Fältet visar en varning bara när resultatet ändras. Varningarna är på italienska: anropssignal eller lösenord inte godkända, contesten stängd eller inte igenkänd, klassen avvisad, servern inte nåbar. Utan nätverk, eller om servern tillfälligt är nere, görs nya försök efter 1, 2, 4… minuter, aldrig oftare än det valda intervallet. Fel som inte löser sig själva, som ett felaktigt lösenord eller en stängd contest, provas igen först vid nästa intervall. Bara den senaste poängen räknas: mellanliggande som inte skickats kastas. **Ultimo invio** (Senaste sändning) visar resultatet och **Invia ora** (Skicka nu) skickar direkt, med de redan sparade inställningarna.
+
+> ℹ Obs: Jämfört med tidigare versioner har sändningen gått över till det format som contestonlinescore.com dokumenterar: rå XML med anropssignal och lösenord. Tidigare skickades ett formulärfält utan autentisering. Om du hade slagit på **Invia il punteggio** (Skicka poäng) behålls valet och gäller för alla contester. Vid första starten påminner en varning om att ange anropssignal och lösenord för COSB. Om du inte hade slagit på det förblir det avstängt.
+
+> ⚠ Varning: Vissa regelverk begränsar vad en NON-ASSISTED-station får titta på under contesten. ContestScope döljer till exempel banddetaljer beroende på den deklarerade klassen. Kontrollera contestens regler.
 
 ### Säkerhetskopia
 
@@ -1055,7 +1114,7 @@ Med OK öppnas contesten igen och poängen räknas om.
 |---|---|
 | Cluster / RBN / skimmer (Kluster / RBN / skimmer) | Cluster (Kluster; lista eller egen adress), Indirizzo tuo n. 1 e n. 2 (Egen adress nr 1 och nr 2), Connetti all'avvio (Anslut vid start) |
 | Altri programmi (Andra program) | Messaggi UDP come N1MM (UDP-meddelanden som N1MM) e Destinazione (Destination); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicastadress) |
-| Punteggio online (Onlinepoäng) | Invia il punteggio (Skicka poäng), Ogni (minuti) (Var (minuter)), Server (uno per riga) (Server (en per rad)) |
+| Punteggio online (Onlinepoäng) | Questo contest (Denna contest), Tutti i contest (Alla contester), Ogni (minuti) (Var (minuter)), contestonlinescore.com med Nominativo och Password COSB (Anropssignal och Lösenord COSB), contestscope.com, contest.run med Utente och Password (Användare och Lösenord), Altri server (Andra servrar) med Utente och Password, Ultimo invio (Senaste sändning) och Invia ora (Skicka nu) |
 | Backup (Säkerhetskopia) | Cartella di copia (Kopieringsmapp) |
 | Club Log | Invia i QSO (Skicka QSO), Anche nei contest (Även i contester), E-mail (E-post), Password (Lösenord), Nominativo del log (Loggens anropssignal), Chiave API (API-nyckel) |
 | QRZ.com | Cerca i nominativi (Slå upp anropssignaler), Utente (Användare), Password (Lösenord), Invia i QSO al logbook (Skicka QSO till loggboken), Anche nei contest, Chiave API del logbook (Loggbokens API-nyckel) |
@@ -1073,7 +1132,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 |---|---|
 | File (Arkiv) | Ny contest, Öppna logg, Öppna loggmappen; **Esporta** (Exportera: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, sammanfattning); **Importa** (Importera: Cabrillo- eller ADIF-logg, N1MM-definition, N1MM-makron); Skicka hela loggen till Club Log; Förbered EDI-loggarna för inskickning; Regelkontroll; Avsluta (Alt+E) |
 | Modifica (Redigera) | Ångra senaste ändringen i loggen (Ctrl+Maiusc+Z); Redigera markerat eller senaste QSO (Ctrl+Maiusc+S); Ta bort markerat QSO (Canc); Anteckning för pågående QSO (Alt+N) |
-| Visualizza (Visa) | Multiplikatorer per band och per mode (Ctrl+M); Poäng (Alt+S); Visa/dölj band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Karta i VHF-contester ja/nej; Loggrader (alla, senaste 5, 10, 15, 20); Panellayout; Typsnitt och storlek; **Tema** (NBMODES sex teman) |
+| Visualizza (Visa) | Multiplikatorer per band och per mode (Ctrl+M); Aktiva timmar och pauser (Ctrl+O); Rateförlopp (Ctrl+R); Poäng (Alt+S); Visa/dölj band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Karta i VHF-contester ja/nej; Loggrader (alla, senaste 5, 10, 15, 20); Panellayout; Typsnitt och storlek; **Tema** (NBMODES sex teman plus Arancione, Verde och Rosso) |
 | Impostazioni (Inställningar) | Station; Data och klass för denna contest; Radio, keyer och ljud; Nätverk; Makron och röstmeddelanden; Enter: ESM ↔ CT/QARTest-stil; **Banche dati** (Databaser: hämta cty.dat och MASTER.SCP, öppna mappen `dati`, IOTA-lista: nedladdningssidan och mappen, läs in databaserna igen); Öppna mappen för röstmeddelanden (`voce`) |
 | Aiuto (Hjälp) | Användarhandbok (Maiusc+F1), Handbok i PDF, Kortkommandon (Alt+H); Ändrade regler, Kontrollera reglerna nu; Sök efter programuppdateringar, Automatisk kontroll ja/nej; diagnosfil; Om och tack |
 
@@ -1096,6 +1155,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Ctrl+Home / Ctrl+End | första / sista QSO i loggen |
 | Alt+E | avslutar programmet |
 | Ctrl+A | visar eller döljer bandmap / kluster |
+| Ctrl+O | aktiva timmar och pauser (kapitel 5) |
 | Ctrl+B / Ctrl+Shift+B | vrider rotorn mot stationen / stoppar rotorn |
 | Alt+F3 | spot till klustret för anropssignalen i fältet (eller för senaste QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: den egna anropssignalen på aktuell frekvens (kontrollera att reglerna tillåter det) |
@@ -1103,6 +1163,8 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Alt+N | anteckning för pågående QSO (stannar i loggen) |
 | Ctrl+Shift+S | redigerar valt QSO eller det senaste (skickat löpnummer) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | tar fram panelen Punti (Poäng) (rate, sammanfattning, zoner, multiplikatorer) |
+| Ctrl+R | fönstret «Andamento del rate» (Rateförlopp) (QSO per timme, bästa 60/10 minuterna, prognos, mål) |
+| Ctrl+M | fönstret med multiplikatorer per band och per mode |
 | Alt+W | rensar inmatningsraden |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ångrar den senaste ändringen i loggen |
@@ -1247,7 +1309,7 @@ Du behöver ett konto på on4kst.org (anropssignal och lösenord). Skriv in dem 
 
 ### Sked
 
-Under användarna finns panelen **Sked**. Modulen läser meddelandena mellan dig och en annan station (direkta, eller offentliga med din anropssignal) och känner igen sked-förslag med frekvens och tid, till exempel «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Den förstår sked-orden (förslag, bekräftelser, «tack för QSO:t», återkallelser, «om 5 minuter», «nu») på engelska, italienska, tyska, franska, nederländska/flamländska, polska, kroatiska, serbiska, slovenska, rumänska, ungerska, spanska, portugisiska, tjeckiska, slovakiska, bulgariska och grekiska (även skrivna med latinska bokstäver). För varje sked: UTC-tid, anropssignal, lokator (från meddelandet eller användarlistan), frekvens, band, mode och status.
+Under användarna finns panelen **Sked**. Modulen läser meddelandena mellan dig och en annan station (direkta, eller offentliga med din anropssignal) och känner igen sked-förslag med frekvens och tid, till exempel «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Den förstår sked-orden (förslag, bekräftelser, «tack för QSO:t», återkallelser, «om 5 minuter», «nu») på engelska, italienska, tyska (även schweizisk, österrikisk och luxemburgsk), franska (även belgisk), nederländska/flamländska, danska, svenska, norska, isländska, finska, estniska, lettiska, litauiska, polska, tjeckiska, slovakiska, slovenska, kroatiska, serbiska, bosniska, montenegrinska, makedonska, bulgariska, ryska, ukrainska, belarusiska, rumänska, ungerska, albanska, grekiska, turkiska, spanska, katalanska, galiciska, baskiska, portugisiska, maltesiska, iriska, walesiska, georgiska och armeniska (även skrivna med latinska bokstäver och utan accenter). För varje sked: UTC-tid, anropssignal, lokator (från meddelandet eller användarlistan), frekvens, band, mode och status.
 
 | Status | När |
 |---|---|
@@ -1287,3 +1349,42 @@ Om du använder AirScout av DL2ALF, slå på dess server i AirScouts inställnin
 Utan AirScout kan modulen också kontrollera fri sikt över terrängen, din och DX:ens mot flygplanet, med den digitala modellen Copernicus (GLO-90, cirka 90 m; GLO-30 på begäran). Rutorna laddas bara ned om du slår på **Scarica il terreno Copernicus** (Ladda ned Copernicus-terräng), och bara längs vägen; de stannar i mappen `dem` i profilen. I **Impostazioni…** (Inställningar…) väljer du också höjden på din antenn och k-faktorn (4/3 som standard).
 
 > ℹ Obs: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF-verktyg: Tropo, Nel fascio, Multibanda, MS / EME
+
+Nederst, bredvid fliken **Aircraft scatter**, finns fyra hjälpflikar för contesten. Inställningarna finns längst ned i modulens **Impostazioni…** (Inställningar…), i delen «Strumenti VHF» (VHF-verktyg).
+
+**Tropo** — prognos för troposfärisk utbredning för de kommande 72 timmarna, beräknad med motorn i **LIVETROPOVHF** av IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): tropoindexkartorna från William Hepburn (dxinfocentre.com) och F5LEN (tropo.f5len.org) läses färg för färg och samplas längs storcirkeln från din lokator mot de viktigaste länderna (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Nordafrika…).
+
+- Tabellen har en rad per riktning (azimut och avstånd) och en kolumn var 6:e timme; talet är medelindex längs vägen, i färgerna från Hepburns teckenförklaring. «Fino a» (Upp till) är avståndet dit medelvärdet håller sig från 3 och uppåt.
+- Rosen till vänster visar samma riktningar vid den tid som valts i **Ora** (Tid): den färgade strålen når så långt som ducten förblir öppen.
+- Överst den bästa förutsedda öppningen, med azimuten att vrida antennen mot och banden att prova (index 2–4: 144; 4–6: även 432; 6–8: även 1296; från 8: duct, även mikrovågsbanden), begränsat till contestens band.
+- Klick på en rad (eller på strålen): detaljer och **Gira il rotore** (Vrid rotorn) mot den riktningen.
+- Kartorna laddas ned som LIVETROPOVHF gör (samma sidor, samma filer, var 6:e timme) och sparas i profilens mapp `tropo`: öppnar du modulen igen inom 6 timmar laddas de inte ned på nytt. Om du anger mappen för ett installerat **LIVETROPOVHF** och det finns färska kartor där (mappen `Dati`), använder modulen dem utan att ladda ned något; **Apri LIVETROPOVHF** (Öppna LIVETROPOVHF) startar programmet för den fullständiga kartan och spottar i realtid.
+
+> ℹ Obs: Indexet är en modellprognos: bekräfta alltid med fyrar och med klusterspottar.
+
+**Nel fascio** (I loben) — vem som just nu är i antennens lob. Azimuten kommer från YA-CONTEST:s rotor (med **Segui il rotore** (Följ rotorn)); utan rotor väljer du den för hand. Lobbredden per band ställs in i **Impostazioni…** (Inställningar…) (som standard 30° på 144, 20° på 432, 12° på 1296).
+
+- Källor: användare i ON4KST-chatten (i fetstil), klusterspottar från 50 MHz och uppåt med lokator (från kommentaren eller databaserna), lokatordatabaser (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, från samma mappar som YA-CONTEST).
+- I grått de du redan har kört på aktuellt band, i orange med ★ nya rutor; nederst listan över nya rutor i den riktningen. Sortering efter poäng (nya först) eller efter avstånd.
+- Ett klick på en rad lägger anropssignal och lokator i fältet i YA-CONTEST.
+
+**Multibanda** (Flerband) — efter varje QSO visas contestens högre band med den stationen: redan körda eller kvar att köra, var den syns aktiv (ON4KST-chatten nu, EME/GHz-databasen, loggar från tidigare contester i loggmappen) och poängen (km IARU). Klicka på ett band för att förbereda meddelandet (som standard «QSY 432.200?», kan ändras). **Invia in chat e crea gli sked** (Skicka i chatten och skapa sked) skickar det privat i ON4KST-chatten och lägger till en post i Sked-listan för varje band som är kvar (den första om 3 minuter, sedan var 3:e); **Solo sked** (Bara sked) skriver inte i chatten.
+
+**MS / EME** — skriv motstationens lokator (eller välj en station i chatten).
+
+- Till vänster de närmaste maximumen för de viktigaste meteorskurarna (Kvadrantiderna, Lyriderna, Eta Akvariderna, dagliga Arietiderna och Zeta Perseiderna, Södra Delta Akvariderna, Perseiderna, Drakoniderna, Orioniderna, Leoniderna, Geminiderna, Ursiderna), med datum som beräknas varje år från solens longitud och ZHR från IMO:s kalender (International Meteor Organization). Klicka på en skur för att välja den.
+- I mitten, timme för timme, radiantens position sedd från förbindelsens mittpunkt och en uppskattning av utbytet (i gult de bästa timmarna): radianten ska vara över horisonten, helst på medelhöjd och från sidan i förhållande till vägen. Sidan säger åt vilket håll antennen ska flyttas några grader.
+- Till höger månen (azimut och elevation från dig och från motstationen) och EME-fönstren för de kommande 48 timmarna, alltså när månen är över minsta elevation (som standard 5°) från båda stationerna. Månens position kommer från LIVETROPOVHF (precision ungefär 0,3°).
+
+### Panadapter i VHF-modulen
+
+Fliken **Panadapter** (nederst, bredvid **Aircraft scatter**) visar samma panadapter som YA-CONTEST — spektrum, vattenfall, zoom, fast skala, färger, klusteretiketter, ON4KST-chatt (i violett) och skimmer — men på den andra skärmen, tillsammans med chatten. **Stacca in una finestra** (Lossa till ett fönster) flyttar den till ett eget fönster; när det stängs återvänder den till fliken.
+
+- **Bara ett program åt gången använder SDR:en.** **Apri il panadapter** (Öppna panadaptern) ber YA-CONTEST om SDR:en: där stängs panadaptern (och CW-mottagningen från SDR:en) och SDR:en öppnas i modulen. Om du öppnar panadaptern igen i YA-CONTEST stänger modulen sin och SDR:en går tillbaka till huvudprogrammet; när modulen stängs blir SDR:en ledig. För att alltid behålla SDR:en i huvudprogrammet avmarkerar du **Panadapter nel modulo VHF** (Panadapter i VHF-modulen) i **Impostazioni › Radio, keyer e audio… › Panadapter** (Inställningar › Radio, keyer och ljud… › Panadapter): modulen får ett nej med orsaken.
+- **Källa och inställningar** (SDRplay eller IC-7610, förstärkningar, transverter, förskjutning och invertering för IC-7610, skimmerns kanaler och tröskel) förblir de från YA-CONTEST: modulen får dem med anslutningen. I modulen väljs bara vattenfallets hastighet, medelvärdesbildning, färger, skala, spottar och skimmer.
+- **Klicken utförs av YA-CONTEST**: klick = QSY, höger knapp = split (TX på den klickade frekvensen; höger knapp på den röda linjen = split av), klick på en etikett = QSY och anropssignal i fältet som i band map. Samma regler som i huvudprogrammet gäller: ingen sändning i fyrsegmenten, inga kommandon under sändning.
+- **CW-skimmer**: körs i modulen på den I/Q som modulen tar emot; anropssignalerna går till band map i YA-CONTEST (SKM, fyrar i bärnsten) och kommer tillbaka till panadaptern som etiketter.
+
+**IC-7610 över 50 MHz.** IC-7610 tar emot upp till 60 MHz (HF och 6 m). Från 4 m och uppåt (70, 144, 432 MHz…) behövs radions transverter (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Inställningar › Radio, keyer och ljud… › Transverter › På radion)): skalan visar då den verkliga frekvensen (MF + oscillator) och klicken går tillbaka till MF. Om transvertern saknas, eller dess oscillator inte för in bandet i radions täckning, visas i stället för skalan varningen «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 över 50 MHz: transverter behövs… för bandet …) med knappen **Apri le impostazioni…** (Öppna inställningarna…) (öppnar fliken Transverter i YA-CONTEST); skimmern stannar tills skalan är verklig. Samma regel gäller i panadaptern i YA-CONTEST.

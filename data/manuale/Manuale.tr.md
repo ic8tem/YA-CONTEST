@@ -195,7 +195,7 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 **Pencere bölümüne göre.** Genel kutuların altında pencerenin her bölümü için bir satırı olan bir tablo vardır: Log, Bandmap ve cluster, Check partial, Alınan metin (RTTY/CW), Puanlar, QTC, Harita ve Giriş satırı (çağrı işareti, değişim alanları ve altındaki bilgi satırları; F1–F12 tuşları hariç). Her biri için **yazı tipini** («come il resto» (geri kalanı gibi) = genel olan) ve bölümün ana metnine göre punto cinsinden **boyutu** seçin (örneğin check partial'daki çağrı işaretleri veya çağrı işareti alanı); «auto» = varsayılan boyut, parantez içinde yazılı. Bölümün geri kalanı (başlıklar, üst bilgiler, alanlar) orantılı olarak büyür veya küçülür; bandmap'te çizilen çağrı işaretleri ve haritanın yazıları da buna dahildir. Önizleme seçimi gösterir; **Ripristina** (Sıfırla) bir satırı «come il resto / auto» değerine döndürür, **Ripristina tutte le sezioni** (Tüm bölümleri sıfırla) hepsini döndürür. Seçimler OK'den hemen sonra, yeniden başlatmadan geçerli olur ve genel Boyut'a (%) eklenir.
 
-**Tema** (Visualizza › Tema menüsü, Görünüm › Tema) NBMODES-IC8TEM'in altı temasından birini seçer: **Chiaro** (Açık), **Notte** (Gece), **Nero** (Siyah), **Pastello azzurro** (Pastel mavi), **Malva** (Ebegümeci) ve **Scia meteorica** (Meteor izi) (Notte, Nero ve Scia meteorica koyudur). Nokta kullanılan temayı işaretler; değişiklik yeniden başlatmadan hemen geçerli olur, band map, haritalar ve iletişim pencereleri için de, ve kaydedilir. Varsayılan tema Notte'dir; eski koyu temayı kullananlar Notte'yi, açık temayı kullananlar Chiaro'yu bulur.
+**Tema** (Visualizza › Tema menüsü, Görünüm › Tema) NBMODES-IC8TEM'in altı temasından birini seçer: **Chiaro** (Açık), **Notte** (Gece), **Nero** (Siyah), **Pastello azzurro** (Pastel mavi), **Malva** (Ebegümeci) ve **Scia meteorica** (Meteor izi) (Notte, Nero ve Scia meteorica koyudur) ya da ayırma çizgisinden sonra YA-CONTEST'in kendi üç temasından birini; hepsi koyudur ve uzun oturumlar için tasarlanmıştır: **Arancione** (Turuncu: sıcak kahverengi zemin, turuncu kumandalar, altın sarısı uyarılar), **Verde** (Yeşil: koyu yeşil konsol, ikinci seri çarpanlar limon yeşili) ve **Rosso** (Kırmızı: kırmızı vurgulu neredeyse siyah zemin, az mavi ışık: gece için uygun). Üç temada durum renkleri ayırt edilebilir kalır: yeni çağrı işareti açık mavi (Rosso'da soluk altın), yeni çarpan kırmızı, mükerrer gri ve üstü çizili. Nokta kullanılan temayı işaretler; değişiklik yeniden başlatmadan hemen geçerli olur, band map, haritalar ve iletişim pencereleri için de, ve kaydedilir. Varsayılan tema Notte'dir; eski koyu temayı kullananlar Notte'yi, açık temayı kullananlar Chiaro'yu bulur.
 
 ### Paneller
 
@@ -204,6 +204,16 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 **Check partial.** Dört grup: MASTER.SCP/Master.dta'dan yazdığınızı içeren çağrı işaretleri (tam eşleşen renkli), **N+1** (bir işaret farklı olan çağrı işaretleri, modun tipik hatasına göre sıralı), **Nel log** (Logda; benzer çağrı işaretli son QSO'lar; mevcut banttakiler gri), **Call history / locatore** (Call history / lokatör). Bir çağrı işaretine tıklama: çağrı işareti alanına gider.
 
 **Banda ve moda göre çarpanlar** (**Visualizza › Moltiplicatori per banda e per modo…** (Görünüm › Banda ve moda göre çarpanlar…) veya **Ctrl+M**): her çarpan türü (ülke, zon, IOTA, il…) için bir tablo içeren bir pencere; çalışılan her değer için, onu zaten çalıştığınız bant ve mod (CW, SSB, DIG) sütunlarında bir onay işareti, altta da toplamlar. Her QSO'da kendiliğinden güncellenir; **Cerca** (Ara) kutusu süzer (örn. DL, 14, EU-031). Her tablonun altında özet vardır: olası olanların kaçının çalışıldığı ve küme bilindiğinde eksik olanların listesi (iller, ABD eyaletleri, bölümler ve yarışmanın diğer listeleri; CQ zonları 1–40 ve ITU zonları 1–90); IOTA'da, resmî liste yüklüyse, kıtaya göre sayım (EU, AF, AS, NA, OC, SA, AN). Haritada **Isole IOTA** (IOTA adaları) seçeneği çalışılan grupları listedeki tüm grupların üzerinde turuncu gösterir.
+
+**Andamento del rate** (Rate gidişatı) (**Visualizza › Andamento del rate…** (Görünüm › Rate gidişatı…) veya **Ctrl+R**): her QSO'dan sonra (ve her 30 saniyede bir, çünkü son dakikaların rate'i yeni QSO olmadan da değişir) kendiliğinden güncellenen bir pencere. Mükerrerler sayılmaz.
+
+- Üstte QSO/saat cinsinden rate'ler: **ultimi 10 QSO** (son 10 QSO) ve **ultimi 100 QSO** (son 100 QSO) (durum çubuğundaki gibi: QSO'ların sayısı, en eskisinden şu ana kadar geçen süreye bölünür), **ultimi 60 minuti** (son 60 dakika), **ultimi 10 minuti** (son 10 dakika) ve yarışmanın **migliori 60 minuti** (en iyi 60 dakika) ve **migliori 10 minuti** (en iyi 10 dakika) değerleri, bittikleri saatle birlikte.
+- Üstteki grafik: her UTC saatinin QSO'ları, **banda**, **moda** göre ya da **run / S&P** olarak ayrılmış (**Barre** (Çubuklar) seçimi). Renkler sabittir ve renkleri iyi göremeyenler için de ayırt edilebilir; sekizden fazla bant veya modda sonuncular «diğerleri»ne girer. Fareyle bir saatin üzerine gelince ayrıntı görünür: QSO, puanlar, yeni çarpanlar, bant/mod dağılımı, run ve S&P, kümülatifler ve varsa aynı saatteki önceki log.
+- Alttaki grafik, aynı zaman ekseniyle: kümülatif **QSO**, **QSO puanları** veya **skor** (**Cumulato** (Kümülatif) seçimi). Noktalı çizgi son 60 dakikanın rate'iyle yarışmanın sonuna kadar uzanır.
+- **Confronta con** (Şununla karşılaştır): log klasöründen aynı yarışmanın bir logu (genellikle bir önceki yılınki) ya da **Altro file…** (Başka dosya…); kesikli çizgiyle, başlangıçtan itibaren saatlere göre hizalanmış olarak, kümülatif QSO'lar veya puanlarla görünür. **Togli** (Kaldır) onu gizler.
+- **Per banda** (Banda göre) ve **Per modo** (Moda göre) tabloları: QSO, puanlar, yeni çarpanlar, toplamdaki pay ve son saatin QSO'ları.
+- **Proiezione a fine contest** (Yarışma sonu tahmini): başlangıç (ilk QSO'nun tam saati) ve bitiş (tanım belirtiyorsa yönetmelikteki süreden), ortalama ve güncel rate, güncel rate'le ve ortalama rate'le yarışma sonunda kaç QSO olacağı ve şimdiki çarpanlarla tahmini bir skor (gerçekte çarpanlar hâlâ artar: bu temkinli bir tahmindir).
+- **Obiettivo** (Hedef): bir QSO veya puan sayısı yazın; pencere kaç tane eksik olduğunu ve sona kadar hangi rate gerektiğini, güncel rate'le karşılaştırarak söyler. Hedef kaydedilir.
 
 **Punteggio** (Skor). Bant başına QSO, puanlar ve her çarpan türü için bir sütun içeren tablo, ardından toplamlar, skor, formül, (50 MHz ve üstünde) **Media pt** (Ort. puan) (QSO başına puan, kurallardaki hesapla) ve **Media km** (Ort. km) (çarpan ve bonus puanı olmadan gerçek ortalama mesafe) sütunları, tekrarlar, son 10 ve 100 QSO üzerinden rate ve süre.
 
@@ -370,6 +380,24 @@ Skor her QSO, değişiklik veya silmede kendiliğinden yeniden hesaplanır. Tekr
 | Scambio inviato (Gönderilen değişim) | Cabrillo'da göründüğü gibi (örn. 599 015) |
 
 Bir kopya üzerinde değişiklik yapılır: logdaki QSO yalnızca OK ile değişir. Geri alma, log açıldığından beri yapılan girişler, değişiklikler ve silmeler için geçerlidir.
+
+### Etkinlik saatleri ve molalar (Ctrl+O)
+
+Birçok yönetmelik tek operatörün etkinlik saatlerini sınırlar: CQ WPX 48 saatte 36, WAE 48'de 36, ARRL 10 m 48'de 36, Sweepstakes 30'da 24 (tüm istasyonlar), ARRL RTTY Roundup en fazla iki molayla 30'da 24, NAQP 12'de 10, IOTA 12 saat kategorisinde 24'te 12, CQ WW ve WPX «Classic» 48'de 24, VHF «6 saat» en fazla iki dönemde. CQ WW, ARRL DX ve IARU HF'de sınır yoktur. **Visualizza › Ore di attività e pause** (Görünüm › Etkinlik saatleri ve molalar) (Ctrl+O), *Dati e categoria di questo contest* (Bu yarışmanın verileri ve kategorisi) içinde seçilen kategori için şunları gösterir:
+
+- kurallar: en fazla saat, en kısa mola, en fazla mola veya dönem sayısı, 10 dakika kuralı ve multi'lerde saat başına bant değişiklikleri, yönetmelikteki kaynağıyla (henüz doğrulanmamış sınırlar geçici olarak işaretlenir);
+- büyük harflerle kullanılan saatler, kalanlar (yeşil, 30 dakikanın altında turuncu, bittiğinde kırmızı), süren mola ve sona varmak için daha ne kadar mola vermeniz gerektiği;
+- yarışmanın zaman çizelgesi: etkinlik mavi, geçerli molalar yeşil, çok kısa boşluklar (etkinlik sayılır) turuncu, bildirilen molalar çubuğun üstünde, «şimdi» kırmızı;
+- QSO'suz aralıkların listesi, mola sayılanlar ve sayılmayanlarla;
+- öneriler: hiç durmadan çalışırsanız saatlerin ne zaman biteceği, kaç mola kaldığı, şimdiye kadar en az QSO yapılan günün saatleri (durmak için en iyileri).
+
+**Nasıl sayılır.** Log denetleyicilerinin yaptığı gibi, en az bir QSO (ya da WAE'de bir QTC) içeren her dakika etkinliktir; QSO'suz bir dakika dizisi ancak en kısa süreye ulaşırsa geçerli moladır, yoksa etkinlik sayılır. Bu yüzden iki QSO arasında en kısa süreden bir dakika fazla bırakın: 60 dakikalık bir mola için, 12:00'deki bir QSO'dan sonra bir sonraki 13:01'de veya daha sonra (12:00 → 13:00 yalnızca 59 boş dakika bırakır). İlk QSO'dan önceki ve sonuncudan sonraki süre moladır; Stew Perry'de boşluk 30 dakikadan kısaysa bu dakikalar da etkinlik sayılır. ARRL RTTY Roundup'ta yalnızca en uzun iki mola geçerlidir. Sınırı aşarsanız program hangi saatten itibaren ve kaç QSO'nun sayılmama riski taşıdığını söyler (birçok yönetmelik yalnızca ilk saatleri sayar).
+
+**Bildirilen molalar.** «Inizio pausa» (Mola başlangıcı) ve «Fine pausa» (Mola sonu) verdiğiniz molayı işaretler; «Aggiungi pausa…» (Mola ekle…) elle bir mola yazar (`gg/mm hh:mm - gg/mm hh:mm`, ya da yalnızca `hh:mm - hh:mm`, noktalı virgülden sonra bir notla). Program geçerli olup olmadığını, çok kısa olup olmadığını veya içinde bir QSO olup olmadığını söyler. Her zaman logdaki QSO'suz dakikalar sayılır: molayı bildirmek onu takip etmeye yarar. Yarışmanın başlangıcı yönetmelikten ve ilk QSO'dan çıkarılır; «Cambia inizio…» (Başlangıcı değiştir…) ile kendiniz seçersiniz.
+
+30 ve 10 dakikalık etkinlik kaldığında ve bittiğinde alttaki çubukta bir uyarı görünür (aynı pencerede kapatılır).
+
+**Saat.** Program açılışta saati bir NTP sunucusuna sorar (pool.ntp.org, sonra time.google.com) ve PC'nin saati 2 saniyeden fazla yanlışsa ne kadar yanlış olduğunu söyleyerek uyarır: yarışmadan önce Windows'ta düzeltilmelidir, çünkü QSO saatleri PC'den gelir. PC'nin saati değiştirilmez. Denetim, etkinlik saatleri penceresinde kapatılır veya hemen yeniden yapılır; ağ yoksa veya UDP 123 portu kapalıysa hiçbir şey olmaz.
 
 ## 6. F1–F12 makroları
 
@@ -918,7 +946,38 @@ Bir yolun **nominativo di stazione** (istasyon çağrı işareti) alanı o yolda
 
 ### Çevrimiçi skor
 
-**Invia il punteggio** (Skoru gönder), skoru her n dakikada bir (varsayılan 5, 2'den 60'a) satır başına bir tane yazılan sunuculara gönderir (varsayılan contestonlinescore.com). Çağrı işareti ve kategori gerekir.
+Çevrimiçi skor, yarışma sürerken bildirdiğiniz skoru gerçek zamanlı skor tablolarında yayımlar. **Varsayılan olarak kapalıdır**: siz açmadıkça YA-CONTEST hiçbir şey göndermez.
+
+**Nasıl açılır.** İki yoldan biriyle:
+
+- yalnızca bir yarışma için: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Ayarlar › Bu yarışmanın verileri ve kategorisi… › Skoru gönder) ya da **Impostazioni › Rete… › Questo contest** (Ayarlar › Ağ… › Bu yarışma);
+- tüm yarışmalar için: **Impostazioni › Rete… › Tutti i contest** (Ayarlar › Ağ… › Tüm yarışmalar).
+
+**Tutti i contest** (Tüm yarışmalar) seçmediyseniz yeni yarışmalar her zaman kapalı başlar.
+
+**Ne gönderilir ve kime.** Her **n dakikada** (varsayılan 5, 2'den 60'a) bir XML `<dynamicresults>` mesajı gider; N1MM, Win-Test, DXLog ve QARTest ile aynı biçimdir. İçeriği:
+
+- çağrı işareti, operatörler (yalnızca çağrı işaretleri) ve kulüp;
+- yarışma kategorisi: operatör, yardım (ASSISTED veya NON-ASSISTED), bantlar, güç, mod, vericiler, istasyon, süre ve overlay;
+- CQ ve ITU bölgesi, şube veya il, DXCC öneki ve lokatör;
+- her bant için QSO, puanlar ve çarpanlar; ardından toplamlar ve skor.
+
+Log gönderilmez: bağlantı kurulan çağrı işaretleri yok, e-posta yok, adres yok. Sunucuları seçin:
+
+| Sunucu | Nasıl gönderilir | Hesap |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | `https://contestonlinescore.com/post/` adresine POST, UTF-8 XML, HTTP Basic kimlik doğrulaması | contestonlinescore.com/profile adresinde ücretsiz profil: **Nominativo COSB** (COSB çağrı işareti) ve **Password COSB** (COSB parolası). Ana çağrı işareti profildeki diğer çağrı işaretlerinin kimliğini de doğrular. |
+| **contestscope.com** (ContestScope) | Ayrı bir gönderim yok: ContestScope COSB'ye ulaşan skorları gösterir | İşaretlemek COSB'yi açar. ContestScope hesabı yalnızca kişisel görünümler (MY RACE, Cockpit) için gerekir. |
+| **contest.run** (R4WW'nin Live Score'u) | `http://contest.run` adresine POST, aynı XML | İsteğe bağlı. **utente** (kullanıcı) ve **password** (parola) olmadan gönderim anonimdir ve yarışma sırasında çağrı işareti kısmen gizli görünür. Kayıtlı bir kullanıcıyla (ücretsiz, yarışmadaki çağrı işaretiyle aynı olmalı) skor korunur. Belgelenen adres şifreli değildir. |
+| **Altri server** (Diğer sunucular) | Satır başına bir tane, aynı XML (örn. `https://hamscore.com/postxml/`), ortak **Utente** (Kullanıcı) ve **Password** (Parola) ile | Sunucuya göre. |
+
+Bazı yarışmaların adı sunucudan sunucuya değişir ve YA-CONTEST bunları kendiliğinden uyarlar. Örneğin Contest delle Sezioni ARI, ARI-SEZIONI olur. IARU R1 VHF, kategorinin bandına göre COSB'de VHF-REG-1, contest.run'da REG1-50, REG1-145 veya REG1-432-UP olur.
+
+**Hatalar ve yeniden denemeler.** Çubuk yalnızca sonuç değiştiğinde bir uyarı gösterir. Uyarılar İtalyancadır: çağrı işareti veya parola kabul edilmedi, yarışma kapalı veya tanınmadı, kategori reddedildi, sunucuya ulaşılamıyor. Ağ yoksa veya sunucu geçici olarak çalışmıyorsa gönderim 1, 2, 4… dakika sonra yeniden denenir, hiçbir zaman seçilen aralıktan daha sık değil. Kendiliğinden çözülmeyen hatalar, örneğin yanlış parola veya kapalı yarışma, yalnızca bir sonraki aralıkta yeniden denenir. Yalnızca son skor önemlidir: gönderilmemiş ara skorlar atılır. **Ultimo invio** (Son gönderim) sonucu gösterir, **Invia ora** (Şimdi gönder) ise kaydedilmiş ayarlarla hemen gönderir.
+
+> ℹ Not: Önceki sürümlere göre gönderim, contestonlinescore.com'un belgelediği biçime geçti: çağrı işareti ve parolalı ham XML. Önceden kimlik doğrulamasız bir form alanı gönderiliyordu. **Invia il punteggio** (Skoru gönder) açıksa seçim korunur ve tüm yarışmalar için geçerli olur. İlk açılışta bir uyarı COSB çağrı işaretini ve parolasını girmenizi hatırlatır. Açık değilse kapalı kalır.
+
+> ⚠ Dikkat: Bazı yönetmelikler NON-ASSISTED bir istasyonun yarışma sırasında neye bakabileceğini sınırlar. Örneğin ContestScope bant ayrıntılarını bildirilen kategoriye göre gizler. Yarışmanın yönetmeliğini kontrol edin.
 
 ### Yedekleme
 
@@ -1055,7 +1114,7 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (liste veya kendi adresiniz), Indirizzo tuo n. 1 e n. 2 (Kendi adresiniz no. 1 ve no. 2), Connetti all'avvio (Açılışta bağlan) |
 | Altri programmi (Diğer programlar) | Messaggi UDP come N1MM e Destinazione (N1MM gibi UDP mesajları ve Hedef); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP portu), Indirizzo multicast (Multicast adresi) |
-| Punteggio online (Çevrimiçi skor) | Invia il punteggio (Skoru gönder), Ogni (minuti) (Her, dakika), Server (uno per riga) (Sunucu, satır başına bir tane) |
+| Punteggio online (Çevrimiçi skor) | Questo contest (Bu yarışma), Tutti i contest (Tüm yarışmalar), Ogni (minuti) (Her, dakika), Nominativo ve Password COSB (COSB çağrı işareti ve parolası) ile contestonlinescore.com, contestscope.com, Utente ve Password (Kullanıcı ve Parola) ile contest.run, Utente ve Password ile Altri server (Diğer sunucular), Ultimo invio (Son gönderim) ve Invia ora (Şimdi gönder) |
 | Backup (Yedekleme) | Cartella di copia (Kopya klasörü) |
 | Club Log | Invia i QSO (QSO'ları gönder), Anche nei contest (Yarışmalarda da), E-mail, Password (Parola), Nominativo del log (Logun çağrı işareti), Chiave API (API anahtarı) |
 | QRZ.com | Cerca i nominativi (Çağrı işaretlerini ara), Utente (Kullanıcı), Password (Parola), Invia i QSO al logbook (QSO'ları logbook'a gönder), Anche nei contest (Yarışmalarda da), Chiave API del logbook (Logbook API anahtarı) |
@@ -1073,7 +1132,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 |---|---|
 | File (Dosya) | Yeni yarışma, Log aç, Log klasörünü aç; **Esporta** (Dışa aktar: Cabrillo, ADIF, EDI, CSV, QSL etiketleri, özet); **Importa** (İçe aktar: Cabrillo veya ADIF logu, N1MM tanımı, N1MM makroları); Tüm logu Club Log'a gönder; EDI loglarını gönderime hazırla; Kural denetimi; Çıkış (Alt+E) |
 | Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Maiusc+Z); Seçili veya son QSO'yu değiştir (Ctrl+Maiusc+S); Seçili QSO'yu sil (Canc); Devam eden QSO için not (Alt+N) |
-| Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması) |
+| Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
 | Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar; Enter: ESM ↔ CT/QARTest tarzı; **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle); Sesli mesaj klasörünü aç (`voce`) |
 | Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemelerini denetle, Otomatik denetim evet/hayır; tanılama dosyası; Bilgi ve teşekkürler |
 
@@ -1096,6 +1155,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Ctrl+Home / Ctrl+End | logun ilk / son QSO'su |
 | Alt+E | programdan çıkar |
 | Ctrl+A | bandmap / cluster'ı gösterir veya gizler |
+| Ctrl+O | etkinlik saatleri ve molalar (bölüm 5) |
 | Ctrl+B / Ctrl+Shift+B | rotoru istasyona çevirir / rotoru durdurur |
 | Alt+F3 | alandaki çağrı işareti (veya son QSO) için cluster'a spot |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: kendi çağrı işaretiniz mevcut frekansta (kuralların buna izin verdiğini kontrol edin) |
@@ -1103,6 +1163,8 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+N | devam eden QSO için not (logda kalır) |
 | Ctrl+Shift+S | seçili QSO'yu veya sonuncuyu düzenler (gönderilen sıra numarası) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | Punti (Puanlar) panelini öne getirir (rate, özet, bölgeler, çarpanlar) |
+| Ctrl+R | «Andamento del rate» (Rate gidişatı) penceresi (saat başına QSO, en iyi 60/10 dakika, tahmin, hedef) |
+| Ctrl+M | banda ve moda göre çarpanlar penceresi |
 | Alt+W | giriş satırını temizler |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | logdaki son değişikliği geri alır |
@@ -1247,7 +1309,7 @@ on4kst.org üzerinde bir hesap gerekir (çağrı işareti ve parola). Bunları m
 
 ### Sked
 
-Kullanıcıların altında **Sked** paneli vardır. Modül sizinle başka bir istasyon arasındaki mesajları (doğrudan ya da çağrı işaretinizi içeren genel mesajlar) okur ve frekans ve saat içeren sked önerilerini tanır, örneğin «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Sked kelimelerini (öneriler, onaylar, «QSO için teşekkürler», vazgeçmeler, «5 dakika sonra», «şimdi») İngilizce, İtalyanca, Almanca, Fransızca, Felemenkçe/Flamanca, Lehçe, Hırvatça, Sırpça, Slovence, Romence, Macarca, İspanyolca, Portekizce, Çekçe, Slovakça, Bulgarca ve Yunanca (Latin harfleriyle yazılmış olanlar da) anlar. Her sked için: UTC saati, çağrı işareti, lokatör (mesajdan veya kullanıcı listesinden), frekans, bant, mod ve durum.
+Kullanıcıların altında **Sked** paneli vardır. Modül sizinle başka bir istasyon arasındaki mesajları (doğrudan ya da çağrı işaretinizi içeren genel mesajlar) okur ve frekans ve saat içeren sked önerilerini tanır, örneğin «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Sked kelimelerini (öneriler, onaylar, «QSO için teşekkürler», vazgeçmeler, «5 dakika sonra», «şimdi») İngilizce, İtalyanca, Almanca (İsviçre, Avusturya ve Lüksemburg Almancası da), Fransızca (Belçika Fransızcası da), Felemenkçe/Flamanca, Danca, İsveççe, Norveççe, İzlandaca, Fince, Estonca, Letonca, Litvanca, Lehçe, Çekçe, Slovakça, Slovence, Hırvatça, Sırpça, Boşnakça, Karadağca, Makedonca, Bulgarca, Rusça, Ukraynaca, Belarusça, Romence, Macarca, Arnavutça, Yunanca, Türkçe, İspanyolca, Katalanca, Galiçyaca, Baskça, Portekizce, Maltaca, İrlandaca, Galce, Gürcüce ve Ermenice (Latin harfleriyle ve aksansız yazılmış olanlar da) anlar. Her sked için: UTC saati, çağrı işareti, lokatör (mesajdan veya kullanıcı listesinden), frekans, bant, mod ve durum.
 
 | Durum | Ne zaman |
 |---|---|
@@ -1287,3 +1349,42 @@ DL2ALF'nin AirScout'unu kullanıyorsanız, AirScout seçeneklerinde sunucusunu a
 AirScout olmadan modül, sizin ve DX'in uçağa olan, arazi üzerindeki optik görüşünü de Copernicus dijital modeliyle (GLO-90, yaklaşık 90 m; istek üzerine GLO-30) denetleyebilir. Karolar yalnızca **Scarica il terreno Copernicus** (Copernicus arazisini indir) açıksa ve yalnızca yol boyunca indirilir; profilin `dem` klasöründe kalır. **Impostazioni…** (Ayarlar…) bölümünde anteninizin yüksekliğini ve k katsayısını da (varsayılan 4/3) seçersiniz.
 
 > ℹ Not: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF araçları: Tropo, Nel fascio, Multibanda, MS / EME
+
+Altta, **Aircraft scatter** sekmesinin yanında yarışma için dört yardım sekmesi vardır. Ayarları modülün **Impostazioni…** (Ayarlar…) bölümünün sonunda, «Strumenti VHF» (VHF araçları) kısmındadır.
+
+**Tropo** — önümüzdeki 72 saat için troposferik yayılım tahmini, IC8TEM'in **LIVETROPOVHF** motoruyla hesaplanır (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn'ün (dxinfocentre.com) ve F5LEN'in (tropo.f5len.org) tropo indeksi haritaları renk renk okunur ve lokatörünüzden başlıca ülkelere doğru büyük daire boyunca örneklenir (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Kuzey Afrika…).
+
+- Tabloda her yön (azimut ve mesafe) için bir satır ve her 6 saat için bir sütun vardır; sayı, yol üzerindeki ortalama indekstir ve Hepburn'ün lejant renkleriyle gösterilir. «Fino a» (Şuraya kadar), ortalamanın 3 ve üzerinde kaldığı mesafedir.
+- Soldaki gül aynı yönleri **Ora** (Saat) içinde seçilen saatte gösterir: renkli ışın, kanalın açık kaldığı yere kadar uzanır.
+- Üstte öngörülen en iyi açılım, antenin döndürüleceği azimut ve denenecek bantlarla (indeks 2–4: 144; 4–6: 432 de; 6–8: 1296 da; 8'den itibaren: kanal, mikrodalgalar da), yarışmanın bantlarıyla sınırlı.
+- Bir satıra (veya ışına) tıklama: ayrıntılar ve o yöne **Gira il rotore** (Rotoru çevir).
+- Haritalar LIVETROPOVHF'nin yaptığı gibi indirilir (aynı sayfalar, aynı dosyalar, her 6 saatte bir) ve profilin `tropo` klasöründe saklanır: modülü 6 saat içinde yeniden açarsanız yeniden indirilmez. Kurulu bir **LIVETROPOVHF**'nin klasörünü belirtirseniz ve orada yeni haritalar varsa (`Dati` klasörü), modül hiçbir şey indirmeden onları kullanır; **Apri LIVETROPOVHF** (LIVETROPOVHF'yi aç) tam harita ve gerçek zamanlı spotlar için programı başlatır.
+
+> ℹ Not: İndeks bir model tahminidir: her zaman beaconlar ve cluster spotlarıyla doğrulayın.
+
+**Nel fascio** (Huzmede) — şu anda anten lobunun içinde kim var. Azimut YA-CONTEST'in rotorundan gelir (**Segui il rotore** (Rotoru izle) ile); rotor yoksa elle seçersiniz. Bant başına huzme genişliği **Impostazioni…** (Ayarlar…) içinde ayarlanır (varsayılan 144'te 30°, 432'de 20°, 1296'da 12°).
+
+- Kaynaklar: ON4KST sohbetinin kullanıcıları (kalın), 50 MHz ve üzerindeki lokatörlü cluster spotları (yorumdan veya veritabanlarından), lokatör veritabanları (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, YA-CONTEST ile aynı klasörlerden).
+- Gri renkte geçerli bantta zaten bağlantı kurduklarınız, turuncu ve ★ ile yeni kareler; altta o yöndeki yeni karelerin listesi. Puana (önce yeniler) veya mesafeye göre sıralama.
+- Bir satıra tıklamak çağrı işaretini ve lokatörü YA-CONTEST'in alanına koyar.
+
+**Multibanda** (Çok bantlı) — her QSO'dan sonra o istasyonla yarışmanın daha yüksek bantları görünür: zaten yapılmış veya yapılacak, nerede aktif göründüğü (şu anda ON4KST sohbeti, EME/GHz veritabanı, log klasöründeki önceki yarışmaların logları) ve puanlar (km IARU). Mesajı hazırlamak için bir banda tıklayın (varsayılan «QSY 432.200?», değiştirilebilir). **Invia in chat e crea gli sked** (Sohbete gönder ve sked oluştur) mesajı ON4KST sohbetinde özel olarak gönderir ve Sked listesine yapılacak her bant için bir kayıt ekler (ilki 3 dakika sonra, sonra her 3 dakikada bir); **Solo sked** (Yalnızca sked) sohbete yazmaz.
+
+**MS / EME** — karşı istasyonun lokatörünü yazın (veya sohbette bir istasyon seçin).
+
+- Solda başlıca meteor yağmurlarının yaklaşan tepe noktaları (Quadrantidler, Liridler, Eta Akuaridler, gündüz Arietidleri ve Zeta Perseidleri, Güney Delta Akuaridler, Perseidler, Drakonidler, Orionidler, Leonidler, Geminidler, Ursidler), her yıl güneş boylamından hesaplanan tarih ve IMO (International Meteor Organization) takviminden ZHR ile. Seçmek için bir yağmura tıklayın.
+- Ortada, saat saat, bağlantının orta noktasından görülen radyant konumu ve verim tahmini (en iyi saatler sarı): radyant ufkun üstünde olmalı, tercihen orta yükseklikte ve yola göre yanda. Yan, antenin birkaç derece hangi yöne kaydırılacağını söyler.
+- Sağda Ay (sizden ve karşı istasyondan azimut ve elevasyon) ve önümüzdeki 48 saatin EME pencereleri, yani Ay'ın her iki istasyondan da en düşük elevasyonun (varsayılan 5°) üzerinde olduğu zamanlar. Ay'ın konumu LIVETROPOVHF'den gelir (yaklaşık 0,3° hassasiyet).
+
+### VHF modülünde panadapter
+
+**Panadapter** sekmesi (altta, **Aircraft scatter**'ın yanında) YA-CONTEST'teki panadapter'in aynısını gösterir — spektrum, şelale, yakınlaştırma, sabit ölçek, renkler, cluster etiketleri, ON4KST sohbeti (mor) ve skimmer — ama ikinci ekranda, sohbetle birlikte. **Stacca in una finestra** (Pencereye ayır) onu ayrı bir pencereye taşır; pencere kapatılınca sekmeye geri döner.
+
+- **SDR'yi aynı anda yalnızca bir program kullanır.** **Apri il panadapter** (Panadapter'i aç) SDR'yi YA-CONTEST'ten ister: orada panadapter (ve SDR'den CW alımı) kapanır ve SDR modülde açılır. Panadapter'i YA-CONTEST'te yeniden açarsanız modül kendisininkini kapatır ve SDR ana programa döner; modül kapatılınca SDR serbest kalır. SDR'yi her zaman ana programda tutmak için **Impostazioni › Radio, keyer e audio… › Panadapter** (Ayarlar › Telsiz, manipülatör ve ses… › Panadapter) içinde **Panadapter nel modulo VHF** (VHF modülünde panadapter) işaretini kaldırın: modül gerekçesiyle birlikte bir ret alır.
+- **Kaynak ve ayarlar** (SDRplay veya IC-7610, kazançlar, transverter, IC-7610'un kaydırması ve ters çevirmesi, skimmer kanalları ve eşiği) YA-CONTEST'inkiler olarak kalır: modül bunları bağlantıyla alır. Modülden yalnızca şelale hızı, ortalama, renkler, ölçek, spotlar ve skimmer seçilir.
+- **Tıklamaları YA-CONTEST yürütür**: tıklama = QSY, sağ tuş = split (tıklanan frekansta TX; kırmızı çizgide sağ tuş = split kapalı), bir etikete tıklama = band map'teki gibi QSY ve alanda çağrı işareti. Ana programdaki kurallar geçerlidir: beacon bölümlerinde yayın yok, yayın sırasında komut yok.
+- **CW skimmer**: modülde, modülün aldığı I/Q üzerinde çalışır; çağrı işaretleri YA-CONTEST'in band map'ine gider (SKM, beaconlar kehribar renginde) ve panadapter'e etiket olarak geri döner.
+
+**50 MHz üzerinde IC-7610.** IC-7610 60 MHz'e kadar alır (HF ve 6 m). 4 m ve üzerinde (70, 144, 432 MHz…) telsizin transverter'i gerekir (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Ayarlar › Telsiz, manipülatör ve ses… › Transverter › Telsizde)): ölçek o zaman gerçek frekansı (IF + osilatör) gösterir ve tıklamalar IF'ye geri döner. Transverter yoksa veya osilatörü bandı telsizin kapsama alanına getirmiyorsa, ölçeğin yerine «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (50 MHz üzerinde IC-7610: … bandı için transverter gerekir) uyarısı, **Apri le impostazioni…** (Ayarları aç…) düğmesiyle birlikte görünür (YA-CONTEST'te Transverter sekmesini açar); skimmer ölçek gerçek olana kadar durur. Aynı kural YA-CONTEST'in panadapter'inde de geçerlidir.

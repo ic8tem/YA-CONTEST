@@ -195,7 +195,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 
 **按窗口部分设置。** 在总体选项下方有一个表格，窗口的每个部分一行：日志、Bandmap 和 cluster、Check partial、接收文本（RTTY/CW）、分数、QTC、地图和输入行（呼号、交换信息栏及其下方的信息行；不包括 F1–F12 键）。为每一部分选择**字体**（«come il resto»（与其他相同）= 总体字体）和以磅为单位的**大小**，大小针对该部分的主要文字（例如 check partial 中的呼号或呼号栏）；«auto»= 默认大小，写在括号中。该部分的其余内容（标题、表头、输入栏）按比例放大或缩小，包括 bandmap 中绘制的呼号和地图上的文字。预览显示所选效果；**Ripristina**（重置）把一行恢复为«come il resto / auto»，**Ripristina tutte le sezioni**（重置所有部分）全部恢复。所选内容在按 OK 后立即生效，无需重启，并与总体大小（%）叠加。
 
-**Tema**（Visualizza › Tema 菜单，视图 › 主题）从 NBMODES-IC8TEM 的六个主题中选择一个：**Chiaro**（浅色）、**Notte**（夜间）、**Nero**（黑色）、**Pastello azzurro**（淡蓝色）、**Malva**（锦葵紫）和 **Scia meteorica**（流星余迹）（Notte、Nero 和 Scia meteorica 为深色）。圆点标示当前使用的主题；切换立即生效，无需重启，band map、地图和对话框也一并生效，并会保存。默认主题为 Notte；原来使用旧深色主题的会得到 Notte，使用浅色主题的会得到 Chiaro。
+**Tema**（Visualizza › Tema 菜单，视图 › 主题）从 NBMODES-IC8TEM 的六个主题中选择一个：**Chiaro**（浅色）、**Notte**（夜间）、**Nero**（黑色）、**Pastello azzurro**（淡蓝色）、**Malva**（锦葵紫）和 **Scia meteorica**（流星余迹）（Notte、Nero 和 Scia meteorica 为深色），或者在分隔线之后，选择 YA-CONTEST 自己的三个主题之一，均为深色，专为长时间操作设计：**Arancione**（橙色：暖棕色背景，控件为橙色，警告为金黄色）、**Verde**（绿色：深绿色控制台，第二组乘数为青柠绿）和 **Rosso**（红色：近黑背景配红色点缀，蓝光很少：适合夜间）。在这三个主题中，状态颜色仍然清晰可辨：新呼号为浅蓝色（Rosso 中为淡金色），新乘数为红色，重复为带删除线的灰色。圆点标示当前使用的主题；切换立即生效，无需重启，band map、地图和对话框也一并生效，并会保存。默认主题为 Notte；原来使用旧深色主题的会得到 Notte，使用浅色主题的会得到 Chiaro。
 
 ### 面板
 
@@ -204,6 +204,16 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 **部分呼号检查。** 四组：MASTER.SCP/Master.dta 中包含你所输入内容的呼号（完全相同的以颜色显示），**N+1**（相差一个字符的呼号，按该模式的典型错误排序），**Nel log**（日志中：呼号相似的最近 QSO；当前波段的为灰色），**Call history / locatore**（呼号历史 / 网格坐标）。单击某呼号：填入呼号栏。
 
 **按波段和模式的乘数**（**Visualizza › Moltiplicatori per banda e per modo…**（视图 › 按波段和模式的乘数…）或 **Ctrl+M**）：一个窗口，每种乘数（国家/地区、分区、IOTA、省份…）一张表；每个已联络的值在你已联络过的波段和模式（CW、SSB、DIG）列中打勾，底部为合计。每次 QSO 后自动更新；**Cerca**（搜索）框用于筛选（例如 DL、14、EU-031）。每张表下方有汇总：已联络数与可能总数，以及集合已知时尚缺项的列表（省份、美国州、分部及竞赛的其他列表；CQ 分区 1–40 和 ITU 分区 1–90）；IOTA 在载入官方列表后按大洲计数（EU、AF、AS、NA、OC、SA、AN）。在地图中，选项 **Isole IOTA**（IOTA 岛屿）在列表全部组之上以橙色显示已联络的组。
+
+**Andamento del rate**（速率走势）（**Visualizza › Andamento del rate…**（视图 › 速率走势…）或 **Ctrl+R**）：一个在每个 QSO 之后自动更新的窗口（另外每 30 秒更新一次，因为即使没有新 QSO，最近几分钟的速率也会变化）。重复不计。
+
+- 顶部是以 QSO/小时为单位的速率：**ultimi 10 QSO**（最近 10 个 QSO）和 **ultimi 100 QSO**（最近 100 个 QSO）（与状态栏相同：QSO 数除以从其中最早一个到现在的时间）、**ultimi 60 minuti**（最近 60 分钟）、**ultimi 10 minuti**（最近 10 分钟），以及本次竞赛的 **migliori 60 minuti**（最佳 60 分钟）和 **migliori 10 minuti**（最佳 10 分钟），并附上其结束时间。
+- 上方的图表：每个 UTC 小时的 QSO，按**波段**、按**模式**或按 **run / S&P** 划分（选项 **Barre**（柱状））。颜色固定，色觉不佳的人也能区分；超过八个波段或模式时，最后的归入«其他»。鼠标移到某个小时上会显示详情：QSO、分数、新乘数、按波段/模式的划分、run 和 S&P、累计值，以及（如有）上一份日志在同一小时的数据。
+- 下方的图表，使用相同的时间轴：累计的 **QSO**、**QSO 分数**或**得分**（选项 **Cumulato**（累计））。虚线以最近 60 分钟的速率延续到竞赛结束。
+- **Confronta con**（与…比较）：日志文件夹中同一竞赛的日志（通常是上一年的），或 **Altro file…**（其他文件…）；以虚线显示，从开始按小时对齐，显示累计 QSO 或分数。**Togli**（移除）将其隐藏。
+- **Per banda**（按波段）和 **Per modo**（按模式）表格：QSO、分数、新乘数、占总数的比例以及最近一小时的 QSO。
+- **Proiezione a fine contest**（竞赛结束预测）：开始（第一个 QSO 所在的整点）和结束（根据规则规定的时长，如果定义中注明），平均速率和当前速率，以当前速率和平均速率在比赛结束时能达到多少 QSO，以及按目前乘数估算的得分（实际上乘数还会增加：这是保守估计）。
+- **Obiettivo**（目标）：输入 QSO 数或分数；窗口会显示还差多少以及到结束需要多高的速率，并与当前速率比较。目标会保存。
 
 **得分。** 按波段的表格，含 QSO、分数和每种乘数一列，然后是合计、总分、公式、（50 MHz 及以上）**Media pt**（平均分）（每个 QSO 的分数，按规则计算）和 **Media km**（平均公里）（真实的平均距离，不含乘数和奖励分）列、重复数、最近 10 和 100 个 QSO 的速率以及持续时间。
 
@@ -370,6 +380,24 @@ S&P 时：
 | Scambio inviato（发出的交换信息） | 与 Cabrillo 中的格式相同（例如 599 015） |
 
 修改在副本上进行：只有按 OK 后日志中的 QSO 才会改变。撤销对日志打开以来的输入、修改和删除有效。
+
+### 活动时间和休息（Ctrl+O）
+
+许多规则限制单人操作员的活动时间：CQ WPX 48 小时中 36 小时，WAE 48 中 36，ARRL 10 m 48 中 36，Sweepstakes 30 中 24（所有电台），ARRL RTTY Roundup 30 中 24 且最多两次休息，NAQP 12 中 10，IOTA 12 小时类别 24 中 12，CQ WW 和 WPX «Classic» 48 中 24，VHF «6 小时» 最多分两个时段。CQ WW、ARRL DX 和 IARU HF 没有限制。**Visualizza › Ore di attività e pause**（视图 › 活动时间和休息）（Ctrl+O）针对在 *Dati e categoria di questo contest*（本竞赛的数据和类别）中选择的类别显示：
+
+- 规则：最长时间、最短休息、最多休息次数或时段数、10 分钟规则以及多人类别每小时的换波段次数，并附规则出处（尚未确认的限制标为暂定）；
+- 以大字显示已用时间、剩余时间（绿色，不足 30 分钟时橙色，用完时红色）、正在进行的休息，以及到结束前你还需要休息多久；
+- 竞赛时间线：活动为蓝色，有效休息为绿色，过短的间隔（计为活动）为橙色，声明的休息在条形上方，«现在»为红色；
+- 无 QSO 时段列表，标明哪些算作休息、哪些不算；
+- 建议：如果不停地操作，时间会在何时用完，还剩几次休息，到目前为止 QSO 最少的时段（最适合停下来）。
+
+**如何计算。** 与日志检查程序的做法相同，每个至少有一个 QSO（或 WAE 中的一个 QTC）的分钟都算活动；连续无 QSO 的分钟只有达到最短时长才是有效休息，否则算作活动。因此两个 QSO 之间要比最短时长多留一分钟：要休息 60 分钟，12:00 的 QSO 之后，下一个应在 13:01 或更晚（12:00 → 13:00 只留出 59 分钟空闲）。第一个 QSO 之前和最后一个之后的时间算休息；在 Stew Perry 中，如果间隔短于 30 分钟，这些分钟也算活动。ARRL RTTY Roundup 中只计最长的两次休息。如果超过限制，程序会告诉你从几点开始、有多少 QSO 可能不被计入（许多规则只计算最初的若干小时）。
+
+**声明的休息。** «Inizio pausa»（开始休息）和 «Fine pausa»（结束休息）标记你正在进行的休息；«Aggiungi pausa…»（添加休息…）手动写入一次休息（`gg/mm hh:mm - gg/mm hh:mm`，也可以只写 `hh:mm - hh:mm`，分号后可加备注）。程序会告诉你它是否有效、是否过短或其中是否有 QSO。始终以日志中无 QSO 的分钟为准：声明休息是为了跟踪它。竞赛的开始时间由规则和第一个 QSO 得出；用 «Cambia inizio…»（更改开始…）可以自行选择。
+
+当活动时间剩下 30 分钟和 10 分钟时，以及用完时，底部栏会出现警告（在同一窗口中关闭）。
+
+**时钟。** 启动时程序向 NTP 服务器（pool.ntp.org，然后 time.google.com）请求时间，如果电脑时钟误差超过 2 秒就发出警告并说明相差多少：应在竞赛前于 Windows 中校正，因为 QSO 的时间来自电脑。程序不会更改电脑的时间。该检查可在活动时间窗口中关闭或立即重做；如果没有网络或 UDP 端口 123 被关闭，则什么也不会发生。
 
 ## 6. F1–F12 宏
 
@@ -918,7 +946,38 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 ### 在线得分
 
-**Invia il punteggio**（发送得分）每 n 分钟（默认 5，2 至 60）将得分发送到所填写的服务器，每行一个（默认 contestonlinescore.com）。需要呼号和类别。
+在线得分会在竞赛进行期间把你申报的得分发布到实时排行榜上。**默认关闭**：在你开启之前，YA-CONTEST 不会发送任何内容。
+
+**如何开启。** 两种方式任选：
+
+- 仅针对一个竞赛：**Impostazioni › Dati e categoria di questo contest… › Invia il punteggio**（设置 › 本竞赛的数据和类别… › 发送得分），或 **Impostazioni › Rete… › Questo contest**（设置 › 网络… › 本竞赛）；
+- 针对所有竞赛：**Impostazioni › Rete… › Tutti i contest**（设置 › 网络… › 所有竞赛）。
+
+新竞赛始终以关闭状态开始，除非你选择了 **Tutti i contest**（所有竞赛）。
+
+**发送什么、发给谁。** 每 **n 分钟**（默认 5，2 至 60）发出一条 XML 消息 `<dynamicresults>`，格式与 N1MM、Win-Test、DXLog 和 QARTest 相同。内容包括：
+
+- 呼号、操作员（仅呼号）和俱乐部；
+- 竞赛类别：操作员、辅助（ASSISTED 或 NON-ASSISTED）、波段、功率、模式、发射机、电台、时间和 overlay；
+- CQ 和 ITU 分区、分会或省份、DXCC 前缀和网格坐标；
+- 每个波段的 QSO、分数和乘数；然后是合计和得分。
+
+日志不会被发送：没有通联过的呼号，没有电子邮件，没有地址。选择服务器：
+
+| 服务器 | 发送方式 | 账户 |
+|---|---|---|
+| **contestonlinescore.com**（COSB） | POST 到 `https://contestonlinescore.com/post/`，UTF-8 的 XML，HTTP Basic 认证 | 在 contestonlinescore.com/profile 免费注册：**Nominativo COSB**（COSB 呼号）和 **Password COSB**（COSB 密码）。主呼号也可认证该资料中的其他呼号。 |
+| **contestscope.com**（ContestScope） | 无需单独发送：ContestScope 显示已到达 COSB 的得分 | 勾选它会开启 COSB。ContestScope 账户只用于个人视图（MY RACE、Cockpit）。 |
+| **contest.run**（R4WW 的 Live Score） | POST 到 `http://contest.run`，相同的 XML | 可选。没有 **utente**（用户）和 **password**（密码）时为匿名发送，比赛期间呼号部分隐藏。使用注册用户（免费，必须与竞赛中的呼号一致）时得分受到保护。文档中的地址未加密。 |
+| **Altri server**（其他服务器） | 每行一个，相同的 XML（例如 `https://hamscore.com/postxml/`），使用共同的 **Utente**（用户）和 **Password**（密码） | 视服务器而定。 |
+
+有些竞赛在不同服务器上的名称不同，YA-CONTEST 会自动转换。例如 Contest delle Sezioni ARI 会变为 ARI-SEZIONI。IARU R1 VHF 在 COSB 上变为 VHF-REG-1，在 contest.run 上根据类别的波段变为 REG1-50、REG1-145 或 REG1-432-UP。
+
+**错误和重试。** 只有结果变化时，状态栏才显示警告。警告为意大利语：呼号或密码不被接受、竞赛已关闭或无法识别、类别被拒绝、服务器无法访问。没有网络或服务器暂时不可用时，会在 1、2、4… 分钟后重试，但绝不比所选间隔更频繁。不会自行解决的错误（如密码错误或竞赛已关闭）只在下一个间隔重试。只有最新的得分有意义：未发送的中间得分会被丢弃。**Ultimo invio**（上次发送）显示结果，**Invia ora**（立即发送）使用已保存的设置立即发送。
+
+> ℹ 提示: 与以前的版本相比，发送已改为 contestonlinescore.com 文档规定的格式：带呼号和密码的原始 XML。以前发送的是一个不带认证的表单字段。如果你曾开启 **Invia il punteggio**（发送得分），该选择会保留并适用于所有竞赛。首次启动时会有警告提醒你输入 COSB 呼号和密码。如果你未曾开启，则保持关闭。
+
+> ⚠ 注意: 有些规则限制 NON-ASSISTED 电台在比赛期间可以查看的内容。例如 ContestScope 会根据申报的类别隐藏各波段的详情。请查阅竞赛规则。
 
 ### 备份
 
@@ -1055,7 +1114,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 |---|---|
 | Cluster / RBN / skimmer（集群 / RBN / Skimmer） | Cluster（集群：列表或自定义地址）、Indirizzo tuo n. 1 e n. 2（自定义地址 1 和 2）、Connetti all'avvio（启动时连接） |
 | Altri programmi（其他程序） | Messaggi UDP come N1MM（与 N1MM 相同的 UDP 消息）和 Destinazione（目标）；WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP 端口）、Indirizzo multicast（组播地址） |
-| Punteggio online（在线得分） | Invia il punteggio（发送得分）、Ogni (minuti)（间隔，分钟）、Server (uno per riga)（服务器，每行一个） |
+| Punteggio online（在线得分） | Questo contest（本竞赛）、Tutti i contest（所有竞赛）、Ogni (minuti)（间隔，分钟）、contestonlinescore.com 及 Nominativo 和 Password COSB（COSB 呼号和密码）、contestscope.com、contest.run 及 Utente 和 Password（用户和密码）、Altri server（其他服务器）及 Utente 和 Password、Ultimo invio（上次发送）和 Invia ora（立即发送） |
 | Backup（备份） | Cartella di copia（备份文件夹） |
 | Club Log | Invia i QSO（发送 QSO）、Anche nei contest（竞赛中也发送）、E-mail、Password、Nominativo del log（日志呼号）、Chiave API（API 密钥） |
 | QRZ.com | Cerca i nominativi（查询呼号）、Utente（用户）、Password、Invia i QSO al logbook（将 QSO 发送到日志簿）、Anche nei contest（竞赛中也发送）、Chiave API del logbook（日志簿 API 密钥） |
@@ -1073,7 +1132,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 |---|---|
 | File（文件） | 新建竞赛、打开日志、打开日志文件夹；**Esporta**（导出：Cabrillo、ADIF、EDI、CSV、QSL 标签、汇总）；**Importa**（导入：Cabrillo 或 ADIF 日志、N1MM 定义、N1MM 宏）；将整个日志发送到 Club Log；准备 EDI 日志以便提交；规则检查；退出（Alt+E） |
 | Modifica（编辑） | 撤销对日志的最后一次修改（Ctrl+Maiusc+Z）；修改所选或最后一个 QSO（Ctrl+Maiusc+S）；删除所选 QSO（Canc）；当前 QSO 的备注（Alt+N） |
-| Visualizza（视图） | 按波段和模式的乘数（Ctrl+M）；得分（Alt+S）；显示/隐藏 band map（Ctrl+A）；全景显示（SDRplay / IC-7610）；VHF 竞赛中的地图 是／否；日志行数（全部、最近 5、10、15、20 行）；面板布局；字体和大小；**Tema**（NBMODES 的六个主题） |
+| Visualizza（视图） | 按波段和模式的乘数（Ctrl+M）；活动时间和休息（Ctrl+O）；速率走势（Ctrl+R）；得分（Alt+S）；显示/隐藏 band map（Ctrl+A）；全景显示（SDRplay / IC-7610）；VHF 竞赛中的地图 是／否；日志行数（全部、最近 5、10、15、20 行）；面板布局；字体和大小；**Tema**（NBMODES 的六个主题以及 Arancione、Verde 和 Rosso） |
 | Impostazioni（设置） | 电台；本竞赛的数据和类别；电台、电键器和音频；网络；宏和语音消息；Enter：ESM ↔ CT/QARTest 方式；**Banche dati**（数据库：下载 cty.dat 和 MASTER.SCP、打开 `dati` 文件夹、IOTA 列表：下载页面和文件夹、重新载入数据库）；打开语音消息文件夹（`voce`） |
 | Aiuto（帮助） | 用户手册（Maiusc+F1）、PDF 手册、快捷键（Alt+H）；规则变更、立即检查规则；检查程序更新、自动检查 是／否；诊断文件；关于与致谢 |
 
@@ -1096,6 +1155,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 | Ctrl+Home / Ctrl+End | 日志的第一个 / 最后一个 QSO |
 | Alt+E | 退出程序 |
 | Ctrl+A | 显示或隐藏频段图 / 集群 |
+| Ctrl+O | 活动时间和休息（第 5 章） |
 | Ctrl+B / Ctrl+Shift+B | 将旋转器转向该电台 / 停止旋转器 |
 | Alt+F3 | 将呼号栏中的呼号（或最后一个 QSO）报告到集群 |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot：在当前频率报告自己的呼号（请确认规则允许） |
@@ -1103,6 +1163,8 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 | Alt+N | 当前 QSO 的备注（保留在日志中） |
 | Ctrl+Shift+S | 编辑选中的或最后一个 QSO（发送的序号） |
 | Alt+R / Alt+S / Alt+Z / Alt+M | 将 Punti（得分） 面板调到前面（速率、汇总、分区、乘数） |
+| Ctrl+R | «Andamento del rate»（速率走势）窗口（每小时 QSO、最佳 60/10 分钟、预测、目标） |
+| Ctrl+M | 按波段和模式的乘数窗口 |
 | Alt+W | 清空输入行 |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | 撤销对日志的最后修改 |
@@ -1247,7 +1309,7 @@ VHF 模块是第二个程序 **YA-CONTEST-VHF**，用于 VHF/UHF 竞赛期间的
 
 ### Sked
 
-用户列表下方是 **Sked** 面板。模块读取你与另一电台之间的消息（私信，或带有你呼号的公开消息），识别带频率和时间的约定（sked）提议，例如 «sked 144.360 at 2130»、«QRV 432.200 in 5 min»、«pse sked 2m 144300 now»、«1296.200 20:45z»、«ok 144.370 cw 21.30»。它能理解英语、意大利语、德语、法语、荷兰语/佛兰芒语、波兰语、克罗地亚语、塞尔维亚语、斯洛文尼亚语、罗马尼亚语、匈牙利语、西班牙语、葡萄牙语、捷克语、斯洛伐克语、保加利亚语和希腊语（包括用拉丁字母书写的）中有关约定的词语（提议、确认、«感谢 QSO»、取消、«5 分钟后»、«现在»）。每个约定显示：UTC 时间、呼号、网格坐标（来自消息或用户列表）、频率、波段、模式和状态。
+用户列表下方是 **Sked** 面板。模块读取你与另一电台之间的消息（私信，或带有你呼号的公开消息），识别带频率和时间的约定（sked）提议，例如 «sked 144.360 at 2130»、«QRV 432.200 in 5 min»、«pse sked 2m 144300 now»、«1296.200 20:45z»、«ok 144.370 cw 21.30»。它能理解英语、意大利语、德语（包括瑞士、奥地利和卢森堡德语）、法语（包括比利时法语）、荷兰语/佛兰芒语、丹麦语、瑞典语、挪威语、冰岛语、芬兰语、爱沙尼亚语、拉脱维亚语、立陶宛语、波兰语、捷克语、斯洛伐克语、斯洛文尼亚语、克罗地亚语、塞尔维亚语、波斯尼亚语、黑山语、马其顿语、保加利亚语、俄语、乌克兰语、白俄罗斯语、罗马尼亚语、匈牙利语、阿尔巴尼亚语、希腊语、土耳其语、西班牙语、加泰罗尼亚语、加利西亚语、巴斯克语、葡萄牙语、马耳他语、爱尔兰语、威尔士语、格鲁吉亚语和亚美尼亚语（包括用拉丁字母书写及不带重音符号的）中有关约定的词语（提议、确认、«感谢 QSO»、取消、«5 分钟后»、«现在»）。每个约定显示：UTC 时间、呼号、网格坐标（来自消息或用户列表）、频率、波段、模式和状态。
 
 | 状态 | 何时 |
 |---|---|
@@ -1287,3 +1349,42 @@ VHF 模块是第二个程序 **YA-CONTEST-VHF**，用于 VHF/UHF 竞赛期间的
 没有 AirScout 时，模块也能用 Copernicus 数字模型（GLO-90，约 90 m；可按需使用 GLO-30）检查你和 DX 到飞机越过地形的视线。只有开启 **Scarica il terreno Copernicus**（下载 Copernicus 地形）时才会下载图块，而且只沿路径下载；它们保存在配置文件的 `dem` 文件夹中。在 **Impostazioni…**（设置…）中还可设置你的天线高度和 k 系数（默认 4/3）。
 
 > ℹ 提示: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF 工具：Tropo、Nel fascio、Multibanda、MS / EME
+
+在底部 **Aircraft scatter** 标签旁边，有四个辅助竞赛的标签。其设置位于模块 **Impostazioni…**（设置…）的末尾，«Strumenti VHF»（VHF 工具）部分。
+
+**Tropo**（对流层）— 未来 72 小时的对流层传播预报，使用 IC8TEM 的 **LIVETROPOVHF** 引擎计算（GPL-3.0，github.com/ic8tem/LIVETROPOVHF）：逐色读取 William Hepburn（dxinfocentre.com）和 F5LEN（tropo.f5len.org）的对流层指数地图，并沿从你的网格坐标到主要国家的大圆路径取样（I、9A、S5、OE、HA、YU、OK、OM、SP、YO、LZ、SV、HB9、F、DL、G、EA、CT、9H、北非…）。
+
+- 表格中每个方向（方位角和距离）一行，每 6 小时一列；数字是路径上的平均指数，使用 Hepburn 图例的颜色。«Fino a»（直到）是平均值保持在 3 及以上的距离。
+- 左侧的方向玫瑰图显示在 **Ora**（时间）中所选时刻的相同方向：彩色射线延伸到波导仍然开放的地方。
+- 顶部是预计最佳的开通，附有天线应转向的方位角和值得尝试的波段（指数 2–4：144；4–6：还有 432；6–8：还有 1296；8 以上：波导，还有微波），限于竞赛的波段。
+- 单击某行（或射线）：显示详情，并可 **Gira il rotore**（转动旋转器）到该方向。
+- 地图的下载方式与 LIVETROPOVHF 相同（相同的页面、相同的文件，每 6 小时一次），保存在配置文件的 `tropo` 文件夹中：6 小时内重新打开模块不会重新下载。如果你指定了已安装的 **LIVETROPOVHF** 的文件夹，且其中有最近的地图（`Dati` 文件夹），模块会直接使用它们而不下载；**Apri LIVETROPOVHF**（打开 LIVETROPOVHF）启动该程序，查看完整地图和实时 spot。
+
+> ℹ 提示: 该指数是模型预报：务必用信标和集群 spot 进行确认。
+
+**Nel fascio**（波束内）— 此刻谁在天线波瓣内。方位角来自 YA-CONTEST 的旋转器（使用 **Segui il rotore**（跟随旋转器））；没有旋转器时手动选择。各波段的波束宽度在 **Impostazioni…**（设置…）中设置（默认 144 为 30°，432 为 20°，1296 为 12°）。
+
+- 来源：ON4KST 聊天的用户（粗体）、50 MHz 及以上带网格坐标的集群 spot（来自注释或数据库）、网格坐标数据库（MasterVHF.dta、CALL3.TXT、vhf.csv、EME/GHz、call history，来自与 YA-CONTEST 相同的文件夹）。
+- 灰色为你已在当前波段通联过的电台，橙色加 ★ 为新方格；底部是该方向上新方格的列表。按分数（新的在前）或按距离排序。
+- 单击某行会把呼号和网格坐标填入 YA-CONTEST 的输入栏。
+
+**Multibanda**（多波段）— 每个 QSO 之后显示与该电台在竞赛中更高的波段：已完成或待完成、在哪里显示为活跃（当前 ON4KST 聊天、EME/GHz 数据库、日志文件夹中以往竞赛的日志）以及分数（km IARU）。单击某个波段可准备消息（默认 «QSY 432.200?»，可修改）。**Invia in chat e crea gli sked**（发送到聊天并创建约定）在 ON4KST 聊天中私信发送，并为每个待完成的波段在 Sked 列表中添加一项（第一项在 3 分钟后，之后每 3 分钟一项）；**Solo sked**（仅约定）不在聊天中发言。
+
+**MS / EME** — 输入对方的网格坐标（或在聊天中选择一个电台）。
+
+- 左侧是主要流星雨的下一次极大（象限仪座、天琴座、宝瓶座 η、白昼白羊座和英仙座 ζ、南宝瓶座 δ、英仙座、天龙座、猎户座、狮子座、双子座、小熊座），日期每年根据太阳黄经计算，ZHR 取自 IMO（International Meteor Organization）的日历。单击某个流星雨即可选择。
+- 中间逐小时显示从通联中点看到的辐射点位置以及效果估计（黄色为最佳时段）：辐射点必须在地平线以上，最好在中等高度并位于路径侧面。侧面说明天线应向哪一侧偏转几度。
+- 右侧是月球（从你和对方看到的方位角和仰角）以及未来 48 小时的 EME 窗口，即月球在两个电台处都高于最低仰角（默认 5°）的时段。月球位置来自 LIVETROPOVHF（精度约 0,3°）。
+
+### VHF 模块中的全景显示
+
+**Panadapter**（全景显示）标签（在底部，**Aircraft scatter** 旁边）显示与 YA-CONTEST 相同的全景显示 — 频谱、瀑布图、缩放、固定刻度、颜色、集群标签、ON4KST 聊天（紫色）和 skimmer — 但在第二个屏幕上，与聊天放在一起。**Stacca in una finestra**（分离为窗口）将其移到单独的窗口；关闭该窗口后它会回到标签中。
+
+- **同一时间只有一个程序使用 SDR。** **Apri il panadapter**（打开全景显示）向 YA-CONTEST 请求 SDR：那里的全景显示（以及来自 SDR 的 CW 接收）会关闭，SDR 在模块中打开。如果你在 YA-CONTEST 中重新打开全景显示，模块会关闭自己的全景显示，SDR 回到主程序；关闭模块时 SDR 被释放。要让 SDR 始终留在主程序中，请在 **Impostazioni › Radio, keyer e audio… › Panadapter**（设置 › 电台、电键器和音频… › 全景显示）中取消勾选 **Panadapter nel modulo VHF**（VHF 模块中的全景显示）：模块会收到拒绝及原因。
+- **信号源和设置**（SDRplay 或 IC-7610、增益、变频器、IC-7610 的偏移和反转、skimmer 的通道和阈值）保持为 YA-CONTEST 的设置：模块在连接时接收它们。在模块中只能选择瀑布图速度、平均、颜色、刻度、spot 和 skimmer。
+- **单击由 YA-CONTEST 执行**：单击 = QSY，右键 = split（在所单击的频率上 TX；在红线上右键 = 关闭 split），单击标签 = QSY 并像在 band map 中一样把呼号填入输入栏。规则与主程序相同：在信标频段内不发射，发射期间不执行任何命令。
+- **CW skimmer**：在模块中对模块收到的 I/Q 运行；呼号进入 YA-CONTEST 的 band map（SKM，信标为琥珀色），并作为标签回到全景显示上。
+
+**IC-7610 在 50 MHz 以上。** IC-7610 可接收到 60 MHz（HF 和 6 m）。从 4 m 起（70、144、432 MHz…）需要使用电台的变频器（**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**（设置 › 电台、电键器和音频… › 变频器 › 在电台上））：这时刻度显示真实频率（IF + 本振），单击会换算回 IF。如果没有变频器，或其本振不能把该波段带入电台的覆盖范围，刻度处会显示警告 «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …»（IC-7610 在 50 MHz 以上：该波段需要变频器…）以及按钮 **Apri le impostazioni…**（打开设置…）（在 YA-CONTEST 中打开 Transverter 标签）；在刻度为真实频率之前 skimmer 会停止。同样的规则也适用于 YA-CONTEST 的全景显示。

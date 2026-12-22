@@ -195,7 +195,7 @@ Fontul interfeței se aplică complet de la următoarea pornire; mărimea și sp
 
 **Pe secțiuni ale ferestrei.** Sub casetele generale există un tabel cu un rând pentru fiecare parte a ferestrei: Log, Bandmap și cluster, Check partial, Text primit (RTTY/CW), Puncte, QTC, Hartă și Rândul de introducere (indicativul, câmpurile schimbului și rândurile de informații de dedesubt; tastele F1–F12 nu). Pentru fiecare alegi **fontul** («come il resto» (ca restul) = cel general) și **mărimea** în puncte, raportată la textul principal al secțiunii (de exemplu indicativele din check partial sau câmpul indicativului); «auto» = mărimea implicită, scrisă între paranteze. Restul secțiunii (titluri, antete, câmpuri) crește sau scade proporțional, inclusiv indicativele desenate în bandmap și textele hărții. Previzualizarea arată alegerea; **Ripristina** (Resetează) readuce un rând la «come il resto / auto», **Ripristina tutte le sezioni** (Resetează toate secțiunile) le readuce pe toate. Alegerile sunt valabile imediat după OK, fără repornire, și se adună la Mărimea generală (%).
 
-**Tema** (meniul Visualizza › Tema, Vizualizare › Temă) alege una dintre cele șase teme din NBMODES-IC8TEM: **Chiaro** (Deschisă), **Notte** (Noapte), **Nero** (Negru), **Pastello azzurro** (Bleu pastel), **Malva** (Mov) și **Scia meteorica** (Dâră meteorică) (Notte, Nero și Scia meteorica sunt întunecate). Punctul marchează tema folosită; schimbarea are efect imediat, fără repornire, și pentru band map, hărți și ferestrele de dialog, și rămâne salvată. Implicit tema este Notte; cine folosea vechea temă întunecată regăsește Notte, cine folosea tema deschisă regăsește Chiaro.
+**Tema** (meniul Visualizza › Tema, Vizualizare › Temă) alege una dintre cele șase teme din NBMODES-IC8TEM: **Chiaro** (Deschisă), **Notte** (Noapte), **Nero** (Negru), **Pastello azzurro** (Bleu pastel), **Malva** (Mov) și **Scia meteorica** (Dâră meteorică) (Notte, Nero și Scia meteorica sunt întunecate), sau, după linia de separare, una dintre cele trei teme proprii ale YA-CONTEST, toate întunecate și gândite pentru sesiunile lungi: **Arancione** (Portocaliu: fond brun cald, comenzi în portocaliu, avertismente în galben auriu), **Verde** (Verde: consolă verde închis, multiplicatorii din a doua serie în verde lime) și **Rosso** (Roșu: fond aproape negru cu accente roșii, puțină lumină albastră: potrivit pentru noapte). În cele trei teme culorile de stare rămân distincte: indicativ nou în bleu (în Rosso în auriu pal), multiplicator nou în roșu, dublură în gri tăiat. Punctul marchează tema folosită; schimbarea are efect imediat, fără repornire, și pentru band map, hărți și ferestrele de dialog, și rămâne salvată. Implicit tema este Notte; cine folosea vechea temă întunecată regăsește Notte, cine folosea tema deschisă regăsește Chiaro.
 
 ### Panourile
 
@@ -204,6 +204,16 @@ Fontul interfeței se aplică complet de la următoarea pornire; mărimea și sp
 **Check partial.** Patru grupuri: indicativele din MASTER.SCP/Master.dta care conțin ce scrii (cel identic colorat), **N+1** (indicative care diferă printr-un semn, ordonate după eroarea tipică a modului), **Nel log** (În log; ultimele QSO-uri cu indicative asemănătoare; în gri cele de pe banda curentă), **Call history / locatore** (Call history / locator). Clic pe un indicativ: trece în câmpul indicativului.
 
 **Multiplicatori pe bandă și pe mod** (**Visualizza › Moltiplicatori per banda e per modo…** (Vizualizare › Multiplicatori pe bandă și pe mod…) sau **Ctrl+M**): o fereastră cu un tabel pentru fiecare tip de multiplicator (țară, zonă, IOTA, provincie…); pentru fiecare valoare lucrată, o bifă în coloanele benzilor și modurilor (CW, SSB, DIG) în care ai lucrat-o deja, iar jos totalurile. Se actualizează singură la fiecare QSO; caseta **Cerca** (Caută) filtrează (ex. DL, 14, EU-031). Sub fiecare tabel este rezumatul: câți ai lucrat din câți sunt posibili și lista celor care lipsesc, când mulțimea este cunoscută (provincii, state SUA, secțiuni și celelalte liste ale concursului; zonele CQ 1–40 și ITU 1–90); la IOTA, cu lista oficială încărcată, numărătoarea pe continente (EU, AF, AS, NA, OC, SA, AN). Pe hartă, opțiunea **Isole IOTA** (Insule IOTA) arată grupurile lucrate în portocaliu peste toate grupurile din listă.
+
+**Andamento del rate** (Evoluția rate-ului) (**Visualizza › Andamento del rate…** (Vizualizare › Evoluția rate-ului…) sau **Ctrl+R**): o fereastră care se actualizează singură după fiecare QSO (și la fiecare 30 de secunde, pentru că rate-ul ultimelor minute se schimbă și fără QSO-uri noi). Dublurile nu contează.
+
+- Sus rate-urile în QSO/oră: **ultimi 10 QSO** (ultimele 10 QSO) și **ultimi 100 QSO** (ultimele 100 QSO) (ca în bara de stare: QSO-urile împărțite la timpul de la cel mai vechi dintre ele până acum), **ultimi 60 minuti** (ultimele 60 de minute), **ultimi 10 minuti** (ultimele 10 minute), și **migliori 60 minuti** (cele mai bune 60 de minute) și **migliori 10 minuti** (cele mai bune 10 minute) din concurs, cu ora la care s-au încheiat.
+- Graficul de sus: QSO-urile din fiecare oră UTC, împărțite pe **bandă**, pe **mod** sau în **run / S&P** (alegerea **Barre** (Bare)). Culori fixe și ușor de deosebit și de cine nu vede bine culorile; peste opt benzi sau moduri ultimele intră la «altele». Trecând cu mouse-ul peste o oră apare detaliul: QSO, puncte, multiplicatori noi, împărțirea pe bandă/mod, run și S&P, cumulatele și, dacă există, logul precedent la aceeași oră.
+- Graficul de dedesubt, cu aceeași axă a timpului: **QSO-urile**, **punctele QSO-urilor** sau **punctajul** cumulate (alegerea **Cumulato** (Cumulat)). Linia punctată continuă până la sfârșitul concursului cu rate-ul ultimelor 60 de minute.
+- **Confronta con** (Compară cu): un log al aceluiași concurs (de obicei cel de anul trecut) din dosarul logurilor, sau **Altro file…** (Alt fișier…); se vede cu linie întreruptă, aliniat pe ore de la început, cu QSO-urile sau punctele cumulate. **Togli** (Elimină) îl ascunde.
+- Tabelele **Per banda** (Pe bandă) și **Per modo** (Pe mod): QSO, puncte, multiplicatori noi, procentul din total și QSO-urile din ultima oră.
+- **Proiezione a fine contest** (Proiecție la sfârșitul concursului): începutul (ora întreagă a primului QSO) și sfârșitul (din durata regulamentului, dacă definiția o indică), rate mediu și actual, câte QSO-uri la sfârșitul concursului cu rate-ul actual și cu rate-ul mediu, și un punctaj estimat cu multiplicatorii de acum (în realitate mai cresc: este o estimare prudentă).
+- **Obiettivo** (Obiectiv): scrii un număr de QSO-uri sau de puncte; fereastra spune câte mai lipsesc și ce rate trebuie până la sfârșit, comparându-l cu cel actual. Obiectivul rămâne salvat.
 
 **Punteggio** (Punctaj). Tabel pe benzi cu QSO, puncte și câte o coloană pentru fiecare tip de multiplicator, apoi totalurile, punctajul, formula, (de la 50 MHz în sus) coloanele **Media pt** (Medie pct) (puncte pe QSO, cu calculul din regulament) și **Media km** (Medie km) (media reală a distanței, fără multiplicatori și fără puncte bonus), dublurile, rata pe ultimele 10 și 100 de QSO-uri și durata.
 
@@ -370,6 +380,24 @@ Fereastra **Modifica QSO** (Modificare QSO):
 | Scambio inviato (Schimb trimis) | așa cum apare în Cabrillo (ex. 599 015) |
 
 Se modifică o copie: QSO-ul din log se schimbă doar cu OK. Anularea este valabilă pentru introducerile, modificările și ștergerile făcute de când logul este deschis.
+
+### Ore de activitate și pauze (Ctrl+O)
+
+Multe regulamente limitează orele de activitate ale operatorului unic: CQ WPX 36 de ore din 48, WAE 36 din 48, ARRL 10 m 36 din 48, Sweepstakes 24 din 30 (toate stațiile), ARRL RTTY Roundup 24 din 30 cu cel mult două pauze, NAQP 10 din 12, IOTA 12 din 24 la categoria 12 ore, CQ WW și WPX «Classic» 24 din 48, VHF «6 ore» în cel mult două perioade. CQ WW, ARRL DX și IARU HF nu au limite. **Visualizza › Ore di attività e pause** (Vizualizare › Ore de activitate și pauze) (Ctrl+O) arată, pentru categoria aleasă în *Dati e categoria di questo contest* (Datele și categoria acestui concurs):
+
+- regulile: ore maxime, pauză minimă, număr maxim de pauze sau de perioade, regula celor 10 minute și schimbările de bandă pe oră la multi, cu sursa din regulament (limitele încă neconfirmate sunt marcate ca provizorii);
+- mare, orele folosite, cele rămase (verde, portocaliu sub 30 de minute, roșu când s-au terminat), pauza în curs și câtă pauză mai trebuie să faci ca să ajungi la final;
+- linia timpului concursului: activitate cu albastru, pauze valide cu verde, goluri prea scurte (care contează ca activitate) cu portocaliu, pauze declarate deasupra barei, «acum» cu roșu;
+- lista intervalelor fără QSO, cu cele care contează ca pauză și cele care nu;
+- sfaturile: la ce oră se termină orele dacă operezi fără oprire, câte pauze mai rămân, orele din zi cu cele mai puține QSO-uri până acum (cele mai bune pentru oprire).
+
+**Cum se numără.** Ca la log checkere, fiecare minut cu cel puțin un QSO (sau un QTC la WAE) este activitate; o serie de minute fără QSO este pauză validă doar dacă atinge durata minimă, altfel contează ca activitate. Între două QSO-uri lasă deci un minut în plus față de minim: pentru o pauză de 60 de minute, după un QSO la 12:00 următorul la 13:01 sau mai târziu (12:00 → 13:00 lasă doar 59 de minute libere). Timpul dinaintea primului QSO și de după ultimul este pauză; la Stew Perry și acele minute contează ca activitate dacă golul e mai scurt de 30 de minute. La ARRL RTTY Roundup contează doar cele mai lungi două pauze. Dacă depășești limita, programul spune de la ce oră și câte QSO-uri riscă să nu conteze (multe regulamente numără doar primele ore).
+
+**Pauze declarate.** «Inizio pausa» (Începutul pauzei) și «Fine pausa» (Sfârșitul pauzei) marchează pauza pe care o faci; «Aggiungi pausa…» (Adaugă pauză…) scrie una de mână (`gg/mm hh:mm - gg/mm hh:mm`, sau doar `hh:mm - hh:mm`, cu o notă după punct și virgulă). Programul spune dacă e validă, dacă e prea scurtă sau dacă în ea e un QSO. Contează mereu minutele fără QSO din log: declararea pauzei servește la urmărirea ei. Începutul concursului se deduce din regulament și din primul QSO; cu «Cambia inizio…» (Schimbă începutul…) îl alegi tu.
+
+Când mai rămân 30 și 10 minute de activitate, și când se termină, apare un avertisment în bara de jos (se dezactivează în aceeași fereastră).
+
+**Ceas.** La pornire programul cere ora unui server NTP (pool.ntp.org, apoi time.google.com) și avertizează dacă ceasul PC-ului greșește cu mai mult de 2 secunde, spunând cu cât: trebuie corectat în Windows înainte de concurs, pentru că orele QSO-urilor vin de la PC. Ora PC-ului nu este schimbată. Verificarea se dezactivează, sau se reface imediat, în fereastra orelor de activitate; dacă nu există rețea sau portul UDP 123 e închis, nu se întâmplă nimic.
 
 ## 6. Macro-uri F1–F12
 
@@ -918,7 +946,38 @@ Totul în **Impostazioni › Rete…** (Setări › Rețea…); cu OK conexiunil
 
 ### Punctaj online
 
-**Invia il punteggio** (Trimite punctajul) trimite punctajul la fiecare n minute (implicit 5, de la 2 la 60) la serverele scrise, câte unul pe rând (implicit contestonlinescore.com). Sunt necesare indicativul și categoria.
+Punctajul online publică punctajul tău declarat pe tabele în timp real cât timp concursul e în desfășurare. **Implicit este oprit**: YA-CONTEST nu trimite nimic până nu îl pornești tu.
+
+**Cum se pornește.** În două moduri, la alegere:
+
+- pentru un singur concurs: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Setări › Datele și categoria acestui concurs… › Trimite punctajul), sau **Impostazioni › Rete… › Questo contest** (Setări › Rețea… › Acest concurs);
+- pentru toate concursurile: **Impostazioni › Rete… › Tutti i contest** (Setări › Rețea… › Toate concursurile).
+
+Concursurile noi pornesc mereu oprite, în afară de cazul în care ai ales **Tutti i contest** (Toate concursurile).
+
+**Ce se trimite și cui.** La fiecare **n minute** (implicit 5, de la 2 la 60) pleacă un mesaj XML `<dynamicresults>`, același format ca la N1MM, Win-Test, DXLog și QARTest. Conține:
+
+- indicativul, operatorii (doar indicativele) și clubul;
+- categoria concursului: operator, asistență (ASSISTED sau NON-ASSISTED), benzi, putere, mod, emițătoare, stație, timp și overlay;
+- zona CQ și ITU, secțiunea sau provincia, prefixul DXCC și locatorul;
+- pentru fiecare bandă QSO, puncte și multiplicatori; apoi totalurile și punctajul.
+
+Logul nu este trimis: niciun indicativ contactat, niciun e-mail, nicio adresă. Alegi serverele:
+
+| Server | Cum se trimite | Cont |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST la `https://contestonlinescore.com/post/`, XML în UTF-8, autentificare HTTP Basic | Profil gratuit pe contestonlinescore.com/profile: **Nominativo COSB** (Indicativ COSB) și **Password COSB** (Parolă COSB). Indicativul principal autentifică și celelalte indicative din profil. |
+| **contestscope.com** (ContestScope) | Nicio trimitere separată: ContestScope arată punctajele ajunse la COSB | Bifarea lui pornește COSB. Contul ContestScope servește doar pentru vederile personale (MY RACE, Cockpit). |
+| **contest.run** (Live Score de la R4WW) | POST la `http://contest.run`, același XML | Opțional. Fără **utente** (utilizator) și **password** (parolă) trimiterea e anonimă și în timpul concursului indicativul apare parțial ascuns. Cu un utilizator înregistrat (gratuit, trebuie să coincidă cu indicativul din concurs) punctajul e protejat. Adresa documentată nu este criptată. |
+| **Altri server** (Alte servere) | Câte unul pe rând, același XML (ex. `https://hamscore.com/postxml/`), cu **Utente** (Utilizator) și **Password** (Parolă) comune | După server. |
+
+Unele concursuri au nume diferite de la un server la altul, iar YA-CONTEST le adaptează singur. De exemplu Contest delle Sezioni ARI devine ARI-SEZIONI. IARU R1 VHF devine VHF-REG-1 pe COSB și REG1-50, REG1-145 sau REG1-432-UP pe contest.run, după banda categoriei.
+
+**Erori și reîncercări.** Bara arată un avertisment doar când rezultatul se schimbă. Avertismentele sunt în italiană: indicativ sau parolă neacceptate, concurs închis sau nerecunoscut, categorie refuzată, server inaccesibil. Fără rețea, sau cu serverul temporar nefuncțional, trimiterea se reîncearcă după 1, 2, 4… minute, niciodată mai des decât intervalul ales. Erorile care nu se rezolvă singure, cum ar fi o parolă greșită sau un concurs închis, se reîncearcă doar la intervalul următor. Contează doar ultimul punctaj: cele intermediare netrimise se aruncă. **Ultimo invio** (Ultima trimitere) arată rezultatul, iar **Invia ora** (Trimite acum) trimite imediat, cu setările deja salvate.
+
+> ℹ Notă: Față de versiunile anterioare trimiterea a trecut la formatul documentat de contestonlinescore.com: XML brut cu indicativ și parolă. Înainte se trimitea un câmp de formular fără autentificare. Dacă porniseși **Invia il punteggio** (Trimite punctajul), alegerea rămâne și se aplică tuturor concursurilor. La prima pornire un avertisment îți amintește să introduci indicativul și parola COSB. Dacă nu îl porniseși, rămâne oprit.
+
+> ⚠ Atenție: Unele regulamente limitează ce poate privi o stație NON-ASSISTED în timpul concursului. ContestScope, de exemplu, ascunde detaliile pe bandă după categoria declarată. Verifică regulamentul concursului.
 
 ### Backup
 
@@ -1055,7 +1114,7 @@ Cu OK concursul se redeschide și punctele se recalculează.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (listă sau adresă proprie), Indirizzo tuo n. 1 e n. 2 (Adresa ta nr. 1 și nr. 2), Connetti all'avvio (Conectare la pornire) |
 | Altri programmi (Alte programe) | Messaggi UDP come N1MM e Destinazione (Mesaje UDP ca N1MM și Destinație); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Adresă multicast) |
-| Punteggio online (Punctaj online) | Invia il punteggio (Trimite punctajul), Ogni (minuti) (La fiecare, minute), Server (uno per riga) (Server, câte unul pe rând) |
+| Punteggio online (Punctaj online) | Questo contest (Acest concurs), Tutti i contest (Toate concursurile), Ogni (minuti) (La fiecare, minute), contestonlinescore.com cu Nominativo și Password COSB (Indicativ și Parolă COSB), contestscope.com, contest.run cu Utente și Password (Utilizator și Parolă), Altri server (Alte servere) cu Utente și Password, Ultimo invio (Ultima trimitere) și Invia ora (Trimite acum) |
 | Backup | Cartella di copia (Dosar de copiere) |
 | Club Log | Invia i QSO (Trimite QSO-urile), Anche nei contest (Și în concursuri), E-mail, Password (Parolă), Nominativo del log (Indicativul logului), Chiave API (Cheie API) |
 | QRZ.com | Cerca i nominativi (Caută indicativele), Utente (Utilizator), Password (Parolă), Invia i QSO al logbook (Trimite QSO-urile în logbook), Anche nei contest (Și în concursuri), Chiave API del logbook (Cheia API a logbook-ului) |
@@ -1073,7 +1132,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 |---|---|
 | File (Fișier) | Concurs nou, Deschide log, Deschide dosarul logurilor; **Esporta** (Exportă: Cabrillo, ADIF, EDI, CSV, etichete QSL, rezumat); **Importa** (Importă: log Cabrillo sau ADIF, definiție N1MM, macro-uri N1MM); Trimite tot logul la Club Log; Pregătește logurile EDI pentru trimitere; Verificarea regulamentului; Ieșire (Alt+E) |
 | Modifica (Editare) | Anulează ultima modificare a logului (Ctrl+Maiusc+Z); Modifică QSO-ul selectat sau ultimul (Ctrl+Maiusc+S); Șterge QSO-ul selectat (Canc); Notă pentru QSO-ul în curs (Alt+N) |
-| Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES) |
+| Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Ore de activitate și pauze (Ctrl+O); Evoluția rate-ului (Ctrl+R); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES plus Arancione, Verde și Rosso) |
 | Impostazioni (Setări) | Stație; Datele și categoria acestui concurs; Stație, keyer și audio; Rețea; Macro-uri și mesaje vocale; Enter: ESM ↔ stil CT/QARTest; **Banche dati** (Baze de date: descarcă cty.dat și MASTER.SCP, deschide dosarul `dati`, lista IOTA: pagina de descărcări și dosarul, reîncarcă bazele de date); Deschide dosarul mesajelor vocale (`voce`) |
 | Aiuto (Ajutor) | Manual de utilizare (Maiusc+F1), Manual în PDF, Taste rapide (Alt+H); Regulamente schimbate, Verifică acum regulamentele; Verifică actualizările programului, Verificare automată da/nu; fișier de diagnostic; Informații și credite |
 
@@ -1096,6 +1155,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Ctrl+Home / Ctrl+End | primul / ultimul QSO din log |
 | Alt+E | închide programul |
 | Ctrl+A | afișează sau ascunde bandmap-ul / clusterul |
+| Ctrl+O | ore de activitate și pauze (capitolul 5) |
 | Ctrl+B / Ctrl+Shift+B | rotește rotorul spre stație / oprește rotorul |
 | Alt+F3 | spot în cluster pentru indicativul din câmp (sau pentru ultimul QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: propriul indicativ pe frecvența curentă (verifică dacă regulamentul îl permite) |
@@ -1103,6 +1163,8 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Alt+N | notă pentru QSO-ul în curs (rămâne în log) |
 | Ctrl+Shift+S | modifică QSO-ul selectat sau ultimul (numărul de ordine trimis) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | aduce în față panoul Punti (Puncte) (rate, sumar, zone, multiplicatori) |
+| Ctrl+R | fereastra «Andamento del rate» (Evoluția rate-ului) (QSO pe oră, cele mai bune 60/10 minute, proiecție, obiectiv) |
+| Ctrl+M | fereastra multiplicatorilor pe bandă și pe mod |
 | Alt+W | șterge rândul de introducere |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | anulează ultima modificare a logului |
@@ -1247,7 +1309,7 @@ E nevoie de un cont pe on4kst.org (indicativ și parolă). Scrie-le în **Impost
 
 ### Sked
 
-Sub utilizatori este panoul **Sked**. Modulul citește mesajele dintre tine și o altă stație (directe, sau publice cu indicativul tău) și recunoaște propunerile de sked cu frecvență și oră, de exemplu «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Înțelege cuvintele sked-urilor (propuneri, confirmări, «mulțumesc pentru QSO», renunțări, «peste 5 minute», «acum») în engleză, italiană, germană, franceză, olandeză/flamandă, poloneză, croată, sârbă, slovenă, română, maghiară, spaniolă, portugheză, cehă, slovacă, bulgară și greacă (și scrise cu litere latine). Pentru fiecare sked: ora UTC, indicativul, locatorul (din mesaj sau din lista de utilizatori), frecvența, banda, modul și starea.
+Sub utilizatori este panoul **Sked**. Modulul citește mesajele dintre tine și o altă stație (directe, sau publice cu indicativul tău) și recunoaște propunerile de sked cu frecvență și oră, de exemplu «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Înțelege cuvintele sked-urilor (propuneri, confirmări, «mulțumesc pentru QSO», renunțări, «peste 5 minute», «acum») în engleză, italiană, germană (și elvețiană, austriacă și luxemburgheză), franceză (și belgiană), olandeză/flamandă, daneză, suedeză, norvegiană, islandeză, finlandeză, estonă, letonă, lituaniană, poloneză, cehă, slovacă, slovenă, croată, sârbă, bosniacă, muntenegreană, macedoneană, bulgară, rusă, ucraineană, belarusă, română, maghiară, albaneză, greacă, turcă, spaniolă, catalană, galiciană, bască, portugheză, malteză, irlandeză, galeză, georgiană și armeană (și scrise cu litere latine și fără diacritice). Pentru fiecare sked: ora UTC, indicativul, locatorul (din mesaj sau din lista de utilizatori), frecvența, banda, modul și starea.
 
 | Stare | Când |
 |---|---|
@@ -1287,3 +1349,42 @@ Dacă folosești AirScout de DL2ALF, activează serverul lui în opțiunile AirS
 Fără AirScout modulul poate verifica și vizibilitatea directă peste teren, a ta și a DX-ului spre avion, cu modelul digital Copernicus (GLO-90, circa 90 m; GLO-30 la cerere). Plăcile se descarcă doar dacă activezi **Scarica il terreno Copernicus** (Descarcă terenul Copernicus) și doar de-a lungul traseului; rămân în dosarul `dem` al profilului. În **Impostazioni…** (Setări…) alegi și înălțimea antenei tale și factorul k (implicit 4/3).
 
 > ℹ Notă: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### Instrumente VHF: Tropo, Nel fascio, Multibanda, MS / EME
+
+Jos, lângă fila **Aircraft scatter**, sunt patru file de ajutor pentru concurs. Setările sunt la capătul **Impostazioni…** (Setări…) ale modulului, în partea «Strumenti VHF» (Instrumente VHF).
+
+**Tropo** — prognoza propagării troposferice pentru următoarele 72 de ore, calculată cu motorul **LIVETROPOVHF** al lui IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): hărțile indicelui tropo ale lui William Hepburn (dxinfocentre.com) și F5LEN (tropo.f5len.org) se citesc culoare cu culoare și se eșantionează de-a lungul cercului mare de la locatorul tău spre țările principale (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Africa de Nord…).
+
+- Tabelul are un rând pe direcție (azimut și distanță) și o coloană la fiecare 6 ore; numărul este indicele mediu pe traseu, cu culorile legendei lui Hepburn. «Fino a» (Până la) este distanța până la care media rămâne de la 3 în sus.
+- Roza din stânga arată aceleași direcții la ora aleasă în **Ora** (Ora): raza colorată ajunge până unde ductul rămâne deschis.
+- Sus, cea mai bună deschidere prevăzută, cu azimutul spre care să rotești antena și benzile de încercat (indice 2–4: 144; 4–6: și 432; 6–8: și 1296; de la 8: duct, și microundele), limitate la benzile concursului.
+- Clic pe un rând (sau pe rază): detalii și **Gira il rotore** (Rotește rotorul) spre acea direcție.
+- Hărțile se descarcă așa cum face LIVETROPOVHF (aceleași pagini, aceleași fișiere, la fiecare 6 ore) și se păstrează în dosarul `tropo` al profilului: redeschizând modulul în 6 ore nu se descarcă din nou. Dacă indici dosarul unui **LIVETROPOVHF** instalat și acolo sunt hărți recente (dosarul `Dati`), modulul le folosește pe acelea fără să descarce nimic; **Apri LIVETROPOVHF** (Deschide LIVETROPOVHF) pornește programul pentru harta completă și spoturile în timp real.
+
+> ℹ Notă: Indicele este o prognoză de model: confirmă mereu cu baliza și cu spoturile din cluster.
+
+**Nel fascio** (În lob) — cine e acum în lobul antenei. Azimutul vine de la rotorul YA-CONTEST (cu **Segui il rotore** (Urmărește rotorul)); fără rotor îl alegi de mână. Lățimea lobului pe bandă se setează în **Impostazioni…** (Setări…) (implicit 30° pe 144, 20° pe 432, 12° pe 1296).
+
+- Surse: utilizatorii chatului ON4KST (îngroșat), spoturile din cluster de la 50 MHz în sus cu locator (din comentariu sau din bazele de date), bazele de date de locatoare (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, din aceleași dosare ca YA-CONTEST).
+- Cu gri cei pe care i-ai lucrat deja pe banda curentă, cu portocaliu și ★ pătratele noi; jos lista pătratelor noi în acea direcție. Ordine după puncte (întâi cele noi) sau după distanță.
+- Un clic pe un rând pune indicativul și locatorul în câmpul din YA-CONTEST.
+
+**Multibanda** (Multibandă) — după fiecare QSO apar benzile mai înalte ale concursului cu acea stație: deja făcute sau de făcut, unde apare activă (chatul ON4KST acum, baza de date EME/GHz, logurile concursurilor anterioare din dosarul logurilor) și punctele (km IARU). Clic pe o bandă pentru a pregăti mesajul (implicit «QSY 432.200?», modificabil). **Invia in chat e crea gli sked** (Trimite în chat și creează sked-urile) îl trimite în privat în chatul ON4KST și adaugă în lista Sked o intrare pentru fiecare bandă de făcut (prima peste 3 minute, apoi la fiecare 3); **Solo sked** (Doar sked) nu scrie în chat.
+
+**MS / EME** — scrii locatorul corespondentului (sau alegi o stație în chat).
+
+- În stânga următoarele maxime ale principalelor ploi de meteori (Quadrantide, Lyride, Eta Aquaride, Arietide și Zeta Perseide diurne, Delta Aquaride Sud, Perseide, Draconide, Orionide, Leonide, Geminide, Urside), cu data calculată în fiecare an din longitudinea solară și ZHR din calendarul IMO (International Meteor Organization). Clic pe un roi pentru a-l alege.
+- În centru, oră cu oră, poziția radiantului văzută din punctul de mijloc al legăturii și o estimare a randamentului (cu galben orele cele mai bune): radiantul trebuie să fie deasupra orizontului, mai bine la înălțime medie și lateral față de traseu. Partea spune în ce direcție să muți antena câteva grade.
+- În dreapta Luna (azimut și elevație de la tine și de la corespondent) și ferestrele EME din următoarele 48 de ore, adică atunci când Luna e deasupra elevației minime (implicit 5°) de la ambele stații. Poziția Lunii vine din LIVETROPOVHF (precizie de circa 0,3°).
+
+### Panadapter în modulul VHF
+
+Fila **Panadapter** (jos, lângă **Aircraft scatter**) arată același panadapter ca în YA-CONTEST — spectru, cascadă, zoom, scară fixă, culori, etichete de cluster, chat ON4KST (cu violet) și skimmer — dar pe al doilea ecran, împreună cu chatul. **Stacca in una finestra** (Desprinde într-o fereastră) îl mută într-o fereastră separată; închizând-o revine în filă.
+
+- **Un singur program o dată folosește SDR-ul.** **Apri il panadapter** (Deschide panadapterul) cere SDR-ul de la YA-CONTEST: acolo panadapterul (și recepția CW din SDR) se închide și SDR-ul se deschide în modul. Dacă redeschizi panadapterul în YA-CONTEST, modulul îl închide pe al său și SDR-ul revine la programul principal; închizând modulul SDR-ul devine liber. Ca să ții mereu SDR-ul în programul principal debifează **Panadapter nel modulo VHF** (Panadapter în modulul VHF) în **Impostazioni › Radio, keyer e audio… › Panadapter** (Setări › Radio, keyer și audio… › Panadapter): modulul primește un refuz cu motivul.
+- **Sursa și setările** (SDRplay sau IC-7610, câștiguri, transverter, deplasarea și inversarea IC-7610, canalele și pragul skimmerului) rămân cele din YA-CONTEST: modulul le primește odată cu legătura. Din modul se aleg doar viteza cascadei, media, culorile, scara, spoturile și skimmerul.
+- **Clicurile le execută YA-CONTEST**: clic = QSY, buton dreapta = split (TX pe frecvența pe care s-a dat clic; buton dreapta pe linia roșie = split oprit), clic pe o etichetă = QSY și indicativul în câmp ca în band map. Se aplică aceleași reguli ca în programul principal: nicio emisie în segmentele balizelor, nicio comandă în timpul emisiei.
+- **Skimmer CW**: rulează în modul pe I/Q-ul pe care îl primește modulul; indicativele merg în band map-ul din YA-CONTEST (SKM, balizele cu chihlimbariu) și revin pe panadapter ca etichete.
+
+**IC-7610 peste 50 MHz.** IC-7610 recepționează până la 60 MHz (HF și 6 m). De la 4 m în sus (70, 144, 432 MHz…) e nevoie de transverterul stației (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Setări › Radio, keyer și audio… › Transverter › Pe stație)): scara arată atunci frecvența reală (IF + oscilator) și clicurile revin pe IF. Dacă transverterul lipsește, sau oscilatorul său nu aduce banda în acoperirea stației, în locul scării apare avertismentul «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 peste 50 MHz: e nevoie de transverter… pentru banda …) cu butonul **Apri le impostazioni…** (Deschide setările…) (deschide fila Transverter în YA-CONTEST); skimmerul se oprește până când scara e reală. Aceeași regulă se aplică în panadapterul din YA-CONTEST.

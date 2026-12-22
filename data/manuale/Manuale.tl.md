@@ -195,7 +195,7 @@ Ang font ng interface ay buong umiiral mula sa susunod na pagpapatakbo; ang laki
 
 **Bawat bahagi ng window.** Sa ilalim ng mga pangkalahatang kahon ay may talahanayan na may isang hanay para sa bawat bahagi ng window: Log, Bandmap at cluster, Check partial, Natanggap na teksto (RTTY/CW), Puntos, QTC, Mapa at Linya ng input (call sign, mga field ng exchange at ang mga linya ng impormasyon sa ilalim; hindi kasama ang mga key na F1–F12). Para sa bawat isa, piliin ang **font** («come il resto» (tulad ng iba) = ang pangkalahatan) at ang **laki** sa points, batay sa pangunahing teksto ng bahagi (halimbawa ang mga call sign ng check partial o ang field ng call sign); «auto» = default na laki, nakasulat sa panaklong. Lumalaki o lumiliit nang proporsiyonal ang natitirang bahagi (mga pamagat, header, field), pati ang mga call sign na iginuguhit sa bandmap at ang mga sulat sa mapa. Ipinapakita ng preview ang pinili; ibinabalik ng **Ripristina** (I-reset) ang isang hanay sa «come il resto / auto», ibinabalik ng **Ripristina tutte le sezioni** (I-reset ang lahat ng bahagi) ang lahat. Agad na umiiral ang mga pinili pagkatapos ng OK, nang hindi nire-restart, at idinaragdag sa pangkalahatang Laki (%).
 
-Ang **Tema** (menu na Visualizza › Tema, View › Tema) ay pumipili ng isa sa anim na tema ng NBMODES-IC8TEM: **Chiaro** (Maliwanag), **Notte** (Gabi), **Nero** (Itim), **Pastello azzurro** (Pastel na asul), **Malva** (Mauve) at **Scia meteorica** (Bakas ng meteor) (madilim ang Notte, Nero at Scia meteorica). Minamarkahan ng tuldok ang ginagamit na tema; agad na umiiral ang pagpapalit, nang hindi nire-restart, pati sa band map, mga mapa at mga dialog window, at nananatili itong naka-save. Default ang Notte; ang gumagamit ng lumang madilim na tema ay makakakita ng Notte, ang gumagamit ng maliwanag ay makakakita ng Chiaro.
+Ang **Tema** (menu na Visualizza › Tema, View › Tema) ay pumipili ng isa sa anim na tema ng NBMODES-IC8TEM: **Chiaro** (Maliwanag), **Notte** (Gabi), **Nero** (Itim), **Pastello azzurro** (Pastel na asul), **Malva** (Mauve) at **Scia meteorica** (Bakas ng meteor) (madilim ang Notte, Nero at Scia meteorica), o, pagkatapos ng linyang panghati, isa sa tatlong sariling tema ng YA-CONTEST, lahat madilim at ginawa para sa mahahabang sesyon: **Arancione** (Kahel: mainit na kayumangging background, mga kontrol na kahel, mga babala na dilaw-ginto), **Verde** (Berde: madilim na berdeng console, mga multiplier ng ikalawang serye na lime green) at **Rosso** (Pula: halos itim na background na may pulang accent, kaunting asul na liwanag: angkop sa gabi). Sa tatlong tema, nananatiling magkakaiba ang mga kulay ng kalagayan: bagong call sign sa mapusyaw na asul (sa Rosso, maputlang ginto), bagong multiplier sa pula, dupe sa abong may guhit. Minamarkahan ng tuldok ang ginagamit na tema; agad na umiiral ang pagpapalit, nang hindi nire-restart, pati sa band map, mga mapa at mga dialog window, at nananatili itong naka-save. Default ang Notte; ang gumagamit ng lumang madilim na tema ay makakakita ng Notte, ang gumagamit ng maliwanag ay makakakita ng Chiaro.
 
 ### Ang mga panel
 
@@ -204,6 +204,16 @@ Ang **Tema** (menu na Visualizza › Tema, View › Tema) ay pumipili ng isa sa 
 **Check partial.** Apat na grupo: mga call sign ng MASTER.SCP/Master.dta na naglalaman ng tina-type mo (may kulay ang eksaktong tugma), **N+1** (mga call sign na naiiba ng isang tanda, nakaayos ayon sa karaniwang mali ng mode), **Nel log** (Sa log: mga huling QSO na may kahawig na call sign; kulay-abo ang nasa kasalukuyang banda), **Call history / locatore** (call history / locator). Click sa isang call sign: napupunta ito sa field ng call sign.
 
 **Mga multiplier ayon sa banda at mode** (**Visualizza › Moltiplicatori per banda e per modo…** (View › Mga multiplier ayon sa banda at mode…) o **Ctrl+M**): isang window na may talahanayan para sa bawat uri ng multiplier (bansa, zone, IOTA, lalawigan…); para sa bawat nakuhang halaga, may tsek sa mga kolum ng mga banda at mode (CW, SSB, DIG) kung saan mo na ito nakuha, at sa ibaba ang mga kabuuan. Kusa itong nag-a-update sa bawat QSO; sinasala ng kahong **Cerca** (Hanapin) (hal. DL, 14, EU-031). Sa ilalim ng bawat talahanayan ay may buod: ilan na ang nakuha mo sa ilang posible at ang listahan ng mga kulang pa, kapag kilala ang buong hanay (mga probinsya, estado ng US, seksyon at iba pang listahan ng contest; mga CQ zone 1–40 at ITU zone 1–90); sa IOTA, kapag naka-load ang opisyal na listahan, ang bilang ayon sa kontinente (EU, AF, AS, NA, OC, SA, AN). Sa mapa, ipinapakita ng pagpipiliang **Isole IOTA** (Mga isla ng IOTA) ang mga nakuhang grupo nang kulay-kahel sa ibabaw ng lahat ng grupo sa listahan.
+
+Ang **Andamento del rate** (Takbo ng rate) (**Visualizza › Andamento del rate…** (View › Takbo ng rate…) o **Ctrl+R**): isang window na kusang nag-a-update pagkatapos ng bawat QSO (at bawat 30 segundo, dahil nagbabago ang rate ng mga huling minuto kahit walang bagong QSO). Hindi binibilang ang mga dupe.
+
+- Sa itaas ang mga rate sa QSO/oras: **ultimi 10 QSO** (huling 10 QSO) at **ultimi 100 QSO** (huling 100 QSO) (gaya sa status bar: ang mga QSO na hinati sa oras mula sa pinakaluma sa mga ito hanggang ngayon), **ultimi 60 minuti** (huling 60 minuto), **ultimi 10 minuti** (huling 10 minuto), at ang **migliori 60 minuti** (pinakamahusay na 60 minuto) at **migliori 10 minuti** (pinakamahusay na 10 minuto) ng contest kasama ang oras kung kailan natapos ang mga ito.
+- Ang graph sa itaas: ang mga QSO ng bawat oras na UTC, hinati ayon sa **banda**, ayon sa **mode** o sa **run / S&P** (pagpipiliang **Barre** (Mga bar)). Mga nakapirming kulay na madaling makilala kahit ng hindi gaanong nakakakita ng kulay; kapag higit sa walong banda o mode, ang mga huli ay napupunta sa «iba pa». Kapag itinapat ang mouse sa isang oras, lumalabas ang detalye: QSO, puntos, mga bagong multiplier, ang hati ayon sa banda/mode, run at S&P, ang mga naipong kabuuan at, kung mayroon, ang naunang log sa parehong oras.
+- Ang graph sa ibaba, na may parehong axis ng oras: ang naipong **QSO**, **puntos ng mga QSO** o **iskor** (pagpipiliang **Cumulato** (Naipon)). Ang may tuldok na linya ay nagpapatuloy hanggang sa katapusan ng contest sa rate ng huling 60 minuto.
+- **Confronta con** (Ihambing sa): isang log ng parehong contest (karaniwang noong nakaraang taon) mula sa folder ng mga log, o **Altro file…** (Ibang file…); makikita itong putol-putol na linya, nakahanay ayon sa mga oras mula sa simula, kasama ang naipong QSO o puntos. Itinatago ito ng **Togli** (Alisin).
+- Ang mga talahanayang **Per banda** (Ayon sa banda) at **Per modo** (Ayon sa mode): QSO, puntos, mga bagong multiplier, bahagi sa kabuuan at mga QSO ng huling oras.
+- **Proiezione a fine contest** (Pagtataya sa pagtatapos ng contest): simula (ang buong oras ng unang QSO) at katapusan (mula sa tagal sa regulasyon, kung nakasaad sa kahulugan), average at kasalukuyang rate, ilang QSO sa pagtatapos sa kasalukuyang rate at sa average na rate, at isang tinatayang iskor gamit ang mga multiplier ngayon (sa totoo ay lumalaki pa ang mga ito: maingat na pagtataya ito).
+- **Obiettivo** (Layunin): magsulat ng bilang ng QSO o ng puntos; sasabihin ng window kung ilan pa ang kulang at anong rate ang kailangan hanggang sa katapusan, kumpara sa kasalukuyan. Nananatiling naka-save ang layunin.
 
 **Punteggio** (Iskor). Talahanayan bawat banda na may QSO, puntos at isang kolum para sa bawat uri ng multiplier, pagkatapos ang mga kabuuan, ang iskor, ang pormula, (mula 50 MHz pataas) ang mga kolum na **Media pt** (Avg puntos) (puntos bawat QSO, ayon sa kalkulasyon ng regulasyon) at **Media km** (Avg km) (tunay na average ng distansya, walang multiplier o bonus na puntos), ang mga dupe, ang rate sa huling 10 at 100 QSO at ang tagal.
 
@@ -370,6 +380,24 @@ Ang window na **Modifica QSO** (Baguhin ang QSO):
 | Scambio inviato | gaya ng lumalabas sa Cabrillo (hal. 599 015) |
 
 Kopya ang binabago: nagbabago lamang ang QSO sa log kapag OK. Ang undo ay para sa mga entry, pagbabago at pagbura mula nang buksan ang log.
+
+### Mga oras ng aktibidad at mga pahinga (Ctrl+O)
+
+Maraming regulasyon ang naglilimita sa mga oras ng aktibidad ng iisang operator: CQ WPX 36 na oras sa 48, WAE 36 sa 48, ARRL 10 m 36 sa 48, Sweepstakes 24 sa 30 (lahat ng istasyon), ARRL RTTY Roundup 24 sa 30 na may hanggang dalawang pahinga, NAQP 10 sa 12, IOTA 12 sa 24 sa kategoryang 12 oras, CQ WW at WPX «Classic» 24 sa 48, VHF «6 na oras» sa hanggang dalawang panahon. Walang limitasyon ang CQ WW, ARRL DX at IARU HF. Ipinapakita ng **Visualizza › Ore di attività e pause** (View › Mga oras ng aktibidad at mga pahinga) (Ctrl+O), para sa kategoryang pinili sa *Dati e categoria di questo contest* (Datos at kategorya ng contest na ito):
+
+- ang mga patakaran: pinakamaraming oras, pinakamaikling pahinga, pinakamaraming bilang ng pahinga o panahon, patakaran ng 10 minuto at mga pagpapalit ng banda bawat oras sa multi, kasama ang pinagmulan sa regulasyon (ang mga limitasyong hindi pa kumpirmado ay minarkahang pansamantala);
+- nang malaki ang mga oras na nagamit, ang mga natitira (berde, kahel kapag kulang sa 30 minuto, pula kapag ubos na), ang kasalukuyang pahinga at kung gaano pang pahinga ang kailangan mong gawin hanggang sa katapusan;
+- ang timeline ng contest: aktibidad sa asul, mga balidong pahinga sa berde, mga puwang na masyadong maikli (na binibilang na aktibidad) sa kahel, mga idineklarang pahinga sa itaas ng bar, «ngayon» sa pula;
+- ang listahan ng mga bahaging walang QSO, kasama ang mga binibilang na pahinga at ang mga hindi;
+- ang mga payo: anong oras mauubos ang mga oras kung tuloy-tuloy kang mag-o-operate, ilang pahinga pa ang natitira, ang mga oras ng araw na may pinakakaunting QSO sa ngayon (ang pinakamainam para huminto).
+
+**Paano binibilang.** Gaya ng ginagawa ng mga log checker, ang bawat minutong may kahit isang QSO (o isang QTC sa WAE) ay aktibidad; ang sunud-sunod na minutong walang QSO ay balidong pahinga lamang kung umabot sa pinakamaikling tagal, kung hindi ay binibilang itong aktibidad. Kaya mag-iwan ng isang minutong higit sa pinakamababa sa pagitan ng dalawang QSO: para sa pahingang 60 minuto, mula sa isang QSO nang 12:00 ang susunod ay 13:01 o pagkatapos (ang 12:00 → 13:00 ay nag-iiwan lamang ng 59 na bakanteng minuto). Ang oras bago ang unang QSO at pagkatapos ng huli ay pahinga; sa Stew Perry, binibilang ding aktibidad ang mga minutong iyon kung mas maikli sa 30 minuto ang puwang. Sa ARRL RTTY Roundup, ang dalawang pinakamahabang pahinga lamang ang binibilang. Kung lumampas ka sa limitasyon, sasabihin ng programa kung mula anong oras at ilang QSO ang maaaring hindi mabilang (maraming regulasyon ang bumibilang lamang ng mga unang oras).
+
+**Mga idineklarang pahinga.** Minamarkahan ng «Inizio pausa» (Simula ng pahinga) at «Fine pausa» (Katapusan ng pahinga) ang pahingang ginagawa mo; ang «Aggiungi pausa…» (Magdagdag ng pahinga…) ay nagsusulat ng isa nang mano-mano (`gg/mm hh:mm - gg/mm hh:mm`, o `hh:mm - hh:mm` lamang, na may tala pagkatapos ng semicolon). Sasabihin ng programa kung balido ito, kung masyadong maikli o kung may QSO sa loob. Laging ang mga minutong walang QSO sa log ang binibilang: ang pagdedeklara ng pahinga ay para masubaybayan ito. Ang simula ng contest ay kinukuha mula sa regulasyon at sa unang QSO; sa «Cambia inizio…» (Palitan ang simula…) ikaw ang pipili nito.
+
+Kapag 30 at 10 minuto na lang ng aktibidad ang natitira, at kapag naubos na, may lumalabas na babala sa bar sa ibaba (pinapatay ito sa parehong window).
+
+**Orasan.** Sa pagbukas, humihingi ang programa ng oras sa isang NTP server (pool.ntp.org, pagkatapos time.google.com) at nagbababala kung mali ang orasan ng PC nang higit sa 2 segundo, at sinasabi kung gaano: dapat itong itama sa Windows bago ang contest, dahil galing sa PC ang mga oras ng mga QSO. Hindi binabago ang oras ng PC. Pinapatay ang pagsusuri, o inuulit kaagad, sa window ng mga oras ng aktibidad; kung walang network o sarado ang UDP port 123, walang nangyayari.
 
 ## 6. Mga macro F1–F12
 
@@ -918,7 +946,38 @@ Ang **nominativo di stazione** (callsign ng istasyon) ng isang daanan ang pumapa
 
 ### Online na iskor
 
-Ang **Invia il punteggio** (Ipadala ang iskor) ay nagpapadala ng iskor bawat n minuto (default 5, mula 2 hanggang 60) sa mga isinulat na server, isa bawat linya (default contestonlinescore.com). Kailangan ang call sign at kategorya.
+Inilalathala ng online na iskor ang iyong idineklarang iskor sa mga scoreboard nang real time habang tumatakbo ang contest. **Naka-off ito bilang default**: walang ipinapadala ang YA-CONTEST hangga't hindi mo ito binubuksan.
+
+**Paano ito bubuksan.** Sa dalawang paraan, pumili:
+
+- para sa iisang contest: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Mga setting › Datos at kategorya ng contest na ito… › Ipadala ang iskor), o **Impostazioni › Rete… › Questo contest** (Mga setting › Network… › Ang contest na ito);
+- para sa lahat ng contest: **Impostazioni › Rete… › Tutti i contest** (Mga setting › Network… › Lahat ng contest).
+
+Laging naka-off sa simula ang mga bagong contest, maliban kung pinili mo ang **Tutti i contest** (Lahat ng contest).
+
+**Ano ang ipinapadala at kanino.** Bawat **n minuto** (default 5, mula 2 hanggang 60) may umaalis na XML na mensaheng `<dynamicresults>`, ang parehong format ng N1MM, Win-Test, DXLog at QARTest. Naglalaman ito ng:
+
+- call sign, mga operator (mga call sign lamang) at club;
+- ang kategorya ng contest: operator, tulong (ASSISTED o NON-ASSISTED), mga banda, power, mode, mga transmitter, istasyon, oras at overlay;
+- CQ at ITU zone, seksyon o probinsya, DXCC prefix at locator;
+- para sa bawat banda QSO, puntos at multiplier; pagkatapos ang mga kabuuan at ang iskor.
+
+Hindi ipinapadala ang log: walang call sign ng mga nakausap, walang e-mail, walang address. Piliin ang mga server:
+
+| Server | Paano ipinapadala | Account |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST sa `https://contestonlinescore.com/post/`, XML sa UTF-8, HTTP Basic na authentication | Libreng profile sa contestonlinescore.com/profile: **Nominativo COSB** (Call sign sa COSB) at **Password COSB** (Password sa COSB). Ina-authenticate din ng pangunahing call sign ang iba pang call sign ng profile. |
+| **contestscope.com** (ContestScope) | Walang hiwalay na pagpapadala: ipinapakita ng ContestScope ang mga iskor na dumating sa COSB | Binubuksan ng pag-check dito ang COSB. Ang ContestScope account ay para lamang sa mga personal na view (MY RACE, Cockpit). |
+| **contest.run** (Live Score ng R4WW) | POST sa `http://contest.run`, parehong XML | Opsyonal. Kung walang **utente** (user) at **password** anonymous ang pagpapadala at habang may contest ay bahagyang nakatago ang call sign. Kapag may rehistradong user (libre, dapat tumugma sa call sign sa contest) protektado ang iskor. Hindi naka-encrypt ang dokumentadong address. |
+| **Altri server** | Isa bawat linya, parehong XML (hal. `https://hamscore.com/postxml/`), na may iisang **Utente** (User) at **Password** | Depende sa server. |
+
+May mga contest na iba ang pangalan sa bawat server, at kusa itong iniaangkop ng YA-CONTEST. Halimbawa, ang Contest delle Sezioni ARI ay nagiging ARI-SEZIONI. Ang IARU R1 VHF ay nagiging VHF-REG-1 sa COSB at REG1-50, REG1-145 o REG1-432-UP sa contest.run, ayon sa banda ng kategorya.
+
+**Mga error at muling pagsubok.** Nagpapakita ang bar ng babala lamang kapag nagbago ang resulta. Nasa Italyano ang mga babala: hindi tinanggap ang call sign o password, sarado o hindi kilala ang contest, tinanggihan ang kategorya, hindi maabot ang server. Kapag walang network, o pansamantalang sira ang server, inuulit ang pagpapadala pagkatapos ng 1, 2, 4… minuto, hindi kailanman mas madalas kaysa sa piniling interval. Ang mga error na hindi kusang nalulutas, gaya ng maling password o saradong contest, ay sinusubukang muli lamang sa susunod na interval. Ang huling iskor lamang ang mahalaga: itinatapon ang mga pansamantalang hindi naipadala. Ipinapakita ng **Ultimo invio** (Huling pagpapadala) ang resulta at agad na nagpapadala ang **Invia ora** (Ipadala ngayon), gamit ang mga naka-save nang setting.
+
+> ℹ Paalala: Kumpara sa mga naunang bersyon, lumipat ang pagpapadala sa format na idinokumento ng contestonlinescore.com: hilaw na XML na may call sign at password. Dati ay nagpapadala ng isang form field nang walang authentication. Kung binuksan mo ang **Invia il punteggio** (Ipadala ang iskor), nananatili ang pagpili at umiiral ito sa lahat ng contest. Sa unang pagbukas, may babalang magpapaalala na ilagay ang call sign at password sa COSB. Kung hindi mo ito binuksan, mananatili itong naka-off.
+
+> ⚠ Pansin: May mga regulasyong naglilimita sa maaaring tingnan ng isang NON-ASSISTED na istasyon habang may contest. Ang ContestScope, halimbawa, ay nagtatago ng mga detalye ayon sa banda depende sa idineklarang kategorya. Suriin ang regulasyon ng contest.
 
 ### Backup
 
@@ -1055,7 +1114,7 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (mula sa listahan o iyong address), Indirizzo tuo n. 1 at n. 2, Connetti all'avvio |
 | Altri programmi | Messaggi UDP come N1MM at Destinazione; WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
-| Punteggio online | Invia il punteggio, Ogni (minuti), Server (uno per riga) |
+| Punteggio online | Questo contest, Tutti i contest, Ogni (minuti), contestonlinescore.com con Nominativo e Password COSB, contestscope.com, contest.run con Utente e Password, Altri server con Utente e Password, Ultimo invio e Invia ora |
 | Backup | Cartella di copia |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
 | QRZ.com | Cerca i nominativi, Utente, Password, Invia i QSO al logbook, Anche nei contest, Chiave API del logbook |
@@ -1073,7 +1132,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 |---|---|
 | File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E) |
 | Modifica | Bawiin ang huling pagbabago sa log (Ctrl+Maiusc+Z); Baguhin ang napiling QSO o ang huli (Ctrl+Maiusc+S); Burahin ang napiling QSO (Canc); Tala para sa kasalukuyang QSO (Alt+N) |
-| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES) |
+| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso) |
 | Impostazioni | Istasyon; Datos at kategorya ng contest na ito; Radyo, keyer at audio; Network; Mga macro at voice message; Enter: ESM ↔ estilong CT/QARTest; **Banche dati** (Mga database: i-download ang cty.dat at MASTER.SCP, buksan ang folder na `dati`, listahan ng IOTA: pahina ng mga download at folder, i-reload ang mga database); Buksan ang folder ng mga voice message (`voce`) |
 | Aiuto | Manwal ng paggamit (Maiusc+F1), Manwal sa PDF, Mga shortcut key (Alt+H); Mga nagbagong patakaran, Suriin ngayon ang mga patakaran; Suriin ang mga update ng programa, Awtomatikong pagsuri oo/hindi; file ng diagnosis; Impormasyon at pagkilala |
 
@@ -1096,6 +1155,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Ctrl+Home / Ctrl+End | una / huling QSO ng log |
 | Alt+E | lumalabas sa programa |
 | Ctrl+A | ipinapakita o itinatago ang band map / cluster |
+| Ctrl+O | mga oras ng aktibidad at mga pahinga (kabanata 5) |
 | Ctrl+B / Ctrl+Shift+B | iniikot ang rotator papunta sa istasyon / pinahihinto ang rotator |
 | Alt+F3 | spot sa cluster ng callsign sa field (o ng huling QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: ang sariling callsign sa kasalukuyang frequency (tiyaking pinapayagan ito ng patakaran) |
@@ -1103,6 +1163,8 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Alt+N | tala para sa kasalukuyang QSO (nananatili sa log) |
 | Ctrl+Shift+S | ine-edit ang napiling QSO o ang huli (ipinadalang serial) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | inilalabas ang panel na Punti (rate, buod, mga zone, mga multiplier) |
+| Ctrl+R | window na «Andamento del rate» (QSO bawat oras, pinakamahusay na 60/10 minuto, pagtataya, layunin) |
+| Ctrl+M | window ng mga multiplier ayon sa banda at mode |
 | Alt+W | binubura ang linya ng pagpasok |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ina-undo ang huling pagbabago sa log |
@@ -1247,7 +1309,7 @@ Kailangan ng account sa on4kst.org (callsign at password). Isulat ang mga ito sa
 
 ### Sked
 
-Sa ilalim ng mga user ay naroon ang panel na **Sked**. Binabasa ng module ang mga mensahe sa pagitan mo at ng ibang istasyon (direkta, o pampubliko na may callsign mo) at kinikilala ang mga mungkahing sked na may frequency at oras, halimbawa «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Naiintindihan nito ang mga salita ng sked (mungkahi, kumpirmasyon, «salamat sa QSO», pag-atras, «sa loob ng 5 minuto», «ngayon») sa Ingles, Italyano, Aleman, Pranses, Olandes/Flemish, Polish, Croatian, Serbian, Slovenian, Romanian, Hungarian, Espanyol, Portuges, Czech, Slovak, Bulgarian at Griyego (pati nakasulat sa letrang Latin). Para sa bawat sked: oras na UTC, callsign, locator (mula sa mensahe o sa listahan ng mga user), frequency, banda, mode at kalagayan.
+Sa ilalim ng mga user ay naroon ang panel na **Sked**. Binabasa ng module ang mga mensahe sa pagitan mo at ng ibang istasyon (direkta, o pampubliko na may callsign mo) at kinikilala ang mga mungkahing sked na may frequency at oras, halimbawa «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Naiintindihan nito ang mga salita ng sked (mungkahi, kumpirmasyon, «salamat sa QSO», pag-atras, «sa loob ng 5 minuto», «ngayon») sa Ingles, Italyano, Aleman (pati Swiss, Austrian at Luxembourgish), Pranses (pati Belgian), Olandes/Flemish, Danish, Swedish, Norwegian, Icelandic, Finnish, Estonian, Latvian, Lithuanian, Polish, Czech, Slovak, Slovenian, Croatian, Serbian, Bosnian, Montenegrin, Macedonian, Bulgarian, Ruso, Ukrainian, Belarusian, Romanian, Hungarian, Albanian, Griyego, Turkish, Espanyol, Catalan, Galician, Basque, Portuges, Maltese, Irish, Welsh, Georgian at Armenian (pati nakasulat sa letrang Latin at walang tuldik). Para sa bawat sked: oras na UTC, callsign, locator (mula sa mensahe o sa listahan ng mga user), frequency, banda, mode at kalagayan.
 
 | Kalagayan | Kailan |
 |---|---|
@@ -1287,3 +1349,42 @@ Kung gumagamit ka ng AirScout ni DL2ALF, buksan ang server nito sa mga opsyon ng
 Kahit walang AirScout, kayang suriin ng module ang line of sight sa ibabaw ng terrain, ang sa iyo at sa DX papunta sa eroplano, gamit ang digital model na Copernicus (GLO-90, mga 90 m; GLO-30 kapag hiniling). Dina-download lang ang mga tile kung bubuksan mo ang **Scarica il terreno Copernicus** (I-download ang Copernicus terrain) at sa kahabaan lang ng path; nananatili ang mga ito sa folder na `dem` ng profile. Sa **Impostazioni…** (Mga setting…) pinipili mo rin ang taas ng antena mo at ang k factor (4/3 bilang default).
 
 > ℹ Paalala: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### Mga tool sa VHF: Tropo, Nel fascio, Multibanda, MS / EME
+
+Sa ibaba, katabi ng tab na **Aircraft scatter**, may apat na tab na tulong para sa contest. Nasa dulo ng **Impostazioni…** (Mga setting…) ng module ang mga setting, sa bahaging «Strumenti VHF» (Mga tool sa VHF).
+
+**Tropo** — pagtataya ng tropospheric propagation para sa susunod na 72 oras, kinakalkula gamit ang makina ng **LIVETROPOVHF** ni IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): binabasa nang kulay-kulay ang mga mapa ng tropo index ni William Hepburn (dxinfocentre.com) at ni F5LEN (tropo.f5len.org) at kinukuhanan ng sample sa kahabaan ng great circle mula sa locator mo papunta sa mga pangunahing bansa (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Hilagang Aprika…).
+
+- May isang hanay bawat direksyon (azimuth at distansya) ang talahanayan at isang kolum bawat 6 na oras; ang numero ay ang average na index sa path, sa mga kulay ng legend ni Hepburn. Ang «Fino a» (Hanggang) ay ang distansya kung hanggang saan nananatiling 3 pataas ang average.
+- Ipinapakita ng rosas sa kaliwa ang parehong mga direksyon sa oras na pinili sa **Ora** (Oras): umaabot ang may kulay na sinag hanggang saan nananatiling bukas ang duct.
+- Sa itaas ang pinakamahusay na inaasahang pagbubukas, kasama ang azimuth kung saan iikot ang antena at ang mga bandang susubukan (index 2–4: 144; 4–6: pati 432; 6–8: pati 1296; mula 8: duct, pati ang mga microwave), limitado sa mga banda ng contest.
+- I-click ang isang hanay (o ang sinag): mga detalye at **Gira il rotore** (Iikot ang rotator) papunta sa direksyong iyon.
+- Dina-download ang mga mapa gaya ng ginagawa ng LIVETROPOVHF (parehong mga pahina, parehong mga file, bawat 6 na oras) at itinatago sa folder na `tropo` ng profile: kapag muling binuksan ang module sa loob ng 6 na oras, hindi na muling dina-download. Kung itinuro mo ang folder ng isang naka-install na **LIVETROPOVHF** at may mga bagong mapa roon (folder na `Dati`), ginagamit ng module ang mga iyon nang walang dina-download; binubuksan ng **Apri LIVETROPOVHF** (Buksan ang LIVETROPOVHF) ang programa para sa buong mapa at sa mga spot nang real time.
+
+> ℹ Paalala: Ang index ay isang pagtataya ng modelo: laging kumpirmahin sa mga beacon at sa mga spot ng cluster.
+
+**Nel fascio** (Nasa beam) — sino ang nasa loob ng lobe ng antena ngayon. Ang azimuth ay galing sa rotator ng YA-CONTEST (kapag may **Segui il rotore** (Sundan ang rotator)); kung walang rotator, ikaw ang pipili nito nang mano-mano. Ang lapad ng beam bawat banda ay itinatakda sa **Impostazioni…** (Mga setting…) (default 30° sa 144, 20° sa 432, 12° sa 1296).
+
+- Mga pinagmulan: mga user ng ON4KST chat (naka-bold), mga spot ng cluster mula 50 MHz pataas na may locator (mula sa komento o sa mga database), mga database ng locator (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, mula sa parehong mga folder ng YA-CONTEST).
+- Sa abo ang mga nakausap mo na sa kasalukuyang banda, sa kahel na may ★ ang mga bagong square; sa ibaba ang listahan ng mga bagong square sa direksyong iyon. Pagkakaayos ayon sa puntos (una ang mga bago) o ayon sa distansya.
+- Inilalagay ng isang click sa hanay ang call sign at locator sa field ng YA-CONTEST.
+
+**Multibanda** (Maramihang banda) — pagkatapos ng bawat QSO, lumalabas ang mas matataas na banda ng contest kasama ang istasyong iyon: tapos na o gagawin pa, kung saan ito lumalabas na aktibo (ON4KST chat ngayon, EME/GHz database, mga log ng mga naunang contest sa folder ng mga log) at ang puntos (km IARU). I-click ang isang banda para ihanda ang mensahe (default «QSY 432.200?», nababago). Ipinapadala ito nang pribado ng **Invia in chat e crea gli sked** (Ipadala sa chat at gumawa ng mga sked) sa ON4KST chat at nagdadagdag sa listahan ng Sked ng isang entry para sa bawat bandang gagawin pa (ang una sa loob ng 3 minuto, pagkatapos ay bawat 3); hindi sumusulat sa chat ang **Solo sked** (Sked lamang).
+
+**MS / EME** — isulat ang locator ng kausap (o pumili ng istasyon sa chat).
+
+- Sa kaliwa ang mga susunod na rurok ng mga pangunahing meteor shower (Quadrantids, Lyrids, Eta Aquariids, Daytime Arietids at Zeta Perseids, Southern Delta Aquariids, Perseids, Draconids, Orionids, Leonids, Geminids, Ursids), na may petsang kinakalkula bawat taon mula sa solar longitude at ZHR mula sa kalendaryo ng IMO (International Meteor Organization). I-click ang isang shower para piliin ito.
+- Sa gitna, bawat oras, ang posisyon ng radiant na nakikita mula sa gitnang punto ng koneksyon at isang tantiya ng ani (sa dilaw ang pinakamahusay na oras): dapat nasa itaas ng horizon ang radiant, mas mabuti sa katamtamang taas at nasa gilid ng path. Sinasabi ng gilid kung saang panig ililipat ang antena nang ilang degree.
+- Sa kanan ang Buwan (azimuth at elevation mula sa iyo at mula sa kausap) at ang mga EME window sa susunod na 48 oras, ibig sabihin kapag nasa itaas ang Buwan ng pinakamababang elevation (default 5°) mula sa dalawang istasyon. Ang posisyon ng Buwan ay galing sa LIVETROPOVHF (katumpakang mga 0,3°).
+
+### Panadapter sa VHF module
+
+Ipinapakita ng tab na **Panadapter** (sa ibaba, katabi ng **Aircraft scatter**) ang parehong panadapter ng YA-CONTEST — spectrum, waterfall, zoom, nakapirming scale, mga kulay, mga label ng cluster, ON4KST chat (sa violet) at skimmer — pero sa ikalawang screen, kasama ng chat. Inililipat ito ng **Stacca in una finestra** (Ihiwalay sa isang window) sa hiwalay na window; kapag isinara ito, bumabalik sa tab.
+
+- **Iisang programa lamang ang gumagamit ng SDR sa isang pagkakataon.** Hinihingi ng **Apri il panadapter** (Buksan ang panadapter) ang SDR sa YA-CONTEST: doon nagsasara ang panadapter (at ang CW reception mula sa SDR) at bumubukas ang SDR sa module. Kung muli mong bubuksan ang panadapter sa YA-CONTEST, isinasara ng module ang sa kanya at bumabalik ang SDR sa pangunahing programa; kapag isinara ang module, nagiging malaya ang SDR. Para laging manatili ang SDR sa pangunahing programa, alisin ang check sa **Panadapter nel modulo VHF** (Panadapter sa VHF module) sa **Impostazioni › Radio, keyer e audio… › Panadapter** (Mga setting › Radyo, keyer at audio… › Panadapter): makakatanggap ang module ng pagtanggi kasama ang dahilan.
+- **Pinagmulan at mga setting** (SDRplay o IC-7610, mga gain, transverter, shift at inversion ng IC-7610, mga channel at threshold ng skimmer) ay nananatiling sa YA-CONTEST: natatanggap ng module ang mga ito kasabay ng koneksyon. Sa module, ang pinipili lamang ay ang bilis ng waterfall, average, mga kulay, scale, mga spot at skimmer.
+- **Ang YA-CONTEST ang nagsasagawa ng mga click**: click = QSY, kanang button = split (TX sa na-click na frequency; kanang button sa pulang linya = naka-off ang split), click sa label = QSY at call sign sa field gaya sa band map. Umiiral ang parehong mga patakaran ng pangunahing programa: walang pag-transmit sa mga segment ng beacon, walang utos habang nagta-transmit.
+- **CW skimmer**: tumatakbo sa module sa I/Q na natatanggap ng module; napupunta ang mga call sign sa band map ng YA-CONTEST (SKM, mga beacon sa amber) at bumabalik sa panadapter bilang mga label.
+
+**IC-7610 sa itaas ng 50 MHz.** Tumatanggap ang IC-7610 hanggang 60 MHz (HF at 6 m). Mula 4 m pataas (70, 144, 432 MHz…) kailangan ang transverter ng radyo (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Mga setting › Radyo, keyer at audio… › Transverter › Sa radyo)): ipinapakita kung gayon ng scale ang tunay na frequency (IF + oscillator) at bumabalik sa IF ang mga click. Kung wala ang transverter, o hindi naipapasok ng oscillator nito ang banda sa saklaw ng radyo, sa halip na scale ay lumalabas ang babalang «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 sa itaas ng 50 MHz: kailangan ang transverter… para sa banda …) kasama ang button na **Apri le impostazioni…** (Buksan ang mga setting…) (binubuksan ang tab na Transverter sa YA-CONTEST); humihinto ang skimmer hanggang maging tunay ang scale. Ang parehong patakaran ay umiiral sa panadapter ng YA-CONTEST.

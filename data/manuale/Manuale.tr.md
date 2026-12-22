@@ -88,7 +88,26 @@ Profil klasörünün içinde:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**, `cty.dat` dosyasını country-files.com'dan (AD1C) ve `MASTER.SCP` dosyasını supercheckpartial.com'dan indirir. Dosyalar profile gider; program bunları hemen yeniden okur ve yarışmayı yeniden açar, böylece ülkeler ve puanlar yeniden hesaplanır. Alt çubuktaki bir mesaj neyin güncellendiğini söyler.
 
-**Program güncellemeleri.** Her açılışta (15 saniye sonra) ve ardından her 6 saatte bir YA-CONTEST GitHub'da daha yeni bir sürüm (test sürümleri dahil) olup olmadığına bakar. Varsa bir pencere bunu önerir: Windows'ta **Scarica e installa** (İndir ve kur) doğru kurulum dosyasını (64 bit veya Windows 7 32 bit) indirip çalıştırır, program kapanır, log'lar ve ayarlar korunur; diğer sistemlerde sürüm sayfası açılır. **Salta questa versione** (Bu sürümü atla) onu açılışta artık önermez. **Aiuto › Controlla aggiornamenti del programma** (Yardım › Program güncellemelerini denetle) denetimi elle yapar; **Aiuto › Controllo automatico degli aggiornamenti** (Yardım › Otomatik güncelleme denetimi) onu açar veya kapatır.
+**Program güncellemeleri.** Her açılışta (15 saniye sonra) ve ardından her 6 saatte bir YA-CONTEST, GitHub'da daha yeni bir sürüm olup olmadığına bakar. Varsayılan olarak her şeyi kendisi yapar ve **yarışma sırasında asla**: yeni sürümü arka planda indirir, dosyanın yayımlananla aynı olduğunu denetler (GitHub'ın bildirdiği SHA-256), altta bir yazıyla haber verir ve **programı kapattığınızda** kurar; bir sonraki açılışta program zaten güncel olarak açılır. Log, ayarlar ve taşınabilir profil korunur. Güncellemenin nasıl yapılacağı, programı nasıl kurduğunuza bağlıdır:
+
+| Kurulum | Nasıl güncellenir |
+|---|---|
+| Kurulum programıyla Windows | Kapanışta yeni kurulum programı sessizce başlar (tüm kullanıcılar için kurduysanız Windows yönetici izni ister). |
+| .deb paketiyle Linux | Sistemin geri kalanı gibi apt ile: paket YA-CONTEST'in imzalı arşivini kendisi ekler, bu yüzden güncelleme **Yazılım Güncelleyici** ile veya `sudo apt update && sudo apt upgrade` ile gelir; sistemde otomatik güncellemeler (unattended-upgrades) açıksa kendiliğinden de kurulur. Program burada yalnızca haber verir. |
+| Taşınabilir klasör (Windows zip'i, Linux tar.gz'si, macOS zip'i) | Kapanışta yeni paket klasörün üzerine kopyalanır: sizin dosyalarınıza (profil, portable.txt) dokunulmaz. Klasörün yazılabilir olması gerekir; değilse sürüm sayfası açılır. |
+
+**Aiuto › Aggiornamenti del programma** (Yardım › Program güncellemeleri) şunları içerir: **Controlla adesso** (Şimdi denetle); **Installa ora l'aggiornamento scaricato (e riapri)** (İndirilen güncellemeyi şimdi kur ve yeniden aç); **Controllo automatico all'avvio e ogni 6 ore** (Açılışta ve her 6 saatte otomatik denetim) evet/hayır; **Scarica da solo e installa alla chiusura** (Kendiliğinden indir ve kapanışta kur) evet/hayır («hayır» ile şunu soran bir pencere açılır: **Installa ora e riapri** (Şimdi kur ve yeniden aç), **Alla chiusura** (Kapanışta), **Più tardi** (Daha sonra), **Salta questa versione** (Bu sürümü atla)); **Anche le versioni di prova** (Deneme sürümleri de) evet/hayır («hayır» ile yalnızca resmî sürümler gelir).
+
+Linux'ta apt ile kurmak için (yalnızca bir kez; sonra güncellemeler kendiliğinden gelir):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Ya da `ya-contest_<versione>_amd64.deb` dosyasını sürüm sayfasından indirip `sudo apt install ./ya-contest_<versione>_amd64.deb` ile kurun: arşiv kendiliğinden eklenir. Komutlar `ya-contest` ve `ya-contest-vhf`'dir; iki öğe de uygulama menüsündedir (Amatör Telsiz). Her şeyi kaldırmak için: `sudo apt purge ya-contest`.
 
 **Dahili veritabanları.** Paket zaten `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF lokatörleri) ve `vhfdb_eme_ghz.txt` (EME ve GHz) dosyalarını programın `data/db` klasöründe içerir: check partial, N+1 ve lokatörler hemen çalışır. Profilin `dati` klasöründe aynı adlı bir dosya, dahili olanın yerini alır. İlk açılışta ve sonra her 7 günde bir program güncel `cty.dat` ve `MASTER.SCP` dosyalarını kendisi indirir (sessizce; yalnızca yeni bir şey varsa bir mesaj görünür). IARU robotunun VHF lokatörleri kendiliğinden indirilmez, çünkü site buna programlar için izin vermez: `dati` klasörüne yenisini koyana kadar dahili kopya kalır. Check partial hiçbir veritabanı bulamazsa panelde çözümüyle birlikte bir uyarı görünür.
 
@@ -131,7 +150,7 @@ Yukarıdan aşağıya:
 
 ### Durum çubuğu
 
-Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 10 QSO üzerinden `Rate`; ardından büyük yazıyla skor ve amplifikatörün durumu. Sağda: son gönderimin metni (`TX: …` veya fonide `▶ F1 …`) ve 8 saniye sonra kaybolan program mesajları.
+Solda: `QSO`, `Punti` (puanlar), `Molt.` (çarpanlar), `QTC`, `ODX` (VHF), son 10 QSO üzerinden `Rate`; ardından büyük yazıyla skor, amplifikatörün durumu ve açıksa gürültü azaltma `NR 1,2 %` (kullanılan CPU; tıklama = açar/kapatır). Sağda: son gönderimin metni (`TX: …` veya fonide `▶ F1 …`) ve 8 saniye sonra kaybolan program mesajları.
 
 ### Otomatik yerleşim
 
@@ -203,7 +222,7 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 **Check partial.** Dört grup: MASTER.SCP/Master.dta'dan yazdığınızı içeren çağrı işaretleri (tam eşleşen renkli), **N+1** (bir işaret farklı olan çağrı işaretleri, modun tipik hatasına göre sıralı), **Nel log** (Logda; benzer çağrı işaretli son QSO'lar; mevcut banttakiler gri), **Call history / locatore** (Call history / lokatör). Bir çağrı işaretine tıklama: çağrı işareti alanına gider.
 
-**Banda ve moda göre çarpanlar** (**Visualizza › Moltiplicatori per banda e per modo…** (Görünüm › Banda ve moda göre çarpanlar…) veya **Ctrl+M**): her çarpan türü (ülke, zon, IOTA, il…) için bir tablo içeren bir pencere; çalışılan her değer için, onu zaten çalıştığınız bant ve mod (CW, SSB, DIG) sütunlarında bir onay işareti, altta da toplamlar. Her QSO'da kendiliğinden güncellenir; **Cerca** (Ara) kutusu süzer (örn. DL, 14, EU-031). Her tablonun altında özet vardır: olası olanların kaçının çalışıldığı ve küme bilindiğinde eksik olanların listesi (iller, ABD eyaletleri, bölümler ve yarışmanın diğer listeleri; CQ zonları 1–40 ve ITU zonları 1–90); IOTA'da, resmî liste yüklüyse, kıtaya göre sayım (EU, AF, AS, NA, OC, SA, AN). Haritada **Isole IOTA** (IOTA adaları) seçeneği çalışılan grupları listedeki tüm grupların üzerinde turuncu gösterir.
+**Banda ve moda göre çarpanlar** (**Visualizza › Moltiplicatori per banda e per modo…** (Görünüm › Banda ve moda göre çarpanlar…) veya **Ctrl+M**): her çarpan türü (ülke, zon, IOTA, il…) için bir tablo içeren bir pencere; çalışılan her değer için, onu zaten çalıştığınız bant ve mod (CW, SSB, DIG) sütunlarında bir onay işareti, altta da toplamlar. Her QSO'da kendiliğinden güncellenir; **Cerca** (Ara) kutusu süzer (örn. DL, 14, EU-031). Her tablonun altında özet vardır: olası olanların kaçının çalışıldığı ve küme bilindiğinde eksik olanların listesi (iller, ABD eyaletleri, bölümler ve yarışmanın diğer listeleri; CQ zonları 1–40 ve ITU zonları 1–90); IOTA'da, resmî liste yüklüyse, kıtaya göre sayım (EU, AF, AS, NA, OC, SA, AN). Bant başına sayılan çarpanlar için (örneğin SP DX RTTY'nin powiat'ları, 380 kısaltma) her bant için bir satır da vardır, «20 m: lavorati 12 su 380, mancano 368» (380'den 12'si çalışıldı, 368 eksik): tıklayınca o banttaki eksiklerin listesiyle açılır. Haritada **Isole IOTA** (IOTA adaları) seçeneği çalışılan grupları listedeki tüm grupların üzerinde turuncu gösterir.
 
 **Andamento del rate** (Rate gidişatı) (**Visualizza › Andamento del rate…** (Görünüm › Rate gidişatı…) veya **Ctrl+R**): her QSO'dan sonra (ve her 30 saniyede bir, çünkü son dakikaların rate'i yeni QSO olmadan da değişir) kendiliğinden güncellenen bir pencere. Mükerrerler sayılmaz.
 
@@ -228,7 +247,7 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 ### Yeni yarışma
 
-**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Her satır ad, Cabrillo kodu, modlar, dönem ve kural sürümünü gösterir. Sağda kapsam (**Tutti** (Tümü), **HF**, **VHF / UHF / SHF**) ve görünüm seçilir: **liste** (yarışma başına iki satır, varsayılan) veya **tablo** (yarışma başına bir satır; Yarışma, Cabrillo, Modlar, Bantlar, Ne zaman sütunlarıyla; bir sütun başlığına tıklamak sıralar, bir tıklama daha ters çevirir; tam metin fareyle üzerine gelince görünür). Seçilen görünüm korunur. **Apri** (Aç) veya çift tıklama: yarışma, log klasöründe yeni bir log ile, `CODICE_AAAAMMGG_HHMM.yalog`, açılır.
+**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Her satır ad, Cabrillo kodu, modlar, dönem ve kural sürümünü gösterir. Sağda kapsam (**Tutti** (Tümü), **HF**, **VHF / UHF / SHF**) ve görünüm seçilir: **liste** (yarışma başına iki satır, varsayılan) veya **tablo** (yarışma başına bir satır; Yarışma, Cabrillo, Modlar, Bantlar, Ne zaman sütunlarıyla; bir sütun başlığına tıklamak sıralar, bir tıklama daha ters çevirir; tam metin fareyle üzerine gelince görünür). Seçilen görünüm korunur. Başka bir ülkenin istasyonlarına ayrılmış ya da sizin ülkenizden puan alınamayan yarışmalar, adlarının yanında nedeniyle birlikte **gri** görünür (örn. «in classifica solo stazioni in Germania» – sıralamada yalnızca Almanya'daki istasyonlar, «da fuori W/VE non si fanno punti» – W/VE dışından puan alınmaz); ülke, **Stazione** (İstasyon) içindeki çağrı işaretinden belirlenir. Yine de seçilebilirler. **Apri** (Aç) veya çift tıklama: yarışma, log klasöründe yeni bir log ile, `CODICE_AAAAMMGG_HHMM.yalog`, açılır.
 
 Açılışta program son yarışmayı ve son logu yeniden açar. Belirtilmiş bir log olmadan bir yarışma açılırsa dosya `CODICE_AAAA.yalog` olur.
 
@@ -263,7 +282,7 @@ Bir yarışma açtığınızda:
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Süre) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (yalnızca kurallar öngörüyorsa) |
 
-Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanılır (bölüm 12). IOTA'da önceden kaydedilmiş DXPEDITION sözcüğü korunur.
+Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanılır (bölüm 12). **CLASSIC** overlay'i ile (CQ WW ve CQ WPX) program Classic skorunu da normal skorun yanında kendisi hesaplar (bölüm 5, *Etkinlik saatleri ve molalar*); kategoride CLASSIC sözcüğü yoksa hesaplamaz. Cabrillo seçtiğiniz kategoriyi içerir. IOTA'da önceden kaydedilmiş DXPEDITION sözcüğü korunur.
 
 ## 5. QSO girme
 
@@ -283,7 +302,7 @@ Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işa
 
 ### Enter: ESM veya CT/QARTest tarzı
 
-**Impostazioni › Invio: … — cambia** (Ayarlar › Enter: … — değiştir) seçeneği iki yöntem arasında geçiş yapar. Varsayılan ESM'dir.
+**Impostazioni › Radio, keyer e audio… › Tasto Invio** (Ayarlar › Telsiz, keyer ve ses… › Enter tuşu) içinde seçilir. Varsayılan ESM'dir.
 
 **ESM (N1MM gibi)**, RUN'da:
 
@@ -321,18 +340,21 @@ Kaydetmeden önce program alanları kontrol eder:
 | ITU zonu | 1–90 |
 | Listeli alan | değer izin verilen listede (iller, eyaletler, bölümler…) |
 
+UBA yarışmalarında (UBA DX, PSK63, Spring, ON Contest) **listede olmayan bir UBA bölümü** engellemez: QSO yazıldığı gibi kaydedilir ve alanların altında «⚠ sezione … non in elenco — accettata come scritta» (bölüm … listede yok – yazıldığı gibi kabul edildi) görünür; QSO ayrıca gözden geçirilecek QSO'lar arasına girer (File › Verifica del regolamento). «XXX» (üye olmayanlar) listededir: uyarı yoktur, ama UBA DX'te çarpan sayılmaz. Belçika'nın özel çağrı işaretleri (OR, OS, OQ, OP0…) ayrı bir prefiks sayılır ve WPX'teki gibi hesaplanır (OR50UBA → OR50, OS0S → OS0).
+
 Bir alan uygun değilse QSO kaydedilmez: mesaj neyin yanlış olduğunu söyler ve odak alana gider. **Ctrl+Enter** yine de kaydeder.
 
 Ardından log kontrollerinde en sık görülen hatalar olan **yumuşak uyarılar** gelir:
 
 - veritabanlarında olmayan, ama benzerleri bulunan çağrı işareti («forse …», belki …);
-- o çağrı işareti için bilinenden farklı lokatör;
-- son iki saatte alınanlardan çok daha yüksek seri numarası (en az 10 QSO gerekir);
-- VHF'de 1500 km'yi aşan mesafe.
+- o çağrı işareti için bilinenden farklı lokatör (VHF yarışmaları dışında; VHF için aşağıya bakın);
+- son iki saatte alınanlardan çok daha yüksek seri numarası (en az 10 QSO gerekir).
 
 - IOTA: listede olmayan, çağrı işaretinden farklı bir DXCC ülkesine ait ya da o çağrı işareti için bilinenden (logdan, call history'den, bir cluster spotundan veya ülkeden) farklı referans.
 
 İlk Enter'da uyarı belirir (sarı, «Invio di nuovo per registrare», kaydetmek için tekrar Enter ile); ikinci Enter'da QSO kaydedilir.
+
+**VHF yarışmaları: onaylanacak lokatör.** Lokatör değişimli yarışmalarda (50 MHz ve üstü), alınan lokatör bu logdaki aynı istasyonla yapılan önceki QSO'dakiyle, call history'dekiyle veya veritabanlarındakiyle (MasterVHF.dta, CALL3, EME/GHz, vhf.csv) uyuşmazsa, kaydetmeden önce küçük bir soru çıkar, örneğin «JN61FW atteso (call history): registro JN61FX?» (JN61FW bekleniyordu (call history): JN61FX kaydedilsin mi?). **Enter** = Evet, QSO yazılan lokatörle kaydedilir; **Esc** = Hayır, düzeltmek için lokatör alanına dönülür. İstasyon birden çok karede biliniyorsa ve yazılan lokatör bunlardan biriyse hiçbir şey sormaz. Olağandışı mesafeler trafik sırasında bildirilmez, yalnızca kural denetiminde.
 
 ### IOTA: grup ve diğer moddaki çarpan
 
@@ -355,7 +377,9 @@ Yazın ve Enter'a basın:
 
 ### Tekrarlar, çarpanlar ve skor
 
-Skor her QSO, değişiklik veya silmede kendiliğinden yeniden hesaplanır. Tekrarlar logda «(dupe)» ile kalır ve sıfır değerindedir. Gönderilen seri numarası, gönderilmiş en yüksek numara + 1'dir; bu yüzden bir silmeden sonra tekrarlanmaz; mesafeli VHF yarışmalarında seri numarası bant başınadır.
+Skor her QSO, değişiklik veya silmede kendiliğinden yeniden hesaplanır. Tekrarlar logda «(dupe)» ile kalır ve sıfır değerindedir.
+
+**CQ WW'de /MM istasyonları (CW, SSB ve RTTY).** Denizde mobil istasyonların ülkesi yoktur: yalnızca bölge çarpanı sayılırlar, asla ülke sayılmazlar, uyarı da yoktur. Bölge, aldığınız bölgedir (ev çağrı işaretinin bölgesi önerilmez ve cty.dat ile karşılaştırılmaz); puanlar o bölgenin kıtasına göre hesaplanır (15. bölgedeki I2XYZ/MM bir İtalyan için 1 puandır, aynı ülke gibi sıfır değil). İki kıtaya yayılan bölgeler (20, 28, 40) ve bölgesiz bir /MM başka kıta sayılır. WPX'te /MM prefiksi değiştirmez. Gönderilen seri numarası, gönderilmiş en yüksek numara + 1'dir; bu yüzden bir silmeden sonra tekrarlanmaz. Tek bir sıra mı yoksa her bantta 001'den mi başlayacağına yarışmanın kuralları karar verir (IARU R1 VHF/UHF/µW ve km'li VHF yarışmalarının neredeyse tamamı: bant başına; Field Day di Ferragosto: tek sıra): seçim **Impostazioni › Dati e categoria di questo contest** (Ayarlar › Bu yarışmanın bilgileri ve kategorisi) içinde, «Progressivo» (seri numarası) satırında görülür.
 
 ### Logu düzeltme
 
@@ -391,13 +415,32 @@ Birçok yönetmelik tek operatörün etkinlik saatlerini sınırlar: CQ WPX 48 s
 - QSO'suz aralıkların listesi, mola sayılanlar ve sayılmayanlarla;
 - öneriler: hiç durmadan çalışırsanız saatlerin ne zaman biteceği, kaç mola kaldığı, şimdiye kadar en az QSO yapılan günün saatleri (durmak için en iyileri).
 
-**Nasıl sayılır.** Log denetleyicilerinin yaptığı gibi, en az bir QSO (ya da WAE'de bir QTC) içeren her dakika etkinliktir; QSO'suz bir dakika dizisi ancak en kısa süreye ulaşırsa geçerli moladır, yoksa etkinlik sayılır. Bu yüzden iki QSO arasında en kısa süreden bir dakika fazla bırakın: 60 dakikalık bir mola için, 12:00'deki bir QSO'dan sonra bir sonraki 13:01'de veya daha sonra (12:00 → 13:00 yalnızca 59 boş dakika bırakır). İlk QSO'dan önceki ve sonuncudan sonraki süre moladır; Stew Perry'de boşluk 30 dakikadan kısaysa bu dakikalar da etkinlik sayılır. ARRL RTTY Roundup'ta yalnızca en uzun iki mola geçerlidir. Sınırı aşarsanız program hangi saatten itibaren ve kaç QSO'nun sayılmama riski taşıdığını söyler (birçok yönetmelik yalnızca ilk saatleri sayar).
+**Nasıl sayılır.** Log denetleyicilerinin yaptığı gibi, en az bir QSO (ya da WAE'de bir QTC) içeren her dakika etkinliktir; QSO'suz bir dakika dizisi ancak en kısa süreye ulaşırsa geçerli moladır, yoksa etkinlik sayılır. Bu yüzden iki QSO arasında en kısa süreden bir dakika fazla bırakın: 60 dakikalık bir mola için, 12:00'deki bir QSO'dan sonra bir sonraki 13:01'de veya daha sonra (12:00 → 13:00 yalnızca 59 boş dakika bırakır). İlk QSO'dan önceki ve sonuncudan sonraki süre moladır; Stew Perry'de boşluk 30 dakikadan kısaysa bu dakikalar da etkinlik sayılır. ARRL RTTY Roundup'ta yalnızca en uzun iki mola geçerlidir. Sınırı aşarsanız program hangi saatten itibaren ve kaç QSO'nun sayılmama riski taşıdığını söyler (birçok yönetmelik yalnızca ilk saatleri sayar). Bu yalnızca bir uyarıdır: kaydetmeye devam edebilirsiniz, fazla QSO'lar logda ve skorda kalır (Sweepstakes'te de, 30 saatte 24 saat): kararı log checker verir.
+
+**Classic skoru.** Kategoride CLASSIC overlay'i varsa (CQ WW, CQ WPX), skorun altında «Classic (prime 24 h di attività)» (Classic, ilk 24 saat etkinlik) yazısı, yalnızca ilk 24 saatlik etkinliğin skoruyla birlikte görünür; saatler yukarıdaki gibi en az 60 dakikalık molalarla sayılır: kurallar, logda daha fazlası varsa yalnızca ilk 24 saatin sayıldığını söyler. Bunu aştıysanız satır, QSO'ların hangi saatten itibaren Classic'e sayılmadığını gösterir; normal skor tüm logun skoru olarak kalır. Aynı satır özette ve kural denetiminde de bulunur.
 
 **Bildirilen molalar.** «Inizio pausa» (Mola başlangıcı) ve «Fine pausa» (Mola sonu) verdiğiniz molayı işaretler; «Aggiungi pausa…» (Mola ekle…) elle bir mola yazar (`gg/mm hh:mm - gg/mm hh:mm`, ya da yalnızca `hh:mm - hh:mm`, noktalı virgülden sonra bir notla). Program geçerli olup olmadığını, çok kısa olup olmadığını veya içinde bir QSO olup olmadığını söyler. Her zaman logdaki QSO'suz dakikalar sayılır: molayı bildirmek onu takip etmeye yarar. Yarışmanın başlangıcı yönetmelikten ve ilk QSO'dan çıkarılır; «Cambia inizio…» (Başlangıcı değiştir…) ile kendiniz seçersiniz.
 
 30 ve 10 dakikalık etkinlik kaldığında ve bittiğinde alttaki çubukta bir uyarı görünür (aynı pencerede kapatılır).
 
 **Saat.** Program açılışta saati bir NTP sunucusuna sorar (pool.ntp.org, sonra time.google.com) ve PC'nin saati 2 saniyeden fazla yanlışsa ne kadar yanlış olduğunu söyleyerek uyarır: yarışmadan önce Windows'ta düzeltilmelidir, çünkü QSO saatleri PC'den gelir. PC'nin saati değiştirilmez. Denetim, etkinlik saatleri penceresinde kapatılır veya hemen yeniden yapılır; ağ yoksa veya UDP 123 portu kapalıysa hiçbir şey olmaz.
+
+### Kural denetimi ve gözden geçirilecek QSO'lar
+
+**File › Verifica del regolamento** (Dosya › Kural denetimi) logu göndermeden önce denetler: kategori, değişimde gönderilen ve kategorinin üst sınırını aşan güç (W/VE dışından ARRL DX: «Potenza inviata 1000 W, categoria LOW (max 100 W)»), izin verilmeyen veya segment dışı QSO'lar, etkinlik saatleri ve molalar, beyan edildiyse Classic skoru, multi'lerde 10 dakika kuralı ve bant değişiklikleri, artmayan seri numaraları, logun nereye ve ne zaman gönderileceği. Altında **QSO da rivedere** (gözden geçirilecek QSO'lar) listesi vardır, her satırda bir QSO ve nedeni:
+
+- MASTER.SCP'de olmayan çağrı işareti (/P, /MM ve benzerleri için ev çağrı işareti de geçerlidir): yalnızca bir kez çalıştıysanız «unico, non in MASTER.SCP» (tek, MASTER.SCP'de yok), aksi hâlde kaç kez;
+- MASTER.SCP yüklü değilse, tüm tekil çağrı işaretleri;
+- beklenenden farklı CQ veya ITU bölgesi: call history'den ya da tek bölgeli ülkelerde cty.dat'tan (ABD, Kanada, Asya Rusyası, Avustralya, Brezilya ve birden çok bölgesi olan diğer ülkeler için yalnızca call history'den). CQ WW'deki /MM'ler karşılaştırılmaz.
+- VHF yarışmaları: bant ve mod için makul üst sınırın üzerindeki mesafe, «spesso un locatore copiato male» (çoğu zaman yanlış alınmış bir lokatör). Fonide ve CW'de üst sınırlar: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 ve 9 cm 1000, 6 ve 3 cm 900, 24 GHz 600, milimetre dalgalar 400–200; FT8/FT4 ve meteor scatter ile (MSK144, JT6M, FSK441) biraz daha fazla (2 m: 2500 ve 2400 km). 6 m (Es, F2) denetlenmez.
+- ARRL 160 m: çağrı işaretinin bölgesiyle uyuşmayan ARRL/RAC bölümü (örn. STX gönderen W1ABC; KH6 = PAC, KL7 = AK, KP4 = PR veya VI, VE3 = ONE/ONN/ONS/GH). QSO sırasında aynı uyarı alanların altında görünür («— accettata come scritta», yazıldığı gibi kabul edildi) ve QSO olduğu gibi kaydedilir: ABD'de kendi bölgesi dışında çalışılabilir, taşınabilir «W1ABC/5» 5. bölge sayılır.
+- liste dışında kabul edilen değer (örn. UBA yarışmalarında «sezione QQQ non in elenco» ya da SP DX RTTY'de resmî listede olmayan bir powiat).
+
+**ARRL 10 m, karma değişim.** W/VE ve XE (KH6 ve KL7 de) eyalet veya il, DX'ler seri numarası gönderir. Bir DX kısaltma ya da bir W/VE/XE sayı gönderirse QSO yazıldığı gibi kaydedilir ve alanların altında engellemeyen bir uyarı çıkar («… — accettato come scritto», yazıldığı gibi kabul edildi); kural denetimi bunların kaç tane olduğunu söyler. QSO puanlarını alır; eyalet yerine sayı çarpan vermez, bir DX için ise çarpan her durumda çağrı işaretinden gelir.
+
+Bir satıra **çift tıklama** **Modifica QSO** (QSO'yu değiştir) penceresini açar; OK'den sonra liste güncellenir. Doğru çağrı işaretleri olduğu gibi kalır: liste onları yeniden denetlemeye yarar, hiçbir şey silmez.
+
+WAE'de ardından **QTC da rivedere** (gözden geçirilecek QTC'ler) listesi gelir, seri başına bir satır: yarışma süresi dışındaki saat; alınan bir satırdaki, MASTER.SCP'de olmayan çağrı işareti (yüklüyse); eksik seri («n/m» içinde bildirilenden az satır) ya da saati, çağrı işareti veya numarası olmayan satır; kendi serilerinizin numaralandırmasında atlama, tekrar veya geriye gitme, aynı istasyondan iki kez alınmış seri; aynı istasyonla 10'dan fazla QTC; istasyonun kendisine bildirilen QSO; izin verilmeyen yöndeki QTC (EU-EU ya da CW/SSB'de DX-DX).
 
 ## 6. F1–F12 makroları
 
@@ -436,7 +479,7 @@ F1–F12 tuşları (veya giriş satırının sağındaki düğmeler) mevcut modu
 | `<` ve `>` (yalnızca CW) | o noktadan itibaren hız +2 veya −2 WPM; mesaj sonunda önceki hıza döner |
 | `{CR}` (yalnızca RTTY) | o noktada satır başı |
 
-CW'de 599 her zaman 5NN olur; seri numarasında sıfırlar ve dokuzlar **Numeri tagliati in CW** (CW'de kısaltılmış sayılar; bölüm 15) ayarına göre kısaltılır.
+CW'de 599 her zaman 5NN olur; seri numarasında sıfırlar ve dokuzlar **Numeri tagliati in CW** (CW'de kısaltılmış sayılar; bölüm 15) ayarına göre kısaltılır. Bölgeler ve diğer alanlar her zaman rakamla kalır: CQ WW'de, QSO'nun seri numarası bölge numarasıyla aynı olsa bile «5NN 15» gönderilir. W/VE dışından ARRL DX'te güç, istasyon bilgilerindeki *Potenza (W)* (Güç (W)) alanına yazdığınız gibi gönderilir («5NN 100», «5NN 1000»): otomatik 1K veya KW yok, kısaltılmış rakam da yok; «KW» veya «1TT» tercih ederseniz bunları makrolara yazın.
 
 ### RTTY'de otomatik satır başı
 
@@ -509,6 +552,8 @@ Panel başlığındaki açılır menü görünen saniyeleri seçer: 3, 5, 8, 10,
 **Çözücüden çağrı işaretleri.** Program çözülen metni okur ve çağrı işaretini gerçek sinyallerde olduğu gibi «yapışık» geldiğinde bile çıkarır: «CQCQW3RJ W3R J W3RJ» içinde öne yapışmış CQ'yu ayırır, bölünmüş parçaları birleştirir («W3R J» → W3RJ) ve en çok tekrarlanan biçimi tutar. Bir çağrı işareti iki kez geldiyse veya CQ, TEST, DE ya da QRZ'den sonra geldiyse geçerlidir; MASTER.SCP, call history ve log onu doğrular (veritabanlarının tanımadığı bir işaret hem tekrarlanmış hem de CQ'dan sonra gelmiş olmalıdır). Tanıdığında çağrı işareti alınan metinde **yeşil** olur («CQCQW3RJ» üzerine tıklama W3RJ'yi alana koyar), alanın altında ve check partial'ın en üstünde **«Dal decodificatore: W3RJ (CQ)»** (Çözücüden; tıklama = alana) görünür ve band map'te frekansında bir **SKM** spotu oluşur. **S&P**'de çağrı işareti alanı boşsa işaret oraya kendiliğinden gider (**Nominativo dal decodificatore** (Çözücüden çağrı işareti) kutusu, varsayılan açık; tekrar için asla); **RUN**'da alana dokunulmaz: bir tıklama yeterlidir. 150 Hz'den fazla bir QSY'den sonra her şey baştan başlar.
 
 **Ses skimmer'ı (alıcının geçiş bandı).** Kutu açıkken (varsayılan), telsizin aynı sesi bir skimmer'a da gider; bu skimmer yalnızca pitch'teki sinyali değil, **filtre içindeki tüm CW'leri birlikte** çözer (200 ile 3200 Hz arası ton, en fazla 8 sinyal, önce en güçlüler, aralarında yalnızca 70 Hz olsa bile). **CQ veya TEST** çağıran (örn. «CQ IZ0JNY», «TEST IZ0JNY») ya da tekrarlanan çağrı işaretleri band map'e **SKM** spotu olarak (açık mavi eşkenar dörtgen, «SKM nn wpm») gerçek frekansta girer: dial + (ton − pitch), CW-R'de ters. Daha fazlasını görmek için geniş filtre (2,4–3 kHz) iyidir; gönderme sırasında skimmer dinlemez ve her QSY'de yeniden başlar. Panelin durum satırı kaç kanalın açık olduğunu ve kaç spot verdiğini söyler. 500 Hz'de gürültünün yaklaşık 5 dB üstündeki temiz sinyalleri (31 Hz'lik kendi kanalında yaklaşık 10 dB) 38 WPM'de bile iyi kaldırır; QRM, güçlü QSB veya düzensiz el manipülasyonunda karakterleri kaybedebilir veya yanlış okuyabilir, bu yüzden yalnızca tekrarlanan veya CQ/TEST'ten sonra gelen geçerlidir.
+
+**MASTER.SCP ve call history ile yönlendirilen çözme.** Varsayılan olarak açık olan kutuyla (Impostazioni › Radio, keyer e audio, CW ve RTTY için geçerli) çözücünün ve skimmer'ların çağrı işaretleri, duyulması beklenenlerle karşılaştırılır: MASTER.SCP/Master.dta, call history, logda zaten bulunan çağrı işaretleri ve band map'tekiler (son ikisi daha ağır basar). Karşılaştırma modun tipik hatalarını hesaba katar: CW'de karıştırılmış, kaybolmuş veya fazladan nokta ve çizgiler (E↔T, S↔H, H↔5), önde veya arkada fazladan bir E veya T, bölünmüş bir karakter ya da birleşmiş iki karakter (W → AT), tanınmayan bir karakter «*»; RTTY'de kaybolan harf/rakam geçişi (DLQABC → DL1ABC) ve kodun yanlış bitleri; ikisinde de kaybolan boşluk yüzünden yapışmış sözcükler («DL1ABCTEST»). Aynı çağrı işaretinin farklı hatalı birkaç kopyası toplanır. Kurallar: zaten bir listede bulunan okunmuş bir çağrı işareti, çok daha güçlü kanıtlar olmadıkça **değiştirilmez**; biçimi doğru olup hiçbir listede olmayan bir çağrı işareti (**yeni istasyon**) olduğu gibi, **«?»** ile kalır ve yalnızca aday zaten logda veya band map'te ise düzeltilir; çağrı işareti olmayan bir metin («TDL1ABC», «W*WP») yalnızca aday açıkça en olası olandıysa düzeltilir. **Alınan metin asla yeniden yazılmaz**: panelde çözülmüş metin kalır; «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» önerisi okunan metni yanında gösterir; **belirsiz** bir çağrı işareti **«?»** ile ve daha soluk görünür, S&P'de yalnızca düzeltme olmadan birkaç kez aynı gelmişse (yeni istasyon) alana kendiliğinden gider, belirsiz bir düzeltmeyse asla; band map'te belirsiz bir SKM spotu «?» ve «forse …» (belki …, en olası alternatif) ile italik görünür, düzeltilmiş olanın yorumunda «letto …» (okunan …) bulunur. RTTY'de CQ/TEST/DE/QRZ'den sonra çağrılan ya da tekrarlanan çağrı işaretleri (Repeat Match'in { } sözcükleri içinde de) vurgulanır ve CW'deki gibi önerilir, ama alan kendiliğinden dolmaz. Veritabanlarını yasaklayan yarışmalarda (örn. WRTC) yalnızca logdaki çağrı işaretleri kullanılır. Test tezgâhında ölçümler (`YaBench calls`, MASTER.SCP'den gerçek çağrı işaretleriyle sentetik ses, beşte biri yeni istasyon olarak listeden çıkarılmış): CW'de doğru çağrı işaretleri %52'den %55'e (band map ile %58), RTTY'de DeepRTTY ile %66'dan %68'e (band map ile %73; −12 dB'de %24'ten %34'e, band map ile %48), hiçbir doğru çağrı işareti yanlışa çevrilmedi ve hiçbir yeni istasyon bozulmadı; ayrıntılar tools/bench/README.md içinde.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Genişlik, parlaklık ve kontrast kaydedilir. Dışlanmış ton, etiketinde «�
 | Metin üzerinde fare | Etki |
 |---|---|
 | bir sözcüğe tıklama | çağrı işareti alanına |
-| Shift + tıklama | bir değişim alanına |
-| bir sayıya, 6 karakterli bir lokatöre veya yalnızca Q…P harflerinden oluşan bir sözcüğe tıklama | bir değişim alanına |
+| Shift + tıklama | satırın tüm değişimi (aşağıya bakın); satırda değişim yoksa sözcük bir değişim alanına |
+| bir sayıya, 6 karakterlik bir lokatöre veya yalnızca Q…P harflerinden oluşan bir sözcüğe tıklama; çağrı işareti zaten yazılmışsa rakamsız bir kısaltmaya da (KR, MA) | satırın tüm değişimi, Shift + tıklama gibi |
 | sürükleme | seçer; tıklama seçimi kullanır |
 | bir sözcüğe sağ tıklama | harfler ↔ rakamlar (örn. «TOO» → «599», «QPQ» → «101»); yeniden yapılırsa alındığı haline döner |
 
 Sağ tıklamayla dönüştürülen sözcükler turuncu görünür.
 
+**Tüm satırın değişimi.** Değişime tıklamak tüm alanları bir kerede doldurur, tekrarlanan değerleri yalnızca bir kez alır: «599 123 123» → 599 ve 123; «599 KR KR» → 599 ve KR; «599 05 MA 05 MA» → 599, 05 ve MA. Çağrı işaretleri, TU, DE, BK ve diğer hizmet sözcükleri atlanır. Tekrarlar uyuşmazsa («599 123 128») alana en olası değer gider (listede olan, sonra en çok tekrarlanan, sonra aynı istasyondan zaten alınmış seri numarasına en yakın olan) ve siz alanları değiştirene kadar alanların altında **«scambio incerto: Nr 123/128 — controlla»** (belirsiz değişim – denetleyin) görünür. Tüm RTTY yarışmalarında ve diğer dijital modlarda geçerlidir.
+
 **Kayıp rakamlar (kayıp FIGS).** RTTY'de bir sayı harf olarak gelebilir: üst sıradaki on harf (Q W E R T Y U I O P) 1…0 rakamlarıdır. Sayısal bir alana (RST, seri numarası, zon…) gönderilen bir değer kendiliğinden dönüştürülür, ama yalnızca sonuç o alan için makulse (RST 5x9, CQ zonu 1–40…). Alfabetik alanlarda ve çağrı işaretinde hiçbir şey değişmez. Değer, RST atlanarak değişimin ilk boş alanına (veya 599/59 içerene) gider.
 
 ### RTTY'de WAE QTC'leri
 
-QTC modu etkinken (Ctrl+Z) ve panel «Ricezione» (Alım) konumundayken, alınan metindeki `hhmm NOMINATIVO numero` (hhmm ÇAĞRI İŞARETİ numara) satırları QTC tablosunu kendiliğinden doldurur (bölüm 9).
+QTC modu etkinken (Ctrl+Z) ve panel «Ricezione» (Alım) konumundayken, alınan metindeki `hhmm NOMINATIVO numero` (hhmm ÇAĞRI İŞARETİ numara) satırları QTC tablosunu kendiliğinden doldurur (bölüm 9). Buna karşılık **QTC penceresi** (Alt+Q) alım konumunda açıksa, alınan metnin bir satırına tıklamak onu bütünüyle pencerenin ilk boş satırına kopyalar: `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` uygundur (saat 3–4 rakam, numara 1–4 rakam); `QTC 3/10` üzerine tıklamak seriyi doldurur. Satırların biçimi ileride diğer programlarınkine uyarlanabilecektir.
 
 ## 9. SSB, sesli mesajlar ve QTC
 
@@ -634,13 +681,49 @@ Her tuş için bir **SSB F1…F12** satırı:
 | ■ | dinlemeyi durdurur |
 | composta (oluşturulan) | dosyadan sonra çağrı işareti harf harf söylenir |
 
-**Oluşturulan ses.** Profilin `voce` klasörüne (**Impostazioni › Apri cartella messaggi vocali…**, Ayarlar › Sesli mesaj klasörünü aç…) her harf ve rakam için bir kayıt koyun: `a.wav` … `z.wav`, `0.wav` … `9.wav` ve «/» eğik çizgisi için `stroke.wav`. «composta» olarak işaretlenmiş bir mesaj, alandaki çağrı işaretini bu kayıtlarla söyler.
+**Oluşturulan ses.** Profilin `voce` klasörüne (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Ayarlar › Makrolar ve sesli mesajlar… › Oluşturulan ses › Klasörü aç) her harf ve rakam için bir kayıt koyun: `a.wav` … `z.wav`, `0.wav` … `9.wav` ve «/» eğik çizgisi için `stroke.wav`. «composta» olarak işaretlenmiş bir mesaj, alandaki çağrı işaretini bu kayıtlarla söyler.
 
 > ℹ Not: Linux ve macOS'ta dosya adları büyük-küçük harf duyarlıdır: küçük harf kullanın (`a.wav`).
 
 **TCI.** **Audio e PTT via TCI** (TCI üzerinden ses ve PTT; bölüm 10) ile mesajlar ses kartı yerine TCI üzerinden, PTT dahil, SunSDR/ExpertSDR telsizine gider.
 
 F düğmesi gönderim sırasında sağ altta `▶ Fn etichetta` (etiket) gösterir. Dosya yoksa program bunu söyler.
+
+### Alımda gürültü azaltma (RNNoise)
+
+> **ÖNEMLİ — telsizden değil, bilgisayardan dinlenir.** Temizlenmiş ses **yalnızca bilgisayara bağlı kulaklıktan veya hoparlörlerden** çıkar (**Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Ayarlar › Telsiz, keyer ve ses › Ses › Dinleme çıkışı) içinde seçilen çıkış). **Telsizin** hoparlörü ve kulaklık girişi, tüm gürültüsüyle özgün sesi vermeye devam eder: program bunu değiştiremez. Telsizin sesini kısın (ya da kulaklığı bilgisayara takın), yoksa iki sesi birlikte, birkaç on milisaniye kaymış olarak duyarsınız. İlk açılışta program bunu bir uyarıyla hatırlatır.
+
+SSB, AM ve FM'de program alım sesini **RNNoise** ile temizleyebilir; bu, sesten gürültüyü kaldırmak için küçük bir sinir ağıdır (Xiph.Org, BSD lisansı). Deneme aşamasında bir işlevdir, **varsayılan olarak kapalıdır**.
+
+Yol şöyledir: telsizin sesi (çözücülerle aynı **Ingresso (dalla radio)** (Giriş, telsizden) ya da **Audio dalla rete** (Ağdan ses) ile telsizin ağ sesi) → 48 kHz → 10 ms'lik parçalarla RNNoise → özgün sesle karıştırma → bilgisayarın **Uscita per l'ascolto** (Dinleme çıkışı).
+
+| Kutu (Impostazioni › Radio, keyer e audio › Audio) | Varsayılan | Ne yapar |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (SSB'de gürültü azaltma, RNNoise sinir ağı) | kapalı | bilgisayarın kulaklığında temizlenmiş dinlemeyi açar |
+| Uscita per l'ascolto (cuffie del PC) (Dinleme çıkışı, bilgisayarın kulaklığı) | varsayılan | bilgisayarın ses kartı veya kulaklığı; telsize bağlı ses kartı **değil** (o, gönderim içindir) |
+| Miscela (% di audio ripulito) (Karışım, temizlenmiş ses %) | 70 | 100 = yalnızca temizlenmiş ses; 70 = %70 temizlenmiş ve %30 özgün; 0 = yalnızca özgün |
+| Riserva audio (ms) (Ses tamponu (ms)) | 30 | giriş ile çıkış arasındaki pay: daha yüksek = daha az kesinti ama daha çok gecikme (telsizin ağ sesiyle en az 60) |
+
+**Ctrl+Shift+N** (ya da alttaki çubukta `NR` üzerine tıklama veya **Visualizza › Riduzione del rumore in SSB** (Görünüm › SSB'de gürültü azaltma)) onu açar ve kapatır.
+
+**Yalnızca fonide.** CW, RTTY ve dijital modlarda ses **olduğu gibi** geçer: ağ sabit tonları gürültü sanıp kaldırır (denemelerde seviyeye göre 0 ile −50 dB arasında, yani öngörülemez biçimde). Bilgisayarın kulaklığı yine de çalmaya devam eder.
+
+> ℹ Not: Giriş kartı CW ve RTTY çözücüleri tarafından da açık tutulur: Windows ve macOS buna her zaman izin verir; Linux'ta PulseAudio veya PipeWire (ya da dsnoop ile ALSA «default» aygıtı) gerekir, yoksa ikisinden biri kartı açamaz ve program bunu bildirir.
+
+**Ne beklenmeli** (300–2700 Hz süzülmüş sentetik ses ve aynı banttaki hışırtıyla ölçümler):
+
+| Sinyal/gürültü | Karışım %70 | Karışım %100 |
+|---|---|---|
+| 20 dB | sözcükler arası hışırtı −9 dB, ses değişmez | hışırtı −16 dB, ses değişmez, bazı bozulmalar |
+| 10 dB | hışırtı −10 dB, ses −2 dB, anlaşılırlık değişmez | hışırtı −26 dB, ses −2 dB, anlaşılırlık biraz düşer |
+| 5 dB | hışırtı −10 dB, ses −4 dB | ses −6 dB: sözcük parçaları kaybolur |
+| 0 dB | yarar yok | sesi de kaldırır (−14 dB) |
+
+Uygulamada: **güçlü ve orta** sinyallerle dinlemek çok daha dinlendiricidir (sözcükler arasındaki hışırtı kaybolur); **sınırdaki** sinyallerde karışımı düşürün ya da kapatın, çünkü ağ zayıf sesi de kaldırabilir. Bu yüzden varsayılan karışım %70'tir.
+
+**Gecikme ve CPU.** Girişten kulaklığa yaklaşık 60–70 ms (10 ms kart, 20 ms ağ, tampon, 10 ms çıkış). RNNoise bir çekirdeğin yaklaşık %1–2'sini (2,3 GHz'lik bir Xeon'da her 10 ms ses için 0,12 ms) ve 1 MB'tan az bellek kullanır. Alttaki çubukta `NR 1,2 %` kullanılan CPU'yu gösterir; fareyle üzerine gelince gecikme, tepe, ses olasılığı ve ses kesintileri görünür (hata durumunda tanılama dosyasında da).
+
+**Neden 2018 modeli.** RNNoise'un en yeni modeli (2025), her SSB süzgecinin yaptığı gibi 250–300 Hz altındaki baslar kesildiğinde SSB sesini kaldırır (temiz seste bile −20 dB); 2018 modeli (RNNoise 0.1.1) sesi olduğu gibi bırakır. Ayrıntılar `native/rnnoise/README.md` içinde.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ WAE yarışmalarında **QTC (WAE)** paneli QTC göndermek ve almak için kullan�
 | Registra serie (Seriyi kaydet) | QTC'leri kaydeder ve satırları boşaltır |
 
 Kaydetmeden önce şunlar kontrol edilir: istasyonun çağrı işareti, gerçekten doldurulmuş satırlarla «numara/satır» serisi, geçerli hhmm saatleri (3 rakam önüne sıfır eklenerek 4 olur), numaranın varlığı, istasyon başına sınır. QTC'ler skora ve Cabrillo'ya girer.
+
+**QTC penceresi (Alt+Q).** Alandaki çağrı işareti için ya da alan boşsa son QSO için ayrı bir pencere açar. Avrupalıysanız **Ricezione** (Alım) konumunda açılır: seride olası satır sayısı zaten vardır (örn. «/10», ya da zaten 7 aldıysanız «/3») ve imleç, gönderenin bildirdiği seri numarasındadır; istasyon başına 10 QTC sınırını aşan satırlar kapalıdır. CW ve SSB'de dikte edilen satırları yazın (numarada Enter = sonraki satır); RTTY'de alınan metnin satırlarına tıklayın ya da onları «Riga» (Satır) alanına yapıştırın. **Ctrl+Enter** seriyi kaydeder. Avrupa dışından (ya da «Invio» (Gönderim) seçildiğinde) pencere bir sonraki seriyi henüz aktarılmamış QSO'ların **kuyruğundan** hazırlar: en çok 10, asla istasyonun kendisiyle yapılan QSO'lar değil, onunla kalan QTC'ler içinde, seri numarası en son gönderileni izler; **Trasmetti serie** (Seriyi gönder) onu gönderir (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Aktarıldı olarak işaretle) kaydeder ve bir sonrakini hazırlar.
+
+**Hatırlatma.** Size hâlâ QTC verebilecek bir istasyonla QSO'dan sonra «QTC? 3 ancora possibili con W1AW» (W1AW ile 3 tane daha mümkün) görünür; **Shift+Alt+Q** CW veya RTTY'de «QTC?» gönderir (fonide sesle sorulur). Bir çağrı işareti yazarken alanların altındaki satır «QTC: 7 ricevuti, 3 ancora possibili» (7 alındı, 3 tane daha mümkün) der.
+
+**QTC'lerin yönü.** CW ve SSB: yalnızca Avrupa dışındakilerden Avrupalılara. RTTY: DARC kuralları (§12) «Only QTC traffic must be performed between different continents» der, yani farklı kıtalardaki istasyonlar arasında; bir Avrupalı için bu «yalnızca dünyanın geri kalanıyla» ile aynıdır. Yanlış yöndeki bir QTC bildirilir, engellenmez.
+
+**Çarpanların ağırlığı.** WAE'de yeni bir ülke 80 m'de ×4, 40 m'de ×3, 20, 15 ve 10 m'de ×2 değerindedir: alanların altındaki satır ve band map bunu gösterir («+4 molt.»). Avrupalılar için W, VE, VK, ZL, ZS, JA, BY, PY ve Asya Rusyası çağrı bölgesine göre sayılır: taşınabilir K1ABC/6, eğik çizgiden sonraki bölge (W6) sayılır.
 
 ## 10. Telsiz, PTT, TUNE, ağ telsizleri, amplifikatörler, rotorlar
 
@@ -877,7 +968,7 @@ Yarışmada RBN akışı dakikada yüzlerce spottur: sunucu tarafında filtreler
 - **Ctrl+A**: bandmap'i gösterir veya gizler (büyük yerleşimde sütun kapanır ve log genişler);
 - **Impostazioni › Rete…** (Ayarlar › Ağ…) içinde, **Band map** bölümü: **sıra** (yukarıdan aşağıya artan veya azalan frekanslar) ve **boş alanlar**: kutu işaretliyse, bandın her spottan en az 500 Hz (CW, RTTY, dijital) veya 3,5 kHz (SSB, AM, FM) uzaktaki bölgeleri seçilen renkle boyanır (varsayılan saydam yeşil, #3338B000); iki değer de orada değiştirilir. Yalnızca alınan spotlardan hesaplanırlar: spotsuz bir alan havada mutlaka boş değildir;
 
-- renkler N1MM'deki gibi: en az iki farklı çarpan değerinde olanlar yeşil, bir çarpan değerinde olanlar kırmızı, yeniler açık mavi, tekrarlar gri ve üstü çizili; durum her değişiklikte loga göre, bant ve mod bazında yeniden hesaplanır;
+- renkler N1MM'deki gibi: en az iki farklı çarpan değerinde olanlar yeşil, bir çarpan değerinde olanlar kırmızı, yeniler açık mavi, tekrarlar gri ve üstü çizili; kurallara göre çalışmanıza izin verilmeyen istasyonlar soluk gri (üstü çizili değil) (İtalya'dan ARRL DX: W/VE olmayanlar). Görünür kalırlar, CQ için boş aralıklarda dolu frekans sayılırlar ve Ctrl+Yukarı/Aşağı onları atlar; durum her değişiklikte loga göre, bant ve mod bazında yeniden hesaplanır;
 - **spotun yorumu önemlidir**: program yorumda açık yarışmanın gerektirdiği değişim değerlerini okur ve spotun çarpan olup olmadığını söylemek için kullanır. IOTA referanslarını («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatörleri («JN61FW»; «IO91<ES>JN70» biçiminde iki lokatörle ikincisi, yani spotlanan istasyonunki geçerlidir), CQ zonlarını («Z14», «zone 14», «CQZ 14») ve ITU zonlarını («ITU 28»), yarışma listelerinin kodlarını (iller, ABD eyaletleri, VE eyaletleri, bölümler…) yorumda yalnızca bir tane olduğunda veya anahtar kelime bulunduğunda («PROV NA», «STATE IN», «DOK P03») tanır. Kodlara benzeyen yaygın kelimeler (IN, OR, ME, NA, TO…) yalnızca anahtar kelimeden sonra geçerlidir. Bir spotun söylediği, sonradan yorumsuz bir spot geldiğinde de (örn. RBN'den) istasyon için bilinir kalır; yorum bir şey söylemiyorsa log, call history, ülke (IOTA) ve bilinen lokatörler geçerlidir;
 - IOTA yarışmalarında çağrı işaretinin yanında okunan referans vardır; çarpan spotun modunda zaten çalışılmış ama aynı bantta diğer modda eksikse **→SSB** (veya **→CW**) görünür ve spot geldiğinde altta kısa bir mesaj çıkar («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Çarpanları mod bazında sayılan tüm yarışmalar için geçerlidir;
 - yarışma dışındaki bantların spotları girmez; yarışma dışındaki modların spotları gösterilmez (mod, spotun bildirdiği moddur, yoksa frekanstan çıkarılır);
@@ -1003,7 +1094,7 @@ Bazı yarışmaların adı sunucudan sunucuya değişir ve YA-CONTEST bunları k
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, yarışmanın başlığı ve kategorisi, beyan edilen skor ve QTC'lerle Cabrillo 3 |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | seçtiğiniz klasörde bant başına bir `NOMINATIVO_banda.edi` dosyası (REG1TEST); SSB/CW'deki her QSO'nun modu iki rapordan çıkarılır (2 hane = foni, 3 hane = CW): 1 SSB, 2 CW, 3 gönderilen SSB ve alınan CW, 4 gönderilen CW ve alınan SSB. Karışık bir QSO için alınan raporu düzeltmek yeterlidir |
+| EDI (VHF)… | seçtiğiniz klasörde bant başına bir dosya (REG1TEST), farklı bantlar asla aynı dosyada olmaz: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…; SSB/CW'deki her QSO'nun modu iki rapordan çıkarılır (2 hane = foni, 3 hane = CW): 1 SSB, 2 CW, 3 gönderilen SSB ve alınan CW, 4 gönderilen CW ve alınan SSB. Karışık bir QSO için alınan raporu düzeltmek yeterlidir |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL etiketleri, yazdırma için CSV) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Skor özeti…) | `NOMINATIVO_CONTEST_riepilogo.txt`: bant başına QSO, puan ve çarpanlar, tekrarlar, QTC, ODX, skor |
@@ -1096,11 +1187,12 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 | Filtro CW della radio (Hz) (Telsizin CW filtresi) | 500 | telsiz filtresinin genişliği: çözücü orada arar ve şelale onu gösterir |
 | Pitch CW (Hz) | 600 | telsizde ayarlı alım CW tonu |
 | Nominativo dal decodificatore (Çözücüden çağrı işareti) | açık | S&P'de tanınan çağrı işareti boş alana kendiliğinden gider; RUN'da yalnızca önerilir |
+| Decodifica guidata da MASTER.SCP e call history (MASTER.SCP ve call history ile yönlendirilen çözme) | açık | çözücünün ve skimmer'ların (CW ve RTTY) çağrı işaretleri MASTER.SCP, call history, log ve band map ile karşılaştırılır; belirsizler «?» ile, alınan metin asla yeniden yazılmaz |
 | Skimmer audio (banda passante del ricevitore) (Ses skimmer'ı, alıcının geçiş bandı) | açık | telsiz filtresi içindeki tüm CW'leri birlikte çözer ve band map'e koyar (SKM) |
 | Canali dello skimmer audio (Ses skimmer'ı kanalları) | 8 | birlikte çözülen sinyaller (1–16) |
 | SNR minimo dello skimmer audio (dB) (Ses skimmer'ı en düşük SNR) | 10 | 4–30; daha düşük = daha çok zayıf sinyal ama daha çok hata |
 
-**Audio** (Ses): **Ingresso (dalla radio)** (Giriş, telsizden) ve **Uscita (verso la radio)** (Çıkış, telsize), varsayılan olarak varsayılan ses kartları.
+**Audio** (Ses): **Ingresso (dalla radio)** (Giriş, telsizden) ve **Uscita (verso la radio)** (Çıkış, telsize), varsayılan olarak varsayılan ses kartları. Ardından **SSB'de gürültü azaltma** (RNNoise, varsayılan olarak kapalı), **Uscita per l'ascolto** (Dinleme çıkışı: **bilgisayarın** kulaklığı veya hoparlörleri; temizlenmiş ses yalnızca orada duyulur, telsizden değil), **Miscela** (Karışım, %70) ve **Riserva audio** (Ses tamponu, 30 ms): bölüm 9.
 
 **Schermo** (Ekran): eski ekran sürücüleriyle siyah pencere, titreme veya donmalar için **Disegno software** (Yazılımla çizim); bir sonraki açılıştan itibaren geçerlidir.
 
@@ -1133,8 +1225,8 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | File (Dosya) | Yeni yarışma, Log aç, Log klasörünü aç; **Esporta** (Dışa aktar: Cabrillo, ADIF, EDI, CSV, QSL etiketleri, özet); **Importa** (İçe aktar: Cabrillo veya ADIF logu, N1MM tanımı, N1MM makroları); Tüm logu Club Log'a gönder; EDI loglarını gönderime hazırla; Kural denetimi; Çıkış (Alt+E) |
 | Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Maiusc+Z); Seçili veya son QSO'yu değiştir (Ctrl+Maiusc+S); Seçili QSO'yu sil (Canc); Devam eden QSO için not (Alt+N) |
 | Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
-| Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar; Enter: ESM ↔ CT/QARTest tarzı; **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle); Sesli mesaj klasörünü aç (`voce`) |
-| Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemelerini denetle, Otomatik denetim evet/hayır; tanılama dosyası; Bilgi ve teşekkürler |
+| Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar (`voce` klasörü düğmesiyle); **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle) |
+| Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemeleri (Şimdi denetle, Şimdi kur, otomatik denetim, kapanışta kurulum, deneme sürümleri); tanılama dosyası; Bilgi ve teşekkürler |
 
 ## 16. Kısayol tuşları
 
@@ -1157,6 +1249,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Ctrl+A | bandmap / cluster'ı gösterir veya gizler |
 | Ctrl+O | etkinlik saatleri ve molalar (bölüm 5) |
 | Ctrl+B / Ctrl+Shift+B | rotoru istasyona çevirir / rotoru durdurur |
+| Ctrl+Shift+N | SSB'de gürültü azaltma (RNNoise) açık / kapalı; yalnızca bilgisayara bağlı kulaklıktan duyulur (bölüm 9) |
 | Alt+F3 | alandaki çağrı işareti (veya son QSO) için cluster'a spot |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: kendi çağrı işaretiniz mevcut frekansta (kuralların buna izin verdiğini kontrol edin) |
 | Alt+T | cluster'a komut |
@@ -1169,6 +1262,8 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | logdaki son değişikliği geri alır |
 | Ctrl+Z | QTC modu (yalnızca QTC'li yarışmalarda) |
+| Alt+Q | WAE'nin QTC penceresi: alım ya da Avrupa dışından seri gönderimi |
+| Shift+Alt+Q | CW veya RTTY'de «QTC?» sorar |
 | Ctrl+K, Alt+K | CW'de CW klavyesi; RTTY'de serbest metin paneli |
 | Ctrl+↑ / Ctrl+↓ | tekrar olmayan önceki / sonraki spot (S&P'ye geçer) |
 | PgUp / PgDn | CW hızı ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası 
 | Ağ üzerinden Icom | wfview'den aktarım (GPL-3), o da kappanhang'a dayanır (HA2NON, ES1AKOS, W6EL) |
 | Italab | IC8TEM'in PC Controller 1K'sinden |
 | Ses | miniaudio |
+| SSB'de gürültü azaltma | Jean-Marc Valin, Xiph.Org ve Mozilla'nın RNNoise 0.1.1'i (BSD-3-Clause, `RNNOISE-BSD.txt` dosyası) |
 | Ülkeler | AD1C'nin cty.dat'ı (country-files.com) |
 | CQ ve ITU zonları | HB9HIL/hamradio-zones-geojson (MIT) |
 | Arayüz | Avalonia (MIT); Inter ve Roboto Mono yazı tipleri (SIL Open Font License) |

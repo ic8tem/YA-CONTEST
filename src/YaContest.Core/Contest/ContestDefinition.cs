@@ -115,6 +115,11 @@ public sealed class StationType
     public string? Regex { get; set; }
     /// <summary>Suffissi del nominativo (es. "/MM").</summary>
     public List<string> CallSuffixes { get; set; } = new();
+    /// <summary>Stazione senza paese (CQ WW: marittime mobili «/MM» valgono solo come moltiplicatore di zona). Vale con
+    /// <see cref="CallSuffixes"/>: nessun paese né moltiplicatore di paese, nessun continente da cty.dat; la zona viene solo
+    /// dallo scambio ricevuto e il continente (per i punti) dalla zona CQ quando questa sta in un solo continente,
+    /// altrimenti la stazione vale come altro continente.</summary>
+    public bool NoCountry { get; set; }
     /// <summary>Solo per la MIA stazione: vale se la potenza impostata è &gt; PowerMinW e ≤ PowerMaxW
     /// (classi di potenza AGCW: QRP-Contest VLP/QRP/MP/QRO, Handtastenparty A/B/C, QRP/QRP-Party A/B).</summary>
     public double? PowerMinW { get; set; }

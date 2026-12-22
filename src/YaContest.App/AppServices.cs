@@ -381,6 +381,8 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>Il nominativo è nei database (MASTER.SCP/Master.dta); null se non ce n'è uno caricato o il contest li vieta.</summary>
+    public bool ScpAvailable => !NoDb && _scp.Count > 0;
+
     public bool? KnowsCall(string call)
     {
         if (NoDb || _scp.Count == 0) return null;
@@ -2508,6 +2510,7 @@ public sealed partial class AppServices : IDisposable
         foreach (var (k, v) in r.MultsById) sb.AppendLine($"  {k}: {v}");
         if (r.OdxKm > 0) sb.AppendLine($"ODX {r.OdxCall} {r.OdxKm} km");
         sb.AppendLine($"Punteggio dichiarato: {r.Score:N0}   ({r.Formula})");
+        if (s.OverlayScore(RulesCategory(s)) is { } ov) sb.AppendLine(ov.Text());
         sb.AppendLine();
         sb.AppendLine($"Creato con YA-CONTEST {Version} — {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC");
         return sb.ToString();

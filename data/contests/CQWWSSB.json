@@ -725,8 +725,9 @@
   "MM": {
    "callSuffixes": [
     "/MM"
-   ]
+   ],
+   "noCountry": true
   }
  },
- "notes": " Le stazioni /MM (marittime mobili) non hanno DXCC: valgono solo come moltiplicatore di zona, mai come paese (applicato dal programma)."
+ "notes": " Le stazioni /MM (marittime mobili) non hanno DXCC: valgono solo come moltiplicatore di zona, mai come paese (applicato dal programma: zona solo dallo scambio ricevuto, punti dal continente della zona)."
 }

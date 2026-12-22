@@ -104,6 +104,13 @@ public sealed class ScoringEngine
 
     public IReadOnlyList<string> MyTypes => _myTypes;
 
+    /// <summary>cty.dat usato dal motore (null se non caricato).</summary>
+    public CtyDat? Cty => _cty;
+
+    /// <summary>Un motore uguale e indipendente (stessa definizione, copia della stazione, stesso cty.dat): per calcoli a parte,
+    /// come il punteggio di un overlay, senza toccare lo stato del calcolo incrementale di questo.</summary>
+    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty);
+
     List<string> TypesOf(string call, string country, string continent, IList<ExchangeField>? fields, string[] rcvd)
     {
         var res = new List<string>();
@@ -127,9 +134,28 @@ public sealed class ScoringEngine
 
     sealed record Ctx(Qso Q, List<string> His, CtyMatch? Cty, IList<ExchangeField> Fields);
 
+    /// <summary>Il nominativo è di un tipo di stazione senza paese (CQ WW: «/MM»): vale solo per la zona ricevuta.</summary>
+    public bool IsZoneOnly(string call) =>
+        !string.IsNullOrEmpty(call) && Def.StationTypes.Values.Any(t => t.NoCountry && t.CallSuffixes.Any(s => call.Trim().EndsWith(s, StringComparison.OrdinalIgnoreCase)));
+
+    /// <summary>Continente di una zona CQ che sta tutta in un continente (mare compreso); "" per le zone a cavallo di due
+    /// continenti (20 Mediterraneo orientale e Mar Nero, 28 Indonesia e Malesia, 40 Artico) o sconosciute.</summary>
+    public static string CqZoneContinent(int zone) => zone switch
+    {
+        >= 1 and <= 8 => "NA",
+        >= 9 and <= 13 => "SA",
+        >= 14 and <= 16 => "EU",
+        >= 17 and <= 19 or >= 21 and <= 26 => "AS",
+        27 or >= 29 and <= 32 => "OC",
+        >= 33 and <= 39 => "AF",
+        _ => "",
+    };
+
     Ctx Prepare(Qso q)
     {
-        var m = _cty?.Lookup(q.Call);
+        bool zoneOnly = IsZoneOnly(q.Call);
+        // stazione senza paese (/MM nel CQ WW): né paese né zona da cty.dat, che darebbero quelli del nominativo di casa
+        var m = zoneOnly ? null : _cty?.Lookup(q.Call);
         q.Country = m?.Entity.MainPrefix ?? "";
         q.Continent = m?.Continent ?? "";
         q.CqZone = m?.CqZone ?? 0;
@@ -145,6 +171,7 @@ public sealed class ScoringEngine
             if (fields[i].Kind == "cqzone" && int.TryParse(q.RcvdExch[i], out var z)) q.CqZone = z;
             if (fields[i].Kind == "ituzone" && int.TryParse(q.RcvdExch[i], out var z2)) q.ItuZone = z2;
         }
+        if (zoneOnly) q.Continent = CqZoneContinent(q.CqZone);   // punti dal luogo: il continente della zona ricevuta
         return new Ctx(q, his, m, fields);
     }
 
@@ -877,16 +904,40 @@ public sealed class ScoringEngine
             .Select(t => (t.Rule.Id, t.Rule.Label.Length > 0 ? t.Rule.Label : t.Rule.Id, t.Value)).ToList();
     }
 
-    public string SentExchange(int serial, Mode mode)
+    public string SentExchange(int serial, Mode mode) => string.Join(" ", SentExchangeParts(serial, mode).Select(p => p.Text));
+
+    /// <summary>
+    /// Scambio da inviare in CW, come lo batte il keyer: l'RST 599 diventa sempre 5NN; il progressivo (e solo lui) perde gli
+    /// zeri iniziali se <paramref name="leadingZeros"/> è falso e prende i numeri tagliati scelti (<paramref name="cutSerial"/>:
+    /// "" nessuno, "T" 0 → T, "TN" anche 9 → N). Zone, locatori e gli altri campi restano in cifre: nel CQ WW «5NN 15».
+    /// </summary>
+    public string SentExchangeCw(int serial, string cutSerial = "", bool leadingZeros = true) =>
+        string.Join(" ", SentExchangeParts(serial, Mode.CW).Select(p => p.Kind switch
+        {
+            "rst" => p.Text == "599" ? "5NN" : p.Text,
+            "serial" => CutSerial(leadingZeros ? p.Text : serial.ToString(), cutSerial),
+            _ => p.Text,
+        }));
+
+    /// <summary>Numeri tagliati nel progressivo CW: "T" = 0 → T, "TN" = 0 → T e 9 → N, altro = cifre.</summary>
+    public static string CutSerial(string s, string cut) => cut switch
+    {
+        "T" => s.Replace('0', 'T'),
+        "TN" => s.Replace('0', 'T').Replace('9', 'N'),
+        _ => s,
+    };
+
+    /// <summary>Le parti dello scambio da inviare, ciascuna col suo tipo (rst, serial, cqzone, locator…), vuote escluse.</summary>
+    public List<(string Kind, string Text)> SentExchangeParts(int serial, Mode mode)
     {
         var my = _myTypes.Count > 0 ? _myTypes : new List<string> { "*" };
         List<string>? spec = null;
         foreach (var t in my) if (Def.Sent.TryGetValue(t, out var l)) { spec = l; break; }
         spec ??= Def.SentFor("*");
-        var parts = new List<string>();
+        var parts = new List<(string Kind, string Text)>();
         foreach (var s in spec)
         {
-            parts.Add(s switch
+            parts.Add((s, s switch
             {
                 "rst" => mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599",
                 "serial" => serial.ToString("000"),
@@ -912,9 +963,9 @@ public sealed class ScoringEngine
                 "continent" => Me.Continent.ToUpperInvariant() + (Me.MemberNr is "M" or "Q" or "Y" or "C" ? Me.MemberNr : ""),
                 _ when s.StartsWith("text:") => s[5..],
                 _ => "",
-            });
+            }));
         }
-        return string.Join(" ", parts.Where(p => p.Length > 0));
+        return parts.Where(p => p.Text.Length > 0).ToList();
     }
 
     /// <summary>Potenza con la W al posto della virgola (RSGB Low Power: "1W5", "10W"; oltre 10 W "QRO").</summary>
@@ -958,7 +1009,7 @@ public sealed class ScoringEngine
 
     public IList<ExchangeField> FieldsFor(string call, string[]? rcvd = null)
     {
-        var m = _cty?.Lookup(call);
+        var m = IsZoneOnly(call) ? null : _cty?.Lookup(call);
         var types = TypesOf(call, m?.Entity.MainPrefix ?? "", m?.Continent ?? "", null, rcvd ?? Array.Empty<string>());
         var f = Def.RcvdFor(types);
         types = TypesOf(call, m?.Entity.MainPrefix ?? "", m?.Continent ?? "", f, rcvd ?? Array.Empty<string>());

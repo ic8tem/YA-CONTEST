@@ -35,6 +35,8 @@ dell'organizzatore.
 | `segments[]` | `forbidden: true` = tratto vietato; `forbidden: false` = per quel modo il contest si fa solo qui (fuori = avviso); `when` facoltativo = a chi vale (es. solo Regione 1: `{"my": "R1"}` con il tipo `R1` in `stationTypes`, per esempio `{"continents": ["EU", "AF"]}`) | avviso ⚠ sotto il nominativo; conteggio nella verifica |
 | `submission` | `method` (web, email, robot, other), `address`, `deadlineDays` dalla fine, `format` (cabrillo, edi, adif), `notes` | nella verifica |
 | `checks` | `serialIncreasing`: i progressivi ricevuti da una stazione devono crescere | conteggio nella verifica |
+| categorie overlay | `overlay` (CLASSIC…) con `maxOperatingHours` e `minOffTimeMinutes`: se l'operatore dichiara l'overlay nella categoria, il programma calcola anche il punteggio delle sole prime ore di attività | riga sotto il punteggio, riepilogo, verifica |
+| `stationTypes.<tipo>.noCountry` | con `callSuffixes` (es. `["/MM"]`): stazione senza paese (CQ WW: /MM solo zona); zona solo dallo scambio, punti dal continente della zona CQ (zone 20, 28, 40 e zona mancante = altro continente) | punteggio, nessun avviso |
 
 Regole per chi compila:
 

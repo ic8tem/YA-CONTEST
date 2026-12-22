@@ -266,33 +266,22 @@ public sealed partial class MainWindow
     /// (non esiste, è di un altro paese, per quel nominativo ne risulta un altro) e il moltiplicatore che manca nell'altro modo
     /// ("IOTA EU-005 lavorata in CW su 20 m, manca in SSB").
     /// </summary>
-    // paesi con più zone CQ/ITU: cty.dat dà solo quella di serie, quindi il confronto vale solo con la call history
-    static readonly HashSet<string> MultiZone = new(StringComparer.OrdinalIgnoreCase) { "K", "VE", "UA9", "VK", "BY", "PY", "LU", "CE", "JA", "ZL", "UN", "XE", "OA", "YB", "VU" };
-
     /// <summary>
     /// Zona CQ/ITU scritta diversa da quella attesa (cty.dat, o call history nei paesi con più zone): solo un avviso,
-    /// la zona scritta resta valida (la stazione può essersi spostata).
+    /// la zona scritta resta valida (la stazione può essersi spostata). Le stazioni senza paese (/MM nel CQ WW) dichiarano
+    /// la zona dove si trovano: nessun avviso.
     /// </summary>
     List<string> ZoneWarnings(string call, IList<YaContest.Core.Contest.ExchangeField> fields, string[] vals)
     {
         var res = new List<string>();
-        var m = _cty?.Lookup(call);
-        var h = Services?.HistoryFor(call);
-        string? Hist(params string[] keys)
-        {
-            if (h == null) return null;
-            foreach (var k in keys) foreach (var kv in h) if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out _)) return kv.Value;
-            return null;
-        }
+        if (_session?.Engine.IsZoneOnly(call) == true) return res;
+        IReadOnlyDictionary<string, string>? h = null; bool hDone = false;
         for (int i = 0; i < fields.Count && i < vals.Length; i++)
         {
             bool cq = fields[i].Kind == "cqzone", itu = fields[i].Kind == "ituzone";
             if (!cq && !itu || !int.TryParse(vals[i], out var got)) continue;
-            var hv = cq ? Hist("CQZone", "CQZ", "Zone", "CQ") : Hist("ITUZone", "ITUZ", "ITU");
-            int? exp = hv != null ? int.Parse(hv) : null;
-            string from = "call history";
-            if (exp == null && m != null && !MultiZone.Contains(m.Entity.MainPrefix)) { exp = cq ? m.CqZone : m.ItuZone; from = "cty.dat"; }
-            if (exp is int e && e > 0 && e != got)
+            if (!hDone) { h = Services?.HistoryFor(call); hDone = true; }
+            if (YaContest.Core.Contest.RiskyQsos.ExpectedZone(call, cq, _cty, h, out var from) is int e && e != got)
                 res.Add($"zona {(cq ? "CQ" : "ITU")} {got}: attesa {e} ({from}) — accettata come scritta");
         }
         return res;
@@ -344,6 +333,12 @@ public sealed partial class MainWindow
     void PrefillZones(string call)
     {
         if (_session == null || _cty == null || call.Length < 3) return;
+        if (_session.Engine.IsZoneOnly(call))
+        {
+            // /MM nel CQ WW: la zona è quella dove si trova la nave, la dice lui; si toglie quella messa da qui per il nominativo di casa
+            foreach (var (tb, v) in _autoZone.ToList()) if ((tb.Text ?? "") == v) { tb.Text = ""; _autoZone.Remove(tb); }
+            return;
+        }
         CtyMatch? m;
         try { m = _cty.Lookup(call); } catch { return; }
         if (m == null) return;
@@ -362,19 +357,8 @@ public sealed partial class MainWindow
     }
 
     // ------------------------------------------------------------------ numeri tagliati in CW
-    /// <summary>In CW: 599 → 5NN e, secondo le impostazioni, nel progressivo 0 → T e 9 → N.</summary>
-    string CutNumbers(string exch, int serial)
-    {
-        var nr3 = serial.ToString("000"); var nr = serial.ToString();
-        return string.Join(" ", exch.Split(' ').Select(t => t == "599" ? "5NN" : t == nr3 || t == nr ? CutSerial(t) : t));
-    }
-
-    string CutSerial(string s) => _s.CwCutNumbers switch
-    {
-        "T" => s.Replace('0', 'T'),
-        "TN" => s.Replace('0', 'T').Replace('9', 'N'),
-        _ => s,
-    };
+    /// <summary>Progressivo con i numeri tagliati scelti nelle impostazioni (0 → T, 9 → N).</summary>
+    string CutSerial(string s) => ScoringEngine.CutSerial(s, _s.CwCutNumbers);
 
     // ------------------------------------------------------------------ Run / S&P e messaggi
     /// <summary>Passa a Run o S&amp;P (un clic su uno spot porta in S&amp;P, come N1MM).</summary>

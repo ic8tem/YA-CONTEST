@@ -144,18 +144,24 @@ public sealed class ScorePanel : UserControl
     readonly TextBlock _total = Ui.Text("", 26, true, "YaMult", true);
     readonly TextBlock _formula = Ui.Text("", 11, false, "YaMuted");
     readonly TextBlock _rate = Ui.Text("", 12, false, "YaMuted");
+    /// <summary>Punteggio dell'overlay Classic (solo se dichiarato nella categoria).</summary>
+    readonly TextBlock _overlay = Ui.Text("", 12, false, "YaText");
 
     public ScorePanel()
     {
         var sp = new StackPanel { Margin = new Thickness(10), Spacing = 8 };
         sp.Children.Add(_table);
         sp.Children.Add(Ui.Text("Punteggio", 11, false, "YaMuted"));
-        sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_rate);
+        sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_overlay); sp.Children.Add(_rate);
+        _overlay.TextWrapping = Avalonia.Media.TextWrapping.Wrap; _overlay.IsVisible = false;
         Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp }, manualChapter: 3);
     }
 
-    public void Update(ContestSession s, int rate10, int rate100)
+    public void Update(ContestSession s, int rate10, int rate100, string rulesCategory = "")
     {
+        var ov = rulesCategory.Length > 0 ? s.OverlayScore(rulesCategory) : null;
+        _overlay.IsVisible = ov != null;
+        _overlay.Text = ov?.Text() ?? "";
         var r = s.Score;
         var multIds = s.Def.Mults.Select(m => m.Id).Distinct().ToList();
         // dai 50 MHz in su: media dei punti per QSO e media reale dei km (solo distanza, senza moltiplicatori né bonus)

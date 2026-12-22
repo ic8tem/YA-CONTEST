@@ -176,6 +176,12 @@ public static class RulesChecker
             if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
         }
 
+        if (r.Checks?.MixedExchange == true)
+        {
+            var mix = valid.Where(q => engine.MixedExchangeWarning(q) != null).ToList();
+            if (mix.Count > 0) msgs.Add($"{mix.Count} QSO con lo scambio dell'altro tipo (DX con una sigla al posto del progressivo, W/VE/XE con un numero al posto dello stato), accettati come scritti (es. {string.Join(", ", mix.Take(5).Select(q => q.Call + " " + string.Join(" ", q.RcvdExch)))}).");
+        }
+
         // invio del log
         if (r.Submission is { } sub)
         {

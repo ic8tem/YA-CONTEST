@@ -359,7 +359,7 @@ public static class OperatingTimeCalc
         if (rep.QsosOutsideContest > 0)
             rep.Warnings.Add($"{rep.QsosOutsideContest} QSO fuori dall'orario del contest ({rep.StartUtc:dd/MM HH:mm}–{rep.EndUtc:dd/MM HH:mm} UTC): controlla l'inizio del contest o l'orologio.");
         if (rep.RemainingMinutes is int rem && rem < 0)
-            rep.Warnings.Add($"Superate le ore di attività ammesse di {TimeReport.Hm(-rem)}: dalle {rep.LimitReachedAtUtc:HH:mm} UTC ({rep.QsosAfterLimit} QSO) i QSO rischiano di non contare (molti regolamenti contano solo le prime {lim.MaxOperatingHours:0.#} ore).");
+            rep.Warnings.Add($"Superate le ore di attività ammesse di {TimeReport.Hm(-rem)}: dalle {rep.LimitReachedAtUtc:HH:mm} UTC ({rep.QsosAfterLimit} QSO) i QSO rischiano di non contare (molti regolamenti contano solo le prime {lim.MaxOperatingHours:0.#} ore). Restano nel log e nel punteggio: decide il log checker.");
         else if (rep.Exhausted)
             rep.Warnings.Add($"Ore di attività esaurite alle {rep.LimitReachedAtUtc:HH:mm} UTC: un altro QSO supera il limite.");
         var notCounted = rep.OffPeriods.Where(p => p.Kind == "pausa" && !p.Counted).ToList();

@@ -347,4 +347,10 @@ public sealed class ExchangeChecks
     public bool SerialIncreasing { get; set; }
     /// <summary>La zona ricevuta deve essere quella del nominativo secondo cty.dat (avviso, non errore: le eccezioni esistono).</summary>
     public bool ZoneMatchesCall { get; set; }
+    /// <summary>
+    /// Scambio misto (ARRL 10 m: W/VE/XE mandano stato o provincia, i DX un progressivo). Se arriva l'altro tipo (un DX che
+    /// manda una sigla, un W/VE/XE che manda un numero) il QSO si accetta come scritto con un avviso che non blocca;
+    /// un numero al posto dello stato non dà moltiplicatore (regex del moltiplicatore).
+    /// </summary>
+    public bool MixedExchange { get; set; }
 }

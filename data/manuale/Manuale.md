@@ -412,7 +412,7 @@ Molti regolamenti limitano le ore di attività del singolo operatore: CQ WPX 36 
 - l'elenco dei tratti senza QSO, con quelli che valgono come pausa e quelli che no;
 - i consigli: a che ora finiscono le ore se operi senza fermarti, quante pause restano, le ore del giorno con meno QSO finora (le migliori per fermarsi).
 
-**Come si contano.** Come fanno i log checker, ogni minuto con almeno un QSO (o un QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo: per una pausa di 60 minuti, da un QSO alle 12:00 il successivo alle 13:01 o dopo (12:00 → 13:00 lascia solo 59 minuti liberi). Il tempo prima del primo QSO e dopo l'ultimo è pausa; nello Stew Perry anche quei minuti contano come attività se il buco è più corto di 30 minuti. Nell'ARRL RTTY Roundup valgono solo le due pause più lunghe. Se superi il limite, il programma dice da che ora e quanti QSO rischiano di non contare (molti regolamenti contano solo le prime ore).
+**Come si contano.** Come fanno i log checker, ogni minuto con almeno un QSO (o un QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo: per una pausa di 60 minuti, da un QSO alle 12:00 il successivo alle 13:01 o dopo (12:00 → 13:00 lascia solo 59 minuti liberi). Il tempo prima del primo QSO e dopo l'ultimo è pausa; nello Stew Perry anche quei minuti contano come attività se il buco è più corto di 30 minuti. Nell'ARRL RTTY Roundup valgono solo le due pause più lunghe. Se superi il limite, il programma dice da che ora e quanti QSO rischiano di non contare (molti regolamenti contano solo le prime ore). È solo un avviso: puoi continuare a registrare e i QSO in più restano nel log e nel punteggio (anche nello Sweepstakes, 24 ore su 30): decide il log checker.
 
 **Punteggio Classic.** Se nella categoria c'è l'overlay CLASSIC (CQ WW, CQ WPX), sotto il punteggio compare «Classic (prime 24 h di attività)» con il punteggio delle sole prime 24 ore di attività, contate come sopra con pause di almeno 60 minuti: il regolamento dice che, se il log ne ha di più, contano solo le prime 24. Se le hai superate, la riga dice da che ora i QSO non contano per il Classic; il punteggio normale resta quello di tutto il log. La stessa riga è nel riepilogo e nella verifica del regolamento.
 
@@ -429,6 +429,8 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 - nominativo che non è in MASTER.SCP (per /P, /MM e simili vale anche il nominativo di casa): «unico, non in MASTER.SCP» se lo hai lavorato una volta sola, altrimenti quante volte;
 - senza MASTER.SCP caricato, tutti i nominativi unici;
 - zona CQ o ITU diversa da quella attesa: dalla call history, o da cty.dat nei paesi con una zona sola (per USA, Canada, Russia asiatica, Australia, Brasile e gli altri paesi con più zone solo dalla call history). Le /MM del CQ WW non si confrontano.
+
+**ARRL 10 m, scambio misto.** W/VE e XE (anche KH6 e KL7) mandano stato o provincia, i DX un progressivo. Se un DX manda una sigla o un W/VE/XE manda un numero, il QSO si registra come scritto, con un avviso sotto i campi («… — accettato come scritto») che non blocca; la verifica del regolamento dice quanti sono. Il QSO vale i suoi punti; un numero al posto dello stato non dà il moltiplicatore, mentre per un DX il moltiplicatore viene comunque dal nominativo.
 
 **Doppio clic** su una riga apre **Modifica QSO**; dopo OK l'elenco si aggiorna. I nominativi giusti restano come sono: l'elenco serve a ricontrollarli, non toglie nulla.
 
@@ -469,7 +471,7 @@ I tasti F1–F12 (o i pulsanti a destra della riga di inserimento) mandano la ma
 | `<` e `>` (solo CW) | velocità +2 o −2 WPM da quel punto; a fine messaggio torna quella di prima |
 | `{CR}` (solo RTTY) | a capo in quel punto |
 
-In CW 599 diventa sempre 5NN; nel progressivo gli zeri e i nove si tagliano secondo **Numeri tagliati in CW** (capitolo 15). Le zone e gli altri campi restano sempre in cifre: nel CQ WW si manda «5NN 15», anche quando il progressivo del QSO è lo stesso numero della zona.
+In CW 599 diventa sempre 5NN; nel progressivo gli zeri e i nove si tagliano secondo **Numeri tagliati in CW** (capitolo 15). Le zone e gli altri campi restano sempre in cifre: nel CQ WW si manda «5NN 15», anche quando il progressivo del QSO è lo stesso numero della zona. Nell'ARRL DX da fuori W/VE la potenza si manda esattamente come la scrivi in *Potenza (W)* dei dati della stazione («5NN 100», «5NN 1000»): niente 1K o KW automatici e niente numeri tagliati; se preferisci «KW» o «1TT» scrivili nelle macro.
 
 ### A capo automatico in RTTY
 

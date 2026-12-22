@@ -85,7 +85,8 @@
    "label": "Stato",
    "when": {
     "his": "W/VE/XE"
-   }
+   },
+   "regex": "^[A-Z]{2,4}$"
   },
   {
    "id": "dxcc",
@@ -377,7 +378,9 @@
    "notes": "Entro 7 giorni dalla fine (23:59 UTC). Log cartaceo: ARRL, 225 Main St, Newington CT 06111, USA."
   },
   "checks": {
-   "serialIncreasing": true
+   "serialIncreasing": true,
+   "mixedExchange": true
   }
- }
+ },
+ "notes": "Scambio misto: W/VE/XE (anche KH6 e KL7) mandano stato o provincia, i DX un progressivo. Se arriva l'altro tipo il QSO si accetta come scritto con un avviso (scelta dell'utente); un numero al posto dello stato vale i punti ma non il moltiplicatore."
 }

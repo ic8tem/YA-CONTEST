@@ -4,7 +4,7 @@
  "cabrillo": "SPDX-RTTY",
  "sponsor": "PK RVG / PZK",
  "rulesUrl": "https://pkrvg.org/strona,spdxrttyen.html",
- "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: SPDX-RTTY da contestlogchecker.com)",
+ "rulesVersion": "2026 (25–26 aprile 2026) · ricontrollato sul regolamento ufficiale EN e PL il 2026-12-22: il regolamento 2027 non è ancora uscito; elenco dei powiat dal PDF ufficiale (380 sigle) (nome Cabrillo non indicato dal regolamento: SPDX-RTTY da contestlogchecker.com)",
  "when": "quarto weekend completo di aprile, 12:00 sab – 12:00 dom UTC",
  "modes": [
   "RTTY"
@@ -52,7 +52,9 @@
    {
     "id": "pov",
     "kind": "province",
-    "label": "Powiat"
+    "label": "Powiat",
+    "list": "sp_powiaty",
+    "listWarnOnly": true
    }
   ],
   "*": [
@@ -118,15 +120,15 @@
   }
  ],
  "score": "pointsTimesMultsTimesContinents",
- "notes": "SP (prefissi 3Z, HF, SN, SO, SP, SQ) passano RST + sigla del powiat; gli altri RST + numero progressivo. Punti: stesso paese 2, stesso continente 5, altro continente 10; QSO con UA ed EW (Russia, Kaliningrad, Russia asiatica, Bielorussia) 0 punti e niente moltiplicatori. Moltiplicatori: paesi DXCC (SP compresa) e powiat per banda; punteggio = punti × (paesi + powiat) × continenti lavorati (max 6). L'elenco ufficiale dei powiat (pliki/POWIATY_OZNAKOWANIE.pdf) non è scaricabile: nessun controllo delle sigle.",
+ "notes": "SP (prefissi 3Z, HF, SN, SO, SP, SQ) passano RST + sigla di due lettere del powiat (distretto, es. 599 BY; non la lettera del voivodato dello SP DX Contest); gli altri RST + numero progressivo. Punti: stesso paese 2, stesso continente 5, altro continente 10; QSO con UA ed EW (Russia europea, Kaliningrad, Russia asiatica, Bielorussia) 0 punti, niente moltiplicatore DXCC e nemmeno il continente («Łączności z UA i EW nie liczą się»). Moltiplicatori: paesi DXCC (SP compresa, senza UA ed EW) e powiat per banda (max 380 per banda); punteggio = punti × (paesi + powiat) × continenti lavorati (max 6). Elenco dei powiat: data/lists/sp_powiaty.csv dal PDF ufficiale POWIATY_OZNAKOWANIE.pdf; una sigla fuori elenco si accetta come scritta con un avviso (e compare nella Verifica del regolamento).",
  "rules": {
-  "source": "Rules of the SPDX RTTY Contest 2026 (25–26 aprile 2026), https://pkrvg.org/strona,spdxrttyen.html, verificato il 2026-12-20",
+  "source": "Rules of the SPDX RTTY Contest 2026 (25–26 aprile 2026), https://pkrvg.org/strona,spdxrttyen.html e testo polacco https://pkrvg.org/strona,spdxrtty.html, ricontrollati il 2026-12-22 (punto 5 «Polish station transmits: RST & two letters denoting the poviats», punto 6 «QSO with UA or EW - 0 points», punto 7 «Each DXCC country Without UA and EW»; PL: «Łączności z UA i EW nie licza się»)",
   "forbidden": [
    {
     "when": {
      "his": "UA/EW"
     },
-    "reason": "SPDX RTTY: i QSO con UA ed EW valgono 0 punti e non danno moltiplicatori"
+    "reason": "non vale nel SP DX RTTY: QSO con UA ed EW 0 punti, niente moltiplicatore"
    }
   ],
   "timing": {

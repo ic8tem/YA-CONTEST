@@ -58,7 +58,7 @@ public static class RiskyQsos
     /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
     /// </summary>
     public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
-        Func<string, IReadOnlyDictionary<string, string>?>? history = null)
+        Func<string, IReadOnlyDictionary<string, string>?>? history = null, Func<string, string, bool>? inList = null)
     {
         var res = new List<RiskyQso>();
         var valid = log.Where(q => !q.IsDupe && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
@@ -93,6 +93,14 @@ public static class RiskyQsos
                     if (ExpectedZone(call, cq, engine.Cty, h, out var from) is int exp && exp != got)
                         reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
                 }
+            }
+            // valori fuori elenco accettati come scritti (ListWarnOnly: powiat dello SP DX RTTY)
+            if (inList != null)
+            {
+                var fl = engine.FieldsFor(call, q.RcvdExch);
+                for (int i = 0; i < fl.Count && i < q.RcvdExch.Length; i++)
+                    if (fl[i].ListWarnOnly && fl[i].List is { } ln && q.RcvdExch[i] is { Length: > 0 } v && !inList(ln, v))
+                        reasons.Add($"{(fl[i].Label.Length > 0 ? fl[i].Label : fl[i].Id)} «{v}» non è nell'elenco (accettato come scritto)");
             }
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }

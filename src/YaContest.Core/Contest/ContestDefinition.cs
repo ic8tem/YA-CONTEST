@@ -139,6 +139,9 @@ public sealed class ExchangeField
     public string Kind { get; set; } = "text";
     /// <summary>Nome di un elenco di valori ammessi (es. "it_prov", "asc", "arrl_sections").</summary>
     public string? List { get; set; }
+    /// <summary>Valore fuori dall'elenco: si accetta come scritto con un avviso (riga dei campi e Verifica del regolamento)
+    /// invece di bloccare la registrazione (SP DX RTTY: sigle dei powiat).</summary>
+    public bool ListWarnOnly { get; set; }
     public bool Optional { get; set; }
 }
 

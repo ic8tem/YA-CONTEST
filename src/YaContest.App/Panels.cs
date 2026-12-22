@@ -317,7 +317,7 @@ public sealed class DigitalPanel : UserControl
         _afc.IsCheckedChanged += (_, _) => { w.Settings.RttyAfc = _afc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         _atc.IsCheckedChanged += (_, _) => { w.Settings.RttyAtc = _atc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         var dp = new DockPanel();
-        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio", 10, false, "YaMuted");
+        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap;
         DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
         // cascata orizzontale del CW (da CWKey): sopra il testo, solo in CW
@@ -560,9 +560,13 @@ public sealed class DigitalPanel : UserControl
         // con una selezione usa quella, altrimenti la parola sotto il cursore
         var sel = _text.SelectedText;
         string word;
+        string? line = null;
         if (!string.IsNullOrWhiteSpace(sel)) word = sel.Trim();
         else if (WordAt(e) is { } span)
         {
+            var all = _buf.ToString();
+            int ls = span.a > 0 ? all.LastIndexOf('\n', span.a - 1) + 1 : 0, le = all.IndexOf('\n', span.a);
+            line = all[ls..(le < 0 ? all.Length : le)];
             word = _buf.ToString(span.a, span.b - span.a);
             // «CQCQW3RJ» con W3RJ riconosciuto: va nel campo W3RJ
             if (!e.KeyModifiers.HasFlag(KeyModifiers.Shift) && _marked.LastOrDefault(c => word.ToUpperInvariant().EndsWith(c, StringComparison.Ordinal)) is { } mc) word = mc;
@@ -574,7 +578,10 @@ public sealed class DigitalPanel : UserControl
         // in lettere: senza cifre non è un nominativo); nel campo numerico vengono convertite (TOO → 599, QPQ → 101)
         bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit)
                     || Locator.IsValid(word) && word.Length >= 4 && !word.Any(char.IsDigit) == false && word.Length == 6
-                    || Ita2Shift.LooksLikeLostFigures(word) && !word.Any(char.IsDigit);
+                    || Ita2Shift.LooksLikeLostFigures(word) && !word.Any(char.IsDigit)
+                    || _w.HasCall && !word.Any(char.IsDigit) && !YaContest.Core.Contest.ExchangeLineParser.IsNoise(word);   // «KR», «MA»: una sigla, non un nominativo
+        // allo scambio con un clic sulla riga: tutti i campi in una volta («599 123 123» → 599, 123)
+        if (exch && line != null && _w.PutExchangeLine(line)) return;
         _w.PutText(word, exch);
     }
 }

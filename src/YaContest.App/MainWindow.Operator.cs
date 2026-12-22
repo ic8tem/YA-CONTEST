@@ -136,7 +136,7 @@ public sealed partial class MainWindow
                 "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
                 _ => null,
             };
-            if (err == null && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
+            if (err == null && !string.IsNullOrEmpty(f.List) && !f.ListWarnOnly && !Lists.IsValid(f.List, v))
                 err = $"{label}: «{v}» non è nell'elenco ammesso ({f.List})";
             if (err != null) return (i, err);
         }
@@ -287,6 +287,19 @@ public sealed partial class MainWindow
         return res;
     }
 
+    /// <summary>
+    /// Valori fuori dall'elenco nei campi che li accettano lo stesso (ListWarnOnly, es. i powiat dello SP DX RTTY):
+    /// solo un avviso, il valore resta come scritto.
+    /// </summary>
+    List<string> ListWarnings(IList<YaContest.Core.Contest.ExchangeField> fields, string[] vals)
+    {
+        var res = new List<string>();
+        for (int i = 0; i < fields.Count && i < vals.Length; i++)
+            if (fields[i].ListWarnOnly && fields[i].List is { } ln && vals[i].Length > 0 && Lists.Has(ln) && !Lists.IsValid(ln, vals[i]))
+                res.Add($"{(fields[i].Label.Length > 0 ? fields[i].Label : fields[i].Id)} «{vals[i]}» non è nell'elenco — accettato come scritto");
+        return res;
+    }
+
     void UpdateIotaInfo(string call)
     {
         if (_session == null || Services == null || call.Length < 3) return;
@@ -305,6 +318,9 @@ public sealed partial class MainWindow
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
             warn.AddRange(ZoneWarnings(call, fields, vals));
+            warn.AddRange(ListWarnings(fields, vals));
+            // clic su una riga RTTY con ripetizioni discordanti: l'avviso resta finché i campi sono quelli letti
+            if (_uncertain.Msg.Length > 0 && _uncertain.Sig == string.Join("|", _exch.Select(t => t.Text ?? ""))) warn.Add(_uncertain.Msg);
             List<OtherModeMult> om;
             lock (_session.Log) om = _session.Engine.OtherModeMults(Candidate(), _session.Log);
             warn.AddRange(om.Select(o => o.Message));

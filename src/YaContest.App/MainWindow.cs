@@ -949,12 +949,12 @@ public sealed partial class MainWindow : Window
             try
             {
                 risky = YaContest.Core.Contest.RiskyQsos.Find(s.Engine, s.Log.ToList(),
-                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c));
+                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), (l, v) => !Lists.Has(l) || Lists.IsValid(l, v));
             }
             catch (Exception ex) { risky = new(); Diagnostics.Write("RiskyQsos", ex); }
             riskTitle.Text = risky.Count == 0 ? "QSO da rivedere: nessuno" : $"QSO da rivedere: {risky.Count}";
-            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici e zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola)."
-                                 : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici e le zone diverse da quella attesa.")
+            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola) e sigle fuori elenco accettate come scritte."
+                                 : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici, le zone diverse da quella attesa e le sigle fuori elenco accettate come scritte.")
                 + " Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.";
             list.ItemsSource = risky.Select(r => new ListBoxItem
             {
@@ -1145,6 +1145,8 @@ public sealed partial class MainWindow : Window
         _exchPanel.Children.Clear(); _exch.Clear();
         // prima quello che invio: RST tx, numero e altri dati (in grassetto), poi quello che ricevo
         if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
+        // l'RST tx resta lo stesso controllo: va staccato dal riquadro di prima (DL → SP nello SP DX RTTY cambia i campi)
+        if (_sentRstBox.Parent is Panel oldParent) oldParent.Children.Remove(_sentRstBox);
         _exchPanel.Children.Add(Labeled("RST tx", _sentRstBox));
         _exchPanel.Children.Add(_sentInfo);
         UpdateSentInfo();
@@ -1475,6 +1477,53 @@ public sealed partial class MainWindow : Window
         if (f != null && ti < f.Count) text = YaContest.Core.Data.Ita2Shift.ForField(text, f[ti].Kind);
         target.Text = text; target.Focus();
     }
+
+    /// <summary>C'è già un nominativo nel campo (un clic su una parola senza cifre va allora allo scambio).</summary>
+    public bool HasCall => (_call.Text ?? "").Trim().Length >= 3;
+
+    /// <summary>
+    /// Clic su una riga del testo ricevuto (RTTY e altri modi digitali): tutto lo scambio in una volta, con i valori
+    /// ripetuti presi una volta sola («599 123 123» → 599, 123; «599 KR KR» → KR). Se le ripetizioni non coincidono si
+    /// mette il valore più probabile e sotto i campi compare «scambio incerto». Falso se nella riga non c'è niente da mettere.
+    /// </summary>
+    public bool PutExchangeLine(string line)
+    {
+        if (_session == null || _exch.Count == 0) return false;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var fields = _session.Engine.FieldsFor(call);
+        int? hint = null;
+        lock (_session.Log)
+        {
+            // progressivo atteso: l'ultimo ricevuto dalla stessa stazione (altra banda), per scegliere fra due letture diverse
+            var prev = _session.Log.LastOrDefault(q => q.Call == call);
+            if (prev != null)
+            {
+                var pf = _session.Engine.FieldsFor(prev.Call, prev.RcvdExch);
+                for (int k = 0; k < pf.Count && k < prev.RcvdExch.Length; k++)
+                    if (pf[k].Kind == "serial" && int.TryParse(prev.RcvdExch[k], out var n)) hint = n;
+            }
+        }
+        var r = YaContest.Core.Contest.ExchangeLineParser.Parse(line, fields, new[] { _s.Station.Call, call }, (l, v) => Lists.IsValid(l, v), hint);
+        if (!r.Values.Where((v, i) => v != null && fields[i].Kind != "rst").Any()) return false;
+        TextBox? last = null;
+        for (int i = 0; i < r.Values.Length && i < _exch.Count; i++)
+        {
+            if (r.Values[i] is not { } v) continue;
+            _exch[i].Text = v; last = _exch[i];
+        }
+        _uncertain = r.IsUncertain
+            ? (string.Join("|", _exch.Select(t => t.Text ?? "")), "scambio incerto: " + string.Join(", ", r.Uncertain.Select(i =>
+                $"{(fields[i].Label.Length > 0 ? fields[i].Label : fields[i].Id)} {string.Join("/", r.Alternatives[i])}")) + " — controlla")
+            : ("", "");
+        if (r.IsUncertain) UpdateIotaInfo(call);
+        var focus = _exch.FirstOrDefault(t => string.IsNullOrEmpty(t.Text)) ?? last;
+        focus?.Focus();
+        if (focus != null) focus.CaretIndex = (focus.Text ?? "").Length;
+        return true;
+    }
+
+    /// <summary>Scambio letto con ripetizioni discordanti: valori dei campi al momento della lettura e avviso.</summary>
+    (string Sig, string Msg) _uncertain = ("", "");
 
     // ------------------------------------------------------------------ tasti e messaggi
     void HookKeys()

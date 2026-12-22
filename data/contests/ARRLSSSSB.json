@@ -1,6 +1,8 @@
 {
  "id": "ARRLSSSSB",
  "name": "ARRL November Sweepstakes Phone",
+ "eligibleCountries": ["K", "VE", "KL", "KH6", "KP4", "KP2"],
+ "eligibleLabel": "da fuori W/VE non si fanno punti",
  "cabrillo": "ARRL-SS-SSB",
  "sponsor": "ARRL",
  "rulesUrl": "https://contests.arrl.org/ContestRules/SS-Rules.pdf",

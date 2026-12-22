@@ -1,6 +1,8 @@
 {
  "id": "ZRSNOV",
  "name": "ZRS novembrsko UKV tekmovanje 144 MHz CW",
+ "eligibleCountries": ["S5"],
+ "eligibleLabel": "solo stazioni in Slovenia",
  "cabrillo": "ZRS-NOV",
  "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
  "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",

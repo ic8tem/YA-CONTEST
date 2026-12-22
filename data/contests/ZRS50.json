@@ -1,6 +1,8 @@
 {
  "id": "ZRS50",
  "name": "ZRS 50 MHz tekmovanje",
+ "eligibleCountries": ["S5"],
+ "eligibleLabel": "solo stazioni in Slovenia",
  "cabrillo": "ZRS-50",
  "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
  "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",

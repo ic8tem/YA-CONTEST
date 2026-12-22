@@ -4,7 +4,7 @@
  "cabrillo": "UBA-CW",
  "sponsor": "UBA (Union Royale Belge des Amateurs-Émetteurs)",
  "rulesUrl": "https://www.uba.be/en/hf/contest-rules/uba-dx-contest",
- "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo: UBA-CW come da WWROF/contestlogchecker; gli esempi sul sito UBA mostrano anche UBA-DX-CW e UBA-DX)",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-22 (nome Cabrillo: UBA-CW come da WWROF/contestlogchecker; gli esempi sul sito UBA mostrano anche UBA-DX-CW e UBA-DX)",
  "when": "ultimo sabato di febbraio, sab 13:00 – dom 13:00 UTC",
  "modes": [
   "CW"
@@ -107,7 +107,8 @@
     "id": "sec",
     "kind": "text",
     "label": "Sez. UBA",
-    "list": "uba_sections"
+    "list": "uba_sections",
+    "listWarnOnly": true
    }
   ],
   "*": [
@@ -215,9 +216,9 @@
   }
  ],
  "score": "pointsTimesMults",
- "notes": "Stessa stazione una volta per banda. Scambio: belgi RS(T) + progressivo + sezione UBA (XXX per i non soci, UBA per ON4UBA/ON4DIG/ON4YLC; scrivila in Stazione › Sezione); tutti gli altri RS(T) + progressivo da 001. Stazioni fuori dal Belgio: QSO con belgi 10 punti, con paesi DXCC dell'Unione Europea 3 punti, altri 1 punto; moltiplicatori per banda: sezioni UBA (XXX non vale), prefissi belgi (ON4, OO5, OP4, OT6...) e paesi DXCC dell'UE (elenco del regolamento: 5B 9A 9H CT CT3 CU DL EA EA6 EA8 EI ES F FG FM FR FY HA I IS LX LY LZ OE OH OH0 OJ0 OK OM OZ PA S5 SM SP SV SV5 SV9 SV/A TK YL YO). Stazioni belghe: belgi 1 punto, UE 2, altri 3; moltiplicatori per banda: paesi DXCC e sezioni UBA. QSO con Russia e Bielorussia: 0 punti e nessun moltiplicatore. Punteggio: punti × moltiplicatori. Non calcolato dal programma: il bonus per i non belgi pari alla percentuale di QSO con il Belgio applicata ai punti dei QSO belgi (es. 50 QSO ON su 320 = 15,6% di 500 punti = +78), aggiunto dopo il controllo dei log. Log Cabrillo (con MODE: e EMAIL: nell'intestazione; i belgi anche CATEGORY-TIME) su contestupload.uba.be entro 83 ore.",
+ "notes": "Stessa stazione una volta per banda. Scambio: belgi RS(T) + progressivo + sezione UBA (XXX per i non soci, UBA per ON4UBA/ON4DIG/ON4YLC; scrivila in Stazione › Sezione); tutti gli altri RS(T) + progressivo da 001. Stazioni fuori dal Belgio: QSO con belgi 10 punti, con paesi DXCC dell'Unione Europea 3 punti, altri 1 punto; moltiplicatori per banda: sezioni UBA (XXX non vale), prefissi belgi (ON4, OO5, OP4, OT6...) e paesi DXCC dell'UE (elenco del regolamento: 5B 9A 9H CT CT3 CU DL EA EA6 EA8 EI ES F FG FM FR FY HA I IS LX LY LZ OE OH OH0 OJ0 OK OM OZ PA S5 SM SP SV SV5 SV9 SV/A TK YL YO). Stazioni belghe: belgi 1 punto, UE 2, altri 3; moltiplicatori per banda: paesi DXCC e sezioni UBA. QSO con Russia e Bielorussia: 0 punti e nessun moltiplicatore. Punteggio: punti × moltiplicatori. Non calcolato dal programma: il bonus per i non belgi pari alla percentuale di QSO con il Belgio applicata ai punti dei QSO belgi (es. 50 QSO ON su 320 = 15,6% di 500 punti = +78), aggiunto dopo il controllo dei log. Log Cabrillo (con MODE: e EMAIL: nell'intestazione; i belgi anche CATEGORY-TIME) su contestupload.uba.be entro 83 ore. Una sezione che non è nell'elenco UBA si registra com'è scritta, con un avviso nella riga, e compare tra i QSO da rivedere in File › Verifica del regolamento; i nominativi speciali belgi (OR, OS, OQ, OP0…) contano come prefisso WPX a parte (OR50UBA → OR50, OS0S → OS0).",
  "rules": {
-  "source": "UBA DX Contest 2027, https://www.uba.be/en/hf/contest-rules/uba-dx-contest, verificato il 2026-12-20",
+  "source": "UBA DX Contest 2027, https://www.uba.be/en/hf/contest-rules/uba-dx-contest, verificato il 2026-12-22 (sezioni UBA ed elenco UE invariati)",
   "forbidden": [
    {
     "when": {

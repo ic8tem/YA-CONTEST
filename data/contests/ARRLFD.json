@@ -1,6 +1,9 @@
 {
  "id": "ARRLFD",
  "name": "ARRL Field Day",
+ "eligibleCountries": ["KH6"],
+ "eligibleContinents": ["NA", "SA"],
+ "eligibleLabel": "da fuori W/VE e Regione 2 IARU non si fanno punti (solo check-log)",
  "cabrillo": "ARRL-FD",
  "sponsor": "ARRL",
  "rulesUrl": "https://www.arrl.org/files/file/Field-Day/2026/2026-Field-Day-Rules.pdf",

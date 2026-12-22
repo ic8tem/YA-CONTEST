@@ -247,7 +247,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 ### Nuovo contest
 
-**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. A destra si sceglie l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e la vista: **elenco** (due righe per contest, di serie) o **tabella** (una riga per contest con le colonne Contest, Cabrillo, Modi, Bande, Quando; un clic sul titolo di una colonna ordina, un altro clic inverte; il testo completo compare passando col mouse). La vista scelta resta. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
+**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. A destra si sceglie l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e la vista: **elenco** (due righe per contest, di serie) o **tabella** (una riga per contest con le colonne Contest, Cabrillo, Modi, Bande, Quando; un clic sul titolo di una colonna ordina, un altro clic inverte; il testo completo compare passando col mouse). La vista scelta resta. I contest riservati alle stazioni di un altro paese, o in cui dal tuo paese non si fanno punti, si vedono **in grigio** con il motivo accanto al nome (es. «in classifica solo stazioni in Germania», «da fuori W/VE non si fanno punti»); il paese viene dal nominativo in **Stazione**. Restano selezionabili. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
 
 All'avvio il programma riapre l'ultimo contest e l'ultimo log. Se si apre un contest senza un log indicato, il file è `CODICE_AAAA.yalog`.
 
@@ -340,6 +340,8 @@ Prima di registrare il programma controlla i campi:
 | Zona ITU | 1–90 |
 | Campo con elenco | il valore è nell'elenco ammesso (province, stati, sezioni…) |
 
+Nei contest UBA (UBA DX, PSK63, Spring, ON Contest) una **sezione UBA che non è nell'elenco** non blocca: il QSO si registra com'è scritto e sotto i campi compare «⚠ sezione … non in elenco — accettata come scritta»; il QSO finisce anche tra i QSO da rivedere (File › Verifica del regolamento). «XXX» (non soci) è in elenco: nessun avviso, ma nell'UBA DX non vale come moltiplicatore. I nominativi speciali belgi (OR, OS, OQ, OP0…) contano come prefisso a parte, calcolato come nel WPX (OR50UBA → OR50, OS0S → OS0).
+
 Se un campo non va, il QSO non si registra: il messaggio dice cosa non va e il fuoco va sul campo. **Ctrl+Invio** registra comunque.
 
 Poi ci sono gli **avvisi morbidi**, gli errori più frequenti nei controlli dei log:
@@ -429,6 +431,7 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 - nominativo che non è in MASTER.SCP (per /P, /MM e simili vale anche il nominativo di casa): «unico, non in MASTER.SCP» se lo hai lavorato una volta sola, altrimenti quante volte;
 - senza MASTER.SCP caricato, tutti i nominativi unici;
 - zona CQ o ITU diversa da quella attesa: dalla call history, o da cty.dat nei paesi con una zona sola (per USA, Canada, Russia asiatica, Australia, Brasile e gli altri paesi con più zone solo dalla call history). Le /MM del CQ WW non si confrontano.
+- valore accettato fuori dall'elenco (es. «sezione QQQ non in elenco» nei contest UBA).
 
 **Doppio clic** su una riga apre **Modifica QSO**; dopo OK l'elenco si aggiorna. I nominativi giusti restano come sono: l'elenco serve a ricontrollarli, non toglie nulla.
 

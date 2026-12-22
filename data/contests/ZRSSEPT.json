@@ -1,6 +1,8 @@
 {
  "id": "ZRSSEPT",
  "name": "ZRS septembrsko UKV tekmovanje 144 MHz",
+ "eligibleCountries": ["S5"],
+ "eligibleLabel": "solo stazioni in Slovenia",
  "cabrillo": "ZRS-SEPT",
  "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
  "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",

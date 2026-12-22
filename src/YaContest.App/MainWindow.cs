@@ -411,6 +411,9 @@ public sealed partial class MainWindow : Window
     {
         var p = new StackPanel { Spacing = 2 };
         p.Children.Add(Ui.Text(label, 11, false, "YaMuted"));
+        // un controllo riusato (RST tx) è ancora nel riquadro della riga precedente: si stacca, altrimenti Avalonia si ferma
+        // quando i campi cambiano con il nominativo (UBA DX, ARRL DX: scambio diverso per tipo di stazione)
+        if (c.Parent is Panel old) old.Children.Remove(c);
         p.Children.Add(c);
         return p;
     }
@@ -729,7 +732,7 @@ public sealed partial class MainWindow : Window
 
     async Task PickContest()
     {
-        var dlg = new ContestPicker(_defs, _s);
+        var dlg = new ContestPicker(_defs, _s, _cty);
         var id = await dlg.ShowDialog<string?>(this);
         if (id != null) OpenContest(id, Path.Combine(Settings.LogDir, $"{id}_{DateTime.UtcNow:yyyyMMdd_HHmm}.yalog"));
     }
@@ -949,7 +952,7 @@ public sealed partial class MainWindow : Window
             try
             {
                 risky = YaContest.Core.Contest.RiskyQsos.Find(s.Engine, s.Log.ToList(),
-                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c));
+                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists);
             }
             catch (Exception ex) { risky = new(); Diagnostics.Write("RiskyQsos", ex); }
             riskTitle.Text = risky.Count == 0 ? "QSO da rivedere: nessuno" : $"QSO da rivedere: {risky.Count}";

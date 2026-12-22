@@ -1,6 +1,8 @@
 {
  "id": "DARCVUS",
  "name": "DARC VHF-, UHF-, SHF-Wettbewerb (marzo, maggio, luglio)",
+ "eligibleCountries": ["DL"],
+ "eligibleLabel": "in classifica solo stazioni in Germania",
  "cabrillo": "DARC-VHF-UHF-SHF",
  "sponsor": "DARC (Referat Conteste)",
  "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest00700/",

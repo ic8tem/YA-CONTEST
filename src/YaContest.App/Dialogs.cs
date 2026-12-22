@@ -822,8 +822,21 @@ public sealed class ContestPicker : Window
 
     static int _sortCol, _sortDir = 1;   // vista a tabella: colonna e verso dell'ordinamento
 
-    public ContestPicker(IReadOnlyList<ContestDefinition> defs, Settings? settings = null)
+    /// <summary>Motivo per cui la mia stazione non può partecipare (contest riservati a un paese: «solo stazioni in Belgio»),
+    /// dal paese del mio nominativo in Stazione; null = può partecipare o paese sconosciuto.</summary>
+    internal static string? NotEligible(ContestDefinition d, string? myCall, YaContest.Core.Geo.CtyDat? cty)
     {
+        if (d.EligibleCountries.Count == 0 && d.EligibleContinents.Count == 0) return null;
+        if (string.IsNullOrWhiteSpace(myCall) || cty == null) return null;
+        var m = cty.Lookup(myCall.Trim().ToUpperInvariant());
+        return m == null ? null : d.NotEligibleReason(m.Entity.MainPrefix, m.Continent);
+    }
+
+    public ContestPicker(IReadOnlyList<ContestDefinition> defs, Settings? settings = null, YaContest.Core.Geo.CtyDat? cty = null)
+    {
+        // contest riservati alle stazioni di un altro paese: in grigio con il motivo, ma selezionabili
+        var notOk = new Dictionary<ContestDefinition, string?>(ReferenceEqualityComparer.Instance);
+        foreach (var d in defs) notOk[d] = NotEligible(d, settings?.Station.Call, cty);
         Title = "Nuovo contest"; Width = 980; Height = 640; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var filter = new TextBox { Watermark = "Cerca (nome o codice Cabrillo)" };
@@ -851,21 +864,39 @@ public sealed class ContestPicker : Window
             header.IsVisible = Table();
             if (!Table())
             {
-                list.ItemsSource = sel.Select(d => new ListBoxItem { Tag = d.Id, Content = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 } }).ToList();
+                list.ItemsSource = sel.Select(d =>
+                {
+                    var why = notOk.GetValueOrDefault(d);
+                    var tb = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}" + (why != null ? $"   ·   {why}" : "") + $"\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+                    var it = new ListBoxItem { Tag = d.Id, Content = tb };
+                    Grey(it, why);
+                    return it;
+                }).ToList();
                 return;
             }
             sel = _sortDir > 0 ? sel.OrderBy(key[_sortCol], StringComparer.CurrentCultureIgnoreCase) : sel.OrderByDescending(key[_sortCol], StringComparer.CurrentCultureIgnoreCase);
             list.ItemsSource = sel.Select(d =>
             {
                 var g = new Grid { ColumnDefinitions = new ColumnDefinitions(Cols) };
+                var why = notOk.GetValueOrDefault(d);
                 for (int i = 0; i < heads.Length; i++)
                 {
-                    var t = new TextBlock { Text = key[i](d), FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
-                    ToolTip.SetTip(t, i == 4 ? d.When + "\n" + d.RulesVersion : key[i](d));
+                    var txt = i == 0 && why != null ? $"{key[i](d)} ({why})" : key[i](d);
+                    var t = new TextBlock { Text = txt, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
+                    ToolTip.SetTip(t, (i == 4 ? d.When + "\n" + d.RulesVersion : txt) + (why != null && i != 0 ? "\n" + why : ""));
                     Grid.SetColumn(t, i); g.Children.Add(t);
                 }
-                return new ListBoxItem { Tag = d.Id, Content = g, Padding = new Thickness(12, 3) };
+                var row = new ListBoxItem { Tag = d.Id, Content = g, Padding = new Thickness(12, 3) };
+                Grey(row, why);
+                return row;
             }).ToList();
+        }
+        // in grigio (testo attenuato), ma selezionabile: l'operatore può aprirlo lo stesso (es. per un controllo, o da portatile)
+        static void Grey(ListBoxItem it, string? why)
+        {
+            if (why == null) return;
+            it.Opacity = 0.5;
+            ToolTip.SetTip(it, why + " — puoi aprirlo lo stesso");
         }
         void Heads()
         {

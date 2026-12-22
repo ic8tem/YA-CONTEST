@@ -1,6 +1,8 @@
 {
  "id": "HRSPROLJETNIKUP",
  "name": "Hrvatski proljetni UKV kup (HRS) – Coppa primaverile croata VHF/UHF/SHF",
+ "eligibleCountries": ["9A"],
+ "eligibleLabel": "in classifica solo stazioni in Croazia",
  "cabrillo": "9A-PROLJETNIKUP",
  "sponsor": "HRS (Hrvatski radioamaterski savez)",
  "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/hrvatski-proljetni-ukv-kup",

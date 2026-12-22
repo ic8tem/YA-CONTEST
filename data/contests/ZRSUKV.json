@@ -1,6 +1,8 @@
 {
  "id": "ZRSUKV",
  "name": "ZRS UKV tekmovanje (marzo, maggio, giugno, luglio) 144 MHz e oltre",
+ "eligibleCountries": ["S5"],
+ "eligibleLabel": "solo stazioni in Slovenia",
  "cabrillo": "ZRS-UKV",
  "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
  "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",

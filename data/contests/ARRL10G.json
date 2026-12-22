@@ -1,6 +1,8 @@
 {
  "id": "ARRL10G",
  "name": "ARRL 10 GHz and Up Contest",
+ "eligibleContinents": ["NA"],
+ "eligibleLabel": "solo stazioni del Nord America",
  "cabrillo": "ARRL-10-GHZ",
  "sponsor": "ARRL",
  "rulesUrl": "https://contests.arrl.org/ContestRules/10-GHz-Rules.pdf",

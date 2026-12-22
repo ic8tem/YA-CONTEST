@@ -1,6 +1,8 @@
 {
  "id": "DARCUKWFRUEHLING",
  "name": "DARC UKW-Frühlingswettbewerb",
+ "eligibleCountries": ["DL"],
+ "eligibleLabel": "in classifica solo stazioni in Germania",
  "cabrillo": "DARC-UKW-FRUEHLING",
  "sponsor": "DARC (Referat Conteste)",
  "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007000/",

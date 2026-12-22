@@ -36,6 +36,10 @@ jobs:
         run: native/ionotty/build.sh all --test
       - uses: actions/upload-artifact@v4
         with: { name: yartty-linux-win, path: native/ionotty/out/ }
+      - name: Riduzione del rumore RNNoise (Linux, Windows x64, Windows x86)
+        run: native/rnnoise/build.sh all --test
+      - uses: actions/upload-artifact@v4
+        with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
 
   native-mac:
     runs-on: macos-latest
@@ -45,6 +49,10 @@ jobs:
         run: native/ionotty/build.sh mac
       - uses: actions/upload-artifact@v4
         with: { name: yartty-mac, path: native/ionotty/out/ }
+      - name: Riduzione del rumore RNNoise (macOS universale)
+        run: native/rnnoise/build.sh mac
+      - uses: actions/upload-artifact@v4
+        with: { name: yadenoise-mac, path: native/rnnoise/out/ }
 
   test:
     runs-on: ubuntu-24.04   # Hamlib 4.5.5 (la 4.3 di Ubuntu 22.04 ha strutture diverse)
@@ -55,6 +63,8 @@ jobs:
         with: { dotnet-version: "8.0.x" }
       - uses: actions/download-artifact@v4
         with: { name: yartty-linux-win, path: native/ionotty/out/ }
+      - uses: actions/download-artifact@v4
+        with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
       - run: sudo apt-get install -y libhamlib4 || true
       - run: dotnet test tests/YaContest.Tests -c Release
       - run: dotnet test tests/YaContest.Vhf.Tests -c Release
@@ -70,7 +80,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: yartty-linux-win, path: native/ionotty/out/ }
       - uses: actions/download-artifact@v4
+        with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
+      - uses: actions/download-artifact@v4
         with: { name: yartty-mac, path: native/ionotty/out/ }
+      - uses: actions/download-artifact@v4
+        with: { name: yadenoise-mac, path: native/rnnoise/out/ }
       - name: Hamlib per Windows
         run: |
           mkdir -p /tmp/hamlib && cd /tmp/hamlib

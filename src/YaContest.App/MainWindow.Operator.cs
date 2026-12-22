@@ -45,7 +45,8 @@ public sealed partial class MainWindow
         }
         if (e.Key == Key.F3 && e.KeyModifiers == ca) { Services?.SelfSpot(); return true; }                                     // self-spot (AltGr+F3)
         if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Alt) { AskClusterCommand(); return true; }                         // comando al cluster
-        if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }                                   // nota del QSO
+        if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
+        if (e.Key == Key.N && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { ToggleDenoise(); return true; }   // riduzione del rumore in SSB                                   // nota del QSO
         if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato
         if (e.Key is Key.R or Key.S or Key.Z or Key.M && e.KeyModifiers == KeyModifiers.Alt) { ShowPanel(_score); return true; }
         if (e.Key == Key.M && e.KeyModifiers == KeyModifiers.Control) { OpenMultWindow(); return true; }   // moltiplicatori per banda e modo

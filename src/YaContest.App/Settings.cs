@@ -168,6 +168,16 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool CwDeep { get; set; } = true;         // DeepCW (rete neurale di e04) per il testo CW, dove c'è (.NET 8)
     public int AudioInDevice { get; set; } = -1;
     public int AudioOutDevice { get; set; } = -1;
+    /// <summary>Riduzione del rumore in SSB (RNNoise): audio RX della radio ripulito sull'uscita del PC (cuffie). Spenta di serie.</summary>
+    public bool DenoiseOn { get; set; }
+    /// <summary>Uscita del PC per ascoltare l'audio ripulito ("" = predefinita).</summary>
+    public string DenoiseOutDevice { get; set; } = "";
+    /// <summary>Quantità di audio ripulito, 0..100 % (il resto è l'audio originale).</summary>
+    public int DenoiseMix { get; set; } = 70;
+    /// <summary>Riserva tra ingresso e uscita (ms): più alta = meno buchi, più ritardo.</summary>
+    public int DenoiseBufferMs { get; set; } = 30;
+    /// <summary>L'avviso «ascolta dalle cuffie del PC» è già stato mostrato una volta.</summary>
+    public bool DenoiseNoticeShown { get; set; }
     public string HamlibPath { get; set; } = "";
     /// <summary>Disegno dell'interfaccia: "auto" | "software" (PC e schede video vecchie) | "wgl" (OpenGL). Vale dal prossimo avvio;
     /// --render=… sulla riga di comando o YA_RENDER hanno la precedenza.</summary>

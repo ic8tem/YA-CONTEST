@@ -128,6 +128,7 @@ public sealed partial class AppServices : IDisposable
         ScheduleAppUpdateCheck();
         ScheduleClockCheck();
         StartRadio();
+        StartDenoise();
         StartAmp();
         StartNetwork();
         OnContestChanged();
@@ -138,6 +139,7 @@ public sealed partial class AppServices : IDisposable
     {
         StopAll();
         StartRadio();
+        StartDenoise();
         StartAmp();
         StartNetwork();
         OnContestChanged();
@@ -155,6 +157,7 @@ public sealed partial class AppServices : IDisposable
         AbortTx();
         StopRttyRx();
         StopCwRx();
+        StopDenoise();
         Safe(() => _cluster?.Dispose()); _cluster = null;
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
         // il collegamento col modulo VHF resta aperto (il modulo si chiuderebbe, col panadapter che ha in prestito l'SDR):
@@ -1382,7 +1385,8 @@ public sealed partial class AppServices : IDisposable
         if (m is not Mode.CW) UpdateCwRx(m);
         UpdateRttyRx(m);
         if (m is Mode.CW) UpdateCwRx(m);
-        _w.Digital.SetCwMode(m is Mode.CW, m is Mode.RTTY);   // CW: cascata orizzontale; RTTY: verticale (stile MMTTY/IonoTTY)
+        _w.Digital.SetCwMode(m is Mode.CW, m is Mode.RTTY);
+        DenoiseMode(m);   // riduzione del rumore: solo in fonia   // CW: cascata orizzontale; RTTY: verticale (stile MMTTY/IonoTTY)
     }
 
     void UpdateCwRx(Mode m)

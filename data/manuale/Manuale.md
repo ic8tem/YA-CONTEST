@@ -150,7 +150,7 @@ Dall'alto in basso:
 
 ### Barra di stato
 
-A sinistra: `QSO`, `Punti`, `Molt.`, `QTC`, `ODX` (VHF), `Rate` sugli ultimi 10 QSO; poi il punteggio in grande e lo stato dell'amplificatore. A destra: il testo dell'ultima trasmissione (`TX: …` o `▶ F1 …` in fonia) e i messaggi del programma, che spariscono dopo 8 secondi.
+A sinistra: `QSO`, `Punti`, `Molt.`, `QTC`, `ODX` (VHF), `Rate` sugli ultimi 10 QSO; poi il punteggio in grande, lo stato dell'amplificatore e, se accesa, la riduzione del rumore `NR 1,2 %` (CPU usata; clic = accende/spegne). A destra: il testo dell'ultima trasmissione (`TX: …` o `▶ F1 …` in fonia) e i messaggi del programma, che spariscono dopo 8 secondi.
 
 ### Disposizione automatica
 
@@ -687,6 +687,42 @@ Per ogni tasto, una riga **SSB F1…F12**:
 
 Il pulsante F mostra in basso a destra `▶ Fn etichetta` durante la trasmissione. Se il file manca il programma lo dice.
 
+### Riduzione del rumore in ricezione (RNNoise)
+
+> **IMPORTANTE — si ascolta dal PC, non dalla radio.** L'audio ripulito esce **solo dalle cuffie o dagli altoparlanti collegati al PC** (l'uscita scelta in **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto**). L'altoparlante e la presa cuffie **della radio** continuano a dare l'audio originale, con tutto il rumore: il programma non può cambiarlo. Abbassa il volume della radio (o sposta le cuffie sul PC), altrimenti senti i due audio insieme, sfasati di qualche decina di millisecondi. Alla prima accensione il programma lo ricorda con un avviso.
+
+In SSB, AM e FM il programma può ripulire l'audio di ricezione con **RNNoise**, una piccola rete neurale per togliere il rumore dalla voce (Xiph.Org, licenza BSD). È una funzione di prova, **spenta di serie**.
+
+Il percorso è: audio della radio (lo stesso **Ingresso (dalla radio)** dei decodificatori, oppure l'audio di rete della radio con **Audio dalla rete**) → 48 kHz → RNNoise a pezzi di 10 ms → miscela con l'originale → **Uscita per l'ascolto** del PC.
+
+| Casella (Impostazioni › Radio, keyer e audio › Audio) | Di serie | Cosa fa |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) | spenta | accende l'ascolto ripulito sulle cuffie del PC |
+| Uscita per l'ascolto (cuffie del PC) | predefinita | la scheda o le cuffie del PC; **non** la scheda audio collegata alla radio (quella serve per trasmettere) |
+| Miscela (% di audio ripulito) | 70 | 100 = solo audio ripulito; 70 = 70 % ripulito e 30 % originale; 0 = solo originale |
+| Riserva audio (ms) | 30 | margine tra ingresso e uscita: più alto = meno buchi ma più ritardo (con l'audio di rete della radio almeno 60) |
+
+**Ctrl+Maiusc+N** (o un clic su `NR` nella barra in basso, o **Visualizza › Riduzione del rumore in SSB**) la accende e la spegne.
+
+**Solo in fonia.** In CW, RTTY e nei modi digitali l'audio passa **com'è**: la rete scambia le note fisse per rumore e le toglie (nelle prove da 0 a −50 dB a seconda del livello, quindi in modo imprevedibile). Le cuffie del PC continuano comunque a suonare.
+
+> NOTA: La scheda d'ingresso resta aperta anche dai decodificatori CW e RTTY: Windows e macOS lo permettono sempre; su Linux serve PulseAudio o PipeWire (o il dispositivo ALSA «default» con dsnoop), altrimenti uno dei due non riesce ad aprirla e il programma lo segnala.
+
+**Cosa aspettarsi** (misure con voce sintetica filtrata 300–2700 Hz e soffio della stessa banda):
+
+| Segnale/rumore | Miscela 70 % | Miscela 100 % |
+|---|---|---|
+| 20 dB | soffio tra le parole −9 dB, voce invariata | soffio −16 dB, voce invariata, qualche artefatto |
+| 10 dB | soffio −10 dB, voce −2 dB, comprensibilità invariata | soffio −26 dB, voce −2 dB, comprensibilità un po' più bassa |
+| 5 dB | soffio −10 dB, voce −4 dB | voce −6 dB: si perdono pezzi di parola |
+| 0 dB | nessun vantaggio | toglie anche la voce (−14 dB) |
+
+In pratica: con segnali **forti e medi** l'ascolto è molto più riposante (il soffio tra le parole sparisce); con segnali **al limite** abbassa la miscela o spegnila, perché la rete può togliere anche la voce debole. Per questo la miscela di serie è 70 %.
+
+**Ritardo e CPU.** Circa 60–70 ms dall'ingresso alle cuffie (10 ms di scheda, 20 ms della rete, la riserva, 10 ms di uscita). RNNoise usa circa l'1–2 % di un core (0,12 ms ogni 10 ms di audio su uno Xeon a 2,3 GHz) e meno di 1 MB di memoria. Nella barra in basso `NR 1,2 %` mostra la CPU usata; passandoci sopra col mouse si vedono ritardo, picco, probabilità di voce e buchi dell'audio (anche nel file di diagnosi in caso di errore).
+
+**Perché il modello del 2018.** Il modello più recente di RNNoise (2025) toglie la voce SSB quando i bassi sotto 250–300 Hz sono tagliati, come fa ogni filtro SSB (−20 dB anche su voce pulita); quello del 2018 (RNNoise 0.1.1) la lascia intatta. Dettagli in `native/rnnoise/README.md`.
+
 ### QTC (WAE)
 
 Nei contest WAE il riquadro **QTC (WAE)** serve a mandare e ricevere i QTC. **Ctrl+Z** attiva e disattiva la modalità QTC, anche dal riquadro stesso; se il riquadro sta in una scheda, la scheda va in primo piano.
@@ -1153,7 +1189,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Canali dello skimmer audio | 8 | segnali decodificati insieme (1–16) |
 | SNR minimo dello skimmer audio (dB) | 10 | 4–30; più basso = più segnali deboli ma più errori |
 
-**Audio**: **Ingresso (dalla radio)** e **Uscita (verso la radio)**, di serie le schede predefinite.
+**Audio**: **Ingresso (dalla radio)** e **Uscita (verso la radio)**, di serie le schede predefinite. Poi la **riduzione del rumore in SSB** (RNNoise, spenta di serie), l'**Uscita per l'ascolto** (le cuffie o gli altoparlanti **del PC**: l'audio ripulito si sente solo lì, non dalla radio), la **Miscela** (70 %) e la **Riserva audio** (30 ms): capitolo 9.
 
 **Schermo**: **Disegno software** per finestra nera, sfarfallio o blocchi con driver video vecchi; vale dal prossimo avvio.
 
@@ -1210,6 +1246,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Ctrl+A | fa apparire o scomparire la band map / cluster |
 | Ctrl+O | ore di attività e pause (capitolo 5) |
 | Ctrl+B / Ctrl+Maiusc+B | gira il rotore verso la stazione / ferma il rotore |
+| Ctrl+Maiusc+N | riduzione del rumore in SSB (RNNoise) accesa / spenta; si sente solo dalle cuffie collegate al PC (capitolo 9) |
 | Alt+F3 | spot al cluster del nominativo nel campo (o dell'ultimo QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: il proprio nominativo sulla frequenza attuale (controllare che il regolamento lo ammetta) |
 | Alt+T | comando al cluster |
@@ -1326,6 +1363,7 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | Icom in rete | porting da wfview (GPL-3), a sua volta basato su kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | da PC Controller 1K di IC8TEM |
 | Audio | miniaudio |
+| Riduzione del rumore in SSB | RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Paesi | cty.dat di AD1C (country-files.com) |
 | Zone CQ e ITU | HB9HIL/hamradio-zones-geojson (MIT) |
 | Interfaccia | Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License) |

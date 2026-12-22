@@ -303,6 +303,7 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
+    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
@@ -422,6 +423,21 @@ public sealed class RadioDialog : FormDialog
         try { ins.AddRange(YaContest.Rtty.RttyEngine.CaptureDevices().Select(d => d.Name)); outs.AddRange(YaContest.Rtty.RttyEngine.PlaybackDevices().Select(d => d.Name)); } catch { }
         _audIn = Row("Ingresso (dalla radio)", Combo(ins, s.AudioInDevice >= 0 && s.AudioInDevice + 1 < ins.Count ? ins[s.AudioInDevice + 1] : "predefinito"));
         _audOut = Row("Uscita (verso la radio)", Combo(outs, s.AudioOutDevice >= 0 && s.AudioOutDevice + 1 < outs.Count ? outs[s.AudioOutDevice + 1] : "predefinito"));
+        // riduzione del rumore in SSB (RNNoise): l'audio pulito esce dal PC, non dalla radio
+        bool nrLib = YaContest.Radio.Audio.Denoiser.Available;
+        _nrOn = Row("Riduzione del rumore in SSB (rete neurale RNNoise)",
+            new CheckBox { IsChecked = s.DenoiseOn, IsEnabled = nrLib, Content = nrLib ? "Ascolta la ricezione ripulita sulle cuffie del PC (prova; spenta di serie)" : "non disponibile: manca la libreria yadenoise" },
+            "IMPORTANTE: l'audio ripulito si sente SOLO dalle cuffie o dagli altoparlanti COLLEGATI AL PC (l'uscita qui sotto), NON dall'altoparlante o dalla presa cuffie della radio, " +
+            "che danno sempre l'audio originale col rumore. Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). Lavora solo in SSB, AM e FM: in CW, RTTY e digitali " +
+            "l'audio passa com'è. Ritardo circa 60–70 ms, CPU circa 1–2 % di un core. Con segnali deboli (sotto circa 5 dB S/N) toglie anche parte della voce. Ctrl+Maiusc+N la accende e la spegne.");
+        _nrOn.IsCheckedChanged += (_, _) => { if (_nrOn.IsChecked == true) MainWindow.ShowDenoiseNoticeOnce(this, s); };
+        var pcOuts = new List<string> { "predefinito" };
+        try { pcOuts.AddRange(YaContest.Radio.Audio.Denoiser.PlaybackDevices()); } catch { }
+        _nrOut = Row("Uscita per l'ascolto (cuffie del PC)", Combo(pcOuts, string.IsNullOrEmpty(s.DenoiseOutDevice) ? "predefinito" : s.DenoiseOutDevice),
+            "Scheda o cuffie del PC su cui ascoltare. Non la scheda audio collegata alla radio (quella è l'uscita verso la radio, per la trasmissione).");
+        _nrMix = Row("Miscela (% di audio ripulito)", Num(s.DenoiseMix, 0, 100),
+            "100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.");
+        _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");
         Section("Schermo");
         _swRender = Row("Disegno software", new CheckBox { IsChecked = s.RenderMode == "software", Content = "Disegno software (PC/schede video vecchie)" }, "Per finestra nera, sfarfallio o blocchi con driver video vecchi. Vale dal prossimo avvio del programma.");
         Section("Amplificatore");
@@ -518,6 +534,8 @@ public sealed class RadioDialog : FormDialog
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
+        _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);
+        _s.DenoiseOutDevice = _nrOut.SelectedItem as string is { } nro && nro != "predefinito" ? nro : "";
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? ""; _s.RotorAuto = _rotAuto.IsChecked == true;
         _s.Save();
     }
@@ -1034,6 +1052,7 @@ public sealed class HelpDialog : Window
         ("Ctrl+F1 / Ctrl+F2", "modo avanti / indietro"),
         ("Alt+F1 / Alt+F2", "banda avanti / indietro"),
         ("Ctrl+PagSu / Ctrl+PagGiù", "RIT"),
+        ("Ctrl+Maiusc+N", "riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC"),
         ("Ctrl+B", "gira il rotore verso la stazione"),
         ("Ctrl+Maiusc+B", "ferma il rotore"),
         ("Alt+L / Alt+Maiusc+L", "rotore verso la stazione / percorso lungo"),
@@ -1123,6 +1142,7 @@ CREDITI
 • Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).
 • CAT e rotori: Hamlib (LGPL-2.1).
 • Audio: miniaudio (pubblico dominio / MIT-0).
+• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).
 • cty.dat: AD1C, www.country-files.com.
 • Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).
 • Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).

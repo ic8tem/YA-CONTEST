@@ -5,4 +5,30 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup><PackageReference Include="System.IO.Ports" Version="8.0.0" /><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
+
+  <!-- Riduzione del rumore in SSB (RNNoise, native/rnnoise, compilata da native/rnnoise/build.sh o dalla CI):
+       out/<rid>/{yadenoise.dll|libyadenoise.so|libyadenoise.dylib}. Come la libreria RTTY: senza RID tutte
+       quelle presenti vanno in runtimes/<rid>/native/; con -p:YarttyRid=<rid> (tools/publish.sh) solo quella,
+       accanto al programma. RID mancanti: saltati (la funzione resta spenta). -->
+  <PropertyGroup>
+    <YadnNativeDir>$(MSBuildThisFileDirectory)../../native/rnnoise/out/</YadnNativeDir>
+    <YarttyRid Condition="'$(YarttyRid)' == ''">$(RuntimeIdentifier)</YarttyRid>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(YarttyRid)' == ''">
+    <Content Include="$(YadnNativeDir)win-x64/yadenoise.dll" Condition="Exists('$(YadnNativeDir)win-x64/yadenoise.dll')"
+             Link="runtimes/win-x64/native/yadenoise.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YadnNativeDir)win-x86/yadenoise.dll" Condition="Exists('$(YadnNativeDir)win-x86/yadenoise.dll')"
+             Link="runtimes/win-x86/native/yadenoise.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YadnNativeDir)linux-x64/libyadenoise.so" Condition="Exists('$(YadnNativeDir)linux-x64/libyadenoise.so')"
+             Link="runtimes/linux-x64/native/libyadenoise.so" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YadnNativeDir)osx-x64/libyadenoise.dylib" Condition="Exists('$(YadnNativeDir)osx-x64/libyadenoise.dylib')"
+             Link="runtimes/osx-x64/native/libyadenoise.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(YadnNativeDir)osx-arm64/libyadenoise.dylib" Condition="Exists('$(YadnNativeDir)osx-arm64/libyadenoise.dylib')"
+             Link="runtimes/osx-arm64/native/libyadenoise.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(YarttyRid)' != ''">
+    <!-- «?» = carattere jolly: un file che manca non dà errore (test_yadenoise resta fuori) -->
+    <Content Include="$(YadnNativeDir)$(YarttyRid)/yadenoise.dl?;$(YadnNativeDir)$(YarttyRid)/libyadenoise.s?;$(YadnNativeDir)$(YarttyRid)/libyadenoise.dyli?"
+             Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

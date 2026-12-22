@@ -70,6 +70,8 @@ public sealed partial class MainWindow : Window
     readonly Button[] _fk = new Button[12];
     readonly TextBlock _status = Ui.Text("", 20, true, "YaText", true);
     readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaBarMuted", true);
+    /// <summary>Riduzione del rumore RNNoise: % di CPU nella barra in basso (vuota se spenta).</summary>
+    readonly TextBlock _nrStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     readonly TextBlock _scoreStatus = Ui.Text("", 26, true, "YaMult", true);
     /// <summary>ODX nella striscia della radio, accanto allo stato della radio.</summary>
     readonly TextBlock _odx = Ui.Text("", 20, true, "YaMult", true);
@@ -235,6 +237,8 @@ public sealed partial class MainWindow : Window
         DockPanel.SetDock(stR, Dock.Right); st.Children.Add(stR);
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
         stL.Children.Add(_ampStatus);
+        stL.Children.Add(_nrStatus);
+        _nrStatus.PointerPressed += (_, _) => ToggleDenoise();
         // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
         _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
         st.Children.Add(stL);
@@ -320,6 +324,7 @@ public sealed partial class MainWindow : Window
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
+            Item("Riduzione del rumore in SSB (RNNoise): accendi / spegni", ToggleDenoise, G(Key.N, KeyModifiers.Control | KeyModifiers.Shift)),
             new Separator(),
             mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
@@ -860,6 +865,37 @@ public sealed partial class MainWindow : Window
         var span = (DateTime.UtcNow - last[0].TimeUtc).TotalHours;
         return span <= 0 ? 0 : (int)Math.Round(last.Count / Math.Max(span, 1.0 / 60));
     }
+
+    /// <summary>Riduzione del rumore nella barra in basso: «NR 1,2 %» (CPU di RNNoise); "" = spenta.</summary>
+    public void SetDenoiseStatus(string text, string? tip)
+    {
+        _nrStatus.Text = text;
+        ToolTip.SetTip(_nrStatus, string.IsNullOrEmpty(text) ? null : tip);
+    }
+
+    /// <summary>Accende/spegne la riduzione del rumore (Ctrl+Maiusc+N); la prima volta spiega che si ascolta dal PC.</summary>
+    void ToggleDenoise()
+    {
+        if (Services == null) return;
+        bool turningOn = !_s.DenoiseOn;
+        Services.ToggleDenoise();
+        if (turningOn) ShowDenoiseNoticeOnce(this, _s);
+    }
+
+    /// <summary>Avviso una tantum: l'audio ripulito esce dal PC, non dalla radio.</summary>
+    public static void ShowDenoiseNoticeOnce(Window owner, Settings s)
+    {
+        if (s.DenoiseNoticeShown) return;
+        s.DenoiseNoticeShown = true; s.Save();
+        _ = new NoticeDialog("Riduzione del rumore in SSB", DenoiseNotice).ShowDialog(owner);
+    }
+
+    public const string DenoiseNotice =
+        "Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), " +
+        "non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\n" +
+        "Abbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\n" +
+        "La rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) " +
+        "toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).";
 
     /// <summary>Barra di stato dell'amplificatore (vuota se non c'è); rossa con un allarme.</summary>
     public void SetAmpStatus(string text, bool alarm = false)

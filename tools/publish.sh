@@ -28,6 +28,7 @@ pub() {   # pub <rid> <nome> [proprietà msbuild…]
   cp README.md LICENSE "$dir/" 2>/dev/null || true
   cp docs/CONTEST.md "$dir/CONTEST.md" 2>/dev/null || true
   cp docs/LEGGIMI-PRIMA.txt "$dir/" 2>/dev/null || true
+  cp native/rnnoise/vendor/COPYING "$dir/RNNOISE-BSD.txt" 2>/dev/null || true   # riduzione del rumore in SSB (BSD-3-Clause)
   touch "$dir/portable.txt.esempio"
   case "$rid" in
     win-x64) [ -n "${HAMLIB_W64:-}" ] && cp "$HAMLIB_W64"/*.dll "$dir/" && cp "$HAMLIB_W64"/../COPYING.LIB.txt "$dir/HAMLIB-LGPL.txt" ;;

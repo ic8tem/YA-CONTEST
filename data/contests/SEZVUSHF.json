@@ -41,6 +41,7 @@
    "asc"
   ]
  },
+ "serialPerBand": true,
  "rcvd": {
   "*": [
    {

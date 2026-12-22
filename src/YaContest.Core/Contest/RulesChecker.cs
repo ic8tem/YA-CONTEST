@@ -172,7 +172,7 @@ public static class RulesChecker
         // scambio
         if (r.Checks?.SerialIncreasing == true)
         {
-            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.Distance != null);
+            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.IsSerialPerBand);
             if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
         }
 

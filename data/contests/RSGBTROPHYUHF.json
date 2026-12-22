@@ -27,6 +27,7 @@
    "locator"
   ]
  },
+ "serialPerBand": true,
  "rcvd": {
   "*": [
    {

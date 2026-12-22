@@ -222,6 +222,17 @@ public sealed class ContestHeaderDialog : FormDialog
             Row("Modi", Checks(MainWindow.AllContestModes(def).Select(m => m.ToString()), h.Modes, _modeChecks),
                 "Nei contest VHF «DIGI» comprende FT8, FT4 e il meteor scatter (MSK144, JT6M, FSK441); se il regolamento ammette i modi digitali solo a 50 MHz, sulle altre bande il QSO viene segnalato.");
         }
+        if (def != null && def.Sent.Values.Any(l => l.Contains("serial")))
+        {
+            // solo informazione: la scelta viene dal regolamento (campo serialPerBand della definizione)
+            bool pb = def.IsSerialPerBand;
+            Row("Progressivo", new TextBlock
+            {
+                Text = pb ? "Da 001 su ogni banda (dal regolamento)" : "Unico per tutto il contest (dal regolamento)",
+                TextWrapping = Avalonia.Media.TextWrapping.Wrap, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            }, pb ? "Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazione."
+                  : (def.Bands.Count > 1 ? "Il numero continua cambiando banda." : null));
+        }
         Section("Per l'intestazione dei log");
         _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
         // contest con log EDI (VHF in Europa): la sezione è quella del regolamento, scritta nel campo PSect
@@ -1485,3 +1496,33 @@ public sealed class TextPromptDialog : Window
     }
 }
 
+
+/// <summary>
+/// Domanda Sì/No piccola e veloce (contest VHF: «JN61FW atteso (call history): registro JN61FX?»).
+/// Invio = Sì, Esc = No; <see cref="Yes"/> dice la risposta.
+/// </summary>
+public sealed class QuickConfirmDialog : Window
+{
+    public bool Yes { get; private set; }
+    public QuickConfirmDialog(string title, string question)
+    {
+        Title = title; Width = 440; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner; CanResize = false;
+        this.Res(BackgroundProperty, "YaPanel");
+        var yes = new Button { Content = "Sì (Invio)", IsDefault = true, MinWidth = 100 };
+        var no = new Button { Content = "No (Esc)", IsCancel = true, MinWidth = 100 };
+        yes.Click += (_, _) => { Yes = true; Close(); };
+        no.Click += (_, _) => { Yes = false; Close(); };
+        var sp = new StackPanel { Margin = new Thickness(14), Spacing = 12 };
+        sp.Children.Add(new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap, FontFamily = Ui.Mono, FontSize = 15 });
+        var buttons = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 10, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right };
+        buttons.Children.Add(yes); buttons.Children.Add(no);
+        sp.Children.Add(buttons);
+        Content = sp;
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter) { Yes = true; e.Handled = true; Close(); }
+            else if (e.Key == Key.Escape) { Yes = false; e.Handled = true; Close(); }
+        };
+        Opened += (_, _) => yes.Focus();
+    }
+}

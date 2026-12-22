@@ -30,6 +30,7 @@
    "coords"
   ]
  },
+ "serialPerBand": false,
  "rcvd": {
   "*": [
    {

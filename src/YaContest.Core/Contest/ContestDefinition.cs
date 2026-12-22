@@ -28,6 +28,11 @@ public sealed class ContestDefinition
     public Dictionary<string, StationType> StationTypes { get; set; } = new();
     /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, powerW (RSGB: "1W5", "QRO"), cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year, member, memberOpt (numero socio o niente), memberNm (numero socio o NM), name.</summary>
     public Dictionary<string, List<string>> Sent { get; set; } = new() { ["*"] = new() { "rst", "serial" } };
+    /// <summary>Progressivo inviato da 001 su ogni banda (IARU R1 VHF/UHF/µW e quasi tutti i contest VHF a km) invece che unico per tutto il
+    /// contest. Assente = come prima: per banda nei contest a distanza (<see cref="Distance"/>), unico negli altri.</summary>
+    public bool? SerialPerBand { get; set; }
+    /// <summary>Il progressivo riparte da 001 su ogni banda: <see cref="SerialPerBand"/> se scritto nella definizione, altrimenti sì nei contest a distanza.</summary>
+    [JsonIgnore] public bool IsSerialPerBand => SerialPerBand ?? Distance != null;
     /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
     public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
     /// <summary>Regole dei punti: vale la prima che corrisponde.</summary>

@@ -40,14 +40,14 @@ public sealed class ContestSession
 
     /// <summary>
     /// QSO senza lo scambio inviato (log importati da altri programmi, es. ADIF di QARTest senza STX): si ricompone
-    /// col regolamento del contest — RST del modo, progressivo (per banda nei contest a distanza, in ordine di tempo) e
+    /// col regolamento del contest — RST del modo, progressivo (per banda se il regolamento lo vuole, in ordine di tempo) e
     /// gli altri campi della stazione — così si vede nel log e finisce nelle esportazioni.
     /// </summary>
     public int FillMissingSent()
     {
         int n = 0;
         bool serial = Def.Sent.Values.Any(l => l.Contains("serial"));
-        bool perBand = Def.Distance != null;
+        bool perBand = Def.IsSerialPerBand;
         var counters = new Dictionary<string, int>();
         foreach (var q in Log.OrderBy(q => q.TimeUtc))
         {
@@ -249,16 +249,8 @@ public sealed class ContestSession
         return _ovl;
     }
 
-    public int NextSerial(string band)
-    {
-        // VHF IARU: progressivo per banda; altrimenti unico
-        // il massimo inviato + 1: dopo una cancellazione o un annullamento il numero non si ripete
-        bool perBand = Def.Distance != null;
-        var nrs = (perBand ? Log.Where(q => q.Band == band) : Log).Select(q => q.SentNr).Where(n => n > 0);
-        int max = nrs.DefaultIfEmpty(0).Max();
-        int count = perBand ? Log.Count(q => q.Band == band) : Log.Count;
-        return Math.Max(max, count) + 1;
-    }
+    /// <summary>Il prossimo progressivo: da 001 su ogni banda o unico, secondo il regolamento (ContestDefinition.IsSerialPerBand).</summary>
+    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Def, Log, band);
 
     /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud).</summary>
     public void Backup(string folder)

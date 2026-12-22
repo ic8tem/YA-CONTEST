@@ -60,6 +60,19 @@ public static class EdiWriter
 
     public static string PBandName(string band) => PBand.TryGetValue(band, out var b) ? b : band;
 
+    /// <summary>Banda del QSO; se manca (log importati) quella della frequenza, così il QSO non sparisce dai file EDI.</summary>
+    public static string BandOf(Qso q) => q.Band.Length > 0 ? q.Band : Model.Band.FromKHz(q.FreqKHz)?.Name ?? "";
+
+    /// <summary>Nome del file EDI di una banda: NOMINATIVO_145MHz.edi, NOMINATIVO_1_3GHz.edi (un file per banda, REG1TEST).</summary>
+    public static string FileName(string call, string band)
+    {
+        call = (call.Trim().Length > 0 ? call.Trim() : "LOG").ToUpperInvariant();
+        var b = PBandName(band).Replace(" ", "").Replace(',', '_').Replace('.', '_');
+        var name = $"{call}_{b}.edi";
+        var bad = System.IO.Path.GetInvalidFileNameChars();
+        return string.Concat(name.Select(c => bad.Contains(c) || c == '/' || c == '\\' ? '_' : c));
+    }
+
     /// <summary>Codice di modo EDI: 1 SSB, 2 CW, 5 AM, 6 FM, 7 RTTY/MGM, 0 altro.</summary>
     public static int ModeCode(Mode m) => m switch
     {
@@ -123,7 +136,7 @@ public static class EdiWriter
     public static string Write(StationInfo me, EdiOptions o, string band, IEnumerable<Qso> log)
     {
         var fields = o.Fields ?? DefaultFields;
-        var qsos = log.Where(q => string.Equals(q.Band, band, StringComparison.OrdinalIgnoreCase)).OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).ToList();
+        var qsos = log.Where(q => string.Equals(BandOf(q), band, StringComparison.OrdinalIgnoreCase)).OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).ToList();
         var lines = new List<string>();
         var seenWwl = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var seenExc = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -207,7 +220,8 @@ public static class EdiWriter
     public static Dictionary<string, string> WriteAll(StationInfo me, EdiOptions o, IEnumerable<Qso> log)
     {
         var list = log.ToList();
-        return list.Select(q => q.Band).Where(b => b.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)
+        // mai bande unite in un file: un file per ogni banda, nome canonico della banda (70CM e 70cm sono la stessa)
+        return list.Select(BandOf).Where(b => b.Length > 0).Select(b => Model.Band.FromName(b)?.Name ?? b).Distinct(StringComparer.OrdinalIgnoreCase)
             .ToDictionary(b => b, b => Write(me, o, b, list), StringComparer.OrdinalIgnoreCase);
     }
 }

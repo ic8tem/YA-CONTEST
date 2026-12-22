@@ -21,6 +21,7 @@
    "serial"
   ]
  },
+ "serialPerBand": false,
  "rcvd": {
   "*": [
    {

@@ -464,6 +464,30 @@ public sealed partial class AppServices : IDisposable
         catch { return null; }
     }
 
+    /// <summary>
+    /// Contest VHF: locatore scritto diverso da quello del QSO precedente con la stessa stazione, dalla call history o dalle
+    /// banche dati (MasterVHF.dta, CALL3, EME/GHz, vhf.csv); null se combacia o non si sa nulla.
+    /// </summary>
+    public YaContest.Core.Data.ExpectedLocator? LocatorMismatch(string call, string written)
+    {
+        call = call.Trim().ToUpperInvariant();
+        if (call.Length < 3) return null;
+        try
+        {
+            var fromLog = _w.Session?.Log.Where(q => q.Call.Equals(call, StringComparison.OrdinalIgnoreCase) && !q.IsDupe)
+                .SelectMany(q => q.RcvdExch).LastOrDefault(x => x.Length >= 4 && x.Any(char.IsLetter) && YaContest.Core.Geo.Locator.IsValid(x));
+            string? hist = null;
+            if (!NoDb && HistoryFor(call) is { } h)
+                foreach (var k in new[] { "locator", "Loc1", "LOC1", "Grid", "GRID", "Locator", "loc1" })
+                    if (h.TryGetValue(k, out var v) && v.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(v)) { hist = v; break; }
+            IReadOnlyList<YaContest.Core.Data.LocatorCandidate>? db = null;
+            if (!NoDb && !(call.EndsWith("/P") || call.EndsWith("/M") || call.EndsWith("/MM") || call.EndsWith("/AM")))
+                lock (_locLock) db = _locators.Lookup(call).Candidates;
+            return YaContest.Core.Data.LocatorConfirm.Mismatch(written, fromLog, hist, db);
+        }
+        catch { return null; }
+    }
+
     /// <summary>Uscita dal campo nominativo: aggiorna mappa e rotore se richiesto.</summary>
     public void Lookup(string call)
     {
@@ -1915,6 +1939,7 @@ public sealed partial class AppServices : IDisposable
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
+                SerialPerBand = session.Def.IsSerialPerBand,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
@@ -2471,7 +2496,7 @@ public sealed partial class AppServices : IDisposable
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
                     foreach (var (band, text) in files)
-                        await File.WriteAllTextAsync(Path.Combine(dir, $"{call}_{band}.edi"), text, Encoding.Latin1);
+                        await File.WriteAllTextAsync(Path.Combine(dir, EdiWriter.FileName(call, band)), text, Encoding.Latin1);
                     _w.Toast($"Scritti {files.Count} file EDI in {dir}");
                     break;
                 }

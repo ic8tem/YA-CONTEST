@@ -956,6 +956,7 @@ public sealed partial class MainWindow : Window
             riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici e zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola)."
                                  : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici e le zone diverse da quella attesa.")
                 + " Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.";
+            if (IsLocatorContest(s.Def)) riskHint.Text += " VHF: anche le distanze oltre il massimo plausibile per banda e modo (spesso un locatore copiato male).";
             list.ItemsSource = risky.Select(r => new ListBoxItem
             {
                 Tag = r.Q.Id,
@@ -1508,7 +1509,7 @@ public sealed partial class MainWindow : Window
             case Key.Insert:
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
                 e.Handled = true; break;
-            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false)) { SendFKey(3); LogIt(); } e.Handled = true; break;
+            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false, () => { if (ExchangeValidOrWarn(false)) { SendFKey(3); LogIt(); } })) { SendFKey(3); LogIt(); } e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
@@ -1618,7 +1619,7 @@ public sealed partial class MainWindow : Window
         if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando
         if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
         { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
-        if (_s.EnterMode == "ct") { if (ExchangeComplete() && ExchangeValidOrWarn(force)) LogIt(); return; }
+        if (_s.EnterMode == "ct") { if (ExchangeComplete() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
         // ESM
         var ev = call.Length >= 3 && _session != null ? _session.Engine.Evaluate(Candidate(), _session.Log) : null;
         if (_run)
@@ -1630,14 +1631,14 @@ public sealed partial class MainWindow : Window
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro($"{Macro(5)} {Macro(2)}");
                 FocusNext(_call); return;
             }
-            if (!ExchangeValidOrWarn(force)) return;
+            if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
             SendFKey(3); LogIt();
         }
         else
         {
             if (call.Length == 0) return;
             if (!ExchangeComplete()) { SendFKey(4); FocusNext(_call); return; }
-            if (!ExchangeValidOrWarn(force)) return;
+            if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
             SendFKey(2); LogIt();
         }
     }

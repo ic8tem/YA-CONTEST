@@ -222,7 +222,7 @@ public static class EdiChecker
 
     /// <summary>QSO della banda nello stesso ordine in cui li scrive <see cref="EdiWriter"/>.</summary>
     static List<Qso>? BandQsos(IReadOnlyList<Qso>? log, string band) =>
-        log?.Where(q => string.Equals(q.Band, band, StringComparison.OrdinalIgnoreCase)).OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).ToList();
+        log?.Where(q => string.Equals(EdiWriter.BandOf(q), band, StringComparison.OrdinalIgnoreCase)).OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).ToList();
 
     /// <summary>Controlla il file EDI di una banda.</summary>
     public static List<EdiFinding> Check(string band, string ediText, IReadOnlyList<Qso>? log = null, EdiCheckOptions? o = null) =>

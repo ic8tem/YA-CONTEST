@@ -85,7 +85,7 @@ public sealed partial class AppServices
         var o = EdiOptionsFor(s, log);
         var files = EdiWriter.WriteAll(_s.Station, o, log);
         var call = (_s.Station.Call.Length > 0 ? _s.Station.Call : "LOG").Replace('/', '_');
-        var names = files.Keys.ToDictionary(b => b, b => $"{call}_{b}.edi", StringComparer.OrdinalIgnoreCase);
+        var names = files.Keys.ToDictionary(b => b, b => EdiWriter.FileName(call, b), StringComparer.OrdinalIgnoreCase);
         var cats = s.Def.Rules?.Categories.Select(c => c.Id).Where(x => x.Length > 0).ToList() ?? new List<string>();
         bool chosen = _s.EdiSectionFor(s.Def.Id).Length > 0;
         var co = new EdiCheckOptions

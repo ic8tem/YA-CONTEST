@@ -1,6 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // QSO da rivedere prima di mandare il log (File › Verifica del regolamento): nominativi che non sono in MASTER.SCP,
-// unici (lavorati una volta sola), zone diverse da quella attesa. Sono gli errori che il log checker trova più spesso
+// unici (lavorati una volta sola), zone diverse da quella attesa, distanze VHF poco plausibili. Sono gli errori che il log checker trova più spesso
 // (nominativo sbagliato = QSO tolto e penalità); l'operatore li rivede uno per uno e corregge quelli sbagliati.
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
@@ -94,6 +94,8 @@ public static class RiskyQsos
                         reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
                 }
             }
+            // VHF: distanza oltre il massimo plausibile per banda e modo (quasi sempre un locatore copiato male)
+            if (DistancePlausibility.Check(engine, q) is { } far) reasons.Add(far);
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
         return res;

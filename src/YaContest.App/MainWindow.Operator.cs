@@ -144,12 +144,15 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Vero se si può registrare; altrimenti avvisa, mette il fuoco sul campo sbagliato e non registra (Ctrl+Invio forza).</summary>
-    bool ExchangeValidOrWarn(bool force)
+    /// <remarks>Contest VHF: se il locatore scritto non torna con quello atteso si chiede conferma; con Sì si rifà
+    /// <paramref name="retry"/> (lo stesso Invio, che ora passa).</remarks>
+    bool ExchangeValidOrWarn(bool force, Action? retry = null)
     {
         if (force) return true;
         var bad = InvalidExchange();
         if (bad == null)
         {
+            if (retry != null && AskLocatorConfirm(retry)) return false;
             // avvisi morbidi (gli errori più frequenti nei controlli dei log): al primo Invio si avvisa, al secondo si registra
             var w = SoftWarnings();
             var sig = (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
@@ -170,10 +173,53 @@ public sealed partial class MainWindow
     }
 
     string _warnedSig = "";
+    string _locConfirmedSig = "";
+    bool _locAsking;
+
+    /// <summary>Indice del campo locatore se il contest è VHF (banda da 50 MHz in su) con scambio di locatore, altrimenti -1.</summary>
+    int VhfLocatorField(string call)
+    {
+        if (_session == null || Band.FromName(CurrentBand) is not { LowKHz: >= 50000 }) return -1;
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        int li = fields.ToList().FindIndex(f => f.Kind is "locator" or "locator4");
+        return li < _exch.Count ? li : -1;
+    }
+
+    /// <summary>
+    /// Contest VHF: locatore diverso da quello atteso (QSO precedente in questo log, call history, MasterVHF.dta, CALL3, vhf.csv):
+    /// domanda «JN61FW atteso (call history): registro JN61FX?». Invio = Sì (registra), Esc = No (torna sul locatore).
+    /// Vero se la domanda è aperta (non registrare ora).
+    /// </summary>
+    bool AskLocatorConfirm(Action retry)
+    {
+        if (Services == null || _locAsking) return _locAsking;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        int li = VhfLocatorField(call);
+        if (li < 0) return false;
+        var v = (_exch[li].Text ?? "").Trim().ToUpperInvariant();
+        var sig = call + "|" + v;
+        if (v.Length < 4 || sig == _locConfirmedSig) return false;
+        var exp = Services.LocatorMismatch(call, v);
+        if (exp == null) return false;
+        _locAsking = true;
+        var box = _exch[li];
+        var d = new QuickConfirmDialog("Locatore da confermare — " + call, YaContest.Core.Data.LocatorConfirm.Question(exp, v));
+        _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        {
+            _locAsking = false;
+            if (d.Yes && (_call.Text ?? "").Trim().ToUpperInvariant() == call && (box.Text ?? "").Trim().ToUpperInvariant() == v)
+            {
+                _locConfirmedSig = sig;
+                retry();
+            }
+            else { box.Focus(); box.SelectAll(); }
+        }));
+        return true;
+    }
 
     /// <summary>
     /// Dubbi sullo scambio che non bloccano: nominativo assente dai database con simili presenti, locatore diverso
-    /// da quello noto, progressivo fuori scala, distanza VHF insolita (gli errori tipici dei controlli dei log VHF).
+    /// da quello noto (fuori dai contest VHF, dove si chiede conferma), progressivo fuori scala.
     /// </summary>
     List<(int index, string message)> SoftWarnings()
     {
@@ -198,6 +244,8 @@ public sealed partial class MainWindow
                     case "iota" when Services != null:
                         foreach (var w in Services.Iotas.Warnings(call, v, Services.ExpectedIota(call))) res.Add((i, "IOTA: " + w));
                         break;
+                    case "locator" or "locator4" when VhfLocatorField(call) == i:
+                        break;   // contest VHF: lo chiede AskLocatorConfirm prima di registrare
                     case "locator" or "locator4":
                         var known = Services?.KnownLocator(call);
                         if (known != null && known.Length >= 4 && v.Length >= 4)
@@ -220,17 +268,7 @@ public sealed partial class MainWindow
                         break;
                 }
             }
-            int li = fields.ToList().FindIndex(f => f.Kind is "locator" or "locator4");
-            if (li >= 0 && li < _exch.Count && Band.FromName(CurrentBand) is { LowKHz: >= 140000 })
-            {
-                var lv = (_exch[li].Text ?? "").Trim();
-                var my = _s.Station.Locator;
-                if (lv.Length >= 4 && my.Length >= 4 && Locator.IsValid(lv) && Locator.IsValid(my))
-                {
-                    int km = Locator.IaruKm(my, lv.Length == 4 ? lv + "MM" : lv);
-                    if (km > 1500) res.Add((li, $"distanza {km:N0} km insolita su questa banda: controlla il locatore"));
-                }
-            }
+            // distanza VHF insolita: solo in File › Verifica del regolamento (RiskyQsos.ImplausibleDistance), non durante il traffico
         }
         catch { }
         return res;

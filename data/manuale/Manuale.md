@@ -345,13 +345,14 @@ Se un campo non va, il QSO non si registra: il messaggio dice cosa non va e il f
 Poi ci sono gli **avvisi morbidi**, gli errori più frequenti nei controlli dei log:
 
 - nominativo assente dai database, con simili presenti («forse …»);
-- locatore diverso da quello noto per quel nominativo;
-- progressivo molto più alto di quelli ricevuti nelle ultime due ore (servono almeno 10 QSO);
-- in VHF, distanza oltre 1500 km.
+- locatore diverso da quello noto per quel nominativo (fuori dai contest VHF; in VHF vedi sotto);
+- progressivo molto più alto di quelli ricevuti nelle ultime due ore (servono almeno 10 QSO).
 
 - IOTA: riferimento che non esiste nell'elenco, di un altro paese DXCC rispetto al nominativo, o diverso da quello che risulta per quel nominativo (dal log, dalla call history, da uno spot del cluster o dal paese).
 
 Al primo Invio compare l'avviso (in giallo, con «Invio di nuovo per registrare»); al secondo Invio il QSO si registra.
+
+**Contest VHF: locatore da confermare.** Nei contest con scambio di locatore (da 50 MHz in su), se il locatore ricevuto non torna con quello del QSO precedente con la stessa stazione in questo log, della call history o delle banche dati (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), prima di registrare compare una piccola domanda, per esempio «JN61FW atteso (call history): registro JN61FX?». **Invio** = Sì, il QSO si registra con il locatore scritto; **Esc** = No, si torna sul campo del locatore per correggerlo. Se la stazione è nota in più quadrati e il locatore scritto è uno di questi, non chiede nulla. Le distanze insolite non si segnalano durante il traffico, solo nella verifica del regolamento.
 
 ### IOTA: gruppo e moltiplicatore nell'altro modo
 
@@ -376,7 +377,7 @@ Scrivi e premi Invio:
 
 Il punteggio si ricalcola da solo a ogni QSO, modifica o cancellazione. I doppi restano nel log con «(dupe)» e valgono zero.
 
-**Stazioni /MM nel CQ WW (CW, SSB e RTTY).** Le marittime mobili non hanno paese: valgono solo come moltiplicatore di zona, mai come paese, senza avvisi. La zona è quella che ricevi (non si propone quella del nominativo di casa e non si confronta con cty.dat); i punti si contano dal continente di quella zona (I2XYZ/MM in zona 15 vale 1 punto per un italiano, non zero come lo stesso paese). Le zone a cavallo di due continenti (20, 28, 40) e una /MM senza zona valgono come altro continente. Nel WPX /MM non cambia il prefisso. Il progressivo inviato è il più alto già inviato + 1, quindi dopo una cancellazione non si ripete; nei contest VHF con le distanze il progressivo è per banda.
+**Stazioni /MM nel CQ WW (CW, SSB e RTTY).** Le marittime mobili non hanno paese: valgono solo come moltiplicatore di zona, mai come paese, senza avvisi. La zona è quella che ricevi (non si propone quella del nominativo di casa e non si confronta con cty.dat); i punti si contano dal continente di quella zona (I2XYZ/MM in zona 15 vale 1 punto per un italiano, non zero come lo stesso paese). Le zone a cavallo di due continenti (20, 28, 40) e una /MM senza zona valgono come altro continente. Nel WPX /MM non cambia il prefisso. Il progressivo inviato è il più alto già inviato + 1, quindi dopo una cancellazione non si ripete. Unico o da 001 su ogni banda lo decide il regolamento del contest (IARU R1 VHF/UHF/µW e quasi tutti i contest VHF a km: per banda; Field Day di Ferragosto: unico): la scelta si legge in **Impostazioni › Dati e categoria di questo contest**, riga «Progressivo».
 
 ### Correggere il log
 
@@ -429,6 +430,7 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 - nominativo che non è in MASTER.SCP (per /P, /MM e simili vale anche il nominativo di casa): «unico, non in MASTER.SCP» se lo hai lavorato una volta sola, altrimenti quante volte;
 - senza MASTER.SCP caricato, tutti i nominativi unici;
 - zona CQ o ITU diversa da quella attesa: dalla call history, o da cty.dat nei paesi con una zona sola (per USA, Canada, Russia asiatica, Australia, Brasile e gli altri paesi con più zone solo dalla call history). Le /MM del CQ WW non si confrontano.
+- contest VHF: distanza oltre il massimo plausibile per la banda e il modo, «spesso un locatore copiato male». Massimi in fonia e CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 e 9 cm 1000, 6 e 3 cm 900, 24 GHz 600, onde millimetriche 400–200; con FT8/FT4 e meteor scatter (MSK144, JT6M, FSK441) un po' di più (2 m: 2500 e 2400 km). I 6 m (Es, F2) non si controllano.
 
 **Doppio clic** su una riga apre **Modifica QSO**; dopo OK l'elenco si aggiorna. I nominativi giusti restano come sono: l'elenco serve a ricontrollarli, non toglie nulla.
 
@@ -1036,7 +1038,7 @@ Menu **File › Esporta**:
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 con l'intestazione e la categoria del contest, il punteggio dichiarato e i QTC |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | un file `NOMINATIVO_banda.edi` per banda (REG1TEST), nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
+| EDI (VHF)… | un file per banda (REG1TEST), mai bande diverse nello stesso file: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punti e moltiplicatori per banda, doppi, QTC, ODX, punteggio |

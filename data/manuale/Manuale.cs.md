@@ -88,7 +88,26 @@ Ve složce profilu:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Databáze › Stáhnout aktuální cty.dat a MASTER.SCP) stáhne `cty.dat` z country-files.com (AD1C) a `MASTER.SCP` ze supercheckpartial.com. Soubory se uloží do profilu; program je ihned znovu načte a znovu otevře závod, takže se země i body přepočítají. Zpráva ve spodní liště řekne, co bylo aktualizováno.
 
-**Aktualizace programu.** Při každém spuštění (po 15 sekundách) a pak každých 6 hodin YA-CONTEST zkontroluje na GitHubu, zda existuje novější verze (i testovací). Pokud ano, nabídne ji okno: ve Windows **Scarica e installa** (Stáhnout a nainstalovat) stáhne správný setup (64bitový nebo pro Windows 7 32bitový) a spustí ho, program se zavře a deníky i nastavení zůstanou; v ostatních systémech se otevře stránka vydání. **Salta questa versione** (Přeskočit tuto verzi) ji už při spuštění nenabízí. **Aiuto › Controlla aggiornamenti del programma** (Nápověda › Zkontrolovat aktualizace programu) provede kontrolu ručně; **Aiuto › Controllo automatico degli aggiornamenti** (Nápověda › Automatická kontrola aktualizací) ji zapne nebo vypne.
+**Aktualizace programu.** Při každém spuštění (po 15 sekundách) a pak každých 6 hodin YA-CONTEST zkontroluje na GitHubu, zda existuje novější verze. Ve výchozím nastavení vše udělá sám a **nikdy během závodu**: stáhne novou verzi na pozadí, ověří, že soubor je shodný se zveřejněným (SHA-256 uvedený na GitHubu), upozorní nápisem dole a nainstaluje ji **při zavření programu**; příště se už otevře aktualizovaný. Deník, nastavení i přenosný profil zůstanou. Způsob aktualizace závisí na tom, jak jste program nainstalovali:
+
+| Instalace | Jak se aktualizuje |
+|---|---|
+| Windows se setupem | Při zavření se tiše spustí nový setup (pokud jste instalovali pro všechny uživatele, Windows požádá o oprávnění správce). |
+| Linux s balíčkem .deb | Přes apt, jako zbytek systému: balíček sám přidá podepsaný archiv YA-CONTEST, takže aktualizace přijde přes **Aggiornamenti software** (Aktualizace softwaru) nebo příkazem `sudo apt update && sudo apt upgrade`; má-li systém automatické aktualizace (unattended-upgrades), nainstaluje se i sama. Program zde jen upozorní. |
+| Přenosná složka (zip pro Windows, tar.gz pro Linux, zip pro macOS) | Při zavření se nový balíček nakopíruje přes složku: vaše soubory (profil, portable.txt) zůstanou nedotčené. Složka musí být zapisovatelná; pokud není, otevře se stránka vydání. |
+
+**Aiuto › Aggiornamenti del programma** (Nápověda › Aktualizace programu) obsahuje: **Controlla adesso** (Zkontrolovat nyní); **Installa ora l'aggiornamento scaricato (e riapri)** (Nainstalovat staženou aktualizaci nyní (a znovu otevřít)); **Controllo automatico all'avvio e ogni 6 ore** (Automatická kontrola při spuštění a každých 6 hodin) ano/ne; **Scarica da solo e installa alla chiusura** (Stáhnout automaticky a nainstalovat při zavření) ano/ne (při «ne» se otevře okno s dotazem: **Installa ora e riapri** (Nainstalovat nyní a znovu otevřít), **Alla chiusura** (Při zavření), **Più tardi** (Později), **Salta questa versione** (Přeskočit tuto verzi)); **Anche le versioni di prova** (I testovací verze) ano/ne (při «ne» přicházejí jen oficiální verze).
+
+Instalace v Linuxu přes apt (jen jednou; pak aktualizace přicházejí samy):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Nebo stáhněte `ya-contest_<versione>_amd64.deb` ze stránky vydání a nainstalujte ho příkazem `sudo apt install ./ya-contest_<versione>_amd64.deb`: archiv se přidá sám. Příkazy jsou `ya-contest` a `ya-contest-vhf` a obě položky jsou v nabídce aplikací (Radioamatéři). Odstranění všeho: `sudo apt purge ya-contest`.
 
 **Přiložené databáze.** Balíček už obsahuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokátory VKV) a `vhfdb_eme_ghz.txt` (EME a GHz) ve složce programu `data/db`: check partial, N+1 a lokátory fungují hned. Soubor se stejným názvem ve složce profilu `dati` nahradí ten přiložený. Při prvním spuštění a pak každých 7 dní program sám stáhne aktuální `cty.dat` a `MASTER.SCP` (potichu; zpráva se objeví, jen když je něco nového). Lokátory VKV z robota IARU se samy nestahují, protože web to programům nedovoluje: zůstává přiložená kopie, dokud nevložíte novou do složky `dati`. Pokud check partial nenajde žádnou databázi, objeví se v panelu upozornění s nápravou.
 
@@ -131,7 +150,7 @@ Shora dolů:
 
 ### Stavový řádek
 
-Vlevo: `QSO`, `Punti` (body), `Molt.` (násobiče), `QTC`, `ODX` (VKV), `Rate` z posledních 10 spojení; pak velké skóre a stav zesilovače. Vpravo: text posledního vysílání (`TX: …` nebo `▶ F1 …` na fone) a zprávy programu, které po 8 sekundách zmizí.
+Vlevo: `QSO`, `Punti` (body), `Molt.` (násobiče), `QTC`, `ODX` (VKV), `Rate` z posledních 10 spojení; pak velké skóre a stav zesilovače. Je-li zapnuté, je tam i potlačení šumu `NR 1,2 %` (využití CPU; klepnutí = zapnout/vypnout). Vpravo: text posledního vysílání (`TX: …` nebo `▶ F1 …` na fone) a zprávy programu, které po 8 sekundách zmizí.
 
 ### Automatické rozvržení
 
@@ -203,7 +222,7 @@ Písmo rozhraní platí plně od příštího spuštění; velikost a neproporci
 
 **Check partial.** Čtyři skupiny: značky z MASTER.SCP/Master.dta, které obsahují to, co píšete (shodná barevně), **N+1** (značky lišící se jedním znakem, seřazené podle typické chyby daného druhu provozu), **Nel log** (v deníku: poslední spojení s podobnými značkami; šedě ta na aktuálním pásmu), **Call history / locatore** (call history / lokátor). Klepnutí na značku: přesune se do pole značky.
 
-**Násobiče podle pásma a druhu provozu** (**Visualizza › Moltiplicatori per banda e per modo…** (Zobrazení › Násobiče podle pásma a druhu provozu…) nebo **Ctrl+M**): okno s tabulkou pro každý typ násobiče (země, zóna, IOTA, provincie…); u každé navázané hodnoty zaškrtnutí ve sloupcích pásem a druhů provozu (CW, SSB, DIG), kde jste ji už navázali, a dole součty. Aktualizuje se samo při každém spojení; pole **Cerca** (Hledat) filtruje (např. DL, 14, EU-031). Pod každou tabulkou je souhrn: kolik jste jich navázali z kolika možných a seznam chybějících, pokud je množina známá (provincie, státy USA, sekce a ostatní seznamy závodu; zóny CQ 1–40 a ITU 1–90); u IOTA s načteným oficiálním seznamem počet podle kontinentů (EU, AF, AS, NA, OC, SA, AN). V mapě volba **Isole IOTA** (ostrovy IOTA) zobrazí navázané skupiny oranžově nad všemi skupinami seznamu.
+**Násobiče podle pásma a druhu provozu** (**Visualizza › Moltiplicatori per banda e per modo…** (Zobrazení › Násobiče podle pásma a druhu provozu…) nebo **Ctrl+M**): okno s tabulkou pro každý typ násobiče (země, zóna, IOTA, provincie…); u každé navázané hodnoty zaškrtnutí ve sloupcích pásem a druhů provozu (CW, SSB, DIG), kde jste ji už navázali, a dole součty. Aktualizuje se samo při každém spojení; pole **Cerca** (Hledat) filtruje (např. DL, 14, EU-031). Pod každou tabulkou je souhrn: kolik jste jich navázali z kolika možných a seznam chybějících, pokud je množina známá (provincie, státy USA, sekce a ostatní seznamy závodu; zóny CQ 1–40 a ITU 1–90); u IOTA s načteným oficiálním seznamem počet podle kontinentů (EU, AF, AS, NA, OC, SA, AN). U násobičů, které se počítají po pásmech (například powiaty v SP DX RTTY, 380 zkratek), je i řádek pro každé pásmo, «20 m: lavorati 12 su 380, mancano 368» (20 m: navázáno 12 z 380, chybí 368): klepnutím se otevře se seznamem těch, které na tom pásmu chybějí. V mapě volba **Isole IOTA** (ostrovy IOTA) zobrazí navázané skupiny oranžově nad všemi skupinami seznamu.
 
 **Průběh rate** (**Visualizza › Andamento del rate…** (Zobrazení › Průběh rate…) nebo **Ctrl+R**): okno, které se samo aktualizuje po každém spojení (a každých 30 sekund, protože rate posledních minut se mění i bez nových spojení). Duplikáty se nepočítají.
 
@@ -228,7 +247,7 @@ Písmo rozhraní platí plně od příštího spuštění; velikost a neproporci
 
 ### Nový závod
 
-**File › Nuovo contest…** (Soubor › Nový závod…) otevře seznam závodů. Do pole **Cerca** (Hledat) napište část názvu nebo kódu Cabrillo. Každý řádek ukazuje název, kód Cabrillo, druhy provozu, období a verzi propozic. Vpravo se volí rozsah (**Tutti** (Vše), **HF**, **VHF / UHF / SHF**) a zobrazení: **seznam** (dva řádky na závod, výchozí) nebo **tabulka** (jeden řádek na závod se sloupci Závod, Cabrillo, Druhy provozu, Pásma, Kdy; klik na titulek sloupce řadí, další klik pořadí obrátí; celý text se zobrazí po najetí myší). Zvolené zobrazení zůstane. **Apri** (Otevřít) nebo dvojklik: závod se otevře s novým deníkem `CODICE_AAAAMMGG_HHMM.yalog` ve složce deníků.
+**File › Nuovo contest…** (Soubor › Nový závod…) otevře seznam závodů. Do pole **Cerca** (Hledat) napište část názvu nebo kódu Cabrillo. Každý řádek ukazuje název, kód Cabrillo, druhy provozu, období a verzi propozic. Vpravo se volí rozsah (**Tutti** (Vše), **HF**, **VHF / UHF / SHF**) a zobrazení: **seznam** (dva řádky na závod, výchozí) nebo **tabulka** (jeden řádek na závod se sloupci Závod, Cabrillo, Druhy provozu, Pásma, Kdy; klik na titulek sloupce řadí, další klik pořadí obrátí; celý text se zobrazí po najetí myší). Zvolené zobrazení zůstane. Závody vyhrazené stanicím jiné země nebo ty, v nichž z vaší země nezískáte body, jsou zobrazeny **šedě** s důvodem vedle názvu (např. «in classifica solo stazioni in Germania» (hodnoceny jen stanice v Německu), «da fuori W/VE non si fanno punti» (mimo W/VE se body nezískávají)); země se určí ze značky v **Stazione** (Stanice). Zůstávají volitelné. **Apri** (Otevřít) nebo dvojklik: závod se otevře s novým deníkem `CODICE_AAAAMMGG_HHMM.yalog` ve složce deníků.
 
 Při spuštění program znovu otevře poslední závod a poslední deník. Pokud se závod otevře bez určeného deníku, soubor je `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Deník `.yalog` je textový soubor, do kterého se pouze připisuje: každé zad
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (čas) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (jen pokud je propozice připouštějí) |
 
-Kategorie slouží i při provozu více operátorů k volbě pravidel vysílání (kapitola 12). V IOTA již uložené slovo DXPEDITION zůstává.
+Kategorie slouží i při provozu více operátorů k volbě pravidel vysílání (kapitola 12). S overlayem **CLASSIC** (CQ WW a CQ WPX) program sám spočítá i skóre Classic vedle normálního (kapitola 5, *Hodiny provozu a přestávky*); bez slova CLASSIC v kategorii ho nepočítá. Cabrillo obsahuje kategorii, kterou jste zvolili. V IOTA již uložené slovo DXPEDITION zůstává.
 
 ## 5. Zadávání spojení
 
@@ -283,7 +302,7 @@ Pole soutěžního kódu se mění podle závodu a, pokud to propozice stanoví,
 
 ### Enter: ESM nebo styl CT/QARTest
 
-Položka **Impostazioni › Invio: … — cambia** (Nastavení › Enter: … — změnit) přepíná mezi režimy. Výchozí je ESM.
+Volí se v **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Nastavení › Transceiver, klíčovač a zvuk… › Klávesa Enter). Výchozí je ESM.
 
 **ESM (jako v N1MM)**, v RUN:
 
@@ -321,18 +340,21 @@ Před uložením program kontroluje pole:
 | Zóna ITU | 1–90 |
 | Pole se seznamem | hodnota je v seznamu přípustných (provincie, státy, sekce…) |
 
+V závodech UBA (UBA DX, PSK63, Spring, ON Contest) **sekce UBA, která není v seznamu**, nic neblokuje: spojení se uloží tak, jak je zapsané, a pod poli se objeví «⚠ sezione … non in elenco — accettata come scritta» (sekce … není v seznamu — přijata, jak je zapsána); spojení se také zařadí mezi spojení ke kontrole (File › Verifica del regolamento (Soubor › Kontrola podmínek)). «XXX» (nečlenové) v seznamu je: žádné upozornění, ale v UBA DX neplatí jako násobič. Belgické speciální značky (OR, OS, OQ, OP0…) se počítají jako samostatný prefix, určený jako ve WPX (OR50UBA → OR50, OS0S → OS0).
+
 Pokud pole nevyhovuje, spojení se neuloží: zpráva řekne, co je špatně, a fokus přejde na dané pole. **Ctrl+Enter** uloží i tak.
 
 Dále jsou tu **měkká upozornění**, nejčastější chyby při vyhodnocování deníků:
 
 - značka chybí v databázích, ale jsou tam podobné («forse …», «možná …»);
-- lokátor se liší od známého pro tuto značku;
-- pořadové číslo mnohem vyšší než přijatá za poslední dvě hodiny (je potřeba alespoň 10 spojení);
-- na VKV vzdálenost přes 1500 km.
+- lokátor jiný než ten známý pro tuto značku (mimo VKV závody; pro VKV viz níže);
+- pořadové číslo mnohem vyšší než čísla přijatá za poslední dvě hodiny (je potřeba aspoň 10 spojení).
 
 - IOTA: reference, která v seznamu neexistuje, patří k jiné zemi DXCC než značka, nebo se liší od té, která je pro tu značku známá (z deníku, z call history, ze spotu clusteru nebo ze země).
 
 Při prvním Enter se zobrazí upozornění (žlutě, s «Invio di nuovo per registrare» — znovu Enter pro uložení); při druhém Enter se spojení uloží.
+
+**VKV závody: lokátor k potvrzení.** V závodech s výměnou lokátoru (od 50 MHz výše), pokud přijatý lokátor nesouhlasí s lokátorem z předchozího spojení se stejnou stanicí v tomto deníku, z call history nebo z databází (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), objeví se před uložením krátký dotaz, například «JN61FW atteso (call history): registro JN61FX?» (očekáván JN61FW (call history): uložit JN61FX?). **Enter** = Ano, spojení se uloží se zapsaným lokátorem; **Esc** = Ne, vrátíte se do pole lokátoru a opravíte ho. Je-li stanice známa ve více čtvercích a zapsaný lokátor je jedním z nich, program se na nic neptá. Neobvyklé vzdálenosti se během provozu nehlásí, jen v kontrole podmínek.
 
 ### IOTA: skupina a násobič v druhém druhu provozu
 
@@ -355,7 +377,9 @@ Napište a stiskněte Enter:
 
 ### Duplicitní spojení, násobiče a body
 
-Skóre se samo přepočítá při každém spojení, úpravě nebo smazání. Duplicitní spojení zůstanou v deníku s «(dupe)» a mají nulovou hodnotu. Odesílané pořadové číslo je nejvyšší již odeslané + 1, takže se po smazání neopakuje; ve VKV závodech se vzdálenostmi je pořadové číslo vedeno pro každé pásmo zvlášť.
+Skóre se samo přepočítá při každém spojení, úpravě nebo smazání. Duplicitní spojení zůstanou v deníku s «(dupe)» a mají nulovou hodnotu.
+
+**Stanice /MM v CQ WW (CW, SSB a RTTY).** Námořní mobilní stanice nemají zemi: platí jen jako násobič zóny, nikdy jako země, bez upozornění. Zóna je ta, kterou přijmete (zóna domovské značky se nenabízí a neporovnává se s cty.dat); body se počítají podle kontinentu této zóny (I2XYZ/MM v zóně 15 má pro Itala hodnotu 1 bodu, ne nulu jako stejná země). Zóny ležící na dvou kontinentech (20, 28, 40) a /MM bez zóny se počítají jako jiný kontinent. Ve WPX /MM nemění prefix. Odesílané pořadové číslo je nejvyšší již odeslané + 1, takže se po smazání neopakuje. Zda je průběžné, nebo od 001 na každém pásmu, rozhodují podmínky závodu (IARU R1 VHF/UHF/µW a téměř všechny VKV závody na km: pro každé pásmo; Field Day di Ferragosto: průběžné): volbu najdete v **Impostazioni › Dati e categoria di questo contest** (Nastavení › Údaje a kategorie tohoto závodu), řádek «Progressivo» (Pořadové číslo).
 
 ### Oprava deníku
 
@@ -391,13 +415,32 @@ Mnoho pravidel omezuje hodiny provozu jednotlivého operátora: CQ WPX 36 hodin 
 - seznam úseků bez spojení, s těmi, které platí jako přestávka, i s těmi, které ne;
 - rady: v kolik hodin hodiny dojdou, když budete vysílat bez přerušení, kolik přestávek zbývá, hodiny dne s dosud nejmenším počtem spojení (nejlepší na přestávku).
 
-**Jak se počítá.** Stejně jako u log checkerů je každá minuta s alespoň jedním spojením (nebo jedním QTC ve WAE) provoz; řada minut bez spojení je platná přestávka jen tehdy, když dosáhne minimální délky, jinak se počítá jako provoz. Mezi dvěma spojeními proto nechte o minutu víc, než je minimum: pro přestávku 60 minut po spojení ve 12:00 další ve 13:01 nebo později (12:00 → 13:00 nechá jen 59 volných minut). Čas před prvním spojením a po posledním je přestávka; ve Stew Perry se i tyto minuty počítají jako provoz, pokud je mezera kratší než 30 minut. V ARRL RTTY Roundup platí jen dvě nejdelší přestávky. Pokud limit překročíte, program řekne, od kolika hodin a kolik spojení se nemusí započítat (mnoho pravidel počítá jen první hodiny).
+**Jak se počítá.** Stejně jako u log checkerů je každá minuta s alespoň jedním spojením (nebo jedním QTC ve WAE) provoz; řada minut bez spojení je platná přestávka jen tehdy, když dosáhne minimální délky, jinak se počítá jako provoz. Mezi dvěma spojeními proto nechte o minutu víc, než je minimum: pro přestávku 60 minut po spojení ve 12:00 další ve 13:01 nebo později (12:00 → 13:00 nechá jen 59 volných minut). Čas před prvním spojením a po posledním je přestávka; ve Stew Perry se i tyto minuty počítají jako provoz, pokud je mezera kratší než 30 minut. V ARRL RTTY Roundup platí jen dvě nejdelší přestávky. Pokud limit překročíte, program řekne, od kolika hodin a kolik spojení se nemusí započítat (mnoho pravidel počítá jen první hodiny). Je to jen upozornění: můžete dál zapisovat a spojení navíc zůstanou v deníku i ve skóre (i ve Sweepstakes, 24 hodin z 30): rozhodne log checker.
+
+**Skóre Classic.** Je-li v kategorii overlay CLASSIC (CQ WW, CQ WPX), objeví se pod skóre «Classic (prime 24 h di attività)» (Classic (prvních 24 h provozu)) se skóre jen za prvních 24 hodin provozu, počítaných jako výše s přestávkami aspoň 60 minut: podmínky říkají, že má-li deník víc, počítá se jen prvních 24. Pokud jste je překročili, řádek uvede, od kterého času se spojení do Classic nepočítají; normální skóre zůstává za celý deník. Stejný řádek je v souhrnu i v kontrole podmínek.
 
 **Ohlášené přestávky.** «Inizio pausa» (Začátek přestávky) a «Fine pausa» (Konec přestávky) označují přestávku, kterou právě děláte; «Aggiungi pausa…» (Přidat přestávku…) zapíše přestávku ručně (`gg/mm hh:mm - gg/mm hh:mm`, i jen `hh:mm - hh:mm`, s poznámkou za středníkem). Program řekne, zda je platná, zda je příliš krátká nebo zda je v ní spojení. Vždy se počítají minuty bez spojení v deníku: ohlášení přestávky slouží k jejímu sledování. Začátek závodu se odvozuje z pravidel a z prvního spojení; pomocí «Cambia inizio…» (Změnit začátek…) ho zvolíte sami.
 
 Když zbývá 30 a 10 minut provozu a když dojdou, objeví se upozornění ve spodní liště (vypíná se ve stejném okně).
 
 **Hodiny.** Při spuštění se program zeptá na čas serveru NTP (pool.ntp.org, pak time.google.com) a upozorní, pokud se hodiny PC liší o více než 2 sekundy, a řekne o kolik: je třeba je opravit ve Windows před závodem, protože časy spojení pocházejí z PC. Čas PC se nemění. Kontrola se vypíná nebo hned opakuje v okně hodin provozu; pokud není síť nebo je port UDP 123 zavřený, nic se nestane.
+
+### Kontrola podmínek a spojení ke kontrole
+
+**File › Verifica del regolamento** (Soubor › Kontrola podmínek) zkontroluje deník před odesláním: kategorii, výkon odeslaný v kódu nad maximum kategorie (ARRL DX mimo W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Odeslaný výkon 1000 W, kategorie LOW (max 100 W))), nepovolená spojení nebo spojení mimo segment, hodiny provozu a přestávky, skóre Classic, je-li deklarováno, pravidlo 10 minut a změny pásma u multi, pořadová čísla, která nerostou, kam a kdy deník poslat. Pod tím je seznam **QSO da rivedere** (spojení ke kontrole), jedno na řádek s důvodem:
+
+- značka, která není v MASTER.SCP (u /P, /MM a podobných platí i domovská značka): «unico, non in MASTER.SCP» (jedinečná, není v MASTER.SCP), pokud jste ji navázali jen jednou, jinak kolikrát;
+- bez načteného MASTER.SCP všechny jedinečné značky;
+- zóna CQ nebo ITU jiná než očekávaná: z call history, nebo z cty.dat u zemí s jedinou zónou (u USA, Kanady, asijského Ruska, Austrálie, Brazílie a dalších zemí s více zónami jen z call history). Stanice /MM v CQ WW se neporovnávají.
+- VKV závody: vzdálenost nad věrohodné maximum pro pásmo a druh provozu, «spesso un locatore copiato male» (často špatně zapsaný lokátor). Maxima pro fone a CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 a 9 cm 1000, 6 a 3 cm 900, 24 GHz 600, milimetrové vlny 400–200; s FT8/FT4 a meteor scatter (MSK144, JT6M, FSK441) o něco víc (2 m: 2500 a 2400 km). Pásmo 6 m (Es, F2) se nekontroluje.
+- ARRL 160 m: sekce ARRL/RAC, která nesouhlasí s oblastí značky (např. W1ABC, který předá STX; KH6 = PAC, KL7 = AK, KP4 = PR nebo VI, VE3 = ONE/ONN/ONS/GH). Během spojení se stejné upozornění objeví pod poli («— accettata come scritta» (přijata, jak je zapsána)) a spojení se uloží, jak je: v USA lze vysílat mimo vlastní oblast, přenosná «W1ABC/5» platí pro oblast 5.
+- hodnota přijatá mimo seznam (např. «sezione QQQ non in elenco» (sekce QQQ není v seznamu) v závodech UBA nebo powiat v SP DX RTTY, který není v oficiálním seznamu).
+
+**ARRL 10 m, smíšený kód.** W/VE a XE (také KH6 a KL7) předávají stát nebo provincii, DX stanice pořadové číslo. Pokud DX stanice předá zkratku nebo W/VE/XE předá číslo, spojení se uloží, jak je zapsané, s neblokujícím upozorněním pod poli («… — accettato come scritto» (… — přijato, jak je zapsáno)); kontrola podmínek uvede, kolik jich je. Spojení má svou bodovou hodnotu; číslo místo státu nedává násobič, zatímco u DX stanice násobič stejně vyplývá ze značky.
+
+**Dvojklik** na řádek otevře **Modifica QSO** (Upravit spojení); po OK se seznam aktualizuje. Správné značky zůstanou, jak jsou: seznam slouží k jejich opětovné kontrole, nic neodstraňuje.
+
+Ve WAE následuje seznam **QTC da rivedere** (QTC ke kontrole), jeden řádek na sérii: čas mimo dobu závodu; značka z přijatého řádku, která není v MASTER.SCP (je-li načten); neúplná série (méně řádků, než je uvedeno v «n/m») nebo řádek bez času, značky či čísla; číslování vlastních sérií přeskočené, opakované nebo pozpátku a série od stejné stanice přijatá dvakrát; víc než 10 QTC se stejnou stanicí; spojení hlášené samotné stanici; QTC v nepovoleném směru (EU-EU nebo DX-DX v CW/SSB).
 
 ## 6. Makra F1–F12
 
@@ -436,7 +479,7 @@ Klávesy F1–F12 (nebo tlačítka vpravo od řádku zadávání) odešlou makro
 | `<` a `>` (jen CW) | rychlost +2 nebo −2 WPM od tohoto místa; na konci zprávy se vrátí původní |
 | `{CR}` (jen RTTY) | nový řádek v tomto místě |
 
-V CW se 599 vždy změní na 5NN; v pořadovém čísle se nuly a devítky zkracují podle **Numeri tagliati in CW** (Zkrácená čísla v CW, kapitola 15).
+V CW se 599 vždy změní na 5NN; v pořadovém čísle se nuly a devítky zkracují podle **Numeri tagliati in CW** (Zkrácená čísla v CW, kapitola 15). Zóny a ostatní pole zůstávají vždy v číslicích: v CQ WW se vysílá «5NN 15», i když je pořadové číslo spojení stejné číslo jako zóna. V ARRL DX mimo W/VE se výkon vysílá přesně tak, jak ho zapíšete do *Potenza (W)* (Výkon (W)) v údajích stanice («5NN 100», «5NN 1000»): žádné automatické 1K nebo KW a žádná zkrácená čísla; dáváte-li přednost «KW» nebo «1TT», napište je do maker.
 
 ### Automatický nový řádek v RTTY
 
@@ -509,6 +552,8 @@ Dekódovaný text nezobrazuje časy; s časy UTC se zapisuje do souboru `log/dec
 **Značky z dekodéru.** Program čte dekódovaný text a vyčte z něj značku, i když přijde «slepená», jak se u skutečných signálů stává: v «CQCQW3RJ W3R J W3RJ» oddělí CQ přilepené na začátku, spojí rozdělené kousky («W3R J» → W3RJ) a ponechá tvar opakovaný nejčastěji. Značka platí, pokud přišla dvakrát nebo po CQ, TEST, DE či QRZ; MASTER.SCP, call history a deník ji potvrzují (značka, kterou databáze neznají, musí být opakovaná i po CQ). Když ji program rozpozná, značka v přijatém textu **zezelená** (klepnutí na «CQCQW3RJ» vloží W3RJ do pole), pod polem a nahoře v check partial se zobrazí **«Dal decodificatore: W3RJ (CQ)»** (Z dekodéru) (klepnutí = do pole) a v band map vznikne spot **SKM** na jejím kmitočtu. V **S&P**, je-li pole značky prázdné, značka se tam vloží sama (zaškrtávací pole **Nominativo dal decodificatore** (Značka z dekodéru), ve výchozím stavu zapnuté; nikdy pro duplicitní); v **RUN** se pole nemění: stačí klepnutí. Po QSY o více než 150 Hz se začíná znovu.
 
 **Zvukový skimmer (propustné pásmo přijímače).** Při zapnutém zaškrtávacím poli (výchozí) jde stejný zvuk z transceiveru také do skimmeru, který dekóduje **současně všechna CW uvnitř filtru** (tón od 200 do 3200 Hz, až 8 signálů, nejsilnější první, vzdálené i jen 70 Hz), nejen to na pitchi. Značky, které volají **CQ nebo TEST** (např. «CQ IZ0JNY», «TEST IZ0JNY») nebo se opakují, jdou do band map jako spoty **SKM** (světle modrý kosočtverec, «SKM nn wpm») na skutečném kmitočtu: dial + (tón − pitch), obráceně v CW-R. Abyste jich viděli víc, pomůže široký filtr (2,4–3 kHz); během vysílání skimmer neposlouchá a po každém QSY začíná znovu. Stavový řádek panelu ukazuje, kolik kanálů je otevřeno a kolik spotů dal. Čisté signály zvládá dobře zhruba od 5 dB nad šumem v 500 Hz (asi 10 dB v jeho kanálu 31 Hz), i při 38 WPM; při QRM, silném QSB nebo nepravidelném ručním klíčování může znaky ztratit nebo splést, proto platí jen to, co se opakuje nebo následuje po CQ/TEST.
+
+**Dekódování vedené MASTER.SCP a call history.** Se zaškrtávacím políčkem, které je ve výchozím stavu zapnuté (Impostazioni › Radio, keyer e audio (Nastavení › Transceiver, klíčovač a zvuk), platí pro CW i RTTY), se značky z dekodéru a skimmerů porovnávají s těmi, které očekáváte, že uslyšíte: MASTER.SCP/Master.dta, call history, značky již v deníku a ty v band map (poslední dvě mají větší váhu). Porovnání zohledňuje typické chyby druhu provozu: v CW zaměněné, ztracené nebo přebývající tečky a čárky (E↔T, S↔H, H↔5), falešné E nebo T na začátku či na konci, rozdělený znak nebo dva sloučené (W → AT), nerozpoznaný znak «*»; v RTTY ztracené přepnutí písmena/číslice (DLQABC → DL1ABC) a chybné bity kódu; v obou slova slepená ztracenou mezerou («DL1ABCTEST»). Více kopií stejné značky s různými chybami se sčítá. Pravidla: přečtená značka, která už v některém seznamu je, **se nemění**, ledaže jsou důkazy mnohem silnější; značka správného tvaru, která v žádném seznamu není (**nová stanice**), zůstane, jak je, s **«?»**, a opraví se, jen když kandidát už je v deníku nebo v band map; text, který není značkou («TDL1ABC», «W*WP»), se opraví, jen když je kandidát zjevně nejpravděpodobnější. **Přijatý text se nikdy nepřepisuje**: v okně zůstává dekódovaný; návrh «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Z dekodéru: DL1ABC (CQ · přečteno TDL1ABC)) ukazuje vedle přečtený text; **nejistá** značka se zobrazí s **«?»** a slaběji a v S&P jde sama do pole jen tehdy, přišla-li vícekrát stejná bez oprav (nová stanice), nikdy jde-li o nejistou opravu; v band map je nejistý SKM spot kurzívou s «?» a «forse …» (možná …, nejpravděpodobnější alternativa), opravený nese v komentáři «letto …» (přečteno …). V RTTY se značky volané po CQ/TEST/DE/QRZ nebo opakované (i uvnitř slov { } funkce Repeat Match) zvýrazní a navrhnou jako v CW, ale pole se samo nevyplní. V závodech, které zakazují databáze (např. WRTC), se používají jen značky z deníku. Měření na zkušebním stavu (`YaBench calls`, syntetický zvuk se skutečnými značkami z MASTER.SCP, každá pátá odebrána ze seznamu jako nová stanice): správné značky v CW z 52 na 55 % (58 % s band map), v RTTY s DeepRTTY z 66 na 68 % (73 % s band map; při −12 dB z 24 na 34 %, 48 % s band map), žádná správná značka nezměněná na špatnou a žádná nová stanice nepokažená; podrobnosti v tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Nápad z 2Tone (G3YYD). V závodě se značky a soutěžní kódy opakují («IC
 | Myš na textu | Účinek |
 |---|---|
 | klepnutí na slovo | do pole značky |
-| Shift + klepnutí | do pole soutěžního kódu |
-| klepnutí na číslo, na 6znakový lokátor nebo na slovo složené jen z písmen Q…P | do pole soutěžního kódu |
+| Shift + klepnutí | celý soutěžní kód řádku (viz níže); není-li v řádku kód, slovo do pole soutěžního kódu |
+| klepnutí na číslo, na 6znakový lokátor nebo na slovo složené jen z písmen Q…P; s už zapsanou značkou i na zkratku bez číslic (KR, MA) | celý soutěžní kód řádku, jako Shift + klepnutí |
 | tažení | vybírá; klepnutí použije výběr |
 | pravé tlačítko na slově | písmena ↔ číslice (např. «TOO» → «599», «QPQ» → «101»); znovu — návrat k přijaté podobě |
 
 Slova převedená pravým tlačítkem se zobrazují oranžově.
 
+**Kód z celého řádku.** Klepnutí na kód vyplní všechna pole najednou a opakované hodnoty vezme jen jednou: «599 123 123» → 599 a 123; «599 KR KR» → 599 a KR; «599 05 MA 05 MA» → 599, 05 a MA. Značky, TU, DE, BK a ostatní provozní slova se přeskočí. Pokud se opakování neshodují («599 123 128»), do pole jde nejpravděpodobnější hodnota (ta ze seznamu, pak nejčastěji opakovaná, pak nejbližší k číslu už přijatému od stejné stanice) a pod poli se objeví **«scambio incerto: Nr 123/128 — controlla»** (nejistý kód: Nr 123/128 — zkontrolujte), dokud pole nezměníte. Platí ve všech RTTY závodech a v ostatních digitálních druzích provozu.
+
 **Ztracené číslice (ztracený FIGS).** V RTTY může číslo dorazit jako písmena: deset písmen horní řady (Q W E R T Y U I O P) jsou číslice 1…0. Hodnota poslaná do číselného pole (RST, pořadové číslo, zóna…) se převede sama, ale jen pokud je výsledek pro dané pole věrohodný (RST 5x9, zóna CQ 1–40…). V písmenných polích a ve značce se nic nemění. Hodnota jde do prvního prázdného pole soutěžního kódu (nebo s 599/59), RST se přeskočí.
 
 ### QTC ve WAE v RTTY
 
-Se zapnutým režimem QTC (Ctrl+Z) a panelem nastaveným na «Ricezione» (Příjem) řádky `hhmm NOMINATIVO numero` z přijatého textu samy vyplní tabulku QTC (kapitola 9).
+Se zapnutým režimem QTC (Ctrl+Z) a panelem nastaveným na «Ricezione» (Příjem) řádky `hhmm NOMINATIVO numero` z přijatého textu samy vyplní tabulku QTC (kapitola 9). S otevřeným **oknem QTC** (Alt+Q) při příjmu naopak klepnutí na řádek přijatého textu ho celý zkopíruje do prvního volného řádku okna: vyhovují `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (čas 3–4 číslice, číslo 1–4 číslice); klepnutí na `QTC 3/10` vyplní sérii. Formát řádků bude možné přizpůsobit formátu ostatních programů.
 
 ## 9. SSB, hlasové zprávy a QTC
 
@@ -634,13 +681,49 @@ Pro každou klávesu řádek **SSB F1…F12**:
 | ■ | zastaví poslech |
 | composta (skládaný) | po souboru značka vyslovená písmeno po písmenu |
 
-**Skládaný hlas.** Do složky `voce` profilu (**Impostazioni › Apri cartella messaggi vocali…**, Nastavení › Otevřít složku hlasových zpráv…) vložte jednu nahrávku pro každé písmeno a číslici: `a.wav` … `z.wav`, `0.wav` … `9.wav` a `stroke.wav` pro lomítko «/». Zpráva označená «composta» vysloví značku z pole pomocí těchto nahrávek.
+**Skládaný hlas.** Do složky `voce` profilu (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Nastavení › Makra a hlasové zprávy… › Skládaný hlas › Otevřít složku) vložte jednu nahrávku pro každé písmeno a číslici: `a.wav` … `z.wav`, `0.wav` … `9.wav` a `stroke.wav` pro lomítko «/». Zpráva označená «composta» vysloví značku z pole pomocí těchto nahrávek.
 
 > ℹ Poznámka: V Linuxu a macOS rozlišují názvy souborů velká a malá písmena: používejte malá (`a.wav`).
 
 **TCI.** S **Audio e PTT via TCI** (Zvuk a PTT přes TCI, kapitola 10) jdou zprávy do transceiveru SunSDR/ExpertSDR přes TCI, včetně PTT, místo ze zvukové karty.
 
 Tlačítko F během vysílání zobrazuje vpravo dole `▶ Fn etichetta`. Pokud soubor chybí, program to oznámí.
+
+### Potlačení šumu při příjmu (RNNoise)
+
+> **DŮLEŽITÉ — posloucháte z PC, ne z transceiveru.** Vyčištěný zvuk jde **jen do sluchátek nebo reproduktorů připojených k PC** (výstup zvolený v **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Nastavení › Transceiver, klíčovač a zvuk › Zvuk › Výstup pro poslech)). Reproduktor a konektor sluchátek **transceiveru** dál dávají původní zvuk s veškerým šumem: program to změnit nemůže. Ztlumte hlasitost transceiveru (nebo přepojte sluchátka do PC), jinak uslyšíte oba zvuky současně, posunuté o několik desítek milisekund. Při prvním zapnutí to program připomene upozorněním.
+
+V SSB, AM a FM může program vyčistit přijímaný zvuk pomocí **RNNoise**, malé neuronové sítě pro odstranění šumu z řeči (Xiph.Org, licence BSD). Je to testovací funkce, **ve výchozím stavu vypnutá**.
+
+Cesta je: zvuk z transceiveru (stejný **Ingresso (dalla radio)** (Vstup (z transceiveru)) jako u dekodérů, nebo síťový zvuk transceiveru přes **Audio dalla rete** (Zvuk ze sítě)) → 48 kHz → RNNoise po úsecích 10 ms → smíchání s originálem → **Uscita per l'ascolto** (Výstup pro poslech) PC.
+
+| Políčko (Impostazioni › Radio, keyer e audio › Audio) | Výchozí | Co dělá |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Potlačení šumu v SSB (neuronová síť RNNoise)) | vypnuto | zapne vyčištěný poslech ve sluchátkách PC |
+| Uscita per l'ascolto (cuffie del PC) (Výstup pro poslech (sluchátka PC)) | výchozí | zvuková karta nebo sluchátka PC; **ne** zvuková karta připojená k transceiveru (ta slouží k vysílání) |
+| Miscela (% di audio ripulito) (Směs (% vyčištěného zvuku)) | 70 | 100 = jen vyčištěný zvuk; 70 = 70 % vyčištěného a 30 % původního; 0 = jen původní |
+| Riserva audio (ms) (Zvuková rezerva (ms)) | 30 | rezerva mezi vstupem a výstupem: vyšší = méně výpadků, ale větší zpoždění (se síťovým zvukem transceiveru aspoň 60) |
+
+**Ctrl+Shift+N** (nebo klepnutí na `NR` v dolní liště, nebo **Visualizza › Riduzione del rumore in SSB** (Zobrazit › Potlačení šumu v SSB)) ho zapne a vypne.
+
+**Jen ve fone.** V CW, RTTY a digitálních druzích provozu prochází zvuk **beze změny**: síť považuje stálé tóny za šum a odstraní je (ve zkouškách od 0 do −50 dB podle úrovně, tedy nepředvídatelně). Sluchátka PC přesto hrají dál.
+
+> ℹ Poznámka: Vstupní zvuková karta zůstává otevřená i pro dekodéry CW a RTTY: Windows a macOS to vždy dovolí; v Linuxu je potřeba PulseAudio nebo PipeWire (nebo zařízení ALSA «default» s dsnoop), jinak ji jeden z nich nedokáže otevřít a program to ohlásí.
+
+**Co čekat** (měření se syntetickou řečí filtrovanou na 300–2700 Hz a šumem ve stejném pásmu):
+
+| Signál/šum | Směs 70 % | Směs 100 % |
+|---|---|---|
+| 20 dB | šum mezi slovy −9 dB, řeč beze změny | šum −16 dB, řeč beze změny, některé artefakty |
+| 10 dB | šum −10 dB, řeč −2 dB, srozumitelnost beze změny | šum −26 dB, řeč −2 dB, srozumitelnost o něco nižší |
+| 5 dB | šum −10 dB, řeč −4 dB | řeč −6 dB: ztrácejí se části slov |
+| 0 dB | žádná výhoda | odstraní i řeč (−14 dB) |
+
+V praxi: se **silnými a středními** signály je poslech mnohem méně únavný (šum mezi slovy zmizí); se signály **na hranici** snižte směs nebo funkci vypněte, protože síť může odstranit i slabou řeč. Proto je výchozí směs 70 %.
+
+**Zpoždění a CPU.** Asi 60–70 ms od vstupu do sluchátek (10 ms zvukové karty, 20 ms sítě, rezerva, 10 ms výstupu). RNNoise využije asi 1–2 % jednoho jádra (0,12 ms na každých 10 ms zvuku na Xeonu 2,3 GHz) a méně než 1 MB paměti. V dolní liště `NR 1,2 %` ukazuje využití CPU; po najetí myší se zobrazí zpoždění, špička, pravděpodobnost řeči a výpadky zvuku (při chybě i v diagnostickém souboru).
+
+**Proč model z roku 2018.** Nejnovější model RNNoise (2025) odstraňuje řeč SSB, když jsou basy pod 250–300 Hz oříznuté, jak to dělá každý SSB filtr (−20 dB i u čisté řeči); model z roku 2018 (RNNoise 0.1.1) ji nechá nedotčenou. Podrobnosti v `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ V závodech WAE slouží panel **QTC (WAE)** k odesílání a přijímání QTC.
 | Registra serie (uložit sérii) | uloží QTC a vyprázdní řádky |
 
 Před uložením se kontroluje: značka stanice, série «číslo/řádky» se skutečně vyplněnými řádky, platné časy hhmm (3 číslice se doplní na 4 nulou na začátku), přítomnost čísla, limit na stanici. QTC se započítávají do skóre a do Cabrillo.
+
+**Okno QTC (Alt+Q).** Otevře samostatné okno pro značku v poli, nebo, je-li prázdné, pro poslední spojení. Pro Evropana se otevře v režimu **Ricezione** (Příjem): série už má počet možných řádků (např. «/10», nebo «/3», pokud jste už 7 přijali) a kurzor na čísle série, které udává odesílatel; řádky nad limit 10 QTC na stanici jsou vypnuté. V CW a SSB napište diktované řádky (Enter na čísle = další řádek); v RTTY klepněte na řádky přijatého textu nebo je vložte do pole «Riga» (Řádek). **Ctrl+Enter** uloží sérii. Mimo Evropu (nebo když zvolíte «Invio» (Odeslání)) okno připraví další sérii z **fronty** dosud nepředaných spojení: nejvýše 10, nikdy spojení samotné stanice, v rámci QTC, která s ní zbývají, s číslem série následujícím po posledním odeslaném; **Trasmetti serie** (Vyslat sérii) ji vyšle (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Označit jako předané) ji uloží a připraví další.
+
+**Připomínka.** Po spojení se stanicí, která vám ještě může dát QTC, se objeví «QTC? 3 ancora possibili con W1AW» (QTC? ještě 3 možné s W1AW); **Shift+Alt+Q** vyšle «QTC?» v CW nebo RTTY (ve fone se ptáte hlasem). Při psaní značky řádek pod poli ukáže «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 přijato, ještě 3 možné).
+
+**Směr QTC.** CW a SSB: jen od mimoevropských stanic k evropským. RTTY: podmínky DARC (§12) říkají «Only QTC traffic must be performed between different continents», tedy mezi stanicemi různých kontinentů; pro Evropana je to totéž jako «jen se zbytkem světa». QTC ve špatném směru je ohlášeno, ne zablokováno.
+
+**Váha násobičů.** Ve WAE má nová země hodnotu ×4 na 80 m, ×3 na 40 m a ×2 na 20, 15 a 10 m: ukazuje to řádek pod poli i band map («+4 molt.» (+4 nás.)). Pro Evropany se W, VE, VK, ZL, ZS, JA, BY, PY a asijské Rusko počítají podle oblasti značky: přenosná K1ABC/6 platí pro oblast za lomítkem (W6).
 
 ## 10. Transceiver, PTT, TUNE, síťové transceivery, zesilovače, rotátory
 
@@ -877,7 +968,7 @@ Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálního
 - **Ctrl+A**: zobrazí nebo skryje mapu pásma (ve velkém rozložení se sloupec zavře a deník se rozšíří);
 - v **Impostazioni › Rete…** (Nastavení › Síť…), oddíl **Band map**: **pořadí** (kmitočty vzestupně nebo sestupně shora dolů) a **volná místa**: je-li políčko zaškrtnuté, části pásma vzdálené od každého spotu nejméně 500 Hz (CW, RTTY, digitální) nebo 3,5 kHz (SSB, AM, FM) se obarví zvolenou barvou (výchozí průhledná zelená, #3338B000); obě hodnoty se mění tamtéž. Počítají se jen z přijatých spotů: místo bez spotů nemusí být na pásmu skutečně volné;
 
-- barvy jako v N1MM: zeleně ti, kdo mají cenu aspoň dvou různých násobičů, červeně ti, kdo mají cenu jednoho, světle modře nové, šedě a přeškrtnutě duplicitní; stav se přepočítá podle deníku při každé změně, podle pásma a druhu provozu;
+- barvy jako v N1MM: zeleně ti, kdo mají cenu aspoň dvou různých násobičů, červeně ti, kdo mají cenu jednoho, světle modře nové, šedě a přeškrtnutě duplicitní; bledě šedě (nepřeškrtnuté) stanice, se kterými vám podmínky nedovolí navázat spojení (ARRL DX z Itálie: kdo není W/VE). Zůstávají viditelné, počítají se jako obsazené kmitočty ve volných mezerách pro CQ a Ctrl+Nahoru/Dolů je přeskočí; stav se přepočítá podle deníku při každé změně, podle pásma a druhu provozu;
 - **komentář spotu se počítá**: program v něm čte hodnoty výměny, které otevřený závod potřebuje, a podle nich určí, zda je spot násobič. Rozpozná reference IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokátory («JN61FW»; se dvěma lokátory ve tvaru «IO91<ES>JN70» platí druhý, lokátor spotované stanice), zóny CQ («Z14», «zone 14», «CQZ 14») a ITU («ITU 28»), kódy seznamů závodu (provincie, státy USA, provincie VE, sekce…), pokud je v komentáři jen jeden nebo je tam klíčové slovo («PROV NA», «STATE IN», «DOK P03»). Běžná slova podobná kódům (IN, OR, ME, NA, TO…) platí jen po klíčovém slově. Co spot řekl, zůstává pro stanici známé, i když později přijde spot bez komentáře (např. z RBN); pokud komentář nic neříká, platí deník, call history, země (IOTA) a známé lokátory;
 - v závodech IOTA je vedle značky přečtená reference; pokud je násobič už navázán v druhu provozu spotu, ale na stejném pásmu chybí v druhém druhu provozu, zobrazí se **→SSB** (nebo **→CW**) a při příchodu spotu krátká zpráva dole («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Platí pro všechny závody, jejichž násobiče se počítají podle druhu provozu;
 - spoty z pásem mimo závod se nepřijímají; spoty druhů provozu mimo závod se nezobrazují (druh provozu je ten uvedený ve spotu, jinak se odvodí z kmitočtu);
@@ -1003,7 +1094,7 @@ Nabídka **File › Esporta** (Soubor › Export):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 s hlavičkou a kategorií závodu, deklarovaným skóre a QTC |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | jeden soubor `NOMINATIVO_banda.edi` na pásmo (REG1TEST), ve zvolené složce; druh provozu každého spojení v SSB/CW se odvodí z obou reportů (2 číslice = fone, 3 číslice = CW): 1 SSB, 2 CW, 3 vysíláno SSB a přijato CW, 4 vysíláno CW a přijato SSB. U smíšeného spojení stačí opravit přijatý report |
+| EDI (VHF)… | jeden soubor na pásmo (REG1TEST), nikdy různá pásma v jednom souboru: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, ve zvolené složce; druh provozu každého spojení v SSB/CW se odvodí z obou reportů (2 číslice = fone, 3 číslice = CW): 1 SSB, 2 CW, 3 vysíláno SSB a přijato CW, 4 vysíláno CW a přijato SSB. U smíšeného spojení stačí opravit přijatý report |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (štítky QSL, CSV pro tisk) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (souhrn skóre) | `NOMINATIVO_CONTEST_riepilogo.txt`: spojení, body a násobiče po pásmech, duplicitní, QTC, ODX, skóre |
@@ -1096,11 +1187,12 @@ Po OK se závod znovu otevře a body se přepočítají.
 | Filtro CW della radio (Hz) (CW filtr transceiveru, Hz) | 500 | šířka filtru transceiveru: dekodér v ní hledá a vodopád ji zobrazuje |
 | Pitch CW (Hz) (výška tónu CW, Hz) | 600 | výška tónu CW při příjmu nastavená na transceiveru |
 | Nominativo dal decodificatore (značka z dekodéru) | zapnuto | v S&P jde rozpoznaná značka sama do prázdného pole; v RUN je jen nabídnuta |
+| Decodifica guidata da MASTER.SCP e call history (Dekódování vedené MASTER.SCP a call history) | zapnuto | značky z dekodéru a skimmerů (CW a RTTY) porovnané s MASTER.SCP, call history, deníkem a band map; nejisté s «?», přijatý text se nikdy nepřepisuje |
 | Skimmer audio (banda passante del ricevitore) (zvukový skimmer, propustné pásmo přijímače) | zapnuto | dekóduje současně všechna CW uvnitř filtru transceiveru a vkládá je do band map (SKM) |
 | Canali dello skimmer audio (kanály zvukového skimmeru) | 8 | současně dekódované signály (1–16) |
 | SNR minimo dello skimmer audio (dB) (minimální SNR zvukového skimmeru, dB) | 10 | 4–30; nižší = více slabých signálů, ale více chyb |
 
-**Audio** (Zvuk): **Ingresso (dalla radio)** (Vstup, z transceiveru) a **Uscita (verso la radio)** (Výstup, do transceiveru), výchozí jsou výchozí zvukové karty.
+**Audio** (Zvuk): **Ingresso (dalla radio)** (Vstup, z transceiveru) a **Uscita (verso la radio)** (Výstup, do transceiveru), výchozí jsou výchozí zvukové karty. Dále **riduzione del rumore in SSB** (potlačení šumu v SSB) (RNNoise, ve výchozím stavu vypnuté), **Uscita per l'ascolto** (Výstup pro poslech) (sluchátka nebo reproduktory **PC**: vyčištěný zvuk je slyšet jen tam, ne z transceiveru), **Miscela** (Směs) (70 %) a **Riserva audio** (Zvuková rezerva) (30 ms): kapitola 9.
 
 **Schermo** (Obrazovka): **Disegno software** (Softwarové vykreslování) při černém okně, blikání nebo zamrzání se starými ovladači grafiky; platí od příštího spuštění.
 
@@ -1133,8 +1225,8 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | File (Soubor) | Nový závod, Otevřít deník, Otevřít složku deníků; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, štítky QSL, souhrn skóre); **Importa** (Import: deník Cabrillo nebo ADIF, definice N1MM, makra N1MM); Odeslat celý deník do Club Log; Připravit deníky EDI k odeslání; Kontrola podle pravidel; Konec (Alt+E) |
 | Modifica (Úpravy) | Vrátit poslední změnu deníku (Ctrl+Shift+Z); Upravit vybrané nebo poslední spojení (Ctrl+Shift+S); Smazat vybrané spojení (Del); Poznámka k aktuálnímu spojení (Alt+N) |
 | Visualizza (Zobrazení) | Násobiče podle pásma a druhu provozu (Ctrl+M); Hodiny provozu a přestávky (Ctrl+O); Průběh rate (Ctrl+R); Skóre (Alt+S); Band map zobrazit/skrýt (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa ve VKV závodech ano/ne; Řádky deníku (všechny, posledních 5, 10, 15, 20); Rozvržení panelů; Písma a velikost; **Tema** (Motiv: šest motivů NBMODES a navíc Arancione, Verde a Rosso) |
-| Impostazioni (Nastavení) | Stanice; Údaje a kategorie tohoto závodu; Transceiver, klíčovač a zvuk; Síť; Makra a hlasové zprávy; Enter: ESM ↔ styl CT/QARTest; **Banche dati** (Databáze: stáhnout cty.dat a MASTER.SCP, otevřít složku `dati`, seznam IOTA: stránka ke stažení a složka, znovu načíst databáze); Otevřít složku hlasových zpráv (`voce`) |
-| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Zkontrolovat aktualizace programu, Automatická kontrola ano/ne; diagnostický soubor; O programu a poděkování |
+| Impostazioni (Nastavení) | Stanice; Údaje a kategorie tohoto závodu; Transceiver, klíčovač a zvuk; Síť; Makra a hlasové zprávy (s tlačítkem pro složku `voce`); **Banche dati** (Databáze: stáhnout cty.dat a MASTER.SCP, otevřít složku `dati`, seznam IOTA: stránka ke stažení a složka, znovu načíst databáze) |
+| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Aktualizace programu (Zkontrolovat nyní, Nainstalovat nyní, automatická kontrola, instalace při zavření, testovací verze); diagnostický soubor; O programu a poděkování |
 
 ## 16. Klávesové zkratky
 
@@ -1157,6 +1249,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Ctrl+A | zobrazí nebo skryje mapu pásma / cluster |
 | Ctrl+O | hodiny provozu a přestávky (kapitola 5) |
 | Ctrl+B / Ctrl+Shift+B | natočí rotátor ke stanici / zastaví rotátor |
+| Ctrl+Shift+N | potlačení šumu v SSB (RNNoise) zapnuto / vypnuto; slyšet jen ve sluchátkách připojených k PC (kapitola 9) |
 | Alt+F3 | spot do clusteru pro značku v poli (nebo pro poslední QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: vlastní značka na aktuálním kmitočtu (ověřte, že to propozice dovolují) |
 | Alt+T | příkaz pro cluster |
@@ -1169,6 +1262,8 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | vrátí poslední změnu deníku |
 | Ctrl+Z | režim QTC (jen v závodech s QTC) |
+| Alt+Q | okno QTC pro WAE: příjem, nebo odeslání série mimo Evropu |
+| Shift+Alt+Q | požádá o «QTC?» v CW nebo RTTY |
 | Ctrl+K, Alt+K | v CW CW klávesnice; v RTTY pole volného textu |
 | Ctrl+↑ / Ctrl+↓ | předchozí / další spot, který není duplicitní (přepne do S&P) |
 | PgUp / PgDn | rychlost CW ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST je svobodný software: GNU General Public License v3.0 nebo novějš�
 | Síťové Icomy | převzato z wfview (GPL-3), který vychází z kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | z PC Controller 1K od IC8TEM |
 | Zvuk | miniaudio |
+| Potlačení šumu v SSB | RNNoise 0.1.1 od Jean-Marca Valina, Xiph.Org a Mozilla (BSD-3-Clause, soubor `RNNOISE-BSD.txt`) |
 | Země | cty.dat od AD1C (country-files.com) |
 | Zóny CQ a ITU | HB9HIL/hamradio-zones-geojson (MIT) |
 | Rozhraní | Avalonia (MIT); písma Inter a Roboto Mono (SIL Open Font License) |

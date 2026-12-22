@@ -88,7 +88,26 @@ Im Profilordner:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** lädt `cty.dat` von country-files.com (AD1C) und `MASTER.SCP` von supercheckpartial.com herunter. Die Dateien kommen ins Profil; das Programm liest sie sofort neu ein und öffnet den Contest erneut, sodass Länder und Punkte neu berechnet werden. Eine Meldung in der unteren Leiste zeigt, was aktualisiert wurde.
 
-**Programm-Updates.** Bei jedem Start (nach 15 Sekunden) und danach alle 6 Stunden prüft YA-CONTEST auf GitHub, ob es eine neuere Version gibt (auch Testversionen). Wenn ja, bietet ein Fenster sie an: unter Windows lädt **Scarica e installa** (Herunterladen und installieren) das passende Setup (64 Bit oder Windows 7 32 Bit) herunter und startet es, das Programm schließt sich, Logs und Einstellungen bleiben erhalten; auf anderen Systemen öffnet sich die Release-Seite. **Salta questa versione** (Diese Version überspringen) bietet sie beim Start nicht mehr an. **Aiuto › Controlla aggiornamenti del programma** (Hilfe › Nach Programm-Updates suchen) prüft von Hand; **Aiuto › Controllo automatico degli aggiornamenti** (Hilfe › Automatische Update-Prüfung) schaltet die Prüfung ein oder aus.
+**Programmaktualisierungen.** Bei jedem Start (nach 15 Sekunden) und danach alle 6 Stunden prüft YA-CONTEST auf GitHub, ob es eine neuere Version gibt. Standardmäßig erledigt es alles selbst und **nie während des Contests**: Es lädt die neue Version im Hintergrund herunter, prüft, ob die Datei mit der veröffentlichten identisch ist (von GitHub angegebener SHA-256), meldet es mit einem Hinweis unten und installiert sie **beim Schließen des Programms**; beim nächsten Mal startet es bereits aktualisiert. Log, Einstellungen und das portable Profil bleiben erhalten. Wie aktualisiert wird, hängt davon ab, wie Sie es installiert haben:
+
+| Installation | Wie aktualisiert wird |
+|---|---|
+| Windows mit dem Setup | Beim Schließen startet das neue Setup im Hintergrund (wenn Sie für alle Benutzer installiert hatten, fragt Windows nach Administratorrechten). |
+| Linux mit dem .deb-Paket | Mit apt, wie der Rest des Systems: Das Paket fügt das signierte Archiv von YA-CONTEST selbst hinzu, das Update kommt also über **Aggiornamenti software** (Aktualisierungsverwaltung) oder mit `sudo apt update && sudo apt upgrade`; hat das System automatische Updates (unattended-upgrades), wird es auch von selbst installiert. Das Programm meldet hier nur. |
+| Portabler Ordner (Windows-zip, Linux-tar.gz, macOS-zip) | Beim Schließen wird das neue Paket über den Ordner kopiert: Ihre eigenen Dateien (Profil, portable.txt) werden nicht angetastet. Der Ordner muss beschreibbar sein; ist er es nicht, öffnet sich die Release-Seite. |
+
+**Aiuto › Aggiornamenti del programma** (Hilfe › Programmaktualisierungen) enthält: **Controlla adesso** (Jetzt prüfen); **Installa ora l'aggiornamento scaricato (e riapri)** (Heruntergeladenes Update jetzt installieren (und neu öffnen)); **Controllo automatico all'avvio e ogni 6 ore** (Automatische Prüfung beim Start und alle 6 Stunden) ja/nein; **Scarica da solo e installa alla chiusura** (Selbst herunterladen und beim Schließen installieren) ja/nein (bei «nein» öffnet sich ein Fenster mit der Frage: **Installa ora e riapri** (Jetzt installieren und neu öffnen), **Alla chiusura** (Beim Schließen), **Più tardi** (Später), **Salta questa versione** (Diese Version überspringen)); **Anche le versioni di prova** (Auch Testversionen) ja/nein (bei «nein» kommen nur die offiziellen Versionen).
+
+Installation unter Linux mit apt (nur einmal; danach kommen die Updates von selbst):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Oder laden Sie `ya-contest_<versione>_amd64.deb` von der Release-Seite herunter und installieren Sie es mit `sudo apt install ./ya-contest_<versione>_amd64.deb`: Das Archiv wird von selbst hinzugefügt. Die Befehle sind `ya-contest` und `ya-contest-vhf`, und die beiden Einträge stehen im Anwendungsmenü (Amateurfunk). Um alles zu entfernen: `sudo apt purge ya-contest`.
 
 **Mitgelieferte Datenbanken.** Das Paket enthält bereits `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-Locatoren) und `vhfdb_eme_ghz.txt` (EME und GHz) im Ordner `data/db` des Programms: Check partial, N+1 und Locatoren funktionieren sofort. Eine gleichnamige Datei im Ordner `dati` des Profils ersetzt die mitgelieferte. Beim ersten Start und danach alle 7 Tage lädt das Programm selbst aktuelle `cty.dat` und `MASTER.SCP` herunter (still; nur wenn es etwas Neues gibt, erscheint eine Meldung). Die VHF-Locatoren des IARU-Robots werden nicht automatisch heruntergeladen, weil die Website das Programmen nicht erlaubt: Die mitgelieferte Kopie bleibt, bis Sie eine neue in den Ordner `dati` legen. Findet Check partial keine Datenbank, erscheint im Bereich ein Hinweis mit der Abhilfe.
 
@@ -131,7 +150,7 @@ Von oben nach unten:
 
 ### Statusleiste
 
-Links: `QSO`, `Punti` (Punkte), `Molt.` (Mult.), `QTC`, `ODX` (UKW), `Rate` über die letzten 10 QSOs; dann die Punktzahl in großer Schrift und der Status der Endstufe. Rechts: der Text der letzten Sendung (`TX: …` oder `▶ F1 …` in Fonie) und die Meldungen des Programms, die nach 8 Sekunden verschwinden.
+Links: `QSO`, `Punti` (Punkte), `Molt.` (Mult.), `QTC`, `ODX` (UKW), `Rate` über die letzten 10 QSOs; dann die Punktzahl in großer Schrift und der Status der Endstufe. Wenn eingeschaltet, steht dort auch die Rauschunterdrückung `NR 1,2 %` (verwendete CPU; Klick = ein/aus). Rechts: der Text der letzten Sendung (`TX: …` oder `▶ F1 …` in Fonie) und die Meldungen des Programms, die nach 8 Sekunden verschwinden.
 
 ### Automatische Anordnung
 
@@ -203,7 +222,7 @@ Die Oberflächenschrift wirkt vollständig ab dem nächsten Start; Größe und S
 
 **Check partial.** Vier Gruppen: Rufzeichen aus MASTER.SCP/Master.dta, die das Eingegebene enthalten (das identische farbig), **N+1** (Rufzeichen, die sich um ein Zeichen unterscheiden, sortiert nach dem typischen Fehler der Betriebsart), **Nel log** (Im Log) (letzte QSOs mit ähnlichen Rufzeichen; grau die auf dem aktuellen Band), **Call history / locatore** (Call History / Locator). Klick auf ein Rufzeichen: es kommt ins Rufzeichenfeld.
 
-**Multiplikatoren nach Band und Betriebsart** (**Visualizza › Moltiplicatori per banda e per modo…** (Ansicht › Multiplikatoren nach Band und Betriebsart…) oder **Ctrl+M**): ein Fenster mit einer Tabelle für jeden Multiplikatortyp (Land, Zone, IOTA, Provinz…); für jeden gearbeiteten Wert ein Häkchen in den Spalten der Bänder und Betriebsarten (CW, SSB, DIG), in denen Sie ihn schon gearbeitet haben, unten die Summen. Es aktualisiert sich bei jedem QSO selbst; das Feld **Cerca** (Suchen) filtert (z. B. DL, 14, EU-031). Unter jeder Tabelle steht eine Übersicht: wie viele Sie von wie vielen möglichen gearbeitet haben und die Liste der fehlenden, wenn die Menge bekannt ist (Provinzen, US-Staaten, Sektionen und die anderen Listen des Contests; CQ-Zonen 1–40 und ITU-Zonen 1–90); beim IOTA, mit geladener offizieller Liste, die Zählung nach Kontinent (EU, AF, AS, NA, OC, SA, AN). In der Karte zeigt die Auswahl **Isole IOTA** (IOTA-Inseln) die gearbeiteten Gruppen in Orange über allen Gruppen der Liste.
+**Multiplikatoren nach Band und Betriebsart** (**Visualizza › Moltiplicatori per banda e per modo…** (Ansicht › Multiplikatoren nach Band und Betriebsart…) oder **Ctrl+M**): ein Fenster mit einer Tabelle für jeden Multiplikatortyp (Land, Zone, IOTA, Provinz…); für jeden gearbeiteten Wert ein Häkchen in den Spalten der Bänder und Betriebsarten (CW, SSB, DIG), in denen Sie ihn schon gearbeitet haben, unten die Summen. Es aktualisiert sich bei jedem QSO selbst; das Feld **Cerca** (Suchen) filtert (z. B. DL, 14, EU-031). Unter jeder Tabelle steht eine Übersicht: wie viele Sie von wie vielen möglichen gearbeitet haben und die Liste der fehlenden, wenn die Menge bekannt ist (Provinzen, US-Staaten, Sektionen und die anderen Listen des Contests; CQ-Zonen 1–40 und ITU-Zonen 1–90); beim IOTA, mit geladener offizieller Liste, die Zählung nach Kontinent (EU, AF, AS, NA, OC, SA, AN). Für Multiplikatoren, die pro Band zählen (zum Beispiel die Powiats des SP DX RTTY, 380 Kürzel), gibt es auch eine Zeile pro Band, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 von 380 gearbeitet, 368 fehlen): Ein Klick öffnet sie mit der Liste der auf diesem Band fehlenden. In der Karte zeigt die Auswahl **Isole IOTA** (IOTA-Inseln) die gearbeiteten Gruppen in Orange über allen Gruppen der Liste.
 
 **Rate-Verlauf** (**Visualizza › Andamento del rate…** (Ansicht › Rate-Verlauf…) oder **Ctrl+R**): ein Fenster, das sich nach jedem QSO selbst aktualisiert (und alle 30 Sekunden, weil sich die Rate der letzten Minuten auch ohne neue QSOs ändert). Doppel-QSOs zählen nicht.
 
@@ -228,7 +247,7 @@ Die Oberflächenschrift wirkt vollständig ab dem nächsten Start; Größe und S
 
 ### Neuer Contest
 
-**File › Nuovo contest…** (Datei › Neuer Contest…) öffnet die Contest-Liste. Im Feld **Cerca** (Suchen) einen Teil des Namens oder des Cabrillo-Codes eingeben. Jede Zeile zeigt Name, Cabrillo-Code, Betriebsarten, Zeitraum und Version der Ausschreibung. Rechts wählt man den Bereich (**Tutti** (Alle), **HF**, **VHF / UHF / SHF**) und die Ansicht: **Liste** (zwei Zeilen pro Contest, Standard) oder **Tabelle** (eine Zeile pro Contest mit den Spalten Contest, Cabrillo, Betriebsarten, Bänder, Wann; ein Klick auf einen Spaltentitel sortiert, ein weiterer kehrt die Reihenfolge um; der vollständige Text erscheint, wenn man mit der Maus darüberfährt). Die gewählte Ansicht bleibt erhalten. **Apri** (Öffnen) oder Doppelklick: Der Contest wird mit einem neuen Log geöffnet, `CODICE_AAAAMMGG_HHMM.yalog` im Logordner.
+**File › Nuovo contest…** (Datei › Neuer Contest…) öffnet die Contest-Liste. Im Feld **Cerca** (Suchen) einen Teil des Namens oder des Cabrillo-Codes eingeben. Jede Zeile zeigt Name, Cabrillo-Code, Betriebsarten, Zeitraum und Version der Ausschreibung. Rechts wählt man den Bereich (**Tutti** (Alle), **HF**, **VHF / UHF / SHF**) und die Ansicht: **Liste** (zwei Zeilen pro Contest, Standard) oder **Tabelle** (eine Zeile pro Contest mit den Spalten Contest, Cabrillo, Betriebsarten, Bänder, Wann; ein Klick auf einen Spaltentitel sortiert, ein weiterer kehrt die Reihenfolge um; der vollständige Text erscheint, wenn man mit der Maus darüberfährt). Die gewählte Ansicht bleibt erhalten. Contests, die Stationen eines anderen Landes vorbehalten sind oder in denen man aus Ihrem Land keine Punkte macht, erscheinen **grau** mit dem Grund neben dem Namen (z. B. «in classifica solo stazioni in Germania» (in der Wertung nur Stationen in Deutschland), «da fuori W/VE non si fanno punti» (außerhalb W/VE keine Punkte)); das Land ergibt sich aus dem Rufzeichen unter **Stazione** (Station). Sie bleiben auswählbar. **Apri** (Öffnen) oder Doppelklick: Der Contest wird mit einem neuen Log geöffnet, `CODICE_AAAAMMGG_HHMM.yalog` im Logordner.
 
 Beim Start öffnet das Programm den letzten Contest und das letzte Log wieder. Wird ein Contest ohne angegebenes Log geöffnet, heißt die Datei `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Das Log `.yalog` ist eine Textdatei, an die nur angehängt wird: Jede Eingabe, �
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Zeit) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (nur wenn die Ausschreibung sie vorsieht) |
 
-Die Kategorie dient auch dem Multi-Operator-Betrieb zur Wahl der Senderegeln (Kapitel 12). Im IOTA bleibt das bereits gespeicherte Wort DXPEDITION erhalten.
+Die Kategorie dient auch dem Multi-Operator-Betrieb zur Wahl der Senderegeln (Kapitel 12). Mit dem Overlay **CLASSIC** (CQ WW und CQ WPX) berechnet das Programm auch die Classic-Punktzahl selbst, neben der normalen (Kapitel 5, *Betriebsstunden und Pausen*); ohne das Wort CLASSIC in der Kategorie wird sie nicht berechnet. Das Cabrillo enthält die von Ihnen gewählte Kategorie. Im IOTA bleibt das bereits gespeicherte Wort DXPEDITION erhalten.
 
 ## 5. QSOs eingeben
 
@@ -283,7 +302,7 @@ Die Felder des Austauschs ändern sich je nach Contest und, falls die Ausschreib
 
 ### Enter: ESM oder Stil CT/QARTest
 
-Der Menüpunkt **Impostazioni › Invio: … — cambia** (Einstellungen › Enter: … — ändern) wechselt zwischen den beiden Modi. Standard ist ESM.
+Gewählt wird unter **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Einstellungen › Funkgerät, Keyer und Audio… › Enter-Taste). Standard ist ESM.
 
 **ESM (wie bei N1MM)**, im RUN:
 
@@ -321,18 +340,21 @@ Vor dem Loggen prüft das Programm die Felder:
 | ITU-Zone | 1–90 |
 | Feld mit Liste | der Wert steht in der zulässigen Liste (Provinzen, Staaten, Sektionen…) |
 
+In den UBA-Contests (UBA DX, PSK63, Spring, ON Contest) blockiert eine **UBA-Sektion, die nicht in der Liste steht**, nicht: Das QSO wird wie geschrieben geloggt, und unter den Feldern erscheint «⚠ sezione … non in elenco — accettata come scritta» (Sektion … nicht in der Liste — wie geschrieben akzeptiert); das QSO landet auch unter den zu prüfenden QSOs (File › Verifica del regolamento (Datei › Regelprüfung)). «XXX» (Nichtmitglieder) steht in der Liste: keine Warnung, aber im UBA DX zählt es nicht als Multiplikator. Belgische Sonderrufzeichen (OR, OS, OQ, OP0…) zählen als eigenes Präfix, berechnet wie im WPX (OR50UBA → OR50, OS0S → OS0).
+
 Ist ein Feld nicht in Ordnung, wird das QSO nicht geloggt: Die Meldung sagt, was nicht stimmt, und der Fokus geht auf das Feld. **Ctrl+Enter** loggt trotzdem.
 
 Dann gibt es die **weichen Warnungen**, die häufigsten Fehler bei der Logprüfung:
 
 - Rufzeichen nicht in den Datenbanken, aber ähnliche vorhanden («forse …» (vielleicht …));
-- Locator weicht von dem für dieses Rufzeichen bekannten ab;
-- laufende Nummer viel höher als die in den letzten zwei Stunden empfangenen (mindestens 10 QSOs nötig);
-- auf UKW Entfernung über 1500 km.
+- Locator anders als der für dieses Rufzeichen bekannte (außerhalb von UKW-Contests; für UKW siehe unten);
+- laufende Nummer viel höher als die in den letzten zwei Stunden empfangenen (mindestens 10 QSOs nötig).
 
 - IOTA: Referenz, die es in der Liste nicht gibt, die zu einem anderen DXCC-Gebiet als das Rufzeichen gehört oder die von der für dieses Rufzeichen bekannten abweicht (aus dem Log, der Call History, einem Cluster-Spot oder dem Land).
 
 Beim ersten Enter erscheint die Warnung (gelb, mit «Invio di nuovo per registrare» (Erneut Enter zum Loggen)); beim zweiten Enter wird das QSO geloggt.
+
+**UKW-Contests: Locator bestätigen.** In Contests mit Locator-Austausch (ab 50 MHz), wenn der empfangene Locator nicht zu dem des vorigen QSO mit derselben Station in diesem Log, der Call History oder der Datenbanken (MasterVHF.dta, CALL3, EME/GHz, vhf.csv) passt, erscheint vor dem Loggen eine kleine Frage, zum Beispiel «JN61FW atteso (call history): registro JN61FX?» (JN61FW erwartet (Call History): JN61FX loggen?). **Enter** = Ja, das QSO wird mit dem geschriebenen Locator geloggt; **Esc** = Nein, zurück ins Locator-Feld zum Korrigieren. Ist die Station in mehreren Feldern bekannt und der geschriebene Locator einer davon, fragt es nichts. Ungewöhnliche Entfernungen werden während des Funkbetriebs nicht gemeldet, nur in der Regelprüfung.
 
 ### IOTA: Gruppe und Multiplikator in der anderen Betriebsart
 
@@ -355,7 +377,9 @@ Eingeben und Enter drücken:
 
 ### Doppel, Multiplikatoren und Punktzahl
 
-Die Punktzahl wird bei jedem QSO, jeder Änderung oder Löschung automatisch neu berechnet. Doppel bleiben mit «(dupe)» im Log und zählen null. Die gesendete laufende Nummer ist die höchste bereits gesendete + 1, sie wiederholt sich also nach einer Löschung nicht; in UKW-Contests mit Entfernungen gilt die laufende Nummer pro Band.
+Die Punktzahl wird bei jedem QSO, jeder Änderung oder Löschung automatisch neu berechnet. Doppel bleiben mit «(dupe)» im Log und zählen null.
+
+**/MM-Stationen im CQ WW (CW, SSB und RTTY).** Maritime-Mobile-Stationen haben kein Land: Sie zählen nur als Zonen-Multiplikator, nie als Land, ohne Warnungen. Die Zone ist die empfangene (die Zone des Heimatrufzeichens wird nicht vorgeschlagen und nicht mit cty.dat verglichen); die Punkte zählen nach dem Kontinent dieser Zone (I2XYZ/MM in Zone 15 ist für einen Italiener 1 Punkt wert, nicht null wie das eigene Land). Zonen auf zwei Kontinenten (20, 28, 40) und eine /MM ohne Zone zählen als anderer Kontinent. Im WPX ändert /MM das Präfix nicht. Die gesendete laufende Nummer ist die höchste bereits gesendete + 1, sie wiederholt sich also nach einer Löschung nicht. Ob durchgehend oder auf jedem Band ab 001, entscheidet die Ausschreibung des Contests (IARU R1 VHF/UHF/µW und fast alle UKW-Contests mit km-Wertung: pro Band; Field Day di Ferragosto: durchgehend): Die Wahl steht unter **Impostazioni › Dati e categoria di questo contest** (Einstellungen › Daten und Kategorie dieses Contests), Zeile «Progressivo» (Laufende Nummer).
 
 ### Das Log korrigieren
 
@@ -391,13 +415,32 @@ Viele Regeln begrenzen die Betriebsstunden des Einzelbetreibers: CQ WPX 36 von 4
 - die Liste der Abschnitte ohne QSO, mit denen, die als Pause gelten, und denen, die es nicht tun;
 - die Tipps: um wie viel Uhr die Stunden enden, wenn Sie ohne Unterbrechung funken, wie viele Pausen bleiben, die Tageszeiten mit den bisher wenigsten QSOs (die besten zum Pausieren).
 
-**Wie gezählt wird.** Wie bei den Log-Checkern ist jede Minute mit mindestens einem QSO (oder einem QTC im WAE) Betrieb; eine Folge von Minuten ohne QSO ist nur dann eine gültige Pause, wenn sie die Mindestdauer erreicht, sonst zählt sie als Betrieb. Lassen Sie zwischen zwei QSOs also eine Minute mehr als das Minimum: für eine Pause von 60 Minuten nach einem QSO um 12:00 das nächste um 13:01 oder später (12:00 → 13:00 lässt nur 59 freie Minuten). Die Zeit vor dem ersten QSO und nach dem letzten ist Pause; beim Stew Perry zählen auch diese Minuten als Betrieb, wenn die Lücke kürzer als 30 Minuten ist. Im ARRL RTTY Roundup gelten nur die zwei längsten Pausen. Wenn Sie die Grenze überschreiten, sagt das Programm, ab welcher Uhrzeit und wie viele QSOs möglicherweise nicht zählen (viele Regeln werten nur die ersten Stunden).
+**Wie gezählt wird.** Wie bei den Log-Checkern ist jede Minute mit mindestens einem QSO (oder einem QTC im WAE) Betrieb; eine Folge von Minuten ohne QSO ist nur dann eine gültige Pause, wenn sie die Mindestdauer erreicht, sonst zählt sie als Betrieb. Lassen Sie zwischen zwei QSOs also eine Minute mehr als das Minimum: für eine Pause von 60 Minuten nach einem QSO um 12:00 das nächste um 13:01 oder später (12:00 → 13:00 lässt nur 59 freie Minuten). Die Zeit vor dem ersten QSO und nach dem letzten ist Pause; beim Stew Perry zählen auch diese Minuten als Betrieb, wenn die Lücke kürzer als 30 Minuten ist. Im ARRL RTTY Roundup gelten nur die zwei längsten Pausen. Wenn Sie die Grenze überschreiten, sagt das Programm, ab welcher Uhrzeit und wie viele QSOs möglicherweise nicht zählen (viele Regeln werten nur die ersten Stunden). Es ist nur eine Warnung: Sie können weiter loggen, und die zusätzlichen QSOs bleiben im Log und in der Punktzahl (auch im Sweepstakes, 24 von 30 Stunden): Es entscheidet der Logchecker.
+
+**Classic-Punktzahl.** Steht in der Kategorie das Overlay CLASSIC (CQ WW, CQ WPX), erscheint unter der Punktzahl «Classic (prime 24 h di attività)» (Classic (erste 24 h Aktivität)) mit der Punktzahl nur der ersten 24 Stunden Aktivität, gezählt wie oben mit Pausen von mindestens 60 Minuten: Die Ausschreibung sagt, dass bei mehr Stunden im Log nur die ersten 24 zählen. Haben Sie sie überschritten, sagt die Zeile, ab welcher Uhrzeit die QSOs für Classic nicht zählen; die normale Punktzahl bleibt die des ganzen Logs. Dieselbe Zeile steht in der Zusammenfassung und in der Regelprüfung.
 
 **Erklärte Pausen.** «Inizio pausa» (Pause beginnen) und «Fine pausa» (Pause beenden) markieren die Pause, die Sie gerade machen; «Aggiungi pausa…» (Pause hinzufügen…) trägt eine von Hand ein (`gg/mm hh:mm - gg/mm hh:mm`, auch nur `hh:mm - hh:mm`, mit einer Notiz nach dem Semikolon). Das Programm sagt, ob sie gültig oder zu kurz ist oder ob ein QSO darin liegt. Es zählen immer die Minuten ohne QSO im Log: das Erklären der Pause dient dazu, sie zu verfolgen. Der Beginn des Contests ergibt sich aus den Regeln und dem ersten QSO; mit «Cambia inizio…» (Beginn ändern…) wählen Sie ihn selbst.
 
 Wenn noch 30 und 10 Minuten Betrieb übrig sind und wenn sie aufgebraucht sind, erscheint ein Hinweis in der unteren Leiste (abschaltbar im selben Fenster).
 
 **Uhr.** Beim Start fragt das Programm einen NTP-Server nach der Uhrzeit (pool.ntp.org, dann time.google.com) und warnt, wenn die PC-Uhr um mehr als 2 Sekunden abweicht, und sagt um wie viel: Sie muss vor dem Contest in Windows korrigiert werden, weil die QSO-Zeiten vom PC kommen. Die PC-Uhrzeit wird nicht verändert. Die Prüfung lässt sich im Fenster der Betriebsstunden abschalten oder sofort wiederholen; ohne Netz oder bei geschlossenem UDP-Port 123 passiert nichts.
+
+### Regelprüfung und zu prüfende QSOs
+
+**File › Verifica del regolamento** (Datei › Regelprüfung) prüft das Log vor dem Einsenden: Kategorie, im Austausch gesendete Leistung über dem Maximum der Kategorie (ARRL DX von außerhalb W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Gesendete Leistung 1000 W, Kategorie LOW (max. 100 W))), nicht zulässige QSOs oder außerhalb des Segments, Betriebsstunden und Pausen, Classic-Punktzahl falls angegeben, 10-Minuten-Regel und Bandwechsel bei Multi, nicht steigende laufende Nummern, wohin und wann das Log zu senden ist. Darunter steht die Liste der **QSO da rivedere** (zu prüfende QSOs), eines pro Zeile mit dem Grund:
+
+- Rufzeichen, das nicht in MASTER.SCP steht (bei /P, /MM und ähnlichen gilt auch das Heimatrufzeichen): «unico, non in MASTER.SCP» (einmalig, nicht in MASTER.SCP), wenn Sie es nur einmal gearbeitet haben, sonst wie oft;
+- ohne geladene MASTER.SCP alle einmaligen Rufzeichen;
+- CQ- oder ITU-Zone anders als erwartet: aus der Call History oder aus cty.dat in Ländern mit nur einer Zone (für USA, Kanada, asiatisches Russland, Australien, Brasilien und die anderen Länder mit mehreren Zonen nur aus der Call History). Die /MM-Stationen des CQ WW werden nicht verglichen.
+- UKW-Contests: Entfernung über dem plausiblen Maximum für Band und Betriebsart, «spesso un locatore copiato male» (oft ein falsch mitgeschriebener Locator). Maxima in Fonie und CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 und 9 cm 1000, 6 und 3 cm 900, 24 GHz 600, Millimeterwellen 400–200; mit FT8/FT4 und Meteorscatter (MSK144, JT6M, FSK441) etwas mehr (2 m: 2500 und 2400 km). 6 m (Es, F2) wird nicht geprüft.
+- ARRL 160 m: ARRL/RAC-Sektion, die nicht zum Gebiet des Rufzeichens passt (z. B. W1ABC, der STX gibt; KH6 = PAC, KL7 = AK, KP4 = PR oder VI, VE3 = ONE/ONN/ONS/GH). Während des QSO erscheint dieselbe Warnung unter den Feldern («— accettata come scritta» (wie geschrieben akzeptiert)), und das QSO wird so geloggt: In den USA darf man außerhalb des eigenen Gebiets funken, der Portabelbetrieb «W1ABC/5» gilt für Gebiet 5.
+- außerhalb der Liste akzeptierter Wert (z. B. «sezione QQQ non in elenco» (Sektion QQQ nicht in der Liste) in den UBA-Contests oder ein Powiat des SP DX RTTY, der nicht in der offiziellen Liste steht).
+
+**ARRL 10 m, gemischter Austausch.** W/VE und XE (auch KH6 und KL7) geben Staat oder Provinz, DX-Stationen eine laufende Nummer. Gibt eine DX-Station ein Kürzel oder eine W/VE/XE-Station eine Zahl, wird das QSO wie geschrieben geloggt, mit einer nicht blockierenden Warnung unter den Feldern («… — accettato come scritto» (… — wie geschrieben akzeptiert)); die Regelprüfung sagt, wie viele es sind. Das QSO bringt seine Punkte; eine Zahl statt des Staates gibt keinen Multiplikator, während bei einer DX-Station der Multiplikator ohnehin aus dem Rufzeichen kommt.
+
+**Doppelklick** auf eine Zeile öffnet **Modifica QSO** (QSO bearbeiten); nach OK wird die Liste aktualisiert. Richtige Rufzeichen bleiben, wie sie sind: Die Liste dient zum erneuten Prüfen, sie entfernt nichts.
+
+Im WAE folgt die Liste der **QTC da rivedere** (zu prüfende QTCs), eine Zeile pro Serie: Uhrzeit außerhalb der Contestzeit; Rufzeichen einer empfangenen Zeile, das nicht in MASTER.SCP steht (falls geladen); unvollständige Serie (weniger Zeilen als in «n/m» angegeben) oder Zeile ohne Uhrzeit, Rufzeichen oder Nummer; Nummerierung der eigenen Serien übersprungen, wiederholt oder rückwärts, und Serie derselben Station zweimal empfangen; mehr als 10 QTCs mit derselben Station; QSO an die Station selbst gemeldet; QTC in nicht zulässiger Richtung (EU-EU, oder DX-DX in CW/SSB).
 
 ## 6. Makros F1–F12
 
@@ -436,7 +479,7 @@ Die Tasten F1–F12 (oder die Schaltflächen rechts der Eingabezeile) senden das
 | `<` und `>` (nur CW) | Geschwindigkeit +2 oder −2 WPM ab dieser Stelle; am Ende der Nachricht zurück zur vorherigen |
 | `{CR}` (nur RTTY) | Zeilenumbruch an dieser Stelle |
 
-In CW wird 599 immer zu 5NN; in der laufenden Nummer werden Nullen und Neunen gemäß **Numeri tagliati in CW** (Abgekürzte Zahlen in CW) abgekürzt (Kapitel 15).
+In CW wird 599 immer zu 5NN; in der laufenden Nummer werden Nullen und Neunen gemäß **Numeri tagliati in CW** (Abgekürzte Zahlen in CW) abgekürzt (Kapitel 15). Zonen und die anderen Felder bleiben immer in Ziffern: Im CQ WW wird «5NN 15» gesendet, auch wenn die laufende Nummer des QSO dieselbe Zahl wie die Zone ist. Im ARRL DX von außerhalb W/VE wird die Leistung genau so gesendet, wie Sie sie unter *Potenza (W)* (Leistung (W)) in den Stationsdaten eintragen («5NN 100», «5NN 1000»): kein automatisches 1K oder KW und keine gekürzten Zahlen; wenn Sie «KW» oder «1TT» bevorzugen, schreiben Sie es in die Makros.
 
 ### Automatischer Zeilenumbruch in RTTY
 
@@ -509,6 +552,8 @@ Der dekodierte Text zeigt keine Uhrzeiten; mit UTC-Zeiten wird er in die Datei `
 **Rufzeichen aus dem Decoder.** Das Programm liest den decodierten Text und gewinnt das Rufzeichen auch dann, wenn es «verklebt» ankommt, wie bei echten Signalen: in «CQCQW3RJ W3R J W3RJ» trennt es das vorn angeklebte CQ ab, fügt zerbrochene Teile zusammen («W3R J» → W3RJ) und behält die am häufigsten wiederholte Form. Ein Rufzeichen gilt, wenn es zweimal oder nach CQ, TEST, DE oder QRZ angekommen ist; MASTER.SCP, Call History und Log bestätigen es (eines, das die Datenbanken nicht kennen, muss sowohl wiederholt als auch nach CQ kommen). Wird es erkannt, wird das Rufzeichen im empfangenen Text **grün** (ein Klick auf «CQCQW3RJ» setzt W3RJ ins Feld), unter dem Feld und oben im Check Partial erscheint **«Dal decodificatore: W3RJ (CQ)»** (Vom Decoder) (Klick = ins Feld), und in der Bandmap entsteht auf seiner Frequenz ein **SKM**-Spot. In **S&P** kommt das Rufzeichen von selbst ins leere Rufzeichenfeld (Kästchen **Nominativo dal decodificatore** (Rufzeichen aus dem Decoder), standardmäßig an; nie bei einem Doppel); in **RUN** bleibt das Feld unberührt: ein Klick genügt. Nach einem QSY von mehr als 150 Hz beginnt alles von vorn.
 
 **Audio-Skimmer (Durchlassbereich des Empfängers).** Mit dem standardmäßig eingeschalteten Kästchen geht dasselbe Audio des Funkgeräts auch an einen Skimmer, der **alle CW-Signale im Filter gleichzeitig** decodiert (200 bis 3200 Hz Tonhöhe, bis zu 8 Signale, die stärksten zuerst, auch nur 70 Hz auseinander), nicht nur das auf dem Pitch. Rufzeichen, die **CQ oder TEST** rufen (z. B. «CQ IZ0JNY», «TEST IZ0JNY») oder sich wiederholen, kommen als **SKM**-Spots (hellblaue Raute, «SKM nn wpm») auf der wahren Frequenz in die Bandmap: Dial + (Ton − Pitch), umgekehrt in CW-R. Um mehr zu sehen, hilft ein breites Filter (2,4–3 kHz); beim Senden hört der Skimmer nicht zu, und bei jedem QSY beginnt er neu. Die Statuszeile des Bereichs zeigt, wie viele Kanäle offen sind und wie viele Spots er geliefert hat. Saubere Signale ab etwa 5 dB über dem Rauschen in 500 Hz (etwa 10 dB in seinem 31-Hz-Kanal) verarbeitet er gut, auch bei 38 WPM; bei QRM, starkem QSB oder unregelmäßiger Handtastung kann er Zeichen verlieren oder falsch lesen, deshalb gilt nur, was sich wiederholt oder auf CQ/TEST folgt.
+
+**Durch MASTER.SCP und Call History geführte Dekodierung.** Mit dem standardmäßig eingeschalteten Kästchen (Impostazioni › Radio, keyer e audio (Einstellungen › Funkgerät, Keyer und Audio), gilt für CW und RTTY) werden die Rufzeichen des Decoders und der Skimmer mit denen verglichen, die man zu hören erwartet: MASTER.SCP/Master.dta, Call History, bereits geloggte Rufzeichen und die in der Bandmap (diese beiden zählen mehr). Der Vergleich berücksichtigt die typischen Fehler der Betriebsart: in CW vertauschte, verlorene oder zusätzliche Punkte und Striche (E↔T, S↔H, H↔5), ein falsches E oder T vorne oder hinten, ein zerteiltes Zeichen oder zwei verschmolzene (W → AT), ein nicht erkanntes Zeichen «*»; in RTTY die verlorene Buchstaben/Ziffern-Umschaltung (DLQABC → DL1ABC) und falsche Bits des Codes; in beiden durch das verlorene Leerzeichen zusammengeklebte Wörter («DL1ABCTEST»). Mehrere Kopien desselben Rufzeichens mit verschiedenen Fehlern summieren sich. Die Regeln: Ein gelesenes Rufzeichen, das schon in einer Liste steht, **wird nicht geändert**, außer bei viel stärkeren Hinweisen; eines mit richtiger Form, das in keiner Liste steht (eine **neue Station**), bleibt, wie es ist, mit dem **«?»**, und wird nur korrigiert, wenn der Kandidat schon im Log oder in der Bandmap ist; ein Text, der kein Rufzeichen ist («TDL1ABC», «W*WP»), wird nur korrigiert, wenn der Kandidat klar der wahrscheinlichste ist. Der **empfangene Text wird nie umgeschrieben**: Im Fenster bleibt der dekodierte; der Vorschlag «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Vom Decoder: DL1ABC (CQ · gelesen TDL1ABC)) zeigt den gelesenen Text daneben; ein **unsicheres** Rufzeichen erscheint mit dem **«?»** und blasser und geht in S&P nur dann von selbst ins Feld, wenn es mehrmals gleich ohne Korrekturen kam (neue Station), nie bei einer unsicheren Korrektur; in der Bandmap ist ein unsicherer SKM-Spot kursiv mit «?» und «forse …» (vielleicht …, die wahrscheinlichste Alternative), ein korrigierter trägt «letto …» (gelesen …) im Kommentar. In RTTY werden die nach CQ/TEST/DE/QRZ gerufenen oder wiederholten Rufzeichen (auch in den { }-Wörtern von Repeat Match) hervorgehoben und wie in CW vorgeschlagen, aber das Feld füllt sich nicht von selbst. In Contests, die Datenbanken verbieten (z. B. WRTC), werden nur die Rufzeichen des Logs verwendet. Messungen auf dem Prüfstand (`YaBench calls`, synthetisches Audio mit echten Rufzeichen aus MASTER.SCP, jedes fünfte als neue Station aus der Liste genommen): richtige Rufzeichen in CW von 52 auf 55 % (58 % mit Bandmap), in RTTY mit DeepRTTY von 66 auf 68 % (73 % mit Bandmap; bei −12 dB von 24 auf 34 %, 48 % mit Bandmap), kein richtiges Rufzeichen in ein falsches geändert und keine neue Station verdorben; Details in tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Eine Idee von 2Tone (G3YYD). In einem Contest wiederholen sich Rufzeichen und Au
 | Maus auf dem Text | Wirkung |
 |---|---|
 | Klick auf ein Wort | ins Rufzeichenfeld |
-| Shift + Klick | in ein Feld des Austauschs |
-| Klick auf eine Zahl, einen 6-stelligen Locator oder ein Wort nur aus den Buchstaben Q…P | in ein Feld des Austauschs |
+| Shift + Klick | der ganze Austausch der Zeile (siehe unten); steht in der Zeile kein Austausch, das Wort in ein Feld des Austauschs |
+| Klick auf eine Zahl, einen 6-stelligen Locator oder ein Wort nur aus den Buchstaben Q…P; mit bereits geschriebenem Rufzeichen auch auf ein Kürzel ohne Ziffern (KR, MA) | der ganze Austausch der Zeile, wie Shift + Klick |
 | Ziehen | markiert; der Klick verwendet die Markierung |
 | Rechtsklick auf ein Wort | Buchstaben ↔ Ziffern (z. B. «TOO» → «599», «QPQ» → «101»); erneut, zurück wie empfangen |
 
 Mit Rechtsklick umgewandelte Wörter erscheinen orange.
 
+**Austausch der ganzen Zeile.** Ein Klick auf den Austausch füllt alle Felder auf einmal und nimmt wiederholte Werte nur einmal: «599 123 123» → 599 und 123; «599 KR KR» → 599 und KR; «599 05 MA 05 MA» → 599, 05 und MA. Rufzeichen, TU, DE, BK und die anderen Dienstwörter werden übersprungen. Stimmen die Wiederholungen nicht überein («599 123 128»), kommt der wahrscheinlichste Wert ins Feld (der aus der Liste, dann der am häufigsten wiederholte, dann der, der der bereits von derselben Station empfangenen Nummer am nächsten ist), und unter den Feldern erscheint **«scambio incerto: Nr 123/128 — controlla»** (unsicherer Austausch: Nr 123/128 — prüfen), bis Sie die Felder ändern. Gilt in allen RTTY-Contests und in den anderen digitalen Betriebsarten.
+
 **Verlorene Ziffern (verlorenes FIGS).** In RTTY kann eine Zahl als Buchstaben ankommen: Die zehn Buchstaben der oberen Reihe (Q W E R T Y U I O P) sind die Ziffern 1…0. Ein an ein numerisches Feld (RST, laufende Nummer, Zone…) übergebener Wert wird automatisch umgewandelt, aber nur, wenn das Ergebnis für dieses Feld plausibel ist (RST 5x9, CQ-Zone 1–40…). In alphabetischen Feldern und im Rufzeichen ändert sich nichts. Der Wert kommt in das erste leere Feld des Austauschs (oder eines mit 599/59), wobei das RST übersprungen wird.
 
 ### QTC im WAE in RTTY
 
-Bei aktivem QTC-Modus (Ctrl+Z) und dem Bereich auf «Ricezione» (Empfang) füllen die Zeilen `hhmm NOMINATIVO numero` des empfangenen Texts die QTC-Tabelle automatisch (Kapitel 9).
+Bei aktivem QTC-Modus (Ctrl+Z) und dem Bereich auf «Ricezione» (Empfang) füllen die Zeilen `hhmm NOMINATIVO numero` des empfangenen Texts die QTC-Tabelle automatisch (Kapitel 9). Mit geöffnetem **QTC-Fenster** (Alt+Q) im Empfang dagegen kopiert ein Klick auf eine Zeile des empfangenen Textes sie ganz in die erste freie Zeile des Fensters: `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` sind gültig (Uhrzeit 3–4 Ziffern, Nummer 1–4 Ziffern); ein Klick auf `QTC 3/10` füllt die Serie aus. Das Zeilenformat lässt sich später an das der anderen Programme anpassen.
 
 ## 9. SSB, Sprachnachrichten und QTC
 
@@ -634,13 +681,49 @@ Für jede Taste eine Zeile **SSB F1…F12**:
 | ■ | stoppt das Probehören |
 | composta (zusammengesetzt) | nach der Datei das Rufzeichen, Buchstabe für Buchstabe gesprochen |
 
-**Zusammengesetzte Sprache.** Legen Sie in den Ordner `voce` des Profils (**Impostazioni › Apri cartella messaggi vocali…** (Einstellungen › Ordner für Sprachnachrichten öffnen…)) eine Aufnahme pro Buchstabe und Ziffer: `a.wav` … `z.wav`, `0.wav` … `9.wav` und `stroke.wav` für den Schrägstrich «/». Eine mit «composta» markierte Nachricht spricht das Rufzeichen im Feld mit diesen Aufnahmen.
+**Zusammengesetzte Sprache.** Legen Sie in den Ordner `voce` des Profils (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella** (Einstellungen › Makros und Sprachnachrichten… › Zusammengesetzte Sprache › Ordner öffnen)) eine Aufnahme pro Buchstabe und Ziffer: `a.wav` … `z.wav`, `0.wav` … `9.wav` und `stroke.wav` für den Schrägstrich «/». Eine mit «composta» markierte Nachricht spricht das Rufzeichen im Feld mit diesen Aufnahmen.
 
 > ℹ Hinweis: Unter Linux und macOS unterscheiden Dateinamen Groß- und Kleinschreibung: Verwenden Sie Kleinbuchstaben (`a.wav`).
 
 **TCI.** Mit **Audio e PTT via TCI** (Audio und PTT über TCI) (Kapitel 10) gehen die Nachrichten über TCI an das Funkgerät SunSDR/ExpertSDR, PTT eingeschlossen, statt über die Soundkarte.
 
 Die F-Schaltfläche zeigt während der Sendung unten rechts `▶ Fn etichetta` (Beschriftung). Fehlt die Datei, meldet es das Programm.
+
+### Rauschunterdrückung im Empfang (RNNoise)
+
+> **WICHTIG — gehört wird am PC, nicht am Funkgerät.** Das bereinigte Audio kommt **nur aus den am PC angeschlossenen Kopfhörern oder Lautsprechern** (der Ausgang, der unter **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Einstellungen › Funkgerät, Keyer und Audio › Audio › Ausgang zum Hören) gewählt ist). Lautsprecher und Kopfhörerbuchse **des Funkgeräts** liefern weiter das Originalaudio mit dem ganzen Rauschen: Das Programm kann das nicht ändern. Drehen Sie die Lautstärke des Funkgeräts herunter (oder stecken Sie die Kopfhörer am PC an), sonst hören Sie beide Audios zusammen, um einige zehn Millisekunden versetzt. Beim ersten Einschalten erinnert das Programm mit einem Hinweis daran.
+
+In SSB, AM und FM kann das Programm das Empfangsaudio mit **RNNoise** bereinigen, einem kleinen neuronalen Netz, das Rauschen aus Sprache entfernt (Xiph.Org, BSD-Lizenz). Es ist eine Testfunktion, **standardmäßig aus**.
+
+Der Weg ist: Audio vom Funkgerät (derselbe **Ingresso (dalla radio)** (Eingang (vom Funkgerät)) wie für die Decoder oder das Netzwerk-Audio des Funkgeräts mit **Audio dalla rete** (Audio aus dem Netzwerk)) → 48 kHz → RNNoise in Stücken zu 10 ms → Mischung mit dem Original → **Uscita per l'ascolto** (Ausgang zum Hören) des PCs.
+
+| Kästchen (Impostazioni › Radio, keyer e audio › Audio) | Standard | Funktion |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Rauschunterdrückung in SSB (neuronales Netz RNNoise)) | aus | schaltet das bereinigte Hören über die PC-Kopfhörer ein |
+| Uscita per l'ascolto (cuffie del PC) (Ausgang zum Hören (PC-Kopfhörer)) | Standard | die Soundkarte oder die Kopfhörer des PCs; **nicht** die mit dem Funkgerät verbundene Soundkarte (die dient zum Senden) |
+| Miscela (% di audio ripulito) (Mischung (% bereinigtes Audio)) | 70 | 100 = nur bereinigtes Audio; 70 = 70 % bereinigt und 30 % Original; 0 = nur Original |
+| Riserva audio (ms) (Audioreserve (ms)) | 30 | Puffer zwischen Eingang und Ausgang: höher = weniger Aussetzer, aber mehr Verzögerung (mit Netzwerk-Audio des Funkgeräts mindestens 60) |
+
+**Ctrl+Shift+N** (oder ein Klick auf `NR` in der unteren Leiste, oder **Visualizza › Riduzione del rumore in SSB** (Ansicht › Rauschunterdrückung in SSB)) schaltet sie ein und aus.
+
+**Nur in Fonie.** In CW, RTTY und den digitalen Betriebsarten geht das Audio **unverändert** durch: Das Netz hält feste Töne für Rauschen und entfernt sie (in den Tests zwischen 0 und −50 dB je nach Pegel, also unvorhersehbar). Die PC-Kopfhörer spielen trotzdem weiter.
+
+> ℹ Hinweis: Die Eingangs-Soundkarte bleibt auch für die CW- und RTTY-Decoder geöffnet: Windows und macOS erlauben das immer; unter Linux braucht es PulseAudio oder PipeWire (oder das ALSA-Gerät «default» mit dsnoop), sonst kann einer der beiden sie nicht öffnen, und das Programm meldet es.
+
+**Was zu erwarten ist** (Messungen mit synthetischer Sprache, gefiltert auf 300–2700 Hz, und Rauschen im selben Band):
+
+| Signal/Rauschen | Mischung 70 % | Mischung 100 % |
+|---|---|---|
+| 20 dB | Rauschen zwischen den Wörtern −9 dB, Sprache unverändert | Rauschen −16 dB, Sprache unverändert, einige Artefakte |
+| 10 dB | Rauschen −10 dB, Sprache −2 dB, Verständlichkeit unverändert | Rauschen −26 dB, Sprache −2 dB, Verständlichkeit etwas geringer |
+| 5 dB | Rauschen −10 dB, Sprache −4 dB | Sprache −6 dB: Wortteile gehen verloren |
+| 0 dB | kein Vorteil | entfernt auch die Sprache (−14 dB) |
+
+In der Praxis: Bei **starken und mittleren** Signalen ist das Zuhören viel entspannter (das Rauschen zwischen den Wörtern verschwindet); bei Signalen **an der Grenze** die Mischung verringern oder ausschalten, weil das Netz auch schwache Sprache entfernen kann. Deshalb ist die Standardmischung 70 %.
+
+**Verzögerung und CPU.** Etwa 60–70 ms vom Eingang bis zu den Kopfhörern (10 ms Soundkarte, 20 ms Netz, die Reserve, 10 ms Ausgang). RNNoise braucht etwa 1–2 % eines Kerns (0,12 ms je 10 ms Audio auf einem Xeon mit 2,3 GHz) und weniger als 1 MB Speicher. In der unteren Leiste zeigt `NR 1,2 %` die verwendete CPU; mit der Maus darüber sieht man Verzögerung, Spitze, Sprachwahrscheinlichkeit und Audioaussetzer (bei einem Fehler auch in der Diagnosedatei).
+
+**Warum das Modell von 2018.** Das neueste RNNoise-Modell (2025) entfernt SSB-Sprache, wenn die Tiefen unter 250–300 Hz abgeschnitten sind, wie es jedes SSB-Filter tut (−20 dB auch bei sauberer Sprache); das von 2018 (RNNoise 0.1.1) lässt sie unberührt. Details in `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ In WAE-Contests dient der Bereich **QTC (WAE)** zum Senden und Empfangen von QTC
 | Registra serie (Serie loggen) | loggt die QTCs und leert die Zeilen |
 
 Vor dem Loggen wird geprüft: Rufzeichen der Station, Serie «Nummer/Zeilen» passend zu den tatsächlich ausgefüllten Zeilen, gültige Zeiten hhmm (3 Ziffern werden mit vorangestellter Null zu 4), Nummer vorhanden, Grenze pro Station. Die QTCs gehen in die Punktzahl und ins Cabrillo ein.
+
+**QTC-Fenster (Alt+Q).** Öffnet ein eigenes Fenster für das Rufzeichen im Feld oder, wenn es leer ist, für das letzte QSO. Als Europäer öffnet es sich in **Ricezione** (Empfang): Die Serie hat schon die Zahl der möglichen Zeilen (z. B. «/10» oder «/3», wenn Sie schon 7 empfangen haben) und den Cursor auf der Seriennummer, die der Sender vorgibt; Zeilen über der Grenze von 10 QTCs pro Station sind gesperrt. In CW und SSB tippen Sie die diktierten Zeilen (Enter auf der Nummer = nächste Zeile); in RTTY klicken Sie auf die Zeilen des empfangenen Textes oder fügen sie in das Feld «Riga» (Zeile) ein. **Ctrl+Enter** loggt die Serie. Von außerhalb Europas (oder wenn Sie «Invio» (Senden) wählen) bereitet das Fenster die nächste Serie aus der **Warteschlange** der noch nicht übermittelten QSOs vor: höchstens 10, nie die QSOs der Station selbst, innerhalb der mit ihr verbleibenden QTCs, mit der Seriennummer nach der zuletzt gesendeten; **Trasmetti serie** (Serie senden) sendet sie (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Als übermittelt markieren) loggt sie und bereitet die nächste vor.
+
+**Erinnerung.** Nach einem QSO mit einer Station, die Ihnen noch QTCs geben kann, erscheint «QTC? 3 ancora possibili con W1AW» (QTC? noch 3 möglich mit W1AW); **Shift+Alt+Q** sendet «QTC?» in CW oder RTTY (in Fonie fragt man mündlich). Beim Eingeben eines Rufzeichens sagt die Zeile unter den Feldern «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 empfangen, noch 3 möglich).
+
+**Richtung der QTCs.** CW und SSB: nur von Nichteuropäern zu Europäern. RTTY: Die DARC-Ausschreibung (§12) sagt «Only QTC traffic must be performed between different continents», also zwischen Stationen verschiedener Kontinente; für einen Europäer ist das dasselbe wie «nur mit dem Rest der Welt». Ein QTC in der falschen Richtung wird gemeldet, nicht blockiert.
+
+**Gewicht der Multiplikatoren.** Im WAE zählt ein neues Land ×4 auf 80 m, ×3 auf 40 m und ×2 auf 20, 15 und 10 m: Die Zeile unter den Feldern und die Bandmap zeigen es («+4 molt.» (+4 Mult.)). Für Europäer zählen W, VE, VK, ZL, ZS, JA, BY, PY und das asiatische Russland nach Rufzeichengebiet: ein Portabelrufzeichen K1ABC/6 zählt für das Gebiet nach dem Schrägstrich (W6).
 
 ## 10. Funkgerät, PTT, TUNE, Netzwerk-Funkgeräte, Endstufen, Rotoren
 
@@ -877,7 +968,7 @@ Der Bereich **Bandmap e cluster** (Bandmap und Cluster) zeigt die Spots des aktu
 - **Ctrl+A**: blendet die Bandmap ein oder aus (in der großen Anordnung schließt sich die Spalte und das Log wird breiter);
 - in **Impostazioni › Rete…** (Einstellungen › Netzwerk…), Abschnitt **Band map**: die **Reihenfolge** (Frequenzen von oben nach unten steigend oder fallend) und die **freien Bereiche**: Ist das Kästchen aktiviert, werden die Bereiche des Bands, die mindestens 500 Hz (CW, RTTY, digital) oder 3,5 kHz (SSB, AM, FM) von jedem Spot entfernt sind, in der gewählten Farbe eingefärbt (standardmäßig transparentes Grün, #3338B000); beide Werte werden dort geändert. Sie werden nur aus den empfangenen Spots berechnet: ein Bereich ohne Spots ist auf dem Band nicht unbedingt frei;
 
-- Farben wie in N1MM: grün, wer mindestens zwei verschiedene Multiplikatoren wert ist, rot, wer einen wert ist, hellblau die neuen, grau und durchgestrichen die Doppel; der Status wird bei jeder Änderung anhand des Logs neu berechnet, nach Band und nach Betriebsart;
+- Farben wie in N1MM: grün, wer mindestens zwei verschiedene Multiplikatoren wert ist, rot, wer einen wert ist, hellblau die neuen, grau und durchgestrichen die Doppel; blassgrau (nicht durchgestrichen) die Stationen, die Sie laut Ausschreibung nicht arbeiten dürfen (ARRL DX aus Italien: alle, die nicht W/VE sind). Sie bleiben sichtbar, zählen als belegte Frequenzen in den freien Lücken für CQ, und Ctrl+Auf/Ab überspringt sie; der Status wird bei jeder Änderung anhand des Logs neu berechnet, nach Band und nach Betriebsart;
 - **der Kommentar des Spots zählt**: Das Programm liest darin die Werte des Austauschs, die der geöffnete Contest braucht, und entscheidet damit, ob der Spot ein Multiplikator ist. Es erkennt IOTA-Referenzen («IOTA EU-123», «EU123», «EU-123 Isle of X»), Locator («JN61FW»; bei zwei Locatoren in der Form «IO91<ES>JN70» gilt der zweite, der der gespotteten Station), CQ-Zonen («Z14», «zone 14», «CQZ 14») und ITU-Zonen («ITU 28»), die Codes der Listen des Contests (Provinzen, US-Staaten, VE-Provinzen, Sektionen…), wenn im Kommentar nur einer steht oder das Schlüsselwort dabei ist («PROV NA», «STATE IN», «DOK P03»). Häufige Wörter, die wie Codes aussehen (IN, OR, ME, NA, TO…), gelten nur nach dem Schlüsselwort. Was ein Spot gesagt hat, bleibt für die Station bekannt, auch wenn später ein Spot ohne Kommentar kommt (z. B. vom RBN); sagt der Kommentar nichts, gelten Log, Call History, Land (IOTA) und bekannte Locatoren;
 - in IOTA-Contests steht neben dem Rufzeichen die gelesene Referenz; ist der Multiplikator in der Betriebsart des Spots schon gearbeitet, fehlt aber in der anderen auf demselben Band, erscheint **→SSB** (oder **→CW**), und beim Eintreffen des Spots eine kurze Meldung unten («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Das gilt für alle Contests, deren Multiplikatoren nach Betriebsart zählen;
 - Spots auf Bändern außerhalb des Contests werden nicht übernommen; Spots in Betriebsarten außerhalb des Contests werden nicht angezeigt (die Betriebsart ist die vom Spot angegebene, sonst wird sie aus der Frequenz abgeleitet);
@@ -1003,7 +1094,7 @@ Menü **File › Esporta** (Datei › Exportieren):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 mit Kopf und Kategorie des Contests, der beanspruchten Punktzahl und den QTCs |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | eine Datei `NOMINATIVO_banda.edi` pro Band (REG1TEST), im gewählten Ordner; die Betriebsart jedes QSO in SSB/CW ergibt sich aus den beiden Rapporten (2 Ziffern = Fonie, 3 Ziffern = CW): 1 SSB, 2 CW, 3 gesendet SSB und empfangen CW, 4 gesendet CW und empfangen SSB. Für ein gemischtes QSO genügt es, den empfangenen Rapport zu korrigieren |
+| EDI (VHF)… | eine Datei pro Band (REG1TEST), nie verschiedene Bänder in derselben Datei: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, im gewählten Ordner; die Betriebsart jedes QSO in SSB/CW ergibt sich aus den beiden Rapporten (2 Ziffern = Fonie, 3 Ziffern = CW): 1 SSB, 2 CW, 3 gesendet SSB und empfangen CW, 4 gesendet CW und empfangen SSB. Für ein gemischtes QSO genügt es, den empfangenen Rapport zu korrigieren |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-Etiketten (CSV zum Drucken)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Zusammenfassung der Punktzahl…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSOs, Punkte und Multiplikatoren pro Band, Doppel, QTC, ODX, Punktzahl |
@@ -1096,11 +1187,12 @@ Mit OK wird der Contest neu geöffnet, und die Punkte werden neu berechnet.
 | Filtro CW della radio (Hz) (CW-Filter des Funkgeräts (Hz)) | 500 | Breite des Filters im Funkgerät: Der Decoder sucht dort, und der Wasserfall zeigt sie |
 | Pitch CW (Hz) (CW-Tonhöhe (Hz)) | 600 | am Funkgerät eingestellte CW-Empfangstonhöhe |
 | Nominativo dal decodificatore (Rufzeichen aus dem Decoder) | an | in S&P kommt das erkannte Rufzeichen von selbst ins leere Feld; in RUN wird es nur vorgeschlagen |
+| Decodifica guidata da MASTER.SCP e call history (Durch MASTER.SCP und Call History geführte Dekodierung) | ein | Rufzeichen des Decoders und der Skimmer (CW und RTTY) mit MASTER.SCP, Call History, Log und Bandmap verglichen; unsichere mit «?», empfangener Text nie umgeschrieben |
 | Skimmer audio (banda passante del ricevitore) (Audio-Skimmer (Durchlassbereich des Empfängers)) | an | decodiert alle CW-Signale im Filter des Funkgeräts gleichzeitig und setzt sie in die Bandmap (SKM) |
 | Canali dello skimmer audio (Kanäle des Audio-Skimmers) | 8 | gleichzeitig decodierte Signale (1–16) |
 | SNR minimo dello skimmer audio (dB) (Mindest-SNR des Audio-Skimmers (dB)) | 10 | 4–30; niedriger = mehr schwache Signale, aber mehr Fehler |
 
-**Audio**: **Ingresso (dalla radio)** (Eingang (vom Funkgerät)) und **Uscita (verso la radio)** (Ausgang (zum Funkgerät)), standardmäßig die Standard-Soundkarten.
+**Audio**: **Ingresso (dalla radio)** (Eingang (vom Funkgerät)) und **Uscita (verso la radio)** (Ausgang (zum Funkgerät)), standardmäßig die Standard-Soundkarten. Dann die **riduzione del rumore in SSB** (Rauschunterdrückung in SSB) (RNNoise, standardmäßig aus), der **Uscita per l'ascolto** (Ausgang zum Hören) (Kopfhörer oder Lautsprecher **des PCs**: Das bereinigte Audio ist nur dort zu hören, nicht am Funkgerät), die **Miscela** (Mischung) (70 %) und die **Riserva audio** (Audioreserve) (30 ms): Kapitel 9.
 
 **Schermo** (Bildschirm): **Disegno software** (Software-Rendering) bei schwarzem Fenster, Flackern oder Hängern mit alten Grafiktreibern; wirkt ab dem nächsten Start.
 
@@ -1133,8 +1225,8 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | File (Datei) | Neuer Contest, Log öffnen, Logordner öffnen; **Esporta** (Exportieren: Cabrillo, ADIF, EDI, CSV, QSL-Etiketten, Punkteübersicht); **Importa** (Importieren: Cabrillo- oder ADIF-Log, N1MM-Definition, N1MM-Makros); Ganzes Log an Club Log senden; EDI-Logs zur Einsendung vorbereiten; Regelprüfung; Beenden (Alt+E) |
 | Modifica (Bearbeiten) | Letzte Änderung am Log rückgängig (Ctrl+Shift+Z); Ausgewähltes oder letztes QSO bearbeiten (Ctrl+Shift+S); Ausgewähltes QSO löschen (Entf); Notiz zum laufenden QSO (Alt+N) |
 | Visualizza (Ansicht) | Multiplikatoren nach Band und Betriebsart (Ctrl+M); Betriebsstunden und Pausen (Ctrl+O); Rate-Verlauf (Ctrl+R); Punktestand (Alt+S); Bandmap ein/aus (Ctrl+A); Panadapter (SDRplay / IC-7610); Karte in UKW-Contests ja/nein; Logzeilen (alle, letzte 5, 10, 15, 20); Anordnung der Bereiche; Schriften und Größe; **Tema** (Thema: die sechs NBMODES-Themen sowie Arancione, Verde und Rosso) |
-| Impostazioni (Einstellungen) | Station; Daten und Kategorie dieses Contests; Funkgerät, Keyer und Audio; Netzwerk; Makros und Sprachnachrichten; Enter: ESM ↔ CT/QARTest-Stil; **Banche dati** (Datenbanken: cty.dat und MASTER.SCP herunterladen, Ordner `dati` öffnen, IOTA-Liste: Download-Seite und Ordner, Datenbanken neu laden); Ordner der Sprachnachrichten öffnen (`voce`) |
-| Aiuto (Hilfe) | Handbuch (Shift+F1), Handbuch als PDF, Tastenkürzel (Alt+H); Geänderte Regeln, Regeln jetzt prüfen; Programmaktualisierungen suchen, Automatische Prüfung ein/aus; Diagnosedatei; Info und Danksagungen |
+| Impostazioni (Einstellungen) | Station; Daten und Kategorie dieses Contests; Funkgerät, Keyer und Audio; Netzwerk; Makros und Sprachnachrichten (mit der Schaltfläche für den Ordner `voce`); **Banche dati** (Datenbanken: cty.dat und MASTER.SCP herunterladen, Ordner `dati` öffnen, IOTA-Liste: Download-Seite und Ordner, Datenbanken neu laden) |
+| Aiuto (Hilfe) | Handbuch (Shift+F1), Handbuch als PDF, Tastenkürzel (Alt+H); Geänderte Regeln, Regeln jetzt prüfen; Programmaktualisierungen (Jetzt prüfen, Jetzt installieren, automatische Prüfung, Installation beim Schließen, Testversionen); Diagnosedatei; Info und Danksagungen |
 
 ## 16. Tastenkürzel
 
@@ -1157,6 +1249,7 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | Ctrl+A | blendet die Bandmap / den Cluster ein oder aus |
 | Ctrl+O | Betriebsstunden und Pausen (Kapitel 5) |
 | Ctrl+B / Ctrl+Shift+B | dreht den Rotor zur Station / hält den Rotor an |
+| Ctrl+Shift+N | Rauschunterdrückung in SSB (RNNoise) ein / aus; nur über die am PC angeschlossenen Kopfhörer zu hören (Kapitel 9) |
 | Alt+F3 | Spot an den Cluster für das Rufzeichen im Feld (oder für das letzte QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | Self-Spot: das eigene Rufzeichen auf der aktuellen Frequenz (prüfen, ob die Ausschreibung es erlaubt) |
 | Alt+T | Befehl an den Cluster |
@@ -1169,6 +1262,8 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | macht die letzte Änderung am Log rückgängig |
 | Ctrl+Z | QTC-Modus (nur in Contests mit QTCs) |
+| Alt+Q | QTC-Fenster des WAE: Empfang oder Senden der Serie von außerhalb Europas |
+| Shift+Alt+Q | fragt «QTC?» in CW oder RTTY |
 | Ctrl+K, Alt+K | in CW die CW-Tastatur; in RTTY das Freitextfeld |
 | Ctrl+↑ / Ctrl+↓ | vorheriger / nächster Spot, der kein Doppel ist (wechselt auf S&P) |
 | Bild↑ / Bild↓ | CW-Geschwindigkeit ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST ist freie Software: GNU General Public License v3.0 oder später (Dat
 | Icom im Netzwerk | Portierung von wfview (GPL-3), seinerseits basierend auf kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | aus PC Controller 1K von IC8TEM |
 | Audio | miniaudio |
+| Rauschunterdrückung in SSB | RNNoise 0.1.1 von Jean-Marc Valin, Xiph.Org und Mozilla (BSD-3-Clause, Datei `RNNOISE-BSD.txt`) |
 | Länder | cty.dat von AD1C (country-files.com) |
 | CQ- und ITU-Zonen | HB9HIL/hamradio-zones-geojson (MIT) |
 | Oberfläche | Avalonia (MIT); Schriften Inter und Roboto Mono (SIL Open Font License) |

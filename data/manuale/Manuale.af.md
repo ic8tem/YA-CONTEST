@@ -88,7 +88,26 @@ In die profielvouer:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laai `cty.dat` van country-files.com (AD1C) en `MASTER.SCP` van supercheckpartial.com af. Die lêers gaan in die profiel; die program lees hulle dadelik weer in en maak die kompetisie weer oop, sodat lande en punte herbereken word. 'n Boodskap in die balk onder sê wat bygewerk is.
 
-**Programopdaterings.** By elke begin (ná 15 sekondes) en daarna elke 6 uur kyk YA-CONTEST op GitHub of daar 'n nuwer weergawe is (ook toetsweergawes). As daar is, bied 'n venster dit aan: op Windows laai **Scarica e installa** (Laai af en installeer) die regte setup af (64-bis of Windows 7 32-bis) en begin dit, die program maak toe en logboeke en instellings bly behoue; op ander stelsels maak die release-bladsy oop. **Salta questa versione** (Slaan hierdie weergawe oor) bied dit nie meer by die begin aan nie. **Aiuto › Controlla aggiornamenti del programma** (Hulp › Soek programopdaterings) doen die kontrole met die hand; **Aiuto › Controllo automatico degli aggiornamenti** (Hulp › Outomatiese opdateringskontrole) skakel dit aan of af.
+**Programopdaterings.** By elke begin (ná 15 sekondes) en daarna elke 6 uur kyk YA-CONTEST op GitHub of daar 'n nuwer weergawe is. By verstek doen dit alles self en **nooit tydens die kompetisie nie**: dit laai die nuwe weergawe in die agtergrond af, kontroleer dat die lêer identies is aan die gepubliseerde een (SHA-256 soos deur GitHub verklaar), waarsku met 'n teks onderaan en installeer dit **wanneer jy die program toemaak**; die volgende keer maak dit reeds bygewerk oop. Die logboek, die instellings en die draagbare profiel bly behoue. Hoe dit bygewerk word, hang af van hoe jy dit geïnstalleer het:
+
+| Installasie | Hoe dit bygewerk word |
+|---|---|
+| Windows met die setup | By toemaak begin die nuwe setup stil (as jy vir alle gebruikers geïnstalleer het, vra Windows administrateurstoestemming). |
+| Linux met die .deb-pakket | Met apt, soos die res van die stelsel: die pakket voeg self die getekende argief van YA-CONTEST by, dus kom dit met **Aggiornamenti software** (Sagteware-opdaterings) of met `sudo apt update && sudo apt upgrade`; as die stelsel outomatiese opdaterings het (unattended-upgrades), installeer dit ook self. Die program waarsku hier net. |
+| Draagbare vouer (Windows-zip, Linux-tar.gz, macOS-zip) | By toemaak word die nuwe pakket oor die vouer gekopieer: jou eie lêers (profiel, portable.txt) word nie aangeraak nie. Die vouer moet skryfbaar wees; as dit nie is nie, maak die release-bladsy oop. |
+
+**Aiuto › Aggiornamenti del programma** (Hulp › Programopdaterings) bevat: **Controlla adesso** (Kontroleer nou); **Installa ora l'aggiornamento scaricato (e riapri)** (Installeer nou die afgelaaide opdatering (en maak weer oop)); **Controllo automatico all'avvio e ogni 6 ore** (Outomatiese kontrole by begin en elke 6 uur) ja/nee; **Scarica da solo e installa alla chiusura** (Laai self af en installeer by toemaak) ja/nee (met «nee» maak 'n venster oop wat vra: **Installa ora e riapri** (Installeer nou en maak weer oop), **Alla chiusura** (By toemaak), **Più tardi** (Later), **Salta questa versione** (Slaan hierdie weergawe oor)); **Anche le versioni di prova** (Ook toetsweergawes) ja/nee (met «nee» kom net die amptelike weergawes).
+
+Om op Linux met apt te installeer (net een keer; daarna kom die opdaterings vanself):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Of laai `ya-contest_<versione>_amd64.deb` van die release-bladsy af en installeer dit met `sudo apt install ./ya-contest_<versione>_amd64.deb`: die argief word self bygevoeg. Die opdragte is `ya-contest` en `ya-contest-vhf`, en die twee items is in die toepassingskieslys (Amateurradio). Om alles te verwyder: `sudo apt purge ya-contest`.
 
 **Ingeslote databasisse.** Die pakket bevat reeds `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokators) en `vhfdb_eme_ghz.txt` (EME en GHz), in die program se `data/db`-vouer: check partial, N+1 en die lokators werk dadelik. 'n Lêer met dieselfde naam in die profiel se `dati`-vouer neem die plek van die ingeslote een in. By die eerste begin, en daarna elke 7 dae, laai die program self bygewerkte `cty.dat` en `MASTER.SCP` af (stil; net as daar iets nuuts is, verskyn 'n boodskap). Die VHF-lokators van die IARU-robot word nie vanself afgelaai nie, want die webwerf laat dit nie vir programme toe nie: die ingeslote kopie bly totdat jy 'n nuwe een in die `dati`-vouer sit. As check partial geen databasis vind nie, verskyn 'n waarskuwing met die oplossing in die paneel.
 
@@ -131,7 +150,7 @@ Van bo na onder:
 
 ### Statusbalk
 
-Links: `QSO`, `Punti` (punte), `Molt.` (vermenigvuldigers), `QTC`, `ODX` (VHF), `Rate` oor die laaste 10 QSO's; dan die telling in groot letters en die status van die versterker. Regs: die teks van die laaste uitsending (`TX: …` of `▶ F1 …` in foon) en die boodskappe van die program, wat ná 8 sekondes verdwyn.
+Links: `QSO`, `Punti` (punte), `Molt.` (vermenigvuldigers), `QTC`, `ODX` (VHF), `Rate` oor die laaste 10 QSO's; dan die telling in groot letters en die status van die versterker. As dit aan is, verskyn ook die geraasvermindering `NR 1,2 %` daar (gebruikte CPU; klik = aan/af). Regs: die teks van die laaste uitsending (`TX: …` of `▶ F1 …` in foon) en die boodskappe van die program, wat ná 8 sekondes verdwyn.
 
 ### Outomatiese uitleg
 
@@ -203,7 +222,7 @@ Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; groot
 
 **Check partial.** Vier groepe: roepseine uit MASTER.SCP/Master.dta wat bevat wat jy tik (die identiese in kleur), **N+1** (roepseine wat met een teken verskil, gesorteer volgens die tipiese fout van die modus), **Nel log** (In die logboek: laaste QSO's met soortgelyke roepseine; in grys dié op die huidige band), **Call history / locatore** (Call history / lokator). Klik op 'n roepsein: dit gaan na die roepseinveld.
 
-**Vermenigvuldigers per band en per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Aansig › Vermenigvuldigers per band en per modus…) of **Ctrl+M**): 'n venster met 'n tabel vir elke soort vermenigvuldiger (land, sone, IOTA, provinsie…); vir elke gewerkte waarde 'n regmerkie in die kolomme van die bande en modusse (CW, SSB, DIG) waar jy dit reeds gewerk het, en onder die totale. Dit werk homself by elke QSO by; die veld **Cerca** (Soek) filtreer (bv. DL, 14, EU-031). Onder elke tabel is daar 'n opsomming: hoeveel jy gewerk het uit hoeveel moontlikes en die lys van dié wat ontbreek, wanneer die versameling bekend is (provinsies, VSA-state, seksies en die ander lyste van die kompetisie; CQ-sones 1–40 en ITU-sones 1–90); by IOTA, met die amptelike lys gelaai, die telling per kontinent (EU, AF, AS, NA, OC, SA, AN). In die kaart wys die keuse **Isole IOTA** (IOTA-eilande) die gewerkte groepe in oranje bo-oor al die groepe van die lys.
+**Vermenigvuldigers per band en per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Aansig › Vermenigvuldigers per band en per modus…) of **Ctrl+M**): 'n venster met 'n tabel vir elke soort vermenigvuldiger (land, sone, IOTA, provinsie…); vir elke gewerkte waarde 'n regmerkie in die kolomme van die bande en modusse (CW, SSB, DIG) waar jy dit reeds gewerk het, en onder die totale. Dit werk homself by elke QSO by; die veld **Cerca** (Soek) filtreer (bv. DL, 14, EU-031). Onder elke tabel is daar 'n opsomming: hoeveel jy gewerk het uit hoeveel moontlikes en die lys van dié wat ontbreek, wanneer die versameling bekend is (provinsies, VSA-state, seksies en die ander lyste van die kompetisie; CQ-sones 1–40 en ITU-sones 1–90); by IOTA, met die amptelike lys gelaai, die telling per kontinent (EU, AF, AS, NA, OC, SA, AN). Vir vermenigvuldigers wat per band tel (byvoorbeeld die powiats van die SP DX RTTY, 380 afkortings) is daar ook een ry per band, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 uit 380 gewerk, 368 ontbreek): 'n klik maak dit oop met die lys van dié wat op daardie band ontbreek. In die kaart wys die keuse **Isole IOTA** (IOTA-eilande) die gewerkte groepe in oranje bo-oor al die groepe van die lys.
 
 **Rate-verloop** (**Visualizza › Andamento del rate…** (Aansig › Rate-verloop…) of **Ctrl+R**): 'n venster wat homself ná elke QSO bywerk (en elke 30 sekondes, want die rate van die laaste minute verander ook sonder nuwe QSO's). Duplikate tel nie.
 
@@ -228,7 +247,7 @@ Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; groot
 
 ### Nuwe kompetisie
 
-**File › Nuovo contest…** (Lêer › Nuwe kompetisie…) maak die lys van kompetisies oop. Tik in die veld **Cerca** (Soek) 'n deel van die naam of van die Cabrillo-kode. Elke reël wys naam, Cabrillo-kode, modusse, tydperk en weergawe van die reëls. Regs kies jy die omvang (**Tutti** (Almal), **HF**, **VHF / UHF / SHF**) en die aansig: **lys** (twee reëls per kompetisie, die verstek) of **tabel** (een reël per kompetisie met die kolomme Kompetisie, Cabrillo, Modusse, Bande, Wanneer; 'n klik op 'n kolomtitel sorteer, nog 'n klik keer om; die volledige teks verskyn as jy met die muis daaroor beweeg). Die gekose aansig bly behoue. **Apri** (Maak oop) of dubbelklik: die kompetisie maak oop met 'n nuwe logboek, `CODICE_AAAAMMGG_HHMM.yalog` in die logboekvouer.
+**File › Nuovo contest…** (Lêer › Nuwe kompetisie…) maak die lys van kompetisies oop. Tik in die veld **Cerca** (Soek) 'n deel van die naam of van die Cabrillo-kode. Elke reël wys naam, Cabrillo-kode, modusse, tydperk en weergawe van die reëls. Regs kies jy die omvang (**Tutti** (Almal), **HF**, **VHF / UHF / SHF**) en die aansig: **lys** (twee reëls per kompetisie, die verstek) of **tabel** (een reël per kompetisie met die kolomme Kompetisie, Cabrillo, Modusse, Bande, Wanneer; 'n klik op 'n kolomtitel sorteer, nog 'n klik keer om; die volledige teks verskyn as jy met die muis daaroor beweeg). Die gekose aansig bly behoue. Kompetisies wat vir stasies van 'n ander land voorbehou is, of waarin jy uit jou land geen punte kry nie, word **in grys** gewys met die rede langs die naam (bv. «in classifica solo stazioni in Germania» (net stasies in Duitsland in die rangorde), «da fuori W/VE non si fanno punti» (buite W/VE geen punte nie)); die land kom van die roepsein in **Stazione** (Stasie). Hulle bly kiesbaar. **Apri** (Maak oop) of dubbelklik: die kompetisie maak oop met 'n nuwe logboek, `CODICE_AAAAMMGG_HHMM.yalog` in die logboekvouer.
 
 Met die begin maak die program die laaste kompetisie en die laaste logboek weer oop. As 'n kompetisie sonder 'n aangeduide logboek oopgemaak word, is die lêer `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Die `.yalog`-logboek is 'n tekslêer waarby net bygevoeg word: elke invoer, wysi
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Tyd) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (net as die reëls dit voorsien) |
 
-Die kategorie dien ook by multi-operateur om die uitsaaireëls te kies (hoofstuk 12). In die IOTA bly die reeds gestoorde woord DXPEDITION staan.
+Die kategorie dien ook by multi-operateur om die uitsaaireëls te kies (hoofstuk 12). Met die **CLASSIC**-overlay (CQ WW en CQ WPX) bereken die program self ook die Classic-telling, langs die gewone een (hoofstuk 5, *Bedryfsure en pouses*); sonder die woord CLASSIC in die kategorie bereken dit dit nie. Die Cabrillo dra die kategorie wat jy gekies het. In die IOTA bly die reeds gestoorde woord DXPEDITION staan.
 
 ## 5. QSO's invoer
 
@@ -283,7 +302,7 @@ Die uitruilvelde verander volgens die kompetisie en, as die reëls dit voorsien,
 
 ### Enter: ESM of CT/QARTest-styl
 
-Die kieslysitem **Impostazioni › Invio: … — cambia** (Instellings › Enter: … — verander) wissel tussen die twee. By verstek is dit ESM.
+Dit word gekies in **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Instellings › Radio, keyer en klank… › Enter-sleutel). By verstek is dit ESM.
 
 **ESM (soos N1MM)**, in RUN:
 
@@ -321,18 +340,21 @@ Voor dit gelog word, kontroleer die program die velde:
 | Zona ITU (ITU-sone) | 1–90 |
 | Veld met lys | die waarde is in die lys van toegelate waardes (provinsies, state, seksies…) |
 
+In die UBA-kompetisies (UBA DX, PSK63, Spring, ON Contest) blokkeer 'n **UBA-afdeling wat nie in die lys is nie** nie: die QSO word aangeteken soos geskryf en onder die velde verskyn «⚠ sezione … non in elenco — accettata come scritta» (afdeling … nie in lys nie — aanvaar soos geskryf); die QSO beland ook tussen die QSO's om na te gaan (File › Verifica del regolamento (Lêer › Reëlkontrole)). «XXX» (nie-lede) is in die lys: geen waarskuwing nie, maar in die UBA DX tel dit nie as vermenigvuldiger nie. Belgiese spesiale roepseine (OR, OS, OQ, OP0…) tel as 'n aparte voorvoegsel, bereken soos in die WPX (OR50UBA → OR50, OS0S → OS0).
+
 As 'n veld nie reg is nie, word die QSO nie gelog nie: die boodskap sê wat verkeerd is en die fokus gaan na die veld. **Ctrl+Enter** log in elk geval.
 
 Dan is daar die **sagte waarskuwings**, vir die foute wat die meeste by logkontroles voorkom:
 
 - roepsein nie in die databasisse nie, terwyl soortgelykes wel daar is («forse …», miskien …);
-- lokator verskil van die bekende een vir daardie roepsein;
-- volgnommer baie hoër as dié wat die laaste twee uur ontvang is (minstens 10 QSO's nodig);
-- op VHF: afstand bo 1500 km.
+- lokator anders as die een wat vir daardie roepsein bekend is (buite VHF-kompetisies; vir VHF sien hieronder);
+- volgnommer baie hoër as dié wat in die laaste twee uur ontvang is (minstens 10 QSO's nodig).
 
 - IOTA: verwysing wat nie in die lys bestaan nie, van 'n ander DXCC-land as die roepsein s'n, of anders as dié wat vir daardie roepsein bekend is (uit die logboek, die call history, 'n cluster-spot of die land).
 
 By die eerste Enter verskyn die waarskuwing (in geel, met «Invio di nuovo per registrare», Enter weer om te log); by die tweede Enter word die QSO gelog.
+
+**VHF-kompetisies: lokator om te bevestig.** In kompetisies met lokatoruitruiling (van 50 MHz af op), as die ontvangde lokator nie klop met dié van die vorige QSO met dieselfde stasie in hierdie logboek, van die call history of van die databasisse (MasterVHF.dta, CALL3, EME/GHz, vhf.csv) nie, verskyn voor aantekening 'n klein vraag, byvoorbeeld «JN61FW atteso (call history): registro JN61FX?» (JN61FW verwag (call history): JN61FX aanteken?). **Enter** = Ja, die QSO word met die geskrewe lokator aangeteken; **Esc** = Nee, jy gaan terug na die lokatorveld om dit reg te stel. As die stasie in meer as een vierkant bekend is en die geskrewe lokator een daarvan is, vra dit niks. Ongewone afstande word nie tydens die verkeer aangedui nie, net in die reëlkontrole.
 
 ### IOTA: groep en vermenigvuldiger in die ander modus
 
@@ -355,7 +377,9 @@ Tik en druk Enter:
 
 ### Duplikate, vermenigvuldigers en telling
 
-Die telling word by elke QSO, wysiging of skrapping vanself herbereken. Duplikate bly in die logboek met «(dupe)» en tel nul. Die gestuurde volgnommer is die hoogste reeds gestuurde + 1, dus word dit ná 'n skrapping nie herhaal nie; in VHF-kompetisies met afstande is die volgnommer per band.
+Die telling word by elke QSO, wysiging of skrapping vanself herbereken. Duplikate bly in die logboek met «(dupe)» en tel nul.
+
+**/MM-stasies in die CQ WW (CW, SSB en RTTY).** Maritieme mobiele stasies het geen land nie: hulle tel net as sone-vermenigvuldiger, nooit as land nie, sonder waarskuwings. Die sone is dié wat jy ontvang (die sone van die tuisroepsein word nie voorgestel nie en nie met cty.dat vergelyk nie); punte word volgens die kontinent van daardie sone getel (I2XYZ/MM in sone 15 is vir 'n Italianer 1 punt werd, nie nul soos dieselfde land nie). Sones wat oor twee kontinente strek (20, 28, 40) en 'n /MM sonder sone tel as 'n ander kontinent. In die WPX verander /MM nie die voorvoegsel nie. Die gestuurde volgnommer is die hoogste reeds gestuurde + 1, dus word dit ná 'n skrapping nie herhaal nie. Of dit deurlopend is of op elke band van 001 af begin, bepaal die kompetisiereëls (IARU R1 VHF/UHF/µW en byna alle VHF-kompetisies met km: per band; Field Day di Ferragosto: deurlopend): die keuse is te sien in **Impostazioni › Dati e categoria di questo contest** (Instellings › Data en kategorie van hierdie kompetisie), ry «Progressivo» (Volgnommer).
 
 ### Die logboek regstel
 
@@ -391,13 +415,32 @@ Baie reëls beperk die aktiwiteitsure van die enkeloperateur: CQ WPX 36 uit 48 u
 - die lys van tydperke sonder QSO's, met dié wat as pouse geld en dié wat nie;
 - die wenke: hoe laat die ure opraak as jy sonder ophou werk, hoeveel pouses oorbly, die ure van die dag met die minste QSO's tot dusver (die beste om te stop).
 
-**Hoe dit getel word.** Soos die log checkers doen, is elke minuut met ten minste een QSO (of een QTC in die WAE) aktiwiteit; 'n reeks minute sonder QSO's is slegs 'n geldige pouse as dit die minimum duur bereik, anders tel dit as aktiwiteit. Laat dus tussen twee QSO's een minuut meer as die minimum: vir 'n pouse van 60 minute, ná 'n QSO om 12:00 die volgende om 13:01 of later (12:00 → 13:00 laat slegs 59 vrye minute). Die tyd voor die eerste QSO en ná die laaste is pouse; in die Stew Perry tel ook daardie minute as aktiwiteit as die gaping korter as 30 minute is. In die ARRL RTTY Roundup geld slegs die twee langste pouses. As jy die beperking oorskry, sê die program vanaf watter tyd en hoeveel QSO's die gevaar loop om nie te tel nie (baie reëls tel slegs die eerste ure).
+**Hoe dit getel word.** Soos die log checkers doen, is elke minuut met ten minste een QSO (of een QTC in die WAE) aktiwiteit; 'n reeks minute sonder QSO's is slegs 'n geldige pouse as dit die minimum duur bereik, anders tel dit as aktiwiteit. Laat dus tussen twee QSO's een minuut meer as die minimum: vir 'n pouse van 60 minute, ná 'n QSO om 12:00 die volgende om 13:01 of later (12:00 → 13:00 laat slegs 59 vrye minute). Die tyd voor die eerste QSO en ná die laaste is pouse; in die Stew Perry tel ook daardie minute as aktiwiteit as die gaping korter as 30 minute is. In die ARRL RTTY Roundup geld slegs die twee langste pouses. As jy die beperking oorskry, sê die program vanaf watter tyd en hoeveel QSO's die gevaar loop om nie te tel nie (baie reëls tel slegs die eerste ure). Dit is net 'n waarskuwing: jy kan aanhou aanteken en die ekstra QSO's bly in die logboek en in die telling (ook in die Sweepstakes, 24 uur uit 30): die log checker besluit.
+
+**Classic-telling.** As die kategorie die CLASSIC-overlay het (CQ WW, CQ WPX), verskyn onder die telling «Classic (prime 24 h di attività)» (Classic (eerste 24 h aktiwiteit)) met die telling van net die eerste 24 uur aktiwiteit, getel soos hierbo met pouses van minstens 60 minute: die reëls sê dat as die logboek meer het, net die eerste 24 tel. As jy dit oorskry het, sê die ry vanaf watter tyd die QSO's nie vir die Classic tel nie; die gewone telling bly dié van die hele logboek. Dieselfde ry is in die opsomming en in die reëlkontrole.
 
 **Verklaarde pouses.** «Inizio pausa» (Begin pouse) en «Fine pausa» (Einde pouse) merk die pouse wat jy nou neem; «Aggiungi pausa…» (Voeg pouse by…) skryf een met die hand in (`gg/mm hh:mm - gg/mm hh:mm`, of net `hh:mm - hh:mm`, met 'n nota ná die kommapunt). Die program sê of dit geldig is, te kort is of 'n QSO daarin het. Dit is altyd die minute sonder QSO's in die logboek wat tel: om die pouse te verklaar dien om dit te volg. Die begin van die kompetisie word uit die reëls en die eerste QSO afgelei; met «Cambia inizio…» (Verander begin…) kies jy dit self.
 
 Wanneer 30 en 10 minute aktiwiteit oorbly, en wanneer hulle op is, verskyn 'n waarskuwing in die onderste balk (dit word in dieselfde venster afgeskakel).
 
 **Horlosie.** By die begin vra die program die tyd aan 'n NTP-bediener (pool.ntp.org, dan time.google.com) en waarsku as die rekenaar se horlosie meer as 2 sekondes verkeerd is, en sê met hoeveel: dit moet in Windows reggestel word voor die kompetisie, want die QSO-tye kom van die rekenaar. Die rekenaar se tyd word nie verander nie. Die kontrole word in die venster van die aktiwiteitsure afgeskakel, of dadelik herhaal; as daar geen netwerk is nie of UDP-poort 123 toe is, gebeur niks.
+
+### Reëlkontrole en QSO's om na te gaan
+
+**File › Verifica del regolamento** (Lêer › Reëlkontrole) kontroleer die logboek voor die insending: kategorie, krag wat in die uitruil gestuur is bo die maksimum van die kategorie (ARRL DX van buite W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Gestuurde krag 1000 W, kategorie LOW (maks. 100 W))), QSO's wat nie toegelaat word nie of buite die segment, bedryfsure en pouses, Classic-telling indien verklaar, 10-minuut-reël en bandwisselings by multi, volgnommers wat nie styg nie, waarheen en wanneer die logboek gestuur moet word. Daaronder is die lys van **QSO da rivedere** (QSO's om na te gaan), een per ry met die rede:
+
+- roepsein wat nie in MASTER.SCP is nie (vir /P, /MM en soortgelyke tel ook die tuisroepsein): «unico, non in MASTER.SCP» (uniek, nie in MASTER.SCP nie) as jy dit net een keer gewerk het, anders hoeveel keer;
+- sonder gelaaide MASTER.SCP, alle unieke roepseine;
+- CQ- of ITU-sone anders as die verwagte: uit die call history, of uit cty.dat in lande met net een sone (vir die VSA, Kanada, Asiatiese Rusland, Australië, Brasilië en die ander lande met meer sones net uit die call history). Die /MM-stasies van die CQ WW word nie vergelyk nie.
+- VHF-kompetisies: afstand bo die geloofwaardige maksimum vir die band en die modus, «spesso un locatore copiato male» (dikwels 'n verkeerd afgeskryfde lokator). Maksimums in foon en CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 en 9 cm 1000, 6 en 3 cm 900, 24 GHz 600, millimetergolwe 400–200; met FT8/FT4 en meteor scatter (MSK144, JT6M, FSK441) 'n bietjie meer (2 m: 2500 en 2400 km). 6 m (Es, F2) word nie gekontroleer nie.
+- ARRL 160 m: ARRL/RAC-afdeling wat nie met die gebied van die roepsein klop nie (bv. W1ABC wat STX stuur; KH6 = PAC, KL7 = AK, KP4 = PR of VI, VE3 = ONE/ONN/ONS/GH). Tydens die QSO verskyn dieselfde waarskuwing onder die velde («— accettata come scritta» (aanvaar soos geskryf)) en die QSO word aangeteken soos dit is: in die VSA mag jy buite jou eie gebied werk, die draagbare «W1ABC/5» tel vir gebied 5.
+- waarde buite die lys aanvaar (bv. «sezione QQQ non in elenco» (afdeling QQQ nie in lys nie) in die UBA-kompetisies, of 'n powiat van die SP DX RTTY wat nie in die amptelike lys is nie).
+
+**ARRL 10 m, gemengde uitruil.** W/VE en XE (ook KH6 en KL7) stuur staat of provinsie, DX-stasies 'n volgnommer. As 'n DX-stasie 'n afkorting stuur of 'n W/VE/XE 'n getal, word die QSO aangeteken soos geskryf, met 'n waarskuwing onder die velde («… — accettato come scritto» (… — aanvaar soos geskryf)) wat nie blokkeer nie; die reëlkontrole sê hoeveel daar is. Die QSO is sy punte werd; 'n getal in plaas van die staat gee geen vermenigvuldiger nie, terwyl die vermenigvuldiger vir 'n DX-stasie in elk geval uit die roepsein kom.
+
+**Dubbelklik** op 'n ry maak **Modifica QSO** (Wysig QSO) oop; ná OK word die lys bygewerk. Korrekte roepseine bly soos hulle is: die lys dien om hulle weer na te gaan, dit verwyder niks.
+
+In die WAE volg die lys van **QTC da rivedere** (QTC's om na te gaan), een ry per reeks: tyd buite die kompetisietydperk; roepsein van 'n ontvangde ry wat nie in MASTER.SCP is nie (indien gelaai); onvolledige reeks (minder rye as verklaar in «n/m») of ry sonder tyd, roepsein of nommer; nommering van jou eie reekse oorgeslaan, herhaal of agteruit, en reeks van dieselfde stasie twee keer ontvang; meer as 10 QTC's met dieselfde stasie; QSO aan die stasie self gerapporteer; QTC in die rigting wat nie toegelaat word nie (EU-EU, of DX-DX in CW/SSB).
 
 ## 6. Makro's F1–F12
 
@@ -436,7 +479,7 @@ Die sleutels F1–F12 (of die knoppies regs van die invoerreël) stuur die makro
 | `<` en `>` (net CW) | spoed +2 of −2 WPM vanaf daardie punt; aan die einde van die boodskap keer dit terug na die vorige |
 | `{CR}` (net RTTY) | nuwe reël op daardie punt |
 
-In CW word 599 altyd 5NN; in die volgnommer word nulle en neges verkort volgens **Numeri tagliati in CW** (Verkorte syfers in CW, hoofstuk 15).
+In CW word 599 altyd 5NN; in die volgnommer word nulle en neges verkort volgens **Numeri tagliati in CW** (Verkorte syfers in CW, hoofstuk 15). Sones en die ander velde bly altyd in syfers: in die CQ WW word «5NN 15» gestuur, selfs wanneer die volgnommer van die QSO dieselfde getal as die sone is. In die ARRL DX van buite W/VE word die krag presies gestuur soos jy dit in *Potenza (W)* (Krag (W)) van die stasiedata skryf («5NN 100», «5NN 1000»): geen outomatiese 1K of KW en geen verkorte getalle nie; as jy «KW» of «1TT» verkies, skryf dit in die makro's.
 
 ### Outomatiese nuwe reël in RTTY
 
@@ -509,6 +552,8 @@ Die gedekodeerde teks wys nie tye nie; met UTC-tye gaan dit na die lêer `log/de
 **Roepseine uit die dekodeerder.** Die program lees die gedekodeerde teks en haal die roepsein daaruit, selfs wanneer dit «deurmekaar» aankom, soos met regte seine gebeur: in «CQCQW3RJ W3R J W3RJ» haal dit die CQ wat voor vasgeplak is af, voeg die gebreekte stukke weer saam («W3R J» → W3RJ) en hou die vorm wat die meeste herhaal is. 'n Roepsein tel as dit twee keer aangekom het of ná CQ, TEST, DE of QRZ; die MASTER.SCP, die call history en die logboek bevestig dit ('n roepsein wat die databasisse nie ken nie, moet sowel herhaal wees as ná CQ kom). Wanneer dit herken word, word die roepsein **groen** in die ontvangde teks ('n klik op «CQCQW3RJ» sit W3RJ in die veld), onder die veld en bo-aan die check partial verskyn **«Dal decodificatore: W3RJ (CQ)»** (Uit die dekodeerder) (klik = in die veld) en in die band map ontstaan 'n **SKM**-spot op sy frekwensie. In **S&P**, as die roepseinveld leeg is, gaan die roepsein vanself daarheen (blokkie **Nominativo dal decodificatore** (Roepsein uit die dekodeerder), by verstek aan; nooit vir 'n duplikaat nie); in **RUN** word die veld nie aangeraak nie: een klik is genoeg. Ná 'n QSY van meer as 150 Hz begin dit van voor af.
 
 **Klank-skimmer (deurlaatband van die ontvanger).** Met die blokkie aan (verstek) gaan dieselfde klank van die radio ook na 'n skimmer wat **al die CW binne die filter gelyktydig** dekodeer (van 200 tot 3200 Hz toon, tot 8 seine, die sterkstes eerste, selfs net 70 Hz uitmekaar), nie net dié op die pitch nie. Roepseine wat **CQ of TEST** roep (bv. «CQ IZ0JNY», «TEST IZ0JNY») of wat herhaal word, gaan in die band map as **SKM**-spots (ligblou ruit, «SKM nn wpm»), op die ware frekwensie: dial + (toon − pitch), omgekeer in CW-R. Om meer te sien help 'n breë filter (2,4–3 kHz); terwyl daar uitgesaai word luister die skimmer nie en by elke QSY begin dit oor. Die statusreël van die paneel sê hoeveel kanale oop is en hoeveel spots dit gegee het. Dit hanteer skoon seine goed vanaf ongeveer 5 dB bo die ruis in 500 Hz (ongeveer 10 dB in sy kanaal van 31 Hz), selfs teen 38 WPM; met QRM, sterk QSB of onreëlmatige handsleuteling kan dit karakters verloor of verkeerd kry, daarom tel net wat herhaal word of ná CQ/TEST kom.
+
+**Dekodering gelei deur MASTER.SCP en call history.** Met die merkblokkie wat by verstek aan is (Impostazioni › Radio, keyer e audio (Instellings › Radio, keyer en klank), geld vir CW en RTTY) word die roepseine van die dekodeerder en van die skimmers vergelyk met dié wat jy verwag om te hoor: MASTER.SCP/Master.dta, call history, roepseine reeds in die logboek en dié in die band map (laasgenoemde twee weeg swaarder). Die vergelyking hou rekening met die tipiese foute van die modus: in CW punte en strepe omgeruil, verlore of ekstra (E↔T, S↔H, H↔5), 'n vals E of T voor of agter, 'n karakter gesplits of twee saamgesmelt (W → AT), 'n onherkende karakter «*»; in RTTY die verlore letters/syfers-omskakeling (DLQABC → DL1ABC) en verkeerde bisse van die kode; in albei woorde wat deur die verlore spasie aanmekaar geplak is («DL1ABCTEST»). Meer kopieë van dieselfde roepsein met verskillende foute word bymekaargetel. Die reëls: 'n gelese roepsein wat reeds in 'n lys is, **word nie verander nie** tensy die bewyse baie sterker is; een met die regte vorm wat in geen lys is nie ('n **nuwe stasie**) bly soos dit is, met die **«?»**, en word net reggestel as die kandidaat reeds in die logboek of in die band map is; 'n teks wat nie 'n roepsein is nie («TDL1ABC», «W*WP») word net reggestel as die kandidaat duidelik die waarskynlikste is. Die **ontvangde teks word nooit herskryf nie**: in die paneel bly die gedekodeerde; die voorstel «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Uit die dekodeerder: DL1ABC (CQ · gelees TDL1ABC)) wys die gelese teks daarlangs; 'n **onsekere** roepsein verskyn met die **«?»** en dowwer, en in S&P gaan dit net self in die veld as dit verskeie kere dieselfde sonder regstellings aangekom het (nuwe stasie), nooit as dit 'n onsekere regstelling is nie; in die band map is 'n onsekere SKM-spot in kursief met «?» en «forse …» (miskien …, die waarskynlikste alternatief), 'n reggestelde dra «letto …» (gelees …) in die kommentaar. In RTTY word die roepseine wat ná CQ/TEST/DE/QRZ geroep of herhaal word (ook binne die { }-woorde van Repeat Match) uitgelig en soos in CW voorgestel, maar die veld word nie self gevul nie. In kompetisies wat databasisse verbied (bv. WRTC) word net die roepseine van die logboek gebruik. Metings op die toetsbank (`YaBench calls`, sintetiese klank met regte roepseine uit MASTER.SCP, een uit vyf uit die lys verwyder as nuwe stasie): korrekte roepseine in CW van 52 tot 55 % (58 % met die band map), in RTTY met DeepRTTY van 66 tot 68 % (73 % met die band map; by −12 dB van 24 tot 34 %, 48 % met die band map), geen korrekte roepsein in 'n verkeerde verander nie en geen nuwe stasie bederf nie; besonderhede in tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Idee van 2Tone (G3YYD). In 'n kompetisie word roepseine en uitruilings herhaal (
 | Muis op die teks | Effek |
 |---|---|
 | klik op 'n woord | na die roepseinveld |
-| Shift + klik | na 'n uitruilveld |
-| klik op 'n getal, op 'n lokator van 6 karakters, of op 'n woord wat net uit die letters Q…P bestaan | na 'n uitruilveld |
+| Shift + klik | die hele uitruil van die ry (sien hieronder); as daar geen uitruil in die ry is nie, die woord na 'n uitruilveld |
+| klik op 'n getal, op 'n lokator van 6 karakters, of op 'n woord wat net uit die letters Q…P bestaan; met die roepsein reeds geskryf, ook op 'n afkorting sonder syfers (KR, MA) | die hele uitruil van die ry, soos Shift + klik |
 | sleep | kies; die klik gebruik die keuse |
 | regsklik op 'n woord | letters ↔ syfers (bv. «TOO» → «599», «QPQ» → «101»); weer: terug soos ontvang |
 
 Woorde wat met regsklik omgeskakel is, verskyn in oranje.
 
+**Uitruil van die hele ry.** 'n Klik op die uitruil vul al die velde in een slag, en neem herhaalde waardes net een keer: «599 123 123» → 599 en 123; «599 KR KR» → 599 en KR; «599 05 MA 05 MA» → 599, 05 en MA. Roepseine, TU, DE, BK en die ander dienswoorde word oorgeslaan. As die herhalings nie ooreenstem nie («599 123 128»), gaan die waarskynlikste waarde in die veld (dié in die lys, dan die mees herhaalde, dan die naaste aan die volgnommer wat reeds van dieselfde stasie ontvang is) en onder die velde verskyn **«scambio incerto: Nr 123/128 — controlla»** (onsekere uitruil: Nr 123/128 — kontroleer), totdat jy die velde verander. Dit geld in alle RTTY-kompetisies en in die ander digitale modusse.
+
 **Verlore syfers (FIGS verlore).** In RTTY kan 'n getal as letters aankom: die tien letters van die boonste ry (Q W E R T Y U I O P) is die syfers 1…0. 'n Waarde wat na 'n numeriese veld gestuur word (RST, volgnommer, sone…), word vanself omgeskakel, maar net as die resultaat vir daardie veld aanneemlik is (RST 5x9, CQ-sone 1–40…). In alfabetiese velde en in die roepsein verander niks nie. Die waarde gaan na die eerste leë uitruilveld (of met 599/59), en die RST word oorgeslaan.
 
 ### QTC in die WAE in RTTY
 
-Met die QTC-modus aktief (Ctrl+Z) en die paneel op «Ricezione» (Ontvangs) vul die reëls `hhmm NOMINATIVO numero` (hhmm ROEPSEIN nommer) van die ontvangde teks vanself die QTC-tabel (hoofstuk 9).
+Met die QTC-modus aktief (Ctrl+Z) en die paneel op «Ricezione» (Ontvangs) vul die reëls `hhmm NOMINATIVO numero` (hhmm ROEPSEIN nommer) van die ontvangde teks vanself die QTC-tabel (hoofstuk 9). Met die **QTC-venster** oop (Alt+Q) in ontvangs kopieer 'n klik op 'n ry van die ontvangde teks dit egter heel na die eerste vrye ry van die venster: `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` is almal goed (tyd 3–4 syfers, nommer 1–4 syfers); 'n klik op `QTC 3/10` vul die reeks in. Die formaat van die rye sal later by dié van ander programme aangepas kan word.
 
 ## 9. SSB, stemboodskappe en QTC
 
@@ -634,13 +681,49 @@ Vir elke sleutel 'n reël **SSB F1…F12**:
 | ■ | stop die luister |
 | composta (saamgestel) | ná die lêer word die roepsein letter vir letter gesê |
 
-**Saamgestelde stem.** Sit in die vouer `voce` van die profiel (**Impostazioni › Apri cartella messaggi vocali…**, Instellings › Maak vouer vir stemboodskappe oop…) een opname per letter en syfer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, en `stroke.wav` vir die skuinsstreep «/». 'n Boodskap wat as «composta» gemerk is, sê die roepsein in die veld met hierdie opnames.
+**Saamgestelde stem.** Sit in die vouer `voce` van die profiel (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Instellings › Makro's en stemboodskappe… › Saamgestelde stem › Maak die vouer oop) een opname per letter en syfer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, en `stroke.wav` vir die skuinsstreep «/». 'n Boodskap wat as «composta» gemerk is, sê die roepsein in die veld met hierdie opnames.
 
 > ℹ Nota: Op Linux en macOS onderskei lêername tussen hoof- en kleinletters: gebruik kleinletters (`a.wav`).
 
 **TCI.** Met **Audio e PTT via TCI** (Klank en PTT via TCI, hoofstuk 10) gaan die boodskappe via TCI na die SunSDR/ExpertSDR-radio, PTT ingesluit, in plaas van van die klankkaart.
 
 Die F-knoppie wys regs onder `▶ Fn etiket` tydens die uitsending. As die lêer ontbreek, sê die program dit.
+
+### Geraasvermindering by ontvangs (RNNoise)
+
+> **BELANGRIK — jy luister van die PC af, nie van die radio nie.** Die skoongemaakte klank kom **net uit die koptelefoon of luidsprekers wat aan die PC gekoppel is** (die uitset gekies in **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Instellings › Radio, keyer en klank › Klank › Luisteruitset)). Die luidspreker en koptelefoonaansluiting **van die radio** gee steeds die oorspronklike klank, met al die geraas: die program kan dit nie verander nie. Draai die radio se volume af (of skuif die koptelefoon na die PC), anders hoor jy die twee klanke saam, 'n paar tiene millisekondes uit fase. By die eerste aanskakeling herinner die program jou met 'n waarskuwing.
+
+In SSB, AM en FM kan die program die ontvangsklank skoonmaak met **RNNoise**, 'n klein neurale netwerk om geraas uit spraak te verwyder (Xiph.Org, BSD-lisensie). Dit is 'n toetsfunksie, **by verstek af**.
+
+Die pad is: klank van die radio (dieselfde **Ingresso (dalla radio)** (Inset (van die radio)) as die dekodeerders, of die netwerkklank van die radio met **Audio dalla rete** (Klank uit die netwerk)) → 48 kHz → RNNoise in stukke van 10 ms → menging met die oorspronklike → **Uscita per l'ascolto** (Luisteruitset) van die PC.
+
+| Merkblokkie (Impostazioni › Radio, keyer e audio › Audio) | Verstek | Wat dit doen |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Geraasvermindering in SSB (RNNoise neurale netwerk)) | af | skakel die skoongemaakte luister op die PC-koptelefoon aan |
+| Uscita per l'ascolto (cuffie del PC) (Luisteruitset (PC-koptelefoon)) | verstek | die klankkaart of koptelefoon van die PC; **nie** die klankkaart wat aan die radio gekoppel is nie (dié is vir uitsending) |
+| Miscela (% di audio ripulito) (Menging (% skoongemaakte klank)) | 70 | 100 = net skoongemaakte klank; 70 = 70 % skoongemaak en 30 % oorspronklik; 0 = net oorspronklik |
+| Riserva audio (ms) (Klankreserwe (ms)) | 30 | marge tussen inset en uitset: hoër = minder gate maar meer vertraging (met die radio se netwerkklank minstens 60) |
+
+**Ctrl+Shift+N** (of 'n klik op `NR` in die onderste balk, of **Visualizza › Riduzione del rumore in SSB** (Aansig › Geraasvermindering in SSB)) skakel dit aan en af.
+
+**Net in foon.** In CW, RTTY en die digitale modusse gaan die klank deur **soos dit is**: die netwerk sien vaste tone as geraas en verwyder hulle (in die toetse van 0 tot −50 dB na gelang van die vlak, dus onvoorspelbaar). Die PC-koptelefoon speel in elk geval steeds.
+
+> ℹ Nota: Die insetklankkaart bly ook vir die CW- en RTTY-dekodeerders oop: Windows en macOS laat dit altyd toe; op Linux is PulseAudio of PipeWire nodig (of die ALSA-toestel «default» met dsnoop), anders kan een van die twee dit nie oopmaak nie en die program meld dit.
+
+**Wat om te verwag** (metings met sintetiese spraak gefiltreer op 300–2700 Hz en ruis in dieselfde band):
+
+| Sein/geraas | Menging 70 % | Menging 100 % |
+|---|---|---|
+| 20 dB | ruis tussen woorde −9 dB, spraak onveranderd | ruis −16 dB, spraak onveranderd, enkele artefakte |
+| 10 dB | ruis −10 dB, spraak −2 dB, verstaanbaarheid onveranderd | ruis −26 dB, spraak −2 dB, verstaanbaarheid effens laer |
+| 5 dB | ruis −10 dB, spraak −4 dB | spraak −6 dB: stukke van woorde gaan verlore |
+| 0 dB | geen voordeel nie | verwyder ook die spraak (−14 dB) |
+
+In die praktyk: met **sterk en medium** seine is luister baie rustiger (die ruis tussen die woorde verdwyn); met seine **op die grens** verlaag die menging of skakel dit af, want die netwerk kan ook swak spraak verwyder. Daarom is die verstekmenging 70 %.
+
+**Vertraging en CPU.** Ongeveer 60–70 ms van inset tot koptelefoon (10 ms klankkaart, 20 ms van die netwerk, die reserwe, 10 ms uitset). RNNoise gebruik ongeveer 1–2 % van een kern (0,12 ms per 10 ms klank op 'n Xeon van 2,3 GHz) en minder as 1 MB geheue. In die onderste balk wys `NR 1,2 %` die gebruikte CPU; as jy met die muis daaroor beweeg, sien jy vertraging, piek, spraakwaarskynlikheid en klankgate (ook in die diagnoselêer by 'n fout).
+
+**Waarom die model van 2018.** Die nuutste RNNoise-model (2025) verwyder SSB-spraak wanneer die lae onder 250–300 Hz afgesny is, soos elke SSB-filter doen (−20 dB selfs op skoon spraak); dié van 2018 (RNNoise 0.1.1) laat dit ongeskonde. Besonderhede in `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ In WAE-kompetisies dien die paneel **QTC (WAE)** om QTC's te stuur en te ontvang
 | Registra serie (Log reeks) | log die QTC's en maak die reëls leeg |
 
 Voor dit gelog word, word gekontroleer: roepsein van die stasie, reeks «nommer/reëls» met die reëls wat werklik ingevul is, geldige hhmm-tye (3 syfers word 4 met 'n nul voor), nommer teenwoordig, perk per stasie. Die QTC's tel in die telling en in die Cabrillo.
+
+**QTC-venster (Alt+Q).** Maak 'n aparte venster oop vir die roepsein in die veld of, as dit leeg is, vir die laaste QSO. As Europeër maak dit oop in **Ricezione** (Ontvangs): die reeks het reeds die aantal moontlike rye (bv. «/10», of «/3» as jy reeds 7 ontvang het) en die wyser op die reeksnommer, wat die sender gee; rye bo die limiet van 10 QTC's per stasie is afgeskakel. In CW en SSB tik jy die gedikteerde rye (Enter op die nommer = volgende ry); in RTTY klik op die rye van die ontvangde teks of plak hulle in die veld «Riga» (Ry). **Ctrl+Enter** teken die reeks aan. Van buite Europa (of wanneer jy «Invio» (Stuur) kies) berei die venster die volgende reeks voor uit die **tou** van QSO's wat nog nie oorgedra is nie: hoogstens 10, nooit die QSO's van die stasie self nie, binne die QTC's wat met haar oorbly, met die reeksnommer wat op die laaste gestuurde volg; **Trasmetti serie** (Stuur reeks) stuur dit (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merk as oorgedra) teken dit aan en berei die volgende voor.
+
+**Herinnering.** Ná 'n QSO met 'n stasie wat jou nog QTC's kan gee, verskyn «QTC? 3 ancora possibili con W1AW» (QTC? nog 3 moontlik met W1AW); **Shift+Alt+Q** stuur «QTC?» in CW of RTTY (in foon vra jy met die stem). As jy 'n roepsein tik, sê die ry onder die velde «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 ontvang, nog 3 moontlik).
+
+**Rigting van die QTC's.** CW en SSB: net van nie-Europeërs na Europeërs. RTTY: die DARC-reëls (§12) sê «Only QTC traffic must be performed between different continents», dit wil sê tussen stasies van verskillende kontinente; vir 'n Europeër is dit dieselfde as «net met die res van die wêreld». 'n QTC in die verkeerde rigting word aangedui, nie geblokkeer nie.
+
+**Gewig van die vermenigvuldigers.** In die WAE is 'n nuwe land ×4 werd op 80 m, ×3 op 40 m en ×2 op 20, 15 en 10 m: die ry onder die velde en die band map wys dit («+4 molt.» (+4 verm.)). Vir Europeërs tel W, VE, VK, ZL, ZS, JA, BY, PY en Asiatiese Rusland per roepgebied: 'n draagbare K1ABC/6 tel vir die gebied ná die skuinsstreep (W6).
 
 ## 10. Radio, PTT, TUNE, netwerkradio's, versterkers, rotors
 
@@ -877,7 +968,7 @@ Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huid
 - **Ctrl+A**: wys of versteek die bandmap (in die groot uitleg sluit die kolom en word die logboek breër);
 - in **Impostazioni › Rete…** (Instellings › Netwerk…), afdeling **Band map**: die **volgorde** (frekwensies stygend of dalend van bo na onder) en die **vrye ruimtes**: as die blokkie aangevink is, word die dele van die band wat minstens 500 Hz (CW, RTTY, digitaal) of 3,5 kHz (SSB, AM, FM) van enige spot af is in die gekose kleur ingekleur (verstek deursigtige groen, #3338B000); albei waardes word daar verander. Hulle word slegs uit die ontvangde spots bereken: 'n ruimte sonder spots is nie noodwendig vry in die lug nie;
 
-- kleure soos in N1MM: in groen wie minstens twee verskillende vermenigvuldigers werd is, in rooi wie een werd is, in ligblou die nuwes, in grys deurgehaal die duplikate; die status word by elke verandering teen die logboek herbereken, per band en per modus;
+- kleure soos in N1MM: in groen wie minstens twee verskillende vermenigvuldigers werd is, in rooi wie een werd is, in ligblou die nuwes, in grys deurgehaal die duplikate; in dowwe grys (nie deurgehaal nie) die stasies wat die reëls jou nie toelaat om te werk nie (ARRL DX uit Italië: wie nie W/VE is nie). Hulle bly sigbaar, tel as besette frekwensies in die vrye gapings vir CQ en Ctrl+Op/Af slaan hulle oor; die status word by elke verandering teen die logboek herbereken, per band en per modus;
 - **die kommentaar van die spot tel**: die program lees daarin die waardes van die uitruil wat die oop kompetisie nodig het en gebruik hulle om te sê of die spot 'n vermenigvuldiger is. Dit herken IOTA-verwysings («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokators («JN61FW»; met twee lokators in die vorm «IO91<ES>JN70» tel die tweede, dié van die gespotte stasie), CQ-sones («Z14», «zone 14», «CQZ 14») en ITU-sones («ITU 28»), die kodes van die kompetisie se lyste (provinsies, VSA-state, VE-provinsies, seksies…) wanneer daar net een in die kommentaar is of die sleutelwoord daar is («PROV NA», «STATE IN», «DOK P03»). Gewone woorde wat soos kodes lyk (IN, OR, ME, NA, TO…) tel net ná die sleutelwoord. Wat 'n spot gesê het, bly vir die stasie bekend selfs wanneer 'n latere spot sonder kommentaar aankom (bv. van die RBN); as die kommentaar niks sê nie, geld die logboek, die call history, die land (IOTA) en die bekende lokators;
 - in IOTA-kompetisies staan die gelese verwysing langs die roepsein; as die vermenigvuldiger reeds in die modus van die spot gewerk is maar in die ander modus op dieselfde band ontbreek, verskyn **→SSB** (of **→CW**), en wanneer die spot aankom 'n kort boodskap onder («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Dit geld vir alle kompetisies waarvan die vermenigvuldigers per modus tel;
 - spots van bande buite die kompetisie kom nie in nie; spots van modusse buite die kompetisie word nie gewys nie (die modus is dié wat deur die spot verklaar word, anders word dit uit die frekwensie afgelei);
@@ -1003,7 +1094,7 @@ Kieslys **File › Esporta** (Lêer › Voer uit):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 met die opskrif en die kategorie van die kompetisie, die verklaarde telling en die QTC's |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | een lêer `NOMINATIVO_banda.edi` per band (REG1TEST), in die vouer wat jy kies; die modus van elke QSO in SSB/CW word uit die twee rapporte afgelei (2 syfers = foon, 3 syfers = CW): 1 SSB, 2 CW, 3 gestuur SSB en ontvang CW, 4 gestuur CW en ontvang SSB. Vir 'n gemengde QSO is dit genoeg om die ontvangde rapport reg te stel |
+| EDI (VHF)… | een lêer per band (REG1TEST), nooit verskillende bande in dieselfde lêer nie: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, in die vouer wat jy kies; die modus van elke QSO in SSB/CW word uit die twee rapporte afgelei (2 syfers = foon, 3 syfers = CW): 1 SSB, 2 CW, 3 gestuur SSB en ontvang CW, 4 gestuur CW en ontvang SSB. Vir 'n gemengde QSO is dit genoeg om die ontvangde rapport reg te stel |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-etikette (CSV vir druk)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Opsomming van telling…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO's, punte en vermenigvuldigers per band, duplikate, QTC, ODX, telling |
@@ -1096,11 +1187,12 @@ Met OK word die kompetisie weer oopgemaak en die punte herbereken.
 | Filtro CW della radio (Hz) (CW-filter van die radio) | 500 | breedte van die radio se filter: die dekodeerder soek daar en die waterval wys dit |
 | Pitch CW (Hz) (CW-toonhoogte) | 600 | CW-toon by ontvangs, op die radio ingestel |
 | Nominativo dal decodificatore (Roepsein uit die dekodeerder) | aan | in S&P gaan die herkende roepsein vanself in die leë veld; in RUN word dit net voorgestel |
+| Decodifica guidata da MASTER.SCP e call history (Dekodering gelei deur MASTER.SCP en call history) | aan | roepseine van die dekodeerder en skimmers (CW en RTTY) vergelyk met MASTER.SCP, call history, logboek en band map; onsekeres met «?», ontvangde teks nooit herskryf nie |
 | Skimmer audio (banda passante del ricevitore) (Klank-skimmer (deurlaatband van die ontvanger)) | aan | dekodeer al die CW binne die radio se filter gelyktydig en sit hulle in die band map (SKM) |
 | Canali dello skimmer audio (Kanale van die klank-skimmer) | 8 | seine wat gelyktydig gedekodeer word (1–16) |
 | SNR minimo dello skimmer audio (dB) (Minimum SNR van die klank-skimmer (dB)) | 10 | 4–30; laer = meer swak seine maar meer foute |
 
-**Audio** (Klank): **Ingresso (dalla radio)** (Inset (van die radio)) en **Uscita (verso la radio)** (Uitset (na die radio)), by verstek die verstek-klankkaarte.
+**Audio** (Klank): **Ingresso (dalla radio)** (Inset (van die radio)) en **Uscita (verso la radio)** (Uitset (na die radio)), by verstek die verstek-klankkaarte. Dan die **riduzione del rumore in SSB** (geraasvermindering in SSB) (RNNoise, by verstek af), die **Uscita per l'ascolto** (Luisteruitset) (die koptelefoon of luidsprekers **van die PC**: die skoongemaakte klank word net daar gehoor, nie van die radio nie), die **Miscela** (Menging) (70 %) en die **Riserva audio** (Klankreserwe) (30 ms): hoofstuk 9.
 
 **Schermo** (Skerm): **Disegno software** (Sagteware-weergawe) vir swart venster, flikkering of vasval met ou videodrywers; geld vanaf die volgende begin.
 
@@ -1133,8 +1225,8 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | File (Lêer) | Nuwe kompetisie, Maak logboek oop, Maak logboekvouer oop; **Esporta** (Voer uit: Cabrillo, ADIF, EDI, CSV, QSL-etikette, opsomming van die telling); **Importa** (Voer in: Cabrillo- of ADIF-logboek, N1MM-definisie, N1MM-makro's); Stuur hele logboek na Club Log; Berei die EDI-logboeke vir instuur voor; Kontrole van die reëls; Verlaat (Alt+E) |
 | Modifica (Wysig) | Ontdoen laaste wysiging aan logboek (Ctrl+Shift+Z); Wysig gekose QSO of die laaste (Ctrl+Shift+S); Skrap gekose QSO (Del); Nota vir die huidige QSO (Alt+N) |
 | Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Aktiwiteitsure en pouses (Ctrl+O); Rate-verloop (Ctrl+R); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES plus Arancione, Verde en Rosso) |
-| Impostazioni (Instellings) | Stasie; Data en kategorie van hierdie kompetisie; Radio, keyer en klank; Netwerk; Makro's en stemboodskappe; Enter: ESM ↔ CT/QARTest-styl; **Banche dati** (Databasisse: laai cty.dat en MASTER.SCP af, maak die vouer `dati` oop, IOTA-lys: aflaaibladsy en vouer, laai die databasisse weer); Maak vouer vir stemboodskappe oop (`voce`) |
-| Aiuto (Hulp) | Gebruikershandleiding (Shift+F1), PDF-handleiding, Kortpadsleutels (Alt+H); Gewysigde reëls, Kontroleer nou die reëls; Kontroleer vir programbywerkings, Outomatiese kontrole aan/af; diagnoselêer; Inligting en erkennings |
+| Impostazioni (Instellings) | Stasie; Data en kategorie van hierdie kompetisie; Radio, keyer en klank; Netwerk; Makro's en stemboodskappe (met die knoppie vir die vouer `voce`); **Banche dati** (Databasisse: laai cty.dat en MASTER.SCP af, maak die vouer `dati` oop, IOTA-lys: aflaaibladsy en vouer, laai die databasisse weer) |
+| Aiuto (Hulp) | Gebruikershandleiding (Shift+F1), PDF-handleiding, Kortpadsleutels (Alt+H); Gewysigde reëls, Kontroleer nou die reëls; Programopdaterings (Kontroleer nou, Installeer nou, outomatiese kontrole, installasie by toemaak, toetsweergawes); diagnoselêer; Inligting en erkennings |
 
 ## 16. Kortpadsleutels
 
@@ -1157,6 +1249,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Ctrl+A | wys of versteek die bandmap / cluster |
 | Ctrl+O | aktiwiteitsure en pouses (hoofstuk 5) |
 | Ctrl+B / Ctrl+Shift+B | draai die rotor na die stasie / stop die rotor |
+| Ctrl+Shift+N | geraasvermindering in SSB (RNNoise) aan / af; net hoorbaar deur die koptelefoon wat aan die PC gekoppel is (hoofstuk 9) |
 | Alt+F3 | spot na die cluster van die roepnaam in die veld (of van die laaste QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: jou eie roepnaam op die huidige frekwensie (kontroleer dat die reëls dit toelaat) |
 | Alt+T | opdrag aan die cluster |
@@ -1169,6 +1262,8 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ontdoen die laaste wysiging aan die logboek |
 | Ctrl+Z | QTC-modus (net in kompetisies met QTC's) |
+| Alt+Q | QTC-venster van die WAE: ontvangs, of stuur van die reeks van buite Europa |
+| Shift+Alt+Q | vra «QTC?» in CW of RTTY |
 | Ctrl+K, Alt+K | in CW die CW-sleutelbord; in RTTY die paneel vir vrye teks |
 | Ctrl+↑ / Ctrl+↓ | vorige / volgende spot wat nie 'n duplikaat is nie (skakel oor na S&P) |
 | PgUp / PgDn | CW-spoed ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST is vrye sagteware: GNU General Public License v3.0 of later (lêer `L
 | Icom oor die netwerk | oorgedra van wfview (GPL-3), self gebaseer op kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | uit PC Controller 1K van IC8TEM |
 | Klank | miniaudio |
+| Geraasvermindering in SSB | RNNoise 0.1.1 deur Jean-Marc Valin, Xiph.Org en Mozilla (BSD-3-Clause, lêer `RNNOISE-BSD.txt`) |
 | Lande | cty.dat van AD1C (country-files.com) |
 | CQ- en ITU-sones | HB9HIL/hamradio-zones-geojson (MIT) |
 | Koppelvlak | Avalonia (MIT); lettertipes Inter en Roboto Mono (SIL Open Font License) |

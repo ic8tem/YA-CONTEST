@@ -233,6 +233,22 @@ public sealed class ContestSession
         Changed?.Invoke();
     }
 
+    (long Gen, int Count, int Qtcs, long Score, string Cat, DateTime? Start)? _ovlKey;
+    OverlayScoreResult? _ovl;
+
+    /// <summary>Punteggio dell'overlay con limite di ore dichiarato nella categoria (Classic), o null; ricalcolato solo
+    /// quando cambia il log o la categoria.</summary>
+    public OverlayScoreResult? OverlayScore(string cabrilloCategory)
+    {
+        if (YaContest.Core.Contest.OverlayScore.DeclaredHourOverlay(Def, cabrilloCategory) == null) { _ovlKey = null; _ovl = null; return null; }
+        var key = (Score.Generation, Log.Count, Qtcs.Count, Score.Score, cabrilloCategory, StartOverrideUtc);
+        if (_ovlKey == key) return _ovl;
+        try { _ovl = YaContest.Core.Contest.OverlayScore.Compute(Engine, Log, cabrilloCategory, Qtcs, StartOverrideUtc); }
+        catch (Exception ex) { Diagnostics.Write("Overlay", ex); _ovl = null; }
+        _ovlKey = key;
+        return _ovl;
+    }
+
     public int NextSerial(string band)
     {
         // VHF IARU: progressivo per banda; altrimenti unico

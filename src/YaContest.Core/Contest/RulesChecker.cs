@@ -147,6 +147,9 @@ public static class RulesChecker
             foreach (var w in rep.Warnings) msgs.Add(w);
         }
 
+        // overlay con limite di ore dichiarato (Classic del CQ WW e del CQ WPX): punteggio delle sole ore che contano
+        if (OverlayScore.Compute(engine, log, cabrilloCategory) is { } ov) msgs.Add(ov.Text() + ".");
+
         // singolo operatore nei contest VHF e oltre: una banda alla volta, fa fede l'orario del log
         if ((cat?.Operator ?? (cabrilloCategory.Contains("SINGLE-OP", StringComparison.OrdinalIgnoreCase) ? "SINGLE-OP" : null)) == "SINGLE-OP" && def.Distance != null && def.Bands.Count > 1)
         {

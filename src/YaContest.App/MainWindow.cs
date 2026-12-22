@@ -762,7 +762,7 @@ public sealed partial class MainWindow : Window
         _odx.Text = vhfDef ? (r.OdxKm > 0 ? $"ODX {r.OdxCall} {r.OdxKm} km" : "") : $"{r.Score:N0}";
         _odx.FontSize = vhfDef ? 20 : 26;
         _scoreStatus.IsVisible = vhfDef;
-        _score.Update(s, Rate(10), Rate(100));
+        _score.Update(s, Rate(10), Rate(100), (_s.EdiSectionFor(s.Def.Id) + " " + _s.Category).Trim());
         _multWin?.Fill();
         _rateWin?.Fill();
         _map.Update(s, _s.Station.Locator);
@@ -927,18 +927,63 @@ public sealed partial class MainWindow : Window
     /// <summary>Quanti moltiplicatori diversi vale il nominativo (le voci di NewMults sono «Etichetta valore», una per regola).</summary>
     public static int MultCount(Evaluation ev) => ev.NewMults.Select(m => m.StartsWith("Extra ") ? m : m[..Math.Max(0, m.LastIndexOf(' '))]).Distinct().Count();
 
-    /// <summary>File › Verifica del regolamento: ore e pause, 10 minuti, cambi di banda, QSO non ammessi, invio del log.</summary>
+    /// <summary>File › Verifica del regolamento: ore e pause, 10 minuti, cambi di banda, QSO non ammessi, invio del log,
+    /// poi l'elenco dei QSO da rivedere (non in MASTER.SCP, unici, zona diversa da quella attesa): doppio clic = modifica.</summary>
     void ShowRulesCheck()
     {
         if (_session == null) { Toast("Apri prima un contest"); return; }
-        List<string> msgs;
-        try { msgs = YaContest.Core.Contest.RulesChecker.Check(_session.Engine, _session.Log.ToList(), (_s.EdiSectionFor(_session.Def.Id) + " " + _s.Category).Trim()); }
-        catch (Exception ex) { msgs = new List<string> { "Verifica non riuscita: " + ex.Message }; }
-        var sp = new StackPanel { Margin = new Thickness(16), Spacing = 8, MaxWidth = 760 };
-        sp.Children.Add(Ui.Text($"{_session.Def.Name} · categoria {_s.Category}", 15, true));
-        foreach (var m in msgs) { var t = Ui.Text("• " + m, 13); t.TextWrapping = TextWrapping.Wrap; sp.Children.Add(t); }
-        if (_session.Def.RulesUrl.Length > 0) sp.Children.Add(Ui.Text("Regolamento: " + _session.Def.RulesUrl, 11, false, "YaMuted"));
-        var w = new Window { Title = "Verifica del regolamento", SizeToContent = SizeToContent.WidthAndHeight, MaxHeight = 700, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = new ScrollViewer { Content = sp } };
+        var s = _session;
+        var cat = (_s.EdiSectionFor(s.Def.Id) + " " + _s.Category).Trim();
+        var sp = new StackPanel { Margin = new Thickness(16), Spacing = 8, MaxWidth = 820 };
+        var list = new ListBox { MaxHeight = 320, FontFamily = Ui.Mono, FontSize = 12 };
+        var riskTitle = Ui.Text("", 14, true);
+        var riskHint = Ui.Text("", 11, false, "YaMuted"); riskHint.TextWrapping = TextWrapping.Wrap;
+        var rulesBox = new StackPanel { Spacing = 8 };
+        var w = new Window { Title = "Verifica del regolamento", SizeToContent = SizeToContent.WidthAndHeight, MaxHeight = 760, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = new ScrollViewer { Content = sp } };
+        void Fill()
+        {
+            List<string> msgs;
+            try { msgs = YaContest.Core.Contest.RulesChecker.Check(s.Engine, s.Log.ToList(), cat); }
+            catch (Exception ex) { msgs = new List<string> { "Verifica non riuscita: " + ex.Message }; }
+            rulesBox.Children.Clear();
+            foreach (var m in msgs) { var t = Ui.Text("• " + m, 13); t.TextWrapping = TextWrapping.Wrap; rulesBox.Children.Add(t); }
+            List<YaContest.Core.Contest.RiskyQso> risky;
+            bool scp = Services?.ScpAvailable == true;
+            try
+            {
+                risky = YaContest.Core.Contest.RiskyQsos.Find(s.Engine, s.Log.ToList(),
+                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c));
+            }
+            catch (Exception ex) { risky = new(); Diagnostics.Write("RiskyQsos", ex); }
+            riskTitle.Text = risky.Count == 0 ? "QSO da rivedere: nessuno" : $"QSO da rivedere: {risky.Count}";
+            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici e zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola)."
+                                 : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici e le zone diverse da quella attesa.")
+                + " Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.";
+            list.ItemsSource = risky.Select(r => new ListBoxItem
+            {
+                Tag = r.Q.Id,
+                Content = $"{r.Q.TimeUtc:dd HH:mm} {r.Q.Band,4} {r.Q.Mode,-4} {r.Q.Call,-12} {string.Join(" ", r.Q.RcvdExch),-10} {r.ReasonText}",
+            }).ToList();
+            list.IsVisible = risky.Count > 0;
+        }
+        list.DoubleTapped += (_, _) =>
+        {
+            if (list.SelectedItem is not ListBoxItem { Tag: long id }) return;
+            var q = s.Log.FirstOrDefault(x => x.Id == id);
+            if (q == null) return;
+            _ = new QsoEditDialog(q, s).ShowDialog(w).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+            {
+                var nq = s.Log.FirstOrDefault(x => x.Id == id);
+                if (nq != null) Services?.OnQsoUpdated(nq);
+                s.Rescore();
+                Fill();
+            }));
+        };
+        sp.Children.Add(Ui.Text($"{s.Def.Name} · categoria {_s.Category}", 15, true));
+        sp.Children.Add(rulesBox);
+        if (s.Def.RulesUrl.Length > 0) sp.Children.Add(Ui.Text("Regolamento: " + s.Def.RulesUrl, 11, false, "YaMuted"));
+        sp.Children.Add(riskTitle); sp.Children.Add(riskHint); sp.Children.Add(list);
+        Fill();
         w.Res(BackgroundProperty, "YaPanel");
         _ = w.ShowDialog(this);
     }
@@ -1648,14 +1693,16 @@ public sealed partial class MainWindow : Window
     {
         var call = (_call.Text ?? "").Trim().ToUpperInvariant();
         var q = Candidate();
-        var exch = _session?.Engine.SentExchange(q.SentNr, _mode) ?? "";
         var nr = q.SentNr.ToString("000");
-        if (_mode == Mode.CW && !_s.CwSerialLeadingZeros)
-        {   // NOLZ: progressivo senza zeri iniziali (001 → 1)
-            var plain = q.SentNr.ToString();
-            exch = string.Join(" ", exch.Split(' ').Select(t => t == nr ? plain : t)); nr = plain;
+        string exch;
+        if (_mode == Mode.CW)
+        {
+            // 599 → 5NN; numeri tagliati e NOLZ (001 → 1) solo nel progressivo: zone e altri campi in cifre (CQ WW «5NN 15»)
+            exch = _session?.Engine.SentExchangeCw(q.SentNr, _s.CwCutNumbers, _s.CwSerialLeadingZeros) ?? "";
+            if (!_s.CwSerialLeadingZeros) nr = q.SentNr.ToString();
+            nr = CutSerial(nr);
         }
-        if (_mode == Mode.CW) { exch = CutNumbers(exch, q.SentNr); nr = CutSerial(nr); }
+        else exch = _session?.Engine.SentExchange(q.SentNr, _mode) ?? "";
         return text.Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
             .Replace("{NR}", nr).Replace("{LOC}", _s.Station.Locator)
             .Replace("*", _s.Station.Call).Replace("!", call).Replace("#", nr)

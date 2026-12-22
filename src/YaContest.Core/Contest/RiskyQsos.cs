@@ -1,0 +1,101 @@
+// YA-CONTEST — GPL-3.0-or-later
+// QSO da rivedere prima di mandare il log (File › Verifica del regolamento): nominativi che non sono in MASTER.SCP,
+// unici (lavorati una volta sola), zone diverse da quella attesa. Sono gli errori che il log checker trova più spesso
+// (nominativo sbagliato = QSO tolto e penalità); l'operatore li rivede uno per uno e corregge quelli sbagliati.
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+/// <summary>Un QSO da rivedere, con i motivi (uno o più, già in italiano).</summary>
+public sealed record RiskyQso(Qso Q, IReadOnlyList<string> Reasons)
+{
+    public string ReasonText => string.Join(" · ", Reasons);
+}
+
+public static class RiskyQsos
+{
+    /// <summary>Paesi con più zone CQ/ITU (prefisso principale di cty.dat): la zona di cty.dat non dice quella vera della
+    /// stazione, quindi per loro la zona si confronta solo con la call history.</summary>
+    public static readonly HashSet<string> MultiZone = new(StringComparer.OrdinalIgnoreCase)
+        { "K", "VE", "UA9", "VK", "BY", "PY", "LU", "CE", "JA", "ZL", "UN", "XE", "OA", "YB", "VU" };
+
+    static readonly string[] CqKeys = { "CQZone", "CQZ", "Zone", "CQ" };
+    static readonly string[] ItuKeys = { "ITUZone", "ITUZ", "ITU" };
+
+    /// <summary>
+    /// Zona attesa per il nominativo: prima la call history (colonne CQZone/ITUZone e simili), poi cty.dat ma solo per i
+    /// paesi con una zona sola. Null = nessuna attesa (paese con più zone senza call history, nominativo sconosciuto,
+    /// stazioni senza paese come le /MM del CQ WW).
+    /// </summary>
+    public static int? ExpectedZone(string call, bool cq, CtyDat? cty, IReadOnlyDictionary<string, string>? history, out string source)
+    {
+        source = "";
+        if (history != null)
+            foreach (var k in cq ? CqKeys : ItuKeys)
+                foreach (var kv in history)
+                    if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out var hz) && hz > 0) { source = "call history"; return hz; }
+        var m = cty?.Lookup(call);
+        if (m == null || MultiZone.Contains(m.Entity.MainPrefix)) return null;
+        source = "cty.dat";
+        int z = cq ? m.CqZone : m.ItuZone;
+        return z > 0 ? z : null;
+    }
+
+    /// <summary>Nominativo da cercare in MASTER.SCP: com'è scritto, poi senza le aggiunte (/P, /MM, DL/…): il nominativo di casa.</summary>
+    static bool InScp(string call, Func<string, bool> inScp)
+    {
+        if (inScp(call)) return true;
+        var parts = call.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length < 2) return false;
+        var home = parts.OrderByDescending(p => p.Length).First();
+        return inScp(home) || inScp(CtyDat.EffectiveCall(call));
+    }
+
+    /// <summary>
+    /// QSO da rivedere (doppi esclusi), in ordine di tempo.
+    /// <paramref name="inScp"/>: il nominativo è in MASTER.SCP/Master.dta; null = nessuna banca dati caricata (allora gli
+    /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
+    /// </summary>
+    public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
+        Func<string, IReadOnlyDictionary<string, string>?>? history = null)
+    {
+        var res = new List<RiskyQso>();
+        var valid = log.Where(q => !q.IsDupe && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
+        var times = valid.GroupBy(q => q.Call.Trim().ToUpperInvariant()).ToDictionary(g => g.Key, g => g.Count());
+        var scpCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in valid)
+        {
+            var call = q.Call.Trim().ToUpperInvariant();
+            var reasons = new List<string>();
+            int n = times[call];
+            bool? known = null;
+            if (inScp != null)
+            {
+                if (!scpCache.TryGetValue(call, out var k)) scpCache[call] = k = InScp(call, inScp);
+                known = k;
+            }
+            if (known == false)
+                reasons.Add(n == 1 ? "unico, non in MASTER.SCP" : $"non in MASTER.SCP (lavorato {n} volte)");
+            else if (known == null && n == 1)
+                reasons.Add("unico (MASTER.SCP non caricato)");
+
+            // zone ricevute diverse da quella attesa (le stazioni senza paese, /MM nel CQ WW, dichiarano la zona dove sono)
+            if (!engine.IsZoneOnly(call))
+            {
+                var fields = engine.FieldsFor(call, q.RcvdExch);
+                IReadOnlyDictionary<string, string>? h = null; bool hDone = false;
+                for (int i = 0; i < fields.Count && i < q.RcvdExch.Length; i++)
+                {
+                    bool cq = fields[i].Kind == "cqzone", itu = fields[i].Kind == "ituzone";
+                    if (!cq && !itu || !int.TryParse(q.RcvdExch[i], out var got)) continue;
+                    if (!hDone) { h = history?.Invoke(call); hDone = true; }
+                    if (ExpectedZone(call, cq, engine.Cty, h, out var from) is int exp && exp != got)
+                        reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
+                }
+            }
+            if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
+        }
+        return res;
+    }
+}

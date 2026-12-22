@@ -282,7 +282,7 @@ Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (solo se il regolamento le prevede) |
 
-La categoria serve anche al multi-operatore per scegliere le regole di trasmissione (capitolo 12). Nell'IOTA la parola DXPEDITION già salvata resta.
+La categoria serve anche al multi-operatore per scegliere le regole di trasmissione (capitolo 12). Con l'overlay **CLASSIC** (CQ WW e CQ WPX) il programma calcola da solo anche il punteggio Classic, accanto a quello normale (capitolo 5, *Ore di attività e pause*); senza la parola CLASSIC nella categoria non lo calcola. Il Cabrillo porta la categoria che hai scelto. Nell'IOTA la parola DXPEDITION già salvata resta.
 
 ## 5. Inserire i QSO
 
@@ -374,7 +374,9 @@ Scrivi e premi Invio:
 
 ### Doppi, moltiplicatori e punteggio
 
-Il punteggio si ricalcola da solo a ogni QSO, modifica o cancellazione. I doppi restano nel log con «(dupe)» e valgono zero. Il progressivo inviato è il più alto già inviato + 1, quindi dopo una cancellazione non si ripete; nei contest VHF con le distanze il progressivo è per banda.
+Il punteggio si ricalcola da solo a ogni QSO, modifica o cancellazione. I doppi restano nel log con «(dupe)» e valgono zero.
+
+**Stazioni /MM nel CQ WW (CW, SSB e RTTY).** Le marittime mobili non hanno paese: valgono solo come moltiplicatore di zona, mai come paese, senza avvisi. La zona è quella che ricevi (non si propone quella del nominativo di casa e non si confronta con cty.dat); i punti si contano dal continente di quella zona (I2XYZ/MM in zona 15 vale 1 punto per un italiano, non zero come lo stesso paese). Le zone a cavallo di due continenti (20, 28, 40) e una /MM senza zona valgono come altro continente. Nel WPX /MM non cambia il prefisso. Il progressivo inviato è il più alto già inviato + 1, quindi dopo una cancellazione non si ripete; nei contest VHF con le distanze il progressivo è per banda.
 
 ### Correggere il log
 
@@ -412,11 +414,23 @@ Molti regolamenti limitano le ore di attività del singolo operatore: CQ WPX 36 
 
 **Come si contano.** Come fanno i log checker, ogni minuto con almeno un QSO (o un QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo: per una pausa di 60 minuti, da un QSO alle 12:00 il successivo alle 13:01 o dopo (12:00 → 13:00 lascia solo 59 minuti liberi). Il tempo prima del primo QSO e dopo l'ultimo è pausa; nello Stew Perry anche quei minuti contano come attività se il buco è più corto di 30 minuti. Nell'ARRL RTTY Roundup valgono solo le due pause più lunghe. Se superi il limite, il programma dice da che ora e quanti QSO rischiano di non contare (molti regolamenti contano solo le prime ore).
 
+**Punteggio Classic.** Se nella categoria c'è l'overlay CLASSIC (CQ WW, CQ WPX), sotto il punteggio compare «Classic (prime 24 h di attività)» con il punteggio delle sole prime 24 ore di attività, contate come sopra con pause di almeno 60 minuti: il regolamento dice che, se il log ne ha di più, contano solo le prime 24. Se le hai superate, la riga dice da che ora i QSO non contano per il Classic; il punteggio normale resta quello di tutto il log. La stessa riga è nel riepilogo e nella verifica del regolamento.
+
 **Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu.
 
 Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avviso nella barra in basso (si spegne nella stessa finestra).
 
 **Orologio.** All'avvio il programma chiede l'ora a un server NTP (pool.ntp.org, poi time.google.com) e avvisa se l'orologio del PC sbaglia di più di 2 secondi, dicendo di quanto: va corretto in Windows prima del contest, perché gli orari dei QSO vengono dal PC. L'ora del PC non viene cambiata. Il controllo si spegne, o si rifà subito, nella finestra delle ore di attività; se la rete non c'è o la porta UDP 123 è chiusa, non succede nulla.
+
+### Verifica del regolamento e QSO da rivedere
+
+**File › Verifica del regolamento** controlla il log prima dell'invio: categoria, QSO non ammessi o fuori segmento, ore di attività e pause, punteggio Classic se dichiarato, regola dei 10 minuti e cambi di banda nei multi, progressivi che non crescono, dove e quando mandare il log. Sotto c'è l'elenco dei **QSO da rivedere**, uno per riga con il motivo:
+
+- nominativo che non è in MASTER.SCP (per /P, /MM e simili vale anche il nominativo di casa): «unico, non in MASTER.SCP» se lo hai lavorato una volta sola, altrimenti quante volte;
+- senza MASTER.SCP caricato, tutti i nominativi unici;
+- zona CQ o ITU diversa da quella attesa: dalla call history, o da cty.dat nei paesi con una zona sola (per USA, Canada, Russia asiatica, Australia, Brasile e gli altri paesi con più zone solo dalla call history). Le /MM del CQ WW non si confrontano.
+
+**Doppio clic** su una riga apre **Modifica QSO**; dopo OK l'elenco si aggiorna. I nominativi giusti restano come sono: l'elenco serve a ricontrollarli, non toglie nulla.
 
 ## 6. Macro F1–F12
 
@@ -455,7 +469,7 @@ I tasti F1–F12 (o i pulsanti a destra della riga di inserimento) mandano la ma
 | `<` e `>` (solo CW) | velocità +2 o −2 WPM da quel punto; a fine messaggio torna quella di prima |
 | `{CR}` (solo RTTY) | a capo in quel punto |
 
-In CW 599 diventa sempre 5NN; nel progressivo gli zeri e i nove si tagliano secondo **Numeri tagliati in CW** (capitolo 15).
+In CW 599 diventa sempre 5NN; nel progressivo gli zeri e i nove si tagliano secondo **Numeri tagliati in CW** (capitolo 15). Le zone e gli altri campi restano sempre in cifre: nel CQ WW si manda «5NN 15», anche quando il progressivo del QSO è lo stesso numero della zona.
 
 ### A capo automatico in RTTY
 

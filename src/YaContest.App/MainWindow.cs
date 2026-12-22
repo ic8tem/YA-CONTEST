@@ -56,6 +56,7 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
     readonly TextBlock _infoDec = Ui.Text("", 12, true, "YaNew");   // nominativo dal decodificatore CW (clic = nel campo)
     string _decCall = "";
+    bool _decUnsure;   // nominativo dal decodificatore incerto (decodifica guidata): «?» e più tenue
     CancellationTokenSource? _qrzCts;
     // macro in 3 righe × 4 colonne, a destra dei campi di inserimento
     readonly UniformGrid _fkeys = new() { Columns = 4, Rows = 3, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
@@ -1441,11 +1442,13 @@ public sealed partial class MainWindow : Window
     /// nel check partial («Dal decodificatore: W3RJ (CQ)»). In S&amp;P, con il campo vuoto, va da solo nel campo
     /// (Impostazioni › Radio, di serie acceso; non se è un doppio); in RUN il campo non si tocca: basta un clic.
     /// </summary>
-    public void OfferDecodedCall(string call, string why)
+    public void OfferDecodedCall(string call, string why, bool uncertain = false, bool allowAuto = true)
     {
         _decCall = call;
-        _check.SetDecoded(call, why);
-        bool auto = !_run && _s.CwDecoderAutoCall && string.IsNullOrWhiteSpace(_call.Text) && _session != null && !_qtc.Active
+        _decUnsure = uncertain;
+        _check.SetDecoded(call + (uncertain ? "?" : ""), why);
+        // allowAuto: chi chiama decide (un nominativo incerto della decodifica guidata non va da solo nel campo)
+        bool auto = allowAuto && !_run && _s.CwDecoderAutoCall && string.IsNullOrWhiteSpace(_call.Text) && _session != null && !_qtc.Active
                     && Services?.CallStatus(call) != "dupe";
         if (auto) PutText(call, focus: false);
         ShowDecodedHint();
@@ -1455,7 +1458,8 @@ public sealed partial class MainWindow : Window
     {
         bool show = _decCall.Length > 0 && !string.Equals((_call.Text ?? "").Trim(), _decCall, StringComparison.OrdinalIgnoreCase);
         _infoDec.IsVisible = show;
-        _infoDec.Text = show ? $"Dal decodificatore: {_decCall}" + (_run ? " — clic per il campo" : "") : "";
+        _infoDec.Text = show ? $"Dal decodificatore: {_decCall}" + (_decUnsure ? "?" : "") + (_run ? " — clic per il campo" : "") : "";
+        _infoDec.Opacity = _decUnsure ? 0.65 : 1;   // incerto: più tenue
     }
 
     /// <summary>QSY o decodificatore chiuso: la proposta del decodificatore non vale più.</summary>

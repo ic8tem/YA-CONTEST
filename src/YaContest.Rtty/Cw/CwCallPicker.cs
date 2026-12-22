@@ -1,15 +1,18 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Nominativi dal testo del decodificatore CW anche quando arriva sporco: «CQCQW3RJ», «W3R J», «CQW3RJ».
 using System.Text;
+using YaContest.Core.Data;
 
 namespace YaContest.Rtty.Cw;
 
 /// <summary>
 /// Nominativo riconosciuto nel testo decodificato. Why = perché vale: «CQ», «TEST», «DE», «QRZ» (chiamato dopo una di
 /// queste parole) oppure «ripetuto» (ricevuto più volte); Count = quante volte nella finestra; Known = nei database
-/// (MASTER.SCP, call history, log), null se non c'è un database.
+/// (MASTER.SCP, call history, log), null se non c'è un database. Con la decodifica guidata (<see cref="CwCallPicker.Resolve"/>):
+/// Decoded = testo del decodificatore se il nominativo proposto è diverso («letto DL1A8C»), Confidence 0..1 e Uncertain
+/// (da mostrare con «?»: stazione in nessun elenco, correzione poco sicura).
 /// </summary>
-public sealed record PickedCall(string Call, string Why, int Count, bool? Known);
+public sealed record PickedCall(string Call, string Why, int Count, bool? Known, string Decoded = "", double Confidence = 1, bool Uncertain = false);
 
 /// <summary>
 /// Dal testo del decodificatore CW (una stazione, al pitch) ai nominativi, come <see cref="SkimmerCalls"/> ma robusto
@@ -26,6 +29,13 @@ public sealed class CwCallPicker
     public int Window { get; set; } = 30;
     /// <summary>Il nominativo è nei database? null = nessun database.</summary>
     public Func<string, bool?>? Known { get; set; }
+    /// <summary>
+    /// Decodifica guidata (MASTER.SCP, call history, log, band map): dalle copie decodificate al nominativo più probabile.
+    /// null = spenta (si usa il testo così com'è). Le copie che portano allo stesso nominativo («DL1A8C», «DLIABC»)
+    /// contano insieme come ripetizioni.
+    /// </summary>
+    public Func<IReadOnlyList<string>, CallResolution?>? Resolve { get; set; }
+    readonly Dictionary<string, CallResolution?> _resCache = new(StringComparer.Ordinal);
 
     static readonly string[] Prefixes = { "CQ", "TEST", "QRZ", "DE" };
     readonly List<string> _words = new();
@@ -36,7 +46,7 @@ public sealed class CwCallPicker
     public IReadOnlyList<string> Recognized => _order;
     readonly List<string> _order = new();
 
-    public void Reset() { _words.Clear(); _cur.Clear(); _reported.Clear(); _order.Clear(); }
+    public void Reset() { _words.Clear(); _cur.Clear(); _reported.Clear(); _order.Clear(); _resCache.Clear(); }
 
     /// <summary>Testo del decodificatore così come arriva (caratteri, « » tra le parole, «*», «&lt;SK&gt;»…).</summary>
     public List<PickedCall> AddText(string text)
@@ -63,7 +73,9 @@ public sealed class CwCallPicker
         var res = new List<PickedCall>();
         var w = (word ?? "").Trim().ToUpperInvariant();
         if (w.Length == 0) return res;
-        if (w.Contains('*') || w.StartsWith('<')) w = "?";   // carattere non riconosciuto o prosegno: separatore
+        // carattere non riconosciuto o prosegno: separatore (con la decodifica guidata una parola con «*» resta: il
+        // resolver può riconoscerla, es. «W*WP» → W0WP)
+        if (w.StartsWith('<') || w.Contains('*') && (Resolve == null || w.Length < 3 || w.Trim('*').Length < 2)) w = "?";
         else if (w.Length > 1) { w = w.Trim('?', '.', ',', '='); if (w.Length == 0) w = "?"; }   // «QRZ?», «TU.»
         _words.Add(w);
         while (_words.Count > Window) _words.RemoveAt(0);
@@ -110,7 +122,57 @@ public sealed class CwCallPicker
         return SkimmerCalls.IsCall(rest) ? (rest, ctx) : (w, "");
     }
 
-    sealed class Cand { public readonly HashSet<int> Pos = new(); public string Ctx = ""; }
+    sealed class Cand
+    {
+        public readonly HashSet<int> Pos = new(); public string Ctx = "";
+        public readonly List<string> Raw = new();   // copie decodificate (con la decodifica guidata)
+        public CallResolution? Res;
+    }
+
+    CallResolution? SafeResolve(IReadOnlyList<string> copies)
+    {
+        if (Resolve == null) return null;
+        var key = string.Join(" ", copies);
+        if (_resCache.TryGetValue(key, out var r)) return r;
+        try { r = Resolve(copies); } catch { r = null; }
+        if (_resCache.Count > 500) _resCache.Clear();
+        _resCache[key] = r;
+        return r;
+    }
+
+    /// <summary>
+    /// Testo che non ha la forma di un nominativo ma che il resolver può provare a correggere: almeno 4 caratteri, cifre e
+    /// lettere, e non uno scambio («5NN», «599», «1TN» in numeri abbreviati: lettere solo tra A, N, T, E, O).
+    /// </summary>
+    static bool Resolvable(string w) => w.Length >= 4 && w.Length <= 14 && w.Any(char.IsDigit)
+                                        && w.Any(c => char.IsLetter(c) && "ANTEO".IndexOf(c) < 0);
+
+    /// <summary>
+    /// Decodifica guidata: ogni forma decodificata va al nominativo proposto dal resolver (se la correzione è sicura);
+    /// le forme che portano allo stesso nominativo si sommano e si risolvono di nuovo insieme (errori in punti diversi).
+    /// </summary>
+    Dictionary<string, Cand> Merge(Dictionary<string, Cand> cands)
+    {
+        if (Resolve == null) return cands;
+        var res = new Dictionary<string, Cand>(StringComparer.Ordinal);
+        foreach (var (raw, c) in cands)
+        {
+            var r = SafeResolve(new[] { raw });
+            bool sure = r != null && r.Changed && !r.Uncertain;
+            if (!sure && !SkimmerCalls.IsCall(raw)) continue;   // testo che non è un nominativo e non si corregge con sicurezza
+            var target = sure ? r!.Call : raw;
+            if (!res.TryGetValue(target, out var m)) res[target] = m = new Cand();
+            m.Pos.UnionWith(c.Pos);
+            if (m.Ctx.Length == 0) m.Ctx = c.Ctx;
+            for (int i = 0; i < c.Pos.Count; i++) m.Raw.Add(raw);
+        }
+        foreach (var (target, m) in res)
+        {
+            m.Raw.Sort(StringComparer.Ordinal);
+            m.Res = SafeResolve(m.Raw);
+        }
+        return res;
+    }
 
     /// <summary>Candidati della finestra che superano la prova, il più ripetuto per primo.</summary>
     List<PickedCall> Evaluate()
@@ -131,6 +193,9 @@ public sealed class CwCallPicker
             if (ctx.Length == 0 && i > 0 && IsContextWord(_words[i - 1])) ctx = ContextName(_words[i - 1]);
             if (ctx.Length == 0 && i > 1 && _words[i - 2] == "CQ" && _words[i - 1] is "DX" or "EU" or "CONTEST" or "IOTA") ctx = "CQ";
             if (SkimmerCalls.IsCall(core)) Add(core, i, ctx);
+            // con la decodifica guidata anche un testo che non è un nominativo («TDL1ABC», «W*WP», «DL1ABCTEST»): vale
+            // solo se il resolver lo porta con sicurezza a un nominativo (vedi Merge)
+            else if (Resolve != null && Resolvable(core)) Add(core, i, ctx);
             // un pezzo spezzato da una pausa troppo lunga: «W3R J», «W3 RJ», «IZ0 JNY»
             if (i + 1 < _words.Count)
             {
@@ -142,6 +207,7 @@ public sealed class CwCallPicker
                 }
             }
         }
+        cands = Merge(cands);
         var known = new Dictionary<string, bool?>(StringComparer.Ordinal);
         bool? K(string c) { if (!known.TryGetValue(c, out var k)) known[c] = k = SafeKnown(c); return k; }
         var ok = new List<(string Call, Cand C)>();
@@ -157,8 +223,19 @@ public sealed class CwCallPicker
         ok.RemoveAll(a => cands.Any(b => b.Key.Length > a.Call.Length && b.Key.Contains(a.Call, StringComparison.Ordinal)
                                          && (b.Value.Pos.Count >= a.C.Pos.Count || K(b.Key) == true && K(a.Call) != true)
                                          && (b.Value.Pos.Count >= 2 || b.Value.Ctx.Length > 0)));
-        return ok.OrderByDescending(x => x.C.Pos.Count)
-                 .Select(x => new PickedCall(x.Call, x.C.Ctx.Length > 0 ? x.C.Ctx : "ripetuto", x.C.Pos.Count, K(x.Call))).ToList();
+        return ok.OrderByDescending(x => x.C.Pos.Count).Select(x =>
+        {
+            var why = x.C.Ctx.Length > 0 ? x.C.Ctx : "ripetuto";
+            if (x.C.Res is not { } r) return (PickedCall?)new PickedCall(x.Call, why, x.C.Pos.Count, K(x.Call));
+            // arrivato solo come testo non valido e la prova sulle copie insieme non è sicura: niente
+            if (r.Uncertain && x.C.Raw.All(t => !SkimmerCalls.IsCall(t))) return null;
+            // il resolver (sulle copie insieme) può ancora preferire un altro nominativo solo se è sicuro; il testo
+            // decodificato resta in Decoded
+            var call = r.Changed && !r.Uncertain && r.Call.Length > 0 ? r.Call : x.Call;
+            var dec = x.C.Raw.GroupBy(t => t).OrderByDescending(g => g.Count()).First().Key;
+            bool unsure = call == r.Call ? r.Uncertain : true;
+            return new PickedCall(call, why, x.C.Pos.Count, K(call), dec != call ? dec : "", call == r.Call ? r.Confidence : 0.5, unsure);
+        }).Where(p => p != null).Select(p => p!).ToList();
     }
 
     bool? SafeKnown(string c)

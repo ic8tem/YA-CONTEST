@@ -142,7 +142,10 @@ public sealed partial class AppServices
     /// </summary>
     public string? BustedHint(SpotItem s)
     {
-        if (s.IsBeacon || KnowsCall(s.Call) != false) return null;
+        if (s.IsBeacon) return null;
+        // spot di uno skimmer segnato incerto dalla decodifica guidata: «?» con l'alternativa più probabile
+        if (s.IsSkimmer && _s.CallResolverOn && _skimUnsure.TryGetValue(s.Call, out var alt)) return alt;
+        if (KnowsCall(s.Call) != false) return null;
         var session = _w.Session;
         if (session != null) lock (session.Log) if (session.Log.Any(q => string.Equals(q.Call, s.Call, StringComparison.OrdinalIgnoreCase))) return null;
         if (_bustScpCount != _scp.Count) { _bustCache.Clear(); _bustScpCount = _scp.Count; }

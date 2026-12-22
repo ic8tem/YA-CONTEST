@@ -45,7 +45,7 @@ public sealed class CheckPanel : UserControl
     /// <summary>Nominativo riconosciuto dal decodificatore CW («Dal decodificatore: W3RJ (CQ)»); vuoto = nasconde.</summary>
     public void SetDecoded(string call, string why)
     {
-        _decodedCall = call;
+        _decodedCall = call.TrimEnd('?');   // «W3RJ?» incerto (decodifica guidata): nel campo va senza «?»
         _decoded.IsVisible = call.Length > 0;
         _decoded.Text = call.Length > 0 ? $"Dal decodificatore: {call} ({why})" : "";
     }

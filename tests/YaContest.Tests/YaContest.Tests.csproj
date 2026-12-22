@@ -15,5 +15,7 @@
     <Compile Include="../../src/YaContest.App/AmpBandGuard.cs" Link="App/AmpBandGuard.cs" />
     <!-- aggiornamento del programma: scelta della release, file per sistema, copioni di installazione -->
     <Compile Include="../../src/YaContest.App/Updater.cs" Link="App/Updater.cs" />
+    <!-- banco della decodifica guidata dei nominativi (tools/bench): una prova rapida con audio sintetico -->
+    <Compile Include="../../tools/bench/YaBench/CallBench.cs" Link="Bench/CallBench.cs" />
   </ItemGroup>
 </Project>

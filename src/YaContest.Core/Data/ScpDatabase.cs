@@ -64,7 +64,16 @@ public sealed class ScpDatabase
         return db;
     }
 
+    readonly object _buildLock = new();
+    (string[] Calls, Dictionary<int, int[]> ByLen) _lenSnap = (Array.Empty<string>(), new());
+
     void Build()
+    {
+        if (!_dirty) return;
+        lock (_buildLock) BuildLocked();
+    }
+
+    void BuildLocked()
     {
         if (!_dirty) return;
         _calls = _set.OrderBy(x => x, StringComparer.Ordinal).ToArray();
@@ -79,7 +88,19 @@ public sealed class ScpDatabase
         }
         _byPair = pairs.Select(p => p.ToArray()).ToArray();
         _byLen = lens.ToDictionary(k => k.Key, v => v.Value.ToArray());
+        _lenSnap = (_calls, _byLen);
         _dirty = false;
+    }
+
+    /// <summary>Nominativi lunghi <paramref name="length"/> caratteri (per i candidati della decodifica guidata).</summary>
+    public IReadOnlyList<string> CallsOfLength(int length)
+    {
+        Build();
+        var (calls, byLen) = _lenSnap;   // le due tabelle della stessa costruzione (lo skimmer legge da un altro thread)
+        if (!byLen.TryGetValue(length, out var idx)) return Array.Empty<string>();
+        var res = new string[idx.Length];
+        for (int i = 0; i < idx.Length; i++) res[i] = calls[idx[i]];
+        return res;
     }
 
     /// <summary>Nominativi che contengono il frammento (il '?' vale un carattere qualsiasi). Ordinati alfabeticamente.</summary>

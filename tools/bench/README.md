@@ -209,3 +209,71 @@ ripetute sommate bit per bit con gli LLR del decoder A, LLR limitati a ±5 (A ar
 sbaglia, all'aggancio), copia = stessa lunghezza e più di metà dei caratteri uguali, con due sole copie
 nessuna parola nuova. A −6 e −9 dB su 12 semi: 12 proposte giuste (tutte correzioni di un errore di A),
 1 sbagliata.
+
+## Decodifica guidata dei nominativi (22 dicembre 2026)
+
+`CallsignResolver` (`src/YaContest.Core/Data/CallsignResolver.cs`): il nominativo decodificato si confronta con quelli
+attesi (MASTER.SCP, call history, log, band map) con un costo per gli errori tipici del modo (CW: punto↔linea, punto o
+linea in più/in meno, E/T spuria ai bordi, carattere spezzato/fuso, «*»; RTTY: cambio lettere/cifre perso, bit
+sbagliati del codice ITA2; parole incollate «DL1ABCTEST»). Niente addestramento. Regole: un nominativo letto che è in un
+elenco non si cambia salvo un margine di 3 (log naturale); una stazione nuova (forma valida, in nessun elenco) resta con
+«?» salvo un margine di 3 (1,5 se il candidato è nel log o in band map); un testo non valido si corregge se il
+candidato ha probabilità ≥ 0,5.
+
+```sh
+dotnet run -c Release --project tools/bench/YaBench -- calls            # CW (~1 min) + RTTY (~25 min, il decoder C è seriale)
+dotnet run -c Release --project tools/bench/YaBench -- calls --cw --seeds 6
+YABENCH_CACHE=/tmp/yb dotnet run -c Release --project tools/bench/YaBench -- calls --rtty --seeds 4   # salva/riusa il testo RTTY
+dotnet run -c Release --project tools/bench/YaBench -- calls --offline  # senza audio: stazioni nuove ed errori singoli
+dotnet run -c Release --project tools/bench/YaBench -- calls --set MarginNew=1.5   # taratura dei parametri
+```
+
+Audio sintetico con **nominativi veri** del MASTER.SCP (`data/db`, 50 028); per ogni seme **un nominativo trasmesso su
+cinque è tolto dalla lista** data al resolver (stazioni nuove, che non devono essere rovinate). Ogni nominativo trasmesso
+si allinea alla copia (distanza di edit) e il «gettone» decodificato (parole toccate, unite senza spazi) va al resolver.
+«+ band map» = metà dei nominativi trasmessi più 300 a caso in band map. Prova rapida: `CallsignResolverTests`.
+
+| | CW (CWKey), 6 semi, 1200 nominativi | RTTY C (DeepRTTY), 4 semi, 640 | RTTY A, 4 semi, 640 |
+|---|---:|---:|---:|
+| giusti, testo grezzo | 52,3 % | 65,9 % | 29,1 % |
+| giusti, resolver (MASTER.SCP) | **54,5 %** | **68,0 %** | **33,3 %** |
+| giusti, resolver + band map | **57,6 %** | **73,0 %** | **36,6 %** |
+| giusti grezzi rovinati dal resolver | **0** | **0** | **0** |
+| stazioni nuove giuste: grezzo → resolver | 50,8 → 50,8 % (250) | 69,9 → 69,9 % (136) | 29,4 → 30,1 % (136) |
+| cambiati in un nominativo sbagliato (grezzo già sbagliato) | 24 | 18 | 38 |
+| di questi senza «?» | 8 | 5 | 4 |
+
+Per scenario (giusti %: grezzo → resolver → + band map):
+
+| scenario | CW | | scenario | RTTY C | RTTY A |
+|---|---|---|---|---|---|
+| 25 WPM +10 / +6 dB | 100 → 100 → 100 | | awgn −6 dB | 100 → 100 → 100 | 87,5 → 91,3 → 95,0 |
+| 25 WPM +3 dB | 91,7 → 94,2 → 96,7 | | awgn −9 dB | 91,3 → 93,8 → 95,0 | 38,8 → 45,0 → 52,5 |
+| 25 WPM +1 dB | 41,7 → 48,3 → 50,8 | | awgn −11 dB | 52,5 → 53,8 → 61,3 | 1,3 → 8,8 → 12,5 |
+| 25 WPM 0 dB | 2,5 → 3,3 → 3,3 | | awgn −12 dB | 23,8 → 33,8 → 47,5 | 0 → 1,3 → 2,5 |
+| 25 WPM −1 dB | 0 → 0 → 0 | | awgn −13 dB | 11,3 → 12,5 → 26,3 | 0 → 0 → 1,3 |
+| QSB 10 dB/5 s +10 | 74,2 → 80,0 → 85,0 | | flutter 10 Hz +10 dB | 96,3 → 96,3 → 96,3 | 16,3 → 22,5 → 26,3 |
+| Rayleigh 0,3 Hz +6 | 24,2 → 25,8 → 30,0 | | CCIR poor +6 dB | 98,8 → 98,8 → 100 | 47,5 → 55,0 → 57,5 |
+| flutter 10 Hz +10 | 4,2 → 5,8 → 16,7 | | QSB 20 dB/8 s +3 dB | 53,8 → 55,0 → 57,5 | 41,3 → 42,5 → 45,0 |
+| jitter 15 % +6 | 85,0 → 87,5 → 93,3 | | | | |
+
+Come nell'applicazione (testo intero dentro `CwCallPicker`: nominativi dopo CQ/TEST/DE/QRZ o ripetuti), nominativi
+diversi trovati giusti / proposti sbagliati: CW 235/0 → 236/1 (l'unico sbagliato è nel flutter), RTTY C 158/1 → 159/1,
+RTTY A 42/0 → 44/0. Il guadagno vero è sui singoli nominativi (proposta sotto il campo, spot dello skimmer, «?»): il
+picker già scartava quasi tutto ciò che non si ripete.
+
+Senza audio (`--offline`, 1500 nominativi): stazioni nuove cambiate CW 0 su 1480, RTTY 5 su 1474 (0,3 %);
+un errore tipico riparato con il solo MASTER.SCP: CW 4 % (un punto o una linea sbagliati danno quasi sempre un altro
+nominativo valido, che resta con «?» e l'alternativa), RTTY 43 % (cambio lettere/cifre perso).
+
+Osservazioni:
+
+- Il limite è il decodificatore: il CW classico sotto +1 dB o con flutter dà testo troppo rovinato (troppi errori per
+  nominativo); il resolver aiuta dove gli errori sono 1–2 per nominativo (+3/+1 dB, QSB, jitter; RTTY −9…−12 dB).
+- La band map (e il log) conta molto: a −12 dB in RTTY C da 23,8 % a 47,5 %.
+- La confidenza per carattere di DeepRTTY (colonna «C+conf» nella tabella completa) aggiunge poco (68,0 → 68,1 %,
+  band map 73,0 → 74,4 %): nell'applicazione non è ancora passata.
+- Provati e scartati: candidati cercati sui punti e linee senza pause (più vicini, ma la probabilità si disperde: 54,7 →
+  53,2 %); margine 1–1,5 per le stazioni nuove con il solo MASTER.SCP (CW: 4 nuove su 250 rovinate per +0,1 punti).
+- DeepCW: `--deep` lo prova, ma a blocchi più veloci del tempo reale il testo si ferma dopo circa un minuto (da
+  capire nel banco, non nell'applicazione): numeri non riportati.

@@ -8,9 +8,11 @@ namespace YaContest.Rtty.Cw;
 
 /// <summary>
 /// Un nominativo decodificato dallo skimmer: offset dal centro dell'SDR (Hz), velocità e rapporto segnale/rumore;
-/// Repeated = ricevuto due volte (non solo dopo CQ/DE): più affidabile.
+/// Repeated = ricevuto due volte (non solo dopo CQ/DE): più affidabile. Con la decodifica guidata: Decoded = testo
+/// decodificato se il nominativo proposto è diverso, Uncertain = da mostrare come incerto («?»).
 /// </summary>
-public sealed record SkimmerSpot(double OffsetHz, string Call, string Locator, bool Beacon, double Wpm, double SnrDb, string Text, bool Repeated = true, string Why = "");
+public sealed record SkimmerSpot(double OffsetHz, string Call, string Locator, bool Beacon, double Wpm, double SnrDb, string Text, bool Repeated = true, string Why = "",
+                                 string Decoded = "", bool Uncertain = false);
 
 /// <summary>Stato di un canale dello skimmer (per la diagnosi e le prove).</summary>
 public sealed record SkimmerChannelInfo(double OffsetHz, double SnrDb, double Wpm, string Text);
@@ -43,6 +45,8 @@ public sealed class CwSkimmer : IDisposable
     public double AudioMaxHz { get; } = 3200;
     /// <summary>Il nominativo è nei database? (solo audio reale: i nominativi si cercano con <see cref="CwCallPicker"/>).</summary>
     public Func<string, bool?>? Known { get; set; }
+    /// <summary>Decodifica guidata dei nominativi (solo audio reale, vedi <see cref="CwCallPicker.Resolve"/>); chiamata dal thread dello skimmer.</summary>
+    public Func<IReadOnlyList<string>, YaContest.Core.Data.CallResolution?>? Resolve { get; set; }
 
     /// <summary>Nominativo trovato (sul thread dello skimmer).</summary>
     public event Action<SkimmerSpot>? Spot;
@@ -261,7 +265,7 @@ public sealed class CwSkimmer : IDisposable
                 if (c.Picker != null)
                 {
                     foreach (var p in c.Picker.AddWord(w))
-                        Spot?.Invoke(new SkimmerSpot(Math.Round(CarrierOffset(c.Bin)), p.Call, "", SkimmerCalls.IsBeacon(p.Call), Math.Round(c.Dec.Wpm), Math.Round(c.SnrDb), c.Text.ToString().Trim(), p.Count >= 2, p.Why));
+                        Spot?.Invoke(new SkimmerSpot(Math.Round(CarrierOffset(c.Bin)), p.Call, "", SkimmerCalls.IsBeacon(p.Call), Math.Round(c.Dec.Wpm), Math.Round(c.SnrDb), c.Text.ToString().Trim(), p.Count >= 2, p.Why, p.Decoded, p.Uncertain));
                     goto text;
                 }
                 foreach (var sc in c.Calls.AddWord(w))
@@ -337,7 +341,7 @@ public sealed class CwSkimmer : IDisposable
                 _ch.Remove(weakest.Bin);
             }
             var ch = new Channel(bin, TickMs) { SnrDb = 10 * Math.Log10(hold / _noiseAvg) };
-            if (RealInput) ch.Picker = new CwCallPicker { Known = Known };
+            if (RealInput) ch.Picker = new CwCallPicker { Known = Known, Resolve = Resolve };
             ch.Dec.Text += s => OnText(ch, s);
             _ch[bin] = ch;
         }

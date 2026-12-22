@@ -1656,6 +1656,7 @@ public sealed partial class AppServices : IDisposable
         if (_rxPending.Length == 0) return;
         var s = _rxPending.ToString(); _rxPending.Clear();
         _w.Digital.Append(s);
+        try { OnRttyDecodedText(s); } catch (Exception ex) { Diagnostics.Write("Nominativi dal RTTY", ex); }
         foreach (var ch in s)
         {
             if (ch == '\n' || ch == '\r') { if (_rxLine.Length > 0) _w.Qtc.FeedReceived(_rxLine.ToString()); _rxLine.Clear(); }
@@ -2348,7 +2349,7 @@ public sealed partial class AppServices : IDisposable
         };
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();
-        if (_ticks % 2 == 0) { SdrFollow(); UpdateSkimmer(); }
+        if (_ticks % 2 == 0) { SdrFollow(); UpdateSkimmer(); RefreshResolver(); }
         if (_vhf != null && _vhf.Clients > 0)
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }

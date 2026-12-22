@@ -58,16 +58,22 @@ public sealed partial class AppServices
     void OnCwDecodedText(string text)
     {
         _cwPick ??= new CwCallPicker { Known = KnownForPicker };
+        // decodifica guidata (MASTER.SCP, call history, log, band map): si può accendere e spegnere mentre si riceve
+        _cwPick.Resolve = _s.CallResolverOn ? c => ResolveCalls(c, YaContest.Core.Data.ConfusionMode.CW) : null;
         foreach (var p in _cwPick.AddText(text))
         {
             if (!PrefixExists(p.Call) || p.Call.Equals(_s.Station.Call, StringComparison.OrdinalIgnoreCase)) continue;
-            _w.Digital.MarkCall(p.Call);
-            _w.OfferDecodedCall(p.Call, p.Why);
+            // evidenziato nel testo così come è arrivato (il testo non si riscrive); proposto il nominativo del resolver
+            _w.Digital.MarkCall(p.Decoded.Length > 0 ? p.Decoded : p.Call);
+            // da solo nel campo (S&P) se è sicuro, oppure se non è in nessun elenco ma è arrivato uguale più volte e non è
+            // stato corretto (stazione nuova); una correzione incerta solo con un clic
+            _w.OfferDecodedCall(p.Call, WhyWithNote(p.Why, p.Decoded), p.Uncertain, allowAuto: !p.Uncertain || p.Decoded.Length == 0 && p.Count >= 2);
             // spot «SKM» alla frequenza della stazione che il decodificatore sta seguendo
             if (_cwRx is { } rx && _w.FreqKHz > 0)
             {
                 double rf = Math.Round(CwAudioToKHz(rx.DecodeHz), 2);
-                PublishSkimSpot(rf, p.Call, "SKM", $"{rx.Wpm:0} WPM decodificatore ({p.Why})", false);
+                NoteSkimUncertain(p.Call, p.Uncertain, p.Uncertain ? ResolveCalls(new[] { p.Decoded.Length > 0 ? p.Decoded : p.Call }, YaContest.Core.Data.ConfusionMode.CW) : null);
+                PublishSkimSpot(rf, p.Call, "SKM", $"{rx.Wpm:0} WPM decodificatore ({p.Why})" + SpotNote(p.Decoded, p.Uncertain), false);
             }
         }
     }
@@ -85,6 +91,7 @@ public sealed partial class AppServices
             // i database si leggono sul thread dell'interfaccia: lo skimmer chiede da un altro thread, quindi
             // si guarda solo il MASTER.SCP (thread-safe in lettura) e il log si controlla allo spot
             sk.Known = c => KnowsCall(c);
+            sk.Resolve = c => ResolveCalls(c, YaContest.Core.Data.ConfusionMode.CW);
             sk.Spot += sp => Ui(() => AddAudioSkimSpot(sk, sp));
             _askim = sk; _askimKHz = _w.FreqKHz; _askimDecodes = 0;
             d.AudioTap = (x, n, rate) => { if (_askim == sk && !CwTxNow) sk.PushAudio(x, n, rate); };
@@ -118,7 +125,8 @@ public sealed partial class AppServices
         if (sp.Call.Equals(_s.Station.Call, StringComparison.OrdinalIgnoreCase) || !PrefixExists(sp.Call)) return;
         if (!sp.Repeated && KnownForPicker(sp.Call) == false) return;
         double rf = Math.Round(CwAudioToKHz(sp.OffsetHz), 2);
-        if (PublishSkimSpot(rf, sp.Call, "SKM", $"{sp.Wpm:0} WPM {sp.SnrDb:0} dB" + (sp.Why.Length > 0 ? $" ({sp.Why})" : ""), sp.Beacon)) _askimDecodes++;
+        NoteSkimUncertain(sp.Call, sp.Uncertain, sp.Uncertain ? ResolveCalls(new[] { sp.Decoded.Length > 0 ? sp.Decoded : sp.Call }, YaContest.Core.Data.ConfusionMode.CW) : null);
+        if (PublishSkimSpot(rf, sp.Call, "SKM", $"{sp.Wpm:0} WPM {sp.SnrDb:0} dB" + (sp.Why.Length > 0 ? $" ({sp.Why})" : "") + SpotNote(sp.Decoded, sp.Uncertain), sp.Beacon)) _askimDecodes++;
     }
 
     /// <summary>

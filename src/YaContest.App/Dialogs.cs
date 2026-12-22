@@ -292,7 +292,7 @@ public sealed class RadioDialog : FormDialog
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
-    readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn;
+    readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
     readonly CheckBox _rotAuto = new() { Content = "Gira da solo verso la stazione quando il suo locatore è noto" };
@@ -358,6 +358,8 @@ public sealed class RadioDialog : FormDialog
         _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
         _cwAutoCall = Row("Nominativo dal decodificatore", new CheckBox { IsChecked = s.CwDecoderAutoCall, Content = "in S&P il nominativo riconosciuto va da solo nel campo vuoto" },
             "Il nominativo che chiama CQ/TEST (o ripetuto) viene evidenziato nel testo ricevuto e proposto sotto il campo («Dal decodificatore: W3RJ (CQ)») e nella band map come spot SKM. In RUN il campo non si tocca mai: basta un clic.");
+        _callRes = Row("Decodifica guidata da MASTER.SCP e call history", new CheckBox { IsChecked = s.CallResolverOn, Content = "nominativi del decodificatore e dello skimmer confrontati con quelli attesi (CW e RTTY)" },
+            "I nominativi decodificati (CW, RTTY, skimmer) si confrontano con MASTER.SCP, call history, log del contest e band map tenendo conto degli errori tipici del modo (in CW punti e linee scambiati, persi o caratteri spezzati; in RTTY il cambio lettere/cifre perso e i bit sbagliati). Una correzione sicura viene proposta con il testo letto accanto («letto DL1A8C»); un nominativo incerto o che non è in nessun elenco si mostra con «?». Il testo ricevuto non viene mai riscritto.");
         _askOn = Row("Skimmer audio (banda passante del ricevitore)", new CheckBox { IsChecked = s.AudioSkimmerOn, Content = "decodifica insieme tutti i CW dentro il filtro della radio (~3 kHz)" },
             "Oltre alla stazione sul pitch, i nominativi che chiamano CQ o TEST (o ripetuti) nell'audio della radio vanno nella band map come spot SKM alla loro frequenza vera. Per vederne di più conviene il filtro largo (2,4–3 kHz).");
         _askCh = Row("Canali dello skimmer audio", Num(s.AudioSkimmerMaxChannels, 1, 16), "Segnali decodificati insieme, i più forti per primi.");
@@ -495,7 +497,7 @@ public sealed class RadioDialog : FormDialog
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
         if (_s.RenderMode != oldRender && Owner is MainWindow mw) mw.Toast("Disegno " + (_s.RenderMode == "software" ? "software" : "automatico") + ": vale dal prossimo avvio");
         _s.CwDecoder = _cwDec.IsChecked == true; _s.CutNumbers = _cutNr.IsChecked == true; if (CwAudioDecoder.DeepAvailable) _s.CwDeep = _cwDeep.IsChecked == true; _s.CwPitchHz = (int)(_cwPitch.Value ?? 600);
-        _s.CwDecoderAutoCall = _cwAutoCall.IsChecked == true; _s.AudioSkimmerOn = _askOn.IsChecked == true;
+        _s.CwDecoderAutoCall = _cwAutoCall.IsChecked == true; _s.AudioSkimmerOn = _askOn.IsChecked == true; _s.CallResolverOn = _callRes.IsChecked == true;
         _s.AudioSkimmerMaxChannels = (int)(_askCh.Value ?? 8); _s.AudioSkimmerMinSnrDb = (double)(_askSnr.Value ?? 10);
         _s.SdrplayOn = _sdrOn.IsChecked == true; _s.SdrplayDiversity = _sdrDiv.IsChecked == true; _s.SdrplayAgc = _sdrAgc.IsChecked == true;
         _s.SdrplayGainReduction = (int)(_sdrGr.Value ?? 40); _s.SdrplayLna = (int)(_sdrLna.Value ?? 2);

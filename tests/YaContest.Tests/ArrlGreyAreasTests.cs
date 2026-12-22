@@ -120,4 +120,86 @@ public class ArrlGreyAreasTests
         var wpx = new ScoringEngine(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, Cty);
         Assert.False(wpx.IsMixedExchangeValue("serial", "CT"));
     }
+
+    // ------------------------------------------------------------------ ARRL 160 m: sezione che non torna con l'area
+    [Fact]
+    public void Arrl160_sezione_fuori_area_accettata_con_avviso_e_da_rivedere()
+    {
+        var e = new ScoringEngine(Def("ARRL160"), new StationInfo { Call = "IK8ABC" }, Cty);
+        Qso S(string call, string sec) => new() { Call = call, Band = "160", Mode = Mode.CW, FreqKHz = 1825, RcvdExch = new[] { "599", sec }, TimeUtc = T0.AddMinutes(_t++) };
+        var bad = S("W1ABC", "STX");
+        var ev = e.Evaluate(bad, new List<Qso>());
+        Assert.Equal(5, ev.Points);
+        Assert.Contains("Sezione STX", ev.NewMults);                   // vale come scritta
+        var w = Assert.Single(ev.RuleWarnings);
+        Assert.Contains("sezione STX", w); Assert.Contains("area 1", w); Assert.EndsWith("accettata come scritta", w);
+        Assert.Null(e.SectionWarning(S("W1ABC", "CT")));
+        Assert.Null(e.SectionWarning(S("W1ABC/5", "STX")));             // portatile nell'area 5
+        Assert.Null(e.SectionWarning(S("KH6ABC", "PAC")));
+        Assert.Null(e.SectionWarning(S("KL7XYZ", "AK")));
+        Assert.Null(e.SectionWarning(S("KP4AA", "PR")));
+        Assert.Null(e.SectionWarning(S("VE3ABC", "ONS")));
+        Assert.Null(e.SectionWarning(S("VA7XYZ", "BC")));
+        Assert.Null(e.SectionWarning(S("VO1AA", "NL")));
+        Assert.NotNull(e.SectionWarning(S("VE3ABC", "BC")));
+        Assert.NotNull(e.SectionWarning(S("KH6ABC", "CT")));
+
+        var log = new List<Qso> { bad, S("K2XYZ", "ENY") };
+        var r = e.Score(log);
+        Assert.Equal(10, r.Points);
+        Assert.Equal(2, r.MultsById["sec"]);
+        var risky = RiskyQsos.Find(e, log, _ => true);
+        var rq = Assert.Single(risky);
+        Assert.Equal("W1ABC", rq.Q.Call);
+        Assert.Contains(rq.Reasons, x => x.StartsWith("sezione STX, attesa CT/EMA"));
+        // altri contest senza il controllo: nessun avviso
+        Assert.Null(new ScoringEngine(Def("ARRLSSCW"), new StationInfo { Call = "W1XYZ" }, Cty).SectionMismatch(new Qso { Call = "W1ABC", Band = "20", Mode = Mode.CW, RcvdExch = new[] { "1", "A", "99", "STX" } }));
+    }
+
+    // ------------------------------------------------------------------ ARRL DX: potenza inviata e categoria
+    [Theory]
+    [InlineData(1000, "SINGLE-OP ALL LOW CW", "Potenza inviata 1000 W, categoria LOW (max 100 W)")]
+    [InlineData(100, "SINGLE-OP ALL QRP CW", "Potenza inviata 100 W, categoria QRP (max 5 W)")]
+    [InlineData(100, "SINGLE-OP ALL LOW CW", null)]
+    [InlineData(1500, "SINGLE-OP ALL HIGH CW", null)]
+    [InlineData(5, "SINGLE-OP ALL QRP CW", null)]
+    public void ArrlDx_verifica_potenza_inviata_e_categoria(double w, string cat, string? expected)
+    {
+        var e = new ScoringEngine(Def("ARRLDXCW"), new StationInfo { Call = "IK8ABC", PowerW = w }, Cty);
+        var q = new Qso { Call = "K1ABC", Band = "20", Mode = Mode.CW, FreqKHz = 14025, RcvdExch = new[] { "599", "CT" }, TimeUtc = T0, SentExch = e.SentExchange(1, Mode.CW) };
+        var msgs = RulesChecker.Check(e, new[] { q }, cat);
+        if (expected == null) Assert.DoesNotContain(msgs, m => m.StartsWith("Potenza inviata"));
+        else Assert.Contains(msgs, m => m.StartsWith(expected) && m.Contains("(1 QSO)"));
+    }
+
+    [Fact]
+    public void ArrlDx_potenza_scritta_nelle_macro_si_legge()
+    {
+        Assert.Equal(1000, RulesChecker.ParsePower("KW"));
+        Assert.Equal(1000, RulesChecker.ParsePower("1K"));
+        Assert.Equal(1500, RulesChecker.ParsePower("1K5"));
+        Assert.Equal(100, RulesChecker.ParsePower("1TT"));
+        Assert.Equal(100, RulesChecker.ParsePower("100W"));
+        Assert.Null(RulesChecker.ParsePower("CT"));
+        // W/VE non mandano la potenza: nessun controllo
+        var wve = new ScoringEngine(Def("ARRLDXCW"), new StationInfo { Call = "W1XYZ", Section = "CT", PowerW = 1500 }, Cty);
+        Assert.Null(RulesChecker.SentPowerOver(wve, Array.Empty<Qso>(), 100));
+    }
+
+    // ------------------------------------------------------------------ ARRL DX: spot non collegabili in grigio
+    [Fact]
+    public void ArrlDx_spot_non_collegabili_grigi_ma_occupano_la_frequenza()
+    {
+        var e = new ScoringEngine(Def("ARRLDXCW"), new StationInfo { Call = "IK8ABC" }, Cty);
+        Qso Spot(string call, double f) => new() { Call = call, Band = "20", Mode = Mode.CW, FreqKHz = f, RcvdExch = Array.Empty<string>(), TimeUtc = T0 };
+        Assert.NotNull(e.ForbiddenReason(Spot("DL1ABC", 14010)));   // da fuori W/VE un DX non si collega: grigio
+        Assert.NotNull(e.ForbiddenReason(Spot("KH6ABC", 14015)));   // KH6 conta come DX
+        Assert.Null(e.ForbiddenReason(Spot("K1ABC", 14020)));
+
+        // spazi liberi per il CQ: lo spot grigio a 14010 occupa la frequenza come gli altri
+        var spots = new[] { 14010.0, 14020.0 };
+        var gaps = BandGaps.Free(spots, 14000, 14030, 1.0);
+        Assert.Equal(new[] { (14000.0, 14009.0), (14011.0, 14019.0), (14021.0, 14030.0) }, gaps);
+        Assert.DoesNotContain(gaps, g => g.FromKHz <= 14010 && g.ToKHz >= 14010);
+    }
 }

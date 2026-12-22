@@ -785,12 +785,32 @@ public sealed class ScoringEngine
         return null;
     }
 
+    /// <summary>
+    /// Sezione ARRL/RAC ricevuta che non torna con l'area del nominativo (Rules.Checks.SectionMatchesCall, ARRL 160 m):
+    /// sezione scritta, area e sezioni attese; null se torna, se manca o se l'area non si sa.
+    /// </summary>
+    public (string Got, string Area, IReadOnlyList<string> Expected)? SectionMismatch(Qso q)
+    {
+        if (Def.Rules?.Checks?.SectionMatchesCall != true) return null;
+        var x = Prepare(q);
+        var got = Field(x, "section");
+        if (got.Length == 0) return null;
+        if (ArrlSectionArea.Expected(q.Call, _cty) is not { } exp) return null;
+        return exp.Sections.Contains(got, StringComparer.OrdinalIgnoreCase) ? null : (got, exp.Area, exp.Sections);
+    }
+
+    /// <summary>Avviso per <see cref="SectionMismatch"/>: «sezione STX: per W1ABC (area 1) attesa CT, EMA… — accettata come scritta».</summary>
+    public string? SectionWarning(Qso q) => SectionMismatch(q) is { } m
+        ? $"sezione {m.Got}: per {q.Call.Trim().ToUpperInvariant()} ({m.Area}) attesa {string.Join(", ", m.Expected)} — accettata come scritta"
+        : null;
+
     public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
     {
         var ev = new Evaluation();
         if (ForbiddenReason(candidate) is { } why) ev.RuleWarnings.Add(why);
         if (SegmentWarning(candidate) is { } seg) ev.RuleWarnings.Add(seg);
         if (MixedExchangeWarning(candidate) is { } mix) ev.RuleWarnings.Add(mix);
+        if (SectionWarning(candidate) is { } sec) ev.RuleWarnings.Add(sec);
         var x = Prepare(candidate);
         ev.Country = x.Cty?.Entity.Name ?? ""; ev.Continent = candidate.Continent;
         ev.CqZone = candidate.CqZone; ev.ItuZone = candidate.ItuZone;

@@ -353,4 +353,9 @@ public sealed class ExchangeChecks
     /// un numero al posto dello stato non dà moltiplicatore (regex del moltiplicatore).
     /// </summary>
     public bool MixedExchange { get; set; }
+    /// <summary>
+    /// La sezione ARRL/RAC ricevuta deve tornare con l'area del nominativo (ARRL 160 m): se non torna il QSO si accetta
+    /// come scritto, con un avviso che non blocca e la riga nei «QSO da rivedere».
+    /// </summary>
+    public bool SectionMatchesCall { get; set; }
 }

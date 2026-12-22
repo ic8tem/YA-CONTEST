@@ -94,6 +94,9 @@ public static class RiskyQsos
                         reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
                 }
             }
+            // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
+            if (engine.SectionMismatch(q) is { } sm)
+                reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
         return res;

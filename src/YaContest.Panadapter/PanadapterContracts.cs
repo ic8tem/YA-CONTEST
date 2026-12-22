@@ -21,7 +21,7 @@ public interface IPanadapterSettings
 
 /// <summary>
 /// Un'etichetta sopra lo spettro: spot del cluster, frequenza annunciata nella chat ON4KST (Kst) o nominativo dello
-/// skimmer (Source "skim"/"beacon"). Status come la band map: "doppio", "molt.", "molt.2", "nuovo", "beacon".
+/// skimmer (Source "skim"/"beacon"). Status come la band map: "doppio", "molt.", "molt.2", "nuovo", "beacon", "non collegabile".
 /// </summary>
 public sealed record PanLabel(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Status, bool Kst, string Source, string Text, object? Tag = null)
 {

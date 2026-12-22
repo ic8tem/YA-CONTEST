@@ -88,7 +88,26 @@ Profila mapē:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** lejupielādē `cty.dat` no country-files.com (AD1C) un `MASTER.SCP` no supercheckpartial.com. Faili nonāk profilā; programma tos uzreiz nolasa no jauna un atkārtoti atver sacensības, tāpēc valstis un punkti tiek pārrēķināti. Ziņojums apakšējā joslā norāda, kas atjaunināts.
 
-**Programmas atjauninājumi.** Katrā startēšanas reizē (pēc 15 sekundēm) un pēc tam ik pēc 6 stundām YA-CONTEST pārbauda GitHub, vai ir jaunāka versija (arī testa versija). Ja ir, logs to piedāvā: Windows vidē **Scarica e installa** (Lejupielādēt un instalēt) lejupielādē pareizo instalētāju (64 bitu vai Windows 7 32 bitu) un palaiž to, programma aizveras, bet žurnāli un iestatījumi saglabājas; citās sistēmās atveras laidiena lapa. **Salta questa versione** (Izlaist šo versiju) to startējot vairs nepiedāvā. **Aiuto › Controlla aggiornamenti del programma** (Palīdzība › Meklēt programmas atjauninājumus) veic pārbaudi manuāli; **Aiuto › Controllo automatico degli aggiornamenti** (Palīdzība › Automātiska atjauninājumu pārbaude) to ieslēdz vai izslēdz.
+**Programmas atjauninājumi.** Katrā startēšanas reizē (pēc 15 sekundēm) un pēc tam ik pēc 6 stundām YA-CONTEST pārbauda GitHub, vai ir jaunāka versija. Pēc noklusējuma tā visu dara pati un **nekad sacensību laikā**: fonā lejupielādē jauno versiju, pārbauda, vai fails ir identisks publicētajam (GitHub norādītā SHA-256), paziņo ar uzrakstu apakšā un instalē to, **kad aizverat programmu**; nākamreiz tā atveras jau atjaunināta. Žurnāls, iestatījumi un pārnēsājamais profils saglabājas. Atjaunināšanas veids ir atkarīgs no tā, kā to instalējāt:
+
+| Instalācija | Kā atjaunina |
+|---|---|
+| Windows ar instalētāju | Aizverot klusi palaižas jaunais instalētājs (ja instalējāt visiem lietotājiem, Windows prasa administratora atļauju). |
+| Linux ar .deb pakotni | Ar apt, tāpat kā pārējo sistēmu: pakotne pati pievieno parakstīto YA-CONTEST krātuvi, tāpēc atjauninājums pienāk ar **Programmatūras atjauninājumiem** vai ar `sudo apt update && sudo apt upgrade`; ja sistēmā ir automātiskie atjauninājumi (unattended-upgrades), tas instalējas arī pats. Programma šeit tikai paziņo. |
+| Pārnēsājamā mape (Windows zip, Linux tar.gz, macOS zip) | Aizverot jaunā pakotne tiek pārkopēta pāri mapei: jūsu faili (profils, portable.txt) netiek aizskarti. Mapei jābūt rakstāmai; ja tā nav, atveras laidiena lapa. |
+
+**Aiuto › Aggiornamenti del programma** (Palīdzība › Programmas atjauninājumi) satur: **Controlla adesso** (Pārbaudīt tagad); **Installa ora l'aggiornamento scaricato (e riapri)** (Instalēt lejupielādēto atjauninājumu tagad (un atvērt no jauna)); **Controllo automatico all'avvio e ogni 6 ore** (Automātiska pārbaude startējot un ik pēc 6 stundām) jā/nē; **Scarica da solo e installa alla chiusura** (Lejupielādēt pašai un instalēt aizverot) jā/nē (ar «nē» atveras logs, kas jautā: **Installa ora e riapri** (Instalēt tagad un atvērt no jauna), **Alla chiusura** (Aizverot), **Più tardi** (Vēlāk), **Salta questa versione** (Izlaist šo versiju)); **Anche le versioni di prova** (Arī testa versijas) jā/nē (ar «nē» pienāk tikai oficiālās versijas).
+
+Lai instalētu Linux ar apt (tikai vienu reizi; pēc tam atjauninājumi pienāk paši):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Vai arī lejupielādējiet `ya-contest_<versione>_amd64.deb` no laidiena lapas un instalējiet ar `sudo apt install ./ya-contest_<versione>_amd64.deb`: krātuve tiek pievienota pati. Komandas ir `ya-contest` un `ya-contest-vhf`, un abi ieraksti ir lietotņu izvēlnē (Radioamatieri). Lai visu noņemtu: `sudo apt purge ya-contest`.
 
 **Iekļautās datubāzes.** Pakotnē jau ir `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UĪV lokatori) un `vhfdb_eme_ghz.txt` (EME un GHz) programmas mapē `data/db`: check partial, N+1 un lokatori darbojas uzreiz. Fails ar tādu pašu nosaukumu profila mapē `dati` aizstāj iekļauto. Pirmajā startēšanas reizē un pēc tam ik pēc 7 dienām programma pati lejupielādē atjauninātus `cty.dat` un `MASTER.SCP` (klusi; ziņojums parādās tikai tad, ja ir kas jauns). IARU robota UĪV lokatori paši netiek lejupielādēti, jo vietne to neļauj programmām: paliek iekļautā kopija, līdz ieliekat jaunu mapē `dati`. Ja check partial neatrod nevienu datubāzi, panelī parādās brīdinājums ar risinājumu.
 
@@ -131,7 +150,7 @@ No augšas uz leju:
 
 ### Statusa josla
 
-Kreisajā pusē: `QSO`, `Punti` (punkti), `Molt.` (reizinātāji), `QTC`, `ODX` (VHF), `Rate` (temps) pēdējiem 10 QSO; tālāk ar lieliem cipariem rezultāts un pastiprinātāja statuss. Labajā pusē: pēdējās raidīšanas teksts (`TX: …` vai `▶ F1 …` telefonijā) un programmas ziņojumi, kas pazūd pēc 8 sekundēm.
+Kreisajā pusē: `QSO`, `Punti` (punkti), `Molt.` (reizinātāji), `QTC`, `ODX` (VHF), `Rate` (temps) pēdējiem 10 QSO; tālāk ar lieliem cipariem rezultāts, pastiprinātāja statuss un, ja ieslēgta, trokšņu slāpēšana `NR 1,2 %` (izmantotais CPU; klikšķis = ieslēdz/izslēdz). Labajā pusē: pēdējās raidīšanas teksts (`TX: …` vai `▶ F1 …` telefonijā) un programmas ziņojumi, kas pazūd pēc 8 sekundēm.
 
 ### Automātisks izkārtojums
 
@@ -203,7 +222,7 @@ Saskarnes fonts pilnībā stājas spēkā no nākamās palaišanas; izmērs un f
 
 **Check partial.** Četras grupas: izsaukuma signāli no MASTER.SCP/Master.dta, kuros ir tas, ko rakstāt (identiskais – krāsains), **N+1** (izsaukuma signāli, kas atšķiras par vienu zīmi, sakārtoti pēc režīmam raksturīgās kļūdas), **Nel log** (Žurnālā; pēdējie QSO ar līdzīgiem izsaukuma signāliem; pašreizējā diapazonā esošie – pelēki), **Call history / locatore** (Call history / lokators). Klikšķis uz izsaukuma signāla: tas tiek ievietots izsaukuma signāla laukā.
 
-**Reizinātāji pa diapazoniem un režīmiem** (**Visualizza › Moltiplicatori per banda e per modo…** (Skats › Reizinātāji pa diapazoniem un režīmiem…) vai **Ctrl+M**): logs ar tabulu katram reizinātāja veidam (valsts, zona, IOTA, province…); pie katras nostrādātās vērtības ķeksītis to diapazonu un režīmu (CW, SSB, DIG) kolonnās, kur jūs to jau esat nostrādājis, un apakšā kopsummas. Tas atjaunojas pats pēc katra QSO; lauks **Cerca** (Meklēt) filtrē (piem., DL, 14, EU-031). Zem katras tabulas ir kopsavilkums: cik nostrādāts no cik iespējamiem un trūkstošo saraksts, ja kopa ir zināma (provinces, ASV štati, sekcijas un citi sacensību saraksti; CQ zonas 1–40 un ITU zonas 1–90); IOTA gadījumā, ja ielādēts oficiālais saraksts, skaits pa kontinentiem (EU, AF, AS, NA, OC, SA, AN). Kartē izvēle **Isole IOTA** (IOTA salas) oranžā krāsā rāda nostrādātās grupas virs visām saraksta grupām.
+**Reizinātāji pa diapazoniem un režīmiem** (**Visualizza › Moltiplicatori per banda e per modo…** (Skats › Reizinātāji pa diapazoniem un režīmiem…) vai **Ctrl+M**): logs ar tabulu katram reizinātāja veidam (valsts, zona, IOTA, province…); pie katras nostrādātās vērtības ķeksītis to diapazonu un režīmu (CW, SSB, DIG) kolonnās, kur jūs to jau esat nostrādājis, un apakšā kopsummas. Tas atjaunojas pats pēc katra QSO; lauks **Cerca** (Meklēt) filtrē (piem., DL, 14, EU-031). Zem katras tabulas ir kopsavilkums: cik nostrādāts no cik iespējamiem un trūkstošo saraksts, ja kopa ir zināma (provinces, ASV štati, sekcijas un citi sacensību saraksti; CQ zonas 1–40 un ITU zonas 1–90); IOTA gadījumā, ja ielādēts oficiālais saraksts, skaits pa kontinentiem (EU, AF, AS, NA, OC, SA, AN). Reizinātājiem, kas skaitās pa diapazoniem (piemēram, SP DX RTTY powiati, 380 saīsinājumi), ir arī rinda katram diapazonam, «20 m: lavorati 12 su 380, mancano 368» (20 m: nostrādāti 12 no 380, trūkst 368): klikšķis to atver ar šajā diapazonā trūkstošo sarakstu. Kartē izvēle **Isole IOTA** (IOTA salas) oranžā krāsā rāda nostrādātās grupas virs visām saraksta grupām.
 
 **Tempa gaita** (**Visualizza › Andamento del rate…** (Skats › Tempa gaita…) vai **Ctrl+R**): logs, kas pats atjaunojas pēc katra QSO (un ik pēc 30 sekundēm, jo pēdējo minūšu temps mainās arī bez jauniem QSO). Dublikāti netiek skaitīti.
 
@@ -228,7 +247,7 @@ Saskarnes fonts pilnībā stājas spēkā no nākamās palaišanas; izmērs un f
 
 ### Jaunas sacensības
 
-**File › Nuovo contest…** (Fails › Jaunas sacensības…) atver sacensību sarakstu. Lodziņā **Cerca** (Meklēt) ierakstiet daļu no nosaukuma vai Cabrillo koda. Katrā rindā redzams nosaukums, Cabrillo kods, režīmi, periods un nolikuma versija. Labajā pusē izvēlas tvērumu (**Tutti** (Visas), **HF**, **VHF / UHF / SHF**) un skatu: **saraksts** (divas rindas katrām sacensībām, noklusējums) vai **tabula** (viena rinda katrām sacensībām ar kolonnām Sacensības, Cabrillo, Režīmi, Diapazoni, Kad; klikšķis uz kolonnas virsraksta kārto, vēl viens klikšķis apgriež secību; pilnais teksts parādās, uzvirzot peli). Izvēlētais skats saglabājas. **Apri** (Atvērt) vai dubultklikšķis: sacensības tiek atvērtas ar jaunu žurnālu `CODICE_AAAAMMGG_HHMM.yalog` žurnālu mapē.
+**File › Nuovo contest…** (Fails › Jaunas sacensības…) atver sacensību sarakstu. Lodziņā **Cerca** (Meklēt) ierakstiet daļu no nosaukuma vai Cabrillo koda. Katrā rindā redzams nosaukums, Cabrillo kods, režīmi, periods un nolikuma versija. Labajā pusē izvēlas tvērumu (**Tutti** (Visas), **HF**, **VHF / UHF / SHF**) un skatu: **saraksts** (divas rindas katrām sacensībām, noklusējums) vai **tabula** (viena rinda katrām sacensībām ar kolonnām Sacensības, Cabrillo, Režīmi, Diapazoni, Kad; klikšķis uz kolonnas virsraksta kārto, vēl viens klikšķis apgriež secību; pilnais teksts parādās, uzvirzot peli). Izvēlētais skats saglabājas. Sacensības, kas paredzētas citas valsts stacijām vai kurās no jūsu valsts punktus negūst, redzamas **pelēkā krāsā** ar iemeslu blakus nosaukumam (piem., «in classifica solo stazioni in Germania» (vērtējumā tikai stacijas Vācijā), «da fuori W/VE non si fanno punti» (ārpus W/VE punktus negūst)); valsti nosaka pēc izsaukuma signāla laukā **Stazione** (Stacija). Tās joprojām var izvēlēties. **Apri** (Atvērt) vai dubultklikšķis: sacensības tiek atvērtas ar jaunu žurnālu `CODICE_AAAAMMGG_HHMM.yalog` žurnālu mapē.
 
 Palaišanas laikā programma atkārtoti atver pēdējās sacensības un pēdējo žurnālu. Ja sacensības tiek atvērtas bez norādīta žurnāla, fails ir `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Atverot sacensības:
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Laiks) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (tikai ja nolikums tos paredz) |
 
-Kategorija tiek izmantota arī vairāku operatoru režīmā, lai izvēlētos raidīšanas noteikumus (12. nodaļa). IOTA sacensībās jau saglabātais vārds DXPEDITION paliek.
+Kategorija tiek izmantota arī vairāku operatoru režīmā, lai izvēlētos raidīšanas noteikumus (12. nodaļa). Ar papildkategoriju **CLASSIC** (CQ WW un CQ WPX) programma pati aprēķina arī Classic rezultātu, blakus parastajam (5. nodaļa, *Ore di attività e pause* (Darbības stundas un pārtraukumi)); bez vārda CLASSIC kategorijā to neaprēķina. Cabrillo satur jūsu izvēlēto kategoriju. IOTA sacensībās jau saglabātais vārds DXPEDITION paliek.
 
 ## 5. QSO ievadīšana
 
@@ -283,7 +302,7 @@ Kontrolnumura lauki mainās atkarībā no sacensībām un, ja nolikums to paredz
 
 ### Enter: ESM vai CT/QARTest stils
 
-Punkts **Impostazioni › Invio: … — cambia** (Iestatījumi › Enter: … — mainīt) pārslēdz no viena veida uz otru. Noklusējums ir ESM.
+To izvēlas **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Enter taustiņš). Noklusējums ir ESM.
 
 **ESM (kā N1MM)**, RUN režīmā:
 
@@ -321,18 +340,21 @@ Pirms ierakstīšanas programma pārbauda laukus:
 | ITU zona | 1–90 |
 | Lauks ar sarakstu | vērtība ir atļauto vērtību sarakstā (provinces, štati, sekcijas…) |
 
+UBA sacensībās (UBA DX, PSK63, Spring, ON Contest) **UBA sekcija, kas nav sarakstā**, nebloķē: QSO tiek ierakstīts tā, kā rakstīts, un zem laukiem parādās «⚠ sezione … non in elenco — accettata come scritta» (sekcija … nav sarakstā — pieņemta, kā rakstīta); QSO nonāk arī pārskatāmo QSO sarakstā (File › Verifica del regolamento (Fails › Nolikuma pārbaude)). «XXX» (nebiedri) ir sarakstā: brīdinājuma nav, bet UBA DX tas neskaitās kā reizinātājs. Beļģijas speciālie izsaukuma signāli (OR, OS, OQ, OP0…) skaitās kā atsevišķs prefikss, aprēķināts kā WPX (OR50UBA → OR50, OS0S → OS0).
+
 Ja lauks nav derīgs, QSO netiek ierakstīts: ziņojums norāda, kas nav kārtībā, un fokuss pāriet uz lauku. **Ctrl+Enter** ieraksta tik un tā.
 
 Tālāk ir **maigie brīdinājumi** – biežākās kļūdas, ko atklāj žurnālu pārbaudē:
 
 - izsaukuma signāla nav datubāzēs, bet ir līdzīgi («forse …», varbūt …);
-- lokators atšķiras no šim izsaukuma signālam zināmā;
-- kārtas numurs daudz lielāks nekā pēdējās divās stundās saņemtie (vajadzīgi vismaz 10 QSO);
-- VHF diapazonā attālums lielāks par 1500 km.
+- lokators atšķiras no šim izsaukuma signālam zināmā (ārpus VHF sacensībām; VHF skatīt zemāk);
+- kārtas numurs daudz lielāks nekā pēdējās divās stundās saņemtie (vajadzīgi vismaz 10 QSO).
 
 - IOTA: atsauce, kuras nav sarakstā, kas pieder citai DXCC valstij nekā izsaukuma signāls vai atšķiras no tās, kas zināma šim izsaukuma signālam (no žurnāla, call history, klastera spota vai valsts).
 
 Pēc pirmā Enter parādās brīdinājums (dzeltenā krāsā, ar «Invio di nuovo per registrare», vēlreiz Enter, lai ierakstītu); pēc otrā Enter QSO tiek ierakstīts.
+
+**VHF sacensības: lokators jāapstiprina.** Sacensībās ar lokatoru apmaiņu (no 50 MHz uz augšu), ja saņemtais lokators nesakrīt ar iepriekšējā QSO ar to pašu staciju šajā žurnālā, call history vai datubāzu (MasterVHF.dta, CALL3, EME/GHz, vhf.csv) lokatoru, pirms ierakstīšanas parādās īss jautājums, piemēram, «JN61FW atteso (call history): registro JN61FX?» (gaidīts JN61FW (call history): ierakstīt JN61FX?). **Enter** = Jā, QSO tiek ierakstīts ar rakstīto lokatoru; **Esc** = Nē, atgriežas lokatora laukā, lai to izlabotu. Ja stacija ir zināma vairākos kvadrātos un rakstītais lokators ir viens no tiem, nekas netiek jautāts. Neparasti attālumi sakaru laikā netiek atzīmēti, tikai nolikuma pārbaudē.
 
 ### IOTA: grupa un reizinātājs otrā režīmā
 
@@ -355,7 +377,9 @@ Ierakstiet un nospiediet Enter:
 
 ### Atkārtotie, reizinātāji un rezultāts
 
-Rezultāts tiek pārrēķināts automātiski pēc katra QSO, labojuma vai dzēšanas. Atkārtotie paliek žurnālā ar «(dupe)» un ir nulles vērti. Nosūtāmais kārtas numurs ir lielākais jau nosūtītais + 1, tāpēc pēc dzēšanas tas neatkārtojas; VHF sacensībās ar attālumiem kārtas numurs ir katram diapazonam atsevišķi.
+Rezultāts tiek pārrēķināts automātiski pēc katra QSO, labojuma vai dzēšanas. Atkārtotie paliek žurnālā ar «(dupe)» un ir nulles vērti.
+
+**/MM stacijas CQ WW sacensībās (CW, SSB un RTTY).** Jūras mobilajām stacijām nav valsts: tās skaitās tikai kā zonas reizinātājs, nekad kā valsts, bez brīdinājumiem. Zona ir tā, ko saņemat (mājas izsaukuma signāla zona netiek piedāvāta un netiek salīdzināta ar cty.dat); punktus skaita pēc šīs zonas kontinenta (I2XYZ/MM 15. zonā itālim ir 1 punkta vērts, nevis nulle kā tā pati valsts). Zonas, kas atrodas divos kontinentos (20, 28, 40), un /MM bez zonas skaitās kā cits kontinents. WPX sacensībās /MM nemaina prefiksu. Nosūtāmais kārtas numurs ir lielākais jau nosūtītais + 1, tāpēc pēc dzēšanas tas neatkārtojas. Vai tas ir vienots vai katrā diapazonā sākas no 001, nosaka sacensību nolikums (IARU R1 VHF/UHF/µW un gandrīz visas VHF sacensības ar km: pa diapazoniem; Field Day di Ferragosto: vienots): izvēli var izlasīt **Impostazioni › Dati e categoria di questo contest** (Iestatījumi › Šo sacensību dati un kategorija), rindā «Progressivo» (Kārtas numurs).
 
 ### Žurnāla labošana
 
@@ -391,13 +415,32 @@ Daudzi nolikumi ierobežo viena operatora darbības stundas: CQ WPX 36 stundas n
 - posmu bez QSO sarakstu: kuri skaitās pārtraukums un kuri ne;
 - padomus: cikos beigsies stundas, ja strādājat bez apstāšanās, cik pārtraukumu atlicis, diennakts stundas ar līdz šim vismazāk QSO (labākās apstāties).
 
-**Kā tās skaita.** Kā to dara žurnālu pārbaudītāji, katra minūte ar vismaz vienu QSO (vai QTC WAE sacensībās) ir darbība; minūšu virkne bez QSO ir derīgs pārtraukums tikai tad, ja sasniedz minimālo ilgumu, citādi tā skaitās kā darbība. Tāpēc starp diviem QSO atstājiet par vienu minūti vairāk nekā minimums: 60 minūšu pārtraukumam pēc QSO plkst. 12:00 nākamais plkst. 13:01 vai vēlāk (12:00 → 13:00 atstāj tikai 59 brīvas minūtes). Laiks pirms pirmā QSO un pēc pēdējā ir pārtraukums; Stew Perry sacensībās arī šīs minūtes skaitās kā darbība, ja robs ir īsāks par 30 minūtēm. ARRL RTTY Roundup derīgi ir tikai divi garākie pārtraukumi. Ja pārsniedzat ierobežojumu, programma pasaka, no kura laika un cik QSO var netikt ieskaitīti (daudzi nolikumi skaita tikai pirmās stundas).
+**Kā tās skaita.** Kā to dara žurnālu pārbaudītāji, katra minūte ar vismaz vienu QSO (vai QTC WAE sacensībās) ir darbība; minūšu virkne bez QSO ir derīgs pārtraukums tikai tad, ja sasniedz minimālo ilgumu, citādi tā skaitās kā darbība. Tāpēc starp diviem QSO atstājiet par vienu minūti vairāk nekā minimums: 60 minūšu pārtraukumam pēc QSO plkst. 12:00 nākamais plkst. 13:01 vai vēlāk (12:00 → 13:00 atstāj tikai 59 brīvas minūtes). Laiks pirms pirmā QSO un pēc pēdējā ir pārtraukums; Stew Perry sacensībās arī šīs minūtes skaitās kā darbība, ja robs ir īsāks par 30 minūtēm. ARRL RTTY Roundup derīgi ir tikai divi garākie pārtraukumi. Ja pārsniedzat ierobežojumu, programma pasaka, no kura laika un cik QSO var netikt ieskaitīti (daudzi nolikumi skaita tikai pirmās stundas). Tas ir tikai brīdinājums: varat turpināt ierakstīt, un liekie QSO paliek žurnālā un rezultātā (arī Sweepstakes, 24 stundas no 30): lemj žurnālu pārbaudītājs.
+
+**Classic rezultāts.** Ja kategorijā ir papildkategorija CLASSIC (CQ WW, CQ WPX), zem rezultāta parādās «Classic (prime 24 h di attività)» (Classic (pirmās 24 darbības stundas)) ar tikai pirmo 24 darbības stundu rezultātu, skaitītu kā iepriekš ar vismaz 60 minūšu pārtraukumiem: nolikums nosaka, ka, ja žurnālā to ir vairāk, skaitās tikai pirmās 24. Ja tās esat pārsniedzis, rinda norāda, no kura laika QSO neskaitās Classic; parastais rezultāts paliek visa žurnāla. Tā pati rinda ir kopsavilkumā un nolikuma pārbaudē.
 
 **Deklarētie pārtraukumi.** «Inizio pausa» (Pārtraukuma sākums) un «Fine pausa» (Pārtraukuma beigas) atzīmē pārtraukumu, ko ieturat pašlaik; «Aggiungi pausa…» (Pievienot pārtraukumu…) ievada to manuāli (`gg/mm hh:mm - gg/mm hh:mm`, arī tikai `hh:mm - hh:mm`, ar piezīmi aiz semikola). Programma pasaka, vai tas ir derīgs, pārāk īss vai tajā ir QSO. Vienmēr skaitās žurnāla minūtes bez QSO: pārtraukuma deklarēšana ļauj tam sekot. Sacensību sākumu nosaka no nolikuma un pirmā QSO; ar «Cambia inizio…» (Mainīt sākumu…) to izvēlaties paši.
 
 Kad atlikušas 30 un 10 darbības minūtes un kad tās beigušās, apakšējā joslā parādās brīdinājums (izslēdzams tajā pašā logā).
 
 **Pulkstenis.** Palaišanas brīdī programma vaicā laiku NTP serverim (pool.ntp.org, pēc tam time.google.com) un brīdina, ja datora pulkstenis kļūdās vairāk nekā par 2 sekundēm, norādot par cik: tas jāizlabo Windows pirms sacensībām, jo QSO laiki nāk no datora. Datora laiks netiek mainīts. Pārbaudi izslēdz vai uzreiz atkārto darbības stundu logā; ja nav tīkla vai UDP ports 123 ir slēgts, nekas nenotiek.
+
+### Nolikuma pārbaude un pārskatāmie QSO
+
+**File › Verifica del regolamento** (Fails › Nolikuma pārbaude) pārbauda žurnālu pirms nosūtīšanas: kategoriju, kontrolnumurā nosūtīto jaudu virs kategorijas maksimuma (ARRL DX ārpus W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Nosūtītā jauda 1000 W, kategorija LOW (maks. 100 W))), neatļautus vai ārpus segmenta QSO, darbības stundas un pārtraukumus, Classic rezultātu, ja deklarēts, 10 minūšu noteikumu un diapazonu maiņas multi kategorijās, kārtas numurus, kas nepieaug, kur un kad sūtīt žurnālu. Zem tā ir **QSO da rivedere** (pārskatāmo QSO) saraksts, pa vienam rindā ar iemeslu:
+
+- izsaukuma signāls, kas nav MASTER.SCP (/P, /MM un līdzīgiem derīgs ir arī mājas izsaukuma signāls): «unico, non in MASTER.SCP» (unikāls, nav MASTER.SCP), ja to nostrādājāt tikai vienreiz, citādi – cik reizes;
+- bez ielādēta MASTER.SCP – visi unikālie izsaukuma signāli;
+- CQ vai ITU zona, kas atšķiras no gaidītās: no call history vai no cty.dat valstīs ar vienu zonu (ASV, Kanādai, Āzijas Krievijai, Austrālijai, Brazīlijai un citām valstīm ar vairākām zonām tikai no call history). CQ WW /MM stacijas netiek salīdzinātas.
+- VHF sacensības: attālums virs ticamā maksimuma diapazonam un režīmam, «spesso un locatore copiato male» (bieži nepareizi pārrakstīts lokators). Maksimumi telefonijā un CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 un 9 cm 1000, 6 un 3 cm 900, 24 GHz 600, milimetru viļņi 400–200; ar FT8/FT4 un meteoru izkliedi (MSK144, JT6M, FSK441) nedaudz vairāk (2 m: 2500 un 2400 km). 6 m (Es, F2) netiek pārbaudīti.
+- ARRL 160 m: ARRL/RAC sekcija, kas nesakrīt ar izsaukuma signāla apgabalu (piem., W1ABC, kas pārraida STX; KH6 = PAC, KL7 = AK, KP4 = PR vai VI, VE3 = ONE/ONN/ONS/GH). QSO laikā tas pats brīdinājums parādās zem laukiem («— accettata come scritta» (pieņemta, kā rakstīta)), un QSO tiek ierakstīts, kāds tas ir: ASV drīkst strādāt ārpus sava apgabala, pārnēsājamais «W1ABC/5» skaitās 5. apgabalam.
+- ārpus saraksta pieņemta vērtība (piem., «sezione QQQ non in elenco» (sekcija QQQ nav sarakstā) UBA sacensībās vai SP DX RTTY powiats, kas nav oficiālajā sarakstā).
+
+**ARRL 10 m, jaukts kontrolnumurs.** W/VE un XE (arī KH6 un KL7) pārraida štatu vai provinci, DX – kārtas numuru. Ja DX pārraida saīsinājumu vai W/VE/XE – skaitli, QSO tiek ierakstīts tā, kā rakstīts, ar nebloķējošu brīdinājumu zem laukiem («… — accettato come scritto» (pieņemts, kā rakstīts)); nolikuma pārbaude norāda, cik to ir. QSO ir savu punktu vērts; skaitlis štata vietā reizinātāju nedod, savukārt DX reizinātājs jebkurā gadījumā nāk no izsaukuma signāla.
+
+**Dubultklikšķis** uz rindas atver **Modifica QSO** (QSO labošana); pēc OK saraksts atjaunojas. Pareizie izsaukuma signāli paliek, kādi ir: saraksts kalpo to atkārtotai pārbaudei, tas neko nenoņem.
+
+WAE sacensībās seko **QTC da rivedere** (pārskatāmo QTC) saraksts, viena rinda katrai sērijai: laiks ārpus sacensību perioda; uztvertās rindas izsaukuma signāls, kas nav MASTER.SCP (ja ielādēts); nepilnīga sērija (mazāk rindu, nekā norādīts «n/m») vai rinda bez laika, izsaukuma signāla vai numura; savu sēriju numerācija izlaista, atkārtota vai atpakaļgaitā, un tās pašas stacijas sērija saņemta divreiz; vairāk nekā 10 QTC ar to pašu staciju; QSO, kas paziņots pašai stacijai; QTC neatļautā virzienā (EU-EU vai DX-DX CW/SSB režīmā).
 
 ## 6. Makro F1–F12
 
@@ -436,7 +479,7 @@ Taustiņi F1–F12 (vai pogas ievades rindas labajā pusē) sūta pašreizējā 
 | `<` un `>` (tikai CW) | ātrums +2 vai −2 WPM no šīs vietas; ziņojuma beigās atgriežas iepriekšējais |
 | `{CR}` (tikai RTTY) | jauna rinda šajā vietā |
 
-CW režīmā 599 vienmēr kļūst par 5NN; kārtas numurā nulles un deviņnieki tiek saīsināti atbilstoši **Numeri tagliati in CW** (Saīsinātie skaitļi CW; 15. nodaļa).
+CW režīmā 599 vienmēr kļūst par 5NN; kārtas numurā nulles un deviņnieki tiek saīsināti atbilstoši **Numeri tagliati in CW** (Saīsinātie skaitļi CW; 15. nodaļa). Zonas un citi lauki vienmēr paliek cipariem: CQ WW tiek nosūtīts «5NN 15», arī tad, ja QSO kārtas numurs ir tas pats skaitlis, kas zona. ARRL DX ārpus W/VE jauda tiek nosūtīta tieši tā, kā to ierakstāt stacijas datu laukā *Potenza (W)* (Jauda (W)) («5NN 100», «5NN 1000»): nekādu automātisku 1K vai KW un nekādu saīsinātu skaitļu; ja dodat priekšroku «KW» vai «1TT», ierakstiet tos makro.
 
 ### Automātiska jauna rinda RTTY
 
@@ -509,6 +552,8 @@ Dekodētais teksts laiku nerāda; ar UTC laiku tas tiek ierakstīts failā `log/
 **Izsaukuma signāli no dekodera.** Programma lasa dekodēto tekstu un iegūst no tā izsaukuma signālu arī tad, ja tas pienāk «salipis», kā tas notiek ar īstiem signāliem: tekstā «CQCQW3RJ W3R J W3RJ» tā atdala priekšā pielipušo CQ, savieno sadalītās daļas («W3R J» → W3RJ) un patur visbiežāk atkārtoto formu. Izsaukuma signāls ir derīgs, ja tas pienācis divreiz vai pēc CQ, TEST, DE vai QRZ; MASTER.SCP, call history un žurnāls to apstiprina (datubāzēm nezināmam izsaukuma signālam jābūt gan atkārtotam, gan pēc CQ). Kad tas ir atpazīts, izsaukuma signāls uztvertajā tekstā kļūst **zaļš** (klikšķis uz «CQCQW3RJ» ieliek W3RJ laukā), zem lauka un check partial augšā parādās **«Dal decodificatore: W3RJ (CQ)»** (No dekodera) (klikšķis = laukā), un band map tā frekvencē rodas **SKM** spots. **S&P** režīmā, ja izsaukuma signāla lauks ir tukšs, izsaukuma signāls tajā nonāk pats (lauks **Nominativo dal decodificatore** (Izsaukuma signāls no dekodera), pēc noklusējuma ieslēgts; nekad atkārtotam); **RUN** režīmā lauks netiek aiztikts: pietiek ar vienu klikšķi. Pēc QSY par vairāk nekā 150 Hz viss sākas no jauna.
 
 **Audio skimeris (uztvērēja caurlaides josla).** Kad lauks ir ieslēgts (pēc noklusējuma), tas pats radio audio tiek nosūtīts arī skimerim, kas **vienlaikus dekodē visus CW filtra robežās** (no 200 līdz 3200 Hz tonim, līdz 8 signāliem, vispirms stiprākos, pat tikai 70 Hz attālumā), ne tikai to, kas ir uz pitch. Izsaukuma signāli, kas izsauc **CQ vai TEST** (piem., «CQ IZ0JNY», «TEST IZ0JNY») vai atkārtojas, nonāk band map kā **SKM** spoti (gaišzils rombs, «SKM nn wpm»), patiesajā frekvencē: dial + (tonis − pitch), CW-R režīmā otrādi. Lai redzētu vairāk, ieteicams plats filtrs (2,4–3 kHz); raidīšanas laikā skimeris neklausās, un pēc katra QSY tas sāk no jauna. Paneļa statusa rinda rāda, cik kanālu ir atvērti un cik spotu tas devis. Tas labi tiek galā ar tīriem signāliem no aptuveni 5 dB virs trokšņa 500 Hz joslā (aptuveni 10 dB tā 31 Hz kanālā), pat pie 38 WPM; ar QRM, stipru QSB vai nevienmērīgu manipulēšanu ar roku tas var pazaudēt vai sajaukt rakstzīmes, tāpēc derīgs ir tikai tas, kas atkārtojas vai seko pēc CQ/TEST.
+
+**MASTER.SCP un call history vadīta dekodēšana.** Kad lauks ir ieslēgts (pēc noklusējuma; Impostazioni › Radio, keyer e audio (Iestatījumi › Raiduztvērējs, manipulators un audio), derīgs CW un RTTY), dekodera un skimeru izsaukuma signāli tiek salīdzināti ar tiem, kurus sagaida dzirdēt: MASTER.SCP/Master.dta, call history, žurnālā jau esošie izsaukuma signāli un tie, kas ir band map (pēdējie divi sver vairāk). Salīdzināšana ņem vērā režīmam raksturīgās kļūdas: CW – samainīti, pazaudēti vai lieki punkti un svītras (E↔T, S↔H, H↔5), lieka E vai T priekšā vai beigās, sašķelta rakstzīme vai divas saplūdušas (W → AT), neatpazīta rakstzīme «*»; RTTY – pazaudēta burtu/ciparu pārslēgšana (DLQABC → DL1ABC) un kļūdaini koda biti; abos – pazaudētas atstarpes dēļ salipuši vārdi («DL1ABCTEST»). Vairākas viena izsaukuma signāla kopijas ar dažādām kļūdām tiek summētas. Noteikumi: nolasīts izsaukuma signāls, kas jau ir sarakstā, **netiek mainīts**, ja vien nav daudz stiprāku pierādījumu; pareizas formas izsaukuma signāls, kas nav nevienā sarakstā (**jauna stacija**), paliek, kāds ir, ar **«?»**, un tiek labots tikai tad, ja kandidāts jau ir žurnālā vai band map; teksts, kas nav izsaukuma signāls («TDL1ABC», «W*WP»), tiek labots tikai tad, ja kandidāts ir skaidri visticamākais. **Uztvertais teksts nekad netiek pārrakstīts**: panelī paliek dekodētais; piedāvājums «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (No dekodera: DL1ABC (CQ · nolasīts TDL1ABC)) blakus rāda nolasīto tekstu; **neskaidrs** izsaukuma signāls parādās ar **«?»** un blāvāks, un S&P režīmā pats nonāk laukā tikai tad, ja vairākas reizes pienācis vienāds bez labojumiem (jauna stacija), nekad, ja tas ir neskaidrs labojums; band map neskaidrs SKM spots ir slīprakstā ar «?» un «forse …» (varbūt …, visticamākā alternatīva), labots spots komentārā norāda «letto …» (nolasīts …). RTTY režīmā izsaukuma signāli, kas izsaukti pēc CQ/TEST/DE/QRZ vai atkārtoti (arī Repeat Match { } vārdos), tiek izcelti un piedāvāti kā CW, bet lauks pats netiek aizpildīts. Sacensībās, kas aizliedz datubāzes (piem., WRTC), izmanto tikai žurnāla izsaukuma signālus. Mērījumi testa stendā (`YaBench calls`, sintētisks audio ar īstiem MASTER.SCP izsaukuma signāliem, katrs piektais izņemts no saraksta kā jauna stacija): pareizi izsaukuma signāli CW no 52 līdz 55 % (58 % ar band map), RTTY ar DeepRTTY no 66 līdz 68 % (73 % ar band map; pie −12 dB no 24 līdz 34 %, 48 % ar band map), neviens pareizs izsaukuma signāls nav nomainīts pret nepareizu un neviena jauna stacija nav sabojāta; sīkāk tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Platums, spilgtums un kontrasts tiek saglabāti. Izslēgtais tonis ir pārklāts
 | Pele uz teksta | Efekts |
 |---|---|
 | klikšķis uz vārda | izsaukuma signāla laukā |
-| Shift + klikšķis | kontrolnumura laukā |
-| klikšķis uz skaitļa, 6 rakstzīmju lokatora vai vārda tikai no burtiem Q…P | kontrolnumura laukā |
+| Shift + klikšķis | viss rindas kontrolnumurs (skatīt zemāk); ja rindā nav kontrolnumura, vārds kontrolnumura laukā |
+| klikšķis uz skaitļa, 6 rakstzīmju lokatora vai vārda tikai no burtiem Q…P; ja izsaukuma signāls jau ierakstīts, arī uz saīsinājuma bez cipariem (KR, MA) | viss rindas kontrolnumurs, kā Shift + klikšķis |
 | vilkšana | atlasa; klikšķis izmanto atlasi |
 | labais klikšķis uz vārda | burti ↔ cipari (piem., «TOO» → «599», «QPQ» → «101»); vēlreiz – atgriežas saņemtajā veidā |
 
 Ar labo klikšķi konvertētie vārdi ir oranžā krāsā.
 
+**Visas rindas kontrolnumurs.** Klikšķis uz kontrolnumura aizpilda visus laukus uzreiz, atkārtotās vērtības ņemot tikai vienreiz: «599 123 123» → 599 un 123; «599 KR KR» → 599 un KR; «599 05 MA 05 MA» → 599, 05 un MA. Izsaukuma signāli, TU, DE, BK un citi dienesta vārdi tiek izlaisti. Ja atkārtojumi nesakrīt («599 123 128»), laukā nonāk visticamākā vērtība (sarakstā esošā, pēc tam visbiežāk atkārtotā, pēc tam tuvākā no tās pašas stacijas jau saņemtajam kārtas numuram), un zem laukiem parādās **«scambio incerto: Nr 123/128 — controlla»** (neskaidrs kontrolnumurs: Nr 123/128 — pārbaudiet), līdz maināt laukus. Derīgs visās RTTY sacensībās un citos digitālajos režīmos.
+
 **Zaudēti cipari (zaudēts FIGS).** RTTY režīmā skaitlis var pienākt burtos: augšējās rindas desmit burti (Q W E R T Y U I O P) ir cipari 1…0. Vērtība, kas nosūtīta uz skaitlisku lauku (RST, kārtas numurs, zona…), tiek konvertēta automātiski, bet tikai tad, ja rezultāts šim laukam ir ticams (RST 5x9, CQ zona 1–40…). Burtu laukos un izsaukuma signālā nekas nemainās. Vērtība nonāk pirmajā tukšajā kontrolnumura laukā (vai ar 599/59), izlaižot RST.
 
 ### WAE QTC RTTY režīmā
 
-Ja ieslēgts QTC režīms (Ctrl+Z) un panelis ir iestatīts uz «Ricezione» (Uztveršana), uztvertā teksta rindas `hhmm NOMINATIVO numero` (hhmm IZSAUKUMA SIGNĀLS numurs) automātiski aizpilda QTC tabulu (9. nodaļa).
+Ja ieslēgts QTC režīms (Ctrl+Z) un panelis ir iestatīts uz «Ricezione» (Uztveršana), uztvertā teksta rindas `hhmm NOMINATIVO numero` (hhmm IZSAUKUMA SIGNĀLS numurs) automātiski aizpilda QTC tabulu (9. nodaļa). Savukārt, ja uztveršanā ir atvērts **QTC logs** (Alt+Q), klikšķis uz uztvertā teksta rindas to visu nokopē loga pirmajā brīvajā rindā: der `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (laiks 3–4 cipari, numurs 1–4 cipari); klikšķis uz `QTC 3/10` aizpilda sēriju. Rindu formātu vēlāk varēs pielāgot citu programmu formātam.
 
 ## 9. SSB, balss ziņojumi un QTC
 
@@ -634,13 +681,49 @@ Katram taustiņam – rinda **SSB F1…F12**:
 | ■ | aptur noklausīšanos |
 | composta (salikta) | pēc faila izsaukuma signāls tiek izrunāts pa burtiem |
 
-**Salikta balss.** Profila mapē `voce` (**Impostazioni › Apri cartella messaggi vocali…**, Iestatījumi › Atvērt balss ziņojumu mapi…) ievietojiet pa vienam ierakstam katram burtam un ciparam: `a.wav` … `z.wav`, `0.wav` … `9.wav`, un `stroke.wav` slīpsvītrai «/». Ziņojums, kas atzīmēts kā «composta», ar šiem ierakstiem izrunā laukā esošo izsaukuma signālu.
+**Salikta balss.** Profila mapē `voce` (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Iestatījumi › Makro un balss ziņojumi… › Salikta balss › Atvērt mapi) ievietojiet pa vienam ierakstam katram burtam un ciparam: `a.wav` … `z.wav`, `0.wav` … `9.wav`, un `stroke.wav` slīpsvītrai «/». Ziņojums, kas atzīmēts kā «composta», ar šiem ierakstiem izrunā laukā esošo izsaukuma signālu.
 
 > ℹ Piezīme: Linux un macOS failu nosaukumos tiek nošķirti lielie un mazie burti: lietojiet mazos burtus (`a.wav`).
 
 **TCI.** Ar **Audio e PTT via TCI** (Audio un PTT caur TCI; 10. nodaļa) ziņojumi skaņas kartes vietā tiek sūtīti uz SunSDR/ExpertSDR raiduztvērēju caur TCI, ieskaitot PTT.
 
 Raidīšanas laikā F poga apakšā pa labi rāda `▶ Fn etichetta` (etiķete). Ja faila nav, programma par to ziņo.
+
+### Trokšņu slāpēšana uztveršanā (RNNoise)
+
+> **SVARĪGI — klausās caur datoru, nevis caur raiduztvērēju.** Attīrītā skaņa nāk **tikai no datoram pievienotajām austiņām vai skaļruņiem** (izeja, kas izvēlēta **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Iestatījumi › Raiduztvērējs, manipulators un audio › Audio › Izeja klausīšanai)). **Raiduztvērēja** skaļrunis un austiņu ligzda turpina dot oriģinālo skaņu ar visu troksni: programma to nevar mainīt. Samaziniet raiduztvērēja skaļumu (vai pārslēdziet austiņas uz datoru), citādi dzirdēsiet abas skaņas kopā, nobīdītas par dažiem desmitiem milisekunžu. Pirmajā ieslēgšanas reizē programma to atgādina ar paziņojumu.
+
+SSB, AM un FM režīmā programma var attīrīt uztverto skaņu ar **RNNoise** – nelielu neironu tīklu, kas noņem troksni no runas (Xiph.Org, BSD licence). Tā ir izmēģinājuma funkcija, **pēc noklusējuma izslēgta**.
+
+Ceļš: raiduztvērēja skaņa (tā pati **Ingresso (dalla radio)** (Ieeja, no raiduztvērēja) kā dekoderiem vai raiduztvērēja tīkla audio ar **Audio dalla rete** (Audio no tīkla)) → 48 kHz → RNNoise pa 10 ms gabaliem → sajaukšana ar oriģinālu → datora **Uscita per l'ascolto** (Izeja klausīšanai).
+
+| Lauks (Impostazioni › Radio, keyer e audio › Audio) | Noklusējums | Ko dara |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Trokšņu slāpēšana SSB (neironu tīkls RNNoise)) | izslēgts | ieslēdz attīrītu klausīšanos datora austiņās |
+| Uscita per l'ascolto (cuffie del PC) (Izeja klausīšanai (datora austiņas)) | noklusējuma | datora skaņas karte vai austiņas; **nevis** raiduztvērējam pievienotā skaņas karte (tā vajadzīga raidīšanai) |
+| Miscela (% di audio ripulito) (Sajaukums (% attīrītās skaņas)) | 70 | 100 = tikai attīrīta skaņa; 70 = 70 % attīrīta un 30 % oriģināla; 0 = tikai oriģināla |
+| Riserva audio (ms) (Audio rezerve (ms)) | 30 | rezerve starp ieeju un izeju: lielāka = mazāk pārtraukumu, bet lielāka aizture (ar raiduztvērēja tīkla audio vismaz 60) |
+
+**Ctrl+Shift+N** (vai klikšķis uz `NR` apakšējā joslā, vai **Visualizza › Riduzione del rumore in SSB** (Skats › Trokšņu slāpēšana SSB)) to ieslēdz un izslēdz.
+
+**Tikai telefonijā.** CW, RTTY un digitālajos režīmos skaņa iet cauri **nemainīta**: tīkls nemainīgus toņus uzskata par troksni un tos noņem (izmēģinājumos no 0 līdz −50 dB atkarībā no līmeņa, t. i., neprognozējami). Datora austiņas jebkurā gadījumā turpina skanēt.
+
+> ℹ Piezīme: Ieejas karte paliek atvērta arī CW un RTTY dekoderiem: Windows un macOS to vienmēr atļauj; Linux vajadzīgs PulseAudio vai PipeWire (vai ALSA ierīce «default» ar dsnoop), citādi viens no tiem to nevar atvērt, un programma par to ziņo.
+
+**Ko gaidīt** (mērījumi ar sintētisku runu, filtrētu 300–2700 Hz, un tās pašas joslas šņākoņu):
+
+| Signāls/troksnis | Sajaukums 70 % | Sajaukums 100 % |
+|---|---|---|
+| 20 dB | šņākoņa starp vārdiem −9 dB, runa nemainīga | šņākoņa −16 dB, runa nemainīga, daži artefakti |
+| 10 dB | šņākoņa −10 dB, runa −2 dB, saprotamība nemainīga | šņākoņa −26 dB, runa −2 dB, saprotamība nedaudz zemāka |
+| 5 dB | šņākoņa −10 dB, runa −4 dB | runa −6 dB: zūd vārdu daļas |
+| 0 dB | nekāda ieguvuma | noņem arī runu (−14 dB) |
+
+Praksē: ar **stipriem un vidējiem** signāliem klausīšanās ir daudz mierīgāka (šņākoņa starp vārdiem pazūd); ar signāliem **uz robežas** samaziniet sajaukumu vai izslēdziet, jo tīkls var noņemt arī vāju runu. Tāpēc noklusējuma sajaukums ir 70 %.
+
+**Aizture un CPU.** Aptuveni 60–70 ms no ieejas līdz austiņām (10 ms skaņas karte, 20 ms tīkls, rezerve, 10 ms izeja). RNNoise izmanto aptuveni 1–2 % viena kodola (0,12 ms uz katrām 10 ms skaņas 2,3 GHz Xeon procesorā) un mazāk nekā 1 MB atmiņas. Apakšējā joslā `NR 1,2 %` rāda izmantoto CPU; uzvirzot peli, redzama aizture, maksimums, runas varbūtība un skaņas pārtraukumi (kļūdas gadījumā arī diagnostikas failā).
+
+**Kāpēc 2018. gada modelis.** Jaunākais RNNoise modelis (2025) noņem SSB runu, ja zemās frekvences zem 250–300 Hz ir nogrieztas, kā to dara jebkurš SSB filtrs (−20 dB pat tīrai runai); 2018. gada modelis (RNNoise 0.1.1) to atstāj neskartu. Sīkāk `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ WAE sacensībās panelis **QTC (WAE)** kalpo QTC sūtīšanai un saņemšanai. *
 | Registra serie (Ierakstīt sēriju) | ieraksta QTC un iztukšo rindas |
 
 Pirms ierakstīšanas tiek pārbaudīts: stacijas izsaukuma signāls, sērija «numurs/rindas» ar faktiski aizpildītajām rindām, derīgi laiki hhmm (3 cipari kļūst par 4 ar nulli priekšā), numura esamība, ierobežojums uz staciju. QTC tiek ieskaitīti rezultātā un Cabrillo.
+
+**QTC logs (Alt+Q).** Atver atsevišķu logu laukā esošajam izsaukuma signālam vai, ja lauks ir tukšs, pēdējam QSO. Eiropietim tas atveras režīmā **Ricezione** (Uztveršana): sērijā jau ir iespējamo rindu skaits (piem., «/10» vai «/3», ja jau esat saņēmis 7), un kursors ir uz sērijas numura, ko norāda sūtītājs; rindas virs 10 QTC ierobežojuma vienai stacijai ir atspējotas. CW un SSB režīmā ierakstiet diktētās rindas (Enter uz numura = nākamā rinda); RTTY režīmā noklikšķiniet uz uztvertā teksta rindām vai ielīmējiet tās laukā «Riga» (Rinda). **Ctrl+Enter** ieraksta sēriju. No ārpus Eiropas (vai izvēloties «Invio» (Sūtīšana)) logs sagatavo nākamo sēriju no vēl nenodoto QSO **rindas**: ne vairāk kā 10, nekad pašas stacijas QSO, nepārsniedzot ar to atlikušos QTC, ar sērijas numuru, kas seko pēdējam nosūtītajam; **Trasmetti serie** (Raidīt sēriju) to nosūta (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Atzīmēt kā nodotus) to ieraksta un sagatavo nākamo.
+
+**Atgādinājums.** Pēc QSO ar staciju, kas vēl var jums dot QTC, parādās «QTC? 3 ancora possibili con W1AW» (QTC? vēl 3 iespējami ar W1AW); **Shift+Alt+Q** nosūta «QTC?» CW vai RTTY režīmā (telefonijā jautā balsī). Rakstot izsaukuma signālu, rinda zem laukiem rāda «QTC: 7 ricevuti, 3 ancora possibili» (QTC: saņemti 7, vēl iespējami 3).
+
+**QTC virziens.** CW un SSB: tikai no ārpuseiropas stacijām Eiropas stacijām. RTTY: DARC nolikums (§12) saka «Only QTC traffic must be performed between different continents», t. i., starp dažādu kontinentu stacijām; eiropietim tas ir tas pats, kas «tikai ar pārējo pasauli». QTC nepareizā virzienā tiek atzīmēts, nevis bloķēts.
+
+**Reizinātāju svars.** WAE sacensībās jauna valsts 80 m ir ×4 vērta, 40 m ×3 un 20, 15 un 10 m ×2: rinda zem laukiem un band map to rāda («+4 molt.»). Eiropiešiem W, VE, VK, ZL, ZS, JA, BY, PY un Āzijas Krievija skaitās pa izsaukuma apgabaliem: pārnēsājamais K1ABC/6 skaitās apgabalam pēc slīpsvītras (W6).
 
 ## 10. Raiduztvērējs, PTT, TUNE, tīkla raiduztvērēji, pastiprinātāji, rotatori
 
@@ -877,7 +968,7 @@ Panelis **Bandmap e cluster** (Bandmap un klasteris) rāda pašreizējā diapazo
 - **Ctrl+A**: parāda vai paslēpj bandmap (lielajā izkārtojumā kolonna aizveras un žurnāls kļūst platāks);
 - **Impostazioni › Rete…** (Iestatījumi › Tīkls…), sadaļā **Band map**: **secība** (frekvences augošā vai dilstošā secībā no augšas uz leju) un **brīvās vietas**: ja rūtiņa ir atzīmēta, diapazona daļas, kas no jebkura spota ir vismaz 500 Hz (CW, RTTY, digitālie) vai 3,5 kHz (SSB, AM, FM) attālumā, tiek iekrāsotas izvēlētajā krāsā (pēc noklusējuma caurspīdīgi zaļā, #3338B000); abas vērtības maina tur. Tās aprēķina tikai no saņemtajiem spotiem: vieta bez spotiem ēterā ne vienmēr ir brīva;
 
-- krāsas kā N1MM: zaļā tie, kas ir vērti vismaz divus dažādus reizinātājus, sarkanā tie, kas ir vērti vienu, gaiši zilā jaunie, pelēkā pārsvītroti atkārtotie; statuss tiek pārrēķināts pēc žurnāla pie katras izmaiņas, pa diapazoniem un režīmiem;
+- krāsas kā N1MM: zaļā tie, kas ir vērti vismaz divus dažādus reizinātājus, sarkanā tie, kas ir vērti vienu, gaiši zilā jaunie, pelēkā pārsvītroti atkārtotie; blāvi pelēkā (nepārsvītrotas) stacijas, ar kurām nolikums jums neļauj veidot sakarus (ARRL DX no Itālijas: visi, kas nav W/VE). Tās paliek redzamas, brīvajās CQ vietās skaitās kā aizņemtas frekvences, un Ctrl+Augšup/Lejup tās izlaiž; statuss tiek pārrēķināts pēc žurnāla pie katras izmaiņas, pa diapazoniem un režīmiem;
 - **spota komentārs ir svarīgs**: programma no tā nolasa atvērtajām sacensībām vajadzīgās apmaiņas vērtības un pēc tām nosaka, vai spots ir reizinātājs. Tā atpazīst IOTA atsauces («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatorus («JN61FW»; ja ir divi lokatori formā «IO91<ES>JN70», derīgs ir otrais – spototās stacijas), CQ zonas («Z14», «zone 14», «CQZ 14») un ITU zonas («ITU 28»), sacensību sarakstu kodus (provinces, ASV štati, VE provinces, sekcijas…), ja komentārā ir tikai viens vai ir atslēgvārds («PROV NA», «STATE IN», «DOK P03»). Parasti vārdi, kas līdzinās kodiem (IN, OR, ME, NA, TO…), derīgi tikai pēc atslēgvārda. Tas, ko spots pateica, paliek zināms par staciju arī tad, ja vēlāk pienāk spots bez komentāra (piem., no RBN); ja komentārs neko nesaka, derīgi ir žurnāls, call history, valsts (IOTA) un zināmie lokatori;
 - IOTA sacensībās blakus izsaukuma signālam ir nolasītā atsauce; ja reizinātājs jau nostrādāts spota režīmā, bet tajā pašā diapazonā trūkst otrā režīmā, parādās **→SSB** (vai **→CW**), un, pienākot spotam, apakšā īss ziņojums («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Tas attiecas uz visām sacensībām, kuru reizinātāji tiek skaitīti pa režīmiem;
 - spoti no diapazoniem ārpus sacensībām netiek pieņemti; spoti režīmos ārpus sacensībām netiek rādīti (režīms ir tas, ko norāda spots, citādi to nosaka pēc frekvences);
@@ -1003,7 +1094,7 @@ Izvēlne **File › Esporta** (Fails › Eksportēt):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 ar sacensību galveni un kategoriju, deklarēto rezultātu un QTC |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | viens fails `NOMINATIVO_banda.edi` katram diapazonam (REG1TEST), jūsu izvēlētajā mapē; katra SSB/CW QSO režīmu nosaka pēc abiem raportiem (2 cipari = telefonija, 3 cipari = CW): 1 SSB, 2 CW, 3 raidīts SSB un saņemts CW, 4 raidīts CW un saņemts SSB. Jauktam QSO pietiek izlabot saņemto raportu |
+| EDI (VHF)… | viens fails katram diapazonam (REG1TEST), nekad dažādi diapazoni vienā failā: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, jūsu izvēlētajā mapē; katra SSB/CW QSO režīmu nosaka pēc abiem raportiem (2 cipari = telefonija, 3 cipari = CW): 1 SSB, 2 CW, 3 raidīts SSB un saņemts CW, 4 raidīts CW un saņemts SSB. Jauktam QSO pietiek izlabot saņemto raportu |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL etiķetes, CSV drukāšanai) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Rezultāta kopsavilkums…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punkti un reizinātāji pa diapazoniem, atkārtotie, QTC, ODX, rezultāts |
@@ -1096,11 +1187,12 @@ Ar OK sacensības tiek atvērtas no jauna, un punkti tiek pārrēķināti.
 | Filtro CW della radio (Hz) (Raiduztvērēja CW filtrs) | 500 | raiduztvērēja filtra platums: dekoders meklē tur, un ūdenskritums to rāda |
 | Pitch CW (Hz) | 600 | raiduztvērējā iestatītais uztveramā CW tonis |
 | Nominativo dal decodificatore (Izsaukuma signāls no dekodera) | ieslēgts | S&P režīmā atpazītais izsaukuma signāls pats nonāk tukšajā laukā; RUN režīmā tikai tiek piedāvāts |
+| Decodifica guidata da MASTER.SCP e call history (MASTER.SCP un call history vadīta dekodēšana) | ieslēgts | dekodera un skimeru (CW un RTTY) izsaukuma signāli salīdzināti ar MASTER.SCP, call history, žurnālu un band map; neskaidrie ar «?», uztvertais teksts nekad netiek pārrakstīts |
 | Skimmer audio (banda passante del ricevitore) (Audio skimeris, uztvērēja caurlaides josla) | ieslēgts | vienlaikus dekodē visus CW radio filtra robežās un ieliek tos band map (SKM) |
 | Canali dello skimmer audio (Audio skimera kanāli) | 8 | vienlaikus dekodētie signāli (1–16) |
 | SNR minimo dello skimmer audio (dB) (Audio skimera minimālais SNR, dB) | 10 | 4–30; zemāks = vairāk vāju signālu, bet vairāk kļūdu |
 
-**Audio**: **Ingresso (dalla radio)** (Ieeja, no raiduztvērēja) un **Uscita (verso la radio)** (Izeja, uz raiduztvērēju), pēc noklusējuma – noklusējuma skaņas kartes.
+**Audio**: **Ingresso (dalla radio)** (Ieeja, no raiduztvērēja) un **Uscita (verso la radio)** (Izeja, uz raiduztvērēju), pēc noklusējuma – noklusējuma skaņas kartes. Tālāk **riduzione del rumore in SSB** (trokšņu slāpēšana SSB; RNNoise, pēc noklusējuma izslēgta), **Uscita per l'ascolto** (Izeja klausīšanai: **datora** austiņas vai skaļruņi; attīrītā skaņa dzirdama tikai tur, nevis caur raiduztvērēju), **Miscela** (Sajaukums, 70 %) un **Riserva audio** (Audio rezerve, 30 ms): 9. nodaļa.
 
 **Schermo** (Ekrāns): **Disegno software** (Programmatiska zīmēšana) – ja ar veciem video draiveriem logs ir melns, mirgo vai sastingst; stājas spēkā no nākamās palaišanas.
 
@@ -1133,8 +1225,8 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | File (Fails) | Jaunas sacensības, Atvērt žurnālu, Atvērt žurnālu mapi; **Esporta** (Eksportēt: Cabrillo, ADIF, EDI, CSV, QSL uzlīmes, rezultāta kopsavilkums); **Importa** (Importēt: Cabrillo vai ADIF žurnāls, N1MM apraksts, N1MM makro); Sūtīt visu žurnālu uz Club Log; Sagatavot EDI žurnālus nosūtīšanai; Nolikuma pārbaude; Iziet (Alt+E) |
 | Modifica (Rediģēt) | Atsaukt pēdējo žurnāla labojumu (Ctrl+Shift+Z); Labot atlasīto vai pēdējo QSO (Ctrl+Shift+S); Dzēst atlasīto QSO (Del); Piezīme notiekošajam QSO (Alt+N) |
 | Visualizza (Skats) | Reizinātāji pa diapazoniem un režīmiem (Ctrl+M); Darbības stundas un pārtraukumi (Ctrl+O); Tempa gaita (Ctrl+R); Rezultāts (Alt+S); Rādīt/slēpt band map (Ctrl+A); Panadapters (SDRplay / IC-7610); Karte VHF sacensībās jā/nē; Žurnāla rindas (visas, pēdējās 5, 10, 15, 20); Paneļu izkārtojums; Fonti un izmērs; **Tema** (Tēma: sešas NBMODES tēmas un Arancione, Verde un Rosso) |
-| Impostazioni (Iestatījumi) | Stacija; Šo sacensību dati un kategorija; Raiduztvērējs, manipulators un audio; Tīkls; Makro un balss ziņojumi; Enter: ESM ↔ CT/QARTest stils; **Banche dati** (Datubāzes: lejupielādēt cty.dat un MASTER.SCP, atvērt mapi `dati`, IOTA saraksts: lejupielādes lapa un mape, pārlādēt datubāzes); Atvērt balss ziņojumu mapi (`voce`) |
-| Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Pārbaudīt programmas atjauninājumus, Automātiska pārbaude jā/nē; diagnostikas fails; Par programmu un pateicības |
+| Impostazioni (Iestatījumi) | Stacija; Šo sacensību dati un kategorija; Raiduztvērējs, manipulators un audio; Tīkls; Makro un balss ziņojumi (ar pogu mapei `voce`); **Banche dati** (Datubāzes: lejupielādēt cty.dat un MASTER.SCP, atvērt mapi `dati`, IOTA saraksts: lejupielādes lapa un mape, pārlādēt datubāzes) |
+| Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Programmas atjauninājumi (Pārbaudīt tagad, Instalēt tagad, automātiska pārbaude, instalēšana aizverot, testa versijas); diagnostikas fails; Par programmu un pateicības |
 
 ## 16. Īsinājumtaustiņi
 
@@ -1157,6 +1249,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Ctrl+A | parāda vai paslēpj bandmap / klasteri |
 | Ctrl+O | darbības stundas un pārtraukumi (5. nodaļa) |
 | Ctrl+B / Ctrl+Shift+B | pagriež rotatoru pret staciju / aptur rotatoru |
+| Ctrl+Shift+N | trokšņu slāpēšana SSB (RNNoise) ieslēgta / izslēgta; dzirdama tikai datoram pievienotajās austiņās (9. nodaļa) |
 | Alt+F3 | spots klasterim par laukā esošo izsaukuma signālu (vai pēdējā QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: savs izsaukuma signāls pašreizējā frekvencē (pārbaudiet, vai nolikums to atļauj) |
 | Alt+T | komanda klasterim |
@@ -1169,6 +1262,8 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atsauc pēdējo žurnāla izmaiņu |
 | Ctrl+Z | QTC režīms (tikai sacensībās ar QTC) |
+| Alt+Q | WAE QTC logs: uztveršana vai sērijas sūtīšana no ārpus Eiropas |
+| Shift+Alt+Q | pieprasa «QTC?» CW vai RTTY režīmā |
 | Ctrl+K, Alt+K | CW režīmā CW tastatūra; RTTY režīmā brīvā teksta panelis |
 | Ctrl+↑ / Ctrl+↓ | iepriekšējais / nākamais neatkārtotais spots (pārslēdz uz S&P) |
 | PgUp / PgDn | CW ātrums ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST ir brīva programmatūra: GNU General Public License v3.0 vai jaunāk
 | Icom tīklā | pārnests no wfview (GPL-3), kas savukārt balstīts uz kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | no IC8TEM PC Controller 1K |
 | Audio | miniaudio |
+| Trokšņu slāpēšana SSB | RNNoise 0.1.1, autori Jean-Marc Valin, Xiph.Org un Mozilla (BSD-3-Clause, fails `RNNOISE-BSD.txt`) |
 | Valstis | AD1C cty.dat (country-files.com) |
 | CQ un ITU zonas | HB9HIL/hamradio-zones-geojson (MIT) |
 | Saskarne | Avalonia (MIT); fonti Inter un Roboto Mono (SIL Open Font License) |

@@ -88,7 +88,26 @@ A profilmappán belül:
 
 Az **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Adatbázisok › Friss cty.dat és MASTER.SCP letöltése) letölti a `cty.dat` fájlt a country-files.com-ról (AD1C) és a `MASTER.SCP` fájlt a supercheckpartial.com-ról. A fájlok a profilba kerülnek; a program azonnal újraolvassa őket és újranyitja a versenyt, így az országok és a pontok újraszámolódnak. Az alsó sávban egy üzenet jelzi, mi frissült.
 
-**Programfrissítések.** Minden induláskor (15 másodperc után), majd 6 óránként a YA-CONTEST megnézi a GitHubon, van-e újabb verzió (tesztverzió is). Ha van, egy ablak felajánlja: Windowson a **Scarica e installa** (Letöltés és telepítés) letölti a megfelelő telepítőt (64 bites vagy Windows 7 32 bites) és elindítja, a program bezárul, a naplók és a beállítások megmaradnak; más rendszereken a kiadás oldala nyílik meg. A **Salta questa versione** (Ennek a verziónak a kihagyása) után induláskor nem ajánlja fel többé. Az **Aiuto › Controlla aggiornamenti del programma** (Súgó › Programfrissítések keresése) kézzel végzi el az ellenőrzést; az **Aiuto › Controllo automatico degli aggiornamenti** (Súgó › Frissítések automatikus keresése) be- vagy kikapcsolja.
+**Programfrissítések.** Minden induláskor (15 másodperc után), majd 6 óránként a YA-CONTEST megnézi a GitHubon, van-e újabb verzió. Alapértelmezés szerint mindent maga végez, és **soha nem verseny közben**: a háttérben letölti az új verziót, ellenőrzi, hogy a fájl azonos-e a közzétettel (a GitHub által megadott SHA-256), lent egy felirattal jelzi, és **a program bezárásakor** telepíti; a következő alkalommal már frissítve nyílik meg. A napló, a beállítások és a hordozható profil megmaradnak. A frissítés módja attól függ, hogyan telepítette:
+
+| Telepítés | Hogyan frissül |
+|---|---|
+| Windows, telepítővel | Bezáráskor csendben elindul az új telepítő (ha minden felhasználónak telepítette, a Windows rendszergazdai engedélyt kér). |
+| Linux, .deb csomaggal | Apt-tal, mint a rendszer többi része: a csomag magától hozzáadja a YA-CONTEST aláírt tárolóját, így a frissítés a **Szoftverfrissítések** révén vagy a `sudo apt update && sudo apt upgrade` paranccsal érkezik; ha a rendszerben be vannak kapcsolva az automatikus frissítések (unattended-upgrades), magától is települ. A program itt csak jelez. |
+| Hordozható mappa (Windows zip, Linux tar.gz, macOS zip) | Bezáráskor az új csomag rámásolódik a mappára: az Ön fájljaihoz (profil, portable.txt) nem nyúl. A mappának írhatónak kell lennie; ha nem az, a kiadás oldala nyílik meg. |
+
+Az **Aiuto › Aggiornamenti del programma** (Súgó › Programfrissítések) tartalma: **Controlla adesso** (Ellenőrzés most); **Installa ora l'aggiornamento scaricato (e riapri)** (A letöltött frissítés telepítése most (és újranyitás)); **Controllo automatico all'avvio e ogni 6 ore** (Automatikus ellenőrzés induláskor és 6 óránként) igen/nem; **Scarica da solo e installa alla chiusura** (Letöltés magától és telepítés bezáráskor) igen/nem («nem» esetén egy ablak kérdez: **Installa ora e riapri** (Telepítés most és újranyitás), **Alla chiusura** (Bezáráskor), **Più tardi** (Később), **Salta questa versione** (Ennek a verziónak a kihagyása)); **Anche le versioni di prova** (A tesztverziók is) igen/nem («nem» esetén csak a hivatalos verziók érkeznek).
+
+Telepítés Linuxon apt-tal (egyszer kell; utána a frissítések maguktól jönnek):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Vagy töltse le a `ya-contest_<versione>_amd64.deb` fájlt a kiadás oldaláról, és telepítse a `sudo apt install ./ya-contest_<versione>_amd64.deb` paranccsal: a tároló magától hozzáadódik. A parancsok `ya-contest` és `ya-contest-vhf`, a két bejegyzés pedig az alkalmazásmenüben van (Rádióamatőrök). Minden eltávolítása: `sudo apt purge ya-contest`.
 
 **Mellékelt adatbázisok.** A csomag már tartalmazza a `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (URH lokátorok) és `vhfdb_eme_ghz.txt` (EME és GHz) fájlt a program `data/db` mappájában: a check partial, az N+1 és a lokátorok azonnal működnek. A profil `dati` mappájában lévő azonos nevű fájl a mellékelt helyébe lép. Az első induláskor, majd 7 naponta a program magától letölti a frissített `cty.dat` és `MASTER.SCP` fájlt (csendben; csak ha van valami új, jelenik meg üzenet). Az IARU robot URH lokátorai nem töltődnek le maguktól, mert a webhely ezt programoknak nem engedi: a mellékelt példány marad, amíg újat nem tesz a `dati` mappába. Ha a check partial nem talál adatbázist, a panelen figyelmeztetés jelenik meg a megoldással.
 
@@ -131,7 +150,7 @@ Fentről lefelé:
 
 ### Állapotsor
 
-Balra: `QSO`, `Punti` (pontok), `Molt.` (szorzók), `QTC`, `ODX` (URH), `Rate` az utolsó 10 QSO alapján; utána nagyban a pontszám és az erősítő állapota. Jobbra: az utolsó adás szövege (`TX: …` vagy fóniában `▶ F1 …`) és a program üzenetei, amelyek 8 másodperc után eltűnnek.
+Balra: `QSO`, `Punti` (pontok), `Molt.` (szorzók), `QTC`, `ODX` (URH), `Rate` az utolsó 10 QSO alapján; utána nagyban a pontszám, az erősítő állapota és, ha be van kapcsolva, a zajcsökkentés `NR 1,2 %` (felhasznált CPU; kattintás = be/ki). Jobbra: az utolsó adás szövege (`TX: …` vagy fóniában `▶ F1 …`) és a program üzenetei, amelyek 8 másodperc után eltűnnek.
 
 ### Automatikus elrendezés
 
@@ -203,7 +222,7 @@ A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8
 
 **Check partial.** Négy csoport: a MASTER.SCP/Master.dta azon hívójelei, amelyek tartalmazzák a beírtakat (a pontosan egyező színesen), **N+1** (egy jelben eltérő hívójelek, az üzemmódra jellemző hiba szerint rendezve), **Nel log** (a naplóban: a hasonló hívójelű utolsó QSO-k; szürkével az aktuális sávon lévők), **Call history / locatore** (call history / lokátor). Kattintás egy hívójelre: a hívójelmezőbe kerül.
 
-**Szorzók sávonként és üzemmódonként** (**Visualizza › Moltiplicatori per banda e per modo…** (Nézet › Szorzók sávonként és üzemmódonként…) vagy **Ctrl+M**): ablak minden szorzótípushoz egy táblázattal (ország, zóna, IOTA, megye…); minden megdolgozott értéknél pipa azoknak a sávoknak és üzemmódoknak (CW, SSB, DIG) az oszlopában, ahol már megdolgozta, alul az összegekkel. Minden QSO-nál magától frissül; a **Cerca** (Keresés) mező szűr (pl. DL, 14, EU-031). Minden táblázat alatt összesítés áll: hányat dolgozott meg a lehetségesek közül, és a hiányzók listája, ha a halmaz ismert (megyék, USA-államok, szekciók és a verseny többi listája; CQ-zónák 1–40 és ITU-zónák 1–90); IOTA-nál, betöltött hivatalos listával, a kontinensenkénti szám (EU, AF, AS, NA, OC, SA, AN). A térképen az **Isole IOTA** (IOTA-szigetek) választás narancssárgával mutatja a megdolgozott csoportokat a lista összes csoportja fölött.
+**Szorzók sávonként és üzemmódonként** (**Visualizza › Moltiplicatori per banda e per modo…** (Nézet › Szorzók sávonként és üzemmódonként…) vagy **Ctrl+M**): ablak minden szorzótípushoz egy táblázattal (ország, zóna, IOTA, megye…); minden megdolgozott értéknél pipa azoknak a sávoknak és üzemmódoknak (CW, SSB, DIG) az oszlopában, ahol már megdolgozta, alul az összegekkel. Minden QSO-nál magától frissül; a **Cerca** (Keresés) mező szűr (pl. DL, 14, EU-031). Minden táblázat alatt összesítés áll: hányat dolgozott meg a lehetségesek közül, és a hiányzók listája, ha a halmaz ismert (megyék, USA-államok, szekciók és a verseny többi listája; CQ-zónák 1–40 és ITU-zónák 1–90); IOTA-nál, betöltött hivatalos listával, a kontinensenkénti szám (EU, AF, AS, NA, OC, SA, AN). A sávonként számító szorzóknál (például az SP DX RTTY powiatjai, 380 rövidítés) sávonként is van egy sor, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 megdolgozva 380-ból, 368 hiányzik): egy kattintás megnyitja az adott sávon hiányzók listájával. A térképen az **Isole IOTA** (IOTA-szigetek) választás narancssárgával mutatja a megdolgozott csoportokat a lista összes csoportja fölött.
 
 **A rate alakulása** (**Visualizza › Andamento del rate…** (Nézet › A rate alakulása…) vagy **Ctrl+R**): ablak, amely minden QSO után magától frissül (és 30 másodpercenként, mert az utolsó percek rate-je új QSO nélkül is változik). A duplák nem számítanak.
 
@@ -228,7 +247,7 @@ A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8
 
 ### Új verseny
 
-A **File › Nuovo contest…** (Fájl › Új verseny…) megnyitja a versenyek listáját. A **Cerca** (Keresés) mezőbe írja be a név vagy a Cabrillo-kód egy részét. Minden sor mutatja a nevet, a Cabrillo-kódot, az üzemmódokat, az időszakot és a versenykiírás verzióját. Jobbra választható a kör (**Tutti** (Mind), **HF**, **VHF / UHF / SHF**) és a nézet: **lista** (versenyenként két sor, alapértelmezett) vagy **táblázat** (versenyenként egy sor a Verseny, Cabrillo, Üzemmódok, Sávok, Mikor oszlopokkal; egy oszlopcímre kattintva rendez, újabb kattintás megfordítja; a teljes szöveg az egér fölé vitelekor jelenik meg). A választott nézet megmarad. **Apri** (Megnyitás) vagy dupla kattintás: a verseny új naplóval nyílik meg, `CODICE_AAAAMMGG_HHMM.yalog` néven a naplómappában.
+A **File › Nuovo contest…** (Fájl › Új verseny…) megnyitja a versenyek listáját. A **Cerca** (Keresés) mezőbe írja be a név vagy a Cabrillo-kód egy részét. Minden sor mutatja a nevet, a Cabrillo-kódot, az üzemmódokat, az időszakot és a versenykiírás verzióját. Jobbra választható a kör (**Tutti** (Mind), **HF**, **VHF / UHF / SHF**) és a nézet: **lista** (versenyenként két sor, alapértelmezett) vagy **táblázat** (versenyenként egy sor a Verseny, Cabrillo, Üzemmódok, Sávok, Mikor oszlopokkal; egy oszlopcímre kattintva rendez, újabb kattintás megfordítja; a teljes szöveg az egér fölé vitelekor jelenik meg). A választott nézet megmarad. A más ország állomásainak fenntartott versenyek, vagy amelyekben az Ön országából nem lehet pontot szerezni, **szürkén** látszanak, a név mellett az okkal (pl. «in classifica solo stazioni in Germania» (az eredménylistán csak németországi állomások), «da fuori W/VE non si fanno punti» (W/VE-n kívülről nincs pont)); az ország a **Stazione** (Állomás) hívójeléből adódik. Továbbra is kiválaszthatók. **Apri** (Megnyitás) vagy dupla kattintás: a verseny új naplóval nyílik meg, `CODICE_AAAAMMGG_HHMM.yalog` néven a naplómappában.
 
 Induláskor a program újranyitja az utolsó versenyt és az utolsó naplót. Ha a verseny megadott napló nélkül nyílik meg, a fájl neve `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Az **Impostazioni › Dati e categoria di questo contest…** (Beállítások �
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (idő) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (csak ha a versenykiírás előírja) |
 
-A kategória a többoperátoros üzemben az adási szabályok kiválasztására is szolgál (12. fejezet). Az IOTA-ban a már elmentett DXPEDITION szó megmarad.
+A kategória a többoperátoros üzemben az adási szabályok kiválasztására is szolgál (12. fejezet). A **CLASSIC** overlay-jel (CQ WW és CQ WPX) a program a normál mellett magától kiszámolja a Classic pontszámot is (5. fejezet, *Ore di attività e pause* (Aktív órák és szünetek)); a CLASSIC szó nélkül a kategóriában nem számolja. A Cabrillo a választott kategóriát tartalmazza. Az IOTA-ban a már elmentett DXPEDITION szó megmarad.
 
 ## 5. QSO-k bevitele
 
@@ -283,7 +302,7 @@ A versenyszám mezői a versenytől és – ha a kiírás így rendelkezik – a
 
 ### Enter: ESM vagy CT/QARTest stílus
 
-Az **Impostazioni › Invio: … — cambia** (Beállítások › Enter: … — módosítás) menüpont vált a két mód között. Alapértelmezés: ESM.
+Az **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Beállítások › Rádió, billentyűző és hang… › Enter billentyű) alatt választható. Alapértelmezés: ESM.
 
 **ESM (mint az N1MM-ben)**, RUN módban:
 
@@ -321,18 +340,21 @@ Rögzítés előtt a program ellenőrzi a mezőket:
 | ITU-zóna | 1–90 |
 | Listás mező | az érték szerepel a megengedett listában (megyék, államok, szekciók…) |
 
+Az UBA-versenyekben (UBA DX, PSK63, Spring, ON Contest) a **listában nem szereplő UBA-szekció** nem blokkol: a QSO úgy rögzül, ahogy beírta, és a mezők alatt megjelenik a «⚠ sezione … non in elenco — accettata come scritta» (… szekció nincs a listában — beírt formában elfogadva); a QSO az ellenőrizendő QSO-k közé is bekerül (File › Verifica del regolamento (Fájl › Szabályzat-ellenőrzés)). Az «XXX» (nem tagok) szerepel a listában: nincs figyelmeztetés, de az UBA DX-ben nem számít szorzónak. A belga különleges hívójelek (OR, OS, OQ, OP0…) külön prefixnek számítanak, a WPX szerint számolva (OR50UBA → OR50, OS0S → OS0).
+
 Ha egy mező hibás, a QSO nem rögzül: az üzenet megmondja, mi a hiba, és a fókusz a mezőre ugrik. A **Ctrl+Enter** mindenképp rögzít.
 
 Ezután jönnek a **lágy figyelmeztetések**, a naplóellenőrzések leggyakoribb hibái:
 
 - a hívójel nincs az adatbázisokban, de vannak hasonlók («forse …», «talán …»);
-- a lokátor eltér az adott hívójelnél ismerttől;
-- a sorszám sokkal magasabb az utolsó két órában vettekénél (legalább 10 QSO kell hozzá);
-- URH-n 1500 km feletti távolság.
+- a lokátor eltér az adott hívójelnél ismerttől (URH-versenyeken kívül; URH-n lásd alább);
+- a sorszám sokkal magasabb az utolsó két órában vettekénél (legalább 10 QSO kell hozzá).
 
 - IOTA: a listában nem létező hivatkozás, a hívójelétől eltérő DXCC-országé, vagy eltér attól, ami az adott hívójelhez ismert (a naplóból, a call historyból, egy cluster-spotból vagy az országból).
 
 Az első Enterre megjelenik a figyelmeztetés (sárgával, «Invio di nuovo per registrare» – Enter újra a rögzítéshez); a második Enterre a QSO rögzül.
+
+**URH-versenyek: megerősítendő lokátor.** Lokátorcserés versenyekben (50 MHz-től felfelé), ha a vett lokátor nem egyezik az ugyanazzal az állomással ebben a naplóban lévő előző QSO-éval, a call historyéval vagy az adatbázisokéval (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), rögzítés előtt egy rövid kérdés jelenik meg, például «JN61FW atteso (call history): registro JN61FX?» (JN61FW várt (call history): rögzítsem a JN61FX-et?). **Enter** = Igen, a QSO a beírt lokátorral rögzül; **Esc** = Nem, vissza a lokátormezőre a javításhoz. Ha az állomás több négyzetben ismert, és a beírt lokátor ezek egyike, nem kérdez. A szokatlan távolságokat forgalom közben nem jelzi, csak a szabályzat-ellenőrzésben.
 
 ### IOTA: csoport és szorzó a másik üzemmódban
 
@@ -355,7 +377,9 @@ Az IOTA-mezős versenyekben (RSGB IOTA):
 
 ### Duplák, szorzók és pontszám
 
-A pontszám minden QSO, módosítás vagy törlés után magától újraszámolódik. A duplák «(dupe)» jelöléssel a naplóban maradnak, és nulla pontot érnek. Az adott sorszám a legnagyobb már elküldött + 1, így törlés után sem ismétlődik; a távolságalapú URH-versenyekben a sorszám sávonként halad.
+A pontszám minden QSO, módosítás vagy törlés után magától újraszámolódik. A duplák «(dupe)» jelöléssel a naplóban maradnak, és nulla pontot érnek.
+
+**/MM állomások a CQ WW-ben (CW, SSB és RTTY).** A tengeri mobil állomásoknak nincs országuk: csak zónaszorzónak számítanak, soha nem országnak, figyelmeztetés nélkül. A zóna az, amit vesz (a hazai hívójel zónáját nem ajánlja fel, és nem veti össze a cty.dat-tal); a pontok annak a zónának a kontinense szerint számolódnak (az I2XYZ/MM a 15-ös zónában egy olasznak 1 pontot ér, nem nullát, mint ugyanaz az ország). A két kontinens határán lévő zónák (20, 28, 40) és a zóna nélküli /MM más kontinensnek számítanak. A WPX-ben a /MM nem változtatja meg a prefixet. Az adott sorszám a legnagyobb már elküldött + 1, így törlés után sem ismétlődik. Hogy egyetlen sorozat vagy minden sávon 001-től indul, azt a verseny szabályzata dönti el (IARU R1 VHF/UHF/µW és szinte minden km-alapú URH-verseny: sávonként; Field Day di Ferragosto: egyetlen): a választás az **Impostazioni › Dati e categoria di questo contest** (Beállítások › A verseny adatai és kategóriája) «Progressivo» (Sorszám) sorában olvasható.
 
 ### A napló javítása
 
@@ -391,13 +415,32 @@ Sok szabályzat korlátozza az egyéni operátor aktív óráit: CQ WPX 36 óra 
 - a QSO nélküli szakaszok listáját: melyik számít szünetnek és melyik nem;
 - a tanácsokat: mikor fogynak el az órák, ha megállás nélkül forgalmaz, hány szünet maradt, a nap mely óráiban volt eddig a legkevesebb QSO (ezek a legjobbak a megállásra).
 
-**Hogyan számolódnak.** Ahogy a naplóellenőrzők teszik, minden perc, amelyben legalább egy QSO (vagy a WAE-ben egy QTC) van, tevékenység; QSO nélküli percek sora csak akkor érvényes szünet, ha eléri a legrövidebb időtartamot, különben tevékenységnek számít. Két QSO között tehát hagyjon egy perccel többet a minimumnál: 60 perces szünethez egy 12:00-s QSO után a következő 13:01-kor vagy később (12:00 → 13:00 csak 59 szabad percet hagy). Az első QSO előtti és az utolsó utáni idő szünet; a Stew Perryben ezek a percek is tevékenységnek számítanak, ha a rés 30 percnél rövidebb. Az ARRL RTTY Roundupban csak a két leghosszabb szünet számít. Ha túllépi a korlátot, a program megmondja, hány órától és hány QSO-t fenyeget, hogy nem számít (sok szabályzat csak az első órákat számolja).
+**Hogyan számolódnak.** Ahogy a naplóellenőrzők teszik, minden perc, amelyben legalább egy QSO (vagy a WAE-ben egy QTC) van, tevékenység; QSO nélküli percek sora csak akkor érvényes szünet, ha eléri a legrövidebb időtartamot, különben tevékenységnek számít. Két QSO között tehát hagyjon egy perccel többet a minimumnál: 60 perces szünethez egy 12:00-s QSO után a következő 13:01-kor vagy később (12:00 → 13:00 csak 59 szabad percet hagy). Az első QSO előtti és az utolsó utáni idő szünet; a Stew Perryben ezek a percek is tevékenységnek számítanak, ha a rés 30 percnél rövidebb. Az ARRL RTTY Roundupban csak a két leghosszabb szünet számít. Ha túllépi a korlátot, a program megmondja, hány órától és hány QSO-t fenyeget, hogy nem számít (sok szabályzat csak az első órákat számolja). Ez csak figyelmeztetés: tovább rögzíthet, és a többlet QSO-k a naplóban és a pontszámban maradnak (a Sweepstakesben is, 24 óra a 30-ból): a naplóellenőrző dönt.
+
+**Classic pontszám.** Ha a kategóriában szerepel a CLASSIC overlay (CQ WW, CQ WPX), a pontszám alatt megjelenik a «Classic (prime 24 h di attività)» (Classic (az első 24 aktív óra)) sor, csak az első 24 aktív óra pontszámával, a fentiek szerint, legalább 60 perces szünetekkel számolva: a szabályzat szerint, ha a naplóban több van, csak az első 24 számít. Ha túllépte, a sor megmondja, hány órától nem számítanak a QSO-k a Classicba; a normál pontszám az egész naplóé marad. Ugyanez a sor szerepel az összesítésben és a szabályzat-ellenőrzésben.
 
 **Bejelentett szünetek.** Az «Inizio pausa» (Szünet kezdete) és a «Fine pausa» (Szünet vége) jelöli a most tartott szünetet; az «Aggiungi pausa…» (Szünet hozzáadása…) kézzel rögzít egyet (`gg/mm hh:mm - gg/mm hh:mm`, vagy csak `hh:mm - hh:mm`, a pontosvessző után megjegyzéssel). A program megmondja, érvényes-e, túl rövid-e, vagy van-e benne QSO. Mindig a napló QSO nélküli percei számítanak: a szünet bejelentése a követését szolgálja. A verseny kezdete a szabályzatból és az első QSO-ból adódik; a «Cambia inizio…» (Kezdet módosítása…) gombbal maga választhatja meg.
 
 Amikor 30 és 10 perc tevékenység marad, és amikor elfogy, figyelmeztetés jelenik meg az alsó sávban (ugyanabban az ablakban kapcsolható ki).
 
 **Óra.** Indításkor a program egy NTP-szervertől kéri le az időt (pool.ntp.org, majd time.google.com), és figyelmeztet, ha a PC órája 2 másodpercnél többel téved, megadva, mennyivel: a verseny előtt javítsa ki a Windowsban, mert a QSO-k időpontja a PC-ről jön. A PC idejét a program nem változtatja meg. Az ellenőrzés az aktív órák ablakában kapcsolható ki vagy ismételhető meg azonnal; ha nincs hálózat, vagy az UDP 123-as port zárva van, nem történik semmi.
+
+### Szabályzat-ellenőrzés és ellenőrizendő QSO-k
+
+A **File › Verifica del regolamento** (Fájl › Szabályzat-ellenőrzés) beküldés előtt ellenőrzi a naplót: kategória, a versenyszámban küldött, a kategória maximumát meghaladó teljesítmény (ARRL DX W/VE-n kívülről: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Küldött teljesítmény 1000 W, LOW kategória (max. 100 W))), nem megengedett vagy szegmensen kívüli QSO-k, aktív órák és szünetek, Classic pontszám, ha megadta, a 10 perces szabály és a sávváltások a multiknál, nem növekvő sorszámok, hová és mikor kell beküldeni a naplót. Alatta a **QSO da rivedere** (ellenőrizendő QSO-k) listája, soronként egy, az okkal:
+
+- a MASTER.SCP-ben nem szereplő hívójel (/P, /MM és hasonlók esetén a hazai hívójel is számít): «unico, non in MASTER.SCP» (egyedi, nincs a MASTER.SCP-ben), ha csak egyszer dolgozta meg, különben hányszor;
+- betöltött MASTER.SCP nélkül az összes egyedi hívójel;
+- a vártnál eltérő CQ- vagy ITU-zóna: a call historyból, vagy az egyzónás országokban a cty.dat-ból (az USA, Kanada, ázsiai Oroszország, Ausztrália, Brazília és a többi többzónás ország esetén csak a call historyból). A CQ WW /MM állomásait nem veti össze.
+- URH-versenyek: a sávhoz és üzemmódhoz képest valószínű maximumot meghaladó távolság, «spesso un locatore copiato male» (gyakran rosszul leírt lokátor). Maximumok fóniában és CW-ben: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 és 9 cm 1000, 6 és 3 cm 900, 24 GHz 600, milliméteres hullámok 400–200; FT8/FT4-gyel és meteorszórással (MSK144, JT6M, FSK441) valamivel több (2 m: 2500 és 2400 km). A 6 m-t (Es, F2) nem ellenőrzi.
+- ARRL 160 m: a hívójel körzetével nem egyező ARRL/RAC-szekció (pl. STX-et adó W1ABC; KH6 = PAC, KL7 = AK, KP4 = PR vagy VI, VE3 = ONE/ONN/ONS/GH). QSO közben ugyanez a figyelmeztetés jelenik meg a mezők alatt («— accettata come scritta» (beírt formában elfogadva)), és a QSO úgy rögzül, ahogy van: az USA-ban saját körzeten kívül is lehet forgalmazni, a hordozható «W1ABC/5» az 5-ös körzetbe számít.
+- a listán kívül elfogadott érték (pl. «sezione QQQ non in elenco» (QQQ szekció nincs a listában) az UBA-versenyekben, vagy az SP DX RTTY olyan powiatja, amely nincs a hivatalos listában).
+
+**ARRL 10 m, vegyes versenyszám.** A W/VE és XE (a KH6 és KL7 is) államot vagy tartományt ad, a DX-ek sorszámot. Ha egy DX rövidítést ad, vagy egy W/VE/XE számot, a QSO úgy rögzül, ahogy beírta, egy nem blokkoló figyelmeztetéssel a mezők alatt («… — accettato come scritto» (beírt formában elfogadva)); a szabályzat-ellenőrzés megmondja, hány ilyen van. A QSO megéri a pontjait; az állam helyett adott szám nem ad szorzót, míg egy DX-nél a szorzó mindenképp a hívójelből jön.
+
+**Dupla kattintás** egy soron megnyitja a **Modifica QSO** (QSO szerkesztése) ablakot; OK után a lista frissül. A helyes hívójelek úgy maradnak, ahogy vannak: a lista az újraellenőrzésre szolgál, semmit sem töröl.
+
+A WAE-ben ezután a **QTC da rivedere** (ellenőrizendő QTC-k) listája következik, sorozatonként egy sor: a verseny időszakán kívüli időpont; egy vett sor hívójele, amely nincs a MASTER.SCP-ben (ha be van töltve); hiányos sorozat (kevesebb sor, mint az «n/m»-ben megadott) vagy idő, hívójel vagy szám nélküli sor; a saját sorozatok kihagyott, ismétlődő vagy visszafelé haladó számozása, és ugyanattól az állomástól kétszer vett sorozat; több mint 10 QTC ugyanazzal az állomással; magának az állomásnak jelentett QSO; nem megengedett irányú QTC (EU-EU, vagy CW/SSB-ben DX-DX).
 
 ## 6. F1–F12 makrók
 
@@ -436,7 +479,7 @@ Az F1–F12 billentyűk (vagy a beviteli sortól jobbra lévő gombok) az aktuá
 | `<` és `>` (csak CW) | sebesség +2 vagy −2 WPM ettől a ponttól; az üzenet végén visszaáll az előző |
 | `{CR}` (csak RTTY) | sortörés ezen a ponton |
 
-CW-ben az 599 mindig 5NN lesz; a sorszámban a nullák és kilencesek rövidítése a **Numeri tagliati in CW** (Rövidített számok CW-ben, 15. fejezet) szerint történik.
+CW-ben az 599 mindig 5NN lesz; a sorszámban a nullák és kilencesek rövidítése a **Numeri tagliati in CW** (Rövidített számok CW-ben, 15. fejezet) szerint történik. A zónák és a többi mező mindig számjegyekkel maradnak: a CQ WW-ben «5NN 15» megy ki, akkor is, ha a QSO sorszáma ugyanaz a szám, mint a zóna. Az ARRL DX-ben W/VE-n kívülről a teljesítmény pontosan úgy megy ki, ahogy az állomásadatok *Potenza (W)* (Teljesítmény (W)) mezőjébe írta («5NN 100», «5NN 1000»): nincs automatikus 1K vagy KW, és nincsenek rövidített számok; ha a «KW»-t vagy az «1TT»-t szereti, írja bele a makrókba.
 
 ### Automatikus sortörés RTTY-ben
 
@@ -509,6 +552,8 @@ A dekódolt szöveg nem mutat időpontokat; UTC-időpontokkal a `log/decodifica_
 **Hívójelek a dekóderből.** A program olvassa a dekódolt szöveget, és akkor is kinyeri belőle a hívójelet, ha «összegabalyodva» érkezik, ahogy valódi jeleknél történik: a «CQCQW3RJ W3R J W3RJ» szövegben leválasztja az elé tapadt CQ-t, összeilleszti a széttört darabokat («W3R J» → W3RJ), és a többször ismétlődő alakot tartja meg. Egy hívójel akkor érvényes, ha kétszer érkezett, vagy CQ, TEST, DE vagy QRZ után; a MASTER.SCP, a call history és a napló megerősíti (amelyet az adatbázisok nem ismernek, annak ismétlődnie is kell, és CQ után is kell állnia). Ha felismeri, a hívójel **zöld** lesz a vett szövegben (a «CQCQW3RJ»-re kattintva W3RJ kerül a mezőbe), a mező alatt és a check partial tetején megjelenik a **«Dal decodificatore: W3RJ (CQ)»** (A dekóderből) felirat (kattintás = a mezőbe), és a band mapben **SKM** spot keletkezik a frekvenciáján. **S&P**-ben, ha a hívójelmező üres, a hívójel magától odakerül (**Nominativo dal decodificatore** (Hívójel a dekóderből) mező, alapból bekapcsolva; duplánál soha); **RUN**-ban a mező érintetlen marad: elég egy kattintás. 150 Hz-nél nagyobb QSY után elölről kezdi.
 
 **Hang-skimmer (a vevő áteresztősávja).** Az alapból bekapcsolt mezővel a rádió ugyanazon hangja egy skimmerhez is eljut, amely **egyszerre dekódolja a szűrőn belüli összes CW-t** (200-tól 3200 Hz-es hangig, legfeljebb 8 jelet, a legerősebbeket először, akár csak 70 Hz-es távolságban), nem csak a pitch-en lévőt. A **CQ-t vagy TEST-et** hívó (pl. «CQ IZ0JNY», «TEST IZ0JNY») vagy ismétlődő hívójelek **SKM** spotként kerülnek a band mapbe (világoskék rombusz, «SKM nn wpm»), a valódi frekvencián: dial + (hang − pitch), CW-R-ben fordítva. Hogy többet lásson, érdemes széles szűrőt használni (2,4–3 kHz); adás közben a skimmer nem figyel, és minden QSY-nál újraindul. A panel állapotsora mutatja, hány csatorna van nyitva és hány spotot adott. Jól bírja a tiszta jeleket kb. 5 dB-től a zaj fölött 500 Hz-ben (kb. 10 dB a saját 31 Hz-es csatornájában), 38 WPM-en is; QRM, erős QSB vagy szabálytalan kézi billentyűzés mellett karaktereket veszíthet vagy téveszthet, ezért csak az számít, ami ismétlődik vagy CQ/TEST után jön.
+
+**MASTER.SCP és call history által vezetett dekódolás.** A bekapcsolt mezővel (alapértelmezés; Impostazioni › Radio, keyer e audio (Beállítások › Rádió, billentyűző és hang), CW-re és RTTY-re érvényes) a dekóder és a skimmerek hívójeleit összeveti azokkal, amelyeket hallani várható: MASTER.SCP/Master.dta, call history, a naplóban már szereplő és a band mapen lévő hívójelek (ez utóbbi kettő többet nyom). Az összevetés figyelembe veszi az üzemmód jellegzetes hibáit: CW-ben a felcserélt, elveszett vagy fölösleges pontokat és vonásokat (E↔T, S↔H, H↔5), egy elé vagy mögé került hamis E-t vagy T-t, egy kettétört vagy két összeolvadt karaktert (W → AT), egy fel nem ismert «*» karaktert; RTTY-ben az elveszett betű/szám váltást (DLQABC → DL1ABC) és a kód hibás bitjeit; mindkettőben az elveszett szóköz miatt összetapadt szavakat («DL1ABCTEST»). Ugyanannak a hívójelnek különböző hibájú példányai összeadódnak. A szabályok: a beolvasott hívójel, amely már szerepel egy listában, **nem változik**, hacsak nincs sokkal erősebb bizonyíték; amelyiknek helyes a formája, de egyik listában sincs (**új állomás**), úgy marad, ahogy van, **«?»**-lel, és csak akkor javítódik, ha a jelölt már a naplóban vagy a band mapen van; a nem hívójel szöveg («TDL1ABC», «W*WP») csak akkor javítódik, ha a jelölt egyértelműen a legvalószínűbb. A **vett szöveget soha nem írja át**: a panelen a dekódolt marad; a «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (A dekóderből: DL1ABC (CQ · olvasva TDL1ABC)) javaslat mellette mutatja a beolvasott szöveget; a **bizonytalan** hívójel **«?»**-lel és halványabban jelenik meg, és S&P-ben csak akkor kerül magától a mezőbe, ha többször ugyanúgy, javítás nélkül érkezett (új állomás), bizonytalan javítás esetén soha; a band mapen a bizonytalan SKM spot dőlt betűs, «?»-lel és «forse …» (talán …) megjegyzéssel (a legvalószínűbb alternatíva), a javított spot megjegyzésében «letto …» (olvasva …) áll. RTTY-ben a CQ/TEST/DE/QRZ után hívott vagy ismételt hívójeleket (a Repeat Match { } szavaiban is) kiemeli és felajánlja, mint CW-ben, de a mezőt nem tölti ki magától. Az adatbázisokat tiltó versenyekben (pl. WRTC) csak a napló hívójeleit használja. Mérések a próbapadon (`YaBench calls`, szintetikus hang a MASTER.SCP valódi hívójeleivel, ötből egy új állomásként kivéve a listából): helyes hívójelek CW-ben 52-ről 55 %-ra (58 % band mappel), RTTY-ben DeepRTTY-vel 66-ról 68 %-ra (73 % band mappel; −12 dB-nél 24-ről 34 %-ra, 48 % band mappel), egyetlen helyes hívójel sem változott hibássá, és egyetlen új állomás sem romlott el; részletek a tools/bench/README.md-ben.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ A 2Tone (G3YYD) ötlete. Versenyben a hívójelek és a versenyszámok ismétlő
 | Egér a szövegen | Hatás |
 |---|---|
 | kattintás egy szóra | a hívójelmezőbe |
-| Shift + kattintás | egy versenyszám-mezőbe |
-| kattintás egy számra, 6 karakteres lokátorra vagy csak Q…P betűkből álló szóra | egy versenyszám-mezőbe |
+| Shift + kattintás | a sor teljes versenyszáma (lásd alább); ha a sorban nincs versenyszám, a szó egy versenyszám-mezőbe |
+| kattintás egy számra, 6 karakteres lokátorra vagy csak Q…P betűkből álló szóra; ha a hívójel már be van írva, számjegy nélküli rövidítésre is (KR, MA) | a sor teljes versenyszáma, mint Shift + kattintásnál |
 | húzás | kijelöl; a kattintás a kijelölést használja |
 | jobb gomb egy szón | betűk ↔ számjegyek (pl. «TOO» → «599», «QPQ» → «101»); újra: vissza a vett alakra |
 
 A jobb gombbal átalakított szavak narancssárgával jelennek meg.
 
+**A teljes sor versenyszáma.** A versenyszámra kattintva egyszerre töltődik ki minden mező, az ismételt értékeket egyszer véve: «599 123 123» → 599 és 123; «599 KR KR» → 599 és KR; «599 05 MA 05 MA» → 599, 05 és MA. A hívójeleket, a TU, DE, BK és más szolgálati szavakat kihagyja. Ha az ismétlések nem egyeznek («599 123 128»), a mezőbe a legvalószínűbb érték kerül (a listában szereplő, aztán a legtöbbször ismételt, aztán az ugyanattól az állomástól már vett sorszámhoz legközelebbi), és a mezők alatt megjelenik a **«scambio incerto: Nr 123/128 — controlla»** (bizonytalan versenyszám: Nr 123/128 — ellenőrizze), amíg nem módosítja a mezőket. Minden RTTY-versenyben és a többi digitális üzemmódban érvényes.
+
 **Elveszett számjegyek (elveszett FIGS).** RTTY-ben egy szám betűkként is megérkezhet: a felső sor tíz betűje (Q W E R T Y U I O P) az 1…0 számjegy. A numerikus mezőbe (RST, sorszám, zóna…) küldött érték magától átalakul, de csak ha az eredmény az adott mezőben hihető (RST 5x9, CQ-zóna 1–40…). Betűs mezőkben és a hívójelben semmi sem változik. Az érték a versenyszám első üres (vagy 599/59-et tartalmazó) mezőjébe kerül, az RST-t átugorva.
 
 ### QTC a WAE-ben RTTY-ben
 
-Bekapcsolt QTC-módban (Ctrl+Z) és «Ricezione» (Vétel) állású panelnél a vett szöveg `hhmm NOMINATIVO numero` sorai maguktól kitöltik a QTC-táblázatot (9. fejezet).
+Bekapcsolt QTC-módban (Ctrl+Z) és «Ricezione» (Vétel) állású panelnél a vett szöveg `hhmm NOMINATIVO numero` sorai maguktól kitöltik a QTC-táblázatot (9. fejezet). Ha viszont vételnél nyitva van a **QTC-ablak** (Alt+Q), a vett szöveg egy sorára kattintva az teljes egészében az ablak első szabad sorába másolódik: jó a `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (idő 3–4 számjegy, szám 1–4 számjegy); a `QTC 3/10`-re kattintva kitöltődik a sorozat. A sorok formátuma a későbbiekben a többi programéhoz igazítható lesz.
 
 ## 9. SSB, hangüzenetek és QTC
 
@@ -634,13 +681,49 @@ Minden billentyűhöz egy **SSB F1…F12** sor:
 | ■ | leállítja a hallgatást |
 | composta (összerakott) | a fájl után a hívójel betűnként kimondva |
 
-**Összerakott hang.** A profil `voce` mappájába (**Impostazioni › Apri cartella messaggi vocali…**, Beállítások › Hangüzenetmappa megnyitása…) tegyen egy-egy felvételt minden betűhöz és számjegyhez: `a.wav` … `z.wav`, `0.wav` … `9.wav`, valamint `stroke.wav` a «/» törtvonalhoz. A «composta» jelölésű üzenet ezekkel a felvételekkel mondja ki a mezőben lévő hívójelet.
+**Összerakott hang.** A profil `voce` mappájába (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Beállítások › Makrók és hangüzenetek… › Összerakott hang › A mappa megnyitása) tegyen egy-egy felvételt minden betűhöz és számjegyhez: `a.wav` … `z.wav`, `0.wav` … `9.wav`, valamint `stroke.wav` a «/» törtvonalhoz. A «composta» jelölésű üzenet ezekkel a felvételekkel mondja ki a mezőben lévő hívójelet.
 
 > ℹ Megjegyzés: Linuxon és macOS-en a fájlnevek megkülönböztetik a kis- és nagybetűket: kisbetűket használjon (`a.wav`).
 
 **TCI.** Az **Audio e PTT via TCI** (Hang és PTT TCI-n keresztül, 10. fejezet) beállítással az üzenetek TCI-n keresztül, a PTT-vel együtt mennek a SunSDR/ExpertSDR rádióhoz, nem a hangkártyáról.
 
 Adás közben az F gomb jobbra lent ezt mutatja: `▶ Fn etichetta`. Ha a fájl hiányzik, a program jelzi.
+
+### Zajcsökkentés vételkor (RNNoise)
+
+> **FONTOS — a PC-n keresztül hallgatja, nem a rádión.** A megtisztított hang **csak a PC-hez csatlakoztatott fejhallgatóból vagy hangszórókból** szól (az **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Beállítások › Rádió, billentyűző és hang › Hang › Kimenet a hallgatáshoz) alatt választott kimenet). **A rádió** hangszórója és fejhallgató-csatlakozója továbbra is az eredeti hangot adja, minden zajjal együtt: ezen a program nem tud változtatni. Vegye le a rádió hangerejét (vagy tegye át a fejhallgatót a PC-re), különben a két hangot együtt hallja, néhány tíz milliszekundum eltolással. Az első bekapcsoláskor a program egy figyelmeztetéssel emlékeztet erre.
+
+SSB-ben, AM-ben és FM-ben a program meg tudja tisztítani a vett hangot az **RNNoise**-zal, egy kis neurális hálóval, amely a beszédből eltávolítja a zajt (Xiph.Org, BSD-licenc). Ez próbafunkció, **alapból kikapcsolva**.
+
+Az útvonal: a rádió hangja (ugyanaz az **Ingresso (dalla radio)** (Bemenet, a rádióból), mint a dekóderekhez, vagy a rádió hálózati hangja az **Audio dalla rete** (Hang a hálózatról) beállítással) → 48 kHz → RNNoise 10 ms-os darabokban → keverés az eredetivel → a PC **Uscita per l'ascolto** (Kimenet a hallgatáshoz) kimenete.
+
+| Mező (Impostazioni › Radio, keyer e audio › Audio) | Alapértelmezés | Mit csinál |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Zajcsökkentés SSB-ben (RNNoise neurális háló)) | ki | bekapcsolja a megtisztított hallgatást a PC fejhallgatóján |
+| Uscita per l'ascolto (cuffie del PC) (Kimenet a hallgatáshoz (a PC fejhallgatója)) | alapértelmezett | a PC hangkártyája vagy fejhallgatója; **nem** a rádióhoz csatlakoztatott hangkártya (az az adáshoz kell) |
+| Miscela (% di audio ripulito) (Keverés (megtisztított hang %-a)) | 70 | 100 = csak megtisztított hang; 70 = 70 % megtisztított és 30 % eredeti; 0 = csak eredeti |
+| Riserva audio (ms) (Hangtartalék (ms)) | 30 | tartalék a bemenet és a kimenet között: magasabb = kevesebb kiesés, de több késés (a rádió hálózati hangjával legalább 60) |
+
+A **Ctrl+Shift+N** (vagy kattintás az alsó sáv `NR` feliratára, vagy a **Visualizza › Riduzione del rumore in SSB** (Nézet › Zajcsökkentés SSB-ben)) be- és kikapcsolja.
+
+**Csak fóniában.** CW-ben, RTTY-ben és a digitális üzemmódokban a hang **változatlanul** halad át: a háló az állandó hangokat zajnak nézi és eltávolítja (a próbákban 0 és −50 dB között a szinttől függően, tehát kiszámíthatatlanul). A PC fejhallgatója ettől még szól.
+
+> ℹ Megjegyzés: A bemeneti hangkártya a CW- és RTTY-dekóderek számára is nyitva marad: a Windows és a macOS ezt mindig engedi; Linuxon PulseAudio vagy PipeWire kell (vagy az ALSA «default» eszköz dsnooppal), különben a kettő közül az egyik nem tudja megnyitni, és a program jelzi.
+
+**Mire számíthat** (mérések 300–2700 Hz-re szűrt szintetikus beszéddel és ugyanilyen sávú zajjal):
+
+| Jel/zaj | Keverés 70 % | Keverés 100 % |
+|---|---|---|
+| 20 dB | zaj a szavak között −9 dB, beszéd változatlan | zaj −16 dB, beszéd változatlan, néhány műtermék |
+| 10 dB | zaj −10 dB, beszéd −2 dB, érthetőség változatlan | zaj −26 dB, beszéd −2 dB, érthetőség kissé alacsonyabb |
+| 5 dB | zaj −10 dB, beszéd −4 dB | beszéd −6 dB: szódarabok vesznek el |
+| 0 dB | nincs előny | a beszédet is eltávolítja (−14 dB) |
+
+A gyakorlatban: **erős és közepes** jeleknél a hallgatás sokkal pihentetőbb (a szavak közötti zaj eltűnik); **határon lévő** jeleknél csökkentse a keverést vagy kapcsolja ki, mert a háló a gyenge beszédet is eltávolíthatja. Ezért alapértelmezett a 70 %-os keverés.
+
+**Késés és CPU.** Kb. 60–70 ms a bemenettől a fejhallgatóig (10 ms hangkártya, 20 ms a háló, a tartalék, 10 ms kimenet). Az RNNoise egy mag kb. 1–2 %-át használja (0,12 ms 10 ms hangonként egy 2,3 GHz-es Xeonon) és kevesebb mint 1 MB memóriát. Az alsó sávban az `NR 1,2 %` a felhasznált CPU-t mutatja; az egeret fölé víve látszik a késés, a csúcs, a beszéd valószínűsége és a hangkiesések (hiba esetén a diagnosztikai fájlban is).
+
+**Miért a 2018-as modell.** Az RNNoise legújabb modellje (2025) eltávolítja az SSB-beszédet, ha a 250–300 Hz alatti mélyek le vannak vágva, ahogy minden SSB-szűrő teszi (−20 dB tiszta beszéden is); a 2018-as (RNNoise 0.1.1) érintetlenül hagyja. Részletek: `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ A WAE-versenyekben a **QTC (WAE)** panel a QTC-k küldésére és vételére szo
 | Registra serie (sorozat rögzítése) | rögzíti a QTC-ket és kiüríti a sorokat |
 
 Rögzítés előtt ellenőrzi: az állomás hívójelét, a «szám/sorok» sorozatot a ténylegesen kitöltött sorokkal, az érvényes hhmm időpontokat (a 3 számjegyből elé írt nullával 4 lesz), a szám meglétét, az állomásonkénti korlátot. A QTC-k beszámítanak a pontszámba és bekerülnek a Cabrillóba.
+
+**QTC-ablak (Alt+Q).** Külön ablakot nyit a mezőben lévő hívójelhez, vagy ha az üres, az utolsó QSO-hoz. Európaiként **Ricezione** (Vétel) módban nyílik: a sorozatban már benne van a lehetséges sorok száma (pl. «/10», vagy «/3», ha már 7-et vett), a kurzor pedig a sorozat számán áll, amelyet a küldő ad meg; az állomásonkénti 10 QTC-s korláton túli sorok ki vannak kapcsolva. CW-ben és SSB-ben írja be a diktált sorokat (Enter a számon = következő sor); RTTY-ben kattintson a vett szöveg soraira, vagy illessze be őket a «Riga» (Sor) mezőbe. A **Ctrl+Enter** rögzíti a sorozatot. Európán kívülről (vagy ha az «Invio» (Küldés) lehetőséget választja) az ablak a még át nem adott QSO-k **sorából** készíti elő a következő sorozatot: legfeljebb 10, soha nem magának az állomásnak a QSO-it, a vele még hátralévő QTC-k keretén belül, az utoljára küldött utáni sorozatszámmal; a **Trasmetti serie** (Sorozat adása) elküldi (`QTC 3/10 3/10 1234 DL1ABC 567 …`), a **Segna come passati** (Megjelölés átadottként) rögzíti és előkészíti a következőt.
+
+**Emlékeztető.** Egy olyan állomással való QSO után, amely még adhat Önnek QTC-t, megjelenik: «QTC? 3 ancora possibili con W1AW» (QTC? még 3 lehetséges W1AW-val); a **Shift+Alt+Q** «QTC?»-t küld CW-ben vagy RTTY-ben (fóniában szóban kérdezze). Hívójel beírásakor a mezők alatti sor ezt mondja: «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 véve, még 3 lehetséges).
+
+**A QTC-k iránya.** CW és SSB: csak Európán kívüliektől európaiaknak. RTTY: a DARC szabályzata (§12) szerint «Only QTC traffic must be performed between different continents», vagyis különböző kontinensek állomásai között; egy európainak ez ugyanaz, mint «csak a világ többi részével». A rossz irányú QTC-t jelzi, de nem blokkolja.
+
+**A szorzók súlya.** A WAE-ben egy új ország 80 m-en ×4-et, 40 m-en ×3-at, 20, 15 és 10 m-en ×2-t ér: a mezők alatti sor és a band map mutatja («+4 molt.»). Az európaiak számára W, VE, VK, ZL, ZS, JA, BY, PY és ázsiai Oroszország hívókörzetenként számít: a hordozható K1ABC/6 a törtvonal utáni körzetet éri (W6).
 
 ## 10. Rádió, PTT, TUNE, hálózati rádiók, erősítők, forgatók
 
@@ -877,7 +968,7 @@ A **Bandmap e cluster** (Sávtérkép és cluster) panel az aktuális sáv utols
 - **Ctrl+A**: megjeleníti vagy elrejti a sávtérképet (a nagy elrendezésben az oszlop bezárul, és a napló kiszélesedik);
 - a **Impostazioni › Rete…** (Beállítások › Hálózat…) ablakban, **Band map** szakasz: a **sorrend** (frekvenciák fentről lefelé növekvő vagy csökkenő sorrendben) és a **szabad helyek**: ha a jelölőnégyzet be van kapcsolva, a sáv azon részei, amelyek minden spottól legalább 500 Hz-re (CW, RTTY, digitális) vagy 3,5 kHz-re (SSB, AM, FM) vannak, a választott színnel színeződnek (alapértelmezés szerint átlátszó zöld, #3338B000); mindkét érték ott módosítható. Csak a beérkezett spotokból számolódnak: egy spot nélküli hely nem feltétlenül szabad az éterben;
 
-- színek, mint az N1MM-ben: zölddel azok, akik legalább két különböző szorzót érnek, pirossal azok, akik egyet, világoskékkel az újak, szürkén áthúzva a duplák; az állapot minden változáskor újraszámolódik a napló alapján, sávonként és üzemmódonként;
+- színek, mint az N1MM-ben: zölddel azok, akik legalább két különböző szorzót érnek, pirossal azok, akik egyet, világoskékkel az újak, szürkén áthúzva a duplák; halvány szürkén (nem áthúzva) azok az állomások, amelyekkel a szabályzat szerint nem forgalmazhat (ARRL DX Olaszországból: aki nem W/VE). Láthatók maradnak, foglalt frekvenciának számítanak a CQ-hoz keresett szabad helyeknél, és a Ctrl+Fel/Le átugorja őket; az állapot minden változáskor újraszámolódik a napló alapján, sávonként és üzemmódonként;
 - **a spot megjegyzése számít**: a program kiolvassa belőle a megnyitott versenyhez szükséges csereértékeket, és ezek alapján dönti el, szorzó-e a spot. Felismeri az IOTA-hivatkozásokat («IOTA EU-123», «EU123», «EU-123 Isle of X»), a lokátorokat («JN61FW»; két lokátor esetén «IO91<ES>JN70» alakban a második számít, a spotolt állomásé), a CQ-zónákat («Z14», «zone 14», «CQZ 14») és az ITU-zónákat («ITU 28»), a verseny listáinak kódjait (megyék, USA-államok, VE-tartományok, szekciók…), ha a megjegyzésben csak egy van, vagy ott áll a kulcsszó («PROV NA», «STATE IN», «DOK P03»). A kódokra hasonlító gyakori szavak (IN, OR, ME, NA, TO…) csak a kulcsszó után számítanak. Amit egy spot közölt, az ismert marad az állomásra akkor is, ha később megjegyzés nélküli spot érkezik (pl. az RBN-ről); ha a megjegyzés semmit sem mond, a napló, a call history, az ország (IOTA) és az ismert lokátorok érvényesek;
 - IOTA versenyekben a hívójel mellett ott a kiolvasott hivatkozás; ha a szorzó a spot üzemmódjában már megvan, de ugyanazon a sávon a másik üzemmódban hiányzik, megjelenik a **→SSB** (vagy **→CW**), és a spot érkezésekor alul egy rövid üzenet («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Minden olyan versenyre érvényes, amelynek szorzói üzemmódonként számítanak;
 - a versenyen kívüli sávok spotjai nem kerülnek be; a versenyen kívüli üzemmódok spotjai nem látszanak (az üzemmód a spotban megadott, ennek hiányában a frekvenciából következik);
@@ -1003,7 +1094,7 @@ Az **File › Invia tutto il log a Club Log** (Fájl › A teljes napló elküld
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 a verseny fejlécével és kategóriájával, a bejelentett pontszámmal és a QTC-kkel |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | sávonként egy `NOMINATIVO_banda.edi` fájl (REG1TEST), a választott mappában; az SSB/CW QSO-k üzemmódja a két riportból adódik (2 számjegy = fónia, 3 számjegy = CW): 1 SSB, 2 CW, 3 adás SSB és vétel CW, 4 adás CW és vétel SSB. Vegyes QSO-nál elég a vett riportot kijavítani |
+| EDI (VHF)… | sávonként egy fájl (REG1TEST), soha nem különböző sávok ugyanabban a fájlban: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, a választott mappában; az SSB/CW QSO-k üzemmódja a két riportból adódik (2 számjegy = fónia, 3 számjegy = CW): 1 SSB, 2 CW, 3 adás SSB és vétel CW, 4 adás CW és vétel SSB. Vegyes QSO-nál elég a vett riportot kijavítani |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-címkék, CSV nyomtatáshoz) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (pontszám-összesítő) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-k, pontok és szorzók sávonként, duplák, QTC, ODX, pontszám |
@@ -1096,11 +1187,12 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 | Filtro CW della radio (Hz) (a rádió CW-szűrője, Hz) | 500 | a rádió szűrőjének szélessége: a dekóder ebben keres, a vízesés ezt mutatja |
 | Pitch CW (Hz) (CW-hangmagasság, Hz) | 600 | a rádión beállított vételi CW-hangmagasság |
 | Nominativo dal decodificatore (hívójel a dekóderből) | be | S&P-ben a felismert hívójel magától az üres mezőbe kerül; RUN-ban csak javaslat |
+| Decodifica guidata da MASTER.SCP e call history (MASTER.SCP és call history által vezetett dekódolás) | be | a dekóder és a skimmerek hívójelei (CW és RTTY) összevetve a MASTER.SCP-vel, a call historyval, a naplóval és a band mappel; a bizonytalanok «?»-lel, a vett szöveg soha nincs átírva |
 | Skimmer audio (banda passante del ricevitore) (hang-skimmer, a vevő áteresztősávja) | be | egyszerre dekódolja a rádió szűrőjén belüli összes CW-t, és a band mapbe teszi őket (SKM) |
 | Canali dello skimmer audio (a hang-skimmer csatornái) | 8 | egyszerre dekódolt jelek (1–16) |
 | SNR minimo dello skimmer audio (dB) (a hang-skimmer minimális SNR-je, dB) | 10 | 4–30; alacsonyabb = több gyenge jel, de több hiba |
 
-**Audio** (Hang): **Ingresso (dalla radio)** (Bemenet, a rádióból) és **Uscita (verso la radio)** (Kimenet, a rádió felé), alapértelmezés szerint az alapértelmezett hangkártyák.
+**Audio** (Hang): **Ingresso (dalla radio)** (Bemenet, a rádióból) és **Uscita (verso la radio)** (Kimenet, a rádió felé), alapértelmezés szerint az alapértelmezett hangkártyák. Ezután a **riduzione del rumore in SSB** (zajcsökkentés SSB-ben; RNNoise, alapból ki), az **Uscita per l'ascolto** (Kimenet a hallgatáshoz: **a PC** fejhallgatója vagy hangszórói; a megtisztított hang csak ott hallható, a rádión nem), a **Miscela** (Keverés, 70 %) és a **Riserva audio** (Hangtartalék, 30 ms): 9. fejezet.
 
 **Schermo** (Képernyő): **Disegno software** (Szoftveres rajzolás) fekete ablak, villogás vagy lefagyás esetén régi videóillesztőkkel; a következő indítástól érvényes.
 
@@ -1133,8 +1225,8 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
 | Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
 | Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
-| Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek; Enter: ESM ↔ CT/QARTest stílus; **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése); Hangüzenetmappa megnyitása (`voce`) |
-| Aiuto (Súgó) | Kézikönyv (Shift+F1), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések keresése, Automatikus ellenőrzés be/ki; diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
+| Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek (gombbal a `voce` mappához); **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése) |
+| Aiuto (Súgó) | Kézikönyv (Shift+F1), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések (Ellenőrzés most, Telepítés most, automatikus ellenőrzés, telepítés bezáráskor, tesztverziók); diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
 
 ## 16. Gyorsbillentyűk
 
@@ -1157,6 +1249,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Ctrl+A | megjeleníti vagy elrejti a sávtérképet / clustert |
 | Ctrl+O | aktív órák és szünetek (5. fejezet) |
 | Ctrl+B / Ctrl+Shift+B | az állomás felé forgat / megállítja a forgatót |
+| Ctrl+Shift+N | zajcsökkentés SSB-ben (RNNoise) be / ki; csak a PC-hez csatlakoztatott fejhallgatón hallható (9. fejezet) |
 | Alt+F3 | spot a clusterbe a mezőben lévő hívójelről (vagy az utolsó QSO-ról) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: a saját hívójel az aktuális frekvencián (ellenőrizze, hogy a szabályzat megengedi-e) |
 | Alt+T | parancs a clusternek |
@@ -1169,6 +1262,8 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | visszavonja a napló utolsó módosítását |
 | Ctrl+Z | QTC-mód (csak QTC-s versenyekben) |
+| Alt+Q | a WAE QTC-ablaka: vétel, vagy a sorozat küldése Európán kívülről |
+| Shift+Alt+Q | «QTC?» kérése CW-ben vagy RTTY-ben |
 | Ctrl+K, Alt+K | CW-ben a CW-billentyűzet; RTTY-ben a szabad szöveg mezője |
 | Ctrl+↑ / Ctrl+↓ | előző / következő nem dupla spot (S&P-re vált) |
 | PgUp / PgDn | CW-sebesség ±2 WPM |
@@ -1271,6 +1366,7 @@ A YA-CONTEST szabad szoftver: GNU General Public License v3.0 vagy újabb (`LICE
 | Hálózati Icom | átültetés a wfview-ból (GPL-3), amely maga a kappanhangon alapul (HA2NON, ES1AKOS, W6EL) |
 | Italab | az IC8TEM-féle PC Controller 1K-ból |
 | Hang | miniaudio |
+| Zajcsökkentés SSB-ben | RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org és Mozilla (BSD-3-Clause, `RNNOISE-BSD.txt` fájl) |
 | Országok | AD1C cty.dat-ja (country-files.com) |
 | CQ- és ITU-zónák | HB9HIL/hamradio-zones-geojson (MIT) |
 | Felület | Avalonia (MIT); Inter és Roboto Mono betűtípus (SIL Open Font License) |

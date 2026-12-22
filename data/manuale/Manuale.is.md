@@ -88,7 +88,26 @@ Stillingar, dagbækur og gagnagrunnar eru ekki í forritsmöppunni heldur í pr�
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** sækir `cty.dat` frá country-files.com (AD1C) og `MASTER.SCP` frá supercheckpartial.com. Skrárnar fara í prófílinn; forritið les þær strax aftur og opnar keppnina á ný, svo að lönd og stig eru endurreiknuð. Skilaboð í stikunni neðst segja hvað var uppfært.
 
-**Uppfærslur forritsins.** Við hverja ræsingu (eftir 15 sekúndur) og síðan á 6 klukkustunda fresti athugar YA-CONTEST á GitHub hvort til sé nýrri útgáfa (líka prufuútgáfur). Ef svo er býður gluggi hana fram: í Windows sækir **Scarica e installa** (Sækja og setja upp) rétta uppsetningarforritið (64 bita eða Windows 7 32 bita) og ræsir það, forritið lokast og dagbækur og stillingar haldast; í öðrum kerfum opnast síða útgáfunnar. **Salta questa versione** (Sleppa þessari útgáfu) býður hana ekki lengur fram við ræsingu. **Aiuto › Controlla aggiornamenti del programma** (Hjálp › Leita að uppfærslum forritsins) gerir athugunina handvirkt; **Aiuto › Controllo automatico degli aggiornamenti** (Hjálp › Sjálfvirk leit að uppfærslum) kveikir eða slekkur á henni.
+**Uppfærslur forritsins.** Við hverja ræsingu (eftir 15 sekúndur) og síðan á 6 klukkustunda fresti athugar YA-CONTEST á GitHub hvort til sé nýrri útgáfa. Sjálfgefið sér það um allt sjálft og **aldrei á meðan keppni stendur**: það sækir nýju útgáfuna í bakgrunni, athugar að skráin sé eins og sú sem var birt (SHA-256 sem GitHub gefur upp), lætur vita með texta neðst og setur hana upp **þegar þú lokar forritinu**; næst opnast það þegar uppfært. Dagbókin, stillingarnar og ferðaprófíllinn haldast. Hvernig uppfært er fer eftir því hvernig þú settir það upp:
+
+| Uppsetning | Hvernig uppfært er |
+|---|---|
+| Windows með uppsetningarforriti | Við lokun keyrir nýja uppsetningarforritið hljóðlaust (ef þú settir upp fyrir alla notendur biður Windows um stjórnandaheimild). |
+| Linux með .deb-pakka | Með apt, eins og restin af kerfinu: pakkinn bætir sjálfur við undirrituðu safni YA-CONTEST, svo uppfærslan kemur með **Hugbúnaðaruppfærslum** eða með `sudo apt update && sudo apt upgrade`; ef kerfið er með sjálfvirkar uppfærslur (unattended-upgrades) setst hún líka upp sjálf. Forritið lætur hér aðeins vita. |
+| Ferðamappa (zip fyrir Windows, tar.gz fyrir Linux, zip fyrir macOS) | Við lokun er nýi pakkinn afritaður yfir möppuna: þínar eigin skrár (prófíll, portable.txt) eru ekki snertar. Mappan þarf að vera skrifanleg; ef hún er það ekki opnast síða útgáfunnar. |
+
+**Aiuto › Aggiornamenti del programma** (Hjálp › Uppfærslur forritsins) hefur: **Controlla adesso** (Athuga núna); **Installa ora l'aggiornamento scaricato (e riapri)** (Setja upp sótta uppfærslu núna (og opna aftur)); **Controllo automatico all'avvio e ogni 6 ore** (Sjálfvirk athugun við ræsingu og á 6 klst. fresti) já/nei; **Scarica da solo e installa alla chiusura** (Sækja sjálfkrafa og setja upp við lokun) já/nei (með «nei» opnast gluggi sem spyr: **Installa ora e riapri** (Setja upp núna og opna aftur), **Alla chiusura** (Við lokun), **Più tardi** (Seinna), **Salta questa versione** (Sleppa þessari útgáfu)); **Anche le versioni di prova** (Líka prufuútgáfur) já/nei (með «nei» koma aðeins opinberar útgáfur).
+
+Uppsetning á Linux með apt (aðeins einu sinni; eftir það koma uppfærslurnar sjálfar):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Eða sæktu `ya-contest_<versione>_amd64.deb` af síðu útgáfunnar og settu hann upp með `sudo apt install ./ya-contest_<versione>_amd64.deb`: safninu er bætt við sjálfkrafa. Skipanirnar eru `ya-contest` og `ya-contest-vhf`, og færslurnar tvær eru í forritavalmyndinni (Radíóamatörar). Til að fjarlægja allt: `sudo apt purge ya-contest`.
 
 **Meðfylgjandi gagnagrunnar.** Pakkinn inniheldur þegar `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokatorar) og `vhfdb_eme_ghz.txt` (EME og GHz), í möppu forritsins `data/db`: check partial, N+1 og lokatorarnir virka strax. Skrá með sama nafni í möppu sniðsins `dati` kemur í stað þeirrar sem fylgir. Við fyrstu ræsingu, og síðan á 7 daga fresti, sækir forritið sjálft uppfærð `cty.dat` og `MASTER.SCP` (hljóðlega; aðeins ef eitthvað nýtt er birtast skilaboð). VHF-lokatorar IARU-róbótsins eru ekki sóttir sjálfkrafa, því vefurinn leyfir það ekki forritum: meðfylgjandi afritið helst þar til þú setur nýtt í möppuna `dati`. Ef check partial finnur engan gagnagrunn birtist í spjaldinu viðvörun með úrræðinu.
 
@@ -131,7 +150,7 @@ Ofan frá og niður:
 
 ### Stöðustika
 
-Vinstra megin: `QSO`, `Punti` (stig), `Molt.` (margfaldarar), `QTC`, `ODX` (VHF), `Rate` yfir síðustu 10 QSO; síðan heildarstigin með stóru letri og staða magnarans. Hægra megin: texti síðustu sendingar (`TX: …` eða `▶ F1 …` í tali) og skilaboð forritsins, sem hverfa eftir 8 sekúndur.
+Vinstra megin: `QSO`, `Punti` (stig), `Molt.` (margfaldarar), `QTC`, `ODX` (VHF), `Rate` yfir síðustu 10 QSO; síðan heildarstigin með stóru letri, staða magnarans og, ef kveikt er á henni, suðdeyfingin `NR 1,2 %` (notað CPU; smellur = kveikja/slökkva). Hægra megin: texti síðustu sendingar (`TX: …` eða `▶ F1 …` í tali) og skilaboð forritsins, sem hverfa eftir 8 sekúndur.
 
 ### Sjálfvirk uppröðun
 
@@ -203,7 +222,7 @@ Letur viðmótsins gildir að fullu frá næstu ræsingu; stærð og jafnbreitt 
 
 **Check partial.** Fjórir hópar: kallmerki úr MASTER.SCP/Master.dta sem innihalda það sem þú skrifar (það eins í lit), **N+1** (kallmerki sem munar einu tákni á, raðað eftir dæmigerðri villu sendingarháttarins), **Nel log** (Í dagbók: síðustu QSO með svipuðum kallmerkjum; þau á núverandi tíðnisviði í gráu), **Call history / locatore** (Call history / lokator). Smellur á kallmerki: það fer í kallmerkjareitinn.
 
-**Margfaldarar eftir tíðnisviði og sendingarhætti** (**Visualizza › Moltiplicatori per banda e per modo…** (Skoða › Margfaldarar eftir tíðnisviði og sendingarhætti…) eða **Ctrl+M**): gluggi með töflu fyrir hverja tegund margfaldara (land, svæði, IOTA, hérað…); fyrir hvert unnið gildi hak í dálkum tíðnisviða og sendingarhátta (CW, SSB, DIG) þar sem þú hefur þegar unnið það, og neðst samtölurnar. Hann uppfærist sjálfur við hvert QSO; reiturinn **Cerca** (Leita) síar (t.d. DL, 14, EU-031). Undir hverri töflu er samantekt: hve marga þú hefur unnið af hve mörgum mögulegum og listi yfir þá sem vantar, þegar mengið er þekkt (héruð, fylki Bandaríkjanna, deildir og aðrir listar keppninnar; CQ-svæði 1–40 og ITU-svæði 1–90); í IOTA, með opinbera listann hlaðinn, fjöldinn eftir heimsálfum (EU, AF, AS, NA, OC, SA, AN). Á kortinu sýnir valið **Isole IOTA** (IOTA-eyjar) unnu hópana í appelsínugulu ofan á öllum hópum listans.
+**Margfaldarar eftir tíðnisviði og sendingarhætti** (**Visualizza › Moltiplicatori per banda e per modo…** (Skoða › Margfaldarar eftir tíðnisviði og sendingarhætti…) eða **Ctrl+M**): gluggi með töflu fyrir hverja tegund margfaldara (land, svæði, IOTA, hérað…); fyrir hvert unnið gildi hak í dálkum tíðnisviða og sendingarhátta (CW, SSB, DIG) þar sem þú hefur þegar unnið það, og neðst samtölurnar. Hann uppfærist sjálfur við hvert QSO; reiturinn **Cerca** (Leita) síar (t.d. DL, 14, EU-031). Undir hverri töflu er samantekt: hve marga þú hefur unnið af hve mörgum mögulegum og listi yfir þá sem vantar, þegar mengið er þekkt (héruð, fylki Bandaríkjanna, deildir og aðrir listar keppninnar; CQ-svæði 1–40 og ITU-svæði 1–90); í IOTA, með opinbera listann hlaðinn, fjöldinn eftir heimsálfum (EU, AF, AS, NA, OC, SA, AN). Fyrir margfaldara sem teljast eftir tíðnisviði (til dæmis powiat í SP DX RTTY, 380 skammstafanir) er líka lína fyrir hvert tíðnisvið, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 unnir af 380, 368 vantar): smellur opnar hana með lista yfir þá sem vantar á því tíðnisviði. Á kortinu sýnir valið **Isole IOTA** (IOTA-eyjar) unnu hópana í appelsínugulu ofan á öllum hópum listans.
 
 **Þróun hraðans** (**Visualizza › Andamento del rate…** (Skoða › Þróun hraðans…) eða **Ctrl+R**): gluggi sem uppfærist sjálfur eftir hvert QSO (og á 30 sekúndna fresti, því hraði síðustu mínútna breytist líka án nýrra QSO). Tvítekningar teljast ekki.
 
@@ -228,7 +247,7 @@ Letur viðmótsins gildir að fullu frá næstu ræsingu; stærð og jafnbreitt 
 
 ### Ný keppni
 
-**File › Nuovo contest…** (Skrá › Ný keppni…) opnar lista keppna. Í reitinn **Cerca** (Leita) skrifar þú hluta af heitinu eða Cabrillo-kóðanum. Hver lína sýnir heiti, Cabrillo-kóða, sendingarhætti, tímabil og útgáfu reglnanna. Til hægri velur þú umfang (**Tutti** (Allt), **HF**, **VHF / UHF / SHF**) og sýn: **listi** (tvær línur á keppni, sjálfgefið) eða **tafla** (ein lína á keppni með dálkunum Keppni, Cabrillo, Sendingarhættir, Tíðnisvið, Hvenær; smellur á dálkheiti raðar, annar smellur snýr röðinni við; allur textinn birtist þegar músin er yfir). Valin sýn helst. **Apri** (Opna) eða tvísmellur: keppnin opnast með nýrri dagbók, `CODICE_AAAAMMGG_HHMM.yalog` í dagbókarmöppunni.
+**File › Nuovo contest…** (Skrá › Ný keppni…) opnar lista keppna. Í reitinn **Cerca** (Leita) skrifar þú hluta af heitinu eða Cabrillo-kóðanum. Hver lína sýnir heiti, Cabrillo-kóða, sendingarhætti, tímabil og útgáfu reglnanna. Til hægri velur þú umfang (**Tutti** (Allt), **HF**, **VHF / UHF / SHF**) og sýn: **listi** (tvær línur á keppni, sjálfgefið) eða **tafla** (ein lína á keppni með dálkunum Keppni, Cabrillo, Sendingarhættir, Tíðnisvið, Hvenær; smellur á dálkheiti raðar, annar smellur snýr röðinni við; allur textinn birtist þegar músin er yfir). Valin sýn helst. Keppnir sem eru fráteknar fyrir stöðvar í öðru landi, eða þar sem ekki fást stig frá þínu landi, sjást **gráar** með ástæðunni við hlið heitisins (t.d. «in classifica solo stazioni in Germania» (í röðuninni aðeins stöðvar í Þýskalandi), «da fuori W/VE non si fanno punti» (utan W/VE fást engin stig)); landið kemur úr kallmerkinu í **Stazione** (Stöð). Þær eru áfram veljanlegar. **Apri** (Opna) eða tvísmellur: keppnin opnast með nýrri dagbók, `CODICE_AAAAMMGG_HHMM.yalog` í dagbókarmöppunni.
 
 Við ræsingu opnar forritið aftur síðustu keppni og síðustu dagbók. Ef keppni er opnuð án tilgreindrar dagbókar er skráin `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Við ræsingu opnar forritið aftur síðustu keppni og síðustu dagbók. Ef ke
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Tími) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (aðeins ef reglurnar gera ráð fyrir þeim) |
 
-Flokkurinn er einnig notaður með mörgum stjórnendum til að velja sendireglurnar (kafli 12). Í IOTA helst orðið DXPEDITION ef það hefur þegar verið vistað.
+Flokkurinn er einnig notaður með mörgum stjórnendum til að velja sendireglurnar (kafli 12). Með yfirflokknum **CLASSIC** (CQ WW og CQ WPX) reiknar forritið sjálft líka Classic-stigin, við hlið venjulegu stiganna (kafli 5, *Ore di attività e pause* (Virkir tímar og hlé)); án orðsins CLASSIC í flokknum reiknar það þau ekki. Cabrillo-skráin ber flokkinn sem þú valdir. Í IOTA helst orðið DXPEDITION ef það hefur þegar verið vistað.
 
 ## 5. Að skrá QSO
 
@@ -283,7 +302,7 @@ Skiptareitirnir breytast eftir keppninni og, ef reglurnar gera ráð fyrir því
 
 ### Enter: ESM eða CT/QARTest-stíll
 
-Valmyndaratriðið **Impostazioni › Invio: … — cambia** (Stillingar › Enter: … — breyta) skiptir á milli þeirra tveggja. Sjálfgefið er ESM.
+Valið er í **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Stillingar › Stöð, keyer og hljóð… › Enter-lykill). Sjálfgefið er ESM.
 
 **ESM (eins og í N1MM)**, í RUN:
 
@@ -321,18 +340,21 @@ Hnappurinn **Ins** sendir «kallmerki hans + skiptiupplýsingar» einnig í ESM-
 | Zona ITU (ITU-svæði) | 1–90 |
 | Reitur með lista | gildið er á listanum yfir leyfileg gildi (héruð, ríki, deildir…) |
 
+Í UBA-keppnum (UBA DX, PSK63, Spring, ON Contest) stöðvar **UBA-deild sem er ekki á listanum** ekki skráningu: QSO-ið er skráð eins og það er skrifað og undir reitunum birtist «⚠ sezione … non in elenco — accettata come scritta» (deild … ekki á lista — samþykkt eins og skrifuð); QSO-ið fer líka á lista yfir QSO til yfirferðar (File › Verifica del regolamento (Skrá › Reglnaathugun)). «XXX» (utanfélagsmenn) er á listanum: engin viðvörun, en í UBA DX gildir það ekki sem margfaldari. Sérstök belgísk kallmerki (OR, OS, OQ, OP0…) teljast sem sérstakt forskeyti, reiknað eins og í WPX (OR50UBA → OR50, OS0S → OS0).
+
 Ef reitur er ekki í lagi er QSO-ið ekki skráð: skilaboðin segja hvað er að og fókusinn fer á reitinn. **Ctrl+Enter** skráir samt.
 
 Síðan koma **mjúku viðvaranirnar**, um villurnar sem oftast finnast við yfirferð dagbóka:
 
 - kallmerkið finnst ekki í gagnagrunnunum en svipuð eru til («forse …», kannski …);
-- lokator annar en sá sem þekktur er fyrir það kallmerki;
-- raðnúmer miklu hærra en þau sem bárust síðustu tvær klukkustundir (minnst 10 QSO þarf);
-- á VHF: fjarlægð yfir 1500 km.
+- lokator annar en sá sem þekktur er fyrir það kallmerki (utan VHF-keppna; á VHF sjá hér að neðan);
+- raðnúmer miklu hærra en þau sem bárust síðustu tvær klukkustundir (minnst 10 QSO þarf).
 
 - IOTA: tilvísun sem er ekki til í listanum, tilheyrir öðru DXCC-landi en kallmerkið, eða er önnur en sú sem er þekkt fyrir það kallmerki (úr dagbókinni, call history, klasa-spoti eða landinu).
 
 Við fyrsta Enter birtist viðvörunin (í gulu, með «Invio di nuovo per registrare», Enter aftur til að skrá); við annað Enter er QSO-ið skráð.
+
+**VHF-keppnir: lokator til staðfestingar.** Í keppnum með skiptum á lokator (frá 50 MHz og upp), ef móttekni lokatorinn passar ekki við þann úr fyrra QSO við sömu stöð í þessari dagbók, úr call history eða úr gagnagrunnunum (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), birtist stutt spurning áður en skráð er, til dæmis «JN61FW atteso (call history): registro JN61FX?» (JN61FW vænst (call history): skrá JN61FX?). **Enter** = Já, QSO-ið er skráð með skrifaða lokatornum; **Esc** = Nei, aftur í lokatorreitinn til að leiðrétta. Ef stöðin er þekkt í fleiri reitum og skrifaði lokatorinn er einn þeirra er ekki spurt. Óvenjulegar fjarlægðir eru ekki tilkynntar í umferð, aðeins í reglnaathuguninni.
 
 ### IOTA: hópur og margfaldari í hinum sendingarhættinum
 
@@ -355,7 +377,9 @@ Skrifaðu og ýttu á Enter:
 
 ### Tvítekningar, margfaldarar og stig
 
-Stigin eru endurreiknuð sjálfkrafa við hvert QSO, hverja breytingu eða eyðingu. Tvítekningar haldast í dagbókinni með «(dupe)» og gilda núll. Sent raðnúmer er hæsta þegar senda númerið + 1, svo það endurtekur sig ekki eftir eyðingu; í VHF-keppnum með fjarlægðum er raðnúmerið eftir tíðnisviðum.
+Stigin eru endurreiknuð sjálfkrafa við hvert QSO, hverja breytingu eða eyðingu. Tvítekningar haldast í dagbókinni með «(dupe)» og gilda núll.
+
+**/MM-stöðvar í CQ WW (CW, SSB og RTTY).** Sjóstöðvar á ferð hafa ekkert land: þær gilda aðeins sem svæðismargfaldari, aldrei sem land, án viðvarana. Svæðið er það sem þú tekur á móti (svæði heimakallmerkisins er ekki lagt til og ekki borið saman við cty.dat); stigin reiknast út frá heimsálfu þess svæðis (I2XYZ/MM á svæði 15 gefur Ítala 1 stig, ekki núll eins og sama land). Svæði sem liggja á tveimur heimsálfum (20, 28, 40) og /MM án svæðis teljast önnur heimsálfa. Í WPX breytir /MM ekki forskeytinu. Sent raðnúmer er hæsta þegar senda númerið + 1, svo það endurtekur sig ekki eftir eyðingu. Hvort það er eitt eða byrjar á 001 á hverju tíðnisviði ræðst af reglum keppninnar (IARU R1 VHF/UHF/µW og nær allar VHF-keppnir með km: eftir tíðnisviði; Field Day di Ferragosto: eitt): valið sést í **Impostazioni › Dati e categoria di questo contest** (Stillingar › Gögn og flokkur þessarar keppni), línunni «Progressivo» (Raðnúmer).
 
 ### Að leiðrétta dagbókina
 
@@ -391,13 +415,32 @@ Margar reglur takmarka virka tíma einmenningsstöðvar: CQ WPX 36 klst. af 48, 
 - lista yfir kafla án QSO, hverjir gilda sem hlé og hverjir ekki;
 - ráðin: hvenær tímarnir klárast ef þú vinnur án þess að stoppa, hve mörg hlé eru eftir, tímar sólarhringsins með fæst QSO hingað til (bestir til að stoppa).
 
-**Hvernig þeir eru taldir.** Eins og dagbókaryfirferðin gerir er hver mínúta með a.m.k. einu QSO (eða QTC í WAE) virkni; röð mínútna án QSO er aðeins gilt hlé ef hún nær lágmarkslengd, annars telst hún virkni. Láttu því líða einni mínútu meira en lágmarkið milli tveggja QSO: fyrir 60 mínútna hlé, eftir QSO kl. 12:00 það næsta kl. 13:01 eða síðar (12:00 → 13:00 skilur aðeins eftir 59 lausar mínútur). Tíminn fyrir fyrsta QSO og eftir það síðasta er hlé; í Stew Perry teljast líka þær mínútur sem virkni ef bilið er styttra en 30 mínútur. Í ARRL RTTY Roundup gilda aðeins tvö lengstu hléin. Ef þú ferð yfir mörkin segir forritið frá hvaða tíma og hve mörg QSO eiga á hættu að teljast ekki (margar reglur telja aðeins fyrstu tímana).
+**Hvernig þeir eru taldir.** Eins og dagbókaryfirferðin gerir er hver mínúta með a.m.k. einu QSO (eða QTC í WAE) virkni; röð mínútna án QSO er aðeins gilt hlé ef hún nær lágmarkslengd, annars telst hún virkni. Láttu því líða einni mínútu meira en lágmarkið milli tveggja QSO: fyrir 60 mínútna hlé, eftir QSO kl. 12:00 það næsta kl. 13:01 eða síðar (12:00 → 13:00 skilur aðeins eftir 59 lausar mínútur). Tíminn fyrir fyrsta QSO og eftir það síðasta er hlé; í Stew Perry teljast líka þær mínútur sem virkni ef bilið er styttra en 30 mínútur. Í ARRL RTTY Roundup gilda aðeins tvö lengstu hléin. Ef þú ferð yfir mörkin segir forritið frá hvaða tíma og hve mörg QSO eiga á hættu að teljast ekki (margar reglur telja aðeins fyrstu tímana). Þetta er aðeins viðvörun: þú getur haldið áfram að skrá og aukaleg QSO haldast í dagbókinni og í stigunum (líka í Sweepstakes, 24 klst. af 30): dagbókaryfirferðin ákveður.
+
+**Classic-stig.** Ef yfirflokkurinn CLASSIC er í flokknum (CQ WW, CQ WPX) birtist undir stigunum «Classic (prime 24 h di attività)» (Classic (fyrstu 24 virkir tímar)) með stigum aðeins fyrstu 24 virku tímanna, taldra eins og að ofan með hléum sem eru minnst 60 mínútur: reglurnar segja að ef dagbókin hefur fleiri teljist aðeins fyrstu 24. Ef þú hefur farið yfir þá segir línan frá hvaða tíma QSO teljast ekki fyrir Classic; venjulegu stigin eru áfram fyrir alla dagbókina. Sama lína er í samantektinni og í reglnaathuguninni.
 
 **Tilkynnt hlé.** «Inizio pausa» (Upphaf hlés) og «Fine pausa» (Lok hlés) merkja hléið sem þú ert að taka; «Aggiungi pausa…» (Bæta við hléi…) skráir eitt handvirkt (`gg/mm hh:mm - gg/mm hh:mm`, líka bara `hh:mm - hh:mm`, með athugasemd á eftir semíkommunni). Forritið segir hvort það er gilt, of stutt eða hvort QSO er inni í því. Alltaf gilda mínúturnar án QSO í dagbókinni: að tilkynna hléið er til að fylgjast með því. Upphaf keppninnar er fundið úr reglunum og fyrsta QSO; með «Cambia inizio…» (Breyta upphafi…) velur þú það sjálf(ur).
 
 Þegar 30 og 10 mínútur af virkni eru eftir, og þegar þær klárast, birtist viðvörun í neðstu stikunni (slökkt á henni í sama glugga).
 
 **Klukka.** Við ræsingu spyr forritið NTP-þjón um tímann (pool.ntp.org, síðan time.google.com) og varar við ef klukka tölvunnar skeikar meira en 2 sekúndum, og hve miklu: leiðréttu hana í Windows fyrir keppnina, því tímar QSO koma frá tölvunni. Tíma tölvunnar er ekki breytt. Slökkt er á athuguninni, eða hún endurtekin strax, í glugganum fyrir virka tíma; ef ekkert net er eða UDP-gátt 123 er lokuð gerist ekkert.
+
+### Reglnaathugun og QSO til yfirferðar
+
+**File › Verifica del regolamento** (Skrá › Reglnaathugun) athugar dagbókina áður en hún er send: flokk, afl sent í skiptunum yfir hámarki flokksins (ARRL DX utan W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Sent afl 1000 W, flokkur LOW (hám. 100 W))), óleyfileg QSO eða utan hluta, virka tíma og hlé, Classic-stig ef þau eru gefin upp, 10 mínútna regluna og skipti á tíðnisviði hjá fjölstöðvum, raðnúmer sem hækka ekki, hvert og hvenær á að senda dagbókina. Fyrir neðan er listi yfir **QSO da rivedere** (QSO til yfirferðar), eitt í línu með ástæðunni:
+
+- kallmerki sem er ekki í MASTER.SCP (fyrir /P, /MM og þess háttar gildir líka heimakallmerkið): «unico, non in MASTER.SCP» (einstakt, ekki í MASTER.SCP) ef þú hefur aðeins unnið það einu sinni, annars hve oft;
+- án hlaðinnar MASTER.SCP, öll einstök kallmerki;
+- CQ- eða ITU-svæði annað en vænst var: úr call history, eða úr cty.dat í löndum með aðeins eitt svæði (fyrir Bandaríkin, Kanada, Rússland í Asíu, Ástralíu, Brasilíu og önnur lönd með fleiri svæði aðeins úr call history). /MM-stöðvar í CQ WW eru ekki bornar saman.
+- VHF-keppnir: fjarlægð yfir líklegu hámarki fyrir tíðnisviðið og sendingarháttinn, «spesso un locatore copiato male» (oft rangt skrifaður lokator). Hámörk í tali og CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 og 9 cm 1000, 6 og 3 cm 900, 24 GHz 600, millimetrabylgjur 400–200; með FT8/FT4 og loftsteinadreifingu (MSK144, JT6M, FSK441) aðeins meira (2 m: 2500 og 2400 km). 6 m (Es, F2) eru ekki athugaðir.
+- ARRL 160 m: ARRL/RAC-deild sem passar ekki við svæði kallmerkisins (t.d. W1ABC sem gefur STX; KH6 = PAC, KL7 = AK, KP4 = PR eða VI, VE3 = ONE/ONN/ONS/GH). Í QSO-inu birtist sama viðvörun undir reitunum («— accettata come scritta» (samþykkt eins og skrifuð)) og QSO-ið er skráð eins og það er: í Bandaríkjunum má starfa utan eigin svæðis, ferðastöðin «W1ABC/5» gildir fyrir svæði 5.
+- gildi samþykkt utan listans (t.d. «sezione QQQ non in elenco» (deild QQQ ekki á lista) í UBA-keppnum, eða powiat í SP DX RTTY sem er ekki á opinbera listanum).
+
+**ARRL 10 m, blönduð skipti.** W/VE og XE (líka KH6 og KL7) senda fylki eða hérað, DX-stöðvar raðnúmer. Ef DX-stöð sendir skammstöfun eða W/VE/XE sendir tölu er QSO-ið skráð eins og það er skrifað, með viðvörun undir reitunum («… — accettato come scritto» (samþykkt eins og skrifað)) sem stöðvar ekki; reglnaathugunin segir hve mörg þau eru. QSO-ið gefur sín stig; tala í stað fylkis gefur ekki margfaldara, en fyrir DX-stöð kemur margfaldarinn samt úr kallmerkinu.
+
+**Tvísmellur** á línu opnar **Modifica QSO** (Breyta QSO); eftir OK uppfærist listinn. Rétt kallmerki haldast eins og þau eru: listinn er til að endurskoða þau, hann fjarlægir ekkert.
+
+Í WAE fylgir listi yfir **QTC da rivedere** (QTC til yfirferðar), ein lína á röð: tími utan keppnistímabilsins; kallmerki í móttekinni línu sem er ekki í MASTER.SCP (ef hlaðin); ófullkomin röð (færri línur en gefnar eru upp í «n/m») eða lína án tíma, kallmerkis eða númers; númering eigin raða sem hoppar, endurtekur sig eða fer aftur á bak, og röð frá sömu stöð móttekin tvisvar; fleiri en 10 QTC við sömu stöð; QSO tilkynnt stöðinni sjálfri; QTC í óleyfilegri átt (EU-EU, eða DX-DX í CW/SSB).
 
 ## 6. Fjölvar F1–F12
 
@@ -436,7 +479,7 @@ Hnapparnir F1–F12 (eða hnapparnir hægra megin við innsláttarlínuna) senda
 | `<` og `>` (aðeins CW) | hraði +2 eða −2 WPM frá þeim stað; í lok skilaboðanna fer hann aftur í fyrri hraða |
 | `{CR}` (aðeins RTTY) | ný lína á þeim stað |
 
-Í CW verður 599 alltaf 5NN; í raðnúmerinu eru núll og níur stytt samkvæmt **Numeri tagliati in CW** (Styttar tölur í CW, kafli 15).
+Í CW verður 599 alltaf 5NN; í raðnúmerinu eru núll og níur stytt samkvæmt **Numeri tagliati in CW** (Styttar tölur í CW, kafli 15). Svæði og aðrir reitir eru alltaf í tölustöfum: í CQ WW er sent «5NN 15», líka þegar raðnúmer QSO-sins er sama tala og svæðið. Í ARRL DX utan W/VE er aflið sent nákvæmlega eins og þú skrifar það í *Potenza (W)* (Afl (W)) í gögnum stöðvarinnar («5NN 100», «5NN 1000»): ekkert sjálfvirkt 1K eða KW og engar styttar tölur; ef þú vilt frekar «KW» eða «1TT» skaltu skrifa þau í fjölvana.
 
 ### Sjálfvirk ný lína í RTTY
 
@@ -509,6 +552,8 @@ Afkóðaði textinn sýnir ekki tíma; með UTC-tímum er hann vistaður í skr�
 **Kallmerki úr afkóðaranum.** Forritið les afkóðaða textann og dregur kallmerkið út jafnvel þegar það kemur «klesst saman», eins og gerist með raunveruleg merki: í «CQCQW3RJ W3R J W3RJ» losar það CQ sem límt er framan á, skeytir saman sundruðu bútunum («W3R J» → W3RJ) og heldur þeirri mynd sem oftast er endurtekin. Kallmerki gildir ef það hefur komið tvisvar eða á eftir CQ, TEST, DE eða QRZ; MASTER.SCP, call history og dagbókin staðfesta það (kallmerki sem gagnagrunnarnir þekkja ekki þarf bæði að vera endurtekið og koma á eftir CQ). Þegar það er greint verður kallmerkið **grænt** í mótteknum texta (smellur á «CQCQW3RJ» setur W3RJ í reitinn), undir reitnum og efst í check partial birtist **«Dal decodificatore: W3RJ (CQ)»** (Úr afkóðaranum) (smellur = í reitinn) og í band map verður til **SKM**-spot á tíðni þess. Í **S&P** fer kallmerkið sjálfkrafa í kallmerkjareitinn ef hann er tómur (reiturinn **Nominativo dal decodificatore** (Kallmerki úr afkóðaranum), sjálfgefið á; aldrei fyrir tvítekningu); í **RUN** er ekki snert við reitnum: einn smellur nægir. Eftir QSY um meira en 150 Hz byrjar það upp á nýtt.
 
 **Hljóðskimmer (hleypisvið viðtækisins).** Þegar reiturinn er á (sjálfgefið) fer sama hljóð stöðvarinnar líka í skimmer sem afkóðar **öll CW-merki innan síunnar samtímis** (frá 200 til 3200 Hz tóni, allt að 8 merki, sterkustu fyrst, jafnvel með aðeins 70 Hz millibili), ekki aðeins það sem er á pitch. Kallmerki sem kalla **CQ eða TEST** (t.d. «CQ IZ0JNY», «TEST IZ0JNY») eða sem endurtaka sig fara í band map sem **SKM**-spot (ljósblár tígull, «SKM nn wpm»), á raunverulegri tíðni: dial + (tónn − pitch), öfugt í CW-R. Til að sjá fleiri borgar sig að nota breiða síu (2,4–3 kHz); á meðan sent er hlustar skimmerinn ekki og við hvert QSY byrjar hann aftur. Stöðulína spjaldsins segir hve margar rásir eru opnar og hve mörg spot hann hefur gefið. Hann ræður vel við hrein merki frá um það bil 5 dB yfir suði í 500 Hz (um það bil 10 dB í eigin 31 Hz rás), jafnvel á 38 WPM; með QRM, sterku QSB eða óreglulegri handsendingu getur hann misst stafi eða lesið þá rangt, þess vegna gildir aðeins það sem endurtekur sig eða kemur á eftir CQ/TEST.
+
+**Afkóðun studd af MASTER.SCP og call history.** Þegar reiturinn er á (sjálfgefið; Impostazioni › Radio, keyer e audio (Stillingar › Stöð, keyer og hljóð), gildir fyrir CW og RTTY) eru kallmerki afkóðarans og skimmeranna borin saman við þau sem búist er við að heyra: MASTER.SCP/Master.dta, call history, kallmerki sem þegar eru í dagbókinni og þau í band map (síðustu tvö vega meira). Samanburðurinn tekur mið af dæmigerðum villum sendingarháttarins: í CW punktar og strik sem víxlast, tapast eða bætast við (E↔T, S↔H, H↔5), stök E eða T fremst eða aftast, stafur sem klofnar eða tveir sem renna saman (W → AT), óþekktur stafur «*»; í RTTY tapað skipti bókstafa/tölustafa (DLQABC → DL1ABC) og rangir bitar kóðans; í báðum orð sem límast saman vegna tapaðs bils («DL1ABCTEST»). Mörg eintök af sama kallmerki með ólíkum villum leggjast saman. Reglurnar: lesið kallmerki sem þegar er á lista **er ekki breytt** nema með miklu sterkari rökum; kallmerki með rétt form sem er ekki á neinum lista (**ný stöð**) helst eins og það er, með **«?»**, og er aðeins leiðrétt ef frambjóðandinn er þegar í dagbókinni eða í band map; texti sem er ekki kallmerki («TDL1ABC», «W*WP») er aðeins leiðréttur ef frambjóðandinn er greinilega líklegastur. **Mótteknum texta er aldrei breytt**: í spjaldinu er afkóðaði textinn áfram; tillagan «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Úr afkóðaranum: DL1ABC (CQ · lesið TDL1ABC)) sýnir lesna textann við hliðina; **óvíst** kallmerki birtist með **«?»** og daufara, og í S&P fer það aðeins sjálfkrafa í reitinn ef það hefur borist eins mörgum sinnum án leiðréttinga (ný stöð), aldrei ef það er óviss leiðrétting; í band map er óvisst SKM-spot skáletrað með «?» og «forse …» (kannski …, líklegasti valkosturinn), leiðrétt spot sýnir «letto …» (lesið …) í athugasemdinni. Í RTTY eru kallmerki sem kölluð eru á eftir CQ/TEST/DE/QRZ eða endurtekin (líka innan { } orða Repeat Match) auðkennd og lögð til eins og í CW, en reiturinn fyllist ekki sjálfkrafa. Í keppnum sem banna gagnagrunna (t.d. WRTC) eru aðeins notuð kallmerki úr dagbókinni. Mælingar á prófunarbekknum (`YaBench calls`, tilbúið hljóð með raunverulegum kallmerkjum úr MASTER.SCP, eitt af hverjum fimm tekið af listanum sem ný stöð): rétt kallmerki í CW úr 52 í 55 % (58 % með band map), í RTTY með DeepRTTY úr 66 í 68 % (73 % með band map; við −12 dB úr 24 í 34 %, 48 % með band map), engu réttu kallmerki breytt í rangt og engin ný stöð skemmd; nánar í tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Hugmynd úr 2Tone (G3YYD). Í keppni eru kallmerki og skiptiupplýsingar endurte
 | Mús á textanum | Áhrif |
 |---|---|
 | smellur á orð | í kallmerkjareitinn |
-| Shift + smellur | í skiptareit |
-| smellur á tölu, á 6 tákna lokator, eða á orð sem er aðeins úr bókstöfunum Q…P | í skiptareit |
+| Shift + smellur | öll skipti línunnar (sjá hér að neðan); ef engin skipti eru í línunni, orðið í skiptareit |
+| smellur á tölu, á 6 tákna lokator, eða á orð sem er aðeins úr bókstöfunum Q…P; þegar kallmerkið er þegar skrifað, líka á skammstöfun án tölustafa (KR, MA) | öll skipti línunnar, eins og Shift + smellur |
 | draga | velur; smellurinn notar valið |
 | hægri smellur á orð | bókstafir ↔ tölustafir (t.d. «TOO» → «599», «QPQ» → «101»); aftur: aftur eins og móttekið |
 
 Orð sem breytt er með hægri smelli birtast í appelsínugulu.
 
+**Skipti allrar línunnar.** Smellur á skiptin fyllir alla reiti í einu og tekur endurtekin gildi aðeins einu sinni: «599 123 123» → 599 og 123; «599 KR KR» → 599 og KR; «599 05 MA 05 MA» → 599, 05 og MA. Kallmerkjum, TU, DE, BK og öðrum þjónustuorðum er sleppt. Ef endurtekningarnar passa ekki saman («599 123 128») fer líklegasta gildið í reitinn (það sem er á listanum, síðan það sem oftast er endurtekið, síðan það sem er næst raðnúmerinu sem þegar barst frá sömu stöð) og undir reitunum birtist **«scambio incerto: Nr 123/128 — controlla»** (óviss skipti: Nr 123/128 — athugaðu), þar til þú breytir reitunum. Gildir í öllum RTTY-keppnum og í öðrum stafrænum sendingarháttum.
+
 **Tapaðir tölustafir (FIGS tapað).** Í RTTY getur tala borist sem bókstafir: tíu bókstafirnir í efstu röðinni (Q W E R T Y U I O P) eru tölustafirnir 1…0. Gildi sem sent er í tölureit (RST, raðnúmer, svæði…) er breytt sjálfkrafa, en aðeins ef niðurstaðan er trúverðug fyrir þann reit (RST 5x9, CQ-svæði 1–40…). Í bókstafareitum og í kallmerkinu breytist ekkert. Gildið fer í fyrsta tóma skiptareitinn (eða með 599/59), og hoppað er yfir RST.
 
 ### QTC í WAE í RTTY
 
-Þegar QTC-hamur er virkur (Ctrl+Z) og spjaldið er stillt á «Ricezione» (Móttaka) fylla línurnar `hhmm NOMINATIVO numero` (hhmm KALLMERKI númer) í móttekna textanum sjálfkrafa QTC-töfluna (kafli 9).
+Þegar QTC-hamur er virkur (Ctrl+Z) og spjaldið er stillt á «Ricezione» (Móttaka) fylla línurnar `hhmm NOMINATIVO numero` (hhmm KALLMERKI númer) í móttekna textanum sjálfkrafa QTC-töfluna (kafli 9). Þegar **QTC-glugginn** er hins vegar opinn (Alt+Q) við móttöku afritar smellur á línu í mótteknum texta hana alla í fyrstu lausu línu gluggans: gilt er `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (tími 3–4 tölustafir, númer 1–4 tölustafir); smellur á `QTC 3/10` fyllir út röðina. Snið línanna verður síðar hægt að laga að sniði annarra forrita.
 
 ## 9. SSB, talskilaboð og QTC
 
@@ -634,13 +681,49 @@ Fyrir hvern hnapp ein lína **SSB F1…F12**:
 | ■ | stöðvar hlustunina |
 | composta (samsett) | á eftir skránni er kallmerkið sagt staf fyrir staf |
 
-**Samsett tal.** Í möppuna `voce` í prófílnum (**Impostazioni › Apri cartella messaggi vocali…**, Stillingar › Opna möppu talskilaboða…) setur þú eina upptöku fyrir hvern bókstaf og tölustaf: `a.wav` … `z.wav`, `0.wav` … `9.wav`, og `stroke.wav` fyrir skástrikið «/». Skilaboð merkt «composta» segja kallmerkið í reitnum með þessum upptökum.
+**Samsett tal.** Í möppuna `voce` í prófílnum (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Stillingar › Fjölvar og talskilaboð… › Samsett tal › Opna möppuna) setur þú eina upptöku fyrir hvern bókstaf og tölustaf: `a.wav` … `z.wav`, `0.wav` … `9.wav`, og `stroke.wav` fyrir skástrikið «/». Skilaboð merkt «composta» segja kallmerkið í reitnum með þessum upptökum.
 
 > ℹ Athugasemd: Á Linux og macOS gera skráarheiti greinarmun á hástöfum og lágstöfum: notaðu lágstafi (`a.wav`).
 
 **TCI.** Með **Audio e PTT via TCI** (Hljóð og PTT um TCI, kafli 10) fara skilaboðin til SunSDR/ExpertSDR-stöðvarinnar um TCI, PTT meðtalið, í stað þess að fara frá hljóðkortinu.
 
 F-hnappurinn sýnir neðst til hægri `▶ Fn merki` á meðan sent er. Ef skrána vantar segir forritið frá því.
+
+### Suðdeyfing við móttöku (RNNoise)
+
+> **MIKILVÆGT — hlustað er úr tölvunni, ekki úr stöðinni.** Hreinsaða hljóðið kemur **aðeins úr heyrnartólum eða hátölurum sem tengd eru tölvunni** (útgangurinn sem valinn er í **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Stillingar › Stöð, keyer og hljóð › Hljóð › Útgangur til hlustunar)). Hátalari og heyrnartólatengi **stöðvarinnar** gefa áfram upprunalega hljóðið, með öllu suðinu: forritið getur ekki breytt því. Lækkaðu í stöðinni (eða færðu heyrnartólin í tölvuna), annars heyrir þú bæði hljóðin saman, hliðruð um nokkra tugi millisekúndna. Í fyrsta sinn sem kveikt er minnir forritið á þetta með viðvörun.
+
+Í SSB, AM og FM getur forritið hreinsað móttökuhljóðið með **RNNoise**, litlu tauganeti sem fjarlægir suð úr tali (Xiph.Org, BSD-leyfi). Þetta er tilraunaeiginleiki, **sjálfgefið slökkt**.
+
+Leiðin er: hljóð stöðvarinnar (sami **Ingresso (dalla radio)** (Inngangur (frá stöðinni)) og afkóðararnir nota, eða nethljóð stöðvarinnar með **Audio dalla rete** (Hljóð af netinu)) → 48 kHz → RNNoise í 10 ms bútum → blöndun við upprunalega hljóðið → **Uscita per l'ascolto** (Útgangur til hlustunar) tölvunnar.
+
+| Reitur (Impostazioni › Radio, keyer e audio › Audio) | Sjálfgefið | Hvað hann gerir |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Suðdeyfing í SSB (tauganet RNNoise)) | slökkt | kveikir á hreinsaðri hlustun í heyrnartólum tölvunnar |
+| Uscita per l'ascolto (cuffie del PC) (Útgangur til hlustunar (heyrnartól tölvunnar)) | sjálfgefinn | hljóðkort eða heyrnartól tölvunnar; **ekki** hljóðkortið sem tengt er stöðinni (það er til sendingar) |
+| Miscela (% di audio ripulito) (Blöndun (% hreinsaðs hljóðs)) | 70 | 100 = aðeins hreinsað hljóð; 70 = 70 % hreinsað og 30 % upprunalegt; 0 = aðeins upprunalegt |
+| Riserva audio (ms) (Hljóðforði (ms)) | 30 | bil milli inngangs og útgangs: hærra = færri göt en meiri töf (með nethljóði stöðvarinnar minnst 60) |
+
+**Ctrl+Shift+N** (eða smellur á `NR` í neðri slánni, eða **Visualizza › Riduzione del rumore in SSB** (Skoða › Suðdeyfing í SSB)) kveikir og slekkur á henni.
+
+**Aðeins í tali.** Í CW, RTTY og stafrænum sendingarháttum fer hljóðið **óbreytt** í gegn: netið heldur að fastir tónar séu suð og fjarlægir þá (í prófunum frá 0 til −50 dB eftir styrk, þ.e. ófyrirsjáanlega). Heyrnartól tölvunnar halda samt áfram að hljóma.
+
+> ℹ Athugasemd: Inngangskortið er líka opið fyrir CW- og RTTY-afkóðarana: Windows og macOS leyfa það alltaf; á Linux þarf PulseAudio eða PipeWire (eða ALSA-tækið «default» með dsnoop), annars getur annað þeirra ekki opnað það og forritið lætur vita.
+
+**Við hverju má búast** (mælingar með tilbúnu tali síuðu 300–2700 Hz og suði á sama bandi):
+
+| Merki/suð | Blöndun 70 % | Blöndun 100 % |
+|---|---|---|
+| 20 dB | suð milli orða −9 dB, tal óbreytt | suð −16 dB, tal óbreytt, nokkrir gallar |
+| 10 dB | suð −10 dB, tal −2 dB, skiljanleiki óbreyttur | suð −26 dB, tal −2 dB, skiljanleiki aðeins minni |
+| 5 dB | suð −10 dB, tal −4 dB | tal −6 dB: hlutar orða tapast |
+| 0 dB | enginn ávinningur | fjarlægir líka talið (−14 dB) |
+
+Í reynd: með **sterkum og miðlungs** merkjum er hlustunin mun þægilegri (suðið milli orða hverfur); með merkjum **á mörkunum** skaltu lækka blöndunina eða slökkva, því netið getur líka fjarlægt veikt tal. Þess vegna er sjálfgefin blöndun 70 %.
+
+**Töf og CPU.** Um 60–70 ms frá inngangi að heyrnartólum (10 ms hljóðkort, 20 ms netið, forðinn, 10 ms útgangur). RNNoise notar um 1–2 % af einum kjarna (0,12 ms fyrir hverjar 10 ms af hljóði á 2,3 GHz Xeon) og minna en 1 MB af minni. Í neðri slánni sýnir `NR 1,2 %` notað CPU; þegar músin er yfir sjást töf, toppur, líkur á tali og göt í hljóðinu (líka í greiningarskránni ef villa kemur upp).
+
+**Af hverju líkanið frá 2018.** Nýjasta líkan RNNoise (2025) fjarlægir SSB-tal þegar bassinn undir 250–300 Hz er skorinn af, eins og hver SSB-sía gerir (−20 dB líka á hreinu tali); líkanið frá 2018 (RNNoise 0.1.1) lætur það óskert. Nánar í `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ F-hnappurinn sýnir neðst til hægri `▶ Fn merki` á meðan sent er. Ef skrá
 | Registra serie (Skrá röð) | skráir QTC og tæmir línurnar |
 
 Áður en skráð er er athugað: kallmerki stöðvarinnar, röðin «númer/línur» með þeim línum sem í raun eru útfylltar, gildir hhmm-tímar (3 tölustafir verða 4 með núlli fremst), að númer sé til staðar, hámark á stöð. QTC teljast með í stigunum og í Cabrillo.
+
+**QTC-gluggi (Alt+Q).** Opnar sérstakan glugga fyrir kallmerkið í reitnum eða, ef hann er tómur, fyrir síðasta QSO. Fyrir Evrópubúa opnast hann í **Ricezione** (Móttaka): röðin hefur þegar fjölda mögulegra lína (t.d. «/10», eða «/3» ef þú hefur þegar tekið á móti 7) og bendillinn er á númeri raðarinnar, sem sendandinn gefur; línur umfram hámarkið 10 QTC á stöð eru óvirkar. Í CW og SSB skrifar þú lesnar línur (Enter á númerinu = næsta lína); í RTTY smellir þú á línur mótteknu textans eða límir þær í reitinn «Riga» (Lína). **Ctrl+Enter** skráir röðina. Utan Evrópu (eða þegar þú velur «Invio» (Senda)) undirbýr glugginn næstu röð úr **biðröð** QSO sem ekki hafa enn verið send áfram: í mesta lagi 10, aldrei QSO stöðvarinnar sjálfrar, innan þeirra QTC sem eftir eru við hana, með raðnúmeri sem fylgir því síðasta senda; **Trasmetti serie** (Senda röð) sendir hana (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merkja sem send) skráir hana og undirbýr þá næstu.
+
+**Áminning.** Eftir QSO við stöð sem getur enn gefið þér QTC birtist «QTC? 3 ancora possibili con W1AW» (QTC? enn 3 möguleg með W1AW); **Shift+Alt+Q** sendir «QTC?» í CW eða RTTY (í tali er spurt munnlega). Þegar kallmerki er skrifað segir línan undir reitunum «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 móttekin, enn 3 möguleg).
+
+**Átt QTC.** CW og SSB: aðeins frá stöðvum utan Evrópu til evrópskra. RTTY: reglur DARC (§12) segja «Only QTC traffic must be performed between different continents», þ.e. milli stöðva í ólíkum heimsálfum; fyrir Evrópubúa er það sama og «aðeins við umheiminn». QTC í rangri átt er tilkynnt, ekki stöðvað.
+
+**Vægi margfaldara.** Í WAE gildir nýtt land ×4 á 80 m, ×3 á 40 m og ×2 á 20, 15 og 10 m: línan undir reitunum og band map sýna það («+4 molt.»). Fyrir Evrópubúa teljast W, VE, VK, ZL, ZS, JA, BY, PY og Rússland í Asíu eftir kallsvæðum: ferðastöðin K1ABC/6 gildir fyrir svæðið á eftir skástrikinu (W6).
 
 ## 10. Stöð, PTT, TUNE, nettengdar stöðvar, magnarar, snúningsmótorar
 
@@ -877,7 +968,7 @@ Spjaldið **Bandmap e cluster** (Bandmap og cluster) sýnir spot á núverandi t
 - **Ctrl+A**: sýnir eða felur bandmap (í stóru uppsetningunni lokast dálkurinn og dagbókin breikkar);
 - í **Impostazioni › Rete…** (Stillingar › Net…), hlutanum **Band map**: **röðin** (tíðnir hækkandi eða lækkandi ofan frá og niður) og **laus svæði**: ef hakað er í reitinn eru þau svæði tíðnisviðsins sem eru minnst 500 Hz (CW, RTTY, stafræn) eða 3,5 kHz (SSB, AM, FM) frá öllum spotum lituð með völdum lit (sjálfgefið gegnsær grænn, #3338B000); bæði gildin eru stillt þar. Þau eru reiknuð eingöngu út frá mótteknum spotum: svæði án spota er ekki endilega laust í loftinu;
 
-- litir eins og í N1MM: í grænu þeir sem gefa minnst tvo ólíka margfaldara, í rauðu þeir sem gefa einn, í ljósbláu ný, í gráu og yfirstrikaðar tvítekningar; staðan er endurreiknuð út frá dagbókinni við hverja breytingu, eftir tíðnisviði og sendingarhætti;
+- litir eins og í N1MM: í grænu þeir sem gefa minnst tvo ólíka margfaldara, í rauðu þeir sem gefa einn, í ljósbláu ný, í gráu og yfirstrikaðar tvítekningar; í daufu gráu (ekki yfirstrikaðar) stöðvar sem reglurnar leyfa þér ekki að hafa samband við (ARRL DX frá Ítalíu: þær sem eru ekki W/VE). Þær haldast sýnilegar, teljast uppteknar tíðnir í lausu bilunum fyrir CQ og Ctrl+Upp/Niður hoppar yfir þær; staðan er endurreiknuð út frá dagbókinni við hverja breytingu, eftir tíðnisviði og sendingarhætti;
 - **athugasemd spotsins skiptir máli**: forritið les úr henni þau skiptagildi sem opna keppnin þarf og notar þau til að segja hvort spotið sé margfaldari. Það þekkir IOTA-tilvísanir («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatora («JN61FW»; með tveimur lokatorum á forminu «IO91<ES>JN70» gildir sá seinni, sá sem spotaða stöðin hefur), CQ-svæði («Z14», «zone 14», «CQZ 14») og ITU-svæði («ITU 28»), kóða úr listum keppninnar (héruð, fylki Bandaríkjanna, VE-fylki, deildir…) þegar aðeins einn er í athugasemdinni eða lykilorðið stendur þar («PROV NA», «STATE IN», «DOK P03»). Algeng orð sem líkjast kóðum (IN, OR, ME, NA, TO…) gilda aðeins á eftir lykilorðinu. Það sem spot sagði er áfram þekkt fyrir stöðina jafnvel þegar seinna spot kemur án athugasemdar (t.d. frá RBN); ef athugasemdin segir ekkert gilda dagbókin, call history, landið (IOTA) og þekktir lokatorar;
 - í IOTA-keppnum stendur lesna tilvísunin við hlið kallmerkisins; ef margfaldarinn hefur þegar verið unninn í sendingarhætti spotsins en vantar í hinum hættinum á sama tíðnisviði birtist **→SSB** (eða **→CW**), og þegar spotið kemur birtast stutt skilaboð neðst («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Þetta gildir um allar keppnir þar sem margfaldararnir telja eftir sendingarhætti;
 - spot á tíðnisviðum utan keppninnar eru ekki tekin með; spot í sendingarháttum utan keppninnar eru ekki sýnd (sendingarhátturinn er sá sem tilgreindur er í spotinu, annars er hann leiddur af tíðninni);
@@ -1003,7 +1094,7 @@ Valmyndin **File › Esporta** (Skrá › Flytja út):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 með haus og flokki keppninnar, uppgefnum stigum og QTC |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | ein skrá `NOMINATIVO_banda.edi` á hvert tíðnisvið (REG1TEST), í möppunni sem þú velur; sendingarháttur hvers QSO í SSB/CW er leiddur af skýrslunum tveimur (2 tölustafir = tal, 3 tölustafir = CW): 1 SSB, 2 CW, 3 sent SSB og móttekið CW, 4 sent CW og móttekið SSB. Fyrir blandað QSO nægir að leiðrétta mótteknu skýrsluna |
+| EDI (VHF)… | ein skrá á hvert tíðnisvið (REG1TEST), aldrei ólík tíðnisvið í sömu skrá: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, í möppunni sem þú velur; sendingarháttur hvers QSO í SSB/CW er leiddur af skýrslunum tveimur (2 tölustafir = tal, 3 tölustafir = CW): 1 SSB, 2 CW, 3 sent SSB og móttekið CW, 4 sent CW og móttekið SSB. Fyrir blandað QSO nægir að leiðrétta mótteknu skýrsluna |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-miðar (CSV til prentunar)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Samantekt stiga…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, stig og margfaldarar eftir tíðnisviðum, tvítekningar, QTC, ODX, heildarstig |
@@ -1096,11 +1187,12 @@ Með OK er keppnin opnuð aftur og stigin endurreiknuð.
 | Filtro CW della radio (Hz) (CW-sía stöðvarinnar) | 500 | breidd síu stöðvarinnar: afkóðarinn leitar þar og fossritið sýnir hana |
 | Pitch CW (Hz) (CW-tónhæð) | 600 | CW-tónn í móttöku, stilltur á stöðinni |
 | Nominativo dal decodificatore (Kallmerki úr afkóðaranum) | á | í S&P fer greinda kallmerkið sjálfkrafa í tóma reitinn; í RUN er því aðeins stungið upp á |
+| Decodifica guidata da MASTER.SCP e call history (Afkóðun studd af MASTER.SCP og call history) | á | kallmerki afkóðarans og skimmeranna (CW og RTTY) borin saman við MASTER.SCP, call history, dagbók og band map; óviss með «?», mótteknum texta aldrei breytt |
 | Skimmer audio (banda passante del ricevitore) (Hljóðskimmer, hleypisvið viðtækisins) | á | afkóðar öll CW-merki innan síu stöðvarinnar samtímis og setur þau í band map (SKM) |
 | Canali dello skimmer audio (Rásir hljóðskimmersins) | 8 | merki afkóðuð samtímis (1–16) |
 | SNR minimo dello skimmer audio (dB) (Lágmarks-SNR hljóðskimmersins, dB) | 10 | 4–30; lægra = fleiri veik merki en fleiri villur |
 
-**Audio** (Hljóð): **Ingresso (dalla radio)** (Inngangur (frá stöðinni)) og **Uscita (verso la radio)** (Útgangur (til stöðvarinnar)), sjálfgefið sjálfgefin hljóðkort kerfisins.
+**Audio** (Hljóð): **Ingresso (dalla radio)** (Inngangur (frá stöðinni)) og **Uscita (verso la radio)** (Útgangur (til stöðvarinnar)), sjálfgefið sjálfgefin hljóðkort kerfisins. Síðan **riduzione del rumore in SSB** (suðdeyfing í SSB; RNNoise, sjálfgefið slökkt), **Uscita per l'ascolto** (Útgangur til hlustunar: heyrnartól eða hátalarar **tölvunnar**; hreinsaða hljóðið heyrist aðeins þar, ekki úr stöðinni), **Miscela** (Blöndun, 70 %) og **Riserva audio** (Hljóðforði, 30 ms): kafli 9.
 
 **Schermo** (Skjár): **Disegno software** (Hugbúnaðarteiknun) við svartan glugga, flökt eða frystingu með gömlum skjáreklum; gildir frá næstu ræsingu.
 
@@ -1133,8 +1225,8 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | File (Skrá) | Ný keppni, Opna dagbók, Opna dagbókarmöppu; **Esporta** (Flytja út: Cabrillo, ADIF, EDI, CSV, QSL-merkimiðar, stigayfirlit); **Importa** (Flytja inn: Cabrillo- eða ADIF-dagbók, N1MM-skilgreining, N1MM-fjölvar); Senda alla dagbókina til Club Log; Undirbúa EDI-dagbækur fyrir sendingu; Athugun reglna; Hætta (Alt+E) |
 | Modifica (Breyta) | Afturkalla síðustu breytingu á dagbókinni (Ctrl+Shift+Z); Breyta völdu eða síðasta QSO (Ctrl+Shift+S); Eyða völdu QSO (Del); Athugasemd við QSO í gangi (Alt+N) |
 | Visualizza (Skoða) | Margfaldarar eftir tíðnisviði og sendingarhætti (Ctrl+M); Virkir tímar og hlé (Ctrl+O); Þróun hraðans (Ctrl+R); Stig (Alt+S); Sýna/fela band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort í VHF-keppnum já/nei; Línur dagbókar (allar, síðustu 5, 10, 15, 20); Uppröðun spjalda; Letur og stærð; **Tema** (Þema: sex þemu NBMODES auk Arancione, Verde og Rosso) |
-| Impostazioni (Stillingar) | Stöð; Gögn og flokkur þessarar keppni; Stöð, keyer og hljóð; Net; Fjölvar og talskilaboð; Enter: ESM ↔ CT/QARTest-stíll; **Banche dati** (Gagnagrunnar: sækja cty.dat og MASTER.SCP, opna möppuna `dati`, IOTA-listi: niðurhalssíða og mappa, hlaða gagnagrunnum aftur); Opna möppu talskilaboða (`voce`) |
-| Aiuto (Hjálp) | Notendahandbók (Shift+F1), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Leita að uppfærslum forritsins, Sjálfvirk athugun já/nei; greiningarskrá; Um forritið og þakkir |
+| Impostazioni (Stillingar) | Stöð; Gögn og flokkur þessarar keppni; Stöð, keyer og hljóð; Net; Fjölvar og talskilaboð (með hnappi fyrir möppuna `voce`); **Banche dati** (Gagnagrunnar: sækja cty.dat og MASTER.SCP, opna möppuna `dati`, IOTA-listi: niðurhalssíða og mappa, hlaða gagnagrunnum aftur) |
+| Aiuto (Hjálp) | Notendahandbók (Shift+F1), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Uppfærslur forritsins (Athuga núna, Setja upp núna, sjálfvirk athugun, uppsetning við lokun, prufuútgáfur); greiningarskrá; Um forritið og þakkir |
 
 ## 16. Flýtilyklar
 
@@ -1157,6 +1249,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Ctrl+A | sýnir eða felur bandmap / cluster |
 | Ctrl+O | virkir tímar og hlé (kafli 5) |
 | Ctrl+B / Ctrl+Shift+B | snýr loftnetinu að stöðinni / stöðvar snúninginn |
+| Ctrl+Shift+N | suðdeyfing í SSB (RNNoise) á / af; heyrist aðeins í heyrnartólum tengdum tölvunni (kafli 9) |
 | Alt+F3 | spot í cluster fyrir kallmerkið í reitnum (eða síðasta QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: eigið kallmerki á núverandi tíðni (athugið hvort reglurnar leyfi það) |
 | Alt+T | skipun til cluster |
@@ -1169,6 +1262,8 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | afturkallar síðustu breytingu á dagbókinni |
 | Ctrl+Z | QTC-hamur (aðeins í keppnum með QTC) |
+| Alt+Q | QTC-gluggi WAE: móttaka, eða sending raðar utan Evrópu |
+| Shift+Alt+Q | biður um «QTC?» í CW eða RTTY |
 | Ctrl+K, Alt+K | í CW CW-lyklaborðið; í RTTY spjaldið fyrir frjálsan texta |
 | Ctrl+↑ / Ctrl+↓ | fyrra / næsta spot sem er ekki tvítekið (skiptir yfir í S&P) |
 | PgUp / PgDn | CW-hraði ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST er frjáls hugbúnaður: GNU General Public License v3.0 eða síðar
 | Icom um net | flutt úr wfview (GPL-3), sem sjálft byggir á kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | úr PC Controller 1K eftir IC8TEM |
 | Hljóð | miniaudio |
+| Suðdeyfing í SSB | RNNoise 0.1.1 eftir Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, skráin `RNNOISE-BSD.txt`) |
 | Lönd | cty.dat eftir AD1C (country-files.com) |
 | CQ- og ITU-svæði | HB9HIL/hamradio-zones-geojson (MIT) |
 | Viðmót | Avalonia (MIT); leturgerðirnar Inter og Roboto Mono (SIL Open Font License) |

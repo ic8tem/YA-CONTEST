@@ -88,7 +88,26 @@ I profilmappen:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laster ned `cty.dat` fra country-files.com (AD1C) og `MASTER.SCP` fra supercheckpartial.com. Filene legges i profilen; programmet leser dem inn igjen med en gang og åpner testen på nytt, slik at land og poeng beregnes på nytt. En melding i linjen nederst forteller hva som er oppdatert.
 
-**Programoppdateringer.** Ved hver oppstart (etter 15 sekunder) og deretter hver 6. time sjekker YA-CONTEST på GitHub om det finnes en nyere versjon (også testversjoner). Hvis det gjør det, tilbyr et vindu den: på Windows laster **Scarica e installa** (Last ned og installer) ned riktig setup (64-bit eller Windows 7 32-bit) og starter den, programmet lukkes, og logger og innstillinger beholdes; på andre systemer åpnes release-siden. **Salta questa versione** (Hopp over denne versjonen) tilbyr den ikke lenger ved oppstart. **Aiuto › Controlla aggiornamenti del programma** (Hjelp › Se etter programoppdateringer) gjør sjekken for hånd; **Aiuto › Controllo automatico degli aggiornamenti** (Hjelp › Automatisk oppdateringssjekk) slår den av eller på.
+**Programoppdateringer.** Ved hver oppstart (etter 15 sekunder) og deretter hver 6. time sjekker YA-CONTEST på GitHub om det finnes en nyere versjon. Som standard gjør det alt selv og **aldri under testen**: det laster ned den nye versjonen i bakgrunnen, kontrollerer at filen er identisk med den publiserte (SHA-256 oppgitt av GitHub), varsler med en tekst nederst og installerer den **når du lukker programmet**; neste gang åpnes det allerede oppdatert. Loggen, innstillingene og den portable profilen beholdes. Hvordan det oppdateres, avhenger av hvordan du installerte det:
+
+| Installasjon | Hvordan det oppdateres |
+|---|---|
+| Windows med setup | Ved lukking starter den nye setupen stille (hvis du installerte for alle brukere, ber Windows om administratortillatelse). |
+| Linux med .deb-pakke | Med apt, som resten av systemet: pakken legger selv til det signerte arkivet til YA-CONTEST, så oppdateringen kommer via **Programvareoppdatering** eller med `sudo apt update && sudo apt upgrade`; hvis systemet har automatiske oppdateringer (unattended-upgrades), installeres den også av seg selv. Programmet varsler bare her. |
+| Portabel mappe (zip for Windows, tar.gz for Linux, zip for macOS) | Ved lukking kopieres den nye pakken over mappen: dine egne filer (profil, portable.txt) røres ikke. Mappen må være skrivbar; hvis ikke åpnes release-siden. |
+
+**Aiuto › Aggiornamenti del programma** (Hjelp › Programoppdateringer) har: **Controlla adesso** (Sjekk nå); **Installa ora l'aggiornamento scaricato (e riapri)** (Installer den nedlastede oppdateringen nå (og åpne igjen)); **Controllo automatico all'avvio e ogni 6 ore** (Automatisk sjekk ved oppstart og hver 6. time) ja/nei; **Scarica da solo e installa alla chiusura** (Last ned selv og installer ved lukking) ja/nei (med «nei» åpnes et vindu som spør: **Installa ora e riapri** (Installer nå og åpne igjen), **Alla chiusura** (Ved lukking), **Più tardi** (Senere), **Salta questa versione** (Hopp over denne versjonen)); **Anche le versioni di prova** (Også testversjoner) ja/nei (med «nei» kommer bare de offisielle versjonene).
+
+Slik installerer du på Linux med apt (bare én gang; deretter kommer oppdateringene av seg selv):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Eller last ned `ya-contest_<versione>_amd64.deb` fra release-siden og installer den med `sudo apt install ./ya-contest_<versione>_amd64.deb`: arkivet legges til av seg selv. Kommandoene er `ya-contest` og `ya-contest-vhf`, og de to oppføringene ligger i programmenyen (Radioamatører). For å fjerne alt: `sudo apt purge ya-contest`.
 
 **Medfølgende databaser.** Pakken inneholder allerede `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokatorer) og `vhfdb_eme_ghz.txt` (EME og GHz) i programmets mappe `data/db`: check partial, N+1 og lokatorene virker med en gang. En fil med samme navn i profilens mappe `dati` erstatter den medfølgende. Ved første oppstart, og deretter hver 7. dag, laster programmet selv ned oppdaterte `cty.dat` og `MASTER.SCP` (i stillhet; bare hvis det er noe nytt, vises en melding). VHF-lokatorene fra IARU-roboten lastes ikke ned automatisk, fordi nettstedet ikke tillater det for programmer: den medfølgende kopien blir værende til du legger en ny i mappen `dati`. Hvis check partial ikke finner noen database, vises en advarsel med løsningen i panelet.
 
@@ -131,7 +150,7 @@ Ovenfra og ned:
 
 ### Statuslinje
 
-Til venstre: `QSO`, `Punti` (poeng), `Molt.` (multiplikatorer), `QTC`, `ODX` (VHF), `Rate` over de siste 10 QSO-ene; deretter poengsummen med store tall og forsterkerens status. Til høyre: teksten fra siste sending (`TX: …` eller `▶ F1 …` i telefoni) og programmets meldinger, som forsvinner etter 8 sekunder.
+Til venstre: `QSO`, `Punti` (poeng), `Molt.` (multiplikatorer), `QTC`, `ODX` (VHF), `Rate` over de siste 10 QSO-ene; deretter poengsummen med store tall, forsterkerens status og, hvis den er på, støyreduksjonen `NR 1,2 %` (brukt CPU; klikk = på/av). Til høyre: teksten fra siste sending (`TX: …` eller `▶ F1 …` i telefoni) og programmets meldinger, som forsvinner etter 8 sekunder.
 
 ### Automatisk oppsett
 
@@ -203,7 +222,7 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 **Check partial.** Fire grupper: kallesignaler fra MASTER.SCP/Master.dta som inneholder det du skriver (det identiske i farge), **N+1** (kallesignaler som skiller seg med ett tegn, sortert etter den typiske feilen for modusen), **Nel log** (I loggen: siste QSO-er med lignende kallesignaler; i grått de på gjeldende bånd), **Call history / locatore** (Call history / lokator). Klikk på et kallesignal: det settes inn i kallesignalfeltet.
 
-**Multiplikatorer per bånd og per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Vis › Multiplikatorer per bånd og per modus…) eller **Ctrl+M**): et vindu med en tabell for hver type multiplikator (land, sone, IOTA, provins…); for hver kjørt verdi en hake i kolonnene for de bånd og moduser (CW, SSB, DIG) der du allerede har kjørt den, og nederst totalene. Det oppdaterer seg selv ved hver QSO; feltet **Cerca** (Søk) filtrerer (f.eks. DL, 14, EU-031). Under hver tabell står en oppsummering: hvor mange du har kjørt av hvor mange mulige, og listen over dem som mangler, når mengden er kjent (provinser, amerikanske delstater, seksjoner og testens andre lister; CQ-soner 1–40 og ITU-soner 1–90); i IOTA, med den offisielle listen lastet inn, antallet per kontinent (EU, AF, AS, NA, OC, SA, AN). På kartet viser valget **Isole IOTA** (IOTA-øyer) de kjørte gruppene i oransje over alle gruppene i listen.
+**Multiplikatorer per bånd og per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Vis › Multiplikatorer per bånd og per modus…) eller **Ctrl+M**): et vindu med en tabell for hver type multiplikator (land, sone, IOTA, provins…); for hver kjørt verdi en hake i kolonnene for de bånd og moduser (CW, SSB, DIG) der du allerede har kjørt den, og nederst totalene. Det oppdaterer seg selv ved hver QSO; feltet **Cerca** (Søk) filtrerer (f.eks. DL, 14, EU-031). Under hver tabell står en oppsummering: hvor mange du har kjørt av hvor mange mulige, og listen over dem som mangler, når mengden er kjent (provinser, amerikanske delstater, seksjoner og testens andre lister; CQ-soner 1–40 og ITU-soner 1–90); i IOTA, med den offisielle listen lastet inn, antallet per kontinent (EU, AF, AS, NA, OC, SA, AN). For multiplikatorer som teller per bånd (for eksempel powiatene i SP DX RTTY, 380 forkortelser) finnes det også en linje per bånd, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 kjørt av 380, 368 mangler): et klikk åpner den med listen over dem som mangler på det båndet. På kartet viser valget **Isole IOTA** (IOTA-øyer) de kjørte gruppene i oransje over alle gruppene i listen.
 
 **Rateforløp** (**Visualizza › Andamento del rate…** (Vis › Rateforløp…) eller **Ctrl+R**): et vindu som oppdaterer seg selv etter hver QSO (og hvert 30. sekund, fordi raten for de siste minuttene endrer seg også uten nye QSO-er). Dubletter teller ikke.
 
@@ -228,7 +247,7 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 ### Ny test
 
-**File › Nuovo contest…** (Fil › Ny test…) åpner listen over tester. Skriv en del av navnet eller Cabrillo-koden i feltet **Cerca** (Søk). Hver linje viser navn, Cabrillo-kode, moduser, periode og reglenes versjon. Til høyre velger du området (**Tutti** (Alle), **HF**, **VHF / UHF / SHF**) og visningen: **liste** (to linjer per test, standard) eller **tabell** (én linje per test med kolonnene Test, Cabrillo, Moduser, Bånd, Når; et klikk på en kolonnetittel sorterer, et nytt klikk snur rekkefølgen; hele teksten vises når du holder musen over). Den valgte visningen beholdes. **Apri** (Åpne) eller dobbeltklikk: testen åpnes med en ny logg, `CODICE_AAAAMMGG_HHMM.yalog` i loggmappen.
+**File › Nuovo contest…** (Fil › Ny test…) åpner listen over tester. Skriv en del av navnet eller Cabrillo-koden i feltet **Cerca** (Søk). Hver linje viser navn, Cabrillo-kode, moduser, periode og reglenes versjon. Til høyre velger du området (**Tutti** (Alle), **HF**, **VHF / UHF / SHF**) og visningen: **liste** (to linjer per test, standard) eller **tabell** (én linje per test med kolonnene Test, Cabrillo, Moduser, Bånd, Når; et klikk på en kolonnetittel sorterer, et nytt klikk snur rekkefølgen; hele teksten vises når du holder musen over). Den valgte visningen beholdes. Tester som er forbeholdt stasjoner i et annet land, eller der du ikke får poeng fra ditt land, vises **i grått** med årsaken ved siden av navnet (f.eks. «in classifica solo stazioni in Germania» (bare stasjoner i Tyskland på resultatlisten), «da fuori W/VE non si fanno punti» (utenfra W/VE får man ingen poeng)); landet kommer fra kallesignalet i **Stazione** (Stasjon). De kan fortsatt velges. **Apri** (Åpne) eller dobbeltklikk: testen åpnes med en ny logg, `CODICE_AAAAMMGG_HHMM.yalog` i loggmappen.
 
 Ved oppstart åpner programmet siste test og siste logg på nytt. Hvis en test åpnes uten angitt logg, blir filen `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Når du åpner en test:
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Tid) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (bare hvis reglene har dem) |
 
-Klassen brukes også ved multi-operatør til å velge sendereglene (kapittel 12). I IOTA beholdes ordet DXPEDITION hvis det allerede er lagret.
+Klassen brukes også ved multi-operatør til å velge sendereglene (kapittel 12). Med overlay **CLASSIC** (CQ WW og CQ WPX) beregner programmet også selv Classic-poengsummen, ved siden av den vanlige (kapittel 5, *Ore di attività e pause* (Aktivitetstimer og pauser)); uten ordet CLASSIC i klassen beregnes den ikke. Cabrillo-filen har klassen du har valgt. I IOTA beholdes ordet DXPEDITION hvis det allerede er lagret.
 
 ## 5. Legge inn QSO-er
 
@@ -283,7 +302,7 @@ Utvekslingsfeltene endres etter testen og, hvis reglene sier det, etter kallesig
 
 ### Enter: ESM eller CT/QARTest-stil
 
-Menyvalget **Impostazioni › Invio: … — cambia** (Innstillinger › Enter: … — endre) veksler mellom de to. Standard er ESM.
+Det velges i **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Innstillinger › Radio, keyer og lyd… › Enter-tasten). Standard er ESM.
 
 **ESM (som N1MM)**, i RUN:
 
@@ -321,18 +340,21 @@ Før logging kontrollerer programmet feltene:
 | Zona ITU (ITU-sone) | 1–90 |
 | Felt med liste | verdien finnes i listen over tillatte verdier (provinser, stater, seksjoner…) |
 
+I UBA-testene (UBA DX, PSK63, Spring, ON Contest) blokkerer ikke en **UBA-seksjon som ikke står i listen**: QSO-en logges slik den er skrevet, og under feltene vises «⚠ sezione … non in elenco — accettata come scritta» (seksjon … ikke i listen — godtatt som skrevet); QSO-en havner også blant QSO-ene som bør kontrolleres (File › Verifica del regolamento (Fil › Regelkontroll)). «XXX» (ikke-medlemmer) står i listen: ingen advarsel, men i UBA DX teller det ikke som multiplikator. Belgiske spesialkallesignaler (OR, OS, OQ, OP0…) teller som eget prefiks, beregnet som i WPX (OR50UBA → OR50, OS0S → OS0).
+
 Hvis et felt ikke er i orden, logges ikke QSO-en: meldingen sier hva som er galt, og fokus går til feltet. **Ctrl+Enter** logger likevel.
 
 Deretter kommer de **myke advarslene**, for feilene som oftest finnes ved loggkontrollen:
 
 - kallesignalet finnes ikke i databasene, men det finnes lignende («forse …», kanskje …);
-- lokatoren avviker fra den kjente for det kallesignalet;
-- løpenummer mye høyere enn dem som er mottatt de siste to timene (krever minst 10 QSO-er);
-- på VHF: avstand over 1500 km.
+- lokatoren avviker fra den kjente for det kallesignalet (utenom VHF-tester; for VHF se nedenfor);
+- løpenummer mye høyere enn dem som er mottatt de siste to timene (krever minst 10 QSO-er).
 
 - IOTA: referanse som ikke finnes i listen, som hører til et annet DXCC-land enn kallesignalet, eller som avviker fra den som er kjent for kallesignalet (fra loggen, call history, en klusterspot eller landet).
 
 Ved første Enter vises advarselen (i gult, med «Invio di nuovo per registrare», Enter igjen for å logge); ved andre Enter logges QSO-en.
+
+**VHF-tester: lokator som må bekreftes.** I tester med utveksling av lokator (fra 50 MHz og opp), hvis den mottatte lokatoren ikke stemmer med den fra forrige QSO med samme stasjon i denne loggen, fra call history eller fra databasene (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), vises et kort spørsmål før logging, for eksempel «JN61FW atteso (call history): registro JN61FX?» (JN61FW ventet (call history): logge JN61FX?). **Enter** = Ja, QSO-en logges med lokatoren som er skrevet; **Esc** = Nei, tilbake til lokatorfeltet for å rette den. Hvis stasjonen er kjent i flere ruter og den skrevne lokatoren er en av dem, spørres det ikke. Uvanlige avstander meldes ikke under trafikken, bare i regelkontrollen.
 
 ### IOTA: gruppe og multiplikator i den andre modusen
 
@@ -355,7 +377,9 @@ Skriv og trykk Enter:
 
 ### Dubletter, multiplikatorer og poengsum
 
-Poengsummen beregnes automatisk på nytt ved hver QSO, endring eller sletting. Dubletter blir stående i loggen med «(dupe)» og teller null. Det sendte løpenummeret er det høyeste allerede sendte + 1, så etter en sletting gjentas det ikke; i VHF-tester med avstander er løpenummeret per bånd.
+Poengsummen beregnes automatisk på nytt ved hver QSO, endring eller sletting. Dubletter blir stående i loggen med «(dupe)» og teller null.
+
+**/MM-stasjoner i CQ WW (CW, SSB og RTTY).** Maritime mobile har ikke noe land: de teller bare som sonemultiplikator, aldri som land, uten advarsler. Sonen er den du mottar (sonen til hjemmekallesignalet foreslås ikke og sammenlignes ikke med cty.dat); poengene telles ut fra kontinentet til den sonen (I2XYZ/MM i sone 15 er verdt 1 poeng for en italiener, ikke null som samme land). Soner som ligger over to kontinenter (20, 28, 40) og en /MM uten sone teller som annet kontinent. I WPX endrer ikke /MM prefikset. Det sendte løpenummeret er det høyeste allerede sendte + 1, så etter en sletting gjentas det ikke. Om det er felles eller starter på 001 på hvert bånd, bestemmer testens regler (IARU R1 VHF/UHF/µW og nesten alle VHF-tester med km: per bånd; Field Day di Ferragosto: felles): valget står i **Impostazioni › Dati e categoria di questo contest** (Innstillinger › Data og klasse for denne testen), linjen «Progressivo» (Løpenummer).
 
 ### Rette loggen
 
@@ -391,13 +415,32 @@ Mange regler begrenser aktivitetstimene for enkeltoperatøren: CQ WPX 36 timer a
 - listen over strekkene uten QSO, med hvilke som gjelder som pause og hvilke som ikke gjør det;
 - rådene: når timene tar slutt hvis du kjører uten stopp, hvor mange pauser som gjenstår, timene på døgnet med færrest QSO-er hittil (de beste til å stoppe).
 
-**Hvordan de telles.** Slik loggsjekkerne gjør, er hvert minutt med minst én QSO (eller en QTC i WAE) aktivitet; en rekke minutter uten QSO er bare en gyldig pause hvis den når minstevarigheten, ellers teller den som aktivitet. La derfor ett minutt mer enn minimum gå mellom to QSO-er: for en pause på 60 minutter, etter en QSO kl. 12:00 den neste kl. 13:01 eller senere (12:00 → 13:00 gir bare 59 ledige minutter). Tiden før første QSO og etter den siste er pause; i Stew Perry teller også disse minuttene som aktivitet hvis hullet er kortere enn 30 minutter. I ARRL RTTY Roundup gjelder bare de to lengste pausene. Hvis du går over grensen, sier programmet fra hvilket klokkeslett og hvor mange QSO-er som risikerer ikke å telle (mange regler teller bare de første timene).
+**Hvordan de telles.** Slik loggsjekkerne gjør, er hvert minutt med minst én QSO (eller en QTC i WAE) aktivitet; en rekke minutter uten QSO er bare en gyldig pause hvis den når minstevarigheten, ellers teller den som aktivitet. La derfor ett minutt mer enn minimum gå mellom to QSO-er: for en pause på 60 minutter, etter en QSO kl. 12:00 den neste kl. 13:01 eller senere (12:00 → 13:00 gir bare 59 ledige minutter). Tiden før første QSO og etter den siste er pause; i Stew Perry teller også disse minuttene som aktivitet hvis hullet er kortere enn 30 minutter. I ARRL RTTY Roundup gjelder bare de to lengste pausene. Hvis du går over grensen, sier programmet fra hvilket klokkeslett og hvor mange QSO-er som risikerer ikke å telle (mange regler teller bare de første timene). Det er bare en advarsel: du kan fortsette å logge, og de ekstra QSO-ene blir stående i loggen og i poengsummen (også i Sweepstakes, 24 timer av 30): loggsjekkeren avgjør.
+
+**Classic-poengsum.** Hvis klassen har overlay CLASSIC (CQ WW, CQ WPX), vises «Classic (prime 24 h di attività)» (Classic (de første 24 timene med aktivitet)) under poengsummen, med poengsummen for bare de første 24 timene med aktivitet, telt som ovenfor med pauser på minst 60 minutter: reglene sier at hvis loggen har flere, teller bare de første 24. Hvis du har gått over, sier linjen fra hvilket klokkeslett QSO-ene ikke teller for Classic; den vanlige poengsummen er fortsatt for hele loggen. Den samme linjen står i sammendraget og i regelkontrollen.
 
 **Oppgitte pauser.** «Inizio pausa» (Start pause) og «Fine pausa» (Slutt pause) markerer pausen du tar nå; «Aggiungi pausa…» (Legg til pause…) legger inn en for hånd (`gg/mm hh:mm - gg/mm hh:mm`, også bare `hh:mm - hh:mm`, med en merknad etter semikolonet). Programmet sier om den er gyldig, for kort, eller om det finnes en QSO inni den. Det er alltid minuttene uten QSO i loggen som teller: å oppgi pausen er for å følge den. Starten på testen utledes fra reglene og første QSO; med «Cambia inizio…» (Endre start…) velger du den selv.
 
 Når det gjenstår 30 og 10 minutter aktivitet, og når de er brukt opp, vises et varsel i linjen nederst (kan slås av i samme vindu).
 
 **Klokke.** Ved oppstart spør programmet en NTP-server om tiden (pool.ntp.org, deretter time.google.com) og varsler hvis PC-klokken går feil med mer enn 2 sekunder, og med hvor mye: den må rettes i Windows før testen, fordi QSO-tidene kommer fra PC-en. PC-tiden endres ikke. Kontrollen slås av, eller kjøres på nytt med en gang, i vinduet for aktivitetstimer; uten nettverk eller med UDP-port 123 stengt skjer ingenting.
+
+### Regelkontroll og QSO-er som bør kontrolleres
+
+**File › Verifica del regolamento** (Fil › Regelkontroll) kontrollerer loggen før innsending: klasse, effekt sendt i utvekslingen over klassens maksimum (ARRL DX utenfra W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Sendt effekt 1000 W, klasse LOW (maks 100 W))), QSO-er som ikke er tillatt eller er utenfor segmentet, aktivitetstimer og pauser, Classic-poengsum hvis oppgitt, 10-minuttersregelen og båndskifter i multi, løpenumre som ikke øker, hvor og når loggen skal sendes. Under står listen over **QSO da rivedere** (QSO-er som bør kontrolleres), én per linje med årsaken:
+
+- kallesignal som ikke står i MASTER.SCP (for /P, /MM og lignende gjelder også hjemmekallesignalet): «unico, non in MASTER.SCP» (unikt, ikke i MASTER.SCP) hvis du har kjørt det bare én gang, ellers hvor mange ganger;
+- uten MASTER.SCP lastet inn, alle unike kallesignaler;
+- CQ- eller ITU-sone som avviker fra den ventede: fra call history, eller fra cty.dat i land med bare én sone (for USA, Canada, asiatisk Russland, Australia, Brasil og de andre landene med flere soner bare fra call history). /MM i CQ WW sammenlignes ikke.
+- VHF-tester: avstand over det sannsynlige maksimum for bånd og modus, «spesso un locatore copiato male» (ofte en feilavskrevet lokator). Maksimum i telefoni og CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 og 9 cm 1000, 6 og 3 cm 900, 24 GHz 600, millimeterbølger 400–200; med FT8/FT4 og meteorscatter (MSK144, JT6M, FSK441) litt mer (2 m: 2500 og 2400 km). 6 m (Es, F2) kontrolleres ikke.
+- ARRL 160 m: ARRL/RAC-seksjon som ikke stemmer med kallesignalets område (f.eks. W1ABC som sender STX; KH6 = PAC, KL7 = AK, KP4 = PR eller VI, VE3 = ONE/ONN/ONS/GH). Under QSO-en vises den samme advarselen under feltene («— accettata come scritta» (godtatt som skrevet)), og QSO-en logges som den er: i USA kan man operere utenfor sitt eget område, portabel «W1ABC/5» gjelder for område 5.
+- verdi godtatt utenfor listen (f.eks. «sezione QQQ non in elenco» (seksjon QQQ ikke i listen) i UBA-testene, eller en powiat i SP DX RTTY som ikke står i den offisielle listen).
+
+**ARRL 10 m, blandet utveksling.** W/VE og XE (også KH6 og KL7) sender delstat eller provins, DX sender løpenummer. Hvis en DX sender en forkortelse eller en W/VE/XE sender et tall, logges QSO-en som skrevet, med en advarsel under feltene («… — accettato come scritto» (godtatt som skrevet)) som ikke blokkerer; regelkontrollen sier hvor mange det er. QSO-en gir sine poeng; et tall i stedet for delstat gir ikke multiplikator, mens for en DX kommer multiplikatoren uansett fra kallesignalet.
+
+**Dobbeltklikk** på en linje åpner **Modifica QSO** (Rediger QSO); etter OK oppdateres listen. De riktige kallesignalene blir som de er: listen er til for å kontrollere dem på nytt, den fjerner ingenting.
+
+I WAE følger listen over **QTC da rivedere** (QTC-er som bør kontrolleres), én linje per serie: tid utenfor testperioden; kallesignal i en mottatt linje som ikke står i MASTER.SCP (hvis lastet inn); ufullstendig serie (færre linjer enn oppgitt i «n/m») eller linje uten tid, kallesignal eller nummer; nummerering av egne serier som hopper over, gjentas eller går bakover, og serie fra samme stasjon mottatt to ganger; mer enn 10 QTC-er med samme stasjon; QSO rapportert til stasjonen selv; QTC i en retning som ikke er tillatt (EU-EU, eller DX-DX i CW/SSB).
 
 ## 6. Makroer F1–F12
 
@@ -436,7 +479,7 @@ Tastene F1–F12 (eller knappene til høyre for innleggingslinjen) sender makroe
 | `<` og `>` (bare CW) | hastighet +2 eller −2 WPM fra det punktet; ved slutten av meldingen går den tilbake til den forrige |
 | `{CR}` (bare RTTY) | linjeskift på det punktet |
 
-I CW blir 599 alltid 5NN; i løpenummeret forkortes nuller og niere etter **Numeri tagliati in CW** (Forkortede tall i CW, kapittel 15).
+I CW blir 599 alltid 5NN; i løpenummeret forkortes nuller og niere etter **Numeri tagliati in CW** (Forkortede tall i CW, kapittel 15). Soner og andre felt forblir alltid i sifre: i CQ WW sendes «5NN 15», også når QSO-ens løpenummer er det samme tallet som sonen. I ARRL DX utenfra W/VE sendes effekten nøyaktig slik du skriver den i *Potenza (W)* (Effekt (W)) i stasjonsdataene («5NN 100», «5NN 1000»): ingen automatisk 1K eller KW og ingen forkortede tall; foretrekker du «KW» eller «1TT», skriv dem i makroene.
 
 ### Automatisk linjeskift i RTTY
 
@@ -509,6 +552,8 @@ Den dekodede teksten viser ikke klokkeslett; med UTC-tider lagres den i filen `l
 **Kallesignaler fra dekoderen.** Programmet leser den dekodede teksten og henter ut kallesignalet også når det kommer «sammenklistret», slik det skjer med virkelige signaler: i «CQCQW3RJ W3R J W3RJ» skiller det ut CQ som henger fast foran, setter sammen de oppdelte bitene («W3R J» → W3RJ) og beholder formen som gjentas oftest. Et kallesignal gjelder hvis det har kommet to ganger eller etter CQ, TEST, DE eller QRZ; MASTER.SCP, call history og loggen bekrefter det (ett som databasene ikke kjenner, må både være gjentatt og komme etter CQ). Når det gjenkjennes, blir kallesignalet **grønt** i den mottatte teksten (klikk på «CQCQW3RJ» setter W3RJ i feltet), under feltet og øverst i check partial vises **«Dal decodificatore: W3RJ (CQ)»** (Fra dekoderen) (klikk = i feltet), og i band map oppstår en **SKM**-spot på frekvensen. I **S&P** går kallesignalet av seg selv inn i feltet hvis det er tomt (feltet **Nominativo dal decodificatore** (Kallesignal fra dekoderen), på som standard; aldri for en dublett); i **RUN** røres ikke feltet: ett klikk er nok. Etter en QSY på mer enn 150 Hz begynner det forfra.
 
 **Lydskimmer (mottakerens passbånd).** Med feltet på (standard) går den samme lyden fra radioen også til en skimmer som dekoder **all CW innenfor filteret samtidig** (fra 200 til 3200 Hz tone, opptil 8 signaler, de sterkeste først, også bare 70 Hz fra hverandre), ikke bare den på pitchen. Kallesignaler som roper **CQ eller TEST** (f.eks. «CQ IZ0JNY», «TEST IZ0JNY») eller som gjentas, havner i band map som **SKM**-spotter (lyseblå rombe, «SKM nn wpm»), på den virkelige frekvensen: dial + (tone − pitch), snudd i CW-R. For å se flere lønner det seg med bredt filter (2,4–3 kHz); mens du sender, lytter ikke skimmeren, og ved hver QSY starter den på nytt. Statuslinjen i panelet viser hvor mange kanaler som er åpne og hvor mange spotter den har gitt. Den takler rene signaler godt fra ca. 5 dB over støyen i 500 Hz (ca. 10 dB i sin egen kanal på 31 Hz), også i 38 WPM; med QRM, kraftig QSB eller ujevn håndnøkling kan den miste eller feillese tegn, derfor gjelder bare det som gjentas eller følger etter CQ/TEST.
+
+**Styrt dekoding med MASTER.SCP og call history.** Med feltet på (standard; Impostazioni › Radio, keyer e audio (Innstillinger › Radio, keyer og lyd), gjelder for CW og RTTY) sammenlignes kallesignalene fra dekoderen og skimmerne med dem man venter å høre: MASTER.SCP/Master.dta, call history, kallesignaler som allerede er i loggen, og dem i band map (de to siste veier tyngre). Sammenligningen tar hensyn til modusens typiske feil: i CW prikker og streker som byttes om, mistes eller kommer i tillegg (E↔T, S↔H, H↔5), en falsk E eller T foran eller bak, et tegn som deles eller to som smelter sammen (W → AT), et tegn som ikke gjenkjennes «*»; i RTTY tapt bytte mellom bokstaver og tall (DLQABC → DL1ABC) og feil bits i koden; i begge ord som henger sammen fordi mellomrommet er tapt («DL1ABCTEST»). Flere kopier av samme kallesignal med ulike feil legges sammen. Reglene: et lest kallesignal som allerede står i en liste, **endres ikke** uten mye sterkere bevis; et som har riktig form men ikke står i noen liste (en **ny stasjon**), blir som det er, med **«?»**, og rettes bare hvis kandidaten allerede er i loggen eller i band map; en tekst som ikke er et kallesignal («TDL1ABC», «W*WP»), rettes bare hvis kandidaten klart er den mest sannsynlige. **Den mottatte teksten skrives aldri om**: i panelet blir den dekodede teksten stående; forslaget «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Fra dekoderen: DL1ABC (CQ · lest TDL1ABC)) viser den leste teksten ved siden av; et **usikkert** kallesignal vises med **«?»** og svakere, og går i S&P av seg selv inn i feltet bare hvis det har kommet likt flere ganger uten rettelser (ny stasjon), aldri hvis det er en usikker rettelse; i band map vises en usikker SKM-spot i kursiv med «?» og «forse …» (kanskje …, det mest sannsynlige alternativet), en rettet spot viser «letto …» (lest …) i kommentaren. I RTTY blir kallesignaler som ropes etter CQ/TEST/DE/QRZ eller gjentas (også inni { }-ordene i Repeat Match), uthevet og foreslått som i CW, men feltet fylles ikke av seg selv. I tester som forbyr databaser (f.eks. WRTC) brukes bare kallesignalene i loggen. Målinger på testbenken (`YaBench calls`, syntetisk lyd med ekte kallesignaler fra MASTER.SCP, ett av fem tatt ut av listen som ny stasjon): riktige kallesignaler i CW fra 52 til 55 % (58 % med band map), i RTTY med DeepRTTY fra 66 til 68 % (73 % med band map; ved −12 dB fra 24 til 34 %, 48 % med band map), ingen riktige kallesignaler endret til feil og ingen nye stasjoner ødelagt; detaljer i tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Idé fra 2Tone (G3YYD). I en test gjentas kallesignaler og utvekslinger («IC8TE
 | Mus på teksten | Virkning |
 |---|---|
 | klikk på et ord | til kallesignalfeltet |
-| Shift + klikk | til et utvekslingsfelt |
-| klikk på et tall, på en lokator på 6 tegn, eller på et ord som bare består av bokstavene Q…P | til et utvekslingsfelt |
+| Shift + klikk | hele utvekslingen i linjen (se nedenfor); hvis linjen ikke har noen utveksling, ordet til et utvekslingsfelt |
+| klikk på et tall, på en lokator på 6 tegn, eller på et ord som bare består av bokstavene Q…P; med kallesignalet allerede skrevet, også på en forkortelse uten sifre (KR, MA) | hele utvekslingen i linjen, som Shift + klikk |
 | dra | merker; klikket bruker merkingen |
 | høyreklikk på et ord | bokstaver ↔ sifre (f.eks. «TOO» → «599», «QPQ» → «101»); igjen: tilbake som mottatt |
 
 Ord som er konvertert med høyreklikk, vises i oransje.
 
+**Utveksling fra hele linjen.** Et klikk på utvekslingen fyller alle feltene på en gang, og gjentatte verdier tas bare én gang: «599 123 123» → 599 og 123; «599 KR KR» → 599 og KR; «599 05 MA 05 MA» → 599, 05 og MA. Kallesignaler, TU, DE, BK og de andre tjenesteordene hoppes over. Hvis gjentakelsene ikke stemmer («599 123 128»), går den mest sannsynlige verdien inn i feltet (den som står i listen, deretter den som gjentas oftest, deretter den som ligger nærmest løpenummeret som allerede er mottatt fra samme stasjon), og under feltene vises **«scambio incerto: Nr 123/128 — controlla»** (usikker utveksling: Nr 123/128 — kontroller), til du endrer feltene. Gjelder i alle RTTY-tester og i de andre digitale modusene.
+
 **Tapte sifre (FIGS tapt).** I RTTY kan et tall komme fram som bokstaver: de ti bokstavene på øverste rad (Q W E R T Y U I O P) er sifrene 1…0. En verdi som sendes til et numerisk felt (RST, løpenummer, sone…), konverteres automatisk, men bare hvis resultatet er rimelig for det feltet (RST 5x9, CQ-sone 1–40…). I alfabetiske felt og i kallesignalet endres ingenting. Verdien havner i det første tomme utvekslingsfeltet (eller med 599/59), og RST hoppes over.
 
 ### QTC i WAE i RTTY
 
-Med QTC-modus aktiv (Ctrl+Z) og panelet satt til «Ricezione» (Mottak) fyller linjene `hhmm NOMINATIVO numero` (hhmm KALLESIGNAL nummer) i den mottatte teksten automatisk QTC-tabellen (kapittel 9).
+Med QTC-modus aktiv (Ctrl+Z) og panelet satt til «Ricezione» (Mottak) fyller linjene `hhmm NOMINATIVO numero` (hhmm KALLESIGNAL nummer) i den mottatte teksten automatisk QTC-tabellen (kapittel 9). Med **QTC-vinduet** åpent (Alt+Q) ved mottak kopierer derimot et klikk på en linje i den mottatte teksten hele linjen til den første ledige linjen i vinduet: `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` fungerer (tid 3–4 sifre, nummer 1–4 sifre); et klikk på `QTC 3/10` fyller ut serien. Formatet på linjene vil kunne tilpasses det andre programmer bruker.
 
 ## 9. SSB, talemeldinger og QTC
 
@@ -634,13 +681,49 @@ For hver tast en linje **SSB F1…F12**:
 | ■ | stopper lyttingen |
 | composta (sammensatt) | etter filen sies kallesignalet bokstav for bokstav |
 
-**Sammensatt tale.** Legg i profilens mappe `voce` (**Impostazioni › Apri cartella messaggi vocali…**, Innstillinger › Åpne mappen for talemeldinger…) ett opptak per bokstav og siffer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, og `stroke.wav` for skråstreken «/». En melding merket «composta» sier kallesignalet i feltet med disse opptakene.
+**Sammensatt tale.** Legg i profilens mappe `voce` (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Innstillinger › Makroer og talemeldinger… › Sammensatt tale › Åpne mappen) ett opptak per bokstav og siffer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, og `stroke.wav` for skråstreken «/». En melding merket «composta» sier kallesignalet i feltet med disse opptakene.
 
 > ℹ Merk: På Linux og macOS skiller filnavn mellom store og små bokstaver: bruk små bokstaver (`a.wav`).
 
 **TCI.** Med **Audio e PTT via TCI** (Lyd og PTT via TCI, kapittel 10) går meldingene til SunSDR/ExpertSDR-radioen via TCI, PTT inkludert, i stedet for fra lydkortet.
 
 F-knappen viser nede til høyre `▶ Fn etikett` under sending. Hvis filen mangler, sier programmet fra.
+
+### Støyreduksjon ved mottak (RNNoise)
+
+> **VIKTIG — du lytter via PC-en, ikke via radioen.** Den rensede lyden kommer **bare fra hodetelefonene eller høyttalerne som er koblet til PC-en** (utgangen valgt i **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Innstillinger › Radio, keyer og lyd › Lyd › Utgang for lytting)). Høyttaleren og hodetelefonkontakten **på radioen** gir fortsatt den opprinnelige lyden, med all støyen: programmet kan ikke endre det. Skru ned volumet på radioen (eller flytt hodetelefonene til PC-en), ellers hører du begge lydene samtidig, forskjøvet med noen titalls millisekunder. Første gang du slår den på, minner programmet om dette med et varsel.
+
+I SSB, AM og FM kan programmet rense mottakslyden med **RNNoise**, et lite nevralt nettverk som fjerner støy fra tale (Xiph.Org, BSD-lisens). Det er en testfunksjon, **av som standard**.
+
+Veien er: lyden fra radioen (den samme **Ingresso (dalla radio)** (Inngang (fra radioen)) som dekoderne, eller radioens nettverkslyd med **Audio dalla rete** (Lyd fra nettverket)) → 48 kHz → RNNoise i biter på 10 ms → blanding med originalen → PC-ens **Uscita per l'ascolto** (Utgang for lytting).
+
+| Felt (Impostazioni › Radio, keyer e audio › Audio) | Standard | Hva det gjør |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Støyreduksjon i SSB (nevralt nettverk RNNoise)) | av | slår på renset lytting i PC-ens hodetelefoner |
+| Uscita per l'ascolto (cuffie del PC) (Utgang for lytting (PC-ens hodetelefoner)) | standard | PC-ens lydkort eller hodetelefoner; **ikke** lydkortet som er koblet til radioen (det brukes til sending) |
+| Miscela (% di audio ripulito) (Blanding (% renset lyd)) | 70 | 100 = bare renset lyd; 70 = 70 % renset og 30 % original; 0 = bare original |
+| Riserva audio (ms) (Lydbuffer (ms)) | 30 | margin mellom inngang og utgang: høyere = færre hull, men mer forsinkelse (med radioens nettverkslyd minst 60) |
+
+**Ctrl+Shift+N** (eller et klikk på `NR` i linjen nederst, eller **Visualizza › Riduzione del rumore in SSB** (Vis › Støyreduksjon i SSB)) slår den på og av.
+
+**Bare i telefoni.** I CW, RTTY og de digitale modusene går lyden **uendret** gjennom: nettverket tar faste toner for støy og fjerner dem (i testene fra 0 til −50 dB avhengig av nivået, altså uforutsigbart). PC-ens hodetelefoner fortsetter uansett å spille.
+
+> ℹ Merk: Inngangskortet forblir åpent også for CW- og RTTY-dekoderne: Windows og macOS tillater det alltid; på Linux trengs PulseAudio eller PipeWire (eller ALSA-enheten «default» med dsnoop), ellers klarer en av dem ikke å åpne det, og programmet sier fra.
+
+**Hva du kan vente** (målinger med syntetisk tale filtrert 300–2700 Hz og sus i samme bånd):
+
+| Signal/støy | Blanding 70 % | Blanding 100 % |
+|---|---|---|
+| 20 dB | sus mellom ordene −9 dB, tale uendret | sus −16 dB, tale uendret, noen artefakter |
+| 10 dB | sus −10 dB, tale −2 dB, forståelighet uendret | sus −26 dB, tale −2 dB, forståelighet litt lavere |
+| 5 dB | sus −10 dB, tale −4 dB | tale −6 dB: deler av ord går tapt |
+| 0 dB | ingen fordel | fjerner også talen (−14 dB) |
+
+I praksis: med **sterke og middels** signaler er lyttingen mye mer avslappende (suset mellom ordene forsvinner); med signaler **på grensen** senker du blandingen eller slår den av, fordi nettverket kan fjerne også svak tale. Derfor er standardblandingen 70 %.
+
+**Forsinkelse og CPU.** Omtrent 60–70 ms fra inngang til hodetelefoner (10 ms lydkort, 20 ms nettverket, bufferen, 10 ms utgang). RNNoise bruker omtrent 1–2 % av én kjerne (0,12 ms per 10 ms lyd på en Xeon på 2,3 GHz) og mindre enn 1 MB minne. I linjen nederst viser `NR 1,2 %` brukt CPU; holder du musen over, ser du forsinkelse, topp, sannsynlighet for tale og hull i lyden (også i diagnosefilen ved feil).
+
+**Hvorfor modellen fra 2018.** Den nyeste modellen av RNNoise (2025) fjerner SSB-tale når bassen under 250–300 Hz er kuttet, slik ethvert SSB-filter gjør (−20 dB også på ren tale); den fra 2018 (RNNoise 0.1.1) lar den være intakt. Detaljer i `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ I WAE-tester brukes panelet **QTC (WAE)** til å sende og motta QTC. **Ctrl+Z** 
 | Registra serie (Logg serie) | logger QTC-ene og tømmer linjene |
 
 Før logging kontrolleres: stasjonens kallesignal, serien «nummer/linjer» med de faktisk utfylte linjene, gyldige hhmm-tider (3 sifre blir 4 med en null foran), at nummeret finnes, grense per stasjon. QTC-ene teller med i poengsummen og i Cabrillo.
+
+**QTC-vindu (Alt+Q).** Åpner et eget vindu for kallesignalet i feltet eller, hvis det er tomt, for siste QSO. Som europeer åpnes det i **Ricezione** (Mottak): serien har allerede antall mulige linjer (f.eks. «/10», eller «/3» hvis du allerede har mottatt 7), og markøren står på serienummeret, som avsenderen oppgir; linjer over grensen på 10 QTC per stasjon er deaktivert. I CW og SSB skriver du linjene som dikteres (Enter på nummeret = neste linje); i RTTY klikker du på linjene i den mottatte teksten eller limer dem inn i feltet «Riga» (Linje). **Ctrl+Enter** logger serien. Utenfor Europa (eller når du velger «Invio» (Sending)) forbereder vinduet neste serie fra **køen** av QSO-er som ennå ikke er overført: høyst 10, aldri stasjonens egne QSO-er, innenfor de QTC-ene som gjenstår med den, med serienummeret etter det sist sendte; **Trasmetti serie** (Send serie) sender den (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merk som overført) logger den og forbereder den neste.
+
+**Påminnelse.** Etter en QSO med en stasjon som fortsatt kan gi deg QTC-er, vises «QTC? 3 ancora possibili con W1AW» (QTC? 3 til mulig med W1AW); **Shift+Alt+Q** sender «QTC?» i CW eller RTTY (i telefoni spør du muntlig). Når du skriver et kallesignal, sier linjen under feltene «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 mottatt, 3 til mulig).
+
+**Retning for QTC.** CW og SSB: bare fra ikke-europeere til europeere. RTTY: DARC-reglene (§12) sier «Only QTC traffic must be performed between different continents», altså mellom stasjoner på forskjellige kontinenter; for en europeer er det det samme som «bare med resten av verden». En QTC i feil retning meldes, ikke blokkeres.
+
+**Vekt på multiplikatorene.** I WAE er et nytt land verdt ×4 på 80 m, ×3 på 40 m og ×2 på 20, 15 og 10 m: linjen under feltene og band map viser det («+4 molt.»). For europeere teller W, VE, VK, ZL, ZS, JA, BY, PY og asiatisk Russland per kalleområde: en portabel K1ABC/6 gjelder for området etter skråstreken (W6).
 
 ## 10. Radio, PTT, TUNE, nettverksradioer, forsterkere, rotorer
 
@@ -877,7 +968,7 @@ Panelet **Bandmap e cluster** (Bandmap og cluster) viser spotter på gjeldende b
 - **Ctrl+A**: viser eller skjuler bandmappet (i den store layouten lukkes kolonnen og loggen blir bredere);
 - i **Impostazioni › Rete…** (Innstillinger › Nettverk…), delen **Band map**: **rekkefølgen** (stigende eller synkende frekvenser ovenfra og ned) og de **ledige områdene**: hvis boksen er krysset av, farges de delene av båndet som ligger minst 500 Hz (CW, RTTY, digitale) eller 3,5 kHz (SSB, AM, FM) fra enhver spot med den valgte fargen (som standard gjennomsiktig grønn, #3338B000); begge verdiene endres der. De beregnes bare ut fra spottene som er mottatt: et område uten spotter er ikke nødvendigvis ledig på lufta;
 
-- farger som i N1MM: i grønt de som er verdt minst to forskjellige multiplikatorer, i rødt de som er verdt én, i lyseblått de nye, i grått gjennomstreket dublettene; statusen beregnes på nytt mot loggen ved hver endring, per bånd og per modus;
+- farger som i N1MM: i grønt de som er verdt minst to forskjellige multiplikatorer, i rødt de som er verdt én, i lyseblått de nye, i grått gjennomstreket dublettene; i matt grått (ikke gjennomstreket) stasjonene reglene ikke lar deg kjøre (ARRL DX fra Italia: de som ikke er W/VE). De forblir synlige, teller som opptatte frekvenser i de ledige områdene for CQ, og Ctrl+Opp/Ned hopper over dem; statusen beregnes på nytt mot loggen ved hver endring, per bånd og per modus;
 - **kommentaren i spotten teller**: programmet leser ut verdiene i utvekslingen som den åpne testen trenger, og bruker dem til å avgjøre om spotten er en multiplikator. Det gjenkjenner IOTA-referanser («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatorer («JN61FW»; med to lokatorer i formen «IO91<ES>JN70» gjelder den andre, den spottede stasjonens), CQ-soner («Z14», «zone 14», «CQZ 14») og ITU-soner («ITU 28»), kodene i testens lister (provinser, amerikanske delstater, VE-provinser, seksjoner…) når det bare er én i kommentaren eller nøkkelordet står der («PROV NA», «STATE IN», «DOK P03»). Vanlige ord som ligner koder (IN, OR, ME, NA, TO…) gjelder bare etter nøkkelordet. Det en spot har sagt, forblir kjent for stasjonen også når det kommer en senere spot uten kommentar (f.eks. fra RBN); sier kommentaren ingenting, gjelder loggen, call history, landet (IOTA) og de kjente lokatorene;
 - i IOTA-tester står den leste referansen ved siden av kallesignalet; er multiplikatoren allerede kjørt i spottens modus, men mangler i den andre modusen på samme bånd, vises **→SSB** (eller **→CW**), og når spotten kommer, en kort melding nederst («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Dette gjelder alle tester der multiplikatorene teller per modus;
 - spotter på bånd utenfor testen tas ikke med; spotter i moduser utenfor testen vises ikke (modusen er den som er oppgitt i spotten, ellers utledes den fra frekvensen);
@@ -1003,7 +1094,7 @@ Menyen **File › Esporta** (Fil › Eksporter):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 med testens hode og klasse, oppgitt poengsum og QTC-ene |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | én fil `NOMINATIVO_banda.edi` per bånd (REG1TEST), i mappen du velger; modusen for hver QSO i SSB/CW utledes av de to rapportene (2 sifre = telefoni, 3 sifre = CW): 1 SSB, 2 CW, 3 sendt SSB og mottatt CW, 4 sendt CW og mottatt SSB. For en blandet QSO er det nok å rette den mottatte rapporten |
+| EDI (VHF)… | én fil per bånd (REG1TEST), aldri forskjellige bånd i samme fil: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, i mappen du velger; modusen for hver QSO i SSB/CW utledes av de to rapportene (2 sifre = telefoni, 3 sifre = CW): 1 SSB, 2 CW, 3 sendt SSB og mottatt CW, 4 sendt CW og mottatt SSB. For en blandet QSO er det nok å rette den mottatte rapporten |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-etiketter (CSV for utskrift)…) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Poengsammendrag…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-er, poeng og multiplikatorer per bånd, dubletter, QTC, ODX, poengsum |
@@ -1096,11 +1187,12 @@ Med OK åpnes testen på nytt, og poengene beregnes på nytt.
 | Filtro CW della radio (Hz) (Radioens CW-filter) | 500 | bredden på radioens filter: dekoderen søker der, og fossefallet viser det |
 | Pitch CW (Hz) (CW-pitch) | 600 | CW-tone ved mottak, innstilt på radioen |
 | Nominativo dal decodificatore (Kallesignal fra dekoderen) | på | i S&P går det gjenkjente kallesignalet av seg selv inn i det tomme feltet; i RUN blir det bare foreslått |
+| Decodifica guidata da MASTER.SCP e call history (Styrt dekoding med MASTER.SCP og call history) | på | kallesignaler fra dekoderen og skimmerne (CW og RTTY) sammenlignet med MASTER.SCP, call history, logg og band map; usikre med «?», mottatt tekst skrives aldri om |
 | Skimmer audio (banda passante del ricevitore) (Lydskimmer, mottakerens passbånd) | på | dekoder all CW innenfor radioens filter samtidig og legger dem i band map (SKM) |
 | Canali dello skimmer audio (Lydskimmerens kanaler) | 8 | signaler som dekodes samtidig (1–16) |
 | SNR minimo dello skimmer audio (dB) (Lydskimmerens minste SNR, dB) | 10 | 4–30; lavere = flere svake signaler, men flere feil |
 
-**Audio** (Lyd): **Ingresso (dalla radio)** (Inngang (fra radioen)) og **Uscita (verso la radio)** (Utgang (til radioen)), som standard systemets standard lydkort.
+**Audio** (Lyd): **Ingresso (dalla radio)** (Inngang (fra radioen)) og **Uscita (verso la radio)** (Utgang (til radioen)), som standard systemets standard lydkort. Deretter **riduzione del rumore in SSB** (støyreduksjon i SSB; RNNoise, av som standard), **Uscita per l'ascolto** (Utgang for lytting: hodetelefonene eller høyttalerne **på PC-en**; den rensede lyden høres bare der, ikke fra radioen), **Miscela** (Blanding, 70 %) og **Riserva audio** (Lydbuffer, 30 ms): kapittel 9.
 
 **Schermo** (Skjerm): **Disegno software** (Programvaretegning) ved svart vindu, flimring eller heng med gamle skjermdrivere; gjelder fra neste oppstart.
 
@@ -1133,8 +1225,8 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 | File (Fil) | Ny test, Åpne logg, Åpne loggmappen; **Esporta** (Eksporter: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, poengsammendrag); **Importa** (Importer: Cabrillo- eller ADIF-logg, N1MM-definisjon, N1MM-makroer); Send hele loggen til Club Log; Klargjør EDI-logger for innsending; Regelkontroll; Avslutt (Alt+E) |
 | Modifica (Rediger) | Angre siste endring i loggen (Ctrl+Shift+Z); Rediger valgt eller siste QSO (Ctrl+Shift+S); Slett valgt QSO (Del); Notat til pågående QSO (Alt+N) |
 | Visualizza (Vis) | Multiplikatorer per bånd og per modus (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rateforløp (Ctrl+R); Poengsum (Alt+S); Vis/skjul band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Kart i VHF-tester ja/nei; Logglinjer (alle, siste 5, 10, 15, 20); Paneloppsett; Skrifttyper og størrelse; **Tema** (Tema: de seks temaene fra NBMODES pluss Arancione, Verde og Rosso) |
-| Impostazioni (Innstillinger) | Stasjon; Data og klasse for denne testen; Radio, keyer og lyd; Nettverk; Makroer og talemeldinger; Enter: ESM ↔ CT/QARTest-stil; **Banche dati** (Databaser: last ned cty.dat og MASTER.SCP, åpne mappen `dati`, IOTA-liste: nedlastingsside og mappe, last databasene på nytt); Åpne mappen for talemeldinger (`voce`) |
-| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1), Håndbok i PDF, Hurtigtaster (Alt+H); Endrede regler, Sjekk reglene nå; Se etter programoppdateringer, Automatisk sjekk på/av; diagnosefil; Om og takk |
+| Impostazioni (Innstillinger) | Stasjon; Data og klasse for denne testen; Radio, keyer og lyd; Nettverk; Makroer og talemeldinger (med knappen for mappen `voce`); **Banche dati** (Databaser: last ned cty.dat og MASTER.SCP, åpne mappen `dati`, IOTA-liste: nedlastingsside og mappe, last databasene på nytt) |
+| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1), Håndbok i PDF, Hurtigtaster (Alt+H); Endrede regler, Sjekk reglene nå; Programoppdateringer (Sjekk nå, Installer nå, automatisk sjekk, installasjon ved lukking, testversjoner); diagnosefil; Om og takk |
 
 ## 16. Hurtigtaster
 
@@ -1157,6 +1249,7 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 | Ctrl+A | viser eller skjuler bandmap / cluster |
 | Ctrl+O | aktivitetstimer og pauser (kapittel 5) |
 | Ctrl+B / Ctrl+Shift+B | dreier rotoren mot stasjonen / stopper rotoren |
+| Ctrl+Shift+N | støyreduksjon i SSB (RNNoise) på / av; høres bare i hodetelefonene som er koblet til PC-en (kapittel 9) |
 | Alt+F3 | spot til clusteret for kallesignalet i feltet (eller for siste QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: eget kallesignal på gjeldende frekvens (sjekk at reglene tillater det) |
 | Alt+T | kommando til clusteret |
@@ -1169,6 +1262,8 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | angrer siste endring i loggen |
 | Ctrl+Z | QTC-modus (bare i tester med QTC) |
+| Alt+Q | QTC-vinduet i WAE: mottak, eller sending av serien utenfor Europa |
+| Shift+Alt+Q | ber om «QTC?» i CW eller RTTY |
 | Ctrl+K, Alt+K | i CW CW-tastaturet; i RTTY panelet for fri tekst |
 | Ctrl+↑ / Ctrl+↓ | forrige / neste spot som ikke er dublett (bytter til S&P) |
 | PgUp / PgDn | CW-hastighet ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST er fri programvare: GNU General Public License v3.0 eller senere (fil
 | Icom via nettverk | portering fra wfview (GPL-3), som selv bygger på kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | fra PC Controller 1K av IC8TEM |
 | Lyd | miniaudio |
+| Støyreduksjon i SSB | RNNoise 0.1.1 av Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, filen `RNNOISE-BSD.txt`) |
 | Land | cty.dat av AD1C (country-files.com) |
 | CQ- og ITU-soner | HB9HIL/hamradio-zones-geojson (MIT) |
 | Grensesnitt | Avalonia (MIT); skrifttypene Inter og Roboto Mono (SIL Open Font License) |

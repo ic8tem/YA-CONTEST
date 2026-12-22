@@ -88,7 +88,26 @@ Profilio aplanke:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** atsisiunčia `cty.dat` iš country-files.com (AD1C) ir `MASTER.SCP` iš supercheckpartial.com. Failai patenka į profilį; programa iš karto juos perskaito ir iš naujo atidaro varžybas, todėl šalys ir taškai perskaičiuojami. Pranešimas apatinėje juostoje nurodo, kas atnaujinta.
 
-**Programos atnaujinimai.** Kiekvieną kartą paleidus (po 15 sekundžių) ir vėliau kas 6 valandas YA-CONTEST patikrina GitHub, ar yra naujesnė versija (taip pat bandomoji). Jei yra, langas ją pasiūlo: Windows sistemoje **Scarica e installa** (Atsisiųsti ir įdiegti) atsisiunčia tinkamą diegimo programą (64 bitų arba Windows 7 32 bitų) ir ją paleidžia, programa užsidaro, o žurnalai ir nustatymai išlieka; kitose sistemose atsidaro leidimo puslapis. **Salta questa versione** (Praleisti šią versiją) jos paleidžiant nebesiūlo. **Aiuto › Controlla aggiornamenti del programma** (Pagalba › Ieškoti programos atnaujinimų) patikrina rankiniu būdu; **Aiuto › Controllo automatico degli aggiornamenti** (Pagalba › Automatinis atnaujinimų tikrinimas) jį įjungia arba išjungia.
+**Programos atnaujinimai.** Kiekvieną kartą paleidus (po 15 sekundžių) ir vėliau kas 6 valandas YA-CONTEST patikrina GitHub, ar yra naujesnė versija. Pagal numatytuosius nustatymus viską atlieka pati ir **niekada varžybų metu**: fone atsisiunčia naują versiją, patikrina, ar failas sutampa su paskelbtuoju (GitHub nurodyta SHA-256), praneša užrašu apačioje ir įdiegia **kai uždarote programą**; kitą kartą ji atsidaro jau atnaujinta. Žurnalas, nustatymai ir nešiojamasis profilis išlieka. Kaip atnaujinama, priklauso nuo to, kaip ją įdiegėte:
+
+| Diegimas | Kaip atnaujinama |
+|---|---|
+| Windows su diegimo programa | Uždarant tyliai paleidžiama nauja diegimo programa (jei diegėte visiems naudotojams, Windows paprašo administratoriaus leidimo). |
+| Linux su .deb paketu | Su apt, kaip ir likusi sistema: paketas pats prideda pasirašytą YA-CONTEST saugyklą, todėl atnaujinimas ateina per **Programinės įrangos atnaujinimus** arba su `sudo apt update && sudo apt upgrade`; jei sistemoje įjungti automatiniai atnaujinimai (unattended-upgrades), jis įdiegiamas ir savaime. Programa čia tik praneša. |
+| Nešiojamasis aplankas (Windows zip, Linux tar.gz, macOS zip) | Uždarant naujas paketas nukopijuojamas ant aplanko: jūsų failai (profilis, portable.txt) neliečiami. Aplankas turi būti įrašomas; jei ne, atsidaro leidimo puslapis. |
+
+**Aiuto › Aggiornamenti del programma** (Pagalba › Programos atnaujinimai) turi: **Controlla adesso** (Tikrinti dabar); **Installa ora l'aggiornamento scaricato (e riapri)** (Įdiegti atsisiųstą atnaujinimą dabar (ir vėl atidaryti)); **Controllo automatico all'avvio e ogni 6 ore** (Automatinė patikra paleidžiant ir kas 6 valandas) taip/ne; **Scarica da solo e installa alla chiusura** (Atsisiųsti pačiai ir įdiegti uždarant) taip/ne (pasirinkus «ne», atsidaro langas, kuris klausia: **Installa ora e riapri** (Įdiegti dabar ir vėl atidaryti), **Alla chiusura** (Uždarant), **Più tardi** (Vėliau), **Salta questa versione** (Praleisti šią versiją)); **Anche le versioni di prova** (Taip pat bandomosios versijos) taip/ne (pasirinkus «ne», ateina tik oficialios versijos).
+
+Norėdami įdiegti Linux su apt (tik vieną kartą; vėliau atnaujinimai ateina savaime):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Arba atsisiųskite `ya-contest_<versione>_amd64.deb` iš leidimo puslapio ir įdiekite su `sudo apt install ./ya-contest_<versione>_amd64.deb`: saugykla pridedama savaime. Komandos yra `ya-contest` ir `ya-contest-vhf`, o abu įrašai yra programų meniu (Radijo mėgėjai). Norėdami viską pašalinti: `sudo apt purge ya-contest`.
 
 **Pridėtos duomenų bazės.** Pakete jau yra `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UTB lokatoriai) ir `vhfdb_eme_ghz.txt` (EME ir GHz) programos aplanke `data/db`: check partial, N+1 ir lokatoriai veikia iš karto. To paties pavadinimo failas profilio aplanke `dati` pakeičia pridėtąjį. Pirmą kartą paleidus, o vėliau kas 7 dienas programa pati atsisiunčia atnaujintus `cty.dat` ir `MASTER.SCP` (tyliai; pranešimas pasirodo tik tada, kai yra kas nors naujo). IARU roboto UTB lokatoriai patys nesiunčiami, nes svetainė to neleidžia programoms: lieka pridėtoji kopija, kol į aplanką `dati` įdėsite naują. Jei check partial neranda jokios duomenų bazės, skydelyje pasirodo įspėjimas su sprendimu.
 
@@ -131,7 +150,7 @@ Iš viršaus į apačią:
 
 ### Būsenos juosta
 
-Kairėje: `QSO`, `Punti` (taškai), `Molt.` (daugikliai), `QTC`, `ODX` (VHF), `Rate` (tempas) per paskutinius 10 QSO; toliau stambiais skaitmenimis rezultatas ir stiprintuvo būsena. Dešinėje: paskutinio siuntimo tekstas (`TX: …` arba `▶ F1 …` telefonijoje) ir programos pranešimai, kurie dingsta po 8 sekundžių.
+Kairėje: `QSO`, `Punti` (taškai), `Molt.` (daugikliai), `QTC`, `ODX` (VHF), `Rate` (tempas) per paskutinius 10 QSO; toliau stambiais skaitmenimis rezultatas, stiprintuvo būsena ir, jei įjungtas, triukšmo slopinimas `NR 1,2 %` (naudojamas CPU; spustelėjimas = įjungia/išjungia). Dešinėje: paskutinio siuntimo tekstas (`TX: …` arba `▶ F1 …` telefonijoje) ir programos pranešimai, kurie dingsta po 8 sekundžių.
 
 ### Automatinis išdėstymas
 
@@ -203,7 +222,7 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 
 **Check partial.** Keturios grupės: šaukiniai iš MASTER.SCP/Master.dta, kuriuose yra tai, ką rašote (identiškas – spalvotas), **N+1** (šaukiniai, besiskiriantys vienu ženklu, surikiuoti pagal režimui būdingą klaidą), **Nel log** (Žurnale; paskutiniai QSO su panašiais šaukiniais; esami dabartiniame diapazone – pilki), **Call history / locatore** (Call history / lokatorius). Spustelėjus šaukinį: jis perkeliamas į šaukinio lauką.
 
-**Daugikliai pagal diapazoną ir režimą** (**Visualizza › Moltiplicatori per banda e per modo…** (Rodinys › Daugikliai pagal diapazoną ir režimą…) arba **Ctrl+M**): langas su lentele kiekvienam daugiklio tipui (šalis, zona, IOTA, provincija…); prie kiekvienos užmegztos reikšmės varnelė tų diapazonų ir režimų (CW, SSB, DIG) stulpeliuose, kuriuose ją jau užmezgėte, o apačioje sumos. Jis atsinaujina pats po kiekvieno QSO; laukas **Cerca** (Ieškoti) filtruoja (pvz., DL, 14, EU-031). Po kiekviena lentele pateikiama santrauka: kiek užmegzta iš kiek galimų ir trūkstamųjų sąrašas, kai aibė žinoma (provincijos, JAV valstijos, sekcijos ir kiti varžybų sąrašai; CQ zonos 1–40 ir ITU zonos 1–90); IOTA atveju, įkėlus oficialų sąrašą, skaičius pagal žemynus (EU, AF, AS, NA, OC, SA, AN). Žemėlapyje pasirinkimas **Isole IOTA** (IOTA salos) oranžine spalva rodo užmegztas grupes ant visų sąrašo grupių.
+**Daugikliai pagal diapazoną ir režimą** (**Visualizza › Moltiplicatori per banda e per modo…** (Rodinys › Daugikliai pagal diapazoną ir režimą…) arba **Ctrl+M**): langas su lentele kiekvienam daugiklio tipui (šalis, zona, IOTA, provincija…); prie kiekvienos užmegztos reikšmės varnelė tų diapazonų ir režimų (CW, SSB, DIG) stulpeliuose, kuriuose ją jau užmezgėte, o apačioje sumos. Jis atsinaujina pats po kiekvieno QSO; laukas **Cerca** (Ieškoti) filtruoja (pvz., DL, 14, EU-031). Po kiekviena lentele pateikiama santrauka: kiek užmegzta iš kiek galimų ir trūkstamųjų sąrašas, kai aibė žinoma (provincijos, JAV valstijos, sekcijos ir kiti varžybų sąrašai; CQ zonos 1–40 ir ITU zonos 1–90); IOTA atveju, įkėlus oficialų sąrašą, skaičius pagal žemynus (EU, AF, AS, NA, OC, SA, AN). Daugikliams, kurie skaičiuojami pagal diapazoną (pavyzdžiui, SP DX RTTY powiatai, 380 santrumpų), yra ir eilutė kiekvienam diapazonui, «20 m: lavorati 12 su 380, mancano 368» (20 m: užmegzta 12 iš 380, trūksta 368): spustelėjus ji atsidaro su tame diapazone trūkstamų sąrašu. Žemėlapyje pasirinkimas **Isole IOTA** (IOTA salos) oranžine spalva rodo užmegztas grupes ant visų sąrašo grupių.
 
 **Tempo eiga** (**Visualizza › Andamento del rate…** (Rodinys › Tempo eiga…) arba **Ctrl+R**): langas, kuris pats atsinaujina po kiekvieno QSO (ir kas 30 sekundžių, nes paskutinių minučių tempas keičiasi ir be naujų QSO). Dublikatai neskaičiuojami.
 
@@ -228,7 +247,7 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 
 ### Naujos varžybos
 
-**File › Nuovo contest…** (Failas › Naujos varžybos…) atidaro varžybų sąrašą. Laukelyje **Cerca** (Ieškoti) įrašykite dalį pavadinimo arba Cabrillo kodo. Kiekvienoje eilutėje rodomas pavadinimas, Cabrillo kodas, režimai, laikotarpis ir nuostatų versija. Dešinėje pasirenkama apimtis (**Tutti** (Visos), **HF**, **VHF / UHF / SHF**) ir rodinys: **sąrašas** (dvi eilutės varžyboms, numatytasis) arba **lentelė** (viena eilutė varžyboms su stulpeliais Varžybos, Cabrillo, Režimai, Diapazonai, Kada; spustelėjus stulpelio pavadinimą rikiuojama, dar kartą spustelėjus – atvirkščiai; visas tekstas pasirodo užvedus pelę). Pasirinktas rodinys išlieka. **Apri** (Atidaryti) arba dukart spustelėjus: varžybos atidaromos su nauju žurnalu `CODICE_AAAAMMGG_HHMM.yalog` žurnalų aplanke.
+**File › Nuovo contest…** (Failas › Naujos varžybos…) atidaro varžybų sąrašą. Laukelyje **Cerca** (Ieškoti) įrašykite dalį pavadinimo arba Cabrillo kodo. Kiekvienoje eilutėje rodomas pavadinimas, Cabrillo kodas, režimai, laikotarpis ir nuostatų versija. Dešinėje pasirenkama apimtis (**Tutti** (Visos), **HF**, **VHF / UHF / SHF**) ir rodinys: **sąrašas** (dvi eilutės varžyboms, numatytasis) arba **lentelė** (viena eilutė varžyboms su stulpeliais Varžybos, Cabrillo, Režimai, Diapazonai, Kada; spustelėjus stulpelio pavadinimą rikiuojama, dar kartą spustelėjus – atvirkščiai; visas tekstas pasirodo užvedus pelę). Pasirinktas rodinys išlieka. Varžybos, skirtos kitos šalies stotims, arba tos, kuriose iš jūsų šalies taškų negaunama, rodomos **pilkai** su priežastimi šalia pavadinimo (pvz., «in classifica solo stazioni in Germania» (įskaitoje tik Vokietijos stotys), «da fuori W/VE non si fanno punti» (už W/VE ribų taškų negaunama)); šalis nustatoma iš šaukinio, nurodyto **Stazione** (Stotis). Jas vis tiek galima pasirinkti. **Apri** (Atidaryti) arba dukart spustelėjus: varžybos atidaromos su nauju žurnalu `CODICE_AAAAMMGG_HHMM.yalog` žurnalų aplanke.
 
 Paleidžiant programa iš naujo atidaro paskutines varžybas ir paskutinį žurnalą. Jei varžybos atidaromos nenurodžius žurnalo, failas yra `CODICE_AAAA.yalog`.
 
@@ -263,7 +282,7 @@ Kai atidarote varžybas:
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Laikas) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (tik jei numato nuostatai) |
 
-Kategorija taip pat naudojama keliems operatoriams pasirinkti siuntimo taisykles (12 skyrius). IOTA varžybose jau išsaugotas žodis DXPEDITION išlieka.
+Kategorija taip pat naudojama keliems operatoriams pasirinkti siuntimo taisykles (12 skyrius). Su papildoma kategorija **CLASSIC** (CQ WW ir CQ WPX) programa pati apskaičiuoja ir Classic rezultatą, šalia įprastinio (5 skyrius, *Ore di attività e pause* (Veiklos valandos ir pertraukos)); be žodžio CLASSIC kategorijoje jo neskaičiuoja. Cabrillo nurodoma jūsų pasirinkta kategorija. IOTA varžybose jau išsaugotas žodis DXPEDITION išlieka.
 
 ## 5. QSO įvedimas
 
@@ -283,7 +302,7 @@ Kontrolinio numerio laukai keičiasi pagal varžybas ir, jei numato nuostatai, p
 
 ### Enter: ESM arba CT/QARTest stilius
 
-Punktas **Impostazioni › Invio: … — cambia** (Nustatymai › Enter: … — keisti) perjungia iš vieno būdo į kitą. Numatytasis yra ESM.
+Pasirenkama **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Enter klavišas). Numatytasis yra ESM.
 
 **ESM (kaip N1MM)**, RUN režime:
 
@@ -321,18 +340,21 @@ Prieš įrašydama programa patikrina laukus:
 | ITU zona | 1–90 |
 | Laukas su sąrašu | reikšmė yra leidžiamų reikšmių sąraše (provincijos, valstijos, sekcijos…) |
 
+UBA varžybose (UBA DX, PSK63, Spring, ON Contest) **UBA sekcija, kurios nėra sąraše**, neblokuoja: QSO įrašomas taip, kaip parašyta, o po laukais pasirodo «⚠ sezione … non in elenco — accettata come scritta» (sekcijos … nėra sąraše — priimta kaip parašyta); QSO taip pat patenka tarp peržiūrėtinų QSO (File › Verifica del regolamento (Failas › Nuostatų patikra)). «XXX» (ne nariai) yra sąraše: įspėjimo nėra, bet UBA DX varžybose tai nelaikoma daugikliu. Belgijos specialieji šaukiniai (OR, OS, OQ, OP0…) skaičiuojami kaip atskiras prefiksas, apskaičiuotas kaip WPX (OR50UBA → OR50, OS0S → OS0).
+
 Jei laukas netinkamas, QSO neįrašomas: pranešimas nurodo, kas negerai, o fokusas pereina į tą lauką. **Ctrl+Enter** įrašo vis tiek.
 
 Toliau yra **švelnūs įspėjimai** – dažniausios klaidos tikrinant žurnalus:
 
 - šaukinio nėra duomenų bazėse, tačiau yra panašių («forse …», galbūt …);
-- lokatorius skiriasi nuo žinomo tam šaukiniui;
-- eilės numeris daug didesnis nei gauti per paskutines dvi valandas (reikia bent 10 QSO);
-- VHF diapazone atstumas didesnis nei 1500 km.
+- lokatorius skiriasi nuo žinomo tam šaukiniui (ne VHF varžybose; VHF atveju žr. toliau);
+- eilės numeris daug didesnis nei gauti per paskutines dvi valandas (reikia bent 10 QSO).
 
 - IOTA: nuoroda, kurios nėra sąraše, kitos DXCC šalies nei šaukinio, arba kitokia nei žinoma tam šaukiniui (iš žurnalo, call history, klasterio spoto ar šalies).
 
 Po pirmo Enter rodomas įspėjimas (geltonai, su «Invio di nuovo per registrare», dar kartą Enter, kad įrašytumėte); po antro Enter QSO įrašomas.
+
+**VHF varžybos: lokatorių reikia patvirtinti.** Varžybose, kuriose keičiamasi lokatoriais (nuo 50 MHz ir aukščiau), jei gautas lokatorius nesutampa su ankstesnio QSO su ta pačia stotimi šiame žurnale, call history ar duomenų bazių (MasterVHF.dta, CALL3, EME/GHz, vhf.csv) lokatoriumi, prieš įrašant pasirodo trumpas klausimas, pavyzdžiui, «JN61FW atteso (call history): registro JN61FX?» (laukta JN61FW (call history): įrašyti JN61FX?). **Enter** = Taip, QSO įrašomas su parašytu lokatoriumi; **Esc** = Ne, grįžtama į lokatoriaus lauką jį pataisyti. Jei stotis žinoma keliuose kvadratuose ir parašytas lokatorius yra vienas iš jų, nieko neklausiama. Neįprasti atstumai ryšio metu nepažymimi, tik nuostatų patikroje.
 
 ### IOTA: grupė ir daugiklis kitame režime
 
@@ -355,7 +377,9 @@ Varžybose su IOTA lauku (RSGB IOTA):
 
 ### Pakartotiniai, daugikliai ir rezultatas
 
-Rezultatas perskaičiuojamas savaime po kiekvieno QSO, pakeitimo ar ištrynimo. Pakartotiniai lieka žurnale su «(dupe)» ir verti nulio. Siunčiamas eilės numeris yra didžiausias jau išsiųstas + 1, todėl po ištrynimo jis nesikartoja; VHF varžybose su atstumais eilės numeris skaičiuojamas kiekvienam diapazonui atskirai.
+Rezultatas perskaičiuojamas savaime po kiekvieno QSO, pakeitimo ar ištrynimo. Pakartotiniai lieka žurnale su «(dupe)» ir verti nulio.
+
+**/MM stotys CQ WW varžybose (CW, SSB ir RTTY).** Jūrinės mobiliosios stotys neturi šalies: jos galioja tik kaip zonos daugiklis, niekada kaip šalis, be įspėjimų. Zona yra ta, kurią gaunate (namų šaukinio zona nesiūloma ir nelyginama su cty.dat); taškai skaičiuojami pagal tos zonos žemyną (I2XYZ/MM 15 zonoje italui vertas 1 taško, ne nulio kaip ta pati šalis). Zonos, esančios dviejuose žemynuose (20, 28, 40), ir /MM be zonos laikomos kitu žemynu. WPX varžybose /MM nekeičia prefikso. Siunčiamas eilės numeris yra didžiausias jau išsiųstas + 1, todėl po ištrynimo jis nesikartoja. Ar jis bendras, ar kiekviename diapazone prasideda nuo 001, nusprendžia varžybų nuostatai (IARU R1 VHF/UHF/µW ir beveik visos VHF varžybos su km: pagal diapazoną; Field Day di Ferragosto: bendras): pasirinkimą galima perskaityti **Impostazioni › Dati e categoria di questo contest** (Nustatymai › Šių varžybų duomenys ir kategorija), eilutėje «Progressivo» (Eilės numeris).
 
 ### Žurnalo taisymas
 
@@ -391,13 +415,32 @@ Daugelis nuostatų riboja vieno operatoriaus veiklos valandas: CQ WPX 36 val. i�
 - atkarpų be QSO sąrašą: kurios laikomos pertrauka, o kurios ne;
 - patarimus: kada baigsis valandos, jei dirbsite nesustodami, kiek pertraukų liko, paros valandas, kuriomis iki šiol buvo mažiausiai QSO (geriausios sustoti).
 
-**Kaip skaičiuojama.** Kaip daro žurnalų tikrintuvai, kiekviena minutė su bent vienu QSO (arba QTC per WAE) yra veikla; minučių be QSO seka yra galiojanti pertrauka tik tada, kai pasiekia mažiausią trukmę, kitaip skaičiuojama kaip veikla. Todėl tarp dviejų QSO palikite viena minute daugiau nei minimumas: 60 minučių pertraukai po QSO 12:00 kitas 13:01 ar vėliau (12:00 → 13:00 palieka tik 59 laisvas minutes). Laikas iki pirmojo QSO ir po paskutiniojo yra pertrauka; Stew Perry varžybose ir šios minutės laikomos veikla, jei tarpas trumpesnis nei 30 minučių. ARRL RTTY Roundup galioja tik dvi ilgiausios pertraukos. Jei viršijate ribą, programa nurodo, nuo kurios valandos ir kiek QSO gali būti neįskaityta (daugelis nuostatų skaičiuoja tik pirmąsias valandas).
+**Kaip skaičiuojama.** Kaip daro žurnalų tikrintuvai, kiekviena minutė su bent vienu QSO (arba QTC per WAE) yra veikla; minučių be QSO seka yra galiojanti pertrauka tik tada, kai pasiekia mažiausią trukmę, kitaip skaičiuojama kaip veikla. Todėl tarp dviejų QSO palikite viena minute daugiau nei minimumas: 60 minučių pertraukai po QSO 12:00 kitas 13:01 ar vėliau (12:00 → 13:00 palieka tik 59 laisvas minutes). Laikas iki pirmojo QSO ir po paskutiniojo yra pertrauka; Stew Perry varžybose ir šios minutės laikomos veikla, jei tarpas trumpesnis nei 30 minučių. ARRL RTTY Roundup galioja tik dvi ilgiausios pertraukos. Jei viršijate ribą, programa nurodo, nuo kurios valandos ir kiek QSO gali būti neįskaityta (daugelis nuostatų skaičiuoja tik pirmąsias valandas). Tai tik įspėjimas: galite toliau įrašinėti, o papildomi QSO lieka žurnale ir rezultate (taip pat Sweepstakes, 24 valandos iš 30): sprendžia žurnalų tikrintuvas.
+
+**Classic rezultatas.** Jei kategorijoje yra papildoma kategorija CLASSIC (CQ WW, CQ WPX), po rezultatu pasirodo «Classic (prime 24 h di attività)» (Classic (pirmosios 24 veiklos valandos)) su tik pirmųjų 24 veiklos valandų rezultatu, skaičiuojant kaip aukščiau su bent 60 minučių pertraukomis: nuostatuose sakoma, kad jei žurnale jų daugiau, skaičiuojamos tik pirmosios 24. Jei jas viršijote, eilutė nurodo, nuo kurios valandos QSO neįskaitomi į Classic; įprastinis rezultatas lieka viso žurnalo. Ta pati eilutė yra santraukoje ir nuostatų patikroje.
 
 **Deklaruotos pertraukos.** «Inizio pausa» (Pertraukos pradžia) ir «Fine pausa» (Pertraukos pabaiga) pažymi dabar daromą pertrauką; «Aggiungi pausa…» (Pridėti pertrauką…) įrašo ją rankiniu būdu (`gg/mm hh:mm - gg/mm hh:mm`, arba tik `hh:mm - hh:mm`, su pastaba po kabliataškio). Programa nurodo, ar ji galioja, ar per trumpa, ar joje yra QSO. Visada skaičiuojamos žurnalo minutės be QSO: deklaruoti pertrauką reikia tam, kad ją sektumėte. Varžybų pradžia nustatoma iš nuostatų ir pirmojo QSO; su «Cambia inizio…» (Keisti pradžią…) ją pasirenkate patys.
 
 Kai lieka 30 ir 10 veiklos minučių ir kai jos baigiasi, apatinėje juostoje pasirodo įspėjimas (išjungiamas tame pačiame lange).
 
 **Laikrodis.** Paleidžiant programa paklausia laiko NTP serverio (pool.ntp.org, paskui time.google.com) ir įspėja, jei kompiuterio laikrodis klysta daugiau nei 2 sekundėmis, nurodydama kiek: jį reikia pataisyti Windows prieš varžybas, nes QSO laikas imamas iš kompiuterio. Kompiuterio laikas nekeičiamas. Patikrinimas išjungiamas arba tuoj pat pakartojamas veiklos valandų lange; jei nėra tinklo arba UDP 123 prievadas uždarytas, nieko neįvyksta.
+
+### Nuostatų patikra ir peržiūrėtini QSO
+
+**File › Verifica del regolamento** (Failas › Nuostatų patikra) patikrina žurnalą prieš siuntimą: kategoriją, kontroliniame numeryje siunčiamą galią, viršijančią kategorijos maksimumą (ARRL DX už W/VE ribų: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Siunčiama galia 1000 W, kategorija LOW (maks. 100 W))), neleistinus ar už segmento ribų QSO, veiklos valandas ir pertraukas, Classic rezultatą, jei deklaruotas, 10 minučių taisyklę ir diapazonų keitimus multi kategorijose, nedidėjančius eilės numerius, kur ir kada siųsti žurnalą. Po juo pateikiamas **QSO da rivedere** (peržiūrėtini QSO) sąrašas, po vieną eilutėje su priežastimi:
+
+- šaukinys, kurio nėra MASTER.SCP (/P, /MM ir panašiems galioja ir namų šaukinys): «unico, non in MASTER.SCP» (unikalus, nėra MASTER.SCP), jei jį užmezgėte tik kartą, kitaip – kiek kartų;
+- neįkėlus MASTER.SCP – visi unikalūs šaukiniai;
+- CQ ar ITU zona, kitokia nei tikėtasi: iš call history arba iš cty.dat šalyse, turinčiose tik vieną zoną (JAV, Kanadai, Azijos Rusijai, Australijai, Brazilijai ir kitoms kelių zonų šalims – tik iš call history). CQ WW /MM stotys nelyginamos.
+- VHF varžybos: atstumas, viršijantis tikėtiną diapazono ir režimo maksimumą, «spesso un locatore copiato male» (dažnai neteisingai nurašytas lokatorius). Maksimumai telefonijoje ir CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 ir 9 cm 1000, 6 ir 3 cm 900, 24 GHz 600, milimetrinės bangos 400–200; su FT8/FT4 ir meteorų sklaida (MSK144, JT6M, FSK441) šiek tiek daugiau (2 m: 2500 ir 2400 km). 6 m (Es, F2) netikrinami.
+- ARRL 160 m: ARRL/RAC sekcija, nesutampanti su šaukinio sritimi (pvz., W1ABC, perduodantis STX; KH6 = PAC, KL7 = AK, KP4 = PR arba VI, VE3 = ONE/ONN/ONS/GH). QSO metu tas pats įspėjimas pasirodo po laukais («— accettata come scritta» (priimta kaip parašyta)), o QSO įrašomas toks, koks yra: JAV galima dirbti už savo srities ribų, nešiojamasis «W1ABC/5» priskiriamas 5 sričiai.
+- už sąrašo ribų priimta reikšmė (pvz., «sezione QQQ non in elenco» (sekcijos QQQ nėra sąraše) UBA varžybose arba SP DX RTTY powiatas, kurio nėra oficialiame sąraše).
+
+**ARRL 10 m, mišrus kontrolinis numeris.** W/VE ir XE (taip pat KH6 ir KL7) perduoda valstiją ar provinciją, DX – eilės numerį. Jei DX perduoda santrumpą arba W/VE/XE – skaičių, QSO įrašomas taip, kaip parašyta, su neblokuojančiu įspėjimu po laukais («… — accettato come scritto» (priimta kaip parašyta)); nuostatų patikra nurodo, kiek tokių yra. QSO vertas savo taškų; skaičius vietoj valstijos daugiklio neduoda, o DX daugiklis vis tiek nustatomas iš šaukinio.
+
+**Dukart spustelėjus** eilutę atidaromas **Modifica QSO** (QSO redagavimas); po OK sąrašas atnaujinamas. Teisingi šaukiniai lieka tokie, kokie yra: sąrašas skirtas juos dar kartą patikrinti, jis nieko nepašalina.
+
+WAE varžybose toliau pateikiamas **QTC da rivedere** (peržiūrėtini QTC) sąrašas, po eilutę serijai: laikas už varžybų laikotarpio ribų; priimtos eilutės šaukinys, kurio nėra MASTER.SCP (jei įkeltas); nepilna serija (mažiau eilučių nei nurodyta «n/m») arba eilutė be laiko, šaukinio ar numerio; savų serijų numeracija praleista, pakartota ar atgal, ir tos pačios stoties serija gauta du kartus; daugiau nei 10 QTC su ta pačia stotimi; QSO, praneštas pačiai stočiai; neleistinos krypties QTC (EU-EU arba DX-DX CW/SSB režime).
 
 ## 6. Makrokomandos F1–F12
 
@@ -436,7 +479,7 @@ Klavišai F1–F12 (arba mygtukai įvedimo eilutės dešinėje) siunčia dabarti
 | `<` ir `>` (tik CW) | greitis +2 arba −2 WPM nuo tos vietos; pranešimo pabaigoje grįžtama prie ankstesnio |
 | `{CR}` (tik RTTY) | nauja eilutė toje vietoje |
 
-CW režime 599 visada virsta 5NN; eilės numeryje nuliai ir devynetai trumpinami pagal **Numeri tagliati in CW** (Sutrumpinti skaičiai CW; 15 skyrius).
+CW režime 599 visada virsta 5NN; eilės numeryje nuliai ir devynetai trumpinami pagal **Numeri tagliati in CW** (Sutrumpinti skaičiai CW; 15 skyrius). Zonos ir kiti laukai visada lieka skaitmenimis: CQ WW siunčiama «5NN 15», net kai QSO eilės numeris yra tas pats skaičius kaip zona. ARRL DX už W/VE ribų galia siunčiama tiksliai taip, kaip ją parašote stoties duomenų lauke *Potenza (W)* (Galia (W)) («5NN 100», «5NN 1000»): jokių automatinių 1K ar KW ir jokių sutrumpintų skaičių; jei norite «KW» ar «1TT», įrašykite juos į makrokomandas.
 
 ### Automatinė nauja eilutė RTTY
 
@@ -509,6 +552,8 @@ Dekoduotas tekstas laiko nerodo; su UTC laiku jis įrašomas į failą `log/deco
 **Šaukiniai iš dekoderio.** Programa skaito dekoduotą tekstą ir iš jo išgauna šaukinį net tada, kai jis ateina «suklijuotas», kaip būna su tikrais signalais: tekste «CQCQW3RJ W3R J W3RJ» ji atskiria priekyje prilipusį CQ, vėl sujungia suskaidytas dalis («W3R J» → W3RJ) ir palieka dažniausiai pasikartojusią formą. Šaukinys galioja, jei atėjo du kartus arba po CQ, TEST, DE ar QRZ; MASTER.SCP, call history ir žurnalas jį patvirtina (duomenų bazėms nežinomas šaukinys turi būti ir pakartotas, ir po CQ). Atpažintas šaukinys priimtame tekste tampa **žalias** (spustelėjus «CQCQW3RJ», į lauką įrašomas W3RJ), po lauku ir check partial viršuje parodoma **«Dal decodificatore: W3RJ (CQ)»** (Iš dekoderio) (spustelėjimas = į lauką), o band map jo dažnyje atsiranda **SKM** spotas. **S&P** režime, jei šaukinio laukas tuščias, šaukinys įrašomas pats (laukas **Nominativo dal decodificatore** (Šaukinys iš dekoderio), numatytai įjungtas; niekada pakartotiniam); **RUN** režime laukas neliečiamas: užtenka vieno spustelėjimo. Po didesnio nei 150 Hz QSY pradedama iš naujo.
 
 **Garso skimeris (imtuvo praleidžiamoji juosta).** Kai laukas įjungtas (numatytai), tas pats radijo garsas taip pat siunčiamas skimeriui, kuris **vienu metu dekoduoja visus CW filtro viduje** (nuo 200 iki 3200 Hz tono, iki 8 signalų, pirmiausia stipriausius, net nutolusius tik 70 Hz), ne tik esantį ties pitch. Šaukiniai, kurie kviečia **CQ arba TEST** (pvz., «CQ IZ0JNY», «TEST IZ0JNY») arba kartojasi, patenka į band map kaip **SKM** spotai (žydras rombas, «SKM nn wpm»), tikruoju dažniu: dial + (tonas − pitch), CW-R režime atvirkščiai. Kad matytumėte daugiau, verta naudoti platų filtrą (2,4–3 kHz); siuntimo metu skimeris neklauso, o po kiekvieno QSY pradeda iš naujo. Skydelio būsenos eilutė rodo, kiek kanalų atidaryta ir kiek spotų jis pateikė. Jis gerai susidoroja su švariais signalais nuo maždaug 5 dB virš triukšmo 500 Hz juostoje (apie 10 dB jo 31 Hz kanale), net esant 38 WPM; esant QRM, stipriam QSB ar netolygiam rankiniam manipuliavimui jis gali prarasti ar supainioti ženklus, todėl galioja tik tai, kas kartojasi arba eina po CQ/TEST.
+
+**MASTER.SCP ir call history valdomas dekodavimas.** Kai laukas įjungtas (numatytai; Impostazioni › Radio, keyer e audio (Nustatymai › Transiveris, manipuliatorius ir garsas), galioja CW ir RTTY), dekoderio ir skimerių šaukiniai lyginami su tais, kuriuos tikimasi išgirsti: MASTER.SCP/Master.dta, call history, jau žurnale esantys šaukiniai ir esantys band map (pastarieji du sveria daugiau). Lyginant atsižvelgiama į tipines režimo klaidas: CW – sukeisti, prarasti ar pertekliniai taškai ir brūkšniai (E↔T, S↔H, H↔5), klaidinga E ar T priekyje ar gale, suskilęs ženklas arba du susilieję (W → AT), neatpažintas ženklas «*»; RTTY – prarastas raidžių/skaitmenų perjungimas (DLQABC → DL1ABC) ir klaidingi kodo bitai; abiem atvejais dėl prarasto tarpo suklijuoti žodžiai («DL1ABCTEST»). Kelios to paties šaukinio kopijos su skirtingomis klaidomis sumuojamos. Taisyklės: perskaitytas šaukinys, kuris jau yra sąraše, **nekeičiamas**, nebent yra daug stipresnių įrodymų; tinkamos formos šaukinys, kurio nėra jokiame sąraše (**nauja stotis**), lieka toks, koks yra, su **«?»**, ir taisomas tik tada, kai kandidatas jau yra žurnale arba band map; tekstas, kuris nėra šaukinys («TDL1ABC», «W*WP»), taisomas tik tada, kai kandidatas aiškiai labiausiai tikėtinas. **Priimtas tekstas niekada neperrašomas**: skydelyje lieka dekoduotas tekstas; pasiūlymas «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Iš dekoderio: DL1ABC (CQ · perskaityta TDL1ABC)) šalia rodo perskaitytą tekstą; **neaiškus** šaukinys rodomas su **«?»** ir blankesnis, o S&P režime pats patenka į lauką tik tada, kai keletą kartų atėjo vienodas be pataisymų (nauja stotis), niekada, jei tai neaiškus pataisymas; band map neaiškus SKM spotas rodomas kursyvu su «?» ir «forse …» (galbūt …, labiausiai tikėtina alternatyva), pataisytas spotas komentare nurodo «letto …» (perskaityta …). RTTY režime šaukiniai, kviečiami po CQ/TEST/DE/QRZ arba kartojami (taip pat Repeat Match { } žodžiuose), paryškinami ir pasiūlomi kaip CW, bet laukas pats neužpildomas. Varžybose, kurios draudžia duomenų bazes (pvz., WRTC), naudojami tik žurnalo šaukiniai. Matavimai bandymų stende (`YaBench calls`, sintetinis garsas su tikrais MASTER.SCP šaukiniais, vienas iš penkių pašalintas iš sąrašo kaip nauja stotis): teisingi šaukiniai CW nuo 52 iki 55 % (58 % su band map), RTTY su DeepRTTY nuo 66 iki 68 % (73 % su band map; esant −12 dB nuo 24 iki 34 %, 48 % su band map), nė vienas teisingas šaukinys nepakeistas klaidingu ir nė viena nauja stotis nesugadinta; išsamiau tools/bench/README.md.
 
 ## 8. RTTY
 
@@ -595,18 +640,20 @@ Plotis, ryškumas ir kontrastas išsaugomi. Išjungtas tonas rodomas pridengtas 
 | Pelė ant teksto | Poveikis |
 |---|---|
 | spustelėjimas ant žodžio | į šaukinio lauką |
-| Shift + spustelėjimas | į kontrolinio numerio lauką |
-| spustelėjimas ant skaičiaus, 6 simbolių lokatoriaus arba žodžio, sudaryto tik iš raidžių Q…P | į kontrolinio numerio lauką |
+| Shift + spustelėjimas | visas eilutės kontrolinis numeris (žr. toliau); jei eilutėje kontrolinio numerio nėra, žodis į kontrolinio numerio lauką |
+| spustelėjimas ant skaičiaus, 6 simbolių lokatoriaus arba žodžio, sudaryto tik iš raidžių Q…P; jau įrašius šaukinį, ir ant santrumpos be skaitmenų (KR, MA) | visas eilutės kontrolinis numeris, kaip Shift + spustelėjimas |
 | tempimas | pažymi; spustelėjimas naudoja pažymėtą tekstą |
 | dešinysis spustelėjimas ant žodžio | raidės ↔ skaitmenys (pvz., «TOO» → «599», «QPQ» → «101»); dar kartą – grįžta į gautą pavidalą |
 
 Dešiniuoju spustelėjimu konvertuoti žodžiai rodomi oranžiškai.
 
+**Visos eilutės kontrolinis numeris.** Spustelėjus kontrolinį numerį, visi laukai užpildomi iš karto, pakartotas reikšmes imant tik vieną kartą: «599 123 123» → 599 ir 123; «599 KR KR» → 599 ir KR; «599 05 MA 05 MA» → 599, 05 ir MA. Šaukiniai, TU, DE, BK ir kiti tarnybiniai žodžiai praleidžiami. Jei pakartojimai nesutampa («599 123 128»), į lauką įrašoma labiausiai tikėtina reikšmė (esanti sąraše, paskui dažniausiai kartojama, paskui artimiausia jau gautam tos pačios stoties eilės numeriui), o po laukais rodoma **«scambio incerto: Nr 123/128 — controlla»** (neaiškus kontrolinis numeris: Nr 123/128 — patikrinkite), kol nepakeisite laukų. Galioja visose RTTY varžybose ir kituose skaitmeniniuose režimuose.
+
 **Prarasti skaitmenys (prarastas FIGS).** RTTY režime skaičius gali ateiti raidėmis: dešimt viršutinės eilės raidžių (Q W E R T Y U I O P) yra skaitmenys 1…0. Reikšmė, nusiųsta į skaitinį lauką (RST, eilės numeris, zona…), konvertuojama savaime, bet tik jei rezultatas tikėtinas tam laukui (RST 5x9, CQ zona 1–40…). Raidiniuose laukuose ir šaukinyje niekas nesikeičia. Reikšmė patenka į pirmą tuščią kontrolinio numerio lauką (arba su 599/59), praleidžiant RST.
 
 ### WAE QTC RTTY režime
 
-Kai įjungtas QTC režimas (Ctrl+Z), o skydelis nustatytas į «Ricezione» (Priėmimas), priimto teksto eilutės `hhmm NOMINATIVO numero` (hhmm ŠAUKINYS numeris) savaime užpildo QTC lentelę (9 skyrius).
+Kai įjungtas QTC režimas (Ctrl+Z), o skydelis nustatytas į «Ricezione» (Priėmimas), priimto teksto eilutės `hhmm NOMINATIVO numero` (hhmm ŠAUKINYS numeris) savaime užpildo QTC lentelę (9 skyrius). O kai priimant atidarytas **QTC langas** (Alt+Q), spustelėjus priimto teksto eilutę ji visa nukopijuojama į pirmą laisvą lango eilutę: tinka `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (laikas 3–4 skaitmenys, numeris 1–4 skaitmenys); spustelėjus `QTC 3/10` užpildoma serija. Eilučių formatą bus galima pritaikyti prie kitų programų formato.
 
 ## 9. SSB, balso pranešimai ir QTC
 
@@ -634,13 +681,49 @@ Kiekvienam klavišui – eilutė **SSB F1…F12**:
 | ■ | sustabdo perklausymą |
 | composta (sudedamas) | po failo šaukinys ištariamas raidė po raidės |
 
-**Sudedamas balsas.** Profilio aplanke `voce` (**Impostazioni › Apri cartella messaggi vocali…**, Nustatymai › Atidaryti balso pranešimų aplanką…) įdėkite po vieną įrašą kiekvienai raidei ir skaitmeniui: `a.wav` … `z.wav`, `0.wav` … `9.wav`, ir `stroke.wav` brūkšniui «/». Pranešimas, pažymėtas «composta», šiais įrašais ištaria lauke esantį šaukinį.
+**Sudedamas balsas.** Profilio aplanke `voce` (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Nustatymai › Makrokomandos ir balso pranešimai… › Sudedamas balsas › Atidaryti aplanką) įdėkite po vieną įrašą kiekvienai raidei ir skaitmeniui: `a.wav` … `z.wav`, `0.wav` … `9.wav`, ir `stroke.wav` brūkšniui «/». Pranešimas, pažymėtas «composta», šiais įrašais ištaria lauke esantį šaukinį.
 
 > ℹ Pastaba: Linux ir macOS sistemose failų pavadinimuose skiriamos didžiosios ir mažosios raidės: naudokite mažąsias (`a.wav`).
 
 **TCI.** Su **Audio e PTT via TCI** (Garsas ir PTT per TCI; 10 skyrius) pranešimai vietoj garso plokštės siunčiami į SunSDR/ExpertSDR transiverį per TCI, įskaitant PTT.
 
 Siuntimo metu F mygtukas apačioje dešinėje rodo `▶ Fn etichetta` (etiketė). Jei failo nėra, programa apie tai praneša.
+
+### Triukšmo slopinimas priimant (RNNoise)
+
+> **SVARBU — klausomasi per kompiuterį, ne per transiverį.** Išvalytas garsas sklinda **tik iš prie kompiuterio prijungtų ausinių ar garsiakalbių** (išėjimas, pasirinktas **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Nustatymai › Transiveris, manipuliatorius ir garsas › Garsas › Išėjimas klausymuisi)). **Transiverio** garsiakalbis ir ausinių lizdas ir toliau duoda originalų garsą su visu triukšmu: programa negali to pakeisti. Sumažinkite transiverio garsą (arba perjunkite ausines į kompiuterį), kitaip girdėsite abu garsus kartu, pasislinkusius keliomis dešimtimis milisekundžių. Pirmą kartą įjungus programa tai primena pranešimu.
+
+SSB, AM ir FM režimuose programa gali išvalyti priimamą garsą su **RNNoise** – nedideliu neuroniniu tinklu, šalinančiu triukšmą iš kalbos (Xiph.Org, BSD licencija). Tai bandomoji funkcija, **numatytai išjungta**.
+
+Kelias: transiverio garsas (tas pats **Ingresso (dalla radio)** (Įėjimas, iš transiverio) kaip dekoderių, arba transiverio tinklo garsas su **Audio dalla rete** (Garsas iš tinklo)) → 48 kHz → RNNoise 10 ms dalimis → maišymas su originalu → kompiuterio **Uscita per l'ascolto** (Išėjimas klausymuisi).
+
+| Laukas (Impostazioni › Radio, keyer e audio › Audio) | Numatytai | Ką daro |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (Triukšmo slopinimas SSB (neuroninis tinklas RNNoise)) | išjungta | įjungia išvalytą klausymąsi kompiuterio ausinėse |
+| Uscita per l'ascolto (cuffie del PC) (Išėjimas klausymuisi (kompiuterio ausinės)) | numatytasis | kompiuterio garso plokštė ar ausinės; **ne** prie transiverio prijungta garso plokštė (ji skirta siuntimui) |
+| Miscela (% di audio ripulito) (Maišymas (% išvalyto garso)) | 70 | 100 = tik išvalytas garsas; 70 = 70 % išvalyto ir 30 % originalaus; 0 = tik originalus |
+| Riserva audio (ms) (Garso rezervas (ms)) | 30 | atsarga tarp įėjimo ir išėjimo: didesnė = mažiau trūkių, bet daugiau vėlinimo (su transiverio tinklo garsu bent 60) |
+
+**Ctrl+Shift+N** (arba spustelėjimas ant `NR` apatinėje juostoje, arba **Visualizza › Riduzione del rumore in SSB** (Rodinys › Triukšmo slopinimas SSB)) jį įjungia ir išjungia.
+
+**Tik telefonijoje.** CW, RTTY ir skaitmeniniuose režimuose garsas praeina **nepakitęs**: tinklas pastovius tonus palaiko triukšmu ir juos pašalina (bandymuose nuo 0 iki −50 dB priklausomai nuo lygio, t. y. nenuspėjamai). Kompiuterio ausinės bet kuriuo atveju toliau skamba.
+
+> ℹ Pastaba: Įėjimo plokštė lieka atidaryta ir CW bei RTTY dekoderiams: Windows ir macOS tai visada leidžia; Linux reikia PulseAudio arba PipeWire (arba ALSA įrenginio «default» su dsnoop), kitaip vienas iš jų negali jos atidaryti ir programa apie tai praneša.
+
+**Ko tikėtis** (matavimai su sintetine kalba, filtruota 300–2700 Hz, ir tos pačios juostos šnypštimu):
+
+| Signalas/triukšmas | Maišymas 70 % | Maišymas 100 % |
+|---|---|---|
+| 20 dB | šnypštimas tarp žodžių −9 dB, kalba nepakitusi | šnypštimas −16 dB, kalba nepakitusi, keli artefaktai |
+| 10 dB | šnypštimas −10 dB, kalba −2 dB, suprantamumas nepakitęs | šnypštimas −26 dB, kalba −2 dB, suprantamumas šiek tiek mažesnis |
+| 5 dB | šnypštimas −10 dB, kalba −4 dB | kalba −6 dB: prarandamos žodžių dalys |
+| 0 dB | jokios naudos | pašalina ir kalbą (−14 dB) |
+
+Praktiškai: su **stipriais ir vidutiniais** signalais klausytis daug ramiau (šnypštimas tarp žodžių dingsta); su signalais **ties riba** sumažinkite maišymą arba išjunkite, nes tinklas gali pašalinti ir silpną kalbą. Todėl numatytasis maišymas yra 70 %.
+
+**Vėlinimas ir CPU.** Apie 60–70 ms nuo įėjimo iki ausinių (10 ms garso plokštė, 20 ms tinklas, rezervas, 10 ms išėjimas). RNNoise naudoja apie 1–2 % vieno branduolio (0,12 ms kas 10 ms garso 2,3 GHz Xeon procesoriuje) ir mažiau nei 1 MB atminties. Apatinėje juostoje `NR 1,2 %` rodo naudojamą CPU; užvedus pelę matyti vėlinimas, pikas, kalbos tikimybė ir garso trūkiai (taip pat diagnostikos faile įvykus klaidai).
+
+**Kodėl 2018 m. modelis.** Naujausias RNNoise modelis (2025) pašalina SSB kalbą, kai žemieji dažniai žemiau 250–300 Hz nukirpti, kaip daro bet kuris SSB filtras (−20 dB net švariai kalbai); 2018 m. modelis (RNNoise 0.1.1) palieka ją nepaliestą. Išsamiau `native/rnnoise/README.md`.
 
 ### QTC (WAE)
 
@@ -658,6 +741,14 @@ WAE varžybose skydelis **QTC (WAE)** naudojamas QTC siųsti ir priimti. **Ctrl+
 | Registra serie (Įrašyti seriją) | įrašo QTC ir išvalo eilutes |
 
 Prieš įrašant tikrinama: stoties šaukinys, serija «numeris/eilutės» su tikrai užpildytomis eilutėmis, galiojantys laikai hhmm (3 skaitmenys tampa 4 su nuliu priekyje), numerio buvimas, riba vienai stočiai. QTC įskaičiuojami į rezultatą ir Cabrillo.
+
+**QTC langas (Alt+Q).** Atidaro atskirą langą lauke esančiam šaukiniui arba, jei laukas tuščias, paskutiniam QSO. Europiečiui jis atsidaro režimu **Ricezione** (Priėmimas): serijoje jau yra galimų eilučių skaičius (pvz., «/10», arba «/3», jei jau gavote 7), o žymeklis yra ant serijos numerio, kurį nurodo siuntėjas; eilutės virš 10 QTC vienai stočiai ribos išjungtos. CW ir SSB režimuose įrašykite diktuojamas eilutes (Enter ant numerio = kita eilutė); RTTY spustelėkite priimto teksto eilutes arba įklijuokite jas į lauką «Riga» (Eilutė). **Ctrl+Enter** įrašo seriją. Iš už Europos ribų (arba pasirinkus «Invio» (Siuntimas)) langas paruošia kitą seriją iš dar neperduotų QSO **eilės**: daugiausia 10, niekada pačios stoties QSO, neviršijant su ja likusių QTC, su serijos numeriu, einančiu po paskutinio išsiųsto; **Trasmetti serie** (Siųsti seriją) ją išsiunčia (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Pažymėti kaip perduotus) ją įrašo ir paruošia kitą.
+
+**Priminimas.** Po QSO su stotimi, kuri dar gali jums duoti QTC, pasirodo «QTC? 3 ancora possibili con W1AW» (QTC? dar 3 galimi su W1AW); **Shift+Alt+Q** siunčia «QTC?» CW arba RTTY režimu (telefonijoje klausiama balsu). Rašant šaukinį, eilutė po laukais rodo «QTC: 7 ricevuti, 3 ancora possibili» (QTC: gauta 7, dar galimi 3).
+
+**QTC kryptis.** CW ir SSB: tik iš ne Europos stočių Europos stotims. RTTY: DARC nuostatai (§12) sako «Only QTC traffic must be performed between different continents», t. y. tarp skirtingų žemynų stočių; europiečiui tai tas pats, kas «tik su likusiu pasauliu». Netinkamos krypties QTC pažymimas, bet neblokuojamas.
+
+**Daugiklių svoris.** WAE varžybose nauja šalis 80 m verta ×4, 40 m ×3, o 20, 15 ir 10 m ×2: eilutė po laukais ir band map tai rodo («+4 molt.»). Europiečiams W, VE, VK, ZL, ZS, JA, BY, PY ir Azijos Rusija skaičiuojamos pagal šaukinių sritis: nešiojamasis K1ABC/6 priskiriamas sričiai po brūkšnio (W6).
 
 ## 10. Transiveris, PTT, TUNE, tinklo transiveriai, stiprintuvai, sukimo įrenginiai
 
@@ -877,7 +968,7 @@ Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono 
 - **Ctrl+A**: parodo arba paslepia bandmap (dideliame išdėstyme stulpelis užsidaro ir žurnalas praplatėja);
 - **Impostazioni › Rete…** (Nustatymai › Tinklas…), skyriuje **Band map**: **tvarka** (dažniai didėjantys arba mažėjantys iš viršaus į apačią) ir **laisvi tarpai**: jei langelis pažymėtas, diapazono sritys, nutolusios nuo bet kurio spoto bent 500 Hz (CW, RTTY, skaitmeniniai) arba 3,5 kHz (SSB, AM, FM), nuspalvinamos pasirinkta spalva (numatyta permatoma žalia, #3338B000); abi reikšmės keičiamos ten. Jie skaičiuojami tik iš gautų spotų: tarpas be spotų eteryje nebūtinai laisvas;
 
-- spalvos kaip N1MM: žaliai tie, kurie verti bent dviejų skirtingų daugiklių, raudonai tie, kurie verti vieno, žydrai nauji, pilkai perbraukti pakartotiniai; būsena perskaičiuojama pagal žurnalą po kiekvieno pakeitimo, pagal diapazoną ir režimą;
+- spalvos kaip N1MM: žaliai tie, kurie verti bent dviejų skirtingų daugiklių, raudonai tie, kurie verti vieno, žydrai nauji, pilkai perbraukti pakartotiniai; blankiai pilkai (neperbraukti) stotys, su kuriomis nuostatai neleidžia jums užmegzti ryšio (ARRL DX iš Italijos: visi, kas nėra W/VE). Jos lieka matomos, laisvose CQ vietose laikomos užimtais dažniais, o Ctrl+Aukštyn/Žemyn jas praleidžia; būsena perskaičiuojama pagal žurnalą po kiekvieno pakeitimo, pagal diapazoną ir režimą;
 - **spoto komentaras svarbus**: programa iš jo nuskaito atidarytoms varžyboms reikalingas apsikeitimo reikšmes ir pagal jas nusprendžia, ar spotas yra daugiklis. Ji atpažįsta IOTA nuorodas («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatorius («JN61FW»; kai yra du lokatoriai pavidalu «IO91<ES>JN70», galioja antrasis – spotintos stoties), CQ zonas («Z14», «zone 14», «CQZ 14») ir ITU zonas («ITU 28»), varžybų sąrašų kodus (provincijos, JAV valstijos, VE provincijos, sekcijos…), kai komentare yra tik vienas arba yra raktinis žodis («PROV NA», «STATE IN», «DOK P03»). Įprasti žodžiai, panašūs į kodus (IN, OR, ME, NA, TO…), galioja tik po raktinio žodžio. Ką pasakė spotas, lieka žinoma tai stočiai net tada, kai vėliau ateina spotas be komentaro (pvz., iš RBN); jei komentaras nieko nesako, galioja žurnalas, call history, šalis (IOTA) ir žinomi lokatoriai;
 - IOTA varžybose šalia šaukinio rodoma nuskaityta nuoroda; jei daugiklis jau užmegztas spoto režimu, bet tame pačiame diapazone trūksta kitu režimu, parodoma **→SSB** (arba **→CW**), o atėjus spotui apačioje trumpas pranešimas («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Tai galioja visoms varžyboms, kurių daugikliai skaičiuojami pagal režimą;
 - spotai iš varžybose nenaudojamų diapazonų nepriimami; spotai varžybose nenaudojamais režimais nerodomi (režimas yra spote nurodytas, kitu atveju nustatomas pagal dažnį);
@@ -1003,7 +1094,7 @@ Meniu **File › Esporta** (Failas › Eksportuoti):
 |---|---|
 | Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 su varžybų antrašte ir kategorija, deklaruotu rezultatu ir QTC |
 | ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | po vieną failą `NOMINATIVO_banda.edi` kiekvienam diapazonui (REG1TEST), jūsų pasirinktame aplanke; kiekvieno SSB/CW QSO režimas nustatomas iš dviejų raportų (2 skaitmenys = telefonija, 3 skaitmenys = CW): 1 SSB, 2 CW, 3 išsiųsta SSB ir priimta CW, 4 išsiųsta CW ir priimta SSB. Mišriam QSO pakanka pataisyti priimtą raportą |
+| EDI (VHF)… | po vieną failą kiekvienam diapazonui (REG1TEST), niekada skirtingi diapazonai tame pačiame faile: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, jūsų pasirinktame aplanke; kiekvieno SSB/CW QSO režimas nustatomas iš dviejų raportų (2 skaitmenys = telefonija, 3 skaitmenys = CW): 1 SSB, 2 CW, 3 išsiųsta SSB ir priimta CW, 4 išsiųsta CW ir priimta SSB. Mišriam QSO pakanka pataisyti priimtą raportą |
 | CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL etiketės, CSV spausdinimui) | `NOMINATIVO_CONTEST_QSL.csv` |
 | Riepilogo punteggio… (Rezultato suvestinė…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, taškai ir daugikliai pagal diapazonus, pakartotiniai, QTC, ODX, rezultatas |
@@ -1096,11 +1187,12 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 | Filtro CW della radio (Hz) (Transiverio CW filtras) | 500 | transiverio filtro plotis: dekoderis ieško ten, o krioklys jį rodo |
 | Pitch CW (Hz) | 600 | transiveryje nustatytas priimamo CW tonas |
 | Nominativo dal decodificatore (Šaukinys iš dekoderio) | įjungta | S&P režime atpažintas šaukinys pats įrašomas į tuščią lauką; RUN režime tik pasiūlomas |
+| Decodifica guidata da MASTER.SCP e call history (MASTER.SCP ir call history valdomas dekodavimas) | įjungta | dekoderio ir skimerių (CW ir RTTY) šaukiniai lyginami su MASTER.SCP, call history, žurnalu ir band map; neaiškūs su «?», priimtas tekstas niekada neperrašomas |
 | Skimmer audio (banda passante del ricevitore) (Garso skimeris, imtuvo praleidžiamoji juosta) | įjungta | vienu metu dekoduoja visus CW radijo filtro viduje ir įrašo juos į band map (SKM) |
 | Canali dello skimmer audio (Garso skimerio kanalai) | 8 | vienu metu dekoduojami signalai (1–16) |
 | SNR minimo dello skimmer audio (dB) (Garso skimerio mažiausias SNR, dB) | 10 | 4–30; mažesnis = daugiau silpnų signalų, bet daugiau klaidų |
 
-**Audio** (Garsas): **Ingresso (dalla radio)** (Įėjimas, iš transiverio) ir **Uscita (verso la radio)** (Išėjimas, į transiverį), pagal numatytuosius nustatymus – numatytosios garso plokštės.
+**Audio** (Garsas): **Ingresso (dalla radio)** (Įėjimas, iš transiverio) ir **Uscita (verso la radio)** (Išėjimas, į transiverį), pagal numatytuosius nustatymus – numatytosios garso plokštės. Toliau **riduzione del rumore in SSB** (triukšmo slopinimas SSB; RNNoise, numatytai išjungta), **Uscita per l'ascolto** (Išėjimas klausymuisi: **kompiuterio** ausinės ar garsiakalbiai; išvalytas garsas girdimas tik ten, ne per transiverį), **Miscela** (Maišymas, 70 %) ir **Riserva audio** (Garso rezervas, 30 ms): 9 skyrius.
 
 **Schermo** (Ekranas): **Disegno software** (Programinis piešimas) – kai su senomis vaizdo tvarkyklėmis langas juodas, mirga arba stringa; galioja nuo kito paleidimo.
 
@@ -1133,8 +1225,8 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
 | Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Pastaba vykstančiam QSO (Alt+N) |
 | Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
-| Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai; Enter: ESM ↔ CT/QARTest stilius; **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes); Atidaryti balso pranešimų aplanką (`voce`) |
-| Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Tikrinti programos atnaujinimus, Automatinė patikra taip/ne; diagnostikos failas; Apie ir padėkos |
+| Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai (su mygtuku aplankui `voce`); **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes) |
+| Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos |
 
 ## 16. Spartieji klavišai
 
@@ -1157,6 +1249,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Ctrl+A | parodo arba paslepia bandmap / klasterį |
 | Ctrl+O | veiklos valandos ir pertraukos (5 skyrius) |
 | Ctrl+B / Ctrl+Shift+B | pasuka sukimo įrenginį į stotį / sustabdo sukimo įrenginį |
+| Ctrl+Shift+N | triukšmo slopinimas SSB (RNNoise) įjungtas / išjungtas; girdimas tik per prie kompiuterio prijungtas ausines (9 skyrius) |
 | Alt+F3 | spotas į klasterį apie lauke esantį šaukinį (arba paskutinio QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: savo šaukinys dabartiniame dažnyje (patikrinkite, ar nuostatai tai leidžia) |
 | Alt+T | komanda klasteriui |
@@ -1169,6 +1262,8 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atšaukia paskutinį žurnalo pakeitimą |
 | Ctrl+Z | QTC režimas (tik varžybose su QTC) |
+| Alt+Q | WAE QTC langas: priėmimas arba serijos siuntimas iš už Europos ribų |
+| Shift+Alt+Q | prašo «QTC?» CW arba RTTY režimu |
 | Ctrl+K, Alt+K | CW režime CW klaviatūra; RTTY režime laisvo teksto skydelis |
 | Ctrl+↑ / Ctrl+↓ | ankstesnis / kitas nepakartotinis spotas (perjungia į S&P) |
 | PgUp / PgDn | CW greitis ±2 WPM |
@@ -1271,6 +1366,7 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | Icom per tinklą | perkelta iš wfview (GPL-3), kuris savo ruožtu paremtas kappanhang (HA2NON, ES1AKOS, W6EL) |
 | Italab | iš IC8TEM PC Controller 1K |
 | Garsas | miniaudio |
+| Triukšmo slopinimas SSB | RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas `RNNOISE-BSD.txt`) |
 | Šalys | AD1C cty.dat (country-files.com) |
 | CQ ir ITU zonos | HB9HIL/hamradio-zones-geojson (MIT) |
 | Sąsaja | Avalonia (MIT); šriftai Inter ir Roboto Mono (SIL Open Font License) |

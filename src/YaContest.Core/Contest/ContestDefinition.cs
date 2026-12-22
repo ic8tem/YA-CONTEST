@@ -170,7 +170,7 @@ public sealed class ExchangeField
     /// <summary>Nome di un elenco di valori ammessi (es. "it_prov", "asc", "arrl_sections").</summary>
     public string? List { get; set; }
     /// <summary>Un valore fuori da <see cref="List"/> non blocca la registrazione: resta com'è scritto, con un avviso nella riga
-    /// e nei QSO da rivedere di File › Verifica del regolamento (UBA DX: sezione UBA non in elenco).</summary>
+    /// e nei QSO da rivedere di File › Verifica del regolamento (UBA DX: sezione UBA non in elenco; SP DX RTTY: powiat).</summary>
     public bool ListWarnOnly { get; set; }
     public bool Optional { get; set; }
 }

@@ -39,7 +39,8 @@ public sealed class MultWindow : Window
     /// Riepilogo di un tipo di moltiplicatore: quanti lavorati su quanti possibili e quali mancano, quando l'insieme è noto
     /// (elenchi del contest: province, stati USA, sezioni…; zone CQ/ITU; IOTA per continente dall'elenco ufficiale).
     /// </summary>
-    void Summary(ContestSession s, YaContest.Core.Contest.MultRule rule, IEnumerable<string> workedVals)
+    void Summary(ContestSession s, YaContest.Core.Contest.MultRule rule, IEnumerable<string> workedVals,
+        IReadOnlyList<string>? bands = null, IReadOnlyDictionary<string, HashSet<string>>? bandsOf = null)
     {
         var worked = new HashSet<string>(workedVals, StringComparer.OrdinalIgnoreCase);
         List<(string Code, string Name)>? all = null; string? iotaField = null;
@@ -81,15 +82,31 @@ public sealed class MultWindow : Window
         if (all == null || all.Count == 0) return;
         var missing = all.Where(x => !worked.Contains(x.Code)).ToList();
         _body.Children.Add(Ui.Text($"Lavorati {all.Count - missing.Count} su {all.Count}; mancano {missing.Count}", 12, true, "YaText"));
-        if (missing.Count == 0 || missing.Count > 400) return;
+        if (missing.Count > 0 && missing.Count <= 400) _body.Children.Add(Codes(missing));
+        // moltiplicatori per banda (powiat dello SP DX RTTY, province, stati…): lavorati e mancanti banda per banda
+        if (bands is { Count: > 1 } && rule.Per.StartsWith("band", StringComparison.OrdinalIgnoreCase))
+        {
+            var empty = new HashSet<string>();
+            foreach (var b in bands)
+            {
+                var miss = all.Where(x => !(bandsOf != null && bandsOf.TryGetValue(x.Code, out var bs) ? bs : empty).Contains(b)).ToList();
+                var head = $"{b} m: lavorati {all.Count - miss.Count} su {all.Count}" + (miss.Count > 0 ? $", mancano {miss.Count}" : ", completi");
+                if (miss.Count == 0 || miss.Count > 400) { _body.Children.Add(Ui.Text(head, 12, false, "YaText")); continue; }
+                _body.Children.Add(new Expander { Header = head, Content = Codes(miss), HorizontalAlignment = HorizontalAlignment.Stretch });
+            }
+        }
+    }
+
+    static WrapPanel Codes(IEnumerable<(string Code, string Name)> list)
+    {
         var wp = new WrapPanel();
-        foreach (var (code, name) in missing)
+        foreach (var (code, name) in list)
         {
             var tb = Ui.Text(code, 12, false, "YaMuted", true); tb.Margin = new Thickness(0, 0, 10, 2);
             if (name.Length > 0) ToolTip.SetTip(tb, name);
             wp.Children.Add(tb);
         }
-        _body.Children.Add(wp);
+        return wp;
     }
 
     static string ModeCol(Mode m) => m switch { Mode.CW => "CW", Mode.SSB or Mode.FM or Mode.AM => "SSB", _ => "DIG" };
@@ -121,7 +138,7 @@ public sealed class MultWindow : Window
             if (!table.TryGetValue(rule.Id, out var t) || t.Vals.Count == 0)
             {
                 _body.Children.Add(Ui.Text($"{label}: nessuno ancora", 13, true, "YaMult"));
-                Summary(s, rule, Array.Empty<string>());
+                Summary(s, rule, Array.Empty<string>(), bands);
                 continue;
             }
             var vals = t.Vals.Where(kv => f.Length == 0 || kv.Key.Contains(f, StringComparison.OrdinalIgnoreCase)).OrderBy(kv => int.TryParse(kv.Key, out var n) ? n : int.MaxValue).ThenBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).ToList();
@@ -153,7 +170,7 @@ public sealed class MultWindow : Window
             for (int i = 0; i < bands.Count; i++) Cell(row, 1 + i, t.Vals.Count(kv => kv.Value.B.Contains(bands[i])).ToString(), true);
             for (int i = 0; i < modes.Count; i++) Cell(row, 2 + bands.Count + i, t.Vals.Count(kv => kv.Value.M.Contains(modes[i])).ToString(), true);
             _body.Children.Add(g);
-            Summary(s, rule, t.Vals.Keys);
+            Summary(s, rule, t.Vals.Keys, bands, t.Vals.ToDictionary(kv => kv.Key, kv => kv.Value.B, StringComparer.OrdinalIgnoreCase));
             _ = cols;
         }
     }

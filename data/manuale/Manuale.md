@@ -222,7 +222,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 **Check partial.** Quattro gruppi: nominativi di MASTER.SCP/Master.dta che contengono quello che scrivi (quello identico in colore), **N+1** (nominativi che differiscono di un segno, ordinati per l'errore tipico del modo), **Nel log** (ultimi QSO con nominativi simili; in grigio quelli sulla banda attuale), **Call history / locatore**. Clic su un nominativo: va nel campo del nominativo.
 
-**Moltiplicatori per banda e per modo** (**Visualizza › Moltiplicatori per banda e per modo…** o **Ctrl+M**): una finestra con una tabella per ogni tipo di moltiplicatore (paese, zona, IOTA, provincia…); per ogni valore collegato un segno di spunta nelle colonne delle bande e dei modi (CW, SSB, DIG) dove l'hai già lavorato, e in fondo i totali. Si aggiorna da sola a ogni QSO; la casella **Cerca** filtra (es. DL, 14, EU-031). Sotto ogni tabella c'è il riepilogo: quanti ne hai lavorati su quanti possibili e l'elenco di quelli che mancano, quando l'insieme è noto (province, stati USA, sezioni e gli altri elenchi del contest; zone CQ 1–40 e ITU 1–90); nell'IOTA, con l'elenco ufficiale caricato, il conto per continente (EU, AF, AS, NA, OC, SA, AN). Nella mappa, la scelta **Isole IOTA** mostra i gruppi lavorati in arancio su tutti i gruppi dell'elenco.
+**Moltiplicatori per banda e per modo** (**Visualizza › Moltiplicatori per banda e per modo…** o **Ctrl+M**): una finestra con una tabella per ogni tipo di moltiplicatore (paese, zona, IOTA, provincia…); per ogni valore collegato un segno di spunta nelle colonne delle bande e dei modi (CW, SSB, DIG) dove l'hai già lavorato, e in fondo i totali. Si aggiorna da sola a ogni QSO; la casella **Cerca** filtra (es. DL, 14, EU-031). Sotto ogni tabella c'è il riepilogo: quanti ne hai lavorati su quanti possibili e l'elenco di quelli che mancano, quando l'insieme è noto (province, stati USA, sezioni e gli altri elenchi del contest; zone CQ 1–40 e ITU 1–90); nell'IOTA, con l'elenco ufficiale caricato, il conto per continente (EU, AF, AS, NA, OC, SA, AN). Per i moltiplicatori che contano per banda (per esempio i powiat dello SP DX RTTY, 380 sigle) c'è anche una riga per banda, «20 m: lavorati 12 su 380, mancano 368»: un clic la apre con l'elenco di quelli che mancano su quella banda. Nella mappa, la scelta **Isole IOTA** mostra i gruppi lavorati in arancio su tutti i gruppi dell'elenco.
 
 **Andamento del rate** (**Visualizza › Andamento del rate…** o **Ctrl+R**): una finestra che si aggiorna da sola dopo ogni QSO (e ogni 30 secondi, perché il rate degli ultimi minuti cambia anche senza QSO nuovi). I doppi non contano.
 
@@ -434,7 +434,7 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 - zona CQ o ITU diversa da quella attesa: dalla call history, o da cty.dat nei paesi con una zona sola (per USA, Canada, Russia asiatica, Australia, Brasile e gli altri paesi con più zone solo dalla call history). Le /MM del CQ WW non si confrontano.
 - contest VHF: distanza oltre il massimo plausibile per la banda e il modo, «spesso un locatore copiato male». Massimi in fonia e CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 e 9 cm 1000, 6 e 3 cm 900, 24 GHz 600, onde millimetriche 400–200; con FT8/FT4 e meteor scatter (MSK144, JT6M, FSK441) un po' di più (2 m: 2500 e 2400 km). I 6 m (Es, F2) non si controllano.
 - ARRL 160 m: sezione ARRL/RAC che non torna con l'area del nominativo (es. W1ABC che passa STX; KH6 = PAC, KL7 = AK, KP4 = PR o VI, VE3 = ONE/ONN/ONS/GH). Durante il QSO lo stesso avviso compare sotto i campi («— accettata come scritta») e il QSO si registra com'è: negli USA si può operare fuori dalla propria area, il portatile «W1ABC/5» vale per l'area 5.
-- valore accettato fuori dall'elenco (es. «sezione QQQ non in elenco» nei contest UBA).
+- valore accettato fuori dall'elenco (es. «sezione QQQ non in elenco» nei contest UBA, o un powiat dello SP DX RTTY che non è nell'elenco ufficiale).
 
 **ARRL 10 m, scambio misto.** W/VE e XE (anche KH6 e KL7) mandano stato o provincia, i DX un progressivo. Se un DX manda una sigla o un W/VE/XE manda un numero, il QSO si registra come scritto, con un avviso sotto i campi («… — accettato come scritto») che non blocca; la verifica del regolamento dice quanti sono. Il QSO vale i suoi punti; un numero al posto dello stato non dà il moltiplicatore, mentre per un DX il moltiplicatore viene comunque dal nominativo.
 
@@ -638,12 +638,14 @@ Idea di 2Tone (G3YYD). In un contest nominativi e scambi si ripetono («IC8TEM I
 | Mouse sul testo | Effetto |
 |---|---|
 | clic su una parola | nel campo del nominativo |
-| Maiusc + clic | in un campo dello scambio |
-| clic su un numero, su un locatore di 6 caratteri, o su una parola fatta solo delle lettere Q…P | in un campo dello scambio |
+| Maiusc + clic | tutto lo scambio della riga (vedi sotto); se nella riga non c'è uno scambio, la parola in un campo dello scambio |
+| clic su un numero, su un locatore di 6 caratteri, o su una parola fatta solo delle lettere Q…P; con il nominativo già scritto, anche su una sigla senza cifre (KR, MA) | tutto lo scambio della riga, come Maiusc + clic |
 | trascinare | seleziona; il clic usa la selezione |
 | tasto destro su una parola | lettere ↔ cifre (es. «TOO» → «599», «QPQ» → «101»); di nuovo, torna come ricevuta |
 
 Le parole convertite col tasto destro compaiono in arancione.
+
+**Scambio di tutta la riga.** Un clic sullo scambio riempie tutti i campi in una volta, prendendo i valori ripetuti una volta sola: «599 123 123» → 599 e 123; «599 KR KR» → 599 e KR; «599 05 MA 05 MA» → 599, 05 e MA. Nominativi, TU, DE, BK e le altre parole di servizio si saltano. Se le ripetizioni non coincidono («599 123 128») va nel campo il valore più probabile (quello in elenco, poi il più ripetuto, poi il più vicino al progressivo già ricevuto dalla stessa stazione) e sotto i campi compare **«scambio incerto: Nr 123/128 — controlla»**, finché non cambi i campi. Vale in tutti i contest RTTY e negli altri modi digitali.
 
 **Cifre perse (FIGS perso).** In RTTY un numero può arrivare in lettere: le dieci lettere della riga alta (Q W E R T Y U I O P) sono le cifre 1…0. Un valore mandato a un campo numerico (RST, progressivo, zona…) si converte da solo, ma solo se il risultato è plausibile per quel campo (RST 5x9, zona CQ 1–40…). Nei campi alfabetici e nel nominativo non cambia nulla. Il valore va nel primo campo dello scambio vuoto (o con 599/59), saltando l'RST.
 

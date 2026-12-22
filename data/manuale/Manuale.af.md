@@ -195,7 +195,7 @@ Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; groot
 
 **Per venstergedeelte.** Onder die algemene velde is daar 'n tabel met een ry vir elke deel van die venster: Logboek, Bandmap en cluster, Check partial, Ontvangde teks (RTTY/CW), Punte, QTC, Kaart en Invoerreël (roepsein, uitruilvelde en die inligtingsreëls daaronder; nie die F1–F12-sleutels nie). Kies vir elkeen die **lettertipe** («come il resto» (soos die res) = die algemene een) en die **grootte** in punte, met verwysing na die hoofteks van die gedeelte (byvoorbeeld die roepseine van check partial of die roepseinveld); «auto» = verstekgrootte, tussen hakies aangedui. Die res van die gedeelte (titels, opskrifte, velde) groei of krimp eweredig, ook die roepseine wat in die bandmap geteken word en die skrif op die kaart. Die voorskou wys die keuse; **Ripristina** (Herstel) stel 'n ry terug na «come il resto / auto», **Ripristina tutte le sezioni** (Herstel alle gedeeltes) stel almal terug. Die keuses geld dadelik ná OK, sonder om weer te begin, en kom by die algemene Grootte (%).
 
-**Tema** (kieslys Visualizza › Tema (Aansig › Tema)) kies een van die ses temas van NBMODES-IC8TEM: **Chiaro** (Lig), **Notte** (Nag), **Nero** (Swart), **Pastello azzurro** (Pastelblou), **Malva** (Malva) en **Scia meteorica** (Meteoorspoor) (Notte, Nero en Scia meteorica is donker). Die kolletjie merk die tema in gebruik; die verandering geld dadelik, sonder om te herbegin, ook vir band map, kaarte en dialoogvensters, en bly gestoor. By verstek is die tema Notte; wie die ou donker tema gebruik het, kry Notte, wie die ligte gebruik het, kry Chiaro.
+**Tema** (kieslys Visualizza › Tema (Aansig › Tema)) kies een van die ses temas van NBMODES-IC8TEM: **Chiaro** (Lig), **Notte** (Nag), **Nero** (Swart), **Pastello azzurro** (Pastelblou), **Malva** (Malva) en **Scia meteorica** (Meteoorspoor) (Notte, Nero en Scia meteorica is donker), of, ná die skeidingslyn, een van die drie eie temas van YA-CONTEST, almal donker en bedoel vir lang sessies: **Arancione** (Oranje: warm bruin agtergrond, kontroles in oranje, waarskuwings in goudgeel), **Verde** (Groen: donkergroen konsole, vermenigvuldigers van die tweede reeks in lemmetjiegroen) en **Rosso** (Rooi: amper swart agtergrond met rooi aksente, min blou lig: geskik vir die nag). In die drie temas bly die statuskleure onderskeibaar: nuwe roepsein in ligblou (in Rosso in bleek goud), nuwe vermenigvuldiger in rooi, duplikaat in grys deurgehaal. Die kolletjie merk die tema in gebruik; die verandering geld dadelik, sonder om te herbegin, ook vir band map, kaarte en dialoogvensters, en bly gestoor. By verstek is die tema Notte; wie die ou donker tema gebruik het, kry Notte, wie die ligte gebruik het, kry Chiaro.
 
 ### Die panele
 
@@ -204,6 +204,16 @@ Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; groot
 **Check partial.** Vier groepe: roepseine uit MASTER.SCP/Master.dta wat bevat wat jy tik (die identiese in kleur), **N+1** (roepseine wat met een teken verskil, gesorteer volgens die tipiese fout van die modus), **Nel log** (In die logboek: laaste QSO's met soortgelyke roepseine; in grys dié op die huidige band), **Call history / locatore** (Call history / lokator). Klik op 'n roepsein: dit gaan na die roepseinveld.
 
 **Vermenigvuldigers per band en per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Aansig › Vermenigvuldigers per band en per modus…) of **Ctrl+M**): 'n venster met 'n tabel vir elke soort vermenigvuldiger (land, sone, IOTA, provinsie…); vir elke gewerkte waarde 'n regmerkie in die kolomme van die bande en modusse (CW, SSB, DIG) waar jy dit reeds gewerk het, en onder die totale. Dit werk homself by elke QSO by; die veld **Cerca** (Soek) filtreer (bv. DL, 14, EU-031). Onder elke tabel is daar 'n opsomming: hoeveel jy gewerk het uit hoeveel moontlikes en die lys van dié wat ontbreek, wanneer die versameling bekend is (provinsies, VSA-state, seksies en die ander lyste van die kompetisie; CQ-sones 1–40 en ITU-sones 1–90); by IOTA, met die amptelike lys gelaai, die telling per kontinent (EU, AF, AS, NA, OC, SA, AN). In die kaart wys die keuse **Isole IOTA** (IOTA-eilande) die gewerkte groepe in oranje bo-oor al die groepe van die lys.
+
+**Rate-verloop** (**Visualizza › Andamento del rate…** (Aansig › Rate-verloop…) of **Ctrl+R**): 'n venster wat homself ná elke QSO bywerk (en elke 30 sekondes, want die rate van die laaste minute verander ook sonder nuwe QSO's). Duplikate tel nie.
+
+- Bo die rates in QSO's/uur: **laaste 10 QSO's** en **laaste 100 QSO's** (soos in die statusbalk: die QSO's gedeel deur die tyd van die oudste van hulle tot nou), **laaste 60 minute**, **laaste 10 minute**, en die **beste 60 minute** en **beste 10 minute** van die kompetisie met die tyd waarop hulle geëindig het.
+- Die boonste grafiek: die QSO's van elke UTC-uur, verdeel volgens **band**, volgens **modus** of in **run / S&P** (keuse **Barre** (Stawe)). Vaste kleure wat ook onderskei kan word deur mense wat kleure nie goed sien nie; bo agt bande of modusse gaan die laastes na «altre» (ander). Beweeg jy die muis oor 'n uur, verskyn die besonderhede: QSO's, punte, nuwe vermenigvuldigers, die verdeling volgens band/modus, run en S&P, die kumulatiewe totale en, as daar een is, die vorige logboek op dieselfde uur.
+- Die onderste grafiek, met dieselfde tydas: die kumulatiewe **QSO's**, **QSO-punte** of **telling** (keuse **Cumulato** (Kumulatief)). Die stippellyn loop voort tot die einde van die kompetisie teen die rate van die laaste 60 minute.
+- **Confronta con** (Vergelyk met): 'n logboek van dieselfde kompetisie (gewoonlik dié van verlede jaar) uit die logboekgids, of **Altro file…** (Ander lêer…); dit word gestreep gewys, volgens ure vanaf die begin belyn, met die kumulatiewe QSO's of punte. **Togli** (Verwyder) versteek dit.
+- Die tabelle **Per banda** (Per band) en **Per modo** (Per modus): QSO's, punte, nuwe vermenigvuldigers, aandeel in die totaal en QSO's van die laaste uur.
+- **Proiezione a fine contest** (Projeksie tot die einde van die kompetisie): begin (die volle uur van die eerste QSO) en einde (uit die duur in die reëls, as die definisie dit aandui), gemiddelde en huidige rate, hoeveel QSO's aan die einde teen die huidige en teen die gemiddelde rate, en 'n geskatte telling met die huidige vermenigvuldigers (in werklikheid groei hulle nog: dit is 'n versigtige skatting).
+- **Obiettivo** (Doelwit): tik 'n aantal QSO's of punte in; die venster sê hoeveel nog ontbreek en watter rate tot die einde nodig is, en vergelyk dit met die huidige. Die doelwit bly gestoor.
 
 **Telling.** Tabel per band met QSO's, punte en 'n kolom vir elke soort vermenigvuldiger, dan die totale, die telling, die formule, (vanaf 50 MHz) die kolomme **Media pt** (Gem. pt) (punte per QSO, met die berekening van die reëls) en **Media km** (Gem. km) (werklike gemiddelde afstand, sonder vermenigvuldigers of bonuspunte), die duplikate, die rate oor die laaste 10 en 100 QSO's en die duur.
 
@@ -370,6 +380,24 @@ Die venster **Modifica QSO** (Wysig QSO):
 | Scambio inviato (Gestuurde uitruiling) | soos dit in die Cabrillo verskyn (bv. 599 015) |
 
 Jy wysig 'n kopie: die QSO in die logboek verander eers met OK. Ontdoen geld vir invoere, wysigings en skrappings wat gedoen is sedert die logboek oopgemaak is.
+
+### Aktiwiteitsure en pouses (Ctrl+O)
+
+Baie reëls beperk die aktiwiteitsure van die enkeloperateur: CQ WPX 36 uit 48 uur, WAE 36 uit 48, ARRL 10 m 36 uit 48, Sweepstakes 24 uit 30 (alle stasies), ARRL RTTY Roundup 24 uit 30 met hoogstens twee pouses, NAQP 10 uit 12, IOTA 12 uit 24 in die 12-uur-kategorie, CQ WW en WPX «Classic» 24 uit 48, VHF «6 uur» in hoogstens twee periodes. CQ WW, ARRL DX en IARU HF het geen beperkings nie. **Visualizza › Ore di attività e pause** (Aansig › Aktiwiteitsure en pouses) (Ctrl+O) wys, vir die kategorie gekies in *Dati e categoria di questo contest* (Data en kategorie van hierdie kompetisie):
+
+- die reëls: maksimum ure, minimum pouse, maksimum aantal pouses of periodes, die 10-minute-reël en bandwisselings per uur by multi, met die bron in die reëls (beperkings wat nog nie bevestig is nie, is as voorlopig gemerk);
+- groot die gebruikte ure, dié wat oorbly (groen, oranje onder 30 minute, rooi wanneer hulle op is), die pouse aan die gang en hoeveel pouse jy nog moet neem om die einde te bereik;
+- die tydlyn van die kompetisie: aktiwiteit in blou, geldige pouses in groen, te kort gapings (wat as aktiwiteit tel) in oranje, verklaarde pouses bo die balk, «nou» in rooi;
+- die lys van tydperke sonder QSO's, met dié wat as pouse geld en dié wat nie;
+- die wenke: hoe laat die ure opraak as jy sonder ophou werk, hoeveel pouses oorbly, die ure van die dag met die minste QSO's tot dusver (die beste om te stop).
+
+**Hoe dit getel word.** Soos die log checkers doen, is elke minuut met ten minste een QSO (of een QTC in die WAE) aktiwiteit; 'n reeks minute sonder QSO's is slegs 'n geldige pouse as dit die minimum duur bereik, anders tel dit as aktiwiteit. Laat dus tussen twee QSO's een minuut meer as die minimum: vir 'n pouse van 60 minute, ná 'n QSO om 12:00 die volgende om 13:01 of later (12:00 → 13:00 laat slegs 59 vrye minute). Die tyd voor die eerste QSO en ná die laaste is pouse; in die Stew Perry tel ook daardie minute as aktiwiteit as die gaping korter as 30 minute is. In die ARRL RTTY Roundup geld slegs die twee langste pouses. As jy die beperking oorskry, sê die program vanaf watter tyd en hoeveel QSO's die gevaar loop om nie te tel nie (baie reëls tel slegs die eerste ure).
+
+**Verklaarde pouses.** «Inizio pausa» (Begin pouse) en «Fine pausa» (Einde pouse) merk die pouse wat jy nou neem; «Aggiungi pausa…» (Voeg pouse by…) skryf een met die hand in (`gg/mm hh:mm - gg/mm hh:mm`, of net `hh:mm - hh:mm`, met 'n nota ná die kommapunt). Die program sê of dit geldig is, te kort is of 'n QSO daarin het. Dit is altyd die minute sonder QSO's in die logboek wat tel: om die pouse te verklaar dien om dit te volg. Die begin van die kompetisie word uit die reëls en die eerste QSO afgelei; met «Cambia inizio…» (Verander begin…) kies jy dit self.
+
+Wanneer 30 en 10 minute aktiwiteit oorbly, en wanneer hulle op is, verskyn 'n waarskuwing in die onderste balk (dit word in dieselfde venster afgeskakel).
+
+**Horlosie.** By die begin vra die program die tyd aan 'n NTP-bediener (pool.ntp.org, dan time.google.com) en waarsku as die rekenaar se horlosie meer as 2 sekondes verkeerd is, en sê met hoeveel: dit moet in Windows reggestel word voor die kompetisie, want die QSO-tye kom van die rekenaar. Die rekenaar se tyd word nie verander nie. Die kontrole word in die venster van die aktiwiteitsure afgeskakel, of dadelik herhaal; as daar geen netwerk is nie of UDP-poort 123 toe is, gebeur niks.
 
 ## 6. Makro's F1–F12
 
@@ -918,7 +946,38 @@ Die **nominativo di stazione** (stasieroepnaam) van 'n roete vervang joune op da
 
 ### Aanlyn telling
 
-**Invia il punteggio** (Stuur telling) stuur die telling elke n minute (verstek 5, van 2 tot 60) na die ingetikte bedieners, een per reël (verstek contestonlinescore.com). Roepsein en kategorie is nodig.
+Die aanlyn telling publiseer jou verklaarde telling op intydse telborde terwyl die kompetisie aan die gang is. **By verstek is dit af**: YA-CONTEST stuur niks totdat jy dit aanskakel nie.
+
+**Hoe om dit aan te skakel.** Op twee maniere, na keuse:
+
+- vir een kompetisie alleen: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Instellings › Data en kategorie van hierdie kompetisie… › Stuur telling), of **Impostazioni › Rete… › Questo contest** (Instellings › Netwerk… › Hierdie kompetisie);
+- vir alle kompetisies: **Impostazioni › Rete… › Tutti i contest** (Instellings › Netwerk… › Alle kompetisies).
+
+Nuwe kompetisies begin altyd afgeskakel, tensy jy **Tutti i contest** (Alle kompetisies) gekies het.
+
+**Wat gestuur word en aan wie.** Elke **n minute** (by verstek 5, van 2 tot 60) gaan 'n XML-boodskap `<dynamicresults>` uit, dieselfde formaat as N1MM, Win-Test, DXLog en QARTest. Dit bevat:
+
+- roepsein, operateurs (slegs die roepseine) en klub;
+- die kategorie van die kompetisie: operateur, hulp (ASSISTED of NON-ASSISTED), bande, drywing, modus, senders, stasie, tyd en overlay;
+- CQ- en ITU-sone, seksie of provinsie, DXCC-voorvoegsel en lokator;
+- vir elke band QSO's, punte en vermenigvuldigers; dan die totale en die telling.
+
+Die logboek word nie gestuur nie: geen gewerkte roepseine, geen e-pos, geen adres. Kies die bedieners:
+
+| Bediener | Hoe dit gestuur word | Rekening |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST na `https://contestonlinescore.com/post/`, XML in UTF-8, HTTP Basic-verifikasie | Gratis profiel op contestonlinescore.com/profile: **Nominativo COSB** (COSB-roepsein) en **Password COSB** (COSB-wagwoord). Die hoofroepsein verifieer ook die ander roepseine van die profiel. |
+| **contestscope.com** (ContestScope) | Geen aparte versending nie: ContestScope wys die tellings wat by COSB aangekom het | Om dit te merk skakel COSB aan. Die ContestScope-rekening is slegs nodig vir die persoonlike aansigte (MY RACE, Cockpit). |
+| **contest.run** (R4WW se Live Score) | POST na `http://contest.run`, dieselfde XML | Opsioneel. Sonder **utente** (gebruiker) en **password** (wagwoord) is die versending anoniem en tydens die kompetisie verskyn die roepsein gedeeltelik versteek. Met 'n geregistreerde gebruiker (gratis, moet met die kompetisie-roepsein ooreenstem) is die telling beskerm. Die gedokumenteerde adres is nie geënkripteer nie. |
+| **Altri server** (Ander bedieners) | Een per reël, dieselfde XML (bv. `https://hamscore.com/postxml/`), met gemeenskaplike **Utente** (Gebruiker) en **Password** (Wagwoord) | Hang van die bediener af. |
+
+Sommige kompetisies het verskillende name van een bediener na 'n ander, en YA-CONTEST pas hulle self aan. Byvoorbeeld word die Contest delle Sezioni ARI ARI-SEZIONI. Die IARU R1 VHF word VHF-REG-1 op COSB en REG1-50, REG1-145 of REG1-432-UP op contest.run, volgens die band van die kategorie.
+
+**Foute en herhaalde pogings.** Die balk wys slegs 'n waarskuwing wanneer die uitslag verander. Die waarskuwings is in Italiaans: roepsein of wagwoord nie aanvaar nie, kompetisie gesluit of nie herken nie, kategorie geweier, bediener nie bereikbaar nie. Sonder netwerk, of met die bediener tydelik buite werking, word die versending ná 1, 2, 4… minute weer probeer, nooit meer gereeld as die gekose interval nie. Foute wat nie vanself opgelos word nie, soos 'n verkeerde wagwoord of 'n geslote kompetisie, word eers by die volgende interval weer probeer. Slegs die laaste telling tel: tussentydse tellings wat nie gestuur is nie, word weggegooi. **Ultimo invio** (Laaste versending) wys die uitslag en **Invia ora** (Stuur nou) stuur dadelik, met die instellings wat reeds gestoor is.
+
+> ℹ Nota: In vergelyking met vorige weergawes het die versending oorgegaan na die formaat wat contestonlinescore.com dokumenteer: rou XML met roepsein en wagwoord. Voorheen is 'n vormveld sonder verifikasie gestuur. As jy **Invia il punteggio** (Stuur telling) aangeskakel gehad het, bly die keuse en geld dit vir alle kompetisies. By die eerste begin herinner 'n waarskuwing jou om die COSB-roepsein en -wagwoord in te voer. As jy dit nie aangeskakel gehad het nie, bly dit af.
+
+> ⚠ Waarskuwing: Sommige reëls beperk wat 'n NON-ASSISTED-stasie tydens die kompetisie mag bekyk. ContestScope versteek byvoorbeeld die bandbesonderhede volgens die verklaarde kategorie. Kontroleer die reëls van die kompetisie.
 
 ### Rugsteun
 
@@ -1055,7 +1114,7 @@ Met OK word die kompetisie weer oopgemaak en die punte herbereken.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (lys of eie adres), Indirizzo tuo n. 1 e n. 2 (Eie adres nr. 1 en nr. 2), Connetti all'avvio (Koppel by begin) |
 | Altri programmi (Ander programme) | Messaggi UDP come N1MM (UDP-boodskappe soos N1MM) e Destinazione (Bestemming); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-poort), Indirizzo multicast (Multicast-adres) |
-| Punteggio online (Aanlyn telling) | Invia il punteggio (Stuur telling), Ogni (minuti) (Elke (minute)), Server (uno per riga) (Bediener (een per reël)) |
+| Punteggio online (Aanlyn telling) | Questo contest (Hierdie kompetisie), Tutti i contest (Alle kompetisies), Ogni (minuti) (Elke (minute)), contestonlinescore.com met Nominativo en Password COSB (COSB-roepsein en -wagwoord), contestscope.com, contest.run met Utente (Gebruiker) en Password, Altri server (Ander bedieners) met Utente en Password, Ultimo invio (Laaste versending) en Invia ora (Stuur nou) |
 | Backup (Rugsteun) | Cartella di copia (Kopieervouer) |
 | Club Log | Invia i QSO (Stuur QSO's), Anche nei contest (Ook in kompetisies), E-mail (E-pos), Password (Wagwoord), Nominativo del log (Roepsein van die logboek), Chiave API (API-sleutel) |
 | QRZ.com | Cerca i nominativi (Soek roepseine), Utente (Gebruiker), Password (Wagwoord), Invia i QSO al logbook (Stuur QSO's na die logboek), Anche nei contest, Chiave API del logbook (API-sleutel van die logboek) |
@@ -1073,7 +1132,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 |---|---|
 | File (Lêer) | Nuwe kompetisie, Maak logboek oop, Maak logboekvouer oop; **Esporta** (Voer uit: Cabrillo, ADIF, EDI, CSV, QSL-etikette, opsomming van die telling); **Importa** (Voer in: Cabrillo- of ADIF-logboek, N1MM-definisie, N1MM-makro's); Stuur hele logboek na Club Log; Berei die EDI-logboeke vir instuur voor; Kontrole van die reëls; Verlaat (Alt+E) |
 | Modifica (Wysig) | Ontdoen laaste wysiging aan logboek (Ctrl+Shift+Z); Wysig gekose QSO of die laaste (Ctrl+Shift+S); Skrap gekose QSO (Del); Nota vir die huidige QSO (Alt+N) |
-| Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES) |
+| Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Aktiwiteitsure en pouses (Ctrl+O); Rate-verloop (Ctrl+R); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES plus Arancione, Verde en Rosso) |
 | Impostazioni (Instellings) | Stasie; Data en kategorie van hierdie kompetisie; Radio, keyer en klank; Netwerk; Makro's en stemboodskappe; Enter: ESM ↔ CT/QARTest-styl; **Banche dati** (Databasisse: laai cty.dat en MASTER.SCP af, maak die vouer `dati` oop, IOTA-lys: aflaaibladsy en vouer, laai die databasisse weer); Maak vouer vir stemboodskappe oop (`voce`) |
 | Aiuto (Hulp) | Gebruikershandleiding (Shift+F1), PDF-handleiding, Kortpadsleutels (Alt+H); Gewysigde reëls, Kontroleer nou die reëls; Kontroleer vir programbywerkings, Outomatiese kontrole aan/af; diagnoselêer; Inligting en erkennings |
 
@@ -1096,6 +1155,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Ctrl+Home / Ctrl+End | eerste / laaste QSO van die logboek |
 | Alt+E | sluit die program af |
 | Ctrl+A | wys of versteek die bandmap / cluster |
+| Ctrl+O | aktiwiteitsure en pouses (hoofstuk 5) |
 | Ctrl+B / Ctrl+Shift+B | draai die rotor na die stasie / stop die rotor |
 | Alt+F3 | spot na die cluster van die roepnaam in die veld (of van die laaste QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: jou eie roepnaam op die huidige frekwensie (kontroleer dat die reëls dit toelaat) |
@@ -1103,6 +1163,8 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Alt+N | nota vir die huidige QSO (bly in die logboek) |
 | Ctrl+Shift+S | wysig die gekose QSO of die laaste een (gestuurde volgnommer) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | bring die paneel Punti (Punte) in sig (rate, opsomming, sones, vermenigvuldigers) |
+| Ctrl+R | venster «Andamento del rate» (Rate-verloop) (QSO's per uur, beste 60/10 minute, projeksie, doelwit) |
+| Ctrl+M | venster van die vermenigvuldigers per band en per modus |
 | Alt+W | maak die invoerreël skoon |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ontdoen die laaste wysiging aan die logboek |
@@ -1247,7 +1309,7 @@ Jy het 'n rekening op on4kst.org nodig (roepnaam en wagwoord). Tik hulle in die 
 
 ### Sked
 
-Onder die gebruikers is die paneel **Sked**. Die module lees die boodskappe tussen jou en 'n ander stasie (direk, of publiek met jou roepsein) en herken sked-voorstelle met frekwensie en tyd, byvoorbeeld «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Dit verstaan die sked-woorde (voorstelle, bevestigings, «dankie vir die QSO», kansellasies, «oor 5 minute», «nou») in Engels, Italiaans, Duits, Frans, Nederlands/Vlaams, Pools, Kroaties, Serwies, Sloweens, Roemeens, Hongaars, Spaans, Portugees, Tsjeggies, Slowaaks, Bulgaars en Grieks (ook in Latynse letters geskryf). Vir elke sked: UTC-tyd, roepsein, lokator (uit die boodskap of uit die gebruikerslys), frekwensie, band, modus en status.
+Onder die gebruikers is die paneel **Sked**. Die module lees die boodskappe tussen jou en 'n ander stasie (direk, of publiek met jou roepsein) en herken sked-voorstelle met frekwensie en tyd, byvoorbeeld «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Dit verstaan die sked-woorde (voorstelle, bevestigings, «dankie vir die QSO», kansellasies, «oor 5 minute», «nou») in Engels, Italiaans, Duits (ook Switserse, Oostenrykse en Luxemburgse), Frans (ook Belgiese), Nederlands/Vlaams, Deens, Sweeds, Noors, Yslands, Fins, Estnies, Letties, Litaus, Pools, Tsjeggies, Slowaaks, Sloweens, Kroaties, Serwies, Bosnies, Montenegryns, Masedonies, Bulgaars, Russies, Oekraïens, Belarussies, Roemeens, Hongaars, Albanees, Grieks, Turks, Spaans, Katalaans, Galisies, Baskies, Portugees, Maltees, Iers, Wallies, Georgies en Armeens (ook in Latynse letters en sonder aksente geskryf). Vir elke sked: UTC-tyd, roepsein, lokator (uit die boodskap of uit die gebruikerslys), frekwensie, band, modus en status.
 
 | Status | Wanneer |
 |---|---|
@@ -1287,3 +1349,42 @@ As jy AirScout van DL2ALF gebruik, skakel sy bediener in die opsies van AirScout
 Sonder AirScout kan die module ook die siglyn oor die terrein nagaan, joune en dié van die DX na die vliegtuig, met die digitale Copernicus-model (GLO-90, ongeveer 90 m; GLO-30 op versoek). Die teëls word slegs afgelaai as jy **Scarica il terreno Copernicus** (Laai die Copernicus-terrein af) aanskakel, en slegs langs die pad; hulle bly in die gids `dem` van die profiel. In **Impostazioni…** (Instellings…) kies jy ook die hoogte van jou antenna en die k-faktor (4/3 by verstek).
 
 > ℹ Nota: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF-gereedskap: Tropo, In die bundel, Multiband, MS / EME
+
+Onder, langs die oortjie **Aircraft scatter**, is daar vier hulpoortjies vir die kompetisie. Die instellings is onderaan die module se **Impostazioni…** (Instellings…), in die deel «Strumenti VHF» (VHF-gereedskap).
+
+**Tropo** — voorspelling van troposferiese voortplanting vir die volgende 72 uur, bereken met die enjin van **LIVETROPOVHF** van IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): die tropo-indekskaarte van William Hepburn (dxinfocentre.com) en van F5LEN (tropo.f5len.org) word kleur vir kleur gelees en langs die grootsirkel van jou lokator na die vernaamste lande gemonster (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Noord-Afrika…).
+
+- Die tabel het een ry per rigting (asimut en afstand) en een kolom elke 6 uur; die getal is die gemiddelde indeks oor die pad, met die kleure van Hepburn se legende. «Fino a» (Tot) is die afstand tot waar die gemiddelde op 3 of hoër bly.
+- Die roos links wys dieselfde rigtings op die tyd gekies in **Ora** (Tyd): die gekleurde straal reik so ver as die kanaal oop bly.
+- Bo die beste voorspelde opening, met die asimut waarheen die antenna gedraai moet word en die bande om te probeer (indeks 2–4: 144; 4–6: ook 432; 6–8: ook 1296; vanaf 8: kanaal, ook die mikrogolwe), beperk tot die bande van die kompetisie.
+- Klik op 'n ry (of op die straal): besonderhede en **Gira il rotore** (Draai die rotor) na daardie rigting.
+- Die kaarte word afgelaai soos LIVETROPOVHF dit doen (dieselfde bladsye, dieselfde lêers, elke 6 uur) en in die gids `tropo` van die profiel bewaar: as jy die module binne 6 uur weer oopmaak, word hulle nie weer afgelaai nie. As jy die gids van 'n geïnstalleerde **LIVETROPOVHF** aandui en daar is onlangse kaarte (gids `Dati`), gebruik die module dié sonder om iets af te laai; **Apri LIVETROPOVHF** (Maak LIVETROPOVHF oop) begin die program vir die volledige kaart en die intydse spots.
+
+> ℹ Nota: Die indeks is 'n modelvoorspelling: bevestig altyd met die bakens en met die cluster-spots.
+
+**Nel fascio** (In die bundel) — wie nou binne die antenna se lob is. Die asimut kom van die YA-CONTEST-rotor (met **Segui il rotore** (Volg die rotor)); sonder rotor kies jy dit met die hand. Die bundelwydte per band word in **Impostazioni…** (Instellings…) gestel (by verstek 30° op 144, 20° op 432, 12° op 1296).
+
+- Bronne: gebruikers van die ON4KST-klets (in vetdruk), cluster-spots vanaf 50 MHz en hoër met lokator (uit die kommentaar of uit die databasisse), lokator-databasisse (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, uit dieselfde gidse as YA-CONTEST).
+- In grys dié wat jy reeds op die huidige band gewerk het, in oranje met ★ die nuwe vierkante; onderaan die lys van nuwe vierkante in daardie rigting. Sortering volgens punte (nuwes eerste) of volgens afstand.
+- 'n Klik op 'n ry plaas roepsein en lokator in die YA-CONTEST-veld.
+
+**Multibanda** (Multiband) — ná elke QSO verskyn die hoër bande van die kompetisie met daardie stasie: reeds gedoen of nog te doen, waar dit as aktief verskyn (ON4KST-klets nou, EME/GHz-databasis, logboeke van vorige kompetisies in die logboekgids) en die punte (IARU-km). Klik op 'n band om die boodskap voor te berei (by verstek «QSY 432.200?», wysigbaar). **Invia in chat e crea gli sked** (Stuur in die klets en skep die skeds) stuur dit privaat in die ON4KST-klets en voeg by die Sked-lys een inskrywing vir elke band wat nog te doen is (die eerste oor 3 minute, dan elke 3); **Solo sked** (Slegs skeds) skryf nie in die klets nie.
+
+**MS / EME** — tik die lokator van die ander stasie in (of kies 'n stasie in die klets).
+
+- Links die volgende pieke van die vernaamste meteoorswerms (Kwadrantiede, Liriede, Eta Akwariede, daaglikse Ariëtiede en Zeta Perseïede, Suidelike Delta Akwariede, Perseïede, Drakoniede, Orioniede, Leoniede, Geminiede, Ursiede), met die datum elke jaar uit die sonlengte bereken en die ZHR uit die kalender van die IMO (International Meteor Organization). Klik op 'n swerm om dit te kies.
+- In die middel, uur vir uur, die posisie van die radiant gesien vanaf die middelpunt van die verbinding en 'n skatting van die opbrengs (die beste ure in geel): die radiant moet bo die horison wees, beter op middelhoogte en aan die kant van die pad. Die kant sê na watter kant die antenna 'n paar grade geskuif moet word.
+- Regs die Maan (asimut en elevasie by jou en by die ander stasie) en die EME-vensters van die volgende 48 uur, dit wil sê wanneer die Maan bo die minimum elevasie (by verstek 5°) vanaf albei stasies is. Die posisie van die Maan kom van LIVETROPOVHF (akkuraatheid van ongeveer 0,3°).
+
+### Panadapter in die VHF-module
+
+Die oortjie **Panadapter** (onder, langs **Aircraft scatter**) wys dieselfde panadapter as YA-CONTEST — spektrum, waterval, zoem, vaste skaal, kleure, cluster-etikette, ON4KST-klets (in pers) en skimmer — maar op die tweede skerm, saam met die klets. **Stacca in una finestra** (Maak los in 'n venster) skuif dit na 'n aparte venster; as jy dit toemaak, keer dit terug na die oortjie.
+
+- **Slegs een program op 'n slag gebruik die SDR.** **Apri il panadapter** (Maak die panadapter oop) vra die SDR van YA-CONTEST: daar sluit die panadapter (en die CW-ontvangs vanaf die SDR) en die SDR maak in die module oop. As jy die panadapter in YA-CONTEST weer oopmaak, sluit die module syne en die SDR gaan terug na die hoofprogram; as die module gesluit word, raak die SDR vry. Om die SDR altyd in die hoofprogram te hou, verwyder die regmerkie by **Panadapter nel modulo VHF** (Panadapter in die VHF-module) in **Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter): die module kry 'n nee met die rede.
+- **Bron en instellings** (SDRplay of IC-7610, winste, transverter, verskuiwing en omkering van die IC-7610, kanale en drempel van die skimmer) bly dié van YA-CONTEST: die module ontvang hulle met die skakel. Vanuit die module kies jy slegs watervalspoed, gemiddelde, kleure, skaal, spots en skimmer.
+- **Die klieke word deur YA-CONTEST uitgevoer**: klik = QSY, regsklik = split (TX op die geklikte frekwensie; regsklik op die rooi lyn = split af), klik op 'n etiket = QSY en roepsein in die veld soos in die bandmap. Dieselfde reëls as in die hoofprogram geld: geen uitsending in die bakensegmente nie, geen opdrag tydens uitsending nie.
+- **CW-skimmer**: loop in die module op die I/Q wat die module ontvang; die roepseine gaan na die YA-CONTEST-bandmap (SKM, bakens in amber) en kom as etikette terug op die panadapter.
+
+**IC-7610 bo 50 MHz.** Die IC-7610 ontvang tot 60 MHz (HF en 6 m). Vanaf 4 m en hoër (70, 144, 432 MHz…) is die radio se transverter nodig (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Instellings › Radio, keyer en klank… › Transverter › Op die radio)): die skaal wys dan die ware frekwensie (MF + ossillator) en die klieke gaan terug na die MF. As die transverter ontbreek, of sy ossillator die band nie binne die radio se dekking bring nie, verskyn in plaas van die skaal die waarskuwing «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 bo 50 MHz: die transverter is nodig … vir die band …) met die knoppie **Apri le impostazioni…** (Maak die instellings oop…) (dit maak die oortjie Transverter in YA-CONTEST oop); die skimmer stop totdat die skaal waar is. Dieselfde reël geld in die YA-CONTEST-panadapter.

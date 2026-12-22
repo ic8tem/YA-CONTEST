@@ -195,7 +195,7 @@ La fuente de la interfaz se aplica por completo a partir del siguiente arranque;
 
 **Por sección de la ventana.** Bajo las casillas generales hay una tabla con una fila por cada parte de la ventana: Log, Bandmap y cluster, Check partial, Texto recibido (RTTY/CW), Puntos, QTC, Mapa y Línea de entrada (indicativo, campos del intercambio y las líneas de información de debajo; las teclas F1–F12 no). Para cada una elige la **fuente** («come il resto» (como el resto) = la general) y el **tamaño** en puntos, referido al texto principal de la sección (por ejemplo los indicativos del check partial o el campo del indicativo); «auto» = tamaño por defecto, escrito entre paréntesis. El resto de la sección (títulos, encabezados, campos) crece o disminuye en proporción, incluidos los indicativos dibujados en la bandmap y los textos del mapa. La vista previa muestra la elección; **Ripristina** (Restablecer) devuelve una fila a «come il resto / auto», **Ripristina tutte le sezioni** (Restablecer todas las secciones) las devuelve todas. Las elecciones valen enseguida tras OK, sin reiniciar, y se suman al Tamaño general (%).
 
-**Tema** (Tema) (menú Visualizza › Tema (Ver › Tema)) elige uno de los seis temas de NBMODES-IC8TEM: **Chiaro** (Claro), **Notte** (Noche), **Nero** (Negro), **Pastello azzurro** (Pastel azul), **Malva** (Malva) y **Scia meteorica** (Estela meteórica) (Notte, Nero y Scia meteorica son oscuros). El punto marca el tema en uso; el cambio vale enseguida, sin reiniciar, también para el bandmap, los mapas y las ventanas de diálogo, y queda guardado. De serie el tema es Notte; quien usaba el antiguo tema oscuro encuentra Notte, quien usaba el claro encuentra Chiaro.
+**Tema** (Tema) (menú Visualizza › Tema (Ver › Tema)) elige uno de los seis temas de NBMODES-IC8TEM: **Chiaro** (Claro), **Notte** (Noche), **Nero** (Negro), **Pastello azzurro** (Pastel azul), **Malva** (Malva) y **Scia meteorica** (Estela meteórica) (Notte, Nero y Scia meteorica son oscuros), o bien, tras la línea de separación, uno de los tres temas propios de YA-CONTEST, todos oscuros y pensados para las sesiones largas: **Arancione** (Naranja: fondo marrón cálido, controles en naranja, avisos en amarillo oro), **Verde** (Verde: consola verde oscuro, multiplicadores de la segunda serie en verde lima) y **Rosso** (Rojo: fondo casi negro con acentos rojos, poca luz azul: adecuado para la noche). En los tres temas los colores de estado siguen siendo distintos: indicativo nuevo en celeste (en Rosso en oro pálido), multiplicador nuevo en rojo, duplicado en gris tachado. El punto marca el tema en uso; el cambio vale enseguida, sin reiniciar, también para el bandmap, los mapas y las ventanas de diálogo, y queda guardado. De serie el tema es Notte; quien usaba el antiguo tema oscuro encuentra Notte, quien usaba el claro encuentra Chiaro.
 
 ### Los paneles
 
@@ -204,6 +204,16 @@ La fuente de la interfaz se aplica por completo a partir del siguiente arranque;
 **Check partial.** Cuatro grupos: indicativos de MASTER.SCP/Master.dta que contienen lo que escribes (el idéntico en color), **N+1** (indicativos que difieren en un signo, ordenados por el error típico del modo), **Nel log** (En el log) (últimos QSO con indicativos parecidos; en gris los de la banda actual), **Call history / locatore** (Call history / localizador). Clic en un indicativo: va al campo del indicativo.
 
 **Multiplicadores por banda y por modo** (**Visualizza › Moltiplicatori per banda e per modo…** (Ver › Multiplicadores por banda y por modo…) o **Ctrl+M**): una ventana con una tabla por cada tipo de multiplicador (país, zona, IOTA, provincia…); para cada valor trabajado una marca en las columnas de las bandas y de los modos (CW, SSB, DIG) donde ya lo has trabajado, y abajo los totales. Se actualiza sola en cada QSO; la casilla **Cerca** (Buscar) filtra (p. ej. DL, 14, EU-031). Debajo de cada tabla hay un resumen: cuántos has trabajado de cuántos posibles y la lista de los que faltan, cuando el conjunto es conocido (provincias, estados de EE. UU., secciones y las demás listas del concurso; zonas CQ 1–40 e ITU 1–90); en el IOTA, con la lista oficial cargada, el recuento por continente (EU, AF, AS, NA, OC, SA, AN). En el mapa, la opción **Isole IOTA** (Islas IOTA) muestra los grupos trabajados en naranja sobre todos los grupos de la lista.
+
+**Evolución del rate** (**Visualizza › Andamento del rate…** (Ver › Evolución del rate…) o **Ctrl+R**): una ventana que se actualiza sola después de cada QSO (y cada 30 segundos, porque el rate de los últimos minutos cambia aunque no haya QSO nuevos). Los duplicados no cuentan.
+
+- Arriba los rates en QSO/hora: **últimos 10 QSO** y **últimos 100 QSO** (como en la barra de estado: los QSO divididos por el tiempo desde el más antiguo de ellos hasta ahora), **últimos 60 minutos**, **últimos 10 minutos**, y los **mejores 60 minutos** y **mejores 10 minutos** del concurso con la hora en que terminaron.
+- El gráfico de arriba: los QSO de cada hora UTC, divididos por **banda**, por **modo** o en **run / S&P** (opción **Barre** (Barras)). Colores fijos y distinguibles también para quien no ve bien los colores; más allá de ocho bandas o modos los últimos van a «altre» (otros). Al pasar el ratón sobre una hora aparece el detalle: QSO, puntos, multiplicadores nuevos, la división por banda/modo, run y S&P, los acumulados y, si lo hay, el log anterior a la misma hora.
+- El gráfico de abajo, con el mismo eje de tiempo: los **QSO**, los **puntos de los QSO** o la **puntuación** acumulados (opción **Cumulato** (Acumulado)). La línea de puntos continúa hasta el final del concurso al rate de los últimos 60 minutos.
+- **Confronta con** (Comparar con): un log del mismo concurso (normalmente el del año anterior) de la carpeta de los logs, o **Altro file…** (Otro archivo…); se ve discontinuo, alineado por horas desde el inicio, con los QSO o los puntos acumulados. **Togli** (Quitar) lo oculta.
+- Las tablas **Per banda** (Por banda) y **Per modo** (Por modo): QSO, puntos, multiplicadores nuevos, parte del total y QSO de la última hora.
+- **Proiezione a fine contest** (Proyección al final del concurso): inicio (la hora en punto del primer QSO) y final (según la duración del reglamento, si la definición la indica), rate medio y actual, cuántos QSO al final del concurso al rate actual y al rate medio, y una puntuación estimada con los multiplicadores de ahora (en realidad todavía crecen: es una estimación prudente).
+- **Obiettivo** (Objetivo): escribe un número de QSO o de puntos; la ventana dice cuántos faltan y qué rate hace falta hasta el final, comparándolo con el actual. El objetivo queda guardado.
 
 **Punteggio (Puntuación).** Tabla por banda con QSO, puntos y una columna para cada tipo de multiplicador, después los totales, la puntuación, la fórmula, (de 50 MHz en adelante) las columnas **Media pt** (Media pts) (puntos por QSO, con el cálculo del reglamento) y **Media km** (media real de la distancia, sin multiplicadores ni puntos de bonus), los duplicados, el ritmo sobre los últimos 10 y 100 QSO y la duración.
 
@@ -370,6 +380,24 @@ La ventana **Modifica QSO** (Modificar QSO):
 | Scambio inviato (Intercambio enviado) | tal como aparece en el Cabrillo (p. ej. 599 015) |
 
 Se modifica una copia: el QSO del log cambia solo con OK. Deshacer vale para las inserciones, modificaciones y borrados hechos desde que se abrió el log.
+
+### Horas de actividad y pausas (Ctrl+O)
+
+Muchos reglamentos limitan las horas de actividad del operador único: CQ WPX 36 horas de 48, WAE 36 de 48, ARRL 10 m 36 de 48, Sweepstakes 24 de 30 (todas las estaciones), ARRL RTTY Roundup 24 de 30 con dos pausas como máximo, NAQP 10 de 12, IOTA 12 de 24 en la categoría de 12 horas, CQ WW y WPX «Classic» 24 de 48, VHF «6 horas» en dos periodos como máximo. CQ WW, ARRL DX e IARU HF no tienen límites. **Visualizza › Ore di attività e pause** (Ver › Horas de actividad y pausas) (Ctrl+O) muestra, para la categoría elegida en *Dati e categoria di questo contest* (Datos y categoría de este concurso):
+
+- las reglas: horas máximas, pausa mínima, número máximo de pausas o de periodos, regla de los 10 minutos y cambios de banda por hora en multi, con la fuente del reglamento (los límites aún no confirmados se marcan como provisionales);
+- en grande las horas usadas, las que quedan (verde, naranja por debajo de 30 minutos, rojo cuando se han acabado), la pausa en curso y cuánta pausa debes hacer todavía para llegar al final;
+- la línea de tiempo del concurso: actividad en azul, pausas válidas en verde, huecos demasiado cortos (que cuentan como actividad) en naranja, pausas declaradas encima de la barra, «ahora» en rojo;
+- la lista de los tramos sin QSO, con los que valen como pausa y los que no;
+- los consejos: a qué hora se acaban las horas si operas sin parar, cuántas pausas quedan, las horas del día con menos QSO hasta ahora (las mejores para parar).
+
+**Cómo se cuentan.** Como hacen los log checkers, cada minuto con al menos un QSO (o un QTC en el WAE) es actividad; una serie de minutos sin QSO es una pausa válida solo si llega a la duración mínima, si no cuenta como actividad. Entre dos QSO deja por tanto un minuto más que el mínimo: para una pausa de 60 minutos, tras un QSO a las 12:00 el siguiente a las 13:01 o después (12:00 → 13:00 deja solo 59 minutos libres). El tiempo antes del primer QSO y después del último es pausa; en el Stew Perry también esos minutos cuentan como actividad si el hueco es más corto de 30 minutos. En el ARRL RTTY Roundup solo valen las dos pausas más largas. Si superas el límite, el programa dice desde qué hora y cuántos QSO corren el riesgo de no contar (muchos reglamentos cuentan solo las primeras horas).
+
+**Pausas declaradas.** «Inizio pausa» (Inicio de pausa) y «Fine pausa» (Fin de pausa) marcan la pausa que estás haciendo; «Aggiungi pausa…» (Añadir pausa…) escribe una a mano (`gg/mm hh:mm - gg/mm hh:mm`, o solo `hh:mm - hh:mm`, con una nota después del punto y coma). El programa dice si es válida, si es demasiado corta o si dentro hay un QSO. Cuentan siempre los minutos sin QSO del log: declarar la pausa sirve para seguirla. El inicio del concurso se obtiene del reglamento y del primer QSO; con «Cambia inizio…» (Cambiar inicio…) lo eliges tú.
+
+Cuando quedan 30 y 10 minutos de actividad, y cuando se acaban, aparece un aviso en la barra inferior (se desactiva en la misma ventana).
+
+**Reloj.** Al arrancar el programa pide la hora a un servidor NTP (pool.ntp.org, después time.google.com) y avisa si el reloj del PC se equivoca en más de 2 segundos, diciendo en cuánto: hay que corregirlo en Windows antes del concurso, porque las horas de los QSO vienen del PC. La hora del PC no se cambia. El control se desactiva, o se repite enseguida, en la ventana de las horas de actividad; si no hay red o el puerto UDP 123 está cerrado, no pasa nada.
 
 ## 6. Macros F1–F12
 
@@ -918,7 +946,38 @@ El **nominativo di stazione** (indicativo de estación) de una vía sustituye al
 
 ### Puntuación en línea
 
-**Invia il punteggio** (Enviar la puntuación) envía la puntuación cada n minutos (por defecto 5, de 2 a 60) a los servidores indicados, uno por línea (por defecto contestonlinescore.com). Hacen falta indicativo y categoría.
+La puntuación en línea publica tu puntuación declarada en marcadores en tiempo real mientras el concurso está en curso. **De serie está desactivada**: YA-CONTEST no envía nada hasta que la activas tú.
+
+**Cómo se activa.** De dos maneras, a elegir:
+
+- para un solo concurso: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Configuración › Datos y categoría de este concurso… › Enviar la puntuación), o **Impostazioni › Rete… › Questo contest** (Configuración › Red… › Este concurso);
+- para todos los concursos: **Impostazioni › Rete… › Tutti i contest** (Configuración › Red… › Todos los concursos).
+
+Los concursos nuevos empiezan siempre desactivados, salvo que hayas elegido **Tutti i contest** (Todos los concursos).
+
+**Qué se envía y a quién.** Cada **n minutos** (de serie 5, de 2 a 60) sale un mensaje XML `<dynamicresults>`, el mismo formato de N1MM, Win-Test, DXLog y QARTest. Contiene:
+
+- indicativo, operadores (solo los indicativos) y club;
+- la categoría del concurso: operador, asistencia (ASSISTED o NON-ASSISTED), bandas, potencia, modo, transmisores, estación, tiempo y overlay;
+- zona CQ e ITU, sección o provincia, prefijo DXCC y locator;
+- para cada banda QSO, puntos y multiplicadores; después los totales y la puntuación.
+
+El log no se envía: ningún indicativo trabajado, ningún e-mail, ninguna dirección. Elige los servidores:
+
+| Servidor | Cómo se envía | Cuenta |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST a `https://contestonlinescore.com/post/`, XML en UTF-8, autenticación HTTP Basic | Perfil gratuito en contestonlinescore.com/profile: **Nominativo COSB** (Indicativo COSB) y **Password COSB** (Contraseña COSB). El indicativo principal autentica también los demás indicativos del perfil. |
+| **contestscope.com** (ContestScope) | Ningún envío aparte: ContestScope muestra las puntuaciones llegadas a COSB | Marcarlo activa COSB. La cuenta de ContestScope solo sirve para las vistas personales (MY RACE, Cockpit). |
+| **contest.run** (Live Score de R4WW) | POST a `http://contest.run`, mismo XML | Opcional. Sin **utente** (usuario) y **password** (contraseña) el envío es anónimo y durante el concurso el indicativo aparece en parte oculto. Con un usuario registrado (gratuito, debe coincidir con el indicativo del concurso) la puntuación está protegida. La dirección documentada no está cifrada. |
+| **Altri server** (Otros servidores) | Uno por línea, mismo XML (p. ej. `https://hamscore.com/postxml/`), con **Utente** (Usuario) y **Password** (Contraseña) comunes | Según el servidor. |
+
+Algunos concursos tienen nombres distintos de un servidor a otro, y YA-CONTEST los adapta solo. Por ejemplo el Contest delle Sezioni ARI pasa a ser ARI-SEZIONI. El IARU R1 VHF pasa a ser VHF-REG-1 en COSB y REG1-50, REG1-145 o REG1-432-UP en contest.run, según la banda de la categoría.
+
+**Errores y reintentos.** La barra muestra un aviso solo cuando el resultado cambia. Los avisos están en italiano: indicativo o contraseña no aceptados, concurso cerrado o no reconocido, categoría rechazada, servidor no alcanzable. Sin red, o con el servidor momentáneamente fuera de servicio, el envío se reintenta después de 1, 2, 4… minutos, nunca más a menudo que el intervalo elegido. Los errores que no se resuelven solos, como una contraseña equivocada o un concurso cerrado, se reintentan solo en el intervalo siguiente. Solo cuenta la última puntuación: las intermedias no enviadas se descartan. **Ultimo invio** (Último envío) muestra el resultado e **Invia ora** (Enviar ahora) envía enseguida, con la configuración ya guardada.
+
+> ℹ Nota: Respecto a las versiones anteriores el envío ha pasado al formato documentado por contestonlinescore.com: XML en bruto con indicativo y contraseña. Antes se enviaba un campo de formulario sin autenticación. Si habías activado **Invia il punteggio** (Enviar la puntuación), la elección se mantiene y vale para todos los concursos. En el primer arranque un aviso recuerda introducir el indicativo y la contraseña COSB. Si no lo habías activado, sigue desactivado.
+
+> ⚠ Atención: Algunos reglamentos limitan lo que una estación NON-ASSISTED puede mirar durante el concurso. ContestScope, por ejemplo, oculta los detalles por banda según la categoría declarada. Comprueba el reglamento del concurso.
 
 ### Copia de seguridad
 
@@ -1055,7 +1114,7 @@ Con OK el concurso se reabre y los puntos se recalculan.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (lista o dirección propia), Indirizzo tuo n. 1 e n. 2 (Dirección propia n.º 1 y n.º 2), Connetti all'avvio (Conectar al arrancar) |
 | Altri programmi (Otros programas) | Messaggi UDP come N1MM (Mensajes UDP como N1MM) y Destinazione (Destino); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Puerto UDP), Indirizzo multicast (Dirección multicast) |
-| Punteggio online (Puntuación en línea) | Invia il punteggio (Enviar la puntuación), Ogni (minuti) (Cada (minutos)), Server (uno per riga) (Servidor (uno por línea)) |
+| Punteggio online (Puntuación en línea) | Questo contest (Este concurso), Tutti i contest (Todos los concursos), Ogni (minuti) (Cada (minutos)), contestonlinescore.com con Nominativo y Password COSB (Indicativo y contraseña COSB), contestscope.com, contest.run con Utente (Usuario) y Password, Altri server (Otros servidores) con Utente y Password, Ultimo invio (Último envío) e Invia ora (Enviar ahora) |
 | Backup (Copia de seguridad) | Cartella di copia (Carpeta de copia) |
 | Club Log | Invia i QSO (Enviar los QSO), Anche nei contest (También en los concursos), E-mail, Password, Nominativo del log (Indicativo del log), Chiave API (Clave API) |
 | QRZ.com | Cerca i nominativi (Buscar los indicativos), Utente (Usuario), Password, Invia i QSO al logbook (Enviar los QSO al logbook), Anche nei contest (También en los concursos), Chiave API del logbook (Clave API del logbook) |
@@ -1073,7 +1132,7 @@ Secciones **Macro CW** (Macros CW) y **Macro RTTY** (Macros RTTY) (12 filas cada
 |---|---|
 | File (Archivo) | Nuevo concurso, Abrir log, Abrir carpeta de los logs; **Esporta** (Exportar: Cabrillo, ADIF, EDI, CSV, etiquetas QSL, resumen de la puntuación); **Importa** (Importar: log Cabrillo o ADIF, definición N1MM, macros N1MM); Enviar todo el log a Club Log; Preparar los logs EDI para el envío; Verificación del reglamento; Salir (Alt+E) |
 | Modifica (Editar) | Deshacer el último cambio al log (Ctrl+Shift+Z); Editar el QSO seleccionado o el último (Ctrl+Shift+S); Borrar el QSO seleccionado (Supr); Nota para el QSO en curso (Alt+N) |
-| Visualizza (Ver) | Multiplicadores por banda y por modo (Ctrl+M); Puntuación (Alt+S); Bandmap mostrar/ocultar (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa en los concursos VHF sí/no; Líneas del log (todas, últimas 5, 10, 15, 20); Disposición de paneles; Fuentes y tamaño; **Tema** (los seis temas de NBMODES) |
+| Visualizza (Ver) | Multiplicadores por banda y por modo (Ctrl+M); Horas de actividad y pausas (Ctrl+O); Evolución del rate (Ctrl+R); Puntuación (Alt+S); Bandmap mostrar/ocultar (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa en los concursos VHF sí/no; Líneas del log (todas, últimas 5, 10, 15, 20); Disposición de paneles; Fuentes y tamaño; **Tema** (los seis temas de NBMODES más Arancione, Verde y Rosso) |
 | Impostazioni (Configuración) | Estación; Datos y categoría de este concurso; Radio, manipulador y audio; Red; Macros y mensajes de voz; Enter: ESM ↔ estilo CT/QARTest; **Banche dati** (Bases de datos: descargar cty.dat y MASTER.SCP, abrir la carpeta `dati`, lista IOTA: página de descargas y carpeta, recargar las bases de datos); Abrir carpeta de mensajes de voz (`voce`) |
 | Aiuto (Ayuda) | Manual de uso (Shift+F1), Manual en PDF, Atajos de teclado (Alt+H); Reglamentos cambiados, Comprobar ahora los reglamentos; Buscar actualizaciones del programa, Comprobación automática sí/no; archivo de diagnóstico; Información y créditos |
 
@@ -1096,6 +1155,7 @@ Secciones **Macro CW** (Macros CW) y **Macro RTTY** (Macros RTTY) (12 filas cada
 | Ctrl+Inicio / Ctrl+Fin | primer / último QSO del log |
 | Alt+E | sale del programa |
 | Ctrl+A | muestra u oculta el bandmap / cluster |
+| Ctrl+O | horas de actividad y pausas (capítulo 5) |
 | Ctrl+B / Ctrl+Shift+B | gira el rotor hacia la estación / detiene el rotor |
 | Alt+F3 | spot al cluster del indicativo del campo (o del último QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: el propio indicativo en la frecuencia actual (comprobar que el reglamento lo admita) |
@@ -1103,6 +1163,8 @@ Secciones **Macro CW** (Macros CW) y **Macro RTTY** (Macros RTTY) (12 filas cada
 | Alt+N | nota para el QSO en curso (queda en el log) |
 | Ctrl+Shift+S | edita el QSO seleccionado o el último (número de serie enviado) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | trae a la vista el panel Punti (Puntos) (rate, resumen, zonas, multiplicadores) |
+| Ctrl+R | ventana «Andamento del rate» (Evolución del rate) (QSO por hora, mejores 60/10 minutos, proyección, objetivo) |
+| Ctrl+M | ventana de los multiplicadores por banda y por modo |
 | Alt+W | borra la línea de entrada |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | deshace la última modificación del log |
@@ -1247,7 +1309,7 @@ Hace falta una cuenta en on4kst.org (indicativo y contraseña). Escríbelos en l
 
 ### Sked
 
-Debajo de los usuarios está el panel **Sked**. El módulo lee los mensajes entre tú y otra estación (directos, o públicos con tu indicativo) y reconoce las propuestas de sked con frecuencia y hora, por ejemplo «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Entiende las palabras de los skeds (propuestas, confirmaciones, «gracias por el QSO», renuncias, «dentro de 5 minutos», «ahora») en inglés, italiano, alemán, francés, neerlandés/flamenco, polaco, croata, serbio, esloveno, rumano, húngaro, español, portugués, checo, eslovaco, búlgaro y griego (también escritos en letras latinas). Para cada sked: hora UTC, indicativo, locator (del mensaje o de la lista de usuarios), frecuencia, banda, modo y estado.
+Debajo de los usuarios está el panel **Sked**. El módulo lee los mensajes entre tú y otra estación (directos, o públicos con tu indicativo) y reconoce las propuestas de sked con frecuencia y hora, por ejemplo «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Entiende las palabras de los skeds (propuestas, confirmaciones, «gracias por el QSO», renuncias, «dentro de 5 minutos», «ahora») en inglés, italiano, alemán (también suizo, austriaco y luxemburgués), francés (también belga), neerlandés/flamenco, danés, sueco, noruego, islandés, finés, estonio, letón, lituano, polaco, checo, eslovaco, esloveno, croata, serbio, bosnio, montenegrino, macedonio, búlgaro, ruso, ucraniano, bielorruso, rumano, húngaro, albanés, griego, turco, español, catalán, gallego, vasco, portugués, maltés, irlandés, galés, georgiano y armenio (también escritos en letras latinas y sin acentos). Para cada sked: hora UTC, indicativo, locator (del mensaje o de la lista de usuarios), frecuencia, banda, modo y estado.
 
 | Estado | Cuándo |
 |---|---|
@@ -1287,3 +1349,42 @@ Si usas AirScout de DL2ALF, activa su servidor en las opciones de AirScout (UDP,
 Sin AirScout el módulo también puede comprobar la visibilidad óptica sobre el terreno, la tuya y la del DX hacia el avión, con el modelo digital Copernicus (GLO-90, unos 90 m; GLO-30 a petición). Las teselas se descargan solo si activas **Scarica il terreno Copernicus** (Descargar el terreno Copernicus) y solo a lo largo del trayecto; se quedan en la carpeta `dem` del perfil. En las **Impostazioni…** (Configuración…) eliges también la altura de tu antena y el factor k (4/3 por defecto).
 
 > ℹ Nota: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### Herramientas VHF: Tropo, En el haz, Multibanda, MS / EME
+
+Abajo, junto a la pestaña **Aircraft scatter**, hay cuatro pestañas de ayuda para el concurso. Los ajustes están al final de **Impostazioni…** (Configuración…) del módulo, en la parte «Strumenti VHF» (Herramientas VHF).
+
+**Tropo** — previsión de la propagación troposférica para las próximas 72 horas, calculada con el motor de **LIVETROPOVHF** de IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): los mapas del índice tropo de William Hepburn (dxinfocentre.com) y de F5LEN (tropo.f5len.org) se leen color por color y se muestrean a lo largo del círculo máximo desde tu locator hacia los países principales (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Norte de África…).
+
+- La tabla tiene una fila por dirección (acimut y distancia) y una columna cada 6 horas; el número es el índice medio en el trayecto, con los colores de la leyenda de Hepburn. «Fino a» (Hasta) es la distancia hasta la que la media se mantiene en 3 o más.
+- La rosa de la izquierda muestra las mismas direcciones a la hora elegida en **Ora** (Hora): el radio coloreado llega hasta donde el conducto sigue abierto.
+- Arriba la mejor apertura prevista, con el acimut al que girar la antena y las bandas que probar (índice 2–4: 144; 4–6: también 432; 6–8: también 1296; desde 8: conducto, también las microondas), limitadas a las bandas del concurso.
+- Clic en una fila (o en el radio): detalles y **Gira il rotore** (Girar el rotor) hacia esa dirección.
+- Los mapas se descargan como lo hace LIVETROPOVHF (mismas páginas, mismos archivos, cada 6 horas) y se guardan en la carpeta `tropo` del perfil: al reabrir el módulo antes de 6 horas no se vuelven a descargar. Si indicas la carpeta de un **LIVETROPOVHF** instalado y allí hay mapas recientes (carpeta `Dati`), el módulo usa esos sin descargar nada; **Apri LIVETROPOVHF** (Abrir LIVETROPOVHF) inicia el programa para el mapa completo y los spots en tiempo real.
+
+> ℹ Nota: El índice es una previsión de un modelo: confirma siempre con las balizas y con los spots del cluster.
+
+**Nel fascio** (En el haz) — quién está ahora dentro del lóbulo de la antena. El acimut llega del rotor de YA-CONTEST (con **Segui il rotore** (Seguir el rotor)); sin rotor lo eliges a mano. La anchura del haz por banda se ajusta en **Impostazioni…** (Configuración…) (de serie 30° en 144, 20° en 432, 12° en 1296).
+
+- Fuentes: usuarios del chat ON4KST (en negrita), spots del cluster desde 50 MHz hacia arriba con locator (del comentario o de las bases de datos), bases de datos de locators (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, de las mismas carpetas que YA-CONTEST).
+- En gris los que ya has trabajado en la banda actual, en naranja con ★ los cuadrados nuevos; abajo la lista de los cuadrados nuevos en esa dirección. Orden por puntos (primero los nuevos) o por distancia.
+- Un clic en una fila pone indicativo y locator en el campo de YA-CONTEST.
+
+**Multibanda** (Multibanda) — después de cada QSO aparecen las bandas más altas del concurso con esa estación: ya hechas o por hacer, dónde aparece activa (chat ON4KST ahora, base de datos EME/GHz, logs de concursos anteriores en la carpeta de los logs) y los puntos (km IARU). Clic en una banda para preparar el mensaje (de serie «QSY 432.200?», modificable). **Invia in chat e crea gli sked** (Enviar en el chat y crear los skeds) lo manda en privado en el chat ON4KST y añade a la lista Sked una entrada por cada banda por hacer (la primera dentro de 3 minutos, luego cada 3); **Solo sked** (Solo skeds) no escribe en el chat.
+
+**MS / EME** — escribe el locator del corresponsal (o elige una estación en el chat).
+
+- A la izquierda los próximos máximos de las principales lluvias de meteoros (Cuadrántidas, Líridas, Eta Acuáridas, Ariétidas y Zeta Perseidas diurnas, Delta Acuáridas del Sur, Perseidas, Dracónidas, Oriónidas, Leónidas, Gemínidas, Úrsidas), con la fecha calculada cada año a partir de la longitud solar y la THZ (ZHR) del calendario de la IMO (International Meteor Organization). Clic en una lluvia para elegirla.
+- En el centro, hora por hora, la posición del radiante vista desde el punto medio del enlace y una estimación del rendimiento (en amarillo las mejores horas): el radiante debe estar sobre el horizonte, mejor a media altura y de lado respecto al trayecto. El lado indica hacia dónde desplazar la antena unos grados.
+- A la derecha la Luna (acimut y elevación desde ti y desde el corresponsal) y las ventanas EME de las próximas 48 horas, es decir cuando la Luna está por encima de la elevación mínima (de serie 5°) desde las dos estaciones. La posición de la Luna viene de LIVETROPOVHF (precisión de unos 0,3°).
+
+### Panadapter en el módulo VHF
+
+La pestaña **Panadapter** (abajo, junto a **Aircraft scatter**) muestra el mismo panadapter de YA-CONTEST — espectro, cascada, zoom, escala fija, colores, etiquetas del cluster, chat ON4KST (en violeta) y skimmer — pero en la segunda pantalla, junto con el chat. **Stacca in una finestra** (Separar en una ventana) lo lleva a una ventana aparte; al cerrarla vuelve a la pestaña.
+
+- **Solo un programa a la vez usa el SDR.** **Apri il panadapter** (Abrir el panadapter) pide el SDR a YA-CONTEST: allí el panadapter (y la recepción CW desde el SDR) se cierra y el SDR se abre en el módulo. Si vuelves a abrir el panadapter en YA-CONTEST, el módulo cierra el suyo y el SDR vuelve al principal; al cerrar el módulo el SDR queda libre. Para tener siempre el SDR en el principal quita la marca de **Panadapter nel modulo VHF** (Panadapter en el módulo VHF) en **Impostazioni › Radio, keyer e audio… › Panadapter** (Configuración › Radio, manipulador y audio… › Panadapter): el módulo recibe un no con el motivo.
+- **Fuente y ajustes** (SDRplay o IC-7610, ganancias, transverter, desplazamiento e inversión del IC-7610, canales y umbral del skimmer) siguen siendo los de YA-CONTEST: el módulo los recibe con el enlace. Desde el módulo solo se eligen la velocidad de la cascada, el promedio, los colores, la escala, los spots y el skimmer.
+- **Los clics los ejecuta YA-CONTEST**: clic = QSY, botón derecho = split (TX en la frecuencia pulsada; botón derecho en la línea roja = split apagado), clic en una etiqueta = QSY e indicativo en el campo como en el bandmap. Valen las mismas reglas que en el principal: nada de transmisión en los segmentos de las balizas, ningún comando durante la transmisión.
+- **Skimmer CW**: funciona en el módulo sobre el I/Q que el módulo recibe; los indicativos van al bandmap de YA-CONTEST (SKM, balizas en ámbar) y vuelven al panadapter como etiquetas.
+
+**IC-7610 por encima de 50 MHz.** El IC-7610 recibe hasta 60 MHz (HF y 6 m). De 4 m hacia arriba (70, 144, 432 MHz…) hace falta el transverter de la radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Configuración › Radio, manipulador y audio… › Transverter › En la radio)): la escala muestra entonces la frecuencia real (FI + oscilador) y los clics vuelven a la FI. Si falta el transverter, o su oscilador no lleva la banda dentro de la cobertura de la radio, en lugar de la escala aparece el aviso «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 por encima de 50 MHz: hace falta el transverter … para la banda …) con el botón **Apri le impostazioni…** (Abrir la configuración…) (abre la pestaña Transverter en YA-CONTEST); el skimmer se detiene hasta que la escala sea real. La misma regla vale en el panadapter de YA-CONTEST.

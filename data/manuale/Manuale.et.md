@@ -195,7 +195,7 @@ Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fi
 
 **Akna osade kaupa.** Üldiste väljade all on tabel, kus akna igal osal on oma rida: Logi, Bandmap ja cluster, Check partial, Vastuvõetud tekst (RTTY/CW), Punktid, QTC, Kaart ja Sisestusrida (kutsung, kontrollnumbri väljad ja nende all olevad inforead; klahvid F1–F12 mitte). Igaühe jaoks valige **font** («come il resto» (nagu ülejäänu) = üldine) ja **suurus** punktides, mis käib osa põhiteksti kohta (näiteks check partiali kutsungid või kutsungiväli); «auto» = vaikesuurus, sulgudes kirjas. Ülejäänud osa (pealkirjad, päised, väljad) kasvab või kahaneb proportsionaalselt, kaasa arvatud bandmapis joonistatud kutsungid ja kaardi kirjad. Eelvaade näitab valikut; **Ripristina** (Lähtesta) viib rea tagasi väärtusele «come il resto / auto», **Ripristina tutte le sezioni** (Lähtesta kõik osad) viib tagasi kõik. Valikud kehtivad kohe pärast OK-d, ilma taaskäivituseta, ja liituvad üldise Suurusega (%).
 
-**Tema** (menüü Visualizza › Tema (Vaade › Teema)) valib ühe NBMODES-IC8TEM-i kuuest teemast: **Chiaro** (Hele), **Notte** (Öö), **Nero** (Must), **Pastello azzurro** (Pastelne sinine), **Malva** (Malva) ja **Scia meteorica** (Meteoorijälg) (Notte, Nero ja Scia meteorica on tumedad). Täpp märgib kasutusel olevat teemat; muudatus kehtib kohe, ilma taaskäivituseta, ka band mapi, kaartide ja dialoogiakende puhul, ning jääb salvestatuks. Vaikimisi on teema Notte; kes kasutas vana tumedat teemat, leiab Notte, kes heledat, leiab Chiaro.
+**Tema** (menüü Visualizza › Tema (Vaade › Teema)) valib ühe NBMODES-IC8TEM-i kuuest teemast: **Chiaro** (Hele), **Notte** (Öö), **Nero** (Must), **Pastello azzurro** (Pastelne sinine), **Malva** (Malva) ja **Scia meteorica** (Meteoorijälg) (Notte, Nero ja Scia meteorica on tumedad), või, pärast eraldusjoont, üks YA-CONTEST-i kolmest omaenda teemast, kõik tumedad ja mõeldud pikkadeks seanssideks: **Arancione** (Oranž: soe pruun taust, juhtelemendid oranžid, hoiatused kuldkollased), **Verde** (Roheline: tumeroheline konsool, teise seeria kordajad laimirohelised) ja **Rosso** (Punane: peaaegu must taust punaste aktsentidega, vähe sinist valgust: sobib ööks). Kolmes teemas jäävad olekuvärvid eristatavaks: uus kutsung helesinine (Rossos kahvatu kuldne), uus kordaja punane, duplikaat hall ja läbi kriipsutatud. Täpp märgib kasutusel olevat teemat; muudatus kehtib kohe, ilma taaskäivituseta, ka band mapi, kaartide ja dialoogiakende puhul, ning jääb salvestatuks. Vaikimisi on teema Notte; kes kasutas vana tumedat teemat, leiab Notte, kes heledat, leiab Chiaro.
 
 ### Paneelid
 
@@ -204,6 +204,16 @@ Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fi
 **Check partial.** Neli rühma: MASTER.SCP/Master.dta kutsungid, mis sisaldavad kirjutatut (täpne vaste värviga), **N+1** (kutsungid, mis erinevad ühe märgi võrra, järjestatud režiimile tüüpilise vea järgi), **Nel log** (Logis; viimased sarnaste kutsungitega QSO-d; praeguse sagedusala omad hallid), **Call history / locatore** (Call history / lokaator). Klõps kutsungil: see läheb kutsungi välja.
 
 **Kordajad sagedusalade ja režiimide kaupa** (**Visualizza › Moltiplicatori per banda e per modo…** (Vaade › Kordajad sagedusalade ja režiimide kaupa…) või **Ctrl+M**): aken, kus igal kordajatüübil (riik, tsoon, IOTA, provints…) on oma tabel; iga töötatud väärtuse juures linnuke nende sagedusalade ja režiimide (CW, SSB, DIG) veerus, kus olete selle juba töötanud, ja all kogusummad. See uueneb iga QSO järel ise; kast **Cerca** (Otsi) filtreerib (nt DL, 14, EU-031). Iga tabeli all on kokkuvõte: mitu olete töötanud mitmest võimalikust ja puuduvate loend, kui hulk on teada (provintsid, USA osariigid, sektsioonid ja võistluse muud loendid; CQ tsoonid 1–40 ja ITU tsoonid 1–90); IOTA puhul, kui ametlik nimekiri on laaditud, arv mandrite kaupa (EU, AF, AS, NA, OC, SA, AN). Kaardil näitab valik **Isole IOTA** (IOTA saared) töötatud gruppe oranžilt kõigi nimekirja gruppide peal.
+
+**Rate'i kulg** (**Visualizza › Andamento del rate…** (Vaade › Rate'i kulg…) või **Ctrl+R**): aken, mis uueneb ise pärast iga QSO-d (ja iga 30 sekundi järel, sest viimaste minutite rate muutub ka ilma uute QSO-deta). Duplikaadid ei loe.
+
+- Üleval rate'id QSO-des tunnis: **viimased 10 QSO-d** ja **viimased 100 QSO-d** (nagu olekuribal: QSO-d jagatud ajaga nende vanimast kuni praeguseni), **viimased 60 minutit**, **viimased 10 minutit** ning võistluse **parimad 60 minutit** ja **parimad 10 minutit** koos kellaajaga, mil need lõppesid.
+- Ülemine graafik: iga UTC tunni QSO-d, jaotatuna **sagedusala**, **režiimi** või **run / S&P** järgi (valik **Barre** (Tulbad)). Fikseeritud värvid, mida eristavad ka need, kes värve hästi ei näe; üle kaheksa sagedusala või režiimi lähevad viimased «altre» (muud) alla. Kui viite hiire tunni kohale, ilmuvad üksikasjad: QSO-d, punktid, uued kordajad, jaotus sagedusala/režiimi järgi, run ja S&P, kumulatiivsed väärtused ja, kui on, eelmine logi samal tunnil.
+- Alumine graafik sama ajateljega: kumulatiivsed **QSO-d**, **QSO-de punktid** või **tulemus** (valik **Cumulato** (Kumulatiivne)). Punktiirjoon jätkub võistluse lõpuni viimase 60 minuti rate'iga.
+- **Confronta con** (Võrdle): sama võistluse logi (tavaliselt eelmise aasta oma) logide kaustast või **Altro file…** (Muu fail…); see kuvatakse katkendjoonena, joondatuna tundide järgi algusest, koos kumulatiivsete QSO-de või punktidega. **Togli** (Eemalda) peidab selle.
+- Tabelid **Per banda** (Sagedusala kaupa) ja **Per modo** (Režiimi kaupa): QSO-d, punktid, uued kordajad, osa kogusummast ja viimase tunni QSO-d.
+- **Proiezione a fine contest** (Prognoos võistluse lõpuks): algus (esimese QSO täistund) ja lõpp (reeglite kestusest, kui määratlus seda annab), keskmine ja praegune rate, mitu QSO-d võistluse lõpus praeguse ja keskmise rate'iga ning hinnanguline tulemus praeguste kordajatega (tegelikult need veel kasvavad: see on ettevaatlik hinnang).
+- **Obiettivo** (Eesmärk): kirjutage QSO-de või punktide arv; aken ütleb, mitu puudub ja milline rate on lõpuni vaja, võrreldes seda praegusega. Eesmärk jääb salvestatuks.
 
 **Punteggio** (Tulemus). Tabel sagedusalade kaupa QSO-de, punktide ja iga kordajatüübi veeruga, seejärel kogusummad, tulemus, valem, (alates 50 MHz) veerud **Media pt** (Keskm. p) (punktid QSO kohta, juhendi arvutuse järgi) ja **Media km** (Keskm. km) (tegelik keskmine kaugus, ilma kordajate ja boonuspunktideta), kordused, tempo viimase 10 ja 100 QSO põhjal ning kestus.
 
@@ -370,6 +380,24 @@ Aken **Modifica QSO** (QSO muutmine):
 | Scambio inviato (Saadetud kontrollnumber) | nii, nagu see on Cabrillos (nt 599 015) |
 
 Muudetakse koopiat: logis olev QSO muutub alles OK-ga. Tagasivõtmine kehtib sisestuste, muudatuste ja kustutamiste kohta, mis on tehtud alates logi avamisest.
+
+### Tegevustunnid ja pausid (Ctrl+O)
+
+Paljud reeglid piiravad üksikoperaatori tegevustunde: CQ WPX 36 tundi 48-st, WAE 36 48-st, ARRL 10 m 36 48-st, Sweepstakes 24 30-st (kõik jaamad), ARRL RTTY Roundup 24 30-st kõige rohkem kahe pausiga, NAQP 10 12-st, IOTA 12 24-st 12 tunni kategoorias, CQ WW ja WPX «Classic» 24 48-st, VHF «6 tundi» kõige rohkem kahes perioodis. CQ WW-l, ARRL DX-il ja IARU HF-il piiranguid pole. **Visualizza › Ore di attività e pause** (Vaade › Tegevustunnid ja pausid) (Ctrl+O) näitab kategooria jaoks, mis on valitud aknas *Dati e categoria di questo contest* (Selle võistluse andmed ja kategooria):
+
+- reeglid: maksimaalsed tunnid, minimaalne paus, pauside või perioodide suurim arv, 10 minuti reegel ja sagedusala vahetused tunnis multi-kategooriates, koos allikaga reeglites (veel kinnitamata piirangud on märgitud ajutisteks);
+- suurelt kasutatud tunnid, allesjäänud tunnid (roheline, alla 30 minuti oranž, punane kui need on otsas), käimasolev paus ja kui palju pausi peate veel tegema, et lõpuni jõuda;
+- võistluse ajatelg: tegevus sinine, kehtivad pausid rohelised, liiga lühikesed vahed (mis loevad tegevuseks) oranžid, deklareeritud pausid riba kohal, «praegu» punane;
+- QSO-deta lõikude loend, nendega, mis lähevad pausina arvesse, ja nendega, mis mitte;
+- nõuanded: mis kell tunnid otsa saavad, kui töötate peatumata, mitu pausi on jäänud, päeva tunnid seni kõige vähemate QSO-dega (parimad peatumiseks).
+
+**Kuidas loetakse.** Nagu log checkerid teevad, on iga minut vähemalt ühe QSO-ga (või ühe QTC-ga WAE-s) tegevus; minutite jada ilma QSO-ta on kehtiv paus ainult siis, kui see ulatub minimaalse kestuseni, muidu loeb see tegevuseks. Jätke seega kahe QSO vahele minut rohkem kui miinimum: 60-minutilise pausi jaoks pärast QSO-d kell 12:00 järgmine kell 13:01 või hiljem (12:00 → 13:00 jätab ainult 59 vaba minutit). Aeg enne esimest QSO-d ja pärast viimast on paus; Stew Perrys loevad ka need minutid tegevuseks, kui vahe on lühem kui 30 minutit. ARRL RTTY Roundupis kehtivad ainult kaks pikimat pausi. Kui ületate piiri, ütleb programm, mis kellast alates ja mitu QSO-d võivad arvesse minemata jääda (paljud reeglid loevad ainult esimesi tunde).
+
+**Deklareeritud pausid.** «Inizio pausa» (Pausi algus) ja «Fine pausa» (Pausi lõpp) märgivad pausi, mida parajasti teete; «Aggiungi pausa…» (Lisa paus…) kirjutab pausi käsitsi (`gg/mm hh:mm - gg/mm hh:mm`, ka lihtsalt `hh:mm - hh:mm`, märkusega semikooloni järel). Programm ütleb, kas see kehtib, kas see on liiga lühike või kas selle sees on QSO. Alati loevad logi QSO-deta minutid: pausi deklareerimine aitab seda jälgida. Võistluse algus tuletatakse reeglitest ja esimesest QSO-st; nupuga «Cambia inizio…» (Muuda algust…) valite selle ise.
+
+Kui tegevust on jäänud 30 ja 10 minutit ning kui see on otsas, ilmub alumisele ribale hoiatus (see lülitatakse välja samas aknas).
+
+**Kell.** Käivitamisel küsib programm NTP-serverilt aega (pool.ntp.org, siis time.google.com) ja hoiatab, kui arvuti kell eksib rohkem kui 2 sekundit, öeldes, kui palju: see tuleb enne võistlust Windowsis parandada, sest QSO-de ajad tulevad arvutist. Arvuti aega ei muudeta. Kontrolli saab tegevustundide aknas välja lülitada või kohe korrata; kui võrku pole või UDP-port 123 on suletud, ei juhtu midagi.
 
 ## 6. Makrod F1–F12
 
@@ -918,7 +946,38 @@ Tee **nominativo di stazione** (jaama kutsung) asendab sellel teel teie oma: see
 
 ### Veebitulemus
 
-**Invia il punteggio** (Saada tulemus) saadab tulemuse iga n minuti järel (vaikimisi 5, 2 kuni 60) kirjutatud serveritesse, üks rea kohta (vaikimisi contestonlinescore.com). Vaja on kutsungit ja kategooriat.
+Veebitulemus avaldab teie deklareeritud tulemuse reaalajas tulemustabelites, kuni võistlus käib. **Vaikimisi on see välja lülitatud**: YA-CONTEST ei saada midagi, kuni te selle sisse lülitate.
+
+**Kuidas sisse lülitada.** Kahel viisil, valiku järgi:
+
+- ainult ühe võistluse jaoks: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Seaded › Selle võistluse andmed ja kategooria… › Saada tulemus) või **Impostazioni › Rete… › Questo contest** (Seaded › Võrk… › See võistlus);
+- kõigi võistluste jaoks: **Impostazioni › Rete… › Tutti i contest** (Seaded › Võrk… › Kõik võistlused).
+
+Uued võistlused algavad alati väljalülitatuna, kui te pole valinud **Tutti i contest** (Kõik võistlused).
+
+**Mida saadetakse ja kellele.** Iga **n minuti** järel (vaikimisi 5, 2 kuni 60) läheb välja XML-sõnum `<dynamicresults>`, samas vormingus nagu N1MM, Win-Test, DXLog ja QARTest. See sisaldab:
+
+- kutsungit, operaatoreid (ainult kutsungid) ja klubi;
+- võistluse kategooriat: operaator, abi (ASSISTED või NON-ASSISTED), sagedusalad, võimsus, režiim, saatjad, jaam, aeg ja overlay;
+- CQ ja ITU tsooni, sektsiooni või provintsi, DXCC prefiksit ja lokaatorit;
+- iga sagedusala QSO-sid, punkte ja kordajaid; seejärel kogusummasid ja tulemust.
+
+Logi ei saadeta: ühtegi töötatud kutsungit, e-posti ega aadressi. Valige serverid:
+
+| Server | Kuidas saadetakse | Konto |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST aadressile `https://contestonlinescore.com/post/`, XML UTF-8-s, HTTP Basic autentimine | Tasuta profiil aadressil contestonlinescore.com/profile: **Nominativo COSB** (COSB kutsung) ja **Password COSB** (COSB parool). Põhikutsung autendib ka profiili teisi kutsungeid. |
+| **contestscope.com** (ContestScope) | Eraldi saatmist pole: ContestScope näitab COSB-sse jõudnud tulemusi | Märkimine lülitab COSB sisse. ContestScope'i kontot on vaja ainult isiklike vaadete jaoks (MY RACE, Cockpit). |
+| **contest.run** (R4WW Live Score) | POST aadressile `http://contest.run`, sama XML | Valikuline. Ilma **utente** (kasutaja) ja **password** (parool) väljadeta on saatmine anonüümne ja võistluse ajal on kutsung osaliselt peidetud. Registreeritud kasutajaga (tasuta, peab ühtima võistluse kutsungiga) on tulemus kaitstud. Dokumenteeritud aadress pole krüpteeritud. |
+| **Altri server** (Muud serverid) | Üks rea kohta, sama XML (nt `https://hamscore.com/postxml/`), ühise **Utente** (Kasutaja) ja **Password** (Parool) väljaga | Sõltub serverist. |
+
+Mõnel võistlusel on serveriti erinevad nimed ja YA-CONTEST kohandab need ise. Näiteks Contest delle Sezioni ARI muutub ARI-SEZIONI-ks. IARU R1 VHF muutub COSB-s VHF-REG-1-ks ja contest.run-is REG1-50-ks, REG1-145-ks või REG1-432-UP-ks, sõltuvalt kategooria sagedusalast.
+
+**Vead ja kordused.** Riba näitab hoiatust ainult siis, kui tulemus muutub. Hoiatused on itaalia keeles: kutsungit või parooli ei aktsepteeritud, võistlus suletud või tundmatu, kategooria tagasi lükatud, server pole kättesaadav. Ilma võrguta või kui server on ajutiselt rivist väljas, korratakse saatmist 1, 2, 4… minuti pärast, kuid mitte kunagi sagedamini kui valitud intervall. Vigu, mis ise ei lahene, näiteks vale parool või suletud võistlus, proovitakse uuesti alles järgmisel intervallil. Loeb ainult viimane tulemus: saatmata vahetulemused visatakse ära. **Ultimo invio** (Viimane saatmine) näitab tulemust ja **Invia ora** (Saada kohe) saadab kohe, juba salvestatud seadetega.
+
+> ℹ Märkus: Võrreldes varasemate versioonidega on saatmine üle läinud contestonlinescore.com-i dokumenteeritud vormingule: toores XML kutsungi ja parooliga. Varem saadeti vormiväli ilma autentimiseta. Kui teil oli **Invia il punteggio** (Saada tulemus) sisse lülitatud, jääb valik alles ja kehtib kõigile võistlustele. Esimesel käivitamisel tuletab hoiatus meelde sisestada COSB kutsung ja parool. Kui teil see sisse lülitatud polnud, jääb see välja lülitatuks.
+
+> ⚠ Tähelepanu: Mõned reeglid piiravad, mida NON-ASSISTED jaam võib võistluse ajal vaadata. ContestScope näiteks peidab sagedusalade üksikasjad vastavalt deklareeritud kategooriale. Kontrollige võistluse reegleid.
 
 ### Varukoopia
 
@@ -1055,7 +1114,7 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (loend või oma aadress), Indirizzo tuo n. 1 e n. 2 (Teie aadress nr 1 ja nr 2), Connetti all'avvio (Ühenda käivitamisel) |
 | Altri programmi (Muud programmid) | Messaggi UDP come N1MM e Destinazione (UDP-sõnumid nagu N1MM ja Sihtkoht); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicast-aadress) |
-| Punteggio online (Veebitulemus) | Invia il punteggio (Saada tulemus), Ogni (minuti) (Iga, minutid), Server (uno per riga) (Server, üks rea kohta) |
+| Punteggio online (Veebitulemus) | Questo contest (See võistlus), Tutti i contest (Kõik võistlused), Ogni (minuti) (Iga, minutid), contestonlinescore.com koos Nominativo ja Password COSB (COSB kutsung ja parool), contestscope.com, contest.run koos Utente (Kasutaja) ja Password, Altri server (Muud serverid) koos Utente ja Password, Ultimo invio (Viimane saatmine) ja Invia ora (Saada kohe) |
 | Backup (Varukoopia) | Cartella di copia (Koopiakaust) |
 | Club Log | Invia i QSO (Saada QSO-d), Anche nei contest (Ka võistlustel), E-mail, Password (Parool), Nominativo del log (Logi kutsung), Chiave API (API-võti) |
 | QRZ.com | Cerca i nominativi (Otsi kutsungeid), Utente (Kasutaja), Password (Parool), Invia i QSO al logbook (Saada QSO-d logbooki), Anche nei contest (Ka võistlustel), Chiave API del logbook (Logbooki API-võti) |
@@ -1073,7 +1132,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 |---|---|
 | File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E) |
 | Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Märkus jooksva QSO kohta (Alt+N) |
-| Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat) |
+| Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
 | Impostazioni (Seaded) | Jaam; Selle võistluse andmed ja kategooria; Transiiver, manipulaator ja heli; Võrk; Makrod ja häälsõnumid; Enter: ESM ↔ CT/QARTesti stiil; **Banche dati** (Andmebaasid: laadi alla cty.dat ja MASTER.SCP, ava kaust `dati`, IOTA nimekiri: allalaadimisleht ja kaust, laadi andmebaasid uuesti); Ava häälsõnumite kaust (`voce`) |
 | Aiuto (Abi) | Kasutusjuhend (Shift+F1), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Kontrolli programmi uuendusi, Automaatne kontroll sees/väljas; diagnostikafail; Teave ja tänuavaldused |
 
@@ -1096,6 +1155,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Ctrl+Home / Ctrl+End | logi esimene / viimane QSO |
 | Alt+E | väljub programmist |
 | Ctrl+A | näitab või peidab bandmapi / klastri |
+| Ctrl+O | tegevustunnid ja pausid (peatükk 5) |
 | Ctrl+B / Ctrl+Shift+B | pöörab rotaatori jaama suunas / peatab rotaatori |
 | Alt+F3 | spot klastrisse väljal oleva kutsungi kohta (või viimase QSO kohta) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: oma kutsung praegusel sagedusel (kontrollige, kas reeglid seda lubavad) |
@@ -1103,6 +1163,8 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Alt+N | märkus käimasoleva QSO kohta (jääb logisse) |
 | Ctrl+Shift+S | muudab valitud või viimast QSO-d (saadetud järjekorranumber) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | toob nähtavale paneeli Punti (Punktid) (rate, kokkuvõte, tsoonid, kordajad) |
+| Ctrl+R | aken «Andamento del rate» (Rate'i kulg) (QSO-d tunnis, parimad 60/10 minutit, prognoos, eesmärk) |
+| Ctrl+M | kordajate aken sagedusalade ja režiimide kaupa |
 | Alt+W | tühjendab sisestusrea |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | võtab logi viimase muudatuse tagasi |
@@ -1247,7 +1309,7 @@ Vaja on kontot saidil on4kst.org (kutsung ja parool). Kirjutage need mooduli **I
 
 ### Sked
 
-Kasutajate all on paneel **Sked**. Moodul loeb sõnumeid teie ja teise jaama vahel (otse või avalikke teie kutsungiga) ja tunneb ära sageduse ja kellaajaga skedi ettepanekud, näiteks «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». See mõistab skedi sõnu (ettepanekud, kinnitused, «aitäh QSO eest», loobumised, «5 minuti pärast», «kohe») inglise, itaalia, saksa, prantsuse, hollandi/flaami, poola, horvaadi, serbia, sloveeni, rumeenia, ungari, hispaania, portugali, tšehhi, slovaki, bulgaaria ja kreeka keeles (ka ladina tähtedega kirjutatuna). Iga skedi kohta: UTC aeg, kutsung, lokaator (sõnumist või kasutajate loendist), sagedus, sagedusala, režiim ja olek.
+Kasutajate all on paneel **Sked**. Moodul loeb sõnumeid teie ja teise jaama vahel (otse või avalikke teie kutsungiga) ja tunneb ära sageduse ja kellaajaga skedi ettepanekud, näiteks «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». See mõistab skedi sõnu (ettepanekud, kinnitused, «aitäh QSO eest», loobumised, «5 minuti pärast», «kohe») inglise, itaalia, saksa (ka Šveitsi, Austria ja Luksemburgi), prantsuse (ka Belgia), hollandi/flaami, taani, rootsi, norra, islandi, soome, eesti, läti, leedu, poola, tšehhi, slovaki, sloveeni, horvaadi, serbia, bosnia, montenegro, makedoonia, bulgaaria, vene, ukraina, valgevene, rumeenia, ungari, albaania, kreeka, türgi, hispaania, katalaani, galeegi, baski, portugali, malta, iiri, kõmri, gruusia ja armeenia keeles (ka ladina tähtedega ja ilma diakriitikuta kirjutatuna). Iga skedi kohta: UTC aeg, kutsung, lokaator (sõnumist või kasutajate loendist), sagedus, sagedusala, režiim ja olek.
 
 | Olek | Millal |
 |---|---|
@@ -1287,3 +1349,42 @@ Kui kasutate DL2ALF-i AirScouti, lülitage selle server AirScouti seadetes sisse
 Ilma AirScoutita saab moodul kontrollida ka otsenähtavust üle maastiku, teie ja DX-i oma lennukini, digitaalse mudeliga Copernicus (GLO-90, umbes 90 m; GLO-30 soovi korral). Ruudud laaditakse alla ainult siis, kui lülitate sisse **Scarica il terreno Copernicus** (Laadi alla Copernicuse maastik), ja ainult tee ulatuses; need jäävad profiili kausta `dem`. Mooduli **Impostazioni…** (Seaded…) all valite ka oma antenni kõrguse ja k-teguri (vaikimisi 4/3).
 
 > ℹ Märkus: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF tööriistad: Tropo, Kiire sees, Mitu sagedusala, MS / EME
+
+All, sakki **Aircraft scatter** kõrval, on neli võistlust abistavat sakki. Nende seaded on mooduli **Impostazioni…** (Seaded…) lõpus, osas «Strumenti VHF» (VHF tööriistad).
+
+**Tropo** — troposfäärilise levi prognoos järgmiseks 72 tunniks, arvutatud IC8TEM-i **LIVETROPOVHF**-i mootoriga (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburni (dxinfocentre.com) ja F5LEN-i (tropo.f5len.org) tropoindeksi kaarte loetakse värvi kaupa ja neist võetakse proove piki suurringjoont teie lokaatorist peamiste riikide suunas (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Põhja-Aafrika…).
+
+- Tabelis on üks rida iga suuna kohta (asimuut ja kaugus) ja üks veerg iga 6 tunni kohta; arv on teekonna keskmine indeks, Hepburni legendi värvides. «Fino a» (Kuni) on kaugus, milleni keskmine püsib 3 või kõrgemal.
+- Roos vasakul näitab samu suundi väljal **Ora** (Kellaaeg) valitud ajal: värviline kiir ulatub nii kaugele, kui kanal (duct) avatuks jääb.
+- Üleval parim prognoositud avanemine, koos asimuudiga, kuhu antenn pöörata, ja proovitavate sagedusaladega (indeks 2–4: 144; 4–6: ka 432; 6–8: ka 1296; alates 8: kanal, ka mikrolained), piiratud võistluse sagedusaladega.
+- Klõps real (või kiirel): üksikasjad ja **Gira il rotore** (Pööra rootorit) selles suunas.
+- Kaardid laaditakse alla nii nagu LIVETROPOVHF seda teeb (samad lehed, samad failid, iga 6 tunni järel) ja hoitakse profiili kaustas `tropo`: kui avate mooduli 6 tunni jooksul uuesti, neid uuesti alla ei laadita. Kui määrate paigaldatud **LIVETROPOVHF**-i kausta ja seal on värsked kaardid (kaust `Dati`), kasutab moodul neid midagi alla laadimata; **Apri LIVETROPOVHF** (Ava LIVETROPOVHF) käivitab programmi täieliku kaardi ja reaalajas spottide jaoks.
+
+> ℹ Märkus: Indeks on mudelprognoos: kinnitage alati majakate ja klastri spottidega.
+
+**Nel fascio** (Kiire sees) — kes on praegu antenni kiirgusloobi sees. Asimuut tuleb YA-CONTEST-i rootorist (valikuga **Segui il rotore** (Järgi rootorit)); ilma rootorita valite selle käsitsi. Kiire laius sagedusala kohta seatakse **Impostazioni…** (Seaded…) all (vaikimisi 30° 144-l, 20° 432-l, 12° 1296-l).
+
+- Allikad: ON4KST vestluse kasutajad (paksus kirjas), klastri spotid alates 50 MHz-st lokaatoriga (kommentaarist või andmebaasidest), lokaatorite andmebaasid (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, YA-CONTEST-iga samadest kaustadest).
+- Hallilt need, kellega olete praegusel sagedusalal juba töötanud, oranžilt ★-ga uued ruudud; all selle suuna uute ruutude loend. Järjestus punktide (uued enne) või kauguse järgi.
+- Klõps real paneb kutsungi ja lokaatori YA-CONTEST-i välja.
+
+**Multibanda** (Mitu sagedusala) — pärast iga QSO-d ilmuvad võistluse kõrgemad sagedusalad selle jaamaga: juba tehtud või tegemata, kus see paistab aktiivsena (ON4KST vestlus praegu, EME/GHz andmebaas, varasemate võistluste logid logide kaustas) ja punktid (IARU km). Klõpsake sagedusalal, et sõnum ette valmistada (vaikimisi «QSY 432.200?», muudetav). **Invia in chat e crea gli sked** (Saada vestlusesse ja loo skedid) saadab selle privaatselt ON4KST vestlusesse ja lisab Sked-loendisse kirje iga tegemata sagedusala kohta (esimene 3 minuti pärast, seejärel iga 3 järel); **Solo sked** (Ainult skedid) vestlusesse ei kirjuta.
+
+**MS / EME** — kirjutage vastasjaama lokaator (või valige jaam vestlusest).
+
+- Vasakul peamiste meteoorivoolude järgmised maksimumid (kvadrantiidid, lüriidid, eeta-akvariidid, päevased arietiidid ja dzeeta-perseiidid, lõunapoolsed delta-akvariidid, perseiidid, drakoniidid, orioniidid, leoniidid, geminiidid, ursiidid), kuupäevaga, mis arvutatakse igal aastal päikese pikkusest, ja ZHR-iga IMO (International Meteor Organization) kalendrist. Klõpsake voolul, et see valida.
+- Keskel, tund-tunnilt, radiandi asukoht ühenduse keskpunktist vaadatuna ja saagise hinnang (parimad tunnid kollaselt): radiant peab olema horisondi kohal, parem keskmisel kõrgusel ja teekonna suhtes küljel. Külg ütleb, kummale poole antenni mõne kraadi võrra nihutada.
+- Paremal Kuu (asimuut ja kõrgus teie ja vastasjaama juures) ning järgmise 48 tunni EME aknad ehk ajad, mil Kuu on mõlemast jaamast minimaalsest kõrgusest (vaikimisi 5°) kõrgemal. Kuu asukoht tuleb LIVETROPOVHF-ist (täpsus umbes 0,3°).
+
+### Panadapter VHF moodulis
+
+Sakk **Panadapter** (all, **Aircraft scatter** kõrval) näitab sama panadapterit kui YA-CONTEST — spekter, kosk, suum, fikseeritud skaala, värvid, klastri sildid, ON4KST vestlus (lillaga) ja skimmer —, kuid teisel ekraanil koos vestlusega. **Stacca in una finestra** (Eralda aknasse) viib selle eraldi aknasse; akna sulgemisel naaseb see sakki.
+
+- **SDR-i kasutab korraga ainult üks programm.** **Apri il panadapter** (Ava panadapter) küsib SDR-i YA-CONTEST-ilt: seal panadapter (ja CW vastuvõtt SDR-ist) suletakse ja SDR avaneb moodulis. Kui avate panadapteri YA-CONTEST-is uuesti, sulgeb moodul enda oma ja SDR läheb tagasi põhiprogrammile; mooduli sulgemisel vabaneb SDR. Et SDR jääks alati põhiprogrammi, eemaldage linnuke valikult **Panadapter nel modulo VHF** (Panadapter VHF moodulis) menüüs **Impostazioni › Radio, keyer e audio… › Panadapter** (Seaded › Transiiver, manipulaator ja heli… › Panadapter): moodul saab eitava vastuse koos põhjusega.
+- **Allikas ja seaded** (SDRplay või IC-7610, võimendused, transverter, IC-7610 nihe ja inversioon, skimmeri kanalid ja lävi) jäävad YA-CONTEST-i omadeks: moodul saab need ühendusega kaasa. Moodulis valitakse ainult kose kiirus, keskmistamine, värvid, skaala, spotid ja skimmer.
+- **Klõpsud täidab YA-CONTEST**: klõps = QSY, paremklõps = split (TX klõpsatud sagedusel; paremklõps punasel joonel = split välja), klõps sildil = QSY ja kutsung välja nagu band mapis. Kehtivad samad reeglid nagu põhiprogrammis: majakate lõikudes saatmist ei toimu, saatmise ajal käske ei anta.
+- **CW skimmer**: töötab moodulis I/Q andmetel, mida moodul saab; kutsungid lähevad YA-CONTEST-i band mapi (SKM, majakad merevaigukollased) ja tulevad panadapterile siltidena tagasi.
+
+**IC-7610 üle 50 MHz.** IC-7610 võtab vastu kuni 60 MHz (HF ja 6 m). Alates 4 m-st (70, 144, 432 MHz…) on vaja raadio transverterit (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Seaded › Transiiver, manipulaator ja heli… › Transverter › Raadios)): skaala näitab siis tegelikku sagedust (vahesagedus + ostsillaator) ja klõpsud lähevad tagasi vahesagedusele. Kui transverter puudub või selle ostsillaator ei too sagedusala raadio ulatusse, ilmub skaala asemel hoiatus «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 üle 50 MHz: on vaja transverterit … sagedusala jaoks …) koos nupuga **Apri le impostazioni…** (Ava seaded…) (see avab YA-CONTEST-is saki Transverter); skimmer peatub, kuni skaala on õige. Sama reegel kehtib YA-CONTEST-i panadapteris.

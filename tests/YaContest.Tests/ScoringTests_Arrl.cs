@@ -33,6 +33,17 @@ public class ScoringTests_Arrl
         Assert.Equal(0, dx.Score(new[] { Q("K3TX", "20", Mode.SSB, "1", "A", "59", "EPA") }).Score);
     }
 
+    [Fact] public void ArrlDx_DaFuoriWve_KH6_KL7_CY9_CY0_nonValgono()
+    {
+        var e = new ScoringEngine(Def("ARRLDXCW"), new StationInfo { Call = "IK8ABC", Locator = "JN70DS" }, Cty);
+        foreach (var call in new[] { "KH6LC", "KL7RA", "CY9C", "CY0S" })
+            Assert.NotNull(e.ForbiddenReason(Q(call, "20", Mode.CW, "599", "100")));
+        Assert.Null(e.ForbiddenReason(Q("K3TX", "20", Mode.CW, "599", "PA")));
+        Assert.Null(e.ForbiddenReason(Q("VE3XYZ", "20", Mode.CW, "599", "ON")));
+        var r = e.Score(new[] { Q("KH6LC", "20", Mode.CW, "599", "HI"), Q("KL7RA", "15", Mode.CW, "599", "AK") });
+        Assert.Equal(0, r.Score);
+    }
+
     [Fact] public void FieldDay_BandModeAndPowerMultiplier()
     {
         var e = new ScoringEngine(Def("ARRLFD"), new StationInfo { Call = "W1XYZ", Section = "CT", MemberNr = "2A", PowerW = 100 }, Cty);

@@ -308,10 +308,9 @@ public sealed partial class MainWindow : Window
             Item("Cancella QSO selezionato", DeleteSelected, G(Key.Delete)),
             Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
         };
-        MenuItem? enterItem = null, rowsItem = null, mapItem = null;
+        MenuItem? rowsItem = null, mapItem = null;
         string MapLabel() => $"Mappa nei contest VHF: {(_s.ShowVhfMap ? "sì" : "no")} — cambia";
         string RowsLabel() => RowsLabelFor(_s.LogVisibleRows);
-        string EnterLabel() => $"Invio: {(_s.EnterMode == "esm" ? "ESM (N1MM)" : "stile CT/QARTest")} — cambia";
         var view = new MenuItem { Header = "Visualizza" };
         view.ItemsSource = new object[]
         {
@@ -341,7 +340,6 @@ public sealed partial class MainWindow : Window
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
-            enterItem = Item(EnterLabel(), () => { _s.EnterMode = _s.EnterMode == "esm" ? "ct" : "esm"; _s.Save(); enterItem!.Header = EnterLabel(); Toast($"Modo Invio: {(_s.EnterMode == "esm" ? "ESM" : "CT")}"); }),
             new Separator(),
             Sub("Banche dati",
                 Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
@@ -351,7 +349,6 @@ public sealed partial class MainWindow : Window
                 Item("Elenco IOTA: pagina Downloads di iota-world.org…", () => { try { _ = Launcher.LaunchUriAsync(new Uri(AppServices.IotaDownloadPage)); } catch { } Toast("Scarica groups.json e dxcc_matches_one_iota.json e mettili nella cartella delle banche dati"); }),
                 Item("Elenco IOTA: apri la cartella dove metterlo…", () => { OpenFolder(AppServices.DataDir); Toast($"Metti qui groups.json e dxcc_matches_one_iota.json (da iota-world.org, Downloads): {AppServices.DataDir}"); }),
                 Item("Ricarica le banche dati (anche l'elenco IOTA)", () => Services?.ReloadDatabases())),
-            Item("Apri cartella messaggi vocali (a.wav … z.wav, 0.wav … 9.wav)…", () => OpenFolder(AppServices.VoiceDir)),
         };
         var help = new MenuItem { Header = "Aiuto" };
         help.ItemsSource = new object[]

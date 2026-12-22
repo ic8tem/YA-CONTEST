@@ -290,6 +290,8 @@ public sealed class RadioDialog : FormDialog
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
+    readonly ComboBox _enter;
+    static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _rotHost, _hamlibPath;
@@ -324,6 +326,9 @@ public sealed class RadioDialog : FormDialog
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
         _rigctld = Row("Indirizzo rigctld", Tb(s.RigctldHost));
         _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
+        Section("Tasto Invio");
+        _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
+            "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
         _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
@@ -474,6 +479,7 @@ public sealed class RadioDialog : FormDialog
     protected override void Apply()
     {
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
+        _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
         _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true; _s.RigLanAudio = _lanAudio.IsChecked == true;
@@ -781,7 +787,15 @@ public sealed class MacroDialog : FormDialog
             _v[$"F{i}"] = (lab, txt, wav, comp);
             Row($"SSB F{i}", p);
         }
-        Row("Voce composta", Ui.Text($"Cartella delle lettere e cifre registrate: {Path.Combine(Settings.ConfigDir, "voce")} (file A.wav … Z.wav, 0.wav … 9.wav).", 11, false, "YaMuted"));
+        var openVoice = new Button { Content = "Apri la cartella" };
+        openVoice.Click += (_, _) =>
+        {
+            try { Directory.CreateDirectory(AppServices.VoiceDir); _ = Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(AppServices.VoiceDir)); } catch { }
+        };
+        var vrow = new StackPanel { Spacing = 6 };
+        vrow.Children.Add(Ui.Text($"Lettere e cifre registrate per il nominativo detto lettera per lettera: {AppServices.VoiceDir} (file a.wav … z.wav, 0.wav … 9.wav).", 11, false, "YaMuted"));
+        vrow.Children.Add(openVoice);
+        Row("Voce composta", vrow);
         Closed += (_, _) => AppServices.StopPreview();
 
         // aperta dal tasto destro su un pulsante: si va al campo di quel tasto

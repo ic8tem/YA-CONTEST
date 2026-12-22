@@ -302,7 +302,7 @@ I campi dello scambio cambiano secondo il contest e, se il regolamento lo preved
 
 ### Invio: ESM o stile CT/QARTest
 
-La voce **Impostazioni › Invio: … — cambia** passa da un modo all'altro. Di serie è ESM.
+Si sceglie in **Impostazioni › Radio, keyer e audio… › Tasto Invio**. Di serie è ESM.
 
 **ESM (come N1MM)**, in RUN:
 
@@ -667,7 +667,7 @@ Per ogni tasto, una riga **SSB F1…F12**:
 | ■ | ferma l'ascolto |
 | composta | dopo il file, il nominativo detto lettera per lettera |
 
-**Voce composta.** Nella cartella `voce` del profilo (**Impostazioni › Apri cartella messaggi vocali…**) metti una registrazione per lettera e cifra: `a.wav` … `z.wav`, `0.wav` … `9.wav`, e `stroke.wav` per la barra «/». Un messaggio segnato «composta» dice il nominativo nel campo con queste registrazioni.
+**Voce composta.** Nella cartella `voce` del profilo (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**) metti una registrazione per lettera e cifra: `a.wav` … `z.wav`, `0.wav` … `9.wav`, e `stroke.wav` per la barra «/». Un messaggio segnato «composta» dice il nominativo nel campo con queste registrazioni.
 
 > NOTA: Su Linux e macOS i nomi dei file distinguono maiuscole e minuscole: usa le minuscole (`a.wav`).
 
@@ -1166,7 +1166,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
-| Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati); Apri cartella messaggi vocali (`voce`) |
+| Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
 | Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |
 
 ## 16. Tasti rapidi

@@ -116,8 +116,13 @@ public sealed partial class AppServices
 
     /// <summary>Stato dello spot rispetto al log di adesso: "doppio", "molt." (un moltiplicatore nuovo), "molt.2" (due o più
     /// moltiplicatori diversi, es. paese e zona), "nuovo" (o "" senza contest).</summary>
-    public string SpotStatus(SpotItem s)
+    public string SpotStatus(SpotItem s) => SpotStatus(s, out _);
+
+    /// <summary>Come <see cref="SpotStatus(SpotItem)"/>, più il peso del moltiplicatore nuovo su quella banda («+4 molt.» nel
+    /// WAE sugli 80 m; "" nei contest senza pesi per banda).</summary>
+    public string SpotStatus(SpotItem s, out string weight)
     {
+        weight = "";
         if (s.IsBeacon) return "beacon";   // si ascolta, non si lavora: né nuovo né moltiplicatore
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
@@ -127,6 +132,7 @@ public sealed partial class AppServices
             // scambio presunto: dal commento dello spot ("IOTA EU-123", locatore, zona...) e da quanto già si sa della stazione
             var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = ModeForEvaluation(SpotMode(s), _w.CurrentMode), Call = s.Call, RcvdExch = SpotExchange(s) };
             var ev = session.Engine.Evaluate(q, session.Log);
+            weight = session.Engine.MultWeightLabel(ev);
             return ev.IsDupe ? "doppio" : MainWindow.MultCount(ev) >= 2 ? "molt.2" : MainWindow.MultCount(ev) == 1 ? "molt." : "nuovo";
         }
         catch { return ""; }

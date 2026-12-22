@@ -434,6 +434,8 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 
 **Doppio clic** su una riga apre **Modifica QSO**; dopo OK l'elenco si aggiorna. I nominativi giusti restano come sono: l'elenco serve a ricontrollarli, non toglie nulla.
 
+Nel WAE segue l'elenco dei **QTC da rivedere**, una riga per serie: ora fuori dal periodo del contest; nominativo di una riga ricevuta che non è in MASTER.SCP (se caricato); serie incompleta (meno righe di quelle dichiarate in «n/m») o riga senza ora, nominativo o numero; numerazione delle proprie serie saltata, ripetuta o all'indietro, e serie della stessa stazione ricevuta due volte; più di 10 QTC con la stessa stazione; QSO riportato alla stazione stessa; QTC nella direzione non ammessa (EU-EU, o DX-DX in CW/SSB).
+
 ## 6. Macro F1–F12
 
 I tasti F1–F12 (o i pulsanti a destra della riga di inserimento) mandano la macro del modo attuale: CW, RTTY (anche PSK e gli altri modi digitali) o il messaggio vocale in SSB, FM e AM. Sul pulsante compare l'etichetta della macro.
@@ -641,7 +643,7 @@ Le parole convertite col tasto destro compaiono in arancione.
 
 ### QTC nel WAE in RTTY
 
-Con la modalità QTC attiva (Ctrl+Z) e il riquadro su «Ricezione», le righe `hhmm NOMINATIVO numero` del testo ricevuto riempiono da sole la tabella dei QTC (capitolo 9).
+Con la modalità QTC attiva (Ctrl+Z) e il riquadro su «Ricezione», le righe `hhmm NOMINATIVO numero` del testo ricevuto riempiono da sole la tabella dei QTC (capitolo 9). Con la **finestra QTC** aperta (Alt+Q) in ricezione, invece, un clic su una riga del testo ricevuto la copia intera nella prima riga libera della finestra: vanno bene `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (ora 3–4 cifre, numero 1–4 cifre); un clic su `QTC 3/10` compila la serie. Il formato delle righe si potrà adattare a quello degli altri programmi.
 
 ## 9. SSB, messaggi vocali e QTC
 
@@ -693,6 +695,14 @@ Nei contest WAE il riquadro **QTC (WAE)** serve a mandare e ricevere i QTC. **Ct
 | Registra serie | registra i QTC e svuota le righe |
 
 Prima di registrare si controlla: nominativo della stazione, serie «numero/righe» con le righe davvero compilate, orari hhmm validi (3 cifre diventano 4 con lo zero davanti), numero presente, limite per stazione. I QTC entrano nel punteggio e nel Cabrillo.
+
+**Finestra QTC (Alt+Q).** Apre una finestra a parte per il nominativo nel campo o, se è vuoto, per l'ultimo QSO. Da europeo si apre in **Ricezione**: la serie ha già il numero di righe possibili (es. «/10», o «/3» se ne hai già ricevuti 7) e il cursore sul numero della serie, che lo dà chi la manda; le righe oltre il limite dei 10 QTC per stazione sono spente. In CW e SSB scrivi le righe dettate (Invio sul numero = riga successiva); in RTTY clicca sulle righe del testo ricevuto o incollale nel campo «Riga». **Ctrl+Invio** registra la serie. Da fuori Europa (o quando scegli «Invio») la finestra prepara la prossima serie dalla **coda** dei QSO non ancora passati: al massimo 10, mai i QSO della stazione stessa, entro i QTC che restano con lei, con il numero di serie che segue l'ultimo mandato; **Trasmetti serie** la manda (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** la registra e prepara la successiva.
+
+**Promemoria.** Dopo un QSO con una stazione che può ancora darti QTC compare «QTC? 3 ancora possibili con W1AW»; **Maiusc+Alt+Q** manda «QTC?» in CW o RTTY (in fonia si chiede a voce). Scrivendo un nominativo, la riga sotto i campi dice «QTC: 7 ricevuti, 3 ancora possibili».
+
+**Direzione dei QTC.** CW e SSB: solo dagli extraeuropei agli europei. RTTY: il regolamento DARC (§12) dice «Only QTC traffic must be performed between different continents», cioè tra stazioni di continenti diversi; per un europeo è lo stesso che «solo con il resto del mondo». Un QTC nella direzione sbagliata è segnalato, non bloccato.
+
+**Peso dei moltiplicatori.** Nel WAE un paese nuovo vale ×4 sugli 80 m, ×3 sui 40 m e ×2 su 20, 15 e 10 m: la riga sotto i campi e la band map lo mostrano («+4 molt.»). Per gli europei W, VE, VK, ZL, ZS, JA, BY, PY e la Russia asiatica contano per area di chiamata: un portatile K1ABC/6 vale l'area dopo la barra (W6).
 
 ## 10. Radio, PTT, TUNE, radio in rete, amplificatori, rotori
 
@@ -1204,6 +1214,8 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+U | RUN / S&P |
 | Ctrl+Maiusc+Z | annulla l'ultima modifica al log |
 | Ctrl+Z | modalità QTC (solo nei contest con i QTC) |
+| Alt+Q | finestra QTC del WAE: ricezione, o invio della serie da fuori Europa |
+| Maiusc+Alt+Q | chiede «QTC?» in CW o RTTY |
 | Ctrl+K, Alt+K | in CW la tastiera CW; in RTTY il riquadro del testo libero |
 | Ctrl+Su / Ctrl+Giù | spot precedente / successivo non doppio (passa in S&P) |
 | PagSu / PagGiù | velocità CW ±2 WPM |

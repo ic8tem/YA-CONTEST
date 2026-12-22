@@ -43,7 +43,7 @@ public static class RiskyQsos
     }
 
     /// <summary>Nominativo da cercare in MASTER.SCP: com'è scritto, poi senza le aggiunte (/P, /MM, DL/…): il nominativo di casa.</summary>
-    static bool InScp(string call, Func<string, bool> inScp)
+    internal static bool InScp(string call, Func<string, bool> inScp)
     {
         if (inScp(call)) return true;
         var parts = call.Split('/', StringSplitOptions.RemoveEmptyEntries);

@@ -64,6 +64,7 @@ public sealed class PanadapterView : Control
         IBrush Br(string key, IBrush fb) => e.TryFindResource(key, e is Control c ? c.ActualThemeVariant : null, out var v) && v is IBrush b ? b : fb;
         if (status == "doppio") return Br("YaDupe", Brushes.Gray);
         if (status == "beacon") return PanColors.Beacon;
+        if (status == "non collegabile") return Br("YaMuted", Brushes.Gray);   // vietato dal regolamento: visibile ma spento
         if (kst) return KstBrush;
         return status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red) : Br("YaNew", Brushes.White);
     }

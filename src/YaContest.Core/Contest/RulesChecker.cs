@@ -117,6 +117,44 @@ public static class RulesChecker
 
     static bool IsRst(string? e) => e != null && (e.Length == 2 || e.Length == 3) && e[0] >= '1' && e[0] <= '5' && e[1] >= '1' && e[1] <= '9' && (e.Length == 2 || e[2] >= '1' && e[2] <= '9');
 
+    /// <summary>
+    /// Potenza mandata nello scambio (campo «power», come registrato nello scambio inviato di ogni QSO; senza QSO quella dei
+    /// dati della stazione) sopra <paramref name="maxW"/>: il valore più alto e quanti QSO; null se va bene o se il
+    /// contest non fa mandare la potenza. «KW»/«K» valgono 1000 W, «1K5» 1500 W.
+    /// </summary>
+    public static (string Text, int Count)? SentPowerOver(ScoringEngine engine, IReadOnlyList<Qso> log, double maxW)
+    {
+        int idx = engine.SentExchangeParts(1, Mode.CW).FindIndex(p => p.Kind == "power");
+        if (idx < 0) return null;
+        var vals = new List<(string Text, double W)>();
+        foreach (var q in log)
+        {
+            var t = (q.SentExch ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (idx < t.Length && ParsePower(t[idx]) is double w) vals.Add((t[idx].ToUpperInvariant(), w));
+        }
+        if (log.Count == 0 || vals.Count == 0)
+        {
+            var me = engine.SentExchangeParts(1, Mode.CW)[idx].Text;
+            if (ParsePower(me) is double w0) vals.Add((me, w0));
+        }
+        var bad = vals.Where(v => v.W > maxW + 1e-9).ToList();
+        if (bad.Count == 0) return null;
+        var top = bad.OrderByDescending(v => v.W).First();
+        return (top.Text, log.Count == 0 ? 0 : bad.Count);
+    }
+
+    /// <summary>Potenza scritta nello scambio in watt: «100», «1500», «KW»/«K» = 1000, «1K5» = 1500; null se non si legge.</summary>
+    public static double? ParsePower(string? s)
+    {
+        s = (s ?? "").Trim().ToUpperInvariant().Replace('T', '0').Replace('O', '0').Replace('N', '9');
+        if (s.EndsWith("W") && s.Length > 1 && char.IsDigit(s[0])) s = s[..^1];
+        if (double.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var w)) return w;
+        if (s is "K" or "KW") return 1000;
+        var m = System.Text.RegularExpressions.Regex.Match(s, @"^(\d+)K(\d*)$");
+        if (m.Success) return int.Parse(m.Groups[1].Value) * 1000 + (m.Groups[2].Value.Length > 0 ? int.Parse(m.Groups[2].Value) * Math.Pow(10, 3 - m.Groups[2].Value.Length) : 0);
+        return null;
+    }
+
     /// <summary>Tutti gli avvisi del regolamento sul log, in testo per l'operatore.</summary>
     public static List<string> Check(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null)
     {
@@ -128,6 +166,10 @@ public static class RulesChecker
         var cat = MatchCategory(def, cabrilloCategory);
         if (r.Categories.Count > 0)
             msgs.Add(cat != null ? $"Categoria: {cat.Label} ({cat.Id})." : $"La categoria «{cabrilloCategory}» non corrisponde a nessuna di questo contest: " + string.Join(", ", r.Categories.Select(c => c.Label)) + ".");
+
+        // potenza inviata nello scambio (ARRL DX da fuori W/VE) oltre il massimo della categoria dichiarata
+        if (cat?.PowerMaxW is double maxW && SentPowerOver(engine, valid, maxW) is { } pw)
+            msgs.Add($"Potenza inviata {pw.Text} W, categoria {cat.Power ?? cat.Id} (max {maxW:0.#} W): controlla la potenza nei dati della stazione o la categoria ({pw.Count} QSO).");
 
         // QSO non ammessi e fuori segmento
         var forb = valid.Select(q => (q, why: engine.ForbiddenReason(q))).Where(t => t.why != null).ToList();
@@ -174,6 +216,12 @@ public static class RulesChecker
         {
             var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.IsSerialPerBand);
             if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
+        }
+
+        if (r.Checks?.MixedExchange == true)
+        {
+            var mix = valid.Where(q => engine.MixedExchangeWarning(q) != null).ToList();
+            if (mix.Count > 0) msgs.Add($"{mix.Count} QSO con lo scambio dell'altro tipo (DX con una sigla al posto del progressivo, W/VE/XE con un numero al posto dello stato), accettati come scritti (es. {string.Join(", ", mix.Take(5).Select(q => q.Call + " " + string.Join(" ", q.RcvdExch)))}).");
         }
 
         // invio del log

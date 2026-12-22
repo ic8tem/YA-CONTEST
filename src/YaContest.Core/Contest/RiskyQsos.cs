@@ -96,6 +96,9 @@ public static class RiskyQsos
             }
             // VHF: distanza oltre il massimo plausibile per banda e modo (quasi sempre un locatore copiato male)
             if (DistancePlausibility.Check(engine, q) is { } far) reasons.Add(far);
+            // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
+            if (engine.SectionMismatch(q) is { } sm)
+                reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
         return res;

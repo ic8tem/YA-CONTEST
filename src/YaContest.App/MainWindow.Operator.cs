@@ -160,7 +160,8 @@ public sealed partial class MainWindow
             {
                 "locator" when !((v.Length is 6 or 8 || v.Length == 4 && _session.Engine.AllowsLocator4(CurrentBand)) && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
                 "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
-                "serial" when !(v.All(char.IsDigit) && v.Length <= 5) => $"{label}: «{v}» non è un numero progressivo",
+                // ARRL 10 m: un DX che manda una sigla al posto del progressivo si accetta come scritto (avviso sotto i campi)
+                "serial" when !(v.All(char.IsDigit) && v.Length <= 5) && !_session.Engine.IsMixedExchangeValue("serial", v) => $"{label}: «{v}» non è un numero progressivo",
                 "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",
                 "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
                 _ => null,

@@ -115,7 +115,7 @@ public sealed partial class AppServices
     };
 
     /// <summary>Stato dello spot rispetto al log di adesso: "doppio", "molt." (un moltiplicatore nuovo), "molt.2" (due o più
-    /// moltiplicatori diversi, es. paese e zona), "nuovo" (o "" senza contest).</summary>
+    /// moltiplicatori diversi, es. paese e zona), "non collegabile" (vietato dal regolamento, in grigio), "nuovo" (o "" senza contest).</summary>
     public string SpotStatus(SpotItem s) => SpotStatus(s, out _);
 
     /// <summary>Come <see cref="SpotStatus(SpotItem)"/>, più il peso del moltiplicatore nuovo su quella banda («+4 molt.» nel
@@ -131,6 +131,9 @@ public sealed partial class AppServices
         {
             // scambio presunto: dal commento dello spot ("IOTA EU-123", locatore, zona...) e da quanto già si sa della stazione
             var q = new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = s.FreqKHz, Band = band.Name, Mode = ModeForEvaluation(SpotMode(s), _w.CurrentMode), Call = s.Call, RcvdExch = SpotExchange(s) };
+            // stazione che il regolamento non lascia collegare (ARRL DX da fuori W/VE: solo W/VE): in grigio, ma resta nella
+            // band map e occupa la frequenza nel calcolo degli spazi liberi per il CQ
+            if (session.Engine.ForbiddenReason(q) != null) return YaContest.Core.Contest.BandGaps.NotWorkable;
             var ev = session.Engine.Evaluate(q, session.Log);
             weight = session.Engine.MultWeightLabel(ev);
             return ev.IsDupe ? "doppio" : MainWindow.MultCount(ev) >= 2 ? "molt.2" : MainWindow.MultCount(ev) == 1 ? "molt." : "nuovo";
@@ -173,7 +176,7 @@ public sealed partial class AppServices
         if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
         var f = _w.FreqKHz;
         var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
-        var next = cand.FirstOrDefault(x => SpotStatus(x) is not ("doppio" or "beacon"));
+        var next = cand.FirstOrDefault(x => SpotStatus(x) is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable));
         if (next != null) GoToSpot(next);
         else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
     }

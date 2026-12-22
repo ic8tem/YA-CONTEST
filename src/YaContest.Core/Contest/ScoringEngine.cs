@@ -754,11 +754,66 @@ public sealed class ScoringEngine
         return null;
     }
 
+    /// <summary>
+    /// Scambio misto (Rules.Checks.MixedExchange, ARRL 10 m): il valore scritto in un campo è dell'altro tipo (sigla dove
+    /// la stazione dovrebbe mandare il progressivo, numero dove dovrebbe mandare stato o provincia).
+    /// </summary>
+    public bool IsMixedExchangeValue(string kind, string? value)
+    {
+        if (Def.Rules?.Checks?.MixedExchange != true) return false;
+        var v = (value ?? "").Trim();
+        if (v.Length == 0 || v.Length > 6 || !v.All(char.IsLetterOrDigit)) return false;
+        return kind switch
+        {
+            "serial" => v.Any(char.IsLetter),
+            "state" or "province" or "section" => v.All(char.IsDigit),
+            _ => false,
+        };
+    }
+
+    /// <summary>Avviso (che non blocca) per lo scambio misto dell'altro tipo: «accettato come scritto»; null se non serve.</summary>
+    public string? MixedExchangeWarning(Qso q)
+    {
+        if (Def.Rules?.Checks?.MixedExchange != true) return null;
+        var x = Prepare(q);
+        for (int i = 0; i < x.Fields.Count && i < q.RcvdExch.Length; i++)
+        {
+            var f = x.Fields[i];
+            var v = (q.RcvdExch[i] ?? "").Trim().ToUpperInvariant();
+            if (!IsMixedExchangeValue(f.Kind, v)) continue;
+            return f.Kind == "serial"
+                ? $"{q.Call} dovrebbe mandare il progressivo, non «{v}» — accettato come scritto"
+                : $"{q.Call} dovrebbe mandare stato o provincia, non «{v}» — accettato come scritto, senza moltiplicatore";
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Sezione ARRL/RAC ricevuta che non torna con l'area del nominativo (Rules.Checks.SectionMatchesCall, ARRL 160 m):
+    /// sezione scritta, area e sezioni attese; null se torna, se manca o se l'area non si sa.
+    /// </summary>
+    public (string Got, string Area, IReadOnlyList<string> Expected)? SectionMismatch(Qso q)
+    {
+        if (Def.Rules?.Checks?.SectionMatchesCall != true) return null;
+        var x = Prepare(q);
+        var got = Field(x, "section");
+        if (got.Length == 0) return null;
+        if (ArrlSectionArea.Expected(q.Call, _cty) is not { } exp) return null;
+        return exp.Sections.Contains(got, StringComparer.OrdinalIgnoreCase) ? null : (got, exp.Area, exp.Sections);
+    }
+
+    /// <summary>Avviso per <see cref="SectionMismatch"/>: «sezione STX: per W1ABC (area 1) attesa CT, EMA… — accettata come scritta».</summary>
+    public string? SectionWarning(Qso q) => SectionMismatch(q) is { } m
+        ? $"sezione {m.Got}: per {q.Call.Trim().ToUpperInvariant()} ({m.Area}) attesa {string.Join(", ", m.Expected)} — accettata come scritta"
+        : null;
+
     public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
     {
         var ev = new Evaluation();
         if (ForbiddenReason(candidate) is { } why) ev.RuleWarnings.Add(why);
         if (SegmentWarning(candidate) is { } seg) ev.RuleWarnings.Add(seg);
+        if (MixedExchangeWarning(candidate) is { } mix) ev.RuleWarnings.Add(mix);
+        if (SectionWarning(candidate) is { } sec) ev.RuleWarnings.Add(sec);
         var x = Prepare(candidate);
         ev.Country = x.Cty?.Entity.Name ?? ""; ev.Continent = candidate.Continent;
         ev.CqZone = candidate.CqZone; ev.ItuZone = candidate.ItuZone;
@@ -923,7 +978,8 @@ public sealed class ScoringEngine
     /// <summary>
     /// Scambio da inviare in CW, come lo batte il keyer: l'RST 599 diventa sempre 5NN; il progressivo (e solo lui) perde gli
     /// zeri iniziali se <paramref name="leadingZeros"/> è falso e prende i numeri tagliati scelti (<paramref name="cutSerial"/>:
-    /// "" nessuno, "T" 0 → T, "TN" anche 9 → N). Zone, locatori e gli altri campi restano in cifre: nel CQ WW «5NN 15».
+    /// "" nessuno, "T" 0 → T, "TN" anche 9 → N). Zone, locatori, la potenza (ARRL DX: «5NN 100», mai «5NN 1TT») e gli
+    /// altri campi restano come scritti: nel CQ WW «5NN 15».
     /// </summary>
     public string SentExchangeCw(int serial, string cutSerial = "", bool leadingZeros = true) =>
         string.Join(" ", SentExchangeParts(serial, Mode.CW).Select(p => p.Kind switch
@@ -962,7 +1018,9 @@ public sealed class ScoringEngine
                 "province" => Me.Province.Length > 0 ? Me.Province : Me.Section == "DX" ? "" : Me.Section,
                 "asc" => Me.AriAsc.Length > 0 ? Me.AriAsc : Me.Section == "DX" ? "" : Me.Section,
                 "section" or "state" => Me.Section,
-                "power" => Me.PowerW >= 1000 ? "1K" : ((int)Me.PowerW).ToString(),
+                // potenza esattamente come scritta nei dati della stazione (scelta dell'utente: niente 1K/KW automatici,
+                // e in CW niente numeri tagliati: solo 599 → 5NN)
+                "power" => Me.PowerW.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture),
                 "powerW" => PowerW(Me.PowerW),
                 "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
                 "iota" => Me.IotaRef,

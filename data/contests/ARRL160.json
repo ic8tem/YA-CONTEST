@@ -246,7 +246,10 @@
    "deadlineDays": 7,
    "format": "cabrillo",
    "notes": "Entro 7 giorni dalla fine (23:59 UTC). Log cartaceo: ARRL, 225 Main St, Newington CT 06111, USA. Fine del contest alle 15:59 UTC della domenica."
+  },
+  "checks": {
+   "sectionMatchesCall": true
   }
  },
- "notes": " Alaska, Hawaii e i possedimenti USA (KL7, KH0–KH9, KP1–KP5) sono sezioni ARRL: contano come W/VE."
+ "notes": "Alaska, Hawaii e i possedimenti USA (KL7, KH0–KH9, KP1–KP5) sono sezioni ARRL: contano come W/VE. Sezione che non torna con l'area del nominativo (es. W1ABC che passa STX): accettata come scritta con un avviso e messa tra i QSO da rivedere (scelta dell'utente: negli USA il nominativo non obbliga all'area)."
 }

@@ -92,14 +92,9 @@ public sealed class BandMapView : Control
             var mode = Owner?.CurrentMode ?? Mode.CW;
             double need = (mode is Mode.SSB or Mode.AM or Mode.FM ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
             var gapBrush = ParseColor(S.BandmapGapColor, new SolidColorBrush(Color.FromArgb(0x33, 0x38, 0xB0, 0x00)));
-            var busy = Items.Select(i => i.Spot.FreqKHz).Where(f => f >= b.LowKHz && f <= b.HighKHz).OrderBy(f => f).ToList();
-            double from = b.LowKHz;
-            foreach (var f in busy.Append(b.HighKHz + need))
-            {
-                double to = f - need;
-                if (to > from) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
-                from = Math.Max(from, f + need);
-            }
+            // tutti gli spot occupano la frequenza, anche i doppi e quelli grigi delle stazioni non collegabili
+            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(Items.Select(i => i.Spot.FreqKHz), b.LowKHz, b.HighKHz, need))
+                if (to > fLo && from < fHi) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
         }
 
         // righello: passo principale scelto perché le etichette distino almeno ~70 px
@@ -138,7 +133,9 @@ public sealed class BandMapView : Control
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
             var color = s.IsBeacon ? Beacon : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
-                      : status == "doppio" ? Br("YaDupe", Brushes.Gray) : Br("YaNew", text);
+                      : status == "doppio" ? Br("YaDupe", Brushes.Gray)
+                      : status == YaContest.Core.Contest.BandGaps.NotWorkable ? muted   // non collegabile dal regolamento: visibile ma spento
+                      : Br("YaNew", text);
             ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, it.y), new Point(RulerW + 6, ly + LineH / 2));
             var call = new FormattedText(s.Call + (bust != null ? "?" : ""), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
                 new Typeface(Fam, bust != null || s.IsBeacon ? FontStyle.Italic : FontStyle.Normal, FontWeight.Bold), 13 * k, color);

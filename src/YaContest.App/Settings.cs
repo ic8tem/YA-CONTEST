@@ -100,6 +100,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int CwPitchHz { get; set; } = 600;
     /// <summary>In S&amp;P il nominativo riconosciuto dal decodificatore CW va da solo nel campo vuoto (in RUN è solo proposto).</summary>
     public bool CwDecoderAutoCall { get; set; } = true;
+    /// <summary>
+    /// Decodifica guidata da MASTER.SCP e call history (CW e RTTY): i nominativi del decodificatore e dello skimmer si
+    /// confrontano con quelli attesi (MASTER.SCP, call history, log, band map) con gli errori tipici del modo; quelli
+    /// incerti si mostrano con «?», il testo decodificato resta sempre visibile.
+    /// </summary>
+    public bool CallResolverOn { get; set; } = true;
     // skimmer audio: tutti i CW nella banda passante del ricevitore (~3 kHz) decodificati insieme, spot «SKM» anche in HF
     public bool AudioSkimmerOn { get; set; } = true;
     public int AudioSkimmerMaxChannels { get; set; } = 8;     // segnali decodificati insieme (1–16), i più forti

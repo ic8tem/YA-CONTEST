@@ -80,6 +80,14 @@ public sealed partial class AppServices
         var session = _w.Session;
         if (band == null || session != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;
         bool beacon = beaconCall || InBeaconSegment(rf);
+        string note = "";
+        if (!beacon && ResolveCalls(new[] { call }, YaContest.Core.Data.ConfusionMode.CW) is { } res)
+        {
+            // decodifica guidata: una correzione sicura prende il posto del testo letto (che resta nel commento)
+            if (res.Changed && !res.Uncertain) { note = SpotNote(call, false); call = res.Call; repeated |= res.Source is "log" or "spot"; }
+            else if (res.Uncertain) note = SpotNote("", true);
+            NoteSkimUncertain(call, res.Uncertain, res);
+        }
         if (!beacon)
         {
             // una sola decodifica dopo CQ/DE di un nominativo che i database non conoscono: si aspetta la ripetizione
@@ -88,7 +96,7 @@ public sealed partial class AppServices
             if (_w.Cty is { } cty) { try { if (cty.Lookup(call) == null) return; } catch { } }
         }
         var spotter = "SKM" + (locator.Length > 0 ? " " + locator : "");
-        var comment = $"{wpm:0} WPM {snrDb:0} dB" + (beacon ? " beacon" : "");
+        var comment = $"{wpm:0} WPM {snrDb:0} dB" + (beacon ? " beacon" : "") + note;
         var now = DateTime.UtcNow;
         // la stessa stazione su un'altra frequenza della banda (portante scivolata, immagine dell'SDR): vale l'ultima
         var old = _w.SpotsPanel.Spots.Where(x => x.Source is SpotItem.Skimmer or SpotItem.Beacon && x.Call == call && Band.FromKHz(x.FreqKHz)?.Name == band.Name).ToList();

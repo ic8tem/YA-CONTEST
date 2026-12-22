@@ -14,6 +14,15 @@ using YaContest.Rtty.Cw;
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
+// decodifica guidata dei nominativi (MASTER.SCP vero, CallsignResolver): vedi CallBench.cs
+if (args.Length > 0 && args[0] == "calls")
+{
+    var swc = Stopwatch.StartNew();
+    YaBench.Calls.CallBench.Run(args);
+    Console.Error.WriteLine($"[bench] {swc.Elapsed.TotalSeconds:F0} s");
+    return 0;
+}
+
 var opt = Options.Parse(args);
 if (opt.Help) { Options.Usage(); return 0; }
 var sw = Stopwatch.StartNew();

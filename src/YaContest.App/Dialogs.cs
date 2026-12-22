@@ -986,6 +986,8 @@ public sealed class HelpDialog : Window
         ("Alt+F9 / Alt+F10", "velocità CW −2 / +2 WPM"),
         ("Ctrl+K o Alt+K", "in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero"),
         ("Ctrl+Z", "modalità QTC (WAE), anche dal riquadro QTC"),
+        ("Alt+Q", "finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invio da fuori Europa"),
+        ("Maiusc+Alt+Q", "chiede «QTC?» in CW o RTTY (WAE)"),
         ("", "RADIO, BANDA E MODO"),
         ("Ctrl+F1 / Ctrl+F2", "modo avanti / indietro"),
         ("Alt+F1 / Alt+F2", "banda avanti / indietro"),

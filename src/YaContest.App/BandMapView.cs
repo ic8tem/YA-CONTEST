@@ -155,6 +155,7 @@ public sealed class BandMapView : Control
             ctx.DrawText(call, new Point(x, ly));
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
             var st = status.Length > 0 ? status : "";
+            if (st.StartsWith("molt") && extra.StartsWith("+")) st = "";   // il peso («+4 molt.») dice già che è un moltiplicatore
             if (bust != null) st = "forse " + bust;
             if (extra.Length > 0) st = st.Length > 0 ? st + " · " + extra : extra;
             if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";

@@ -43,6 +43,9 @@ public sealed class Evaluation
     public bool IsDupe { get; set; }
     public int Points { get; set; }
     public List<string> NewMults { get; } = new();
+    /// <summary>Quanto valgono i moltiplicatori nuovi su questa banda col peso del regolamento (WAE: ×4 sugli 80 m, ×3 sui 40, ×2
+    /// sulle altre); uguale al numero di moltiplicatori nuovi nei contest senza pesi per banda.</summary>
+    public double MultWeight { get; set; }
     public string Country { get; set; } = "";
     public string Continent { get; set; } = "";
     public int CqZone { get; set; }
@@ -821,12 +824,16 @@ public sealed class ScoringEngine
         if (!ev.IsDupe)
             foreach (var (r, v) in MultValues(x))
             {
-                if (!have.Contains(MultKey(r, candidate, v))) ev.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                if (!have.Contains(MultKey(r, candidate, v)))
+                {
+                    ev.NewMults.Add($"{(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                    ev.MultWeight += r.BandWeight.TryGetValue(candidate.Band, out var bw) ? bw : r.BandWeight.TryGetValue("*", out var dw) ? dw : 1;
+                }
                 // moltiplicatore extra: questa banda porta il valore alla soglia di bande
                 if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
                 {
                     var eb = extraBands.GetValueOrDefault($"{r.Id}|{v}") ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                    if (eb.Count == need - 1 && !eb.Contains(candidate.Band)) ev.NewMults.Add($"Extra {(r.Label.Length > 0 ? r.Label : r.Id)} {v}");
+                    if (eb.Count == need - 1 && !eb.Contains(candidate.Band)) { ev.NewMults.Add($"Extra {(r.Label.Length > 0 ? r.Label : r.Id)} {v}"); ev.MultWeight += 1; }
                 }
             }
         // stato per ciascuna banda del contest
@@ -840,6 +847,13 @@ public sealed class ScoringEngine
         }
         return ev;
     }
+
+    /// <summary>Il regolamento pesa i moltiplicatori per banda (WAE: ×4/×3/×2).</summary>
+    public bool HasBandWeights => Def.Mults.Any(r => r.BandWeight.Values.Any(w => Math.Abs(w - 1) > 1e-9));
+
+    /// <summary>Etichetta breve del peso dei moltiplicatori nuovi («+4 molt.»), "" se non c'è o se il contest non pesa per banda.</summary>
+    public string MultWeightLabel(Evaluation ev) =>
+        ev.IsDupe || ev.MultWeight <= 0 || !HasBandWeights ? "" : "+" + ev.MultWeight.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " molt.";
 
     /// <summary>Gruppi di modo del contest ("CW", "PH", "DIG") nell'ordine della definizione.</summary>
     public IReadOnlyList<string> ModeGroups => Def.Modes.Select(m => m.ToUpperInvariant() switch

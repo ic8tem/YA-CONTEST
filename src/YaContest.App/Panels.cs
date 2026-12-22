@@ -266,7 +266,14 @@ public sealed class SpotPanel : UserControl
         _view.Band = band;
         _view.Items = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true))
             .OrderBy(x => x.FreqKHz).Take(200)
-            .Select(s => { var st = svc?.SpotStatus(s) ?? ""; return (s, st, st == "doppio" ? null : svc?.BustedHint(s), svc?.SpotExtra(s) ?? ""); }).ToList();
+            .Select(s =>
+            {
+                string wt = "";
+                var st = svc?.SpotStatus(s, out wt) ?? "";
+                var ex = svc?.SpotExtra(s) ?? "";
+                if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
+                return (s, st, st == "doppio" ? null : svc?.BustedHint(s), ex);
+            }).ToList();
         _view.EmptyMessage = svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
             : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
             : "Cluster non collegato: Impostazioni › Rete.";
@@ -559,6 +566,30 @@ public sealed class DigitalPanel : UserControl
         if (e.InitialPressMouseButton != MouseButton.Left) return;
         // con una selezione usa quella, altrimenti la parola sotto il cursore
         var sel = _text.SelectedText;
+        // finestra QTC aperta in ricezione (WAE RTTY): il clic copia l'intera riga del QTC (ora, nominativo, numero)
+        if (QtcWindow.Current is { Receiving: true } qw)
+        {
+            string? line = !string.IsNullOrWhiteSpace(sel) ? sel : null;
+            if (line == null && WordAt(e) is { } ws)
+            {
+                var all = _buf.ToString();
+                int a = all.LastIndexOfAny(new[] { '\n', '\r' }, Math.Max(0, ws.a - 1)) + 1;
+                if (ws.a == 0) a = 0;
+                int b = all.IndexOfAny(new[] { '\n', '\r' }, ws.a); if (b < 0) b = all.Length;
+                line = all[a..b];
+                // più righe QTC sulla stessa riga di testo: si parte dalla parola cliccata
+                var from = all[ws.a..b];
+                if (YaContest.Core.Contest.QtcRules.ParseLine(from) == null && ws.a > a)
+                {
+                    // clic sul nominativo o sul numero: si torna all'ora che lo precede
+                    int k = all.LastIndexOf(' ', Math.Max(a, ws.a - 2));
+                    int k2 = k > a ? all.LastIndexOf(' ', Math.Max(a, k - 1)) : -1;
+                    foreach (var st in new[] { k2 + 1, k + 1, a }) if (st >= a && st < b && YaContest.Core.Contest.QtcRules.ParseLine(all[st..b]) != null) { from = all[st..b]; break; }
+                }
+                if (YaContest.Core.Contest.QtcRules.ParseLine(from) != null || YaContest.Core.Contest.QtcRules.ParseHeader(from) != null) line = from;
+            }
+            if (line != null && qw.AcceptLine(line)) { e.Handled = true; return; }
+        }
         string word;
         if (!string.IsNullOrWhiteSpace(sel)) word = sel.Trim();
         else if (WordAt(e) is { } span)

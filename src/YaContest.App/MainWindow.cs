@@ -936,6 +936,9 @@ public sealed partial class MainWindow : Window
         var riskTitle = Ui.Text("", 14, true);
         var riskHint = Ui.Text("", 11, false, "YaMuted"); riskHint.TextWrapping = TextWrapping.Wrap;
         var rulesBox = new StackPanel { Spacing = 8 };
+        var qtcTitle = Ui.Text("", 14, true);
+        var qtcList = new ListBox { MaxHeight = 220, FontFamily = Ui.Mono, FontSize = 12 };
+        bool hasQtc = s.Def.Qtc?.Enabled == true;
         var w = new Window { Title = "Verifica del regolamento", SizeToContent = SizeToContent.WidthAndHeight, MaxHeight = 760, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = new ScrollViewer { Content = sp } };
         void Fill()
         {
@@ -962,6 +965,20 @@ public sealed partial class MainWindow : Window
                 Content = $"{r.Q.TimeUtc:dd HH:mm} {r.Q.Band,4} {r.Q.Mode,-4} {r.Q.Call,-12} {string.Join(" ", r.Q.RcvdExch),-10} {r.ReasonText}",
             }).ToList();
             list.IsVisible = risky.Count > 0;
+            // WAE: serie di QTC da rivedere (ora fuori dal contest, nominativo non in MASTER.SCP, serie incompleta o numerata male, oltre 10 per stazione)
+            if (hasQtc)
+            {
+                List<YaContest.Core.Contest.RiskyQtc> rq;
+                try { rq = YaContest.Core.Contest.RiskyQtcs.Find(s.Engine, s.Log.ToList(), s.Qtcs.ToList(), scp ? c => Services!.KnowsCall(c) == true : null, s.StartOverrideUtc); }
+                catch (Exception ex) { rq = new(); Diagnostics.Write("RiskyQtcs", ex); }
+                qtcTitle.Text = s.Qtcs.Count == 0 ? "QTC: nessuno nel log" : rq.Count == 0 ? $"QTC da rivedere: nessuno ({s.Qtcs.Count} QTC)" : $"QTC da rivedere: {rq.Count} serie";
+                qtcList.ItemsSource = rq.Select(r => new ListBoxItem
+                {
+                    Content = new TextBlock { TextWrapping = TextWrapping.Wrap, MaxWidth = 780,
+                        Text = $"{r.First.TimeUtc:dd HH:mm} {r.First.Band,4} QTC {r.First.Group,-6} {(r.First.Sent ? "a " : "da")} {r.Other,-10} {r.ReasonText}" },
+                }).ToList();
+                qtcList.IsVisible = rq.Count > 0;
+            }
         }
         list.DoubleTapped += (_, _) =>
         {
@@ -980,6 +997,7 @@ public sealed partial class MainWindow : Window
         sp.Children.Add(rulesBox);
         if (s.Def.RulesUrl.Length > 0) sp.Children.Add(Ui.Text("Regolamento: " + s.Def.RulesUrl, 11, false, "YaMuted"));
         sp.Children.Add(riskTitle); sp.Children.Add(riskHint); sp.Children.Add(list);
+        if (hasQtc) { sp.Children.Add(qtcTitle); sp.Children.Add(qtcList); }
         Fill();
         w.Res(BackgroundProperty, "YaPanel");
         _ = w.ShowDialog(this);
@@ -1296,6 +1314,14 @@ public sealed partial class MainWindow : Window
         var multColor = mc >= 2 ? "YaMult2" : mc == 1 ? "YaMult1" : null;
         _info2Res = ev.IsDupe ? "YaDupe" : multColor ?? "YaNew";
         _call.Res(TextBox.ForegroundProperty, multColor ?? "YaText");
+        if (_session != null)
+        {
+            // WAE: quanto vale il moltiplicatore nuovo su questa banda (+4 molt. sugli 80) e i QTC con la stazione
+            var wl = _session.Engine.MultWeightLabel(ev);
+            if (wl.Length > 0) _info2.Text += " · " + wl;
+            var ql = YaContest.Core.Contest.QtcRules.EntryLine(_session.Engine, _session.Qtcs, (_call.Text ?? "").Trim().ToUpperInvariant());
+            if (ql.Length > 0) _info2.Text += "   " + ql;
+        }
         if (ev.RuleWarnings.Count > 0)
         {
             // regolamento: QSO non ammesso o fuori segmento (si può registrare lo stesso)
@@ -1385,6 +1411,7 @@ public sealed partial class MainWindow : Window
         if (_session == null || (_call.Text ?? "").Trim().Length < 3) return;
         var q = _session.Add(Candidate());
         Services?.OnQsoLogged(q);
+        QtcReminder(q);
         if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
         Wipe();
     }

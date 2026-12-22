@@ -53,6 +53,13 @@ public sealed partial class MainWindow
         if (e.Key == Key.R && e.KeyModifiers == KeyModifiers.Control) { OpenRateWindow(); return true; }   // andamento del rate
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
         if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
+        if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Alt && _session?.Def.Qtc?.Enabled == true)
+        {   // finestra dei QTC per il nominativo nel campo, altrimenti per l'ultimo QSO
+            var c = (_call.Text ?? "").Trim();
+            if (c.Length < 3 && _rows.Count > 0) c = _rows[^1].Q.Call;
+            QtcWindow.Open(this, c); return true;
+        }
+        if (e.Key == Key.Q && e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift) && _session?.Def.Qtc?.Enabled == true) { AskQtc(); return true; }
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
         {
             // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"
@@ -88,6 +95,28 @@ public sealed partial class MainWindow
 
     static bool IsTypingKey(Key k) =>
         k is >= Key.A and <= Key.Z or >= Key.D0 and <= Key.D9 or >= Key.NumPad0 and <= Key.NumPad9 or Key.Oem2 or Key.Divide or Key.OemQuestion;
+
+    /// <summary>Maiusc+Alt+Q: chiede «QTC?» in CW o RTTY (in fonia si chiede a voce).</summary>
+    void AskQtc()
+    {
+        if (_mode is Mode.SSB or Mode.FM or Mode.AM) { Toast("In fonia chiedi i QTC a voce"); return; }
+        SendMacro(_mode == Mode.CW ? "QTC?" : " QTC? QTC? ");
+    }
+
+    /// <summary>Dopo un QSO nel WAE: se la stazione può ancora dare (o ricevere) QTC, un promemoria con quanti ne restano.</summary>
+    void QtcReminder(Qso q)
+    {
+        if (_session?.Def.Qtc is not { Enabled: true }) return;
+        var (rx, tx) = QtcRules.Allowed(_session.Engine, q.Call);
+        int left = QtcRules.Remaining(_session.Engine, _session.Qtcs, q.Call);
+        if (left <= 0) return;
+        if (rx) Toast($"QTC? {left} ancora possibil{(left == 1 ? "e" : "i")} con {q.Call} — Alt+Q riceve, Maiusc+Alt+Q chiede «QTC?»");
+        else if (tx && QtcRules.Pending(_session.Engine, _session.Log, _session.Qtcs).Any(x => x.Call != q.Call))
+            Toast($"QTC: puoi passarne {left} a {q.Call} — Alt+Q prepara la serie");
+    }
+
+    /// <summary>Il fuoco torna al campo del nominativo.</summary>
+    public void FocusCall() => _call.Focus();
 
     void UndoLast()
     {

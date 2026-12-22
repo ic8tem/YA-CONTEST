@@ -1,6 +1,8 @@
 {
  "id": "SPSUBREG",
  "name": "Próby Subregionalne I, II e III (PK-UKF/PZK, Polonia) 50 MHz e 144 MHz–245 GHz",
+ "eligibleCountries": ["SP"],
+ "eligibleLabel": "in classifica solo stazioni in Polonia",
  "cabrillo": "SP-SUBREG",
  "sponsor": "PK-UKF (Polski Klub UKF) con il PZK",
  "rulesUrl": "https://pk-ukf.pl/wp-content/uploads/2024/03/Regulamin_zawodow_VUSHF_R1-IARU_2023_PL.pdf",

@@ -1,6 +1,8 @@
 {
  "id": "HRSKUTINSKADUNJA",
  "name": "UKV natjecanje «Kutinska dunja» (RK Kutina) 144 MHz",
+ "eligibleCountries": ["9A"],
+ "eligibleLabel": "in classifica solo stazioni in Croazia",
  "cabrillo": "9A-KUTINSKADUNJA",
  "sponsor": "Radio klub «Kutina» 9A1FAB, con HRS",
  "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/kutinska-dunja",

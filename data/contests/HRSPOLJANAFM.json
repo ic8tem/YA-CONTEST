@@ -1,6 +1,8 @@
 {
  "id": "HRSPOLJANAFM",
  "name": "POLJANA FM CONTEST (RK Poljana, Lipik) 144 MHz FM",
+ "eligibleCountries": ["9A"],
+ "eligibleLabel": "in classifica solo stazioni in Croazia",
  "cabrillo": "9A-POLJANAFM",
  "sponsor": "Radio klub «Poljana» 9A1CCS, Lipik",
  "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/poljana1",

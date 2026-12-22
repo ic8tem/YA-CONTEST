@@ -247,7 +247,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 ### Nuovo contest
 
-**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. A destra si sceglie l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e la vista: **elenco** (due righe per contest, di serie) o **tabella** (una riga per contest con le colonne Contest, Cabrillo, Modi, Bande, Quando; un clic sul titolo di una colonna ordina, un altro clic inverte; il testo completo compare passando col mouse). La vista scelta resta. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
+**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. A destra si sceglie l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e la vista: **elenco** (due righe per contest, di serie) o **tabella** (una riga per contest con le colonne Contest, Cabrillo, Modi, Bande, Quando; un clic sul titolo di una colonna ordina, un altro clic inverte; il testo completo compare passando col mouse). La vista scelta resta. I contest riservati alle stazioni di un altro paese, o in cui dal tuo paese non si fanno punti, si vedono **in grigio** con il motivo accanto al nome (es. «in classifica solo stazioni in Germania», «da fuori W/VE non si fanno punti»); il paese viene dal nominativo in **Stazione**. Restano selezionabili. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
 
 All'avvio il programma riapre l'ultimo contest e l'ultimo log. Se si apre un contest senza un log indicato, il file è `CODICE_AAAA.yalog`.
 
@@ -339,6 +339,8 @@ Prima di registrare il programma controlla i campi:
 | Zona CQ | 1–40 |
 | Zona ITU | 1–90 |
 | Campo con elenco | il valore è nell'elenco ammesso (province, stati, sezioni…) |
+
+Nei contest UBA (UBA DX, PSK63, Spring, ON Contest) una **sezione UBA che non è nell'elenco** non blocca: il QSO si registra com'è scritto e sotto i campi compare «⚠ sezione … non in elenco — accettata come scritta»; il QSO finisce anche tra i QSO da rivedere (File › Verifica del regolamento). «XXX» (non soci) è in elenco: nessun avviso, ma nell'UBA DX non vale come moltiplicatore. I nominativi speciali belgi (OR, OS, OQ, OP0…) contano come prefisso a parte, calcolato come nel WPX (OR50UBA → OR50, OS0S → OS0).
 
 Se un campo non va, il QSO non si registra: il messaggio dice cosa non va e il fuoco va sul campo. **Ctrl+Invio** registra comunque.
 
@@ -432,6 +434,7 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 - zona CQ o ITU diversa da quella attesa: dalla call history, o da cty.dat nei paesi con una zona sola (per USA, Canada, Russia asiatica, Australia, Brasile e gli altri paesi con più zone solo dalla call history). Le /MM del CQ WW non si confrontano.
 - contest VHF: distanza oltre il massimo plausibile per la banda e il modo, «spesso un locatore copiato male». Massimi in fonia e CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 e 9 cm 1000, 6 e 3 cm 900, 24 GHz 600, onde millimetriche 400–200; con FT8/FT4 e meteor scatter (MSK144, JT6M, FSK441) un po' di più (2 m: 2500 e 2400 km). I 6 m (Es, F2) non si controllano.
 - ARRL 160 m: sezione ARRL/RAC che non torna con l'area del nominativo (es. W1ABC che passa STX; KH6 = PAC, KL7 = AK, KP4 = PR o VI, VE3 = ONE/ONN/ONS/GH). Durante il QSO lo stesso avviso compare sotto i campi («— accettata come scritta») e il QSO si registra com'è: negli USA si può operare fuori dalla propria area, il portatile «W1ABC/5» vale per l'area 5.
+- valore accettato fuori dall'elenco (es. «sezione QQQ non in elenco» nei contest UBA).
 
 **ARRL 10 m, scambio misto.** W/VE e XE (anche KH6 e KL7) mandano stato o provincia, i DX un progressivo. Se un DX manda una sigla o un W/VE/XE manda un numero, il QSO si registra come scritto, con un avviso sotto i campi («… — accettato come scritto») che non blocca; la verifica del regolamento dice quanti sono. Il QSO vale i suoi punti; un numero al posto dello stato non dà il moltiplicatore, mentre per un DX il moltiplicatore viene comunque dal nominativo.
 

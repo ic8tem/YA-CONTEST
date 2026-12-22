@@ -1,6 +1,8 @@
 {
  "id": "ZRSOKT",
  "name": "ZRS oktobrsko UKV tekmovanje 432 MHz e oltre",
+ "eligibleCountries": ["S5"],
+ "eligibleLabel": "solo stazioni in Slovenia",
  "cabrillo": "ZRS-OKT",
  "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
  "rulesUrl": "https://slovhf.net/shared-files/25935/PRAVILA-ZRS-UKV-TEKMOVANJ-2025.pdf",

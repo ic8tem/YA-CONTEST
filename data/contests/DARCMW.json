@@ -1,6 +1,8 @@
 {
  "id": "DARCMW",
  "name": "DARC Mikrowellen-Wettbewerb (giugno, IARU R1 Microwave) 1,3 GHz e oltre",
+ "eligibleCountries": ["DL"],
+ "eligibleLabel": "in classifica solo stazioni in Germania",
  "cabrillo": "DARC-MICROWAVE",
  "sponsor": "DARC (Referat Conteste; contest manager DK3WE e DM6EE)",
  "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest007002/",

@@ -75,6 +75,31 @@ public sealed class ContestDefinition
     /// <summary>Il resto del regolamento, oltre al punteggio: QSO non ammessi, tempi, categorie, segmenti, invio del log
     /// (docs/REGOLE-SCHEMA.md). Facoltativo: senza, il programma non fa questi controlli.</summary>
     public ContestRules? Rules { get; set; }
+    /// <summary>Contest riservato alle stazioni di questi paesi (prefisso principale di cty.dat, es. ["ON"]): nella scelta del
+    /// contest, se il mio nominativo è di un altro paese, il contest si vede in grigio con <see cref="EligibleLabel"/>
+    /// (resta selezionabile). Vuoto = aperto a tutti.</summary>
+    public List<string> EligibleCountries { get; set; } = new();
+    /// <summary>Come <see cref="EligibleCountries"/> ma per continente (es. ["NA"]); vale se corrisponde l'uno o l'altro.</summary>
+    public List<string> EligibleContinents { get; set; } = new();
+    /// <summary>Motivo mostrato nella scelta del contest (es. «solo stazioni in Belgio»).</summary>
+    public string EligibleLabel { get; set; } = "";
+
+    /// <summary>
+    /// Null se la stazione può partecipare al contest (o il contest è aperto a tutti, o il paese non è noto); altrimenti il
+    /// motivo da mostrare («solo stazioni in Belgio»). <paramref name="myCountry"/>: prefisso principale di cty.dat
+    /// (le entità solo-WAE valgono anche come il loro paese DXCC: IT9 → I).
+    /// </summary>
+    public string? NotEligibleReason(string? myCountry, string? myContinent)
+    {
+        if (EligibleCountries.Count == 0 && EligibleContinents.Count == 0) return null;
+        if (string.IsNullOrWhiteSpace(myCountry)) return null;
+        var c = myCountry.Trim();
+        var dxcc = c switch { "IG9" or "IT9" => "I", "GM/s" => "GM", "JW/b" => "JW", "4U1V" => "OE", "TA1" => "TA", _ => c };
+        bool ok = EligibleCountries.Any(x => x.Equals(c, StringComparison.OrdinalIgnoreCase) || x.Equals(dxcc, StringComparison.OrdinalIgnoreCase))
+               || (!string.IsNullOrEmpty(myContinent) && EligibleContinents.Contains(myContinent.Trim(), StringComparer.OrdinalIgnoreCase));
+        if (ok) return null;
+        return EligibleLabel.Length > 0 ? EligibleLabel : "solo stazioni di " + string.Join(", ", EligibleCountries.Concat(EligibleContinents));
+    }
 
     public List<string> SentFor(string myType) => Sent.TryGetValue(myType, out var l) ? l : Sent.GetValueOrDefault("*") ?? new();
 
@@ -144,6 +169,9 @@ public sealed class ExchangeField
     public string Kind { get; set; } = "text";
     /// <summary>Nome di un elenco di valori ammessi (es. "it_prov", "asc", "arrl_sections").</summary>
     public string? List { get; set; }
+    /// <summary>Un valore fuori da <see cref="List"/> non blocca la registrazione: resta com'è scritto, con un avviso nella riga
+    /// e nei QSO da rivedere di File › Verifica del regolamento (UBA DX: sezione UBA non in elenco).</summary>
+    public bool ListWarnOnly { get; set; }
     public bool Optional { get; set; }
 }
 

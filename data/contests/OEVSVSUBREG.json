@@ -1,6 +1,8 @@
 {
  "id": "OEVSVSUBREG",
  "name": "ÖVSV Subregionaler Contest (UKW-Meisterschaft OE) 144 MHz e oltre",
+ "eligibleCountries": ["OE"],
+ "eligibleLabel": "in classifica solo stazioni in Austria (soci ÖVSV)",
  "cabrillo": "OE-SUBREGIONAL",
  "sponsor": "ÖVSV (Österreichischer Versuchssenderverband), UKW-Contest-Referat (OE3FKS)",
  "rulesUrl": "https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/UKW-Contest-Downloads/ukw_contest_01_2022.pdf",

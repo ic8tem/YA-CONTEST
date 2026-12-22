@@ -1,6 +1,8 @@
 {
  "id": "BALKANHF",
  "name": "Balkan HF Contest",
+ "eligibleCountries": ["4O", "5B", "9A", "E7", "ER", "LZ", "S5", "SV", "SV5", "SV9", "SV/a", "TA", "TA1", "YO", "YU", "Z3", "Z6", "ZA", "ZC4"],
+ "eligibleLabel": "solo stazioni dei paesi balcanici",
  "cabrillo": "BALKAN-HF",
  "sponsor": "Federazioni balcaniche a rotazione (2024 e 2026: BFRA, Bulgaria)",
  "rulesUrl": "https://bfra.bg/event/464",

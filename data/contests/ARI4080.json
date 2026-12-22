@@ -1,6 +1,8 @@
 {
  "id": "ARI4080",
  "name": "Contest ARI 40/80",
+ "eligibleCountries": ["I", "IS"],
+ "eligibleLabel": "solo stazioni in Italia",
  "cabrillo": "ARI-40-80",
  "sponsor": "ARI",
  "rulesUrl": "https://contest.ari.it/hf_web/rules/contest_40-80_2026.pdf",

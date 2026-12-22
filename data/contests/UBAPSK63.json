@@ -53,7 +53,8 @@
     "id": "sec",
     "kind": "section",
     "label": "Sez. UBA",
-    "list": "uba_sections"
+    "list": "uba_sections",
+    "listWarnOnly": true
    }
   ],
   "*": [

@@ -56,9 +56,11 @@ public static class RiskyQsos
     /// QSO da rivedere (doppi esclusi), in ordine di tempo.
     /// <paramref name="inScp"/>: il nominativo è in MASTER.SCP/Master.dta; null = nessuna banca dati caricata (allora gli
     /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
+    /// <paramref name="lists"/>: elenchi dei valori ammessi, per i campi accettati anche fuori elenco (ExchangeField.ListWarnOnly,
+    /// es. sezione UBA non in elenco).
     /// </summary>
     public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
-        Func<string, IReadOnlyDictionary<string, string>?>? history = null)
+        Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null)
     {
         var res = new List<RiskyQso>();
         var valid = log.Where(q => !q.IsDupe && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
@@ -99,8 +101,31 @@ public static class RiskyQsos
             // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
             if (engine.SectionMismatch(q) is { } sm)
                 reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
+            if (lists != null) reasons.AddRange(OffListWarnings(engine.FieldsFor(call, q.RcvdExch), q.RcvdExch, lists));
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
         return res;
     }
+
+    /// <summary>
+    /// Valori ricevuti fuori dall'elenco nei campi che li accettano lo stesso (ExchangeField.ListWarnOnly): un avviso per
+    /// campo, es. «sezione QQQ non in elenco». Gli elenchi che il programma non conosce non danno avvisi.
+    /// </summary>
+    public static List<string> OffListWarnings(IList<ExchangeField> fields, IReadOnlyList<string> vals, YaContest.Core.Data.ValueLists lists)
+    {
+        var res = new List<string>();
+        for (int i = 0; i < fields.Count && i < vals.Count; i++)
+        {
+            var f = fields[i];
+            var v = (vals[i] ?? "").Trim().ToUpperInvariant();
+            if (!f.ListWarnOnly || string.IsNullOrEmpty(f.List) || v.Length == 0 || !lists.Has(f.List) || lists.IsValid(f.List, v)) continue;
+            res.Add($"{OffListNoun(f)} {v} non in elenco");
+        }
+        return res;
+    }
+
+    /// <summary>Nome del campo negli avvisi: «sezione» per le sezioni (UBA, ARRL…), altrimenti l'etichetta del campo.</summary>
+    static string OffListNoun(ExchangeField f) =>
+        f.Kind == "section" || (f.List ?? "").Contains("section", StringComparison.OrdinalIgnoreCase) ? "sezione"
+        : (f.Label.Length > 0 ? f.Label : f.Id);
 }

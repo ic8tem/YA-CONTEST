@@ -166,7 +166,8 @@ public sealed partial class MainWindow
                 "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
                 _ => null,
             };
-            if (err == null && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
+            // ListWarnOnly (UBA DX: sezione non in elenco): si accetta com'è scritto, l'avviso è nella riga (OffListWarnings)
+            if (err == null && !f.ListWarnOnly && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
                 err = $"{label}: «{v}» non è nell'elenco ammesso ({f.List})";
             if (err != null) return (i, err);
         }
@@ -373,6 +374,7 @@ public sealed partial class MainWindow
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
             warn.AddRange(ZoneWarnings(call, fields, vals));
+            warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(fields, vals, Lists).Select(w => w + " — accettata come scritta"));
             List<OtherModeMult> om;
             lock (_session.Log) om = _session.Engine.OtherModeMults(Candidate(), _session.Log);
             warn.AddRange(om.Select(o => o.Message));

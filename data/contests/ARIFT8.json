@@ -1,6 +1,8 @@
 {
  "id": "ARIFT8",
  "name": "ARI FT8 Activity Contest",
+ "eligibleCountries": ["I", "IS"],
+ "eligibleLabel": "solo stazioni in Italia",
  "cabrillo": "ARI-FT8",
  "sponsor": "ARI",
  "rulesUrl": "https://www.ari.it/contest-vhf-up/8944.html",

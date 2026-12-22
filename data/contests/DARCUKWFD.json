@@ -1,6 +1,8 @@
 {
  "id": "DARCUKWFD",
  "name": "DARC UKW-Winter-Fieldday e UKW-Sommer-Fieldday",
+ "eligibleCountries": ["DL"],
+ "eligibleLabel": "in classifica solo stazioni in Germania (portatili /p)",
  "cabrillo": "DARC-UKW-FD",
  "sponsor": "DARC (Referat Conteste)",
  "rulesUrl": "https://www.darc.de/der-club/referate/conteste/ukw/tnukwcontest0070/",

@@ -1,6 +1,8 @@
 {
  "id": "SARLHAMNET",
  "name": "SARL HAMNET 40 m Simulated Emergency Contest",
+ "eligibleCountries": ["ZS", "ZS8", "V5", "A2", "Z2", "3DA", "C9", "7P"],
+ "eligibleLabel": "solo stazioni dell'Africa australe",
  "cabrillo": "SARL-HAMNET",
  "sponsor": "SARL / HAMNET (contest@peham.co.za)",
  "rulesUrl": "https://mysarl.org.za/wp-content/uploads/2026/12/2027-SARL-Contest-Manual-Version-V1.1-20261217.pdf",

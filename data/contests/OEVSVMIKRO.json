@@ -1,6 +1,8 @@
 {
  "id": "OEVSVMIKRO",
  "name": "ÖVSV Mikrowellencontest (UKW-Meisterschaft OE) 1,3 GHz e oltre",
+ "eligibleCountries": ["OE"],
+ "eligibleLabel": "in classifica solo stazioni in Austria (soci ÖVSV)",
  "cabrillo": "OE-MIKROWELLEN",
  "sponsor": "ÖVSV (Österreichischer Versuchssenderverband), UKW-Contest-Referat (OE3FKS)",
  "rulesUrl": "https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/UKW-Contest-Downloads/ukw_contest_01_2022.pdf",

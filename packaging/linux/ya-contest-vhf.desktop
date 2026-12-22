@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YA-CONTEST VHF
+Comment=Chat ON4KST, aircraft scatter, tropo e sked per YA-CONTEST
+Exec=ya-contest-vhf
+Icon=ya-contest
+Terminal=false
+Categories=HamRadio;Network;
+StartupWMClass=YA-CONTEST-VHF

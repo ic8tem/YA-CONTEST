@@ -48,6 +48,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 #endif
 CloseApplications=yes
+; in silenzio rifà l'installazione come la volta prima (per tutti o solo per l'utente)
+UsePreviousPrivileges=yes
 
 [Languages]
 Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
@@ -69,3 +71,11 @@ Name: "{autodesktop}\YA-CONTEST"; Filename: "{app}\YA-CONTEST.exe"; Tasks: deskt
 
 [Run]
 Filename: "{app}\YA-CONTEST.exe"; Description: "{cm:LaunchProgram,YA-CONTEST}"; Flags: nowait postinstall skipifsilent
+; aggiornamento automatico dal programma (setup /VERYSILENT /RIAVVIA=1): riapre YA-CONTEST come l'utente, non come amministratore
+Filename: "{app}\YA-CONTEST.exe"; Flags: nowait runasoriginaluser; Check: Riavvia
+
+[Code]
+function Riavvia: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:RIAVVIA|0}') = '1');
+end;

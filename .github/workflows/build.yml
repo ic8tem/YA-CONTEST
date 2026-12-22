@@ -83,12 +83,17 @@ jobs:
           export HAMLIB_W64=/tmp/hamlib/hamlib-w64-$HAMLIB_VERSION/bin HAMLIB_W32=/tmp/hamlib/hamlib-w32-$HAMLIB_VERSION/bin
           tools/publish.sh all
           tools/publish.sh mac
+      - name: Pacchetto .deb (Linux, per apt)
+        run: |
+          v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)
+          packaging/linux/make-deb.sh "publish/YA-CONTEST-$v-linux-x64" "$v" publish
       - uses: actions/upload-artifact@v4
         with:
           name: YA-CONTEST-pacchetti
           path: |
             publish/*.zip
             publish/*.tar.gz
+            publish/*.deb
       - name: Versione
         id: ver
         run: echo "v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)" >> "$GITHUB_OUTPUT"
@@ -108,12 +113,13 @@ jobs:
             - Windows 10/11 64 bit (win-x64), con DeepCW
             - Windows 7 SP1 e successivi, 32 bit (win7-x86), senza DeepCW
             - Installer per Windows: YA-CONTEST-<versione>-win-x64-setup.exe e -win7-x86-setup.exe
-            - Linux 64 bit (linux-x64)
+            - Linux 64 bit (linux-x64): tar.gz portatile, oppure ya-contest_<versione>_amd64.deb (si aggiorna poi con apt)
             - macOS Apple Silicon (osx-arm64) e Intel (osx-x64)
             Da provare con la radio: CAT, PTT, CW, FSK, rotori, audio. Elenco dei contest: docs/CONTEST.md.
           files: |
             publish/*.zip
             publish/*.tar.gz
+            publish/*.deb
 
   installer-windows:
     runs-on: windows-latest
@@ -156,3 +162,36 @@ jobs:
           target_commitish: ${{ github.sha }}
           prerelease: true
           files: publish/*-setup.exe
+
+  # Archivio apt firmato (release GitHub col tag «apt», sempre l'ultima versione):
+  #   deb [signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./
+  # Il pacchetto .deb lo aggiunge da solo all'installazione. Serve il segreto APT_GPG_PRIVATE_KEY (Settings › Secrets › Actions).
+  apt:
+    runs-on: ubuntu-22.04
+    needs: package
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[rilascio]')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.rilascio)
+    env:
+      APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: YA-CONTEST-pacchetti, path: publish }
+      - name: Archivio apt
+        run: |
+          if [ -z "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "::warning::Manca il segreto APT_GPG_PRIVATE_KEY: archivio apt non pubblicato (il .deb è comunque nella release)"
+            exit 0
+          fi
+          packaging/linux/apt-repo.sh publish apt-repo
+          gh release view apt >/dev/null 2>&1 || gh release create apt --prerelease --title "Archivio apt di YA-CONTEST" \
+            --notes "Archivio apt firmato di YA-CONTEST (non è una versione: contiene sempre l'ultimo pacchetto .deb). Istruzioni nel manuale, capitolo «Aggiornamenti del programma»." --target "$GITHUB_SHA"
+          # via i .deb vecchi, poi i file nuovi
+          for a in $(gh release view apt --json assets --jq '.assets[].name'); do
+            [ -e "apt-repo/$a" ] || gh release delete-asset apt "$a" -y
+          done
+          gh release upload apt apt-repo/* --clobber

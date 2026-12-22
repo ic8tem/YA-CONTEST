@@ -142,7 +142,7 @@ public sealed partial class MainWindow : Window
             if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_s.LastContest, _s.LastLogFile)));
             _call.Focus();
         };
-        Closing += (_, _) => { Services?.Dispose(); _s.Save(); };
+        Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
 
     public AppServices? Services { get; private set; }
@@ -363,8 +363,7 @@ public sealed partial class MainWindow : Window
             Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
             Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)),
             new Separator(),
-            Item("Controlla aggiornamenti del programma", () => _ = Services?.CheckAppUpdateAsync(true)),
-            AppUpdItem(),
+            AppUpdMenu(),
             new Separator(),
             Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()),
             Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)),
@@ -1693,12 +1692,32 @@ public sealed partial class MainWindow : Window
         catch (Exception ex) { Toast(f + " — " + ErrorText.Of(ex)); }
     }
 
-    MenuItem AppUpdItem()
+    /// <summary>Aiuto › Aggiornamenti del programma.</summary>
+    MenuItem AppUpdMenu()
     {
-        string L() => $"Controllo automatico degli aggiornamenti: {(_s.AutoCheckAppUpdates ? "sì" : "no")} — cambia";
-        var it = new MenuItem { Header = L() };
-        it.Click += (_, _) => { _s.AutoCheckAppUpdates = !_s.AutoCheckAppUpdates; _s.Save(); it.Header = L(); };
-        return it;
+        MenuItem Toggle(Func<string> label, Action flip)
+        {
+            var it = new MenuItem { Header = label() };
+            it.Click += (_, _) => { flip(); _s.Save(); it.Header = label(); };
+            return it;
+        }
+        static string YN(bool b) => b ? "sì" : "no";
+        var check = new MenuItem { Header = "Controlla adesso" };
+        check.Click += (_, _) => _ = Services?.CheckAppUpdateAsync(true);
+        var install = new MenuItem { Header = "Installa ora l'aggiornamento scaricato (e riapri)" };
+        install.Click += (_, _) => Services?.InstallPendingNow();
+        var sub = new MenuItem { Header = "Aggiornamenti del programma" };
+        sub.SubmenuOpened += (_, _) => install.IsEnabled = Services?.HasPendingUpdate == true;
+        sub.ItemsSource = new object[]
+        {
+            check,
+            install,
+            new Separator(),
+            Toggle(() => $"Controllo automatico all'avvio e ogni 6 ore: {YN(_s.AutoCheckAppUpdates)} — cambia", () => _s.AutoCheckAppUpdates = !_s.AutoCheckAppUpdates),
+            Toggle(() => $"Scarica da solo e installa alla chiusura: {YN(_s.AppUpdateAuto)} — cambia", () => _s.AppUpdateAuto = !_s.AppUpdateAuto),
+            Toggle(() => $"Anche le versioni di prova: {YN(_s.AppUpdatePrereleases)} — cambia", () => _s.AppUpdatePrereleases = !_s.AppUpdatePrereleases),
+        };
+        return sub;
     }
 
     RateWindow? _rateWin;

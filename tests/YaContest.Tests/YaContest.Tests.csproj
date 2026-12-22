@@ -13,5 +13,7 @@
     <Compile Include="../../src/YaContest.App/ContestSession.cs" Link="Sim/ContestSession.cs" />
     <!-- confinamento delle bande dell'amplificatore: provato con un amplificatore finto -->
     <Compile Include="../../src/YaContest.App/AmpBandGuard.cs" Link="App/AmpBandGuard.cs" />
+    <!-- aggiornamento del programma: scelta della release, file per sistema, copioni di installazione -->
+    <Compile Include="../../src/YaContest.App/Updater.cs" Link="App/Updater.cs" />
   </ItemGroup>
 </Project>

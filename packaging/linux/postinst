@@ -1,0 +1,24 @@
+#!/bin/sh
+# YA-CONTEST: aggiunge l'archivio apt firmato (come fanno Chrome e VS Code), così «apt upgrade» porta le versioni nuove.
+# Se l'archivio è già configurato (a mano o da un'installazione precedente) non lo tocca.
+set -e
+LIST=/etc/apt/sources.list.d/ya-contest.list
+if [ "$1" = "configure" ]; then
+  if [ ! -e "$LIST" ] && ! grep -rqs "ic8tem/YA-CONTEST" /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null; then
+    cat > "$LIST" <<LST
+# Archivio di YA-CONTEST (aggiornamenti del programma). Per toglierlo: sudo rm $LIST
+deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./
+LST
+  fi
+  # aggiornamenti automatici anche di YA-CONTEST se il sistema usa unattended-upgrades
+  if [ -d /etc/apt/apt.conf.d ] && [ ! -e /etc/apt/apt.conf.d/52ya-contest-unattended ]; then
+    cat > /etc/apt/apt.conf.d/52ya-contest-unattended <<UU
+// YA-CONTEST: le versioni nuove si installano con gli aggiornamenti automatici del sistema (se attivi).
+// Per non volerlo: cancella questo file.
+Unattended-Upgrade::Origins-Pattern { "origin=YA-CONTEST"; };
+UU
+  fi
+  command -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true
+  command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -f /usr/share/icons/hicolor || true
+fi
+exit 0

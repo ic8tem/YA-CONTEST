@@ -88,7 +88,26 @@ Dentro la cartella del profilo:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** scarica `cty.dat` da country-files.com (AD1C) e `MASTER.SCP` da supercheckpartial.com. I file vanno nel profilo; il programma li rilegge subito e riapre il contest, così paesi e punti si ricalcolano. Un messaggio nella barra in basso dice cosa è stato aggiornato.
 
-**Aggiornamenti del programma.** A ogni avvio (dopo 15 secondi) e poi ogni 6 ore, YA-CONTEST guarda su GitHub se c'è una versione più nuova (anche di prova). Se c'è, una finestra la propone: su Windows **Scarica e installa** scarica il setup giusto (64 bit o Windows 7 32 bit) e lo avvia, il programma si chiude e log e impostazioni restano; sugli altri sistemi si apre la pagina della release. **Salta questa versione** non la propone più all'avvio. **Aiuto › Controlla aggiornamenti del programma** fa il controllo a mano; **Aiuto › Controllo automatico degli aggiornamenti** lo accende o lo spegne.
+**Aggiornamenti del programma.** A ogni avvio (dopo 15 secondi) e poi ogni 6 ore, YA-CONTEST guarda su GitHub se c'è una versione più nuova. Di serie fa tutto da solo e **mai durante il contest**: scarica la versione nuova in sottofondo, controlla che il file sia identico a quello pubblicato (SHA-256 dichiarato da GitHub), avvisa con una scritta in basso e la installa **quando chiudi il programma**; la volta dopo si apre già aggiornato. Il log, le impostazioni e il profilo portatile restano. Come si aggiorna dipende da come l'hai installato:
+
+| Installazione | Come si aggiorna |
+|---|---|
+| Windows col setup | Alla chiusura parte il setup nuovo in silenzio (se avevi installato per tutti gli utenti, Windows chiede il permesso di amministratore). |
+| Linux col pacchetto .deb | Con apt, come il resto del sistema: il pacchetto aggiunge da solo l'archivio firmato di YA-CONTEST, quindi arriva con **Aggiornamenti software** o con `sudo apt update && sudo apt upgrade`; se il sistema ha gli aggiornamenti automatici (unattended-upgrades) si installa anche da solo. Il programma qui avvisa soltanto. |
+| Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS) | Alla chiusura il pacchetto nuovo si ricopia sopra la cartella: i file tuoi (profilo, portable.txt) non si toccano. Serve che la cartella sia scrivibile; se non lo è si apre la pagina della release. |
+
+**Aiuto › Aggiornamenti del programma** ha: **Controlla adesso**; **Installa ora l'aggiornamento scaricato (e riapri)**; **Controllo automatico all'avvio e ogni 6 ore** sì/no; **Scarica da solo e installa alla chiusura** sì/no (con «no» si apre una finestra che chiede: **Installa ora e riapri**, **Alla chiusura**, **Più tardi**, **Salta questa versione**); **Anche le versioni di prova** sì/no (con «no» arrivano solo le versioni ufficiali).
+
+Per installare su Linux con apt (una volta sola; poi gli aggiornamenti arrivano da soli):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Oppure scarica `ya-contest_<versione>_amd64.deb` dalla pagina della release e installalo con `sudo apt install ./ya-contest_<versione>_amd64.deb`: l'archivio si aggiunge da solo. I comandi sono `ya-contest` e `ya-contest-vhf`, e le due voci sono nel menu delle applicazioni (Radioamatori). Per togliere tutto: `sudo apt purge ya-contest`.
 
 **Banche dati incluse.** Il pacchetto contiene già `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatori VHF) e `vhfdb_eme_ghz.txt` (EME e GHz), nella cartella `data/db` del programma: il check partial, l'N+1 e i locatori funzionano subito. Un file con lo stesso nome nella cartella `dati` del profilo prende il posto di quello incluso. Al primo avvio, e poi ogni 7 giorni, il programma scarica da solo `cty.dat` e `MASTER.SCP` aggiornati (in silenzio; solo se c'è qualcosa di nuovo compare un messaggio). I locatori VHF del robot IARU non si scaricano da soli, perché il sito non lo permette ai programmi: resta la copia inclusa finché non ne metti una nuova nella cartella `dati`. Se il check partial non trova nessuna banca dati, nel riquadro compare un avviso con il rimedio.
 
@@ -1134,7 +1153,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali; Invio: ESM ↔ stile CT/QARTest; **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati); Apri cartella messaggi vocali (`voce`) |
-| Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Controlla aggiornamenti del programma, Controllo automatico sì/no; file di diagnosi; Informazioni e crediti |
+| Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |
 
 ## 16. Tasti rapidi
 

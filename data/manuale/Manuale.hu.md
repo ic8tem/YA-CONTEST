@@ -195,7 +195,7 @@ A felület betűtípusa teljesen a következő indítástól érvényes; a mére
 
 **Ablakrészenként.** Az általános mezők alatt egy táblázat van, az ablak minden részének egy sorral: Napló, Bandmap és cluster, Check partial, Vett szöveg (RTTY/CW), Pontok, QTC, Térkép és Beviteli sor (hívójel, versenyszám-mezők és az alattuk lévő információs sorok; az F1–F12 billentyűk nem). Mindegyiknél válassza ki a **betűtípust** («come il resto» (mint a többi) = az általános) és a **méretet** pontban, a rész fő szövegére vonatkoztatva (például a check partial hívójeleire vagy a hívójelmezőre); «auto» = alapértelmezett méret, zárójelben feltüntetve. A rész többi eleme (címek, fejlécek, mezők) arányosan nő vagy csökken, a bandmapben rajzolt hívójelekkel és a térkép felirataival együtt. Az előnézet mutatja a választást; a **Ripristina** (Visszaállítás) egy sort «come il resto / auto» értékre állít vissza, a **Ripristina tutte le sezioni** (Minden rész visszaállítása) mindet. A választások OK után azonnal érvényesek, újraindítás nélkül, és hozzáadódnak az általános Mérethez (%).
 
-A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8TEM hat témájának egyikét választja: **Chiaro** (Világos), **Notte** (Éjszaka), **Nero** (Fekete), **Pastello azzurro** (Pasztellkék), **Malva** (Mályva) és **Scia meteorica** (Meteornyom) (a Notte, a Nero és a Scia meteorica sötét). A pont a használt témát jelöli; a váltás azonnal érvényes, újraindítás nélkül, a band mapre, a térképekre és a párbeszédablakokra is, és mentve marad. Alapértelmezés szerint a téma Notte; aki a régi sötét témát használta, a Notte-t kapja, aki a világosat, a Chiaro-t.
+A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8TEM hat témájának egyikét választja: **Chiaro** (Világos), **Notte** (Éjszaka), **Nero** (Fekete), **Pastello azzurro** (Pasztellkék), **Malva** (Mályva) és **Scia meteorica** (Meteornyom) (a Notte, a Nero és a Scia meteorica sötét), vagy az elválasztó vonal után a YA-CONTEST három saját témájának egyikét, mind sötétek és hosszú műszakokra készültek: **Arancione** (Narancs: meleg barna háttér, narancssárga vezérlők, aranysárga figyelmeztetések), **Verde** (Zöld: sötétzöld konzol, a második sorozat szorzói limezöldben) és **Rosso** (Piros: majdnem fekete háttér piros kiemelésekkel, kevés kék fény: éjszakára való). A három témában az állapotszínek jól elkülönülnek: új hívójel világoskékben (a Rossóban halvány aranyban), új szorzó pirosban, dupla szürkén áthúzva. A pont a használt témát jelöli; a váltás azonnal érvényes, újraindítás nélkül, a band mapre, a térképekre és a párbeszédablakokra is, és mentve marad. Alapértelmezés szerint a téma Notte; aki a régi sötét témát használta, a Notte-t kapja, aki a világosat, a Chiaro-t.
 
 ### A panelek
 
@@ -204,6 +204,16 @@ A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8
 **Check partial.** Négy csoport: a MASTER.SCP/Master.dta azon hívójelei, amelyek tartalmazzák a beírtakat (a pontosan egyező színesen), **N+1** (egy jelben eltérő hívójelek, az üzemmódra jellemző hiba szerint rendezve), **Nel log** (a naplóban: a hasonló hívójelű utolsó QSO-k; szürkével az aktuális sávon lévők), **Call history / locatore** (call history / lokátor). Kattintás egy hívójelre: a hívójelmezőbe kerül.
 
 **Szorzók sávonként és üzemmódonként** (**Visualizza › Moltiplicatori per banda e per modo…** (Nézet › Szorzók sávonként és üzemmódonként…) vagy **Ctrl+M**): ablak minden szorzótípushoz egy táblázattal (ország, zóna, IOTA, megye…); minden megdolgozott értéknél pipa azoknak a sávoknak és üzemmódoknak (CW, SSB, DIG) az oszlopában, ahol már megdolgozta, alul az összegekkel. Minden QSO-nál magától frissül; a **Cerca** (Keresés) mező szűr (pl. DL, 14, EU-031). Minden táblázat alatt összesítés áll: hányat dolgozott meg a lehetségesek közül, és a hiányzók listája, ha a halmaz ismert (megyék, USA-államok, szekciók és a verseny többi listája; CQ-zónák 1–40 és ITU-zónák 1–90); IOTA-nál, betöltött hivatalos listával, a kontinensenkénti szám (EU, AF, AS, NA, OC, SA, AN). A térképen az **Isole IOTA** (IOTA-szigetek) választás narancssárgával mutatja a megdolgozott csoportokat a lista összes csoportja fölött.
+
+**A rate alakulása** (**Visualizza › Andamento del rate…** (Nézet › A rate alakulása…) vagy **Ctrl+R**): ablak, amely minden QSO után magától frissül (és 30 másodpercenként, mert az utolsó percek rate-je új QSO nélkül is változik). A duplák nem számítanak.
+
+- Felül a rate-ek QSO/órában: **ultimi 10 QSO** (utolsó 10 QSO) és **ultimi 100 QSO** (utolsó 100 QSO) (mint az állapotsorban: a QSO-k osztva a legrégebbitől mostanáig eltelt idővel), **ultimi 60 minuti** (utolsó 60 perc), **ultimi 10 minuti** (utolsó 10 perc), valamint a verseny **migliori 60 minuti** (legjobb 60 perc) és **migliori 10 minuti** (legjobb 10 perc) értéke a befejezésük idejével.
+- A felső grafikon: minden UTC-óra QSO-i, **banda** (sáv), **modo** (üzemmód) szerint vagy **run / S&P** bontásban (**Barre** (Oszlopok) választó). Rögzített színek, amelyeket a színeket rosszul látók is meg tudnak különböztetni; nyolcnál több sáv vagy üzemmód esetén az utolsók az «altre» (egyéb) csoportba kerülnek. Ha az egeret egy óra fölé viszi, megjelenik a részletezés: QSO-k, pontok, új szorzók, a sáv/üzemmód szerinti bontás, run és S&P, az összesítettek és, ha van, az előző napló ugyanabban az órában.
+- Az alsó grafikon, ugyanazzal az időtengellyel: az összesített **QSO**, **punti dei QSO** (QSO-pontok) vagy **punteggio** (pontszám) (**Cumulato** (Összesített) választó). A pontozott vonal a verseny végéig folytatódik az utolsó 60 perc rate-jével.
+- **Confronta con** (Összehasonlítás ezzel): ugyanannak a versenynek egy naplója (általában a tavalyi) a naplómappából, vagy **Altro file…** (Másik fájl…); szaggatott vonallal látszik, a kezdettől számított órák szerint igazítva, az összesített QSO-kkal vagy pontokkal. A **Togli** (Eltávolítás) elrejti.
+- A **Per banda** (Sávonként) és **Per modo** (Üzemmódonként) táblázat: QSO-k, pontok, új szorzók, részesedés az összesből és az utolsó óra QSO-i.
+- **Proiezione a fine contest** (Előrejelzés a verseny végére): kezdet (az első QSO egész órája) és vég (a szabályzat szerinti időtartamból, ha a definíció megadja), átlagos és jelenlegi rate, hány QSO lesz a végén a jelenlegi és az átlagos rate-tel, és becsült pontszám a mostani szorzókkal (valójában még nőnek: ez óvatos becslés).
+- **Obiettivo** (Cél): írjon be egy QSO- vagy pontszámot; az ablak megmondja, mennyi hiányzik még, és milyen rate kell a végéig, összevetve a jelenlegivel. A cél mentve marad.
 
 **Punteggio (pontszámítás).** Sávonkénti táblázat QSO-kkal, pontokkal és minden szorzótípusnak egy oszloppal, majd az összegek, a pontszám, a képlet, (50 MHz-től felfelé) a **Media pt** (Átl. pont) (pont QSO-nként, a versenykiírás szerinti számítással) és a **Media km** (Átl. km) (a távolság valódi átlaga, szorzók és bónuszpontok nélkül) oszlop, a duplák, a rate az utolsó 10 és 100 QSO alapján és az időtartam.
 
@@ -370,6 +380,24 @@ A **Modifica QSO** (QSO módosítása) ablak:
 | Scambio inviato (adott versenyszám) | ahogy a Cabrillóban megjelenik (pl. 599 015) |
 
 Egy másolatot szerkeszt: a naplóban lévő QSO csak az OK-ra változik. A visszavonás a napló megnyitása óta végzett bevitelekre, módosításokra és törlésekre vonatkozik.
+
+### Aktív órák és szünetek (Ctrl+O)
+
+Sok szabályzat korlátozza az egyéni operátor aktív óráit: CQ WPX 36 óra a 48-ból, WAE 36 a 48-ból, ARRL 10 m 36 a 48-ból, Sweepstakes 24 a 30-ból (minden állomás), ARRL RTTY Roundup 24 a 30-ból legfeljebb két szünettel, NAQP 10 a 12-ből, IOTA 12 a 24-ből a 12 órás kategóriában, CQ WW és WPX «Classic» 24 a 48-ból, VHF «6 óra» legfeljebb két szakaszban. A CQ WW, az ARRL DX és az IARU HF nem korlátoz. A **Visualizza › Ore di attività e pause** (Nézet › Aktív órák és szünetek) (Ctrl+O) a *Dati e categoria di questo contest* (E verseny adatai és kategóriája) pontban választott kategóriára mutatja:
+
+- a szabályokat: legtöbb óra, legrövidebb szünet, szünetek vagy szakaszok legnagyobb száma, 10 perces szabály és óránkénti sávváltások multinál, a szabályzati forrással (a még nem megerősített korlátok ideiglenesként jelölve);
+- nagy számokkal a felhasznált órákat, a hátralévőket (zöld, 30 perc alatt narancs, piros, ha elfogytak), a folyamatban lévő szünetet és azt, hogy mennyi szünetet kell még tartania, hogy kitartson a végéig;
+- a verseny idővonalát: tevékenység kékkel, érvényes szünetek zölddel, túl rövid rések (amelyek tevékenységnek számítanak) naranccsal, a bejelentett szünetek a sáv fölött, «most» pirossal;
+- a QSO nélküli szakaszok listáját: melyik számít szünetnek és melyik nem;
+- a tanácsokat: mikor fogynak el az órák, ha megállás nélkül forgalmaz, hány szünet maradt, a nap mely óráiban volt eddig a legkevesebb QSO (ezek a legjobbak a megállásra).
+
+**Hogyan számolódnak.** Ahogy a naplóellenőrzők teszik, minden perc, amelyben legalább egy QSO (vagy a WAE-ben egy QTC) van, tevékenység; QSO nélküli percek sora csak akkor érvényes szünet, ha eléri a legrövidebb időtartamot, különben tevékenységnek számít. Két QSO között tehát hagyjon egy perccel többet a minimumnál: 60 perces szünethez egy 12:00-s QSO után a következő 13:01-kor vagy később (12:00 → 13:00 csak 59 szabad percet hagy). Az első QSO előtti és az utolsó utáni idő szünet; a Stew Perryben ezek a percek is tevékenységnek számítanak, ha a rés 30 percnél rövidebb. Az ARRL RTTY Roundupban csak a két leghosszabb szünet számít. Ha túllépi a korlátot, a program megmondja, hány órától és hány QSO-t fenyeget, hogy nem számít (sok szabályzat csak az első órákat számolja).
+
+**Bejelentett szünetek.** Az «Inizio pausa» (Szünet kezdete) és a «Fine pausa» (Szünet vége) jelöli a most tartott szünetet; az «Aggiungi pausa…» (Szünet hozzáadása…) kézzel rögzít egyet (`gg/mm hh:mm - gg/mm hh:mm`, vagy csak `hh:mm - hh:mm`, a pontosvessző után megjegyzéssel). A program megmondja, érvényes-e, túl rövid-e, vagy van-e benne QSO. Mindig a napló QSO nélküli percei számítanak: a szünet bejelentése a követését szolgálja. A verseny kezdete a szabályzatból és az első QSO-ból adódik; a «Cambia inizio…» (Kezdet módosítása…) gombbal maga választhatja meg.
+
+Amikor 30 és 10 perc tevékenység marad, és amikor elfogy, figyelmeztetés jelenik meg az alsó sávban (ugyanabban az ablakban kapcsolható ki).
+
+**Óra.** Indításkor a program egy NTP-szervertől kéri le az időt (pool.ntp.org, majd time.google.com), és figyelmeztet, ha a PC órája 2 másodpercnél többel téved, megadva, mennyivel: a verseny előtt javítsa ki a Windowsban, mert a QSO-k időpontja a PC-ről jön. A PC idejét a program nem változtatja meg. Az ellenőrzés az aktív órák ablakában kapcsolható ki vagy ismételhető meg azonnal; ha nincs hálózat, vagy az UDP 123-as port zárva van, nem történik semmi.
 
 ## 6. F1–F12 makrók
 
@@ -918,7 +946,38 @@ Egy út **nominativo di stazione** (állomás hívójele) mezője azon az úton 
 
 ### Online pontszám
 
-Az **Invia il punteggio** (Pontszám küldése) n percenként (alapértelmezés 5, 2 és 60 között) elküldi a pontszámot a megadott szervereknek, soronként egyet (alapértelmezés contestonlinescore.com). Hívójel és kategória kell hozzá.
+Az online pontszám a bejelentett pontszámát valós idejű eredménytáblákon teszi közzé, amíg a verseny tart. **Alapértelmezésként ki van kapcsolva**: a YA-CONTEST semmit sem küld, amíg Ön be nem kapcsolja.
+
+**Hogyan kapcsolható be.** Kétféleképpen, tetszés szerint:
+
+- egyetlen versenyre: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Beállítások › E verseny adatai és kategóriája… › Pontszám küldése), vagy **Impostazioni › Rete… › Questo contest** (Beállítások › Hálózat… › Ez a verseny);
+- minden versenyre: **Impostazioni › Rete… › Tutti i contest** (Beállítások › Hálózat… › Minden verseny).
+
+Az új versenyek mindig kikapcsolva indulnak, hacsak nem a **Tutti i contest** (Minden verseny) lehetőséget választotta.
+
+**Mit és kinek küld.** **n percenként** (alapértelmezés 5, 2 és 60 között) elindul egy `<dynamicresults>` XML-üzenet, ugyanabban a formátumban, mint az N1MM, a Win-Test, a DXLog és a QARTest. Tartalma:
+
+- hívójel, operátorok (csak a hívójelek) és klub;
+- a verseny kategóriája: operátor, segítség (ASSISTED vagy NON-ASSISTED), sávok, teljesítmény, üzemmód, adók, állomás, idő és overlay;
+- CQ- és ITU-zóna, szekció vagy megye, DXCC-előtag és lokátor;
+- sávonként QSO-k, pontok és szorzók; majd az összesítések és a pontszám.
+
+A naplót nem küldi el: sem a megdolgozott hívójeleket, sem e-mailt, sem címet. Válassza ki a szervereket:
+
+| Szerver | Hogyan küldi | Fiók |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST a `https://contestonlinescore.com/post/` címre, UTF-8 XML, HTTP Basic hitelesítés | Ingyenes profil a contestonlinescore.com/profile oldalon: **Nominativo COSB** (COSB hívójel) és **Password COSB** (COSB jelszó). A fő hívójel a profil többi hívójelét is hitelesíti. |
+| **contestscope.com** (ContestScope) | Nincs külön küldés: a ContestScope a COSB-hez érkezett pontszámokat mutatja | A bejelölése bekapcsolja a COSB-t. A ContestScope-fiók csak a személyes nézetekhez kell (MY RACE, Cockpit). |
+| **contest.run** (R4WW Live Score) | POST a `http://contest.run` címre, ugyanaz az XML | Nem kötelező. **utente** (felhasználó) és **password** (jelszó) nélkül a küldés névtelen, és a verseny alatt a hívójel részben rejtve látszik. Regisztrált felhasználóval (ingyenes, egyeznie kell a verseny hívójelével) a pontszám védett. A dokumentált cím nem titkosított. |
+| **Altri server** (egyéb szerverek) | Soronként egy, ugyanaz az XML (pl. `https://hamscore.com/postxml/`), közös **Utente** (felhasználó) és **Password** (jelszó) adatokkal | A szervertől függ. |
+
+Egyes versenyeknek szerverenként más a neve, ezeket a YA-CONTEST magától átírja. Például az ARI szekcióverseny ARI-SEZIONI lesz. Az IARU R1 VHF a COSB-n VHF-REG-1, a contest.run oldalon pedig REG1-50, REG1-145 vagy REG1-432-UP lesz, a kategória sávja szerint.
+
+**Hibák és újrapróbálkozások.** A sáv csak akkor jelez, ha az eredmény megváltozik. A figyelmeztetések olaszul jelennek meg: hívójel vagy jelszó nem elfogadott, a verseny lezárt vagy ismeretlen, a kategória elutasítva, a szerver nem érhető el. Hálózat nélkül, vagy ha a szerver átmenetileg nem működik, a küldés 1, 2, 4… perc múlva újra próbálkozik, de soha nem gyakrabban a választott időköznél. A magától meg nem oldódó hibákat, például rossz jelszót vagy lezárt versenyt, csak a következő időköznél próbálja újra. Csak az utolsó pontszám számít: az el nem küldött köztes pontszámok elvesznek. Az **Ultimo invio** (Utolsó küldés) az eredményt mutatja, az **Invia ora** (Küldés most) azonnal küld a már mentett beállításokkal.
+
+> ℹ Megjegyzés: A korábbi verziókhoz képest a küldés a contestonlinescore.com által dokumentált formátumra váltott: nyers XML hívójellel és jelszóval. Korábban hitelesítés nélküli űrlapmezőt küldött. Ha be volt kapcsolva az **Invia il punteggio** (Pontszám küldése), a választás megmarad, és minden versenyre érvényes. Az első indításkor egy figyelmeztetés emlékeztet a COSB hívójel és jelszó megadására. Ha nem volt bekapcsolva, kikapcsolva marad.
+
+> ⚠ Figyelem: Egyes szabályzatok korlátozzák, mit nézhet egy NON-ASSISTED állomás a verseny alatt. A ContestScope például a bejelentett kategória szerint elrejti a sávrészleteket. Ellenőrizze a verseny szabályzatát.
 
 ### Biztonsági mentés
 
@@ -1055,7 +1114,7 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (lista vagy saját cím), Indirizzo tuo n. 1 e n. 2 (1. és 2. saját cím), Connetti all'avvio (csatlakozás induláskor) |
 | Altri programmi (más programok) | Messaggi UDP come N1MM e Destinazione (UDP-üzenetek mint az N1MM-ben és célcím); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (multicast-cím) |
-| Punteggio online (online pontszám) | Invia il punteggio (pontszám küldése), Ogni (minuti) (gyakoriság, perc), Server (uno per riga) (szerverek, soronként egy) |
+| Punteggio online (online pontszám) | Questo contest (ez a verseny), Tutti i contest (minden verseny), Ogni (minuti) (gyakoriság, perc), contestonlinescore.com Nominativo e Password COSB adatokkal (COSB hívójel és jelszó), contestscope.com, contest.run Utente e Password adatokkal (felhasználó és jelszó), Altri server (egyéb szerverek) Utente e Password adatokkal, Ultimo invio (utolsó küldés) és Invia ora (küldés most) |
 | Backup (biztonsági mentés) | Cartella di copia (másolási mappa) |
 | Club Log | Invia i QSO (QSO-k küldése), Anche nei contest (versenyekben is), E-mail, Password (jelszó), Nominativo del log (a napló hívójele), Chiave API (API-kulcs) |
 | QRZ.com | Cerca i nominativi (hívójelek keresése), Utente (felhasználó), Password (jelszó), Invia i QSO al logbook (QSO-k küldése a logbookba), Anche nei contest (versenyekben is), Chiave API del logbook (logbook API-kulcs) |
@@ -1073,7 +1132,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 |---|---|
 | File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
 | Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
-| Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája) |
+| Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
 | Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek; Enter: ESM ↔ CT/QARTest stílus; **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése); Hangüzenetmappa megnyitása (`voce`) |
 | Aiuto (Súgó) | Kézikönyv (Shift+F1), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések keresése, Automatikus ellenőrzés be/ki; diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
 
@@ -1096,6 +1155,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Ctrl+Home / Ctrl+End | a napló első / utolsó QSO-ja |
 | Alt+E | kilép a programból |
 | Ctrl+A | megjeleníti vagy elrejti a sávtérképet / clustert |
+| Ctrl+O | aktív órák és szünetek (5. fejezet) |
 | Ctrl+B / Ctrl+Shift+B | az állomás felé forgat / megállítja a forgatót |
 | Alt+F3 | spot a clusterbe a mezőben lévő hívójelről (vagy az utolsó QSO-ról) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: a saját hívójel az aktuális frekvencián (ellenőrizze, hogy a szabályzat megengedi-e) |
@@ -1103,6 +1163,8 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+N | megjegyzés a folyamatban lévő QSO-hoz (a naplóban marad) |
 | Ctrl+Shift+S | szerkeszti a kijelölt vagy az utolsó QSO-t (küldött sorszám) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | előhozza a Punti (pontok) panelt (rate, összesítés, zónák, szorzók) |
+| Ctrl+R | «Andamento del rate» ablak (A rate alakulása: QSO óránként, legjobb 60/10 perc, előrejelzés, cél) |
+| Ctrl+M | a sávonkénti és üzemmódonkénti szorzók ablaka |
 | Alt+W | törli a beviteli sort |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | visszavonja a napló utolsó módosítását |
@@ -1247,7 +1309,7 @@ Szükség van egy on4kst.org-fiókra (hívójel és jelszó). Ezeket a modul **I
 
 ### Sked
 
-A felhasználók alatt található a **Sked** panel. A modul olvassa az Ön és egy másik állomás közötti üzeneteket (közvetlen, vagy nyilvános, az Ön hívójelével), és felismeri a frekvenciát és időpontot tartalmazó sked-javaslatokat, például «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Érti a skedek szavait (javaslatok, megerősítések, «köszönöm a QSO-t», lemondások, «5 perc múlva», «most») angolul, olaszul, németül, franciául, hollandul/flamandul, lengyelül, horvátul, szerbül, szlovénül, románul, magyarul, spanyolul, portugálul, csehül, szlovákul, bolgárul és görögül (latin betűkkel írva is). Minden skednél: UTC idő, hívójel, lokátor (az üzenetből vagy a felhasználólistából), frekvencia, sáv, üzemmód és állapot.
+A felhasználók alatt található a **Sked** panel. A modul olvassa az Ön és egy másik állomás közötti üzeneteket (közvetlen, vagy nyilvános, az Ön hívójelével), és felismeri a frekvenciát és időpontot tartalmazó sked-javaslatokat, például «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Érti a skedek szavait (javaslatok, megerősítések, «köszönöm a QSO-t», lemondások, «5 perc múlva», «most») angolul, olaszul, németül (svájci, osztrák és luxemburgi változatban is), franciául (belgában is), hollandul/flamandul, dánul, svédül, norvégul, izlandiul, finnül, észtül, lettül, litvánul, lengyelül, csehül, szlovákul, szlovénül, horvátul, szerbül, bosnyákul, montenegróiul, macedónul, bolgárul, oroszul, ukránul, beloruszul, románul, magyarul, albánul, görögül, törökül, spanyolul, katalánul, galíciaiul, baszkul, portugálul, máltaiul, írül, walesiül, grúzul és örményül (latin betűkkel és ékezetek nélkül írva is). Minden skednél: UTC idő, hívójel, lokátor (az üzenetből vagy a felhasználólistából), frekvencia, sáv, üzemmód és állapot.
 
 | Állapot | Mikor |
 |---|---|
@@ -1287,3 +1349,42 @@ Ha DL2ALF AirScoutját használja, kapcsolja be a szerverét az AirScout beáll�
 AirScout nélkül a modul a domborzat feletti optikai rálátást is ellenőrizheti, az Önét és a DX-ét a repülőgépre, a Copernicus digitális modellel (GLO-90, kb. 90 m; GLO-30 kérésre). A csempék csak akkor töltődnek le, ha bekapcsolja a **Scarica il terreno Copernicus** (Copernicus-domborzat letöltése) beállítást, és csak az útvonal mentén; a profil `dem` mappájában maradnak. Az **Impostazioni…** (Beállítások…) ablakban az antennája magasságát és a k-tényezőt (alapértelmezés szerint 4/3) is megadja.
 
 > ℹ Megjegyzés: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### URH-eszközök: Tropo, Nyalábban, Többsávos, MS / EME
+
+Lent, az **Aircraft scatter** fül mellett négy segédfül van a versenyhez. A beállításaik a modul **Impostazioni…** (Beállítások…) ablakának alján vannak, a «Strumenti VHF» (URH-eszközök) részben.
+
+**Tropo** — a troposzférikus terjedés előrejelzése a következő 72 órára, az IC8TEM **LIVETROPOVHF** motorjával számolva (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) és F5LEN (tropo.f5len.org) tropoindex-térképeit színről színre olvassa, és az Ön lokátorától a fő országok felé tartó főkör mentén mintavételezi (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Észak-Afrika…).
+
+- A táblázatban irányonként egy sor (azimut és távolság) és 6 óránként egy oszlop van; a szám az útvonal menti átlagindex, Hepburn jelmagyarázatának színeivel. A «Fino a» (Eddig) az a távolság, ameddig az átlag 3 vagy afölött marad.
+- A bal oldali rózsa ugyanezeket az irányokat mutatja az **Ora** (Óra) mezőben választott időpontban: a színes sugár addig ér, ameddig a csatorna nyitva marad.
+- Felül a legjobb várható nyitás, az azimuttal, amerre az antennát forgatni kell, és a kipróbálandó sávokkal (index 2–4: 144; 4–6: 432 is; 6–8: 1296 is; 8-tól: csatorna, a mikrohullámok is), a verseny sávjaira szűkítve.
+- Kattintás egy sorra (vagy a sugárra): részletek és **Gira il rotore** (Rotor forgatása) abba az irányba.
+- A térképeket úgy tölti le, mint a LIVETROPOVHF (ugyanazok az oldalak, ugyanazok a fájlok, 6 óránként), és a profil `tropo` mappájában tárolja: ha 6 órán belül újranyitja a modult, nem tölti le őket újra. Ha megadja egy telepített **LIVETROPOVHF** mappáját, és ott friss térképek vannak (`Dati` mappa), a modul azokat használja letöltés nélkül; az **Apri LIVETROPOVHF** (LIVETROPOVHF megnyitása) elindítja a programot a teljes térképhez és a valós idejű spotokhoz.
+
+> ℹ Megjegyzés: Az index modellen alapuló előrejelzés: mindig erősítse meg a jeladókkal és a cluster spotjaival.
+
+**Nyalábban** — kik vannak most az antenna főnyalábjában. Az azimut a YA-CONTEST rotorjától jön (a **Segui il rotore** (Rotor követése) opcióval); rotor nélkül kézzel választja ki. A sávonkénti nyalábszélesség az **Impostazioni…** (Beállítások…) ablakban állítható (alapértelmezés 30° a 144-en, 20° a 432-n, 12° az 1296-on).
+
+- Források: az ON4KST chat felhasználói (félkövérrel), cluster spotok 50 MHz-től felfelé lokátorral (a megjegyzésből vagy az adatbázisokból), lokátor-adatbázisok (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, ugyanazokból a mappákból, mint a YA-CONTEST).
+- Szürkével akiket az aktuális sávon már megdolgozott, narancssárgával és ★ jellel az új négyzetek; alul az abban az irányban lévő új négyzetek listája. Rendezés pontok (először az újak) vagy távolság szerint.
+- Egy sorra kattintva a hívójel és a lokátor a YA-CONTEST mezőjébe kerül.
+
+**Többsávos** — minden QSO után megjelennek a verseny magasabb sávjai azzal az állomással: már megvan vagy még hiányzik, hol aktív (ON4KST chat most, EME/GHz adatbázis, korábbi versenyek naplói a naplómappában) és a pontok (IARU km). Egy sávra kattintva előkészíti az üzenetet (alapértelmezés «QSY 432.200?», módosítható). Az **Invia in chat e crea gli sked** (Küldés a chatbe és skedek létrehozása) privátban elküldi az ON4KST chatben, és a Sked listához minden hiányzó sávhoz hozzáad egy tételt (az elsőt 3 perc múlva, aztán 3 percenként); a **Solo sked** (Csak sked) nem ír a chatbe.
+
+**MS / EME** — írja be az ellenállomás lokátorát (vagy válasszon egy állomást a chatben).
+
+- Balra a fő meteorrajok következő maximumai (Quadrantidák, Lyridák, Éta Aquaridák, nappali Arietidák és Zéta Perseidák, Déli Delta Aquaridák, Perseidák, Draconidák, Orionidák, Leonidák, Geminidák, Ursidák), a dátum évente a Nap ekliptikai hosszúságából számolva, a ZHR az IMO (International Meteor Organization) naptárából. Kattintson egy rajra a kiválasztásához.
+- Középen, óráról órára, a radiáns helyzete az összeköttetés felezőpontjából nézve és a várható hozam becslése (sárgával a legjobb órák): a radiánsnak a horizont fölött kell lennie, legjobb közepes magasságban és az útvonalhoz képest oldalt. Az oldal megmondja, merre kell néhány fokkal elfordítani az antennát.
+- Jobbra a Hold (azimut és eleváció Önnél és az ellenállomásnál) és a következő 48 óra EME-ablakai, vagyis amikor a Hold mindkét állomásról a legkisebb eleváció (alapértelmezés 5°) fölött van. A Hold helyzete a LIVETROPOVHF-ből jön (kb. 0,3° pontossággal).
+
+### Panadapter az URH-modulban
+
+A **Panadapter** fül (lent, az **Aircraft scatter** mellett) ugyanazt a panadaptert mutatja, mint a YA-CONTEST — spektrum, vízesés, zoom, rögzített skála, színek, cluster-címkék, ON4KST chat (lilával) és skimmer —, de a második képernyőn, a chattel együtt. A **Stacca in una finestra** (Leválasztás ablakba) külön ablakba teszi; ha bezárja, visszakerül a fülre.
+
+- **Az SDR-t egyszerre csak egy program használja.** Az **Apri il panadapter** (Panadapter megnyitása) elkéri az SDR-t a YA-CONTEST-től: ott a panadapter (és az SDR-ről jövő CW-vétel) bezárul, és az SDR a modulban nyílik meg. Ha a YA-CONTEST-ben újra megnyitja a panadaptert, a modul bezárja a sajátját, és az SDR visszakerül a főprogramhoz; a modul bezárásakor az SDR felszabadul. Ha az SDR-t mindig a főprogramban akarja tartani, vegye ki a pipát a **Panadapter nel modulo VHF** (Panadapter az URH-modulban) elől az **Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter) helyen: a modul indoklással ellátott elutasítást kap.
+- **A forrás és a beállítások** (SDRplay vagy IC-7610, erősítések, transzverter, az IC-7610 eltolása és invertálása, a skimmer csatornái és küszöbe) a YA-CONTEST-éi maradnak: a modul a kapcsolattal kapja meg őket. A modulban csak a vízesés sebessége, az átlagolás, a színek, a skála, a spotok és a skimmer választható.
+- **A kattintásokat a YA-CONTEST hajtja végre**: kattintás = QSY, jobb gomb = split (TX a kattintott frekvencián; jobb gomb a piros vonalon = split ki), kattintás egy címkére = QSY és hívójel a mezőbe, mint a band mapben. Ugyanazok a szabályok érvényesek, mint a főprogramban: nincs adás a jeladószegmensekben, nincs parancs adás közben.
+- **CW skimmer**: a modulban fut a modul által kapott I/Q-n; a hívójelek a YA-CONTEST band mapjébe kerülnek (SKM, jeladók borostyánszínnel), és címkeként visszatérnek a panadapterre.
+
+**IC-7610 50 MHz fölött.** Az IC-7610 60 MHz-ig vesz (HF és 6 m). 4 m-től felfelé (70, 144, 432 MHz…) a rádió transzvertere kell (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Beállítások › Rádió, billentyűző és hang… › Transzverter › A rádión)): a skála ekkor a valódi frekvenciát mutatja (KF + oszcillátor), és a kattintások a KF-re térnek vissza. Ha a transzverter hiányzik, vagy az oszcillátora nem hozza a sávot a rádió lefedettségébe, a skála helyén ez a figyelmeztetés jelenik meg: «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 50 MHz fölött: transzverter kell a … sávhoz) az **Apri le impostazioni…** (Beállítások megnyitása…) gombbal (a YA-CONTEST Transverter fülét nyitja meg); a skimmer leáll, amíg a skála nem valódi. Ugyanez a szabály érvényes a YA-CONTEST panadapterében.

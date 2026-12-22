@@ -195,7 +195,7 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 
 **Pagal lango dalis.** Po bendraisiais laukais yra lentelė su eilute kiekvienai lango daliai: Žurnalas, Bandmap ir cluster, Check partial, Priimtas tekstas (RTTY/CW), Taškai, QTC, Žemėlapis ir Įvesties eilutė (šaukinys, kontrolinio numerio laukai ir po jais esančios informacinės eilutės; klavišai F1–F12 – ne). Kiekvienai pasirinkite **šriftą** («come il resto» (kaip kita) = bendrasis) ir **dydį** punktais, taikomą pagrindiniam dalies tekstui (pavyzdžiui, check partial šaukiniams ar šaukinio laukui); «auto» = numatytasis dydis, nurodytas skliaustuose. Likusi dalies dalis (pavadinimai, antraštės, laukai) proporcingai didėja arba mažėja, įskaitant bandmap nupieštus šaukinius ir žemėlapio užrašus. Peržiūra rodo pasirinkimą; **Ripristina** (Atkurti) grąžina eilutę į «come il resto / auto», **Ripristina tutte le sezioni** (Atkurti visas dalis) grąžina visas. Pasirinkimai galioja iš karto po OK, be paleidimo iš naujo, ir pridedami prie bendrojo Dydžio (%).
 
-**Tema** (Tema) (meniu Visualizza › Tema (Rodinys › Tema)) pasirenka vieną iš šešių NBMODES-IC8TEM temų: **Chiaro** (Šviesi), **Notte** (Naktis), **Nero** (Juoda), **Pastello azzurro** (Pastelinė mėlyna), **Malva** (Alyvinė) ir **Scia meteorica** (Meteoro pėdsakas) (Notte, Nero ir Scia meteorica yra tamsios). Taškas žymi naudojamą temą; pakeitimas galioja iš karto, be paleidimo iš naujo, taip pat band map, žemėlapiams ir dialogo langams, ir lieka išsaugotas. Numatytoji tema – Notte; kas naudojo senąją tamsią temą, gauna Notte, kas naudojo šviesią – Chiaro.
+**Tema** (Tema) (meniu Visualizza › Tema (Rodinys › Tema)) pasirenka vieną iš šešių NBMODES-IC8TEM temų: **Chiaro** (Šviesi), **Notte** (Naktis), **Nero** (Juoda), **Pastello azzurro** (Pastelinė mėlyna), **Malva** (Alyvinė) ir **Scia meteorica** (Meteoro pėdsakas) (Notte, Nero ir Scia meteorica yra tamsios) arba, po skiriamosios linijos, vieną iš trijų nuosavų YA-CONTEST temų, visos tamsios ir skirtos ilgiems seansams: **Arancione** (Oranžinė: šiltas rudas fonas, valdikliai oranžiniai, įspėjimai aukso geltonumo), **Verde** (Žalia: tamsiai žalia konsolė, antrosios serijos daugikliai laimų žalumo) ir **Rosso** (Raudona: beveik juodas fonas su raudonais akcentais, mažai mėlynos šviesos: tinka naktį). Visose trijose temose būsenų spalvos lieka aiškiai skirtingos: naujas šaukinys žydras (Rosso temoje blyškiai auksinis), naujas daugiklis raudonas, dublikatas pilkas perbrauktas. Taškas žymi naudojamą temą; pakeitimas galioja iš karto, be paleidimo iš naujo, taip pat band map, žemėlapiams ir dialogo langams, ir lieka išsaugotas. Numatytoji tema – Notte; kas naudojo senąją tamsią temą, gauna Notte, kas naudojo šviesią – Chiaro.
 
 ### Skydeliai
 
@@ -204,6 +204,16 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 **Check partial.** Keturios grupės: šaukiniai iš MASTER.SCP/Master.dta, kuriuose yra tai, ką rašote (identiškas – spalvotas), **N+1** (šaukiniai, besiskiriantys vienu ženklu, surikiuoti pagal režimui būdingą klaidą), **Nel log** (Žurnale; paskutiniai QSO su panašiais šaukiniais; esami dabartiniame diapazone – pilki), **Call history / locatore** (Call history / lokatorius). Spustelėjus šaukinį: jis perkeliamas į šaukinio lauką.
 
 **Daugikliai pagal diapazoną ir režimą** (**Visualizza › Moltiplicatori per banda e per modo…** (Rodinys › Daugikliai pagal diapazoną ir režimą…) arba **Ctrl+M**): langas su lentele kiekvienam daugiklio tipui (šalis, zona, IOTA, provincija…); prie kiekvienos užmegztos reikšmės varnelė tų diapazonų ir režimų (CW, SSB, DIG) stulpeliuose, kuriuose ją jau užmezgėte, o apačioje sumos. Jis atsinaujina pats po kiekvieno QSO; laukas **Cerca** (Ieškoti) filtruoja (pvz., DL, 14, EU-031). Po kiekviena lentele pateikiama santrauka: kiek užmegzta iš kiek galimų ir trūkstamųjų sąrašas, kai aibė žinoma (provincijos, JAV valstijos, sekcijos ir kiti varžybų sąrašai; CQ zonos 1–40 ir ITU zonos 1–90); IOTA atveju, įkėlus oficialų sąrašą, skaičius pagal žemynus (EU, AF, AS, NA, OC, SA, AN). Žemėlapyje pasirinkimas **Isole IOTA** (IOTA salos) oranžine spalva rodo užmegztas grupes ant visų sąrašo grupių.
+
+**Tempo eiga** (**Visualizza › Andamento del rate…** (Rodinys › Tempo eiga…) arba **Ctrl+R**): langas, kuris pats atsinaujina po kiekvieno QSO (ir kas 30 sekundžių, nes paskutinių minučių tempas keičiasi ir be naujų QSO). Dublikatai neskaičiuojami.
+
+- Viršuje tempai QSO/val.: **ultimi 10 QSO** (paskutiniai 10 QSO) ir **ultimi 100 QSO** (paskutiniai 100 QSO) (kaip būsenos juostoje: QSO, padalyti iš laiko nuo seniausio iš jų iki dabar), **ultimi 60 minuti** (paskutinės 60 minučių), **ultimi 10 minuti** (paskutinės 10 minučių) ir varžybų **migliori 60 minuti** (geriausios 60 minučių) bei **migliori 10 minuti** (geriausios 10 minučių) su laiku, kada jos baigėsi.
+- Viršutinis grafikas: kiekvienos UTC valandos QSO, suskirstyti pagal **banda** (diapazoną), pagal **modo** (režimą) arba į **run / S&P** (pasirinkimas **Barre** (Stulpeliai)). Pastovios spalvos, kurias atskiria ir prastai spalvas matantys; kai diapazonų ar režimų daugiau nei aštuoni, paskutiniai patenka į «altre» (kiti). Užvedus pelę ant valandos, rodoma išsami informacija: QSO, taškai, nauji daugikliai, pasiskirstymas pagal diapazoną/režimą, run ir S&P, sukauptos vertės ir, jei yra, ankstesnis žurnalas tą pačią valandą.
+- Apatinis grafikas su ta pačia laiko ašimi: sukaupti **QSO**, **punti dei QSO** (QSO taškai) arba **punteggio** (rezultatas) (pasirinkimas **Cumulato** (Sukauptai)). Taškuota linija tęsiasi iki varžybų pabaigos paskutinių 60 minučių tempu.
+- **Confronta con** (Palyginti su): tų pačių varžybų žurnalas (paprastai praėjusių metų) iš žurnalų aplanko arba **Altro file…** (Kitas failas…); jis rodomas brūkšnine linija, sulygintas pagal valandas nuo pradžios, su sukauptais QSO arba taškais. **Togli** (Pašalinti) jį paslepia.
+- Lentelės **Per banda** (Pagal diapazoną) ir **Per modo** (Pagal režimą): QSO, taškai, nauji daugikliai, dalis nuo bendro skaičiaus ir paskutinės valandos QSO.
+- **Proiezione a fine contest** (Prognozė varžybų pabaigai): pradžia (pirmojo QSO pilna valanda) ir pabaiga (iš trukmės nuostatuose, jei apibrėžtis ją nurodo), vidutinis ir dabartinis tempas, kiek QSO bus pabaigoje dabartiniu ir vidutiniu tempu, ir apytikris rezultatas su dabartiniais daugikliais (iš tiesų jų dar daugės: tai atsargus įvertis).
+- **Obiettivo** (Tikslas): įrašykite QSO ar taškų skaičių; langas parodo, kiek dar trūksta ir kokio tempo reikia iki pabaigos, palygindamas jį su dabartiniu. Tikslas lieka išsaugotas.
 
 **Punteggio** (Rezultatas). Lentelė pagal diapazonus su QSO, taškais ir po stulpelį kiekvienam daugiklio tipui, toliau sumos, rezultatas, formulė, (nuo 50 MHz ir aukščiau) stulpeliai **Media pt** (Vid. tšk.) (taškai už QSO, pagal nuostatų skaičiavimą) ir **Media km** (Vid. km) (tikrasis vidutinis atstumas, be daugiklių ir premijinių taškų), pakartotiniai, tempas per paskutinius 10 ir 100 QSO bei trukmė.
 
@@ -370,6 +380,24 @@ Langas **Modifica QSO** (QSO keitimas):
 | Scambio inviato (Išsiųstas kontrolinis numeris) | taip, kaip rodoma Cabrillo (pvz., 599 015) |
 
 Keičiama kopija: QSO žurnale pasikeičia tik paspaudus OK. Atšaukimas galioja įrašams, pakeitimams ir ištrynimams, atliktiems nuo žurnalo atidarymo.
+
+### Veiklos valandos ir pertraukos (Ctrl+O)
+
+Daugelis nuostatų riboja vieno operatoriaus veiklos valandas: CQ WPX 36 val. iš 48, WAE 36 iš 48, ARRL 10 m 36 iš 48, Sweepstakes 24 iš 30 (visoms stotims), ARRL RTTY Roundup 24 iš 30 su ne daugiau kaip dviem pertraukomis, NAQP 10 iš 12, IOTA 12 iš 24 12 valandų kategorijoje, CQ WW ir WPX «Classic» 24 iš 48, VHF «6 valandos» ne daugiau kaip dviem laikotarpiais. CQ WW, ARRL DX ir IARU HF apribojimų neturi. **Visualizza › Ore di attività e pause** (Rodinys › Veiklos valandos ir pertraukos) (Ctrl+O) rodo kategorijai, pasirinktai *Dati e categoria di questo contest* (Šių varžybų duomenys ir kategorija):
+
+- taisykles: didžiausią valandų skaičių, mažiausią pertrauką, didžiausią pertraukų ar laikotarpių skaičių, 10 minučių taisyklę ir diapazono keitimus per valandą multi kategorijose, su šaltiniu nuostatuose (dar nepatvirtinti apribojimai pažymėti kaip laikini);
+- dideliais skaičiais išnaudotas valandas, likusias (žalia, oranžinė mažiau nei 30 minučių, raudona, kai baigėsi), vykstančią pertrauką ir kiek pertraukos dar turite padaryti, kad ištemptumėte iki pabaigos;
+- varžybų laiko juostą: veikla mėlyna, galiojančios pertraukos žalios, per trumpi tarpai (skaičiuojami kaip veikla) oranžiniai, deklaruotos pertraukos virš juostos, «dabar» raudona;
+- atkarpų be QSO sąrašą: kurios laikomos pertrauka, o kurios ne;
+- patarimus: kada baigsis valandos, jei dirbsite nesustodami, kiek pertraukų liko, paros valandas, kuriomis iki šiol buvo mažiausiai QSO (geriausios sustoti).
+
+**Kaip skaičiuojama.** Kaip daro žurnalų tikrintuvai, kiekviena minutė su bent vienu QSO (arba QTC per WAE) yra veikla; minučių be QSO seka yra galiojanti pertrauka tik tada, kai pasiekia mažiausią trukmę, kitaip skaičiuojama kaip veikla. Todėl tarp dviejų QSO palikite viena minute daugiau nei minimumas: 60 minučių pertraukai po QSO 12:00 kitas 13:01 ar vėliau (12:00 → 13:00 palieka tik 59 laisvas minutes). Laikas iki pirmojo QSO ir po paskutiniojo yra pertrauka; Stew Perry varžybose ir šios minutės laikomos veikla, jei tarpas trumpesnis nei 30 minučių. ARRL RTTY Roundup galioja tik dvi ilgiausios pertraukos. Jei viršijate ribą, programa nurodo, nuo kurios valandos ir kiek QSO gali būti neįskaityta (daugelis nuostatų skaičiuoja tik pirmąsias valandas).
+
+**Deklaruotos pertraukos.** «Inizio pausa» (Pertraukos pradžia) ir «Fine pausa» (Pertraukos pabaiga) pažymi dabar daromą pertrauką; «Aggiungi pausa…» (Pridėti pertrauką…) įrašo ją rankiniu būdu (`gg/mm hh:mm - gg/mm hh:mm`, arba tik `hh:mm - hh:mm`, su pastaba po kabliataškio). Programa nurodo, ar ji galioja, ar per trumpa, ar joje yra QSO. Visada skaičiuojamos žurnalo minutės be QSO: deklaruoti pertrauką reikia tam, kad ją sektumėte. Varžybų pradžia nustatoma iš nuostatų ir pirmojo QSO; su «Cambia inizio…» (Keisti pradžią…) ją pasirenkate patys.
+
+Kai lieka 30 ir 10 veiklos minučių ir kai jos baigiasi, apatinėje juostoje pasirodo įspėjimas (išjungiamas tame pačiame lange).
+
+**Laikrodis.** Paleidžiant programa paklausia laiko NTP serverio (pool.ntp.org, paskui time.google.com) ir įspėja, jei kompiuterio laikrodis klysta daugiau nei 2 sekundėmis, nurodydama kiek: jį reikia pataisyti Windows prieš varžybas, nes QSO laikas imamas iš kompiuterio. Kompiuterio laikas nekeičiamas. Patikrinimas išjungiamas arba tuoj pat pakartojamas veiklos valandų lange; jei nėra tinklo arba UDP 123 prievadas uždarytas, nieko neįvyksta.
 
 ## 6. Makrokomandos F1–F12
 
@@ -918,7 +946,38 @@ Kelio **nominativo di stazione** (stoties šaukinys) tame kelyje pakeičia jūs�
 
 ### Rezultatas internete
 
-**Invia il punteggio** (Siųsti rezultatą) kas n minučių (numatytasis 5, nuo 2 iki 60) siunčia rezultatą nurodytiems serveriams, po vieną eilutėje (numatytasis contestonlinescore.com). Reikia šaukinio ir kategorijos.
+Rezultatas internete skelbia jūsų deklaruotą rezultatą realaus laiko rezultatų lentose, kol vyksta varžybos. **Pagal numatytuosius nustatymus jis išjungtas**: YA-CONTEST nieko nesiunčia, kol patys jo neįjungsite.
+
+**Kaip įjungti.** Dviem būdais, pasirinktinai:
+
+- vienoms varžyboms: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Nustatymai › Šių varžybų duomenys ir kategorija… › Siųsti rezultatą) arba **Impostazioni › Rete… › Questo contest** (Nustatymai › Tinklas… › Šios varžybos);
+- visoms varžyboms: **Impostazioni › Rete… › Tutti i contest** (Nustatymai › Tinklas… › Visos varžybos).
+
+Naujos varžybos visada pradedamos išjungus, nebent pasirinkote **Tutti i contest** (Visos varžybos).
+
+**Kas siunčiama ir kam.** Kas **n minučių** (numatytasis 5, nuo 2 iki 60) išsiunčiamas XML pranešimas `<dynamicresults>`, tokio paties formato kaip N1MM, Win-Test, DXLog ir QARTest. Jame yra:
+
+- šaukinys, operatoriai (tik šaukiniai) ir klubas;
+- varžybų kategorija: operatorius, pagalba (ASSISTED arba NON-ASSISTED), diapazonai, galia, režimas, siųstuvai, stotis, laikas ir overlay;
+- CQ ir ITU zona, sekcija ar provincija, DXCC prefiksas ir lokatorius;
+- kiekvienam diapazonui QSO, taškai ir daugikliai; paskui sumos ir rezultatas.
+
+Žurnalas nesiunčiamas: jokių korespondentų šaukinių, jokio el. pašto, jokio adreso. Pasirinkite serverius:
+
+| Serveris | Kaip siunčiama | Paskyra |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST į `https://contestonlinescore.com/post/`, XML UTF-8 koduote, HTTP Basic autentifikacija | Nemokamas profilis contestonlinescore.com/profile: **Nominativo COSB** (COSB šaukinys) ir **Password COSB** (COSB slaptažodis). Pagrindinis šaukinys autentifikuoja ir kitus profilio šaukinius. |
+| **contestscope.com** (ContestScope) | Atskirai nesiunčiama: ContestScope rodo rezultatus, gautus COSB | Pažymėjus įjungiamas COSB. ContestScope paskyra reikalinga tik asmeniniams vaizdams (MY RACE, Cockpit). |
+| **contest.run** (R4WW Live Score) | POST į `http://contest.run`, tas pats XML | Nebūtina. Be **utente** (naudotojo) ir **password** (slaptažodžio) siuntimas anoniminis, o varžybų metu šaukinys rodomas iš dalies paslėptas. Su registruotu naudotoju (nemokamai, turi sutapti su varžybų šaukiniu) rezultatas apsaugotas. Dokumentuotas adresas nešifruotas. |
+| **Altri server** (Kiti serveriai) | Po vieną eilutėje, tas pats XML (pvz., `https://hamscore.com/postxml/`), su bendrais **Utente** (Naudotojas) ir **Password** (Slaptažodis) | Priklauso nuo serverio. |
+
+Kai kurios varžybos skirtinguose serveriuose vadinasi skirtingai, ir YA-CONTEST jas pritaiko pats. Pavyzdžiui, ARI sekcijų varžybos tampa ARI-SEZIONI. IARU R1 VHF tampa VHF-REG-1 COSB ir REG1-50, REG1-145 arba REG1-432-UP contest.run, pagal kategorijos diapazoną.
+
+**Klaidos ir pakartotiniai bandymai.** Juosta rodo įspėjimą tik tada, kai pasikeičia rezultatas. Įspėjimai yra itališki: šaukinys ar slaptažodis nepriimtas, varžybos uždarytos ar neatpažintos, kategorija atmesta, serveris nepasiekiamas. Be tinklo arba kai serveris laikinai neveikia, siuntimas kartojamas po 1, 2, 4… minučių, bet niekada dažniau nei pasirinktas intervalas. Klaidos, kurios neišsisprendžia pačios, pvz., neteisingas slaptažodis ar uždarytos varžybos, kartojamos tik kitu intervalu. Svarbus tik paskutinis rezultatas: neišsiųsti tarpiniai atmetami. **Ultimo invio** (Paskutinis siuntimas) rodo rezultatą, o **Invia ora** (Siųsti dabar) siunčia iš karto su jau išsaugotais nustatymais.
+
+> ℹ Pastaba: Palyginti su ankstesnėmis versijomis, siuntimas perėjo prie contestonlinescore.com dokumentuoto formato: grynas XML su šaukiniu ir slaptažodžiu. Anksčiau buvo siunčiamas formos laukas be autentifikacijos. Jei buvote įjungę **Invia il punteggio** (Siųsti rezultatą), pasirinkimas lieka ir galioja visoms varžyboms. Pirmą kartą paleidus įspėjimas primena įvesti COSB šaukinį ir slaptažodį. Jei nebuvo įjungta, lieka išjungta.
+
+> ⚠ Dėmesio: Kai kurios nuostatos riboja, ką NON-ASSISTED stotis gali žiūrėti varžybų metu. Pavyzdžiui, ContestScope slepia diapazonų detales pagal deklaruotą kategoriją. Patikrinkite varžybų nuostatus.
 
 ### Atsarginė kopija
 
@@ -1055,7 +1114,7 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (sąrašas arba savas adresas), Indirizzo tuo n. 1 e n. 2 (Jūsų adresas Nr. 1 ir Nr. 2), Connetti all'avvio (Prisijungti paleidžiant) |
 | Altri programmi (Kitos programos) | Messaggi UDP come N1MM e Destinazione (UDP pranešimai kaip N1MM ir Paskirtis); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP prievadas), Indirizzo multicast (Multicast adresas) |
-| Punteggio online (Rezultatas internete) | Invia il punteggio (Siųsti rezultatą), Ogni (minuti) (Kas, minutės), Server (uno per riga) (Serveris, po vieną eilutėje) |
+| Punteggio online (Rezultatas internete) | Questo contest (Šios varžybos), Tutti i contest (Visos varžybos), Ogni (minuti) (Kas, minutės), contestonlinescore.com su Nominativo e Password COSB (COSB šaukinys ir slaptažodis), contestscope.com, contest.run su Utente e Password (Naudotojas ir slaptažodis), Altri server (Kiti serveriai) su Utente e Password, Ultimo invio (Paskutinis siuntimas) ir Invia ora (Siųsti dabar) |
 | Backup (Atsarginė kopija) | Cartella di copia (Kopijų aplankas) |
 | Club Log | Invia i QSO (Siųsti QSO), Anche nei contest (Ir varžybose), E-mail, Password (Slaptažodis), Nominativo del log (Žurnalo šaukinys), Chiave API (API raktas) |
 | QRZ.com | Cerca i nominativi (Ieškoti šaukinių), Utente (Naudotojas), Password (Slaptažodis), Invia i QSO al logbook (Siųsti QSO į logbook), Anche nei contest (Ir varžybose), Chiave API del logbook (Logbook API raktas) |
@@ -1073,7 +1132,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 |---|---|
 | File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
 | Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Pastaba vykstančiam QSO (Alt+N) |
-| Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos) |
+| Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
 | Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai; Enter: ESM ↔ CT/QARTest stilius; **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes); Atidaryti balso pranešimų aplanką (`voce`) |
 | Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Tikrinti programos atnaujinimus, Automatinė patikra taip/ne; diagnostikos failas; Apie ir padėkos |
 
@@ -1096,6 +1155,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Ctrl+Home / Ctrl+End | pirmas / paskutinis žurnalo QSO |
 | Alt+E | išeina iš programos |
 | Ctrl+A | parodo arba paslepia bandmap / klasterį |
+| Ctrl+O | veiklos valandos ir pertraukos (5 skyrius) |
 | Ctrl+B / Ctrl+Shift+B | pasuka sukimo įrenginį į stotį / sustabdo sukimo įrenginį |
 | Alt+F3 | spotas į klasterį apie lauke esantį šaukinį (arba paskutinio QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: savo šaukinys dabartiniame dažnyje (patikrinkite, ar nuostatai tai leidžia) |
@@ -1103,6 +1163,8 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+N | pastaba vykstančiam QSO (lieka žurnale) |
 | Ctrl+Shift+S | redaguoja pasirinktą arba paskutinį QSO (išsiųstas eilės numeris) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | parodo skydelį Punti (Taškai) (rate, suvestinė, zonos, daugikliai) |
+| Ctrl+R | langas «Andamento del rate» (Tempo eiga: QSO per valandą, geriausios 60/10 minučių, prognozė, tikslas) |
+| Ctrl+M | daugiklių pagal diapazoną ir režimą langas |
 | Alt+W | išvalo įvedimo eilutę |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atšaukia paskutinį žurnalo pakeitimą |
@@ -1247,7 +1309,7 @@ Reikia paskyros on4kst.org (šaukinys ir slaptažodis). Įrašykite juos modulio
 
 ### Sked
 
-Po naudotojų sąrašu yra skydelis **Sked**. Modulis skaito pranešimus tarp jūsų ir kitos stoties (tiesioginius arba viešus su jūsų šaukiniu) ir atpažįsta sked pasiūlymus su dažniu ir laiku, pavyzdžiui, «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Jis supranta sked žodžius (pasiūlymai, patvirtinimai, «ačiū už QSO», atsisakymai, «po 5 minučių», «dabar») anglų, italų, vokiečių, prancūzų, olandų / flamandų, lenkų, kroatų, serbų, slovėnų, rumunų, vengrų, ispanų, portugalų, čekų, slovakų, bulgarų ir graikų kalbomis (taip pat parašytus lotyniškomis raidėmis). Kiekvienam sked: UTC laikas, šaukinys, lokatorius (iš pranešimo arba naudotojų sąrašo), dažnis, diapazonas, režimas ir būsena.
+Po naudotojų sąrašu yra skydelis **Sked**. Modulis skaito pranešimus tarp jūsų ir kitos stoties (tiesioginius arba viešus su jūsų šaukiniu) ir atpažįsta sked pasiūlymus su dažniu ir laiku, pavyzdžiui, «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Jis supranta sked žodžius (pasiūlymai, patvirtinimai, «ačiū už QSO», atsisakymai, «po 5 minučių», «dabar») anglų, italų, vokiečių (taip pat šveicarų, austrų ir liuksemburgiečių), prancūzų (taip pat belgų), olandų / flamandų, danų, švedų, norvegų, islandų, suomių, estų, latvių, lietuvių, lenkų, čekų, slovakų, slovėnų, kroatų, serbų, bosnių, juodkalniečių, makedonų, bulgarų, rusų, ukrainiečių, baltarusių, rumunų, vengrų, albanų, graikų, turkų, ispanų, katalonų, galisų, baskų, portugalų, maltiečių, airių, valų, gruzinų ir armėnų kalbomis (taip pat parašytus lotyniškomis raidėmis ir be diakritikų). Kiekvienam sked: UTC laikas, šaukinys, lokatorius (iš pranešimo arba naudotojų sąrašo), dažnis, diapazonas, režimas ir būsena.
 
 | Būsena | Kada |
 |---|---|
@@ -1287,3 +1349,42 @@ Jei naudojate DL2ALF AirScout, įjunkite jo serverį AirScout parinktyse (UDP, p
 Be AirScout modulis taip pat gali patikrinti optinį matomumą virš reljefo, jūsų ir DX iki lėktuvo, naudodamas skaitmeninį modelį Copernicus (GLO-90, apie 90 m; GLO-30 pageidaujant). Plytelės atsisiunčiamos tik jei įjungiate **Scarica il terreno Copernicus** (Atsisiųsti Copernicus reljefą) ir tik palei trasą; jos lieka profilio aplanke `dem`. Modulio **Impostazioni…** (Nustatymai…) taip pat pasirenkate savo antenos aukštį ir k koeficientą (numatytai 4/3).
 
 > ℹ Pastaba: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF įrankiai: Tropo, Spindulyje, Keli diapazonai, MS / EME
+
+Apačioje, šalia kortelės **Aircraft scatter**, yra keturios pagalbinės kortelės varžyboms. Nustatymai yra modulio **Impostazioni…** (Nustatymai…) apačioje, dalyje «Strumenti VHF» (VHF įrankiai).
+
+**Tropo** — troposferinio sklidimo prognozė kitoms 72 valandoms, apskaičiuota IC8TEM **LIVETROPOVHF** varikliu (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org) tropo indekso žemėlapiai skaitomi spalva po spalvos ir imami mėginiai didžiuoju apskritimu nuo jūsų lokatoriaus link pagrindinių šalių (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Šiaurės Afrika…).
+
+- Lentelėje viena eilutė kiekvienai krypčiai (azimutas ir atstumas) ir vienas stulpelis kas 6 valandas; skaičius yra vidutinis indeksas trasoje, Hepburn legendos spalvomis. «Fino a» (Iki) – atstumas, iki kurio vidurkis išlieka 3 ar didesnis.
+- Rožė kairėje rodo tas pačias kryptis valandą, pasirinktą **Ora** (Valanda): spalvotas spindulys siekia tiek, kiek kanalas lieka atviras.
+- Viršuje geriausias tikėtinas atsivėrimas, su azimutu, į kurį pasukti anteną, ir diapazonais, kuriuos verta išbandyti (indeksas 2–4: 144; 4–6: dar 432; 6–8: dar 1296; nuo 8: kanalas (duct), dar ir mikrobangos), apribotais varžybų diapazonais.
+- Spustelėkite eilutę (arba spindulį): išsami informacija ir **Gira il rotore** (Pasukti rotorių) ta kryptimi.
+- Žemėlapiai atsisiunčiami taip, kaip daro LIVETROPOVHF (tie patys puslapiai, tie patys failai, kas 6 valandas), ir saugomi profilio aplanke `tropo`: vėl atidarius modulį per 6 valandas, jie iš naujo nesiunčiami. Jei nurodote įdiegto **LIVETROPOVHF** aplanką ir ten yra naujų žemėlapių (aplankas `Dati`), modulis naudoja juos nieko nesiųsdamas; **Apri LIVETROPOVHF** (Atidaryti LIVETROPOVHF) paleidžia programą su visu žemėlapiu ir realaus laiko spotais.
+
+> ℹ Pastaba: Indeksas yra modelio prognozė: visada patvirtinkite švyturiais ir klasterio spotais.
+
+**Spindulyje** — kas dabar yra antenos spindulio lape. Azimutas gaunamas iš YA-CONTEST rotoriaus (su **Segui il rotore** (Sekti rotorių)); be rotoriaus jį pasirenkate rankiniu būdu. Spindulio plotis kiekvienam diapazonui nustatomas **Impostazioni…** (Nustatymai…) (numatytasis 30° 144, 20° 432, 12° 1296).
+
+- Šaltiniai: ON4KST pokalbių naudotojai (paryškinti), klasterio spotai nuo 50 MHz ir aukščiau su lokatoriumi (iš komentaro arba iš duomenų bazių), lokatorių duomenų bazės (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, iš tų pačių aplankų kaip YA-CONTEST).
+- Pilka spalva tie, su kuriais jau dirbote dabartiniame diapazone, oranžine su ★ nauji kvadratai; apačioje naujų kvadratų ta kryptimi sąrašas. Rikiuojama pagal taškus (pirma nauji) arba pagal atstumą.
+- Spustelėjus eilutę šaukinys ir lokatorius įrašomi į YA-CONTEST lauką.
+
+**Keli diapazonai** — po kiekvieno QSO parodomi aukštesni varžybų diapazonai su ta stotimi: jau padaryti ar dar ne, kur ji aktyvi (ON4KST pokalbiai dabar, EME/GHz duomenų bazė, ankstesnių varžybų žurnalai žurnalų aplanke) ir taškai (IARU km). Spustelėkite diapazoną, kad paruoštumėte pranešimą (numatytasis «QSY 432.200?», keičiamas). **Invia in chat e crea gli sked** (Siųsti į pokalbį ir sukurti sked) išsiunčia jį privačiai ON4KST pokalbiuose ir į Sked sąrašą įtraukia po įrašą kiekvienam dar nepadarytam diapazonui (pirmas po 3 minučių, paskui kas 3); **Solo sked** (Tik sked) į pokalbius nerašo.
+
+**MS / EME** — įrašykite korespondento lokatorių (arba pasirinkite stotį pokalbiuose).
+
+- Kairėje artimiausi pagrindinių meteorų srautų maksimumai (Kvadrantidai, Lyridai, Eta Akvaridai, dieniniai Arietidai ir Zeta Perseidai, Pietiniai Delta Akvaridai, Perseidai, Drakonidai, Orionidai, Leonidai, Geminidai, Ursidai), su data, kasmet apskaičiuojama pagal Saulės ilgumą, ir ZHR iš IMO (International Meteor Organization) kalendoriaus. Spustelėkite srautą, kad jį pasirinktumėte.
+- Viduryje, valanda po valandos, radianto padėtis, matoma iš ryšio trasos vidurio taško, ir našumo įvertis (geltonai geriausios valandos): radiantas turi būti virš horizonto, geriausia vidutiniame aukštyje ir šone trasos atžvilgiu. Šonas rodo, į kurią pusę keliais laipsniais pasukti anteną.
+- Dešinėje Mėnulis (azimutas ir aukštis nuo jūsų ir nuo korespondento) ir kitų 48 valandų EME langai, t. y. kada Mėnulis yra virš mažiausio aukščio (numatytasis 5°) iš abiejų stočių. Mėnulio padėtis gaunama iš LIVETROPOVHF (tikslumas apie 0,3°).
+
+### Panadapteris VHF modulyje
+
+Kortelė **Panadapter** (apačioje, šalia **Aircraft scatter**) rodo tą patį panadapterį kaip YA-CONTEST — spektrą, krioklį, priartinimą, fiksuotą skalę, spalvas, klasterio, ON4KST pokalbių (violetine) ir skimmerio žymes — tik antrame ekrane, kartu su pokalbiais. **Stacca in una finestra** (Atskirti į langą) perkelia jį į atskirą langą; uždarius jį, panadapteris grįžta į kortelę.
+
+- **SDR vienu metu naudoja tik viena programa.** **Apri il panadapter** (Atidaryti panadapterį) paprašo SDR iš YA-CONTEST: ten panadapteris (ir CW priėmimas iš SDR) užsidaro, o SDR atsidaro modulyje. Jei vėl atidarote panadapterį YA-CONTEST, modulis uždaro savąjį ir SDR grįžta į pagrindinę programą; uždarius modulį SDR atsilaisvina. Kad SDR visada liktų pagrindinėje programoje, nuimkite žymę nuo **Panadapter nel modulo VHF** (Panadapteris VHF modulyje) per **Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris): modulis gauna atsisakymą su priežastimi.
+- **Šaltinis ir nustatymai** (SDRplay arba IC-7610, stiprinimai, transverteris, IC-7610 poslinkis ir inversija, skimmerio kanalai ir slenkstis) lieka YA-CONTEST: modulis juos gauna su ryšiu. Modulyje pasirenkama tik krioklio sparta, vidurkinimas, spalvos, skalė, spotai ir skimmeris.
+- **Spustelėjimus vykdo YA-CONTEST**: spustelėjimas = QSY, dešinysis mygtukas = split (TX ties spustelėtu dažniu; dešinysis mygtukas ant raudonos linijos = split išjungtas), spustelėjimas ant žymės = QSY ir šaukinys lauke kaip band map. Galioja tos pačios taisyklės kaip pagrindinėje programoje: jokio siuntimo švyturių segmentuose, jokių komandų siuntimo metu.
+- **CW skimmeris**: veikia modulyje su I/Q, kurį gauna modulis; šaukiniai patenka į YA-CONTEST band map (SKM, švyturiai gintarine spalva) ir grįžta į panadapterį kaip žymės.
+
+**IC-7610 virš 50 MHz.** IC-7610 priima iki 60 MHz (HF ir 6 m). Nuo 4 m ir aukščiau (70, 144, 432 MHz…) reikia radijo stoties transverterio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Transverteris › Radijo stotyje)): tada skalė rodo tikrąjį dažnį (TD + generatorius), o spustelėjimai grąžinami į TD. Jei transverterio nėra arba jo generatorius neperkelia diapazono į radijo stoties aprėptį, vietoje skalės pasirodo įspėjimas «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 virš 50 MHz: reikia transverterio diapazonui …) su mygtuku **Apri le impostazioni…** (Atidaryti nustatymus…) (atidaro Transverter kortelę YA-CONTEST); skimmeris sustoja, kol skalė nėra tikra. Ta pati taisyklė galioja YA-CONTEST panadapteryje.

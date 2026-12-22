@@ -195,7 +195,7 @@ Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar t
 
 **Per bagian jendela.** Di bawah kotak umum ada tabel dengan satu baris untuk setiap bagian jendela: Log, Bandmap dan cluster, Check partial, Teks diterima (RTTY/CW), Poin, QTC, Peta, dan Baris input (callsign, kolom exchange, dan baris informasi di bawahnya; tombol F1–F12 tidak). Untuk masing-masing pilih **huruf** («come il resto» (seperti yang lain) = yang umum) dan **ukuran** dalam poin, mengacu pada teks utama bagian itu (misalnya callsign partial check atau kolom callsign); «auto» = ukuran bawaan, ditulis dalam kurung. Sisa bagian (judul, header, kolom) membesar atau mengecil secara proporsional, termasuk callsign yang digambar di bandmap dan tulisan di peta. Pratinjau menampilkan pilihan; **Ripristina** (Pulihkan) mengembalikan satu baris ke «come il resto / auto», **Ripristina tutte le sezioni** (Pulihkan semua bagian) mengembalikan semuanya. Pilihan berlaku langsung setelah OK, tanpa memulai ulang, dan ditambahkan ke Ukuran umum (%).
 
-**Tema** (menu Visualizza › Tema (Tampilan › Tema)) memilih salah satu dari enam tema NBMODES-IC8TEM: **Chiaro** (Terang), **Notte** (Malam), **Nero** (Hitam), **Pastello azzurro** (Biru pastel), **Malva** (Ungu muda) dan **Scia meteorica** (Jejak meteor) (Notte, Nero, dan Scia meteorica adalah tema gelap). Titik menandai tema yang dipakai; pergantian langsung berlaku, tanpa memulai ulang, juga untuk band map, peta, dan jendela dialog, dan tetap tersimpan. Tema bawaan adalah Notte; yang dulu memakai tema gelap lama mendapat Notte, yang memakai tema terang mendapat Chiaro.
+**Tema** (menu Visualizza › Tema (Tampilan › Tema)) memilih salah satu dari enam tema NBMODES-IC8TEM: **Chiaro** (Terang), **Notte** (Malam), **Nero** (Hitam), **Pastello azzurro** (Biru pastel), **Malva** (Ungu muda) dan **Scia meteorica** (Jejak meteor) (Notte, Nero, dan Scia meteorica adalah tema gelap), atau, setelah garis pemisah, salah satu dari tiga tema milik YA-CONTEST sendiri, semuanya gelap dan dirancang untuk sesi panjang: **Arancione** (Oranye: latar cokelat hangat, kontrol berwarna oranye, peringatan kuning keemasan), **Verde** (Hijau: konsol hijau tua, multiplier seri kedua hijau limau) dan **Rosso** (Merah: latar hampir hitam dengan aksen merah, sedikit cahaya biru: cocok untuk malam hari). Pada ketiga tema ini warna status tetap mudah dibedakan: callsign baru biru muda (pada Rosso emas pucat), multiplier baru merah, duplikat abu-abu dicoret. Titik menandai tema yang dipakai; pergantian langsung berlaku, tanpa memulai ulang, juga untuk band map, peta, dan jendela dialog, dan tetap tersimpan. Tema bawaan adalah Notte; yang dulu memakai tema gelap lama mendapat Notte, yang memakai tema terang mendapat Chiaro.
 
 ### Panel-panel
 
@@ -204,6 +204,16 @@ Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar t
 **Partial check.** Empat kelompok: callsign dari MASTER.SCP/Master.dta yang mengandung apa yang Anda ketik (yang persis sama diberi warna), **N+1** (callsign yang berbeda satu karakter, diurutkan menurut kesalahan khas mode tersebut), **Nel log** (Di log: QSO terakhir dengan callsign serupa; yang di band saat ini berwarna abu-abu), **Call history / locatore** (Call history / lokator). Klik pada callsign: masuk ke kolom callsign.
 
 **Multiplier per band dan per mode** (**Visualizza › Moltiplicatori per banda e per modo…** (Tampilan › Multiplier per band dan per mode…) atau **Ctrl+M**): jendela dengan satu tabel untuk setiap jenis multiplier (negara, zona, IOTA, provinsi…); untuk setiap nilai yang dikerjakan ada tanda centang di kolom band dan mode (CW, SSB, DIG) tempat Anda sudah mengerjakannya, dan total di bagian bawah. Jendela ini diperbarui sendiri pada setiap QSO; kotak **Cerca** (Cari) memfilter (mis. DL, 14, EU-031). Di bawah setiap tabel ada ringkasan: berapa yang sudah dikerjakan dari berapa yang mungkin dan daftar yang belum, bila himpunannya diketahui (provinsi, negara bagian AS, seksi, dan daftar lain dari kontes; zona CQ 1–40 dan ITU 1–90); pada IOTA, bila daftar resmi sudah dimuat, jumlah per benua (EU, AF, AS, NA, OC, SA, AN). Di peta, pilihan **Isole IOTA** (Pulau IOTA) menampilkan grup yang sudah dikerjakan dengan warna oranye di atas semua grup dalam daftar.
+
+**Perkembangan rate** (**Visualizza › Andamento del rate…** (Tampilan › Perkembangan rate…) atau **Ctrl+R**): jendela yang memperbarui dirinya sendiri setelah setiap QSO (dan setiap 30 detik, karena rate beberapa menit terakhir berubah walau tanpa QSO baru). Duplikat tidak dihitung.
+
+- Di atas, rate dalam QSO/jam: **ultimi 10 QSO** (10 QSO terakhir) dan **ultimi 100 QSO** (100 QSO terakhir) (seperti di bilah status: jumlah QSO dibagi waktu dari yang tertua sampai sekarang), **ultimi 60 minuti** (60 menit terakhir), **ultimi 10 minuti** (10 menit terakhir), serta **migliori 60 minuti** (60 menit terbaik) dan **migliori 10 minuti** (10 menit terbaik) selama kontes beserta jam berakhirnya.
+- Grafik atas: QSO setiap jam UTC, dibagi per **banda** (band), per **modo** (mode) atau menjadi **run / S&P** (pilihan **Barre** (Batang)). Warna tetap yang juga dapat dibedakan oleh orang yang kurang jelas melihat warna; lebih dari delapan band atau mode, yang terakhir masuk ke «altre» (lainnya). Saat mouse diarahkan ke suatu jam muncul rinciannya: QSO, poin, multiplier baru, pembagian per band/mode, run dan S&P, nilai kumulatif dan, bila ada, log sebelumnya pada jam yang sama.
+- Grafik bawah, dengan sumbu waktu yang sama: **QSO**, **punti dei QSO** (poin QSO) atau **punteggio** (skor) kumulatif (pilihan **Cumulato** (Kumulatif)). Garis titik-titik berlanjut sampai akhir kontes dengan rate 60 menit terakhir.
+- **Confronta con** (Bandingkan dengan): log dari kontes yang sama (biasanya tahun lalu) dari folder log, atau **Altro file…** (File lain…); tampil putus-putus, diselaraskan per jam sejak awal, dengan QSO atau poin kumulatif. **Togli** (Hapus) menyembunyikannya.
+- Tabel **Per banda** (Per band) dan **Per modo** (Per mode): QSO, poin, multiplier baru, porsi dari total dan QSO jam terakhir.
+- **Proiezione a fine contest** (Proyeksi akhir kontes): mulai (jam bulat QSO pertama) dan selesai (dari durasi dalam peraturan, jika definisinya menyebutkan), rate rata-rata dan saat ini, berapa QSO di akhir lomba dengan rate saat ini dan rate rata-rata, serta perkiraan skor dengan multiplier saat ini (kenyataannya masih bertambah: ini perkiraan yang hati-hati).
+- **Obiettivo** (Target): tulis jumlah QSO atau poin; jendela menyebutkan berapa yang masih kurang dan rate yang diperlukan sampai akhir, dibandingkan dengan rate saat ini. Target tetap tersimpan.
 
 **Skor.** Tabel per band dengan QSO, poin, dan satu kolom untuk tiap jenis multiplier, lalu total, skor, rumus, (dari 50 MHz ke atas) kolom **Media pt** (Rata-rata poin) (poin per QSO, dengan perhitungan peraturan) dan **Media km** (Rata-rata km) (rata-rata jarak sebenarnya, tanpa multiplier atau poin bonus), dupe, rate dari 10 dan 100 QSO terakhir, serta durasi.
 
@@ -370,6 +380,24 @@ Jendela **Modifica QSO** (Edit QSO):
 | Scambio inviato (Exchange dikirim) | seperti yang muncul di Cabrillo (mis. 599 015) |
 
 Yang diedit adalah salinan: QSO di log baru berubah setelah OK. Undo berlaku untuk input, edit, dan penghapusan yang dilakukan sejak log dibuka.
+
+### Jam aktivitas dan jeda (Ctrl+O)
+
+Banyak peraturan membatasi jam aktivitas operator tunggal: CQ WPX 36 jam dari 48, WAE 36 dari 48, ARRL 10 m 36 dari 48, Sweepstakes 24 dari 30 (semua stasiun), ARRL RTTY Roundup 24 dari 30 dengan paling banyak dua jeda, NAQP 10 dari 12, IOTA 12 dari 24 pada kategori 12 jam, CQ WW dan WPX «Classic» 24 dari 48, VHF «6 jam» dalam paling banyak dua periode. CQ WW, ARRL DX, dan IARU HF tidak punya batas. **Visualizza › Ore di attività e pause** (Tampilan › Jam aktivitas dan jeda) (Ctrl+O) menampilkan, untuk kategori yang dipilih di *Dati e categoria di questo contest* (Data dan kategori kontes ini):
+
+- aturan: jam maksimum, jeda minimum, jumlah maksimum jeda atau periode, aturan 10 menit dan pergantian band per jam pada multi, dengan sumber dari peraturan (batas yang belum dipastikan ditandai sementara);
+- dalam huruf besar, jam yang terpakai, yang tersisa (hijau, oranye di bawah 30 menit, merah bila sudah habis), jeda yang sedang berjalan dan berapa jeda lagi yang harus Anda ambil untuk sampai ke akhir;
+- garis waktu kontes: aktivitas biru, jeda sah hijau, celah terlalu pendek (yang dihitung sebagai aktivitas) oranye, jeda yang dinyatakan di atas bilah, «sekarang» merah;
+- daftar rentang tanpa QSO, mana yang berlaku sebagai jeda dan mana yang tidak;
+- saran: pukul berapa jam habis jika Anda beroperasi tanpa berhenti, berapa jeda yang tersisa, jam-jam dalam sehari dengan QSO paling sedikit sejauh ini (terbaik untuk berhenti).
+
+**Cara menghitungnya.** Seperti yang dilakukan log checker, setiap menit dengan setidaknya satu QSO (atau satu QTC pada WAE) adalah aktivitas; rangkaian menit tanpa QSO hanya menjadi jeda sah bila mencapai durasi minimum, jika tidak dihitung sebagai aktivitas. Jadi di antara dua QSO sisakan satu menit lebih dari minimum: untuk jeda 60 menit, setelah QSO pukul 12:00 berikutnya pukul 13:01 atau sesudahnya (12:00 → 13:00 hanya menyisakan 59 menit bebas). Waktu sebelum QSO pertama dan setelah yang terakhir adalah jeda; pada Stew Perry menit-menit itu pun dihitung sebagai aktivitas jika celahnya kurang dari 30 menit. Pada ARRL RTTY Roundup hanya dua jeda terpanjang yang berlaku. Jika Anda melewati batas, program menyebutkan mulai pukul berapa dan berapa QSO yang berisiko tidak dihitung (banyak peraturan hanya menghitung jam-jam pertama).
+
+**Jeda yang dinyatakan.** «Inizio pausa» (Mulai jeda) dan «Fine pausa» (Selesai jeda) menandai jeda yang sedang Anda ambil; «Aggiungi pausa…» (Tambah jeda…) mencatatnya secara manual (`gg/mm hh:mm - gg/mm hh:mm`, atau hanya `hh:mm - hh:mm`, dengan catatan setelah titik koma). Program memberi tahu apakah jeda itu sah, terlalu pendek, atau ada QSO di dalamnya. Yang selalu dihitung adalah menit tanpa QSO di log: menyatakan jeda berguna untuk memantaunya. Awal kontes diambil dari peraturan dan QSO pertama; dengan «Cambia inizio…» (Ubah awal…) Anda memilihnya sendiri.
+
+Saat tersisa 30 dan 10 menit aktivitas, dan saat habis, muncul peringatan di bilah bawah (dapat dimatikan di jendela yang sama).
+
+**Jam.** Saat dimulai, program menanyakan waktu ke server NTP (pool.ntp.org, lalu time.google.com) dan memperingatkan jika jam PC meleset lebih dari 2 detik, beserta selisihnya: perbaiki di Windows sebelum kontes, karena waktu QSO berasal dari PC. Waktu PC tidak diubah. Pemeriksaan ini dimatikan, atau diulang segera, di jendela jam aktivitas; jika tidak ada jaringan atau port UDP 123 tertutup, tidak terjadi apa-apa.
 
 ## 6. Makro F1–F12
 
@@ -918,7 +946,38 @@ Semuanya di **Impostazioni › Rete…** (Pengaturan › Jaringan…); dengan OK
 
 ### Skor online
 
-**Invia il punteggio** (Kirim skor) mengirim skor setiap n menit (bawaan 5, dari 2 sampai 60) ke server yang ditulis, satu per baris (bawaan contestonlinescore.com). Diperlukan callsign dan kategori.
+Skor online menerbitkan skor yang Anda nyatakan di papan skor waktu nyata selama kontes berlangsung. **Bawaannya mati**: YA-CONTEST tidak mengirim apa pun sampai Anda menyalakannya.
+
+**Cara menyalakan.** Dengan dua cara, sesuai pilihan:
+
+- untuk satu kontes saja: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Pengaturan › Data dan kategori kontes ini… › Kirim skor), atau **Impostazioni › Rete… › Questo contest** (Pengaturan › Jaringan… › Kontes ini);
+- untuk semua kontes: **Impostazioni › Rete… › Tutti i contest** (Pengaturan › Jaringan… › Semua kontes).
+
+Kontes baru selalu dimulai dalam keadaan mati, kecuali Anda telah memilih **Tutti i contest** (Semua kontes).
+
+**Apa yang dikirim dan ke mana.** Setiap **n menit** (bawaan 5, dari 2 sampai 60) dikirim pesan XML `<dynamicresults>`, format yang sama dengan N1MM, Win-Test, DXLog, dan QARTest. Isinya:
+
+- callsign, operator (hanya callsign-nya) dan klub;
+- kategori kontes: operator, bantuan (ASSISTED atau NON-ASSISTED), band, daya, mode, pemancar, stasiun, waktu dan overlay;
+- zona CQ dan ITU, seksi atau provinsi, prefiks DXCC dan lokator;
+- untuk setiap band QSO, poin dan multiplier; lalu total dan skor.
+
+Log tidak dikirim: tidak ada callsign yang dihubungi, tidak ada e-mail, tidak ada alamat. Pilih servernya:
+
+| Server | Cara pengiriman | Akun |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST ke `https://contestonlinescore.com/post/`, XML dalam UTF-8, autentikasi HTTP Basic | Profil gratis di contestonlinescore.com/profile: **Nominativo COSB** (Callsign COSB) dan **Password COSB** (Kata sandi COSB). Callsign utama juga mengautentikasi callsign lain di profil. |
+| **contestscope.com** (ContestScope) | Tidak ada pengiriman terpisah: ContestScope menampilkan skor yang masuk ke COSB | Mencentangnya menyalakan COSB. Akun ContestScope hanya diperlukan untuk tampilan pribadi (MY RACE, Cockpit). |
+| **contest.run** (Live Score dari R4WW) | POST ke `http://contest.run`, XML yang sama | Opsional. Tanpa **utente** (pengguna) dan **password** (kata sandi) pengiriman bersifat anonim dan selama lomba callsign tampil sebagian tersembunyi. Dengan pengguna terdaftar (gratis, harus sama dengan callsign kontes) skor terlindungi. Alamat yang didokumentasikan tidak terenkripsi. |
+| **Altri server** (Server lain) | Satu per baris, XML yang sama (mis. `https://hamscore.com/postxml/`), dengan **Utente** (Pengguna) dan **Password** (Kata sandi) bersama | Tergantung servernya. |
+
+Beberapa kontes memiliki nama berbeda dari satu server ke server lain, dan YA-CONTEST menyesuaikannya sendiri. Misalnya Kontes Seksi ARI menjadi ARI-SEZIONI. IARU R1 VHF menjadi VHF-REG-1 di COSB dan REG1-50, REG1-145, atau REG1-432-UP di contest.run, sesuai band kategorinya.
+
+**Kesalahan dan percobaan ulang.** Bilah hanya menampilkan peringatan saat hasilnya berubah. Peringatannya dalam bahasa Italia: callsign atau kata sandi tidak diterima, kontes ditutup atau tidak dikenali, kategori ditolak, server tidak dapat dijangkau. Tanpa jaringan, atau bila server sedang tidak berfungsi, pengiriman dicoba lagi setelah 1, 2, 4… menit, tidak pernah lebih sering dari interval yang dipilih. Kesalahan yang tidak hilang sendiri, seperti kata sandi salah atau kontes yang ditutup, baru dicoba lagi pada interval berikutnya. Hanya skor terakhir yang berlaku: skor antara yang tidak terkirim dibuang. **Ultimo invio** (Pengiriman terakhir) menampilkan hasilnya dan **Invia ora** (Kirim sekarang) langsung mengirim, dengan pengaturan yang sudah disimpan.
+
+> ℹ Catatan: Dibandingkan versi sebelumnya, pengiriman beralih ke format yang didokumentasikan contestonlinescore.com: XML mentah dengan callsign dan kata sandi. Dulu yang dikirim adalah field formulir tanpa autentikasi. Jika Anda dulu menyalakan **Invia il punteggio** (Kirim skor), pilihan itu tetap dan berlaku untuk semua kontes. Pada awal pertama sebuah peringatan mengingatkan untuk mengisi callsign dan kata sandi COSB. Jika dulu mati, tetap mati.
+
+> ⚠ Perhatian: Beberapa peraturan membatasi apa yang boleh dilihat stasiun NON-ASSISTED selama lomba. ContestScope, misalnya, menyembunyikan rincian band sesuai kategori yang dinyatakan. Periksa peraturan kontesnya.
 
 ### Cadangan
 
@@ -1055,7 +1114,7 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (daftar atau alamat Anda), Indirizzo tuo n. 1 e n. 2 (Alamat Anda no. 1 dan no. 2), Connetti all'avvio (Sambungkan saat mulai) |
 | Altri programmi (Program lain) | Messaggi UDP come N1MM (Pesan UDP seperti N1MM) dan Destinazione (Tujuan); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Alamat multicast) |
-| Punteggio online (Skor online) | Invia il punteggio (Kirim skor), Ogni (minuti) (Setiap (menit)), Server (uno per riga) (Server (satu per baris)) |
+| Punteggio online (Skor online) | Questo contest (Kontes ini), Tutti i contest (Semua kontes), Ogni (minuti) (Setiap (menit)), contestonlinescore.com dengan Nominativo e Password COSB (Callsign dan Kata sandi COSB), contestscope.com, contest.run dengan Utente e Password (Pengguna dan Kata sandi), Altri server (Server lain) dengan Utente e Password, Ultimo invio (Pengiriman terakhir) dan Invia ora (Kirim sekarang) |
 | Backup (Cadangan) | Cartella di copia (Folder salinan) |
 | Club Log | Invia i QSO (Kirim QSO), Anche nei contest (Juga di kontes), E-mail, Password, Nominativo del log (Callsign log), Chiave API (Kunci API) |
 | QRZ.com | Cerca i nominativi (Cari callsign), Utente (Pengguna), Password, Invia i QSO al logbook (Kirim QSO ke logbook), Anche nei contest (Juga di kontes), Chiave API del logbook (Kunci API logbook) |
@@ -1073,7 +1132,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 |---|---|
 | File | Kontes baru, Buka log, Buka folder log; **Esporta** (Ekspor: Cabrillo, ADIF, EDI, CSV, label QSL, ringkasan skor); **Importa** (Impor: log Cabrillo atau ADIF, definisi N1MM, makro N1MM); Kirim seluruh log ke Club Log; Siapkan log EDI untuk dikirim; Pemeriksaan peraturan; Keluar (Alt+E) |
 | Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
-| Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES) |
+| Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Jam aktivitas dan jeda (Ctrl+O); Perkembangan rate (Ctrl+R); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES ditambah Arancione, Verde, dan Rosso) |
 | Impostazioni (Pengaturan) | Stasiun; Data dan kategori kontes ini; Radio, keyer, dan audio; Jaringan; Makro dan pesan suara; Enter: ESM ↔ gaya CT/QARTest; **Banche dati** (Basis data: unduh cty.dat dan MASTER.SCP, buka folder `dati`, daftar IOTA: halaman unduhan dan folder, muat ulang basis data); Buka folder pesan suara (`voce`) |
 | Aiuto (Bantuan) | Panduan penggunaan (Shift+F1), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Periksa pembaruan program, Pemeriksaan otomatis ya/tidak; file diagnostik; Tentang dan kredit |
 
@@ -1096,6 +1155,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Ctrl+Home / Ctrl+End | QSO pertama / terakhir di log |
 | Alt+E | keluar dari program |
 | Ctrl+A | menampilkan atau menyembunyikan bandmap / cluster |
+| Ctrl+O | jam aktivitas dan jeda (bab 5) |
 | Ctrl+B / Ctrl+Shift+B | memutar rotator ke arah stasiun / menghentikan rotator |
 | Alt+F3 | spot ke cluster untuk callsign di kolom (atau QSO terakhir) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: callsign sendiri di frekuensi saat ini (periksa apakah peraturan mengizinkannya) |
@@ -1103,6 +1163,8 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Alt+N | catatan untuk QSO yang sedang berlangsung (tetap di log) |
 | Ctrl+Shift+S | mengedit QSO yang dipilih atau yang terakhir (nomor urut terkirim) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | menampilkan panel Punti (Poin) (rate, ringkasan, zona, multiplier) |
+| Ctrl+R | jendela «Andamento del rate» (Perkembangan rate: QSO per jam, 60/10 menit terbaik, proyeksi, target) |
+| Ctrl+M | jendela multiplier per band dan per mode |
 | Alt+W | mengosongkan baris input |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | membatalkan perubahan terakhir pada log |
@@ -1247,7 +1309,7 @@ Diperlukan akun di on4kst.org (callsign dan kata sandi). Tuliskan di **Impostazi
 
 ### Sked
 
-Di bawah daftar pengguna ada panel **Sked**. Modul membaca pesan antara Anda dan stasiun lain (langsung, atau publik yang memuat callsign Anda) dan mengenali usulan sked dengan frekuensi dan waktu, misalnya «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Ia memahami kata-kata sked (usulan, konfirmasi, «terima kasih atas QSO-nya», pembatalan, «5 menit lagi», «sekarang») dalam bahasa Inggris, Italia, Jerman, Prancis, Belanda/Flam, Polandia, Kroasia, Serbia, Slovenia, Rumania, Hongaria, Spanyol, Portugis, Ceko, Slowakia, Bulgaria, dan Yunani (juga yang ditulis dengan huruf Latin). Untuk setiap sked: waktu UTC, callsign, lokator (dari pesan atau dari daftar pengguna), frekuensi, band, mode, dan status.
+Di bawah daftar pengguna ada panel **Sked**. Modul membaca pesan antara Anda dan stasiun lain (langsung, atau publik yang memuat callsign Anda) dan mengenali usulan sked dengan frekuensi dan waktu, misalnya «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Ia memahami kata-kata sked (usulan, konfirmasi, «terima kasih atas QSO-nya», pembatalan, «5 menit lagi», «sekarang») dalam bahasa Inggris, Italia, Jerman (juga Swiss, Austria, dan Luksemburg), Prancis (juga Belgia), Belanda/Flam, Denmark, Swedia, Norwegia, Islandia, Finlandia, Estonia, Latvia, Lituania, Polandia, Ceko, Slowakia, Slovenia, Kroasia, Serbia, Bosnia, Montenegro, Makedonia, Bulgaria, Rusia, Ukraina, Belarus, Rumania, Hongaria, Albania, Yunani, Turki, Spanyol, Katalan, Galisia, Basque, Portugis, Malta, Irlandia, Wales, Georgia, dan Armenia (juga yang ditulis dengan huruf Latin dan tanpa aksen). Untuk setiap sked: waktu UTC, callsign, lokator (dari pesan atau dari daftar pengguna), frekuensi, band, mode, dan status.
 
 | Status | Kapan |
 |---|---|
@@ -1287,3 +1349,42 @@ Jika Anda memakai AirScout karya DL2ALF, aktifkan servernya di opsi AirScout (UD
 Tanpa AirScout modul juga dapat memeriksa garis pandang di atas medan, milik Anda dan milik DX ke pesawat, dengan model digital Copernicus (GLO-90, sekitar 90 m; GLO-30 atas permintaan). Petak hanya diunduh jika Anda mengaktifkan **Scarica il terreno Copernicus** (Unduh medan Copernicus) dan hanya di sepanjang jalur; petak disimpan di folder `dem` profil. Di **Impostazioni…** (Pengaturan…) Anda juga memilih tinggi antena dan faktor k (bawaan 4/3).
 
 > ℹ Catatan: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### Alat VHF: Tropo, Dalam berkas, Multiband, MS / EME
+
+Di bawah, di samping tab **Aircraft scatter**, ada empat tab bantuan untuk kontes. Pengaturannya ada di bagian bawah **Impostazioni…** (Pengaturan…) modul, pada bagian «Strumenti VHF» (Alat VHF).
+
+**Tropo** — prakiraan propagasi troposfer untuk 72 jam ke depan, dihitung dengan mesin **LIVETROPOVHF** karya IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): peta indeks tropo dari William Hepburn (dxinfocentre.com) dan F5LEN (tropo.f5len.org) dibaca warna demi warna dan disampel sepanjang lingkaran besar dari lokator Anda ke negara-negara utama (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Afrika Utara…).
+
+- Tabel memiliki satu baris per arah (azimut dan jarak) dan satu kolom setiap 6 jam; angkanya adalah indeks rata-rata di sepanjang lintasan, dengan warna legenda Hepburn. «Fino a» (Sampai) adalah jarak sejauh rata-ratanya tetap 3 atau lebih.
+- Mawar di kiri menampilkan arah yang sama pada jam yang dipilih di **Ora** (Jam): jari-jari berwarna mencapai sejauh saluran tetap terbuka.
+- Di atas, pembukaan terbaik yang diperkirakan, dengan azimut tujuan antena dan band yang patut dicoba (indeks 2–4: 144; 4–6: juga 432; 6–8: juga 1296; mulai 8: duct, juga gelombang mikro), dibatasi pada band kontes.
+- Klik pada sebuah baris (atau jari-jari): rincian dan **Gira il rotore** (Putar rotor) ke arah itu.
+- Peta diunduh seperti yang dilakukan LIVETROPOVHF (halaman yang sama, file yang sama, setiap 6 jam) dan disimpan di folder `tropo` profil: jika modul dibuka lagi dalam 6 jam, peta tidak diunduh ulang. Jika Anda menunjuk folder **LIVETROPOVHF** yang terpasang dan di sana ada peta terbaru (folder `Dati`), modul memakainya tanpa mengunduh apa pun; **Apri LIVETROPOVHF** (Buka LIVETROPOVHF) menjalankan program untuk peta lengkap dan spot waktu nyata.
+
+> ℹ Catatan: Indeks ini adalah prakiraan model: selalu pastikan dengan beacon dan spot dari cluster.
+
+**Dalam berkas** — siapa yang saat ini berada di dalam lobus antena. Azimut berasal dari rotor YA-CONTEST (dengan **Segui il rotore** (Ikuti rotor)); tanpa rotor Anda memilihnya secara manual. Lebar berkas per band diatur di **Impostazioni…** (Pengaturan…) (bawaan 30° di 144, 20° di 432, 12° di 1296).
+
+- Sumber: pengguna chat ON4KST (tebal), spot cluster mulai 50 MHz ke atas dengan lokator (dari komentar atau dari basis data), basis data lokator (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, dari folder yang sama dengan YA-CONTEST).
+- Abu-abu untuk yang sudah Anda hubungi di band saat ini, oranye dengan ★ untuk kotak baru; di bawah daftar kotak baru di arah itu. Urutan menurut poin (yang baru dulu) atau menurut jarak.
+- Klik pada sebuah baris memasukkan callsign dan lokator ke kolom YA-CONTEST.
+
+**Multiband** — setelah setiap QSO muncul band-band kontes yang lebih tinggi dengan stasiun itu: sudah dikerjakan atau belum, di mana stasiun itu tercatat aktif (chat ON4KST sekarang, basis data EME/GHz, log kontes sebelumnya di folder log) dan poinnya (km IARU). Klik sebuah band untuk menyiapkan pesan (bawaan «QSY 432.200?», dapat diubah). **Invia in chat e crea gli sked** (Kirim di chat dan buat sked) mengirimkannya secara pribadi di chat ON4KST dan menambahkan ke daftar Sked satu entri untuk setiap band yang belum (yang pertama 3 menit lagi, lalu setiap 3 menit); **Solo sked** (Hanya sked) tidak menulis di chat.
+
+**MS / EME** — tulis lokator stasiun lawan (atau pilih stasiun di chat).
+
+- Di kiri, puncak berikutnya dari hujan meteor utama (Quadrantid, Lyrid, Eta Aquarid, Arietid dan Zeta Perseid siang hari, Delta Aquarid Selatan, Perseid, Draconid, Orionid, Leonid, Geminid, Ursid), dengan tanggal dihitung setiap tahun dari bujur matahari dan ZHR dari kalender IMO (International Meteor Organization). Klik sebuah hujan meteor untuk memilihnya.
+- Di tengah, jam demi jam, posisi radian dilihat dari titik tengah lintasan dan perkiraan hasilnya (kuning untuk jam terbaik): radian harus di atas cakrawala, sebaiknya pada ketinggian sedang dan di samping lintasan. Sisi menunjukkan ke arah mana antena digeser beberapa derajat.
+- Di kanan Bulan (azimut dan elevasi dari Anda dan dari stasiun lawan) dan jendela EME 48 jam ke depan, yaitu saat Bulan berada di atas elevasi minimum (bawaan 5°) dari kedua stasiun. Posisi Bulan berasal dari LIVETROPOVHF (ketelitian sekitar 0,3°).
+
+### Panadapter di modul VHF
+
+Tab **Panadapter** (di bawah, di samping **Aircraft scatter**) menampilkan panadapter yang sama dengan YA-CONTEST — spektrum, waterfall, zoom, skala tetap, warna, label dari cluster, chat ON4KST (ungu) dan skimmer — tetapi di layar kedua, bersama chat. **Stacca in una finestra** (Lepaskan ke jendela) memindahkannya ke jendela terpisah; saat jendela itu ditutup, panadapter kembali ke tab.
+
+- **Hanya satu program pada satu waktu yang memakai SDR.** **Apri il panadapter** (Buka panadapter) meminta SDR dari YA-CONTEST: di sana panadapter (dan penerimaan CW dari SDR) ditutup dan SDR dibuka di modul. Jika Anda membuka lagi panadapter di YA-CONTEST, modul menutup miliknya dan SDR kembali ke program utama; saat modul ditutup SDR menjadi bebas. Agar SDR selalu tetap di program utama, hapus centang **Panadapter nel modulo VHF** (Panadapter di modul VHF) di **Impostazioni › Radio, keyer e audio… › Panadapter** (Pengaturan › Radio, keyer, dan audio… › Panadapter): modul menerima penolakan beserta alasannya.
+- **Sumber dan pengaturan** (SDRplay atau IC-7610, gain, transverter, pergeseran dan inversi IC-7610, kanal dan ambang skimmer) tetap milik YA-CONTEST: modul menerimanya melalui koneksi. Dari modul hanya dapat dipilih kecepatan waterfall, perataan, warna, skala, spot, dan skimmer.
+- **Klik dijalankan oleh YA-CONTEST**: klik = QSY, klik kanan = split (TX pada frekuensi yang diklik; klik kanan pada garis merah = split mati), klik pada label = QSY dan callsign di kolom seperti di band map. Berlaku aturan yang sama dengan program utama: tidak ada pemancaran di segmen beacon, tidak ada perintah selama memancar.
+- **Skimmer CW**: berjalan di modul pada I/Q yang diterima modul; callsign masuk ke band map YA-CONTEST (SKM, beacon berwarna amber) dan kembali ke panadapter sebagai label.
+
+**IC-7610 di atas 50 MHz.** IC-7610 menerima sampai 60 MHz (HF dan 6 m). Mulai 4 m ke atas (70, 144, 432 MHz…) diperlukan transverter radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Pengaturan › Radio, keyer, dan audio… › Transverter › Pada radio)): skala lalu menampilkan frekuensi sebenarnya (IF + osilator) dan klik dikembalikan ke IF. Jika transverter tidak ada, atau osilatornya tidak membawa band ke dalam cakupan radio, di tempat skala muncul peringatan «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 di atas 50 MHz: perlu transverter untuk band …) dengan tombol **Apri le impostazioni…** (Buka pengaturan…) (membuka tab Transverter di YA-CONTEST); skimmer berhenti selama skala belum benar. Aturan yang sama berlaku di panadapter YA-CONTEST.

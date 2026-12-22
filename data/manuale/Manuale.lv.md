@@ -195,7 +195,7 @@ Saskarnes fonts pilnībā stājas spēkā no nākamās palaišanas; izmērs un f
 
 **Pa loga daļām.** Zem vispārīgajiem laukiem ir tabula ar vienu rindu katrai loga daļai: Žurnāls, Bandmap un cluster, Check partial, Uztvertais teksts (RTTY/CW), Punkti, QTC, Karte un Ievades rinda (izsaukuma signāls, kontrolnumura lauki un informācijas rindas zem tiem; taustiņi F1–F12 – nē). Katrai izvēlieties **fontu** («come il resto» (kā pārējais) = vispārīgais) un **izmēru** punktos, kas attiecas uz daļas galveno tekstu (piemēram, check partial izsaukuma signāliem vai izsaukuma signāla laukam); «auto» = noklusējuma izmērs, norādīts iekavās. Pārējā daļa (virsraksti, galvenes, lauki) proporcionāli palielinās vai samazinās, ieskaitot bandmap zīmētos izsaukuma signālus un kartes uzrakstus. Priekšskatījums rāda izvēli; **Ripristina** (Atiestatīt) atgriež rindu uz «come il resto / auto», **Ripristina tutte le sezioni** (Atiestatīt visas daļas) atgriež visas. Izvēles darbojas uzreiz pēc OK, bez restartēšanas, un pieskaitās vispārīgajam Izmēram (%).
 
-**Tema** (Tēma) (izvēlne Visualizza › Tema (Skats › Tēma)) izvēlas vienu no sešām NBMODES-IC8TEM tēmām: **Chiaro** (Gaiša), **Notte** (Nakts), **Nero** (Melna), **Pastello azzurro** (Pasteļzila), **Malva** (Gaiši violeta) un **Scia meteorica** (Meteora sliede) (Notte, Nero un Scia meteorica ir tumšas). Punkts atzīmē lietoto tēmu; maiņa stājas spēkā uzreiz, bez restartēšanas, arī band map, kartēm un dialoglogiem, un paliek saglabāta. Noklusējuma tēma ir Notte; kas lietoja veco tumšo tēmu, saņem Notte, kas lietoja gaišo – Chiaro.
+**Tema** (Tēma) (izvēlne Visualizza › Tema (Skats › Tēma)) izvēlas vienu no sešām NBMODES-IC8TEM tēmām: **Chiaro** (Gaiša), **Notte** (Nakts), **Nero** (Melna), **Pastello azzurro** (Pasteļzila), **Malva** (Gaiši violeta) un **Scia meteorica** (Meteora sliede) (Notte, Nero un Scia meteorica ir tumšas) vai, aiz atdalītājlīnijas, vienu no trim YA-CONTEST pašu tēmām, visas tumšas un domātas garām sesijām: **Arancione** (Oranža: silts brūns fons, vadīklas oranžā, brīdinājumi zeltaini dzeltenā), **Verde** (Zaļa: tumši zaļa konsole, otrās sērijas reizinātāji laima zaļā) un **Rosso** (Sarkana: gandrīz melns fons ar sarkaniem akcentiem, maz zilās gaismas: piemērota naktij). Visās trijās tēmās statusa krāsas paliek atšķiramas: jauns izsaukuma signāls gaiši zilā (Rosso tēmā bāli zeltainā), jauns reizinātājs sarkanā, dublikāts pelēkā pārsvītrots. Punkts atzīmē lietoto tēmu; maiņa stājas spēkā uzreiz, bez restartēšanas, arī band map, kartēm un dialoglogiem, un paliek saglabāta. Noklusējuma tēma ir Notte; kas lietoja veco tumšo tēmu, saņem Notte, kas lietoja gaišo – Chiaro.
 
 ### Paneļi
 
@@ -204,6 +204,16 @@ Saskarnes fonts pilnībā stājas spēkā no nākamās palaišanas; izmērs un f
 **Check partial.** Četras grupas: izsaukuma signāli no MASTER.SCP/Master.dta, kuros ir tas, ko rakstāt (identiskais – krāsains), **N+1** (izsaukuma signāli, kas atšķiras par vienu zīmi, sakārtoti pēc režīmam raksturīgās kļūdas), **Nel log** (Žurnālā; pēdējie QSO ar līdzīgiem izsaukuma signāliem; pašreizējā diapazonā esošie – pelēki), **Call history / locatore** (Call history / lokators). Klikšķis uz izsaukuma signāla: tas tiek ievietots izsaukuma signāla laukā.
 
 **Reizinātāji pa diapazoniem un režīmiem** (**Visualizza › Moltiplicatori per banda e per modo…** (Skats › Reizinātāji pa diapazoniem un režīmiem…) vai **Ctrl+M**): logs ar tabulu katram reizinātāja veidam (valsts, zona, IOTA, province…); pie katras nostrādātās vērtības ķeksītis to diapazonu un režīmu (CW, SSB, DIG) kolonnās, kur jūs to jau esat nostrādājis, un apakšā kopsummas. Tas atjaunojas pats pēc katra QSO; lauks **Cerca** (Meklēt) filtrē (piem., DL, 14, EU-031). Zem katras tabulas ir kopsavilkums: cik nostrādāts no cik iespējamiem un trūkstošo saraksts, ja kopa ir zināma (provinces, ASV štati, sekcijas un citi sacensību saraksti; CQ zonas 1–40 un ITU zonas 1–90); IOTA gadījumā, ja ielādēts oficiālais saraksts, skaits pa kontinentiem (EU, AF, AS, NA, OC, SA, AN). Kartē izvēle **Isole IOTA** (IOTA salas) oranžā krāsā rāda nostrādātās grupas virs visām saraksta grupām.
+
+**Tempa gaita** (**Visualizza › Andamento del rate…** (Skats › Tempa gaita…) vai **Ctrl+R**): logs, kas pats atjaunojas pēc katra QSO (un ik pēc 30 sekundēm, jo pēdējo minūšu temps mainās arī bez jauniem QSO). Dublikāti netiek skaitīti.
+
+- Augšā tempi QSO/st.: **ultimi 10 QSO** (pēdējie 10 QSO) un **ultimi 100 QSO** (pēdējie 100 QSO) (kā statusa joslā: QSO, dalīti ar laiku no vecākā no tiem līdz tagad), **ultimi 60 minuti** (pēdējās 60 minūtes), **ultimi 10 minuti** (pēdējās 10 minūtes), kā arī sacensību **migliori 60 minuti** (labākās 60 minūtes) un **migliori 10 minuti** (labākās 10 minūtes) ar laiku, kad tās beidzās.
+- Augšējais grafiks: katras UTC stundas QSO, sadalīti pa **banda** (diapazoniem), pa **modo** (režīmiem) vai **run / S&P** (izvēle **Barre** (Stabiņi)). Fiksētas krāsas, ko var atšķirt arī tie, kas slikti redz krāsas; ja diapazonu vai režīmu ir vairāk nekā astoņi, pēdējie nonāk «altre» (citi). Uzbīdot peli uz stundas, parādās sīkāka informācija: QSO, punkti, jauni reizinātāji, sadalījums pa diapazoniem/režīmiem, run un S&P, uzkrātās vērtības un, ja ir, iepriekšējais žurnāls tajā pašā stundā.
+- Apakšējais grafiks ar to pašu laika asi: uzkrātie **QSO**, **punti dei QSO** (QSO punkti) vai **punteggio** (rezultāts) (izvēle **Cumulato** (Uzkrāti)). Punktētā līnija turpinās līdz sacensību beigām ar pēdējo 60 minūšu tempu.
+- **Confronta con** (Salīdzināt ar): tās pašas sacensības žurnāls (parasti iepriekšējā gada) no žurnālu mapes vai **Altro file…** (Cits fails…); tas redzams raustītā līnijā, izlīdzināts pa stundām no sākuma, ar uzkrātiem QSO vai punktiem. **Togli** (Noņemt) to paslēpj.
+- Tabulas **Per banda** (Pa diapazoniem) un **Per modo** (Pa režīmiem): QSO, punkti, jauni reizinātāji, daļa no kopējā un pēdējās stundas QSO.
+- **Proiezione a fine contest** (Prognoze sacensību beigām): sākums (pirmā QSO pilnā stunda) un beigas (no ilguma nolikumā, ja definīcija to norāda), vidējais un pašreizējais temps, cik QSO būs beigās ar pašreizējo un ar vidējo tempu, un aptuvens rezultāts ar pašreizējiem reizinātājiem (patiesībā tie vēl pieaugs: tas ir piesardzīgs novērtējums).
+- **Obiettivo** (Mērķis): ierakstiet QSO vai punktu skaitu; logs pasaka, cik vēl trūkst un kāds temps vajadzīgs līdz beigām, salīdzinot to ar pašreizējo. Mērķis paliek saglabāts.
 
 **Punteggio** (Rezultāts). Tabula pa diapazoniem ar QSO, punktiem un kolonnu katram reizinātāja veidam, tālāk kopsummas, rezultāts, formula, (no 50 MHz uz augšu) kolonnas **Media pt** (Vid. p.) (punkti par QSO, pēc nolikuma aprēķina) un **Media km** (Vid. km) (patiesais vidējais attālums, bez reizinātājiem un bonusa punktiem), atkārtotie, temps pēdējiem 10 un 100 QSO un ilgums.
 
@@ -370,6 +380,24 @@ Logs **Modifica QSO** (QSO labošana):
 | Scambio inviato (Nosūtītais kontrolnumurs) | kā tas redzams Cabrillo (piem., 599 015) |
 
 Tiek labota kopija: QSO žurnālā mainās tikai ar OK. Atsaukšana attiecas uz ierakstiem, labojumiem un dzēšanām, kas veikti kopš žurnāla atvēršanas.
+
+### Darbības stundas un pārtraukumi (Ctrl+O)
+
+Daudzi nolikumi ierobežo viena operatora darbības stundas: CQ WPX 36 stundas no 48, WAE 36 no 48, ARRL 10 m 36 no 48, Sweepstakes 24 no 30 (visām stacijām), ARRL RTTY Roundup 24 no 30 ar ne vairāk kā diviem pārtraukumiem, NAQP 10 no 12, IOTA 12 no 24 12 stundu kategorijā, CQ WW un WPX «Classic» 24 no 48, VHF «6 stundas» ne vairāk kā divos periodos. CQ WW, ARRL DX un IARU HF ierobežojumu nav. **Visualizza › Ore di attività e pause** (Skats › Darbības stundas un pārtraukumi) (Ctrl+O) rāda kategorijai, kas izvēlēta *Dati e categoria di questo contest* (Šo sacensību dati un kategorija):
+
+- noteikumus: maksimālās stundas, minimālo pārtraukumu, maksimālo pārtraukumu vai periodu skaitu, 10 minūšu noteikumu un diapazona maiņas stundā multi kategorijās, ar avotu nolikumā (vēl neapstiprināti ierobežojumi atzīmēti kā pagaidu);
+- lieliem cipariem izlietotās stundas, atlikušās (zaļā, oranžā zem 30 minūtēm, sarkanā, kad tās beigušās), notiekošo pārtraukumu un cik daudz pārtraukuma jums vēl jāietur, lai izturētu līdz beigām;
+- sacensību laika joslu: darbība zilā, derīgi pārtraukumi zaļā, pārāk īsi robi (kas skaitās kā darbība) oranžā, deklarētie pārtraukumi virs joslas, «tagad» sarkanā;
+- posmu bez QSO sarakstu: kuri skaitās pārtraukums un kuri ne;
+- padomus: cikos beigsies stundas, ja strādājat bez apstāšanās, cik pārtraukumu atlicis, diennakts stundas ar līdz šim vismazāk QSO (labākās apstāties).
+
+**Kā tās skaita.** Kā to dara žurnālu pārbaudītāji, katra minūte ar vismaz vienu QSO (vai QTC WAE sacensībās) ir darbība; minūšu virkne bez QSO ir derīgs pārtraukums tikai tad, ja sasniedz minimālo ilgumu, citādi tā skaitās kā darbība. Tāpēc starp diviem QSO atstājiet par vienu minūti vairāk nekā minimums: 60 minūšu pārtraukumam pēc QSO plkst. 12:00 nākamais plkst. 13:01 vai vēlāk (12:00 → 13:00 atstāj tikai 59 brīvas minūtes). Laiks pirms pirmā QSO un pēc pēdējā ir pārtraukums; Stew Perry sacensībās arī šīs minūtes skaitās kā darbība, ja robs ir īsāks par 30 minūtēm. ARRL RTTY Roundup derīgi ir tikai divi garākie pārtraukumi. Ja pārsniedzat ierobežojumu, programma pasaka, no kura laika un cik QSO var netikt ieskaitīti (daudzi nolikumi skaita tikai pirmās stundas).
+
+**Deklarētie pārtraukumi.** «Inizio pausa» (Pārtraukuma sākums) un «Fine pausa» (Pārtraukuma beigas) atzīmē pārtraukumu, ko ieturat pašlaik; «Aggiungi pausa…» (Pievienot pārtraukumu…) ievada to manuāli (`gg/mm hh:mm - gg/mm hh:mm`, arī tikai `hh:mm - hh:mm`, ar piezīmi aiz semikola). Programma pasaka, vai tas ir derīgs, pārāk īss vai tajā ir QSO. Vienmēr skaitās žurnāla minūtes bez QSO: pārtraukuma deklarēšana ļauj tam sekot. Sacensību sākumu nosaka no nolikuma un pirmā QSO; ar «Cambia inizio…» (Mainīt sākumu…) to izvēlaties paši.
+
+Kad atlikušas 30 un 10 darbības minūtes un kad tās beigušās, apakšējā joslā parādās brīdinājums (izslēdzams tajā pašā logā).
+
+**Pulkstenis.** Palaišanas brīdī programma vaicā laiku NTP serverim (pool.ntp.org, pēc tam time.google.com) un brīdina, ja datora pulkstenis kļūdās vairāk nekā par 2 sekundēm, norādot par cik: tas jāizlabo Windows pirms sacensībām, jo QSO laiki nāk no datora. Datora laiks netiek mainīts. Pārbaudi izslēdz vai uzreiz atkārto darbības stundu logā; ja nav tīkla vai UDP ports 123 ir slēgts, nekas nenotiek.
 
 ## 6. Makro F1–F12
 
@@ -918,7 +946,38 @@ Ceļa **nominativo di stazione** (stacijas izsaukuma signāls) šajā ceļā aiz
 
 ### Rezultāts tiešsaistē
 
-**Invia il punteggio** (Sūtīt rezultātu) sūta rezultātu ik pēc n minūtēm (noklusējums 5, no 2 līdz 60) uz norādītajiem serveriem, pa vienam rindā (noklusējums contestonlinescore.com). Vajadzīgs izsaukuma signāls un kategorija.
+Rezultāts tiešsaistē publicē jūsu deklarēto rezultātu reāllaika rezultātu tablo, kamēr notiek sacensības. **Pēc noklusējuma tas ir izslēgts**: YA-CONTEST neko nesūta, līdz jūs to paši ieslēdzat.
+
+**Kā ieslēgt.** Divos veidos, pēc izvēles:
+
+- vienām sacensībām: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Iestatījumi › Šo sacensību dati un kategorija… › Sūtīt rezultātu) vai **Impostazioni › Rete… › Questo contest** (Iestatījumi › Tīkls… › Šīs sacensības);
+- visām sacensībām: **Impostazioni › Rete… › Tutti i contest** (Iestatījumi › Tīkls… › Visas sacensības).
+
+Jaunas sacensības vienmēr sākas izslēgtas, ja vien neesat izvēlējušies **Tutti i contest** (Visas sacensības).
+
+**Ko sūta un kam.** Ik pēc **n minūtēm** (noklusējums 5, no 2 līdz 60) tiek nosūtīts XML ziņojums `<dynamicresults>`, tādā pašā formātā kā N1MM, Win-Test, DXLog un QARTest. Tajā ir:
+
+- izsaukuma signāls, operatori (tikai izsaukuma signāli) un klubs;
+- sacensību kategorija: operators, palīdzība (ASSISTED vai NON-ASSISTED), diapazoni, jauda, režīms, raidītāji, stacija, laiks un overlay;
+- CQ un ITU zona, sekcija vai province, DXCC prefikss un lokators;
+- katram diapazonam QSO, punkti un reizinātāji; pēc tam kopsummas un rezultāts.
+
+Žurnāls netiek sūtīts: nekādu korespondentu izsaukuma signālu, nekāda e-pasta, nekādas adreses. Izvēlieties serverus:
+
+| Serveris | Kā sūta | Konts |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST uz `https://contestonlinescore.com/post/`, XML UTF-8 kodējumā, HTTP Basic autentifikācija | Bezmaksas profils contestonlinescore.com/profile: **Nominativo COSB** (COSB izsaukuma signāls) un **Password COSB** (COSB parole). Galvenais izsaukuma signāls autentificē arī pārējos profila izsaukuma signālus. |
+| **contestscope.com** (ContestScope) | Atsevišķi nesūta: ContestScope rāda rezultātus, kas nonāk COSB | Atzīmējot to, ieslēdzas COSB. ContestScope konts vajadzīgs tikai personiskajiem skatiem (MY RACE, Cockpit). |
+| **contest.run** (R4WW Live Score) | POST uz `http://contest.run`, tas pats XML | Nav obligāti. Bez **utente** (lietotāja) un **password** (paroles) sūtīšana ir anonīma, un sacensību laikā izsaukuma signāls redzams daļēji paslēpts. Ar reģistrētu lietotāju (bez maksas, jāsakrīt ar sacensību izsaukuma signālu) rezultāts ir aizsargāts. Dokumentētā adrese nav šifrēta. |
+| **Altri server** (Citi serveri) | Pa vienam rindā, tas pats XML (piem., `https://hamscore.com/postxml/`), ar kopīgiem **Utente** (Lietotājs) un **Password** (Parole) | Atkarībā no servera. |
+
+Dažām sacensībām dažādos serveros ir atšķirīgi nosaukumi, un YA-CONTEST tos pielāgo pats. Piemēram, ARI sekciju sacensības kļūst par ARI-SEZIONI. IARU R1 VHF kļūst par VHF-REG-1 COSB un par REG1-50, REG1-145 vai REG1-432-UP contest.run, atkarībā no kategorijas diapazona.
+
+**Kļūdas un atkārtoti mēģinājumi.** Josla rāda brīdinājumu tikai tad, kad mainās iznākums. Brīdinājumi ir itāliski: izsaukuma signāls vai parole nav pieņemta, sacensības slēgtas vai neatpazītas, kategorija noraidīta, serveris nav sasniedzams. Bez tīkla vai tad, ja serveris uz brīdi nedarbojas, sūtīšanu mēģina atkārtoti pēc 1, 2, 4… minūtēm, nekad biežāk par izvēlēto intervālu. Kļūdas, kas neatrisinās pašas, piemēram, nepareiza parole vai slēgtas sacensības, mēģina atkārtoti tikai nākamajā intervālā. Nozīme ir tikai pēdējam rezultātam: nenosūtītie starprezultāti tiek atmesti. **Ultimo invio** (Pēdējā sūtīšana) rāda iznākumu, un **Invia ora** (Sūtīt tagad) nosūta uzreiz ar jau saglabātajiem iestatījumiem.
+
+> ℹ Piezīme: Salīdzinot ar iepriekšējām versijām, sūtīšana ir pārgājusi uz contestonlinescore.com dokumentēto formātu: tīrs XML ar izsaukuma signālu un paroli. Agrāk tika sūtīts formas lauks bez autentifikācijas. Ja bijāt ieslēguši **Invia il punteggio** (Sūtīt rezultātu), izvēle saglabājas un attiecas uz visām sacensībām. Pirmajā palaišanas reizē brīdinājums atgādina ievadīt COSB izsaukuma signālu un paroli. Ja tas nebija ieslēgts, tas paliek izslēgts.
+
+> ⚠ Uzmanību: Daži nolikumi ierobežo, ko NON-ASSISTED stacija drīkst skatīt sacensību laikā. ContestScope, piemēram, slēpj diapazonu detaļas atbilstoši deklarētajai kategorijai. Pārbaudiet sacensību nolikumu.
 
 ### Rezerves kopija
 
@@ -1055,7 +1114,7 @@ Ar OK sacensības tiek atvērtas no jauna, un punkti tiek pārrēķināti.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (saraksts vai sava adrese), Indirizzo tuo n. 1 e n. 2 (Jūsu adrese Nr. 1 un Nr. 2), Connetti all'avvio (Pieslēgties palaišanas laikā) |
 | Altri programmi (Citas programmas) | Messaggi UDP come N1MM e Destinazione (UDP ziņojumi kā N1MM un Galamērķis); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP ports), Indirizzo multicast (Multicast adrese) |
-| Punteggio online (Rezultāts tiešsaistē) | Invia il punteggio (Sūtīt rezultātu), Ogni (minuti) (Ik pēc, minūtes), Server (uno per riga) (Serveris, pa vienam rindā) |
+| Punteggio online (Rezultāts tiešsaistē) | Questo contest (Šīs sacensības), Tutti i contest (Visas sacensības), Ogni (minuti) (Ik pēc, minūtes), contestonlinescore.com ar Nominativo e Password COSB (COSB izsaukuma signāls un parole), contestscope.com, contest.run ar Utente e Password (Lietotājs un parole), Altri server (Citi serveri) ar Utente e Password, Ultimo invio (Pēdējā sūtīšana) un Invia ora (Sūtīt tagad) |
 | Backup (Rezerves kopija) | Cartella di copia (Kopiju mape) |
 | Club Log | Invia i QSO (Sūtīt QSO), Anche nei contest (Arī sacensībās), E-mail, Password (Parole), Nominativo del log (Žurnāla izsaukuma signāls), Chiave API (API atslēga) |
 | QRZ.com | Cerca i nominativi (Meklēt izsaukuma signālus), Utente (Lietotājs), Password (Parole), Invia i QSO al logbook (Sūtīt QSO uz logbook), Anche nei contest (Arī sacensībās), Chiave API del logbook (Logbook API atslēga) |
@@ -1073,7 +1132,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 |---|---|
 | File (Fails) | Jaunas sacensības, Atvērt žurnālu, Atvērt žurnālu mapi; **Esporta** (Eksportēt: Cabrillo, ADIF, EDI, CSV, QSL uzlīmes, rezultāta kopsavilkums); **Importa** (Importēt: Cabrillo vai ADIF žurnāls, N1MM apraksts, N1MM makro); Sūtīt visu žurnālu uz Club Log; Sagatavot EDI žurnālus nosūtīšanai; Nolikuma pārbaude; Iziet (Alt+E) |
 | Modifica (Rediģēt) | Atsaukt pēdējo žurnāla labojumu (Ctrl+Shift+Z); Labot atlasīto vai pēdējo QSO (Ctrl+Shift+S); Dzēst atlasīto QSO (Del); Piezīme notiekošajam QSO (Alt+N) |
-| Visualizza (Skats) | Reizinātāji pa diapazoniem un režīmiem (Ctrl+M); Rezultāts (Alt+S); Rādīt/slēpt band map (Ctrl+A); Panadapters (SDRplay / IC-7610); Karte VHF sacensībās jā/nē; Žurnāla rindas (visas, pēdējās 5, 10, 15, 20); Paneļu izkārtojums; Fonti un izmērs; **Tema** (Tēma: sešas NBMODES tēmas) |
+| Visualizza (Skats) | Reizinātāji pa diapazoniem un režīmiem (Ctrl+M); Darbības stundas un pārtraukumi (Ctrl+O); Tempa gaita (Ctrl+R); Rezultāts (Alt+S); Rādīt/slēpt band map (Ctrl+A); Panadapters (SDRplay / IC-7610); Karte VHF sacensībās jā/nē; Žurnāla rindas (visas, pēdējās 5, 10, 15, 20); Paneļu izkārtojums; Fonti un izmērs; **Tema** (Tēma: sešas NBMODES tēmas un Arancione, Verde un Rosso) |
 | Impostazioni (Iestatījumi) | Stacija; Šo sacensību dati un kategorija; Raiduztvērējs, manipulators un audio; Tīkls; Makro un balss ziņojumi; Enter: ESM ↔ CT/QARTest stils; **Banche dati** (Datubāzes: lejupielādēt cty.dat un MASTER.SCP, atvērt mapi `dati`, IOTA saraksts: lejupielādes lapa un mape, pārlādēt datubāzes); Atvērt balss ziņojumu mapi (`voce`) |
 | Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Pārbaudīt programmas atjauninājumus, Automātiska pārbaude jā/nē; diagnostikas fails; Par programmu un pateicības |
 
@@ -1096,6 +1155,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Ctrl+Home / Ctrl+End | pirmais / pēdējais žurnāla QSO |
 | Alt+E | iziet no programmas |
 | Ctrl+A | parāda vai paslēpj bandmap / klasteri |
+| Ctrl+O | darbības stundas un pārtraukumi (5. nodaļa) |
 | Ctrl+B / Ctrl+Shift+B | pagriež rotatoru pret staciju / aptur rotatoru |
 | Alt+F3 | spots klasterim par laukā esošo izsaukuma signālu (vai pēdējā QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: savs izsaukuma signāls pašreizējā frekvencē (pārbaudiet, vai nolikums to atļauj) |
@@ -1103,6 +1163,8 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Alt+N | piezīme notiekošajam QSO (paliek žurnālā) |
 | Ctrl+Shift+S | rediģē izvēlēto vai pēdējo QSO (nosūtītais kārtas numurs) |
 | Alt+R / Alt+S / Alt+Z / Alt+M | parāda paneli Punti (Punkti) (rate, kopsavilkums, zonas, reizinātāji) |
+| Ctrl+R | logs «Andamento del rate» (Tempa gaita: QSO stundā, labākās 60/10 minūtes, prognoze, mērķis) |
+| Ctrl+M | reizinātāju logs pa diapazoniem un režīmiem |
 | Alt+W | notīra ievades rindu |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atsauc pēdējo žurnāla izmaiņu |
@@ -1247,7 +1309,7 @@ Vajadzīgs konts on4kst.org (izsaukuma signāls un parole). Ierakstiet tos modu�
 
 ### Sked
 
-Zem lietotājiem ir panelis **Sked**. Modulis lasa ziņojumus starp jums un citu staciju (tiešus vai publiskus ar jūsu izsaukuma signālu) un atpazīst sked piedāvājumus ar frekvenci un laiku, piemēram, «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Tas saprot sked vārdus (piedāvājumi, apstiprinājumi, «paldies par QSO», atteikumi, «pēc 5 minūtēm», «tagad») angļu, itāļu, vācu, franču, nīderlandiešu/flāmu, poļu, horvātu, serbu, slovēņu, rumāņu, ungāru, spāņu, portugāļu, čehu, slovāku, bulgāru un grieķu valodā (arī rakstītus latīņu burtiem). Katram sked: UTC laiks, izsaukuma signāls, lokators (no ziņojuma vai lietotāju saraksta), frekvence, diapazons, režīms un statuss.
+Zem lietotājiem ir panelis **Sked**. Modulis lasa ziņojumus starp jums un citu staciju (tiešus vai publiskus ar jūsu izsaukuma signālu) un atpazīst sked piedāvājumus ar frekvenci un laiku, piemēram, «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Tas saprot sked vārdus (piedāvājumi, apstiprinājumi, «paldies par QSO», atteikumi, «pēc 5 minūtēm», «tagad») angļu, itāļu, vācu (arī Šveices, Austrijas un Luksemburgas), franču (arī Beļģijas), nīderlandiešu/flāmu, dāņu, zviedru, norvēģu, islandiešu, somu, igauņu, latviešu, lietuviešu, poļu, čehu, slovāku, slovēņu, horvātu, serbu, bosniešu, melnkalniešu, maķedoniešu, bulgāru, krievu, ukraiņu, baltkrievu, rumāņu, ungāru, albāņu, grieķu, turku, spāņu, katalāņu, galisiešu, basku, portugāļu, maltiešu, īru, velsiešu, gruzīnu un armēņu valodā (arī rakstītus latīņu burtiem un bez diakritiskajām zīmēm). Katram sked: UTC laiks, izsaukuma signāls, lokators (no ziņojuma vai lietotāju saraksta), frekvence, diapazons, režīms un statuss.
 
 | Statuss | Kad |
 |---|---|
@@ -1287,3 +1349,42 @@ Ja izmantojat DL2ALF AirScout, ieslēdziet tā serveri AirScout opcijās (UDP, p
 Bez AirScout modulis var arī pārbaudīt tiešo redzamību pār reljefu, jūsu un DX līdz lidmašīnai, ar digitālo modeli Copernicus (GLO-90, ap 90 m; GLO-30 pēc pieprasījuma). Flīzes tiek lejupielādētas tikai tad, ja ieslēdzat **Scarica il terreno Copernicus** (Lejupielādēt Copernicus reljefu), un tikai gar trasi; tās paliek profila mapē `dem`. Moduļa **Impostazioni…** (Iestatījumi…) izvēlaties arī savas antenas augstumu un k koeficientu (pēc noklusējuma 4/3).
 
 > ℹ Piezīme: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### VHF rīki: Tropo, Starā, Vairāki diapazoni, MS / EME
+
+Apakšā, blakus cilnei **Aircraft scatter**, ir četras palīgcilnes sacensībām. Iestatījumi atrodas moduļa **Impostazioni…** (Iestatījumi…) apakšā, daļā «Strumenti VHF» (VHF rīki).
+
+**Tropo** — troposfēriskās izplatīšanās prognoze nākamajām 72 stundām, aprēķināta ar IC8TEM **LIVETROPOVHF** dzinēju (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) un F5LEN (tropo.f5len.org) tropo indeksa kartes tiek nolasītas krāsu pa krāsai un paraugotas pa lielo loku no jūsu lokatora uz galvenajām valstīm (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Ziemeļāfrika…).
+
+- Tabulā ir viena rinda katram virzienam (azimuts un attālums) un viena kolonna ik pēc 6 stundām; skaitlis ir vidējais indekss trasē, Hepburn leģendas krāsās. «Fino a» (Līdz) ir attālums, līdz kuram vidējais paliek 3 vai vairāk.
+- Roze kreisajā pusē rāda tos pašus virzienus stundā, kas izvēlēta **Ora** (Stunda): krāsainais stars sniedzas tik tālu, cik kanāls paliek atvērts.
+- Augšā labākā gaidāmā atvēršanās, ar azimutu, uz kuru pagriezt antenu, un diapazoniem, ko izmēģināt (indekss 2–4: 144; 4–6: arī 432; 6–8: arī 1296; no 8: kanāls (duct), arī mikroviļņi), ierobežoti ar sacensību diapazoniem.
+- Noklikšķiniet uz rindas (vai stara): sīkāka informācija un **Gira il rotore** (Pagriezt rotoru) tajā virzienā.
+- Kartes tiek lejupielādētas tāpat kā LIVETROPOVHF (tās pašas lapas, tie paši faili, ik pēc 6 stundām) un glabātas profila mapē `tropo`: atkārtoti atverot moduli 6 stundu laikā, tās netiek lejupielādētas vēlreiz. Ja norādāt instalēta **LIVETROPOVHF** mapi un tur ir svaigas kartes (mape `Dati`), modulis izmanto tās, neko nelejupielādējot; **Apri LIVETROPOVHF** (Atvērt LIVETROPOVHF) palaiž programmu pilnajai kartei un reāllaika spotiem.
+
+> ℹ Piezīme: Indekss ir modeļa prognoze: vienmēr apstipriniet ar bākām un klastera spotiem.
+
+**Starā** — kas pašlaik atrodas antenas starojuma lapiņā. Azimutu iegūst no YA-CONTEST rotora (ar **Segui il rotore** (Sekot rotoram)); bez rotora to izvēlaties manuāli. Stara platumu katram diapazonam iestata **Impostazioni…** (Iestatījumi…) (noklusējums 30° uz 144, 20° uz 432, 12° uz 1296).
+
+- Avoti: ON4KST tērzētavas lietotāji (treknrakstā), klastera spoti no 50 MHz un augstāk ar lokatoru (no komentāra vai no datubāzēm), lokatoru datubāzes (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, no tām pašām mapēm kā YA-CONTEST).
+- Pelēkā tie, ar kuriem jau strādājāt pašreizējā diapazonā, oranžā ar ★ jaunie kvadrāti; apakšā jauno kvadrātu saraksts tajā virzienā. Kārtošana pēc punktiem (vispirms jaunie) vai pēc attāluma.
+- Klikšķis uz rindas ievieto izsaukuma signālu un lokatoru YA-CONTEST laukā.
+
+**Vairāki diapazoni** — pēc katra QSO parādās augstākie sacensību diapazoni ar šo staciju: jau izdarīti vai vēl darāmi, kur tā ir aktīva (ON4KST tērzētava tagad, EME/GHz datubāze, iepriekšējo sacensību žurnāli žurnālu mapē) un punkti (IARU km). Noklikšķiniet uz diapazona, lai sagatavotu ziņojumu (noklusējums «QSY 432.200?», rediģējams). **Invia in chat e crea gli sked** (Sūtīt tērzētavā un izveidot sked) nosūta to privāti ON4KST tērzētavā un pievieno Sked sarakstam ierakstu katram vēl darāmajam diapazonam (pirmo pēc 3 minūtēm, tad ik pēc 3); **Solo sked** (Tikai sked) tērzētavā neraksta.
+
+**MS / EME** — ierakstiet korespondenta lokatoru (vai izvēlieties staciju tērzētavā).
+
+- Kreisajā pusē nākamie galveno meteoru plūsmu maksimumi (Kvadrantīdas, Lirīdas, Eta Akvarīdas, dienas Arietīdas un Zeta Perseīdas, Dienvidu Delta Akvarīdas, Perseīdas, Drakonīdas, Orionīdas, Leonīdas, Geminīdas, Ursīdas), ar datumu, ko katru gadu aprēķina no Saules garuma, un ZHR no IMO (International Meteor Organization) kalendāra. Noklikšķiniet uz plūsmas, lai to izvēlētos.
+- Vidū, stundu pa stundai, radianta stāvoklis, skatoties no sakaru trases viduspunkta, un ražīguma novērtējums (dzeltenā labākās stundas): radiantam jābūt virs horizonta, vislabāk vidējā augstumā un sānis no trases. Puse norāda, uz kuru pusi pagriezt antenu par dažiem grādiem.
+- Labajā pusē Mēness (azimuts un augstums no jums un no korespondenta) un nākamo 48 stundu EME logi, t. i., kad Mēness ir virs minimālā augstuma (noklusējums 5°) no abām stacijām. Mēness stāvoklis nāk no LIVETROPOVHF (precizitāte aptuveni 0,3°).
+
+### Panadapters VHF modulī
+
+Cilne **Panadapter** (apakšā, blakus **Aircraft scatter**) rāda to pašu panadapteru kā YA-CONTEST — spektru, ūdenskritumu, tālummaiņu, fiksētu skalu, krāsas, klastera, ON4KST tērzētavas (violetā) un skimmera etiķetes —, bet otrajā ekrānā, kopā ar tērzētavu. **Stacca in una finestra** (Atdalīt logā) pārceļ to atsevišķā logā; aizverot to, panadapters atgriežas cilnē.
+
+- **SDR vienlaikus izmanto tikai viena programma.** **Apri il panadapter** (Atvērt panadapteru) pieprasa SDR no YA-CONTEST: tur panadapters (un CW uztveršana no SDR) aizveras, un SDR atveras modulī. Ja atkal atverat panadapteru YA-CONTEST, modulis aizver savējo, un SDR atgriežas galvenajā programmā; aizverot moduli, SDR atbrīvojas. Lai SDR vienmēr paliktu galvenajā programmā, noņemiet atzīmi **Panadapter nel modulo VHF** (Panadapters VHF modulī) sadaļā **Impostazioni › Radio, keyer e audio… › Panadapter** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Panadapters): modulis saņem atteikumu ar iemeslu.
+- **Avots un iestatījumi** (SDRplay vai IC-7610, pastiprinājumi, transverteris, IC-7610 nobīde un inversija, skimmera kanāli un slieksnis) paliek YA-CONTEST iestatījumi: modulis tos saņem ar savienojumu. Modulī izvēlas tikai ūdenskrituma ātrumu, vidējošanu, krāsas, skalu, spotus un skimmeru.
+- **Klikšķus izpilda YA-CONTEST**: klikšķis = QSY, labā poga = split (TX uz noklikšķināto frekvenci; labā poga uz sarkanās līnijas = split izslēgts), klikšķis uz etiķetes = QSY un izsaukuma signāls laukā kā band map. Ir spēkā tie paši noteikumi kā galvenajā programmā: nekādas raidīšanas bāku segmentos, nekādu komandu raidīšanas laikā.
+- **CW skimmeris**: darbojas modulī ar I/Q, ko modulis saņem; izsaukuma signāli nonāk YA-CONTEST band map (SKM, bākas dzintara krāsā) un atgriežas panadapterā kā etiķetes.
+
+**IC-7610 virs 50 MHz.** IC-7610 uztver līdz 60 MHz (HF un 6 m). No 4 m un augstāk (70, 144, 432 MHz…) vajadzīgs raiduztvērēja transverteris (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Transverteris › Raiduztvērējā)): tad skala rāda patieso frekvenci (SF + ģenerators), un klikšķi tiek atgriezti uz SF. Ja transvertera nav vai tā ģenerators neienes diapazonu raiduztvērēja pārklājumā, skalas vietā parādās brīdinājums «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 virs 50 MHz: vajadzīgs transverteris diapazonam …) ar pogu **Apri le impostazioni…** (Atvērt iestatījumus…) (atver cilni Transverter YA-CONTEST); skimmeris apstājas, kamēr skala nav patiesa. Tas pats noteikums attiecas uz YA-CONTEST panadapteru.

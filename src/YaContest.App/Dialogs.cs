@@ -589,6 +589,18 @@ public sealed class NetworkDialog : FormDialog
         }
     }
 
+    static readonly (string Key, string Label)[] QLogMethods = { ("sqlite", "Database (qlog.db)"), ("udp", "UDP (WSJT-X Logged ADIF)") };
+    readonly CheckBox _qlOn, _qlBackup, _qlNewer;
+    readonly ComboBox _qlMethod;
+    readonly TextBox _qlPath, _qlUdp;
+    YaContest.Core.Export.QLogSettings ReadQLog(YaContest.Core.Export.QLogSettings q)
+    {
+        q.Enabled = _qlOn.IsChecked == true;
+        q.Method = _qlMethod.SelectedIndex >= 0 ? QLogMethods[_qlMethod.SelectedIndex].Key : "sqlite";
+        q.DbPath = (_qlPath.Text ?? "").Trim(); q.UdpTarget = (_qlUdp.Text ?? "").Trim();
+        q.Backup = _qlBackup.IsChecked == true; q.AllowNewerSchema = _qlNewer.IsChecked == true;
+        return q;
+    }
     static readonly (string Key, string Label)[] RouteFormats = { ("n1mm", "N1MM (XML)"), ("wsjtx", "WSJT-X ADIF"), ("adif", "ADIF") };
     readonly CheckBox _bmDesc, _bmGaps;
     readonly TextBox _bmColor;
@@ -695,6 +707,34 @@ public sealed class NetworkDialog : FormDialog
         _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale nella modalità DXpedition" });
         _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "Non solo in DXpedition" });
         _qKey = Row("Chiave API del logbook", Tb(s.QrzLogbookKey), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
+        Section("QLog");
+        var ql = s.QLog ?? new YaContest.Core.Export.QLogSettings();
+        _qlOn = Row("Invia i QSO a QLog", new CheckBox { IsChecked = ql.Enabled, Content = "Ogni QSO registrato va anche nel log di QLog" },
+            "Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).");
+        _qlMethod = Row("Metodo", Combo(QLogMethods.Select(m => m.Label).ToList(), QLogMethods.FirstOrDefault(m => m.Key == ql.Method).Label ?? QLogMethods[0].Label),
+            "Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge " +
+            "(cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.");
+        _qlPath = Tb(ql.DbPath);
+        _qlPath.Watermark = YaContest.Core.Export.QLogPaths.Default();
+        _qlPath.Width = 330;
+        var browse = new Button { Content = "Sfoglia…" };
+        browse.Click += async (_, _) =>
+        {
+            var f = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "qlog.db di QLog", FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("QLog") { Patterns = new[] { "qlog.db", "*.db" } } } });
+            if (f.Count > 0 && f[0].TryGetLocalPath() is { } lp) _qlPath.Text = lp;
+        };
+        Row("File qlog.db", new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { _qlPath, browse } }, "Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\\hamradio\\QLog\\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).");
+        _qlBackup = Row("Copia di sicurezza", new CheckBox { IsChecked = ql.Backup, Content = "Copia qlog.db prima della prima scrittura di ogni sessione" }, "Accanto a qlog.db, come qlog.db.yacontest-data-ora.bak; si tengono le ultime 5.");
+        _qlNewer = Row("Schemi più recenti", new CheckBox { IsChecked = ql.AllowNewerSchema, Content = $"Accetta schemi più recenti del {YaContest.Core.Export.QLogDatabase.MaxTestedSchema} (a tuo rischio)" });
+        _qlUdp = Row("Indirizzo UDP di QLog", Tb(ql.UdpTarget), "host:porta, di serie 127.0.0.1:2237 (QLog: Impostazioni › WSJT-X). Se anche YA-CONTEST riceve da WSJT-X sulla 2237, cambia una delle due porte.");
+        var qlStatus = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        var qlTest = new Button { Content = "Prova" };
+        qlTest.Click += (_, _) =>
+        {
+            try { qlStatus.Text = YaContest.Core.Export.QLogSender.Test(ReadQLog(new YaContest.Core.Export.QLogSettings())); }
+            catch (Exception ex) { qlStatus.Text = ex is YaContest.Core.Export.QLogException ? ex.Message : ErrorText.Of(ex); }
+        };
+        Row("Verifica", new StackPanel { Spacing = 4, Children = { qlTest, qlStatus } }, "Apre qlog.db in sola lettura e ne controlla lo schema, senza scrivere.");
         Section("Multi-operatore (più PC in rete)");
         _moOn = Row("Collega più postazioni", new CheckBox { IsChecked = s.MultiOpEnabled, Content = "Log condiviso, chat e interlock di trasmissione" }, "Tutte le postazioni aprono lo stesso contest. Una fa da principale, le altre si collegano al suo indirizzo.");
         _moRole = Row("Questa postazione", Combo(new[] { "principale", "secondaria" }, s.MultiOpMaster ? "principale" : "secondaria"));
@@ -733,7 +773,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";
-        _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim();
+        _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim(); ReadQLog(_s.QLog ??= new YaContest.Core.Export.QLogSettings());
         _s.MultiOpEnabled = _moOn.IsChecked == true; _s.MultiOpMaster = (_moRole.SelectedItem as string) != "secondaria";
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";

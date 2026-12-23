@@ -2274,6 +2274,7 @@ public sealed partial class AppServices : IDisposable
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
+        QLogOnQsoLogged(q);
         // i QSO via UDP passano dalle vie d'invio (il messaggio N1MM del QSO compreso: niente doppioni)
         try
         {

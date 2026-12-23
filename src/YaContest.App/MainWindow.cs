@@ -299,6 +299,7 @@ public sealed partial class MainWindow : Window
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
                 Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
             Item("Invia tutto il log a Club Log", () => _ = Services?.UploadLogToClubLogAsync()),
+            Item("Invia tutto il log a QLog", () => _ = Services?.SendLogToQLogAsync()),
             new Separator(),
             Item("Verifica del regolamento…", ShowRulesCheck),
             new Separator(),

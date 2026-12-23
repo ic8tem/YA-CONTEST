@@ -18,4 +18,8 @@
     <!-- banco della decodifica guidata dei nominativi (tools/bench): una prova rapida con audio sintetico -->
     <Compile Include="../../tools/bench/YaBench/CallBench.cs" Link="Bench/CallBench.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- schema del database di QLog (migrazioni 001..045 di QLog, GPL-3.0) per i test dell'invio a QLog -->
+    <None Include="Data/qlog_schema_v45.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

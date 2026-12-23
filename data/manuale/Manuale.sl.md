@@ -1,0 +1,1654 @@
+# YA-CONTEST - Uporabniški priročnik
+
+## 1. Kaj je YA-CONTEST
+
+YA-CONTEST ("Yet Another CONTEST logger") je program za vodenje dnevnika v radioamaterskih tekmovanjih na KV in UKV, avtor je IC8TEM. Teče v Windows (od Windows 7 SP1 do Windows 11), Linuxu in macOS, napisan je v C# z .NET 8 in Avalonia. Je prosta programska oprema: GNU General Public License v3.0 ali novejša.
+
+Program ima **eno samo okno**, ki se prilagodi zaslonu: od prenosnika 1024×768 do monitorja 1920×1080 in večjega. V oknu so dnevnik, polje klicnega znaka z izmenjavo, makri F1–F12, check partial, točkovanje, cluster, zemljevid, sprejeto besedilo RTTY in CW s slapom ter plošča QTC v WAE.
+
+Kaj počne, na kratko:
+
+| Del | Kaj vsebuje |
+|---|---|
+| Tekmovanja | 303 definicije tekmovanj v `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE s QTC, tekmovanja RTTY, UKV IARU in ARI, QSO party…); uvoziti je mogoče tudi definicije UDC iz N1MM |
+| Točkovanje | v realnem času: dvojniki, množitelji, stanje klicnega znaka na vsakem pasu, razdalje in azimuti, rate, ODX |
+| Vnos | Enter v načinu ESM kot v N1MM ali v slogu CT/QARTest, check partial (Master.dta, MASTER.SCP), N+1, call history, lokatorji, preverjanje izmenjave pred vpisom |
+| Radio | CAT prek Hamlib (vrata COM/USB z notranjim mostom ali rigctld), omrežne radijske postaje Icom in Kenwood TS-890/TS-990 z zvokom prek LAN, PTT, TUNE |
+| CW | WinKeyer, linije DTR/RTS, zvočni ton ali CW prek CAT; dekoder CW z vodoravnim slapom in DeepCW; CW tipkovnica |
+| RTTY | sprejem z jedrom IonoTTY (dekoderji A, B in C = DeepRTTY), navpični slap kot v MMTTY, AFC, ATC, utišanje enega tona, Repeat Match; oddaja AFSK ali FSK |
+| SSB | glasovna sporočila WAV, obdelana kot v WavPTT (glasnost, filter, kompresor), glas, sestavljen črko za črko, TCI |
+| Periferija | ojačevalniki (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotatorji (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
+| Omrežje | telnet cluster s skimmerji, UDP kot v N1MM, WSJT-X/JTDX/MSHV, spletni rezultat, Club Log, QRZ.com, delo več operaterjev z zaporo oddaje (interlock) |
+| Izvoz | Cabrillo 3, ADIF, EDI (ena datoteka na pas), CSV, nalepke QSL, povzetek; uvoz Cabrillo in ADIF |
+| Varnost dnevnika | vsaka zveza se takoj zapiše na disk, razveljavitev, varnostna kopija v mapo |
+
+**Glavne zahvale.** Jedro RTTY: IonoTTY avtorja OK2ZAW (GPL-3). Dekoder C: DeepRTTY avtorja e04. Dekoder CW: CWKey avtorja IZ0JNY (GPL-3), soavtor razvoja IC8TEM; DeepCW avtorja e04 (MIT) z ONNX Runtime. CAT in rotatorji: Hamlib (LGPL). Protokoli rotatorjev in CALL3 iz YA-ROT avtorja IC8TEM. Omrežni Icomi: prenos iz wfview. Države: cty.dat avtorja AD1C. Meje con CQ in ITU: HB9HIL (MIT). Vmesnik: Avalonia; pisavi Inter in Roboto Mono. Navdih: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Celoten seznam je v poglavju 19.
+
+> ⚠ Pozor: To je preizkusna različica (0.1.x). Pravila tekmovanj, ki so na seznamu tekmovanj označena z «da verificare» (za preverjanje), je treba pred tekmovanjem primerjati z uradnimi propozicijami.
+
+## 2. Namestitev in prvi zagon
+
+### Paketi
+
+.NET ni treba namestiti: vsak paket že vsebuje vse potrebno.
+
+| Paket | Sistem | Opombe |
+|---|---|---|
+| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib priložen, z DeepCW |
+| `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | namestitveni program istega paketa |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 in novejši, 32 bit | .NET 6, Hamlib priložen, **brez DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 in novejši | namestitveni program istega paketa |
+| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib iz paketa `libhamlib4` |
+| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib iz Homebrew; aplikacija ni podpisana |
+
+Paketi so na strani *Releases* projekta na GitHubu.
+
+**Windows.** Z zipom: razpakirajte mapo in zaženite `YA-CONTEST.exe`. Z namestitvenim programom: sledite stranem (italijansko, angleško ali špansko); izberete lahko ikono na namizju. Namestitveni program zahteva skrbniške pravice ali pa namestitev samo za vas.
+
+**Linux.** Razpakirajte in zaženite `./YA-CONTEST`. Za radio potrebujete paket `libhamlib4`; za serijska vrata mora biti vaš uporabnik v skupini `dialout`.
+
+**macOS.** Razpakirajte; aplikacija ni podpisana, zato sistem ob prvem odpiranju zahteva potrditev. Hamlib se namesti prek Homebrew.
+
+### Mape s podatki
+
+Nastavitve, dnevniki in podatkovne zbirke niso v mapi programa, ampak v mapi profila:
+
+| Sistem | Mapa profila |
+|---|---|
+| Windows | `%APPDATA%\YA-CONTEST` |
+| Linux in macOS | `~/.config/YA-CONTEST` |
+| Prenosna različica | `profilo` znotraj mape programa |
+
+Znotraj mape profila:
+
+| Datoteka ali mapa | Vsebina |
+|---|---|
+| `impostazioni.json` | vse nastavitve |
+| `log` | dnevniki (`.yalog`) in dekodirano besedilo dneva (`decodifica_AAAAMMGG.txt`) |
+| `dati` | podatkovne zbirke: Master.dta, MASTER.SCP, call history, CALL3, datoteke UKV |
+| `voce` | posnete črke in številke za sestavljeni glas |
+| `WAV` | datoteke glasovnih sporočil |
+| `contest` | uvožene definicije tekmovanj (UDC) |
+| `diagnosi` | `errori.log` |
+| `cty.dat` | prenesen cty.dat (ima prednost pred tistim iz programa) |
+| `regolamenti.json` | izid zadnjega preverjanja pravilnikov |
+
+**Prenosna različica.** V paketu je datoteka `portable.txt.esempio`. Preimenujte jo v `portable.txt`: od tedaj so nastavitve in dnevniki v mapi `profilo` poleg programa, na primer na ključku USB. Namestitveni program `portable.txt` ne kopira.
+
+### Prvi zagon
+
+1. Če klicni znak še ni nastavljen, se samo odpre okno **Stazione** (Postaja): vpišite klicni znak in lokator (poglavje 15).
+2. **File › Nuovo contest…** (Datoteka › Novo tekmovanje…): izberite tekmovanje (poglavje 4).
+3. **Impostazioni › Radio, keyer e audio…** (Nastavitve › Radio, keyer in zvok…): povezava radia, PTT, CW, RTTY, zvok.
+4. **Impostazioni › Rete…** (Nastavitve › Omrežje…): cluster, UDP, spletni rezultat.
+5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavitve › Podatkovne zbirke › Prenesi posodobljena cty.dat in MASTER.SCP).
+6. Za fonijo: **Impostazioni › Macro e messaggi vocali…** (Nastavitve › Makri in glasovna sporočila…).
+
+### Posodabljanje podatkovnih zbirk
+
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavitve › Podatkovne zbirke › Prenesi posodobljena cty.dat in MASTER.SCP) prenese `cty.dat` s country-files.com (AD1C) in `MASTER.SCP` s supercheckpartial.com. Datoteki se shranita v profil; program ju takoj znova prebere in znova odpre tekmovanje, tako da se države in točke preračunajo. Sporočilo v spodnji vrstici pove, kaj je bilo posodobljeno.
+
+**Posodobitve programa.** Ob vsakem zagonu (po 15 sekundah) in nato vsakih 6 ur YA-CONTEST na GitHubu preveri, ali obstaja novejša različica. Privzeto naredi vse sam in **nikoli med tekmovanjem**: novo različico prenese v ozadju, preveri, da je datoteka enaka objavljeni (SHA-256, ki ga navaja GitHub), opozori z napisom spodaj in jo namesti **ob zaprtju programa**; naslednjič se odpre že posodobljen. Dnevnik, nastavitve in prenosni profil ostanejo. Način posodabljanja je odvisen od tega, kako ste program namestili:
+
+| Namestitev | Kako se posodablja |
+|---|---|
+| Windows z namestitvenim programom | Ob zaprtju se novi namestitveni program tiho zažene (če ste namestili za vse uporabnike, Windows zahteva skrbniško dovoljenje). |
+| Linux s paketom .deb | Prek apt, kot preostali sistem: paket sam doda podpisani arhiv YA-CONTEST, zato posodobitev pride prek **Posodobitve programske opreme** ali z ukazom `sudo apt update && sudo apt upgrade`; če ima sistem samodejne posodobitve (unattended-upgrades), se namesti tudi sama. Program tu samo opozarja. |
+| Prenosna mapa (zip za Windows, tar.gz za Linux, zip za macOS) | Ob zaprtju se novi paket prekopira čez mapo: vaše datoteke (profil, portable.txt) ostanejo nespremenjene. Mapa mora biti zapisljiva; če ni, se odpre stran izdaje. |
+
+**Aiuto › Aggiornamenti del programma** (Pomoč › Posodobitve programa) vsebuje: **Controlla adesso** (Preveri zdaj); **Installa ora l'aggiornamento scaricato (e riapri)** (Namesti preneseno posodobitev zdaj in znova odpri); **Controllo automatico all'avvio e ogni 6 ore** (Samodejno preverjanje ob zagonu in vsakih 6 ur) da/ne; **Scarica da solo e installa alla chiusura** (Prenesi samodejno in namesti ob zaprtju) da/ne (pri «ne» se odpre okno z vprašanjem: **Installa ora e riapri** (Namesti zdaj in znova odpri), **Alla chiusura** (Ob zaprtju), **Più tardi** (Pozneje), **Salta questa versione** (Preskoči to različico)); **Anche le versioni di prova** (Tudi preizkusne različice) da/ne (pri «ne» prihajajo samo uradne različice).
+
+Namestitev v Linuxu prek apt (samo enkrat; nato posodobitve prihajajo same):
+
+```
+wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
+sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+sudo apt update && sudo apt install ya-contest
+```
+
+Lahko pa prenesete `ya-contest_<versione>_amd64.deb` s strani izdaje in ga namestite z ukazom `sudo apt install ./ya-contest_<versione>_amd64.deb`: arhiv se doda sam. Ukaza sta `ya-contest` in `ya-contest-vhf`, obe postavki pa sta v meniju aplikacij (Radioamaterji). Za odstranitev vsega: `sudo apt purge ya-contest`.
+
+**Priložene podatkovne zbirke.** Paket že vsebuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokatorji UKV) in `vhfdb_eme_ghz.txt` (EME in GHz) v mapi programa `data/db`: check partial, N+1 in lokatorji delujejo takoj. Datoteka z enakim imenom v mapi profila `dati` nadomesti priloženo. Ob prvem zagonu in nato vsakih 7 dni program sam prenese posodobljena `cty.dat` in `MASTER.SCP` (tiho; sporočilo se pojavi samo, če je kaj novega). Lokatorji UKV z robota IARU se ne prenašajo sami, ker spletno mesto tega programom ne dovoli: ostane priložena kopija, dokler v mapo `dati` ne vstavite nove. Če check partial ne najde nobene podatkovne zbirke, se na plošči pojavi opozorilo z rešitvijo.
+
+**Impostazioni › Banche dati › Apri cartella banche dati…** (Nastavitve › Podatkovne zbirke › Odpri mapo podatkovnih zbirk…) odpre mapo `dati`. Vanjo lahko ročno prekopirate:
+
+| Datoteka | Uporaba |
+|---|---|
+| `*.dta` (Master.dta) | check partial; ime s «VHF» velja kot podatkovna zbirka UKV |
+| `*.scp` (MASTER.SCP) | check partial in N+1; dekoder C v RTTY ga uporablja za popravljanje klicnih znakov |
+| `*history*.txt` | call history: že znana izmenjava klicnega znaka. Če se ime začne s kodo tekmovanja (npr. `CQWWCW_history.txt`), velja samo za to tekmovanje |
+| `CALL3*` | lokatorji klicnih znakov (UKV) |
+| `*VHF*.csv` | lokatorji klicnih znakov (UKV) |
+| `*EME*.txt` | lokatorji postaj EME |
+| `groups.json`, `dxcc_matches_one_iota.json` | uradni seznam IOTA: ime skupine, preverjanje reference, predlagana referenca (glejte spodaj) |
+
+Podatkovne zbirke se preberejo ob zagonu, v ozadju; **Impostazioni › Banche dati › Ricarica le banche dati** (Nastavitve › Podatkovne zbirke › Znova naloži podatkovne zbirke) jih znova prebere brez ponovnega zagona.
+
+**Seznam IOTA.** Uradne datoteke z iota-world.org so namenjene osebni nekomercialni uporabi, zato niso v paketu in jih program ne prenaša sam. Prenesite jih sami s strani **Downloads** na iota-world.org (**Impostazioni › Banche dati › Elenco IOTA: pagina Downloads di iota-world.org…**): potrebni sta `groups.json` in `dxcc_matches_one_iota.json`. Vstavite ju v mapo `dati` (**Elenco IOTA: apri la cartella dove metterlo…**, Seznam IOTA: odpri mapo, kamor ga vstaviti) in znova naložite podatkovne zbirke. Če manjkata, se ob odpiranju tekmovanja s poljem IOTA enkrat prikaže opozorilo z rešitvijo; program deluje tudi tako, le brez imen skupin in brez preverjanja referenc.
+
+## 3. Glavno okno
+
+Od zgoraj navzdol:
+
+| Območje | Kaj vsebuje |
+|---|---|
+| Menijska vrstica | File, Modifica, Impostazioni, Aiuto (Datoteka, Uredi, Nastavitve, Pomoč); desno ime tekmovanja, klicni znak in ura UTC |
+| Trak radia | frekvenca, gumb načina dela, RUN/S&P, TUNE, stanje radia; desno pasovi tekmovanja |
+| Območje plošč | dnevnik, sprejeto besedilo, QTC, check partial, točke, cluster, zemljevid |
+| Vnosna vrstica | klicni znak, polja izmenjave, tri vrstice informacij; desno makri F1–F12 v 3 vrsticah × 4 stolpcih |
+| Statusna vrstica | zveze, točke, množitelji, QTC, ODX, rate; rezultat; ojačevalnik; desno oddano besedilo in sporočila |
+
+### Trak radia
+
+- **Frekvenca** v kHz, prebrana iz radia.
+- **Gumb načina dela**. Klik: naslednji način dela med tistimi, ki jih tekmovanje dovoljuje. Desni gumb: vsi načini dela (CW, SSB, RTTY, PSK, FT8, FT4, FM). Način dela, ki ga pravilnik ne dovoljuje, je označen z «non previsto dal regolamento: QSO a 0 punti» (pravilnik ga ne predvideva: zveza za 0 točk).
+- **RUN / S&P**. Klik: preklaplja med njima (tudi Alt+U). V RUN je gumb rumen.
+- **TUNE**: nosilec za uglaševanje (poglavje 10). Med uglaševanjem gumb spremeni barvo in šteje sekunde.
+- **Stanje radia**: ime radia in stanje povezave, split, RIT, keyer in hitrost CW, azimut rotatorja, morebitne napake RTTY.
+- **Pasovi tekmovanja** (desno, največ 10). Trenutni pas je poudarjen; za vpisani klicni znak so drugi pasovi obarvani: množitelj, nov, dvojnik (prečrtan). Klik na pas: QSY na zadnjo frekvenco, uporabljeno na tem pasu s trenutnim načinom dela, sicer na značilno frekvenco.
+
+### Statusna vrstica
+
+Levo: `QSO`, `Punti` (točke), `Molt.` (množitelji), `QTC`, `ODX` (UKV), `Rate` zadnjih 10 zvez; nato velik rezultat, stanje ojačevalnika in, če je vklopljeno, dušenje šuma `NR 1,2 %` (poraba CPE; klik = vklop/izklop). Desno: besedilo zadnje oddaje (`TX: …` ali `▶ F1 …` v foniji) in sporočila programa, ki po 8 sekundah izginejo.
+
+### Samodejna razporeditev
+
+Če je v **Visualizza › Disposizione pannelli…** (Pogled › Razporeditev plošč…) izbrano «automatica» (samodejna, privzeto), je razporeditev odvisna od širine okna, deljene z velikostjo, izbrano v Caratteri e dimensione (Pisave in velikost):
+
+| Širina | Razporeditev |
+|---|---|
+| manj kot 1200 px (kompaktna) | levo zemljevid pasu; nato dnevnik, pod njim sprejeto besedilo v digitalnih načinih dela; desno zavihki: Check, QTC, Punti, Mappa (točke, zemljevid) |
+| 1200–1700 px (srednja) | levo zemljevid pasu; dnevnik, stalni Check partial, zavihki (Mappa, QTC, Punti) |
+| nad 1700 px (široka) | levo zemljevid pasu; v sredini dnevnik, pod njim drug ob drugem sprejeto besedilo in QTC; desno Check zgoraj in zavihki spodaj (v UKV tekmovanjih z zemljevidom: velik zemljevid desno zgoraj, Check in Punti v zavihkih pod njim) |
+
+V UKV tekmovanjih je zemljevid izbiren: **Visualizza › Mappa nei contest VHF: sì/no — cambia** (Pogled › Zemljevid v UKV tekmovanjih: da/ne — spremeni) (privzeto da).
+
+Med stolpci je ločilna črta, s katero stolpce z vlečenjem miške razširite ali zožite (band map, dnevnik, check, točke/zemljevid); izbrane širine ostanejo, za vsako razporeditev posebej.
+
+Plošča **Testo ricevuto** (Sprejeto besedilo) se prikaže samo v digitalnih načinih dela (RTTY, PSK, FT8, FT4) in v CW z vklopljenim dekoderjem. Plošča **QTC** se prikaže samo v tekmovanjih s QTC (WAE). V tekmovanjih z lokatorji je zemljevid zemljevid lokatorjev. Zemljevid lokatorjev premikate z vlečenjem miške; kolešček spreminja povečavo (točka pod miško ostane na mestu); dvoklik = znova središčen na vaš lokator. Klik na piko za 15 sekund prikaže podrobnosti zveze: klicni znak, čas, pas, način dela, poslano in prejeto izmenjavo, km, točke in bonus. V naslovni vrstici zemljevida: **Etichette** (Oznake) (imena kvadratov, ko je prostor) in **Confini** (Meje) (obale in državne meje, tudi na zemljevidih con); izbire ostanejo. Možnost **Stati USA** (Zvezne države ZDA) prikaže 50 zveznih držav (Aljaska in Havaji v okvirčku spodaj): zeleno tiste, s katerimi je bila vzpostavljena zveza (po prejeti izmenjavi), s številom spodaj.
+
+**Trak rezultata.** Pod trakom radia, z veliko pisavo: zveze, točke, množitelji (če jih tekmovanje ima), QTC in rate. V traku radia poleg stanja radia: v UKV tekmovanjih **ODX** (klicni znak in km), z rezultatom desno v traku; na KV **rezultat**. V dnevniku zadnji stolpec prikazuje nove množitelje, v tekmovanjih z bonusi (IAC: nov kvadrat) pa bonus, pridobljen s to zvezo (npr. «bonus +500 JN61»).
+
+**Vrstice dnevnika.** Klik z desnim gumbom na vrstico dnevnika odpre okno za urejanje te zveze (OK shrani, Prekliči pusti nespremenjeno; rezultat se v vsakem primeru preračuna od začetka). Klik z desnim gumbom na prazen del dnevnika odpre meni, koliko vrstic prikazati (vse, zadnjih 5, 10, 15, 20). **Visualizza › Righe del log: … — cambia** (Pogled › Vrstice dnevnika: … — spremeni) zaporedoma preklaplja: vse, zadnjih 5, 10, 15, 20. S številom zavzame dnevnik višino teh vrstic, preostali prostor pa pripade sprejetemu besedilu in slapu.
+
+### Lastna razporeditev po območjih
+
+V **Visualizza › Disposizione pannelli…** (Pogled › Razporeditev plošč…) označite **Personalizzata** (Lastna) in za vsako ploščo izberite območje:
+
+| Območje | Položaj |
+|---|---|
+| Sinistra (levo) | levi stolpec |
+| Centro (sredina) | zgornji del sredine |
+| Centro in basso (sredina spodaj) | spodnji del sredine |
+| Destra in alto (desno zgoraj) | desni stolpec, zgoraj |
+| Destra in basso (desno spodaj) | desni stolpec, spodaj |
+| Nascosto (skrito) | plošča ni vidna |
+
+| Plošča | Privzeto območje |
+|---|---|
+| Log (dnevnik) | Centro |
+| Testo RTTY/CW (besedilo RTTY/CW) | Centro in basso |
+| QTC | Centro in basso |
+| Check partial | Destra in alto |
+| Punti (točke) | Destra in basso |
+| Cluster | Sinistra |
+| Mappa (zemljevid) | Destra in basso |
+
+Več plošč v istem območju postane zavihkov. Prazno območje izgine; brez sredine zadnji stolpec zavzame preostali prostor. Ločilnike med območji vlečete z miško, velikosti pa se ohranijo med zagoni. **Ripristina le zone di serie** (Obnovi privzeta območja) vrne zgornjo tabelo.
+
+> ℹ Opomba: Če ste QTC nastavili na «Nascosto», ga v WAE Ctrl+Z vrne v njegovo privzeto območje.
+
+### Pisave in velikost
+
+**Visualizza › Caratteri e dimensione…** (Pogled › Pisave in velikost…):
+
+| Polje | Kaj naredi |
+|---|---|
+| Interfaccia (vmesnik) | pisava menijev, plošč, gumbov in oken. Privzeto Inter (priložena, prečrtana ničla); ali sistemska pisava |
+| Spaziatura fissa (nespremenljiva širina) | pisava klicnih znakov, polj izmenjave, dnevnika, sprejetega besedila. Privzeto Roboto Mono (priložena, prečrtana ničla) |
+| Dimensione (velikost) | 80, 90, 100, 110, 125, 140, 160 %: poveča ali pomanjša celotno okno, vključno z besedilom |
+| Anteprima (predogled) | preizkusna vrstica v pisavi z nespremenljivo širino |
+
+Pisava vmesnika v celoti velja od naslednjega zagona; velikost in pisava z nespremenljivo širino takoj (nekatera polja od naslednjega zagona).
+
+**Po delih okna.** Pod splošnimi polji je tabela z eno vrstico za vsak del okna: Dnevnik, Bandmap in cluster, Check partial, Sprejeto besedilo (RTTY/CW), Točke, QTC, Zemljevid in Vnosna vrstica (klicni znak, polja izmenjave in informacijske vrstice pod njimi; tipke F1–F12 ne). Za vsakega izberite **pisavo** («come il resto» (kot ostalo) = splošna) in **velikost** v točkah, ki se nanaša na glavno besedilo dela (na primer klicne znake v check partial ali polje klicnega znaka); «auto» = privzeta velikost, navedena v oklepaju. Preostanek dela (naslovi, glave, polja) se sorazmerno poveča ali pomanjša, vključno s klicnimi znaki, narisanimi v bandmap, in oznakami zemljevida. Predogled prikazuje izbiro; **Ripristina** (Obnovi) vrne vrstico na «come il resto / auto», **Ripristina tutte le sezioni** (Obnovi vse dele) vrne vse. Izbire veljajo takoj po OK, brez ponovnega zagona, in se prištejejo splošni Velikosti (%).
+
+**Tema** (meni Visualizza › Tema, Pogled › Tema) izbere eno od šestih tem NBMODES-IC8TEM: **Chiaro** (Svetla), **Notte** (Noč), **Nero** (Črna), **Pastello azzurro** (Pastelno modra), **Malva** (Slezova) in **Scia meteorica** (Meteorska sled) (Notte, Nero in Scia meteorica so temne), ali, za ločilno črto, eno od treh lastnih tem YA-CONTEST, vse temne in namenjene dolgim sejam: **Arancione** (Oranžna: toplo rjavo ozadje, kontrolniki oranžni, opozorila zlatorumena), **Verde** (Zelena: temnozelena konzola, množitelji druge serije limetno zeleni) in **Rosso** (Rdeča: skoraj črno ozadje z rdečimi poudarki, malo modre svetlobe: primerna za noč). V treh temah ostanejo barve stanja razločne: nov klicni znak svetlomoder (v Rosso bledo zlat), nov množitelj rdeč, dvojnik siv prečrtan. Pika označuje uporabljeno temo; sprememba velja takoj, brez ponovnega zagona, tudi za band map, zemljevide in pogovorna okna, in ostane shranjena. Privzeta tema je Notte; kdor je uporabljal staro temno temo, najde Notte, kdor svetlo, najde Chiaro.
+
+### Plošče
+
+**Log (dnevnik).** Stolpci: UTC, Banda (pas), Modo (način dela), Nominativo (klicni znak, z «(dupe)» pri dvojnikih), Inviato (poslano), nato po en stolpec za vsako prejeto polje z oznakami tekmovanja, Pt (točke) in Molt. (novi množitelji; «×2», «×3», če zveza prinese več kot enega). Dvoklik na vrstico: urejanje zveze. Delete: izbriše izbrano zvezo. Po kliku v dnevnik zadostuje tipkati: črke, številke in Enter se vrnejo v polje klicnega znaka.
+
+**Check partial.** Štiri skupine: klicni znaki iz MASTER.SCP/Master.dta, ki vsebujejo, kar tipkate (ujemanje obarvano), **N+1** (klicni znaki, ki se razlikujejo za en znak, razvrščeni po značilni napaki v tem načinu dela), **Nel log** (v dnevniku: zadnje zveze s podobnimi klicnimi znaki; sivo tiste na trenutnem pasu), **Call history / locatore** (call history / lokator). Klik na klicni znak: prenese ga v polje klicnega znaka.
+
+**Množitelji po pasovih in načinih dela** (**Visualizza › Moltiplicatori per banda e per modo…** (Pogled › Množitelji po pasovih in načinih dela…) ali **Ctrl+M**): okno s tabelo za vsako vrsto množitelja (država, cona, IOTA, provinca…); pri vsaki doseženi vrednosti kljukica v stolpcih pasov in načinov dela (CW, SSB, DIG), kjer ste jo že dosegli, spodaj pa vsote. Posodablja se samo ob vsaki zvezi; polje **Cerca** (Išči) filtrira (npr. DL, 14, EU-031). Pod vsako tabelo je pregled: koliko ste jih dosegli od koliko možnih in seznam manjkajočih, če je množica znana (province, zvezne države ZDA, sekcije in drugi seznami tekmovanj; cone CQ 1–40 in ITU 1–90); pri IOTA, z naloženim uradnim seznamom, število po celinah (EU, AF, AS, NA, OC, SA, AN). Za množitelje, ki se štejejo po pasovih (na primer powiati v SP DX RTTY, 380 kratic), je tudi vrstica za vsak pas, «20 m: lavorati 12 su 380, mancano 368» (doseženih 12 od 380, manjka 368): klik jo odpre s seznamom tistih, ki na tem pasu manjkajo. Na zemljevidu možnost **Isole IOTA** (Otoki IOTA) prikaže dosežene skupine oranžno na ozadju vseh skupin seznama.
+
+**Andamento del rate** (Potek rate) (**Visualizza › Andamento del rate…** (Pogled › Potek rate…) ali **Ctrl+R**): okno, ki se samo posodobi po vsaki zvezi (in vsakih 30 sekund, ker se rate zadnjih minut spreminja tudi brez novih zvez). Dvojniki se ne štejejo.
+
+- Zgoraj rate v QSO/h: **ultimi 10 QSO** (zadnjih 10 zvez) in **ultimi 100 QSO** (zadnjih 100 zvez) (kot v statusni vrstici: število zvez, deljeno s časom od najstarejše med njimi do zdaj), **ultimi 60 minuti** (zadnjih 60 minut), **ultimi 10 minuti** (zadnjih 10 minut) ter **migliori 60 minuti** (najboljših 60 minut) in **migliori 10 minuti** (najboljših 10 minut) tekmovanja s časom, ko so se končale.
+- Zgornji graf: zveze v vsaki uri UTC, razdeljene po **pasu**, po **načinu dela** ali na **run / S&P** (možnost **Barre** (Stolpci)). Barve so stalne in razločne tudi za tiste, ki slabo razlikujejo barve; nad osem pasov ali načinov gredo zadnji med «ostale». Ko z miško preidete čez uro, se prikaže podrobnost: zveze, točke, novi množitelji, razdelitev po pasu/načinu, run in S&P, kumulativne vsote in, če obstaja, prejšnji dnevnik ob isti uri.
+- Graf pod njim, z enako časovno osjo: kumulativne **zveze**, **točke na zvezo** ali **rezultat** (možnost **Cumulato** (Kumulativno)). Pikčasta črta se nadaljuje do konca tekmovanja z rate zadnjih 60 minut.
+- **Confronta con** (Primerjaj z): dnevnik istega tekmovanja (običajno iz lanskega leta) iz mape dnevnikov ali **Altro file…** (Druga datoteka…); prikaže se črtkano, poravnan po urah od začetka, s kumulativnimi zvezami ali točkami. **Togli** (Odstrani) ga skrije.
+- Tabeli **Per banda** (Po pasu) in **Per modo** (Po načinu dela): zveze, točke, novi množitelji, delež celote in zveze v zadnji uri.
+- **Proiezione a fine contest** (Napoved ob koncu tekmovanja): začetek (polna ura prve zveze) in konec (iz trajanja po pravilih, če ga definicija navaja), povprečni in trenutni rate, koliko zvez bo na koncu pri trenutnem in pri povprečnem rate ter ocenjeni rezultat z zdajšnjimi množitelji (v resnici še rastejo: gre za previdno oceno).
+- **Obiettivo** (Cilj): vpišite število zvez ali točk; okno pove, koliko manjka in kakšen rate je potreben do konca, v primerjavi s trenutnim. Cilj ostane shranjen.
+
+**Punteggio (točkovanje).** Tabela po pasovih z zvezami, točkami in stolpcem za vsako vrsto množitelja, nato vsote, rezultat, formula, (od 50 MHz navzgor) stolpca **Media pt** (Povprečje t.) (točke na zvezo, po izračunu v pravilniku) in **Media km** (Povprečje km) (dejansko povprečje razdalje, brez množiteljev in bonus točk), dvojniki, rate zadnjih 10 in 100 zvez ter trajanje.
+
+**Bandmap e cluster (zemljevid pasu in cluster).** Spoti s trenutnega pasu v zadnjih 30 minutah, na frekvenčnem ravnilu, na katerega lahko kliknete (poglavje 11).
+
+**Mappa (zemljevid).** Trije pogledi iz spustnega menija plošče: **Locatori (VHF)** (lokatorji, UKV), **Zone CQ** (cone CQ), **Zone ITU** (cone ITU). Začetni pogled je odvisen od tekmovanja.
+
+- Lokatorji: doseženi kvadrati zeleno, krožnice 250, 500, 750 in 1000 km, črta za vsako zvezo (najdaljša, ODX, rumeno), izsek rotatorja, iskana postaja kot vijoličast kvadratek, ODX izpisan spodaj. Potreben je vaš lokator v Stazione.
+- Cone: zemljevid sveta z doseženimi conami zeleno in cono trenutnega klicnega znaka rumeno; spodaj «zone lavorate: n/40» (dosežene cone: n/40 ali n/90).
+
+## 4. Odpiranje tekmovanja in glava Cabrillo
+
+### Novo tekmovanje
+
+**File › Nuovo contest…** (Datoteka › Novo tekmovanje…) odpre seznam tekmovanj. V polje **Cerca** (Išči) vpišite del imena ali kode Cabrillo. Vsaka vrstica prikazuje ime, kodo Cabrillo, načine dela, obdobje in različico pravilnika. Desno izberete pas (**Tutti** (Vsa), **HF**, **VHF / UHF / SHF**) in prikaz: **seznam** (dve vrstici na tekmovanje, privzeto) ali **tabela** (ena vrstica na tekmovanje s stolpci Tekmovanje, Cabrillo, Načini dela, Pasovi, Kdaj; klik na naslov stolpca razvrsti, ponovni klik obrne vrstni red; celotno besedilo se prikaže, ko se z miško postavite nanj). Izbrani prikaz ostane. Tekmovanja, namenjena postajam druge države ali taka, v katerih se iz vaše države ne dobijo točke, so prikazana **sivo** z razlogom poleg imena (npr. «in classifica solo stazioni in Germania» – na lestvici samo postaje v Nemčiji, «da fuori W/VE non si fanno punti» – zunaj W/VE se točke ne dobijo); država se določi iz klicnega znaka v **Stazione** (Postaja). Še vedno jih je mogoče izbrati. **Apri** (Odpri) ali dvoklik: tekmovanje se odpre z novim dnevnikom `CODICE_AAAAMMGG_HHMM.yalog` v mapi dnevnikov.
+
+Ob zagonu program znova odpre zadnje tekmovanje in zadnji dnevnik. Če se tekmovanje odpre brez določenega dnevnika, je datoteka `CODICE_AAAA.yalog`.
+
+**File › Apri log…** (Datoteka › Odpri dnevnik…) odpre obstoječi dnevnik `.yalog`; tekmovanje se izpelje iz imena datoteke (del pred prvim «_»).
+
+Ob odprtju tekmovanja:
+
+- če trenutni način dela ne spada v tekmovanje, se preklopi na prvi način dela tekmovanja;
+- če pas ne spada v tekmovanje, se preklopi na pas tekmovanja;
+- polja izmenjave in stolpci dnevnika sledijo pravilniku;
+- podatki glave in kategorija se vrnejo na vrednosti, shranjene za to tekmovanje.
+
+### Datoteka dnevnika
+
+Dnevnik `.yalog` je besedilna datoteka, v katero se samo dopisuje: vsak vnos, sprememba, izbris in QTC je vrstica, ki se takoj zapiše na disk. Če se računalnik ugasne, se izgubi največ zveza, ki je v delu; vrstica, ki po sesutju ostane napol zapisana, se pri ponovnem branju preskoči. **File › Apri cartella dei log** (Datoteka › Odpri mapo dnevnikov) odpre mapo.
+
+### Podatki in kategorija tega tekmovanja
+
+**Impostazioni › Dati e categoria di questo contest…** (Nastavitve › Podatki in kategorija tega tekmovanja…) vsebuje glavo Cabrillo, EDI in spletni rezultat. Zgoraj **Stazione in questo contest** (Postaja v tem tekmovanju): klicni znak in lokator, uporabljena samo v tem tekmovanju (privzeto sta splošna iz **Impostazioni › Stazione** (Nastavitve › Postaja); na primer priložnostni klicni znak ali lokator pri delu s premične lokacije). V traku radia se pred frekvenco prikažeta klicni znak in lokator odprtega tekmovanja. Vsako tekmovanje ima lastne vrednosti; prvič se prevzamejo trenutne.
+
+| Polje | Kaj naredi |
+|---|---|
+| Nome, Email, Club (ime, e-pošta, klub) | glava dnevnika |
+| Operatori (multi-op) (operaterji) | klicni znaki operaterjev |
+| Operatore (operater) | SINGLE-OP, MULTI-OP, CHECKLOG |
+| Assistenza (pomoč) | NON-ASSISTED, ASSISTED (če uporabljate cluster, RBN ali skimmer) |
+| Banda (pas) | ALL ali en sam pas (tudi VHF/UHF/SHF, npr. 20M, 2M, 432) |
+| Potenza (moč) | HIGH, LOW, QRP (omejitve so v pravilniku) |
+| Modo (način dela) | MIXED, CW, SSB, RTTY, DIGI, FM; v tekmovanjih z enim samim načinom dela vseeno velja način dela tekmovanja |
+| Trasmettitori (oddajniki) | ONE (multi-single), TWO (multi-two), LIMITED, UNLIMITED (multi-multi), SWL |
+| Stazione (postaja) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
+| Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
+| Tempo (čas) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (samo če jih pravilnik dovoljuje) |
+
+Kategorija pri delu več operaterjev služi tudi za izbiro pravil oddajanja (poglavje 12). Z overlayem **CLASSIC** (CQ WW in CQ WPX) program sam izračuna tudi rezultat Classic poleg običajnega (poglavje 5, *Ure delovanja in premori*); brez besede CLASSIC v kategoriji ga ne računa. Cabrillo vsebuje kategorijo, ki ste jo izbrali. V IOTA že shranjena beseda DXPEDITION ostane.
+
+## 5. Vnos zvez
+
+### Polje klicnega znaka in izmenjava
+
+Vpišite klicni znak: vse se samo pretvori v velike črke. Od 3 znakov naprej se pod polji prikažejo tri vrstice:
+
+1. država, celina, cona CQ, razdalja v km in azimut;
+2. **DOPPIO su questa banda** (dvojnik na tem pasu, sivo) ali **Nuovo moltiplicatore: …** (nov množitelj) ali **Nuovo · n punti** (nov · n točk). Klicni znak se obarva kot v N1MM: **zeleno**, če je vreden vsaj dva različna množitelja (npr. cono CQ in državo), **rdeče**, če je vreden enega, prečrtan, če je dvojnik;
+3. z vklopljenim QRZ.com ime, kraj, lokator, QSL manager in LoTW (poglavje 13).
+
+Polja izmenjave se spreminjajo glede na tekmovanje in, če pravilnik tako določa, glede na klicni znak (npr. W/VE ali DX). V vnosni vrstici je za klicnim znakom najprej tisto, kar pošiljate: **RST tx** (mogoče ga je spremeniti, na primer v mešani zvezi CW/SSB) in krepko **številka** ter drugi poslani podatki, če jih tekmovanje zahteva; nato tisto, kar prejemate (**RST rx**, številka, lokator, množitelj). Polje RST se samo izpolni z 599 (59 v foniji) in sledi spremembi načina dela: pri prehodu s CW na SSB se 599 spremeni v 59 in obratno (raport, ki ste ga vpisali sami in ni 59/599, ostane). Polji cone CQ in ITU se izpolnita iz cty.dat; če cono popravite, ostane vaša. Call history izpolni prazna polja z že znano izmenjavo.
+
+**Premikanje med polji.** Preslednica ali Tab: naslednje polje; v smeri naprej se že izpolnjeno polje RST preskoči. Shift+Tab: prejšnje polje.
+
+**Skrajšane številke.** Z vklopljenimi **Numeri abbreviati** (Skrajšane številke; privzeto vklopljeno, poglavje 15) lahko v zaporedni številki vpisujete N = 9, T ali O = 0, A = 1: «1TN» se med tipkanjem spremeni v 109. V dnevnik se zapišejo številke.
+
+### Enter: ESM ali slog CT/QARTest
+
+Izbere se v **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Nastavitve › Radio, keyer in zvok… › Tipka Enter). Privzeto je ESM.
+
+**ESM (kot v N1MM)**, v RUN:
+
+| Položaj | Enter naredi |
+|---|---|
+| polje klicnega znaka prazno | F1 (CQ) |
+| klicni znak je dvojnik | F6 (QSO B4) |
+| nepopolna izmenjava | F5 + F2 (njegov klicni znak in izmenjava) in fokus na naslednje polje |
+| popolna izmenjava | F3 (TU) in shrani zvezo |
+
+V S&P:
+
+| Položaj | Enter naredi |
+|---|---|
+| polje klicnega znaka prazno | nič |
+| nepopolna izmenjava | F4 (moj klicni znak) in fokus na naslednje polje |
+| popolna izmenjava | F2 (izmenjava) in shrani |
+
+V foniji sta F5 + F2 dve glasovni sporočili zaporedoma, z vklopljenim PTT.
+
+**Slog CT/QARTest**: Enter shrani zvezo, ko je izmenjava popolna; Ins = njegov klicni znak in izmenjava; + = F3 (TU) in shrani.
+
+Tipka **Ins** pošlje «njegov klicni znak + izmenjava» tudi v načinu ESM.
+
+### Preverjanja pred vpisom
+
+Pred vpisom program preveri polja:
+
+| Polje | Preverjanje |
+|---|---|
+| Lokator | 6 znakov (ali 8; 4 tam, kjer pravilnik to dovoljuje), veljaven |
+| Kvadrat s 4 znaki | veljaven (npr. JN61) |
+| Zaporedna številka | samo števke, največ 5 |
+| Cona CQ | 1–40 |
+| Cona ITU | 1–90 |
+| Polje s seznamom | vrednost je na seznamu dovoljenih (province, zvezne države, sekcije…) |
+
+V tekmovanjih UBA (UBA DX, PSK63, Spring, ON Contest) **sekcija UBA, ki je ni na seznamu**, ne blokira: zveza se vpiše tako, kot je napisana, pod polji pa se prikaže «⚠ sezione … non in elenco — accettata come scritta» (sekcija … ni na seznamu – sprejeta, kot je napisana); zveza pride tudi med zveze za preverjanje (File › Verifica del regolamento). «XXX» (nečlani) je na seznamu: brez opozorila, vendar se v UBA DX ne šteje kot množitelj. Belgijski posebni klicni znaki (OR, OS, OQ, OP0…) se štejejo kot samostojna predpona, izračunana kot v WPX (OR50UBA → OR50, OS0S → OS0).
+
+Če polje ne ustreza, se zveza ne shrani: sporočilo pove, kaj je narobe, in fokus gre na to polje. **Ctrl+Enter** jo vseeno shrani.
+
+Poleg tega so tu **mehka opozorila**, najpogostejše napake pri preverjanju dnevnikov:
+
+- klicnega znaka ni v podatkovnih zbirkah, so pa tam podobni («forse …», «morda …»);
+- lokator drugačen od znanega za ta klicni znak (zunaj UKV tekmovanj; za UKV glejte spodaj);
+- zaporedna številka precej višja od prejetih v zadnjih dveh urah (potrebnih je vsaj 10 zvez).
+
+- IOTA: referenca, ki je na seznamu ni, pripada drugi državi DXCC kot klicni znak ali se razlikuje od tiste, ki izhaja za ta klicni znak (iz dnevnika, iz call history, iz spota clustra ali iz države).
+
+Ob prvem Enter se prikaže opozorilo (rumeno, z «Invio di nuovo per registrare» — znova Enter za vpis); ob drugem Enter se zveza shrani.
+
+**UKV tekmovanja: potrditev lokatorja.** V tekmovanjih z izmenjavo lokatorja (od 50 MHz navzgor), če se prejeti lokator ne ujema z lokatorjem iz prejšnje zveze z isto postajo v tem dnevniku, iz call history ali iz podatkovnih zbirk (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), se pred vpisom prikaže kratko vprašanje, na primer «JN61FW atteso (call history): registro JN61FX?» (pričakovan JN61FW (call history): vpišem JN61FX?). **Enter** = Da, zveza se vpiše z vpisanim lokatorjem; **Esc** = Ne, vrnete se v polje lokatorja in ga popravite. Če je postaja znana v več kvadratih in je vpisani lokator eden od njih, ne vpraša ničesar. Nenavadne razdalje se med delom ne javljajo, samo pri preverjanju pravilnika.
+
+### IOTA: skupina in množitelj v drugem načinu dela
+
+V tekmovanjih s poljem IOTA (RSGB IOTA):
+
+- ko je v polju referenca, se v prvi vrstici pod polji prikaže **riferimento · nome del gruppo** (referenca · ime skupine) (npr. «EU-017 · Eolie (Aeolian) Islands»); potreben je seznam IOTA v mapi `dati` (poglavje 2);
+- po vpisu klicnega znaka se prazno polje IOTA samo izpolni s pričakovano referenco: najprej iz dnevnika tekmovanja, nato iz call history, nato iz zadnjega spota clustra z referenco v komentarju, na koncu iz države DXCC, če ustreza eni sami skupini IOTA (npr. G = EU-005). Če jo popravite, ostane vaša;
+- rumena opozorila: neobstoječa referenca, druge države DXCC, drugačna od pričakovane;
+- v tekmovanjih, kjer isti množitelj velja po pasu **in tudi po načinu dela** (IOTA: CW in SSB), se, če je referenca dosežena v enem načinu in v drugem ne, prikaže na primer «IOTA EU-005 lavorata in CW su 20 m, manca in SSB» (IOTA EU-005 dosežena v CW na 20 m, manjka v SSB): čas je, da prosite za QSY na fonijo ali da se spomnite, ko postaja preide na SSB.
+
+### Ukazi v polju klicnega znaka
+
+Vpišite in pritisnite Enter:
+
+| Vpišete | Zgodi se |
+|---|---|
+| frekvenca v kHz (npr. `14025.3`) | QSY na to frekvenco |
+| frekvenca pod 1000 (npr. `025.3`) | QSY znotraj istega pasu: trenutni MHz ostanejo |
+| `CW`, `SSB`, `USB`, `LSB`, `RTTY`, `FT8`, `FT4`, `PSK` | sprememba načina dela |
+
+### Dvojniki, množitelji in točke
+
+Rezultat se samo preračuna ob vsaki zvezi, spremembi ali izbrisu. Dvojniki ostanejo v dnevniku z «(dupe)» in so vredni nič.
+
+**Postaje /MM v CQ WW (CW, SSB in RTTY).** Pomorske premične postaje nimajo države: veljajo samo kot množitelj cone, nikoli kot država, brez opozoril. Cona je tista, ki jo prejmete (ne ponudi se cona domačega klicnega znaka in se ne primerja s cty.dat); točke se računajo po celini te cone (I2XYZ/MM v coni 15 je za Italijana vreden 1 točko, ne nič kot ista država). Cone na meji dveh celin (20, 28, 40) in /MM brez cone veljajo kot druga celina. V WPX /MM ne spremeni predpone. Poslana zaporedna številka je najvišja že poslana + 1, zato se po izbrisu ne ponovi. Ali je tekoča ali od 001 na vsakem pasu, določa pravilnik tekmovanja (IARU R1 VHF/UHF/µW in skoraj vsa UKV tekmovanja na km: za vsak pas; Field Day di Ferragosto: tekoča): izbira je navedena v **Impostazioni › Dati e categoria di questo contest** (Nastavitve › Podatki in kategorija tega tekmovanja), vrstica «Progressivo» (zaporedna številka).
+
+### Popravljanje dnevnika
+
+| Dejanje | Kako |
+|---|---|
+| Uredi zvezo | dvoklik na vrstico ali **Modifica › Modifica QSO selezionato (o l'ultimo)** (Uredi › Uredi izbrano zvezo (ali zadnjo)) |
+| Izbriši zvezo | Delete na vrstici ali **Modifica › Cancella QSO selezionato** (Uredi › Izbriši izbrano zvezo) |
+| Razveljavi zadnjo spremembo | **Ctrl+Shift+Z** ali **Modifica › Annulla ultima modifica al log** (Uredi › Razveljavi zadnjo spremembo dnevnika) |
+| Počisti vnosno vrstico | **Alt+W** |
+
+Okno **Modifica QSO** (Urejanje zveze):
+
+| Polje | Kaj naredi |
+|---|---|
+| Ora UTC (aaaa-mm-gg hh:mm:ss) (čas UTC) | čas zveze |
+| Frequenza (kHz) (frekvenca, kHz) | pas se preračuna iz frekvence |
+| Modo (način dela) | način dela zveze |
+| Nominativo (klicni znak) | |
+| Ricevuto: RST, Ricevuto: Locatore, … (Prejeto: RST, Prejeto: Lokator, …) | po eno polje za vsako postavko izmenjave tekmovanja (kot ločena polja ADIF: RST_RCVD, SRX, GRIDSQUARE…); če ima zveza dodatne vrednosti, se pojavi **Ricevuto: altro** (Prejeto: drugo) |
+| RST inviato (Poslani RST) | če ga spremenite in se ne dotaknete poslane izmenjave, se posodobi tudi izmenjava (RST_SENT v ADIF) |
+| Progressivo inviato (poslana zaporedna številka) | če spremenite številko in se ne dotaknete poslane izmenjave, se posodobi tudi izmenjava |
+| Scambio inviato (poslana izmenjava) | kot se prikaže v Cabrillo (npr. 599 015) |
+
+Ureja se kopija: zveza v dnevniku se spremeni šele po OK. Razveljavitev velja za vnose, spremembe in izbrise, opravljene od odprtja dnevnika.
+
+### Ure delovanja in premori (Ctrl+O)
+
+Mnoga pravila omejujejo ure delovanja enega operaterja: CQ WPX 36 ur od 48, WAE 36 od 48, ARRL 10 m 36 od 48, Sweepstakes 24 od 30 (vse postaje), ARRL RTTY Roundup 24 od 30 z največ dvema premoroma, NAQP 10 od 12, IOTA 12 od 24 v kategoriji 12 ur, CQ WW in WPX «Classic» 24 od 48, UKV «6 ur» v največ dveh obdobjih. CQ WW, ARRL DX in IARU HF omejitev nimajo. **Visualizza › Ore di attività e pause** (Pogled › Ure delovanja in premori) (Ctrl+O) prikazuje za kategorijo, izbrano v *Dati e categoria di questo contest* (Podatki in kategorija tega tekmovanja):
+
+- pravila: največ ur, najkrajši premor, največje število premorov ali obdobij, pravilo 10 minut in menjave pasu na uro pri multi, z virom v pravilih (še nepotrjene omejitve so označene kot začasne);
+- z veliko pisavo porabljene ure, preostale (zeleno, oranžno pod 30 minut, rdeče, ko so porabljene), premor, ki poteka, in koliko premora morate še narediti do konca;
+- časovno os tekmovanja: delovanje modro, veljavni premori zeleno, prekratke vrzeli (ki se štejejo kot delovanje) oranžno, napovedani premori nad trakom, «zdaj» rdeče;
+- seznam odsekov brez zvez, s tistimi, ki veljajo kot premor, in tistimi, ki ne;
+- nasveti: ob kateri uri se ure porabijo, če boste oddajali brez premora, koliko premorov ostane, ure dneva z doslej najmanj zvezami (najprimernejše za postanek).
+
+**Kako se štejejo.** Kot pri preverjanju dnevnikov je vsaka minuta z vsaj eno zvezo (ali QTC v WAE) delovanje; niz minut brez zvez je veljaven premor samo, če doseže najkrajše trajanje, sicer se šteje kot delovanje. Med dvema zvezama zato pustite minuto več od najmanjše: za premor 60 minut po zvezi ob 12:00 naslednjo ob 13:01 ali pozneje (12:00 → 13:00 pusti samo 59 prostih minut). Čas pred prvo zvezo in po zadnji je premor; v Stew Perry se tudi te minute štejejo kot delovanje, če je vrzel krajša od 30 minut. V ARRL RTTY Roundup veljata samo dva najdaljša premora. Če omejitev prekoračite, program pove, od katere ure in koliko zvez tvega, da ne bodo upoštevane (mnoga pravila štejejo samo prve ure). Gre le za opozorilo: lahko nadaljujete z vpisovanjem, dodatne zveze pa ostanejo v dnevniku in v rezultatu (tudi v Sweepstakes, 24 ur od 30): odloči log checker.
+
+**Rezultat Classic.** Če je v kategoriji overlay CLASSIC (CQ WW, CQ WPX), se pod rezultatom prikaže «Classic (prime 24 h di attività)» (Classic, prvih 24 h delovanja) z rezultatom samo iz prvih 24 ur delovanja, štetih kot zgoraj s premori najmanj 60 minut: pravilnik pravi, da se, če ima dnevnik več, štejejo samo prvih 24. Če ste jih prekoračili, vrstica navede, od katerega časa se zveze v Classic ne štejejo; običajni rezultat ostane iz celotnega dnevnika. Ista vrstica je v povzetku in v preverjanju pravilnika.
+
+**Napovedani premori.** «Inizio pausa» (Začetek premora) in «Fine pausa» (Konec premora) označita premor, ki ga pravkar delate; «Aggiungi pausa…» (Dodaj premor…) ga vpiše ročno (`gg/mm hh:mm - gg/mm hh:mm` ali samo `hh:mm - hh:mm`, z opombo za podpičjem). Program pove, ali je veljaven, ali je prekratek ali je v njem zveza. Vedno se štejejo minute brez zvez v dnevniku: napoved premora služi za njegovo spremljanje. Začetek tekmovanja se izpelje iz pravil in iz prve zveze; z «Cambia inizio…» (Spremeni začetek…) ga izberete sami.
+
+Ko ostane 30 in 10 minut delovanja ter ko se porabijo, se v spodnjem traku pojavi opozorilo (izklopi se v istem oknu).
+
+**Ura.** Ob zagonu program vpraša za čas strežnika NTP (pool.ntp.org, nato time.google.com) in opozori, če ura računalnika odstopa za več kot 2 sekundi, ter pove za koliko: treba jo je popraviti v Windows pred tekmovanjem, ker časi zvez prihajajo iz računalnika. Čas računalnika se ne spremeni. Preverjanje se izklopi ali takoj ponovi v oknu ur delovanja; če ni omrežja ali so vrata UDP 123 zaprta, se ne zgodi nič.
+
+### Preverjanje pravilnika in zveze za preverjanje
+
+**File › Verifica del regolamento** (Datoteka › Preverjanje pravilnika) preveri dnevnik pred pošiljanjem: kategorijo, moč, poslano v izmenjavi, nad največjo za kategorijo (ARRL DX zunaj W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)»), nedovoljene zveze ali zunaj segmenta, ure delovanja in premore, rezultat Classic, če je prijavljen, pravilo 10 minut in menjave pasu pri multi, zaporedne številke, ki ne naraščajo, kam in kdaj poslati dnevnik. Pod tem je seznam **QSO da rivedere** (zveze za preverjanje), ena na vrstico z razlogom:
+
+- klicni znak, ki ga ni v MASTER.SCP (pri /P, /MM in podobnih velja tudi domači klicni znak): «unico, non in MASTER.SCP» (edini, ni v MASTER.SCP), če ste z njim imeli samo eno zvezo, sicer kolikokrat;
+- brez naloženega MASTER.SCP vsi edinstveni klicni znaki;
+- cona CQ ali ITU drugačna od pričakovane: iz call history ali iz cty.dat v državah z eno samo cono (za ZDA, Kanado, azijsko Rusijo, Avstralijo, Brazilijo in druge države z več conami samo iz call history). Postaje /MM v CQ WW se ne primerjajo.
+- UKV tekmovanja: razdalja nad verjetnim maksimumom za pas in način dela, «spesso un locatore copiato male» (pogosto napačno sprejet lokator). Maksimumi v foniji in CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 in 9 cm 1000, 6 in 3 cm 900, 24 GHz 600, milimetrski valovi 400–200; s FT8/FT4 in meteor scatter (MSK144, JT6M, FSK441) nekoliko več (2 m: 2500 in 2400 km). Pas 6 m (Es, F2) se ne preverja.
+- ARRL 160 m: sekcija ARRL/RAC, ki se ne ujema z območjem klicnega znaka (npr. W1ABC, ki daje STX; KH6 = PAC, KL7 = AK, KP4 = PR ali VI, VE3 = ONE/ONN/ONS/GH). Med zvezo se enako opozorilo prikaže pod polji («— accettata come scritta», sprejeta, kot je napisana) in zveza se vpiše, kot je: v ZDA se lahko oddaja tudi zunaj lastnega območja, prenosni «W1ABC/5» velja za območje 5.
+- vrednost, prejeta zunaj seznama (npr. «sezione QQQ non in elenco» v tekmovanjih UBA ali powiat v SP DX RTTY, ki ga ni na uradnem seznamu).
+
+**ARRL 10 m, mešana izmenjava.** W/VE in XE (tudi KH6 in KL7) dajejo zvezno državo ali provinco, DX postaje zaporedno številko. Če DX postaja da kratico ali W/VE/XE da številko, se zveza vpiše, kot je napisana, z opozorilom pod polji («… — accettato come scritto», sprejeto, kot je napisano), ki ne blokira; preverjanje pravilnika navede, koliko jih je. Zveza ima svoje točke; številka namesto zvezne države ne da množitelja, medtem ko pri DX postaji množitelj vseeno izhaja iz klicnega znaka.
+
+**Dvoklik** na vrstico odpre **Modifica QSO** (Urejanje zveze); po OK se seznam posodobi. Pravilni klicni znaki ostanejo, kot so: seznam služi za njihovo ponovno preverjanje, ničesar ne odstrani.
+
+V WAE sledi seznam **QTC da rivedere** (QTC za preverjanje), ena vrstica na serijo: čas zunaj obdobja tekmovanja; klicni znak v prejeti vrstici, ki ga ni v MASTER.SCP (če je naložen); nepopolna serija (manj vrstic, kot je navedeno v «n/m») ali vrstica brez časa, klicnega znaka ali številke; številčenje lastnih serij preskočeno, ponovljeno ali nazaj in serija od iste postaje prejeta dvakrat; več kot 10 QTC z isto postajo; zveza, predana sami postaji; QTC v nedovoljeni smeri (EU-EU ali DX-DX v CW/SSB).
+
+## 6. Makri F1–F12
+
+Tipke F1–F12 (ali gumbi desno od vnosne vrstice) pošljejo makro trenutnega načina dela: CW, RTTY (tudi PSK in drugi digitalni načini) ali glasovno sporočilo v SSB, FM in AM. Na gumbu je oznaka makra.
+
+**Desni gumb miške na gumbu**: odpre se **Macro e messaggi vocali** (Makri in glasovna sporočila) neposredno na polju te tipke in tega načina dela.
+
+### Privzeti makri
+
+| Tipka | CW | RTTY | SSB (oznaka) |
+|---|---|---|---|
+| F1 | `CQ TEST * * TEST` | `CQ TEST * * TEST` | CQ |
+| F2 | `{EXCH}` | `! {EXCH} {EXCH} !` | Scambio (izmenjava) |
+| F3 | `TU *` | `TU * TEST` | TU |
+| F4 | `*` | `* *` | Mio call (moj klicni znak) |
+| F5 | `!` | `!` | Suo call (njegov klicni znak) |
+| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
+| F7 | `?` | `AGN?` | ? |
+| F8 | `AGN` | `AGN AGN` | AGN |
+| F9 | `NR?` | `NR? NR?` | NR? |
+| F10 | `{SPOT}` | `QRV QTC?` | Spot |
+| F11 | `{WIPE}` | `{WIPE}` | Wipe |
+| F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+### Spremenljivke
+
+| Spremenljivka | Nadomesti se z |
+|---|---|
+| `*` ali `{MYCALL}` | vašim klicnim znakom |
+| `!` ali `{CALL}` | klicnim znakom iz polja |
+| `#` ali `{NR}` | zaporedno številko za pošiljanje (3 števke) |
+| `{EXCH}` | izmenjavo za pošiljanje glede na tekmovanje |
+| `{LOC}` | vašim lokatorjem |
+| `{WIPE}` | ne oddaja: počisti vnosno vrstico |
+| `{SPOT}` | ne oddaja: v cluster pošlje spot klicnega znaka iz polja na trenutni frekvenci |
+| `<` in `>` (samo CW) | hitrost +2 ali −2 WPM od tega mesta; na koncu sporočila se vrne prvotna |
+| `{CR}` (samo RTTY) | nova vrstica na tem mestu |
+
+V CW se 599 vedno spremeni v 5NN; v zaporedni številki se ničle in devetice krajšajo glede na **Numeri tagliati in CW** (Skrajšane številke v CW, poglavje 15). Cone in druga polja ostanejo vedno v številkah: v CQ WW se pošlje «5NN 15», tudi če je zaporedna številka zveze enaka številki cone. V ARRL DX zunaj W/VE se moč pošlje točno tako, kot jo vpišete v *Potenza (W)* (moč (W)) v podatkih postaje («5NN 100», «5NN 1000»): brez samodejnega 1K ali KW in brez skrajšanih številk; če imate raje «KW» ali «1TT», ju vpišite v makre.
+
+### Samodejna nova vrstica v RTTY
+
+V razdelku RTTY okna makrov je **A capo automatico — A capo prima e dopo ogni macro RTTY (consigliato)** (Samodejna nova vrstica — nova vrstica pred vsakim makrom RTTY in po njem, priporočeno), privzeto vklopljeno. Vsak makro se začne v novi vrstici in konča z novo vrstico, kot v MMTTY in v tekmovalnih programih: prejemnik vidi vsako oddajo v svoji vrstici. Če je izklopljeno, se odda samo besedilo, ki mu sledi presledek.
+
+### Uvoz makrov iz N1MM
+
+**File › Importa › Macro N1MM (.mc)…** (Datoteka › Uvozi › Makri N1MM (.mc)…) prebere eno ali več datotek `.mc`. Uporabijo se tipke F1–F12 prvega razdelka (RUN); naslednji makri S&P se ne berejo. Skupina se določi takole: datoteka z WAV ali s «SSB» v imenu → glasovna sporočila; «Digi» ali «RTTY» v imenu ali `{TX}` v besedilu → RTTY; sicer CW. Spremenljivke N1MM se pretvorijo (`{SENTRST}` → 599, `#` → `{NR}`); tiste, ki jih YA-CONTEST ne pozna, se odstranijo.
+
+## 7. CW
+
+### Oddaja
+
+Keyer se izbere v **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Nastavitve › Radio, keyer in zvok › Tipkanje CW):
+
+| Izbira | Kako oddaja |
+|---|---|
+| none | brez keyerja |
+| winkeyer | WinKeyer na izbranih vratih; hitrost, teža in časi PTT prihajajo iz YA-CONTEST |
+| dtr / rts | linija DTR ali RTS serijskih vrat (tudi istih kot CAT, prek notranjega mostu) |
+| audio | ton CW v zvočni vhod radia, ki ostane v USB/AM/FM |
+| cat | CW ustvari radio prek CAT, če Hamlib to omogoča |
+
+Pri DTR/RTS, če PTT uporablja isto linijo kot keyer, ločen PTT ni uporabljen.
+
+**Hitrost.** PgUp / PgDn: ±2 WPM, takoj tudi na keyerju (od 10 do 60 WPM). Hitrost ostane shranjena. V makrih jo `<` in `>` spreminjata za del besedila.
+
+**Teža.** **Peso del CW** (Teža CW): 50 = normalna (črtica = 3 pike), višja = težji znaki, od 25 do 75. Velja za DTR/RTS, WinKeyer in audio.
+
+**Esc** takoj ustavi oddajo, ne glede na to, kje je fokus.
+
+Oddano besedilo se prikaže rdeče v plošči **Testo ricevuto** (Sprejeto besedilo), v novi vrstici, **znak za znakom, tako kot odhaja** (z WinKeyerjem in s keyerjem na DTR/RTS; pri CW prek CAT celotno takoj ob začetku), če je plošča vidna (CW z vklopljenim dekoderjem). Če prekinete s tipko **Esc**, vidite, do kod je oddaja prišla.
+
+### CW tipkovnica (Ctrl+K ali Alt+K)
+
+Samo v CW. **Ctrl+K** ali **Alt+K** odpre okence **Tastiera CW** (CW tipkovnica):
+
+- ob odprtju se vklopi PTT (po preverjanju dela več operaterjev in ojačevalnika);
+- vsak vpisani znak se takoj odda; brisanje ne prekliče že oddanega;
+- **Enter** ali znova **Ctrl+K** / **Alt+K** zapre okence po zadnjem znaku v vrsti in izklopi PTT;
+- **Esc** takoj ustavi oddajo in zapre okence;
+- poslano besedilo se prikazuje rdeče v Testo ricevuto, tako kot odhaja.
+
+V RTTY pa **Ctrl+K** / **Alt+K** premakne kazalec v polje prostega besedila (glejte poglavje RTTY).
+
+Potreben je nastavljen CW keyer; v drugem načinu dela program javi «Tastiera CW: passa prima in CW» (CW tipkovnica: najprej preklopite na CW).
+
+### Sprejem: dekoder in slap
+
+Z vklopljenim **Decodificatore CW** (Dekoder CW; privzeto vklopljen) v načinu dela CW plošča **Testo ricevuto** (Sprejeto besedilo) prikazuje besedilo, dekodirano iz zvočnega vhoda iz radia, nad njim pa **vodoravni slap**. Dekoder izhaja iz CWKey avtorja IZ0JNY.
+
+- Dekoder zajame signal znotraj **Filtro CW della radio** (CW filter radia; privzeto 500 Hz) okoli **Pitch CW** (Višina tona CW; privzeto 600 Hz) in mu sledi.
+- **DeepCW** (nevronska mreža avtorja e04, prenos IZ0JNY) veliko bolje zajame šibke signale in signale s QSB, z zakasnitvijo besedila okoli 2 sekundi; hitrost in zajem ostaneta na klasičnem dekoderju. V paketu za Windows 7 ga ni.
+- Statusna vrstica plošče prikazuje hitrost (z «~», dokler ni zajet), dekodirano frekvenco, višino tona, SNR in ali je DeepCW dejaven.
+
+**Slap CW.** Čas teče od leve proti desni (sedanjost desno), frekvenca je navpično. Pas dekodiranega signala je poudarjen, pod njim pa se pojavljajo dekodirane črke, poravnane z znaki.
+
+| Miška | Učinek |
+|---|---|
+| klik na sled | s povezanim radiem se radio preuglasi na signal, ki pade na pitch (ničelni utrip); brez radia se dekoder preuglasi na to frekvenco |
+| klik z desnim gumbom na sled | split: oddajna frekvenca gre na kliknjeni signal, sprejem ostane, kjer je; desni gumb na črti pitch = split izklopljen |
+| kolešček | vidne sekunde (od 3 do 20): manj sekund = hitrejši pomik in širši znaki |
+| Ctrl + kolešček | intenziteta |
+| Shift + kolešček | belina pri močnih signalih: pri 0 se lestvica konča pri zeleni |
+
+Spustni meni v glavi plošče izbira vidne sekunde: 3, 5, 8, 10, 15, 20 s (privzeto 10); izbira ostane shranjena.
+
+Dekodirano besedilo ne prikazuje časov; s časi UTC se zapisuje v datoteko `log/decodifica_AAAAMMGG.txt`.
+
+**Klicni znaki iz dekoderja.** Program bere dekodirano besedilo in iz njega izlušči klicni znak tudi takrat, ko pride «zlepljen», kot se dogaja pri resničnih signalih: v «CQCQW3RJ W3R J W3RJ» loči spredaj prilepljeni CQ, združi razdeljene koščke («W3R J» → W3RJ) in obdrži obliko, ki se največkrat ponovi. Klicni znak velja, če je prišel dvakrat ali po CQ, TEST, DE ali QRZ; MASTER.SCP, call history in dnevnik ga potrjujejo (klicni znak, ki ga podatkovne zbirke ne poznajo, mora biti ponovljen tudi po CQ). Ko ga prepozna, se klicni znak v sprejetem besedilu obarva **zeleno** (klik na «CQCQW3RJ» vstavi W3RJ v polje), pod poljem in na vrhu check partial se prikaže **«Dal decodificatore: W3RJ (CQ)»** (Iz dekoderja; klik = v polje), v band map pa nastane spot **SKM** na njegovi frekvenci. V **S&P**, če je polje klicnega znaka prazno, se klicni znak vstavi sam (potrditveno polje **Nominativo dal decodificatore** (Klicni znak iz dekoderja), privzeto vklopljeno; nikoli za dvojnik); v **RUN** se polje ne spremeni: zadostuje klik. Po QSY za več kot 150 Hz se začne znova.
+
+**Zvočni skimmer (prepustni pas sprejemnika).** Ko je potrditveno polje vklopljeno (privzeto), gre isti zvok iz radia tudi v skimmer, ki dekodira **hkrati vse CW znotraj filtra** (ton od 200 do 3200 Hz, do 8 signalov, najmočnejši najprej, ločeni tudi samo za 70 Hz), ne le tistega na pitchu. Klicni znaki, ki kličejo **CQ ali TEST** (npr. «CQ IZ0JNY», «TEST IZ0JNY») ali se ponavljajo, gredo v band map kot spoti **SKM** (svetlomodri romb, «SKM nn wpm»), na dejanski frekvenci: dial + (ton − pitch), obrnjeno v CW-R. Da bi jih videli več, se splača širok filter (2,4–3 kHz); med oddajo skimmer ne posluša in po vsakem QSY začne znova. Statusna vrstica plošče prikazuje, koliko kanalov je odprtih in koliko spotov je dal. Dobro obvlada čiste signale od okoli 5 dB nad šumom v 500 Hz (okoli 10 dB v njegovem kanalu 31 Hz), tudi pri 38 WPM; pri QRM, močnem QSB ali nepravilnem ročnem tipkanju lahko znake izgubi ali zamenja, zato velja samo tisto, kar se ponavlja ali sledi CQ/TEST.
+
+**Dekodiranje, vodeno z MASTER.SCP in call history.** S potrditvenim poljem, privzeto vklopljenim (Impostazioni › Radio, keyer e audio, velja za CW in RTTY), se klicni znaki iz dekoderja in iz skimmerjev primerjajo s tistimi, ki jih pričakujete slišati: MASTER.SCP/Master.dta, call history, klicni znaki že v dnevniku in klicni znaki v band map (zadnja dva imata večjo težo). Primerjava upošteva značilne napake načina dela: v CW zamenjane, izgubljene ali odvečne pike in črtice (E↔T, S↔H, H↔5), lažni E ali T spredaj ali zadaj, razdeljen znak ali dva združena (W → AT), neprepoznan znak «*»; v RTTY izgubljen preklop črke/številke (DLQABC → DL1ABC) in napačni biti kode; v obeh besede, zlepljene zaradi izgubljenega presledka («DL1ABCTEST»). Več kopij istega klicnega znaka z različnimi napakami se sešteva. Pravila: prebrani klicni znak, ki je že na katerem od seznamov, se **ne spremeni**, razen ob precej močnejših dokazih; klicni znak pravilne oblike, ki ga ni na nobenem seznamu (**nova postaja**), ostane, kot je, z **«?»**, in se popravi samo, če je kandidat že v dnevniku ali v band map; besedilo, ki ni klicni znak («TDL1ABC», «W*WP»), se popravi samo, če je kandidat jasno najverjetnejši. **Sprejeto besedilo se nikoli ne prepiše**: v oknu ostane dekodirano; predlog «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» prikazuje poleg prebrano besedilo; **negotov** klicni znak se prikaže z **«?»** in bledeje, v S&P pa gre sam v polje samo, če je prišel enak večkrat brez popravkov (nova postaja), nikoli, če gre za negotov popravek; v band map je negotov spot SKM v ležečem tisku z «?» in «forse …» (morda …, najverjetnejša druga možnost), popravljeni ima v komentarju «letto …» (prebrano …). V RTTY se klicni znaki, klicani po CQ/TEST/DE/QRZ ali ponovljeni (tudi v besedah { } Repeat Match), poudarijo in predlagajo kot v CW, polje pa se samo ne izpolni. V tekmovanjih, ki prepovedujejo podatkovne zbirke (npr. WRTC), se uporabljajo samo klicni znaki iz dnevnika. Meritve na preizkusni mizi (`YaBench calls`, sintetični zvok z resničnimi klicnimi znaki iz MASTER.SCP, vsak peti odstranjen s seznama kot nova postaja): pravilni klicni znaki v CW z 52 na 55 % (58 % z band map), v RTTY z DeepRTTY s 66 na 68 % (73 % z band map; pri −12 dB s 24 na 34 %, 48 % z band map), noben pravilen klicni znak spremenjen v napačnega in nobena nova postaja pokvarjena; podrobnosti v tools/bench/README.md.
+
+## 8. RTTY
+
+### Oddajanje
+
+**Impostazioni › Radio, keyer e audio › Trasmissione RTTY** (Nastavitve › Radio, keyer in zvok › Oddajanje RTTY):
+
+| Izbira | Kako oddaja |
+|---|---|
+| afsk | zvočni toni (mark in space) proti postaji, iz zvočne kartice, iz zvoka prek LAN ali prek TCI |
+| fsk-dtr | FSK na liniji DTR serijskih vrat |
+| fsk-rts | FSK na liniji RTS |
+| fsk-uart | FSK iz serijskih vrat s hitrostjo 45,45 Bd |
+
+**Tono mark** (Ton mark; privzeto 2125 Hz; pri starejših postajah lahko uporabite 1275) in **Shift** (privzeto 170 Hz) veljata za oddajanje AFSK in za sprejem.
+
+**FSK na DTR/RTS in skupna vrata.** Vrata FSK so tista, izbrana v **Porta FSK** (Vrata FSK); če je polje prazno, vrata PTT na liniji, sicer vrata CW na DTR/RTS (npr. vmesnik na COM2), sicer vrata CAT. Tako so lahko FSK, CW in PTT na istih vratih. Če je izbran FSK, linija ali vrata pa niso na voljo, program **ne oddaja** in to sporoči: s postajo v RTTY bi zvok AFSK dal samo mark.
+
+**Ritardo PTT → RTTY** (Zakasnitev PTT → RTTY; privzeto 150 ms): pred prvim znakom. V AFSK se oddaja ton mark, v FSK ostane PTT vklopljen na mark; sprejemna postaja se ujame in ne izgubi prvih črk.
+
+Oddano besedilo se prikaže z rdečo v podoknu **Testo ricevuto** (Sprejeto besedilo), v novi vrstici, **sproti, ko odhaja**: v FSK znak za znakom, kot ga pošilja tipkač, v AFSK po časovnem poteku oddaje (zakasnitve PTT, ton mark, približno 165 ms na znak pri 45,45 Bd). Z **Esc** se odmev ustavi tam, kjer se je ustavila oddaja. V datoteki `decodifica_AAAAMMGG.txt` je označeno z `[TX]`.
+
+### Prosto besedilo RTTY
+
+Pod sprejetim besedilom je, samo v RTTY, polje z 2–3 vrsticami za pisanje prostega besedila, kot oddajno okno programa MMTTY:
+
+| Tipka | Kaj naredi |
+|---|---|
+| Enter | odda napisano besedilo (z novo vrstico pred in za njim, če je vklopljeno ustrezno polje makrov RTTY) in izprazni polje |
+| Shift+Enter | nova vrstica znotraj polja, brez oddajanja |
+| Esc | izprazni polje |
+| Ctrl+K, Alt+K | v RTTY premakneta kazalec v polje |
+
+### Sprejem
+
+V RTTY podokno **Testo ricevuto** (Sprejeto besedilo) prikazuje besedilo jedra IonoTTY avtorja OK2ZAW, nad njim pa spekter in **navpični slap** kot v MMTTY in IonoTTY. V naslovni vrstici podokna:
+
+| Element | Kaj naredi |
+|---|---|
+| statusna vrstica | shift, sredina para (z odmikom AFC), SNR, ujeto / iskanje, obrnjeno, izločen ton |
+| decoder: C (DeepRTTY) / A / B | kateri dekoder je prikazan; izbira ostane med zagoni (privzeto C) |
+| AFC | dekoder sledi sredini para v območju ±60 Hz (izklopljeno: ±20 Hz). Privzeto vklopljeno |
+| ATC | izravna oba tona: selektivni feding (izginjanje enega tona) ne povzroči izgube znakov. Privzeto vklopljeno |
+| { } | Repeat Match vklopljen ali izklopljen. Privzeto vklopljen |
+
+AFC, ATC in { } veljajo takoj in ostanejo shranjeni.
+
+### Trije dekoderji
+
+| Dekoder | Kaj je |
+|---|---|
+| A | dekoder IonoTTY s filtrom tonov **raised cosine** (−6 dB = modulacijska hitrost), kot 2Tone |
+| B | dekoder IonoTTY z drsečo vsoto, ATC in bayesovskim časovnim usklajevanjem; bolje prenaša flutter in feding |
+| C | **DeepRTTY**, nevronska mreža avtorja e04: daleč najboljši pri 45,45 Bd in 170 Hz |
+
+Dekoder C deluje samo pri 45,45 Bd s shiftom 170 Hz. Če ne teče (drugačen shift) ali je en ton izločen, se pri izbranem C prikaže A. Če je na voljo MASTER.SCP, ga dekoder C uporablja za popravljanje klicnih znakov. Na računalnikih brez AVX2 in z 1–2 procesorjema dekoder C deluje v lahkem načinu (besedilo z zakasnitvijo približno 4 s).
+
+Meritve na preskusni postavitvi (december 2026, napake v znakih): v belem šumu C ne greši do −6 dB in pri −9 dB greši v 2 %, medtem ko A in B izgubita 4–14 % tudi pri močnem signalu. Edini primer, ko A premaga C, je CW 60 Hz poleg signala. Raised cosine zniža povprečno napako A s 16,1 na 15,4 %; pri B jo poslabša, zato je samo pri A.
+
+### Slap RTTY
+
+Frekvenca vodoravno. Zgoraj spekter (10 dB na razdelek), pod njim slap z najnovejšo vrstico na vrhu. Oranžni črti sta mark (polna) in space (črtkana), s pasom ±0,8 Bd; zeleni trikotniki kažejo, kje AFC dejansko sledi signalu (ko je ujet in je SNR vsaj 6 dB). Pod miško dve črtkani črti kažeta, kam se s klikom premakneta mark in space, ter frekvenco v Hz. Spodaj desno: AFC, SNR, REV pri obrnjenem signalu, širina.
+
+**Širina.** Z zvočno kartico ali zvokom prek LAN je okno **600 Hz okoli para** (kolesce: 600, 500, 350 Hz): postaja je signal že filtrirala, filtri RTTY so ozki. Celoten pas 0–3000 Hz bo potreben pri SDR, ki zaenkrat še ni vir sprejema.
+
+| Miška | Učinek |
+|---|---|
+| klik na sredino med sledema | uglaševanje: mark in space se premakneta okoli kliknjene točke |
+| klik na ton (mark ali space) | ga **izloči** (mute v slogu 2Tone), uporabno pri QRM na enem tonu: dekodira se iz drugega |
+| ponovni klik na izločeni ton ali na sredino para | ton se vrne: spet iz obeh |
+| desni klik | toni HAM: vrnitev na mark in shift iz nastavitev |
+| kolesce | širina (navzgor = ožje) |
+| Ctrl + kolesce | svetlost |
+| Shift + kolesce | kontrast |
+
+Širina, svetlost in kontrast ostanejo shranjeni. Izločeni ton je zasenčen s sivo in ima «✕» na oznaki; izločanje velja za dekoderja A in B.
+
+### Repeat Match
+
+Zamisel iz programa 2Tone (G3YYD). V tekmovanju se klicni znaki in tekmovalne izmenjave ponavljajo («IC8TEM IC8TEM», «599 123 123»). Ko se beseda ponovi, se kopije združijo: pri A in B **bit za bitom** (LLR bitov), pri C **znak za znakom** (zanesljivost mreže). Združena beseda se prikaže **v { }**, svetlo modro, na koncu prikazane besede, če se razlikuje od besed, sprejetih tik pred tem. Upoštevajo se besede z vsaj 3 znaki, iskane med zadnjimi 12.
+
+### Klikljivo besedilo, številke in črke
+
+| Miška na besedilu | Učinek |
+|---|---|
+| klik na besedo | v polje klicnega znaka |
+| Shift + klik | celotna izmenjava vrstice (glejte spodaj); če v vrstici ni izmenjave, beseda v polje izmenjave |
+| klik na število, na 6-mestni lokator ali na besedo samo iz črk Q…P; ko je klicni znak že vpisan, tudi na oznako brez številk (KR, MA) | celotna izmenjava vrstice, kot Shift + klik |
+| vlečenje | izbere; klik uporabi izbor |
+| desna tipka na besedi | črke ↔ številke (npr. «TOO» → «599», «QPQ» → «101»); ponovno — vrnitev na sprejeto obliko |
+
+Besede, pretvorjene z desno tipko, so prikazane oranžno.
+
+**Izmenjava celotne vrstice.** Klik na izmenjavo izpolni vsa polja naenkrat, pri čemer ponovljene vrednosti vzame samo enkrat: «599 123 123» → 599 in 123; «599 KR KR» → 599 in KR; «599 05 MA 05 MA» → 599, 05 in MA. Klicni znaki, TU, DE, BK in druge službene besede se preskočijo. Če se ponovitve ne ujemajo («599 123 128»), gre v polje najverjetnejša vrednost (tista s seznama, nato najpogosteje ponovljena, nato najbližja zaporedni številki, ki je bila od iste postaje že sprejeta) in pod polji se prikaže **«scambio incerto: Nr 123/128 — controlla»** (negotova izmenjava – preverite), dokler polj ne spremenite. Velja v vseh tekmovanjih RTTY in v drugih digitalnih načinih.
+
+**Izgubljene številke (izgubljen FIGS).** V RTTY lahko število prispe kot črke: deset črk zgornje vrste (Q W E R T Y U I O P) so številke 1…0. Vrednost, poslana v številsko polje (RST, zaporedna številka, cona…), se pretvori sama, a samo, če je rezultat za to polje verjeten (RST 5x9, cona CQ 1–40…). V črkovnih poljih in v klicnem znaku se nič ne spremeni. Vrednost gre v prvo prazno polje izmenjave (ali s 599/59), RST se preskoči.
+
+### QTC v WAE v RTTY
+
+Z vklopljenim načinom QTC (Ctrl+Z) in podoknom na «Ricezione» (Sprejem) vrstice `hhmm NOMINATIVO numero` iz sprejetega besedila same izpolnijo tabelo QTC (poglavje 9). Če pa je odprto **okno QTC** (Alt+Q) v sprejemu, klik na vrstico sprejetega besedila to v celoti prekopira v prvo prosto vrstico okna: ustrezajo `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (čas 3–4 števke, številka 1–4 števke); klik na `QTC 3/10` izpolni serijo. Obliko vrstic bo mogoče prilagoditi obliki drugih programov.
+
+## 9. SSB, glasovna sporočila in QTC
+
+### Glasovna sporočila kot v WavPTT
+
+V SSB, FM in AM tipke F1–F12 predvajajo vsaka svojo datoteko WAV, z vklopljenim PTT. Tipka, pritisnjena med oddajanjem, gre **v čakalno vrsto**: 50 ms premora in PTT ostane vklopljen. **Esc** prekine in izprazni čakalno vrsto.
+
+V **Impostazioni › Macro e messaggi vocali…** (Nastavitve › Makri in glasovna sporočila…), razdelek Fonia (Fonija):
+
+| Polje | Kaj naredi |
+|---|---|
+| Volume (glasnost) | logaritemska: 0 = tišina, 1 ≈ datoteka nespremenjena (privzeto), 50 ≈ ×32, 100 = ×1000; vrhovi nad maksimumom se omejijo |
+| Filtro (filter) | brez, 300–2700 Hz (privzeto), 500–2400 Hz, 500–2100 Hz: pasovni Butterworthov filter 4. reda, za kompresorjem |
+| Compressore (kompresor) | Spento (izklopljen), 3 (privzeto) … 13 dB: 2:1, najmočnejši vrhovi se znižajo za toliko dB, nato enako število dB ojačanja |
+| Ritardo PTT → voce (ms) (zakasnitev PTT → glas, ms) | čakanje med vklopom PTT in začetkom sporočila, 0–300 (privzeto 100) |
+
+Za vsako tipko vrstica **SSB F1…F12**:
+
+| Element | Kaj naredi |
+|---|---|
+| Etichetta (oznaka) | besedilo na gumbu |
+| Testo (besedilo) | opomnik, kaj sporočilo pove |
+| File WAV (datoteka WAV) | datoteka; z gumbom **…** jo izberete in se prekopira v mapo `WAV` profila |
+| ▶ | poskusno poslušanje na privzeti zvočni kartici, brez PTT, z izbrano glasnostjo, filtrom in kompresorjem |
+| ■ | ustavi poslušanje |
+| composta (sestavljeno) | za datoteko klicni znak, izgovorjen črko za črko |
+
+**Sestavljeni glas.** V mapo `voce` profila (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Nastavitve › Makri in glasovna sporočila… › Sestavljeni glas › Odpri mapo) shranite po en posnetek za vsako črko in številko: `a.wav` … `z.wav`, `0.wav` … `9.wav` ter `stroke.wav` za poševnico «/». Sporočilo, označeno s «composta», izgovori klicni znak iz polja s temi posnetki.
+
+> ℹ Opomba: V Linuxu in macOS imena datotek razlikujejo velike in male črke: uporabljajte male (`a.wav`).
+
+**TCI.** Z **Audio e PTT via TCI** (Zvok in PTT prek TCI, poglavje 10) gredo sporočila na postajo SunSDR/ExpertSDR prek TCI, skupaj s PTT, namesto iz zvočne kartice.
+
+Gumb F med oddajanjem prikazuje spodaj desno `▶ Fn etichetta`. Če datoteka manjka, program to sporoči.
+
+### Zmanjšanje šuma pri sprejemu (RNNoise)
+
+> **POMEMBNO – posluša se iz PC, ne iz postaje.** Očiščeni zvok gre **samo v slušalke ali zvočnike, priključene na PC** (izhod, izbran v **Impostazioni › Radio, keyer e audio › Audio › Uscita per l'ascolto** (Nastavitve › Radio, keyer in zvok › Zvok › Izhod za poslušanje)). Zvočnik in priključek za slušalke **postaje** še naprej dajeta izvirni zvok z vsem šumom: program tega ne more spremeniti. Zmanjšajte glasnost postaje (ali priključite slušalke na PC), sicer boste slišali oba zvoka hkrati, zamaknjena za nekaj deset milisekund. Ob prvem vklopu program na to opozori.
+
+V SSB, AM in FM lahko program očisti sprejeti zvok z **RNNoise**, majhno nevronsko mrežo za odstranjevanje šuma iz glasu (Xiph.Org, licenca BSD). To je preizkusna funkcija, **privzeto izklopljena**.
+
+Pot signala: zvok iz postaje (isti **Ingresso (dalla radio)** (vhod iz postaje) kot za dekoderje ali omrežni zvok postaje z **Audio dalla rete** (zvok iz omrežja)) → 48 kHz → RNNoise v kosih po 10 ms → mešanje z izvirnikom → **Uscita per l'ascolto** (izhod za poslušanje) PC.
+
+| Polje (Impostazioni › Radio, keyer e audio › Audio) | Privzeto | Kaj naredi |
+|---|---|---|
+| Riduzione del rumore in SSB (rete neurale RNNoise) (zmanjšanje šuma v SSB, nevronska mreža RNNoise) | izklopljeno | vklopi očiščeno poslušanje v slušalkah PC |
+| Uscita per l'ascolto (cuffie del PC) (izhod za poslušanje, slušalke PC) | privzeto | zvočna kartica ali slušalke PC; **ne** zvočna kartica, priključena na postajo (ta služi za oddajanje) |
+| Miscela (% di audio ripulito) (mešanica, % očiščenega zvoka) | 70 | 100 = samo očiščen zvok; 70 = 70 % očiščenega in 30 % izvirnega; 0 = samo izvirni |
+| Riserva audio (ms) (zvočna rezerva, ms) | 30 | rezerva med vhodom in izhodom: višja = manj prekinitev, a večja zakasnitev (z omrežnim zvokom postaje vsaj 60) |
+
+**Ctrl+Shift+N** (ali klik na `NR` v spodnji vrstici ali **Visualizza › Riduzione del rumore in SSB** (Pogled › Zmanjšanje šuma v SSB)) ga vklopi in izklopi.
+
+**Samo v foniji.** V CW, RTTY in digitalnih načinih zvok gre skozi **nespremenjen**: mreža stalne tone zamenja za šum in jih odstrani (v preskusih od 0 do −50 dB glede na nivo, torej nepredvidljivo). Slušalke PC kljub temu še naprej igrajo.
+
+> ℹ Opomba: Vhodna kartica ostane odprta tudi za dekoderja CW in RTTY: Windows in macOS to vedno omogočata; v Linuxu je potreben PulseAudio ali PipeWire (ali naprava ALSA «default» z dsnoop), sicer je eden od njiju ne more odpreti in program to sporoči.
+
+**Kaj pričakovati** (meritve s sintetičnim glasom, filtriranim 300–2700 Hz, in šumom v istem pasu):
+
+| Signal/šum | Mešanica 70 % | Mešanica 100 % |
+|---|---|---|
+| 20 dB | šum med besedami −9 dB, glas nespremenjen | šum −16 dB, glas nespremenjen, nekaj artefaktov |
+| 10 dB | šum −10 dB, glas −2 dB, razumljivost nespremenjena | šum −26 dB, glas −2 dB, razumljivost nekoliko nižja |
+| 5 dB | šum −10 dB, glas −4 dB | glas −6 dB: izgubljajo se deli besed |
+| 0 dB | brez prednosti | odstrani tudi glas (−14 dB) |
+
+V praksi: pri **močnih in srednjih** signalih je poslušanje veliko manj utrujajoče (šum med besedami izgine); pri signalih **na meji** zmanjšajte mešanico ali funkcijo izklopite, ker lahko mreža odstrani tudi šibek glas. Zato je privzeta mešanica 70 %.
+
+**Zakasnitev in CPU.** Približno 60–70 ms od vhoda do slušalk (10 ms kartica, 20 ms mreža, rezerva, 10 ms izhod). RNNoise porabi približno 1–2 % enega jedra (0,12 ms na vsakih 10 ms zvoka na Xeonu 2,3 GHz) in manj kot 1 MB pomnilnika. V spodnji vrstici `NR 1,2 %` prikazuje porabo CPU; ko se z miško pomaknete nanj, se prikažejo zakasnitev, vrh, verjetnost glasu in prekinitve zvoka (tudi v diagnostični datoteki ob napaki).
+
+**Zakaj model iz leta 2018.** Najnovejši model RNNoise (2025) odstrani glas SSB, ko so nizki toni pod 250–300 Hz odrezani, kot to stori vsak filter SSB (−20 dB tudi pri čistem glasu); model iz leta 2018 (RNNoise 0.1.1) ga pusti nedotaknjenega. Podrobnosti v `native/rnnoise/README.md`.
+
+### QTC (WAE)
+
+V tekmovanjih WAE podokno **QTC (WAE)** služi za pošiljanje in sprejemanje QTC. **Ctrl+Z** vklopi in izklopi način QTC, tudi iz samega podokna; če je podokno na zavihku, se zavihek premakne v ospredje.
+
+| Element | Kaj naredi |
+|---|---|
+| Stazione (postaja) | s kom izmenjujete QTC; ob vklopu se izpolni s klicnim znakom iz polja |
+| Serie/n (serija/n) | številka serije in število vrstic (npr. 12/7) |
+| Invio / Ricezione (pošiljanje / sprejem) | ali QTC pošiljate ali sprejemate |
+| informacijska vrstica | QTC, izmenjani s to postajo, in koliko jih še ostane (maksimum po pravilih, 10 v WAE) |
+| 10 vrstic | hhmm, klicni znak, številka |
+| Prepara dal log (pripravi iz dnevnika) | izpolni vrstice z zvezami, ki še niso bile poslane kot QTC (ne s samo postajo), do preostalega maksimuma; izpolni serijo in preklopi na Invio |
+| Trasmetti righe (oddaj vrstice) | odda `QTC serie serie` in vrstice |
+| Registra serie (shrani serijo) | shrani QTC in izprazni vrstice |
+
+Pred shranjevanjem se preveri: klicni znak postaje, serija «številka/vrstice» z dejansko izpolnjenimi vrsticami, veljavni časi hhmm (3 števke postanejo 4 z ničlo spredaj), prisotnost številke, omejitev na postajo. QTC se upoštevajo v točkah in v Cabrillu.
+
+**Okno QTC (Alt+Q).** Odpre ločeno okno za klicni znak v polju ali, če je prazno, za zadnjo zvezo. Za evropsko postajo se odpre v načinu **Ricezione** (sprejem): serija že ima število možnih vrstic (npr. «/10» ali «/3», če ste jih že sprejeli 7) in kazalec na številki serije, ki jo določi pošiljatelj; vrstice nad omejitvijo 10 QTC na postajo so onemogočene. V CW in SSB vpisujte narekovane vrstice (Enter na številki = naslednja vrstica); v RTTY kliknite na vrstice sprejetega besedila ali jih prilepite v polje «Riga» (vrstica). **Ctrl+Enter** shrani serijo. Zunaj Evrope (ali ko izberete «Invio» – pošiljanje) okno pripravi naslednjo serijo iz **čakalne vrste** še ne predanih zvez: največ 10, nikoli zvez s samo postajo, v okviru QTC, ki z njo še ostanejo, s številko serije, ki sledi zadnji poslani; **Trasmetti serie** (oddaj serijo) jo pošlje (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (označi kot predane) jo shrani in pripravi naslednjo.
+
+**Opomnik.** Po zvezi s postajo, ki vam še lahko da QTC, se prikaže «QTC? 3 ancora possibili con W1AW» (še 3 možni z W1AW); **Shift+Alt+Q** pošlje «QTC?» v CW ali RTTY (v foniji se vpraša z glasom). Med vpisovanjem klicnega znaka vrstica pod polji navaja «QTC: 7 ricevuti, 3 ancora possibili» (7 sprejetih, še 3 možni).
+
+**Smer QTC.** CW in SSB: samo od zunajevropskih postaj k evropskim. RTTY: pravila DARC (§12) pravijo «Only QTC traffic must be performed between different continents», torej med postajami različnih celin; za evropsko postajo je to isto kot «samo s preostalim svetom». QTC v napačni smeri se označi, ne blokira.
+
+**Utež množiteljev.** V WAE nova država velja ×4 na 80 m, ×3 na 40 m in ×2 na 20, 15 in 10 m: vrstica pod polji in band map to prikazujeta («+4 molt.»). Za evropske postaje se W, VE, VK, ZL, ZS, JA, BY, PY in azijska Rusija štejejo po klicnih območjih: prenosna K1ABC/6 velja za območje za poševnico (W6).
+
+## 10. Postaja, PTT, TUNE, omrežne postaje, ojačevalniki, rotatorji
+
+Vse se nastavi v **Impostazioni › Radio, keyer e audio…** (Nastavitve › Radio, keyer in zvok…); po OK se povezava takoj znova vzpostavi. Vsako polje je opisano v poglavju 15.
+
+### Povezava s postajo
+
+| Povezava | Uporaba |
+|---|---|
+| nessuna radio (brez postaje) | frekvenca in način dela se spreminjata ročno |
+| porta COM / USB (Hamlib) | Hamlib znotraj YA-CONTEST. S **Porta condivisa** (Skupna vrata) YA-CONTEST odpre vrata, Hamlib pa gre prek notranjega mostu: CAT, PTT, CW in FSK so lahko na istih vratih (npr. IC-7300) |
+| Icom in rete LAN (Icom v omrežju LAN) | protokol RS-BA1, kot wfview: YA-CONTEST se prijavi prek UDP, Hamlib pa komunicira CI-V prek lokalnega mostu |
+| Kenwood TS-890 / TS-990 in rete LAN (v omrežju LAN) | KNS: YA-CONTEST se prijavi, Hamlib pa komunicira CAT prek lokalnega mostu |
+| rigctld esterno (zunanji rigctld) | demon Hamlib na vpisanem naslovu (privzeto 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (oddaljeni strežnik) | postaja prek strežnika IP-TRX-CTRL ob postaji: CAT, PTT, CW in zvok šifrirani v omrežju (glejte «Oddaljena postaja z IP-TRX-CTRL») |
+
+Seznam postaj prihaja iz naložene knjižnice Hamlib (sicer iz `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache na vrhu, nato druge znamke. Za iskanje vpišite prve črke. Številka v oklepaju je model Hamlib.
+
+Če postaja ne odgovori, program sam poskusi znova. Prebrana frekvenca gre v trak; način dela postaje spremeni način dela programa (v tekmovanju samo FT8/FT4 ali z aktivnim WSJT-X velja DATA/USB kot FT8/FT4). Program si zapomni zadnjo frekvenco na vsakem pasu in načinu dela.
+
+**RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (do ±9900 Hz), prikazan v stanju postaje.
+
+### Omrežne postaje z zvokom prek LAN
+
+Pri omrežnih postajah Icom in Kenwood vpišite IP naslov, vrata (0 = standardna: Icom 50001, Kenwood 60000), uporabnika in geslo postaje. Z **Audio dalla rete** (Zvok iz omrežja) gredo sprejem (CW, RTTY, slap) ter oddajanje AFSK, glasovnih sporočil in TUNE prek LAN, brez zvočne kartice. Icom: zvočni tok postaje (vrata 50003). Kenwood: VoIP KNS (vrata UDP 60001; v meniju postaje mora biti vir modulacije nastavljen na LAN).
+
+> ⚠ Pozor: Zvok prek omrežja je še treba preizkusiti: formati so prevzeti iz wfview in open890. Če je na Kenwood priključen drug program (ARCP-890), postaja povezavo zavrne.
+
+**Kot v IP-TRX-CTRL.** Neposredna povezava z omrežnimi postajami uporablja nekaj rešitev iz IP-TRX-CTRL (avtorja IC8TEM):
+- Icom: v zahtevi za tokove gre vedno celoten identifikator postaje (16 bajtov), kot v IP-TRX-CTRL in MSHV-IC8TEM: to potrebuje IC-7300MK2;
+- Icom: zvok se nikoli ne zahteva pri 24 kHz (postaje to kombinacijo sprejmejo, potem pa zvoka ne pošiljajo): uporablja se 16 ali 48 kHz;
+- Icom: **spektroskop postaje** (ukaz CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) prihaja po omrežnem toku CI-V in postane panadapter: v **Impostazioni › Radio › Panadapter › Sorgente** (Nastavitve › Postaja › Panadapter › Vir) izberite «Spettro della radio» (Spekter postaje). Vrstice spektroskopa ne pridejo do Hamliba. Če jih postaja neha pošiljati (spremembe v nastavitvah spektroskopa), jih program po 5 sekundah znova vklopi. IC-905 zaenkrat nima spektroskopa prek omrežja;
+- Kenwood TS-890S: zvok proti postaji gre oslabljen (0,09, meritev iz open890rc, prevzeta v IP-TRX-CTRL), ker postaja doseže polni odklon precej pred polnim PCM. Prvič preverite ALC.
+
+### Oddaljena postaja z IP-TRX-CTRL
+
+Z **IP-TRX-CTRL** (program avtorja IC8TEM) PC ob postaji deluje kot **strežnik**: upravlja postajo (Hamlib, omrežni Icom ali Kenwood, TCI) in pošilja njen zvok. S povezavo **IP-TRX-CTRL (server remoto)** (oddaljeni strežnik) YA-CONTEST nadomesti grafičnega odjemalca IP-TRX-CTRL: govori neposredno njegov protokol, zato **niso potrebna navidezna serijska vrata** niti vmesni programi. Dnevnik je na PC operaterja, postaja doma ali v klubu.
+
+**Kaj se prenaša.**
+- **CAT**: frekvenca, način dela, split (VFO B). Frekvenca oddaljene postaje je običajna frekvenca programa: band map, dnevnik, cluster, RadioInfo UDP za pasovne dekoderje sledijo oddaljeni postaji.
+- **PTT**: iz programa (makri, glasovna sporočila, TUNE, ročni PTT); YA-CONTEST ga obnavlja vsakih 250 ms, strežnik pa ga sam odpusti po 1 sekundi brez obnove (povezava je padla med oddajanjem). Način PTT na PC (DTR/RTS, VOX) tu ne velja: PTT gre vedno prek strežnika.
+- **CW**: makri in natipkano besedilo gredo kot besedilo, s hitrostjo iz YA-CONTEST. Strežnik ga odda z načinom, izbranim tam (tipkač postaje prek CAT ali tipkanje na DTR/RTS): YA-CONTEST tega ne rabi vedeti. V spodnji vrstici (namig pri «Remoto…») in v nastavitvah piše, kako strežnik dela, na primer «PTT CAT · CW via CAT».
+- **Zvok v slušalkah**: sprejem prihaja stisnjen (Opus, 16 kbit/s, 8 kHz) in gre v dekoderja CW in RTTY, v slap in v **slušalke, priključene na PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC — Nastavitve › Postaja › IP-TRX-CTRL › Slušalke PC). Z vklopljenim zmanjšanjem šuma (Ctrl+Shift+N) gre v SSB, AM in FM skozi RNNoise.
+- **Mikrofon in sporočila**: v SSB, AM in FM gre med PTT mikrofon PC na postajo; glasovna sporočila (WAV), AFSK in TUNE gredo prek omrežnega zvoka in imajo prednost pred mikrofonom.
+- **Panadapter** (širokopasovni tok, neobvezen): spekter postaje, če ga strežnik zagotavlja (na strežniku: Impostazioni › Panadapter). Vir panadapterja: «Spettro della radio» (Spekter postaje).
+
+> ⚠ Pomembno: Zvok oddaljene postaje se sliši samo iz slušalk ali zvočnikov, **priključenih na PC**. Postaja je daleč: njen priključek za slušalke in njen zvočnik sta na postaji.
+
+**Brez QSY med oddajanjem.** Med oddajanjem (PTT programa ali postaja v oddaji po podatkih strežnika) se frekvenca, način dela in split ne spreminjajo: program to sporoči z opozorilom. Zavrne tudi strežnik (možnost IP-TRX-CTRL «brez sprememb frekvence med oddajanjem»).
+
+**Priprava strežnika (enkrat).**
+1. Na PC postaje namestite IP-TRX-CTRL (različica 0.3.6 ali novejša; preizkušena 0.5.4) in ga nastavite kot **strežnik** s postajo in zvokom.
+2. V **Impostazioni › PORTE APERTE SUL ROUTER** (Nastavitve › Vrata, odprta na usmerjevalniku) izberite dvoje stalnih vrat, **Controllo** (Upravljanje, TCP) in **Audio** (Zvok, TCP in UDP), ter pritisnite **Usa queste porte** (Uporabi ta vrata). Brez stalnih vrat strežnik ob vsakem zagonu izbere nova in YA-CONTEST jih ne bi poznal.
+3. Od zunaj: na usmerjevalniku postaje preusmerite obojna vrata na PC strežnika (ali uporabite VPN). V lokalnem omrežju ni treba ničesar.
+
+**Povezava YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Nastavitve › Radio, keyer in zvok › Povezava): «IP-TRX-CTRL (server remoto)».
+2. Zavihek **IP-TRX-CTRL**: naslov strežnika (IP, ime ali naslov VPN), krmilna vrata in zvočna vrata.
+3. **Abbinamento** (Seznanjanje), samo enkrat: na strežniku odprite «Abbina un nuovo client» (Seznani novega odjemalca) in v YA-CONTEST vpišite **10-mestno število** (velja 10 minut), nato **Abbina** (Seznani). Lahko pa tudi **stalno 12-mestno kodo** strežnika, če je vklopljena (tako seznanjeni odjemalci običajno začnejo v načinu **samo poslušanje**: omogočijo se na strežniku). Primerjajte prikazani prstni odtis (npr. «BA7E 5C3B AB82 5F24») s tistim na strežniku, nato **OK**.
+4. Izberite slušalke in mikrofon PC ter **Flusso a banda larga** (Širokopasovni tok).
+
+Samodejnega iskanja strežnika prek posrednikov MQTT, kroženja vrat in UPnP grafičnega odjemalca IP-TRX-CTRL v YA-CONTEST ni: naslov in vrata se vpišejo ročno.
+
+**Flusso a banda larga: Automatico / Sempre / Mai.** (Širokopasovni tok: Samodejno / Vedno / Nikoli) Ukazi in zvok v slušalkah gredo vedno; panadapter (in nekoliko boljši zvok proti postaji, Opus 24 namesto 16 kbit/s) samo, če povezava zmore.
+- **Automatico** (Samodejno, priporočeno): vsaki 2 sekundi program izmeri zakasnitev (ping), jitter in izgubo zvoka ter koliko pričakovanega zvoka prispe. Če pri dveh zaporednih meritvah izguba preseže 3 %, jitter 40 ms, zakasnitev 400 ms ali prispe manj kot 85 % zvoka, se širokopasovni tok **začasno ustavi**: ostanejo samo ukazi in zvok v slušalkah. Vrne se po 10 sekundah dobre povezave (izguba pod 1 %, jitter pod 20 ms, zakasnitev pod 250 ms); vsaka nova ustavitev podvoji čakanje (do 2 minut), da panadapter ne utripa. To so isti pragovi kot v IP-TRX-CTRL 0.6.0.
+- **Sempre** (Vedno): panadapter gre tudi pri slabi povezavi (lahko vzame pasovno širino zvoku).
+- **Mai** (Nikoli): samo ukazi in zvok v slušalkah (počasne mobilne povezave, plačljive po prenosu).
+
+V **spodnji vrstici** se prikaže «Remoto: banda larga» (širokopasovno) ali «Remoto: solo comandi e audio» (samo ukazi in zvok, poudarjeno), z meritvami v namigu; v panadapterju, dokler spekter ne prispe, razlog («banda larga sospesa, collegamento instabile»: širokopasovni tok ustavljen, nestabilna povezava).
+
+**Drugi odjemalci.** Strežnik IP-TRX-CTRL pusti oddajati samo enemu operaterju naenkrat. Če je nekdo že povezan, YA-CONTEST prejme «server occupato» (strežnik zaseden) in sam poskusi znova vsakih 30 sekund ali preide v način **samo poslušanje** (zvok in postaja, brez oddajanja). Če na postaji oddaja lokalni operater, strežnik za nekaj minut blokira oddaljeno oddajanje in to sporoči.
+
+**Varnost.**
+- Ves promet (ukazi, zvok, spekter) je šifriran z **AES-256-GCM**; vsaka seja ima nove ključe (izmenjava ECDH P-256, overjena s ključem seznanjanja: kdor bi ključ ukradel, ne bi mogel dešifrirati prej posnetih sej).
+- **Ključ seznanjanja** je v nastavitvah YA-CONTEST (impostazioni.json), tako kot gesla postaj in storitev: te datoteke ne dajajte drugim. Odvzem dostopa: na strežniku «togli l'accesso» (odvzemi dostop) temu odjemalcu, v YA-CONTEST «Dimentica» (Pozabi).
+- Števila in ključi nikoli ne pridejo v dnevniške zapise: v `diagnosi/remoto.log` so samo stanja in meritve povezave.
+- **Stalna koda** strežnika je priročna, a manj varna od začasnega števila: dajte jo samo zaupanja vrednim ljudem. Strežnik po preveč napačnih kodah začasno ustavi seznanjanje.
+- Vrata strežnika, odprta v internet, sprejemajo samo seznanjene odjemalce; z VPN jih ni treba odpirati.
+- O CW in PTT vedno odloča strežnik: najdaljši čas oddajanja, zaščita SWR (oddajanje blokirano pri visokem SWR, odblokiranje na strežniku), prednost lokalnega operaterja.
+
+### SDRplay pri sprejemu CW in diversity
+
+Kot v NBMODES-IC8TEM lahko sprejemnik SDRplay (RSP1A, RSPdx, RSPduo…) dopolni postajo pri sprejemu CW. Potreben je API SDRplay, ki se namesti s spletne strani SDRplay: ni del YA-CONTEST. Vklopi se v **Impostazioni › Radio, keyer e audio… › SDRplay in ricezione CW** (Nastavitve › Radio, keyer in zvok… › SDRplay pri sprejemu CW), z vklopljenim dekoderjem CW.
+
+- SDR sam sledi frekvenci postaje. Njegova sredina je 25 kHz ob strani signala, da ga motnja v sredini ne prekrije.
+- **LO lock** (privzeto vklopljen, kot gumb LO LOCK v SDRuno): sredina (LO) SDR ostane na mestu in premika se samo kanal; znova se centrira samo, ko frekvenca zapusti sprejemani pas. Izklopljen: centrira se tudi, ko se signal približa sredini.
+- Iz IQ se pridobi kanal CW, s filtrom enake širine kot pri postaji in na istem tonu (pitch).
+- **Diversity** vklopljen: postaja in SDR delata skupaj. Program sproti meri zakasnitev med njima (zvočna kartica proti USB) in jo izravnava; vsakih 10 ms dekoder posluša sprejemnik z boljšim signalom in preklopi v manj kot petini sekunde, ko enega od njiju zajame feding. V vrstici CW se vidi, kateri sprejema, razmerje signal/šum obeh in zakasnitev.
+- Diversity izklopljen: dekoder posluša samo SDR.
+
+> ℹ Opomba: Diversity deluje z zvokom postaje iz zvočne kartice. Pri omrežnih postajah (zvok prek LAN) se lahko uporablja samo SDR.
+
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Pogled › Panadapter (SDRplay / IC-7610)…) odpre ločeno okno (lahko ga premaknete na drug zaslon) s spektrom (zgoraj) in slapom (spodaj) celotnega pasu, ki ga sprejema SDR (privzeto 192 kHz), tudi zunaj CW: če SDR še ne teče, se vklopi zaradi panadapterja.
+
+- lestvica zgoraj je v dejanski frekvenci, tudi s transverterji (postaje ali SDR);
+- **oranžna črta** je frekvenca postaje; pod miško črtkana črta pokaže frekvenco točke;
+- **klik** na signal: postaja preide na to frekvenco (s transverterjem postaje na pravo medfrekvenco);
+- **povečava**: gumba **+ / −** zgoraj ali **Ctrl + kolesce**, od ×1 (celoten sprejemani pas) do ×32; pri povečavi pogled sledi frekvenci postaje;
+- **kolesce**: dinamika lestvice (od 20 do 100 dB); **Shift + kolesce**: osnovni nivo;
+- z vklopljenim **LO lock** okno miruje, medtem ko se postaja premika znotraj sprejemanega pasu; premakne se šele, ko frekvenca zapusti robove.
+
+**Split iz panadapterja.** **Desna tipka** na točki spektra: postaja oddaja na tej frekvenci in sprejema tam, kjer je (split z VFO B, prek Hamlib ali rigctld). Frekvenca oddajanja je **rdeča črtkana črta** (z «TX» in frekvenco spodaj in v zgornji vrstici). Izklop splita: **desna tipka na rdeči črti** ali gumb **Split off**. Če je oddajanje v segmentih svetilnikov blokirano (**Impostazioni › Radio, keyer e audio… › Transverter › Beacon** (Nastavitve › Radio, keyer in zvok… › Transverter › Svetilniki)), se split v teh segmentih zavrne z opozorilom; pri splitu blokada svetilnikov preverja frekvenco oddajanja, ne sprejema. Med oddajanjem ni splita.
+
+**Spoti na spektru.** Spoti iz clustra se prikažejo nad spektrom na svoji frekvenci, kot v band map: klicni znak v barvi glede na stanje (množitelj, dvojnik prečrtan, nov), oznake razporejene v več vrstic, da se ne prekrivajo (tiste, ki ne najdejo prostora, ostanejo črtica na frekvenci). **Klik na klicni znak** = QSY, klicni znak v polje in S&P, kot v band map; miška nad oznako pokaže, kdo jo je spotal, in komentar. Polje **Spot** v vrstici jih skrije.
+
+**Tekmovanja UKV: klepet ON4KST in cluster.** Z odprtim modulom **YA-CONTEST-VHF**, povezanim s klepetom ON4KST, sporočila, ki vsebujejo frekvenco v pasu tekmovanja («QRV 144.300», «cq 144,050 cw», «144300», tudi okrajšava «.370», ki velja v trenutnem pasu), pridejo v panadapter: postaja se na spektru prikaže z **vijolično** oznako in okvirjem. V tekmovanjih UKV (pasovi od 50 MHz navzgor) je desno **stolpec** s sporočili ON4KST s frekvenco (označena KST) in spoti clustra iz pasu, najnovejši zgoraj; klik na vrstico = QSY in klicni znak v polje. Polje **Elenco** (Seznam) ga prikaže ali skrije.
+
+**Hitrost, povprečenje in barve.** V vrstici panadapterja in v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavitve › Radio, keyer in zvok… › Panadapter):
+
+- **righe/s** (vrstice/s): hitrost slapa (od 2 do 40 vrstic na sekundo);
+- **media** (povprečje): povprečenje spektra čez približno N vrstic (1 = brez): mirnejša črta bolje pokaže šibke signale;
+- **colori** (barve) slapa: **blu notte** (nočna modra) (privzeto) in **NBMODES default**, enaki kot v NBMODES-IC8TEM, nato klasična, ogenj, sive, fosfor, mavrica; črta spektra je zelena kot v NBMODES-IC8TEM.
+- **scala fissa** (stalna lestvica) (se ne prilagaja sama): **osnovni nivo** (dB) je najtemnejša barva slapa in dno spektra, **dinamika** (dB) sega od osnovnega nivoja do najsvetlejše barve. **base − / base +** (ali **Shift + kolesce**) premikata osnovni nivo, **kolesce** spremeni dinamiko; **base = rumore** (osnova = šum) enkrat nastavi osnovni nivo tik pod trenutni šum, nato ostane stalen. Polje **Auto** (privzeto izklopljeno) pusti, da osnovni nivo sledi šumu. Nivo in dinamika ostaneta shranjena.
+
+Ob odprtju se slap polni od zgoraj: spodaj je najnižja barva palete, dokler zgodovina ne pride do dna.
+
+**CW skimmer (tekmovanja UKV; z IC-7610 tudi na KV).** V tekmovanjih UKV, dokler SDR sprejema (odprt panadapter ali sprejem CW iz SDR), YA-CONTEST sam dekodira CW v celotnem sprejemanem pasu: najde ozke nosilce nad šumom (najmočnejše najprej, privzeto do 12 hkrati), vsakega dekodira s klasičnim dekoderjem in iz njih pridobi klicne znake. Klicni znak pride v band map samo, če je bil sprejet dvakrat ali enkrat po CQ, TEST ali DE, če ga MASTER.SCP pozna; lokator, oddan takoj za tem, se doda zraven (SKM JN45). Spoti skimmerja imajo pred klicnim znakom **svetlo moder romb** in desno «SKM» s hitrostjo; v panadapterju ima oznaka črtkan okvir, v stranskem stolpcu pa oznako SKM. Frekvenca je dejanska frekvenca nosilca (s transverterji). Klicni znaki, ki se končajo z **/B**, so **svetilniki**, prav tako vsa dekodiranja v segmentih svetilnikov (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): v **jantarni** barvi, ležeče, z napisom «beacon»; niso niti novi niti množitelji, Ctrl+↑/↓ jih preskoči, klik pa samo nastavi postajo za poslušanje, brez klicnega znaka v polju. Polje **Skimmer** v vrstici panadapterja ga vklopi ali izklopi (zraven: odprti kanali in najdeni klicni znaki); v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavitve › Radio, keyer in zvok… › Panadapter) sta tudi število **kanalov** in **najmanjši SNR** (privzeto 10 dB, merjen v kanalu širine približno 100 Hz). Dekodiranje dobro obvlada signale od približno 6 dB nad šumom v 500 Hz; pod tem ali pri močnem QSB in nepravilnem ročnem tipkanju lahko znake izgubi ali zgreši: klicni znak z «?» v band map je morda napačen (ni v MASTER.SCP, je pa tam podoben).
+
+Ob zaprtju okna se SDR izklopi, če ni potreben za CW.
+
+### IC-7610: I/Q iz vrat USB 3 za panadapter in skimmer
+
+IC-7610 ima zadaj priključek **USB 3**, ki pošilja I/Q sprejemnika: 1,92 milijona vzorcev na sekundo, torej približno **±960 kHz** okoli frekvence postaje. YA-CONTEST ga lahko uporabi namesto SDRplay kot vir za **panadapter** in **CW skimmer**: enak spekter, slap, oznake spotov, klik = QSY, desna tipka = split, povečava. Na KV se vidi skoraj ves pas; na UKV, s postajo na medfrekvenci transverterja, lestvica kaže dejanske frekvence (144 MHz, ne 28 MHz) zahvaljujoč transverterju postaje (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Nastavitve › Radio, keyer in zvok… › Transverter › Na postaji). CW skimmer z IC-7610 deluje tudi na KV, če je vklopljeno polje **Skimmer**, v območju približno ±200 kHz okoli frekvence postaje (I/Q za skimmer je zmanjšan na 480 kS/s, da ne obremenjuje PC); v tekmovanjih UKV deluje kot s SDRplay. Kanal CW v diversity ostane samo za SDRplay.
+
+**Kaj je potrebno.**
+
+- **Gonilnik D3XX podjetja FTDI** (priključek USB 3 na IC-7610 je čip FTDI FT60x, «IC-7610 SuperSpeed-FIFO Bridge», USB 0c26:0029). Namesti ga uporabnik s strani FTDI (stran «D3XX drivers»): v Windows FTD3XX.dll, v Linuxu libftd3xx.so, v macOS libftd3xx.dylib. **Ni del YA-CONTEST** in program ga naloži samo, če obstaja; brez njega panadapter IC-7610 sporoči, da manjka, preostali program pa deluje kot vedno. Icom gonilnik distribuira tudi v svojem paketu I/Q za HDSDR (treba preveriti z nameščeno različico).
+- **Dober kabel USB 3**, priključen **neposredno** na PC, brez razdelilnika. Če naprava čez nekaj časa izgine, znova priključite kabel ali izklopite in vklopite postajo.
+- CAT postaje priključen kot vedno (USB 2, LAN ali COM): sredina spektra je frekvenca, prebrana prek CAT.
+- Noben drug program (HDSDR ali podoben) ne sme hkrati imeti odprtih vrat I/Q.
+
+**Nastavitve** (**Impostazioni › Radio, keyer e audio… › Panadapter**):
+
+- **Sorgente I/Q** (Vir I/Q): SDRplay ali **IC-7610 (USB 3 I/Q)**;
+- **IC-7610: libreria D3XX** (IC-7610: knjižnica D3XX): prazno = iskanje knjižnice v standardnih poteh; sicer datoteka (npr. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) ali mapa, ki jo vsebuje. Zraven piše, ali je bila knjižnica najdena;
+- **IC-7610: spostamento del centro (Hz)** (IC-7610: premik sredine) in **IC-7610: spettro invertito** (IC-7610: obrnjen spekter): glejte spodaj.
+
+Ob odprtju panadapterja YA-CONTEST odpre priključek USB 3, vklopi izhod I/Q postaje (ukaz CI-V 1A 0B 01) in ga ob zaprtju vedno izklopi (1A 0B 00), tudi ob izhodu iz programa. Če postaje ni ali se kabel odklopi, panadapter to izpiše in sam poskusi znova vsake 3 sekunde. Ko postaja spremeni frekvenco, ji sredina spektra sledi in slap se premakne vstran, namesto da bi začel znova.
+
+**Preveriti ob prvem preskusu s postajo.** Dveh stvari ni bilo mogoče preizkusiti brez IC-7610:
+
+1. **Kje je sredina.** YA-CONTEST za sredino I/Q šteje frekvenco postaje, prebrano prek CAT (VFO MAIN). Naravnajte znan signal (svetilnik, nosilec kalibratorja, postajo v CW na ničelnem utripanju) in poglejte, ali oranžna črta postaje pade na signal. Če je signal zamaknjen za stalno vrednost, vpišite razliko v **spostamento del centro (Hz)** (pozitivno, če je sredina I/Q nad frekvenco postaje). Preverite tudi, ali I/Q sledi sprejemniku MAIN ali SUB in frekvenci, ki jo kaže postaja (na primer v CW ali z RIT); če sledi SUB, imejte delovno frekvenco na MAIN.
+2. **Obrnjen spekter.** Zvišajte frekvenco postaje za nekaj kHz: signali na spektru se morajo premakniti v levo. Ali pa nastavite postajo nekaj kHz pod znan signal: prikazati se mora desno od oranžne črte. Če je obratno, označite **spettro invertito**.
+
+**Linux: dovoljenja za napravo USB.** Brez dovoljenj se IC-7610 prikaže, a se ne odpre (panadapter to sporoči). Kot skrbnik ustvarite datoteko `/etc/udev/rules.d/60-ic7610.rules` z vrstico, ki da dostop skupini vašega uporabnika, ne vsem (brez `0666`):
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plugdev", MODE="0660"
+```
+
+Nato `sudo udevadm control --reload-rules && sudo udevadm trigger`, preverite, da ste v skupini (`groups`; če niste: `sudo usermod -aG plugdev $USER` in nova prijava) in znova priključite kabel. Namesto `plugdev` lahko uporabite posebno skupino, v kateri je samo vaš uporabnik.
+
+> ℹ Opomba: Protokol priključka USB 3 (ukazi CI-V na kanalu 0x02, odgovori na 0x82, 16-bitni I/Q na 0x84) je tisti, ki ga je dokumentiral ic7610ftdi avtorja Christopha Berga DF7CB (licenca MIT). Z YA_FAKE_IC7610=1 v okolju panadapter IC-7610 uporablja simulirano postajo, da lahko vmesnik preizkusite brez postaje.
+
+### Transverter
+
+V **Impostazioni › Radio, keyer e audio… › Transverter** (Nastavitve › Radio, keyer in zvok… › Transverter):
+
+- **Sulla radio** (Na postaji): postaja dela na medfrekvenci (npr. 28 MHz), transverter pa jo prestavi v pas (npr. 144 MHz z oscilatorjem 116 MHz). Program prikazuje, beleži in pošilja v cluster dejansko frekvenco; ko spremenite frekvenco (band map, polje klicnega znaka, makri), postaja prejme pravo medfrekvenco.
+- **SDR sulla IF della radio** (SDR na medfrekvenci postaje) (privzeto vklopljeno): SDR, priključen na medfrekvenco transverterja postaje, naredi enako odštevanje, RF − oscilator: pri 144,350 MHz in oscilatorju 116 MHz gre SDR na 28,350 MHz, ne na 144,350.
+- **Sull'SDR** (Na SDR): SDR, ki sprejema za lastnim transverterjem (ima prednost pred zgornjim poljem).
+- **Oscillatore sopra** (Oscilator zgoraj): za transverterje, pri katerih je dejanska frekvenca oscilator minus medfrekvenca.
+
+### Svetilniki
+
+V **Impostazioni › Radio, keyer e audio…** (Nastavitve › Radio, keyer in zvok…) polje **Beacon** (Svetilnik) (privzeto vklopljeno) blokira oddajanje v segmentih svetilnikov: 144,400–144,500, 432,400–432,490 in 1296,800–1296,994 MHz (dejanska frekvenca, tudi s transverterjem). Tja lahko greste poslušat in preverit frekvenco; ob poskusu oddajanja (makri, CW, glas, TUNE) se prikaže opozorilo in postaja ne preide v oddajo.
+
+### PTT in zakasnitve
+
+| PTT | Kako |
+|---|---|
+| cat | ukaz CAT postaji |
+| dtr / rts | linija vrat **Porta PTT** (Vrata PTT); prazno = vrata CW, če je CW na DTR/RTS (npr. DTR = CW, RTS = PTT), sicer vrata CAT |
+| vox | brez ukaza iz programa |
+
+| Zakasnitev | Privzeto | Kaj naredi |
+|---|---|---|
+| Ritardo PTT → CW (zakasnitev PTT → CW) | 50 ms | čakanje med PTT in prvim znakom CW (postaja in rele ojačevalnika) |
+| Ritardo PTT → RTTY (zakasnitev PTT → RTTY) | 150 ms | ton mark (AFSK) ali PTT vklopljen na mark (FSK) pred prvim znakom |
+| Ritardo PTT → voce (zakasnitev PTT → glas) | 100 ms | v oknu makrov; šteje se del, ki ga PTT še ni počakal |
+| Coda del PTT (podaljšek PTT) | 30 ms | PTT ostane vklopljen po koncu sporočila |
+
+### TUNE
+
+Gumb **TUNE** odda nosilec za toliko sekund, kot je nastavljeno v **TUNE (secondi)** (TUNE, sekunde; privzeto 5, od 1 do 60). Ponoven pritisk na TUNE ali Esc ustavi.
+
+| Način dela | Kaj odda |
+|---|---|
+| CW, SSB | postaja preide v CW s pritisnjenim ključem; z zvočnim tipkačem neprekinjen ton z višino tona CW, postaja ostane v SSB |
+| CW via CAT soltanto (samo CW prek CAT) | stalen nosilec v RTTY, na mark, s PTT |
+| RTTY | v AFSK samo ton mark; v FSK vklopljen PTT z linijo v mirovanju na mark |
+
+Po koncu uglaševanja se postaja vrne v prejšnji način dela.
+
+### Ojačevalniki
+
+Razdelek **Amplificatore** (Ojačevalnik) okna postaje:
+
+| Model | Povezava |
+|---|---|
+| Italab (Silent Remote Control ITB) | COM, 115200 |
+| ACOM serija S (500S…2020S) | COM, 9600 |
+| ACOM 2000A | COM, 1200 |
+| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 ali omrežje |
+| Elecraft KPA500 | COM, 38400 |
+| Elecraft KPA1500 | COM 38400 ali omrežje |
+| FlexRadio PowerGenius XL | omrežje |
+
+Stanje se prikaže v spodnji vrstici: OPER/STBY/TX, pas, moč, SWR, temperatura in morebitna okvara (z ⚠, v alarmni barvi). **Klik** na stanje: OPER/STBY. **Ctrl+klik**: ponastavitev alarmov. Z **Banda automatica** (Samodejni pas) ojačevalnik sledi pasu postaje, nikoli med oddajanjem.
+
+> ⚠ Pozor: Protokoli ojačevalnikov so bili preizkušeni s simulatorji, izdelanimi po uradni dokumentaciji, ne na pravem ojačevalniku. Podrobnosti v `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
+
+#### Pasovi ojačevalnika
+
+Ojačevalnik deluje samo na **dovoljenih** pasovih: tistih, ki jih model pokriva, razen tistih, ki jih izključite v **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Nastavitve › Radio, keyer in zvok… › Ojačevalnik › Pasovi, izključeni za ojačevalnik) (na primer 6 m brez antene ali 60 m, če tam ojačevalnika ne želite: pri Italabu gre 60 m skozi filter za 40 m in to je vaša izbira).
+
+| Model | Pokriti pasovi |
+|---|---|
+| ACOM serija S, KPA500, KPA1500, SPE Expert, Italab | 160–6 m, vključno s 60 m |
+| ACOM 2000A | 160–10 m, brez 60 in 6 m |
+| PowerGenius XL | 160–6 m, brez 60 m |
+
+Ko postaja preide na nedovoljen pas, velja izbira **Fuori dalle bande ammesse** (Zunaj dovoljenih pasov):
+
+- **STBY automatico** (Samodejni STBY) (privzeto): ojačevalnik preide v STBY in oddaja se brez njega; nobenega ukaza za pas proti temu pasu. Pred vsakim oddajanjem programa (CW, RTTY, glas, CW tipkovnica) program počaka, da ojačevalnik potrdi STBY: če ga ne potrdi v eni sekundi, ne odda.
+- **Blocca la trasmissione del programma** (Blokiraj oddajanje programa): brez PTT, dokler se ne vrnete na dovoljen pas.
+- **Solo avviso** (Samo opozorilo).
+
+Z **Rimetti OPER** (Vrni OPER) se ojačevalnik ob vrnitvi na dovoljen pas sam vrne v OPER, a samo, če je STBY nastavil program, brez alarmov in potem, ko je ojačevalnik potrdil pravi pas. Nikoli ukazov za pas, STBY ali OPER med oddajanjem.
+
+Pasovi tekmovanja ojačevalnika **nikoli ne blokirajo**: zunaj tekmovanja se dela tudi za diplome, vključno z WARC in 60 m. Z **Avvisa quando la banda non è del contest aperto** (Opozori, ko pas ne pripada odprtemu tekmovanju) se prikaže samo opozorilo.
+
+> ⚠ Pozor: Program nadzoruje samo oddajanja, ki gredo skozenj. Nožni PTT, VOX ali ključ, priključen na postajo, ter ojačevalniki, ki sami sledijo postaji (CAT, BCD, Flex), nadzoru uidejo: program lahko ojačevalnik samo preklopi v STBY. Za zanesljivo blokado je potrebna strojna oprema (na primer linija INHIBIT pri KPA500 in KPA1500).
+
+#### ACOM 2000A: ogrevanje, visoka napetost in «non risponde» (ne odgovarja)
+
+Ob vklopu se elektronke 2000A ogrevajo **2 minuti in pol** (priročnik ACOM, razd. 4.1; manj, če ga znova vklopite v minuti po izklopu). V tem času ojačevalnik ostane v STBY in oddaja se samo s postajo.
+
+- V spodnji vrstici se prikaže **RISCALDAMENTO 2:13** (ogrevanje) z odštevanjem. Odštevanje se začne s sporočilom ojačevalnika «accensione eseguita» (vklop izveden) ali z vklopnim impulzom, ki ga je poslal program.
+- **OPER ostane blokiran**, dokler ojačevalnik ne potrdi visoke napetosti: sporočilo «HV ON», prehod v OPERATE ali meritev visoke napetosti nad 1000 V. Če odštevanje pride do nič brez potrditve, vrstica pokaže **RISCALDAMENTO: attesa alta tensione** (ogrevanje: čakanje na visoko napetost) in OPER ostane blokiran. Klik na OPER pokaže razlog.
+- Če se program poveže z že vklopljenim 2000A, visoka napetost pride v nekaj sekundah iz meritev (par «pl» v privzetih meritvah). Dokler ne pride, vrstica kaže **HV non confermata** (HV ni potrjena).
+- Po izklopu (z ukazom ali gumbom daljinskega upravljalnika) se prikaže **RAFFREDDAMENTO** (hlajenje) s pretečenimi minutami: ventilatorji se vrtijo, dokler se ojačevalnik sam ne izklopi.
+
+**Amplificatore non risponde: è acceso?** (Ojačevalnik ne odgovarja: je vklopljen?) Če ojačevalnik (ACOM S ali 2000A) 5 sekund ne pošlje ničesar, se prikaže to opozorilo. Če ga program zna vklopiti (liniji DTR/RTS, privzeto obe), ima opozorilo gumb **Accendi** (Vklopi): pošlje impulz na liniji DTR/RTS vrat (3 sekunde za 2000A, 1 za serijo S). Protokol 2000A nima ukaza za vklop: potreben je kabel, ki pripelje DTR/RTS na vklopni vhod. Dokler ojačevalnik molči, ga tudi **klik na stanje** ojačevalnika vklopi, namesto da bi preklopil OPER/STBY. Po izklopu z ukazom se opozorilo ne prikaže, klik za vklop pa ostane.
+
+**Sporočila o napakah 2000A.** Ojačevalnik pošilja napake kot številko (Exx) in parameter. Niti protokol niti uradni priročnik ne povesta, kateremu besedilu ustreza katera številka, zato vrstica kaže «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Napaka Exx, parameter yy: sporočilo je na zaslonu daljinskega upravljalnika ACOM). Pravo besedilo je na zaslonu. Spodaj so sporočila iz tabele 8-1 priročnika ACOM 2000A (julij 2020), prevedena, s priporočenim ukrepom. Opozorila V1–V4 (odstranite krmiljenje, krmiljenje previsoko, izgubljeni uporabniški podatki, opozorilo za baterijo) že imajo svoje ime.
+
+| Sporočilo na zaslonu | Po slovensko | Kaj storiti |
+|---|---|---|
+| ADC - OVERFLOW | pretvornik A/D zunaj območja | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | okvara krmilne enote antene | preverite kabel med priključkom INTERFACE in antensko enoto |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antenski rele sklenjen (ali razklenjen), ko ne bi smel biti | CTR |
+| ARC FAULT | preboj (oblok) | poskusite znova; preverite kabel, preklopnik, anteno in ozemljitev (zrahljani kontakti, izolacija) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | samodejna zaščita: krmiljenje odstranjeno | krmiljenje ni bilo odstranjeno v 10 s po «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | okvara preklopnika pasov | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | okvara ali prenizka prednapetost | SP5; CTR |
+| CAT CONNECTION FAULT | okvara povezave CAT | preverite kabel CAT in nastavitve CAT ojačevalnika in postaje |
+| COVER INTERLOCK OPEN | varnostno stikalo pokrova razklenjeno | preverite pokrov; SP5 |
+| DETECTED RF POWER AT WRONG TIME | VF ob napačnem trenutku | moč, inducirana iz bližnjega oddajnika? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | frekvenca krmiljenja zunaj območja | preverite frekvenco postaje; SP5 |
+| DRIVE POWER TOO HIGH | krmiljenje previsoko | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | prevelik tok zaslonske mrežice / anode | RPA |
+| FREQUENCY VIOLATION | nedovoljena frekvenca | potrebna je odobritev prodajalca za ta pas (licenca) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | izstopni zrak sprednje / zadnje elektronke prevroč | dovodi zraka (zadaj) in izstop (nad elektronkami) prosti; RPA |
+| G1: EXCESSIVE GRID CURRENT | prevelik tok krmilne mrežice | RPA |
+| G2: CURRENT TOO HIGH | previsok tok zaslonske mrežice | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | okvara vezja zaslonske mrežice | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | napetost zaslonske mrežice previsoka / prenizka | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | tok / napetost gretja zunaj mej | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | gretje vklopljeno pred začetkom čakalnega časa | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | visoka napetost previsoka / prenizka | RETE |
+| HV TOO LOW AT POWER ON | visoka napetost prenizka ob vklopu | preverite vezavo transformatorja (priročnik ACOM, razd. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | tok zaslonske / krmilne mrežice / anode prisoten, čeprav bi moral biti nič | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | vhodni rele sklenjen, čeprav bi moral biti razklenjen | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | okvara kondenzatorja LOAD / TUNE | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | shranjeni podatki izgubljeni: preverite baterijo | priročnik ACOM, razd. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | prazna baterija, podatki ogroženi | priročnik ACOM, razd. 8.2 |
+| LOW AIRFLOW | premajhen pretok zraka | dovodi zraka prosti; RPA |
+| LOW GAIN | nizko ojačanje | RPA; preverite kabel med izhodom postaje in vhodom ojačevalnika |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | konflikt mikroprocesorja / okvara QSK | SP5 (pri QSK tudi CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | napetost motorjev previsoka / prenizka | RETE (prenizka: preverite tudi transformator) |
+| REFLECTED POWER TOO HIGH | odbita moč previsoka | preverite kabel, preklopnik, anteno in ozemljitev; nastavite anteno na najmanjši SWR ali uporabite tuner; poskusite drugo anteno; VF, inducirana iz bližnjega oddajnika? |
+| REMOVE AND REDUCE DRIVE POWER | odstranite in zmanjšajte krmiljenje | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | VF na anodi / na mrežici, čeprav bi morala biti nič | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | napetost zaslonske mrežice pred koncem čakanja | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | notranje napajanje zunaj mej | RETE |
+
+Okrajšave: **SP5** = izklopite ojačevalnik za 5 minut in poskusite znova; **RPA** = zmanjšajte krmiljenje postaje in izvedite AUTO TUNE; **RETE** = preverite omrežno napetost in ali ustreza preklopniku napetosti; **CTR** = preverite krmilni kabel od postaje do vhoda KEY-IN.
+
+
+### Rotatorji
+
+| Vrsta | Povezava |
+|---|---|
+| hamlib | model rotatorja v Hamlib, vrata |
+| gs232, spid, easycomm, prosistel, dcu1 | serijska vrata |
+| ya-rot | YA-ROT na istem PC: ukazi UDP na vratih 12000 in povratni položaj na 12001 (v YA-ROT mora biti vklopljeno poslušanje «PstRotator»); za YA-ROT je lahko kateri koli rotator |
+| pstrotator | ukazi UDP za PstRotator (privzeto 127.0.0.1:12000) |
+| n1mm | format UDP programa N1MM (vrata 12040) |
+
+**Samodejno obračanje** (neobvezno, polje v Impostazioni › Radio (Nastavitve › Postaja), zavihek Rotore (Rotator)): ko je lokator postaje v polju klicnega znaka znan (vpisan, iz call history ali iz klepeta KST), se rotator po 1,2 sekunde brez tipkanja sam obrne proti njej; pri razlikah pod 3° se ne premakne.
+
+**Alt+L** obrne rotator proti postaji v polju klicnega znaka (po azimutu države ali lokatorju); **Alt+Shift+L** dolga pot. Azimut se prikaže v stanju postaje in na zemljevidu lokatorjev.
+
+**Rotatorji s prekrivanjem (overlap).** Nekateri rotatorji se vrtijo čez poln obrat, do 450° (npr. Yaesu G-450/G-800/G-1000 z GS-232, mnogi SPID). V **Impostazioni › Radio, linguetta Rotore** (Nastavitve › Postaja, zavihek Rotator) se **Corsa massima (gradi)** (Največji hod, stopinje) nastavi od 360 (privzeto: brez prekrivanja) do 450. Nad 360 program izbere **najkrajšo pot** od trenutnega položaja: če je antena na 400° (torej 40° v prekrivanju) in zahtevate 30°, gre rotator na 390°, namesto da bi se vrnil za 370°; od 350° proti 10° gre čez sever in se ustavi na 370°. Cilj, ki bi s +360° presegel hod, ostane običajen. Če rotator ne sporoča svojega položaja, velja zadnji ukazani. Velja za gs232, spid, easycomm in hamlib (pri Hamlibu preverite, ali model sprejema več kot 359°); PstRotator in YA-ROT prekrivanje upravljata sama, prosistel in dcu1 ostaneta med 0 in 360°.
+
+### SO2R: naprava OTRSP
+
+YA-CONTEST upravlja preklopnike SO2R s protokolom **OTRSP** (Open Two Radio Switching Protocol avtorja K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI in podobni. Nastavi se v **Impostazioni › Radio, keyer e audio › SO2R** (Nastavitve › Radio, keyer in zvok › SO2R).
+
+| Polje | Privzeto | Kaj naredi |
+|---|---|---|
+| Dispositivo (naprava) | brez | OTRSP |
+| Porta COM del dispositivo (vrata COM naprave) | | serijska vrata (tudi navidezna) preklopnika |
+| Velocità (hitrost) | 9600 | 9600 8N1 po protokolu |
+| Cuffie (slušalke) | samo postaja s fokusom | mono (RX1/RX2), stereo s postajo 1 levo (RX1S/RX2S), obrnjen stereo (RX1R/RX2R) |
+| Banda al dispositivo (pas napravi) | izklopljeno | ob vsaki spremembi pasu pošlje BAND1 in AUX1 s kodo BCD Yaesu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), za pomožne izhode, uporabljene kot pasovni dekoder |
+
+Kaj naredi program:
+
+- Ob zagonu zahteva ime in strojno programsko opremo (**?NAME**, **?FW**) in ju pokaže v vrstici; nekatere naprave ne odgovorijo, ukazi pa se vseeno pošiljajo. Nato pošlje **TX1** in izbiro slušalk za postajo s fokusom.
+- **Pred vsakim oddajanjem** programa (CW, RTTY, glas, TUNE) premakne fokus oddajanja na postajo, ki oddaja (TX1/TX2), in počaka 20 ms na releje. **Nikoli med oddajanjem**: ukaz se zavrne.
+- Slušalke sledijo postaji s fokusom v izbranem načinu. Če naprava ne zna sterea ali obrnjenega sterea, uporabi, kar zna (pravilo protokola).
+- Če naprava zahteva prekinitev oddajanja (dogodek **$AB**, na primer ker ste med PTT zamenjali postajo na njeni plošči), program oddajanje prekine.
+- PTT in CW lahko gresta prek linij RTS (PTT) in DTR (CW) istih vrat: izberite ta vrata za PTT (rts) in za CW (dtr) na zavihku **Trasmissione** (Oddajanje).
+
+**Prova manuale** (Ročni preskus): gumb **Prova manuale…** (Ročni preskus…) odpre ploščo s TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, izhodom AUX1 in poizvedbami «?» (ping), ?NAME, ?FW, ?TX in ?RX. Pod njo je zapis tega, kar gre po vratih. Uporabi že vklopljeno napravo ali odpre vrata, izbrana v oknu.
+
+> ⚠ Pozor: Danes YA-CONTEST upravlja **samo eno postajo**: fokus je vedno na postaji 1, postajo 2 pa je mogoče preizkusiti samo z ročne plošče. Za popoln SO2R manjkajo druga postaja (CAT), druga vnosna vrstica, tipke za preklop fokusa in sterea (kot Ctrl+Alt v DXLog) ter izmenični CQ na obeh postajah. Protokol je bil preizkušen s simulirano napravo, ne s pravim preklopnikom.
+
+## 11. Cluster in spoti
+
+V **Impostazioni › Rete…** (Nastavitve › Omrežje…), razdelek **Cluster / RBN / skimmer**, izberite vozlišče s seznama: 58 javnih vozlišč s skimmerji CW/RTTY (datoteka `data/clusters.csv`), najprej strežniki RBN, nato italijanska vozlišča, evropska in preostali svet. Ob imenu je vrsta skimmerja. Ali pa izberite enega od dveh **indirizzi tuoi** (vaših naslovov, host:vrata). S **Connetti all'avvio** (Poveži ob zagonu) se program poveže z vašim klicnim znakom; privzeto izklopljeno.
+
+| Dejavnost | Priporočeno vozlišče |
+|---|---|
+| Tekmovanja CW | bližnje vozlišče s skimmerjem CW |
+| Tekmovanja RTTY | `telnet.reversebeacon.net:7000` ali cluster z omogočenim RTTY (CC Cluster `SET/SKIMMER`, DXSpider `SET/SKIMMER CW RTTY`) |
+| FT8/FT4 | `telnet.reversebeacon.net:7001` |
+
+V tekmovanju je tok RBN na stotine spotov na minuto: boljše je bližnje vozlišče s filtri na strani strežnika. Ukazi za filtre so v `docs/CLUSTER.md`.
+
+### Band map
+
+Podokno **Bandmap e cluster** (Band map in cluster) prikazuje spote trenutnega pasu iz zadnjih 30 minut (največ 200) na njihovi frekvenci, na navpičnem ravnilu kot v QARTest:
+
+- **ravnilo levo** s frekvencami; **klik na ravnilo**: postaja preide na to frekvenco (namig pod miško pove, kam);
+- **oranžna črta**: frekvenca postaje; band map ji sledi;
+- **kolesce**: premika pas; **Ctrl + kolesce** ali gumba **+ / −** v naslovu: povečava (izbira se ohrani);
+- bližnje oznake se ne prekrivajo: premaknejo se za vrstico nižje, s črtico, ki kaže na dejansko frekvenco;
+- v vseh samodejnih razporeditvah je band map prvi stolpec levo;
+- **Ctrl+A**: prikaže ali skrije band map (v veliki razporeditvi se stolpec zapre in dnevnik se razširi);
+- v **Impostazioni › Rete…** (Nastavitve › Omrežje…), razdelek **Band map**: **vrstni red** (frekvence od zgoraj navzdol naraščajoče ali padajoče) in **prosti prostori**: če je polje označeno, se deli pasu, oddaljeni od vsakega spota vsaj 500 Hz (CW, RTTY, digitalni) ali 3,5 kHz (SSB, AM, FM), obarvajo z izbrano barvo (privzeto prosojna zelena, #3338B000); obe vrednosti se spremenita tam. Izračunani so samo iz prejetih spotov: prostor brez spotov v etru ni nujno prost;
+
+- barve kot v N1MM: zeleno postaje, vredne vsaj dveh različnih množiteljev, rdeče tiste, vredne enega, svetlo modro nove, sivo prečrtano dvojniki; bledo sivo (neprečrtano) postaje, s katerimi vam pravila ne dovolijo vzpostaviti zveze (ARRL DX iz Italije: kdor ni W/VE). Ostanejo vidne, štejejo kot zasedene frekvence v prostih prostorih za CQ in Ctrl+↑/↓ jih preskoči; stanje se ob vsaki spremembi znova izračuna iz dnevnika, po pasu in načinu dela;
+- **komentar spota šteje**: program iz njega prebere vrednosti izmenjave, ki jih potrebuje odprto tekmovanje, in z njimi ugotovi, ali je spot množitelj. Prepozna reference IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatorje («JN61FW»; pri dveh lokatorjih v obliki «IO91<ES>JN70» velja drugi, lokator spotane postaje), cone CQ («Z14», «zone 14», «CQZ 14») in ITU («ITU 28»), kode seznamov tekmovanja (pokrajine, zvezne države ZDA, province VE, sekcije…), ko je v komentarju samo ena ali je tam ključna beseda («PROV NA», «STATE IN», «DOK P03»). Pogoste besede, podobne kodam (IN, OR, ME, NA, TO…), veljajo samo za ključno besedo. Kar je povedal en spot, ostane za postajo znano tudi, ko pozneje pride spot brez komentarja (npr. iz RBN); če komentar ne pove ničesar, veljajo dnevnik, call history, država (IOTA) in znani lokatorji;
+- v tekmovanjih IOTA je ob klicnem znaku prebrana referenca; če je množitelj že narejen v načinu dela spota, manjka pa v drugem načinu na istem pasu, se prikaže **→SSB** (ali **→CW**), ob prihodu spota pa kratko sporočilo spodaj («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Velja za vsa tekmovanja, katerih množitelji se štejejo po načinu dela;
+- spoti s pasov zunaj tekmovanja se ne sprejmejo; spoti načinov dela zunaj tekmovanja se ne prikažejo (način dela je tisti, ki ga navaja spot, sicer se izpelje iz frekvence);
+- **klik** na spot: QSY, klicni znak v polje in preklop v S&P, kot v N1MM;
+- **Ctrl+↑ / Ctrl+↓**: prejšnji ali naslednji spot na pasu, dvojniki in spoti, skriti s filtri, se preskočijo;
+- **med oddajanjem** (sporočilo CW, RTTY ali glasovno, CW tipkovnica, vklopljen PTT ali postaja, ki sporoča, da je v TX) klik na spote in na ravnilo, Ctrl+↑/↓, klik na oznake in na spekter panadapterja ter QSY, ki ga zahteva modul VHF, **ne premaknejo postaje**: prikaže se samo opozorilo «In trasmissione: QSY bloccato» (oddajanje: QSY blokiran). Tako nepazljiv klik ne spremeni frekvence (in pasu ojačevalnika ali pasovnega dekoderja), medtem ko gre ven VF.
+
+**Filtri.** Gumb **Filtri** (Filtri) v naslovu band map odpre meni; izbire ostanejo od zagona do zagona in veljajo tudi za oznake panadapterja (in panadapterja modula VHF) ter za Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Skrij dvojnike);
+- **Nascondi i già collegati (banda e modo)** (Skrij že narejene, pas in način dela): tudi postaje, ki bi jih pravila dovolila narediti znova;
+- **Solo moltiplicatori** (Samo množitelji);
+- **Punti minimi** (Najmanj točk): samo spoti, ki bi bili vredni vsaj toliko točk (postaje, s katerimi zveza ni mogoča, izginejo);
+- **viri**: spoti iz clustra, RBN in skimmer clustra, skimmer tega PC, klepet ON4KST (samo panadapter);
+- **Mostra tutto** (Prikaži vse) odstrani filtre.
+
+Z vklopljenim filtrom je gumb krepak in pove, koliko spotov skriva, npr. «Filtri (12)». Sive postaje, s katerimi zveza ni mogoča, ostanejo vidne, dokler jih filter ne odstrani. Skriti spoti **vseeno štejejo** kot zasedene frekvence v prostih prostorih za CQ: skrit dvojnik ne ustvari prostega prostora tam, kjer je v etru nekdo.
+
+Brez clustra podokno sporoča «Cluster non collegato: Impostazioni › Rete.» (Cluster ni povezan: Nastavitve › Omrežje.).
+
+**Pošiljanje spota.** Makro `{SPOT}` (privzeto CW F10) pošlje `DX frequenza nominativo` za klicni znak v polju.
+
+## 12. Več operaterjev
+
+Več kopij YA-CONTEST v omrežju si deli dnevnik, z zaporo oddajanja (interlock). Nastavi se v **Impostazioni › Rete…** (Nastavitve › Omrežje…), razdelek **Multi-operatore (più PC in rete)** (Več operaterjev, več računalnikov v omrežju).
+
+1. Vsa delovna mesta odprejo isto tekmovanje.
+2. Na enem delovnem mestu: **Collega più postazioni** (Poveži delovna mesta) vklopljeno, **Questa postazione** (To delovno mesto) = principale (glavno).
+3. Na ostalih: secondaria (pomožno), z **Indirizzo della principale** (Naslov glavnega; npr. 192.168.1.10).
+4. **Nome della postazione** (Ime delovnega mesta) na vsakem drugačno (npr. RUN1, MULT; prazno = ime računalnika).
+5. Enaka **Porta TCP** (Vrata TCP; privzeto 12070) in enaka **Parola segreta** (Skrivno geslo) na vseh.
+6. **Trasmettitore** (Oddajnik): 1 (run) ali 2 (mult / TX2).
+
+Zveze z vsakega delovnega mesta pridejo v dnevnik ostalih; prav tako popravki in brisanja. Že poln dnevnik se prenese ob prvi sinhronizaciji. Stanje povezave in prejeta sporočila klepeta so prikazani v spodnji vrstici. Poleg dnevnika je datoteka `.multiop.json` s stanjem deljenja.
+
+### Pravila oddajanja
+
+Če je **Regole di trasmissione** (Pravila oddajanja) nastavljeno na «Automatica (dal contest e dalla categoria)» (samodejno, po tekmovanju in kategoriji), pravila izhajajo iz pravilnika odprtega tekmovanja in iz kategorije (poglavje 4):
+
+| Kategorija | Tekmovanje | Pravila |
+|---|---|---|
+| single-op | vsa | Multi-Single (10 minut): en signal naenkrat |
+| MULTI-OP, LIMITED ali UNLIMITED | vsa | brez omejitev (multi-multi): en signal na pas |
+| MULTI-OP, TWO | CQ WW, CQ WPX | Multi-Two tekmovanja: dva signala na različnih pasovih, 8 menjav pasu na uro po uri na oddajnik |
+| MULTI-OP, TWO | ostala | splošni Multi-Two (8 menjav/uro na TX) |
+| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single s postajo za množitelje na drugem pasu samo za nove množitelje, pravilo 10 minut |
+| MULTI-OP, ONE | IARU HF, WAE, All Asian | en signal naenkrat, 10 minut na pas, brez postaje za množitelje |
+| MULTI-OP, ONE | WW Digi | en signal naenkrat, največ 8 menjav pasu na uro |
+| MULTI-OP, ONE | ostala | Multi-Single (10 minut) |
+
+Okno pokaže, katero pravilo velja za odprto tekmovanje. Ostale postavke seznama vsilijo določen pravilnik.
+
+Pred vsakim oddajanjem (makro, glas, TUNE, CW tipkovnica) delovno mesto zaprosi za dovoljenje; če pravila tega ne dovolijo, se oddajanje ne začne in spodnja vrstica pove zakaj. Delovno mesto TX2 oddaja samo, če je trenutni klicni znak nov množitelj, kjer to pravilo zahteva.
+
+> ⚠ Pozor: Pravila ARRL DX, WAE, All Asian in WW Digi so v kodi označena kot taka, ki jih je treba preveriti po veljavnem pravilniku.
+
+## 13. Omrežje: Club Log, QRZ, QLog, sprotni rezultat, WSJT-X
+
+Vse v **Impostazioni › Rete…** (Nastavitve › Omrežje…); ob OK se povezave znova vzpostavijo.
+
+### Drugi programi (UDP)
+
+**Messaggi UDP come N1MM** (Sporočila UDP kot N1MM) (na 127.0.0.1:12060): RadioInfo in spoti, za programe, kot so HamContestMap, rotatorji, statistike in **omrežni dekoderji pasov**. Zveze odhajajo po poteh pošiljanja. Več ciljev se loči s presledkom, npr. `127.0.0.1:12060 192.168.1.255:12060` (drugi je broadcast domačega omrežja).
+
+**RadioInfo** se pošlje **takoj** ob vsaki menjavi pasu, načina dela, oddajanja (začetek in konec TX), splita ali frekvence TX, Run/S&P in ko se frekvenca premakne za več kot prag **RadioInfo subito oltre (Hz)** (RadioInfo takoj nad (Hz)) (privzeto 1000 Hz; majhni premiki se seštevajo). Goste spremembe, kot hitro vrtenje VFO, se združijo: največ 5 paketov na sekundo in vedno odide zadnje stanje. Brez sprememb se vseeno pošlje vsakih 10 sekund, kot pri N1MM. Paket ima polja po dokumentaciji N1MM: `Freq` in `TXFreq` v **desetinah Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` in `FocusRadioNr` (zdaj 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (dežurni operater), `FunctionKeyCaption` (nazadnje uporabljena tipka F), `RadioName` in `IsConnected` (radio, povezan prek CAT).
+
+**Omrežni dekoderji pasov.** Dekoderji pasov, ki berejo RadioInfo iz N1MM, kot sta **StationLink 8** in **GhostBD** od HRS (Ham Radio Server), preklapljajo antene in filtre glede na `Freq` in `RadioNr`: cilju dodajte naslov dekoderja pasov (ali broadcast omrežja) z vrati, na katerih posluša, običajno 12060. V StationLinku je merilo «Hz per unit = 10». S takojšnjim pošiljanjem dekoder preklopi trenutek po menjavi pasu, ne šele čez 10 sekund.
+
+**Vie d'invio dei QSO** (Poti pošiljanja zvez): vsaka zapisana zveza odide po vseh vklopljenih poteh, kolikor jih želite, vsaka s svojim formatom, naslovom in vrati (več ciljev ločenih z «;»):
+
+| Format | Za | Opombe |
+|---|---|---|
+| N1MM (XML) | HamConnect od HamAward (127.0.0.1:12060), N1MM in programi, ki ga berejo | tudi popravki in brisanja zvez |
+| WSJT-X ADIF | postajni dnevniki, ki sprejemajo zveze iz WSJT-X (npr. Log4OM na 2237), druge instance dnevnika | kot sporočilo «Logged ADIF» iz WSJT-X |
+| ADIF | dnevniki, ki sprejmejo zvezo v ADIF prek UDP | čisto besedilo ADIF |
+
+**nominativo di stazione** (klicni znak postaje) določene poti na tej poti nadomesti vašega: rabi za Award na HamAward, ki zahteva klicni znak posebne postaje. Privzeto sta dve poti: HamConnect/N1MM in postajni dnevnik na 2237 (izklopljena).
+
+> ⚠ Pozor: Ne pošiljajte poti na ista vrata, na katerih YA-CONTEST sprejema iz WSJT-X: dva programa na istem računalniku ne moreta poslušati istih vrat (razen multicasta). Zveze YA-CONTEST, ki se vrnejo, se vseeno prezrejo.
+
+**WSJT-X / JTDX / MSHV / NBMODES** (privzeto izklopljeno, vrata 2237): dekodiranja se prikažejo v Testo ricevuto (Prejeto besedilo), zveze, zapisane v WSJT-X, same pridejo v dnevnik («Registrato da …», «Zapisano iz …»), z dekodiranim lokatorjem, če ga izmenjava ne vsebuje; ista zveza, prejeta dvakrat, se zavrže. Način dela sledi WSJT-X. Če vrata že uporablja drug program (JTAlert, GridTracker, drug dnevnik), uporabite **Indirizzo multicast** (Naslov multicast) 224.0.0.1, enak v WSJT-X (Settings › Reporting › UDP Server): tako sprejemajo vsi.
+
+### Sprotni rezultat
+
+Sprotni rezultat objavlja vaš prijavljeni rezultat na lestvicah v realnem času, medtem ko tekmovanje poteka. **Privzeto je izklopljen**: YA-CONTEST ne pošlje ničesar, dokler ga ne vklopite.
+
+**Kako ga vklopite.** Na dva načina, po izbiri:
+
+- samo za eno tekmovanje: **Impostazioni › Dati e categoria di questo contest… › Invia il punteggio** (Nastavitve › Podatki in kategorija tega tekmovanja… › Pošiljaj rezultat), ali **Impostazioni › Rete… › Questo contest** (Nastavitve › Omrežje… › To tekmovanje);
+- za vsa tekmovanja: **Impostazioni › Rete… › Tutti i contest** (Nastavitve › Omrežje… › Vsa tekmovanja).
+
+Nova tekmovanja se vedno začnejo izklopljena, razen če ste izbrali **Tutti i contest** (Vsa tekmovanja).
+
+**Kaj se pošilja in komu.** Vsakih **n minut** (privzeto 5, od 2 do 60) odide sporočilo XML `<dynamicresults>`, v enakem formatu kot pri N1MM, Win-Test, DXLog in QARTest. Vsebuje:
+
+- klicni znak, operaterje (samo klicne znake) in klub;
+- kategorijo tekmovanja: operater, pomoč (ASSISTED ali NON-ASSISTED), pasovi, moč, način dela, oddajniki, postaja, čas in overlay;
+- cono CQ in ITU, sekcijo ali provinco, predpono DXCC in lokator;
+- za vsak pas zveze, točke in množitelje; nato vsote in rezultat.
+
+Dnevnik se ne pošilja: nobenih klicnih znakov korespondentov, nobenega e-naslova, nobenega naslova. Izberite strežnike:
+
+| Strežnik | Kako se pošilja | Račun |
+|---|---|---|
+| **contestonlinescore.com** (COSB) | POST na `https://contestonlinescore.com/post/`, XML v UTF-8, preverjanje HTTP Basic | Brezplačen profil na contestonlinescore.com/profile: **Nominativo COSB** (klicni znak COSB) in **Password COSB** (geslo COSB). Glavni klicni znak preveri tudi ostale klicne znake profila. |
+| **contestscope.com** (ContestScope) | Brez ločenega pošiljanja: ContestScope prikazuje rezultate, ki so prispeli v COSB | Kljukica vklopi COSB. Račun ContestScope je potreben samo za osebne poglede (MY RACE, Cockpit). |
+| **contest.run** (Live Score od R4WW) | POST na `http://contest.run`, enak XML | Neobvezno. Brez **utente** (uporabnik) in **password** (geslo) je pošiljanje anonimno in med tekmovanjem je klicni znak delno skrit. Z registriranim uporabnikom (brezplačno, mora se ujemati s klicnim znakom v tekmovanju) je rezultat zaščiten. Dokumentirani naslov ni šifriran. |
+| **Altri server** (Drugi strežniki) | En na vrstico, enak XML (npr. `https://hamscore.com/postxml/`), s skupnim **Utente** (Uporabnik) in **Password** (Geslo) | Odvisno od strežnika. |
+
+Nekatera tekmovanja imajo na različnih strežnikih različna imena in YA-CONTEST jih sam prilagodi. Na primer Contest delle Sezioni ARI postane ARI-SEZIONI. IARU R1 VHF postane VHF-REG-1 na COSB in REG1-50, REG1-145 ali REG1-432-UP na contest.run, glede na pas kategorije.
+
+**Napake in ponovni poskusi.** Vrstica pokaže opozorilo samo, ko se izid spremeni. Opozorila so v italijanščini: klicni znak ali geslo nista sprejeta, tekmovanje zaprto ali neprepoznano, kategorija zavrnjena, strežnik nedosegljiv. Brez omrežja ali ko strežnik začasno ne deluje, se pošiljanje ponovi po 1, 2, 4… minutah, nikoli pogosteje od izbranega intervala. Napake, ki se ne odpravijo same, kot napačno geslo ali zaprto tekmovanje, se ponovijo šele ob naslednjem intervalu. Šteje samo zadnji rezultat: neposlani vmesni se zavržejo. **Ultimo invio** (Zadnje pošiljanje) pokaže izid in **Invia ora** (Pošlji zdaj) pošlje takoj, z že shranjenimi nastavitvami.
+
+> ℹ Opomba: V primerjavi s prejšnjimi različicami je pošiljanje prešlo na format, ki ga dokumentira contestonlinescore.com: surov XML s klicnim znakom in geslom. Prej se je pošiljalo polje obrazca brez preverjanja. Če ste imeli vklopljeno **Invia il punteggio** (pošiljaj rezultat), izbira ostane in velja za vsa tekmovanja. Ob prvem zagonu vas opozorilo spomni, da vnesete klicni znak in geslo COSB. Če ga niste imeli vklopljenega, ostane izklopljeno.
+
+> ⚠ Pozor: Nekateri pravilniki omejujejo, kaj sme postaja NON-ASSISTED gledati med tekmovanjem. ContestScope na primer skrije podrobnosti o pasovih glede na prijavljeno kategorijo. Preverite pravilnik tekmovanja.
+
+### Varnostna kopija
+
+**Cartella di copia (anche cloud)** (Mapa za kopijo, tudi v oblaku): na primer mapa OneDrive ali Dropbox. Dnevnik se kopira vsakih 10 zvez in vsakih 10 minut.
+
+### Club Log
+
+Z **Invia i QSO a Club Log** (Pošiljaj zveze v Club Log) gre vsaka pravkar zapisana zveza na clublog.org v tekmovanju **DXpedition**; z **Anche nei contest** (Tudi v tekmovanjih) v vseh tekmovanjih. Brez omrežja ostanejo zveze v čakalni vrsti in odidejo, ko se omrežje vrne. Potrebni so **E-mail** (e-pošta), **Password** (Geslo; bolje «Application Password» Club Loga), **Nominativo del log** (Klicni znak dnevnika; prazno = klicni znak postaje) in **Chiave API** (Ključ API), ki ga Club Log izda na zahtevo svoje podpore.
+
+**File › Invia tutto il log a Club Log** (Datoteka › Pošlji ves dnevnik v Club Log) pošlje ves dnevnik v eni datoteki: za prvo pošiljanje ali po dolgem izpadu omrežja.
+
+### QRZ.com
+
+**Cerca i nominativi su QRZ** (Iskanje klicnih znakov na QRZ): po kratkem premoru v tipkanju se pod poljem prikažejo ime, kraj, lokator, QSL manager in LoTW. Popolni podatki z naročnino XML na QRZ; brez nje samo del. **Invia i QSO al logbook QRZ** (Pošiljaj zveze v logbook QRZ; DXpedition, ali tudi v tekmovanjih) s **Chiave API del logbook** (Ključ API logbooka), ki ga skopirate iz nastavitev logbooka na qrz.com.
+
+> ℹ Opomba: V tekmovanjih, ki prepovedujejo baze klicnih znakov (WRTC), check partial uporablja samo že narejene klicne znake, N+1 in QRZ sta izklopljena.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) je postajni dnevnik avtorja OK1MLG. Z **Invia i QSO a QLog** (Pošiljaj zveze v QLog) (Impostazioni › Rete › QLog (Nastavitve › Omrežje › QLog)) gre vsaka zapisana zveza tudi v dnevnik QLog, v vseh tekmovanjih (podvojene ne). **File › Invia tutto il log a QLog** (Datoteka › Pošlji ves dnevnik v QLog) pošlje celoten dnevnik in preskoči zveze, ki jih QLog že ima (enak klicni znak, pas, način dela in minuta): to lahko ponovite brez nastanka dvojnikov. Sta dve **Metodi** (Metodi):
+
+- **Database (qlog.db)** (Podatkovna baza): YA-CONTEST piše neposredno v datoteko QLog. **File qlog.db** (Datoteka qlog.db) prazno = privzeta: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Prebrskaj…) za drugo datoteko. Pred pisanjem YA-CONTEST preveri različico sheme dnevnika (preizkušeno do 45) in potrebne stolpce: če jih ne prepozna, ne piše in to sporoči. Z vklopljeno **Copia di sicurezza** (Varnostna kopija) pred prvim pisanjem v vsaki seji skopira qlog.db poleg izvirnika (`qlog.db.yacontest-data-ora.bak`, hrani se zadnjih 5). **Prova** (Preizkus) odpre datoteko samo za branje in pokaže njeno shemo.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST pošlje vsako zvezo tako kot WSJT-X na **Indirizzo UDP di QLog** (Naslov UDP QLog) (privzeto 127.0.0.1:2237; v QLog: Nastavitve › WSJT-X). To je najvarnejša metoda, ko je QLog odprt: QLog sam zapiše zvezo, s svojim profilom postaje. Če tudi YA-CONTEST sprejema iz WSJT-X na 2237, spremenite ena od obeh vrat.
+
+Kaj se prenese: klicni znak, datum in čas, frekvenca, pas, način dela in podnačin, raporti, poslana in prejeta izmenjava (STX/SRX in STX_STRING/SRX_STRING), lokator in razdalja, če sta, CONTEST_ID (ime tekmovanja v Cabrillu), operater, klicni znak in lokator postaje, država DXCC, kontinent, coni CQ in ITU (iz cty.dat), moč, komentar. Polja ADIF brez stolpca v QLog (kot celotna izmenjava YA-CONTEST) gredo v polje «fields» v QLog in se znova pojavijo v njegovih izvozih ADIF.
+
+> ⚠ Pozor: Z metodo Podatkovna baza in odprtim QLog so zveze takoj v datoteki, toda tabela dnevnika v QLog se sama ne osveži: QLog znova prebere tabelo, ko spremenite filter ali iščete, ko zapišete zvezo v QLog ali ob ponovnem zagonu. YA-CONTEST piše samo nove vrstice in se nikoli ne dotakne vrstic QLog: **popravki in brisanja v YA-CONTEST ne pridejo v QLog** (z nobeno od obeh metod); treba jih je ponoviti v QLog.
+
+## 14. Izvozi in pošiljanje dnevnika
+
+Meni **File › Esporta** (Datoteka › Izvoz):
+
+| Postavka | Datoteka |
+|---|---|
+| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 z glavo in kategorijo tekmovanja, prijavljenim rezultatom in QTC |
+| ADIF… | `NOMINATIVO_CONTEST.adi` |
+| EDI (VHF)… | ena datoteka na pas (REG1TEST), nikoli različni pasovi v isti datoteki: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, v mapi, ki jo izberete; način dela vsake zveze v SSB/CW se izpelje iz obeh raportov (2 števki = fonija, 3 števke = CW): 1 SSB, 2 CW, 3 oddano SSB in prejeto CW, 4 oddano CW in prejeto SSB. Pri mešani zvezi zadošča popraviti prejeti raport |
+| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
+| Etichette QSL (CSV per la stampa)… (nalepke QSL, CSV za tiskanje) | `NOMINATIVO_CONTEST_QSL.csv` |
+| Riepilogo punteggio… (povzetek rezultata) | `NOMINATIVO_CONTEST_riepilogo.txt`: zveze, točke in množitelji po pasovih, podvojene, QTC, ODX, rezultat |
+
+Posebnosti Cabrilla po pravilnikih:
+
+- LOCATION: zvezna država ali sekcija za ZDA in Kanado, «DX» za ostale; za ARI Sezioni in 40/80 koda ASC (ali NM);
+- RST v izmenjavi samo, če ga tekmovanje predvideva;
+- prejeta zaporedna številka trimestna («7» → «007»);
+- reference IOTA v obliki s pomišljajem (EU-031) v tekmovanjih s poljem IOTA;
+- stolpec oddajnika za WRTC in multi-two;
+- CQ WW RTTY: «DX» za postaje zunaj ZDA in Kanade; IOTA: CATEGORY-DXPEDITION.
+
+**Uvoz.** **File › Importa › Log Cabrillo o ADIF…** (Datoteka › Uvoz › Dnevnik Cabrillo ali ADIF…) doda zveze v odprto tekmovanje in preskoči že obstoječe (enak klicni znak, pas, način dela in čas). **File › Importa › Definizione di contest N1MM (.udc)…** (Datoteka › Uvoz › Definicija tekmovanja N1MM (.udc)…) doda tekmovanje (shranjeno v `contest` v profilu): preverite točke in množitelje, UDC jih ne opisuje vseh.
+
+Dnevnik organizatorju pošljete prek njegove spletne strani ali po e-pošti, z izvoženo datoteko Cabrillo (ali EDI).
+
+### Priprava dnevnikov EDI za pošiljanje
+
+**File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) takoj zapiše po eno datoteko EDI za vsak delani pas v `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (s **Cambia cartella…** (Spremeni mapo…) izberete drugo), poleg tega poročilo `NOMINATIVO_CONTEST_controllo.txt`, in jih preveri tako, kot to delajo roboti za vrednotenje (robot IARU/ARI, VHFcc, poročila UBN). Zgoraj povzetek po pasovih: zveze, podvojene, točke, rezultat, ODX, sekcija in kategorija. Spodaj opozorila, pas za pasom in najprej napake: manjkajoči, neveljavni ali 4-mestni lokatorji; lokator, drugačen od tistega v bazah podatkov (call history, MasterVHF, CALL3, vhf.csv: prikazana sta oba) ali od tistega, ki ga je ista postaja dala na drugem pasu; lokator enak vašemu; frekvenca zunaj pasu datoteke; neoznačene podvojene zveze; zveze zunaj datumov ali daljše od trajanja tekmovanja; RST in zaporedne številke manjkajoče, neštevilske, ponovljene ali z vrzelmi; koda načina dela, ki se ne ujema z RST; neveljavni klicni znaki; nepopolna glava (PCall, PWWLo, PSect, PBand, RName, e-pošta v RHBBS, operaterji pri več operaterjih, TName); preračunane točke, vsote in ODX; nenavadne razdalje na mikrovalovih. V Evropi se lokator med tekmovanjem ne spreminja: zveza, poslana z drugim lokatorjem, ali datoteke različnih pasov z različnim PWWLo so napake. Klik na opozorilo izbere zvezo v dnevniku (dvoklik na dnevnik za popravek); nato **Ricontrolla e riscrivi** (Ponovno preveri in prepiši). Če sekcija pravilnika ni izbrana, okno to sporoči in **Dati e categoria…** (Podatki in kategorija…) jo omogoči izbrati. **Apri cartella** (Odpri mapo) pokaže datoteke, pripravljene za nalaganje na spletno stran tekmovanja.
+
+## 15. Nastavitve, okno za oknom
+
+### Postaja (Stazione)
+
+| Polje | Kaj naredi |
+|---|---|
+| Nominativo (klicni znak) | vaš klicni znak |
+| Locatore (6 caratteri) (lokator, 6 znakov) | za razdalje, azimute in VHF tekmovanja |
+| Zona CQ, Zona ITU (cona CQ, cona ITU) | izpeljani iz klicnega znaka (cty.dat) ob vsaki spremembi; spremenite ju samo, če delate iz druge cone |
+| Sezione / stato (ARRL, RAC…) (sekcija / zvezna država) | zvezna država ali sekcija za ZDA in Kanado; vsi ostali «DX», ki se izpolni samo |
+| Provincia (provinca) | kratica province (npr. NA): ARI DX, 40/80, italijanska tekmovanja |
+| Codice ASC Sezione ARI (koda ASC sekcije ARI) | npr. C08: gre v polje LOCATION za ARI Sezioni in 40/80; prazno = nečlan (NM) |
+| Club e numero socio (klub in članska številka) | za klubska tekmovanja (npr. INORC 123, MF 456); prazno = zaporedna številka |
+| Riferimento IOTA (referenca IOTA) | samo če oddajate z otoka (npr. EU-031) |
+| Potenza (W) (moč, W) | |
+| Antenna (antena) | |
+
+Ob OK se tekmovanje znova odpre in točke se preračunajo.
+
+### Radio, keyer in zvok (Radio, keyer e audio)
+
+**Radio (CAT con Hamlib)** (Radio, CAT s Hamlib)
+
+| Polje | Privzeto | Kaj naredi |
+|---|---|---|
+| Collegamento (povezava) | nessuna radio | poglavje 10 |
+| Radio | | model s seznama Hamlib |
+| Porta COM del CAT (vrata COM za CAT) | | samo za vrata COM/USB |
+| Indirizzo IP della radio (naslov IP radia) | | samo za omrežje LAN |
+| Porta di rete (omrežna vrata) | 0 | 0 = standardna (Icom 50001, Kenwood 60000) |
+| Utente della radio (uporabnik radia) | | Icom: uporabnik iz menija Omrežje na radiu; Kenwood: skrbnik ali uporabnik KNS |
+| Password della radio (geslo radia) | | |
+| Audio dalla rete (zvok iz omrežja) | izklopljeno | sprejem in oddaja zvoka prek LAN |
+| Account Kenwood (račun Kenwood) | skrbnik | brez kljukice = registrirani uporabnik KNS (TS-990S ima samo en račun) |
+| Velocità (hitrost) | 19200 | baud vrat CAT |
+| Porta condivisa (ponte interno) (deljena vrata, notranji most) | vklopljeno | potrebno, ko so CAT, PTT in tipkanje na istih vratih |
+| Indirizzo rigctld (naslov rigctld) | 127.0.0.1:4532 | |
+| Cartella di Hamlib (mapa Hamlib) | prazno | prazno = libhamlib v mapi programa in na standardnih poteh |
+
+**Trasmissione** (Oddajanje)
+
+| Polje | Privzeto | Kaj naredi |
+|---|---|---|
+| PTT | cat | cat, dtr, rts, vox |
+| Ritardo PTT → CW (ms) (zakasnitev PTT → CW, ms) | 50 | 0–1000 |
+| Ritardo PTT → RTTY (ms) (zakasnitev PTT → RTTY, ms) | 150 | 0–2000 |
+| Coda del PTT (ms) (zadrževanje PTT, ms) | 30 | 0–2000 |
+| Porta PTT (DTR/RTS) (vrata PTT) | prazno | poglavje 10 |
+| Manipolazione CW (tipkanje CW) | none | none, winkeyer, dtr, rts, audio, cat |
+| Porta CW / Winkeyer (vrata CW / Winkeyer) | prazno | prazno = vrata PTT, če je PTT na DTR/RTS drugih vrat (vmesnik z dvema linijama: DTR = CW, RTS = PTT), sicer vrata CAT |
+| Velocità CW (WPM) (hitrost CW) | 28 | 10–60; nato se spreminja s PgUp/PgDn |
+| Peso del CW (teža CW) | 50 | 25–75 |
+| Audio e PTT via TCI (zvok in PTT prek TCI) | izklopljeno | SunSDR / ExpertSDR: glasovna sporočila, AFSK in TUNE v RTTY prek TCI, vključno s PTT |
+| Indirizzo TCI (host:porta) (naslov TCI) | 127.0.0.1:40001 | |
+| TUNE (secondi) (TUNE, sekunde) | 5 | 1–60 |
+| Numeri tagliati in CW (skrajšane številke v CW) | solo 5NN | «solo 5NN» (samo 5NN), «5NN, 0 → T», «5NN, 0 → T, 9 → N» v poslani zaporedni številki (npr. 001 → TT1) |
+| Trasmissione RTTY (oddajanje RTTY) | afsk | afsk, fsk-dtr, fsk-rts, fsk-uart |
+| Porta FSK (vrata FSK) | prazno | poglavje 8 |
+| Tono mark (Hz) (ton mark, Hz) | 2125 | 300–3000 |
+| Shift (Hz) | 170 | 50–1000 |
+
+**Ricezione CW** (Sprejem CW)
+
+| Polje | Privzeto | Kaj naredi |
+|---|---|---|
+| Decodificatore CW (dekoder CW) | vklopljeno | besedilo CW iz zvočnega vhoda |
+| DeepCW | vklopljeno, kjer je na voljo | sivo, če model ali ONNX Runtime manjka (paket za Windows 7) |
+| Numeri abbreviati (skrajšane številke) | vklopljeno | v prejeti zaporedni številki N = 9, T = 0, A = 1 |
+| Filtro CW della radio (Hz) (CW filter radia, Hz) | 500 | širina filtra radia: dekoder išče tam in slap jo prikazuje |
+| Pitch CW (Hz) (višina tona CW, Hz) | 600 | višina tona CW pri sprejemu, nastavljena na radiu |
+| Nominativo dal decodificatore (klicni znak iz dekoderja) | vklopljeno | v S&P gre prepoznani klicni znak sam v prazno polje; v RUN je samo predlagan |
+| Decodifica guidata da MASTER.SCP e call history (dekodiranje, vodeno z MASTER.SCP in call history) | vklopljeno | klicni znaki iz dekoderja in skimmerjev (CW in RTTY), primerjani z MASTER.SCP, call history, dnevnikom in band map; negotovi z «?», prejeto besedilo se nikoli ne prepiše |
+| Skimmer audio (banda passante del ricevitore) (zvočni skimmer, prepustni pas sprejemnika) | vklopljeno | hkrati dekodira vse CW signale znotraj filtra radia in jih vstavi v band map (SKM) |
+| Canali dello skimmer audio (kanali zvočnega skimmerja) | 8 | hkrati dekodirani signali (1–16) |
+| SNR minimo dello skimmer audio (dB) (najmanjši SNR zvočnega skimmerja, dB) | 10 | 4–30; nižje = več šibkih signalov, a več napak |
+
+**Audio** (Zvok): **Ingresso (dalla radio)** (Vhod, iz radia) in **Uscita (verso la radio)** (Izhod, proti radiu), privzeto privzete zvočne kartice. Nato **riduzione del rumore in SSB** (zmanjšanje šuma v SSB) (RNNoise, privzeto izklopljeno), **Uscita per l'ascolto** (Izhod za poslušanje) (slušalke ali zvočniki **računalnika**: očiščen zvok se sliši samo tam, ne iz radia), **Miscela** (Mešanica) (70 %) in **Riserva audio** (Zvočna rezerva) (30 ms): poglavje 9.
+
+**Schermo** (Zaslon): **Disegno software** (Programsko izrisovanje) pri črnem oknu, utripanju ali zamrznitvah s starimi grafičnimi gonilniki; velja od naslednjega zagona.
+
+**Amplificatore** (Ojačevalnik): Modello (model), Porta COM dell'ampli (vrata COM ojačevalnika), Velocità (hitrost; 0 = standardna za model), Indirizzo IP (naslov IP; omrežni ojačevalnik; prazno = vrata COM), Porta di rete (omrežna vrata; 0 = standardna), Banda automatica (samodejni pas; privzeto vklopljeno).
+
+**SO2R (dispositivo OTRSP)** (SO2R (naprava OTRSP)): Dispositivo (naprava; privzeto nobena), Porta COM del dispositivo (vrata COM naprave), Velocità (hitrost; 9600), Cuffie (slušalke; privzeto samo radio s fokusom), Banda al dispositivo (pas napravi; izklopljeno) in gumb **Prova manuale…** (Ročni preizkus…). Podrobnosti v poglavju 10, «SO2R: naprava OTRSP».
+
+**Rotore** (Rotator): Tipo (vrsta), Modello Hamlib rotore (model rotatorja v Hamlib), Porta rotore (vrata rotatorja), Indirizzo UDP (naslov UDP; privzeto 127.0.0.1:12000), Corsa massima (največji pas vrtenja; stopinje, 360–450, privzeto 360: nad 360 prekrivanje, poglavje 10).
+
+### Omrežje (Rete)
+
+| Razdelek | Polja |
+|---|---|
+| Cluster / RBN / skimmer | Cluster (seznam ali vaš naslov), Indirizzo tuo n. 1 e n. 2 (vaš naslov št. 1 in št. 2), Connetti all'avvio (poveži ob zagonu) |
+| Altri programmi (drugi programi) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (sporočila UDP kot N1MM, cilj in RadioInfo takoj nad (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (vrata UDP), Indirizzo multicast (naslov multicast) |
+| Punteggio online (sprotni rezultat) | Questo contest (to tekmovanje), Tutti i contest (vsa tekmovanja), Ogni (minuti) (vsakih, minut), contestonlinescore.com z Nominativo in Password COSB (klicni znak in geslo COSB), contestscope.com, contest.run z Utente (uporabnik) in Password, Altri server (drugi strežniki) z Utente in Password, Ultimo invio (zadnje pošiljanje) in Invia ora (pošlji zdaj) |
+| Backup (varnostna kopija) | Cartella di copia (mapa za kopijo) |
+| Club Log | Invia i QSO (pošiljaj zveze), Anche nei contest (tudi v tekmovanjih), E-mail, Password (geslo), Nominativo del log (klicni znak dnevnika), Chiave API (ključ API) |
+| QRZ.com | Cerca i nominativi (iskanje klicnih znakov), Utente (uporabnik), Password (geslo), Invia i QSO al logbook (pošiljaj zveze v logbook), Anche nei contest (tudi v tekmovanjih), Chiave API del logbook (ključ API logbooka) |
+| QLog | Invia i QSO a QLog (pošiljaj zveze v QLog), Metodo (metoda: Database ali UDP), File qlog.db e Sfoglia (datoteka qlog.db in prebrskaj), Copia di sicurezza (varnostna kopija), Schemi più recenti (novejše sheme), Indirizzo UDP di QLog (naslov UDP QLog), Prova (preizkus) |
+| Multi-operatore (več operaterjev) | Collega più postazioni (poveži delovna mesta), Questa postazione (to delovno mesto), Nome (ime), Indirizzo della principale (naslov glavnega), Porta TCP (vrata TCP), Parola segreta (skrivno geslo), Regole di trasmissione (pravila oddajanja), Trasmettitore (oddajnik) |
+
+Pomen polj je opisan v poglavjih 11, 12 in 13.
+
+### Makri in glasovna sporočila (Macro e messaggi vocali)
+
+Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrstic; v razdelku RTTY tudi **A capo automatico**, samodejni prelom vrstice) in **Fonia (SSB)** (Fonija, SSB): poglavji 6 in 9. Okno se odpre tudi z desnim klikom na gumb F.
+
+### Meniji na kratko
+
+| Meni | Postavke |
+|---|---|
+| File (Datoteka) | Novo tekmovanje, Odpri dnevnik, Odpri mapo dnevnikov; **Esporta** (Izvoz: Cabrillo, ADIF, EDI, CSV, nalepke QSL, povzetek rezultata); **Importa** (Uvoz: dnevnik Cabrillo ali ADIF, definicija N1MM, makri N1MM); Pošlji ves dnevnik v Club Log; Pošlji ves dnevnik v QLog; Pripravi dnevnike EDI za pošiljanje; Preverjanje po pravilniku; Izhod (Alt+E) |
+| Modifica (Urejanje) | Razveljavi zadnjo spremembo dnevnika (Ctrl+Shift+Z); Uredi izbrano ali zadnjo zvezo (Ctrl+Shift+S); Izbriši izbrano zvezo (Del); Opomba k trenutni zvezi (Alt+N) |
+| Visualizza (Pogled) | Množitelji po pasovih in načinih dela (Ctrl+M); Ure dela in premori (Ctrl+O); Potek rate (Ctrl+R); Rezultat (Alt+S); Band map prikaži/skrij (Ctrl+A); Panadapter (SDRplay / IC-7610); Zemljevid v VHF tekmovanjih da/ne; Vrstice dnevnika (vse, zadnjih 5, 10, 15, 20); Razporeditev plošč; Pisave in velikost; **Tema** (Tema: šest tem NBMODES in še Arancione, Verde in Rosso) |
+| Impostazioni (Nastavitve) | Postaja; Podatki in kategorija tega tekmovanja; Radio, keyer in zvok; Omrežje; Makri in glasovna sporočila (z gumbom za mapo `voce`); **Banche dati** (Baze podatkov: prenesi cty.dat in MASTER.SCP, odpri mapo `dati`, seznam IOTA: stran za prenos in mapa, znova naloži baze podatkov) |
+| Aiuto (Pomoč) | Uporabniški priročnik (Shift+F1), Priročnik v PDF, Bližnjice na tipkovnici (Alt+H); Spremenjeni pravilniki, Preveri pravilnike zdaj; Posodobitve programa (Preveri zdaj, Namesti zdaj, samodejno preverjanje, namestitev ob zaprtju, preizkusne različice); diagnostična datoteka; O programu in zahvale |
+
+## 16. Bližnjice na tipkovnici
+
+| Tipka | Kaj naredi |
+|---|---|
+| Enter | ESM ali zapis v slogu CT (poglavje 5); po kliku v dnevnik se vrne v polje klicnega znaka |
+| Ctrl+Enter | zapiše, tudi če polje ne prestane preverjanja |
+| Preslednica, Tab | naslednje polje (preskoči že izpolnjeni RST) |
+| Shift+Tab | prejšnje polje |
+| Ins | njegov klicni znak + izmenjava (v foniji F5 + F2) |
+| + | slog CT: F3 (TU) in zapis |
+| F1–F12 | makri CW/RTTY ali glasovna sporočila |
+| Esc | ustavi oddajanje (tudi TUNE in vrsto glasovnih sporočil), kjerkoli je fokus |
+| Ctrl+F1 / Ctrl+F2 | naslednji / prejšnji način dela med tistimi v tekmovanju (kot QARTest) |
+| Alt+F1 / Alt+F2 | naslednji / prejšnji pas med tistimi v tekmovanju |
+| Alt+F9 / Alt+F10 | hitrost CW −2 / +2 WPM |
+| Ctrl+T | tune (samo v CW) |
+| Ctrl+Home / Ctrl+End | prva / zadnja zveza v dnevniku |
+| Alt+E | zapre program |
+| Ctrl+A | prikaže ali skrije band map / cluster |
+| Ctrl+O | ure dela in premori (poglavje 5) |
+| Ctrl+B / Ctrl+Shift+B | zavrti rotator proti postaji / ustavi rotator |
+| Ctrl+Shift+N | zmanjšanje šuma v SSB (RNNoise) vklopljeno / izklopljeno; sliši se samo v slušalkah, priključenih na računalnik (poglavje 9) |
+| Alt+F3 | spot v cluster za klicni znak v polju (ali za zadnjo zvezo) |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: lastni klicni znak na trenutni frekvenci (preverite, ali pravilnik to dovoljuje) |
+| Alt+T | ukaz za cluster |
+| Alt+N | opomba k trenutni zvezi (ostane v dnevniku) |
+| Ctrl+Shift+S | uredi izbrano ali zadnjo zvezo (poslana zaporedna številka) |
+| Alt+R / Alt+S / Alt+Z / Alt+M | prikaže ploščo Punti (točke) (rate, povzetek, cone, množitelji) |
+| Ctrl+R | okno «Andamento del rate» (Potek rate) (zveze na uro, najboljših 60/10 minut, projekcija, cilj) |
+| Ctrl+M | okno množiteljev po pasovih in načinih dela |
+| Alt+W | izbriše vrstico za vnos |
+| Alt+U | RUN / S&P |
+| Ctrl+Shift+Z | razveljavi zadnjo spremembo dnevnika |
+| Ctrl+Z | način QTC (samo v tekmovanjih s QTC) |
+| Alt+Q | okno QTC za WAE: sprejem ali pošiljanje serije od zunaj Evrope |
+| Shift+Alt+Q | zaprosi za «QTC?» v CW ali RTTY |
+| Ctrl+K, Alt+K | v CW CW tipkovnica; v RTTY polje prostega besedila |
+| Ctrl+↑ / Ctrl+↓ | prejšnji / naslednji spot, ki ni podvojen in ni skrit s filtri (preklopi v S&P; ne med oddajanjem) |
+| PgUp / PgDn | hitrost CW ±2 WPM |
+| Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
+| Alt+L | rotator proti postaji |
+| Alt+Shift+L | rotator, dolga pot |
+| Delete (v dnevniku) | izbriše izbrano zvezo |
+| Alt+H | okno bližnjic na tipkovnici (tudi **Aiuto › Tasti rapidi**, Pomoč › Bližnjice na tipkovnici) |
+
+**Comandi nel campo nominativo** (Ukazi v polju klicnega znaka) (kot v QARTestu: vpišejo se in potrdijo z Enter):
+
+| Ukaz | Učinek |
+|---|---|
+| CW, SSB, RTTY, FT8, FT4, PSK | spremeni način dela |
+| BM | prikaže ali skrije band map (= Ctrl+A) |
+| RPT / NORPT | samodejni CQ vklopljen / izklopljen: z vklopljenim RPT v RUN F1 (ali Enter s praznim poljem) sproži CQ, ki se sam ponavlja po premoru 3 s od konca sporočila; ustavi se, ko vpišete klicni znak, z Esc, z drugim makrom, s prehodom v S&P ali z NORPT |
+| RPTn | kot RPT s premorom n sekund (npr. RPT5), ki ostane kot nastavitev |
+| CWABBREV ali CWA | skrajšane številke v zaporedni številki CW, vsak ukaz preide na naslednji korak: nič → 0 = T → 0 = T in 9 = N |
+| NOCWABBREV ali NOCWA | zaporedna številka CW s števkami (599 ostane 5NN) |
+| LEADINGZERO ali LZ / NOLEADINGZERO ali NOLZ | zaporedna številka CW z vodilnimi ničlami ali brez njih (001 / 1) |
+| IMPORTCAB | uvozi dnevnik Cabrillo ali ADIF |
+| RUN / MULT | več operaterjev: ta računalnik je RUN (TX1) ali MULT (TX2) |
+| OPON | spremeni trenutnega operaterja (zapiše se v zveze) |
+| CLEARLOG | izbriše vse zveze v dnevniku, potem ko za potrditev vpišete CANCELLA |
+| SAVELOGX | kopija dnevnika v koren pogona X (samo Windows), npr. SAVELOGE |
+| število | QSY: frekvenca v kHz (ali samo kHz znotraj trenutnega pasu) |
+
+| Miška | Kje | Kaj naredi |
+|---|---|---|
+| klik / desni klik | gumb načina dela | naslednji način dela / vsi načini dela |
+| desni klik | gumb F | odpre makro te tipke |
+| klik | pas v traku | QSY na ta pas |
+| klik / Ctrl+klik | stanje ojačevalnika | OPER/STBY / ponastavitev alarmov |
+| dvoklik | vrstica dnevnika | urejanje zveze |
+| klik | klicni znak v Check partial | v polje klicnega znaka |
+| klik | spot | QSY, klicni znak, S&P |
+| klik / Shift+klik / desni klik | Testo ricevuto (prejeto besedilo) | klicni znak / izmenjava / črke ↔ števke |
+| klik, kolesce | slapovi | poglavji 7 in 8 |
+
+## 17. Pravilniki: mesečno preverjanje in vključena tekmovanja
+
+### Vključena tekmovanja
+
+Definicije so 303 datoteke JSON v `data/contests/`; celoten seznam s kodo Cabrillo, načini dela in stanjem pravil je v `docs/CONTEST.md`. Vsaka definicija izhaja iz uradnega pravilnika; tiste, označene z «da verificare» (za preverjanje; okrog petdeset), je treba pred tekmovanjem primerjati s pravilnikom. Seznami dovoljenih vrednosti (province, zvezne države, sekcije, okrožja…) so v `data/lists/`; v isto mapo lahko dodate datoteke `.sec` iz N1MM in `.mlt` iz QARTest.
+
+### Mesečno preverjanje
+
+Enkrat na mesec, dve minuti po zagonu in brez motenja, program prenese uradne strani pravilnikov (301 tekmovanje ima naslov) in jih primerja s prejšnjim preverjanjem. Prvo preverjanje samo zabeleži začetno stanje.
+
+- **Aiuto › Controlla adesso i regolamenti** (Pomoč › Preveri pravilnike zdaj): takojšnje preverjanje (nekaj minut).
+- **Aiuto › Regolamenti cambiati…** (Pomoč › Spremenjeni pravilniki…): datum zadnjega preverjanja in tekmovanja, katerih stran se je spremenila; klik na vrstico odpre uradno stran. Znova preverite pravilnik in po potrebi točke in množitelje.
+
+Če so kateri pravilniki spremenjeni, to pove sporočilo v spodnji vrstici.
+
+## 18. Težave in diagnostične datoteke
+
+### Napake
+
+Napake se zapisujejo v `errori.log` v mapi `diagnosi` profila (**Aiuto › Apri cartella della diagnosi**, Pomoč › Odpri mapo diagnostike). Nad 2 MB se datoteka preimenuje v `errori.log.1` in odpre se nova.
+
+**Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pomoč › Ustvari diagnostično datoteko (za razvijalca)…) shrani zip, kamor izberete, z:
+
+- `sistema.txt`: različica, sistem, procesorji, AVX2, zvok, DeepRTTY, DeepCW, tekmovanje, zveze, baze podatkov, radio;
+- `errori.log` (in `errori.log.1`);
+- `impostazioni-senza-password.json`: nastavitve brez gesel, ključev, e-naslovov, uporabnikov in naslovov.
+
+Nič ne odide samo: zip pošljete sami, če želite.
+
+### Pogoste težave
+
+| Težava | Kaj storiti |
+|---|---|
+| «Hamlib non trovata» (Hamlib ni najden) | Windows: Hamlib je v paketu; Linux: namestite `libhamlib4`; macOS: Hamlib iz Homebrew; ali vpišite **Cartella di Hamlib** (Mapa Hamlib) |
+| «La porta del CAT è aperta da Hamlib» (Vrata CAT je odprl Hamlib) | vklopite **Porta condivisa (ponte interno)** (Deljena vrata, notranji most), da uporabite DTR/RTS na istih vratih |
+| serijska vrata se v Linuxu ne odprejo | dodajte uporabnika v skupino `dialout` |
+| RTTY v FSK ne oddaja | preverite vrata in linijo FSK ali izberite AFSK |
+| «WSJT-X non collegato» (WSJT-X ni povezan) | vrata 2237 uporablja drug program: uporabite naslov multicast 224.0.0.1 |
+| dekoder CW ni na voljo | zvočni vhod je morda zaseden: program poskusi 5-krat; preverite zvočni **Ingresso** (Vhod) |
+| črno okno, utripanje, zamrznitve | **Disegno software** (Programsko izrisovanje) v Radio, keyer in zvok; ali zaženite z `--render=software` (ali `--render=wgl` za OpenGL) |
+| računalnik je počasen z dekoderjem C | lahki način se sam vklopi na računalnikih brez AVX2 z 1–2 procesorjema; spremenljivka `YA_DEEPRTTY=low` ga vsili, `full` ga izklopi |
+| «Nessuna banca dati» (Ni baze podatkov) | skopirajte Master.dta, MASTER.SCP ali call history v mapo `dati` ali prenesite MASTER.SCP iz menija |
+| «Cluster non collegato» (Cluster ni povezan) | izberite vozlišče in vklopite **Connetti all'avvio** (Poveži ob zagonu); v razdelku Postaja mora biti klicni znak |
+
+### Preizkusi brez radia
+
+Spremenljivki okolja `YA_RTTY_WAV` in `YA_CW_WAV`, s potjo do datoteke WAV, delujeta kot zvok radia, v realnem času in v zanki: rabita za preizkus dekoderjev RTTY in CW brez radia.
+
+## 19. Licenca in zahvale
+
+YA-CONTEST je prosto programje: GNU General Public License v3.0 ali novejša (datoteka `LICENSE`). Brez kakršnega koli jamstva. Avtor: IC8TEM.
+
+| Del | Zahvale |
+|---|---|
+| Jedro RTTY | IonoTTY avtorja OK2ZAW (GPL-3) |
+| Dekoder C | DeepRTTY avtorja e04, izveden kot v IonoSpotter |
+| Dekoder in slap CW | CWKey avtorja IZ0JNY (GPL-3), soavtorski razvoj IC8TEM; paleta iz IP-TRX-CTRL avtorja IC8TEM |
+| DeepCW | mreža avtorja e04 (deepcw-engine, MIT), prenos v C# IZ0JNY, z ONNX Runtime (MIT, Microsoft) |
+| CAT in rotatorji | Hamlib (LGPL-2.1) |
+| Rotatorji in CALL3 | zamisli in gonilniki iz YA-ROT avtorja IC8TEM |
+| Omrežni Icomi | prenos iz wfview (GPL-3), ki temelji na kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Oddaljena postaja IP-TRX-CTRL | protokol, šifriranje, seznanjanje, kodek in scope Icom, prevzeti iz IP-TRX-CTRL avtorja IC8TEM (AGPL-3.0, avtor jih je ponovno uporabil v YA-CONTEST pod GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), po libopus od Xiph.Org in drugih |
+| Italab | iz PC Controller 1K avtorja IC8TEM |
+| Zvok | miniaudio |
+| Zmanjšanje šuma v SSB | RNNoise 0.1.1 avtorjev Jean-Marc Valin, Xiph.Org in Mozilla (BSD-3-Clause, datoteka `RNNOISE-BSD.txt`) |
+| Države | cty.dat avtorja AD1C (country-files.com) |
+| Coni CQ in ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Pošiljanje v QLog | format podatkovne baze in sporočil UDP, izpeljan iz kode QLog avtorja OK1MLG (GPL-3) |
+| Vmesnik | Avalonia (MIT); pisavi Inter in Roboto Mono (SIL Open Font License) |
+| Zamisli za RTTY | MMTTY (AFC, ATC, slap), 2Tone avtorja G3YYD (raised cosine, utišanje enega tona, Repeat Match) |
+| Glasovna sporočila | kot WavPTT |
+| Modul VHF | klepet ON4KST in aircraft scatter iz NBMODES-IC8TEM (GPL-3, IC8TEM); format protokola ON4KST iz KST4Contest avtorja DO5AMF (GPL-3); format UDP programa AirScout avtorja DL2ALF; teren Copernicus DEM (DLR, Airbus, EU/ESA) |
+| Navdih | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
+| Pravila tekmovanj | iz uradnih pravilnikov organizatorjev |
+
+**Aiuto › Informazioni e crediti** (Pomoč › O programu in zahvale) prikaže različico in zahvale v programu.
+
+## 20. Modul VHF: klepet ON4KST in aircraft scatter
+
+Modul VHF je drugi program, **YA-CONTEST-VHF**, namenjen drugemu zaslonu med VHF/UHF tekmovanji. Namesti se skupaj z YA-CONTEST (v meniju Start: «YA-CONTEST VHF»), vendar se zažene samo, če YA-CONTEST že teče: sicer prikaže opozorilo in se zapre. Tako glavni program ostane lahek.
+
+> ℹ Opomba: Povezava med obema programoma je lokalna (127.0.0.1, vrata 12071). Vklopi se v **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Nastavitve › Omrežje in cluster… › Povezava modula VHF) (privzeto vklopljeno).
+
+### Kaj prevzame iz YA-CONTEST
+
+- vaš klicni znak in lokator, tekmovanje in njegove pasove;
+- dnevnik: s kom ste že naredili zvezo in na katerih pasovih;
+- pas radia;
+- klicni znak, ki ga vpisujete v polje: če je v klepetu, postane izbrana postaja.
+
+Iz modula lahko YA-CONTEST pošljete izbrani klicni znak (**Metti nel campo**, Vstavi v polje, ali dvoklik na uporabnika) in zavrtite rotator proti njemu (**Gira il rotore**, Zavrti rotator); iz skedov tudi frekvenco in način dela (glejte **Sked** spodaj).
+
+### Klepet ON4KST
+
+Potreben je račun na on4kst.org (klicni znak in geslo). Vpišite ju v **Impostazioni…** (Nastavitve…) modula; geslo potuje nešifrirano, zato uporabite geslo samo za klepet. Soba se izbere sama glede na pas (50/70 MHz, 144/432 MHz, mikrovalovi…) ali ročno.
+
+- Levo sporočila: v oranžni tista za vas, v rumeni tista od izbrane postaje, v sivi vaša.
+- Desno uporabniki z lokatorjem, razdaljo IARU v km, azimutom, naslednjim oknom aircraft scatter (✈) in že narejenimi pasovi. V **zeleni** tisti, s katerimi je treba narediti zvezo na trenutnem pasu, v **sivi** tisti, s katerimi ste jo že naredili; v ležečem tisti, ki so odsotni. **Nascondi già collegati** (Skrij že narejene) jih odstrani s seznama.
+- **Invio** (Enter) pošlje sporočilo; z **Diretto alla stazione scelta** (Neposredno izbrani postaji) postane «/cq KLICNIZNAK …» samo zanjo.
+
+> ⚠ Pozor: Modul nikoli sam ne piše v klepet: vsako sporočilo pošljete vi.
+
+### Sked
+
+Pod uporabniki je plošča **Sked**. Modul bere sporočila med vami in drugo postajo (neposredna ali javna z vašim klicnim znakom) in prepozna predloge skedov s frekvenco in uro, na primer «sked 144.360 at 2130», «QRV 432.200 in 5 min», «pse sked 2m 144300 now», «1296.200 20:45z», «ok 144.370 cw 21.30». Razume besede skedov (predlogi, potrditve, «hvala za zvezo», odpovedi, «čez 5 minut», «zdaj») v angleščini, italijanščini, nemščini (tudi švicarski, avstrijski in luksemburški), francoščini (tudi belgijski), nizozemščini/flamščini, danščini, švedščini, norveščini, islandščini, finščini, estonščini, latvijščini, litovščini, poljščini, češčini, slovaščini, slovenščini, hrvaščini, srbščini, bosanščini, črnogorščini, makedonščini, bolgarščini, ruščini, ukrajinščini, beloruščini, romunščini, madžarščini, albanščini, grščini, turščini, španščini, katalonščini, galicijščini, baskovščini, portugalščini, malteščini, irščini, valižanščini, gruzijščini in armenščini (tudi zapisane v latinici in brez naglasov). Za vsak sked: ura UTC, klicni znak, lokator (iz sporočila ali s seznama uporabnikov), frekvenca, pas, način dela in stanje.
+
+| Stanje | Kdaj |
+|---|---|
+| predlagan | ena od obeh postaj je predlagala frekvenco in uro |
+| potrjen | prispel je «ok», «cfm», «rr», «va bene»… (tudi v istem sporočilu kot predlog) |
+| opravljen | zveza s to postajo na tem pasu je v dnevniku YA-CONTEST ali pa je v klepetu prispel «tnx qso» |
+| potekel | od dogovorjene ure je minilo 15 minut brez zveze |
+
+- Minuto pred uro vrstica postane **oranžna**, ob uri **vijolična** (za dve minuti); nad seznamom in v vrstici sporočil YA-CONTEST se prikaže opozorilo. S **Suono** (Zvok) se sliši tudi sistemski opozorilni zvok.
+- **Vai** (Pojdi; ali dvoklik na vrstico ali Enter): YA-CONTEST gre na frekvenco skeda (pravo: za transverter poskrbi program), nastavi način dela, klicni znak in lokator v polje ter z vklopljenim **Gira il rotore** (Zavrti rotator) in nastavljenim rotatorjem zavrti anteno proti postaji. **Shift+klik** na Vai (ali postavka menija z desnim klikom) zavrti po dolgi poti.
+- **Nuovo…** (Nov…), **Modifica…** (Uredi…) in **Elimina** (Izbriši; ali tipka Delete) so za skede, dogovorjene ustno, po telefonu ali v drugem klepetu. Z desnim klikom lahko spremenite tudi stanje.
+- Skedi se shranjujejo po sejah, v mapi `sked` profila: ko znova odprete isti dnevnik, je seznam spet tam.
+
+> ℹ Opomba: Prepoznavanje je previdno: sporočilo brez frekvence znotraj pasov tekmovanja ali brez ure ali besede za sked (sked, QRV, pse, try, ok…) ne ustvari ničesar. Če kak sked manjka, ga dodajte z **Nuovo…** (Nov…).
+
+### Aircraft scatter
+
+Ko izberete postajo, modul poišče letala, ki v naslednjih 15 minutah preletijo nad radijskim obzorjem obeh, blizu poti (koridor 25 km). Za vsako prikaže začetek, trajanje, let, letalsko višino (flight level), oddaljenost od poti in elevacijo, gledano od vas in od DX. V vijolični okna, ki so odprta zdaj, v rdeči tista, ki se odprejo v 3 minutah. **Testo AS in chat** (Besedilo AS v klepet) pripravi sporočilo z naslednjim oknom, ki ga preberete in pošljete.
+
+Viri letal, preizkušeni v tem vrstnem redu:
+
+| Vir | Kaj potrebujete |
+|---|---|
+| strežnik VRS (Virtual Radar Server) | naslov, uporabnik in geslo; **Importa il file .feed di AirScout** (Uvozi datoteko .feed iz AirScouta) jih prebere iz datoteke, ki jo že uporabljate z AirScoutom |
+| airplanes.live | ključ API (danes so paketi plačljivi) |
+| adsb.fi | nič: odprti podatki, samo za osebno uporabo |
+| OpenSky | client_id in client_secret vašega računa; zahteve porabljajo dnevne kredite |
+
+Poverilnice ostanejo v datoteki `modulo-vhf.json` vašega profila, na tem računalniku: ne pridejo v dnevnike ne v diagnostične datoteke.
+
+### AirScout
+
+Če uporabljate AirScout avtorja DL2ALF, vklopite njegov strežnik v nastavitvah AirScouta (UDP, vrata 9872): modul ga vpraša za pot do izbrane postaje in prikaže najbližja letala z njihovim «potencialom» (100 = uporabno zdaj, 50 = lahko postane uporabno). **Mostra in AirScout** (Prikaži v AirScoutu) odpre pot na njegovem zemljevidu. Če AirScout 30 sekund ne odgovori, modul uporabi notranji izračun.
+
+### Teren (Copernicus)
+
+Brez AirScouta lahko modul preveri tudi optično vidljivost nad terenom, vašo in od DX proti letalu, z digitalnim modelom Copernicus (GLO-90, približno 90 m; GLO-30 na zahtevo). Ploščice se prenesejo samo, če vklopite **Scarica il terreno Copernicus** (Prenesi teren Copernicus), in samo vzdolž poti; ostanejo v mapi `dem` profila. V **Impostazioni…** (Nastavitve…) izberete tudi višino svoje antene in faktor k (privzeto 4/3).
+
+> ℹ Opomba: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+### Orodja VHF: Tropo, V snopu, Večobsežno, MS / EME
+
+Spodaj, poleg zavihka **Aircraft scatter**, so štirje zavihki za pomoč pri tekmovanju. Nastavitve so na dnu **Impostazioni…** (Nastavitve…) modula, v delu «Strumenti VHF» (Orodja VHF).
+
+**Tropo** — napoved troposferskega razširjanja za naslednjih 72 ur, izračunana z jedrom **LIVETROPOVHF** avtorja IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): zemljevidi tropo indeksa Williama Hepburna (dxinfocentre.com) in F5LEN (tropo.f5len.org) se berejo barvo za barvo in vzorčijo vzdolž velikega kroga od vašega lokatorja proti glavnim državam (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Severna Afrika…).
+
+- Tabela ima eno vrstico na smer (azimut in razdalja) in en stolpec na vsakih 6 ur; število je povprečni indeks vzdolž poti, z barvami Hepburnove legende. «Fino a» (Do) je razdalja, do katere povprečje ostane 3 ali več.
+- Roža na levi prikazuje iste smeri ob uri, izbrani v **Ora** (Ura): obarvani žarek seže, dokler je kanal odprt.
+- Zgoraj najboljše napovedano odprtje, z azimutom, na katerega obrnete anteno, in pasovi, ki jih velja poskusiti (indeks 2–4: 144; 4–6: tudi 432; 6–8: tudi 1296; od 8: kanal, tudi mikrovalovi), omejeno na pasove tekmovanja.
+- Klik na vrstico (ali na žarek): podrobnosti in **Gira il rotore** (Zavrti rotator) v to smer.
+- Zemljevidi se prenašajo tako kot v LIVETROPOVHF (iste strani, iste datoteke, vsakih 6 ur) in se hranijo v mapi `tropo` profila: če modul znova odprete v 6 urah, se ne prenašajo znova. Če navedete mapo nameščenega **LIVETROPOVHF** in so tam novejši zemljevidi (mapa `Dati`), jih modul uporabi brez prenašanja; **Apri LIVETROPOVHF** (Odpri LIVETROPOVHF) zažene program za celoten zemljevid in spote v realnem času.
+
+> ℹ Opomba: Indeks je modelska napoved: vedno ga potrdite z radijskimi svetilniki in s spoti v clustru.
+
+**Nel fascio** (V snopu) — kdo je zdaj znotraj snopa antene. Azimut pride iz rotatorja YA-CONTEST (z **Segui il rotore**, Sledi rotatorju); brez rotatorja ga izberete ročno. Širina snopa po pasovih se nastavi v **Impostazioni…** (Nastavitve…) (privzeto 30° na 144, 20° na 432, 12° na 1296).
+
+- Viri: uporabniki klepeta ON4KST (krepko), spoti iz clustra od 50 MHz navzgor z lokatorjem (iz komentarja ali iz baz podatkov), baze podatkov lokatorjev (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, iz istih map kot YA-CONTEST).
+- V sivi tisti, s katerimi ste že naredili zvezo na trenutnem pasu, v oranžni s ★ novi kvadrati; na dnu seznam novih kvadratov v tej smeri. Razvrščeno po točkah (najprej novi) ali po razdalji.
+- Klik na vrstico vstavi klicni znak in lokator v polje YA-CONTEST.
+
+**Multibanda** (Večobsežno) — po vsaki zvezi se prikažejo višji pasovi tekmovanja s to postajo: že narejeni ali še za narediti, kje je aktivna (zdaj v klepetu ON4KST, baza podatkov EME/GHz, dnevniki prejšnjih tekmovanj v mapi dnevnikov) in točke (km IARU). Klik na pas za pripravo sporočila (privzeto «QSY 432.200?», ki ga lahko spremenite). **Invia in chat e crea gli sked** (Pošlji v klepet in ustvari skede) ga pošlje zasebno v klepet ON4KST in na seznam Sked doda vnos za vsak še nenarejen pas (prvi čez 3 minute, nato vsake 3); **Solo sked** (Samo sked) ne piše v klepet.
+
+**MS / EME** — vpišite lokator korespondenta (ali izberite postajo v klepetu).
+
+- Levo naslednji maksimumi glavnih meteorskih rojev (Kvadrantidi, Liridi, Eta Akvaridi, dnevni Arietidi in Zeta Perzeidi, Južni Delta Akvaridi, Perzeidi, Drakonidi, Orionidi, Leonidi, Geminidi, Ursidi), z datumom, izračunanim vsako leto iz sončeve longitude, in ZHR iz koledarja IMO (International Meteor Organization). Klik na roj, da ga izberete.
+- V sredini, uro za uro, položaj radianta, gledano iz srednje točke zveze, in ocena izkoristka (v rumeni najboljše ure): radiant mora biti nad obzorjem, najbolje na srednji višini in ob strani glede na pot. Stran pove, v katero smer premakniti anteno za nekaj stopinj.
+- Desno Luna (azimut in elevacija od vas in od korespondenta) in okna EME v naslednjih 48 urah, torej ko je Luna nad najmanjšo elevacijo (privzeto 5°) z obeh postaj. Položaj Lune prihaja iz LIVETROPOVHF (natančnost približno 0,3°).
+
+### Panadapter v modulu VHF
+
+Zavihek **Panadapter** (spodaj, poleg **Aircraft scatter**) prikazuje isti panadapter kot YA-CONTEST — spekter, slap, povečava, fiksna skala, barve, oznake iz clustra, klepet ON4KST (v vijolični) in skimmer — vendar na drugem zaslonu, skupaj s klepetom. **Stacca in una finestra** (Odcepi v okno) ga premakne v ločeno okno; ko ga zaprete, se vrne v zavihek.
+
+- **SDR hkrati uporablja samo en program.** **Apri il panadapter** (Odpri panadapter) zahteva SDR od YA-CONTEST: tam se panadapter (in sprejem CW iz SDR) zapre in SDR se odpre v modulu. Če panadapter znova odprete v YA-CONTEST, modul zapre svojega in SDR se vrne v glavni program; ob zaprtju modula je SDR spet prost. Če želite SDR vedno obdržati v glavnem programu, odstranite kljukico pri **Panadapter nel modulo VHF** (Panadapter v modulu VHF) v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavitve › Radio, keyer in zvok… › Panadapter): modul dobi zavrnitev z razlogom.
+- **Vir in nastavitve** (SDRplay ali IC-7610, ojačanja, transverter, premik in inverzija pri IC-7610, kanali in prag skimmerja) ostanejo tiste iz YA-CONTEST: modul jih prejme prek povezave. V modulu se izberejo samo hitrost slapa, povprečenje, barve, skala, spoti in skimmer.
+- **Klike izvede YA-CONTEST**: klik = QSY, desni klik = split (TX na kliknjeni frekvenci; desni klik na rdečo črto = split izklopljen), klik na oznako = QSY in klicni znak v polje kot v band map. Veljajo ista pravila kot v glavnem programu: brez oddajanja v segmentih svetilnikov, brez ukazov med oddajanjem.
+- **Skimmer CW**: teče v modulu na I/Q, ki ga modul prejema; klicni znaki gredo v band map YA-CONTEST (SKM, svetilniki v jantarni barvi) in se vrnejo na panadapter kot oznake.
+
+**IC-7610 nad 50 MHz.** IC-7610 sprejema do 60 MHz (KV in 6 m). Od 4 m navzgor (70, 144, 432 MHz…) je potreben transverter radia (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Nastavitve › Radio, keyer in zvok… › Transverter › Na radiu): skala tedaj prikaže pravo frekvenco (MF + oscilator) in kliki se vrnejo na MF. Če transverter manjka ali njegov oscilator ne prenese pasu v pokritost radia, se namesto skale prikaže opozorilo «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 nad 50 MHz: za pas … je potreben transverter) z gumbom **Apri le impostazioni…** (Odpri nastavitve…; odpre zavihek Transverter v YA-CONTEST); skimmer se ustavi, dokler skala ni prava. Isto pravilo velja v panadapterju YA-CONTEST.

@@ -22,7 +22,7 @@ public sealed class ManualWindow : Window
     public static readonly (string Code, string Name)[] Languages =
     {
         ("it","Italiano"),("en","English"),("es","Español"),("fr","Français"),("de","Deutsch"),("pt","Português"),("pt-br","Português (Brasil)"),
-        ("ru","Русский"),("uk","Українська"),("pl","Polski"),("cs","Čeština"),("sk","Slovenčina"),("hu","Magyar"),
+        ("ru","Русский"),("uk","Українська"),("pl","Polski"),("cs","Čeština"),("sk","Slovenčina"),("sl","Slovenščina"),("hu","Magyar"),
         ("ro","Română"),("el","Ελληνικά"),("tr","Türkçe"),("lt","Lietuvių"),("lv","Latviešu"),("et","Eesti"),
         ("nl","Nederlands"),("da","Dansk"),("sv","Svenska"),("nb","Norsk bokmål"),("is","Íslenska"),("af","Afrikaans"),
         ("ja","日本語"),("ko","한국어"),("zh","中文（简体）"),("zh-tw","中文（繁體）"),("th","ไทย"),("id","Bahasa Indonesia"),

@@ -367,6 +367,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Vie d'invio dei QSO via UDP (HamConnect/N1MM, log di stazione in formato WSJT-X, ADIF semplice).</summary>
     public List<YaContest.Core.Net.QsoRoute>? QsoRoutes { get; set; }
 
+    /// <summary>Invio dei QSO a QLog (scrittura diretta in qlog.db o UDP WSJT-X).</summary>
+    public YaContest.Core.Export.QLogSettings? QLog { get; set; }
+
     void FillDefaults()
     {
         // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»

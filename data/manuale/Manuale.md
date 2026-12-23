@@ -1107,7 +1107,7 @@ Prima di ogni trasmissione (macro, voce, TUNE, tastiera CW) la postazione chiede
 
 > ATTENZIONE: Le regole di ARRL DX, WAE, All Asian e WW Digi sono segnate nel codice come da verificare sul regolamento corrente.
 
-## 13. Rete: Club Log, QRZ, punteggio online, WSJT-X
+## 13. Rete: Club Log, QRZ, QLog, punteggio online, WSJT-X
 
 Tutto in **Impostazioni › Rete…**; con OK i collegamenti ripartono.
 
@@ -1183,6 +1183,17 @@ Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel c
 **Cerca i nominativi su QRZ**: dopo una breve pausa di scrittura, sotto il campo compaiono nome, città, locatore, QSL manager e LoTW. Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. **Invia i QSO al logbook QRZ** (DXpedition, o anche nei contest) con la **Chiave API del logbook**, che si copia dalle impostazioni del logbook su qrz.com.
 
 > NOTA: Nei contest che vietano le banche dati di nominativi (WRTC) il check partial usa solo i nominativi già lavorati, l'N+1 e QRZ sono spenti.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) è il logbook di stazione di OK1MLG. Con **Invia i QSO a QLog** (Impostazioni › Rete › QLog) ogni QSO registrato va anche nel log di QLog, in tutti i contest (i doppi no). **File › Invia tutto il log a QLog** manda il log intero e salta i QSO che QLog ha già (stesso nominativo, banda, modo e minuto): si può ripetere senza creare doppioni. Ci sono due **Metodi**:
+
+- **Database (qlog.db)**: YA-CONTEST scrive direttamente nel file di QLog. **File qlog.db** vuoto = quello di serie: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** per un altro file. Prima di scrivere YA-CONTEST controlla la versione dello schema del log (provata fino alla 45) e le colonne che servono: se non le riconosce non scrive e lo dice. Con **Copia di sicurezza** accesa, prima della prima scrittura di ogni sessione copia qlog.db accanto all'originale (`qlog.db.yacontest-data-ora.bak`, si tengono le ultime 5). **Prova** apre il file in sola lettura e ne mostra lo schema.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST manda ogni QSO come lo manda WSJT-X all'**Indirizzo UDP di QLog** (di serie 127.0.0.1:2237; in QLog: Impostazioni › WSJT-X). È il metodo più sicuro mentre QLog è aperto: QLog registra il QSO da sé, col suo profilo di stazione. Se anche YA-CONTEST riceve da WSJT-X sulla 2237, cambia una delle due porte.
+
+Cosa passa: nominativo, data e ora, frequenza, banda, modo e sottomodo, rapporti, scambio inviato e ricevuto (STX/SRX e STX_STRING/SRX_STRING), locatore e distanza se ci sono, CONTEST_ID (nome Cabrillo del contest), operatore, nominativo e locatore della stazione, paese DXCC, continente, zone CQ e ITU (da cty.dat), potenza, commento. I campi ADIF senza una colonna in QLog (come lo scambio completo di YA-CONTEST) vanno nel campo «fields» di QLog e tornano fuori nei suoi export ADIF.
+
+> ATTENZIONE: Con il metodo Database e QLog aperto, i QSO sono nel file subito, ma la tabella del log di QLog non si aggiorna da sola: QLog rilegge la tabella quando cambi filtro o cerchi, quando registri un QSO in QLog o al riavvio. YA-CONTEST scrive solo righe nuove e non tocca mai quelle di QLog: **le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog** (con nessuno dei due metodi); vanno ripetute in QLog.
 
 ## 14. Esportazioni e invio del log
 
@@ -1310,6 +1321,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Backup | Cartella di copia |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
 | QRZ.com | Cerca i nominativi, Utente, Password, Invia i QSO al logbook, Anche nei contest, Chiave API del logbook |
+| QLog | Invia i QSO a QLog, Metodo (Database o UDP), File qlog.db e Sfoglia, Copia di sicurezza, Schemi più recenti, Indirizzo UDP di QLog, Prova |
 | Multi-operatore | Collega più postazioni, Questa postazione, Nome, Indirizzo della principale, Porta TCP, Parola segreta, Regole di trasmissione, Trasmettitore |
 
 Il significato è nei capitoli 11, 12 e 13.
@@ -1322,7 +1334,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 
 | Menu | Voci |
 |---|---|
-| File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
+| File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
@@ -1469,6 +1481,7 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | Riduzione del rumore in SSB | RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Paesi | cty.dat di AD1C (country-files.com) |
 | Zone CQ e ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Invio a QLog | formato del database e dei messaggi UDP ricavato dal codice di QLog di OK1MLG (GPL-3) |
 | Interfaccia | Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License) |
 | Idee per l'RTTY | MMTTY (AFC, ATC, cascata), 2Tone di G3YYD (raised cosine, mute di un tono, Repeat Match) |
 | Messaggi vocali | come WavPTT |

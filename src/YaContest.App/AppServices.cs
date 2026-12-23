@@ -955,9 +955,9 @@ public sealed partial class AppServices : IDisposable
 
     public void SetFrequency(double khz)
     {
-        // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stesso stato «in trasmissione» del programma, _rig.Ptt);
+        // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stato «in trasmissione» del programma, Transmitting);
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
-        if (RemoteActive && _rig is { Ptt: true }) { _w.Toast("QSY bloccato: in trasmissione"); return; }
+        if (RemoteActive && QsyBlockedByTx()) return;
         Remember(_w.FreqKHz);
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
@@ -966,7 +966,7 @@ public sealed partial class AppServices : IDisposable
 
     public void SetMode(Mode m)
     {
-        if (RemoteActive && _rig is { Ptt: true }) { _w.Toast("Cambio di modo bloccato: in trasmissione"); return; }
+        if (RemoteActive && Transmitting) { _w.Toast("In trasmissione: cambio di modo bloccato"); return; }
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m));
         UpdateRx(m);
     }

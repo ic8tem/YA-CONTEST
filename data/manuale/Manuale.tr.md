@@ -763,6 +763,7 @@ Her şey **Impostazioni › Radio, keyer e audio…** (Ayarlar › Telsiz, keyer
 | Icom in rete LAN (LAN ağında Icom) | RS-BA1 protokolü, wfview gibi: YA-CONTEST UDP oturumu açar ve Hamlib yerel köprüden CI-V konuşur |
 | Kenwood TS-890 / TS-990 in rete LAN (LAN ağında) | KNS: YA-CONTEST oturum açar ve Hamlib yerel köprüden CAT konuşur |
 | rigctld esterno (harici rigctld) | yazılan adresteki Hamlib arka plan programı (varsayılan 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (uzak sunucu) | istasyonun telsizi, telsizin yanındaki bir IP-TRX-CTRL sunucusu üzerinden: ağda şifrelenmiş CAT, PTT, CW ve ses (bkz. «IP-TRX-CTRL ile uzak istasyon») |
 
 Telsiz listesi yüklü Hamlib kütüphanesinden gelir (yoksa `data/hamlib_rigs.csv` dosyasından): başta Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, ardından diğer markalar. Aramak için ilk harfleri yazın. Parantez içindeki sayı Hamlib modelidir.
 
@@ -775,6 +776,58 @@ Telsiz yanıt vermezse program kendiliğinden yeniden dener. Okunan frekans şer
 Ağdaki Icom ve Kenwood için telsizin IP adresini, portunu (0 = standart: Icom 50001, Kenwood 60000), kullanıcı adını ve parolasını yazın. **Audio dalla rete** (Ağdan ses) ile alım (CW, RTTY, şelale) ile AFSK, sesli mesaj ve TUNE gönderimi ses kartı olmadan LAN üzerinden geçer. Icom: telsizin ses akışı (port 50003). Kenwood: KNS VoIP (UDP portu 60001; telsizin menüsünde modülasyon kaynağı LAN olarak ayarlanmalıdır).
 
 > ⚠ Dikkat: Ağ üzerinden ses henüz denenmelidir: biçimler wfview ve open890'dan alınmıştır. Kenwood ile, başka bir program (ARCP-890) telsize bağlıysa telsiz bağlantıyı reddeder.
+
+**IP-TRX-CTRL'deki gibi.** Ağ telsizlerine doğrudan bağlantı, IP-TRX-CTRL'den (IC8TEM'in) birkaç çözüm kullanır:
+- Icom: akış isteğinde her zaman telsizin tam kimliği (16 bayt) gider, IP-TRX-CTRL ve MSHV-IC8TEM'deki gibi: IC-7300MK2 için gereklidir;
+- Icom: ses hiçbir zaman 24 kHz'de istenmez (telsizler bu birleşimi kabul eder ama sonra ses göndermez): 16 veya 48 kHz kullanılır;
+- Icom: **telsizin spektrum skopu** (CI-V komutu 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ağ CI-V akışıyla gelir ve panadapter olur: **Impostazioni › Radio › Panadapter › Sorgente** (Ayarlar › Telsiz › Panadapter › Kaynak) içinde «Spettro della radio» (Telsizin spektrumu) seçin. Skop satırları Hamlib'e ulaşmaz. Telsiz bunları göndermeyi bırakırsa (skop ayarlarında değişiklik) program 5 saniye sonra yeniden açar. IC-905'in şimdilik ağ üzerinden skopu yoktur;
+- Kenwood TS-890S: telsize giden ses zayıflatılmış başlar (0,09, IP-TRX-CTRL'nin open890rc'den aldığı ölçüm), çünkü telsiz tam PCM'den çok önce tam skalaya ulaşır. İlk seferde ALC'yi kontrol edin.
+
+### IP-TRX-CTRL ile uzak istasyon
+
+**IP-TRX-CTRL** (IC8TEM'in programı) ile telsizin yanındaki bir PC **sunucu** görevi görür: telsizi yönetir (Hamlib, ağ üzerinden Icom veya Kenwood, TCI) ve sesini gönderir. **IP-TRX-CTRL (server remoto)** (uzak sunucu) bağlantısıyla YA-CONTEST, IP-TRX-CTRL'nin grafik istemcisinin yerini alır: onun protokolünü doğrudan konuşur, bu yüzden **sanal seri portlar gerekmez**, aradaki programlar da. Logger operatörün PC'sinde, telsiz evde veya kulüpte.
+
+**Neler geçer.**
+- **CAT**: frekans, mod, split (VFO B). Uzak telsizin frekansı programın normal frekansıdır: band map, log, cluster, band decoder'lara giden RadioInfo UDP uzak telsizi izler.
+- **PTT**: programdan (makrolar, sesli mesajlar, TUNE, elle PTT); YA-CONTEST onu her 250 ms'de yeniler, sunucu ise yenilenmeden geçen 1 saniye sonra kendiliğinden bırakır (yayın sırasında bağlantı koptu). PC'nin PTT yöntemi (DTR/RTS, VOX) burada önemli değildir: PTT her zaman sunucudan geçer.
+- **CW**: makrolar ve yazılan metin, YA-CONTEST'in hızıyla metin olarak gider. Sunucu onu orada seçilen yöntemle yayınlar (CAT üzerinden telsizin keyer'ı veya DTR/RTS ile anahtarlama): YA-CONTEST'in bunu bilmesi gerekmez. Alt çubukta («Remoto…» ipucu) ve ayarlarda sunucunun nasıl çalıştığı okunur, örneğin «PTT CAT · CW via CAT».
+- **Kulaklıkta ses**: alış sıkıştırılmış gelir (Opus, 16 kbit/s, 8 kHz) ve CW ve RTTY çözücülerine, şelaleye ve **PC'ye bağlı kulaklığa** gider (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC — Ayarlar › Telsiz › IP-TRX-CTRL › PC kulaklığı). Gürültü azaltma açıkken (Ctrl+Shift+N) SSB, AM ve FM'de RNNoise'dan geçer.
+- **Mikrofon ve mesajlar**: SSB, AM ve FM'de, PTT sırasında PC'nin mikrofonu telsize gider; sesli mesajlar (WAV), AFSK ve TUNE ağ sesinden geçer ve mikrofona göre önceliklidir.
+- **Panadapter** (geniş bant akışı, isteğe bağlı): sunucu sağlıyorsa telsizin spektrumu (sunucuda: Impostazioni › Panadapter). Panadapter kaynağı: «Spettro della radio» (Telsizin spektrumu).
+
+> ⚠ Önemli: Uzak telsizin sesi yalnızca **PC'ye bağlı** kulaklık veya hoparlörlerden duyulur. Telsiz uzaktadır: kulaklık girişi ve hoparlörü istasyondadır.
+
+**Yayın sırasında QSY yok.** Yayın yapılırken (programın PTT'si veya sunucuya göre yayında olan telsiz) frekans, mod ve split değişmez: program bunu bir uyarıyla söyler. Sunucu da reddeder (IP-TRX-CTRL'nin «yayın sırasında frekans değişikliği yok» seçeneği).
+
+**Sunucuyu hazırlama (bir kez).**
+1. Telsizin PC'sine IP-TRX-CTRL'yi kurun (sürüm 0.3.6 veya sonrası; 0.5.4 denendi) ve telsiz ve sesle **sunucu** olarak ayarlayın.
+2. **Impostazioni › PORTE APERTE SUL ROUTER** (Ayarlar › Router'da açık portlar) içinde iki sabit port seçin, **Controllo** (Kontrol, TCP) ve **Audio** (Ses, TCP ve UDP), ve **Usa queste porte** (Bu portları kullan) düğmesine basın. Sabit portlar olmadan sunucu her açılışta yenilerini seçer ve YA-CONTEST bunları bilemez.
+3. Ev dışından: istasyonun router'ında iki portu sunucu PC'sine yönlendirin (veya bir VPN kullanın). Yerel ağda hiçbir şey gerekmez.
+
+**YA-CONTEST'i bağlama.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Ayarlar › Telsiz, keyer ve ses › Bağlantı): «IP-TRX-CTRL (server remoto)».
+2. **IP-TRX-CTRL** sekmesi: sunucunun adresi (IP, ad veya VPN adresi), kontrol portu ve ses portu.
+3. **Abbinamento** (Eşleştirme), yalnızca bir kez: sunucuda «Abbina un nuovo client» (Yeni istemci eşleştir) penceresini açın ve YA-CONTEST'e **10 haneli numarayı** yazın (10 dakika geçerli), sonra **Abbina** (Eşleştir). Alternatif olarak, etkinse sunucunun **12 haneli sabit kodu** (bu şekilde eşleşen istemciler genellikle **yalnızca dinleme** ile başlar: sunucuda yetkilendirilir). Gösterilen parmak izini (örn. «BA7E 5C3B AB82 5F24») sunucununkiyle karşılaştırın, sonra **OK**.
+4. PC'nin kulaklığını ve mikrofonunu ve **Flusso a banda larga** (Geniş bant akışı) seçeneğini seçin.
+
+IP-TRX-CTRL grafik istemcisinin MQTT broker'ları üzerinden otomatik sunucu bulma, port döngüsü ve UPnP özellikleri YA-CONTEST'te yoktur: adres ve portlar elle yazılır.
+
+**Flusso a banda larga: Automatico / Sempre / Mai.** (Geniş bant akışı: Otomatik / Her zaman / Asla) Komutlar ve kulaklıktaki ses her zaman geçer; panadapter (ve telsize giden biraz daha iyi ses, 16 yerine Opus 24 kbit/s) yalnızca hat kaldırırsa.
+- **Automatico** (Otomatik, önerilir): program her 2 saniyede gecikmeyi (ping), jitter'ı ve ses kaybını ve beklenen sesin ne kadarının geldiğini ölçer. Art arda iki ölçümde kayıp %3'ü, jitter 40 ms'yi, gecikme 400 ms'yi aşarsa veya sesin %85'inden azı gelirse geniş bant **askıya alınır**: yalnızca komutlar ve kulaklıktaki ses kalır. 10 saniyelik iyi hattan sonra geri gelir (kayıp %1'in, jitter 20 ms'nin, gecikme 250 ms'nin altında); her yeni askıya alma beklemeyi iki katına çıkarır (2 dakikaya kadar), böylece panadapter gidip gelmez. Bunlar IP-TRX-CTRL 0.6.0'daki eşiklerin aynısıdır.
+- **Sempre** (Her zaman): panadapter kötü hatta da geçer (sesten bant alabilir).
+- **Mai** (Asla): yalnızca komutlar ve kulaklıktaki ses (yavaş, kullanım başına ücretli mobil hatlar).
+
+**Alt çubukta** «Remoto: banda larga» (geniş bant) veya «Remoto: solo comandi e audio» (yalnızca komutlar ve ses, vurgulu) görünür, ölçümler ipucundadır; panadapterde, spektrum gelene kadar nedeni («banda larga sospesa, collegamento instabile»: geniş bant askıda, bağlantı kararsız).
+
+**Diğer istemciler.** Bir IP-TRX-CTRL sunucusu aynı anda tek bir operatörün yayın yapmasına izin verir. Zaten biri varsa YA-CONTEST «server occupato» (sunucu meşgul) alır ve her 30 saniyede kendiliğinden yeniden dener ya da **yalnızca dinleme** moduna girer (ses ve telsiz, yayın yok). Telsizde yerel operatör yayın yaparsa sunucu uzaktan yayını birkaç dakika engeller ve bunu söyler.
+
+**Güvenlik.**
+- Tüm trafik (komutlar, ses, spektrum) **AES-256-GCM** ile şifrelenir; her oturumun yeni anahtarları vardır (eşleştirme anahtarıyla doğrulanan ECDH P-256 değişimi: anahtarı çalan, daha önce kaydedilmiş oturumları çözemez).
+- **Eşleştirme anahtarı**, telsizlerin ve hizmetlerin parolaları gibi YA-CONTEST ayarlarında (impostazioni.json) durur: bu dosyayı başkalarına vermeyin. Erişimi kaldırmak için: sunucuda o istemci için «togli l'accesso» (erişimi kaldır), YA-CONTEST'te «Dimentica» (Unut).
+- Numaralar ve anahtarlar asla kayıtlara girmez: `diagnosi/remoto.log` içinde yalnızca durumlar ve hat ölçümleri vardır.
+- Sunucunun **sabit kodu** kullanışlıdır ama geçici numaradan daha az güvenlidir: yalnızca güvendiğiniz kişilere verin. Sunucu çok fazla hatalı koddan sonra eşleştirmeleri askıya alır.
+- Sunucunun internete açık portları yalnızca eşleşmiş istemcileri kabul eder; VPN ile açmaya gerek yoktur.
+- CW ve PTT'ye her zaman sunucu karar verir: azami yayın süresi, SWR koruması (yüksek SWR'de yayın engellenir, kilit sunucudan açılır), yerel operatörün önceliği.
 
 ### CW alımında SDRplay ve diversity
 
@@ -930,6 +983,62 @@ Yarışmanın bantları amplifikatörü **asla engellemez**: yarışma dışınd
 
 > ⚠ Dikkat: Program yalnızca kendisinden geçen yayınları denetler. Ayak pedallı PTT, VOX veya telsize bağlı bir anahtar ve telsizi kendiliğinden izleyen amplifikatörler (CAT, BCD, Flex) bu denetimin dışında kalır: program amplifikatörü yalnızca STBY'ye alabilir. Güvenli bir engelleme için donanım gerekir (örneğin KPA500 ve KPA1500'ün INHIBIT hattı).
 
+#### ACOM 2000A: ısınma, yüksek gerilim ve «non risponde» (yanıt vermiyor)
+
+Açılışta 2000A'nın tüpleri **2,5 dakika** ısınır (ACOM kılavuzu, bölüm 4.1; kapattıktan sonra bir dakika içinde yeniden açarsanız daha az). Bu sürede amplifikatör STBY'de kalır ve yalnızca telsizle yayın yapılır.
+
+- Alt çubukta geri sayımla **RISCALDAMENTO 2:13** (ısınma) görünür. Geri sayım amplifikatörün «accensione eseguita» (açılış yapıldı) mesajıyla ya da programın gönderdiği açma darbesiyle başlar.
+- Amplifikatör yüksek gerilimi doğrulayana kadar **OPER kilitli kalır**: «HV ON» mesajı, OPERATE'e geçiş veya 1000 V üzerinde yüksek gerilim ölçümü. Geri sayım doğrulama olmadan sıfıra ulaşırsa çubuk **RISCALDAMENTO: attesa alta tensione** (ısınma: yüksek gerilim bekleniyor) gösterir ve OPER kilitli kalır. OPER'e tıklamak nedeni gösterir.
+- Program zaten açık bir 2000A'ya bağlanırsa yüksek gerilim birkaç saniyede ölçümlerden gelir (varsayılan ölçümlerdeki «pl» çifti). Gelene kadar çubuk **HV non confermata** (HV doğrulanmadı) gösterir.
+- Kapatmadan sonra (komutla veya uzaktan kumanda düğmesiyle) geçen dakikalarla **RAFFREDDAMENTO** (soğuma) görünür: fanlar amplifikatör kendiliğinden kapanana kadar döner.
+
+**Amplificatore non risponde: è acceso?** (Amplifikatör yanıt vermiyor: açık mı?) Amplifikatör (ACOM S veya 2000A) 5 saniye boyunca hiçbir şey göndermezse bu uyarı görünür. Program onu açabiliyorsa (DTR/RTS hatları, varsayılan olarak ikisi de) uyarıda **Accendi** (Aç) düğmesi bulunur: portun DTR/RTS hatlarına darbe gönderir (2000A için 3 saniye, S serisi için 1). 2000A protokolünün açma komutu yoktur: DTR/RTS'yi açma girişine götüren kablo gerekir. Amplifikatör sessiz kaldıkça amplifikatör **durumuna tıklamak** da OPER/STBY yerine onu açar. Komutla kapatmadan sonra uyarı görünmez, ama açmak için tıklama kalır.
+
+**2000A hata mesajları.** Amplifikatör hataları numara (Exx) ve parametre olarak gönderir. Ne protokol ne de resmi kılavuz her numaranın hangi metne karşılık geldiğini söyler, bu yüzden çubuk «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Hata Exx, parametre yy: mesaj ACOM uzaktan kumandasının ekranında) gösterir. Gerçek metin ekrandadır. Aşağıda ACOM 2000A kılavuzunun (Temmuz 2020) tablo 8-1'indeki mesajlar, önerilen çözümle birlikte çevrilmiş olarak. V1–V4 uyarılarının (sürmeyi kaldırın, sürme çok yüksek, kullanıcı verileri kayboldu, pil uyarısı) zaten kendi adları vardır.
+
+| Ekrandaki mesaj | Türkçe | Ne yapmalı |
+|---|---|---|
+| ADC - OVERFLOW | A/D dönüştürücü skala dışında | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | anten kontrol ünitesi arızası | INTERFACE soketi ile anten ünitesi arasındaki kabloyu kontrol edin |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | anten rölesi olmaması gerekirken kapalı (veya açık) | CTR |
+| ARC FAULT | deşarj (ark) | yeniden deneyin; kabloyu, anahtarı, anteni ve topraklamayı kontrol edin (gevşek kontaklar, yalıtım) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | otomatik koruma: sürme kaldırıldı | sürme «REMOVE AND REDUCE DRIVE POWER» sonrasında 10 s içinde kaldırılmadı |
+| BAND SWITCH SYSTEM MALFUNCTION | bant anahtarı arızası | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | arıza veya çok düşük öngerilim | SP5; CTR |
+| CAT CONNECTION FAULT | CAT bağlantısı arızası | CAT kablosunu ve amplifikatör ile telsizin CAT ayarlarını kontrol edin |
+| COVER INTERLOCK OPEN | kapak güvenlik anahtarı açık | kapağı kontrol edin; SP5 |
+| DETECTED RF POWER AT WRONG TIME | yanlış anda RF var | yakındaki bir vericiden endüklenen güç mü? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | sürme frekansı aralık dışında | telsizin frekansını kontrol edin; SP5 |
+| DRIVE POWER TOO HIGH | sürme çok yüksek | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | aşırı ekran ızgarası / anot akımı | RPA |
+| FREQUENCY VIOLATION | izin verilmeyen frekans | o bant için bayinin etkinleştirmesi gerekir (lisans) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | ön / arka tüpün çıkış havası çok sıcak | hava girişleri (arkada) ve çıkış (tüplerin üstünde) açık olmalı; RPA |
+| G1: EXCESSIVE GRID CURRENT | aşırı kontrol ızgarası akımı | RPA |
+| G2: CURRENT TOO HIGH | ekran ızgarası akımı çok yüksek | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | ekran ızgarası devresi arızası | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | ekran ızgarası gerilimi çok yüksek / düşük | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | flaman akımı / gerilimi sınır dışında | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | bekleme süresi başlamadan flamanlar açık | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | yüksek gerilim çok yüksek / düşük | RETE |
+| HV TOO LOW AT POWER ON | açılışta yüksek gerilim çok düşük | transformatör bağlantısını kontrol edin (ACOM kılavuzu, bölüm 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | sıfır olması gerekirken ekran / kontrol ızgarası / anot akımı var | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | giriş rölesi açık olması gerekirken kapalı | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE kondansatörü arızası | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | kayıtlı veriler kayboldu: pili kontrol edin | ACOM kılavuzu, bölüm 8.2 |
+| LOW BATTERY DATA IS IN DANGER | pil zayıf, veriler tehlikede | ACOM kılavuzu, bölüm 8.2 |
+| LOW AIRFLOW | yetersiz hava akışı | hava girişleri açık olmalı; RPA |
+| LOW GAIN | düşük kazanç | RPA; telsizin çıkışı ile amplifikatörün girişi arasındaki kabloyu kontrol edin |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | mikroişlemci çakışması / QSK arızası | SP5 (QSK için ayrıca CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | motor gerilimi çok yüksek / düşük | RETE (çok düşükse transformatörü de kontrol edin) |
+| REFLECTED POWER TOO HIGH | yansıyan güç çok yüksek | kabloyu, anahtarı, anteni ve topraklamayı kontrol edin; anteni en düşük SWR için ayarlayın veya bir tuner kullanın; başka bir anten deneyin; yakındaki bir vericiden endüklenen RF mi? |
+| REMOVE AND REDUCE DRIVE POWER | sürmeyi kaldırın ve azaltın | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | sıfır olması gerekirken anotta / ızgarada RF | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | bekleme bitmeden ekran gerilimi var | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | iç besleme sınır dışında | RETE |
+
+Kısaltmalar: **SP5** = amplifikatörü 5 dakika kapatın ve yeniden deneyin; **RPA** = telsizin sürmesini azaltın ve AUTO TUNE yapın; **RETE** = şebeke gerilimini ve gerilim seçiciye uyduğunu kontrol edin; **CTR** = telsizden KEY-IN girişine giden kontrol kablosunu kontrol edin.
+
+
 ### Rotorlar
 
 | Tür | Bağlantı |
@@ -943,6 +1052,32 @@ Yarışmanın bantları amplifikatörü **asla engellemez**: yarışma dışınd
 **Otomatik döndürme** (isteğe bağlı, Impostazioni › Radio (Ayarlar › Telsiz) içinde Rotore (Rotor) sekmesindeki kutu): çağrı işareti alanındaki istasyonun lokatörü biliniyorsa (yazılmış, call history'den veya KST sohbetinden), 1,2 saniye yazılmadığında rotor kendiliğinden ona döner; 3°'nin altındaki farklarda hareket etmez.
 
 **Alt+L** rotoru çağrı işareti alanındaki istasyona doğru çevirir (ülkenin azimutundan veya lokatörden); **Alt+Shift+L** uzun yol. Azimut, telsiz durumunda ve lokatör haritasında görünür.
+
+**Overlap'li rotorlar.** Bazı rotorlar tam turun ötesine, 450°'ye kadar döner (örn. GS-232 ile Yaesu G-450/G-800/G-1000, birçok SPID). **Impostazioni › Radio, linguetta Rotore** (Ayarlar › Telsiz, Rotor sekmesi) içinde **Corsa massima (gradi)** (Azami dönüş, derece) 360 (varsayılan: overlap yok) ile 450 arasındadır. 360'ın üstünde program mevcut konumdan **en kısa yolu** seçer: anten 400°'deyse (yani overlap'te 40°) ve 30° isterseniz, rotor 370° geri dönmek yerine 390°'ye gider; 350°'den 10°'ye kuzeyden geçer ve 370°'de durur. +360° ile dönüşü aşacak bir hedef normal hedef olarak kalır. Rotor konumunu bildirmiyorsa son komut verilen konum geçerlidir. gs232, spid, easycomm ve hamlib için geçerlidir (Hamlib için modelin 359°'den fazlasını kabul ettiğini kontrol edin); PstRotator ve YA-ROT overlap'i kendileri yönetir, prosistel ve dcu1 0 ile 360° arasında kalır.
+
+### SO2R: OTRSP cihazı
+
+YA-CONTEST, SO2R anahtarlarını **OTRSP** protokolüyle (K1XM'in Open Two Radio Switching Protocol'ü) yönetir: YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI ve benzerleri. **Impostazioni › Radio, keyer e audio › SO2R** (Ayarlar › Telsiz, keyer ve ses › SO2R) içinde ayarlanır.
+
+| Kutu | Varsayılan | Ne yapar |
+|---|---|---|
+| Dispositivo (Cihaz) | yok | OTRSP |
+| Porta COM del dispositivo (Cihazın COM portu) | | anahtarın seri portu (sanal da olabilir) |
+| Velocità (Hız) | 9600 | protokole göre 9600 8N1 |
+| Cuffie (Kulaklık) | yalnızca odaktaki telsiz | mono (RX1/RX2), telsiz 1 solda stereo (RX1S/RX2S), ters stereo (RX1R/RX2R) |
+| Banda al dispositivo (Cihaza bant) | kapalı | her bant değişiminde Yaesu BCD koduyla BAND1 ve AUX1 gönderir (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10); bant çözücü olarak kullanılan yardımcı çıkışlar için |
+
+Programın yaptıkları:
+
+- Açılışta ad ve yazılım sürümünü (**?NAME**, **?FW**) sorar ve çubukta gösterir; bazı cihazlar yanıt vermez, komutlar yine de gider. Sonra **TX1** ve odaktaki telsiz için kulaklık seçimini gönderir.
+- Programın **her yayından önce** (CW, RTTY, ses, TUNE) yayın odağını yayın yapan telsize (TX1/TX2) taşır ve röleler için 20 ms bekler. **Yayın sırasında asla**: komut reddedilir.
+- Kulaklık seçilen biçimde odaktaki telsizi izler. Cihaz stereo veya ters stereo yapamıyorsa yapabildiğini kullanır (protokol kuralı).
+- Cihaz yayının kesilmesini isterse (**$AB** olayı, örneğin PTT sırasında onun panelinden telsiz değiştirdiğiniz için) program yayını keser.
+- PTT ve CW aynı portun RTS (PTT) ve DTR (CW) hatlarından geçebilir: **Trasmissione** (Yayın) sekmesinde PTT (rts) ve CW (dtr) için o portu seçin.
+
+**Prova manuale** (Elle deneme): **Prova manuale…** (Elle deneme…) düğmesi TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, AUX1 çıkışı ve «?» (ping), ?NAME, ?FW, ?TX ve ?RX sorgularını içeren bir panel açar. Altında porttan geçenlerin kaydı vardır. Zaten açık olan cihazı kullanır ya da pencerede seçilen portu açar.
+
+> ⚠ Dikkat: Bugün YA-CONTEST **tek bir telsizi** yönetir: odak her zaman telsiz 1'dedir ve telsiz 2 yalnızca elle panelden denenir. Tam SO2R için ikinci telsiz (CAT), ikinci giriş satırı, odağı ve stereoyu değiştiren tuşlar (DXLog'un Ctrl+Alt'ı gibi) ve iki telsiz arasında dönüşümlü CQ eksiktir. Protokol gerçek bir anahtarla değil, simüle edilmiş bir cihazla denenmiştir.
 
 ## 11. Cluster ve spotlar
 
@@ -973,7 +1108,19 @@ Yarışmada RBN akışı dakikada yüzlerce spottur: sunucu tarafında filtreler
 - IOTA yarışmalarında çağrı işaretinin yanında okunan referans vardır; çarpan spotun modunda zaten çalışılmış ama aynı bantta diğer modda eksikse **→SSB** (veya **→CW**) görünür ve spot geldiğinde altta kısa bir mesaj çıkar («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Çarpanları mod bazında sayılan tüm yarışmalar için geçerlidir;
 - yarışma dışındaki bantların spotları girmez; yarışma dışındaki modların spotları gösterilmez (mod, spotun bildirdiği moddur, yoksa frekanstan çıkarılır);
 - bir spota **tıklama**: N1MM gibi QSY, çağrı işareti alana ve S&P'ye geçiş;
-- **Ctrl+↑ / Ctrl+↓**: tekrarları atlayarak banttaki önceki veya sonraki spot.
+- **Ctrl+↑ / Ctrl+↓**: tekrarları ve filtrelerin gizlediği spotları atlayarak banttaki önceki veya sonraki spot;
+- **yayın sırasında** (CW, RTTY veya sesli mesaj, CW klavyesi, kapalı PTT ya da TX'te olduğunu söyleyen telsiz) spotlara ve cetvele tıklama, Ctrl+↑/↓, panadapter etiketlerine ve spektrumuna tıklama ve VHF modülünün istediği QSY'ler **telsizi kaydırmaz**: yalnızca «In trasmissione: QSY bloccato» (yayında: QSY engellendi) uyarısı görünür. Böylece dalgın bir tıklama RF çıkarken frekansı (ve amplifikatörün veya band decoder'ın bandını) değiştirmez.
+
+**Filtreler.** Band map başlığındaki **Filtri** (Filtreler) düğmesi bir menü açar; seçimler bir açılıştan diğerine korunur ve panadapter etiketleri (ve VHF modülünün panadapteri) ile Ctrl+↑/↓ için de geçerlidir:
+
+- **Nascondi i doppi** (Tekrarları gizle);
+- **Nascondi i già collegati (banda e modo)** (Zaten çalışılanları gizle, bant ve mod): kuralların yeniden çalışmaya izin vereceği istasyonlar da;
+- **Solo moltiplicatori** (Yalnızca çarpanlar);
+- **Punti minimi** (En az puan): yalnızca en az o kadar puan değerindeki spotlar (çalışılamayan istasyonlar kaybolur);
+- **kaynaklar**: cluster spotları, cluster'ın RBN ve skimmer'ı, bu PC'nin skimmer'ı, ON4KST sohbeti (yalnızca panadapter);
+- **Mostra tutto** (Tümünü göster) filtreleri kaldırır.
+
+Bir filtre açıkken düğme kalın yazılır ve kaç spotu gizlediğini söyler, örn. «Filtri (12)». Çalışılamayan gri istasyonlar bir filtre onları kaldırana kadar görünür kalır. Gizli spotlar CQ için boş yerlerde **yine de dolu frekans sayılır**: gizli bir tekrar, havada birinin olduğu yerde boş yer çıkarmaz.
 
 Cluster yoksa panel «Cluster non collegato: Impostazioni › Rete.» (Cluster bağlı değil: Ayarlar › Ağ.) der.
 
@@ -1013,13 +1160,17 @@ Her gönderimden önce (makro, ses, TUNE, CW klavyesi) istasyon izin ister; kura
 
 > ⚠ Dikkat: ARRL DX, WAE, All Asian ve WW Digi kuralları kodda, güncel kurallara göre doğrulanacak olarak işaretlenmiştir.
 
-## 13. Ağ: Club Log, QRZ, çevrimiçi skor, WSJT-X
+## 13. Ağ: Club Log, QRZ, QLog, çevrimiçi skor, WSJT-X
 
 Hepsi **Impostazioni › Rete…** (Ayarlar › Ağ…) içinde; OK ile bağlantılar yeniden başlar.
 
 ### Diğer programlar (UDP)
 
-**Messaggi UDP come N1MM** (N1MM gibi UDP mesajları) (127.0.0.1:12060 adresine): her saniye RadioInfo ve spotlar; HamContestMap, rotorlar ve istatistik gibi programlar için. QSO'lar gönderim yollarından çıkar.
+**Messaggi UDP come N1MM** (N1MM gibi UDP mesajları) (127.0.0.1:12060 adresine): RadioInfo ve spotlar; HamContestMap, rotorlar, istatistik ve **ağ band decoder'ları** gibi programlar için. QSO'lar gönderim yollarından çıkar. Birden çok hedef boşlukla ayrılır, örn. `127.0.0.1:12060 192.168.1.255:12060` (ikincisi ev ağının broadcast adresidir).
+
+**RadioInfo**, bant, mod, yayın (TX başı ve sonu), split veya TX frekansı, Run/S&P her değiştiğinde ve frekans **RadioInfo subito oltre (Hz)** (Şu değerin üstünde hemen RadioInfo, Hz) eşiğinden fazla kaydığında **hemen** gönderilir (varsayılan 1000 Hz; küçük kaymalar toplanır). Hızla çevrilen VFO gibi sık değişiklikler toplanır: saniyede en çok 5 paket ve her zaman son durum gider. Değişiklik yoksa da N1MM'deki gibi her 10 saniyede gönderilir. Pakette N1MM belgelerindeki alanlar vardır: **onlarca Hz** cinsinden `Freq` ve `TXFreq` (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` ve `FocusRadioNr` (bugün 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (görevdeki operatör), `FunctionKeyCaption` (son kullanılan F tuşu), `RadioName` ve `IsConnected` (CAT ile bağlı telsiz).
+
+**Ağ band decoder'ları.** N1MM'in RadioInfo'sunu okuyan band decoder'lar, örneğin HRS'nin (Ham Radio Server) **StationLink 8** ve **GhostBD**'si, antenleri ve filtreleri `Freq` ve `RadioNr`'ye göre anahtarlar: hedefe band decoder'ın adresini (veya ağın broadcast adresini) dinlediği portla, genellikle 12060, ekleyin. StationLink'te ölçek «Hz per unit = 10» olur. Hemen gönderimle band decoder bant değişiminden hemen sonra anahtarlar, 10 saniyeye kadar sonra değil.
 
 **Vie d'invio dei QSO** (QSO gönderim yolları): kaydedilen her QSO açık olan tüm yollardan çıkar; istediğiniz kadar yol olabilir, her biri kendi biçimi, adresi ve portuyla («;» ile birden fazla hedef):
 
@@ -1085,6 +1236,17 @@ Bazı yarışmaların adı sunucudan sunucuya değişir ve YA-CONTEST bunları k
 **Cerca i nominativi su QRZ** (Çağrı işaretlerini QRZ'de ara): yazmaya kısa bir ara verildikten sonra alanın altında ad, şehir, lokatör, QSL manager ve LoTW görünür. QRZ XML aboneliğiyle tam veriler; abonelik olmadan yalnızca bir kısmı. **Invia i QSO al logbook QRZ** (QSO'ları QRZ logbook'una gönder; DXpedition veya yarışmalarda da), qrz.com'daki logbook ayarlarından kopyalanan **Chiave API del logbook** (Logbook API anahtarı) ile.
 
 > ℹ Not: Çağrı işareti veritabanlarını yasaklayan yarışmalarda (WRTC) check partial yalnızca önceden çalışılmış çağrı işaretlerini kullanır, N+1 ve QRZ kapalıdır.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog), OK1MLG'nin istasyon logbook'udur. **Invia i QSO a QLog** (QSO'ları QLog'a gönder) (Impostazioni › Rete › QLog — Ayarlar › Ağ › QLog) ile kaydedilen her QSO, tüm yarışmalarda QLog'un loguna da gider (tekrarlar hariç). **File › Invia tutto il log a QLog** (Dosya › Tüm logu QLog'a gönder) tüm logu gönderir ve QLog'da zaten olan QSO'ları atlar (aynı çağrı işareti, bant, mod ve dakika): tekrar oluşturmadan yinelenebilir. İki **yöntem** vardır:
+
+- **Database (qlog.db)** (Veritabanı): YA-CONTEST doğrudan QLog'un dosyasına yazar. Boş **File qlog.db** (qlog.db dosyası) = varsayılan dosya: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; başka bir dosya için **Sfoglia…** (Gözat…). Yazmadan önce YA-CONTEST log şemasının sürümünü (45'e kadar denendi) ve gereken sütunları kontrol eder: tanımazsa yazmaz ve bunu söyler. **Copia di sicurezza** (Yedek kopya) açıkken, her oturumun ilk yazımından önce qlog.db'yi asıl dosyanın yanına kopyalar (`qlog.db.yacontest-data-ora.bak`, son 5 tanesi saklanır). **Prova** (Dene) dosyayı salt okunur açar ve şemasını gösterir.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST her QSO'yu WSJT-X'in gönderdiği gibi **Indirizzo UDP di QLog** (QLog UDP adresi) adresine gönderir (varsayılan 127.0.0.1:2237; QLog'da: Ayarlar › WSJT-X). QLog açıkken en güvenli yöntem budur: QLog QSO'yu kendi istasyon profiliyle kendisi kaydeder. YA-CONTEST de 2237'de WSJT-X'ten alıyorsa iki porttan birini değiştirin.
+
+Neler geçer: çağrı işareti, tarih ve saat, frekans, bant, mod ve alt mod, raporlar, gönderilen ve alınan değişim (STX/SRX ve STX_STRING/SRX_STRING), varsa lokatör ve mesafe, CONTEST_ID (yarışmanın Cabrillo adı), operatör, istasyonun çağrı işareti ve lokatörü, DXCC ülkesi, kıta, CQ ve ITU zonları (cty.dat'tan), güç, yorum. QLog'da sütunu olmayan ADIF alanları (YA-CONTEST'in tam değişimi gibi) QLog'un «fields» alanına gider ve onun ADIF dışa aktarımlarında yeniden çıkar.
+
+> ⚠ Dikkat: Database yöntemi ve açık QLog ile QSO'lar hemen dosyadadır, ama QLog'un log tablosu kendiliğinden güncellenmez: QLog tabloyu filtre değiştirdiğinizde veya arama yaptığınızda, QLog'da bir QSO kaydettiğinizde veya yeniden başlatmada yeniden okur. YA-CONTEST yalnızca yeni satırlar yazar ve QLog'un satırlarına asla dokunmaz: **YA-CONTEST'te yapılan düzeltmeler ve silmeler QLog'a ulaşmaz** (iki yöntemde de); QLog'da yinelenmeleri gerekir.
 
 ## 14. Dışa aktarma ve logun gönderilmesi
 
@@ -1198,18 +1360,21 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 
 **Amplificatore** (Amplifikatör): Modello (Model), Porta COM dell'ampli (Amplifikatör COM portu), Velocità (Hız; 0 = modelin standardı), Indirizzo IP (IP adresi; ağdaki amplifikatör; boş = COM portu), Porta di rete (Ağ portu; 0 = standart), Banda automatica (Otomatik bant; varsayılan açık).
 
-**Rotore** (Rotor): Tipo (Tür), Modello Hamlib rotore (Hamlib rotor modeli), Porta rotore (Rotor portu), Indirizzo UDP (UDP adresi; varsayılan 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, OTRSP cihazı): Dispositivo (Cihaz; varsayılan yok), Porta COM del dispositivo (Cihazın COM portu), Velocità (Hız; 9600), Cuffie (Kulaklık; varsayılan yalnızca odaktaki telsiz), Banda al dispositivo (Cihaza bant; kapalı) ve **Prova manuale…** (Elle deneme…) düğmesi. Ayrıntılar bölüm 10'da, «SO2R: OTRSP cihazı».
+
+**Rotore** (Rotor): Tipo (Tür), Modello Hamlib rotore (Hamlib rotor modeli), Porta rotore (Rotor portu), Indirizzo UDP (UDP adresi; varsayılan 127.0.0.1:12000), Corsa massima (Azami dönüş; derece, 360–450, varsayılan 360: 360'ın üstü overlap, bölüm 10).
 
 ### Rete (Ağ)
 
 | Bölüm | Kutular |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (liste veya kendi adresiniz), Indirizzo tuo n. 1 e n. 2 (Kendi adresiniz no. 1 ve no. 2), Connetti all'avvio (Açılışta bağlan) |
-| Altri programmi (Diğer programlar) | Messaggi UDP come N1MM e Destinazione (N1MM gibi UDP mesajları ve Hedef); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP portu), Indirizzo multicast (Multicast adresi) |
+| Altri programmi (Diğer programlar) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (N1MM gibi UDP mesajları, Hedef ve şu değerin üstünde hemen RadioInfo, Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP portu), Indirizzo multicast (Multicast adresi) |
 | Punteggio online (Çevrimiçi skor) | Questo contest (Bu yarışma), Tutti i contest (Tüm yarışmalar), Ogni (minuti) (Her, dakika), Nominativo ve Password COSB (COSB çağrı işareti ve parolası) ile contestonlinescore.com, contestscope.com, Utente ve Password (Kullanıcı ve Parola) ile contest.run, Utente ve Password ile Altri server (Diğer sunucular), Ultimo invio (Son gönderim) ve Invia ora (Şimdi gönder) |
 | Backup (Yedekleme) | Cartella di copia (Kopya klasörü) |
 | Club Log | Invia i QSO (QSO'ları gönder), Anche nei contest (Yarışmalarda da), E-mail, Password (Parola), Nominativo del log (Logun çağrı işareti), Chiave API (API anahtarı) |
 | QRZ.com | Cerca i nominativi (Çağrı işaretlerini ara), Utente (Kullanıcı), Password (Parola), Invia i QSO al logbook (QSO'ları logbook'a gönder), Anche nei contest (Yarışmalarda da), Chiave API del logbook (Logbook API anahtarı) |
+| QLog | Invia i QSO a QLog (QSO'ları QLog'a gönder), Metodo (Yöntem: Database veya UDP), File qlog.db (qlog.db dosyası) ve Sfoglia (Gözat), Copia di sicurezza (Yedek kopya), Schemi più recenti (Daha yeni şemalar), Indirizzo UDP di QLog (QLog UDP adresi), Prova (Dene) |
 | Multi-operatore (Çoklu operatör) | Collega più postazioni (Birden fazla istasyonu bağla), Questa postazione (Bu istasyon), Nome (Ad), Indirizzo della principale (Ana istasyonun adresi), Porta TCP (TCP portu), Parola segreta (Gizli sözcük), Regole di trasmissione (Gönderim kuralları), Trasmettitore (Verici) |
 
 Anlamları 11, 12 ve 13. bölümlerdedir.
@@ -1222,7 +1387,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 
 | Menü | Seçenekler |
 |---|---|
-| File (Dosya) | Yeni yarışma, Log aç, Log klasörünü aç; **Esporta** (Dışa aktar: Cabrillo, ADIF, EDI, CSV, QSL etiketleri, özet); **Importa** (İçe aktar: Cabrillo veya ADIF logu, N1MM tanımı, N1MM makroları); Tüm logu Club Log'a gönder; EDI loglarını gönderime hazırla; Kural denetimi; Çıkış (Alt+E) |
+| File (Dosya) | Yeni yarışma, Log aç, Log klasörünü aç; **Esporta** (Dışa aktar: Cabrillo, ADIF, EDI, CSV, QSL etiketleri, özet); **Importa** (İçe aktar: Cabrillo veya ADIF logu, N1MM tanımı, N1MM makroları); Tüm logu Club Log'a gönder; Tüm logu QLog'a gönder; EDI loglarını gönderime hazırla; Kural denetimi; Çıkış (Alt+E) |
 | Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Maiusc+Z); Seçili veya son QSO'yu değiştir (Ctrl+Maiusc+S); Seçili QSO'yu sil (Canc); Devam eden QSO için not (Alt+N) |
 | Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
 | Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar (`voce` klasörü düğmesiyle); **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle) |
@@ -1265,7 +1430,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+Q | WAE'nin QTC penceresi: alım ya da Avrupa dışından seri gönderimi |
 | Shift+Alt+Q | CW veya RTTY'de «QTC?» sorar |
 | Ctrl+K, Alt+K | CW'de CW klavyesi; RTTY'de serbest metin paneli |
-| Ctrl+↑ / Ctrl+↓ | tekrar olmayan önceki / sonraki spot (S&P'ye geçer) |
+| Ctrl+↑ / Ctrl+↓ | tekrar olmayan ve filtrelerce gizlenmeyen önceki / sonraki spot (S&P'ye geçer; yayın sırasında değil) |
 | PgUp / PgDn | CW hızı ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotor istasyona doğru |
@@ -1364,11 +1529,14 @@ YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası 
 | CAT ve rotorlar | Hamlib (LGPL-2.1) |
 | Rotorlar ve CALL3 | IC8TEM'in YA-ROT'undan fikirler ve sürücüler |
 | Ağ üzerinden Icom | wfview'den aktarım (GPL-3), o da kappanhang'a dayanır (HA2NON, ES1AKOS, W6EL) |
+| IP-TRX-CTRL uzak istasyon | protokol, şifreleme, eşleştirme, codec ve Icom skopu IC8TEM'in IP-TRX-CTRL'sinden alındı (AGPL-3.0, yazarı tarafından YA-CONTEST'te GPL-3.0 altında yeniden kullanıldı) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), Xiph.Org ve diğerlerinin libopus'undan |
 | Italab | IC8TEM'in PC Controller 1K'sinden |
 | Ses | miniaudio |
 | SSB'de gürültü azaltma | Jean-Marc Valin, Xiph.Org ve Mozilla'nın RNNoise 0.1.1'i (BSD-3-Clause, `RNNOISE-BSD.txt` dosyası) |
 | Ülkeler | AD1C'nin cty.dat'ı (country-files.com) |
 | CQ ve ITU zonları | HB9HIL/hamradio-zones-geojson (MIT) |
+| QLog'a gönderim | veritabanı ve UDP mesaj biçimi OK1MLG'nin QLog kodundan çıkarıldı (GPL-3) |
 | Arayüz | Avalonia (MIT); Inter ve Roboto Mono yazı tipleri (SIL Open Font License) |
 | RTTY fikirleri | MMTTY (AFC, ATC, şelale), G3YYD'nin 2Tone'u (raised cosine, tek ton mute, Repeat Match) |
 | Sesli mesajlar | WavPTT gibi |

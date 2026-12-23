@@ -763,6 +763,7 @@ Totul se setează în **Impostazioni › Radio, keyer e audio…** (Setări › 
 | Icom in rete LAN (Icom în rețea LAN) | protocolul RS-BA1, ca în wfview: YA-CONTEST face login UDP și Hamlib vorbește CI-V prin puntea locală |
 | Kenwood TS-890 / TS-990 in rete LAN (în rețea LAN) | KNS: YA-CONTEST face login și Hamlib vorbește CAT prin puntea locală |
 | rigctld esterno (rigctld extern) | demonul Hamlib, la adresa scrisă (implicit 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (server la distanță) | stația prin intermediul unui server IP-TRX-CTRL aflat lângă stație: CAT, PTT, CW și audio criptate în rețea (vezi «Stație la distanță cu IP-TRX-CTRL») |
 
 Lista stațiilor provine din biblioteca Hamlib încărcată (altfel din `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache la început, apoi celelalte mărci. Scrie primele litere pentru a căuta. Numărul din paranteză este modelul Hamlib.
 
@@ -775,6 +776,58 @@ Dacă stația nu răspunde, programul reîncearcă singur. Frecvența citită aj
 Pentru Icom și Kenwood în rețea scrie adresa IP, portul (0 = standard: Icom 50001, Kenwood 60000), utilizatorul și parola stației. Cu **Audio dalla rete** (Audio din rețea) recepția (CW, RTTY, cascadă) și emisia AFSK, a mesajelor vocale și a TUNE trec prin LAN, fără placă audio. Icom: fluxul audio al stației (port 50003). Kenwood: VoIP KNS (port UDP 60001; în meniul stației sursa de modulație trebuie pusă pe LAN).
 
 > ⚠ Atenție: Audio în rețea este încă de testat: formatele sunt preluate din wfview și open890. Cu Kenwood, dacă alt program (ARCP-890) este conectat la stație, stația refuză conexiunea.
+
+**Ca în IP-TRX-CTRL.** Legătura directă cu stațiile în rețea folosește câteva soluții din IP-TRX-CTRL (de la IC8TEM):
+- Icom: în cererea fluxurilor merge mereu identificatorul complet al stației (16 octeți), ca în IP-TRX-CTRL și MSHV-IC8TEM: e necesar pentru IC-7300MK2;
+- Icom: audio nu se cere niciodată la 24 kHz (stațiile acceptă combinația, dar apoi nu trimit audio): se folosește 16 sau 48 kHz;
+- Icom: **spectrul stației** (comanda CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) sosește pe fluxul CI-V de rețea și devine panadapterul: în **Impostazioni › Radio › Panadapter › Sorgente** (Setări › Stație › Panadapter › Sursă) alege «Spettro della radio» (Spectrul stației). Liniile spectrului nu ajung la Hamlib. Dacă stația nu le mai trimite (schimbări în setările spectrului), programul le repornește după 5 secunde. IC-905 deocamdată nu are spectru în rețea;
+- Kenwood TS-890S: audio spre stație pleacă atenuat (0,09, măsurătoare din open890rc preluată de IP-TRX-CTRL), pentru că stația ajunge la capătul de scală mult înainte de PCM plin. Verifică ALC-ul prima dată.
+
+### Stație la distanță cu IP-TRX-CTRL
+
+Cu **IP-TRX-CTRL** (program de la IC8TEM) un PC aflat lângă stație face pe **serverul**: comandă stația (Hamlib, Icom sau Kenwood în rețea, TCI) și îi trimite audio. Cu legătura **IP-TRX-CTRL (server remoto)** (server la distanță) YA-CONTEST ia locul clientului grafic al IP-TRX-CTRL: vorbește direct protocolul lui, deci **nu sunt necesare porturi seriale virtuale** și nici programe intermediare. Loggerul e pe PC-ul operatorului, stația acasă sau la club.
+
+**Ce trece.**
+- **CAT**: frecvență, mod, split (VFO B). Frecvența stației la distanță este frecvența normală a programului: band map, log, cluster, RadioInfo UDP spre band decodere urmăresc stația la distanță.
+- **PTT**: din program (macro-uri, mesaje vocale, TUNE, PTT manual); YA-CONTEST îl reînnoiește la fiecare 250 ms, iar serverul îl ridică singur după 1 secundă fără reînnoire (legătură căzută în emisie). Metoda PTT a PC-ului (DTR/RTS, VOX) aici nu contează: PTT-ul trece mereu prin server.
+- **CW**: macro-urile și textul tastat pleacă ca text, cu viteza din YA-CONTEST. Serverul îl emite cu metoda aleasă acolo (keyerul stației prin CAT sau manipulare pe DTR/RTS): YA-CONTEST nu trebuie să știe. În bara de jos (indiciul de la «Remoto…») și în setări se vede cum lucrează serverul, de exemplu «PTT CAT · CW via CAT».
+- **Audio în căști**: recepția sosește comprimată (Opus, 16 kbit/s, 8 kHz) și merge la decodoarele CW și RTTY, la cascadă și la **căștile conectate la PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC — Setări › Stație › IP-TRX-CTRL › Căștile PC-ului). Cu reducerea zgomotului pornită (Ctrl+Shift+N) trece prin RNNoise în SSB, AM și FM.
+- **Microfon și mesaje**: în SSB, AM și FM, în timpul PTT, microfonul PC-ului merge la stație; mesajele vocale (WAV), AFSK și TUNE trec prin audio de rețea și au prioritate față de microfon.
+- **Panadapter** (flux de bandă largă, opțional): spectrul stației, dacă serverul îl furnizează (pe server: Impostazioni › Panadapter). Sursa panadapterului: «Spettro della radio» (Spectrul stației).
+
+> ⚠ Important: Audio stației la distanță se aude doar în căștile sau difuzoarele **conectate la PC**. Stația e departe: mufa ei de căști și difuzorul ei sunt la stație.
+
+**Fără QSY în emisie.** Cât timp se emite (PTT-ul programului sau stația în emisie după server) frecvența, modul și split-ul nu se schimbă: programul o spune printr-un avertisment. Și serverul refuză (opțiunea «fără schimbări de frecvență în emisie» din IP-TRX-CTRL).
+
+**Pregătirea serverului (o dată).**
+1. Pe PC-ul stației instalează IP-TRX-CTRL (versiunea 0.3.6 sau mai nouă; încercată 0.5.4) și configurează-l ca **server** cu stație și audio.
+2. În **Impostazioni › PORTE APERTE SUL ROUTER** (Setări › Porturi deschise pe router) alege două porturi fixe, **Controllo** (Control, TCP) și **Audio** (TCP și UDP), și apasă **Usa queste porte** (Folosește aceste porturi). Fără porturi fixe serverul alege altele noi la fiecare pornire și YA-CONTEST nu le-ar ști.
+3. Din afara casei: redirecționează cele două porturi pe routerul stației spre PC-ul serverului (sau folosește un VPN). În rețeaua locală nu trebuie nimic.
+
+**Conectarea YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Setări › Stație, keyer și audio › Conexiune): «IP-TRX-CTRL (server remoto)».
+2. Fila **IP-TRX-CTRL**: adresa serverului (IP, nume sau adresă VPN), portul de control și portul audio.
+3. **Abbinamento** (Asociere), o singură dată: pe server deschide «Abbina un nuovo client» (Asociază un client nou) și scrie în YA-CONTEST **numărul de 10 cifre** (valabil 10 minute), apoi **Abbina** (Asociază). Ca alternativă, **codul fix de 12 cifre** al serverului, dacă e activ (clienții asociați așa pornesc de obicei în **doar ascultare**: se activează pe server). Compară amprenta afișată (ex. «BA7E 5C3B AB82 5F24») cu cea a serverului, apoi **OK**.
+4. Alege căștile și microfonul PC-ului și **Flusso a banda larga** (Flux de bandă largă).
+
+Găsirea automată a serverului pe brokerii MQTT, ciclul porturilor și UPnP-ul clientului grafic IP-TRX-CTRL nu există în YA-CONTEST: adresa și porturile se scriu de mână.
+
+**Flusso a banda larga: Automatico / Sempre / Mai.** (Flux de bandă largă: Automat / Mereu / Niciodată) Comenzile și audio în căști trec mereu; panadapterul (și un audio spre stație ceva mai bun, Opus 24 în loc de 16 kbit/s) doar dacă linia face față.
+- **Automatico** (Automat, recomandat): la fiecare 2 secunde programul măsoară întârzierea (ping), jitterul și pierderea audio și cât din audio așteptat sosește. Dacă la două măsurători la rând pierderea depășește 3 %, jitterul 40 ms, întârzierea 400 ms sau sosește mai puțin de 85 % din audio, banda largă **se suspendă**: rămân doar comenzile și audio în căști. Revine după 10 secunde de linie bună (pierdere sub 1 %, jitter sub 20 ms, întârziere sub 250 ms); fiecare nouă suspendare dublează așteptarea (până la 2 minute), ca panadapterul să nu vină și să plece. Sunt aceleași praguri ca în IP-TRX-CTRL 0.6.0.
+- **Sempre** (Mereu): panadapterul trece și cu linie proastă (poate lua bandă de la audio).
+- **Mai** (Niciodată): doar comenzi și audio în căști (linii mobile lente, cu plată pe consum).
+
+În **bara de jos** apare «Remoto: banda larga» (bandă largă) sau «Remoto: solo comandi e audio» (doar comenzi și audio, evidențiat), cu măsurătorile în indiciu; în panadapter, până sosește spectrul, motivul («banda larga sospesa, collegamento instabile»: bandă largă suspendată, legătură instabilă).
+
+**Alți clienți.** Un server IP-TRX-CTRL lasă să emită un singur operator o dată. Dacă e deja cineva, YA-CONTEST primește «server occupato» (server ocupat) și reîncearcă singur la fiecare 30 de secunde, sau intră în **doar ascultare** (audio și stație, fără emisie). Dacă la stație emite operatorul local, serverul blochează emisia de la distanță câteva minute și o spune.
+
+**Securitate.**
+- Tot traficul (comenzi, audio, spectru) este criptat cu **AES-256-GCM**; fiecare sesiune are chei noi (schimb ECDH P-256 autentificat cu cheia asocierii: cine ar fura cheia n-ar putea decripta sesiunile înregistrate înainte).
+- **Cheia asocierii** stă în setările YA-CONTEST (impostazioni.json), ca parolele stațiilor și ale serviciilor: nu da acel fișier altora. Pentru a retrage accesul: pe server «togli l'accesso» (retrage accesul) acelui client, în YA-CONTEST «Dimentica» (Uită).
+- Numerele și cheile nu ajung niciodată în jurnale: în `diagnosi/remoto.log` sunt doar stări și măsurători ale liniei.
+- **Codul fix** al serverului e comod, dar mai puțin sigur decât numărul temporar: dă-l doar persoanelor de încredere. Serverul suspendă asocierile după prea multe coduri greșite.
+- Porturile serverului deschise spre internet acceptă doar clienți asociați; cu un VPN nu trebuie deschise.
+- CW-ul și PTT-ul le decide mereu serverul: timp maxim de emisie, protecție SWR (emisie blocată cu SWR mare, deblocare de pe server), operatorul local are prioritate.
 
 ### SDRplay la recepția CW și diversity
 
@@ -930,6 +983,62 @@ Benzile concursului **nu blochează niciodată** amplificatorul: în afara concu
 
 > ⚠ Atenție: Programul controlează doar emisiile care trec prin el. PTT-ul cu pedală, VOX-ul sau manipulatorul conectat la stație, și amplificatoarele care urmăresc singure stația (CAT, BCD, Flex), scapă controlului: programul poate doar să pună amplificatorul în STBY. Pentru o blocare sigură e nevoie de hardware (de exemplu linia INHIBIT a KPA500 și KPA1500).
 
+#### ACOM 2000A: încălzire, înaltă tensiune și «non risponde» (nu răspunde)
+
+La pornire tuburile lui 2000A se încălzesc **2 minute și jumătate** (manualul ACOM, par. 4.1; mai puțin dacă îl repornești în cel mult un minut de la oprire). În acest timp amplificatorul rămâne în STBY și se emite doar cu stația.
+
+- În bara de jos apare **RISCALDAMENTO 2:13** (încălzire) cu numărătoarea inversă. Numărătoarea pornește de la mesajul «accensione eseguita» (pornire efectuată) al amplificatorului sau de la impulsul de pornire trimis de program.
+- **OPER rămâne blocat** până când amplificatorul confirmă înalta tensiune: mesajul «HV ON», trecerea în OPERATE sau măsurarea înaltei tensiuni peste 1000 V. Dacă numărătoarea ajunge la zero fără confirmare, bara arată **RISCALDAMENTO: attesa alta tensione** (încălzire: așteptare înaltă tensiune) și OPER rămâne blocat. Clicul pe OPER arată motivul.
+- Dacă programul se conectează la un 2000A deja pornit, înalta tensiune sosește în câteva secunde din măsurători (perechea «pl» în măsurătorile implicite). Până sosește, bara arată **HV non confermata** (HV neconfirmată).
+- După oprire (comandă sau butonul telecomenzii) apare **RAFFREDDAMENTO** (răcire) cu minutele trecute: ventilatoarele merg până când amplificatorul se oprește singur.
+
+**Amplificatore non risponde: è acceso?** (Amplificatorul nu răspunde: e pornit?) Dacă amplificatorul (ACOM S sau 2000A) nu trimite nimic 5 secunde, apare acest avertisment. Dacă programul știe să-l pornească (liniile DTR/RTS, implicit amândouă), avertismentul are butonul **Accendi** (Pornește): trimite impulsul pe liniile DTR/RTS ale portului (3 secunde pentru 2000A, 1 pentru seria S). Protocolul lui 2000A nu are o comandă de pornire: e nevoie de cablul care duce DTR/RTS la intrarea de pornire. Cât timp amplificatorul tace, și **clicul pe starea** amplificatorului îl pornește în loc să facă OPER/STBY. După o oprire comandată avertismentul nu apare, dar clicul pentru pornire rămâne.
+
+**Mesajele de eroare ale lui 2000A.** Amplificatorul trimite erorile ca număr (Exx) și parametru. Nici protocolul, nici manualul oficial nu spun cărui text îi corespunde fiecare număr, așa că bara arată «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Eroare Exx, parametrul yy: mesajul e pe afișajul telecomenzii ACOM). Textul adevărat e pe afișaj. Mai jos, mesajele din tabelul 8-1 al manualului ACOM 2000A (iulie 2020), traduse, cu remediul recomandat. Avertismentele V1–V4 (scoate excitația, excitație prea mare, date utilizator pierdute, avertisment baterie) au deja numele lor.
+
+| Mesaj pe afișaj | În română | Ce faci |
+|---|---|---|
+| ADC - OVERFLOW | convertor A/D peste scală | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | defect al unității de control al antenei | verifică cablul dintre mufa INTERFACE și unitatea de antenă |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | releu de antenă închis (sau deschis) când n-ar trebui | CTR |
+| ARC FAULT | descărcare (arc) | reîncearcă; verifică cablul, comutatorul, antena și pământarea (contacte slăbite, izolație) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | protecție automată: excitație scoasă | excitația nu a fost scoasă în 10 s după «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | defect al comutatorului de bandă | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | defect sau tensiune de polarizare prea mică | SP5; CTR |
+| CAT CONNECTION FAULT | defect al legăturii CAT | verifică cablul CAT și setările CAT ale amplificatorului și stației |
+| COVER INTERLOCK OPEN | întrerupătorul de siguranță al capacului deschis | verifică capacul; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF prezentă în momentul greșit | putere indusă de un emițător apropiat? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | frecvența de excitație în afara gamei | verifică frecvența stației; SP5 |
+| DRIVE POWER TOO HIGH | excitație prea mare | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | curent de grilă ecran / anodic excesiv | RPA |
+| FREQUENCY VIOLATION | frecvență nepermisă | e nevoie de activarea de la distribuitor pentru acea bandă (licență) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | aerul de ieșire al tubului din față / spate prea cald | prizele de aer (în spate) și ieșirea (deasupra tuburilor) libere; RPA |
+| G1: EXCESSIVE GRID CURRENT | curent de grilă de comandă excesiv | RPA |
+| G2: CURRENT TOO HIGH | curent de grilă ecran prea mare | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | defect al circuitului grilei ecran | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | tensiune de grilă ecran prea mare / mică | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | curent / tensiune de filament în afara limitelor | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | filamente pornite înainte de începutul timpului de așteptare | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | înaltă tensiune prea mare / mică | RETE |
+| HV TOO LOW AT POWER ON | înaltă tensiune prea mică la pornire | verifică legăturile transformatorului (manualul ACOM, par. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | curent de grilă ecran / de comandă / anodic prezent când ar trebui să fie zero | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | releu de intrare închis când ar trebui să fie deschis | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | defect al condensatorului LOAD / TUNE | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | date memorate pierdute: verifică bateria | manualul ACOM, par. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | baterie descărcată, date în pericol | manualul ACOM, par. 8.2 |
+| LOW AIRFLOW | flux de aer insuficient | prizele de aer libere; RPA |
+| LOW GAIN | câștig mic | RPA; verifică cablul dintre ieșirea stației și intrarea amplificatorului |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | conflict al microprocesorului / defect QSK | SP5 (pentru QSK și CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | tensiunea motoarelor prea mare / mică | RETE (prea mică: verifică și transformatorul) |
+| REFLECTED POWER TOO HIGH | reflectată prea mare | verifică cablul, comutatorul, antena și pământarea; reglează antena pentru SWR minim sau folosește un tuner; încearcă altă antenă; RF indusă de un emițător apropiat? |
+| REMOVE AND REDUCE DRIVE POWER | scoate și redu excitația | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF pe anod / în grilă când ar trebui să fie zero | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | tensiune de ecran prezentă înainte de sfârșitul așteptării | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | alimentare internă în afara limitelor | RETE |
+
+Abrevieri: **SP5** = oprește amplificatorul 5 minute și reîncearcă; **RPA** = redu excitația stației și fă AUTO TUNE; **RETE** = verifică tensiunea rețelei și că se potrivește cu selectorul de tensiune; **CTR** = verifică cablul de comandă de la stație la intrarea KEY-IN.
+
+
 ### Rotoare
 
 | Tip | Conexiune |
@@ -943,6 +1052,32 @@ Benzile concursului **nu blochează niciodată** amplificatorul: în afara concu
 **Rotire automată** (opțională, casetă în Impostazioni › Radio (Setări › Stație), fila Rotore (Rotor)): când locatorul stației din câmpul indicativului este cunoscut (scris, din call history sau din chatul KST), după 1,2 secunde fără tastare rotorul se întoarce singur spre ea; nu se mișcă pentru diferențe sub 3°.
 
 **Alt+L** rotește rotorul spre stația din câmpul indicativului (după azimutul țării sau după locator); **Alt+Shift+L** pe drumul lung. Azimutul apare în starea stației și pe harta locatoarelor.
+
+**Rotoare cu overlap.** Unele rotoare se rotesc peste o tură completă, până la 450° (ex. Yaesu G-450/G-800/G-1000 cu GS-232, multe SPID). În **Impostazioni › Radio, linguetta Rotore** (Setări › Stație, fila Rotor), **Corsa massima (gradi)** (Cursa maximă, grade) merge de la 360 (implicit: fără overlap) la 450. Peste 360 programul ia **drumul cel mai scurt** de la poziția actuală: dacă antena e la 400° (adică 40° în overlap) și ceri 30°, rotorul merge la 390° în loc să se întoarcă 370°; de la 350° spre 10° trece prin nord și se oprește la 370°. O destinație care cu +360° ar depăși cursa rămâne cea normală. Dacă rotorul nu-și spune poziția, contează ultima comandată. Valabil pentru gs232, spid, easycomm și hamlib (pentru Hamlib verifică dacă modelul acceptă mai mult de 359°); PstRotator și YA-ROT gestionează singure overlap-ul, prosistel și dcu1 rămân între 0 și 360°.
+
+### SO2R: dispozitiv OTRSP
+
+YA-CONTEST comandă comutatoarele SO2R cu protocolul **OTRSP** (Open Two Radio Switching Protocol de la K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI și altele asemănătoare. Se configurează în **Impostazioni › Radio, keyer e audio › SO2R** (Setări › Stație, keyer și audio › SO2R).
+
+| Casetă | Implicit | Ce face |
+|---|---|---|
+| Dispositivo (Dispozitiv) | niciunul | OTRSP |
+| Porta COM del dispositivo (Portul COM al dispozitivului) | | portul serial (și virtual) al comutatorului |
+| Velocità (Viteză) | 9600 | 9600 8N1 conform protocolului |
+| Cuffie (Căști) | doar stația cu focus | mono (RX1/RX2), stereo cu stația 1 în stânga (RX1S/RX2S), stereo inversat (RX1R/RX2R) |
+| Banda al dispositivo (Banda la dispozitiv) | oprit | la fiecare schimbare de bandă trimite BAND1 și AUX1 cu codul BCD Yaesu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), pentru ieșirile auxiliare folosite ca decodor de bandă |
+
+Ce face programul:
+
+- La pornire cere numele și firmware-ul (**?NAME**, **?FW**) și le arată în bară; unele dispozitive nu răspund, iar comenzile pleacă oricum. Apoi trimite **TX1** și alegerea căștilor pentru stația cu focus.
+- **Înainte de fiecare emisie** a programului (CW, RTTY, voce, TUNE) mută focusul de emisie pe stația care emite (TX1/TX2) și așteaptă 20 ms pentru relee. **Niciodată în timpul emisiei**: comanda este refuzată.
+- Căștile urmăresc stația cu focus, în modul ales. Dacă dispozitivul nu știe stereo sau stereo inversat, folosește ce știe (regula protocolului).
+- Dacă dispozitivul cere întreruperea emisiei (evenimentul **$AB**, de exemplu pentru că ai schimbat stația de pe panoul lui în timpul PTT), programul o întrerupe.
+- PTT și CW pot trece prin liniile RTS (PTT) și DTR (CW) ale aceluiași port: alege acel port pentru PTT (rts) și pentru CW (dtr) în fila **Trasmissione** (Emisie).
+
+**Prova manuale** (Test manual): butonul **Prova manuale…** (Test manual…) deschide un panou cu TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, ieșirea AUX1 și interogările «?» (ping), ?NAME, ?FW, ?TX și ?RX. Dedesubt e jurnalul a ceea ce trece pe port. Folosește dispozitivul deja pornit sau deschide portul ales în fereastră.
+
+> ⚠ Atenție: Azi YA-CONTEST comandă **o singură stație**: focusul e mereu pe stația 1, iar stația 2 se încearcă doar din panoul manual. Pentru SO2R complet lipsesc a doua stație (CAT), al doilea rând de introducere, tastele pentru schimbarea focusului și a stereo (ca Ctrl+Alt din DXLog) și CQ alternat între cele două stații. Protocolul a fost încercat cu un dispozitiv simulat, nu cu un comutator real.
 
 ## 11. Cluster și spoturi
 
@@ -973,7 +1108,19 @@ Panoul **Bandmap e cluster** (Bandmap și cluster) arată spoturile de pe banda 
 - în concursurile IOTA lângă indicativ e referința citită; dacă multiplicatorul e deja lucrat în modul spotului dar lipsește în celălalt mod pe aceeași bandă apare **→SSB** (sau **→CW**), iar la sosirea spotului un mesaj scurt jos («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Valabil pentru toate concursurile ai căror multiplicatori contează pe mod;
 - spoturile de pe benzi din afara concursului nu intră; spoturile în moduri din afara concursului nu se afișează (modul este cel declarat de spot, altfel se deduce din frecvență);
 - **clic** pe un spot: QSY, indicativul în câmp și trecere în S&P, ca în N1MM;
-- **Ctrl+↑ / Ctrl+↓**: spotul anterior sau următor de pe bandă, sărind peste dubluri.
+- **Ctrl+↑ / Ctrl+↓**: spotul anterior sau următor de pe bandă, sărind peste dubluri și peste spoturile ascunse de filtre;
+- **în timpul emisiei** (mesaj CW, RTTY sau vocal, tastatura CW, PTT închis, sau stația care spune că e în TX) clicul pe spoturi și pe riglă, Ctrl+↑/↓, clicul pe etichetele și pe spectrul panadapterului și QSY-urile cerute de modulul VHF **nu mută stația**: apare doar avertismentul «In trasmissione: QSY bloccato» (în emisie: QSY blocat). Astfel un clic neatent nu schimbă frecvența (și banda amplificatorului sau a band decoderului) cât timp iese RF.
+
+**Filtre.** Butonul **Filtri** (Filtre) din titlul band map-ului deschide un meniu; alegerile rămân de la o pornire la alta și sunt valabile și pentru etichetele panadapterului (și ale panadapterului modulului VHF) și pentru Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Ascunde dublurile);
+- **Nascondi i già collegati (banda e modo)** (Ascunde stațiile deja lucrate, bandă și mod): și stațiile pe care regulamentul le-ar permite din nou;
+- **Solo moltiplicatori** (Doar multiplicatori);
+- **Punti minimi** (Puncte minime): doar spoturile care ar valora cel puțin atâtea puncte (stațiile care nu se pot lucra dispar);
+- **sursele**: spoturi din cluster, RBN și skimmer din cluster, skimmerul acestui PC, chat ON4KST (doar panadapter);
+- **Mostra tutto** (Arată tot) scoate filtrele.
+
+Cu un filtru pornit butonul e îngroșat și spune câte spoturi ascunde, ex. «Filtri (12)». Stațiile gri care nu se pot lucra rămân vizibile până când un filtru le scoate. Spoturile ascunse **contează oricum** ca frecvențe ocupate în spațiile libere pentru CQ: un dublu ascuns nu face să apară un spațiu liber acolo unde în eter e cineva.
 
 Fără cluster panoul spune «Cluster non collegato: Impostazioni › Rete.» (Cluster neconectat: Setări › Rețea.).
 
@@ -1013,13 +1160,17 @@ Fereastra spune ce regulă este valabilă pentru concursul deschis. Celelalte op
 
 > ⚠ Atenție: Regulile pentru ARRL DX, WAE, All Asian și WW Digi sunt marcate în cod ca fiind de verificat în regulamentul curent.
 
-## 13. Rețea: Club Log, QRZ, punctaj online, WSJT-X
+## 13. Rețea: Club Log, QRZ, QLog, punctaj online, WSJT-X
 
 Totul în **Impostazioni › Rete…** (Setări › Rețea…); cu OK conexiunile repornesc.
 
 ### Alte programe (UDP)
 
-**Messaggi UDP come N1MM** (Mesaje UDP ca N1MM) (spre 127.0.0.1:12060): RadioInfo în fiecare secundă și spoturi, pentru programe ca HamContestMap, rotoare și statistici. QSO-urile pleacă prin căile de trimitere.
+**Messaggi UDP come N1MM** (Mesaje UDP ca N1MM) (spre 127.0.0.1:12060): RadioInfo și spoturi, pentru programe ca HamContestMap, rotoare, statistici și **band decodere în rețea**. QSO-urile pleacă prin căile de trimitere. Mai multe destinații se separă cu un spațiu, ex. `127.0.0.1:12060 192.168.1.255:12060` (a doua este broadcastul rețelei de acasă).
+
+**RadioInfo** pleacă **imediat** la fiecare schimbare de bandă, de mod, de emisie (început și sfârșit TX), de split sau de frecvență TX, de Run/S&P, și când frecvența se mută mai mult decât pragul **RadioInfo subito oltre (Hz)** (RadioInfo imediat peste, Hz) (implicit 1000 Hz; mutările mici se adună). Schimbările dese, ca VFO-ul rotit repede, se grupează: cel mult 5 pachete pe secundă și pleacă mereu ultima stare. Fără schimbări pleacă oricum la fiecare 10 secunde, ca în N1MM. Pachetul are câmpurile din documentația N1MM: `Freq` și `TXFreq` în **zeci de Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` și `FocusRadioNr` (azi 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (operatorul de serviciu), `FunctionKeyCaption` (ultima tastă F folosită), `RadioName` și `IsConnected` (stația conectată prin CAT).
+
+**Band decodere în rețea.** Band decoderele care citesc RadioInfo din N1MM, ca **StationLink 8** și **GhostBD** de la HRS (Ham Radio Server), comută antene și filtre după `Freq` și `RadioNr`: adaugă la destinație adresa band decoderului (sau broadcastul rețelei) cu portul pe care ascultă, de obicei 12060. În StationLink scala este «Hz per unit = 10». Cu trimiterea imediată band decoderul comută imediat după schimbarea de bandă, nu până la 10 secunde mai târziu.
 
 **Vie d'invio dei QSO** (Căi de trimitere a QSO-urilor): fiecare QSO înregistrat pleacă pe toate căile activate, câte vrei, fiecare cu formatul, adresa și portul său (mai multe destinații cu «;»):
 
@@ -1085,6 +1236,17 @@ Cu **Invia i QSO a Club Log** (Trimite QSO-urile la Club Log) fiecare QSO abia �
 **Cerca i nominativi su QRZ** (Caută indicativele pe QRZ): după o scurtă pauză în scriere, sub câmp apar numele, orașul, locatorul, QSL managerul și LoTW. Date complete cu abonamentul XML de la QRZ; fără el, doar o parte. **Invia i QSO al logbook QRZ** (Trimite QSO-urile în logbook-ul QRZ; DXpedition, sau și în concursuri) cu **Chiave API del logbook** (Cheia API a logbook-ului), care se copiază din setările logbook-ului pe qrz.com.
 
 > ℹ Notă: În concursurile care interzic bazele de date de indicative (WRTC), check partial folosește doar indicativele deja lucrate, iar N+1 și QRZ sunt oprite.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) este logbook-ul de stație al lui OK1MLG. Cu **Invia i QSO a QLog** (Trimite QSO-urile la QLog) (Impostazioni › Rete › QLog — Setări › Rețea › QLog) fiecare QSO înregistrat ajunge și în logul QLog, în toate concursurile (dublurile nu). **File › Invia tutto il log a QLog** (Fișier › Trimite tot logul la QLog) trimite logul întreg și sare peste QSO-urile pe care QLog le are deja (același indicativ, bandă, mod și minut): se poate repeta fără a crea dubluri. Există două **Metode**:
+
+- **Database (qlog.db)** (Bază de date): YA-CONTEST scrie direct în fișierul QLog. **File qlog.db** (Fișier qlog.db) gol = cel implicit: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Răsfoiește…) pentru alt fișier. Înainte de a scrie, YA-CONTEST verifică versiunea schemei logului (încercată până la 45) și coloanele necesare: dacă nu le recunoaște nu scrie și o spune. Cu **Copia di sicurezza** (Copie de siguranță) pornită, înainte de prima scriere din fiecare sesiune copiază qlog.db lângă original (`qlog.db.yacontest-data-ora.bak`, se păstrează ultimele 5). **Prova** (Test) deschide fișierul doar în citire și îi arată schema.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST trimite fiecare QSO cum îl trimite WSJT-X la **Indirizzo UDP di QLog** (Adresa UDP a QLog) (implicit 127.0.0.1:2237; în QLog: Setări › WSJT-X). Este metoda cea mai sigură cât timp QLog e deschis: QLog înregistrează singur QSO-ul, cu profilul lui de stație. Dacă și YA-CONTEST primește de la WSJT-X pe 2237, schimbă unul dintre cele două porturi.
+
+Ce trece: indicativ, dată și oră, frecvență, bandă, mod și submod, rapoarte, schimb trimis și primit (STX/SRX și STX_STRING/SRX_STRING), locator și distanță dacă există, CONTEST_ID (numele Cabrillo al concursului), operator, indicativul și locatorul stației, țara DXCC, continent, zonele CQ și ITU (din cty.dat), putere, comentariu. Câmpurile ADIF fără o coloană în QLog (ca schimbul complet din YA-CONTEST) merg în câmpul «fields» al QLog și ies din nou în exporturile lui ADIF.
+
+> ⚠ Atenție: Cu metoda Database și QLog deschis, QSO-urile sunt imediat în fișier, dar tabelul logului din QLog nu se actualizează singur: QLog recitește tabelul când schimbi filtrul sau cauți, când înregistrezi un QSO în QLog sau la repornire. YA-CONTEST scrie doar rânduri noi și nu le atinge niciodată pe cele din QLog: **corecturile și ștergerile făcute în YA-CONTEST nu ajung în QLog** (cu niciuna dintre metode); trebuie repetate în QLog.
 
 ## 14. Exporturi și trimiterea logului
 
@@ -1198,18 +1360,21 @@ Cu OK concursul se redeschide și punctele se recalculează.
 
 **Amplificatore** (Amplificator): Modello (Model), Porta COM dell'ampli (Port COM al amplificatorului), Velocità (Viteză; 0 = standardul modelului), Indirizzo IP (Adresă IP; amplificator în rețea; gol = port COM), Porta di rete (Port de rețea; 0 = standard), Banda automatica (Bandă automată; implicit pornit).
 
-**Rotore** (Rotor): Tipo (Tip), Modello Hamlib rotore (Model Hamlib rotor), Porta rotore (Port rotor), Indirizzo UDP (Adresă UDP; implicit 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, dispozitiv OTRSP): Dispositivo (Dispozitiv; implicit niciunul), Porta COM del dispositivo (Portul COM al dispozitivului), Velocità (Viteză; 9600), Cuffie (Căști; implicit doar stația cu focus), Banda al dispositivo (Banda la dispozitiv; oprit) și butonul **Prova manuale…** (Test manual…). Detalii în capitolul 10, «SO2R: dispozitiv OTRSP».
+
+**Rotore** (Rotor): Tipo (Tip), Modello Hamlib rotore (Model Hamlib rotor), Porta rotore (Port rotor), Indirizzo UDP (Adresă UDP; implicit 127.0.0.1:12000), Corsa massima (Cursa maximă; grade, 360–450, implicit 360: peste 360 overlap, capitolul 10).
 
 ### Rete (Rețea)
 
 | Secțiune | Casete |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (listă sau adresă proprie), Indirizzo tuo n. 1 e n. 2 (Adresa ta nr. 1 și nr. 2), Connetti all'avvio (Conectare la pornire) |
-| Altri programmi (Alte programe) | Messaggi UDP come N1MM e Destinazione (Mesaje UDP ca N1MM și Destinație); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Adresă multicast) |
+| Altri programmi (Alte programe) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (Mesaje UDP ca N1MM, Destinație și RadioInfo imediat peste, Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Adresă multicast) |
 | Punteggio online (Punctaj online) | Questo contest (Acest concurs), Tutti i contest (Toate concursurile), Ogni (minuti) (La fiecare, minute), contestonlinescore.com cu Nominativo și Password COSB (Indicativ și Parolă COSB), contestscope.com, contest.run cu Utente și Password (Utilizator și Parolă), Altri server (Alte servere) cu Utente și Password, Ultimo invio (Ultima trimitere) și Invia ora (Trimite acum) |
 | Backup | Cartella di copia (Dosar de copiere) |
 | Club Log | Invia i QSO (Trimite QSO-urile), Anche nei contest (Și în concursuri), E-mail, Password (Parolă), Nominativo del log (Indicativul logului), Chiave API (Cheie API) |
 | QRZ.com | Cerca i nominativi (Caută indicativele), Utente (Utilizator), Password (Parolă), Invia i QSO al logbook (Trimite QSO-urile în logbook), Anche nei contest (Și în concursuri), Chiave API del logbook (Cheia API a logbook-ului) |
+| QLog | Invia i QSO a QLog (Trimite QSO-urile la QLog), Metodo (Metodă: Database sau UDP), File qlog.db (Fișier qlog.db) și Sfoglia (Răsfoiește), Copia di sicurezza (Copie de siguranță), Schemi più recenti (Scheme mai noi), Indirizzo UDP di QLog (Adresa UDP a QLog), Prova (Test) |
 | Multi-operatore (Multi-operator) | Collega più postazioni (Conectează mai multe posturi), Questa postazione (Acest post), Nome (Nume), Indirizzo della principale (Adresa postului principal), Porta TCP (Port TCP), Parola segreta (Parolă secretă), Regole di trasmissione (Reguli de emisie), Trasmettitore (Emițător) |
 
 Semnificația este în capitolele 11, 12 și 13.
@@ -1222,7 +1387,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 
 | Meniu | Opțiuni |
 |---|---|
-| File (Fișier) | Concurs nou, Deschide log, Deschide dosarul logurilor; **Esporta** (Exportă: Cabrillo, ADIF, EDI, CSV, etichete QSL, rezumat); **Importa** (Importă: log Cabrillo sau ADIF, definiție N1MM, macro-uri N1MM); Trimite tot logul la Club Log; Pregătește logurile EDI pentru trimitere; Verificarea regulamentului; Ieșire (Alt+E) |
+| File (Fișier) | Concurs nou, Deschide log, Deschide dosarul logurilor; **Esporta** (Exportă: Cabrillo, ADIF, EDI, CSV, etichete QSL, rezumat); **Importa** (Importă: log Cabrillo sau ADIF, definiție N1MM, macro-uri N1MM); Trimite tot logul la Club Log; Trimite tot logul la QLog; Pregătește logurile EDI pentru trimitere; Verificarea regulamentului; Ieșire (Alt+E) |
 | Modifica (Editare) | Anulează ultima modificare a logului (Ctrl+Maiusc+Z); Modifică QSO-ul selectat sau ultimul (Ctrl+Maiusc+S); Șterge QSO-ul selectat (Canc); Notă pentru QSO-ul în curs (Alt+N) |
 | Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Ore de activitate și pauze (Ctrl+O); Evoluția rate-ului (Ctrl+R); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES plus Arancione, Verde și Rosso) |
 | Impostazioni (Setări) | Stație; Datele și categoria acestui concurs; Stație, keyer și audio; Rețea; Macro-uri și mesaje vocale (cu butonul pentru dosarul `voce`); **Banche dati** (Baze de date: descarcă cty.dat și MASTER.SCP, deschide dosarul `dati`, lista IOTA: pagina de descărcări și dosarul, reîncarcă bazele de date) |
@@ -1265,7 +1430,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Alt+Q | fereastra QTC din WAE: recepție, sau trimiterea seriei din afara Europei |
 | Shift+Alt+Q | cere «QTC?» în CW sau RTTY |
 | Ctrl+K, Alt+K | în CW tastatura CW; în RTTY panoul de text liber |
-| Ctrl+↑ / Ctrl+↓ | spotul anterior / următor care nu este dublură (trece în S&P) |
+| Ctrl+↑ / Ctrl+↓ | spotul anterior / următor care nu este dublură și nu e ascuns de filtre (trece în S&P; nu în timpul emisiei) |
 | PgUp / PgDn | viteza CW ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotorul spre stație |
@@ -1364,11 +1529,14 @@ YA-CONTEST este software liber: GNU General Public License v3.0 sau ulterioară 
 | CAT și rotoare | Hamlib (LGPL-2.1) |
 | Rotoare și CALL3 | idei și drivere din YA-ROT de IC8TEM |
 | Icom în rețea | portare din wfview (GPL-3), bazat la rândul său pe kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Stație la distanță IP-TRX-CTRL | protocol, criptare, asociere, codec și spectrul Icom preluate din IP-TRX-CTRL de la IC8TEM (AGPL-3.0, refolosit de autor în YA-CONTEST sub GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), din libopus de la Xiph.Org și alții |
 | Italab | din PC Controller 1K de IC8TEM |
 | Audio | miniaudio |
 | Reducerea zgomotului în SSB | RNNoise 0.1.1 de Jean-Marc Valin, Xiph.Org și Mozilla (BSD-3-Clause, fișierul `RNNOISE-BSD.txt`) |
 | Țări | cty.dat de AD1C (country-files.com) |
 | Zone CQ și ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Trimitere la QLog | formatul bazei de date și al mesajelor UDP derivat din codul QLog al lui OK1MLG (GPL-3) |
 | Interfață | Avalonia (MIT); fonturi Inter și Roboto Mono (SIL Open Font License) |
 | Idei pentru RTTY | MMTTY (AFC, ATC, cascadă), 2Tone de G3YYD (raised cosine, mute pe un ton, Repeat Match) |
 | Mesaje vocale | ca în WavPTT |

@@ -763,6 +763,7 @@ QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接�
 | Icom in rete LAN（區域網路 Icom） | RS-BA1 協定，與 wfview 相同：YA-CONTEST 進行 UDP 登入，Hamlib 經本地橋接使用 CI-V |
 | Kenwood TS-890 / TS-990 in rete LAN（區域網路 Kenwood） | KNS：YA-CONTEST 登入，Hamlib 經本地橋接使用 CAT |
 | rigctld esterno（外部 rigctld） | Hamlib 常駐程式，使用所填位址（預設 127.0.0.1:4532） |
+| IP-TRX-CTRL (server remoto)（遠端伺服器） | 透過電台旁邊的 IP-TRX-CTRL 伺服器使用電台站的電台：CAT、PTT、CW 和音訊在網路上加密傳輸（見«用 IP-TRX-CTRL 搭建遠端電台站»） |
 
 電台清單來自已載入的 Hamlib 函式庫（否則來自 `data/hamlib_rigs.csv`）：Icom、Kenwood、Yaesu、Elecraft、FlexRadio、Apache 在前，然後是其他品牌。輸入前幾個字母即可搜尋。括號中的數字是 Hamlib 型號編號。
 
@@ -775,6 +776,58 @@ QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接�
 對於網路連線的 Icom 和 Kenwood，填寫 IP 位址、連線埠（0 = 標準：Icom 50001，Kenwood 60000）以及電台的使用者名稱和密碼。開啟 **Audio dalla rete**（網路音訊）後，接收（CW、RTTY、瀑布圖）以及 AFSK、語音訊息和 TUNE 的發射都透過 LAN 傳輸，無需音效卡。Icom：電台的音訊串流（連線埠 50003）。Kenwood：KNS VoIP（UDP 連線埠 60001；在電台選單中將調變源設為 LAN）。
 
 > ⚠ 注意: 網路音訊仍在測試中：格式取自 wfview 和 open890。對於 Kenwood，如果另一個程式（ARCP-890）已連線到電台，電台會拒絕連線。
+
+**與 IP-TRX-CTRL 相同的做法。** 直接連線網路電台時採用了 IP-TRX-CTRL（IC8TEM 編寫）中的幾項方案：
+- Icom：請求資料流時總是帶上電台的完整標識（16 位元組），與 IP-TRX-CTRL 和 MSHV-IC8TEM 一樣：IC-7300MK2 需要這樣做；
+- Icom：從不請求 24 kHz 的音訊（電台接受這種組合，但之後不傳送音訊）：使用 16 或 48 kHz；
+- Icom：**電台的頻譜示波器**（CI-V 命令 27 00，IC-9700、IC-7610、IC-7760、IC-7300MK2、IC-705）經網路 CI-V 資料流到達，成為全景顯示：在 **Impostazioni › Radio › Panadapter › Sorgente**（設定 › 電台 › 全景顯示 › 來源）中選擇«Spettro della radio»（電台頻譜）。示波器資料行不會傳給 Hamlib。如果電台不再傳送（更改了示波器設定），程式會在 5 秒後重新開啟。IC-905 目前沒有網路頻譜示波器；
+- Kenwood TS-890S：發往電台的音訊先做衰減（0.09，open890rc 的測量值，IP-TRX-CTRL 也採用），因為電台遠在 PCM 滿幅之前就達到滿刻度。第一次使用時檢查 ALC。
+
+### 用 IP-TRX-CTRL 搭建遠端電台站
+
+使用 **IP-TRX-CTRL**（IC8TEM 的程式）時，電台旁邊的一台電腦充當**伺服器**：控制電台（Hamlib、網路 Icom 或 Kenwood、TCI）並傳送電台音訊。選擇 **IP-TRX-CTRL (server remoto)**（遠端伺服器）連線後，YA-CONTEST 取代 IP-TRX-CTRL 的圖形用戶端：直接使用其協議，因此**不需要虛擬序列埠**，也不需要中間程式。日誌程式在操作員的電腦上，電台在家裡或俱樂部。
+
+**傳輸的內容。**
+- **CAT**：頻率、模式、split（VFO B）。遠端電台的頻率就是程式的普通頻率：band map、日誌、叢集以及發給波段解碼器的 RadioInfo UDP 都跟隨遠端電台。
+- **PTT**：來自程式（巨集、語音訊息、TUNE、手動 PTT）；YA-CONTEST 每 250 ms 重新整理一次，伺服器在 1 秒內未收到重新整理時自行釋放（發射中連線中斷）。電腦的 PTT 方式（DTR/RTS、VOX）在這裡不起作用：PTT 總是經過伺服器。
+- **CW**：巨集和鍵入的文字以文字形式傳送，使用 YA-CONTEST 的速度。伺服器按其上選定的方式發射（透過 CAT 用電台的電鍵器，或在 DTR/RTS 上鍵控）：YA-CONTEST 無需知道。在底部狀態列（«Remoto…» 的提示）和設定中可以看到伺服器的工作方式，例如«PTT CAT · CW via CAT»。
+- **耳機音訊**：接收音訊經壓縮傳來（Opus，16 kbit/s，8 kHz），送往 CW 和 RTTY 解碼器、瀑布圖以及**連線電腦的耳機**（Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC — 設定 › 電台 › IP-TRX-CTRL › 電腦耳機）。開啟降噪（Ctrl+Shift+N）時，在 SSB、AM 和 FM 中經過 RNNoise。
+- **話筒和訊息**：在 SSB、AM 和 FM 中，PTT 期間電腦話筒的聲音送往電台；語音訊息（WAV）、AFSK 和 TUNE 經網路音訊傳送，並優先於話筒。
+- **全景顯示**（寬頻資料流，可選）：電台的頻譜，前提是伺服器提供（在伺服器上：Impostazioni › Panadapter）。全景顯示的來源：«Spettro della radio»（電台頻譜）。
+
+> ⚠ 重要: 遠端電台的音訊只能從**連線電腦的**耳機或揚聲器聽到。電台在遠處：它的耳機插孔和揚聲器都在電台站。
+
+**發射時不能 QSY。** 發射期間（程式的 PTT，或伺服器報告電台正在發射），頻率、模式和 split 不會改變：程式會給出提示。伺服器也會拒絕（IP-TRX-CTRL 的«發射時不改變頻率»選項）。
+
+**準備伺服器（一次）。**
+1. 在電台的電腦上安裝 IP-TRX-CTRL（0.3.6 或更高版本；已用 0.5.4 測試），設為帶電台和音訊的**伺服器**。
+2. 在 **Impostazioni › PORTE APERTE SUL ROUTER**（設定 › 路由器上開放的連線埠）中選擇兩個固定連線埠：**Controllo**（控制，TCP）和 **Audio**（音訊，TCP 和 UDP），然後按 **Usa queste porte**（使用這些連線埠）。沒有固定連線埠時，伺服器每次啟動都會選新連線埠，YA-CONTEST 無從得知。
+3. 從外部連線：在電台站的路由器上把這兩個連線埠轉發到伺服器電腦（或使用 VPN）。在區域網路內無需任何設定。
+
+**連線 YA-CONTEST。**
+1. **Impostazioni › Radio, keyer e audio › Collegamento**（設定 › 電台、電鍵器和音訊 › 連線）：«IP-TRX-CTRL (server remoto)»。
+2. **IP-TRX-CTRL** 索引標籤：伺服器位址（IP、主機名或 VPN 位址）、控制連線埠和音訊連線埠。
+3. **Abbinamento**（配對），只需一次：在伺服器上開啟«Abbina un nuovo client»（配對新用戶端），在 YA-CONTEST 中輸入 **10 位數字**（10 分鐘內有效），然後按 **Abbina**（配對）。也可以使用伺服器的 **12 位固定代碼**（如果已啟用；這樣配對的用戶端通常以**僅收聽**模式開始：需在伺服器上授權）。核對顯示的指紋（例如«BA7E 5C3B AB82 5F24»）與伺服器上的是否一致，然後按 **OK**。
+4. 選擇電腦的耳機和話筒，以及 **Flusso a banda larga**（寬頻資料流）。
+
+IP-TRX-CTRL 圖形用戶端的 MQTT 代理自動發現伺服器、連線埠輪換和 UPnP，在 YA-CONTEST 中都沒有：位址和連線埠需手動填寫。
+
+**Flusso a banda larga: Automatico / Sempre / Mai.**（寬頻資料流：自動 / 總是 / 從不）命令和耳機音訊總是傳送；全景顯示（以及稍好的發往電台的音訊，Opus 24 而不是 16 kbit/s）只在線路承受得住時傳送。
+- **Automatico**（自動，推薦）：程式每 2 秒測量一次延遲（ping）、抖動、音訊丟包以及預期音訊實際到達的比例。如果連續兩次測量中丟包超過 3 %、抖動超過 40 ms、延遲超過 400 ms，或到達的音訊少於 85 %，寬頻就會**暫停**：只保留命令和耳機音訊。線路良好 10 秒後恢復（丟包低於 1 %、抖動低於 20 ms、延遲低於 250 ms）；每次新的暫停都會把等待時間加倍（最長 2 分鐘），以免全景顯示時有時無。這些閾值與 IP-TRX-CTRL 0.6.0 相同。
+- **Sempre**（總是）：線路差時全景顯示也傳送（可能擠佔音訊頻寬）。
+- **Mai**（從不）：只有命令和耳機音訊（慢速、按流量計費的行動線路）。
+
+**底部狀態列**顯示«Remoto: banda larga»（寬頻）或«Remoto: solo comandi e audio»（僅命令和音訊，突出顯示），測量值在提示中；全景顯示中，在頻譜到達之前顯示原因（«banda larga sospesa, collegamento instabile»：寬頻已暫停，連線不穩定）。
+
+**其他用戶端。** IP-TRX-CTRL 伺服器一次只允許一名操作員發射。如果已有人在用，YA-CONTEST 會收到«server occupato»（伺服器忙），並每 30 秒自動重試，或進入**僅收聽**模式（音訊和電台，不發射）。如果本地操作員在電台上發射，伺服器會在幾分鐘內阻止遠端發射並給出說明。
+
+**安全。**
+- 所有流量（命令、音訊、頻譜）都用 **AES-256-GCM** 加密；每個會話使用新金鑰（用配對金鑰認證的 ECDH P-256 交換：即使有人竊取金鑰，也無法解密之前錄下的會話）。
+- **配對金鑰**與電台和服務的密碼一樣儲存在 YA-CONTEST 的設定中（impostazioni.json）：不要把這個檔案交給別人。撤銷存取：在伺服器上對該用戶端執行«togli l'accesso»（撤銷存取），在 YA-CONTEST 中執行«Dimentica»（忘記）。
+- 數字和金鑰絕不會寫入記錄：`diagnosi/remoto.log` 中只有線路的狀態和測量值。
+- 伺服器的**固定代碼**方便，但不如臨時數字安全：只給信得過的人。錯誤代碼太多時，伺服器會暫停配對。
+- 伺服器開放到網際網路的連線埠只接受已配對的用戶端；使用 VPN 時無需開放。
+- CW 和 PTT 始終由伺服器決定：最長發射時間、駐波保護（駐波高時阻止發射，在伺服器上解除）、本地操作員優先。
 
 ### CW 接收中的 SDRplay 和 diversity
 
@@ -930,6 +983,62 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ 注意: 程式只控制經過它的發射。腳踏開關 PTT、VOX 或接在電台上的電鍵，以及自行跟隨電台的功率放大器（CAT、BCD、Flex），都不在控制之內：程式只能把功率放大器置於 STBY。要可靠地阻止需要硬體（例如 KPA500 和 KPA1500 的 INHIBIT 線）。
 
+#### ACOM 2000A：預熱、高壓和«non risponde»（無響應）
+
+開機時 2000A 的電子管要預熱 **2 分半鐘**（ACOM 手冊第 4.1 節；如果關機後一分鐘內再開機則更短）。這段時間功率放大器保持在 STBY，只能用電台本身發射。
+
+- 底部狀態列顯示 **RISCALDAMENTO 2:13**（預熱）並倒計時。倒計時從功率放大器的«accensione eseguita»（已開機）訊息開始，或從程式發出的開機脈衝開始。
+- **OPER 保持鎖定**，直到功率放大器確認高壓：«HV ON» 訊息、切換到 OPERATE，或測得高壓超過 1000 V。如果倒計時到零仍未確認，狀態列顯示 **RISCALDAMENTO: attesa alta tensione**（預熱：等待高壓），OPER 仍鎖定。按一下 OPER 會顯示原因。
+- 如果程式連線的是已開機的 2000A，高壓會在幾秒內從測量值得到（預設測量值中的«pl»對）。在得到之前，狀態列顯示 **HV non confermata**（高壓未確認）。
+- 關機後（命令或遙控器按鈕），顯示 **RAFFREDDAMENTO**（冷卻）及已過的分鐘數：風扇一直運轉，直到功率放大器自行關閉。
+
+**Amplificatore non risponde: è acceso?**（功率放大器無響應：是否已開機？）如果功率放大器（ACOM S 或 2000A）5 秒內沒有傳送任何資料，就會出現此提示。如果程式能為它開機（DTR/RTS 線，預設兩條都用），提示中有 **Accendi**（開機）按鈕：在連線埠的 DTR/RTS 線上傳送脈衝（2000A 為 3 秒，S 系列為 1 秒）。2000A 的協議沒有開機命令：需要一根把 DTR/RTS 接到開機輸入的電纜。功率放大器靜默期間，**按一下功率放大器狀態**也會為它開機，而不是切換 OPER/STBY。用命令關機後不會出現提示，但按一下開機仍然有效。
+
+**2000A 的錯誤訊息。** 功率放大器以編號（Exx）和引數傳送錯誤。協議和官方手冊都沒有說明每個編號對應什麼文字，因此狀態列顯示«Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM»（錯誤 Exx，引數 yy：訊息在 ACOM 遙控器的顯示屏上）。真正的文字在顯示屏上。下表是 ACOM 2000A 手冊（2020 年 7 月）表 8-1 中的訊息及其譯文和建議的處理方法。V1–V4 警告（撤除激勵、激勵過大、使用者資料丟失、電池警告）已有各自的名稱。
+
+| 顯示屏上的訊息 | 中文 | 處理方法 |
+|---|---|---|
+| ADC - OVERFLOW | A/D 轉換器超量程 | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | 天線控制單元故障 | 檢查 INTERFACE 插座與天線單元之間的電纜 |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | 天線繼電器在不應閉合（或斷開）時閉合（或斷開） | CTR |
+| ARC FAULT | 放電（打火） | 重試；檢查電纜、切換器、天線和接地（觸點鬆動、絕緣） |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | 自動保護：已撤除激勵 | 在«REMOVE AND REDUCE DRIVE POWER»之後 10 s 內未撤除激勵 |
+| BAND SWITCH SYSTEM MALFUNCTION | 波段開關故障 | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | 偏壓故障或偏壓過低 | SP5; CTR |
+| CAT CONNECTION FAULT | CAT 連線故障 | 檢查 CAT 電纜以及功率放大器和電台的 CAT 設定 |
+| COVER INTERLOCK OPEN | 機蓋安全開關斷開 | 檢查機蓋；SP5 |
+| DETECTED RF POWER AT WRONG TIME | 在錯誤時刻出現射頻 | 附近發射機感應的功率？CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | 激勵頻率超出範圍 | 檢查電台頻率；SP5 |
+| DRIVE POWER TOO HIGH | 激勵過大 | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | 簾柵極 / 屏極電流過大 | RPA |
+| FREQUENCY VIOLATION | 不允許的頻率 | 該波段需要經銷商開通（執照） |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | 前 / 後電子管排風溫度過高 | 保持進風口（後部）和出風口（電子管上方）通暢；RPA |
+| G1: EXCESSIVE GRID CURRENT | 控制柵極電流過大 | RPA |
+| G2: CURRENT TOO HIGH | 簾柵極電流過高 | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | 簾柵極電路故障 | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | 簾柵極電壓過高 / 過低 | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | 燈絲電流 / 電壓超限 | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | 等待時間開始前燈絲已通電 | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | 高壓過高 / 過低 | RETE |
+| HV TOO LOW AT POWER ON | 開機時高壓過低 | 檢查變壓器接線（ACOM 手冊第 2.3 節）；RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | 應為零時出現簾柵極 / 控制柵極 / 屏極電流 | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | 輸入繼電器應斷開時閉合 | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE 電容故障 | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | 儲存資料丟失：檢查電池 | ACOM 手冊第 8.2 節 |
+| LOW BATTERY DATA IS IN DANGER | 電池電量低，資料有風險 | ACOM 手冊第 8.2 節 |
+| LOW AIRFLOW | 風量不足 | 保持進風口通暢；RPA |
+| LOW GAIN | 增益低 | RPA；檢查電台輸出與功率放大器輸入之間的電纜 |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | 微處理器衝突 / QSK 故障 | SP5（QSK 還需 CTR） |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | 電機電壓過高 / 過低 | RETE（過低時也檢查變壓器） |
+| REFLECTED POWER TOO HIGH | 反射功率過高 | 檢查電纜、切換器、天線和接地；把天線調到駐波最小或使用天線調諧器；換一副天線試試；附近發射機感應的射頻？ |
+| REMOVE AND REDUCE DRIVE POWER | 撤除並減小激勵 | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | 應為零時屏極 / 柵極上有射頻 | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | 等待結束前簾柵電壓已加上 | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | 內部電源超限 | RETE |
+
+縮寫：**SP5** = 關閉功率放大器 5 分鐘後重試；**RPA** = 減小電台激勵並執行 AUTO TUNE；**RETE** = 檢查市電電壓，以及是否與電壓選擇器一致；**CTR** = 檢查從電台到 KEY-IN 輸入的控制電纜。
+
+
 ### 天線旋轉器
 
 | 類型 | 連線 |
@@ -943,6 +1052,32 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **自動轉動**（可選，在 Impostazioni › Radio（設定 › 電台）的 Rotore（旋轉器）分頁中勾選）：當呼號欄中電台的網格座標已知時（手動輸入、來自呼號歷史或 KST 聊天），停止輸入 1.2 秒後旋轉器會自動轉向該電台；差值小於 3° 時不轉動。
 
 **Alt+L** 將旋轉器轉向呼號欄中的電台（根據國家/實體的方位角或網格座標）；**Alt+Shift+L** 為長路徑。方位角顯示在電台狀態和網格地圖上。
+
+**帶 overlap 的旋轉器。** 有些旋轉器可以轉過一整圈，最多到 450°（例如帶 GS-232 的 Yaesu G-450/G-800/G-1000、許多 SPID）。在 **Impostazioni › Radio, linguetta Rotore**（設定 › 電台，旋轉器索引標籤）中，**Corsa massima (gradi)**（最大行程，度）可設為 360（預設：無 overlap）到 450。超過 360 時，程式從當前位置走**最短路徑**：如果天線在 400°（即 overlap 中的 40°），要求轉到 30°，旋轉器會轉到 390°，而不是倒轉 370°；從 350° 轉向 10° 時經過正北，停在 370°。加 360° 後會超出行程的目標保持普通目標。如果旋轉器不報告位置，則以最後一次命令的位置為準。適用於 gs232、spid、easycomm 和 hamlib（Hamlib 需確認該型號接受大於 359° 的值）；PstRotator 和 YA-ROT 自行處理 overlap，prosistel 和 dcu1 保持在 0 到 360° 之間。
+
+### SO2R：OTRSP 裝置
+
+YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）控制 SO2R 切換器：YCCC SO2R Box、SO2RDuino、PIEXX SO2RXlate、SO2R MINI 等。在 **Impostazioni › Radio, keyer e audio › SO2R**（設定 › 電台、電鍵器和音訊 › SO2R）中設定。
+
+| 核取方塊 | 預設 | 作用 |
+|---|---|---|
+| Dispositivo（裝置） | 無 | OTRSP |
+| Porta COM del dispositivo（裝置的 COM 連線埠） | | 切換器的序列埠（也可以是虛擬序列埠） |
+| Velocità（速率） | 9600 | 按協議為 9600 8N1 |
+| Cuffie（耳機） | 只聽有焦點的電台 | 單聲道（RX1/RX2）、電台 1 在左的立體聲（RX1S/RX2S）、反向立體聲（RX1R/RX2R） |
+| Banda al dispositivo（波段發給裝置） | 關 | 每次換波段時傳送 BAND1 和 AUX1，帶 Yaesu BCD 碼（160 m = 1，80 = 2，40 = 3，30 = 4，20 = 5，17 = 6，15 = 7，12 = 8，10 = 9，6 m = 10），供用作波段解碼器的輔助輸出使用 |
+
+程式做的事：
+
+- 啟動時詢問名稱和韌體（**?NAME**、**?FW**）並顯示在狀態列；有些裝置不回答，命令照樣傳送。然後傳送 **TX1** 以及為有焦點的電台選擇的耳機方式。
+- 程式**每次發射之前**（CW、RTTY、語音、TUNE）把發射焦點切到要發射的電台（TX1/TX2），並等待繼電器 20 ms。**發射期間絕不切換**：命令會被拒絕。
+- 耳機按所選方式跟隨有焦點的電台。如果裝置不支援立體聲或反向立體聲，就用它支援的方式（協議規定）。
+- 如果裝置要求中斷發射（**$AB** 事件，例如你在 PTT 期間在其面板上換了電台），程式會中斷發射。
+- PTT 和 CW 可以經同一連線埠的 RTS（PTT）和 DTR（CW）線：在 **Trasmissione**（發射）索引標籤中為 PTT（rts）和 CW（dtr）選擇該連線埠。
+
+**Prova manuale**（手動測試）：**Prova manuale…**（手動測試…）按鈕開啟一個面板，有 TX1、TX2、RX1、RX2、RX1S、RX2S、RX1R、RX2R、AUX1 輸出，以及查詢«?»（ping）、?NAME、?FW、?TX 和 ?RX。下方是連線埠收發內容的記錄。它使用已開啟的裝置，或開啟視窗中選擇的連線埠。
+
+> ⚠ 注意: 目前 YA-CONTEST 只控制**一部電台**：焦點總在電台 1，電台 2 只能從手動面板測試。完整的 SO2R 還缺少第二部電台（CAT）、第二個輸入行、切換焦點和立體聲的按鍵（如 DXLog 的 Ctrl+Alt）以及兩部電台交替 CQ。協議是用模擬裝置測試的，沒有用真實的切換器測試。
 
 ## 11. 叢集和報告
 
@@ -973,7 +1108,19 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 - 在 IOTA 競賽中，呼號旁顯示讀到的編號；如果該乘數已在 spot 的模式下聯絡，但在同一波段的另一模式下尚缺，會顯示 **→SSB**（或 **→CW**），spot 到達時底部會出現一則簡短訊息（«Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»）。適用於所有乘數依模式計算的競賽；
 - 競賽以外波段的報告不接收；競賽以外模式的報告不顯示（模式取報告中宣告的，否則根據頻率推斷）；
 - **按一下**某條報告：QSY，呼號填入呼號欄並切換到 S&P，與 N1MM 相同；
-- **Ctrl+Up / Ctrl+Down**：本波段上一條或下一條報告，跳過重複。
+- **Ctrl+Up / Ctrl+Down**：本波段上一條或下一條報告，跳過重複和被篩選隱藏的報告；
+- **發射期間**（CW、RTTY 或語音訊息、CW 鍵盤、PTT 按下，或電台報告處於 TX），按一下報告和標尺、Ctrl+Up/Down、按一下全景顯示的標籤和頻譜，以及 VHF 模組請求的 QSY **都不會改變電台頻率**：只顯示提示«In trasmissione: QSY bloccato»（發射中：QSY 已鎖定）。這樣，射頻輸出時誤點一下不會改變頻率（以及功率放大器或波段解碼器的波段）。
+
+**篩選。** band map 標題中的 **Filtri**（篩選）按鈕開啟一個選單；所選項在每次啟動之間保留，也適用於全景顯示的標籤（以及 VHF 模組的全景顯示）和 Ctrl+Up/Down：
+
+- **Nascondi i doppi**（隱藏重複）；
+- **Nascondi i già collegati (banda e modo)**（隱藏已聯絡的，按波段和模式）：包括規則允許再次聯絡的電台；
+- **Solo moltiplicatori**（只顯示乘數）；
+- **Punti minimi**（最低分數）：只顯示至少值這麼多分的報告（無法聯絡的電台會消失）；
+- **來源**：叢集報告、叢集的 RBN 和 skimmer、本機 skimmer、ON4KST 聊天（僅全景顯示）；
+- **Mostra tutto**（全部顯示）取消篩選。
+
+篩選開啟時按鈕變為粗體，並顯示隱藏了多少條報告，例如«Filtri (12)»。灰色的無法聯絡電台會一直顯示，直到被篩選去掉。隱藏的報告在 CQ 空閒頻點中**仍算作**佔用的頻率：隱藏的重複報告不會在空中有人的地方造出空閒頻點。
 
 沒有叢集時，面板顯示 «Cluster non collegato: Impostazioni › Rete.»（叢集未連線：設定 › 網路）。
 
@@ -1013,13 +1160,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ 注意: ARRL DX、WAE、All Asian 和 WW Digi 的規則在程式碼中標記為需按現行規則核實。
 
-## 13. 網路：Club Log、QRZ、線上得分、WSJT-X
+## 13. 網路：Club Log、QRZ、QLog、線上得分、WSJT-X
 
 全部在 **Impostazioni › Rete…**（設定 › 網路…）中設定；按 OK 後連線重新建立。
 
 ### 其他程式（UDP）
 
-**Messaggi UDP come N1MM**（N1MM 式 UDP 訊息）（傳往 127.0.0.1:12060）：每秒的 RadioInfo 和報告，供 HamContestMap、旋轉器和統計等程式使用。QSO 透過傳送通道送出。
+**Messaggi UDP come N1MM**（N1MM 式 UDP 訊息）（發往 127.0.0.1:12060）：RadioInfo 和報告，供 HamContestMap、旋轉器、統計和**網路波段解碼器**等程式使用。QSO 透過傳送通道發出。多個目標用空格分隔，例如 `127.0.0.1:12060 192.168.1.255:12060`（第二個是家庭網路的廣播位址）。
+
+**RadioInfo** 在每次改變波段、模式、發射狀態（TX 開始和結束）、split 或發射頻率、Run/S&P 時**立即**傳送，頻率移動超過 **RadioInfo subito oltre (Hz)**（超過此值立即傳送 RadioInfo，Hz）閾值時也立即傳送（預設 1000 Hz；小的移動會累加）。頻繁的變化，例如快速轉動 VFO，會合並處理：每秒最多 5 個資料包，並且總是傳送最後的狀態。沒有變化時也每 10 秒傳送一次，與 N1MM 相同。資料包含有 N1MM 文件中的欄位：`Freq` 和 `TXFreq` 以**十赫茲**為單位（14025.37 kHz = 1402537）、`Mode`（CW、USB、LSB、RTTY…）、`RadioNr`、`ActiveRadioNr` 和 `FocusRadioNr`（目前為 1）、`IsTransmitting`、`IsRunning`（Run = True，S&P = False）、`IsSplit`、`OpCall`（當班操作員）、`FunctionKeyCaption`（最後使用的 F 鍵）、`RadioName` 和 `IsConnected`（電台透過 CAT 連線）。
+
+**網路波段解碼器。** 讀取 N1MM RadioInfo 的波段解碼器，例如 HRS（Ham Radio Server）的 **StationLink 8** 和 **GhostBD**，根據 `Freq` 和 `RadioNr` 切換天線和濾波器：在目標中加入波段解碼器的位址（或網路廣播位址）及其監聽連線埠，通常為 12060。StationLink 中的比例為«Hz per unit = 10»。立即傳送時，波段解碼器在換波段後馬上切換，而不是最多 10 秒之後。
 
 **Vie d'invio dei QSO**（QSO 傳送通道）：每個記錄的 QSO 都從所有開啟的通道送出，數量不限，每個通道有自己的格式、位址和連接埠（多個目標用 «;» 分隔）：
 
@@ -1085,6 +1236,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **Cerca i nominativi su QRZ**（在 QRZ 查詢呼號）：輸入稍作停頓後，呼號欄下方顯示姓名、城市、網格座標、QSL 管理員和 LoTW。完整資料需要 QRZ 的 XML 訂閱；沒有訂閱只有部分資料。**Invia i QSO al logbook QRZ**（將 QSO 傳送到 QRZ 日誌簿，用於 DXpedition，也可用於競賽）使用 **Chiave API del logbook**（日誌簿 API 金鑰），該金鑰從 qrz.com 的日誌簿設定中複製。
 
 > ℹ 說明: 在禁止使用呼號資料庫的競賽（WRTC）中，部分呼號檢查只使用已通聯的呼號，N+1 和 QRZ 關閉。
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) 是 OK1MLG 的電台日誌簿。開啟 **Invia i QSO a QLog**（將 QSO 傳送到 QLog）（Impostazioni › Rete › QLog — 設定 › 網路 › QLog）後，每個記錄的 QSO 也會進入 QLog 的日誌，適用於所有競賽（重複的不傳送）。**File › Invia tutto il log a QLog**（檔案 › 將整個日誌傳送到 QLog）傳送整個日誌，並跳過 QLog 中已有的 QSO（相同呼號、波段、模式和分鐘）：可以重複執行而不會產生重複記錄。有兩種**方法**：
+
+- **Database (qlog.db)**（資料庫）：YA-CONTEST 直接寫入 QLog 的檔案。**File qlog.db**（qlog.db 檔案）留空 = 預設檔案：Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`，Linux `~/.local/share/hamradio/QLog/qlog.db`（Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`），macOS `~/Library/Application Support/hamradio/QLog/qlog.db`；**Sfoglia…**（瀏覽…）選擇其他檔案。寫入前 YA-CONTEST 會檢查日誌結構的版本（已測試到 45）和所需的列：如果無法識別就不寫入，並給出說明。開啟 **Copia di sicurezza**（安全副本）時，每個會話第一次寫入前會把 qlog.db 複製到原檔案旁邊（`qlog.db.yacontest-data-ora.bak`，保留最近 5 個）。**Prova**（測試）以只讀方式開啟檔案並顯示其結構。
+- **UDP (WSJT-X Logged ADIF)**：YA-CONTEST 像 WSJT-X 那樣把每個 QSO 傳送到 **Indirizzo UDP di QLog**（QLog 的 UDP 位址）（預設 127.0.0.1:2237；在 QLog 中：設定 › WSJT-X）。QLog 開啟時這是最安全的方法：QLog 用自己的電台配置自行記錄 QSO。如果 YA-CONTEST 也在 2237 連線埠接收 WSJT-X 的資料，請更改兩個連線埠之一。
+
+傳輸的內容：呼號、日期和時間、頻率、波段、模式和子模式、訊號報告、傳送和接收的交換資訊（STX/SRX 和 STX_STRING/SRX_STRING）、網格座標和距離（如有）、CONTEST_ID（競賽的 Cabrillo 名稱）、操作員、電台的呼號和網格座標、DXCC 國家、大洲、CQ 和 ITU 分割槽（來自 cty.dat）、功率、備註。QLog 中沒有對應列的 ADIF 欄位（例如 YA-CONTEST 的完整交換資訊）放入 QLog 的«fields»欄位，並會在其 ADIF 匯出中重新輸出。
+
+> ⚠ 注意: 使用 Database 方法且 QLog 已開啟時，QSO 會立即寫入檔案，但 QLog 的日誌表格不會自動重新整理：QLog 在你更換篩選或搜尋、在 QLog 中記錄 QSO 或重新啟動時才重新讀取表格。YA-CONTEST 只寫入新行，從不改動 QLog 的行：**在 YA-CONTEST 中所做的修改和刪除不會傳到 QLog**（兩種方法都不會）；需要在 QLog 中再做一次。
 
 ## 14. 匯出和提交日誌
 
@@ -1198,18 +1360,21 @@ Cabrillo 的特殊之處（依各競賽規則）：
 
 **Amplificatore**（放大器）：Modello（型號）、Porta COM dell'ampli（放大器 COM 連線埠）、Velocità（速率，0 = 該型號標準值）、Indirizzo IP（IP 位址，網路放大器；為空 = COM 連線埠）、Porta di rete（網路連線埠，0 = 標準）、Banda automatica（自動波段，預設開）。
 
-**Rotore**（旋轉器）：Tipo（類型）、Modello Hamlib rotore（旋轉器 Hamlib 型號）、Porta rotore（旋轉器連線埠）、Indirizzo UDP（UDP 位址，預設 127.0.0.1:12000）。
+**SO2R (dispositivo OTRSP)**（SO2R，OTRSP 裝置）：Dispositivo（裝置，預設無）、Porta COM del dispositivo（裝置的 COM 連線埠）、Velocità（速率，9600）、Cuffie（耳機，預設只聽有焦點的電台）、Banda al dispositivo（波段發給裝置，關）以及 **Prova manuale…**（手動測試…）按鈕。詳見第 10 章«SO2R：OTRSP 裝置»。
+
+**Rotore**（旋轉器）：Tipo（型別）、Modello Hamlib rotore（旋轉器 Hamlib 型號）、Porta rotore（旋轉器連線埠）、Indirizzo UDP（UDP 位址，預設 127.0.0.1:12000）、Corsa massima（最大行程，度，360–450，預設 360：超過 360 即 overlap，見第 10 章）。
 
 ### Rete（網路）
 
 | 部分 | 選項 |
 |---|---|
 | Cluster / RBN / skimmer（叢集 / RBN / Skimmer） | Cluster（叢集：清單或自訂位址）、Indirizzo tuo n. 1 e n. 2（自訂位址 1 和 2）、Connetti all'avvio（啟動時連線） |
-| Altri programmi（其他程式） | Messaggi UDP come N1MM（與 N1MM 相同的 UDP 訊息）和 Destinazione（目標）；WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP 連線埠）、Indirizzo multicast（群播位址） |
+| Altri programmi（其他程式） | Messaggi UDP come N1MM（與 N1MM 相同的 UDP 訊息）、Destinazione（目標）和 RadioInfo subito oltre (Hz)（超過此值立即傳送 RadioInfo，Hz）；WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP 連線埠）、Indirizzo multicast（組播位址） |
 | Punteggio online（線上得分） | Questo contest（本競賽）、Tutti i contest（所有競賽）、Ogni (minuti)（間隔，分鐘）、contestonlinescore.com 及 Nominativo 和 Password COSB（COSB 呼號和密碼）、contestscope.com、contest.run 及 Utente 和 Password（使用者和密碼）、Altri server（其他伺服器）及 Utente 和 Password、Ultimo invio（上次傳送）和 Invia ora（立即傳送） |
 | Backup（備份） | Cartella di copia（備份資料夾） |
 | Club Log | Invia i QSO（傳送 QSO）、Anche nei contest（競賽中也傳送）、E-mail、Password、Nominativo del log（日誌呼號）、Chiave API（API 金鑰） |
 | QRZ.com | Cerca i nominativi（查詢呼號）、Utente（使用者）、Password、Invia i QSO al logbook（將 QSO 傳送到日誌簿）、Anche nei contest（競賽中也傳送）、Chiave API del logbook（日誌簿 API 金鑰） |
+| QLog | Invia i QSO a QLog（將 QSO 傳送到 QLog）、Metodo（方法：Database 或 UDP）、File qlog.db（qlog.db 檔案）和 Sfoglia（瀏覽）、Copia di sicurezza（安全副本）、Schemi più recenti（更新的結構版本）、Indirizzo UDP di QLog（QLog 的 UDP 位址）、Prova（測試） |
 | Multi-operatore（多人操作） | Collega più postazioni（連線多個工作站）、Questa postazione（本工作站）、Nome（名稱）、Indirizzo della principale（主工作站位址）、Porta TCP（TCP 連線埠）、Parola segreta（通關密語）、Regole di trasmissione（發射規則）、Trasmettitore（發射機） |
 
 含義見第 11、12 和 13 章。
@@ -1222,7 +1387,7 @@ Cabrillo 的特殊之處（依各競賽規則）：
 
 | 選單 | 選單項 |
 |---|---|
-| File（檔案） | 新增競賽、開啟日誌、開啟日誌資料夾；**Esporta**（匯出：Cabrillo、ADIF、EDI、CSV、QSL 標籤、摘要）；**Importa**（匯入：Cabrillo 或 ADIF 日誌、N1MM 定義、N1MM 巨集）；將整個日誌傳送到 Club Log；準備 EDI 日誌以便提交；規則檢查；結束（Alt+E） |
+| File（檔案） | 新增競賽、開啟日誌、開啟日誌資料夾；**Esporta**（匯出：Cabrillo、ADIF、EDI、CSV、QSL 標籤、摘要）；**Importa**（匯入：Cabrillo 或 ADIF 日誌、N1MM 定義、N1MM 巨集）；將整個日誌傳送到 Club Log；將整個日誌傳送到 QLog；準備 EDI 日誌以便提交；規則檢查；結束（Alt+E） |
 | Modifica（編輯） | 復原對日誌的最後一次修改（Ctrl+Maiusc+Z）；修改所選或最後一筆 QSO（Ctrl+Maiusc+S）；刪除所選 QSO（Canc）；目前 QSO 的備註（Alt+N） |
 | Visualizza（檢視） | 依波段和模式的乘數（Ctrl+M）；活動時間和休息（Ctrl+O）；速率走勢（Ctrl+R）；得分（Alt+S）；顯示/隱藏 band map（Ctrl+A）；全景顯示（SDRplay / IC-7610）；VHF 競賽中的地圖 是／否；日誌行數（全部、最近 5、10、15、20 行）；面板佈局；字型和大小；**Tema**（NBMODES 的六個主題以及 Arancione、Verde 和 Rosso） |
 | Impostazioni（設定） | 電台；本競賽的資料和類別；電台、電鍵器和音訊；網路；巨集和語音訊息（帶 `voce` 資料夾按鈕）；**Banche dati**（資料庫：下載 cty.dat 和 MASTER.SCP、開啟 `dati` 資料夾、IOTA 清單：下載頁面和資料夾、重新載入資料庫） |
@@ -1265,7 +1430,7 @@ Cabrillo 的特殊之處（依各競賽規則）：
 | Alt+Q | WAE 的 QTC 視窗：接收，或在歐洲以外發送一組 |
 | Shift+Alt+Q | 在 CW 或 RTTY 中詢問 «QTC?» |
 | Ctrl+K、Alt+K | CW 中為 CW 鍵盤；RTTY 中為自由文字框 |
-| Ctrl+Up / Ctrl+Down | 上一條 / 下一條非重複報告（切換到 S&P） |
+| Ctrl+Up / Ctrl+Down | 上一條 / 下一條非重複且未被篩選隱藏的報告（切換到 S&P；發射期間無效） |
 | PgUp / PgDn | CW 速度 ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | 旋轉器轉向對方電台 |
@@ -1364,11 +1529,14 @@ YA-CONTEST 是自由軟體：GNU General Public License v3.0 或更高版本（�
 | CAT 和旋轉器 | Hamlib（LGPL-2.1） |
 | 旋轉器和 CALL3 | 思路和驅動來自 IC8TEM 的 YA-ROT |
 | Icom 網路連線 | 移植自 wfview（GPL-3），wfview 又基於 kappanhang（HA2NON、ES1AKOS、W6EL） |
+| IP-TRX-CTRL 遠端電台站 | 協議、加密、配對、編解碼器和 Icom 頻譜示波器取自 IC8TEM 的 IP-TRX-CTRL（AGPL-3.0，作者以 GPL-3.0 在 YA-CONTEST 中重新使用） |
+| Opus | Concentus（BSD-3-Clause，Logan Stromberg），源自 Xiph.Org 等的 libopus |
 | Italab | 來自 IC8TEM 的 PC Controller 1K |
 | 音訊 | miniaudio |
 | SSB 降噪 | Jean-Marc Valin、Xiph.Org 和 Mozilla 的 RNNoise 0.1.1（BSD-3-Clause，檔案 `RNNOISE-BSD.txt`） |
 | 國家/實體 | AD1C 的 cty.dat（country-files.com） |
 | CQ 和 ITU 分區 | HB9HIL/hamradio-zones-geojson（MIT） |
+| 傳送到 QLog | 資料庫和 UDP 訊息格式取自 OK1MLG 的 QLog 程式碼（GPL-3） |
 | 介面 | Avalonia（MIT）；字型 Inter 和 Roboto Mono（SIL Open Font License） |
 | RTTY 思路 | MMTTY（AFC、ATC、瀑布圖），G3YYD 的 2Tone（升餘弦、單音靜音、Repeat Match） |
 | 語音訊息 | 與 WavPTT 相同 |

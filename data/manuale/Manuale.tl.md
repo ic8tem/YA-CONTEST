@@ -763,6 +763,7 @@ Lahat ay itinatakda sa **Impostazioni › Radio, keyer e audio…** (Mga setting
 | Icom in rete LAN | protocol ng RS-BA1, tulad ng wfview: ang YA-CONTEST ang gumagawa ng UDP login at nagsasalita ang Hamlib ng CI-V mula sa lokal na tulay |
 | Kenwood TS-890 / TS-990 in rete LAN | KNS: ang YA-CONTEST ang gumagawa ng login at nagsasalita ang Hamlib ng CAT mula sa lokal na tulay |
 | rigctld esterno | ang daemon ng Hamlib, sa isinulat na address (default 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) | ang radyo ng istasyon sa pamamagitan ng isang IP-TRX-CTRL server sa tabi ng radyo: CAT, PTT, CW at audio na naka-encrypt sa network (tingnan ang «Remote na istasyon gamit ang IP-TRX-CTRL») |
 
 Ang listahan ng mga radyo ay galing sa naka-load na Hamlib library (kung wala, mula sa `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache sa itaas, pagkatapos ang ibang tatak. Isulat ang mga unang titik para maghanap. Ang numero sa panaklong ay ang Hamlib model.
 
@@ -775,6 +776,58 @@ Kung hindi sumasagot ang radyo, kusang sumusubok muli ang programa. Ang nabasang
 Para sa Icom at Kenwood sa network, isulat ang IP address, port (0 = standard: Icom 50001, Kenwood 60000), user at password ng radyo. Gamit ang **Audio dalla rete** (Audio mula sa network), ang pagtanggap (CW, RTTY, waterfall) at ang pagpapadala ng AFSK, ng mga voice message at ng TUNE ay dumadaan sa LAN, walang sound card. Icom: audio stream ng radyo (port 50003). Kenwood: VoIP KNS (UDP port 60001; sa menu ng radyo, dapat nasa LAN ang pinagmumulan ng modulation).
 
 > ⚠ Pansin: Sinusubok pa ang audio sa network: ang mga format ay kinuha mula sa wfview at open890. Sa Kenwood, kung may ibang programa (ARCP-890) na nakakonekta sa radyo, tinatanggihan ng radyo ang koneksyon.
+
+**Gaya ng sa IP-TRX-CTRL.** Ang direktang koneksyon sa mga radyong nasa network ay gumagamit ng ilang solusyon mula sa IP-TRX-CTRL (ni IC8TEM):
+- Icom: sa kahilingan ng mga stream ay laging kasama ang buong identifier ng radyo (16 byte), gaya ng IP-TRX-CTRL at MSHV-IC8TEM: kailangan ito ng IC-7300MK2;
+- Icom: hindi kailanman hinihingi ang audio sa 24 kHz (tinatanggap ng mga radyo ang kombinasyong iyon pero hindi na nagpapadala ng audio): 16 o 48 kHz ang ginagamit;
+- Icom: ang **scope ng radyo** (CI-V command 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ay dumarating sa CI-V stream ng network at nagiging panadapter: sa **Impostazioni › Radio › Panadapter › Sorgente** (Mga setting › Radyo › Panadapter › Pinagmulan) piliin ang «Spettro della radio» (Spectrum ng radyo). Hindi umaabot sa Hamlib ang mga linya ng scope. Kung tumigil ang radyo sa pagpapadala ng mga ito (mga pagbabago sa setting ng scope), muling binubuksan ng programa ang mga ito pagkalipas ng 5 segundo. Wala pang scope sa network ang IC-905;
+- Kenwood TS-890S: ang audio papunta sa radyo ay nagsisimulang pinahina (0,09, sukat ng open890rc na kinuha ng IP-TRX-CTRL), dahil umaabot ang radyo sa full scale nang mas maaga kaysa sa buong PCM. Suriin ang ALC sa unang pagkakataon.
+
+### Remote na istasyon gamit ang IP-TRX-CTRL
+
+Gamit ang **IP-TRX-CTRL** (programa ni IC8TEM), ang isang PC sa tabi ng radyo ay nagsisilbing **server**: kinokontrol nito ang radyo (Hamlib, Icom o Kenwood sa network, TCI) at ipinapadala ang audio nito. Sa koneksyong **IP-TRX-CTRL (server remoto)** (remote na server), pinapalitan ng YA-CONTEST ang graphical client ng IP-TRX-CTRL: direkta nitong sinasalita ang protocol nito, kaya **hindi kailangan ng mga virtual na serial port** o mga programang nasa gitna. Ang logger ay nasa PC ng operator, ang radyo ay nasa bahay o sa club.
+
+**Ano ang dumaraan.**
+- **CAT**: frequency, mode, split (VFO B). Ang frequency ng remote na radyo ang normal na frequency ng programa: sinusundan ng band map, log, cluster at RadioInfo UDP papunta sa mga band decoder ang remote na radyo.
+- **PTT**: mula sa programa (mga macro, voice message, TUNE, manu-manong PTT); nire-renew ito ng YA-CONTEST bawat 250 ms at kusa itong tinatanggal ng server pagkalipas ng 1 segundo nang walang renewal (naputol ang koneksyon habang nagpapadala). Hindi mahalaga rito ang PTT method ng PC (DTR/RTS, VOX): laging dumaraan sa server ang PTT.
+- **CW**: ang mga macro at itinipang teksto ay ipinapadala bilang teksto, sa bilis ng YA-CONTEST. Ipinapadala ito ng server gamit ang method na pinili roon (keyer ng radyo sa CAT o keying sa DTR/RTS): hindi ito kailangang malaman ng YA-CONTEST. Sa bar sa ibaba (tooltip ng «Remoto…») at sa mga setting makikita kung paano gumagana ang server, halimbawa «PTT CAT · CW via CAT».
+- **Audio sa headphone**: dumarating ang reception nang naka-compress (Opus, 16 kbit/s, 8 kHz) at napupunta sa mga CW at RTTY decoder, sa waterfall at sa **headphone na nakakonekta sa PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC — Mga setting › Radyo › IP-TRX-CTRL › Headphone ng PC). Kapag naka-on ang noise reduction (Ctrl+Shift+N), dumaraan ito sa RNNoise sa SSB, AM at FM.
+- **Mikropono at mga mensahe**: sa SSB, AM at FM, habang naka-PTT, napupunta sa radyo ang mikropono ng PC; ang mga voice message (WAV), AFSK at TUNE ay dumaraan sa audio ng network at may prayoridad sa mikropono.
+- **Panadapter** (wideband stream, opsyonal): ang spectrum ng radyo, kung ibinibigay ito ng server (sa server: Impostazioni › Panadapter). Pinagmulan ng panadapter: «Spettro della radio» (Spectrum ng radyo).
+
+> ⚠ Mahalaga: Ang audio ng remote na radyo ay maririnig lamang sa headphone o speaker na **nakakonekta sa PC**. Malayo ang radyo: ang headphone jack at speaker nito ay nasa istasyon.
+
+**Walang QSY habang nagpapadala.** Habang nagpapadala (PTT ng programa o radyong nagpapadala ayon sa server), hindi nagbabago ang frequency, mode at split: sinasabi ito ng programa sa isang babala. Tinatanggihan din ito ng server (opsyong «walang pagbabago ng frequency habang nagpapadala» ng IP-TRX-CTRL).
+
+**Ihanda ang server (minsan lang).**
+1. Sa PC ng radyo, i-install ang IP-TRX-CTRL (bersyon 0.3.6 o mas bago; nasubok ang 0.5.4) at i-set ito bilang **server** na may radyo at audio.
+2. Sa **Impostazioni › PORTE APERTE SUL ROUTER** (Mga setting › Mga port na bukas sa router), pumili ng dalawang nakapirming port, **Controllo** (Kontrol, TCP) at **Audio** (TCP at UDP), at pindutin ang **Usa queste porte** (Gamitin ang mga port na ito). Kung walang nakapirming port, pipili ang server ng mga bago sa bawat pagsisimula at hindi ito malalaman ng YA-CONTEST.
+3. Mula sa labas ng bahay: i-forward ang dalawang port sa router ng istasyon papunta sa PC ng server (o gumamit ng VPN). Sa lokal na network, walang kailangan.
+
+**Ikonekta ang YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Mga setting › Radyo, keyer at audio › Koneksyon): «IP-TRX-CTRL (server remoto)».
+2. Tab na **IP-TRX-CTRL**: address ng server (IP, pangalan o VPN address), control port at audio port.
+3. **Abbinamento** (Pagpapares), minsan lang: sa server buksan ang «Abbina un nuovo client» (Ipares ang bagong client) at isulat sa YA-CONTEST ang **10-digit na numero** (balido nang 10 minuto), pagkatapos ay **Abbina** (Ipares). Bilang alternatibo, ang **nakapirming 12-digit na code** ng server, kung aktibo (ang mga client na naipares nang ganito ay karaniwang nagsisimula sa **pakikinig lamang**: pinapagana sila sa server). Ihambing ang ipinakitang fingerprint (hal. «BA7E 5C3B AB82 5F24») sa fingerprint ng server, pagkatapos ay **OK**.
+4. Piliin ang headphone at mikropono ng PC at ang **Flusso a banda larga** (Wideband stream).
+
+Ang awtomatikong paghahanap ng server sa mga MQTT broker, ang pag-ikot ng mga port at ang UPnP ng graphical client ng IP-TRX-CTRL ay wala sa YA-CONTEST: isinusulat nang mano-mano ang address at mga port.
+
+**Flusso a banda larga: Automatico / Sempre / Mai.** (Wideband stream: Awtomatiko / Palagi / Hindi kailanman) Laging dumaraan ang mga command at audio sa headphone; ang panadapter (at bahagyang mas magandang audio papunta sa radyo, Opus 24 sa halip na 16 kbit/s) ay kung kaya lang ng linya.
+- **Automatico** (Awtomatiko, inirerekomenda): bawat 2 segundo sinusukat ng programa ang delay (ping), jitter at pagkawala ng audio, at kung gaano karami sa inaasahang audio ang dumarating. Kung sa dalawang magkasunod na sukat ay lumampas ang pagkawala sa 3 %, ang jitter sa 40 ms, ang delay sa 400 ms, o mas mababa sa 85 % ng audio ang dumating, **sinususpinde** ang wideband: command at audio sa headphone na lang ang natitira. Bumabalik ito pagkalipas ng 10 segundo ng magandang linya (pagkawala sa ilalim ng 1 %, jitter sa ilalim ng 20 ms, delay sa ilalim ng 250 ms); bawat bagong pagsuspinde ay dinodoble ang paghihintay (hanggang 2 minuto), para hindi papalit-palit ang panadapter. Ito rin ang mga threshold ng IP-TRX-CTRL 0.6.0.
+- **Sempre** (Palagi): dumaraan ang panadapter kahit masama ang linya (maaaring kumuha ng bandwidth sa audio).
+- **Mai** (Hindi kailanman): command at audio sa headphone lamang (mabagal na mobile na linya, binabayaran ayon sa gamit).
+
+Sa **bar sa ibaba** lumalabas ang «Remoto: banda larga» (wideband) o «Remoto: solo comandi e audio» (command at audio lamang, naka-highlight), na may mga sukat sa tooltip; sa panadapter, habang hindi pa dumarating ang spectrum, ang dahilan («banda larga sospesa, collegamento instabile»: suspendido ang wideband, hindi matatag ang koneksyon).
+
+**Ibang client.** Ang IP-TRX-CTRL server ay nagpapahintulot na isang operator lang ang magpadala sa isang pagkakataon. Kung may tao na, tatanggap ang YA-CONTEST ng «server occupato» (abala ang server) at kusang susubok muli bawat 30 segundo, o papasok sa **pakikinig lamang** (audio at radyo, walang pagpapadala). Kung nagpapadala ang lokal na operator sa radyo, hinaharangan ng server ang remote na pagpapadala nang ilang minuto at sinasabi ito.
+
+**Seguridad.**
+- Lahat ng trapiko (command, audio, spectrum) ay naka-encrypt gamit ang **AES-256-GCM**; bawat session ay may bagong mga key (ECDH P-256 exchange na na-authenticate gamit ang key ng pagpapares: ang magnanakaw ng key ay hindi makaka-decrypt ng mga session na na-record dati).
+- Ang **key ng pagpapares** ay nasa mga setting ng YA-CONTEST (impostazioni.json) gaya ng mga password ng mga radyo at serbisyo: huwag ibigay ang file na iyon sa iba. Para bawiin ang access: sa server «togli l'accesso» (bawiin ang access) para sa client na iyon, sa YA-CONTEST «Dimentica» (Kalimutan).
+- Ang mga numero at key ay hindi kailanman napupunta sa mga log: sa `diagnosi/remoto.log` ay mga estado at sukat lamang ng linya.
+- Ang **nakapirming code** ng server ay maginhawa pero hindi kasing-ligtas ng pansamantalang numero: ibigay lang ito sa mga taong pinagkakatiwalaan. Sinususpinde ng server ang pagpapares pagkatapos ng sobrang daming maling code.
+- Ang mga port ng server na bukas sa internet ay tumatanggap lamang ng mga naipares na client; sa VPN, hindi kailangang buksan ang mga ito.
+- Ang CW at PTT ay laging pinagpapasyahan ng server: pinakamahabang oras ng pagpapadala, proteksyon sa SWR (naharang ang pagpapadala kapag mataas ang SWR, pag-unblock mula sa server), prayoridad ng lokal na operator.
 
 ### SDRplay sa pagtanggap ng CW at diversity
 
@@ -930,6 +983,62 @@ Ang mga banda ng contest ay **hindi kailanman humaharang** sa amplifier: sa laba
 
 > ⚠ Pansin: Kinokontrol lang ng programa ang mga transmission na dumaraan dito. Ang PTT na pedal, VOX o key na nakakonekta sa radyo, at ang mga amplifier na kusang sumusunod sa radyo (CAT, BCD, Flex), ay nakakalusot sa kontrol: ang kaya lang ng programa ay ilagay ang amp sa STBY. Para sa tiyak na pagharang kailangan ng hardware (halimbawa ang INHIBIT line ng KPA500 at KPA1500).
 
+#### ACOM 2000A: pag-init, mataas na boltahe at «non risponde» (hindi sumasagot)
+
+Sa pag-on, umiinit ang mga tubo ng 2000A nang **2 at kalahating minuto** (manwal ng ACOM, par. 4.1; mas maikli kung bubuksan mo ulit sa loob ng isang minuto mula sa pag-off). Sa panahong ito nananatili ang amplifier sa STBY at radyo lang ang nagpapadala.
+
+- Sa bar sa ibaba lumalabas ang **RISCALDAMENTO 2:13** (pag-init) na may countdown. Nagsisimula ang countdown sa mensaheng «accensione eseguita» (naka-on na) ng amplifier, o sa pulse ng pag-on na ipinadala ng programa.
+- **Nananatiling naka-lock ang OPER** hangga't hindi kinukumpirma ng amplifier ang mataas na boltahe: mensaheng «HV ON», paglipat sa OPERATE, o sukat ng mataas na boltahe na higit sa 1000 V. Kung umabot sa zero ang countdown nang walang kumpirmasyon, ipinapakita ng bar ang **RISCALDAMENTO: attesa alta tensione** (pag-init: naghihintay ng mataas na boltahe) at naka-lock pa rin ang OPER. Ipinapakita ng click sa OPER ang dahilan.
+- Kung kumonekta ang programa sa isang 2000A na naka-on na, dumarating ang mataas na boltahe sa loob ng ilang segundo mula sa mga sukat (pares na «pl» sa default na mga sukat). Hangga't hindi ito dumarating, ipinapakita ng bar ang **HV non confermata** (hindi kumpirmado ang HV).
+- Pagkatapos i-off (command o button ng remote) lumalabas ang **RAFFREDDAMENTO** (pagpapalamig) na may lumipas na minuto: umiikot ang mga fan hanggang kusang mamatay ang amplifier.
+
+**Amplificatore non risponde: è acceso?** (Hindi sumasagot ang amplifier: naka-on ba?) Kung walang ipinapadala ang amplifier (ACOM S o 2000A) nang 5 segundo, lumalabas ang babalang ito. Kung kaya itong i-on ng programa (mga linyang DTR/RTS, default ang dalawa), may button ang babala na **Accendi** (I-on): nagpapadala ito ng pulse sa mga linyang DTR/RTS ng port (3 segundo para sa 2000A, 1 para sa S). Walang command sa pag-on ang protocol ng 2000A: kailangan ang cable na nagdadala ng DTR/RTS sa input ng pag-on. Habang tahimik ang amplifier, ang **click sa estado** ng amplifier ay nag-o-on din nito sa halip na OPER/STBY. Pagkatapos ng iniutos na pag-off hindi lumalabas ang babala, pero nananatili ang click para mag-on.
+
+**Mga mensahe ng error ng 2000A.** Ipinapadala ng amplifier ang mga error bilang numero (Exx) at parameter. Hindi sinasabi ng protocol o ng opisyal na manwal kung aling teksto ang katumbas ng bawat numero, kaya ipinapakita ng bar ang «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Error Exx, parameter yy: nasa display ng remote ng ACOM ang mensahe). Nasa display ang totoong teksto. Sa ibaba, ang mga mensahe ng talahanayan 8-1 ng manwal ng ACOM 2000A (Hulyo 2020), isinalin, kasama ang inirerekomendang lunas. Ang mga babalang V1–V4 (alisin ang drive, sobrang taas na drive, nawalang data ng user, babala sa baterya) ay may sarili nang pangalan.
+
+| Mensahe sa display | Sa Tagalog | Ano ang gagawin |
+|---|---|---|
+| ADC - OVERFLOW | lampas sa scale ang A/D converter | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | sira ang antenna control unit | suriin ang cable sa pagitan ng INTERFACE socket at ng antenna unit |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | sarado (o bukas) ang antenna relay kung kailan hindi dapat | CTR |
+| ARC FAULT | arc (kislap) | subukan ulit; suriin ang cable, switch, antenna at ground (maluwag na contact, insulation) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | awtomatikong proteksyon: inalis ang drive | hindi inalis ang drive sa loob ng 10 s pagkatapos ng «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | sira ang band switch | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | sira o sobrang baba ng bias voltage | SP5; CTR |
+| CAT CONNECTION FAULT | sira ang koneksyong CAT | suriin ang CAT cable at ang mga CAT setting ng amplifier at radyo |
+| COVER INTERLOCK OPEN | bukas ang safety switch ng takip | suriin ang takip; SP5 |
+| DETECTED RF POWER AT WRONG TIME | may RF sa maling sandali | power na na-induce ng kalapit na transmitter? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | nasa labas ng saklaw ang frequency ng drive | suriin ang frequency ng radyo; SP5 |
+| DRIVE POWER TOO HIGH | sobrang taas ng drive | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | sobrang current ng screen grid / plate | RPA |
+| FREQUENCY VIOLATION | hindi pinapayagang frequency | kailangan ang pag-enable ng dealer para sa bandang iyon (lisensya) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | sobrang init ng hanging lumalabas sa harap / likod na tubo | malinis ang mga pasukan ng hangin (likod) at labasan (sa ibabaw ng mga tubo); RPA |
+| G1: EXCESSIVE GRID CURRENT | sobrang current ng control grid | RPA |
+| G2: CURRENT TOO HIGH | sobrang taas ng current ng screen grid | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | sira ang circuit ng screen grid | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | sobrang taas / baba ng boltahe ng screen grid | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | current / boltahe ng filament na lampas sa limitasyon | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | naka-on ang filament bago magsimula ang oras ng paghihintay | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | sobrang taas / baba ng mataas na boltahe | RETE |
+| HV TOO LOW AT POWER ON | sobrang baba ng mataas na boltahe sa pag-on | suriin ang koneksyon ng transformer (manwal ng ACOM, par. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | may current ng screen grid / control grid / plate kahit dapat ay zero | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | sarado ang input relay kahit dapat ay bukas | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | sira ang LOAD / TUNE capacitor | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | nawala ang naka-save na data: suriin ang baterya | manwal ng ACOM, par. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | mahina ang baterya, nanganganib ang data | manwal ng ACOM, par. 8.2 |
+| LOW AIRFLOW | kulang ang daloy ng hangin | malinis ang mga pasukan ng hangin; RPA |
+| LOW GAIN | mababang gain | RPA; suriin ang cable sa pagitan ng output ng radyo at input ng amplifier |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | conflict ng microprocessor / sira ang QSK | SP5 (para sa QSK, CTR din) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | sobrang taas / baba ng boltahe ng mga motor | RETE (kung sobrang baba: suriin din ang transformer) |
+| REFLECTED POWER TOO HIGH | sobrang taas ng reflected power | suriin ang cable, switch, antenna at ground; i-adjust ang antenna para sa pinakamababang SWR o gumamit ng tuner; subukan ang ibang antenna; RF na na-induce ng kalapit na transmitter? |
+| REMOVE AND REDUCE DRIVE POWER | alisin at bawasan ang drive | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF sa plate / sa grid kahit dapat ay zero | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | may screen voltage bago matapos ang paghihintay | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | panloob na supply na lampas sa limitasyon | RETE |
+
+Mga daglat: **SP5** = i-off ang amplifier nang 5 minuto at subukan ulit; **RPA** = bawasan ang drive ng radyo at gawin ang AUTO TUNE; **RETE** = suriin ang boltahe ng mains at kung tugma ito sa voltage selector; **CTR** = suriin ang control cable mula sa radyo papunta sa input na KEY-IN.
+
+
 ### Mga rotator
 
 | Uri | Koneksyon |
@@ -943,6 +1052,32 @@ Ang mga banda ng contest ay **hindi kailanman humaharang** sa amplifier: sa laba
 **Awtomatikong pag-ikot** (opsiyonal, kahon sa Impostazioni › Radio (Mga setting › Radyo), tab na Rotore (Rotator)): kapag kilala ang locator ng istasyon sa field ng call sign (tina-type, mula sa call history o mula sa KST chat), pagkalipas ng 1,2 segundo nang walang pagta-type, kusang iikot ang rotator patungo rito; hindi ito gumagalaw para sa pagkakaibang mas mababa sa 3°.
 
 Ang **Alt+L** ay umiikot ng rotator patungo sa istasyon sa field ng call sign (mula sa azimuth ng bansa o mula sa locator); **Alt+Shift+L** long path. Lumalabas ang azimuth sa kalagayan ng radyo at sa mapa ng mga locator.
+
+**Mga rotator na may overlap.** May mga rotator na umiikot nang higit sa isang buong ikot, hanggang 450° (hal. Yaesu G-450/G-800/G-1000 na may GS-232, maraming SPID). Sa **Impostazioni › Radio, linguetta Rotore** (Mga setting › Radyo, tab na Rotator), ang **Corsa massima (gradi)** (Pinakamalaking ikot, degree) ay mula 360 (default: walang overlap) hanggang 450. Lampas sa 360, kinukuha ng programa ang **pinakamaikling daan** mula sa kasalukuyang posisyon: kung nasa 400° ang antenna (ibig sabihin 40° sa overlap) at humingi ka ng 30°, pupunta ang rotator sa 390° sa halip na bumalik nang 370°; mula 350° papuntang 10° dumaraan ito sa hilaga at humihinto sa 370°. Ang destinasyong lalampas sa ikot kapag dinagdagan ng 360° ay mananatiling normal. Kung hindi sinasabi ng rotator ang posisyon nito, ang huling iniutos ang ginagamit. Para ito sa gs232, spid, easycomm at hamlib (para sa Hamlib, tiyaking tumatanggap ang modelo ng higit sa 359°); kusang hinahawakan ng PstRotator at YA-ROT ang overlap, ang prosistel at dcu1 ay nananatili sa pagitan ng 0 at 360°.
+
+### SO2R: OTRSP na device
+
+Kinokontrol ng YA-CONTEST ang mga SO2R switch gamit ang protocol na **OTRSP** (Open Two Radio Switching Protocol ni K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI at mga katulad. Itinatakda ito sa **Impostazioni › Radio, keyer e audio › SO2R** (Mga setting › Radyo, keyer at audio › SO2R).
+
+| Kahon | Default | Ginagawa |
+|---|---|---|
+| Dispositivo | wala | OTRSP |
+| Porta COM del dispositivo | | serial port (pati virtual) ng switch |
+| Velocità | 9600 | 9600 8N1 ayon sa protocol |
+| Cuffie | ang radyong may focus lamang | mono (RX1/RX2), stereo na nasa kaliwa ang radyo 1 (RX1S/RX2S), baligtad na stereo (RX1R/RX2R) |
+| Banda al dispositivo | naka-off | sa bawat pagpapalit ng banda nagpapadala ng BAND1 at AUX1 na may BCD code ng Yaesu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), para sa mga auxiliary output na ginagamit bilang band decoder |
+
+Ano ang ginagawa ng programa:
+
+- Sa pagsisimula hinihingi nito ang pangalan at firmware (**?NAME**, **?FW**) at ipinapakita sa bar; may mga device na hindi sumasagot, at ipinapadala pa rin ang mga command. Pagkatapos ay ipinapadala ang **TX1** at ang pagpili ng headphone para sa radyong may focus.
+- **Bago ang bawat pagpapadala** ng programa (CW, RTTY, boses, TUNE) inililipat nito ang transmit focus sa radyong nagpapadala (TX1/TX2) at naghihintay ng 20 ms para sa mga relay. **Hindi kailanman habang nagpapadala**: tinatanggihan ang command.
+- Sinusundan ng headphone ang radyong may focus, sa napiling paraan. Kung hindi kaya ng device ang stereo, o ang baligtad, ginagamit nito ang kaya nito (patakaran ng protocol).
+- Kung humiling ang device na putulin ang pagpapadala (event na **$AB**, halimbawa dahil nagpalit ka ng radyo mula sa panel nito habang naka-PTT), pinuputol ito ng programa.
+- Maaaring dumaan ang PTT at CW sa mga linyang RTS (PTT) at DTR (CW) ng parehong port: piliin ang port na iyon para sa PTT (rts) at sa CW (dtr) sa tab na **Trasmissione** (Pagpapadala).
+
+**Prova manuale** (Manu-manong pagsubok): ang button na **Prova manuale…** (Manu-manong pagsubok…) ay nagbubukas ng panel na may TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, ang output na AUX1 at ang mga query na «?» (ping), ?NAME, ?FW, ?TX at ?RX. Sa ilalim ay ang log ng dumaraan sa port. Ginagamit nito ang device na naka-on na, o binubuksan ang port na pinili sa window.
+
+> ⚠ Pansin: Sa ngayon **isang radyo lang** ang kinokontrol ng YA-CONTEST: laging nasa radyo 1 ang focus, at sinusubok lang ang radyo 2 mula sa manu-manong panel. Para sa kumpletong SO2R kulang pa ang ikalawang radyo (CAT), ang ikalawang entry line, ang mga key para magpalit ng focus at stereo (gaya ng Ctrl+Alt ng DXLog) at ang salitang CQ sa dalawang radyo. Sinubok ang protocol gamit ang simulated na device, hindi sa totoong switch.
 
 ## 11. Cluster at mga spot
 
@@ -973,7 +1108,19 @@ Ipinapakita ng panel na **Bandmap e cluster** ang mga spot ng kasalukuyang banda
 - sa mga IOTA contest, nasa tabi ng callsign ang nabasang reference; kung nakuha na ang multiplier sa mode ng spot pero kulang pa sa kabilang mode sa parehong banda, lumalabas ang **→SSB** (o **→CW**), at pagdating ng spot ay may maikling mensahe sa ibaba («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Umiiral ito para sa lahat ng contest na ang mga multiplier ay binibilang ayon sa mode;
 - hindi pumapasok ang mga spot ng mga bandang wala sa contest; hindi ipinapakita ang mga spot ng mga mode na wala sa contest (ang mode ay ang idineklara ng spot, kung wala ay hinuhulaan mula sa frequency);
 - **click** sa isang spot: QSY, call sign sa field at paglipat sa S&P, tulad ng N1MM;
-- **Ctrl+Up / Ctrl+Down**: naunang o susunod na spot sa banda, nilalaktawan ang mga dupe.
+- **Ctrl+Up / Ctrl+Down**: naunang o susunod na spot sa banda, nilalaktawan ang mga dupe at ang mga spot na itinago ng mga filter;
+- **habang nagpapadala** (CW, RTTY o voice message, CW keyboard, saradong PTT, o radyong nagsasabing nasa TX ito) ang click sa mga spot at sa ruler, Ctrl+Up/Down, ang click sa mga label at sa spectrum ng panadapter at ang mga QSY na hiniling ng VHF module ay **hindi naglilipat ng radyo**: lumalabas lang ang babalang «In trasmissione: QSY bloccato» (nagpapadala: naka-block ang QSY). Kaya ang isang pabayang click ay hindi nagpapalit ng frequency (at ng banda ng amplifier o ng band decoder) habang lumalabas ang RF.
+
+**Mga filter.** Ang button na **Filtri** (Mga filter) sa pamagat ng band map ay nagbubukas ng menu; nananatili ang mga pinili mula sa isang pagsisimula hanggang sa susunod at umiiral din sa mga label ng panadapter (at ng panadapter ng VHF module) at sa Ctrl+Up/Down:
+
+- **Nascondi i doppi** (Itago ang mga dupe);
+- **Nascondi i già collegati (banda e modo)** (Itago ang mga nakontak na, banda at mode): pati ang mga istasyong papayagan ng patakaran na kontakin ulit;
+- **Solo moltiplicatori** (Mga multiplier lamang);
+- **Punti minimi** (Pinakamababang puntos): ang mga spot lang na magkakahalaga ng kahit ganoong puntos (nawawala ang mga istasyong hindi makokontak);
+- ang mga **pinagmulan**: mga spot ng cluster, RBN at skimmer ng cluster, skimmer ng PC na ito, ON4KST chat (panadapter lamang);
+- **Mostra tutto** (Ipakita lahat) ay nag-aalis ng mga filter.
+
+Kapag may naka-on na filter, naka-bold ang button at sinasabi kung ilang spot ang itinatago nito, hal. «Filtri (12)». Nananatiling nakikita ang mga kulay-abong istasyong hindi makokontak hangga't hindi sila inaalis ng filter. Ang mga nakatagong spot ay **binibilang pa rin** bilang okupadong frequency sa mga bakanteng puwesto para sa CQ: ang nakatagong dupe ay hindi nagpapalabas ng bakanteng puwesto kung saan may tao sa ere.
 
 Kapag walang cluster, sinasabi ng panel ang «Cluster non collegato: Impostazioni › Rete.» (Hindi nakakonekta ang cluster: Mga setting › Network).
 
@@ -1013,13 +1160,17 @@ Bago ang bawat pagpapadala (macro, boses, TUNE, CW keyboard), humihingi ng pahin
 
 > ⚠ Pansin: Ang mga patakaran ng ARRL DX, WAE, All Asian at WW Digi ay may marka sa code na dapat pang suriin laban sa kasalukuyang regulasyon.
 
-## 13. Network: Club Log, QRZ, online na iskor, WSJT-X
+## 13. Network: Club Log, QRZ, QLog, online na iskor, WSJT-X
 
 Lahat ay nasa **Impostazioni › Rete…** (Mga setting › Network…); sa OK, muling nagsisimula ang mga koneksyon.
 
 ### Ibang mga programa (UDP)
 
-**Messaggi UDP come N1MM** (Mga UDP message gaya ng N1MM) (papunta sa 127.0.0.1:12060): RadioInfo bawat segundo at mga spot, para sa mga programang gaya ng HamContestMap, rotator at estadistika. Ang mga QSO ay ipinapadala sa mga daanan ng pagpapadala.
+**Messaggi UDP come N1MM** (Mga UDP message gaya ng N1MM) (papunta sa 127.0.0.1:12060): RadioInfo at mga spot, para sa mga programang gaya ng HamContestMap, rotator, estadistika at **band decoder sa network**. Ang mga QSO ay ipinapadala sa mga daanan ng pagpapadala. Pinaghihiwalay ng espasyo ang maraming destinasyon, hal. `127.0.0.1:12060 192.168.1.255:12060` (ang ikalawa ay ang broadcast ng network sa bahay).
+
+Ang **RadioInfo** ay ipinapadala **agad** sa bawat pagpapalit ng banda, mode, pagpapadala (simula at katapusan ng TX), split o TX frequency, Run/S&P, at kapag gumalaw ang frequency nang higit sa threshold na **RadioInfo subito oltre (Hz)** (RadioInfo agad kapag lumampas sa, Hz) (default 1000 Hz; nagsasama-sama ang maliliit na galaw). Ang madalas na pagbabago, gaya ng mabilis na pag-ikot ng VFO, ay pinagsasama: hanggang 5 packet bawat segundo, at laging ipinapadala ang huling estado. Kung walang pagbabago, ipinapadala pa rin ito bawat 10 segundo, gaya ng N1MM. Ang packet ay may mga field ng dokumentasyon ng N1MM: `Freq` at `TXFreq` sa **sampu-sampung Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` at `FocusRadioNr` (sa ngayon 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (ang operator na naka-duty), `FunctionKeyCaption` (ang huling F key na ginamit), `RadioName` at `IsConnected` (ang radyong nakakonekta sa CAT).
+
+**Mga band decoder sa network.** Ang mga band decoder na nagbabasa ng RadioInfo ng N1MM, gaya ng **StationLink 8** at **GhostBD** ng HRS (Ham Radio Server), ay nagpapalit ng antenna at filter batay sa `Freq` at `RadioNr`: idagdag sa destinasyon ang address ng band decoder (o ang broadcast ng network) kasama ang port na pinakikinggan nito, karaniwang 12060. Sa StationLink ang scale ay «Hz per unit = 10». Sa agarang pagpapadala, nagpapalit ang band decoder ilang saglit pagkatapos ng pagpapalit ng banda, hindi hanggang 10 segundo pagkalipas.
 
 **Vie d'invio dei QSO** (Mga daanan ng pagpapadala ng QSO): bawat naitalang QSO ay ipinapadala sa lahat ng nakabukas na daanan, kahit ilan, bawat isa may sariling format, address at port (ilang destinasyon na pinaghihiwalay ng «;»):
 
@@ -1085,6 +1236,17 @@ Ang **File › Invia tutto il log a Club Log** (File › Ipadala ang buong log s
 **Cerca i nominativi su QRZ** (Hanapin ang mga call sign sa QRZ): pagkatapos ng maikling hinto sa pag-type, lumalabas sa ilalim ng field ang pangalan, lungsod, locator, QSL manager at LoTW. Kumpletong datos gamit ang XML subscription ng QRZ; kung wala, bahagi lamang. **Invia i QSO al logbook QRZ** (Ipadala ang mga QSO sa QRZ logbook; DXpedition, o pati sa mga contest) gamit ang **Chiave API del logbook** (API key ng logbook), na kinokopya mula sa mga setting ng logbook sa qrz.com.
 
 > ℹ Paalala: Sa mga contest na nagbabawal ng mga database ng call sign (WRTC), ginagamit lamang ng check partial ang mga call sign na nakontak na, at naka-off ang N+1 at QRZ.
+
+### QLog
+
+Ang [QLog](https://github.com/foldynl/QLog) ay ang station logbook ni OK1MLG. Sa **Invia i QSO a QLog** (Ipadala ang mga QSO sa QLog) (Impostazioni › Rete › QLog — Mga setting › Network › QLog), bawat QSO na nai-log ay napupunta rin sa log ng QLog, sa lahat ng contest (hindi ang mga dupe). Ang **File › Invia tutto il log a QLog** (File › Ipadala ang buong log sa QLog) ay nagpapadala ng buong log at nilalaktawan ang mga QSO na nasa QLog na (parehong call sign, banda, mode at minuto): maaari itong ulitin nang hindi gumagawa ng doble. May dalawang **paraan**:
+
+- **Database (qlog.db)** (Database): direktang sumusulat ang YA-CONTEST sa file ng QLog. Walang laman na **File qlog.db** (File na qlog.db) = ang default: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Mag-browse…) para sa ibang file. Bago sumulat, sinusuri ng YA-CONTEST ang bersyon ng schema ng log (nasubok hanggang 45) at ang mga kailangang column: kung hindi nito makilala, hindi ito susulat at sasabihin ito. Kapag naka-on ang **Copia di sicurezza** (Backup na kopya), bago ang unang pagsulat ng bawat session kinokopya nito ang qlog.db sa tabi ng orihinal (`qlog.db.yacontest-data-ora.bak`, itinatago ang huling 5). Ang **Prova** (Subukan) ay nagbubukas ng file nang read-only at ipinapakita ang schema nito.
+- **UDP (WSJT-X Logged ADIF)**: ipinapadala ng YA-CONTEST ang bawat QSO gaya ng pagpapadala ng WSJT-X sa **Indirizzo UDP di QLog** (UDP address ng QLog) (default 127.0.0.1:2237; sa QLog: Mga setting › WSJT-X). Ito ang pinakaligtas na paraan habang bukas ang QLog: ang QLog mismo ang nagla-log ng QSO, gamit ang sarili nitong station profile. Kung tumatanggap din ang YA-CONTEST mula sa WSJT-X sa 2237, palitan ang isa sa dalawang port.
+
+Ano ang dumaraan: call sign, petsa at oras, frequency, banda, mode at submode, mga report, ipinadala at natanggap na exchange (STX/SRX at STX_STRING/SRX_STRING), locator at distansya kung mayroon, CONTEST_ID (Cabrillo na pangalan ng contest), operator, call sign at locator ng istasyon, bansang DXCC, kontinente, mga CQ at ITU zone (mula sa cty.dat), power, komento. Ang mga ADIF field na walang column sa QLog (gaya ng buong exchange ng YA-CONTEST) ay napupunta sa field na «fields» ng QLog at lumalabas ulit sa mga ADIF export nito.
+
+> ⚠ Pansin: Sa paraang Database at bukas ang QLog, nasa file agad ang mga QSO, pero hindi kusang nag-a-update ang talahanayan ng log ng QLog: binabasa ulit ng QLog ang talahanayan kapag nagpalit ka ng filter o naghanap, kapag nag-log ka ng QSO sa QLog o sa pag-restart. Mga bagong row lang ang isinusulat ng YA-CONTEST at hindi kailanman ginagalaw ang mga row ng QLog: **ang mga pagwawasto at pagbura na ginawa sa YA-CONTEST ay hindi umaabot sa QLog** (sa alinmang paraan); kailangang ulitin ang mga ito sa QLog.
 
 ## 14. Mga export at pagpapadala ng log
 
@@ -1198,18 +1360,21 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 
 **Amplificatore** (Amplifier): Modello, Porta COM dell'ampli, Velocità (0 = standard ng model), Indirizzo IP (amplifier sa network; walang laman = COM port), Porta di rete (0 = standard), Banda automatica (naka-on bilang default).
 
-**Rotore** (Rotator): Tipo, Modello Hamlib rotore, Porta rotore, Indirizzo UDP (default 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, OTRSP na device): Dispositivo (default wala), Porta COM del dispositivo, Velocità (9600), Cuffie (default ang radyong may focus lamang), Banda al dispositivo (naka-off) at ang button na **Prova manuale…** (Manu-manong pagsubok…). Mga detalye sa kabanata 10, «SO2R: OTRSP na device».
+
+**Rotore** (Rotator): Tipo, Modello Hamlib rotore, Porta rotore, Indirizzo UDP (default 127.0.0.1:12000), Corsa massima (degree, 360–450, default 360: lampas sa 360 ang overlap, kabanata 10).
 
 ### Rete (Network)
 
 | Seksyon | Mga kahon |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (mula sa listahan o iyong address), Indirizzo tuo n. 1 at n. 2, Connetti all'avvio |
-| Altri programmi | Messaggi UDP come N1MM at Destinazione; WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
+| Altri programmi | Messaggi UDP come N1MM, Destinazione at RadioInfo subito oltre (Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
 | Punteggio online | Questo contest, Tutti i contest, Ogni (minuti), contestonlinescore.com con Nominativo e Password COSB, contestscope.com, contest.run con Utente e Password, Altri server con Utente e Password, Ultimo invio e Invia ora |
 | Backup | Cartella di copia |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
 | QRZ.com | Cerca i nominativi, Utente, Password, Invia i QSO al logbook, Anche nei contest, Chiave API del logbook |
+| QLog | Invia i QSO a QLog, Metodo (Database o UDP), File qlog.db at Sfoglia, Copia di sicurezza, Schemi più recenti, Indirizzo UDP di QLog, Prova |
 | Multi-operatore | Collega più postazioni, Questa postazione, Nome, Indirizzo della principale, Porta TCP, Parola segreta, Regole di trasmissione, Trasmettitore |
 
 Ang kahulugan ay nasa mga kabanata 11, 12 at 13.
@@ -1222,7 +1387,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 
 | Menu | Mga item |
 |---|---|
-| File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E) |
+| File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ipadala ang buong log sa QLog; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E) |
 | Modifica | Bawiin ang huling pagbabago sa log (Ctrl+Maiusc+Z); Baguhin ang napiling QSO o ang huli (Ctrl+Maiusc+S); Burahin ang napiling QSO (Canc); Tala para sa kasalukuyang QSO (Alt+N) |
 | Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso) |
 | Impostazioni | Istasyon; Datos at kategorya ng contest na ito; Radyo, keyer at audio; Network; Mga macro at voice message (may button para sa folder na `voce`); **Banche dati** (Mga database: i-download ang cty.dat at MASTER.SCP, buksan ang folder na `dati`, listahan ng IOTA: pahina ng mga download at folder, i-reload ang mga database) |
@@ -1265,7 +1430,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Alt+Q | QTC window ng WAE: pagtanggap, o pagpapadala ng serye mula sa labas ng Europe |
 | Shift+Alt+Q | humihingi ng «QTC?» sa CW o RTTY |
 | Ctrl+K, Alt+K | sa CW ang CW keyboard; sa RTTY ang kahon ng malayang teksto |
-| Ctrl+Up / Ctrl+Down | naunang / susunod na hindi dupe na spot (lumilipat sa S&P) |
+| Ctrl+Up / Ctrl+Down | naunang / susunod na spot na hindi dupe at hindi itinago ng mga filter (lumilipat sa S&P; hindi habang nagpapadala) |
 | PgUp / PgDn | bilis ng CW ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotator patungo sa istasyon |
@@ -1364,11 +1529,14 @@ Ang YA-CONTEST ay malayang software: GNU General Public License v3.0 o mas bagon
 | CAT at mga rotator | Hamlib (LGPL-2.1) |
 | Mga rotator at CALL3 | mga ideya at driver mula sa YA-ROT ni IC8TEM |
 | Icom sa network | inilipat mula sa wfview (GPL-3), na batay naman sa kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Remote na istasyon gamit ang IP-TRX-CTRL | protocol, encryption, pagpapares, codec at scope ng Icom na kinuha mula sa IP-TRX-CTRL ni IC8TEM (AGPL-3.0, muling ginamit ng may-akda sa YA-CONTEST sa ilalim ng GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), mula sa libopus ng Xiph.Org at iba pa |
 | Italab | mula sa PC Controller 1K ni IC8TEM |
 | Audio | miniaudio |
 | Pagbabawas ng ingay sa SSB | RNNoise 0.1.1 ni Jean-Marc Valin, Xiph.Org at Mozilla (BSD-3-Clause, file na `RNNOISE-BSD.txt`) |
 | Mga bansa | cty.dat ni AD1C (country-files.com) |
 | Mga CQ at ITU zone | HB9HIL/hamradio-zones-geojson (MIT) |
+| Pagpapadala sa QLog | format ng database at ng mga UDP message na hinango mula sa code ng QLog ni OK1MLG (GPL-3) |
 | Interface | Avalonia (MIT); mga font na Inter at Roboto Mono (SIL Open Font License) |
 | Mga ideya para sa RTTY | MMTTY (AFC, ATC, waterfall), 2Tone ni G3YYD (raised cosine, mute ng isang tono, Repeat Match) |
 | Mga voice message | tulad ng WavPTT |

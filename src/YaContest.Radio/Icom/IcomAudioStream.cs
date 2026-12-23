@@ -48,8 +48,10 @@ internal sealed class IcomAudioStream : IcomUdpStream
     /// </summary>
     public static int ChooseRate(ushort mask, int wanted)
     {
-        if (wanted <= 0) wanted = 16000;
-        var offered = RateBits.Where(r => (mask & r.Bit) != 0).Select(r => r.Rate).ToList();
+        if (wanted <= 0 || wanted == 24000) wanted = 16000;
+        // niente 24 kHz: con LPCM 16 bit mono fa esattamente 48000 byte/s, combinazione che le radio accettano senza poi
+        // mandare audio (Hamlib, rigs/icom/ICOM.md; IP-TRX-CTRL di IC8TEM, IcomRadioProfiles.RateFromBitmap)
+        var offered = RateBits.Where(r => (mask & r.Bit) != 0 && r.Rate != 24000).Select(r => r.Rate).ToList();
         if (offered.Count == 0 || offered.Contains(wanted)) return wanted;
         return offered.OrderBy(r => Math.Abs(r - wanted)).ThenByDescending(r => r).First();
     }

@@ -73,6 +73,8 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     /// <summary>Riduzione del rumore RNNoise: % di CPU nella barra in basso (vuota se spenta).</summary>
     readonly TextBlock _nrStatus = Ui.Text("", 12, false, "YaBarMuted", true);
+    /// <summary>Radio remota (IP-TRX-CTRL): «Remoto: banda larga» / «Remoto: solo comandi e audio» (vuota senza).</summary>
+    readonly TextBlock _remoteStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     readonly TextBlock _scoreStatus = Ui.Text("", 26, true, "YaMult", true);
     /// <summary>ODX nella striscia della radio, accanto allo stato della radio.</summary>
     readonly TextBlock _odx = Ui.Text("", 20, true, "YaMult", true);
@@ -243,6 +245,7 @@ public sealed partial class MainWindow : Window
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
         stL.Children.Add(_ampStatus);
         stL.Children.Add(_nrStatus);
+        stL.Children.Add(_remoteStatus);
         _nrStatus.PointerPressed += (_, _) => ToggleDenoise();
         // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
         _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
@@ -873,6 +876,14 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Riduzione del rumore nella barra in basso: «NR 1,2 %» (CPU di RNNoise); "" = spenta.</summary>
+    /// <summary>Stato del collegamento remoto IP-TRX-CTRL nella barra in basso (warn = banda larga sospesa o non collegato).</summary>
+    public void SetRemoteStatus(string text, string? tip, bool warn)
+    {
+        _remoteStatus.Text = text;
+        _remoteStatus.Res(TextBlock.ForegroundProperty, warn ? "YaBarAccent" : "YaBarMuted");
+        ToolTip.SetTip(_remoteStatus, string.IsNullOrEmpty(text) ? null : tip);
+    }
+
     public void SetDenoiseStatus(string text, string? tip)
     {
         _nrStatus.Text = text;

@@ -42,6 +42,17 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string RigLanPassword { get; set; } = "";
     public bool RigLanAdmin { get; set; } = true;
     public bool RigLanAudio { get; set; }                // radio in rete: audio dalla rete (decodificatori e AFSK) invece della scheda audio
+    // IP-TRX-CTRL (server remoto accanto alla radio, di IC8TEM): YA-CONTEST fa da client
+    public string RemoteHost { get; set; } = "";         // indirizzo del server (IP, nome o indirizzo VPN)
+    public int RemoteControlPort { get; set; }           // porte fisse impostate sul server (Impostazioni › Porte aperte sul router)
+    public int RemoteAudioPort { get; set; }
+    public string RemoteKey { get; set; } = "";          // chiave dell'abbinamento (segreta, Base64): come una password
+    public string RemoteFingerprint { get; set; } = "";  // impronta dell'abbinamento (si può mostrare)
+    public string RemoteWideband { get; set; } = "auto"; // flusso a banda larga (panadapter): auto | always | never
+    public string RemoteAudioOut { get; set; } = "";     // cuffie del PC per l'audio del server ("" = predefinita)
+    public string RemoteMicIn { get; set; } = "";        // microfono del PC verso la radio ("" = predefinito)
+    public bool RemoteMicOn { get; set; } = true;        // microfono del PC in SSB/AM/FM durante il PTT
+    public int RemoteAudioBufferMs { get; set; } = 150;  // riserva dell'audio in cuffia (la rete arriva a raffiche)
     // Amplificatore: italab | acom | acom2000a | spe | kpa500 | kpa1500 | pgxl | none
     public string AmpType { get; set; } = "none";
     public string AmpPort { get; set; } = "";
@@ -137,7 +148,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double SdrXvtrLoMHz { get; set; } = 116;
     public bool SdrXvtrInverted { get; set; }
     // ---- Panadapter (spettro e cascata): sorgente I/Q, velocità, media, colori, spot ed elenco laterale ----
-    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610";
+    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610", PanSourceRig = "rig";
     /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay oppure l'uscita I/Q USB 3 dell'IC-7610.</summary>
     public string PanSource { get; set; } = PanSourceSdrplay;
     /// <summary>Panadapter nel modulo VHF: quando YA-CONTEST-VHF apre il suo panadapter, qui l'SDR si chiude e passa a lui.</summary>

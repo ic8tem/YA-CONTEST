@@ -261,12 +261,10 @@ internal sealed class IcomControlStream : IcomUdpStream
         Phase = $"{radio.Name}: richiesta del flusso CI-V";
         var (civLocal, audioLocal) = _localPorts();
         var p = IcomPkt.NewAuth(IcomPkt.ConnInfoSize, MyId, RemoteId, 0x01, IcomPkt.TokenStream, _authSeq++, _tokRequest, _token);
-        if (radio.UsesMac)
-        {
-            IcomPkt.W16(p, 0x27, 0x8010);
-            Buffer.BlockCopy(radio.GuidBlock, 10, p, 0x2a, 6);
-        }
-        else Buffer.BlockCopy(radio.GuidBlock, 0, p, 0x20, 16);
+        // identificativo della radio: sempre tutti i 16 byte annunciati (come IP-TRX-CTRL 0.5.x di IC8TEM, MSHV-IC8TEM e lo
+        // splitter dell'IC-7300MK2). Per le radio con 0x8010 i 16 byte contengono già 0x8010 e il MAC nei posti di wfview;
+        // la sola variante di wfview (0x8010 a 0x27 e MAC a 0x2a, il resto a zero) con l'IC-7300MK2 non funziona.
+        Buffer.BlockCopy(radio.GuidBlock, 0, p, 0x20, 16);
         IcomPkt.PutStr(p, 0x40, 32, radio.Name);
         var u = IcomPkt.Passcode(_s.User ?? ""); Buffer.BlockCopy(u, 0, p, 0x60, u.Length);
         int rxRate = 8000, txRate = 0, txBuffer = 150;

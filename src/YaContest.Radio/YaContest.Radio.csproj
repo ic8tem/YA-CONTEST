@@ -4,7 +4,7 @@
     <RootNamespace>YaContest.Radio</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
-  <ItemGroup><PackageReference Include="System.IO.Ports" Version="8.0.0" /><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
+  <ItemGroup><PackageReference Include="System.IO.Ports" Version="8.0.0" /><PackageReference Include="Concentus" Version="2.2.2" /><ProjectReference Include="../YaContest.Core/YaContest.Core.csproj" /></ItemGroup>
 
   <!-- Riduzione del rumore in SSB (RNNoise, native/rnnoise, compilata da native/rnnoise/build.sh o dalla CI):
        out/<rid>/{yadenoise.dll|libyadenoise.so|libyadenoise.dylib}. Come la libreria RTTY: senza RID tutte

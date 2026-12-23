@@ -763,6 +763,7 @@ Tutto si imposta in **Impostazioni › Radio, keyer e audio…**; con OK il coll
 | Icom in rete LAN | protocollo di RS-BA1, come wfview: YA-CONTEST fa il login UDP e Hamlib parla CI-V dal ponte locale |
 | Kenwood TS-890 / TS-990 in rete LAN | KNS: YA-CONTEST fa il login e Hamlib parla CAT dal ponte locale |
 | rigctld esterno | il demone di Hamlib, all'indirizzo scritto (di serie 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) | la radio della stazione attraverso un server IP-TRX-CTRL accanto alla radio: CAT, PTT, CW e audio cifrati in rete (vedi «Stazione remota con IP-TRX-CTRL») |
 
 L'elenco delle radio viene dalla libreria Hamlib caricata (altrimenti da `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache in cima, poi le altre marche. Scrivi le prime lettere per cercare. Il numero tra parentesi è il modello Hamlib.
 
@@ -775,6 +776,58 @@ Se la radio non risponde il programma ritenta da solo. La frequenza letta va nel
 Per Icom e Kenwood in rete scrivi indirizzo IP, porta (0 = standard: Icom 50001, Kenwood 60000), utente e password della radio. Con **Audio dalla rete** la ricezione (CW, RTTY, cascata) e la trasmissione AFSK, dei messaggi vocali e del TUNE passano via LAN, senza scheda audio. Icom: flusso audio della radio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; nel menu della radio la sorgente di modulazione va su LAN).
 
 > ATTENZIONE: L'audio in rete è da provare: i formati sono presi da wfview e open890. Con il Kenwood, se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.
+
+**Come in IP-TRX-CTRL.** Il collegamento diretto alle radio in rete usa alcune soluzioni di IP-TRX-CTRL (di IC8TEM):
+- Icom: nella richiesta dei flussi va sempre l'identificativo completo della radio (16 byte), come IP-TRX-CTRL e MSHV-IC8TEM: serve all'IC-7300MK2;
+- Icom: l'audio non viene mai chiesto a 24 kHz (le radio accettano quella combinazione ma poi non mandano audio): si usa 16 o 48 kHz;
+- Icom: lo **scopio della radio** (comando CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) arriva sul flusso CI-V di rete e diventa il panadapter: in **Impostazioni › Radio › Panadapter › Sorgente** scegli «Spettro della radio». Le righe dello scopio non arrivano a Hamlib. Se la radio smette di mandarle (cambi nelle impostazioni dello scopio) il programma le riaccende dopo 5 secondi. L'IC-905 per ora non ha lo scopio in rete;
+- Kenwood TS-890S: l'audio verso la radio parte attenuato (0,09, misura di open890rc ripresa da IP-TRX-CTRL), perché la radio arriva al fondo scala molto prima del PCM pieno. Controlla l'ALC la prima volta.
+
+### Stazione remota con IP-TRX-CTRL
+
+Con **IP-TRX-CTRL** (programma di IC8TEM) un PC accanto alla radio fa da **server**: comanda la radio (Hamlib, Icom o Kenwood in rete, TCI) e ne manda l'audio. Con il collegamento **IP-TRX-CTRL (server remoto)** YA-CONTEST prende il posto del client grafico di IP-TRX-CTRL: parla direttamente il suo protocollo, quindi **non servono porte seriali virtuali** né programmi in mezzo. Il logger è sul PC dell'operatore, la radio a casa o al club.
+
+**Cosa passa.**
+- **CAT**: frequenza, modo, split (VFO B). La frequenza della radio remota è la frequenza normale del programma: band map, log, cluster, RadioInfo UDP verso i band decoder seguono la radio remota.
+- **PTT**: dal programma (macro, messaggi vocali, TUNE, PTT a mano); YA-CONTEST lo rinnova ogni 250 ms e il server lo toglie da solo dopo 1 secondo senza rinnovo (collegamento caduto in trasmissione). Il metodo PTT del PC (DTR/RTS, VOX) qui non conta: il PTT passa sempre dal server.
+- **CW**: macro e testo digitato partono come testo, con la velocità di YA-CONTEST. Il server lo trasmette con il metodo scelto lì (keyer della radio via CAT oppure tasto su DTR/RTS): YA-CONTEST non lo deve sapere. Nella barra in basso (suggerimento di «Remoto…») e nelle impostazioni si legge come lavora il server, per esempio «PTT CAT · CW via CAT».
+- **Audio in cuffia**: la ricezione arriva compressa (Opus, 16 kbit/s, 8 kHz) e va ai decodificatori CW e RTTY, alla cascata e alle **cuffie collegate al PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC). Con la riduzione del rumore accesa (Ctrl+Maiusc+N) passa per RNNoise in SSB, AM e FM.
+- **Microfono e messaggi**: in SSB, AM e FM, durante il PTT, il microfono del PC va alla radio; i messaggi vocali (WAV), l'AFSK e il TUNE passano dall'audio di rete e hanno la precedenza sul microfono.
+- **Panadapter** (flusso a banda larga, facoltativo): lo spettro della radio, se il server lo fornisce (sul server: Impostazioni › Panadapter). Sorgente del panadapter: «Spettro della radio».
+
+> IMPORTANTE: L'audio della radio remota si ascolta solo dalle cuffie o dagli altoparlanti **collegati al PC**. La radio è lontana: la sua presa cuffie e il suo altoparlante sono alla stazione.
+
+**Niente QSY in trasmissione.** Mentre si trasmette (PTT del programma o radio in trasmissione secondo il server) frequenza, modo e split non si cambiano: il programma lo dice con un avviso. Anche il server lo rifiuta (opzione «niente cambi di frequenza in trasmissione» di IP-TRX-CTRL).
+
+**Preparare il server (una volta).**
+1. Sul PC della radio installa IP-TRX-CTRL (versione 0.3.6 o successiva; provata la 0.5.4) e impostalo come **server** con radio e audio.
+2. In **Impostazioni › PORTE APERTE SUL ROUTER** scegli due porte fisse, **Controllo** (TCP) e **Audio** (TCP e UDP), e premi **Usa queste porte**. Senza porte fisse il server ne sceglie di nuove a ogni avvio e YA-CONTEST non le saprebbe.
+3. Da fuori casa: inoltra le due porte sul router della stazione verso il PC del server (o usa una VPN). In rete locale non serve nulla.
+
+**Collegare YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento**: «IP-TRX-CTRL (server remoto)».
+2. Linguetta **IP-TRX-CTRL**: indirizzo del server (IP, nome o indirizzo VPN), porta di controllo e porta audio.
+3. **Abbinamento**, una volta sola: sul server apri «Abbina un nuovo client» e scrivi in YA-CONTEST il **numero di 10 cifre** (vale 10 minuti), poi **Abbina**. In alternativa il **codice fisso di 12 cifre** del server, se è attivo (i client abbinati così di solito partono in **solo ascolto**: si abilitano sul server). Confronta l'impronta mostrata (es. «BA7E 5C3B AB82 5F24») con quella del server, poi **OK**.
+4. Scegli le cuffie e il microfono del PC e il **Flusso a banda larga**.
+
+Il ritrovo automatico del server sui broker MQTT, il ciclo delle porte e l'UPnP del client grafico di IP-TRX-CTRL in YA-CONTEST non ci sono: indirizzo e porte si scrivono a mano.
+
+**Flusso a banda larga: Automatico / Sempre / Mai.** Comandi e audio in cuffia passano sempre; il panadapter (e un audio verso la radio un po' migliore, Opus 24 invece di 16 kbit/s) solo se la linea regge.
+- **Automatico** (consigliato): ogni 2 secondi il programma misura ritardo (ping), jitter e perdita dell'audio e quanta parte dell'audio atteso arriva. Se per due misure di fila la perdita supera il 3 %, il jitter i 40 ms, il ritardo i 400 ms o arriva meno dell'85 % dell'audio, la banda larga si **sospende**: restano solo comandi e audio in cuffia. Torna dopo 10 secondi di linea buona (perdita sotto l'1 %, jitter sotto 20 ms, ritardo sotto 250 ms); ogni nuova sospensione raddoppia l'attesa (fino a 2 minuti), così il panadapter non va e viene. Sono le stesse soglie di IP-TRX-CTRL 0.6.0.
+- **Sempre**: il panadapter passa anche con linea cattiva (può togliere banda all'audio).
+- **Mai**: solo comandi e audio in cuffia (linee mobili lente, a consumo).
+
+Nella **barra in basso** compare «Remoto: banda larga» oppure «Remoto: solo comandi e audio» (evidenziato), con le misure nel suggerimento; nel panadapter, finché non arriva lo spettro, il motivo («banda larga sospesa, collegamento instabile»).
+
+**Altri client.** Un server IP-TRX-CTRL lascia trasmettere un operatore per volta. Se c'è già qualcuno, YA-CONTEST riceve «server occupato» e riprova da solo ogni 30 secondi, oppure entra in **solo ascolto** (audio e radio, niente trasmissione). Se alla radio trasmette l'operatore locale, il server blocca la trasmissione remota per qualche minuto e lo dice.
+
+**Sicurezza.**
+- Tutto il traffico (comandi, audio, spettro) è cifrato con **AES-256-GCM**; ogni sessione ha chiavi nuove (scambio ECDH P-256 autenticato con la chiave dell'abbinamento: chi rubasse la chiave non potrebbe decifrare le sessioni registrate prima).
+- La **chiave dell'abbinamento** sta nelle impostazioni di YA-CONTEST (impostazioni.json) come le password delle radio e dei servizi: non dare quel file ad altri. Per togliere l'accesso: sul server «togli l'accesso» a quel client, in YA-CONTEST «Dimentica».
+- Numeri e chiavi non vanno mai nei registri: in `diagnosi/remoto.log` ci sono solo stati e misure della linea.
+- Il **codice fisso** del server è comodo ma meno sicuro del numero temporaneo: dallo solo a persone fidate. Il server sospende gli abbinamenti dopo troppi codici sbagliati.
+- Le porte del server aperte su internet accettano solo client abbinati; con una VPN non serve aprirle.
+- Il CW e il PTT li decide sempre il server: tempo massimo di trasmissione, protezione ROS (trasmissione bloccata con ROS alto, sblocco dal server), operatore locale con la precedenza.
 
 ### SDRplay in ricezione CW e diversity
 
@@ -1476,6 +1529,8 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | CAT e rotori | Hamlib (LGPL-2.1) |
 | Rotori e CALL3 | idee e driver da YA-ROT di IC8TEM |
 | Icom in rete | porting da wfview (GPL-3), a sua volta basato su kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Stazione remota IP-TRX-CTRL | protocollo, cifratura, abbinamento, codec e scopio Icom ripresi da IP-TRX-CTRL di IC8TEM (AGPL-3.0, riusato dall'autore in YA-CONTEST sotto GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), da libopus di Xiph.Org e altri |
 | Italab | da PC Controller 1K di IC8TEM |
 | Audio | miniaudio |
 | Riduzione del rumore in SSB | RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |

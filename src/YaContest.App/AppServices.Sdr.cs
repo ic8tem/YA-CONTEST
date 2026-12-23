@@ -102,6 +102,13 @@ public sealed partial class AppServices
     {
         if (_sdrLentToVhf) { _w.Toast("Panadapter: l'SDR è in uso dal modulo VHF"); return false; }
         if (PanFromIcom) return OpenIcomPanadapter();
+        if (PanFromRig)
+        {
+            // spettro della radio: dal server IP-TRX-CTRL (flusso a banda larga) o dallo scopio di un'Icom in rete
+            _pan ??= NewPanSpectrum(1024);   // segna il panadapter aperto; le righe arrivano già pronte (EmitRigLine)
+            if (OpenRigPanadapter()) return true;
+            _pan = null; return false;
+        }
         bool fake = Environment.GetEnvironmentVariable("YA_FAKE_SDR") == "1";   // solo per i test senza RSP
         if (!fake && !SdrplayInstalled) { _w.Toast("Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"); return false; }
         if (!fake && !_s.SdrplayOn) { _w.Toast("Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio"); return false; }
@@ -167,6 +174,7 @@ public sealed partial class AppServices
     public void ClosePanadapter()
     {
         _pan = null;
+        CloseRigPanadapter();
         _fakeCts?.Cancel(); _fakeCts = null; _fakeRate = 0;
         CloseIcomIq();
         if (_sdrCh == null) { Safe(() => _sdr?.Dispose()); _sdr = null; }   // acceso solo per il panadapter

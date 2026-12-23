@@ -763,6 +763,7 @@ Alt indstilles i **Impostazioni › Radio, keyer e audio…** (Indstillinger ›
 | Icom in rete LAN (Icom via LAN-netværk) | RS-BA1-protokollen, som wfview: YA-CONTEST foretager UDP-login, og Hamlib taler CI-V via den lokale bro |
 | Kenwood TS-890 / TS-990 in rete LAN (via LAN-netværk) | KNS: YA-CONTEST foretager login, og Hamlib taler CAT via den lokale bro |
 | rigctld esterno (ekstern rigctld) | Hamlibs dæmon, på den angivne adresse (standard 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (fjernserver) | stationens radio gennem en IP-TRX-CTRL-server ved siden af radioen: CAT, PTT, CW og lyd krypteret over netværket (se «Fjernstation med IP-TRX-CTRL») |
 
 Listen over radioer kommer fra det indlæste Hamlib-bibliotek (ellers fra `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache øverst, derefter de øvrige mærker. Skriv de første bogstaver for at søge. Tallet i parentes er Hamlib-modellen.
 
@@ -775,6 +776,58 @@ Hvis radioen ikke svarer, prøver programmet selv igen. Den aflæste frekvens vi
 For Icom og Kenwood via netværk skriver du radioens IP-adresse, port (0 = standard: Icom 50001, Kenwood 60000), bruger og adgangskode. Med **Audio dalla rete** (Lyd fra netværket) går modtagelsen (CW, RTTY, vandfald) og sendingen af AFSK, talebeskeder og TUNE via LAN, uden lydkort. Icom: radioens lydstrøm (port 50003). Kenwood: VoIP KNS (UDP-port 60001; i radioens menu skal modulationskilden stå på LAN).
 
 > ⚠ Advarsel: Netværkslyden er endnu ikke afprøvet: formaterne er taget fra wfview og open890. Med Kenwood afviser radioen forbindelsen, hvis et andet program (ARCP-890) er forbundet til radioen.
+
+**Som i IP-TRX-CTRL.** Den direkte forbindelse til radioer på netværket bruger nogle løsninger fra IP-TRX-CTRL (af IC8TEM):
+- Icom: anmodningen om streams indeholder altid radioens fulde identifikator (16 byte), som i IP-TRX-CTRL og MSHV-IC8TEM: IC-7300MK2 kræver det;
+- Icom: lyd anmodes aldrig om ved 24 kHz (radioerne accepterer den kombination, men sender så ingen lyd): der bruges 16 eller 48 kHz;
+- Icom: **radioens scope** (CI-V-kommando 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kommer via netværkets CI-V-stream og bliver til panadapteren: i **Impostazioni › Radio › Panadapter › Sorgente** (Indstillinger › Radio › Panadapter › Kilde) vælg «Spettro della radio» (Radioens spektrum). Scope-linjerne når ikke Hamlib. Hvis radioen holder op med at sende dem (ændringer i scope-indstillingerne), tænder programmet dem igen efter 5 sekunder. IC-905 har indtil videre intet scope over netværket;
+- Kenwood TS-890S: lyden til radioen starter dæmpet (0,09, en måling fra open890rc overtaget af IP-TRX-CTRL), fordi radioen når fuldt udslag længe før fuld PCM. Kontrollér ALC første gang.
+
+### Fjernstation med IP-TRX-CTRL
+
+Med **IP-TRX-CTRL** (et program af IC8TEM) fungerer en pc ved siden af radioen som **server**: den styrer radioen (Hamlib, Icom eller Kenwood på netværket, TCI) og sender dens lyd. Med forbindelsen **IP-TRX-CTRL (server remoto)** (fjernserver) overtager YA-CONTEST pladsen for den grafiske klient i IP-TRX-CTRL: den taler direkte dens protokol, så **der kræves ingen virtuelle serielle porte** og ingen programmer imellem. Loggeren kører på operatørens pc, radioen står derhjemme eller i klubben.
+
+**Hvad der går igennem.**
+- **CAT**: frekvens, mode, split (VFO B). Fjernradioens frekvens er programmets normale frekvens: band map, log, cluster, UDP-RadioInfo til båndafkodere følger fjernradioen.
+- **PTT**: fra programmet (makroer, talebeskeder, TUNE, manuel PTT); YA-CONTEST fornyer den hvert 250. ms, og serveren slipper den selv efter 1 sekund uden fornyelse (forbindelsen faldet ud under sending). Pc'ens PTT-metode (DTR/RTS, VOX) tæller ikke her: PTT går altid gennem serveren.
+- **CW**: makroer og indtastet tekst sendes som tekst med YA-CONTESTs hastighed. Serveren sender den med den metode, der er valgt dér (radioens keyer via CAT eller nøgle på DTR/RTS): YA-CONTEST behøver ikke vide det. I den nederste bjælke (værktøjstip for «Remoto…») og i indstillingerne står, hvordan serveren arbejder, for eksempel «PTT CAT · CW via CAT».
+- **Lyd i hovedtelefoner**: modtagelsen kommer komprimeret (Opus, 16 kbit/s, 8 kHz) og går til CW- og RTTY-afkoderne, til vandfaldet og til **hovedtelefonerne tilsluttet pc'en** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Indstillinger › Radio › IP-TRX-CTRL › Pc'ens hovedtelefoner)). Med støjreduktion slået til (Ctrl+Shift+N) går den gennem RNNoise i SSB, AM og FM.
+- **Mikrofon og beskeder**: i SSB, AM og FM går pc'ens mikrofon til radioen under PTT; talebeskeder (WAV), AFSK og TUNE går gennem netværkslyden og har forrang for mikrofonen.
+- **Panadapter** (bredbåndsstream, valgfri): radioens spektrum, hvis serveren leverer det (på serveren: Indstillinger › Panadapter). Panadapterens kilde: «Spettro della radio» (Radioens spektrum).
+
+> ⚠ Vigtigt: Fjernradioens lyd kan kun høres i hovedtelefoner eller højttalere **tilsluttet pc'en**. Radioen er langt væk: dens hovedtelefonstik og højttaler er på stationen.
+
+**Ingen QSY under sending.** Mens der sendes (programmets PTT eller radioen i sending ifølge serveren), kan frekvens, mode og split ikke ændres: programmet siger det med en advarsel. Serveren afviser det også (IP-TRX-CTRL-indstillingen «ingen frekvensskift under sending»).
+
+**Forbered serveren (én gang).**
+1. Installér IP-TRX-CTRL på radioens pc (version 0.3.6 eller nyere; testet med 0.5.4), og opsæt den som **server** med radio og lyd.
+2. I **Impostazioni › PORTE APERTE SUL ROUTER** (Indstillinger › ÅBNE PORTE PÅ ROUTEREN) vælg to faste porte, **Controllo** (Styring, TCP) og **Audio** (TCP og UDP), og tryk på **Usa queste porte** (Brug disse porte). Uden faste porte vælger serveren nye ved hver start, og YA-CONTEST ville ikke kende dem.
+3. Udefra: viderestil de to porte på stationens router til server-pc'en (eller brug et VPN). På det lokale netværk kræves intet.
+
+**Forbind YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Indstillinger › Radio, keyer og lyd › Forbindelse): «IP-TRX-CTRL (server remoto)».
+2. Fanen **IP-TRX-CTRL**: serverens adresse (IP, navn eller VPN-adresse), styringsport og lydport.
+3. **Abbinamento** (Parring), kun én gang: åbn «Abbina un nuovo client» (Par en ny klient) på serveren, og skriv i YA-CONTEST det **10-cifrede nummer** (gyldigt i 10 minutter), derefter **Abbina** (Par). Alternativt serverens **faste 12-cifrede kode**, hvis den er aktiv (klienter parret på den måde starter som regel i **kun lytning**: de aktiveres på serveren). Sammenlign det viste fingeraftryk (f.eks. «BA7E 5C3B AB82 5F24») med serverens, derefter **OK**.
+4. Vælg pc'ens hovedtelefoner og mikrofon og **Flusso a banda larga** (Bredbåndsstream).
+
+Den automatiske søgning efter serveren via MQTT-brokere, portcyklussen og UPnP i den grafiske klient til IP-TRX-CTRL findes ikke i YA-CONTEST: adresse og porte skrives ind manuelt.
+
+**Bredbåndsstream: Automatico / Sempre / Mai (Automatisk / Altid / Aldrig).** Kommandoer og lyd i hovedtelefoner går altid igennem; panadapteren (og en lidt bedre lyd til radioen, Opus 24 i stedet for 16 kbit/s) kun hvis linjen kan klare det.
+- **Automatico** (Automatisk, anbefalet): hvert 2. sekund måler programmet forsinkelse (ping), jitter og tab af lyd, og hvor meget af den forventede lyd der kommer frem. Hvis tabet ved to målinger i træk overstiger 3 %, jitter 40 ms, forsinkelsen 400 ms, eller der kommer mindre end 85 % af lyden frem, bliver bredbåndet **sat på pause**: kun kommandoer og lyd i hovedtelefoner er tilbage. Det vender tilbage efter 10 sekunder med god linje (tab under 1 %, jitter under 20 ms, forsinkelse under 250 ms); hver ny pause fordobler ventetiden (op til 2 minutter), så panadapteren ikke kommer og går. Det er de samme grænser som i IP-TRX-CTRL 0.6.0.
+- **Sempre** (Altid): panadapteren går igennem selv med dårlig linje (den kan tage båndbredde fra lyden).
+- **Mai** (Aldrig): kun kommandoer og lyd i hovedtelefoner (langsomme mobillinjer, med betaling pr. forbrug).
+
+I den **nederste bjælke** vises «Remoto: banda larga» (Fjern: bredbånd) eller «Remoto: solo comandi e audio» (Fjern: kun kommandoer og lyd, fremhævet) med målingerne i værktøjstippet; i panadapteren vises årsagen, indtil spektret kommer («banda larga sospesa, collegamento instabile» (bredbånd sat på pause, ustabil forbindelse)).
+
+**Andre klienter.** En IP-TRX-CTRL-server lader én operatør ad gangen sende. Hvis der allerede er nogen, modtager YA-CONTEST «server occupato» (server optaget) og prøver selv igen hvert 30. sekund, eller går over i **kun lytning** (lyd og radio, ingen sending). Hvis den lokale operatør sender ved radioen, blokerer serveren fjernsending i nogle minutter og siger det.
+
+**Sikkerhed.**
+- Al trafik (kommandoer, lyd, spektrum) er krypteret med **AES-256-GCM**; hver session har nye nøgler (ECDH P-256-udveksling godkendt med parringsnøglen: den, der stjal nøglen, kunne ikke dekryptere tidligere optagede sessioner).
+- **Parringsnøglen** ligger i YA-CONTESTs indstillinger (impostazioni.json) ligesom adgangskoderne til radioer og tjenester: giv ikke den fil til andre. For at fjerne adgangen: på serveren «togli l'accesso» (fjern adgangen) for den klient, i YA-CONTEST «Dimentica» (Glem).
+- Numre og nøgler kommer aldrig i logfilerne: i `diagnosi/remoto.log` er der kun tilstande og målinger af linjen.
+- Serverens **faste kode** er praktisk, men mindre sikker end det midlertidige nummer: giv den kun til personer, du stoler på. Serveren sætter parring på pause efter for mange forkerte koder.
+- Serverens porte, der er åbne mod internettet, accepterer kun parrede klienter; med et VPN behøver de ikke åbnes.
+- CW og PTT bestemmes altid af serveren: maksimal sendetid, SWR-beskyttelse (sending blokeret ved høj SWR, frigivelse fra serveren), lokal operatør med forrang.
 
 ### SDRplay til CW-modtagelse og diversity
 
@@ -930,6 +983,62 @@ Contestens bånd **blokerer aldrig** forstærkeren: uden for contesten køres de
 
 > ⚠ Advarsel: Programmet kontrollerer kun de udsendelser, der går gennem det. Fodkontakt-PTT, VOX eller en nøgle tilsluttet radioen, og forstærkere, der selv følger radioen (CAT, BCD, Flex), slipper uden om kontrollen: programmet kan kun sætte PA'en i STBY. En sikker blokering kræver hardware (for eksempel INHIBIT-linjen på KPA500 og KPA1500).
 
+#### ACOM 2000A: opvarmning, højspænding og «svarer ikke»
+
+Ved tænding varmer 2000A's rør op i **2½ minut** (ACOM-manualen, afsnit 4.1; mindre hvis du tænder igen inden for et minut efter slukning). I den tid bliver forstærkeren i STBY, og der sendes kun med radioen.
+
+- I den nederste bjælke vises **RISCALDAMENTO 2:13** (OPVARMNING 2:13) med nedtællingen. Tællingen starter fra forstærkerens besked «tænding udført», eller fra den tændingsimpuls, programmet har sendt.
+- **OPER forbliver blokeret**, indtil forstærkeren bekræfter højspændingen: beskeden «HV ON», skift til OPERATE eller en måling af højspændingen over 1000 V. Hvis nedtællingen når nul uden bekræftelse, viser bjælken **RISCALDAMENTO: attesa alta tensione** (OPVARMNING: venter på højspænding), og OPER forbliver blokeret. Et klik på OPER viser årsagen.
+- Hvis programmet forbinder til en 2000A, der allerede er tændt, kommer højspændingen inden for et par sekunder fra målingerne (parret «pl» i standardmålingerne). Indtil den kommer, viser bjælken **HV non confermata** (HV ikke bekræftet).
+- Efter slukning (kommando eller knap på fjernbetjeningen) vises **RAFFREDDAMENTO** (AFKØLING) med de forløbne minutter: blæserne kører, indtil forstærkeren slukker af sig selv.
+
+**Amplificatore non risponde: è acceso?** (Forstærkeren svarer ikke: er den tændt?) Hvis forstærkeren (ACOM S eller 2000A) ikke sender noget i 5 sekunder, vises denne advarsel. Hvis programmet kan tænde den (DTR/RTS-linjer, som standard begge), har advarslen knappen **Accendi** (Tænd): den sender impulsen på portens DTR/RTS-linjer (3 sekunder for 2000A, 1 for S). 2000A's protokol har ingen tændingskommando: der kræves et kabel, der fører DTR/RTS til tændingsindgangen. Så længe forstærkeren er tavs, tænder også et **klik på status** for forstærkeren den i stedet for at skifte OPER/STBY. Efter en kommanderet slukning vises advarslen ikke, men klikket for at tænde bliver.
+
+**Fejlmeddelelser fra 2000A.** Forstærkeren sender fejl som et nummer (Exx) og en parameter. Hverken protokollen eller den officielle manual siger, hvilken tekst hvert nummer svarer til, så bjælken viser «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Fejl Exx (parameter yy): meddelelsen står på ACOM-fjernbetjeningens display). Den rigtige tekst står på displayet. Herunder meddelelserne fra tabel 8-1 i manualen til ACOM 2000A (juli 2020), oversat, med den anbefalede afhjælpning. Advarslerne V1–V4 (fjern styringen, styring for høj, brugerdata tabt, batteriadvarsel) har allerede deres navn.
+
+| Meddelelse på displayet | På dansk | Hvad gør man |
+|---|---|---|
+| ADC - OVERFLOW | A/D-konverter uden for skala | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | fejl i antennestyreenheden | kontrollér kablet mellem INTERFACE-stikket og antenneenheden |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antennerelæ sluttet (eller åbent), når det ikke burde være | CTR |
+| ARC FAULT | overslag (lysbue) | prøv igen; kontrollér kabel, omskifter, antenne og jord (løse kontakter, isolation) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automatisk beskyttelse: styring fjernet | styringen blev ikke fjernet inden for 10 s efter «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | fejl i båndomskifteren | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | fejl eller for lav forspænding | SP5; CTR |
+| CAT CONNECTION FAULT | fejl i CAT-forbindelsen | kontrollér CAT-kablet og CAT-indstillingerne på forstærker og radio |
+| COVER INTERLOCK OPEN | dækslets sikkerhedskontakt åben | kontrollér dækslet; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF til stede på det forkerte tidspunkt | effekt induceret af en nærliggende sender? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | styrefrekvens uden for området | kontrollér radioens frekvens; SP5 |
+| DRIVE POWER TOO HIGH | styring for høj | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | for høj skærmgitter- / anodestrøm | RPA |
+| FREQUENCY VIOLATION | frekvens ikke tilladt | forhandlerens frigivelse til det bånd kræves (licens) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | afgangsluft fra forreste / bageste rør for varm | luftindtag (bagpå) og udgang (over rørene) frie; RPA |
+| G1: EXCESSIVE GRID CURRENT | for høj styregitterstrøm | RPA |
+| G2: CURRENT TOO HIGH | skærmgitterstrøm for høj | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | fejl i skærmgitterkredsløbet | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | skærmgitterspænding for høj / lav | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | glødestrøm / -spænding uden for grænserne | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | glødetråde tændt før ventetiden begyndte | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | højspænding for høj / lav | RETE |
+| HV TOO LOW AT POWER ON | højspænding for lav ved tænding | kontrollér transformatorens tilslutning (ACOM-manualen, afsnit 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | skærmgitter- / styregitter- / anodestrøm til stede, når den burde være nul | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | indgangsrelæ sluttet, når det burde være åbent | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | fejl i LOAD- / TUNE-kondensatoren | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | gemte data tabt: kontrollér batteriet | ACOM-manualen, afsnit 8.2 |
+| LOW BATTERY DATA IS IN DANGER | lavt batteri, data i fare | ACOM-manualen, afsnit 8.2 |
+| LOW AIRFLOW | utilstrækkelig luftstrøm | frie luftindtag; RPA |
+| LOW GAIN | lav forstærkning | RPA; kontrollér kablet mellem radioens udgang og forstærkerens indgang |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | konflikt i mikroprocessoren / fejl i QSK | SP5 (for QSK også CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | motorspænding for høj / lav | RETE (for lav: kontrollér også transformatoren) |
+| REFLECTED POWER TOO HIGH | reflekteret effekt for høj | kontrollér kabel, omskifter, antenne og jord; justér antennen til mindste SWR eller brug en tuner; prøv en anden antenne; RF induceret af en nærliggende sender? |
+| REMOVE AND REDUCE DRIVE POWER | fjern og reducér styringen | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF på anoden / gitteret, når den burde være nul | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | skærmspænding til stede før ventetidens udløb | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | intern forsyning uden for grænserne | RETE |
+
+Forkortelser: **SP5** = sluk forstærkeren i 5 minutter og prøv igen; **RPA** = reducér radioens styring og kør AUTO TUNE; **RETE** = kontrollér netspændingen, og at den passer til spændingsvælgeren; **CTR** = kontrollér styrekablet fra radioen til KEY-IN-indgangen.
+
+
 ### Rotorer
 
 | Type | Tilslutning |
@@ -943,6 +1052,32 @@ Contestens bånd **blokerer aldrig** forstærkeren: uden for contesten køres de
 **Automatisk drejning** (valgfri, felt i Impostazioni › Radio (Indstillinger › Radio), fanen Rotore (Rotor)): når locatoren for stationen i kaldesignalfeltet er kendt (skrevet, fra call history eller fra KST-chatten), drejer rotoren efter 1,2 sekunder uden indtastning selv mod den; den flytter sig ikke for forskelle under 3°.
 
 **Alt+L** drejer rotoren mod stationen i kaldesignalfeltet (ud fra landets azimut eller fra lokatoren); **Alt+Shift+L** long path. Azimut vises i radioens status og på lokatorkortet.
+
+**Rotorer med overlap.** Nogle rotorer drejer ud over en hel omgang, op til 450° (f.eks. Yaesu G-450/G-800/G-1000 med GS-232, mange SPID). I **Impostazioni › Radio, linguetta Rotore** (Indstillinger › Radio, fanen Rotor) går **Corsa massima (gradi)** (Maksimal vandring (grader)) fra 360 (standard: intet overlap) til 450. Over 360 tager programmet den **korteste vej** fra den aktuelle position: hvis antennen står på 400° (altså 40° i overlappet), og du beder om 30°, kører rotoren til 390° i stedet for at dreje 370° tilbage; fra 350° mod 10° går den over nord og stopper på 370°. Et mål, der med +360° ville overskride vandringen, forbliver det normale. Hvis rotoren ikke oplyser sin position, gælder den sidst kommanderede. Gælder for gs232, spid, easycomm og hamlib (for Hamlib: kontrollér, at modellen accepterer mere end 359°); PstRotator og YA-ROT håndterer selv overlap, prosistel og dcu1 bliver mellem 0 og 360°.
+
+### SO2R: OTRSP-enhed
+
+YA-CONTEST styrer SO2R-omskiftere med protokollen **OTRSP** (Open Two Radio Switching Protocol af K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI og lignende. Det indstilles i **Impostazioni › Radio, keyer e audio › SO2R** (Indstillinger › Radio, keyer og lyd › SO2R).
+
+| Felt | Standard | Hvad det gør |
+|---|---|---|
+| Dispositivo (Enhed) | ingen | OTRSP |
+| Porta COM del dispositivo (Enhedens COM-port) | | omskifterens serielle port (også virtuel) |
+| Velocità (Hastighed) | 9600 | 9600 8N1 ifølge protokollen |
+| Cuffie (Hovedtelefoner) | kun radioen med fokus | mono (RX1/RX2), stereo med radio 1 til venstre (RX1S/RX2S), omvendt stereo (RX1R/RX2R) |
+| Banda al dispositivo (Bånd til enheden) | slået fra | ved hvert båndskift sendes BAND1 og AUX1 med Yaesus BCD-kode (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), til hjælpeudgangene brugt som båndafkoder |
+
+Hvad programmet gør:
+
+- Ved start spørger det om navn og firmware (**?NAME**, **?FW**) og viser dem i bjælken; nogle enheder svarer ikke, og kommandoerne sendes alligevel. Derefter sender det **TX1** og valget af hovedtelefoner for radioen med fokus.
+- **Før hver sending** fra programmet (CW, RTTY, tale, TUNE) flytter det sendefokus til den radio, der sender (TX1/TX2), og venter 20 ms på relæerne. **Aldrig under sending**: kommandoen afvises.
+- Hovedtelefonerne følger radioen med fokus i den valgte tilstand. Hvis enheden ikke kan stereo eller omvendt stereo, bruger den, hvad den kan (protokollens regel).
+- Hvis enheden beder om at afbryde sendingen (hændelsen **$AB**, for eksempel fordi du har skiftet radio fra dens panel under PTT), afbryder programmet den.
+- PTT og CW kan gå gennem linjerne RTS (PTT) og DTR (CW) på samme port: vælg den port til PTT (rts) og til CW (dtr) i fanen **Trasmissione** (Sending).
+
+**Manuel test**: knappen **Prova manuale…** (Manuel test…) åbner et panel med TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, udgangen AUX1 og forespørgslerne «?» (ping), ?NAME, ?FW, ?TX og ?RX. Nedenunder er loggen over det, der går over porten. Den bruger enheden, der allerede er tændt, eller åbner den port, der er valgt i vinduet.
+
+> ⚠ Advarsel: I dag styrer YA-CONTEST **kun én radio**: fokus er altid på radio 1, og radio 2 kan kun afprøves fra det manuelle panel. Til fuld SO2R mangler den anden radio (CAT), den anden indtastningslinje, tasterne til at bytte fokus og stereo (som Ctrl+Alt i DXLog) og skiftevis CQ på de to radioer. Protokollen er testet med en simuleret enhed, ikke med en rigtig omskifter.
 
 ## 11. Cluster og spots
 
@@ -973,7 +1108,19 @@ Panelet **Bandmap e cluster** (Bandmap og cluster) viser spots på det aktuelle 
 - i IOTA-contests står den læste reference ved siden af kaldesignalet; er multiplikatoren allerede kørt i spottets mode, men mangler i den anden mode på samme bånd, vises **→SSB** (eller **→CW**), og når spottet kommer, en kort besked nederst («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Det gælder alle contests, hvis multiplikatorer tæller pr. mode;
 - spots på bånd uden for contesten kommer ikke med; spots i modes uden for contesten vises ikke (moden er den, der er angivet i spottet, ellers udledes den af frekvensen);
 - **klik** på et spot: QSY, kaldesignal i feltet og skift til S&P, som N1MM;
-- **Ctrl+↑ / Ctrl+↓**: forrige eller næste spot på båndet, idet dobbelte springes over.
+- **Ctrl+↑ / Ctrl+↓**: forrige eller næste spot på båndet, idet dobbelte og spots skjult af filtrene springes over;
+- **under sending** (CW-, RTTY- eller talebesked, CW-tastatur, PTT sluttet, eller radioen siger, at den er i TX) flytter klik på spots og på linealen, Ctrl+↑/↓, klik på etiketterne og på panadapterens spektrum og QSY'er bedt om af VHF-modulet **ikke radioen**: kun advarslen «In trasmissione: QSY bloccato» (Under sending: QSY blokeret) vises. Så ændrer et uopmærksomt klik ikke frekvensen (og forstærkerens eller båndafkoderens bånd), mens der går RF ud.
+
+**Filtre.** Knappen **Filtri** (Filtre) i band map'ens titel åbner en menu; valgene huskes fra start til start og gælder også for panadapterens etiketter (og for panadapteren i VHF-modulet) og for Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Skjul dobbelte);
+- **Nascondi i già collegati (banda e modo)** (Skjul allerede kørte (bånd og mode)): også stationer, som reglerne ville tillade at køre igen;
+- **Solo moltiplicatori** (Kun multiplikatorer);
+- **Punti minimi** (Mindste point): kun spots, der ville være mindst så mange point værd (stationer, der ikke kan køres, forsvinder);
+- **kilderne**: cluster-spots, RBN og clusterets skimmere, denne pc's skimmer, ON4KST-chat (kun panadapter);
+- **Mostra tutto** (Vis alt) fjerner filtrene.
+
+Med et filter slået til er knappen fed og siger, hvor mange spots den skjuler, f.eks. «Filtri (12)». De grå stationer, der ikke kan køres, forbliver synlige, indtil et filter fjerner dem. Skjulte spots **tæller stadig** som optagne frekvenser i de ledige huller til CQ: en skjult dobbelt får ikke et ledigt hul til at dukke op, hvor der er nogen i luften.
 
 Uden cluster siger panelet «Cluster non collegato: Impostazioni › Rete.» (Cluster ikke forbundet: Indstillinger › Netværk.).
 
@@ -1013,13 +1160,17 @@ Før hver sending (makro, tale, TUNE, CW-tastatur) beder stationen om tilladelse
 
 > ⚠ Advarsel: Reglerne for ARRL DX, WAE, All Asian og WW Digi er i koden markeret som nogle, der skal kontrolleres mod det gældende reglement.
 
-## 13. Netværk: Club Log, QRZ, online pointtal, WSJT-X
+## 13. Netværk: Club Log, QRZ, QLog, online pointtal, WSJT-X
 
 Alt i **Impostazioni › Rete…** (Indstillinger › Netværk…); med OK genstartes forbindelserne.
 
 ### Andre programmer (UDP)
 
-**Messaggi UDP come N1MM** (UDP-beskeder som N1MM) (til 127.0.0.1:12060): RadioInfo hvert sekund og spots, til programmer som HamContestMap, rotorer og statistik. QSO'erne sendes via afsendelsesvejene.
+**Messaggi UDP come N1MM** (UDP-beskeder som N1MM) (til 127.0.0.1:12060): RadioInfo og spots, til programmer som HamContestMap, rotorer, statistik og **båndafkodere på netværket**. QSO'erne sendes via afsendelsesvejene. Flere destinationer adskilles med et mellemrum, f.eks. `127.0.0.1:12060 192.168.1.255:12060` (den anden er broadcast på hjemmenetværket).
+
+**RadioInfo** sendes **straks** ved hvert skift af bånd, mode, sending (start og slut på TX), split eller TX-frekvens, Run/S&P, og når frekvensen flytter sig mere end tærsklen **RadioInfo subito oltre (Hz)** (RadioInfo straks over (Hz)) (standard 1000 Hz; små flytninger lægges sammen). Tætte ændringer, som en VFO drejet hurtigt, samles: højst 5 pakker i sekundet, og den sidste tilstand sendes altid. Uden ændringer sendes den alligevel hvert 10. sekund, som N1MM. Pakken har felterne fra N1MM's dokumentation: `Freq` og `TXFreq` i **tiere af Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` og `FocusRadioNr` (i dag 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (den vagthavende operatør), `FunctionKeyCaption` (den sidst brugte F-tast), `RadioName` og `IsConnected` (radioen forbundet via CAT).
+
+**Båndafkodere på netværket.** Båndafkodere, der læser N1MM's RadioInfo, som **StationLink 8** og **GhostBD** fra HRS (Ham Radio Server), skifter antenner og filtre ud fra `Freq` og `RadioNr`: tilføj båndafkoderens adresse (eller netværkets broadcast) til destinationen med den port, den lytter på, som regel 12060. I StationLink er skalaen «Hz per unit = 10». Med straks-afsendelse skifter båndafkoderen et øjeblik efter båndskiftet, ikke op til 10 sekunder senere.
 
 **Vie d'invio dei QSO** (Afsendelsesveje for QSO'er): hver logget QSO sendes ud på alle tændte veje, så mange man vil, hver med sit eget format, adresse og port (flere modtagere med «;»):
 
@@ -1085,6 +1236,17 @@ Med **Invia i QSO a Club Log** (Send QSO'er til Club Log) går hver netop logget
 **Cerca i nominativi su QRZ** (Slå kaldesignaler op på QRZ): efter en kort skrivepause vises navn, by, lokator, QSL-manager og LoTW under feltet. Fulde data med QRZ's XML-abonnement; uden kun en del. **Invia i QSO al logbook QRZ** (Send QSO'er til QRZ-logbogen; DXpedition, eller også i contests) med **Chiave API del logbook** (Logbogens API-nøgle), som kopieres fra logbogens indstillinger på qrz.com.
 
 > ℹ Bemærk: I contests, der forbyder kaldesignaldatabaser (WRTC), bruger check partial kun allerede kørte kaldesignaler, og N+1 og QRZ er slået fra.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) er OK1MLG's stationslogbog. Med **Invia i QSO a QLog** (Send QSO'er til QLog) (Impostazioni › Rete › QLog (Indstillinger › Netværk › QLog)) går hver registreret QSO også i QLogs log, i alle contests (dobbelte ikke). **File › Invia tutto il log a QLog** (Fil › Send hele loggen til QLog) sender hele loggen og springer de QSO'er over, som QLog allerede har (samme kaldesignal, bånd, mode og minut): det kan gentages uden at skabe dubletter. Der er to **Metodi** (Metoder):
+
+- **Database (qlog.db)**: YA-CONTEST skriver direkte i QLogs fil. **File qlog.db** (Filen qlog.db) tom = standardfilen: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Gennemse…) for en anden fil. Før skrivning kontrollerer YA-CONTEST versionen af loggens skema (testet op til 45) og de kolonner, der er brug for: hvis den ikke genkender dem, skriver den ikke og siger det. Med **Copia di sicurezza** (Sikkerhedskopi) slået til kopierer den før første skrivning i hver session qlog.db ved siden af originalen (`qlog.db.yacontest-data-ora.bak`, de sidste 5 gemmes). **Prova** (Test) åbner filen skrivebeskyttet og viser dens skema.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST sender hver QSO, som WSJT-X gør, til **Indirizzo UDP di QLog** (QLogs UDP-adresse) (standard 127.0.0.1:2237; i QLog: Indstillinger › WSJT-X). Det er den sikreste metode, mens QLog er åben: QLog registrerer selv QSO'en med sin stationsprofil. Hvis YA-CONTEST også modtager fra WSJT-X på 2237, så skift en af de to porte.
+
+Hvad der går igennem: kaldesignal, dato og tid, frekvens, bånd, mode og submode, rapporter, sendt og modtaget udveksling (STX/SRX og STX_STRING/SRX_STRING), lokator og afstand hvis de findes, CONTEST_ID (contestens Cabrillo-navn), operatør, stationens kaldesignal og lokator, DXCC-land, kontinent, CQ- og ITU-zoner (fra cty.dat), effekt, kommentar. ADIF-felter uden en kolonne i QLog (som YA-CONTESTs fulde udveksling) går i QLogs felt «fields» og kommer ud igen i dens ADIF-eksporter.
+
+> ⚠ Advarsel: Med metoden Database og QLog åben er QSO'erne i filen med det samme, men QLogs logtabel opdaterer sig ikke selv: QLog genindlæser tabellen, når du skifter filter eller søger, når du registrerer en QSO i QLog eller ved genstart. YA-CONTEST skriver kun nye rækker og rører aldrig QLogs egne: **rettelser og sletninger foretaget i YA-CONTEST når ikke frem til QLog** (med ingen af de to metoder); de skal gentages i QLog.
 
 ## 14. Eksport og indsendelse af loggen
 
@@ -1198,18 +1360,21 @@ Med OK genåbnes contesten, og pointene genberegnes.
 
 **Amplificatore** (Forstærker): Modello (Model), Porta COM dell'ampli (Forstærkerens COM-port), Velocità (Hastighed; 0 = modellens standard), Indirizzo IP (IP-adresse; forstærker på netværk; tom = COM-port), Porta di rete (Netværksport; 0 = standard), Banda automatica (Automatisk bånd, standard til).
 
-**Rotore** (Rotor): Tipo (Type), Modello Hamlib rotore (Rotorens Hamlib-model), Porta rotore (Rotorport), Indirizzo UDP (UDP-adresse, standard 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R (OTRSP-enhed)): Dispositivo (Enhed, standard ingen), Porta COM del dispositivo (Enhedens COM-port), Velocità (Hastighed) (9600), Cuffie (Hovedtelefoner, standard kun radioen med fokus), Banda al dispositivo (Bånd til enheden) (slået fra) og knappen **Prova manuale…** (Manuel test…). Detaljer i kapitel 10, «SO2R: OTRSP-enhed».
+
+**Rotore** (Rotor): Tipo (Type), Modello Hamlib rotore (Rotorens Hamlib-model), Porta rotore (Rotorport), Indirizzo UDP (UDP-adresse, standard 127.0.0.1:12000), Corsa massima (Maksimal vandring) (grader, 360–450, standard 360: over 360 overlappet, kapitel 10).
 
 ### Rete (Netværk)
 
 | Sektion | Felter |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (liste eller egen adresse), Indirizzo tuo n. 1 e n. 2 (Egen adresse nr. 1 og nr. 2), Connetti all'avvio (Forbind ved start) |
-| Altri programmi (Andre programmer) | Messaggi UDP come N1MM (UDP-beskeder som N1MM) e Destinazione (Destination); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicast-adresse) |
+| Altri programmi (Andre programmer) | Messaggi UDP come N1MM (UDP-beskeder som N1MM), Destinazione (Destination) e RadioInfo subito oltre (Hz) (RadioInfo straks over (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicast-adresse) |
 | Punteggio online (Online pointtal) | Questo contest (Denne contest), Tutti i contest (Alle contests), Ogni (minuti) (Hvert (minutter)), contestonlinescore.com med Nominativo og Password COSB (COSB-kaldesignal og -adgangskode), contestscope.com, contest.run med Utente (Bruger) og Password, Altri server (Andre servere) med Utente og Password, Ultimo invio (Seneste afsendelse) og Invia ora (Send nu) |
 | Backup | Cartella di copia (Kopimappe) |
 | Club Log | Invia i QSO (Send QSO'er), Anche nei contest (Også i contests), E-mail, Password (Adgangskode), Nominativo del log (Loggens kaldesignal), Chiave API (API-nøgle) |
 | QRZ.com | Cerca i nominativi (Slå kaldesignaler op), Utente (Bruger), Password (Adgangskode), Invia i QSO al logbook (Send QSO'er til logbogen), Anche nei contest, Chiave API del logbook (Logbogens API-nøgle) |
+| QLog | Invia i QSO a QLog (Send QSO'er til QLog), Metodo (Metode: Database eller UDP), File qlog.db og Sfoglia (Gennemse), Copia di sicurezza (Sikkerhedskopi), Schemi più recenti (Nyere skemaer), Indirizzo UDP di QLog (QLogs UDP-adresse), Prova (Test) |
 | Multi-operatore (Multi-operatør) | Collega più postazioni (Forbind flere stationer), Questa postazione (Denne station), Nome (Navn), Indirizzo della principale (Den primæres adresse), Porta TCP (TCP-port), Parola segreta (Hemmeligt ord), Regole di trasmissione (Senderegler), Trasmettitore (Sender) |
 
 Betydningen står i kapitel 11, 12 og 13.
@@ -1222,7 +1387,7 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 
 | Menu | Punkter |
 |---|---|
-| File (Fil) | Ny contest, Åbn log, Åbn logmappen; **Esporta** (Eksportér: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, pointoversigt); **Importa** (Importér: Cabrillo- eller ADIF-log, N1MM-definition, N1MM-makroer); Send hele loggen til Club Log; Forbered EDI-logs til indsendelse; Regelkontrol; Afslut (Alt+E) |
+| File (Fil) | Ny contest, Åbn log, Åbn logmappen; **Esporta** (Eksportér: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, pointoversigt); **Importa** (Importér: Cabrillo- eller ADIF-log, N1MM-definition, N1MM-makroer); Send hele loggen til Club Log; Send hele loggen til QLog; Forbered EDI-logs til indsendelse; Regelkontrol; Afslut (Alt+E) |
 | Modifica (Rediger) | Fortryd sidste ændring af loggen (Ctrl+Shift+Z); Rediger valgt eller sidste QSO (Ctrl+Shift+S); Slet valgt QSO (Del); Note til igangværende QSO (Alt+N) |
 | Visualizza (Vis) | Multiplikatorer pr. bånd og mode (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rate-forløb (Ctrl+R); Point (Alt+S); Bandmap vis/skjul (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort i VHF-contests ja/nej; Loglinjer (alle, seneste 5, 10, 15, 20); Panelernes placering; Skrifttyper og størrelse; **Tema** (Tema: de seks NBMODES-temaer plus Arancione, Verde og Rosso) |
 | Impostazioni (Indstillinger) | Station; Data og kategori for denne contest; Radio, keyer og lyd; Netværk; Makroer og talebeskeder (med knappen til mappen `voce`); **Banche dati** (Databaser: hent cty.dat og MASTER.SCP, åbn mappen `dati`, IOTA-liste: downloadside og mappe, genindlæs databaserne) |
@@ -1265,7 +1430,7 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 | Alt+Q | QTC-vindue i WAE: modtagelse, eller afsendelse af serien uden for Europa |
 | Shift+Alt+Q | spørger «QTC?» i CW eller RTTY |
 | Ctrl+K, Alt+K | i CW CW-tastaturet; i RTTY panelet med fri tekst |
-| Ctrl+↑ / Ctrl+↓ | forrige / næste ikke-dobbelte spot (skifter til S&P) |
+| Ctrl+↑ / Ctrl+↓ | forrige / næste spot, der ikke er dobbelt og ikke skjult af filtrene (skifter til S&P; ikke under sending) |
 | PgUp / PgDn | CW-hastighed ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotor mod stationen |
@@ -1364,11 +1529,14 @@ YA-CONTEST er fri software: GNU General Public License v3.0 eller senere (filen 
 | CAT og rotorer | Hamlib (LGPL-2.1) |
 | Rotorer og CALL3 | idéer og drivere fra YA-ROT af IC8TEM |
 | Icom via netværk | portering fra wfview (GPL-3), som selv bygger på kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Fjernstation IP-TRX-CTRL | protokol, kryptering, parring, codec og Icom-scope overtaget fra IP-TRX-CTRL af IC8TEM (AGPL-3.0, genbrugt af forfatteren i YA-CONTEST under GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), efter libopus fra Xiph.Org og andre |
 | Italab | fra PC Controller 1K af IC8TEM |
 | Lyd | miniaudio |
 | Støjreduktion i SSB | RNNoise 0.1.1 af Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, fil `RNNOISE-BSD.txt`) |
 | Lande | cty.dat af AD1C (country-files.com) |
 | CQ- og ITU-zoner | HB9HIL/hamradio-zones-geojson (MIT) |
+| Afsendelse til QLog | database- og UDP-beskedformat udledt af koden til QLog af OK1MLG (GPL-3) |
 | Brugerflade | Avalonia (MIT); skrifttyper Inter og Roboto Mono (SIL Open Font License) |
 | Idéer til RTTY | MMTTY (AFC, ATC, vandfald), 2Tone af G3YYD (raised cosine, mute af én tone, Repeat Match) |
 | Talebeskeder | som WavPTT |

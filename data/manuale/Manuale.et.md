@@ -763,6 +763,7 @@ Kõik seadistatakse aknas **Impostazioni › Radio, keyer e audio…** (Seaded �
 | Icom in rete LAN (Icom LAN-võrgus) | RS-BA1 protokoll nagu wfview's: YA-CONTEST logib sisse UDP kaudu ja Hamlib räägib CI-V-d kohaliku silla kaudu |
 | Kenwood TS-890 / TS-990 in rete LAN (LAN-võrgus) | KNS: YA-CONTEST logib sisse ja Hamlib räägib CAT-i kohaliku silla kaudu |
 | rigctld esterno (väline rigctld) | Hamlibi deemon kirjutatud aadressil (vaikimisi 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (kaugserver) | jaama transiiver läbi transiiveri kõrval oleva IP-TRX-CTRL-serveri: CAT, PTT, CW ja heli krüpteeritult üle võrgu (vt «Kaugjaam IP-TRX-CTRL-iga») |
 
 Transiiverite loend tuleb laaditud Hamlibi teegist (muidu failist `data/hamlib_rigs.csv`): eespool Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, seejärel muud tootjad. Otsimiseks kirjutage esimesed tähed. Sulgudes olev number on Hamlibi mudel.
 
@@ -775,6 +776,58 @@ Kui transiiver ei vasta, proovib programm ise uuesti. Loetud sagedus läheb riba
 Võrgus olevate Icomi ja Kenwoodi jaoks kirjutage transiiveri IP-aadress, port (0 = standardne: Icom 50001, Kenwood 60000), kasutaja ja parool. Valikuga **Audio dalla rete** (Heli võrgust) käivad vastuvõtt (CW, RTTY, koskvaade) ning AFSK, häälsõnumite ja TUNE saatmine üle LAN-i, ilma helikaardita. Icom: transiiveri helivoog (port 50003). Kenwood: KNS VoIP (UDP-port 60001; transiiveri menüüs tuleb modulatsiooni allikaks määrata LAN).
 
 > ⚠ Tähelepanu: Heli üle võrgu on veel katsetamisel: vormingud on võetud wfview'st ja open890-st. Kenwoodi puhul, kui transiiveriga on ühendatud teine programm (ARCP-890), keeldub transiiver ühendusest.
+
+**Nagu IP-TRX-CTRL-is.** Otseühendus võrgus olevate transiiveritega kasutab mõnda IP-TRX-CTRL-i (autor IC8TEM) lahendust:
+- Icom: voogude päringus on alati transiiveri täielik identifikaator (16 baiti), nagu IP-TRX-CTRL-is ja MSHV-IC8TEM-is: IC-7300MK2 vajab seda;
+- Icom: heli ei küsita kunagi 24 kHz-ga (transiiverid aktsepteerivad seda kombinatsiooni, aga ei saada siis heli): kasutatakse 16 või 48 kHz;
+- Icom: **transiiveri skoop** (CI-V käsk 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) tuleb võrgu CI-V voos ja muutub panadapteriks: **Impostazioni › Radio › Panadapter › Sorgente** (Seaded › Transiiver › Panadapter › Allikas) all vali «Spettro della radio» (Transiiveri spekter). Skoobi read Hamlibini ei jõua. Kui transiiver lõpetab nende saatmise (muudatused skoobi seadetes), lülitab programm need 5 sekundi pärast uuesti sisse. IC-905-l pole praegu võrgu kaudu skoopi;
+- Kenwood TS-890S: heli transiiverisse algab sumbutatult (0,09, open890rc mõõtmine, mille IP-TRX-CTRL üle võttis), sest transiiver jõuab täisskaalani palju enne täis-PCM-i. Kontrolli esimesel korral ALC-d.
+
+### Kaugjaam IP-TRX-CTRL-iga
+
+**IP-TRX-CTRL**-iga (IC8TEM-i programm) töötab transiiveri kõrval olev arvuti **serverina**: see juhib transiiverit (Hamlib, võrgus olev Icom või Kenwood, TCI) ja saadab selle heli. Ühendusega **IP-TRX-CTRL (server remoto)** (kaugserver) asendab YA-CONTEST IP-TRX-CTRL-i graafilist klienti: see räägib otse selle protokolli, seega **pole vaja virtuaalseid jadaporte** ega vahepealseid programme. Logija on operaatori arvutis, transiiver kodus või klubis.
+
+**Mis läbi läheb.**
+- **CAT**: sagedus, režiim, split (VFO B). Kaugtransiiveri sagedus on programmi tavaline sagedus: band map, logi, klaster, UDP RadioInfo sagedusala dekoodritele järgivad kaugtransiiverit.
+- **PTT**: programmist (makrod, häälsõnumid, TUNE, käsitsi PTT); YA-CONTEST uuendab seda iga 250 ms järel ja server vabastab selle ise 1 sekundi pärast ilma uuenduseta (ühendus katkes saate ajal). Arvuti PTT-meetod (DTR/RTS, VOX) siin ei loe: PTT käib alati läbi serveri.
+- **CW**: makrod ja trükitud tekst lähevad välja tekstina, YA-CONTEST-i kiirusega. Server saadab selle seal valitud meetodiga (transiiveri manipulaator CAT-i kaudu või võti DTR/RTS-il): YA-CONTEST ei pea seda teadma. Alumisel ribal («Remoto…» vihjes) ja seadetes on näha, kuidas server töötab, näiteks «PTT CAT · CW via CAT».
+- **Heli kõrvaklappides**: vastuvõtt saabub tihendatult (Opus, 16 kbit/s, 8 kHz) ja läheb CW- ja RTTY-dekoodritele, kosele ja **arvutiga ühendatud kõrvaklappidesse** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Seaded › Transiiver › IP-TRX-CTRL › Arvuti kõrvaklapid)). Sisselülitatud mürasummutusega (Ctrl+Shift+N) läbib see SSB-s, AM-is ja FM-is RNNoise'i.
+- **Mikrofon ja sõnumid**: SSB-s, AM-is ja FM-is läheb PTT ajal arvuti mikrofon transiiverisse; häälsõnumid (WAV), AFSK ja TUNE lähevad võrguheli kaudu ning neil on mikrofoni ees eelis.
+- **Panadapter** (lairibavoog, valikuline): transiiveri spekter, kui server seda pakub (serveris: Seaded › Panadapter). Panadapteri allikas: «Spettro della radio» (Transiiveri spekter).
+
+> ⚠ Tähtis: Kaugtransiiveri heli kuuleb ainult kõrvaklappidest või kõlaritest, mis on **arvutiga ühendatud**. Transiiver on kaugel: selle kõrvaklappide pesa ja kõlar on jaamas.
+
+**Saate ajal QSY-d pole.** Saate ajal (programmi PTT või transiiver serveri järgi saates) ei saa sagedust, režiimi ega splitti muuta: programm ütleb seda hoiatusega. Ka server keeldub (IP-TRX-CTRL-i valik «saate ajal sagedust ei muudeta»).
+
+**Serveri ettevalmistamine (üks kord).**
+1. Paigalda transiiveri arvutisse IP-TRX-CTRL (versioon 0.3.6 või uuem; proovitud 0.5.4-ga) ja seadista see **serveriks** koos transiiveri ja heliga.
+2. **Impostazioni › PORTE APERTE SUL ROUTER** (Seaded › RUUTERIS AVATUD PORDID) all vali kaks fikseeritud porti, **Controllo** (Juhtimine, TCP) ja **Audio** (Heli, TCP ja UDP), ning vajuta **Usa queste porte** (Kasuta neid porte). Ilma fikseeritud portideta valib server igal käivitusel uued ja YA-CONTEST ei teaks neid.
+3. Väljastpoolt kodu: suuna jaama ruuteris kaks porti serveri arvutisse (või kasuta VPN-i). Kohtvõrgus pole midagi vaja.
+
+**YA-CONTEST-i ühendamine.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Seaded › Transiiver, manipulaator ja heli › Ühendus): «IP-TRX-CTRL (server remoto)».
+2. Kaart **IP-TRX-CTRL**: serveri aadress (IP, nimi või VPN-aadress), juhtimisport ja heliport.
+3. **Abbinamento** (Sidumine), ainult üks kord: ava serveris «Abbina un nuovo client» (Seo uus klient) ja kirjuta YA-CONTEST-i **10-kohaline number** (kehtib 10 minutit), siis **Abbina** (Seo). Teise võimalusena serveri **fikseeritud 12-kohaline kood**, kui see on sisse lülitatud (nii seotud kliendid alustavad tavaliselt režiimis **ainult kuulamine**: need lubatakse serveris). Võrdle näidatud sõrmejälge (nt «BA7E 5C3B AB82 5F24») serveri omaga, siis **OK**.
+4. Vali arvuti kõrvaklapid ja mikrofon ning **Flusso a banda larga** (Lairibavoog).
+
+Serveri automaatset otsimist MQTT-maaklerite kaudu, portide tsüklit ja IP-TRX-CTRL-i graafilise kliendi UPnP-d YA-CONTEST-is pole: aadress ja pordid kirjutatakse käsitsi.
+
+**Lairibavoog: Automatico / Sempre / Mai (Automaatne / Alati / Mitte kunagi).** Käsud ja heli kõrvaklappides lähevad alati läbi; panadapter (ja veidi parem heli transiiverisse, Opus 24 16 kbit/s asemel) ainult siis, kui liin peab vastu.
+- **Automatico** (Automaatne, soovitatav): iga 2 sekundi järel mõõdab programm viivitust (ping), värinat ja helikadu ning kui suur osa oodatud helist kohale jõuab. Kui kahel järjestikusel mõõtmisel ületab kadu 3 %, värin 40 ms, viivitus 400 ms või jõuab kohale alla 85 % helist, **peatatakse** lairiba: jäävad ainult käsud ja heli kõrvaklappides. See naaseb pärast 10 sekundit head liini (kadu alla 1 %, värin alla 20 ms, viivitus alla 250 ms); iga uus peatamine kahekordistab ooteaja (kuni 2 minutit), et panadapter ei tuleks ega läheks pidevalt. Need on samad läved nagu IP-TRX-CTRL 0.6.0-s.
+- **Sempre** (Alati): panadapter läheb läbi ka halva liini korral (võib helilt ribalaiust võtta).
+- **Mai** (Mitte kunagi): ainult käsud ja heli kõrvaklappides (aeglased, mahupõhised mobiililiinid).
+
+**Alumisel ribal** kuvatakse «Remoto: banda larga» (Kaug: lairiba) või «Remoto: solo comandi e audio» (Kaug: ainult käsud ja heli, esile tõstetud), mõõtmised vihjes; panadapteris kuni spektri saabumiseni põhjus («banda larga sospesa, collegamento instabile» (lairiba peatatud, ühendus ebastabiilne)).
+
+**Teised kliendid.** IP-TRX-CTRL-server laseb korraga saata ühel operaatoril. Kui keegi on juba seal, saab YA-CONTEST «server occupato» (server hõivatud) ja proovib ise iga 30 sekundi järel uuesti või läheb režiimi **ainult kuulamine** (heli ja transiiver, saatmiseta). Kui transiiveri juures saadab kohalik operaator, blokeerib server kaugsaate mõneks minutiks ja ütleb seda.
+
+**Turvalisus.**
+- Kogu liiklus (käsud, heli, spekter) on krüpteeritud **AES-256-GCM**-iga; igal seansil on uued võtmed (ECDH P-256 vahetus, autenditud sidumisvõtmega: kes võtme varastaks, ei saaks varem salvestatud seansse dekrüpteerida).
+- **Sidumisvõti** on YA-CONTEST-i seadetes (impostazioni.json) nagu transiiverite ja teenuste paroolid: ära anna seda faili teistele. Juurdepääsu eemaldamiseks: serveris «togli l'accesso» (eemalda juurdepääs) sellele kliendile, YA-CONTEST-is «Dimentica» (Unusta).
+- Numbrid ja võtmed ei lähe kunagi logidesse: `diagnosi/remoto.log` sisaldab ainult liini olekuid ja mõõtmisi.
+- Serveri **fikseeritud kood** on mugav, aga vähem turvaline kui ajutine number: anna seda ainult usaldusväärsetele inimestele. Server peatab sidumise pärast liiga paljusid valesid koode.
+- Serveri internetti avatud pordid võtavad vastu ainult seotud kliente; VPN-iga pole vaja neid avada.
+- CW ja PTT üle otsustab alati server: maksimaalne saateaeg, SWR-kaitse (kõrge SWR-i korral saade blokeeritud, vabastamine serverist), kohaliku operaatori eesõigus.
 
 ### SDRplay CW vastuvõtul ja diversity
 
@@ -930,6 +983,62 @@ Võistluse sagedusalad ei **blokeeri** võimendit **kunagi**: väljaspool võist
 
 > ⚠ Tähelepanu: Programm kontrollib ainult neid saateid, mis lähevad läbi tema. Jalglüliti PTT, VOX või transiiveriga ühendatud võti ning võimendid, mis järgivad transiiverit ise (CAT, BCD, Flex), jäävad kontrolli alt välja: programm saab võimendi panna ainult STBY-sse. Kindlaks blokeerimiseks on vaja riistvara (näiteks KPA500 ja KPA1500 INHIBIT-liini).
 
+#### ACOM 2000A: soojenemine, kõrgepinge ja «ei vasta»
+
+Sisselülitamisel soojenevad 2000A lambid **2 ja pool minutit** (ACOM-i juhend, p 4.1; vähem, kui lülitad selle uuesti sisse minuti jooksul pärast väljalülitamist). Selle aja jooksul jääb võimendi STBY-sse ja saadetakse ainult transiiveriga.
+
+- Alumisel ribal kuvatakse **RISCALDAMENTO 2:13** (SOOJENEMINE 2:13) koos pöördloendusega. Loendus algab võimendi teatest «sisselülitamine tehtud» või programmi saadetud sisselülitusimpulsist.
+- **OPER jääb blokeerituks**, kuni võimendi kinnitab kõrgepinge: teade «HV ON», üleminek OPERATE-le või kõrgepinge mõõtmine üle 1000 V. Kui loendus jõuab nullini ilma kinnituseta, näitab riba **RISCALDAMENTO: attesa alta tensione** (SOOJENEMINE: kõrgepinge ootel) ja OPER jääb blokeerituks. Klõps OPER-il näitab põhjust.
+- Kui programm ühendub juba sisselülitatud 2000A-ga, saabub kõrgepinge paari sekundi jooksul mõõtmistest (paar «pl» standardmõõtmistes). Kuni see saabub, näitab riba **HV non confermata** (HV kinnitamata).
+- Pärast väljalülitamist (käsk või kaugjuhtimispuldi nupp) kuvatakse **RAFFREDDAMENTO** (JAHTUMINE) möödunud minutitega: ventilaatorid töötavad, kuni võimendi end ise välja lülitab.
+
+**Amplificatore non risponde: è acceso?** (Võimendi ei vasta: kas see on sees?) Kui võimendi (ACOM S või 2000A) ei saada 5 sekundit midagi, ilmub see hoiatus. Kui programm oskab selle sisse lülitada (DTR/RTS-liinid, vaikimisi mõlemad), on hoiatusel nupp **Accendi** (Lülita sisse): see saadab impulsi pordi DTR/RTS-liinidele (2000A puhul 3 sekundit, S-ide puhul 1). 2000A protokollil pole sisselülituskäsku: vaja on kaablit, mis viib DTR/RTS sisselülitussisendisse. Kuni võimendi vaikib, lülitab ka **klõps olekul** võimendi sisse, selle asemel et OPER/STBY vahetada. Pärast käsuga väljalülitamist hoiatust ei ilmu, kuid sisselülitamise klõps jääb.
+
+**2000A veateated.** Võimendi saadab vead numbri (Exx) ja parameetrina. Ei protokoll ega ametlik juhend ütle, millisele tekstile iga number vastab, seega näitab riba «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Viga Exx (parameeter yy): teade on ACOM-i kaugjuhtimispuldi ekraanil). Tegelik tekst on ekraanil. Allpool ACOM 2000A juhendi (juuli 2020) tabeli 8-1 teated, tõlgitud, koos soovitatud abinõuga. Hoiatustel V1–V4 (eemalda ergutus, ergutus liiga suur, kasutajaandmed kadunud, patarei hoiatus) on juba oma nimi.
+
+| Teade ekraanil | Eesti keeles | Mida teha |
+|---|---|---|
+| ADC - OVERFLOW | A/D-muundur skaalast väljas | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | antenni juhtploki rike | kontrolli kaablit INTERFACE pesa ja antenniploki vahel |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antennirelee suletud (või avatud), kui ei peaks olema | CTR |
+| ARC FAULT | lahendus (kaar) | proovi uuesti; kontrolli kaablit, lülitit, antenni ja maandust (lahtised kontaktid, isolatsioon) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automaatkaitse: ergutus eemaldatud | ergutust ei eemaldatud 10 s jooksul pärast «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | sagedusala lüliti rike | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | eelpinge rike või liiga madal eelpinge | SP5; CTR |
+| CAT CONNECTION FAULT | CAT-ühenduse rike | kontrolli CAT-kaablit ning võimendi ja transiiveri CAT-seadeid |
+| COVER INTERLOCK OPEN | kaane ohutuslüliti avatud | kontrolli kaant; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF valel ajal | lähedal asuva saatja indutseeritud võimsus? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | ergutussagedus vahemikust väljas | kontrolli transiiveri sagedust; SP5 |
+| DRIVE POWER TOO HIGH | ergutus liiga suur | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | liigne varjevõre- / anoodivool | RPA |
+| FREQUENCY VIOLATION | sagedus pole lubatud | vaja on edasimüüja lubamist selle sagedusala jaoks (litsents) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | eesmise / tagumise lambi väljuv õhk liiga kuum | õhu sisselasked (taga) ja väljalase (lampide kohal) vabad; RPA |
+| G1: EXCESSIVE GRID CURRENT | liigne juhtvõre vool | RPA |
+| G2: CURRENT TOO HIGH | varjevõre vool liiga suur | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | varjevõre ahela rike | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | varjevõre pinge liiga kõrge / madal | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | hõõgniidi vool / pinge piiridest väljas | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | hõõgniidid sees enne ooteaja algust | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | kõrgepinge liiga kõrge / madal | RETE |
+| HV TOO LOW AT POWER ON | kõrgepinge sisselülitamisel liiga madal | kontrolli trafo ühendust (ACOM-i juhend, p 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | varjevõre- / juhtvõre- / anoodivool olemas, kui peaks olema null | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | sisendrelee suletud, kui peaks olema avatud | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE kondensaatori rike | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | salvestatud andmed kadunud: kontrolli patareid | ACOM-i juhend, p 8.2 |
+| LOW BATTERY DATA IS IN DANGER | patarei tühjenemas, andmed ohus | ACOM-i juhend, p 8.2 |
+| LOW AIRFLOW | ebapiisav õhuvool | õhu sisselasked vabad; RPA |
+| LOW GAIN | madal võimendus | RPA; kontrolli kaablit transiiveri väljundi ja võimendi sisendi vahel |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | mikroprotsessori konflikt / QSK rike | SP5 (QSK puhul ka CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | mootorite pinge liiga kõrge / madal | RETE (liiga madal: kontrolli ka trafot) |
+| REFLECTED POWER TOO HIGH | peegeldunud võimsus liiga suur | kontrolli kaablit, lülitit, antenni ja maandust; häälesta antenn minimaalsele SWR-ile või kasuta tuunerit; proovi teist antenni; lähedal asuva saatja indutseeritud RF? |
+| REMOVE AND REDUCE DRIVE POWER | eemalda ja vähenda ergutust | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF anoodil / võrel, kui peaks olema null | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | varjevõre pinge olemas enne ooteaja lõppu | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | sisemine toide piiridest väljas | RETE |
+
+Lühendid: **SP5** = lülita võimendi 5 minutiks välja ja proovi uuesti; **RPA** = vähenda transiiveri ergutust ja tee AUTO TUNE; **RETE** = kontrolli võrgupinget ja et see vastaks pingevalijale; **CTR** = kontrolli juhtkaablit transiiverist KEY-IN sisendisse.
+
+
 ### Rotaatorid
 
 | Tüüp | Ühendus |
@@ -943,6 +1052,32 @@ Võistluse sagedusalad ei **blokeeri** võimendit **kunagi**: väljaspool võist
 **Automaatne pööramine** (valikuline, kast Impostazioni › Radio (Seaded › Transiiver) vahekaardil Rotore (Rootor)): kui kutsunguväljal oleva jaama lokaator on teada (kirjutatud, call historyst või KST vestlusest), pöörab rootor pärast 1,2 sekundit ilma kirjutamiseta ise selle poole; alla 3° erinevuse korral see ei liigu.
 
 **Alt+L** pöörab rotaatori kutsungi väljal oleva jaama suunas (riigi asimuudi või lokaatori järgi); **Alt+Shift+L** pikka teed pidi. Asimuut kuvatakse transiiveri olekus ja lokaatorite kaardil.
+
+**Ülekattega (overlap) rotaatorid.** Mõned rotaatorid pöörlevad üle täispöörde, kuni 450° (nt Yaesu G-450/G-800/G-1000 koos GS-232-ga, paljud SPID-id). **Impostazioni › Radio, linguetta Rotore** (Seaded › Transiiver, kaart Rotaator) all on **Corsa massima (gradi)** (Maksimaalne käik (kraadid)) vahemikus 360 (vaikimisi: ülekatteta) kuni 450. Üle 360 valib programm praegusest asendist **lühima tee**: kui antenn on 400° peal (st 40° ülekattes) ja küsid 30°, läheb rotaator 390°-le, selle asemel et pöörata 370° tagasi; 350°-st 10° suunas läheb see üle põhja ja peatub 370° juures. Sihtkoht, mis +360°-ga ületaks käigu, jääb tavaliseks. Kui rotaator oma asendit ei teata, kehtib viimati käsutatud asend. Kehtib gs232, spid, easycomm ja hamlib puhul (Hamlibi puhul kontrolli, et mudel aktsepteeriks üle 359°); PstRotator ja YA-ROT käsitlevad ülekatet ise, prosistel ja dcu1 jäävad 0 ja 360° vahele.
+
+### SO2R: OTRSP-seade
+
+YA-CONTEST juhib SO2R-lüliteid protokolliga **OTRSP** (K1XM-i Open Two Radio Switching Protocol): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI jms. Seda seadistatakse **Impostazioni › Radio, keyer e audio › SO2R** (Seaded › Transiiver, manipulaator ja heli › SO2R) all.
+
+| Väli | Vaikimisi | Mida teeb |
+|---|---|---|
+| Dispositivo (Seade) | puudub | OTRSP |
+| Porta COM del dispositivo (Seadme COM-port) | | lüliti jadaport (ka virtuaalne) |
+| Velocità (Kiirus) | 9600 | 9600 8N1 protokolli järgi |
+| Cuffie (Kõrvaklapid) | ainult fookusega transiiver | mono (RX1/RX2), stereo, transiiver 1 vasakul (RX1S/RX2S), pööratud stereo (RX1R/RX2R) |
+| Banda al dispositivo (Sagedusala seadmele) | väljas | saadab iga sagedusala vahetuse korral BAND1 ja AUX1 Yaesu BCD-koodiga (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), sagedusala dekoodrina kasutatavate abiväljundite jaoks |
+
+Mida programm teeb:
+
+- Käivitamisel küsib see nime ja püsivara (**?NAME**, **?FW**) ja näitab neid ribal; mõned seadmed ei vasta ja käsud lähevad ikkagi välja. Seejärel saadab see **TX1** ja kõrvaklappide valiku fookusega transiiveri jaoks.
+- **Enne iga programmi saadet** (CW, RTTY, hääl, TUNE) viib see saatefookuse saatvale transiiverile (TX1/TX2) ja ootab releede jaoks 20 ms. **Mitte kunagi saate ajal**: käsk lükatakse tagasi.
+- Kõrvaklapid järgivad fookusega transiiverit valitud viisil. Kui seade ei oska stereot või pööratud stereot, kasutab see seda, mida oskab (protokolli reegel).
+- Kui seade palub saate katkestada (sündmus **$AB**, näiteks kuna vahetasid PTT ajal selle paneelilt transiiverit), katkestab programm selle.
+- PTT ja CW võivad käia sama pordi liinide RTS (PTT) ja DTR (CW) kaudu: vali see port PTT (rts) ja CW (dtr) jaoks kaardil **Trasmissione** (Saade).
+
+**Käsitsi proov**: nupp **Prova manuale…** (Käsitsi proov…) avab paneeli nuppudega TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, väljundiga AUX1 ja päringutega «?» (ping), ?NAME, ?FW, ?TX ja ?RX. All on logi sellest, mis pordist läbi käib. See kasutab juba sisselülitatud seadet või avab aknas valitud pordi.
+
+> ⚠ Tähelepanu: Praegu juhib YA-CONTEST **ainult ühte transiiverit**: fookus on alati transiiveril 1 ja transiiverit 2 saab proovida ainult käsitsi paneelilt. Täieliku SO2R jaoks puuduvad teine transiiver (CAT), teine sisestusrida, klahvid fookuse ja stereo vahetamiseks (nagu DXLogi Ctrl+Alt) ning vahelduv CQ kahel transiiveril. Protokolli on proovitud simuleeritud seadmega, mitte päris lülitiga.
 
 ## 11. Klaster ja spotid
 
@@ -973,7 +1108,19 @@ Paneel **Bandmap e cluster** (Bandmap ja klaster) näitab praeguse sagedusala vi
 - IOTA võistlustel on kutsungi kõrval loetud viide; kui kordaja on spoti režiimis juba töötatud, kuid samal sagedusalal teises režiimis puudub, kuvatakse **→SSB** (või **→CW**) ja spoti saabumisel lühike sõnum all («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). See kehtib kõigil võistlustel, mille kordajad loevad režiimi kaupa;
 - võistluseväliste sagedusalade spotte vastu ei võeta; võistluseväliste režiimide spotte ei kuvata (režiim on spotis märgitu, muidu tuletatakse sagedusest);
 - **klõps** spotil: QSY, kutsung väljale ja üleminek S&P-le, nagu N1MM-is;
-- **Ctrl+↑ / Ctrl+↓**: eelmine või järgmine spot sagedusalal, kordusi vahele jättes.
+- **Ctrl+↑ / Ctrl+↓**: eelmine või järgmine spot sagedusalal, kordusi ja filtritega peidetud spotte vahele jättes;
+- **saate ajal** (CW-, RTTY- või häälsõnum, CW-klaviatuur, suletud PTT või transiiver, mis ütleb, et on TX-is) klõps spotidel ja joonlaual, Ctrl+↑/↓, klõps panadapteri siltidel ja spektril ning VHF-mooduli küsitud QSY-d **transiiverit ei liiguta**: ilmub ainult hoiatus «In trasmissione: QSY bloccato» (Saate ajal: QSY blokeeritud). Nii ei muuda hajameelne klõps sagedust (ega võimendi või sagedusala dekoodri sagedusala), kui RF välja läheb.
+
+**Filtrid.** Band mapi pealkirjas olev nupp **Filtri** (Filtrid) avab menüü; valikud säilivad ühest käivitusest teiseni ja kehtivad ka panadapteri (ja VHF-mooduli panadapteri) siltidele ning Ctrl+↑/↓-le:
+
+- **Nascondi i doppi** (Peida kordused);
+- **Nascondi i già collegati (banda e modo)** (Peida juba töötatud (sagedusala ja režiim)): ka jaamad, mida reeglid lubaksid uuesti töötada;
+- **Solo moltiplicatori** (Ainult kordajad);
+- **Punti minimi** (Minimaalsed punktid): ainult spotid, mis oleksid väärt vähemalt nii palju punkte (töötamatud jaamad kaovad);
+- **allikad**: klastri spotid, RBN ja klastri skimmerid, selle arvuti skimmer, ON4KST vestlus (ainult panadapter);
+- **Mostra tutto** (Näita kõike) eemaldab filtrid.
+
+Sisselülitatud filtriga on nupp paksus kirjas ja ütleb, mitu spotti see peidab, nt «Filtri (12)». Hallid töötamatud jaamad jäävad nähtavaks, kuni filter need eemaldab. Peidetud spotid **loevad ikkagi** hõivatud sagedustena CQ vabade kohtade juures: peidetud kordus ei tekita vaba kohta sinna, kus eetris on keegi.
 
 Ilma klastrita ütleb paneel «Cluster non collegato: Impostazioni › Rete.» (Klaster pole ühendatud: Seaded › Võrk.).
 
@@ -1013,13 +1160,17 @@ Enne iga saadet (makro, hääl, TUNE, CW-klaviatuur) küsib töökoht luba; kui 
 
 > ⚠ Tähelepanu: ARRL DX-i, WAE, All Asiani ja WW Digi reeglid on koodis märgitud kehtiva juhendi järgi kontrollimist vajavateks.
 
-## 13. Võrk: Club Log, QRZ, veebitulemus, WSJT-X
+## 13. Võrk: Club Log, QRZ, QLog, veebitulemus, WSJT-X
 
 Kõik aknas **Impostazioni › Rete…** (Seaded › Võrk…); OK-ga käivituvad ühendused uuesti.
 
 ### Muud programmid (UDP)
 
-**Messaggi UDP come N1MM** (UDP-sõnumid nagu N1MM) (aadressile 127.0.0.1:12060): RadioInfo iga sekund ja spotid, programmidele nagu HamContestMap, rotaatorid ja statistika. QSO-d lähevad välja saateteede kaudu.
+**Messaggi UDP come N1MM** (UDP-sõnumid nagu N1MM) (aadressile 127.0.0.1:12060): RadioInfo ja spotid, programmidele nagu HamContestMap, rotaatorid, statistika ja **võrgu sagedusala dekoodrid**. QSO-d lähevad välja saateteede kaudu. Mitu sihtkohta eraldatakse tühikuga, nt `127.0.0.1:12060 192.168.1.255:12060` (teine on koduvõrgu broadcast).
+
+**RadioInfo** läheb välja **kohe** iga sagedusala, režiimi, saate (TX-i algus ja lõpp), spliti või TX-sageduse, Run/S&P muutuse korral ning siis, kui sagedus nihkub rohkem kui lävi **RadioInfo subito oltre (Hz)** (RadioInfo kohe üle (Hz)) (vaikimisi 1000 Hz; väikesed nihked liidetakse). Tihedad muutused, nagu kiiresti keeratud VFO, kogutakse kokku: kuni 5 paketti sekundis ja alati läheb välja viimane olek. Muutusteta läheb see ikkagi välja iga 10 sekundi järel, nagu N1MM. Paketis on N1MM-i dokumentatsiooni väljad: `Freq` ja `TXFreq` **kümnetes Hz-des** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` ja `FocusRadioNr` (praegu 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (valves olev operaator), `FunctionKeyCaption` (viimati kasutatud F-klahv), `RadioName` ja `IsConnected` (CAT-i kaudu ühendatud transiiver).
+
+**Võrgu sagedusala dekoodrid.** Sagedusala dekoodrid, mis loevad N1MM-i RadioInfot, nagu HRS-i (Ham Radio Server) **StationLink 8** ja **GhostBD**, lülitavad antenne ja filtreid `Freq` ja `RadioNr` järgi: lisa sihtkohale dekoodri aadress (või võrgu broadcast) koos pordiga, mida see kuulab, tavaliselt 12060. StationLinkis on skaala «Hz per unit = 10». Kohese saatmisega lülitab dekooder hetk pärast sagedusala vahetust, mitte kuni 10 sekundit hiljem.
 
 **Vie d'invio dei QSO** (QSO-de saateteed): iga logitud QSO läheb välja kõigil sisselülitatud teedel, nii paljudel kui soovite, igaühel oma vorming, aadress ja port (mitu sihtkohta eraldatakse «;»):
 
@@ -1085,6 +1236,17 @@ Valikuga **Invia i QSO a Club Log** (Saada QSO-d Club Logi) läheb iga äsja sal
 **Cerca i nominativi su QRZ** (Otsi kutsungeid QRZ-ist): pärast lühikest kirjutamispausi ilmuvad välja alla nimi, linn, lokaator, QSL manager ja LoTW. Täielikud andmed QRZ XML-tellimusega; ilma selleta ainult osa. **Invia i QSO al logbook QRZ** (Saada QSO-d QRZ logbooki; DXpedition või ka võistlustel) koos **Chiave API del logbook** (Logbooki API-võti), mis kopeeritakse logbooki seadetest saidil qrz.com.
 
 > ℹ Märkus: Võistlustel, mis keelavad kutsungite andmebaasid (WRTC), kasutab check partial ainult juba töötatud kutsungeid ning N+1 ja QRZ on välja lülitatud.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) on OK1MLG jaamalogi. Valikuga **Invia i QSO a QLog** (Saada QSO-d QLogi) (Impostazioni › Rete › QLog (Seaded › Võrk › QLog)) läheb iga logitud QSO ka QLogi logisse, kõigis võistlustes (kordused mitte). **File › Invia tutto il log a QLog** (Fail › Saada kogu logi QLogi) saadab kogu logi ja jätab vahele QSO-d, mis QLogil juba on (sama kutsung, sagedusala, režiim ja minut): seda saab korrata ilma duplikaate tekitamata. On kaks **Metodi** (Meetodit):
+
+- **Database (qlog.db)** (Andmebaas): YA-CONTEST kirjutab otse QLogi faili. **File qlog.db** (Fail qlog.db) tühi = vaikimisi fail: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Sirvi…) teise faili jaoks. Enne kirjutamist kontrollib YA-CONTEST logi skeemi versiooni (proovitud kuni 45) ja vajalikke veerge: kui ta neid ei tunne, ei kirjuta ta ja ütleb seda. Sisselülitatud **Copia di sicurezza** (Varukoopia) korral kopeerib see enne iga seansi esimest kirjutamist qlog.db originaali kõrvale (`qlog.db.yacontest-data-ora.bak`, alles hoitakse viimased 5). **Prova** (Proovi) avab faili ainult lugemiseks ja näitab selle skeemi.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST saadab iga QSO nii, nagu WSJT-X seda saadab, aadressile **Indirizzo UDP di QLog** (QLogi UDP-aadress) (vaikimisi 127.0.0.1:2237; QLogis: Seaded › WSJT-X). See on kõige turvalisem meetod, kui QLog on avatud: QLog logib QSO ise, oma jaamaprofiiliga. Kui ka YA-CONTEST võtab WSJT-X-ilt vastu pordil 2237, muuda üht kahest pordist.
+
+Mis läbi läheb: kutsung, kuupäev ja kellaaeg, sagedus, sagedusala, režiim ja alamrežiim, raportid, saadetud ja vastuvõetud vahetus (STX/SRX ja STX_STRING/SRX_STRING), lokaator ja kaugus, kui on, CONTEST_ID (võistluse Cabrillo nimi), operaator, jaama kutsung ja lokaator, DXCC riik, kontinent, CQ ja ITU tsoonid (cty.dat-ist), võimsus, kommentaar. ADIF-väljad, millel QLogis veergu pole (nagu YA-CONTEST-i täielik vahetus), lähevad QLogi välja «fields» ja tulevad uuesti välja tema ADIF-ekspordis.
+
+> ⚠ Tähelepanu: Andmebaasi meetodiga ja avatud QLogiga on QSO-d failis kohe, aga QLogi logitabel ei värskendu ise: QLog loeb tabeli uuesti, kui muudad filtrit või otsid, kui logid QLogis QSO või taaskäivitamisel. YA-CONTEST kirjutab ainult uusi ridu ega puutu kunagi QLogi omi: **YA-CONTEST-is tehtud parandused ja kustutamised QLogi ei jõua** (kummagi meetodiga); need tuleb QLogis korrata.
 
 ## 14. Eksport ja logi saatmine
 
@@ -1198,18 +1360,21 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 
 **Amplificatore** (Võimendi): Modello (Mudel), Porta COM dell'ampli (Võimendi COM-port), Velocità (Kiirus; 0 = mudeli standard), Indirizzo IP (IP-aadress; võrguvõimendi; tühi = COM-port), Porta di rete (Võrguport; 0 = standardne), Banda automatica (Automaatne sagedusala; vaikimisi sees).
 
-**Rotore** (Rotaator): Tipo (Tüüp), Modello Hamlib rotore (Hamlibi rotaatori mudel), Porta rotore (Rotaatori port), Indirizzo UDP (UDP-aadress; vaikimisi 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R (OTRSP-seade)): Dispositivo (Seade; vaikimisi puudub), Porta COM del dispositivo (Seadme COM-port), Velocità (Kiirus; 9600), Cuffie (Kõrvaklapid; vaikimisi ainult fookusega transiiver), Banda al dispositivo (Sagedusala seadmele; väljas) ja nupp **Prova manuale…** (Käsitsi proov…). Üksikasjad peatükis 10, «SO2R: OTRSP-seade».
+
+**Rotore** (Rotaator): Tipo (Tüüp), Modello Hamlib rotore (Hamlibi rotaatori mudel), Porta rotore (Rotaatori port), Indirizzo UDP (UDP-aadress; vaikimisi 127.0.0.1:12000), Corsa massima (Maksimaalne käik; kraadid, 360–450, vaikimisi 360: üle 360 ülekate, peatükk 10).
 
 ### Rete (Võrk)
 
 | Jaotis | Väljad |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (loend või oma aadress), Indirizzo tuo n. 1 e n. 2 (Teie aadress nr 1 ja nr 2), Connetti all'avvio (Ühenda käivitamisel) |
-| Altri programmi (Muud programmid) | Messaggi UDP come N1MM e Destinazione (UDP-sõnumid nagu N1MM ja Sihtkoht); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicast-aadress) |
+| Altri programmi (Muud programmid) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP-sõnumid nagu N1MM, Sihtkoht ja RadioInfo kohe üle (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicast-aadress) |
 | Punteggio online (Veebitulemus) | Questo contest (See võistlus), Tutti i contest (Kõik võistlused), Ogni (minuti) (Iga, minutid), contestonlinescore.com koos Nominativo ja Password COSB (COSB kutsung ja parool), contestscope.com, contest.run koos Utente (Kasutaja) ja Password, Altri server (Muud serverid) koos Utente ja Password, Ultimo invio (Viimane saatmine) ja Invia ora (Saada kohe) |
 | Backup (Varukoopia) | Cartella di copia (Koopiakaust) |
 | Club Log | Invia i QSO (Saada QSO-d), Anche nei contest (Ka võistlustel), E-mail, Password (Parool), Nominativo del log (Logi kutsung), Chiave API (API-võti) |
 | QRZ.com | Cerca i nominativi (Otsi kutsungeid), Utente (Kasutaja), Password (Parool), Invia i QSO al logbook (Saada QSO-d logbooki), Anche nei contest (Ka võistlustel), Chiave API del logbook (Logbooki API-võti) |
+| QLog | Invia i QSO a QLog (Saada QSO-d QLogi), Metodo (Meetod: Database või UDP), File qlog.db e Sfoglia (Fail qlog.db ja Sirvi), Copia di sicurezza (Varukoopia), Schemi più recenti (Uuemad skeemid), Indirizzo UDP di QLog (QLogi UDP-aadress), Prova (Proovi) |
 | Multi-operatore (Mitu operaatorit) | Collega più postazioni (Ühenda mitu töökohta), Questa postazione (See töökoht), Nome (Nimi), Indirizzo della principale (Peamise töökoha aadress), Porta TCP (TCP-port), Parola segreta (Salasõna), Regole di trasmissione (Saatmisreeglid), Trasmettitore (Saatja) |
 
 Tähendus on selgitatud peatükkides 11, 12 ja 13.
@@ -1222,7 +1387,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 
 | Menüü | Valikud |
 |---|---|
-| File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E) |
+| File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Saada kogu logi QLogi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E) |
 | Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Märkus jooksva QSO kohta (Alt+N) |
 | Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
 | Impostazioni (Seaded) | Jaam; Selle võistluse andmed ja kategooria; Transiiver, manipulaator ja heli; Võrk; Makrod ja häälsõnumid (nupuga kausta `voce` jaoks); **Banche dati** (Andmebaasid: laadi alla cty.dat ja MASTER.SCP, ava kaust `dati`, IOTA nimekiri: allalaadimisleht ja kaust, laadi andmebaasid uuesti) |
@@ -1265,7 +1430,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Alt+Q | WAE QTC-aken: vastuvõtt või seeria saatmine väljastpoolt Euroopat |
 | Shift+Alt+Q | küsib «QTC?» CW-s või RTTY-s |
 | Ctrl+K, Alt+K | CW-s CW-klaviatuur; RTTY-s vaba teksti paneel |
-| Ctrl+↑ / Ctrl+↓ | eelmine / järgmine mittekorduv spot (lülitub S&P-le) |
+| Ctrl+↑ / Ctrl+↓ | eelmine / järgmine spot, mis pole kordus ega filtritega peidetud (lülitub S&P-le; mitte saate ajal) |
 | PgUp / PgDn | CW kiirus ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotaator jaama suunas |
@@ -1364,11 +1529,14 @@ YA-CONTEST on vaba tarkvara: GNU General Public License v3.0 või uuem (fail `LI
 | CAT ja rotaatorid | Hamlib (LGPL-2.1) |
 | Rotaatorid ja CALL3 | ideed ja draiverid IC8TEM-i YA-ROT-ist |
 | Icom üle võrgu | üle võetud wfview'st (GPL-3), mis omakorda põhineb kappanhangil (HA2NON, ES1AKOS, W6EL) |
+| Kaugjaam IP-TRX-CTRL | protokoll, krüpteerimine, sidumine, koodek ja Icomi skoop võetud IC8TEM-i IP-TRX-CTRL-ist (AGPL-3.0, autor kasutas uuesti YA-CONTEST-is GPL-3.0 all) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), Xiph.Org-i ja teiste libopus'i põhjal |
 | Italab | IC8TEM-i PC Controller 1K-st |
 | Heli | miniaudio |
 | SSB mürasummutus | RNNoise 0.1.1, autorid Jean-Marc Valin, Xiph.Org ja Mozilla (BSD-3-Clause, fail `RNNOISE-BSD.txt`) |
 | Riigid | AD1C cty.dat (country-files.com) |
 | CQ- ja ITU-tsoonid | HB9HIL/hamradio-zones-geojson (MIT) |
+| Saatmine QLogi | andmebaasi ja UDP-sõnumite vorming tuletatud OK1MLG QLogi koodist (GPL-3) |
 | Kasutajaliides | Avalonia (MIT); fondid Inter ja Roboto Mono (SIL Open Font License) |
 | RTTY ideed | MMTTY (AFC, ATC, koskvaade), G3YYD 2Tone (raised cosine, ühe tooni mute, Repeat Match) |
 | Häälsõnumid | nagu WavPTT |

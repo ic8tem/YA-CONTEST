@@ -763,6 +763,7 @@ AFC, ‏ATC ו-{ } חלים מיד ונשמרים.
 | Icom in rete LAN | פרוטוקול RS-BA1, כמו wfview: ‏YA-CONTEST מבצעת את הכניסה ב-UDP ו-Hamlib מדבר CI-V מהגשר המקומי |
 | Kenwood TS-890 / TS-990 in rete LAN | KNS: ‏YA-CONTEST מבצעת את הכניסה ו-Hamlib מדבר CAT מהגשר המקומי |
 | rigctld esterno | ה-daemon של Hamlib, בכתובת שנכתבה (ברירת מחדל 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) | מכשיר התחנה דרך שרת IP-TRX-CTRL שליד המכשיר: CAT, ‏PTT, ‏CW ושמע מוצפנים ברשת (ראו «תחנה מרוחקת עם IP-TRX-CTRL») |
 
 רשימת המכשירים מגיעה מספריית Hamlib הטעונה (אחרת מ-`data/hamlib_rigs.csv`): ‏Icom, ‏Kenwood, ‏Yaesu, ‏Elecraft, ‏FlexRadio, ‏Apache בראש, ואחריהם שאר היצרנים. הקלידו את האותיות הראשונות כדי לחפש. המספר בסוגריים הוא דגם ה-Hamlib.
 
@@ -775,6 +776,58 @@ AFC, ‏ATC ו-{ } חלים מיד ונשמרים.
 עבור Icom ו-Kenwood ברשת כתבו כתובת IP, יציאה (0 = תקנית: Icom 50001, ‏Kenwood 60000), שם משתמש וסיסמה של המכשיר. עם **Audio dalla rete** (שמע מהרשת) הקליטה (CW, ‏RTTY, מפל) והשידור של AFSK, ההודעות הקוליות וה-TUNE עוברים דרך LAN, בלי כרטיס קול. Icom: זרם השמע של המכשיר (יציאה 50003). Kenwood: ‏VoIP KNS (יציאת UDP 60001; בתפריט המכשיר מקור האפנון צריך להיות LAN).
 
 > ⚠ שימו לב: השמע ברשת עדיין בניסוי: הפורמטים נלקחו מ-wfview ומ-open890. עם ה-Kenwood, אם תוכנה אחרת (ARCP-890) מחוברת למכשיר, המכשיר דוחה את החיבור.
+
+**כמו ב-IP-TRX-CTRL.** החיבור הישיר למכשירים ברשת משתמש בכמה פתרונות של IP-TRX-CTRL (של IC8TEM):
+- Icom: בבקשת הזרמים נשלח תמיד המזהה המלא של המכשיר (16 בתים), כמו ב-IP-TRX-CTRL וב-MSHV-IC8TEM: ה-IC-7300MK2 זקוק לו;
+- Icom: השמע אף פעם לא מתבקש ב-24 kHz (המכשירים מקבלים את הצירוף הזה אבל אז לא שולחים שמע): משתמשים ב-16 או 48 kHz;
+- Icom: **הסקופ של המכשיר** (פקודת CI-V ‏27 00, ‏IC-9700, ‏IC-7610, ‏IC-7760, ‏IC-7300MK2, ‏IC-705) מגיע בזרם ה-CI-V של הרשת והופך ל-panadapter: ב-**Impostazioni › Radio › Panadapter › Sorgente** (הגדרות › מכשיר › Panadapter › מקור) בחרו «Spettro della radio» (ספקטרום המכשיר). שורות הסקופ לא מגיעות ל-Hamlib. אם המכשיר מפסיק לשלוח אותן (שינויים בהגדרות הסקופ), התוכנה מדליקה אותן מחדש אחרי 5 שניות. ל-IC-905 בינתיים אין סקופ ברשת;
+- Kenwood TS-890S: השמע אל המכשיר מתחיל מונחת (0.09, מדידה של open890rc שאומצה ב-IP-TRX-CTRL), כי המכשיר מגיע לסוף הסקאלה הרבה לפני PCM מלא. בדקו את ה-ALC בפעם הראשונה.
+
+### תחנה מרוחקת עם IP-TRX-CTRL
+
+עם **IP-TRX-CTRL** (תוכנה של IC8TEM) מחשב שליד המכשיר משמש **שרת**: הוא שולט במכשיר (Hamlib, ‏Icom או Kenwood ברשת, TCI) ושולח את השמע שלו. עם החיבור **IP-TRX-CTRL (server remoto)** (שרת מרוחק) YA-CONTEST תופס את מקומו של הלקוח הגרפי של IP-TRX-CTRL: הוא מדבר ישירות בפרוטוקול שלו, ולכן **אין צורך ביציאות טוריות וירטואליות** ולא בתוכנות ביניים. תוכנת היומן נמצאת במחשב של המפעיל, המכשיר בבית או במועדון.
+
+**מה עובר.**
+- **CAT**: תדר, אופן, split ‏(VFO B). התדר של המכשיר המרוחק הוא התדר הרגיל של התוכנה: ה-band map, היומן, הקלאסטר וה-RadioInfo ב-UDP אל מפענחי הפסים עוקבים אחרי המכשיר המרוחק.
+- **PTT**: מהתוכנה (מאקרו, הודעות קוליות, TUNE, ‏PTT ידני); YA-CONTEST מחדש אותו כל 250 ms והשרת משחרר אותו בעצמו אחרי שנייה אחת בלי חידוש (חיבור שנפל בזמן שידור). שיטת ה-PTT של המחשב (DTR/RTS, ‏VOX) לא נחשבת כאן: ה-PTT עובר תמיד דרך השרת.
+- **CW**: מאקרו וטקסט מוקלד יוצאים כטקסט, במהירות של YA-CONTEST. השרת משדר אותו בשיטה שנבחרה שם (ה-keyer של המכשיר דרך CAT או מפתח על DTR/RTS): YA-CONTEST לא צריך לדעת. בסרגל התחתון (רמז של «Remoto…») ובהגדרות רואים איך השרת עובד, למשל «PTT CAT · CW via CAT».
+- **שמע באוזניות**: הקליטה מגיעה דחוסה (Opus, ‏16 kbit/s, ‏8 kHz) והולכת למפענחי CW ו-RTTY, למפל ול**אוזניות המחוברות למחשב** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (הגדרות › מכשיר › IP-TRX-CTRL › אוזניות המחשב)). כשהפחתת הרעש פעילה (Ctrl+Shift+N) הוא עובר דרך RNNoise ב-SSB, ‏AM ו-FM.
+- **מיקרופון והודעות**: ב-SSB, ‏AM ו-FM, בזמן ה-PTT, המיקרופון של המחשב הולך למכשיר; ההודעות הקוליות (WAV), ה-AFSK וה-TUNE עוברים בשמע הרשת וקודמים למיקרופון.
+- **Panadapter** (זרם רחב פס, רשות): הספקטרום של המכשיר, אם השרת מספק אותו (בשרת: הגדרות › Panadapter). מקור ה-panadapter: «Spettro della radio» (ספקטרום המכשיר).
+
+> ⚠ חשוב: את השמע של המכשיר המרוחק שומעים רק מהאוזניות או מהרמקולים **המחוברים למחשב**. המכשיר רחוק: שקע האוזניות והרמקול שלו נמצאים בתחנה.
+
+**אין QSY בזמן שידור.** בזמן שידור (PTT של התוכנה או מכשיר בשידור לפי השרת) אי אפשר לשנות תדר, אופן ו-split: התוכנה אומרת זאת בהתראה. גם השרת מסרב (האפשרות «אין שינויי תדר בזמן שידור» של IP-TRX-CTRL).
+
+**הכנת השרת (פעם אחת).**
+1. במחשב של המכשיר התקינו את IP-TRX-CTRL (גרסה 0.3.6 ומעלה; נבדקה 0.5.4) והגדירו אותו כ**שרת** עם מכשיר ושמע.
+2. ב-**Impostazioni › PORTE APERTE SUL ROUTER** (הגדרות › יציאות פתוחות בנתב) בחרו שתי יציאות קבועות, **Controllo** (בקרה, TCP) ו-**Audio** (שמע, TCP ו-UDP), ולחצו **Usa queste porte** (השתמש ביציאות אלה). בלי יציאות קבועות השרת בוחר חדשות בכל הפעלה ו-YA-CONTEST לא היה מכיר אותן.
+3. מחוץ לבית: הפנו את שתי היציאות בנתב של התחנה אל מחשב השרת (או השתמשו ב-VPN). ברשת המקומית אין צורך בדבר.
+
+**חיבור YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (הגדרות › מכשיר, keyer ושמע › חיבור): «IP-TRX-CTRL (server remoto)».
+2. לשונית **IP-TRX-CTRL**: כתובת השרת (IP, שם או כתובת VPN), יציאת הבקרה ויציאת השמע.
+3. **Abbinamento** (צימוד), פעם אחת בלבד: בשרת פתחו «Abbina un nuovo client» (צמד לקוח חדש) וכתבו ב-YA-CONTEST את **המספר בן 10 הספרות** (תקף 10 דקות), ואז **Abbina** (צמד). לחלופין **הקוד הקבוע בן 12 הספרות** של השרת, אם הוא פעיל (לקוחות שצומדו כך מתחילים בדרך כלל ב**האזנה בלבד**: מאפשרים אותם בשרת). השוו את טביעת האצבע המוצגת (למשל «BA7E 5C3B AB82 5F24») לזו של השרת, ואז **OK**.
+4. בחרו את האוזניות והמיקרופון של המחשב ואת **Flusso a banda larga** (זרם רחב פס).
+
+האיתור האוטומטי של השרת דרך מתווכי MQTT, מחזור היציאות וה-UPnP של הלקוח הגרפי של IP-TRX-CTRL לא קיימים ב-YA-CONTEST: את הכתובת והיציאות כותבים ידנית.
+
+**זרם רחב פס: Automatico / Sempre / Mai (אוטומטי / תמיד / אף פעם).** פקודות ושמע באוזניות עוברים תמיד; ה-panadapter (ושמע מעט טוב יותר אל המכשיר, Opus 24 במקום 16 kbit/s) רק אם הקו עומד בכך.
+- **Automatico** (אוטומטי, מומלץ): כל 2 שניות התוכנה מודדת השהיה (ping), ריצוד (jitter) ואובדן שמע, וכמה מהשמע הצפוי מגיע. אם בשתי מדידות רצופות האובדן עובר 3 %, הריצוד 40 ms, ההשהיה 400 ms או מגיע פחות מ-85 % מהשמע, הפס הרחב **מושהה**: נשארים רק פקודות ושמע באוזניות. הוא חוזר אחרי 10 שניות של קו טוב (אובדן מתחת ל-1 %, ריצוד מתחת ל-20 ms, השהיה מתחת ל-250 ms); כל השהיה חדשה מכפילה את ההמתנה (עד 2 דקות), כך שה-panadapter לא הולך ובא. אלה אותם ספים של IP-TRX-CTRL 0.6.0.
+- **Sempre** (תמיד): ה-panadapter עובר גם בקו גרוע (הוא עלול לגזול רוחב פס מהשמע).
+- **Mai** (אף פעם): רק פקודות ושמע באוזניות (קווים סלולריים איטיים, בתשלום לפי צריכה).
+
+ב**סרגל התחתון** מופיע «Remoto: banda larga» (מרוחק: פס רחב) או «Remoto: solo comandi e audio» (מרוחק: פקודות ושמע בלבד, מודגש), עם המדידות ברמז; ב-panadapter, עד שהספקטרום מגיע, הסיבה («banda larga sospesa, collegamento instabile» (פס רחב מושהה, חיבור לא יציב)).
+
+**לקוחות אחרים.** שרת IP-TRX-CTRL מאפשר למפעיל אחד בכל פעם לשדר. אם כבר יש מישהו, YA-CONTEST מקבל «server occupato» (השרת תפוס) ומנסה שוב בעצמו כל 30 שניות, או נכנס ל**האזנה בלבד** (שמע ומכשיר, בלי שידור). אם המפעיל המקומי משדר ליד המכשיר, השרת חוסם את השידור המרוחק לכמה דקות ואומר זאת.
+
+**אבטחה.**
+- כל התעבורה (פקודות, שמע, ספקטרום) מוצפנת ב-**AES-256-GCM**; לכל הפעלה מפתחות חדשים (החלפת ECDH P-256 מאומתת במפתח הצימוד: מי שיגנוב את המפתח לא יוכל לפענח הפעלות שהוקלטו קודם).
+- **מפתח הצימוד** נמצא בהגדרות של YA-CONTEST ‏(impostazioni.json) כמו הסיסמאות של המכשירים והשירותים: אל תתנו את הקובץ הזה לאחרים. כדי לבטל גישה: בשרת «togli l'accesso» (בטל גישה) ללקוח הזה, ב-YA-CONTEST «Dimentica» (שכח).
+- מספרים ומפתחות לעולם לא נכנסים ליומני הרישום: ב-`diagnosi/remoto.log` יש רק מצבים ומדידות של הקו.
+- **הקוד הקבוע** של השרת נוח אבל פחות בטוח מהמספר הזמני: תנו אותו רק לאנשים מהימנים. השרת משהה צימודים אחרי יותר מדי קודים שגויים.
+- יציאות השרת הפתוחות לאינטרנט מקבלות רק לקוחות מצומדים; עם VPN אין צורך לפתוח אותן.
+- על ה-CW וה-PTT מחליט תמיד השרת: זמן שידור מרבי, הגנת SWR (שידור חסום ב-SWR גבוה, שחרור מהשרת), קדימות למפעיל המקומי.
 
 ### SDRplay בקליטת CW ו-diversity
 
@@ -930,6 +983,62 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ שימו לב: התוכנה שולטת רק בשידורים שעוברים דרכה. PTT ברגל, VOX או מפתח המחובר למכשיר, ומגברים שעוקבים בעצמם אחרי המכשיר (CAT, BCD, Flex), חומקים מהשליטה: התוכנה יכולה רק להעביר את המגבר ל-STBY. לחסימה בטוחה נדרשת חומרה (למשל קו ה-INHIBIT של KPA500 ו-KPA1500).
 
+#### ACOM 2000A: חימום, מתח גבוה ו«לא עונה»
+
+בהדלקה השפופרות של ה-2000A מתחממות **שתי דקות וחצי** (מדריך ACOM, סעיף 4.1; פחות אם מדליקים שוב תוך דקה מהכיבוי). בזמן הזה המגבר נשאר ב-STBY ומשדרים רק עם המכשיר.
+
+- בסרגל התחתון מופיע **RISCALDAMENTO 2:13** (חימום 2:13) עם ספירה לאחור. הספירה מתחילה מההודעה «ההדלקה בוצעה» של המגבר, או מפולס ההדלקה שהתוכנה שלחה.
+- **OPER נשאר חסום** עד שהמגבר מאשר את המתח הגבוה: הודעה «HV ON», מעבר ל-OPERATE, או מדידה של מתח גבוה מעל 1000 V. אם הספירה מגיעה לאפס בלי אישור, הסרגל מציג **RISCALDAMENTO: attesa alta tensione** (חימום: ממתין למתח גבוה) ו-OPER נשאר חסום. לחיצה על OPER מציגה את הסיבה.
+- אם התוכנה מתחברת ל-2000A שכבר דולק, המתח הגבוה מגיע תוך שתיים-שלוש שניות מהמדידות (הזוג «pl» במדידות ברירת המחדל). עד שהוא מגיע, הסרגל מציג **HV non confermata** (HV לא מאושר).
+- אחרי הכיבוי (פקודה או כפתור בשלט) מופיע **RAFFREDDAMENTO** (קירור) עם הדקות שעברו: המאווררים מסתובבים עד שהמגבר כבה מעצמו.
+
+**Amplificatore non risponde: è acceso?** (המגבר לא עונה: האם הוא דולק?) אם המגבר (ACOM S או 2000A) לא שולח דבר במשך 5 שניות, מופיעה ההתראה הזו. אם התוכנה יודעת להדליק אותו (קווי DTR/RTS, כברירת מחדל שניהם), להתראה יש כפתור **Accendi** (הדלק): הוא שולח את הפולס על קווי ה-DTR/RTS של היציאה (3 שניות ל-2000A, שנייה ל-S). בפרוטוקול של ה-2000A אין פקודת הדלקה: צריך כבל שמביא את DTR/RTS לכניסת ההדלקה. כל עוד המגבר שותק, גם **לחיצה על המצב** של המגבר מדליקה אותו במקום להחליף OPER/STBY. אחרי כיבוי בפקודה ההתראה לא מופיעה, אבל הלחיצה להדלקה נשארת.
+
+**הודעות שגיאה של ה-2000A.** המגבר שולח שגיאות כמספר (Exx) ופרמטר. לא הפרוטוקול ולא המדריך הרשמי אומרים לאיזה טקסט מתאים כל מספר, ולכן הסרגל מציג «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (שגיאה Exx (פרמטר yy): ההודעה על הצג של השלט של ACOM). הטקסט האמיתי נמצא על הצג. להלן ההודעות מטבלה 8-1 במדריך ACOM 2000A (יולי 2020), מתורגמות, עם הטיפול המומלץ. להתראות V1–V4 (הסירו עירור, עירור גבוה מדי, נתוני משתמש אבדו, התראת סוללה) כבר יש שם.
+
+| ההודעה על הצג | בעברית | מה לעשות |
+|---|---|---|
+| ADC - OVERFLOW | ממיר A/D מחוץ לסקאלה | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | תקלה ביחידת בקרת האנטנה | בדקו את הכבל בין שקע INTERFACE ליחידת האנטנה |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | ממסר האנטנה סגור (או פתוח) כשלא אמור להיות | CTR |
+| ARC FAULT | פריקה (קשת) | נסו שוב; בדקו כבל, בורר, אנטנה והארקה (מגעים רופפים, בידוד) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | הגנה אוטומטית: העירור הוסר | העירור לא הוסר תוך 10 s מ-«REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | תקלה בבורר הפסים | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | תקלה או מתח ממתח (bias) נמוך מדי | SP5; CTR |
+| CAT CONNECTION FAULT | תקלה בחיבור CAT | בדקו את כבל ה-CAT ואת הגדרות ה-CAT של המגבר והמכשיר |
+| COVER INTERLOCK OPEN | מתג הבטיחות של המכסה פתוח | בדקו את המכסה; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF קיים ברגע הלא נכון | הספק מושרה ממשדר קרוב? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | תדר העירור מחוץ לתחום | בדקו את התדר של המכשיר; SP5 |
+| DRIVE POWER TOO HIGH | עירור גבוה מדי | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | זרם סורג מסך / אנודה מופרז | RPA |
+| FREQUENCY VIOLATION | תדר לא מותר | נדרשת הפעלה של המשווק לפס הזה (רישיון) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | אוויר היציאה של השפופרת הקדמית / האחורית חם מדי | פתחי אוויר (מאחור) ויציאה (מעל השפופרות) פנויים; RPA |
+| G1: EXCESSIVE GRID CURRENT | זרם סורג בקרה מופרז | RPA |
+| G2: CURRENT TOO HIGH | זרם סורג מסך גבוה מדי | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | תקלה במעגל סורג המסך | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | מתח סורג מסך גבוה / נמוך מדי | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | זרם / מתח החוטים מחוץ לגבולות | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | החוטים דולקים לפני תחילת זמן ההמתנה | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | מתח גבוה גבוה / נמוך מדי | RETE |
+| HV TOO LOW AT POWER ON | מתח גבוה נמוך מדי בהדלקה | בדקו את חיבור השנאי (מדריך ACOM, סעיף 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | זרם סורג מסך / בקרה / אנודה קיים כשהוא אמור להיות אפס | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | ממסר הכניסה סגור כשהוא אמור להיות פתוח | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | תקלה בקבל LOAD / TUNE | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | נתונים שמורים אבדו: בדקו את הסוללה | מדריך ACOM, סעיף 8.2 |
+| LOW BATTERY DATA IS IN DANGER | סוללה חלשה, הנתונים בסכנה | מדריך ACOM, סעיף 8.2 |
+| LOW AIRFLOW | זרימת אוויר לא מספקת | פתחי אוויר פנויים; RPA |
+| LOW GAIN | הגבר נמוך | RPA; בדקו את הכבל בין יציאת המכשיר לכניסת המגבר |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | התנגשות במיקרו-מעבד / תקלה ב-QSK | SP5 (ל-QSK גם CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | מתח המנועים גבוה / נמוך מדי | RETE (נמוך מדי: בדקו גם את השנאי) |
+| REFLECTED POWER TOO HIGH | הספק מוחזר גבוה מדי | בדקו כבל, בורר, אנטנה והארקה; כוונו את האנטנה ל-SWR מינימלי או השתמשו בטיונר; נסו אנטנה אחרת; RF מושרה ממשדר קרוב? |
+| REMOVE AND REDUCE DRIVE POWER | הסירו והפחיתו את העירור | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF על האנודה / על הסורג כשהוא אמור להיות אפס | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | מתח סורג מסך קיים לפני סוף ההמתנה | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | הזנה פנימית מחוץ לגבולות | RETE |
+
+קיצורים: **SP5** = כבו את המגבר ל-5 דקות ונסו שוב; **RPA** = הפחיתו את העירור של המכשיר ובצעו AUTO TUNE; **RETE** = בדקו את מתח הרשת ושהוא מתאים לבורר המתח; **CTR** = בדקו את כבל הבקרה מהמכשיר לכניסת KEY-IN.
+
+
 ### רוטורים
 
 | סוג | חיבור |
@@ -943,6 +1052,32 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **סיבוב אוטומטי** (אופציונלי, תיבה ב-Impostazioni › Radio (הגדרות › מכשיר), לשונית Rotore (רוטור)): כשהלוקייטור של התחנה בשדה אות הקריאה ידוע (הוקלד, מה-call history או מצ'אט KST), אחרי 1,2 שניות בלי הקלדה הרוטור מסתובב מעצמו לכיוונה; הוא לא זז בהפרשים מתחת ל-3°.
 
 **Alt+L** מסובב את הרוטור לעבר התחנה שבשדה אות הקריאה (לפי האזימוט של הארץ או לפי הלוקייטור); **Alt+Shift+L** נתיב ארוך. האזימוט מופיע במצב המכשיר ועל מפת הלוקייטורים.
+
+**רוטורים עם overlap.** יש רוטורים שמסתובבים מעבר לסיבוב שלם, עד 450° (למשל Yaesu G-450/G-800/G-1000 עם GS-232, הרבה SPID). ב-**Impostazioni › Radio, linguetta Rotore** (הגדרות › מכשיר, לשונית רוטור) ה-**Corsa massima (gradi)** (מהלך מרבי (מעלות)) נע בין 360 (ברירת מחדל: בלי overlap) ל-450. מעל 360 התוכנה בוחרת את **הדרך הקצרה ביותר** מהמיקום הנוכחי: אם האנטנה ב-400° (כלומר 40° ב-overlap) ומבקשים 30°, הרוטור הולך ל-390° במקום לחזור אחורה 370°; מ-350° לכיוון 10° הוא עובר דרך הצפון ונעצר ב-370°. יעד שעם ‎+360° היה חורג מהמהלך נשאר היעד הרגיל. אם הרוטור לא מדווח על מיקומו, תקף המיקום האחרון שנשלח. חל על gs232, ‏spid, ‏easycomm ו-hamlib (ב-Hamlib בדקו שהדגם מקבל יותר מ-359°); PstRotator ו-YA-ROT מטפלים ב-overlap בעצמם, prosistel ו-dcu1 נשארים בין 0 ל-360°.
+
+### SO2R: התקן OTRSP
+
+YA-CONTEST שולט במתגי SO2R בפרוטוקול **OTRSP** ‏(Open Two Radio Switching Protocol של K1XM): ‏YCCC SO2R Box, ‏SO2RDuino, ‏PIEXX SO2RXlate, ‏SO2R MINI ודומיהם. מגדירים ב-**Impostazioni › Radio, keyer e audio › SO2R** (הגדרות › מכשיר, keyer ושמע › SO2R).
+
+| תיבה | ברירת מחדל | מה היא עושה |
+|---|---|---|
+| Dispositivo | ללא | OTRSP |
+| Porta COM del dispositivo | | היציאה הטורית (גם וירטואלית) של המתג |
+| Velocità | 9600 | ‏9600 8N1 לפי הפרוטוקול |
+| Cuffie | רק המכשיר שבפוקוס | מונו (RX1/RX2), סטריאו עם מכשיר 1 משמאל (RX1S/RX2S), סטריאו הפוך (RX1R/RX2R) |
+| Banda al dispositivo | כבוי | בכל החלפת פס שולח BAND1 ו-AUX1 עם קוד BCD של Yaesu ‏(160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), עבור היציאות העזר המשמשות כמפענח פסים |
+
+מה התוכנה עושה:
+
+- בהפעלה היא שואלת שם וקושחה (**?NAME**, **?FW**) ומציגה אותם בסרגל; יש התקנים שלא עונים, והפקודות נשלחות בכל זאת. אחר כך היא שולחת **TX1** ואת בחירת האוזניות למכשיר שבפוקוס.
+- **לפני כל שידור** של התוכנה (CW, ‏RTTY, קול, TUNE) היא מעבירה את פוקוס השידור למכשיר המשדר (TX1/TX2) וממתינה 20 ms לממסרים. **אף פעם לא בזמן שידור**: הפקודה נדחית.
+- האוזניות עוקבות אחרי המכשיר שבפוקוס, באופן שנבחר. אם ההתקן לא יודע סטריאו, או הפוך, הוא משתמש במה שהוא יודע (כלל של הפרוטוקול).
+- אם ההתקן מבקש להפסיק את השידור (אירוע **$AB**, למשל כי החלפתם מכשיר מהלוח שלו בזמן ה-PTT), התוכנה מפסיקה אותו.
+- PTT ו-CW יכולים לעבור בקווי RTS ‏(PTT) ו-DTR ‏(CW) של אותה יציאה: בחרו אותה יציאה ל-PTT ‏(rts) ול-CW ‏(dtr) בלשונית **Trasmissione** (שידור).
+
+**בדיקה ידנית**: הכפתור **Prova manuale…** (בדיקה ידנית…) פותח לוח עם TX1, ‏TX2, ‏RX1, ‏RX2, ‏RX1S, ‏RX2S, ‏RX1R, ‏RX2R, היציאה AUX1 והשאילתות «?» ‏(ping), ‏?NAME, ‏?FW, ‏?TX ו-?RX. מתחת יש יומן של מה שעובר ביציאה. הוא משתמש בהתקן שכבר פעיל, או פותח את היציאה שנבחרה בחלון.
+
+> ⚠ שימו לב: כיום YA-CONTEST שולט ב**מכשיר אחד בלבד**: הפוקוס תמיד על מכשיר 1, ואת מכשיר 2 אפשר לבדוק רק מהלוח הידני. ל-SO2R מלא חסרים המכשיר השני (CAT), שורת ההזנה השנייה, המקשים להחלפת פוקוס וסטריאו (כמו Ctrl+Alt של DXLog) וה-CQ המתחלף בין שני המכשירים. הפרוטוקול נבדק עם התקן מדומה, לא עם מתג אמיתי.
 
 ## 11. קלאסטר ו-spot-ים
 
@@ -973,7 +1108,19 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 - בתחרויות IOTA ליד אות הקריאה מופיעה ההפניה שנקראה; אם המכפיל כבר עבוד במצב של ה-spot אבל חסר במצב השני באותו פס, מופיע **→SSB** (או **→CW**), ובהגעת ה-spot הודעה קצרה למטה («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). זה חל על כל התחרויות שהמכפילים שלהן נספרים לפי מצב;
 - spot-ים של פסים מחוץ לתחרות אינם נכנסים; spot-ים של מצבים מחוץ לתחרות אינם מוצגים (המצב הוא זה שהוצהר ב-spot, אחרת הוא נגזר מהתדר);
 - **לחיצה** על spot: ‏QSY, אות הקריאה לשדה ומעבר ל-S&P, כמו ב-N1MM;
-- **Ctrl+Up / Ctrl+Down**: ה-spot הקודם או הבא בפס, תוך דילוג על הכפולים.
+- **Ctrl+Up / Ctrl+Down**: ה-spot הקודם או הבא בפס, תוך דילוג על הכפולים ועל ה-spot-ים שהמסננים מסתירים;
+- **בזמן שידור** (הודעת CW, ‏RTTY או קולית, מקלדת CW, ‏PTT סגור, או המכשיר שמדווח שהוא ב-TX) לחיצה על spot-ים ועל הסרגל, Ctrl+Up/Down, לחיצה על התוויות ועל הספקטרום של ה-panadapter וה-QSY שמבקש מודול ה-VHF **לא מזיזים את המכשיר**: מופיעה רק ההתראה «In trasmissione: QSY bloccato» (בשידור: QSY חסום). כך לחיצה מפוזרת לא משנה תדר (ואת הפס של המגבר או של מפענח הפסים) בזמן ש-RF יוצא.
+
+**מסננים.** הכפתור **Filtri** (מסננים) בכותרת ה-band map פותח תפריט; הבחירות נשמרות מהפעלה להפעלה וחלות גם על התוויות של ה-panadapter (ושל ה-panadapter במודול ה-VHF) ועל Ctrl+Up/Down:
+
+- **Nascondi i doppi** (הסתר כפולים);
+- **Nascondi i già collegati (banda e modo)** (הסתר שכבר קושרו (פס ואופן)): גם תחנות שהתקנון היה מתיר לקשר שוב;
+- **Solo moltiplicatori** (מכפילים בלבד);
+- **Punti minimi** (מינימום נקודות): רק spot-ים ששווים לפחות את הנקודות האלה (תחנות שאי אפשר לקשר נעלמות);
+- **המקורות**: spot-ים מהקלאסטר, RBN ו-skimmer-ים של הקלאסטר, ה-skimmer של המחשב הזה, צ'אט ON4KST (panadapter בלבד);
+- **Mostra tutto** (הצג הכול) מסיר את המסננים.
+
+כשמסנן פעיל הכפתור מודגש ואומר כמה spot-ים הוא מסתיר, למשל «Filtri (12)». התחנות האפורות שאי אפשר לקשר נשארות גלויות עד שמסנן מסיר אותן. spot-ים מוסתרים **נספרים בכל זאת** כתדרים תפוסים במרווחים הפנויים ל-CQ: כפול מוסתר לא גורם להופעת מרווח פנוי במקום שבו יש מישהו באוויר.
 
 בלי קלאסטר הלוח אומר «Cluster non collegato: Impostazioni › Rete.» (הקלאסטר אינו מחובר: הגדרות › רשת).
 
@@ -1013,13 +1160,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ שימו לב: הכללים של ARRL DX, ‏WAE, ‏All Asian ו-WW Digi מסומנים בקוד כטעוני בדיקה מול התקנון העדכני.
 
-## 13. רשת: Club Log, ‏QRZ, ניקוד מקוון, WSJT-X
+## 13. רשת: Club Log, ‏QRZ, ‏QLog, ניקוד מקוון, WSJT-X
 
 הכול ב-**Impostazioni › Rete…** (הגדרות › רשת…); עם OK החיבורים מתחילים מחדש.
 
 ### תוכנות אחרות (UDP)
 
-**Messaggi UDP come N1MM** (הודעות UDP כמו ב-N1MM) (אל 127.0.0.1:12060): RadioInfo כל שנייה ו-spot-ים, לתוכנות כמו HamContestMap, רוטורים וסטטיסטיקה. ה-QSO-ים יוצאים דרך נתיבי השליחה.
+**Messaggi UDP come N1MM** (הודעות UDP כמו ב-N1MM) (אל 127.0.0.1:12060): RadioInfo ו-spot-ים, לתוכנות כמו HamContestMap, רוטורים, סטטיסטיקה ו**מפענחי פסים ברשת**. ה-QSO-ים יוצאים דרך נתיבי השליחה. כמה יעדים מופרדים ברווח, למשל `127.0.0.1:12060 192.168.1.255:12060` (השני הוא ה-broadcast של הרשת הביתית).
+
+**RadioInfo** נשלח **מיד** בכל שינוי של פס, אופן, שידור (תחילת וסוף TX), split או תדר TX, ‏Run/S&P, וכשהתדר זז יותר מהסף **RadioInfo subito oltre (Hz)** (RadioInfo מיד מעל (Hz)) (ברירת מחדל 1000 Hz; תזוזות קטנות מצטברות). שינויים צפופים, כמו VFO שמסובבים מהר, נאספים: לכל היותר 5 מנות בשנייה, ותמיד נשלח המצב האחרון. בלי שינויים הוא נשלח בכל מקרה כל 10 שניות, כמו N1MM. במנה יש השדות של התיעוד של N1MM: `Freq` ו-`TXFreq` ב**עשרות Hz** ‏(14025.37 kHz = 1402537), `Mode` ‏(CW, ‏USB, ‏LSB, ‏RTTY…), `RadioNr`, `ActiveRadioNr` ו-`FocusRadioNr` (כיום 1), `IsTransmitting`, `IsRunning` ‏(Run = True, S&P = False), `IsSplit`, `OpCall` (המפעיל במשמרת), `FunctionKeyCaption` (מקש ה-F האחרון שהופעל), `RadioName` ו-`IsConnected` (המכשיר המחובר דרך CAT).
+
+**מפענחי פסים ברשת.** מפענחי פסים שקוראים את ה-RadioInfo של N1MM, כמו **StationLink 8** ו-**GhostBD** של HRS ‏(Ham Radio Server), מחליפים אנטנות ומסננים לפי `Freq` ו-`RadioNr`: הוסיפו ליעד את הכתובת של מפענח הפסים (או את ה-broadcast של הרשת) עם היציאה שהוא מאזין לה, בדרך כלל 12060. ב-StationLink הסקאלה היא «Hz per unit = 10». עם השליחה המיידית מפענח הפסים מחליף רגע אחרי החלפת הפס, ולא עד 10 שניות אחר כך.
 
 **Vie d'invio dei QSO** (נתיבי שליחת QSO): כל QSO שנרשם יוצא בכל הנתיבים המופעלים, כמה שרוצים, לכל אחד פורמט, כתובת ופורט משלו (כמה יעדים עם «;»):
 
@@ -1085,6 +1236,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **Cerca i nominativi su QRZ** (חיפוש אותות קריאה ב-QRZ): אחרי הפסקה קצרה בהקלדה, מתחת לשדה מופיעים שם, עיר, לוקייטור, QSL manager ו-LoTW. נתונים מלאים עם מנוי ה-XML של QRZ; בלעדיו, רק חלק. **Invia i QSO al logbook QRZ** (שליחת ה-QSO ליומן QRZ; ‏DXpedition, או גם בתחרויות) עם **Chiave API del logbook** (מפתח ה-API של היומן), שמעתיקים מהגדרות היומן ב-qrz.com.
 
 > ℹ הערה: בתחרויות האוסרות מסדי נתונים של אותות קריאה (WRTC) ה-check partial משתמש רק באותות הקריאה שכבר עבדתם, ו-N+1 ו-QRZ כבויים.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) הוא יומן התחנה של OK1MLG. עם **Invia i QSO a QLog** (שלח את ה-QSO-ים ל-QLog) (Impostazioni › Rete › QLog (הגדרות › רשת › QLog)) כל QSO שנרשם הולך גם ליומן של QLog, בכל התחרויות (כפולים לא). **File › Invia tutto il log a QLog** (קובץ › שלח את כל היומן ל-QLog) שולח את היומן כולו ומדלג על ה-QSO-ים שכבר יש ב-QLog (אותו אות קריאה, פס, אופן ודקה): אפשר לחזור על זה בלי ליצור כפילויות. יש שתי **Metodi** (שיטות):
+
+- **Database (qlog.db)** (מסד נתונים): YA-CONTEST כותב ישירות לקובץ של QLog. **File qlog.db** (קובץ qlog.db) ריק = ברירת המחדל: Windows ‏`%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux ‏`~/.local/share/hamradio/QLog/qlog.db` ‏(Flatpak ‏`~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS ‏`~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (עיון…) לקובץ אחר. לפני הכתיבה YA-CONTEST בודק את גרסת הסכמה של היומן (נבדק עד 45) ואת העמודות הדרושות: אם הוא לא מזהה אותן, הוא לא כותב ואומר זאת. כש-**Copia di sicurezza** (עותק גיבוי) פעיל, לפני הכתיבה הראשונה בכל הפעלה הוא מעתיק את qlog.db לצד המקור (`qlog.db.yacontest-data-ora.bak`, נשמרים 5 האחרונים). **Prova** (בדיקה) פותח את הקובץ לקריאה בלבד ומציג את הסכמה שלו.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST שולח כל QSO כמו ש-WSJT-X שולח אותו אל **Indirizzo UDP di QLog** (כתובת ה-UDP של QLog) (ברירת מחדל 127.0.0.1:2237; ב-QLog: הגדרות › WSJT-X). זו השיטה הבטוחה ביותר כש-QLog פתוח: QLog רושם את ה-QSO בעצמו, עם פרופיל התחנה שלו. אם גם YA-CONTEST מקבל מ-WSJT-X ביציאה 2237, שנו אחת משתי היציאות.
+
+מה עובר: אות קריאה, תאריך ושעה, תדר, פס, אופן ותת-אופן, דוחות, חילופי מידע שנשלחו והתקבלו (STX/SRX ו-STX_STRING/SRX_STRING), לוקייטור ומרחק אם יש, CONTEST_ID (שם ה-Cabrillo של התחרות), מפעיל, אות הקריאה והלוקייטור של התחנה, ארץ DXCC, יבשת, אזורי CQ ו-ITU (מ-cty.dat), הספק, הערה. שדות ADIF בלי עמודה ב-QLog (כמו חילופי המידע המלאים של YA-CONTEST) נכנסים לשדה «fields» של QLog ויוצאים שוב בייצואי ה-ADIF שלו.
+
+> ⚠ שימו לב: בשיטת מסד הנתונים כש-QLog פתוח, ה-QSO-ים נמצאים בקובץ מיד, אבל טבלת היומן של QLog לא מתרעננת מעצמה: QLog קורא את הטבלה מחדש כשמשנים מסנן או מחפשים, כשרושמים QSO ב-QLog או בהפעלה מחדש. YA-CONTEST כותב רק שורות חדשות ולעולם לא נוגע בשורות של QLog: **תיקונים ומחיקות שנעשו ב-YA-CONTEST לא מגיעים ל-QLog** (באף אחת משתי השיטות); יש לחזור עליהם ב-QLog.
 
 ## 14. ייצוא ושליחת היומן
 
@@ -1198,18 +1360,21 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 **Amplificatore** (מגבר): Modello, ‏Porta COM dell'ampli, ‏Velocità (0 = תקני לדגם), ‏Indirizzo IP (מגבר ברשת; ריק = יציאת COM), ‏Porta di rete (0 = תקנית), ‏Banda automatica (פעיל כברירת מחדל).
 
-**Rotore** (רוטור): Tipo, ‏Modello Hamlib rotore, ‏Porta rotore, ‏Indirizzo UDP (ברירת מחדל 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R (התקן OTRSP)): Dispositivo (ברירת מחדל ללא), ‏Porta COM del dispositivo, ‏Velocità (9600), ‏Cuffie (ברירת מחדל רק המכשיר שבפוקוס), ‏Banda al dispositivo (כבוי) והכפתור **Prova manuale…** (בדיקה ידנית…). פרטים בפרק 10, «SO2R: התקן OTRSP».
+
+**Rotore** (רוטור): Tipo, ‏Modello Hamlib rotore, ‏Porta rotore, ‏Indirizzo UDP (ברירת מחדל 127.0.0.1:12000), ‏Corsa massima (מעלות, 360–450, ברירת מחדל 360: מעל 360 ה-overlap, פרק 10).
 
 ### Rete (רשת)
 
 | חלק | תיבות |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (מהרשימה או כתובת שלכם), Indirizzo tuo n. 1 ו-n. 2, Connetti all'avvio |
-| Altri programmi | Messaggi UDP come N1MM ו-Destinazione; WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
+| Altri programmi | Messaggi UDP come N1MM, ‏Destinazione ו-RadioInfo subito oltre (Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
 | Punteggio online | Questo contest, Tutti i contest, Ogni (minuti), contestonlinescore.com con Nominativo e Password COSB, contestscope.com, contest.run con Utente e Password, Altri server con Utente e Password, Ultimo invio e Invia ora |
 | Backup | Cartella di copia |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
 | QRZ.com | Cerca i nominativi, Utente, Password, Invia i QSO al logbook, Anche nei contest, Chiave API del logbook |
+| QLog | Invia i QSO a QLog, ‏Metodo (Database או UDP), ‏File qlog.db ו-Sfoglia, ‏Copia di sicurezza, ‏Schemi più recenti, ‏Indirizzo UDP di QLog, ‏Prova |
 | Multi-operatore | Collega più postazioni, Questa postazione, Nome, Indirizzo della principale, Porta TCP, Parola segreta, Regole di trasmissione, Trasmettitore |
 
 המשמעות מוסברת בפרקים 11, 12 ו-13.
@@ -1222,7 +1387,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 | תפריט | פריטים |
 |---|---|
-| File | תחרות חדשה, פתיחת יומן, פתיחת תיקיית היומנים; **Esporta** (ייצוא: Cabrillo, ‏ADIF, ‏EDI, ‏CSV, תוויות QSL, סיכום ניקוד); **Importa** (ייבוא: יומן Cabrillo או ADIF, הגדרת N1MM, מאקרו N1MM); שליחת כל היומן ל-Club Log; הכנת יומני EDI לשליחה; בדיקת התקנון; יציאה (Alt+E) |
+| File | תחרות חדשה, פתיחת יומן, פתיחת תיקיית היומנים; **Esporta** (ייצוא: Cabrillo, ‏ADIF, ‏EDI, ‏CSV, תוויות QSL, סיכום ניקוד); **Importa** (ייבוא: יומן Cabrillo או ADIF, הגדרת N1MM, מאקרו N1MM); שליחת כל היומן ל-Club Log; שליחת כל היומן ל-QLog; הכנת יומני EDI לשליחה; בדיקת התקנון; יציאה (Alt+E) |
 | Modifica | ביטול השינוי האחרון ביומן (Ctrl+Shift+Z); עריכת ה-QSO הנבחר או האחרון (Ctrl+Shift+S); מחיקת ה-QSO הנבחר (Del); הערה ל-QSO הנוכחי (Alt+N) |
 | Visualizza | מכפילים לפי פס ולפי מצב (Ctrl+M); שעות פעילות והפסקות (Ctrl+O); מגמת ה-rate ‏(Ctrl+R); ניקוד (Alt+S); הצגה/הסתרה של ה-band map ‏(Ctrl+A); Panadapter (SDRplay / IC-7610); מפה בתחרויות VHF כן/לא; שורות היומן (הכול, 5, 10, 15, 20 אחרונות); פריסת הלוחות; גופנים וגודל; **Tema** (ערכת נושא: שש ערכות הנושא של NBMODES ועוד Arancione, ‏Verde ו-Rosso) |
 | Impostazioni | תחנה; נתוני התחרות הזו והקטגוריה; מכשיר, keyer ושמע; רשת; מאקרו והודעות קוליות (עם הכפתור לתיקייה `voce`); **Banche dati** (מסדי נתונים: הורדת cty.dat ו-MASTER.SCP, פתיחת התיקייה `dati`, רשימת IOTA: דף ההורדות והתיקייה, טעינה מחדש של מסדי הנתונים) |
@@ -1265,7 +1430,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 | Alt+Q | חלון QTC של WAE: קליטה, או שליחת הסדרה מחוץ לאירופה |
 | Shift+Alt+Q | מבקש «QTC?» ב-CW או ב-RTTY |
 | Ctrl+K, Alt+K | ב-CW מקלדת ה-CW; ב-RTTY מסגרת הטקסט החופשי |
-| Ctrl+Up / Ctrl+Down | ה-spot הקודם / הבא שאינו כפול (עובר ל-S&P) |
+| Ctrl+Up / Ctrl+Down | ה-spot הקודם / הבא שאינו כפול ואינו מוסתר על ידי המסננים (עובר ל-S&P; לא בזמן שידור) |
 | PgUp / PgDn | מהירות CW ‏±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | הרוטור לעבר התחנה |
@@ -1364,11 +1529,14 @@ YA-CONTEST היא תוכנה חופשית: GNU General Public License v3.0 או 
 | CAT ורוטורים | Hamlib (LGPL-2.1) |
 | רוטורים ו-CALL3 | רעיונות ומנהלי התקן מ-YA-ROT של IC8TEM |
 | Icom ברשת | הוסב מ-wfview ‏(GPL-3), שמבוסס בעצמו על kappanhang ‏(HA2NON, ES1AKOS, W6EL) |
+| תחנה מרוחקת IP-TRX-CTRL | פרוטוקול, הצפנה, צימוד, codec והסקופ של Icom נלקחו מ-IP-TRX-CTRL של IC8TEM ‏(AGPL-3.0, נעשה בו שימוש חוזר על ידי המחבר ב-YA-CONTEST תחת GPL-3.0) |
+| Opus | Concentus ‏(BSD-3-Clause, Logan Stromberg), על בסיס libopus של Xiph.Org ואחרים |
 | Italab | מ-PC Controller 1K של IC8TEM |
 | שמע | miniaudio |
 | הפחתת רעש ב-SSB | RNNoise 0.1.1 של Jean-Marc Valin, ‏Xiph.Org ו-Mozilla (‏BSD-3-Clause, הקובץ `RNNOISE-BSD.txt`) |
 | ארצות | cty.dat של AD1C ‏(country-files.com) |
 | אזורי CQ ו-ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| שליחה ל-QLog | פורמט מסד הנתונים והודעות ה-UDP נגזר מהקוד של QLog של OK1MLG ‏(GPL-3) |
 | ממשק | Avalonia (MIT); גופנים Inter ו-Roboto Mono ‏(SIL Open Font License) |
 | רעיונות ל-RTTY | MMTTY (AFC, ATC, מפל), 2Tone של G3YYD (raised cosine, השתקת אחד הצלילים, Repeat Match) |
 | הודעות קוליות | כמו WavPTT |

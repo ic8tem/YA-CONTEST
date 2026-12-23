@@ -763,6 +763,7 @@ Alles word ingestel in **Impostazioni › Radio, keyer e audio…** (Instellings
 | Icom in rete LAN (Icom oor LAN-netwerk) | protokol van RS-BA1, soos wfview: YA-CONTEST doen die UDP-aanmelding en Hamlib praat CI-V deur die plaaslike brug |
 | Kenwood TS-890 / TS-990 in rete LAN (oor LAN-netwerk) | KNS: YA-CONTEST doen die aanmelding en Hamlib praat CAT deur die plaaslike brug |
 | rigctld esterno (eksterne rigctld) | die daemon van Hamlib, op die ingetikte adres (verstek 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (afgeleë bediener) | die stasie se radio deur 'n IP-TRX-CTRL-bediener langs die radio: CAT, PTT, CW en klank geënkripteer oor die netwerk (sien «Afgeleë stasie met IP-TRX-CTRL») |
 
 Die lys van radio's kom uit die gelaaide Hamlib-biblioteek (anders uit `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache bo, dan die ander handelsmerke. Tik die eerste letters om te soek. Die getal tussen hakies is die Hamlib-model.
 
@@ -775,6 +776,58 @@ As die radio nie antwoord nie, probeer die program vanself weer. Die gelese frek
 Vir Icom en Kenwood oor die netwerk tik jy die radio se IP-adres, poort (0 = standaard: Icom 50001, Kenwood 60000), gebruiker en wagwoord in. Met **Audio dalla rete** (Klank oor die netwerk) gaan die ontvangs (CW, RTTY, waterval) en die uitsending van AFSK, stemboodskappe en TUNE via LAN, sonder klankkaart. Icom: klankstroom van die radio (poort 50003). Kenwood: VoIP KNS (UDP-poort 60001; in die kieslys van die radio moet die modulasiebron op LAN wees).
 
 > ⚠ Waarskuwing: Die netwerkklank moet nog getoets word: die formate is van wfview en open890 geneem. By die Kenwood weier die radio die verbinding as 'n ander program (ARCP-890) aan die radio gekoppel is.
+
+**Soos in IP-TRX-CTRL.** Die direkte verbinding met radio's op die netwerk gebruik 'n paar oplossings uit IP-TRX-CTRL (van IC8TEM):
+- Icom: die versoek vir die strome bevat altyd die radio se volledige identifiseerder (16 grepe), soos IP-TRX-CTRL en MSHV-IC8TEM: die IC-7300MK2 het dit nodig;
+- Icom: klank word nooit teen 24 kHz versoek nie (die radio's aanvaar daardie kombinasie maar stuur dan geen klank nie): 16 of 48 kHz word gebruik;
+- Icom: die **radio se scope** (CI-V-opdrag 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kom oor die netwerk se CI-V-stroom en word die panadapter: in **Impostazioni › Radio › Panadapter › Sorgente** (Instellings › Radio › Panadapter › Bron) kies «Spettro della radio» (Radio se spektrum). Die scope-reëls bereik nie Hamlib nie. As die radio ophou om dit te stuur (veranderinge in die scope-instellings), skakel die program dit ná 5 sekondes weer aan. Die IC-905 het vir nou geen scope oor die netwerk nie;
+- Kenwood TS-890S: die klank na die radio begin verswak (0,09, 'n meting van open890rc wat IP-TRX-CTRL oorgeneem het), omdat die radio volle skaal lank voor volle PCM bereik. Kontroleer die ALC die eerste keer.
+
+### Afgeleë stasie met IP-TRX-CTRL
+
+Met **IP-TRX-CTRL** ('n program van IC8TEM) dien 'n rekenaar langs die radio as **bediener**: dit beheer die radio (Hamlib, Icom of Kenwood op die netwerk, TCI) en stuur sy klank. Met die verbinding **IP-TRX-CTRL (server remoto)** (afgeleë bediener) neem YA-CONTEST die plek in van die grafiese kliënt van IP-TRX-CTRL: dit praat sy protokol direk, dus **is geen virtuele seriële poorte nodig nie** en geen programme tussenin nie. Die logger is op die operateur se rekenaar, die radio by die huis of by die klub.
+
+**Wat deurgaan.**
+- **CAT**: frekwensie, modus, split (VFO B). Die afgeleë radio se frekwensie is die program se normale frekwensie: bandmap, logboek, cluster, UDP-RadioInfo na die banddekodeerders volg die afgeleë radio.
+- **PTT**: vanuit die program (makro's, stemboodskappe, TUNE, PTT met die hand); YA-CONTEST hernu dit elke 250 ms en die bediener los dit self ná 1 sekonde sonder hernuwing (verbinding tydens uitsending verloor). Die rekenaar se PTT-metode (DTR/RTS, VOX) tel nie hier nie: die PTT gaan altyd deur die bediener.
+- **CW**: makro's en getikte teks gaan uit as teks, teen die spoed van YA-CONTEST. Die bediener stuur dit met die metode wat dáár gekies is (radio se keyer via CAT of sleutel op DTR/RTS): YA-CONTEST hoef dit nie te weet nie. In die onderste balk (wenk van «Remoto…») en in die instellings staan hoe die bediener werk, byvoorbeeld «PTT CAT · CW via CAT».
+- **Koptelefoonklank**: die ontvangs kom saamgepers aan (Opus, 16 kbit/s, 8 kHz) en gaan na die CW- en RTTY-dekodeerders, na die waterval en na die **koptelefoon wat aan die rekenaar gekoppel is** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Instellings › Radio › IP-TRX-CTRL › Rekenaar se koptelefoon)). Met geraasvermindering aan (Ctrl+Shift+N) gaan dit in SSB, AM en FM deur RNNoise.
+- **Mikrofoon en boodskappe**: in SSB, AM en FM gaan die rekenaar se mikrofoon tydens PTT na die radio; stemboodskappe (WAV), AFSK en TUNE gaan deur die netwerkklank en het voorrang bo die mikrofoon.
+- **Panadapter** (breëbandstroom, opsioneel): die radio se spektrum, as die bediener dit verskaf (op die bediener: Instellings › Panadapter). Bron van die panadapter: «Spettro della radio» (Radio se spektrum).
+
+> ⚠ Belangrik: Die afgeleë radio se klank is slegs hoorbaar deur die koptelefoon of luidsprekers wat **aan die rekenaar gekoppel is**. Die radio is ver weg: sy koptelefoonaansluiting en sy luidspreker is by die stasie.
+
+**Geen QSY tydens uitsending nie.** Terwyl uitgesaai word (PTT van die program of radio in uitsending volgens die bediener) kan frekwensie, modus en split nie verander word nie: die program sê dit met 'n waarskuwing. Die bediener weier dit ook (IP-TRX-CTRL se opsie «geen frekwensieveranderinge tydens uitsending nie»).
+
+**Berei die bediener voor (een keer).**
+1. Installeer IP-TRX-CTRL op die radio se rekenaar (weergawe 0.3.6 of later; getoets met 0.5.4) en stel dit op as **bediener** met radio en klank.
+2. In **Impostazioni › PORTE APERTE SUL ROUTER** (Instellings › OOP POORTE OP DIE ROETEERDER) kies twee vaste poorte, **Controllo** (Beheer, TCP) en **Audio** (Klank, TCP en UDP), en druk **Usa queste porte** (Gebruik hierdie poorte). Sonder vaste poorte kies die bediener by elke begin nuwes en YA-CONTEST sou dit nie ken nie.
+3. Van buite die huis: stuur die twee poorte op die stasie se roeteerder aan na die bediener-rekenaar (of gebruik 'n VPN). Op die plaaslike netwerk is niks nodig nie.
+
+**Koppel YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Instellings › Radio, keyer en klank › Verbinding): «IP-TRX-CTRL (server remoto)».
+2. Oortjie **IP-TRX-CTRL**: adres van die bediener (IP, naam of VPN-adres), beheerpoort en klankpoort.
+3. **Abbinamento** (Paring), slegs een keer: open «Abbina un nuovo client» (Paar 'n nuwe kliënt) op die bediener en tik in YA-CONTEST die **10-syfernommer** (geldig vir 10 minute), dan **Abbina** (Paar). Alternatiewelik die bediener se **vaste 12-syferkode**, as dit aktief is (kliënte wat so gepaar is, begin gewoonlik in **slegs luister**: hulle word op die bediener geaktiveer). Vergelyk die vingerafdruk wat gewys word (bv. «BA7E 5C3B AB82 5F24») met dié van die bediener, dan **OK**.
+4. Kies die rekenaar se koptelefoon en mikrofoon en die **Flusso a banda larga** (Breëbandstroom).
+
+Die outomatiese soektog na die bediener via MQTT-makelaars, die poortsiklus en die UPnP van die grafiese kliënt van IP-TRX-CTRL is nie in YA-CONTEST nie: adres en poorte word met die hand ingetik.
+
+**Breëbandstroom: Automatico / Sempre / Mai (Outomaties / Altyd / Nooit).** Opdragte en koptelefoonklank gaan altyd deur; die panadapter (en effens beter klank na die radio, Opus 24 in plaas van 16 kbit/s) slegs as die lyn dit kan hanteer.
+- **Automatico** (Outomaties, aanbeveel): elke 2 sekondes meet die program vertraging (ping), jitter en verlies van die klank en hoeveel van die verwagte klank aankom. As vir twee metings agtereenvolgens die verlies 3 % oorskry, die jitter 40 ms, die vertraging 400 ms, of minder as 85 % van die klank aankom, word die breëband **opgeskort**: slegs opdragte en koptelefoonklank bly oor. Dit kom terug ná 10 sekondes goeie lyn (verlies onder 1 %, jitter onder 20 ms, vertraging onder 250 ms); elke nuwe opskorting verdubbel die wagtyd (tot 2 minute), sodat die panadapter nie kom en gaan nie. Dit is dieselfde drempels as IP-TRX-CTRL 0.6.0.
+- **Sempre** (Altyd): die panadapter gaan deur selfs met 'n swak lyn (dit kan bandwydte van die klank wegneem).
+- **Mai** (Nooit): slegs opdragte en koptelefoonklank (stadige mobiele lyne, betaal per gebruik).
+
+In die **onderste balk** verskyn «Remoto: banda larga» (Afgeleë: breëband) of «Remoto: solo comandi e audio» (Afgeleë: slegs opdragte en klank, uitgelig), met die metings in die wenk; in die panadapter, totdat die spektrum aankom, die rede («banda larga sospesa, collegamento instabile» (breëband opgeskort, onstabiele verbinding)).
+
+**Ander kliënte.** 'n IP-TRX-CTRL-bediener laat een operateur op 'n slag uitsaai. As iemand reeds daar is, ontvang YA-CONTEST «server occupato» (bediener besig) en probeer self elke 30 sekondes weer, of gaan in **slegs luister** (klank en radio, geen uitsending nie). As die plaaslike operateur by die radio uitsaai, blokkeer die bediener afgeleë uitsending vir 'n paar minute en sê dit.
+
+**Sekuriteit.**
+- Alle verkeer (opdragte, klank, spektrum) is geënkripteer met **AES-256-GCM**; elke sessie het nuwe sleutels (ECDH P-256-uitruiling gewaarmerk met die paringsleutel: iemand wat die sleutel steel, kan nie vroeër opgeneemde sessies ontsyfer nie).
+- Die **paringsleutel** is in die instellings van YA-CONTEST (impostazioni.json) soos die wagwoorde van die radio's en dienste: gee daardie lêer nie aan ander nie. Om toegang te verwyder: op die bediener «togli l'accesso» (verwyder toegang) vir daardie kliënt, in YA-CONTEST «Dimentica» (Vergeet).
+- Nommers en sleutels gaan nooit in die logs nie: in `diagnosi/remoto.log` is daar slegs toestande en metings van die lyn.
+- Die bediener se **vaste kode** is gerieflik maar minder veilig as die tydelike nommer: gee dit slegs aan vertroude mense. Die bediener skort paring op ná te veel verkeerde kodes.
+- Die bediener se poorte wat op die internet oop is, aanvaar slegs gepaarde kliënte; met 'n VPN hoef hulle nie oopgemaak te word nie.
+- Die bediener besluit altyd oor CW en PTT: maksimum uitsaaityd, SWR-beskerming (uitsending geblokkeer met hoë SWR, ontsluiting vanaf die bediener), plaaslike operateur met voorrang.
 
 ### SDRplay in CW-ontvangs en diversity
 
@@ -930,6 +983,62 @@ Die kompetisiebande **blokkeer** die versterker **nooit** nie: buite die kompeti
 
 > ⚠ Waarskuwing: Die program beheer slegs die uitsendings wat deur hom gaan. Voetskakelaar-PTT, VOX of 'n sleutel aan die radio gekoppel, en versterkers wat die radio self volg (CAT, BCD, Flex), ontsnap die beheer: die program kan die versterker slegs op STBY stel. Vir 'n veilige blokkering is hardeware nodig (byvoorbeeld die INHIBIT-lyn van die KPA500 en die KPA1500).
 
+#### ACOM 2000A: opwarming, hoogspanning en «antwoord nie»
+
+By aanskakeling warm die buise van die 2000A vir **2 en 'n half minuut** op (ACOM-handleiding, afd. 4.1; minder as jy dit binne 'n minuut ná afskakeling weer aanskakel). Gedurende hierdie tyd bly die versterker in STBY en word slegs met die radio uitgesaai.
+
+- In die onderste balk verskyn **RISCALDAMENTO 2:13** (OPWARMING 2:13) met die aftelling. Die telling begin by die versterker se boodskap «aanskakeling voltooi», of by die aanskakelpuls wat die program gestuur het.
+- **OPER bly geblokkeer** totdat die versterker die hoogspanning bevestig: boodskap «HV ON», oorgang na OPERATE, of 'n meting van die hoogspanning bo 1000 V. As die telling nul bereik sonder bevestiging, wys die balk **RISCALDAMENTO: attesa alta tensione** (OPWARMING: wag vir hoogspanning) en OPER bly geblokkeer. 'n Klik op OPER wys die rede.
+- As die program aan 'n 2000A koppel wat reeds aan is, kom die hoogspanning binne 'n paar sekondes uit die metings (die paar «pl» in die standaardmetings). Totdat dit aankom, wys die balk **HV non confermata** (HV nie bevestig nie).
+- Ná afskakeling (opdrag of knoppie van die afstandbeheer) verskyn **RAFFREDDAMENTO** (AFKOELING) met die minute wat verloop het: die waaiers draai totdat die versterker self afskakel.
+
+**Amplificatore non risponde: è acceso?** (Versterker antwoord nie: is dit aan?) As die versterker (ACOM S of 2000A) vir 5 sekondes niks stuur nie, verskyn hierdie waarskuwing. As die program dit kan aanskakel (DTR/RTS-lyne, by verstek albei), het die waarskuwing die knoppie **Accendi** (Skakel aan): dit stuur die puls op die poort se DTR/RTS-lyne (3 sekondes vir die 2000A, 1 vir die S). Die 2000A se protokol het geen aanskakelopdrag nie: 'n kabel wat DTR/RTS na die aanskakelinset bring, is nodig. Solank die versterker stil is, skakel 'n **klik op die status** van die versterker dit ook aan in plaas van OPER/STBY te wissel. Ná 'n beveelde afskakeling verskyn die waarskuwing nie, maar die klik om aan te skakel bly.
+
+**Foutboodskappe van die 2000A.** Die versterker stuur foute as 'n nommer (Exx) en 'n parameter. Nóg die protokol nóg die amptelike handleiding sê met watter teks elke nommer ooreenstem, dus wys die balk «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Fout Exx (parameter yy): die boodskap is op die skerm van die ACOM-afstandbeheer). Die ware teks is op die skerm. Hieronder die boodskappe van tabel 8-1 van die ACOM 2000A-handleiding (Julie 2020), vertaal, met die aanbevole oplossing. Die waarskuwings V1–V4 (verwyder aandrywing, aandrywing te hoog, gebruikersdata verlore, batterywaarskuwing) het reeds hul naam.
+
+| Boodskap op die skerm | In Afrikaans | Wat om te doen |
+|---|---|---|
+| ADC - OVERFLOW | A/D-omsetter buite skaal | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | fout in die antennabeheereenheid | kontroleer die kabel tussen die INTERFACE-aansluiting en die antenna-eenheid |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antennarelê gesluit (of oop) wanneer dit nie behoort te wees nie | CTR |
+| ARC FAULT | ontlading (boog) | probeer weer; kontroleer kabel, skakelaar, antenna en grond (los kontakte, isolasie) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | outomatiese beskerming: aandrywing verwyder | die aandrywing is nie binne 10 s ná «REMOVE AND REDUCE DRIVE POWER» verwyder nie |
+| BAND SWITCH SYSTEM MALFUNCTION | fout in die bandskakelaar | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | fout of voorspanning te laag | SP5; CTR |
+| CAT CONNECTION FAULT | fout in die CAT-verbinding | kontroleer die CAT-kabel en die CAT-instellings van versterker en radio |
+| COVER INTERLOCK OPEN | veiligheidskakelaar van die deksel oop | kontroleer die deksel; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF teenwoordig op die verkeerde tyd | drywing geïnduseer deur 'n nabye sender? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | aandryffrekwensie buite bereik | kontroleer die radio se frekwensie; SP5 |
+| DRIVE POWER TOO HIGH | aandrywing te hoog | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | oormatige skermrooster- / anodestroom | RPA |
+| FREQUENCY VIOLATION | frekwensie nie toegelaat nie | die handelaar se aktivering vir daardie band is nodig (lisensie) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | uitlaatlug van die voorste / agterste buis te warm | luginlate (agter) en uitlaat (bo die buise) oop; RPA |
+| G1: EXCESSIVE GRID CURRENT | oormatige beheerroosterstroom | RPA |
+| G2: CURRENT TOO HIGH | skermroosterstroom te hoog | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | fout in die skermroosterkring | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | skermroosterspanning te hoog / laag | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | gloeidraadstroom / -spanning buite perke | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | gloeidrade aan voordat die wagtyd begin het | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | hoogspanning te hoog / laag | RETE |
+| HV TOO LOW AT POWER ON | hoogspanning te laag by aanskakeling | kontroleer die transformator se aansluiting (ACOM-handleiding, afd. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | skermrooster- / beheerrooster- / anodestroom teenwoordig wanneer dit nul moet wees | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | insetrelê gesluit wanneer dit oop moet wees | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | fout in die LOAD- / TUNE-kapasitor | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | gestoorde data verlore: kontroleer die battery | ACOM-handleiding, afd. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | battery pap, data in gevaar | ACOM-handleiding, afd. 8.2 |
+| LOW AIRFLOW | onvoldoende lugvloei | luginlate oop; RPA |
+| LOW GAIN | lae wins | RPA; kontroleer die kabel tussen die radio se uitset en die versterker se inset |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | konflik in die mikroverwerker / fout in die QSK | SP5 (vir die QSK ook CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | motorspanning te hoog / laag | RETE (te laag: kontroleer ook die transformator) |
+| REFLECTED POWER TOO HIGH | weerkaatste drywing te hoog | kontroleer kabel, skakelaar, antenna en grond; stel die antenna vir minimum SWR of gebruik 'n tuner; probeer 'n ander antenna; RF geïnduseer deur 'n nabye sender? |
+| REMOVE AND REDUCE DRIVE POWER | verwyder en verminder die aandrywing | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF op die anode / rooster wanneer dit nul moet wees | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | skermspanning teenwoordig voor die einde van die wagtyd | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | interne voeding buite perke | RETE |
+
+Afkortings: **SP5** = skakel die versterker vir 5 minute af en probeer weer; **RPA** = verminder die radio se aandrywing en doen AUTO TUNE; **RETE** = kontroleer die netspanning en dat dit met die spanningskeuseskakelaar ooreenstem; **CTR** = kontroleer die beheerkabel van die radio na die KEY-IN-inset.
+
+
 ### Rotors
 
 | Tipe | Verbinding |
@@ -943,6 +1052,32 @@ Die kompetisiebande **blokkeer** die versterker **nooit** nie: buite die kompeti
 **Outomatiese draai** (opsioneel, veld in Impostazioni › Radio (Instellings › Radio), oortjie Rotore (Rotor)): as die lokator van die stasie in die roepseinveld bekend is (getik, uit die call history of uit die KST-klets), draai die rotor ná 1,2 sekondes sonder tik vanself na dit; dit beweeg nie vir verskille onder 3° nie.
 
 **Alt+L** draai die rotor na die stasie in die roepseinveld (uit die azimut van die land of uit die lokator); **Alt+Shift+L** lang pad (long path). Die azimut verskyn in die status van die radio en op die lokatorkaart.
+
+**Rotors met oorvleueling (overlap).** Sommige rotors draai verder as 'n volle sirkel, tot 450° (bv. Yaesu G-450/G-800/G-1000 met die GS-232, baie SPID's). In **Impostazioni › Radio, linguetta Rotore** (Instellings › Radio, oortjie Rotor) gaan die **Corsa massima (gradi)** (Maksimum beweging (grade)) van 360 (verstek: geen overlap nie) tot 450. Bo 360 neem die program die **kortste pad** vanaf die huidige posisie: as die antenna op 400° is (dit is 40° in die overlap) en jy vra 30°, gaan die rotor na 390° in plaas van 370° terug te draai; van 350° na 10° gaan dit oor noord en stop op 370°. 'n Bestemming wat met +360° die beweging sou oorskry, bly die normale een. As die rotor nie sy posisie meld nie, geld die laaste beveelde een. Dit geld vir gs232, spid, easycomm en hamlib (vir Hamlib, kontroleer dat die model meer as 359° aanvaar); PstRotator en YA-ROT hanteer die overlap self, prosistel en dcu1 bly tussen 0 en 360°.
+
+### SO2R: OTRSP-toestel
+
+YA-CONTEST beheer SO2R-skakelaars met die **OTRSP**-protokol (Open Two Radio Switching Protocol van K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI en soortgelyke. Dit word ingestel in **Impostazioni › Radio, keyer e audio › SO2R** (Instellings › Radio, keyer en klank › SO2R).
+
+| Blokkie | Verstek | Wat dit doen |
+|---|---|---|
+| Dispositivo (Toestel) | geen | OTRSP |
+| Porta COM del dispositivo (Toestel se COM-poort) | | seriële poort (ook virtueel) van die skakelaar |
+| Velocità (Spoed) | 9600 | 9600 8N1 volgens die protokol |
+| Cuffie (Koptelefoon) | slegs die radio met die fokus | mono (RX1/RX2), stereo met radio 1 links (RX1S/RX2S), omgekeerde stereo (RX1R/RX2R) |
+| Banda al dispositivo (Band na die toestel) | af | stuur by elke bandverandering BAND1 en AUX1 met die Yaesu-BCD-kode (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), vir die hulpuitsette wat as banddekodeerder gebruik word |
+
+Wat die program doen:
+
+- By die begin vra dit naam en firmware (**?NAME**, **?FW**) en wys dit in die balk; sommige toestelle antwoord nie, en die opdragte word in elk geval gestuur. Dan stuur dit **TX1** en die koptelefoonkeuse vir die radio met die fokus.
+- **Voor elke uitsending** van die program (CW, RTTY, stem, TUNE) bring dit die uitsaaifokus na die radio wat uitsaai (TX1/TX2) en wag 20 ms vir die relês. **Nooit tydens uitsending nie**: die opdrag word geweier.
+- Die koptelefoon volg die radio met die fokus, in die gekose modus. As die toestel nie stereo, of die omgekeerde, kan doen nie, gebruik dit wat dit kan doen (reël van die protokol).
+- As die toestel vra om die uitsending te onderbreek (gebeurtenis **$AB**, byvoorbeeld omdat jy tydens die PTT van radio verwissel het op sy paneel), onderbreek die program dit.
+- PTT en CW kan deur die RTS- (PTT) en DTR-lyne (CW) van dieselfde poort gaan: kies daardie poort vir die PTT (rts) en vir die CW (dtr) in die oortjie **Trasmissione** (Uitsending).
+
+**Handtoets**: die knoppie **Prova manuale…** (Handtoets…) open 'n paneel met TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, die AUX1-uitset en die navrae «?» (ping), ?NAME, ?FW, ?TX en ?RX. Daaronder is die log van wat oor die poort gaan. Dit gebruik die toestel wat reeds aan is, of open die poort wat in die venster gekies is.
+
+> ⚠ Waarskuwing: Vandag beheer YA-CONTEST **slegs een radio**: die fokus is altyd op radio 1, en radio 2 kan slegs vanaf die handpaneel getoets word. Vir volledige SO2R ontbreek die tweede radio (CAT), die tweede invoerreël, die sleutels om fokus en stereo te verwissel (soos DXLog se Ctrl+Alt) en afwisselende CQ tussen die twee radio's. Die protokol is met 'n gesimuleerde toestel getoets, nie met 'n regte skakelaar nie.
 
 ## 11. Cluster en spots
 
@@ -973,7 +1108,19 @@ Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huid
 - in IOTA-kompetisies staan die gelese verwysing langs die roepsein; as die vermenigvuldiger reeds in die modus van die spot gewerk is maar in die ander modus op dieselfde band ontbreek, verskyn **→SSB** (of **→CW**), en wanneer die spot aankom 'n kort boodskap onder («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Dit geld vir alle kompetisies waarvan die vermenigvuldigers per modus tel;
 - spots van bande buite die kompetisie kom nie in nie; spots van modusse buite die kompetisie word nie gewys nie (die modus is dié wat deur die spot verklaar word, anders word dit uit die frekwensie afgelei);
 - **klik** op 'n spot: QSY, roepsein in die veld en oorskakeling na S&P, soos N1MM;
-- **Ctrl+↑ / Ctrl+↓**: vorige of volgende spot op die band, met die duplikate oorgeslaan.
+- **Ctrl+↑ / Ctrl+↓**: vorige of volgende spot op die band, met die duplikate en die spots wat deur die filters versteek is oorgeslaan;
+- **tydens uitsending** (CW-, RTTY- of stemboodskap, CW-sleutelbord, PTT gesluit, of die radio wat sê dat dit in TX is) skuif kliks op spots en op die liniaal, Ctrl+↑/↓, kliks op die etikette en op die panadapter se spektrum en QSY's wat die VHF-module vra, **nie die radio nie**: slegs die waarskuwing «In trasmissione: QSY bloccato» (Tydens uitsending: QSY geblokkeer) verskyn. So verander 'n onoplettende klik nie die frekwensie (en die band van die versterker of die banddekodeerder) terwyl RF uitgaan nie.
+
+**Filters.** Die knoppie **Filtri** (Filters) in die titel van die bandmap open 'n kieslys; die keuses bly behou van een begin tot die volgende en geld ook vir die etikette van die panadapter (en van die panadapter in die VHF-module) en vir Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Versteek duplikate);
+- **Nascondi i già collegati (banda e modo)** (Versteek reeds gewerkte (band en modus)): ook die stasies wat die reëls sou toelaat om weer te werk;
+- **Solo moltiplicatori** (Slegs vermenigvuldigers);
+- **Punti minimi** (Minimum punte): slegs die spots wat minstens soveel punte werd sou wees (stasies wat nie gewerk kan word nie, verdwyn);
+- die **bronne**: cluster-spots, RBN en skimmers van die cluster, skimmer van hierdie rekenaar, ON4KST-klets (slegs panadapter);
+- **Mostra tutto** (Wys alles) verwyder die filters.
+
+Met 'n filter aan is die knoppie vetgedruk en sê dit hoeveel spots dit versteek, bv. «Filtri (12)». Die grys stasies wat nie gewerk kan word nie, bly sigbaar totdat 'n filter hulle verwyder. Versteekte spots **tel steeds** as besette frekwensies in die vrye ruimtes vir CQ: 'n versteekte duplikaat laat nie 'n vrye ruimte verskyn waar iemand in die lug is nie.
 
 Sonder cluster sê die paneel «Cluster non collegato: Impostazioni › Rete.» (Cluster nie gekoppel nie: Instellings › Netwerk.).
 
@@ -1013,13 +1160,17 @@ Voor elke uitsending (makro, stem, TUNE, CW-sleutelbord) vra die posisie toestem
 
 > ⚠ Waarskuwing: Die reëls van ARRL DX, WAE, All Asian en WW Digi is in die kode gemerk as iets wat teen die huidige reëls nagegaan moet word.
 
-## 13. Netwerk: Club Log, QRZ, aanlyn telling, WSJT-X
+## 13. Netwerk: Club Log, QRZ, QLog, aanlyn telling, WSJT-X
 
 Alles in **Impostazioni › Rete…** (Instellings › Netwerk…); met OK begin die verbindings weer.
 
 ### Ander programme (UDP)
 
-**Messaggi UDP come N1MM** (UDP-boodskappe soos N1MM) (na 127.0.0.1:12060): RadioInfo elke sekonde en spots, vir programme soos HamContestMap, rotors en statistieke. Die QSO's gaan uit via die stuurroetes.
+**Messaggi UDP come N1MM** (UDP-boodskappe soos N1MM) (na 127.0.0.1:12060): RadioInfo en spots, vir programme soos HamContestMap, rotors, statistieke en **banddekodeerders op die netwerk**. Die QSO's gaan uit via die stuurroetes. Verskeie bestemmings word met 'n spasie geskei, bv. `127.0.0.1:12060 192.168.1.255:12060` (die tweede is die uitsaai-adres (broadcast) van die tuisnetwerk).
+
+**RadioInfo** word **dadelik** gestuur by elke verandering van band, modus, uitsending (begin en einde van TX), split of TX-frekwensie, Run/S&P, en wanneer die frekwensie meer as die drempel **RadioInfo subito oltre (Hz)** (RadioInfo dadelik bo (Hz)) skuif (verstek 1000 Hz; klein skuiwe word bymekaargetel). Digte veranderinge, soos 'n vinnig gedraaide VFO, word versamel: hoogstens 5 pakkies per sekonde, en die laaste toestand word altyd gestuur. Sonder veranderinge word dit in elk geval elke 10 sekondes gestuur, soos N1MM. Die pakkie het die velde van die N1MM-dokumentasie: `Freq` en `TXFreq` in **tiene van Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` en `FocusRadioNr` (vandag 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (die operateur aan diens), `FunctionKeyCaption` (die laaste F-sleutel wat gebruik is), `RadioName` en `IsConnected` (die radio wat via CAT gekoppel is).
+
+**Banddekodeerders op die netwerk.** Banddekodeerders wat N1MM se RadioInfo lees, soos die **StationLink 8** en die **GhostBD** van HRS (Ham Radio Server), skakel antennas en filters volgens `Freq` en `RadioNr`: voeg by die bestemming die adres van die banddekodeerder (of die netwerk se uitsaai-adres) met die poort waarop dit luister, gewoonlik 12060. In die StationLink is die skaal «Hz per unit = 10». Met die dadelike versending skakel die banddekodeerder 'n oomblik ná die bandverandering, nie tot 10 sekondes later nie.
 
 **Vie d'invio dei QSO** (Stuurroetes vir QSO's): elke gelogde QSO gaan uit op al die roetes wat aan is, soveel as wat jy wil, elk met sy eie formaat, adres en poort (meer bestemmings met «;»):
 
@@ -1085,6 +1236,17 @@ Met **Invia i QSO a Club Log** (Stuur QSO's na Club Log) gaan elke pas gelogde Q
 **Cerca i nominativi su QRZ** (Soek roepseine op QRZ): ná 'n kort tikpouse verskyn naam, stad, lokator, QSL-bestuurder en LoTW onder die veld. Volledige data met die XML-intekening van QRZ; daarsonder net 'n deel. **Invia i QSO al logbook QRZ** (Stuur QSO's na die QRZ-logboek; DXpedition, of ook in kompetisies) met die **Chiave API del logbook** (API-sleutel van die logboek), wat uit die instellings van die logboek op qrz.com gekopieer word.
 
 > ℹ Nota: In kompetisies wat databasisse van roepseine verbied (WRTC), gebruik die check partial net die reeds gewerkte roepseine, en N+1 en QRZ is af.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) is die stasielogboek van OK1MLG. Met **Invia i QSO a QLog** (Stuur QSO's na QLog) (Impostazioni › Rete › QLog (Instellings › Netwerk › QLog)) gaan elke aangetekende QSO ook in QLog se logboek, in alle kompetisies (duplikate nie). **File › Invia tutto il log a QLog** (Lêer › Stuur hele logboek na QLog) stuur die hele logboek en slaan die QSO's oor wat QLog reeds het (dieselfde roepsein, band, modus en minuut): dit kan herhaal word sonder om duplikate te skep. Daar is twee **Metodi** (Metodes):
+
+- **Database (qlog.db)** (Databasis): YA-CONTEST skryf direk in QLog se lêer. **File qlog.db** (Lêer qlog.db) leeg = die verstek een: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Blaai…) vir 'n ander lêer. Voor dit skryf, kontroleer YA-CONTEST die weergawe van die logboek se skema (getoets tot 45) en die kolomme wat nodig is: as dit hulle nie herken nie, skryf dit nie en sê dit. Met **Copia di sicurezza** (Rugsteunkopie) aan, kopieer dit voor die eerste skryf van elke sessie qlog.db langs die oorspronklike (`qlog.db.yacontest-data-ora.bak`, die laaste 5 word gehou). **Prova** (Toets) open die lêer slegs vir lees en wys sy skema.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST stuur elke QSO soos WSJT-X dit stuur na die **Indirizzo UDP di QLog** (QLog se UDP-adres) (verstek 127.0.0.1:2237; in QLog: Instellings › WSJT-X). Dit is die veiligste metode terwyl QLog oop is: QLog teken die QSO self aan, met sy stasieprofiel. As YA-CONTEST ook van WSJT-X op 2237 ontvang, verander een van die twee poorte.
+
+Wat deurgaan: roepsein, datum en tyd, frekwensie, band, modus en submodus, verslae, gestuurde en ontvangde uitruil (STX/SRX en STX_STRING/SRX_STRING), lokator en afstand as daar is, CONTEST_ID (Cabrillo-naam van die kompetisie), operateur, roepsein en lokator van die stasie, DXCC-land, kontinent, CQ- en ITU-sones (uit cty.dat), drywing, kommentaar. ADIF-velde sonder 'n kolom in QLog (soos die volledige uitruil van YA-CONTEST) gaan in QLog se veld «fields» en kom weer uit in sy ADIF-uitvoere.
+
+> ⚠ Waarskuwing: Met die Databasis-metode en QLog oop is die QSO's dadelik in die lêer, maar QLog se logboektabel verfris nie vanself nie: QLog lees die tabel weer wanneer jy die filter verander of soek, wanneer jy 'n QSO in QLog aanteken of by herbegin. YA-CONTEST skryf slegs nuwe rye en raak nooit QLog s'n nie: **regstellings en uitvees wat in YA-CONTEST gedoen is, bereik nie QLog nie** (met geeneen van die twee metodes nie); dit moet in QLog herhaal word.
 
 ## 14. Uitvoer en indien van die logboek
 
@@ -1198,18 +1360,21 @@ Met OK word die kompetisie weer oopgemaak en die punte herbereken.
 
 **Amplificatore** (Versterker): Modello (Model), Porta COM dell'ampli (COM-poort van die versterker), Velocità (Spoed; 0 = standaard van die model), Indirizzo IP (IP-adres; versterker op netwerk; leeg = COM-poort), Porta di rete (Netwerkpoort; 0 = standaard), Banda automatica (Outomatiese band, by verstek aan).
 
-**Rotore** (Rotor): Tipo (Tipe), Modello Hamlib rotore (Hamlib-model van rotor), Porta rotore (Rotorpoort), Indirizzo UDP (UDP-adres, verstek 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R (OTRSP-toestel)): Dispositivo (Toestel, verstek geen), Porta COM del dispositivo (Toestel se COM-poort), Velocità (Spoed) (9600), Cuffie (Koptelefoon, verstek slegs die radio met die fokus), Banda al dispositivo (Band na die toestel) (af) en die knoppie **Prova manuale…** (Handtoets…). Besonderhede in hoofstuk 10, «SO2R: OTRSP-toestel».
+
+**Rotore** (Rotor): Tipo (Tipe), Modello Hamlib rotore (Hamlib-model van rotor), Porta rotore (Rotorpoort), Indirizzo UDP (UDP-adres, verstek 127.0.0.1:12000), Corsa massima (Maksimum beweging) (grade, 360–450, verstek 360: bo 360 die overlap, hoofstuk 10).
 
 ### Rete (Netwerk)
 
 | Afdeling | Velde |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (lys of eie adres), Indirizzo tuo n. 1 e n. 2 (Eie adres nr. 1 en nr. 2), Connetti all'avvio (Koppel by begin) |
-| Altri programmi (Ander programme) | Messaggi UDP come N1MM (UDP-boodskappe soos N1MM) e Destinazione (Bestemming); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-poort), Indirizzo multicast (Multicast-adres) |
+| Altri programmi (Ander programme) | Messaggi UDP come N1MM (UDP-boodskappe soos N1MM), Destinazione (Bestemming) e RadioInfo subito oltre (Hz) (RadioInfo dadelik bo (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-poort), Indirizzo multicast (Multicast-adres) |
 | Punteggio online (Aanlyn telling) | Questo contest (Hierdie kompetisie), Tutti i contest (Alle kompetisies), Ogni (minuti) (Elke (minute)), contestonlinescore.com met Nominativo en Password COSB (COSB-roepsein en -wagwoord), contestscope.com, contest.run met Utente (Gebruiker) en Password, Altri server (Ander bedieners) met Utente en Password, Ultimo invio (Laaste versending) en Invia ora (Stuur nou) |
 | Backup (Rugsteun) | Cartella di copia (Kopieervouer) |
 | Club Log | Invia i QSO (Stuur QSO's), Anche nei contest (Ook in kompetisies), E-mail (E-pos), Password (Wagwoord), Nominativo del log (Roepsein van die logboek), Chiave API (API-sleutel) |
 | QRZ.com | Cerca i nominativi (Soek roepseine), Utente (Gebruiker), Password (Wagwoord), Invia i QSO al logbook (Stuur QSO's na die logboek), Anche nei contest, Chiave API del logbook (API-sleutel van die logboek) |
+| QLog | Invia i QSO a QLog (Stuur QSO's na QLog), Metodo (Metode: Database of UDP), File qlog.db en Sfoglia (Blaai), Copia di sicurezza (Rugsteunkopie), Schemi più recenti (Nuwer skemas), Indirizzo UDP di QLog (QLog se UDP-adres), Prova (Toets) |
 | Multi-operatore (Multi-operateur) | Collega più postazioni (Koppel verskeie posisies), Questa postazione (Hierdie posisie), Nome (Naam), Indirizzo della principale (Adres van die hoofposisie), Porta TCP (TCP-poort), Parola segreta (Geheime woord), Regole di trasmissione (Uitsaaireëls), Trasmettitore (Sender) |
 
 Die betekenis is in hoofstukke 11, 12 en 13.
@@ -1222,7 +1387,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 
 | Kieslys | Items |
 |---|---|
-| File (Lêer) | Nuwe kompetisie, Maak logboek oop, Maak logboekvouer oop; **Esporta** (Voer uit: Cabrillo, ADIF, EDI, CSV, QSL-etikette, opsomming van die telling); **Importa** (Voer in: Cabrillo- of ADIF-logboek, N1MM-definisie, N1MM-makro's); Stuur hele logboek na Club Log; Berei die EDI-logboeke vir instuur voor; Kontrole van die reëls; Verlaat (Alt+E) |
+| File (Lêer) | Nuwe kompetisie, Maak logboek oop, Maak logboekvouer oop; **Esporta** (Voer uit: Cabrillo, ADIF, EDI, CSV, QSL-etikette, opsomming van die telling); **Importa** (Voer in: Cabrillo- of ADIF-logboek, N1MM-definisie, N1MM-makro's); Stuur hele logboek na Club Log; Stuur hele logboek na QLog; Berei die EDI-logboeke vir instuur voor; Kontrole van die reëls; Verlaat (Alt+E) |
 | Modifica (Wysig) | Ontdoen laaste wysiging aan logboek (Ctrl+Shift+Z); Wysig gekose QSO of die laaste (Ctrl+Shift+S); Skrap gekose QSO (Del); Nota vir die huidige QSO (Alt+N) |
 | Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Aktiwiteitsure en pouses (Ctrl+O); Rate-verloop (Ctrl+R); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES plus Arancione, Verde en Rosso) |
 | Impostazioni (Instellings) | Stasie; Data en kategorie van hierdie kompetisie; Radio, keyer en klank; Netwerk; Makro's en stemboodskappe (met die knoppie vir die vouer `voce`); **Banche dati** (Databasisse: laai cty.dat en MASTER.SCP af, maak die vouer `dati` oop, IOTA-lys: aflaaibladsy en vouer, laai die databasisse weer) |
@@ -1265,7 +1430,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Alt+Q | QTC-venster van die WAE: ontvangs, of stuur van die reeks van buite Europa |
 | Shift+Alt+Q | vra «QTC?» in CW of RTTY |
 | Ctrl+K, Alt+K | in CW die CW-sleutelbord; in RTTY die paneel vir vrye teks |
-| Ctrl+↑ / Ctrl+↓ | vorige / volgende spot wat nie 'n duplikaat is nie (skakel oor na S&P) |
+| Ctrl+↑ / Ctrl+↓ | vorige / volgende spot wat nie 'n duplikaat is nie en nie deur die filters versteek is nie (skakel oor na S&P; nie tydens uitsending nie) |
 | PgUp / PgDn | CW-spoed ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotor na die stasie |
@@ -1364,11 +1529,14 @@ YA-CONTEST is vrye sagteware: GNU General Public License v3.0 of later (lêer `L
 | CAT en rotors | Hamlib (LGPL-2.1) |
 | Rotors en CALL3 | idees en drywers uit YA-ROT van IC8TEM |
 | Icom oor die netwerk | oorgedra van wfview (GPL-3), self gebaseer op kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Afgeleë stasie IP-TRX-CTRL | protokol, enkripsie, paring, kodek en Icom-scope oorgeneem uit IP-TRX-CTRL van IC8TEM (AGPL-3.0, deur die outeur in YA-CONTEST onder GPL-3.0 hergebruik) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), volgens libopus van Xiph.Org en ander |
 | Italab | uit PC Controller 1K van IC8TEM |
 | Klank | miniaudio |
 | Geraasvermindering in SSB | RNNoise 0.1.1 deur Jean-Marc Valin, Xiph.Org en Mozilla (BSD-3-Clause, lêer `RNNOISE-BSD.txt`) |
 | Lande | cty.dat van AD1C (country-files.com) |
 | CQ- en ITU-sones | HB9HIL/hamradio-zones-geojson (MIT) |
+| Stuur na QLog | formaat van die databasis en van die UDP-boodskappe afgelei uit die kode van QLog van OK1MLG (GPL-3) |
 | Koppelvlak | Avalonia (MIT); lettertipes Inter en Roboto Mono (SIL Open Font License) |
 | Idees vir RTTY | MMTTY (AFC, ATC, waterval), 2Tone van G3YYD (raised cosine, demping van een toon, Repeat Match) |
 | Stemboodskappe | soos WavPTT |

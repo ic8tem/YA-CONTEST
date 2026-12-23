@@ -763,6 +763,7 @@ Everything is set in **Impostazioni › Radio, keyer e audio…** (Settings › 
 | Icom in rete LAN (Icom on LAN) | RS-BA1 protocol, as in wfview: YA-CONTEST does the UDP login and Hamlib talks CI-V through the local bridge |
 | Kenwood TS-890 / TS-990 in rete LAN (on LAN) | KNS: YA-CONTEST does the login and Hamlib talks CAT through the local bridge |
 | rigctld esterno (external rigctld) | the Hamlib daemon, at the address entered (default 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (remote server) | the station radio through an IP-TRX-CTRL server next to the radio: CAT, PTT, CW and audio encrypted over the network (see «Remote station with IP-TRX-CTRL») |
 
 The radio list comes from the loaded Hamlib library (otherwise from `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache at the top, then the other makes. Type the first letters to search. The number in brackets is the Hamlib model.
 
@@ -775,6 +776,58 @@ If the radio does not respond, the program retries on its own. The frequency rea
 For networked Icom and Kenwood enter the radio's IP address, port (0 = standard: Icom 50001, Kenwood 60000), user and password. With **Audio dalla rete** (Audio from network) reception (CW, RTTY, waterfall) and the transmission of AFSK, voice messages and TUNE go via LAN, without a sound card. Icom: the radio's audio stream (port 50003). Kenwood: KNS VoIP (UDP port 60001; in the radio's menu the modulation source must be set to LAN).
 
 > ⚠ Warning: Network audio still needs testing: the formats are taken from wfview and open890. With the Kenwood, if another program (ARCP-890) is connected to the radio, the radio refuses the connection.
+
+**As in IP-TRX-CTRL.** The direct connection to networked radios uses some solutions from IP-TRX-CTRL (by IC8TEM):
+- Icom: the stream request always carries the radio's full identifier (16 bytes), as in IP-TRX-CTRL and MSHV-IC8TEM: the IC-7300MK2 needs it;
+- Icom: audio is never requested at 24 kHz (the radios accept that combination but then send no audio): 16 or 48 kHz is used;
+- Icom: the **radio's scope** (CI-V command 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) arrives on the network CI-V stream and becomes the panadapter: in **Impostazioni › Radio › Panadapter › Sorgente** (Settings › Radio › Panadapter › Source) choose «Spettro della radio» (Radio spectrum). The scope lines do not reach Hamlib. If the radio stops sending them (changes in the scope settings) the program switches them back on after 5 seconds. The IC-905 has no network scope for now;
+- Kenwood TS-890S: the audio to the radio starts attenuated (0.09, a measurement by open890rc taken over by IP-TRX-CTRL), because the radio reaches full scale long before full PCM. Check the ALC the first time.
+
+### Remote station with IP-TRX-CTRL
+
+With **IP-TRX-CTRL** (a program by IC8TEM) a PC next to the radio acts as **server**: it controls the radio (Hamlib, networked Icom or Kenwood, TCI) and sends its audio. With the **IP-TRX-CTRL (server remoto)** (remote server) connection YA-CONTEST takes the place of the IP-TRX-CTRL graphical client: it speaks its protocol directly, so **no virtual serial ports are needed** and no programs in between. The logger is on the operator's PC, the radio at home or at the club.
+
+**What goes through.**
+- **CAT**: frequency, mode, split (VFO B). The remote radio's frequency is the program's normal frequency: band map, log, cluster, UDP RadioInfo to band decoders follow the remote radio.
+- **PTT**: from the program (macros, voice messages, TUNE, manual PTT); YA-CONTEST renews it every 250 ms and the server drops it by itself after 1 second without renewal (link lost while transmitting). The PC's PTT method (DTR/RTS, VOX) does not count here: PTT always goes through the server.
+- **CW**: macros and typed text leave as text, at the YA-CONTEST speed. The server transmits it with the method chosen there (radio keyer via CAT or key on DTR/RTS): YA-CONTEST does not need to know. The bottom bar (tooltip of «Remoto…») and the settings show how the server works, for example «PTT CAT · CW via CAT».
+- **Headphone audio**: reception arrives compressed (Opus, 16 kbit/s, 8 kHz) and goes to the CW and RTTY decoders, to the waterfall and to the **headphones connected to the PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Settings › Radio › IP-TRX-CTRL › PC headphones)). With noise reduction on (Ctrl+Shift+N) it goes through RNNoise in SSB, AM and FM.
+- **Microphone and messages**: in SSB, AM and FM, during PTT, the PC microphone goes to the radio; voice messages (WAV), AFSK and TUNE go through the network audio and take precedence over the microphone.
+- **Panadapter** (wideband stream, optional): the radio's spectrum, if the server provides it (on the server: Settings › Panadapter). Panadapter source: «Spettro della radio» (Radio spectrum).
+
+> ⚠ Important: The remote radio's audio can only be heard from the headphones or speakers **connected to the PC**. The radio is far away: its headphone jack and its speaker are at the station.
+
+**No QSY while transmitting.** While transmitting (program PTT or radio transmitting according to the server) frequency, mode and split cannot be changed: the program says so with a warning. The server refuses it too (IP-TRX-CTRL option «no frequency changes while transmitting»).
+
+**Preparing the server (once).**
+1. On the radio PC install IP-TRX-CTRL (version 0.3.6 or later; tested with 0.5.4) and set it up as **server** with radio and audio.
+2. In **Impostazioni › PORTE APERTE SUL ROUTER** (Settings › PORTS OPEN ON THE ROUTER) choose two fixed ports, **Controllo** (Control, TCP) and **Audio** (TCP and UDP), and press **Usa queste porte** (Use these ports). Without fixed ports the server picks new ones at every start and YA-CONTEST would not know them.
+3. From outside home: forward the two ports on the station router to the server PC (or use a VPN). On the local network nothing is needed.
+
+**Connecting YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Settings › Radio, keyer and audio › Connection): «IP-TRX-CTRL (server remoto)».
+2. **IP-TRX-CTRL** tab: server address (IP, name or VPN address), control port and audio port.
+3. **Abbinamento** (Pairing), only once: on the server open «Abbina un nuovo client» (Pair a new client) and type in YA-CONTEST the **10-digit number** (valid for 10 minutes), then **Abbina** (Pair). Alternatively the server's **fixed 12-digit code**, if enabled (clients paired this way usually start in **listen-only**: they are enabled on the server). Compare the fingerprint shown (e.g. «BA7E 5C3B AB82 5F24») with the server's, then **OK**.
+4. Choose the PC headphones and microphone and the **Flusso a banda larga** (Wideband stream).
+
+The automatic server discovery over MQTT brokers, the port cycling and the UPnP of the IP-TRX-CTRL graphical client are not in YA-CONTEST: address and ports are entered by hand.
+
+**Wideband stream: Automatico / Sempre / Mai (Automatic / Always / Never).** Commands and headphone audio always go through; the panadapter (and slightly better audio to the radio, Opus 24 instead of 16 kbit/s) only if the line can take it.
+- **Automatico** (Automatic, recommended): every 2 seconds the program measures delay (ping), jitter and audio loss and how much of the expected audio arrives. If for two measurements in a row loss exceeds 3 %, jitter 40 ms, delay 400 ms or less than 85 % of the audio arrives, wideband is **suspended**: only commands and headphone audio remain. It comes back after 10 seconds of good line (loss below 1 %, jitter below 20 ms, delay below 250 ms); each new suspension doubles the wait (up to 2 minutes), so the panadapter does not come and go. These are the same thresholds as IP-TRX-CTRL 0.6.0.
+- **Sempre** (Always): the panadapter goes through even with a bad line (it may take bandwidth from the audio).
+- **Mai** (Never): only commands and headphone audio (slow, metered mobile lines).
+
+The **bottom bar** shows «Remoto: banda larga» (Remote: wideband) or «Remoto: solo comandi e audio» (Remote: commands and audio only, highlighted), with the measurements in the tooltip; in the panadapter, until the spectrum arrives, the reason («banda larga sospesa, collegamento instabile» (wideband suspended, unstable link)).
+
+**Other clients.** An IP-TRX-CTRL server lets one operator at a time transmit. If someone is already there, YA-CONTEST receives «server occupato» (server busy) and retries by itself every 30 seconds, or enters **listen-only** (audio and radio, no transmitting). If the local operator transmits at the radio, the server blocks remote transmission for a few minutes and says so.
+
+**Security.**
+- All traffic (commands, audio, spectrum) is encrypted with **AES-256-GCM**; every session has new keys (ECDH P-256 exchange authenticated with the pairing key: whoever stole the key could not decrypt sessions recorded earlier).
+- The **pairing key** is in the YA-CONTEST settings (impostazioni.json) like the radio and service passwords: do not give that file to others. To revoke access: on the server «togli l'accesso» (revoke access) for that client, in YA-CONTEST «Dimentica» (Forget).
+- Numbers and keys never go into the logs: `diagnosi/remoto.log` contains only states and line measurements.
+- The server's **fixed code** is handy but less secure than the temporary number: give it only to trusted people. The server suspends pairing after too many wrong codes.
+- The server ports open on the internet accept only paired clients; with a VPN there is no need to open them.
+- CW and PTT are always decided by the server: maximum transmit time, SWR protection (transmission blocked with high SWR, unblocked from the server), local operator with precedence.
 
 ### SDRplay in CW reception and diversity
 
@@ -930,6 +983,62 @@ The contest bands **never block** the amplifier: outside the contest you also op
 
 > ⚠ Warning: The program controls only the transmissions that go through it. Foot-switch PTT, VOX or a key connected to the radio, and amplifiers that follow the radio by themselves (CAT, BCD, Flex), escape that control: the program can only put the amp in STBY. A safe block needs hardware (for example the INHIBIT line of the KPA500 and the KPA1500).
 
+#### ACOM 2000A: warm-up, high voltage and «not responding»
+
+At switch-on the 2000A tubes warm up for **2 and a half minutes** (ACOM manual, sec. 4.1; less if you switch it back on within a minute of switching off). During this time the amplifier stays in STBY and you transmit with the radio only.
+
+- The bottom bar shows **RISCALDAMENTO 2:13** (WARM-UP 2:13) with the countdown. The count starts from the amplifier's «power on done» message, or from the switch-on pulse sent by the program.
+- **OPER stays blocked** until the amplifier confirms the high voltage: «HV ON» message, switch to OPERATE, or a high-voltage reading above 1000 V. If the count reaches zero without confirmation, the bar shows **RISCALDAMENTO: attesa alta tensione** (WARM-UP: waiting for high voltage) and OPER stays blocked. A click on OPER shows the reason.
+- If the program connects to a 2000A that is already on, the high voltage arrives within a couple of seconds from the readings (the «pl» pair in the standard readings). Until it arrives, the bar shows **HV non confermata** (HV not confirmed).
+- After switch-off (command or remote-control button) **RAFFREDDAMENTO** (COOLING) appears with the minutes elapsed: the fans run until the amplifier switches itself off.
+
+**Amplificatore non risponde: è acceso?** (Amplifier not responding: is it on?) If the amplifier (ACOM S or 2000A) sends nothing for 5 seconds, this warning appears. If the program can switch it on (DTR/RTS lines, both by default), the warning has the **Accendi** (Switch on) button: it sends the pulse on the port's DTR/RTS lines (3 seconds for the 2000A, 1 for the S). The 2000A protocol has no switch-on command: a cable bringing DTR/RTS to the power-on input is needed. While the amplifier is silent, a **click on the amp status** also switches it on instead of toggling OPER/STBY. After a commanded switch-off the warning does not appear, but the click to switch on remains.
+
+**2000A error messages.** The amplifier sends errors as a number (Exx) and a parameter. Neither the protocol nor the official manual says which text each number corresponds to, so the bar shows «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Error Exx (parameter yy): the message is on the ACOM remote-control display). The real text is on the display. Below, the messages of table 8-1 of the ACOM 2000A manual (July 2020), translated, with the suggested remedy. The warnings V1–V4 (remove drive, drive too high, user data lost, battery warning) already have their name.
+
+| Message on the display | In English | What to do |
+|---|---|---|
+| ADC - OVERFLOW | A/D converter over range | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | antenna control unit fault | check the cable between the INTERFACE socket and the antenna unit |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antenna relay closed (or open) when it should not be | CTR |
+| ARC FAULT | arc discharge | try again; check cable, switch, antenna and ground (loose contacts, insulation) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automatic protection: drive removed | drive was not removed within 10 s of «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | band switch fault | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | bias fault or bias voltage too low | SP5; CTR |
+| CAT CONNECTION FAULT | CAT connection fault | check the CAT cable and the CAT settings of amplifier and radio |
+| COVER INTERLOCK OPEN | cover safety interlock open | check the cover; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF present at the wrong time | power induced by a nearby transmitter? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | drive frequency out of range | check the radio frequency; SP5 |
+| DRIVE POWER TOO HIGH | drive too high | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | excessive screen grid / plate current | RPA |
+| FREQUENCY VIOLATION | frequency not allowed | the dealer's enabling for that band is needed (licence) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | exhaust air of the front / rear tube too hot | air inlets (rear) and outlet (above the tubes) clear; RPA |
+| G1: EXCESSIVE GRID CURRENT | excessive control grid current | RPA |
+| G2: CURRENT TOO HIGH | screen grid current too high | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | screen grid circuit fault | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | screen grid voltage too high / low | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | heater current / voltage out of limits | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | heaters on before the waiting time started | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | high voltage too high / low | RETE |
+| HV TOO LOW AT POWER ON | high voltage too low at switch-on | check the transformer connection (ACOM manual, sec. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | screen / control grid / plate current present when it should be zero | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | input relay closed when it should be open | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE capacitor fault | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | stored data lost: check the battery | ACOM manual, sec. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | low battery, data at risk | ACOM manual, sec. 8.2 |
+| LOW AIRFLOW | insufficient airflow | air inlets clear; RPA |
+| LOW GAIN | low gain | RPA; check the cable between the radio output and the amp input |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | microprocessor conflict / QSK fault | SP5 (for QSK also CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | motor voltage too high / low | RETE (too low: also check the transformer) |
+| REFLECTED POWER TOO HIGH | reflected power too high | check cable, switch, antenna and ground; adjust the antenna for minimum SWR or use a tuner; try another antenna; RF induced by a nearby transmitter? |
+| REMOVE AND REDUCE DRIVE POWER | remove and reduce drive | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF on the plate / grid when it should be zero | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | screen voltage present before the end of the wait | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | internal supply out of limits | RETE |
+
+Abbreviations: **SP5** = switch the amplifier off for 5 minutes and try again; **RPA** = reduce the radio drive and do AUTO TUNE; **RETE** = check the mains voltage and that it matches the voltage selector; **CTR** = check the control cable from the radio to the KEY-IN input.
+
+
 ### Rotators
 
 | Type | Connection |
@@ -943,6 +1052,32 @@ The contest bands **never block** the amplifier: outside the contest you also op
 **Automatic rotation** (optional, box in Impostazioni › Radio (Settings › Radio), Rotore (Rotator) tab): when the locator of the station in the callsign field is known (typed, from the call history or from the KST chat), after 1.2 seconds without typing the rotator turns toward it by itself; it does not move for differences below 3°.
 
 **Alt+L** turns the rotator toward the station in the callsign field (from the country's azimuth or from the locator); **Alt+Shift+L** long path. The azimuth appears in the radio status and on the locator map.
+
+**Rotators with overlap.** Some rotators turn beyond a full circle, up to 450° (e.g. Yaesu G-450/G-800/G-1000 with the GS-232, many SPIDs). In **Impostazioni › Radio, linguetta Rotore** (Settings › Radio, Rotator tab), **Corsa massima (gradi)** (Maximum travel (degrees)) goes from 360 (default: no overlap) to 450. Above 360 the program takes the **shortest way** from the current position: if the antenna is at 400° (i.e. 40° in the overlap) and you ask for 30°, the rotator goes to 390° instead of turning back 370°; from 350° towards 10° it passes north and stops at 370°. A destination that with +360° would exceed the travel stays the normal one. If the rotator does not report its position, the last commanded one applies. It applies to gs232, spid, easycomm and hamlib (for Hamlib check that the model accepts more than 359°); PstRotator and YA-ROT handle overlap themselves, prosistel and dcu1 stay between 0 and 360°.
+
+### SO2R: OTRSP device
+
+YA-CONTEST controls SO2R switches with the **OTRSP** protocol (Open Two Radio Switching Protocol by K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI and the like. It is set in **Impostazioni › Radio, keyer e audio › SO2R** (Settings › Radio, keyer and audio › SO2R).
+
+| Box | Default | What it does |
+|---|---|---|
+| Dispositivo (Device) | none | OTRSP |
+| Porta COM del dispositivo (Device COM port) | | serial port (also virtual) of the switch |
+| Velocità (Speed) | 9600 | 9600 8N1 according to the protocol |
+| Cuffie (Headphones) | only the radio with focus | mono (RX1/RX2), stereo with radio 1 on the left (RX1S/RX2S), reverse stereo (RX1R/RX2R) |
+| Banda al dispositivo (Band to device) | off | at every band change sends BAND1 and AUX1 with the Yaesu BCD code (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), for the auxiliary outputs used as band decoder |
+
+What the program does:
+
+- At start-up it asks for name and firmware (**?NAME**, **?FW**) and shows them in the bar; some devices do not answer, and the commands are sent anyway. Then it sends **TX1** and the headphone choice for the radio with focus.
+- **Before every transmission** by the program (CW, RTTY, voice, TUNE) it brings the transmit focus to the transmitting radio (TX1/TX2) and waits 20 ms for the relays. **Never during transmission**: the command is refused.
+- The headphones follow the radio with focus, in the chosen mode. If the device cannot do stereo, or reverse, it uses what it can do (protocol rule).
+- If the device asks to interrupt transmission (event **$AB**, for example because you switched radio from its panel during PTT), the program interrupts it.
+- PTT and CW can go through the RTS (PTT) and DTR (CW) lines of the same port: choose that port for PTT (rts) and for CW (dtr) in the **Trasmissione** (Transmission) tab.
+
+**Manual test**: the **Prova manuale…** (Manual test…) button opens a panel with TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, the AUX1 output and the queries «?» (ping), ?NAME, ?FW, ?TX and ?RX. Below is the log of what goes through the port. It uses the device already on, or opens the port chosen in the window.
+
+> ⚠ Warning: Today YA-CONTEST controls **only one radio**: focus is always on radio 1, and radio 2 can only be tried from the manual panel. For full SO2R the second radio (CAT), the second entry line, the keys to swap focus and stereo (like DXLog's Ctrl+Alt) and alternate CQ between the two radios are missing. The protocol has been tested with a simulated device, not with a real switch.
 
 ## 11. Cluster and spots
 
@@ -973,7 +1108,19 @@ The **Bandmap e cluster** (Bandmap and cluster) pane shows the spots on the curr
 - in IOTA contests the reference read is shown next to the callsign; if the multiplier is already worked in the spot's mode but missing in the other mode on the same band, **→SSB** (or **→CW**) appears, and when the spot arrives a short message at the bottom («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). This applies to all contests whose multipliers count by mode;
 - spots on bands outside the contest are not taken in; spots in modes outside the contest are not shown (the mode is the one declared by the spot, otherwise it is deduced from the frequency);
 - **click** on a spot: QSY, callsign into the field and switch to S&P, as in N1MM;
-- **Ctrl+Up / Ctrl+Down**: previous or next spot on the band, skipping dupes.
+- **Ctrl+Up / Ctrl+Down**: previous or next spot on the band, skipping dupes and spots hidden by the filters;
+- **while transmitting** (CW, RTTY or voice message, CW keyboard, PTT closed, or the radio saying it is in TX) clicks on spots and on the ruler, Ctrl+Up/Down, clicks on the labels and the panadapter spectrum and QSYs requested by the VHF module **do not move the radio**: only the warning «In trasmissione: QSY bloccato» (Transmitting: QSY blocked) appears. So a careless click does not change frequency (and amp or band decoder band) while RF is going out.
+
+**Filters.** The **Filtri** (Filters) button in the band map title opens a menu; the choices are kept from one start to the next and also apply to the panadapter labels (and the VHF module panadapter) and to Ctrl+Up/Down:
+
+- **Nascondi i doppi** (Hide dupes);
+- **Nascondi i già collegati (banda e modo)** (Hide already worked (band and mode)): also the stations the rules would allow to be worked again;
+- **Solo moltiplicatori** (Multipliers only);
+- **Punti minimi** (Minimum points): only spots that would be worth at least those points (stations that cannot be worked disappear);
+- the **sources**: cluster spots, RBN and cluster skimmers, this PC's skimmer, ON4KST chat (panadapter only);
+- **Mostra tutto** (Show all) removes the filters.
+
+With a filter on, the button is bold and says how many spots it hides, e.g. «Filtri (12)». The grey stations that cannot be worked stay visible until a filter removes them. Hidden spots **still count** as occupied frequencies in the free CQ gaps: a hidden dupe does not make a free gap appear where someone is on the air.
 
 Without a cluster the pane says «Cluster non collegato: Impostazioni › Rete.» (Cluster not connected: Settings › Network.).
 
@@ -1013,13 +1160,17 @@ Before every transmission (macro, voice, TUNE, CW keyboard) the station asks for
 
 > ⚠ Warning: The ARRL DX, WAE, All Asian and WW Digi rules are marked in the code as to be verified against the current rules.
 
-## 13. Network: Club Log, QRZ, online score, WSJT-X
+## 13. Network: Club Log, QRZ, QLog, online score, WSJT-X
 
 Everything is in **Impostazioni › Rete…** (Settings › Network…); with OK the connections restart.
 
 ### Other programs (UDP)
 
-**Messaggi UDP come N1MM** (N1MM-style UDP messages) (to 127.0.0.1:12060): RadioInfo every second and spots, for programs such as HamContestMap, rotators and statistics. QSOs are sent through the sending routes.
+**Messaggi UDP come N1MM** (N1MM-style UDP messages) (to 127.0.0.1:12060): RadioInfo and spots, for programs such as HamContestMap, rotators, statistics and **network band decoders**. QSOs are sent through the sending routes. Several destinations are separated by a space, e.g. `127.0.0.1:12060 192.168.1.255:12060` (the second is the broadcast of the home network).
+
+**RadioInfo** is sent **immediately** at every change of band, mode, transmission (start and end of TX), split or TX frequency, Run/S&P, and when the frequency moves more than the **RadioInfo subito oltre (Hz)** (RadioInfo immediately above (Hz)) threshold (default 1000 Hz; small moves add up). Rapid changes, such as the VFO turned fast, are gathered: at most 5 packets per second, and the last state is always sent. Without changes it is sent anyway every 10 seconds, like N1MM. The packet has the fields of the N1MM documentation: `Freq` and `TXFreq` in **tens of Hz** (14025.37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` and `FocusRadioNr` (1 for now), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (the operator on duty), `FunctionKeyCaption` (the last F key used), `RadioName` and `IsConnected` (the radio connected via CAT).
+
+**Network band decoders.** Band decoders that read N1MM's RadioInfo, such as the **StationLink 8** and the **GhostBD** by HRS (Ham Radio Server), switch antennas and filters from `Freq` and `RadioNr`: add to the destination the band decoder's address (or the network broadcast) with the port it listens on, usually 12060. In StationLink the scale is «Hz per unit = 10». With immediate sending the band decoder switches a moment after the band change, not up to 10 seconds later.
 
 **Vie d'invio dei QSO** (QSO sending routes): every logged QSO goes out on all the routes that are on, as many as you like, each with its own format, address and port (several destinations separated by «;»):
 
@@ -1085,6 +1236,17 @@ With **Invia i QSO a Club Log** (Send QSOs to Club Log) every newly logged QSO g
 **Cerca i nominativi su QRZ** (Look up callsigns on QRZ): after a short pause in typing, name, city, locator, QSL manager and LoTW appear below the field. Full data with the QRZ XML subscription; without it, only part. **Invia i QSO al logbook QRZ** (Send QSOs to the QRZ logbook) (DXpedition, or in contests too) with the **Chiave API del logbook** (Logbook API key), which is copied from the logbook settings on qrz.com.
 
 > ℹ Note: In contests that forbid callsign databases (WRTC) the check partial uses only the callsigns already worked; N+1 and QRZ are off.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) is OK1MLG's station logbook. With **Invia i QSO a QLog** (Send QSOs to QLog) (Impostazioni › Rete › QLog (Settings › Network › QLog)) every logged QSO also goes into the QLog log, in all contests (dupes do not). **File › Invia tutto il log a QLog** (File › Send whole log to QLog) sends the whole log and skips the QSOs QLog already has (same callsign, band, mode and minute): it can be repeated without creating duplicates. There are two **Metodi** (Methods):
+
+- **Database (qlog.db)**: YA-CONTEST writes directly into the QLog file. **File qlog.db** (qlog.db file) empty = the default one: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Browse…) for another file. Before writing YA-CONTEST checks the log schema version (tested up to 45) and the columns it needs: if it does not recognise them it does not write and says so. With **Copia di sicurezza** (Backup copy) on, before the first write of each session it copies qlog.db next to the original (`qlog.db.yacontest-data-ora.bak`, the last 5 are kept). **Prova** (Test) opens the file read-only and shows its schema.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST sends each QSO the way WSJT-X does to the **Indirizzo UDP di QLog** (QLog UDP address) (default 127.0.0.1:2237; in QLog: Settings › WSJT-X). It is the safest method while QLog is open: QLog logs the QSO by itself, with its station profile. If YA-CONTEST also receives from WSJT-X on 2237, change one of the two ports.
+
+What goes through: callsign, date and time, frequency, band, mode and submode, reports, exchange sent and received (STX/SRX and STX_STRING/SRX_STRING), locator and distance if present, CONTEST_ID (Cabrillo name of the contest), operator, station callsign and locator, DXCC country, continent, CQ and ITU zones (from cty.dat), power, comment. ADIF fields without a column in QLog (such as the full YA-CONTEST exchange) go into QLog's «fields» field and come back out in its ADIF exports.
+
+> ⚠ Warning: With the Database method and QLog open, the QSOs are in the file at once, but the QLog log table does not refresh by itself: QLog rereads the table when you change filter or search, when you log a QSO in QLog or on restart. YA-CONTEST writes only new rows and never touches QLog's own: **corrections and deletions made in YA-CONTEST do not reach QLog** (with either method); they must be repeated in QLog.
 
 ## 14. Exports and log submission
 
@@ -1198,18 +1360,21 @@ With OK the contest is reopened and the points are recalculated.
 
 **Amplificatore** (Amplifier): Modello (Model), Porta COM dell'ampli (Amp COM port), Velocità (Speed) (0 = model standard), Indirizzo IP (IP address) (networked amp; empty = COM port), Porta di rete (Network port) (0 = standard), Banda automatica (Automatic band) (on by default).
 
-**Rotore** (Rotator): Tipo (Type), Modello Hamlib rotore (Hamlib rotator model), Porta rotore (Rotator port), Indirizzo UDP (UDP address) (default 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R (OTRSP device)): Dispositivo (Device, default none), Porta COM del dispositivo (Device COM port), Velocità (Speed) (9600), Cuffie (Headphones, default only the radio with focus), Banda al dispositivo (Band to device) (off) and the **Prova manuale…** (Manual test…) button. Details in chapter 10, «SO2R: OTRSP device».
+
+**Rotore** (Rotator): Tipo (Type), Modello Hamlib rotore (Hamlib rotator model), Porta rotore (Rotator port), Indirizzo UDP (UDP address) (default 127.0.0.1:12000), Corsa massima (Maximum travel) (degrees, 360–450, default 360: above 360 the overlap, chapter 10).
 
 ### Rete (Network)
 
 | Section | Boxes |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (list or your own address), Indirizzo tuo n. 1 e n. 2 (Your own address no. 1 and no. 2), Connetti all'avvio (Connect at startup) |
-| Altri programmi (Other programs) | Messaggi UDP come N1MM (UDP messages as in N1MM) and Destinazione (Destination); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP port), Indirizzo multicast (Multicast address) |
+| Altri programmi (Other programs) | Messaggi UDP come N1MM (UDP messages as in N1MM), Destinazione (Destination) and RadioInfo subito oltre (Hz) (RadioInfo immediately above (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP port), Indirizzo multicast (Multicast address) |
 | Punteggio online (Online score) | Questo contest (This contest), Tutti i contest (All contests), Ogni (minuti) (Every (minutes)), contestonlinescore.com with Nominativo and Password COSB (COSB callsign and password), contestscope.com, contest.run with Utente (User) and Password, Altri server (Other servers) with Utente and Password, Ultimo invio (Last upload) and Invia ora (Send now) |
 | Backup | Cartella di copia (Backup folder) |
 | Club Log | Invia i QSO (Send QSOs), Anche nei contest (In contests too), E-mail, Password, Nominativo del log (Log callsign), Chiave API (API key) |
 | QRZ.com | Cerca i nominativi (Look up callsigns), Utente (User), Password, Invia i QSO al logbook (Send QSOs to the logbook), Anche nei contest (In contests too), Chiave API del logbook (Logbook API key) |
+| QLog | Invia i QSO a QLog (Send QSOs to QLog), Metodo (Method: Database or UDP), File qlog.db and Sfoglia (Browse), Copia di sicurezza (Backup copy), Schemi più recenti (Newer schemas), Indirizzo UDP di QLog (QLog UDP address), Prova (Test) |
 | Multi-operatore (Multi-operator) | Collega più postazioni (Link several stations), Questa postazione (This station), Nome (Name), Indirizzo della principale (Main station address), Porta TCP (TCP port), Parola segreta (Secret word), Regole di trasmissione (Transmission rules), Trasmettitore (Transmitter) |
 
 The meaning is in chapters 11, 12 and 13.
@@ -1222,7 +1387,7 @@ Sections **Macro CW** (CW macros) and **Macro RTTY** (RTTY macros) (12 rows each
 
 | Menu | Items |
 |---|---|
-| File | New contest, Open log, Open logs folder; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, QSL labels, score summary); **Importa** (Import: Cabrillo or ADIF log, N1MM definition, N1MM macros); Send whole log to Club Log; Prepare EDI logs for submission; Rules check; Exit (Alt+E) |
+| File | New contest, Open log, Open logs folder; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, QSL labels, score summary); **Importa** (Import: Cabrillo or ADIF log, N1MM definition, N1MM macros); Send whole log to Club Log; Send whole log to QLog; Prepare EDI logs for submission; Rules check; Exit (Alt+E) |
 | Modifica (Edit) | Undo last change to the log (Ctrl+Shift+Z); Edit selected QSO or the last one (Ctrl+Shift+S); Delete selected QSO (Del); Note for the current QSO (Alt+N) |
 | Visualizza (View) | Multipliers by band and mode (Ctrl+M); Operating hours and breaks (Ctrl+O); Rate trend (Ctrl+R); Score (Alt+S); Band map show/hide (Ctrl+A); Panadapter (SDRplay / IC-7610); Map in VHF contests yes/no; Log rows (all, last 5, 10, 15, 20); Pane layout; Fonts and size; **Tema** (Theme: the six NBMODES themes plus Arancione, Verde and Rosso) |
 | Impostazioni (Settings) | Station; Data and category of this contest; Radio, keyer and audio; Network; Macros and voice messages (with the button for the `voce` folder); **Banche dati** (Databases: download cty.dat and MASTER.SCP, open the `dati` folder, IOTA list: download page and folder, reload the databases) |
@@ -1265,7 +1430,7 @@ Sections **Macro CW** (CW macros) and **Macro RTTY** (RTTY macros) (12 rows each
 | Alt+Q | WAE QTC window: receive, or sending the series from outside Europe |
 | Shift+Alt+Q | asks «QTC?» in CW or RTTY |
 | Ctrl+K, Alt+K | in CW the CW keyboard; in RTTY the free text box |
-| Ctrl+Up / Ctrl+Down | previous / next non-dupe spot (switches to S&P) |
+| Ctrl+Up / Ctrl+Down | previous / next spot that is not a dupe and not hidden by the filters (switches to S&P; not while transmitting) |
 | PgUp / PgDn | CW speed ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotator toward the station |
@@ -1364,11 +1529,14 @@ YA-CONTEST is free software: GNU General Public License v3.0 or later (file `LIC
 | CAT and rotators | Hamlib (LGPL-2.1) |
 | Rotators and CALL3 | ideas and drivers from YA-ROT by IC8TEM |
 | Networked Icom | ported from wfview (GPL-3), itself based on kappanhang (HA2NON, ES1AKOS, W6EL) |
+| IP-TRX-CTRL remote station | protocol, encryption, pairing, codec and Icom scope taken from IP-TRX-CTRL by IC8TEM (AGPL-3.0, reused by the author in YA-CONTEST under GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), from libopus by Xiph.Org and others |
 | Italab | from PC Controller 1K by IC8TEM |
 | Audio | miniaudio |
 | SSB noise reduction | RNNoise 0.1.1 by Jean-Marc Valin, Xiph.Org and Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Countries | cty.dat by AD1C (country-files.com) |
 | CQ and ITU zones | HB9HIL/hamradio-zones-geojson (MIT) |
+| Sending to QLog | database and UDP message format derived from the QLog code by OK1MLG (GPL-3) |
 | Interface | Avalonia (MIT); Inter and Roboto Mono fonts (SIL Open Font License) |
 | RTTY ideas | MMTTY (AFC, ATC, waterfall), 2Tone by G3YYD (raised cosine, single-tone mute, Repeat Match) |
 | Voice messages | as in WavPTT |

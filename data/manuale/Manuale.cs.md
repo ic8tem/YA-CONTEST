@@ -763,6 +763,7 @@ Vše se nastavuje v **Impostazioni › Radio, keyer e audio…** (Nastavení ›
 | Icom in rete LAN (Icom v síti LAN) | protokol RS-BA1, jako wfview: YA-CONTEST se přihlásí přes UDP a Hamlib komunikuje CI-V přes lokální můstek |
 | Kenwood TS-890 / TS-990 in rete LAN (v síti LAN) | KNS: YA-CONTEST se přihlásí a Hamlib komunikuje CAT přes lokální můstek |
 | rigctld esterno (externí rigctld) | démon Hamlib na zadané adrese (výchozí 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (vzdálený server) | transceiver stanice přes server IP-TRX-CTRL vedle transceiveru: CAT, PTT, CW a zvuk šifrované po síti (viz «Vzdálená stanice s IP-TRX-CTRL») |
 
 Seznam transceiverů pochází z načtené knihovny Hamlib (jinak z `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache nahoře, pak ostatní značky. Pro hledání napište první písmena. Číslo v závorce je model Hamlib.
 
@@ -775,6 +776,58 @@ Pokud transceiver neodpovídá, program to sám zkouší znovu. Načtený kmito�
 U síťových Icomů a Kenwoodů zadejte IP adresu, port (0 = standardní: Icom 50001, Kenwood 60000), uživatele a heslo transceiveru. S **Audio dalla rete** (Zvuk ze sítě) jde příjem (CW, RTTY, vodopád) a vysílání AFSK, hlasových zpráv a TUNE po LAN, bez zvukové karty. Icom: zvukový proud transceiveru (port 50003). Kenwood: VoIP KNS (port UDP 60001; v nabídce transceiveru musí být zdroj modulace nastaven na LAN).
 
 > ⚠ Upozornění: Zvuk po síti je třeba ještě vyzkoušet: formáty jsou převzaty z wfview a open890. Je-li ke Kenwoodu připojen jiný program (ARCP-890), transceiver připojení odmítne.
+
+**Jako v IP-TRX-CTRL.** Přímé spojení s transceivery v síti používá některá řešení z IP-TRX-CTRL (od IC8TEM):
+- Icom: v žádosti o proudy je vždy úplný identifikátor transceiveru (16 bajtů), jako v IP-TRX-CTRL a MSHV-IC8TEM: potřebuje ho IC-7300MK2;
+- Icom: zvuk se nikdy nežádá na 24 kHz (transceivery tuto kombinaci přijmou, ale pak neposílají zvuk): používá se 16 nebo 48 kHz;
+- Icom: **scope transceiveru** (příkaz CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) přichází síťovým proudem CI-V a stává se panadapterem: v **Impostazioni › Radio › Panadapter › Sorgente** (Nastavení › Transceiver › Panadapter › Zdroj) zvolte «Spettro della radio» (Spektrum transceiveru). Řádky scope se k Hamlibu nedostanou. Když je transceiver přestane posílat (změny v nastavení scope), program je po 5 sekundách znovu zapne. IC-905 zatím scope po síti nemá;
+- Kenwood TS-890S: zvuk do transceiveru začíná zeslabený (0,09, měření open890rc převzaté IP-TRX-CTRL), protože transceiver dosáhne plného rozsahu dávno před plným PCM. Poprvé zkontrolujte ALC.
+
+### Vzdálená stanice s IP-TRX-CTRL
+
+S **IP-TRX-CTRL** (program od IC8TEM) slouží PC vedle transceiveru jako **server**: ovládá transceiver (Hamlib, Icom nebo Kenwood v síti, TCI) a posílá jeho zvuk. Se spojením **IP-TRX-CTRL (server remoto)** (vzdálený server) zaujme YA-CONTEST místo grafického klienta IP-TRX-CTRL: mluví přímo jeho protokolem, takže **nejsou potřeba virtuální sériové porty** ani programy mezi tím. Deník je na PC operátora, transceiver doma nebo v klubu.
+
+**Co se přenáší.**
+- **CAT**: kmitočet, druh provozu, split (VFO B). Kmitočet vzdáleného transceiveru je normální kmitočet programu: band map, deník, cluster, UDP RadioInfo do pásmových dekodérů sledují vzdálený transceiver.
+- **PTT**: z programu (makra, hlasové zprávy, TUNE, ruční PTT); YA-CONTEST ho obnovuje každých 250 ms a server ho sám uvolní po 1 sekundě bez obnovení (spojení spadlo během vysílání). Metoda PTT na PC (DTR/RTS, VOX) zde neplatí: PTT jde vždy přes server.
+- **CW**: makra a psaný text odcházejí jako text, rychlostí YA-CONTEST. Server ho vysílá metodou zvolenou tam (klíčovač transceiveru přes CAT nebo klíčování na DTR/RTS): YA-CONTEST to nemusí vědět. Na spodní liště (nápověda u «Remoto…») a v nastavení je vidět, jak server pracuje, například «PTT CAT · CW via CAT».
+- **Zvuk do sluchátek**: příjem přichází komprimovaný (Opus, 16 kbit/s, 8 kHz) a jde do dekodérů CW a RTTY, do vodopádu a do **sluchátek připojených k PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Nastavení › Transceiver › IP-TRX-CTRL › Sluchátka PC)). Se zapnutým potlačením šumu (Ctrl+Shift+N) prochází v SSB, AM a FM přes RNNoise.
+- **Mikrofon a zprávy**: v SSB, AM a FM jde během PTT mikrofon PC do transceiveru; hlasové zprávy (WAV), AFSK a TUNE jdou přes síťový zvuk a mají přednost před mikrofonem.
+- **Panadapter** (širokopásmový proud, volitelný): spektrum transceiveru, pokud ho server poskytuje (na serveru: Nastavení › Panadapter). Zdroj panadapteru: «Spettro della radio» (Spektrum transceiveru).
+
+> ⚠ Důležité: Zvuk vzdáleného transceiveru je slyšet jen ze sluchátek nebo reproduktorů **připojených k PC**. Transceiver je daleko: jeho konektor sluchátek a jeho reproduktor jsou na stanici.
+
+**Žádné QSY při vysílání.** Během vysílání (PTT programu nebo transceiver vysílá podle serveru) nelze měnit kmitočet, druh provozu ani split: program to oznámí upozorněním. Server to také odmítne (volba IP-TRX-CTRL «žádné změny kmitočtu při vysílání»).
+
+**Příprava serveru (jednou).**
+1. Na PC u transceiveru nainstalujte IP-TRX-CTRL (verze 0.3.6 nebo novější; vyzkoušena 0.5.4) a nastavte ho jako **server** s transceiverem a zvukem.
+2. V **Impostazioni › PORTE APERTE SUL ROUTER** (Nastavení › OTEVŘENÉ PORTY NA ROUTERU) zvolte dva pevné porty, **Controllo** (Řízení, TCP) a **Audio** (Zvuk, TCP a UDP), a stiskněte **Usa queste porte** (Použít tyto porty). Bez pevných portů server při každém startu zvolí nové a YA-CONTEST by je neznal.
+3. Zvenku: přesměrujte oba porty na routeru stanice na PC serveru (nebo použijte VPN). V místní síti není potřeba nic.
+
+**Připojení YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Nastavení › Transceiver, klíčovač a zvuk › Spojení): «IP-TRX-CTRL (server remoto)».
+2. Karta **IP-TRX-CTRL**: adresa serveru (IP, jméno nebo adresa VPN), řídicí port a zvukový port.
+3. **Abbinamento** (Spárování), jen jednou: na serveru otevřete «Abbina un nuovo client» (Spárovat nového klienta) a napište do YA-CONTEST **desetimístné číslo** (platí 10 minut), pak **Abbina** (Spárovat). Případně **pevný dvanáctimístný kód** serveru, pokud je zapnutý (takto spárovaní klienti obvykle začínají v režimu **jen poslech**: povolují se na serveru). Porovnejte zobrazený otisk (např. «BA7E 5C3B AB82 5F24») s otiskem serveru, pak **OK**.
+4. Zvolte sluchátka a mikrofon PC a **Flusso a banda larga** (Širokopásmový proud).
+
+Automatické hledání serveru přes MQTT brokery, cyklus portů a UPnP grafického klienta IP-TRX-CTRL v YA-CONTEST nejsou: adresa a porty se zadávají ručně.
+
+**Širokopásmový proud: Automatico / Sempre / Mai (Automaticky / Vždy / Nikdy).** Příkazy a zvuk do sluchátek jdou vždy; panadapter (a o něco lepší zvuk do transceiveru, Opus 24 místo 16 kbit/s) jen tehdy, když to linka unese.
+- **Automatico** (Automaticky, doporučeno): každé 2 sekundy program měří zpoždění (ping), jitter a ztrátu zvuku a jaká část očekávaného zvuku dorazí. Pokud ve dvou měřeních za sebou ztráta překročí 3 %, jitter 40 ms, zpoždění 400 ms nebo dorazí méně než 85 % zvuku, širokopásmový proud se **pozastaví**: zůstanou jen příkazy a zvuk do sluchátek. Vrátí se po 10 sekundách dobré linky (ztráta pod 1 %, jitter pod 20 ms, zpoždění pod 250 ms); každé další pozastavení zdvojnásobí čekání (až na 2 minuty), aby panadapter neblikal. Jsou to stejné prahy jako v IP-TRX-CTRL 0.6.0.
+- **Sempre** (Vždy): panadapter jde i při špatné lince (může ubrat pásmo zvuku).
+- **Mai** (Nikdy): jen příkazy a zvuk do sluchátek (pomalé mobilní linky placené podle objemu).
+
+Na **spodní liště** se objeví «Remoto: banda larga» (Vzdáleně: širokopásmově) nebo «Remoto: solo comandi e audio» (Vzdáleně: jen příkazy a zvuk, zvýrazněno), s měřeními v nápovědě; v panadapteru, dokud nedorazí spektrum, důvod («banda larga sospesa, collegamento instabile» (širokopásmový proud pozastaven, nestabilní spojení)).
+
+**Další klienti.** Server IP-TRX-CTRL nechá vysílat jen jednoho operátora najednou. Pokud už tam někdo je, YA-CONTEST dostane «server occupato» (server obsazen) a sám to zkouší znovu každých 30 sekund, nebo přejde do režimu **jen poslech** (zvuk a transceiver, žádné vysílání). Pokud u transceiveru vysílá místní operátor, server zablokuje vzdálené vysílání na několik minut a oznámí to.
+
+**Bezpečnost.**
+- Veškerý provoz (příkazy, zvuk, spektrum) je šifrován **AES-256-GCM**; každá relace má nové klíče (výměna ECDH P-256 ověřená párovacím klíčem: kdo by klíč ukradl, nemohl by dešifrovat dříve zaznamenané relace).
+- **Párovací klíč** je v nastavení YA-CONTEST (impostazioni.json) jako hesla transceiverů a služeb: ten soubor nikomu nedávejte. Odebrání přístupu: na serveru «togli l'accesso» (odebrat přístup) tomuto klientovi, v YA-CONTEST «Dimentica» (Zapomenout).
+- Čísla a klíče se nikdy nezapisují do protokolů: v `diagnosi/remoto.log` jsou jen stavy a měření linky.
+- **Pevný kód** serveru je pohodlný, ale méně bezpečný než dočasné číslo: dávejte ho jen důvěryhodným lidem. Server po příliš mnoha špatných kódech párování pozastaví.
+- Porty serveru otevřené do internetu přijímají jen spárované klienty; s VPN je otevírat netřeba.
+- O CW a PTT vždy rozhoduje server: maximální doba vysílání, ochrana PSV (vysílání zablokováno při vysokém PSV, odblokování ze serveru), přednost místního operátora.
 
 ### SDRplay při příjmu CW a diversity
 
@@ -930,6 +983,62 @@ Pásma závodu zesilovač **nikdy neblokují**: mimo závod se pracuje i pro dip
 
 > ⚠ Upozornění: Program kontroluje jen vysílání, která jdou přes něj. PTT nožním spínačem, VOX nebo klíč připojený k transceiveru a zesilovače, které samy sledují transceiver (CAT, BCD, Flex), kontrole unikají: program může PA jen přepnout do STBY. Na spolehlivé blokování je potřeba hardware (například linka INHIBIT u KPA500 a KPA1500).
 
+#### ACOM 2000A: nažhavení, vysoké napětí a «neodpovídá»
+
+Po zapnutí se elektronky 2000A žhaví **2 a půl minuty** (manuál ACOM, odst. 4.1; méně, pokud ho znovu zapnete do minuty po vypnutí). Po tuto dobu zůstává zesilovač v STBY a vysílá se jen s transceiverem.
+
+- Na spodní liště se objeví **RISCALDAMENTO 2:13** (NAŽHAVOVÁNÍ 2:13) s odpočtem. Odpočet začíná od zprávy zesilovače «zapnutí provedeno» nebo od zapínacího impulsu poslaného programem.
+- **OPER zůstává zablokovaný**, dokud zesilovač nepotvrdí vysoké napětí: zpráva «HV ON», přechod do OPERATE nebo měření vysokého napětí nad 1000 V. Pokud odpočet dojde na nulu bez potvrzení, lišta ukáže **RISCALDAMENTO: attesa alta tensione** (NAŽHAVOVÁNÍ: čeká se na vysoké napětí) a OPER zůstane zablokovaný. Klik na OPER ukáže důvod.
+- Pokud se program připojí k již zapnutému 2000A, vysoké napětí přijde během pár sekund z měření (dvojice «pl» ve standardních měřeních). Dokud nepřijde, lišta ukazuje **HV non confermata** (VN nepotvrzeno).
+- Po vypnutí (příkazem nebo tlačítkem dálkového ovládání) se objeví **RAFFREDDAMENTO** (CHLAZENÍ) s uplynulými minutami: ventilátory běží, dokud se zesilovač sám nevypne.
+
+**Amplificatore non risponde: è acceso?** (Zesilovač neodpovídá: je zapnutý?) Pokud zesilovač (ACOM S nebo 2000A) 5 sekund nic nepošle, objeví se toto upozornění. Pokud ho program umí zapnout (linky DTR/RTS, výchozí obě), má upozornění tlačítko **Accendi** (Zapnout): pošle impuls na linky DTR/RTS portu (3 sekundy pro 2000A, 1 pro S). Protokol 2000A nemá příkaz pro zapnutí: je potřeba kabel, který přivede DTR/RTS na zapínací vstup. Dokud zesilovač mlčí, i **klik na stav** zesilovače ho zapne místo přepnutí OPER/STBY. Po vypnutí příkazem se upozornění neobjeví, ale klik pro zapnutí zůstává.
+
+**Chybové zprávy 2000A.** Zesilovač posílá chyby jako číslo (Exx) a parametr. Ani protokol, ani oficiální manuál neříkají, jakému textu které číslo odpovídá, proto lišta ukazuje «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Chyba Exx (parametr yy): zpráva je na displeji dálkového ovládání ACOM). Skutečný text je na displeji. Níže zprávy z tabulky 8-1 manuálu ACOM 2000A (červenec 2020), přeložené, s doporučenou nápravou. Varování V1–V4 (uberte buzení, buzení příliš vysoké, ztracená uživatelská data, varování baterie) už mají své jméno.
+
+| Zpráva na displeji | Česky | Co dělat |
+|---|---|---|
+| ADC - OVERFLOW | převodník A/D mimo rozsah | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | porucha anténní řídicí jednotky | zkontrolujte kabel mezi konektorem INTERFACE a anténní jednotkou |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | anténní relé sepnuté (nebo rozepnuté), když by nemělo | CTR |
+| ARC FAULT | výboj (oblouk) | zkuste znovu; zkontrolujte kabel, přepínač, anténu a uzemnění (uvolněné kontakty, izolace) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automatická ochrana: buzení odebráno | buzení nebylo odebráno do 10 s od «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | porucha přepínače pásem | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | porucha nebo příliš nízké předpětí | SP5; CTR |
+| CAT CONNECTION FAULT | porucha spojení CAT | zkontrolujte kabel CAT a nastavení CAT zesilovače i transceiveru |
+| COVER INTERLOCK OPEN | bezpečnostní spínač krytu rozepnutý | zkontrolujte kryt; SP5 |
+| DETECTED RF POWER AT WRONG TIME | VF ve špatnou chvíli | výkon indukovaný blízkým vysílačem? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | kmitočet buzení mimo rozsah | zkontrolujte kmitočet transceiveru; SP5 |
+| DRIVE POWER TOO HIGH | buzení příliš vysoké | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | nadměrný proud stínicí mřížky / anody | RPA |
+| FREQUENCY VIOLATION | nepovolený kmitočet | je potřeba povolení prodejce pro to pásmo (licence) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | výstupní vzduch přední / zadní elektronky příliš horký | volné přívody vzduchu (vzadu) a výstup (nad elektronkami); RPA |
+| G1: EXCESSIVE GRID CURRENT | nadměrný proud řídicí mřížky | RPA |
+| G2: CURRENT TOO HIGH | proud stínicí mřížky příliš vysoký | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | porucha obvodu stínicí mřížky | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | napětí stínicí mřížky příliš vysoké / nízké | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | proud / napětí žhavení mimo meze | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | žhavení zapnuté před začátkem čekací doby | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | vysoké napětí příliš vysoké / nízké | RETE |
+| HV TOO LOW AT POWER ON | vysoké napětí při zapnutí příliš nízké | zkontrolujte zapojení transformátoru (manuál ACOM, odst. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | proud stínicí / řídicí mřížky / anody přítomen, když by měl být nulový | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | vstupní relé sepnuté, když by mělo být rozepnuté | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | porucha kondenzátoru LOAD / TUNE | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | uložená data ztracena: zkontrolujte baterii | manuál ACOM, odst. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | slabá baterie, data v ohrožení | manuál ACOM, odst. 8.2 |
+| LOW AIRFLOW | nedostatečný průtok vzduchu | volné přívody vzduchu; RPA |
+| LOW GAIN | nízký zisk | RPA; zkontrolujte kabel mezi výstupem transceiveru a vstupem zesilovače |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | konflikt mikroprocesoru / porucha QSK | SP5 (u QSK také CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | napětí motorů příliš vysoké / nízké | RETE (příliš nízké: zkontrolujte i transformátor) |
+| REFLECTED POWER TOO HIGH | odražený výkon příliš vysoký | zkontrolujte kabel, přepínač, anténu a uzemnění; nalaďte anténu na minimální PSV nebo použijte tuner; zkuste jinou anténu; VF indukované blízkým vysílačem? |
+| REMOVE AND REDUCE DRIVE POWER | uberte a snižte buzení | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | VF na anodě / mřížce, když by mělo být nulové | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | napětí stínicí mřížky přítomno před koncem čekání | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | vnitřní napájení mimo meze | RETE |
+
+Zkratky: **SP5** = vypněte zesilovač na 5 minut a zkuste znovu; **RPA** = snižte buzení transceiveru a proveďte AUTO TUNE; **RETE** = zkontrolujte síťové napětí a zda odpovídá přepínači napětí; **CTR** = zkontrolujte řídicí kabel od transceiveru ke vstupu KEY-IN.
+
+
 ### Rotátory
 
 | Typ | Připojení |
@@ -943,6 +1052,32 @@ Pásma závodu zesilovač **nikdy neblokují**: mimo závod se pracuje i pro dip
 **Automatické natáčení** (volitelné, pole v Impostazioni › Radio (Nastavení › Transceiver), karta Rotore (Rotátor)): když je lokátor stanice v poli značky známý (napsaný, z call history nebo z chatu KST), rotátor se po 1,2 sekundy bez psaní sám natočí jejím směrem; při rozdílech pod 3° se nehýbe.
 
 **Alt+L** natočí rotátor ke stanici v poli značky (podle azimutu země nebo lokátoru); **Alt+Shift+L** dlouhá cesta. Azimut se zobrazí ve stavu transceiveru a na mapě lokátorů.
+
+**Rotátory s přesahem (overlap).** Některé rotátory se otáčejí přes celou otáčku, až do 450° (např. Yaesu G-450/G-800/G-1000 s GS-232, mnoho SPID). V **Impostazioni › Radio, linguetta Rotore** (Nastavení › Transceiver, karta Rotátor) jde **Corsa massima (gradi)** (Maximální rozsah (stupně)) od 360 (výchozí: bez přesahu) do 450. Nad 360 program volí **nejkratší cestu** z aktuální polohy: je-li anténa na 400° (tj. 40° v přesahu) a požádáte o 30°, rotátor jde na 390° místo otočení o 370° zpět; z 350° směrem k 10° projde přes sever a zastaví na 370°. Cíl, který by s +360° překročil rozsah, zůstává normální. Pokud rotátor nehlásí svou polohu, platí poslední zadaná. Platí pro gs232, spid, easycomm a hamlib (u Hamlibu ověřte, že model přijímá více než 359°); PstRotator a YA-ROT řeší přesah samy, prosistel a dcu1 zůstávají mezi 0 a 360°.
+
+### SO2R: zařízení OTRSP
+
+YA-CONTEST ovládá přepínače SO2R protokolem **OTRSP** (Open Two Radio Switching Protocol od K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI a podobné. Nastavuje se v **Impostazioni › Radio, keyer e audio › SO2R** (Nastavení › Transceiver, klíčovač a zvuk › SO2R).
+
+| Pole | Výchozí | Co dělá |
+|---|---|---|
+| Dispositivo (Zařízení) | žádné | OTRSP |
+| Porta COM del dispositivo (Port COM zařízení) | | sériový port (i virtuální) přepínače |
+| Velocità (Rychlost) | 9600 | 9600 8N1 podle protokolu |
+| Cuffie (Sluchátka) | jen transceiver s fokusem | mono (RX1/RX2), stereo s transceiverem 1 vlevo (RX1S/RX2S), obrácené stereo (RX1R/RX2R) |
+| Banda al dispositivo (Pásmo do zařízení) | vypnuto | při každé změně pásma pošle BAND1 a AUX1 s kódem BCD Yaesu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), pro pomocné výstupy používané jako pásmový dekodér |
+
+Co program dělá:
+
+- Při startu se zeptá na jméno a firmware (**?NAME**, **?FW**) a ukáže je na liště; některá zařízení neodpovídají, a příkazy se přesto posílají. Pak pošle **TX1** a volbu sluchátek pro transceiver s fokusem.
+- **Před každým vysíláním** programu (CW, RTTY, hlas, TUNE) přesune vysílací fokus na vysílající transceiver (TX1/TX2) a počká 20 ms na relé. **Nikdy během vysílání**: příkaz se odmítne.
+- Sluchátka sledují transceiver s fokusem ve zvoleném režimu. Pokud zařízení neumí stereo nebo obrácené stereo, použije, co umí (pravidlo protokolu).
+- Pokud zařízení žádá přerušení vysílání (událost **$AB**, například protože jste během PTT přepnuli transceiver na jeho panelu), program ho přeruší.
+- PTT a CW mohou jít přes linky RTS (PTT) a DTR (CW) téhož portu: zvolte ten port pro PTT (rts) a pro CW (dtr) na kartě **Trasmissione** (Vysílání).
+
+**Ruční zkouška**: tlačítko **Prova manuale…** (Ruční zkouška…) otevře panel s TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, výstupem AUX1 a dotazy «?» (ping), ?NAME, ?FW, ?TX a ?RX. Pod nimi je protokol toho, co prochází portem. Použije již zapnuté zařízení, nebo otevře port zvolený v okně.
+
+> ⚠ Upozornění: Dnes YA-CONTEST ovládá **jen jeden transceiver**: fokus je vždy na transceiveru 1 a transceiver 2 lze vyzkoušet jen z ručního panelu. Pro úplné SO2R chybí druhý transceiver (CAT), druhý vstupní řádek, klávesy pro přepnutí fokusu a sterea (jako Ctrl+Alt v DXLogu) a střídavé CQ na obou transceiverech. Protokol byl vyzkoušen se simulovaným zařízením, ne se skutečným přepínačem.
 
 ## 11. Cluster a spoty
 
@@ -973,7 +1108,19 @@ Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálního
 - v závodech IOTA je vedle značky přečtená reference; pokud je násobič už navázán v druhu provozu spotu, ale na stejném pásmu chybí v druhém druhu provozu, zobrazí se **→SSB** (nebo **→CW**) a při příchodu spotu krátká zpráva dole («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Platí pro všechny závody, jejichž násobiče se počítají podle druhu provozu;
 - spoty z pásem mimo závod se nepřijímají; spoty druhů provozu mimo závod se nezobrazují (druh provozu je ten uvedený ve spotu, jinak se odvodí z kmitočtu);
 - **klepnutí** na spot: QSY, značka do pole a přepnutí do S&P, jako v N1MM;
-- **Ctrl+↑ / Ctrl+↓**: předchozí nebo další spot na pásmu, duplicitní se přeskočí.
+- **Ctrl+↑ / Ctrl+↓**: předchozí nebo další spot na pásmu, duplicitní a skryté filtry se přeskočí;
+- **během vysílání** (zpráva CW, RTTY nebo hlasová, CW klávesnice, sepnuté PTT nebo transceiver hlásí TX) klik na spoty a na pravítko, Ctrl+↑/↓, klik na štítky a na spektrum panadapteru a QSY vyžádané modulem VHF **nepřeladí transceiver**: objeví se jen upozornění «In trasmissione: QSY bloccato» (Při vysílání: QSY zablokováno). Nepozorný klik tak nezmění kmitočet (ani pásmo zesilovače či pásmového dekodéru), zatímco jde ven VF.
+
+**Filtry.** Tlačítko **Filtri** (Filtry) v titulku band map otevře nabídku; volby se pamatují od jednoho spuštění k dalšímu a platí i pro štítky panadapteru (i panadapteru v modulu VHF) a pro Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Skrýt duplicitní);
+- **Nascondi i già collegati (banda e modo)** (Skrýt již navázané (pásmo a druh provozu)): i stanice, které by pravidla dovolila navázat znovu;
+- **Solo moltiplicatori** (Jen násobiče);
+- **Punti minimi** (Minimum bodů): jen spoty, které by měly hodnotu alespoň tolika bodů (stanice, se kterými nelze navázat spojení, zmizí);
+- **zdroje**: spoty z clusteru, RBN a skimmery z clusteru, skimmer tohoto PC, chat ON4KST (jen panadapter);
+- **Mostra tutto** (Zobrazit vše) zruší filtry.
+
+Se zapnutým filtrem je tlačítko tučné a říká, kolik spotů skrývá, např. «Filtri (12)». Šedé stanice, se kterými nelze navázat spojení, zůstanou viditelné, dokud je filtr neodstraní. Skryté spoty se **přesto počítají** jako obsazené kmitočty ve volných místech pro CQ: skrytý duplicitní spot nezpůsobí, že se objeví volné místo tam, kde je někdo na pásmu.
 
 Bez clusteru panel hlásí «Cluster non collegato: Impostazioni › Rete.» (Cluster nepřipojen: Nastavení › Síť.).
 
@@ -1013,13 +1160,17 @@ Před každým vysíláním (makro, hlas, TUNE, CW klávesnice) pracoviště ž�
 
 > ⚠ Upozornění: Pravidla ARRL DX, WAE, All Asian a WW Digi jsou v kódu označena jako k ověření podle aktuálních propozic.
 
-## 13. Síť: Club Log, QRZ, online skóre, WSJT-X
+## 13. Síť: Club Log, QRZ, QLog, online skóre, WSJT-X
 
 Vše v **Impostazioni › Rete…** (Nastavení › Síť…); po OK se spojení znovu navážou.
 
 ### Ostatní programy (UDP)
 
-**Messaggi UDP come N1MM** (UDP zprávy jako N1MM) (na 127.0.0.1:12060): RadioInfo každou sekundu a spoty, pro programy jako HamContestMap, rotátory a statistiky. QSO odcházejí odesílacími cestami.
+**Messaggi UDP come N1MM** (UDP zprávy jako N1MM) (na 127.0.0.1:12060): RadioInfo a spoty, pro programy jako HamContestMap, rotátory, statistiky a **síťové pásmové dekodéry**. QSO odcházejí odesílacími cestami. Více cílů se odděluje mezerou, např. `127.0.0.1:12060 192.168.1.255:12060` (druhý je broadcast domácí sítě).
+
+**RadioInfo** se posílá **hned** při každé změně pásma, druhu provozu, vysílání (začátek a konec TX), splitu nebo kmitočtu TX, Run/S&P a když se kmitočet posune o víc než práh **RadioInfo subito oltre (Hz)** (RadioInfo ihned nad (Hz)) (výchozí 1000 Hz; malé posuny se sčítají). Husté změny, jako rychle točené VFO, se sdružují: nejvýše 5 paketů za sekundu a vždy odejde poslední stav. Bez změn se posílá i tak každých 10 sekund, jako N1MM. Paket má pole podle dokumentace N1MM: `Freq` a `TXFreq` v **desítkách Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` a `FocusRadioNr` (dnes 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (operátor ve službě), `FunctionKeyCaption` (naposledy použitá klávesa F), `RadioName` a `IsConnected` (transceiver připojený přes CAT).
+
+**Síťové pásmové dekodéry.** Pásmové dekodéry, které čtou RadioInfo z N1MM, jako **StationLink 8** a **GhostBD** od HRS (Ham Radio Server), přepínají antény a filtry podle `Freq` a `RadioNr`: přidejte do cíle adresu pásmového dekodéru (nebo broadcast sítě) s portem, na kterém poslouchá, obvykle 12060. Ve StationLinku je měřítko «Hz per unit = 10». S okamžitým odesíláním dekodér přepne chvilku po změně pásma, ne až za 10 sekund.
 
 **Vie d'invio dei QSO** (Odesílací cesty QSO): každé zapsané QSO odchází po všech zapnutých cestách, kolika chcete, každá s vlastním formátem, adresou a portem (více cílů oddělených «;»):
 
@@ -1085,6 +1236,17 @@ S **Invia i QSO a Club Log** (Odesílat spojení do Club Log) jde každé práv�
 **Cerca i nominativi su QRZ** (Hledat značky na QRZ): po krátké pauze v psaní se pod polem objeví jméno, město, lokátor, QSL manažer a LoTW. Úplné údaje s předplatným XML na QRZ; bez něj jen část. **Invia i QSO al logbook QRZ** (Odesílat spojení do logbooku QRZ; DXpedition, nebo i v závodech) s **Chiave API del logbook** (Klíč API logbooku), který se zkopíruje z nastavení logbooku na qrz.com.
 
 > ℹ Poznámka: V závodech, které zakazují databáze značek (WRTC), check partial používá jen již navázané značky, N+1 a QRZ jsou vypnuté.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) je staniční deník od OK1MLG. S **Invia i QSO a QLog** (Posílat QSO do QLog) (Impostazioni › Rete › QLog (Nastavení › Síť › QLog)) jde každé zapsané QSO také do deníku QLog, ve všech závodech (duplicitní ne). **File › Invia tutto il log a QLog** (Soubor › Odeslat celý deník do QLog) pošle celý deník a přeskočí QSO, která QLog už má (stejná značka, pásmo, druh provozu a minuta): lze to opakovat bez vzniku duplicit. Jsou dvě **Metodi** (Metody):
+
+- **Database (qlog.db)** (Databáze): YA-CONTEST zapisuje přímo do souboru QLog. **File qlog.db** (Soubor qlog.db) prázdný = výchozí: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Procházet…) pro jiný soubor. Před zápisem YA-CONTEST zkontroluje verzi schématu deníku (vyzkoušeno do 45) a potřebné sloupce: pokud je nepozná, nezapisuje a oznámí to. Se zapnutou **Copia di sicurezza** (Záložní kopie) před prvním zápisem každé relace zkopíruje qlog.db vedle originálu (`qlog.db.yacontest-data-ora.bak`, uchovává se posledních 5). **Prova** (Zkouška) otevře soubor jen pro čtení a ukáže jeho schéma.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST posílá každé QSO tak jako WSJT-X na **Indirizzo UDP di QLog** (Adresa UDP QLog) (výchozí 127.0.0.1:2237; v QLog: Nastavení › WSJT-X). Je to nejbezpečnější metoda, když je QLog otevřený: QLog zapíše QSO sám, se svým profilem stanice. Pokud YA-CONTEST také přijímá z WSJT-X na 2237, změňte jeden z obou portů.
+
+Co se přenáší: značka, datum a čas, kmitočet, pásmo, druh provozu a poddruh, reporty, odeslaný a přijatý kód (STX/SRX a STX_STRING/SRX_STRING), lokátor a vzdálenost, jsou-li, CONTEST_ID (název závodu v Cabrillu), operátor, značka a lokátor stanice, země DXCC, kontinent, zóny CQ a ITU (z cty.dat), výkon, komentář. Pole ADIF bez sloupce v QLog (jako úplný kód YA-CONTEST) jdou do pole «fields» v QLog a znovu se objeví v jeho exportech ADIF.
+
+> ⚠ Upozornění: S metodou Databáze a otevřeným QLog jsou QSO v souboru hned, ale tabulka deníku v QLog se sama neobnoví: QLog tabulku znovu načte, když změníte filtr nebo hledáte, když zapíšete QSO v QLog nebo při restartu. YA-CONTEST zapisuje jen nové řádky a nikdy nesahá na řádky QLog: **opravy a mazání provedené v YA-CONTEST se do QLog nedostanou** (žádnou z obou metod); je třeba je zopakovat v QLog.
 
 ## 14. Exporty a odeslání deníku
 
@@ -1198,18 +1360,21 @@ Po OK se závod znovu otevře a body se přepočítají.
 
 **Amplificatore** (Zesilovač): Modello (model), Porta COM dell'ampli (port COM zesilovače), Velocità (rychlost; 0 = standardní pro model), Indirizzo IP (IP adresa; síťový zesilovač; prázdné = port COM), Porta di rete (síťový port; 0 = standardní), Banda automatica (automatické pásmo; výchozí zapnuto).
 
-**Rotore** (Rotátor): Tipo (typ), Modello Hamlib rotore (model rotátoru v Hamlib), Porta rotore (port rotátoru), Indirizzo UDP (adresa UDP; výchozí 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R (zařízení OTRSP)): Dispositivo (zařízení; výchozí žádné), Porta COM del dispositivo (port COM zařízení), Velocità (rychlost; 9600), Cuffie (sluchátka; výchozí jen transceiver s fokusem), Banda al dispositivo (pásmo do zařízení; vypnuto) a tlačítko **Prova manuale…** (Ruční zkouška…). Podrobnosti v kapitole 10, «SO2R: zařízení OTRSP».
+
+**Rotore** (Rotátor): Tipo (typ), Modello Hamlib rotore (model rotátoru v Hamlib), Porta rotore (port rotátoru), Indirizzo UDP (adresa UDP; výchozí 127.0.0.1:12000), Corsa massima (maximální rozsah; stupně, 360–450, výchozí 360: nad 360 přesah, kapitola 10).
 
 ### Síť (Rete)
 
 | Sekce | Pole |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (seznam nebo vaše adresa), Indirizzo tuo n. 1 e n. 2 (vaše adresa č. 1 a č. 2), Connetti all'avvio (připojit při spuštění) |
-| Altri programmi (ostatní programy) | Messaggi UDP come N1MM e Destinazione (zprávy UDP jako v N1MM a cíl); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (port UDP), Indirizzo multicast (adresa multicast) |
+| Altri programmi (ostatní programy) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (zprávy UDP jako v N1MM, cíl a RadioInfo ihned nad (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (port UDP), Indirizzo multicast (adresa multicast) |
 | Punteggio online (online skóre) | Questo contest (tento závod), Tutti i contest (všechny závody), Ogni (minuti) (každých, minut), contestonlinescore.com s Nominativo a Password COSB (značka a heslo COSB), contestscope.com, contest.run s Utente (uživatel) a Password, Altri server (další servery) s Utente a Password, Ultimo invio (poslední odeslání) a Invia ora (odeslat nyní) |
 | Backup (záloha) | Cartella di copia (složka kopie) |
 | Club Log | Invia i QSO (odesílat spojení), Anche nei contest (i v závodech), E-mail, Password (heslo), Nominativo del log (značka deníku), Chiave API (klíč API) |
 | QRZ.com | Cerca i nominativi (hledat značky), Utente (uživatel), Password (heslo), Invia i QSO al logbook (odesílat spojení do logbooku), Anche nei contest (i v závodech), Chiave API del logbook (klíč API logbooku) |
+| QLog | Invia i QSO a QLog (posílat QSO do QLog), Metodo (metoda: Database nebo UDP), File qlog.db e Sfoglia (soubor qlog.db a procházet), Copia di sicurezza (záložní kopie), Schemi più recenti (novější schémata), Indirizzo UDP di QLog (adresa UDP QLog), Prova (zkouška) |
 | Multi-operatore (více operátorů) | Collega più postazioni (propojit pracoviště), Questa postazione (toto pracoviště), Nome (název), Indirizzo della principale (adresa hlavního), Porta TCP (port TCP), Parola segreta (tajné heslo), Regole di trasmissione (pravidla vysílání), Trasmettitore (vysílač) |
 
 Význam polí je popsán v kapitolách 11, 12 a 13.
@@ -1222,7 +1387,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 
 | Nabídka | Položky |
 |---|---|
-| File (Soubor) | Nový závod, Otevřít deník, Otevřít složku deníků; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, štítky QSL, souhrn skóre); **Importa** (Import: deník Cabrillo nebo ADIF, definice N1MM, makra N1MM); Odeslat celý deník do Club Log; Připravit deníky EDI k odeslání; Kontrola podle pravidel; Konec (Alt+E) |
+| File (Soubor) | Nový závod, Otevřít deník, Otevřít složku deníků; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, štítky QSL, souhrn skóre); **Importa** (Import: deník Cabrillo nebo ADIF, definice N1MM, makra N1MM); Odeslat celý deník do Club Log; Odeslat celý deník do QLog; Připravit deníky EDI k odeslání; Kontrola podle pravidel; Konec (Alt+E) |
 | Modifica (Úpravy) | Vrátit poslední změnu deníku (Ctrl+Shift+Z); Upravit vybrané nebo poslední spojení (Ctrl+Shift+S); Smazat vybrané spojení (Del); Poznámka k aktuálnímu spojení (Alt+N) |
 | Visualizza (Zobrazení) | Násobiče podle pásma a druhu provozu (Ctrl+M); Hodiny provozu a přestávky (Ctrl+O); Průběh rate (Ctrl+R); Skóre (Alt+S); Band map zobrazit/skrýt (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa ve VKV závodech ano/ne; Řádky deníku (všechny, posledních 5, 10, 15, 20); Rozvržení panelů; Písma a velikost; **Tema** (Motiv: šest motivů NBMODES a navíc Arancione, Verde a Rosso) |
 | Impostazioni (Nastavení) | Stanice; Údaje a kategorie tohoto závodu; Transceiver, klíčovač a zvuk; Síť; Makra a hlasové zprávy (s tlačítkem pro složku `voce`); **Banche dati** (Databáze: stáhnout cty.dat a MASTER.SCP, otevřít složku `dati`, seznam IOTA: stránka ke stažení a složka, znovu načíst databáze) |
@@ -1265,7 +1430,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Alt+Q | okno QTC pro WAE: příjem, nebo odeslání série mimo Evropu |
 | Shift+Alt+Q | požádá o «QTC?» v CW nebo RTTY |
 | Ctrl+K, Alt+K | v CW CW klávesnice; v RTTY pole volného textu |
-| Ctrl+↑ / Ctrl+↓ | předchozí / další spot, který není duplicitní (přepne do S&P) |
+| Ctrl+↑ / Ctrl+↓ | předchozí / další spot, který není duplicitní ani skrytý filtry (přepne do S&P; ne při vysílání) |
 | PgUp / PgDn | rychlost CW ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotátor na stanici |
@@ -1364,11 +1529,14 @@ YA-CONTEST je svobodný software: GNU General Public License v3.0 nebo novějš�
 | CAT a rotátory | Hamlib (LGPL-2.1) |
 | Rotátory a CALL3 | nápady a ovladače z YA-ROT od IC8TEM |
 | Síťové Icomy | převzato z wfview (GPL-3), který vychází z kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Vzdálená stanice IP-TRX-CTRL | protokol, šifrování, párování, kodek a scope Icom převzaty z IP-TRX-CTRL od IC8TEM (AGPL-3.0, autorem znovu použito v YA-CONTEST pod GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), podle libopus od Xiph.Org a dalších |
 | Italab | z PC Controller 1K od IC8TEM |
 | Zvuk | miniaudio |
 | Potlačení šumu v SSB | RNNoise 0.1.1 od Jean-Marca Valina, Xiph.Org a Mozilla (BSD-3-Clause, soubor `RNNOISE-BSD.txt`) |
 | Země | cty.dat od AD1C (country-files.com) |
 | Zóny CQ a ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Odesílání do QLog | formát databáze a zpráv UDP odvozený z kódu QLog od OK1MLG (GPL-3) |
 | Rozhraní | Avalonia (MIT); písma Inter a Roboto Mono (SIL Open Font License) |
 | Nápady pro RTTY | MMTTY (AFC, ATC, vodopád), 2Tone od G3YYD (raised cosine, potlačení jednoho tónu, Repeat Match) |
 | Hlasové zprávy | jako WavPTT |

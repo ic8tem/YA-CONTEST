@@ -92,6 +92,16 @@ Specification* (PDF distribuito in jmeloranta/acom2000). Fatti confermati da jme
   (barre ×10 °C), `U` spie del telecomando, byte singoli 0x80…0x90 e 0xA0…0xA8 barre di diretta/riflessa.
 - Se il telecomando è in modo MEASURE (messaggio `MM`) il PC non deve misurare: YA-CONTEST aspetta.
 - Accensione: DTR+RTS alti per circa 3 s. Il cambio di banda lo fa l'amplificatore da solo seguendo il pilotaggio.
+- Riscaldamento (manuale d'uso ufficiale *ACOM 2000A User's Manual*, luglio 2020, par. 4.1, scaricato da acom-bg.com):
+  2,5 minuti dopo l'accensione, più brevi se si riaccende entro un minuto. YA-CONTEST mostra il conto alla rovescia
+  (dal messaggio `1` o dall'impulso DTR/RTS) e blocca OPER finché l'alta tensione non è confermata: messaggio `2`
+  dopo `1`, messaggio `O`, o misura `l` ≥ 1000 V. Dopo il comando `0` i messaggi sono `2` (HV OFF), `3`
+  (raffreddamento) e `4` (spento).
+- Codici `Exx`: il manuale d'uso (tabella 8-1) elenca i messaggi del display in ordine alfabetico **senza** i numeri,
+  quindi la corrispondenza codice → testo non è pubblica; YA-CONTEST rimanda al display e traduce la tabella nel
+  manuale utente.
+- Nessuna risposta per 5 s: avviso «Amplificatore non risponde: è acceso?» con il pulsante Accendi (impulso DTR/RTS:
+  il protocollo non ha un comando di accensione).
 
 ## Fonti e licenze
 

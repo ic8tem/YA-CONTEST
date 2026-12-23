@@ -294,7 +294,7 @@ public sealed class ContestHeaderDialog : FormDialog
     }
 }
 
-public sealed class RadioDialog : FormDialog
+public sealed partial class RadioDialog : FormDialog
 {
     readonly Settings _s;
     NumericUpDown _rotMax = null!;
@@ -443,6 +443,7 @@ public sealed class RadioDialog : FormDialog
         _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");
         Section("Schermo");
         _swRender = Row("Disegno software", new CheckBox { IsChecked = s.RenderMode == "software", Content = "Disegno software (PC/schede video vecchie)" }, "Per finestra nera, sfarfallio o blocchi con driver video vecchi. Vale dal prossimo avvio del programma.");
+        BuildSo2r(s, ports);
         Section("Amplificatore");
         _ampType = Row("Modello", Combo(AmpAdapter.Types.Values, AmpAdapter.Types.GetValueOrDefault(s.AmpType, AmpAdapter.Types["none"])),
             "Stato nella barra in basso (clic = OPER/STBY, Ctrl+clic = reset). Elenco e protocolli in docs/AMPLIFICATORI.md.");
@@ -518,6 +519,7 @@ public sealed class RadioDialog : FormDialog
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
         _s.AmpExcludedBands = _ampExcluded.OrderBy(b => b).ToList(); _s.AmpAutoOperate = _ampAuto.IsChecked == true; _s.AmpContestBandWarn = _ampContestWarn.IsChecked == true;
         _s.AmpOutOfBand = AmpActions.FirstOrDefault(a => a.Label == _ampAction.SelectedItem as string).Key ?? "stby";
+        ApplySo2r();
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";

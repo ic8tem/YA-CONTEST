@@ -77,6 +77,14 @@ public sealed record AcomSettings
     public string Acom2000AMeasure { get; init; } = "it,pl,xy";
     /// <summary>Senza messaggi per questo tempo l'amplificatore è considerato spento o scollegato (ms).</summary>
     public int SilenceTimeoutMs { get; init; } = 3000;
+    /// <summary>Dopo questo tempo senza nessuna risposta compare «Amplificatore non risponde: è acceso?» (ms).</summary>
+    public int NoAnswerMs { get; init; } = 5000;
+    /// <summary>Solo 2000A: durata del riscaldamento delle valvole (s). Manuale ACOM 2000A, par. 4.1: 2,5 minuti
+    /// (più breve se l'amplificatore si riaccende entro un minuto). Il conto alla rovescia è una stima: OPER si sblocca
+    /// solo quando l'amplificatore conferma l'alta tensione.</summary>
+    public int WarmupSeconds { get; init; } = 150;
+    /// <summary>Solo 2000A: alta tensione misurata (V) sopra la quale l'alta tensione è considerata presente.</summary>
+    public double HighVoltageMinV { get; init; } = 1000;
 
     public int EffectiveBaud => Baud > 0 ? Baud : Family == AcomFamily.Acom2000A ? Acom2000AProtocol.Baud : 9600;
     public int EffectivePulseMs => PowerOnPulseMs > 0 ? PowerOnPulseMs : Family == AcomFamily.Acom2000A ? 3000 : 1000;
@@ -131,6 +139,20 @@ public sealed record AcomStatus
     public double? FilamentV { get; init; }
     public double? MainsV { get; init; }
     public double? GainDb { get; init; }
+    /// <summary>Solo 2000A: riscaldamento delle valvole in corso (dall'accensione fino alla conferma dell'alta tensione).</summary>
+    public bool WarmingUp { get; init; }
+    /// <summary>Secondi stimati alla fine del riscaldamento (0 = tempo scaduto, si aspetta la conferma dell'alta tensione).</summary>
+    public int? WarmupRemainingS { get; init; }
+    /// <summary>Solo 2000A: alta tensione confermata dall'amplificatore (messaggio «HV ON», OPERATE o misura); null = non nota.</summary>
+    public bool? HighVoltageOn { get; init; }
+    /// <summary>Spento ma con le ventole che raffreddano le valvole (2000A: messaggio 3).</summary>
+    public bool Cooling { get; init; }
+    /// <summary>Secondi passati dall'inizio del raffreddamento.</summary>
+    public int? CoolingElapsedS { get; init; }
+    /// <summary>OPER non consentito ora (2000A: alta tensione non ancora confermata).</summary>
+    public bool OperateLocked { get; init; }
+    /// <summary>Nessuna risposta da almeno <see cref="AcomSettings.NoAnswerMs"/>: forse è spento.</summary>
+    public bool NoAnswer { get; init; }
     public DateTime UpdatedUtc { get; init; }
 
     internal bool SameAs(AcomStatus o) =>
@@ -167,6 +189,10 @@ public sealed class AcomAmplifier : IDisposable
     readonly string[] _measure;
     int _measureIdx; long _measureStartMs, _lastMeasureRxMs; bool _rcuMeasuring;
     double? _t2Front, _t2Rear; int _ledFwd;
+    // riscaldamento, alta tensione, raffreddamento, nessuna risposta
+    long _warmStartMs = -1, _coolStartMs = -1, _heardSinceMs = -1;
+    bool? _hv;
+    bool _powerOffRequested, _offByCommand, _noAnswerRaised;
 
     /// <param name="settings">Impostazioni.</param>
     /// <param name="portFactory">Facoltativo (prove, porte TCP): restituisce una <see cref="SharedPort"/> già acquisita;
@@ -207,6 +233,8 @@ public sealed class AcomAmplifier : IDisposable
     public event Action<AcomStatus>? StatusChanged;
     /// <summary>Nuovo allarme o guasto comparso.</summary>
     public event Action<AcomFault>? Fault;
+    /// <summary>Nessuna risposta per <see cref="AcomSettings.NoAnswerMs"/> (una volta per ogni silenzio; non dopo uno spegnimento da comando).</summary>
+    public event Action? NoAnswer;
     /// <summary>Stato della porta (collegato, collegamento…, errore con il messaggio in italiano).</summary>
     public event Action<DeviceStatus, string>? ConnectionChanged;
     /// <summary>Registro di diagnosi.</summary>
@@ -219,13 +247,19 @@ public sealed class AcomAmplifier : IDisposable
 
     // ── comandi ──────────────────────────────────────────────────────────────────────────────────────────────────
 
-    public Task OperateAsync() => _w.Run(() => Send(Is2000A ? Acom2000AProtocol.Operate() : AcomCommands.Operate()));
+    /// <summary>OPERATE. Sul 2000A è rifiutato finché l'amplificatore non conferma l'alta tensione (riscaldamento).</summary>
+    public Task OperateAsync() => _w.Run(() =>
+    {
+        if (Is2000A && !OperateAllowed(_clock.ElapsedMilliseconds)) throw new InvalidOperationException(OperateLockedText(_clock.ElapsedMilliseconds));
+        Send(Is2000A ? Acom2000AProtocol.Operate() : AcomCommands.Operate());
+    });
     public Task StandbyAsync() => _w.Run(() => Send(Is2000A ? Acom2000AProtocol.Standby() : AcomCommands.Standby()));
     public Task SetOperateAsync(bool operate) => operate ? OperateAsync() : StandbyAsync();
     /// <summary>Spegnimento da comando (procedura dell'amplificatore, con raffreddamento).</summary>
     public Task PowerOffAsync() => _w.Run(() =>
     {
         Send(Is2000A ? Acom2000AProtocol.PowerOff() : AcomCommands.PowerOff());
+        _powerOffRequested = true; _offByCommand = true; _warmStartMs = -1;
         if (Settings.HoldPowerLines) SetPowerLines(false);
     });
 
@@ -239,6 +273,9 @@ public sealed class AcomAmplifier : IDisposable
         p.Dtr = false; p.Rts = false;
         Thread.Sleep(300);
         SetPowerLines(true);
+        // riscaldamento stimato da ora; il messaggio «1» (POWER ON) dell'amplificatore lo fa ripartire dal suo istante
+        _offByCommand = false; _powerOffRequested = false; _noAnswerRaised = false;
+        if (Is2000A && _warmStartMs < 0) { _warmStartMs = _clock.ElapsedMilliseconds; _hv = false; _coolStartMs = -1; }
         if (Settings.HoldPowerLines) return;
         Thread.Sleep(Settings.EffectivePulseMs);
         SetPowerLines(false);
@@ -284,6 +321,61 @@ public sealed class AcomAmplifier : IDisposable
     // ── interno ──────────────────────────────────────────────────────────────────────────────────────────────────
 
     bool Is2000A => Settings.Family == AcomFamily.Acom2000A;
+
+    /// <summary>
+    /// 2000A: OPER solo con l'alta tensione confermata. Se non se ne sa nulla (né «1» né «2» né una misura) ma
+    /// l'amplificatore risponde da più del tempo di riscaldamento, il riscaldamento è per forza finito.
+    /// </summary>
+    bool OperateAllowed(long now)
+    {
+        if (!Is2000A) return true;
+        if (_hv == true) return true;
+        if (_hv == false || _warmStartMs >= 0) return false;
+        return _heardSinceMs >= 0 && now - _heardSinceMs >= Settings.WarmupSeconds * 1000L;
+    }
+
+    string OperateLockedText(long now)
+    {
+        if (_warmStartMs >= 0)
+        {
+            int left = WarmupLeft(now);
+            return left > 0
+                ? $"ACOM 2000A in riscaldamento (ancora {left / 60}:{left % 60:00}): OPER si abilita quando l'amplificatore conferma l'alta tensione"
+                : "ACOM 2000A: riscaldamento finito, si aspetta la conferma dell'alta tensione dall'amplificatore prima di OPER";
+        }
+        if (_coolStartMs >= 0 || _offByCommand) return "ACOM 2000A spento o in raffreddamento: OPER non disponibile";
+        return "ACOM 2000A: alta tensione non ancora confermata dall'amplificatore, OPER bloccato";
+    }
+
+    int WarmupLeft(long now) => _warmStartMs < 0 ? 0 : (int)Math.Max(0, Math.Ceiling(Settings.WarmupSeconds - (now - _warmStartMs) / 1000.0));
+
+    /// <summary>Riscaldamento, raffreddamento, alta tensione e «non risponde» nello stato pubblicato (thread di lavoro).</summary>
+    void PublishPhase(long now, bool responding)
+    {
+        bool locked = Is2000A && !OperateAllowed(now);
+        bool noAnswer = now - (_lastRxMs >= 0 ? _lastRxMs : _connectMs) >= Settings.NoAnswerMs;
+        int? left = _warmStartMs >= 0 ? WarmupLeft(now) : null;
+        int? cool = _coolStartMs >= 0 ? (int)((now - _coolStartMs) / 1000) : null;
+        bool? hv = _hv;
+        Publish(s => s with
+        {
+            WarmingUp = left != null, WarmupRemainingS = left, HighVoltageOn = Is2000A ? hv : null,
+            Cooling = cool != null, CoolingElapsedS = cool, OperateLocked = locked, NoAnswer = noAnswer && !responding,
+        });
+        if (noAnswer && !responding)
+        {
+            if (!_noAnswerRaised)
+            {
+                _noAnswerRaised = true;
+                _w.Trace?.Invoke("ACOM: nessuna risposta dall'amplificatore");
+                if (!_offByCommand) try { NoAnswer?.Invoke(); } catch { }
+            }
+        }
+        else if (responding) _noAnswerRaised = false;
+    }
+
+    /// <summary>Alta tensione confermata (2000A): fine del riscaldamento.</summary>
+    void HighVoltageConfirmed() { _hv = true; _warmStartMs = -1; _coolStartMs = -1; _offByCommand = false; _powerOffRequested = false; }
     void Require2000ANot(string what) { if (Is2000A) throw new NotSupportedException($"ACOM 2000A: {what} non è previsto dal protocollo (l'amplificatore segue da solo la frequenza di pilotaggio)"); }
 
     void SetPowerLines(bool level)
@@ -337,6 +429,7 @@ public sealed class AcomAmplifier : IDisposable
         _lastRxMs = -1; _lastAlarm = 0; _faults = new List<AcomFault>();
         _lastBandSent = -1; _rcuMeasuring = false; _measureIdx = 0;
         _nextTxMs = 0; _connectMs = _clock.ElapsedMilliseconds;
+        _heardSinceMs = -1; _noAnswerRaised = false; _hv = null;
         if (Settings.HoldPowerLines && Settings.PowerOnLines != AcomPowerLines.None) SetPowerLines(true);
         Poke();
     }
@@ -385,6 +478,9 @@ public sealed class AcomAmplifier : IDisposable
         if (!got && now - _lastByteMs > 150 && _dec.Pending > 0) foreach (var f in _dec.Flush()) HandleFrame(f);
 
         bool responding = _lastRxMs >= 0 && now - _lastRxMs < Settings.SilenceTimeoutMs;
+        if (responding) { if (_heardSinceMs < 0) _heardSinceMs = _lastRxMs; }
+        else _heardSinceMs = -1;
+        PublishPhase(now, responding);
         if (!responding)
         {
             var cur = Status;
@@ -554,12 +650,26 @@ public sealed class AcomAmplifier : IDisposable
         char c = b[0];
         switch (c)
         {
-            case 'O': Publish(s => s with { Responding = true, Mode = AcomMode.OperateRx, Alarm = null }); break;
+            case 'O': HighVoltageConfirmed(); Publish(s => s with { Responding = true, Mode = AcomMode.OperateRx, Alarm = null }); break;
             case 'S': Publish(s => s with { Responding = true, Mode = AcomMode.Standby, Alarm = null }); break;
-            case '1': Publish(s => s with { Responding = true, Mode = AcomMode.Init }); break;
-            case '2': Publish(s => s with { Responding = true, Mode = s.Mode == AcomMode.TurningOff ? s.Mode : AcomMode.Standby }); break;
-            case '3': Publish(s => s with { Responding = true, Mode = AcomMode.TurningOff }); break;
-            case '4': Publish(s => s with { Responding = true, Mode = AcomMode.Off }); break;
+            // «1» POWER ON eseguito: parte il riscaldamento (2,5 min); «2» HV ON (o HV OFF dopo il comando di
+            // spegnimento); «3» spento ma ventole ancora accese per raffreddare le valvole; «4» spento
+            case '1':
+                _warmStartMs = now; _hv = false; _coolStartMs = -1; _offByCommand = false; _powerOffRequested = false;
+                Publish(s => s with { Responding = true, Mode = AcomMode.Init });
+                break;
+            case '2':
+                if (_powerOffRequested || Status.Mode == AcomMode.TurningOff) { _hv = false; _warmStartMs = -1; Publish(s => s with { Responding = true, Mode = AcomMode.TurningOff }); }
+                else { HighVoltageConfirmed(); Publish(s => s with { Responding = true, Mode = AcomMode.Standby }); }
+                break;
+            case '3':
+                _hv = false; _warmStartMs = -1; if (_coolStartMs < 0) _coolStartMs = now;
+                Publish(s => s with { Responding = true, Mode = AcomMode.TurningOff });
+                break;
+            case '4':
+                _hv = false; _warmStartMs = -1; _coolStartMs = -1; _offByCommand = true; _powerOffRequested = false;
+                Publish(s => s with { Responding = true, Mode = AcomMode.Off });
+                break;
             case 'E':
             {
                 int xx = Acom2000AProtocol.Byte(b, 1), yy = Acom2000AProtocol.Byte(b, 3);
@@ -627,7 +737,11 @@ public sealed class AcomAmplifier : IDisposable
                     case 'f': n = n with { DriveW = Math.Round(v, 1) }; break;
                     case 'z': n = n with { Swr = Math.Round(v, 2) }; break;
                     case 'h': n = n with { FrequencyKhz = (int)v }; break;
-                    case 'l': n = n with { HighVoltageV = v }; break;
+                    case 'l':
+                        n = n with { HighVoltageV = v };
+                        if (v >= Settings.HighVoltageMinV) HighVoltageConfirmed();
+                        else if (v < 200 && _hv == true) _hv = false;
+                        break;
                     case 'p': n = n with { CurrentA = v / 1000.0 }; break;
                     case 'o': n = n with { GridCurrentMa = v }; break;
                     case 'q': n = n with { ScreenCurrentMa = v }; break;

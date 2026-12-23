@@ -763,6 +763,7 @@ WAE コンテストでは **QTC (WAE)** 欄で QTC を送受信します。**Ctr
 | Icom in rete LAN（LAN 接続の Icom） | RS-BA1 のプロトコル。wfview と同様：YA-CONTEST が UDP ログインし、Hamlib がローカルブリッジ経由で CI-V を送受信 |
 | Kenwood TS-890 / TS-990 in rete LAN（LAN 接続の Kenwood） | KNS：YA-CONTEST がログインし、Hamlib がローカルブリッジ経由で CAT を送受信 |
 | rigctld esterno（外部 rigctld） | Hamlib のデーモン。指定したアドレス（既定 127.0.0.1:4532） |
+| IP-TRX-CTRL (server remoto)（リモートサーバー） | リグの横に置いた IP-TRX-CTRL サーバー経由で局のリグを使用。CAT、PTT、CW、音声をネットワーク上で暗号化（「IP-TRX-CTRL によるリモート局」を参照） |
 
 リグの一覧は読み込んだ Hamlib ライブラリから取得します（読めない場合は `data/hamlib_rigs.csv` から）：Icom、Kenwood、Yaesu、Elecraft、FlexRadio、Apache が先頭、続いて他のメーカー。最初の数文字を入力すると検索できます。括弧内の数字は Hamlib のモデル番号です。
 
@@ -775,6 +776,58 @@ WAE コンテストでは **QTC (WAE)** 欄で QTC を送受信します。**Ctr
 ネットワーク接続の Icom と Kenwood では、IP アドレス、ポート（0 = 標準：Icom 50001、Kenwood 60000）、リグのユーザー名とパスワードを入力します。**Audio dalla rete**（ネットワーク音声）を使うと、受信（CW、RTTY、ウォーターフォール）と、AFSK・音声メッセージ・TUNE の送信が LAN 経由になり、サウンドカードは不要です。Icom：リグのオーディオストリーム（ポート 50003）。Kenwood：KNS VoIP（UDP ポート 60001。リグのメニューで変調ソースを LAN にします）。
 
 > ⚠ 注意: ネットワーク音声は検証中です。フォーマットは wfview と open890 から取っています。Kenwood では、他のプログラム（ARCP-890）がリグに接続していると、リグは接続を拒否します。
+
+**IP-TRX-CTRL と同じ方法。** ネットワーク接続リグへの直接接続には、IP-TRX-CTRL（IC8TEM 作）のいくつかの手法を使っています。
+- Icom：ストリームの要求には常にリグの完全な識別子（16 バイト）を入れます。IP-TRX-CTRL や MSHV-IC8TEM と同じで、IC-7300MK2 に必要です。
+- Icom：音声は 24 kHz では要求しません（リグはその組み合わせを受け付けますが、その後音声を送ってきません）。16 または 48 kHz を使います。
+- Icom：**リグのスコープ**（CI-V コマンド 27 00、IC-9700、IC-7610、IC-7760、IC-7300MK2、IC-705）はネットワークの CI-V ストリームで届き、パンアダプターになります。**Impostazioni › Radio › Panadapter › Sorgente**（設定 › リグ › パンアダプター › ソース）で「Spettro della radio」（リグのスペクトラム）を選びます。スコープのデータは Hamlib には渡りません。リグが送信をやめた場合（スコープ設定の変更など）、プログラムは 5 秒後に再びオンにします。IC-905 は今のところネットワーク経由のスコープに対応していません。
+- Kenwood TS-890S：リグへの音声は減衰した状態（0.09、open890rc の測定値を IP-TRX-CTRL が採用）で始まります。リグは PCM のフルスケールよりずっと手前で振り切れるためです。最初は ALC を確認してください。
+
+### IP-TRX-CTRL によるリモート局
+
+**IP-TRX-CTRL**（IC8TEM のプログラム）では、リグの横の PC が**サーバー**になり、リグを制御し（Hamlib、ネットワーク接続の Icom または Kenwood、TCI）、その音声を送ります。**IP-TRX-CTRL (server remoto)**（リモートサーバー）接続では、YA-CONTEST が IP-TRX-CTRL のグラフィカルクライアントの代わりになり、そのプロトコルを直接話します。そのため**仮想シリアルポートは不要**で、間に入るプログラムもいりません。ロガーはオペレーターの PC に、リグは自宅やクラブに置けます。
+
+**やり取りされるもの。**
+- **CAT**：周波数、モード、スプリット（VFO B）。リモートリグの周波数がプログラムの通常の周波数になります。バンドマップ、ログ、クラスター、バンドデコーダーへの RadioInfo UDP はリモートリグに追従します。
+- **PTT**：プログラムから（メッセージ、音声メッセージ、TUNE、手動 PTT）。YA-CONTEST は 250 ms ごとに PTT を更新し、サーバーは更新が 1 秒途絶えると自動で PTT を解除します（送信中の接続断）。PC 側の PTT 方式（DTR/RTS、VOX）はここでは関係ありません。PTT は常にサーバーを通ります。
+- **CW**：メッセージと入力したテキストは、YA-CONTEST の速度でテキストとして送られます。サーバーはそちらで選んだ方式（CAT 経由のリグのキーヤー、または DTR/RTS でのキーイング）で送信します。YA-CONTEST がそれを知る必要はありません。下部バー（「Remoto…」のツールチップ）と設定画面で、サーバーの動作が確認できます。例：「PTT CAT · CW via CAT」。
+- **ヘッドホンの音声**：受信音は圧縮されて届き（Opus、16 kbit/s、8 kHz）、CW と RTTY のデコーダー、ウォーターフォール、**PC に接続したヘッドホン**（Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC（設定 › リグ › IP-TRX-CTRL › PC のヘッドホン））に送られます。ノイズリダクションがオン（Ctrl+Shift+N）なら、SSB、AM、FM で RNNoise を通ります。
+- **マイクとメッセージ**：SSB、AM、FM では PTT 中に PC のマイクがリグに送られます。音声メッセージ（WAV）、AFSK、TUNE はネットワーク音声で送られ、マイクより優先されます。
+- **パンアダプター**（広帯域ストリーム、任意）：サーバーが提供していれば、リグのスペクトラム（サーバー側：設定 › パンアダプター）。パンアダプターのソース：「Spettro della radio」（リグのスペクトラム）。
+
+> ℹ 重要: リモートリグの音声は、**PC に接続した**ヘッドホンまたはスピーカーからしか聞こえません。リグは遠くにあり、そのヘッドホン端子とスピーカーは局側にあります。
+
+**送信中は QSY しない。** 送信中（プログラムの PTT、またはサーバーから見てリグが送信中）は周波数、モード、スプリットは変わりません。プログラムは警告で知らせます。サーバーも拒否します（IP-TRX-CTRL の「送信中は周波数を変更しない」オプション）。
+
+**サーバーの準備（1 回だけ）。**
+1. リグの PC に IP-TRX-CTRL（バージョン 0.3.6 以降、0.5.4 で確認済み）をインストールし、リグと音声付きの**サーバー**として設定します。
+2. **Impostazioni › PORTE APERTE SUL ROUTER**（設定 › ルーターで開くポート）で固定ポートを 2 つ選びます。**Controllo**（制御、TCP）と **Audio**（音声、TCP と UDP）です。そして **Usa queste porte**（このポートを使う）を押します。固定ポートがないと、サーバーは起動のたびに新しいポートを選び、YA-CONTEST にはわかりません。
+3. 外出先から使う場合：局のルーターで 2 つのポートをサーバーの PC へ転送します（または VPN を使います）。LAN 内では何も必要ありません。
+
+**YA-CONTEST の接続。**
+1. **Impostazioni › Radio, keyer e audio › Collegamento**（設定 › リグ、キーヤー、音声 › 接続）：「IP-TRX-CTRL (server remoto)」。
+2. **IP-TRX-CTRL** タブ：サーバーのアドレス（IP、名前、または VPN アドレス）、制御ポート、音声ポート。
+3. **Abbinamento**（ペアリング）、最初の 1 回だけ：サーバーで「Abbina un nuovo client」（新しいクライアントをペアリング）を開き、YA-CONTEST に **10 桁の番号**（10 分間有効）を入力して **Abbina**（ペアリング）を押します。代わりに、サーバーの **12 桁の固定コード**が有効ならそれも使えます（この方法でペアリングしたクライアントは通常**受信のみ**で始まり、サーバー側で許可します）。表示されたフィンガープリント（例：「BA7E 5C3B AB82 5F24」）をサーバーのものと比べ、**OK** を押します。
+4. PC のヘッドホンとマイク、そして **Flusso a banda larga**（広帯域ストリーム）を選びます。
+
+IP-TRX-CTRL のグラフィカルクライアントにある MQTT ブローカーでのサーバー自動検出、ポートの巡回、UPnP は YA-CONTEST にはありません。アドレスとポートは手で入力します。
+
+**広帯域ストリーム：Automatico / Sempre / Mai（自動 / 常に / しない）。** コマンドとヘッドホンの音声は常に送られます。パンアダプター（とリグへのやや良い音声、16 kbit/s の代わりに Opus 24）は回線が耐えられる場合だけです。
+- **Automatico**（自動、推奨）：プログラムは 2 秒ごとに遅延（ping）、ジッター、音声の損失、そして期待される音声のうち実際に届いた割合を測ります。2 回続けて損失が 3 %、ジッターが 40 ms、遅延が 400 ms を超えるか、届いた音声が 85 % 未満なら、広帯域は**一時停止**し、コマンドとヘッドホンの音声だけが残ります。回線が良い状態が 10 秒続くと（損失 1 % 未満、ジッター 20 ms 未満、遅延 250 ms 未満）戻ります。一時停止のたびに待ち時間は 2 倍になり（最大 2 分）、パンアダプターが出たり消えたりしないようにします。IP-TRX-CTRL 0.6.0 と同じしきい値です。
+- **Sempre**（常に）：回線が悪くてもパンアダプターを送ります（音声の帯域を奪うことがあります）。
+- **Mai**（しない）：コマンドとヘッドホンの音声だけ（遅いモバイル回線、従量制）。
+
+**下部バー**には「Remoto: banda larga」（リモート：広帯域）または「Remoto: solo comandi e audio」（リモート：コマンドと音声のみ、強調表示）が出て、ツールチップに測定値が表示されます。パンアダプターには、スペクトラムが届くまでその理由（「banda larga sospesa, collegamento instabile」、広帯域一時停止、接続不安定）が出ます。
+
+**他のクライアント。** IP-TRX-CTRL サーバーは一度に 1 人のオペレーターにだけ送信を許可します。すでに誰かがいる場合、YA-CONTEST は「サーバー使用中」を受け取り、30 秒ごとに自動で再試行するか、**受信のみ**（音声とリグ、送信なし）で入ります。局でローカルのオペレーターが送信すると、サーバーはリモート送信を数分間ブロックし、その旨を知らせます。
+
+**セキュリティ。**
+- すべての通信（コマンド、音声、スペクトラム）は **AES-256-GCM** で暗号化されます。セッションごとに新しい鍵を使います（ペアリング鍵で認証した ECDH P-256 鍵交換。鍵を盗まれても、それ以前に録られたセッションは復号できません）。
+- **ペアリング鍵**は、リグやサービスのパスワードと同じく YA-CONTEST の設定（impostazioni.json）に保存されます。このファイルを他人に渡さないでください。アクセスを取り消すには、サーバーでそのクライアントの「アクセスを取り消す」、YA-CONTEST で「Dimentica」（削除）を実行します。
+- 番号や鍵がログに書かれることはありません。`diagnosi/remoto.log` には回線の状態と測定値だけが記録されます。
+- サーバーの**固定コード**は便利ですが、一時的な番号より安全性は劣ります。信頼できる人にだけ教えてください。誤ったコードが多すぎると、サーバーはペアリングを停止します。
+- インターネットに開いたサーバーのポートは、ペアリング済みのクライアントだけを受け付けます。VPN を使えば開く必要はありません。
+- CW と PTT は常にサーバーが判断します：最大送信時間、SWR 保護（SWR が高いと送信をブロック、解除はサーバーで）、ローカルのオペレーターが優先。
 
 ### CW 受信での SDRplay と diversity
 
@@ -930,6 +983,62 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ 注意: プログラムが制御できるのは、プログラムを通る送信だけです。フットスイッチの PTT、VOX、リグにつないだキー、そしてリグに自動で追従するアンプ（CAT、BCD、Flex）は制御の外にあります。プログラムにできるのはアンプを STBY にすることだけです。確実に止めるにはハードウェアが必要です（例えば KPA500 と KPA1500 の INHIBIT ライン）。
 
+#### ACOM 2000A：ウォームアップ、高電圧、「応答なし」
+
+電源を入れると、2000A の真空管は **2 分 30 秒**ウォームアップします（ACOM マニュアル 4.1 節。切ってから 1 分以内に入れ直した場合は短くなります）。この間アンプは STBY のままで、リグだけで送信します。
+
+- 下部バーに **RISCALDAMENTO 2:13**（ウォームアップ）とカウントダウンが表示されます。カウントダウンは、アンプの「電源投入完了」メッセージ、またはプログラムが送った電源投入パルスから始まります。
+- アンプが高電圧を確認するまで **OPER はロックされたまま**です：「HV ON」メッセージ、OPERATE への移行、または 1000 V を超える高電圧の測定値。確認がないままカウントダウンがゼロになると、バーに **RISCALDAMENTO: attesa alta tensione**（ウォームアップ：高電圧待ち）と表示され、OPER はロックされたままです。OPER をクリックすると理由が表示されます。
+- すでに電源の入っている 2000A に接続した場合、高電圧は数秒で測定値から得られます（シリアル測定値の「pl」の組）。得られるまでは、バーに **HV non confermata**（HV 未確認）と表示されます。
+- 電源を切った後（コマンドまたはリモコンのボタン）は **RAFFREDDAMENTO**（クールダウン）と経過分数が表示されます。ファンはアンプが自分で電源を切るまで回ります。
+
+**Amplificatore non risponde: è acceso?**（アンプが応答しません：電源は入っていますか？）アンプ（ACOM S または 2000A）が 5 秒間何も送ってこないと、この警告が出ます。プログラムが電源を入れられる場合（DTR/RTS ライン、既定は両方）、警告に **Accendi**（電源オン）ボタンが付きます。ポートの DTR/RTS ラインにパルスを送ります（2000A は 3 秒、S シリーズは 1 秒）。2000A のプロトコルには電源投入コマンドがないため、DTR/RTS を電源投入入力へつなぐケーブルが必要です。アンプが無応答の間は、アンプの**状態表示をクリック**しても OPER/STBY の代わりに電源が入ります。コマンドで電源を切った後は警告は出ませんが、クリックで電源を入れる機能は残ります。
+
+**2000A のエラーメッセージ。** アンプはエラーを番号（Exx）とパラメーターで送ります。プロトコルにも公式マニュアルにも、各番号がどの文に対応するかは書かれていません。そのためバーには「Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM」（エラー Exx（パラメーター yy）：メッセージは ACOM リモコンの表示部にあります）と表示されます。実際の文は表示部にあります。以下は ACOM 2000A マニュアル（2020 年 7 月）の表 8-1 のメッセージの訳と、推奨される対処です。警告 V1–V4（ドライブを外す、ドライブ過大、ユーザーデータ消失、バッテリー警告）にはすでに名前が付いています。
+
+| 表示部のメッセージ | 日本語 | 対処 |
+|---|---|---|
+| ADC - OVERFLOW | A/D 変換器のスケールオーバー | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | アンテナ制御ユニットの故障 | INTERFACE 端子とアンテナユニットの間のケーブルを確認 |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | アンテナリレーが閉じている（または開いている）べきでないときに閉じて（開いて）いる | CTR |
+| ARC FAULT | 放電（アーク） | 再試行。ケーブル、切替器、アンテナ、アースを確認（接触不良、絶縁） |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | 自動保護：ドライブ遮断 | 「REMOVE AND REDUCE DRIVE POWER」から 10 秒以内にドライブが外されなかった |
+| BAND SWITCH SYSTEM MALFUNCTION | バンド切替器の故障 | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | 故障またはバイアス電圧が低すぎる | SP5; CTR |
+| CAT CONNECTION FAULT | CAT 接続の故障 | CAT ケーブルと、アンプとリグの CAT 設定を確認 |
+| COVER INTERLOCK OPEN | カバーの安全スイッチが開いている | カバーを確認。SP5 |
+| DETECTED RF POWER AT WRONG TIME | 不適切なタイミングで RF を検出 | 近くの送信機からの誘導電力？ CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | ドライブ周波数が範囲外 | リグの周波数を確認。SP5 |
+| DRIVE POWER TOO HIGH | ドライブ過大 | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | スクリーングリッド電流 / プレート電流が過大 | RPA |
+| FREQUENCY VIOLATION | 許可されていない周波数 | そのバンドの販売店による有効化が必要（免許） |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | 前側 / 後側の真空管の排気が熱すぎる | 吸気口（背面）と排気口（真空管の上）をふさがない。RPA |
+| G1: EXCESSIVE GRID CURRENT | コントロールグリッド電流が過大 | RPA |
+| G2: CURRENT TOO HIGH | スクリーングリッド電流が高すぎる | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | スクリーングリッド回路の故障 | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | スクリーングリッド電圧が高すぎる / 低すぎる | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | ヒーター電流 / 電圧が範囲外 | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | 待ち時間の開始前にヒーターが点灯 | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | 高電圧が高すぎる / 低すぎる | RETE |
+| HV TOO LOW AT POWER ON | 電源投入時の高電圧が低すぎる | トランスの接続を確認（ACOM マニュアル 2.3 節）。RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | ゼロであるべきときにスクリーングリッド / コントロールグリッド / プレート電流がある | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | 入力リレーが開いているべきときに閉じている | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE コンデンサーの故障 | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | 保存データ消失：バッテリーを確認 | ACOM マニュアル 8.2 節 |
+| LOW BATTERY DATA IS IN DANGER | バッテリー残量低下、データが危険 | ACOM マニュアル 8.2 節 |
+| LOW AIRFLOW | 風量不足 | 吸気口をふさがない。RPA |
+| LOW GAIN | 利得が低い | RPA。リグの出力とアンプの入力の間のケーブルを確認 |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | マイクロプロセッサーの競合 / QSK の故障 | SP5（QSK は CTR も） |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | モーター電圧が高すぎる / 低すぎる | RETE（低すぎる場合はトランスも確認） |
+| REFLECTED POWER TOO HIGH | 反射電力が大きすぎる | ケーブル、切替器、アンテナ、アースを確認。アンテナを SWR 最小に調整するかチューナーを使う。別のアンテナを試す。近くの送信機からの誘導 RF？ |
+| REMOVE AND REDUCE DRIVE POWER | ドライブを外して下げる | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | ゼロであるべきときにプレート / グリッドに RF がある | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | 待ち時間の終了前にスクリーン電圧がある | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | 内部電源が範囲外 | RETE |
+
+略語：**SP5** = アンプの電源を 5 分間切ってから再試行。**RPA** = リグのドライブを下げて AUTO TUNE を行う。**RETE** = 電源電圧と、それが電圧切替器と合っているかを確認。**CTR** = リグから KEY-IN 入力への制御ケーブルを確認。
+
+
 ### ローテーター
 
 | 種類 | 接続 |
@@ -943,6 +1052,32 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **自動回転**（任意。Impostazioni › Radio（設定 › リグ）の Rotore（ローテーター）タブのチェックボックス）：コールサイン欄の局のロケーターがわかっていれば（入力したもの、コールヒストリー、KST チャットから）、1.2 秒入力がないとローテーターが自動でその方向に回ります。3° 未満の差では動きません。
 
 **Alt+L** はローテーターをコールサイン欄の局の方向へ回します（エンティティの方位またはロケーターから）。**Alt+Shift+L** はロングパス。方位はリグの状態とロケーター地図に表示されます。
+
+**オーバーラップ付きローテーター。** 一部のローテーターは 1 回転を超えて 450° まで回ります（例：GS-232 付きの Yaesu G-450/G-800/G-1000、多くの SPID）。**Impostazioni › Radio, linguetta Rotore**（設定 › リグ、Rotore（ローテーター）タブ）の **Corsa massima (gradi)**（最大回転角（度））は 360（既定：オーバーラップなし）から 450 まで設定できます。360 を超えると、プログラムは現在位置からの**最短経路**をとります。アンテナが 400°（オーバーラップ内の 40°）にあり 30° を指示すると、370° 戻る代わりに 390° へ回ります。350° から 10° へは北を通って 370° で止まります。+360° すると回転範囲を超える目標は通常の値のままです。ローテーターが位置を返さない場合は、最後に指示した位置を使います。gs232、spid、easycomm、hamlib に適用されます（Hamlib ではモデルが 359° を超える値を受け付けるか確認してください）。PstRotator と YA-ROT は自分でオーバーラップを扱い、prosistel と dcu1 は 0〜360° のままです。
+
+### SO2R：OTRSP デバイス
+
+YA-CONTEST は **OTRSP**（K1XM の Open Two Radio Switching Protocol）で SO2R 切替器を制御します：YCCC SO2R Box、SO2RDuino、PIEXX SO2RXlate、SO2R MINI など。設定は **Impostazioni › Radio, keyer e audio › SO2R**（設定 › リグ、キーヤー、音声 › SO2R）です。
+
+| 項目 | 既定 | 働き |
+|---|---|---|
+| Dispositivo（デバイス） | なし | OTRSP |
+| Porta COM del dispositivo（デバイスの COM ポート） | | 切替器のシリアルポート（仮想ポートも可） |
+| Velocità（速度） | 9600 | プロトコルに従い 9600 8N1 |
+| Cuffie（ヘッドホン） | フォーカスのあるリグのみ | モノラル（RX1/RX2）、リグ 1 を左にしたステレオ（RX1S/RX2S）、反転ステレオ（RX1R/RX2R） |
+| Banda al dispositivo（デバイスへのバンド） | オフ | バンドを変えるたびに Yaesu BCD コードで BAND1 と AUX1 を送る（160 m = 1、80 = 2、40 = 3、30 = 4、20 = 5、17 = 6、15 = 7、12 = 8、10 = 9、6 m = 10）。バンドデコーダーとして使う補助出力用 |
+
+プログラムの動作：
+
+- 起動時に名前とファームウェア（**?NAME**、**?FW**）を問い合わせ、バーに表示します。応答しないデバイスもありますが、コマンドはそのまま送られます。次に、フォーカスのあるリグ用に **TX1** とヘッドホンの選択を送ります。
+- プログラムの**各送信の前に**（CW、RTTY、音声、TUNE）、送信フォーカスを送信するリグ（TX1/TX2）に移し、リレーのために 20 ms 待ちます。**送信中は決して行いません**：コマンドは拒否されます。
+- ヘッドホンは選んだ方式でフォーカスのあるリグに追従します。デバイスがステレオや反転ステレオに対応していなければ、できる方式を使います（プロトコルの規則）。
+- デバイスが送信の中断を求めた場合（イベント **$AB**。たとえば PTT 中にデバイスのパネルでリグを切り替えたとき）、プログラムは送信を中断します。
+- PTT と CW は同じポートの RTS（PTT）と DTR（CW）ラインでも送れます。**Trasmissione**（送信）タブで、そのポートを PTT（rts）と CW（dtr）に選んでください。
+
+**Prova manuale**（手動テスト）：**Prova manuale…** ボタンで、TX1、TX2、RX1、RX2、RX1S、RX2S、RX1R、RX2R、AUX1 出力、問い合わせ「?」（ping）、?NAME、?FW、?TX、?RX のあるパネルが開きます。下にはポートを流れるデータのログがあります。すでに動作中のデバイスを使うか、ウィンドウで選んだポートを開きます。
+
+> ⚠ 注意: 現在 YA-CONTEST が制御するのは**リグ 1 台だけ**です。フォーカスは常にリグ 1 にあり、リグ 2 は手動パネルからテストできるだけです。完全な SO2R には、2 台目のリグ（CAT）、2 本目の入力行、フォーカスとステレオを切り替えるキー（DXLog の Ctrl+Alt のような）、2 台のリグでの交互 CQ が足りません。プロトコルは実機の切替器ではなく、模擬デバイスでテストしました。
 
 ## 11. クラスターとスポット
 
@@ -973,7 +1108,19 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 - IOTA コンテストではコールサインの横に読み取ったレファレンスが表示されます。マルチがスポットのモードでは交信済みで、同じバンドのもう一方のモードでは未交信なら **→SSB**（または **→CW**）が表示され、スポットが届いたときに下部に短いメッセージ（「Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB」）が出ます。マルチがモード別に数えられるすべてのコンテストに適用されます。
 - コンテスト外のバンドのスポットは取り込みません。コンテスト外のモードのスポットは表示しません（モードはスポットに記されたもの、なければ周波数から推定）。
 - スポットを**クリック**：N1MM と同様に、QSY、コールサインを入力欄へ、S&P に切り替え。
-- **Ctrl+Up / Ctrl+Down**：デュープを飛ばして、バンド上の前または次のスポットへ。
+- **Ctrl+Up / Ctrl+Down**：デュープとフィルターで隠されたスポットを飛ばして、バンド上の前または次のスポットへ。
+- **送信中**（CW、RTTY、音声のメッセージ、CW キーボード、PTT オン、またはリグが TX 中と報告している間）は、スポットや目盛りのクリック、Ctrl+Up/Down、パンアダプターのラベルやスペクトラムのクリック、VHF モジュールからの QSY 要求は**リグを動かしません**。「In trasmissione: QSY bloccato」（送信中：QSY ロック）の警告が出るだけです。RF を出している間に、うっかりクリックで周波数（とアンプやバンドデコーダーのバンド）が変わることはありません。
+
+**フィルター。** バンドマップのタイトルにある **Filtri**（フィルター）ボタンでメニューが開きます。選択は起動をまたいで保持され、パンアダプター（と VHF モジュールのパンアダプター）のラベルと Ctrl+Up/Down にも適用されます：
+
+- **Nascondi i doppi**（デュープを隠す）。
+- **Nascondi i già collegati (banda e modo)**（交信済みを隠す（バンドとモード））：規約上再交信できる局も隠します。
+- **Solo moltiplicatori**（マルチのみ）。
+- **Punti minimi**（最低得点）：その得点以上になるスポットだけ（交信できない局は消えます）。
+- **ソース**：クラスターのスポット、クラスターの RBN とスキマー、この PC のスキマー、ON4KST チャット（パンアダプターのみ）。
+- **Mostra tutto**（すべて表示）でフィルターを解除します。
+
+フィルターがオンのとき、ボタンは太字になり、隠しているスポット数を表示します。例：「Filtri (12)」。交信できない灰色の局は、フィルターで消すまで表示されたままです。隠したスポットも、CQ 用の空き周波数の判定では**使用中として数えます**。隠したデュープのせいで、実際には誰かがいる場所が空きに見えることはありません。
 
 クラスターがない場合、パネルには「Cluster non collegato: Impostazioni › Rete.」（クラスター未接続：設定 › ネットワーク）と表示されます。
 
@@ -1013,13 +1160,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ 注意: ARRL DX、WAE、All Asian、WW Digi のルールは、コード内で現行規約との照合が必要と記されています。
 
-## 13. ネットワーク：Club Log、QRZ、オンラインスコア、WSJT-X
+## 13. ネットワーク：Club Log、QRZ、QLog、オンラインスコア、WSJT-X
 
 すべて **Impostazioni › Rete…**（設定 › ネットワーク…）で設定します。OK で接続が再開されます。
 
 ### 他のプログラム（UDP）
 
-**Messaggi UDP come N1MM**（N1MM 形式の UDP メッセージ）（宛先 127.0.0.1:12060）：毎秒の RadioInfo とスポット。HamContestMap、ローテーター、統計などのプログラム向けです。QSO は送信経路から送られます。
+**Messaggi UDP come N1MM**（N1MM 形式の UDP メッセージ）（宛先 127.0.0.1:12060）：RadioInfo とスポット。HamContestMap、ローテーター、統計、**ネットワークバンドデコーダー**などのプログラム向けです。QSO は送信経路から送られます。複数の宛先はスペースで区切ります。例：`127.0.0.1:12060 192.168.1.255:12060`（2 つ目は家庭内ネットワークのブロードキャスト）。
+
+**RadioInfo** は、バンド、モード、送信（TX の開始と終了）、スプリットまたは TX 周波数、Run/S&P が変わるたびに、また周波数がしきい値 **RadioInfo subito oltre (Hz)**（この値を超えたら即 RadioInfo（Hz）、既定 1000 Hz。小さな移動は積算）を超えて動いたときに**すぐ**送られます。VFO を速く回したときのような頻繁な変化はまとめられ、最大で毎秒 5 パケット、常に最後の状態が送られます。変化がなくても N1MM と同様に 10 秒ごとに送られます。パケットには N1MM の資料にあるフィールドが入ります：`Freq` と `TXFreq` は **10 Hz 単位**（14025.37 kHz = 1402537）、`Mode`（CW、USB、LSB、RTTY…）、`RadioNr`、`ActiveRadioNr` と `FocusRadioNr`（現在は 1）、`IsTransmitting`、`IsRunning`（Run = True、S&P = False）、`IsSplit`、`OpCall`（担当オペレーター）、`FunctionKeyCaption`（最後に使った F キー）、`RadioName` と `IsConnected`（CAT で接続したリグ）。
+
+**ネットワークバンドデコーダー。** N1MM の RadioInfo を読むバンドデコーダー、たとえば HRS（Ham Radio Server）の **StationLink 8** や **GhostBD** は、`Freq` と `RadioNr` からアンテナやフィルターを切り替えます。宛先に、バンドデコーダーのアドレス（またはネットワークのブロードキャスト）と待ち受けポート（通常 12060）を加えてください。StationLink ではスケールを「Hz per unit = 10」にします。即時送信により、バンドデコーダーは最大 10 秒後ではなく、バンド変更の直後に切り替わります。
 
 **Vie d'invio dei QSO**（QSO の送信経路）：記録した QSO はオンになっているすべての経路から送られます。経路はいくつでも作れ、それぞれに形式、アドレス、ポートがあります（宛先を複数にするには「;」で区切ります）：
 
@@ -1085,6 +1236,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **Cerca i nominativi su QRZ**（QRZ でコールサインを検索）：入力が少し止まると、入力欄の下に名前、市町村、ロケーター、QSL マネージャー、LoTW が表示されます。完全なデータには QRZ の XML 購読が必要で、なければ一部のみです。**Invia i QSO al logbook QRZ**（QSO を QRZ ログブックへ送信、DXpedition またはコンテストでも）には、qrz.com のログブック設定からコピーする **Chiave API del logbook**（ログブックの API キー）を使います。
 
 > ℹ 注: コールサインデータベースの使用を禁止しているコンテスト（WRTC）では、パーシャルチェックは交信済みのコールサインのみを使い、N+1 と QRZ はオフになります。
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) は OK1MLG による局用ログブックです。**Invia i QSO a QLog**（QSO を QLog に送る。Impostazioni › Rete › QLog）をオンにすると、記録した QSO はすべてのコンテストで QLog のログにも入ります（デュープは除く）。**File › Invia tutto il log a QLog**（ファイル › ログ全体を QLog へ送信）はログ全体を送り、QLog にすでにある QSO（同じコールサイン、バンド、モード、分）は飛ばします。重複を作らずに何度でも実行できます。**Metodi**（方式）は 2 つあります：
+
+- **Database (qlog.db)**（データベース）：YA-CONTEST が QLog のファイルに直接書き込みます。**File qlog.db**（qlog.db ファイル）が空なら既定のファイル：Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`、Linux `~/.local/share/hamradio/QLog/qlog.db`（Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`）、macOS `~/Library/Application Support/hamradio/QLog/qlog.db`。別のファイルは **Sfoglia…**（参照…）で選びます。書き込む前に YA-CONTEST はログのスキーマのバージョン（45 まで確認済み）と必要な列を確認し、認識できなければ書き込まずにその旨を知らせます。**Copia di sicurezza**（バックアップ）がオンなら、各セッションの最初の書き込みの前に qlog.db を元のファイルの横にコピーします（`qlog.db.yacontest-data-ora.bak`、最新 5 つを保持）。**Prova**（テスト）はファイルを読み取り専用で開き、そのスキーマを表示します。
+- **UDP (WSJT-X Logged ADIF)**：YA-CONTEST は各 QSO を WSJT-X と同じ形で **Indirizzo UDP di QLog**（QLog の UDP アドレス。既定 127.0.0.1:2237、QLog 側：設定 › WSJT-X）に送ります。QLog を開いている間はこれが最も安全な方式で、QLog が自分の局プロファイルで QSO を記録します。YA-CONTEST も 2237 で WSJT-X から受信している場合は、どちらかのポートを変えてください。
+
+送られる内容：コールサイン、日付と時刻、周波数、バンド、モードとサブモード、レポート、送信と受信のナンバー交換（STX/SRX と STX_STRING/SRX_STRING）、あればロケーターと距離、CONTEST_ID（コンテストの Cabrillo 名）、オペレーター、局のコールサインとロケーター、DXCC エンティティ、大陸、CQ と ITU ゾーン（cty.dat から）、出力、コメント。QLog に列のない ADIF フィールド（YA-CONTEST の完全なナンバー交換など）は QLog の「fields」フィールドに入り、QLog の ADIF エクスポートで再び出力されます。
+
+> ⚠ 注意: Database 方式で QLog を開いている場合、QSO はすぐにファイルに入りますが、QLog のログ表は自動では更新されません。QLog は、フィルターを変えたり検索したりしたとき、QLog で QSO を記録したとき、または再起動時に表を読み直します。YA-CONTEST は新しい行を書くだけで、QLog の行には一切触れません。**YA-CONTEST で行った修正や削除は QLog に反映されません**（どちらの方式でも）。QLog で同じ操作を行ってください。
 
 ## 14. エクスポートとログの提出
 
@@ -1198,18 +1360,21 @@ OK でコンテストが開き直され、得点が再計算されます。
 
 **Amplificatore**（リニアアンプ）：Modello（機種）、Porta COM dell'ampli（リニアの COM ポート）、Velocità（速度、0 = 機種の標準）、Indirizzo IP（IP アドレス、ネットワーク接続のリニア。空欄 = COM ポート）、Porta di rete（ネットワークポート、0 = 標準）、Banda automatica（自動バンド切替、既定でオン）。
 
-**Rotore**（ローテーター）：Tipo（種類）、Modello Hamlib rotore（ローテーターの Hamlib モデル）、Porta rotore（ローテーターのポート）、Indirizzo UDP（UDP アドレス、既定 127.0.0.1:12000）。
+**SO2R (dispositivo OTRSP)**（SO2R：OTRSP デバイス）：Dispositivo（デバイス、既定なし）、Porta COM del dispositivo（デバイスの COM ポート）、Velocità（速度、9600）、Cuffie（ヘッドホン、既定はフォーカスのあるリグのみ）、Banda al dispositivo（デバイスへのバンド、オフ）、**Prova manuale…**（手動テスト…）ボタン。詳しくは第 10 章「SO2R：OTRSP デバイス」。
+
+**Rotore**（ローテーター）：Tipo（種類）、Modello Hamlib rotore（ローテーターの Hamlib モデル）、Porta rotore（ローテーターのポート）、Indirizzo UDP（UDP アドレス、既定 127.0.0.1:12000）、Corsa massima（最大回転角、度、360–450、既定 360。360 を超えるとオーバーラップ、第 10 章）。
 
 ### Rete（ネットワーク）
 
 | セクション | 項目 |
 |---|---|
 | Cluster / RBN / skimmer（クラスター／RBN／スキマー） | Cluster（クラスター：一覧または自分のアドレス）、Indirizzo tuo n. 1 e n. 2（自分のアドレス 1 と 2）、Connetti all'avvio（起動時に接続） |
-| Altri programmi（他のプログラム） | Messaggi UDP come N1MM（N1MM 互換 UDP メッセージ）と Destinazione（宛先）。WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP ポート）、Indirizzo multicast（マルチキャストアドレス） |
+| Altri programmi（他のプログラム） | Messaggi UDP come N1MM（N1MM 互換 UDP メッセージ）、Destinazione（宛先）と RadioInfo subito oltre (Hz)（この値を超えたら即 RadioInfo（Hz））。WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP ポート）、Indirizzo multicast（マルチキャストアドレス） |
 | Punteggio online（オンラインスコア） | Questo contest（このコンテスト）、Tutti i contest（すべてのコンテスト）、Ogni (minuti)（間隔、分）、contestonlinescore.com と Nominativo e Password COSB（COSB コールサインとパスワード）、contestscope.com、contest.run と Utente e Password（ユーザーとパスワード）、Altri server（その他のサーバー）と Utente e Password、Ultimo invio（最終送信）と Invia ora（今すぐ送信） |
 | Backup（バックアップ） | Cartella di copia（コピー先フォルダー） |
 | Club Log | Invia i QSO（QSO を送信）、Anche nei contest（コンテストでも）、E-mail、Password、Nominativo del log（ログのコールサイン）、Chiave API（API キー） |
 | QRZ.com | Cerca i nominativi（コールサインを検索）、Utente（ユーザー）、Password、Invia i QSO al logbook（QSO をログブックへ送信）、Anche nei contest（コンテストでも）、Chiave API del logbook（ログブックの API キー） |
+| QLog | Invia i QSO a QLog（QSO を QLog に送る）、Metodo（方式：Database または UDP）、File qlog.db（qlog.db ファイル）と Sfoglia（参照）、Copia di sicurezza（バックアップ）、Schemi più recenti（より新しいスキーマ）、Indirizzo UDP di QLog（QLog の UDP アドレス）、Prova（テスト） |
 | Multi-operatore（マルチオペ） | Collega più postazioni（複数ステーションを接続）、Questa postazione（このステーション）、Nome（名前）、Indirizzo della principale（メインのアドレス）、Porta TCP（TCP ポート）、Parola segreta（合言葉）、Regole di trasmissione（送信ルール）、Trasmettitore（送信機） |
 
 各項目の意味は第 11、12、13 章にあります。
@@ -1222,7 +1387,7 @@ OK でコンテストが開き直され、得点が再計算されます。
 
 | メニュー | 項目 |
 |---|---|
-| File（ファイル） | 新規コンテスト、ログを開く、ログフォルダーを開く；**Esporta**（エクスポート：Cabrillo、ADIF、EDI、CSV、QSL ラベル、スコア概要）；**Importa**（インポート：Cabrillo または ADIF のログ、N1MM 定義、N1MM メッセージ）；ログ全体を Club Log へ送信；EDI ログの提出準備；規約チェック；終了（Alt+E） |
+| File（ファイル） | 新規コンテスト、ログを開く、ログフォルダーを開く；**Esporta**（エクスポート：Cabrillo、ADIF、EDI、CSV、QSL ラベル、スコア概要）；**Importa**（インポート：Cabrillo または ADIF のログ、N1MM 定義、N1MM メッセージ）；ログ全体を Club Log へ送信；ログ全体を QLog へ送信；EDI ログの提出準備；規約チェック；終了（Alt+E） |
 | Modifica（編集） | ログへの最後の変更を元に戻す（Ctrl+Shift+Z）；選択した QSO または最後の QSO を編集（Ctrl+Shift+S）；選択した QSO を削除（Del）；入力中の QSO のメモ（Alt+N） |
 | Visualizza（表示） | バンド別・モード別マルチ（Ctrl+M）；運用時間と休憩（Ctrl+O）；レートの推移（Ctrl+R）；スコア（Alt+S）；バンドマップの表示／非表示（Ctrl+A）；パンアダプター（SDRplay / IC-7610）；VHF コンテストの地図 はい／いいえ；ログの行数（全行、直近 5、10、15、20 行）；パネルの配置；フォントとサイズ；**Tema**（テーマ：NBMODES の 6 つのテーマと Arancione、Verde、Rosso） |
 | Impostazioni（設定） | 局；このコンテストのデータと部門；リグ、キーヤー、オーディオ；ネットワーク；メッセージと音声メッセージ（`voce` フォルダー用のボタン付き）；**Banche dati**（データベース：cty.dat と MASTER.SCP のダウンロード、`dati` フォルダーを開く、IOTA リスト：ダウンロードページとフォルダー、データベースの再読み込み） |
@@ -1265,7 +1430,7 @@ OK でコンテストが開き直され、得点が再計算されます。
 | Alt+Q | WAE の QTC ウィンドウ：受信、またはヨーロッパ外からのシリーズ送信 |
 | Shift+Alt+Q | CW または RTTY で「QTC?」を求める |
 | Ctrl+K、Alt+K | CW では CW キーボード、RTTY ではフリーテキスト欄 |
-| Ctrl+Up / Ctrl+Down | デュープでない前／次のスポット（S&P に切り替え） |
+| Ctrl+Up / Ctrl+Down | デュープでもフィルターで隠されてもいない前／次のスポット（S&P に切り替え。送信中は無効） |
 | PgUp / PgDn | CW 速度 ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | ローテーターを相手局の方向へ |
@@ -1364,11 +1529,14 @@ YA-CONTEST はフリーソフトウェアです：GNU General Public License v3.
 | CAT とローテーター | Hamlib（LGPL-2.1） |
 | ローテーターと CALL3 | IC8TEM の YA-ROT のアイデアとドライバー |
 | Icom ネットワーク接続 | wfview（GPL-3）からの移植。wfview は kappanhang（HA2NON、ES1AKOS、W6EL）がベース |
+| IP-TRX-CTRL リモート局 | プロトコル、暗号化、ペアリング、コーデック、Icom スコープを IC8TEM の IP-TRX-CTRL から採用（AGPL-3.0、作者が YA-CONTEST で GPL-3.0 のもとで再利用） |
+| Opus | Concentus（BSD-3-Clause、Logan Stromberg）。Xiph.Org などの libopus がベース |
 | Italab | IC8TEM の PC Controller 1K から |
 | オーディオ | miniaudio |
 | SSB のノイズ低減 | RNNoise 0.1.1（Jean-Marc Valin、Xiph.Org、Mozilla。BSD-3-Clause、ファイル `RNNOISE-BSD.txt`） |
 | エンティティ | AD1C の cty.dat（country-files.com） |
 | CQ ゾーンと ITU ゾーン | HB9HIL/hamradio-zones-geojson（MIT） |
+| QLog への送信 | データベースと UDP メッセージの形式は OK1MLG の QLog のコードから導出（GPL-3） |
 | ユーザーインターフェース | Avalonia（MIT）。フォント Inter と Roboto Mono（SIL Open Font License） |
 | RTTY のアイデア | MMTTY（AFC、ATC、ウォーターフォール）、G3YYD の 2Tone（レイズドコサイン、片トーンミュート、Repeat Match） |
 | 音声メッセージ | WavPTT と同様 |

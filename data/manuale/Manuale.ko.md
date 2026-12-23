@@ -763,6 +763,7 @@ WAE 콘테스트에서는 **QTC (WAE)** 패널로 QTC를 보내고 받습니다.
 | Icom in rete LAN(LAN 연결 Icom) | RS-BA1 프로토콜, wfview와 같음: YA-CONTEST가 UDP 로그인을 하고 Hamlib은 로컬 브리지를 통해 CI-V로 통신 |
 | Kenwood TS-890 / TS-990 in rete LAN(LAN 연결 Kenwood) | KNS: YA-CONTEST가 로그인하고 Hamlib은 로컬 브리지를 통해 CAT로 통신 |
 | rigctld esterno(외부 rigctld) | Hamlib 데몬, 입력한 주소(기본 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto)(원격 서버) | 무선기 옆에 둔 IP-TRX-CTRL 서버를 통해 국의 무선기를 사용: CAT, PTT, CW, 오디오를 네트워크에서 암호화(«IP-TRX-CTRL 원격 국» 참고) |
 
 무선기 목록은 불러온 Hamlib 라이브러리에서 가져옵니다(안 되면 `data/hamlib_rigs.csv`에서): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache가 맨 위, 그다음 다른 제조사. 처음 몇 글자를 입력해 검색합니다. 괄호 안의 숫자는 Hamlib 모델 번호입니다.
 
@@ -775,6 +776,58 @@ WAE 콘테스트에서는 **QTC (WAE)** 패널로 QTC를 보내고 받습니다.
 네트워크 Icom과 Kenwood에서는 IP 주소, 포트(0 = 표준: Icom 50001, Kenwood 60000), 무선기의 사용자와 비밀번호를 입력합니다. **Audio dalla rete**(네트워크 오디오)를 켜면 수신(CW, RTTY, 워터폴)과 AFSK·음성 메시지·TUNE 송신이 LAN으로 오가며 사운드 카드가 필요 없습니다. Icom: 무선기 오디오 스트림(포트 50003). Kenwood: KNS VoIP(UDP 포트 60001. 무선기 메뉴에서 변조 소스를 LAN으로 설정).
 
 > ⚠ 주의: 네트워크 오디오는 아직 시험 중입니다. 형식은 wfview와 open890에서 가져왔습니다. Kenwood에서는 다른 프로그램(ARCP-890)이 무선기에 연결되어 있으면 무선기가 연결을 거부합니다.
+
+**IP-TRX-CTRL과 같은 방식.** 네트워크 무선기 직접 연결에는 IP-TRX-CTRL(IC8TEM 작)의 몇 가지 방법을 씁니다:
+- Icom: 스트림 요청에는 항상 무선기의 전체 식별자(16바이트)를 넣습니다. IP-TRX-CTRL, MSHV-IC8TEM과 같으며 IC-7300MK2에 필요합니다;
+- Icom: 오디오는 24 kHz로 요청하지 않습니다(무선기는 그 조합을 받아들이지만 그 뒤 오디오를 보내지 않음). 16 또는 48 kHz를 씁니다;
+- Icom: **무선기의 스코프**(CI-V 명령 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705)는 네트워크 CI-V 스트림으로 들어와 팬어댑터가 됩니다. **Impostazioni › Radio › Panadapter › Sorgente**(설정 › 무선기 › 팬어댑터 › 소스)에서 «Spettro della radio»(무선기 스펙트럼)를 고르세요. 스코프 데이터는 Hamlib에 전달되지 않습니다. 무선기가 보내기를 멈추면(스코프 설정 변경 등) 프로그램이 5초 뒤 다시 켭니다. IC-905는 아직 네트워크 스코프를 지원하지 않습니다;
+- Kenwood TS-890S: 무선기로 가는 오디오는 감쇠된 상태(0.09, open890rc의 측정값을 IP-TRX-CTRL이 채택)로 시작합니다. 무선기가 PCM 최대치보다 훨씬 먼저 풀스케일에 닿기 때문입니다. 처음에는 ALC를 확인하세요.
+
+### IP-TRX-CTRL 원격 국
+
+**IP-TRX-CTRL**(IC8TEM의 프로그램)에서는 무선기 옆의 PC가 **서버**가 되어 무선기를 제어하고(Hamlib, 네트워크 Icom 또는 Kenwood, TCI) 그 오디오를 보냅니다. **IP-TRX-CTRL (server remoto)**(원격 서버) 연결에서는 YA-CONTEST가 IP-TRX-CTRL의 그래픽 클라이언트를 대신하여 그 프로토콜을 직접 사용하므로 **가상 직렬 포트가 필요 없고** 중간 프로그램도 필요 없습니다. 로거는 운용자의 PC에, 무선기는 집이나 클럽에 둡니다.
+
+**전달되는 것.**
+- **CAT**: 주파수, 모드, 스플릿(VFO B). 원격 무선기의 주파수가 프로그램의 일반 주파수가 됩니다. 밴드맵, 로그, 클러스터, 밴드 디코더로 가는 RadioInfo UDP가 원격 무선기를 따릅니다.
+- **PTT**: 프로그램에서(매크로, 음성 메시지, TUNE, 수동 PTT). YA-CONTEST는 250 ms마다 PTT를 갱신하고, 서버는 1초 동안 갱신이 없으면 스스로 PTT를 해제합니다(송신 중 연결 끊김). PC의 PTT 방식(DTR/RTS, VOX)은 여기서 상관없습니다. PTT는 항상 서버를 거칩니다.
+- **CW**: 매크로와 입력한 텍스트는 YA-CONTEST의 속도로 텍스트로 보내집니다. 서버는 그쪽에서 고른 방식(CAT을 통한 무선기 키어 또는 DTR/RTS 키잉)으로 송신합니다. YA-CONTEST는 그것을 알 필요가 없습니다. 아래쪽 막대(«Remoto…»의 도움말)와 설정에서 서버가 어떻게 동작하는지 볼 수 있습니다. 예: «PTT CAT · CW via CAT».
+- **헤드폰 오디오**: 수신음은 압축되어(Opus, 16 kbit/s, 8 kHz) 들어와 CW와 RTTY 디코더, 폭포, **PC에 연결된 헤드폰**(Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC(설정 › 무선기 › IP-TRX-CTRL › PC 헤드폰))으로 갑니다. 잡음 제거를 켜면(Ctrl+Shift+N) SSB, AM, FM에서 RNNoise를 거칩니다.
+- **마이크와 메시지**: SSB, AM, FM에서 PTT 중에는 PC 마이크가 무선기로 갑니다. 음성 메시지(WAV), AFSK, TUNE은 네트워크 오디오로 가며 마이크보다 우선합니다.
+- **팬어댑터**(광대역 스트림, 선택): 서버가 제공하면 무선기의 스펙트럼(서버에서: 설정 › 팬어댑터). 팬어댑터의 소스: «Spettro della radio»(무선기 스펙트럼).
+
+> ℹ 중요: 원격 무선기의 오디오는 **PC에 연결된** 헤드폰이나 스피커로만 들립니다. 무선기는 멀리 있어서, 무선기의 헤드폰 잭과 스피커는 국에 있습니다.
+
+**송신 중 QSY 금지.** 송신 중(프로그램의 PTT 또는 서버가 알려 준 무선기 송신 상태)에는 주파수, 모드, 스플릿이 바뀌지 않으며 프로그램이 경고로 알려 줍니다. 서버도 거부합니다(IP-TRX-CTRL의 «송신 중 주파수 변경 금지» 옵션).
+
+**서버 준비(한 번만).**
+1. 무선기 PC에 IP-TRX-CTRL(버전 0.3.6 이상, 0.5.4에서 확인)을 설치하고 무선기와 오디오를 갖춘 **서버**로 설정합니다.
+2. **Impostazioni › PORTE APERTE SUL ROUTER**(설정 › 공유기에서 연 포트)에서 고정 포트 두 개, **Controllo**(제어, TCP)와 **Audio**(오디오, TCP와 UDP)를 고르고 **Usa queste porte**(이 포트 사용)를 누릅니다. 고정 포트가 없으면 서버가 시작할 때마다 새 포트를 고르므로 YA-CONTEST가 알 수 없습니다.
+3. 집 밖에서: 국의 공유기에서 두 포트를 서버 PC로 포워딩합니다(또는 VPN 사용). 로컬 네트워크에서는 아무것도 필요 없습니다.
+
+**YA-CONTEST 연결.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento**(설정 › 무선기, 키어, 오디오 › 연결): «IP-TRX-CTRL (server remoto)».
+2. **IP-TRX-CTRL** 탭: 서버 주소(IP, 이름 또는 VPN 주소), 제어 포트, 오디오 포트.
+3. **Abbinamento**(페어링), 한 번만: 서버에서 «Abbina un nuovo client»(새 클라이언트 페어링)를 열고 YA-CONTEST에 **10자리 숫자**(10분간 유효)를 입력한 뒤 **Abbina**(페어링)를 누릅니다. 또는 서버의 **12자리 고정 코드**가 켜져 있으면 그것을 씁니다(이렇게 페어링한 클라이언트는 보통 **수신 전용**으로 시작하며 서버에서 허용합니다). 표시된 지문(예: «BA7E 5C3B AB82 5F24»)을 서버의 것과 비교하고 **OK**를 누릅니다.
+4. PC의 헤드폰과 마이크, 그리고 **Flusso a banda larga**(광대역 스트림)를 고릅니다.
+
+IP-TRX-CTRL 그래픽 클라이언트의 MQTT 브로커를 통한 서버 자동 검색, 포트 순환, UPnP는 YA-CONTEST에 없습니다. 주소와 포트는 직접 입력합니다.
+
+**광대역 스트림: Automatico / Sempre / Mai(자동 / 항상 / 사용 안 함).** 명령과 헤드폰 오디오는 항상 전달됩니다. 팬어댑터(와 무선기로 가는 조금 더 좋은 오디오, 16 kbit/s 대신 Opus 24)는 회선이 견딜 때만입니다.
+- **Automatico**(자동, 권장): 2초마다 프로그램이 지연(ping), 지터, 오디오 손실, 그리고 기대한 오디오 중 실제로 도착한 비율을 잽니다. 두 번 연속으로 손실이 3 %, 지터가 40 ms, 지연이 400 ms를 넘거나 오디오가 85 % 미만으로 도착하면 광대역이 **일시 중지**되고 명령과 헤드폰 오디오만 남습니다. 좋은 회선이 10초 이어지면(손실 1 % 미만, 지터 20 ms 미만, 지연 250 ms 미만) 다시 켜집니다. 일시 중지가 반복될 때마다 대기 시간이 두 배가 되어(최대 2분) 팬어댑터가 켜졌다 꺼졌다 하지 않습니다. IP-TRX-CTRL 0.6.0과 같은 기준입니다.
+- **Sempre**(항상): 회선이 나빠도 팬어댑터를 보냅니다(오디오 대역폭을 빼앗을 수 있음).
+- **Mai**(사용 안 함): 명령과 헤드폰 오디오만(느린 모바일 회선, 종량제).
+
+**아래쪽 막대**에 «Remoto: banda larga»(원격: 광대역) 또는 «Remoto: solo comandi e audio»(원격: 명령과 오디오만, 강조 표시)가 나타나고 도움말에 측정값이 표시됩니다. 팬어댑터에는 스펙트럼이 올 때까지 그 이유(«banda larga sospesa, collegamento instabile», 광대역 일시 중지, 연결 불안정)가 표시됩니다.
+
+**다른 클라이언트.** IP-TRX-CTRL 서버는 한 번에 한 운용자만 송신하게 합니다. 이미 누가 있으면 YA-CONTEST는 «서버 사용 중»을 받고 30초마다 스스로 다시 시도하거나 **수신 전용**(오디오와 무선기, 송신 없음)으로 들어갑니다. 국에서 현지 운용자가 송신하면 서버가 원격 송신을 몇 분간 막고 그 사실을 알립니다.
+
+**보안.**
+- 모든 통신(명령, 오디오, 스펙트럼)은 **AES-256-GCM**으로 암호화됩니다. 세션마다 새 키를 씁니다(페어링 키로 인증한 ECDH P-256 교환: 키를 훔친 사람도 그 전에 녹화된 세션은 복호화할 수 없음).
+- **페어링 키**는 무선기와 서비스의 비밀번호처럼 YA-CONTEST 설정(impostazioni.json)에 저장됩니다. 이 파일을 남에게 주지 마세요. 접근을 취소하려면 서버에서 그 클라이언트의 «접근 취소», YA-CONTEST에서 «Dimentica»(잊기)를 실행합니다.
+- 숫자와 키는 기록 파일에 절대 남지 않습니다. `diagnosi/remoto.log`에는 회선의 상태와 측정값만 있습니다.
+- 서버의 **고정 코드**는 편리하지만 임시 숫자보다 덜 안전합니다. 믿을 수 있는 사람에게만 알려 주세요. 틀린 코드가 너무 많으면 서버가 페어링을 중지합니다.
+- 인터넷에 열린 서버 포트는 페어링된 클라이언트만 받습니다. VPN을 쓰면 열 필요가 없습니다.
+- CW와 PTT는 항상 서버가 결정합니다: 최대 송신 시간, SWR 보호(SWR이 높으면 송신 차단, 해제는 서버에서), 현지 운용자 우선.
 
 ### CW 수신에서의 SDRplay와 diversity
 
@@ -930,6 +983,62 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ 주의: 프로그램은 자신을 거치는 송신만 제어합니다. 풋 스위치 PTT, VOX, 무선기에 연결된 키, 그리고 무선기를 스스로 따라가는 앰프(CAT, BCD, Flex)는 제어 밖에 있습니다: 프로그램은 앰프를 STBY로 둘 수만 있습니다. 확실히 막으려면 하드웨어가 필요합니다(예: KPA500과 KPA1500의 INHIBIT 라인).
 
+#### ACOM 2000A: 예열, 고전압, «응답 없음»
+
+전원을 켜면 2000A의 진공관은 **2분 30초** 동안 예열됩니다(ACOM 설명서 4.1절; 끈 뒤 1분 안에 다시 켜면 더 짧음). 이 동안 앰프는 STBY에 머물고 무선기만으로 송신합니다.
+
+- 아래쪽 막대에 **RISCALDAMENTO 2:13**(예열)과 카운트다운이 나타납니다. 카운트다운은 앰프의 «전원 켜짐 완료» 메시지나 프로그램이 보낸 전원 켜기 펄스부터 시작합니다.
+- 앰프가 고전압을 확인할 때까지 **OPER는 잠긴 상태**입니다: «HV ON» 메시지, OPERATE로 전환, 또는 1000 V를 넘는 고전압 측정값. 확인 없이 카운트다운이 0이 되면 막대에 **RISCALDAMENTO: attesa alta tensione**(예열: 고전압 대기)가 표시되고 OPER는 계속 잠겨 있습니다. OPER를 클릭하면 이유가 표시됩니다.
+- 이미 켜져 있는 2000A에 연결하면 고전압은 몇 초 안에 측정값에서 얻어집니다(직렬 측정값의 «pl» 쌍). 얻기 전까지 막대에 **HV non confermata**(HV 미확인)가 표시됩니다.
+- 전원을 끈 뒤(명령 또는 리모컨 버튼) **RAFFREDDAMENTO**(냉각)와 지난 시간(분)이 표시됩니다. 팬은 앰프가 스스로 꺼질 때까지 돕니다.
+
+**Amplificatore non risponde: è acceso?**(앰프 응답 없음: 켜져 있습니까?) 앰프(ACOM S 또는 2000A)가 5초 동안 아무것도 보내지 않으면 이 경고가 나타납니다. 프로그램이 앰프를 켤 수 있으면(DTR/RTS 라인, 기본은 둘 다) 경고에 **Accendi**(켜기) 버튼이 있어 포트의 DTR/RTS 라인에 펄스를 보냅니다(2000A는 3초, S는 1초). 2000A 프로토콜에는 전원 켜기 명령이 없으므로 DTR/RTS를 전원 켜기 입력으로 연결하는 케이블이 필요합니다. 앰프가 응답하지 않는 동안에는 앰프 **상태를 클릭**해도 OPER/STBY 대신 앰프가 켜집니다. 명령으로 끈 뒤에는 경고가 나타나지 않지만 클릭으로 켜는 기능은 남아 있습니다.
+
+**2000A 오류 메시지.** 앰프는 오류를 번호(Exx)와 매개변수로 보냅니다. 프로토콜도 공식 설명서도 각 번호가 어떤 문구인지 알려 주지 않으므로, 막대에는 «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM»(오류 Exx(매개변수 yy): 메시지는 ACOM 리모컨 화면에 있음)이 표시됩니다. 실제 문구는 화면에 있습니다. 아래는 ACOM 2000A 설명서(2020년 7월) 표 8-1의 메시지를 번역하고 권장 조치를 붙인 것입니다. 경고 V1–V4(드라이브 제거, 드라이브 과다, 사용자 데이터 손실, 배터리 경고)는 이미 고유 이름이 있습니다.
+
+| 화면의 메시지 | 한국어 | 조치 |
+|---|---|---|
+| ADC - OVERFLOW | A/D 변환기 범위 초과 | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | 안테나 제어 장치 고장 | INTERFACE 단자와 안테나 장치 사이의 케이블 확인 |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | 안테나 릴레이가 닫히면(열리면) 안 될 때 닫힘(열림) | CTR |
+| ARC FAULT | 방전(아크) | 다시 시도; 케이블, 전환기, 안테나, 접지 확인(접촉 불량, 절연) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | 자동 보호: 드라이브 차단 | «REMOVE AND REDUCE DRIVE POWER» 뒤 10초 안에 드라이브를 제거하지 않음 |
+| BAND SWITCH SYSTEM MALFUNCTION | 밴드 전환기 고장 | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | 고장 또는 바이어스 전압이 너무 낮음 | SP5; CTR |
+| CAT CONNECTION FAULT | CAT 연결 고장 | CAT 케이블과 앰프 및 무선기의 CAT 설정 확인 |
+| COVER INTERLOCK OPEN | 덮개 안전 스위치 열림 | 덮개 확인; SP5 |
+| DETECTED RF POWER AT WRONG TIME | 잘못된 시점에 RF 감지 | 가까운 송신기의 유도 전력? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | 드라이브 주파수 범위 밖 | 무선기 주파수 확인; SP5 |
+| DRIVE POWER TOO HIGH | 드라이브 과다 | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | 스크린 그리드 / 플레이트 전류 과다 | RPA |
+| FREQUENCY VIOLATION | 허용되지 않은 주파수 | 그 밴드에 대한 판매점의 활성화 필요(면허) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | 앞쪽 / 뒤쪽 진공관 배기가 너무 뜨거움 | 흡기구(뒤)와 배기구(진공관 위)를 막지 않기; RPA |
+| G1: EXCESSIVE GRID CURRENT | 컨트롤 그리드 전류 과다 | RPA |
+| G2: CURRENT TOO HIGH | 스크린 그리드 전류가 너무 높음 | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | 스크린 그리드 회로 고장 | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | 스크린 그리드 전압이 너무 높음 / 낮음 | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | 히터 전류 / 전압 범위 밖 | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | 대기 시간 시작 전에 히터 켜짐 | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | 고전압이 너무 높음 / 낮음 | RETE |
+| HV TOO LOW AT POWER ON | 전원을 켤 때 고전압이 너무 낮음 | 변압기 연결 확인(ACOM 설명서 2.3절); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | 0이어야 할 때 스크린 그리드 / 컨트롤 그리드 / 플레이트 전류가 있음 | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | 열려 있어야 할 입력 릴레이가 닫힘 | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE 콘덴서 고장 | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | 저장 데이터 손실: 배터리 확인 | ACOM 설명서 8.2절 |
+| LOW BATTERY DATA IS IN DANGER | 배터리 부족, 데이터 위험 | ACOM 설명서 8.2절 |
+| LOW AIRFLOW | 공기 흐름 부족 | 흡기구를 막지 않기; RPA |
+| LOW GAIN | 이득이 낮음 | RPA; 무선기 출력과 앰프 입력 사이의 케이블 확인 |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | 마이크로프로세서 충돌 / QSK 고장 | SP5(QSK는 CTR도) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | 모터 전압이 너무 높음 / 낮음 | RETE(너무 낮으면 변압기도 확인) |
+| REFLECTED POWER TOO HIGH | 반사 전력이 너무 높음 | 케이블, 전환기, 안테나, 접지 확인; 안테나를 최소 SWR로 조정하거나 튜너 사용; 다른 안테나 시도; 가까운 송신기의 유도 RF? |
+| REMOVE AND REDUCE DRIVE POWER | 드라이브를 제거하고 줄이기 | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | 0이어야 할 때 플레이트 / 그리드에 RF가 있음 | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | 대기 시간이 끝나기 전에 스크린 전압이 있음 | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | 내부 전원 범위 밖 | RETE |
+
+약어: **SP5** = 앰프를 5분간 끈 뒤 다시 시도; **RPA** = 무선기의 드라이브를 줄이고 AUTO TUNE 실행; **RETE** = 전원 전압과 전압 선택기가 맞는지 확인; **CTR** = 무선기에서 KEY-IN 입력으로 가는 제어 케이블 확인.
+
+
 ### 로테이터
 
 | 종류 | 연결 |
@@ -943,6 +1052,32 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **자동 회전**(선택 사항, Impostazioni › Radio(설정 › 무선기)의 Rotore(로테이터) 탭에 있는 상자): 콜사인 입력란에 있는 국의 로케이터를 알면(입력했거나, 콜 히스토리나 KST 채팅에서), 1.2초 동안 입력이 없을 때 로테이터가 스스로 그쪽으로 돕니다. 3° 미만의 차이에서는 움직이지 않습니다.
 
 **Alt+L**은 로테이터를 콜사인 입력란의 스테이션 쪽으로 돌립니다(엔티티 방위각이나 로케이터로 계산). **Alt+Shift+L**은 롱 패스. 방위각은 무선기 상태와 로케이터 지도에 표시됩니다.
+
+**오버랩 로테이터.** 일부 로테이터는 한 바퀴를 넘어 450°까지 돕니다(예: GS-232를 단 Yaesu G-450/G-800/G-1000, 많은 SPID). **Impostazioni › Radio, linguetta Rotore**(설정 › 무선기, 로테이터 탭)의 **Corsa massima (gradi)**(최대 회전각(도))는 360(기본: 오버랩 없음)부터 450까지입니다. 360을 넘으면 프로그램은 현재 위치에서 **가장 짧은 경로**를 택합니다. 안테나가 400°(오버랩 안의 40°)에 있고 30°를 요청하면 370° 되돌아가는 대신 390°로 갑니다. 350°에서 10°로 갈 때는 북쪽을 지나 370°에서 멈춥니다. +360°를 더하면 회전 범위를 넘는 목표는 보통 값을 그대로 씁니다. 로테이터가 위치를 알려 주지 않으면 마지막으로 지시한 위치를 씁니다. gs232, spid, easycomm, hamlib에 적용됩니다(Hamlib은 모델이 359°를 넘는 값을 받는지 확인). PstRotator와 YA-ROT는 오버랩을 스스로 처리하고, prosistel과 dcu1은 0~360°에 머뭅니다.
+
+### SO2R: OTRSP 장치
+
+YA-CONTEST는 **OTRSP**(K1XM의 Open Two Radio Switching Protocol)로 SO2R 전환기를 제어합니다: YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI 등. **Impostazioni › Radio, keyer e audio › SO2R**(설정 › 무선기, 키어, 오디오 › SO2R)에서 설정합니다.
+
+| 항목 | 기본값 | 하는 일 |
+|---|---|---|
+| Dispositivo(장치) | 없음 | OTRSP |
+| Porta COM del dispositivo(장치 COM 포트) | | 전환기의 직렬 포트(가상 포트도 가능) |
+| Velocità(속도) | 9600 | 프로토콜에 따라 9600 8N1 |
+| Cuffie(헤드폰) | 포커스 무선기만 | 모노(RX1/RX2), 무선기 1을 왼쪽에 둔 스테레오(RX1S/RX2S), 반전 스테레오(RX1R/RX2R) |
+| Banda al dispositivo(장치로 밴드 전송) | 꺼짐 | 밴드를 바꿀 때마다 Yaesu BCD 코드로 BAND1과 AUX1을 보냄(160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10). 밴드 디코더로 쓰는 보조 출력용 |
+
+프로그램이 하는 일:
+
+- 시작할 때 이름과 펌웨어(**?NAME**, **?FW**)를 물어 막대에 표시합니다. 응답하지 않는 장치도 있지만 명령은 그대로 보냅니다. 그다음 포커스 무선기에 맞춰 **TX1**과 헤드폰 선택을 보냅니다.
+- 프로그램의 **모든 송신 전에**(CW, RTTY, 음성, TUNE) 송신 포커스를 송신할 무선기(TX1/TX2)로 옮기고 릴레이를 위해 20 ms 기다립니다. **송신 중에는 절대 하지 않습니다**: 명령이 거부됩니다.
+- 헤드폰은 고른 방식으로 포커스 무선기를 따릅니다. 장치가 스테레오나 반전 스테레오를 못 하면 할 수 있는 방식을 씁니다(프로토콜 규칙).
+- 장치가 송신 중단을 요청하면(이벤트 **$AB**, 예를 들어 PTT 중 장치 패널에서 무선기를 바꾼 경우) 프로그램이 송신을 중단합니다.
+- PTT와 CW는 같은 포트의 RTS(PTT)와 DTR(CW) 라인으로도 보낼 수 있습니다. **Trasmissione**(송신) 탭에서 그 포트를 PTT(rts)와 CW(dtr)에 고르세요.
+
+**Prova manuale**(수동 시험): **Prova manuale…** 버튼은 TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, AUX1 출력, 질의 «?»(ping), ?NAME, ?FW, ?TX, ?RX가 있는 패널을 엽니다. 아래에는 포트를 지나는 내용의 기록이 있습니다. 이미 켜진 장치를 쓰거나, 창에서 고른 포트를 엽니다.
+
+> ⚠ 주의: 지금 YA-CONTEST는 **무선기 한 대만** 제어합니다. 포커스는 항상 무선기 1에 있고, 무선기 2는 수동 패널에서만 시험할 수 있습니다. 완전한 SO2R에는 두 번째 무선기(CAT), 두 번째 입력 줄, 포커스와 스테레오를 바꾸는 키(DXLog의 Ctrl+Alt 같은), 두 무선기의 교대 CQ가 아직 없습니다. 프로토콜은 실제 전환기가 아닌 모의 장치로 시험했습니다.
 
 ## 11. 클러스터와 스팟
 
@@ -973,7 +1108,19 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 - IOTA 콘테스트에서는 콜사인 옆에 읽은 레퍼런스가 표시됩니다. 멀티플라이어를 스폿의 모드에서는 이미 교신했지만 같은 밴드의 다른 모드에서는 하지 않았으면 **→SSB**(또는 **→CW**)가 나타나고, 스폿이 들어올 때 아래에 짧은 메시지(«Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»)가 나옵니다. 멀티플라이어를 모드별로 세는 모든 콘테스트에 적용됩니다;
 - 콘테스트 밖 밴드의 스팟은 받지 않습니다. 콘테스트 밖 모드의 스팟은 표시하지 않습니다(모드는 스팟에 적힌 것, 없으면 주파수로 추정).
 - 스팟 **클릭**: N1MM처럼 QSY, 콜사인을 입력란에 넣고 S&P로 전환.
-- **Ctrl+Up / Ctrl+Down**: 중복을 건너뛰고 밴드의 이전 또는 다음 스팟으로.
+- **Ctrl+Up / Ctrl+Down**: 중복과 필터로 숨긴 스팟을 건너뛰고 밴드의 이전 또는 다음 스팟으로;
+- **송신 중**(CW, RTTY, 음성 메시지, CW 키보드, PTT 닫힘, 또는 무선기가 TX라고 알릴 때)에는 스팟과 눈금자 클릭, Ctrl+Up/Down, 팬어댑터의 라벨과 스펙트럼 클릭, VHF 모듈이 요청한 QSY가 **무선기를 움직이지 않습니다**. «In trasmissione: QSY bloccato»(송신 중: QSY 잠김) 경고만 나타납니다. 그래서 RF가 나가는 동안 실수로 클릭해도 주파수(와 앰프나 밴드 디코더의 밴드)가 바뀌지 않습니다.
+
+**필터.** 밴드맵 제목의 **Filtri**(필터) 버튼은 메뉴를 엽니다. 선택은 실행할 때마다 유지되며, 팬어댑터(와 VHF 모듈 팬어댑터)의 라벨과 Ctrl+Up/Down에도 적용됩니다:
+
+- **Nascondi i doppi**(중복 숨기기);
+- **Nascondi i già collegati (banda e modo)**(이미 교신한 국 숨기기(밴드와 모드)): 규정상 다시 교신할 수 있는 국도 숨깁니다;
+- **Solo moltiplicatori**(멀티플라이어만);
+- **Punti minimi**(최소 점수): 그 점수 이상이 되는 스팟만(교신할 수 없는 국은 사라짐);
+- **소스**: 클러스터 스팟, 클러스터의 RBN과 스키머, 이 PC의 스키머, ON4KST 채팅(팬어댑터만);
+- **Mostra tutto**(모두 보기)는 필터를 해제합니다.
+
+필터가 켜져 있으면 버튼이 굵게 표시되고 숨긴 스팟 수를 보여 줍니다. 예: «Filtri (12)». 교신할 수 없는 회색 국은 필터가 지우기 전까지 보입니다. 숨긴 스팟도 CQ용 빈 자리 계산에서는 **사용 중인 주파수로 계산됩니다**. 숨긴 중복 때문에 실제로 누군가 있는 곳에 빈 자리가 나타나지는 않습니다.
 
 클러스터가 없으면 패널에 «Cluster non collegato: Impostazioni › Rete.»(클러스터 연결 안 됨: 설정 › 네트워크)라고 표시됩니다.
 
@@ -1013,13 +1160,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 > ⚠ 주의: ARRL DX, WAE, All Asian, WW Digi의 규칙은 코드에 현행 규정으로 확인이 필요하다고 표시되어 있습니다.
 
-## 13. 네트워크: Club Log, QRZ, 온라인 점수, WSJT-X
+## 13. 네트워크: Club Log, QRZ, QLog, 온라인 점수, WSJT-X
 
 모두 **Impostazioni › Rete…**(설정 › 네트워크…)에서 설정합니다. OK를 누르면 연결이 다시 시작됩니다.
 
 ### 다른 프로그램(UDP)
 
-**Messaggi UDP come N1MM**(N1MM 방식 UDP 메시지)(127.0.0.1:12060으로): 매초 RadioInfo와 스팟. HamContestMap, 로테이터, 통계 같은 프로그램용입니다. QSO는 전송 경로로 나갑니다.
+**Messaggi UDP come N1MM**(N1MM 방식 UDP 메시지)(127.0.0.1:12060으로): RadioInfo와 스팟. HamContestMap, 로테이터, 통계, **네트워크 밴드 디코더** 같은 프로그램용입니다. QSO는 전송 경로로 나갑니다. 여러 대상은 공백으로 구분합니다. 예: `127.0.0.1:12060 192.168.1.255:12060`(두 번째는 집 네트워크의 브로드캐스트).
+
+**RadioInfo**는 밴드, 모드, 송신(TX 시작과 끝), 스플릿이나 TX 주파수, Run/S&P가 바뀔 때마다, 그리고 주파수가 기준값 **RadioInfo subito oltre (Hz)**(이 값을 넘으면 즉시 RadioInfo(Hz); 기본 1000 Hz; 작은 이동은 누적)를 넘어 움직일 때 **즉시** 보냅니다. VFO를 빨리 돌릴 때처럼 잦은 변화는 모아서 최대 초당 5개 패킷으로 보내며 마지막 상태는 항상 보냅니다. 변화가 없어도 N1MM처럼 10초마다 보냅니다. 패킷에는 N1MM 문서의 필드가 들어 있습니다: `Freq`와 `TXFreq`는 **10 Hz 단위**(14025.37 kHz = 1402537), `Mode`(CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr`와 `FocusRadioNr`(지금은 1), `IsTransmitting`, `IsRunning`(Run = True, S&P = False), `IsSplit`, `OpCall`(근무 중인 운용자), `FunctionKeyCaption`(마지막으로 쓴 F 키), `RadioName`과 `IsConnected`(CAT으로 연결된 무선기).
+
+**네트워크 밴드 디코더.** N1MM의 RadioInfo를 읽는 밴드 디코더, 예를 들어 HRS(Ham Radio Server)의 **StationLink 8**과 **GhostBD**는 `Freq`와 `RadioNr`에 따라 안테나와 필터를 전환합니다. 대상에 밴드 디코더의 주소(또는 네트워크 브로드캐스트)와 수신 포트(보통 12060)를 추가하세요. StationLink에서는 배율을 «Hz per unit = 10»으로 합니다. 즉시 전송 덕분에 밴드 디코더는 최대 10초 뒤가 아니라 밴드 변경 직후에 전환됩니다.
 
 **Vie d'invio dei QSO**(QSO 전송 경로): 기록한 QSO는 켜져 있는 모든 경로로 나갑니다. 경로는 원하는 만큼 만들 수 있고, 각각 형식, 주소, 포트가 있습니다(목적지가 여럿이면 «;»로 구분):
 
@@ -1085,6 +1236,17 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 **Cerca i nominativi su QRZ**(QRZ에서 콜사인 검색): 입력을 잠시 멈추면 입력란 아래에 이름, 도시, 로케이터, QSL 매니저, LoTW가 나타납니다. 전체 데이터는 QRZ XML 구독이 있어야 하며, 없으면 일부만 나옵니다. **Invia i QSO al logbook QRZ**(QSO를 QRZ 로그북으로 보내기, DXpedition 또는 콘테스트에서도)에는 qrz.com의 로그북 설정에서 복사하는 **Chiave API del logbook**(로그북 API 키)를 씁니다.
 
 > ℹ 참고: 콜사인 데이터베이스 사용을 금지하는 콘테스트(WRTC)에서는 파셜 체크가 이미 교신한 콜사인만 쓰고, N+1과 QRZ는 꺼집니다.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog)는 OK1MLG의 국 로그북입니다. **Invia i QSO a QLog**(QSO를 QLog로 보내기; Impostazioni › Rete › QLog)를 켜면 기록한 QSO가 모든 콘테스트에서 QLog의 로그에도 들어갑니다(중복 제외). **File › Invia tutto il log a QLog**(파일 › 로그 전체를 QLog로 보내기)는 로그 전체를 보내고 QLog에 이미 있는 QSO(같은 콜사인, 밴드, 모드, 분)는 건너뜁니다. 중복을 만들지 않고 반복할 수 있습니다. **Metodi**(방식)는 두 가지입니다:
+
+- **Database (qlog.db)**(데이터베이스): YA-CONTEST가 QLog 파일에 직접 씁니다. **File qlog.db**(qlog.db 파일)가 비어 있으면 기본 파일: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db`(Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; 다른 파일은 **Sfoglia…**(찾아보기…)로 고릅니다. 쓰기 전에 YA-CONTEST는 로그의 스키마 버전(45까지 확인)과 필요한 열을 확인하며, 알아보지 못하면 쓰지 않고 알려 줍니다. **Copia di sicurezza**(백업)를 켜면 세션마다 처음 쓰기 전에 qlog.db를 원본 옆에 복사합니다(`qlog.db.yacontest-data-ora.bak`, 최근 5개 보관). **Prova**(시험)는 파일을 읽기 전용으로 열고 스키마를 보여 줍니다.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST는 각 QSO를 WSJT-X와 같은 방식으로 **Indirizzo UDP di QLog**(QLog UDP 주소; 기본 127.0.0.1:2237; QLog에서: 설정 › WSJT-X)로 보냅니다. QLog가 열려 있는 동안 가장 안전한 방식으로, QLog가 자기 국 프로필로 QSO를 직접 기록합니다. YA-CONTEST도 2237에서 WSJT-X로부터 받고 있다면 두 포트 중 하나를 바꾸세요.
+
+전달되는 내용: 콜사인, 날짜와 시각, 주파수, 밴드, 모드와 서브모드, 리포트, 보낸 교환과 받은 교환(STX/SRX와 STX_STRING/SRX_STRING), 있으면 로케이터와 거리, CONTEST_ID(콘테스트의 Cabrillo 이름), 운용자, 국의 콜사인과 로케이터, DXCC 엔티티, 대륙, CQ와 ITU 존(cty.dat에서), 출력, 메모. QLog에 열이 없는 ADIF 필드(YA-CONTEST의 전체 교환 등)는 QLog의 «fields» 필드에 들어가 QLog의 ADIF 내보내기에서 다시 나옵니다.
+
+> ⚠ 주의: Database 방식에서 QLog가 열려 있으면 QSO는 바로 파일에 들어가지만 QLog의 로그 표는 저절로 새로 고쳐지지 않습니다. QLog는 필터를 바꾸거나 검색할 때, QLog에서 QSO를 기록할 때, 또는 다시 시작할 때 표를 다시 읽습니다. YA-CONTEST는 새 행만 쓰고 QLog의 행은 절대 건드리지 않습니다: **YA-CONTEST에서 한 수정과 삭제는 QLog에 반영되지 않습니다**(두 방식 모두). QLog에서 다시 해야 합니다.
 
 ## 14. 내보내기와 로그 제출
 
@@ -1198,18 +1360,21 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 
 **Amplificatore**(앰프): Modello(모델), Porta COM dell'ampli(앰프 COM 포트), Velocità(속도, 0 = 모델 표준), Indirizzo IP(IP 주소, 네트워크 앰프. 비우면 COM 포트), Porta di rete(네트워크 포트, 0 = 표준), Banda automatica(자동 밴드, 기본 켜짐).
 
-**Rotore**(로테이터): Tipo(종류), Modello Hamlib rotore(로테이터 Hamlib 모델), Porta rotore(로테이터 포트), Indirizzo UDP(UDP 주소, 기본 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)**(SO2R: OTRSP 장치): Dispositivo(장치, 기본 없음), Porta COM del dispositivo(장치 COM 포트), Velocità(속도, 9600), Cuffie(헤드폰, 기본 포커스 무선기만), Banda al dispositivo(장치로 밴드 전송, 꺼짐)와 **Prova manuale…**(수동 시험…) 버튼. 자세한 내용은 10장 «SO2R: OTRSP 장치».
+
+**Rotore**(로테이터): Tipo(종류), Modello Hamlib rotore(로테이터 Hamlib 모델), Porta rotore(로테이터 포트), Indirizzo UDP(UDP 주소, 기본 127.0.0.1:12000), Corsa massima(최대 회전각, 도, 360–450, 기본 360: 360을 넘으면 오버랩, 10장).
 
 ### Rete(네트워크)
 
 | 섹션 | 항목 |
 |---|---|
 | Cluster / RBN / skimmer(클러스터 / RBN / 스키머) | Cluster(클러스터: 목록 또는 자기 주소), Indirizzo tuo n. 1 e n. 2(자기 주소 1, 2), Connetti all'avvio(시작 시 연결) |
-| Altri programmi(다른 프로그램) | Messaggi UDP come N1MM(N1MM 방식 UDP 메시지)와 Destinazione(대상). WSJT-X / JTDX / MSHV / NBMODES, Porta UDP(UDP 포트), Indirizzo multicast(멀티캐스트 주소) |
+| Altri programmi(다른 프로그램) | Messaggi UDP come N1MM(N1MM 방식 UDP 메시지), Destinazione(대상)와 RadioInfo subito oltre (Hz)(이 값을 넘으면 즉시 RadioInfo(Hz)). WSJT-X / JTDX / MSHV / NBMODES, Porta UDP(UDP 포트), Indirizzo multicast(멀티캐스트 주소) |
 | Punteggio online(온라인 점수) | Questo contest(이 콘테스트), Tutti i contest(모든 콘테스트), Ogni (minuti)(간격, 분), contestonlinescore.com과 Nominativo e Password COSB(COSB 콜사인과 비밀번호), contestscope.com, contest.run과 Utente e Password(사용자와 비밀번호), Altri server(다른 서버)와 Utente e Password, Ultimo invio(마지막 전송)와 Invia ora(지금 보내기) |
 | Backup(백업) | Cartella di copia(복사 폴더) |
 | Club Log | Invia i QSO(QSO 보내기), Anche nei contest(콘테스트에서도), E-mail, Password, Nominativo del log(로그 콜사인), Chiave API(API 키) |
 | QRZ.com | Cerca i nominativi(콜사인 검색), Utente(사용자), Password, Invia i QSO al logbook(QSO를 로그북으로 보내기), Anche nei contest(콘테스트에서도), Chiave API del logbook(로그북 API 키) |
+| QLog | Invia i QSO a QLog(QSO를 QLog로 보내기), Metodo(방식: Database 또는 UDP), File qlog.db(qlog.db 파일)와 Sfoglia(찾아보기), Copia di sicurezza(백업), Schemi più recenti(더 새로운 스키마), Indirizzo UDP di QLog(QLog UDP 주소), Prova(시험) |
 | Multi-operatore(멀티 오퍼레이터) | Collega più postazioni(여러 스테이션 연결), Questa postazione(이 스테이션), Nome(이름), Indirizzo della principale(주 스테이션 주소), Porta TCP(TCP 포트), Parola segreta(암호 단어), Regole di trasmissione(송신 규칙), Trasmettitore(송신기) |
 
 각 항목의 의미는 11, 12, 13장에 있습니다.
@@ -1222,7 +1387,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 
 | 메뉴 | 항목 |
 |---|---|
-| File(파일) | 새 콘테스트, 로그 열기, 로그 폴더 열기; **Esporta**(내보내기: Cabrillo, ADIF, EDI, CSV, QSL 라벨, 점수 요약); **Importa**(가져오기: Cabrillo 또는 ADIF 로그, N1MM 정의, N1MM 매크로); 로그 전체를 Club Log로 보내기; EDI 로그 제출 준비; 규정 검사; 끝내기(Alt+E) |
+| File(파일) | 새 콘테스트, 로그 열기, 로그 폴더 열기; **Esporta**(내보내기: Cabrillo, ADIF, EDI, CSV, QSL 라벨, 점수 요약); **Importa**(가져오기: Cabrillo 또는 ADIF 로그, N1MM 정의, N1MM 매크로); 로그 전체를 Club Log로 보내기; 로그 전체를 QLog로 보내기; EDI 로그 제출 준비; 규정 검사; 끝내기(Alt+E) |
 | Modifica(편집) | 로그의 마지막 변경 취소(Ctrl+Shift+Z); 선택한 QSO 또는 마지막 QSO 편집(Ctrl+Shift+S); 선택한 QSO 삭제(Del); 진행 중인 QSO 메모(Alt+N) |
 | Visualizza(보기) | 밴드별·모드별 멀티플라이어(Ctrl+M); 운용 시간과 휴식(Ctrl+O); 레이트 추이(Ctrl+R); 점수(Alt+S); 밴드맵 표시/숨기기(Ctrl+A); 팬어댑터(SDRplay / IC-7610); VHF 콘테스트의 지도 예/아니요; 로그 줄 수(전체, 최근 5, 10, 15, 20); 패널 배치; 글꼴과 크기; **Tema**(테마: NBMODES의 테마 6개와 Arancione, Verde, Rosso) |
 | Impostazioni(설정) | 국; 이 콘테스트의 데이터와 부문; 무선기, 키어, 오디오; 네트워크; 매크로와 음성 메시지(`voce` 폴더용 버튼 포함); **Banche dati**(데이터베이스: cty.dat 및 MASTER.SCP 내려받기, `dati` 폴더 열기, IOTA 목록: 내려받기 페이지와 폴더, 데이터베이스 다시 읽기) |
@@ -1265,7 +1430,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 | Alt+Q | WAE의 QTC 창: 수신, 또는 유럽 밖에서 시리즈 보내기 |
 | Shift+Alt+Q | CW나 RTTY로 «QTC?»를 요청 |
 | Ctrl+K, Alt+K | CW에서는 CW 키보드, RTTY에서는 자유 텍스트 입력란 |
-| Ctrl+Up / Ctrl+Down | 중복이 아닌 이전 / 다음 스팟(S&P로 전환) |
+| Ctrl+Up / Ctrl+Down | 중복도 아니고 필터로 숨겨지지도 않은 이전 / 다음 스팟(S&P로 전환; 송신 중에는 안 됨) |
 | PgUp / PgDn | CW 속도 ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | 로테이터를 상대 스테이션 쪽으로 |
@@ -1364,11 +1529,14 @@ YA-CONTEST는 자유 소프트웨어입니다: GNU General Public License v3.0 �
 | CAT와 로테이터 | Hamlib(LGPL-2.1) |
 | 로테이터와 CALL3 | IC8TEM의 YA-ROT에서 가져온 아이디어와 드라이버 |
 | Icom 네트워크 | wfview(GPL-3)에서 포팅. wfview는 kappanhang(HA2NON, ES1AKOS, W6EL) 기반 |
+| IP-TRX-CTRL 원격 국 | 프로토콜, 암호화, 페어링, 코덱, Icom 스코프를 IC8TEM의 IP-TRX-CTRL에서 가져옴(AGPL-3.0, 저자가 YA-CONTEST에서 GPL-3.0으로 재사용) |
+| Opus | Concentus(BSD-3-Clause, Logan Stromberg), Xiph.Org 등의 libopus 기반 |
 | Italab | IC8TEM의 PC Controller 1K에서 |
 | 오디오 | miniaudio |
 | SSB 잡음 감소 | RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org, Mozilla(BSD-3-Clause, 파일 `RNNOISE-BSD.txt`) |
 | 엔티티 | AD1C의 cty.dat(country-files.com) |
 | CQ 및 ITU 존 | HB9HIL/hamradio-zones-geojson(MIT) |
+| QLog로 보내기 | 데이터베이스와 UDP 메시지 형식은 OK1MLG의 QLog 코드에서 도출(GPL-3) |
 | 인터페이스 | Avalonia(MIT). 글꼴 Inter와 Roboto Mono(SIL Open Font License) |
 | RTTY 아이디어 | MMTTY(AFC, ATC, 워터폴), G3YYD의 2Tone(레이즈드 코사인, 한쪽 톤 뮤트, Repeat Match) |
 | 음성 메시지 | WavPTT 방식 |

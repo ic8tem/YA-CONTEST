@@ -763,6 +763,7 @@ Mindent az **Impostazioni › Radio, keyer e audio…** (Beállítások › Rád
 | Icom in rete LAN (Icom LAN-hálózaton) | RS-BA1 protokoll, mint a wfview: a YA-CONTEST UDP-n bejelentkezik, a Hamlib pedig a helyi hídon keresztül CI-V-n beszél |
 | Kenwood TS-890 / TS-990 in rete LAN (LAN-hálózaton) | KNS: a YA-CONTEST bejelentkezik, a Hamlib pedig a helyi hídon keresztül CAT-on beszél |
 | rigctld esterno (külső rigctld) | a Hamlib démonja a megadott címen (alapértelmezés 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (távoli szerver) | az állomás rádiója a rádió mellett futó IP-TRX-CTRL szerveren át: CAT, PTT, CW és hang titkosítva a hálózaton (lásd «Távoli állomás IP-TRX-CTRL-lel») |
 
 A rádiók listája a betöltött Hamlib könyvtárból származik (ennek hiányában a `data/hamlib_rigs.csv` fájlból): elöl Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, utána a többi gyártó. Kereséshez írja be az első betűket. A zárójelben lévő szám a Hamlib-modell.
 
@@ -775,6 +776,58 @@ Ha a rádió nem válaszol, a program magától újrapróbálkozik. A kiolvasott
 Hálózati Icom és Kenwood esetén írja be a rádió IP-címét, portját (0 = szabványos: Icom 50001, Kenwood 60000), felhasználónevét és jelszavát. Az **Audio dalla rete** (Hang a hálózatról) beállítással a vétel (CW, RTTY, vízesés), valamint az AFSK, a hangüzenetek és a TUNE adása LAN-on megy, hangkártya nélkül. Icom: a rádió hangfolyama (50003-as port). Kenwood: KNS VoIP (60001-es UDP-port; a rádió menüjében a modulációs forrást LAN-ra kell állítani).
 
 > ⚠ Figyelem: A hálózati hang még kipróbálandó: a formátumok a wfview-ból és az open890-ből származnak. Kenwoodnál, ha egy másik program (ARCP-890) csatlakozik a rádióhoz, a rádió elutasítja a kapcsolatot.
+
+**Ahogy az IP-TRX-CTRL-ben.** A hálózati rádiók közvetlen kapcsolata néhány megoldást az IP-TRX-CTRL-ből (IC8TEM) használ:
+- Icom: a folyamok kérésében mindig a rádió teljes azonosítója megy (16 bájt), mint az IP-TRX-CTRL-ben és az MSHV-IC8TEM-ben: az IC-7300MK2-nek kell;
+- Icom: a hangot soha nem kéri 24 kHz-en (a rádiók elfogadják ezt a kombinációt, de utána nem küldenek hangot): 16 vagy 48 kHz-et használ;
+- Icom: a **rádió spektrumképe** (CI-V parancs 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) a hálózati CI-V folyamon érkezik, és ebből lesz a panadapter: az **Impostazioni › Radio › Panadapter › Sorgente** (Beállítások › Rádió › Panadapter › Forrás) alatt válassza a «Spettro della radio» (A rádió spektruma) lehetőséget. A spektrumkép sorai nem jutnak el a Hamlibhez. Ha a rádió abbahagyja a küldésüket (a spektrumkép beállításainak módosítása), a program 5 másodperc múlva újra bekapcsolja. Az IC-905-nek egyelőre nincs hálózati spektrumképe;
+- Kenwood TS-890S: a rádió felé menő hang csillapítva indul (0,09, az open890rc mérése, amelyet az IP-TRX-CTRL átvett), mert a rádió jóval a teljes PCM előtt eléri a skála végét. Először ellenőrizze az ALC-t.
+
+### Távoli állomás IP-TRX-CTRL-lel
+
+Az **IP-TRX-CTRL** (IC8TEM programja) használatával a rádió melletti PC a **szerver**: vezérli a rádiót (Hamlib, hálózati Icom vagy Kenwood, TCI) és küldi a hangját. Az **IP-TRX-CTRL (server remoto)** (távoli szerver) kapcsolattal a YA-CONTEST az IP-TRX-CTRL grafikus kliense helyébe lép: közvetlenül annak protokollját beszéli, így **nem kellenek virtuális soros portok**, sem közbülső programok. A napló az operátor PC-jén van, a rádió otthon vagy a klubban.
+
+**Mi megy át.**
+- **CAT**: frekvencia, üzemmód, split (VFO B). A távoli rádió frekvenciája a program szokásos frekvenciája: a band map, a napló, a cluster és a sávdekóderek felé menő RadioInfo UDP a távoli rádiót követi.
+- **PTT**: a programból (makrók, hangüzenetek, TUNE, kézi PTT); a YA-CONTEST 250 ms-onként megújítja, a szerver pedig 1 másodperc megújítás nélkül magától elengedi (adás közben megszakadt kapcsolat). A PC PTT-módja (DTR/RTS, VOX) itt nem számít: a PTT mindig a szerveren át megy.
+- **CW**: a makrók és a begépelt szöveg szövegként mennek, a YA-CONTEST sebességével. A szerver az ott választott módon adja le (a rádió keyere CAT-on át vagy billentyűzés DTR/RTS-en): a YA-CONTEST-nek ezt nem kell tudnia. Az alsó sávban («Remoto…» buboréksúgója) és a beállításokban látható, hogyan dolgozik a szerver, például «PTT CAT · CW via CAT».
+- **Hang a fejhallgatóban**: a vétel tömörítve érkezik (Opus, 16 kbit/s, 8 kHz), és a CW- és RTTY-dekóderekhez, a vízeséshez és a **PC-hez csatlakoztatott fejhallgatóhoz** megy (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Beállítások › Rádió › IP-TRX-CTRL › A PC fejhallgatója)). Bekapcsolt zajcsökkentéssel (Ctrl+Shift+N) SSB-n, AM-en és FM-en az RNNoise-on halad át.
+- **Mikrofon és üzenetek**: SSB-n, AM-en és FM-en PTT alatt a PC mikrofonja a rádióhoz megy; a hangüzenetek (WAV), az AFSK és a TUNE a hálózati hangon mennek, és elsőbbségük van a mikrofonnal szemben.
+- **Panadapter** (szélessávú folyam, választható): a rádió spektruma, ha a szerver szolgáltatja (a szerveren: Beállítások › Panadapter). A panadapter forrása: «Spettro della radio» (A rádió spektruma).
+
+> ℹ Fontos: A távoli rádió hangja csak a **PC-hez csatlakoztatott** fejhallgatóban vagy hangszórókban hallható. A rádió messze van: a fejhallgató-csatlakozója és a hangszórója az állomáson van.
+
+**Adás közben nincs QSY.** Adás közben (a program PTT-je vagy a szerver szerint adó rádió) a frekvencia, az üzemmód és a split nem változik: a program figyelmeztetéssel jelzi. A szerver is elutasítja (az IP-TRX-CTRL «adás közben nincs frekvenciaváltás» opciója).
+
+**A szerver előkészítése (egyszer).**
+1. A rádió PC-jére telepítse az IP-TRX-CTRL-t (0.3.6 vagy újabb verzió; a 0.5.4-gyel kipróbálva), és állítsa be **szervernek** rádióval és hanggal.
+2. Az **Impostazioni › PORTE APERTE SUL ROUTER** (Beállítások › A ROUTEREN NYITOTT PORTOK) alatt válasszon két fix portot, **Controllo** (Vezérlés, TCP) és **Audio** (Hang, TCP és UDP), majd nyomja meg a **Usa queste porte** (Ezen portok használata) gombot. Fix portok nélkül a szerver minden indításkor újakat választ, és a YA-CONTEST nem ismerné őket.
+3. Otthonon kívülről: továbbítsa a két portot az állomás routerén a szerver PC-jére (vagy használjon VPN-t). Helyi hálózaton semmi sem kell.
+
+**A YA-CONTEST csatlakoztatása.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Beállítások › Rádió, keyer és hang › Csatlakozás): «IP-TRX-CTRL (server remoto)».
+2. **IP-TRX-CTRL** fül: a szerver címe (IP, név vagy VPN-cím), vezérlőport és hangport.
+3. **Abbinamento** (Párosítás), csak egyszer: a szerveren nyissa meg az «Abbina un nuovo client» (Új kliens párosítása) ablakot, és írja be a YA-CONTEST-be a **10 jegyű számot** (10 percig érvényes), majd **Abbina** (Párosítás). Másik lehetőség a szerver **12 jegyű fix kódja**, ha be van kapcsolva (az így párosított kliensek általában **csak hallgatás** módban indulnak: a szerveren kell engedélyezni őket). Hasonlítsa össze a megjelenő ujjlenyomatot (pl. «BA7E 5C3B AB82 5F24») a szerverével, majd **OK**.
+4. Válassza ki a PC fejhallgatóját és mikrofonját, valamint a **Flusso a banda larga** (Szélessávú folyam) módját.
+
+A szerver automatikus megkeresése MQTT brókereken, a portok váltogatása és az IP-TRX-CTRL grafikus kliensének UPnP-je a YA-CONTEST-ben nincs meg: a címet és a portokat kézzel kell beírni.
+
+**Szélessávú folyam: Automatico / Sempre / Mai (Automatikus / Mindig / Soha).** A parancsok és a fejhallgató hangja mindig átmennek; a panadapter (és egy kicsit jobb hang a rádió felé, Opus 24 a 16 kbit/s helyett) csak akkor, ha a vonal bírja.
+- **Automatico** (Automatikus, ajánlott): 2 másodpercenként a program méri a késleltetést (ping), a jittert és a hangvesztést, valamint hogy a várt hang mekkora része érkezik meg. Ha két egymást követő mérésben a veszteség 3 % fölött, a jitter 40 ms fölött, a késleltetés 400 ms fölött van, vagy a hang kevesebb mint 85 %-a érkezik meg, a szélessáv **szünetel**: csak a parancsok és a fejhallgató hangja maradnak. 10 másodperc jó vonal után tér vissza (veszteség 1 % alatt, jitter 20 ms alatt, késleltetés 250 ms alatt); minden újabb szünet megduplázza a várakozást (legfeljebb 2 percig), így a panadapter nem villog ki-be. Ezek ugyanazok a küszöbök, mint az IP-TRX-CTRL 0.6.0-ban.
+- **Sempre** (Mindig): a panadapter rossz vonalon is átmegy (sávszélességet vehet el a hangtól).
+- **Mai** (Soha): csak parancsok és fejhallgató-hang (lassú, forgalom szerint fizetett mobilkapcsolatok).
+
+Az **alsó sávban** «Remoto: banda larga» (Távoli: szélessáv) vagy «Remoto: solo comandi e audio» (Távoli: csak parancsok és hang, kiemelve) jelenik meg, a mérésekkel a buboréksúgóban; a panadapterben, amíg nem érkezik spektrum, az ok («banda larga sospesa, collegamento instabile», szélessáv szüneteltetve, instabil kapcsolat).
+
+**Más kliensek.** Egy IP-TRX-CTRL szerver egyszerre egy operátort enged adni. Ha már van valaki, a YA-CONTEST «a szerver foglalt» üzenetet kap, és 30 másodpercenként magától újrapróbálja, vagy **csak hallgatás** módba lép (hang és rádió, adás nélkül). Ha a rádiónál a helyi operátor ad, a szerver néhány percre letiltja a távoli adást, és ezt jelzi.
+
+**Biztonság.**
+- Minden forgalom (parancsok, hang, spektrum) **AES-256-GCM** titkosítású; minden munkamenetnek új kulcsai vannak (a párosítási kulccsal hitelesített ECDH P-256 kulcscsere: aki ellopná a kulcsot, nem tudná visszafejteni a korábban rögzített munkameneteket).
+- A **párosítási kulcs** a YA-CONTEST beállításaiban van (impostazioni.json), mint a rádiók és szolgáltatások jelszavai: ne adja oda ezt a fájlt másnak. A hozzáférés megvonása: a szerveren «hozzáférés megvonása» az adott kliensnél, a YA-CONTEST-ben «Dimentica» (Elfelejtés).
+- Számok és kulcsok soha nem kerülnek a naplófájlokba: a `diagnosi/remoto.log` fájlban csak a vonal állapotai és mérései vannak.
+- A szerver **fix kódja** kényelmes, de kevésbé biztonságos, mint az ideiglenes szám: csak megbízható embereknek adja meg. A szerver túl sok hibás kód után felfüggeszti a párosítást.
+- A szerver internet felé nyitott portjai csak párosított klienseket fogadnak; VPN-nel nem kell megnyitni őket.
+- A CW-ről és a PTT-ről mindig a szerver dönt: maximális adásidő, SWR-védelem (magas SWR-nél tiltott adás, feloldás a szerveren), a helyi operátor elsőbbsége.
 
 ### SDRplay a CW-vételben és diversity
 
@@ -930,6 +983,62 @@ A verseny sávjai **soha nem tiltják** le az erősítőt: versenyen kívül dip
 
 > ⚠ Figyelem: A program csak a rajta keresztül menő adásokat ellenőrzi. A lábkapcsolós PTT, a VOX vagy a rádióhoz csatlakoztatott billentyű, valamint a rádiót maguktól követő erősítők (CAT, BCD, Flex) kikerülik az ellenőrzést: a program csak STBY-ba tudja tenni az erősítőt. Biztos tiltáshoz hardver kell (például a KPA500 és a KPA1500 INHIBIT vonala).
 
+#### ACOM 2000A: bemelegedés, nagyfeszültség és «nem válaszol»
+
+Bekapcsoláskor a 2000A csövei **2 és fél percig** melegednek (ACOM kézikönyv, 4.1. pont; kevesebb, ha kikapcsolás után egy percen belül kapcsolja vissza). Ezalatt az erősítő STBY-ban marad, és csak a rádióval lehet adni.
+
+- Az alsó sávban megjelenik a **RISCALDAMENTO 2:13** (bemelegedés) visszaszámlálással. A visszaszámlálás az erősítő «bekapcsolás megtörtént» üzenetétől vagy a program által küldött bekapcsoló impulzustól indul.
+- Az **OPER tiltva marad**, amíg az erősítő meg nem erősíti a nagyfeszültséget: «HV ON» üzenet, átváltás OPERATE-be, vagy 1000 V fölötti mért nagyfeszültség. Ha a visszaszámlálás megerősítés nélkül nullára ér, a sáv **RISCALDAMENTO: attesa alta tensione** (bemelegedés: várakozás a nagyfeszültségre) feliratot mutat, és az OPER tiltva marad. Az OPER-re kattintás megmutatja az okot.
+- Ha a program egy már bekapcsolt 2000A-hoz csatlakozik, a nagyfeszültség néhány másodperc alatt megérkezik a mérésekből (a «pl» pár a soros mérésekben). Amíg nem érkezik meg, a sáv **HV non confermata** (HV nincs megerősítve) feliratot mutat.
+- Kikapcsolás után (parancs vagy a távvezérlő gombja) megjelenik a **RAFFREDDAMENTO** (hűtés) az eltelt percekkel: a ventilátorok addig forognak, amíg az erősítő magától ki nem kapcsol.
+
+**Amplificatore non risponde: è acceso?** (Az erősítő nem válaszol: be van kapcsolva?) Ha az erősítő (ACOM S vagy 2000A) 5 másodpercig semmit sem küld, megjelenik ez a figyelmeztetés. Ha a program be tudja kapcsolni (DTR/RTS vonalak, alapértelmezés szerint mindkettő), a figyelmeztetésen van egy **Accendi** (Bekapcsolás) gomb: impulzust küld a port DTR/RTS vonalain (3 másodperc a 2000A-nak, 1 az S-eknek). A 2000A protokolljában nincs bekapcsoló parancs: kell egy kábel, amely a DTR/RTS-t a bekapcsoló bemenetre vezeti. Amíg az erősítő hallgat, az erősítő **állapotára kattintás** is bekapcsolja az OPER/STBY helyett. Parancsra történt kikapcsolás után a figyelmeztetés nem jelenik meg, de a bekapcsoló kattintás megmarad.
+
+**A 2000A hibaüzenetei.** Az erősítő a hibákat számként (Exx) és paraméterként küldi. Sem a protokoll, sem a hivatalos kézikönyv nem mondja meg, melyik számhoz milyen szöveg tartozik, ezért a sáv ezt mutatja: «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Exx hiba (yy paraméter): az üzenet az ACOM távvezérlő kijelzőjén van). A valódi szöveg a kijelzőn van. Alább az ACOM 2000A kézikönyv (2020. július) 8-1. táblázatának üzenetei, fordítással és a javasolt teendővel. A V1–V4 figyelmeztetéseknek (vegye le a vezérlést, túl nagy vezérlés, elveszett felhasználói adatok, akkumulátor-figyelmeztetés) már megvan a nevük.
+
+| Üzenet a kijelzőn | Magyarul | Teendő |
+|---|---|---|
+| ADC - OVERFLOW | A/D átalakító túlvezérelve | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | az antennavezérlő egység hibája | ellenőrizze a kábelt az INTERFACE aljzat és az antennaegység között |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | az antennarelé zárva (vagy nyitva), amikor nem kellene | CTR |
+| ARC FAULT | átütés (ív) | próbálja újra; ellenőrizze a kábelt, a kapcsolót, az antennát és a földelést (laza érintkezők, szigetelés) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automatikus védelem: vezérlés levéve | a vezérlést nem vették le 10 s-on belül a «REMOVE AND REDUCE DRIVE POWER» után |
+| BAND SWITCH SYSTEM MALFUNCTION | a sávváltó hibája | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | hiba vagy túl alacsony előfeszültség | SP5; CTR |
+| CAT CONNECTION FAULT | a CAT-kapcsolat hibája | ellenőrizze a CAT-kábelt és az erősítő és a rádió CAT-beállításait |
+| COVER INTERLOCK OPEN | a fedél biztonsági kapcsolója nyitva | ellenőrizze a fedelet; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF rossz pillanatban | közeli adó által indukált teljesítmény? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | a vezérlés frekvenciája tartományon kívül | ellenőrizze a rádió frekvenciáját; SP5 |
+| DRIVE POWER TOO HIGH | túl nagy vezérlés | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | túl nagy segédrács- / anódáram | RPA |
+| FREQUENCY VIOLATION | nem engedélyezett frekvencia | a forgalmazónak engedélyeznie kell azt a sávot (licenc) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | az első / hátsó cső kilépő levegője túl meleg | a légbeömlők (hátul) és a kifúvó (a csövek fölött) legyenek szabadok; RPA |
+| G1: EXCESSIVE GRID CURRENT | túl nagy vezérlőrácsáram | RPA |
+| G2: CURRENT TOO HIGH | túl nagy segédrácsáram | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | a segédrács-áramkör hibája | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | túl magas / alacsony segédrácsfeszültség | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | fűtőáram / fűtőfeszültség határon kívül | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | a fűtés a várakozási idő kezdete előtt bekapcsolt | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | túl magas / alacsony nagyfeszültség | RETE |
+| HV TOO LOW AT POWER ON | túl alacsony nagyfeszültség bekapcsoláskor | ellenőrizze a transzformátor bekötését (ACOM kézikönyv, 2.3. pont); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | segédrács- / vezérlőrács- / anódáram van jelen, amikor nullának kellene lennie | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | a bemeneti relé zárva, amikor nyitva kellene lennie | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | a LOAD / TUNE kondenzátor hibája | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | a tárolt adatok elvesztek: ellenőrizze az akkumulátort | ACOM kézikönyv, 8.2. pont |
+| LOW BATTERY DATA IS IN DANGER | gyenge akkumulátor, az adatok veszélyben | ACOM kézikönyv, 8.2. pont |
+| LOW AIRFLOW | elégtelen légáramlás | szabad légbeömlők; RPA |
+| LOW GAIN | alacsony erősítés | RPA; ellenőrizze a kábelt a rádió kimenete és az erősítő bemenete között |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | mikroprocesszor-ütközés / QSK-hiba | SP5 (a QSK-nál CTR is) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | túl magas / alacsony motorfeszültség | RETE (túl alacsony: a transzformátort is ellenőrizze) |
+| REFLECTED POWER TOO HIGH | túl nagy reflektált teljesítmény | ellenőrizze a kábelt, a kapcsolót, az antennát és a földelést; hangolja az antennát minimális SWR-re, vagy használjon tunert; próbáljon másik antennát; közeli adó által indukált RF? |
+| REMOVE AND REDUCE DRIVE POWER | vegye le és csökkentse a vezérlést | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF az anódon / a rácson, amikor nullának kellene lennie | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | segédrácsfeszültség a várakozás vége előtt | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | belső tápfeszültség határon kívül | RETE |
+
+Rövidítések: **SP5** = kapcsolja ki az erősítőt 5 percre, és próbálja újra; **RPA** = csökkentse a rádió vezérlését, és végezze el az AUTO TUNE-t; **RETE** = ellenőrizze a hálózati feszültséget, és hogy megfelel-e a feszültségválasztónak; **CTR** = ellenőrizze a rádiótól a KEY-IN bemenetig menő vezérlőkábelt.
+
+
 ### Forgatók
 
 | Típus | Csatlakozás |
@@ -943,6 +1052,32 @@ A verseny sávjai **soha nem tiltják** le az erősítőt: versenyen kívül dip
 **Automatikus forgatás** (választható, jelölőnégyzet az Impostazioni › Radio (Beállítások › Rádió) Rotore (Rotor) fülén): ha a hívójelmezőben lévő állomás lokátora ismert (beírva, a call historyból vagy a KST chatből), 1,2 másodperc gépelés nélküli szünet után a rotor magától felé fordul; 3° alatti eltérésnél nem mozdul.
 
 Az **Alt+L** a hívójelmezőben lévő állomás felé forgat (az ország azimutja vagy a lokátor alapján); **Alt+Shift+L** hosszú út. Az azimut a rádió állapotában és a lokátortérképen jelenik meg.
+
+**Átfedéses (overlap) forgatók.** Egyes forgatók a teljes fordulaton túl is forognak, 450°-ig (pl. Yaesu G-450/G-800/G-1000 GS-232-vel, sok SPID). Az **Impostazioni › Radio, linguetta Rotore** (Beállítások › Rádió, Rotor fül) alatt a **Corsa massima (gradi)** (Legnagyobb elfordulás (fok)) 360-tól (alapértelmezés: nincs átfedés) 450-ig állítható. 360 fölött a program a **legrövidebb utat** választja a jelenlegi helyzetből: ha az antenna 400°-on áll (azaz 40°-on az átfedésben), és 30°-ot kér, a forgató 390°-ra megy ahelyett, hogy 370°-ot visszaforogna; 350°-ról 10° felé északon át megy, és 370°-on áll meg. Az a cél, amely +360°-kal túllépné az elfordulást, a szokásos marad. Ha a forgató nem jelzi a helyzetét, az utoljára parancsolt érvényes. A gs232, spid, easycomm és hamlib típusokra vonatkozik (Hamlibnél ellenőrizze, hogy a modell elfogad-e 359°-nál többet); a PstRotator és a YA-ROT maga kezeli az átfedést, a prosistel és a dcu1 0 és 360° között marad.
+
+### SO2R: OTRSP eszköz
+
+A YA-CONTEST az **OTRSP** protokollal (K1XM Open Two Radio Switching Protocolja) vezérli az SO2R kapcsolókat: YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI és hasonlók. Beállítása: **Impostazioni › Radio, keyer e audio › SO2R** (Beállítások › Rádió, keyer és hang › SO2R).
+
+| Mező | Alapértelmezés | Mit csinál |
+|---|---|---|
+| Dispositivo (eszköz) | nincs | OTRSP |
+| Porta COM del dispositivo (az eszköz COM-portja) | | a kapcsoló soros portja (virtuális is lehet) |
+| Velocità (sebesség) | 9600 | 9600 8N1 a protokoll szerint |
+| Cuffie (fejhallgató) | csak a fókuszban lévő rádió | mono (RX1/RX2), sztereó, az 1. rádió balra (RX1S/RX2S), fordított sztereó (RX1R/RX2R) |
+| Banda al dispositivo (sáv az eszköznek) | kikapcsolva | minden sávváltáskor BAND1-et és AUX1-et küld a Yaesu BCD kóddal (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), a sávdekóderként használt segédkimenetekhez |
+
+Mit csinál a program:
+
+- Induláskor lekérdezi a nevet és a firmware-t (**?NAME**, **?FW**), és megjeleníti a sávban; egyes eszközök nem válaszolnak, a parancsok ettől még kimennek. Utána **TX1**-et és a fejhallgató-beállítást küldi a fókuszban lévő rádióhoz.
+- A program **minden adása előtt** (CW, RTTY, hang, TUNE) az adási fókuszt az adó rádióra viszi (TX1/TX2), és 20 ms-ot vár a relékre. **Adás közben soha**: a parancsot elutasítja.
+- A fejhallgató a választott módon követi a fókuszban lévő rádiót. Ha az eszköz nem tud sztereót vagy fordított sztereót, azt használja, amit tud (a protokoll szabálya).
+- Ha az eszköz az adás megszakítását kéri (**$AB** esemény, például mert PTT közben a paneljén rádiót váltott), a program megszakítja.
+- A PTT és a CW ugyanannak a portnak az RTS (PTT) és DTR (CW) vonalán is mehet: válassza ezt a portot a PTT-hez (rts) és a CW-hez (dtr) a **Trasmissione** (Adás) fülön.
+
+**Prova manuale** (Kézi próba): a **Prova manuale…** gomb panelt nyit TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R gombokkal, az AUX1 kimenettel és a «?» (ping), ?NAME, ?FW, ?TX és ?RX lekérdezésekkel. Alatta a porton átmenő forgalom naplója. A már bekapcsolt eszközt használja, vagy megnyitja az ablakban választott portot.
+
+> ⚠ Figyelem: Ma a YA-CONTEST **csak egy rádiót** vezérel: a fókusz mindig az 1. rádión van, a 2. rádió csak a kézi panelről próbálható. A teljes SO2R-hez hiányzik a második rádió (CAT), a második beviteli sor, a fókusz és a sztereó váltására szolgáló billentyűk (mint a DXLog Ctrl+Alt-ja) és a két rádió közötti váltakozó CQ. A protokollt szimulált eszközzel próbálták ki, nem valódi kapcsolóval.
 
 ## 11. Cluster és spotok
 
@@ -973,7 +1108,19 @@ A **Bandmap e cluster** (Sávtérkép és cluster) panel az aktuális sáv utols
 - IOTA versenyekben a hívójel mellett ott a kiolvasott hivatkozás; ha a szorzó a spot üzemmódjában már megvan, de ugyanazon a sávon a másik üzemmódban hiányzik, megjelenik a **→SSB** (vagy **→CW**), és a spot érkezésekor alul egy rövid üzenet («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Minden olyan versenyre érvényes, amelynek szorzói üzemmódonként számítanak;
 - a versenyen kívüli sávok spotjai nem kerülnek be; a versenyen kívüli üzemmódok spotjai nem látszanak (az üzemmód a spotban megadott, ennek hiányában a frekvenciából következik);
 - **kattintás** egy spotra: QSY, a hívójel a mezőbe kerül, és S&P-re vált, mint az N1MM-ben;
-- **Ctrl+↑ / Ctrl+↓**: előző vagy következő spot a sávon, a duplákat átugorva.
+- **Ctrl+↑ / Ctrl+↓**: előző vagy következő spot a sávon, a duplákat és a szűrők által elrejtett spotokat átugorva;
+- **adás közben** (CW-, RTTY- vagy hangüzenet, CW-billentyűzet, zárt PTT, vagy a rádió jelzi, hogy TX-ben van) a spotokra és a vonalzóra kattintás, a Ctrl+↑/↓, a panadapter címkéire és spektrumára kattintás és a VHF modul által kért QSY **nem hangolja el a rádiót**: csak az «In trasmissione: QSY bloccato» (Adás: QSY tiltva) figyelmeztetés jelenik meg. Így egy figyelmetlen kattintás nem változtatja meg a frekvenciát (és az erősítő vagy a sávdekóder sávját), miközben RF megy ki.
+
+**Szűrők.** A band map címsorában lévő **Filtri** (Szűrők) gomb menüt nyit; a választások indításról indításra megmaradnak, és a panadapter címkéire (és a VHF modul panadapterére), valamint a Ctrl+↑/↓-ra is érvényesek:
+
+- **Nascondi i doppi** (Duplák elrejtése);
+- **Nascondi i già collegati (banda e modo)** (Már összeköttetett állomások elrejtése (sáv és üzemmód)): azokat is, amelyeket a szabályzat újra engedne;
+- **Solo moltiplicatori** (Csak szorzók);
+- **Punti minimi** (Legkevesebb pont): csak azok a spotok, amelyek legalább ennyi pontot érnének (a nem összeköttethető állomások eltűnnek);
+- a **források**: cluster-spotok, a cluster RBN- és skimmer-spotjai, ennek a PC-nek a skimmere, ON4KST chat (csak panadapter);
+- **Mostra tutto** (Minden mutatása) kikapcsolja a szűrőket.
+
+Bekapcsolt szűrőnél a gomb félkövér, és kiírja, hány spotot rejt el, pl. «Filtri (12)». A szürke, nem összeköttethető állomások láthatók maradnak, amíg egy szűrő el nem tünteti őket. Az elrejtett spotok **ettől még számítanak** foglalt frekvenciaként a CQ-hoz szabad helyek keresésében: egy elrejtett dupla miatt nem jelenik meg szabad hely ott, ahol az éterben valaki van.
 
 Cluster nélkül a panel ezt írja: «Cluster non collegato: Impostazioni › Rete.» (A cluster nincs csatlakoztatva: Beállítások › Hálózat.).
 
@@ -1013,13 +1160,17 @@ Minden adás előtt (makró, hang, TUNE, CW-billentyűzet) a munkahely engedély
 
 > ⚠ Figyelem: Az ARRL DX, a WAE, az All Asian és a WW Digi szabályai a kódban az aktuális kiírással ellenőrizendőként vannak megjelölve.
 
-## 13. Hálózat: Club Log, QRZ, online pontszám, WSJT-X
+## 13. Hálózat: Club Log, QRZ, QLog, online pontszám, WSJT-X
 
 Minden az **Impostazioni › Rete…** (Beállítások › Hálózat…) ablakban; OK-ra a kapcsolatok újraindulnak.
 
 ### Más programok (UDP)
 
-**Messaggi UDP come N1MM** (N1MM-szerű UDP-üzenetek) (a 127.0.0.1:12060 címre): RadioInfo másodpercenként és spotok, olyan programoknak, mint a HamContestMap, forgatók és statisztikák. A QSO-k a küldési utakon mennek ki.
+**Messaggi UDP come N1MM** (N1MM-szerű UDP-üzenetek) (a 127.0.0.1:12060 címre): RadioInfo és spotok, olyan programoknak, mint a HamContestMap, forgatók, statisztikák és **hálózati sávdekóderek**. A QSO-k a küldési utakon mennek ki. Több célt szóközzel kell elválasztani, pl. `127.0.0.1:12060 192.168.1.255:12060` (a második az otthoni hálózat broadcast címe).
+
+A **RadioInfo** **azonnal** kimegy minden sáv-, üzemmód- és adásváltáskor (TX eleje és vége), split vagy TX-frekvencia változásakor, Run/S&P váltáskor, és amikor a frekvencia többet mozdul, mint a **RadioInfo subito oltre (Hz)** (RadioInfo azonnal e fölött (Hz); alapértelmezés 1000 Hz; a kis elmozdulások összeadódnak) küszöb. A sűrű változásokat, mint a gyorsan tekert VFO, összegyűjti: legfeljebb 5 csomag másodpercenként, és mindig az utolsó állapot megy ki. Változás nélkül is kimegy 10 másodpercenként, mint az N1MM-ben. A csomag mezői az N1MM dokumentációja szerint: `Freq` és `TXFreq` **tíz Hz-es egységekben** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` és `FocusRadioNr` (jelenleg 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (a soros operátor), `FunctionKeyCaption` (az utoljára használt F-billentyű), `RadioName` és `IsConnected` (CAT-on csatlakoztatott rádió).
+
+**Hálózati sávdekóderek.** Az N1MM RadioInfóját olvasó sávdekóderek, mint a HRS (Ham Radio Server) **StationLink 8** és **GhostBD** eszköze, a `Freq` és a `RadioNr` alapján kapcsolják az antennákat és szűrőket: adja hozzá a célhoz a sávdekóder címét (vagy a hálózat broadcast címét) azzal a porttal, amelyen figyel, általában 12060. A StationLinkben a skála «Hz per unit = 10». Az azonnali küldéssel a sávdekóder rögtön a sávváltás után kapcsol, nem csak legfeljebb 10 másodperccel később.
 
 **Vie d'invio dei QSO** (QSO-k küldési útjai): minden naplózott QSO az összes bekapcsolt úton kimegy, ahányat csak akar, mindegyik saját formátummal, címmel és porttal (több cél «;»-vel elválasztva):
 
@@ -1085,6 +1236,17 @@ Az **File › Invia tutto il log a Club Log** (Fájl › A teljes napló elküld
 **Cerca i nominativi su QRZ** (Hívójelek keresése a QRZ-n): rövid gépelési szünet után a mező alatt megjelenik a név, a város, a lokátor, a QSL manager és a LoTW. Teljes adatok a QRZ XML-előfizetéssel; nélküle csak egy részük. **Invia i QSO al logbook QRZ** (QSO-k küldése a QRZ logbookba; DXpedition, vagy versenyekben is) a **Chiave API del logbook** (Logbook API-kulcs) használatával, amely a qrz.com logbook-beállításaiból másolható ki.
 
 > ℹ Megjegyzés: A hívójel-adatbázisokat tiltó versenyekben (WRTC) a check partial csak a már megdolgozott hívójeleket használja, az N+1 és a QRZ ki van kapcsolva.
+
+### QLog
+
+A [QLog](https://github.com/foldynl/QLog) OK1MLG állomásnaplója. Az **Invia i QSO a QLog** (QSO-k küldése a QLognak; Impostazioni › Rete › QLog) beállítással minden rögzített QSO a QLog naplójába is bekerül, minden versenyben (a duplák nem). A **File › Invia tutto il log a QLog** (Fájl › A teljes napló elküldése a QLognak) az egész naplót elküldi, és kihagyja azokat a QSO-kat, amelyek a QLogban már megvannak (azonos hívójel, sáv, üzemmód és perc): ismételhető, nem keletkeznek duplikátumok. Két **Metodi** (Módszer) van:
+
+- **Database (qlog.db)** (Adatbázis): a YA-CONTEST közvetlenül a QLog fájljába ír. Üres **File qlog.db** (qlog.db fájl) = az alapértelmezett: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; más fájlhoz **Sfoglia…** (Tallózás…). Írás előtt a YA-CONTEST ellenőrzi a napló sémaverzióját (a 45-ig kipróbálva) és a szükséges oszlopokat: ha nem ismeri fel őket, nem ír, és ezt jelzi. Bekapcsolt **Copia di sicurezza** (Biztonsági mentés) esetén minden munkamenet első írása előtt a qlog.db-t az eredeti mellé másolja (`qlog.db.yacontest-data-ora.bak`, az utolsó 5 marad meg). A **Prova** (Próba) csak olvasásra nyitja meg a fájlt, és megmutatja a sémáját.
+- **UDP (WSJT-X Logged ADIF)**: a YA-CONTEST minden QSO-t úgy küld, ahogy a WSJT-X, az **Indirizzo UDP di QLog** (A QLog UDP-címe; alapértelmezés 127.0.0.1:2237; a QLogban: Beállítások › WSJT-X) címre. Ez a legbiztonságosabb módszer, amíg a QLog nyitva van: a QLog maga rögzíti a QSO-t a saját állomásprofiljával. Ha a YA-CONTEST is a 2237-es porton fogad a WSJT-X-től, változtassa meg a két port egyikét.
+
+Mi megy át: hívójel, dátum és idő, frekvencia, sáv, üzemmód és alüzemmód, riportok, adott és vett csereszöveg (STX/SRX és STX_STRING/SRX_STRING), lokátor és távolság, ha van, CONTEST_ID (a verseny Cabrillo-neve), operátor, az állomás hívójele és lokátora, DXCC-ország, kontinens, CQ- és ITU-zóna (a cty.dat-ból), teljesítmény, megjegyzés. A QLogban oszlop nélküli ADIF-mezők (mint a YA-CONTEST teljes csereszövege) a QLog «fields» mezőjébe kerülnek, és visszajönnek az ADIF-exportjaiban.
+
+> ⚠ Figyelem: Database módszernél nyitott QLoggal a QSO-k azonnal a fájlban vannak, de a QLog naplótáblája nem frissül magától: a QLog akkor olvassa újra a táblát, amikor szűrőt vált vagy keres, amikor a QLogban rögzít egy QSO-t, vagy újraindításkor. A YA-CONTEST csak új sorokat ír, és soha nem nyúl a QLog soraihoz: **a YA-CONTEST-ben végzett javítások és törlések nem jutnak el a QLoghoz** (egyik módszerrel sem); ezeket a QLogban meg kell ismételni.
 
 ## 14. Exportálás és a napló beküldése
 
@@ -1198,18 +1360,21 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 
 **Amplificatore** (Erősítő): Modello (modell), Porta COM dell'ampli (az erősítő COM-portja), Velocità (sebesség; 0 = a modell szabványos értéke), Indirizzo IP (IP-cím; hálózati erősítő; üres = COM-port), Porta di rete (hálózati port; 0 = szabványos), Banda automatica (automatikus sáv; alapértelmezés szerint be).
 
-**Rotore** (Forgató): Tipo (típus), Modello Hamlib rotore (a forgató Hamlib-modellje), Porta rotore (a forgató portja), Indirizzo UDP (UDP-cím; alapértelmezés 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, OTRSP eszköz): Dispositivo (eszköz; alapértelmezés nincs), Porta COM del dispositivo (az eszköz COM-portja), Velocità (sebesség; 9600), Cuffie (fejhallgató; alapértelmezés csak a fókuszban lévő rádió), Banda al dispositivo (sáv az eszköznek; kikapcsolva) és a **Prova manuale…** (Kézi próba…) gomb. Részletek a 10. fejezetben, «SO2R: OTRSP eszköz».
+
+**Rotore** (Forgató): Tipo (típus), Modello Hamlib rotore (a forgató Hamlib-modellje), Porta rotore (a forgató portja), Indirizzo UDP (UDP-cím; alapértelmezés 127.0.0.1:12000), Corsa massima (legnagyobb elfordulás; fok, 360–450, alapértelmezés 360: 360 fölött átfedés, 10. fejezet).
 
 ### Hálózat (Rete)
 
 | Szakasz | Mezők |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (lista vagy saját cím), Indirizzo tuo n. 1 e n. 2 (1. és 2. saját cím), Connetti all'avvio (csatlakozás induláskor) |
-| Altri programmi (más programok) | Messaggi UDP come N1MM e Destinazione (UDP-üzenetek mint az N1MM-ben és célcím); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (multicast-cím) |
+| Altri programmi (más programok) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP-üzenetek mint az N1MM-ben, célcím és RadioInfo azonnal e fölött (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (multicast-cím) |
 | Punteggio online (online pontszám) | Questo contest (ez a verseny), Tutti i contest (minden verseny), Ogni (minuti) (gyakoriság, perc), contestonlinescore.com Nominativo e Password COSB adatokkal (COSB hívójel és jelszó), contestscope.com, contest.run Utente e Password adatokkal (felhasználó és jelszó), Altri server (egyéb szerverek) Utente e Password adatokkal, Ultimo invio (utolsó küldés) és Invia ora (küldés most) |
 | Backup (biztonsági mentés) | Cartella di copia (másolási mappa) |
 | Club Log | Invia i QSO (QSO-k küldése), Anche nei contest (versenyekben is), E-mail, Password (jelszó), Nominativo del log (a napló hívójele), Chiave API (API-kulcs) |
 | QRZ.com | Cerca i nominativi (hívójelek keresése), Utente (felhasználó), Password (jelszó), Invia i QSO al logbook (QSO-k küldése a logbookba), Anche nei contest (versenyekben is), Chiave API del logbook (logbook API-kulcs) |
+| QLog | Invia i QSO a QLog (QSO-k küldése a QLognak), Metodo (módszer: Database vagy UDP), File qlog.db (qlog.db fájl) e Sfoglia (tallózás), Copia di sicurezza (biztonsági mentés), Schemi più recenti (újabb sémák), Indirizzo UDP di QLog (a QLog UDP-címe), Prova (próba) |
 | Multi-operatore (több operátor) | Collega più postazioni (munkahelyek összekapcsolása), Questa postazione (ez a munkahely), Nome (név), Indirizzo della principale (a fő munkahely címe), Porta TCP (TCP-port), Parola segreta (titkos szó), Regole di trasmissione (adási szabályok), Trasmettitore (adó) |
 
 A mezők jelentése a 11., 12. és 13. fejezetben olvasható.
@@ -1222,7 +1387,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 
 | Menü | Menüpontok |
 |---|---|
-| File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
+| File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; A teljes napló elküldése a QLognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
 | Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
 | Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
 | Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek (gombbal a `voce` mappához); **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése) |
@@ -1265,7 +1430,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+Q | a WAE QTC-ablaka: vétel, vagy a sorozat küldése Európán kívülről |
 | Shift+Alt+Q | «QTC?» kérése CW-ben vagy RTTY-ben |
 | Ctrl+K, Alt+K | CW-ben a CW-billentyűzet; RTTY-ben a szabad szöveg mezője |
-| Ctrl+↑ / Ctrl+↓ | előző / következő nem dupla spot (S&P-re vált) |
+| Ctrl+↑ / Ctrl+↓ | előző / következő nem dupla és szűrők által el nem rejtett spot (S&P-re vált; adás közben nem) |
 | PgUp / PgDn | CW-sebesség ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | forgatás az állomás felé |
@@ -1364,11 +1529,14 @@ A YA-CONTEST szabad szoftver: GNU General Public License v3.0 vagy újabb (`LICE
 | CAT és forgatók | Hamlib (LGPL-2.1) |
 | Forgatók és CALL3 | ötletek és meghajtók az IC8TEM-féle YA-ROT-ból |
 | Hálózati Icom | átültetés a wfview-ból (GPL-3), amely maga a kappanhangon alapul (HA2NON, ES1AKOS, W6EL) |
+| Távoli állomás IP-TRX-CTRL | protokoll, titkosítás, párosítás, kodek és Icom spektrumkép az IC8TEM IP-TRX-CTRL-jéből (AGPL-3.0, a szerző újrahasznosította a YA-CONTEST-ben GPL-3.0 alatt) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), a Xiph.Org és mások libopusa alapján |
 | Italab | az IC8TEM-féle PC Controller 1K-ból |
 | Hang | miniaudio |
 | Zajcsökkentés SSB-ben | RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org és Mozilla (BSD-3-Clause, `RNNOISE-BSD.txt` fájl) |
 | Országok | AD1C cty.dat-ja (country-files.com) |
 | CQ- és ITU-zónák | HB9HIL/hamradio-zones-geojson (MIT) |
+| Küldés a QLognak | az adatbázis és az UDP-üzenetek formátuma OK1MLG QLogjának kódjából (GPL-3) |
 | Felület | Avalonia (MIT); Inter és Roboto Mono betűtípus (SIL Open Font License) |
 | Ötletek az RTTY-hez | MMTTY (AFC, ATC, vízesés), G3YYD 2Tone-ja (raised cosine, egy hang némítása, Repeat Match) |
 | Hangüzenetek | mint a WavPTT |

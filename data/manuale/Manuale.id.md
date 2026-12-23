@@ -763,6 +763,7 @@ Semuanya diatur di **Impostazioni › Radio, keyer e audio…** (Pengaturan › 
 | Icom in rete LAN (Icom lewat LAN) | protokol RS-BA1, seperti wfview: YA-CONTEST melakukan login UDP dan Hamlib berbicara CI-V dari jembatan lokal |
 | Kenwood TS-890 / TS-990 in rete LAN (Kenwood lewat LAN) | KNS: YA-CONTEST melakukan login dan Hamlib berbicara CAT dari jembatan lokal |
 | rigctld esterno (rigctld eksternal) | daemon Hamlib, di alamat yang ditulis (bawaan 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (server jarak jauh) | radio stasiun melalui server IP-TRX-CTRL di samping radio: CAT, PTT, CW, dan audio terenkripsi lewat jaringan (lihat «Stasiun jarak jauh dengan IP-TRX-CTRL») |
 
 Daftar radio berasal dari pustaka Hamlib yang dimuat (jika tidak, dari `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache di atas, lalu merek lain. Ketik huruf-huruf pertama untuk mencari. Angka di dalam kurung adalah model Hamlib.
 
@@ -775,6 +776,58 @@ Jika radio tidak merespons, program mencoba lagi sendiri. Frekuensi yang terbaca
 Untuk Icom dan Kenwood lewat jaringan, isi alamat IP, port (0 = standar: Icom 50001, Kenwood 60000), pengguna, dan kata sandi radio. Dengan **Audio dalla rete** (Audio dari jaringan), penerimaan (CW, RTTY, waterfall) serta pemancaran AFSK, pesan suara, dan TUNE lewat LAN, tanpa kartu suara. Icom: aliran audio radio (port 50003). Kenwood: VoIP KNS (port UDP 60001; di menu radio sumber modulasi harus diatur ke LAN).
 
 > ⚠ Perhatian: Audio lewat jaringan masih perlu diuji: formatnya diambil dari wfview dan open890. Pada Kenwood, jika program lain (ARCP-890) terhubung ke radio, radio menolak koneksi.
+
+**Seperti di IP-TRX-CTRL.** Koneksi langsung ke radio jaringan memakai beberapa solusi dari IP-TRX-CTRL (karya IC8TEM):
+- Icom: permintaan aliran selalu menyertakan identitas lengkap radio (16 byte), seperti IP-TRX-CTRL dan MSHV-IC8TEM: diperlukan oleh IC-7300MK2;
+- Icom: audio tidak pernah diminta pada 24 kHz (radio menerima kombinasi itu tetapi lalu tidak mengirim audio): dipakai 16 atau 48 kHz;
+- Icom: **scope radio** (perintah CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) datang lewat aliran CI-V jaringan dan menjadi panadapter: di **Impostazioni › Radio › Panadapter › Sorgente** (Pengaturan › Radio › Panadapter › Sumber) pilih «Spettro della radio» (Spektrum radio). Baris scope tidak sampai ke Hamlib. Jika radio berhenti mengirimnya (perubahan pengaturan scope), program menyalakannya lagi setelah 5 detik. IC-905 untuk saat ini belum punya scope lewat jaringan;
+- Kenwood TS-890S: audio ke radio dimulai dalam keadaan dilemahkan (0,09, ukuran dari open890rc yang diambil oleh IP-TRX-CTRL), karena radio mencapai skala penuh jauh sebelum PCM penuh. Periksa ALC pada kali pertama.
+
+### Stasiun jarak jauh dengan IP-TRX-CTRL
+
+Dengan **IP-TRX-CTRL** (program karya IC8TEM) sebuah PC di samping radio menjadi **server**: mengendalikan radio (Hamlib, Icom atau Kenwood lewat jaringan, TCI) dan mengirim audionya. Dengan koneksi **IP-TRX-CTRL (server remoto)** (server jarak jauh) YA-CONTEST menggantikan klien grafis IP-TRX-CTRL: langsung berbicara dengan protokolnya, jadi **tidak perlu port serial virtual** maupun program perantara. Logger ada di PC operator, radionya di rumah atau di klub.
+
+**Apa yang dilewatkan.**
+- **CAT**: frekuensi, mode, split (VFO B). Frekuensi radio jarak jauh adalah frekuensi biasa program: band map, log, cluster, dan RadioInfo UDP ke band decoder mengikuti radio jarak jauh.
+- **PTT**: dari program (makro, pesan suara, TUNE, PTT manual); YA-CONTEST memperbaruinya setiap 250 ms dan server melepasnya sendiri setelah 1 detik tanpa pembaruan (koneksi putus saat memancar). Metode PTT PC (DTR/RTS, VOX) di sini tidak berlaku: PTT selalu lewat server.
+- **CW**: makro dan teks yang diketik dikirim sebagai teks, dengan kecepatan YA-CONTEST. Server memancarkannya dengan metode yang dipilih di sana (keyer radio lewat CAT atau keying di DTR/RTS): YA-CONTEST tidak perlu tahu. Di bilah bawah (tooltip «Remoto…») dan di pengaturan terbaca cara kerja server, misalnya «PTT CAT · CW via CAT».
+- **Audio di headphone**: penerimaan datang terkompresi (Opus, 16 kbit/s, 8 kHz) dan masuk ke dekoder CW dan RTTY, waterfall, dan **headphone yang tersambung ke PC** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Pengaturan › Radio › IP-TRX-CTRL › Headphone PC)). Dengan peredam derau aktif (Ctrl+Shift+N) audio melewati RNNoise di SSB, AM, dan FM.
+- **Mikrofon dan pesan**: di SSB, AM, dan FM, selama PTT, mikrofon PC masuk ke radio; pesan suara (WAV), AFSK, dan TUNE lewat audio jaringan dan didahulukan daripada mikrofon.
+- **Panadapter** (aliran pita lebar, opsional): spektrum radio, jika server menyediakannya (di server: Pengaturan › Panadapter). Sumber panadapter: «Spettro della radio» (Spektrum radio).
+
+> ℹ Penting: Audio radio jarak jauh hanya terdengar dari headphone atau speaker **yang tersambung ke PC**. Radionya jauh: colokan headphone dan speakernya ada di stasiun.
+
+**Tidak ada QSY saat memancar.** Saat memancar (PTT program atau radio memancar menurut server) frekuensi, mode, dan split tidak berubah: program memberi tahu dengan peringatan. Server juga menolaknya (opsi «tanpa perubahan frekuensi saat memancar» di IP-TRX-CTRL).
+
+**Menyiapkan server (sekali saja).**
+1. Di PC radio pasang IP-TRX-CTRL (versi 0.3.6 atau lebih baru; diuji dengan 0.5.4) dan atur sebagai **server** dengan radio dan audio.
+2. Di **Impostazioni › PORTE APERTE SUL ROUTER** (Pengaturan › PORT TERBUKA DI ROUTER) pilih dua port tetap, **Controllo** (Kontrol, TCP) dan **Audio** (TCP dan UDP), lalu tekan **Usa queste porte** (Gunakan port ini). Tanpa port tetap server memilih port baru setiap kali mulai dan YA-CONTEST tidak akan mengetahuinya.
+3. Dari luar rumah: teruskan kedua port di router stasiun ke PC server (atau pakai VPN). Di jaringan lokal tidak perlu apa-apa.
+
+**Menyambungkan YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Pengaturan › Radio, keyer dan audio › Koneksi): «IP-TRX-CTRL (server remoto)».
+2. Tab **IP-TRX-CTRL**: alamat server (IP, nama, atau alamat VPN), port kontrol, dan port audio.
+3. **Abbinamento** (Pemasangan), sekali saja: di server buka «Abbina un nuovo client» (Pasangkan klien baru) dan tulis di YA-CONTEST **angka 10 digit** (berlaku 10 menit), lalu **Abbina** (Pasangkan). Sebagai alternatif, **kode tetap 12 digit** server, jika aktif (klien yang dipasangkan dengan cara ini biasanya mulai dalam mode **hanya mendengar**: diaktifkan di server). Bandingkan sidik jari yang ditampilkan (mis. «BA7E 5C3B AB82 5F24») dengan milik server, lalu **OK**.
+4. Pilih headphone dan mikrofon PC serta **Flusso a banda larga** (Aliran pita lebar).
+
+Penemuan server otomatis lewat broker MQTT, siklus port, dan UPnP dari klien grafis IP-TRX-CTRL tidak ada di YA-CONTEST: alamat dan port ditulis manual.
+
+**Aliran pita lebar: Automatico / Sempre / Mai (Otomatis / Selalu / Tidak pernah).** Perintah dan audio headphone selalu lewat; panadapter (dan audio ke radio yang sedikit lebih baik, Opus 24 alih-alih 16 kbit/s) hanya jika jalurnya kuat.
+- **Automatico** (Otomatis, disarankan): setiap 2 detik program mengukur jeda (ping), jitter, dan kehilangan audio serta berapa bagian audio yang diharapkan benar-benar tiba. Jika dua pengukuran berturut-turut kehilangan melebihi 3 %, jitter 40 ms, jeda 400 ms, atau audio yang tiba kurang dari 85 %, pita lebar **dijeda**: hanya perintah dan audio headphone yang tersisa. Pita lebar kembali setelah 10 detik jalur bagus (kehilangan di bawah 1 %, jitter di bawah 20 ms, jeda di bawah 250 ms); setiap jeda baru menggandakan waktu tunggu (hingga 2 menit), sehingga panadapter tidak muncul-hilang. Ambangnya sama dengan IP-TRX-CTRL 0.6.0.
+- **Sempre** (Selalu): panadapter tetap lewat walau jalurnya buruk (bisa mengurangi bandwidth audio).
+- **Mai** (Tidak pernah): hanya perintah dan audio headphone (jaringan seluler lambat, berbayar per pemakaian).
+
+Di **bilah bawah** muncul «Remoto: banda larga» (Jarak jauh: pita lebar) atau «Remoto: solo comandi e audio» (Jarak jauh: hanya perintah dan audio, disorot), dengan hasil ukur di tooltip; di panadapter, selama spektrum belum datang, alasannya («banda larga sospesa, collegamento instabile», pita lebar dijeda, koneksi tidak stabil).
+
+**Klien lain.** Server IP-TRX-CTRL hanya membolehkan satu operator memancar pada satu waktu. Jika sudah ada orang lain, YA-CONTEST menerima «server sibuk» dan mencoba lagi sendiri setiap 30 detik, atau masuk mode **hanya mendengar** (audio dan radio, tanpa memancar). Jika operator lokal memancar di radio, server memblokir pancaran jarak jauh selama beberapa menit dan memberitahukannya.
+
+**Keamanan.**
+- Semua lalu lintas (perintah, audio, spektrum) dienkripsi dengan **AES-256-GCM**; setiap sesi punya kunci baru (pertukaran ECDH P-256 yang diautentikasi dengan kunci pemasangan: orang yang mencuri kunci tidak bisa mendekripsi sesi yang direkam sebelumnya).
+- **Kunci pemasangan** disimpan di pengaturan YA-CONTEST (impostazioni.json) seperti kata sandi radio dan layanan: jangan berikan berkas itu ke orang lain. Untuk mencabut akses: di server «cabut akses» klien itu, di YA-CONTEST «Dimentica» (Lupakan).
+- Angka dan kunci tidak pernah masuk catatan: di `diagnosi/remoto.log` hanya ada status dan ukuran jalur.
+- **Kode tetap** server praktis tetapi kurang aman dibanding angka sementara: berikan hanya kepada orang tepercaya. Server menangguhkan pemasangan setelah terlalu banyak kode salah.
+- Port server yang terbuka ke internet hanya menerima klien yang sudah dipasangkan; dengan VPN port tidak perlu dibuka.
+- CW dan PTT selalu diputuskan oleh server: waktu pancar maksimum, proteksi SWR (pancaran diblokir saat SWR tinggi, dibuka dari server), operator lokal didahulukan.
 
 ### SDRplay pada penerimaan CW dan diversity
 
@@ -930,6 +983,62 @@ Band kontes **tidak pernah memblokir** amplifier: di luar kontes Anda juga beker
 
 > ⚠ Perhatian: Program hanya mengendalikan pemancaran yang melewatinya. PTT pedal, VOX atau key yang tersambung ke radio, dan amplifier yang mengikuti radio sendiri (CAT, BCD, Flex), lolos dari kendali itu: program hanya bisa memasang amplifier ke STBY. Untuk pemblokiran yang aman diperlukan perangkat keras (misalnya jalur INHIBIT pada KPA500 dan KPA1500).
 
+#### ACOM 2000A: pemanasan, tegangan tinggi, dan «tidak merespons»
+
+Saat dinyalakan, tabung 2000A memanas selama **2,5 menit** (manual ACOM, par. 4.1; lebih singkat jika dinyalakan lagi dalam satu menit setelah dimatikan). Selama itu amplifier tetap di STBY dan pemancaran hanya dengan radio.
+
+- Di bilah bawah muncul **RISCALDAMENTO 2:13** (pemanasan) dengan hitung mundur. Hitung mundur dimulai dari pesan «penyalaan selesai» dari amplifier, atau dari pulsa penyalaan yang dikirim program.
+- **OPER tetap terkunci** sampai amplifier mengonfirmasi tegangan tinggi: pesan «HV ON», beralih ke OPERATE, atau ukuran tegangan tinggi di atas 1000 V. Jika hitung mundur mencapai nol tanpa konfirmasi, bilah menampilkan **RISCALDAMENTO: attesa alta tensione** (pemanasan: menunggu tegangan tinggi) dan OPER tetap terkunci. Klik pada OPER menampilkan alasannya.
+- Jika program tersambung ke 2000A yang sudah menyala, tegangan tinggi diketahui dalam beberapa detik dari pengukuran (pasangan «pl» dalam pengukuran serial). Sebelum itu, bilah menampilkan **HV non confermata** (HV belum terkonfirmasi).
+- Setelah dimatikan (perintah atau tombol remote control) muncul **RAFFREDDAMENTO** (pendinginan) dengan menit yang telah berlalu: kipas berputar sampai amplifier mati sendiri.
+
+**Amplificatore non risponde: è acceso?** (Amplifier tidak merespons: apakah menyala?) Jika amplifier (ACOM S atau 2000A) tidak mengirim apa pun selama 5 detik, peringatan ini muncul. Jika program bisa menyalakannya (jalur DTR/RTS, bawaan keduanya), peringatan punya tombol **Accendi** (Nyalakan): mengirim pulsa di jalur DTR/RTS port (3 detik untuk 2000A, 1 untuk seri S). Protokol 2000A tidak punya perintah penyalaan: perlu kabel yang membawa DTR/RTS ke masukan penyalaan. Selama amplifier diam, **klik pada status** amplifier juga menyalakannya alih-alih OPER/STBY. Setelah dimatikan lewat perintah peringatan tidak muncul, tetapi klik untuk menyalakan tetap ada.
+
+**Pesan galat 2000A.** Amplifier mengirim galat sebagai nomor (Exx) dan parameter. Baik protokol maupun manual resmi tidak menyebutkan teks untuk setiap nomor, jadi bilah menampilkan «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Galat Exx (parameter yy): pesannya ada di layar remote control ACOM). Teks sebenarnya ada di layar. Di bawah ini pesan-pesan dari tabel 8-1 manual ACOM 2000A (Juli 2020), diterjemahkan, dengan tindakan yang disarankan. Peringatan V1–V4 (lepaskan drive, drive terlalu tinggi, data pengguna hilang, peringatan baterai) sudah punya namanya sendiri.
+
+| Pesan di layar | Dalam bahasa Indonesia | Yang harus dilakukan |
+|---|---|---|
+| ADC - OVERFLOW | konverter A/D melampaui skala | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | kerusakan unit kontrol antena | periksa kabel antara soket INTERFACE dan unit antena |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | relai antena tertutup (atau terbuka) padahal seharusnya tidak | CTR |
+| ARC FAULT | lompatan listrik (busur) | coba lagi; periksa kabel, pemilih, antena, dan ground (kontak longgar, isolasi) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | proteksi otomatis: drive dilepas | drive tidak dilepas dalam 10 s setelah «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | kerusakan sakelar band | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | kerusakan atau tegangan bias terlalu rendah | SP5; CTR |
+| CAT CONNECTION FAULT | kerusakan koneksi CAT | periksa kabel CAT dan pengaturan CAT amplifier dan radio |
+| COVER INTERLOCK OPEN | sakelar pengaman tutup terbuka | periksa tutupnya; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF ada pada saat yang salah | daya terinduksi dari pemancar di dekatnya? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | frekuensi drive di luar rentang | periksa frekuensi radio; SP5 |
+| DRIVE POWER TOO HIGH | drive terlalu tinggi | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | arus screen grid / anoda berlebihan | RPA |
+| FREQUENCY VIOLATION | frekuensi tidak diizinkan | perlu pembukaan dari dealer untuk band itu (lisensi) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | udara keluar tabung depan / belakang terlalu panas | lubang udara masuk (belakang) dan keluar (di atas tabung) bebas; RPA |
+| G1: EXCESSIVE GRID CURRENT | arus control grid berlebihan | RPA |
+| G2: CURRENT TOO HIGH | arus screen grid terlalu tinggi | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | kerusakan rangkaian screen grid | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | tegangan screen grid terlalu tinggi / rendah | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | arus / tegangan filamen di luar batas | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | filamen menyala sebelum waktu tunggu dimulai | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | tegangan tinggi terlalu tinggi / rendah | RETE |
+| HV TOO LOW AT POWER ON | tegangan tinggi terlalu rendah saat dinyalakan | periksa sambungan trafo (manual ACOM, par. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | arus screen grid / control grid / anoda ada padahal seharusnya nol | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | relai masukan tertutup padahal seharusnya terbuka | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | kerusakan kapasitor LOAD / TUNE | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | data tersimpan hilang: periksa baterai | manual ACOM, par. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | baterai lemah, data terancam | manual ACOM, par. 8.2 |
+| LOW AIRFLOW | aliran udara kurang | lubang udara bebas; RPA |
+| LOW GAIN | penguatan rendah | RPA; periksa kabel antara keluaran radio dan masukan amplifier |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | konflik mikroprosesor / kerusakan QSK | SP5 (untuk QSK juga CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | tegangan motor terlalu tinggi / rendah | RETE (terlalu rendah: periksa juga trafo) |
+| REFLECTED POWER TOO HIGH | daya pantul terlalu tinggi | periksa kabel, pemilih, antena, dan ground; setel antena ke SWR minimum atau pakai tuner; coba antena lain; RF terinduksi dari pemancar di dekatnya? |
+| REMOVE AND REDUCE DRIVE POWER | lepaskan dan kurangi drive | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF di anoda / di grid padahal seharusnya nol | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | tegangan screen ada sebelum waktu tunggu selesai | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | catu daya internal di luar batas | RETE |
+
+Singkatan: **SP5** = matikan amplifier selama 5 menit lalu coba lagi; **RPA** = kurangi drive radio dan lakukan AUTO TUNE; **RETE** = periksa tegangan listrik dan kesesuaiannya dengan pemilih tegangan; **CTR** = periksa kabel kendali dari radio ke masukan KEY-IN.
+
+
 ### Rotator
 
 | Jenis | Koneksi |
@@ -943,6 +1052,32 @@ Band kontes **tidak pernah memblokir** amplifier: di luar kontes Anda juga beker
 **Putaran otomatis** (opsional, kotak di Impostazioni › Radio (Pengaturan › Radio), tab Rotore (Rotator)): bila lokator stasiun di kolom callsign diketahui (diketik, dari call history, atau dari chat KST), setelah 1,2 detik tanpa mengetik rotator berputar sendiri ke arahnya; ia tidak bergerak untuk selisih di bawah 3°.
 
 **Alt+L** memutar rotator ke arah stasiun di kolom callsign (dari azimut negara atau dari lokator); **Alt+Shift+L** long path. Azimut tampil di status radio dan pada peta lokator.
+
+**Rotator dengan overlap.** Beberapa rotator berputar melewati satu putaran penuh, hingga 450° (mis. Yaesu G-450/G-800/G-1000 dengan GS-232, banyak SPID). Di **Impostazioni › Radio, linguetta Rotore** (Pengaturan › Radio, tab Rotator), **Corsa massima (gradi)** (Jangkauan maksimum (derajat)) dari 360 (bawaan: tanpa overlap) sampai 450. Di atas 360 program mengambil **jalan terpendek** dari posisi saat ini: jika antena di 400° (yaitu 40° di overlap) dan Anda meminta 30°, rotator pergi ke 390° alih-alih kembali 370°; dari 350° ke arah 10° lewat utara dan berhenti di 370°. Tujuan yang dengan +360° akan melewati jangkauan tetap tujuan biasa. Jika rotator tidak melaporkan posisinya, berlaku posisi terakhir yang diperintahkan. Berlaku untuk gs232, spid, easycomm, dan hamlib (untuk Hamlib periksa apakah modelnya menerima lebih dari 359°); PstRotator dan YA-ROT menangani overlap sendiri, prosistel dan dcu1 tetap di antara 0 dan 360°.
+
+### SO2R: perangkat OTRSP
+
+YA-CONTEST mengendalikan sakelar SO2R dengan protokol **OTRSP** (Open Two Radio Switching Protocol dari K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI, dan sejenisnya. Diatur di **Impostazioni › Radio, keyer e audio › SO2R** (Pengaturan › Radio, keyer dan audio › SO2R).
+
+| Kolom | Bawaan | Fungsinya |
+|---|---|---|
+| Dispositivo (Perangkat) | tidak ada | OTRSP |
+| Porta COM del dispositivo (Port COM perangkat) | | port serial (juga virtual) sakelar |
+| Velocità (Kecepatan) | 9600 | 9600 8N1 sesuai protokol |
+| Cuffie (Headphone) | hanya radio yang difokus | mono (RX1/RX2), stereo dengan radio 1 di kiri (RX1S/RX2S), stereo terbalik (RX1R/RX2R) |
+| Banda al dispositivo (Band ke perangkat) | mati | setiap pergantian band mengirim BAND1 dan AUX1 dengan kode BCD Yaesu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), untuk keluaran bantu yang dipakai sebagai band decoder |
+
+Yang dilakukan program:
+
+- Saat mulai, program menanyakan nama dan firmware (**?NAME**, **?FW**) dan menampilkannya di bilah; beberapa perangkat tidak menjawab, dan perintah tetap dikirim. Lalu mengirim **TX1** dan pilihan headphone untuk radio yang difokus.
+- **Sebelum setiap pancaran** program (CW, RTTY, suara, TUNE) program memindahkan fokus pancar ke radio yang memancar (TX1/TX2) dan menunggu 20 ms untuk relai. **Tidak pernah selama memancar**: perintah ditolak.
+- Headphone mengikuti radio yang difokus, dengan cara yang dipilih. Jika perangkat tidak bisa stereo, atau stereo terbalik, dipakai yang bisa dilakukannya (aturan protokol).
+- Jika perangkat meminta pancaran dihentikan (peristiwa **$AB**, misalnya karena Anda mengganti radio dari panelnya selama PTT), program menghentikannya.
+- PTT dan CW bisa lewat jalur RTS (PTT) dan DTR (CW) dari port yang sama: pilih port itu untuk PTT (rts) dan untuk CW (dtr) di tab **Trasmissione** (Pemancaran).
+
+**Prova manuale** (Uji manual): tombol **Prova manuale…** membuka panel dengan TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, keluaran AUX1, dan kueri «?» (ping), ?NAME, ?FW, ?TX, dan ?RX. Di bawahnya ada catatan lalu lintas di port. Memakai perangkat yang sudah aktif, atau membuka port yang dipilih di jendela.
+
+> ⚠ Perhatian: Saat ini YA-CONTEST hanya mengendalikan **satu radio**: fokus selalu di radio 1, dan radio 2 hanya bisa dicoba dari panel manual. Untuk SO2R lengkap masih kurang radio kedua (CAT), baris isian kedua, tombol untuk menukar fokus dan stereo (seperti Ctrl+Alt di DXLog), dan CQ bergantian di kedua radio. Protokol diuji dengan perangkat simulasi, bukan dengan sakelar sungguhan.
 
 ## 11. Cluster dan spot
 
@@ -973,7 +1108,19 @@ Panel **Bandmap e cluster** (Bandmap dan cluster) menampilkan spot band saat ini
 - pada kontes IOTA di samping callsign ada referensi yang terbaca; jika multiplier sudah dikerjakan di mode spot tetapi belum di mode lain pada band yang sama, muncul **→SSB** (atau **→CW**), dan saat spot datang muncul pesan singkat di bawah («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Ini berlaku untuk semua kontes yang multiplier-nya dihitung per mode;
 - spot dari band di luar kontes tidak masuk; spot dari mode di luar kontes tidak ditampilkan (mode adalah yang dinyatakan spot, jika tidak ditebak dari frekuensi);
 - **klik** pada spot: QSY, callsign masuk ke kolom, dan pindah ke S&P, seperti N1MM;
-- **Ctrl+Up / Ctrl+Down**: spot sebelumnya atau berikutnya di band, melewati dupe.
+- **Ctrl+Up / Ctrl+Down**: spot sebelumnya atau berikutnya di band, melewati dupe dan spot yang disembunyikan filter;
+- **selama memancar** (pesan CW, RTTY, atau suara, papan ketik CW, PTT tertutup, atau radio yang melaporkan sedang TX) klik pada spot dan penggaris, Ctrl+Up/Down, klik pada label dan spektrum panadapter, serta QSY yang diminta modul VHF **tidak menggeser radio**: hanya muncul peringatan «In trasmissione: QSY bloccato» (Sedang memancar: QSY diblokir). Dengan begitu klik tak sengaja tidak mengubah frekuensi (dan band amplifier atau band decoder) saat RF keluar.
+
+**Filter.** Tombol **Filtri** (Filter) di judul band map membuka menu; pilihan diingat dari satu sesi ke sesi berikutnya dan berlaku juga untuk label panadapter (dan panadapter modul VHF) serta Ctrl+Up/Down:
+
+- **Nascondi i doppi** (Sembunyikan dupe);
+- **Nascondi i già collegati (banda e modo)** (Sembunyikan yang sudah dikontak (band dan mode)): juga stasiun yang boleh dikontak ulang menurut peraturan;
+- **Solo moltiplicatori** (Hanya multiplier);
+- **Punti minimi** (Poin minimum): hanya spot yang bernilai setidaknya sebanyak poin itu (stasiun yang tidak bisa dikontak menghilang);
+- **sumber**: spot cluster, RBN dan skimmer cluster, skimmer di PC ini, chat ON4KST (hanya panadapter);
+- **Mostra tutto** (Tampilkan semua) menghapus filter.
+
+Dengan filter aktif tombolnya tebal dan menunjukkan berapa spot yang disembunyikan, mis. «Filtri (12)». Stasiun abu-abu yang tidak bisa dikontak tetap terlihat sampai ada filter yang menghapusnya. Spot tersembunyi **tetap dihitung** sebagai frekuensi terisi dalam celah kosong untuk CQ: dupe yang disembunyikan tidak memunculkan celah kosong di tempat yang sebenarnya ada orang di udara.
 
 Tanpa cluster, panel menampilkan «Cluster non collegato: Impostazioni › Rete.» (Cluster tidak terhubung: Pengaturan › Jaringan.).
 
@@ -1013,13 +1160,17 @@ Sebelum setiap pemancaran (makro, suara, TUNE, keyboard CW), stasiun kerja memin
 
 > ⚠ Perhatian: Aturan ARRL DX, WAE, All Asian, dan WW Digi ditandai di kode sebagai perlu diverifikasi terhadap peraturan yang berlaku.
 
-## 13. Jaringan: Club Log, QRZ, skor online, WSJT-X
+## 13. Jaringan: Club Log, QRZ, QLog, skor online, WSJT-X
 
 Semuanya di **Impostazioni › Rete…** (Pengaturan › Jaringan…); dengan OK koneksi dimulai ulang.
 
 ### Program lain (UDP)
 
-**Messaggi UDP come N1MM** (Pesan UDP seperti N1MM) (ke 127.0.0.1:12060): RadioInfo setiap detik dan spot, untuk program seperti HamContestMap, rotator, dan statistik. QSO dikirim melalui jalur pengiriman.
+**Messaggi UDP come N1MM** (Pesan UDP seperti N1MM) (ke 127.0.0.1:12060): RadioInfo dan spot, untuk program seperti HamContestMap, rotator, statistik, dan **band decoder jaringan**. QSO dikirim melalui jalur pengiriman. Beberapa tujuan dipisahkan dengan spasi, mis. `127.0.0.1:12060 192.168.1.255:12060` (yang kedua adalah broadcast jaringan rumah).
+
+**RadioInfo** dikirim **segera** pada setiap perubahan band, mode, pemancaran (awal dan akhir TX), split atau frekuensi TX, Run/S&P, dan saat frekuensi bergeser lebih dari ambang **RadioInfo subito oltre (Hz)** (RadioInfo segera di atas (Hz); bawaan 1000 Hz; pergeseran kecil dijumlahkan). Perubahan rapat, seperti VFO yang diputar cepat, dikumpulkan: paling banyak 5 paket per detik, dan keadaan terakhir selalu dikirim. Tanpa perubahan tetap dikirim setiap 10 detik, seperti N1MM. Paket berisi kolom dari dokumentasi N1MM: `Freq` dan `TXFreq` dalam **puluhan Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` dan `FocusRadioNr` (saat ini 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (operator yang bertugas), `FunctionKeyCaption` (tombol F terakhir yang dipakai), `RadioName`, dan `IsConnected` (radio tersambung lewat CAT).
+
+**Band decoder jaringan.** Band decoder yang membaca RadioInfo N1MM, seperti **StationLink 8** dan **GhostBD** dari HRS (Ham Radio Server), memindahkan antena dan filter berdasarkan `Freq` dan `RadioNr`: tambahkan ke tujuan alamat band decoder (atau broadcast jaringan) dengan port yang didengarkannya, biasanya 12060. Di StationLink skalanya «Hz per unit = 10». Dengan pengiriman segera, band decoder berpindah sesaat setelah pergantian band, bukan sampai 10 detik kemudian.
 
 **Vie d'invio dei QSO** (Jalur pengiriman QSO): setiap QSO yang dicatat dikirim lewat semua jalur yang aktif, sebanyak yang Anda mau, masing-masing dengan format, alamat, dan port sendiri (beberapa tujuan dengan «;»):
 
@@ -1085,6 +1236,17 @@ Dengan **Invia i QSO a Club Log** (Kirim QSO ke Club Log), setiap QSO yang baru 
 **Cerca i nominativi su QRZ** (Cari callsign di QRZ): setelah jeda singkat saat mengetik, di bawah kolom muncul nama, kota, lokator, QSL manager, dan LoTW. Data lengkap dengan langganan XML QRZ; tanpanya, hanya sebagian. **Invia i QSO al logbook QRZ** (Kirim QSO ke logbook QRZ; DXpedition, atau juga di kontes) dengan **Chiave API del logbook** (Kunci API logbook), yang disalin dari pengaturan logbook di qrz.com.
 
 > ℹ Catatan: Pada kontes yang melarang basis data callsign (WRTC), partial check hanya memakai callsign yang sudah dikerjakan, sedangkan N+1 dan QRZ dimatikan.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) adalah logbook stasiun karya OK1MLG. Dengan **Invia i QSO a QLog** (Kirim QSO ke QLog; Impostazioni › Rete › QLog) setiap QSO yang dicatat juga masuk ke log QLog, di semua kontes (dupe tidak). **File › Invia tutto il log a QLog** (File › Kirim seluruh log ke QLog) mengirim seluruh log dan melewati QSO yang sudah ada di QLog (callsign, band, mode, dan menit yang sama): bisa diulang tanpa membuat duplikat. Ada dua **Metodi** (Metode):
+
+- **Database (qlog.db)** (Basis data): YA-CONTEST menulis langsung ke berkas QLog. **File qlog.db** (Berkas qlog.db) kosong = berkas bawaan: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Telusuri…) untuk berkas lain. Sebelum menulis, YA-CONTEST memeriksa versi skema log (diuji sampai 45) dan kolom yang diperlukan: jika tidak dikenali, tidak menulis dan memberi tahu. Dengan **Copia di sicurezza** (Salinan cadangan) aktif, sebelum penulisan pertama di setiap sesi qlog.db disalin di samping aslinya (`qlog.db.yacontest-data-ora.bak`, disimpan 5 terakhir). **Prova** (Uji) membuka berkas hanya-baca dan menampilkan skemanya.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST mengirim setiap QSO seperti WSJT-X ke **Indirizzo UDP di QLog** (Alamat UDP QLog; bawaan 127.0.0.1:2237; di QLog: Pengaturan › WSJT-X). Ini metode paling aman saat QLog terbuka: QLog mencatat QSO sendiri, dengan profil stasiunnya. Jika YA-CONTEST juga menerima dari WSJT-X di 2237, ubah salah satu dari kedua port.
+
+Yang dikirim: callsign, tanggal dan jam, frekuensi, band, mode dan submode, laporan, pertukaran yang dikirim dan diterima (STX/SRX dan STX_STRING/SRX_STRING), lokator dan jarak jika ada, CONTEST_ID (nama Cabrillo kontes), operator, callsign dan lokator stasiun, negara DXCC, benua, zona CQ dan ITU (dari cty.dat), daya, komentar. Kolom ADIF yang tidak punya kolom di QLog (seperti pertukaran lengkap YA-CONTEST) masuk ke kolom «fields» QLog dan muncul lagi di ekspor ADIF-nya.
+
+> ⚠ Perhatian: Dengan metode Database dan QLog terbuka, QSO langsung ada di berkas, tetapi tabel log QLog tidak diperbarui sendiri: QLog membaca ulang tabel saat Anda mengganti filter atau mencari, saat mencatat QSO di QLog, atau saat dimulai ulang. YA-CONTEST hanya menulis baris baru dan tidak pernah menyentuh baris QLog: **koreksi dan penghapusan di YA-CONTEST tidak sampai ke QLog** (dengan metode mana pun); harus diulang di QLog.
 
 ## 14. Ekspor dan pengiriman log
 
@@ -1198,18 +1360,21 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 
 **Amplificatore** (Amplifier): Modello (Model), Porta COM dell'ampli (Port COM amplifier), Velocità (Kecepatan; 0 = standar model), Indirizzo IP (Alamat IP; amplifier jaringan; kosong = port COM), Porta di rete (Port jaringan; 0 = standar), Banda automatica (Band otomatis; bawaan aktif).
 
-**Rotore** (Rotator): Tipo (Jenis), Modello Hamlib rotore (Model Hamlib rotator), Porta rotore (Port rotator), Indirizzo UDP (Alamat UDP; bawaan 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, perangkat OTRSP): Dispositivo (Perangkat; bawaan tidak ada), Porta COM del dispositivo (Port COM perangkat), Velocità (Kecepatan; 9600), Cuffie (Headphone; bawaan hanya radio yang difokus), Banda al dispositivo (Band ke perangkat; mati) dan tombol **Prova manuale…** (Uji manual…). Rincian di bab 10, «SO2R: perangkat OTRSP».
+
+**Rotore** (Rotator): Tipo (Jenis), Modello Hamlib rotore (Model Hamlib rotator), Porta rotore (Port rotator), Indirizzo UDP (Alamat UDP; bawaan 127.0.0.1:12000), Corsa massima (Jangkauan maksimum; derajat, 360–450, bawaan 360: di atas 360 overlap, bab 10).
 
 ### Rete (Jaringan)
 
 | Bagian | Kotak |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (daftar atau alamat Anda), Indirizzo tuo n. 1 e n. 2 (Alamat Anda no. 1 dan no. 2), Connetti all'avvio (Sambungkan saat mulai) |
-| Altri programmi (Program lain) | Messaggi UDP come N1MM (Pesan UDP seperti N1MM) dan Destinazione (Tujuan); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Alamat multicast) |
+| Altri programmi (Program lain) | Messaggi UDP come N1MM (Pesan UDP seperti N1MM), Destinazione (Tujuan) dan RadioInfo subito oltre (Hz) (RadioInfo segera di atas (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Alamat multicast) |
 | Punteggio online (Skor online) | Questo contest (Kontes ini), Tutti i contest (Semua kontes), Ogni (minuti) (Setiap (menit)), contestonlinescore.com dengan Nominativo e Password COSB (Callsign dan Kata sandi COSB), contestscope.com, contest.run dengan Utente e Password (Pengguna dan Kata sandi), Altri server (Server lain) dengan Utente e Password, Ultimo invio (Pengiriman terakhir) dan Invia ora (Kirim sekarang) |
 | Backup (Cadangan) | Cartella di copia (Folder salinan) |
 | Club Log | Invia i QSO (Kirim QSO), Anche nei contest (Juga di kontes), E-mail, Password, Nominativo del log (Callsign log), Chiave API (Kunci API) |
 | QRZ.com | Cerca i nominativi (Cari callsign), Utente (Pengguna), Password, Invia i QSO al logbook (Kirim QSO ke logbook), Anche nei contest (Juga di kontes), Chiave API del logbook (Kunci API logbook) |
+| QLog | Invia i QSO a QLog (Kirim QSO ke QLog), Metodo (Metode: Database atau UDP), File qlog.db (Berkas qlog.db) dan Sfoglia (Telusuri), Copia di sicurezza (Salinan cadangan), Schemi più recenti (Skema yang lebih baru), Indirizzo UDP di QLog (Alamat UDP QLog), Prova (Uji) |
 | Multi-operatore (Multi-operator) | Collega più postazioni (Hubungkan beberapa stasiun kerja), Questa postazione (Stasiun kerja ini), Nome (Nama), Indirizzo della principale (Alamat stasiun utama), Porta TCP (Port TCP), Parola segreta (Kata rahasia), Regole di trasmissione (Aturan pemancaran), Trasmettitore (Pemancar) |
 
 Maknanya ada di bab 11, 12, dan 13.
@@ -1222,7 +1387,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 
 | Menu | Item |
 |---|---|
-| File | Kontes baru, Buka log, Buka folder log; **Esporta** (Ekspor: Cabrillo, ADIF, EDI, CSV, label QSL, ringkasan skor); **Importa** (Impor: log Cabrillo atau ADIF, definisi N1MM, makro N1MM); Kirim seluruh log ke Club Log; Siapkan log EDI untuk dikirim; Pemeriksaan peraturan; Keluar (Alt+E) |
+| File | Kontes baru, Buka log, Buka folder log; **Esporta** (Ekspor: Cabrillo, ADIF, EDI, CSV, label QSL, ringkasan skor); **Importa** (Impor: log Cabrillo atau ADIF, definisi N1MM, makro N1MM); Kirim seluruh log ke Club Log; Kirim seluruh log ke QLog; Siapkan log EDI untuk dikirim; Pemeriksaan peraturan; Keluar (Alt+E) |
 | Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
 | Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Jam aktivitas dan jeda (Ctrl+O); Perkembangan rate (Ctrl+R); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES ditambah Arancione, Verde, dan Rosso) |
 | Impostazioni (Pengaturan) | Stasiun; Data dan kategori kontes ini; Radio, keyer, dan audio; Jaringan; Makro dan pesan suara (dengan tombol untuk folder `voce`); **Banche dati** (Basis data: unduh cty.dat dan MASTER.SCP, buka folder `dati`, daftar IOTA: halaman unduhan dan folder, muat ulang basis data) |
@@ -1265,7 +1430,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Alt+Q | jendela QTC WAE: penerimaan, atau pengiriman seri dari luar Eropa |
 | Shift+Alt+Q | meminta «QTC?» di CW atau RTTY |
 | Ctrl+K, Alt+K | di CW keyboard CW; di RTTY kotak teks bebas |
-| Ctrl+Up / Ctrl+Down | spot sebelumnya / berikutnya yang bukan dupe (pindah ke S&P) |
+| Ctrl+Up / Ctrl+Down | spot sebelumnya / berikutnya yang bukan dupe dan tidak disembunyikan filter (pindah ke S&P; tidak saat memancar) |
 | PgUp / PgDn | kecepatan CW ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotator ke arah stasiun |
@@ -1364,11 +1529,14 @@ YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau ya
 | CAT dan rotator | Hamlib (LGPL-2.1) |
 | Rotator dan CALL3 | ide dan driver dari YA-ROT milik IC8TEM |
 | Icom lewat jaringan | porting dari wfview (GPL-3), yang berbasis kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Stasiun jarak jauh IP-TRX-CTRL | protokol, enkripsi, pemasangan, codec, dan scope Icom diambil dari IP-TRX-CTRL karya IC8TEM (AGPL-3.0, dipakai ulang oleh penulisnya di YA-CONTEST di bawah GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), dari libopus karya Xiph.Org dan lainnya |
 | Italab | dari PC Controller 1K milik IC8TEM |
 | Audio | miniaudio |
 | Peredam derau di SSB | RNNoise 0.1.1 oleh Jean-Marc Valin, Xiph.Org, dan Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Negara | cty.dat dari AD1C (country-files.com) |
 | Zona CQ dan ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Pengiriman ke QLog | format basis data dan pesan UDP diturunkan dari kode QLog karya OK1MLG (GPL-3) |
 | Antarmuka | Avalonia (MIT); font Inter dan Roboto Mono (SIL Open Font License) |
 | Ide untuk RTTY | MMTTY (AFC, ATC, waterfall), 2Tone dari G3YYD (raised cosine, mute satu nada, Repeat Match) |
 | Pesan suara | seperti WavPTT |

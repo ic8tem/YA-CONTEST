@@ -763,6 +763,7 @@ Allt er stillt í **Impostazioni › Radio, keyer e audio…** (Stillingar › S
 | Icom in rete LAN (Icom um LAN-net) | samskiptaregla RS-BA1, eins og í wfview: YA-CONTEST skráir sig inn um UDP og Hamlib talar CI-V um staðbundnu brúna |
 | Kenwood TS-890 / TS-990 in rete LAN (um LAN-net) | KNS: YA-CONTEST skráir sig inn og Hamlib talar CAT um staðbundnu brúna |
 | rigctld esterno (ytri rigctld) | þjónusta (daemon) Hamlib, á skráðu vistfangi (sjálfgefið 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (fjarþjónn) | stöð stöðvarinnar um IP-TRX-CTRL-þjón við hlið stöðvarinnar: CAT, PTT, CW og hljóð dulkóðað um netið (sjá «Fjarstöð með IP-TRX-CTRL») |
 
 Listi stöðva kemur úr hlaðna Hamlib-safninu (annars úr `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache efst, síðan önnur merki. Skrifaðu fyrstu stafina til að leita. Talan innan sviga er Hamlib-gerðin.
 
@@ -775,6 +776,58 @@ Ef stöðin svarar ekki reynir forritið sjálft aftur. Lesna tíðnin fer í r�
 Fyrir Icom og Kenwood um net slærð þú inn IP-vistfang, tengi (0 = staðlað: Icom 50001, Kenwood 60000), notanda og lykilorð stöðvarinnar. Með **Audio dalla rete** (Hljóð af neti) fara móttakan (CW, RTTY, fossrit) og sending AFSK, talskilaboða og TUNE um LAN, án hljóðkorts. Icom: hljóðstraumur stöðvarinnar (tengi 50003). Kenwood: VoIP KNS (UDP-tengi 60001; í valmynd stöðvarinnar þarf mótunargjafinn að vera stilltur á LAN).
 
 > ⚠ Varúð: Nethljóðið á eftir að prófa: sniðin eru tekin úr wfview og open890. Með Kenwood hafnar stöðin tengingunni ef annað forrit (ARCP-890) er tengt við stöðina.
+
+**Eins og í IP-TRX-CTRL.** Bein tenging við netstöðvar notar nokkrar lausnir úr IP-TRX-CTRL (eftir IC8TEM):
+- Icom: í beiðninni um straumana fer alltaf fullt auðkenni stöðvarinnar (16 bæti), eins og í IP-TRX-CTRL og MSHV-IC8TEM: þetta þarf IC-7300MK2;
+- Icom: aldrei er beðið um hljóð á 24 kHz (stöðvarnar samþykkja þá samsetningu en senda svo ekkert hljóð): notað er 16 eða 48 kHz;
+- Icom: **skjár stöðvarinnar** (scope, CI-V-skipun 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kemur á CI-V-straumnum um netið og verður panadapterinn: í **Impostazioni › Radio › Panadapter › Sorgente** (Stillingar › Stöð › Panadapter › Uppspretta) velurðu «Spettro della radio» (Róf stöðvarinnar). Línur skjásins berast ekki til Hamlib. Ef stöðin hættir að senda þær (breytingar á stillingum skjásins) kveikir forritið aftur á þeim eftir 5 sekúndur. IC-905 hefur enn ekki skjáinn um netið;
+- Kenwood TS-890S: hljóðið til stöðvarinnar byrjar dempað (0,09, mæling open890rc sem IP-TRX-CTRL tók upp), því stöðin nær fullum kvarða löngu á undan fullu PCM. Athugaðu ALC í fyrsta sinn.
+
+### Fjarstöð með IP-TRX-CTRL
+
+Með **IP-TRX-CTRL** (forrit eftir IC8TEM) er PC við hlið stöðvarinnar **þjónn**: hún stýrir stöðinni (Hamlib, Icom eða Kenwood um net, TCI) og sendir hljóð hennar. Með tengingunni **IP-TRX-CTRL (server remoto)** (fjarþjónn) tekur YA-CONTEST sæti myndræna biðlarans í IP-TRX-CTRL: talar beint samskiptareglu hans, svo **engin sýndarraðtengi þarf** né forrit á milli. Dagbókarforritið er á tölvu stjórnandans, stöðin heima eða í klúbbnum.
+
+**Hvað fer á milli.**
+- **CAT**: tíðni, hamur, split (VFO B). Tíðni fjarstöðvarinnar er venjuleg tíðni forritsins: band map, dagbók, cluster og RadioInfo UDP til tíðnisviðsafkóðara fylgja fjarstöðinni.
+- **PTT**: úr forritinu (fjölvar, talskilaboð, TUNE, handvirkt PTT); YA-CONTEST endurnýjar það á 250 ms fresti og þjónninn sleppir því sjálfur eftir 1 sekúndu án endurnýjunar (tenging rofnaði í sendingu). PTT-aðferð tölvunnar (DTR/RTS, VOX) skiptir ekki máli hér: PTT fer alltaf um þjóninn.
+- **CW**: fjölvar og innsleginn texti fara sem texti, á hraða YA-CONTEST. Þjónninn sendir hann með aðferðinni sem þar er valin (keyer stöðvarinnar um CAT eða lyklun á DTR/RTS): YA-CONTEST þarf ekki að vita það. Í neðstu stikunni (vísbending «Remoto…») og í stillingunum sést hvernig þjónninn vinnur, t.d. «PTT CAT · CW via CAT».
+- **Hljóð í heyrnartólum**: viðtakan kemur þjöppuð (Opus, 16 kbit/s, 8 kHz) og fer til CW- og RTTY-afkóðaranna, fossins og **heyrnartólanna tengdra tölvunni** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Stillingar › Stöð › IP-TRX-CTRL › Heyrnartól tölvunnar)). Með suðdeyfingu á (Ctrl+Shift+N) fer það um RNNoise í SSB, AM og FM.
+- **Hljóðnemi og skilaboð**: í SSB, AM og FM fer hljóðnemi tölvunnar til stöðvarinnar meðan PTT er á; talskilaboð (WAV), AFSK og TUNE fara um nethljóðið og hafa forgang fram yfir hljóðnemann.
+- **Panadapter** (breiðbandsstraumur, valfrjáls): róf stöðvarinnar, ef þjónninn veitir það (á þjóninum: Stillingar › Panadapter). Uppspretta panadaptersins: «Spettro della radio» (Róf stöðvarinnar).
+
+> ℹ Mikilvægt: Hljóð fjarstöðvarinnar heyrist aðeins í heyrnartólum eða hátölurum **tengdum tölvunni**. Stöðin er langt í burtu: heyrnartólatengi hennar og hátalari eru á stöðinni.
+
+**Ekkert QSY í sendingu.** Meðan sent er (PTT forritsins eða stöð í sendingu samkvæmt þjóninum) breytast tíðni, hamur og split ekki: forritið segir frá því með viðvörun. Þjónninn hafnar því líka (valkosturinn «engar tíðnibreytingar í sendingu» í IP-TRX-CTRL).
+
+**Undirbúa þjóninn (einu sinni).**
+1. Settu upp IP-TRX-CTRL á tölvu stöðvarinnar (útgáfa 0.3.6 eða nýrri; prófað með 0.5.4) og stilltu það sem **þjón** með stöð og hljóði.
+2. Í **Impostazioni › PORTE APERTE SUL ROUTER** (Stillingar › OPIN TENGI Á BEINI) velurðu tvö föst tengi, **Controllo** (Stýring, TCP) og **Audio** (Hljóð, TCP og UDP), og ýtir á **Usa queste porte** (Nota þessi tengi). Án fastra tengja velur þjónninn ný við hverja ræsingu og YA-CONTEST þekkti þau ekki.
+3. Utan heimilis: áframsendu tengin tvö á beini stöðvarinnar til tölvu þjónsins (eða notaðu VPN). Á staðarneti þarf ekkert.
+
+**Tengja YA-CONTEST.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Stillingar › Stöð, keyer og hljóð › Tenging): «IP-TRX-CTRL (server remoto)».
+2. Flipinn **IP-TRX-CTRL**: vistfang þjónsins (IP, nafn eða VPN-vistfang), stýritengi og hljóðtengi.
+3. **Abbinamento** (Pörun), aðeins einu sinni: opnaðu «Abbina un nuovo client» (Para nýjan biðlara) á þjóninum og skrifaðu **10 stafa töluna** í YA-CONTEST (gildir í 10 mínútur), svo **Abbina** (Para). Annars **föst 12 stafa kóði** þjónsins, ef hann er virkur (biðlarar paraðir þannig byrja venjulega í **aðeins hlustun**: þeir eru virkjaðir á þjóninum). Berðu saman fingrafarið sem birtist (t.d. «BA7E 5C3B AB82 5F24») við fingrafar þjónsins, svo **OK**.
+4. Veldu heyrnartól og hljóðnema tölvunnar og **Flusso a banda larga** (Breiðbandsstraumur).
+
+Sjálfvirk leit að þjóninum á MQTT-miðlurum, tengjahringurinn og UPnP úr myndræna biðlara IP-TRX-CTRL eru ekki í YA-CONTEST: vistfang og tengi eru slegin inn handvirkt.
+
+**Breiðbandsstraumur: Automatico / Sempre / Mai (Sjálfvirkt / Alltaf / Aldrei).** Skipanir og hljóð í heyrnartólum fara alltaf; panadapterinn (og aðeins betra hljóð til stöðvarinnar, Opus 24 í stað 16 kbit/s) aðeins ef línan þolir það.
+- **Automatico** (Sjálfvirkt, mælt með): á 2 sekúndna fresti mælir forritið töf (ping), flökt (jitter) og hljóðtap og hve stór hluti væntanlegs hljóðs berst. Ef í tveimur mælingum í röð tapið fer yfir 3 %, flöktið yfir 40 ms, töfin yfir 400 ms eða minna en 85 % hljóðsins berst, er breiðbandið **sett í bið**: eftir eru aðeins skipanir og hljóð í heyrnartólum. Það kemur aftur eftir 10 sekúndur af góðri línu (tap undir 1 %, flökt undir 20 ms, töf undir 250 ms); hver ný bið tvöfaldar biðtímann (upp í 2 mínútur), svo panadapterinn komi ekki og fari. Þetta eru sömu þröskuldar og í IP-TRX-CTRL 0.6.0.
+- **Sempre** (Alltaf): panadapterinn fer líka um slæma línu (getur tekið bandvídd frá hljóðinu).
+- **Mai** (Aldrei): aðeins skipanir og hljóð í heyrnartólum (hægar farsímalínur, greitt eftir notkun).
+
+Í **neðstu stikunni** birtist «Remoto: banda larga» (Fjar: breiðband) eða «Remoto: solo comandi e audio» (Fjar: aðeins skipanir og hljóð, auðkennt), með mælingunum í vísbendingunni; í panadapternum, þar til rófið berst, ástæðan («banda larga sospesa, collegamento instabile», breiðband í bið, óstöðug tenging).
+
+**Aðrir biðlarar.** IP-TRX-CTRL-þjónn leyfir einum stjórnanda að senda í einu. Ef einhver er þegar tengdur fær YA-CONTEST «þjónn upptekinn» og reynir sjálft aftur á 30 sekúndna fresti, eða fer í **aðeins hlustun** (hljóð og stöð, engin sending). Ef stjórnandinn á staðnum sendir á stöðina lokar þjónninn á fjarsendingu í nokkrar mínútur og segir frá því.
+
+**Öryggi.**
+- Öll umferð (skipanir, hljóð, róf) er dulkóðuð með **AES-256-GCM**; hver lota hefur nýja lykla (ECDH P-256-skipti auðkennd með pörunarlyklinum: sá sem stæli lyklinum gæti ekki afkóðað lotur sem voru teknar upp áður).
+- **Pörunarlykillinn** er í stillingum YA-CONTEST (impostazioni.json) eins og lykilorð stöðva og þjónusta: ekki láta aðra fá þá skrá. Til að afturkalla aðgang: á þjóninum «afturkalla aðgang» þess biðlara, í YA-CONTEST «Dimentica» (Gleyma).
+- Tölur og lyklar fara aldrei í annála: í `diagnosi/remoto.log` eru aðeins stöður og mælingar línunnar.
+- **Fasti kóðinn** þjónsins er þægilegur en ótryggari en tímabundna talan: gefðu hann aðeins traustu fólki. Þjónninn stöðvar pörun eftir of marga ranga kóða.
+- Tengi þjónsins sem eru opin á netinu taka aðeins við pöruðum biðlurum; með VPN þarf ekki að opna þau.
+- Þjónninn ræður alltaf CW og PTT: hámarks senditími, SWR-vörn (sending lokuð við hátt SWR, opnað á þjóninum), stjórnandi á staðnum hefur forgang.
 
 ### SDRplay í CW-móttöku og diversity
 
@@ -930,6 +983,62 @@ Tíðnisvið keppninnar **loka aldrei** fyrir magnarann: utan keppni er líka un
 
 > ⚠ Varúð: Forritið stjórnar aðeins sendingum sem fara í gegnum það. Fótrofa-PTT, VOX eða lykill tengdur stöðinni, og magnarar sem fylgja stöðinni sjálfir (CAT, BCD, Flex), sleppa undan stjórninni: forritið getur aðeins sett magnarann í STBY. Örugg lokun krefst vélbúnaðar (til dæmis INHIBIT-línunnar á KPA500 og KPA1500).
 
+#### ACOM 2000A: upphitun, háspenna og «svarar ekki»
+
+Við ræsingu hitna lampar 2000A í **2,5 mínútur** (ACOM-handbók, gr. 4.1; skemur ef kveikt er aftur innan mínútu frá því slökkt var). Á meðan er magnarinn í STBY og aðeins sent með stöðinni.
+
+- Í neðstu stikunni birtist **RISCALDAMENTO 2:13** (upphitun) með niðurtalningu. Niðurtalningin byrjar við skilaboð magnarans «kveikt», eða við kveikjupúlsinn sem forritið sendir.
+- **OPER er læst** þar til magnarinn staðfestir háspennuna: skilaboðin «HV ON», skipti í OPERATE, eða mæld háspenna yfir 1000 V. Ef niðurtalningin nær núlli án staðfestingar sýnir stikan **RISCALDAMENTO: attesa alta tensione** (upphitun: beðið eftir háspennu) og OPER er áfram læst. Smellur á OPER sýnir ástæðuna.
+- Ef forritið tengist 2000A sem er þegar í gangi berst háspennan á nokkrum sekúndum úr mælingunum (parið «pl» í raðmælingunum). Þar til hún berst sýnir stikan **HV non confermata** (HV ekki staðfest).
+- Eftir að slökkt er (skipun eða hnappur á fjarstýringu) birtist **RAFFREDDAMENTO** (kæling) með liðnum mínútum: vifturnar snúast þar til magnarinn slekkur á sér sjálfur.
+
+**Amplificatore non risponde: è acceso?** (Magnarinn svarar ekki: er kveikt á honum?) Ef magnarinn (ACOM S eða 2000A) sendir ekkert í 5 sekúndur birtist þessi viðvörun. Ef forritið getur kveikt á honum (DTR/RTS-línur, sjálfgefið báðar) hefur viðvörunin hnappinn **Accendi** (Kveikja): hann sendir púlsinn á DTR/RTS-línum tengisins (3 sekúndur fyrir 2000A, 1 fyrir S). Samskiptaregla 2000A hefur enga kveikjuskipun: það þarf kapal sem leiðir DTR/RTS að kveikjuinnganginum. Meðan magnarinn þegir kveikir líka **smellur á stöðu** magnarans á honum í stað þess að gera OPER/STBY. Eftir að slökkt er með skipun birtist viðvörunin ekki, en smellurinn til að kveikja virkar áfram.
+
+**Villuboð 2000A.** Magnarinn sendir villur sem númer (Exx) og færibreytu. Hvorki samskiptareglan né opinbera handbókin segja hvaða texti svarar til hvers númers, svo stikan sýnir «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Villa Exx (færibreyta yy): skilaboðin eru á skjá ACOM-fjarstýringarinnar). Raunverulegi textinn er á skjánum. Hér á eftir eru skilaboðin úr töflu 8-1 í handbók ACOM 2000A (júlí 2020), þýdd, með ráðlögðu úrræði. Viðvaranirnar V1–V4 (fjarlægðu örvun, of mikil örvun, notendagögn töpuð, rafhlöðuviðvörun) hafa þegar sitt eigið heiti.
+
+| Skilaboð á skjánum | Á íslensku | Hvað á að gera |
+|---|---|---|
+| ADC - OVERFLOW | A/D-breytir yfir kvarða | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | bilun í loftnetsstýrieiningu | athugaðu kapalinn milli INTERFACE-tengisins og loftnetseiningarinnar |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | loftnetsliði lokaður (eða opinn) þegar hann ætti ekki að vera það | CTR |
+| ARC FAULT | neistaflug (ljósbogi) | reyndu aftur; athugaðu kapal, rofa, loftnet og jarðtengingu (lausar snertur, einangrun) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | sjálfvirk vörn: örvun fjarlægð | örvunin var ekki fjarlægð innan 10 s frá «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | bilun í tíðnisviðsrofa | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | bilun eða of lág forspenna | SP5; CTR |
+| CAT CONNECTION FAULT | bilun í CAT-tengingu | athugaðu CAT-kapalinn og CAT-stillingar magnara og stöðvar |
+| COVER INTERLOCK OPEN | öryggisrofi loksins opinn | athugaðu lokið; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF á röngum tíma | afl spanað frá nálægum sendi? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | örvunartíðni utan sviðs | athugaðu tíðni stöðvarinnar; SP5 |
+| DRIVE POWER TOO HIGH | of mikil örvun | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | of mikill skjágrindar- / forskautsstraumur | RPA |
+| FREQUENCY VIOLATION | tíðni ekki leyfð | söluaðili þarf að opna fyrir það tíðnisvið (leyfi) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | útblástursloft fremri / aftari lampa of heitt | loftinntök (að aftan) og útblástur (ofan við lampana) laus; RPA |
+| G1: EXCESSIVE GRID CURRENT | of mikill stýrigrindarstraumur | RPA |
+| G2: CURRENT TOO HIGH | of mikill skjágrindarstraumur | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | bilun í skjágrindarrás | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | skjágrindarspenna of há / lág | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | glóðarstraumur / glóðarspenna utan marka | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | glóðarþræðir kveiktir áður en biðtími hófst | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | háspenna of há / lág | RETE |
+| HV TOO LOW AT POWER ON | of lág háspenna við ræsingu | athugaðu tengingu spennisins (ACOM-handbók, gr. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | skjágrindar- / stýrigrindar- / forskautsstraumur til staðar þegar hann ætti að vera núll | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | inngangsliði lokaður þegar hann ætti að vera opinn | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | bilun í LOAD- / TUNE-þétti | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | vistuð gögn töpuð: athugaðu rafhlöðuna | ACOM-handbók, gr. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | lítil hleðsla á rafhlöðu, gögn í hættu | ACOM-handbók, gr. 8.2 |
+| LOW AIRFLOW | ónógt loftflæði | loftinntök laus; RPA |
+| LOW GAIN | lítil mögnun | RPA; athugaðu kapalinn milli útgangs stöðvarinnar og inngangs magnarans |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | árekstur í örgjörva / bilun í QSK | SP5 (fyrir QSK líka CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | mótorspenna of há / lág | RETE (of lág: athugaðu líka spenninn) |
+| REFLECTED POWER TOO HIGH | of mikið endurkastað afl | athugaðu kapal, rofa, loftnet og jarðtengingu; stilltu loftnetið á lægsta SWR eða notaðu aðlögunarbúnað; reyndu annað loftnet; RF spanað frá nálægum sendi? |
+| REMOVE AND REDUCE DRIVE POWER | fjarlægðu og minnkaðu örvunina | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF á forskauti / á grind þegar það ætti að vera núll | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | skjáspenna til staðar áður en biðtími er liðinn | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | innri aflgjafi utan marka | RETE |
+
+Skammstafanir: **SP5** = slökktu á magnaranum í 5 mínútur og reyndu aftur; **RPA** = minnkaðu örvun stöðvarinnar og gerðu AUTO TUNE; **RETE** = athugaðu netspennuna og að hún passi við spennuvalið; **CTR** = athugaðu stýrikapalinn frá stöðinni að KEY-IN-inngangi.
+
+
 ### Snúningsmótorar
 
 | Gerð | Tenging |
@@ -943,6 +1052,32 @@ Tíðnisvið keppninnar **loka aldrei** fyrir magnarann: utan keppni er líka un
 **Sjálfvirkur snúningur** (valfrjálst, reitur í Impostazioni › Radio (Stillingar › Stöð), flipinn Rotore (Snúningsbúnaður)): þegar lokator stöðvarinnar í kallmerkjareitnum er þekktur (skrifaður, úr call history eða úr KST-spjallinu) snýst snúningsbúnaðurinn sjálfur að henni eftir 1,2 sekúndur án innsláttar; hann hreyfist ekki fyrir mun undir 3°.
 
 **Alt+L** snýr loftnetinu að stöðinni í kallmerkjareitnum (út frá stefnu landsins eða út frá lokatornum); **Alt+Shift+L** long path. Stefnan birtist í stöðu stöðvarinnar og á lokatorakortinu.
+
+**Snúningsmótorar með yfirskörun.** Sumir snúningsmótorar snúast lengra en heilan hring, upp í 450° (t.d. Yaesu G-450/G-800/G-1000 með GS-232, margir SPID). Í **Impostazioni › Radio, linguetta Rotore** (Stillingar › Stöð, flipinn Snúningsmótor) er **Corsa massima (gradi)** (Hámarkssnúningur (gráður)) frá 360 (sjálfgefið: engin yfirskörun) upp í 450. Yfir 360 fer forritið **stystu leið** frá núverandi stöðu: ef loftnetið er á 400° (þ.e. 40° í yfirskörun) og þú biður um 30° fer mótorinn á 390° í stað þess að fara 370° til baka; frá 350° í átt að 10° fer hann um norður og stoppar á 370°. Áfangastaður sem með +360° færi yfir hámarkið verður sá venjulegi. Ef mótorinn segir ekki stöðu sína gildir sú síðasta sem skipað var. Gildir fyrir gs232, spid, easycomm og hamlib (fyrir Hamlib athugaðu að gerðin taki við meira en 359°); PstRotator og YA-ROT sjá sjálf um yfirskörun, prosistel og dcu1 haldast milli 0 og 360°.
+
+### SO2R: OTRSP-tæki
+
+YA-CONTEST stýrir SO2R-rofum með samskiptareglunni **OTRSP** (Open Two Radio Switching Protocol frá K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI og svipuðum. Stillt í **Impostazioni › Radio, keyer e audio › SO2R** (Stillingar › Stöð, keyer og hljóð › SO2R).
+
+| Reitur | Sjálfgefið | Hvað hann gerir |
+|---|---|---|
+| Dispositivo (Tæki) | ekkert | OTRSP |
+| Porta COM del dispositivo (COM-tengi tækisins) | | raðtengi rofans (líka sýndartengi) |
+| Velocità (Hraði) | 9600 | 9600 8N1 samkvæmt samskiptareglunni |
+| Cuffie (Heyrnartól) | aðeins stöðin með fókus | mónó (RX1/RX2), steríó með stöð 1 vinstra megin (RX1S/RX2S), öfugt steríó (RX1R/RX2R) |
+| Banda al dispositivo (Tíðnisvið til tækisins) | slökkt | við hvert skipti á tíðnisviði sendir BAND1 og AUX1 með Yaesu BCD-kóðanum (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), fyrir aukaútganga sem eru notaðir sem tíðnisviðsafkóðari |
+
+Hvað forritið gerir:
+
+- Við ræsingu spyr það um nafn og fastbúnað (**?NAME**, **?FW**) og sýnir þau í stikunni; sum tæki svara ekki, og skipanirnar fara samt. Svo sendir það **TX1** og val heyrnartóla fyrir stöðina með fókus.
+- **Fyrir hverja sendingu** forritsins (CW, RTTY, tal, TUNE) færir það sendifókusinn á stöðina sem sendir (TX1/TX2) og bíður 20 ms eftir liðunum. **Aldrei í sendingu**: skipuninni er hafnað.
+- Heyrnartólin fylgja stöðinni með fókus, á valinn hátt. Ef tækið getur ekki steríó, eða öfugt steríó, notar það það sem það getur (regla samskiptareglunnar).
+- Ef tækið biður um að sending sé rofin (atburðurinn **$AB**, til dæmis af því að þú skiptir um stöð á spjaldi þess meðan PTT var á) rýfur forritið hana.
+- PTT og CW geta farið um RTS- (PTT) og DTR-línu (CW) sama tengis: veldu það tengi fyrir PTT (rts) og fyrir CW (dtr) í flipanum **Trasmissione** (Sending).
+
+**Prova manuale** (Handvirk prófun): hnappurinn **Prova manuale…** opnar spjald með TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, útganginum AUX1 og fyrirspurnunum «?» (ping), ?NAME, ?FW, ?TX og ?RX. Fyrir neðan er annáll þess sem fer um tengið. Notar tækið sem þegar er í gangi, eða opnar tengið sem er valið í glugganum.
+
+> ⚠ Varúð: Í dag stýrir YA-CONTEST **aðeins einni stöð**: fókusinn er alltaf á stöð 1, og stöð 2 er aðeins hægt að prófa úr handvirka spjaldinu. Fyrir fullt SO2R vantar seinni stöðina (CAT), seinni innsláttarlínuna, lyklana til að skipta um fókus og steríó (eins og Ctrl+Alt í DXLog) og víxlað CQ milli stöðvanna tveggja. Samskiptareglan var prófuð með hermdu tæki, ekki með alvöru rofa.
 
 ## 11. Cluster og spot
 
@@ -973,7 +1108,19 @@ Spjaldið **Bandmap e cluster** (Bandmap og cluster) sýnir spot á núverandi t
 - í IOTA-keppnum stendur lesna tilvísunin við hlið kallmerkisins; ef margfaldarinn hefur þegar verið unninn í sendingarhætti spotsins en vantar í hinum hættinum á sama tíðnisviði birtist **→SSB** (eða **→CW**), og þegar spotið kemur birtast stutt skilaboð neðst («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Þetta gildir um allar keppnir þar sem margfaldararnir telja eftir sendingarhætti;
 - spot á tíðnisviðum utan keppninnar eru ekki tekin með; spot í sendingarháttum utan keppninnar eru ekki sýnd (sendingarhátturinn er sá sem tilgreindur er í spotinu, annars er hann leiddur af tíðninni);
 - **smellur** á spot: QSY, kallmerki í reitinn og skipt yfir í S&P, eins og í N1MM;
-- **Ctrl+↑ / Ctrl+↓**: fyrra eða næsta spot á tíðnisviðinu, og hoppað yfir tvítekningar.
+- **Ctrl+↑ / Ctrl+↓**: fyrra eða næsta spot á tíðnisviðinu, og hoppað yfir tvítekningar og spot sem síurnar fela;
+- **í sendingu** (CW-, RTTY- eða talskilaboð, CW-lyklaborð, PTT lokað, eða stöðin segist vera í TX) gildir: smellur á spot og kvarðann, Ctrl+↑/↓, smellur á merkin og rófið í panadapternum og QSY sem VHF-einingin biður um **færa ekki stöðina**: aðeins viðvörunin «In trasmissione: QSY bloccato» (Í sendingu: QSY læst) birtist. Þannig breytir óviljandi smellur ekki tíðninni (og tíðnisviði magnarans eða tíðnisviðsafkóðarans) meðan RF fer út.
+
+**Síur.** Hnappurinn **Filtri** (Síur) í titli band map opnar valmynd; valið helst milli ræsinga og gildir líka fyrir merkin í panadapternum (og panadapter VHF-einingarinnar) og fyrir Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Fela tvítekningar);
+- **Nascondi i già collegati (banda e modo)** (Fela þegar tengdar (tíðnisvið og hamur)): líka stöðvar sem reglurnar leyfðu að tengja aftur;
+- **Solo moltiplicatori** (Aðeins margfaldarar);
+- **Punti minimi** (Lágmarksstig): aðeins spot sem væru minnst svo mörgum stigum virði (stöðvar sem ekki má tengja hverfa);
+- **uppsprettur**: spot frá cluster, RBN og skimmer frá cluster, skimmer þessarar tölvu, ON4KST-spjall (aðeins panadapter);
+- **Mostra tutto** (Sýna allt) fjarlægir síurnar.
+
+Þegar sía er á er hnappurinn feitletraður og segir hve mörg spot hann felur, t.d. «Filtri (12)». Gráar stöðvar sem ekki má tengja sjást þar til sía fjarlægir þær. Falin spot **teljast samt** sem uppteknar tíðnir í lausu bilunum fyrir CQ: falin tvítekning lætur ekki laust bil birtast þar sem einhver er í loftinu.
 
 Án cluster segir spjaldið «Cluster non collegato: Impostazioni › Rete.» (Cluster ekki tengt: Stillingar › Net.).
 
@@ -1013,13 +1160,17 @@ Fyrir hverja sendingu (fjölvi, tal, TUNE, CW-lyklaborð) biður vinnustöðin u
 
 > ⚠ Varúð: Reglur ARRL DX, WAE, All Asian og WW Digi eru merktar í kóðanum sem reglur sem þarf að staðfesta gagnvart gildandi reglum.
 
-## 13. Net: Club Log, QRZ, stig á netinu, WSJT-X
+## 13. Net: Club Log, QRZ, QLog, stig á netinu, WSJT-X
 
 Allt í **Impostazioni › Rete…** (Stillingar › Net…); með OK fara tengingarnar aftur af stað.
 
 ### Önnur forrit (UDP)
 
-**Messaggi UDP come N1MM** (UDP-skilaboð eins og N1MM) (til 127.0.0.1:12060): RadioInfo á hverri sekúndu og spot, fyrir forrit eins og HamContestMap, snúninga og tölfræði. QSO fara út um sendileiðirnar.
+**Messaggi UDP come N1MM** (UDP-skilaboð eins og N1MM) (til 127.0.0.1:12060): RadioInfo og spot, fyrir forrit eins og HamContestMap, snúninga, tölfræði og **tíðnisviðsafkóðara á netinu**. QSO fara út um sendileiðirnar. Mörgum áfangastöðum er skipt með bili, t.d. `127.0.0.1:12060 192.168.1.255:12060` (sá seinni er útsending heimanetsins).
+
+**RadioInfo** fer **strax** við hverja breytingu á tíðnisviði, ham, sendingu (upphaf og lok TX), split eða TX-tíðni, Run/S&P, og þegar tíðnin færist meira en þröskuldurinn **RadioInfo subito oltre (Hz)** (RadioInfo strax yfir (Hz); sjálfgefið 1000 Hz; litlar færslur leggjast saman). Þéttar breytingar, eins og hratt snúinn VFO, eru teknar saman: í mesta lagi 5 pakkar á sekúndu, og síðasta staðan fer alltaf. Án breytinga fer hann samt á 10 sekúndna fresti, eins og í N1MM. Pakkinn hefur reitina úr skjölun N1MM: `Freq` og `TXFreq` í **tugum Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` og `FocusRadioNr` (nú 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (stjórnandinn á vakt), `FunctionKeyCaption` (síðasti F-lykill notaður), `RadioName` og `IsConnected` (stöðin tengd um CAT).
+
+**Tíðnisviðsafkóðarar á netinu.** Tíðnisviðsafkóðarar sem lesa RadioInfo frá N1MM, eins og **StationLink 8** og **GhostBD** frá HRS (Ham Radio Server), skipta um loftnet og síur eftir `Freq` og `RadioNr`: bættu vistfangi afkóðarans (eða útsendingu netsins) við áfangastaðinn, með tenginu sem hann hlustar á, venjulega 12060. Í StationLink er kvarðinn «Hz per unit = 10». Með tafarlausri sendingu skiptir afkóðarinn rétt eftir skiptin á tíðnisviði, ekki allt að 10 sekúndum síðar.
 
 **Vie d'invio dei QSO** (Sendileiðir QSO): hvert skráð QSO fer út á öllum leiðum sem kveikt er á, eins mörgum og óskað er, hver með sitt snið, vistfang og gátt (fleiri viðtakendur með «;»):
 
@@ -1085,6 +1236,17 @@ Með **Invia i QSO a Club Log** (Senda QSO til Club Log) fer hvert nýskráð QS
 **Cerca i nominativi su QRZ** (Fletta upp kallmerkjum á QRZ): eftir stutt hlé í skrifum birtast nafn, borg, lokator, QSL-umsjónarmaður og LoTW undir reitnum. Full gögn með XML-áskrift QRZ; án hennar aðeins hluti. **Invia i QSO al logbook QRZ** (Senda QSO í QRZ-dagbókina; DXpedition, eða einnig í keppnum) með **Chiave API del logbook** (API-lykli dagbókarinnar), sem afritaður er úr stillingum dagbókarinnar á qrz.com.
 
 > ℹ Athugasemd: Í keppnum sem banna kallmerkjagagnagrunna (WRTC) notar check partial aðeins þegar unnin kallmerki, og slökkt er á N+1 og QRZ.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) er stöðvardagbók OK1MLG. Með **Invia i QSO a QLog** (Senda QSO til QLog; Impostazioni › Rete › QLog) fer hvert skráð QSO líka í dagbók QLog, í öllum keppnum (tvítekningar ekki). **File › Invia tutto il log a QLog** (Skrá › Senda alla dagbókina til QLog) sendir alla dagbókina og sleppir QSO sem QLog hefur þegar (sama kallmerki, tíðnisvið, hamur og mínúta): það má endurtaka án þess að búa til tvítekningar. Það eru tvær **Metodi** (Aðferðir):
+
+- **Database (qlog.db)** (Gagnagrunnur): YA-CONTEST skrifar beint í skrá QLog. **File qlog.db** (Skráin qlog.db) tóm = sjálfgefna skráin: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Fletta…) fyrir aðra skrá. Áður en skrifað er athugar YA-CONTEST skemaútgáfu dagbókarinnar (prófað upp í 45) og dálkana sem þarf: ef það þekkir þá ekki skrifar það ekki og segir frá því. Með **Copia di sicurezza** (Öryggisafrit) á er qlog.db afrituð við hlið frumritsins fyrir fyrstu skrift hverrar lotu (`qlog.db.yacontest-data-ora.bak`, síðustu 5 eru geymd). **Prova** (Prófa) opnar skrána aðeins til lestrar og sýnir skema hennar.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST sendir hvert QSO eins og WSJT-X gerir á **Indirizzo UDP di QLog** (UDP-vistfang QLog; sjálfgefið 127.0.0.1:2237; í QLog: Stillingar › WSJT-X). Það er öruggasta aðferðin meðan QLog er opið: QLog skráir QSO-ið sjálft, með eigin stöðvarsniði. Ef YA-CONTEST tekur líka við frá WSJT-X á 2237 skaltu breyta öðru tenginu.
+
+Hvað fer á milli: kallmerki, dagsetning og tími, tíðni, tíðnisvið, hamur og undirhamur, merkjaskýrslur, send og móttekin skipti (STX/SRX og STX_STRING/SRX_STRING), reitur og fjarlægð ef til staðar, CONTEST_ID (Cabrillo-heiti keppninnar), stjórnandi, kallmerki og reitur stöðvarinnar, DXCC-land, heimsálfa, CQ- og ITU-svæði (úr cty.dat), afl, athugasemd. ADIF-reitir án dálks í QLog (eins og full skipti YA-CONTEST) fara í reitinn «fields» í QLog og koma aftur fram í ADIF-útflutningi þess.
+
+> ⚠ Varúð: Með aðferðinni Database og QLog opið eru QSO strax í skránni, en dagbókartafla QLog uppfærist ekki sjálf: QLog les töfluna aftur þegar þú breytir síu eða leitar, þegar þú skráir QSO í QLog eða við endurræsingu. YA-CONTEST skrifar aðeins nýjar raðir og snertir aldrei raðir QLog: **leiðréttingar og eyðingar gerðar í YA-CONTEST berast ekki til QLog** (með hvorugri aðferðinni); þær þarf að endurtaka í QLog.
 
 ## 14. Útflutningur og innsending dagbókarinnar
 
@@ -1198,18 +1360,21 @@ Með OK er keppnin opnuð aftur og stigin endurreiknuð.
 
 **Amplificatore** (Magnari): Modello (Gerð), Porta COM dell'ampli (COM-tengi magnarans), Velocità (Hraði; 0 = staðlað fyrir gerðina), Indirizzo IP (IP-vistfang; magnari á neti; tómt = COM-tengi), Porta di rete (Nettengi; 0 = staðlað), Banda automatica (Sjálfvirkt tíðnisvið, sjálfgefið kveikt).
 
-**Rotore** (Snúningsmótor): Tipo (Gerð), Modello Hamlib rotore (Hamlib-gerð snúningsmótors), Porta rotore (Tengi snúningsmótors), Indirizzo UDP (UDP-vistfang, sjálfgefið 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, OTRSP-tæki): Dispositivo (Tæki; sjálfgefið ekkert), Porta COM del dispositivo (COM-tengi tækisins), Velocità (Hraði; 9600), Cuffie (Heyrnartól; sjálfgefið aðeins stöðin með fókus), Banda al dispositivo (Tíðnisvið til tækisins; slökkt) og hnappurinn **Prova manuale…** (Handvirk prófun…). Nánar í kafla 10, «SO2R: OTRSP-tæki».
+
+**Rotore** (Snúningsmótor): Tipo (Gerð), Modello Hamlib rotore (Hamlib-gerð snúningsmótors), Porta rotore (Tengi snúningsmótors), Indirizzo UDP (UDP-vistfang, sjálfgefið 127.0.0.1:12000), Corsa massima (Hámarkssnúningur; gráður, 360–450, sjálfgefið 360: yfir 360 yfirskörun, kafli 10).
 
 ### Rete (Net)
 
 | Hluti | Reitir |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (listi eða eigið vistfang), Indirizzo tuo n. 1 e n. 2 (Eigið vistfang nr. 1 og nr. 2), Connetti all'avvio (Tengjast við ræsingu) |
-| Altri programmi (Önnur forrit) | Messaggi UDP come N1MM (UDP-skilaboð eins og í N1MM) e Destinazione (Áfangastaður); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-tengi), Indirizzo multicast (Multicast-vistfang) |
+| Altri programmi (Önnur forrit) | Messaggi UDP come N1MM (UDP-skilaboð eins og í N1MM), Destinazione (Áfangastaður) e RadioInfo subito oltre (Hz) (RadioInfo strax yfir (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-tengi), Indirizzo multicast (Multicast-vistfang) |
 | Punteggio online (Stig á netinu) | Questo contest (Þessi keppni), Tutti i contest (Allar keppnir), Ogni (minuti) (Á (mínútna) fresti), contestonlinescore.com með Nominativo e Password COSB (COSB-kallmerki og -lykilorð), contestscope.com, contest.run með Utente e Password (Notandi og Lykilorð), Altri server (Aðrir þjónar) með Utente e Password, Ultimo invio (Síðasta sending) og Invia ora (Senda núna) |
 | Backup (Öryggisafrit) | Cartella di copia (Afritunarmappa) |
 | Club Log | Invia i QSO (Senda QSO), Anche nei contest (Einnig í keppnum), E-mail (Netfang), Password (Lykilorð), Nominativo del log (Kallmerki dagbókar), Chiave API (API-lykill) |
 | QRZ.com | Cerca i nominativi (Fletta upp kallmerkjum), Utente (Notandi), Password (Lykilorð), Invia i QSO al logbook (Senda QSO í dagbókina), Anche nei contest, Chiave API del logbook (API-lykill dagbókar) |
+| QLog | Invia i QSO a QLog (Senda QSO til QLog), Metodo (Aðferð: Database eða UDP), File qlog.db (Skráin qlog.db) og Sfoglia (Fletta), Copia di sicurezza (Öryggisafrit), Schemi più recenti (Nýrri skemu), Indirizzo UDP di QLog (UDP-vistfang QLog), Prova (Prófa) |
 | Multi-operatore (Margir stjórnendur) | Collega più postazioni (Tengja saman vinnustöðvar), Questa postazione (Þessi vinnustöð), Nome (Heiti), Indirizzo della principale (Vistfang aðalstöðvar), Porta TCP (TCP-tengi), Parola segreta (Leyniorð), Regole di trasmissione (Sendireglur), Trasmettitore (Sendir) |
 
 Merkingin er útskýrð í köflum 11, 12 og 13.
@@ -1222,7 +1387,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 
 | Valmynd | Atriði |
 |---|---|
-| File (Skrá) | Ný keppni, Opna dagbók, Opna dagbókarmöppu; **Esporta** (Flytja út: Cabrillo, ADIF, EDI, CSV, QSL-merkimiðar, stigayfirlit); **Importa** (Flytja inn: Cabrillo- eða ADIF-dagbók, N1MM-skilgreining, N1MM-fjölvar); Senda alla dagbókina til Club Log; Undirbúa EDI-dagbækur fyrir sendingu; Athugun reglna; Hætta (Alt+E) |
+| File (Skrá) | Ný keppni, Opna dagbók, Opna dagbókarmöppu; **Esporta** (Flytja út: Cabrillo, ADIF, EDI, CSV, QSL-merkimiðar, stigayfirlit); **Importa** (Flytja inn: Cabrillo- eða ADIF-dagbók, N1MM-skilgreining, N1MM-fjölvar); Senda alla dagbókina til Club Log; Senda alla dagbókina til QLog; Undirbúa EDI-dagbækur fyrir sendingu; Athugun reglna; Hætta (Alt+E) |
 | Modifica (Breyta) | Afturkalla síðustu breytingu á dagbókinni (Ctrl+Shift+Z); Breyta völdu eða síðasta QSO (Ctrl+Shift+S); Eyða völdu QSO (Del); Athugasemd við QSO í gangi (Alt+N) |
 | Visualizza (Skoða) | Margfaldarar eftir tíðnisviði og sendingarhætti (Ctrl+M); Virkir tímar og hlé (Ctrl+O); Þróun hraðans (Ctrl+R); Stig (Alt+S); Sýna/fela band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort í VHF-keppnum já/nei; Línur dagbókar (allar, síðustu 5, 10, 15, 20); Uppröðun spjalda; Letur og stærð; **Tema** (Þema: sex þemu NBMODES auk Arancione, Verde og Rosso) |
 | Impostazioni (Stillingar) | Stöð; Gögn og flokkur þessarar keppni; Stöð, keyer og hljóð; Net; Fjölvar og talskilaboð (með hnappi fyrir möppuna `voce`); **Banche dati** (Gagnagrunnar: sækja cty.dat og MASTER.SCP, opna möppuna `dati`, IOTA-listi: niðurhalssíða og mappa, hlaða gagnagrunnum aftur) |
@@ -1265,7 +1430,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Alt+Q | QTC-gluggi WAE: móttaka, eða sending raðar utan Evrópu |
 | Shift+Alt+Q | biður um «QTC?» í CW eða RTTY |
 | Ctrl+K, Alt+K | í CW CW-lyklaborðið; í RTTY spjaldið fyrir frjálsan texta |
-| Ctrl+↑ / Ctrl+↓ | fyrra / næsta spot sem er ekki tvítekið (skiptir yfir í S&P) |
+| Ctrl+↑ / Ctrl+↓ | fyrra / næsta spot sem er hvorki tvítekið né falið af síum (skiptir yfir í S&P; ekki í sendingu) |
 | PgUp / PgDn | CW-hraði ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | loftnetinu snúið að stöðinni |
@@ -1364,11 +1529,14 @@ YA-CONTEST er frjáls hugbúnaður: GNU General Public License v3.0 eða síðar
 | CAT og snúningsmótorar | Hamlib (LGPL-2.1) |
 | Snúningsmótorar og CALL3 | hugmyndir og reklar úr YA-ROT eftir IC8TEM |
 | Icom um net | flutt úr wfview (GPL-3), sem sjálft byggir á kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Fjarstöð IP-TRX-CTRL | samskiptaregla, dulkóðun, pörun, kóðari og Icom-skjár teknir úr IP-TRX-CTRL eftir IC8TEM (AGPL-3.0, endurnýtt af höfundi í YA-CONTEST undir GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), byggt á libopus frá Xiph.Org og fleirum |
 | Italab | úr PC Controller 1K eftir IC8TEM |
 | Hljóð | miniaudio |
 | Suðdeyfing í SSB | RNNoise 0.1.1 eftir Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, skráin `RNNOISE-BSD.txt`) |
 | Lönd | cty.dat eftir AD1C (country-files.com) |
 | CQ- og ITU-svæði | HB9HIL/hamradio-zones-geojson (MIT) |
+| Sending til QLog | snið gagnagrunnsins og UDP-skilaboðanna fengið úr kóða QLog eftir OK1MLG (GPL-3) |
 | Viðmót | Avalonia (MIT); leturgerðirnar Inter og Roboto Mono (SIL Open Font License) |
 | Hugmyndir fyrir RTTY | MMTTY (AFC, ATC, fossrit), 2Tone eftir G3YYD (raised cosine, þöggun eins tóns, Repeat Match) |
 | Talskilaboð | eins og í WavPTT |

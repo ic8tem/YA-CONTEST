@@ -763,6 +763,7 @@ Viss tiek iestatīts **Impostazioni › Radio, keyer e audio…** (Iestatījumi 
 | Icom in rete LAN (Icom LAN tīklā) | RS-BA1 protokols, kā wfview: YA-CONTEST piesakās caur UDP, un Hamlib runā CI-V caur lokālo tiltu |
 | Kenwood TS-890 / TS-990 in rete LAN (LAN tīklā) | KNS: YA-CONTEST piesakās, un Hamlib runā CAT caur lokālo tiltu |
 | rigctld esterno (ārējs rigctld) | Hamlib dēmons norādītajā adresē (noklusējums 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (attālais serveris) | stacijas raiduztvērējs caur IP-TRX-CTRL serveri blakus raiduztvērējam: CAT, PTT, CW un audio tīklā šifrēti (skat. «Attālā stacija ar IP-TRX-CTRL») |
 
 Raiduztvērēju saraksts nāk no ielādētās Hamlib bibliotēkas (citādi no `data/hamlib_rigs.csv`): vispirms Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, pēc tam citi ražotāji. Meklēšanai ierakstiet pirmos burtus. Skaitlis iekavās ir Hamlib modelis.
 
@@ -775,6 +776,58 @@ Ja raiduztvērējs neatbild, programma pati mēģina vēlreiz. Nolasītā frekve
 Tīkla Icom un Kenwood raiduztvērējiem ierakstiet IP adresi, portu (0 = standarta: Icom 50001, Kenwood 60000), raiduztvērēja lietotāju un paroli. Ar **Audio dalla rete** (Audio no tīkla) uztveršana (CW, RTTY, ūdenskritums) un AFSK, balss ziņojumu un TUNE raidīšana notiek caur LAN, bez skaņas kartes. Icom: raiduztvērēja audio straume (ports 50003). Kenwood: KNS VoIP (UDP ports 60001; raiduztvērēja izvēlnē modulācijas avots jāiestata uz LAN).
 
 > ⚠ Uzmanību: Audio tīklā vēl jāizmēģina: formāti ņemti no wfview un open890. Ar Kenwood, ja raiduztvērējam pieslēgta cita programma (ARCP-890), raiduztvērējs savienojumu noraida.
+
+**Kā IP-TRX-CTRL.** Tiešais savienojums ar tīkla raiduztvērējiem izmanto dažus IP-TRX-CTRL (IC8TEM) risinājumus:
+- Icom: plūsmu pieprasījumā vienmēr tiek sūtīts pilns raiduztvērēja identifikators (16 baiti), kā IP-TRX-CTRL un MSHV-IC8TEM: tas vajadzīgs IC-7300MK2;
+- Icom: audio nekad netiek pieprasīts ar 24 kHz (raiduztvērēji šo kombināciju pieņem, bet pēc tam audio nesūta): izmanto 16 vai 48 kHz;
+- Icom: **raiduztvērēja spektroskops** (CI-V komanda 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) pienāk tīkla CI-V plūsmā un kļūst par panadapteri: **Impostazioni › Radio › Panadapter › Sorgente** (Iestatījumi › Raiduztvērējs › Panadapteris › Avots) izvēlieties «Spettro della radio» (Raiduztvērēja spektrs). Spektroskopa rindas nenonāk līdz Hamlib. Ja raiduztvērējs pārstāj tās sūtīt (mainot spektroskopa iestatījumus), programma pēc 5 sekundēm tās atkal ieslēdz. IC-905 pagaidām nav spektroskopa tīklā;
+- Kenwood TS-890S: audio uz raiduztvērēju sākas vājināts (0,09, open890rc mērījums, ko pārņēma IP-TRX-CTRL), jo raiduztvērējs sasniedz skalas galu krietni pirms pilna PCM. Pirmajā reizē pārbaudiet ALC.
+
+### Attālā stacija ar IP-TRX-CTRL
+
+Ar **IP-TRX-CTRL** (IC8TEM programma) dators blakus raiduztvērējam darbojas kā **serveris**: vada raiduztvērēju (Hamlib, Icom vai Kenwood tīklā, TCI) un sūta tā audio. Ar savienojumu **IP-TRX-CTRL (server remoto)** (attālais serveris) YA-CONTEST ieņem IP-TRX-CTRL grafiskā klienta vietu: tieši runā tā protokolā, tāpēc **nav vajadzīgi virtuāli seriālie porti** ne starpprogrammas. Žurnāls ir operatora datorā, raiduztvērējs mājās vai klubā.
+
+**Kas tiek pārraidīts.**
+- **CAT**: frekvence, režīms, split (VFO B). Attālā raiduztvērēja frekvence ir parastā programmas frekvence: band map, žurnāls, klasteris un RadioInfo UDP diapazonu dekoderiem seko attālajam raiduztvērējam.
+- **PTT**: no programmas (makro, balss ziņojumi, TUNE, manuāls PTT); YA-CONTEST to atjauno ik pēc 250 ms, un serveris to pats atlaiž pēc 1 sekundes bez atjaunošanas (savienojums pārtrūcis raidīšanas laikā). Datora PTT metode (DTR/RTS, VOX) šeit nav nozīmīga: PTT vienmēr iet caur serveri.
+- **CW**: makro un ierakstītais teksts tiek sūtīti kā teksts, ar YA-CONTEST ātrumu. Serveris to raida ar tur izvēlēto metodi (raiduztvērēja keyer caur CAT vai manipulācija ar DTR/RTS): YA-CONTEST tas nav jāzina. Apakšējā joslā («Remoto…» padomā) un iestatījumos redzams, kā strādā serveris, piemēram, «PTT CAT · CW via CAT».
+- **Audio austiņās**: uztveršana pienāk saspiesta (Opus, 16 kbit/s, 8 kHz) un nonāk CW un RTTY dekoderos, ūdenskritumā un **datoram pieslēgtajās austiņās** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Iestatījumi › Raiduztvērējs › IP-TRX-CTRL › Datora austiņas)). Ar ieslēgtu trokšņu slāpēšanu (Ctrl+Shift+N) SSB, AM un FM režīmā tas iet caur RNNoise.
+- **Mikrofons un ziņojumi**: SSB, AM un FM režīmā PTT laikā datora mikrofons iet uz raiduztvērēju; balss ziņojumi (WAV), AFSK un TUNE iet pa tīkla audio, un tiem ir priekšroka pār mikrofonu.
+- **Panadapteris** (platjoslas plūsma, neobligāta): raiduztvērēja spektrs, ja serveris to nodrošina (serverī: Iestatījumi › Panadapteris). Panadaptera avots: «Spettro della radio» (Raiduztvērēja spektrs).
+
+> ℹ Svarīgi: Attālā raiduztvērēja audio dzirdams tikai austiņās vai skaļruņos, **kas pieslēgti datoram**. Raiduztvērējs ir tālu: tā austiņu ligzda un skaļrunis ir stacijā.
+
+**Nekāda QSY raidīšanas laikā.** Raidīšanas laikā (programmas PTT vai raiduztvērējs raida pēc servera ziņām) frekvence, režīms un split nemainās: programma par to brīdina. Arī serveris to atsaka (IP-TRX-CTRL opcija «nekādas frekvences maiņas raidīšanas laikā»).
+
+**Servera sagatavošana (vienreiz).**
+1. Raiduztvērēja datorā instalējiet IP-TRX-CTRL (versija 0.3.6 vai jaunāka; pārbaudīta 0.5.4) un iestatiet to kā **serveri** ar raiduztvērēju un audio.
+2. **Impostazioni › PORTE APERTE SUL ROUTER** (Iestatījumi › MARŠRUTĒTĀJĀ ATVĒRTIE PORTI) izvēlieties divus fiksētus portus, **Controllo** (Vadība, TCP) un **Audio** (TCP un UDP), un nospiediet **Usa queste porte** (Lietot šos portus). Bez fiksētiem portiem serveris katrā startā izvēlas jaunus, un YA-CONTEST tos nezinātu.
+3. No ārpuses: stacijas maršrutētājā pārsūtiet abus portus uz servera datoru (vai izmantojiet VPN). Lokālajā tīklā nekas nav vajadzīgs.
+
+**YA-CONTEST pieslēgšana.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Iestatījumi › Raiduztvērējs, manipulators un audio › Savienojums): «IP-TRX-CTRL (server remoto)».
+2. Cilne **IP-TRX-CTRL**: servera adrese (IP, nosaukums vai VPN adrese), vadības ports un audio ports.
+3. **Abbinamento** (Sapārošana), tikai vienreiz: serverī atveriet «Abbina un nuovo client» (Sapārot jaunu klientu) un ierakstiet YA-CONTEST **10 ciparu skaitli** (derīgs 10 minūtes), tad **Abbina** (Sapārot). Alternatīvi servera **fiksēto 12 ciparu kodu**, ja tas ir ieslēgts (šādi sapārotie klienti parasti sāk **tikai klausīšanās** režīmā: tos iespējo serverī). Salīdziniet parādīto pirkstu nospiedumu (piem., «BA7E 5C3B AB82 5F24») ar servera nospiedumu, tad **OK**.
+4. Izvēlieties datora austiņas un mikrofonu un **Flusso a banda larga** (Platjoslas plūsma).
+
+Automātiskās servera meklēšanas MQTT brokeros, portu cikla un UPnP no IP-TRX-CTRL grafiskā klienta YA-CONTEST nav: adresi un portus ieraksta ar roku.
+
+**Platjoslas plūsma: Automatico / Sempre / Mai (Automātiski / Vienmēr / Nekad).** Komandas un audio austiņās iet vienmēr; panadapteris (un nedaudz labāks audio uz raiduztvērēju, Opus 24 nevis 16 kbit/s) tikai tad, ja līnija iztur.
+- **Automatico** (Automātiski, ieteicams): ik pēc 2 sekundēm programma mēra aizturi (ping), trīci (jitter) un audio zudumus, kā arī cik liela daļa gaidītā audio pienāk. Ja divos mērījumos pēc kārtas zudumi pārsniedz 3 %, trīce 40 ms, aizture 400 ms vai pienāk mazāk nekā 85 % audio, platjosla tiek **apturēta**: paliek tikai komandas un audio austiņās. Tā atgriežas pēc 10 sekundēm labas līnijas (zudumi zem 1 %, trīce zem 20 ms, aizture zem 250 ms); katra jauna apturēšana divkāršo gaidīšanu (līdz 2 minūtēm), lai panadapteris nemirgotu. Tās ir tās pašas robežas kā IP-TRX-CTRL 0.6.0.
+- **Sempre** (Vienmēr): panadapteris iet arī pa sliktu līniju (var atņemt joslu audio).
+- **Mai** (Nekad): tikai komandas un audio austiņās (lēnas mobilās līnijas, maksa par patēriņu).
+
+**Apakšējā joslā** parādās «Remoto: banda larga» (Attāli: platjosla) vai «Remoto: solo comandi e audio» (Attāli: tikai komandas un audio, izcelts), ar mērījumiem padomā; panadapterī, kamēr spektrs nav pienācis, iemesls («banda larga sospesa, collegamento instabile», platjosla apturēta, nestabils savienojums).
+
+**Citi klienti.** IP-TRX-CTRL serveris ļauj raidīt vienam operatoram vienlaikus. Ja kāds jau ir pieslēdzies, YA-CONTEST saņem «serveris aizņemts» un pats mēģina vēlreiz ik pēc 30 sekundēm vai pāriet **tikai klausīšanās** režīmā (audio un raiduztvērējs, bez raidīšanas). Ja pie raiduztvērēja raida vietējais operators, serveris uz dažām minūtēm bloķē attālo raidīšanu un par to paziņo.
+
+**Drošība.**
+- Visa datplūsma (komandas, audio, spektrs) ir šifrēta ar **AES-256-GCM**; katrai sesijai ir jaunas atslēgas (ECDH P-256 apmaiņa, autentificēta ar sapārošanas atslēgu: kas nozagtu atslēgu, nevarētu atšifrēt agrāk ierakstītas sesijas).
+- **Sapārošanas atslēga** glabājas YA-CONTEST iestatījumos (impostazioni.json) tāpat kā raiduztvērēju un pakalpojumu paroles: nedodiet šo failu citiem. Piekļuves atsaukšana: serverī tam klientam «atsaukt piekļuvi», YA-CONTEST «Dimentica» (Aizmirst).
+- Skaitļi un atslēgas nekad nenonāk žurnālfailos: `diagnosi/remoto.log` ir tikai līnijas stāvokļi un mērījumi.
+- Servera **fiksētais kods** ir ērts, bet mazāk drošs nekā pagaidu skaitlis: dodiet to tikai uzticamiem cilvēkiem. Pēc pārāk daudziem nepareiziem kodiem serveris aptur sapārošanu.
+- Internetā atvērtie servera porti pieņem tikai sapārotus klientus; ar VPN tie nav jāatver.
+- Par CW un PTT vienmēr lemj serveris: maksimālais raidīšanas laiks, SWR aizsardzība (raidīšana bloķēta pie augsta SWR, atbloķē serverī), vietējā operatora priekšroka.
 
 ### SDRplay CW uztveršanā un diversity
 
@@ -930,6 +983,62 @@ Sacensību diapazoni pastiprinātāju **nekad nebloķē**: ārpus sacensībām s
 
 > ⚠ Uzmanību: Programma kontrolē tikai tos raidījumus, kas iet caur to. Kājas slēdža PTT, VOX vai pie raiduztvērēja pieslēgta atslēga, kā arī pastiprinātāji, kas paši seko raiduztvērējam (CAT, BCD, Flex), izvairās no kontroles: programma var tikai pārslēgt pastiprinātāju uz STBY. Drošai bloķēšanai vajadzīga aparatūra (piemēram, KPA500 un KPA1500 INHIBIT līnija).
 
+#### ACOM 2000A: uzsilšana, augstspriegums un «neatbild»
+
+Ieslēdzot 2000A lampas uzsilst **2,5 minūtes** (ACOM rokasgrāmata, 4.1. p.; mazāk, ja to ieslēdzat atkal minūtes laikā pēc izslēgšanas). Šajā laikā pastiprinātājs paliek STBY, un raida tikai ar raiduztvērēju.
+
+- Apakšējā joslā parādās **RISCALDAMENTO 2:13** (uzsilšana) ar atpakaļskaitīšanu. Atskaite sākas no pastiprinātāja ziņojuma «ieslēgšana izpildīta» vai no programmas nosūtītā ieslēgšanas impulsa.
+- **OPER paliek bloķēts**, līdz pastiprinātājs apstiprina augstspriegumu: ziņojums «HV ON», pāreja uz OPERATE vai izmērīts augstspriegums virs 1000 V. Ja atskaite sasniedz nulli bez apstiprinājuma, josla rāda **RISCALDAMENTO: attesa alta tensione** (uzsilšana: gaida augstspriegumu) un OPER paliek bloķēts. Klikšķis uz OPER parāda iemeslu.
+- Ja programma pieslēdzas jau ieslēgtam 2000A, augstspriegums pāris sekundēs pienāk no mērījumiem (pāris «pl» seriālajos mērījumos). Kamēr tas nav pienācis, josla rāda **HV non confermata** (HV nav apstiprināts).
+- Pēc izslēgšanas (ar komandu vai tālvadības pults pogu) parādās **RAFFREDDAMENTO** (dzesēšana) ar pagājušajām minūtēm: ventilatori griežas, līdz pastiprinātājs pats izslēdzas.
+
+**Amplificatore non risponde: è acceso?** (Pastiprinātājs neatbild: vai tas ir ieslēgts?) Ja pastiprinātājs (ACOM S vai 2000A) 5 sekundes neko nesūta, parādās šis brīdinājums. Ja programma prot to ieslēgt (DTR/RTS līnijas, pēc noklusējuma abas), brīdinājumam ir poga **Accendi** (Ieslēgt): tā sūta impulsu pa porta DTR/RTS līnijām (3 sekundes 2000A, 1 S sērijai). 2000A protokolā nav ieslēgšanas komandas: vajadzīgs kabelis, kas novada DTR/RTS uz ieslēgšanas ieeju. Kamēr pastiprinātājs klusē, arī **klikšķis uz pastiprinātāja stāvokļa** to ieslēdz, nevis pārslēdz OPER/STBY. Pēc izslēgšanas ar komandu brīdinājums neparādās, bet klikšķis ieslēgšanai darbojas joprojām.
+
+**2000A kļūdu ziņojumi.** Pastiprinātājs sūta kļūdas kā numuru (Exx) un parametru. Ne protokols, ne oficiālā rokasgrāmata nenorāda, kāds teksts atbilst katram numuram, tāpēc josla rāda «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Kļūda Exx (parametrs yy): ziņojums ir ACOM tālvadības pults displejā). Īstais teksts ir displejā. Zemāk – ACOM 2000A rokasgrāmatas (2020. gada jūlijs) 8-1. tabulas ziņojumi, tulkoti, ar ieteicamo rīcību. Brīdinājumiem V1–V4 (noņemiet ierosmi, pārāk liela ierosme, zaudēti lietotāja dati, baterijas brīdinājums) jau ir savs nosaukums.
+
+| Ziņojums displejā | Latviski | Ko darīt |
+|---|---|---|
+| ADC - OVERFLOW | A/D pārveidotājs ārpus skalas | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | antenas vadības bloka kļūme | pārbaudiet kabeli starp INTERFACE ligzdu un antenas bloku |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antenas relejs aizvērts (vai atvērts), kad tam tā nevajadzētu būt | CTR |
+| ARC FAULT | izlāde (loks) | mēģiniet vēlreiz; pārbaudiet kabeli, pārslēdzēju, antenu un zemējumu (vaļīgi kontakti, izolācija) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automātiskā aizsardzība: ierosme noņemta | ierosme netika noņemta 10 s laikā pēc «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | diapazonu pārslēdzēja kļūme | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | kļūme vai pārāk zems nobīdes spriegums | SP5; CTR |
+| CAT CONNECTION FAULT | CAT savienojuma kļūme | pārbaudiet CAT kabeli un pastiprinātāja un raiduztvērēja CAT iestatījumus |
+| COVER INTERLOCK OPEN | vāka drošības slēdzis atvērts | pārbaudiet vāku; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF nepareizā brīdī | inducēta jauda no tuvumā esoša raidītāja? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | ierosmes frekvence ārpus diapazona | pārbaudiet raiduztvērēja frekvenci; SP5 |
+| DRIVE POWER TOO HIGH | pārāk liela ierosme | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | pārāk liela ekranējošā tīkliņa / anoda strāva | RPA |
+| FREQUENCY VIOLATION | neatļauta frekvence | vajadzīga izplatītāja atļauja šim diapazonam (licence) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | priekšējās / aizmugurējās lampas izplūdes gaiss pārāk karsts | gaisa ieejas (aizmugurē) un izeja (virs lampām) brīvas; RPA |
+| G1: EXCESSIVE GRID CURRENT | pārāk liela vadības tīkliņa strāva | RPA |
+| G2: CURRENT TOO HIGH | pārāk liela ekranējošā tīkliņa strāva | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | ekranējošā tīkliņa ķēdes kļūme | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | ekranējošā tīkliņa spriegums pārāk augsts / zems | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | kvēles strāva / spriegums ārpus robežām | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | kvēle ieslēgta pirms gaidīšanas laika sākuma | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | augstspriegums pārāk augsts / zems | RETE |
+| HV TOO LOW AT POWER ON | pārāk zems augstspriegums ieslēdzot | pārbaudiet transformatora pieslēgumu (ACOM rokasgrāmata, 2.3. p.); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | ekranējošā / vadības tīkliņa / anoda strāva ir, kad tai vajadzētu būt nullei | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | ieejas relejs aizvērts, kad tam vajadzētu būt atvērtam | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE kondensatora kļūme | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | saglabātie dati zaudēti: pārbaudiet bateriju | ACOM rokasgrāmata, 8.2. p. |
+| LOW BATTERY DATA IS IN DANGER | baterija izlādējusies, dati apdraudēti | ACOM rokasgrāmata, 8.2. p. |
+| LOW AIRFLOW | nepietiekama gaisa plūsma | brīvas gaisa ieejas; RPA |
+| LOW GAIN | mazs pastiprinājums | RPA; pārbaudiet kabeli starp raiduztvērēja izeju un pastiprinātāja ieeju |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | mikroprocesora konflikts / QSK kļūme | SP5 (QSK gadījumā arī CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | motoru spriegums pārāk augsts / zems | RETE (pārāk zems: pārbaudiet arī transformatoru) |
+| REFLECTED POWER TOO HIGH | pārāk liela atstarotā jauda | pārbaudiet kabeli, pārslēdzēju, antenu un zemējumu; noskaņojiet antenu uz minimālo SWR vai izmantojiet skaņotāju; mēģiniet citu antenu; inducēta RF no tuvumā esoša raidītāja? |
+| REMOVE AND REDUCE DRIVE POWER | noņemiet un samaziniet ierosmi | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF uz anoda / tīkliņā, kad vajadzētu būt nullei | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | ekrāna spriegums ir pirms gaidīšanas beigām | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | iekšējā barošana ārpus robežām | RETE |
+
+Saīsinājumi: **SP5** = izslēdziet pastiprinātāju uz 5 minūtēm un mēģiniet vēlreiz; **RPA** = samaziniet raiduztvērēja ierosmi un veiciet AUTO TUNE; **RETE** = pārbaudiet tīkla spriegumu un vai tas atbilst sprieguma pārslēdzējam; **CTR** = pārbaudiet vadības kabeli no raiduztvērēja uz KEY-IN ieeju.
+
+
 ### Rotatori
 
 | Tips | Savienojums |
@@ -943,6 +1052,32 @@ Sacensību diapazoni pastiprinātāju **nekad nebloķē**: ārpus sacensībām s
 **Automātiska griešana** (pēc izvēles, lauks Impostazioni › Radio (Iestatījumi › Raiduztvērējs) cilnē Rotore (Grozītājs)): kad izsaukuma signāla laukā esošās stacijas lokators ir zināms (ierakstīts, no call history vai no KST tērzētavas), pēc 1,2 sekundēm bez rakstīšanas grozītājs pats pagriežas uz to; pie atšķirības zem 3° tas nekustas.
 
 **Alt+L** pagriež rotatoru uz staciju, kas ir izsaukuma signāla laukā (pēc valsts azimuta vai lokatora); **Alt+Shift+L** – pa garo ceļu. Azimuts redzams raiduztvērēja statusā un lokatoru kartē.
+
+**Rotatori ar pārklāšanos (overlap).** Daži rotatori griežas tālāk par pilnu apgriezienu, līdz 450° (piem., Yaesu G-450/G-800/G-1000 ar GS-232, daudzi SPID). **Impostazioni › Radio, linguetta Rotore** (Iestatījumi › Raiduztvērējs, cilne Rotators) **Corsa massima (gradi)** (Maksimālais gājiens (grādi)) ir no 360 (noklusējums: bez pārklāšanās) līdz 450. Virs 360 programma izvēlas **īsāko ceļu** no pašreizējās pozīcijas: ja antena ir 400° (t. i., 40° pārklāšanās zonā) un jūs prasāt 30°, rotators iet uz 390°, nevis griežas atpakaļ 370°; no 350° uz 10° tas iet caur ziemeļiem un apstājas pie 370°. Mērķis, kas ar +360° pārsniegtu gājienu, paliek parastais. Ja rotators neziņo savu pozīciju, derīga pēdējā komandētā. Attiecas uz gs232, spid, easycomm un hamlib (Hamlib gadījumā pārbaudiet, vai modelis pieņem vairāk nekā 359°); PstRotator un YA-ROT pārklāšanos apstrādā paši, prosistel un dcu1 paliek starp 0 un 360°.
+
+### SO2R: OTRSP ierīce
+
+YA-CONTEST vada SO2R pārslēdzējus ar protokolu **OTRSP** (K1XM Open Two Radio Switching Protocol): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI un līdzīgus. Iestata **Impostazioni › Radio, keyer e audio › SO2R** (Iestatījumi › Raiduztvērējs, manipulators un audio › SO2R).
+
+| Lauks | Noklusējums | Ko dara |
+|---|---|---|
+| Dispositivo (Ierīce) | nav | OTRSP |
+| Porta COM del dispositivo (Ierīces COM ports) | | pārslēdzēja seriālais ports (arī virtuāls) |
+| Velocità (Ātrums) | 9600 | 9600 8N1 saskaņā ar protokolu |
+| Cuffie (Austiņas) | tikai raiduztvērējs ar fokusu | mono (RX1/RX2), stereo ar 1. raiduztvērēju pa kreisi (RX1S/RX2S), apgriezts stereo (RX1R/RX2R) |
+| Banda al dispositivo (Diapazons ierīcei) | izslēgts | katrā diapazona maiņā sūta BAND1 un AUX1 ar Yaesu BCD kodu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), palīgizejām, ko izmanto kā diapazonu dekoderi |
+
+Ko dara programma:
+
+- Startējot tā vaicā nosaukumu un programmaparatūru (**?NAME**, **?FW**) un rāda tos joslā; dažas ierīces neatbild, un komandas tik un tā tiek sūtītas. Pēc tam sūta **TX1** un austiņu izvēli raiduztvērējam ar fokusu.
+- **Pirms katras programmas raidīšanas** (CW, RTTY, balss, TUNE) tā pārnes raidīšanas fokusu uz raidošo raiduztvērēju (TX1/TX2) un gaida 20 ms relejiem. **Nekad raidīšanas laikā**: komanda tiek noraidīta.
+- Austiņas seko raiduztvērējam ar fokusu izvēlētajā veidā. Ja ierīce neprot stereo vai apgriezto, tā izmanto to, ko prot (protokola noteikums).
+- Ja ierīce lūdz pārtraukt raidīšanu (notikums **$AB**, piemēram, jo PTT laikā tās panelī nomainījāt raiduztvērēju), programma to pārtrauc.
+- PTT un CW var iet pa tā paša porta RTS (PTT) un DTR (CW) līnijām: izvēlieties šo portu PTT (rts) un CW (dtr) cilnē **Trasmissione** (Raidīšana).
+
+**Prova manuale** (Manuāls tests): poga **Prova manuale…** atver paneli ar TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, izeju AUX1 un vaicājumiem «?» (ping), ?NAME, ?FW, ?TX un ?RX. Zemāk ir žurnāls par to, kas iet caur portu. Izmanto jau ieslēgto ierīci vai atver logā izvēlēto portu.
+
+> ⚠ Uzmanību: Šodien YA-CONTEST vada **tikai vienu raiduztvērēju**: fokuss vienmēr ir uz 1. raiduztvērēja, un 2. raiduztvērēju var pārbaudīt tikai no manuālā paneļa. Pilnam SO2R trūkst otrā raiduztvērēja (CAT), otrās ievades rindas, taustiņu fokusa un stereo maiņai (kā Ctrl+Alt DXLog) un mainīgā CQ abos raiduztvērējos. Protokols pārbaudīts ar simulētu ierīci, nevis ar īstu pārslēdzēju.
 
 ## 11. Klasteris un spoti
 
@@ -973,7 +1108,19 @@ Panelis **Bandmap e cluster** (Bandmap un klasteris) rāda pašreizējā diapazo
 - IOTA sacensībās blakus izsaukuma signālam ir nolasītā atsauce; ja reizinātājs jau nostrādāts spota režīmā, bet tajā pašā diapazonā trūkst otrā režīmā, parādās **→SSB** (vai **→CW**), un, pienākot spotam, apakšā īss ziņojums («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Tas attiecas uz visām sacensībām, kuru reizinātāji tiek skaitīti pa režīmiem;
 - spoti no diapazoniem ārpus sacensībām netiek pieņemti; spoti režīmos ārpus sacensībām netiek rādīti (režīms ir tas, ko norāda spots, citādi to nosaka pēc frekvences);
 - **klikšķis** uz spota: QSY, izsaukuma signāls laukā un pārslēgšana uz S&P, kā N1MM;
-- **Ctrl+↑ / Ctrl+↓**: iepriekšējais vai nākamais spots diapazonā, izlaižot atkārtotos.
+- **Ctrl+↑ / Ctrl+↓**: iepriekšējais vai nākamais spots diapazonā, izlaižot atkārtotos un filtru paslēptos spotus;
+- **raidīšanas laikā** (CW, RTTY vai balss ziņojums, CW tastatūra, aizvērts PTT vai raiduztvērējs, kas ziņo par TX) klikšķi uz spotiem un lineāla, Ctrl+↑/↓, klikšķi uz panadaptera etiķetēm un spektra un VHF moduļa pieprasītie QSY **nepārskaņo raiduztvērēju**: parādās tikai brīdinājums «In trasmissione: QSY bloccato» (Raida: QSY bloķēts). Tā neuzmanīgs klikšķis nemaina frekvenci (un pastiprinātāja vai diapazonu dekodera diapazonu), kamēr iet RF.
+
+**Filtri.** Poga **Filtri** (Filtri) band map virsrakstā atver izvēlni; izvēles saglabājas starp palaišanām un attiecas arī uz panadaptera etiķetēm (un VHF moduļa panadapteri) un Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Slēpt atkārtotos);
+- **Nascondi i già collegati (banda e modo)** (Slēpt jau nodibinātos (diapazons un režīms)): arī stacijas, ko nolikums ļautu nodibināt vēlreiz;
+- **Solo moltiplicatori** (Tikai reizinātāji);
+- **Punti minimi** (Minimālie punkti): tikai spoti, kas būtu vērti vismaz tik punktus (stacijas, ar kurām nevar nodibināt sakarus, pazūd);
+- **avoti**: klastera spoti, klastera RBN un skimmer, šī datora skimmer, ON4KST tērzētava (tikai panadapteris);
+- **Mostra tutto** (Rādīt visu) noņem filtrus.
+
+Ar ieslēgtu filtru poga ir treknrakstā un rāda, cik spotus tā slēpj, piem., «Filtri (12)». Pelēkās stacijas, ar kurām nevar nodibināt sakarus, paliek redzamas, līdz filtrs tās noņem. Paslēptie spoti **tik un tā tiek skaitīti** kā aizņemtas frekvences brīvajās CQ vietās: paslēpts atkārtots nerada brīvu vietu tur, kur ēterā kāds ir.
 
 Bez klastera panelī rakstīts «Cluster non collegato: Impostazioni › Rete.» (Klasteris nav pieslēgts: Iestatījumi › Tīkls.).
 
@@ -1013,13 +1160,17 @@ Pirms katras raidīšanas (makro, balss, TUNE, CW tastatūra) darbvieta prasa at
 
 > ⚠ Uzmanību: ARRL DX, WAE, All Asian un WW Digi noteikumi kodā atzīmēti kā pārbaudāmi pēc spēkā esošā nolikuma.
 
-## 13. Tīkls: Club Log, QRZ, rezultāts tiešsaistē, WSJT-X
+## 13. Tīkls: Club Log, QRZ, QLog, rezultāts tiešsaistē, WSJT-X
 
 Viss logā **Impostazioni › Rete…** (Iestatījumi › Tīkls…); ar OK savienojumi tiek atjaunoti.
 
 ### Citas programmas (UDP)
 
-**Messaggi UDP come N1MM** (UDP ziņojumi kā N1MM) (uz 127.0.0.1:12060): RadioInfo katru sekundi un spoti, programmām kā HamContestMap, rotatoriem un statistikai. QSO tiek sūtīti pa sūtīšanas ceļiem.
+**Messaggi UDP come N1MM** (UDP ziņojumi kā N1MM) (uz 127.0.0.1:12060): RadioInfo un spoti, programmām kā HamContestMap, rotatoriem, statistikai un **tīkla diapazonu dekoderiem**. QSO tiek sūtīti pa sūtīšanas ceļiem. Vairākus galamērķus atdala ar atstarpi, piem., `127.0.0.1:12060 192.168.1.255:12060` (otrais ir mājas tīkla apraide).
+
+**RadioInfo** tiek sūtīts **uzreiz** katrā diapazona, režīma, raidīšanas (TX sākums un beigas), split vai TX frekvences, Run/S&P maiņā, un kad frekvence pārvietojas vairāk par slieksni **RadioInfo subito oltre (Hz)** (RadioInfo uzreiz virs (Hz); noklusējums 1000 Hz; mazās nobīdes summējas). Biežas izmaiņas, kā ātri griezts VFO, tiek apvienotas: ne vairāk kā 5 paketes sekundē, un pēdējais stāvoklis vienmēr tiek nosūtīts. Bez izmaiņām tik un tā sūta ik pēc 10 sekundēm, kā N1MM. Paketē ir lauki no N1MM dokumentācijas: `Freq` un `TXFreq` **desmitos Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` un `FocusRadioNr` (šobrīd 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (dežūrējošais operators), `FunctionKeyCaption` (pēdējais lietotais F taustiņš), `RadioName` un `IsConnected` (caur CAT pieslēgtais raiduztvērējs).
+
+**Tīkla diapazonu dekoderi.** Diapazonu dekoderi, kas lasa N1MM RadioInfo, piemēram, HRS (Ham Radio Server) **StationLink 8** un **GhostBD**, pārslēdz antenas un filtrus pēc `Freq` un `RadioNr`: pievienojiet galamērķim diapazonu dekodera adresi (vai tīkla apraidi) ar portu, kurā tas klausās, parasti 12060. StationLink skala ir «Hz per unit = 10». Ar tūlītēju sūtīšanu dekoderis pārslēdz uzreiz pēc diapazona maiņas, nevis līdz 10 sekundēm vēlāk.
 
 **Vie d'invio dei QSO** (QSO sūtīšanas ceļi): katrs reģistrētais QSO tiek sūtīts pa visiem ieslēgtajiem ceļiem, cik vien vēlaties, katrs ar savu formātu, adresi un portu (vairāki adresāti ar «;»):
 
@@ -1085,6 +1236,17 @@ Ar **Invia i QSO a Club Log** (Sūtīt QSO uz Club Log) katrs tikko ierakstītai
 **Cerca i nominativi su QRZ** (Meklēt izsaukuma signālus QRZ): pēc īsas rakstīšanas pauzes zem lauka parādās vārds, pilsēta, lokators, QSL manager un LoTW. Pilni dati – ar QRZ XML abonementu; bez tā – tikai daļa. **Invia i QSO al logbook QRZ** (Sūtīt QSO uz QRZ logbook; DXpedition vai arī sacensībās) ar **Chiave API del logbook** (Logbook API atslēga), ko nokopē no logbook iestatījumiem qrz.com vietnē.
 
 > ℹ Piezīme: Sacensībās, kurās aizliegtas izsaukuma signālu datubāzes (WRTC), check partial izmanto tikai jau nostrādātos izsaukuma signālus, bet N+1 un QRZ ir izslēgti.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) ir OK1MLG stacijas žurnāls. Ar **Invia i QSO a QLog** (Sūtīt QSO uz QLog; Impostazioni › Rete › QLog) katrs reģistrētais QSO nonāk arī QLog žurnālā, visās sacensībās (atkārtotie ne). **File › Invia tutto il log a QLog** (Fails › Sūtīt visu žurnālu uz QLog) sūta visu žurnālu un izlaiž QSO, kas QLog jau ir (tas pats izsaukuma signāls, diapazons, režīms un minūte): to var atkārtot, neradot dublikātus. Ir divas **Metodi** (Metodes):
+
+- **Database (qlog.db)** (Datubāze): YA-CONTEST raksta tieši QLog failā. Tukšs **File qlog.db** (Fails qlog.db) = noklusējuma fails: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Pārlūkot…) citam failam. Pirms rakstīšanas YA-CONTEST pārbauda žurnāla shēmas versiju (pārbaudīta līdz 45) un vajadzīgās kolonnas: ja tās neatpazīst, neraksta un par to paziņo. Ar ieslēgtu **Copia di sicurezza** (Rezerves kopija) pirms katras sesijas pirmās rakstīšanas qlog.db tiek nokopēts blakus oriģinālam (`qlog.db.yacontest-data-ora.bak`, glabā pēdējās 5). **Prova** (Pārbaudīt) atver failu tikai lasīšanai un parāda tā shēmu.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST sūta katru QSO tāpat kā WSJT-X uz **Indirizzo UDP di QLog** (QLog UDP adrese; noklusējums 127.0.0.1:2237; QLog: Iestatījumi › WSJT-X). Tā ir drošākā metode, kamēr QLog ir atvērts: QLog pats reģistrē QSO ar savu stacijas profilu. Ja YA-CONTEST arī saņem no WSJT-X portā 2237, nomainiet vienu no diviem portiem.
+
+Kas tiek pārraidīts: izsaukuma signāls, datums un laiks, frekvence, diapazons, režīms un apakšrežīms, atskaites, nosūtītā un saņemtā apmaiņa (STX/SRX un STX_STRING/SRX_STRING), lokators un attālums, ja ir, CONTEST_ID (sacensību Cabrillo nosaukums), operators, stacijas izsaukuma signāls un lokators, DXCC valsts, kontinents, CQ un ITU zonas (no cty.dat), jauda, komentārs. ADIF lauki bez kolonnas QLog (kā pilnā YA-CONTEST apmaiņa) nonāk QLog laukā «fields» un atkal parādās tā ADIF eksportos.
+
+> ⚠ Uzmanību: Ar metodi Database un atvērtu QLog QSO failā ir uzreiz, bet QLog žurnāla tabula pati neatjaunojas: QLog tabulu pārlasa, kad maināt filtru vai meklējat, kad reģistrējat QSO QLog vai pēc restartēšanas. YA-CONTEST raksta tikai jaunas rindas un nekad neaiztiek QLog rindas: **YA-CONTEST veiktie labojumi un dzēšanas nenonāk QLog** (ne ar vienu metodi); tie jāatkārto QLog.
 
 ## 14. Eksports un žurnāla nosūtīšana
 
@@ -1198,18 +1360,21 @@ Ar OK sacensības tiek atvērtas no jauna, un punkti tiek pārrēķināti.
 
 **Amplificatore** (Pastiprinātājs): Modello (Modelis), Porta COM dell'ampli (Pastiprinātāja COM ports), Velocità (Ātrums; 0 = modeļa standarts), Indirizzo IP (IP adrese; tīkla pastiprinātājs; tukšs = COM ports), Porta di rete (Tīkla ports; 0 = standarta), Banda automatica (Automātisks diapazons; pēc noklusējuma ieslēgts).
 
-**Rotore** (Rotators): Tipo (Tips), Modello Hamlib rotore (Hamlib rotatora modelis), Porta rotore (Rotatora ports), Indirizzo UDP (UDP adrese; noklusējums 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, OTRSP ierīce): Dispositivo (Ierīce; noklusējums nav), Porta COM del dispositivo (Ierīces COM ports), Velocità (Ātrums; 9600), Cuffie (Austiņas; noklusējums tikai raiduztvērējs ar fokusu), Banda al dispositivo (Diapazons ierīcei; izslēgts) un poga **Prova manuale…** (Manuāls tests…). Sīkāk 10. nodaļā, «SO2R: OTRSP ierīce».
+
+**Rotore** (Rotators): Tipo (Tips), Modello Hamlib rotore (Hamlib rotatora modelis), Porta rotore (Rotatora ports), Indirizzo UDP (UDP adrese; noklusējums 127.0.0.1:12000), Corsa massima (Maksimālais gājiens; grādi, 360–450, noklusējums 360: virs 360 pārklāšanās, 10. nodaļa).
 
 ### Rete (Tīkls)
 
 | Sadaļa | Lodziņi |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (saraksts vai sava adrese), Indirizzo tuo n. 1 e n. 2 (Jūsu adrese Nr. 1 un Nr. 2), Connetti all'avvio (Pieslēgties palaišanas laikā) |
-| Altri programmi (Citas programmas) | Messaggi UDP come N1MM e Destinazione (UDP ziņojumi kā N1MM un Galamērķis); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP ports), Indirizzo multicast (Multicast adrese) |
+| Altri programmi (Citas programmas) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP ziņojumi kā N1MM, Galamērķis un RadioInfo uzreiz virs (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP ports), Indirizzo multicast (Multicast adrese) |
 | Punteggio online (Rezultāts tiešsaistē) | Questo contest (Šīs sacensības), Tutti i contest (Visas sacensības), Ogni (minuti) (Ik pēc, minūtes), contestonlinescore.com ar Nominativo e Password COSB (COSB izsaukuma signāls un parole), contestscope.com, contest.run ar Utente e Password (Lietotājs un parole), Altri server (Citi serveri) ar Utente e Password, Ultimo invio (Pēdējā sūtīšana) un Invia ora (Sūtīt tagad) |
 | Backup (Rezerves kopija) | Cartella di copia (Kopiju mape) |
 | Club Log | Invia i QSO (Sūtīt QSO), Anche nei contest (Arī sacensībās), E-mail, Password (Parole), Nominativo del log (Žurnāla izsaukuma signāls), Chiave API (API atslēga) |
 | QRZ.com | Cerca i nominativi (Meklēt izsaukuma signālus), Utente (Lietotājs), Password (Parole), Invia i QSO al logbook (Sūtīt QSO uz logbook), Anche nei contest (Arī sacensībās), Chiave API del logbook (Logbook API atslēga) |
+| QLog | Invia i QSO a QLog (Sūtīt QSO uz QLog), Metodo (Metode: Database vai UDP), File qlog.db (Fails qlog.db) un Sfoglia (Pārlūkot), Copia di sicurezza (Rezerves kopija), Schemi più recenti (Jaunākas shēmas), Indirizzo UDP di QLog (QLog UDP adrese), Prova (Pārbaudīt) |
 | Multi-operatore (Vairāki operatori) | Collega più postazioni (Savienot vairākas darbvietas), Questa postazione (Šī darbvieta), Nome (Nosaukums), Indirizzo della principale (Galvenās darbvietas adrese), Porta TCP (TCP ports), Parola segreta (Slepenais vārds), Regole di trasmissione (Raidīšanas noteikumi), Trasmettitore (Raidītājs) |
 
 Nozīme izskaidrota 11., 12. un 13. nodaļā.
@@ -1222,7 +1387,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 
 | Izvēlne | Punkti |
 |---|---|
-| File (Fails) | Jaunas sacensības, Atvērt žurnālu, Atvērt žurnālu mapi; **Esporta** (Eksportēt: Cabrillo, ADIF, EDI, CSV, QSL uzlīmes, rezultāta kopsavilkums); **Importa** (Importēt: Cabrillo vai ADIF žurnāls, N1MM apraksts, N1MM makro); Sūtīt visu žurnālu uz Club Log; Sagatavot EDI žurnālus nosūtīšanai; Nolikuma pārbaude; Iziet (Alt+E) |
+| File (Fails) | Jaunas sacensības, Atvērt žurnālu, Atvērt žurnālu mapi; **Esporta** (Eksportēt: Cabrillo, ADIF, EDI, CSV, QSL uzlīmes, rezultāta kopsavilkums); **Importa** (Importēt: Cabrillo vai ADIF žurnāls, N1MM apraksts, N1MM makro); Sūtīt visu žurnālu uz Club Log; Sūtīt visu žurnālu uz QLog; Sagatavot EDI žurnālus nosūtīšanai; Nolikuma pārbaude; Iziet (Alt+E) |
 | Modifica (Rediģēt) | Atsaukt pēdējo žurnāla labojumu (Ctrl+Shift+Z); Labot atlasīto vai pēdējo QSO (Ctrl+Shift+S); Dzēst atlasīto QSO (Del); Piezīme notiekošajam QSO (Alt+N) |
 | Visualizza (Skats) | Reizinātāji pa diapazoniem un režīmiem (Ctrl+M); Darbības stundas un pārtraukumi (Ctrl+O); Tempa gaita (Ctrl+R); Rezultāts (Alt+S); Rādīt/slēpt band map (Ctrl+A); Panadapters (SDRplay / IC-7610); Karte VHF sacensībās jā/nē; Žurnāla rindas (visas, pēdējās 5, 10, 15, 20); Paneļu izkārtojums; Fonti un izmērs; **Tema** (Tēma: sešas NBMODES tēmas un Arancione, Verde un Rosso) |
 | Impostazioni (Iestatījumi) | Stacija; Šo sacensību dati un kategorija; Raiduztvērējs, manipulators un audio; Tīkls; Makro un balss ziņojumi (ar pogu mapei `voce`); **Banche dati** (Datubāzes: lejupielādēt cty.dat un MASTER.SCP, atvērt mapi `dati`, IOTA saraksts: lejupielādes lapa un mape, pārlādēt datubāzes) |
@@ -1265,7 +1430,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Alt+Q | WAE QTC logs: uztveršana vai sērijas sūtīšana no ārpus Eiropas |
 | Shift+Alt+Q | pieprasa «QTC?» CW vai RTTY režīmā |
 | Ctrl+K, Alt+K | CW režīmā CW tastatūra; RTTY režīmā brīvā teksta panelis |
-| Ctrl+↑ / Ctrl+↓ | iepriekšējais / nākamais neatkārtotais spots (pārslēdz uz S&P) |
+| Ctrl+↑ / Ctrl+↓ | iepriekšējais / nākamais neatkārtotais un filtru nepaslēptais spots (pārslēdz uz S&P; ne raidīšanas laikā) |
 | PgUp / PgDn | CW ātrums ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotators uz staciju |
@@ -1364,11 +1529,14 @@ YA-CONTEST ir brīva programmatūra: GNU General Public License v3.0 vai jaunāk
 | CAT un rotatori | Hamlib (LGPL-2.1) |
 | Rotatori un CALL3 | idejas un draiveri no IC8TEM YA-ROT |
 | Icom tīklā | pārnests no wfview (GPL-3), kas savukārt balstīts uz kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Attālā stacija IP-TRX-CTRL | protokols, šifrēšana, sapārošana, kodeks un Icom spektroskops pārņemti no IC8TEM IP-TRX-CTRL (AGPL-3.0, autors atkārtoti izmantojis YA-CONTEST saskaņā ar GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), balstīts uz Xiph.Org un citu libopus |
 | Italab | no IC8TEM PC Controller 1K |
 | Audio | miniaudio |
 | Trokšņu slāpēšana SSB | RNNoise 0.1.1, autori Jean-Marc Valin, Xiph.Org un Mozilla (BSD-3-Clause, fails `RNNOISE-BSD.txt`) |
 | Valstis | AD1C cty.dat (country-files.com) |
 | CQ un ITU zonas | HB9HIL/hamradio-zones-geojson (MIT) |
+| Sūtīšana uz QLog | datubāzes un UDP ziņojumu formāts iegūts no OK1MLG QLog koda (GPL-3) |
 | Saskarne | Avalonia (MIT); fonti Inter un Roboto Mono (SIL Open Font License) |
 | RTTY idejas | MMTTY (AFC, ATC, ūdenskritums), G3YYD 2Tone (raised cosine, viena toņa mute, Repeat Match) |
 | Balss ziņojumi | kā WavPTT |

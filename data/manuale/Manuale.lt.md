@@ -763,6 +763,7 @@ Viskas nustatoma **Impostazioni › Radio, keyer e audio…** (Nustatymai › Tr
 | Icom in rete LAN (Icom LAN tinkle) | RS-BA1 protokolas, kaip wfview: YA-CONTEST prisijungia per UDP, o Hamlib kalba CI-V per vietinį tiltą |
 | Kenwood TS-890 / TS-990 in rete LAN (LAN tinkle) | KNS: YA-CONTEST prisijungia, o Hamlib kalba CAT per vietinį tiltą |
 | rigctld esterno (išorinis rigctld) | Hamlib demonas nurodytu adresu (numatytasis 127.0.0.1:4532) |
+| IP-TRX-CTRL (server remoto) (nuotolinis serveris) | stoties transiveris per IP-TRX-CTRL serverį šalia transiverio: CAT, PTT, CW ir garsas šifruoti tinkle (žr. «Nuotolinė stotis su IP-TRX-CTRL») |
 
 Transiverių sąrašas imamas iš įkeltos Hamlib bibliotekos (kitu atveju iš `data/hamlib_rigs.csv`): pirmiausia Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, po to kiti gamintojai. Paieškai įrašykite pirmąsias raides. Skaičius skliaustuose yra Hamlib modelis.
 
@@ -775,6 +776,58 @@ Jei transiveris neatsako, programa pati bando iš naujo. Nuskaitytas dažnis rod
 Tinklo Icom ir Kenwood transiveriams įrašykite IP adresą, prievadą (0 = standartinis: Icom 50001, Kenwood 60000), transiverio naudotoją ir slaptažodį. Su **Audio dalla rete** (Garsas iš tinklo) priėmimas (CW, RTTY, krioklys) ir AFSK, balso pranešimų bei TUNE siuntimas vyksta per LAN, be garso plokštės. Icom: transiverio garso srautas (prievadas 50003). Kenwood: KNS VoIP (UDP prievadas 60001; transiverio meniu moduliacijos šaltinis turi būti nustatytas į LAN).
 
 > ⚠ Dėmesio: Garsas per tinklą dar turi būti išbandytas: formatai paimti iš wfview ir open890. Su Kenwood, jei prie transiverio prijungta kita programa (ARCP-890), transiveris atmeta ryšį.
+
+**Kaip IP-TRX-CTRL.** Tiesioginis ryšys su tinklo transiveriais naudoja kai kuriuos IP-TRX-CTRL (IC8TEM) sprendimus:
+- Icom: srautų užklausoje visada siunčiamas visas transiverio identifikatorius (16 baitų), kaip IP-TRX-CTRL ir MSHV-IC8TEM: to reikia IC-7300MK2;
+- Icom: garsas niekada neprašomas 24 kHz dažniu (transiveriai priima tokį derinį, bet paskui garso nesiunčia): naudojama 16 arba 48 kHz;
+- Icom: **transiverio spektroskopas** (CI-V komanda 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ateina tinklo CI-V srautu ir tampa panadapteriu: **Impostazioni › Radio › Panadapter › Sorgente** (Nustatymai › Transiveris › Panadapteris › Šaltinis) pasirinkite «Spettro della radio» (Transiverio spektras). Spektroskopo eilutės nepasiekia Hamlib. Jei transiveris nustoja jas siųsti (pakeitus spektroskopo nustatymus), programa po 5 sekundžių vėl jas įjungia. IC-905 kol kas neturi spektroskopo tinkle;
+- Kenwood TS-890S: garsas į transiverį pradedamas susilpnintas (0,09, open890rc matavimas, perimtas IP-TRX-CTRL), nes transiveris pasiekia skalės galą gerokai anksčiau nei pilnas PCM. Pirmą kartą patikrinkite ALC.
+
+### Nuotolinė stotis su IP-TRX-CTRL
+
+Su **IP-TRX-CTRL** (IC8TEM programa) kompiuteris šalia transiverio veikia kaip **serveris**: valdo transiverį (Hamlib, Icom ar Kenwood tinkle, TCI) ir siunčia jo garsą. Su ryšiu **IP-TRX-CTRL (server remoto)** (nuotolinis serveris) YA-CONTEST užima IP-TRX-CTRL grafinio kliento vietą: tiesiogiai kalba jo protokolu, todėl **nereikia virtualių nuoseklių prievadų** nei tarpinių programų. Žurnalas yra operatoriaus kompiuteryje, transiveris namie arba klube.
+
+**Kas perduodama.**
+- **CAT**: dažnis, režimas, split (VFO B). Nuotolinio transiverio dažnis yra įprastas programos dažnis: band map, žurnalas, klasteris ir RadioInfo UDP diapazonų dekoderiams seka nuotolinį transiverį.
+- **PTT**: iš programos (makrokomandos, balso pranešimai, TUNE, rankinis PTT); YA-CONTEST jį atnaujina kas 250 ms, o serveris pats jį atleidžia po 1 sekundės be atnaujinimo (ryšys nutrūko siunčiant). Kompiuterio PTT būdas (DTR/RTS, VOX) čia nesvarbus: PTT visada eina per serverį.
+- **CW**: makrokomandos ir įvestas tekstas siunčiami kaip tekstas, YA-CONTEST greičiu. Serveris jį perduoda ten pasirinktu būdu (transiverio raktas per CAT arba manipuliavimas DTR/RTS): YA-CONTEST to žinoti nereikia. Apatinėje juostoje («Remoto…» patarime) ir nustatymuose matyti, kaip dirba serveris, pavyzdžiui, «PTT CAT · CW via CAT».
+- **Garsas ausinėse**: priėmimas ateina suspaustas (Opus, 16 kbit/s, 8 kHz) ir eina į CW ir RTTY dekoderius, krioklį ir **prie kompiuterio prijungtas ausines** (Impostazioni › Radio › IP-TRX-CTRL › Cuffie del PC (Nustatymai › Transiveris › IP-TRX-CTRL › Kompiuterio ausinės)). Įjungus triukšmo slopinimą (Ctrl+Shift+N) SSB, AM ir FM režimuose eina per RNNoise.
+- **Mikrofonas ir pranešimai**: SSB, AM ir FM režimuose per PTT kompiuterio mikrofonas eina į transiverį; balso pranešimai (WAV), AFSK ir TUNE eina tinklo garsu ir turi pirmenybę prieš mikrofoną.
+- **Panadapteris** (plačiajuostis srautas, nebūtinas): transiverio spektras, jei serveris jį teikia (serveryje: Nustatymai › Panadapteris). Panadapterio šaltinis: «Spettro della radio» (Transiverio spektras).
+
+> ℹ Svarbu: Nuotolinio transiverio garsas girdimas tik per ausines ar garsiakalbius, **prijungtus prie kompiuterio**. Transiveris toli: jo ausinių lizdas ir garsiakalbis yra stotyje.
+
+**Jokio QSY siunčiant.** Siunčiant (programos PTT arba transiveris siunčia pagal serverį) dažnis, režimas ir split nesikeičia: programa praneša įspėjimu. Serveris taip pat atsisako (IP-TRX-CTRL parinktis «jokių dažnio pakeitimų siunčiant»).
+
+**Serverio paruošimas (vieną kartą).**
+1. Transiverio kompiuteryje įdiekite IP-TRX-CTRL (0.3.6 ar naujesnę versiją; išbandyta 0.5.4) ir nustatykite jį kaip **serverį** su transiveriu ir garsu.
+2. **Impostazioni › PORTE APERTE SUL ROUTER** (Nustatymai › MARŠRUTIZATORIUJE ATIDARYTI PRIEVADAI) pasirinkite du fiksuotus prievadus, **Controllo** (Valdymas, TCP) ir **Audio** (Garsas, TCP ir UDP), ir paspauskite **Usa queste porte** (Naudoti šiuos prievadus). Be fiksuotų prievadų serveris kiekvieno paleidimo metu renkasi naujus, ir YA-CONTEST jų nežinotų.
+3. Iš už namų: stoties maršrutizatoriuje nukreipkite abu prievadus į serverio kompiuterį (arba naudokite VPN). Vietiniame tinkle nieko nereikia.
+
+**YA-CONTEST prijungimas.**
+1. **Impostazioni › Radio, keyer e audio › Collegamento** (Nustatymai › Transiveris, raktas ir garsas › Ryšys): «IP-TRX-CTRL (server remoto)».
+2. Kortelė **IP-TRX-CTRL**: serverio adresas (IP, vardas arba VPN adresas), valdymo prievadas ir garso prievadas.
+3. **Abbinamento** (Susiejimas), tik vieną kartą: serveryje atidarykite «Abbina un nuovo client» (Susieti naują klientą) ir įrašykite YA-CONTEST **10 skaitmenų skaičių** (galioja 10 minučių), tada **Abbina** (Susieti). Arba serverio **fiksuotą 12 skaitmenų kodą**, jei jis įjungtas (taip susieti klientai paprastai pradeda **tik klausymo** režimu: juos įgalina serveryje). Palyginkite rodomą piršto atspaudą (pvz., «BA7E 5C3B AB82 5F24») su serverio, tada **OK**.
+4. Pasirinkite kompiuterio ausines ir mikrofoną bei **Flusso a banda larga** (Plačiajuostis srautas).
+
+Automatinio serverio paieškos MQTT brokeriuose, prievadų ciklo ir UPnP iš IP-TRX-CTRL grafinio kliento YA-CONTEST nėra: adresas ir prievadai įrašomi rankiniu būdu.
+
+**Plačiajuostis srautas: Automatico / Sempre / Mai (Automatiškai / Visada / Niekada).** Komandos ir garsas ausinėse eina visada; panadapteris (ir šiek tiek geresnis garsas į transiverį, Opus 24 vietoj 16 kbit/s) tik tada, kai linija atlaiko.
+- **Automatico** (Automatiškai, rekomenduojama): kas 2 sekundes programa matuoja vėlinimą (ping), drebėjimą (jitter) ir garso nuostolius bei kokia laukiamo garso dalis atkeliauja. Jei du matavimus iš eilės nuostoliai viršija 3 %, drebėjimas 40 ms, vėlinimas 400 ms arba atkeliauja mažiau nei 85 % garso, plačioji juosta **sustabdoma**: lieka tik komandos ir garsas ausinėse. Ji grįžta po 10 sekundžių geros linijos (nuostoliai mažiau nei 1 %, drebėjimas mažiau nei 20 ms, vėlinimas mažiau nei 250 ms); kiekvienas naujas sustabdymas padvigubina laukimą (iki 2 minučių), kad panadapteris nemirksėtų. Tai tos pačios ribos kaip IP-TRX-CTRL 0.6.0.
+- **Sempre** (Visada): panadapteris eina net ir esant blogai linijai (gali atimti pralaidumą iš garso).
+- **Mai** (Niekada): tik komandos ir garsas ausinėse (lėtos mobiliosios linijos, mokama už srautą).
+
+**Apatinėje juostoje** rodoma «Remoto: banda larga» (Nuotolinis: plačioji juosta) arba «Remoto: solo comandi e audio» (Nuotolinis: tik komandos ir garsas, paryškinta), su matavimais patarime; panadapteryje, kol neateina spektras, priežastis («banda larga sospesa, collegamento instabile», plačioji juosta sustabdyta, nestabilus ryšys).
+
+**Kiti klientai.** IP-TRX-CTRL serveris leidžia siųsti vienam operatoriui vienu metu. Jei kas nors jau prisijungęs, YA-CONTEST gauna «serveris užimtas» ir pats bando iš naujo kas 30 sekundžių arba pereina į **tik klausymą** (garsas ir transiveris, be siuntimo). Jei prie transiverio siunčia vietinis operatorius, serveris kelioms minutėms blokuoja nuotolinį siuntimą ir apie tai praneša.
+
+**Saugumas.**
+- Visas srautas (komandos, garsas, spektras) šifruojamas **AES-256-GCM**; kiekviena sesija turi naujus raktus (ECDH P-256 mainai, autentifikuoti susiejimo raktu: pavogęs raktą negalėtų iššifruoti anksčiau įrašytų sesijų).
+- **Susiejimo raktas** yra YA-CONTEST nustatymuose (impostazioni.json), kaip ir transiverių bei paslaugų slaptažodžiai: neduokite šio failo kitiems. Prieigai atšaukti: serveryje tam klientui «atšaukti prieigą», YA-CONTEST «Dimentica» (Pamiršti).
+- Skaičiai ir raktai niekada nepatenka į žurnalus: `diagnosi/remoto.log` yra tik linijos būsenos ir matavimai.
+- Serverio **fiksuotas kodas** patogus, bet mažiau saugus nei laikinas skaičius: duokite jį tik patikimiems žmonėms. Po per daug klaidingų kodų serveris sustabdo susiejimą.
+- Į internetą atidaryti serverio prievadai priima tik susietus klientus; su VPN jų atidaryti nereikia.
+- Apie CW ir PTT visada sprendžia serveris: didžiausias siuntimo laikas, SWR apsauga (siuntimas blokuojamas esant aukštam SWR, atblokuojama serveryje), vietinio operatoriaus pirmenybė.
 
 ### SDRplay CW priėmime ir diversity
 
@@ -930,6 +983,62 @@ Varžybų diapazonai **niekada neblokuoja** stiprintuvo: ne varžybų metu dirba
 
 > ⚠ Dėmesio: Programa kontroliuoja tik tuos siuntimus, kurie eina per ją. Kojinio jungiklio PTT, VOX ar prie transiverio prijungtas raktas bei stiprintuvai, kurie patys seka transiverį (CAT, BCD, Flex), išvengia kontrolės: programa gali tik perjungti stiprintuvą į STBY. Patikimam blokavimui reikia aparatinės įrangos (pavyzdžiui, KPA500 ir KPA1500 INHIBIT linijos).
 
+#### ACOM 2000A: įšilimas, aukšta įtampa ir «neatsako»
+
+Įjungus 2000A lempos šyla **2,5 minutės** (ACOM instrukcija, 4.1 p.; trumpiau, jei įjungiate per minutę po išjungimo). Tuo metu stiprintuvas lieka STBY ir siunčiama tik transiveriu.
+
+- Apatinėje juostoje rodoma **RISCALDAMENTO 2:13** (įšilimas) su atgaline atskaita. Atskaita prasideda nuo stiprintuvo pranešimo «įjungimas atliktas» arba nuo programos išsiųsto įjungimo impulso.
+- **OPER lieka užblokuotas**, kol stiprintuvas nepatvirtina aukštos įtampos: pranešimas «HV ON», perėjimas į OPERATE arba išmatuota aukšta įtampa virš 1000 V. Jei atskaita pasiekia nulį be patvirtinimo, juosta rodo **RISCALDAMENTO: attesa alta tensione** (įšilimas: laukiama aukštos įtampos) ir OPER lieka užblokuotas. Spustelėjus OPER parodoma priežastis.
+- Jei programa prisijungia prie jau įjungto 2000A, aukšta įtampa iš matavimų gaunama per porą sekundžių (pora «pl» nuosekliuose matavimuose). Kol ji negauta, juosta rodo **HV non confermata** (HV nepatvirtinta).
+- Po išjungimo (komanda arba nuotolinio pulto mygtuku) rodoma **RAFFREDDAMENTO** (aušinimas) su praėjusiomis minutėmis: ventiliatoriai sukasi, kol stiprintuvas pats išsijungia.
+
+**Amplificatore non risponde: è acceso?** (Stiprintuvas neatsako: ar jis įjungtas?) Jei stiprintuvas (ACOM S arba 2000A) 5 sekundes nieko nesiunčia, rodomas šis įspėjimas. Jei programa moka jį įjungti (DTR/RTS linijos, numatytai abi), įspėjimas turi mygtuką **Accendi** (Įjungti): jis siunčia impulsą prievado DTR/RTS linijomis (3 sekundės 2000A, 1 S serijai). 2000A protokolas neturi įjungimo komandos: reikia kabelio, kuris DTR/RTS veda į įjungimo įėjimą. Kol stiprintuvas tyli, ir **spustelėjimas ant stiprintuvo būsenos** jį įjungia, o ne perjungia OPER/STBY. Po išjungimo komanda įspėjimas nerodomas, bet spustelėjimas įjungimui lieka.
+
+**2000A klaidų pranešimai.** Stiprintuvas siunčia klaidas kaip numerį (Exx) ir parametrą. Nei protokolas, nei oficiali instrukcija nenurodo, kokį tekstą atitinka kiekvienas numeris, todėl juosta rodo «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM» (Klaida Exx (parametras yy): pranešimas yra ACOM nuotolinio pulto ekrane). Tikrasis tekstas yra ekrane. Žemiau – ACOM 2000A instrukcijos (2020 m. liepa) 8-1 lentelės pranešimai, išversti, su rekomenduojamu sprendimu. Įspėjimai V1–V4 (nuimkite žadinimą, per stiprus žadinimas, prarasti naudotojo duomenys, baterijos įspėjimas) jau turi savo pavadinimą.
+
+| Pranešimas ekrane | Lietuviškai | Ką daryti |
+|---|---|---|
+| ADC - OVERFLOW | A/D keitiklis už skalės ribų | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | antenos valdymo bloko gedimas | patikrinkite kabelį tarp INTERFACE lizdo ir antenos bloko |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | antenos relė uždaryta (arba atidaryta), kai neturėtų būti | CTR |
+| ARC FAULT | išlydis (lankas) | bandykite dar kartą; patikrinkite kabelį, perjungiklį, anteną ir įžeminimą (laisvi kontaktai, izoliacija) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | automatinė apsauga: žadinimas nuimtas | žadinimas nebuvo nuimtas per 10 s po «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | diapazonų perjungiklio gedimas | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | gedimas arba per žema poslinkio įtampa | SP5; CTR |
+| CAT CONNECTION FAULT | CAT ryšio gedimas | patikrinkite CAT kabelį ir stiprintuvo bei transiverio CAT nustatymus |
+| COVER INTERLOCK OPEN | dangčio apsauginis jungiklis atidarytas | patikrinkite dangtį; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF netinkamu metu | galia indukuota iš netoliese esančio siųstuvo? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | žadinimo dažnis už diapazono ribų | patikrinkite transiverio dažnį; SP5 |
+| DRIVE POWER TOO HIGH | per stiprus žadinimas | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | per didelė ekraninio tinklelio / anodo srovė | RPA |
+| FREQUENCY VIOLATION | neleistinas dažnis | reikia pardavėjo leidimo tam diapazonui (licencija) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | per karštas priekinės / galinės lempos išeinantis oras | oro įėjimai (gale) ir išėjimas (virš lempų) laisvi; RPA |
+| G1: EXCESSIVE GRID CURRENT | per didelė valdymo tinklelio srovė | RPA |
+| G2: CURRENT TOO HIGH | per didelė ekraninio tinklelio srovė | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | ekraninio tinklelio grandinės gedimas | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | ekraninio tinklelio įtampa per aukšta / per žema | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | kaitinimo srovė / įtampa už ribų | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | kaitinimas įjungtas prieš prasidedant laukimo laikui | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | aukšta įtampa per aukšta / per žema | RETE |
+| HV TOO LOW AT POWER ON | per žema aukšta įtampa įjungiant | patikrinkite transformatoriaus prijungimą (ACOM instrukcija, 2.3 p.); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | ekraninio / valdymo tinklelio / anodo srovė yra, kai turėtų būti nulis | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | įėjimo relė uždaryta, kai turėtų būti atidaryta | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | LOAD / TUNE kondensatoriaus gedimas | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | prarasti išsaugoti duomenys: patikrinkite bateriją | ACOM instrukcija, 8.2 p. |
+| LOW BATTERY DATA IS IN DANGER | išsikrovusi baterija, duomenims gresia pavojus | ACOM instrukcija, 8.2 p. |
+| LOW AIRFLOW | nepakankamas oro srautas | laisvi oro įėjimai; RPA |
+| LOW GAIN | mažas stiprinimas | RPA; patikrinkite kabelį tarp transiverio išėjimo ir stiprintuvo įėjimo |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | mikroprocesoriaus konfliktas / QSK gedimas | SP5 (QSK atveju ir CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | variklių įtampa per aukšta / per žema | RETE (per žema: patikrinkite ir transformatorių) |
+| REFLECTED POWER TOO HIGH | per didelė atspindėta galia | patikrinkite kabelį, perjungiklį, anteną ir įžeminimą; suderinkite anteną mažiausiam SWR arba naudokite derintuvą; išbandykite kitą anteną; RF indukuota iš netoliese esančio siųstuvo? |
+| REMOVE AND REDUCE DRIVE POWER | nuimkite ir sumažinkite žadinimą | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF ant anodo / tinklelyje, kai turėtų būti nulis | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | ekrano įtampa yra prieš pasibaigiant laukimui | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | vidinis maitinimas už ribų | RETE |
+
+Santrumpos: **SP5** = išjunkite stiprintuvą 5 minutėms ir bandykite dar kartą; **RPA** = sumažinkite transiverio žadinimą ir atlikite AUTO TUNE; **RETE** = patikrinkite tinklo įtampą ir ar ji atitinka įtampos perjungiklį; **CTR** = patikrinkite valdymo kabelį nuo transiverio iki KEY-IN įėjimo.
+
+
 ### Sukimo įrenginiai
 
 | Tipas | Ryšys |
@@ -943,6 +1052,32 @@ Varžybų diapazonai **niekada neblokuoja** stiprintuvo: ne varžybų metu dirba
 **Automatinis sukimas** (pasirenkamas, laukas Impostazioni › Radio (Nustatymai › Transiveris) kortelėje Rotore (Sukiklis)): kai stoties, esančios šaukinio lauke, lokatorius žinomas (įrašytas, iš call history arba iš KST pokalbių), po 1,2 sekundės be rašymo sukiklis pats pasisuka jos link; esant mažesniam nei 3° skirtumui jis nejuda.
 
 **Alt+L** pasuka sukimo įrenginį į stotį, esančią šaukinio lauke (pagal šalies azimutą arba lokatorių); **Alt+Shift+L** – ilguoju keliu. Azimutas rodomas transiverio būsenoje ir lokatorių žemėlapyje.
+
+**Sukimo įrenginiai su persidengimu (overlap).** Kai kurie sukimo įrenginiai sukasi daugiau nei pilną ratą, iki 450° (pvz., Yaesu G-450/G-800/G-1000 su GS-232, daug SPID). **Impostazioni › Radio, linguetta Rotore** (Nustatymai › Transiveris, kortelė Sukimo įrenginys) **Corsa massima (gradi)** (Didžiausia eiga (laipsniai)) yra nuo 360 (numatytoji: be persidengimo) iki 450. Virš 360 programa renkasi **trumpiausią kelią** nuo dabartinės padėties: jei antena ties 400° (t. y. 40° persidengime) ir prašote 30°, įrenginys suksis į 390°, o ne grįš atgal 370°; iš 350° link 10° eis per šiaurę ir sustos ties 370°. Tikslas, kuris su +360° viršytų eigą, lieka įprastas. Jei įrenginys nepraneša savo padėties, galioja paskutinė nurodyta. Taikoma gs232, spid, easycomm ir hamlib (Hamlib atveju patikrinkite, ar modelis priima daugiau nei 359°); PstRotator ir YA-ROT persidengimą tvarko patys, prosistel ir dcu1 lieka tarp 0 ir 360°.
+
+### SO2R: OTRSP įrenginys
+
+YA-CONTEST valdo SO2R perjungiklius protokolu **OTRSP** (K1XM Open Two Radio Switching Protocol): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI ir panašius. Nustatoma **Impostazioni › Radio, keyer e audio › SO2R** (Nustatymai › Transiveris, raktas ir garsas › SO2R).
+
+| Laukas | Numatytasis | Ką daro |
+|---|---|---|
+| Dispositivo (Įrenginys) | jokio | OTRSP |
+| Porta COM del dispositivo (Įrenginio COM prievadas) | | perjungiklio nuoseklusis prievadas (ir virtualus) |
+| Velocità (Greitis) | 9600 | 9600 8N1 pagal protokolą |
+| Cuffie (Ausinės) | tik transiveris su fokusu | mono (RX1/RX2), stereo su 1 transiveriu kairėje (RX1S/RX2S), atvirkštinis stereo (RX1R/RX2R) |
+| Banda al dispositivo (Diapazonas įrenginiui) | išjungta | kiekvieną kartą keičiant diapazoną siunčia BAND1 ir AUX1 su Yaesu BCD kodu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), pagalbiniams išėjimams, naudojamiems kaip diapazonų dekoderis |
+
+Ką daro programa:
+
+- Paleidžiant paklausia pavadinimo ir programinės įrangos versijos (**?NAME**, **?FW**) ir rodo juos juostoje; kai kurie įrenginiai neatsako, o komandos vis tiek siunčiamos. Tada siunčia **TX1** ir ausinių pasirinkimą transiveriui su fokusu.
+- **Prieš kiekvieną programos siuntimą** (CW, RTTY, balsas, TUNE) perkelia siuntimo fokusą į siunčiantį transiverį (TX1/TX2) ir laukia 20 ms relėms. **Niekada siuntimo metu**: komanda atmetama.
+- Ausinės seka transiverį su fokusu, pasirinktu būdu. Jei įrenginys nemoka stereo arba atvirkštinio, naudoja tai, ką moka (protokolo taisyklė).
+- Jei įrenginys prašo nutraukti siuntimą (įvykis **$AB**, pavyzdžiui, nes per PTT jo skydelyje perjungėte transiverį), programa jį nutraukia.
+- PTT ir CW gali eiti to paties prievado RTS (PTT) ir DTR (CW) linijomis: pasirinkite tą prievadą PTT (rts) ir CW (dtr) kortelėje **Trasmissione** (Siuntimas).
+
+**Prova manuale** (Rankinis bandymas): mygtukas **Prova manuale…** atidaro skydelį su TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, išėjimu AUX1 ir užklausomis «?» (ping), ?NAME, ?FW, ?TX ir ?RX. Apačioje yra žurnalas to, kas eina per prievadą. Naudoja jau įjungtą įrenginį arba atidaro lange pasirinktą prievadą.
+
+> ⚠ Dėmesio: Šiandien YA-CONTEST valdo **tik vieną transiverį**: fokusas visada ant 1 transiverio, o 2 transiverį galima išbandyti tik iš rankinio skydelio. Pilnam SO2R trūksta antro transiverio (CAT), antros įvesties eilutės, klavišų fokusui ir stereo perjungti (kaip Ctrl+Alt DXLog) ir pakaitinio CQ dviem transiveriais. Protokolas išbandytas su imituotu įrenginiu, ne su tikru perjungikliu.
 
 ## 11. Klasteris ir spotai
 
@@ -973,7 +1108,19 @@ Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono 
 - IOTA varžybose šalia šaukinio rodoma nuskaityta nuoroda; jei daugiklis jau užmegztas spoto režimu, bet tame pačiame diapazone trūksta kitu režimu, parodoma **→SSB** (arba **→CW**), o atėjus spotui apačioje trumpas pranešimas («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Tai galioja visoms varžyboms, kurių daugikliai skaičiuojami pagal režimą;
 - spotai iš varžybose nenaudojamų diapazonų nepriimami; spotai varžybose nenaudojamais režimais nerodomi (režimas yra spote nurodytas, kitu atveju nustatomas pagal dažnį);
 - **spustelėjimas** ant spoto: QSY, šaukinys į lauką ir perjungimas į S&P, kaip N1MM;
-- **Ctrl+↑ / Ctrl+↓**: ankstesnis arba kitas spotas diapazone, praleidžiant pakartotinius.
+- **Ctrl+↑ / Ctrl+↓**: ankstesnis arba kitas spotas diapazone, praleidžiant pakartotinius ir filtrų paslėptus spotus;
+- **siuntimo metu** (CW, RTTY ar balso pranešimas, CW klaviatūra, įjungtas PTT arba transiveris, pranešantis apie TX) spustelėjimai ant spotų ir liniuotės, Ctrl+↑/↓, spustelėjimai ant panadapterio žymių ir spektro bei VHF modulio prašomi QSY **neperderina transiverio**: rodomas tik įspėjimas «In trasmissione: QSY bloccato» (Siunčiama: QSY užblokuotas). Taip neatsargus spustelėjimas nepakeičia dažnio (ir stiprintuvo ar diapazonų dekoderio diapazono), kol eina RF.
+
+**Filtrai.** Mygtukas **Filtri** (Filtrai) band map pavadinime atidaro meniu; pasirinkimai išlieka tarp paleidimų ir galioja ir panadapterio žymėms (bei VHF modulio panadapteriui) ir Ctrl+↑/↓:
+
+- **Nascondi i doppi** (Slėpti pakartotinius);
+- **Nascondi i già collegati (banda e modo)** (Slėpti jau užmegztus (diapazonas ir režimas)): ir stotis, kurias taisyklės leistų užmegzti dar kartą;
+- **Solo moltiplicatori** (Tik daugikliai);
+- **Punti minimi** (Mažiausi taškai): tik spotai, kurie būtų verti bent tiek taškų (stotys, su kuriomis negalima užmegzti ryšio, dingsta);
+- **šaltiniai**: klasterio spotai, klasterio RBN ir skimmer, šio kompiuterio skimmer, ON4KST pokalbiai (tik panadapteris);
+- **Mostra tutto** (Rodyti viską) panaikina filtrus.
+
+Įjungus filtrą mygtukas paryškinamas ir rodo, kiek spotų slepia, pvz., «Filtri (12)». Pilkos stotys, su kuriomis negalima užmegzti ryšio, lieka matomos, kol jų nepašalina filtras. Paslėpti spotai **vis tiek skaičiuojami** kaip užimti dažniai laisvose CQ vietose: paslėptas pakartotinis nesukuria laisvos vietos ten, kur eteryje kažkas yra.
 
 Be klasterio skydelyje rašoma «Cluster non collegato: Impostazioni › Rete.» (Klasteris neprijungtas: Nustatymai › Tinklas.).
 
@@ -1013,13 +1160,17 @@ Prieš kiekvieną siuntimą (makrokomanda, balsas, TUNE, CW klaviatūra) darbo v
 
 > ⚠ Dėmesio: ARRL DX, WAE, All Asian ir WW Digi taisyklės kode pažymėtos kaip tikrintinos pagal galiojančius nuostatus.
 
-## 13. Tinklas: Club Log, QRZ, rezultatas internete, WSJT-X
+## 13. Tinklas: Club Log, QRZ, QLog, rezultatas internete, WSJT-X
 
 Viskas lange **Impostazioni › Rete…** (Nustatymai › Tinklas…); paspaudus OK ryšiai paleidžiami iš naujo.
 
 ### Kitos programos (UDP)
 
-**Messaggi UDP come N1MM** (UDP pranešimai kaip N1MM) (į 127.0.0.1:12060): RadioInfo kas sekundę ir spotai, programoms kaip HamContestMap, sukimo įrenginiams ir statistikai. QSO siunčiami siuntimo keliais.
+**Messaggi UDP come N1MM** (UDP pranešimai kaip N1MM) (į 127.0.0.1:12060): RadioInfo ir spotai, programoms kaip HamContestMap, sukimo įrenginiams, statistikai ir **tinklo diapazonų dekoderiams**. QSO siunčiami siuntimo keliais. Kelios paskirties vietos atskiriamos tarpu, pvz., `127.0.0.1:12060 192.168.1.255:12060` (antroji – namų tinklo transliacija).
+
+**RadioInfo** siunčiamas **iš karto** kiekvieną kartą pasikeitus diapazonui, režimui, siuntimui (TX pradžia ir pabaiga), split ar TX dažniui, Run/S&P, ir kai dažnis pasislenka daugiau nei riba **RadioInfo subito oltre (Hz)** (RadioInfo iš karto virš (Hz); numatytoji 1000 Hz; maži poslinkiai sumuojami). Tankūs pakeitimai, kaip greitai sukamas VFO, sujungiami: ne daugiau kaip 5 paketai per sekundę, ir visada išsiunčiama paskutinė būsena. Be pakeitimų vis tiek siunčiamas kas 10 sekundžių, kaip N1MM. Paketas turi laukus pagal N1MM dokumentaciją: `Freq` ir `TXFreq` **dešimtimis Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` ir `FocusRadioNr` (šiandien 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (budintis operatorius), `FunctionKeyCaption` (paskutinis naudotas F klavišas), `RadioName` ir `IsConnected` (per CAT prijungtas transiveris).
+
+**Tinklo diapazonų dekoderiai.** Diapazonų dekoderiai, skaitantys N1MM RadioInfo, kaip HRS (Ham Radio Server) **StationLink 8** ir **GhostBD**, perjungia antenas ir filtrus pagal `Freq` ir `RadioNr`: pridėkite prie paskirties vietos diapazonų dekoderio adresą (arba tinklo transliaciją) su prievadu, kurio jis klausosi, dažniausiai 12060. StationLink skalė yra «Hz per unit = 10». Su siuntimu iš karto dekoderis perjungia iškart po diapazono pakeitimo, o ne iki 10 sekundžių vėliau.
 
 **Vie d'invio dei QSO** (QSO siuntimo keliai): kiekvienas užregistruotas QSO išsiunčiamas visais įjungtais keliais, kiek tik norite, kiekvienas su savo formatu, adresu ir prievadu (kelios paskirties vietos su «;»):
 
@@ -1085,6 +1236,17 @@ Su **Invia i QSO a Club Log** (Siųsti QSO į Club Log) kiekvienas ką tik įra�
 **Cerca i nominativi su QRZ** (Ieškoti šaukinių QRZ): po trumpos rašymo pertraukos po lauku rodomas vardas, miestas, lokatorius, QSL manager ir LoTW. Pilni duomenys – su QRZ XML prenumerata; be jos – tik dalis. **Invia i QSO al logbook QRZ** (Siųsti QSO į QRZ logbook; DXpedition arba ir varžybose) su **Chiave API del logbook** (Logbook API raktas), kuris nukopijuojamas iš logbook nustatymų qrz.com svetainėje.
 
 > ℹ Pastaba: Varžybose, kuriose draudžiamos šaukinių duomenų bazės (WRTC), check partial naudoja tik jau dirbtus šaukinius, o N+1 ir QRZ išjungti.
+
+### QLog
+
+[QLog](https://github.com/foldynl/QLog) yra OK1MLG stoties žurnalas. Su **Invia i QSO a QLog** (Siųsti QSO į QLog; Impostazioni › Rete › QLog) kiekvienas įrašytas QSO patenka ir į QLog žurnalą, visose varžybose (pakartotiniai ne). **File › Invia tutto il log a QLog** (Failas › Siųsti visą žurnalą į QLog) siunčia visą žurnalą ir praleidžia QSO, kuriuos QLog jau turi (tas pats šaukinys, diapazonas, režimas ir minutė): galima kartoti nesukuriant dublikatų. Yra du **Metodi** (Metodai):
+
+- **Database (qlog.db)** (Duomenų bazė): YA-CONTEST rašo tiesiai į QLog failą. Tuščias **File qlog.db** (Failas qlog.db) = numatytasis: Windows `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, Linux `~/.local/share/hamradio/QLog/qlog.db` (Flatpak `~/.var/app/io.github.foldynl.QLog/data/hamradio/QLog/qlog.db`), macOS `~/Library/Application Support/hamradio/QLog/qlog.db`; **Sfoglia…** (Naršyti…) kitam failui. Prieš rašydama YA-CONTEST patikrina žurnalo schemos versiją (išbandyta iki 45) ir reikalingus stulpelius: jei jų neatpažįsta, nerašo ir apie tai praneša. Įjungus **Copia di sicurezza** (Atsarginė kopija), prieš pirmą kiekvienos sesijos įrašymą qlog.db nukopijuojamas šalia originalo (`qlog.db.yacontest-data-ora.bak`, laikomos paskutinės 5). **Prova** (Bandyti) atidaro failą tik skaitymui ir parodo jo schemą.
+- **UDP (WSJT-X Logged ADIF)**: YA-CONTEST siunčia kiekvieną QSO taip, kaip WSJT-X, į **Indirizzo UDP di QLog** (QLog UDP adresas; numatytasis 127.0.0.1:2237; QLog: Nustatymai › WSJT-X). Tai saugiausias metodas, kai QLog atidarytas: QLog pats įrašo QSO su savo stoties profiliu. Jei YA-CONTEST taip pat priima iš WSJT-X per 2237, pakeiskite vieną iš dviejų prievadų.
+
+Kas perduodama: šaukinys, data ir laikas, dažnis, diapazonas, režimas ir porežimis, raportai, išsiųsti ir gauti kontroliniai numeriai (STX/SRX ir STX_STRING/SRX_STRING), lokatorius ir atstumas, jei yra, CONTEST_ID (varžybų Cabrillo pavadinimas), operatorius, stoties šaukinys ir lokatorius, DXCC šalis, žemynas, CQ ir ITU zonos (iš cty.dat), galia, komentaras. ADIF laukai be stulpelio QLog (kaip visas YA-CONTEST kontrolinis numeris) patenka į QLog lauką «fields» ir vėl išeina jo ADIF eksportuose.
+
+> ⚠ Dėmesio: Naudojant metodą Database su atidarytu QLog, QSO iš karto būna faile, bet QLog žurnalo lentelė pati neatsinaujina: QLog lentelę perskaito iš naujo, kai keičiate filtrą ar ieškote, kai įrašote QSO QLog arba paleidus iš naujo. YA-CONTEST rašo tik naujas eilutes ir niekada neliečia QLog eilučių: **YA-CONTEST atlikti pataisymai ir ištrynimai nepasiekia QLog** (nė vienu metodu); juos reikia pakartoti QLog.
 
 ## 14. Eksportas ir žurnalo siuntimas
 
@@ -1198,18 +1360,21 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 
 **Amplificatore** (Stiprintuvas): Modello (Modelis), Porta COM dell'ampli (Stiprintuvo COM prievadas), Velocità (Greitis; 0 = modelio standartas), Indirizzo IP (IP adresas; tinklo stiprintuvas; tuščias = COM prievadas), Porta di rete (Tinklo prievadas; 0 = standartinis), Banda automatica (Automatinis diapazonas; numatytasis įjungta).
 
-**Rotore** (Sukimo įrenginys): Tipo (Tipas), Modello Hamlib rotore (Hamlib sukimo įrenginio modelis), Porta rotore (Sukimo įrenginio prievadas), Indirizzo UDP (UDP adresas; numatytasis 127.0.0.1:12000).
+**SO2R (dispositivo OTRSP)** (SO2R, OTRSP įrenginys): Dispositivo (Įrenginys; numatytasis jokio), Porta COM del dispositivo (Įrenginio COM prievadas), Velocità (Greitis; 9600), Cuffie (Ausinės; numatytasis tik transiveris su fokusu), Banda al dispositivo (Diapazonas įrenginiui; išjungta) ir mygtukas **Prova manuale…** (Rankinis bandymas…). Išsamiau 10 skyriuje, «SO2R: OTRSP įrenginys».
+
+**Rotore** (Sukimo įrenginys): Tipo (Tipas), Modello Hamlib rotore (Hamlib sukimo įrenginio modelis), Porta rotore (Sukimo įrenginio prievadas), Indirizzo UDP (UDP adresas; numatytasis 127.0.0.1:12000), Corsa massima (Didžiausia eiga; laipsniai, 360–450, numatytoji 360: virš 360 persidengimas, 10 skyrius).
 
 ### Rete (Tinklas)
 
 | Skiltis | Laukeliai |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (sąrašas arba savas adresas), Indirizzo tuo n. 1 e n. 2 (Jūsų adresas Nr. 1 ir Nr. 2), Connetti all'avvio (Prisijungti paleidžiant) |
-| Altri programmi (Kitos programos) | Messaggi UDP come N1MM e Destinazione (UDP pranešimai kaip N1MM ir Paskirtis); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP prievadas), Indirizzo multicast (Multicast adresas) |
+| Altri programmi (Kitos programos) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP pranešimai kaip N1MM, Paskirtis ir RadioInfo iš karto virš (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP prievadas), Indirizzo multicast (Multicast adresas) |
 | Punteggio online (Rezultatas internete) | Questo contest (Šios varžybos), Tutti i contest (Visos varžybos), Ogni (minuti) (Kas, minutės), contestonlinescore.com su Nominativo e Password COSB (COSB šaukinys ir slaptažodis), contestscope.com, contest.run su Utente e Password (Naudotojas ir slaptažodis), Altri server (Kiti serveriai) su Utente e Password, Ultimo invio (Paskutinis siuntimas) ir Invia ora (Siųsti dabar) |
 | Backup (Atsarginė kopija) | Cartella di copia (Kopijų aplankas) |
 | Club Log | Invia i QSO (Siųsti QSO), Anche nei contest (Ir varžybose), E-mail, Password (Slaptažodis), Nominativo del log (Žurnalo šaukinys), Chiave API (API raktas) |
 | QRZ.com | Cerca i nominativi (Ieškoti šaukinių), Utente (Naudotojas), Password (Slaptažodis), Invia i QSO al logbook (Siųsti QSO į logbook), Anche nei contest (Ir varžybose), Chiave API del logbook (Logbook API raktas) |
+| QLog | Invia i QSO a QLog (Siųsti QSO į QLog), Metodo (Metodas: Database arba UDP), File qlog.db (Failas qlog.db) ir Sfoglia (Naršyti), Copia di sicurezza (Atsarginė kopija), Schemi più recenti (Naujesnės schemos), Indirizzo UDP di QLog (QLog UDP adresas), Prova (Bandyti) |
 | Multi-operatore (Keli operatoriai) | Collega più postazioni (Sujungti kelias darbo vietas), Questa postazione (Ši darbo vieta), Nome (Pavadinimas), Indirizzo della principale (Pagrindinės darbo vietos adresas), Porta TCP (TCP prievadas), Parola segreta (Slaptažodis), Regole di trasmissione (Siuntimo taisyklės), Trasmettitore (Siųstuvas) |
 
 Reikšmės paaiškintos 11, 12 ir 13 skyriuose.
@@ -1222,7 +1387,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 
 | Meniu | Punktai |
 |---|---|
-| File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
+| File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Siųsti visą žurnalą į QLog; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
 | Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Pastaba vykstančiam QSO (Alt+N) |
 | Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
 | Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai (su mygtuku aplankui `voce`); **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes) |
@@ -1265,7 +1430,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+Q | WAE QTC langas: priėmimas arba serijos siuntimas iš už Europos ribų |
 | Shift+Alt+Q | prašo «QTC?» CW arba RTTY režimu |
 | Ctrl+K, Alt+K | CW režime CW klaviatūra; RTTY režime laisvo teksto skydelis |
-| Ctrl+↑ / Ctrl+↓ | ankstesnis / kitas nepakartotinis spotas (perjungia į S&P) |
+| Ctrl+↑ / Ctrl+↓ | ankstesnis / kitas nepakartotinis ir filtrų nepaslėptas spotas (perjungia į S&P; ne siuntimo metu) |
 | PgUp / PgDn | CW greitis ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | sukimo įrenginys į stotį |
@@ -1364,11 +1529,14 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | CAT ir sukimo įrenginiai | Hamlib (LGPL-2.1) |
 | Sukimo įrenginiai ir CALL3 | idėjos ir tvarkyklės iš IC8TEM YA-ROT |
 | Icom per tinklą | perkelta iš wfview (GPL-3), kuris savo ruožtu paremtas kappanhang (HA2NON, ES1AKOS, W6EL) |
+| Nuotolinė stotis IP-TRX-CTRL | protokolas, šifravimas, susiejimas, kodekas ir Icom spektroskopas perimti iš IC8TEM IP-TRX-CTRL (AGPL-3.0, autoriaus pakartotinai panaudota YA-CONTEST pagal GPL-3.0) |
+| Opus | Concentus (BSD-3-Clause, Logan Stromberg), pagal Xiph.Org ir kitų libopus |
 | Italab | iš IC8TEM PC Controller 1K |
 | Garsas | miniaudio |
 | Triukšmo slopinimas SSB | RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas `RNNOISE-BSD.txt`) |
 | Šalys | AD1C cty.dat (country-files.com) |
 | CQ ir ITU zonos | HB9HIL/hamradio-zones-geojson (MIT) |
+| Siuntimas į QLog | duomenų bazės ir UDP pranešimų formatas nustatytas iš OK1MLG QLog kodo (GPL-3) |
 | Sąsaja | Avalonia (MIT); šriftai Inter ir Roboto Mono (SIL Open Font License) |
 | RTTY idėjos | MMTTY (AFC, ATC, krioklys), G3YYD 2Tone (raised cosine, vieno tono mute, Repeat Match) |
 | Balso pranešimai | kaip WavPTT |

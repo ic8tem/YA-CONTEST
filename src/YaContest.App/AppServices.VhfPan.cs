@@ -108,7 +108,7 @@ public sealed partial class AppServices
             {
                 var f = F();
                 if (f <= 0 || Band.FromKHz(f) == null) return true;
-                if (_rig?.Ptt == true) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
+                if (Transmitting) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
                 SetFrequency(Math.Round(f, 2));
                 return true;
             }
@@ -121,7 +121,7 @@ public sealed partial class AppServices
                 var call = g.Call.Trim().ToUpperInvariant();
                 var si = _w.SpotsPanel.Spots.Where(x => string.Equals(x.Call, call, StringComparison.OrdinalIgnoreCase) && Math.Abs(x.FreqKHz - g.FreqKHz) < 1).OrderByDescending(x => x.Time).FirstOrDefault()
                          ?? new SpotItem(g.FreqKHz, call, g.Source is PanLabel.Skimmer or PanLabel.Beacon ? "SKM" : "ON4KST", "", DateTime.UtcNow, "", g.Source is PanLabel.Skimmer or PanLabel.Beacon ? g.Source : "");
-                if (_rig?.Ptt == true) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
+                if (Transmitting) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
                 GoToSpot(si);
                 return true;
             }

@@ -154,6 +154,10 @@ public sealed partial class MainWindow : Window
     public CtyDat? Cty => _cty;
     public double FreqKHz => _freqKHz;
     public Mode CurrentMode => _mode;
+    /// <summary>Vero in Run, falso in S&amp;P (RadioInfo UDP: IsRunning).</summary>
+    public bool IsRunMode => _run;
+    /// <summary>Ultimo tasto funzione usato, es. "F1" (RadioInfo UDP: FunctionKeyCaption).</summary>
+    public string LastFKeyCaption { get; private set; } = "";
     public string CurrentBand => Band.FromKHz(_freqKHz)?.Name ?? "20";
 
     void LoadData()
@@ -1791,6 +1795,7 @@ public sealed partial class MainWindow : Window
     {
         if (!fromLoop) { if (k == 1 && _rpt && _run) _cqLoop = true; else StopCqLoop(); }
         var text = Macro(k);
+        LastFKeyCaption = "F" + k;
         if (MacroGroup() == "SSB") { Services?.PlayVoice(k, Expand("!")); _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return; }
         if (text.Contains("{WIPE}")) { Wipe(); return; }
         if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return; }

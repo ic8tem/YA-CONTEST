@@ -126,7 +126,7 @@ sealed class MainPanadapterHost : IPanadapterHost
     public double RfToIfHz(double rfKHz) => _svc.SdrRfToIfHz(rfKHz);
     public IReadOnlyList<PanLabel> Labels(double loKHz, double hiKHz) => _svc.PanadapterSpots(loKHz, hiKHz).Select(AppServices.ToLabel).ToList();
     public void GoToLabel(PanLabel l) { if (l.Tag is SpotItem si) _svc.GoToSpot(si); }
-    public void SetFrequency(double rfKHz) => _svc.SetFrequency(rfKHz);
+    public void SetFrequency(double rfKHz) { if (!_svc.QsyBlockedByTx()) _svc.SetFrequency(rfKHz); }   // clic sullo spettro: niente QSY in TX
     public void SetSplitTx(double rfKHz) => _svc.SetSplitTx(rfKHz);
     public void SplitOff() => _svc.SplitOff();
     public string SkimmerStatus => _svc.SkimmerStatus;

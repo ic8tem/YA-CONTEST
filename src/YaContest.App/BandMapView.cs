@@ -25,6 +25,9 @@ public sealed class BandMapView : Control
     /// riferimento letto nel commento e modo in cui il moltiplicatore manca (es. "EU-005 →SSB").</summary>
     public IReadOnlyList<(SpotItem Spot, string Status, string? Bust, string Extra)> Items { get; set; } = Array.Empty<(SpotItem, string, string?, string)>();
     public string? Band { get; set; }
+    /// <summary>Frequenze di TUTTI gli spot della banda, anche quelli nascosti dai filtri: occupano la frequenza nel calcolo
+    /// degli spazi liberi per il CQ. Null = quelle degli spot disegnati.</summary>
+    public IReadOnlyList<double>? OccupiedKHz { get; set; }
     public string EmptyMessage { get; set; } = "";
     double _offsetKHz;                       // spostamento con la rotella rispetto alla frequenza della radio
     readonly List<(Rect Box, SpotItem Spot)> _hits = new();
@@ -92,8 +95,8 @@ public sealed class BandMapView : Control
             var mode = Owner?.CurrentMode ?? Mode.CW;
             double need = (mode is Mode.SSB or Mode.AM or Mode.FM ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
             var gapBrush = ParseColor(S.BandmapGapColor, new SolidColorBrush(Color.FromArgb(0x33, 0x38, 0xB0, 0x00)));
-            // tutti gli spot occupano la frequenza, anche i doppi e quelli grigi delle stazioni non collegabili
-            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(Items.Select(i => i.Spot.FreqKHz), b.LowKHz, b.HighKHz, need))
+            // tutti gli spot occupano la frequenza, anche i doppi, quelli grigi delle stazioni non collegabili e quelli nascosti dai filtri
+            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(OccupiedKHz ?? Items.Select(i => i.Spot.FreqKHz).ToList(), b.LowKHz, b.HighKHz, need))
                 if (to > fLo && from < fHi) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
         }
 
@@ -183,6 +186,8 @@ public sealed class BandMapView : Control
         var p = e.GetCurrentPoint(this);
         if (!p.Properties.IsLeftButtonPressed) return;
         var pos = p.Position;
+        // in trasmissione niente QSY né selezione di spot: solo un avviso
+        if (Owner?.Services?.QsyBlockedByTx() == true) { e.Handled = true; return; }
         if (pos.X <= RulerW)
         {
             // clic sul righello: la radio va su quella frequenza

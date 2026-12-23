@@ -279,6 +279,8 @@ public sealed class RotatorBinding
     public double OffsetDeg { get; set; }
     /// <summary>Antenna bidirezionale (dipolo rotativo): basta girare entro 180°.</summary>
     public bool Bidirectional { get; set; }
+    /// <summary>Corsa massima del rotore in gradi (360 = niente overlap; fino a 450 per i rotori con overlap).</summary>
+    public double MaxAzimuthDeg { get; set; } = 360;
 
     public bool Serves(string band, int radio) => (Radio == 0 || Radio == radio) && (Bands.Count == 0 || Bands.Contains(band));
 }
@@ -316,6 +318,8 @@ public sealed class RotatorManager : IDisposable
         {
             double az = Bearing.Norm360(azimuthDeg + b.OffsetDeg);
             if (b.Bidirectional && az >= 180) az -= 180;
+            // overlap: la strada più breve dalla posizione attuale (o dall'ultima comandata se il rotore non la dice)
+            az = Bearing.Overlap(az, b.Rotator.AzimuthDeg ?? b.Rotator.TargetDeg, b.MaxAzimuthDeg, b.Bidirectional ? 180 : 360);
             await b.Rotator.SetAzimuthAsync(az).ConfigureAwait(false);
         }
         return targets;

@@ -944,6 +944,8 @@ Le bande del contest **non bloccano mai** l'amplificatore: fuori contest si lavo
 
 **Alt+L** gira il rotore verso la stazione nel campo nominativo (dall'azimut del paese o dal locatore); **Alt+Maiusc+L** percorso lungo. L'azimut compare nello stato della radio e sulla mappa dei locatori.
 
+**Rotori con overlap.** Alcuni rotori girano oltre il giro completo, fino a 450° (es. Yaesu G-450/G-800/G-1000 con il GS-232, molti SPID). In **Impostazioni › Radio, linguetta Rotore**, la **Corsa massima (gradi)** va da 360 (di serie: niente overlap) a 450. Oltre 360 il programma prende la **strada più breve** dalla posizione attuale: se l'antenna è a 400° (cioè 40° nell'overlap) e chiedi 30°, il rotore va a 390° invece di tornare indietro di 370°; da 350° verso 10° passa per il nord e si ferma a 370°. Una destinazione che con +360° supererebbe la corsa resta quella normale. Se il rotore non dice la sua posizione vale l'ultima comandata. Vale per gs232, spid, easycomm e hamlib (per Hamlib controlla che il modello accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé, prosistel e dcu1 restano fra 0 e 360°.
+
 ## 11. Cluster e spot
 
 In **Impostazioni › Rete…**, sezione **Cluster / RBN / skimmer**, scegli un nodo dall'elenco: 58 nodi pubblici con skimmer CW/RTTY (file `data/clusters.csv`), prima i server RBN, poi i nodi italiani, quelli europei e il resto del mondo. Accanto al nome c'è il tipo di skimmer. Oppure scegli uno dei due **indirizzi tuoi** (host:porta). Con **Connetti all'avvio** il programma si collega col tuo nominativo; di serie è spento.
@@ -973,7 +975,19 @@ Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ulti
 - nei contest IOTA accanto al nominativo c'è il riferimento letto; se il moltiplicatore è già lavorato nel modo dello spot ma manca nell'altro modo sulla stessa banda compare **→SSB** (o **→CW**), e all'arrivo dello spot un breve messaggio in basso («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Vale per tutti i contest i cui moltiplicatori contano per modo;
 - gli spot di bande fuori dal contest non entrano; gli spot di modi fuori dal contest non si mostrano (il modo è quello dichiarato dallo spot, altrimenti si deduce dalla frequenza);
 - **clic** su uno spot: QSY, nominativo nel campo e passaggio in S&P, come N1MM;
-- **Ctrl+Su / Ctrl+Giù**: spot precedente o successivo sulla banda, saltando i doppi.
+- **Ctrl+Su / Ctrl+Giù**: spot precedente o successivo sulla banda, saltando i doppi e gli spot nascosti dai filtri;
+- **durante la trasmissione** (messaggio CW, RTTY o vocale, tastiera CW, PTT chiuso, oppure la radio che dice di essere in TX) il clic sugli spot e sul righello, Ctrl+Su/Giù, il clic sulle etichette e sullo spettro del panadapter e i QSY chiesti dal modulo VHF **non spostano la radio**: compare solo l'avviso «In trasmissione: QSY bloccato». Così un clic distratto non cambia frequenza (e banda dell'ampli o del band decoder) mentre esce RF.
+
+**Filtri.** Il pulsante **Filtri** nel titolo della band map apre un menu; le scelte restano da un avvio all'altro e valgono anche per le etichette del panadapter (e del panadapter del modulo VHF) e per Ctrl+Su/Giù:
+
+- **Nascondi i doppi**;
+- **Nascondi i già collegati (banda e modo)**: anche le stazioni che il regolamento lascerebbe ricollegare;
+- **Solo moltiplicatori**;
+- **Punti minimi**: solo gli spot che varrebbero almeno quei punti (le stazioni non collegabili spariscono);
+- le **fonti**: spot del cluster, RBN e skimmer del cluster, skimmer di questo PC, chat ON4KST (solo panadapter);
+- **Mostra tutto** toglie i filtri.
+
+Con un filtro acceso il pulsante è in grassetto e dice quanti spot nasconde, es. «Filtri (12)». Le stazioni grigie non collegabili restano visibili finché un filtro non le toglie. Gli spot nascosti **contano comunque** come frequenze occupate negli spazi liberi per il CQ: un doppio nascosto non fa apparire uno spazio libero dove in aria c'è qualcuno.
 
 Senza cluster il pannello dice «Cluster non collegato: Impostazioni › Rete.».
 
@@ -1019,7 +1033,11 @@ Tutto in **Impostazioni › Rete…**; con OK i collegamenti ripartono.
 
 ### Altri programmi (UDP)
 
-**Messaggi UDP come N1MM** (verso 127.0.0.1:12060): RadioInfo ogni secondo e spot, per programmi come HamContestMap, rotori e statistiche. I QSO partono dalle vie d'invio.
+**Messaggi UDP come N1MM** (verso 127.0.0.1:12060): RadioInfo e spot, per programmi come HamContestMap, rotori, statistiche e **band decoder di rete**. I QSO partono dalle vie d'invio. Più destinazioni si separano con uno spazio, es. `127.0.0.1:12060 192.168.1.255:12060` (la seconda è il broadcast della rete di casa).
+
+**RadioInfo** parte **subito** a ogni cambio di banda, di modo, di trasmissione (inizio e fine TX), di split o di frequenza di TX, di Run/S&P, e quando la frequenza si sposta più della soglia **RadioInfo subito oltre (Hz)** (di serie 1000 Hz; gli spostamenti piccoli si sommano). I cambi fitti, come il VFO girato in fretta, si raccolgono: al massimo 5 pacchetti al secondo, e parte sempre l'ultimo stato. Senza cambi parte comunque ogni 10 secondi, come N1MM. Il pacchetto ha i campi della documentazione di N1MM: `Freq` e `TXFreq` in **decine di Hz** (14025,37 kHz = 1402537), `Mode` (CW, USB, LSB, RTTY…), `RadioNr`, `ActiveRadioNr` e `FocusRadioNr` (oggi 1), `IsTransmitting`, `IsRunning` (Run = True, S&P = False), `IsSplit`, `OpCall` (l'operatore di turno), `FunctionKeyCaption` (l'ultimo tasto F usato), `RadioName` e `IsConnected` (la radio collegata via CAT).
+
+**Band decoder di rete.** I band decoder che leggono il RadioInfo di N1MM, come lo **StationLink 8** e il **GhostBD** di HRS (Ham Radio Server), commutano antenne e filtri da `Freq` e `RadioNr`: aggiungi alla destinazione l'indirizzo del band decoder (o il broadcast della rete) con la porta che ascolta, di solito 12060. Nello StationLink la scala è «Hz per unit = 10». Con l'invio immediato il band decoder commuta un attimo dopo il cambio di banda, non fino a 10 secondi dopo.
 
 **Vie d'invio dei QSO**: ogni QSO registrato parte su tutte le vie accese, quante se ne vogliono, ciascuna con il suo formato, indirizzo e porta (più destinazioni con «;»):
 
@@ -1198,14 +1216,14 @@ Con OK il contest si riapre e i punti si ricalcolano.
 
 **Amplificatore**: Modello, Porta COM dell'ampli, Velocità (0 = standard del modello), Indirizzo IP (ampli in rete; vuoto = porta COM), Porta di rete (0 = standard), Banda automatica (di serie accesa).
 
-**Rotore**: Tipo, Modello Hamlib rotore, Porta rotore, Indirizzo UDP (di serie 127.0.0.1:12000).
+**Rotore**: Tipo, Modello Hamlib rotore, Porta rotore, Indirizzo UDP (di serie 127.0.0.1:12000), Corsa massima (gradi, 360–450, di serie 360: oltre 360 l'overlap, capitolo 10).
 
 ### Rete
 
 | Sezione | Caselle |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (elenco o indirizzo tuo), Indirizzo tuo n. 1 e n. 2, Connetti all'avvio |
-| Altri programmi | Messaggi UDP come N1MM e Destinazione; WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
+| Altri programmi | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
 | Punteggio online | Questo contest, Tutti i contest, Ogni (minuti), contestonlinescore.com con Nominativo e Password COSB, contestscope.com, contest.run con Utente e Password, Altri server con Utente e Password, Ultimo invio e Invia ora |
 | Backup | Cartella di copia |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
@@ -1265,7 +1283,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+Q | finestra QTC del WAE: ricezione, o invio della serie da fuori Europa |
 | Maiusc+Alt+Q | chiede «QTC?» in CW o RTTY |
 | Ctrl+K, Alt+K | in CW la tastiera CW; in RTTY il riquadro del testo libero |
-| Ctrl+Su / Ctrl+Giù | spot precedente / successivo non doppio (passa in S&P) |
+| Ctrl+Su / Ctrl+Giù | spot precedente / successivo non doppio e non nascosto dai filtri (passa in S&P; non in trasmissione) |
 | PagSu / PagGiù | velocità CW ±2 WPM |
 | Ctrl+PagSu / Ctrl+PagGiù | RIT ±100 Hz |
 | Alt+L | rotore verso la stazione |

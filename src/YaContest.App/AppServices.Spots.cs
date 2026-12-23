@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Bandmap: spot dal cluster filtrati per i modi del contest, stato (doppio / molt. / nuovo) sempre ricalcolato sul log attuale.
+using YaContest.Core.Contest;
 using YaContest.Core.Model;
 using YaContest.Core.Net;
 
@@ -120,9 +121,12 @@ public sealed partial class AppServices
 
     /// <summary>Come <see cref="SpotStatus(SpotItem)"/>, più il peso del moltiplicatore nuovo su quella banda («+4 molt.» nel
     /// WAE sugli 80 m; "" nei contest senza pesi per banda).</summary>
-    public string SpotStatus(SpotItem s, out string weight)
+    public string SpotStatus(SpotItem s, out string weight) => SpotStatus(s, out weight, out _);
+
+    /// <summary>Come sopra, più i punti che varrebbe il QSO (null se non si sa: beacon, non collegabile, niente contest).</summary>
+    public string SpotStatus(SpotItem s, out string weight, out int? points)
     {
-        weight = "";
+        weight = ""; points = null;
         if (s.IsBeacon) return "beacon";   // si ascolta, non si lavora: né nuovo né moltiplicatore
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
@@ -136,6 +140,7 @@ public sealed partial class AppServices
             if (session.Engine.ForbiddenReason(q) != null) return YaContest.Core.Contest.BandGaps.NotWorkable;
             var ev = session.Engine.Evaluate(q, session.Log);
             weight = session.Engine.MultWeightLabel(ev);
+            points = ev.Points;
             return ev.IsDupe ? "doppio" : MainWindow.MultCount(ev) >= 2 ? "molt.2" : MainWindow.MultCount(ev) == 1 ? "molt." : "nuovo";
         }
         catch { return ""; }
@@ -173,20 +178,62 @@ public sealed partial class AppServices
     /// <summary>Ctrl+Su/Giù: spot precedente o successivo sulla banda, saltando doppi e modi fuori contest.</summary>
     public void NextSpot(int dir)
     {
+        if (QsyBlockedByTx()) return;
         var band = _w.CurrentBand;
         var list = _w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x))
             .OrderBy(x => x.FreqKHz).ToList();
         if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
         var f = _w.FreqKHz;
         var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
-        var next = cand.FirstOrDefault(x => SpotStatus(x) is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable));
+        var visible = SpotVisibility();   // i filtri della band map valgono anche qui
+        var next = cand.FirstOrDefault(x => SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts));
         if (next != null) GoToSpot(next);
         else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
+    }
+
+    // ------------------------------------------------------------------ filtri della band map
+
+    /// <summary>Filtri scelti nel menu «Filtri» della band map (salvati nelle impostazioni).</summary>
+    public SpotFilter BandmapFilter() => new SpotFilter
+    {
+        HideDupes = _s.BandmapHideDupes, HideWorked = _s.BandmapHideWorked, OnlyMults = _s.BandmapOnlyMults, MinPoints = Math.Max(0, _s.BandmapMinPoints),
+    }.WithSources(SpotFilter.ParseSources(_s.BandmapHiddenSources));
+
+    /// <summary>Fonte dello spot: skimmer di questo PC, RBN/skimmer del cluster, chat ON4KST o cluster.</summary>
+    public static SpotSource SourceOf(SpotItem s) =>
+        s.IsSkimmer ? SpotSource.Skimmer
+        : s.Spotter.StartsWith("RBN", StringComparison.OrdinalIgnoreCase) ? SpotSource.Rbn
+        : s.Spotter.StartsWith("ON4KST", StringComparison.OrdinalIgnoreCase) ? SpotSource.Kst
+        : SpotSource.Cluster;
+
+    static int ModeGroup(Mode m) => m switch { Mode.CW => 0, Mode.SSB or Mode.AM or Mode.FM => 1, _ => 2 };
+
+    /// <summary>
+    /// Funzione (spot, stato, punti) → si vede? con i filtri di adesso; l'elenco dei già collegati (banda e modo) si legge
+    /// dal log una volta sola. Senza filtri attivi lascia passare tutto. Gli spazi liberi per il CQ non la usano mai.
+    /// </summary>
+    public Func<SpotItem, string, int?, bool> SpotVisibility()
+    {
+        var f = BandmapFilter();
+        if (!f.IsActive) return (_, _, _) => true;
+        HashSet<string>? worked = null;
+        var session = _w.Session;
+        if (f.HideWorked && session != null)
+            lock (session.Log)
+                worked = session.Log.Select(q => q.Call.ToUpperInvariant() + "|" + q.Band + "|" + ModeGroup(q.Mode)).ToHashSet();
+        var cur = _w.CurrentMode;
+        return (s, status, points) =>
+        {
+            bool w = worked != null && Band.FromKHz(s.FreqKHz) is { } b
+                     && worked.Contains(s.Call.ToUpperInvariant() + "|" + b.Name + "|" + ModeGroup(ModeForEvaluation(SpotMode(s), cur)));
+            return f.Passes(new SpotFacts(SourceOf(s), status == "doppio", w, status.StartsWith("molt"), points, s.IsBeacon));
+        };
     }
 
     /// <summary>Clic su uno spot (o Ctrl+Su/Giù): QSY, nominativo nel campo e S&amp;P, come N1MM.</summary>
     public void GoToSpot(SpotItem s)
     {
+        if (QsyBlockedByTx()) return;   // durante la trasmissione niente selezione di spot né QSY
         if (s.IsBeacon)
         {
             // beacon: si va solo ad ascoltare (il nominativo non va nel campo, la trasmissione lì resta bloccata)

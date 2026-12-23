@@ -808,6 +808,24 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>Gira il rotore verso la stazione nel campo nominativo (Alt+L).</summary>
     public bool HasRotor => _rotor != null;
+
+    /// <summary>Rotori che accettano comandi oltre 360° (overlap).</summary>
+    bool RotorTakesOverlap => _s.RotorType is "gs232" or "spid" or "easycomm" or "hamlib";
+
+    /// <summary>
+    /// Gira il rotore verso un azimut (0–360). Con l'overlap (corsa massima oltre 360°) prende la strada più breve dalla
+    /// posizione attuale, comandando anche 360+az quando è più vicino (es. da 400° a 30° si va a 390°, non indietro).
+    /// Restituisce l'azimut comandato.
+    /// </summary>
+    double TurnRotor(double az)
+    {
+        var r = _rotor;
+        az = Bearing.Norm360(az);
+        if (r == null) return az;
+        double cmd = RotorTakesOverlap ? Bearing.Overlap(az, r.AzimuthDeg ?? r.TargetDeg, Math.Clamp(_s.RotorMaxAzimuth, 360, 450)) : az;
+        _ = r.SetAzimuthAsync(cmd);
+        return cmd;
+    }
     double? _lastAutoAz;
 
     /// <summary>Rotazione automatica (facoltativa): gira verso l'azimut dato se è cambiato di più di 3°.</summary>
@@ -817,7 +835,7 @@ public sealed partial class AppServices : IDisposable
         az = Bearing.Norm360(az);
         if (_lastAutoAz is double l && Math.Abs(((az - l + 540) % 360) - 180) < 3) return;
         _lastAutoAz = az;
-        _ = _rotor.SetAzimuthAsync(az);
+        TurnRotor(az);
         _w.Toast($"Rotore → {az:0}° (automatico)");
     }
 
@@ -834,7 +852,7 @@ public sealed partial class AppServices : IDisposable
         }
         if (az == null) { _w.Toast("Direzione sconosciuta (serve il locatore)"); return; }
         var target = Bearing.Norm360(az.Value + (longPath ? 180 : 0));
-        _ = _rotor.SetAzimuthAsync(target);
+        TurnRotor(target);
         _w.Toast($"Rotore → {target:0}°");
     }
 
@@ -1717,7 +1735,7 @@ public sealed partial class AppServices : IDisposable
             {
                 _n1mm = new N1mmBroadcaster();
                 _n1mm.SetTargets(_s.N1mmUdpTarget);
-                _n1mm.StartRadioInfo(() => new[] { _radioSnapshot });
+                StartRadioInfoTimer();   // RadioInfo subito a ogni cambio (al massimo 5 al secondo) e ogni 10 s
             }
             catch (Exception ex) { Diagnostics.Write("UDP N1MM", ex); }
         }
@@ -2066,6 +2084,7 @@ public sealed partial class AppServices : IDisposable
 
     void SetAmpTx(bool tx)
     {
+        _txOn = tx;   // stato di trasmissione (RadioInfo UDP, band map ferma)
         try { if (_ampGuard != null) _ampGuard.SetTransmitting(tx); else _amp?.SetTransmitting(tx); } catch { }
     }
 
@@ -2251,7 +2270,7 @@ public sealed partial class AppServices : IDisposable
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
             else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
             else if (t == "skedalert") SkedAlert(e);
-            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { _ = _rotor.SetAzimuthAsync(Bearing.Norm360(az)); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { TurnRotor(az); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
@@ -2370,12 +2389,6 @@ public sealed partial class AppServices : IDisposable
     public void Tick()
     {
         _ticks++;
-        _radioSnapshot = new N1mmRadioInfo
-        {
-            FreqKHz = _w.FreqKHz, TxFreqKHz = _rig?.TxFreqKHz is double tx && tx > 0 ? RigToRf(tx) : _w.FreqKHz, Mode = _w.CurrentMode.ToString(),
-            MyCall = _s.Station.Call, OpCall = _s.Station.Call, IsSplit = _rig?.Split ?? false,
-            Rotors = _rotor?.Name ?? "",
-        };
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();
         if (_ticks % 2 == 0) { SdrFollow(); UpdateSkimmer(); RefreshResolver(); }

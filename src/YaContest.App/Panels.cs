@@ -236,8 +236,60 @@ public sealed class SpotPanel : UserControl
         var zout = new Button { Content = "−", Padding = new Thickness(6, 0), FontSize = 12 };
         ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
         zin.Click += (_, _) => _view.Zoom(1 / 1.5); zout.Click += (_, _) => _view.Zoom(1.5);
-        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, Children = { zin, zout } };
+        _filterBtn.Padding = new Thickness(6, 0); _filterBtn.FontSize = 12; _filterBtn.Margin = new Thickness(0, 0, 4, 0);
+        _filterBtn.Click += (_, _) => ShowFilterMenu();
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, Children = { _filterBtn, zin, zout } };
         Content = Ui.Panel("Bandmap e cluster", _view, right, manualChapter: 11);
+    }
+
+    readonly Button _filterBtn = new() { Content = "Filtri" };
+
+    /// <summary>Menu dei filtri: doppi, già collegati, solo moltiplicatori, punti minimi, fonti. Si salvano subito.</summary>
+    void ShowFilterMenu()
+    {
+        var s = Owner?.Settings;
+        if (s == null) return;
+        void Changed() { s.Save(); Render(); Owner?.Services?.BandmapFiltersChanged(); }
+        MenuItem Check(string header, bool on, Action<bool> set)
+        {
+            var mi = new MenuItem { Header = header, ToggleType = MenuItemToggleType.CheckBox, IsChecked = on };
+            mi.Click += (_, _) => { set(!on); Changed(); };   // il menu si ricostruisce a ogni apertura
+            return mi;
+        }
+        var menu = new MenuFlyout();
+        menu.Items.Add(Check("Nascondi i doppi", s.BandmapHideDupes, v => s.BandmapHideDupes = v));
+        menu.Items.Add(Check("Nascondi i già collegati (banda e modo)", s.BandmapHideWorked, v => s.BandmapHideWorked = v));
+        menu.Items.Add(Check("Solo moltiplicatori", s.BandmapOnlyMults, v => s.BandmapOnlyMults = v));
+        var pts = new MenuItem { Header = "Punti minimi" };
+        foreach (var n in new[] { 0, 1, 2, 3, 4, 5, 6, 10 })
+        {
+            var mi = new MenuItem { Header = n == 0 ? "tutti" : "almeno " + n, ToggleType = MenuItemToggleType.Radio, GroupName = "ya-bm-pts", IsChecked = s.BandmapMinPoints == n };
+            mi.Click += (_, _) => { s.BandmapMinPoints = n; Changed(); };
+            pts.Items.Add(mi);
+        }
+        menu.Items.Add(pts);
+        menu.Items.Add(new Separator());
+        var hidden = YaContest.Core.Contest.SpotFilter.ParseSources(s.BandmapHiddenSources);
+        foreach (var (src, label) in new[] { (YaContest.Core.Contest.SpotSource.Cluster, "Spot del cluster"), (YaContest.Core.Contest.SpotSource.Rbn, "RBN e skimmer del cluster"),
+                                             (YaContest.Core.Contest.SpotSource.Skimmer, "Skimmer di questo PC"), (YaContest.Core.Contest.SpotSource.Kst, "Chat ON4KST (panadapter)") })
+            menu.Items.Add(Check(label, !hidden.Contains(src), v =>
+            {
+                var h = YaContest.Core.Contest.SpotFilter.ParseSources(s.BandmapHiddenSources);
+                if (v) h.Remove(src); else h.Add(src);
+                s.BandmapHiddenSources = YaContest.Core.Contest.SpotFilter.FormatSources(h);
+            }));
+        menu.Items.Add(new Separator());
+        var reset = new MenuItem { Header = "Mostra tutto (togli i filtri)" };
+        reset.Click += (_, _) => { s.BandmapHideDupes = s.BandmapHideWorked = s.BandmapOnlyMults = false; s.BandmapMinPoints = 0; s.BandmapHiddenSources = ""; Changed(); };
+        menu.Items.Add(reset);
+        menu.ShowAt(_filterBtn);
+    }
+
+    void UpdateFilterButton(bool active, int hiddenCount)
+    {
+        _filterBtn.Content = active ? $"Filtri ({hiddenCount})" : "Filtri";
+        _filterBtn.FontWeight = active ? FontWeight.Bold : FontWeight.Normal;
+        ToolTip.SetTip(_filterBtn, active ? $"Filtri attivi: {hiddenCount} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)" : "Filtri della band map e del panadapter");
     }
 
     public void Add(SpotItem s)
@@ -264,17 +316,27 @@ public sealed class SpotPanel : UserControl
         if (band != _band) { _band = band; _view.ResetScroll(); }
         var svc = Owner?.Services;
         _view.Band = band;
-        _view.Items = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true))
-            .OrderBy(x => x.FreqKHz).Take(200)
-            .Select(s =>
-            {
-                string wt = "";
-                var st = svc?.SpotStatus(s, out wt) ?? "";
-                var ex = svc?.SpotExtra(s) ?? "";
-                if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
-                return (s, st, st == "doppio" ? null : svc?.BustedHint(s), ex);
-            }).ToList();
-        _view.EmptyMessage = svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
+        var all = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true))
+            .OrderBy(x => x.FreqKHz).ToList();
+        // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti
+        var visible = svc?.SpotVisibility() ?? ((_, _, _) => true);
+        var items = new List<(SpotItem, string, string?, string)>();
+        int hiddenCount = 0;
+        foreach (var s in all)
+        {
+            string wt = ""; int? pts = null;
+            var st = svc?.SpotStatus(s, out wt, out pts) ?? "";
+            if (!visible(s, st, pts)) { hiddenCount++; continue; }
+            if (items.Count >= 200) continue;
+            var ex = svc?.SpotExtra(s) ?? "";
+            if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
+            items.Add((s, st, st == "doppio" ? null : svc?.BustedHint(s), ex));
+        }
+        _view.Items = items;
+        _view.OccupiedKHz = all.Select(x => x.FreqKHz).ToList();
+        UpdateFilterButton(svc?.BandmapFilter().IsActive == true, hiddenCount);
+        _view.EmptyMessage = hiddenCount > 0 ? $"Nessuno spot da mostrare: {hiddenCount} nascosti dai filtri."
+            : svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
             : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
             : "Cluster non collegato: Impostazioni › Rete.";
         _view.InvalidateVisual();

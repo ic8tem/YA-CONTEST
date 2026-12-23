@@ -297,6 +297,7 @@ public sealed class ContestHeaderDialog : FormDialog
 public sealed class RadioDialog : FormDialog
 {
     readonly Settings _s;
+    NumericUpDown _rotMax = null!;
     readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
@@ -466,6 +467,7 @@ public sealed class RadioDialog : FormDialog
         _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
         _rotPort = Row("Porta rotore", Combo(ports, s.RotorPort));
         _rotHost = Row("Indirizzo UDP", Tb(s.RotorHost));
+        _rotMax = Row("Corsa massima (gradi)", Num(Math.Clamp(s.RotorMaxAzimuth, 360, 450), 360, 450), "360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.");
         _rotAuto.IsChecked = s.RotorAuto;
         Row("Rotazione automatica", _rotAuto, "Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.");
     }
@@ -539,6 +541,7 @@ public sealed class RadioDialog : FormDialog
         _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);
         _s.DenoiseOutDevice = _nrOut.SelectedItem as string is { } nro && nro != "predefinito" ? nro : "";
         _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? ""; _s.RotorAuto = _rotAuto.IsChecked == true;
+        _s.RotorMaxAzimuth = (int)(_rotMax.Value ?? 360);
         _s.Save();
     }
 }
@@ -596,7 +599,7 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
-    readonly NumericUpDown _wport, _mins;
+    readonly NumericUpDown _wport, _mins, _riThr;
     readonly string? _contestId;
 
     public NetworkDialog(Settings s, YaContest.Core.Contest.ContestDefinition? contest = null, string? scoreStatus = null, Func<Task<string>>? sendScoreNow = null) : base("Rete", 680, 760)
@@ -621,7 +624,8 @@ public sealed class NetworkDialog : FormDialog
         _bmWide = Row("Spazio minimo SSB/AM/FM (Hz)", Num(s.BandmapGapWideHz, 500, 20000));
         Section("Altri programmi");
         _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)" });
-        _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap).");
+        _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap). Per un band decoder di rete (StationLink, HRS) aggiungi il suo indirizzo, es. 192.168.1.50:12060, o il broadcast della rete, es. 192.168.1.255:12060.");
+        _riThr = Row("RadioInfo subito oltre (Hz)", Num(s.N1mmRadioInfoThresholdHz, 10, 100000), "RadioInfo parte subito a ogni cambio di banda, modo, trasmissione e split, e quando la frequenza si sposta di più di questo valore (al massimo 5 pacchetti al secondo, e comunque ogni 10 s). <Freq> è in decine di Hz, come in N1MM (in StationLink «Hz per unit» = 10).");
         _vhfLink = Row("Collegamento modulo VHF", new CheckBox { IsChecked = s.VhfLink, Content = "YA-CONTEST-VHF (chat ON4KST, aircraft scatter)" }, "Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.");
         _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
         _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
@@ -719,7 +723,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? "";
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);

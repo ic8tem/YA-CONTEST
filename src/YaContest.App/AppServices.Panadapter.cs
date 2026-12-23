@@ -54,13 +54,20 @@ public sealed partial class AppServices
     {
         var now = DateTime.UtcNow;
         var res = new List<PanSpot>();
+        var visible = SpotVisibility();   // gli stessi filtri della band map
+        var cluster = new List<SpotItem>();
         foreach (var s in _w.SpotsPanel.Spots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && (now - x.Time).TotalMinutes < 30 && SpotAllowed(x)))
-            res.Add(new PanSpot(s, SpotStatus(s), false, s.Comment));
+        {
+            cluster.Add(s);
+            var st = SpotStatus(s, out _, out var pts);
+            if (visible(s, st, pts)) res.Add(new PanSpot(s, st, false, s.Comment));
+        }
         foreach (var k in KstSpots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && (now - x.TimeUtc).TotalMinutes < 30))
         {
-            if (res.Any(r => !r.Kst && string.Equals(r.Spot.Call, k.Call, StringComparison.OrdinalIgnoreCase) && Math.Abs(r.Spot.FreqKHz - k.FreqKHz) < 1)) continue;   // già spottato dal cluster
+            if (cluster.Any(r => string.Equals(r.Call, k.Call, StringComparison.OrdinalIgnoreCase) && Math.Abs(r.FreqKHz - k.FreqKHz) < 1)) continue;   // già spottato dal cluster
             var si = KstSpotItem(k);
-            res.Add(new PanSpot(si, SpotStatus(si), true, k.Text));
+            var st = SpotStatus(si, out _, out var pts);
+            if (visible(si, st, pts)) res.Add(new PanSpot(si, st, true, k.Text));
         }
         return res;
     }
@@ -81,6 +88,9 @@ public sealed partial class AppServices
         }
         return res.OrderByDescending(p => p.Spot.Time).Take(max).ToList();
     }
+
+    /// <summary>Filtri della band map cambiati: anche il panadapter del modulo VHF si aggiorna subito.</summary>
+    public void BandmapFiltersChanged() { _vhfSpotsSig = ""; Safe(VhfPanTick); }
 
     static SpotItem KstSpotItem(KstSpot k) => new(k.FreqKHz, k.Call, "ON4KST" + (k.Locator.Length > 0 ? " " + k.Locator : ""), k.Text, k.TimeUtc, "");
 

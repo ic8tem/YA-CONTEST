@@ -25,4 +25,21 @@ public interface IRotator : IDisposable
 public static class Bearing
 {
     public static double Norm360(double a) { a %= 360; return a < 0 ? a + 360 : a; }
+
+    /// <summary>
+    /// Rotori con overlap (corsa oltre 360°, fino a <paramref name="maxAzimuthDeg"/>, es. 450°): fra la destinazione
+    /// <paramref name="targetDeg"/> (0–360) e le sue copie +360° (o +180° per un'antenna bidirezionale, con
+    /// <paramref name="periodDeg"/> = 180) che stanno entro la corsa, sceglie quella più vicina alla posizione attuale
+    /// <paramref name="currentDeg"/> (che il rotore può dire anche oltre 360°). Con corsa fino a 360° o posizione
+    /// sconosciuta restituisce la destinazione normale.
+    /// </summary>
+    public static double Overlap(double targetDeg, double? currentDeg, double maxAzimuthDeg, double periodDeg = 360)
+    {
+        double t = Norm360(targetDeg) % periodDeg;
+        if (maxAzimuthDeg <= 360 || currentDeg is not double p || double.IsNaN(p)) return periodDeg < 360 ? t : Norm360(targetDeg);
+        double best = t;
+        for (double c = t + periodDeg; c <= maxAzimuthDeg + 1e-9; c += periodDeg)
+            if (Math.Abs(c - p) < Math.Abs(best - p) - 1e-9) best = c;
+        return best;
+    }
 }

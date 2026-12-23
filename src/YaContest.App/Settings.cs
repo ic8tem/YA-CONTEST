@@ -196,6 +196,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string RotorHost { get; set; } = "127.0.0.1:12000";
     /// <summary>Gira il rotore da solo verso la stazione appena il suo locatore è noto (campo, call history, chat KST).</summary>
     public bool RotorAuto { get; set; }
+    /// <summary>Corsa massima del rotore (360–450°): oltre 360 il programma prende la strada più breve nell'overlap
+    /// (GS-232, SPID, EasyComm, Hamlib). 360 = rotore senza overlap.</summary>
+    public int RotorMaxAzimuth { get; set; } = 360;
 
     // Rete
     public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";
@@ -232,10 +235,18 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int BandmapGapNarrowHz { get; set; } = 500;         // CW, RTTY e digitali
     public int BandmapGapWideHz { get; set; } = 3500;          // SSB, AM, FM
     public double BandmapKHzPerPixel { get; set; } = 0.04;     // zoom (pulsanti + e −)
+    // filtri della band map e delle etichette del panadapter (gli spazi liberi per il CQ contano sempre tutti gli spot)
+    public bool BandmapHideDupes { get; set; }
+    public bool BandmapHideWorked { get; set; }                // già nel log su questa banda e in questo modo
+    public bool BandmapOnlyMults { get; set; }
+    public int BandmapMinPoints { get; set; }                  // 0 = nessun limite
+    public string BandmapHiddenSources { get; set; } = "";     // es. "rbn,kst" (cluster, rbn, skimmer, kst)
     public bool N1mmUdp { get; set; } = true;
     /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>
     public bool VhfLink { get; set; } = true;
     public string N1mmUdpTarget { get; set; } = "127.0.0.1:12060";
+    /// <summary>RadioInfo UDP: spostamento di frequenza (Hz) che fa partire subito un pacchetto (band decoder di rete).</summary>
+    public int N1mmRadioInfoThresholdHz { get; set; } = 1000;
     public bool WsjtxUdp { get; set; }                // ricezione da WSJT-X/JTDX (porta UDP): facoltativa, spenta di default
     public int WsjtxPort { get; set; } = 2237;
     public string WsjtxMulticast { get; set; } = "";   // es. 224.0.0.1 (lo stesso impostato in WSJT-X): più programmi ricevono insieme

@@ -53,7 +53,7 @@ public sealed partial class AppServices
                 var az = YaContest.Core.Geo.Locator.Azimuth(_s.Station.Locator, target[..Math.Min(6, target.Length)]);
                 bool lp = B("longPath");
                 var deg = Bearing.Norm360(az + (lp ? 180 : 0));
-                _ = _rotor.SetAzimuthAsync(deg);
+                TurnRotor(deg);
                 msg.Add($"rotore → {deg:0}°" + (lp ? " (percorso lungo)" : ""));
             }
         }

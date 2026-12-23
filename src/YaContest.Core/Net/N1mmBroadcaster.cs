@@ -113,8 +113,56 @@ public sealed class N1mmRadioInfo
 }
 
 /// <summary>
+/// Quando mandare RadioInfo: subito a ogni cambio che conta per un band decoder (banda, frequenza oltre la soglia,
+/// modo, trasmissione, split e frequenza di TX, Run/S&amp;P, radio attiva), al massimo un pacchetto ogni
+/// <see cref="MinInterval"/> (i cambi più fitti si raccolgono e parte l'ultimo stato), più un «battito» ogni
+/// <see cref="Heartbeat"/> anche se non cambia niente (come N1MM). Una istanza per radio.
+/// </summary>
+public sealed class RadioInfoThrottle
+{
+    /// <summary>Spostamento minimo di frequenza (kHz) che fa partire subito un pacchetto. Gli spostamenti piccoli si
+    /// sommano: conta la distanza dall'ultima frequenza inviata.</summary>
+    public double FreqThresholdKHz { get; set; } = 1.0;
+    public TimeSpan MinInterval { get; set; } = TimeSpan.FromMilliseconds(200);
+    public TimeSpan Heartbeat { get; set; } = TimeSpan.FromSeconds(10);
+
+    N1mmRadioInfo? _sent;
+    DateTime _sentAt = DateTime.MinValue;
+
+    /// <summary>Ultimo stato inviato (null prima del primo invio).</summary>
+    public N1mmRadioInfo? LastSent => _sent;
+
+    /// <summary>Vero se lo stato è cambiato in modo da interessare chi ascolta (band decoder, rotori, statistiche).</summary>
+    public bool IsSignificant(N1mmRadioInfo prev, N1mmRadioInfo cur)
+    {
+        if (N1mmBroadcaster.BandMHz(prev.FreqKHz) != N1mmBroadcaster.BandMHz(cur.FreqKHz)) return true;
+        if (Math.Abs(prev.FreqKHz - cur.FreqKHz) >= FreqThresholdKHz) return true;
+        double ptx = prev.TxFreqKHz > 0 ? prev.TxFreqKHz : prev.FreqKHz, ctx = cur.TxFreqKHz > 0 ? cur.TxFreqKHz : cur.FreqKHz;
+        if (N1mmBroadcaster.BandMHz(ptx) != N1mmBroadcaster.BandMHz(ctx) || Math.Abs(ptx - ctx) >= FreqThresholdKHz) return true;
+        return prev.Mode != cur.Mode || prev.IsTransmitting != cur.IsTransmitting || prev.IsSplit != cur.IsSplit
+            || prev.IsRunning != cur.IsRunning || prev.ActiveRadioNr != cur.ActiveRadioNr || prev.FocusRadioNr != cur.FocusRadioNr
+            || prev.IsConnected != cur.IsConnected || prev.Antenna != cur.Antenna || prev.IsStereo != cur.IsStereo
+            || prev.RadioNr != cur.RadioNr || prev.OpCall != cur.OpCall;
+    }
+
+    /// <summary>Si propone lo stato attuale: vero se va inviato adesso (e allora diventa l'«ultimo inviato»).</summary>
+    public bool Offer(N1mmRadioInfo cur, DateTime now)
+    {
+        var since = now - _sentAt;
+        bool send = _sent == null || since >= Heartbeat || since < TimeSpan.Zero
+                    || (since >= MinInterval && IsSignificant(_sent, cur));
+        if (!send) return false;
+        _sent = cur; _sentAt = now;
+        return true;
+    }
+
+    /// <summary>Dimentica l'ultimo invio: il prossimo stato parte subito.</summary>
+    public void Reset() { _sent = null; _sentAt = DateTime.MinValue; }
+}
+
+/// <summary>
 /// Trasmissioni UDP XML compatibili con N1MM Logger+ (porta predefinita 12060): contactinfo, contactreplace,
-/// contactdelete, RadioInfo (ogni 10 s), spot, AppInfo. Frequenze in unità di 10 Hz come in N1MM.
+/// contactdelete, RadioInfo (a ogni cambio, al massimo 5 al secondo, e ogni 10 s), spot, AppInfo. Frequenze in unità di 10 Hz come in N1MM.
 /// </summary>
 public sealed class N1mmBroadcaster : IDisposable
 {
@@ -254,14 +302,46 @@ public sealed class N1mmBroadcaster : IDisposable
     public void SendRadioInfo(N1mmRadioInfo r) => Send(BuildRadioInfo(r));
     public void SendAppInfo(string dbName, int contestNr, string contestName, string stationName, string myCall) => Send(BuildAppInfo(dbName, contestNr, contestName, stationName, myCall));
 
-    /// <summary>Avvia l'invio periodico di RadioInfo (default ogni 10 s, come N1MM). Il provider può restituire più radio.</summary>
-    public void StartRadioInfo(Func<IEnumerable<N1mmRadioInfo>> provider, TimeSpan? period = null)
+    readonly Dictionary<int, RadioInfoThrottle> _throttles = new();
+    /// <summary>Soglia di frequenza (kHz) per l'invio immediato di RadioInfo.</summary>
+    public double RadioInfoThresholdKHz { get; set; } = 1.0;
+    /// <summary>Battito di RadioInfo anche senza cambi (N1MM: 10 s).</summary>
+    public TimeSpan RadioInfoHeartbeat { get; set; } = TimeSpan.FromSeconds(10);
+    /// <summary>Intervallo minimo fra due RadioInfo della stessa radio (200 ms = al massimo 5 al secondo).</summary>
+    public TimeSpan RadioInfoMinInterval { get; set; } = TimeSpan.FromMilliseconds(200);
+    /// <summary>Pacchetti RadioInfo inviati (per la diagnostica e le prove).</summary>
+    public int RadioInfoSent { get; private set; }
+
+    /// <summary>Stato attuale di una radio: parte subito se è cambiato qualcosa che conta (con il limite di frequenza),
+    /// oppure se è ora del battito. Vero se è partito.</summary>
+    public bool OfferRadioInfo(N1mmRadioInfo r, DateTime? now = null)
+    {
+        RadioInfoThrottle t;
+        lock (_throttles)
+        {
+            if (!_throttles.TryGetValue(r.RadioNr, out t!)) _throttles[r.RadioNr] = t = new RadioInfoThrottle();
+            t.FreqThresholdKHz = RadioInfoThresholdKHz; t.Heartbeat = RadioInfoHeartbeat; t.MinInterval = RadioInfoMinInterval;
+            if (!t.Offer(r, now ?? DateTime.UtcNow)) return false;
+        }
+        SendRadioInfo(r);
+        RadioInfoSent++;
+        return true;
+    }
+
+    /// <summary>
+    /// Avvia RadioInfo: il provider (che può restituire più radio) si legge ogni <paramref name="poll"/> (default 100 ms) e
+    /// il pacchetto parte subito ai cambi (al massimo 5 al secondo) e comunque ogni <see cref="RadioInfoHeartbeat"/>.
+    /// </summary>
+    public void StartRadioInfo(Func<IEnumerable<N1mmRadioInfo>> provider, TimeSpan? poll = null)
     {
         StopRadioInfo();
-        var p = period ?? TimeSpan.FromSeconds(10);
+        var p = poll ?? TimeSpan.FromMilliseconds(100);
+        int busy = 0;
         _radioTimer = new Timer(_ =>
         {
-            try { foreach (var r in provider()) SendRadioInfo(r); } catch { /* mai eccezioni dal timer */ }
+            if (Interlocked.Exchange(ref busy, 1) == 1) return;
+            try { foreach (var r in provider()) OfferRadioInfo(r); } catch { /* mai eccezioni dal timer */ }
+            finally { Volatile.Write(ref busy, 0); }
         }, null, TimeSpan.Zero, p);
     }
 

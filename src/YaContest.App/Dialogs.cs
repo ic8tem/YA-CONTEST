@@ -312,7 +312,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
     readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
-    static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)" };
+    static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)", [Settings.PanSourceRig] = "Spettro della radio (IP-TRX-CTRL o scopio Icom in rete)" };
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn; readonly NumericUpDown _skimCh, _skimSnr;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
@@ -339,6 +339,7 @@ public sealed partial class RadioDialog : FormDialog
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
         _rigctld = Row("Indirizzo rigctld", Tb(s.RigctldHost));
         _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
+        BuildRemoteSection(s, w);
         Section("Tasto Invio");
         _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
             "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
@@ -477,7 +478,78 @@ public sealed partial class RadioDialog : FormDialog
     {
         ["none"] = "nessuna radio", ["hamlib"] = "porta COM / USB (Hamlib)", ["icom-lan"] = "Icom in rete LAN",
         ["kenwood-lan"] = "Kenwood TS-890 / TS-990 in rete LAN", ["rigctld"] = "rigctld esterno",
+        ["ip-trx-ctrl"] = "IP-TRX-CTRL (server remoto)",
     };
+
+    // ------------------------------------------------------------------ IP-TRX-CTRL (server remoto)
+    TextBox _rmHost = null!, _rmCode = null!;
+    NumericUpDown _rmCtl = null!, _rmAud = null!, _rmBuf = null!;
+    ComboBox _rmWide = null!, _rmOut = null!, _rmMic = null!;
+    CheckBox _rmMicOn = null!;
+    TextBlock _rmPairInfo = null!;
+    string? _rmNewKey, _rmNewFp;   // abbinamento fatto in questa finestra (vale con OK)
+    static readonly Dictionary<string, string> WideModes = new()
+    {
+        ["auto"] = "Automatico (solo con collegamento stabile)", ["always"] = "Sempre", ["never"] = "Mai (solo comandi e audio in cuffia)",
+    };
+
+    void BuildRemoteSection(Settings s, MainWindow w)
+    {
+        Section("IP-TRX-CTRL (radio remota attraverso il server accanto alla radio)");
+        _rmHost = Row("Indirizzo del server", Tb(s.RemoteHost),
+            "Collegamento «IP-TRX-CTRL (server remoto)»: YA-CONTEST fa da client di IP-TRX-CTRL (di IC8TEM). IP o nome del PC con il server: in rete locale, con una VPN, " +
+            "oppure l'IP pubblico della stazione con le due porte inoltrate sul router. Il ritrovo automatico sui broker MQTT del client IP-TRX-CTRL qui non c'è.");
+        _rmCtl = Row("Porta di controllo (TCP)", Num(s.RemoteControlPort, 0, 65535), "Sul server: Impostazioni › PORTE APERTE SUL ROUTER › Controllo, poi «Usa queste porte» (le porte automatiche cambiano a ogni avvio).");
+        _rmAud = Row("Porta audio (TCP)", Num(s.RemoteAudioPort, 0, 65535), "La seconda porta scelta sul server (Audio).");
+        var pairRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        _rmCode = new TextBox { Width = 170, Watermark = "482 913 0571" };
+        var pairBtn = new Button { Content = "Abbina" };
+        var forgetBtn = new Button { Content = "Dimentica" };
+        pairRow.Children.Add(_rmCode); pairRow.Children.Add(pairBtn); pairRow.Children.Add(forgetBtn);
+        Row("Numero di abbinamento", pairRow,
+            "Una volta sola: sul server apri «Abbina un nuovo client» e scrivi qui il numero di 10 cifre (vale 10 minuti), oppure il codice fisso di 12 cifre se sul server è attivo " +
+            "(i client abbinati col codice fisso di solito partono in solo ascolto: si cambia sul server). La chiave resta nelle impostazioni di YA-CONTEST come una password.");
+        _rmPairInfo = Row("Abbinamento", Ui.Text(s.RemoteKey.Length > 0 ? "abbinato · impronta " + s.RemoteFingerprint : "non abbinato", 12));
+        pairBtn.Click += async (_, _) =>
+        {
+            string host = (_rmHost.Text ?? "").Trim(); int port = (int)(_rmCtl.Value ?? 0);
+            if (host.Length == 0 || port <= 0) { _rmPairInfo.Text = "scrivi prima indirizzo e porta di controllo del server"; return; }
+            pairBtn.IsEnabled = false;
+            _rmPairInfo.Text = "abbinamento in corso (calcolo delle chiavi, qualche secondo)…";
+            try
+            {
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+                var key = await YaContest.Radio.IpTrx.IpTrxClient.PairAsync(host, port, _rmCode.Text ?? "", cts.Token);
+                _rmNewKey = Convert.ToBase64String(key);
+                _rmNewFp = YaContest.Radio.IpTrx.IpTrxCrypto.Fingerprint(key);
+                System.Security.Cryptography.CryptographicOperations.ZeroMemory(key);
+                _rmCode.Text = "";
+                _rmPairInfo.Text = "abbinato · impronta " + _rmNewFp + " (confrontala con quella del server; vale con OK)";
+            }
+            catch (Exception ex) { _rmPairInfo.Text = "abbinamento non riuscito: " + ErrorText.Of(ex); }
+            finally { pairBtn.IsEnabled = true; }
+        };
+        forgetBtn.Click += (_, _) => { _rmNewKey = ""; _rmNewFp = ""; _rmPairInfo.Text = "abbinamento tolto (vale con OK)"; };
+        _rmWide = Row("Flusso a banda larga", Combo(WideModes.Values, WideModes.GetValueOrDefault(s.RemoteWideband, WideModes["auto"])),
+            "Banda larga = panadapter dal server (e audio verso la radio un po' migliore). Automatico: passa solo se la linea è stabile (perdita < 1 %, jitter < 20 ms, " +
+            "ritardo < 250 ms per 10 s) e si sospende se peggiora (perdita > 3 %, jitter > 40 ms o ritardo > 400 ms): restano comandi e audio in cuffia. " +
+            "Lo stato è nella barra in basso («Remoto: banda larga» / «Remoto: solo comandi e audio») e nel panadapter.");
+        var pcOuts = new List<string> { "predefinito" };
+        try { pcOuts.AddRange(YaContest.Radio.Audio.Denoiser.PlaybackDevices()); } catch { }
+        _rmOut = Row("Cuffie del PC", Combo(pcOuts, string.IsNullOrEmpty(s.RemoteAudioOut) ? "predefinito" : s.RemoteAudioOut),
+            "L'audio della radio remota si ascolta dalle cuffie o dagli altoparlanti COLLEGATI AL PC (non dalla radio, che è lontana). Con la riduzione del rumore accesa passa per RNNoise.");
+        _rmBuf = Row("Riserva audio in cuffia (ms)", Num(s.RemoteAudioBufferMs, 60, 500), "Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = meno buchi ma più ritardo.");
+        var mics = new List<string> { "predefinito" };
+        try { mics.AddRange(YaContest.Rtty.RttyEngine.CaptureDevices().Select(d => d.Name)); } catch { }
+        _rmMic = Row("Microfono del PC", Combo(mics, string.IsNullOrEmpty(s.RemoteMicIn) ? "predefinito" : s.RemoteMicIn));
+        _rmMicOn = Row("", new CheckBox { IsChecked = s.RemoteMicOn, Content = "Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)" },
+            "I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.");
+        if (w.Services?.RemoteClient is { } rc)
+        {
+            var t = rc.Telemetry;
+            Row("Stato", Ui.Text($"{rc.Status}" + (t.PttInfo.Length > 0 ? $" · sul server: {t.PttInfo}" : "") + (t.RigName.Length > 0 ? $" · radio {t.RigName}" : ""), 12));
+        }
+    }
     readonly List<RigCatalog.Entry> _rigs;
     readonly ComboBox _modelCb;
     readonly TextBox _lanHost, _lanUser, _lanPass, _ampHost;
@@ -514,6 +586,12 @@ public sealed partial class RadioDialog : FormDialog
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
+        _s.RemoteHost = (_rmHost.Text ?? "").Trim(); _s.RemoteControlPort = (int)(_rmCtl.Value ?? 0); _s.RemoteAudioPort = (int)(_rmAud.Value ?? 0);
+        if (_rmNewKey != null) { _s.RemoteKey = _rmNewKey; _s.RemoteFingerprint = _rmNewFp ?? ""; }
+        _s.RemoteWideband = WideModes.FirstOrDefault(kv => kv.Value == _rmWide.SelectedItem as string).Key ?? "auto";
+        _s.RemoteAudioOut = _rmOut.SelectedItem as string is { } ro && ro != "predefinito" ? ro : "";
+        _s.RemoteMicIn = _rmMic.SelectedItem as string is { } rm && rm != "predefinito" ? rm : "";
+        _s.RemoteMicOn = _rmMicOn.IsChecked == true; _s.RemoteAudioBufferMs = (int)(_rmBuf.Value ?? 150);
         _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true; _s.RigLanAudio = _lanAudio.IsChecked == true;
         _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;

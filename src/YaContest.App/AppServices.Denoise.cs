@@ -24,6 +24,7 @@ public sealed partial class AppServices
     void StartDenoise()
     {
         StopDenoise();
+        if (RemoteDenoise()) return;   // radio remota (IP-TRX-CTRL): RNNoise sta nel percorso delle cuffie
         if (!_s.DenoiseOn) { _w.SetDenoiseStatus("", null); return; }
         if (!Denoiser.Available)
         {
@@ -83,6 +84,7 @@ public sealed partial class AppServices
     /// <summary>Cambio di modo: la rete lavora solo in fonia, negli altri modi l'audio passa com'è.</summary>
     void DenoiseMode(Mode m)
     {
+        RemoteModeChanged(m);
         if (_dn == null) return;
         try { _dn.Active = Denoiser.IsVoiceMode(m); } catch { }
         UpdateDenoiseStatus();
@@ -110,7 +112,7 @@ public sealed partial class AppServices
         if (_s.DenoiseOn)
         {
             StartDenoise();
-            if (_dn != null) _w.Toast("Riduzione del rumore accesa: ascolta dalle cuffie collegate al PC (la radio dà sempre l'audio originale)");
+            if (_dn != null || _itcPhones != null) _w.Toast("Riduzione del rumore accesa: ascolta dalle cuffie collegate al PC (la radio dà sempre l'audio originale)");
         }
         else { StopDenoise(); _w.SetDenoiseStatus("", null); _w.Toast("Riduzione del rumore spenta"); }
     }

@@ -19,16 +19,16 @@ public sealed partial class AppServices
     /// <summary>La sorgente I/Q accesa del panadapter, se c'è.</summary>
     IIqSource? PanDevice => PanFromIcom ? _icom : _sdr;
     /// <summary>Transverter fra la sorgente I/Q del panadapter e la frequenza vera.</summary>
-    Transverter PanXvtr => PanFromIcom ? RigXvtr : SdrXvtr;
+    Transverter PanXvtr => PanFromIcom || PanFromRig ? RigXvtr : SdrXvtr;
 
     /// <summary>Il centro dello spettro segue la radio a ogni QSY (IC-7610): la cascata scorre di lato invece di ripartire.</summary>
-    public bool PanCenterFollowsRig => PanFromIcom;
+    public bool PanCenterFollowsRig => PanFromIcom || PanFromRig;
 
     /// <summary>Nome della sorgente del panadapter per titoli e messaggi.</summary>
-    public string PanSourceName => PanFromIcom ? "IC-7610" : "SDRplay";
+    public string PanSourceName => PanFromIcom ? "IC-7610" : PanFromRig ? (RemoteActive ? "radio remota (IP-TRX-CTRL)" : "scopio della radio") : "SDRplay";
 
     /// <summary>Testo del panadapter finché non arrivano dati (stato dell'IC-7610 o dell'SDRplay).</summary>
-    public string PanadapterWaitText => PanFromIcom
+    public string PanadapterWaitText => PanFromRig ? RigPanWaitText() : PanFromIcom
         ? (_icom == null ? "IC-7610 spento" : "IC-7610: " + (_icomStatus.Length > 0 ? _icomStatus : "in attesa dei dati I/Q…"))
         : _sdr != null ? "In attesa dei dati dell'SDR…" : "SDRplay spento";
 
@@ -109,7 +109,7 @@ public sealed partial class AppServices
     public void PanadapterSourceChanged()
     {
         if (_pan == null) return;
-        if (PanFromIcom == (_icom != null)) { PanFollowRig(); return; }
+        if (!PanFromRig && PanFromIcom == (_icom != null)) { PanFollowRig(); return; }
         ClosePanadapter();
         if (!OpenPanadapter()) _w.ClosePanadapterWindow();   // la nuova sorgente non parte: il motivo è già nel messaggio
     }

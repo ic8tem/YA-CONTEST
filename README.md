@@ -58,6 +58,7 @@ Libreria RTTY nativa (CMake, MinGW per Windows): `native/ionotty/build.sh all`. 
 - CW: idee e decodificatore da [CWKey](https://github.com/IZ0JNY/CWKey) di IZ0JNY (GPL-3); DeepCW di e04 ([deepcw-engine](https://github.com/e04/deepcw-engine), MIT, modello in `models/`, porting in C# di IZ0JNY) con [ONNX Runtime](https://onnxruntime.ai) (MIT, Microsoft), non nella versione per Windows 7.
 - CAT e rotori: [Hamlib](https://hamlib.github.io/) (LGPL); protocolli dei rotori da YA-ROT di IC8TEM.
 - Icom in rete (protocollo UDP di RS-BA1): porting in C# da [wfview](https://gitlab.com/eliggett/wfview) (GPL-3), a sua volta basato su kappanhang (HA2NON, ES1AKOS, W6EL).
+- Stazione remota con IP-TRX-CTRL: protocollo, cifratura (AES-256-GCM, ECDH P-256), abbinamento, Opus e scopio Icom da IP-TRX-CTRL di IC8TEM (AGPL-3.0), riusati dall'autore in YA-CONTEST sotto GPL-3.0; Opus in C# con [Concentus](https://github.com/lostromb/concentus) (BSD-3-Clause, Logan Stromberg, da libopus di Xiph.Org e altri).
 - Paesi: cty.dat di AD1C (country-files.com). Confini delle zone CQ e ITU: HB9HIL/hamradio-zones-geojson (MIT).
 - Interfaccia: Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License).
 - Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).

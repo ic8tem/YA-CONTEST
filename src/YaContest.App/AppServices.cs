@@ -175,6 +175,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _ptt?.Dispose()); _ptt = null;
         Safe(() => _tci?.Dispose()); _tci = null;
         Safe(() => _rotor?.Dispose()); _rotor = null;
+        StopRemote();
         Safe(() => _rig?.Dispose()); _rig = null;
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
@@ -651,7 +652,9 @@ public sealed partial class AppServices : IDisposable
                     });
                     lan.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Kenwood LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(lan);
-                    if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan));
+                    // audio TX attenuato come IP-TRX-CTRL di IC8TEM (misura di open890rc su ARCP-890: la radio arriva al fondo scala
+                    // molto prima del PCM pieno); da verificare alla radio con l'ALC
+                    if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan, new YaContest.Radio.Kenwood.KenwoodLanAudioSettings { TxGain = KenwoodTs890TxGain }));
                     int model = is990 || _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
                     _rig = new HamlibRig(new HamlibRigOptions { Model = model, DisplayName = RigName(model), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
                     break;
@@ -668,11 +671,16 @@ public sealed partial class AppServices : IDisposable
                         EnableAudio = _s.RigLanAudio,
                     });
                     if (_s.RigLanAudio && icom.Audio != null) AttachLanAudio(icom.Audio);
+                    _icomLan = icom;   // scopio della radio per il panadapter (sorgente «spettro della radio»)
                     icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(icom);
                     _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
                     break;
                 }
+                case "ip-trx-ctrl":
+                    // radio della stazione attraverso un server IP-TRX-CTRL (di IC8TEM): CAT, PTT, CW e audio cifrati in rete
+                    _rig = StartRemoteRig();
+                    break;
                 case "rigctld":
                     var (h, p) = HostPort(_s.RigctldHost, 4532);
                     _rig = new RigctldRig(h, p) { ModeOptions = ModeOptions() };
@@ -697,7 +705,8 @@ public sealed partial class AppServices : IDisposable
         // PTT
         try
         {
-            _ptt = _s.PttMethod switch
+            // radio remota: il PTT passa sempre dal protocollo di IP-TRX-CTRL (DTR/RTS e VOX del PC non arrivano alla radio)
+            _ptt = RemoteActive && _rig != null ? new PttController(PttMethod.Cat, null, _rig) : _s.PttMethod switch
             {
                 "cat" when _rig != null => new PttController(PttMethod.Cat, null, _rig),
                 "dtr" => LinePort(PttPortName) is { } pd ? new PttController(PttMethod.Dtr, pd) : null,
@@ -712,7 +721,9 @@ public sealed partial class AppServices : IDisposable
         // Keyer CW
         try
         {
-            switch (_s.CwKeyer)
+            // radio remota: macro e testo CW vanno al server come testo; lì escono col metodo impostato sul server
+            if (RemoteActive && _itcRig != null) { _cw = new YaContest.Radio.IpTrx.IpTrxCwKeyer(_itcRig); _cw.SetSpeed(_s.CwWpm); }
+            else switch (_s.CwKeyer)
             {
                 case "winkeyer" when _s.CwPort.Length > 0:
                     var port = _s.CwPort;
@@ -770,6 +781,9 @@ public sealed partial class AppServices : IDisposable
 
         StartRotor();
     }
+
+    /// <summary>Guadagno dell'audio TX verso il TS-890S in rete (IP-TRX-CTRL KenwoodKnsLink.TxAttenuation).</summary>
+    const float KenwoodTs890TxGain = 0.09f;
 
     RigModeOptions ModeOptions() => new() { RttyAsAfsk = _s.RttyTx == "afsk", DataModeMeans = _s.RttyTx == "afsk" ? Mode.RTTY : Mode.DIGI };
 
@@ -941,6 +955,9 @@ public sealed partial class AppServices : IDisposable
 
     public void SetFrequency(double khz)
     {
+        // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stesso stato «in trasmissione» del programma, _rig.Ptt);
+        // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
+        if (RemoteActive && _rig is { Ptt: true }) { _w.Toast("QSY bloccato: in trasmissione"); return; }
         Remember(_w.FreqKHz);
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
@@ -949,6 +966,7 @@ public sealed partial class AppServices : IDisposable
 
     public void SetMode(Mode m)
     {
+        if (RemoteActive && _rig is { Ptt: true }) { _w.Toast("Cambio di modo bloccato: in trasmissione"); return; }
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m));
         UpdateRx(m);
     }
@@ -1315,11 +1333,12 @@ public sealed partial class AppServices : IDisposable
 
     static int LanTxQueued(YaContest.Radio.Ports.ILanAudio a) => a switch
     {
-        YaContest.Radio.Kenwood.KenwoodLanAudio k => k.TxQueued, YaContest.Radio.Icom.IcomLanAudio i => i.TxQueued, _ => 0,
+        YaContest.Radio.Kenwood.KenwoodLanAudio k => k.TxQueued, YaContest.Radio.Icom.IcomLanAudio i => i.TxQueued, YaContest.Radio.IpTrx.IpTrxAudio r => r.TxQueued, _ => 0,
     };
     static void LanClearTx(YaContest.Radio.Ports.ILanAudio? a)
     {
         if (a is YaContest.Radio.Kenwood.KenwoodLanAudio k) k.ClearTx(); else if (a is YaContest.Radio.Icom.IcomLanAudio i) i.ClearTx();
+        else if (a is YaContest.Radio.IpTrx.IpTrxAudio r) r.ClearTx();
     }
 
     public void AbortTx()

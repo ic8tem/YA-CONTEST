@@ -263,7 +263,73 @@ public sealed class IcomLanTransport : Ports.IPortTransport
             if (gen != _generation) return;
             q = _rxq;
         }
+        var sc = _scope;
+        if (sc != null)
+        {
+            // righe dello scopio (27 00): solo al panadapter. Sono molte e lunghe e Hamlib le prenderebbe per risposte
+            var lines = new List<byte[]>();
+            d = IcomScopeParser.Split(d, lines);
+            foreach (var f in lines)
+                if (sc.Feed(f) is { } line) { try { ScopeLine?.Invoke(line); } catch { } }
+            if (d.Length == 0) return;
+        }
         try { q?.Add(d); } catch (InvalidOperationException) { }
+    }
+
+    // ---------------------------------------------------------------- scopio (panadapter dalla radio, come IP-TRX-CTRL 0.5.x)
+
+    volatile IcomScopeParser? _scope;
+    long _scopeKick;
+
+    /// <summary>Righe dello spettro dallo scopio della radio (dal thread di ricezione).</summary>
+    public event Action<IcomScopeLine>? ScopeLine;
+    /// <summary>Profilo della radio collegata (dal nome in rete o dall'indirizzo CI-V), se è tra quelle note.</summary>
+    public IcomRadioProfile? Profile => IcomRadioProfiles.Detect(RadioName, RadioCivAddress ?? 0);
+    public bool ScopeEnabled => _scope != null;
+    public string ScopeStatus { get; private set; } = "";
+
+    /// <summary>
+    /// Accende o spegne lo scopio sul flusso CI-V di rete (27 10 / 27 11). Acceso, le righe 27 00 non arrivano più a Hamlib
+    /// ma a <see cref="ScopeLine"/>; se per 5 s non ne arrivano si riaccende l'uscita (la radio la spegne quando cambiano
+    /// le impostazioni dello scopio).
+    /// </summary>
+    public void EnableScope(bool on)
+    {
+        if (on)
+        {
+            var prof = Profile;
+            if (prof is { ScopeAmpMax: 0 }) { ScopeStatus = $"{prof.Key}: scopio in rete non ancora disponibile"; return; }
+            _scope ??= new IcomScopeParser { AmpMax = prof?.ScopeAmpMax ?? 160 };
+            KickScope();
+        }
+        else
+        {
+            var had = _scope != null;
+            _scope = null;
+            if (had && IsConnected && RadioCivAddress is byte a) foreach (var c in IcomScopeParser.EnableCommands(a, false)) WriteCiv(c);
+            ScopeStatus = "";
+        }
+    }
+
+    void KickScope()
+    {
+        var sc = _scope;
+        if (sc == null || !IsConnected || RadioCivAddress is not byte a) return;
+        sc.RadioAddr = a;
+        _scopeKick = _clock.ElapsedMilliseconds;
+        foreach (var c in IcomScopeParser.EnableCommands(a)) WriteCiv(c);
+        ScopeStatus = $"scopio di {RadioName ?? "radio"} (CI-V {a:X2}h) sul flusso di rete";
+    }
+
+    void WriteCiv(byte[] frame) { try { Write(frame, 0, frame.Length); } catch (IOException) { } }
+
+    void ScopeWatchdog()
+    {
+        var sc = _scope;
+        if (sc == null || !IsConnected) return;
+        long now = _clock.ElapsedMilliseconds;
+        bool stale = (DateTime.UtcNow - sc.LastLineUtc).TotalSeconds > 5;
+        if (stale && now - _scopeKick > 5000) KickScope();
     }
 
     void OnFailure(int gen, string msg, bool permanent)
@@ -323,6 +389,7 @@ public sealed class IcomLanTransport : Ports.IPortTransport
                 else SetState(IcomLanState.Reconnecting, $"Icom LAN: {lost}; nuovo tentativo tra poco", lost);
             }
             else if (startNew) StartAttempt(IcomLanState.Reconnecting);
+            else ScopeWatchdog();
         }
         catch (Exception ex) { Trace?.Invoke("Icom LAN: " + ex.Message); }
         finally { Volatile.Write(ref _supBusy, 0); }

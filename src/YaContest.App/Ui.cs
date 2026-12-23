@@ -57,7 +57,9 @@ public static class Ui
             DockPanel.SetDock(q, Dock.Right); head.Children.Add(q);
         }
         if (right != null) { DockPanel.SetDock(right, Dock.Right); head.Children.Add(right); }
-        head.Children.Add(Text(title, 12, true));
+        // il titolo cede lo spazio ai pulsanti: con il riquadro stretto si accorcia con «…» invece di finire sotto
+        var tt = Text(title, 12, true); tt.TextTrimming = TextTrimming.CharacterEllipsis; ToolTip.SetTip(tt, title);
+        head.Children.Add(tt);
         var dp = new DockPanel();
         var hb = new Border { Child = head, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(hb, Dock.Top);

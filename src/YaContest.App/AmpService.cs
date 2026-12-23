@@ -10,17 +10,29 @@ using YaContest.Radio.Ports;
 namespace YaContest.App;
 
 /// <summary>Stato comune di un amplificatore per la barra di stato.</summary>
+/// <param name="Phase">Fase dell'accensione/spegnimento da mostrare (es. «RISCALDAMENTO 1:42», «RAFFREDDAMENTO»); vuoto = nessuna.</param>
+/// <param name="NoAnswer">L'amplificatore non risponde (forse è spento).</param>
+/// <param name="CanPowerOn">Il programma lo può accendere (linee DTR/RTS).</param>
 public sealed record AmpView(
     bool Connected, bool? Operate, bool Transmitting, string Band,
-    double? ForwardW, double? ReflectedW, double? Swr, double? TemperatureC, string Fault, string Info)
+    double? ForwardW, double? ReflectedW, double? Swr, double? TemperatureC, string Fault, string Info,
+    string Phase = "", bool NoAnswer = false, bool CanPowerOn = false)
 {
     public static AmpView Off(string info = "") => new(false, null, false, "", null, null, null, null, "", info);
+
+    public const string NoAnswerText = "Amplificatore non risponde: è acceso?";
 
     /// <summary>Testo per la barra: «OPER 20m 850 W ROS 1.3 42 °C».</summary>
     public string Compact()
     {
-        if (!Connected) return "Ampli: " + (Info.Length > 0 ? Info : "non collegato");
-        var p = new List<string> { Operate == true ? (Transmitting ? "TX" : "OPER") : Operate == false ? "STBY" : "?" };
+        if (!Connected)
+        {
+            if (NoAnswer) return "Ampli: non risponde, è acceso?" + (CanPowerOn ? " (clic = accendi)" : "") + (Phase.Length > 0 ? " · " + Phase : "");
+            return "Ampli: " + (Info.Length > 0 ? Info : "non collegato") + (Phase.Length > 0 ? " · " + Phase : "");
+        }
+        var p = new List<string>();
+        if (Phase.Length > 0) p.Add(Phase);
+        p.Add(Operate == true ? (Transmitting ? "TX" : "OPER") : Operate == false ? "STBY" : "?");
         if (Band.Length > 0) p.Add(Band.EndsWith("m") || Band.EndsWith("cm") ? Band : Band + "m");
         if (ForwardW is double f && !double.IsNaN(f)) p.Add($"{f:0} W");
         if (Swr is double s && !double.IsNaN(s) && s >= 1) p.Add("ROS " + s.ToString("0.0", CultureInfo.InvariantCulture));
@@ -48,6 +60,12 @@ public abstract class AmpAdapter : IDisposable, IAmpTarget
     public abstract Task Reset();
     public abstract void FollowKHz(double khz);
     public virtual void SetTransmitting(bool tx) { }
+    /// <summary>Il programma sa accendere l'amplificatore (ACOM: impulso su DTR/RTS).</summary>
+    public virtual bool CanPowerOn => false;
+    public virtual Task PowerOn() => Task.FromException(new NotSupportedException("questo amplificatore non si accende dal programma"));
+    /// <summary>«Amplificatore non risponde: è acceso?» (una volta per ogni silenzio): l'interfaccia propone di accenderlo.</summary>
+    public event Action? NoAnswer;
+    protected void RaiseNoAnswer() { try { NoAnswer?.Invoke(); } catch { } }
     public abstract void Dispose();
 
     public static readonly Dictionary<string, string> Types = new()
@@ -97,10 +115,25 @@ sealed class AcomAdapter : AmpAdapter
         {
             PortName = s.AmpPort, Family = s.AmpType == "acom2000a" ? AcomFamily.Acom2000A : AcomFamily.SolidState, Baud = s.AmpBaud, FollowRigBand = s.AmpFollowBand,
         });
-        _a.StatusChanged += st => Raise(new AmpView(st.Responding, st.IsOperate, st.IsTransmitting, st.BandName, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Alarm?.Text ?? "", ""));
+        _a.StatusChanged += st => Raise(Map(st, CanPowerOn));
         _a.ConnectionChanged += (dst, msg) => { if (dst != DeviceStatus.Connected) Raise(AmpView.Off(msg)); };
         _a.Fault += f => Warn("Ampli ACOM: " + f.Text);
+        _a.NoAnswer += () => { Warn(AmpView.NoAnswerText + (CanPowerOn ? " Clic sullo stato dell'ampli per accenderlo." : "")); RaiseNoAnswer(); };
     }
+
+    /// <summary>Stato ACOM → stato comune, con riscaldamento/raffreddamento come fase.</summary>
+    internal static AmpView Map(AcomStatus st, bool canPowerOn)
+    {
+        string phase = "";
+        if (st.WarmingUp) phase = st.WarmupRemainingS is > 0 and var l ? $"RISCALDAMENTO {l / 60}:{l % 60:00}" : "RISCALDAMENTO: attesa alta tensione";
+        else if (st.Cooling) phase = "RAFFREDDAMENTO" + (st.CoolingElapsedS is int c ? $" {c / 60}:{c % 60:00}" : "");
+        else if (st.OperateLocked && st.Responding) phase = "HV non confermata";
+        return new AmpView(st.Responding, st.IsOperate, st.IsTransmitting, st.BandName, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Alarm?.Text ?? "", "",
+            phase, st.NoAnswer, canPowerOn);
+    }
+
+    public override bool CanPowerOn => _a.Settings.PowerOnLines != AcomPowerLines.None;
+    public override Task PowerOn() => _a.PowerOnAsync();
     public override Task StartAsync() => _a.StartAsync();
     public override Task SetOperate(bool on) => on ? _a.OperateAsync() : _a.StandbyAsync();
     public override Task Reset() => _a.ResetErrorsAsync();

@@ -427,4 +427,79 @@ public class AcomTests
         Assert.Contains(near.LineLog, l => l.Line == "RTS" && l.Level);
         Assert.False(near.Dtr); Assert.False(near.Rts);
     }
+
+    [Fact]
+    public void Acom2000A_Warmup_HighVoltage_Cooling()
+    {
+        var (amp, _, _, sim) = Create(new AcomSettings { PortName = "MEM", Family = AcomFamily.Acom2000A, Acom2000AMeasure = "it", WarmupSeconds = 2 });
+        using var _s = sim; using var _a = amp;
+        Assert.True(amp.StartAsync().Wait(3000));
+        Assert.True(Wait(() => sim.Got2.Any(x => x.Body == "Mit")));
+
+        // «1» POWER ON: riscaldamento con conto alla rovescia, OPER bloccato
+        sim.Send(From2000A("1"));
+        Assert.True(Wait(() => amp.Status.WarmingUp && amp.Status.WarmupRemainingS is > 0 and <= 2));
+        Assert.True(amp.Status.OperateLocked);
+        Assert.False(amp.Status.HighVoltageOn);
+        var ex = Assert.Throws<AggregateException>(() => amp.OperateAsync().Wait(2000));
+        Assert.Contains("riscaldamento", ex.InnerException!.Message);
+        Assert.DoesNotContain(sim.Got2, x => x.Body == "O");
+
+        // tempo scaduto ma senza conferma: resta bloccato
+        Assert.True(Wait(() => amp.Status.WarmupRemainingS == 0, 5000));
+        Assert.True(amp.Status.OperateLocked);
+        Assert.Throws<AggregateException>(() => amp.OperateAsync().Wait(2000));
+
+        // «2» HV ON: fine del riscaldamento, OPER consentito
+        sim.Send(From2000A("2"));
+        Assert.True(Wait(() => amp.Status.HighVoltageOn == true && !amp.Status.WarmingUp && !amp.Status.OperateLocked));
+        Assert.Equal(AcomMode.Standby, amp.Status.Mode);
+        Assert.True(amp.OperateAsync().Wait(2000));
+        Assert.True(Wait(() => sim.Got2.Any(x => x.Body == "O" && x.To == 0x41)));
+
+        // spegnimento: «2» HV OFF, «3» raffreddamento, «4» spento
+        Assert.True(amp.PowerOffAsync().Wait(2000));
+        sim.Send(From2000A("2"));
+        sim.Send(From2000A("3"));
+        Assert.True(Wait(() => amp.Status.Cooling && amp.Status.Mode == AcomMode.TurningOff && amp.Status.HighVoltageOn == false));
+        Assert.True(amp.Status.OperateLocked);
+        sim.Send(From2000A("4"));
+        Assert.True(Wait(() => !amp.Status.Cooling && amp.Status.Mode == AcomMode.Off));
+    }
+
+    [Fact]
+    public void Acom2000A_HighVoltageFromMeasure_UnlocksOperate()
+    {
+        // collegamento a un amplificatore già acceso: niente «1»/«2», l'alta tensione arriva dalla misura «l»
+        var (amp, _, _, sim) = Create(new AcomSettings { PortName = "MEM", Family = AcomFamily.Acom2000A, Acom2000AMeasure = "pl" });
+        using var _s = sim; using var _a = amp;
+        Assert.True(amp.StartAsync().Wait(3000));
+        sim.Send(From2000A("S"));
+        Assert.True(Wait(() => amp.Status.Mode == AcomMode.Standby));
+        Assert.True(Wait(() => amp.Status.OperateLocked));   // alta tensione non ancora nota
+        sim.Send(From2000A("p00l" + Acom2000AProtocol.EncodeHex(180, 2)));   // 2880 V
+        Assert.True(Wait(() => amp.Status.HighVoltageOn == true && !amp.Status.OperateLocked));
+        Assert.Equal(2880.0, amp.Status.HighVoltageV);
+    }
+
+    [Fact]
+    public void Acom_NoAnswer_RaisedOnce_ThenClearedByReply()
+    {
+        var (amp, _, near, sim) = Create(new AcomSettings { PortName = "MEM", Family = AcomFamily.Acom2000A, NoAnswerMs = 600, SilenceTimeoutMs = 500, PowerOnPulseMs = 100 });
+        using var _s = sim; using var _a = amp;
+        int raised = 0;
+        amp.NoAnswer += () => Interlocked.Increment(ref raised);
+        Assert.True(amp.StartAsync().Wait(3000));
+        Assert.True(Wait(() => amp.Status.NoAnswer && raised == 1));
+        Thread.Sleep(800);
+        Assert.Equal(1, raised);   // una volta sola per ogni silenzio
+
+        // accensione dal programma: impulso DTR/RTS e riscaldamento stimato da subito
+        Assert.True(amp.PowerOnAsync().Wait(3000));
+        Assert.Contains(near.LineLog, l => l.Line == "DTR" && l.Level);
+        Assert.True(Wait(() => amp.Status.WarmingUp));
+
+        sim.Send(From2000A("1"));
+        Assert.True(Wait(() => !amp.Status.NoAnswer && amp.Status.Responding));
+    }
 }

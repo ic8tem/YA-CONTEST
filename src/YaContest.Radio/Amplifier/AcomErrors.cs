@@ -185,9 +185,14 @@ public static class AcomErrors
         _ => $"Avviso {v}",
     };
 
-    /// <summary>Guasto "Exx yy" dell'ACOM 2000A: il protocollo non elenca i testi, che stanno nel manuale d'uso.</summary>
+    /// <summary>
+    /// Guasto "Exx yy" dell'ACOM 2000A. Né il protocollo né il manuale d'uso ufficiale (ACOM 2000A User's Manual,
+    /// luglio 2020, tabella 8-1) danno la corrispondenza fra il numero xx e il testo: il manuale elenca i messaggi del
+    /// display in ordine alfabetico, senza codici. Il testo vero si legge sul display del telecomando (RCU); le
+    /// traduzioni dei messaggi con i rimedi sono nel manuale di YA-CONTEST.
+    /// </summary>
     public static AcomFault Acom2000AFault(int code, int parameter, bool fromAntennaUnit = false) =>
         new(code, AcomSeverity.SoftFault,
-            (fromAntennaUnit ? "Unità d'antenna: errore " : "Errore ") + $"E{code:X2} (parametro {parameter:X2}): vedi la tabella degli errori nel manuale ACOM 2000A",
+            (fromAntennaUnit ? "Unità d'antenna: errore " : "Errore ") + $"E{code:X2} (parametro {parameter:X2}): il messaggio è sul display del telecomando ACOM",
             parameter);
 }

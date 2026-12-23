@@ -130,6 +130,7 @@ public sealed partial class AppServices : IDisposable
         StartRadio();
         StartDenoise();
         StartAmp();
+        StartSo2r();
         StartNetwork();
         OnContestChanged();
         if (_s.StartupNotice is { Length: > 0 } notice) { _s.StartupNotice = null; _s.Save(); _w.Toast(notice); }
@@ -141,6 +142,7 @@ public sealed partial class AppServices : IDisposable
         StartRadio();
         StartDenoise();
         StartAmp();
+        StartSo2r();
         StartNetwork();
         OnContestChanged();
         _w.RefreshAll();
@@ -178,7 +180,8 @@ public sealed partial class AppServices : IDisposable
         _ports.Clear(); _rigPort = null;
         Safe(() => _lanAudio?.Dispose()); _lanAudio = null;
         Safe(() => _lanPort?.Dispose()); _lanPort = null;
-        Safe(() => _amp?.Dispose()); _amp = null; _ampGuard = null; _w.SetAmpStatus("");
+        StopSo2r();
+        Safe(() => _amp?.Dispose()); _amp = null; _ampGuard = null; _ampNoAnswerShown = false; _w.SetAmpStatus("");
     }
 
     static void Safe(Action a) { try { a(); } catch (Exception ex) { Diagnostics.Write("Arresto", ex); } }
@@ -575,16 +578,38 @@ public sealed partial class AppServices : IDisposable
             }, () => _w.Session?.Def.Bands, m => Ui(() => _w.Toast(m)));
             a.Changed += v => { Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0)); try { g.OnStateChanged(); } catch { } };
             a.Alert += m => Ui(() => _w.Toast(m));
+            a.NoAnswer += () => Ui(() => AmpNoAnswerNotice(a));
             _w.SetAmpStatus(a.View.Compact());
             _ = a.StartAsync().ContinueWith(t => { if (t.IsFaulted) Ui(() => _w.SetAmpStatus("Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception), true)); });
         }
         catch (Exception ex) { Diagnostics.Write("Amplificatore", ex); _w.Toast("Amplificatore: " + ErrorText.Of(ex)); }
     }
 
-    /// <summary>Amplificatore: OPER/STBY (clic sulla barra di stato).</summary>
+    bool _ampNoAnswerShown;
+
+    /// <summary>«Amplificatore non risponde: è acceso?» con il pulsante «Accendi» (una volta per avvio dell'amplificatore).</summary>
+    void AmpNoAnswerNotice(AmpAdapter a)
+    {
+        if (!ReferenceEquals(a, _amp) || _ampNoAnswerShown || !a.View.NoAnswer) return;
+        _ampNoAnswerShown = true;
+        var text = AmpView.NoAnswerText + "\n\nNessuna risposta dall'amplificatore da 5 secondi. Controlla che sia acceso e che il cavo seriale sia collegato alla porta scelta in Impostazioni › Radio, keyer e audio › Amplificatore." +
+            (a.CanPowerOn ? "\n\n«Accendi» manda l'impulso di accensione sulle linee DTR/RTS della porta (serve il cavo che porta queste linee all'ingresso di accensione). Lo stesso fa un clic sullo stato dell'ampli in basso." : "");
+        new NoticeDialog("Amplificatore", text, a.CanPowerOn ? "Accendi" : null, a.CanPowerOn ? () => AmpPowerOn() : null).Show(_w);
+    }
+
+    /// <summary>Accensione dell'amplificatore da computer (ACOM: impulso su DTR/RTS).</summary>
+    public void AmpPowerOn()
+    {
+        var a = _amp; if (a == null) return;
+        _w.Toast("Ampli: impulso di accensione…");
+        _ = a.PowerOn().ContinueWith(t => Ui(() => _w.Toast(t.IsFaulted ? "Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception) : "Ampli: impulso di accensione mandato")));
+    }
+
+    /// <summary>Amplificatore: OPER/STBY (clic sulla barra di stato); se non risponde e si può, lo accende.</summary>
     public void AmpToggleOperate()
     {
         var a = _amp; if (a == null) return;
+        if (a.View.NoAnswer && a.CanPowerOn) { AmpPowerOn(); return; }
         _ = a.SetOperate(a.View.Operate != true).ContinueWith(t => { if (t.IsFaulted) Ui(() => _w.Toast("Ampli: " + ErrorText.Of(t.Exception!.InnerException ?? t.Exception))); });
     }
 
@@ -658,7 +683,7 @@ public sealed partial class AppServices : IDisposable
 
         if (_rig != null)
         {
-            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
             _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); });
             _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); if (st == DeviceStatus.Connected) _ = ReadRigPitchAsync(); });
             var rig = _rig;
@@ -2053,6 +2078,7 @@ public sealed partial class AppServices : IDisposable
             if (msg.Length > 0) Ui(() => _w.Toast(msg));
             if (!ok) return false;
         }
+        await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
         SetAmpTx(true);   // l'ampli non cambia banda mentre si trasmette
         var l = _link;
         if (l == null) return true;
@@ -2067,6 +2093,7 @@ public sealed partial class AppServices : IDisposable
     void SetAmpTx(bool tx)
     {
         try { if (_ampGuard != null) _ampGuard.SetTransmitting(tx); else _amp?.SetTransmitting(tx); } catch { }
+        So2rSetTransmitting(tx);
     }
 
     // ------------------------------------------------------------------ eco del testo trasmesso

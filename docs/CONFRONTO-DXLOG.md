@@ -91,7 +91,7 @@ alta (si usa in ogni gara), media (utile a molti), bassa (casi particolari).
 | WinKeyer completo (iambic A/B, ultimatic, hang time, potenziometro) | parziale — `WinkeyerKeyer.cs` | bassa | Esporre i parametri |
 | Tono laterale dal PC per keying su porta COM | parziale — keyer audio | bassa | — |
 | Voice keyer interno o della radio; registrazione Maiusc+F | parziale — riproduce i WAV, ma non li registra dal programma | media | Registrare i WAV dal microfono con Maiusc+F1…F7 |
-| Interfacce SO2R: microHAM, OTRSP, YCCC SO2R Mini, porta parallela | no | media | Prima OTRSP (protocollo testuale aperto, seriale): commuta TX/RX e cuffie |
+| Interfacce SO2R: microHAM, OTRSP, YCCC SO2R Mini, porta parallela | parziale (OTRSP: driver, impostazioni, pannello di prova; una radio sola) | media | `src/YaContest.Radio/So2r/OtrspDevice.cs`: TX prima del PTT, cuffie mono/stereo/invertito, BAND/AUX. Mancano seconda radio e seconda riga |
 | Rotore: girare verso il corrispondente SP/LP, stop | sì — Alt+L / Alt+Maiusc+L | — | Manca lo stop |
 | Selettore d'antenna RX/TX per banda, antenna RX 1…7 | no | bassa | — |
 | Pedale: PTT, "RX wait" | no (PTT hardware fuori dal programma) | bassa | — |

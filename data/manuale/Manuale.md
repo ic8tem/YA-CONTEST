@@ -930,6 +930,62 @@ Le bande del contest **non bloccano mai** l'amplificatore: fuori contest si lavo
 
 > ATTENZIONE: Il programma controlla solo le trasmissioni che passano da lui. PTT a pedale, VOX o tasto collegato alla radio, e gli amplificatori che seguono la radio da soli (CAT, BCD, Flex), sfuggono al controllo: il programma può solo mettere l'ampli in STBY. Per un blocco sicuro serve l'hardware (per esempio la linea INHIBIT del KPA500 e del KPA1500).
 
+#### ACOM 2000A: riscaldamento, alta tensione e «non risponde»
+
+All'accensione le valvole del 2000A si scaldano per **2 minuti e mezzo** (manuale ACOM, par. 4.1; meno se lo riaccendi entro un minuto dallo spegnimento). In questo tempo l'amplificatore resta in STBY e si trasmette solo con la radio.
+
+- Nella barra in basso compare **RISCALDAMENTO 2:13** con il conto alla rovescia. Il conto parte dal messaggio «accensione eseguita» dell'amplificatore, o dall'impulso di accensione mandato dal programma.
+- **OPER resta bloccato** finché l'amplificatore non conferma l'alta tensione: messaggio «HV ON», passaggio in OPERATE, oppure misura dell'alta tensione sopra 1000 V. Se il conto arriva a zero senza conferma, la barra mostra **RISCALDAMENTO: attesa alta tensione** e OPER resta bloccato. Il clic su OPER mostra il motivo.
+- Se il programma si collega a un 2000A già acceso, l'alta tensione arriva in un paio di secondi dalle misure (coppia «pl» nelle misure di serie). Finché non arriva, la barra mostra **HV non confermata**.
+- Dopo lo spegnimento (comando o pulsante del telecomando) compare **RAFFREDDAMENTO** con i minuti passati: le ventole girano finché l'amplificatore non si spegne da solo.
+
+**Amplificatore non risponde: è acceso?** Se l'amplificatore (ACOM S o 2000A) non manda nulla per 5 secondi, compare questo avviso. Se il programma sa accenderlo (linee DTR/RTS, di serie tutte e due), l'avviso ha il pulsante **Accendi**: manda l'impulso sulle linee DTR/RTS della porta (3 secondi per il 2000A, 1 per gli S). Il protocollo del 2000A non ha un comando di accensione: serve il cavo che porta DTR/RTS all'ingresso di accensione. Finché l'amplificatore tace, anche il **clic sullo stato** dell'ampli lo accende invece di fare OPER/STBY. Dopo uno spegnimento comandato l'avviso non compare, ma il clic per accendere resta.
+
+**Messaggi d'errore del 2000A.** L'amplificatore manda gli errori come numero (Exx) e parametro. Né il protocollo né il manuale ufficiale dicono a quale testo corrisponde ogni numero, quindi la barra mostra «Errore Exx (parametro yy): il messaggio è sul display del telecomando ACOM». Il testo vero è sul display. Sotto, i messaggi della tabella 8-1 del manuale ACOM 2000A (luglio 2020), tradotti, con il rimedio consigliato. Gli avvisi V1–V4 (togli il pilotaggio, pilotaggio troppo alto, dati utente persi, avviso batteria) hanno già il loro nome.
+
+| Messaggio sul display | In italiano | Cosa fare |
+|---|---|---|
+| ADC - OVERFLOW | convertitore A/D fuori scala | SP5 |
+| ANTENNA CONTROL UNIT MALFUNCTION | guasto dell'unità di controllo d'antenna | controlla il cavo fra la presa INTERFACE e l'unità d'antenna |
+| ANTENNA RELAY CLOSED IT SHOULD BE OPEN / OPEN IT SHOULD BE CLOSED | relè d'antenna chiuso (o aperto) quando non dovrebbe | CTR |
+| ARC FAULT | scarica (arco) | riprova; controlla cavo, selettore, antenna e terra (contatti allentati, isolamento) |
+| AUTOMATIC PROTECTION DRIVE POWER REMOVED | protezione automatica: pilotaggio tolto | il pilotaggio non è stato tolto entro 10 s da «REMOVE AND REDUCE DRIVE POWER» |
+| BAND SWITCH SYSTEM MALFUNCTION | guasto del commutatore di banda | SP5 |
+| BIAS CONTROL MALFUNCTION / BIAS TOO LOW AT POWER ON / BIAS VOLTAGE TOO LOW | guasto o tensione di polarizzazione troppo bassa | SP5; CTR |
+| CAT CONNECTION FAULT | guasto del collegamento CAT | controlla il cavo CAT e le impostazioni CAT di amplificatore e radio |
+| COVER INTERLOCK OPEN | interruttore di sicurezza del coperchio aperto | controlla il coperchio; SP5 |
+| DETECTED RF POWER AT WRONG TIME | RF presente nel momento sbagliato | potenza indotta da un trasmettitore vicino? CTR; SP5 |
+| DRIVE FREQUENCY OUT OF RANGE | frequenza di pilotaggio fuori gamma | controlla la frequenza della radio; SP5 |
+| DRIVE POWER TOO HIGH | pilotaggio troppo alto | RPA |
+| EXCESSIVE G2 CURRENT / EXCESSIVE PLATE CURRENT | corrente di griglia schermo / anodica eccessiva | RPA |
+| FREQUENCY VIOLATION | frequenza non consentita | serve l'abilitazione del rivenditore per quella banda (licenza) |
+| FRONT / REAR TUBE EXHAUST TEMP TOO HIGH | aria d'uscita della valvola anteriore / posteriore troppo calda | prese d'aria (dietro) e uscita (sopra le valvole) libere; RPA |
+| G1: EXCESSIVE GRID CURRENT | corrente di griglia controllo eccessiva | RPA |
+| G2: CURRENT TOO HIGH | corrente di griglia schermo troppo alta | RPA |
+| G2 CONTROL CIRCUIT MALFUNCTION | guasto del circuito della griglia schermo | SP5 |
+| G2 VOLTAGE TOO HIGH / TOO LOW | tensione di griglia schermo troppo alta / bassa | SP5; RPA |
+| HEATER CURRENT / VOLTAGE TOO HIGH / TOO LOW | corrente / tensione dei filamenti fuori limite | RETE |
+| HEATERS ON BEFORE TIMEOUT STARTED | filamenti accesi prima dell'inizio del tempo d'attesa | SP5 |
+| HIGH VOLTAGE TOO HIGH / TOO LOW | alta tensione troppo alta / bassa | RETE |
+| HV TOO LOW AT POWER ON | alta tensione troppo bassa all'accensione | controlla il collegamento del trasformatore (manuale ACOM, par. 2.3); RETE |
+| IG2 / IG1 / Ip = … mA SHOULD BE ZERO, Ip PRESENT: SHOULD BE ZERO | corrente di griglia schermo / controllo / anodica presente quando dovrebbe essere zero | SP5 |
+| INPUT RELAY CLOSED IT SHOULD BE OPEN | relè d'ingresso chiuso quando dovrebbe essere aperto | CTR; SP5 |
+| LOAD / TUNE CAPACITOR SYSTEM MALFUNCTION | guasto del condensatore LOAD / TUNE | SP5 |
+| LOSS OF STORED DATA CHECK BATTERY PLEASE | dati memorizzati persi: controlla la batteria | manuale ACOM, par. 8.2 |
+| LOW BATTERY DATA IS IN DANGER | batteria scarica, dati a rischio | manuale ACOM, par. 8.2 |
+| LOW AIRFLOW | flusso d'aria insufficiente | prese d'aria libere; RPA |
+| LOW GAIN | guadagno basso | RPA; controlla il cavo fra l'uscita della radio e l'ingresso dell'ampli |
+| MICROPROCESSOR CONFLICT / QSK BREAK in FAULT PROCESSOR CONFLICT | conflitto del microprocessore / guasto del QSK | SP5 (per il QSK anche CTR) |
+| MOTOR VOLTAGE TOO HIGH / TOO LOW | tensione dei motori troppo alta / bassa | RETE (troppo bassa: controlla anche il trasformatore) |
+| REFLECTED POWER TOO HIGH | riflessa troppo alta | controlla cavo, selettore, antenna e terra; regola l'antenna per il ROS minimo o usa un accordatore; prova un'altra antenna; RF indotta da un trasmettitore vicino? |
+| REMOVE AND REDUCE DRIVE POWER | togli e riduci il pilotaggio | RPA |
+| RF PLATE = … V / RF GRID = … W SHOULD BE ZERO | RF sull'anodo / in griglia quando dovrebbe essere zero | SP5; CTR |
+| SCREEN VOLTAGE ON BEFORE TIMEOUT OVER | tensione di schermo presente prima della fine dell'attesa | SP5 |
+| +5V, +/-12V, +24V/+48V TOO HIGH (TOO LOW) | alimentazione interna fuori limite | RETE |
+
+Abbreviazioni: **SP5** = spegni l'amplificatore per 5 minuti e riprova; **RPA** = riduci il pilotaggio della radio e fai l'AUTO TUNE; **RETE** = controlla la tensione di rete e che corrisponda al cambiatensione; **CTR** = controlla il cavo di comando dalla radio all'ingresso KEY-IN.
+
+
 ### Rotori
 
 | Tipo | Collegamento |
@@ -943,6 +999,30 @@ Le bande del contest **non bloccano mai** l'amplificatore: fuori contest si lavo
 **Rotazione automatica** (facoltativa, casella in Impostazioni › Radio, linguetta Rotore): quando il locatore della stazione nel campo nominativo è noto (scritto, dalla call history o dalla chat KST), dopo 1,2 secondi senza scrivere il rotore gira da solo verso di lei; non si muove per differenze sotto i 3°.
 
 **Alt+L** gira il rotore verso la stazione nel campo nominativo (dall'azimut del paese o dal locatore); **Alt+Maiusc+L** percorso lungo. L'azimut compare nello stato della radio e sulla mappa dei locatori.
+
+### SO2R: dispositivo OTRSP
+
+YA-CONTEST comanda i commutatori SO2R con il protocollo **OTRSP** (Open Two Radio Switching Protocol di K1XM): YCCC SO2R Box, SO2RDuino, PIEXX SO2RXlate, SO2R MINI e simili. Si imposta in **Impostazioni › Radio, keyer e audio › SO2R**.
+
+| Casella | Di serie | Cosa fa |
+|---|---|---|
+| Dispositivo | nessuno | OTRSP |
+| Porta COM del dispositivo | | porta seriale (anche virtuale) del commutatore |
+| Velocità | 9600 | 9600 8N1 secondo il protocollo |
+| Cuffie | solo la radio col fuoco | mono (RX1/RX2), stereo con la radio 1 a sinistra (RX1S/RX2S), stereo invertito (RX1R/RX2R) |
+| Banda al dispositivo | spenta | a ogni cambio di banda manda BAND1 e AUX1 con il codice BCD Yaesu (160 m = 1, 80 = 2, 40 = 3, 30 = 4, 20 = 5, 17 = 6, 15 = 7, 12 = 8, 10 = 9, 6 m = 10), per le uscite ausiliarie usate come decodificatore di banda |
+
+Cosa fa il programma:
+
+- All'avvio chiede nome e firmware (**?NAME**, **?FW**) e li mostra nella barra; alcuni dispositivi non rispondono, e i comandi partono comunque. Poi manda **TX1** e la scelta delle cuffie per la radio col fuoco.
+- **Prima di ogni trasmissione** del programma (CW, RTTY, voce, TUNE) porta il fuoco di trasmissione sulla radio che trasmette (TX1/TX2) e aspetta 20 ms per i relè. **Mai durante la trasmissione**: il comando viene rifiutato.
+- Le cuffie seguono la radio col fuoco, nel modo scelto. Se il dispositivo non sa fare lo stereo, o l'invertito, usa quello che sa fare (regola del protocollo).
+- Se il dispositivo chiede di interrompere la trasmissione (evento **$AB**, per esempio perché hai cambiato radio dal suo pannello durante il PTT), il programma la interrompe.
+- PTT e CW possono passare dalle linee RTS (PTT) e DTR (CW) della stessa porta: scegli quella porta per il PTT (rts) e per il CW (dtr) nella linguetta **Trasmissione**.
+
+**Prova manuale**: il pulsante **Prova manuale…** apre un pannello con TX1, TX2, RX1, RX2, RX1S, RX2S, RX1R, RX2R, l'uscita AUX1 e le query «?» (ping), ?NAME, ?FW, ?TX e ?RX. Sotto c'è il registro di quello che passa sulla porta. Usa il dispositivo già acceso, oppure apre la porta scelta nella finestra.
+
+> ATTENZIONE: Oggi YA-CONTEST comanda **una radio sola**: il fuoco è sempre sulla radio 1, e la radio 2 si prova solo dal pannello manuale. Per il SO2R completo mancano la seconda radio (CAT), la seconda riga d'inserimento, i tasti per scambiare il fuoco e lo stereo (come Ctrl+Alt di DXLog) e il CQ alternato fra le due radio. Il protocollo è stato provato con un dispositivo simulato, non con un commutatore vero.
 
 ## 11. Cluster e spot
 
@@ -1197,6 +1277,8 @@ Con OK il contest si riapre e i punti si ricalcolano.
 **Schermo**: **Disegno software** per finestra nera, sfarfallio o blocchi con driver video vecchi; vale dal prossimo avvio.
 
 **Amplificatore**: Modello, Porta COM dell'ampli, Velocità (0 = standard del modello), Indirizzo IP (ampli in rete; vuoto = porta COM), Porta di rete (0 = standard), Banda automatica (di serie accesa).
+
+**SO2R (dispositivo OTRSP)**: Dispositivo (di serie nessuno), Porta COM del dispositivo, Velocità (9600), Cuffie (di serie solo la radio col fuoco), Banda al dispositivo (spenta) e il pulsante **Prova manuale…**. Dettagli nel capitolo 10, «SO2R: dispositivo OTRSP».
 
 **Rotore**: Tipo, Modello Hamlib rotore, Porta rotore, Indirizzo UDP (di serie 127.0.0.1:12000).
 

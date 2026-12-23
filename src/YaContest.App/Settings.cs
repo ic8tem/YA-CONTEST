@@ -54,6 +54,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string AmpOutOfBand { get; set; } = "stby";
     public bool AmpAutoOperate { get; set; } = true;
     public bool AmpContestBandWarn { get; set; }
+    // SO2R: dispositivo OTRSP (none | otrsp), porta, velocità, cuffie (mono | stereo | reverse), banda su AUX/BAND
+    public string So2rDevice { get; set; } = "none";
+    public string So2rPort { get; set; } = "";
+    public int So2rBaud { get; set; } = 9600;
+    public string So2rHeadphones { get; set; } = "mono";
+    public bool So2rSendBand { get; set; }
     public bool AmpFollowBand { get; set; } = true;     // banda dell'ampli dalla frequenza della radio     // Kenwood KNS: account amministratore (altrimenti utente registrato)
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;

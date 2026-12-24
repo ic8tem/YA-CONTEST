@@ -52,7 +52,7 @@ public sealed class AircraftFeed
         }));
         if (_s.AdsbFi) tries.Add(("adsb.fi", async () =>
         {
-            using var r = await _http.GetAsync($"https://opendata.adsb.fi/api/v2/lat/{F(mid.Lat)}/lon/{F(mid.Lon)}/dist/{nm:0}", ct);
+            using var r = await _http.GetAsync($"https://opendata.adsb.fi/api/v3/lat/{F(mid.Lat)}/lon/{F(mid.Lon)}/dist/{nm:0}", ct);
             r.EnsureSuccessStatusCode();
             return AircraftParsers.ParseV2(await r.Content.ReadAsStringAsync(ct), DateTime.UtcNow);
         }));

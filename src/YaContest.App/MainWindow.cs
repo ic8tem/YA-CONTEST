@@ -382,7 +382,11 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Informazioni e crediti", () => _ = new AboutDialog().ShowDialog(this)),
         };
-        var bar = new Menu { ItemsSource = new[] { file, edit, view, conf, help }, VerticalAlignment = VerticalAlignment.Center };
+        // pulsanti GitHub e Ko-fi, in coda alla barra dei menu
+        MenuItem Link(string text, string url) { var m = Item(text, () => { try { _ = Launcher.LaunchUriAsync(new Uri(url)); } catch { } }); ToolTip.SetTip(m, url); return m; }
+        var github = Link("GitHub", "https://github.com/ic8tem/YA-CONTEST");
+        var kofi = Link("♥ Ko-fi", "https://ko-fi.com/ic8tem");
+        var bar = new Menu { ItemsSource = new[] { file, edit, view, conf, help, github, kofi }, VerticalAlignment = VerticalAlignment.Center };
         bar.Classes.Add("bar");   // voci principali coi colori della barra scura (App.axaml)
         return bar;
     }

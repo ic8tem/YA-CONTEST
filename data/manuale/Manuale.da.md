@@ -294,7 +294,7 @@ Skriv kaldesignalet: alt sættes automatisk med store bogstaver. Fra 3 tegn vise
 2. **DOPPIO su questa banda** (DOBBELT på dette bånd, gråt), eller **Nuovo moltiplicatore: …** (Ny multiplikator: …), eller **Nuovo · n punti** (Ny · n point). Kaldesignalet farves som i N1MM: **grønt**, hvis det er mindst to forskellige multiplikatorer værd (f.eks. CQ-zone og land), **rødt**, hvis det er én værd, overstreget, hvis det er dobbelt;
 3. med QRZ.com aktiveret: navn, by, lokator, QSL-manager og LoTW (kapitel 13).
 
-Udvekslingsfelterne skifter efter contesten og, hvis reglementet foreskriver det, efter kaldesignalet (f.eks. W/VE eller DX). I indtastningslinjen kommer efter kaldesignalet først det, du sender: **RST tx** (kan ændres, for eksempel i en blandet CW/SSB-QSO) og med fed **nummeret** og de andre sendte data, når contesten kræver dem; derefter det, du modtager (**RST rx**, nummer, locator, multiplikator). RST-feltet udfyldes automatisk med 599 (59 i telefoni) og følger skift af mode: ved skift fra CW til SSB bliver 599 til 59 og omvendt (en rapport, du selv har skrevet, og som ikke er 59/599, bliver stående). Felterne for CQ- og ITU-zone udfyldes fra cty.dat; hvis du retter zonen, bevares din. Call history udfylder de tomme felter med den allerede kendte udveksling.
+Udvekslingsfelterne skifter efter contesten og, hvis reglementet foreskriver det, efter kaldesignalet (f.eks. W/VE eller DX). I indtastningslinjen kommer efter kaldesignalet først det, du sender: **RST tx** (kan ændres, for eksempel i en blandet CW/SSB-QSO) og med fed **nummeret** og de andre sendte data, når contesten kræver dem; derefter det, du modtager (**RST rx**, nummer, locator, multiplikator). RST-feltet udfyldes automatisk med 599 (59 i telefoni) og følger skift af mode: ved skift fra CW til SSB bliver 599 til 59 og omvendt (en rapport, du selv har skrevet, og som ikke er 59/599, bliver stående). Felterne for CQ- og ITU-zone udfyldes fra cty.dat; hvis du retter zonen, bevares din. Call history udfylder de tomme felter med den allerede kendte udveksling. En værdi, som programmet foreslår (call history, zone, IOTA, lokator), er **grå og kursiv**, indtil du bekræfter den med mellemrum, Tab eller Enter i feltet eller skriver den om: sådan skelner du det, du har hørt, fra det, programmet forventer. Logningen standser ikke; hvis du ændrer kaldesignalet, opdateres eller fjernes en ubekræftet værdi.
 
 **Flyt mellem felterne.** Mellemrum eller Tab: næste felt; fremad springes det allerede udfyldte RST-felt over. Shift+Tab: forrige felt.
 
@@ -403,7 +403,7 @@ Vinduet **Modifica QSO** (Rediger QSO):
 | Progressivo inviato (Sendt løbenummer) | hvis du ændrer nummeret og ikke rører den sendte udveksling, opdateres udvekslingen også |
 | Scambio inviato (Sendt udveksling) | som den vises i Cabrillo (f.eks. 599 015) |
 
-Du redigerer en kopi: QSO'en i loggen ændres først med OK. Fortryd gælder for indtastninger, ændringer og sletninger foretaget, siden loggen blev åbnet.
+Du redigerer en kopi: QSO'en i loggen ændres først med OK. Fortryd gælder for indtastninger, ændringer og sletninger foretaget, siden loggen blev åbnet. **Non contare (X-QSO)** (Tæl ikke): afkrydsningsfeltet i redigeringsvinduet (højreklik på rækken) eller punktet i menuen Modifica beholder QSO'en i loggen med 0 point og uden multiplikatorer; rækken viser «(non conta)», og i Cabrillo skrives den som `X-QSO:`, så modstationen ikke bliver «ikke i loggen». Stationen kan køres igen. `X-QSO:`-linjer fra en importeret Cabrillo tæller heller ikke. I EDI-filer, som ikke har X-QSO, skrives QSO'en med 0 point.
 
 ### Aktivitetstimer og pauser (Ctrl+O)
 
@@ -419,7 +419,7 @@ Mange regler begrænser enkeltoperatørens aktivitetstimer: CQ WPX 36 timer ud a
 
 **Classic-pointtal.** Hvis kategorien har overlayet CLASSIC (CQ WW, CQ WPX), vises under pointtallet «Classic (prime 24 h di attività)» (Classic (første 24 timers aktivitet)) med pointtallet for kun de første 24 timers aktivitet, talt som ovenfor med pauser på mindst 60 minutter: reglerne siger, at hvis loggen har flere, tæller kun de første 24. Har du overskredet dem, siger rækken, fra hvilket klokkeslæt QSO'erne ikke tæller til Classic; det normale pointtal er stadig hele loggens. Samme række findes i oversigten og i kontrollen af reglerne.
 
-**Anmeldte pauser.** «Inizio pausa» (Start pause) og «Fine pausa» (Slut pause) markerer den pause, du er i gang med; «Aggiungi pausa…» (Tilføj pause…) skriver en ind manuelt (`gg/mm hh:mm - gg/mm hh:mm`, eller bare `hh:mm - hh:mm`, med en note efter semikolonet). Programmet fortæller, om den er gyldig, for kort, eller om der er en QSO inde i den. Det er altid loggens minutter uden QSO, der tæller: at anmelde pausen tjener til at følge den. Contestens start udledes af reglerne og første QSO; med «Cambia inizio…» (Skift start…) vælger du den selv.
+**Anmeldte pauser.** «Inizio pausa» (Start pause) og «Fine pausa» (Slut pause) markerer den pause, du er i gang med; «Aggiungi pausa…» (Tilføj pause…) skriver en ind manuelt (`gg/mm hh:mm - gg/mm hh:mm`, eller bare `hh:mm - hh:mm`, med en note efter semikolonet). Programmet fortæller, om den er gyldig, for kort, eller om der er en QSO inde i den. Det er altid loggens minutter uden QSO, der tæller: at anmelde pausen tjener til at følge den. Contestens start udledes af reglerne og første QSO; med «Cambia inizio…» (Skift start…) vælger du den selv. **Prøve-QSO'er.** Hvis der ved starttidspunktet er få QSO'er i loggen (højst 30) fra de tre foregående timer, spørger programmet, om de skal arkiveres, så du begynder igen fra 001; en fuld kopi af loggen bliver i logmappen i en fil `.prova-….yalog`. Vinduet tager ikke fokus, så du kan skrive videre. Hvis reglerne ikke angiver tidspunktet, kommer spørgsmålet først, når du har valgt det med «Cambia inizio…».
 
 Når der er 30 og 10 minutters aktivitet tilbage, og når de er brugt op, vises en advarsel i den nederste bjælke (den slås fra i samme vindue).
 
@@ -1137,7 +1137,7 @@ Flere kopier af YA-CONTEST på et netværk deler loggen, med sende-interlock. De
 5. Samme **Porta TCP** (TCP-port, standard 12070) og samme **Parola segreta** (Hemmeligt ord) på alle.
 6. **Trasmettitore** (Sender): 1 (run) eller 2 (mult / TX2).
 
-Hver stations QSO'er kommer ind i de andres log; ændringer og sletninger også. En log, der allerede er fyldt, starter med den første synkronisering. Forbindelsens status og modtagne chatbeskeder vises i bjælken nederst. Ved siden af loggen ligger filen `.multiop.json` med delingens status.
+Hver stations QSO'er kommer ind i de andres log; ændringer og sletninger også. En log, der allerede er fyldt, starter med den første synkronisering. Forbindelsens status og modtagne chatbeskeder vises i bjælken nederst. Ved siden af loggen ligger filen `.multiop.json` med delingens status. I tester med løbenummer **reserveres nummeret hos hovedstationen**, når du sender udvekslingen (på fone når du går fra kaldesignalet til udvekslingen): det er det nummer, der kommer i loggen, og to operatører sender aldrig det samme. Hvis QSO'en ikke lykkes, bliver nummeret et hul i rækken. Hvis hovedstationen ikke svarer, fortæller en advarsel, at den pågældende pc's egen tæller bruges.
 
 ### Senderegler
 
@@ -1388,10 +1388,10 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 | Menu | Punkter |
 |---|---|
 | File (Fil) | Ny contest, Åbn log, Åbn logmappen; **Esporta** (Eksportér: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, pointoversigt); **Importa** (Importér: Cabrillo- eller ADIF-log, N1MM-definition, N1MM-makroer); Send hele loggen til Club Log; Send hele loggen til QLog; Forbered EDI-logs til indsendelse; Regelkontrol; Afslut (Alt+E) |
-| Modifica (Rediger) | Fortryd sidste ændring af loggen (Ctrl+Shift+Z); Rediger valgt eller sidste QSO (Ctrl+Shift+S); Slet valgt QSO (Del); Note til igangværende QSO (Alt+N) |
+| Modifica (Rediger) | Fortryd sidste ændring af loggen (Ctrl+Shift+Z); Rediger valgt eller sidste QSO (Ctrl+Shift+S); Slet valgt QSO (Del); Tæl ikke valgt QSO / tæl det igen (X-QSO); Note til igangværende QSO (Alt+N) |
 | Visualizza (Vis) | Multiplikatorer pr. bånd og mode (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rate-forløb (Ctrl+R); Point (Alt+S); Bandmap vis/skjul (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort i VHF-contests ja/nej; Loglinjer (alle, seneste 5, 10, 15, 20); Panelernes placering; Skrifttyper og størrelse; **Tema** (Tema: de seks NBMODES-temaer plus Arancione, Verde og Rosso) |
 | Impostazioni (Indstillinger) | Station; Data og kategori for denne contest; Radio, keyer og lyd; Netværk; Makroer og talebeskeder (med knappen til mappen `voce`); **Banche dati** (Databaser: hent cty.dat og MASTER.SCP, åbn mappen `dati`, IOTA-liste: downloadside og mappe, genindlæs databaserne) |
-| Aiuto (Hjælp) | Brugervejledning (Shift+F1), Vejledning som PDF, Genvejstaster (Alt+H); Ændrede regler, Kontrollér reglerne nu; Programopdateringer (Søg nu, Installer nu, automatisk søgning, installation ved lukning, testversioner); diagnosefil; Om og tak |
+| Aiuto (Hjælp) | Brugervejledning (Shift+F1; søgning i teksten Ctrl+F, næste forekomst F3), Vejledning som PDF, Genvejstaster (Alt+H); Ændrede regler, Kontrollér reglerne nu; Programopdateringer (Søg nu, Installer nu, automatisk søgning, installation ved lukning, testversioner); diagnosefil; Om og tak |
 
 ## 16. Genvejstaster
 
@@ -1540,7 +1540,7 @@ YA-CONTEST er fri software: GNU General Public License v3.0 eller senere (filen 
 | Brugerflade | Avalonia (MIT); skrifttyper Inter og Roboto Mono (SIL Open Font License) |
 | Idéer til RTTY | MMTTY (AFC, ATC, vandfald), 2Tone af G3YYD (raised cosine, mute af én tone, Repeat Match) |
 | Talebeskeder | som WavPTT |
-| VHF-modul | ON4KST-chat og aircraft scatter fra NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST-protokollens format fra KST4Contest af DO5AMF (GPL-3); AirScouts UDP-format af DL2ALF; terræn Copernicus DEM (DLR, Airbus, EU/ESA) |
+| VHF-modul | ON4KST-chat og aircraft scatter fra NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST-protokollens format fra KST4Contest af DO5AMF (GPL-3); AirScouts UDP-format af DL2ALF; bånd fra navnet i chatten, idé og eksempler fra wtKST af DL2ALF og DL8AAU (GPL-3); terræn Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspiration | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Contestregler | fra arrangørernes officielle reglementer |
 
@@ -1566,7 +1566,7 @@ Fra modulet kan du sende det valgte kaldesignal til YA-CONTEST (**Metti nel camp
 Du skal have en konto på on4kst.org (kaldesignal og adgangskode). Skriv dem i modulets **Impostazioni…** (Indstillinger…); adgangskoden sendes i klartekst, så brug en, der kun er til chatten. Rummet vælges automatisk ud fra båndet (50/70 MHz, 144/432 MHz, mikrobølger…) eller manuelt.
 
 - Til venstre beskederne: med orange dem til dig, med gult dem fra den valgte station, med gråt dine egne.
-- Til højre brugerne med locator, IARU-afstand i km, azimut, næste aircraft scatter-vindue (✈) og bånd, der allerede er kørt. Med **grønt** dem, der mangler på det aktuelle bånd, med **gråt** dem, der allerede er kørt; i kursiv dem, der er fraværende. **Nascondi già collegati** (Skjul allerede kørte) fjerner dem fra listen.
+- Til højre brugerne med locator, IARU-afstand i km, azimut, næste aircraft scatter-vindue (✈) og bånd, der allerede er kørt. Med **grønt** dem, der mangler på det aktuelle bånd, med **gråt** dem, der allerede er kørt; i kursiv dem, der er fraværende. **Nascondi già collegati** (Skjul allerede kørte) fjerner dem fra listen. Mange skriver båndene i navnet («Ronny 2m-9cm», «23/13/6/3», «SWL»): modulet viser dem efter et «+», og med **lyseblåt** dem, der kun angiver andre bånd. Over listen vælger du rækkefølgen (kaldesignal, azimut, afstand), den største afstand i km, **Nascondi assenti** (Skjul fraværende) og **Solo questa banda** (Kun dette bånd); den, der ikke angiver bånd, bliver altid på listen.
 - **Enter** sender beskeden; med **Diretto alla stazione scelta** (Direkte til den valgte station) bliver den til en «/cq KALDESIGNAL …» kun til den.
 
 > ⚠ Advarsel: Modulet skriver aldrig selv i chatten: hver besked sendes af dig.
@@ -1634,7 +1634,7 @@ Nederst, ved siden af fanen **Aircraft scatter**, er der fire hjælpefaner til c
 - I grå dem, du allerede har kørt på det aktuelle bånd, i orange med ★ de nye felter; nederst listen over nye felter i den retning. Sortering efter point (nye først) eller efter afstand.
 - Et klik på en række sætter kaldesignal og locator i YA-CONTESTs felt.
 
-**Multibanda** (Multibånd) — efter hver QSO vises contestens højere bånd med den station: allerede kørt eller mangler, hvor den ses som aktiv (ON4KST-chatten lige nu, EME/GHz-databasen, logs fra tidligere contests i logmappen) og pointene (IARU-km). Klik på et bånd for at forberede beskeden (standard «QSY 432.200?», kan ændres). **Invia in chat e crea gli sked** (Send i chatten og opret skeds) sender den privat i ON4KST-chatten og tilføjer en post til Sked-listen for hvert manglende bånd (den første om 3 minutter, derefter hvert 3.); **Solo sked** (Kun skeds) skriver ikke i chatten.
+**Multibanda** (Multibånd) — efter hver QSO vises contestens højere bånd med den station: allerede kørt eller mangler, hvor den ses som aktiv (ON4KST-chatten lige nu, EME/GHz-databasen, logs fra tidligere contests i logmappen) og pointene (IARU-km). Klik på et bånd for at forberede beskeden (standard «QSY 432.200?», kan ændres). **Invia in chat e crea gli sked** (Send i chatten og opret skeds) sender den privat i ON4KST-chatten og tilføjer en post til Sked-listen for hvert manglende bånd (den første om 3 minutter, derefter hvert 3.); **Solo sked** (Kun skeds) skriver ikke i chatten. De bånd, som stationen angiver i sit navn i chatten, er mærket «dichiarata in chat» (angivet i chatten).
 
 **MS / EME** — skriv modstationens locator (eller vælg en station i chatten).
 

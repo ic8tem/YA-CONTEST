@@ -294,7 +294,7 @@ Type the callsign: everything is converted to upper case automatically. From 3 c
 2. **DOPPIO su questa banda** (DUPE on this band) (grey), or **Nuovo moltiplicatore: …** (New multiplier: …), or **Nuovo · n punti** (New · n points). The callsign is coloured as in N1MM: **green** if it is worth at least two different multipliers (e.g. CQ zone and country), **red** if it is worth one, struck through if it is a dupe;
 3. with QRZ.com active, name, city, locator, QSL manager and LoTW (chapter 13).
 
-The exchange fields change according to the contest and, if the rules require it, according to the callsign (e.g. W/VE or DX). In the entry line, after the callsign, comes first what you send: **RST tx** (it can be changed, for example in a mixed CW/SSB QSO) and in bold the **number** and the other data sent when the contest requires them; then what you receive (**RST rx**, number, locator, multiplier). The RST field is filled in automatically with 599 (59 in phone) and follows mode changes: going from CW to SSB 599 becomes 59 and vice versa (a report you typed yourself, other than 59/599, stays). The CQ and ITU zone fields are filled from cty.dat; if you correct the zone, your value is kept. The call history fills empty fields with the already known exchange.
+The exchange fields change according to the contest and, if the rules require it, according to the callsign (e.g. W/VE or DX). In the entry line, after the callsign, comes first what you send: **RST tx** (it can be changed, for example in a mixed CW/SSB QSO) and in bold the **number** and the other data sent when the contest requires them; then what you receive (**RST rx**, number, locator, multiplier). The RST field is filled in automatically with 599 (59 in phone) and follows mode changes: going from CW to SSB 599 becomes 59 and vice versa (a report you typed yourself, other than 59/599, stays). The CQ and ITU zone fields are filled from cty.dat; if you correct the zone, your value is kept. The call history fills empty fields with the already known exchange. A value proposed by the program (call history, zone, IOTA, locator) is **grey and italic** until you confirm it with Space, Tab or Enter in the field, or type it again: this way you can tell what you heard from what the program expects. Logging is not blocked; if you change the callsign, an unconfirmed value is updated or removed.
 
 **Moving between fields.** Space or Tab: next field; moving forward, an already filled RST field is skipped. Shift+Tab: previous field.
 
@@ -403,7 +403,7 @@ The **Modifica QSO** (Edit QSO) window:
 | Progressivo inviato (Sent serial number) | if you change the number and do not touch the sent exchange, the exchange is updated too |
 | Scambio inviato (Sent exchange) | as it appears in the Cabrillo (e.g. 599 015) |
 
-A copy is edited: the QSO in the log changes only with OK. Undo applies to insertions, edits and deletions made since the log was opened.
+A copy is edited: the QSO in the log changes only with OK. Undo applies to insertions, edits and deletions made since the log was opened. **Non contare (X-QSO)** (Do not count): the checkbox in the edit window (right-click on the row), or the item in the Modifica menu, keeps the QSO in the log with 0 points and no multipliers; the row shows «(non conta)» and in the Cabrillo it is written as `X-QSO:`, so the other station does not become «not in log». The station can be worked again. `X-QSO:` lines of an imported Cabrillo do not count either. In EDI files, which have no X-QSO, the QSO is written with 0 points.
 
 ### Operating hours and breaks (Ctrl+O)
 
@@ -419,7 +419,7 @@ Many rules limit the operating hours of the single operator: CQ WPX 36 hours out
 
 **Classic score.** If the category has the CLASSIC overlay (CQ WW, CQ WPX), under the score appears «Classic (prime 24 h di attività)» (Classic (first 24 h of activity)) with the score of only the first 24 hours of activity, counted as above with breaks of at least 60 minutes: the rules say that, if the log has more, only the first 24 count. If you have exceeded them, the row says from what time the QSOs do not count for the Classic; the normal score stays that of the whole log. The same row is in the summary and in the rules check.
 
-**Declared breaks.** «Inizio pausa» (Start break) and «Fine pausa» (End break) mark the break you are taking; «Aggiungi pausa…» (Add break…) writes one by hand (`gg/mm hh:mm - gg/mm hh:mm`, or just `hh:mm - hh:mm`, with a note after the semicolon). The program tells you whether it is valid, too short or has a QSO inside it. What always counts is the minutes without QSOs in the log: declaring the break serves to keep track of it. The start of the contest is taken from the rules and from the first QSO; with «Cambia inizio…» (Change start…) you choose it yourself.
+**Declared breaks.** «Inizio pausa» (Start break) and «Fine pausa» (End break) mark the break you are taking; «Aggiungi pausa…» (Add break…) writes one by hand (`gg/mm hh:mm - gg/mm hh:mm`, or just `hh:mm - hh:mm`, with a note after the semicolon). The program tells you whether it is valid, too short or has a QSO inside it. What always counts is the minutes without QSOs in the log: declaring the break serves to keep track of it. The start of the contest is taken from the rules and from the first QSO; with «Cambia inizio…» (Change start…) you choose it yourself. **Test QSOs.** At the start time, if the log holds a few QSOs (30 at most) made in the previous three hours, the program asks whether to archive them and start again from 001; a full copy of the log stays in the log folder, in a `.prova-….yalog` file. The window does not take the focus, so you can keep typing. If the rules do not give the time, the question appears only after you choose it with «Cambia inizio…».
 
 When 30 and 10 minutes of activity are left, and when they run out, a warning appears in the bottom bar (it can be turned off in the same window).
 
@@ -1137,7 +1137,7 @@ Several copies of YA-CONTEST on a network share the log, with transmit interlock
 5. Same **Porta TCP** (TCP port) (default 12070) and same **Parola segreta** (Secret word) on all.
 6. **Trasmettitore** (Transmitter): 1 (run) or 2 (mult / TX2).
 
-The QSOs of each station arrive in the others' logs; edits and deletions too. An already filled log starts with the first synchronisation. The connection status and received chat messages appear in the bottom bar. Next to the log there is the `.multiop.json` file with the sharing status.
+The QSOs of each station arrive in the others' logs; edits and deletions too. An already filled log starts with the first synchronisation. The connection status and received chat messages appear in the bottom bar. Next to the log there is the `.multiop.json` file with the sharing status. In contests with a serial number, the number is **reserved from the main station** when you send the exchange (in phone, when you move from the callsign to the exchange): that is the one that goes into the log, and two operators never send the same one. If the QSO is not completed, the number stays as a gap in the series. If the main station does not answer, a warning says that the counter of that PC is used.
 
 ### Transmission rules
 
@@ -1388,10 +1388,10 @@ Sections **Macro CW** (CW macros) and **Macro RTTY** (RTTY macros) (12 rows each
 | Menu | Items |
 |---|---|
 | File | New contest, Open log, Open logs folder; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, QSL labels, score summary); **Importa** (Import: Cabrillo or ADIF log, N1MM definition, N1MM macros); Send whole log to Club Log; Send whole log to QLog; Prepare EDI logs for submission; Rules check; Exit (Alt+E) |
-| Modifica (Edit) | Undo last change to the log (Ctrl+Shift+Z); Edit selected QSO or the last one (Ctrl+Shift+S); Delete selected QSO (Del); Note for the current QSO (Alt+N) |
+| Modifica (Edit) | Undo last change to the log (Ctrl+Shift+Z); Edit selected QSO or the last one (Ctrl+Shift+S); Delete selected QSO (Del); Do not count / count again the selected QSO (X-QSO); Note for the current QSO (Alt+N) |
 | Visualizza (View) | Multipliers by band and mode (Ctrl+M); Operating hours and breaks (Ctrl+O); Rate trend (Ctrl+R); Score (Alt+S); Band map show/hide (Ctrl+A); Panadapter (SDRplay / IC-7610); Map in VHF contests yes/no; Log rows (all, last 5, 10, 15, 20); Pane layout; Fonts and size; **Tema** (Theme: the six NBMODES themes plus Arancione, Verde and Rosso) |
 | Impostazioni (Settings) | Station; Data and category of this contest; Radio, keyer and audio; Network; Macros and voice messages (with the button for the `voce` folder); **Banche dati** (Databases: download cty.dat and MASTER.SCP, open the `dati` folder, IOTA list: download page and folder, reload the databases) |
-| Aiuto (Help) | User manual (Shift+F1), PDF manual, Shortcut keys (Alt+H); Changed rules, Check the rules now; Program updates (Check now, Install now, automatic check, install on closing, test versions); diagnostic file; About and credits |
+| Aiuto (Help) | User manual (Shift+F1; text search Ctrl+F, next match F3), PDF manual, Shortcut keys (Alt+H); Changed rules, Check the rules now; Program updates (Check now, Install now, automatic check, install on closing, test versions); diagnostic file; About and credits |
 
 ## 16. Keyboard shortcuts
 
@@ -1540,7 +1540,7 @@ YA-CONTEST is free software: GNU General Public License v3.0 or later (file `LIC
 | Interface | Avalonia (MIT); Inter and Roboto Mono fonts (SIL Open Font License) |
 | RTTY ideas | MMTTY (AFC, ATC, waterfall), 2Tone by G3YYD (raised cosine, single-tone mute, Repeat Match) |
 | Voice messages | as in WavPTT |
-| VHF module | ON4KST chat and aircraft scatter from NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protocol format from KST4Contest by DO5AMF (GPL-3); AirScout UDP format by DL2ALF; Copernicus DEM terrain (DLR, Airbus, EU/ESA) |
+| VHF module | ON4KST chat and aircraft scatter from NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protocol format from KST4Contest by DO5AMF (GPL-3); AirScout UDP format by DL2ALF; bands from the name in the chat, idea and examples from wtKST by DL2ALF and DL8AAU (GPL-3); Copernicus DEM terrain (DLR, Airbus, EU/ESA) |
 | Inspiration | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Contest rules | from the organisers' official rules |
 
@@ -1566,7 +1566,7 @@ From the module you can send the selected callsign to YA-CONTEST (**Metti nel ca
 You need an account on on4kst.org (callsign and password). Enter them in the module's **Impostazioni…** (Settings…); the password travels in clear text, so use one only for the chat. The room is chosen automatically from the band (50/70 MHz, 144/432 MHz, microwaves…) or by hand.
 
 - On the left the messages: in orange those for you, in yellow those of the selected station, in grey yours.
-- On the right the users with locator, IARU distance in km, azimuth, next aircraft scatter window (✈) and bands already worked. In **green** those still to work on the current band, in **grey** those already worked; in italics those who are away. **Nascondi già collegati** (Hide already worked) removes them from the list.
+- On the right the users with locator, IARU distance in km, azimuth, next aircraft scatter window (✈) and bands already worked. In **green** those still to work on the current band, in **grey** those already worked; in italics those who are away. **Nascondi già collegati** (Hide already worked) removes them from the list. Many users write their bands in the name («Ronny 2m-9cm», «23/13/6/3», «SWL»): the module shows them after a «+», and shows in **light blue** those who declare only other bands. Above the list you choose the order (callsign, azimuth, distance), the maximum distance in km, **Nascondi assenti** (Hide away users) and **Solo questa banda** (This band only); users who declare no bands always stay in the list.
 - **Enter** sends the message; with **Diretto alla stazione scelta** (Direct to the selected station) it becomes a «/cq CALLSIGN …» for that station only.
 
 > ⚠ Warning: The module never writes in the chat by itself: every message is sent by you.
@@ -1634,7 +1634,7 @@ At the bottom, next to the **Aircraft scatter** tab, there are four contest-aid 
 - In grey those you have already worked on the current band, in orange with ★ the new squares; at the bottom the list of new squares in that direction. Sorted by points (new ones first) or by distance.
 - A click on a row puts callsign and locator into the YA-CONTEST field.
 
-**Multibanda** (Multiband) — after every QSO the higher bands of the contest with that station appear: already done or to do, where it shows up as active (ON4KST chat right now, EME/GHz database, logs of previous contests in the log folder) and the points (IARU km). Click on a band to prepare the message (default «QSY 432.200?», editable). **Invia in chat e crea gli sked** (Send in chat and create the skeds) sends it privately in the ON4KST chat and adds to the Sked list one entry for each band to do (the first in 3 minutes, then every 3); **Solo sked** (Skeds only) does not write in the chat.
+**Multibanda** (Multiband) — after every QSO the higher bands of the contest with that station appear: already done or to do, where it shows up as active (ON4KST chat right now, EME/GHz database, logs of previous contests in the log folder) and the points (IARU km). Click on a band to prepare the message (default «QSY 432.200?», editable). **Invia in chat e crea gli sked** (Send in chat and create the skeds) sends it privately in the ON4KST chat and adds to the Sked list one entry for each band to do (the first in 3 minutes, then every 3); **Solo sked** (Skeds only) does not write in the chat. The bands the station declares in its chat name are marked «dichiarata in chat» (declared in chat).
 
 **MS / EME** — type the locator of the other station (or choose a station in the chat).
 

@@ -15,6 +15,13 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public bool KstAutoConnect { get; set; }
     /// <summary>"telnet" = porta 23000 come NBMODES-IC8TEM (predefinito); "23001" = protocollo a campi di KST4Contest.</summary>
     public string KstMode { get; set; } = "telnet";
+    // elenco utenti
+    /// <summary>"nominativo", "azimut" o "distanza".</summary>
+    public string UserSort { get; set; } = "nominativo";
+    public int UserMaxKm { get; set; }               // 0 = nessun limite
+    public bool UserHideAway { get; set; }
+    /// <summary>Nasconde chi nel nome dichiara solo altre bande.</summary>
+    public bool UserOnlyBand { get; set; }
 
     // aerei: fonti in ordine di prova
     public string VrsUrl { get; set; } = "";

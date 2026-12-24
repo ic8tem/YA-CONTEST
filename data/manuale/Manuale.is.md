@@ -294,7 +294,7 @@ Skrifaðu kallmerkið: allt breytist sjálfkrafa í hástafi. Frá 3 táknum bir
 2. **DOPPIO su questa banda** (TVÍTEKIÐ á þessu tíðnisviði, grátt), eða **Nuovo moltiplicatore: …** (Nýr margfaldari: …), eða **Nuovo · n punti** (Nýtt · n stig). Kallmerkið er litað eins og í N1MM: **grænt** ef það gefur minnst tvo ólíka margfaldara (t.d. CQ-svæði og land), **rautt** ef það gefur einn, yfirstrikað ef það er tvítekið;
 3. þegar QRZ.com er virkt: nafn, borg, lokator, QSL-umsjónarmaður og LoTW (kafli 13).
 
-Skiptareitirnir breytast eftir keppninni og, ef reglurnar gera ráð fyrir því, eftir kallmerkinu (t.d. W/VE eða DX). Í innsláttarlínunni kemur á eftir kallmerkinu fyrst það sem þú sendir: **RST tx** (má breyta, til dæmis í blönduðu CW/SSB QSO) og feitletrað **númerið** og önnur send gögn þegar keppnin krefst þeirra; síðan það sem þú tekur á móti (**RST rx**, númer, lokator, margfaldari). RST-reiturinn fyllist sjálfkrafa með 599 (59 í tali) og fylgir skiptum á sendingarhætti: þegar farið er úr CW í SSB verður 599 að 59 og öfugt (skýrsla sem þú skrifaðir sjálf/ur, önnur en 59/599, helst). Reitir CQ- og ITU-svæðis fyllast úr cty.dat; ef þú leiðréttir svæðið helst þitt gildi. Call history fyllir tóma reiti með þegar þekktum skiptiupplýsingum.
+Skiptareitirnir breytast eftir keppninni og, ef reglurnar gera ráð fyrir því, eftir kallmerkinu (t.d. W/VE eða DX). Í innsláttarlínunni kemur á eftir kallmerkinu fyrst það sem þú sendir: **RST tx** (má breyta, til dæmis í blönduðu CW/SSB QSO) og feitletrað **númerið** og önnur send gögn þegar keppnin krefst þeirra; síðan það sem þú tekur á móti (**RST rx**, númer, lokator, margfaldari). RST-reiturinn fyllist sjálfkrafa með 599 (59 í tali) og fylgir skiptum á sendingarhætti: þegar farið er úr CW í SSB verður 599 að 59 og öfugt (skýrsla sem þú skrifaðir sjálf/ur, önnur en 59/599, helst). Reitir CQ- og ITU-svæðis fyllast úr cty.dat; ef þú leiðréttir svæðið helst þitt gildi. Call history fyllir tóma reiti með þegar þekktum skiptiupplýsingum. Gildi sem forritið leggur til (call history, svæði, IOTA, staðsetningarreitur) er **grátt og skáletrað** þar til þú staðfestir það með bilslá, Tab eða Enter í reitnum eða skrifar það aftur: þannig greinir þú það sem þú heyrðir frá því sem forritið býst við. Skráningin stöðvast ekki; ef þú breytir kallmerkinu uppfærist óstaðfest gildi eða hverfur.
 
 **Að færa sig milli reita.** Bilslá eða Tab: næsti reitur; áfram er hoppað yfir RST-reitinn sem þegar er útfylltur. Shift+Tab: fyrri reitur.
 
@@ -403,7 +403,7 @@ Glugginn **Modifica QSO** (Breyta QSO):
 | Progressivo inviato (Sent raðnúmer) | ef þú breytir númerinu og snertir ekki sendu skiptiupplýsingarnar uppfærast skiptiupplýsingarnar líka |
 | Scambio inviato (Sendar skiptiupplýsingar) | eins og þær birtast í Cabrillo (t.d. 599 015) |
 
-Breytt er afriti: QSO-ið í dagbókinni breytist aðeins með OK. Afturköllun gildir um innslátt, breytingar og eyðingar sem gerðar hafa verið síðan dagbókin var opnuð.
+Breytt er afriti: QSO-ið í dagbókinni breytist aðeins með OK. Afturköllun gildir um innslátt, breytingar og eyðingar sem gerðar hafa verið síðan dagbókin var opnuð. **Non contare (X-QSO)** (Ekki telja): gátreiturinn í breytingaglugganum (hægrismellur á línuna), eða liðurinn í valmyndinni Modifica, heldur QSO-inu í dagbókinni með 0 stigum og án margfaldara; línan sýnir «(non conta)» og í Cabrillo kemur það út sem `X-QSO:`, svo að mótstöðin teljist ekki «ekki í dagbók». Hægt er að hafa samband við stöðina aftur. `X-QSO:`-línur úr innfluttu Cabrillo teljast ekki heldur. Í EDI-skrám, sem hafa ekki X-QSO, kemur QSO-ið út með 0 stigum.
 
 ### Virkir tímar og hlé (Ctrl+O)
 
@@ -419,7 +419,7 @@ Margar reglur takmarka virka tíma einmenningsstöðvar: CQ WPX 36 klst. af 48, 
 
 **Classic-stig.** Ef yfirflokkurinn CLASSIC er í flokknum (CQ WW, CQ WPX) birtist undir stigunum «Classic (prime 24 h di attività)» (Classic (fyrstu 24 virkir tímar)) með stigum aðeins fyrstu 24 virku tímanna, taldra eins og að ofan með hléum sem eru minnst 60 mínútur: reglurnar segja að ef dagbókin hefur fleiri teljist aðeins fyrstu 24. Ef þú hefur farið yfir þá segir línan frá hvaða tíma QSO teljast ekki fyrir Classic; venjulegu stigin eru áfram fyrir alla dagbókina. Sama lína er í samantektinni og í reglnaathuguninni.
 
-**Tilkynnt hlé.** «Inizio pausa» (Upphaf hlés) og «Fine pausa» (Lok hlés) merkja hléið sem þú ert að taka; «Aggiungi pausa…» (Bæta við hléi…) skráir eitt handvirkt (`gg/mm hh:mm - gg/mm hh:mm`, líka bara `hh:mm - hh:mm`, með athugasemd á eftir semíkommunni). Forritið segir hvort það er gilt, of stutt eða hvort QSO er inni í því. Alltaf gilda mínúturnar án QSO í dagbókinni: að tilkynna hléið er til að fylgjast með því. Upphaf keppninnar er fundið úr reglunum og fyrsta QSO; með «Cambia inizio…» (Breyta upphafi…) velur þú það sjálf(ur).
+**Tilkynnt hlé.** «Inizio pausa» (Upphaf hlés) og «Fine pausa» (Lok hlés) merkja hléið sem þú ert að taka; «Aggiungi pausa…» (Bæta við hléi…) skráir eitt handvirkt (`gg/mm hh:mm - gg/mm hh:mm`, líka bara `hh:mm - hh:mm`, með athugasemd á eftir semíkommunni). Forritið segir hvort það er gilt, of stutt eða hvort QSO er inni í því. Alltaf gilda mínúturnar án QSO í dagbókinni: að tilkynna hléið er til að fylgjast með því. Upphaf keppninnar er fundið úr reglunum og fyrsta QSO; með «Cambia inizio…» (Breyta upphafi…) velur þú það sjálf(ur). **Prufu-QSO.** Ef fá QSO (mest 30) úr síðustu þremur klukkustundum eru í dagbókinni þegar keppnin byrjar spyr forritið hvort setja eigi þau í geymslu og byrja aftur frá 001; heilt afrit af dagbókinni verður eftir í dagbókarmöppunni, í skrá `.prova-….yalog`. Glugginn tekur ekki fókusinn, svo að þú getur haldið áfram að skrifa. Ef reglurnar tilgreina ekki tímann birtist spurningin aðeins eftir að þú velur hann með «Cambia inizio…».
 
 Þegar 30 og 10 mínútur af virkni eru eftir, og þegar þær klárast, birtist viðvörun í neðstu stikunni (slökkt á henni í sama glugga).
 
@@ -1137,7 +1137,7 @@ Mörg eintök af YA-CONTEST á neti deila dagbókinni, með sendi-interlock. Þe
 5. Sama **Porta TCP** (TCP-tengi, sjálfgefið 12070) og sama **Parola segreta** (Leyniorð) á öllum.
 6. **Trasmettitore** (Sendir): 1 (run) eða 2 (mult / TX2).
 
-QSO hverrar vinnustöðvar berast í dagbók hinna; breytingar og eyðingar líka. Dagbók sem þegar er full byrjar með fyrstu samstillingunni. Staða tengingarinnar og móttekin spjallskilaboð birtast í stikunni neðst. Við hlið dagbókarinnar er skráin `.multiop.json` með stöðu samnýtingarinnar.
+QSO hverrar vinnustöðvar berast í dagbók hinna; breytingar og eyðingar líka. Dagbók sem þegar er full byrjar með fyrstu samstillingunni. Staða tengingarinnar og móttekin spjallskilaboð birtast í stikunni neðst. Við hlið dagbókarinnar er skráin `.multiop.json` með stöðu samnýtingarinnar. Í keppnum með raðnúmeri er númerið **tekið frá hjá aðalstöðinni** þegar þú sendir skiptiupplýsingarnar (í tali þegar þú ferð frá kallmerkinu yfir í skiptiupplýsingarnar): það er númerið sem fer í dagbókina og tveir stjórnendur senda aldrei það sama. Ef QSO-ið klárast ekki verður númerið eyða í röðinni. Ef aðalstöðin svarar ekki segir viðvörun að teljari þeirrar tölvu sé notaður.
 
 ### Sendireglur
 
@@ -1388,10 +1388,10 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Valmynd | Atriði |
 |---|---|
 | File (Skrá) | Ný keppni, Opna dagbók, Opna dagbókarmöppu; **Esporta** (Flytja út: Cabrillo, ADIF, EDI, CSV, QSL-merkimiðar, stigayfirlit); **Importa** (Flytja inn: Cabrillo- eða ADIF-dagbók, N1MM-skilgreining, N1MM-fjölvar); Senda alla dagbókina til Club Log; Senda alla dagbókina til QLog; Undirbúa EDI-dagbækur fyrir sendingu; Athugun reglna; Hætta (Alt+E) |
-| Modifica (Breyta) | Afturkalla síðustu breytingu á dagbókinni (Ctrl+Shift+Z); Breyta völdu eða síðasta QSO (Ctrl+Shift+S); Eyða völdu QSO (Del); Athugasemd við QSO í gangi (Alt+N) |
+| Modifica (Breyta) | Afturkalla síðustu breytingu á dagbókinni (Ctrl+Shift+Z); Breyta völdu eða síðasta QSO (Ctrl+Shift+S); Eyða völdu QSO (Del); Ekki telja / telja aftur valið QSO (X-QSO); Athugasemd við QSO í gangi (Alt+N) |
 | Visualizza (Skoða) | Margfaldarar eftir tíðnisviði og sendingarhætti (Ctrl+M); Virkir tímar og hlé (Ctrl+O); Þróun hraðans (Ctrl+R); Stig (Alt+S); Sýna/fela band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort í VHF-keppnum já/nei; Línur dagbókar (allar, síðustu 5, 10, 15, 20); Uppröðun spjalda; Letur og stærð; **Tema** (Þema: sex þemu NBMODES auk Arancione, Verde og Rosso) |
 | Impostazioni (Stillingar) | Stöð; Gögn og flokkur þessarar keppni; Stöð, keyer og hljóð; Net; Fjölvar og talskilaboð (með hnappi fyrir möppuna `voce`); **Banche dati** (Gagnagrunnar: sækja cty.dat og MASTER.SCP, opna möppuna `dati`, IOTA-listi: niðurhalssíða og mappa, hlaða gagnagrunnum aftur) |
-| Aiuto (Hjálp) | Notendahandbók (Shift+F1), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Uppfærslur forritsins (Athuga núna, Setja upp núna, sjálfvirk athugun, uppsetning við lokun, prufuútgáfur); greiningarskrá; Um forritið og þakkir |
+| Aiuto (Hjálp) | Notendahandbók (Shift+F1; leit í textanum Ctrl+F, næsta niðurstaða F3), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Uppfærslur forritsins (Athuga núna, Setja upp núna, sjálfvirk athugun, uppsetning við lokun, prufuútgáfur); greiningarskrá; Um forritið og þakkir |
 
 ## 16. Flýtilyklar
 
@@ -1540,7 +1540,7 @@ YA-CONTEST er frjáls hugbúnaður: GNU General Public License v3.0 eða síðar
 | Viðmót | Avalonia (MIT); leturgerðirnar Inter og Roboto Mono (SIL Open Font License) |
 | Hugmyndir fyrir RTTY | MMTTY (AFC, ATC, fossrit), 2Tone eftir G3YYD (raised cosine, þöggun eins tóns, Repeat Match) |
 | Talskilaboð | eins og í WavPTT |
-| VHF-eining | ON4KST-spjall og aircraft scatter úr NBMODES-IC8TEM (GPL-3, IC8TEM); snið ON4KST-samskiptareglunnar úr KST4Contest eftir DO5AMF (GPL-3); UDP-snið AirScout eftir DL2ALF; landslag Copernicus DEM (DLR, Airbus, ESB/ESA) |
+| VHF-eining | ON4KST-spjall og aircraft scatter úr NBMODES-IC8TEM (GPL-3, IC8TEM); snið ON4KST-samskiptareglunnar úr KST4Contest eftir DO5AMF (GPL-3); UDP-snið AirScout eftir DL2ALF; bönd úr nafninu í spjallinu, hugmynd og dæmi úr wtKST eftir DL2ALF og DL8AAU (GPL-3); landslag Copernicus DEM (DLR, Airbus, ESB/ESA) |
 | Innblástur | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Keppnisreglur | úr opinberum reglum skipuleggjenda |
 
@@ -1566,7 +1566,7 @@ VHF-einingin er annað forrit, **YA-CONTEST-VHF**, ætlað fyrir annan skjá í 
 Þú þarft aðgang á on4kst.org (kallmerki og lykilorð). Skrifaðu þau í **Impostazioni…** (Stillingar…) einingarinnar; lykilorðið fer ódulkóðað, svo notaðu lykilorð sem er aðeins fyrir spjallið. Herbergið er valið sjálfkrafa eftir tíðnisviði (50/70 MHz, 144/432 MHz, örbylgjur…) eða handvirkt.
 
 - Til vinstri skilaboðin: í appelsínugulu þau til þín, í gulu þau frá valinni stöð, í gráu þín eigin.
-- Til hægri notendurnir með staðsetningu, IARU-fjarlægð í km, stefnu, næsta aircraft scatter-glugga (✈) og tíðnisvið sem þegar er búið að hafa samband á. Í **grænu** þeir sem eftir er að ná á núverandi tíðnisviði, í **gráu** þeir sem þegar er búið að ná; skáletraðir þeir sem eru fjarverandi. **Nascondi già collegati** (Fela þá sem búið er að ná) tekur þá af listanum.
+- Til hægri notendurnir með staðsetningu, IARU-fjarlægð í km, stefnu, næsta aircraft scatter-glugga (✈) og tíðnisvið sem þegar er búið að hafa samband á. Í **grænu** þeir sem eftir er að ná á núverandi tíðnisviði, í **gráu** þeir sem þegar er búið að ná; skáletraðir þeir sem eru fjarverandi. **Nascondi già collegati** (Fela þá sem búið er að ná) tekur þá af listanum. Margir skrifa böndin í nafnið («Ronny 2m-9cm», «23/13/6/3», «SWL»): einingin sýnir þau á eftir «+», og með **ljósbláu** þá sem gefa aðeins upp önnur bönd. Fyrir ofan listann velur þú röðina (kallmerki, stefna, fjarlægð), mestu fjarlægð í km, **Nascondi assenti** (Fela fjarverandi) og **Solo questa banda** (Aðeins þetta band); þeir sem gefa ekki upp bönd eru alltaf áfram á listanum.
 - **Enter** sendir skilaboðin; með **Diretto alla stazione scelta** (Beint til valinnar stöðvar) verða þau «/cq KALLMERKI …» aðeins fyrir hana.
 
 > ⚠ Varúð: Einingin skrifar aldrei sjálf í spjallið: öll skilaboð koma frá þér.
@@ -1634,7 +1634,7 @@ Neðst, við hliðina á flipanum **Aircraft scatter**, eru fjórir hjálparflip
 - Í gráu þeir sem þú hefur þegar haft samband við á núverandi tíðnisviði, í appelsínugulu með ★ nýir reitir; neðst listi yfir nýja reiti í þeirri stefnu. Röðun eftir stigum (nýir fyrst) eða eftir fjarlægð.
 - Smellur á röð setur kallmerki og lokator í reit YA-CONTEST.
 
-**Fjölbanda** — eftir hvert QSO birtast hærri tíðnisvið keppninnar með þeirri stöð: þegar gerð eða ógerð, hvar hún reynist virk (ON4KST-spjall núna, EME/GHz-gagnagrunnur, dagbækur fyrri keppna í dagbókamöppunni) og stigin (IARU-km). Smelltu á tíðnisvið til að undirbúa skilaboðin (sjálfgefið «QSY 432.200?», breytanlegt). **Invia in chat e crea gli sked** (Senda í spjall og búa til sked) sendir þau í einkaskilaboðum á ON4KST-spjallinu og bætir á Sked-listann færslu fyrir hvert ógert tíðnisvið (það fyrsta eftir 3 mínútur, síðan á 3 mínútna fresti); **Solo sked** (Aðeins sked) skrifar ekki í spjallið.
+**Fjölbanda** — eftir hvert QSO birtast hærri tíðnisvið keppninnar með þeirri stöð: þegar gerð eða ógerð, hvar hún reynist virk (ON4KST-spjall núna, EME/GHz-gagnagrunnur, dagbækur fyrri keppna í dagbókamöppunni) og stigin (IARU-km). Smelltu á tíðnisvið til að undirbúa skilaboðin (sjálfgefið «QSY 432.200?», breytanlegt). **Invia in chat e crea gli sked** (Senda í spjall og búa til sked) sendir þau í einkaskilaboðum á ON4KST-spjallinu og bætir á Sked-listann færslu fyrir hvert ógert tíðnisvið (það fyrsta eftir 3 mínútur, síðan á 3 mínútna fresti); **Solo sked** (Aðeins sked) skrifar ekki í spjallið. Böndin sem stöðin gefur upp í nafni sínu í spjallinu eru merkt «dichiarata in chat» (gefið upp í spjallinu).
 
 **MS / EME** — skrifaðu lokator mótstöðvarinnar (eða veldu stöð í spjallinu).
 

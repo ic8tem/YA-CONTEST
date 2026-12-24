@@ -99,6 +99,8 @@ public static class Scatter
             if (Geo.Km(mid, new GeoPoint(p.Lat, p.Lon)) > path / 2 + hor + reach + p.SpeedMs * age / 1000.0) continue;
             DateTime? start = null; DateTime last = default;
             double bestX = double.MaxValue, bestA = 0, bestMy = 0, bestDx = 0;
+            bool losOk = true; int losAt = -1;   // terreno controllato ogni 10 s: fra un controllo e l'altro vale l'ultimo esito
+            void Close() { res.Add(new ScatterWindow(p, start!.Value, last, bestX, bestA, bestMy, bestDx, p.AltM)); start = null; bestX = double.MaxValue; }
             for (int t = 0; t <= o.HorizonSeconds; t += o.StepSeconds)
             {
                 var pos = Geo.Destination(new GeoPoint(p.Lat, p.Lon), p.Track, p.SpeedMs * (t + age) / 1000.0);
@@ -106,16 +108,20 @@ public static class Scatter
                 var (cross, along) = Geo.Track(me, dx, pos);
                 bool ok = dMe < hor + Geo.Horizon(o.MyAntM, o.K) && dDx < hor + Geo.Horizon(o.DxAntM, o.K)
                           && Math.Abs(cross) < o.CorridorKm && along >= 0 && along <= path;
-                if (ok && o.LineOfSight != null && t % 10 == 0) ok = o.LineOfSight(me, pos, p.AltM) && o.LineOfSight(dx, pos, p.AltM);
+                if (ok && o.LineOfSight != null)
+                {
+                    if (losAt < 0 || t - losAt >= 10) { losOk = o.LineOfSight(me, pos, p.AltM) && o.LineOfSight(dx, pos, p.AltM); losAt = t; }
+                    ok = losOk;
+                }
                 var at = nowUtc.AddSeconds(t);
                 if (ok)
                 {
                     start ??= at; last = at;
                     if (Math.Abs(cross) < bestX) { bestX = Math.Abs(cross); bestA = along; bestMy = Geo.Elevation(o.MyAntM, p.AltM, dMe, o.K); bestDx = Geo.Elevation(o.DxAntM, p.AltM, dDx, o.K); }
                 }
-                else if (start != null) break;   // una sola finestra per aereo (rotta rettilinea)
+                else if (start != null) Close();   // con il terreno un aereo può sparire e ricomparire: più finestre
             }
-            if (start != null) res.Add(new ScatterWindow(p, start.Value, last, bestX, bestA, bestMy, bestDx, p.AltM));
+            if (start != null) Close();
         }
         return res.OrderBy(w => w.StartUtc).ThenBy(w => w.CrossKm).ToList();
     }

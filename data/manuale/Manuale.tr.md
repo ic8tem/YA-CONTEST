@@ -294,7 +294,7 @@ Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanıl�
 2. **DOPPIO su questa banda** (BU BANTTA TEKRAR; gri), veya **Nuovo moltiplicatore: …** (Yeni çarpan), veya **Nuovo · n punti** (Yeni · n puan). Çağrı işareti N1MM'deki gibi renklenir: en az iki farklı çarpan değerindeyse (ör. CQ bölgesi ve ülke) **yeşil**, bir çarpan değerindeyse **kırmızı**, tekrar ise üstü çizili;
 3. QRZ.com etkinse ad, şehir, lokatör, QSL manager ve LoTW (bölüm 13).
 
-Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işaretine göre (örn. W/VE veya DX) değişir. Giriş satırında çağrı işaretinden sonra önce gönderdikleriniz gelir: **RST tx** (değiştirilebilir, örneğin karışık bir CW/SSB QSO'sunda) ve yarışma gerektiriyorsa kalın yazıyla **numara** ve gönderilen diğer bilgiler; sonra aldıklarınız (**RST rx**, numara, lokatör, çarpan). RST alanı kendiliğinden 599 (fonide 59) ile doldurulur ve mod değişikliğini izler: CW'den SSB'ye geçerken 599, 59 olur ve tersi (sizin yazdığınız, 59/599'dan farklı bir rapor kalır). CQ ve ITU zon alanları cty.dat'tan doldurulur; zonu düzeltirseniz sizinki kalır. Call history boş alanları önceden bilinen değişimle doldurur.
+Değişim alanları yarışmaya göre ve, kurallar öngörüyorsa, çağrı işaretine göre (örn. W/VE veya DX) değişir. Giriş satırında çağrı işaretinden sonra önce gönderdikleriniz gelir: **RST tx** (değiştirilebilir, örneğin karışık bir CW/SSB QSO'sunda) ve yarışma gerektiriyorsa kalın yazıyla **numara** ve gönderilen diğer bilgiler; sonra aldıklarınız (**RST rx**, numara, lokatör, çarpan). RST alanı kendiliğinden 599 (fonide 59) ile doldurulur ve mod değişikliğini izler: CW'den SSB'ye geçerken 599, 59 olur ve tersi (sizin yazdığınız, 59/599'dan farklı bir rapor kalır). CQ ve ITU zon alanları cty.dat'tan doldurulur; zonu düzeltirseniz sizinki kalır. Call history boş alanları önceden bilinen değişimle doldurur. Programın önerdiği bir değer (call history, zon, IOTA, lokatör), alanda Boşluk, Tab veya Enter ile onaylayana ya da yeniden yazana kadar **gri ve italiktir**: böylece duyduğunuzu programın beklediğinden ayırt edersiniz. Kayıt durmaz; çağrı işaretini değiştirirseniz onaylanmamış değer güncellenir veya silinir.
 
 **Alanlar arasında gezinme.** Boşluk veya Tab: sonraki alan; ileri giderken önceden doldurulmuş RST alanı atlanır. Shift+Tab: önceki alan.
 
@@ -403,7 +403,7 @@ Skor her QSO, değişiklik veya silmede kendiliğinden yeniden hesaplanır. Tekr
 | Progressivo inviato (Gönderilen seri numarası) | numarayı değiştirir ve gönderilen değişime dokunmazsanız değişim de güncellenir |
 | Scambio inviato (Gönderilen değişim) | Cabrillo'da göründüğü gibi (örn. 599 015) |
 
-Bir kopya üzerinde değişiklik yapılır: logdaki QSO yalnızca OK ile değişir. Geri alma, log açıldığından beri yapılan girişler, değişiklikler ve silmeler için geçerlidir.
+Bir kopya üzerinde değişiklik yapılır: logdaki QSO yalnızca OK ile değişir. Geri alma, log açıldığından beri yapılan girişler, değişiklikler ve silmeler için geçerlidir. **Non contare (X-QSO)** (Sayma): düzenleme penceresindeki onay kutusu (satırda sağ tık) veya Modifica menüsündeki komut, QSO'yu 0 puanla ve çarpansız olarak logda tutar; satırda «(non conta)» görünür ve Cabrillo'da `X-QSO:` olarak yazılır, böylece karşı istasyon «logda yok» sayılmaz. İstasyonla yeniden çalışılabilir. İçe aktarılan bir Cabrillo'nun `X-QSO:` satırları da sayılmaz. X-QSO bulunmayan EDI dosyalarında QSO 0 puanla yazılır.
 
 ### Etkinlik saatleri ve molalar (Ctrl+O)
 
@@ -419,7 +419,7 @@ Birçok yönetmelik tek operatörün etkinlik saatlerini sınırlar: CQ WPX 48 s
 
 **Classic skoru.** Kategoride CLASSIC overlay'i varsa (CQ WW, CQ WPX), skorun altında «Classic (prime 24 h di attività)» (Classic, ilk 24 saat etkinlik) yazısı, yalnızca ilk 24 saatlik etkinliğin skoruyla birlikte görünür; saatler yukarıdaki gibi en az 60 dakikalık molalarla sayılır: kurallar, logda daha fazlası varsa yalnızca ilk 24 saatin sayıldığını söyler. Bunu aştıysanız satır, QSO'ların hangi saatten itibaren Classic'e sayılmadığını gösterir; normal skor tüm logun skoru olarak kalır. Aynı satır özette ve kural denetiminde de bulunur.
 
-**Bildirilen molalar.** «Inizio pausa» (Mola başlangıcı) ve «Fine pausa» (Mola sonu) verdiğiniz molayı işaretler; «Aggiungi pausa…» (Mola ekle…) elle bir mola yazar (`gg/mm hh:mm - gg/mm hh:mm`, ya da yalnızca `hh:mm - hh:mm`, noktalı virgülden sonra bir notla). Program geçerli olup olmadığını, çok kısa olup olmadığını veya içinde bir QSO olup olmadığını söyler. Her zaman logdaki QSO'suz dakikalar sayılır: molayı bildirmek onu takip etmeye yarar. Yarışmanın başlangıcı yönetmelikten ve ilk QSO'dan çıkarılır; «Cambia inizio…» (Başlangıcı değiştir…) ile kendiniz seçersiniz.
+**Bildirilen molalar.** «Inizio pausa» (Mola başlangıcı) ve «Fine pausa» (Mola sonu) verdiğiniz molayı işaretler; «Aggiungi pausa…» (Mola ekle…) elle bir mola yazar (`gg/mm hh:mm - gg/mm hh:mm`, ya da yalnızca `hh:mm - hh:mm`, noktalı virgülden sonra bir notla). Program geçerli olup olmadığını, çok kısa olup olmadığını veya içinde bir QSO olup olmadığını söyler. Her zaman logdaki QSO'suz dakikalar sayılır: molayı bildirmek onu takip etmeye yarar. Yarışmanın başlangıcı yönetmelikten ve ilk QSO'dan çıkarılır; «Cambia inizio…» (Başlangıcı değiştir…) ile kendiniz seçersiniz. **Deneme QSO'ları.** Başlangıç saatinde logda önceki üç saatte yapılmış az sayıda QSO (en çok 30) varsa program bunları arşivleyip 001'den yeniden başlamayı sorar; logun tam bir kopyası log klasöründe `.prova-….yalog` dosyasında kalır. Pencere odağı almaz, yazmaya devam edebilirsiniz. Kurallar saati belirtmiyorsa soru ancak saati «Cambia inizio…» ile seçtikten sonra görünür.
 
 30 ve 10 dakikalık etkinlik kaldığında ve bittiğinde alttaki çubukta bir uyarı görünür (aynı pencerede kapatılır).
 
@@ -1137,7 +1137,7 @@ Ağdaki birden fazla YA-CONTEST kopyası, gönderim interlock'u ile logu paylaş
 5. Hepsinde aynı **Porta TCP** (TCP portu; varsayılan 12070) ve aynı **Parola segreta** (Gizli sözcük).
 6. **Trasmettitore** (Verici): 1 (run) veya 2 (mult / TX2).
 
-Her istasyonun QSO'ları diğerlerinin loguna ulaşır; değişiklikler ve silmeler de. Zaten dolu bir log ilk eşitlemeyle başlar. Bağlantı durumu ve alınan sohbet mesajları alt çubukta görünür. Logun yanında, paylaşımın durumunu içeren `.multiop.json` dosyası bulunur.
+Her istasyonun QSO'ları diğerlerinin loguna ulaşır; değişiklikler ve silmeler de. Zaten dolu bir log ilk eşitlemeyle başlar. Bağlantı durumu ve alınan sohbet mesajları alt çubukta görünür. Logun yanında, paylaşımın durumunu içeren `.multiop.json` dosyası bulunur. Sıra numaralı yarışmalarda numara, değişimi gönderdiğinizde (fonide çağrı işaretinden değişime geçtiğinizde) **ana istasyondan ayrılır**: loga giren numara budur ve iki operatör asla aynı numarayı göndermez. QSO tamamlanmazsa numara dizide boşluk olarak kalır. Ana istasyon yanıt vermezse bir uyarı, o bilgisayarın sayacının kullanıldığını bildirir.
 
 ### Gönderim kuralları
 
@@ -1388,10 +1388,10 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Menü | Seçenekler |
 |---|---|
 | File (Dosya) | Yeni yarışma, Log aç, Log klasörünü aç; **Esporta** (Dışa aktar: Cabrillo, ADIF, EDI, CSV, QSL etiketleri, özet); **Importa** (İçe aktar: Cabrillo veya ADIF logu, N1MM tanımı, N1MM makroları); Tüm logu Club Log'a gönder; Tüm logu QLog'a gönder; EDI loglarını gönderime hazırla; Kural denetimi; Çıkış (Alt+E) |
-| Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Maiusc+Z); Seçili veya son QSO'yu değiştir (Ctrl+Maiusc+S); Seçili QSO'yu sil (Canc); Devam eden QSO için not (Alt+N) |
+| Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Maiusc+Z); Seçili veya son QSO'yu değiştir (Ctrl+Maiusc+S); Seçili QSO'yu sil (Canc); Seçili QSO'yu sayma / yeniden say (X-QSO); Devam eden QSO için not (Alt+N) |
 | Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
 | Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar (`voce` klasörü düğmesiyle); **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle) |
-| Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemeleri (Şimdi denetle, Şimdi kur, otomatik denetim, kapanışta kurulum, deneme sürümleri); tanılama dosyası; Bilgi ve teşekkürler |
+| Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1; metinde arama Ctrl+F, sonraki sonuç F3), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemeleri (Şimdi denetle, Şimdi kur, otomatik denetim, kapanışta kurulum, deneme sürümleri); tanılama dosyası; Bilgi ve teşekkürler |
 
 ## 16. Kısayol tuşları
 
@@ -1540,7 +1540,7 @@ YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası 
 | Arayüz | Avalonia (MIT); Inter ve Roboto Mono yazı tipleri (SIL Open Font License) |
 | RTTY fikirleri | MMTTY (AFC, ATC, şelale), G3YYD'nin 2Tone'u (raised cosine, tek ton mute, Repeat Match) |
 | Sesli mesajlar | WavPTT gibi |
-| VHF modülü | NBMODES-IC8TEM'den ON4KST sohbeti ve aircraft scatter (GPL-3, IC8TEM); DO5AMF'nin KST4Contest'inden ON4KST protokol biçimi (GPL-3); DL2ALF'nin AirScout UDP biçimi; Copernicus DEM arazi verisi (DLR, Airbus, AB/ESA) |
+| VHF modülü | NBMODES-IC8TEM'den ON4KST sohbeti ve aircraft scatter (GPL-3, IC8TEM); DO5AMF'nin KST4Contest'inden ON4KST protokol biçimi (GPL-3); DL2ALF'nin AirScout UDP biçimi; sohbetteki addan bantlar, fikir ve örnekler DL2ALF ve DL8AAU'nun wtKST'sinden (GPL-3); Copernicus DEM arazi verisi (DLR, Airbus, AB/ESA) |
 | İlham | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Yarışma kuralları | organizatörlerin resmi kurallarından |
 
@@ -1566,7 +1566,7 @@ Modülden seçili çağrı işaretini YA-CONTEST'e gönderebilir (**Metti nel ca
 on4kst.org üzerinde bir hesap gerekir (çağrı işareti ve parola). Bunları modülün **Impostazioni…** (Ayarlar…) bölümüne yazın; parola şifrelenmeden gider, bu yüzden yalnızca sohbet için bir parola kullanın. Oda banda göre kendiliğinden seçilir (50/70 MHz, 144/432 MHz, mikrodalga…) ya da elle.
 
 - Solda mesajlar: turuncu olanlar size, sarı olanlar seçili istasyona ait, gri olanlar sizin.
-- Sağda kullanıcılar; lokatör, km cinsinden IARU mesafesi, azimut, bir sonraki aircraft scatter penceresi (✈) ve zaten çalışılmış bantlarla. Mevcut bantta henüz çalışılacak olanlar **yeşil**, zaten çalışılmış olanlar **gri**; uzakta olanlar italik. **Nascondi già collegati** (Çalışılmışları gizle) onları listeden çıkarır.
+- Sağda kullanıcılar; lokatör, km cinsinden IARU mesafesi, azimut, bir sonraki aircraft scatter penceresi (✈) ve zaten çalışılmış bantlarla. Mevcut bantta henüz çalışılacak olanlar **yeşil**, zaten çalışılmış olanlar **gri**; uzakta olanlar italik. **Nascondi già collegati** (Çalışılmışları gizle) onları listeden çıkarır. Birçok kişi bantları adına yazar («Ronny 2m-9cm», «23/13/6/3», «SWL»): modül bunları bir «+» işaretinden sonra gösterir, yalnızca başka bantlar bildirenleri de **açık mavi** gösterir. Listenin üstünde sıralamayı (çağrı işareti, azimut, mesafe), km olarak en büyük mesafeyi, **Nascondi assenti** (Uzakta olanları gizle) ve **Solo questa banda** (Yalnızca bu bant) seçeneklerini belirlersiniz; bant bildirmeyenler her zaman listede kalır.
 - **Enter** mesajı gönderir; **Diretto alla stazione scelta** (Doğrudan seçili istasyona) ile yalnızca ona yönelik bir «/cq ÇAĞRI …» olur.
 
 > ⚠ Dikkat: Modül sohbete asla kendiliğinden yazmaz: her mesaj sizden çıkar.
@@ -1634,7 +1634,7 @@ Altta, **Aircraft scatter** sekmesinin yanında yarışma için dört yardım se
 - Gri renkte geçerli bantta zaten bağlantı kurduklarınız, turuncu ve ★ ile yeni kareler; altta o yöndeki yeni karelerin listesi. Puana (önce yeniler) veya mesafeye göre sıralama.
 - Bir satıra tıklamak çağrı işaretini ve lokatörü YA-CONTEST'in alanına koyar.
 
-**Multibanda** (Çok bantlı) — her QSO'dan sonra o istasyonla yarışmanın daha yüksek bantları görünür: zaten yapılmış veya yapılacak, nerede aktif göründüğü (şu anda ON4KST sohbeti, EME/GHz veritabanı, log klasöründeki önceki yarışmaların logları) ve puanlar (km IARU). Mesajı hazırlamak için bir banda tıklayın (varsayılan «QSY 432.200?», değiştirilebilir). **Invia in chat e crea gli sked** (Sohbete gönder ve sked oluştur) mesajı ON4KST sohbetinde özel olarak gönderir ve Sked listesine yapılacak her bant için bir kayıt ekler (ilki 3 dakika sonra, sonra her 3 dakikada bir); **Solo sked** (Yalnızca sked) sohbete yazmaz.
+**Multibanda** (Çok bantlı) — her QSO'dan sonra o istasyonla yarışmanın daha yüksek bantları görünür: zaten yapılmış veya yapılacak, nerede aktif göründüğü (şu anda ON4KST sohbeti, EME/GHz veritabanı, log klasöründeki önceki yarışmaların logları) ve puanlar (km IARU). Mesajı hazırlamak için bir banda tıklayın (varsayılan «QSY 432.200?», değiştirilebilir). **Invia in chat e crea gli sked** (Sohbete gönder ve sked oluştur) mesajı ON4KST sohbetinde özel olarak gönderir ve Sked listesine yapılacak her bant için bir kayıt ekler (ilki 3 dakika sonra, sonra her 3 dakikada bir); **Solo sked** (Yalnızca sked) sohbete yazmaz. İstasyonun sohbetteki adında bildirdiği bantlar «dichiarata in chat» (sohbette bildirilmiş) olarak işaretlenir.
 
 **MS / EME** — karşı istasyonun lokatörünü yazın (veya sohbette bir istasyon seçin).
 

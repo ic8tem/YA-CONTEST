@@ -92,6 +92,23 @@ public class AirTests
         // aereo basso e lento: scartato
         Assert.Empty(Scatter.Windows(me, dx, new[] { plane with { AltM = 500 } }, DateTime.UtcNow));
         Assert.Contains("TEST1", Scatter.KstText(w, "144"));
+
+        // terreno: sempre coperto = nessuna finestra; coperto fino a metà = comincia da lì; coperto nel mezzo = due finestre
+        var now = plane.SeenUtc;
+        List<ScatterWindow> Los(Func<double, bool> clear)
+        {
+            var from = new GeoPoint(plane.Lat, plane.Lon);
+            return Scatter.Windows(me, dx, new[] { plane }, now, new ScatterOptions { LineOfSight = (_, pos, _) => clear(Geo.Km(from, pos) * 1000 / plane.SpeedMs) });
+        }
+        Assert.Empty(Los(_ => false));
+        var full = Assert.Single(Los(_ => true));
+        double a = (full.StartUtc - now).TotalSeconds, len = full.Seconds;
+        Assert.True(len > 60);
+        var half = Assert.Single(Los(s => s >= a + len / 2));
+        Assert.InRange((half.StartUtc - now).TotalSeconds, a + len / 2 - 1, a + len / 2 + 11);
+        var two = Los(s => s < a + len / 3 || s > a + 2 * len / 3);
+        Assert.Equal(2, two.Count);
+        Assert.True(two[0].EndUtc < two[1].StartUtc);
     }
 }
 

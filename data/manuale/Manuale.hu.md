@@ -294,7 +294,7 @@ A kategória a többoperátoros üzemben az adási szabályok kiválasztására 
 2. **DOPPIO su questa banda** (dupla ezen a sávon, szürkével), vagy **Nuovo moltiplicatore: …** (új szorzó), vagy **Nuovo · n punti** (új · n pont). A hívójel úgy színeződik, mint az N1MM-ben: **zöld**, ha legalább két különböző szorzót ér (pl. CQ-zóna és ország), **piros**, ha egyet ér, áthúzott, ha dupla;
 3. bekapcsolt QRZ.com esetén név, város, lokátor, QSL manager és LoTW (13. fejezet).
 
-A versenyszám mezői a versenytől és – ha a kiírás így rendelkezik – a hívójeltől függően változnak (pl. W/VE vagy DX). A beviteli sorban a hívójel után először az áll, amit ad: **RST tx** (módosítható, például vegyes CW/SSB QSO-ban) és félkövérrel a **sorszám** és a többi adott adat, ha a verseny előírja; utána az, amit vesz (**RST rx**, sorszám, lokátor, szorzó). Az RST mező magától kitöltődik 599-cel (fóniában 59-cel), és követi az üzemmódváltást: CW-ről SSB-re váltva a 599-ből 59 lesz és fordítva (az Ön által beírt, 59/599-től eltérő riport megmarad). A CQ- és ITU-zóna mezői a cty.dat-ból töltődnek ki; ha javítja a zónát, az Öné marad. A call history a már ismert versenyszámmal tölti ki az üres mezőket.
+A versenyszám mezői a versenytől és – ha a kiírás így rendelkezik – a hívójeltől függően változnak (pl. W/VE vagy DX). A beviteli sorban a hívójel után először az áll, amit ad: **RST tx** (módosítható, például vegyes CW/SSB QSO-ban) és félkövérrel a **sorszám** és a többi adott adat, ha a verseny előírja; utána az, amit vesz (**RST rx**, sorszám, lokátor, szorzó). Az RST mező magától kitöltődik 599-cel (fóniában 59-cel), és követi az üzemmódváltást: CW-ről SSB-re váltva a 599-ből 59 lesz és fordítva (az Ön által beírt, 59/599-től eltérő riport megmarad). A CQ- és ITU-zóna mezői a cty.dat-ból töltődnek ki; ha javítja a zónát, az Öné marad. A call history a már ismert versenyszámmal tölti ki az üres mezőket. A program által javasolt érték (call history, zóna, IOTA, lokátor) **szürke és dőlt**, amíg a mezőben szóközzel, Tabbal vagy Enterrel meg nem erősíti, vagy újra be nem írja: így megkülönböztetheti, amit hallott, attól, amit a program vár. A naplózás nem áll le; ha módosítja a hívójelet, a meg nem erősített érték frissül vagy törlődik.
 
 **Mozgás a mezők között.** Szóköz vagy Tab: következő mező; előrefelé a már kitöltött RST mezőt átugorja. Shift+Tab: előző mező.
 
@@ -403,7 +403,7 @@ A **Modifica QSO** (QSO módosítása) ablak:
 | Progressivo inviato (adott sorszám) | ha a számot módosítja, de az adott versenyszámhoz nem nyúl, a versenyszám is frissül |
 | Scambio inviato (adott versenyszám) | ahogy a Cabrillóban megjelenik (pl. 599 015) |
 
-Egy másolatot szerkeszt: a naplóban lévő QSO csak az OK-ra változik. A visszavonás a napló megnyitása óta végzett bevitelekre, módosításokra és törlésekre vonatkozik.
+Egy másolatot szerkeszt: a naplóban lévő QSO csak az OK-ra változik. A visszavonás a napló megnyitása óta végzett bevitelekre, módosításokra és törlésekre vonatkozik. **Non contare (X-QSO)** (Ne számítson): a szerkesztőablak jelölőnégyzete (jobb kattintás a sorra) vagy a Modifica menü pontja a QSO-t 0 ponttal és szorzó nélkül a naplóban hagyja; a sorban «(non conta)» látszik, a Cabrillóban pedig `X-QSO:` sorként szerepel, így az ellenállomás nem lesz «nincs a naplóban». Az állomással újra lehet dolgozni. Az importált Cabrillo `X-QSO:` sorai sem számítanak. Az EDI-fájlokban, amelyekben nincs X-QSO, a QSO 0 ponttal szerepel.
 
 ### Aktív órák és szünetek (Ctrl+O)
 
@@ -419,7 +419,7 @@ Sok szabályzat korlátozza az egyéni operátor aktív óráit: CQ WPX 36 óra 
 
 **Classic pontszám.** Ha a kategóriában szerepel a CLASSIC overlay (CQ WW, CQ WPX), a pontszám alatt megjelenik a «Classic (prime 24 h di attività)» (Classic (az első 24 aktív óra)) sor, csak az első 24 aktív óra pontszámával, a fentiek szerint, legalább 60 perces szünetekkel számolva: a szabályzat szerint, ha a naplóban több van, csak az első 24 számít. Ha túllépte, a sor megmondja, hány órától nem számítanak a QSO-k a Classicba; a normál pontszám az egész naplóé marad. Ugyanez a sor szerepel az összesítésben és a szabályzat-ellenőrzésben.
 
-**Bejelentett szünetek.** Az «Inizio pausa» (Szünet kezdete) és a «Fine pausa» (Szünet vége) jelöli a most tartott szünetet; az «Aggiungi pausa…» (Szünet hozzáadása…) kézzel rögzít egyet (`gg/mm hh:mm - gg/mm hh:mm`, vagy csak `hh:mm - hh:mm`, a pontosvessző után megjegyzéssel). A program megmondja, érvényes-e, túl rövid-e, vagy van-e benne QSO. Mindig a napló QSO nélküli percei számítanak: a szünet bejelentése a követését szolgálja. A verseny kezdete a szabályzatból és az első QSO-ból adódik; a «Cambia inizio…» (Kezdet módosítása…) gombbal maga választhatja meg.
+**Bejelentett szünetek.** Az «Inizio pausa» (Szünet kezdete) és a «Fine pausa» (Szünet vége) jelöli a most tartott szünetet; az «Aggiungi pausa…» (Szünet hozzáadása…) kézzel rögzít egyet (`gg/mm hh:mm - gg/mm hh:mm`, vagy csak `hh:mm - hh:mm`, a pontosvessző után megjegyzéssel). A program megmondja, érvényes-e, túl rövid-e, vagy van-e benne QSO. Mindig a napló QSO nélküli percei számítanak: a szünet bejelentése a követését szolgálja. A verseny kezdete a szabályzatból és az első QSO-ból adódik; a «Cambia inizio…» (Kezdet módosítása…) gombbal maga választhatja meg. **Próba-QSO-k.** Ha a kezdés időpontjában a naplóban kevés (legfeljebb 30), az előző három órában készült QSO van, a program megkérdezi, hogy archiválja-e őket, és induljon-e újra 001-től; a napló teljes másolata a naplók mappájában marad egy `.prova-….yalog` fájlban. Az ablak nem veszi át a fókuszt, így tovább írhat. Ha a szabályzat nem ad meg időpontot, a kérdés csak akkor jelenik meg, miután azt a «Cambia inizio…» gombbal kiválasztotta.
 
 Amikor 30 és 10 perc tevékenység marad, és amikor elfogy, figyelmeztetés jelenik meg az alsó sávban (ugyanabban az ablakban kapcsolható ki).
 
@@ -1137,7 +1137,7 @@ A YA-CONTEST több, hálózatba kötött példánya közösen használja a napl�
 5. Ugyanaz a **Porta TCP** (TCP-port; alapértelmezés 12070) és ugyanaz a **Parola segreta** (Titkos szó) mindegyiken.
 6. **Trasmettitore** (Adó): 1 (run) vagy 2 (mult / TX2).
 
-Minden munkahely QSO-i bekerülnek a többi naplójába; a módosítások és törlések is. Egy már kitöltött napló az első szinkronizáláskor kerül át. A kapcsolat állapota és a vett csetüzenetek az alsó sávban jelennek meg. A napló mellett van a `.multiop.json` fájl a megosztás állapotával.
+Minden munkahely QSO-i bekerülnek a többi naplójába; a módosítások és törlések is. Egy már kitöltött napló az első szinkronizáláskor kerül át. A kapcsolat állapota és a vett csetüzenetek az alsó sávban jelennek meg. A napló mellett van a `.multiop.json` fájl a megosztás állapotával. A sorszámos versenyeken a számot a program **a fő állomástól foglalja le**, amikor leadja a versenyszámot (fóniában, amikor a hívójelről a versenyszámra lép): ez kerül a naplóba, és két operátor soha nem adja ugyanazt. Ha a QSO meghiúsul, a szám hézag marad a sorban. Ha a fő állomás nem válaszol, figyelmeztetés jelzi, hogy az adott PC számlálója van használatban.
 
 ### Adási szabályok
 
@@ -1388,10 +1388,10 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Menü | Menüpontok |
 |---|---|
 | File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; A teljes napló elküldése a QLognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
-| Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
+| Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); A kijelölt QSO ne számítson / újra számítson (X-QSO); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
 | Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
 | Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek (gombbal a `voce` mappához); **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése) |
-| Aiuto (Súgó) | Kézikönyv (Shift+F1), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések (Ellenőrzés most, Telepítés most, automatikus ellenőrzés, telepítés bezáráskor, tesztverziók); diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
+| Aiuto (Súgó) | Kézikönyv (Shift+F1; keresés a szövegben Ctrl+F, következő találat F3), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések (Ellenőrzés most, Telepítés most, automatikus ellenőrzés, telepítés bezáráskor, tesztverziók); diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
 
 ## 16. Gyorsbillentyűk
 
@@ -1540,7 +1540,7 @@ A YA-CONTEST szabad szoftver: GNU General Public License v3.0 vagy újabb (`LICE
 | Felület | Avalonia (MIT); Inter és Roboto Mono betűtípus (SIL Open Font License) |
 | Ötletek az RTTY-hez | MMTTY (AFC, ATC, vízesés), G3YYD 2Tone-ja (raised cosine, egy hang némítása, Repeat Match) |
 | Hangüzenetek | mint a WavPTT |
-| VHF-modul | ON4KST-chat és aircraft scatter az NBMODES-IC8TEM-ből (GPL-3, IC8TEM); az ON4KST-protokoll formátuma DO5AMF KST4Contestjéből (GPL-3); DL2ALF AirScoutjának UDP-formátuma; Copernicus DEM domborzat (DLR, Airbus, EU/ESA) |
+| VHF-modul | ON4KST-chat és aircraft scatter az NBMODES-IC8TEM-ből (GPL-3, IC8TEM); az ON4KST-protokoll formátuma DO5AMF KST4Contestjéből (GPL-3); DL2ALF AirScoutjának UDP-formátuma; sávok a chatbeli névből, ötlet és példák DL2ALF és DL8AAU wtKST-jéből (GPL-3); Copernicus DEM domborzat (DLR, Airbus, EU/ESA) |
 | Inspiráció | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Versenyszabályok | a szervezők hivatalos versenykiírásaiból |
 
@@ -1566,7 +1566,7 @@ A modulból elküldheti a kiválasztott hívójelet a YA-CONTEST-nek (**Metti ne
 Szükség van egy on4kst.org-fiókra (hívójel és jelszó). Ezeket a modul **Impostazioni…** (Beállítások…) ablakában adja meg; a jelszó titkosítás nélkül utazik, ezért csak a chathez használt jelszót adjon meg. A szoba a sáv alapján magától választódik (50/70 MHz, 144/432 MHz, mikrohullám…), vagy kézzel.
 
 - Bal oldalon az üzenetek: narancssárgával az Önnek szólók, sárgával a kiválasztott állomáséi, szürkével a sajátjai.
-- Jobb oldalon a felhasználók lokátorral, IARU-távolsággal km-ben, azimuttal, a következő aircraft scatter ablakkal (✈) és a már dolgozott sávokkal. **Zölddel** azok, akikkel az aktuális sávon még dolgozni kell, **szürkével** azok, akikkel már megvan; dőlt betűvel a távol lévők. A **Nascondi già collegati** (Már dolgozottak elrejtése) kiveszi őket a listából.
+- Jobb oldalon a felhasználók lokátorral, IARU-távolsággal km-ben, azimuttal, a következő aircraft scatter ablakkal (✈) és a már dolgozott sávokkal. **Zölddel** azok, akikkel az aktuális sávon még dolgozni kell, **szürkével** azok, akikkel már megvan; dőlt betűvel a távol lévők. A **Nascondi già collegati** (Már dolgozottak elrejtése) kiveszi őket a listából. Sokan a nevükbe írják a sávokat («Ronny 2m-9cm», «23/13/6/3», «SWL»): a modul egy «+» után mutatja őket, és **világoskékkel** azokat, akik csak más sávokat adnak meg. A lista fölött választhatja ki a sorrendet (hívójel, azimut, távolság), a legnagyobb távolságot km-ben, valamint az **Nascondi assenti** (Távollévők elrejtése) és az **Solo questa banda** (Csak ez a sáv) beállítást; aki nem ad meg sávot, mindig a listában marad.
 - Az **Enter** elküldi az üzenetet; a **Diretto alla stazione scelta** (Közvetlenül a kiválasztott állomásnak) beállítással «/cq HÍVÓJEL …» lesz belőle csak neki.
 
 > ⚠ Figyelem: A modul soha nem ír magától a chatbe: minden üzenetet Ön küld.
@@ -1634,7 +1634,7 @@ Lent, az **Aircraft scatter** fül mellett négy segédfül van a versenyhez. A 
 - Szürkével akiket az aktuális sávon már megdolgozott, narancssárgával és ★ jellel az új négyzetek; alul az abban az irányban lévő új négyzetek listája. Rendezés pontok (először az újak) vagy távolság szerint.
 - Egy sorra kattintva a hívójel és a lokátor a YA-CONTEST mezőjébe kerül.
 
-**Többsávos** — minden QSO után megjelennek a verseny magasabb sávjai azzal az állomással: már megvan vagy még hiányzik, hol aktív (ON4KST chat most, EME/GHz adatbázis, korábbi versenyek naplói a naplómappában) és a pontok (IARU km). Egy sávra kattintva előkészíti az üzenetet (alapértelmezés «QSY 432.200?», módosítható). Az **Invia in chat e crea gli sked** (Küldés a chatbe és skedek létrehozása) privátban elküldi az ON4KST chatben, és a Sked listához minden hiányzó sávhoz hozzáad egy tételt (az elsőt 3 perc múlva, aztán 3 percenként); a **Solo sked** (Csak sked) nem ír a chatbe.
+**Többsávos** — minden QSO után megjelennek a verseny magasabb sávjai azzal az állomással: már megvan vagy még hiányzik, hol aktív (ON4KST chat most, EME/GHz adatbázis, korábbi versenyek naplói a naplómappában) és a pontok (IARU km). Egy sávra kattintva előkészíti az üzenetet (alapértelmezés «QSY 432.200?», módosítható). Az **Invia in chat e crea gli sked** (Küldés a chatbe és skedek létrehozása) privátban elküldi az ON4KST chatben, és a Sked listához minden hiányzó sávhoz hozzáad egy tételt (az elsőt 3 perc múlva, aztán 3 percenként); a **Solo sked** (Csak sked) nem ír a chatbe. Azok a sávok, amelyeket az állomás a chatbeli nevében megad, «dichiarata in chat» (a chatben megadva) jelölést kapnak.
 
 **MS / EME** — írja be az ellenállomás lokátorát (vagy válasszon egy állomást a chatben).
 

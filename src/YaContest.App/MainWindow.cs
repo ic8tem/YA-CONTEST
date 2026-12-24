@@ -1902,10 +1902,7 @@ public sealed partial class MainWindow : Window
     /// <summary>Manuale in PDF nella lingua scelta (data/manuale/pdf), con il programma predefinito del sistema.</summary>
     void OpenManualPdf()
     {
-        var dir = Path.Combine(AppContext.BaseDirectory, "data", "manuale", "pdf");
-        var f = Path.Combine(dir, ManualWindow.Language == "it" ? "Manuale.pdf" : $"Manuale.{ManualWindow.Language}.pdf");
-        if (!File.Exists(f)) f = Path.Combine(dir, "Manuale.pdf");
-        if (!File.Exists(f)) { Toast("Manuale PDF non trovato: " + dir); return; }
+        if (ManualWindow.PdfPath is not { } f) { Toast("Manuale PDF non trovato: " + Path.Combine(ManualWindow.ManualDir, "pdf")); return; }
         try { _ = Launcher.LaunchFileInfoAsync(new FileInfo(f)); }
         catch (Exception ex) { Toast(f + " — " + ErrorText.Of(ex)); }
     }

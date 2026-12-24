@@ -294,7 +294,7 @@ Napište značku: vše se samo převede na velká písmena. Od 3 znaků se pod p
 2. **DOPPIO su questa banda** (duplicitní na tomto pásmu, šedě), nebo **Nuovo moltiplicatore: …** (nový násobič), nebo **Nuovo · n punti** (nové · n bodů). Značka se obarví jako v N1MM: **zeleně**, má-li cenu aspoň dvou různých násobičů (např. zóna CQ a země), **červeně**, má-li cenu jednoho, přeškrtnutě, je-li duplicitní;
 3. se zapnutým QRZ.com jméno, město, lokátor, QSL manažer a LoTW (kapitola 13).
 
-Pole soutěžního kódu se mění podle závodu a, pokud to propozice stanoví, podle značky (např. W/VE nebo DX). V řádku zadávání je za značkou nejprve to, co odesíláte: **RST tx** (lze změnit, například ve smíšeném spojení CW/SSB) a tučně **číslo** a další odesílané údaje, pokud je závod vyžaduje; pak to, co přijímáte (**RST rx**, číslo, lokátor, násobič). Pole RST se samo vyplní hodnotou 599 (59 na fone) a sleduje změnu druhu provozu: při přechodu z CW na SSB se 599 změní na 59 a naopak (report, který jste napsali sami a který není 59/599, zůstane). Pole zóny CQ a ITU se vyplní z cty.dat; pokud zónu opravíte, zůstane vaše. Call history vyplní prázdná pole již známým soutěžním kódem.
+Pole soutěžního kódu se mění podle závodu a, pokud to propozice stanoví, podle značky (např. W/VE nebo DX). V řádku zadávání je za značkou nejprve to, co odesíláte: **RST tx** (lze změnit, například ve smíšeném spojení CW/SSB) a tučně **číslo** a další odesílané údaje, pokud je závod vyžaduje; pak to, co přijímáte (**RST rx**, číslo, lokátor, násobič). Pole RST se samo vyplní hodnotou 599 (59 na fone) a sleduje změnu druhu provozu: při přechodu z CW na SSB se 599 změní na 59 a naopak (report, který jste napsali sami a který není 59/599, zůstane). Pole zóny CQ a ITU se vyplní z cty.dat; pokud zónu opravíte, zůstane vaše. Call history vyplní prázdná pole již známým soutěžním kódem. Hodnota navržená programem (call history, zóna, IOTA, lokátor) je **šedá a kurzívou**, dokud ji v poli nepotvrdíte mezerníkem, klávesou Tab nebo Enter, nebo ji nepřepíšete: tak odlišíte, co jste slyšeli, od toho, co program očekává. Zápis se nezastaví; když změníte značku, nepotvrzená hodnota se aktualizuje nebo odstraní.
 
 **Přesun mezi poli.** Mezerník nebo Tab: další pole; směrem vpřed se již vyplněné pole RST přeskočí. Shift+Tab: předchozí pole.
 
@@ -403,7 +403,7 @@ Okno **Modifica QSO** (Úprava spojení):
 | Progressivo inviato (odeslané pořadové číslo) | pokud změníte číslo a nesáhnete na odeslaný soutěžní kód, aktualizuje se i soutěžní kód |
 | Scambio inviato (odeslaný soutěžní kód) | jak se zobrazí v Cabrillo (např. 599 015) |
 
-Upravuje se kopie: spojení v deníku se změní až po OK. Funkce zpět platí pro zadání, úpravy a smazání provedená od otevření deníku.
+Upravuje se kopie: spojení v deníku se změní až po OK. Funkce zpět platí pro zadání, úpravy a smazání provedená od otevření deníku. **Non contare (X-QSO)** (Nepočítat): zaškrtávací políčko v okně úprav (pravé tlačítko na řádku) nebo položka v nabídce Modifica ponechá spojení v deníku s 0 body a bez násobičů; řádek ukazuje «(non conta)» a v Cabrillu vyjde jako `X-QSO:`, takže protistanice není hodnocena jako «není v deníku». Se stanicí lze navázat spojení znovu. Nepočítají se ani řádky `X-QSO:` z importovaného Cabrilla. V souborech EDI, které X-QSO neznají, má spojení 0 bodů.
 
 ### Hodiny provozu a přestávky (Ctrl+O)
 
@@ -419,7 +419,7 @@ Mnoho pravidel omezuje hodiny provozu jednotlivého operátora: CQ WPX 36 hodin 
 
 **Skóre Classic.** Je-li v kategorii overlay CLASSIC (CQ WW, CQ WPX), objeví se pod skóre «Classic (prime 24 h di attività)» (Classic (prvních 24 h provozu)) se skóre jen za prvních 24 hodin provozu, počítaných jako výše s přestávkami aspoň 60 minut: podmínky říkají, že má-li deník víc, počítá se jen prvních 24. Pokud jste je překročili, řádek uvede, od kterého času se spojení do Classic nepočítají; normální skóre zůstává za celý deník. Stejný řádek je v souhrnu i v kontrole podmínek.
 
-**Ohlášené přestávky.** «Inizio pausa» (Začátek přestávky) a «Fine pausa» (Konec přestávky) označují přestávku, kterou právě děláte; «Aggiungi pausa…» (Přidat přestávku…) zapíše přestávku ručně (`gg/mm hh:mm - gg/mm hh:mm`, i jen `hh:mm - hh:mm`, s poznámkou za středníkem). Program řekne, zda je platná, zda je příliš krátká nebo zda je v ní spojení. Vždy se počítají minuty bez spojení v deníku: ohlášení přestávky slouží k jejímu sledování. Začátek závodu se odvozuje z pravidel a z prvního spojení; pomocí «Cambia inizio…» (Změnit začátek…) ho zvolíte sami.
+**Ohlášené přestávky.** «Inizio pausa» (Začátek přestávky) a «Fine pausa» (Konec přestávky) označují přestávku, kterou právě děláte; «Aggiungi pausa…» (Přidat přestávku…) zapíše přestávku ručně (`gg/mm hh:mm - gg/mm hh:mm`, i jen `hh:mm - hh:mm`, s poznámkou za středníkem). Program řekne, zda je platná, zda je příliš krátká nebo zda je v ní spojení. Vždy se počítají minuty bez spojení v deníku: ohlášení přestávky slouží k jejímu sledování. Začátek závodu se odvozuje z pravidel a z prvního spojení; pomocí «Cambia inizio…» (Změnit začátek…) ho zvolíte sami. **Zkušební spojení.** V čas začátku, pokud je v deníku málo spojení (nejvýše 30) z předchozích tří hodin, se program zeptá, zda je archivovat a začít znovu od 001; úplná kopie deníku zůstane ve složce deníků v souboru `.prova-….yalog`. Okno nepřebírá fokus, takže můžete dál psát. Pokud pravidla čas neuvádějí, otázka se objeví až poté, co ho zvolíte pomocí «Cambia inizio…».
 
 Když zbývá 30 a 10 minut provozu a když dojdou, objeví se upozornění ve spodní liště (vypíná se ve stejném okně).
 
@@ -1137,7 +1137,7 @@ Více kopií YA-CONTEST v síti sdílí deník, s blokováním vysílání (inte
 5. Stejný **Porta TCP** (Port TCP; výchozí 12070) a stejné **Parola segreta** (Tajné heslo) na všech.
 6. **Trasmettitore** (Vysílač): 1 (run) nebo 2 (mult / TX2).
 
-Spojení z každého pracoviště přicházejí do deníku ostatních; úpravy a smazání také. Již zaplněný deník se přenese při první synchronizaci. Stav propojení a přijaté zprávy chatu se zobrazují ve spodní liště. Vedle deníku je soubor `.multiop.json` se stavem sdílení.
+Spojení z každého pracoviště přicházejí do deníku ostatních; úpravy a smazání také. Již zaplněný deník se přenese při první synchronizaci. Stav propojení a přijaté zprávy chatu se zobrazují ve spodní liště. Vedle deníku je soubor `.multiop.json` se stavem sdílení. V závodech s pořadovým číslem se číslo **rezervuje u hlavního stanoviště**, když vysíláte soutěžní kód (ve fonii když přejdete ze značky na kód): právě to se zapíše do deníku a dva operátoři nikdy nevyšlou stejné. Když se spojení nedokončí, zůstane číslo mezerou v řadě. Pokud hlavní stanoviště neodpovídá, upozornění oznámí, že se používá počítadlo daného PC.
 
 ### Pravidla vysílání
 
@@ -1388,10 +1388,10 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Nabídka | Položky |
 |---|---|
 | File (Soubor) | Nový závod, Otevřít deník, Otevřít složku deníků; **Esporta** (Export: Cabrillo, ADIF, EDI, CSV, štítky QSL, souhrn skóre); **Importa** (Import: deník Cabrillo nebo ADIF, definice N1MM, makra N1MM); Odeslat celý deník do Club Log; Odeslat celý deník do QLog; Připravit deníky EDI k odeslání; Kontrola podle pravidel; Konec (Alt+E) |
-| Modifica (Úpravy) | Vrátit poslední změnu deníku (Ctrl+Shift+Z); Upravit vybrané nebo poslední spojení (Ctrl+Shift+S); Smazat vybrané spojení (Del); Poznámka k aktuálnímu spojení (Alt+N) |
+| Modifica (Úpravy) | Vrátit poslední změnu deníku (Ctrl+Shift+Z); Upravit vybrané nebo poslední spojení (Ctrl+Shift+S); Smazat vybrané spojení (Del); Nepočítat / znovu počítat vybrané spojení (X-QSO); Poznámka k aktuálnímu spojení (Alt+N) |
 | Visualizza (Zobrazení) | Násobiče podle pásma a druhu provozu (Ctrl+M); Hodiny provozu a přestávky (Ctrl+O); Průběh rate (Ctrl+R); Skóre (Alt+S); Band map zobrazit/skrýt (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa ve VKV závodech ano/ne; Řádky deníku (všechny, posledních 5, 10, 15, 20); Rozvržení panelů; Písma a velikost; **Tema** (Motiv: šest motivů NBMODES a navíc Arancione, Verde a Rosso) |
 | Impostazioni (Nastavení) | Stanice; Údaje a kategorie tohoto závodu; Transceiver, klíčovač a zvuk; Síť; Makra a hlasové zprávy (s tlačítkem pro složku `voce`); **Banche dati** (Databáze: stáhnout cty.dat a MASTER.SCP, otevřít složku `dati`, seznam IOTA: stránka ke stažení a složka, znovu načíst databáze) |
-| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Aktualizace programu (Zkontrolovat nyní, Nainstalovat nyní, automatická kontrola, instalace při zavření, testovací verze); diagnostický soubor; O programu a poděkování |
+| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1; hledání v textu Ctrl+F, další výskyt F3), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Aktualizace programu (Zkontrolovat nyní, Nainstalovat nyní, automatická kontrola, instalace při zavření, testovací verze); diagnostický soubor; O programu a poděkování |
 
 ## 16. Klávesové zkratky
 
@@ -1540,7 +1540,7 @@ YA-CONTEST je svobodný software: GNU General Public License v3.0 nebo novějš�
 | Rozhraní | Avalonia (MIT); písma Inter a Roboto Mono (SIL Open Font License) |
 | Nápady pro RTTY | MMTTY (AFC, ATC, vodopád), 2Tone od G3YYD (raised cosine, potlačení jednoho tónu, Repeat Match) |
 | Hlasové zprávy | jako WavPTT |
-| Modul VHF | chat ON4KST a aircraft scatter z NBMODES-IC8TEM (GPL-3, IC8TEM); formát protokolu ON4KST z KST4Contest od DO5AMF (GPL-3); formát UDP AirScoutu od DL2ALF; terén Copernicus DEM (DLR, Airbus, EU/ESA) |
+| Modul VHF | chat ON4KST a aircraft scatter z NBMODES-IC8TEM (GPL-3, IC8TEM); formát protokolu ON4KST z KST4Contest od DO5AMF (GPL-3); formát UDP AirScoutu od DL2ALF; pásma ze jména v chatu, nápad a příklady z wtKST od DL2ALF a DL8AAU (GPL-3); terén Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspirace | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Pravidla závodů | z oficiálních propozic pořadatelů |
 
@@ -1566,7 +1566,7 @@ Z modulu můžete vybranou značku poslat do YA-CONTEST (**Metti nel campo** (Vl
 Je potřeba účet na on4kst.org (značka a heslo). Zadejte je v **Impostazioni…** (Nastavení…) modulu; heslo se přenáší nešifrovaně, použijte proto takové, které je jen pro chat. Místnost se vybere sama podle pásma (50/70 MHz, 144/432 MHz, mikrovlny…) nebo ručně.
 
 - Vlevo zprávy: oranžově ty pro vás, žlutě ty od vybrané stanice, šedě vaše.
-- Vpravo uživatelé s lokátorem, vzdáleností IARU v km, azimutem, příštím oknem aircraft scatter (✈) a pásmy, kde už je spojení. **Zeleně** ti, s nimiž je na aktuálním pásmu ještě třeba navázat spojení, **šedě** ti, s nimiž už je; kurzívou nepřítomní. **Nascondi già collegati** (Skrýt již navázaná) je odstraní ze seznamu.
+- Vpravo uživatelé s lokátorem, vzdáleností IARU v km, azimutem, příštím oknem aircraft scatter (✈) a pásmy, kde už je spojení. **Zeleně** ti, s nimiž je na aktuálním pásmu ještě třeba navázat spojení, **šedě** ti, s nimiž už je; kurzívou nepřítomní. **Nascondi già collegati** (Skrýt již navázaná) je odstraní ze seznamu. Mnozí píší pásma do jména («Ronny 2m-9cm», «23/13/6/3», «SWL»): modul je ukazuje za znakem «+» a **světle modře** ty, kdo uvádějí jen jiná pásma. Nad seznamem zvolíte pořadí (značka, azimut, vzdálenost), největší vzdálenost v km, **Nascondi assenti** (Skrýt nepřítomné) a **Solo questa banda** (Jen toto pásmo); kdo žádná pásma neuvádí, zůstává v seznamu vždy.
 - **Enter** odešle zprávu; s volbou **Diretto alla stazione scelta** (Přímo vybrané stanici) se z ní stane «/cq ZNAČKA …» jen pro ni.
 
 > ⚠ Upozornění: Modul nikdy nepíše do chatu sám: každá zpráva odchází od vás.
@@ -1634,7 +1634,7 @@ Dole, vedle záložky **Aircraft scatter**, jsou čtyři pomocné záložky pro 
 - Šedě ti, s nimiž už máte spojení na aktuálním pásmu, oranžově s ★ nové čtverce; dole seznam nových čtverců v tom směru. Řazení podle bodů (nejdřív nové) nebo podle vzdálenosti.
 - Klepnutí na řádek vloží značku a lokátor do pole YA-CONTEST.
 
-**Multibanda** (Vícepásmově) — po každém spojení se zobrazí vyšší pásma závodu s touto stanicí: již navázaná nebo zbývající, kde se jeví jako aktivní (chat ON4KST právě teď, databáze EME/GHz, deníky předchozích závodů ve složce deníků) a body (km IARU). Klepnutím na pásmo připravíte zprávu (výchozí «QSY 432.200?», lze upravit). **Invia in chat e crea gli sked** (Poslat do chatu a vytvořit skedy) ji pošle soukromě v chatu ON4KST a přidá do seznamu Sked jednu položku pro každé zbývající pásmo (první za 3 minuty, pak každé 3); **Solo sked** (Jen skedy) do chatu nepíše.
+**Multibanda** (Vícepásmově) — po každém spojení se zobrazí vyšší pásma závodu s touto stanicí: již navázaná nebo zbývající, kde se jeví jako aktivní (chat ON4KST právě teď, databáze EME/GHz, deníky předchozích závodů ve složce deníků) a body (km IARU). Klepnutím na pásmo připravíte zprávu (výchozí «QSY 432.200?», lze upravit). **Invia in chat e crea gli sked** (Poslat do chatu a vytvořit skedy) ji pošle soukromě v chatu ON4KST a přidá do seznamu Sked jednu položku pro každé zbývající pásmo (první za 3 minuty, pak každé 3); **Solo sked** (Jen skedy) do chatu nepíše. Pásma, která stanice uvádí ve jménu v chatu, jsou označena «dichiarata in chat» (uvedeno v chatu).
 
 **MS / EME** — napište lokátor protistanice (nebo vyberte stanici v chatu).
 

@@ -294,7 +294,7 @@ Kategorija taip pat naudojama keliems operatoriams pasirinkti siuntimo taisykles
 2. **DOPPIO su questa banda** (PAKARTOTINIS šiame diapazone; pilka), arba **Nuovo moltiplicatore: …** (Naujas daugiklis), arba **Nuovo · n punti** (Naujas · n taškų). Šaukinys nuspalvinamas kaip N1MM: **žaliai**, jei vertas bent dviejų skirtingų daugiklių (pvz., CQ zona ir šalis), **raudonai**, jei vertas vieno, perbrauktas, jei pakartotinis;
 3. kai įjungtas QRZ.com, vardas, miestas, lokatorius, QSL manager ir LoTW (13 skyrius).
 
-Kontrolinio numerio laukai keičiasi pagal varžybas ir, jei numato nuostatai, pagal šaukinį (pvz., W/VE arba DX). Įvesties eilutėje po šaukinio pirmiausia eina tai, ką siunčiate: **RST tx** (galima keisti, pavyzdžiui, mišriame CW/SSB QSO) ir paryškintai **numeris** bei kiti siunčiami duomenys, kai varžybos to reikalauja; po to tai, ką priimate (**RST rx**, numeris, lokatorius, daugiklis). RST laukas savaime užpildomas 599 (telefonijoje 59) ir seka režimo keitimą: perėjus iš CW į SSB 599 tampa 59 ir atvirkščiai (jūsų pačių įrašytas raportas, kitoks nei 59/599, lieka). CQ ir ITU zonų laukai užpildomi iš cty.dat; jei zoną pataisote, lieka jūsų reikšmė. Call history užpildo tuščius laukus jau žinomu kontroliniu numeriu.
+Kontrolinio numerio laukai keičiasi pagal varžybas ir, jei numato nuostatai, pagal šaukinį (pvz., W/VE arba DX). Įvesties eilutėje po šaukinio pirmiausia eina tai, ką siunčiate: **RST tx** (galima keisti, pavyzdžiui, mišriame CW/SSB QSO) ir paryškintai **numeris** bei kiti siunčiami duomenys, kai varžybos to reikalauja; po to tai, ką priimate (**RST rx**, numeris, lokatorius, daugiklis). RST laukas savaime užpildomas 599 (telefonijoje 59) ir seka režimo keitimą: perėjus iš CW į SSB 599 tampa 59 ir atvirkščiai (jūsų pačių įrašytas raportas, kitoks nei 59/599, lieka). CQ ir ITU zonų laukai užpildomi iš cty.dat; jei zoną pataisote, lieka jūsų reikšmė. Call history užpildo tuščius laukus jau žinomu kontroliniu numeriu. Programos siūloma reikšmė (call history, zona, IOTA, lokatorius) rodoma **pilkai ir kursyvu**, kol lauke jos nepatvirtinate tarpu, Tab ar Enter arba neperrašote: taip atskiriate, ką išgirdote, nuo to, ko tikisi programa. Įrašymas nestabdomas; pakeitus šaukinį nepatvirtinta reikšmė atnaujinama arba pašalinama.
 
 **Judėjimas tarp laukų.** Tarpas arba Tab: kitas laukas; einant pirmyn jau užpildytas RST laukas praleidžiamas. Shift+Tab: ankstesnis laukas.
 
@@ -403,7 +403,7 @@ Langas **Modifica QSO** (QSO keitimas):
 | Progressivo inviato (Išsiųstas eilės numeris) | jei pakeičiate numerį ir neliečiate išsiųsto kontrolinio numerio, atnaujinamas ir kontrolinis numeris |
 | Scambio inviato (Išsiųstas kontrolinis numeris) | taip, kaip rodoma Cabrillo (pvz., 599 015) |
 
-Keičiama kopija: QSO žurnale pasikeičia tik paspaudus OK. Atšaukimas galioja įrašams, pakeitimams ir ištrynimams, atliktiems nuo žurnalo atidarymo.
+Keičiama kopija: QSO žurnale pasikeičia tik paspaudus OK. Atšaukimas galioja įrašams, pakeitimams ir ištrynimams, atliktiems nuo žurnalo atidarymo. **Non contare (X-QSO)** (Neskaičiuoti): žymimasis langelis redagavimo lange (dešinysis klavišas ant eilutės) arba meniu Modifica punktas palieka QSO žurnale su 0 taškų ir be daugiklių; eilutė rodo «(non conta)», o Cabrillo faile ji išvedama kaip `X-QSO:`, todėl korespondentas netampa «nėra žurnale». Su stotimi galima dirbti dar kartą. Importuoto Cabrillo `X-QSO:` eilutės taip pat neskaičiuojamos. EDI failuose, kuriuose X-QSO nėra, QSO išvedamas su 0 taškų.
 
 ### Veiklos valandos ir pertraukos (Ctrl+O)
 
@@ -419,7 +419,7 @@ Daugelis nuostatų riboja vieno operatoriaus veiklos valandas: CQ WPX 36 val. i�
 
 **Classic rezultatas.** Jei kategorijoje yra papildoma kategorija CLASSIC (CQ WW, CQ WPX), po rezultatu pasirodo «Classic (prime 24 h di attività)» (Classic (pirmosios 24 veiklos valandos)) su tik pirmųjų 24 veiklos valandų rezultatu, skaičiuojant kaip aukščiau su bent 60 minučių pertraukomis: nuostatuose sakoma, kad jei žurnale jų daugiau, skaičiuojamos tik pirmosios 24. Jei jas viršijote, eilutė nurodo, nuo kurios valandos QSO neįskaitomi į Classic; įprastinis rezultatas lieka viso žurnalo. Ta pati eilutė yra santraukoje ir nuostatų patikroje.
 
-**Deklaruotos pertraukos.** «Inizio pausa» (Pertraukos pradžia) ir «Fine pausa» (Pertraukos pabaiga) pažymi dabar daromą pertrauką; «Aggiungi pausa…» (Pridėti pertrauką…) įrašo ją rankiniu būdu (`gg/mm hh:mm - gg/mm hh:mm`, arba tik `hh:mm - hh:mm`, su pastaba po kabliataškio). Programa nurodo, ar ji galioja, ar per trumpa, ar joje yra QSO. Visada skaičiuojamos žurnalo minutės be QSO: deklaruoti pertrauką reikia tam, kad ją sektumėte. Varžybų pradžia nustatoma iš nuostatų ir pirmojo QSO; su «Cambia inizio…» (Keisti pradžią…) ją pasirenkate patys.
+**Deklaruotos pertraukos.** «Inizio pausa» (Pertraukos pradžia) ir «Fine pausa» (Pertraukos pabaiga) pažymi dabar daromą pertrauką; «Aggiungi pausa…» (Pridėti pertrauką…) įrašo ją rankiniu būdu (`gg/mm hh:mm - gg/mm hh:mm`, arba tik `hh:mm - hh:mm`, su pastaba po kabliataškio). Programa nurodo, ar ji galioja, ar per trumpa, ar joje yra QSO. Visada skaičiuojamos žurnalo minutės be QSO: deklaruoti pertrauką reikia tam, kad ją sektumėte. Varžybų pradžia nustatoma iš nuostatų ir pirmojo QSO; su «Cambia inizio…» (Keisti pradžią…) ją pasirenkate patys. **Bandomieji QSO.** Pradžios valandą, jei žurnale yra nedaug QSO (ne daugiau kaip 30), padarytų per tris ankstesnes valandas, programa klausia, ar juos archyvuoti ir pradėti iš naujo nuo 001; visa žurnalo kopija lieka žurnalų aplanke, faile `.prova-….yalog`. Langas neperima fokusavimo, todėl galite rašyti toliau. Jei nuostatuose laikas nenurodytas, klausimas pasirodo tik pasirinkus jį su «Cambia inizio…».
 
 Kai lieka 30 ir 10 veiklos minučių ir kai jos baigiasi, apatinėje juostoje pasirodo įspėjimas (išjungiamas tame pačiame lange).
 
@@ -1137,7 +1137,7 @@ Kelios YA-CONTEST kopijos tinkle dalijasi žurnalu, su siuntimo interlock. Nusta
 5. Visose tas pats **Porta TCP** (TCP prievadas; numatytasis 12070) ir tas pats **Parola segreta** (Slaptažodis).
 6. **Trasmettitore** (Siųstuvas): 1 (run) arba 2 (mult / TX2).
 
-Kiekvienos darbo vietos QSO patenka į kitų žurnalą; taip pat ir pakeitimai bei ištrynimai. Jau užpildytas žurnalas pradedamas pirmuoju sinchronizavimu. Ryšio būsena ir gauti pokalbio pranešimai rodomi apatinėje juostoje. Šalia žurnalo yra failas `.multiop.json` su bendrinimo būsena.
+Kiekvienos darbo vietos QSO patenka į kitų žurnalą; taip pat ir pakeitimai bei ištrynimai. Jau užpildytas žurnalas pradedamas pirmuoju sinchronizavimu. Ryšio būsena ir gauti pokalbio pranešimai rodomi apatinėje juostoje. Šalia žurnalo yra failas `.multiop.json` su bendrinimo būsena. Varžybose su eilės numeriu numeris **rezervuojamas pagrindinėje stotyje**, kai perduodate kontrolinį numerį (telefonija – kai pereinate nuo šaukinio prie kontrolinio numerio): būtent jis įrašomas į žurnalą, ir du operatoriai niekada nesiunčia to paties. Jei QSO nepavyksta, numeris lieka tarpu sekoje. Jei pagrindinė stotis neatsako, įspėjimas praneša, kad naudojamas to kompiuterio skaitiklis.
 
 ### Siuntimo taisyklės
 
@@ -1388,10 +1388,10 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Meniu | Punktai |
 |---|---|
 | File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Siųsti visą žurnalą į QLog; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
-| Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Pastaba vykstančiam QSO (Alt+N) |
+| Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Neskaičiuoti / vėl skaičiuoti pažymėtą QSO (X-QSO); Pastaba vykstančiam QSO (Alt+N) |
 | Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
 | Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai (su mygtuku aplankui `voce`); **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes) |
-| Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos |
+| Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1; paieška tekste Ctrl+F, kitas rezultatas F3), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos |
 
 ## 16. Spartieji klavišai
 
@@ -1540,7 +1540,7 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | Sąsaja | Avalonia (MIT); šriftai Inter ir Roboto Mono (SIL Open Font License) |
 | RTTY idėjos | MMTTY (AFC, ATC, krioklys), G3YYD 2Tone (raised cosine, vieno tono mute, Repeat Match) |
 | Balso pranešimai | kaip WavPTT |
-| VHF modulis | ON4KST pokalbiai ir aircraft scatter iš NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protokolo formatas iš DO5AMF KST4Contest (GPL-3); DL2ALF AirScout UDP formatas; reljefas Copernicus DEM (DLR, Airbus, ES/ESA) |
+| VHF modulis | ON4KST pokalbiai ir aircraft scatter iš NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protokolo formatas iš DO5AMF KST4Contest (GPL-3); DL2ALF AirScout UDP formatas; diapazonai iš vardo pokalbiuose, idėja ir pavyzdžiai iš DL2ALF ir DL8AAU wtKST (GPL-3); reljefas Copernicus DEM (DLR, Airbus, ES/ESA) |
 | Įkvėpimas | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Varžybų taisyklės | iš oficialių organizatorių nuostatų |
 
@@ -1566,7 +1566,7 @@ Iš modulio galite nusiųsti pasirinktą šaukinį į YA-CONTEST (**Metti nel ca
 Reikia paskyros on4kst.org (šaukinys ir slaptažodis). Įrašykite juos modulio **Impostazioni…** (Nustatymai…); slaptažodis perduodamas atviru tekstu, todėl naudokite jį tik pokalbiams. Kambarys parenkamas automatiškai pagal diapazoną (50/70 MHz, 144/432 MHz, mikrobangos…) arba rankiniu būdu.
 
 - Kairėje pranešimai: oranžiniai skirti jums, geltoni pasirinktos stoties, pilki jūsų.
-- Dešinėje naudotojai su lokatoriumi, IARU atstumu km, azimutu, kitu aircraft scatter langu (✈) ir jau dirbtais diapazonais. **Žaliai** tie, su kuriais dabartiniame diapazone dar reikia užmegzti ryšį, **pilkai** tie, su kuriais jau užmegztas; kursyvu nesantys. **Nascondi già collegati** (Slėpti jau dirbtus) pašalina juos iš sąrašo.
+- Dešinėje naudotojai su lokatoriumi, IARU atstumu km, azimutu, kitu aircraft scatter langu (✈) ir jau dirbtais diapazonais. **Žaliai** tie, su kuriais dabartiniame diapazone dar reikia užmegzti ryšį, **pilkai** tie, su kuriais jau užmegztas; kursyvu nesantys. **Nascondi già collegati** (Slėpti jau dirbtus) pašalina juos iš sąrašo. Daugelis diapazonus rašo varde («Ronny 2m-9cm», «23/13/6/3», «SWL»): modulis juos rodo po «+», o **žydrai** – tuos, kurie nurodo tik kitus diapazonus. Virš sąrašo pasirenkate tvarką (šaukinys, azimutas, atstumas), didžiausią atstumą km, **Nascondi assenti** (Slėpti nesančius) ir **Solo questa banda** (Tik šis diapazonas); kas diapazonų nenurodo, visada lieka sąraše.
 - **Enter** siunčia pranešimą; su **Diretto alla stazione scelta** (Tiesiogiai pasirinktai stočiai) jis tampa «/cq ŠAUKINYS …» tik jai.
 
 > ⚠ Dėmesio: Modulis niekada pats nerašo į pokalbius: kiekvienas pranešimas siunčiamas jūsų.
@@ -1634,7 +1634,7 @@ Apačioje, šalia kortelės **Aircraft scatter**, yra keturios pagalbinės korte
 - Pilka spalva tie, su kuriais jau dirbote dabartiniame diapazone, oranžine su ★ nauji kvadratai; apačioje naujų kvadratų ta kryptimi sąrašas. Rikiuojama pagal taškus (pirma nauji) arba pagal atstumą.
 - Spustelėjus eilutę šaukinys ir lokatorius įrašomi į YA-CONTEST lauką.
 
-**Keli diapazonai** — po kiekvieno QSO parodomi aukštesni varžybų diapazonai su ta stotimi: jau padaryti ar dar ne, kur ji aktyvi (ON4KST pokalbiai dabar, EME/GHz duomenų bazė, ankstesnių varžybų žurnalai žurnalų aplanke) ir taškai (IARU km). Spustelėkite diapazoną, kad paruoštumėte pranešimą (numatytasis «QSY 432.200?», keičiamas). **Invia in chat e crea gli sked** (Siųsti į pokalbį ir sukurti sked) išsiunčia jį privačiai ON4KST pokalbiuose ir į Sked sąrašą įtraukia po įrašą kiekvienam dar nepadarytam diapazonui (pirmas po 3 minučių, paskui kas 3); **Solo sked** (Tik sked) į pokalbius nerašo.
+**Keli diapazonai** — po kiekvieno QSO parodomi aukštesni varžybų diapazonai su ta stotimi: jau padaryti ar dar ne, kur ji aktyvi (ON4KST pokalbiai dabar, EME/GHz duomenų bazė, ankstesnių varžybų žurnalai žurnalų aplanke) ir taškai (IARU km). Spustelėkite diapazoną, kad paruoštumėte pranešimą (numatytasis «QSY 432.200?», keičiamas). **Invia in chat e crea gli sked** (Siųsti į pokalbį ir sukurti sked) išsiunčia jį privačiai ON4KST pokalbiuose ir į Sked sąrašą įtraukia po įrašą kiekvienam dar nepadarytam diapazonui (pirmas po 3 minučių, paskui kas 3); **Solo sked** (Tik sked) į pokalbius nerašo. Diapazonai, kuriuos stotis nurodo savo varde pokalbiuose, pažymėti «dichiarata in chat» (nurodyta pokalbiuose).
 
 **MS / EME** — įrašykite korespondento lokatorių (arba pasirinkite stotį pokalbiuose).
 

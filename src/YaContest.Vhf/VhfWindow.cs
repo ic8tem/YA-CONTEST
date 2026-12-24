@@ -23,6 +23,7 @@ public sealed class VhfWindow : Window
     static readonly IBrush ToMe = new SolidColorBrush(Color.Parse("#F5A040")), Mine = new SolidColorBrush(Color.Parse("#8A97A8"));
     static readonly IBrush NotWorked = new SolidColorBrush(Color.Parse("#4BD97A")), WorkedGrey = new SolidColorBrush(Color.Parse("#5C6670"));
     static readonly IBrush Dx = new SolidColorBrush(Color.Parse("#FFD54F")), Now = new SolidColorBrush(Color.Parse("#C77DFF")), Soon = new SolidColorBrush(Color.Parse("#FF6B6B"));
+    static readonly IBrush OtherBand = new SolidColorBrush(Color.Parse("#6FA8DC"));
     static readonly FontFamily Mono = new("Cascadia Mono, Consolas, DejaVu Sans Mono, monospace");
 
     readonly VhfSettings _s = VhfSettings.Load();
@@ -94,8 +95,9 @@ public sealed class VhfWindow : Window
         _userList.DoubleTapped += (_, _) => { if (_sel.Length > 0) PutInMain(); };
         var users = new DockPanel { Margin = new Thickness(5, 0, 10, 10) };
         var head = new TextBlock { FontFamily = Mono, Foreground = Muted, Text = Row("Nominativo", "Loc", "km", "az", "✈", "Bande") };
-        DockPanel.SetDock(head, Dock.Top); users.Children.Add(head);
-        users.Children.Add(Box("Utenti (verde = da collegare su questa banda, grigio = già collegato)", _userList));
+        DockPanel.SetDock(head, Dock.Top);
+        var filters = UserFilters(); DockPanel.SetDock(filters, Dock.Top); users.Children.Add(filters); users.Children.Add(head);
+        users.Children.Add(Box("Utenti: verde = da collegare, azzurro = altre bande, grigio = già collegato", _userList));
 
         // sked dalla chat (sotto gli utenti)
         _sked = new SkedPanel(_s, UserLocator, SkedGo, SkedAlert);
@@ -274,32 +276,53 @@ public sealed class VhfWindow : Window
     void SkedAlert(YaContest.Core.Net.Sked s, YaContest.Core.Net.SkedAlertStage st) =>
         _link.SkedAlert(new YaContest.Core.Net.VhfLinkSkedAlert { Call = s.Call, FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Stage = st == YaContest.Core.Net.SkedAlertStage.At ? "at" : "before" });
 
+    /// <summary>Ordine e filtri dell'elenco utenti (restano salvati).</summary>
+    Control UserFilters()
+    {
+        var names = new[] { "nominativo", "azimut", "distanza" };
+        var sort = new ComboBox { ItemsSource = names, SelectedIndex = Math.Max(0, Array.IndexOf(names, _s.UserSort)), FontSize = 12 };
+        ToolTip.SetTip(sort, "Ordine dell'elenco; chi è già collegato va sempre in fondo");
+        sort.SelectionChanged += (_, _) => { _s.UserSort = names[Math.Max(0, sort.SelectedIndex)]; _s.Save(); RenderUsers(); };
+        var km = new TextBox { Text = _s.UserMaxKm > 0 ? _s.UserMaxKm.ToString() : "", Watermark = "km max", Width = 76, FontSize = 12 };
+        ToolTip.SetTip(km, "Nasconde chi è più lontano (vuoto = nessun limite)");
+        km.TextChanged += (_, _) => { _s.UserMaxKm = int.TryParse(km.Text, out var v) && v > 0 ? v : 0; RenderUsers(); };
+        km.LostFocus += (_, _) => _s.Save();
+        var away = new CheckBox { Content = "Nascondi assenti", IsChecked = _s.UserHideAway, FontSize = 12 };
+        away.IsCheckedChanged += (_, _) => { _s.UserHideAway = away.IsChecked == true; _s.Save(); RenderUsers(); };
+        var band = new CheckBox { Content = "Solo questa banda", IsChecked = _s.UserOnlyBand, FontSize = 12 };
+        ToolTip.SetTip(band, "Nasconde chi nel nome dichiara solo altre bande, o di non essere QRV; chi non dichiara niente resta");
+        band.IsCheckedChanged += (_, _) => { _s.UserOnlyBand = band.IsChecked == true; _s.Save(); RenderUsers(); };
+        var p = new WrapPanel { Margin = new Thickness(0, 0, 0, 4), Children = { new TextBlock { Text = "Ordina per", Foreground = Muted, FontSize = 12, VerticalAlignment = VerticalAlignment.Center }, sort, km, away, band } };
+        foreach (var c in p.Children) c.Margin = new Thickness(0, 0, 8, 0);
+        return p;
+    }
+
     void RenderUsers()
     {
         var myLoc = _link.Hello.MyLoc;
         var items = new List<Control>();
         var next = _sel.Length > 0 ? CurrentWindows().FirstOrDefault(w => w.EndUtc >= DateTime.UtcNow) : null;
         var my = myLoc.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(myLoc) ? Geo.FromLocator(myLoc) : (GeoPoint?)null;
-        foreach (var u in _users.Values.OrderBy(u => _link.Worked(u.Call)).ThenBy(u => u.Call))
+        var opt = new KstListOptions { Sort = _s.UserSort, MaxKm = _s.UserMaxKm, HideAway = _s.UserHideAway, OnlyBand = _s.UserOnlyBand, HideWorked = _hideWorked.IsChecked == true };
+        var rows = _users.Values.Select(u => my != null && YaContest.Core.Geo.Locator.IsValid(u.Locator)
+            ? new KstUserRow(u, (int)YaContest.Core.Geo.Locator.IaruKm(myLoc, u.Locator), (int)YaContest.Core.Geo.Locator.Azimuth(myLoc, u.Locator), _link.Worked(u.Call))
+            : new KstUserRow(u, null, null, _link.Worked(u.Call)));
+        foreach (var r in KstUserList.Apply(rows, opt, Band, _sel))
         {
-            var worked = _link.Worked(u.Call);
-            if (worked && _hideWorked.IsChecked == true && u.Call != _sel) continue;
-            string km = "", az = "", air = "";
-            if (my != null && YaContest.Core.Geo.Locator.IsValid(u.Locator))
-            {
-                km = YaContest.Core.Geo.Locator.IaruKm(myLoc, u.Locator).ToString();
-                az = YaContest.Core.Geo.Locator.Azimuth(myLoc, u.Locator).ToString();
-            }
+            var u = r.User; var worked = r.Worked;
+            string km = r.Km?.ToString() ?? "", az = r.Az?.ToString() ?? "", air = "";
             if (u.Call == _sel && next != null) air = next.Now(DateTime.UtcNow) ? "ORA" : $"{(next.StartUtc - DateTime.UtcNow).TotalMinutes:0}m";
-            var bands = string.Join(" ", _link.WorkedBands(u.Call));
+            var done = _link.WorkedBands(u.Call);
+            var other = r.Qrv.Bands.Where(b => !done.Contains(b, StringComparer.OrdinalIgnoreCase)).ToList();   // dichiarate nel nome, da fare
+            var bands = string.Join(" ", done) + (r.Qrv.NotQrv ? " non QRV" : other.Count > 0 ? (done.Count > 0 ? " " : "") + "+" + string.Join(" ", other) : "");
             var tb = new TextBlock
             {
                 FontFamily = Mono, FontSize = 13, Tag = u.Call,
                 Text = Row(u.Call, u.Locator, km, az, air, bands),
-                Foreground = u.Call == _sel ? Dx : worked ? WorkedGrey : NotWorked,
+                Foreground = u.Call == _sel ? Dx : worked || r.Qrv.NotQrv ? WorkedGrey : r.Qrv.Has(Band) == false ? OtherBand : NotWorked,
                 FontStyle = u.Away ? FontStyle.Italic : FontStyle.Normal,
             };
-            ToolTip.SetTip(tb, (u.Name.Length > 0 ? u.Name + " · " : "") + (worked ? "già collegato su " + Band : "da collegare su " + Band) + (u.Away ? " · assente" : ""));
+            ToolTip.SetTip(tb, (u.Name.Length > 0 ? u.Name + " · " : "") + (worked ? "già collegato su " + Band : "da collegare su " + Band) + (r.Qrv.NotQrv ? " · nel nome dice di non essere QRV" : r.Qrv.Known ? " · bande dichiarate nel nome: " + string.Join(" ", r.Qrv.Bands) : "") + (u.Away ? " · assente" : ""));
             items.Add(tb);
         }
         _userList.ItemsSource = items;

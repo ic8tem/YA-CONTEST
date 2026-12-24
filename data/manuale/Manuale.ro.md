@@ -294,7 +294,7 @@ Scrie indicativul: totul trece singur în majuscule. De la 3 caractere apar sub 
 2. **DOPPIO su questa banda** (DUBLURĂ pe această bandă; gri), sau **Nuovo moltiplicatore: …** (Multiplicator nou), sau **Nuovo · n punti** (Nou · n puncte). Indicativul se colorează ca în N1MM: **verde** dacă valorează cel puțin doi multiplicatori diferiți (de ex. zona CQ și țara), **roșu** dacă valorează unul, tăiat dacă este dublură;
 3. cu QRZ.com activ, numele, orașul, locatorul, QSL managerul și LoTW (capitolul 13).
 
-Câmpurile schimbului se schimbă în funcție de concurs și, dacă regulamentul prevede, în funcție de indicativ (ex. W/VE sau DX). În rândul de introducere, după indicativ, vine mai întâi ce trimiți: **RST tx** (se poate schimba, de exemplu într-un QSO mixt CW/SSB) și îngroșat **numărul** și celelalte date trimise, când concursul le prevede; apoi ce primești (**RST rx**, număr, locator, multiplicator). Câmpul RST se completează singur cu 599 (59 în fonie) și urmează schimbarea modului: trecând de la CW la SSB, 599 devine 59 și invers (un raport scris de tine, diferit de 59/599, rămâne). Câmpurile zonei CQ și ITU se completează din cty.dat; dacă corectezi zona, rămâne valoarea ta. Call history completează câmpurile goale cu schimbul deja cunoscut.
+Câmpurile schimbului se schimbă în funcție de concurs și, dacă regulamentul prevede, în funcție de indicativ (ex. W/VE sau DX). În rândul de introducere, după indicativ, vine mai întâi ce trimiți: **RST tx** (se poate schimba, de exemplu într-un QSO mixt CW/SSB) și îngroșat **numărul** și celelalte date trimise, când concursul le prevede; apoi ce primești (**RST rx**, număr, locator, multiplicator). Câmpul RST se completează singur cu 599 (59 în fonie) și urmează schimbarea modului: trecând de la CW la SSB, 599 devine 59 și invers (un raport scris de tine, diferit de 59/599, rămâne). Câmpurile zonei CQ și ITU se completează din cty.dat; dacă corectezi zona, rămâne valoarea ta. Call history completează câmpurile goale cu schimbul deja cunoscut. O valoare propusă de program (call history, zonă, IOTA, locator) este **gri și cursivă** până când o confirmi cu Spațiu, Tab sau Enter în câmp ori o scrii din nou: așa deosebești ce ai auzit de ce se așteaptă programul. Înregistrarea nu se oprește; dacă schimbi indicativul, o valoare neconfirmată se actualizează sau dispare.
 
 **Deplasarea între câmpuri.** Spațiu sau Tab: câmpul următor; înainte se sare peste câmpul RST deja completat. Shift+Tab: câmpul anterior.
 
@@ -403,7 +403,7 @@ Fereastra **Modifica QSO** (Modificare QSO):
 | Progressivo inviato (Număr de ordine trimis) | dacă schimbi numărul și nu atingi schimbul trimis, se actualizează și schimbul |
 | Scambio inviato (Schimb trimis) | așa cum apare în Cabrillo (ex. 599 015) |
 
-Se modifică o copie: QSO-ul din log se schimbă doar cu OK. Anularea este valabilă pentru introducerile, modificările și ștergerile făcute de când logul este deschis.
+Se modifică o copie: QSO-ul din log se schimbă doar cu OK. Anularea este valabilă pentru introducerile, modificările și ștergerile făcute de când logul este deschis. **Non contare (X-QSO)** (Nu număra): caseta din fereastra de modificare (clic dreapta pe rând) sau opțiunea din meniul Modifica păstrează QSO-ul în log cu 0 puncte și fără multiplicatori; rândul arată «(non conta)», iar în Cabrillo iese ca `X-QSO:`, astfel corespondentul nu apare ca «nu este în log». Stația poate fi lucrată din nou. Nici rândurile `X-QSO:` ale unui Cabrillo importat nu se numără. În fișierele EDI, care nu au X-QSO, QSO-ul iese cu 0 puncte.
 
 ### Ore de activitate și pauze (Ctrl+O)
 
@@ -419,7 +419,7 @@ Multe regulamente limitează orele de activitate ale operatorului unic: CQ WPX 3
 
 **Punctaj Classic.** Dacă în categorie există overlay-ul CLASSIC (CQ WW, CQ WPX), sub punctaj apare «Classic (prime 24 h di attività)» (Classic, primele 24 h de activitate) cu punctajul doar al primelor 24 de ore de activitate, numărate ca mai sus cu pauze de cel puțin 60 de minute: regulamentul spune că, dacă logul are mai multe, contează doar primele 24. Dacă le-ai depășit, rândul spune de la ce oră QSO-urile nu contează pentru Classic; punctajul normal rămâne cel al întregului log. Același rând este în rezumat și în verificarea regulamentului.
 
-**Pauze declarate.** «Inizio pausa» (Începutul pauzei) și «Fine pausa» (Sfârșitul pauzei) marchează pauza pe care o faci; «Aggiungi pausa…» (Adaugă pauză…) scrie una de mână (`gg/mm hh:mm - gg/mm hh:mm`, sau doar `hh:mm - hh:mm`, cu o notă după punct și virgulă). Programul spune dacă e validă, dacă e prea scurtă sau dacă în ea e un QSO. Contează mereu minutele fără QSO din log: declararea pauzei servește la urmărirea ei. Începutul concursului se deduce din regulament și din primul QSO; cu «Cambia inizio…» (Schimbă începutul…) îl alegi tu.
+**Pauze declarate.** «Inizio pausa» (Începutul pauzei) și «Fine pausa» (Sfârșitul pauzei) marchează pauza pe care o faci; «Aggiungi pausa…» (Adaugă pauză…) scrie una de mână (`gg/mm hh:mm - gg/mm hh:mm`, sau doar `hh:mm - hh:mm`, cu o notă după punct și virgulă). Programul spune dacă e validă, dacă e prea scurtă sau dacă în ea e un QSO. Contează mereu minutele fără QSO din log: declararea pauzei servește la urmărirea ei. Începutul concursului se deduce din regulament și din primul QSO; cu «Cambia inizio…» (Schimbă începutul…) îl alegi tu. **QSO-uri de probă.** La ora de început, dacă în log sunt puține QSO-uri (cel mult 30) făcute în cele trei ore dinainte, programul întreabă dacă să le arhiveze și să reînceapă de la 001; o copie completă a logului rămâne în dosarul logurilor, într-un fișier `.prova-….yalog`. Fereastra nu preia focalizarea, deci poți continua să scrii. Dacă regulamentul nu indică ora, întrebarea apare doar după ce o alegi cu «Cambia inizio…».
 
 Când mai rămân 30 și 10 minute de activitate, și când se termină, apare un avertisment în bara de jos (se dezactivează în aceeași fereastră).
 
@@ -1137,7 +1137,7 @@ Mai multe copii ale YA-CONTEST în rețea partajează logul, cu interlock de emi
 5. Același **Porta TCP** (Port TCP; implicit 12070) și aceeași **Parola segreta** (Parolă secretă) pe toate.
 6. **Trasmettitore** (Emițător): 1 (run) sau 2 (mult / TX2).
 
-QSO-urile fiecărui post ajung în logul celorlalte; la fel modificările și ștergerile. Un log deja plin pornește cu prima sincronizare. Starea conexiunii și mesajele de chat primite apar în bara de jos. Lângă log se află fișierul `.multiop.json` cu starea partajării.
+QSO-urile fiecărui post ajung în logul celorlalte; la fel modificările și ștergerile. Un log deja plin pornește cu prima sincronizare. Starea conexiunii și mesajele de chat primite apar în bara de jos. Lângă log se află fișierul `.multiop.json` cu starea partajării. În concursurile cu număr de ordine, numărul se **rezervă de la stația principală** când transmiți schimbul (în fonie, când treci de la indicativ la schimb): acesta intră în log, iar doi operatori nu trimit niciodată același număr. Dacă QSO-ul nu se încheie, numărul rămâne un gol în serie. Dacă stația principală nu răspunde, un avertisment spune că se folosește contorul acelui PC.
 
 ### Reguli de emisie
 
@@ -1388,10 +1388,10 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Meniu | Opțiuni |
 |---|---|
 | File (Fișier) | Concurs nou, Deschide log, Deschide dosarul logurilor; **Esporta** (Exportă: Cabrillo, ADIF, EDI, CSV, etichete QSL, rezumat); **Importa** (Importă: log Cabrillo sau ADIF, definiție N1MM, macro-uri N1MM); Trimite tot logul la Club Log; Trimite tot logul la QLog; Pregătește logurile EDI pentru trimitere; Verificarea regulamentului; Ieșire (Alt+E) |
-| Modifica (Editare) | Anulează ultima modificare a logului (Ctrl+Maiusc+Z); Modifică QSO-ul selectat sau ultimul (Ctrl+Maiusc+S); Șterge QSO-ul selectat (Canc); Notă pentru QSO-ul în curs (Alt+N) |
+| Modifica (Editare) | Anulează ultima modificare a logului (Ctrl+Maiusc+Z); Modifică QSO-ul selectat sau ultimul (Ctrl+Maiusc+S); Șterge QSO-ul selectat (Canc); Nu număra / numără din nou QSO-ul selectat (X-QSO); Notă pentru QSO-ul în curs (Alt+N) |
 | Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Ore de activitate și pauze (Ctrl+O); Evoluția rate-ului (Ctrl+R); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES plus Arancione, Verde și Rosso) |
 | Impostazioni (Setări) | Stație; Datele și categoria acestui concurs; Stație, keyer și audio; Rețea; Macro-uri și mesaje vocale (cu butonul pentru dosarul `voce`); **Banche dati** (Baze de date: descarcă cty.dat și MASTER.SCP, deschide dosarul `dati`, lista IOTA: pagina de descărcări și dosarul, reîncarcă bazele de date) |
-| Aiuto (Ajutor) | Manual de utilizare (Maiusc+F1), Manual în PDF, Taste rapide (Alt+H); Regulamente schimbate, Verifică acum regulamentele; Actualizările programului (Verifică acum, Instalează acum, verificare automată, instalare la închidere, versiuni de test); fișier de diagnostic; Informații și credite |
+| Aiuto (Ajutor) | Manual de utilizare (Maiusc+F1; căutare în text Ctrl+F, rezultatul următor F3), Manual în PDF, Taste rapide (Alt+H); Regulamente schimbate, Verifică acum regulamentele; Actualizările programului (Verifică acum, Instalează acum, verificare automată, instalare la închidere, versiuni de test); fișier de diagnostic; Informații și credite |
 
 ## 16. Taste rapide
 
@@ -1540,7 +1540,7 @@ YA-CONTEST este software liber: GNU General Public License v3.0 sau ulterioară 
 | Interfață | Avalonia (MIT); fonturi Inter și Roboto Mono (SIL Open Font License) |
 | Idei pentru RTTY | MMTTY (AFC, ATC, cascadă), 2Tone de G3YYD (raised cosine, mute pe un ton, Repeat Match) |
 | Mesaje vocale | ca în WavPTT |
-| Modul VHF | chat ON4KST și aircraft scatter din NBMODES-IC8TEM (GPL-3, IC8TEM); formatul protocolului ON4KST din KST4Contest de DO5AMF (GPL-3); formatul UDP al AirScout de DL2ALF; teren Copernicus DEM (DLR, Airbus, UE/ESA) |
+| Modul VHF | chat ON4KST și aircraft scatter din NBMODES-IC8TEM (GPL-3, IC8TEM); formatul protocolului ON4KST din KST4Contest de DO5AMF (GPL-3); formatul UDP al AirScout de DL2ALF; benzi din numele din chat, idee și exemple din wtKST de DL2ALF și DL8AAU (GPL-3); teren Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Inspirație | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Regulile concursurilor | din regulamentele oficiale ale organizatorilor |
 
@@ -1566,7 +1566,7 @@ Din modul poți trimite către YA-CONTEST indicativul ales (**Metti nel campo** 
 E nevoie de un cont pe on4kst.org (indicativ și parolă). Scrie-le în **Impostazioni…** (Setări…) ale modulului; parola circulă necriptată, așa că folosește una doar pentru chat. Camera se alege singură după bandă (50/70 MHz, 144/432 MHz, microunde…) sau manual.
 
 - În stânga mesajele: în portocaliu cele pentru tine, în galben cele ale stației alese, în gri ale tale.
-- În dreapta utilizatorii cu locator, distanța IARU în km, azimut, următoarea fereastră de aircraft scatter (✈) și benzile deja lucrate. În **verde** cei de lucrat pe banda curentă, în **gri** cei deja lucrați; cu italice cei absenți. **Nascondi già collegati** (Ascunde pe cei deja lucrați) îi scoate din listă.
+- În dreapta utilizatorii cu locator, distanța IARU în km, azimut, următoarea fereastră de aircraft scatter (✈) și benzile deja lucrate. În **verde** cei de lucrat pe banda curentă, în **gri** cei deja lucrați; cu italice cei absenți. **Nascondi già collegati** (Ascunde pe cei deja lucrați) îi scoate din listă. Mulți scriu benzile în nume («Ronny 2m-9cm», «23/13/6/3», «SWL»): modulul le arată după un «+», iar cu **albastru deschis** pe cei care declară doar alte benzi. Deasupra listei alegi ordinea (indicativ, azimut, distanță), distanța maximă în km, **Nascondi assenti** (Ascunde absenții) și **Solo questa banda** (Doar această bandă); cine nu declară benzi rămâne mereu în listă.
 - **Enter** trimite mesajul; cu **Diretto alla stazione scelta** (Direct către stația aleasă) devine un «/cq INDICATIV …» doar pentru ea.
 
 > ⚠ Atenție: Modulul nu scrie niciodată singur în chat: fiecare mesaj pleacă de la tine.
@@ -1634,7 +1634,7 @@ Jos, lângă fila **Aircraft scatter**, sunt patru file de ajutor pentru concurs
 - Cu gri cei pe care i-ai lucrat deja pe banda curentă, cu portocaliu și ★ pătratele noi; jos lista pătratelor noi în acea direcție. Ordine după puncte (întâi cele noi) sau după distanță.
 - Un clic pe un rând pune indicativul și locatorul în câmpul din YA-CONTEST.
 
-**Multibanda** (Multibandă) — după fiecare QSO apar benzile mai înalte ale concursului cu acea stație: deja făcute sau de făcut, unde apare activă (chatul ON4KST acum, baza de date EME/GHz, logurile concursurilor anterioare din dosarul logurilor) și punctele (km IARU). Clic pe o bandă pentru a pregăti mesajul (implicit «QSY 432.200?», modificabil). **Invia in chat e crea gli sked** (Trimite în chat și creează sked-urile) îl trimite în privat în chatul ON4KST și adaugă în lista Sked o intrare pentru fiecare bandă de făcut (prima peste 3 minute, apoi la fiecare 3); **Solo sked** (Doar sked) nu scrie în chat.
+**Multibanda** (Multibandă) — după fiecare QSO apar benzile mai înalte ale concursului cu acea stație: deja făcute sau de făcut, unde apare activă (chatul ON4KST acum, baza de date EME/GHz, logurile concursurilor anterioare din dosarul logurilor) și punctele (km IARU). Clic pe o bandă pentru a pregăti mesajul (implicit «QSY 432.200?», modificabil). **Invia in chat e crea gli sked** (Trimite în chat și creează sked-urile) îl trimite în privat în chatul ON4KST și adaugă în lista Sked o intrare pentru fiecare bandă de făcut (prima peste 3 minute, apoi la fiecare 3); **Solo sked** (Doar sked) nu scrie în chat. Benzile pe care stația le declară în numele din chat sunt marcate «dichiarata in chat» (declarată în chat).
 
 **MS / EME** — scrii locatorul corespondentului (sau alegi o stație în chat).
 

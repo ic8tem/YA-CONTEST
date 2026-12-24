@@ -294,7 +294,7 @@ Ketik callsign: semuanya otomatis menjadi huruf besar. Mulai 3 karakter, tiga ba
 2. **DOPPIO su questa banda** (DUPE di band ini, abu-abu), atau **Nuovo moltiplicatore: …** (Multiplier baru), atau **Nuovo · n punti** (Baru · n poin). Callsign diwarnai seperti di N1MM: **hijau** jika bernilai setidaknya dua multiplier berbeda (mis. zona CQ dan negara), **merah** jika bernilai satu, dicoret jika dupe;
 3. jika QRZ.com aktif, nama, kota, lokator, QSL manager, dan LoTW (bab 13).
 
-Kolom exchange berubah menurut kontes dan, jika peraturan mengaturnya, menurut callsign (mis. W/VE atau DX). Di baris input, setelah callsign, ada lebih dulu apa yang Anda kirim: **RST tx** (bisa diubah, misalnya pada QSO campuran CW/SSB) dan dengan huruf tebal **nomor** serta data lain yang dikirim bila kontes memintanya; lalu apa yang Anda terima (**RST rx**, nomor, lokator, multiplier). Kolom RST terisi sendiri dengan 599 (59 di phone) dan mengikuti pergantian mode: dari CW ke SSB 599 menjadi 59 dan sebaliknya (laporan yang Anda tulis sendiri, selain 59/599, tetap). Kolom zona CQ dan ITU diisi dari cty.dat; jika Anda mengoreksi zona, nilai Anda yang dipakai. Call history mengisi kolom kosong dengan exchange yang sudah diketahui.
+Kolom exchange berubah menurut kontes dan, jika peraturan mengaturnya, menurut callsign (mis. W/VE atau DX). Di baris input, setelah callsign, ada lebih dulu apa yang Anda kirim: **RST tx** (bisa diubah, misalnya pada QSO campuran CW/SSB) dan dengan huruf tebal **nomor** serta data lain yang dikirim bila kontes memintanya; lalu apa yang Anda terima (**RST rx**, nomor, lokator, multiplier). Kolom RST terisi sendiri dengan 599 (59 di phone) dan mengikuti pergantian mode: dari CW ke SSB 599 menjadi 59 dan sebaliknya (laporan yang Anda tulis sendiri, selain 59/599, tetap). Kolom zona CQ dan ITU diisi dari cty.dat; jika Anda mengoreksi zona, nilai Anda yang dipakai. Call history mengisi kolom kosong dengan exchange yang sudah diketahui. Nilai yang diusulkan program (call history, zona, IOTA, lokator) tampil **abu-abu dan miring** sampai Anda mengonfirmasinya dengan Spasi, Tab atau Enter di kolomnya, atau mengetiknya ulang: dengan begitu Anda bisa membedakan yang Anda dengar dari yang diharapkan program. Pencatatan tidak terhenti; jika Anda mengubah callsign, nilai yang belum dikonfirmasi diperbarui atau dihapus.
 
 **Berpindah antarkolom.** Space atau Tab: kolom berikutnya; saat maju, kolom RST yang sudah terisi dilewati. Shift+Tab: kolom sebelumnya.
 
@@ -403,7 +403,7 @@ Jendela **Modifica QSO** (Edit QSO):
 | Progressivo inviato (Nomor urut dikirim) | jika Anda mengubah nomornya tanpa menyentuh exchange dikirim, exchange juga ikut diperbarui |
 | Scambio inviato (Exchange dikirim) | seperti yang muncul di Cabrillo (mis. 599 015) |
 
-Yang diedit adalah salinan: QSO di log baru berubah setelah OK. Undo berlaku untuk input, edit, dan penghapusan yang dilakukan sejak log dibuka.
+Yang diedit adalah salinan: QSO di log baru berubah setelah OK. Undo berlaku untuk input, edit, dan penghapusan yang dilakukan sejak log dibuka. **Non contare (X-QSO)** (Jangan dihitung): kotak centang di jendela edit (klik kanan pada baris), atau pilihan di menu Modifica, menyimpan QSO di log dengan 0 poin dan tanpa pengali; baris menampilkan «(non conta)» dan di Cabrillo ditulis sebagai `X-QSO:`, sehingga lawan bicara tidak menjadi «tidak ada di log». Stasiun itu bisa dikontak lagi. Baris `X-QSO:` dari Cabrillo yang diimpor juga tidak dihitung. Di file EDI, yang tidak mengenal X-QSO, QSO ditulis dengan 0 poin.
 
 ### Jam aktivitas dan jeda (Ctrl+O)
 
@@ -419,7 +419,7 @@ Banyak peraturan membatasi jam aktivitas operator tunggal: CQ WPX 36 jam dari 48
 
 **Skor Classic.** Jika kategori memuat overlay CLASSIC (CQ WW, CQ WPX), di bawah skor muncul «Classic (prime 24 h di attività)» (Classic (24 jam aktivitas pertama)) dengan skor dari 24 jam aktivitas pertama saja, dihitung seperti di atas dengan jeda minimal 60 menit: peraturan menyatakan bahwa jika log memiliki lebih banyak, hanya 24 jam pertama yang dihitung. Jika Anda sudah melewatinya, baris itu menyebutkan mulai pukul berapa QSO tidak dihitung untuk Classic; skor normal tetap dari seluruh log. Baris yang sama ada di ringkasan dan di pemeriksaan peraturan.
 
-**Jeda yang dinyatakan.** «Inizio pausa» (Mulai jeda) dan «Fine pausa» (Selesai jeda) menandai jeda yang sedang Anda ambil; «Aggiungi pausa…» (Tambah jeda…) mencatatnya secara manual (`gg/mm hh:mm - gg/mm hh:mm`, atau hanya `hh:mm - hh:mm`, dengan catatan setelah titik koma). Program memberi tahu apakah jeda itu sah, terlalu pendek, atau ada QSO di dalamnya. Yang selalu dihitung adalah menit tanpa QSO di log: menyatakan jeda berguna untuk memantaunya. Awal kontes diambil dari peraturan dan QSO pertama; dengan «Cambia inizio…» (Ubah awal…) Anda memilihnya sendiri.
+**Jeda yang dinyatakan.** «Inizio pausa» (Mulai jeda) dan «Fine pausa» (Selesai jeda) menandai jeda yang sedang Anda ambil; «Aggiungi pausa…» (Tambah jeda…) mencatatnya secara manual (`gg/mm hh:mm - gg/mm hh:mm`, atau hanya `hh:mm - hh:mm`, dengan catatan setelah titik koma). Program memberi tahu apakah jeda itu sah, terlalu pendek, atau ada QSO di dalamnya. Yang selalu dihitung adalah menit tanpa QSO di log: menyatakan jeda berguna untuk memantaunya. Awal kontes diambil dari peraturan dan QSO pertama; dengan «Cambia inizio…» (Ubah awal…) Anda memilihnya sendiri. **QSO uji coba.** Pada jam mulai, jika di log ada sedikit QSO (paling banyak 30) yang dibuat dalam tiga jam sebelumnya, program bertanya apakah akan mengarsipkannya dan mulai lagi dari 001; salinan lengkap log tetap ada di folder log, dalam file `.prova-….yalog`. Jendela itu tidak mengambil fokus, jadi Anda bisa terus mengetik. Jika peraturan tidak menyebutkan jamnya, pertanyaan baru muncul setelah Anda memilihnya dengan «Cambia inizio…».
 
 Saat tersisa 30 dan 10 menit aktivitas, dan saat habis, muncul peringatan di bilah bawah (dapat dimatikan di jendela yang sama).
 
@@ -1137,7 +1137,7 @@ Beberapa salinan YA-CONTEST dalam jaringan berbagi log, dengan interlock pemanca
 5. **Porta TCP** (Port TCP, bawaan 12070) dan **Parola segreta** (Kata rahasia) yang sama di semuanya.
 6. **Trasmettitore** (Pemancar): 1 (run) atau 2 (mult / TX2).
 
-QSO dari setiap stasiun kerja masuk ke log yang lain; begitu pula edit dan penghapusan. Log yang sudah berisi dimulai dengan sinkronisasi pertama. Status koneksi dan pesan obrolan yang diterima tampil di bilah bawah. Di samping log ada file `.multiop.json` berisi status berbagi.
+QSO dari setiap stasiun kerja masuk ke log yang lain; begitu pula edit dan penghapusan. Log yang sudah berisi dimulai dengan sinkronisasi pertama. Status koneksi dan pesan obrolan yang diterima tampil di bilah bawah. Di samping log ada file `.multiop.json` berisi status berbagi. Dalam kontes dengan nomor urut, nomornya **dipesan dari stasiun utama** saat Anda mengirim exchange (di fone saat Anda pindah dari callsign ke exchange): nomor itulah yang masuk ke log, dan dua operator tidak pernah mengirim nomor yang sama. Jika QSO gagal, nomor itu menjadi celah dalam urutan. Jika stasiun utama tidak menjawab, sebuah peringatan memberi tahu bahwa penghitung PC tersebut yang dipakai.
 
 ### Aturan pemancaran
 
@@ -1388,10 +1388,10 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Menu | Item |
 |---|---|
 | File | Kontes baru, Buka log, Buka folder log; **Esporta** (Ekspor: Cabrillo, ADIF, EDI, CSV, label QSL, ringkasan skor); **Importa** (Impor: log Cabrillo atau ADIF, definisi N1MM, makro N1MM); Kirim seluruh log ke Club Log; Kirim seluruh log ke QLog; Siapkan log EDI untuk dikirim; Pemeriksaan peraturan; Keluar (Alt+E) |
-| Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
+| Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Jangan hitung / hitung lagi QSO terpilih (X-QSO); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
 | Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Jam aktivitas dan jeda (Ctrl+O); Perkembangan rate (Ctrl+R); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES ditambah Arancione, Verde, dan Rosso) |
 | Impostazioni (Pengaturan) | Stasiun; Data dan kategori kontes ini; Radio, keyer, dan audio; Jaringan; Makro dan pesan suara (dengan tombol untuk folder `voce`); **Banche dati** (Basis data: unduh cty.dat dan MASTER.SCP, buka folder `dati`, daftar IOTA: halaman unduhan dan folder, muat ulang basis data) |
-| Aiuto (Bantuan) | Panduan penggunaan (Shift+F1), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Pembaruan program (Periksa sekarang, Pasang sekarang, pemeriksaan otomatis, pemasangan saat ditutup, versi uji); file diagnostik; Tentang dan kredit |
+| Aiuto (Bantuan) | Panduan penggunaan (Shift+F1; pencarian teks Ctrl+F, hasil berikutnya F3), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Pembaruan program (Periksa sekarang, Pasang sekarang, pemeriksaan otomatis, pemasangan saat ditutup, versi uji); file diagnostik; Tentang dan kredit |
 
 ## 16. Tombol pintas
 
@@ -1540,7 +1540,7 @@ YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau ya
 | Antarmuka | Avalonia (MIT); font Inter dan Roboto Mono (SIL Open Font License) |
 | Ide untuk RTTY | MMTTY (AFC, ATC, waterfall), 2Tone dari G3YYD (raised cosine, mute satu nada, Repeat Match) |
 | Pesan suara | seperti WavPTT |
-| Modul VHF | chat ON4KST dan aircraft scatter dari NBMODES-IC8TEM (GPL-3, IC8TEM); format protokol ON4KST dari KST4Contest karya DO5AMF (GPL-3); format UDP AirScout karya DL2ALF; medan Copernicus DEM (DLR, Airbus, UE/ESA) |
+| Modul VHF | chat ON4KST dan aircraft scatter dari NBMODES-IC8TEM (GPL-3, IC8TEM); format protokol ON4KST dari KST4Contest karya DO5AMF (GPL-3); format UDP AirScout karya DL2ALF; band dari nama di chat, ide dan contoh dari wtKST karya DL2ALF dan DL8AAU (GPL-3); medan Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Inspirasi | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Aturan kontes | dari peraturan resmi penyelenggara |
 
@@ -1566,7 +1566,7 @@ Dari modul Anda dapat mengirim callsign pilihan ke YA-CONTEST (**Metti nel campo
 Diperlukan akun di on4kst.org (callsign dan kata sandi). Tuliskan di **Impostazioni…** (Pengaturan…) modul; kata sandi dikirim tanpa enkripsi, jadi gunakan satu yang khusus untuk chat. Ruang dipilih otomatis berdasarkan band (50/70 MHz, 144/432 MHz, gelombang mikro…) atau secara manual.
 
 - Di kiri pesan-pesan: oranye untuk Anda, kuning dari stasiun pilihan, abu-abu milik Anda.
-- Di kanan para pengguna dengan locator, jarak IARU dalam km, azimut, jendela aircraft scatter berikutnya (✈) dan band yang sudah dihubungi. **Hijau** untuk yang masih perlu dihubungi di band saat ini, **abu-abu** untuk yang sudah; miring untuk yang sedang tidak ada. **Nascondi già collegati** (Sembunyikan yang sudah dihubungi) menghapus mereka dari daftar.
+- Di kanan para pengguna dengan locator, jarak IARU dalam km, azimut, jendela aircraft scatter berikutnya (✈) dan band yang sudah dihubungi. **Hijau** untuk yang masih perlu dihubungi di band saat ini, **abu-abu** untuk yang sudah; miring untuk yang sedang tidak ada. **Nascondi già collegati** (Sembunyikan yang sudah dihubungi) menghapus mereka dari daftar. Banyak orang menulis band di namanya («Ronny 2m-9cm», «23/13/6/3», «SWL»): modul menampilkannya setelah «+», dan menampilkan dengan **biru muda** mereka yang hanya menyatakan band lain. Di atas daftar Anda memilih urutan (callsign, azimut, jarak), jarak maksimum dalam km, **Nascondi assenti** (Sembunyikan yang tidak hadir) dan **Solo questa banda** (Hanya band ini); yang tidak menyatakan band selalu tetap di daftar.
 - **Enter** mengirim pesan; dengan **Diretto alla stazione scelta** (Langsung ke stasiun pilihan) pesan menjadi «/cq CALLSIGN …» hanya untuk stasiun itu.
 
 > ⚠ Perhatian: Modul tidak pernah menulis di chat dengan sendirinya: setiap pesan berasal dari Anda.
@@ -1634,7 +1634,7 @@ Di bawah, di samping tab **Aircraft scatter**, ada empat tab bantuan untuk konte
 - Abu-abu untuk yang sudah Anda hubungi di band saat ini, oranye dengan ★ untuk kotak baru; di bawah daftar kotak baru di arah itu. Urutan menurut poin (yang baru dulu) atau menurut jarak.
 - Klik pada sebuah baris memasukkan callsign dan lokator ke kolom YA-CONTEST.
 
-**Multiband** — setelah setiap QSO muncul band-band kontes yang lebih tinggi dengan stasiun itu: sudah dikerjakan atau belum, di mana stasiun itu tercatat aktif (chat ON4KST sekarang, basis data EME/GHz, log kontes sebelumnya di folder log) dan poinnya (km IARU). Klik sebuah band untuk menyiapkan pesan (bawaan «QSY 432.200?», dapat diubah). **Invia in chat e crea gli sked** (Kirim di chat dan buat sked) mengirimkannya secara pribadi di chat ON4KST dan menambahkan ke daftar Sked satu entri untuk setiap band yang belum (yang pertama 3 menit lagi, lalu setiap 3 menit); **Solo sked** (Hanya sked) tidak menulis di chat.
+**Multiband** — setelah setiap QSO muncul band-band kontes yang lebih tinggi dengan stasiun itu: sudah dikerjakan atau belum, di mana stasiun itu tercatat aktif (chat ON4KST sekarang, basis data EME/GHz, log kontes sebelumnya di folder log) dan poinnya (km IARU). Klik sebuah band untuk menyiapkan pesan (bawaan «QSY 432.200?», dapat diubah). **Invia in chat e crea gli sked** (Kirim di chat dan buat sked) mengirimkannya secara pribadi di chat ON4KST dan menambahkan ke daftar Sked satu entri untuk setiap band yang belum (yang pertama 3 menit lagi, lalu setiap 3 menit); **Solo sked** (Hanya sked) tidak menulis di chat. Band yang dinyatakan stasiun dalam namanya di chat ditandai «dichiarata in chat» (dinyatakan di chat).
 
 **MS / EME** — tulis lokator stasiun lawan (atau pilih stasiun di chat).
 

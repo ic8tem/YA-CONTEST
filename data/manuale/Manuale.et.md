@@ -294,7 +294,7 @@ Kirjutage kutsung: kõik muutub ise suurtähtedeks. Alates 3 märgist ilmub väl
 2. **DOPPIO su questa banda** (KORDUS sellel sagedusalal; hall), või **Nuovo moltiplicatore: …** (Uus kordaja), või **Nuovo · n punti** (Uus · n punkti). Kutsung värvitakse nagu N1MM-is: **roheline**, kui see annab vähemalt kaks eri kordajat (nt CQ-tsoon ja maa), **punane**, kui see annab ühe, läbikriipsutatud, kui see on kordus;
 3. kui QRZ.com on sees, nimi, linn, lokaator, QSL manager ja LoTW (13. peatükk).
 
-Kontrollnumbri väljad muutuvad sõltuvalt võistlusest ja, kui juhend nii ette näeb, sõltuvalt kutsungist (nt W/VE või DX). Sisestusreal on kutsungi järel kõigepealt see, mida saadate: **RST tx** (saab muuta, näiteks segatud CW/SSB QSO-s) ning paksus kirjas **number** ja muud saadetavad andmed, kui võistlus neid nõuab; seejärel see, mida vastu võtate (**RST rx**, number, lokaator, kordaja). RST-väli täidetakse ise väärtusega 599 (kõnes 59) ja järgib režiimi vahetust: CW-lt SSB-le minnes saab 599-st 59 ja vastupidi (teie enda kirjutatud raport, mis pole 59/599, jääb alles). CQ- ja ITU-tsooni väljad täidetakse cty.dat-ist; kui tsooni parandate, jääb teie väärtus. Call history täidab tühjad väljad juba teadaoleva kontrollnumbriga.
+Kontrollnumbri väljad muutuvad sõltuvalt võistlusest ja, kui juhend nii ette näeb, sõltuvalt kutsungist (nt W/VE või DX). Sisestusreal on kutsungi järel kõigepealt see, mida saadate: **RST tx** (saab muuta, näiteks segatud CW/SSB QSO-s) ning paksus kirjas **number** ja muud saadetavad andmed, kui võistlus neid nõuab; seejärel see, mida vastu võtate (**RST rx**, number, lokaator, kordaja). RST-väli täidetakse ise väärtusega 599 (kõnes 59) ja järgib režiimi vahetust: CW-lt SSB-le minnes saab 599-st 59 ja vastupidi (teie enda kirjutatud raport, mis pole 59/599, jääb alles). CQ- ja ITU-tsooni väljad täidetakse cty.dat-ist; kui tsooni parandate, jääb teie väärtus. Call history täidab tühjad väljad juba teadaoleva kontrollnumbriga. Programmi pakutud väärtus (call history, tsoon, IOTA, lokaator) on **hall ja kursiivis**, kuni kinnitate selle väljal tühiku, Tabi või Enteriga või kirjutate üle: nii eristate kuuldut sellest, mida programm ootab. Logimine ei peatu; kui muudate kutsungit, siis kinnitamata väärtus uuendatakse või eemaldatakse.
 
 **Väljade vahel liikumine.** Tühik või Tab: järgmine väli; edasi liikudes jäetakse juba täidetud RST-väli vahele. Shift+Tab: eelmine väli.
 
@@ -403,7 +403,7 @@ Aken **Modifica QSO** (QSO muutmine):
 | Progressivo inviato (Saadetud järjekorranumber) | kui muudate numbrit ja ei puutu saadetud kontrollnumbrit, uuendatakse ka kontrollnumbrit |
 | Scambio inviato (Saadetud kontrollnumber) | nii, nagu see on Cabrillos (nt 599 015) |
 
-Muudetakse koopiat: logis olev QSO muutub alles OK-ga. Tagasivõtmine kehtib sisestuste, muudatuste ja kustutamiste kohta, mis on tehtud alates logi avamisest.
+Muudetakse koopiat: logis olev QSO muutub alles OK-ga. Tagasivõtmine kehtib sisestuste, muudatuste ja kustutamiste kohta, mis on tehtud alates logi avamisest. **Non contare (X-QSO)** (Ära arvesta): märkeruut muutmisaknas (paremklõps real) või menüü Modifica käsk jätab QSO logisse 0 punktiga ja ilma kordajateta; rida näitab «(non conta)» ja Cabrillos on see `X-QSO:`, nii et korrespondent ei jää staatusega «pole logis». Jaamaga saab uuesti ühendust pidada. Ka imporditud Cabrillo `X-QSO:` ridu ei arvestata. EDI-failides, kus X-QSO-sid pole, on QSO 0 punktiga.
 
 ### Tegevustunnid ja pausid (Ctrl+O)
 
@@ -419,7 +419,7 @@ Paljud reeglid piiravad üksikoperaatori tegevustunde: CQ WPX 36 tundi 48-st, WA
 
 **Classic-tulemus.** Kui kategoorias on overlay CLASSIC (CQ WW, CQ WPX), ilmub tulemuse alla «Classic (prime 24 h di attività)» (Classic (esimesed 24 h tegevust)) ainult esimese 24 tegevustunni tulemusega, arvestatuna nagu eespool vähemalt 60-minutiliste pausidega: reeglite järgi loetakse siis, kui logis on rohkem, ainult esimesed 24. Kui olete need ületanud, ütleb rida, mis kellaajast alates QSO-d Classicu jaoks ei loe; tavaline tulemus jääb kogu logi omaks. Sama rida on kokkuvõttes ja reeglite kontrollis.
 
-**Deklareeritud pausid.** «Inizio pausa» (Pausi algus) ja «Fine pausa» (Pausi lõpp) märgivad pausi, mida parajasti teete; «Aggiungi pausa…» (Lisa paus…) kirjutab pausi käsitsi (`gg/mm hh:mm - gg/mm hh:mm`, ka lihtsalt `hh:mm - hh:mm`, märkusega semikooloni järel). Programm ütleb, kas see kehtib, kas see on liiga lühike või kas selle sees on QSO. Alati loevad logi QSO-deta minutid: pausi deklareerimine aitab seda jälgida. Võistluse algus tuletatakse reeglitest ja esimesest QSO-st; nupuga «Cambia inizio…» (Muuda algust…) valite selle ise.
+**Deklareeritud pausid.** «Inizio pausa» (Pausi algus) ja «Fine pausa» (Pausi lõpp) märgivad pausi, mida parajasti teete; «Aggiungi pausa…» (Lisa paus…) kirjutab pausi käsitsi (`gg/mm hh:mm - gg/mm hh:mm`, ka lihtsalt `hh:mm - hh:mm`, märkusega semikooloni järel). Programm ütleb, kas see kehtib, kas see on liiga lühike või kas selle sees on QSO. Alati loevad logi QSO-deta minutid: pausi deklareerimine aitab seda jälgida. Võistluse algus tuletatakse reeglitest ja esimesest QSO-st; nupuga «Cambia inizio…» (Muuda algust…) valite selle ise. **Proovi-QSO-d.** Kui algusajal on logis vähe QSO-sid (kuni 30), mis on tehtud eelneva kolme tunni jooksul, küsib programm, kas need arhiveerida ja alustada uuesti numbrist 001; logi täielik koopia jääb logide kausta faili `.prova-….yalog`. Aken ei võta fookust, nii et võite edasi kirjutada. Kui reeglites pole kellaaega, ilmub küsimus alles pärast selle valimist nupuga «Cambia inizio…».
 
 Kui tegevust on jäänud 30 ja 10 minutit ning kui see on otsas, ilmub alumisele ribale hoiatus (see lülitatakse välja samas aknas).
 
@@ -1137,7 +1137,7 @@ Mitu YA-CONTEST-i koopiat võrgus jagavad logi, koos saatmise interlockiga. Sead
 5. Kõigil sama **Porta TCP** (TCP-port; vaikimisi 12070) ja sama **Parola segreta** (Salasõna).
 6. **Trasmettitore** (Saatja): 1 (run) või 2 (mult / TX2).
 
-Iga töökoha QSO-d jõuavad teiste logidesse; samuti muudatused ja kustutamised. Juba täidetud logi alustab esimesest sünkroonimisest. Ühenduse olek ja saadud vestlussõnumid kuvatakse alumisel ribal. Logi kõrval on fail `.multiop.json` jagamise olekuga.
+Iga töökoha QSO-d jõuavad teiste logidesse; samuti muudatused ja kustutamised. Juba täidetud logi alustab esimesest sünkroonimisest. Ühenduse olek ja saadud vestlussõnumid kuvatakse alumisel ribal. Logi kõrval on fail `.multiop.json` jagamise olekuga. Järjekorranumbriga võistlustel **reserveeritakse number peajaamast**, kui saadate kontrollnumbri (foonis siis, kui liigute kutsungilt kontrollnumbrile): just see läheb logisse ja kaks operaatorit ei saada kunagi sama numbrit. Kui QSO jääb pooleli, jääb number reas vahele. Kui peajaam ei vasta, teatab hoiatus, et kasutatakse selle arvuti loendurit.
 
 ### Saatmisreeglid
 
@@ -1388,10 +1388,10 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Menüü | Valikud |
 |---|---|
 | File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Saada kogu logi QLogi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E) |
-| Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Märkus jooksva QSO kohta (Alt+N) |
+| Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Ära arvesta valitud QSO-d / arvesta uuesti (X-QSO); Märkus jooksva QSO kohta (Alt+N) |
 | Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
 | Impostazioni (Seaded) | Jaam; Selle võistluse andmed ja kategooria; Transiiver, manipulaator ja heli; Võrk; Makrod ja häälsõnumid (nupuga kausta `voce` jaoks); **Banche dati** (Andmebaasid: laadi alla cty.dat ja MASTER.SCP, ava kaust `dati`, IOTA nimekiri: allalaadimisleht ja kaust, laadi andmebaasid uuesti) |
-| Aiuto (Abi) | Kasutusjuhend (Shift+F1), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Programmi uuendused (Kontrolli kohe, Paigalda kohe, automaatne kontroll, paigaldus sulgemisel, testversioonid); diagnostikafail; Teave ja tänuavaldused |
+| Aiuto (Abi) | Kasutusjuhend (Shift+F1; otsing tekstist Ctrl+F, järgmine vaste F3), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Programmi uuendused (Kontrolli kohe, Paigalda kohe, automaatne kontroll, paigaldus sulgemisel, testversioonid); diagnostikafail; Teave ja tänuavaldused |
 
 ## 16. Kiirklahvid
 
@@ -1540,7 +1540,7 @@ YA-CONTEST on vaba tarkvara: GNU General Public License v3.0 või uuem (fail `LI
 | Kasutajaliides | Avalonia (MIT); fondid Inter ja Roboto Mono (SIL Open Font License) |
 | RTTY ideed | MMTTY (AFC, ATC, koskvaade), G3YYD 2Tone (raised cosine, ühe tooni mute, Repeat Match) |
 | Häälsõnumid | nagu WavPTT |
-| VHF moodul | ON4KST vestlus ja aircraft scatter NBMODES-IC8TEM-ist (GPL-3, IC8TEM); ON4KST protokolli vorming DO5AMF-i KST4Contestist (GPL-3); DL2ALF-i AirScouti UDP-vorming; maastik Copernicus DEM (DLR, Airbus, EL/ESA) |
+| VHF moodul | ON4KST vestlus ja aircraft scatter NBMODES-IC8TEM-ist (GPL-3, IC8TEM); ON4KST protokolli vorming DO5AMF-i KST4Contestist (GPL-3); DL2ALF-i AirScouti UDP-vorming; sagedusalad vestluse nimest, idee ja näited DL2ALF-i ja DL8AAU wtKST-st (GPL-3); maastik Copernicus DEM (DLR, Airbus, EL/ESA) |
 | Inspiratsioon | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Võistluste reeglid | korraldajate ametlikest juhenditest |
 
@@ -1566,7 +1566,7 @@ Moodulist saate valitud kutsungi saata YA-CONTESTile (**Metti nel campo** (Pane 
 Vaja on kontot saidil on4kst.org (kutsung ja parool). Kirjutage need mooduli **Impostazioni…** (Seaded…) alla; parool liigub krüpteerimata, seega kasutage parooli ainult vestluse jaoks. Tuba valitakse sagedusala järgi automaatselt (50/70 MHz, 144/432 MHz, mikrolained…) või käsitsi.
 
 - Vasakul sõnumid: oranžid teile saadetud, kollased valitud jaama omad, hallid teie omad.
-- Paremal kasutajad lokaatori, IARU kauguse (km), asimuudi, järgmise aircraft scatter akna (✈) ja juba töötatud sagedusaladega. **Roheliselt** need, kellega praegusel sagedusalal tuleb veel side pidada, **hallilt** need, kellega on juba side peetud; kaldkirjas eemalolijad. **Nascondi già collegati** (Peida juba töötatud) eemaldab need loendist.
+- Paremal kasutajad lokaatori, IARU kauguse (km), asimuudi, järgmise aircraft scatter akna (✈) ja juba töötatud sagedusaladega. **Roheliselt** need, kellega praegusel sagedusalal tuleb veel side pidada, **hallilt** need, kellega on juba side peetud; kaldkirjas eemalolijad. **Nascondi già collegati** (Peida juba töötatud) eemaldab need loendist. Paljud kirjutavad sagedusalad nimesse («Ronny 2m-9cm», «23/13/6/3», «SWL»): moodul näitab neid märgi «+» järel ja **helesinisena** neid, kes teatavad ainult teisi alasid. Loendi kohal valite järjestuse (kutsung, asimuut, kaugus), suurima kauguse km-tes, **Nascondi assenti** (Peida eemalolijad) ja **Solo questa banda** (Ainult see ala); kes alasid ei teata, jääb alati loendisse.
 - **Enter** saadab sõnumi; valikuga **Diretto alla stazione scelta** (Otse valitud jaamale) saab sellest «/cq KUTSUNG …» ainult temale.
 
 > ⚠ Tähelepanu: Moodul ei kirjuta kunagi ise vestlusesse: iga sõnum tuleb teilt.
@@ -1634,7 +1634,7 @@ All, sakki **Aircraft scatter** kõrval, on neli võistlust abistavat sakki. Nen
 - Hallilt need, kellega olete praegusel sagedusalal juba töötanud, oranžilt ★-ga uued ruudud; all selle suuna uute ruutude loend. Järjestus punktide (uued enne) või kauguse järgi.
 - Klõps real paneb kutsungi ja lokaatori YA-CONTEST-i välja.
 
-**Multibanda** (Mitu sagedusala) — pärast iga QSO-d ilmuvad võistluse kõrgemad sagedusalad selle jaamaga: juba tehtud või tegemata, kus see paistab aktiivsena (ON4KST vestlus praegu, EME/GHz andmebaas, varasemate võistluste logid logide kaustas) ja punktid (IARU km). Klõpsake sagedusalal, et sõnum ette valmistada (vaikimisi «QSY 432.200?», muudetav). **Invia in chat e crea gli sked** (Saada vestlusesse ja loo skedid) saadab selle privaatselt ON4KST vestlusesse ja lisab Sked-loendisse kirje iga tegemata sagedusala kohta (esimene 3 minuti pärast, seejärel iga 3 järel); **Solo sked** (Ainult skedid) vestlusesse ei kirjuta.
+**Multibanda** (Mitu sagedusala) — pärast iga QSO-d ilmuvad võistluse kõrgemad sagedusalad selle jaamaga: juba tehtud või tegemata, kus see paistab aktiivsena (ON4KST vestlus praegu, EME/GHz andmebaas, varasemate võistluste logid logide kaustas) ja punktid (IARU km). Klõpsake sagedusalal, et sõnum ette valmistada (vaikimisi «QSY 432.200?», muudetav). **Invia in chat e crea gli sked** (Saada vestlusesse ja loo skedid) saadab selle privaatselt ON4KST vestlusesse ja lisab Sked-loendisse kirje iga tegemata sagedusala kohta (esimene 3 minuti pärast, seejärel iga 3 järel); **Solo sked** (Ainult skedid) vestlusesse ei kirjuta. Sagedusalad, mille jaam oma vestlusnimes teatab, on märgitud «dichiarata in chat» (vestluses teatatud).
 
 **MS / EME** — kirjutage vastasjaama lokaator (või valige jaam vestlusest).
 

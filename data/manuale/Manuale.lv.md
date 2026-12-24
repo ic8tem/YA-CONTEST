@@ -294,7 +294,7 @@ Ierakstiet izsaukuma signālu: viss automātiski pārvēršas lielajos burtos. N
 2. **DOPPIO su questa banda** (ATKĀRTOTS šajā diapazonā; pelēks), vai **Nuovo moltiplicatore: …** (Jauns reizinātājs), vai **Nuovo · n punti** (Jauns · n punkti). Izsaukuma signāls tiek iekrāsots kā N1MM: **zaļš**, ja tas ir vērts vismaz divus dažādus reizinātājus (piem., CQ zona un valsts), **sarkans**, ja vienu, pārsvītrots, ja tas ir atkārtots;
 3. ja ieslēgts QRZ.com, vārds, pilsēta, lokators, QSL manager un LoTW (13. nodaļa).
 
-Kontrolnumura lauki mainās atkarībā no sacensībām un, ja nolikums to paredz, atkarībā no izsaukuma signāla (piem., W/VE vai DX). Ievades rindā pēc izsaukuma signāla vispirms ir tas, ko sūtāt: **RST tx** (var mainīt, piemēram, jauktā CW/SSB QSO) un treknrakstā **numurs** un citi sūtītie dati, ja sacensības tos paredz; pēc tam tas, ko saņemat (**RST rx**, numurs, lokators, reizinātājs). RST lauks automātiski tiek aizpildīts ar 599 (telefonijā 59) un seko režīma maiņai: pārejot no CW uz SSB, 599 kļūst par 59 un otrādi (jūsu pašu ierakstīts raports, kas nav 59/599, paliek). CQ un ITU zonu lauki tiek aizpildīti no cty.dat; ja zonu izlabojat, paliek jūsu vērtība. Call history aizpilda tukšos laukus ar jau zināmo kontrolnumuru.
+Kontrolnumura lauki mainās atkarībā no sacensībām un, ja nolikums to paredz, atkarībā no izsaukuma signāla (piem., W/VE vai DX). Ievades rindā pēc izsaukuma signāla vispirms ir tas, ko sūtāt: **RST tx** (var mainīt, piemēram, jauktā CW/SSB QSO) un treknrakstā **numurs** un citi sūtītie dati, ja sacensības tos paredz; pēc tam tas, ko saņemat (**RST rx**, numurs, lokators, reizinātājs). RST lauks automātiski tiek aizpildīts ar 599 (telefonijā 59) un seko režīma maiņai: pārejot no CW uz SSB, 599 kļūst par 59 un otrādi (jūsu pašu ierakstīts raports, kas nav 59/599, paliek). CQ un ITU zonu lauki tiek aizpildīti no cty.dat; ja zonu izlabojat, paliek jūsu vērtība. Call history aizpilda tukšos laukus ar jau zināmo kontrolnumuru. Programmas piedāvātā vērtība (call history, zona, IOTA, lokators) ir **pelēka un slīprakstā**, līdz to laukā apstiprināt ar atstarpi, Tab vai Enter vai ierakstāt no jauna: tā atšķirat dzirdēto no tā, ko programma sagaida. Ierakstīšana neapstājas; ja maināt izsaukumu, neapstiprināta vērtība tiek atjaunināta vai noņemta.
 
 **Pārvietošanās starp laukiem.** Atstarpe vai Tab: nākamais lauks; virzoties uz priekšu, jau aizpildītais RST lauks tiek izlaists. Shift+Tab: iepriekšējais lauks.
 
@@ -403,7 +403,7 @@ Logs **Modifica QSO** (QSO labošana):
 | Progressivo inviato (Nosūtītais kārtas numurs) | ja maināt numuru un neaiztiekat nosūtīto kontrolnumuru, tiek atjaunināts arī kontrolnumurs |
 | Scambio inviato (Nosūtītais kontrolnumurs) | kā tas redzams Cabrillo (piem., 599 015) |
 
-Tiek labota kopija: QSO žurnālā mainās tikai ar OK. Atsaukšana attiecas uz ierakstiem, labojumiem un dzēšanām, kas veikti kopš žurnāla atvēršanas.
+Tiek labota kopija: QSO žurnālā mainās tikai ar OK. Atsaukšana attiecas uz ierakstiem, labojumiem un dzēšanām, kas veikti kopš žurnāla atvēršanas. **Non contare (X-QSO)** (Neskaitīt): izvēles rūtiņa labošanas logā (labais klikšķis uz rindas) vai izvēlnes Modifica punkts atstāj QSO žurnālā ar 0 punktiem un bez reizinātājiem; rindā redzams «(non conta)», un Cabrillo failā tas ir `X-QSO:`, tāpēc korespondents nekļūst par «nav žurnālā». Ar staciju var strādāt vēlreiz. Arī importēta Cabrillo `X-QSO:` rindas netiek skaitītas. EDI failos, kuros X-QSO nav, QSO ir ar 0 punktiem.
 
 ### Darbības stundas un pārtraukumi (Ctrl+O)
 
@@ -419,7 +419,7 @@ Daudzi nolikumi ierobežo viena operatora darbības stundas: CQ WPX 36 stundas n
 
 **Classic rezultāts.** Ja kategorijā ir papildkategorija CLASSIC (CQ WW, CQ WPX), zem rezultāta parādās «Classic (prime 24 h di attività)» (Classic (pirmās 24 darbības stundas)) ar tikai pirmo 24 darbības stundu rezultātu, skaitītu kā iepriekš ar vismaz 60 minūšu pārtraukumiem: nolikums nosaka, ka, ja žurnālā to ir vairāk, skaitās tikai pirmās 24. Ja tās esat pārsniedzis, rinda norāda, no kura laika QSO neskaitās Classic; parastais rezultāts paliek visa žurnāla. Tā pati rinda ir kopsavilkumā un nolikuma pārbaudē.
 
-**Deklarētie pārtraukumi.** «Inizio pausa» (Pārtraukuma sākums) un «Fine pausa» (Pārtraukuma beigas) atzīmē pārtraukumu, ko ieturat pašlaik; «Aggiungi pausa…» (Pievienot pārtraukumu…) ievada to manuāli (`gg/mm hh:mm - gg/mm hh:mm`, arī tikai `hh:mm - hh:mm`, ar piezīmi aiz semikola). Programma pasaka, vai tas ir derīgs, pārāk īss vai tajā ir QSO. Vienmēr skaitās žurnāla minūtes bez QSO: pārtraukuma deklarēšana ļauj tam sekot. Sacensību sākumu nosaka no nolikuma un pirmā QSO; ar «Cambia inizio…» (Mainīt sākumu…) to izvēlaties paši.
+**Deklarētie pārtraukumi.** «Inizio pausa» (Pārtraukuma sākums) un «Fine pausa» (Pārtraukuma beigas) atzīmē pārtraukumu, ko ieturat pašlaik; «Aggiungi pausa…» (Pievienot pārtraukumu…) ievada to manuāli (`gg/mm hh:mm - gg/mm hh:mm`, arī tikai `hh:mm - hh:mm`, ar piezīmi aiz semikola). Programma pasaka, vai tas ir derīgs, pārāk īss vai tajā ir QSO. Vienmēr skaitās žurnāla minūtes bez QSO: pārtraukuma deklarēšana ļauj tam sekot. Sacensību sākumu nosaka no nolikuma un pirmā QSO; ar «Cambia inizio…» (Mainīt sākumu…) to izvēlaties paši. **Izmēģinājuma QSO.** Sākuma laikā, ja žurnālā ir maz QSO (ne vairāk par 30), kas veikti iepriekšējās trīs stundās, programma jautā, vai tos arhivēt un sākt no 001; pilna žurnāla kopija paliek žurnālu mapē, failā `.prova-….yalog`. Logs nepārņem fokusu, tāpēc varat turpināt rakstīt. Ja nolikumā laiks nav norādīts, jautājums parādās tikai pēc tā izvēles ar «Cambia inizio…».
 
 Kad atlikušas 30 un 10 darbības minūtes un kad tās beigušās, apakšējā joslā parādās brīdinājums (izslēdzams tajā pašā logā).
 
@@ -1137,7 +1137,7 @@ Vairākas YA-CONTEST kopijas tīklā koplieto žurnālu, ar raidīšanas interlo
 5. Visās tas pats **Porta TCP** (TCP ports; noklusējums 12070) un tā pati **Parola segreta** (Slepenais vārds).
 6. **Trasmettitore** (Raidītājs): 1 (run) vai 2 (mult / TX2).
 
-Katras darbvietas QSO nonāk pārējo žurnālā; tāpat labojumi un dzēšanas. Jau aizpildīts žurnāls sākas ar pirmo sinhronizāciju. Savienojuma statuss un saņemtie tērzēšanas ziņojumi redzami apakšējā joslā. Blakus žurnālam ir fails `.multiop.json` ar koplietošanas statusu.
+Katras darbvietas QSO nonāk pārējo žurnālā; tāpat labojumi un dzēšanas. Jau aizpildīts žurnāls sākas ar pirmo sinhronizāciju. Savienojuma statuss un saņemtie tērzēšanas ziņojumi redzami apakšējā joslā. Blakus žurnālam ir fails `.multiop.json` ar koplietošanas statusu. Sacensībās ar kārtas numuru numuru **rezervē galvenajā stacijā**, kad raidāt kontrolnumuru (telefonijā – kad pārejat no izsaukuma uz kontrolnumuru): tieši tas nonāk žurnālā, un divi operatori nekad neraida vienu un to pašu. Ja QSO neizdodas, numurs paliek kā robs virknē. Ja galvenā stacija neatbild, brīdinājums paziņo, ka tiek izmantots šī datora skaitītājs.
 
 ### Raidīšanas noteikumi
 
@@ -1388,10 +1388,10 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Izvēlne | Punkti |
 |---|---|
 | File (Fails) | Jaunas sacensības, Atvērt žurnālu, Atvērt žurnālu mapi; **Esporta** (Eksportēt: Cabrillo, ADIF, EDI, CSV, QSL uzlīmes, rezultāta kopsavilkums); **Importa** (Importēt: Cabrillo vai ADIF žurnāls, N1MM apraksts, N1MM makro); Sūtīt visu žurnālu uz Club Log; Sūtīt visu žurnālu uz QLog; Sagatavot EDI žurnālus nosūtīšanai; Nolikuma pārbaude; Iziet (Alt+E) |
-| Modifica (Rediģēt) | Atsaukt pēdējo žurnāla labojumu (Ctrl+Shift+Z); Labot atlasīto vai pēdējo QSO (Ctrl+Shift+S); Dzēst atlasīto QSO (Del); Piezīme notiekošajam QSO (Alt+N) |
+| Modifica (Rediģēt) | Atsaukt pēdējo žurnāla labojumu (Ctrl+Shift+Z); Labot atlasīto vai pēdējo QSO (Ctrl+Shift+S); Dzēst atlasīto QSO (Del); Neskaitīt / atkal skaitīt atlasīto QSO (X-QSO); Piezīme notiekošajam QSO (Alt+N) |
 | Visualizza (Skats) | Reizinātāji pa diapazoniem un režīmiem (Ctrl+M); Darbības stundas un pārtraukumi (Ctrl+O); Tempa gaita (Ctrl+R); Rezultāts (Alt+S); Rādīt/slēpt band map (Ctrl+A); Panadapters (SDRplay / IC-7610); Karte VHF sacensībās jā/nē; Žurnāla rindas (visas, pēdējās 5, 10, 15, 20); Paneļu izkārtojums; Fonti un izmērs; **Tema** (Tēma: sešas NBMODES tēmas un Arancione, Verde un Rosso) |
 | Impostazioni (Iestatījumi) | Stacija; Šo sacensību dati un kategorija; Raiduztvērējs, manipulators un audio; Tīkls; Makro un balss ziņojumi (ar pogu mapei `voce`); **Banche dati** (Datubāzes: lejupielādēt cty.dat un MASTER.SCP, atvērt mapi `dati`, IOTA saraksts: lejupielādes lapa un mape, pārlādēt datubāzes) |
-| Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Programmas atjauninājumi (Pārbaudīt tagad, Instalēt tagad, automātiska pārbaude, instalēšana aizverot, testa versijas); diagnostikas fails; Par programmu un pateicības |
+| Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1; meklēšana tekstā Ctrl+F, nākamais rezultāts F3), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Programmas atjauninājumi (Pārbaudīt tagad, Instalēt tagad, automātiska pārbaude, instalēšana aizverot, testa versijas); diagnostikas fails; Par programmu un pateicības |
 
 ## 16. Īsinājumtaustiņi
 
@@ -1540,7 +1540,7 @@ YA-CONTEST ir brīva programmatūra: GNU General Public License v3.0 vai jaunāk
 | Saskarne | Avalonia (MIT); fonti Inter un Roboto Mono (SIL Open Font License) |
 | RTTY idejas | MMTTY (AFC, ATC, ūdenskritums), G3YYD 2Tone (raised cosine, viena toņa mute, Repeat Match) |
 | Balss ziņojumi | kā WavPTT |
-| VHF modulis | ON4KST tērzēšana un aircraft scatter no NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protokola formāts no DO5AMF KST4Contest (GPL-3); DL2ALF AirScout UDP formāts; reljefs Copernicus DEM (DLR, Airbus, ES/ESA) |
+| VHF modulis | ON4KST tērzēšana un aircraft scatter no NBMODES-IC8TEM (GPL-3, IC8TEM); ON4KST protokola formāts no DO5AMF KST4Contest (GPL-3); DL2ALF AirScout UDP formāts; diapazoni no vārda tērzētavā, ideja un piemēri no DL2ALF un DL8AAU wtKST (GPL-3); reljefs Copernicus DEM (DLR, Airbus, ES/ESA) |
 | Iedvesma | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Sacensību noteikumi | no organizatoru oficiālajiem nolikumiem |
 
@@ -1566,7 +1566,7 @@ No moduļa varat nosūtīt izvēlēto izsaukuma signālu uz YA-CONTEST (**Metti 
 Vajadzīgs konts on4kst.org (izsaukuma signāls un parole). Ierakstiet tos moduļa **Impostazioni…** (Iestatījumi…); parole tiek pārsūtīta atklātā tekstā, tāpēc izmantojiet tādu, kas ir tikai tērzēšanai. Istaba tiek izvēlēta automātiski pēc diapazona (50/70 MHz, 144/432 MHz, mikroviļņi…) vai manuāli.
 
 - Kreisajā pusē ziņojumi: oranžā jums adresētie, dzeltenā izvēlētās stacijas, pelēkā jūsējie.
-- Labajā pusē lietotāji ar lokatoru, IARU attālumu km, azimutu, nākamo aircraft scatter logu (✈) un jau strādātajiem diapazoniem. **Zaļā** tie, ar kuriem pašreizējā diapazonā vēl jānodibina sakari, **pelēkā** tie, ar kuriem jau ir; slīprakstā prombūtnē esošie. **Nascondi già collegati** (Paslēpt jau strādātos) izņem tos no saraksta.
+- Labajā pusē lietotāji ar lokatoru, IARU attālumu km, azimutu, nākamo aircraft scatter logu (✈) un jau strādātajiem diapazoniem. **Zaļā** tie, ar kuriem pašreizējā diapazonā vēl jānodibina sakari, **pelēkā** tie, ar kuriem jau ir; slīprakstā prombūtnē esošie. **Nascondi già collegati** (Paslēpt jau strādātos) izņem tos no saraksta. Daudzi diapazonus raksta vārdā («Ronny 2m-9cm», «23/13/6/3», «SWL»): modulis tos rāda aiz «+», un **gaiši zilā krāsā** tos, kas norāda tikai citus diapazonus. Virs saraksta izvēlaties secību (izsaukums, azimuts, attālums), lielāko attālumu km, **Nascondi assenti** (Slēpt prombūtnē esošos) un **Solo questa banda** (Tikai šis diapazons); kas diapazonus nenorāda, vienmēr paliek sarakstā.
 - **Enter** nosūta ziņojumu; ar **Diretto alla stazione scelta** (Tieši izvēlētajai stacijai) tas kļūst par «/cq IZSAUKUMS …» tikai tai.
 
 > ⚠ Uzmanību: Modulis nekad pats neraksta tērzēšanā: katru ziņojumu sūtāt jūs.
@@ -1634,7 +1634,7 @@ Apakšā, blakus cilnei **Aircraft scatter**, ir četras palīgcilnes sacensīb�
 - Pelēkā tie, ar kuriem jau strādājāt pašreizējā diapazonā, oranžā ar ★ jaunie kvadrāti; apakšā jauno kvadrātu saraksts tajā virzienā. Kārtošana pēc punktiem (vispirms jaunie) vai pēc attāluma.
 - Klikšķis uz rindas ievieto izsaukuma signālu un lokatoru YA-CONTEST laukā.
 
-**Vairāki diapazoni** — pēc katra QSO parādās augstākie sacensību diapazoni ar šo staciju: jau izdarīti vai vēl darāmi, kur tā ir aktīva (ON4KST tērzētava tagad, EME/GHz datubāze, iepriekšējo sacensību žurnāli žurnālu mapē) un punkti (IARU km). Noklikšķiniet uz diapazona, lai sagatavotu ziņojumu (noklusējums «QSY 432.200?», rediģējams). **Invia in chat e crea gli sked** (Sūtīt tērzētavā un izveidot sked) nosūta to privāti ON4KST tērzētavā un pievieno Sked sarakstam ierakstu katram vēl darāmajam diapazonam (pirmo pēc 3 minūtēm, tad ik pēc 3); **Solo sked** (Tikai sked) tērzētavā neraksta.
+**Vairāki diapazoni** — pēc katra QSO parādās augstākie sacensību diapazoni ar šo staciju: jau izdarīti vai vēl darāmi, kur tā ir aktīva (ON4KST tērzētava tagad, EME/GHz datubāze, iepriekšējo sacensību žurnāli žurnālu mapē) un punkti (IARU km). Noklikšķiniet uz diapazona, lai sagatavotu ziņojumu (noklusējums «QSY 432.200?», rediģējams). **Invia in chat e crea gli sked** (Sūtīt tērzētavā un izveidot sked) nosūta to privāti ON4KST tērzētavā un pievieno Sked sarakstam ierakstu katram vēl darāmajam diapazonam (pirmo pēc 3 minūtēm, tad ik pēc 3); **Solo sked** (Tikai sked) tērzētavā neraksta. Diapazoni, ko stacija norāda savā vārdā tērzētavā, ir atzīmēti ar «dichiarata in chat» (norādīts tērzētavā).
 
 **MS / EME** — ierakstiet korespondenta lokatoru (vai izvēlieties staciju tērzētavā).
 

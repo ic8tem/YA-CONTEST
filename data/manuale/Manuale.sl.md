@@ -294,7 +294,7 @@ Vpišite klicni znak: vse se samo pretvori v velike črke. Od 3 znakov naprej se
 2. **DOPPIO su questa banda** (dvojnik na tem pasu, sivo) ali **Nuovo moltiplicatore: …** (nov množitelj) ali **Nuovo · n punti** (nov · n točk). Klicni znak se obarva kot v N1MM: **zeleno**, če je vreden vsaj dva različna množitelja (npr. cono CQ in državo), **rdeče**, če je vreden enega, prečrtan, če je dvojnik;
 3. z vklopljenim QRZ.com ime, kraj, lokator, QSL manager in LoTW (poglavje 13).
 
-Polja izmenjave se spreminjajo glede na tekmovanje in, če pravilnik tako določa, glede na klicni znak (npr. W/VE ali DX). V vnosni vrstici je za klicnim znakom najprej tisto, kar pošiljate: **RST tx** (mogoče ga je spremeniti, na primer v mešani zvezi CW/SSB) in krepko **številka** ter drugi poslani podatki, če jih tekmovanje zahteva; nato tisto, kar prejemate (**RST rx**, številka, lokator, množitelj). Polje RST se samo izpolni z 599 (59 v foniji) in sledi spremembi načina dela: pri prehodu s CW na SSB se 599 spremeni v 59 in obratno (raport, ki ste ga vpisali sami in ni 59/599, ostane). Polji cone CQ in ITU se izpolnita iz cty.dat; če cono popravite, ostane vaša. Call history izpolni prazna polja z že znano izmenjavo.
+Polja izmenjave se spreminjajo glede na tekmovanje in, če pravilnik tako določa, glede na klicni znak (npr. W/VE ali DX). V vnosni vrstici je za klicnim znakom najprej tisto, kar pošiljate: **RST tx** (mogoče ga je spremeniti, na primer v mešani zvezi CW/SSB) in krepko **številka** ter drugi poslani podatki, če jih tekmovanje zahteva; nato tisto, kar prejemate (**RST rx**, številka, lokator, množitelj). Polje RST se samo izpolni z 599 (59 v foniji) in sledi spremembi načina dela: pri prehodu s CW na SSB se 599 spremeni v 59 in obratno (raport, ki ste ga vpisali sami in ni 59/599, ostane). Polji cone CQ in ITU se izpolnita iz cty.dat; če cono popravite, ostane vaša. Call history izpolni prazna polja z že znano izmenjavo. Vrednost, ki jo predlaga program (call history, cona, IOTA, lokator), je **siva in ležeča**, dokler je v polju ne potrdite s preslednico, Tab ali Enter ali je ne vpišete znova: tako ločite, kar ste slišali, od tega, kar program pričakuje. Vpisovanje se ne ustavi; če spremenite klicni znak, se nepotrjena vrednost posodobi ali odstrani.
 
 **Premikanje med polji.** Preslednica ali Tab: naslednje polje; v smeri naprej se že izpolnjeno polje RST preskoči. Shift+Tab: prejšnje polje.
 
@@ -403,7 +403,7 @@ Okno **Modifica QSO** (Urejanje zveze):
 | Progressivo inviato (poslana zaporedna številka) | če spremenite številko in se ne dotaknete poslane izmenjave, se posodobi tudi izmenjava |
 | Scambio inviato (poslana izmenjava) | kot se prikaže v Cabrillo (npr. 599 015) |
 
-Ureja se kopija: zveza v dnevniku se spremeni šele po OK. Razveljavitev velja za vnose, spremembe in izbrise, opravljene od odprtja dnevnika.
+Ureja se kopija: zveza v dnevniku se spremeni šele po OK. Razveljavitev velja za vnose, spremembe in izbrise, opravljene od odprtja dnevnika. **Non contare (X-QSO)** (Ne štej): potrditveno polje v oknu za urejanje (desni klik na vrstico) ali ukaz v meniju Modifica obdrži zvezo v dnevniku z 0 točkami in brez množiteljev; vrstica kaže «(non conta)», v Cabrillu pa se zapiše kot `X-QSO:`, zato korespondent ni označen kot «ni v dnevniku». S postajo lahko znova vzpostavite zvezo. Tudi vrstice `X-QSO:` uvoženega Cabrilla ne štejejo. V datotekah EDI, ki nimajo X-QSO, se zveza zapiše z 0 točkami.
 
 ### Ure delovanja in premori (Ctrl+O)
 
@@ -419,7 +419,7 @@ Mnoga pravila omejujejo ure delovanja enega operaterja: CQ WPX 36 ur od 48, WAE 
 
 **Rezultat Classic.** Če je v kategoriji overlay CLASSIC (CQ WW, CQ WPX), se pod rezultatom prikaže «Classic (prime 24 h di attività)» (Classic, prvih 24 h delovanja) z rezultatom samo iz prvih 24 ur delovanja, štetih kot zgoraj s premori najmanj 60 minut: pravilnik pravi, da se, če ima dnevnik več, štejejo samo prvih 24. Če ste jih prekoračili, vrstica navede, od katerega časa se zveze v Classic ne štejejo; običajni rezultat ostane iz celotnega dnevnika. Ista vrstica je v povzetku in v preverjanju pravilnika.
 
-**Napovedani premori.** «Inizio pausa» (Začetek premora) in «Fine pausa» (Konec premora) označita premor, ki ga pravkar delate; «Aggiungi pausa…» (Dodaj premor…) ga vpiše ročno (`gg/mm hh:mm - gg/mm hh:mm` ali samo `hh:mm - hh:mm`, z opombo za podpičjem). Program pove, ali je veljaven, ali je prekratek ali je v njem zveza. Vedno se štejejo minute brez zvez v dnevniku: napoved premora služi za njegovo spremljanje. Začetek tekmovanja se izpelje iz pravil in iz prve zveze; z «Cambia inizio…» (Spremeni začetek…) ga izberete sami.
+**Napovedani premori.** «Inizio pausa» (Začetek premora) in «Fine pausa» (Konec premora) označita premor, ki ga pravkar delate; «Aggiungi pausa…» (Dodaj premor…) ga vpiše ročno (`gg/mm hh:mm - gg/mm hh:mm` ali samo `hh:mm - hh:mm`, z opombo za podpičjem). Program pove, ali je veljaven, ali je prekratek ali je v njem zveza. Vedno se štejejo minute brez zvez v dnevniku: napoved premora služi za njegovo spremljanje. Začetek tekmovanja se izpelje iz pravil in iz prve zveze; z «Cambia inizio…» (Spremeni začetek…) ga izberete sami. **Poskusne zveze.** Ob uri začetka, če je v dnevniku malo zvez (največ 30) iz prejšnjih treh ur, program vpraša, ali naj jih arhivira in začne znova od 001; popolna kopija dnevnika ostane v mapi dnevnikov, v datoteki `.prova-….yalog`. Okno ne prevzame fokusa, zato lahko pišete naprej. Če pravila ne navajajo ure, se vprašanje pojavi šele, ko jo izberete z «Cambia inizio…».
 
 Ko ostane 30 in 10 minut delovanja ter ko se porabijo, se v spodnjem traku pojavi opozorilo (izklopi se v istem oknu).
 
@@ -1137,7 +1137,7 @@ Več kopij YA-CONTEST v omrežju si deli dnevnik, z zaporo oddajanja (interlock)
 5. Enaka **Porta TCP** (Vrata TCP; privzeto 12070) in enaka **Parola segreta** (Skrivno geslo) na vseh.
 6. **Trasmettitore** (Oddajnik): 1 (run) ali 2 (mult / TX2).
 
-Zveze z vsakega delovnega mesta pridejo v dnevnik ostalih; prav tako popravki in brisanja. Že poln dnevnik se prenese ob prvi sinhronizaciji. Stanje povezave in prejeta sporočila klepeta so prikazani v spodnji vrstici. Poleg dnevnika je datoteka `.multiop.json` s stanjem deljenja.
+Zveze z vsakega delovnega mesta pridejo v dnevnik ostalih; prav tako popravki in brisanja. Že poln dnevnik se prenese ob prvi sinhronizaciji. Stanje povezave in prejeta sporočila klepeta so prikazani v spodnji vrstici. Poleg dnevnika je datoteka `.multiop.json` s stanjem deljenja. V tekmovanjih z zaporedno številko se številka **rezervira pri glavni postaji**, ko oddajate izmenjavo (v foniji, ko s klicnega znaka preidete na izmenjavo): ta gre v dnevnik in dva operaterja nikoli ne pošljeta iste. Če zveza ne uspe, številka ostane vrzel v zaporedju. Če glavna postaja ne odgovori, opozorilo pove, da se uporablja števec tistega računalnika.
 
 ### Pravila oddajanja
 
@@ -1388,10 +1388,10 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | Meni | Postavke |
 |---|---|
 | File (Datoteka) | Novo tekmovanje, Odpri dnevnik, Odpri mapo dnevnikov; **Esporta** (Izvoz: Cabrillo, ADIF, EDI, CSV, nalepke QSL, povzetek rezultata); **Importa** (Uvoz: dnevnik Cabrillo ali ADIF, definicija N1MM, makri N1MM); Pošlji ves dnevnik v Club Log; Pošlji ves dnevnik v QLog; Pripravi dnevnike EDI za pošiljanje; Preverjanje po pravilniku; Izhod (Alt+E) |
-| Modifica (Urejanje) | Razveljavi zadnjo spremembo dnevnika (Ctrl+Shift+Z); Uredi izbrano ali zadnjo zvezo (Ctrl+Shift+S); Izbriši izbrano zvezo (Del); Opomba k trenutni zvezi (Alt+N) |
+| Modifica (Urejanje) | Razveljavi zadnjo spremembo dnevnika (Ctrl+Shift+Z); Uredi izbrano ali zadnjo zvezo (Ctrl+Shift+S); Izbriši izbrano zvezo (Del); Ne štej / znova štej izbrano zvezo (X-QSO); Opomba k trenutni zvezi (Alt+N) |
 | Visualizza (Pogled) | Množitelji po pasovih in načinih dela (Ctrl+M); Ure dela in premori (Ctrl+O); Potek rate (Ctrl+R); Rezultat (Alt+S); Band map prikaži/skrij (Ctrl+A); Panadapter (SDRplay / IC-7610); Zemljevid v VHF tekmovanjih da/ne; Vrstice dnevnika (vse, zadnjih 5, 10, 15, 20); Razporeditev plošč; Pisave in velikost; **Tema** (Tema: šest tem NBMODES in še Arancione, Verde in Rosso) |
 | Impostazioni (Nastavitve) | Postaja; Podatki in kategorija tega tekmovanja; Radio, keyer in zvok; Omrežje; Makri in glasovna sporočila (z gumbom za mapo `voce`); **Banche dati** (Baze podatkov: prenesi cty.dat in MASTER.SCP, odpri mapo `dati`, seznam IOTA: stran za prenos in mapa, znova naloži baze podatkov) |
-| Aiuto (Pomoč) | Uporabniški priročnik (Shift+F1), Priročnik v PDF, Bližnjice na tipkovnici (Alt+H); Spremenjeni pravilniki, Preveri pravilnike zdaj; Posodobitve programa (Preveri zdaj, Namesti zdaj, samodejno preverjanje, namestitev ob zaprtju, preizkusne različice); diagnostična datoteka; O programu in zahvale |
+| Aiuto (Pomoč) | Uporabniški priročnik (Shift+F1; iskanje po besedilu Ctrl+F, naslednji zadetek F3), Priročnik v PDF, Bližnjice na tipkovnici (Alt+H); Spremenjeni pravilniki, Preveri pravilnike zdaj; Posodobitve programa (Preveri zdaj, Namesti zdaj, samodejno preverjanje, namestitev ob zaprtju, preizkusne različice); diagnostična datoteka; O programu in zahvale |
 
 ## 16. Bližnjice na tipkovnici
 
@@ -1540,7 +1540,7 @@ YA-CONTEST je prosto programje: GNU General Public License v3.0 ali novejša (da
 | Vmesnik | Avalonia (MIT); pisavi Inter in Roboto Mono (SIL Open Font License) |
 | Zamisli za RTTY | MMTTY (AFC, ATC, slap), 2Tone avtorja G3YYD (raised cosine, utišanje enega tona, Repeat Match) |
 | Glasovna sporočila | kot WavPTT |
-| Modul VHF | klepet ON4KST in aircraft scatter iz NBMODES-IC8TEM (GPL-3, IC8TEM); format protokola ON4KST iz KST4Contest avtorja DO5AMF (GPL-3); format UDP programa AirScout avtorja DL2ALF; teren Copernicus DEM (DLR, Airbus, EU/ESA) |
+| Modul VHF | klepet ON4KST in aircraft scatter iz NBMODES-IC8TEM (GPL-3, IC8TEM); format protokola ON4KST iz KST4Contest avtorja DO5AMF (GPL-3); format UDP programa AirScout avtorja DL2ALF; pasovi iz imena v klepetu, zamisel in primeri iz wtKST avtorjev DL2ALF in DL8AAU (GPL-3); teren Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Navdih | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Pravila tekmovanj | iz uradnih pravilnikov organizatorjev |
 
@@ -1566,7 +1566,7 @@ Iz modula lahko YA-CONTEST pošljete izbrani klicni znak (**Metti nel campo**, V
 Potreben je račun na on4kst.org (klicni znak in geslo). Vpišite ju v **Impostazioni…** (Nastavitve…) modula; geslo potuje nešifrirano, zato uporabite geslo samo za klepet. Soba se izbere sama glede na pas (50/70 MHz, 144/432 MHz, mikrovalovi…) ali ročno.
 
 - Levo sporočila: v oranžni tista za vas, v rumeni tista od izbrane postaje, v sivi vaša.
-- Desno uporabniki z lokatorjem, razdaljo IARU v km, azimutom, naslednjim oknom aircraft scatter (✈) in že narejenimi pasovi. V **zeleni** tisti, s katerimi je treba narediti zvezo na trenutnem pasu, v **sivi** tisti, s katerimi ste jo že naredili; v ležečem tisti, ki so odsotni. **Nascondi già collegati** (Skrij že narejene) jih odstrani s seznama.
+- Desno uporabniki z lokatorjem, razdaljo IARU v km, azimutom, naslednjim oknom aircraft scatter (✈) in že narejenimi pasovi. V **zeleni** tisti, s katerimi je treba narediti zvezo na trenutnem pasu, v **sivi** tisti, s katerimi ste jo že naredili; v ležečem tisti, ki so odsotni. **Nascondi già collegati** (Skrij že narejene) jih odstrani s seznama. Mnogi pišejo pasove v ime («Ronny 2m-9cm», «23/13/6/3», «SWL»): modul jih pokaže za znakom «+», s **svetlo modro** pa tiste, ki navajajo samo druge pasove. Nad seznamom izberete vrstni red (klicni znak, azimut, razdalja), največjo razdaljo v km, **Nascondi assenti** (Skrij odsotne) in **Solo questa banda** (Samo ta pas); kdor pasov ne navaja, vedno ostane na seznamu.
 - **Invio** (Enter) pošlje sporočilo; z **Diretto alla stazione scelta** (Neposredno izbrani postaji) postane «/cq KLICNIZNAK …» samo zanjo.
 
 > ⚠ Pozor: Modul nikoli sam ne piše v klepet: vsako sporočilo pošljete vi.
@@ -1634,7 +1634,7 @@ Spodaj, poleg zavihka **Aircraft scatter**, so štirje zavihki za pomoč pri tek
 - V sivi tisti, s katerimi ste že naredili zvezo na trenutnem pasu, v oranžni s ★ novi kvadrati; na dnu seznam novih kvadratov v tej smeri. Razvrščeno po točkah (najprej novi) ali po razdalji.
 - Klik na vrstico vstavi klicni znak in lokator v polje YA-CONTEST.
 
-**Multibanda** (Večobsežno) — po vsaki zvezi se prikažejo višji pasovi tekmovanja s to postajo: že narejeni ali še za narediti, kje je aktivna (zdaj v klepetu ON4KST, baza podatkov EME/GHz, dnevniki prejšnjih tekmovanj v mapi dnevnikov) in točke (km IARU). Klik na pas za pripravo sporočila (privzeto «QSY 432.200?», ki ga lahko spremenite). **Invia in chat e crea gli sked** (Pošlji v klepet in ustvari skede) ga pošlje zasebno v klepet ON4KST in na seznam Sked doda vnos za vsak še nenarejen pas (prvi čez 3 minute, nato vsake 3); **Solo sked** (Samo sked) ne piše v klepet.
+**Multibanda** (Večobsežno) — po vsaki zvezi se prikažejo višji pasovi tekmovanja s to postajo: že narejeni ali še za narediti, kje je aktivna (zdaj v klepetu ON4KST, baza podatkov EME/GHz, dnevniki prejšnjih tekmovanj v mapi dnevnikov) in točke (km IARU). Klik na pas za pripravo sporočila (privzeto «QSY 432.200?», ki ga lahko spremenite). **Invia in chat e crea gli sked** (Pošlji v klepet in ustvari skede) ga pošlje zasebno v klepet ON4KST in na seznam Sked doda vnos za vsak še nenarejen pas (prvi čez 3 minute, nato vsake 3); **Solo sked** (Samo sked) ne piše v klepet. Pasovi, ki jih postaja navaja v imenu v klepetu, so označeni z «dichiarata in chat» (navedeno v klepetu).
 
 **MS / EME** — vpišite lokator korespondenta (ali izberite postajo v klepetu).
 

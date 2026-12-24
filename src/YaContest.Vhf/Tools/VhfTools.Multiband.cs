@@ -90,6 +90,9 @@ public sealed partial class VhfTools
         if (kst != null) where.Add(kst.Away ? "in chat ON4KST (assente)" : "in chat ON4KST adesso");
         if (ghz) where.Add("nel database EME/GHz");
         if (past.Count > 0) where.Add("contest precedenti: " + string.Join(" ", past));
+        var qrv = Kst.KstBands.FromName(kst?.Name);
+        if (qrv.NotQrv) where.Add("nel nome dice di non essere QRV");
+        else if (qrv.Known) where.Add("dichiara: " + string.Join(" ", qrv.Bands));
         _mbInfo.Text = $"{call} {(_mbLoc.Length > 0 ? _mbLoc : "(locatore non noto)")}{(km > 0 ? $" · {km} km" : "")} · QSO su {Tropo.TropoOutlook.BandLabel(band)} MHz"
             + (worked.Count > 0 ? " · già fatte: " + string.Join(" ", worked) : "") + (where.Count > 0 ? " · " + string.Join(" · ", where) : "");
         _mbInfo.Foreground = Text;
@@ -98,14 +101,14 @@ public sealed partial class VhfTools
         foreach (var r in _mbPlan)
         {
             var act = new List<string>();
-            if (kst != null) act.Add("chat");
+            if (qrv.Has(r.Band) == true) act.Add("dichiarata in chat"); else if (kst != null && !qrv.Known) act.Add("chat");
             if (r.InGhzDb) act.Add("EME/GHz");
             if (r.InPastLogs) act.Add("log precedenti");
             var tb = new TextBlock
             {
                 FontFamily = Mono, FontSize = 13, Tag = r, Cursor = new Cursor(StandardCursorType.Hand),
                 Text = MbLine(Tropo.TropoOutlook.BandLabel(r.Band), $"{r.FreqKHz / 1000:0.000}", r.Worked ? "fatta" : "da fare", r.Worked ? "–" : r.Points.ToString(), string.Join(", ", act)),
-                Foreground = r.Worked ? Grey : r.InPastLogs || r.InGhzDb ? Good : Text,
+                Foreground = r.Worked ? Grey : r.InPastLogs || r.InGhzDb || qrv.Has(r.Band) == true ? Good : Text,
             };
             ToolTip.SetTip(tb, "Clic: messaggio di QSY per questa banda");
             tb.PointerPressed += (_, _) => PickMultiband(r);

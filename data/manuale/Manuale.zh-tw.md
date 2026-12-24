@@ -294,7 +294,7 @@ sudo apt update && sudo apt install ya-contest
 2. **DOPPIO su questa banda**（本波段重複，灰色），或 **Nuovo moltiplicatore: …**（新乘數），或 **Nuovo · n punti**（新 · n 分）。呼號的顏色與 N1MM 相同：值至少兩個不同乘數時（例如 CQ 分區和國家）為**綠色**，值一個時為**紅色**，重複時加刪除線；
 3. 啟用 QRZ.com 時，顯示姓名、城市、網格座標、QSL 管理員和 LoTW（第 13 章）。
 
-交換資訊欄隨競賽而變；如果規則有規定，也隨呼號而變（例如 W/VE 或 DX）。在輸入列中，呼號之後先是你發送的內容：**RST tx**（可以修改，例如在 CW/SSB 混合 QSO 中），以及競賽需要時以粗體顯示的**序號**和其他發送資料；然後是你接收的內容（**RST rx**、序號、網格座標、乘數）。RST 欄自動填入 599（話音為 59），並隨模式切換而變化：從 CW 切換到 SSB 時 599 變為 59，反之亦然（你自己寫的、不是 59/599 的報告會保留）。CQ 和 ITU 分區欄根據 cty.dat 填寫；如果你修改了分區，將保留你的值。呼號歷史會用已知的交換資訊填充空欄。
+交換資訊欄隨競賽而變；如果規則有規定，也隨呼號而變（例如 W/VE 或 DX）。在輸入列中，呼號之後先是你發送的內容：**RST tx**（可以修改，例如在 CW/SSB 混合 QSO 中），以及競賽需要時以粗體顯示的**序號**和其他發送資料；然後是你接收的內容（**RST rx**、序號、網格座標、乘數）。RST 欄自動填入 599（話音為 59），並隨模式切換而變化：從 CW 切換到 SSB 時 599 變為 59，反之亦然（你自己寫的、不是 59/599 的報告會保留）。CQ 和 ITU 分區欄根據 cty.dat 填寫；如果你修改了分區，將保留你的值。呼號歷史會用已知的交換資訊填充空欄。程式建議的值（呼號歷史、分區、IOTA、網格定位）會以**灰色斜體**顯示，直到你在欄位中用空白鍵、Tab 或 Enter 確認，或重新輸入：這樣就能分辨你聽到的內容和程式預期的內容。記錄不會被阻止；如果你更改呼號，未確認的值會更新或移除。
 
 **在欄位間移動。** Space 或 Tab：下一欄；向前移動時跳過已填寫的 RST 欄。Shift+Tab：上一欄。
 
@@ -403,7 +403,7 @@ S&P 時：
 | Progressivo inviato（發出的序號） | 如果修改了號碼而未改動發出的交換資訊，交換資訊也會隨之更新 |
 | Scambio inviato（發出的交換資訊） | 與 Cabrillo 中的格式相同（例如 599 015） |
 
-修改在副本上進行：只有按 OK 後日志中的 QSO 才會改變。復原對日誌開啟以來的輸入、修改和刪除有效。
+修改在副本上進行：只有按 OK 後日志中的 QSO 才會改變。復原對日誌開啟以來的輸入、修改和刪除有效。**Non contare (X-QSO)**（不計入）：編輯視窗中的核取方塊（在該列按右鍵）或 Modifica 選單中的項目，會把 QSO 保留在日誌中，計 0 分且不計乘數；該列顯示 «(non conta)»，在 Cabrillo 中輸出為 `X-QSO:`，這樣對方電台就不會變成「不在日誌中」。該電台可以再次通聯。匯入的 Cabrillo 中的 `X-QSO:` 列也不計入。EDI 檔案沒有 X-QSO，QSO 以 0 分輸出。
 
 ### 活動時間和休息（Ctrl+O）
 
@@ -419,7 +419,7 @@ S&P 時：
 
 **Classic 得分。** 如果類別中有 CLASSIC 附加類別（CQ WW、CQ WPX），得分下方會顯示 «Classic (prime 24 h di attività)»（Classic，前 24 小時活動），給出僅前 24 小時活動的得分，按上文方法計算，休息至少 60 分鐘：規則規定，如果日誌超過 24 小時，只計前 24 小時。如果你已超過，這一行會說明從幾點起的 QSO 不計入 Classic；正常得分仍為整個日誌的得分。同一行也出現在彙總和規則檢查中。
 
-**宣告的休息。** «Inizio pausa»（開始休息）和 «Fine pausa»（結束休息）標記你正在進行的休息；«Aggiungi pausa…»（新增休息…）手動寫入一次休息（`gg/mm hh:mm - gg/mm hh:mm`，也可以只寫 `hh:mm - hh:mm`，分號後可加備註）。程式會告訴你它是否有效、是否過短或其中是否有 QSO。始終以日誌中無 QSO 的分鐘為準：宣告休息是為了跟蹤它。競賽的開始時間由規則和第一個 QSO 得出；用 «Cambia inizio…»（更改開始…）可以自行選擇。
+**宣告的休息。** «Inizio pausa»（開始休息）和 «Fine pausa»（結束休息）標記你正在進行的休息；«Aggiungi pausa…»（新增休息…）手動寫入一次休息（`gg/mm hh:mm - gg/mm hh:mm`，也可以只寫 `hh:mm - hh:mm`，分號後可加備註）。程式會告訴你它是否有效、是否過短或其中是否有 QSO。始終以日誌中無 QSO 的分鐘為準：宣告休息是為了跟蹤它。競賽的開始時間由規則和第一個 QSO 得出；用 «Cambia inizio…»（更改開始…）可以自行選擇。**測試 QSO。** 到了開始時間，如果日誌中有少量 QSO（最多 30 個）是在之前三小時內完成的，程式會詢問是否將其封存並從 001 重新開始；日誌的完整副本保留在日誌資料夾的 `.prova-….yalog` 檔案中。該視窗不會搶走焦點，因此你可以繼續輸入。如果規則沒有註明時間，只有在用 «Cambia inizio…» 選擇時間後才會出現這個問題。
 
 當活動時間剩下 30 分鐘和 10 分鐘時，以及用完時，底部欄會出現警告（在同一視窗中關閉）。
 
@@ -1137,7 +1137,7 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 5. 所有工作站使用相同的 **Porta TCP**（TCP 連線埠，預設 12070）和相同的 **Parola segreta**（通關密語）。
 6. **Trasmettitore**（發射機）：1（run）或 2（mult / TX2）。
 
-每個工作站的 QSO 都會進入其他工作站的日誌；修改和刪除也一樣。已有內容的日誌從第一次同步開始。連線狀態和收到的聊天訊息顯示在底部狀態列。日誌旁有 `.multiop.json` 檔案，記錄共享狀態。
+每個工作站的 QSO 都會進入其他工作站的日誌；修改和刪除也一樣。已有內容的日誌從第一次同步開始。連線狀態和收到的聊天訊息顯示在底部狀態列。日誌旁有 `.multiop.json` 檔案，記錄共享狀態。在使用序號的競賽中，當你發送交換資訊時（語音模式為從呼號移到交換資訊時），號碼會**向主站預留**：寫入日誌的就是這個號碼，兩位操作員絕不會發出相同的號碼。如果 QSO 未完成，該號碼會成為序列中的空號。如果主站沒有回應，會有警告說明正在使用該電腦自己的計數器。
 
 ### 發射規則
 
@@ -1388,10 +1388,10 @@ Cabrillo 的特殊之處（依各競賽規則）：
 | 選單 | 選單項 |
 |---|---|
 | File（檔案） | 新增競賽、開啟日誌、開啟日誌資料夾；**Esporta**（匯出：Cabrillo、ADIF、EDI、CSV、QSL 標籤、摘要）；**Importa**（匯入：Cabrillo 或 ADIF 日誌、N1MM 定義、N1MM 巨集）；將整個日誌傳送到 Club Log；將整個日誌傳送到 QLog；準備 EDI 日誌以便提交；規則檢查；結束（Alt+E） |
-| Modifica（編輯） | 復原對日誌的最後一次修改（Ctrl+Maiusc+Z）；修改所選或最後一筆 QSO（Ctrl+Maiusc+S）；刪除所選 QSO（Canc）；目前 QSO 的備註（Alt+N） |
+| Modifica（編輯） | 復原對日誌的最後一次修改（Ctrl+Maiusc+Z）；修改所選或最後一筆 QSO（Ctrl+Maiusc+S）；刪除所選 QSO（Canc）；不計入／重新計入所選 QSO（X-QSO）；目前 QSO 的備註（Alt+N） |
 | Visualizza（檢視） | 依波段和模式的乘數（Ctrl+M）；活動時間和休息（Ctrl+O）；速率走勢（Ctrl+R）；得分（Alt+S）；顯示/隱藏 band map（Ctrl+A）；全景顯示（SDRplay / IC-7610）；VHF 競賽中的地圖 是／否；日誌行數（全部、最近 5、10、15、20 行）；面板佈局；字型和大小；**Tema**（NBMODES 的六個主題以及 Arancione、Verde 和 Rosso） |
 | Impostazioni（設定） | 電台；本競賽的資料和類別；電台、電鍵器和音訊；網路；巨集和語音訊息（帶 `voce` 資料夾按鈕）；**Banche dati**（資料庫：下載 cty.dat 和 MASTER.SCP、開啟 `dati` 資料夾、IOTA 清單：下載頁面和資料夾、重新載入資料庫） |
-| Aiuto（說明） | 使用手冊（Maiusc+F1）、PDF 手冊、快速鍵（Alt+H）；規則變更、立即檢查規則；程式更新（立即檢查、立即安裝、自動檢查、關閉時安裝、測試版）；診斷檔案；關於與致謝 |
+| Aiuto（說明） | 使用手冊（Maiusc+F1；全文搜尋 Ctrl+F，下一個結果 F3）、PDF 手冊、快速鍵（Alt+H）；規則變更、立即檢查規則；程式更新（立即檢查、立即安裝、自動檢查、關閉時安裝、測試版）；診斷檔案；關於與致謝 |
 
 ## 16. 快捷鍵
 
@@ -1540,7 +1540,7 @@ YA-CONTEST 是自由軟體：GNU General Public License v3.0 或更高版本（�
 | 介面 | Avalonia（MIT）；字型 Inter 和 Roboto Mono（SIL Open Font License） |
 | RTTY 思路 | MMTTY（AFC、ATC、瀑布圖），G3YYD 的 2Tone（升餘弦、單音靜音、Repeat Match） |
 | 語音訊息 | 與 WavPTT 相同 |
-| VHF 模組 | ON4KST 聊天和 aircraft scatter 來自 NBMODES-IC8TEM（GPL-3，IC8TEM）；ON4KST 協定格式來自 DO5AMF 的 KST4Contest（GPL-3）；AirScout 的 UDP 格式來自 DL2ALF；地形 Copernicus DEM（DLR、Airbus、歐盟/ESA） |
+| VHF 模組 | ON4KST 聊天和 aircraft scatter 來自 NBMODES-IC8TEM（GPL-3，IC8TEM）；ON4KST 協定格式來自 DO5AMF 的 KST4Contest（GPL-3）；AirScout 的 UDP 格式來自 DL2ALF；從聊天名稱識別波段，構想和範例來自 DL2ALF 與 DL8AAU 的 wtKST（GPL-3）；地形 Copernicus DEM（DLR、Airbus、歐盟/ESA） |
 | 靈感來源 | QARTest（IK3QAR）、N1MM Logger+、CT（K1EA） |
 | 競賽規則 | 來自主辦方的官方規則 |
 
@@ -1566,7 +1566,7 @@ VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的
 需要 on4kst.org 的帳戶（呼號和密碼）。在模組的 **Impostazioni…**（設定…）中填寫；密碼以明文傳輸，所以請使用僅用於聊天的密碼。聊天室依波段自動選擇（50/70 MHz、144/432 MHz、微波…），也可手動選擇。
 
 - 左側是訊息：給你的為橙色，所選電台的為黃色，你自己的為灰色。
-- 右側是使用者清單，含網格座標、IARU 距離（km）、方位角、下一個 aircraft scatter 視窗（✈）和已通聯的波段。在目前波段還需通聯的為**綠色**，已通聯的為**灰色**；不在的為斜體。**Nascondi già collegati**（隱藏已通聯）把他們從清單中移除。
+- 右側是使用者清單，含網格座標、IARU 距離（km）、方位角、下一個 aircraft scatter 視窗（✈）和已通聯的波段。在目前波段還需通聯的為**綠色**，已通聯的為**灰色**；不在的為斜體。**Nascondi già collegati**（隱藏已通聯）把他們從清單中移除。許多人把波段寫在名稱裡（«Ronny 2m-9cm»、«23/13/6/3»、«SWL»）：模組會在「+」之後顯示這些波段，並用**淺藍色**標示只宣告其他波段的人。在清單上方可以選擇排序（呼號、方位角、距離）、最大距離（km）、**Nascondi assenti**（隱藏離開者）和 **Solo questa banda**（僅此波段）；沒有宣告波段的人始終保留在清單中。
 - **Enter** 傳送訊息；開啟 **Diretto alla stazione scelta**（直接傳給所選電台）時，它變成只傳給該電台的 «/cq 呼號 …»。
 
 > ⚠ 注意: 模組從不自行在聊天中發言：每則訊息都由你送出。
@@ -1634,7 +1634,7 @@ VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的
 - 灰色為你已在目前波段通聯過的電台，橙色加 ★ 為新方格；底部是該方向上新方格的列表。按分數（新的在前）或按距離排序。
 - 按一下某行會把呼號和網格座標填入 YA-CONTEST 的輸入欄。
 
-**Multibanda**（多波段）— 每個 QSO 之後顯示與該電台在競賽中更高的波段：已完成或待完成、在哪裡顯示為活躍（目前 ON4KST 聊天、EME/GHz 資料庫、日誌資料夾中以往競賽的日誌）以及分數（km IARU）。按一下某個波段可準備訊息（預設 «QSY 432.200?»，可修改）。**Invia in chat e crea gli sked**（傳送到聊天並建立約定）在 ON4KST 聊天中私訊傳送，併為每個待完成的波段在 Sked 列表中新增一項（第一項在 3 分鐘後，之後每 3 分鐘一項）；**Solo sked**（僅約定）不在聊天中發言。
+**Multibanda**（多波段）— 每個 QSO 之後顯示與該電台在競賽中更高的波段：已完成或待完成、在哪裡顯示為活躍（目前 ON4KST 聊天、EME/GHz 資料庫、日誌資料夾中以往競賽的日誌）以及分數（km IARU）。按一下某個波段可準備訊息（預設 «QSY 432.200?»，可修改）。**Invia in chat e crea gli sked**（傳送到聊天並建立約定）在 ON4KST 聊天中私訊傳送，併為每個待完成的波段在 Sked 列表中新增一項（第一項在 3 分鐘後，之後每 3 分鐘一項）；**Solo sked**（僅約定）不在聊天中發言。電台在聊天名稱中宣告的波段會標示 «dichiarata in chat»（已在聊天中宣告）。
 
 **MS / EME** — 輸入對方的網格座標（或在聊天中選擇一個電台）。
 

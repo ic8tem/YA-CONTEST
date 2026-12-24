@@ -294,7 +294,7 @@ Wpisz znak: wszystko samo zamienia się na wielkie litery. Od 3 znaków pod pola
 2. **DOPPIO su questa banda** (duplikat na tym paśmie, na szaro), albo **Nuovo moltiplicatore: …** (nowy mnożnik), albo **Nuovo · n punti** (nowy · n punktów). Znak jest barwiony jak w N1MM: na **zielono**, jeśli jest wart co najmniej dwóch różnych mnożników (np. strefa CQ i kraj), na **czerwono**, jeśli jest wart jednego, przekreślony, jeśli jest duplikatem;
 3. przy włączonym QRZ.com imię, miasto, lokator, QSL manager i LoTW (rozdział 13).
 
-Pola wymiany zmieniają się w zależności od zawodów i, jeśli przewiduje to regulamin, od znaku (np. W/VE lub DX). W wierszu wprowadzania po znaku jest najpierw to, co nadajesz: **RST tx** (można je zmienić, na przykład w mieszanym QSO CW/SSB) i pogrubione **numer** oraz inne nadawane dane, gdy zawody je przewidują; potem to, co odbierasz (**RST rx**, numer, lokator, mnożnik). Pole RST wypełnia się samo wartością 599 (59 w fonii) i podąża za zmianą emisji: przy przejściu z CW na SSB 599 zmienia się w 59 i odwrotnie (raport wpisany przez ciebie, inny niż 59/599, zostaje). Pola strefy CQ i ITU wypełniane są z cty.dat; jeśli poprawisz strefę, zostaje twoja. Call history wypełnia puste pola znaną już wymianą.
+Pola wymiany zmieniają się w zależności od zawodów i, jeśli przewiduje to regulamin, od znaku (np. W/VE lub DX). W wierszu wprowadzania po znaku jest najpierw to, co nadajesz: **RST tx** (można je zmienić, na przykład w mieszanym QSO CW/SSB) i pogrubione **numer** oraz inne nadawane dane, gdy zawody je przewidują; potem to, co odbierasz (**RST rx**, numer, lokator, mnożnik). Pole RST wypełnia się samo wartością 599 (59 w fonii) i podąża za zmianą emisji: przy przejściu z CW na SSB 599 zmienia się w 59 i odwrotnie (raport wpisany przez ciebie, inny niż 59/599, zostaje). Pola strefy CQ i ITU wypełniane są z cty.dat; jeśli poprawisz strefę, zostaje twoja. Call history wypełnia puste pola znaną już wymianą. Wartość zaproponowana przez program (call history, strefa, IOTA, lokator) jest **szara i pochylona**, dopóki nie potwierdzisz jej w polu spacją, klawiszem Tab lub Enter albo nie wpiszesz jej ponownie: tak odróżniasz to, co usłyszałeś, od tego, czego oczekuje program. Zapis nie jest wstrzymywany; jeśli zmienisz znak, niepotwierdzona wartość zostaje zaktualizowana lub usunięta.
 
 **Przechodzenie między polami.** Spacja lub Tab: następne pole; idąc do przodu pomija się wypełnione już pole RST. Shift+Tab: poprzednie pole.
 
@@ -403,7 +403,7 @@ Okno **Modifica QSO** (Edycja QSO):
 | Progressivo inviato (nadany numer kolejny) | jeśli zmienisz numer, a nie ruszysz nadanej wymiany, wymiana też się zaktualizuje |
 | Scambio inviato (wymiana nadana) | tak, jak wygląda w Cabrillo (np. 599 015) |
 
-Edytowana jest kopia: QSO w logu zmienia się dopiero po OK. Cofanie dotyczy wprowadzeń, edycji i usunięć wykonanych od otwarcia logu.
+Edytowana jest kopia: QSO w logu zmienia się dopiero po OK. Cofanie dotyczy wprowadzeń, edycji i usunięć wykonanych od otwarcia logu. **Non contare (X-QSO)** (Nie licz): pole wyboru w oknie edycji (prawy przycisk na wierszu) albo pozycja menu Modifica zostawia QSO w logu z 0 punktów i bez mnożników; wiersz pokazuje «(non conta)», a w Cabrillo QSO wychodzi jako `X-QSO:`, dzięki czemu korespondent nie zostaje uznany za «nie ma w logu». Z tą stacją można pracować ponownie. Wiersze `X-QSO:` z zaimportowanego Cabrillo też się nie liczą. W plikach EDI, które nie mają X-QSO, łączność wychodzi z 0 punktów.
 
 ### Godziny aktywności i przerwy (Ctrl+O)
 
@@ -419,7 +419,7 @@ Wiele regulaminów ogranicza godziny aktywności pojedynczego operatora: CQ WPX 
 
 **Wynik Classic.** Jeśli w kategorii jest nakładka CLASSIC (CQ WW, CQ WPX), pod wynikiem pojawia się «Classic (prime 24 h di attività)» (Classic (pierwsze 24 h aktywności)) z wynikiem tylko z pierwszych 24 godzin aktywności, liczonych jak wyżej z przerwami co najmniej 60-minutowymi: regulamin mówi, że jeśli log ma ich więcej, liczą się tylko pierwsze 24. Jeśli je przekroczyłeś, wiersz podaje, od której godziny QSO nie liczą się do Classic; zwykły wynik pozostaje wynikiem całego logu. Ten sam wiersz jest w podsumowaniu i w sprawdzeniu regulaminu.
 
-**Zgłoszone przerwy.** «Inizio pausa» (Początek przerwy) i «Fine pausa» (Koniec przerwy) oznaczają przerwę, którą właśnie robisz; «Aggiungi pausa…» (Dodaj przerwę…) wpisuje ją ręcznie (`gg/mm hh:mm - gg/mm hh:mm`, także samo `hh:mm - hh:mm`, z notatką po średniku). Program mówi, czy jest ważna, czy za krótka, albo czy jest w niej QSO. Zawsze liczą się minuty bez QSO w logu: zgłoszenie przerwy służy do jej śledzenia. Początek zawodów wynika z regulaminu i pierwszego QSO; przez «Cambia inizio…» (Zmień początek…) wybierasz go sam.
+**Zgłoszone przerwy.** «Inizio pausa» (Początek przerwy) i «Fine pausa» (Koniec przerwy) oznaczają przerwę, którą właśnie robisz; «Aggiungi pausa…» (Dodaj przerwę…) wpisuje ją ręcznie (`gg/mm hh:mm - gg/mm hh:mm`, także samo `hh:mm - hh:mm`, z notatką po średniku). Program mówi, czy jest ważna, czy za krótka, albo czy jest w niej QSO. Zawsze liczą się minuty bez QSO w logu: zgłoszenie przerwy służy do jej śledzenia. Początek zawodów wynika z regulaminu i pierwszego QSO; przez «Cambia inizio…» (Zmień początek…) wybierasz go sam. **Próbne QSO.** O godzinie rozpoczęcia, jeśli w logu jest niewiele QSO (najwyżej 30) z poprzednich trzech godzin, program pyta, czy je zarchiwizować i zacząć od 001; pełna kopia logu zostaje w folderze logów, w pliku `.prova-….yalog`. Okno nie przejmuje fokusu, więc możesz dalej pisać. Jeśli regulamin nie podaje godziny, pytanie pojawia się dopiero po wybraniu jej przez «Cambia inizio…».
 
 Gdy zostaje 30 i 10 minut aktywności, i gdy się skończą, na dolnym pasku pojawia się ostrzeżenie (wyłącza się je w tym samym oknie).
 
@@ -1137,7 +1137,7 @@ Kilka kopii YA-CONTEST w sieci współdzieli log, z blokadą nadawania (interloc
 5. Ten sam **Porta TCP** (Port TCP; domyślnie 12070) i ta sama **Parola segreta** (Tajne hasło) na wszystkich.
 6. **Trasmettitore** (Nadajnik): 1 (run) lub 2 (mult / TX2).
 
-QSO z każdego stanowiska trafiają do logu pozostałych; edycje i usunięcia również. Już wypełniony log jest przesyłany przy pierwszej synchronizacji. Stan połączenia i odebrane wiadomości czatu pojawiają się na dolnym pasku. Obok logu jest plik `.multiop.json` ze stanem współdzielenia.
+QSO z każdego stanowiska trafiają do logu pozostałych; edycje i usunięcia również. Już wypełniony log jest przesyłany przy pierwszej synchronizacji. Stan połączenia i odebrane wiadomości czatu pojawiają się na dolnym pasku. Obok logu jest plik `.multiop.json` ze stanem współdzielenia. W zawodach z numerem kolejnym numer **rezerwuje się w stacji głównej**, gdy nadajesz wymianę (na fonii, gdy przechodzisz ze znaku do wymiany): to on trafia do logu i dwaj operatorzy nigdy nie nadają tego samego. Jeśli QSO się nie uda, numer zostaje luką w serii. Jeśli stacja główna nie odpowiada, ostrzeżenie informuje, że używany jest licznik tego komputera.
 
 ### Reguły nadawania
 
@@ -1388,10 +1388,10 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | Menu | Pozycje |
 |---|---|
 | File (Plik) | Nowe zawody, Otwórz log, Otwórz folder logów; **Esporta** (Eksportuj: Cabrillo, ADIF, EDI, CSV, etykiety QSL, podsumowanie wyniku); **Importa** (Importuj: log Cabrillo lub ADIF, definicja N1MM, makra N1MM); Wyślij cały log do Club Log; Wyślij cały log do QLog; Przygotuj logi EDI do wysłania; Sprawdzenie regulaminu; Zakończ (Alt+E) |
-| Modifica (Edycja) | Cofnij ostatnią zmianę w logu (Ctrl+Shift+Z); Edytuj zaznaczone lub ostatnie QSO (Ctrl+Shift+S); Usuń zaznaczone QSO (Del); Notatka do bieżącego QSO (Alt+N) |
+| Modifica (Edycja) | Cofnij ostatnią zmianę w logu (Ctrl+Shift+Z); Edytuj zaznaczone lub ostatnie QSO (Ctrl+Shift+S); Usuń zaznaczone QSO (Del); Nie licz / licz ponownie zaznaczone QSO (X-QSO); Notatka do bieżącego QSO (Alt+N) |
 | Visualizza (Widok) | Mnożniki według pasma i emisji (Ctrl+M); Godziny aktywności i przerwy (Ctrl+O); Przebieg rate (Ctrl+R); Wynik (Alt+S); Pokaż/ukryj band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa w zawodach UKF tak/nie; Wiersze logu (wszystkie, ostatnie 5, 10, 15, 20); Układ paneli; Czcionki i rozmiar; **Tema** (Motyw: sześć motywów NBMODES oraz Arancione, Verde i Rosso) |
 | Impostazioni (Ustawienia) | Stacja; Dane i kategoria tych zawodów; Radio, kluczownik i audio; Sieć; Makra i komunikaty głosowe (z przyciskiem do folderu `voce`); **Banche dati** (Bazy danych: pobierz cty.dat i MASTER.SCP, otwórz folder `dati`, lista IOTA: strona pobierania i folder, wczytaj ponownie bazy danych) |
-| Aiuto (Pomoc) | Instrukcja obsługi (Shift+F1), Instrukcja w PDF, Skróty klawiszowe (Alt+H); Zmienione regulaminy, Sprawdź regulaminy teraz; Aktualizacje programu (Sprawdź teraz, Zainstaluj teraz, automatyczne sprawdzanie, instalacja przy zamykaniu, wersje testowe); plik diagnostyczny; Informacje i podziękowania |
+| Aiuto (Pomoc) | Instrukcja obsługi (Shift+F1; wyszukiwanie w tekście Ctrl+F, następne wystąpienie F3), Instrukcja w PDF, Skróty klawiszowe (Alt+H); Zmienione regulaminy, Sprawdź regulaminy teraz; Aktualizacje programu (Sprawdź teraz, Zainstaluj teraz, automatyczne sprawdzanie, instalacja przy zamykaniu, wersje testowe); plik diagnostyczny; Informacje i podziękowania |
 
 ## 16. Skróty klawiszowe
 
@@ -1540,7 +1540,7 @@ YA-CONTEST jest wolnym oprogramowaniem: GNU General Public License v3.0 lub nows
 | Interfejs | Avalonia (MIT); czcionki Inter i Roboto Mono (SIL Open Font License) |
 | Pomysły do RTTY | MMTTY (AFC, ATC, wodospad), 2Tone autorstwa G3YYD (raised cosine, wyciszenie jednego tonu, Repeat Match) |
 | Komunikaty głosowe | jak w WavPTT |
-| Moduł VHF | czat ON4KST i aircraft scatter z NBMODES-IC8TEM (GPL-3, IC8TEM); format protokołu ON4KST z KST4Contest autorstwa DO5AMF (GPL-3); format UDP AirScouta autorstwa DL2ALF; teren Copernicus DEM (DLR, Airbus, UE/ESA) |
+| Moduł VHF | czat ON4KST i aircraft scatter z NBMODES-IC8TEM (GPL-3, IC8TEM); format protokołu ON4KST z KST4Contest autorstwa DO5AMF (GPL-3); format UDP AirScouta autorstwa DL2ALF; pasma z imienia na czacie, pomysł i przykłady z wtKST autorstwa DL2ALF i DL8AAU (GPL-3); teren Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Inspiracja | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Reguły zawodów | z oficjalnych regulaminów organizatorów |
 
@@ -1566,7 +1566,7 @@ Z modułu możesz wysłać wybrany znak do YA-CONTEST (**Metti nel campo** (Wsta
 Potrzebne jest konto na on4kst.org (znak i hasło). Wpisz je w **Impostazioni…** (Ustawienia…) modułu; hasło jest przesyłane otwartym tekstem, więc użyj takiego, które służy tylko do czatu. Pokój wybiera się sam na podstawie pasma (50/70 MHz, 144/432 MHz, mikrofale…) albo ręcznie.
 
 - Po lewej wiadomości: na pomarańczowo te do ciebie, na żółto te od wybranej stacji, na szaro twoje.
-- Po prawej użytkownicy z lokatorem, odległością IARU w km, azymutem, najbliższym oknem aircraft scatter (✈) i pasmami, na których już jest łączność. Na **zielono** ci, z którymi trzeba jeszcze zrobić łączność na bieżącym paśmie, na **szaro** ci, z którymi już jest; kursywą nieobecni. **Nascondi già collegati** (Ukryj już zaliczonych) usuwa ich z listy.
+- Po prawej użytkownicy z lokatorem, odległością IARU w km, azymutem, najbliższym oknem aircraft scatter (✈) i pasmami, na których już jest łączność. Na **zielono** ci, z którymi trzeba jeszcze zrobić łączność na bieżącym paśmie, na **szaro** ci, z którymi już jest; kursywą nieobecni. **Nascondi già collegati** (Ukryj już zaliczonych) usuwa ich z listy. Wielu wpisuje pasma w imieniu («Ronny 2m-9cm», «23/13/6/3», «SWL»): moduł pokazuje je po znaku «+», a na **jasnoniebiesko** tych, którzy podają tylko inne pasma. Nad listą wybierasz kolejność (znak, azymut, odległość), największą odległość w km, **Nascondi assenti** (Ukryj nieobecnych) i **Solo questa banda** (Tylko to pasmo); kto nie podaje pasm, zawsze zostaje na liście.
 - **Enter** wysyła wiadomość; z opcją **Diretto alla stazione scelta** (Bezpośrednio do wybranej stacji) staje się ona «/cq ZNAK …» tylko dla niej.
 
 > ⚠ Ostrzeżenie: Moduł nigdy sam nie pisze na czacie: każda wiadomość wychodzi od ciebie.
@@ -1634,7 +1634,7 @@ Na dole, obok zakładki **Aircraft scatter**, są cztery zakładki pomocy w zawo
 - Na szaro ci, z którymi już pracowałeś na bieżącym paśmie, na pomarańczowo z ★ nowe kwadraty; na dole lista nowych kwadratów w tym kierunku. Kolejność według punktów (najpierw nowe) lub według odległości.
 - Kliknięcie wiersza wpisuje znak i lokator w pole YA-CONTEST.
 
-**Wielopasmowo** — po każdym QSO pojawiają się wyższe pasma zawodów z tą stacją: już zrobione lub do zrobienia, gdzie jest aktywna (czat ON4KST teraz, baza EME/GHz, logi poprzednich zawodów w folderze logów) i punkty (km IARU). Kliknij pasmo, aby przygotować wiadomość (domyślnie «QSY 432.200?», do edycji). **Invia in chat e crea gli sked** (Wyślij na czacie i utwórz skedy) wysyła ją prywatnie na czacie ON4KST i dodaje do listy Sked pozycję dla każdego pasma do zrobienia (pierwsza za 3 minuty, potem co 3); **Solo sked** (Tylko sked) nie pisze na czacie.
+**Wielopasmowo** — po każdym QSO pojawiają się wyższe pasma zawodów z tą stacją: już zrobione lub do zrobienia, gdzie jest aktywna (czat ON4KST teraz, baza EME/GHz, logi poprzednich zawodów w folderze logów) i punkty (km IARU). Kliknij pasmo, aby przygotować wiadomość (domyślnie «QSY 432.200?», do edycji). **Invia in chat e crea gli sked** (Wyślij na czacie i utwórz skedy) wysyła ją prywatnie na czacie ON4KST i dodaje do listy Sked pozycję dla każdego pasma do zrobienia (pierwsza za 3 minuty, potem co 3); **Solo sked** (Tylko sked) nie pisze na czacie. Pasma, które stacja podaje w swoim imieniu na czacie, są oznaczone «dichiarata in chat» (podane na czacie).
 
 **MS / EME** — wpisz lokator korespondenta (lub wybierz stację na czacie).
 

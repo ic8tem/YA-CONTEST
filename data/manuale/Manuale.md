@@ -1391,7 +1391,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Nota per il QSO in corso (Alt+N) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
-| Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |
+| Aiuto | Manuale d'uso (Maiusc+F1; ricerca nel testo Ctrl+F, punto successivo F3), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |
 
 ## 16. Tasti rapidi
 
@@ -1540,7 +1540,7 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | Interfaccia | Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License) |
 | Idee per l'RTTY | MMTTY (AFC, ATC, cascata), 2Tone di G3YYD (raised cosine, mute di un tono, Repeat Match) |
 | Messaggi vocali | come WavPTT |
-| Modulo VHF | chat ON4KST e aircraft scatter da NBMODES-IC8TEM (GPL-3, IC8TEM); formato del protocollo ON4KST da KST4Contest di DO5AMF (GPL-3); formato UDP di AirScout di DL2ALF; terreno Copernicus DEM (DLR, Airbus, UE/ESA) |
+| Modulo VHF | chat ON4KST e aircraft scatter da NBMODES-IC8TEM (GPL-3, IC8TEM); formato del protocollo ON4KST da KST4Contest di DO5AMF (GPL-3); formato UDP di AirScout di DL2ALF; bande dal nome in chat, idea ed esempi da wtKST di DL2ALF e DL8AAU (GPL-3); terreno Copernicus DEM (DLR, Airbus, UE/ESA) |
 | Ispirazione | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Regole dei contest | dai regolamenti ufficiali degli organizzatori |
 
@@ -1566,7 +1566,7 @@ Dal modulo puoi mandare a YA-CONTEST il nominativo scelto (**Metti nel campo**, 
 Serve un account su on4kst.org (nominativo e password). Scrivili in **Impostazioni…** del modulo; la password viaggia in chiaro, quindi usane una solo per la chat. La stanza si sceglie da sola in base alla banda (50/70 MHz, 144/432 MHz, microonde…) oppure a mano.
 
 - A sinistra i messaggi: in arancione quelli per te, in giallo quelli della stazione scelta, in grigio i tuoi.
-- A destra gli utenti con locatore, distanza IARU in km, azimut, prossima finestra di aircraft scatter (✈) e bande già collegate. In **verde** chi è da collegare sulla banda attuale, in **grigio** chi hai già collegato; in corsivo chi è assente. **Nascondi già collegati** li toglie dall'elenco.
+- A destra gli utenti con locatore, distanza IARU in km, azimut, prossima finestra di aircraft scatter (✈) e bande già collegate. In **verde** chi è da collegare sulla banda attuale, in **grigio** chi hai già collegato; in corsivo chi è assente. **Nascondi già collegati** li toglie dall'elenco. Molti scrivono le bande nel nome («Ronny 2m-9cm», «23/13/6/3», «SWL»): il modulo le mostra dopo un «+», e in **azzurro** chi dichiara solo altre bande. Sopra l'elenco scegli l'ordine (nominativo, azimut, distanza), la distanza massima in km, **Nascondi assenti** e **Solo questa banda**; chi non dichiara bande resta sempre in elenco.
 - **Invio** manda il messaggio; con **Diretto alla stazione scelta** diventa un «/cq NOMINATIVO …» per lei sola.
 
 > ATTENZIONE: Il modulo non scrive mai in chat da solo: ogni messaggio parte da te.
@@ -1634,7 +1634,7 @@ In basso, accanto alla linguetta **Aircraft scatter**, ci sono quattro linguette
 - In grigio chi hai già collegato sulla banda attuale, in arancione con ★ i quadrati nuovi; in fondo l'elenco dei quadrati nuovi in quella direzione. Ordine per punti (prima i nuovi) o per distanza.
 - Un clic su una riga mette nominativo e locatore nel campo di YA-CONTEST.
 
-**Multibanda** — dopo ogni QSO compaiono le bande più alte del contest con quella stazione: già fatte o da fare, dove risulta attiva (chat ON4KST adesso, database EME/GHz, log dei contest precedenti nella cartella dei log) e i punti (km IARU). Clic su una banda per preparare il messaggio (di serie «QSY 432.200?», modificabile). **Invia in chat e crea gli sked** lo manda in privato nella chat ON4KST e aggiunge all'elenco Sked una voce per ogni banda da fare (la prima fra 3 minuti, poi ogni 3); **Solo sked** non scrive in chat.
+**Multibanda** — dopo ogni QSO compaiono le bande più alte del contest con quella stazione: già fatte o da fare, dove risulta attiva (chat ON4KST adesso, database EME/GHz, log dei contest precedenti nella cartella dei log) e i punti (km IARU). Clic su una banda per preparare il messaggio (di serie «QSY 432.200?», modificabile). **Invia in chat e crea gli sked** lo manda in privato nella chat ON4KST e aggiunge all'elenco Sked una voce per ogni banda da fare (la prima fra 3 minuti, poi ogni 3); **Solo sked** non scrive in chat. Le bande che la stazione dichiara nel nome in chat sono segnate «dichiarata in chat».
 
 **MS / EME** — scrivi il locatore del corrispondente (o scegli una stazione nella chat).
 

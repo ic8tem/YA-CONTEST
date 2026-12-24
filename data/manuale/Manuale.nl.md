@@ -294,7 +294,7 @@ Typ de roepnaam: alles wordt automatisch in hoofdletters gezet. Vanaf 3 tekens v
 2. **DOPPIO su questa banda** (DUBBEL op deze band, grijs), of **Nuovo moltiplicatore: …** (Nieuwe multiplier: …), of **Nuovo · n punti** (Nieuw · n punten). De roepnaam krijgt een kleur zoals in N1MM: **groen** als hij minstens twee verschillende multipliers waard is (bv. CQ-zone en land), **rood** als hij er één waard is, doorgestreept als hij dubbel is;
 3. met QRZ.com actief: naam, plaats, locator, QSL-manager en LoTW (hoofdstuk 13).
 
-De uitwisselingsvelden veranderen naargelang de contest en, als het reglement dat voorziet, naargelang de roepnaam (bv. W/VE of DX). In de invoerregel staat na de roepnaam eerst wat je verzendt: **RST tx** (aan te passen, bijvoorbeeld in een gemengde CW/SSB-QSO) en vet het **nummer** en de andere verzonden gegevens als de contest die voorschrijft; daarna wat je ontvangt (**RST rx**, nummer, locator, multiplier). Het RST-veld wordt automatisch ingevuld met 599 (59 in telefonie) en volgt de wisseling van mode: van CW naar SSB wordt 599 59 en omgekeerd (een rapport dat je zelf hebt geschreven, anders dan 59/599, blijft staan). De velden voor de CQ- en ITU-zone worden ingevuld uit de cty.dat; als je de zone corrigeert, blijft de jouwe staan. De call history vult de lege velden in met de al bekende uitwisseling.
+De uitwisselingsvelden veranderen naargelang de contest en, als het reglement dat voorziet, naargelang de roepnaam (bv. W/VE of DX). In de invoerregel staat na de roepnaam eerst wat je verzendt: **RST tx** (aan te passen, bijvoorbeeld in een gemengde CW/SSB-QSO) en vet het **nummer** en de andere verzonden gegevens als de contest die voorschrijft; daarna wat je ontvangt (**RST rx**, nummer, locator, multiplier). Het RST-veld wordt automatisch ingevuld met 599 (59 in telefonie) en volgt de wisseling van mode: van CW naar SSB wordt 599 59 en omgekeerd (een rapport dat je zelf hebt geschreven, anders dan 59/599, blijft staan). De velden voor de CQ- en ITU-zone worden ingevuld uit de cty.dat; als je de zone corrigeert, blijft de jouwe staan. De call history vult de lege velden in met de al bekende uitwisseling. Een waarde die het programma voorstelt (call history, zone, IOTA, locator) is **grijs en cursief** totdat je haar met spatie, Tab of Enter in het veld bevestigt of opnieuw typt: zo onderscheid je wat je gehoord hebt van wat het programma verwacht. Het loggen wordt niet tegengehouden; als je de roepnaam wijzigt, wordt een niet-bevestigde waarde bijgewerkt of verwijderd.
 
 **Tussen de velden bewegen.** Spatie of Tab: volgend veld; vooruit wordt het al ingevulde RST-veld overgeslagen. Shift+Tab: vorig veld.
 
@@ -403,7 +403,7 @@ Het venster **Modifica QSO** (QSO bewerken):
 | Progressivo inviato (Verzonden volgnummer) | als je het nummer wijzigt en de verzonden uitwisseling niet aanraakt, wordt ook de uitwisseling bijgewerkt |
 | Scambio inviato (Verzonden uitwisseling) | zoals het in de Cabrillo verschijnt (bv. 599 015) |
 
-Je bewerkt een kopie: de QSO in het log verandert pas met OK. Ongedaan maken geldt voor invoer, wijzigingen en verwijderingen die zijn gedaan sinds het log is geopend.
+Je bewerkt een kopie: de QSO in het log verandert pas met OK. Ongedaan maken geldt voor invoer, wijzigingen en verwijderingen die zijn gedaan sinds het log is geopend. **Non contare (X-QSO)** (Niet tellen): het selectievakje in het bewerkingsvenster (rechtsklik op de rij), of het item in het menu Modifica, houdt de QSO in het log met 0 punten en zonder multipliers; de rij toont «(non conta)» en in de Cabrillo komt hij eruit als `X-QSO:`, zodat het tegenstation niet «niet in het log» wordt. Het station kan opnieuw gewerkt worden. Ook `X-QSO:`-regels van een geïmporteerde Cabrillo tellen niet. In EDI-bestanden, die geen X-QSO's kennen, komt de QSO eruit met 0 punten.
 
 ### Activiteitsuren en pauzes (Ctrl+O)
 
@@ -419,7 +419,7 @@ Veel reglementen beperken de activiteitsuren van de single operator: CQ WPX 36 u
 
 **Classic-score.** Als de categorie de overlay CLASSIC bevat (CQ WW, CQ WPX), verschijnt onder de score «Classic (prime 24 h di attività)» (Classic (eerste 24 uur activiteit)) met de score van alleen de eerste 24 uur activiteit, geteld zoals hierboven met pauzes van minstens 60 minuten: het reglement zegt dat, als het log er meer heeft, alleen de eerste 24 tellen. Als je ze hebt overschreden, zegt de regel vanaf welk tijdstip de QSO's niet tellen voor de Classic; de normale score blijft die van het hele log. Dezelfde regel staat in het overzicht en in de reglementscontrole.
 
-**Opgegeven pauzes.** «Inizio pausa» (Begin pauze) en «Fine pausa» (Einde pauze) markeren de pauze die je nu neemt; «Aggiungi pausa…» (Pauze toevoegen…) voert er een met de hand in (`gg/mm hh:mm - gg/mm hh:mm`, ook alleen `hh:mm - hh:mm`, met een opmerking na de puntkomma). Het programma zegt of ze geldig is, te kort, of dat er een QSO in valt. Altijd tellen de minuten zonder QSO in het log: een pauze opgeven dient om haar te volgen. De start van de contest volgt uit het reglement en de eerste QSO; met «Cambia inizio…» (Start wijzigen…) kies je hem zelf.
+**Opgegeven pauzes.** «Inizio pausa» (Begin pauze) en «Fine pausa» (Einde pauze) markeren de pauze die je nu neemt; «Aggiungi pausa…» (Pauze toevoegen…) voert er een met de hand in (`gg/mm hh:mm - gg/mm hh:mm`, ook alleen `hh:mm - hh:mm`, met een opmerking na de puntkomma). Het programma zegt of ze geldig is, te kort, of dat er een QSO in valt. Altijd tellen de minuten zonder QSO in het log: een pauze opgeven dient om haar te volgen. De start van de contest volgt uit het reglement en de eerste QSO; met «Cambia inizio…» (Start wijzigen…) kies je hem zelf. **Test-QSO's.** Als er op het begintijdstip weinig QSO's in het log staan (hoogstens 30) uit de drie uur ervoor, vraagt het programma of je ze wilt archiveren en weer bij 001 wilt beginnen; een volledige kopie van het log blijft in de logmap, in een bestand `.prova-….yalog`. Het venster neemt de focus niet over, dus je kunt doortypen. Als het reglement geen tijd noemt, verschijnt de vraag pas nadat je die met «Cambia inizio…» hebt gekozen.
 
 Als er nog 30 en 10 minuten activiteit over zijn, en als ze op zijn, verschijnt een melding in de balk onderaan (uit te zetten in hetzelfde venster).
 
@@ -1137,7 +1137,7 @@ Meerdere exemplaren van YA-CONTEST in een netwerk delen het log, met een zend-in
 5. Dezelfde **Porta TCP** (TCP-poort, standaard 12070) en hetzelfde **Parola segreta** (Geheim woord) op alle posities.
 6. **Trasmettitore** (Zender): 1 (run) of 2 (mult / TX2).
 
-De QSO's van elke positie komen in het log van de andere; wijzigingen en verwijderingen ook. Een log dat al gevuld is, begint met de eerste synchronisatie. De status van de verbinding en de ontvangen chatberichten verschijnen in de balk onderaan. Naast het log staat het bestand `.multiop.json` met de status van het delen.
+De QSO's van elke positie komen in het log van de andere; wijzigingen en verwijderingen ook. Een log dat al gevuld is, begint met de eerste synchronisatie. De status van de verbinding en de ontvangen chatberichten verschijnen in de balk onderaan. Naast het log staat het bestand `.multiop.json` met de status van het delen. In contesten met een volgnummer wordt het nummer **bij het hoofdstation gereserveerd** wanneer je de uitwisseling uitzendt (in fonie wanneer je van de roepnaam naar de uitwisseling gaat): dat nummer komt in het log, en twee operators sturen nooit hetzelfde. Als de QSO niet lukt, blijft het nummer een gat in de reeks. Als het hoofdstation niet antwoordt, meldt een waarschuwing dat de teller van die pc wordt gebruikt.
 
 ### Zendregels
 
@@ -1388,10 +1388,10 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 | Menu | Items |
 |---|---|
 | File (Bestand) | Nieuwe contest, Log openen, Logmap openen; **Esporta** (Exporteren: Cabrillo, ADIF, EDI, CSV, QSL-etiketten, scoreoverzicht); **Importa** (Importeren: Cabrillo- of ADIF-log, N1MM-definitie, N1MM-macro's); Hele log naar Club Log versturen; Hele log naar QLog versturen; EDI-logs klaarmaken voor verzending; Reglementcontrole; Afsluiten (Alt+E) |
-| Modifica (Bewerken) | Laatste wijziging aan het log ongedaan maken (Ctrl+Shift+Z); Geselecteerde of laatste QSO bewerken (Ctrl+Shift+S); Geselecteerde QSO verwijderen (Del); Notitie bij de lopende QSO (Alt+N) |
+| Modifica (Bewerken) | Laatste wijziging aan het log ongedaan maken (Ctrl+Shift+Z); Geselecteerde of laatste QSO bewerken (Ctrl+Shift+S); Geselecteerde QSO verwijderen (Del); Geselecteerde QSO niet tellen / weer tellen (X-QSO); Notitie bij de lopende QSO (Alt+N) |
 | Visualizza (Beeld) | Multipliers per band en per mode (Ctrl+M); Activiteitsuren en pauzes (Ctrl+O); Verloop van de rate (Ctrl+R); Score (Alt+S); Band map tonen/verbergen (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart in VHF-contests ja/nee; Logregels (alle, laatste 5, 10, 15, 20); Indeling van de panelen; Lettertypen en grootte; **Tema** (Thema: de zes thema's van NBMODES plus Arancione, Verde en Rosso) |
 | Impostazioni (Instellingen) | Station; Gegevens en categorie van deze contest; Radio, keyer en audio; Netwerk; Macro's en spraakberichten (met de knop voor de map `voce`); **Banche dati** (Databases: cty.dat en MASTER.SCP downloaden, de map `dati` openen, IOTA-lijst: downloadpagina en map, databases opnieuw laden) |
-| Aiuto (Help) | Handleiding (Shift+F1), Handleiding als PDF, Sneltoetsen (Alt+H); Gewijzigde reglementen, Reglementen nu controleren; Programma-updates (Nu controleren, Nu installeren, automatische controle, installatie bij het sluiten, testversies); diagnosebestand; Info en credits |
+| Aiuto (Help) | Handleiding (Shift+F1; zoeken in de tekst Ctrl+F, volgende resultaat F3), Handleiding als PDF, Sneltoetsen (Alt+H); Gewijzigde reglementen, Reglementen nu controleren; Programma-updates (Nu controleren, Nu installeren, automatische controle, installatie bij het sluiten, testversies); diagnosebestand; Info en credits |
 
 ## 16. Sneltoetsen
 
@@ -1540,7 +1540,7 @@ YA-CONTEST is vrije software: GNU General Public License v3.0 of later (bestand 
 | Interface | Avalonia (MIT); lettertypen Inter en Roboto Mono (SIL Open Font License) |
 | Ideeën voor RTTY | MMTTY (AFC, ATC, waterval), 2Tone van G3YYD (raised cosine, mute van één toon, Repeat Match) |
 | Spraakberichten | zoals WavPTT |
-| VHF-module | ON4KST-chat en aircraft scatter uit NBMODES-IC8TEM (GPL-3, IC8TEM); formaat van het ON4KST-protocol uit KST4Contest van DO5AMF (GPL-3); UDP-formaat van AirScout van DL2ALF; terrein Copernicus DEM (DLR, Airbus, EU/ESA) |
+| VHF-module | ON4KST-chat en aircraft scatter uit NBMODES-IC8TEM (GPL-3, IC8TEM); formaat van het ON4KST-protocol uit KST4Contest van DO5AMF (GPL-3); UDP-formaat van AirScout van DL2ALF; banden uit de naam in de chat, idee en voorbeelden uit wtKST van DL2ALF en DL8AAU (GPL-3); terrein Copernicus DEM (DLR, Airbus, EU/ESA) |
 | Inspiratie | QARTest (IK3QAR), N1MM Logger+, CT (K1EA) |
 | Contestregels | uit de officiële reglementen van de organisatoren |
 
@@ -1566,7 +1566,7 @@ Vanuit de module kun je de gekozen roepnaam naar YA-CONTEST sturen (**Metti nel 
 Je hebt een account op on4kst.org nodig (roepnaam en wachtwoord). Vul ze in bij de **Impostazioni…** (Instellingen…) van de module; het wachtwoord gaat onversleuteld over de lijn, gebruik er dus een alleen voor de chat. De kamer wordt vanzelf gekozen op basis van de band (50/70 MHz, 144/432 MHz, microgolven…) of met de hand.
 
 - Links de berichten: in oranje die voor jou, in geel die van het gekozen station, in grijs die van jezelf.
-- Rechts de gebruikers met locator, IARU-afstand in km, azimut, volgend aircraft-scattervenster (✈) en al gewerkte banden. In **groen** wie op de huidige band nog gewerkt moet worden, in **grijs** wie al gewerkt is; cursief wie afwezig is. **Nascondi già collegati** (Al gewerkte verbergen) haalt ze uit de lijst.
+- Rechts de gebruikers met locator, IARU-afstand in km, azimut, volgend aircraft-scattervenster (✈) en al gewerkte banden. In **groen** wie op de huidige band nog gewerkt moet worden, in **grijs** wie al gewerkt is; cursief wie afwezig is. **Nascondi già collegati** (Al gewerkte verbergen) haalt ze uit de lijst. Velen schrijven de banden in hun naam («Ronny 2m-9cm», «23/13/6/3», «SWL»): de module toont ze na een «+», en toont in **lichtblauw** wie alleen andere banden opgeeft. Boven de lijst kies je de volgorde (roepnaam, azimut, afstand), de maximale afstand in km, **Nascondi assenti** (Afwezigen verbergen) en **Solo questa banda** (Alleen deze band); wie geen banden opgeeft, blijft altijd in de lijst.
 - **Enter** verstuurt het bericht; met **Diretto alla stazione scelta** (Rechtstreeks aan het gekozen station) wordt het een «/cq ROEPNAAM …» alleen voor dat station.
 
 > ⚠ Let op: De module schrijft nooit uit zichzelf in de chat: elk bericht komt van jou.
@@ -1634,7 +1634,7 @@ Onderaan, naast het tabblad **Aircraft scatter**, staan vier tabbladen met hulp 
 - In grijs wie je al gewerkt hebt op de huidige band, in oranje met ★ de nieuwe vakken; onderaan de lijst van nieuwe vakken in die richting. Volgorde op punten (eerst de nieuwe) of op afstand.
 - Een klik op een rij zet roepnaam en locator in het veld van YA-CONTEST.
 
-**Multiband** — na elke QSO verschijnen de hogere banden van de contest met dat station: al gedaan of nog te doen, waar het actief blijkt (ON4KST-chat nu, EME/GHz-database, logs van eerdere contests in de logmap) en de punten (IARU-km). Klik op een band om het bericht voor te bereiden (standaard «QSY 432.200?», aanpasbaar). **Invia in chat e crea gli sked** (In chat versturen en skeds maken) stuurt het privé in de ON4KST-chat en voegt aan de Sked-lijst een item toe voor elke nog te doen band (de eerste over 3 minuten, daarna elke 3); **Solo sked** (Alleen sked) schrijft niet in de chat.
+**Multiband** — na elke QSO verschijnen de hogere banden van de contest met dat station: al gedaan of nog te doen, waar het actief blijkt (ON4KST-chat nu, EME/GHz-database, logs van eerdere contests in de logmap) en de punten (IARU-km). Klik op een band om het bericht voor te bereiden (standaard «QSY 432.200?», aanpasbaar). **Invia in chat e crea gli sked** (In chat versturen en skeds maken) stuurt het privé in de ON4KST-chat en voegt aan de Sked-lijst een item toe voor elke nog te doen band (de eerste over 3 minuten, daarna elke 3); **Solo sked** (Alleen sked) schrijft niet in de chat. De banden die het station in zijn chatnaam opgeeft, zijn gemarkeerd met «dichiarata in chat» (opgegeven in de chat).
 
 **MS / EME** — schrijf de locator van het tegenstation (of kies een station in de chat).
 

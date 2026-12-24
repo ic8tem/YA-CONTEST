@@ -578,7 +578,7 @@ Odvysílaný text se zobrazí červeně v panelu **Testo ricevuto** (Přijatý t
 
 ### Volný text RTTY
 
-Pod přijatým textem, jen v RTTY, je pole o 2–3 řádcích pro psaní volného textu, jako vysílací okno MMTTY:
+Pod přijatým textem, jen v RTTY, je pole o 2–3 řádcích pro psaní volného textu, jako vysílací okno MMTTY (na malých obrazovkách jen jeden):
 
 | Klávesa | Co dělá |
 |---|---|

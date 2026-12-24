@@ -578,7 +578,7 @@ Oddano besedilo se prikaže z rdečo v podoknu **Testo ricevuto** (Sprejeto bese
 
 ### Prosto besedilo RTTY
 
-Pod sprejetim besedilom je, samo v RTTY, polje z 2–3 vrsticami za pisanje prostega besedila, kot oddajno okno programa MMTTY:
+Pod sprejetim besedilom je, samo v RTTY, polje z 2–3 vrsticami za pisanje prostega besedila, kot oddajno okno programa MMTTY (na majhnih zaslonih samo ena):
 
 | Tipka | Kaj naredi |
 |---|---|

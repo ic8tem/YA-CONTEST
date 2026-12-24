@@ -578,7 +578,7 @@ El texto transmitido aparece en rojo en el panel **Testo ricevuto** (Texto recib
 
 ### Texto libre RTTY
 
-Debajo del texto recibido, solo en RTTY, hay un cuadro de 2–3 líneas para escribir texto libre, como la ventana de transmisión de MMTTY:
+Debajo del texto recibido, solo en RTTY, hay un cuadro de 2–3 líneas para escribir texto libre, como la ventana de transmisión de MMTTY (una sola en pantallas pequeñas):
 
 | Tecla | Qué hace |
 |---|---|

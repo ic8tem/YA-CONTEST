@@ -578,7 +578,7 @@ Die uitgesaaide teks verskyn in rooi in die paneel **Testo ricevuto** (Ontvangde
 
 ### Vrye RTTY-teks
 
-Onder die ontvangde teks is daar, net in RTTY, 'n paneel van 2–3 reëls om vrye teks te tik, soos die uitsaaivenster van MMTTY:
+Onder die ontvangde teks is daar, net in RTTY, 'n paneel van 2–3 reëls om vrye teks te tik, soos die uitsaaivenster van MMTTY (net een op klein skerms):
 
 | Sleutel | Wat dit doen |
 |---|---|

@@ -578,7 +578,7 @@ Den sända texten visas i rött i panelen **Testo ricevuto** (Mottagen text), p�
 
 ### Fri RTTY-text
 
-Under den mottagna texten finns, bara i RTTY, en panel på 2–3 rader för att skriva fri text, som sändfönstret i MMTTY:
+Under den mottagna texten finns, bara i RTTY, en panel på 2–3 rader för att skriva fri text, som sändfönstret i MMTTY (bara en på små skärmar):
 
 | Tangent | Vad den gör |
 |---|---|

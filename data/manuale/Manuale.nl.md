@@ -578,7 +578,7 @@ De verzonden tekst verschijnt in rood in het paneel **Testo ricevuto** (Ontvange
 
 ### Vrije RTTY-tekst
 
-Onder de ontvangen tekst staat, alleen in RTTY, een paneel van 2–3 regels om vrije tekst te typen, zoals het zendvenster van MMTTY:
+Onder de ontvangen tekst staat, alleen in RTTY, een paneel van 2–3 regels om vrije tekst te typen, zoals het zendvenster van MMTTY (slechts één op kleine schermen):
 
 | Toets | Wat het doet |
 |---|---|

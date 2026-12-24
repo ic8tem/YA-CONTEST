@@ -578,7 +578,7 @@ Sendur texti birtist í rauðu í spjaldinu **Testo ricevuto** (Móttekinn texti
 
 ### Frjáls RTTY-texti
 
-Undir móttekna textanum er, aðeins í RTTY, 2–3 lína spjald til að skrifa frjálsan texta, eins og sendigluggi MMTTY:
+Undir móttekna textanum er, aðeins í RTTY, 2–3 lína spjald til að skrifa frjálsan texta, eins og sendigluggi MMTTY (aðeins ein á litlum skjám):
 
 | Hnappur | Hvað hann gerir |
 |---|---|

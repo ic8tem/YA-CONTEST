@@ -578,7 +578,7 @@ Den sendte tekst vises med rødt i panelet **Testo ricevuto** (Modtaget tekst), 
 
 ### Fri RTTY-tekst
 
-Under den modtagne tekst findes, kun i RTTY, et panel på 2–3 linjer til at skrive fri tekst, som sendevinduet i MMTTY:
+Under den modtagne tekst findes, kun i RTTY, et panel på 2–3 linjer til at skrive fri tekst, som sendevinduet i MMTTY (kun én på små skærme):
 
 | Tast | Hvad den gør |
 |---|---|

@@ -578,7 +578,7 @@ Nadany tekst pojawia się na czerwono w panelu **Testo ricevuto** (Tekst odebran
 
 ### Wolny tekst RTTY
 
-Pod tekstem odebranym, tylko w RTTY, jest pole na 2–3 wiersze do wpisywania wolnego tekstu, jak okno nadawania w MMTTY:
+Pod tekstem odebranym, tylko w RTTY, jest pole na 2–3 wiersze do wpisywania wolnego tekstu, jak okno nadawania w MMTTY (na małych ekranach tylko jeden):
 
 | Klawisz | Działanie |
 |---|---|

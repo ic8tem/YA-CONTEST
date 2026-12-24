@@ -578,7 +578,7 @@ The transmitted text appears in red in the **Testo ricevuto** (Received text) pa
 
 ### RTTY free text
 
-Below the received text, in RTTY only, there is a 2–3 line box for typing free text, like the MMTTY transmit window:
+Below the received text, in RTTY only, there is a 2–3 line box (just one on small screens) for typing free text, like the MMTTY transmit window:
 
 | Key | What it does |
 |---|---|

@@ -578,7 +578,7 @@ Siunčiamas tekstas raudonai rodomas skydelyje **Testo ricevuto** (Priimtas teks
 
 ### RTTY laisvas tekstas
 
-Po priimtu tekstu, tik RTTY režime, yra 2–3 eilučių skydelis laisvam tekstui rašyti, kaip MMTTY siuntimo langas:
+Po priimtu tekstu, tik RTTY režime, yra 2–3 eilučių skydelis laisvam tekstui rašyti, kaip MMTTY siuntimo langas (mažuose ekranuose tik viena):
 
 | Klavišas | Ką daro |
 |---|---|

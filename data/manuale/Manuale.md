@@ -578,7 +578,7 @@ Il testo trasmesso compare in rosso nel riquadro **Testo ricevuto**, su una riga
 
 ### Testo libero RTTY
 
-Sotto il testo ricevuto, solo in RTTY, c'è un riquadro di 2–3 righe per scrivere testo libero, come la finestra di trasmissione di MMTTY:
+Sotto il testo ricevuto, solo in RTTY, c'è un riquadro di 2–3 righe (una sola sugli schermi piccoli) per scrivere testo libero, come la finestra di trasmissione di MMTTY:
 
 | Tasto | Cosa fa |
 |---|---|

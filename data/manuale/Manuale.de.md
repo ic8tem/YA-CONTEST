@@ -578,7 +578,7 @@ Der gesendete Text erscheint rot im Bereich **Testo ricevuto** (Empfangener Text
 
 ### RTTY-Freitext
 
-Unter dem empfangenen Text gibt es, nur in RTTY, ein Feld mit 2–3 Zeilen zur Eingabe von freiem Text, wie das Sendefenster von MMTTY:
+Unter dem empfangenen Text gibt es, nur in RTTY, ein Feld mit 2–3 Zeilen zur Eingabe von freiem Text, wie das Sendefenster von MMTTY (auf kleinen Bildschirmen nur eine):
 
 | Taste | Funktion |
 |---|---|

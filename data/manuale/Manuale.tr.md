@@ -578,7 +578,7 @@ Gönderilen metin **Testo ricevuto** (Alınan metin) panelinde, yeni bir satırd
 
 ### RTTY serbest metin
 
-Alınan metnin altında, yalnızca RTTY'de, MMTTY'nin gönderim penceresi gibi serbest metin yazmak için 2–3 satırlık bir panel vardır:
+Alınan metnin altında, yalnızca RTTY'de, MMTTY'nin gönderim penceresi gibi serbest metin yazmak için 2–3 satırlık bir panel vardır (küçük ekranlarda yalnızca bir):
 
 | Tuş | Ne yapar |
 |---|---|

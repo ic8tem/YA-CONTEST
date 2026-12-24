@@ -578,7 +578,7 @@ Le texte émis apparaît en rouge dans le panneau **Testo ricevuto** (Texte reç
 
 ### Texte libre RTTY
 
-Sous le texte reçu, en RTTY uniquement, se trouve une zone de 2–3 lignes pour taper du texte libre, comme la fenêtre d'émission de MMTTY :
+Sous le texte reçu, en RTTY uniquement, se trouve une zone de 2–3 lignes pour taper du texte libre, comme la fenêtre d'émission de MMTTY (une seule sur les petits écrans) :
 
 | Touche | Fonction |
 |---|---|

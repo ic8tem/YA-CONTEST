@@ -578,7 +578,7 @@ Raidītais teksts sarkanā krāsā parādās panelī **Testo ricevuto** (Uztvert
 
 ### RTTY brīvais teksts
 
-Zem uztvertā teksta, tikai RTTY režīmā, ir 2–3 rindu panelis brīva teksta rakstīšanai, kā MMTTY raidīšanas logs:
+Zem uztvertā teksta, tikai RTTY režīmā, ir 2–3 rindu panelis brīva teksta rakstīšanai, kā MMTTY raidīšanas logs (mazos ekrānos tikai viena):
 
 | Taustiņš | Ko dara |
 |---|---|

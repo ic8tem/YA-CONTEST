@@ -578,7 +578,7 @@ Lumalabas ang naipadalang teksto nang pula sa panel na **Testo ricevuto** (Natan
 
 ### Malayang teksto sa RTTY
 
-Sa ilalim ng natanggap na teksto, sa RTTY lamang, may kahong 2–3 linya para magsulat ng malayang teksto, tulad ng transmit window ng MMTTY:
+Sa ilalim ng natanggap na teksto, sa RTTY lamang, may kahong 2–3 linya para magsulat ng malayang teksto, tulad ng transmit window ng MMTTY (isa lang sa maliliit na screen):
 
 | Key | Ginagawa |
 |---|---|

@@ -578,7 +578,7 @@ Textul emis apare cu roșu în panoul **Testo ricevuto** (Text recepționat), pe
 
 ### Text liber RTTY
 
-Sub textul recepționat, doar în RTTY, există un panou de 2–3 rânduri pentru scrierea textului liber, ca fereastra de emisie din MMTTY:
+Sub textul recepționat, doar în RTTY, există un panou de 2–3 rânduri pentru scrierea textului liber, ca fereastra de emisie din MMTTY (unul singur pe ecranele mici):
 
 | Tastă | Ce face |
 |---|---|

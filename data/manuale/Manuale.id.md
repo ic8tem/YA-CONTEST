@@ -578,7 +578,7 @@ Teks yang dipancarkan muncul berwarna merah di panel **Testo ricevuto** (Teks di
 
 ### Teks bebas RTTY
 
-Di bawah teks diterima, hanya di RTTY, ada kotak 2–3 baris untuk menulis teks bebas, seperti jendela pemancaran MMTTY:
+Di bawah teks diterima, hanya di RTTY, ada kotak 2–3 baris untuk menulis teks bebas, seperti jendela pemancaran MMTTY (hanya satu di layar kecil):
 
 | Tombol | Fungsi |
 |---|---|

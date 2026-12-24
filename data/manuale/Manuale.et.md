@@ -578,7 +578,7 @@ Saadetud tekst ilmub punasena paneelil **Testo ricevuto** (Vastuvõetud tekst), 
 
 ### RTTY vaba tekst
 
-Vastuvõetud teksti all on ainult RTTY-s 2–3-realine paneel vaba teksti kirjutamiseks, nagu MMTTY saateaken:
+Vastuvõetud teksti all on ainult RTTY-s 2–3-realine paneel vaba teksti kirjutamiseks, nagu MMTTY saateaken (väikestel ekraanidel ainult üks):
 
 | Klahv | Mida teeb |
 |---|---|

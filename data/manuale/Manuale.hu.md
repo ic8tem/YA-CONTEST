@@ -578,7 +578,7 @@ A kiadott szöveg pirossal jelenik meg a **Testo ricevuto** (Vett szöveg) panel
 
 ### Szabad RTTY-szöveg
 
-A vett szöveg alatt, csak RTTY-ben, van egy 2–3 soros mező szabad szöveg írásához, mint az MMTTY adóablaka:
+A vett szöveg alatt, csak RTTY-ben, van egy 2–3 soros mező szabad szöveg írásához, mint az MMTTY adóablaka (kis képernyőn csak egy):
 
 | Billentyű | Mit csinál |
 |---|---|

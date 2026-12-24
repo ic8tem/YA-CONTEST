@@ -1006,6 +1006,12 @@ public sealed partial class MainWindow : Window
         _meInfo.Text = _session == null ? "" : $"{_session.Me.Call} {_session.Me.Locator}".Trim().ToUpperInvariant();
         var sk = CurrentBand + "|" + _mode + "|" + (_session?.Log.Count ?? 0);
         if (sk != _sentInfoKey) { _sentInfoKey = sk; UpdateSentInfo(); }
+        if (Stack.Count > 0)
+        {
+            // chi aspettava sentiva questa frequenza, in RTTY: altrove la coda non vale più
+            if (_mode != Mode.RTTY) { Stack.Clear(); _digital.ShowStack(); }
+            else if (Stack.Moved(_freqKHz)) { _digital.ShowStack(); Toast("Frequenza cambiata: tolti i nominativi in attesa"); }
+        }
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
@@ -1561,7 +1567,55 @@ public sealed partial class MainWindow : Window
         QtcReminder(q);
         if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
         Wipe();
+        // RTTY in RUN: tocca al prossimo dei nominativi in attesa
+        Stack.Remove(q.Call);
+        if (_run && _mode == Mode.RTTY && Stack.Next(IsDupeNow) is { } next) PutText(next);
+        _digital.ShowStack();
     }
+
+    // ------------------------------------------------------------------ nominativi in attesa (call stacking, RTTY)
+    /// <summary>Stazioni che hanno risposto mentre se ne lavorava un'altra: Ctrl+clic nel testo ricevuto le mette in attesa.</summary>
+    public YaContest.Core.Contest.CallStack Stack { get; } = new();
+
+    /// <summary>Valutazione di un nominativo adesso, su questa banda e in questo modo (null se non si può).</summary>
+    Evaluation? EvaluateNow(string call)
+    {
+        try { return _session?.Engine.Evaluate(new Qso { TimeUtc = DateTime.UtcNow, FreqKHz = _freqKHz, Band = CurrentBand, Mode = _mode, Call = call }, _session.Log); }
+        catch { return null; }
+    }
+
+    bool IsDupeNow(string call) => EvaluateNow(call)?.IsDupe == true;
+
+    /// <summary>Colore del nominativo come nella band map: verde due moltiplicatori, rosso uno, blu da collegare, grigio già collegato.</summary>
+    public string CallColor(string call) => EvaluateNow(call) is not { } ev ? "YaText"
+        : ev.IsDupe ? "YaDupe" : MultCount(ev) switch { >= 2 => "YaMult2", 1 => "YaMult1", _ => "YaNew" };
+
+    public void StackCall(string call)
+    {
+        call = call.Trim().ToUpperInvariant();
+        if (string.Equals((_call.Text ?? "").Trim(), call, StringComparison.OrdinalIgnoreCase)) { Toast($"{call} è già nel campo"); return; }
+        if (IsDupeNow(call)) { Toast($"{call}: già collegato, non va in attesa"); return; }
+        if (Stack.Add(call, _freqKHz)) _digital.ShowStack();
+        else Toast(Stack.Calls.Contains(call) ? $"{call} è già in attesa" : $"«{call}» non è un nominativo");
+    }
+
+    /// <summary>
+    /// Fine del QSO in RUN: «TU» e registrazione. In RTTY, se qualcuno aspetta, un messaggio solo chiude il QSO e chiama il
+    /// prossimo col suo scambio («DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ»), senza rifare il CQ.
+    /// </summary>
+    void FinishRunQso() => WithSerial(() =>
+    {
+        if (!_run || _mode != Mode.RTTY || !Stack.Calls.Any(c => !IsDupeNow(c) && !string.Equals(c, (_call.Text ?? "").Trim(), StringComparison.OrdinalIgnoreCase)))
+        { SendFKey(3); LogIt(); return; }
+        var done = (_call.Text ?? "").Trim().ToUpperInvariant();
+        LogNow();
+        if (!HasCall) return;
+        StopCqLoop();
+        var exch = Macro(2);
+        if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
+        SendMacro($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}");
+        FocusNext(_call);
+    });
 
     /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>
     string _pendingNote = "";
@@ -1734,7 +1788,7 @@ public sealed partial class MainWindow : Window
             case Key.Insert:
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
                 e.Handled = true; break;
-            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false, () => { if (ExchangeValidOrWarn(false)) { WithSerial(() => { SendFKey(3); LogIt(); }); } })) { WithSerial(() => { SendFKey(3); LogIt(); }); } e.Handled = true; break;
+            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false, () => { if (ExchangeValidOrWarn(false)) FinishRunQso(); })) FinishRunQso(); e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
@@ -1859,7 +1913,7 @@ public sealed partial class MainWindow : Window
                 FocusNext(_call); return;
             }
             if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
-            WithSerial(() => { SendFKey(3); LogIt(); });
+            FinishRunQso();
         }
         else
         {

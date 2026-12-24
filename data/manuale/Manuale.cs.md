@@ -647,12 +647,15 @@ Nápad z 2Tone (G3YYD). V závodě se značky a soutěžní kódy opakují («IC
 | Myš na textu | Účinek |
 |---|---|
 | klepnutí na slovo | do pole značky |
+| Ctrl + klik na značku | čeká: udělá se po probíhajícím QSO (viz níže) |
 | Shift + klepnutí | celý soutěžní kód řádku (viz níže); není-li v řádku kód, slovo do pole soutěžního kódu |
 | klepnutí na číslo, na 6znakový lokátor nebo na slovo složené jen z písmen Q…P; s už zapsanou značkou i na zkratku bez číslic (KR, MA) | celý soutěžní kód řádku, jako Shift + klepnutí |
 | tažení | vybírá; klepnutí použije výběr |
 | pravé tlačítko na slově | písmena ↔ číslice (např. «TOO» → «599», «QPQ» → «101»); znovu — návrat k přijaté podobě |
 
 Slova převedená pravým tlačítkem se zobrazují oranžově.
+
+**Čekající značky.** Když děláte jednu stanici, **Ctrl + klik** na jinou značku ji zařadí mezi čekající, do řádku nad volným textem, v barvách bandmapy. V RUN po zapsání QSO přejde další sama do pole; s Enter (ESM) se místo F3 vyšle jediná zpráva: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klik na čekající značku: hned do pole; pravé tlačítko: odebrat. Už udělané stanice se nezařadí; při změně módu nebo kmitočtu o více než 1 kHz se řádek vyprázdní.
 
 **Kód z celého řádku.** Klepnutí na kód vyplní všechna pole najednou a opakované hodnoty vezme jen jednou: «599 123 123» → 599 a 123; «599 KR KR» → 599 a KR; «599 05 MA 05 MA» → 599, 05 a MA. Značky, TU, DE, BK a ostatní provozní slova se přeskočí. Pokud se opakování neshodují («599 123 128»), do pole jde nejpravděpodobnější hodnota (ta ze seznamu, pak nejčastěji opakovaná, pak nejbližší k číslu už přijatému od stejné stanice) a pod poli se objeví **«scambio incerto: Nr 123/128 — controlla»** (nejistý kód: Nr 123/128 — zkontrolujte), dokud pole nezměníte. Platí ve všech RTTY závodech a v ostatních digitálních druzích provozu.
 
@@ -1116,7 +1119,7 @@ Panel **Bandmap e cluster** (Mapa pásma a cluster) ukazuje spoty z aktuálního
 - **Ctrl+A**: zobrazí nebo skryje mapu pásma (ve velkém rozložení se sloupec zavře a deník se rozšíří);
 - v **Impostazioni › Rete…** (Nastavení › Síť…), oddíl **Band map**: **pořadí** (kmitočty vzestupně nebo sestupně shora dolů) a **volná místa**: je-li políčko zaškrtnuté, části pásma vzdálené od každého spotu nejméně 500 Hz (CW, RTTY, digitální) nebo 3,5 kHz (SSB, AM, FM) se obarví zvolenou barvou (výchozí průhledná zelená, #3338B000); obě hodnoty se mění tamtéž. Počítají se jen z přijatých spotů: místo bez spotů nemusí být na pásmu skutečně volné;
 
-- barvy jako v N1MM: zeleně ti, kdo mají cenu aspoň dvou různých násobičů, červeně ti, kdo mají cenu jednoho, světle modře nové, šedě a přeškrtnutě duplicitní; bledě šedě (nepřeškrtnuté) stanice, se kterými vám podmínky nedovolí navázat spojení (ARRL DX z Itálie: kdo není W/VE). Zůstávají viditelné, počítají se jako obsazené kmitočty ve volných mezerách pro CQ a Ctrl+Nahoru/Dolů je přeskočí; stav se přepočítá podle deníku při každé změně, podle pásma a druhu provozu;
+- barvy jako v N1MM: zeleně ti, kdo mají cenu aspoň dvou různých násobičů, červeně ti, kdo mají cenu jednoho, světle modře nové, šedě a přeškrtnutě duplicitní; bledě šedě (nepřeškrtnuté) stanice, se kterými vám podmínky nedovolí navázat spojení (ARRL DX z Itálie: kdo není W/VE). Zůstávají viditelné, počítají se jako obsazené kmitočty ve volných mezerách pro CQ a Ctrl+Nahoru/Dolů je přeskočí; stav se přepočítá podle deníku při každé změně, podle pásma a druhu provozu; Násobiče jsou zvýrazněné: značka na plném zeleném nebo červeném pozadí.
 - **komentář spotu se počítá**: program v něm čte hodnoty výměny, které otevřený závod potřebuje, a podle nich určí, zda je spot násobič. Rozpozná reference IOTA («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokátory («JN61FW»; se dvěma lokátory ve tvaru «IO91<ES>JN70» platí druhý, lokátor spotované stanice), zóny CQ («Z14», «zone 14», «CQZ 14») a ITU («ITU 28»), kódy seznamů závodu (provincie, státy USA, provincie VE, sekce…), pokud je v komentáři jen jeden nebo je tam klíčové slovo («PROV NA», «STATE IN», «DOK P03»). Běžná slova podobná kódům (IN, OR, ME, NA, TO…) platí jen po klíčovém slově. Co spot řekl, zůstává pro stanici známé, i když později přijde spot bez komentáře (např. z RBN); pokud komentář nic neříká, platí deník, call history, země (IOTA) a známé lokátory;
 - v závodech IOTA je vedle značky přečtená reference; pokud je násobič už navázán v druhu provozu spotu, ale na stejném pásmu chybí v druhém druhu provozu, zobrazí se **→SSB** (nebo **→CW**) a při příchodu spotu krátká zpráva dole («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Platí pro všechny závody, jejichž násobiče se počítají podle druhu provozu;
 - spoty z pásem mimo závod se nepřijímají; spoty druhů provozu mimo závod se nezobrazují (druh provozu je ten uvedený ve spotu, jinak se odvodí z kmitočtu);

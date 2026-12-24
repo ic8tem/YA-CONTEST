@@ -456,7 +456,7 @@ public sealed class DigitalPanel : UserControl
             Grid.SetRow(Scope, 1); Grid.SetColumn(Scope, 0); Grid.SetRowSpan(Scope, under ? 2 : 1);
             Grid.SetRow(sideSet, tall ? 2 : 1); Grid.SetColumn(sideSet, tall ? 0 : 1);
         }
-        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
+        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Ctrl+clic = in attesa (RTTY), Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap; foot.TextTrimming = TextTrimming.CharacterEllipsis; ToolTip.SetTip(foot, foot.Text);
         DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
         // cascata orizzontale del CW (da CWKey): sopra il testo, solo in CW
@@ -499,8 +499,32 @@ public sealed class DigitalPanel : UserControl
         };
         ToolTip.SetTip(_free, "Testo libero RTTY: Invio trasmette (a capo prima e dopo come le macro), Maiusc+Invio va a capo, Esc svuota. Ctrl+K porta qui.");
         DockPanel.SetDock(_free, Dock.Bottom); dp.Children.Add(_free);
+        // nominativi in attesa: una riga sopra il testo libero, solo quando ce ne sono
+        DockPanel.SetDock(_stackBar, Dock.Bottom); dp.Children.Add(_stackBar);
         dp.Children.Add(_scroll);
         Content = Ui.Panel("Testo ricevuto", dp, right, manualChapter: 8);
+    }
+
+    readonly WrapPanel _stackBar = new() { Margin = new Thickness(8, 2), IsVisible = false };
+
+    /// <summary>Ridisegna i nominativi in attesa (clic = nel campo adesso, tasto destro = via).</summary>
+    public void ShowStack()
+    {
+        _stackBar.Children.Clear();
+        _stackBar.IsVisible = _w.Stack.Count > 0;
+        if (_w.Stack.Count == 0) return;
+        var head = Ui.Text("In attesa:", 12, false, "YaMuted"); head.Margin = new Thickness(0, 0, 6, 0); head.VerticalAlignment = VerticalAlignment.Center;
+        _stackBar.Children.Add(head);
+        foreach (var call in _w.Stack.Calls)
+        {
+            var b = new Button { Content = Ui.Text(call, 13, true, _w.CallColor(call), true), Padding = new Thickness(6, 1), Margin = new Thickness(0, 1, 4, 1), Focusable = false };
+            b.Res(Button.BackgroundProperty, "YaBg"); b.Res(Button.BorderBrushProperty, "YaBorder"); b.BorderThickness = new Thickness(1);
+            ToolTip.SetTip(b, "Clic: nel campo adesso · tasto destro: via dall'attesa");
+            b.Click += (_, _) => { _w.Stack.Remove(call); _w.PutText(call); ShowStack(); };
+            b.PointerReleased += (_, e) => { if (e.InitialPressMouseButton == MouseButton.Right) { _w.Stack.Remove(call); ShowStack(); e.Handled = true; } };
+            _stackBar.Children.Add(b);
+        }
+        FollowEnd();
     }
 
     /// <summary>Porta in vista l'ultima riga, a impaginazione finita.</summary>
@@ -816,6 +840,8 @@ public sealed class DigitalPanel : UserControl
         else return;
         word = new string(word.Where(c => char.IsLetterOrDigit(c) || c == '/').ToArray());
         if (word.Length == 0) return;
+        // RTTY, Ctrl+clic: in attesa, si lavora dopo il QSO in corso
+        if (_rtty && e.KeyModifiers.HasFlag(KeyModifiers.Control)) { _w.StackCall(word); e.Handled = true; return; }
         // allo scambio: Maiuscolo, numeri, locatori, e le parole fatte solo delle lettere Q…P (un numero arrivato
         // in lettere: senza cifre non è un nominativo); nel campo numerico vengono convertite (TOO → 599, QPQ → 101)
         bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit)

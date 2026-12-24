@@ -1258,6 +1258,7 @@ public sealed class HelpDialog : Window
         ("", "TESTO RICEVUTO (RTTY, CW, PSK)"),
         ("Clic su una parola", "nominativo"),
         ("Maiusc+clic o un numero", "campo dello scambio"),
+        ("Ctrl+clic su un nominativo", "in attesa: si lavora dopo il QSO in corso (RTTY)"),
         ("Trascina", "seleziona"),
         ("", "ALTRO"),
         ("Lettere, cifre, Invio", "dopo un clic su log, schede o mappa tornano nel campo nominativo"),

@@ -66,7 +66,7 @@ public sealed class PanadapterView : Control
         if (status == "beacon") return PanColors.Beacon;
         if (status == "non collegabile") return Br("YaMuted", Brushes.Gray);   // vietato dal regolamento: visibile ma spento
         if (kst) return KstBrush;
-        return status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red) : Br("YaNew", Brushes.White);
+        return status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red) : Br("YaNew", Brushes.DeepSkyBlue);
     }
 
     /// <summary>Centro della vista (Hz IF): la frequenza della radio, tenuta dentro la banda ricevuta.</summary>

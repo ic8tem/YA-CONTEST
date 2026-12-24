@@ -152,6 +152,13 @@ public sealed class BandMapView : Control
                 ctx.DrawGeometry(s.IsBeacon ? Beacon : Skimmer, null, g);
                 x += 2 * d + 4;
             }
+            // moltiplicatori in evidenza: fondo pieno del loro colore, nominativo in chiaro o scuro secondo il fondo
+            bool mult = !s.IsBeacon && status is "molt." or "molt.2";
+            if (mult)
+            {
+                ctx.DrawRectangle(color, null, new Rect(x - 3, ly, call.Width + 6, LineH - 1), 3, 3);
+                call.SetForegroundBrush(OnFill(color));
+            }
             ctx.DrawText(call, new Point(x, ly));
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
             var st = status.Length > 0 ? status : "";
@@ -161,7 +168,7 @@ public sealed class BandMapView : Control
             if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";
             if (st.Length > 0)
             {
-                var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, muted);
+                var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, mult ? color : muted);
                 ctx.DrawText(sft, new Point(Math.Max(x + call.Width + 8, w - sft.Width - 4), ly + 2));
             }
             _hits.Add((new Rect(RulerW + 2, ly, w - RulerW - 2, LineH), s));
@@ -172,6 +179,9 @@ public sealed class BandMapView : Control
             ctx.DrawText(ft, new Point(RulerW + 8, 8));
         }
     }
+
+    /// <summary>Testo leggibile sul colore pieno: bianco sui colori scuri, nero su quelli chiari.</summary>
+    static IBrush OnFill(IBrush fill) => fill is ISolidColorBrush b && 0.299 * b.Color.R + 0.587 * b.Color.G + 0.114 * b.Color.B > 125 ? Brushes.Black : Brushes.White;
 
     void DrawSpan(DrawingContext ctx, IBrush br, double a, double b, double top, double w)
     {

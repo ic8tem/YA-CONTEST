@@ -354,6 +354,7 @@ public sealed class DigitalPanel : UserControl
     readonly ComboBox _decoder = new() { FontSize = 11, ItemsSource = new[] { "C (DeepRTTY)", "A", "B" }, SelectedIndex = 0 };
     readonly System.Text.StringBuilder _buf = new();
     int _lineStart;
+    readonly Action _fit;
 
     public int SelectedDecoder => _decoder.SelectedIndex switch { 1 => 0, 2 => 1, _ => 2 };   // id A=0 B=1 C=2
 
@@ -361,7 +362,13 @@ public sealed class DigitalPanel : UserControl
     {
         _w = w;
         _text.Res(TextBlock.ForegroundProperty, "YaText");
-        _scroll = new ScrollViewer { Content = _text, Padding = new Thickness(10, 6) };
+        // Margine sul testo e non Padding sullo ScrollViewer: quello toglie 12 px all'altezza del testo e l'ultima riga,
+        // quella che si sta ricevendo, non si disegnava finché non andava a capo. Un clic sul testo non riporta in cima.
+        _text.Margin = new Thickness(10, 6);
+        _scroll = new ScrollViewer { Content = _text, BringIntoViewOnFocusChange = false };
+        // l'ultima riga si vede sempre, anche quando cambiano lo spazio, il carattere o la cascata e non arriva altro testo
+        // (in CW il carattere dopo può tardare)
+        _scroll.ScrollChanged += (_, e) => { if (e.ExtentDelta.Y != 0 || e.ViewportDelta.Y != 0) FollowEnd(); };
         _text.PointerReleased += OnClick;
         _text.ContextFlyout = null; _text.ContextMenu = null;   // il tasto destro converte lettere/cifre
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
@@ -387,13 +394,27 @@ public sealed class DigitalPanel : UserControl
         _atc.IsCheckedChanged += (_, _) => { w.Settings.RttyAtc = _atc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         var dp = new DockPanel();
         var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
-        foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap;
+        foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap; foot.TextTrimming = TextTrimming.CharacterEllipsis; ToolTip.SetTip(foot, foot.Text);
         DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
         // cascata orizzontale del CW (da CWKey): sopra il testo, solo in CW
         Waterfall.Height = 150; Waterfall.IsVisible = false; Waterfall.Margin = new Thickness(0, 0, 0, 4);
         DockPanel.SetDock(Waterfall, Dock.Top); dp.Children.Add(Waterfall);
-        // la cascata non deve coprire il testo ricevuto: ne prende poco più di metà, tra 50 e 150 pixel
-        dp.SizeChanged += (_, e) => { Waterfall.Height = Math.Clamp(e.NewSize.Height * 0.55, 50, 150); RttyWaterfall.Height = Math.Clamp(e.NewSize.Height * 0.30, 56, 96); };   // RTTY: poco spazio, il testo conta di più
+        // la cascata non deve coprire il testo ricevuto: ne prende al massimo poco più di metà, tra 50 e 150 pixel, e
+        // cede spazio finché al testo restano almeno 4 righe
+        void FitWaterfalls()
+        {
+            double h = dp.Bounds.Height, text = 4 * _text.FontSize * 1.35 + 12;
+            Waterfall.Height = Math.Clamp(Math.Min(h * 0.55, h - foot.Bounds.Height - 10 - text), 50, 150);
+            RttyWaterfall.Height = Math.Clamp(h * 0.30, 56, 96);   // RTTY: poco spazio, il testo conta di più
+            // testo libero RTTY: 3 righe, o una sola se al testo ricevuto ne resterebbero meno di 3 (schermi piccoli)
+            // (36 = i crediti su due righe col margine; stretti, in RTTY stanno su una riga, interi nel suggerimento)
+            bool tight = h - 36 - RttyWaterfall.Height - 4 - 64 - 6 < 3 * _text.FontSize * 1.35;
+            _free.Height = tight ? 32 : 64;
+            foot.TextWrapping = tight && _free.IsVisible ? TextWrapping.NoWrap : TextWrapping.Wrap;
+        }
+        // a impaginazione finita: cambiando le altezze nel mezzo il testo restava impaginato per lo spazio di prima
+        _fit = () => Avalonia.Threading.Dispatcher.UIThread.Post(FitWaterfalls, Avalonia.Threading.DispatcherPriority.Loaded);
+        dp.SizeChanged += (_, _) => _fit();
         // RTTY: spettro e cascata verticale (stile MMTTY/IonoTTY), mai orizzontale
         RttyWaterfall.Height = 80; RttyWaterfall.IsVisible = false; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
         RttyWaterfall.Brightness = w.Settings.RttyWfBrightness; RttyWaterfall.Contrast = w.Settings.RttyWfContrast; RttyWaterfall.SetSource(false, w.Settings.RttyWfSpanAudio);
@@ -420,6 +441,9 @@ public sealed class DigitalPanel : UserControl
         Content = Ui.Panel("Testo ricevuto", dp, right, manualChapter: 8);
     }
 
+    /// <summary>Porta in vista l'ultima riga, a impaginazione finita.</summary>
+    void FollowEnd() => Avalonia.Threading.Dispatcher.UIThread.Post(_scroll.ScrollToEnd, Avalonia.Threading.DispatcherPriority.Background);
+
     /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
     public HWaterfall Waterfall { get; } = new();
     readonly TextBox _free = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 64, Margin = new Thickness(8, 4, 8, 2), IsVisible = false, Watermark = "Testo libero RTTY · Invio = trasmetti" };
@@ -444,6 +468,7 @@ public sealed class DigitalPanel : UserControl
     /// <summary>In CW la scelta del decodificatore RTTY (A/B/C) non serve.</summary>
     public void SetCwMode(bool cw, bool rtty = false)
     {
+        _fit();   // cascata e testo libero cambiano col modo
         _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
         RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty; _rm.IsVisible = rtty; _free.IsVisible = rtty;
         if (!cw) Waterfall.Lines.Clear();

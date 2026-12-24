@@ -80,6 +80,8 @@ public sealed partial class MainWindow : Window
     /// <summary>ODX nella striscia della radio, accanto allo stato della radio.</summary>
     readonly TextBlock _odx = Ui.Text("", 20, true, "YaMult", true);
     /// <summary>Nominativo e locatore con cui si opera in questo contest, prima della frequenza.</summary>
+    Action _fitStrip = () => { };
+    bool _fitQueued;
     readonly TextBlock _meInfo = Ui.Text("", 20, true, "YaText", true);
     readonly TextBlock _txLine = Ui.Text("", 12, false, "YaBarAccent", true);
 
@@ -221,13 +223,33 @@ public sealed partial class MainWindow : Window
         _bandPanel.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
-        _meInfo.Margin = new Thickness(0, 0, 10, 0); _meInfo.VerticalAlignment = VerticalAlignment.Center;
-        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); _odx.Margin = new Thickness(24, 0, 0, 0); sp.Children.Add(_odx);
+        _meInfo.VerticalAlignment = VerticalAlignment.Center;
+        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); sp.Children.Add(_odx);
         // accanto al punteggio (o all'ODX): QSO, punti, moltiplicatori e rate, in grande
-        _status.Margin = new Thickness(20, 0, 0, 0); _status.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_status);
-        _scoreStatus.Margin = new Thickness(20, 0, 0, 0); _scoreStatus.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_scoreStatus);   // VHF: punteggio dopo l'ODX
-        _radioInfo.VerticalAlignment = VerticalAlignment.Center; _radioInfo.MaxWidth = 340; _radioInfo.TextWrapping = TextWrapping.Wrap;
-        strip.Children.Add(sp);
+        _status.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_status);
+        _scoreStatus.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_scoreStatus);   // VHF: punteggio dopo l'ODX
+        _radioInfo.VerticalAlignment = VerticalAlignment.Center; _radioInfo.TextWrapping = TextWrapping.Wrap; _radioInfo.MaxLines = 2; _radioInfo.TextTrimming = TextTrimming.CharacterEllipsis;
+        // finestre strette: prima si accorciano stato della radio e scritte, poi (di rado) si rimpicciolisce tutto; mai sotto i pulsanti delle bande
+        var stripBox = new Viewbox { Child = sp, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, Margin = new Thickness(0, 0, 10, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
+        strip.Children.Add(stripBox);
+        _fitStrip = () =>
+        {
+            double room = strip.Bounds.Width - _bandPanel.Bounds.Width - 12;
+            if (room <= 100) return;
+            foreach (var (font, info, gap, space) in new[] { (20.0, 340.0, 20.0, 12.0), (17, 240, 14, 10), (15, 170, 10, 8), (13, 120, 6, 6) })
+            {
+                _status.FontSize = font; _radioInfo.MaxWidth = info; sp.Spacing = space;
+                _status.Margin = _scoreStatus.Margin = _odx.Margin = new Thickness(gap, 0, 0, 0); _meInfo.Margin = new Thickness(0, 0, gap / 2, 0);
+                sp.Measure(Size.Infinity);
+                if (sp.DesiredSize.Width <= room) break;
+            }
+            ToolTip.SetTip(_radioInfo, _radioInfo.Text);
+            sp.InvalidateMeasure(); stripBox.InvalidateMeasure(); strip.InvalidateMeasure();   // la misura fatta qui non vale per l'impaginazione
+        };
+        strip.SizeChanged += (_, _) => _fitStrip(); _bandPanel.SizeChanged += (_, _) => _fitStrip();
+        // cambiano i testi (frequenza, stato, punteggio): si rifà il conto
+        foreach (var t in new[] { _meInfo, _freq, _radioInfo, _odx, _status, _scoreStatus })
+            t.PropertyChanged += (_, e) => { if (e.Property == TextBlock.TextProperty && !_fitQueued) { _fitQueued = true; Dispatcher.UIThread.Post(() => { _fitQueued = false; _fitStrip(); }, DispatcherPriority.Render); } };
         // sintonia con la rotella sulla cifra sotto il mouse, in tutti i modi (radio a distanza: niente manopola)
         _freq.Background = Brushes.Transparent;
         ToolTip.SetTip(_freq, "Rotella sopra una cifra = sintonizza la radio di quella cifra");

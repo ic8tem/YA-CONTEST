@@ -173,6 +173,16 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double SkimmerMinSnrDb { get; set; } = 10;    // rapporto segnale/rumore minimo (dB nel canale) per aprire un canale
     // ---- fine panadapter ----
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
+    // filtro di ricezione dedicato per ogni modo, mandato alla radio al cambio di modo; «largo» si sceglie con Ctrl+Maiusc+F
+    public bool RigFilterOn { get; set; } = true;
+    public int RigFilterCw { get; set; } = 600;
+    public double QtcWidth { get; set; } = 385;          // larghezza del riquadro QTC accanto al testo ricevuto (divisione da trascinare)
+    public int RigFilterCwWide { get; set; } = 1200;
+    public int RigFilterRtty { get; set; } = 250;        // attorno ai toni RTTY (mark + metà shift)
+    public int RigFilterRttyWide { get; set; } = 500;
+    public int RigFilterSsb { get; set; } = 2400;
+    public int RigFilterSsbWide { get; set; } = 3000;
+    public int RigFilterData { get; set; } = 3000;       // FT8, FT4, PSK…: tutta la banda, senza stretto e largo
     public int CwWaterfallSeconds { get; set; } = 10;
     public bool RulesMonthlyCheck { get; set; } = true;
     /// <summary>All'avvio si confronta l'orologio del PC con un server NTP (avviso se lo scarto supera 2 secondi).</summary>

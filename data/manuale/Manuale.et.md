@@ -142,7 +142,7 @@ Andmebaasid loetakse käivitamisel taustal; **Impostazioni › Banche dati › R
 ### Transiiveri riba
 
 - **Sagedus** kHz-des, loetud transiiverist.
-- **Režiiminupp**. Klõps: järgmine režiim võistluse režiimide hulgast. Paremklõps: kõik režiimid (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režiim, mida juhend ei näe ette, on märgitud «non previsto dal regolamento: QSO a 0 punti» (juhendis ette nägemata: QSO 0 punkti).
+- **Režiiminupp**. Klõps: järgmine režiim võistluse režiimide hulgast; HF-is läbitakse ka RTTY, kui võistlus seda ette ei näe (hoiatus tuletab meelde, et QSO-d annavad 0 punkti). Paremklõps: kõik režiimid (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režiim, mida juhend ei näe ette, on märgitud «non previsto dal regolamento: QSO a 0 punti» (juhendis ette nägemata: QSO 0 punkti).
 - **RUN / S&P**. Klõps: lülitab ühelt teisele (ka Alt+U). RUN-režiimis on nupp kollane.
 - **TUNE**: kandesagedus häälestamiseks (10. peatükk). Häälestamise ajal muudab nupp värvi ja loeb sekundeid.
 - **Transiiveri olek**: transiiveri nimi ja ühenduse olek, split, RIT, manipulaator ja CW-kiirus, rotaatori asimuut, võimalikud RTTY vead.
@@ -531,7 +531,7 @@ Vaja on seadistatud CW-manipulaatorit; muus režiimis ütleb programm «Tastiera
 
 Kui **Decodificatore CW** (CW-dekooder) on sees (vaikimisi), näitab CW-režiimis paneel **Testo ricevuto** (Vastuvõetud tekst) transiiveri helisisendist dekodeeritud teksti, selle kohal **horisontaalne koskvaade**. Dekooder pärineb IZ0JNY CWKey'st.
 
-- Dekooder lukustub signaalile **Filtro CW della radio** (Transiiveri CW-filter; vaikimisi 500 Hz) piires ümber **Pitch CW** (vaikimisi 600 Hz) ja jälgib seda.
+- Dekooder lukustub signaalile transiiverist loetud CW-filtri piires (kui transiiver seda ei teata, siis väljale **Filtro CW della radio** (Transiiveri CW-filter) kirjutatud laiuse piires, vaikimisi 500 Hz) ümber **Pitch CW** (vaikimisi 600 Hz) ja jälgib seda.
 - **DeepCW** (e04 närvivõrk, üle võtnud IZ0JNY) võtab nõrku ja QSB-ga signaale vastu palju paremini, tekst hilineb umbes 2 sekundit; kiirus ja lukustumine jäävad klassikalisele dekoodrile. Windows 7 paketis seda pole.
 - Paneeli olekurida näitab kiirust («~»-ga, kuni pole lukustunud), dekodeeritavat sagedust, pitch'i, SNR-i ja seda, kas DeepCW on aktiivne.
 
@@ -551,7 +551,7 @@ Dekodeeritud tekst ei näita kellaaegu; koos UTC-ajaga läheb see faili `log/dec
 
 **Kutsungid dekoodrist.** Programm loeb dekodeeritud teksti ja eraldab sellest kutsungi ka siis, kui see saabub «kokkukleepununa», nagu päris signaalidega juhtub: «CQCQW3RJ W3R J W3RJ» puhul eemaldab see ette kleepunud CQ, ühendab katkenud tükid («W3R J» → W3RJ) ja jätab kõige rohkem korratud kuju. Kutsung kehtib, kui see saabus kaks korda või pärast CQ, TEST, DE või QRZ; MASTER.SCP, call history ja logi kinnitavad seda (kutsung, mida andmebaasid ei tunne, peab olema nii korratud kui ka pärast CQ-d). Kui kutsung tuvastatakse, muutub see vastuvõetud tekstis **roheliseks** (klõps «CQCQW3RJ»-l paneb W3RJ väljale), välja all ja check partiali ülaosas kuvatakse **«Dal decodificatore: W3RJ (CQ)»** (Dekoodrist) (klõps = väljale) ja band mapis tekib selle sagedusel **SKM** spot. **S&P**-s, kui kutsungi väli on tühi, läheb kutsung sinna ise (kast **Nominativo dal decodificatore** (Kutsung dekoodrist), vaikimisi sees; kunagi mitte korduse puhul); **RUN**-is välja ei puudutata: piisab ühest klõpsust. Pärast üle 150 Hz QSY-d alustatakse otsast peale.
 
-**Heli-skimmer (vastuvõtja pääsuriba).** Kui kast on sees (vaikimisi), läheb sama transiiveri heli ka skimmerisse, mis dekodeerib **korraga kõik CW-signaalid filtri sees** (tooni 200 kuni 3200 Hz, kuni 8 signaali, tugevamad esimesena, kas või ainult 70 Hz kaugusel), mitte ainult pitchil olevat. Kutsungid, mis kutsuvad **CQ või TEST** (nt «CQ IZ0JNY», «TEST IZ0JNY») või korduvad, lähevad band mapi **SKM** spottidena (helesinine romb, «SKM nn wpm») tegelikule sagedusele: dial + (toon − pitch), CW-R-is vastupidi. Et rohkem näha, aitab lai filter (2,4–3 kHz); saatmise ajal skimmer ei kuula ja iga QSY järel alustab uuesti. Paneeli olekurida ütleb, mitu kanalit on avatud ja mitu spotti see on andnud. Puhtaid signaale käsitleb see hästi alates umbes 5 dB üle müra 500 Hz-s (umbes 10 dB tema 31 Hz kanalis), ka 38 WPM juures; QRM-i, tugeva QSB või ebaühtlase käsimanipuleerimise korral võib see märke kaotada või valesti saada, seepärast kehtib ainult see, mis kordub või järgneb CQ/TEST-ile.
+**Heli-skimmer (vastuvõtja pääsuriba).** Kui kast on sees (vaikimisi), läheb sama transiiveri heli ka skimmerisse, mis dekodeerib **korraga kõik CW-signaalid filtri sees** (tooni 200 kuni 3200 Hz, kuni 8 signaali, tugevamad esimesena, kas või ainult 70 Hz kaugusel), mitte ainult pitchil olevat. Kutsungid, mis kutsuvad **CQ või TEST** (nt «CQ IZ0JNY», «TEST IZ0JNY») või korduvad, lähevad band mapi **SKM** spottidena (helesinine romb, «SKM nn wpm») tegelikule sagedusele: dial + (toon − pitch), CW-R-is vastupidi. Et rohkem näha, aitab lai filter (2,4–3 kHz): CW vaikimisi filter on 600 Hz, laiemaks saab selle teha klahvidega Ctrl+Shift+F või seadetes (10. peatükk); saatmise ajal skimmer ei kuula ja iga QSY järel alustab uuesti. Paneeli olekurida ütleb, mitu kanalit on avatud ja mitu spotti see on andnud. Puhtaid signaale käsitleb see hästi alates umbes 5 dB üle müra 500 Hz-s (umbes 10 dB tema 31 Hz kanalis), ka 38 WPM juures; QRM-i, tugeva QSB või ebaühtlase käsimanipuleerimise korral võib see märke kaotada või valesti saada, seepärast kehtib ainult see, mis kordub või järgneb CQ/TEST-ile.
 
 **MASTER.SCP ja call history juhitud dekodeerimine.** Vaikimisi sisselülitatud märkeruuduga (Impostazioni › Radio, keyer e audio (Seaded › Transiiver, manipulaator ja heli), kehtib CW ja RTTY kohta) võrreldakse dekoodri ja skimmerite kutsungeid nendega, mida oodatakse kuulda: MASTER.SCP/Master.dta, call history, juba logis olevad kutsungid ja band mapis olevad (kahel viimasel on suurem kaal). Võrdlus arvestab režiimi tüüpilisi vigu: CW-s ära vahetatud, kadunud või liigsed punktid ja kriipsud (E↔T, S↔H, H↔5), ees või taga üleliigne E või T, poolitatud märk või kaks kokkusulanud märki (W → AT), tundmatu märk «*»; RTTY-s kadunud tähtede/numbrite ümberlülitus (DLQABC → DL1ABC) ja koodi valed bitid; mõlemas kadunud tühiku tõttu kokku kleepunud sõnad («DL1ABCTEST»). Sama kutsungi mitu koopiat erinevate vigadega liidetakse. Reeglid: loetud kutsungit, mis on juba mõnes nimekirjas, **ei muudeta**, kui tõendid pole palju tugevamad; õige kujuga, kuid üheski nimekirjas puuduv kutsung (**uus jaam**) jääb nagu on, **«?»**-ga, ja seda parandatakse ainult siis, kui kandidaat on juba logis või band mapis; teksti, mis pole kutsung («TDL1ABC», «W*WP»), parandatakse ainult siis, kui kandidaat on selgelt kõige tõenäolisem. **Vastuvõetud teksti ei kirjutata kunagi ümber**: aknas jääb dekodeeritud tekst; ettepanek «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Dekoodrist: DL1ABC (CQ · loetud TDL1ABC)) näitab loetud teksti kõrval; **ebakindel** kutsung ilmub **«?»**-ga ja kahvatumalt ning S&P-s läheb see ise väljale ainult siis, kui see on mitu korda ühesugusena ilma parandusteta saabunud (uus jaam), mitte kunagi ebakindla paranduse korral; band mapis on ebakindel SKM-spot kaldkirjas «?» ja «forse …»-ga (võib-olla …, kõige tõenäolisem alternatiiv), parandatud spotil on kommentaaris «letto …» (loetud …). RTTY-s tõstetakse pärast CQ/TEST/DE/QRZ kutsutud või korratud kutsungid (ka Repeat Matchi { } sõnades) esile ja pakutakse nagu CW-s, kuid väli ise ei täitu. Võistlustel, mis keelavad andmebaasid (nt WRTC), kasutatakse ainult logi kutsungeid. Mõõtmised katsestendil (`YaBench calls`, sünteetiline heli päris kutsungitega MASTER.SCP-st, iga viies nimekirjast uue jaamana eemaldatud): õiged kutsungid CW-s 52-lt 55 %-le (band mapiga 58 %), RTTY-s DeepRTTY-ga 66-lt 68 %-le (band mapiga 73 %; −12 dB juures 24-lt 34 %-le, band mapiga 48 %), ühtegi õiget kutsungit valeks ei muudetud ja ühtegi uut jaama ei rikutud; üksikasjad failis tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Dekodeeritud tekst ei näita kellaaegu; koos UTC-ajaga läheb see faili `log/dec
 | fsk-rts | FSK RTS-liinil |
 | fsk-uart | FSK jadapordist kiirusel 45,45 baudi |
 
-**Tono mark** (Mark-toon; vaikimisi 2125 Hz; vanade transiiverite puhul võib kasutada 1275) ja **Shift** (vaikimisi 170 Hz) kehtivad AFSK-saatmisel ja vastuvõtul.
+**Tono mark** (Mark-toon; vaikimisi 2125 Hz; vanade transiiverite puhul võib kasutada 1275) ja **Shift** (vaikimisi 170 Hz) kehtivad AFSK-saatmisel ja vastuvõtul. Neid saab muuta ka RTTY veerust (allpool, «Vastuvõtt»). Hamlib ei anna transiiveri mark-tooni: FSK puhul kirjutage siia sama väärtus, mis on transiiveri menüüs.
 
 **FSK DTR/RTS-il ja jagatud port.** FSK-port on see, mis on valitud väljal **Porta FSK** (FSK-port); kui see on tühi, siis liini-PTT port, muidu DTR/RTS-i CW port (nt liides COM2-l), muidu CAT-port. Nii saavad FSK, CW ja PTT olla samas pordis. Kui FSK on valitud, kuid liin või port pole saadaval, programm **ei saada** ja annab sellest teada: kui transiiver on RTTY-režiimis, annaks AFSK-heli ainult mark'i.
 
@@ -589,7 +589,7 @@ Vastuvõetud teksti all on ainult RTTY-s 2–3-realine paneel vaba teksti kirjut
 
 ### Vastuvõtt
 
-RTTY-s näitab paneel **Testo ricevuto** (Vastuvõetud tekst) OK2ZAW IonoTTY mootori teksti, selle kohal spekter ja **vertikaalne koskvaade** nagu MMTTY-s ja IonoTTY-s. Paneeli pealkirjas:
+RTTY-s näitab paneel **Testo ricevuto** (Vastuvõetud tekst) vasakul OK2ZAW IonoTTY mootori teksti ja paremal **veergu**, kus on spekter ja **vertikaalne koskvaade**, **häälestusrist**, RTTY seaded ja **transiiveri häälestamise** nupud (risti all või selle kõrval, kui paneel on madal). Olekurida on pealkirjas.
 
 | Juhtelement | Mida teeb |
 |---|---|
@@ -598,8 +598,15 @@ RTTY-s näitab paneel **Testo ricevuto** (Vastuvõetud tekst) OK2ZAW IonoTTY moo
 | AFC | dekooder jälgib paari keskpunkti ±60 Hz piires (väljas: ±20 Hz). Vaikimisi sees |
 | ATC | ühtlustab kahte tooni: selektiivne fading (kaduv toon) ei põhjusta märkide kadu. Vaikimisi sees |
 | { } | Repeat Match sees või väljas. Vaikimisi sees |
+| mark / shift | toonid Hz-des: kirjutage väärtus ja kinnitage Enteriga või kasutage üles/alla nooli ja ratast (±5 Hz). Dekooder, koskvaade, rist ja transiiveri filter järgivad neid |
+| filter (nt 250 Hz) | transiiverist loetud laius; klõps = kitsas / lai |
+| Altre… (Muud…) | avab Impostazioni › Radio, keyer e audio (Seaded › Transiiver, manipulaator ja heli) |
 
-AFC, ATC ja { } rakenduvad kohe ja salvestatakse.
+AFC, ATC, { }, mark ja shift rakenduvad kohe ja salvestatakse.
+
+**Häälestusrist.** Nagu MMTTY XY scope: mark joonistab horisontaalse ellipsi (M), space vertikaalse (S). Õige häälestuse korral on mõlemad ellipsid sirged ja moodustavad risti; kui need kalduvad ja lühenevad, on signaal häälestusest väljas; kui üks kaob, on shift teistsugune või see toon puudub. Rist kasutab seatud toone, mitte neid, mida AFC jälgib, nii et on näha, kui palju on puudu.
+
+**Transiiveri häälestamine.** Neile, kes kasutavad transiiverit kaugjuhtimisega ja kellel pole häälestusnuppu käepärast: **−** ja **+** nihutavad transiiveri sagedust 1 kHz, 100 Hz või 10 Hz võrra (all hoides nihe jätkub), hiireratas paneeli kohal 10 Hz võrra (koos Shiftiga 100 Hz); RIT-i rida nihutab ainult vastuvõttu 10 Hz võrra ja klõps kirjal «RIT» nullib selle. **Centra** (Tsentreeri) nihutab transiiverit, kuni jälgitav RTTY-signaal langeb seatud toonidele. Kõigis režiimides töötab ratas ka üleval oleval sagedusel: muutub hiire all olev number. Saatmise ajal transiiveri sagedus ei muutu. Kui paneel on liiga väike, nuppe ei näidata ja alles jääb ratas sageduse kohal.
 
 ### Kolm dekoodrit
 
@@ -736,11 +743,13 @@ WAE-võistlustel kasutatakse paneeli **QTC (WAE)** QTC-de saatmiseks ja vastuvõ
 | Invio / Ricezione (Saatmine / Vastuvõtt) | kas QTC-sid saadate või võtate vastu |
 | inforida | selle jaamaga vahetatud QTC-d ja palju veel jäänud on (juhendi maksimum, WAE-s 10) |
 | 10 rida | hhmm, kutsung, number |
-| Prepara dal log (Valmista logist ette) | täidab read QSO-dega, mida pole veel QTC-na saadetud (mitte jaama endaga), kuni allesjäänud maksimumini; täidab seeria ja lülitub olekusse Invio |
-| Trasmetti righe (Saada read) | saadab `QTC serie serie` ja read |
+| Prepara dal log (Valmista logist ette) | täidab read QSO-dega, mida pole veel QTC-na saadetud (mitte jaama endaga), kuni allesjäänud maksimumini; täidab seeria ja lülitub olekusse Invio. Kui «Stazione» (Jaam) on tühi, valib programm logist viimase jaama, kellele reeglid lubavad QTC-sid saata; kui see pole võimalik, ütleb, miks. Sama juhtub, kui lülitute tühjade ridadega olekusse Invio |
+| Trasmetti righe (Saada read) | saadab `QTC serie serie` ja read; kui read on tühjad, valmistab need kõigepealt ette ja saadab järgmise klõpsuga |
 | Registra serie (Salvesta seeria) | salvestab QTC-d ja tühjendab read |
 
 Enne salvestamist kontrollitakse: jaama kutsung, seeria «number/read» tegelikult täidetud ridadega, kehtivad hhmm-ajad (3 numbrit muutuvad 4-ks eesoleva nulliga), numbri olemasolu, jaamapõhine piirang. QTC-d lähevad tulemusse ja Cabrillosse.
+
+**QTC-d logis.** Igal QTC-l on logis oma rida, ajalises järjekorras ja teist värvi: veerus Modo (Režiim) on «QTC», veerus Nominativo (Kutsung) jaam, kellega selle vahetasite, kontrollnumbri veergudes seeria, kellaaeg, kutsung ja number, rea lõpus «QTC ricevuto» (QTC vastu võetud) või «QTC mandato» (QTC saadetud). Topeltklõps või paremklõps selle parandamiseks, Del kustutamiseks; Ctrl+Shift+Z võtab muudatuse tagasi.
 
 **QTC-aken (Alt+Q).** Avab eraldi akna väljal oleva kutsungi jaoks või, kui väli on tühi, viimase QSO jaoks. Eurooplasele avaneb see režiimis **Ricezione** (Vastuvõtt): seerial on juba võimalike ridade arv (nt «/10» või «/3», kui olete juba 7 vastu võtnud) ja kursor seeria numbril, mille annab saatja; read üle 10 QTC piiri jaama kohta on välja lülitatud. CW-s ja SSB-s kirjutage dikteeritud read (Enter numbril = järgmine rida); RTTY-s klõpsake vastuvõetud teksti ridadel või kleepige need väljale «Riga» (Rida). **Ctrl+Enter** salvestab seeria. Väljastpoolt Euroopat (või kui valite «Invio» (Saatmine)) valmistab aken järgmise seeria ette veel edastamata QSO-de **järjekorrast**: kõige rohkem 10, mitte kunagi jaama enda QSO-sid, selle jaamaga järelejäänud QTC-de piires, viimasele saadetule järgneva seerianumbriga; **Trasmetti serie** (Saada seeria) saadab selle (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Märgi edastatuks) salvestab selle ja valmistab ette järgmise.
 
@@ -770,6 +779,10 @@ Transiiverite loend tuleb laaditud Hamlibi teegist (muidu failist `data/hamlib_r
 Kui transiiver ei vasta, proovib programm ise uuesti. Loetud sagedus läheb ribale; transiiveri režiim muudab programmi režiimi (ainult FT8/FT4 võistlusel või sisselülitatud WSJT-X-iga loetakse DATA/USB FT8/FT4-ks). Programm mäletab viimast sagedust igal sagedusalal ja režiimis.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (kuni ±9900 Hz), näidatakse transiiveri olekus.
+
+**Oma filter igale režiimile.** Kui režiim muutub, kas programmist või transiiverist, saadab YA-CONTEST transiiverile selle režiimi filtri laiuse: vaikimisi 600 Hz CW-s, 250 Hz RTTY-s, 2400 Hz SSB-s. **Ctrl+Shift+F** (või klõps kirjal «Filtro … Hz» alumisel ribal) lülitab kitsalt laiale ja tagasi; kui muudate filtrit transiiverist, jääb teie valik kehtima kuni režiimi vahetamiseni. Igal transiiveril on oma laiused: kui see valib küsitust kitsama, proovib programm järgmist. Saatmise ajal filtrit ei puudutata; AM-is ja FM-is jääb transiiveri oma. Töötab Hamlibiga (kaabel ja võrk), rigctld-ga ja IP-TRX-CTRL-iga, kui transiiver seda võimaldab.
+
+**RTTY filter ja toonid.** FSK-s (transiiver RTTY-režiimis) seab filtri keskele transiiver ise oma marki järgi. AFSK-s on transiiver LSB andmerežiimis ja selle filtri keskpunkt on 1500 Hz: kui mark on 2125, lõikaks 250 Hz filter toonid ära, seepärast küsib programm laiust, kuhu need sisse mahuvad (1700 Hz). Et AFSK-s tõesti 250 Hz kasutada, valige mark **1415** ja shift 170: toonid langevad filtri keskele.
 
 ### Võrgutransiiverid LAN-heliga
 
@@ -1270,7 +1283,7 @@ Cabrillo eripärad juhendite järgi:
 - saatja veerg WRTC ja multi-two jaoks;
 - CQ WW RTTY: «DX» jaamadele väljaspool USA-d ja Kanadat; IOTA: CATEGORY-DXPEDITION.
 
-**Importimine.** **File › Importa › Log Cabrillo o ADIF…** (Fail › Impordi › Cabrillo või ADIF logi…) lisab QSO-d avatud võistlusele, jättes vahele juba olemasolevad (sama kutsung, sagedusala, režiim ja aeg). **File › Importa › Definizione di contest N1MM (.udc)…** (Fail › Impordi › N1MM-i võistluse kirjeldus (.udc)…) lisab võistluse (salvestatakse profiilis kausta `contest`): kontrollige punkte ja kordajaid, UDC ei kirjelda kõiki.
+**Importimine.** **File › Importa › Log Cabrillo o ADIF…** (Fail › Impordi › Cabrillo või ADIF logi…) lisab QSO-d avatud võistlusele, jättes vahele juba olemasolevad (sama kutsung, sagedusala, režiim ja aeg). WAE võistlustel tulevad Cabrillo failist (ka N1MM-i omast) kaasa ka **QTC-d**, nii vastuvõetud kui ka saadetud, juba olemasolevaid kordamata. **File › Importa › Definizione di contest N1MM (.udc)…** (Fail › Impordi › N1MM-i võistluse kirjeldus (.udc)…) lisab võistluse (salvestatakse profiilis kausta `contest`): kontrollige punkte ja kordajaid, UDC ei kirjelda kõiki.
 
 Logi saatmine korraldajale toimub tema veebilehe kaudu või e-postiga, eksporditud Cabrillo (või EDI) failiga.
 
@@ -1339,6 +1352,16 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 | Tono mark (Hz) (Mark-toon) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Transiiveri filtrid)
+
+| Väli | Vaikimisi | Mida teeb |
+|---|---|---|
+| Filtro per ogni modo (Filter igale režiimile) | sees | iga režiimivahetusega võtab transiiver selle režiimi filtri |
+| CW, stretto / largo (Hz) (CW, kitsas / lai) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, kitsas / lai) | 250 / 500 | 200–3000, toonide ümber |
+| SSB, stretto / largo (Hz) (SSB, kitsas / lai) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW vastuvõtt)
 
 | Väli | Vaikimisi | Mida teeb |
@@ -1346,7 +1369,7 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 | Decodificatore CW (CW-dekooder) | sees | CW-tekst helisisendist |
 | DeepCW | sees, kus olemas | hall, kui mudelit või ONNX Runtime'i pole (Windows 7 pakett) |
 | Numeri abbreviati (Lühendatud numbrid) | sees | vastuvõetud järjekorranumbris N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (Transiiveri CW-filter) | 500 | transiiveri filtri laius: dekooder otsib seal ja koskvaade näitab seda |
+| Filtro CW della radio (Hz) (Transiiveri CW-filter) | 500 | laius, mida kasutatakse, kui transiiver oma laiust ei teata: dekooder otsib seal ja koskvaade näitab seda |
 | Pitch CW (Hz) | 600 | transiiveris seatud vastuvõtu CW-toon |
 | Nominativo dal decodificatore (Kutsung dekoodrist) | sees | S&P-s läheb tuvastatud kutsung ise tühjale väljale; RUN-is ainult pakutakse |
 | Decodifica guidata da MASTER.SCP e call history (MASTER.SCP ja call history juhitud dekodeerimine) | sees | dekoodri ja skimmerite kutsungid (CW ja RTTY) võrreldakse MASTER.SCP, call history, logi ja band mapiga; ebakindlad «?»-ga, vastuvõetud teksti ei kirjutata kunagi ümber |
@@ -1389,7 +1412,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 |---|---|
 | File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Saada kogu logi QLogi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E) |
 | Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Ära arvesta valitud QSO-d / arvesta uuesti (X-QSO); Märkus jooksva QSO kohta (Alt+N) |
-| Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
+| Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Transiiveri filter kitsas / lai (Ctrl+Shift+F); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
 | Impostazioni (Seaded) | Jaam; Selle võistluse andmed ja kategooria; Transiiver, manipulaator ja heli; Võrk; Makrod ja häälsõnumid (nupuga kausta `voce` jaoks); **Banche dati** (Andmebaasid: laadi alla cty.dat ja MASTER.SCP, ava kaust `dati`, IOTA nimekiri: allalaadimisleht ja kaust, laadi andmebaasid uuesti) |
 | Aiuto (Abi) | Kasutusjuhend (Shift+F1; otsing tekstist Ctrl+F, järgmine vaste F3), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Programmi uuendused (Kontrolli kohe, Paigalda kohe, automaatne kontroll, paigaldus sulgemisel, testversioonid); diagnostikafail; Teave ja tänuavaldused |
 
@@ -1414,6 +1437,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Ctrl+A | näitab või peidab bandmapi / klastri |
 | Ctrl+O | tegevustunnid ja pausid (peatükk 5) |
 | Ctrl+B / Ctrl+Shift+B | pöörab rotaatori jaama suunas / peatab rotaatori |
+| Ctrl+Shift+F | transiiveri filter kitsas / lai CW-s, RTTY-s ja SSB-s (10. peatükk) |
 | Ctrl+Shift+N | SSB mürasummutus (RNNoise) sisse / välja; kuulda ainult arvutiga ühendatud kõrvaklappidest (9. peatükk) |
 | Alt+F3 | spot klastrisse väljal oleva kutsungi kohta (või viimase QSO kohta) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: oma kutsung praegusel sagedusel (kontrollige, kas reeglid seda lubavad) |
@@ -1458,7 +1482,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 
 | Hiir | Kus | Mida teeb |
 |---|---|---|
-| klõps / paremklõps | režiiminupp | järgmine režiim / kõik režiimid |
+| klõps / paremklõps | režiiminupp | järgmine režiim (HF-is ka RTTY) / kõik režiimid |
 | paremklõps | F-nupp | avab selle klahvi makro |
 | klõps | sagedusala ribal | QSY sellele sagedusalale |
 | klõps / Ctrl+klõps | võimendi olek | OPER/STBY / häirete lähtestamine |

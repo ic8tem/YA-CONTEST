@@ -142,7 +142,7 @@ Van boven naar beneden:
 ### Radiostrook
 
 - **Frequentie** in kHz, uitgelezen van de radio.
-- **Modusknop**. Klik: volgende modus uit die van de contest. Rechtermuisknop: alle modi (CW, SSB, RTTY, PSK, FT8, FT4, FM). Een modus die het reglement niet toestaat, wordt gemarkeerd met «non previsto dal regolamento: QSO a 0 punti» (niet toegestaan door het reglement: QSO voor 0 punten).
+- **Modusknop**. Klik: volgende modus uit die van de contest; op HF komt ook RTTY langs als de contest die modus niet kent (een melding herinnert eraan dat de QSO's 0 punten waard zijn). Rechtermuisknop: alle modi (CW, SSB, RTTY, PSK, FT8, FT4, FM). Een modus die het reglement niet toestaat, wordt gemarkeerd met «non previsto dal regolamento: QSO a 0 punti» (niet toegestaan door het reglement: QSO voor 0 punten).
 - **RUN / S&P**. Klik: wisselt tussen de twee (ook Alt+U). In RUN is de knop geel.
 - **TUNE**: draaggolf om af te stemmen (hoofdstuk 10). Tijdens het afstemmen verandert de knop van kleur en telt hij de seconden.
 - **Status van de radio**: naam van de radio en status van de verbinding, split, RIT, keyer en CW-snelheid, azimut van de rotor, eventuele RTTY-fouten.
@@ -531,7 +531,7 @@ Er is een geconfigureerde CW-keyer nodig; in een andere modus zegt het programma
 
 Met **Decodificatore CW** (CW-decoder) aan (standaard) toont het paneel **Testo ricevuto** in CW-modus de tekst die is gedecodeerd uit de audio-ingang van de radio, met daarboven de **horizontale waterval**. De decoder komt van CWKey van IZ0JNY.
 
-- De decoder pakt het signaal binnen het **Filtro CW della radio** (CW-filter van de radio, standaard 500 Hz) rond de **Pitch CW** (CW-pitch, standaard 600 Hz) en volgt het.
+- De decoder pakt het signaal binnen het CW-filter dat uit de radio wordt gelezen (als de radio het niet doorgeeft, de waarde in **Filtro CW della radio** (CW-filter van de radio), standaard 500 Hz) rond de **Pitch CW** (CW-pitch, standaard 600 Hz) en volgt het.
 - **DeepCW** (neuraal netwerk van e04, port door IZ0JNY) neemt zwakke signalen en signalen met QSB veel beter op, met ongeveer 2 seconden vertraging op de tekst; snelheid en vergrendeling blijven van de klassieke decoder. Het zit niet in het pakket voor Windows 7.
 - De statusregel van het paneel toont snelheid (met «~» zolang hij niet vergrendeld is), gedecodeerde frequentie, pitch, SNR en of DeepCW actief is.
 
@@ -551,7 +551,7 @@ De gedecodeerde tekst toont geen tijden; met UTC-tijden gaat hij naar het bestan
 
 **Roepnamen uit de decoder.** Het programma leest de gedecodeerde tekst en haalt er de roepnaam uit, ook als die «aan elkaar geplakt» binnenkomt, zoals bij echte signalen gebeurt: in «CQCQW3RJ W3R J W3RJ» haalt het de vastgeplakte CQ ervoor weg, voegt het de gebroken stukken weer samen («W3R J» → W3RJ) en houdt het de vorm aan die het vaakst herhaald is. Een roepnaam telt als hij twee keer is binnengekomen of na CQ, TEST, DE of QRZ; MASTER.SCP, de call history en het log bevestigen hem (een roepnaam die de databases niet kennen moet zowel herhaald zijn als na CQ komen). Als hij herkend is, wordt de roepnaam **groen** in de ontvangen tekst (klikken op «CQCQW3RJ» zet W3RJ in het veld), onder het veld en bovenaan de check partial verschijnt **«Dal decodificatore: W3RJ (CQ)»** (Uit de decoder) (klik = in het veld) en in de band map ontstaat een **SKM**-spot op zijn frequentie. In **S&P** gaat de roepnaam vanzelf in het veld als dat leeg is (vak **Nominativo dal decodificatore** (Roepnaam uit de decoder), standaard aan; nooit voor een dubbele); in **RUN** wordt het veld niet aangeraakt: één klik volstaat. Na een QSY van meer dan 150 Hz begint het opnieuw.
 
-**Audioskimmer (doorlaatband van de ontvanger).** Met het vak aan (standaard) gaat dezelfde audio van de radio ook naar een skimmer die **alle CW binnen het filter tegelijk** decodeert (van 200 tot 3200 Hz toonhoogte, tot 8 signalen, de sterkste eerst, ook als ze maar 70 Hz uit elkaar liggen), niet alleen die op de pitch. Roepnamen die **CQ of TEST** roepen (bv. «CQ IZ0JNY», «TEST IZ0JNY») of zich herhalen, gaan als **SKM**-spots in de band map (lichtblauwe ruit, «SKM nn wpm»), op de echte frequentie: dial + (toon − pitch), omgekeerd in CW-R. Om er meer te zien helpt een breed filter (2,4–3 kHz); tijdens het zenden luistert de skimmer niet en bij elke QSY begint hij opnieuw. De statusregel van het paneel toont hoeveel kanalen open zijn en hoeveel spots hij heeft gegeven. Hij kan goed overweg met schone signalen vanaf ongeveer 5 dB boven de ruis in 500 Hz (ongeveer 10 dB in zijn kanaal van 31 Hz), ook op 38 WPM; met QRM, sterke QSB of onregelmatig handseinen kan hij tekens verliezen of verkeerd lezen, daarom telt alleen wat zich herhaalt of na CQ/TEST komt.
+**Audioskimmer (doorlaatband van de ontvanger).** Met het vak aan (standaard) gaat dezelfde audio van de radio ook naar een skimmer die **alle CW binnen het filter tegelijk** decodeert (van 200 tot 3200 Hz toonhoogte, tot 8 signalen, de sterkste eerst, ook als ze maar 70 Hz uit elkaar liggen), niet alleen die op de pitch. Roepnamen die **CQ of TEST** roepen (bv. «CQ IZ0JNY», «TEST IZ0JNY») of zich herhalen, gaan als **SKM**-spots in de band map (lichtblauwe ruit, «SKM nn wpm»), op de echte frequentie: dial + (toon − pitch), omgekeerd in CW-R. Om er meer te zien helpt een breed filter (2,4–3 kHz): het eigen filter voor CW is standaard 600 Hz en is breder te zetten met Ctrl+Shift+F of in de instellingen (hoofdstuk 10); tijdens het zenden luistert de skimmer niet en bij elke QSY begint hij opnieuw. De statusregel van het paneel toont hoeveel kanalen open zijn en hoeveel spots hij heeft gegeven. Hij kan goed overweg met schone signalen vanaf ongeveer 5 dB boven de ruis in 500 Hz (ongeveer 10 dB in zijn kanaal van 31 Hz), ook op 38 WPM; met QRM, sterke QSB of onregelmatig handseinen kan hij tekens verliezen of verkeerd lezen, daarom telt alleen wat zich herhaalt of na CQ/TEST komt.
 
 **Begeleide decodering met MASTER.SCP en call history.** Met het vak aan (standaard; Impostazioni › Radio, keyer e audio (Instellingen › Radio, keyer en audio), geldt voor CW en RTTY) worden de roepnamen van de decoder en van de skimmers vergeleken met die je verwacht te horen: MASTER.SCP/Master.dta, call history, roepnamen die al in het log staan en die in de band map (deze laatste twee wegen zwaarder). De vergelijking houdt rekening met de typische fouten van de mode: in CW verwisselde, verloren of extra punten en strepen (E↔T, S↔H, H↔5), een losse E of T ervoor of erachter, een gesplitst teken of twee samengesmolten (W → AT), een niet herkend teken «*»; in RTTY de verloren letter/cijfer-omschakeling (DLQABC → DL1ABC) en verkeerde bits van de code; in beide de door een verloren spatie aan elkaar geplakte woorden («DL1ABCTEST»). Meerdere kopieën van dezelfde roepnaam met verschillende fouten worden opgeteld. De regels: een gelezen roepnaam die al in een lijst staat **wordt niet veranderd** tenzij met veel sterker bewijs; een die de juiste vorm heeft maar in geen enkele lijst staat (een **nieuw station**) blijft zoals hij is, met het **«?»**, en wordt alleen gecorrigeerd als de kandidaat al in het log of in de band map staat; een tekst die geen roepnaam is («TDL1ABC», «W*WP») wordt alleen gecorrigeerd als de kandidaat duidelijk de waarschijnlijkste is. De **ontvangen tekst wordt nooit herschreven**: in het paneel blijft de gedecodeerde tekst staan; het voorstel «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Uit de decoder: DL1ABC (CQ · gelezen TDL1ABC)) toont de gelezen tekst ernaast; een **onzekere** roepnaam verschijnt met het **«?»** en vager, en gaat in S&P alleen vanzelf in het veld als hij meerdere keren gelijk is binnengekomen zonder correcties (nieuw station), nooit als het een onzekere correctie is; in de band map staat een onzeker SKM-spot cursief met «?» en «forse …» (misschien …, het waarschijnlijkste alternatief), een gecorrigeerd spot vermeldt «letto …» (gelezen …) in het commentaar. In RTTY worden roepnamen die na CQ/TEST/DE/QRZ worden geroepen of herhaald (ook binnen de woorden { } van Repeat Match) gemarkeerd en voorgesteld zoals in CW, maar het veld wordt niet vanzelf ingevuld. In contests die databases verbieden (bv. WRTC) worden alleen de roepnamen uit het log gebruikt. Metingen op de testbank (`YaBench calls`, synthetische audio met echte roepnamen uit MASTER.SCP, één op vijf uit de lijst gehaald als nieuw station): juiste roepnamen in CW van 52 naar 55 % (58 % met de band map), in RTTY met DeepRTTY van 66 naar 68 % (73 % met de band map; bij −12 dB van 24 naar 34 %, 48 % met de band map), geen enkele juiste roepnaam in een verkeerde veranderd en geen enkel nieuw station bedorven; details in tools/bench/README.md.
 
@@ -568,7 +568,7 @@ De gedecodeerde tekst toont geen tijden; met UTC-tijden gaat hij naar het bestan
 | fsk-rts | FSK op de RTS-lijn |
 | fsk-uart | FSK vanaf een seriële poort op 45,45 baud |
 
-**Tono mark** (Mark-toon, standaard 2125 Hz; voor oudere radio's kan 1275 worden gebruikt) en **Shift** (standaard 170 Hz) gelden voor AFSK-zenden en voor de ontvangst.
+**Tono mark** (Mark-toon, standaard 2125 Hz; voor oudere radio's kan 1275 worden gebruikt) en **Shift** (standaard 170 Hz) gelden voor AFSK-zenden en voor de ontvangst. Ze zijn ook te wijzigen in de RTTY-kolom (hieronder, «Ontvangst»). Hamlib geeft de mark-toon van de radio niet door: vul bij FSK hier dezelfde waarde in als in het menu van de radio.
 
 **FSK op DTR/RTS en gedeelde poort.** De FSK-poort is de poort gekozen in **Porta FSK** (FSK-poort); als die leeg is, die van de PTT via lijn, anders die van de CW op DTR/RTS (bv. een interface op COM2), anders die van de CAT. Zo kunnen FSK, CW en PTT op dezelfde poort zitten. Als FSK is gekozen maar de lijn of de poort niet beschikbaar is, **zendt het programma niet** en meldt het dat: met de radio in RTTY zou de AFSK-audio alleen de mark geven.
 
@@ -589,7 +589,7 @@ Onder de ontvangen tekst staat, alleen in RTTY, een paneel van 2–3 regels om v
 
 ### Ontvangst
 
-In RTTY toont het paneel **Testo ricevuto** de tekst van de IonoTTY-engine van OK2ZAW, met daarboven het spectrum en de **verticale waterval** zoals in MMTTY en IonoTTY. In de titel van het paneel:
+In RTTY toont het paneel **Testo ricevuto** (Ontvangen tekst) links de tekst van de IonoTTY-engine van OK2ZAW en rechts een **kolom** met het spectrum en de **verticale waterval**, het **afstemkruis**, de RTTY-instellingen en de bediening voor de **afstemming van de radio** (onder het kruis, of ernaast als het paneel laag is). De statusregel staat in de titel.
 
 | Bediening | Wat het doet |
 |---|---|
@@ -598,8 +598,15 @@ In RTTY toont het paneel **Testo ricevuto** de tekst van de IonoTTY-engine van O
 | AFC | de decoder volgt het midden van het toonpaar binnen ±60 Hz (uit: ±20 Hz). Standaard aan |
 | ATC | egaliseert de twee tonen: selectieve fading (één toon die wegvalt) doet geen tekens verliezen. Standaard aan |
 | { } | Repeat Match aan of uit. Standaard aan |
+| mark / shift | tonen in Hz: intypen en bevestigen met Enter, of pijltjes omhoog/omlaag en muiswiel (±5 Hz). Decoder, waterval, kruis en filter van de radio volgen ze |
+| filter (bv. 250 Hz) | breedte gelezen uit de radio; klik = smal / breed |
+| Altre… (Meer…) | opent Impostazioni › Radio, keyer e audio (Instellingen › Radio, keyer en audio) |
 
-AFC, ATC en { } werken direct en blijven opgeslagen.
+AFC, ATC, { }, mark en shift werken direct en blijven opgeslagen.
+
+**Afstemkruis.** Zoals de XY scope van MMTTY: de mark tekent een horizontale ellips (M), de space een verticale (S). Bij juiste afstemming staan de twee ellipsen recht en vormen ze een kruis; als ze scheef gaan staan en korter worden, is het signaal niet goed afgestemd; als er één verdwijnt, is de shift anders of ontbreekt die toon. Het kruis gebruikt de ingestelde tonen, niet die welke de AFC volgt, zodat je ziet hoeveel je ernaast zit.
+
+**Afstemming van de radio.** Voor wie de radio op afstand gebruikt en de afstemknop niet voor zich heeft: **−** en **+** verschuiven de radio met 1 kHz, 100 Hz of 10 Hz (ingedrukt houden om door te gaan), het muiswiel boven het paneel met 10 Hz (met Shift 100 Hz); de regel RIT verschuift alleen de ontvangst met 10 Hz en een klik op «RIT» zet die op nul. **Centra** (Centreren) verschuift de radio tot het vergrendelde RTTY-signaal op de ingestelde tonen valt. In alle modi werkt het muiswiel ook op de frequentie bovenaan: het cijfer onder de muis verandert. Tijdens het zenden wordt de radio niet verschoven. Als het paneel te klein is, verschijnen de knoppen niet en blijft het muiswiel op de frequentie over.
 
 ### De drie decoders
 
@@ -736,11 +743,13 @@ In WAE-contests dient het paneel **QTC (WAE)** om QTC's te zenden en te ontvange
 | Invio / Ricezione (Zenden / Ontvangen) | of je de QTC's zendt of ontvangt |
 | informatieregel | QTC's uitgewisseld met dat station en hoeveel er nog over zijn (maximum van het reglement, 10 in de WAE) |
 | 10 regels | hhmm, roepnaam, nummer |
-| Prepara dal log (Voorbereiden uit log) | vult de regels met de QSO's die nog niet als QTC zijn gezonden (niet met het station zelf), tot het resterende maximum; vult de serie in en schakelt naar Invio |
-| Trasmetti righe (Regels zenden) | zendt `QTC serie serie` en de regels |
+| Prepara dal log (Voorbereiden uit log) | vult de regels met de QSO's die nog niet als QTC zijn gezonden (niet met het station zelf), tot het resterende maximum; vult de serie in en schakelt naar Invio. Als «Stazione» leeg is, wordt het laatste station uit het log gekozen waaraan je volgens het reglement QTC's mag zenden; als dat niet kan, wordt gemeld waarom. Hetzelfde gebeurt als je met lege regels naar Invio schakelt |
+| Trasmetti righe (Regels zenden) | zendt `QTC serie serie` en de regels; als de regels leeg zijn, worden ze eerst voorbereid en bij de volgende klik gezonden |
 | Registra serie (Serie loggen) | logt de QTC's en maakt de regels leeg |
 
 Vóór het loggen wordt gecontroleerd: roepnaam van het station, serie «nummer/regels» met de werkelijk ingevulde regels, geldige hhmm-tijden (3 cijfers worden er 4 met een nul ervoor), aanwezig nummer, limiet per station. De QTC's tellen mee in de score en in de Cabrillo.
+
+**QTC's in het log.** Elke QTC heeft een eigen regel in het log, op volgorde van tijd en in een andere kleur: in de kolom Modo (Modus) staat «QTC», in Nominativo (Roepnaam) het station waarmee je hem hebt uitgewisseld, in de kolommen van de uitwisseling de serie, de tijd, de roepnaam en het nummer, en achteraan «QTC ricevuto» (QTC ontvangen) of «QTC mandato» (QTC gezonden). Dubbelklik of klik met de rechtermuisknop om hem te corrigeren, Del om hem te verwijderen; Ctrl+Shift+Z maakt dit ongedaan.
 
 **QTC-venster (Alt+Q).** Opent een apart venster voor de roepnaam in het veld of, als dat leeg is, voor de laatste QSO. Als Europeaan opent het in **Ricezione** (Ontvangen): de serie heeft al het aantal mogelijke regels (bv. «/10», of «/3» als je er al 7 hebt ontvangen) en de cursor staat op het nummer van de serie, dat de verzender geeft; regels boven de limiet van 10 QTC's per station zijn uitgeschakeld. In CW en SSB typ je de gedicteerde regels (Enter op het nummer = volgende regel); in RTTY klik je op de regels van de ontvangen tekst of plak je ze in het veld «Riga» (Regel). **Ctrl+Enter** logt de serie. Van buiten Europa (of als je «Invio» (Verzenden) kiest) bereidt het venster de volgende serie voor uit de **wachtrij** van nog niet doorgegeven QSO's: hoogstens 10, nooit de QSO's van het station zelf, binnen de QTC's die met hem nog over zijn, met het serienummer dat volgt op het laatst verzonden; **Trasmetti serie** (Serie zenden) zendt hem (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Als doorgegeven markeren) logt hem en bereidt de volgende voor.
 
@@ -770,6 +779,10 @@ De lijst met radio's komt uit de geladen Hamlib-bibliotheek (anders uit `data/ha
 Als de radio niet antwoordt, probeert het programma het automatisch opnieuw. De uitgelezen frequentie gaat naar de strook; de modus van de radio verandert de modus van het programma (in een contest met alleen FT8/FT4, of met WSJT-X actief, geldt DATA/USB als FT8/FT4). Het programma onthoudt de laatste frequentie op elke band en modus.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (tot ±9900 Hz), getoond in de status van de radio.
+
+**Eigen filter voor elke modus.** Als de modus verandert, vanuit het programma of op de radio, stuurt YA-CONTEST de filterbreedte van die modus naar de radio: standaard 600 Hz in CW, 250 Hz in RTTY, 2400 Hz in SSB. **Ctrl+Shift+F** (of een klik op «Filtro … Hz» (Filter … Hz) in de balk onderaan) schakelt van smal naar breed en omgekeerd; als je het filter op de radio verandert, blijft jouw keuze staan tot de volgende moduswissel. Elke radio heeft zijn eigen breedtes: kiest hij een smallere dan gevraagd, dan probeert het programma de eerstvolgende grotere. Tijdens het zenden blijft het filter ongemoeid; in AM en FM blijft dat van de radio staan. Het werkt met Hamlib (kabel en netwerk), rigctld en IP-TRX-CTRL, als de radio het toelaat.
+
+**RTTY-filter en tonen.** Bij FSK (radio in de modus RTTY) centreert de radio het filter zelf op zijn eigen mark. Bij AFSK staat de radio in LSB-data en ligt het midden van zijn filter op 1500 Hz: met mark 2125 zou een filter van 250 Hz de tonen afsnijden, daarom vraagt het programma de breedte waar ze binnen vallen (1700 Hz). Wil je bij AFSK echt 250 Hz hebben, gebruik dan mark **1415** met shift 170: de tonen vallen dan in het midden van het filter.
 
 ### Netwerkradio's met LAN-audio
 
@@ -1270,7 +1283,7 @@ Bijzonderheden van de Cabrillo, volgens de reglementen:
 - zenderkolom voor WRTC en multi-two;
 - CQ WW RTTY: «DX» voor stations buiten de VS en Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Importeren.** **File › Importa › Log Cabrillo o ADIF…** (Bestand › Importeren › Cabrillo- of ADIF-log…) voegt de QSO's toe aan de geopende contest, waarbij al aanwezige QSO's worden overgeslagen (zelfde roepnaam, band, modus en tijd). **File › Importa › Definizione di contest N1MM (.udc)…** (Bestand › Importeren › N1MM-contestdefinitie (.udc)…) voegt een contest toe (opgeslagen in `contest` in het profiel): controleer punten en multipliers, de UDC beschrijft ze niet allemaal.
+**Importeren.** **File › Importa › Log Cabrillo o ADIF…** (Bestand › Importeren › Cabrillo- of ADIF-log…) voegt de QSO's toe aan de geopende contest, waarbij al aanwezige QSO's worden overgeslagen (zelfde roepnaam, band, modus en tijd). Bij WAE-contesten worden uit het Cabrillo-log (ook dat van N1MM) ook de **QTC's** overgenomen, ontvangen en gezonden, zonder de al aanwezige te herhalen. **File › Importa › Definizione di contest N1MM (.udc)…** (Bestand › Importeren › N1MM-contestdefinitie (.udc)…) voegt een contest toe (opgeslagen in `contest` in het profiel): controleer punten en multipliers, de UDC beschrijft ze niet allemaal.
 
 Het log stuur je naar de organisator via diens website of per e-mail, met het geëxporteerde Cabrillo- (of EDI-)bestand.
 
@@ -1339,6 +1352,16 @@ Met OK wordt de contest heropend en worden de punten herberekend.
 | Tono mark (Hz) (Mark-toon) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Filters van de radio)
+
+| Veld | Standaard | Wat het doet |
+|---|---|---|
+| Filtro per ogni modo (Filter voor elke modus) | aan | bij elke moduswissel neemt de radio het filter van die modus |
+| CW, stretto / largo (Hz) (CW, smal / breed) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, smal / breed) | 250 / 500 | 200–3000, rond de tonen |
+| SSB, stretto / largo (Hz) (SSB, smal / breed) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW-ontvangst)
 
 | Veld | Standaard | Wat het doet |
@@ -1346,7 +1369,7 @@ Met OK wordt de contest heropend en worden de punten herberekend.
 | Decodificatore CW (CW-decoder) | aan | CW-tekst uit de audio-ingang |
 | DeepCW | aan waar beschikbaar | grijs als het model of ONNX Runtime ontbreekt (Windows 7-pakket) |
 | Numeri abbreviati (Afgekorte cijfers) | aan | in het ontvangen volgnummer N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (CW-filter van de radio) | 500 | breedte van het filter van de radio: de decoder zoekt daar en de waterval toont het |
+| Filtro CW della radio (Hz) (CW-filter van de radio) | 500 | breedte die geldt als de radio de zijne niet doorgeeft: de decoder zoekt daar en de waterval toont haar |
 | Pitch CW (Hz) (CW-pitch) | 600 | CW-toon bij ontvangst, ingesteld op de radio |
 | Nominativo dal decodificatore (Roepnaam uit de decoder) | aan | in S&P gaat de herkende roepnaam vanzelf in het lege veld; in RUN wordt hij alleen voorgesteld |
 | Decodifica guidata da MASTER.SCP e call history (Begeleide decodering met MASTER.SCP en call history) | aan | roepnamen van de decoder en de skimmers (CW en RTTY) vergeleken met MASTER.SCP, call history, log en band map; onzekere met «?», ontvangen tekst nooit herschreven |
@@ -1389,7 +1412,7 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 |---|---|
 | File (Bestand) | Nieuwe contest, Log openen, Logmap openen; **Esporta** (Exporteren: Cabrillo, ADIF, EDI, CSV, QSL-etiketten, scoreoverzicht); **Importa** (Importeren: Cabrillo- of ADIF-log, N1MM-definitie, N1MM-macro's); Hele log naar Club Log versturen; Hele log naar QLog versturen; EDI-logs klaarmaken voor verzending; Reglementcontrole; Afsluiten (Alt+E) |
 | Modifica (Bewerken) | Laatste wijziging aan het log ongedaan maken (Ctrl+Shift+Z); Geselecteerde of laatste QSO bewerken (Ctrl+Shift+S); Geselecteerde QSO verwijderen (Del); Geselecteerde QSO niet tellen / weer tellen (X-QSO); Notitie bij de lopende QSO (Alt+N) |
-| Visualizza (Beeld) | Multipliers per band en per mode (Ctrl+M); Activiteitsuren en pauzes (Ctrl+O); Verloop van de rate (Ctrl+R); Score (Alt+S); Band map tonen/verbergen (Ctrl+A); Panadapter (SDRplay / IC-7610); Kaart in VHF-contests ja/nee; Logregels (alle, laatste 5, 10, 15, 20); Indeling van de panelen; Lettertypen en grootte; **Tema** (Thema: de zes thema's van NBMODES plus Arancione, Verde en Rosso) |
+| Visualizza (Beeld) | Multipliers per band en per mode (Ctrl+M); Activiteitsuren en pauzes (Ctrl+O); Verloop van de rate (Ctrl+R); Score (Alt+S); Band map tonen/verbergen (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter van de radio smal / breed (Ctrl+Shift+F); Kaart in VHF-contests ja/nee; Logregels (alle, laatste 5, 10, 15, 20); Indeling van de panelen; Lettertypen en grootte; **Tema** (Thema: de zes thema's van NBMODES plus Arancione, Verde en Rosso) |
 | Impostazioni (Instellingen) | Station; Gegevens en categorie van deze contest; Radio, keyer en audio; Netwerk; Macro's en spraakberichten (met de knop voor de map `voce`); **Banche dati** (Databases: cty.dat en MASTER.SCP downloaden, de map `dati` openen, IOTA-lijst: downloadpagina en map, databases opnieuw laden) |
 | Aiuto (Help) | Handleiding (Shift+F1; zoeken in de tekst Ctrl+F, volgende resultaat F3), Handleiding als PDF, Sneltoetsen (Alt+H); Gewijzigde reglementen, Reglementen nu controleren; Programma-updates (Nu controleren, Nu installeren, automatische controle, installatie bij het sluiten, testversies); diagnosebestand; Info en credits |
 
@@ -1414,6 +1437,7 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 | Ctrl+A | toont of verbergt de bandmap / cluster |
 | Ctrl+O | activiteitsuren en pauzes (hoofdstuk 5) |
 | Ctrl+B / Ctrl+Shift+B | draait de rotor naar het station / stopt de rotor |
+| Ctrl+Shift+F | filter van de radio smal / breed in CW, RTTY en SSB (hoofdstuk 10) |
 | Ctrl+Shift+N | ruisonderdrukking in SSB (RNNoise) aan / uit; alleen te horen via de koptelefoon die op de pc is aangesloten (hoofdstuk 9) |
 | Alt+F3 | spot naar het cluster van de roepnaam in het veld (of van het laatste QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: de eigen roepnaam op de huidige frequentie (controleer of het reglement het toestaat) |
@@ -1458,7 +1482,7 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 
 | Muis | Waar | Wat het doet |
 |---|---|---|
-| klik / rechtsklik | modusknop | volgende modus / alle modi |
+| klik / rechtsklik | modusknop | volgende modus (op HF ook RTTY) / alle modi |
 | rechtsklik | F-knop | opent de macro van die toets |
 | klik | band in de strook | QSY naar die band |
 | klik / Ctrl+klik | status van de eindtrap | OPER/STBY / reset van de alarmen |

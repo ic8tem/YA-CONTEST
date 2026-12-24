@@ -113,9 +113,14 @@ public sealed class RigctldRig : RigBase
     {
         var f = Get("f", 1) ?? throw new IOException("rigctld: frequenza non leggibile");
         double khz = D(f[0]) / 1000.0;
-        string raw = State.RawMode; var mode = State.Mode;
+        string raw = State.RawMode; var mode = State.Mode; int width = State.FilterHz;
         var m = Get("m", 2);
-        if (m != null) { raw = m[0].Trim(); mode = MapReadMode(raw); }
+        if (m != null)
+        {
+            raw = m[0].Trim(); mode = MapReadMode(raw);
+            width = int.TryParse(m[1]?.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int w) && w is > 0 and < 100_000 ? w : 0;
+            CheckFilter(raw, width);
+        }
         bool split = State.Split; double? tx = State.TxFreqKHz; int rit = State.RitHz;
         if (_pollCount++ % 4 == 0)
         {
@@ -136,7 +141,7 @@ public sealed class RigctldRig : RigBase
                 if (j == null) _ritReadable = false; else rit = (int)D(j[0]);
             }
         }
-        Publish(State with { FreqKHz = khz, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit });
+        Publish(State with { FreqKHz = khz, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width });
     }
 
     protected override void OnCommandError(Exception ex)
@@ -148,6 +153,7 @@ public sealed class RigctldRig : RigBase
 
     protected override void DoSetFreq(double khz) => Set("F " + Hz(khz));
     protected override void DoSetMode(string m) => Set("M " + m + " -1");
+    protected override void DoSetFilter(string m, int hz) => Set("M " + m + " " + hz.ToString(CultureInfo.InvariantCulture));
     protected override void DoSetPtt(bool on) => Set(on ? "T 1" : "T 0");
     protected override void DoSetSplit(bool on, double? txKHz)
     {

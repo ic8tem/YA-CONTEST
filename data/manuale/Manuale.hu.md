@@ -142,7 +142,7 @@ Fentről lefelé:
 ### Rádiósáv
 
 - **Frekvencia** kHz-ben, a rádióból kiolvasva.
-- **Üzemmódgomb**. Kattintás: a verseny üzemmódjai közül a következő. Jobb gomb: minden üzemmód (CW, SSB, RTTY, PSK, FT8, FT4, FM). A versenykiírásban nem szereplő üzemmód jelölése «non previsto dal regolamento: QSO a 0 punti» (a kiírás nem engedi: 0 pontos QSO).
+- **Üzemmódgomb**. Kattintás: a verseny üzemmódjai közül a következő; rövidhullámon az RTTY is sorra kerül, ha a verseny nem engedi (figyelmeztetés emlékeztet, hogy ezek a QSO-k 0 pontot érnek). Jobb gomb: minden üzemmód (CW, SSB, RTTY, PSK, FT8, FT4, FM). A versenykiírásban nem szereplő üzemmód jelölése «non previsto dal regolamento: QSO a 0 punti» (a kiírás nem engedi: 0 pontos QSO).
 - **RUN / S&P**. Kattintás: váltás a kettő között (Alt+U is). RUN módban a gomb sárga.
 - **TUNE**: vivő hangoláshoz (10. fejezet). Hangolás közben a gomb színt vált és számolja a másodperceket.
 - **A rádió állapota**: a rádió neve és a kapcsolat állapota, split, RIT, billentyűző és CW-sebesség, a forgató azimutja, esetleges RTTY-hibák.
@@ -531,7 +531,7 @@ Beállított CW-billentyűző kell; más üzemmódban a program ezt írja: «Tas
 
 Bekapcsolt **Decodificatore CW** (CW-dekóder; alapértelmezés szerint be) esetén CW üzemmódban a **Testo ricevuto** (Vett szöveg) panel a rádió hangbemenetéről dekódolt szöveget mutatja, fölötte a **vízszintes vízeséssel**. A dekóder az IZ0JNY-féle CWKey-ből származik.
 
-- A dekóder a **Filtro CW della radio** (A rádió CW-szűrője; alapértelmezés 500 Hz) sávján belül, a **Pitch CW** (CW-hangmagasság; alapértelmezés 600 Hz) körül ragadja meg a jelet, és követi.
+- A dekóder a rádióból kiolvasott CW-szűrőn belül (ha a rádió nem közli, a **Filtro CW della radio**, azaz A rádió CW-szűrője mezőbe írt szélességen belül, alapértelmezés 500 Hz), a **Pitch CW** (CW-hangmagasság; alapértelmezés 600 Hz) körül ragadja meg a jelet, és követi.
 - A **DeepCW** (e04 neurális hálózata, IZ0JNY átültetése) sokkal jobban veszi a gyenge és QSB-s jeleket, körülbelül 2 másodperces szövegkéséssel; a sebesség és a jelbefogás a klasszikus dekóderé marad. A Windows 7-es csomagban nincs benne.
 - A panel állapotsora mutatja a sebességet («~» jellel, amíg nincs befogva), a dekódolt frekvenciát, a hangmagasságot, az SNR-t, és hogy a DeepCW aktív-e.
 
@@ -551,7 +551,7 @@ A dekódolt szöveg nem mutat időpontokat; UTC-időpontokkal a `log/decodifica_
 
 **Hívójelek a dekóderből.** A program olvassa a dekódolt szöveget, és akkor is kinyeri belőle a hívójelet, ha «összegabalyodva» érkezik, ahogy valódi jeleknél történik: a «CQCQW3RJ W3R J W3RJ» szövegben leválasztja az elé tapadt CQ-t, összeilleszti a széttört darabokat («W3R J» → W3RJ), és a többször ismétlődő alakot tartja meg. Egy hívójel akkor érvényes, ha kétszer érkezett, vagy CQ, TEST, DE vagy QRZ után; a MASTER.SCP, a call history és a napló megerősíti (amelyet az adatbázisok nem ismernek, annak ismétlődnie is kell, és CQ után is kell állnia). Ha felismeri, a hívójel **zöld** lesz a vett szövegben (a «CQCQW3RJ»-re kattintva W3RJ kerül a mezőbe), a mező alatt és a check partial tetején megjelenik a **«Dal decodificatore: W3RJ (CQ)»** (A dekóderből) felirat (kattintás = a mezőbe), és a band mapben **SKM** spot keletkezik a frekvenciáján. **S&P**-ben, ha a hívójelmező üres, a hívójel magától odakerül (**Nominativo dal decodificatore** (Hívójel a dekóderből) mező, alapból bekapcsolva; duplánál soha); **RUN**-ban a mező érintetlen marad: elég egy kattintás. 150 Hz-nél nagyobb QSY után elölről kezdi.
 
-**Hang-skimmer (a vevő áteresztősávja).** Az alapból bekapcsolt mezővel a rádió ugyanazon hangja egy skimmerhez is eljut, amely **egyszerre dekódolja a szűrőn belüli összes CW-t** (200-tól 3200 Hz-es hangig, legfeljebb 8 jelet, a legerősebbeket először, akár csak 70 Hz-es távolságban), nem csak a pitch-en lévőt. A **CQ-t vagy TEST-et** hívó (pl. «CQ IZ0JNY», «TEST IZ0JNY») vagy ismétlődő hívójelek **SKM** spotként kerülnek a band mapbe (világoskék rombusz, «SKM nn wpm»), a valódi frekvencián: dial + (hang − pitch), CW-R-ben fordítva. Hogy többet lásson, érdemes széles szűrőt használni (2,4–3 kHz); adás közben a skimmer nem figyel, és minden QSY-nál újraindul. A panel állapotsora mutatja, hány csatorna van nyitva és hány spotot adott. Jól bírja a tiszta jeleket kb. 5 dB-től a zaj fölött 500 Hz-ben (kb. 10 dB a saját 31 Hz-es csatornájában), 38 WPM-en is; QRM, erős QSB vagy szabálytalan kézi billentyűzés mellett karaktereket veszíthet vagy téveszthet, ezért csak az számít, ami ismétlődik vagy CQ/TEST után jön.
+**Hang-skimmer (a vevő áteresztősávja).** Az alapból bekapcsolt mezővel a rádió ugyanazon hangja egy skimmerhez is eljut, amely **egyszerre dekódolja a szűrőn belüli összes CW-t** (200-tól 3200 Hz-es hangig, legfeljebb 8 jelet, a legerősebbeket először, akár csak 70 Hz-es távolságban), nem csak a pitch-en lévőt. A **CQ-t vagy TEST-et** hívó (pl. «CQ IZ0JNY», «TEST IZ0JNY») vagy ismétlődő hívójelek **SKM** spotként kerülnek a band mapbe (világoskék rombusz, «SKM nn wpm»), a valódi frekvencián: dial + (hang − pitch), CW-R-ben fordítva. Hogy többet lásson, érdemes széles szűrőt használni (2,4–3 kHz): a CW saját szűrője alapértelmezés szerint 600 Hz, a Ctrl+Shift+F billentyűkkel vagy a beállításokban szélesíthető (10. fejezet); adás közben a skimmer nem figyel, és minden QSY-nál újraindul. A panel állapotsora mutatja, hány csatorna van nyitva és hány spotot adott. Jól bírja a tiszta jeleket kb. 5 dB-től a zaj fölött 500 Hz-ben (kb. 10 dB a saját 31 Hz-es csatornájában), 38 WPM-en is; QRM, erős QSB vagy szabálytalan kézi billentyűzés mellett karaktereket veszíthet vagy téveszthet, ezért csak az számít, ami ismétlődik vagy CQ/TEST után jön.
 
 **MASTER.SCP és call history által vezetett dekódolás.** A bekapcsolt mezővel (alapértelmezés; Impostazioni › Radio, keyer e audio (Beállítások › Rádió, billentyűző és hang), CW-re és RTTY-re érvényes) a dekóder és a skimmerek hívójeleit összeveti azokkal, amelyeket hallani várható: MASTER.SCP/Master.dta, call history, a naplóban már szereplő és a band mapen lévő hívójelek (ez utóbbi kettő többet nyom). Az összevetés figyelembe veszi az üzemmód jellegzetes hibáit: CW-ben a felcserélt, elveszett vagy fölösleges pontokat és vonásokat (E↔T, S↔H, H↔5), egy elé vagy mögé került hamis E-t vagy T-t, egy kettétört vagy két összeolvadt karaktert (W → AT), egy fel nem ismert «*» karaktert; RTTY-ben az elveszett betű/szám váltást (DLQABC → DL1ABC) és a kód hibás bitjeit; mindkettőben az elveszett szóköz miatt összetapadt szavakat («DL1ABCTEST»). Ugyanannak a hívójelnek különböző hibájú példányai összeadódnak. A szabályok: a beolvasott hívójel, amely már szerepel egy listában, **nem változik**, hacsak nincs sokkal erősebb bizonyíték; amelyiknek helyes a formája, de egyik listában sincs (**új állomás**), úgy marad, ahogy van, **«?»**-lel, és csak akkor javítódik, ha a jelölt már a naplóban vagy a band mapen van; a nem hívójel szöveg («TDL1ABC», «W*WP») csak akkor javítódik, ha a jelölt egyértelműen a legvalószínűbb. A **vett szöveget soha nem írja át**: a panelen a dekódolt marad; a «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (A dekóderből: DL1ABC (CQ · olvasva TDL1ABC)) javaslat mellette mutatja a beolvasott szöveget; a **bizonytalan** hívójel **«?»**-lel és halványabban jelenik meg, és S&P-ben csak akkor kerül magától a mezőbe, ha többször ugyanúgy, javítás nélkül érkezett (új állomás), bizonytalan javítás esetén soha; a band mapen a bizonytalan SKM spot dőlt betűs, «?»-lel és «forse …» (talán …) megjegyzéssel (a legvalószínűbb alternatíva), a javított spot megjegyzésében «letto …» (olvasva …) áll. RTTY-ben a CQ/TEST/DE/QRZ után hívott vagy ismételt hívójeleket (a Repeat Match { } szavaiban is) kiemeli és felajánlja, mint CW-ben, de a mezőt nem tölti ki magától. Az adatbázisokat tiltó versenyekben (pl. WRTC) csak a napló hívójeleit használja. Mérések a próbapadon (`YaBench calls`, szintetikus hang a MASTER.SCP valódi hívójeleivel, ötből egy új állomásként kivéve a listából): helyes hívójelek CW-ben 52-ről 55 %-ra (58 % band mappel), RTTY-ben DeepRTTY-vel 66-ról 68 %-ra (73 % band mappel; −12 dB-nél 24-ről 34 %-ra, 48 % band mappel), egyetlen helyes hívójel sem változott hibássá, és egyetlen új állomás sem romlott el; részletek a tools/bench/README.md-ben.
 
@@ -568,7 +568,7 @@ A dekódolt szöveg nem mutat időpontokat; UTC-időpontokkal a `log/decodifica_
 | fsk-rts | FSK az RTS vonalon |
 | fsk-uart | FSK egy soros portról 45,45 baudon |
 
-A **Tono mark** (Mark-hang; alapértelmezés 2125 Hz; régi rádióknál 1275 is használható) és a **Shift** (alapértelmezés 170 Hz) az AFSK-adásra és a vételre is érvényes.
+A **Tono mark** (Mark-hang; alapértelmezés 2125 Hz; régi rádióknál 1275 is használható) és a **Shift** (alapértelmezés 170 Hz) az AFSK-adásra és a vételre is érvényes. Az RTTY-oszlopban is módosíthatók (lentebb, «Vétel»). A Hamlib nem adja meg a rádió mark-hangját: FSK-ban írja be ide ugyanazt az értéket, amely a rádió menüjében szerepel.
 
 **FSK DTR/RTS-en és közös port.** Az FSK-port a **Porta FSK** (FSK-port) mezőben választott port; ha üres, a vonalas PTT portja, ennek hiányában a DTR/RTS-es CW portja (pl. egy COM2-n lévő interfész), ennek hiányában a CAT portja. Így az FSK, a CW és a PTT ugyanazon a porton lehet. Ha FSK van kiválasztva, de a vonal vagy a port nem elérhető, a program **nem ad**, és ezt jelzi: RTTY módban lévő rádiónál az AFSK-hang csak markot adna.
 
@@ -589,7 +589,7 @@ A vett szöveg alatt, csak RTTY-ben, van egy 2–3 soros mező szabad szöveg í
 
 ### Vétel
 
-RTTY-ben a **Testo ricevuto** (Vett szöveg) panel az OK2ZAW-féle IonoTTY motor szövegét mutatja, fölötte a spektrummal és a **függőleges vízeséssel**, mint az MMTTY-ben és az IonoTTY-ben. A panel címsorában:
+RTTY-ben a **Testo ricevuto** (Vett szöveg) panel bal oldalán az OK2ZAW-féle IonoTTY motor szövege látható, jobb oldalán pedig egy **oszlop** a spektrummal és a **függőleges vízeséssel**, a **hangolókereszttel**, az RTTY-beállításokkal és a **rádió hangolásának** kezelőszerveivel (a kereszt alatt, vagy alacsony panelnél mellette). Az állapotsor a címsorban van.
 
 | Vezérlő | Mit csinál |
 |---|---|
@@ -598,8 +598,15 @@ RTTY-ben a **Testo ricevuto** (Vett szöveg) panel az OK2ZAW-féle IonoTTY motor
 | AFC | a dekóder ±60 Hz-en belül követi a hangpár közepét (kikapcsolva: ±20 Hz). Alapértelmezés szerint be |
 | ATC | kiegyenlíti a két hangot: a szelektív fading (az egyik hang eltűnése) nem okoz karaktervesztést. Alapértelmezés szerint be |
 | { } | Repeat Match be vagy ki. Alapértelmezés szerint be |
+| mark / shift | hangok Hz-ben: beírhatók és Enterrel jóváhagyhatók, vagy a fel/le nyilakkal és az egérgörgővel állíthatók (±5 Hz). A dekóder, a vízesés, a kereszt és a rádió szűrője követi őket |
+| szűrő (pl. 250 Hz) | a rádióból kiolvasott szélesség; kattintás = keskeny / széles |
+| Altre… (Továbbiak…) | megnyitja az Impostazioni › Radio, keyer e audio (Beállítások › Rádió, billentyűző és hang) ablakot |
 
-Az AFC, az ATC és a { } azonnal érvényes, és mentésre kerül.
+Az AFC, az ATC, a { }, a mark és a shift azonnal érvényes, és mentésre kerül.
+
+**Hangolókereszt.** Olyan, mint az MMTTY XY scope-ja: a mark vízszintes ellipszist rajzol (M), a space függőlegeset (S). Helyes hangolásnál a két ellipszis egyenesen áll és keresztet alkot; ha megdőlnek és megrövidülnek, a jel el van hangolva; ha az egyik eltűnik, más a shift, vagy hiányzik az a hang. A kereszt a beállított hangokat használja, nem az AFC által követetteket, így látszik, mennyi hiányzik még a pontos hangoláshoz.
+
+**A rádió hangolása.** Azoknak, akik távolról használják a rádiót, és nincs előttük a hangológomb: a **−** és a **+** 1 kHz-cel, 100 Hz-cel vagy 10 Hz-cel hangolja el a rádiót (nyomva tartva folyamatosan), az egérgörgő a panel fölött 10 Hz-cel (Shifttel 100 Hz-cel); a RIT sora csak a vételt tolja el 10 Hz-enként, a «RIT»-re kattintva pedig nullázódik. A **Centra** (középre) addig hangolja a rádiót, amíg a befogott RTTY-jel a beállított hangokra nem kerül. A görgő minden üzemmódban a fenti frekvencián is működik: az egér alatti számjegy változik. Adás közben a rádió nem hangolódik el. Ha a panel túl kicsi, a gombok nem jelennek meg, és marad a görgő a frekvencián.
 
 ### A három dekóder
 
@@ -736,11 +743,13 @@ A WAE-versenyekben a **QTC (WAE)** panel a QTC-k küldésére és vételére szo
 | Invio / Ricezione (küldés / vétel) | QTC-t küld vagy vesz |
 | információs sor | az ezzel az állomással cserélt QTC-k és hány van még hátra (a kiírás szerinti maximum, WAE-ben 10) |
 | 10 sor | hhmm, hívójel, szám |
-| Prepara dal log (előkészítés a naplóból) | kitölti a sorokat a QTC-ként még el nem küldött QSO-kkal (nem magával az állomással), a hátralévő maximumig; kitölti a sorozatot, és Invio-ra vált |
-| Trasmetti righe (sorok kiadása) | kiadja a `QTC serie serie` szöveget és a sorokat |
+| Prepara dal log (előkészítés a naplóból) | kitölti a sorokat a QTC-ként még el nem küldött QSO-kkal (nem magával az állomással), a hátralévő maximumig; kitölti a sorozatot, és Invio-ra vált. Ha a «Stazione» üres, a napló utolsó olyan állomását választja, amelynek a szabályzat szerint küldhető QTC; ha nincs ilyen, megmondja, miért. Ugyanez történik, ha üres sorokkal vált Invio-ra |
+| Trasmetti righe (sorok kiadása) | kiadja a `QTC serie serie` szöveget és a sorokat; ha a sorok üresek, előbb előkészíti őket, és a következő kattintásra adja ki |
 | Registra serie (sorozat rögzítése) | rögzíti a QTC-ket és kiüríti a sorokat |
 
 Rögzítés előtt ellenőrzi: az állomás hívójelét, a «szám/sorok» sorozatot a ténylegesen kitöltött sorokkal, az érvényes hhmm időpontokat (a 3 számjegyből elé írt nullával 4 lesz), a szám meglétét, az állomásonkénti korlátot. A QTC-k beszámítanak a pontszámba és bekerülnek a Cabrillóba.
+
+**QTC a naplóban.** Minden QTC-nek saját sora van a naplóban, időrendben és más színnel: a Modo oszlopban «QTC» áll, a Nominativo oszlopban az az állomás, amellyel a QTC-t cserélte, a csere oszlopaiban a sorozat, az idő, a hívójel és a szám, a végén pedig «QTC ricevuto» (vett QTC) vagy «QTC mandato» (küldött QTC). Dupla kattintással vagy a jobb gombbal javítható, a Delete törli; a Ctrl+Shift+Z visszavonja a módosítást.
 
 **QTC-ablak (Alt+Q).** Külön ablakot nyit a mezőben lévő hívójelhez, vagy ha az üres, az utolsó QSO-hoz. Európaiként **Ricezione** (Vétel) módban nyílik: a sorozatban már benne van a lehetséges sorok száma (pl. «/10», vagy «/3», ha már 7-et vett), a kurzor pedig a sorozat számán áll, amelyet a küldő ad meg; az állomásonkénti 10 QTC-s korláton túli sorok ki vannak kapcsolva. CW-ben és SSB-ben írja be a diktált sorokat (Enter a számon = következő sor); RTTY-ben kattintson a vett szöveg soraira, vagy illessze be őket a «Riga» (Sor) mezőbe. A **Ctrl+Enter** rögzíti a sorozatot. Európán kívülről (vagy ha az «Invio» (Küldés) lehetőséget választja) az ablak a még át nem adott QSO-k **sorából** készíti elő a következő sorozatot: legfeljebb 10, soha nem magának az állomásnak a QSO-it, a vele még hátralévő QTC-k keretén belül, az utoljára küldött utáni sorozatszámmal; a **Trasmetti serie** (Sorozat adása) elküldi (`QTC 3/10 3/10 1234 DL1ABC 567 …`), a **Segna come passati** (Megjelölés átadottként) rögzíti és előkészíti a következőt.
 
@@ -770,6 +779,10 @@ A rádiók listája a betöltött Hamlib könyvtárból származik (ennek hiány
 Ha a rádió nem válaszol, a program magától újrapróbálkozik. A kiolvasott frekvencia a rádiósávba kerül; a rádió üzemmódja megváltoztatja a program üzemmódját (csak FT8/FT4 versenyben, vagy aktív WSJT-X esetén a DATA/USB FT8/FT4-nek számít). A program megjegyzi az utolsó frekvenciát minden sávon és üzemmódban.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (legfeljebb ±9900 Hz), a rádió állapotában látható.
+
+**Külön szűrő minden üzemmódhoz.** Amikor az üzemmód megváltozik, akár a programból, akár a rádión, a YA-CONTEST elküldi a rádiónak az adott üzemmód szűrőszélességét: alapértelmezés szerint CW-ben 600 Hz, RTTY-ben 250 Hz, SSB-ben 2400 Hz. A **Ctrl+Shift+F** (vagy kattintás az alsó sávon a «Filtro … Hz» (Szűrő … Hz) feliratra) a keskeny és a széles szűrő között vált; ha a rádión állít szűrőt, a választása az üzemmód váltásáig megmarad. Minden rádiónak megvannak a saját szélességei: ha a kértnél keskenyebbet választ, a program a következővel próbálkozik. Adás közben a szűrő nem változik; AM-ben és FM-ben a rádió szűrője marad. Hamlibbel (kábelen és hálózaton), rigctld-vel és IP-TRX-CTRL-lel működik, ha a rádió engedi.
+
+**RTTY-szűrő és hangok.** FSK-ban (a rádió RTTY üzemmódban van) a szűrőt maga a rádió állítja középre a saját mark-hangjához. AFSK-ban a rádió adat-LSB üzemmódban van, és a szűrőjének közepe 1500 Hz: 2125-ös mark mellett egy 250 Hz-es szűrő levágná a hangokat, ezért a program akkora szélességet kér, amelybe beleférnek (1700 Hz). Ha AFSK-ban valóban 250 Hz-et szeretne, használjon **1415**-ös markot 170-es shifttel: a hangok ekkor a szűrő közepére esnek.
 
 ### Hálózati rádiók LAN-hanggal
 
@@ -1270,7 +1283,7 @@ A Cabrillo sajátosságai a versenykiírások szerint:
 - adóoszlop a WRTC és a multi-two esetén;
 - CQ WW RTTY: «DX» az USA-n és Kanadán kívüli állomásoknak; IOTA: CATEGORY-DXPEDITION.
 
-**Importálás.** A **File › Importa › Log Cabrillo o ADIF…** (Fájl › Importálás › Cabrillo- vagy ADIF-napló…) hozzáadja a QSO-kat a megnyitott versenyhez, a már meglévőket (azonos hívójel, sáv, üzemmód és időpont) kihagyva. A **File › Importa › Definizione di contest N1MM (.udc)…** (Fájl › Importálás › N1MM versenydefiníció (.udc)…) hozzáad egy versenyt (a profil `contest` mappájába mentve): ellenőrizze a pontokat és a szorzókat, az UDC nem írja le mindet.
+**Importálás.** A **File › Importa › Log Cabrillo o ADIF…** (Fájl › Importálás › Cabrillo- vagy ADIF-napló…) hozzáadja a QSO-kat a megnyitott versenyhez, a már meglévőket (azonos hívójel, sáv, üzemmód és időpont) kihagyva. A WAE-versenyeknél a Cabrillo-fájlból (az N1MM-éből is) a **QTC-k** is bekerülnek, a vettek és a küldöttek egyaránt, a már meglévők ismétlése nélkül. A **File › Importa › Definizione di contest N1MM (.udc)…** (Fájl › Importálás › N1MM versenydefiníció (.udc)…) hozzáad egy versenyt (a profil `contest` mappájába mentve): ellenőrizze a pontokat és a szorzókat, az UDC nem írja le mindet.
 
 A napló beküldése a szervezőnek az ő honlapján vagy e-mailben történik, az exportált Cabrillo- (vagy EDI-) fájllal.
 
@@ -1339,6 +1352,16 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 | Tono mark (Hz) (mark-hang, Hz) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (A rádió szűrői)
+
+| Mező | Alapértelmezés | Mit csinál |
+|---|---|---|
+| Filtro per ogni modo (szűrő minden üzemmódhoz) | be | minden üzemmódváltáskor a rádió az adott üzemmód szűrőjét kapja |
+| CW, stretto / largo (Hz) (CW, keskeny / széles, Hz) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, keskeny / széles, Hz) | 250 / 500 | 200–3000, a hangok körül |
+| SSB, stretto / largo (Hz) (SSB, keskeny / széles, Hz) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW-vétel)
 
 | Mező | Alapértelmezés | Mit csinál |
@@ -1346,7 +1369,7 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 | Decodificatore CW (CW-dekóder) | be | CW-szöveg a hangbemenetről |
 | DeepCW | be, ahol elérhető | szürke, ha a modell vagy az ONNX Runtime hiányzik (Windows 7-es csomag) |
 | Numeri abbreviati (rövidített számok) | be | a vett sorszámban N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (a rádió CW-szűrője, Hz) | 500 | a rádió szűrőjének szélessége: a dekóder ebben keres, a vízesés ezt mutatja |
+| Filtro CW della radio (Hz) (a rádió CW-szűrője, Hz) | 500 | akkor használt szélesség, ha a rádió nem közli a sajátját: a dekóder ebben keres, a vízesés ezt mutatja |
 | Pitch CW (Hz) (CW-hangmagasság, Hz) | 600 | a rádión beállított vételi CW-hangmagasság |
 | Nominativo dal decodificatore (hívójel a dekóderből) | be | S&P-ben a felismert hívójel magától az üres mezőbe kerül; RUN-ban csak javaslat |
 | Decodifica guidata da MASTER.SCP e call history (MASTER.SCP és call history által vezetett dekódolás) | be | a dekóder és a skimmerek hívójelei (CW és RTTY) összevetve a MASTER.SCP-vel, a call historyval, a naplóval és a band mappel; a bizonytalanok «?»-lel, a vett szöveg soha nincs átírva |
@@ -1389,7 +1412,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 |---|---|
 | File | Új verseny, Napló megnyitása, Naplómappa megnyitása; **Esporta** (Exportálás: Cabrillo, ADIF, EDI, CSV, QSL-címkék, összesítés); **Importa** (Importálás: Cabrillo- vagy ADIF-napló, N1MM-definíció, N1MM-makrók); A teljes napló elküldése a Club Lognak; A teljes napló elküldése a QLognak; EDI-naplók előkészítése beküldésre; Szabályzat-ellenőrzés; Kilépés (Alt+E) |
 | Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); A kijelölt QSO ne számítson / újra számítson (X-QSO); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
-| Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
+| Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); A rádió szűrője keskeny / széles (Ctrl+Shift+F); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
 | Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek (gombbal a `voce` mappához); **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése) |
 | Aiuto (Súgó) | Kézikönyv (Shift+F1; keresés a szövegben Ctrl+F, következő találat F3), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések (Ellenőrzés most, Telepítés most, automatikus ellenőrzés, telepítés bezáráskor, tesztverziók); diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
 
@@ -1414,6 +1437,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Ctrl+A | megjeleníti vagy elrejti a sávtérképet / clustert |
 | Ctrl+O | aktív órák és szünetek (5. fejezet) |
 | Ctrl+B / Ctrl+Shift+B | az állomás felé forgat / megállítja a forgatót |
+| Ctrl+Shift+F | a rádió szűrője keskeny / széles CW-ben, RTTY-ben és SSB-ben (10. fejezet) |
 | Ctrl+Shift+N | zajcsökkentés SSB-ben (RNNoise) be / ki; csak a PC-hez csatlakoztatott fejhallgatón hallható (9. fejezet) |
 | Alt+F3 | spot a clusterbe a mezőben lévő hívójelről (vagy az utolsó QSO-ról) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: a saját hívójel az aktuális frekvencián (ellenőrizze, hogy a szabályzat megengedi-e) |
@@ -1458,7 +1482,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 
 | Egér | Hol | Mit csinál |
 |---|---|---|
-| kattintás / jobb gomb | üzemmódgomb | következő üzemmód / minden üzemmód |
+| kattintás / jobb gomb | üzemmódgomb | következő üzemmód (rövidhullámon az RTTY is) / minden üzemmód |
 | jobb gomb | F gomb | megnyitja annak a billentyűnek a makróját |
 | kattintás | sáv a rádiósávban | QSY arra a sávra |
 | kattintás / Ctrl+kattintás | az erősítő állapota | OPER/STBY / riasztások törlése |

@@ -142,7 +142,7 @@ Iš viršaus į apačią:
 ### Transiverio juosta
 
 - **Dažnis** kHz, nuskaitytas iš transiverio.
-- **Režimo mygtukas**. Spustelėjimas: kitas režimas iš varžybų režimų. Dešinysis spustelėjimas: visi režimai (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režimas, kurio nuostatai nenumato, pažymimas «non previsto dal regolamento: QSO a 0 punti» (nenumatyta nuostatuose: QSO už 0 taškų).
+- **Režimo mygtukas**. Spustelėjimas: kitas režimas iš varžybų režimų; HF diapazonuose pereinama ir per RTTY, kai varžybos jo nenumato (įspėjimas primena, kad QSO verti 0 taškų). Dešinysis spustelėjimas: visi režimai (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režimas, kurio nuostatai nenumato, pažymimas «non previsto dal regolamento: QSO a 0 punti» (nenumatyta nuostatuose: QSO už 0 taškų).
 - **RUN / S&P**. Spustelėjimas: perjungia iš vieno į kitą (taip pat Alt+U). RUN režime mygtukas geltonas.
 - **TUNE**: nešlys derinimui (10 skyrius). Derinant mygtukas pakeičia spalvą ir skaičiuoja sekundes.
 - **Transiverio būsena**: transiverio pavadinimas ir ryšio būsena, split, RIT, manipuliatorius ir CW greitis, sukimo įrenginio azimutas, galimos RTTY klaidos.
@@ -531,7 +531,7 @@ Reikia sukonfigūruoto CW manipuliatoriaus; kitame režime programa praneša «T
 
 Kai įjungtas **Decodificatore CW** (CW dekoderis; numatytasis), CW režime skydelis **Testo ricevuto** (Priimtas tekstas) rodo tekstą, dekoduotą iš transiverio garso įėjimo, o virš jo – **horizontalų krioklį**. Dekoderis kilęs iš IZ0JNY CWKey.
 
-- Dekoderis užsifiksuoja ant signalo **Filtro CW della radio** (Transiverio CW filtras; numatytasis 500 Hz) ribose aplink **Pitch CW** (numatytasis 600 Hz) ir jį seka.
+- Dekoderis užsifiksuoja ant signalo iš transiverio nuskaityto CW filtro ribose (jei transiveris jo nepraneša, naudojamas įrašytasis lauke **Filtro CW della radio** (Transiverio CW filtras), numatytasis 500 Hz) aplink **Pitch CW** (numatytasis 600 Hz) ir jį seka.
 - **DeepCW** (e04 neuroninis tinklas, perkėlė IZ0JNY) daug geriau priima silpnus ir QSB paveiktus signalus, tekstas vėluoja apie 2 sekundes; greitis ir užsifiksavimas lieka klasikinio dekoderio. Windows 7 pakete jo nėra.
 - Skydelio būsenos eilutė rodo greitį (su «~», kol neužsifiksuota), dekoduojamą dažnį, pitch, SNR ir ar įjungtas DeepCW.
 
@@ -551,7 +551,7 @@ Dekoduotas tekstas laiko nerodo; su UTC laiku jis įrašomas į failą `log/deco
 
 **Šaukiniai iš dekoderio.** Programa skaito dekoduotą tekstą ir iš jo išgauna šaukinį net tada, kai jis ateina «suklijuotas», kaip būna su tikrais signalais: tekste «CQCQW3RJ W3R J W3RJ» ji atskiria priekyje prilipusį CQ, vėl sujungia suskaidytas dalis («W3R J» → W3RJ) ir palieka dažniausiai pasikartojusią formą. Šaukinys galioja, jei atėjo du kartus arba po CQ, TEST, DE ar QRZ; MASTER.SCP, call history ir žurnalas jį patvirtina (duomenų bazėms nežinomas šaukinys turi būti ir pakartotas, ir po CQ). Atpažintas šaukinys priimtame tekste tampa **žalias** (spustelėjus «CQCQW3RJ», į lauką įrašomas W3RJ), po lauku ir check partial viršuje parodoma **«Dal decodificatore: W3RJ (CQ)»** (Iš dekoderio) (spustelėjimas = į lauką), o band map jo dažnyje atsiranda **SKM** spotas. **S&P** režime, jei šaukinio laukas tuščias, šaukinys įrašomas pats (laukas **Nominativo dal decodificatore** (Šaukinys iš dekoderio), numatytai įjungtas; niekada pakartotiniam); **RUN** režime laukas neliečiamas: užtenka vieno spustelėjimo. Po didesnio nei 150 Hz QSY pradedama iš naujo.
 
-**Garso skimeris (imtuvo praleidžiamoji juosta).** Kai laukas įjungtas (numatytai), tas pats radijo garsas taip pat siunčiamas skimeriui, kuris **vienu metu dekoduoja visus CW filtro viduje** (nuo 200 iki 3200 Hz tono, iki 8 signalų, pirmiausia stipriausius, net nutolusius tik 70 Hz), ne tik esantį ties pitch. Šaukiniai, kurie kviečia **CQ arba TEST** (pvz., «CQ IZ0JNY», «TEST IZ0JNY») arba kartojasi, patenka į band map kaip **SKM** spotai (žydras rombas, «SKM nn wpm»), tikruoju dažniu: dial + (tonas − pitch), CW-R režime atvirkščiai. Kad matytumėte daugiau, verta naudoti platų filtrą (2,4–3 kHz); siuntimo metu skimeris neklauso, o po kiekvieno QSY pradeda iš naujo. Skydelio būsenos eilutė rodo, kiek kanalų atidaryta ir kiek spotų jis pateikė. Jis gerai susidoroja su švariais signalais nuo maždaug 5 dB virš triukšmo 500 Hz juostoje (apie 10 dB jo 31 Hz kanale), net esant 38 WPM; esant QRM, stipriam QSB ar netolygiam rankiniam manipuliavimui jis gali prarasti ar supainioti ženklus, todėl galioja tik tai, kas kartojasi arba eina po CQ/TEST.
+**Garso skimeris (imtuvo praleidžiamoji juosta).** Kai laukas įjungtas (numatytai), tas pats radijo garsas taip pat siunčiamas skimeriui, kuris **vienu metu dekoduoja visus CW filtro viduje** (nuo 200 iki 3200 Hz tono, iki 8 signalų, pirmiausia stipriausius, net nutolusius tik 70 Hz), ne tik esantį ties pitch. Šaukiniai, kurie kviečia **CQ arba TEST** (pvz., «CQ IZ0JNY», «TEST IZ0JNY») arba kartojasi, patenka į band map kaip **SKM** spotai (žydras rombas, «SKM nn wpm»), tikruoju dažniu: dial + (tonas − pitch), CW-R režime atvirkščiai. Kad matytumėte daugiau, verta naudoti platų filtrą (2,4–3 kHz): numatytasis CW režimo filtras yra 600 Hz, jis praplatinamas su Ctrl+Shift+F arba nustatymuose (10 skyrius); siuntimo metu skimeris neklauso, o po kiekvieno QSY pradeda iš naujo. Skydelio būsenos eilutė rodo, kiek kanalų atidaryta ir kiek spotų jis pateikė. Jis gerai susidoroja su švariais signalais nuo maždaug 5 dB virš triukšmo 500 Hz juostoje (apie 10 dB jo 31 Hz kanale), net esant 38 WPM; esant QRM, stipriam QSB ar netolygiam rankiniam manipuliavimui jis gali prarasti ar supainioti ženklus, todėl galioja tik tai, kas kartojasi arba eina po CQ/TEST.
 
 **MASTER.SCP ir call history valdomas dekodavimas.** Kai laukas įjungtas (numatytai; Impostazioni › Radio, keyer e audio (Nustatymai › Transiveris, manipuliatorius ir garsas), galioja CW ir RTTY), dekoderio ir skimerių šaukiniai lyginami su tais, kuriuos tikimasi išgirsti: MASTER.SCP/Master.dta, call history, jau žurnale esantys šaukiniai ir esantys band map (pastarieji du sveria daugiau). Lyginant atsižvelgiama į tipines režimo klaidas: CW – sukeisti, prarasti ar pertekliniai taškai ir brūkšniai (E↔T, S↔H, H↔5), klaidinga E ar T priekyje ar gale, suskilęs ženklas arba du susilieję (W → AT), neatpažintas ženklas «*»; RTTY – prarastas raidžių/skaitmenų perjungimas (DLQABC → DL1ABC) ir klaidingi kodo bitai; abiem atvejais dėl prarasto tarpo suklijuoti žodžiai («DL1ABCTEST»). Kelios to paties šaukinio kopijos su skirtingomis klaidomis sumuojamos. Taisyklės: perskaitytas šaukinys, kuris jau yra sąraše, **nekeičiamas**, nebent yra daug stipresnių įrodymų; tinkamos formos šaukinys, kurio nėra jokiame sąraše (**nauja stotis**), lieka toks, koks yra, su **«?»**, ir taisomas tik tada, kai kandidatas jau yra žurnale arba band map; tekstas, kuris nėra šaukinys («TDL1ABC», «W*WP»), taisomas tik tada, kai kandidatas aiškiai labiausiai tikėtinas. **Priimtas tekstas niekada neperrašomas**: skydelyje lieka dekoduotas tekstas; pasiūlymas «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Iš dekoderio: DL1ABC (CQ · perskaityta TDL1ABC)) šalia rodo perskaitytą tekstą; **neaiškus** šaukinys rodomas su **«?»** ir blankesnis, o S&P režime pats patenka į lauką tik tada, kai keletą kartų atėjo vienodas be pataisymų (nauja stotis), niekada, jei tai neaiškus pataisymas; band map neaiškus SKM spotas rodomas kursyvu su «?» ir «forse …» (galbūt …, labiausiai tikėtina alternatyva), pataisytas spotas komentare nurodo «letto …» (perskaityta …). RTTY režime šaukiniai, kviečiami po CQ/TEST/DE/QRZ arba kartojami (taip pat Repeat Match { } žodžiuose), paryškinami ir pasiūlomi kaip CW, bet laukas pats neužpildomas. Varžybose, kurios draudžia duomenų bazes (pvz., WRTC), naudojami tik žurnalo šaukiniai. Matavimai bandymų stende (`YaBench calls`, sintetinis garsas su tikrais MASTER.SCP šaukiniais, vienas iš penkių pašalintas iš sąrašo kaip nauja stotis): teisingi šaukiniai CW nuo 52 iki 55 % (58 % su band map), RTTY su DeepRTTY nuo 66 iki 68 % (73 % su band map; esant −12 dB nuo 24 iki 34 %, 48 % su band map), nė vienas teisingas šaukinys nepakeistas klaidingu ir nė viena nauja stotis nesugadinta; išsamiau tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Dekoduotas tekstas laiko nerodo; su UTC laiku jis įrašomas į failą `log/deco
 | fsk-rts | FSK RTS linijoje |
 | fsk-uart | FSK iš nuosekliojo prievado 45,45 bodo greičiu |
 
-**Tono mark** (Mark tonas; numatytasis 2125 Hz; seniems transiveriams galima naudoti 1275) ir **Shift** (numatytasis 170 Hz) galioja AFSK siuntimui ir priėmimui.
+**Tono mark** (Mark tonas; numatytasis 2125 Hz; seniems transiveriams galima naudoti 1275) ir **Shift** (numatytasis 170 Hz) galioja AFSK siuntimui ir priėmimui. Juos galima keisti ir RTTY stulpelyje (žemiau, «Priėmimas»). Hamlib nepateikia transiverio mark tono: FSK atveju čia įrašykite tą pačią reikšmę kaip transiverio meniu.
 
 **FSK per DTR/RTS ir bendras prievadas.** FSK prievadas yra tas, kuris pasirinktas lauke **Porta FSK** (FSK prievadas); jei jis tuščias – linijinio PTT prievadas, kitu atveju CW per DTR/RTS prievadas (pvz., sąsaja COM2), kitu atveju CAT prievadas. Taip FSK, CW ir PTT gali būti tame pačiame prievade. Jei pasirinktas FSK, bet linija ar prievadas nepasiekiami, programa **nesiunčia** ir apie tai praneša: kai transiveris RTTY režime, AFSK garsas duotų tik mark.
 
@@ -589,7 +589,7 @@ Po priimtu tekstu, tik RTTY režime, yra 2–3 eilučių skydelis laisvam tekstu
 
 ### Priėmimas
 
-RTTY režime skydelis **Testo ricevuto** (Priimtas tekstas) rodo OK2ZAW IonoTTY variklio tekstą, virš jo – spektrą ir **vertikalų krioklį** kaip MMTTY ir IonoTTY. Skydelio pavadinime:
+RTTY režime skydelis **Testo ricevuto** (Priimtas tekstas) kairėje rodo OK2ZAW IonoTTY variklio tekstą, o dešinėje – **stulpelį** su spektru ir **vertikaliu kriokliu**, **derinimo kryžiumi**, RTTY nustatymais ir **transiverio derinimo** valdikliais (po kryžiumi arba šalia jo, jei skydelis žemas). Būsenos eilutė yra pavadinime.
 
 | Valdiklis | Ką daro |
 |---|---|
@@ -598,8 +598,15 @@ RTTY režime skydelis **Testo ricevuto** (Priimtas tekstas) rodo OK2ZAW IonoTTY 
 | AFC | dekoderis seka poros centrą ±60 Hz ribose (išjungus: ±20 Hz). Numatytasis įjungtas |
 | ATC | išlygina abu tonus: selektyvusis fadingas (dingstantis tonas) nesukelia simbolių praradimo. Numatytasis įjungtas |
 | { } | Repeat Match įjungtas arba išjungtas. Numatytasis įjungtas |
+| mark / shift | tonai Hz: įrašomi ir patvirtinami Enter klavišu arba keičiami rodyklėmis aukštyn/žemyn ir ratuku (±5 Hz). Dekoderis, krioklys, kryžius ir transiverio filtras prisitaiko prie jų |
+| filtras (pvz., 250 Hz) | iš transiverio nuskaitytas plotis; spustelėjimas = siauras / platus |
+| Altre… (Kiti…) | atidaro Impostazioni › Radio, keyer e audio (Nustatymai › Transiveris, manipuliatorius ir garsas) |
 
-AFC, ATC ir { } įsigalioja iš karto ir išsaugomi.
+AFC, ATC, { }, mark ir shift įsigalioja iš karto ir išsaugomi.
+
+**Derinimo kryžius.** Kaip MMTTY XY scope: mark piešia horizontalią elipsę (M), space – vertikalią (S). Tiksliai suderinus abi elipsės yra tiesios ir sudaro kryžių; jei jos pasvyra ir sutrumpėja, signalas nesuderintas; jei viena dingsta, shift yra kitoks arba to tono nėra. Kryžius naudoja nustatytus tonus, o ne tuos, kuriuos seka AFC, todėl matyti, kiek dar trūksta.
+
+**Transiverio derinimas.** Tiems, kurie transiverį valdo per atstumą ir neturi prieš save derinimo rankenėlės: **−** ir **+** perderina transiverį 1 kHz, 100 Hz arba 10 Hz žingsniu (laikant nuspaudus derinama toliau), pelės ratukas virš skydelio – 10 Hz (su Shift 100 Hz); RIT eilutė perderina tik priėmimą 10 Hz žingsniu, o spustelėjus «RIT» jis nustatomas į nulį. **Centra** (Centruoti) perderina transiverį tol, kol sekamas RTTY signalas atsiduria ties nustatytais tonais. Visuose režimuose ratukas veikia ir ant viršuje rodomo dažnio: keičiasi po pele esantis skaitmuo. Siuntimo metu transiveris neperderinamas. Jei skydelis per mažas, mygtukai nerodomi ir lieka ratukas ant dažnio.
 
 ### Trys dekoderiai
 
@@ -736,11 +743,13 @@ WAE varžybose skydelis **QTC (WAE)** naudojamas QTC siųsti ir priimti. **Ctrl+
 | Invio / Ricezione (Siuntimas / Priėmimas) | ar QTC siunčiate, ar priimate |
 | informacijos eilutė | su ta stotimi apsikeisti QTC ir kiek jų liko (nuostatų maksimumas, WAE – 10) |
 | 10 eilučių | hhmm, šaukinys, numeris |
-| Prepara dal log (Paruošti iš žurnalo) | užpildo eilutes QSO, dar neišsiųstais kaip QTC (ne su pačia stotimi), iki likusio maksimumo; užpildo seriją ir perjungia į Invio |
-| Trasmetti righe (Siųsti eilutes) | išsiunčia `QTC serie serie` ir eilutes |
+| Prepara dal log (Paruošti iš žurnalo) | užpildo eilutes QSO, dar neišsiųstais kaip QTC (ne su pačia stotimi), iki likusio maksimumo; užpildo seriją ir perjungia į Invio. Jei laukas «Stazione» (Stotis) tuščias, parenka paskutinę žurnalo stotį, kuriai pagal taisykles galima siųsti QTC; jei negalima, nurodo priežastį. Tas pats vyksta perjungiant į Invio, kai eilutės tuščios |
+| Trasmetti righe (Siųsti eilutes) | išsiunčia `QTC serie serie` ir eilutes; jei eilutės tuščios, pirmiausia jas paruošia, o išsiunčia kitu spustelėjimu |
 | Registra serie (Įrašyti seriją) | įrašo QTC ir išvalo eilutes |
 
 Prieš įrašant tikrinama: stoties šaukinys, serija «numeris/eilutės» su tikrai užpildytomis eilutėmis, galiojantys laikai hhmm (3 skaitmenys tampa 4 su nuliu priekyje), numerio buvimas, riba vienai stočiai. QTC įskaičiuojami į rezultatą ir Cabrillo.
+
+**QTC žurnale.** Kiekvienas QTC žurnale turi savo eilutę, laiko tvarka ir kita spalva: stulpelyje Modo (Režimas) rašoma «QTC», stulpelyje Nominativo (Šaukinys) – stotis, su kuria juo apsikeitėte, kontrolinio numerio stulpeliuose – serija, laikas, šaukinys ir numeris, o gale – «QTC ricevuto» (QTC priimtas) arba «QTC mandato» (QTC išsiųstas). Dukart arba dešiniuoju mygtuku spustelėjus jį galima pataisyti, Del ištrina; Ctrl+Shift+Z atšaukia.
 
 **QTC langas (Alt+Q).** Atidaro atskirą langą lauke esančiam šaukiniui arba, jei laukas tuščias, paskutiniam QSO. Europiečiui jis atsidaro režimu **Ricezione** (Priėmimas): serijoje jau yra galimų eilučių skaičius (pvz., «/10», arba «/3», jei jau gavote 7), o žymeklis yra ant serijos numerio, kurį nurodo siuntėjas; eilutės virš 10 QTC vienai stočiai ribos išjungtos. CW ir SSB režimuose įrašykite diktuojamas eilutes (Enter ant numerio = kita eilutė); RTTY spustelėkite priimto teksto eilutes arba įklijuokite jas į lauką «Riga» (Eilutė). **Ctrl+Enter** įrašo seriją. Iš už Europos ribų (arba pasirinkus «Invio» (Siuntimas)) langas paruošia kitą seriją iš dar neperduotų QSO **eilės**: daugiausia 10, niekada pačios stoties QSO, neviršijant su ja likusių QTC, su serijos numeriu, einančiu po paskutinio išsiųsto; **Trasmetti serie** (Siųsti seriją) ją išsiunčia (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Pažymėti kaip perduotus) ją įrašo ir paruošia kitą.
 
@@ -770,6 +779,10 @@ Transiverių sąrašas imamas iš įkeltos Hamlib bibliotekos (kitu atveju iš `
 Jei transiveris neatsako, programa pati bando iš naujo. Nuskaitytas dažnis rodomas juostoje; transiverio režimas pakeičia programos režimą (varžybose tik FT8/FT4 arba kai įjungtas WSJT-X, DATA/USB laikomas FT8/FT4). Programa įsimena paskutinį dažnį kiekviename diapazone ir režime.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (iki ±9900 Hz), rodoma transiverio būsenoje.
+
+**Atskiras filtras kiekvienam režimui.** Kai režimas pakeičiamas programoje arba transiveryje, YA-CONTEST nusiunčia transiveriui to režimo filtro plotį: numatytai 600 Hz CW, 250 Hz RTTY, 2400 Hz SSB. **Ctrl+Shift+F** (arba spustelėjimas ant «Filtro … Hz» apatinėje juostoje) perjungia iš siauro į platų ir atgal; jei filtrą pakeičiate transiveryje, jūsų pasirinkimas lieka iki režimo pakeitimo. Kiekvienas transiveris turi savo pločius: jei jis parenka siauresnį, nei prašyta, programa bando kitą iš eilės. Siuntimo metu filtras neliečiamas; AM ir FM lieka transiverio filtras. Veikia su Hamlib (kabeliu ir tinklu), rigctld ir IP-TRX-CTRL, jei transiveris tai leidžia.
+
+**RTTY filtras ir tonai.** FSK atveju (transiveris RTTY režime) filtrą pagal savo mark centruoja pats transiveris. AFSK atveju transiveris veikia LSB duomenų režimu ir jo filtro centras yra ties 1500 Hz: kai mark 2125, 250 Hz filtras nukirptų tonus, todėl programa prašo pločio, į kurį jie telpa (1700 Hz). Norėdami AFSK režime tikrai turėti 250 Hz, naudokite mark **1415** su shift 170: tonai patenka į filtro centrą.
 
 ### Tinklo transiveriai su LAN garsu
 
@@ -1270,7 +1283,7 @@ Cabrillo ypatumai pagal nuostatus:
 - siųstuvo stulpelis WRTC ir multi-two;
 - CQ WW RTTY: «DX» stotims už JAV ir Kanados ribų; IOTA: CATEGORY-DXPEDITION.
 
-**Importas.** **File › Importa › Log Cabrillo o ADIF…** (Failas › Importuoti › Cabrillo arba ADIF žurnalas…) prideda QSO prie atidarytų varžybų, praleisdamas jau esamus (tas pats šaukinys, diapazonas, režimas ir laikas). **File › Importa › Definizione di contest N1MM (.udc)…** (Failas › Importuoti › N1MM varžybų aprašas (.udc)…) prideda varžybas (išsaugomos profilio aplanke `contest`): patikrinkite taškus ir daugiklius, UDC aprašo ne viską.
+**Importas.** **File › Importa › Log Cabrillo o ADIF…** (Failas › Importuoti › Cabrillo arba ADIF žurnalas…) prideda QSO prie atidarytų varžybų, praleisdamas jau esamus (tas pats šaukinys, diapazonas, režimas ir laikas). WAE varžybose iš Cabrillo (taip pat ir N1MM sukurto) įkeliami ir **QTC**, priimti bei išsiųsti, nekartojant jau esamų. **File › Importa › Definizione di contest N1MM (.udc)…** (Failas › Importuoti › N1MM varžybų aprašas (.udc)…) prideda varžybas (išsaugomos profilio aplanke `contest`): patikrinkite taškus ir daugiklius, UDC aprašo ne viską.
 
 Žurnalas organizatoriui siunčiamas per jo svetainę arba el. paštu, su eksportuotu Cabrillo (arba EDI) failu.
 
@@ -1339,6 +1352,16 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 | Tono mark (Hz) (Mark tonas) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Transiverio filtrai)
+
+| Laukelis | Numatytasis | Ką daro |
+|---|---|---|
+| Filtro per ogni modo (Filtras kiekvienam režimui) | įjungta | kaskart pakeitus režimą transiveris gauna to režimo filtrą |
+| CW, stretto / largo (Hz) (CW, siauras / platus) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, siauras / platus) | 250 / 500 | 200–3000, aplink tonus |
+| SSB, stretto / largo (Hz) (SSB, siauras / platus) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW priėmimas)
 
 | Laukelis | Numatytasis | Ką daro |
@@ -1346,7 +1369,7 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 | Decodificatore CW (CW dekoderis) | įjungta | CW tekstas iš garso įėjimo |
 | DeepCW | įjungta, kur yra | pilkas, jei nėra modelio arba ONNX Runtime (Windows 7 paketas) |
 | Numeri abbreviati (Sutrumpinti skaičiai) | įjungta | gautame eilės numeryje N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (Transiverio CW filtras) | 500 | transiverio filtro plotis: dekoderis ieško ten, o krioklys jį rodo |
+| Filtro CW della radio (Hz) (Transiverio CW filtras) | 500 | plotis, naudojamas, kai transiveris nepraneša savojo: dekoderis ieško ten, o krioklys jį rodo |
 | Pitch CW (Hz) | 600 | transiveryje nustatytas priimamo CW tonas |
 | Nominativo dal decodificatore (Šaukinys iš dekoderio) | įjungta | S&P režime atpažintas šaukinys pats įrašomas į tuščią lauką; RUN režime tik pasiūlomas |
 | Decodifica guidata da MASTER.SCP e call history (MASTER.SCP ir call history valdomas dekodavimas) | įjungta | dekoderio ir skimerių (CW ir RTTY) šaukiniai lyginami su MASTER.SCP, call history, žurnalu ir band map; neaiškūs su «?», priimtas tekstas niekada neperrašomas |
@@ -1389,7 +1412,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 |---|---|
 | File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Siųsti visą žurnalą į QLog; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
 | Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Neskaičiuoti / vėl skaičiuoti pažymėtą QSO (X-QSO); Pastaba vykstančiam QSO (Alt+N) |
-| Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
+| Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Transiverio filtras siauras / platus (Ctrl+Shift+F); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
 | Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai (su mygtuku aplankui `voce`); **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes) |
 | Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1; paieška tekste Ctrl+F, kitas rezultatas F3), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos |
 
@@ -1414,6 +1437,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Ctrl+A | parodo arba paslepia bandmap / klasterį |
 | Ctrl+O | veiklos valandos ir pertraukos (5 skyrius) |
 | Ctrl+B / Ctrl+Shift+B | pasuka sukimo įrenginį į stotį / sustabdo sukimo įrenginį |
+| Ctrl+Shift+F | transiverio filtras siauras / platus CW, RTTY ir SSB režimuose (10 skyrius) |
 | Ctrl+Shift+N | triukšmo slopinimas SSB (RNNoise) įjungtas / išjungtas; girdimas tik per prie kompiuterio prijungtas ausines (9 skyrius) |
 | Alt+F3 | spotas į klasterį apie lauke esantį šaukinį (arba paskutinio QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: savo šaukinys dabartiniame dažnyje (patikrinkite, ar nuostatai tai leidžia) |
@@ -1458,7 +1482,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 
 | Pelė | Kur | Ką daro |
 |---|---|---|
-| spustelėjimas / dešinysis spustelėjimas | režimo mygtukas | kitas režimas / visi režimai |
+| spustelėjimas / dešinysis spustelėjimas | režimo mygtukas | kitas režimas (HF diapazonuose ir RTTY) / visi režimai |
 | dešinysis spustelėjimas | F mygtukas | atidaro to klavišo makrokomandą |
 | spustelėjimas | diapazonas juostoje | QSY į tą diapazoną |
 | spustelėjimas / Ctrl+spustelėjimas | stiprintuvo būsena | OPER/STBY / aliarmų atstatymas |

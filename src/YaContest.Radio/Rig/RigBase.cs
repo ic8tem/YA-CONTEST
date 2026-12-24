@@ -19,10 +19,12 @@ public abstract class RigBase : DeviceWorker, IRig
     public bool Split => _s.Split;
     public int RitHz => _s.RitHz;
     public bool Ptt => _s.Ptt;
+    public int FilterHz => _s.FilterHz;
     public virtual bool CanSendMorse => false;
 
     public event Action<IRig>? FrequencyChanged;
     public event Action<IRig>? ModeChanged;
+    public event Action<IRig>? FilterChanged;
 
     /// <summary>Stato letto dalla radio (immutabile, sostituito in blocco).</summary>
     protected sealed record RigSnapshot
@@ -34,6 +36,7 @@ public abstract class RigBase : DeviceWorker, IRig
         public bool Split { get; init; }
         public int RitHz { get; init; }
         public bool Ptt { get; init; }
+        public int FilterHz { get; init; }
     }
 
     protected RigSnapshot State => _s;
@@ -46,6 +49,8 @@ public abstract class RigBase : DeviceWorker, IRig
             try { FrequencyChanged?.Invoke(this); } catch { }
         if (old.Mode != n.Mode || old.RawMode != n.RawMode)
             try { ModeChanged?.Invoke(this); } catch { }
+        if (old.FilterHz != n.FilterHz)
+            try { FilterChanged?.Invoke(this); } catch { }
     }
 
     public Task ConnectAsync(CancellationToken ct = default) => StartWorkerAsync(ct);
@@ -54,6 +59,7 @@ public abstract class RigBase : DeviceWorker, IRig
     // primitive da implementare (chiamate sul thread di lavoro)
     protected abstract void DoSetFreq(double khz);
     protected abstract void DoSetMode(string hamlibMode);
+    protected abstract void DoSetFilter(string hamlibMode, int hz);
     protected abstract void DoSetPtt(bool on);
     protected abstract void DoSetSplit(bool on, double? txKHz);
     protected abstract void DoSetRit(int hz);
@@ -74,6 +80,41 @@ public abstract class RigBase : DeviceWorker, IRig
         _commanded = (m, mode);
         Publish(_s with { RawMode = m, Mode = mode });
     });
+
+    /// <summary>Attesa prima di credere alla larghezza letta: Hamlib per un po' ripete quella appena chiesta.</summary>
+    public int FilterCheckMs { get; set; } = 1200;
+    (string Raw, int Hz, int Asked, DateTime At)? _wantFilter;
+
+    public Task SetFilterAsync(string rawMode, int hz)
+    {
+        if (hz <= 0) return Task.FromException(new ArgumentOutOfRangeException(nameof(hz), "larghezza del filtro non valida"));
+        return Enqueue(() =>
+        {
+            if (_s.RawMode != rawMode) return;
+            DoSetFilter(rawMode, hz);
+            _wantFilter = (rawMode, hz, hz, DateTime.UtcNow);
+        });
+    }
+
+    /// <summary>
+    /// Da chiamare a ogni lettura del modo: la radio ha solo le sue larghezze e può arrotondare per difetto. Una volta
+    /// sola dopo ogni richiesta si controlla, e se il filtro è più stretto del voluto si sale fino alla prima che basta.
+    /// </summary>
+    protected void CheckFilter(string raw, int readHz)
+    {
+        if (_wantFilter is not { } w) return;
+        if (w.Raw != raw) { _wantFilter = null; return; }
+        if ((DateTime.UtcNow - w.At).TotalMilliseconds < FilterCheckMs) return;
+        _wantFilter = null;
+        if (readHz <= 0 || readHz >= w.Hz || _s.Ptt) return;
+        int next = (int)Math.Ceiling(w.Asked * 1.15 / 50) * 50;
+        try
+        {
+            if (next <= w.Hz * 2) { DoSetFilter(raw, next); _wantFilter = (raw, w.Hz, next, DateTime.UtcNow); }
+            else DoSetFilter(raw, w.Hz);   // la radio non ne ha di più larghe: resta la più vicina
+        }
+        catch (Exception ex) { Trace?.Invoke("filtro: " + ex.Message); }
+    }
 
     (string Raw, Mode Mode)? _commanded;
     /// <summary>
@@ -112,13 +153,16 @@ public sealed class NoRig : IRig
     public int RitHz { get; private set; }
     public bool Ptt { get; private set; }
     public bool CanSendMorse => false;
+    public int FilterHz => 0;
     public event Action<IRig>? FrequencyChanged;
     public event Action<IRig>? ModeChanged;
+    public event Action<IRig>? FilterChanged { add { } remove { } }
     public event Action<DeviceStatus, string>? StatusChanged { add { } remove { } }
     public Task ConnectAsync(CancellationToken ct = default) => Task.CompletedTask;
     public Task DisconnectAsync() => Task.CompletedTask;
     public Task SetFreqAsync(double khz) { _khz = khz; FrequencyChanged?.Invoke(this); return Task.CompletedTask; }
     public Task SetModeAsync(Mode mode) { _mode = mode; ModeChanged?.Invoke(this); return Task.CompletedTask; }
+    public Task SetFilterAsync(string rawMode, int hz) => Task.CompletedTask;
     public Task SetPttAsync(bool on) { Ptt = on; return Task.CompletedTask; }
     public Task SetSplitAsync(bool on, double? txKHz = null) { Split = on; TxFreqKHz = on ? txKHz : null; FrequencyChanged?.Invoke(this); return Task.CompletedTask; }
     public Task SetRitAsync(int hz) { RitHz = hz; return Task.CompletedTask; }

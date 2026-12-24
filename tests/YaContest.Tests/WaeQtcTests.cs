@@ -188,4 +188,67 @@ public class WaeQtcTests
         Assert.Contains("già stato mandato come QTC", r[1].ReasonText);
         Assert.Equal(4, QtcRules.NextSentSerial(q));
     }
+
+    // log RTTY di prova nella forma di N1MM (QTC: chi riceve, serie, chi manda)
+    const string N1mm = "START-OF-LOG: 3.0\r\nCALLSIGN: IC8TEM\r\nCONTEST: DARC-WAEDC-RTTY\r\n"
+        + "QSO:    7041 RY 2026-11-14 0648 IC8TEM        599 0001   DL1AAA        599 0044 \r\n"
+        + "QSO:   28080 RY 2026-11-14 1510 IC8TEM        599 0002   W1AAA         599 0101 \r\n"
+        + "QTC:   28080 RY 2026-11-14 1511 IC8TEM        35/2       W1AAA         1505 HA3AA         0266\r\n"
+        + "QTC:   28080 RY 2026-11-14 1511 IC8TEM        35/2       W1AAA         1507 DM3A          0096\r\n"
+        + "QTC:   28080 RY 2026-11-14 1520 W1AAA         1/1        IC8TEM        0648 DL1AAA        0044\r\nEND-OF-LOG:\r\n";
+
+    [Fact]
+    public void ImportQtc_DirectionFrequencyAndRoundTrip()
+    {
+        var log = YaContest.Core.Export.CabrilloReader.Parse(N1mm);
+        Assert.Empty(log.Errors); Assert.Equal(3, log.Qtcs.Count);
+        Assert.Equal(new[] { false, false, true }, log.Qtcs.Select(t => t.Sent));
+        Assert.All(log.Qtcs, t => Assert.Equal("W1AAA", QtcRules.OtherOf(t)));
+        Assert.All(log.Qtcs, t => { Assert.Equal("10", t.Band); Assert.Equal(28080, t.FreqKHz); });
+        Assert.Equal(5, Eng("WAERTTY").Score(log.Qsos, log.Qtcs).Qsos + log.Qtcs.Count);
+        // riscritto e riletto: stessi QTC, quindi niente di nuovo da importare (anche se il numero perde gli zeri)
+        var back = YaContest.Core.Export.CabrilloReader.Parse(YaContest.Core.Export.CabrilloWriter.Write(new StationInfo { Call = "IC8TEM" }, new() { Contest = "DARC-WAEDC-RTTY" }, log.Qsos, log.Qtcs));
+        Assert.Equal(28080, back.Qtcs[0].FreqKHz);
+        foreach (var t in back.Qtcs) t.QsoNr = t.QsoNr.TrimStart('0');
+        Assert.Empty(QtcRules.NotYetIn(log.Qtcs, back.Qtcs));
+        Assert.Equal(3, QtcRules.NotYetIn(new List<Qtc>(), back.Qtcs).Count);
+    }
+
+    [Fact]
+    public void SuggestReceiver_PicksLatestAllowedStation()
+    {
+        var e = Eng("WAERTTY"); var none = new List<Qtc>();
+        Qso R(string c, int m) { var q = Q(c, m); q.Mode = Mode.RTTY; return q; }
+        // da IC8TEM (Europa) in RTTY: solo verso altri continenti, anche se l'ultimo QSO è europeo
+        var log = new List<Qso> { R("DL1AAA", 1), R("W1AAA", 2), R("K1BBB", 3), R("DL2BBB", 4) };
+        Assert.Equal("K1BBB", QtcRules.SuggestReceiver(e, log, none, ""));
+        Assert.Equal("W1AAA", QtcRules.SuggestReceiver(e, log, none, "w1aaa"));
+        Assert.Equal("", QtcRules.SuggestReceiver(e, new List<Qso> { R("DL1AAA", 1), R("DL2BBB", 2) }, none, ""));
+        // con K1BBB già 10 QTC: tocca a W1AAA
+        var full = Rx("K1BBB", "1/10", Start, Lines(10));
+        Assert.Equal("W1AAA", QtcRules.SuggestReceiver(e, log, full, ""));
+        // in CW dall'Europa i QTC non si mandano a nessuno
+        Assert.Equal("", QtcRules.SuggestReceiver(Eng("WAECW"), log, none, ""));
+    }
+
+    [Fact]
+    public void SessionQtc_EditDeleteUndoAndReload()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"ya-qtc-{Guid.NewGuid():N}.yalog");
+        try
+        {
+            YaContest.App.ContestSession Open() => new(Def("WAERTTY"), new StationInfo { Call = "IC8TEM" }, Cty, file);
+            var src = YaContest.Core.Export.CabrilloReader.Parse(N1mm);
+            var s = Open(); s.AddRange(src.Qsos); s.AddQtcs(src.Qtcs);
+            Assert.Equal(3, s.Score.Qtcs);
+            s.UpdateQtc(new Qtc { Id = 1, TimeUtc = s.Qtcs[0].TimeUtc, Band = "10", Mode = Mode.RTTY, SenderCall = "W1AAA", ReceiverCall = "IC8TEM", Group = "35/2", QsoTime = "1505", QsoCall = "HA3XX", QsoNr = "266" });
+            s.DeleteQtc(2);
+            s = Open();   // il diario riletto dà lo stesso log
+            Assert.Equal(new[] { "DL1AAA", "HA3XX" }, s.Qtcs.Select(t => t.QsoCall).OrderBy(x => x));
+            s.DeleteQtc(3); Assert.True(s.Undo());
+            Assert.Equal(2, s.Score.Qtcs);
+            Assert.Equal(2, Open().Qtcs.Count);
+        }
+        finally { File.Delete(file); }
+    }
 }

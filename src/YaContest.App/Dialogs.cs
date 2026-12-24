@@ -300,6 +300,7 @@ public sealed partial class RadioDialog : FormDialog
     NumericUpDown _rotMax = null!;
     readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
+    readonly CheckBox _rfOn; readonly NumericUpDown _rfCw, _rfCwW, _rfRy, _rfRyW, _rfPh, _rfPhW, _rfDg;
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
@@ -361,6 +362,14 @@ public sealed partial class RadioDialog : FormDialog
         _fskPort = Row("Porta FSK", Combo(ports, s.RttyFskPort), "Vuoto = stessa porta del CAT.");
         _mark = Row("Tono mark (Hz)", Num(s.RttyMark, 300, 3000), "Standard 2125; per radio vecchie si può usare 1275.");
         _shift = Row("Shift (Hz)", Num(s.RttyShift, 50, 1000));
+        Section("Filtri della radio");
+        _rfOn = Row("Filtro per ogni modo", new CheckBox { IsChecked = s.RigFilterOn, Content = "la radio prende il filtro del modo a ogni cambio di modo" },
+            "Via Hamlib, rigctld o IP-TRX-CTRL. La radio usa la larghezza più vicina fra le sue. Ctrl+Maiusc+F passa dallo stretto al largo e viceversa.");
+        _rfCw = Row("CW, stretto (Hz)", Num(s.RigFilterCw, 50, 3000)); _rfCwW = Row("CW, largo (Hz)", Num(s.RigFilterCwWide, 50, 3000));
+        _rfRy = Row("RTTY, stretto (Hz)", Num(s.RigFilterRtty, 200, 3000), "Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la radio: il mark del suo menu deve essere uguale al Tono mark. In AFSK il filtro della radio è centrato a 1500 Hz: con mark 2125 si allarga da solo per non tagliare i toni; con mark 1415 resta stretto.");
+        _rfRyW = Row("RTTY, largo (Hz)", Num(s.RigFilterRttyWide, 200, 3000));
+        _rfPh = Row("SSB, stretto (Hz)", Num(s.RigFilterSsb, 1000, 4000)); _rfPhW = Row("SSB, largo (Hz)", Num(s.RigFilterSsbWide, 1000, 4000));
+        _rfDg = Row("FT8, FT4, PSK (Hz)", Num(s.RigFilterData, 500, 4000));
         Section("Ricezione CW");
         _cwDec = Row("Decodificatore CW", new CheckBox { IsChecked = s.CwDecoder, Content = "Decodifica il CW dall'ingresso audio" }, "Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».");
         _cwDeep = Row("DeepCW", new CheckBox { IsChecked = s.CwDeep && CwAudioDecoder.DeepAvailable, IsEnabled = CwAudioDecoder.DeepAvailable,
@@ -368,7 +377,7 @@ public sealed partial class RadioDialog : FormDialog
             "DeepCW di e04 (porting di IZ0JNY): copia molto meglio i segnali deboli e con QSB, con circa 2 secondi di ritardo sul testo. Velocità e aggancio restano del decodificatore classico.");
         _cutNr = Row("Numeri abbreviati", new CheckBox { IsChecked = s.CutNumbers, Content = "Nel progressivo N = 9, T = 0, A = 1 (es. 1TN → 109)" },
             "Abbreviazioni del CW per i numeri: si possono scrivere nel campo del progressivo ricevuto, il log registra le cifre.");
-        _cwFilter = Row("Filtro CW della radio (Hz)", Num(s.CwFilterHz, 100, 3000), "Larghezza del filtro impostato sulla radio (es. 500): il decodificatore aggancia il segnale dentro questa banda e la cascata la mostra.");
+        _cwFilter = Row("Filtro CW della radio (Hz)", Num(s.CwFilterHz, 100, 3000), "Larghezza del filtro impostato sulla radio (es. 500), usata quando la radio non la comunica: il decodificatore aggancia il segnale dentro questa banda e la cascata la mostra.");
         _cwPitch = Row("Pitch CW (Hz)", Num(s.CwPitchHz, 200, 1500), "Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.");
         _cwAutoCall = Row("Nominativo dal decodificatore", new CheckBox { IsChecked = s.CwDecoderAutoCall, Content = "in S&P il nominativo riconosciuto va da solo nel campo vuoto" },
             "Il nominativo che chiama CQ/TEST (o ripetuto) viene evidenziato nel testo ricevuto e proposto sotto il campo («Dal decodificatore: W3RJ (CQ)») e nella band map come spot SKM. In RUN il campo non si tocca mai: basta un clic.");
@@ -601,6 +610,10 @@ public sealed partial class RadioDialog : FormDialog
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
+        _s.RigFilterOn = _rfOn.IsChecked == true; _s.RigFilterData = (int)(_rfDg.Value ?? 3000);
+        _s.RigFilterCw = (int)(_rfCw.Value ?? 600); _s.RigFilterCwWide = (int)(_rfCwW.Value ?? 1200);
+        _s.RigFilterRtty = (int)(_rfRy.Value ?? 250); _s.RigFilterRttyWide = (int)(_rfRyW.Value ?? 500);
+        _s.RigFilterSsb = (int)(_rfPh.Value ?? 2400); _s.RigFilterSsbWide = (int)(_rfPhW.Value ?? 3000);
         _s.RttyMark = (int)(_mark.Value ?? 2125); _s.RttyShift = (int)(_shift.Value ?? 170);
         var oldRender = _s.RenderMode;
         _s.RenderMode = _swRender.IsChecked == true ? "software" : oldRender == "software" ? "auto" : oldRender;
@@ -1083,6 +1096,31 @@ public sealed class ContestPicker : Window
     }
 }
 
+public sealed class QtcEditDialog : FormDialog
+{
+    readonly Qtc _t; readonly ContestSession _s;
+    readonly TextBox _other, _group, _time, _call, _nr; readonly CheckBox _sent;
+    public QtcEditDialog(Qtc t, ContestSession s) : base("Modifica QTC", 520, 380)
+    {
+        _t = System.Text.Json.JsonSerializer.Deserialize<Qtc>(System.Text.Json.JsonSerializer.Serialize(t))!; _s = s;
+        _other = Row("Stazione", Tb(YaContest.Core.Contest.QtcRules.OtherOf(t), true));
+        _sent = Row("Mandato da me", new CheckBox { IsChecked = t.Sent });
+        _group = Row("Serie (es. 12/7)", Tb(t.Group));
+        _time = Row("Ora del QSO (hhmm)", Tb(t.QsoTime));
+        _call = Row("Nominativo del QSO", Tb(t.QsoCall, true));
+        _nr = Row("Numero del QSO", Tb(t.QsoNr));
+    }
+    protected override void Apply()
+    {
+        var other = (_other.Text ?? "").Trim().ToUpperInvariant();
+        _t.Sent = _sent.IsChecked == true;
+        _t.ReceiverCall = _t.Sent ? other : _s.Me.Call; _t.SenderCall = _t.Sent ? _s.Me.Call : other;
+        _t.Group = (_group.Text ?? "").Trim(); _t.QsoTime = (_time.Text ?? "").Trim();
+        _t.QsoCall = (_call.Text ?? "").Trim().ToUpperInvariant(); _t.QsoNr = (_nr.Text ?? "").Trim();
+        _s.UpdateQtc(_t);
+    }
+}
+
 public sealed class QsoEditDialog : FormDialog
 {
     readonly Qso _orig; readonly Qso _q; readonly ContestSession _s;
@@ -1181,6 +1219,7 @@ public sealed class HelpDialog : Window
         ("Ctrl+F1 / Ctrl+F2", "modo avanti / indietro"),
         ("Alt+F1 / Alt+F2", "banda avanti / indietro"),
         ("Ctrl+PagSu / Ctrl+PagGiù", "RIT"),
+        ("Ctrl+Maiusc+F", "filtro della radio stretto / largo in CW, RTTY e SSB"),
         ("Ctrl+Maiusc+N", "riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC"),
         ("Ctrl+B", "gira il rotore verso la stazione"),
         ("Ctrl+Maiusc+B", "ferma il rotore"),

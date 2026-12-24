@@ -142,7 +142,7 @@ Ofan frá og niður:
 ### Stöðvarrönd
 
 - **Tíðni** í kHz, lesin úr stöðinni.
-- **Sendingarháttarhnappur**. Smellur: næsti sendingarháttur af þeim sem keppnin leyfir. Hægri smellur: allir sendingarhættir (CW, SSB, RTTY, PSK, FT8, FT4, FM). Sendingarháttur sem reglurnar gera ekki ráð fyrir er merktur «non previsto dal regolamento: QSO a 0 punti» (ekki leyft samkvæmt reglum: QSO gefur 0 stig).
+- **Sendingarháttarhnappur**. Smellur: næsti sendingarháttur af þeim sem keppnin leyfir; á HF er RTTY líka með þótt keppnin geri ekki ráð fyrir því (viðvörun minnir á að QSO gefa 0 stig). Hægri smellur: allir sendingarhættir (CW, SSB, RTTY, PSK, FT8, FT4, FM). Sendingarháttur sem reglurnar gera ekki ráð fyrir er merktur «non previsto dal regolamento: QSO a 0 punti» (ekki leyft samkvæmt reglum: QSO gefur 0 stig).
 - **RUN / S&P**. Smellur: skiptir á milli (einnig Alt+U). Í RUN er hnappurinn gulur.
 - **TUNE**: burðarbylgja til stillingar (kafli 10). Á meðan stillt er skiptir hnappurinn um lit og telur sekúndurnar.
 - **Staða stöðvarinnar**: heiti stöðvarinnar og staða tengingar, split, RIT, keyer og CW-hraði, stefna snúningsmótorsins, hugsanlegar RTTY-villur.
@@ -531,7 +531,7 @@ Aðeins í CW. **Ctrl+K** eða **Alt+K** opnar litla gluggann **Tastiera CW** (C
 
 Þegar kveikt er á **Decodificatore CW** (CW-afkóðari) (sjálfgefið) sýnir spjaldið **Testo ricevuto** í CW textann sem afkóðaður er úr hljóðinngangi stöðvarinnar, með **lárétta fossritinu** fyrir ofan. Afkóðarinn kemur úr CWKey eftir IZ0JNY.
 
-- Afkóðarinn læsist á merkið innan **Filtro CW della radio** (CW-sía stöðvarinnar, sjálfgefið 500 Hz) í kringum **Pitch CW** (CW-tónhæð, sjálfgefið 600 Hz) og fylgir því.
+- Afkóðarinn læsist á merkið innan CW-síunnar sem lesin er úr stöðinni (ef stöðin gefur hana ekki upp gildir breiddin sem skráð er í **Filtro CW della radio** (CW-sía stöðvarinnar), sjálfgefið 500 Hz) í kringum **Pitch CW** (CW-tónhæð, sjálfgefið 600 Hz) og fylgir því.
 - **DeepCW** (tauganet eftir e04, flutt af IZ0JNY) nemur veik merki og merki með QSB mun betur, með um 2 sekúndna töf á textanum; hraði og læsing koma áfram frá hefðbundna afkóðaranum. Það er ekki í pakkanum fyrir Windows 7.
 - Stöðulína spjaldsins sýnir hraða (með «~» þar til hann er læstur), afkóðaða tíðni, tónhæð, SNR og hvort DeepCW er virkt.
 
@@ -551,7 +551,7 @@ Afkóðaði textinn sýnir ekki tíma; með UTC-tímum er hann vistaður í skr�
 
 **Kallmerki úr afkóðaranum.** Forritið les afkóðaða textann og dregur kallmerkið út jafnvel þegar það kemur «klesst saman», eins og gerist með raunveruleg merki: í «CQCQW3RJ W3R J W3RJ» losar það CQ sem límt er framan á, skeytir saman sundruðu bútunum («W3R J» → W3RJ) og heldur þeirri mynd sem oftast er endurtekin. Kallmerki gildir ef það hefur komið tvisvar eða á eftir CQ, TEST, DE eða QRZ; MASTER.SCP, call history og dagbókin staðfesta það (kallmerki sem gagnagrunnarnir þekkja ekki þarf bæði að vera endurtekið og koma á eftir CQ). Þegar það er greint verður kallmerkið **grænt** í mótteknum texta (smellur á «CQCQW3RJ» setur W3RJ í reitinn), undir reitnum og efst í check partial birtist **«Dal decodificatore: W3RJ (CQ)»** (Úr afkóðaranum) (smellur = í reitinn) og í band map verður til **SKM**-spot á tíðni þess. Í **S&P** fer kallmerkið sjálfkrafa í kallmerkjareitinn ef hann er tómur (reiturinn **Nominativo dal decodificatore** (Kallmerki úr afkóðaranum), sjálfgefið á; aldrei fyrir tvítekningu); í **RUN** er ekki snert við reitnum: einn smellur nægir. Eftir QSY um meira en 150 Hz byrjar það upp á nýtt.
 
-**Hljóðskimmer (hleypisvið viðtækisins).** Þegar reiturinn er á (sjálfgefið) fer sama hljóð stöðvarinnar líka í skimmer sem afkóðar **öll CW-merki innan síunnar samtímis** (frá 200 til 3200 Hz tóni, allt að 8 merki, sterkustu fyrst, jafnvel með aðeins 70 Hz millibili), ekki aðeins það sem er á pitch. Kallmerki sem kalla **CQ eða TEST** (t.d. «CQ IZ0JNY», «TEST IZ0JNY») eða sem endurtaka sig fara í band map sem **SKM**-spot (ljósblár tígull, «SKM nn wpm»), á raunverulegri tíðni: dial + (tónn − pitch), öfugt í CW-R. Til að sjá fleiri borgar sig að nota breiða síu (2,4–3 kHz); á meðan sent er hlustar skimmerinn ekki og við hvert QSY byrjar hann aftur. Stöðulína spjaldsins segir hve margar rásir eru opnar og hve mörg spot hann hefur gefið. Hann ræður vel við hrein merki frá um það bil 5 dB yfir suði í 500 Hz (um það bil 10 dB í eigin 31 Hz rás), jafnvel á 38 WPM; með QRM, sterku QSB eða óreglulegri handsendingu getur hann misst stafi eða lesið þá rangt, þess vegna gildir aðeins það sem endurtekur sig eða kemur á eftir CQ/TEST.
+**Hljóðskimmer (hleypisvið viðtækisins).** Þegar reiturinn er á (sjálfgefið) fer sama hljóð stöðvarinnar líka í skimmer sem afkóðar **öll CW-merki innan síunnar samtímis** (frá 200 til 3200 Hz tóni, allt að 8 merki, sterkustu fyrst, jafnvel með aðeins 70 Hz millibili), ekki aðeins það sem er á pitch. Kallmerki sem kalla **CQ eða TEST** (t.d. «CQ IZ0JNY», «TEST IZ0JNY») eða sem endurtaka sig fara í band map sem **SKM**-spot (ljósblár tígull, «SKM nn wpm»), á raunverulegri tíðni: dial + (tónn − pitch), öfugt í CW-R. Til að sjá fleiri borgar sig að nota breiða síu (2,4–3 kHz): sjálfgefna sían í CW er 600 Hz og hana má breikka með Ctrl+Shift+F eða í stillingunum (kafli 10); á meðan sent er hlustar skimmerinn ekki og við hvert QSY byrjar hann aftur. Stöðulína spjaldsins segir hve margar rásir eru opnar og hve mörg spot hann hefur gefið. Hann ræður vel við hrein merki frá um það bil 5 dB yfir suði í 500 Hz (um það bil 10 dB í eigin 31 Hz rás), jafnvel á 38 WPM; með QRM, sterku QSB eða óreglulegri handsendingu getur hann misst stafi eða lesið þá rangt, þess vegna gildir aðeins það sem endurtekur sig eða kemur á eftir CQ/TEST.
 
 **Afkóðun studd af MASTER.SCP og call history.** Þegar reiturinn er á (sjálfgefið; Impostazioni › Radio, keyer e audio (Stillingar › Stöð, keyer og hljóð), gildir fyrir CW og RTTY) eru kallmerki afkóðarans og skimmeranna borin saman við þau sem búist er við að heyra: MASTER.SCP/Master.dta, call history, kallmerki sem þegar eru í dagbókinni og þau í band map (síðustu tvö vega meira). Samanburðurinn tekur mið af dæmigerðum villum sendingarháttarins: í CW punktar og strik sem víxlast, tapast eða bætast við (E↔T, S↔H, H↔5), stök E eða T fremst eða aftast, stafur sem klofnar eða tveir sem renna saman (W → AT), óþekktur stafur «*»; í RTTY tapað skipti bókstafa/tölustafa (DLQABC → DL1ABC) og rangir bitar kóðans; í báðum orð sem límast saman vegna tapaðs bils («DL1ABCTEST»). Mörg eintök af sama kallmerki með ólíkum villum leggjast saman. Reglurnar: lesið kallmerki sem þegar er á lista **er ekki breytt** nema með miklu sterkari rökum; kallmerki með rétt form sem er ekki á neinum lista (**ný stöð**) helst eins og það er, með **«?»**, og er aðeins leiðrétt ef frambjóðandinn er þegar í dagbókinni eða í band map; texti sem er ekki kallmerki («TDL1ABC», «W*WP») er aðeins leiðréttur ef frambjóðandinn er greinilega líklegastur. **Mótteknum texta er aldrei breytt**: í spjaldinu er afkóðaði textinn áfram; tillagan «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Úr afkóðaranum: DL1ABC (CQ · lesið TDL1ABC)) sýnir lesna textann við hliðina; **óvíst** kallmerki birtist með **«?»** og daufara, og í S&P fer það aðeins sjálfkrafa í reitinn ef það hefur borist eins mörgum sinnum án leiðréttinga (ný stöð), aldrei ef það er óviss leiðrétting; í band map er óvisst SKM-spot skáletrað með «?» og «forse …» (kannski …, líklegasti valkosturinn), leiðrétt spot sýnir «letto …» (lesið …) í athugasemdinni. Í RTTY eru kallmerki sem kölluð eru á eftir CQ/TEST/DE/QRZ eða endurtekin (líka innan { } orða Repeat Match) auðkennd og lögð til eins og í CW, en reiturinn fyllist ekki sjálfkrafa. Í keppnum sem banna gagnagrunna (t.d. WRTC) eru aðeins notuð kallmerki úr dagbókinni. Mælingar á prófunarbekknum (`YaBench calls`, tilbúið hljóð með raunverulegum kallmerkjum úr MASTER.SCP, eitt af hverjum fimm tekið af listanum sem ný stöð): rétt kallmerki í CW úr 52 í 55 % (58 % með band map), í RTTY með DeepRTTY úr 66 í 68 % (73 % með band map; við −12 dB úr 24 í 34 %, 48 % með band map), engu réttu kallmerki breytt í rangt og engin ný stöð skemmd; nánar í tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Afkóðaði textinn sýnir ekki tíma; með UTC-tímum er hann vistaður í skr�
 | fsk-rts | FSK á RTS-línunni |
 | fsk-uart | FSK frá raðtengi á 45,45 baud |
 
-**Tono mark** (Mark-tónn, sjálfgefið 2125 Hz; fyrir eldri stöðvar má nota 1275) og **Shift** (sjálfgefið 170 Hz) gilda fyrir AFSK-sendingu og fyrir móttöku.
+**Tono mark** (Mark-tónn, sjálfgefið 2125 Hz; fyrir eldri stöðvar má nota 1275) og **Shift** (sjálfgefið 170 Hz) gilda fyrir AFSK-sendingu og fyrir móttöku. Þeim má líka breyta í RTTY-dálkinum (hér að neðan, «Móttaka»). Hamlib gefur ekki upp mark-tón stöðvarinnar: í FSK skaltu skrifa hér sama gildi og er í valmynd stöðvarinnar.
 
 **FSK á DTR/RTS og sameiginlegt tengi.** FSK-tengið er það sem valið er í **Porta FSK** (FSK-tengi); ef það er tómt, PTT-tengið um línu, annars CW-tengið á DTR/RTS (t.d. tengibúnaður á COM2), annars CAT-tengið. Þannig geta FSK, CW og PTT verið á sama tengi. Ef FSK er valið en línan eða tengið er ekki tiltækt **sendir forritið ekki** og segir frá því: með stöðina í RTTY myndi AFSK-hljóðið aðeins gefa mark.
 
@@ -589,7 +589,7 @@ Undir móttekna textanum er, aðeins í RTTY, 2–3 lína spjald til að skrifa 
 
 ### Móttaka
 
-Í RTTY sýnir spjaldið **Testo ricevuto** textann frá IonoTTY-vél OK2ZAW, með rófinu og **lóðrétta fossritinu** fyrir ofan, eins og í MMTTY og IonoTTY. Í titli spjaldsins:
+Í RTTY sýnir spjaldið **Testo ricevuto** (Móttekinn texti) textann frá IonoTTY-vél OK2ZAW til vinstri og til hægri **dálk** með rófinu og **lóðrétta fossritinu**, **stillikrossinum**, RTTY-stillingunum og hnöppunum fyrir **tíðnistillingu stöðvarinnar** (undir krossinum, eða við hliðina á honum ef spjaldið er lágt). Stöðulínan er í titlinum.
 
 | Stýring | Hvað hún gerir |
 |---|---|
@@ -598,8 +598,15 @@ Undir móttekna textanum er, aðeins í RTTY, 2–3 lína spjald til að skrifa 
 | AFC | afkóðarinn fylgir miðju tónaparsins innan ±60 Hz (slökkt: ±20 Hz). Sjálfgefið kveikt |
 | ATC | jafnar tónana tvo: valbundin deyfing (tónn sem hverfur) veldur ekki tapi tákna. Sjálfgefið kveikt |
 | { } | Repeat Match kveikt eða slökkt. Sjálfgefið kveikt |
+| mark / shift | tónar í Hz: sláðu þá inn og staðfestu með Enter, eða notaðu örvarnar upp/niður og skrunhjólið (±5 Hz). Afkóðarinn, fossritið, krossinn og sía stöðvarinnar fylgja þeim |
+| sía (t.d. 250 Hz) | breiddin sem lesin er úr stöðinni; smellur = þröng / breið |
+| Altre… (Fleira…) | opnar Impostazioni › Radio, keyer e audio (Stillingar › Stöð, keyer og hljóð) |
 
-AFC, ATC og { } gilda strax og eru vistuð.
+AFC, ATC, { }, mark og shift gilda strax og eru vistuð.
+
+**Stillikross.** Eins og XY scope í MMTTY: mark teiknar lárétta sporöskju (M), space lóðrétta (S). Þegar rétt er stillt eru báðar sporöskjurnar beinar og mynda kross; ef þær halla og styttast er merkið ekki rétt stillt; ef önnur hverfur er shift annað eða þann tón vantar. Krossinn notar stilltu tónana, ekki þá sem AFC eltir, og því sést hve miklu munar.
+
+**Tíðnistilling stöðvarinnar.** Fyrir þá sem fjarstýra stöðinni og hafa ekki stillihnappinn fyrir framan sig: **−** og **+** færa stöðina um 1 kHz, 100 Hz eða 10 Hz (halda áfram ef þeim er haldið niðri), músarhjólið yfir spjaldinu um 10 Hz (með Shift 100 Hz); RIT-línan færir aðeins móttökuna um 10 Hz og smellur á «RIT» núllstillir það. **Centra** (Miðja) færir stöðina þar til RTTY-merkið sem fylgst er með lendir á stilltu tónunum. Í öllum sendingarháttum virkar músarhjólið líka á tíðnina efst: tölustafurinn undir músinni breytist. Stöðin færist ekki meðan á sendingu stendur. Ef spjaldið er of lítið birtast hnapparnir ekki og þá er músarhjólið á tíðninni eftir.
 
 ### Afkóðararnir þrír
 
@@ -736,11 +743,13 @@ Leiðin er: hljóð stöðvarinnar (sami **Ingresso (dalla radio)** (Inngangur (
 | Invio / Ricezione (Sending / Móttaka) | hvort þú sendir eða tekur á móti QTC |
 | upplýsingalína | QTC sem skipst hefur verið á við þá stöð og hversu mörg eru eftir (hámark reglnanna, 10 í WAE) |
 | 10 línur | hhmm, kallmerki, númer |
-| Prepara dal log (Undirbúa úr dagbók) | fyllir línurnar með QSO sem ekki hafa enn verið send sem QTC (ekki við stöðina sjálfa), upp að hámarkinu sem eftir er; fyllir út röðina og skiptir yfir í Invio |
-| Trasmetti righe (Senda línur) | sendir `QTC serie serie` og línurnar |
+| Prepara dal log (Undirbúa úr dagbók) | fyllir línurnar með QSO sem ekki hafa enn verið send sem QTC (ekki við stöðina sjálfa), upp að hámarkinu sem eftir er; fyllir út röðina og skiptir yfir í Invio. Ef «Stazione» (Stöð) er autt er valin síðasta stöðin í dagbókinni sem reglurnar leyfa að senda QTC til; ef það er ekki hægt er ástæðan gefin upp. Það sama gerist þegar skipt er yfir í Invio með tómar línur |
+| Trasmetti righe (Senda línur) | sendir `QTC serie serie` og línurnar; ef línurnar eru tómar eru þær fyrst undirbúnar og síðan sendar við næsta smell |
 | Registra serie (Skrá röð) | skráir QTC og tæmir línurnar |
 
 Áður en skráð er er athugað: kallmerki stöðvarinnar, röðin «númer/línur» með þeim línum sem í raun eru útfylltar, gildir hhmm-tímar (3 tölustafir verða 4 með núlli fremst), að númer sé til staðar, hámark á stöð. QTC teljast með í stigunum og í Cabrillo.
+
+**QTC í dagbókinni.** Hvert QTC á sína eigin línu í dagbókinni, í tímaröð og í öðrum lit: í dálkinum Modo (Sendingarháttur) stendur «QTC», í Nominativo (Kallmerki) stöðin sem þú skiptist á því við, í skiptadálkunum röðin, tíminn, kallmerkið og númerið, og aftast «QTC ricevuto» (QTC móttekið) eða «QTC mandato» (QTC sent). Tvísmelltu eða hægrismelltu til að leiðrétta það, Del til að eyða því; Ctrl+Shift+Z afturkallar.
 
 **QTC-gluggi (Alt+Q).** Opnar sérstakan glugga fyrir kallmerkið í reitnum eða, ef hann er tómur, fyrir síðasta QSO. Fyrir Evrópubúa opnast hann í **Ricezione** (Móttaka): röðin hefur þegar fjölda mögulegra lína (t.d. «/10», eða «/3» ef þú hefur þegar tekið á móti 7) og bendillinn er á númeri raðarinnar, sem sendandinn gefur; línur umfram hámarkið 10 QTC á stöð eru óvirkar. Í CW og SSB skrifar þú lesnar línur (Enter á númerinu = næsta lína); í RTTY smellir þú á línur mótteknu textans eða límir þær í reitinn «Riga» (Lína). **Ctrl+Enter** skráir röðina. Utan Evrópu (eða þegar þú velur «Invio» (Senda)) undirbýr glugginn næstu röð úr **biðröð** QSO sem ekki hafa enn verið send áfram: í mesta lagi 10, aldrei QSO stöðvarinnar sjálfrar, innan þeirra QTC sem eftir eru við hana, með raðnúmeri sem fylgir því síðasta senda; **Trasmetti serie** (Senda röð) sendir hana (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merkja sem send) skráir hana og undirbýr þá næstu.
 
@@ -770,6 +779,10 @@ Listi stöðva kemur úr hlaðna Hamlib-safninu (annars úr `data/hamlib_rigs.cs
 Ef stöðin svarar ekki reynir forritið sjálft aftur. Lesna tíðnin fer í röndina; sendingarháttur stöðvarinnar breytir sendingarhætti forritsins (í keppni með aðeins FT8/FT4, eða þegar WSJT-X er virkt, gildir DATA/USB sem FT8/FT4). Forritið man síðustu tíðni á hverju tíðnisviði og í hverjum sendingarhætti.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (allt að ±9900 Hz), sýnt í stöðu stöðvarinnar.
+
+**Sérstök sía fyrir hvern sendingarhátt.** Þegar skipt er um sendingarhátt, í forritinu eða á stöðinni, sendir YA-CONTEST stöðinni síubreidd þess sendingarháttar: sjálfgefið 600 Hz í CW, 250 Hz í RTTY, 2400 Hz í SSB. **Ctrl+Shift+F** (eða smellur á «Filtro … Hz» í neðstu stikunni) skiptir úr þröngri síu í breiða og öfugt; ef þú breytir síunni á stöðinni helst þitt val þar til skipt er um sendingarhátt. Hver stöð hefur sínar breiddir: ef hún velur þrengri síu en beðið var um prófar forritið þá næstu. Í sendingu er ekki hreyft við síunni; í AM og FM helst sía stöðvarinnar. Virkar með Hamlib (snúra og net), rigctld og IP-TRX-CTRL, ef stöðin leyfir það.
+
+**RTTY-sía og tónar.** Í FSK (stöðin í RTTY-ham) miðjar stöðin síuna sjálf við sitt eigið mark. Í AFSK er stöðin í LSB-gagnaham og miðja síunnar er við 1500 Hz: með mark 2125 myndi 250 Hz sía skera tónana burt, þess vegna biður forritið um breidd sem rúmar þá (1700 Hz). Til að hafa í raun 250 Hz í AFSK skaltu nota mark **1415** með shift 170: þá lenda tónarnir í miðri síunni.
 
 ### Nettengdar stöðvar með LAN-hljóði
 
@@ -1270,7 +1283,7 @@ Sérkenni Cabrillo, samkvæmt reglunum:
 - sendidálkur fyrir WRTC og multi-two;
 - CQ WW RTTY: «DX» fyrir stöðvar utan Bandaríkjanna og Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Innflutningur.** **File › Importa › Log Cabrillo o ADIF…** (Skrá › Flytja inn › Cabrillo- eða ADIF-dagbók…) bætir QSO-unum við opnu keppnina og sleppir þeim sem þegar eru til (sama kallmerki, tíðnisvið, sendingarháttur og tími). **File › Importa › Definizione di contest N1MM (.udc)…** (Skrá › Flytja inn › N1MM-keppnisskilgreining (.udc)…) bætir við keppni (vistuð í `contest` í prófílnum): athugaðu stig og margfaldara, UDC lýsir þeim ekki öllum.
+**Innflutningur.** **File › Importa › Log Cabrillo o ADIF…** (Skrá › Flytja inn › Cabrillo- eða ADIF-dagbók…) bætir QSO-unum við opnu keppnina og sleppir þeim sem þegar eru til (sama kallmerki, tíðnisvið, sendingarháttur og tími). Í WAE-keppnum koma einnig **QTC** úr Cabrillo-skránni (líka úr N1MM), bæði móttekin og send, án þess að endurtaka þau sem þegar eru til. **File › Importa › Definizione di contest N1MM (.udc)…** (Skrá › Flytja inn › N1MM-keppnisskilgreining (.udc)…) bætir við keppni (vistuð í `contest` í prófílnum): athugaðu stig og margfaldara, UDC lýsir þeim ekki öllum.
 
 Dagbókin er send skipuleggjandanum á vefsíðu hans eða með tölvupósti, með útfluttu Cabrillo- (eða EDI-) skránni.
 
@@ -1339,6 +1352,16 @@ Með OK er keppnin opnuð aftur og stigin endurreiknuð.
 | Tono mark (Hz) (Mark-tónn) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Síur stöðvarinnar)
+
+| Reitur | Sjálfgefið | Hvað hann gerir |
+|---|---|---|
+| Filtro per ogni modo (Sía fyrir hvern sendingarhátt) | kveikt | í hvert sinn sem skipt er um sendingarhátt fær stöðin síu þess sendingarháttar |
+| CW, stretto / largo (Hz) (CW, þröng / breið) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, þröng / breið) | 250 / 500 | 200–3000, í kringum tónana |
+| SSB, stretto / largo (Hz) (SSB, þröng / breið) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW-móttaka)
 
 | Reitur | Sjálfgefið | Hvað hann gerir |
@@ -1346,7 +1369,7 @@ Með OK er keppnin opnuð aftur og stigin endurreiknuð.
 | Decodificatore CW (CW-afkóðari) | kveikt | CW-texti úr hljóðinngangi |
 | DeepCW | kveikt þar sem það er til | grátt ef líkanið eða ONNX Runtime vantar (Windows 7-pakkinn) |
 | Numeri abbreviati (Styttar tölur) | kveikt | í mótteknu raðnúmeri N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (CW-sía stöðvarinnar) | 500 | breidd síu stöðvarinnar: afkóðarinn leitar þar og fossritið sýnir hana |
+| Filtro CW della radio (Hz) (CW-sía stöðvarinnar) | 500 | breiddin sem er notuð þegar stöðin gefur sína ekki upp: afkóðarinn leitar þar og fossritið sýnir hana |
 | Pitch CW (Hz) (CW-tónhæð) | 600 | CW-tónn í móttöku, stilltur á stöðinni |
 | Nominativo dal decodificatore (Kallmerki úr afkóðaranum) | á | í S&P fer greinda kallmerkið sjálfkrafa í tóma reitinn; í RUN er því aðeins stungið upp á |
 | Decodifica guidata da MASTER.SCP e call history (Afkóðun studd af MASTER.SCP og call history) | á | kallmerki afkóðarans og skimmeranna (CW og RTTY) borin saman við MASTER.SCP, call history, dagbók og band map; óviss með «?», mótteknum texta aldrei breytt |
@@ -1389,7 +1412,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 |---|---|
 | File (Skrá) | Ný keppni, Opna dagbók, Opna dagbókarmöppu; **Esporta** (Flytja út: Cabrillo, ADIF, EDI, CSV, QSL-merkimiðar, stigayfirlit); **Importa** (Flytja inn: Cabrillo- eða ADIF-dagbók, N1MM-skilgreining, N1MM-fjölvar); Senda alla dagbókina til Club Log; Senda alla dagbókina til QLog; Undirbúa EDI-dagbækur fyrir sendingu; Athugun reglna; Hætta (Alt+E) |
 | Modifica (Breyta) | Afturkalla síðustu breytingu á dagbókinni (Ctrl+Shift+Z); Breyta völdu eða síðasta QSO (Ctrl+Shift+S); Eyða völdu QSO (Del); Ekki telja / telja aftur valið QSO (X-QSO); Athugasemd við QSO í gangi (Alt+N) |
-| Visualizza (Skoða) | Margfaldarar eftir tíðnisviði og sendingarhætti (Ctrl+M); Virkir tímar og hlé (Ctrl+O); Þróun hraðans (Ctrl+R); Stig (Alt+S); Sýna/fela band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort í VHF-keppnum já/nei; Línur dagbókar (allar, síðustu 5, 10, 15, 20); Uppröðun spjalda; Letur og stærð; **Tema** (Þema: sex þemu NBMODES auk Arancione, Verde og Rosso) |
+| Visualizza (Skoða) | Margfaldarar eftir tíðnisviði og sendingarhætti (Ctrl+M); Virkir tímar og hlé (Ctrl+O); Þróun hraðans (Ctrl+R); Stig (Alt+S); Sýna/fela band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Sía stöðvarinnar þröng / breið (Ctrl+Shift+F); Kort í VHF-keppnum já/nei; Línur dagbókar (allar, síðustu 5, 10, 15, 20); Uppröðun spjalda; Letur og stærð; **Tema** (Þema: sex þemu NBMODES auk Arancione, Verde og Rosso) |
 | Impostazioni (Stillingar) | Stöð; Gögn og flokkur þessarar keppni; Stöð, keyer og hljóð; Net; Fjölvar og talskilaboð (með hnappi fyrir möppuna `voce`); **Banche dati** (Gagnagrunnar: sækja cty.dat og MASTER.SCP, opna möppuna `dati`, IOTA-listi: niðurhalssíða og mappa, hlaða gagnagrunnum aftur) |
 | Aiuto (Hjálp) | Notendahandbók (Shift+F1; leit í textanum Ctrl+F, næsta niðurstaða F3), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Uppfærslur forritsins (Athuga núna, Setja upp núna, sjálfvirk athugun, uppsetning við lokun, prufuútgáfur); greiningarskrá; Um forritið og þakkir |
 
@@ -1414,6 +1437,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Ctrl+A | sýnir eða felur bandmap / cluster |
 | Ctrl+O | virkir tímar og hlé (kafli 5) |
 | Ctrl+B / Ctrl+Shift+B | snýr loftnetinu að stöðinni / stöðvar snúninginn |
+| Ctrl+Shift+F | sía stöðvarinnar þröng / breið í CW, RTTY og SSB (kafli 10) |
 | Ctrl+Shift+N | suðdeyfing í SSB (RNNoise) á / af; heyrist aðeins í heyrnartólum tengdum tölvunni (kafli 9) |
 | Alt+F3 | spot í cluster fyrir kallmerkið í reitnum (eða síðasta QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: eigið kallmerki á núverandi tíðni (athugið hvort reglurnar leyfi það) |
@@ -1458,7 +1482,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 
 | Mús | Hvar | Hvað hún gerir |
 |---|---|---|
-| smellur / hægri smellur | sendingarháttarhnappur | næsti sendingarháttur / allir sendingarhættir |
+| smellur / hægri smellur | sendingarháttarhnappur | næsti sendingarháttur (á HF líka RTTY) / allir sendingarhættir |
 | hægri smellur | F-hnappur | opnar fjölva þess hnapps |
 | smellur | tíðnisvið í röndinni | QSY á það tíðnisvið |
 | smellur / Ctrl+smellur | staða magnarans | OPER/STBY / endurstilling viðvarana |

@@ -142,7 +142,7 @@ Von oben nach unten:
 ### Funkgeräteleiste
 
 - **Frequenz** in kHz, vom Funkgerät gelesen.
-- **Betriebsarttaste**. Klick: nächste Betriebsart unter denen des Contests. Rechtsklick: alle Betriebsarten (CW, SSB, RTTY, PSK, FT8, FT4, FM). Eine Betriebsart, die die Ausschreibung nicht vorsieht, ist mit «non previsto dal regolamento: QSO a 0 punti» (in der Ausschreibung nicht vorgesehen: QSO mit 0 Punkten) gekennzeichnet.
+- **Betriebsarttaste**. Klick: nächste Betriebsart unter denen des Contests; auf KW ist auch RTTY dabei, wenn der Contest es nicht vorsieht (ein Hinweis erinnert daran, dass die QSOs 0 Punkte zählen). Rechtsklick: alle Betriebsarten (CW, SSB, RTTY, PSK, FT8, FT4, FM). Eine Betriebsart, die die Ausschreibung nicht vorsieht, ist mit «non previsto dal regolamento: QSO a 0 punti» (in der Ausschreibung nicht vorgesehen: QSO mit 0 Punkten) gekennzeichnet.
 - **RUN / S&P**. Klick: wechselt zwischen beiden (auch Alt+U). Im RUN ist die Taste gelb.
 - **TUNE**: Träger zum Abstimmen (Kapitel 10). Während des Abstimmens ändert die Taste ihre Farbe und zählt die Sekunden.
 - **Status des Funkgeräts**: Name des Funkgeräts und Verbindungsstatus, Split, RIT, Keyer und CW-Geschwindigkeit, Azimut des Rotors, eventuelle RTTY-Fehler.
@@ -531,7 +531,7 @@ Ein konfigurierter CW-Keyer wird benötigt; in einer anderen Betriebsart meldet 
 
 Mit eingeschaltetem **Decodificatore CW** (CW-Decoder) (Standard) zeigt der Bereich **Testo ricevuto** in CW den aus dem Audioeingang des Funkgeräts dekodierten Text, darüber den **horizontalen Wasserfall**. Der Decoder stammt aus CWKey von IZ0JNY.
 
-- Der Decoder rastet auf das Signal innerhalb des **Filtro CW della radio** (CW-Filter des Funkgeräts) (Standard 500 Hz) um den **Pitch CW** (CW-Tonhöhe) (Standard 600 Hz) ein und folgt ihm.
+- Der Decoder rastet auf das Signal innerhalb des vom Funkgerät gelesenen CW-Filters (meldet das Funkgerät es nicht, gilt der Wert in **Filtro CW della radio** (CW-Filter des Funkgeräts), Standard 500 Hz) um den **Pitch CW** (CW-Tonhöhe) (Standard 600 Hz) ein und folgt ihm.
 - **DeepCW** (neuronales Netz von e04, portiert von IZ0JNY) liest schwache Signale und Signale mit QSB viel besser, mit etwa 2 Sekunden Verzögerung beim Text; Geschwindigkeit und Einrasten bleiben die des klassischen Decoders. Im Paket für Windows 7 nicht enthalten.
 - Die Statuszeile des Bereichs zeigt Geschwindigkeit (mit «~», solange nicht eingerastet), dekodierte Frequenz, Tonhöhe, SNR und ob DeepCW aktiv ist.
 
@@ -551,7 +551,7 @@ Der dekodierte Text zeigt keine Uhrzeiten; mit UTC-Zeiten wird er in die Datei `
 
 **Rufzeichen aus dem Decoder.** Das Programm liest den decodierten Text und gewinnt das Rufzeichen auch dann, wenn es «verklebt» ankommt, wie bei echten Signalen: in «CQCQW3RJ W3R J W3RJ» trennt es das vorn angeklebte CQ ab, fügt zerbrochene Teile zusammen («W3R J» → W3RJ) und behält die am häufigsten wiederholte Form. Ein Rufzeichen gilt, wenn es zweimal oder nach CQ, TEST, DE oder QRZ angekommen ist; MASTER.SCP, Call History und Log bestätigen es (eines, das die Datenbanken nicht kennen, muss sowohl wiederholt als auch nach CQ kommen). Wird es erkannt, wird das Rufzeichen im empfangenen Text **grün** (ein Klick auf «CQCQW3RJ» setzt W3RJ ins Feld), unter dem Feld und oben im Check Partial erscheint **«Dal decodificatore: W3RJ (CQ)»** (Vom Decoder) (Klick = ins Feld), und in der Bandmap entsteht auf seiner Frequenz ein **SKM**-Spot. In **S&P** kommt das Rufzeichen von selbst ins leere Rufzeichenfeld (Kästchen **Nominativo dal decodificatore** (Rufzeichen aus dem Decoder), standardmäßig an; nie bei einem Doppel); in **RUN** bleibt das Feld unberührt: ein Klick genügt. Nach einem QSY von mehr als 150 Hz beginnt alles von vorn.
 
-**Audio-Skimmer (Durchlassbereich des Empfängers).** Mit dem standardmäßig eingeschalteten Kästchen geht dasselbe Audio des Funkgeräts auch an einen Skimmer, der **alle CW-Signale im Filter gleichzeitig** decodiert (200 bis 3200 Hz Tonhöhe, bis zu 8 Signale, die stärksten zuerst, auch nur 70 Hz auseinander), nicht nur das auf dem Pitch. Rufzeichen, die **CQ oder TEST** rufen (z. B. «CQ IZ0JNY», «TEST IZ0JNY») oder sich wiederholen, kommen als **SKM**-Spots (hellblaue Raute, «SKM nn wpm») auf der wahren Frequenz in die Bandmap: Dial + (Ton − Pitch), umgekehrt in CW-R. Um mehr zu sehen, hilft ein breites Filter (2,4–3 kHz); beim Senden hört der Skimmer nicht zu, und bei jedem QSY beginnt er neu. Die Statuszeile des Bereichs zeigt, wie viele Kanäle offen sind und wie viele Spots er geliefert hat. Saubere Signale ab etwa 5 dB über dem Rauschen in 500 Hz (etwa 10 dB in seinem 31-Hz-Kanal) verarbeitet er gut, auch bei 38 WPM; bei QRM, starkem QSB oder unregelmäßiger Handtastung kann er Zeichen verlieren oder falsch lesen, deshalb gilt nur, was sich wiederholt oder auf CQ/TEST folgt.
+**Audio-Skimmer (Durchlassbereich des Empfängers).** Mit dem standardmäßig eingeschalteten Kästchen geht dasselbe Audio des Funkgeräts auch an einen Skimmer, der **alle CW-Signale im Filter gleichzeitig** decodiert (200 bis 3200 Hz Tonhöhe, bis zu 8 Signale, die stärksten zuerst, auch nur 70 Hz auseinander), nicht nur das auf dem Pitch. Rufzeichen, die **CQ oder TEST** rufen (z. B. «CQ IZ0JNY», «TEST IZ0JNY») oder sich wiederholen, kommen als **SKM**-Spots (hellblaue Raute, «SKM nn wpm») auf der wahren Frequenz in die Bandmap: Dial + (Ton − Pitch), umgekehrt in CW-R. Um mehr zu sehen, hilft ein breites Filter (2,4–3 kHz): Das eigene Filter für CW ist standardmäßig 600 Hz breit und lässt sich mit Ctrl+Shift+F oder in den Einstellungen verbreitern (Kapitel 10); beim Senden hört der Skimmer nicht zu, und bei jedem QSY beginnt er neu. Die Statuszeile des Bereichs zeigt, wie viele Kanäle offen sind und wie viele Spots er geliefert hat. Saubere Signale ab etwa 5 dB über dem Rauschen in 500 Hz (etwa 10 dB in seinem 31-Hz-Kanal) verarbeitet er gut, auch bei 38 WPM; bei QRM, starkem QSB oder unregelmäßiger Handtastung kann er Zeichen verlieren oder falsch lesen, deshalb gilt nur, was sich wiederholt oder auf CQ/TEST folgt.
 
 **Durch MASTER.SCP und Call History geführte Dekodierung.** Mit dem standardmäßig eingeschalteten Kästchen (Impostazioni › Radio, keyer e audio (Einstellungen › Funkgerät, Keyer und Audio), gilt für CW und RTTY) werden die Rufzeichen des Decoders und der Skimmer mit denen verglichen, die man zu hören erwartet: MASTER.SCP/Master.dta, Call History, bereits geloggte Rufzeichen und die in der Bandmap (diese beiden zählen mehr). Der Vergleich berücksichtigt die typischen Fehler der Betriebsart: in CW vertauschte, verlorene oder zusätzliche Punkte und Striche (E↔T, S↔H, H↔5), ein falsches E oder T vorne oder hinten, ein zerteiltes Zeichen oder zwei verschmolzene (W → AT), ein nicht erkanntes Zeichen «*»; in RTTY die verlorene Buchstaben/Ziffern-Umschaltung (DLQABC → DL1ABC) und falsche Bits des Codes; in beiden durch das verlorene Leerzeichen zusammengeklebte Wörter («DL1ABCTEST»). Mehrere Kopien desselben Rufzeichens mit verschiedenen Fehlern summieren sich. Die Regeln: Ein gelesenes Rufzeichen, das schon in einer Liste steht, **wird nicht geändert**, außer bei viel stärkeren Hinweisen; eines mit richtiger Form, das in keiner Liste steht (eine **neue Station**), bleibt, wie es ist, mit dem **«?»**, und wird nur korrigiert, wenn der Kandidat schon im Log oder in der Bandmap ist; ein Text, der kein Rufzeichen ist («TDL1ABC», «W*WP»), wird nur korrigiert, wenn der Kandidat klar der wahrscheinlichste ist. Der **empfangene Text wird nie umgeschrieben**: Im Fenster bleibt der dekodierte; der Vorschlag «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Vom Decoder: DL1ABC (CQ · gelesen TDL1ABC)) zeigt den gelesenen Text daneben; ein **unsicheres** Rufzeichen erscheint mit dem **«?»** und blasser und geht in S&P nur dann von selbst ins Feld, wenn es mehrmals gleich ohne Korrekturen kam (neue Station), nie bei einer unsicheren Korrektur; in der Bandmap ist ein unsicherer SKM-Spot kursiv mit «?» und «forse …» (vielleicht …, die wahrscheinlichste Alternative), ein korrigierter trägt «letto …» (gelesen …) im Kommentar. In RTTY werden die nach CQ/TEST/DE/QRZ gerufenen oder wiederholten Rufzeichen (auch in den { }-Wörtern von Repeat Match) hervorgehoben und wie in CW vorgeschlagen, aber das Feld füllt sich nicht von selbst. In Contests, die Datenbanken verbieten (z. B. WRTC), werden nur die Rufzeichen des Logs verwendet. Messungen auf dem Prüfstand (`YaBench calls`, synthetisches Audio mit echten Rufzeichen aus MASTER.SCP, jedes fünfte als neue Station aus der Liste genommen): richtige Rufzeichen in CW von 52 auf 55 % (58 % mit Bandmap), in RTTY mit DeepRTTY von 66 auf 68 % (73 % mit Bandmap; bei −12 dB von 24 auf 34 %, 48 % mit Bandmap), kein richtiges Rufzeichen in ein falsches geändert und keine neue Station verdorben; Details in tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Der dekodierte Text zeigt keine Uhrzeiten; mit UTC-Zeiten wird er in die Datei `
 | fsk-rts | FSK auf der RTS-Leitung |
 | fsk-uart | FSK über einen seriellen Port mit 45,45 Baud |
 
-**Tono mark** (Mark-Ton) (Standard 2125 Hz; für ältere Funkgeräte kann 1275 verwendet werden) und **Shift** (Standard 170 Hz) gelten für das AFSK-Senden und für den Empfang.
+**Tono mark** (Mark-Ton) (Standard 2125 Hz; für ältere Funkgeräte kann 1275 verwendet werden) und **Shift** (Standard 170 Hz) gelten für das AFSK-Senden und für den Empfang. Sie lassen sich auch in der RTTY-Spalte ändern (weiter unten, «Empfang»). Hamlib liefert den Mark-Ton des Funkgeräts nicht: Trage bei FSK hier denselben Wert ein wie im Menü des Funkgeräts.
 
 **FSK über DTR/RTS und gemeinsamer Port.** Der FSK-Port ist der in **Porta FSK** (FSK-Port) gewählte; ist er leer, der der Leitungs-PTT, sonst der des CW an DTR/RTS (z. B. ein Interface an COM2), sonst der des CAT. So können FSK, CW und PTT auf demselben Port liegen. Ist FSK gewählt, aber Leitung oder Port nicht verfügbar, **sendet** das Programm **nicht** und meldet es: Mit dem Funkgerät in RTTY würde AFSK-Audio nur den Mark ergeben.
 
@@ -589,7 +589,7 @@ Unter dem empfangenen Text gibt es, nur in RTTY, ein Feld mit 2–3 Zeilen zur E
 
 ### Empfang
 
-In RTTY zeigt der Bereich **Testo ricevuto** den Text der IonoTTY-Engine von OK2ZAW, darüber das Spektrum und den **vertikalen Wasserfall** wie bei MMTTY und IonoTTY. Im Titel des Bereichs:
+In RTTY zeigt der Bereich **Testo ricevuto** (Empfangener Text) links den Text der IonoTTY-Engine von OK2ZAW und rechts eine **Spalte** mit dem Spektrum und dem **vertikalen Wasserfall**, dem **Abstimmkreuz**, den RTTY-Einstellungen und den Bedienelementen zur **Abstimmung des Funkgeräts** (unter dem Kreuz oder daneben, wenn der Bereich niedrig ist). Die Statuszeile steht im Titel.
 
 | Bedienelement | Funktion |
 |---|---|
@@ -598,8 +598,15 @@ In RTTY zeigt der Bereich **Testo ricevuto** den Text der IonoTTY-Engine von OK2
 | AFC | der Decoder folgt der Mitte des Paars innerhalb ±60 Hz (aus: ±20 Hz). Standardmäßig ein |
 | ATC | gleicht die beiden Töne an: selektives Fading (ein Ton verschwindet) führt nicht zum Verlust von Zeichen. Standardmäßig ein |
 | { } | Repeat Match ein oder aus. Standardmäßig ein |
+| mark / shift | Töne in Hz: eintippen und mit Enter bestätigen, oder Pfeiltasten auf/ab und Mausrad (±5 Hz). Decoder, Wasserfall, Kreuz und Filter des Funkgeräts folgen ihnen |
+| Filter (z. B. 250 Hz) | vom Funkgerät gelesene Breite; Klick = schmal / breit |
+| Altre… (Weitere…) | öffnet Impostazioni › Radio, keyer e audio (Einstellungen › Funkgerät, Keyer und Audio) |
 
-AFC, ATC und { } wirken sofort und werden gespeichert.
+AFC, ATC, { }, Mark und Shift wirken sofort und werden gespeichert.
+
+**Abstimmkreuz.** Wie das XY scope von MMTTY: Mark zeichnet eine waagerechte Ellipse (M), Space eine senkrechte (S). Bei richtiger Abstimmung stehen die beiden Ellipsen gerade und bilden ein Kreuz; neigen sie sich und werden kürzer, ist das Signal verstimmt; verschwindet eine, ist die Shift anders oder der betreffende Ton fehlt. Das Kreuz verwendet die eingestellten Töne, nicht die von der AFC nachgeführten: So sieht man, wie viel noch fehlt.
+
+**Abstimmung des Funkgeräts.** Für alle, die das Funkgerät aus der Ferne bedienen und den Abstimmknopf nicht vor sich haben: **−** und **+** verstellen das Funkgerät um 1 kHz, 100 Hz oder 10 Hz (bei gedrückter Taste fortlaufend), das Mausrad über dem Bereich um 10 Hz (mit Shift 100 Hz); die Zeile RIT verschiebt nur den Empfang um 10 Hz, und ein Klick auf «RIT» setzt sie auf null. **Centra** (Zentrieren) verstellt das Funkgerät, bis das eingerastete RTTY-Signal auf den eingestellten Tönen liegt. In allen Betriebsarten funktioniert das Mausrad auch auf der Frequenz oben: Es ändert sich die Ziffer unter dem Mauszeiger. Während des Sendens wird das Funkgerät nicht verstellt. Ist der Bereich zu klein, erscheinen die Schaltflächen nicht, und es bleibt das Mausrad auf der Frequenz.
 
 ### Die drei Decoder
 
@@ -736,11 +743,13 @@ In WAE-Contests dient der Bereich **QTC (WAE)** zum Senden und Empfangen von QTC
 | Invio / Ricezione (Senden / Empfang) | ob Sie die QTCs senden oder empfangen |
 | Informationszeile | mit dieser Station ausgetauschte QTCs und wie viele noch übrig sind (Maximum laut Ausschreibung, 10 im WAE) |
 | 10 Zeilen | hhmm, Rufzeichen, Nummer |
-| Prepara dal log (Aus dem Log vorbereiten) | füllt die Zeilen mit noch nicht als QTC gesendeten QSOs (nicht mit der Station selbst), bis zum verbleibenden Maximum; füllt die Serie aus und wechselt auf Invio |
-| Trasmetti righe (Zeilen senden) | sendet `QTC serie serie` und die Zeilen |
+| Prepara dal log (Aus dem Log vorbereiten) | füllt die Zeilen mit noch nicht als QTC gesendeten QSOs (nicht mit der Station selbst), bis zum verbleibenden Maximum; füllt die Serie aus und wechselt auf Invio. Ist «Stazione» leer, wird die letzte Station im Log gewählt, an die man laut Ausschreibung QTCs senden darf; geht das nicht, wird der Grund angezeigt. Dasselbe geschieht beim Wechsel auf Invio mit leeren Zeilen |
+| Trasmetti righe (Zeilen senden) | sendet `QTC serie serie` und die Zeilen; sind die Zeilen leer, werden sie zuerst vorbereitet und beim nächsten Klick gesendet |
 | Registra serie (Serie loggen) | loggt die QTCs und leert die Zeilen |
 
 Vor dem Loggen wird geprüft: Rufzeichen der Station, Serie «Nummer/Zeilen» passend zu den tatsächlich ausgefüllten Zeilen, gültige Zeiten hhmm (3 Ziffern werden mit vorangestellter Null zu 4), Nummer vorhanden, Grenze pro Station. Die QTCs gehen in die Punktzahl und ins Cabrillo ein.
+
+**QTCs im Log.** Jedes QTC hat eine eigene Zeile im Log, in zeitlicher Reihenfolge und in einer anderen Farbe: In der Spalte Modo (Betriebsart) steht «QTC», in Nominativo (Rufzeichen) die Station, mit der Sie es ausgetauscht haben, in den Spalten des Austauschs die Serie, die Uhrzeit, das Rufzeichen und die Nummer, am Ende «QTC ricevuto» (QTC empfangen) oder «QTC mandato» (QTC gesendet). Doppelklick oder Rechtsklick, um es zu korrigieren, Entf, um es zu löschen; Ctrl+Shift+Z macht die Änderung rückgängig.
 
 **QTC-Fenster (Alt+Q).** Öffnet ein eigenes Fenster für das Rufzeichen im Feld oder, wenn es leer ist, für das letzte QSO. Als Europäer öffnet es sich in **Ricezione** (Empfang): Die Serie hat schon die Zahl der möglichen Zeilen (z. B. «/10» oder «/3», wenn Sie schon 7 empfangen haben) und den Cursor auf der Seriennummer, die der Sender vorgibt; Zeilen über der Grenze von 10 QTCs pro Station sind gesperrt. In CW und SSB tippen Sie die diktierten Zeilen (Enter auf der Nummer = nächste Zeile); in RTTY klicken Sie auf die Zeilen des empfangenen Textes oder fügen sie in das Feld «Riga» (Zeile) ein. **Ctrl+Enter** loggt die Serie. Von außerhalb Europas (oder wenn Sie «Invio» (Senden) wählen) bereitet das Fenster die nächste Serie aus der **Warteschlange** der noch nicht übermittelten QSOs vor: höchstens 10, nie die QSOs der Station selbst, innerhalb der mit ihr verbleibenden QTCs, mit der Seriennummer nach der zuletzt gesendeten; **Trasmetti serie** (Serie senden) sendet sie (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Als übermittelt markieren) loggt sie und bereitet die nächste vor.
 
@@ -770,6 +779,10 @@ Die Liste der Funkgeräte kommt aus der geladenen Hamlib-Bibliothek (sonst aus `
 Antwortet das Funkgerät nicht, versucht das Programm es selbstständig erneut. Die gelesene Frequenz erscheint in der Leiste; die Betriebsart des Funkgeräts ändert die Betriebsart des Programms (in einem reinen FT8/FT4-Contest oder bei aktivem WSJT-X gilt DATA/USB als FT8/FT4). Das Programm merkt sich die letzte Frequenz auf jedem Band und in jeder Betriebsart.
 
 **RIT.** Ctrl+Bild↑ / Ctrl+Bild↓: RIT ±100 Hz (bis ±9900 Hz), angezeigt im Status des Funkgeräts.
+
+**Eigenes Filter für jede Betriebsart.** Wenn die Betriebsart wechselt, im Programm oder am Funkgerät, schickt YA-CONTEST dem Funkgerät die Filterbreite dieser Betriebsart: standardmäßig 600 Hz in CW, 250 Hz in RTTY, 2400 Hz in SSB. **Ctrl+Shift+F** (oder ein Klick auf «Filtro … Hz» (Filter … Hz) in der unteren Leiste) schaltet zwischen schmal und breit um; änderst du das Filter am Funkgerät, bleibt deine Wahl bis zum nächsten Wechsel der Betriebsart erhalten. Jedes Funkgerät hat seine eigenen Breiten: Wählt es eine schmalere als verlangt, versucht das Programm die nächstgrößere. Beim Senden wird das Filter nicht angetastet; in AM und FM bleibt das des Funkgeräts. Das funktioniert mit Hamlib (Kabel und Netzwerk), rigctld und IP-TRX-CTRL, sofern das Funkgerät es zulässt.
+
+**RTTY-Filter und Töne.** Bei FSK (Funkgerät in Betriebsart RTTY) zentriert das Funkgerät das Filter selbst auf sein eigenes Mark. Bei AFSK steht das Funkgerät auf LSB-Data, und sein Filter ist auf 1500 Hz zentriert: Mit Mark 2125 würde ein 250-Hz-Filter die Töne abschneiden, deshalb fordert das Programm die Breite an, die sie einschließt (1700 Hz). Um bei AFSK wirklich 250 Hz zu haben, verwende Mark **1415** mit Shift 170: Dann liegen die Töne in der Mitte des Filters.
 
 ### Netzwerk-Funkgeräte mit LAN-Audio
 
@@ -1270,7 +1283,7 @@ Besonderheiten des Cabrillo, je nach Ausschreibung:
 - Senderspalte für WRTC und Multi-Two;
 - CQ WW RTTY: «DX» für Stationen außerhalb von USA und Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Importieren.** **File › Importa › Log Cabrillo o ADIF…** (Datei › Importieren › Cabrillo- oder ADIF-Log…) fügt die QSOs dem geöffneten Contest hinzu und überspringt bereits vorhandene (gleiches Rufzeichen, Band, Betriebsart und Uhrzeit). **File › Importa › Definizione di contest N1MM (.udc)…** (Datei › Importieren › N1MM-Contestdefinition (.udc)…) fügt einen Contest hinzu (gespeichert in `contest` im Profil): Prüfen Sie Punkte und Multiplikatoren, die UDC beschreibt nicht alle.
+**Importieren.** **File › Importa › Log Cabrillo o ADIF…** (Datei › Importieren › Cabrillo- oder ADIF-Log…) fügt die QSOs dem geöffneten Contest hinzu und überspringt bereits vorhandene (gleiches Rufzeichen, Band, Betriebsart und Uhrzeit). Bei WAE-Contesten werden aus dem Cabrillo-Log (auch aus dem von N1MM) auch die **QTCs** übernommen, empfangene und gesendete, ohne bereits vorhandene zu wiederholen. **File › Importa › Definizione di contest N1MM (.udc)…** (Datei › Importieren › N1MM-Contestdefinition (.udc)…) fügt einen Contest hinzu (gespeichert in `contest` im Profil): Prüfen Sie Punkte und Multiplikatoren, die UDC beschreibt nicht alle.
 
 Das Log wird über die Website des Veranstalters oder per E-Mail eingesandt, mit der exportierten Cabrillo-Datei (oder EDI-Datei).
 
@@ -1339,6 +1352,16 @@ Mit OK wird der Contest neu geöffnet, und die Punkte werden neu berechnet.
 | Tono mark (Hz) (Mark-Ton (Hz)) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Filter des Funkgeräts)
+
+| Feld | Standard | Funktion |
+|---|---|---|
+| Filtro per ogni modo (Filter für jede Betriebsart) | ein | bei jedem Wechsel der Betriebsart übernimmt das Funkgerät das Filter dieser Betriebsart |
+| CW, stretto / largo (Hz) (CW, schmal / breit (Hz)) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, schmal / breit (Hz)) | 250 / 500 | 200–3000, um die Töne herum |
+| SSB, stretto / largo (Hz) (SSB, schmal / breit (Hz)) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW-Empfang)
 
 | Feld | Standard | Funktion |
@@ -1346,7 +1369,7 @@ Mit OK wird der Contest neu geöffnet, und die Punkte werden neu berechnet.
 | Decodificatore CW (CW-Decoder) | ein | CW-Text aus dem Audioeingang |
 | DeepCW | ein, wo vorhanden | ausgegraut, wenn Modell oder ONNX Runtime fehlen (Paket Windows 7) |
 | Numeri abbreviati (Abgekürzte Zahlen) | ein | in der empfangenen laufenden Nummer N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (CW-Filter des Funkgeräts (Hz)) | 500 | Breite des Filters im Funkgerät: Der Decoder sucht dort, und der Wasserfall zeigt sie |
+| Filtro CW della radio (Hz) (CW-Filter des Funkgeräts (Hz)) | 500 | Breite, die gilt, wenn das Funkgerät seine eigene nicht meldet: Der Decoder sucht dort, und der Wasserfall zeigt sie |
 | Pitch CW (Hz) (CW-Tonhöhe (Hz)) | 600 | am Funkgerät eingestellte CW-Empfangstonhöhe |
 | Nominativo dal decodificatore (Rufzeichen aus dem Decoder) | an | in S&P kommt das erkannte Rufzeichen von selbst ins leere Feld; in RUN wird es nur vorgeschlagen |
 | Decodifica guidata da MASTER.SCP e call history (Durch MASTER.SCP und Call History geführte Dekodierung) | ein | Rufzeichen des Decoders und der Skimmer (CW und RTTY) mit MASTER.SCP, Call History, Log und Bandmap verglichen; unsichere mit «?», empfangener Text nie umgeschrieben |
@@ -1389,7 +1412,7 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 |---|---|
 | File (Datei) | Neuer Contest, Log öffnen, Logordner öffnen; **Esporta** (Exportieren: Cabrillo, ADIF, EDI, CSV, QSL-Etiketten, Punkteübersicht); **Importa** (Importieren: Cabrillo- oder ADIF-Log, N1MM-Definition, N1MM-Makros); Ganzes Log an Club Log senden; Ganzes Log an QLog senden; EDI-Logs zur Einsendung vorbereiten; Regelprüfung; Beenden (Alt+E) |
 | Modifica (Bearbeiten) | Letzte Änderung am Log rückgängig (Ctrl+Shift+Z); Ausgewähltes oder letztes QSO bearbeiten (Ctrl+Shift+S); Ausgewähltes QSO löschen (Entf); Ausgewähltes QSO nicht zählen / wieder zählen (X-QSO); Notiz zum laufenden QSO (Alt+N) |
-| Visualizza (Ansicht) | Multiplikatoren nach Band und Betriebsart (Ctrl+M); Betriebsstunden und Pausen (Ctrl+O); Rate-Verlauf (Ctrl+R); Punktestand (Alt+S); Bandmap ein/aus (Ctrl+A); Panadapter (SDRplay / IC-7610); Karte in UKW-Contests ja/nein; Logzeilen (alle, letzte 5, 10, 15, 20); Anordnung der Bereiche; Schriften und Größe; **Tema** (Thema: die sechs NBMODES-Themen sowie Arancione, Verde und Rosso) |
+| Visualizza (Ansicht) | Multiplikatoren nach Band und Betriebsart (Ctrl+M); Betriebsstunden und Pausen (Ctrl+O); Rate-Verlauf (Ctrl+R); Punktestand (Alt+S); Bandmap ein/aus (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter des Funkgeräts schmal / breit (Ctrl+Shift+F); Karte in UKW-Contests ja/nein; Logzeilen (alle, letzte 5, 10, 15, 20); Anordnung der Bereiche; Schriften und Größe; **Tema** (Thema: die sechs NBMODES-Themen sowie Arancione, Verde und Rosso) |
 | Impostazioni (Einstellungen) | Station; Daten und Kategorie dieses Contests; Funkgerät, Keyer und Audio; Netzwerk; Makros und Sprachnachrichten (mit der Schaltfläche für den Ordner `voce`); **Banche dati** (Datenbanken: cty.dat und MASTER.SCP herunterladen, Ordner `dati` öffnen, IOTA-Liste: Download-Seite und Ordner, Datenbanken neu laden) |
 | Aiuto (Hilfe) | Handbuch (Shift+F1; Suche im Text Ctrl+F, nächste Fundstelle F3), Handbuch als PDF, Tastenkürzel (Alt+H); Geänderte Regeln, Regeln jetzt prüfen; Programmaktualisierungen (Jetzt prüfen, Jetzt installieren, automatische Prüfung, Installation beim Schließen, Testversionen); Diagnosedatei; Info und Danksagungen |
 
@@ -1414,6 +1437,7 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | Ctrl+A | blendet die Bandmap / den Cluster ein oder aus |
 | Ctrl+O | Betriebsstunden und Pausen (Kapitel 5) |
 | Ctrl+B / Ctrl+Shift+B | dreht den Rotor zur Station / hält den Rotor an |
+| Ctrl+Shift+F | Filter des Funkgeräts schmal / breit in CW, RTTY und SSB (Kapitel 10) |
 | Ctrl+Shift+N | Rauschunterdrückung in SSB (RNNoise) ein / aus; nur über die am PC angeschlossenen Kopfhörer zu hören (Kapitel 9) |
 | Alt+F3 | Spot an den Cluster für das Rufzeichen im Feld (oder für das letzte QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | Self-Spot: das eigene Rufzeichen auf der aktuellen Frequenz (prüfen, ob die Ausschreibung es erlaubt) |
@@ -1458,7 +1482,7 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 
 | Maus | Wo | Funktion |
 |---|---|---|
-| Klick / Rechtsklick | Betriebsarttaste | nächste Betriebsart / alle Betriebsarten |
+| Klick / Rechtsklick | Betriebsarttaste | nächste Betriebsart (auf KW auch RTTY) / alle Betriebsarten |
 | Rechtsklick | F-Schaltfläche | öffnet das Makro dieser Taste |
 | Klick | Band in der Leiste | QSY auf dieses Band |
 | Klick / Ctrl+Klick | Status der Endstufe | OPER/STBY / Alarme zurücksetzen |

@@ -135,6 +135,28 @@ public static class QtcRules
         return Pending(e, log, list).Where(q => Norm(q.Call) != to && CtyDat.EffectiveCall(Norm(q.Call)) != CtyDat.EffectiveCall(to)).Take(left).ToList();
     }
 
+    /// <summary>
+    /// A chi si può mandare adesso una serie: prima <paramref name="current"/> (il nominativo nel campo), poi le stazioni del log
+    /// dalla più recente. "" se il regolamento non ammette nessuna o il limite è raggiunto con tutte.
+    /// </summary>
+    public static string SuggestReceiver(ScoringEngine e, IReadOnlyCollection<Qso> log, IReadOnlyCollection<Qtc> qtcs, string current)
+    {
+        foreach (var c in new[] { Norm(current) }.Concat(log.Where(q => q.Counts).OrderByDescending(q => q.TimeUtc).Select(q => Norm(q.Call))).Distinct())
+            if (c.Length >= 3 && NextSendBlock(e, log, qtcs, c).Count > 0) return c;
+        return "";
+    }
+
+    /// <summary>Stazione con cui si è scambiato il QTC.</summary>
+    public static string OtherOf(Qtc t) => t.Sent ? t.ReceiverCall : t.SenderCall;
+
+    /// <summary>QTC di un file che nel log non ci sono ancora (stessa stazione, serie e riga; 0266 = 266).</summary>
+    public static List<Qtc> NotYetIn(IEnumerable<Qtc> have, IEnumerable<Qtc> incoming)
+    {
+        static string Key(Qtc t) => string.Join("|", t.Sent, Norm(OtherOf(t)), (t.Group ?? "").Trim(), (t.QsoTime ?? "").Trim().PadLeft(4, '0'), Norm(t.QsoCall), (t.QsoNr ?? "").Trim().TrimStart('0'));
+        var known = have.Select(Key).ToHashSet();
+        return incoming.Where(t => known.Add(Key(t))).ToList();
+    }
+
     /// <summary>Testo da trasmettere per una serie: «QTC 3/10 3/10 1234 DL1ABC 567 …».</summary>
     public static string SendText(string group, IEnumerable<(string Time, string Call, string Nr)> lines) =>
         $"QTC {group} {group} " + string.Join(" ", lines.Select(l => $"{l.Time} {l.Call} {l.Nr}"));

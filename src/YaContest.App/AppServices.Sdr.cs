@@ -63,7 +63,7 @@ public sealed partial class AppServices
             var dev = OpenSdrDevice()!;
             var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
             int rate = d.CaptureRate > 0 ? d.CaptureRate : 12000;
-            var ch = new IqCwChannel(dev.SampleRate, ifHz - dev.CenterHz, _s.CwPitchHz, rate, Math.Clamp(_s.CwFilterHz, 200, 2400));
+            var ch = new IqCwChannel(dev.SampleRate, ifHz - dev.CenterHz, _s.CwPitchHz, rate, Math.Clamp(CwFilterNow, 200, 2400));
             var div = _s.SdrplayDiversity ? new DiversityCombiner(rate, _s.CwPitchHz) : null;
             dev.Samples += (i, q, n) =>
             {

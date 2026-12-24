@@ -528,6 +528,104 @@ public class RadioTests
     }
 
     [Fact]
+    public async Task Filtro_dedicato_su_IC7300_simulato()
+    {
+        if (!HamlibAvailable()) return;
+        var (p, far) = MemPort("IC7300F");
+        var sim = new CivSimulator(far) { FreqHz = 14_025_000, Mode = 0x03 };
+        sim.Start();
+        try
+        {
+            using var rig = new HamlibRig(new HamlibRigOptions { Model = 3073, SharedPort = p, ExtraConf = { ["timeout"] = "500", ["retry"] = "1" } }) { PollIntervalMs = 100 };
+            await rig.ConnectAsync();
+            foreach (var (mode, hz) in new[] { (Mode.CW, 600), (Mode.RTTY, 250), (Mode.SSB, 2400), (Mode.CW, 1200) })
+            {
+                await rig.SetModeAsync(mode);
+                await rig.SetFilterAsync(rig.RawMode, hz);
+                var until = DateTime.UtcNow.AddSeconds(6);
+                while (rig.FilterHz != hz && DateTime.UtcNow < until) await Task.Delay(50);
+                _out.WriteLine($"{mode}: chiesti {hz}, radio {sim.FilterHz}, letti {rig.FilterHz}");
+                Assert.Equal(hz, sim.FilterHz);
+                Assert.Equal(hz, rig.FilterHz);
+            }
+            // richiesta per un modo che la radio ha già lasciato: nessun effetto
+            await rig.SetFilterAsync("USB", 2400);
+            Assert.Equal(1200, sim.FilterHz);
+            await rig.DisconnectAsync();
+        }
+        finally { sim.Stop(); p.Release(); }
+    }
+
+    /// <summary>Croce di sintonia: assi della figura con un solo tono, giusto o spostato.</summary>
+    static (double Rx, double Ry, double TiltDeg) Cross(double hz)
+    {
+        var c = new YaContest.Rtty.CrossScope(12000, 2125, 2295);
+        var x = Enumerable.Range(0, 6000).Select(i => (float)Math.Sin(2 * Math.PI * hz * i / 12000)).ToArray();
+        c.Feed(x);
+        double xx = 0, yy = 0, xy = 0, mx = 0, my = 0;
+        for (int i = 0; i < c.Count; i++) { var (a, b) = c.Point(i); xx += a * a; yy += b * b; xy += a * b; mx = Math.Max(mx, Math.Abs(a)); my = Math.Max(my, Math.Abs(b)); }
+        return (mx, my, 0.5 * Math.Atan2(2 * xy, xx - yy) * 180 / Math.PI);
+    }
+
+    [Fact]
+    public void Croce_di_sintonia_RTTY()
+    {
+        var m = Cross(2125); var s = Cross(2295); var off = Cross(2165);
+        _out.WriteLine($"mark {m}, space {s}, +40 Hz {off}");
+        Assert.InRange(m.Rx, 0.97, 1.03); Assert.True(m.Ry < 0.3); Assert.InRange(Math.Abs(m.TiltDeg), 0, 6);     // mark: orizzontale
+        Assert.InRange(s.Ry, 0.97, 1.03); Assert.True(s.Rx < 0.3); Assert.InRange(Math.Abs(s.TiltDeg), 84, 90);   // space: verticale
+        Assert.True(off.Rx < 0.8 && Math.Abs(off.TiltDeg) > 10);                                                // fuori sintonia: corta e inclinata
+    }
+
+    /// <summary>Radio con poche larghezze che arrotonda per difetto.</summary>
+    sealed class NarrowRig : RigBase
+    {
+        readonly int[] _w; public int Now; public readonly List<int> Asked = new();
+        public NarrowRig(params int[] w) : base("prova") { _w = w; Now = w[0]; }
+        public override string Name => "prova";
+        protected override void DoConnect() => DoPoll();
+        protected override void DoDisconnect() { }
+        protected override void DoPoll() { CheckFilter("CW", Now); Publish(State with { FreqKHz = 14000, RawMode = "CW", Mode = Mode.CW, FilterHz = Now }); }
+        protected override void DoSetFreq(double khz) { }
+        protected override void DoSetMode(string m) { }
+        protected override void DoSetFilter(string m, int hz) { Asked.Add(hz); Now = _w.Where(x => x <= hz).DefaultIfEmpty(_w[0]).Max(); }
+        protected override void DoSetPtt(bool on) { }
+        protected override void DoSetSplit(bool on, double? tx) { }
+        protected override void DoSetRit(int hz) { }
+    }
+
+    [Fact]
+    public async Task Filtro_almeno_largo_quanto_chiesto()
+    {
+        using (var r = new NarrowRig(250, 500, 800, 2400) { PollIntervalMs = 20, FilterCheckMs = 30 })
+        {
+            await r.ConnectAsync(); await r.SetFilterAsync("CW", 600); await Task.Delay(800);
+            Assert.Equal(800, r.FilterHz);
+        }
+        using (var r = new NarrowRig(250, 500) { PollIntervalMs = 20, FilterCheckMs = 30 })
+        {   // non ce n'è una più larga: resta la più vicina, senza insistere
+            await r.ConnectAsync(); await r.SetFilterAsync("CW", 600); await Task.Delay(1200);
+            int n = r.Asked.Count;
+            Assert.Equal(500, r.FilterHz); Assert.Equal(600, r.Asked[^1]);
+            await Task.Delay(300); Assert.Equal(n, r.Asked.Count);
+        }
+    }
+
+    [Theory]
+    [InlineData("RTTY", 250, 2125, 250)]      // FSK: il filtro lo centra la radio
+    [InlineData("RTTYR", 250, 1275, 250)]
+    [InlineData("PKTLSB", 250, 2125, 1700)]   // AFSK con i toni alti: 1500 ± 850 contiene 2085–2335
+    [InlineData("PKTLSB", 250, 1415, 250)]    // AFSK con i toni al centro
+    [InlineData("LSB", 250, 1275, 550)]
+    public void Filtro_RTTY_attorno_ai_toni(string raw, int hz, int mark, int want)
+    {
+        int w = RigFilters.RttyWidth(raw, hz, mark, 170);
+        Assert.Equal(want, w);
+        if (raw.StartsWith("RTTY")) return;
+        Assert.True(1500 - w / 2 <= mark + 85 - hz / 2 && 1500 + w / 2 >= mark + 85 + hz / 2);
+    }
+
+    [Fact]
     public async Task Hamlib_IC7300_ThroughBridge_WithCivSimulator_AndDtrOnSamePort()
     {
         if (!HamlibAvailable()) return;
@@ -656,6 +754,9 @@ sealed class CivSimulator
     public long FreqHz { get => Interlocked.Read(ref _freq); set => Interlocked.Exchange(ref _freq, value); }
     long _freq = 14_000_000;
     public volatile bool Ptt;
+    /// <summary>Codice del filtro 1A 03 (BCD): 0–9 = 50–500 Hz a passi di 50, 10–40 = 600–3600 Hz a passi di 100.</summary>
+    public volatile int FilterCode = 40;
+    public int FilterHz => FilterCode < 10 ? 50 + FilterCode * 50 : 600 + (FilterCode - 10) * 100;
     public List<byte> Seen { get; } = new();
     public CivSimulator(MemoryPortTransport t) { _t = t; }
 
@@ -716,6 +817,9 @@ sealed class CivSimulator
             case 0x19: Reply(0x19, 0x00, 0x94); break;
             case 0x1C when c.Count >= 2 && c[1] == 0x00:
                 if (c.Count >= 3) { Ptt = c[2] != 0; Reply(0xFB); } else Reply(0x1C, 0x00, (byte)(Ptt ? 1 : 0));
+                break;
+            case 0x1A when c.Count >= 2 && c[1] == 0x03:
+                if (c.Count >= 3) { FilterCode = (c[2] >> 4) * 10 + (c[2] & 15); Reply(0xFB); } else Reply(0x1A, 0x03, (byte)(FilterCode / 10 << 4 | FilterCode % 10));
                 break;
             case 0x1A when c.Count >= 2 && c[1] == 0x06:
                 if (c.Count >= 3) Reply(0xFB); else Reply(0x1A, 0x06, 0x00, 0x00);

@@ -8,6 +8,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using YaContest.Core.Contest;
 using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
@@ -344,6 +345,41 @@ public sealed class SpotPanel : UserControl
 }
 
 // ------------------------------------------------------------------ Testo digitale (RTTY / PSK / FT8) cliccabile
+/// <summary>Casella per un tono in Hz: si scrive e si conferma con Invio o uscendo; frecce su/giù e rotella = ±5 Hz.</summary>
+public sealed class ToneBox : TextBox
+{
+    readonly int _min, _max;
+    int _v;
+    public event Action? ValueChanged;
+    protected override Type StyleKeyOverride => typeof(TextBox);
+
+    public ToneBox(int min, int max)
+    {
+        _min = min; _max = max; _v = min;
+        FontSize = 11; MinHeight = 24; MinWidth = 0; Padding = new Thickness(5, 3); HorizontalAlignment = HorizontalAlignment.Stretch;
+        LostFocus += (_, _) => Commit();
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.Key == Key.Enter) { Commit(); e.Handled = true; }
+            else if (e.Key == Key.Escape) { Text = _v.ToString(); e.Handled = true; }
+            else if (e.Key is Key.Up or Key.Down && e.KeyModifiers == KeyModifiers.None) { Commit(); Value += e.Key == Key.Up ? 5 : -5; e.Handled = true; }
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        PointerWheelChanged += (_, e) => { if (e.Delta.Y == 0) return; Value += e.Delta.Y > 0 ? 5 : -5; e.Handled = true; };
+    }
+
+    public int Value
+    {
+        get => _v;
+        set
+        {
+            int n = Math.Clamp(value, _min, _max); bool ch = n != _v; _v = n; Text = n.ToString();
+            if (ch) ValueChanged?.Invoke();
+        }
+    }
+
+    void Commit() { if (int.TryParse((Text ?? "").Trim(), out int n)) Value = n; else Text = _v.ToString(); }
+}
+
 public sealed class DigitalPanel : UserControl
 {
     readonly MainWindow _w;
@@ -372,7 +408,7 @@ public sealed class DigitalPanel : UserControl
         _text.PointerReleased += OnClick;
         _text.ContextFlyout = null; _text.ContextMenu = null;   // il tasto destro converte lettere/cifre
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        right.Children.Add(_status); right.Children.Add(_decoder);
+        right.Children.Add(_status);
         // la scelta del decoder resta da un avvio all'altro
         _decoder.SelectedIndex = Math.Clamp(w.Settings.RttyDecoderShown, 0, 2);
         _decoder.SelectionChanged += (_, _) => { if (_decoder.SelectedIndex >= 0) { w.Settings.RttyDecoderShown = _decoder.SelectedIndex; w.Settings.Save(); } };
@@ -384,7 +420,7 @@ public sealed class DigitalPanel : UserControl
         };
         right.Children.Add(_wfSpeed);
         // RTTY: AFC e ATC a scelta, come MMTTY
-        foreach (var tb in new[] { _afc, _atc, _rm }) { tb.FontSize = 11; tb.IsVisible = false; tb.Padding = new Thickness(8, 2); right.Children.Add(tb); }
+        foreach (var tb in new[] { _afc, _atc, _rm }) { tb.FontSize = 11; tb.Padding = new Thickness(6, 2); tb.MinHeight = 24; }
         _afc.IsChecked = w.Settings.RttyAfc; _atc.IsChecked = w.Settings.RttyAtc; _rm.IsChecked = w.Settings.RttyRepeatMatch;
         ToolTip.SetTip(_rm, "Repeat Match (come 2Tone): quando una parola si ripete (nominativo, scambio) le copie si combinano (A e B bit per bit, C carattere per carattere) e la parola combinata compare tra { } se è diversa dall'ultima");
         _rm.IsCheckedChanged += (_, _) => { w.Settings.RttyRepeatMatch = _rm.IsChecked == true; RttyOptionsChanged?.Invoke(); };
@@ -393,6 +429,33 @@ public sealed class DigitalPanel : UserControl
         _afc.IsCheckedChanged += (_, _) => { w.Settings.RttyAfc = _afc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         _atc.IsCheckedChanged += (_, _) => { w.Settings.RttyAtc = _atc.IsChecked == true; RttyOptionsChanged?.Invoke(); };
         var dp = new DockPanel();
+        // RTTY: colonna a destra per tutta l'altezza (spettro e cascata, croce di sintonia, impostazioni); il testo a sinistra
+        Tune = new TunePanel(w);
+        var sideSet = _sideSet = BuildRttySettings();
+        _side.Children.Add(RttyWaterfall); _side.Children.Add(Scope); _side.Children.Add(sideSet); _side.Children.Add(Tune);
+        DockPanel.SetDock(_side, Dock.Right); dp.Children.Add(_side);
+        void FitSide(double w, double h)
+        {
+            if (!_rtty)
+            {   // CW: solo i comandi di sintonia, se c'è posto
+                _side.IsVisible = w >= 700; _side.Width = 200; Tune.IsVisible = true;
+                _side.RowDefinitions = new RowDefinitions("*"); _side.ColumnDefinitions = new ColumnDefinitions("*");
+                Grid.SetRow(Tune, 0); Grid.SetColumn(Tune, 0); Grid.SetRowSpan(Tune, 1);
+                return;
+            }
+            // pannello alto: uno sotto l'altro; basso: croce e impostazioni affiancate sotto lo spettro, la sintonia accanto se c'è posto
+            bool tall = h >= 480, beside = !tall && w >= 800;
+            _side.IsVisible = true; bool under = !tall && !beside && h >= 340; Tune.IsVisible = tall || beside || under;
+            _side.Width = Math.Min(w * 0.48, Math.Clamp(w * 0.30, 250, 380)) + (beside ? 170 : 0);
+            RttyWaterfall.Height = tall ? Math.Clamp(h * 0.28, 110, 190) : under ? 72 : Math.Clamp(h * 0.38, 56, 110);
+            _side.RowDefinitions = new RowDefinitions(tall ? "Auto,*,Auto,Auto" : under ? "Auto,Auto,*" : "Auto,*");
+            _side.ColumnDefinitions = new ColumnDefinitions(tall ? "*" : beside ? "2*,3*,170" : "2*,3*");
+            Grid.SetRow(Tune, tall ? 3 : under ? 2 : 0); Grid.SetColumn(Tune, tall ? 0 : beside ? 2 : 1); Grid.SetRowSpan(Tune, beside ? 2 : 1);
+            Grid.SetColumnSpan(RttyWaterfall, tall ? 1 : 2);
+            foreach (var l in _sideLabels) l.IsVisible = tall || _side.Width - (beside ? 170 : 0) >= 330;   // stretti: bastano i suggerimenti
+            Grid.SetRow(Scope, 1); Grid.SetColumn(Scope, 0); Grid.SetRowSpan(Scope, under ? 2 : 1);
+            Grid.SetRow(sideSet, tall ? 2 : 1); Grid.SetColumn(sideSet, tall ? 0 : 1);
+        }
         var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap; foot.TextTrimming = TextTrimming.CharacterEllipsis; ToolTip.SetTip(foot, foot.Text);
         DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
@@ -405,25 +468,24 @@ public sealed class DigitalPanel : UserControl
         {
             double h = dp.Bounds.Height, text = 4 * _text.FontSize * 1.35 + 12;
             Waterfall.Height = Math.Clamp(Math.Min(h * 0.55, h - foot.Bounds.Height - 10 - text), 50, 150);
-            RttyWaterfall.Height = Math.Clamp(h * 0.30, 56, 96);   // RTTY: poco spazio, il testo conta di più
+            FitSide(dp.Bounds.Width, h);
             // testo libero RTTY: 3 righe, o una sola se al testo ricevuto ne resterebbero meno di 3 (schermi piccoli)
             // (36 = i crediti su due righe col margine; stretti, in RTTY stanno su una riga, interi nel suggerimento)
-            bool tight = h - 36 - RttyWaterfall.Height - 4 - 64 - 6 < 3 * _text.FontSize * 1.35;
+            bool tight = h - 36 - 64 - 6 < 3 * _text.FontSize * 1.35;
             _free.Height = tight ? 32 : 64;
-            foot.TextWrapping = tight && _free.IsVisible ? TextWrapping.NoWrap : TextWrapping.Wrap;
+            foot.TextWrapping = _free.IsVisible && (tight || dp.Bounds.Width - _side.Width < 700) ? TextWrapping.NoWrap : TextWrapping.Wrap;
         }
         // a impaginazione finita: cambiando le altezze nel mezzo il testo restava impaginato per lo spazio di prima
         _fit = () => Avalonia.Threading.Dispatcher.UIThread.Post(FitWaterfalls, Avalonia.Threading.DispatcherPriority.Loaded);
         dp.SizeChanged += (_, _) => _fit();
         // RTTY: spettro e cascata verticale (stile MMTTY/IonoTTY), mai orizzontale
-        RttyWaterfall.Height = 80; RttyWaterfall.IsVisible = false; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
+        RttyWaterfall.Height = 80; RttyWaterfall.Margin = new Thickness(0, 0, 0, 4);
         RttyWaterfall.Brightness = w.Settings.RttyWfBrightness; RttyWaterfall.Contrast = w.Settings.RttyWfContrast; RttyWaterfall.SetSource(false, w.Settings.RttyWfSpanAudio);
         RttyWaterfall.ViewChanged += () =>
         {
             w.Settings.RttyWfBrightness = (int)RttyWaterfall.Brightness; w.Settings.RttyWfContrast = (int)RttyWaterfall.Contrast;
             if (RttyWaterfall.WideSource) w.Settings.RttyWfSpanSdr = RttyWaterfall.SpanHz; else w.Settings.RttyWfSpanAudio = RttyWaterfall.SpanHz;
         };
-        DockPanel.SetDock(RttyWaterfall, Dock.Top); dp.Children.Add(RttyWaterfall);
         // RTTY: 2–3 righe per il testo libero da trasmettere (come la finestra TX di MMTTY)
         _free.KeyDown += (_, e) =>
         {
@@ -454,6 +516,67 @@ public sealed class DigitalPanel : UserControl
 
     /// <summary>Spettro e cascata verticale dell'RTTY.</summary>
     public VWaterfall RttyWaterfall { get; } = new();
+    /// <summary>Croce di sintonia RTTY.</summary>
+    public RttyScope Scope { get; } = new() { MinHeight = 60 };
+    readonly Grid _side = new() { IsVisible = false, Margin = new Thickness(6, 0, 0, 0) };
+    readonly ToneBox _mark = new(300, 3000), _shift = new(50, 1000);
+    readonly List<Control> _sideLabels = new();
+    readonly Button _filter = new() { FontSize = 11, Padding = new Thickness(8, 2), MinHeight = 24, Content = "Filtro" };
+    bool _syncTones, _rtty;
+    readonly Control? _sideSet;
+    /// <summary>Comandi di sintonia della radio.</summary>
+    public TunePanel Tune { get; }
+    /// <summary>Tono mark o shift cambiati dalla colonna RTTY.</summary>
+    public event Action? RttyTonesChanged;
+
+    /// <summary>Riporta nella colonna mark e shift delle impostazioni (possono cambiare anche da Impostazioni › Radio).</summary>
+    public void SyncRttyTones()
+    {
+        _syncTones = true;
+        try { _mark.Value = _w.Settings.RttyMark; _shift.Value = _w.Settings.RttyShift; } finally { _syncTones = false; }
+    }
+
+    /// <summary>Larghezza del filtro della radio sul pulsante della colonna (0 = non letta).</summary>
+    public void SetRttyFilter(int hz) => _filter.Content = hz <= 0 ? "Filtro" : hz + " Hz";
+
+    /// <summary>Impostazioni RTTY a portata di mano, sotto la croce.</summary>
+    Control BuildRttySettings()
+    {
+        SyncRttyTones();
+        void Changed()
+        {
+            if (_syncTones) return;
+            _w.Settings.RttyMark = _mark.Value; _w.Settings.RttyShift = _shift.Value; RttyTonesChanged?.Invoke();
+        }
+        _mark.ValueChanged += Changed; _shift.ValueChanged += Changed;
+        ToolTip.SetTip(_mark, "Tono mark in Hz (di serie 2125). In FSK deve essere uguale al mark impostato nel menu della radio; in AFSK con 1415 i toni stanno al centro del filtro SSB e il filtro stretto resta stretto");
+        ToolTip.SetTip(_shift, "Shift in Hz (di serie 170). DeepRTTY lavora solo con 170: con altri valori si mostra il decoder A");
+        ToolTip.SetTip(_filter, "Filtro della radio: clic = stretto / largo (Ctrl+Maiusc+F)");
+        _filter.Click += (_, _) => _w.Services?.ToggleRigFilter();
+        var more = new Button { FontSize = 11, Padding = new Thickness(8, 2), MinHeight = 24, Content = "Altre…" };
+        ToolTip.SetTip(more, "Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghezze dei filtri");
+        more.Click += (_, _) => _w.OpenRadioSettings();
+        ToolTip.SetTip(_decoder, "Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B");
+        _decoder.HorizontalAlignment = HorizontalAlignment.Stretch; _decoder.MinHeight = 24; _decoder.Padding = new Thickness(6, 1);
+        var g = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"), Margin = new Thickness(6, 2, 6, 0) };
+        void Put(int row, string label, Control c)
+        {
+            var t = Ui.Text(label, 11, false, "YaMuted"); t.VerticalAlignment = VerticalAlignment.Center; t.Margin = new Thickness(0, 0, 6, 0);
+            c.Margin = new Thickness(0, 1, 0, 1);
+            Grid.SetRow(t, row); Grid.SetRow(c, row); Grid.SetColumn(c, 1); _sideLabels.Add(t); g.Children.Add(t); g.Children.Add(c);
+        }
+        Control Row(params Control[] cs) { var p = new WrapPanel(); foreach (var c in cs) { c.Margin = new Thickness(0, 0, 4, 2); p.Children.Add(c); } return p; }
+        Put(0, "Decoder", _decoder);
+        // mark e shift affiancati: si scrivono, oppure frecce su/giù e rotella
+        var tones = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,*") };
+        var slash = Ui.Text("/", 11, false, "YaMuted"); slash.Margin = new Thickness(4, 0); slash.VerticalAlignment = VerticalAlignment.Center;
+        Grid.SetColumn(slash, 1); Grid.SetColumn(_shift, 2); tones.Children.Add(_mark); tones.Children.Add(slash); tones.Children.Add(_shift);
+        Put(1, "Mark / shift", tones);
+        Put(2, "Aiuti", Row(_afc, _atc, _rm));
+        Put(3, "Radio", Row(_filter, more));
+        return new ScrollViewer { Content = g, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
+    }
+
     readonly ToggleButton _afc = new() { Content = "AFC" }, _atc = new() { Content = "ATC" }, _rm = new() { Content = "{ }" };
     /// <summary>AFC o ATC cambiati dall'operatore.</summary>
     public event Action? RttyOptionsChanged;
@@ -469,8 +592,9 @@ public sealed class DigitalPanel : UserControl
     public void SetCwMode(bool cw, bool rtty = false)
     {
         _fit();   // cascata e testo libero cambiano col modo
-        _decoder.IsVisible = !cw; Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
-        RttyWaterfall.IsVisible = rtty; _afc.IsVisible = rtty; _atc.IsVisible = rtty; _rm.IsVisible = rtty; _free.IsVisible = rtty;
+        _rtty = rtty; _side.IsVisible = rtty; RttyWaterfall.IsVisible = rtty; Scope.IsVisible = rtty; if (_sideSet != null) _sideSet.IsVisible = rtty; Tune.SetRtty(rtty);
+        Waterfall.IsVisible = cw; _wfSpeed.IsVisible = cw;
+        _free.IsVisible = rtty;
         if (!cw) Waterfall.Lines.Clear();
         var want = $"{_w.Settings.CwWaterfallSeconds} s";
         if (cw && _wfSpeed.SelectedItem as string != want) { _wfSpeed.SelectedItem = (_wfSpeed.ItemsSource as string[])!.Contains(want) ? want : "10 s"; }
@@ -722,10 +846,14 @@ public sealed class QtcPanel : UserControl
         var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         head.Children.Add(_with); head.Children.Add(_group); head.Children.Add(_sending);
         var prep = new Button { Content = "Prepara dal log", FontSize = 11 }; prep.Click += (_, _) => Prepare();
+        ToolTip.SetTip(prep, "Prossima serie di QTC con i QSO non ancora passati. Senza «Stazione» sceglie dal log l'ultima a cui si possono mandare");
+        // passando a «Invio» con le righe vuote la serie si prepara da sola
+        _sending.IsCheckedChanged += (_, _) => { if (_preparing) return; if (_sending.IsChecked == true && !_lines.Any(l => (l.c.Text ?? "").Trim().Length > 0)) Prepare(); else Refresh(); };
         var save = new Button { Content = "Registra serie", FontSize = 11 }; save.Click += (_, _) => Save();
         var send = new Button { Content = "Trasmetti righe", FontSize = 11 }; send.Click += (_, _) => Transmit();
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
         btns.Children.Add(prep); btns.Children.Add(send); btns.Children.Add(save);
+        _info.TextWrapping = TextWrapping.Wrap;
         _rows.Children.Add(head); _rows.Children.Add(_info);
         for (int i = 0; i < 10; i++)
         {
@@ -738,6 +866,7 @@ public sealed class QtcPanel : UserControl
         }
         _rows.Children.Add(btns);
         _rows.Children.Add(Ui.Text("Ctrl+Z attiva/disattiva la modalità QTC. In RTTY le righe ricevute si compilano dal testo decodificato.", 11, false, "YaMuted"));
+        ((TextBlock)_rows.Children[^1]).TextWrapping = TextWrapping.Wrap;
         Content = Ui.Panel("QTC (WAE)", new ScrollViewer { Content = _rows }, manualChapter: 9);
     }
 
@@ -753,33 +882,54 @@ public sealed class QtcPanel : UserControl
         var s = _w.Session;
         if (s == null || s.Def.Qtc == null) { _info.Text = ""; return; }
         var with = (_with.Text ?? "").Trim().ToUpperInvariant();
-        if (with.Length == 0) { _info.Text = $"QTC totali: {s.Qtcs.Count}"; return; }
-        var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
-        _info.Text = $"Con {with}: {done} QTC scambiati · disponibili {Math.Max(0, s.Def.Qtc.MaxPerStation - done)}";
+        _info.Res(TextBlock.ForegroundProperty, "YaNew");
+        int queue = QtcRules.Pending(s.Engine, s.Log, s.Qtcs).Count;
+        if (with.Length == 0) { _info.Text = $"QTC totali: {s.Qtcs.Count}" + (_sending.IsChecked == true ? $" · da mandare: {queue} QSO" : ""); return; }
+        var (rx, tx) = QtcRules.CountWith(s.Qtcs, with);
+        _info.Text = $"Con {with}: {rx + tx} QTC scambiati · disponibili {QtcRules.Remaining(s.Engine, s.Qtcs, with)}";
     }
 
-    void Prepare()
+    /// <summary>Prepara la prossima serie da mandare. Senza stazione scritta la sceglie dal log (la più recente a cui il
+    /// regolamento permette di mandare QTC). Vero se ci sono righe pronte.</summary>
+    bool Prepare()
     {
-        var s = _w.Session; if (s == null) return;
-        var with = (_with.Text ?? "").Trim().ToUpperInvariant(); if (with.Length == 0) return;
-        var already = s.Qtcs.Where(q => q.Sent).Select(q => q.QsoCall + q.QsoTime).ToHashSet();
-        var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
-        var max = Math.Max(0, (s.Def.Qtc?.MaxPerStation ?? 10) - done);
-        var pick = s.Log.Where(q => q.Counts && q.Call != with && !already.Contains(q.Call + q.TimeUtc.ToString("HHmm"))).OrderBy(q => q.TimeUtc).Take(Math.Min(10, max)).ToList();
+        var s = _w.Session; if (s?.Def.Qtc == null) return false;
+        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
+        if (with.Length == 0) _with.Text = with = QtcRules.SuggestReceiver(s.Engine, s.Log, s.Qtcs, _w.Candidate().Call);
+        var pick = with.Length < 3 ? new List<Qso>() : QtcRules.NextSendBlock(s.Engine, s.Log, s.Qtcs, with);
         for (int i = 0; i < 10; i++)
         {
             var q = i < pick.Count ? pick[i] : null;
-            _lines[i].t.Text = q?.TimeUtc.ToString("HHmm") ?? ""; _lines[i].c.Text = q?.Call ?? ""; _lines[i].n.Text = q?.Exch(1) ?? "";
+            _lines[i].t.Text = q?.TimeUtc.ToString("HHmm") ?? ""; _lines[i].c.Text = q?.Call ?? ""; _lines[i].n.Text = q == null ? "" : QtcWindow.SerialOf(s, q);
         }
-        var serie = s.Qtcs.Where(q => q.Sent).Select(q => q.Group.Split('/')[0]).Distinct().Count() + 1;
-        _group.Text = $"{serie}/{pick.Count}";
-        _sending.IsChecked = true;
+        _group.Text = pick.Count > 0 ? $"{QtcRules.NextSentSerial(s.Qtcs)}/{pick.Count}" : "";
+        _preparing = true; _sending.IsChecked = true; _preparing = false;
+        Refresh();
+        if (pick.Count > 0) return true;
+        Warn(with.Length == 0 ? (s.Log.Count == 0 ? "Il log è vuoto: nessun QSO da passare" : "Nessuna stazione del log a cui mandare QTC: " + QtcRules.DirectionText(s.Def.Qtc) + ". Scrivi il nominativo in «Stazione»")
+            : !QtcRules.Allowed(s.Engine, with).Send ? $"A {with} non si mandano QTC: {QtcRules.DirectionText(s.Def.Qtc)}"
+            : QtcRules.Remaining(s.Engine, s.Qtcs, with) == 0 ? $"Con {with} il limite di {s.Def.Qtc.MaxPerStation} QTC è raggiunto"
+            : "Tutti i QSO del log sono già passati come QTC");
+        return false;
     }
+
+    bool _preparing;
+    void Warn(string t) { _info.Text = "⚠ " + t; _info.Res(TextBlock.ForegroundProperty, "YaDupe"); }
 
     void Transmit()
     {
-        var lines = _lines.Where(l => (l.c.Text ?? "").Length > 0).Select(l => $"{l.t.Text} {l.c.Text} {l.n.Text}");
-        _w.SendMacro($"QTC {_group.Text} {_group.Text} " + string.Join(" ", lines));
+        var s = _w.Session; if (s == null) return;
+        // mai in aria una serie vuota: senza righe si preparano, e si trasmette al clic dopo, quando si sono viste
+        if (!_lines.Any(l => (l.c.Text ?? "").Trim().Length > 0))
+        {
+            if (Prepare()) _w.Toast($"Serie {_group.Text} per {_with.Text} pronta: controllala e premi di nuovo «Trasmetti righe»");
+            return;
+        }
+        if (_sending.IsChecked != true) { Warn("Queste righe sono in «Ricezione»: per mandare i tuoi QTC passa a «Invio»"); return; }
+        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
+        if (Validate(s, with) is { } err) { Warn(err); return; }
+        _w.SendMacro(QtcRules.SendText((_group.Text ?? "").Trim(), _lines.Where(l => (l.c.Text ?? "").Trim().Length > 0)
+            .Select(l => ((l.t.Text ?? "").Trim(), (l.c.Text ?? "").Trim().ToUpperInvariant(), (l.n.Text ?? "").Trim()))));
     }
 
     void Save()
@@ -788,13 +938,15 @@ public sealed class QtcPanel : UserControl
         var with = (_with.Text ?? "").Trim().ToUpperInvariant();
         bool sent = _sending.IsChecked == true;
         var err = Validate(s, with);
-        if (err != null) { _info.Text = "⚠ " + err; _info.Res(TextBlock.ForegroundProperty, "YaDupe"); return; }
+        if (err != null) { Warn(err); return; }
         _info.Res(TextBlock.ForegroundProperty, "YaNew");
         foreach (var l in _lines.Where(l => (l.c.Text ?? "").Length > 0))
-            s.AddQtc(new Qtc { TimeUtc = DateTime.UtcNow, Band = _w.CurrentBand, Mode = _w.CurrentMode, Sent = sent,
+            s.AddQtc(new Qtc { TimeUtc = DateTime.UtcNow, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = sent,
                 ReceiverCall = sent ? with : s.Me.Call, SenderCall = sent ? s.Me.Call : with, Group = _group.Text ?? "",
                 QsoTime = l.t.Text ?? "", QsoCall = (l.c.Text ?? "").ToUpperInvariant(), QsoNr = l.n.Text ?? "" });
         foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; }
+        _group.Text = "";
+        if (QtcRules.Remaining(s.Engine, s.Qtcs, with) == 0) _with.Text = "";   // con lui è finita: la prossima serie sceglie un'altra stazione
         Refresh();
     }
 

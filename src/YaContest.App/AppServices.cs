@@ -108,6 +108,7 @@ public sealed partial class AppServices : IDisposable
                 _ => "Di nuovo su entrambi i toni",
             });
         };
+        _w.Digital.RttyTonesChanged += OnRttyTonesChanged;
         _w.Digital.RttyOptionsChanged += () =>
         {
             if (!_s.RttyRepeatMatch) { _repeat.Reset(); _repeatOut.Clear(); }
@@ -176,7 +177,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _tci?.Dispose()); _tci = null;
         Safe(() => _rotor?.Dispose()); _rotor = null;
         StopRemote();
-        Safe(() => _rig?.Dispose()); _rig = null;
+        Safe(() => _rig?.Dispose()); _rig = null; ResetRigFilter();
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
         Safe(() => _lanAudio?.Dispose()); _lanAudio = null;
@@ -692,8 +693,9 @@ public sealed partial class AppServices : IDisposable
         if (_rig != null)
         {
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
-            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); });
-            _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); if (st == DeviceStatus.Connected) _ = ReadRigPitchAsync(); });
+            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); });
+            _rig.FilterChanged += r => Ui(OnRigFilterRead);
+            _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) _ = ReadRigPitchAsync(); });
             var rig = _rig;
             _ = Task.Run(async () =>
             {
@@ -1035,7 +1037,51 @@ public sealed partial class AppServices : IDisposable
 
     public void Rit(int dir)
     {
-        _ritHz = Math.Clamp(_ritHz + dir * 100, -9900, 9900);
+        SetRit(_ritHz + dir * 100);
+    }
+
+    /// <summary>RIT a passi fini dal riquadro di sintonia; 0 = lo azzera.</summary>
+    public void RitBy(int hz) => SetRit(hz == 0 ? 0 : _ritHz + hz);
+
+    double _tuneTarget;
+    DateTime _tuneAt;
+
+    /// <summary>Sposta la radio di tanti Hz. Con clic ravvicinati si parte dall'ultima frequenza chiesta, non da una lettura vecchia.</summary>
+    public void TuneBy(double hz)
+    {
+        if (QsyBlockedByTx()) return;
+        double from = (DateTime.UtcNow - _tuneAt).TotalMilliseconds < 900 ? _tuneTarget : _w.FreqKHz;
+        double to = Math.Round(from + hz / 1000.0, 3);
+        if (to < 100) return;
+        _tuneTarget = to; _tuneAt = DateTime.UtcNow;
+        SetFrequency(to);
+    }
+
+    /// <summary>
+    /// Di quanti Hz spostare la radio perché un segnale che ora sta a <paramref name="offHz"/> dai toni impostati ci cada sopra.
+    /// In LSB (e RTTY normale) una nota più alta è una frequenza più bassa: la radio scende; in USB e RTTY-R sale.
+    /// </summary>
+    public static double RttyTuneHz(string rawMode, double offHz) => rawMode is "USB" or "PKTUSB" or "RTTYR" ? offHz : -offHz;
+
+    /// <summary>«Centra»: la radio si sposta finché il segnale RTTY agganciato cade sul mark e sullo space delle impostazioni.</summary>
+    public void CentreRtty()
+    {
+        if (_rtty is not { } e) { _w.Toast("Centra: il decodificatore RTTY non è attivo"); return; }
+        if (_rig == null || _rig.Status != DeviceStatus.Connected) { _w.Toast("Centra: nessuna radio collegata"); return; }
+        var st = e.Status;
+        if (!st.Acquired || st.SnrDb < 6) { _w.Toast("Centra: nessun segnale RTTY agganciato"); return; }
+        double off = (e.MarkHz + e.SpaceHz) / 2 + AfcAudio(e, st) - (_s.RttyMark + _s.RttyShift / 2.0);
+        if (Math.Abs(off) < 3) { _w.Toast("Segnale già centrato"); return; }
+        if (QsyBlockedByTx()) return;
+        TuneBy(Math.Round(RttyTuneHz(_rig.RawMode, off) / 10) * 10);
+        try { e.Configure(_s.RttyMark, _s.RttyMark + _s.RttyShift, e.Baud, e.Decoders, e.Flags); } catch (Exception ex) { _w.Toast("RTTY: " + ex.Message); return; }
+        _w.Toast($"Segnale centrato: era a {off:+0;-0} Hz dai toni");
+    }
+
+    void SetRit(int value)
+    {
+        _ritHz = Math.Clamp(value, -9900, 9900);
+        _w.Digital.Tune.SetRit(_ritHz);
         if (_rig != null && _rig.Status == DeviceStatus.Connected) { var hz = _ritHz; _ = Run(() => _rig.SetRitAsync(hz)); }
         _w.RefreshAll();
     }
@@ -1513,7 +1559,7 @@ public sealed partial class AppServices : IDisposable
             wf.PitchHz = _s.CwPitchHz;
             wf.Seconds = Math.Clamp(_s.CwWaterfallSeconds, 3, 20);
             // il decodificatore cerca il segnale in tutto il filtro della radio; la cascata mostra quella banda
-            double half = Math.Clamp(_s.CwFilterHz, 100, 3000) / 2.0;
+            double half = (_cwFilterUsed = CwFilterNow) / 2.0;
             _cwRx.SearchHz = half;
             _cwRx.AutoTrack = true;
             wf.SetRange(_s.CwPitchHz - half * 1.3 - 50, _s.CwPitchHz + half * 1.3 + 50);
@@ -1646,17 +1692,34 @@ public sealed partial class AppServices : IDisposable
             // spettro e cascata VERTICALE (stile MMTTY/IonoTTY): clic a metà tra le due tracce = sintonia
             var vw = _w.Digital.RttyWaterfall;
             var eng0 = _rtty;
-            double shift = _s.RttyShift;
             vw.BinHz = eng0.SampleRate / 2048.0;
             // scheda audio o audio LAN della radio: già filtrato, al più 600 Hz attorno alla coppia; lo spettro largo
             // servirà con un SDR (ricezione via TCI, non ancora presente: oggi la sorgente è sempre «audio»)
             const bool wideSource = false;
             vw.SetSource(wideSource, wideSource ? _s.RttyWfSpanSdr : _s.RttyWfSpanAudio);
             var bins = new float[1024];
+            // croce di sintonia: stesso audio del decodificatore, 20 volte al secondo
+            _w.Digital.SyncRttyTones();
+            var cross = new CrossScope(eng0.SampleRate, eng0.MarkHz, eng0.SpaceHz);
+            var raw = new float[4096];
+            _w.Digital.Scope.Source = cross;
+            var scopeTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+            scopeTimer.Tick += (_, _) =>
+            {
+                if (_rtty != eng0) { scopeTimer.Stop(); if (_w.Digital.Scope.Source == cross) _w.Digital.Scope.Source = null; return; }
+                try
+                {
+                    cross.Tune(eng0.MarkHz, eng0.SpaceHz);
+                    int n; while ((n = eng0.ReadRaw(raw)) > 0) cross.Feed(raw.AsSpan(0, n));
+                }
+                catch { scopeTimer.Stop(); return; }
+                if (_w.Digital.Scope.IsEffectivelyVisible) _w.Digital.Scope.InvalidateVisual();
+            };
+            scopeTimer.Start();
             _rttyRetune = hz =>
             {
                 if (_rtty != eng0) return;
-                double mark = hz - shift / 2;
+                double shift = _s.RttyShift, mark = hz - shift / 2;
                 try { eng0.Configure(mark, mark + shift, eng0.Baud, eng0.Decoders, eng0.Flags); _w.Toast($"RTTY sintonizzato: mark {mark:0} Hz, space {mark + shift:0} Hz"); } catch (Exception ex) { _w.Toast("RTTY: " + ex.Message); }
             };
             _rttyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
@@ -2709,19 +2772,38 @@ public sealed partial class AppServices : IDisposable
             FileTypeFilter = new[] { new FilePickerFileType("Cabrillo / ADIF") { Patterns = new[] { "*.log", "*.cbr", "*.txt", "*.adi", "*.adif" } } },
         });
         var path = files.FirstOrDefault()?.TryGetLocalPath();
-        if (path == null) return;
+        if (path != null) await ImportFileAsync(path);
+    }
+
+    /// <summary>Importa un log Cabrillo (QSO e, nel WAE, QTC) o ADIF nel contest aperto; quello che c'è già non si ripete.</summary>
+    public async Task ImportFileAsync(string path)
+    {
+        var s = _w.Session;
+        if (s == null) return;
         try
         {
             var text = await File.ReadAllTextAsync(path);
-            List<Qso> qsos;
+            List<Qso> qsos; List<Qtc> qtcs = new();
             if (path.EndsWith(".adi", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".adif", StringComparison.OrdinalIgnoreCase) || text.Contains("<EOR>", StringComparison.OrdinalIgnoreCase))
                 qsos = AdifReader.Parse(text);
             else
-                qsos = CabrilloReader.Parse(text).Qsos;
+            {
+                var cab = CabrilloReader.Parse(text);
+                qsos = cab.Qsos; qtcs = cab.Qtcs;
+                if (cab.Callsign.Length == 0) foreach (var t in qtcs) t.Sent = t.SenderCall.Equals(s.Me.Call, StringComparison.OrdinalIgnoreCase);
+            }
             var known = s.Log.Select(q => (q.Call, q.Band, q.Mode, q.TimeUtc)).ToHashSet();
             var add = qsos.Where(q => !known.Contains((q.Call, q.Band, q.Mode, q.TimeUtc))).ToList();
             s.AddRange(add);
-            _w.Toast($"Importati {add.Count} QSO ({qsos.Count - add.Count} già presenti)");
+            var msg = $"Importati {add.Count} QSO ({qsos.Count - add.Count} già presenti)";
+            if (qtcs.Count > 0 && s.Def.Qtc?.Enabled == true)
+            {
+                var addT = YaContest.Core.Contest.QtcRules.NotYetIn(s.Qtcs, qtcs);
+                s.AddQtcs(addT);
+                msg += $" e {addT.Count} QTC ({qtcs.Count - addT.Count} già presenti)";
+            }
+            else if (qtcs.Count > 0) msg += $" · {qtcs.Count} QTC lasciati fuori: questo contest non ne ha";
+            _w.Toast(msg);
         }
         catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ErrorText.Of(ex)); }
     }

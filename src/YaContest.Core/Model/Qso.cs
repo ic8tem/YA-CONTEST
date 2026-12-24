@@ -86,6 +86,8 @@ public sealed class Qtc
     public string QsoCall { get; set; } = "";
     public string QsoNr { get; set; } = "";
     public bool Sent { get; set; }
+    /// <summary>Frequenza in kHz (0 = non nota: nel Cabrillo va l'inizio della banda).</summary>
+    public double FreqKHz { get; set; }
 }
 
 /// <summary>Dati della propria stazione.</summary>

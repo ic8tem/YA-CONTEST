@@ -199,7 +199,7 @@ public sealed class QtcWindow : Window
     }
 
     /// <summary>Numero ricevuto nel QSO (il campo «serial» dello scambio).</summary>
-    static string SerialOf(ContestSession s, Qso q)
+    internal static string SerialOf(ContestSession s, Qso q)
     {
         var f = s.Engine.FieldsFor(q.Call, q.RcvdExch);
         for (int i = 0; i < f.Count && i < q.RcvdExch.Length; i++) if (f[i].Kind == "serial") return q.RcvdExch[i];
@@ -222,7 +222,7 @@ public sealed class QtcWindow : Window
         var now = DateTime.UtcNow;
         var me = s.Me.Call;
         foreach (var l in Filled())
-            s.AddQtc(new Qtc { TimeUtc = now, Band = _w.CurrentBand, Mode = _w.CurrentMode, Sent = _send,
+            s.AddQtc(new Qtc { TimeUtc = now, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = _send,
                 ReceiverCall = _send ? with : me, SenderCall = _send ? me : with, Group = (_group.Text ?? "").Trim(),
                 QsoTime = (l.t.Text ?? "").Trim(), QsoCall = (l.c.Text ?? "").Trim().ToUpperInvariant(), QsoNr = (l.n.Text ?? "").Trim() });
         _w.Toast($"QTC {_group.Text} {(_send ? "passati a" : "ricevuti da")} {with}");

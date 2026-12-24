@@ -142,7 +142,7 @@ Od zgoraj navzdol:
 ### Trak radia
 
 - **Frekvenca** v kHz, prebrana iz radia.
-- **Gumb načina dela**. Klik: naslednji način dela med tistimi, ki jih tekmovanje dovoljuje. Desni gumb: vsi načini dela (CW, SSB, RTTY, PSK, FT8, FT4, FM). Način dela, ki ga pravilnik ne dovoljuje, je označen z «non previsto dal regolamento: QSO a 0 punti» (pravilnik ga ne predvideva: zveza za 0 točk).
+- **Gumb načina dela**. Klik: naslednji način dela med tistimi, ki jih tekmovanje dovoljuje; na HF je vmes tudi RTTY, če ga tekmovanje ne predvideva (opozorilo spomni, da so zveze vredne 0 točk). Desni gumb: vsi načini dela (CW, SSB, RTTY, PSK, FT8, FT4, FM). Način dela, ki ga pravilnik ne dovoljuje, je označen z «non previsto dal regolamento: QSO a 0 punti» (pravilnik ga ne predvideva: zveza za 0 točk).
 - **RUN / S&P**. Klik: preklaplja med njima (tudi Alt+U). V RUN je gumb rumen.
 - **TUNE**: nosilec za uglaševanje (poglavje 10). Med uglaševanjem gumb spremeni barvo in šteje sekunde.
 - **Stanje radia**: ime radia in stanje povezave, split, RIT, keyer in hitrost CW, azimut rotatorja, morebitne napake RTTY.
@@ -531,7 +531,7 @@ Potreben je nastavljen CW keyer; v drugem načinu dela program javi «Tastiera C
 
 Z vklopljenim **Decodificatore CW** (Dekoder CW; privzeto vklopljen) v načinu dela CW plošča **Testo ricevuto** (Sprejeto besedilo) prikazuje besedilo, dekodirano iz zvočnega vhoda iz radia, nad njim pa **vodoravni slap**. Dekoder izhaja iz CWKey avtorja IZ0JNY.
 
-- Dekoder zajame signal znotraj **Filtro CW della radio** (CW filter radia; privzeto 500 Hz) okoli **Pitch CW** (Višina tona CW; privzeto 600 Hz) in mu sledi.
+- Dekoder zajame signal znotraj filtra CW, prebranega iz radia (če ga radio ne sporoči, velja vrednost v **Filtro CW della radio** (CW filter radia; privzeto 500 Hz)), okoli **Pitch CW** (Višina tona CW; privzeto 600 Hz) in mu sledi.
 - **DeepCW** (nevronska mreža avtorja e04, prenos IZ0JNY) veliko bolje zajame šibke signale in signale s QSB, z zakasnitvijo besedila okoli 2 sekundi; hitrost in zajem ostaneta na klasičnem dekoderju. V paketu za Windows 7 ga ni.
 - Statusna vrstica plošče prikazuje hitrost (z «~», dokler ni zajet), dekodirano frekvenco, višino tona, SNR in ali je DeepCW dejaven.
 
@@ -551,7 +551,7 @@ Dekodirano besedilo ne prikazuje časov; s časi UTC se zapisuje v datoteko `log
 
 **Klicni znaki iz dekoderja.** Program bere dekodirano besedilo in iz njega izlušči klicni znak tudi takrat, ko pride «zlepljen», kot se dogaja pri resničnih signalih: v «CQCQW3RJ W3R J W3RJ» loči spredaj prilepljeni CQ, združi razdeljene koščke («W3R J» → W3RJ) in obdrži obliko, ki se največkrat ponovi. Klicni znak velja, če je prišel dvakrat ali po CQ, TEST, DE ali QRZ; MASTER.SCP, call history in dnevnik ga potrjujejo (klicni znak, ki ga podatkovne zbirke ne poznajo, mora biti ponovljen tudi po CQ). Ko ga prepozna, se klicni znak v sprejetem besedilu obarva **zeleno** (klik na «CQCQW3RJ» vstavi W3RJ v polje), pod poljem in na vrhu check partial se prikaže **«Dal decodificatore: W3RJ (CQ)»** (Iz dekoderja; klik = v polje), v band map pa nastane spot **SKM** na njegovi frekvenci. V **S&P**, če je polje klicnega znaka prazno, se klicni znak vstavi sam (potrditveno polje **Nominativo dal decodificatore** (Klicni znak iz dekoderja), privzeto vklopljeno; nikoli za dvojnik); v **RUN** se polje ne spremeni: zadostuje klik. Po QSY za več kot 150 Hz se začne znova.
 
-**Zvočni skimmer (prepustni pas sprejemnika).** Ko je potrditveno polje vklopljeno (privzeto), gre isti zvok iz radia tudi v skimmer, ki dekodira **hkrati vse CW znotraj filtra** (ton od 200 do 3200 Hz, do 8 signalov, najmočnejši najprej, ločeni tudi samo za 70 Hz), ne le tistega na pitchu. Klicni znaki, ki kličejo **CQ ali TEST** (npr. «CQ IZ0JNY», «TEST IZ0JNY») ali se ponavljajo, gredo v band map kot spoti **SKM** (svetlomodri romb, «SKM nn wpm»), na dejanski frekvenci: dial + (ton − pitch), obrnjeno v CW-R. Da bi jih videli več, se splača širok filter (2,4–3 kHz); med oddajo skimmer ne posluša in po vsakem QSY začne znova. Statusna vrstica plošče prikazuje, koliko kanalov je odprtih in koliko spotov je dal. Dobro obvlada čiste signale od okoli 5 dB nad šumom v 500 Hz (okoli 10 dB v njegovem kanalu 31 Hz), tudi pri 38 WPM; pri QRM, močnem QSB ali nepravilnem ročnem tipkanju lahko znake izgubi ali zamenja, zato velja samo tisto, kar se ponavlja ali sledi CQ/TEST.
+**Zvočni skimmer (prepustni pas sprejemnika).** Ko je potrditveno polje vklopljeno (privzeto), gre isti zvok iz radia tudi v skimmer, ki dekodira **hkrati vse CW znotraj filtra** (ton od 200 do 3200 Hz, do 8 signalov, najmočnejši najprej, ločeni tudi samo za 70 Hz), ne le tistega na pitchu. Klicni znaki, ki kličejo **CQ ali TEST** (npr. «CQ IZ0JNY», «TEST IZ0JNY») ali se ponavljajo, gredo v band map kot spoti **SKM** (svetlomodri romb, «SKM nn wpm»), na dejanski frekvenci: dial + (ton − pitch), obrnjeno v CW-R. Da bi jih videli več, se splača širok filter (2,4–3 kHz): privzeti namenski filter za CW je 600 Hz, razširite ga s Ctrl+Shift+F ali v nastavitvah (poglavje 10); med oddajo skimmer ne posluša in po vsakem QSY začne znova. Statusna vrstica plošče prikazuje, koliko kanalov je odprtih in koliko spotov je dal. Dobro obvlada čiste signale od okoli 5 dB nad šumom v 500 Hz (okoli 10 dB v njegovem kanalu 31 Hz), tudi pri 38 WPM; pri QRM, močnem QSB ali nepravilnem ročnem tipkanju lahko znake izgubi ali zamenja, zato velja samo tisto, kar se ponavlja ali sledi CQ/TEST.
 
 **Dekodiranje, vodeno z MASTER.SCP in call history.** S potrditvenim poljem, privzeto vklopljenim (Impostazioni › Radio, keyer e audio, velja za CW in RTTY), se klicni znaki iz dekoderja in iz skimmerjev primerjajo s tistimi, ki jih pričakujete slišati: MASTER.SCP/Master.dta, call history, klicni znaki že v dnevniku in klicni znaki v band map (zadnja dva imata večjo težo). Primerjava upošteva značilne napake načina dela: v CW zamenjane, izgubljene ali odvečne pike in črtice (E↔T, S↔H, H↔5), lažni E ali T spredaj ali zadaj, razdeljen znak ali dva združena (W → AT), neprepoznan znak «*»; v RTTY izgubljen preklop črke/številke (DLQABC → DL1ABC) in napačni biti kode; v obeh besede, zlepljene zaradi izgubljenega presledka («DL1ABCTEST»). Več kopij istega klicnega znaka z različnimi napakami se sešteva. Pravila: prebrani klicni znak, ki je že na katerem od seznamov, se **ne spremeni**, razen ob precej močnejših dokazih; klicni znak pravilne oblike, ki ga ni na nobenem seznamu (**nova postaja**), ostane, kot je, z **«?»**, in se popravi samo, če je kandidat že v dnevniku ali v band map; besedilo, ki ni klicni znak («TDL1ABC», «W*WP»), se popravi samo, če je kandidat jasno najverjetnejši. **Sprejeto besedilo se nikoli ne prepiše**: v oknu ostane dekodirano; predlog «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» prikazuje poleg prebrano besedilo; **negotov** klicni znak se prikaže z **«?»** in bledeje, v S&P pa gre sam v polje samo, če je prišel enak večkrat brez popravkov (nova postaja), nikoli, če gre za negotov popravek; v band map je negotov spot SKM v ležečem tisku z «?» in «forse …» (morda …, najverjetnejša druga možnost), popravljeni ima v komentarju «letto …» (prebrano …). V RTTY se klicni znaki, klicani po CQ/TEST/DE/QRZ ali ponovljeni (tudi v besedah { } Repeat Match), poudarijo in predlagajo kot v CW, polje pa se samo ne izpolni. V tekmovanjih, ki prepovedujejo podatkovne zbirke (npr. WRTC), se uporabljajo samo klicni znaki iz dnevnika. Meritve na preizkusni mizi (`YaBench calls`, sintetični zvok z resničnimi klicnimi znaki iz MASTER.SCP, vsak peti odstranjen s seznama kot nova postaja): pravilni klicni znaki v CW z 52 na 55 % (58 % z band map), v RTTY z DeepRTTY s 66 na 68 % (73 % z band map; pri −12 dB s 24 na 34 %, 48 % z band map), noben pravilen klicni znak spremenjen v napačnega in nobena nova postaja pokvarjena; podrobnosti v tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Dekodirano besedilo ne prikazuje časov; s časi UTC se zapisuje v datoteko `log
 | fsk-rts | FSK na liniji RTS |
 | fsk-uart | FSK iz serijskih vrat s hitrostjo 45,45 Bd |
 
-**Tono mark** (Ton mark; privzeto 2125 Hz; pri starejših postajah lahko uporabite 1275) in **Shift** (privzeto 170 Hz) veljata za oddajanje AFSK in za sprejem.
+**Tono mark** (Ton mark; privzeto 2125 Hz; pri starejših postajah lahko uporabite 1275) in **Shift** (privzeto 170 Hz) veljata za oddajanje AFSK in za sprejem. Spremenite ju lahko tudi v stolpcu RTTY (spodaj, «Sprejem»). Hamlib ne sporoča tona mark radia: pri FSK vpišite tukaj enako vrednost, kot je v meniju radia.
 
 **FSK na DTR/RTS in skupna vrata.** Vrata FSK so tista, izbrana v **Porta FSK** (Vrata FSK); če je polje prazno, vrata PTT na liniji, sicer vrata CW na DTR/RTS (npr. vmesnik na COM2), sicer vrata CAT. Tako so lahko FSK, CW in PTT na istih vratih. Če je izbran FSK, linija ali vrata pa niso na voljo, program **ne oddaja** in to sporoči: s postajo v RTTY bi zvok AFSK dal samo mark.
 
@@ -589,7 +589,7 @@ Pod sprejetim besedilom je, samo v RTTY, polje z 2–3 vrsticami za pisanje pros
 
 ### Sprejem
 
-V RTTY podokno **Testo ricevuto** (Sprejeto besedilo) prikazuje besedilo jedra IonoTTY avtorja OK2ZAW, nad njim pa spekter in **navpični slap** kot v MMTTY in IonoTTY. V naslovni vrstici podokna:
+V RTTY podokno **Testo ricevuto** (Sprejeto besedilo) na levi prikazuje besedilo jedra IonoTTY avtorja OK2ZAW, na desni pa **stolpec** s spektrom in **navpičnim slapom**, **križem za uglaševanje**, nastavitvami RTTY in gumbi za **uglaševanje radia** (pod križem ali ob njem, če je podokno nizko). Statusna vrstica je v naslovu.
 
 | Element | Kaj naredi |
 |---|---|
@@ -598,8 +598,15 @@ V RTTY podokno **Testo ricevuto** (Sprejeto besedilo) prikazuje besedilo jedra I
 | AFC | dekoder sledi sredini para v območju ±60 Hz (izklopljeno: ±20 Hz). Privzeto vklopljeno |
 | ATC | izravna oba tona: selektivni feding (izginjanje enega tona) ne povzroči izgube znakov. Privzeto vklopljeno |
 | { } | Repeat Match vklopljen ali izklopljen. Privzeto vklopljen |
+| mark / shift | tona v Hz: vpišete ju in potrdite z Enter ali uporabite puščici gor/dol in kolesce (±5 Hz). Dekoder, slap, križ in filter radia jima sledijo |
+| filter (npr. 250 Hz) | širina, prebrana iz radia; klik = ozek / širok |
+| Altre… (Več) | odpre Impostazioni › Radio, keyer e audio (Nastavitve › Radio, tipkalo in zvok) |
 
-AFC, ATC in { } veljajo takoj in ostanejo shranjeni.
+AFC, ATC, { }, mark in shift veljajo takoj in ostanejo shranjeni.
+
+**Križ za uglaševanje.** Kot XY scope v MMTTY: mark nariše vodoravno elipso (M), space navpično (S). Pri pravilni uglasitvi sta elipsi ravni in tvorita križ; če se nagneta in skrajšata, signal ni uglašen; če ena izgine, je shift drugačen ali pa ta ton manjka. Križ uporablja nastavljena tona, ne tistih, ki jima sledi AFC, zato se vidi, koliko manjka.
+
+**Uglaševanje radia.** Za tiste, ki radio uporabljajo na daljavo in nimajo pred seboj gumba za uglaševanje: **−** in **+** premakneta radio za 1 kHz, 100 Hz ali 10 Hz (če ju držite, se premikanje nadaljuje), kolesce miške nad podoknom za 10 Hz (s Shift 100 Hz); vrstica RIT premakne samo sprejem za 10 Hz, klik na «RIT» pa ga ponastavi na nič. **Centra** (centriraj) premika radio, dokler zajeti signal RTTY ne pade na nastavljena tona. V vseh načinih dela kolesce deluje tudi na frekvenci zgoraj: spreminja se števka pod miško. Med oddajanjem se radio ne premika. Če je podokno premajhno, se gumbi ne prikažejo in ostane kolesce na frekvenci.
 
 ### Trije dekoderji
 
@@ -736,11 +743,13 @@ V tekmovanjih WAE podokno **QTC (WAE)** služi za pošiljanje in sprejemanje QTC
 | Invio / Ricezione (pošiljanje / sprejem) | ali QTC pošiljate ali sprejemate |
 | informacijska vrstica | QTC, izmenjani s to postajo, in koliko jih še ostane (maksimum po pravilih, 10 v WAE) |
 | 10 vrstic | hhmm, klicni znak, številka |
-| Prepara dal log (pripravi iz dnevnika) | izpolni vrstice z zvezami, ki še niso bile poslane kot QTC (ne s samo postajo), do preostalega maksimuma; izpolni serijo in preklopi na Invio |
-| Trasmetti righe (oddaj vrstice) | odda `QTC serie serie` in vrstice |
+| Prepara dal log (pripravi iz dnevnika) | izpolni vrstice z zvezami, ki še niso bile poslane kot QTC (ne s samo postajo), do preostalega maksimuma; izpolni serijo in preklopi na Invio. Če je polje «Stazione» prazno, izbere zadnjo postajo iz dnevnika, ki ji je po pravilih dovoljeno poslati QTC; če to ni mogoče, pove, zakaj. Enako se zgodi ob preklopu na Invio s praznimi vrsticami |
+| Trasmetti righe (oddaj vrstice) | odda `QTC serie serie` in vrstice; če so vrstice prazne, jih najprej pripravi in odda ob naslednjem kliku |
 | Registra serie (shrani serijo) | shrani QTC in izprazni vrstice |
 
 Pred shranjevanjem se preveri: klicni znak postaje, serija «številka/vrstice» z dejansko izpolnjenimi vrsticami, veljavni časi hhmm (3 števke postanejo 4 z ničlo spredaj), prisotnost številke, omejitev na postajo. QTC se upoštevajo v točkah in v Cabrillu.
+
+**QTC v dnevniku.** Vsak QTC ima v dnevniku svojo vrstico, po časovnem zaporedju in v drugi barvi: v stolpcu Modo (način dela) je «QTC», v stolpcu Nominativo (klicni znak) postaja, s katero ste ga izmenjali, v stolpcih izmenjave serija, ura, klicni znak in številka, na koncu pa «QTC ricevuto» (sprejeti QTC) ali «QTC mandato» (poslani QTC). Z dvoklikom ali desnim klikom ga popravite, z Delete izbrišete; Ctrl+Shift+Z razveljavi spremembo.
 
 **Okno QTC (Alt+Q).** Odpre ločeno okno za klicni znak v polju ali, če je prazno, za zadnjo zvezo. Za evropsko postajo se odpre v načinu **Ricezione** (sprejem): serija že ima število možnih vrstic (npr. «/10» ali «/3», če ste jih že sprejeli 7) in kazalec na številki serije, ki jo določi pošiljatelj; vrstice nad omejitvijo 10 QTC na postajo so onemogočene. V CW in SSB vpisujte narekovane vrstice (Enter na številki = naslednja vrstica); v RTTY kliknite na vrstice sprejetega besedila ali jih prilepite v polje «Riga» (vrstica). **Ctrl+Enter** shrani serijo. Zunaj Evrope (ali ko izberete «Invio» – pošiljanje) okno pripravi naslednjo serijo iz **čakalne vrste** še ne predanih zvez: največ 10, nikoli zvez s samo postajo, v okviru QTC, ki z njo še ostanejo, s številko serije, ki sledi zadnji poslani; **Trasmetti serie** (oddaj serijo) jo pošlje (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (označi kot predane) jo shrani in pripravi naslednjo.
 
@@ -770,6 +779,10 @@ Seznam postaj prihaja iz naložene knjižnice Hamlib (sicer iz `data/hamlib_rigs
 Če postaja ne odgovori, program sam poskusi znova. Prebrana frekvenca gre v trak; način dela postaje spremeni način dela programa (v tekmovanju samo FT8/FT4 ali z aktivnim WSJT-X velja DATA/USB kot FT8/FT4). Program si zapomni zadnjo frekvenco na vsakem pasu in načinu dela.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (do ±9900 Hz), prikazan v stanju postaje.
+
+**Namenski filter za vsak način dela.** Ko se način dela spremeni, v programu ali na radiu, YA-CONTEST pošlje radiu širino filtra za ta način: privzeto 600 Hz v CW, 250 Hz v RTTY, 2400 Hz v SSB. **Ctrl+Shift+F** (ali klik na «Filtro … Hz» v spodnji vrstici) preklopi med ozkim in širokim; če filter spremenite na radiu, vaša izbira velja do naslednje spremembe načina dela. Vsak radio ima svoje širine: če izbere ožjo od zahtevane, program poskusi naslednjo. Med oddajo se filter ne spreminja; v AM in FM ostane filter radia. Deluje s Hamlib (kabel in omrežje), rigctld in IP-TRX-CTRL, če radio to dovoljuje.
+
+**Filter RTTY in tona.** Pri FSK (radio v načinu RTTY) filter centrira radio na svoj mark. Pri AFSK je radio v podatkovnem LSB in njegov filter je centriran na 1500 Hz: pri marku 2125 bi filter 250 Hz odrezal tona, zato program zahteva širino, ki ju zajame (1700 Hz). Za pravih 250 Hz pri AFSK uporabite mark **1415** s shiftom 170: tona sta na sredini filtra.
 
 ### Omrežne postaje z zvokom prek LAN
 
@@ -1270,7 +1283,7 @@ Posebnosti Cabrilla po pravilnikih:
 - stolpec oddajnika za WRTC in multi-two;
 - CQ WW RTTY: «DX» za postaje zunaj ZDA in Kanade; IOTA: CATEGORY-DXPEDITION.
 
-**Uvoz.** **File › Importa › Log Cabrillo o ADIF…** (Datoteka › Uvoz › Dnevnik Cabrillo ali ADIF…) doda zveze v odprto tekmovanje in preskoči že obstoječe (enak klicni znak, pas, način dela in čas). **File › Importa › Definizione di contest N1MM (.udc)…** (Datoteka › Uvoz › Definicija tekmovanja N1MM (.udc)…) doda tekmovanje (shranjeno v `contest` v profilu): preverite točke in množitelje, UDC jih ne opisuje vseh.
+**Uvoz.** **File › Importa › Log Cabrillo o ADIF…** (Datoteka › Uvoz › Dnevnik Cabrillo ali ADIF…) doda zveze v odprto tekmovanje in preskoči že obstoječe (enak klicni znak, pas, način dela in čas). Pri tekmovanjih WAE se iz dnevnika Cabrillo (tudi iz tistega iz N1MM) uvozijo tudi **QTC**, sprejeti in poslani, brez ponavljanja tistih, ki so že v dnevniku. **File › Importa › Definizione di contest N1MM (.udc)…** (Datoteka › Uvoz › Definicija tekmovanja N1MM (.udc)…) doda tekmovanje (shranjeno v `contest` v profilu): preverite točke in množitelje, UDC jih ne opisuje vseh.
 
 Dnevnik organizatorju pošljete prek njegove spletne strani ali po e-pošti, z izvoženo datoteko Cabrillo (ali EDI).
 
@@ -1339,6 +1352,16 @@ Ob OK se tekmovanje znova odpre in točke se preračunajo.
 | Tono mark (Hz) (ton mark, Hz) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Filtri radia)
+
+| Polje | Privzeto | Kaj naredi |
+|---|---|---|
+| Filtro per ogni modo (filter za vsak način dela) | vklopljeno | ob vsaki spremembi načina dela radio dobi filter tega načina |
+| CW, stretto / largo (Hz) (CW, ozek / širok) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, ozek / širok) | 250 / 500 | 200–3000, okoli tonov |
+| SSB, stretto / largo (Hz) (SSB, ozek / širok) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (Sprejem CW)
 
 | Polje | Privzeto | Kaj naredi |
@@ -1346,7 +1369,7 @@ Ob OK se tekmovanje znova odpre in točke se preračunajo.
 | Decodificatore CW (dekoder CW) | vklopljeno | besedilo CW iz zvočnega vhoda |
 | DeepCW | vklopljeno, kjer je na voljo | sivo, če model ali ONNX Runtime manjka (paket za Windows 7) |
 | Numeri abbreviati (skrajšane številke) | vklopljeno | v prejeti zaporedni številki N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (CW filter radia, Hz) | 500 | širina filtra radia: dekoder išče tam in slap jo prikazuje |
+| Filtro CW della radio (Hz) (CW filter radia, Hz) | 500 | širina, ki velja, kadar radio svoje ne sporoči: dekoder išče tam in slap jo prikazuje |
 | Pitch CW (Hz) (višina tona CW, Hz) | 600 | višina tona CW pri sprejemu, nastavljena na radiu |
 | Nominativo dal decodificatore (klicni znak iz dekoderja) | vklopljeno | v S&P gre prepoznani klicni znak sam v prazno polje; v RUN je samo predlagan |
 | Decodifica guidata da MASTER.SCP e call history (dekodiranje, vodeno z MASTER.SCP in call history) | vklopljeno | klicni znaki iz dekoderja in skimmerjev (CW in RTTY), primerjani z MASTER.SCP, call history, dnevnikom in band map; negotovi z «?», prejeto besedilo se nikoli ne prepiše |
@@ -1389,7 +1412,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 |---|---|
 | File (Datoteka) | Novo tekmovanje, Odpri dnevnik, Odpri mapo dnevnikov; **Esporta** (Izvoz: Cabrillo, ADIF, EDI, CSV, nalepke QSL, povzetek rezultata); **Importa** (Uvoz: dnevnik Cabrillo ali ADIF, definicija N1MM, makri N1MM); Pošlji ves dnevnik v Club Log; Pošlji ves dnevnik v QLog; Pripravi dnevnike EDI za pošiljanje; Preverjanje po pravilniku; Izhod (Alt+E) |
 | Modifica (Urejanje) | Razveljavi zadnjo spremembo dnevnika (Ctrl+Shift+Z); Uredi izbrano ali zadnjo zvezo (Ctrl+Shift+S); Izbriši izbrano zvezo (Del); Ne štej / znova štej izbrano zvezo (X-QSO); Opomba k trenutni zvezi (Alt+N) |
-| Visualizza (Pogled) | Množitelji po pasovih in načinih dela (Ctrl+M); Ure dela in premori (Ctrl+O); Potek rate (Ctrl+R); Rezultat (Alt+S); Band map prikaži/skrij (Ctrl+A); Panadapter (SDRplay / IC-7610); Zemljevid v VHF tekmovanjih da/ne; Vrstice dnevnika (vse, zadnjih 5, 10, 15, 20); Razporeditev plošč; Pisave in velikost; **Tema** (Tema: šest tem NBMODES in še Arancione, Verde in Rosso) |
+| Visualizza (Pogled) | Množitelji po pasovih in načinih dela (Ctrl+M); Ure dela in premori (Ctrl+O); Potek rate (Ctrl+R); Rezultat (Alt+S); Band map prikaži/skrij (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter radia ozek / širok (Ctrl+Shift+F); Zemljevid v VHF tekmovanjih da/ne; Vrstice dnevnika (vse, zadnjih 5, 10, 15, 20); Razporeditev plošč; Pisave in velikost; **Tema** (Tema: šest tem NBMODES in še Arancione, Verde in Rosso) |
 | Impostazioni (Nastavitve) | Postaja; Podatki in kategorija tega tekmovanja; Radio, keyer in zvok; Omrežje; Makri in glasovna sporočila (z gumbom za mapo `voce`); **Banche dati** (Baze podatkov: prenesi cty.dat in MASTER.SCP, odpri mapo `dati`, seznam IOTA: stran za prenos in mapa, znova naloži baze podatkov) |
 | Aiuto (Pomoč) | Uporabniški priročnik (Shift+F1; iskanje po besedilu Ctrl+F, naslednji zadetek F3), Priročnik v PDF, Bližnjice na tipkovnici (Alt+H); Spremenjeni pravilniki, Preveri pravilnike zdaj; Posodobitve programa (Preveri zdaj, Namesti zdaj, samodejno preverjanje, namestitev ob zaprtju, preizkusne različice); diagnostična datoteka; O programu in zahvale |
 
@@ -1414,6 +1437,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | Ctrl+A | prikaže ali skrije band map / cluster |
 | Ctrl+O | ure dela in premori (poglavje 5) |
 | Ctrl+B / Ctrl+Shift+B | zavrti rotator proti postaji / ustavi rotator |
+| Ctrl+Shift+F | filter radia ozek / širok v CW, RTTY in SSB (poglavje 10) |
 | Ctrl+Shift+N | zmanjšanje šuma v SSB (RNNoise) vklopljeno / izklopljeno; sliši se samo v slušalkah, priključenih na računalnik (poglavje 9) |
 | Alt+F3 | spot v cluster za klicni znak v polju (ali za zadnjo zvezo) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: lastni klicni znak na trenutni frekvenci (preverite, ali pravilnik to dovoljuje) |
@@ -1458,7 +1482,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 
 | Miška | Kje | Kaj naredi |
 |---|---|---|
-| klik / desni klik | gumb načina dela | naslednji način dela / vsi načini dela |
+| klik / desni klik | gumb načina dela | naslednji način dela (na HF tudi RTTY) / vsi načini dela |
 | desni klik | gumb F | odpre makro te tipke |
 | klik | pas v traku | QSY na ta pas |
 | klik / Ctrl+klik | stanje ojačevalnika | OPER/STBY / ponastavitev alarmov |

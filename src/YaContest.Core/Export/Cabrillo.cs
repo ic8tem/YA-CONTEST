@@ -169,8 +169,7 @@ public static class CabrilloWriter
         {
             foreach (var t in qtcs.OrderBy(t => t.TimeUtc).ThenBy(t => t.Id))
             {
-                var b = Model.Band.FromName(t.Band);
-                var f = b == null ? "" : b.LowKHz < 30000 ? ((long)b.LowKHz).ToString(CultureInfo.InvariantCulture) : b.CabrilloFreq;
+                var f = t.FreqKHz > 0 || Model.Band.FromName(t.Band) != null ? FreqField(t.FreqKHz, t.Band, o.ExactVhfFrequency) : "";
                 sb.Append("QTC: ").Append(f.PadLeft(5)).Append(' ').Append(ModeCode(t.Mode)).Append(' ')
                   .Append(t.TimeUtc.ToString("yyyy-MM-dd HHmm", CultureInfo.InvariantCulture)).Append(' ')
                   .Append(t.ReceiverCall.ToUpperInvariant().PadRight(13)).Append(' ')
@@ -236,6 +235,8 @@ public static class CabrilloReader
                 l.Add(val);
             }
         }
+        // QTC mandati o ricevuti: lo dice il nominativo del log (Cabrillo: prima chi riceve, poi chi manda)
+        foreach (var t in log.Qtcs) t.Sent = log.Callsign.Length > 0 && t.SenderCall.Equals(log.Callsign, StringComparison.OrdinalIgnoreCase);
         // primo passaggio: posizione del nominativo più frequente per numero di campi (le righe di un log hanno lo stesso schema)
         var majority = new Dictionary<int, int>();
         if (sentFieldCount == null)
@@ -347,12 +348,12 @@ public static class CabrilloReader
     {
         var t = val.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
         if (t.Length < 10) return null;
-        var (_, band) = ParseFreq(t[0]);
+        var (khz, band) = ParseFreq(t[0]);
         if (!DateTime.TryParseExact(t[2] + " " + t[3].PadLeft(4, '0'), "yyyy-MM-dd HHmm", CultureInfo.InvariantCulture,
                 DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var ts)) return null;
         return new Qtc
         {
-            Band = band, Mode = ParseMode(t[1]), TimeUtc = DateTime.SpecifyKind(ts, DateTimeKind.Utc),
+            Band = band, FreqKHz = khz, Mode = ParseMode(t[1]), TimeUtc = DateTime.SpecifyKind(ts, DateTimeKind.Utc),
             ReceiverCall = t[4].ToUpperInvariant(), Group = t[5], SenderCall = t[6].ToUpperInvariant(),
             QsoTime = t[7], QsoCall = t[8].ToUpperInvariant(), QsoNr = t[9],
         };

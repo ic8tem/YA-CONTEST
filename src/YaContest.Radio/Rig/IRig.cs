@@ -24,9 +24,12 @@ public interface IRig : IDisposable
     int RitHz { get; }
     bool Ptt { get; }
     bool CanSendMorse { get; }
+    /// <summary>Larghezza (Hz) del filtro di ricezione letta dalla radio; 0 = la radio non la dà.</summary>
+    int FilterHz { get; }
 
     event Action<IRig>? FrequencyChanged;
     event Action<IRig>? ModeChanged;
+    event Action<IRig>? FilterChanged;
     event Action<DeviceStatus, string>? StatusChanged;
 
     /// <summary>Collega la radio (ritenta da sola se cade). Lancia se il primo tentativo fallisce, ma continua a ritentare.</summary>
@@ -34,6 +37,11 @@ public interface IRig : IDisposable
     Task DisconnectAsync();
     Task SetFreqAsync(double khz);
     Task SetModeAsync(Mode mode);
+    /// <summary>
+    /// Larghezza del filtro di ricezione per il modo indicato (nome Hamlib): non fa nulla se nel frattempo la radio ha
+    /// cambiato modo. Se la radio ne sceglie una più stretta di quella chiesta si prova la larghezza successiva.
+    /// </summary>
+    Task SetFilterAsync(string rawMode, int hz);
     Task SetPttAsync(bool on);
     /// <summary>Split acceso/spento; con txKHz imposta anche la frequenza di trasmissione.</summary>
     Task SetSplitAsync(bool on, double? txKHz = null);

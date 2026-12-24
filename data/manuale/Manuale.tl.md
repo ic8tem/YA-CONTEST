@@ -142,7 +142,7 @@ Mula itaas pababa:
 ### Strip ng radyo
 
 - **Frequency** sa kHz, binasa mula sa radyo.
-- **Button ng mode**. Click: susunod na mode sa mga mode ng contest. Right-click: lahat ng mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Ang mode na hindi saklaw ng regulasyon ay may markang «non previsto dal regolamento: QSO a 0 punti» (hindi saklaw ng regulasyon: QSO na 0 puntos).
+- **Button ng mode**. Click: susunod na mode sa mga mode ng contest; sa HF, dumadaan din ito sa RTTY kahit hindi ito saklaw ng contest (may paalalang 0 puntos ang mga QSO). Right-click: lahat ng mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Ang mode na hindi saklaw ng regulasyon ay may markang «non previsto dal regolamento: QSO a 0 punti» (hindi saklaw ng regulasyon: QSO na 0 puntos).
 - **RUN / S&P**. Click: lumilipat mula sa isa patungo sa isa (o Alt+U). Sa RUN, dilaw ang button.
 - **TUNE**: carrier para sa pag-tune (kabanata 10). Habang nagtu-tune, nagbabago ang kulay ng button at binibilang nito ang mga segundo.
 - **Kalagayan ng radyo**: pangalan ng radyo at kalagayan ng koneksyon, split, RIT, keyer at bilis ng CW, azimuth ng rotator, at anumang error ng RTTY.
@@ -531,7 +531,7 @@ Kailangan ng naka-configure na CW keyer; sa ibang mode sinasabi ng programa ang 
 
 Kapag naka-on ang **Decodificatore CW** (CW decoder) (default) sa CW mode, ipinapakita ng panel na **Testo ricevuto** (Natanggap na teksto) ang tekstong na-decode mula sa audio input ng radyo, at sa itaas nito ang **pahalang na waterfall**. Galing ang decoder sa CWKey ni IZ0JNY.
 
-- Hinuhuli ng decoder ang signal sa loob ng **Filtro CW della radio** (CW filter ng radyo, default 500 Hz) sa paligid ng **Pitch CW** (CW pitch, default 600 Hz) at sinusundan ito.
+- Hinuhuli ng decoder ang signal sa loob ng CW filter na nabasa mula sa radyo (kung hindi ito ibinibigay ng radyo, ang nakasulat sa **Filtro CW della radio** (CW filter ng radyo), default 500 Hz) sa paligid ng **Pitch CW** (CW pitch, default 600 Hz) at sinusundan ito.
 - Ang **DeepCW** (neural network ni e04, inilipat ni IZ0JNY) ay mas mahusay na nakakakuha ng mahihina at may QSB na signal, na may mga 2 segundong antala sa teksto; ang bilis at pagka-lock ay nananatili sa klasikong decoder. Wala ito sa package para sa Windows 7.
 - Sinasabi ng status line ng panel ang bilis (may «~» habang hindi pa naka-lock), ang na-decode na frequency, pitch, SNR at kung aktibo ang DeepCW.
 
@@ -551,7 +551,7 @@ Hindi ipinapakita ng na-decode na teksto ang oras; kasama ang mga oras na UTC, n
 
 **Mga callsign mula sa decoder.** Binabasa ng programa ang na-decode na teksto at kinukuha ang callsign kahit dumating itong «magkakadikit», gaya ng nangyayari sa totoong mga signal: sa «CQCQW3RJ W3R J W3RJ» inihihiwalay nito ang CQ na nakadikit sa unahan, pinagdudugtong ang mga putol na bahagi («W3R J» → W3RJ) at pinananatili ang anyong pinakamaraming beses naulit. Tinatanggap ang callsign kung dumating ito nang dalawang beses o pagkatapos ng CQ, TEST, DE o QRZ; kinukumpirma ito ng MASTER.SCP, ng call history at ng log (ang hindi kilala ng mga database ay dapat parehong naulit at pagkatapos ng CQ). Kapag nakilala ito, nagiging **berde** ang callsign sa natanggap na teksto (ang pag-click sa «CQCQW3RJ» ay naglalagay ng W3RJ sa field), sa ilalim ng field at sa itaas ng check partial ay lumalabas ang **«Dal decodificatore: W3RJ (CQ)»** (Mula sa decoder; click = sa field) at sa band map ay may lalabas na spot na **SKM** sa frequency nito. Sa **S&P**, kung walang laman ang field ng callsign, kusang napupunta roon ang callsign (kahong **Nominativo dal decodificatore** (Callsign mula sa decoder), naka-on bilang default; hindi kailanman para sa dupe); sa **RUN** hindi ginagalaw ang field: sapat ang isang click. Pagkatapos ng QSY na higit sa 150 Hz, nagsisimula muli mula sa umpisa.
 
-**Audio skimmer (passband ng receiver).** Kapag naka-on ang kahon (default), napupunta rin ang parehong audio ng radyo sa isang skimmer na sabay-sabay na nagde-decode ng **lahat ng CW sa loob ng filter** (tono mula 200 hanggang 3200 Hz, hanggang 8 signal, nauuna ang pinakamalakas, kahit 70 Hz lang ang pagitan), hindi lang ang nasa pitch. Ang mga callsign na tumatawag ng **CQ o TEST** (hal. «CQ IZ0JNY», «TEST IZ0JNY») o umuulit ay napupunta sa band map bilang spot na **SKM** (mapusyaw na asul na rombo, «SKM nn wpm»), sa totoong frequency: dial + (tono − pitch), baligtad sa CW-R. Para makakita ng mas marami, mainam ang malapad na filter (2,4–3 kHz); habang nagta-transmit hindi nakikinig ang skimmer at nagsisimula itong muli sa bawat QSY. Sinasabi ng status line ng panel kung ilang channel ang bukas at ilang spot na ang naibigay. Mahusay nitong nakakayanan ang malilinis na signal mula mga 5 dB sa itaas ng ingay sa 500 Hz (mga 10 dB sa sarili nitong channel na 31 Hz), kahit sa 38 WPM; kapag may QRM, malakas na QSB o hindi pantay na manual na pag-key, maaari itong mawalan o magkamali ng mga character, kaya ang umuulit o sumusunod sa CQ/TEST lang ang tinatanggap.
+**Audio skimmer (passband ng receiver).** Kapag naka-on ang kahon (default), napupunta rin ang parehong audio ng radyo sa isang skimmer na sabay-sabay na nagde-decode ng **lahat ng CW sa loob ng filter** (tono mula 200 hanggang 3200 Hz, hanggang 8 signal, nauuna ang pinakamalakas, kahit 70 Hz lang ang pagitan), hindi lang ang nasa pitch. Ang mga callsign na tumatawag ng **CQ o TEST** (hal. «CQ IZ0JNY», «TEST IZ0JNY») o umuulit ay napupunta sa band map bilang spot na **SKM** (mapusyaw na asul na rombo, «SKM nn wpm»), sa totoong frequency: dial + (tono − pitch), baligtad sa CW-R. Para makakita ng mas marami, mainam ang malapad na filter (2,4–3 kHz): 600 Hz ang default na nakalaang filter sa CW, at mapapalapad ito gamit ang Ctrl+Shift+F o sa mga setting (kabanata 10); habang nagta-transmit hindi nakikinig ang skimmer at nagsisimula itong muli sa bawat QSY. Sinasabi ng status line ng panel kung ilang channel ang bukas at ilang spot na ang naibigay. Mahusay nitong nakakayanan ang malilinis na signal mula mga 5 dB sa itaas ng ingay sa 500 Hz (mga 10 dB sa sarili nitong channel na 31 Hz), kahit sa 38 WPM; kapag may QRM, malakas na QSB o hindi pantay na manual na pag-key, maaari itong mawalan o magkamali ng mga character, kaya ang umuulit o sumusunod sa CQ/TEST lang ang tinatanggap.
 
 **Decoding na ginagabayan ng MASTER.SCP at call history.** Kapag naka-on ang kahon (default; Impostazioni › Radio, keyer e audio, para sa CW at RTTY), ikinukumpara ang mga callsign ng decoder at ng mga skimmer sa mga inaasahang maririnig: MASTER.SCP/Master.dta, call history, mga callsign na nasa log na at ang nasa band map (mas mabigat ang huling dalawa). Isinasaalang-alang ng paghahambing ang mga karaniwang mali ng mode: sa CW, mga tuldok at guhit na napagpalit, nawala o sobra (E↔T, S↔H, H↔5), isang sobrang E o T sa unahan o hulihan, isang karakter na nahati o dalawang nagdikit (W → AT), isang hindi nakilalang karakter «*»; sa RTTY, nawalang letters/figures shift (DLQABC → DL1ABC) at maling bit ng code; sa dalawa, mga salitang nagdikit dahil sa nawalang espasyo («DL1ABCTEST»). Pinagsasama ang ilang kopya ng parehong callsign na may iba-ibang mali. Ang mga patakaran: ang nabasang callsign na nasa isang listahan na ay **hindi binabago** maliban kung may mas matibay na ebidensya; ang may tamang anyo pero wala sa anumang listahan (isang **bagong istasyon**) ay nananatili, may **«?»**, at itinatama lamang kung ang kandidato ay nasa log na o nasa band map; ang tekstong hindi callsign («TDL1ABC», «W*WP») ay itinatama lamang kung malinaw na ang kandidato ang pinakamalamang. **Hindi kailanman isinusulat muli ang natanggap na teksto**: sa panel nananatili ang na-decode; ipinapakita ng mungkahing «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» ang nabasang teksto sa tabi; ang **hindi tiyak** na callsign ay lumalabas na may **«?»** at mas malabo, at sa S&P kusa itong napupunta sa field kung ilang beses itong dumating nang pareho nang walang pagtatama (bagong istasyon), hindi kailanman kung ito ay hindi tiyak na pagtatama; sa band map, ang hindi tiyak na SKM spot ay naka-italic na may «?» at «forse …» (marahil …, ang pinakamalamang na alternatibo), ang naitama ay may «letto …» (nabasa …) sa komento. Sa RTTY, ang mga callsign na tinawag pagkatapos ng CQ/TEST/DE/QRZ o inulit (pati sa loob ng mga salitang { } ng Repeat Match) ay hina-highlight at iminumungkahi gaya ng sa CW, pero hindi kusang napupuno ang field. Sa mga contest na nagbabawal ng database (hal. WRTC), ang mga callsign lamang sa log ang ginagamit. Mga sukat sa test bench (`YaBench calls`, synthetic na audio na may totoong callsign mula sa MASTER.SCP, isa sa bawat lima ang inalis sa listahan bilang bagong istasyon): mga tamang callsign sa CW mula 52 hanggang 55 % (58 % kasama ang band map), sa RTTY gamit ang DeepRTTY mula 66 hanggang 68 % (73 % kasama ang band map; sa −12 dB mula 24 hanggang 34 %, 48 % kasama ang band map), walang tamang callsign na napalitan ng mali at walang bagong istasyong nasira; mga detalye sa tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Hindi ipinapakita ng na-decode na teksto ang oras; kasama ang mga oras na UTC, n
 | fsk-rts | FSK sa linyang RTS |
 | fsk-uart | FSK mula sa isang serial port sa 45,45 baud |
 
-Ang **Tono mark** (Mark tone, default 2125 Hz; para sa lumang radyo maaaring gamitin ang 1275) at **Shift** (default 170 Hz) ay para sa AFSK na pagpapadala at sa pagtanggap.
+Ang **Tono mark** (Mark tone, default 2125 Hz; para sa lumang radyo maaaring gamitin ang 1275) at **Shift** (default 170 Hz) ay para sa AFSK na pagpapadala at sa pagtanggap. Mababago rin ang mga ito mula sa column ng RTTY (sa ibaba, «Pagtanggap»). Hindi ibinibigay ng Hamlib ang mark tone ng radyo: sa FSK, isulat dito ang parehong halaga na nasa menu ng radyo.
 
 **FSK sa DTR/RTS at pinagsasaluhang port.** Ang FSK port ay ang pinili sa **Porta FSK** (FSK port); kung walang laman, ang port ng PTT sa linya, kung wala ay ang port ng CW sa DTR/RTS (hal. isang interface sa COM2), kung wala ay ang port ng CAT. Sa ganitong paraan, maaaring nasa iisang port ang FSK, CW at PTT. Kung napili ang FSK pero hindi magagamit ang linya o port, **hindi nagpapadala** ang programa at sinasabi nito: kapag nasa RTTY ang radyo, mark lamang ang ibibigay ng AFSK audio.
 
@@ -589,7 +589,7 @@ Sa ilalim ng natanggap na teksto, sa RTTY lamang, may kahong 2–3 linya para ma
 
 ### Pagtanggap
 
-Sa RTTY, ipinapakita ng panel na **Testo ricevuto** (Natanggap na teksto) ang teksto ng makinang IonoTTY ni OK2ZAW, at sa itaas ang spectrum at ang **patayong waterfall** tulad ng MMTTY at IonoTTY. Sa pamagat ng panel:
+Sa RTTY, ipinapakita ng panel na **Testo ricevuto** (Natanggap na teksto) sa kaliwa ang teksto ng makinang IonoTTY ni OK2ZAW, at sa kanan ang isang **column** na may spectrum at **patayong waterfall**, ang **tuning cross**, ang mga setting ng RTTY, at ang mga kontrol sa **pag-tune ng radyo** (sa ilalim ng cross, o sa tabi nito kung mababa ang panel). Nasa pamagat ng panel ang status line.
 
 | Kontrol | Ginagawa |
 |---|---|
@@ -598,8 +598,15 @@ Sa RTTY, ipinapakita ng panel na **Testo ricevuto** (Natanggap na teksto) ang te
 | AFC | sinusundan ng decoder ang gitna ng pares sa loob ng ±60 Hz (naka-off: ±20 Hz). Naka-on bilang default |
 | ATC | pinapantay ang dalawang tono: ang selective fading (isang tonong nawawala) ay hindi nagpapawala ng mga karakter. Naka-on bilang default |
 | { } | naka-on o naka-off ang Repeat Match. Naka-on bilang default |
+| mark / shift | mga tono sa Hz: i-type at kumpirmahin gamit ang Enter, o gamitin ang pataas/pababang arrow at ang scroll wheel (±5 Hz). Sumusunod sa mga ito ang decoder, waterfall, tuning cross at filter ng radyo |
+| filter (hal. 250 Hz) | lapad na nabasa mula sa radyo; click = makitid / malapad |
+| Altre… (Iba pa…) | binubuksan ang Impostazioni › Radio, keyer e audio (Mga setting › Radyo, keyer at audio) |
 
-Agad na umiiral at nananatiling naka-save ang AFC, ATC at { }.
+Agad na umiiral at nananatiling naka-save ang AFC, ATC, { }, mark at shift.
+
+**Tuning cross.** Tulad ng XY scope ng MMTTY: gumuguhit ang mark ng pahalang na ellipse (M), at ang space ng patayong ellipse (S). Kapag tama ang tuning, tuwid ang dalawang ellipse at naka-krus; kung tumatagilid at umiikli ang mga ito, wala sa tamang tuning ang signal; kung nawawala ang isa, iba ang shift o wala ang tonong iyon. Ginagamit ng cross ang mga itinakdang tono, hindi ang mga sinusundan ng AFC, kaya nakikita kung gaano pa kalayo ang kulang.
+
+**Pag-tune ng radyo.** Para sa gumagamit ng radyo nang malayuan at walang tuning knob sa harap niya: inililipat ng **−** at **+** ang radyo nang 1 kHz, 100 Hz o 10 Hz (tuloy-tuloy habang nakapindot), at ng mouse wheel sa ibabaw ng panel nang 10 Hz (100 Hz kapag may Shift); ang pagtanggap lang ang inililipat ng hanay na RIT, nang 10 Hz, at ibinabalik ito sa zero ng isang click sa «RIT». Inililipat ng **Centra** (Igitna) ang radyo hanggang tumapat sa mga itinakdang tono ang RTTY signal na naka-lock. Sa lahat ng mode, gumagana rin ang mouse wheel sa frequency sa itaas: ang digit sa ilalim ng mouse ang nagbabago. Hindi gumagalaw ang radyo habang nagta-transmit. Kung masyadong maliit ang panel, hindi lumalabas ang mga button at ang mouse wheel sa frequency na lang ang magagamit.
 
 ### Ang tatlong decoder
 
@@ -736,11 +743,13 @@ Sa mga WAE contest, ang panel na **QTC (WAE)** ay para magpadala at tumanggap ng
 | Invio / Ricezione | kung nagpapadala ka o tumatanggap ng mga QTC |
 | linya ng impormasyon | mga QTC na naipagpalit sa istasyong iyon at ilan pa ang natitira (maximum ng regulasyon, 10 sa WAE) |
 | 10 hanay | hhmm, call sign, numero |
-| Prepara dal log | pinupunan ang mga hanay ng mga QSO na hindi pa naipadala bilang QTC (hindi kasama ang mismong istasyon), hanggang sa natitirang maximum; pinupunan ang serye at lumilipat sa Invio |
-| Trasmetti righe | ipinapadala ang `QTC serie serie` at ang mga hanay |
+| Prepara dal log | pinupunan ang mga hanay ng mga QSO na hindi pa naipadala bilang QTC (hindi kasama ang mismong istasyon), hanggang sa natitirang maximum; pinupunan ang serye at lumilipat sa Invio. Kung walang laman ang «Stazione» (Istasyon), pinipili ang huling istasyon sa log na pinapayagan ng patakaran na padalhan ng QTC; kung hindi puwede, sinasabi kung bakit. Ganito rin ang nangyayari kapag lumipat sa Invio nang walang laman ang mga hanay |
+| Trasmetti righe | ipinapadala ang `QTC serie serie` at ang mga hanay; kung walang laman ang mga hanay, inihahanda muna ang mga ito, at ipinapadala sa susunod na click |
 | Registra serie | itinatala ang mga QTC at inaalisan ng laman ang mga hanay |
 
 Bago itala, sinusuri: ang call sign ng istasyon, ang seryeng «numero/hanay» laban sa mga hanay na talagang napunan, wastong oras na hhmm (ang 3 digit ay nagiging 4 na may zero sa unahan), presensya ng numero, limitasyon bawat istasyon. Kasama ang mga QTC sa iskor at sa Cabrillo.
+
+**Mga QTC sa log.** May sariling hanay sa log ang bawat QTC, ayon sa pagkakasunod ng oras at sa ibang kulay: nasa column na Modo (Mode) ang «QTC», nasa Nominativo (Call sign) ang istasyong kapalitan mo nito, nasa mga column ng palitan ang serye, oras, call sign at numero, at nasa dulo ang «QTC ricevuto» (natanggap na QTC) o «QTC mandato» (naipadalang QTC). Mag-double-click o mag-right-click para itama ito, Del para burahin; ina-undo ng Ctrl+Shift+Z ang pagbabago.
 
 **QTC window (Alt+Q).** Nagbubukas ng hiwalay na window para sa callsign sa field o, kung walang laman, para sa huling QSO. Bilang Europeo, bumubukas ito sa **Ricezione** (Pagtanggap): may bilang na ng mga posibleng linya ang serye (hal. «/10», o «/3» kung nakatanggap ka na ng 7) at nasa numero ng serye ang cursor, na ibinibigay ng nagpapadala; naka-off ang mga linyang lampas sa limitasyong 10 QTC bawat istasyon. Sa CW at SSB, isulat ang mga idinidiktang linya (Enter sa numero = susunod na linya); sa RTTY, i-click ang mga linya ng natanggap na teksto o i-paste ang mga ito sa field na «Riga» (Linya). Itinatala ng **Ctrl+Enter** ang serye. Mula sa labas ng Europe (o kapag pinili mo ang «Invio» (Pagpapadala)), inihahanda ng window ang susunod na serye mula sa **pila** ng mga QSO na hindi pa naipapasa: hanggang 10, hindi kailanman ang mga QSO ng istasyon mismo, sa loob ng mga QTC na natitira sa kanya, na may numero ng serye na kasunod ng huling naipadala; ipinapadala ito ng **Trasmetti serie** (Ipadala ang serye) (`QTC 3/10 3/10 1234 DL1ABC 567 …`), itinatala ito ng **Segna come passati** (Markahan bilang naipasa) at inihahanda ang kasunod.
 
@@ -770,6 +779,10 @@ Ang listahan ng mga radyo ay galing sa naka-load na Hamlib library (kung wala, m
 Kung hindi sumasagot ang radyo, kusang sumusubok muli ang programa. Ang nabasang frequency ay napupunta sa strip; binabago ng mode ng radyo ang mode ng programa (sa contest na FT8/FT4 lamang, o kapag aktibo ang WSJT-X, ang DATA/USB ay itinuturing na FT8/FT4). Tinatandaan ng programa ang huling frequency sa bawat banda at mode.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (hanggang ±9900 Hz), ipinapakita sa kalagayan ng radyo.
+
+**Nakalaang filter para sa bawat mode.** Kapag nagbago ang mode, mula sa programa o sa radyo, ipinapadala ng YA-CONTEST sa radyo ang lapad ng filter para sa mode na iyon: bilang default, 600 Hz sa CW, 250 Hz sa RTTY, 2400 Hz sa SSB. Ang **Ctrl+Shift+F** (o click sa «Filtro … Hz» (Filter … Hz) sa bar sa ibaba) ay lumilipat mula makitid patungong malapad at pabalik; kung papalitan mo ang filter mula sa radyo, mananatili ang pinili mo hanggang sa magpalit ng mode. May sariling mga lapad ang bawat radyo: kung pumili ito ng mas makitid kaysa sa hiniling, sinusubukan ng programa ang kasunod na lapad. Hindi ginagalaw ang filter habang nagta-transmit; sa AM at FM, nananatili ang filter ng radyo. Gumagana ito sa Hamlib (cable at network), rigctld at IP-TRX-CTRL, kung pinapayagan ng radyo.
+
+**RTTY filter at mga tono.** Sa FSK (nasa RTTY mode ang radyo), ang radyo mismo ang nagsesentro ng filter sa sarili nitong mark. Sa AFSK, nasa LSB data ang radyo at nakasentro ang filter nito sa 1500 Hz: kapag 2125 ang mark, mapuputol ng 250 Hz na filter ang mga tono, kaya hinihiling ng programa ang lapad na sumasaklaw sa mga ito (1700 Hz). Para talagang magkaroon ng 250 Hz sa AFSK, gamitin ang mark na **1415** na may shift na 170: papatak ang mga tono sa gitna ng filter.
 
 ### Mga radyo sa network na may LAN audio
 
@@ -1270,7 +1283,7 @@ Mga katangian ng Cabrillo, ayon sa mga regulasyon:
 - kolum ng transmitter para sa WRTC at multi-two;
 - CQ WW RTTY: «DX» para sa mga istasyong labas sa USA at Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Pag-import.** Ang **File › Importa › Log Cabrillo o ADIF…** (File › I-import › Log na Cabrillo o ADIF…) ay nagdaragdag ng mga QSO sa bukas na contest, nilalaktawan ang mga naroon na (parehong call sign, banda, mode at oras). Ang **File › Importa › Definizione di contest N1MM (.udc)…** (File › I-import › Kahulugan ng contest ng N1MM…) ay nagdaragdag ng contest (naka-save sa `contest` sa profile): suriin ang puntos at multiplier, hindi lahat ay inilalarawan ng UDC.
+**Pag-import.** Ang **File › Importa › Log Cabrillo o ADIF…** (File › I-import › Log na Cabrillo o ADIF…) ay nagdaragdag ng mga QSO sa bukas na contest, nilalaktawan ang mga naroon na (parehong call sign, banda, mode at oras). Sa mga contest na WAE, pumapasok din mula sa Cabrillo (pati ang sa N1MM) ang mga **QTC**, natanggap man o naipadala, nang hindi inuulit ang mga naroon na. Ang **File › Importa › Definizione di contest N1MM (.udc)…** (File › I-import › Kahulugan ng contest ng N1MM…) ay nagdaragdag ng contest (naka-save sa `contest` sa profile): suriin ang puntos at multiplier, hindi lahat ay inilalarawan ng UDC.
 
 Ang pagpapadala ng log sa organizer ay ginagawa mula sa website nito o sa email, gamit ang na-export na Cabrillo (o EDI) na file.
 
@@ -1339,6 +1352,16 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 | Tono mark (Hz) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Mga filter ng radyo)
+
+| Kahon | Default | Ginagawa |
+|---|---|---|
+| Filtro per ogni modo (Filter para sa bawat mode) | naka-on | sa bawat pagpapalit ng mode, ginagamit ng radyo ang filter ng mode na iyon |
+| CW, stretto / largo (Hz) (CW, makitid / malapad) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, makitid / malapad) | 250 / 500 | 200–3000, sa paligid ng mga tono |
+| SSB, stretto / largo (Hz) (SSB, makitid / malapad) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (Pagtanggap ng CW)
 
 | Kahon | Default | Ginagawa |
@@ -1346,7 +1369,7 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 | Decodificatore CW | naka-on | CW na teksto mula sa audio input |
 | DeepCW | naka-on kung mayroon | kulay-abo kung wala ang model o ang ONNX Runtime (package ng Windows 7) |
 | Numeri abbreviati | naka-on | sa natanggap na serial number N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) | 500 | lapad ng filter ng radyo: doon naghahanap ang decoder at ipinapakita ito ng waterfall |
+| Filtro CW della radio (Hz) | 500 | lapad na ginagamit kapag hindi ibinibigay ng radyo ang sarili nitong lapad: doon naghahanap ang decoder at ipinapakita ito ng waterfall |
 | Pitch CW (Hz) | 600 | tono ng CW sa pagtanggap na nakatakda sa radyo |
 | Nominativo dal decodificatore | naka-on | sa S&P kusang napupunta ang nakilalang callsign sa walang lamang field; sa RUN iminumungkahi lamang |
 | Decodifica guidata da MASTER.SCP e call history | naka-on | mga callsign ng decoder at ng mga skimmer (CW at RTTY) na ikinukumpara sa MASTER.SCP, call history, log at band map; ang hindi tiyak ay may «?», hindi kailanman isinusulat muli ang natanggap na teksto |
@@ -1389,7 +1412,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 |---|---|
 | File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ipadala ang buong log sa QLog; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E) |
 | Modifica | Bawiin ang huling pagbabago sa log (Ctrl+Maiusc+Z); Baguhin ang napiling QSO o ang huli (Ctrl+Maiusc+S); Burahin ang napiling QSO (Canc); Huwag bilangin / bilangin muli ang napiling QSO (X-QSO); Tala para sa kasalukuyang QSO (Alt+N) |
-| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso) |
+| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter ng radyo makitid / malapad (Ctrl+Shift+F); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso) |
 | Impostazioni | Istasyon; Datos at kategorya ng contest na ito; Radyo, keyer at audio; Network; Mga macro at voice message (may button para sa folder na `voce`); **Banche dati** (Mga database: i-download ang cty.dat at MASTER.SCP, buksan ang folder na `dati`, listahan ng IOTA: pahina ng mga download at folder, i-reload ang mga database) |
 | Aiuto | Manwal ng paggamit (Maiusc+F1; paghahanap sa teksto Ctrl+F, susunod na resulta F3), Manwal sa PDF, Mga shortcut key (Alt+H); Mga nagbagong patakaran, Suriin ngayon ang mga patakaran; Mga update ng programa (Suriin ngayon, I-install ngayon, awtomatikong pagsuri, pag-install sa pagsara, mga pansubok na bersyon); file ng diagnosis; Impormasyon at pagkilala |
 
@@ -1414,6 +1437,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Ctrl+A | ipinapakita o itinatago ang band map / cluster |
 | Ctrl+O | mga oras ng aktibidad at mga pahinga (kabanata 5) |
 | Ctrl+B / Ctrl+Shift+B | iniikot ang rotator papunta sa istasyon / pinahihinto ang rotator |
+| Ctrl+Shift+F | filter ng radyo makitid / malapad sa CW, RTTY at SSB (kabanata 10) |
 | Ctrl+Shift+N | pagbabawas ng ingay sa SSB (RNNoise) on / off; naririnig lamang sa headphone na nakakonekta sa PC (kabanata 9) |
 | Alt+F3 | spot sa cluster ng callsign sa field (o ng huling QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: ang sariling callsign sa kasalukuyang frequency (tiyaking pinapayagan ito ng patakaran) |
@@ -1458,7 +1482,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 
 | Mouse | Saan | Ginagawa |
 |---|---|---|
-| click / right-click | button ng mode | susunod na mode / lahat ng mode |
+| click / right-click | button ng mode | susunod na mode (sa HF, pati RTTY) / lahat ng mode |
 | right-click | F button | binubuksan ang macro ng key na iyon |
 | click | banda sa strip | QSY sa bandang iyon |
 | click / Ctrl+click | kalagayan ng amplifier | OPER/STBY / reset ng mga alarma |

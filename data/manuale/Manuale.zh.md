@@ -142,7 +142,7 @@ sudo apt update && sudo apt install ya-contest
 ### 电台条
 
 - **频率**，单位 kHz，从电台读取。
-- **模式按钮**。单击：切换到竞赛允许的下一个模式。右键：所有模式（CW、SSB、RTTY、PSK、FT8、FT4、FM）。规则不允许的模式会标注 «non previsto dal regolamento: QSO a 0 punti»（规则未规定：QSO 计 0 分）。
+- **模式按钮**。单击：切换到竞赛允许的下一个模式；在 HF 上，即使竞赛不包含 RTTY，也会经过 RTTY（会有提示说明 QSO 计 0 分）。右键：所有模式（CW、SSB、RTTY、PSK、FT8、FT4、FM）。规则不允许的模式会标注 «non previsto dal regolamento: QSO a 0 punti»（规则未规定：QSO 计 0 分）。
 - **RUN / S&P**。单击：在两者间切换（也可用 Alt+U）。RUN 时按钮为黄色。
 - **TUNE**：用于调谐的载波（第 10 章）。调谐时按钮变色并计秒。
 - **电台状态**：电台名称和连接状态、异频、RIT、电键器和 CW 速度、旋转器方位角、RTTY 错误。
@@ -531,7 +531,7 @@ F1–F12 键（或输入行右侧的按钮）发送当前模式的宏：CW、RTT
 
 **Decodificatore CW**（CW 解码器）开启时（默认），在 CW 模式下 **Testo ricevuto** 面板显示从电台音频输入解码的文本，上方是**水平瀑布图**。解码器来自 IZ0JNY 的 CWKey。
 
-- 解码器在 **Filtro CW della radio**（电台 CW 滤波器，默认 500 Hz）范围内、围绕 **Pitch CW**（CW 音调，默认 600 Hz）锁定信号并跟踪。
+- 解码器在从电台读取的 CW 滤波器（如果电台不提供，则用 **Filtro CW della radio**（电台 CW 滤波器，默认 500 Hz）中填写的值）范围内、围绕 **Pitch CW**（CW 音调，默认 600 Hz）锁定信号并跟踪。
 - **DeepCW**（e04 的神经网络，IZ0JNY 移植）对弱信号和有 QSB 的信号抄收效果好得多，文本约延迟 2 秒；速度和锁定仍使用传统解码器。Windows 7 安装包中没有。
 - 面板的状态行显示速度（未锁定时带 «~»）、解码频率、音调、SNR 以及 DeepCW 是否启用。
 
@@ -551,7 +551,7 @@ F1–F12 键（或输入行右侧的按钮）发送当前模式的宏：CW、RTT
 
 **来自解码器的呼号。** 程序读取解码文本并提取呼号，即使呼号像实际信号中那样“粘连”在一起：在 «CQCQW3RJ W3R J W3RJ» 中，它会分开粘在前面的 CQ，把断开的片段重新连接（«W3R J» → W3RJ），并采用重复次数最多的形式。呼号收到两次，或出现在 CQ、TEST、DE 或 QRZ 之后才有效；MASTER.SCP、call history 和日志用于确认（数据库不认识的呼号必须既重复又出现在 CQ 之后）。识别后，该呼号在接收文本中变为**绿色**（点击 «CQCQW3RJ» 会把 W3RJ 放入呼号栏），呼号栏下方和 check partial 顶部显示 **«Dal decodificatore: W3RJ (CQ)»**（来自解码器；点击 = 放入呼号栏），band map 中在其频率上生成一个 **SKM** spot。在 **S&P** 中，如果呼号栏为空，呼号会自动填入（复选框 **Nominativo dal decodificatore**（来自解码器的呼号），默认开启；重复的永不填入）；在 **RUN** 中不改动呼号栏：点击一下即可。QSY 超过 150 Hz 后从头开始。
 
-**音频解码器（接收机通带）。** 复选框开启时（默认），电台的同一路音频也送到一个解码器，它**同时解码滤波器内的所有 CW**（音调 200 到 3200 Hz，最多 8 个信号，最强的优先，间隔仅 70 Hz 也可），而不只是 pitch 上的那个。呼叫 **CQ 或 TEST** 的呼号（例如 «CQ IZ0JNY»、«TEST IZ0JNY»）或重复出现的呼号，会作为 **SKM** spot（浅蓝色菱形，«SKM nn wpm»）以真实频率进入 band map：dial +（音调 − pitch），CW-R 时反向。想看到更多，宜用宽滤波器（2,4–3 kHz）；发射时解码器不监听，每次 QSY 后重新开始。面板的状态行显示打开了多少通道、给出了多少 spot。对于 500 Hz 带宽内高出噪声约 5 dB 的干净信号（在其 31 Hz 通道内约 10 dB）可以很好地解码，即使是 38 WPM；在有 QRM、强 QSB 或不规则手键时可能丢失或弄错字符，因此只采用重复出现或跟在 CQ/TEST 之后的内容。
+**音频解码器（接收机通带）。** 复选框开启时（默认），电台的同一路音频也送到一个解码器，它**同时解码滤波器内的所有 CW**（音调 200 到 3200 Hz，最多 8 个信号，最强的优先，间隔仅 70 Hz 也可），而不只是 pitch 上的那个。呼叫 **CQ 或 TEST** 的呼号（例如 «CQ IZ0JNY»、«TEST IZ0JNY»）或重复出现的呼号，会作为 **SKM** spot（浅蓝色菱形，«SKM nn wpm»）以真实频率进入 band map：dial +（音调 − pitch），CW-R 时反向。想看到更多，宜用宽滤波器（2,4–3 kHz）：CW 专用滤波器默认为 600 Hz，可用 Ctrl+Shift+F 或在设置中加宽（第 10 章）；发射时解码器不监听，每次 QSY 后重新开始。面板的状态行显示打开了多少通道、给出了多少 spot。对于 500 Hz 带宽内高出噪声约 5 dB 的干净信号（在其 31 Hz 通道内约 10 dB）可以很好地解码，即使是 38 WPM；在有 QRM、强 QSB 或不规则手键时可能丢失或弄错字符，因此只采用重复出现或跟在 CQ/TEST 之后的内容。
 
 **由 MASTER.SCP 和 call history 引导的解码。** 该复选框默认开启（Impostazioni › Radio, keyer e audio，适用于 CW 和 RTTY），解码器和 skimmer 得到的呼号会与预期会听到的呼号比较：MASTER.SCP/Master.dta、call history、日志中已有的呼号以及 band map 中的呼号（后两者权重更高）。比较考虑了各模式的典型错误：CW 中点划互换、丢失或多出（E↔T、S↔H、H↔5），前后多出一个 E 或 T，一个字符被拆开或两个字符粘连（W → AT），无法识别的字符 «*»；RTTY 中丢失字母/数字切换（DLQABC → DL1ABC）以及代码的错误位；两种模式中都有因丢失空格而粘在一起的词（«DL1ABCTEST»）。同一呼号带不同错误的多个副本会累加。规则：读到的呼号如果已在某个列表中，**不会被改动**，除非有强得多的证据；形式正确但不在任何列表中的呼号（**新电台**）保持原样，带 **«?»**，只有当候选已在日志或 band map 中时才会改正；不是呼号的文本（«TDL1ABC»、«W*WP»）只有在候选明显最可能时才会改正。**收到的文本永不改写**：面板中保留解码出的文本；提示 «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» 在旁边显示读到的文本；**不确定**的呼号带 **«?»** 并以较淡的颜色显示，在 S&P 中只有在多次收到相同内容且未经改正时（新电台）才会自动填入栏中，若是不确定的改正则绝不自动填入；在 band map 中，不确定的 SKM spot 以斜体显示，带 «?» 和 «forse …»（也许是 …，最可能的替代），改正过的在注释中带 «letto …»（读到 …）。在 RTTY 中，在 CQ/TEST/DE/QRZ 之后被呼叫或重复出现的呼号（包括 Repeat Match 的 { } 词中）会高亮并像 CW 一样提示，但不会自动填入栏中。在禁止使用数据库的竞赛中（例如 WRTC）只使用日志中的呼号。测试台上的测量（`YaBench calls`，使用 MASTER.SCP 中真实呼号的合成音频，每五个中有一个作为新电台从列表中删除）：CW 中正确呼号从 52 % 提高到 55 %（使用 band map 时 58 %），RTTY 使用 DeepRTTY 从 66 % 提高到 68 %（使用 band map 时 73 %；−12 dB 时从 24 % 到 34 %，使用 band map 时 48 %），没有正确的呼号被改成错误的，也没有新电台被改坏；详情见 tools/bench/README.md。
 
@@ -568,7 +568,7 @@ F1–F12 键（或输入行右侧的按钮）发送当前模式的宏：CW、RTT
 | fsk-rts | 在 RTS 线上进行 FSK |
 | fsk-uart | 从串口以 45.45 波特进行 FSK |
 
-**Tono mark**（mark 音调，默认 2125 Hz；老式电台可用 1275）和 **Shift**（频移，默认 170 Hz）同时用于 AFSK 发射和接收。
+**Tono mark**（mark 音调，默认 2125 Hz；老式电台可用 1275）和 **Shift**（频移，默认 170 Hz）同时用于 AFSK 发射和接收。也可以在 RTTY 栏中更改（见下文“接收”）。Hamlib 不提供电台的 mark 音调：使用 FSK 时，请在这里填写与电台菜单相同的值。
 
 **DTR/RTS 上的 FSK 和共用端口。** FSK 端口是在 **Porta FSK**（FSK 端口）中选择的端口；如果为空，则使用线控 PTT 的端口，否则使用 DTR/RTS CW 的端口（例如 COM2 上的接口），再否则使用 CAT 端口。这样 FSK、CW 和 PTT 可以使用同一端口。如果选择了 FSK 但线或端口不可用，程序**不会发射**并给出提示：电台处于 RTTY 模式时，AFSK 音频只会发出 mark。
 
@@ -589,7 +589,7 @@ F1–F12 键（或输入行右侧的按钮）发送当前模式的宏：CW、RTT
 
 ### 接收
 
-在 RTTY 中，**Testo ricevuto** 面板显示 OK2ZAW 的 IonoTTY 引擎的文本，上方是频谱和与 MMTTY、IonoTTY 类似的**垂直瀑布图**。面板标题中：
+在 RTTY 中，**Testo ricevuto**（接收文本）面板左侧显示 OK2ZAW 的 IonoTTY 引擎的文本，右侧是**一栏**，包含频谱和**垂直瀑布图**、**调谐十字图**、RTTY 设置以及**电台调谐**控件（位于十字图下方，面板较矮时位于旁边）。状态行在面板标题中。
 
 | 控件 | 作用 |
 |---|---|
@@ -598,8 +598,15 @@ F1–F12 键（或输入行右侧的按钮）发送当前模式的宏：CW、RTT
 | AFC | 解码器在 ±60 Hz 内跟踪音调对中心（关闭时 ±20 Hz）。默认开启 |
 | ATC | 平衡两个音调的电平：选择性衰落（一个音调消失）时不丢字符。默认开启 |
 | { } | 开关 Repeat Match。默认开启 |
+| mark / shift | 音调（Hz）：输入数值后按 Enter 确认，或用上/下方向键和鼠标滚轮调整（±5 Hz）。解码器、瀑布图、十字图和电台滤波器都会随之改变 |
+| 滤波器（例如 250 Hz） | 从电台读取的宽度；单击 = 窄 / 宽 |
+| Altre…（其他…） | 打开 Impostazioni › Radio, keyer e audio（设置 › 电台、电键器和音频） |
 
-AFC、ATC 和 { } 立即生效并被保存。
+AFC、ATC、{ }、mark 和 shift 立即生效并被保存。
+
+**调谐十字图。** 与 MMTTY 的 XY scope 相同：mark 画出水平椭圆（M），space 画出垂直椭圆（S）。调谐正确时，两个椭圆端正并交叉成十字；如果椭圆倾斜并变短，说明信号没有调准；如果其中一个消失，说明频移不同或缺少该音调。十字图使用设定的音调，而不是 AFC 跟踪到的音调，因此可以看出还差多少。
+
+**电台调谐。** 供远程使用电台、手边没有调谐旋钮的人使用：**−** 和 **+** 使电台频率移动 1 kHz、100 Hz 或 10 Hz（按住则连续移动），在面板上滚动鼠标滚轮每次移动 10 Hz（按住 Shift 为 100 Hz）；RIT 一行只移动接收频率，每次 10 Hz，点击 «RIT» 可将其归零。**Centra**（居中）会移动电台频率，直到已锁定的 RTTY 信号落在设定的音调上。在所有模式下，滚轮在上方的频率显示上也有效：改变的是鼠标所指的那一位数字。发射期间电台频率不会移动。如果面板太小，按钮不会显示，只能在频率显示上使用滚轮。
 
 ### 三个解码器
 
@@ -736,11 +743,13 @@ QTC 模式开启（Ctrl+Z）且面板处于 «Ricezione»（接收）时，接�
 | Invio / Ricezione（发送 / 接收） | 你是发送还是接收 QTC |
 | 信息行 | 与该电台已交换的 QTC 数和剩余数（规则上限，WAE 中为 10） |
 | 10 行 | hhmm、呼号、号码 |
-| Prepara dal log（从日志准备） | 用尚未作为 QTC 发送的 QSO（不含与该电台本身的 QSO）填充各行，直到剩余上限；填写组号并切换到 Invio |
-| Trasmetti righe（发送各行） | 发送 `QTC serie serie` 和各行 |
+| Prepara dal log（从日志准备） | 用尚未作为 QTC 发送的 QSO（不含与该电台本身的 QSO）填充各行，直到剩余上限；填写组号并切换到 Invio。如果 «Stazione»（电台）为空，则选择日志中规则允许向其发送 QTC 的最后一个电台；如果无法发送，会说明原因。各行为空时切换到 Invio，效果相同 |
+| Trasmetti righe（发送各行） | 发送 `QTC serie serie` 和各行；如果各行为空，则先准备各行，再次点击时才发送 |
 | Registra serie（记录本组） | 记录 QTC 并清空各行 |
 
 记录前会检查：对方电台呼号、«号码/行数» 格式的组与实际填写的行数一致、hhmm 时间有效（3 位数字前面补 0 变为 4 位）、号码存在、每个电台的上限。QTC 计入得分和 Cabrillo。
+
+**日志中的 QTC。** 每条 QTC 在日志中单独占一行，按时间顺序排列，并以不同颜色显示：Modo（模式）列显示 «QTC»，Nominativo（呼号）列显示与你交换该 QTC 的电台，交换信息各列显示组号、时间、呼号和号码，行末显示 «QTC ricevuto»（收到的 QTC）或 «QTC mandato»（发出的 QTC）。双击或点击右键可修改，按 Del 可删除；Ctrl+Shift+Z 可撤销。
 
 **QTC 窗口（Alt+Q）。** 为呼号栏中的呼号（若为空则为最后一个 QSO）打开一个单独的窗口。欧洲电台打开时处于 **Ricezione**（接收）状态：组中已有可能的行数（例如 «/10»，如果你已收到 7 个则为 «/3»），光标停在组编号上，该编号由发送方给出；超出每个电台 10 个 QTC 上限的行被禁用。在 CW 和 SSB 中输入对方口述的各行（在编号上按 Enter = 下一行）；在 RTTY 中单击收到文本中的行，或把它们粘贴到 «Riga»（行）栏中。**Ctrl+Enter** 记录该组。在欧洲以外（或选择 «Invio»（发送）时），窗口从尚未传出的 QSO **队列**中准备下一组：最多 10 个，绝不包括与该电台本身的 QSO，在与该电台剩余的 QTC 数量之内，组编号接在最后发出的编号之后；**Trasmetti serie**（发送该组）将其发出（`QTC 3/10 3/10 1234 DL1ABC 567 …`），**Segna come passati**（标记为已传出）将其记录并准备下一组。
 
@@ -770,6 +779,10 @@ QTC 模式开启（Ctrl+Z）且面板处于 «Ricezione»（接收）时，接�
 如果电台没有响应，程序会自动重试。读取的频率显示在电台条中；电台的模式会改变程序的模式（在仅 FT8/FT4 的竞赛中，或 WSJT-X 启用时，DATA/USB 视为 FT8/FT4）。程序会记住每个波段和模式最后使用的频率。
 
 **RIT。** Ctrl+PgUp / Ctrl+PgDn：RIT ±100 Hz（最多 ±9900 Hz），显示在电台状态中。
+
+**每种模式的专用滤波器。** 无论从程序还是从电台切换模式，YA-CONTEST 都会把该模式的滤波器宽度发送给电台：默认 CW 为 600 Hz，RTTY 为 250 Hz，SSB 为 2400 Hz。按 **Ctrl+Shift+F**（或单击底部栏中的 «Filtro … Hz»（滤波器 … Hz））可在窄和宽之间切换；如果在电台上更改了滤波器，您的选择会一直保留到下次切换模式。每部电台可用的宽度不同：如果电台选用的宽度比所要求的窄，程序会尝试下一档更宽的。发射时不会改动滤波器；AM 和 FM 保持电台自己的滤波器。只要电台支持，通过 Hamlib（线缆和网络）、rigctld 和 IP-TRX-CTRL 均可使用。
+
+**RTTY 滤波器和音调。** 使用 FSK（电台处于 RTTY 模式）时，电台会按自己的 mark 设定滤波器中心。使用 AFSK 时，电台处于 LSB 数据模式，其滤波器中心在 1500 Hz：mark 为 2125 时，250 Hz 的滤波器会把音调切掉，因此程序会要求能容纳两个音调的宽度（1700 Hz）。要在 AFSK 中真正使用 250 Hz，请将 mark 设为 **1415**、频移设为 170：这样音调正好落在滤波器中央。
 
 ### 带 LAN 音频的网络电台
 
@@ -1270,7 +1283,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 - WRTC 和多人双机有发射机列；
 - CQ WW RTTY：美国和加拿大以外的电台填 «DX»；IOTA：CATEGORY-DXPEDITION。
 
-**导入。** **File › Importa › Log Cabrillo o ADIF…**（文件 › 导入 › Cabrillo 或 ADIF 日志…）将 QSO 添加到当前竞赛，跳过已存在的（相同呼号、波段、模式和时间）。**File › Importa › Definizione di contest N1MM (.udc)…**（文件 › 导入 › N1MM 竞赛定义 (.udc)…）添加一个竞赛（保存在配置文件夹的 `contest` 中）：请核对分数和乘数，UDC 并不能描述全部规则。
+**导入。** **File › Importa › Log Cabrillo o ADIF…**（文件 › 导入 › Cabrillo 或 ADIF 日志…）将 QSO 添加到当前竞赛，跳过已存在的（相同呼号、波段、模式和时间）。在 WAE 竞赛中，还会从 Cabrillo（包括 N1MM 的 Cabrillo）导入收到和发出的 **QTC**，已有的不会重复。**File › Importa › Definizione di contest N1MM (.udc)…**（文件 › 导入 › N1MM 竞赛定义 (.udc)…）添加一个竞赛（保存在配置文件夹的 `contest` 中）：请核对分数和乘数，UDC 并不能描述全部规则。
 
 向主办方提交日志通过其网站或电子邮件进行，使用导出的 Cabrillo（或 EDI）文件。
 
@@ -1339,6 +1352,16 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 | Tono mark (Hz)（mark 音调） | 2125 | 300–3000 |
 | Shift (Hz)（频移） | 170 | 50–1000 |
 
+**Filtri della radio**（电台滤波器）
+
+| 选项 | 默认 | 作用 |
+|---|---|---|
+| Filtro per ogni modo（每种模式的滤波器） | 开 | 每次切换模式时，电台改用该模式的滤波器 |
+| CW, stretto / largo (Hz)（CW，窄 / 宽） | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz)（RTTY，窄 / 宽） | 250 / 500 | 200–3000，以音调为中心 |
+| SSB, stretto / largo (Hz)（SSB，窄 / 宽） | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW**（CW 接收）
 
 | 选项 | 默认 | 作用 |
@@ -1346,7 +1369,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 | Decodificatore CW（CW 解码器） | 开 | 从音频输入解码 CW 文本 |
 | DeepCW | 可用时开 | 缺少模型或 ONNX Runtime 时为灰色（Windows 7 安装包） |
 | Numeri abbreviati（缩写数字） | 开 | 收到的流水号中 N = 9、T = 0、A = 1 |
-| Filtro CW della radio (Hz)（电台 CW 滤波器） | 500 | 电台滤波器宽度：解码器在此范围内搜索，瀑布图显示此范围 |
+| Filtro CW della radio (Hz)（电台 CW 滤波器） | 500 | 电台不提供滤波器宽度时使用的宽度：解码器在此范围内搜索，瀑布图显示此范围 |
 | Pitch CW (Hz)（CW 音调） | 600 | 电台上设置的 CW 接收音调 |
 | Nominativo dal decodificatore（来自解码器的呼号） | 开 | S&P 时识别出的呼号自动填入空的呼号栏；RUN 时仅作提示 |
 | Decodifica guidata da MASTER.SCP e call history（由 MASTER.SCP 和 call history 引导的解码） | 开 | 解码器和 skimmer（CW 和 RTTY）的呼号与 MASTER.SCP、call history、日志和 band map 比较；不确定的带 «?»，收到的文本永不改写 |
@@ -1389,7 +1412,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 |---|---|
 | File（文件） | 新建竞赛、打开日志、打开日志文件夹；**Esporta**（导出：Cabrillo、ADIF、EDI、CSV、QSL 标签、汇总）；**Importa**（导入：Cabrillo 或 ADIF 日志、N1MM 定义、N1MM 宏）；将整个日志发送到 Club Log；将整个日志发送到 QLog；准备 EDI 日志以便提交；规则检查；退出（Alt+E） |
 | Modifica（编辑） | 撤销对日志的最后一次修改（Ctrl+Maiusc+Z）；修改所选或最后一个 QSO（Ctrl+Maiusc+S）；删除所选 QSO（Canc）；不计入／重新计入所选 QSO（X-QSO）；当前 QSO 的备注（Alt+N） |
-| Visualizza（视图） | 按波段和模式的乘数（Ctrl+M）；活动时间和休息（Ctrl+O）；速率走势（Ctrl+R）；得分（Alt+S）；显示/隐藏 band map（Ctrl+A）；全景显示（SDRplay / IC-7610）；VHF 竞赛中的地图 是／否；日志行数（全部、最近 5、10、15、20 行）；面板布局；字体和大小；**Tema**（NBMODES 的六个主题以及 Arancione、Verde 和 Rosso） |
+| Visualizza（视图） | 按波段和模式的乘数（Ctrl+M）；活动时间和休息（Ctrl+O）；速率走势（Ctrl+R）；得分（Alt+S）；显示/隐藏 band map（Ctrl+A）；全景显示（SDRplay / IC-7610）；电台滤波器 窄／宽（Ctrl+Shift+F）；VHF 竞赛中的地图 是／否；日志行数（全部、最近 5、10、15、20 行）；面板布局；字体和大小；**Tema**（NBMODES 的六个主题以及 Arancione、Verde 和 Rosso） |
 | Impostazioni（设置） | 电台；本竞赛的数据和类别；电台、电键器和音频；网络；宏和语音消息（带 `voce` 文件夹按钮）；**Banche dati**（数据库：下载 cty.dat 和 MASTER.SCP、打开 `dati` 文件夹、IOTA 列表：下载页面和文件夹、重新载入数据库） |
 | Aiuto（帮助） | 用户手册（Maiusc+F1；全文搜索 Ctrl+F，下一处 F3）、PDF 手册、快捷键（Alt+H）；规则变更、立即检查规则；程序更新（立即检查、立即安装、自动检查、关闭时安装、测试版）；诊断文件；关于与致谢 |
 
@@ -1414,6 +1437,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 | Ctrl+A | 显示或隐藏频段图 / 集群 |
 | Ctrl+O | 活动时间和休息（第 5 章） |
 | Ctrl+B / Ctrl+Shift+B | 将旋转器转向该电台 / 停止旋转器 |
+| Ctrl+Shift+F | 在 CW、RTTY 和 SSB 中切换电台滤波器的窄 / 宽（第 10 章） |
 | Ctrl+Shift+N | 开启 / 关闭 SSB 降噪（RNNoise）；只能从连接电脑的耳机中听到（第 9 章） |
 | Alt+F3 | 将呼号栏中的呼号（或最后一个 QSO）报告到集群 |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot：在当前频率报告自己的呼号（请确认规则允许） |
@@ -1458,7 +1482,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 
 | 鼠标 | 位置 | 作用 |
 |---|---|---|
-| 单击 / 右键 | 模式按钮 | 下一个模式 / 所有模式 |
+| 单击 / 右键 | 模式按钮 | 下一个模式（HF 上还包括 RTTY） / 所有模式 |
 | 右键 | F 按钮 | 打开该键的宏 |
 | 单击 | 电台条中的波段 | QSY 到该波段 |
 | 单击 / Ctrl+单击 | 功放状态 | OPER/STBY / 复位报警 |

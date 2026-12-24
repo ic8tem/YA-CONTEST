@@ -142,7 +142,7 @@ Dall'alto in basso:
 ### Striscia della radio
 
 - **Frequenza** in kHz, letta dalla radio.
-- **Pulsante del modo**. Clic: modo successivo tra quelli del contest. Tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un modo che il regolamento non prevede è segnato «non previsto dal regolamento: QSO a 0 punti».
+- **Pulsante del modo**. Clic: modo successivo tra quelli del contest; in HF si passa anche da RTTY quando il contest non lo prevede (un avviso ricorda che i QSO valgono 0 punti). Tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un modo che il regolamento non prevede è segnato «non previsto dal regolamento: QSO a 0 punti».
 - **RUN / S&P**. Clic: passa da uno all'altro (anche Alt+U). In RUN il pulsante è giallo.
 - **TUNE**: portante per accordare (capitolo 10). Durante l'accordatura il pulsante cambia colore e conta i secondi.
 - **Stato della radio**: nome della radio e stato del collegamento, split, RIT, keyer e velocità CW, azimut del rotore, eventuali errori dell'RTTY.
@@ -531,7 +531,7 @@ Serve un keyer CW configurato; in un altro modo il programma dice «Tastiera CW:
 
 Con **Decodificatore CW** acceso (di serie) in modo CW il riquadro **Testo ricevuto** mostra il testo decodificato dall'ingresso audio della radio, con sopra la **cascata orizzontale**. Il decodificatore viene da CWKey di IZ0JNY.
 
-- Il decodificatore aggancia il segnale dentro il **Filtro CW della radio** (di serie 500 Hz) attorno al **Pitch CW** (di serie 600 Hz) e lo segue.
+- Il decodificatore aggancia il segnale dentro il filtro CW letto dalla radio (se la radio non lo comunica, quello scritto in **Filtro CW della radio**, di serie 500 Hz) attorno al **Pitch CW** (di serie 600 Hz) e lo segue.
 - **DeepCW** (rete neurale di e04, porting di IZ0JNY) copia molto meglio i segnali deboli e con QSB, con circa 2 secondi di ritardo sul testo; velocità e aggancio restano del decodificatore classico. Non c'è nel pacchetto per Windows 7.
 - La riga di stato del riquadro dice velocità (con «~» finché non è agganciata), frequenza decodificata, pitch, SNR e se DeepCW è attivo.
 
@@ -551,7 +551,7 @@ Il testo decodificato non mostra gli orari; con gli orari UTC va nel file `log/d
 
 **Nominativi dal decodificatore.** Il programma legge il testo decodificato e ne ricava il nominativo anche quando arriva «impastato», come succede con i segnali veri: in «CQCQW3RJ W3R J W3RJ» stacca CQ incollato davanti, riattacca i pezzi spezzati («W3R J» → W3RJ) e tiene la forma ripetuta più volte. Un nominativo vale se è arrivato due volte o dopo CQ, TEST, DE o QRZ; il MASTER.SCP, la call history e il log lo confermano (uno che i database non conoscono deve essere sia ripetuto sia dopo CQ). Quando lo riconosce, il nominativo diventa **verde** nel testo ricevuto (il clic su «CQCQW3RJ» mette W3RJ nel campo), sotto il campo e in cima al check partial compare **«Dal decodificatore: W3RJ (CQ)»** (clic = nel campo) e nella band map nasce uno spot **SKM** alla sua frequenza. In **S&P**, se il campo nominativo è vuoto, il nominativo ci va da solo (casella **Nominativo dal decodificatore**, di serie accesa; mai per un doppio); in **RUN** il campo non si tocca: basta un clic. Dopo un QSY di più di 150 Hz si ricomincia da capo.
 
-**Skimmer audio (banda passante del ricevitore).** Con la casella di serie accesa, lo stesso audio della radio va anche a uno skimmer che decodifica **insieme tutti i CW dentro il filtro** (da 200 a 3200 Hz di nota, fino a 8 segnali, i più forti per primi, separati anche di soli 70 Hz), non solo quello sul pitch. I nominativi che chiamano **CQ o TEST** (es. «CQ IZ0JNY», «TEST IZ0JNY») o che si ripetono vanno nella band map come spot **SKM** (rombo azzurro, «SKM nn wpm»), alla frequenza vera: dial + (nota − pitch), rovesciato in CW-R. Per vederne di più conviene il filtro largo (2,4–3 kHz); mentre si trasmette lo skimmer non ascolta e a ogni QSY riparte. La riga di stato del riquadro dice quanti canali sono aperti e quanti spot ha dato. Regge bene i segnali puliti da circa 5 dB sopra il rumore in 500 Hz (circa 10 dB nel suo canale di 31 Hz), anche a 38 WPM; con QRM, QSB forte o manipolazione a mano irregolare può perdere o sbagliare caratteri, per questo vale solo ciò che si ripete o segue CQ/TEST.
+**Skimmer audio (banda passante del ricevitore).** Con la casella di serie accesa, lo stesso audio della radio va anche a uno skimmer che decodifica **insieme tutti i CW dentro il filtro** (da 200 a 3200 Hz di nota, fino a 8 segnali, i più forti per primi, separati anche di soli 70 Hz), non solo quello sul pitch. I nominativi che chiamano **CQ o TEST** (es. «CQ IZ0JNY», «TEST IZ0JNY») o che si ripetono vanno nella band map come spot **SKM** (rombo azzurro, «SKM nn wpm»), alla frequenza vera: dial + (nota − pitch), rovesciato in CW-R. Per vederne di più conviene il filtro largo (2,4–3 kHz): il filtro dedicato di serie in CW è 600 Hz, si allarga con Ctrl+Maiusc+F o nelle impostazioni (capitolo 10); mentre si trasmette lo skimmer non ascolta e a ogni QSY riparte. La riga di stato del riquadro dice quanti canali sono aperti e quanti spot ha dato. Regge bene i segnali puliti da circa 5 dB sopra il rumore in 500 Hz (circa 10 dB nel suo canale di 31 Hz), anche a 38 WPM; con QRM, QSB forte o manipolazione a mano irregolare può perdere o sbagliare caratteri, per questo vale solo ciò che si ripete o segue CQ/TEST.
 
 **Decodifica guidata da MASTER.SCP e call history.** Con la casella di serie accesa (Impostazioni › Radio, keyer e audio, vale per CW e RTTY) i nominativi del decodificatore e degli skimmer si confrontano con quelli che ci si aspetta di sentire: MASTER.SCP/Master.dta, call history, nominativi già nel log e quelli in band map (questi ultimi due contano di più). Il confronto tiene conto degli errori tipici del modo: in CW punti e linee scambiati, persi o in più (E↔T, S↔H, H↔5), una E o una T spuria davanti o dietro, un carattere spezzato o due fusi (W → AT), un carattere non riconosciuto «*»; in RTTY il cambio lettere/cifre perso (DLQABC → DL1ABC) e i bit sbagliati del codice; in tutti e due le parole incollate dallo spazio perso («DL1ABCTEST»). Più copie dello stesso nominativo con errori diversi si sommano. Le regole: un nominativo letto che è già in un elenco **non si cambia** salvo prove molto più forti; uno che ha la forma giusta ma non è in nessun elenco (una **stazione nuova**) resta com'è, con il **«?»**, e si corregge solo se il candidato è già nel log o in band map; un testo che non è un nominativo («TDL1ABC», «W*WP») si corregge solo se il candidato è chiaramente il più probabile. Il **testo ricevuto non si riscrive mai**: nel riquadro resta quello decodificato; la proposta «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» mostra il testo letto accanto; un nominativo **incerto** compare con il **«?»** e più tenue, e in S&P va da solo nel campo solo se è arrivato uguale più volte senza correzioni (stazione nuova), mai se è una correzione incerta; nella band map uno spot SKM incerto è in corsivo con «?» e «forse …» (l'alternativa più probabile), uno corretto riporta «letto …» nel commento. In RTTY i nominativi chiamati dopo CQ/TEST/DE/QRZ o ripetuti (anche dentro le parole { } del Repeat Match) vengono evidenziati e proposti come in CW, ma il campo non si riempie da solo. Nei contest che vietano le banche dati (es. WRTC) si usano solo i nominativi del log. Misure sul banco (`YaBench calls`, audio sintetico con nominativi veri del MASTER.SCP, uno su cinque tolto dalla lista come stazione nuova): nominativi giusti in CW dal 52 al 55 % (58 % con la band map), in RTTY con DeepRTTY dal 66 al 68 % (73 % con la band map; a −12 dB dal 24 al 34 %, 48 % con la band map), nessun nominativo giusto cambiato in uno sbagliato e nessuna stazione nuova rovinata; dettagli in tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Il testo decodificato non mostra gli orari; con gli orari UTC va nel file `log/d
 | fsk-rts | FSK sulla linea RTS |
 | fsk-uart | FSK da una porta seriale a 45,45 baud |
 
-**Tono mark** (di serie 2125 Hz; per radio vecchie si può usare 1275) e **Shift** (di serie 170 Hz) valgono per la trasmissione AFSK e per la ricezione.
+**Tono mark** (di serie 2125 Hz; per radio vecchie si può usare 1275) e **Shift** (di serie 170 Hz) valgono per la trasmissione AFSK e per la ricezione. Si cambiano anche dalla colonna RTTY (qui sotto, «Ricezione»). Hamlib non dà il tono mark della radio: in FSK scrivi qui lo stesso valore del menu della radio.
 
 **FSK su DTR/RTS e porta condivisa.** La porta FSK è quella scelta in **Porta FSK**; se è vuota, quella del PTT su linea, altrimenti quella del CW su DTR/RTS (es. un'interfaccia su COM2), altrimenti quella del CAT. Così FSK, CW e PTT possono stare sulla stessa porta. Se l'FSK è scelto ma la linea o la porta non sono disponibili il programma **non trasmette** e lo dice: con la radio in RTTY l'audio AFSK darebbe solo il mark.
 
@@ -589,7 +589,7 @@ Sotto il testo ricevuto, solo in RTTY, c'è un riquadro di 2–3 righe (una sola
 
 ### Ricezione
 
-In RTTY il riquadro **Testo ricevuto** mostra il testo del motore IonoTTY di OK2ZAW, con sopra lo spettro e la **cascata verticale** come MMTTY e IonoTTY. Nel titolo del riquadro:
+In RTTY il riquadro **Testo ricevuto** mostra a sinistra il testo del motore IonoTTY di OK2ZAW e a destra una **colonna** con lo spettro e la **cascata verticale**, la **croce di sintonia**, le impostazioni RTTY e i comandi di **sintonia della radio** (sotto la croce, o accanto se il riquadro è basso). La riga di stato è nel titolo.
 
 | Comando | Cosa fa |
 |---|---|
@@ -598,8 +598,15 @@ In RTTY il riquadro **Testo ricevuto** mostra il testo del motore IonoTTY di OK2
 | AFC | il decoder segue il centro della coppia entro ±60 Hz (spento: ±20 Hz). Di serie acceso |
 | ATC | livella i due toni: il fading selettivo (un tono che sparisce) non fa perdere i caratteri. Di serie acceso |
 | { } | Repeat Match acceso o spento. Di serie acceso |
+| mark / shift | toni in Hz: si scrivono e si confermano con Invio, oppure frecce su/giù e rotella (±5 Hz). Decoder, cascata, croce e filtro della radio li seguono |
+| filtro (es. 250 Hz) | larghezza letta dalla radio; clic = stretto / largo |
+| Altre… | apre Impostazioni › Radio, keyer e audio |
 
-AFC, ATC e { } valgono subito e restano salvati.
+AFC, ATC, { }, mark e shift valgono subito e restano salvati.
+
+**Croce di sintonia.** Come l'XY scope di MMTTY: il mark disegna un'ellisse orizzontale (M), lo space una verticale (S). A sintonia giusta le due ellissi sono dritte e in croce; se si inclinano e si accorciano il segnale è fuori sintonia; se una sparisce lo shift è diverso o quel tono manca. La croce usa i toni impostati, non quelli inseguiti dall'AFC, così si vede quanto manca.
+
+**Sintonia della radio.** Per chi usa la radio a distanza e non ha la manopola davanti: **−** e **+** spostano la radio di 1 kHz, 100 Hz o 10 Hz (tenendo premuto continuano), la rotella sul riquadro di 10 Hz (con Maiusc 100 Hz); la riga RIT sposta solo la ricezione di 10 Hz e un clic su «RIT» lo azzera. **Centra** sposta la radio finché il segnale RTTY agganciato cade sui toni impostati. In tutti i modi la rotella funziona anche sulla frequenza in alto: si muove la cifra sotto il mouse. Durante la trasmissione la radio non si sposta. Se il riquadro è troppo piccolo i pulsanti non compaiono e resta la rotella sulla frequenza.
 
 ### I tre decoder
 
@@ -736,11 +743,13 @@ Nei contest WAE il riquadro **QTC (WAE)** serve a mandare e ricevere i QTC. **Ct
 | Invio / Ricezione | se i QTC li mandi o li ricevi |
 | riga di informazioni | QTC scambiati con quella stazione e quanti ne restano (massimo del regolamento, 10 nel WAE) |
 | 10 righe | hhmm, nominativo, numero |
-| Prepara dal log | riempie le righe con i QSO non ancora mandati come QTC (non con la stazione stessa), fino al massimo che resta; compila la serie e passa su Invio |
-| Trasmetti righe | trasmette `QTC serie serie` e le righe |
+| Prepara dal log | riempie le righe con i QSO non ancora mandati come QTC (non con la stazione stessa), fino al massimo che resta; compila la serie e passa su Invio. Se «Stazione» è vuota sceglie l'ultima del log a cui il regolamento permette di mandare QTC; se non si può dice perché. Lo stesso succede passando a Invio con le righe vuote |
+| Trasmetti righe | trasmette `QTC serie serie` e le righe; con le righe vuote prima le prepara, e trasmette al clic successivo |
 | Registra serie | registra i QTC e svuota le righe |
 
 Prima di registrare si controlla: nominativo della stazione, serie «numero/righe» con le righe davvero compilate, orari hhmm validi (3 cifre diventano 4 con lo zero davanti), numero presente, limite per stazione. I QTC entrano nel punteggio e nel Cabrillo.
+
+**QTC nel log.** Ogni QTC ha una riga sua nel log, in ordine di tempo e di un altro colore: nella colonna Modo c'è «QTC», in Nominativo la stazione con cui l'hai scambiato, nelle colonne dello scambio la serie, l'ora, il nominativo e il numero, in fondo «QTC ricevuto» o «QTC mandato». Doppio clic o tasto destro per correggerlo, Canc per cancellarlo; Ctrl+Maiusc+Z annulla.
 
 **Finestra QTC (Alt+Q).** Apre una finestra a parte per il nominativo nel campo o, se è vuoto, per l'ultimo QSO. Da europeo si apre in **Ricezione**: la serie ha già il numero di righe possibili (es. «/10», o «/3» se ne hai già ricevuti 7) e il cursore sul numero della serie, che lo dà chi la manda; le righe oltre il limite dei 10 QTC per stazione sono spente. In CW e SSB scrivi le righe dettate (Invio sul numero = riga successiva); in RTTY clicca sulle righe del testo ricevuto o incollale nel campo «Riga». **Ctrl+Invio** registra la serie. Da fuori Europa (o quando scegli «Invio») la finestra prepara la prossima serie dalla **coda** dei QSO non ancora passati: al massimo 10, mai i QSO della stazione stessa, entro i QTC che restano con lei, con il numero di serie che segue l'ultimo mandato; **Trasmetti serie** la manda (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** la registra e prepara la successiva.
 
@@ -770,6 +779,10 @@ L'elenco delle radio viene dalla libreria Hamlib caricata (altrimenti da `data/h
 Se la radio non risponde il programma ritenta da solo. La frequenza letta va nella striscia; il modo della radio cambia il modo del programma (in un contest solo FT8/FT4, o con WSJT-X attivo, DATA/USB vale come FT8/FT4). Il programma ricorda l'ultima frequenza su ogni banda e modo.
 
 **RIT.** Ctrl+PagSu / Ctrl+PagGiù: RIT ±100 Hz (fino a ±9900 Hz), mostrato nello stato della radio.
+
+**Filtro dedicato per ogni modo.** Quando cambia il modo, dal programma o dalla radio, YA-CONTEST manda alla radio la larghezza del filtro di quel modo: di serie 600 Hz in CW, 250 Hz in RTTY, 2400 Hz in SSB. **Ctrl+Maiusc+F** (o un clic su «Filtro … Hz» nella barra in basso) passa dallo stretto al largo e viceversa; se cambi il filtro dalla radio, la tua scelta resta fino al cambio di modo. Ogni radio ha le sue larghezze: se ne sceglie una più stretta di quella chiesta, il programma prova quella successiva. In trasmissione il filtro non si tocca; in AM e FM resta quello della radio. Funziona con Hamlib (cavo e rete), rigctld e IP-TRX-CTRL, se la radio lo permette.
+
+**Filtro RTTY e toni.** In FSK (radio in modo RTTY) il filtro lo centra la radio sul proprio mark. In AFSK la radio è in LSB dati e il suo filtro è centrato a 1500 Hz: con mark 2125 un filtro da 250 Hz taglierebbe i toni, quindi il programma chiede la larghezza che li contiene (1700 Hz). Per avere davvero 250 Hz in AFSK usa mark **1415** con shift 170: i toni cadono al centro del filtro.
 
 ### Radio in rete con audio LAN
 
@@ -1270,7 +1283,7 @@ Particolarità del Cabrillo, secondo i regolamenti:
 - colonna del trasmettitore per WRTC e multi-two;
 - CQ WW RTTY: «DX» per le stazioni fuori da USA e Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Importare.** **File › Importa › Log Cabrillo o ADIF…** aggiunge i QSO al contest aperto, saltando quelli già presenti (stesso nominativo, banda, modo e orario). **File › Importa › Definizione di contest N1MM (.udc)…** aggiunge un contest (salvato in `contest` nel profilo): controlla punti e moltiplicatori, l'UDC non li descrive tutti.
+**Importare.** **File › Importa › Log Cabrillo o ADIF…** aggiunge i QSO al contest aperto, saltando quelli già presenti (stesso nominativo, banda, modo e orario). Nei contest WAE dal Cabrillo (anche quello di N1MM) entrano pure i **QTC**, ricevuti e mandati, senza ripetere quelli che ci sono già. **File › Importa › Definizione di contest N1MM (.udc)…** aggiunge un contest (salvato in `contest` nel profilo): controlla punti e moltiplicatori, l'UDC non li descrive tutti.
 
 L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file Cabrillo (o EDI) esportato.
 
@@ -1339,6 +1352,16 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Tono mark (Hz) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio**
+
+| Casella | Di serie | Cosa fa |
+|---|---|---|
+| Filtro per ogni modo | acceso | a ogni cambio di modo la radio prende il filtro di quel modo |
+| CW, stretto / largo (Hz) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) | 250 / 500 | 200–3000, attorno ai toni |
+| SSB, stretto / largo (Hz) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW**
 
 | Casella | Di serie | Cosa fa |
@@ -1346,7 +1369,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Decodificatore CW | acceso | testo CW dall'ingresso audio |
 | DeepCW | acceso dove c'è | grigia se il modello o ONNX Runtime non ci sono (pacchetto Windows 7) |
 | Numeri abbreviati | acceso | nel progressivo ricevuto N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) | 500 | larghezza del filtro della radio: il decodificatore cerca lì e la cascata la mostra |
+| Filtro CW della radio (Hz) | 500 | larghezza usata quando la radio non comunica la sua: il decodificatore cerca lì e la cascata la mostra |
 | Pitch CW (Hz) | 600 | tono del CW in ricezione impostato sulla radio |
 | Nominativo dal decodificatore | acceso | in S&P il nominativo riconosciuto va da solo nel campo vuoto; in RUN è solo proposto |
 | Decodifica guidata da MASTER.SCP e call history | acceso | nominativi del decodificatore e degli skimmer (CW e RTTY) confrontati con MASTER.SCP, call history, log e band map; incerti con «?», testo ricevuto mai riscritto |
@@ -1389,7 +1412,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Nota per il QSO in corso (Alt+N) |
-| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
+| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtro della radio stretto / largo (Ctrl+Maiusc+F); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
 | Aiuto | Manuale d'uso (Maiusc+F1; ricerca nel testo Ctrl+F, punto successivo F3), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |
 
@@ -1414,6 +1437,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Ctrl+A | fa apparire o scomparire la band map / cluster |
 | Ctrl+O | ore di attività e pause (capitolo 5) |
 | Ctrl+B / Ctrl+Maiusc+B | gira il rotore verso la stazione / ferma il rotore |
+| Ctrl+Maiusc+F | filtro della radio stretto / largo in CW, RTTY e SSB (capitolo 10) |
 | Ctrl+Maiusc+N | riduzione del rumore in SSB (RNNoise) accesa / spenta; si sente solo dalle cuffie collegate al PC (capitolo 9) |
 | Alt+F3 | spot al cluster del nominativo nel campo (o dell'ultimo QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: il proprio nominativo sulla frequenza attuale (controllare che il regolamento lo ammetta) |
@@ -1458,7 +1482,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 
 | Mouse | Dove | Cosa fa |
 |---|---|---|
-| clic / tasto destro | pulsante del modo | modo successivo / tutti i modi |
+| clic / tasto destro | pulsante del modo | modo successivo (in HF anche RTTY) / tutti i modi |
 | tasto destro | pulsante F | apre la macro di quel tasto |
 | clic | banda nella striscia | QSY su quella banda |
 | clic / Ctrl+clic | stato dell'ampli | OPER/STBY / reset degli allarmi |

@@ -142,7 +142,7 @@ Dari atas ke bawah:
 ### Strip radio
 
 - **Frekuensi** dalam kHz, dibaca dari radio.
-- **Tombol mode**. Klik: mode berikutnya di antara mode kontes. Klik kanan: semua mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Mode yang tidak diatur dalam peraturan ditandai «non previsto dal regolamento: QSO a 0 punti» (tidak diatur peraturan: QSO bernilai 0 poin).
+- **Tombol mode**. Klik: mode berikutnya di antara mode kontes; di HF, RTTY juga ikut disertakan meskipun kontes tidak mengaturnya (sebuah peringatan mengingatkan bahwa QSO bernilai 0 poin). Klik kanan: semua mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Mode yang tidak diatur dalam peraturan ditandai «non previsto dal regolamento: QSO a 0 punti» (tidak diatur peraturan: QSO bernilai 0 poin).
 - **RUN / S&P**. Klik: berpindah di antara keduanya (juga Alt+U). Saat RUN tombol berwarna kuning.
 - **TUNE**: carrier untuk menala (bab 10). Selama tuning tombol berubah warna dan menghitung detik.
 - **Status radio**: nama radio dan status koneksi, split, RIT, keyer dan kecepatan CW, azimut rotator, kesalahan RTTY bila ada.
@@ -531,7 +531,7 @@ Diperlukan keyer CW yang sudah dikonfigurasi; di mode lain program menampilkan �
 
 Dengan **Decodificatore CW** (Dekoder CW) aktif (bawaan), dalam mode CW panel **Testo ricevuto** menampilkan teks yang didekode dari input audio radio, dengan **waterfall horizontal** di atasnya. Dekoder berasal dari CWKey milik IZ0JNY.
 
-- Dekoder mengunci sinyal di dalam **Filtro CW della radio** (Filter CW radio, bawaan 500 Hz) di sekitar **Pitch CW** (bawaan 600 Hz) dan mengikutinya.
+- Dekoder mengunci sinyal di dalam filter CW yang dibaca dari radio (jika radio tidak melaporkannya, nilai yang ditulis di **Filtro CW della radio** (Filter CW radio), bawaan 500 Hz) di sekitar **Pitch CW** (bawaan 600 Hz) dan mengikutinya.
 - **DeepCW** (jaringan saraf dari e04, porting oleh IZ0JNY) jauh lebih baik menyalin sinyal lemah dan ber-QSB, dengan teks tertunda sekitar 2 detik; kecepatan dan penguncian tetap dari dekoder klasik. Tidak tersedia di paket untuk Windows 7.
 - Baris status panel menunjukkan kecepatan (dengan «~» selama belum terkunci), frekuensi yang didekode, pitch, SNR, dan apakah DeepCW aktif.
 
@@ -551,7 +551,7 @@ Teks hasil dekode tidak menampilkan waktu; dengan waktu UTC disimpan di file `lo
 
 **Callsign dari dekoder.** Program membaca teks hasil dekode dan mengambil callsign bahkan ketika datang «menempel», seperti yang terjadi pada sinyal sungguhan: pada «CQCQW3RJ W3R J W3RJ» ia memisahkan CQ yang menempel di depan, menyambung kembali potongan yang terpecah («W3R J» → W3RJ), dan memakai bentuk yang paling sering diulang. Sebuah callsign berlaku jika datang dua kali atau setelah CQ, TEST, DE, atau QRZ; MASTER.SCP, call history, dan log mengonfirmasinya (callsign yang tidak dikenal basis data harus diulang sekaligus datang setelah CQ). Bila dikenali, callsign menjadi **hijau** di teks yang diterima (klik pada «CQCQW3RJ» menaruh W3RJ di kolom), di bawah kolom dan di atas check partial muncul **«Dal decodificatore: W3RJ (CQ)»** (Dari dekoder) (klik = ke kolom) dan di band map muncul spot **SKM** pada frekuensinya. Dalam **S&P**, jika kolom callsign kosong, callsign masuk sendiri ke sana (kotak **Nominativo dal decodificatore** (Callsign dari dekoder), bawaannya menyala; tidak pernah untuk dupe); dalam **RUN** kolom tidak disentuh: cukup satu klik. Setelah QSY lebih dari 150 Hz, proses dimulai dari awal.
 
-**Skimmer audio (passband penerima).** Dengan kotak menyala (bawaan), audio yang sama dari radio juga dikirim ke skimmer yang mendekode **semua CW di dalam filter sekaligus** (nada 200 sampai 3200 Hz, hingga 8 sinyal, yang terkuat lebih dulu, bahkan yang hanya terpisah 70 Hz), tidak hanya yang ada di pitch. Callsign yang memanggil **CQ atau TEST** (mis. «CQ IZ0JNY», «TEST IZ0JNY») atau yang berulang masuk ke band map sebagai spot **SKM** (belah ketupat biru muda, «SKM nn wpm»), pada frekuensi sebenarnya: dial + (nada − pitch), terbalik di CW-R. Untuk melihat lebih banyak sebaiknya gunakan filter lebar (2,4–3 kHz); selama memancar skimmer tidak mendengarkan dan pada setiap QSY ia mulai ulang. Baris status panel menunjukkan berapa kanal yang terbuka dan berapa spot yang sudah dihasilkan. Ia menangani dengan baik sinyal bersih mulai sekitar 5 dB di atas derau dalam 500 Hz (sekitar 10 dB di kanalnya yang 31 Hz), bahkan pada 38 WPM; dengan QRM, QSB kuat, atau ketukan tangan yang tidak teratur ia bisa kehilangan atau salah membaca karakter, karena itu hanya yang berulang atau datang setelah CQ/TEST yang berlaku.
+**Skimmer audio (passband penerima).** Dengan kotak menyala (bawaan), audio yang sama dari radio juga dikirim ke skimmer yang mendekode **semua CW di dalam filter sekaligus** (nada 200 sampai 3200 Hz, hingga 8 sinyal, yang terkuat lebih dulu, bahkan yang hanya terpisah 70 Hz), tidak hanya yang ada di pitch. Callsign yang memanggil **CQ atau TEST** (mis. «CQ IZ0JNY», «TEST IZ0JNY») atau yang berulang masuk ke band map sebagai spot **SKM** (belah ketupat biru muda, «SKM nn wpm»), pada frekuensi sebenarnya: dial + (nada − pitch), terbalik di CW-R. Untuk melihat lebih banyak sebaiknya gunakan filter lebar (2,4–3 kHz): filter khusus CW bawaannya 600 Hz, dan bisa dilebarkan dengan Ctrl+Shift+F atau di pengaturan (bab 10); selama memancar skimmer tidak mendengarkan dan pada setiap QSY ia mulai ulang. Baris status panel menunjukkan berapa kanal yang terbuka dan berapa spot yang sudah dihasilkan. Ia menangani dengan baik sinyal bersih mulai sekitar 5 dB di atas derau dalam 500 Hz (sekitar 10 dB di kanalnya yang 31 Hz), bahkan pada 38 WPM; dengan QRM, QSB kuat, atau ketukan tangan yang tidak teratur ia bisa kehilangan atau salah membaca karakter, karena itu hanya yang berulang atau datang setelah CQ/TEST yang berlaku.
 
 **Dekode terpandu MASTER.SCP dan call history.** Dengan kotak menyala (bawaan; Impostazioni › Radio, keyer e audio (Pengaturan › Radio, keyer, dan audio), berlaku untuk CW dan RTTY) callsign dari dekoder dan skimmer dibandingkan dengan yang diharapkan akan terdengar: MASTER.SCP/Master.dta, call history, callsign yang sudah ada di log dan yang ada di band map (dua yang terakhir lebih berbobot). Perbandingan memperhitungkan kesalahan khas mode: di CW titik dan garis yang tertukar, hilang, atau berlebih (E↔T, S↔H, H↔5), E atau T palsu di depan atau di belakang, karakter yang terpecah atau dua yang menyatu (W → AT), karakter tak dikenali «*»; di RTTY pergantian huruf/angka yang hilang (DLQABC → DL1ABC) dan bit kode yang salah; di keduanya kata yang menempel karena spasi hilang («DL1ABCTEST»). Beberapa salinan callsign yang sama dengan kesalahan berbeda dijumlahkan. Aturannya: callsign terbaca yang sudah ada dalam daftar **tidak diubah** kecuali ada bukti yang jauh lebih kuat; callsign yang bentuknya benar tetapi tidak ada di daftar mana pun (**stasiun baru**) tetap apa adanya, dengan **«?»**, dan hanya dikoreksi jika kandidatnya sudah ada di log atau band map; teks yang bukan callsign («TDL1ABC», «W*WP») hanya dikoreksi jika kandidatnya jelas yang paling mungkin. **Teks yang diterima tidak pernah ditulis ulang**: di panel tetap teks hasil dekode; usulan «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Dari dekoder: DL1ABC (CQ · terbaca TDL1ABC)) menampilkan teks terbaca di sampingnya; callsign yang **tidak pasti** muncul dengan **«?»** dan lebih pudar, dan dalam S&P hanya masuk sendiri ke kolom jika datang sama beberapa kali tanpa koreksi (stasiun baru), tidak pernah jika itu koreksi yang tidak pasti; di band map spot SKM yang tidak pasti ditampilkan miring dengan «?» dan «forse …» (mungkin …, alternatif yang paling mungkin), spot yang dikoreksi mencantumkan «letto …» (terbaca …) di komentar. Di RTTY callsign yang dipanggil setelah CQ/TEST/DE/QRZ atau berulang (juga di dalam kata { } Repeat Match) disorot dan diusulkan seperti di CW, tetapi kolom tidak terisi sendiri. Pada kontes yang melarang basis data (mis. WRTC) hanya callsign dari log yang dipakai. Pengukuran di bangku uji (`YaBench calls`, audio sintetis dengan callsign asli dari MASTER.SCP, satu dari lima dikeluarkan dari daftar sebagai stasiun baru): callsign benar di CW dari 52 menjadi 55 % (58 % dengan band map), di RTTY dengan DeepRTTY dari 66 menjadi 68 % (73 % dengan band map; pada −12 dB dari 24 menjadi 34 %, 48 % dengan band map), tidak ada callsign benar yang diubah menjadi salah dan tidak ada stasiun baru yang rusak; detail di tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Teks hasil dekode tidak menampilkan waktu; dengan waktu UTC disimpan di file `lo
 | fsk-rts | FSK pada jalur RTS |
 | fsk-uart | FSK dari port serial pada 45,45 baud |
 
-**Tono mark** (Nada mark, bawaan 2125 Hz; radio lama bisa memakai 1275) dan **Shift** (bawaan 170 Hz) berlaku untuk pemancaran AFSK dan untuk penerimaan.
+**Tono mark** (Nada mark, bawaan 2125 Hz; radio lama bisa memakai 1275) dan **Shift** (bawaan 170 Hz) berlaku untuk pemancaran AFSK dan untuk penerimaan. Keduanya juga bisa diubah dari kolom RTTY (di bawah, «Penerimaan»). Hamlib tidak memberikan nada mark radio: di FSK, tulis di sini nilai yang sama dengan yang ada di menu radio.
 
 **FSK pada DTR/RTS dan port bersama.** Port FSK adalah yang dipilih di **Porta FSK** (Port FSK); jika kosong, port PTT jalur, jika tidak ada port CW pada DTR/RTS (mis. antarmuka di COM2), jika tidak ada juga port CAT. Dengan begitu FSK, CW, dan PTT bisa berada di port yang sama. Jika FSK dipilih tetapi jalur atau port tidak tersedia, program **tidak memancar** dan memberi tahu: dengan radio di RTTY, audio AFSK hanya akan menghasilkan mark.
 
@@ -589,7 +589,7 @@ Di bawah teks diterima, hanya di RTTY, ada kotak 2–3 baris untuk menulis teks 
 
 ### Penerimaan
 
-Di RTTY panel **Testo ricevuto** menampilkan teks dari mesin IonoTTY milik OK2ZAW, dengan spektrum dan **waterfall vertikal** di atasnya seperti MMTTY dan IonoTTY. Di judul panel:
+Di RTTY panel **Testo ricevuto** (Teks diterima) menampilkan di sebelah kiri teks dari mesin IonoTTY milik OK2ZAW dan di sebelah kanan sebuah **kolom** berisi spektrum dan **waterfall vertikal**, **silang penalaan**, pengaturan RTTY, serta kontrol **penalaan radio** (di bawah silang, atau di sampingnya jika panelnya pendek). Baris status ada di judul panel.
 
 | Kontrol | Fungsi |
 |---|---|
@@ -598,8 +598,15 @@ Di RTTY panel **Testo ricevuto** menampilkan teks dari mesin IonoTTY milik OK2ZA
 | AFC | dekoder mengikuti pusat pasangan nada dalam ±60 Hz (mati: ±20 Hz). Bawaan aktif |
 | ATC | menyamakan level kedua nada: fading selektif (satu nada hilang) tidak membuat karakter hilang. Bawaan aktif |
 | { } | Repeat Match aktif atau mati. Bawaan aktif |
+| mark / shift | nada dalam Hz: ketik nilainya lalu konfirmasi dengan Enter, atau gunakan panah atas/bawah dan roda mouse (±5 Hz). Dekoder, waterfall, silang penalaan, dan filter radio mengikutinya |
+| filter (mis. 250 Hz) | lebar yang dibaca dari radio; klik = sempit / lebar |
+| Altre… (Lainnya…) | membuka Impostazioni › Radio, keyer e audio (Pengaturan › Radio, keyer, dan audio) |
 
-AFC, ATC, dan { } langsung berlaku dan tersimpan.
+AFC, ATC, { }, mark, dan shift langsung berlaku dan tersimpan.
+
+**Silang penalaan.** Seperti XY scope di MMTTY: mark menggambar elips horizontal (M), space menggambar elips vertikal (S). Jika penalaan tepat, kedua elips tegak lurus dan membentuk silang; jika keduanya miring dan memendek, sinyal belum tertala; jika salah satunya hilang, shift-nya berbeda atau nada itu tidak ada. Silang ini memakai nada yang disetel, bukan nada yang diikuti AFC, sehingga terlihat seberapa jauh selisihnya.
+
+**Penalaan radio.** Untuk Anda yang memakai radio dari jarak jauh dan tidak memiliki kenop penalaan di depan Anda: **−** dan **+** menggeser radio sebesar 1 kHz, 100 Hz, atau 10 Hz (terus bergeser selama ditekan), roda mouse di atas panel menggesernya 10 Hz (dengan Shift 100 Hz); baris RIT hanya menggeser penerimaan sebesar 10 Hz dan klik pada «RIT» mengembalikannya ke nol. **Centra** (Pusatkan) menggeser radio sampai sinyal RTTY yang terkunci jatuh pada nada yang disetel. Di semua mode, roda mouse juga berfungsi di atas frekuensi di bagian atas: yang berubah adalah digit di bawah mouse. Selama memancar, radio tidak bergeser. Jika panelnya terlalu kecil, tombol-tombolnya tidak muncul dan yang tersisa hanya roda mouse di atas frekuensi.
 
 ### Tiga dekoder
 
@@ -736,11 +743,13 @@ Pada kontes WAE, panel **QTC (WAE)** dipakai untuk mengirim dan menerima QTC. **
 | Invio / Ricezione (Kirim / Terima) | apakah Anda mengirim atau menerima QTC |
 | baris informasi | QTC yang sudah dipertukarkan dengan stasiun itu dan sisanya (maksimum peraturan, 10 pada WAE) |
 | 10 baris | hhmm, callsign, nomor |
-| Prepara dal log (Siapkan dari log) | mengisi baris dengan QSO yang belum dikirim sebagai QTC (bukan dengan stasiun itu sendiri), sampai maksimum yang tersisa; mengisi seri dan pindah ke Invio |
-| Trasmetti righe (Pancarkan baris) | memancarkan `QTC serie serie` dan baris-barisnya |
+| Prepara dal log (Siapkan dari log) | mengisi baris dengan QSO yang belum dikirim sebagai QTC (bukan dengan stasiun itu sendiri), sampai maksimum yang tersisa; mengisi seri dan pindah ke Invio. Jika «Stazione» (Stasiun) kosong, dipilih stasiun terakhir di log yang menurut peraturan boleh dikirimi QTC; jika tidak bisa, alasannya ditampilkan. Hal yang sama terjadi saat pindah ke Invio dengan baris kosong |
+| Trasmetti righe (Pancarkan baris) | memancarkan `QTC serie serie` dan baris-barisnya; jika barisnya kosong, baris disiapkan dulu dan baru dipancarkan pada klik berikutnya |
 | Registra serie (Catat seri) | mencatat QTC dan mengosongkan baris |
 
 Sebelum dicatat diperiksa: callsign stasiun, seri «nomor/baris» sesuai dengan baris yang benar-benar terisi, waktu hhmm valid (3 digit menjadi 4 dengan nol di depan), nomor ada, batas per stasiun. QTC masuk ke skor dan ke Cabrillo.
+
+**QTC di log.** Setiap QTC memiliki barisnya sendiri di log, menurut urutan waktu dan dengan warna berbeda: di kolom Modo (Mode) tertulis «QTC», di Nominativo (Callsign) stasiun yang bertukar QTC itu dengan Anda, di kolom-kolom pertukaran seri, jam, callsign, dan nomor, dan di ujung baris «QTC ricevuto» (QTC diterima) atau «QTC mandato» (QTC dikirim). Klik ganda atau klik kanan untuk memperbaikinya, Del untuk menghapusnya; Ctrl+Shift+Z membatalkan perubahan.
 
 **Jendela QTC (Alt+Q).** Membuka jendela terpisah untuk callsign di kolom atau, jika kosong, untuk QSO terakhir. Sebagai stasiun Eropa jendela terbuka dalam **Ricezione** (Penerimaan): seri sudah berisi jumlah baris yang mungkin (mis. «/10», atau «/3» jika Anda sudah menerima 7) dan kursor di nomor seri, yang diberikan oleh pengirim; baris di atas batas 10 QTC per stasiun dimatikan. Di CW dan SSB tulis baris yang didiktekan (Enter pada nomor = baris berikutnya); di RTTY klik baris teks yang diterima atau tempelkan di kolom «Riga» (Baris). **Ctrl+Enter** mencatat seri. Dari luar Eropa (atau jika Anda memilih «Invio» (Kirim)) jendela menyiapkan seri berikutnya dari **antrean** QSO yang belum diteruskan: maksimal 10, tidak pernah QSO stasiun itu sendiri, dalam batas QTC yang tersisa dengannya, dengan nomor seri setelah yang terakhir dikirim; **Trasmetti serie** (Pancarkan seri) mengirimnya (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Tandai sudah diteruskan) mencatatnya dan menyiapkan yang berikutnya.
 
@@ -770,6 +779,10 @@ Daftar radio berasal dari pustaka Hamlib yang dimuat (jika tidak, dari `data/ham
 Jika radio tidak merespons, program mencoba lagi sendiri. Frekuensi yang terbaca masuk ke strip; mode radio mengubah mode program (pada kontes khusus FT8/FT4, atau dengan WSJT-X aktif, DATA/USB dianggap FT8/FT4). Program mengingat frekuensi terakhir di setiap band dan mode.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (hingga ±9900 Hz), ditampilkan di status radio.
+
+**Filter khusus untuk setiap mode.** Saat mode berganti, dari program atau dari radio, YA-CONTEST mengirim ke radio lebar filter untuk mode itu: bawaannya 600 Hz di CW, 250 Hz di RTTY, 2400 Hz di SSB. **Ctrl+Shift+F** (atau klik pada «Filtro … Hz» (Filter … Hz) di bilah bawah) berpindah dari sempit ke lebar dan sebaliknya; jika Anda mengubah filter dari radio, pilihan Anda bertahan sampai mode berganti. Setiap radio punya pilihan lebarnya sendiri: jika radio memilih yang lebih sempit daripada yang diminta, program mencoba lebar berikutnya. Selama memancar filter tidak diubah; di AM dan FM filter radio dibiarkan apa adanya. Berfungsi dengan Hamlib (kabel dan jaringan), rigctld, dan IP-TRX-CTRL, jika radionya mendukung.
+
+**Filter RTTY dan nada.** Di FSK (radio dalam mode RTTY), radio sendiri yang memusatkan filter pada mark-nya. Di AFSK, radio berada di LSB data dan filternya berpusat di 1500 Hz: dengan mark 2125, filter 250 Hz akan memotong nadanya, jadi program meminta lebar yang mencakup kedua nada (1700 Hz). Untuk benar-benar mendapatkan 250 Hz di AFSK, gunakan mark **1415** dengan shift 170: kedua nada jatuh di tengah filter.
 
 ### Radio jaringan dengan audio LAN
 
@@ -1270,7 +1283,7 @@ Kekhususan Cabrillo, sesuai peraturan:
 - kolom pemancar untuk WRTC dan multi-two;
 - CQ WW RTTY: «DX» untuk stasiun di luar AS dan Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Impor.** **File › Importa › Log Cabrillo o ADIF…** (File › Impor › Log Cabrillo atau ADIF…) menambahkan QSO ke kontes yang terbuka, melewati yang sudah ada (callsign, band, mode, dan waktu yang sama). **File › Importa › Definizione di contest N1MM (.udc)…** (File › Impor › Definisi kontes N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya.
+**Impor.** **File › Importa › Log Cabrillo o ADIF…** (File › Impor › Log Cabrillo atau ADIF…) menambahkan QSO ke kontes yang terbuka, melewati yang sudah ada (callsign, band, mode, dan waktu yang sama). Dalam kontes WAE, dari Cabrillo (termasuk yang dari N1MM) ikut masuk juga **QTC**, baik yang diterima maupun yang dikirim, tanpa menggandakan yang sudah ada. **File › Importa › Definizione di contest N1MM (.udc)…** (File › Impor › Definisi kontes N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya.
 
 Pengiriman log ke penyelenggara dilakukan lewat situsnya atau lewat e-mail, dengan file Cabrillo (atau EDI) yang diekspor.
 
@@ -1339,6 +1352,16 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 | Tono mark (Hz) (Nada mark) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Filter radio)
+
+| Kotak | Bawaan | Fungsi |
+|---|---|---|
+| Filtro per ogni modo (Filter untuk setiap mode) | aktif | setiap kali mode berganti, radio memakai filter untuk mode itu |
+| CW, stretto / largo (Hz) (CW, sempit / lebar) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, sempit / lebar) | 250 / 500 | 200–3000, di sekitar nada |
+| SSB, stretto / largo (Hz) (SSB, sempit / lebar) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (Penerimaan CW)
 
 | Kotak | Bawaan | Fungsi |
@@ -1346,7 +1369,7 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 | Decodificatore CW (Dekoder CW) | aktif | teks CW dari input audio |
 | DeepCW | aktif bila tersedia | abu-abu jika model atau ONNX Runtime tidak ada (paket Windows 7) |
 | Numeri abbreviati (Angka singkat) | aktif | pada nomor urut yang diterima N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (Filter CW radio) | 500 | lebar filter radio: dekoder mencari di situ dan waterfall menampilkannya |
+| Filtro CW della radio (Hz) (Filter CW radio) | 500 | lebar yang dipakai jika radio tidak melaporkan lebar filternya: dekoder mencari di situ dan waterfall menampilkannya |
 | Pitch CW (Hz) | 600 | nada CW saat menerima yang diatur di radio |
 | Nominativo dal decodificatore (Callsign dari dekoder) | menyala | dalam S&P callsign yang dikenali masuk sendiri ke kolom yang kosong; dalam RUN hanya diusulkan |
 | Decodifica guidata da MASTER.SCP e call history (Dekode terpandu MASTER.SCP dan call history) | menyala | callsign dari dekoder dan skimmer (CW dan RTTY) dibandingkan dengan MASTER.SCP, call history, log, dan band map; yang tidak pasti dengan «?», teks yang diterima tidak pernah ditulis ulang |
@@ -1389,7 +1412,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 |---|---|
 | File | Kontes baru, Buka log, Buka folder log; **Esporta** (Ekspor: Cabrillo, ADIF, EDI, CSV, label QSL, ringkasan skor); **Importa** (Impor: log Cabrillo atau ADIF, definisi N1MM, makro N1MM); Kirim seluruh log ke Club Log; Kirim seluruh log ke QLog; Siapkan log EDI untuk dikirim; Pemeriksaan peraturan; Keluar (Alt+E) |
 | Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Jangan hitung / hitung lagi QSO terpilih (X-QSO); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
-| Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Jam aktivitas dan jeda (Ctrl+O); Perkembangan rate (Ctrl+R); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES ditambah Arancione, Verde, dan Rosso) |
+| Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Jam aktivitas dan jeda (Ctrl+O); Perkembangan rate (Ctrl+R); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter radio sempit / lebar (Ctrl+Shift+F); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES ditambah Arancione, Verde, dan Rosso) |
 | Impostazioni (Pengaturan) | Stasiun; Data dan kategori kontes ini; Radio, keyer, dan audio; Jaringan; Makro dan pesan suara (dengan tombol untuk folder `voce`); **Banche dati** (Basis data: unduh cty.dat dan MASTER.SCP, buka folder `dati`, daftar IOTA: halaman unduhan dan folder, muat ulang basis data) |
 | Aiuto (Bantuan) | Panduan penggunaan (Shift+F1; pencarian teks Ctrl+F, hasil berikutnya F3), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Pembaruan program (Periksa sekarang, Pasang sekarang, pemeriksaan otomatis, pemasangan saat ditutup, versi uji); file diagnostik; Tentang dan kredit |
 
@@ -1414,6 +1437,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Ctrl+A | menampilkan atau menyembunyikan bandmap / cluster |
 | Ctrl+O | jam aktivitas dan jeda (bab 5) |
 | Ctrl+B / Ctrl+Shift+B | memutar rotator ke arah stasiun / menghentikan rotator |
+| Ctrl+Shift+F | filter radio sempit / lebar di CW, RTTY, dan SSB (bab 10) |
 | Ctrl+Shift+N | peredam derau di SSB (RNNoise) nyala / mati; hanya terdengar dari headphone yang terhubung ke PC (bab 9) |
 | Alt+F3 | spot ke cluster untuk callsign di kolom (atau QSO terakhir) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: callsign sendiri di frekuensi saat ini (periksa apakah peraturan mengizinkannya) |
@@ -1458,7 +1482,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 
 | Mouse | Di mana | Fungsi |
 |---|---|---|
-| klik / klik kanan | tombol mode | mode berikutnya / semua mode |
+| klik / klik kanan | tombol mode | mode berikutnya (di HF juga RTTY) / semua mode |
 | klik kanan | tombol F | membuka makro tombol itu |
 | klik | band di strip | QSY ke band itu |
 | klik / Ctrl+klik | status amplifier | OPER/STBY / reset alarm |

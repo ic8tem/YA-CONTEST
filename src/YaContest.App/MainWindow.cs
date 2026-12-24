@@ -73,6 +73,7 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     /// <summary>Riduzione del rumore RNNoise: % di CPU nella barra in basso (vuota se spenta).</summary>
     readonly TextBlock _nrStatus = Ui.Text("", 12, false, "YaBarMuted", true);
+    readonly TextBlock _filterStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     /// <summary>Radio remota (IP-TRX-CTRL): «Remoto: banda larga» / «Remoto: solo comandi e audio» (vuota senza).</summary>
     readonly TextBlock _remoteStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     readonly TextBlock _scoreStatus = Ui.Text("", 26, true, "YaMult", true);
@@ -227,9 +228,17 @@ public sealed partial class MainWindow : Window
         _scoreStatus.Margin = new Thickness(20, 0, 0, 0); _scoreStatus.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_scoreStatus);   // VHF: punteggio dopo l'ODX
         _radioInfo.VerticalAlignment = VerticalAlignment.Center; _radioInfo.MaxWidth = 340; _radioInfo.TextWrapping = TextWrapping.Wrap;
         strip.Children.Add(sp);
-        _modeBtn.Click += (_, _) => CycleMode();
+        // sintonia con la rotella sulla cifra sotto il mouse, in tutti i modi (radio a distanza: niente manopola)
+        _freq.Background = Brushes.Transparent;
+        ToolTip.SetTip(_freq, "Rotella sopra una cifra = sintonizza la radio di quella cifra");
+        _freq.PointerWheelChanged += (_, e) =>
+        {
+            double d = e.Delta.Y != 0 ? e.Delta.Y : e.Delta.X; if (d == 0) return;
+            Services?.TuneBy((d > 0 ? 1 : -1) * DigitStepHz(_freq.Text ?? "", e.GetPosition(_freq).X / Math.Max(1, _freq.Bounds.Width))); e.Handled = true;
+        };
+        _modeBtn.Click += (_, _) => CycleMode(1, true);
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
-        ToolTip.SetTip(_modeBtn, "Clic: modo successivo del contest · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio");
+        ToolTip.SetTip(_modeBtn, "Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio");
         _runBtn.Click += (_, _) => { _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); _call.Focus(); };
         _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
         ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
@@ -239,17 +248,20 @@ public sealed partial class MainWindow : Window
 
         // barra di stato
         var st = new DockPanel { Height = 26, Margin = new Thickness(12, 0) };
-        var stR = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
-        stR.Children.Add(_txLine);
-        DockPanel.SetDock(stR, Dock.Right); st.Children.Add(stR);
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
         stL.Children.Add(_ampStatus);
+        stL.Children.Add(_filterStatus);
         stL.Children.Add(_nrStatus);
         stL.Children.Add(_remoteStatus);
+        _filterStatus.PointerPressed += (_, _) => Services?.ToggleRigFilter();
         _nrStatus.PointerPressed += (_, _) => ToggleDenoise();
         // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
         _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
-        st.Children.Add(stL);
+        DockPanel.SetDock(stL, Dock.Left); st.Children.Add(stL);
+        // i messaggi prendono lo spazio che resta: uno lungo si accorcia, non copre lo stato a sinistra
+        _txLine.VerticalAlignment = VerticalAlignment.Center; _txLine.HorizontalAlignment = HorizontalAlignment.Right; _txLine.Margin = new Thickness(14, 0, 0, 0);
+        _txLine.TextTrimming = TextTrimming.CharacterEllipsis; _txLine.TextWrapping = TextWrapping.NoWrap;
+        st.Children.Add(_txLine);
         var stB = new Border { Child = st, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(stB, Dock.Bottom); root.Children.Add(stB);
 
@@ -261,6 +273,8 @@ public sealed partial class MainWindow : Window
         _grid.ItemsSource = _rows;
         // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
         BuildLogColumns(null);
+        // le righe QTC hanno un colore loro (le righe del DataGrid si riusano: va rimesso anche quello normale)
+        _grid.LoadingRow += (_, e) => e.Row.Res(DataGridRow.ForegroundProperty, e.Row.DataContext is LogRow { T: not null } ? "YaNew" : "YaText");
         _grid.DoubleTapped += (_, _) => EditSelected();
         // tasto destro sul log: scelta delle righe a vista (la riga sotto il puntatore diventa la selezionata)
         _grid.AddHandler(PointerReleasedEvent, (_, e) =>
@@ -335,6 +349,7 @@ public sealed partial class MainWindow : Window
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
             Item("Riduzione del rumore in SSB (RNNoise): accendi / spegni", ToggleDenoise, G(Key.N, KeyModifiers.Control | KeyModifiers.Shift)),
+            Item("Filtro della radio: stretto / largo", () => Services?.ToggleRigFilter(), G(Key.F, KeyModifiers.Control | KeyModifiers.Shift)),
             new Separator(),
             mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
@@ -504,9 +519,17 @@ public sealed partial class MainWindow : Window
             center.Children.Add(_logBox);
             if (digital || qtc)
             {
-                var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions(digital && qtc ? "*,*" : "*") };
+                // QTC largo quanto serve alle sue caselle: il resto al testo ricevuto e alla colonna RTTY
+                var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions(digital && qtc ? "*," + Math.Clamp(_s.QtcWidth, 260, 900).ToString("0", CultureInfo.InvariantCulture) : "*") };
                 if (digital) bottom.Children.Add(_digital);
                 if (qtc) { Grid.SetColumn(_qtc, digital ? 1 : 0); bottom.Children.Add(_qtc); }
+                if (digital && qtc)
+                {
+                    var sp = new GridSplitter { ResizeDirection = GridResizeDirection.Columns, Width = 6, HorizontalAlignment = HorizontalAlignment.Left, Background = Brushes.Transparent, ZIndex = 10 };
+                    ToolTip.SetTip(sp, "Trascina per allargare o stringere i QTC");
+                    Grid.SetColumn(sp, 1); bottom.Children.Add(sp);
+                    sp.DragCompleted += (_, _) => { _s.QtcWidth = bottom.ColumnDefinitions[1].ActualWidth; _s.Save(); };
+                }
                 Grid.SetRow(bottom, 1); center.Children.Add(bottom);
             }
             Grid.SetColumn(center, 1); _main.Children.Add(center);
@@ -795,7 +818,7 @@ public sealed partial class MainWindow : Window
     const int MaxRows = int.MaxValue;   // tutto il log si può scorrere (il DataGrid crea solo le righe visibili)
     ContestSession? _rowsSession;
     ScoreResult? _rowsScore;
-    int _rowsLogCount;
+    int _rowsLogCount, _rowsQtcCount;
 
     /// <summary>
     /// Colonne del log secondo lo scambio del contest: RST e progressivo inviati, poi un campo ricevuto per colonna
@@ -855,20 +878,25 @@ public sealed partial class MainWindow : Window
     {
         if (!ReferenceEquals(s, _rowsSession)) BuildLogColumns(s.Def);
         if (ReferenceEquals(s, _rowsSession) && ReferenceEquals(r, _rowsScore)) return;
-        if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount)
+        if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount && s.Qtcs.Count >= _rowsQtcCount)
         {
             // stesso calcolo completo, solo QSO aggiunti in coda (e non anteriori): in fondo alla tabella, in ordine di orario
             for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i]));
+            for (int i = _rowsQtcCount; i < s.Qtcs.Count; i++) _rows.Add(new LogRow(s.Qtcs[i]));
             while (_rows.Count > MaxRows) _rows.RemoveAt(0);
         }
         else
         {
             _rows.Clear();
-            foreach (var q in s.Log.OrderBy(q => q.TimeUtc).TakeLast(MaxRows)) _rows.Add(new LogRow(q));
+            // QSO e QTC insieme, in ordine di tempo (a parità di minuto prima il QSO)
+            foreach (var row in s.Log.Select(q => new LogRow(q)).Concat(s.Qtcs.Select(t => new LogRow(t))).OrderBy(x => x.Q.TimeUtc).TakeLast(MaxRows)) _rows.Add(row);
         }
-        bool added = s.Log.Count != _rowsLogCount || !ReferenceEquals(s, _rowsSession);
-        _rowsSession = s; _rowsScore = r; _rowsLogCount = s.Log.Count;
-        if (_rows.Count > 0 && added) _grid.ScrollIntoView(_rows[^1], null);
+        bool added = s.Log.Count != _rowsLogCount || s.Qtcs.Count != _rowsQtcCount || !ReferenceEquals(s, _rowsSession);
+        _rowsSession = s; _rowsScore = r; _rowsLogCount = s.Log.Count; _rowsQtcCount = s.Qtcs.Count;
+        if (_rows.Count == 0 || !added) return;
+        _grid.ScrollIntoView(_rows[^1], null);
+        // dopo molte righe insieme (importazione, apertura) la tabella non è ancora impaginata: si ripete a impaginazione finita
+        Dispatcher.UIThread.Post(() => { if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null); }, DispatcherPriority.Background);
     }
 
     int Rate(int n)
@@ -887,6 +915,13 @@ public sealed partial class MainWindow : Window
         _remoteStatus.Text = text;
         _remoteStatus.Res(TextBlock.ForegroundProperty, warn ? "YaBarAccent" : "YaBarMuted");
         ToolTip.SetTip(_remoteStatus, string.IsNullOrEmpty(text) ? null : tip);
+    }
+
+    /// <summary>Larghezza del filtro della radio nella barra in basso («Filtro 600 Hz»).</summary>
+    public void SetFilterStatus(string text)
+    {
+        _filterStatus.Text = text;
+        ToolTip.SetTip(_filterStatus, text.Length == 0 ? null : "Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)");
     }
 
     public void SetDenoiseStatus(string text, string? tip)
@@ -1116,11 +1151,25 @@ public sealed partial class MainWindow : Window
         return sel.Count > 0 ? sel : _session.Def.Bands.ToList();
     }
 
-    void CycleMode(int dir = 1)
+    /// <summary>Passo in Hz della cifra alla posizione data (0..1) di una frequenza in kHz come «21074.00».</summary>
+    public static double DigitStepHz(string text, double pos)
     {
-        var modes = ContestModes();
+        int dot = text.IndexOf('.'); if (dot < 0) return 10;
+        int i = Math.Clamp((int)(pos * text.Length), 0, text.Length - 1);
+        if (i == dot) i++;
+        return Math.Round(1000 * Math.Pow(10, i < dot ? dot - 1 - i : dot - i));
+    }
+
+    /// <summary>Modo successivo del contest; col pulsante (withRtty) in HF si passa anche da RTTY quando il contest non lo prevede.</summary>
+    void CycleMode(int dir = 1, bool withRtty = false)
+    {
+        var modes = ContestModes().ToList();
+        bool extra = withRtty && !modes.Contains(Mode.RTTY) && _freqKHz < 30000 && modes.Any(m => m is Mode.CW or Mode.SSB);
+        if (extra) modes.Add(Mode.RTTY);
         var i = modes.IndexOf(_mode);
-        ChangeMode(modes[((i + dir) % modes.Count + modes.Count) % modes.Count]);
+        var next = modes[((i + dir) % modes.Count + modes.Count) % modes.Count];
+        ChangeMode(next);
+        if (extra && next == Mode.RTTY && _session != null) Toast("RTTY: non previsto da questo contest, i QSO valgono 0 punti");
     }
 
     /// <summary>Alt+F1/Alt+F2 come QARTest: banda successiva/precedente fra quelle del contest.</summary>
@@ -1169,9 +1218,10 @@ public sealed partial class MainWindow : Window
             menu.Items.Add(it);
         }
         menu.Items.Add(new Separator());
-        var ed = new MenuItem { Header = "Modifica QSO selezionato", IsEnabled = _grid.SelectedItem != null }; ed.Click += (_, _) => EditSelected(); menu.Items.Add(ed);
-        var del = new MenuItem { Header = "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
-        var xq = new MenuItem { Header = (_grid.SelectedItem as LogRow)?.Q.XQso == true ? "Conta di nuovo il QSO selezionato" : "Non contare il QSO selezionato (X-QSO)", IsEnabled = _grid.SelectedItem != null };
+        bool isQtc = (_grid.SelectedItem as LogRow)?.T != null;
+        var ed = new MenuItem { Header = isQtc ? "Modifica QTC selezionato" : "Modifica QSO selezionato", IsEnabled = _grid.SelectedItem != null }; ed.Click += (_, _) => EditSelected(); menu.Items.Add(ed);
+        var del = new MenuItem { Header = isQtc ? "Cancella QTC selezionato" : "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
+        var xq = new MenuItem { Header = (_grid.SelectedItem as LogRow)?.Q.XQso == true ? "Conta di nuovo il QSO selezionato" : "Non contare il QSO selezionato (X-QSO)", IsEnabled = _grid.SelectedItem != null && !isQtc };
         xq.Click += (_, _) => ToggleXQso(); menu.Items.Add(xq);
         menu.Open(_grid);
     }
@@ -1874,6 +1924,7 @@ public sealed partial class MainWindow : Window
     void EditSelected()
     {
         if (_grid.SelectedItem is not LogRow row || _session == null) return;
+        if (row.T is { } qt) { _ = new QtcEditDialog(qt, _session).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => _call.Focus())); return; }
         var s = _session; long id = row.Q.Id;
         _ = new QsoEditDialog(row.Q, s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
         {
@@ -1889,6 +1940,7 @@ public sealed partial class MainWindow : Window
     {
         if (_session == null) return;
         if (_grid.SelectedItem is not LogRow row) { Toast("Seleziona prima un QSO nel log"); return; }
+        if (row.T != null) { Toast("È un QTC: si può modificare o cancellare, non segnare come X-QSO"); return; }
         var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(row.Q))!;
         q.XQso = !q.XQso;
         _session.Update(q);
@@ -1899,6 +1951,7 @@ public sealed partial class MainWindow : Window
 
     void DeleteSelected()
     {
+        if (_grid.SelectedItem is LogRow { T: { } qt } && _session != null) { _session.DeleteQtc(qt.Id); return; }
         if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q); }
     }
 
@@ -2020,10 +2073,18 @@ public sealed partial class MainWindow : Window
 public sealed class LogRow
 {
     public Qso Q { get; }
+    /// <summary>Il QTC della riga (WAE); null nelle righe dei QSO.</summary>
+    public Qtc? T { get; }
     public LogRow(Qso q) => Q = q;
+    /// <summary>Riga di un QTC: Q porta solo ora, banda e stazione (Id negativo, non è un QSO del log).</summary>
+    public LogRow(Qtc t)
+    {
+        T = t;
+        Q = new Qso { Id = -t.Id, TimeUtc = t.TimeUtc, Band = t.Band, Mode = t.Mode, FreqKHz = t.FreqKHz, Call = YaContest.Core.Contest.QtcRules.OtherOf(t), Points = 1 };
+    }
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
     public string Band => Q.Band;
-    public string Mode => Q.Mode.ToString();
+    public string Mode => T != null ? "QTC" : Q.Mode.ToString();
     public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
     public string Sent => Q.SentExch.Length > 0 ? Q.SentExch
@@ -2041,16 +2102,19 @@ public sealed class LogRow
         }
     }
     public const int MaxFields = 8;
+    /// <summary>QTC: serie, ora, nominativo e numero nelle quattro colonne dello scambio, visibili anche sugli schermi stretti.</summary>
+    static string[] Pad(string a, string b) { var x = new string[MaxFields]; Array.Fill(x, ""); x[0] = a; x[1] = b; return x; }
     /// <summary>Campi inviati (dallo scambio inviato), uno per colonna.</summary>
-    public string[] S { get { var t = Sent.Split(' ', StringSplitOptions.RemoveEmptyEntries); return Enumerable.Range(0, MaxFields).Select(i => i < t.Length ? t[i] : "").ToArray(); } }
+    public string[] S { get { if (T != null) return Pad(T.Group, T.QsoTime); var t = Sent.Split(' ', StringSplitOptions.RemoveEmptyEntries); return Enumerable.Range(0, MaxFields).Select(i => i < t.Length ? t[i] : "").ToArray(); } }
     /// <summary>Campi ricevuti, uno per colonna.</summary>
-    public string[] R => Enumerable.Range(0, MaxFields).Select(i => i < Q.RcvdExch.Length ? Q.RcvdExch[i] : "").ToArray();
+    public string[] R => T != null ? Pad(T.QsoCall, T.QsoNr) : Enumerable.Range(0, MaxFields).Select(i => i < Q.RcvdExch.Length ? Q.RcvdExch[i] : "").ToArray();
     public int Points => Q.Points;
     /// <summary>Moltiplicatori nuovi; «×2», «×3» quando il QSO ne vale più d'uno (es. paese e zona CQ).</summary>
     public string Mults
     {
         get
         {
+            if (T != null) return T.Sent ? "QTC mandato" : "QTC ricevuto";
             var m = Q.NewMults.Count switch
             {
                 0 => "",

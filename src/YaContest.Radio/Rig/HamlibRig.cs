@@ -104,8 +104,8 @@ public sealed class HamlibRig : RigBase
     {
         var h = H;
         double hz = h.GetFreqHz();
-        string raw = State.RawMode; Core.Model.Mode mode = State.Mode;
-        try { var (m, _) = h.GetMode(); raw = RigModes.HamlibName(m); mode = MapReadMode(raw); }
+        string raw = State.RawMode; Core.Model.Mode mode = State.Mode; int width = State.FilterHz;
+        try { var (m, w) = h.GetMode(); raw = RigModes.HamlibName(m); mode = MapReadMode(raw); width = w is > 0 and < 100_000 ? (int)w : 0; CheckFilter(raw, width); }
         catch (HamlibException ex) when (ex.IsNotSupported) { }
         bool split = State.Split; double? tx = State.TxFreqKHz; int rit = State.RitHz;
         // split e RIT un giro su quattro: cambiano di rado e su CI-V ogni lettura costa
@@ -123,7 +123,7 @@ public sealed class HamlibRig : RigBase
             }
             if (_ritReadable) { var r = h.GetRitHz(); if (r == null) _ritReadable = false; else rit = r.Value; }
         }
-        Publish(State with { FreqKHz = hz / 1000.0, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit });
+        Publish(State with { FreqKHz = hz / 1000.0, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width });
     }
 
     protected override void OnCommandError(Exception ex)
@@ -133,6 +133,7 @@ public sealed class HamlibRig : RigBase
 
     protected override void DoSetFreq(double khz) => H.SetFreqHz(Math.Round(khz * 1000.0));
     protected override void DoSetMode(string m) => H.SetMode(RigModes.HamlibBits(m));
+    protected override void DoSetFilter(string m, int hz) => H.SetMode(RigModes.HamlibBits(m), hz);
     protected override void DoSetPtt(bool on) => H.SetPtt(on);
     protected override void DoSetSplit(bool on, double? txKHz)
     {

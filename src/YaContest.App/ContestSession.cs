@@ -182,6 +182,41 @@ public sealed class ContestSession
         RescoreAppended();
     }
 
+    long FreeQtcId() => Qtcs.Count == 0 ? 1 : Qtcs.Max(x => x.Id) + 1;
+
+    /// <summary>Aggiunge molti QTC (importazione) scrivendo il diario e ricalcolando una volta sola.</summary>
+    public void AddQtcs(IEnumerable<Qtc> list)
+    {
+        var recs = new List<Rec>(); long id = FreeQtcId();
+        foreach (var t in list) { t.Id = id++; Qtcs.Add(t); recs.Add(new Rec { Op = "qtc", T = t }); }
+        if (recs.Count == 0) return;
+        Append(recs);
+        Rescore();
+    }
+
+    void ReplaceQtc(int i, Qtc t)
+    {
+        Qtcs[i] = t;
+        Append(new[] { new Rec { Op = "qtcdel", Id = t.Id }, new Rec { Op = "qtc", T = t } });
+    }
+
+    public void UpdateQtc(Qtc t)
+    {
+        int i = Qtcs.FindIndex(x => x.Id == t.Id); if (i < 0) return;
+        _undo.Push(("qtcupd", JsonSerializer.Serialize(Qtcs[i], J)));
+        ReplaceQtc(i, t);
+        Rescore();
+    }
+
+    public void DeleteQtc(long id)
+    {
+        var t = Qtcs.FirstOrDefault(x => x.Id == id); if (t == null) return;
+        _undo.Push(("qtcadd", JsonSerializer.Serialize(t, J)));
+        Qtcs.Remove(t);
+        Append(new Rec { Op = "qtcdel", Id = id });
+        Rescore();
+    }
+
     // ------------------------------------------------------------------ pause dichiarate e inizio del contest
 
     /// <summary>Aggiunge o modifica una pausa dichiarata (Id 0 = nuova).</summary>
@@ -240,6 +275,10 @@ public sealed class ContestSession
             case "del": var id = long.Parse(data); LastUndo = "inserimento di " + (Log.FirstOrDefault(x => x.Id == id)?.Call ?? "QSO"); Log.RemoveAll(x => x.Id == id); Append(new Rec { Op = "del", Id = id }); break;
             case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); LastUndo = "modifica di " + old.Call; break;
             case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); LastUndo = "cancellazione di " + q.Call; break;
+            case "qtcupd": var ot = JsonSerializer.Deserialize<Qtc>(data, J)!; int k = Qtcs.FindIndex(x => x.Id == ot.Id); if (k >= 0) ReplaceQtc(k, ot); LastUndo = "modifica del QTC " + ot.QsoCall; break;
+            case "qtcadd":
+                var dt = JsonSerializer.Deserialize<Qtc>(data, J)!; if (Qtcs.Any(x => x.Id == dt.Id)) dt.Id = FreeQtcId();
+                Qtcs.Add(dt); Append(new Rec { Op = "qtc", T = dt }); LastUndo = "cancellazione del QTC " + dt.QsoCall; break;
         }
         Rescore();
         return true;

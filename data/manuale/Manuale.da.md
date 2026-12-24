@@ -142,7 +142,7 @@ Oppefra og ned:
 ### Radiostribe
 
 - **Frekvens** i kHz, aflæst fra radioen.
-- **Modeknap**. Klik: næste mode blandt contestens modes. Højreklik: alle modes (CW, SSB, RTTY, PSK, FT8, FT4, FM). En mode, som reglementet ikke tillader, markeres med «non previsto dal regolamento: QSO a 0 punti» (ikke tilladt ifølge reglementet: QSO til 0 point).
+- **Modeknap**. Klik: næste mode blandt contestens modes; på HF kommer man også forbi RTTY, når contesten ikke omfatter det (en meddelelse minder om, at QSO'erne giver 0 point). Højreklik: alle modes (CW, SSB, RTTY, PSK, FT8, FT4, FM). En mode, som reglementet ikke tillader, markeres med «non previsto dal regolamento: QSO a 0 punti» (ikke tilladt ifølge reglementet: QSO til 0 point).
 - **RUN / S&P**. Klik: skifter mellem de to (også Alt+U). I RUN er knappen gul.
 - **TUNE**: bærebølge til afstemning (kapitel 10). Under afstemningen skifter knappen farve og tæller sekunderne.
 - **Radioens status**: radioens navn og forbindelsens status, split, RIT, keyer og CW-hastighed, rotorens azimut, eventuelle RTTY-fejl.
@@ -531,7 +531,7 @@ Der kræves en konfigureret CW-keyer; i en anden mode siger programmet «Tastier
 
 Med **Decodificatore CW** (CW-dekoder) slået til (standard) viser panelet **Testo ricevuto** i CW-mode den tekst, der er dekodet fra radioens lydindgang, med det **vandrette vandfald** ovenover. Dekoderen stammer fra CWKey af IZ0JNY.
 
-- Dekoderen låser på signalet inden for **Filtro CW della radio** (Radioens CW-filter, standard 500 Hz) omkring **Pitch CW** (CW-pitch, standard 600 Hz) og følger det.
+- Dekoderen låser på signalet inden for det CW-filter, der læses fra radioen (hvis radioen ikke oplyser det, bruges værdien i **Filtro CW della radio** (Radioens CW-filter), standard 500 Hz), omkring **Pitch CW** (CW-pitch, standard 600 Hz) og følger det.
 - **DeepCW** (neuralt netværk af e04, porteret af IZ0JNY) kopierer svage signaler og signaler med QSB meget bedre, med ca. 2 sekunders forsinkelse på teksten; hastighed og låsning forbliver den klassiske dekoders. Den findes ikke i pakken til Windows 7.
 - Panelets statuslinje viser hastighed (med «~», så længe den ikke er låst), dekodet frekvens, pitch, SNR og om DeepCW er aktiv.
 
@@ -551,7 +551,7 @@ Den dekodede tekst viser ikke klokkeslæt; med UTC-tider gemmes den i filen `log
 
 **Kaldesignaler fra dekoderen.** Programmet læser den dekodede tekst og finder kaldesignalet, også når det kommer «klistret sammen», som det sker med rigtige signaler: i «CQCQW3RJ W3R J W3RJ» skiller det det foranstående CQ fra, samler brudte stykker («W3R J» → W3RJ) og beholder den form, der gentages oftest. Et kaldesignal gælder, hvis det er kommet to gange eller efter CQ, TEST, DE eller QRZ; MASTER.SCP, call history og loggen bekræfter det (et, som databaserne ikke kender, skal både være gentaget og komme efter CQ). Når det genkendes, bliver kaldesignalet **grønt** i den modtagne tekst (klik på «CQCQW3RJ» sætter W3RJ i feltet), under feltet og øverst i check partial vises **«Dal decodificatore: W3RJ (CQ)»** (Fra dekoderen) (klik = i feltet), og i bandmappet opstår et **SKM**-spot på dets frekvens. I **S&P** kommer kaldesignalet selv i feltet, hvis det er tomt (afkrydsningsfeltet **Nominativo dal decodificatore** (Kaldesignal fra dekoderen), slået til som standard; aldrig for en dobbelt); i **RUN** røres feltet ikke: ét klik er nok. Efter en QSY på mere end 150 Hz starter det forfra.
 
-**Lyd-skimmer (modtagerens pasbånd).** Med feltet slået til (standard) går den samme lyd fra radioen også til en skimmer, der dekoder **alle CW-signaler i filteret på én gang** (fra 200 til 3200 Hz tone, op til 8 signaler, de stærkeste først, selv kun 70 Hz fra hinanden), ikke kun det på pitch. Kaldesignaler, der kalder **CQ eller TEST** (f.eks. «CQ IZ0JNY», «TEST IZ0JNY») eller gentages, kommer i bandmappet som **SKM**-spots (lyseblå rombe, «SKM nn wpm») på den sande frekvens: dial + (tone − pitch), omvendt i CW-R. For at se flere hjælper et bredt filter (2,4–3 kHz); mens der sendes, lytter skimmeren ikke, og ved hver QSY starter den forfra. Panelets statuslinje viser, hvor mange kanaler der er åbne, og hvor mange spots den har givet. Den klarer rene signaler godt fra ca. 5 dB over støjen i 500 Hz (ca. 10 dB i sin 31 Hz-kanal), også ved 38 WPM; med QRM, kraftig QSB eller uregelmæssig håndnøgling kan den miste eller fejllæse tegn, derfor gælder kun det, der gentages eller følger efter CQ/TEST.
+**Lyd-skimmer (modtagerens pasbånd).** Med feltet slået til (standard) går den samme lyd fra radioen også til en skimmer, der dekoder **alle CW-signaler i filteret på én gang** (fra 200 til 3200 Hz tone, op til 8 signaler, de stærkeste først, selv kun 70 Hz fra hinanden), ikke kun det på pitch. Kaldesignaler, der kalder **CQ eller TEST** (f.eks. «CQ IZ0JNY», «TEST IZ0JNY») eller gentages, kommer i bandmappet som **SKM**-spots (lyseblå rombe, «SKM nn wpm») på den sande frekvens: dial + (tone − pitch), omvendt i CW-R. For at se flere hjælper et bredt filter (2,4–3 kHz): det særskilte filter til CW er som standard 600 Hz og kan gøres bredere med Ctrl+Shift+F eller i indstillingerne (kapitel 10); mens der sendes, lytter skimmeren ikke, og ved hver QSY starter den forfra. Panelets statuslinje viser, hvor mange kanaler der er åbne, og hvor mange spots den har givet. Den klarer rene signaler godt fra ca. 5 dB over støjen i 500 Hz (ca. 10 dB i sin 31 Hz-kanal), også ved 38 WPM; med QRM, kraftig QSB eller uregelmæssig håndnøgling kan den miste eller fejllæse tegn, derfor gælder kun det, der gentages eller følger efter CQ/TEST.
 
 **Dekodning styret af MASTER.SCP og call history.** Med afkrydsningsfeltet slået til som standard (Impostazioni › Radio, keyer e audio (Indstillinger › Radio, keyer og lyd), gælder for CW og RTTY) sammenlignes kaldesignalerne fra dekoderen og skimmerne med dem, man forventer at høre: MASTER.SCP/Master.dta, call history, kaldesignaler allerede i loggen og dem i band map (de to sidste vejer mest). Sammenligningen tager højde for modens typiske fejl: i CW prikker og streger byttet om, tabt eller ekstra (E↔T, S↔H, H↔5), et falsk E eller T foran eller bagved, et tegn delt i to eller to slået sammen (W → AT), et ikke genkendt tegn «*»; i RTTY det tabte bogstav/tal-skift (DLQABC → DL1ABC) og forkerte bits i koden; i begge ord klistret sammen af det tabte mellemrum («DL1ABCTEST»). Flere kopier af samme kaldesignal med forskellige fejl lægges sammen. Reglerne: et læst kaldesignal, der allerede er på en liste, **ændres ikke**, medmindre beviserne er langt stærkere; et med den rigtige form, men som ikke er på nogen liste (en **ny station**), forbliver som det er, med **«?»**, og rettes kun, hvis kandidaten allerede er i loggen eller i band map; en tekst, der ikke er et kaldesignal («TDL1ABC», «W*WP»), rettes kun, hvis kandidaten klart er den mest sandsynlige. Den **modtagne tekst omskrives aldrig**: i vinduet står den dekodede; forslaget «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Fra dekoderen: DL1ABC (CQ · læst TDL1ABC)) viser den læste tekst ved siden af; et **usikkert** kaldesignal vises med **«?»** og svagere, og i S&P går det kun af sig selv i feltet, hvis det er kommet ens flere gange uden rettelser (ny station), aldrig hvis det er en usikker rettelse; i band map står et usikkert SKM-spot i kursiv med «?» og «forse …» (måske …, det mest sandsynlige alternativ), et rettet har «letto …» (læst …) i kommentaren. I RTTY fremhæves kaldesignaler, der kaldes efter CQ/TEST/DE/QRZ eller gentages (også inde i { }-ordene fra Repeat Match), og foreslås som i CW, men feltet udfyldes ikke af sig selv. I contests, der forbyder databaser (f.eks. WRTC), bruges kun loggens kaldesignaler. Målinger på testbænken (`YaBench calls`, syntetisk lyd med rigtige kaldesignaler fra MASTER.SCP, hvert femte fjernet fra listen som ny station): rigtige kaldesignaler i CW fra 52 til 55 % (58 % med band map), i RTTY med DeepRTTY fra 66 til 68 % (73 % med band map; ved −12 dB fra 24 til 34 %, 48 % med band map), intet rigtigt kaldesignal ændret til et forkert og ingen ny station ødelagt; detaljer i tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Den dekodede tekst viser ikke klokkeslæt; med UTC-tider gemmes den i filen `log
 | fsk-rts | FSK på RTS-linjen |
 | fsk-uart | FSK fra en seriel port ved 45,45 baud |
 
-**Tono mark** (Mark-tone, standard 2125 Hz; til ældre radioer kan 1275 bruges) og **Shift** (standard 170 Hz) gælder for AFSK-sending og for modtagelse.
+**Tono mark** (Mark-tone, standard 2125 Hz; til ældre radioer kan 1275 bruges) og **Shift** (standard 170 Hz) gælder for AFSK-sending og for modtagelse. De kan også ændres i RTTY-kolonnen (nedenfor, «Modtagelse»). Hamlib oplyser ikke radioens mark-tone: i FSK skal du her skrive den samme værdi som i radioens menu.
 
 **FSK på DTR/RTS og delt port.** FSK-porten er den, der er valgt i **Porta FSK** (FSK-port); hvis den er tom, PTT-porten via linje, ellers CW-porten på DTR/RTS (f.eks. et interface på COM2), ellers CAT-porten. Så kan FSK, CW og PTT dele samme port. Hvis FSK er valgt, men linjen eller porten ikke er tilgængelig, **sender programmet ikke** og siger det: med radioen i RTTY ville AFSK-lyden kun give mark.
 
@@ -589,7 +589,7 @@ Under den modtagne tekst findes, kun i RTTY, et panel på 2–3 linjer til at sk
 
 ### Modtagelse
 
-I RTTY viser panelet **Testo ricevuto** teksten fra IonoTTY-motoren af OK2ZAW, med spektret og det **lodrette vandfald** ovenover som i MMTTY og IonoTTY. I panelets titel:
+I RTTY viser panelet **Testo ricevuto** (Modtaget tekst) til venstre teksten fra IonoTTY-motoren af OK2ZAW og til højre en **kolonne** med spektret og det **lodrette vandfald**, **afstemningskrydset**, RTTY-indstillingerne og knapperne til **afstemning af radioen** (under krydset eller ved siden af, hvis panelet er lavt). Statuslinjen står i titlen.
 
 | Kontrol | Hvad den gør |
 |---|---|
@@ -598,8 +598,15 @@ I RTTY viser panelet **Testo ricevuto** teksten fra IonoTTY-motoren af OK2ZAW, m
 | AFC | dekoderen følger midten af toneparret inden for ±60 Hz (slået fra: ±20 Hz). Standard slået til |
 | ATC | udjævner de to toner: selektiv fading (en tone, der forsvinder) får ikke tegn til at gå tabt. Standard slået til |
 | { } | Repeat Match til eller fra. Standard slået til |
+| mark / shift | toner i Hz: skriv dem og bekræft med Enter, eller brug pil op/ned og musehjulet (±5 Hz). Dekoder, vandfald, kryds og radioens filter følger dem |
+| filter (f.eks. 250 Hz) | bredde læst fra radioen; klik = smalt / bredt |
+| Altre… (Flere…) | åbner Impostazioni › Radio, keyer e audio (Indstillinger › Radio, keyer og lyd) |
 
-AFC, ATC og { } virker straks og gemmes.
+AFC, ATC, { }, mark og shift virker straks og gemmes.
+
+**Afstemningskryds.** Som XY scope i MMTTY: mark tegner en vandret ellipse (M), space en lodret (S). Ved korrekt afstemning står de to ellipser lige og danner et kryds; hvis de hælder og bliver kortere, er signalet ikke afstemt; hvis den ene forsvinder, er shiftet et andet, eller den tone mangler. Krydset bruger de indstillede toner, ikke dem, som AFC følger, så man kan se, hvor meget der mangler.
+
+**Afstemning af radioen.** Til dem, der bruger radioen på afstand og ikke har afstemningsknappen foran sig: **−** og **+** flytter radioen 1 kHz, 100 Hz eller 10 Hz (hold knappen nede for at fortsætte), musehjulet over panelet 10 Hz (med Shift 100 Hz); rækken RIT flytter kun modtagelsen 10 Hz, og et klik på «RIT» nulstiller den. **Centra** (Centrér) flytter radioen, indtil det låste RTTY-signal falder på de indstillede toner. I alle modes virker musehjulet også på frekvensen øverst: det er cifferet under musen, der ændres. Under sending flyttes radioen ikke. Hvis panelet er for lille, vises knapperne ikke, og så er der stadig musehjulet på frekvensen.
 
 ### De tre dekodere
 
@@ -736,11 +743,13 @@ I WAE-contests bruges panelet **QTC (WAE)** til at sende og modtage QTC'er. **Ct
 | Invio / Ricezione (Sending / Modtagelse) | om du sender eller modtager QTC'erne |
 | informationslinje | QTC'er udvekslet med den station, og hvor mange der er tilbage (reglementets maksimum, 10 i WAE) |
 | 10 linjer | hhmm, kaldesignal, nummer |
-| Prepara dal log (Forbered fra log) | udfylder linjerne med de QSO'er, der endnu ikke er sendt som QTC (ikke med stationen selv), op til det resterende maksimum; udfylder serien og skifter til Invio |
-| Trasmetti righe (Send linjer) | sender `QTC serie serie` og linjerne |
+| Prepara dal log (Forbered fra log) | udfylder linjerne med de QSO'er, der endnu ikke er sendt som QTC (ikke med stationen selv), op til det resterende maksimum; udfylder serien og skifter til Invio. Hvis «Stazione» er tom, vælges den sidste station i loggen, som reglerne tillader at sende QTC'er til; hvis det ikke er muligt, får du at vide hvorfor. Det samme sker, når du skifter til Invio med tomme linjer |
+| Trasmetti righe (Send linjer) | sender `QTC serie serie` og linjerne; hvis linjerne er tomme, forberedes de først og sendes ved næste klik |
 | Registra serie (Log serie) | logger QTC'erne og tømmer linjerne |
 
 Før logning kontrolleres: stationens kaldesignal, serie «nummer/linjer» med de faktisk udfyldte linjer, gyldige hhmm-tider (3 cifre bliver til 4 med et nul foran), nummer til stede, grænse pr. station. QTC'erne indgår i pointtallet og i Cabrillo.
+
+**QTC'er i loggen.** Hver QTC har sin egen linje i loggen, i tidsrækkefølge og i en anden farve: i kolonnen Modo (Mode) står «QTC», i Nominativo (Kaldesignal) stationen, du har udvekslet den med, i udvekslingens kolonner serien, tidspunktet, kaldesignalet og nummeret, og til sidst «QTC ricevuto» (QTC modtaget) eller «QTC mandato» (QTC sendt). Dobbeltklik eller højreklik for at rette den, Del for at slette den; Ctrl+Shift+Z fortryder.
 
 **QTC-vindue (Alt+Q).** Åbner et separat vindue for kaldesignalet i feltet eller, hvis det er tomt, for den seneste QSO. Som europæer åbner det i **Ricezione** (Modtagelse): serien har allerede antallet af mulige rækker (f.eks. «/10», eller «/3», hvis du allerede har modtaget 7) og markøren på seriens nummer, som afsenderen giver; rækker over grænsen på 10 QTC'er pr. station er slået fra. I CW og SSB skriver du de dikterede rækker (Enter på nummeret = næste række); i RTTY klikker du på rækkerne i den modtagne tekst eller indsætter dem i feltet «Riga» (Række). **Ctrl+Enter** logger serien. Uden for Europa (eller når du vælger «Invio» (Afsendelse)) forbereder vinduet den næste serie fra **køen** af QSO'er, der endnu ikke er givet videre: højst 10, aldrig stationens egne QSO'er, inden for de QTC'er, der er tilbage med den, med det serienummer, der følger efter det sidst sendte; **Trasmetti serie** (Send serie) sender den (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Marker som givet videre) logger den og forbereder den næste.
 
@@ -770,6 +779,10 @@ Listen over radioer kommer fra det indlæste Hamlib-bibliotek (ellers fra `data/
 Hvis radioen ikke svarer, prøver programmet selv igen. Den aflæste frekvens vises i striben; radioens mode ændrer programmets mode (i en contest kun med FT8/FT4, eller med WSJT-X aktiv, gælder DATA/USB som FT8/FT4). Programmet husker den seneste frekvens på hvert bånd og hver mode.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (op til ±9900 Hz), vist i radioens status.
+
+**Særskilt filter til hver mode.** Når mode skifter, fra programmet eller på radioen, sender YA-CONTEST filterbredden for den pågældende mode til radioen: som standard 600 Hz i CW, 250 Hz i RTTY, 2400 Hz i SSB. **Ctrl+Shift+F** (eller et klik på «Filtro … Hz» (Filter … Hz) i bjælken nederst) skifter mellem smalt og bredt; hvis du ændrer filteret på radioen, bevares dit valg indtil næste skift af mode. Hver radio har sine egne bredder: vælger den en, der er smallere end ønsket, prøver programmet den næste større. Under sending røres filteret ikke; i AM og FM beholdes radioens eget. Det virker med Hamlib (kabel og netværk), rigctld og IP-TRX-CTRL, hvis radioen tillader det.
+
+**RTTY-filter og toner.** I FSK (radioen i mode RTTY) centrerer radioen selv filteret på sin egen mark. I AFSK står radioen i LSB-data, og dens filter er centreret på 1500 Hz: med mark 2125 ville et filter på 250 Hz skære tonerne af, så programmet beder om den bredde, der rummer dem (1700 Hz). For virkelig at få 250 Hz i AFSK skal du bruge mark **1415** med shift 170: så falder tonerne midt i filteret.
 
 ### Netværksradioer med LAN-lyd
 
@@ -1270,7 +1283,7 @@ Særlige forhold i Cabrillo, ifølge reglementerne:
 - senderkolonne for WRTC og multi-two;
 - CQ WW RTTY: «DX» for stationer uden for USA og Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo o ADIF…** (Fil › Importér › Cabrillo- eller ADIF-log…) tilføjer QSO'erne til den åbne contest og springer dem over, der allerede findes (samme kaldesignal, bånd, mode og tidspunkt). **File › Importa › Definizione di contest N1MM (.udc)…** (Fil › Importér › N1MM-contestdefinition (.udc)…) tilføjer en contest (gemt i `contest` i profilen): kontrollér point og multiplikatorer, UDC beskriver ikke dem alle.
+**Import.** **File › Importa › Log Cabrillo o ADIF…** (Fil › Importér › Cabrillo- eller ADIF-log…) tilføjer QSO'erne til den åbne contest og springer dem over, der allerede findes (samme kaldesignal, bånd, mode og tidspunkt). I WAE-contester kommer også **QTC'erne** med fra Cabrillo-loggen (også fra N1MM's), både modtagne og sendte, uden at gentage dem, der allerede findes. **File › Importa › Definizione di contest N1MM (.udc)…** (Fil › Importér › N1MM-contestdefinition (.udc)…) tilføjer en contest (gemt i `contest` i profilen): kontrollér point og multiplikatorer, UDC beskriver ikke dem alle.
 
 Loggen indsendes til arrangøren via arrangørens hjemmeside eller pr. e-mail, med den eksporterede Cabrillo- (eller EDI-)fil.
 
@@ -1339,6 +1352,16 @@ Med OK genåbnes contesten, og pointene genberegnes.
 | Tono mark (Hz) (Mark-tone) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Radioens filtre)
+
+| Felt | Standard | Hvad det gør |
+|---|---|---|
+| Filtro per ogni modo (Filter til hver mode) | til | ved hvert skift af mode får radioen filteret til den pågældende mode |
+| CW, stretto / largo (Hz) (CW, smalt / bredt) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, smalt / bredt) | 250 / 500 | 200–3000, omkring tonerne |
+| SSB, stretto / largo (Hz) (SSB, smalt / bredt) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW-modtagelse)
 
 | Felt | Standard | Hvad det gør |
@@ -1346,7 +1369,7 @@ Med OK genåbnes contesten, og pointene genberegnes.
 | Decodificatore CW (CW-dekoder) | til | CW-tekst fra lydindgangen |
 | DeepCW | til, hvor den findes | gråtonet, hvis modellen eller ONNX Runtime mangler (Windows 7-pakken) |
 | Numeri abbreviati (Forkortede tal) | til | i det modtagne løbenummer N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (Radioens CW-filter) | 500 | bredden af radioens filter: dekoderen søger der, og vandfaldet viser det |
+| Filtro CW della radio (Hz) (Radioens CW-filter) | 500 | bredde, der bruges, når radioen ikke oplyser sin egen: dekoderen søger der, og vandfaldet viser den |
 | Pitch CW (Hz) (CW-pitch) | 600 | CW-tone ved modtagelse, indstillet på radioen |
 | Nominativo dal decodificatore (Kaldesignal fra dekoderen) | til | i S&P kommer det genkendte kaldesignal selv i det tomme felt; i RUN foreslås det kun |
 | Decodifica guidata da MASTER.SCP e call history (Dekodning styret af MASTER.SCP og call history) | til | kaldesignaler fra dekoderen og skimmerne (CW og RTTY) sammenlignet med MASTER.SCP, call history, log og band map; usikre med «?», modtaget tekst omskrives aldrig |
@@ -1389,7 +1412,7 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 |---|---|
 | File (Fil) | Ny contest, Åbn log, Åbn logmappen; **Esporta** (Eksportér: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, pointoversigt); **Importa** (Importér: Cabrillo- eller ADIF-log, N1MM-definition, N1MM-makroer); Send hele loggen til Club Log; Send hele loggen til QLog; Forbered EDI-logs til indsendelse; Regelkontrol; Afslut (Alt+E) |
 | Modifica (Rediger) | Fortryd sidste ændring af loggen (Ctrl+Shift+Z); Rediger valgt eller sidste QSO (Ctrl+Shift+S); Slet valgt QSO (Del); Tæl ikke valgt QSO / tæl det igen (X-QSO); Note til igangværende QSO (Alt+N) |
-| Visualizza (Vis) | Multiplikatorer pr. bånd og mode (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rate-forløb (Ctrl+R); Point (Alt+S); Bandmap vis/skjul (Ctrl+A); Panadapter (SDRplay / IC-7610); Kort i VHF-contests ja/nej; Loglinjer (alle, seneste 5, 10, 15, 20); Panelernes placering; Skrifttyper og størrelse; **Tema** (Tema: de seks NBMODES-temaer plus Arancione, Verde og Rosso) |
+| Visualizza (Vis) | Multiplikatorer pr. bånd og mode (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rate-forløb (Ctrl+R); Point (Alt+S); Bandmap vis/skjul (Ctrl+A); Panadapter (SDRplay / IC-7610); Radioens filter smalt / bredt (Ctrl+Shift+F); Kort i VHF-contests ja/nej; Loglinjer (alle, seneste 5, 10, 15, 20); Panelernes placering; Skrifttyper og størrelse; **Tema** (Tema: de seks NBMODES-temaer plus Arancione, Verde og Rosso) |
 | Impostazioni (Indstillinger) | Station; Data og kategori for denne contest; Radio, keyer og lyd; Netværk; Makroer og talebeskeder (med knappen til mappen `voce`); **Banche dati** (Databaser: hent cty.dat og MASTER.SCP, åbn mappen `dati`, IOTA-liste: downloadside og mappe, genindlæs databaserne) |
 | Aiuto (Hjælp) | Brugervejledning (Shift+F1; søgning i teksten Ctrl+F, næste forekomst F3), Vejledning som PDF, Genvejstaster (Alt+H); Ændrede regler, Kontrollér reglerne nu; Programopdateringer (Søg nu, Installer nu, automatisk søgning, installation ved lukning, testversioner); diagnosefil; Om og tak |
 
@@ -1414,6 +1437,7 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 | Ctrl+A | viser eller skjuler bandmap / cluster |
 | Ctrl+O | aktivitetstimer og pauser (kapitel 5) |
 | Ctrl+B / Ctrl+Shift+B | drejer rotoren mod stationen / stopper rotoren |
+| Ctrl+Shift+F | radioens filter smalt / bredt i CW, RTTY og SSB (kapitel 10) |
 | Ctrl+Shift+N | støjreduktion i SSB (RNNoise) til / fra; høres kun i hovedtelefonerne, der er tilsluttet pc'en (kapitel 9) |
 | Alt+F3 | spot til clusteret af kaldesignalet i feltet (eller af den seneste QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: eget kaldesignal på den aktuelle frekvens (kontrollér at reglerne tillader det) |
@@ -1458,7 +1482,7 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 
 | Mus | Hvor | Hvad den gør |
 |---|---|---|
-| klik / højreklik | modeknap | næste mode / alle modes |
+| klik / højreklik | modeknap | næste mode (på HF også RTTY) / alle modes |
 | højreklik | F-knap | åbner makroen for den tast |
 | klik | bånd i striben | QSY til det bånd |
 | klik / Ctrl+klik | forstærkerens status | OPER/STBY / nulstilling af alarmer |

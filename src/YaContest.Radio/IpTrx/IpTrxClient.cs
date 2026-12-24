@@ -442,6 +442,8 @@ public sealed class IpTrxClient : IDisposable
 
     /// <summary>Frequenza (Hz, 0 = invariata) e modo Hamlib (USB, CW, PKTUSB…; "" = invariato).</summary>
     public void SetFreqMode(long hz, string mode) => SendNow(new MsgWriter(Msg.SetFreqMode).I64(hz).Str(mode ?? "").Build());
+    /// <summary>Larghezza (Hz) del filtro della radio per un modo Hamlib.</summary>
+    public void SetPassband(string mode, int hz) => SendNow(new MsgWriter(Msg.SetPassband).Str(mode).I32(hz).Build());
     public void SetVfoB(long hz) => SendNow(new MsgWriter(Msg.SetVfoB).I64(hz).Build());
     public void SetSplit(bool on) => SendNow(new MsgWriter(Msg.SetSplit).Bool(on).Build());
     /// <summary>Potenza: in watt oppure relativa 0..1.</summary>

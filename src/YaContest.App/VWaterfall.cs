@@ -263,7 +263,7 @@ public sealed class VWaterfall : Control
 
         // scala delle frequenze
         ctx.FillRectangle(Bg, new Rect(0, h - axisH, w, axisH));
-        int step = ViewBw > 1500 ? 500 : ViewBw > 600 ? 100 : 50;
+        int step = new[] { 50, 100, 200, 500 }.FirstOrDefault(s => s / ViewBw * w >= 36, 1000);   // almeno 36 px fra un numero e l'altro
         for (int f = (int)Math.Ceiling(ViewF0 / step) * step; f <= ViewF0 + ViewBw; f += step)
         {
             double x = Hz2X(f, w);

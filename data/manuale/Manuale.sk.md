@@ -142,7 +142,7 @@ Zhora nadol:
 ### Pás transceivera
 
 - **Frekvencia** v kHz, načítaná z transceivera.
-- **Tlačidlo druhu prevádzky**. Kliknutie: ďalší druh prevádzky z tých, ktoré preteky pripúšťajú. Pravé tlačidlo: všetky druhy prevádzky (CW, SSB, RTTY, PSK, FT8, FT4, FM). Druh prevádzky, ktorý propozície nepripúšťajú, je označený «non previsto dal regolamento: QSO a 0 punti» (propozície nepripúšťajú: spojenie za 0 bodov).
+- **Tlačidlo druhu prevádzky**. Kliknutie: ďalší druh prevádzky z tých, ktoré preteky pripúšťajú; na KV sa prechádza aj cez RTTY, keď ho preteky nepripúšťajú (upozornenie pripomenie, že také spojenia sú za 0 bodov). Pravé tlačidlo: všetky druhy prevádzky (CW, SSB, RTTY, PSK, FT8, FT4, FM). Druh prevádzky, ktorý propozície nepripúšťajú, je označený «non previsto dal regolamento: QSO a 0 punti» (propozície nepripúšťajú: spojenie za 0 bodov).
 - **RUN / S&P**. Kliknutie: prepína medzi nimi (aj Alt+U). V RUN je tlačidlo žlté.
 - **TUNE**: nosná na ladenie (kapitola 10). Počas ladenia tlačidlo mení farbu a počíta sekundy.
 - **Stav transceivera**: názov transceivera a stav spojenia, split, RIT, kľúčovač a rýchlosť CW, azimut rotátora, prípadné chyby RTTY.
@@ -531,7 +531,7 @@ Potrebný je nakonfigurovaný CW kľúčovač; v inom druhu prevádzky program h
 
 So zapnutým **Decodificatore CW** (Dekodér CW; predvolene zapnutý) v druhu prevádzky CW panel **Testo ricevuto** (Prijatý text) ukazuje text dekódovaný zo zvukového vstupu z transceivera a nad ním **vodorovný vodopád**. Dekodér pochádza z CWKey od IZ0JNY.
 
-- Dekodér zachytí signál vnútri **Filtro CW della radio** (CW filter transceivera; predvolene 500 Hz) okolo **Pitch CW** (Výška tónu CW; predvolene 600 Hz) a sleduje ho.
+- Dekodér zachytí signál vnútri CW filtra načítaného z transceivera (ak ho transceiver neoznamuje, platí šírka zapísaná v poli **Filtro CW della radio**, CW filter transceivera, predvolene 500 Hz) okolo **Pitch CW** (Výška tónu CW; predvolene 600 Hz) a sleduje ho.
 - **DeepCW** (neurónová sieť od e04, prevod IZ0JNY) omnoho lepšie zachytí slabé signály a signály s QSB, s oneskorením textu asi 2 sekundy; rýchlosť a zachytenie zostávajú na klasickom dekodéri. V balíku pre Windows 7 nie je.
 - Stavový riadok panelu ukazuje rýchlosť (s «~», kým nie je zachytený), dekódovanú frekvenciu, výšku tónu, SNR a či je DeepCW aktívny.
 
@@ -551,7 +551,7 @@ Dekódovaný text nezobrazuje časy; s časmi UTC sa zapisuje do súboru `log/de
 
 **Značky z dekodéra.** Program číta dekódovaný text a vyberie z neho značku aj vtedy, keď príde «zlepená», ako sa to stáva pri skutočných signáloch: v «CQCQW3RJ W3R J W3RJ» oddelí CQ prilepené vpredu, spojí rozdelené kúsky («W3R J» → W3RJ) a ponechá tvar opakovaný najviackrát. Značka platí, ak prišla dvakrát alebo po CQ, TEST, DE či QRZ; MASTER.SCP, call history a denník ju potvrdzujú (značka, ktorú databázy nepoznajú, musí byť zopakovaná aj po CQ). Keď ju rozpozná, značka sa v prijatom texte zafarbí **nazeleno** (klik na «CQCQW3RJ» vloží W3RJ do poľa), pod poľom a navrchu check partial sa zobrazí **«Dal decodificatore: W3RJ (CQ)»** (Z dekodéra; klik = do poľa) a v band map vznikne spot **SKM** na jej frekvencii. V **S&P**, ak je pole značky prázdne, značka sa tam vloží sama (políčko **Nominativo dal decodificatore** (Značka z dekodéra), predvolene zapnuté; nikdy pre duplicitné spojenie); v **RUN** sa pole nemení: stačí klik. Po QSY o viac ako 150 Hz sa začína odznova.
 
-**Zvukový skimmer (priepustné pásmo prijímača).** Keď je políčko zapnuté (predvolene), ten istý zvuk z transceivera ide aj do skimmera, ktorý dekóduje **naraz všetky CW vnútri filtra** (tón od 200 do 3200 Hz, až 8 signálov, najsilnejšie ako prvé, oddelené aj len o 70 Hz), nielen ten na pitchi. Značky, ktoré volajú **CQ alebo TEST** (napr. «CQ IZ0JNY», «TEST IZ0JNY») alebo sa opakujú, idú do band map ako spoty **SKM** (svetlomodrý kosoštvorec, «SKM nn wpm»), na skutočnej frekvencii: dial + (tón − pitch), obrátene v CW-R. Aby ste ich videli viac, oplatí sa široký filter (2,4–3 kHz); počas vysielania skimmer nepočúva a po každom QSY začína znova. Stavový riadok panela ukazuje, koľko kanálov je otvorených a koľko spotov dal. Dobre zvláda čisté signály od asi 5 dB nad šumom v 500 Hz (asi 10 dB v jeho kanáli 31 Hz), aj pri 38 WPM; pri QRM, silnom QSB alebo nepravidelnom ručnom kľúčovaní môže znaky stratiť alebo pomýliť, preto platí len to, čo sa opakuje alebo nasleduje po CQ/TEST.
+**Zvukový skimmer (priepustné pásmo prijímača).** Keď je políčko zapnuté (predvolene), ten istý zvuk z transceivera ide aj do skimmera, ktorý dekóduje **naraz všetky CW vnútri filtra** (tón od 200 do 3200 Hz, až 8 signálov, najsilnejšie ako prvé, oddelené aj len o 70 Hz), nielen ten na pitchi. Značky, ktoré volajú **CQ alebo TEST** (napr. «CQ IZ0JNY», «TEST IZ0JNY») alebo sa opakujú, idú do band map ako spoty **SKM** (svetlomodrý kosoštvorec, «SKM nn wpm»), na skutočnej frekvencii: dial + (tón − pitch), obrátene v CW-R. Aby ste ich videli viac, oplatí sa široký filter (2,4–3 kHz): predvolený samostatný filter pre CW má 600 Hz, rozšíri sa cez Ctrl+Shift+F alebo v nastaveniach (kapitola 10); počas vysielania skimmer nepočúva a po každom QSY začína znova. Stavový riadok panela ukazuje, koľko kanálov je otvorených a koľko spotov dal. Dobre zvláda čisté signály od asi 5 dB nad šumom v 500 Hz (asi 10 dB v jeho kanáli 31 Hz), aj pri 38 WPM; pri QRM, silnom QSB alebo nepravidelnom ručnom kľúčovaní môže znaky stratiť alebo pomýliť, preto platí len to, čo sa opakuje alebo nasleduje po CQ/TEST.
 
 **Dekódovanie riadené podľa MASTER.SCP a call history.** S políčkom predvolene zapnutým (Impostazioni › Radio, keyer e audio, platí pre CW a RTTY) sa značky z dekodéra a zo skimmerov porovnávajú s tými, ktoré sa očakáva, že budete počuť: MASTER.SCP/Master.dta, call history, značky už v denníku a značky v band map (posledné dve majú väčšiu váhu). Porovnanie zohľadňuje typické chyby druhu prevádzky: v CW zamenené, stratené alebo nadbytočné bodky a čiarky (E↔T, S↔H, H↔5), falošné E alebo T pred alebo za, roztrhnutý znak alebo dva zlúčené (W → AT), nerozpoznaný znak «*»; v RTTY stratené prepnutie písmená/číslice (DLQABC → DL1ABC) a chybné bity kódu; v oboch slová zlepené pre stratenú medzeru («DL1ABCTEST»). Viac kópií tej istej značky s rôznymi chybami sa sčítava. Pravidlá: prečítaná značka, ktorá už je v niektorom zozname, sa **nemení**, iba pri oveľa silnejších dôkazoch; značka správneho tvaru, ktorá nie je v žiadnom zozname (**nová stanica**), zostane tak, ako je, s **«?»**, a opraví sa len vtedy, ak je kandidát už v denníku alebo v band map; text, ktorý nie je značkou («TDL1ABC», «W*WP»), sa opraví len vtedy, ak je kandidát jasne najpravdepodobnejší. **Prijatý text sa nikdy neprepisuje**: v okne zostane dekódovaný; návrh «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» ukazuje vedľa prečítaný text; **neistá** značka sa zobrazí s **«?»** a bledšie a v S&P ide sama do poľa len vtedy, ak prišla rovnaká viackrát bez opráv (nová stanica), nikdy ak ide o neistú opravu; v band map je neistý spot SKM kurzívou s «?» a «forse …» (možno …, najpravdepodobnejšia alternatíva), opravený má v komentári «letto …» (prečítané …). V RTTY sa značky volané po CQ/TEST/DE/QRZ alebo opakované (aj v slovách { } Repeat Match) zvýraznia a navrhnú ako v CW, ale pole sa samo nevyplní. V pretekoch, ktoré zakazujú databázy (napr. WRTC), sa používajú len značky z denníka. Merania na skúšobnom stole (`YaBench calls`, syntetický zvuk so skutočnými značkami z MASTER.SCP, každá piata odstránená zo zoznamu ako nová stanica): správne značky v CW z 52 na 55 % (58 % s band map), v RTTY s DeepRTTY zo 66 na 68 % (73 % s band map; pri −12 dB z 24 na 34 %, 48 % s band map), žiadna správna značka zmenená na nesprávnu a žiadna nová stanica pokazená; podrobnosti v tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Dekódovaný text nezobrazuje časy; s časmi UTC sa zapisuje do súboru `log/de
 | fsk-rts | FSK na linke RTS |
 | fsk-uart | FSK zo sériového portu rýchlosťou 45,45 Bd |
 
-**Tono mark** (Tón mark; predvolene 2125 Hz; pri starších transceiveroch možno použiť 1275) a **Shift** (predvolene 170 Hz) platia pre vysielanie AFSK aj pre príjem.
+**Tono mark** (Tón mark; predvolene 2125 Hz; pri starších transceiveroch možno použiť 1275) a **Shift** (predvolene 170 Hz) platia pre vysielanie AFSK aj pre príjem. Menia sa aj v stĺpci RTTY (nižšie, «Príjem»). Hamlib tón mark transceivera neposkytuje: pri FSK sem zapíšte rovnakú hodnotu, aká je v menu transceivera.
 
 **FSK na DTR/RTS a zdieľaný port.** Port FSK je ten zvolený v **Porta FSK** (Port FSK); ak je prázdny, port PTT na linke, inak port CW na DTR/RTS (napr. rozhranie na COM2), inak port CAT. FSK, CW a PTT tak môžu byť na tom istom porte. Ak je zvolené FSK, ale linka alebo port nie sú k dispozícii, program **nevysiela** a oznámi to: s transceiverom v RTTY by zvuk AFSK dal len mark.
 
@@ -589,7 +589,7 @@ Pod prijatým textom, len v RTTY, je pole s 2–3 riadkami na písanie voľného
 
 ### Príjem
 
-V RTTY panel **Testo ricevuto** (Prijatý text) ukazuje text jadra IonoTTY od OK2ZAW a nad ním spektrum a **zvislý vodopád** ako v MMTTY a IonoTTY. V záhlaví panelu:
+V RTTY panel **Testo ricevuto** (Prijatý text) ukazuje vľavo text jadra IonoTTY od OK2ZAW a vpravo **stĺpec** so spektrom a **zvislým vodopádom**, **ladiacim krížom**, nastaveniami RTTY a ovládaním **ladenia transceivera** (pod krížom, alebo vedľa neho, keď je panel nízky). Stavový riadok je v záhlaví.
 
 | Prvok | Čo robí |
 |---|---|
@@ -598,8 +598,15 @@ V RTTY panel **Testo ricevuto** (Prijatý text) ukazuje text jadra IonoTTY od OK
 | AFC | dekodér sleduje stred dvojice v rozsahu ±60 Hz (vypnuté: ±20 Hz). Predvolene zapnuté |
 | ATC | vyrovnáva oba tóny: selektívny únik (miznutie jedného tónu) nespôsobí stratu znakov. Predvolene zapnuté |
 | { } | Repeat Match zapnutý alebo vypnutý. Predvolene zapnutý |
+| mark / shift | tóny v Hz: zapíšu sa a potvrdia klávesom Enter, alebo sa menia šípkami hore/dole a kolieskom (±5 Hz). Dekodér, vodopád, kríž aj filter transceivera sa im prispôsobia |
+| filter (napr. 250 Hz) | šírka načítaná z transceivera; kliknutie = úzky / široký |
+| Altre… (Ďalšie…) | otvorí Impostazioni › Radio, keyer e audio (Nastavenia › Transceiver, kľúčovač a zvuk) |
 
-AFC, ATC a { } platia hneď a zostávajú uložené.
+AFC, ATC, { }, mark a shift platia hneď a zostávajú uložené.
+
+**Ladiaci kríž.** Ako XY scope v MMTTY: mark kreslí vodorovnú elipsu (M), space zvislú (S). Pri správnom naladení sú obe elipsy rovné a tvoria kríž; keď sa nakláňajú a skracujú, signál je rozladený; keď jedna zmizne, shift je iný alebo daný tón chýba. Kríž používa nastavené tóny, nie tie, ktoré sleduje AFC, takže vidno, koľko ešte chýba do správneho naladenia.
+
+**Ladenie transceivera.** Pre toho, kto používa transceiver na diaľku a nemá ladiaci gombík pred sebou: **−** a **+** preladia transceiver o 1 kHz, 100 Hz alebo 10 Hz (pri podržaní ladia ďalej), koliesko myši nad panelom o 10 Hz (so Shiftom o 100 Hz); riadok RIT posúva len príjem po 10 Hz a kliknutie na «RIT» ho vynuluje. **Centra** (vycentrovať) prelaďuje transceiver, kým zachytený signál RTTY nepadne na nastavené tóny. Vo všetkých druhoch prevádzky funguje koliesko aj na frekvencii hore: mení sa číslica pod myšou. Počas vysielania sa transceiver neprelaďuje. Ak je panel príliš malý, tlačidlá sa nezobrazia a zostáva koliesko na frekvencii.
 
 ### Tri dekodéry
 
@@ -736,11 +743,13 @@ V pretekoch WAE slúži panel **QTC (WAE)** na odosielanie a prijímanie QTC. **
 | Invio / Ricezione (odosielanie / príjem) | či QTC odosielate, alebo prijímate |
 | informačný riadok | QTC vymenené s touto stanicou a koľko ich zostáva (maximum podľa propozícií, 10 vo WAE) |
 | 10 riadkov | hhmm, značka, číslo |
-| Prepara dal log (pripraviť z denníka) | vyplní riadky spojeniami ešte neodoslanými ako QTC (nie so samotnou stanicou), až do zostávajúceho maxima; vyplní sériu a prepne na Invio |
-| Trasmetti righe (odvysielať riadky) | odvysiela `QTC serie serie` a riadky |
+| Prepara dal log (pripraviť z denníka) | vyplní riadky spojeniami ešte neodoslanými ako QTC (nie so samotnou stanicou), až do zostávajúceho maxima; vyplní sériu a prepne na Invio. Ak je «Stazione» prázdna, vyberie poslednú stanicu z denníka, ktorej podľa pravidiel môžete QTC poslať; ak to nejde, povie prečo. To isté sa stane pri prepnutí na Invio s prázdnymi riadkami |
+| Trasmetti righe (odvysielať riadky) | odvysiela `QTC serie serie` a riadky; ak sú riadky prázdne, najprv ich pripraví a odvysiela ich až pri ďalšom kliknutí |
 | Registra serie (uložiť sériu) | uloží QTC a vyprázdni riadky |
 
 Pred uložením sa kontroluje: značka stanice, séria «číslo/riadky» so skutočne vyplnenými riadkami, platné časy hhmm (3 číslice sa doplnia na 4 nulou na začiatku), prítomnosť čísla, limit na stanicu. QTC sa započítavajú do skóre a do Cabrillo.
+
+**QTC v denníku.** Každé QTC má v denníku vlastný riadok, zoradený podľa času a v inej farbe: v stĺpci Modo je «QTC», v Nominativo stanica, s ktorou ste si ho vymenili, v stĺpcoch výmeny séria, čas, značka a číslo, na konci «QTC ricevuto» (prijaté QTC) alebo «QTC mandato» (odoslané QTC). Dvojklikom alebo pravým tlačidlom ho opravíte, klávesom Delete zmažete; Ctrl+Shift+Z vráti zmenu späť.
 
 **Okno QTC (Alt+Q).** Otvorí samostatné okno pre značku v poli, alebo ak je prázdne, pre posledné spojenie. Pre Európana sa otvorí v režime **Ricezione** (príjem): séria už má počet možných riadkov (napr. «/10», alebo «/3», ak ste už prijali 7) a kurzor na čísle série, ktoré udáva odosielateľ; riadky nad limit 10 QTC na stanicu sú vypnuté. V CW a SSB píšte diktované riadky (Enter na čísle = ďalší riadok); v RTTY klikajte na riadky prijatého textu alebo ich vložte do poľa «Riga» (riadok). **Ctrl+Enter** zapíše sériu. Mimo Európy (alebo keď zvolíte «Invio» – odosielanie) okno pripraví ďalšiu sériu z **frontu** ešte neodovzdaných spojení: najviac 10, nikdy spojenia samotnej stanice, v rámci QTC, ktoré s ňou zostávajú, s číslom série nasledujúcim po poslednom odoslanom; **Trasmetti serie** (odvysielať sériu) ju odošle (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (označiť ako odovzdané) ju zapíše a pripraví ďalšiu.
 
@@ -770,6 +779,10 @@ Zoznam transceiverov pochádza z načítanej knižnice Hamlib (inak z `data/haml
 Ak transceiver neodpovedá, program to sám skúša znova. Načítaná frekvencia sa zobrazí v páse; druh prevádzky transceivera mení druh prevádzky programu (v pretekoch len FT8/FT4, alebo s aktívnym WSJT-X, platí DATA/USB ako FT8/FT4). Program si pamätá poslednú frekvenciu na každom pásme a druhu prevádzky.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (až ±9900 Hz), zobrazený v stave transceivera.
+
+**Samostatný filter pre každý druh prevádzky.** Keď sa zmení druh prevádzky, z programu alebo na transceiveri, YA-CONTEST pošle transceiveru šírku filtra pre tento druh prevádzky: predvolene 600 Hz pre CW, 250 Hz pre RTTY, 2400 Hz pre SSB. **Ctrl+Shift+F** (alebo kliknutie na «Filtro … Hz» (Filter … Hz) v spodnej lište) prepína medzi úzkym a širokým filtrom; ak filter zmeníte na transceiveri, vaša voľba platí až do zmeny druhu prevádzky. Každý transceiver má svoje šírky: ak zvolí užšiu, než aká bola požadovaná, program skúsi nasledujúcu. Počas vysielania sa filter nemení; v AM a FM zostáva filter transceivera. Funguje s Hamlib (kábel aj sieť), rigctld a IP-TRX-CTRL, ak to transceiver umožňuje.
+
+**Filter RTTY a tóny.** Pri FSK (transceiver v režime RTTY) si filter vycentruje sám transceiver na svoj mark. Pri AFSK je transceiver v dátovom režime LSB a jeho filter má stred na 1500 Hz: s mark 2125 by filter 250 Hz tóny odrezal, preto program požiada o šírku, do ktorej sa zmestia (1700 Hz). Ak chcete mať pri AFSK naozaj 250 Hz, použite mark **1415** so shiftom 170: tóny padnú do stredu filtra.
 
 ### Sieťové transceivery so zvukom cez LAN
 
@@ -1270,7 +1283,7 @@ Zvláštnosti Cabrillo podľa propozícií:
 - stĺpec vysielača pre WRTC a multi-two;
 - CQ WW RTTY: «DX» pre stanice mimo USA a Kanady; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo o ADIF…** (Súbor › Importovať › Denník Cabrillo alebo ADIF…) pridá spojenia do otvorených pretekov, pričom preskočí už existujúce (rovnaká značka, pásmo, druh prevádzky a čas). **File › Importa › Definizione di contest N1MM (.udc)…** (Súbor › Importovať › Definícia pretekov N1MM (.udc)…) pridá preteky (uložené v `contest` v profile): skontrolujte body a násobiče, UDC ich neopisuje všetky.
+**Import.** **File › Importa › Log Cabrillo o ADIF…** (Súbor › Importovať › Denník Cabrillo alebo ADIF…) pridá spojenia do otvorených pretekov, pričom preskočí už existujúce (rovnaká značka, pásmo, druh prevádzky a čas). V pretekoch WAE sa z Cabrilla (aj z N1MM) načítajú aj **QTC**, prijaté i odoslané, bez opakovania tých, ktoré už v denníku sú. **File › Importa › Definizione di contest N1MM (.udc)…** (Súbor › Importovať › Definícia pretekov N1MM (.udc)…) pridá preteky (uložené v `contest` v profile): skontrolujte body a násobiče, UDC ich neopisuje všetky.
 
 Denník sa usporiadateľovi odosiela cez jeho web alebo e-mailom, s exportovaným súborom Cabrillo (alebo EDI).
 
@@ -1339,6 +1352,16 @@ Po OK sa preteky znova otvoria a body sa prepočítajú.
 | Tono mark (Hz) (tón mark, Hz) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Filtre transceivera)
+
+| Pole | Predvolené | Čo robí |
+|---|---|---|
+| Filtro per ogni modo (filter pre každý druh prevádzky) | zapnuté | pri každej zmene druhu prevádzky sa na transceiveri nastaví filter pre tento druh prevádzky |
+| CW, stretto / largo (Hz) (CW, úzky / široký, Hz) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, úzky / široký, Hz) | 250 / 500 | 200–3000, okolo tónov |
+| SSB, stretto / largo (Hz) (SSB, úzky / široký, Hz) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (Príjem CW)
 
 | Pole | Predvolené | Čo robí |
@@ -1346,7 +1369,7 @@ Po OK sa preteky znova otvoria a body sa prepočítajú.
 | Decodificatore CW (dekodér CW) | zapnuté | text CW zo zvukového vstupu |
 | DeepCW | zapnuté, kde je k dispozícii | zosivené, ak chýba model alebo ONNX Runtime (balík Windows 7) |
 | Numeri abbreviati (skrátené čísla) | zapnuté | v prijatom poradovom čísle N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (CW filter transceivera, Hz) | 500 | šírka filtra transceivera: dekodér v nej hľadá a vodopád ju zobrazuje |
+| Filtro CW della radio (Hz) (CW filter transceivera, Hz) | 500 | šírka použitá, keď transceiver svoju šírku neoznamuje: dekodér v nej hľadá a vodopád ju zobrazuje |
 | Pitch CW (Hz) (výška tónu CW, Hz) | 600 | výška tónu CW pri príjme nastavená na transceiveri |
 | Nominativo dal decodificatore (značka z dekodéra) | zapnuté | v S&P ide rozpoznaná značka sama do prázdneho poľa; v RUN sa len navrhne |
 | Decodifica guidata da MASTER.SCP e call history (dekódovanie riadené podľa MASTER.SCP a call history) | zapnuté | značky z dekodéra a zo skimmerov (CW a RTTY) porovnané s MASTER.SCP, call history, denníkom a band map; neisté s «?», prijatý text sa nikdy neprepisuje |
@@ -1389,7 +1412,7 @@ Sekcie **Macro CW** (Makrá CW) a **Macro RTTY** (Makrá RTTY) (každá 12 riadk
 |---|---|
 | File (Súbor) | Nové preteky, Otvoriť denník, Otvoriť priečinok denníkov; **Esporta** (Exportovať: Cabrillo, ADIF, EDI, CSV, štítky QSL, prehľad); **Importa** (Importovať: denník Cabrillo alebo ADIF, definícia N1MM, makrá N1MM); Odoslať celý denník do Club Log; Odoslať celý denník do QLog; Pripraviť denníky EDI na odoslanie; Kontrola propozícií; Koniec (Alt+E) |
 | Modifica (Úpravy) | Vrátiť poslednú zmenu denníka (Ctrl+Maiusc+Z); Upraviť vybrané alebo posledné spojenie (Ctrl+Maiusc+S); Zmazať vybrané spojenie (Canc); Nepočítať / znova počítať vybrané spojenie (X-QSO); Poznámka k rozpracovanému spojeniu (Alt+N) |
-| Visualizza (Zobraziť) | Násobiče podľa pásma a druhu prevádzky (Ctrl+M); Hodiny činnosti a prestávky (Ctrl+O); Priebeh rate (Ctrl+R); Skóre (Alt+S); Zobraziť/skryť band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Mapa vo VKV pretekoch áno/nie; Riadky denníka (všetky, posledných 5, 10, 15, 20); Rozloženie panelov; Písma a veľkosť; **Tema** (Motív: šesť motívov NBMODES plus Arancione, Verde a Rosso) |
+| Visualizza (Zobraziť) | Násobiče podľa pásma a druhu prevádzky (Ctrl+M); Hodiny činnosti a prestávky (Ctrl+O); Priebeh rate (Ctrl+R); Skóre (Alt+S); Zobraziť/skryť band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter transceivera úzky / široký (Ctrl+Shift+F); Mapa vo VKV pretekoch áno/nie; Riadky denníka (všetky, posledných 5, 10, 15, 20); Rozloženie panelov; Písma a veľkosť; **Tema** (Motív: šesť motívov NBMODES plus Arancione, Verde a Rosso) |
 | Impostazioni (Nastavenia) | Stanica; Údaje a kategória týchto pretekov; Transceiver, kľúčovač a zvuk; Sieť; Makrá a hlasové správy (s tlačidlom pre priečinok `voce`); **Banche dati** (Databázy: stiahnuť cty.dat a MASTER.SCP, otvoriť priečinok `dati`, zoznam IOTA: stránka na stiahnutie a priečinok, znova načítať databázy) |
 | Aiuto (Pomocník) | Používateľská príručka (Maiusc+F1; hľadanie v texte Ctrl+F, ďalší výskyt F3), Príručka v PDF, Klávesové skratky (Alt+H); Zmenené propozície, Skontrolovať propozície teraz; Aktualizácie programu (Skontrolovať teraz, Nainštalovať teraz, automatická kontrola, inštalácia pri zatvorení, skúšobné verzie); diagnostický súbor; Informácie a poďakovanie |
 
@@ -1414,6 +1437,7 @@ Sekcie **Macro CW** (Makrá CW) a **Macro RTTY** (Makrá RTTY) (každá 12 riadk
 | Ctrl+A | zobrazí alebo skryje mapu pásma / cluster |
 | Ctrl+O | hodiny činnosti a prestávky (kapitola 5) |
 | Ctrl+B / Ctrl+Shift+B | natočí rotátor k stanici / zastaví rotátor |
+| Ctrl+Shift+F | filter transceivera úzky / široký v CW, RTTY a SSB (kapitola 10) |
 | Ctrl+Shift+N | potlačenie šumu v SSB (RNNoise) zapnuté / vypnuté; počuť ho len v slúchadlách pripojených k PC (kapitola 9) |
 | Alt+F3 | spot do clustera pre značku v poli (alebo pre posledné QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: vlastná značka na aktuálnej frekvencii (overte, či to podmienky dovoľujú) |
@@ -1458,7 +1482,7 @@ Sekcie **Macro CW** (Makrá CW) a **Macro RTTY** (Makrá RTTY) (každá 12 riadk
 
 | Myš | Kde | Čo robí |
 |---|---|---|
-| kliknutie / pravé tlačidlo | tlačidlo druhu prevádzky | ďalší druh prevádzky / všetky druhy prevádzky |
+| kliknutie / pravé tlačidlo | tlačidlo druhu prevádzky | ďalší druh prevádzky (na KV aj RTTY) / všetky druhy prevádzky |
 | pravé tlačidlo | tlačidlo F | otvorí makro tohto klávesu |
 | kliknutie | pásmo v páse | QSY na toto pásmo |
 | kliknutie / Ctrl+kliknutie | stav zosilňovača | OPER/STBY / reset poplachov |

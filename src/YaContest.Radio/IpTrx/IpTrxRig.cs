@@ -46,6 +46,9 @@ public sealed class IpTrxRig : IRig
 
     public event Action<IRig>? FrequencyChanged;
     public event Action<IRig>? ModeChanged;
+    public event Action<IRig>? FilterChanged;
+    int _filterHz;
+    public int FilterHz => _filterHz;
     public event Action<DeviceStatus, string>? StatusChanged;
 
     void OnState(IpTrxState st, string text)
@@ -79,6 +82,7 @@ public sealed class IpTrxRig : IRig
             try { FrequencyChanged?.Invoke(this); } catch { }
         if (old.Mode != n.Mode || old.Raw != n.Raw)
             try { ModeChanged?.Invoke(this); } catch { }
+        if (t.PassbandHz != _filterHz) { _filterHz = t.PassbandHz; try { FilterChanged?.Invoke(this); } catch { } }
     }
 
     Mode MapReadMode(string raw)
@@ -114,6 +118,14 @@ public sealed class IpTrxRig : IRig
         _commanded = (m, mode);
         _c.SetFreqMode(0, m);
         Publish(_st with { Mode = mode, Raw = m });
+        return Task.CompletedTask;
+    }
+
+    public Task SetFilterAsync(string rawMode, int hz)
+    {
+        if (hz <= 0) return Task.FromException(new ArgumentOutOfRangeException(nameof(hz)));
+        try { EnsureNotTransmitting("il filtro"); } catch (Exception ex) { return Task.FromException(ex); }
+        if (_st.Raw == rawMode) _c.SetPassband(rawMode, hz);
         return Task.CompletedTask;
     }
 

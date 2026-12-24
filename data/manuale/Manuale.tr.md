@@ -142,7 +142,7 @@ Yukarıdan aşağıya:
 ### Telsiz şeridi
 
 - **Frekans** kHz cinsinden, telsizden okunur.
-- **Mod düğmesi**. Tıklama: yarışmanın modları arasından bir sonraki mod. Sağ tıklama: tüm modlar (CW, SSB, RTTY, PSK, FT8, FT4, FM). Kuralların öngörmediği bir mod «non previsto dal regolamento: QSO a 0 punti» (kurallarda öngörülmemiş: QSO 0 puan) olarak işaretlenir.
+- **Mod düğmesi**. Tıklama: yarışmanın modları arasından bir sonraki mod; HF'de, yarışma öngörmese bile RTTY'den de geçilir (bir uyarı QSO'ların 0 puan olduğunu hatırlatır). Sağ tıklama: tüm modlar (CW, SSB, RTTY, PSK, FT8, FT4, FM). Kuralların öngörmediği bir mod «non previsto dal regolamento: QSO a 0 punti» (kurallarda öngörülmemiş: QSO 0 puan) olarak işaretlenir.
 - **RUN / S&P**. Tıklama: biri ile diğeri arasında geçiş (Alt+U ile de). RUN'da düğme sarıdır.
 - **TUNE**: akort için taşıyıcı (bölüm 10). Akort sırasında düğmenin rengi değişir ve saniyeleri sayar.
 - **Telsiz durumu**: telsiz adı ve bağlantı durumu, split, RIT, keyer ve CW hızı, rotorun azimutu, olası RTTY hataları.
@@ -531,7 +531,7 @@ Yapılandırılmış bir CW keyer gerekir; başka bir modda program «Tastiera C
 
 **Decodificatore CW** (CW çözücü) açıkken (varsayılan) CW modunda **Testo ricevuto** (Alınan metin) paneli, telsizin ses girişinden çözülen metni, üstünde **yatay şelale** ile gösterir. Çözücü, IZ0JNY'nin CWKey'inden gelir.
 
-- Çözücü, **Pitch CW** (varsayılan 600 Hz) etrafındaki **Filtro CW della radio** (Telsizin CW filtresi; varsayılan 500 Hz) içinde sinyale kilitlenir ve onu izler.
+- Çözücü, **Pitch CW** (varsayılan 600 Hz) etrafında, telsizden okunan CW filtresinin içinde (telsiz bunu bildirmiyorsa **Filtro CW della radio** (Telsizin CW filtresi) alanına yazılan, varsayılan 500 Hz) sinyale kilitlenir ve onu izler.
 - **DeepCW** (e04'ün sinir ağı, IZ0JNY'nin aktarımı) zayıf ve QSB'li sinyalleri çok daha iyi kopyalar, metinde yaklaşık 2 saniye gecikmeyle; hız ve kilitlenme klasik çözücüde kalır. Windows 7 paketinde yoktur.
 - Panelin durum satırı hızı (kilitlenene kadar «~» ile), çözülen frekansı, pitch'i, SNR'yi ve DeepCW'nin etkin olup olmadığını gösterir.
 
@@ -551,7 +551,7 @@ Panel başlığındaki açılır menü görünen saniyeleri seçer: 3, 5, 8, 10,
 
 **Çözücüden çağrı işaretleri.** Program çözülen metni okur ve çağrı işaretini gerçek sinyallerde olduğu gibi «yapışık» geldiğinde bile çıkarır: «CQCQW3RJ W3R J W3RJ» içinde öne yapışmış CQ'yu ayırır, bölünmüş parçaları birleştirir («W3R J» → W3RJ) ve en çok tekrarlanan biçimi tutar. Bir çağrı işareti iki kez geldiyse veya CQ, TEST, DE ya da QRZ'den sonra geldiyse geçerlidir; MASTER.SCP, call history ve log onu doğrular (veritabanlarının tanımadığı bir işaret hem tekrarlanmış hem de CQ'dan sonra gelmiş olmalıdır). Tanıdığında çağrı işareti alınan metinde **yeşil** olur («CQCQW3RJ» üzerine tıklama W3RJ'yi alana koyar), alanın altında ve check partial'ın en üstünde **«Dal decodificatore: W3RJ (CQ)»** (Çözücüden; tıklama = alana) görünür ve band map'te frekansında bir **SKM** spotu oluşur. **S&P**'de çağrı işareti alanı boşsa işaret oraya kendiliğinden gider (**Nominativo dal decodificatore** (Çözücüden çağrı işareti) kutusu, varsayılan açık; tekrar için asla); **RUN**'da alana dokunulmaz: bir tıklama yeterlidir. 150 Hz'den fazla bir QSY'den sonra her şey baştan başlar.
 
-**Ses skimmer'ı (alıcının geçiş bandı).** Kutu açıkken (varsayılan), telsizin aynı sesi bir skimmer'a da gider; bu skimmer yalnızca pitch'teki sinyali değil, **filtre içindeki tüm CW'leri birlikte** çözer (200 ile 3200 Hz arası ton, en fazla 8 sinyal, önce en güçlüler, aralarında yalnızca 70 Hz olsa bile). **CQ veya TEST** çağıran (örn. «CQ IZ0JNY», «TEST IZ0JNY») ya da tekrarlanan çağrı işaretleri band map'e **SKM** spotu olarak (açık mavi eşkenar dörtgen, «SKM nn wpm») gerçek frekansta girer: dial + (ton − pitch), CW-R'de ters. Daha fazlasını görmek için geniş filtre (2,4–3 kHz) iyidir; gönderme sırasında skimmer dinlemez ve her QSY'de yeniden başlar. Panelin durum satırı kaç kanalın açık olduğunu ve kaç spot verdiğini söyler. 500 Hz'de gürültünün yaklaşık 5 dB üstündeki temiz sinyalleri (31 Hz'lik kendi kanalında yaklaşık 10 dB) 38 WPM'de bile iyi kaldırır; QRM, güçlü QSB veya düzensiz el manipülasyonunda karakterleri kaybedebilir veya yanlış okuyabilir, bu yüzden yalnızca tekrarlanan veya CQ/TEST'ten sonra gelen geçerlidir.
+**Ses skimmer'ı (alıcının geçiş bandı).** Kutu açıkken (varsayılan), telsizin aynı sesi bir skimmer'a da gider; bu skimmer yalnızca pitch'teki sinyali değil, **filtre içindeki tüm CW'leri birlikte** çözer (200 ile 3200 Hz arası ton, en fazla 8 sinyal, önce en güçlüler, aralarında yalnızca 70 Hz olsa bile). **CQ veya TEST** çağıran (örn. «CQ IZ0JNY», «TEST IZ0JNY») ya da tekrarlanan çağrı işaretleri band map'e **SKM** spotu olarak (açık mavi eşkenar dörtgen, «SKM nn wpm») gerçek frekansta girer: dial + (ton − pitch), CW-R'de ters. Daha fazlasını görmek için geniş filtre (2,4–3 kHz) iyidir: CW'de varsayılan filtre 600 Hz'dir, Ctrl+Shift+F ile veya ayarlardan (bölüm 10) genişletilir; gönderme sırasında skimmer dinlemez ve her QSY'de yeniden başlar. Panelin durum satırı kaç kanalın açık olduğunu ve kaç spot verdiğini söyler. 500 Hz'de gürültünün yaklaşık 5 dB üstündeki temiz sinyalleri (31 Hz'lik kendi kanalında yaklaşık 10 dB) 38 WPM'de bile iyi kaldırır; QRM, güçlü QSB veya düzensiz el manipülasyonunda karakterleri kaybedebilir veya yanlış okuyabilir, bu yüzden yalnızca tekrarlanan veya CQ/TEST'ten sonra gelen geçerlidir.
 
 **MASTER.SCP ve call history ile yönlendirilen çözme.** Varsayılan olarak açık olan kutuyla (Impostazioni › Radio, keyer e audio, CW ve RTTY için geçerli) çözücünün ve skimmer'ların çağrı işaretleri, duyulması beklenenlerle karşılaştırılır: MASTER.SCP/Master.dta, call history, logda zaten bulunan çağrı işaretleri ve band map'tekiler (son ikisi daha ağır basar). Karşılaştırma modun tipik hatalarını hesaba katar: CW'de karıştırılmış, kaybolmuş veya fazladan nokta ve çizgiler (E↔T, S↔H, H↔5), önde veya arkada fazladan bir E veya T, bölünmüş bir karakter ya da birleşmiş iki karakter (W → AT), tanınmayan bir karakter «*»; RTTY'de kaybolan harf/rakam geçişi (DLQABC → DL1ABC) ve kodun yanlış bitleri; ikisinde de kaybolan boşluk yüzünden yapışmış sözcükler («DL1ABCTEST»). Aynı çağrı işaretinin farklı hatalı birkaç kopyası toplanır. Kurallar: zaten bir listede bulunan okunmuş bir çağrı işareti, çok daha güçlü kanıtlar olmadıkça **değiştirilmez**; biçimi doğru olup hiçbir listede olmayan bir çağrı işareti (**yeni istasyon**) olduğu gibi, **«?»** ile kalır ve yalnızca aday zaten logda veya band map'te ise düzeltilir; çağrı işareti olmayan bir metin («TDL1ABC», «W*WP») yalnızca aday açıkça en olası olandıysa düzeltilir. **Alınan metin asla yeniden yazılmaz**: panelde çözülmüş metin kalır; «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» önerisi okunan metni yanında gösterir; **belirsiz** bir çağrı işareti **«?»** ile ve daha soluk görünür, S&P'de yalnızca düzeltme olmadan birkaç kez aynı gelmişse (yeni istasyon) alana kendiliğinden gider, belirsiz bir düzeltmeyse asla; band map'te belirsiz bir SKM spotu «?» ve «forse …» (belki …, en olası alternatif) ile italik görünür, düzeltilmiş olanın yorumunda «letto …» (okunan …) bulunur. RTTY'de CQ/TEST/DE/QRZ'den sonra çağrılan ya da tekrarlanan çağrı işaretleri (Repeat Match'in { } sözcükleri içinde de) vurgulanır ve CW'deki gibi önerilir, ama alan kendiliğinden dolmaz. Veritabanlarını yasaklayan yarışmalarda (örn. WRTC) yalnızca logdaki çağrı işaretleri kullanılır. Test tezgâhında ölçümler (`YaBench calls`, MASTER.SCP'den gerçek çağrı işaretleriyle sentetik ses, beşte biri yeni istasyon olarak listeden çıkarılmış): CW'de doğru çağrı işaretleri %52'den %55'e (band map ile %58), RTTY'de DeepRTTY ile %66'dan %68'e (band map ile %73; −12 dB'de %24'ten %34'e, band map ile %48), hiçbir doğru çağrı işareti yanlışa çevrilmedi ve hiçbir yeni istasyon bozulmadı; ayrıntılar tools/bench/README.md içinde.
 
@@ -568,7 +568,7 @@ Panel başlığındaki açılır menü görünen saniyeleri seçer: 3, 5, 8, 10,
 | fsk-rts | RTS hattında FSK |
 | fsk-uart | 45,45 baud'da bir seri porttan FSK |
 
-**Tono mark** (Mark tonu; varsayılan 2125 Hz; eski telsizler için 1275 kullanılabilir) ve **Shift** (varsayılan 170 Hz), AFSK gönderimi ve alım için geçerlidir.
+**Tono mark** (Mark tonu; varsayılan 2125 Hz; eski telsizler için 1275 kullanılabilir) ve **Shift** (varsayılan 170 Hz), AFSK gönderimi ve alım için geçerlidir. RTTY sütunundan da değiştirilir (aşağıda, «Alım»). Hamlib telsizin mark tonunu vermez: FSK'da buraya telsizin menüsündeki değerin aynısını yazın.
 
 **DTR/RTS üzerinde FSK ve paylaşılan port.** FSK portu, **Porta FSK** (FSK portu) içinde seçilendir; boşsa hat üzerindeki PTT'nin portu, değilse DTR/RTS üzerindeki CW'nin portu (örn. COM2'deki bir arayüz), değilse CAT portu. Böylece FSK, CW ve PTT aynı portta olabilir. FSK seçilmiş ama hat veya port kullanılamıyorsa program **gönderim yapmaz** ve bunu söyler: telsiz RTTY'deyken AFSK sesi yalnızca mark verirdi.
 
@@ -589,7 +589,7 @@ Alınan metnin altında, yalnızca RTTY'de, MMTTY'nin gönderim penceresi gibi s
 
 ### Alım
 
-RTTY'de **Testo ricevuto** (Alınan metin) paneli, OK2ZAW'ın IonoTTY motorunun metnini, üstünde MMTTY ve IonoTTY'deki gibi spektrum ve **dikey şelale** ile gösterir. Panel başlığında:
+RTTY'de **Testo ricevuto** (Alınan metin) paneli solda OK2ZAW'ın IonoTTY motorunun metnini, sağda ise spektrum ve **dikey şelale**, **ayar haçı**, RTTY ayarları ve **telsizin frekans ayarı** düğmelerini içeren bir **sütun** gösterir (ayarlar ve düğmeler haçın altında, panel alçaksa yanındadır). Durum satırı başlıktadır.
 
 | Komut | Ne yapar |
 |---|---|
@@ -598,8 +598,15 @@ RTTY'de **Testo ricevuto** (Alınan metin) paneli, OK2ZAW'ın IonoTTY motorunun 
 | AFC | çözücü çiftin merkezini ±60 Hz içinde izler (kapalı: ±20 Hz). Varsayılan açık |
 | ATC | iki tonu dengeler: seçici fading (kaybolan bir ton) karakter kaybına yol açmaz. Varsayılan açık |
 | { } | Repeat Match açık veya kapalı. Varsayılan açık |
+| mark / shift | Hz cinsinden tonlar: yazılıp Enter ile onaylanır ya da yukarı/aşağı oklar ve tekerlekle değiştirilir (±5 Hz). Çözücü, şelale, haç ve telsizin filtresi onları izler |
+| filtre (örn. 250 Hz) | telsizden okunan genişlik; tıklama = dar / geniş |
+| Altre… (Diğer…) | Impostazioni › Radio, keyer e audio (Ayarlar › Telsiz, keyer ve ses) penceresini açar |
 
-AFC, ATC ve { } hemen geçerli olur ve kaydedilir.
+AFC, ATC, { }, mark ve shift hemen geçerli olur ve kaydedilir.
+
+**Ayar haçı.** MMTTY'nin XY scope'u gibi: mark yatay bir elips (M), space dikey bir elips (S) çizer. Ayar doğruyken iki elips düzgündür ve haç oluşturur; eğilip kısalıyorlarsa sinyal ayarda değildir; biri kaybolursa shift farklıdır veya o ton yoktur. Haç, AFC'nin izlediği tonları değil ayarlanmış tonları kullanır; böylece ne kadar kaldığı görülür.
+
+**Telsizin frekans ayarı.** Telsizi uzaktan kullanan ve ayar düğmesi elinin altında olmayanlar için: **−** ve **+** telsizi 1 kHz, 100 Hz veya 10 Hz kaydırır (basılı tutulursa devam eder), panelin üzerinde fare tekerleği 10 Hz kaydırır (Shift ile 100 Hz); RIT satırı yalnızca alımı 10 Hz kaydırır, «RIT» üzerine tıklamak onu sıfırlar. **Centra** (Ortala), kilitlenilen RTTY sinyali ayarlanmış tonlara oturana kadar telsizi kaydırır. Tekerlek tüm modlarda üstteki frekansın üzerinde de çalışır: farenin altındaki basamak değişir. Gönderme sırasında telsizin frekansı değişmez. Panel çok küçükse düğmeler görünmez, geriye frekans üzerindeki tekerlek kalır.
 
 ### Üç çözücü
 
@@ -736,11 +743,13 @@ WAE yarışmalarında **QTC (WAE)** paneli QTC göndermek ve almak için kullan�
 | Invio / Ricezione (Gönderim / Alım) | QTC'leri gönderiyor musunuz yoksa alıyor musunuz |
 | bilgi satırı | o istasyonla alışverişi yapılan QTC'ler ve kaç tane kaldığı (kuralların maksimumu, WAE'de 10) |
 | 10 satır | hhmm, çağrı işareti, numara |
-| Prepara dal log (Logdan hazırla) | satırları henüz QTC olarak gönderilmemiş QSO'larla doldurur (istasyonun kendisiyle olanlar hariç), kalan maksimuma kadar; seriyi doldurur ve Invio'ya geçer |
-| Trasmetti righe (Satırları gönder) | `QTC serie serie` ve satırları gönderir |
+| Prepara dal log (Logdan hazırla) | satırları henüz QTC olarak gönderilmemiş QSO'larla doldurur (istasyonun kendisiyle olanlar hariç), kalan maksimuma kadar; seriyi doldurur ve Invio'ya geçer. «Stazione» (İstasyon) boşsa logda kuralların QTC göndermeye izin verdiği son istasyonu seçer; bu mümkün değilse nedenini söyler. Satırlar boşken Invio'ya geçildiğinde de aynısı olur |
+| Trasmetti righe (Satırları gönder) | `QTC serie serie` ve satırları gönderir; satırlar boşsa önce onları hazırlar, bir sonraki tıklamada gönderir |
 | Registra serie (Seriyi kaydet) | QTC'leri kaydeder ve satırları boşaltır |
 
 Kaydetmeden önce şunlar kontrol edilir: istasyonun çağrı işareti, gerçekten doldurulmuş satırlarla «numara/satır» serisi, geçerli hhmm saatleri (3 rakam önüne sıfır eklenerek 4 olur), numaranın varlığı, istasyon başına sınır. QTC'ler skora ve Cabrillo'ya girer.
+
+**Logda QTC'ler.** Her QTC'nin logda zaman sırasına göre ve farklı renkte kendi satırı vardır: Modo (Mod) sütununda «QTC», Nominativo (Çağrı işareti) sütununda QTC alışverişini yaptığınız istasyon, değişim sütunlarında seri, saat, çağrı işareti ve numara, en sonda «QTC ricevuto» (QTC alındı) veya «QTC mandato» (QTC gönderildi) yer alır. Düzeltmek için çift tıklama veya sağ tıklama, silmek için Del; Ctrl+Shift+Z geri alır.
 
 **QTC penceresi (Alt+Q).** Alandaki çağrı işareti için ya da alan boşsa son QSO için ayrı bir pencere açar. Avrupalıysanız **Ricezione** (Alım) konumunda açılır: seride olası satır sayısı zaten vardır (örn. «/10», ya da zaten 7 aldıysanız «/3») ve imleç, gönderenin bildirdiği seri numarasındadır; istasyon başına 10 QTC sınırını aşan satırlar kapalıdır. CW ve SSB'de dikte edilen satırları yazın (numarada Enter = sonraki satır); RTTY'de alınan metnin satırlarına tıklayın ya da onları «Riga» (Satır) alanına yapıştırın. **Ctrl+Enter** seriyi kaydeder. Avrupa dışından (ya da «Invio» (Gönderim) seçildiğinde) pencere bir sonraki seriyi henüz aktarılmamış QSO'ların **kuyruğundan** hazırlar: en çok 10, asla istasyonun kendisiyle yapılan QSO'lar değil, onunla kalan QTC'ler içinde, seri numarası en son gönderileni izler; **Trasmetti serie** (Seriyi gönder) onu gönderir (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Aktarıldı olarak işaretle) kaydeder ve bir sonrakini hazırlar.
 
@@ -770,6 +779,10 @@ Telsiz listesi yüklü Hamlib kütüphanesinden gelir (yoksa `data/hamlib_rigs.c
 Telsiz yanıt vermezse program kendiliğinden yeniden dener. Okunan frekans şeride gider; telsizin modu programın modunu değiştirir (yalnızca FT8/FT4 olan bir yarışmada veya WSJT-X etkinken DATA/USB, FT8/FT4 sayılır). Program her bant ve mod için son frekansı hatırlar.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (±9900 Hz'e kadar), telsiz durumunda gösterilir.
+
+**Her mod için ayrı filtre.** Mod programdan veya telsizden değiştiğinde YA-CONTEST telsize o modun filtre genişliğini gönderir: varsayılan olarak CW'de 600 Hz, RTTY'de 250 Hz, SSB'de 2400 Hz. **Ctrl+Shift+F** (veya alttaki çubukta «Filtro … Hz» üzerine tıklama) dardan genişe ve genişten dara geçirir; filtreyi telsizden değiştirirseniz seçiminiz mod değişene kadar korunur. Her telsizin kendi genişlikleri vardır: istenenden daha dar birini seçerse program bir sonrakini dener. Gönderme sırasında filtreye dokunulmaz; AM ve FM'de telsizinki kalır. Telsiz izin veriyorsa Hamlib (kablo ve ağ), rigctld ve IP-TRX-CTRL ile çalışır.
+
+**RTTY filtresi ve tonlar.** FSK'da (telsiz RTTY modunda) filtreyi telsiz kendi mark'ına göre ortalar. AFSK'da telsiz LSB veri modundadır ve filtresinin merkezi 1500 Hz'dir: mark 2125 iken 250 Hz'lik bir filtre tonları keserdi, bu yüzden program onları içine alan genişliği (1700 Hz) ister. AFSK'da gerçekten 250 Hz kullanmak için mark **1415** ve shift 170 kullanın: tonlar filtrenin ortasına düşer.
 
 ### LAN sesli ağ telsizleri
 
@@ -1270,7 +1283,7 @@ Kurallara göre Cabrillo'nun özellikleri:
 - WRTC ve multi-two için verici sütunu;
 - CQ WW RTTY: ABD ve Kanada dışındaki istasyonlar için «DX»; IOTA: CATEGORY-DXPEDITION.
 
-**İçe aktarma.** **File › Importa › Log Cabrillo o ADIF…** (Dosya › İçe aktar › Cabrillo veya ADIF logu…) QSO'ları açık yarışmaya ekler, zaten mevcut olanları (aynı çağrı işareti, bant, mod ve saat) atlar. **File › Importa › Definizione di contest N1MM (.udc)…** (Dosya › İçe aktar › N1MM yarışma tanımı) bir yarışma ekler (profilde `contest` içine kaydedilir): puanları ve çarpanları kontrol edin, UDC hepsini tanımlamaz.
+**İçe aktarma.** **File › Importa › Log Cabrillo o ADIF…** (Dosya › İçe aktar › Cabrillo veya ADIF logu…) QSO'ları açık yarışmaya ekler, zaten mevcut olanları (aynı çağrı işareti, bant, mod ve saat) atlar. WAE yarışmalarında Cabrillo'dan (N1MM'inki dahil) alınan ve gönderilen **QTC'ler** de, zaten mevcut olanlar tekrarlanmadan eklenir. **File › Importa › Definizione di contest N1MM (.udc)…** (Dosya › İçe aktar › N1MM yarışma tanımı) bir yarışma ekler (profilde `contest` içine kaydedilir): puanları ve çarpanları kontrol edin, UDC hepsini tanımlamaz.
 
 Logun organizatöre gönderilmesi, dışa aktarılan Cabrillo (veya EDI) dosyasıyla organizatörün sitesinden veya e-postayla yapılır.
 
@@ -1339,6 +1352,16 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 | Tono mark (Hz) (Mark tonu) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Telsizin filtreleri)
+
+| Kutu | Varsayılan | Ne yapar |
+|---|---|---|
+| Filtro per ogni modo (Her mod için filtre) | açık | her mod değişiminde telsiz o modun filtresini alır |
+| CW, stretto / largo (Hz) (CW, dar / geniş) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, dar / geniş) | 250 / 500 | 200–3000, tonların etrafında |
+| SSB, stretto / largo (Hz) (SSB, dar / geniş) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (CW alımı)
 
 | Kutu | Varsayılan | Ne yapar |
@@ -1346,7 +1369,7 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 | Decodificatore CW (CW çözücü) | açık | ses girişinden CW metni |
 | DeepCW | bulunduğu yerde açık | model veya ONNX Runtime yoksa gri (Windows 7 paketi) |
 | Numeri abbreviati (Kısaltılmış sayılar) | açık | alınan seri numarasında N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (Telsizin CW filtresi) | 500 | telsiz filtresinin genişliği: çözücü orada arar ve şelale onu gösterir |
+| Filtro CW della radio (Hz) (Telsizin CW filtresi) | 500 | telsiz kendi genişliğini bildirmediğinde kullanılan genişlik: çözücü orada arar ve şelale onu gösterir |
 | Pitch CW (Hz) | 600 | telsizde ayarlı alım CW tonu |
 | Nominativo dal decodificatore (Çözücüden çağrı işareti) | açık | S&P'de tanınan çağrı işareti boş alana kendiliğinden gider; RUN'da yalnızca önerilir |
 | Decodifica guidata da MASTER.SCP e call history (MASTER.SCP ve call history ile yönlendirilen çözme) | açık | çözücünün ve skimmer'ların (CW ve RTTY) çağrı işaretleri MASTER.SCP, call history, log ve band map ile karşılaştırılır; belirsizler «?» ile, alınan metin asla yeniden yazılmaz |
@@ -1388,8 +1411,8 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Menü | Seçenekler |
 |---|---|
 | File (Dosya) | Yeni yarışma, Log aç, Log klasörünü aç; **Esporta** (Dışa aktar: Cabrillo, ADIF, EDI, CSV, QSL etiketleri, özet); **Importa** (İçe aktar: Cabrillo veya ADIF logu, N1MM tanımı, N1MM makroları); Tüm logu Club Log'a gönder; Tüm logu QLog'a gönder; EDI loglarını gönderime hazırla; Kural denetimi; Çıkış (Alt+E) |
-| Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Maiusc+Z); Seçili veya son QSO'yu değiştir (Ctrl+Maiusc+S); Seçili QSO'yu sil (Canc); Seçili QSO'yu sayma / yeniden say (X-QSO); Devam eden QSO için not (Alt+N) |
-| Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
+| Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Shift+Z); Seçili veya son QSO'yu değiştir (Ctrl+Shift+S); Seçili QSO'yu sil (Del); Seçili QSO'yu sayma / yeniden say (X-QSO); Devam eden QSO için not (Alt+N) |
+| Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); Telsiz filtresi dar / geniş (Ctrl+Shift+F); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
 | Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar (`voce` klasörü düğmesiyle); **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle) |
 | Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1; metinde arama Ctrl+F, sonraki sonuç F3), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemeleri (Şimdi denetle, Şimdi kur, otomatik denetim, kapanışta kurulum, deneme sürümleri); tanılama dosyası; Bilgi ve teşekkürler |
 
@@ -1414,6 +1437,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Ctrl+A | bandmap / cluster'ı gösterir veya gizler |
 | Ctrl+O | etkinlik saatleri ve molalar (bölüm 5) |
 | Ctrl+B / Ctrl+Shift+B | rotoru istasyona çevirir / rotoru durdurur |
+| Ctrl+Shift+F | CW, RTTY ve SSB'de telsiz filtresi dar / geniş (bölüm 10) |
 | Ctrl+Shift+N | SSB'de gürültü azaltma (RNNoise) açık / kapalı; yalnızca bilgisayara bağlı kulaklıktan duyulur (bölüm 9) |
 | Alt+F3 | alandaki çağrı işareti (veya son QSO) için cluster'a spot |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: kendi çağrı işaretiniz mevcut frekansta (kuralların buna izin verdiğini kontrol edin) |
@@ -1458,7 +1482,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 
 | Fare | Nerede | Ne yapar |
 |---|---|---|
-| tıklama / sağ tıklama | mod düğmesi | sonraki mod / tüm modlar |
+| tıklama / sağ tıklama | mod düğmesi | sonraki mod (HF'de RTTY de) / tüm modlar |
 | sağ tıklama | F düğmesi | o tuşun makrosunu açar |
 | tıklama | şeritteki bant | o banda QSY |
 | tıklama / Ctrl+tıklama | amplifikatör durumu | OPER/STBY / alarmları sıfırlama |

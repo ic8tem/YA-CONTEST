@@ -142,7 +142,7 @@ De sus în jos:
 ### Banda stației
 
 - **Frecvența** în kHz, citită din stație.
-- **Butonul modului**. Clic: modul următor dintre cele ale concursului. Clic dreapta: toate modurile (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un mod pe care regulamentul nu îl prevede este marcat «non previsto dal regolamento: QSO a 0 punti» (neprevăzut în regulament: QSO cu 0 puncte).
+- **Butonul modului**. Clic: modul următor dintre cele ale concursului; în HF se trece și prin RTTY când concursul nu îl prevede (un avertisment amintește că QSO-urile valorează 0 puncte). Clic dreapta: toate modurile (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un mod pe care regulamentul nu îl prevede este marcat «non previsto dal regolamento: QSO a 0 punti» (neprevăzut în regulament: QSO cu 0 puncte).
 - **RUN / S&P**. Clic: trece de la unul la celălalt (și Alt+U). În RUN butonul este galben.
 - **TUNE**: purtătoare pentru acord (capitolul 10). În timpul acordului butonul își schimbă culoarea și numără secundele.
 - **Starea stației**: numele stației și starea conexiunii, split, RIT, keyerul și viteza CW, azimutul rotorului, eventualele erori RTTY.
@@ -531,7 +531,7 @@ Este nevoie de un keyer CW configurat; în alt mod programul spune «Tastiera CW
 
 Cu **Decodificatore CW** (Decodor CW) pornit (implicit), în modul CW panoul **Testo ricevuto** (Text recepționat) arată textul decodat de la intrarea audio a stației, cu **cascada orizontală** deasupra. Decodorul provine din CWKey de IZ0JNY.
 
-- Decodorul se sincronizează pe semnal în interiorul **Filtro CW della radio** (Filtrul CW al stației; implicit 500 Hz) în jurul **Pitch CW** (implicit 600 Hz) și îl urmărește.
+- Decodorul se sincronizează pe semnal în interiorul filtrului CW citit de la stație (dacă stația nu îl comunică, cel scris în **Filtro CW della radio** (Filtrul CW al stației), implicit 500 Hz) în jurul **Pitch CW** (implicit 600 Hz) și îl urmărește.
 - **DeepCW** (rețea neuronală de e04, portare de IZ0JNY) copiază mult mai bine semnalele slabe și cu QSB, cu circa 2 secunde de întârziere a textului; viteza și sincronizarea rămân ale decodorului clasic. Nu există în pachetul pentru Windows 7.
 - Rândul de stare al panoului arată viteza (cu «~» cât timp nu este sincronizat), frecvența decodată, pitch-ul, SNR și dacă DeepCW este activ.
 
@@ -551,7 +551,7 @@ Textul decodat nu arată orele; cu orele UTC ajunge în fișierul `log/decodific
 
 **Indicative din decodor.** Programul citește textul decodat și extrage indicativul chiar și când sosește «lipit», cum se întâmplă cu semnalele reale: în «CQCQW3RJ W3R J W3RJ» desparte CQ lipit în față, reunește bucățile rupte («W3R J» → W3RJ) și păstrează forma repetată de mai multe ori. Un indicativ e valabil dacă a sosit de două ori sau după CQ, TEST, DE sau QRZ; MASTER.SCP, call history și logul îl confirmă (unul pe care bazele de date nu-l cunosc trebuie să fie și repetat, și după CQ). Când îl recunoaște, indicativul devine **verde** în textul recepționat (clicul pe «CQCQW3RJ» pune W3RJ în câmp), sub câmp și în capul check partial apare **«Dal decodificatore: W3RJ (CQ)»** (Din decodor; clic = în câmp) și în band map apare un spot **SKM** pe frecvența lui. În **S&P**, dacă câmpul indicativului e gol, indicativul ajunge acolo singur (caseta **Nominativo dal decodificatore** (Indicativ din decodor), implicit pornită; niciodată pentru o dublură); în **RUN** câmpul nu se atinge: ajunge un clic. După un QSY de peste 150 Hz se reia de la capăt.
 
-**Skimmer audio (banda de trecere a receptorului).** Cu caseta pornită implicit, același audio al stației merge și la un skimmer care decodează **împreună toate CW-urile din filtru** (de la 200 la 3200 Hz de notă, până la 8 semnale, cele mai puternice primele, separate chiar și doar cu 70 Hz), nu doar pe cel de pe pitch. Indicativele care cheamă **CQ sau TEST** (ex. «CQ IZ0JNY», «TEST IZ0JNY») sau care se repetă intră în band map ca spoturi **SKM** (romb albastru deschis, «SKM nn wpm»), pe frecvența reală: dial + (notă − pitch), inversat în CW-R. Ca să vezi mai multe, e bine filtrul larg (2,4–3 kHz); în timpul emisiei skimmerul nu ascultă și la fiecare QSY o ia de la capăt. Rândul de stare al panoului spune câte canale sunt deschise și câte spoturi a dat. Face față bine semnalelor curate de la circa 5 dB peste zgomot în 500 Hz (circa 10 dB în canalul lui de 31 Hz), chiar și la 38 WPM; cu QRM, QSB puternic sau manipulare manuală neregulată poate pierde sau greși caractere, de aceea contează doar ce se repetă sau urmează după CQ/TEST.
+**Skimmer audio (banda de trecere a receptorului).** Cu caseta pornită implicit, același audio al stației merge și la un skimmer care decodează **împreună toate CW-urile din filtru** (de la 200 la 3200 Hz de notă, până la 8 semnale, cele mai puternice primele, separate chiar și doar cu 70 Hz), nu doar pe cel de pe pitch. Indicativele care cheamă **CQ sau TEST** (ex. «CQ IZ0JNY», «TEST IZ0JNY») sau care se repetă intră în band map ca spoturi **SKM** (romb albastru deschis, «SKM nn wpm»), pe frecvența reală: dial + (notă − pitch), inversat în CW-R. Ca să vezi mai multe, e bine filtrul larg (2,4–3 kHz): filtrul dedicat implicit în CW este de 600 Hz și se lărgește cu Ctrl+Shift+F sau din setări (capitolul 10); în timpul emisiei skimmerul nu ascultă și la fiecare QSY o ia de la capăt. Rândul de stare al panoului spune câte canale sunt deschise și câte spoturi a dat. Face față bine semnalelor curate de la circa 5 dB peste zgomot în 500 Hz (circa 10 dB în canalul lui de 31 Hz), chiar și la 38 WPM; cu QRM, QSB puternic sau manipulare manuală neregulată poate pierde sau greși caractere, de aceea contează doar ce se repetă sau urmează după CQ/TEST.
 
 **Decodare ghidată de MASTER.SCP și call history.** Cu caseta pornită implicit (Impostazioni › Radio, keyer e audio, valabilă pentru CW și RTTY) indicativele decodorului și ale skimmerelor se compară cu cele pe care te aștepți să le auzi: MASTER.SCP/Master.dta, call history, indicativele deja în log și cele din band map (ultimele două contează mai mult). Comparația ține cont de erorile tipice ale modului: în CW puncte și linii schimbate, pierdute sau în plus (E↔T, S↔H, H↔5), un E sau un T parazit înainte sau după, un caracter rupt sau două contopite (W → AT), un caracter nerecunoscut «*»; în RTTY comutarea litere/cifre pierdută (DLQABC → DL1ABC) și biții greșiți ai codului; în ambele cuvintele lipite din cauza spațiului pierdut («DL1ABCTEST»). Mai multe copii ale aceluiași indicativ cu erori diferite se adună. Regulile: un indicativ citit care este deja într-o listă **nu se schimbă** decât cu dovezi mult mai puternice; unul care are forma corectă dar nu e în nicio listă (o **stație nouă**) rămâne cum e, cu **«?»**, și se corectează doar dacă candidatul este deja în log sau în band map; un text care nu este un indicativ («TDL1ABC», «W*WP») se corectează doar dacă candidatul este clar cel mai probabil. **Textul primit nu se rescrie niciodată**: în panou rămâne cel decodat; propunerea «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» arată textul citit alături; un indicativ **nesigur** apare cu **«?»** și mai estompat, iar în S&P intră singur în câmp doar dacă a sosit identic de mai multe ori fără corecturi (stație nouă), niciodată dacă e o corectură nesigură; în band map un spot SKM nesigur este cursiv cu «?» și «forse …» (poate …, alternativa cea mai probabilă), unul corectat poartă «letto …» (citit …) în comentariu. În RTTY indicativele chemate după CQ/TEST/DE/QRZ sau repetate (și în cuvintele { } din Repeat Match) sunt evidențiate și propuse ca în CW, dar câmpul nu se completează singur. În concursurile care interzic bazele de date (de ex. WRTC) se folosesc doar indicativele din log. Măsurători pe banc (`YaBench calls`, audio sintetic cu indicative reale din MASTER.SCP, unul din cinci scos din listă ca stație nouă): indicative corecte în CW de la 52 la 55 % (58 % cu band map), în RTTY cu DeepRTTY de la 66 la 68 % (73 % cu band map; la −12 dB de la 24 la 34 %, 48 % cu band map), niciun indicativ corect schimbat într-unul greșit și nicio stație nouă stricată; detalii în tools/bench/README.md.
 
@@ -568,7 +568,7 @@ Textul decodat nu arată orele; cu orele UTC ajunge în fișierul `log/decodific
 | fsk-rts | FSK pe linia RTS |
 | fsk-uart | FSK de la un port serial la 45,45 baud |
 
-**Tono mark** (Ton mark; implicit 2125 Hz; pentru stații vechi se poate folosi 1275) și **Shift** (implicit 170 Hz) sunt valabile pentru emisia AFSK și pentru recepție.
+**Tono mark** (Ton mark; implicit 2125 Hz; pentru stații vechi se poate folosi 1275) și **Shift** (implicit 170 Hz) sunt valabile pentru emisia AFSK și pentru recepție. Se schimbă și din coloana RTTY (mai jos, «Recepție»). Hamlib nu dă tonul mark al stației: în FSK scrie aici aceeași valoare ca în meniul stației.
 
 **FSK pe DTR/RTS și port partajat.** Portul FSK este cel ales în **Porta FSK** (Port FSK); dacă este gol, cel al PTT-ului pe linie, altfel cel al CW-ului pe DTR/RTS (ex. o interfață pe COM2), altfel cel al CAT. Astfel FSK, CW și PTT pot sta pe același port. Dacă FSK este ales, dar linia sau portul nu sunt disponibile, programul **nu emite** și spune acest lucru: cu stația în RTTY, audio AFSK ar da doar mark-ul.
 
@@ -589,7 +589,7 @@ Sub textul recepționat, doar în RTTY, există un panou de 2–3 rânduri pentr
 
 ### Recepție
 
-În RTTY panoul **Testo ricevuto** (Text recepționat) arată textul motorului IonoTTY de OK2ZAW, cu spectrul și **cascada verticală** deasupra, ca în MMTTY și IonoTTY. În titlul panoului:
+În RTTY panoul **Testo ricevuto** (Text recepționat) arată în stânga textul motorului IonoTTY de OK2ZAW, iar în dreapta o **coloană** cu spectrul și **cascada verticală**, **crucea de acord**, setările RTTY și comenzile pentru **acordul stației radio** (sub cruce sau lângă ea, dacă panoul este scund). Rândul de stare este în titlu.
 
 | Comandă | Ce face |
 |---|---|
@@ -598,8 +598,15 @@ Sub textul recepționat, doar în RTTY, există un panou de 2–3 rânduri pentr
 | AFC | decodorul urmărește centrul perechii în ±60 Hz (oprit: ±20 Hz). Implicit pornit |
 | ATC | egalizează cele două tonuri: fadingul selectiv (un ton care dispare) nu face să se piardă caracterele. Implicit pornit |
 | { } | Repeat Match pornit sau oprit. Implicit pornit |
+| mark / shift | tonurile în Hz: se scriu și se confirmă cu Enter, sau săgeți sus/jos și rotiță (±5 Hz). Decodorul, cascada, crucea și filtrul stației le urmează |
+| filtru (ex. 250 Hz) | lățimea citită de la stație; clic = îngust / larg |
+| Altre… (Altele…) | deschide Impostazioni › Radio, keyer e audio (Setări › Stație, keyer și audio) |
 
-AFC, ATC și { } se aplică imediat și rămân salvate.
+AFC, ATC, { }, mark și shift se aplică imediat și rămân salvate.
+
+**Crucea de acord.** Ca XY scope din MMTTY: mark desenează o elipsă orizontală (M), space una verticală (S). La acordul corect cele două elipse sunt drepte și în cruce; dacă se înclină și se scurtează, semnalul este dezacordat; dacă una dispare, shiftul este diferit sau lipsește tonul respectiv. Crucea folosește tonurile setate, nu pe cele urmărite de AFC, așa că se vede cât mai lipsește.
+
+**Acordul stației radio.** Pentru cine folosește stația de la distanță și nu are în față butonul de acord: **−** și **+** mută stația cu 1 kHz, 100 Hz sau 10 Hz (ținute apăsat, continuă), iar rotița pe panou, cu 10 Hz (cu Shift 100 Hz); rândul RIT mută doar recepția, cu 10 Hz, iar un clic pe «RIT» îl aduce la zero. **Centra** (Centrează) mută stația până când semnalul RTTY urmărit cade pe tonurile setate. În toate modurile rotița funcționează și pe frecvența de sus: se schimbă cifra de sub mouse. În timpul emisiei stația nu se mută. Dacă panoul este prea mic, butoanele nu apar și rămâne rotița pe frecvență.
 
 ### Cele trei decodoare
 
@@ -736,11 +743,13 @@ Traseul este: audio de la stație (aceeași **Ingresso (dalla radio)** (Intrare,
 | Invio / Ricezione (Trimitere / Recepție) | dacă QTC-urile le trimiți sau le primești |
 | rândul de informații | QTC-urile schimbate cu acea stație și câte mai rămân (maximul din regulament, 10 în WAE) |
 | 10 rânduri | hhmm, indicativ, număr |
-| Prepara dal log (Pregătește din log) | completează rândurile cu QSO-urile încă netrimise ca QTC (nu cu stația însăși), până la maximul rămas; completează seria și trece pe Invio |
-| Trasmetti righe (Emite rândurile) | emite `QTC serie serie` și rândurile |
+| Prepara dal log (Pregătește din log) | completează rândurile cu QSO-urile încă netrimise ca QTC (nu cu stația însăși), până la maximul rămas; completează seria și trece pe Invio. Dacă «Stazione» este goală, alege ultima stație din log căreia regulamentul permite să-i trimiți QTC; dacă nu se poate, spune de ce. La fel se întâmplă când treci pe Invio cu rândurile goale |
+| Trasmetti righe (Emite rândurile) | emite `QTC serie serie` și rândurile; dacă rândurile sunt goale, mai întâi le pregătește și emite la clicul următor |
 | Registra serie (Înregistrează seria) | înregistrează QTC-urile și golește rândurile |
 
 Înainte de înregistrare se verifică: indicativul stației, seria «număr/rânduri» cu rândurile efectiv completate, ore hhmm valide (3 cifre devin 4 cu zero în față), numărul prezent, limita pe stație. QTC-urile intră în punctaj și în Cabrillo.
+
+**QTC în log.** Fiecare QTC are rândul lui în log, în ordine cronologică și cu altă culoare: în coloana Modo (Mod) apare «QTC», în Nominativo (Indicativ) stația cu care l-ai schimbat, în coloanele schimbului seria, ora, indicativul și numărul, iar la sfârșit «QTC ricevuto» (QTC primit) sau «QTC mandato» (QTC trimis). Dublu clic sau clic dreapta pentru a-l corecta, Del pentru a-l șterge; Ctrl+Shift+Z anulează.
 
 **Fereastra QTC (Alt+Q).** Deschide o fereastră separată pentru indicativul din câmp sau, dacă e gol, pentru ultimul QSO. Ca european se deschide în **Ricezione** (Recepție): seria are deja numărul de rânduri posibile (de ex. «/10», sau «/3» dacă ai primit deja 7) și cursorul pe numărul seriei, pe care îl dă cel care o trimite; rândurile peste limita de 10 QTC pe stație sunt dezactivate. În CW și SSB scrie rândurile dictate (Enter pe număr = rândul următor); în RTTY dă clic pe rândurile textului primit sau lipește-le în câmpul «Riga» (Rând). **Ctrl+Enter** înregistrează seria. Din afara Europei (sau când alegi «Invio» (Trimitere)) fereastra pregătește seria următoare din **coada** QSO-urilor încă netransmise: cel mult 10, niciodată QSO-urile stației însăși, în limita QTC-urilor rămase cu ea, cu numărul de serie care urmează după ultimul trimis; **Trasmetti serie** (Transmite seria) o trimite (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Marchează ca transmise) o înregistrează și o pregătește pe următoarea.
 
@@ -770,6 +779,10 @@ Lista stațiilor provine din biblioteca Hamlib încărcată (altfel din `data/ha
 Dacă stația nu răspunde, programul reîncearcă singur. Frecvența citită ajunge în banda stației; modul stației schimbă modul programului (într-un concurs doar FT8/FT4, sau cu WSJT-X activ, DATA/USB este tratat ca FT8/FT4). Programul memorează ultima frecvență pe fiecare bandă și mod.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (până la ±9900 Hz), afișat în starea stației.
+
+**Filtru dedicat pentru fiecare mod.** Când se schimbă modul, din program sau de la stație, YA-CONTEST trimite stației lățimea filtrului pentru modul respectiv: implicit 600 Hz în CW, 250 Hz în RTTY, 2400 Hz în SSB. **Ctrl+Shift+F** (sau un clic pe «Filtro … Hz» (Filtru … Hz) în bara de jos) trece de la îngust la larg și invers; dacă schimbi filtrul de la stație, alegerea ta rămâne până la schimbarea modului. Fiecare stație are lățimile ei: dacă alege una mai îngustă decât cea cerută, programul o încearcă pe următoarea. În emisie filtrul nu este modificat; în AM și FM rămâne cel al stației. Funcționează cu Hamlib (cablu și rețea), rigctld și IP-TRX-CTRL, dacă stația permite.
+
+**Filtrul RTTY și tonurile.** În FSK (stația în modul RTTY) stația însăși centrează filtrul pe propriul mark. În AFSK stația este în LSB date, iar filtrul ei este centrat pe 1500 Hz: cu mark 2125 un filtru de 250 Hz ar tăia tonurile, așa că programul cere lățimea care le cuprinde (1700 Hz). Ca să ai cu adevărat 250 Hz în AFSK, folosește mark **1415** cu shift 170: tonurile cad în centrul filtrului.
 
 ### Stații în rețea cu audio LAN
 
@@ -1270,7 +1283,7 @@ Particularități ale Cabrillo, conform regulamentelor:
 - coloana emițătorului pentru WRTC și multi-two;
 - CQ WW RTTY: «DX» pentru stațiile din afara SUA și Canadei; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo o ADIF…** (Fișier › Importă › Log Cabrillo sau ADIF…) adaugă QSO-urile la concursul deschis, sărind peste cele deja prezente (același indicativ, bandă, mod și oră). **File › Importa › Definizione di contest N1MM (.udc)…** (Fișier › Importă › Definiție de concurs N1MM) adaugă un concurs (salvat în `contest` în profil): verifică punctele și multiplicatorii, UDC nu le descrie pe toate.
+**Import.** **File › Importa › Log Cabrillo o ADIF…** (Fișier › Importă › Log Cabrillo sau ADIF…) adaugă QSO-urile la concursul deschis, sărind peste cele deja prezente (același indicativ, bandă, mod și oră). În concursurile WAE, din Cabrillo (și din cel al N1MM) intră și **QTC-urile**, primite și trimise, fără a le repeta pe cele care există deja. **File › Importa › Definizione di contest N1MM (.udc)…** (Fișier › Importă › Definiție de concurs N1MM) adaugă un concurs (salvat în `contest` în profil): verifică punctele și multiplicatorii, UDC nu le descrie pe toate.
 
 Trimiterea logului către organizator se face de pe site-ul acestuia sau prin e-mail, cu fișierul Cabrillo (sau EDI) exportat.
 
@@ -1339,6 +1352,16 @@ Cu OK concursul se redeschide și punctele se recalculează.
 | Tono mark (Hz) (Ton mark) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
 
+**Filtri della radio** (Filtrele stației)
+
+| Casetă | Implicit | Ce face |
+|---|---|---|
+| Filtro per ogni modo (Filtru pentru fiecare mod) | pornit | la fiecare schimbare de mod stația ia filtrul modului respectiv |
+| CW, stretto / largo (Hz) (CW, îngust / larg) | 600 / 1200 | 50–3000 |
+| RTTY, stretto / largo (Hz) (RTTY, îngust / larg) | 250 / 500 | 200–3000, în jurul tonurilor |
+| SSB, stretto / largo (Hz) (SSB, îngust / larg) | 2400 / 3000 | 1000–4000 |
+| FT8, FT4, PSK (Hz) | 3000 | 500–4000 |
+
 **Ricezione CW** (Recepție CW)
 
 | Casetă | Implicit | Ce face |
@@ -1346,7 +1369,7 @@ Cu OK concursul se redeschide și punctele se recalculează.
 | Decodificatore CW (Decodor CW) | pornit | text CW de la intrarea audio |
 | DeepCW | pornit unde există | gri dacă modelul sau ONNX Runtime lipsesc (pachetul Windows 7) |
 | Numeri abbreviati (Numere prescurtate) | pornit | în numărul de ordine recepționat N = 9, T = 0, A = 1 |
-| Filtro CW della radio (Hz) (Filtrul CW al stației) | 500 | lățimea filtrului stației: decodorul caută acolo, iar cascada o afișează |
+| Filtro CW della radio (Hz) (Filtrul CW al stației) | 500 | lățimea folosită când stația nu o comunică pe a ei: decodorul caută acolo, iar cascada o afișează |
 | Pitch CW (Hz) | 600 | tonul CW la recepție setat pe stație |
 | Nominativo dal decodificatore (Indicativ din decodor) | pornit | în S&P indicativul recunoscut ajunge singur în câmpul gol; în RUN este doar propus |
 | Decodifica guidata da MASTER.SCP e call history (Decodare ghidată de MASTER.SCP și call history) | pornit | indicativele decodorului și ale skimmerelor (CW și RTTY) comparate cu MASTER.SCP, call history, log și band map; cele nesigure cu «?», textul primit nu e rescris niciodată |
@@ -1389,7 +1412,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 |---|---|
 | File (Fișier) | Concurs nou, Deschide log, Deschide dosarul logurilor; **Esporta** (Exportă: Cabrillo, ADIF, EDI, CSV, etichete QSL, rezumat); **Importa** (Importă: log Cabrillo sau ADIF, definiție N1MM, macro-uri N1MM); Trimite tot logul la Club Log; Trimite tot logul la QLog; Pregătește logurile EDI pentru trimitere; Verificarea regulamentului; Ieșire (Alt+E) |
 | Modifica (Editare) | Anulează ultima modificare a logului (Ctrl+Maiusc+Z); Modifică QSO-ul selectat sau ultimul (Ctrl+Maiusc+S); Șterge QSO-ul selectat (Canc); Nu număra / numără din nou QSO-ul selectat (X-QSO); Notă pentru QSO-ul în curs (Alt+N) |
-| Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Ore de activitate și pauze (Ctrl+O); Evoluția rate-ului (Ctrl+R); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES plus Arancione, Verde și Rosso) |
+| Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Ore de activitate și pauze (Ctrl+O); Evoluția rate-ului (Ctrl+R); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtrul stației îngust / larg (Ctrl+Shift+F); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES plus Arancione, Verde și Rosso) |
 | Impostazioni (Setări) | Stație; Datele și categoria acestui concurs; Stație, keyer și audio; Rețea; Macro-uri și mesaje vocale (cu butonul pentru dosarul `voce`); **Banche dati** (Baze de date: descarcă cty.dat și MASTER.SCP, deschide dosarul `dati`, lista IOTA: pagina de descărcări și dosarul, reîncarcă bazele de date) |
 | Aiuto (Ajutor) | Manual de utilizare (Maiusc+F1; căutare în text Ctrl+F, rezultatul următor F3), Manual în PDF, Taste rapide (Alt+H); Regulamente schimbate, Verifică acum regulamentele; Actualizările programului (Verifică acum, Instalează acum, verificare automată, instalare la închidere, versiuni de test); fișier de diagnostic; Informații și credite |
 
@@ -1414,6 +1437,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Ctrl+A | afișează sau ascunde bandmap-ul / clusterul |
 | Ctrl+O | ore de activitate și pauze (capitolul 5) |
 | Ctrl+B / Ctrl+Shift+B | rotește rotorul spre stație / oprește rotorul |
+| Ctrl+Shift+F | filtrul stației îngust / larg în CW, RTTY și SSB (capitolul 10) |
 | Ctrl+Shift+N | reducerea zgomotului în SSB (RNNoise) pornită / oprită; se aude doar în căștile conectate la PC (capitolul 9) |
 | Alt+F3 | spot în cluster pentru indicativul din câmp (sau pentru ultimul QSO) |
 | Ctrl+Alt+F3 (AltGr+F3) | self-spot: propriul indicativ pe frecvența curentă (verifică dacă regulamentul îl permite) |
@@ -1458,7 +1482,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 
 | Mouse | Unde | Ce face |
 |---|---|---|
-| clic / clic dreapta | butonul modului | modul următor / toate modurile |
+| clic / clic dreapta | butonul modului | modul următor (în HF și RTTY) / toate modurile |
 | clic dreapta | butonul F | deschide macro-ul acelei taste |
 | clic | bandă în banda stației | QSY pe acea bandă |
 | clic / Ctrl+clic | starea amplificatorului | OPER/STBY / resetarea alarmelor |

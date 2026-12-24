@@ -166,7 +166,7 @@ public sealed class ScorePanel : UserControl
         var multIds = s.Def.Mults.Select(m => m.Id).Distinct().ToList();
         // dai 50 MHz in su: media dei punti per QSO e media reale dei km (solo distanza, senza moltiplicatori né bonus)
         bool avg = r.ByBand.Any(b => ContestPicker.VhfBands.Contains(b.Band));
-        var valid = s.Log.Where(q => !q.IsDupe && q.DistanceKm > 0).ToList();
+        var valid = s.Log.Where(q => q.Counts && q.DistanceKm > 0).ToList();
         string AvgKm(IEnumerable<Qso> qs) { var l = qs.ToList(); return l.Count == 0 ? "" : (l.Sum(q => q.DistanceKm) / l.Count).ToString("N0"); }
         string AvgPt(long pts, int n) => n == 0 ? "" : ((double)pts / n).ToString("N1");
         int avgCol = 3 + multIds.Count;
@@ -740,7 +740,7 @@ public sealed class QtcPanel : UserControl
         var already = s.Qtcs.Where(q => q.Sent).Select(q => q.QsoCall + q.QsoTime).ToHashSet();
         var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
         var max = Math.Max(0, (s.Def.Qtc?.MaxPerStation ?? 10) - done);
-        var pick = s.Log.Where(q => !q.IsDupe && q.Call != with && !already.Contains(q.Call + q.TimeUtc.ToString("HHmm"))).OrderBy(q => q.TimeUtc).Take(Math.Min(10, max)).ToList();
+        var pick = s.Log.Where(q => q.Counts && q.Call != with && !already.Contains(q.Call + q.TimeUtc.ToString("HHmm"))).OrderBy(q => q.TimeUtc).Take(Math.Min(10, max)).ToList();
         for (int i = 0; i < 10; i++)
         {
             var q = i < pick.Count ? pick[i] : null;
@@ -1025,7 +1025,7 @@ public sealed class MapCanvas : Control
         _kx = kx; _ky = ky; _lon0 = lon0; _lat1 = lat1;
         Point P(double lon, double lat) => new((lon - lon0) * kx, (lat1 - lat) * ky);
         var grid = new Pen(Themes.Brush("YaMapGrid"), 0.6);
-        var worked = Log.Where(q => !q.IsDupe).Select(q => q.Exch(2).Length >= 4 ? q.Exch(2)[..4] : q.RcvdExch.FirstOrDefault(x => Locator.IsValid(x) && x.Length >= 4)?[..4]).Where(x => x != null).ToHashSet();
+        var worked = Log.Where(q => q.Counts).Select(q => q.Exch(2).Length >= 4 ? q.Exch(2)[..4] : q.RcvdExch.FirstOrDefault(x => Locator.IsValid(x) && x.Length >= 4)?[..4]).Where(x => x != null).ToHashSet();
         for (double lo = Math.Floor(lon0 / 2) * 2; lo < lon0 + spanLon; lo += 2)
             for (double la = Math.Max(-90, Math.Floor(lat1 - spanLat)); la < Math.Min(90, lat1); la += 1)
             {
@@ -1068,9 +1068,9 @@ public sealed class MapCanvas : Control
             using (var g = geo.Open()) { g.BeginFigure(me, true); g.LineTo(D(az - 15)); g.LineTo(D(az + 15)); g.EndFigure(true); }
             ctx.DrawGeometry(Themes.Brush("YaMult", 0.12), new Pen(Themes.Brush("YaMult", 0.5)), geo);
         }
-        var odx = Log.Where(q => !q.IsDupe).OrderByDescending(q => q.DistanceKm).FirstOrDefault();
+        var odx = Log.Where(q => q.Counts).OrderByDescending(q => q.DistanceKm).FirstOrDefault();
         _dots.Clear();
-        foreach (var q in Log.Where(q => !q.IsDupe))
+        foreach (var q in Log.Where(q => q.Counts))
         {
             var loc = q.RcvdExch.FirstOrDefault(x => x.Length >= 4 && Locator.IsValid(x));
             if (loc == null) continue;
@@ -1152,7 +1152,7 @@ public sealed class MapCanvas : Control
             }
         }
         var worked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var q in Log.Where(q => !q.IsDupe))
+        foreach (var q in Log.Where(q => q.Counts))
             foreach (var x in q.RcvdExch)
                 if (YaContest.Core.Data.Iota.Normalize(x) is { } r) worked.Add(r);
         var dim = Themes.Brush("YaMapText");
@@ -1180,7 +1180,7 @@ public sealed class MapCanvas : Control
         double ox = (b.Width - (lonR - lonL) * cx * k) / 2, oy = (b.Height - (latT - latB) * k) / 2;
         Point P(double lon, double lat) => new(ox + (lon - lonL) * cx * k, oy + (latT - lat) * k);
         var worked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var q in Log.Where(q => !q.IsDupe))
+        foreach (var q in Log.Where(q => q.Counts))
             foreach (var x in q.RcvdExch)
                 if (x.Length == 2 && UsStateMap.Codes.Contains(x)) worked.Add(x);
         var border = new Pen(Themes.Brush("YaMapLine"), 0.8);
@@ -1230,7 +1230,7 @@ public sealed class MapCanvas : Control
         double ox = (w - 360 * k) / 2, oy = (h - (latTop - latBot) * k) / 2;
         Point P(double lon, double lat) => new(ox + (lon + 180) * k, oy + (latTop - Math.Clamp(lat, latBot, latTop)) * k);
         var worked = new HashSet<int>();
-        foreach (var q in Log.Where(q => !q.IsDupe))
+        foreach (var q in Log.Where(q => q.Counts))
         {
             int z = cq ? q.CqZone : q.ItuZone;
             if (z <= 0) z = q.RcvdExch.Select(x => int.TryParse(x, out var n) ? n : 0).FirstOrDefault(n => n > 0 && n <= (cq ? 40 : 90));

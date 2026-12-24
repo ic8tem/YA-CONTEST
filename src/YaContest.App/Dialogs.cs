@@ -1090,6 +1090,7 @@ public sealed class QsoEditDialog : FormDialog
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
     readonly TextBox? _rcvdExtra;
     readonly ComboBox _mode;
+    readonly CheckBox _xqso;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
         // si modifica una copia: il QSO nel log resta intatto finché non si conferma, e l'annulla ritrova l'originale
@@ -1098,6 +1099,7 @@ public sealed class QsoEditDialog : FormDialog
         _freq = Row("Frequenza (kHz)", Tb(q.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
+        _xqso = Row("Non contare (X-QSO)", new CheckBox { IsChecked = q.XQso }, "Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova.");
         // scambio ricevuto: un campo per voce del regolamento (RST, locatore, numero…), come i campi separati dell'ADIF
         var fields = s.Engine.FieldsFor(q.Call, q.RcvdExch);
         for (int i = 0; i < fields.Count; i++)
@@ -1118,6 +1120,7 @@ public sealed class QsoEditDialog : FormDialog
         if (double.TryParse((_freq.Text ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f)) { _q.FreqKHz = f; _q.Band = Band.FromKHz(f)?.Name ?? _q.Band; }
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        _q.XQso = _xqso.IsChecked == true;
         var rc = _rcvd.Select(r => (r.Box.Text ?? "").Trim().ToUpperInvariant()).ToList();
         if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);

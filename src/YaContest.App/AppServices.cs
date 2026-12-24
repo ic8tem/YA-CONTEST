@@ -2073,6 +2073,7 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case YaContest.Core.MultiOp.PeerChangeKind.Deleted when c.LocalId is long del:
                     s.Delete(del);
+                    if (s.Log.Count == 0) l.ResetSerials();
                     break;
             }
             if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
@@ -2087,12 +2088,17 @@ public sealed partial class AppServices : IDisposable
     }
     public void OnQsoDeleted(Qso q)
     {
-        try { _link?.PublishDelete(q.Id); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
+        try { _link?.PublishDelete(q.Id); if (_w.Session?.Log.Count == 0) _link?.ResetSerials(); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, _s.Station, ContestNameForUdp()));
     }
 
     string ContestNameForUdp() => _w.Session == null ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
     public void SendChat(string text) => _link?.SendChat(text);
+
+    /// <summary>Più postazioni collegate: il progressivo si prenota dal master.</summary>
+    public bool SharedSerials => _link != null;
+    /// <summary>Prenota dal master il prossimo progressivo; null se il master non risponde.</summary>
+    public Task<int?> ReserveSerialAsync(string band) => _link?.RequestSerialAsync(band) ?? Task.FromResult<int?>(null);
 
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <summary>Segmenti dei beacon (kHz, frequenza vera): si ascolta per collaudare la frequenza, ma non si trasmette.</summary>
@@ -2447,7 +2453,7 @@ public sealed partial class AppServices : IDisposable
             VhfPanTick();
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
-        if (_ticks % 30 == 0) OffTimeTick();
+        if (_ticks % 30 == 0) { OffTimeTick(); TestQsosTick(); }
         if (_ticks % 5 == 0 && _rtty != null)
         {
             try

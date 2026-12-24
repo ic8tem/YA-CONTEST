@@ -120,7 +120,7 @@ public static class QtcRules
     public static List<Qso> Pending(ScoringEngine e, IEnumerable<Qso> log, IEnumerable<Qtc> qtcs)
     {
         var done = qtcs.Where(q => q.Sent).Select(q => Norm(q.QsoCall) + "|" + (q.QsoTime ?? "").Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return log.Where(q => !q.IsDupe && Norm(q.Call).Length > 0 && !done.Contains(Norm(q.Call) + "|" + q.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture)))
+        return log.Where(q => q.Counts && Norm(q.Call).Length > 0 && !done.Contains(Norm(q.Call) + "|" + q.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture)))
                   .OrderBy(q => q.TimeUtc).ToList();
     }
 

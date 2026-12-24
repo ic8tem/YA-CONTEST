@@ -319,6 +319,7 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Modifica QSO selezionato (o l'ultimo)", EditSelectedOrLast, G(Key.S, KeyModifiers.Control | KeyModifiers.Shift)),
             Item("Cancella QSO selezionato", DeleteSelected, G(Key.Delete)),
+            Item("Non contare / conta di nuovo il QSO selezionato (X-QSO)", ToggleXQso),
             Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
         };
         MenuItem? rowsItem = null, mapItem = null;
@@ -869,7 +870,7 @@ public sealed partial class MainWindow : Window
     int Rate(int n)
     {
         if (_session == null) return 0;
-        var last = _session.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).TakeLast(n).ToList();
+        var last = _session.Log.Where(q => q.Counts).OrderBy(q => q.TimeUtc).TakeLast(n).ToList();
         if (last.Count < 2) return 0;
         var span = (DateTime.UtcNow - last[0].TimeUtc).TotalHours;
         return span <= 0 ? 0 : (int)Math.Round(last.Count / Math.Max(span, 1.0 / 60));
@@ -1166,6 +1167,8 @@ public sealed partial class MainWindow : Window
         menu.Items.Add(new Separator());
         var ed = new MenuItem { Header = "Modifica QSO selezionato", IsEnabled = _grid.SelectedItem != null }; ed.Click += (_, _) => EditSelected(); menu.Items.Add(ed);
         var del = new MenuItem { Header = "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
+        var xq = new MenuItem { Header = (_grid.SelectedItem as LogRow)?.Q.XQso == true ? "Conta di nuovo il QSO selezionato" : "Non contare il QSO selezionato (X-QSO)", IsEnabled = _grid.SelectedItem != null };
+        xq.Click += (_, _) => ToggleXQso(); menu.Items.Add(xq);
         menu.Open(_grid);
     }
 
@@ -1238,7 +1241,7 @@ public sealed partial class MainWindow : Window
                     var n = ScoringEngine.CutNumbers(t);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
-            tb.TextChanged += (_, _) => OnExchangeChanged();
+            tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); };
             if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
             var lab = f.Label.Length > 0 ? f.Label : f.Id;
@@ -1254,7 +1257,7 @@ public sealed partial class MainWindow : Window
         _sentInfo.Children.Clear();
         if (_session == null) return;
         var spec = _session.Def.SentFor("*");
-        var toks = _session.Engine.SentExchange(_session.NextSerial(CurrentBand), _mode).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var toks = _session.Engine.SentExchange(NextNr(CurrentBand), _mode).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         for (int i = 0; i < toks.Length; i++)
         {
             var kind = i < spec.Count ? spec[i] : "";
@@ -1316,7 +1319,7 @@ public sealed partial class MainWindow : Window
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
         var hist = Services?.HistoryFor(call);
-        if (hist != null) PrefillFromHistory(hist);
+        PrefillFromHistory(hist);
         PrefillLocator(call);
         PrefillIota(call);
         UpdateIotaInfo(call);
@@ -1348,19 +1351,26 @@ public sealed partial class MainWindow : Window
             if (fields[i].Kind is not ("locator" or "locator4") || !string.IsNullOrEmpty(_exch[i].Text)) continue;
             var loc = Services?.KnownLocator(call);
             if (loc == null) return;
-            _exch[i].Text = fields[i].Kind == "locator4" ? loc[..4] : loc;
+            Propose(_exch[i], fields[i].Kind == "locator4" ? loc[..4] : loc);
         }
     }
 
-    void PrefillFromHistory(IReadOnlyDictionary<string, string> h)
+    /// <summary>Campi vuoti compilati dalla call history. Un valore proposto e non confermato segue il nominativo: se cambia, si aggiorna o si toglie.</summary>
+    void PrefillFromHistory(IReadOnlyDictionary<string, string>? h)
     {
         if (_session == null) return;
         var fields = _session.Engine.FieldsFor(_call.Text ?? "");
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
-            if (!string.IsNullOrEmpty(_exch[i].Text) && fields[i].Kind != "rst") continue;
-            if (h.TryGetValue(fields[i].Kind, out var v) || h.TryGetValue(fields[i].Id, out v))
-                if (fields[i].Kind != "rst" && string.IsNullOrEmpty(_exch[i].Text)) _exch[i].Text = v;
+            if (fields[i].Kind == "rst") continue;
+            var tb = _exch[i];
+            var cur = tb.Text ?? "";
+            // zone e IOTA proposte hanno la loro regola (cty.dat, riferimento atteso): qui solo se il campo è vuoto
+            bool own = fields[i].Kind is not ("cqzone" or "ituzone" or "iota") && IsProposed(tb);
+            if (cur.Length > 0 && !own) continue;
+            string? v = null;
+            if (h != null && !h.TryGetValue(fields[i].Kind, out v)) h.TryGetValue(fields[i].Id, out v);
+            if (cur.Length > 0 || !string.IsNullOrEmpty(v)) Propose(tb, (v ?? "").ToUpperInvariant());
         }
     }
 
@@ -1439,7 +1449,7 @@ public sealed partial class MainWindow : Window
         if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
         {
-            q.SentNr = _session.NextSerial(q.Band);
+            q.SentNr = NextNr(q.Band);
             q.SentExch = _session.Engine.SentExchange(q.SentNr, _mode);
             var f = _session.Engine.FieldsFor(q.Call, q.RcvdExch);
             if (_s.CutNumbers)   // progressivo scritto con le abbreviazioni del CW: N = 9, T = 0, A = 1
@@ -1465,7 +1475,9 @@ public sealed partial class MainWindow : Window
         return (_call.Text ?? "").Trim().Length >= 3;
     }
 
-    public void LogIt()
+    public void LogIt() => WithSerial(LogNow);
+
+    void LogNow()
     {
         if (_session == null || (_call.Text ?? "").Trim().Length < 3) return;
         var q = _session.Add(Candidate());
@@ -1517,6 +1529,7 @@ public sealed partial class MainWindow : Window
         foreach (var t in _exch) t.Text = "";
         _sentRstBox.Text = SentRstDefault;
         _autoZone.Clear();
+        _resNr = 0;   // il numero prenotato è nel log, o resta un buco se il QSO è saltato
         PrefillRst();
         _map.SetCurrent(0, 0);
         _call.Focus();
@@ -1633,6 +1646,7 @@ public sealed partial class MainWindow : Window
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (GlobalKey(e)) { e.Handled = true; return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
+        if (e.Key is Key.Enter or Key.Space or Key.Tab) ConfirmProposed(tb);
         switch (e.Key)
         {
             case Key.Enter: OnEnter(e.KeyModifiers.HasFlag(KeyModifiers.Control)); e.Handled = true; break;
@@ -1644,7 +1658,7 @@ public sealed partial class MainWindow : Window
             case Key.Insert:
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
                 e.Handled = true; break;
-            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false, () => { if (ExchangeValidOrWarn(false)) { SendFKey(3); LogIt(); } })) { SendFKey(3); LogIt(); } e.Handled = true; break;
+            case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false, () => { if (ExchangeValidOrWarn(false)) { WithSerial(() => { SendFKey(3); LogIt(); }); } })) { WithSerial(() => { SendFKey(3); LogIt(); }); } e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
@@ -1661,6 +1675,8 @@ public sealed partial class MainWindow : Window
 
     void FocusNext(TextBox from, bool back = false)
     {
+        // in fonia il numero lo dice l'operatore: si prenota quando passa allo scambio, così quello che legge è il suo
+        if (from == _call && !back && _mode is Mode.SSB or Mode.FM or Mode.AM && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => { });
         var all = new List<TextBox> { _call }; all.AddRange(_exch);
         // in avanti si saltano i campi RST già compilati
         int i = all.IndexOf(from);
@@ -1767,14 +1783,14 @@ public sealed partial class MainWindow : Window
                 FocusNext(_call); return;
             }
             if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
-            SendFKey(3); LogIt();
+            WithSerial(() => { SendFKey(3); LogIt(); });
         }
         else
         {
             if (call.Length == 0) return;
             if (!ExchangeComplete()) { SendFKey(4); FocusNext(_call); return; }
             if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
-            SendFKey(2); LogIt();
+            WithSerial(() => { SendFKey(2); LogIt(); });
         }
     }
 
@@ -1815,7 +1831,15 @@ public sealed partial class MainWindow : Window
         SendMacro(text);
     }
 
+    static bool UsesSerial(string macro) => macro.Contains("{EXCH}") || macro.Contains("{NR}") || macro.Contains('#');
+
     public void SendMacro(string text)
+    {
+        if (UsesSerial(text) && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => SendMacroNow(text));
+        else SendMacroNow(text);
+    }
+
+    void SendMacroNow(string text)
     {
         var expanded = Expand(text);
         if (expanded.Trim().Length == 0) return;
@@ -1854,6 +1878,19 @@ public sealed partial class MainWindow : Window
             s.Rescore();   // punteggio ricalcolato da capo in ogni caso, anche dopo Annulla
             _call.Focus();
         }));
+    }
+
+    /// <summary>«Non contare»: il QSO selezionato diventa X-QSO (0 punti, resta nel log e nel Cabrillo) o torna a contare.</summary>
+    void ToggleXQso()
+    {
+        if (_session == null) return;
+        if (_grid.SelectedItem is not LogRow row) { Toast("Seleziona prima un QSO nel log"); return; }
+        var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(row.Q))!;
+        q.XQso = !q.XQso;
+        _session.Update(q);
+        Services?.OnQsoUpdated(q);
+        Toast(q.XQso ? $"{q.Call}: non conta (X-QSO), resta nel log" : $"{q.Call}: conta di nuovo");
+        _call.Focus();
     }
 
     void DeleteSelected()
@@ -1986,7 +2023,7 @@ public sealed class LogRow
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
     public string Band => Q.Band;
     public string Mode => Q.Mode.ToString();
-    public string Call => Q.Call + (Q.IsDupe ? " (dupe)" : "");
+    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
     public string Sent => Q.SentExch.Length > 0 ? Q.SentExch
         : string.Join(" ", new[] { Q.SentRst, Q.SentNr > 0 ? Q.SentNr.ToString(Q.SentNr > 999 ? "0000" : "000") : "" }.Where(x => x.Length > 0));

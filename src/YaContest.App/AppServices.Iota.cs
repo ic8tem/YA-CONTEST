@@ -118,7 +118,7 @@ public sealed partial class AppServices
         List<Qso> log; lock (s.Log) log = s.Log.ToList();
         foreach (var q in log)
         {
-            if (q.IsDupe) continue;
+            if (!q.Counts) continue;
             IList<ExchangeField> f;
             try { f = s.Engine.FieldsFor(q.Call, q.RcvdExch); } catch { continue; }
             for (int i = 0; i < f.Count && i < q.RcvdExch.Length; i++)

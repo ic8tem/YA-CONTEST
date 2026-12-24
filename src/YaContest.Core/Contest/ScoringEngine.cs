@@ -564,10 +564,10 @@ public sealed class ScoringEngine
         public long Generation;
     }
 
-    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time)
+    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time, bool XQso)
     {
-        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.TimeUtc);
-        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.TimeUtc == Time;
+        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.TimeUtc, q.XQso);
+        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.TimeUtc == Time && q.XQso == XQso;
     }
 
     readonly record struct StationPrint(string Call, string Country, string Continent, int Cq, int Itu, string Locator, string Iota, string Province, double Power, string Member, string State, string Section)
@@ -615,6 +615,8 @@ public sealed class ScoringEngine
         if (q.TimeUtc > st.MaxTime) st.MaxTime = q.TimeUtc;
         q.NewMults.Clear(); q.Bonuses.Clear();
         var x = Prepare(q);
+        // X-QSO: non conta e non occupa il posto del QSO buono (la stazione si può rilavorare)
+        if (q.XQso) { q.IsDupe = false; q.Points = 0; return; }
         q.IsDupe = !st.Dupes.Add(DupeKey(q));
         if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
         st.Qsos++;
@@ -821,7 +823,7 @@ public sealed class ScoringEngine
         // doppi e moltiplicatori già fatti: dallo stato dell'ultimo Score se vale per questo log (niente rilettura
         // del log a ogni tasto, a ogni spot del cluster), altrimenti dal log
         var st = StateFor(log);
-        var dupeKeys = st?.Dupes ?? new HashSet<string>(log.Where(q => !q.IsDupe).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
+        var dupeKeys = st?.Dupes ?? new HashSet<string>(log.Where(q => q.Counts).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
         ev.IsDupe = dupeKeys.Contains(DupeKey(candidate));
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
@@ -834,7 +836,7 @@ public sealed class ScoringEngine
             if (taken == null)
             {
                 taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var q in log.Where(q => !q.IsDupe))
+                foreach (var q in log.Where(q => q.Counts))
                 {
                     var y = Prepare(q);
                     foreach (var b in Def.Bonuses)
@@ -862,7 +864,7 @@ public sealed class ScoringEngine
         var have = st?.Mults ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var extraBands = st?.ExtraBands ?? new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         if (st == null)
-        foreach (var q in log.Where(q => !q.IsDupe))
+        foreach (var q in log.Where(q => q.Counts))
         {
             var qx = Prepare(q);
             foreach (var (r, v) in MultValues(qx))
@@ -956,7 +958,7 @@ public sealed class ScoringEngine
         var st = StateFor(log);
         if (st != null) return st.Mults;
         var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var q in log.Where(q => !q.IsDupe))
+        foreach (var q in log.Where(q => q.Counts))
         {
             var qx = Prepare(q);
             foreach (var (r, v) in MultValues(qx)) have.Add(MultKey(r, q, v));

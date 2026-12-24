@@ -89,7 +89,7 @@ public sealed class RateStats
         long? score = null, Func<DateTime, long>? scoreAt = null, IReadOnlyList<string>? bandOrder = null)
     {
         var r = new RateStats();
-        var qs = log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
+        var qs = log.Where(q => q.Counts).OrderBy(q => q.TimeUtc).ToList();
         r.TotalQsos = qs.Count;
         r.TotalPoints = qs.Sum(q => (long)q.Points);
         var times = qs.Select(q => q.TimeUtc).ToList();
@@ -223,7 +223,7 @@ public sealed class RateStats
     /// elemento i = QSO fatti entro la fine dell'ora i. <paramref name="startUtc"/> null = ora intera del primo QSO.</summary>
     public static List<(int Index, int CumQsos, long CumPoints)> CumulativeByElapsedHour(IEnumerable<Qso> log, DateTime? startUtc = null, double? durationHours = null)
     {
-        var qs = log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
+        var qs = log.Where(q => q.Counts).OrderBy(q => q.TimeUtc).ToList();
         var res = new List<(int, int, long)>();
         if (qs.Count == 0) return res;
         var start = startUtc ?? FloorHour(qs[0].TimeUtc);

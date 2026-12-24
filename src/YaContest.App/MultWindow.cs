@@ -123,7 +123,7 @@ public sealed class MultWindow : Window
             .OrderBy(m => m == "CW" ? 0 : m == "SSB" ? 1 : 2).ToList();
         // tipo → valore → bande e modi in cui è stato collegato
         var table = new Dictionary<string, (string Label, Dictionary<string, (HashSet<string> B, HashSet<string> M)> Vals)>();
-        foreach (var q in s.Log.Where(q => !q.IsDupe && q.Points >= 0))
+        foreach (var q in s.Log.Where(q => q.Counts && q.Points >= 0))
             foreach (var (id, label, v) in s.Engine.MultValuesOf(q))
             {
                 if (!table.TryGetValue(id, out var t)) table[id] = t = (label, new Dictionary<string, (HashSet<string>, HashSet<string>)>(StringComparer.OrdinalIgnoreCase));

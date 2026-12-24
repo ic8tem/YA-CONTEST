@@ -42,6 +42,37 @@ public sealed partial class AppServices
             : $"Restano {rem} minuti di attività su {r.Limits.MaxOperatingHours:0.#} ore — Ctrl+O per le pause");
     }
 
+    string _testQsosKey = "";
+
+    /// <summary>All'ora d'inizio, se nel log ci sono QSO di prova, propone una volta sola di archiviarli e ripartire da 001.</summary>
+    void TestQsosTick()
+    {
+        var s = _w.Session;
+        if (s == null || s.Log.Count == 0) return;
+        try
+        {
+            if (PreContestQsos.Find(TimeLimits.For(s.Def, RulesCategory(s)).StartTimeOfDay, s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
+            var key = $"{s.FilePath}|{f.StartUtc:s}";
+            if (key == _testQsosKey) return;
+            _testQsosKey = key;
+            new TestQsosDialog(f.StartUtc, f.Count, () => ArchiveTestQsos(s, f.StartUtc)).Show(_w);
+        }
+        catch (Exception ex) { Diagnostics.Write("QSO di prova", ex); }
+    }
+
+    void ArchiveTestQsos(ContestSession s, DateTime startUtc)
+    {
+        if (_w.Session != s) return;
+        try
+        {
+            var (removed, copy) = s.ArchiveBefore(startUtc);
+            foreach (var q in removed) OnQsoDeleted(q);
+            _w.ClearSerialReservation();
+            _w.Toast(removed.Count == 0 ? "Nessun QSO di prova da archiviare" : $"{removed.Count} QSO di prova archiviati in {Path.GetFileName(copy)}");
+        }
+        catch (Exception ex) { Diagnostics.Write("QSO di prova", ex); _w.Toast("QSO di prova non archiviati: " + ErrorText.Of(ex)); }
+    }
+
     /// <summary>Ultimo controllo dell'orologio (null = non fatto o nessun server ha risposto).</summary>
     public NtpResult? ClockCheck { get; private set; }
     public string ClockCheckStatus { get; private set; } = "Orologio non ancora controllato";

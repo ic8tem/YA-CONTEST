@@ -39,7 +39,7 @@ public static class CsvWriter
                 i.ToString(CultureInfo.InvariantCulture), q.TimeUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 q.TimeUtc.ToString("HH:mm:ss", CultureInfo.InvariantCulture), q.FreqKHz.ToString("0.###", nf), q.Band, q.Mode.ToString(),
                 q.Call, q.SentRst, q.SentExch, q.SentNr > 0 ? q.SentNr.ToString(CultureInfo.InvariantCulture) : "",
-                q.RcvdRst, string.Join(" ", q.RcvdExch), q.Points.ToString(CultureInfo.InvariantCulture), q.IsDupe ? "D" : "",
+                q.RcvdRst, string.Join(" ", q.RcvdExch), q.Points.ToString(CultureInfo.InvariantCulture), q.XQso ? "X" : q.IsDupe ? "D" : "",
                 string.Join(" ", q.NewMults), q.Country, q.Continent, q.CqZone > 0 ? q.CqZone.ToString(CultureInfo.InvariantCulture) : "",
                 q.ItuZone > 0 ? q.ItuZone.ToString(CultureInfo.InvariantCulture) : "", q.DistanceKm > 0 ? q.DistanceKm.ToString(CultureInfo.InvariantCulture) : "",
                 q.Operator, q.Radio.ToString(CultureInfo.InvariantCulture), q.IsRun ? "R" : "S", q.Station, q.Comment,

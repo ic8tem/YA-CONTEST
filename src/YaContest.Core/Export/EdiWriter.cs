@@ -146,9 +146,9 @@ public static class EdiWriter
         {
             var (rst, nr, exch, wwl) = fields(q);
             bool err = q.Call.Length == 0 || q.Call.Equals("ERROR", StringComparison.OrdinalIgnoreCase);
-            int p = q.IsDupe || err ? 0 : q.Points;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
+            int p = !q.Counts || err ? 0 : q.Points;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
             string nW = "", nE = "", nD = "";
-            if (!q.IsDupe && !err)
+            if (q.Counts && !err)
             {
                 valid++; pts += p;
                 if (wwl.Length >= 4 && seenWwl.Add(wwl.Substring(0, 4))) nW = "N";

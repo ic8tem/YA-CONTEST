@@ -63,7 +63,7 @@ public static class RiskyQsos
         Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null)
     {
         var res = new List<RiskyQso>();
-        var valid = log.Where(q => !q.IsDupe && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
+        var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
         var times = valid.GroupBy(q => q.Call.Trim().ToUpperInvariant()).ToDictionary(g => g.Key, g => g.Count());
         var scpCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         foreach (var q in valid)

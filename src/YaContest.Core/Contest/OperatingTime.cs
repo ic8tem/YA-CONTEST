@@ -429,7 +429,7 @@ public static class OperatingTimeCalc
         if (rep.Ended || rep.OnMinutes < 240) return;
         // QSO per ora del giorno, solo nelle ore in cui si è operato (minuti di attività)
         var qPerHour = new double[24]; var onPerHour = new double[24];
-        foreach (var q in qsos.Where(q => !q.IsDupe && q.TimeUtc >= start && q.TimeUtc < end)) qPerHour[q.TimeUtc.Hour]++;
+        foreach (var q in qsos.Where(q => q.Counts && q.TimeUtc >= start && q.TimeUtc < end)) qPerHour[q.TimeUtc.Hour]++;
         foreach (var (f, t) in rep.OnPeriods)
             for (var m = f; m < t; m = m.AddMinutes(1)) onPerHour[m.Hour]++;
         var future = new HashSet<int>();

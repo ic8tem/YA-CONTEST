@@ -101,8 +101,13 @@ public sealed class ContestSession
 
     bool _tailChecked;
 
-    void Append(Rec r)
+    void Append(Rec r) => Append(new[] { r });
+
+    /// <summary>Scrive i record nel diario e forza il disco una volta sola, alla fine: un QSO del contest è subito al sicuro,
+    /// un'importazione di migliaia di QSO non costa minuti.</summary>
+    void Append(IReadOnlyCollection<Rec> recs)
     {
+        if (recs.Count == 0) return;
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         if (!_tailChecked)
         {
@@ -121,7 +126,7 @@ public sealed class ContestSession
         }
         using var fs = new FileStream(FilePath, FileMode.Append, FileAccess.Write, FileShare.Read);
         using var w = new StreamWriter(fs);
-        w.WriteLine(JsonSerializer.Serialize(r, J));
+        foreach (var r in recs) w.WriteLine(JsonSerializer.Serialize(r, J));
         w.Flush(); fs.Flush(true);
     }
 
@@ -135,15 +140,17 @@ public sealed class ContestSession
         return q;
     }
 
-    /// <summary>Aggiunge molti QSO (importazione) ricalcolando il punteggio una volta sola.</summary>
+    /// <summary>Aggiunge molti QSO (importazione) scrivendo il diario e ricalcolando il punteggio una volta sola.</summary>
     public void AddRange(IEnumerable<Qso> qsos)
     {
+        var recs = new List<Rec>();
         foreach (var q in qsos)
         {
             q.Id = _nextId++;
             Log.Add(q);
-            Append(new Rec { Op = "add", Q = q });
+            recs.Add(new Rec { Op = "add", Q = q });
         }
+        Append(recs);
         Rescore();
     }
 
@@ -199,6 +206,25 @@ public sealed class ContestSession
     {
         StartOverrideUtc = startUtc;
         Append(new Rec { Op = "start", S = startUtc });
+    }
+
+    /// <summary>
+    /// Archivia i QSO (e QTC) fatti prima dell'inizio: copia completa del log in un file «.prova-…», poi si tolgono dal log.
+    /// Restituisce i QSO tolti e il file della copia; se la copia non riesce il log non si tocca (eccezione).
+    /// </summary>
+    public (List<Qso> Removed, string Copy) ArchiveBefore(DateTime startUtc)
+    {
+        var old = Log.Where(q => q.TimeUtc < startUtc).ToList();
+        var oldQtc = Qtcs.Where(t => t.TimeUtc < startUtc).ToList();
+        if (old.Count == 0 && oldQtc.Count == 0) return (old, "");
+        var copy = Path.Combine(Path.GetDirectoryName(FilePath)!, Path.GetFileNameWithoutExtension(FilePath) + $".prova-{DateTime.UtcNow:yyyyMMdd-HHmmss}.yalog");
+        File.Copy(FilePath, copy, false);
+        Append(old.Select(q => new Rec { Op = "del", Id = q.Id }).Concat(oldQtc.Select(t => new Rec { Op = "qtcdel", Id = t.Id })).ToList());
+        Log.RemoveAll(old.Contains);
+        Qtcs.RemoveAll(oldQtc.Contains);
+        _undo.Clear();   // annullare una modifica a un QSO archiviato non avrebbe senso
+        Rescore();
+        return (old, copy);
     }
 
     /// <summary>Cosa ha annullato l'ultimo Undo (es. "inserimento di DL1ABC"), per il messaggio all'operatore.</summary>

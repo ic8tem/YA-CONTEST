@@ -93,6 +93,7 @@ public static class AdifWriter
             if (q.CqZone > 0) F(sb, "CQZ", q.CqZone.ToString(CultureInfo.InvariantCulture));
             if (q.ItuZone > 0) F(sb, "ITUZ", q.ItuZone.ToString(CultureInfo.InvariantCulture));
             F(sb, "COMMENT", q.Comment);
+            if (q.XQso) F(sb, "APP_YACONTEST_XQSO", "Y");
             sb.Append("<EOR>\r\n");
         }
         return sb.ToString();
@@ -163,7 +164,7 @@ public static class AdifReader
                 SentNr = int.TryParse(G("STX"), out var stx) ? stx : 0,
                 RcvdExch = rcvd.ToArray(),
                 Operator = G("OPERATOR"),
-                Comment = G("COMMENT"),
+                Comment = G("COMMENT"), XQso = G("APP_YACONTEST_XQSO") == "Y",
                 Station = G("STATION_CALLSIGN"),
                 DistanceKm = int.TryParse(G("DISTANCE"), out var d) ? d : 0,
             };

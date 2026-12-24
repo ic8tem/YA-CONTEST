@@ -294,7 +294,7 @@ Scrivi il nominativo: tutto va in maiuscolo da solo. Da 3 caratteri compaiono so
 2. **DOPPIO su questa banda** (grigio), oppure **Nuovo moltiplicatore: …**, oppure **Nuovo · n punti**. Il nominativo si colora come in N1MM: **verde** se vale almeno due moltiplicatori diversi (es. zona CQ e paese), **rosso** se ne vale uno, barrato se è un doppio;
 3. con QRZ.com attivo, nome, città, locatore, QSL manager e LoTW (capitolo 13).
 
-I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Nella riga di inserimento, dopo il nominativo, c'è prima quello che invii: **RST tx** (si può cambiare, per esempio in un QSO misto CW/SSB) e in grassetto il **numero** e gli altri dati inviati quando il contest li prevede; poi quello che ricevi (**RST rx**, numero, locatore, moltiplicatore). Il campo RST si compila da solo con 599 (59 in fonia) e segue il cambio di modo: passando da CW a SSB il 599 diventa 59 e viceversa (un rapporto scritto da te, diverso da 59/599, resta). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto.
+I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Nella riga di inserimento, dopo il nominativo, c'è prima quello che invii: **RST tx** (si può cambiare, per esempio in un QSO misto CW/SSB) e in grassetto il **numero** e gli altri dati inviati quando il contest li prevede; poi quello che ricevi (**RST rx**, numero, locatore, moltiplicatore). Il campo RST si compila da solo con 599 (59 in fonia) e segue il cambio di modo: passando da CW a SSB il 599 diventa 59 e viceversa (un rapporto scritto da te, diverso da 59/599, resta). I campi della zona CQ e ITU si compilano dal cty.dat; se correggi la zona, resta la tua. La call history riempie i campi vuoti con lo scambio già noto. Un valore proposto dal programma (call history, zona, IOTA, locatore) è **in grigio e corsivo** finché non lo confermi con Spazio, Tab o Invio nel campo, o non lo riscrivi: così distingui quello che hai sentito da quello che il programma si aspetta. La registrazione non si ferma; se cambi il nominativo, un valore non confermato si aggiorna o si toglie.
 
 **Spostarsi fra i campi.** Spazio o Tab: campo successivo; in avanti si salta il campo RST già compilato. Maiusc+Tab: campo precedente.
 
@@ -403,7 +403,7 @@ La finestra **Modifica QSO**:
 | Progressivo inviato | se cambi il numero e non tocchi lo scambio inviato, anche lo scambio si aggiorna |
 | Scambio inviato | come compare nel Cabrillo (es. 599 015) |
 
-Si modifica una copia: il QSO nel log cambia solo con OK. L'annulla vale per inserimenti, modifiche e cancellazioni fatti da quando il log è aperto.
+Si modifica una copia: il QSO nel log cambia solo con OK. L'annulla vale per inserimenti, modifiche e cancellazioni fatti da quando il log è aperto. **Non contare (X-QSO):** la casella nella finestra di modifica (tasto destro sulla riga), o la voce del menu Modifica, tiene il QSO nel log con 0 punti e senza moltiplicatori; la riga mostra «(non conta)» e nel Cabrillo esce come `X-QSO:`, così il corrispondente non risulta «non nel log». La stazione si può rilavorare. Anche le righe `X-QSO:` di un Cabrillo importato non contano. Nei file EDI, che non hanno gli X-QSO, il QSO esce con 0 punti.
 
 ### Ore di attività e pause (Ctrl+O)
 
@@ -419,7 +419,7 @@ Molti regolamenti limitano le ore di attività del singolo operatore: CQ WPX 36 
 
 **Punteggio Classic.** Se nella categoria c'è l'overlay CLASSIC (CQ WW, CQ WPX), sotto il punteggio compare «Classic (prime 24 h di attività)» con il punteggio delle sole prime 24 ore di attività, contate come sopra con pause di almeno 60 minuti: il regolamento dice che, se il log ne ha di più, contano solo le prime 24. Se le hai superate, la riga dice da che ora i QSO non contano per il Classic; il punteggio normale resta quello di tutto il log. La stessa riga è nel riepilogo e nella verifica del regolamento.
 
-**Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu.
+**Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu. **QSO di prova.** All'ora d'inizio, se nel log ci sono pochi QSO (al massimo 30) fatti nelle tre ore prima, il programma chiede se archiviarli e ripartire da 001; una copia completa del log resta nella cartella dei log, in un file `.prova-….yalog`. La finestra non prende il fuoco, quindi puoi continuare a scrivere. Se il regolamento non indica l'ora, la domanda compare solo dopo averla scelta con «Cambia inizio…».
 
 Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avviso nella barra in basso (si spegne nella stessa finestra).
 
@@ -1137,7 +1137,7 @@ Più copie di YA-CONTEST in rete condividono il log, con l'interlock di trasmiss
 5. Stessa **Porta TCP** (di serie 12070) e stessa **Parola segreta** su tutte.
 6. **Trasmettitore**: 1 (run) o 2 (mult / TX2).
 
-I QSO di ogni postazione arrivano nel log delle altre; modifiche e cancellazioni pure. Un log già pieno parte con la prima sincronizzazione. Lo stato del collegamento e i messaggi di chat ricevuti compaiono nella barra in basso. Accanto al log c'è il file `.multiop.json` con lo stato della condivisione.
+I QSO di ogni postazione arrivano nel log delle altre; modifiche e cancellazioni pure. Un log già pieno parte con la prima sincronizzazione. Lo stato del collegamento e i messaggi di chat ricevuti compaiono nella barra in basso. Accanto al log c'è il file `.multiop.json` con lo stato della condivisione. Nei contest con il progressivo il numero si **prenota dalla postazione principale** quando trasmetti lo scambio (in fonia quando passi dal nominativo allo scambio): è quello che va nel log e due operatori non mandano mai lo stesso. Se il QSO salta, il numero resta un buco nella serie. Se la principale non risponde, un avviso dice che si usa il contatore di quel PC.
 
 ### Regole di trasmissione
 
@@ -1388,7 +1388,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Menu | Voci |
 |---|---|
 | File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
-| Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Nota per il QSO in corso (Alt+N) |
+| Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Nota per il QSO in corso (Alt+N) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
 | Aiuto | Manuale d'uso (Maiusc+F1), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |

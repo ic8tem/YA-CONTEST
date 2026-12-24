@@ -289,7 +289,7 @@ public sealed partial class MainWindow
                         break;
                     case "serial" when int.TryParse(v, out var nr):
                         var since = DateTime.UtcNow.AddHours(-2);
-                        var got = _session.Log.Where(q => q.TimeUtc >= since && !q.IsDupe)
+                        var got = _session.Log.Where(q => q.TimeUtc >= since && q.Counts)
                             .Select(q => { var f = _session.Engine.FieldsFor(q.Call, q.RcvdExch); for (int k = 0; k < f.Count && k < q.RcvdExch.Length; k++) if (f[k].Kind == "serial" && int.TryParse(q.RcvdExch[k], out var x)) return x; return -1; })
                             .Where(x => x > 0).ToList();
                         if (got.Count >= 10)
@@ -325,8 +325,7 @@ public sealed partial class MainWindow
             bool auto = _autoZone.TryGetValue(tb, out var prev) && prev == cur;
             if (cur.Length > 0 && !auto) return;
             var exp = Services.ExpectedIota(call)?.Ref ?? "";
-            _autoZone[tb] = exp;
-            if (cur != exp) tb.Text = exp;
+            Propose(tb, exp);
             return;
         }
     }
@@ -399,6 +398,72 @@ public sealed partial class MainWindow
     // ------------------------------------------------------------------ zone da cty.dat
     readonly Dictionary<TextBox, string> _autoZone = new();
 
+    /// <summary>Il campo contiene ancora il valore proposto dal programma, non confermato né riscritto dall'operatore.</summary>
+    bool IsProposed(TextBox tb) => _autoZone.TryGetValue(tb, out var v) && v.Length > 0 && v == (tb.Text ?? "");
+
+    void Propose(TextBox tb, string value)
+    {
+        _autoZone[tb] = value;
+        if ((tb.Text ?? "") != value) tb.Text = value; else MarkProposed(tb);
+    }
+
+    /// <summary>Valore proposto: tenue e corsivo; confermato (Spazio, Tab o Invio nel campo) o riscritto: testo normale.</summary>
+    void MarkProposed(TextBox tb)
+    {
+        // riscritto dall'operatore: da qui in poi è suo, anche se alla fine è uguale al valore proposto
+        if (_autoZone.TryGetValue(tb, out var v) && v != (tb.Text ?? "")) _autoZone.Remove(tb);
+        bool p = IsProposed(tb);
+        tb.Res(TextBox.ForegroundProperty, p ? "YaMuted" : "YaText");
+        tb.FontStyle = p ? Avalonia.Media.FontStyle.Italic : Avalonia.Media.FontStyle.Normal;
+        ToolTip.SetTip(tb, p ? "Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo" : null);
+    }
+
+    void ConfirmProposed(TextBox tb)
+    {
+        if (!IsProposed(tb)) return;
+        _autoZone.Remove(tb);
+        MarkProposed(tb);
+    }
+
+    // ------------------------------------------------------------------ progressivo prenotato dal master (multi-operatore)
+    int _resNr;
+    string _resBand = "";
+    ContestSession? _resSession;
+    bool _resPending, _resWarned;
+
+    bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.Def.IsSerialPerBand || _resBand == band);
+
+    /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
+    int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);
+
+    public void ClearSerialReservation() { _resNr = 0; UpdateSentInfo(); }
+
+    /// <summary>
+    /// Con più postazioni collegate prenota dal master il numero per il QSO in corso (una volta sola) e poi esegue
+    /// <paramref name="then"/>: quello che si trasmette è quello che va nel log. Senza rete, o se il contest non manda un
+    /// progressivo, esegue subito. Se il master non risponde si usa il contatore di questo PC, con un avviso.
+    /// </summary>
+    void WithSerial(Action then)
+    {
+        if (_session == null || Services?.SharedSerials != true || HasReservation(CurrentBand) || !_session.Def.Sent.Values.Any(l => l.Contains("serial"))) { then(); return; }
+        if (_resPending) return;   // Invio premuto due volte mentre si aspetta il master
+        var s = _session; var band = CurrentBand; var call = _call.Text ?? "";
+        void Done(int? nr)
+        {
+            if (nr == null && !_resWarned) Toast("Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi");
+            _resWarned = nr == null;
+            // nel frattempo il QSO è cambiato: non si trasmette e non si registra niente al suo posto
+            if (_session != s || CurrentBand != band || (_call.Text ?? "") != call) return;
+            _resNr = nr ?? s.NextSerial(band); _resBand = band; _resSession = s;
+            UpdateSentInfo();
+            then();
+        }
+        var t = Services.ReserveSerialAsync(band);
+        if (t.IsCompletedSuccessfully) { Done(t.Result); return; }
+        _resPending = true;
+        _ = t.ContinueWith(x => Avalonia.Threading.Dispatcher.UIThread.Post(() => { _resPending = false; Done(x.IsCompletedSuccessfully ? x.Result : null); }));
+    }
+
     /// <summary>
     /// Campi zona CQ/ITU vuoti: si compilano con la zona di cty.dat (come N1MM). Se il valore è ancora quello messo
     /// da qui e il nominativo cambia, si aggiorna; se l'operatore l'ha corretto, resta il suo.
@@ -424,8 +489,7 @@ public sealed partial class MainWindow
             var cur = tb.Text ?? "";
             if (cur.Length > 0 && !(_autoZone.TryGetValue(tb, out var prev) && prev == cur)) continue;
             var v = z.ToString();
-            _autoZone[tb] = v;
-            if (cur != v) tb.Text = v;
+            Propose(tb, v);
         }
     }
 

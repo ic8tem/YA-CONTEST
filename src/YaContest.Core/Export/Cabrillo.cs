@@ -154,7 +154,7 @@ public static class CabrilloWriter
         string mycall = me.Call.ToUpperInvariant().PadRight(wcall);
         foreach (var (q, s, r) in rows)
         {
-            sb.Append("QSO: ").Append(FreqField(q.FreqKHz, q.Band, o.ExactVhfFrequency).PadLeft(5)).Append(' ')
+            sb.Append(q.XQso ? "X-QSO: " : "QSO: ").Append(FreqField(q.FreqKHz, q.Band, o.ExactVhfFrequency).PadLeft(5)).Append(' ')
               .Append(o.ModeCodes.TryGetValue(q.Mode.ToString(), out var mc) ? mc : ModeCode(q.Mode)).Append(' ')
               .Append(q.TimeUtc.ToString("yyyy-MM-dd HHmm", CultureInfo.InvariantCulture)).Append(' ');
             sb.Append(q.Station.Length > 0 ? q.Station.ToUpperInvariant().PadRight(wcall) : mycall).Append(' ');
@@ -257,7 +257,7 @@ public static class CabrilloReader
             if (sc == null && majority.TryGetValue(tk.Length, out var idx) && idx < tk.Length - 4 && LooksLikeCall(tk[4 + idx].ToUpperInvariant())) sc = idx - 1;
             var q = ParseQso(val, sc, log.Callsign, txCol, out var err);
             if (q == null) log.Errors.Add($"Riga {no}: {err}");
-            else { if (key == "X-QSO") q.Comment = "X-QSO"; log.Qsos.Add(q); }
+            else { q.XQso = key == "X-QSO"; log.Qsos.Add(q); }
         }
         return log;
     }

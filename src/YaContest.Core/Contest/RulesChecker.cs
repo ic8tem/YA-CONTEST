@@ -162,7 +162,9 @@ public static class RulesChecker
         var r = def.Rules;
         var msgs = new List<string>();
         if (r == null) { msgs.Add("Questo contest non ha ancora il regolamento completo nella definizione: si controllano solo punti e doppi."); return msgs; }
-        var valid = log.Where(q => !q.IsDupe).ToList();
+        var valid = log.Where(q => q.Counts).ToList();
+        int xq = log.Count(q => q.XQso);
+        if (xq > 0) msgs.Add($"{xq} QSO segnati «Non contare»: 0 punti, nel Cabrillo escono come X-QSO.");
         var cat = MatchCategory(def, cabrilloCategory);
         if (r.Categories.Count > 0)
             msgs.Add(cat != null ? $"Categoria: {cat.Label} ({cat.Id})." : $"La categoria «{cabrilloCategory}» non corrisponde a nessuna di questo contest: " + string.Join(", ", r.Categories.Select(c => c.Label)) + ".");

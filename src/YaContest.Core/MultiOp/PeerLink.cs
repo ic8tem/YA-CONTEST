@@ -290,6 +290,9 @@ public sealed class PeerLink : IDisposable
 
     // ===================== master =====================
 
+    /// <summary>Il log è stato svuotato (QSO di prova archiviati, CLEARLOG): i progressivi del master ripartono da 001.</summary>
+    public void ResetSerials() { lock (_serials) _serials.Clear(); }
+
     int AllocateSerial(string band)
     {
         band ??= "";

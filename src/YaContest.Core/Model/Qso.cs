@@ -47,6 +47,8 @@ public sealed class Qso
     public string Comment { get; set; } = "";
     /// <summary>Nominativo della stazione di questa riga di log, per i log multi-op.</summary>
     public string Station { get; set; } = "";
+    /// <summary>X-QSO («Non contare»): resta nel log e nel Cabrillo (riga X-QSO:), ma vale 0 e non è un doppio né un moltiplicatore.</summary>
+    public bool XQso { get; set; }
 
     // Calcolati dal motore punteggi
     public int Points { get; set; }
@@ -59,6 +61,10 @@ public sealed class Qso
     public int CqZone { get; set; }
     public int ItuZone { get; set; }
     public int DistanceKm { get; set; }
+
+    /// <summary>Il QSO conta per il punteggio: né doppio né X-QSO.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool Counts => !IsDupe && !XQso;
 
     public string Exch(int i) => i < RcvdExch.Length ? RcvdExch[i] : "";
 }

@@ -18,7 +18,7 @@ public sealed class IqDecimator
         if (factor < 1) throw new ArgumentOutOfRangeException(nameof(factor));
         Factor = factor;
         taps |= 1;
-        _h = new float[taps]; _ri = new float[taps]; _rq = new float[taps];
+        _h = new float[taps]; _ri = new float[2 * taps]; _rq = new float[2 * taps];   // ogni campione due volte: gli ultimi «taps» sono sempre in fila
         double fc = 0.4 / factor, sum = 0;   // taglio a 0,8 della nuova metà banda (in frazioni della frequenza d'ingresso)
         int m = taps / 2;
         for (int k = 0; k < taps; k++)
@@ -40,14 +40,12 @@ public sealed class IqDecimator
         int taps = _h.Length, o = 0;
         for (int k = 0; k < n; k++)
         {
-            _ri[_pos] = i[k]; _rq[_pos] = q[k];
+            _ri[_pos] = _ri[_pos + taps] = i[k]; _rq[_pos] = _rq[_pos + taps] = q[k];
             if (++_pos == taps) _pos = 0;
             if (++_phase < Factor) continue;
             _phase = 0;
-            float si = 0, sq = 0;
-            int p = _pos;   // il più vecchio
-            for (int t = 0; t < taps; t++) { var h = _h[t]; si += h * _ri[p]; sq += h * _rq[p]; if (++p == taps) p = 0; }
-            _oi[o] = si; _oq[o] = sq; o++;
+            _oi[o] = Radix2Fft.Dot(_h, _ri.AsSpan(_pos, taps));   // dal più vecchio
+            _oq[o] = Radix2Fft.Dot(_h, _rq.AsSpan(_pos, taps)); o++;
         }
         if (o > 0) output(_oi, _oq, o);
     }

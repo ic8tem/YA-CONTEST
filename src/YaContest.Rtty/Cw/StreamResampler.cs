@@ -5,7 +5,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using System;
-using System.Collections.Generic;
 
 namespace YaContest.Rtty.Cw
 {
@@ -19,6 +18,7 @@ namespace YaContest.Rtty.Cw
         private readonly double _step;
         private readonly float[] _taps;
         private readonly float[] _hist;
+        private float[] _line;
         private int _hpos;
         private float _last;
         private double _t;
@@ -45,21 +45,17 @@ namespace YaContest.Rtty.Cw
                 sum += _taps[i];
             }
             for (int i = 0; i < n; i++) _taps[i] = (float)(_taps[i] / sum);
-            _hist = new float[n];
+            _hist = new float[2 * n];   // ogni campione due volte: gli ultimi n sono sempre in fila
+            _line = new float[n];
         }
 
+        // Il filtro è simmetrico: i coefficienti valgono uguali dal campione più vecchio al più nuovo.
         private float Filter(float x)
         {
-            _hist[_hpos] = x;
-            double acc = 0;
-            int idx = _hpos;
-            for (int i = 0; i < _taps.Length; i++)
-            {
-                acc += _taps[i] * _hist[idx];
-                idx = idx == 0 ? _hist.Length - 1 : idx - 1;
-            }
-            _hpos = (_hpos + 1) % _hist.Length;
-            return (float)acc;
+            int n = _taps.Length;
+            _hist[_hpos] = _hist[_hpos + n] = x;
+            _hpos = _hpos + 1 == n ? 0 : _hpos + 1;
+            return Radix2Fft.Dot(_taps, _hist.AsSpan(_hpos, n));
         }
 
         public float[] Process(float[] x, int count)
@@ -70,23 +66,51 @@ namespace YaContest.Rtty.Cw
                 Array.Copy(x, same, count);
                 return same;
             }
-            var res = new List<float>(count * _out / _in + 4);
-            bool down = _in > _out;
-            var c = new float[count + 1];
-            c[0] = _last;
-            for (int i = 0; i < count; i++) c[i + 1] = down ? Filter(x[i]) : x[i];
+            return _in > _out ? Down(x, count) : Up(x, count);
+        }
+
+        /// <summary>Si filtra solo attorno agli istanti che escono: da 48 a 8 kHz un campione su sei, non tutti.</summary>
+        private float[] Down(float[] x, int count)
+        {
+            int n = _taps.Length, o = 0;
+            // _line = ultimi n campioni del blocco prima + blocco nuovo; il campione filtrato j (−1 = l'ultimo di prima) parte da j + 1
+            if (_line.Length < n + count) { var l = new float[n + count]; Array.Copy(_line, l, n); _line = l; }
+            Array.Copy(x, 0, _line, n, count);
+            var res = new float[Outputs(count)];
             double t = _t;
-            while (t < count)
+            for (; o < res.Length; o++, t += _step)
             {
                 int i = (int)t;
                 double fr = t - i;
-                float v = (float)(c[i] * (1 - fr) + c[i + 1] * fr);
-                res.Add(down ? v : Filter(v));
-                t += _step;
+                float a = Radix2Fft.Dot(_taps, _line.AsSpan(i, n));
+                res[o] = fr == 0 ? a : (float)(a * (1 - fr) + Radix2Fft.Dot(_taps, _line.AsSpan(i + 1, n)) * fr);
             }
             _t = t - count;
-            _last = c[count];
-            return res.ToArray();
+            Array.Copy(_line, count, _line, 0, n);
+            return res;
+        }
+
+        private float[] Up(float[] x, int count)
+        {
+            var res = new float[Outputs(count)];
+            double t = _t;
+            for (int o = 0; o < res.Length; o++, t += _step)
+            {
+                int i = (int)t;
+                double fr = t - i;
+                res[o] = Filter((float)((i == 0 ? _last : x[i - 1]) * (1 - fr) + x[i] * fr));
+            }
+            _t = t - count;
+            if (count > 0) _last = x[count - 1];
+            return res;
+        }
+
+        /// <summary>Campioni che escono da un blocco: si conta con lo stesso passo, così l'arrotondamento è lo stesso.</summary>
+        private int Outputs(int count)
+        {
+            int k = 0;
+            for (double t = _t; t < count; t += _step) k++;
+            return k;
         }
     }
 }

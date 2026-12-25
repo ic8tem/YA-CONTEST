@@ -39,7 +39,7 @@ public sealed class IqCwChannel
             _taps[i] = sinc * w; sum += _taps[i];
         }
         for (int i = 0; i < n; i++) _taps[i] /= sum;
-        _hi = new double[n]; _hq = new double[n];
+        _hi = new double[2 * n]; _hq = new double[2 * n];   // ogni campione due volte: gli ultimi n sono sempre in fila
         Offset = offsetHz;
         _bfoStep = 2 * Math.PI * pitchHz / outRate;
         _midRate = mid;
@@ -57,18 +57,21 @@ public sealed class IqCwChannel
     {
         _out.Clear();
         int nt = _taps.Length;
+        // oscillatore: seno e coseno esatti ogni 64 campioni, in mezzo si ruota (su 1–2 MS/s seno e coseno pesano)
+        double step = _ncoStep, rc = Math.Cos(step), rs = Math.Sin(step), nc = 1, ns = 0;
         for (int k = 0; k < n; k++)
         {
             // mixer: segnale a offset → 0 Hz
-            double c = Math.Cos(_ncoPh), s = Math.Sin(_ncoPh);
-            _ncoPh += _ncoStep; if (_ncoPh > Math.PI) _ncoPh -= 2 * Math.PI; else if (_ncoPh < -Math.PI) _ncoPh += 2 * Math.PI;
+            if ((k & 63) == 0) { nc = Math.Cos(_ncoPh); ns = Math.Sin(_ncoPh); }
+            double c = nc, s = ns;
+            nc = c * rc - s * rs; ns = c * rs + s * rc;
+            _ncoPh += step; if (_ncoPh > Math.PI) _ncoPh -= 2 * Math.PI; else if (_ncoPh < -Math.PI) _ncoPh += 2 * Math.PI;
             double xi = i[k] * c - q[k] * s, xq = i[k] * s + q[k] * c;
-            _hi[_hp] = xi; _hq[_hp] = xq;
-            _hp = (_hp + 1) % nt;
+            _hi[_hp] = _hi[_hp + nt] = xi; _hq[_hp] = _hq[_hp + nt] = xq;
+            if (++_hp == nt) _hp = 0;
             if (++_phase < _decim) continue;
             _phase = 0;
-            double yi = 0, yq = 0;
-            for (int t = 0, idx = _hp; t < nt; t++, idx = idx + 1 == nt ? 0 : idx + 1) { yi += _taps[t] * _hi[idx]; yq += _taps[t] * _hq[idx]; }
+            double yi = Radix2Fft.Dot(_taps, _hi.AsSpan(_hp, nt)), yq = Radix2Fft.Dot(_taps, _hq.AsSpan(_hp, nt));
             _lastI = _curI; _lastQ = _curQ; _curI = yi; _curQ = yq;
             // ricampionamento lineare da _midRate a _outRate, poi BFO: Re{x·e^{jωt}} mette il segnale alla nota del CW
             while (_frac < 1)

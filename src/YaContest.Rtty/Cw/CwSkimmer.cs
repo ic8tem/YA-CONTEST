@@ -1,7 +1,9 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Skimmer CW sull'IQ dell'SDR (panadapter): trova le portanti CW nella banda ricevuta, decodifica ciascuna con il
 // decodificatore classico (CwDecoder di CWKey, IZ0JNY, alimentato con l'inviluppo) e ne ricava i nominativi.
+using System.Buffers;
 using System.Collections.Concurrent;
+using System.Numerics;
 using System.Text;
 
 namespace YaContest.Rtty.Cw;
@@ -132,7 +134,7 @@ public sealed class CwSkimmer : IDisposable
         if (_q.IsAddingCompleted) return;
         // oltre ~2 s di arretrato (PC lento) si butta il blocco invece di riempire la memoria
         if (_q.Count * (double)n > SampleRate * 2) { Interlocked.Exchange(ref _resetRequested, 1); return; }
-        var ci = new float[n]; var cq = new float[n];
+        var ci = ArrayPool<float>.Shared.Rent(n); var cq = ArrayPool<float>.Shared.Rent(n);   // li restituisce il thread di lavoro
         Array.Copy(i, ci, n); Array.Copy(q, cq, n);
         try { _q.Add((ci, cq, n, 0)); } catch (InvalidOperationException) { }
     }
@@ -149,7 +151,7 @@ public sealed class CwSkimmer : IDisposable
         if (_q.IsAddingCompleted) return;
         double r = rate > 0 ? rate : SampleRate;
         if (_q.Count * (double)n > r * 2) { Interlocked.Exchange(ref _resetRequested, 1); return; }
-        var c = new float[n]; Array.Copy(x, c, n);
+        var c = ArrayPool<float>.Shared.Rent(n); Array.Copy(x, c, n);
         try { _q.Add((c, null, n, rate)); } catch (InvalidOperationException) { }
     }
 
@@ -173,7 +175,10 @@ public sealed class CwSkimmer : IDisposable
         try
         {
             foreach (var b in _q!.GetConsumingEnumerable())
+            {
                 if (RealInput) ProcessAudio(b.I, b.N, b.Rate); else Process(b.I, b.Q, b.N);
+                ArrayPool<float>.Shared.Return(b.I); if (b.Q != null) ArrayPool<float>.Shared.Return(b.Q);
+            }
         }
         catch (Exception) { }
     }
@@ -221,10 +226,9 @@ public sealed class CwSkimmer : IDisposable
     void Frame()
     {
         int n = FftSize, half = n / 2;
-        for (int j = 0, p = _ringPos; j < n; j++, p = p + 1 == n ? 0 : p + 1)
-        {
-            _re[j] = _ringI[p] * _win[j]; _im[j] = _ringQ[p] * _win[j];
-        }
+        int tail = n - _ringPos;
+        Radix2Fft.Multiply(_ringI.AsSpan(_ringPos), _win, _re.AsSpan(0, tail)); Radix2Fft.Multiply(_ringQ.AsSpan(_ringPos), _win, _im.AsSpan(0, tail));
+        Radix2Fft.Multiply(_ringI, _win.AsSpan(tail), _re.AsSpan(tail)); Radix2Fft.Multiply(_ringQ, _win.AsSpan(tail), _im.AsSpan(tail));
         _fft.Run(_re, _im);
         // potenza per bin con le frequenze negative a sinistra (bin half = centro dell'SDR)
         var rec = _recent[_recentPos]; _recentPos = (_recentPos + 1) % _recent.Length;
@@ -232,16 +236,7 @@ public sealed class CwSkimmer : IDisposable
         _frames++;
         double aAvg = _frames < 50 ? 1.0 / _frames : 1.0 / 200;            // media su ~1 s
         double holdDecay = Math.Pow(10, -10.0 / 10 * TickMs / 3000);       // il massimo scende di 10 dB in 3 s
-        for (int j = 0; j < n; j++)
-        {
-            int src = j < half ? j + half : j - half;
-            double p = (_re[src] * (double)_re[src] + _im[src] * (double)_im[src]) * norm;
-            _pow[j] = p; rec[j] = (float)p;
-            _avg[j] += (p - _avg[j]) * aAvg;
-            double sm = (_recent[0][j] + _recent[1][j] + _recent[2][j] + _recent[3][j]) * 0.25;
-            double h = _hold[j] * holdDecay;
-            _hold[j] = sm > h ? sm : h;
-        }
+        Bins(0, half, half, rec, norm, aAvg, holdDecay); Bins(half, 0, half, rec, norm, aAvg, holdDecay);
 
         // inviluppo di ogni canale aperto al suo decodificatore
         foreach (var c in _ch.Values)
@@ -253,6 +248,33 @@ public sealed class CwSkimmer : IDisposable
         }
 
         if (_frames % _detectEvery == 0 && _frames >= 40) Detect();
+    }
+
+    /// <summary>Potenza, media e massimo smussato di <paramref name="n"/> bin da <paramref name="dst"/>, presi dalla FFT da <paramref name="src"/>.</summary>
+    void Bins(int dst, int src, int n, float[] rec, double norm, double aAvg, double holdDecay)
+    {
+        int j = 0, vf = Vector<float>.Count, vd = Vector<double>.Count;
+        Vector<double> vnorm = new(norm), va = new(aAvg), vh = new(holdDecay), q = new(0.25);
+        float[] r0 = _recent[0], r1 = _recent[1], r2 = _recent[2], r3 = _recent[3];
+        for (; j + vf <= n; j += vf)
+        {
+            Vector.Widen(new Vector<float>(_re, src + j), out Vector<double> ra, out Vector<double> rb); Vector.Widen(new Vector<float>(_im, src + j), out Vector<double> ia, out Vector<double> ib);
+            Vector<double> pa = (ra * ra + ia * ia) * vnorm, pb = (rb * rb + ib * ib) * vnorm;
+            int d = dst + j;
+            pa.CopyTo(_pow, d); pb.CopyTo(_pow, d + vd);
+            Vector.Narrow(pa, pb).CopyTo(rec, d);
+            Vector<double> aa = new(_avg, d), ab = new(_avg, d + vd);
+            (aa + (pa - aa) * va).CopyTo(_avg, d); (ab + (pb - ab) * va).CopyTo(_avg, d + vd);
+            Vector.Widen(new Vector<float>(r0, d) + new Vector<float>(r1, d) + new Vector<float>(r2, d) + new Vector<float>(r3, d), out Vector<double> sa, out Vector<double> sb);
+            Vector.Max(sa * q, new Vector<double>(_hold, d) * vh).CopyTo(_hold, d); Vector.Max(sb * q, new Vector<double>(_hold, d + vd) * vh).CopyTo(_hold, d + vd);
+        }
+        for (; j < n; j++)
+        {
+            int s = src + j, d = dst + j;
+            double p = (_re[s] * (double)_re[s] + _im[s] * (double)_im[s]) * norm;
+            _pow[d] = p; rec[d] = (float)p; _avg[d] += (p - _avg[d]) * aAvg;
+            _hold[d] = Math.Max((r0[d] + r1[d] + r2[d] + r3[d]) * 0.25, _hold[d] * holdDecay);
+        }
     }
 
     // le parole arrivano dai decodificatori (evento Text) dentro PushEnvelope: si raccolgono qui

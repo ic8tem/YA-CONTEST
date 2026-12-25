@@ -16,6 +16,10 @@ on:
         description: "Pubblica una Release (versione di Directory.Build.props)"
         type: boolean
         default: false
+      mac:
+        description: "Ricompila le librerie per macOS su un Mac anche se i sorgenti non sono cambiati"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,17 +49,48 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: yaextio-win, path: native/extio/out/ }
 
-  native-mac:
-    runs-on: macos-latest
+  # I computer Mac di GitHub sono pochi e a volte non si trovano: servono solo quando cambiano native/ionotty o
+  # native/rnnoise. Se sono uguali all'ultima versione pubblicata, le librerie si riprendono dal suo pacchetto
+  # (tools/mac-nativi.sh) e native-mac gira su Linux senza far nulla. I pacchetti .NET per Mac si fanno comunque su Linux.
+  mac-pronte:
+    runs-on: ubuntu-22.04
+    outputs:
+      runner: ${{ steps.cerca.outputs.runner }}
     steps:
       - uses: actions/checkout@v4
+      - name: Librerie per macOS dall'ultima versione
+        id: cerca
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DA_ZERO: ${{ github.event_name == 'workflow_dispatch' && inputs.mac }}
+        run: |
+          if [ "$DA_ZERO" != true ] && bash tools/mac-nativi.sh; then echo "runner=ubuntu-22.04" >> "$GITHUB_OUTPUT"
+          else echo "runner=macos-latest" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.cerca.outputs.runner == 'ubuntu-22.04'
+        with: { name: yartty-mac, path: native/ionotty/out/ }
+      - uses: actions/upload-artifact@v4
+        if: steps.cerca.outputs.runner == 'ubuntu-22.04'
+        with: { name: yadenoise-mac, path: native/rnnoise/out/ }
+
+  native-mac:
+    needs: mac-pronte
+    runs-on: ${{ needs.mac-pronte.outputs.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        if: runner.os == 'macOS'
       - name: Libreria RTTY (macOS universale)
+        if: runner.os == 'macOS'
         run: native/ionotty/build.sh mac
       - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
         with: { name: yartty-mac, path: native/ionotty/out/ }
       - name: Riduzione del rumore RNNoise (macOS universale)
+        if: runner.os == 'macOS'
         run: native/rnnoise/build.sh mac
       - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
         with: { name: yadenoise-mac, path: native/rnnoise/out/ }
 
   test:

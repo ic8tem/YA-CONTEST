@@ -23,7 +23,15 @@ public sealed class PanadapterView : Control
     float[] _last = new float[Cols];
     double _centerIf, _rate;
     float _noise = float.NaN;   // rumore misurato (20° percentile), per «Auto» e per il pulsante «base = rumore»
-    WriteableBitmap? _bmp;
+    // cascata già colorata, a strisce di TileRows righe: a ogni riga nuova si colora (e si rimanda alla scheda video) solo la
+    // striscia in cima, le altre scorrono e basta; tutto da capo se cambia scala, tavolozza o vista. La striscia k ha le righe
+    // numero k·TileRows … (la più recente in alto), nel posto k % Tiles.
+    const int TileRows = 32, Tiles = Rows / TileRows + 2;
+    readonly WriteableBitmap?[] _tiles = new WriteableBitmap?[Tiles]; readonly int[] _line = new int[Cols];
+    long _rowNo; int _newRows; bool _paintAll = true; float _paintFloor; double _paintRange; int[]? _paintPal;
+    readonly float[] _sort = new float[Cols];
+    static readonly Cursor Hand = new(StandardCursorType.Hand), Cross = new(StandardCursorType.Cross);
+    static readonly Pen SpecPen = new(new SolidColorBrush(Color.FromRgb(0, 255, 0)), 1), TickPen = new(Brushes.Gray, 1), HoverPen = new(Brushes.White, 1, new DashStyle(new double[] { 3, 3 }, 0));
     int[] _pal; string _palName;
     double _hoverX = -1;
     IReadOnlyList<PanLabel> _spots = Array.Empty<PanLabel>();
@@ -52,7 +60,7 @@ public sealed class PanadapterView : Control
     public void Zoom(int dir)
     {
         _zi = Math.Clamp(_zi + dir, 0, Zooms.Length - 1);
-        _count = 0; _viewLo = double.NaN;
+        _count = 0; _paintAll = true; _viewLo = double.NaN;
         ZoomChanged?.Invoke(); InvalidateVisual();
     }
 
@@ -80,7 +88,7 @@ public sealed class PanadapterView : Control
     {
         _svc = svc; _set = settings; ClipToBounds = true;
         _palName = settings.PanPalette; _pal = WaterfallPalette.Build(_palName);
-        Cursor = new Cursor(StandardCursorType.Cross);
+        Cursor = Cross;
         for (int i = 0; i < Rows; i++) _hist[i] = new float[Cols];
     }
 
@@ -97,6 +105,7 @@ public sealed class PanadapterView : Control
     /// <summary>Sposta la storia della cascata di <paramref name="sh"/> colonne (positivo = la vista va verso l'alto in frequenza).</summary>
     void ShiftHistory(int sh)
     {
+        _paintAll = true;
         const float empty = -300f;   // sotto qualunque livello di base: colore più scuro
         void Shift(float[] a)
         {
@@ -112,7 +121,7 @@ public sealed class PanadapterView : Control
     {
         // IC-7610: il centro segue la radio a ogni QSY, quindi la cascata scorre di lato invece di ripartire
         bool follow = _svc.CenterFollowsRig && rate == _rate;
-        if (rate != _rate || !follow && Math.Abs(centerIfHz - _centerIf) > 1) { _count = 0; }   // cambiato centro: la cascata riparte
+        if (rate != _rate || !follow && Math.Abs(centerIfHz - _centerIf) > 1) { _count = 0; _paintAll = true; }   // cambiato centro: la cascata riparte
         bool firstRate = _rate <= 0;
         _centerIf = centerIfHz; _rate = rate;
         if (firstRate) { ZoomChanged?.Invoke(); RefreshSpots(); }
@@ -122,7 +131,7 @@ public sealed class PanadapterView : Control
         {
             int sh = double.IsNaN(_viewLo) ? Cols : (int)Math.Round((lo - _viewLo) / colHz);
             if (follow && _count > 0 && Math.Abs(sh) < Cols / 2) { ShiftHistory(sh); _viewLo += sh * colHz; }
-            else { _viewLo = lo; _count = 0; }
+            else { _viewLo = lo; _count = 0; _paintAll = true; }
         }
         var row = _hist[_head = (_head - 1 + Rows) % Rows];
         int n = bins.Length;
@@ -139,11 +148,11 @@ public sealed class PanadapterView : Control
             _last[c] = _count == 0 || _last[c] < -299 ? m : _last[c] + alpha * (m - _last[c]);   // colonna appena entrata di lato: valore pieno
         }
         // fondo del rumore seguito piano: 20° percentile della riga
-        var sorted = (float[])row.Clone(); Array.Sort(sorted);
-        float p20 = sorted[Cols / 5];
+        Array.Copy(row, _sort, Cols); Array.Sort(_sort);
+        float p20 = _sort[Cols / 5];
         _noise = float.IsNaN(_noise) ? p20 : _noise + 0.05f * (p20 - _noise);   // misurato sempre, usato solo con «Auto» o a richiesta
-        _count = Math.Min(Rows, _count + 1);
-        InvalidateVisual();
+        _count = Math.Min(Rows, _count + 1); _newRows++; _rowNo++;
+        if (DrawCache.IsShown(this)) InvalidateVisual();
     }
 
     // x (pixel) ↔ frequenza IF dell'SDR (Hz) ↔ frequenza vera (kHz)
@@ -187,8 +196,8 @@ public sealed class PanadapterView : Control
         for (double f = Math.Ceiling(Math.Min(f0, f1) / step) * step; f <= Math.Max(f0, f1); f += step)
         {
             double x = RfToX(f, w);
-            ctx.DrawLine(new Pen(muted, 1), new Point(x, AxisH - 4), new Point(x, AxisH));
-            var lbl = new FormattedText((f / 1000).ToString(step < 1 ? "0.0000" : step < 1000 ? "0.000" : "0.0", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10, text);
+            ctx.DrawLine(TickPen, new Point(x, AxisH - 4), new Point(x, AxisH));
+            var lbl = DrawCache.Text((f / 1000).ToString(step < 1 ? "0.0000" : step < 1000 ? "0.000" : "0.0", CultureInfo.InvariantCulture), tf, 10, text);
             ctx.DrawText(lbl, new Point(x - lbl.Width / 2, 1));
         }
         // spettro
@@ -202,27 +211,11 @@ public sealed class PanadapterView : Control
                 if (c == 0) g.BeginFigure(new Point(x, y), false); else g.LineTo(new Point(x, y));
             }
         }
-        ctx.DrawGeometry(null, new Pen(new SolidColorBrush(Color.FromRgb(0, 255, 0)), 1), geo);   // spettro verde come in NBMODES-IC8TEM
+        ctx.DrawGeometry(null, SpecPen, geo);   // spettro verde come in NBMODES-IC8TEM
         // cascata (riga nuova in alto)
         int wfRows = Math.Max(1, Math.Min(Rows, (int)(h - wfTop)));
-        if (_bmp == null || _bmp.PixelSize.Width != Cols || _bmp.PixelSize.Height != wfRows)
-            _bmp = new WriteableBitmap(new PixelSize(Cols, wfRows), new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
-        using (var fb = _bmp.Lock())
-        {
-            var line = new int[Cols];
-            var pal = _pal;
-            for (int r = 0; r < wfRows; r++)
-            {
-                if (r >= _count) Array.Fill(line, pal[0]);   // storia non ancora riempita: colore più basso della tavolozza
-                else
-                {
-                    var src = _hist[(_head + r) % Rows];
-                    for (int c = 0; c < Cols; c++) line[c] = pal[(int)Math.Clamp((src[c] - floor) / RangeDb * 255, 0, 255)];
-                }
-                System.Runtime.InteropServices.Marshal.Copy(line, 0, fb.Address + r * fb.RowBytes, Cols);
-            }
-        }
-        ctx.DrawImage(_bmp, new Rect(0, 0, Cols, wfRows), new Rect(0, wfTop, w, h - wfTop));
+        PaintWaterfall(floor);
+        DrawWaterfall(ctx, wfRows, wfTop, w, h - wfTop);
         // etichette degli spot sopra lo spettro
         DrawSpots(ctx, w, specH);
         // frequenza della radio
@@ -235,7 +228,7 @@ public sealed class PanadapterView : Control
             if (sx >= 0 && sx <= w)
             {
                 ctx.DrawLine(new Pen(SplitBrush, 2, new DashStyle(new double[] { 6, 3 }, 0)), new Point(sx, AxisH), new Point(sx, h));
-                var ft = new FormattedText("TX " + tx.ToString("0.00", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(PanadapterFonts.Mono(), FontStyle.Normal, FontWeight.Bold), 11, SplitBrush);
+                var ft = DrawCache.Text("TX " + tx.ToString("0.00", CultureInfo.InvariantCulture), new Typeface(PanadapterFonts.Mono(), FontStyle.Normal, FontWeight.Bold), 11, SplitBrush);
                 double lx = Math.Min(sx + 4, w - ft.Width - 2);
                 ctx.FillRectangle(LabelBg, new Rect(lx - 1, h - ft.Height - 3, ft.Width + 2, ft.Height));
                 ctx.DrawText(ft, new Point(lx, h - ft.Height - 3));
@@ -244,9 +237,9 @@ public sealed class PanadapterView : Control
         // sotto il mouse: frequenza del clic
         if (_hoverX >= 0)
         {
-            ctx.DrawLine(new Pen(Brushes.White, 1, new DashStyle(new double[] { 3, 3 }, 0)), new Point(_hoverX, AxisH), new Point(_hoverX, h));
+            ctx.DrawLine(HoverPen, new Point(_hoverX, AxisH), new Point(_hoverX, h));
             var hf = _svc.IfToRfKHz(XToIf(_hoverX, w));
-            var ft = new FormattedText(hf.ToString("0.00", CultureInfo.InvariantCulture) + " kHz", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 11, Brushes.White);
+            var ft = DrawCache.Text(hf.ToString("0.00", CultureInfo.InvariantCulture) + " kHz", tf, 11, Brushes.White);
             ctx.DrawText(ft, new Point(Math.Min(_hoverX + 6, w - ft.Width - 4), wfTop + 4));
         }
     }
@@ -261,7 +254,7 @@ public sealed class PanadapterView : Control
         {
             double x = RfToX(s.FreqKHz, w);
             if (x < 0 || x > w) continue;
-            vis.Add((s, x, new FormattedText(s.Call, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, bold, 11, SpotBrush(this, s.Kst, s.Status))));
+            vis.Add((s, x, DrawCache.Text(s.Call, bold, 11, SpotBrush(this, s.Kst, s.Status))));
         }
         if (vis.Count == 0) return;
         int maxRows = Math.Clamp((int)((specH - 8) / LabelH), 1, 8);
@@ -289,6 +282,55 @@ public sealed class PanadapterView : Control
         }
     }
 
+    /// <summary>Aggiorna le strisce della cascata: costa in proporzione alle righe nuove (una, di solito); col mouse che si muove, niente.</summary>
+    void PaintWaterfall(float floor)
+    {
+        // con «Auto» il livello di base si muove di continuo: sotto mezzo dB la differenza di colore non si vede
+        bool all = _paintAll || !ReferenceEquals(_paintPal, _pal) || _paintRange != RangeDb || Math.Abs(_paintFloor - floor) >= 0.5f || _newRows >= Rows;
+        if (!all && _newRows == 0) return;
+        if (all) { _paintFloor = floor; _paintRange = RangeDb; _paintPal = _pal; }
+        long last = _rowNo - 1, first = all ? _rowNo - Rows : _rowNo - _newRows;
+        for (long k = FloorDiv(first); k <= FloorDiv(last); k++)
+        {
+            var bmp = _tiles[Slot(k)] ??= new WriteableBitmap(new PixelSize(Cols, TileRows), new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
+            using var fb = bmp.Lock();
+            long from = Math.Max(k * TileRows, first), to = Math.Min(k * TileRows + TileRows - 1, last);
+            for (long n = from; n <= to; n++)
+            {
+                PaintLine((int)(last - n));
+                System.Runtime.InteropServices.Marshal.Copy(_line, 0, fb.Address + (int)(k * TileRows + TileRows - 1 - n) * fb.RowBytes, Cols);
+            }
+        }
+        _newRows = 0; _paintAll = false;
+    }
+
+    static long FloorDiv(long n) => n >= 0 ? n / TileRows : -((-n + TileRows - 1) / TileRows);
+    static int Slot(long k) => (int)((k % Tiles + Tiles) % Tiles);
+
+    /// <summary>Colora in <see cref="_line"/> la riga <paramref name="r"/> (0 = la più recente); oltre la storia, il colore più basso.</summary>
+    void PaintLine(int r)
+    {
+        var line = _line; var pal = _pal;
+        if (r >= _count) { Array.Fill(line, pal[0]); return; }
+        var src = _hist[(_head + r) % Rows];
+        float k = (float)(255 / _paintRange), f0 = _paintFloor;
+        for (int c = 0; c < line.Length; c++) { float v = (src[c] - f0) * k; line[c] = pal[v > 0 ? v < 255 ? (int)v : 255 : 0]; }
+    }
+
+    void DrawWaterfall(DrawingContext ctx, int rows, double top, double w, double h)
+    {
+        double sy = h / rows; long last = _rowNo - 1;
+        // bordi senza sfumatura: tra una striscia e l'altra non resta un filo chiaro
+        using (ctx.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Aliased }))
+            for (long k = FloorDiv(last - rows + 1); k <= FloorDiv(last); k++)
+            {
+                if (_tiles[Slot(k)] is not { } bmp) continue;
+                // riga della cascata in cima alla striscia: negativa se la striscia non è ancora piena
+                int y0 = (int)(last - (k * TileRows + TileRows - 1)), a = Math.Max(0, y0), b = Math.Min(rows, y0 + TileRows);
+                if (b > a) ctx.DrawImage(bmp, new Rect(0, a - y0, Cols, b - a), new Rect(0, top + a * sy, w, (b - a) * sy));
+            }
+    }
+
     PanLabel? HitSpot(Point p) { foreach (var (b, s) in _hits) if (b.Contains(p)) return s; return null; }
 
     protected override void OnPointerMoved(PointerEventArgs e)
@@ -296,7 +338,7 @@ public sealed class PanadapterView : Control
         var p = e.GetPosition(this);
         _hoverX = p.X;
         var hit = HitSpot(p);
-        Cursor = new Cursor(hit != null ? StandardCursorType.Hand : StandardCursorType.Cross);
+        var cur = hit != null ? Hand : Cross; if (!ReferenceEquals(Cursor, cur)) Cursor = cur;
         ToolTip.SetTip(this, hit == null ? null
             : $"{hit.Call} {hit.FreqKHz.ToString("0.0", CultureInfo.InvariantCulture)} kHz · {(hit.Kst ? hit.Spotter : "da " + hit.Spotter)}" +
               (hit.Text.Length > 0 ? " · " + hit.Text : "") + (hit.Status.Length > 0 ? " · " + hit.Status : "") + (hit.IsBeacon ? "\nclic = QSY per ascoltare il beacon" : "\nclic = QSY e nominativo nel campo"));

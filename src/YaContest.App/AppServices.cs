@@ -225,6 +225,7 @@ public sealed partial class AppServices : IDisposable
             }
             _scp = scp;
             LoadIota(notes);
+            TrimMemoryOnce();
             LoadHistoryForContest();
             InvalidateSpotHints();
         }
@@ -247,6 +248,26 @@ public sealed partial class AppServices : IDisposable
             if (_history != null) lock (_locLock) _locators.LoadCallHistory(_history);
         }
         catch (Exception ex) { Diagnostics.Write("Call history", ex); }
+    }
+
+    static int _trimmed;
+
+    /// <summary>
+    /// Una volta sola, dieci secondi dopo il primo caricamento delle banche dati: la memoria usata per leggerle e per aprire la
+    /// finestra si compatta e si restituisce al sistema (poi il programma lavora con quella che serve davvero).
+    /// </summary>
+    static void TrimMemoryOnce()
+    {
+        if (Interlocked.Exchange(ref _trimmed, 1) == 1) return;
+        _ = Task.Delay(TimeSpan.FromSeconds(10)).ContinueWith(_ =>
+        {
+            System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
+#if NET7_0_OR_GREATER
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true, true);
+#else
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
+#endif
+        }, TaskScheduler.Default);
     }
 
     /// <summary>Scarica cty.dat (AD1C, country-files.com) e MASTER.SCP (supercheckpartial.com) e li ricarica.</summary>
@@ -1581,7 +1602,7 @@ public sealed partial class AppServices : IDisposable
             var rx = _cwRx;
             rx.Receiver.SpectrumRow += (row, sec) => { wf.Add(row, sec); wf.DecodeHz = rx.DecodeHz; };
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
-            _cwTimer.Tick += (_, _) => { PollCw(); wf.InvalidateVisual(); };
+            _cwTimer.Tick += (_, _) => { PollCw(); wf.Refresh(); };
             _cwTimer.Start();
             _w.Digital.SetStatus($"CW{(_cwRx.UseDeep ? " · DeepCW" : "")} · pitch {_s.CwPitchHz} Hz · {RttyEngine.AudioBackend}");
         }
@@ -1726,7 +1747,7 @@ public sealed partial class AppServices : IDisposable
                     int n; while ((n = eng0.ReadRaw(raw)) > 0) cross.Feed(raw.AsSpan(0, n));
                 }
                 catch { scopeTimer.Stop(); return; }
-                if (_w.Digital.Scope.IsEffectivelyVisible) _w.Digital.Scope.InvalidateVisual();
+                if (YaContest.Panadapter.DrawCache.IsShown(_w.Digital.Scope)) _w.Digital.Scope.InvalidateVisual();
             };
             scopeTimer.Start();
             _rttyRetune = hz =>

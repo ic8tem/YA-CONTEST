@@ -25,7 +25,7 @@ public sealed class IqNarrowChannel
         OutRate = inRate / _r;
         _norm = 1 / (Scale * _r * (double)_r * _r);
         int n = Math.Clamp((int)(4.5 * OutRate / bandwidthHz) | 1, 31, 511);
-        _taps = new float[n]; _hi = new float[n]; _hq = new float[n];
+        _taps = new float[n]; _hi = new float[2 * n]; _hq = new float[2 * n];   // ogni campione due volte: gli ultimi n sono sempre in fila
         double fc = bandwidthHz / 2 / OutRate, sum = 0;
         for (int k = 0; k < n; k++)
         {
@@ -66,12 +66,11 @@ public sealed class IqNarrowChannel
             long a, b;
             unchecked
             {
-                a = _i3 - _ci1; _ci1 = _i3; b = a - _ci2; _ci2 = a; a = b - _ci3; _ci3 = b; _hi[_hp] = (float)(a * _norm);
-                a = _q3 - _cq1; _cq1 = _q3; b = a - _cq2; _cq2 = a; a = b - _cq3; _cq3 = b; _hq[_hp] = (float)(a * _norm);
+                a = _i3 - _ci1; _ci1 = _i3; b = a - _ci2; _ci2 = a; a = b - _ci3; _ci3 = b; _hi[_hp] = _hi[_hp + nt] = (float)(a * _norm);
+                a = _q3 - _cq1; _cq1 = _q3; b = a - _cq2; _cq2 = a; a = b - _cq3; _cq3 = b; _hq[_hp] = _hq[_hp + nt] = (float)(a * _norm);
             }
             if (++_hp == nt) _hp = 0;
-            float yi = 0, yq = 0; int p = _hp;
-            for (int t = 0; t < nt; t++) { yi += _taps[t] * _hi[p]; yq += _taps[t] * _hq[p]; if (++p == nt) p = 0; }
+            float yi = Radix2Fft.Dot(_taps, _hi.AsSpan(_hp, nt)), yq = Radix2Fft.Dot(_taps, _hq.AsSpan(_hp, nt));
             _out[o++] = (float)(yi * _bc - yq * _bs);
             double bc = _bc * _brc - _bs * _brs; _bs = _bc * _brs + _bs * _brc; _bc = bc;
         }

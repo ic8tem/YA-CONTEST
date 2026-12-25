@@ -30,8 +30,8 @@ public sealed class RttyScope : Control
         ctx.DrawLine(Axis, new Point(cx - r, cy), new Point(cx + r, cy));
         ctx.DrawLine(Axis, new Point(cx, cy - r), new Point(cx, cy + r));
         ctx.DrawEllipse(null, Axis, new Point(cx, cy), r, r);
-        ctx.DrawText(new FormattedText("M", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Tf, 10, Label), new Point(cx + r - 8, cy + 1));
-        ctx.DrawText(new FormattedText("S", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Tf, 10, Label), new Point(cx + 3, cy - r));
+        ctx.DrawText(YaContest.Panadapter.DrawCache.Text("M", Tf, 10, Label), new Point(cx + r - 8, cy + 1));
+        ctx.DrawText(YaContest.Panadapter.DrawCache.Text("S", Tf, 10, Label), new Point(cx + 3, cy - r));
         if (Source is not { } s) return;
         double peak = 0;
         for (int i = 0; i < s.Count; i++) { var (x, y) = s.Point(i); peak = Math.Max(peak, Math.Max(Math.Abs(x), Math.Abs(y))); }

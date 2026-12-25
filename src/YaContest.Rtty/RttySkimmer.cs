@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Skimmer RTTY sull'I/Q dell'SDR: trova nello spettro le coppie mark/space a 170 Hz, porta ciascuna in banda audio con un
 // canale stretto e la decodifica col decodificatore A del motore RTTY; i nominativi si ricavano come nello skimmer CW.
+using System.Buffers;
 using System.Collections.Concurrent;
 using System.Text;
 using YaContest.Rtty.Cw;
@@ -65,7 +66,15 @@ public sealed class RttySkimmer : IDisposable
 
     void Worker()
     {
-        try { foreach (var b in _q!.GetConsumingEnumerable()) Process(b.I, b.Q, b.N); } catch (Exception) { }
+        try
+        {
+            foreach (var b in _q!.GetConsumingEnumerable())
+            {
+                Process(b.I, b.Q, b.N);
+                ArrayPool<float>.Shared.Return(b.I); ArrayPool<float>.Shared.Return(b.Q);
+            }
+        }
+        catch (Exception) { }
     }
 
     /// <summary>Campioni I/Q dal thread della sorgente: si copiano; se il PC resta indietro di 2 s si riparte da capo.</summary>
@@ -75,7 +84,7 @@ public sealed class RttySkimmer : IDisposable
         if (_q == null) { Process(i, q, n); return; }
         if (_q.IsAddingCompleted) return;
         if (_q.Count * (double)n > SampleRate * 2) { Retune(); return; }
-        var ci = new float[n]; var cq = new float[n];
+        var ci = ArrayPool<float>.Shared.Rent(n); var cq = ArrayPool<float>.Shared.Rent(n);   // li restituisce il thread di lavoro
         Array.Copy(i, ci, n); Array.Copy(q, cq, n);
         try { _q.Add((ci, cq, n)); } catch (InvalidOperationException) { }
     }
@@ -135,7 +144,9 @@ public sealed class RttySkimmer : IDisposable
     void Frame()
     {
         int n = FftSize, half = n / 2;
-        for (int j = 0, p = _pos; j < n; j++, p = p + 1 == n ? 0 : p + 1) { _re[j] = _ringI[p] * _win[j]; _im[j] = _ringQ[p] * _win[j]; }
+        int tail = n - _pos;
+        Radix2Fft.Multiply(_ringI.AsSpan(_pos), _win, _re.AsSpan(0, tail)); Radix2Fft.Multiply(_ringQ.AsSpan(_pos), _win, _im.AsSpan(0, tail));
+        Radix2Fft.Multiply(_ringI, _win.AsSpan(tail), _re.AsSpan(tail)); Radix2Fft.Multiply(_ringQ, _win.AsSpan(tail), _im.AsSpan(tail));
         _fft.Run(_re, _im);
         _frames++;
         double tau = 1.5 * SampleRate / _hop, a = _frames < tau ? 1.0 / _frames : 1 / tau, norm = 1.0 / ((double)n * n);

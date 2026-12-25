@@ -70,6 +70,7 @@ public sealed class VWaterfall : Control
     int[] _line = Array.Empty<int>();
     readonly int[] _pal = BuildPalette();
     double _hoverX = -1;
+    bool _unpainted; float[] _sort = Array.Empty<float>();
 
     public VWaterfall()
     {
@@ -108,18 +109,21 @@ public sealed class VWaterfall : Control
         // il filtro della radio, cioè almeno 10 dB sopra il silenzio fuori banda (200–3000 Hz). Contando anche
         // il silenzio fuori dal filtro, la banda passante diventerebbe tutta bianca.
         int lo = Math.Min(n - 8, (int)(200 / BinHz)), hi = Math.Min(n, (int)(3000 / BinHz) + 1);
-        var all = new float[Math.Max(8, hi - lo)]; Array.Copy(_disp, lo, all, 0, Math.Min(all.Length, n - lo)); Array.Sort(all);
+        if (_sort.Length != Math.Max(8, hi - lo)) _sort = new float[Math.Max(8, hi - lo)];
+        var all = _sort; Array.Copy(_disp, lo, all, 0, Math.Min(all.Length, n - lo)); Array.Sort(all);
         float quiet = all[all.Length / 10], bar = quiet + 10 * UnitsPerDb;
-        var inBand = all.Where(v => v >= bar).ToArray();
-        float f = inBand.Length >= 8 ? inBand[inBand.Length / 5] : all[all.Length / 5];
+        int from = 0; while (from < all.Length && all[from] < bar) from++;   // già in ordine: dentro la banda = da qui in poi
+        int inBand = all.Length - from;
+        float f = inBand >= 8 ? all[from + inBand / 5] : all[all.Length / 5];
         _floor = _floor < 0 ? f : _floor + 0.1f * (f - _floor);
         if (_count < Rows) _count++;
-        Paint();
-        InvalidateVisual();
+        _unpainted = true;
+        if (YaContest.Panadapter.DrawCache.IsShown(this)) InvalidateVisual();
     }
 
     void Paint()
     {
+        _unpainted = false;
         if (_nb <= 0) return;
         if (_bmp == null || _bmp.PixelSize.Width != _nb)
         {
@@ -184,6 +188,7 @@ public sealed class VWaterfall : Control
     {
         double w = Bounds.Width, h = Bounds.Height;
         if (w < 20 || h < 30) return;
+        if (_unpainted) Paint();   // più righe insieme si colorano una volta sola
         ctx.FillRectangle(Bg, new Rect(0, 0, w, h));
         const double axisH = 12;
         double specH = Math.Max(20, Math.Round(h * 0.30)), wfTop = specH + 1, wfH = Math.Max(1, h - wfTop - axisH);
@@ -274,7 +279,7 @@ public sealed class VWaterfall : Control
 
     static void Text(DrawingContext ctx, string s, double x, double y, IBrush b, bool right = false, bool centre = false)
     {
-        var ft = new FormattedText(Lang.T(s), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Tf, 10, b);
+        var ft = YaContest.Panadapter.DrawCache.Text(Lang.T(s), Tf, 10, b);
         if (right) x -= ft.Width; else if (centre) x -= ft.Width / 2;
         ctx.DrawText(ft, new Point(x, y));
     }

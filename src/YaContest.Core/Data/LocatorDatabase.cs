@@ -34,8 +34,10 @@ public sealed class LocatorLoadReport
 /// </summary>
 public sealed class LocatorDatabase
 {
-    // nominativo → (fonte, locatore) → candidato
-    readonly Dictionary<string, List<LocatorCandidate>> _db = new(StringComparer.OrdinalIgnoreCase);
+    // nominativo → candidati (quasi sempre uno: un vettore pesa molto meno di una lista). I candidati non si modificano, quindi
+    // chi ha lo stesso locatore dalla stessa fonte usa lo stesso oggetto: su 46 000 nominativi sono parecchi MB.
+    readonly Dictionary<string, LocatorCandidate[]> _db = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<(string, LocatorSource, string), LocatorCandidate> _shared = new();
     readonly HashSet<string> _suspicious = new(StringComparer.OrdinalIgnoreCase);
 
     static readonly Regex CallRx = new(@"^([A-Z0-9]{1,4}/)?([A-Z]{1,2}|[0-9][A-Z]{1,2}|[A-Z][0-9])[0-9]{1,4}[A-Z0-9]*[A-Z](/[A-Z0-9]{1,4})?$", RegexOptions.Compiled);
@@ -76,10 +78,16 @@ public sealed class LocatorDatabase
         var l = locator.Trim().Trim('"').Trim().ToUpperInvariant();
         if (!IsUsableLocator(l)) { if (rep != null) rep.InvalidLocator++; return false; }
         if (zero) _suspicious.Add(c);
-        if (!_db.TryGetValue(c, out var list)) _db[c] = list = new List<LocatorCandidate>();
-        int i = list.FindIndex(x => x.Source == source && x.Locator == l);
+        if (!_db.TryGetValue(c, out var list)) list = Array.Empty<LocatorCandidate>();
+        int i = Array.FindIndex(list, x => x.Source == source && x.Locator == l);
         if (i >= 0) list[i] = list[i] with { Count = list[i].Count + 1, Date = string.IsNullOrEmpty(date) ? list[i].Date : date };
-        else list.Add(new LocatorCandidate(l, source, date));
+        else
+        {
+            if (!_shared.TryGetValue((l, source, date), out var cand)) _shared[(l, source, date)] = cand = new LocatorCandidate(l, source, date);
+            var more = new LocatorCandidate[list.Length + 1];
+            list.CopyTo(more, 0); more[^1] = cand;
+            _db[c] = more;
+        }
         if (rep != null) rep.Added++;
         return true;
     }
@@ -164,7 +172,7 @@ public sealed class LocatorDatabase
     public LocatorResult Lookup(string call)
     {
         var c = call.Trim().ToUpperInvariant();
-        if (!_db.TryGetValue(c, out var list) || list.Count == 0) return new LocatorResult(c, null, Array.Empty<LocatorCandidate>(), false, false);
+        if (!_db.TryGetValue(c, out var list) || list.Length == 0) return new LocatorResult(c, null, Array.Empty<LocatorCandidate>(), false, false);
         var ordered = list.OrderBy(x => x.Source).ThenByDescending(x => x.Count).ThenByDescending(x => DateKey(x.Date)).ThenByDescending(x => x.Locator.Length).ToList();
         var squares = ordered.Select(x => x.Locator.Substring(0, 4)).Distinct().Count();
         return new LocatorResult(c, ordered[0].Locator, ordered, squares > 1, _suspicious.Contains(c));

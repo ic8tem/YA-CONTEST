@@ -25,6 +25,10 @@ Come si aggiorna il programma su ogni sistema, cosa serve per pubblicare, e lo s
 
 Provato su Ubuntu con un archivio locale firmato: `apt install ya-contest`, aggiornamento da 0.4.0 a 0.4.1 con `apt upgrade`, `apt purge` che toglie sorgente e regola. La sostituzione della cartella portatile è stata provata col programma vero sotto Xvfb: una release finta 0.4.9 è stata scaricata, verificata, installata con «Installa ora e riapri», e il programma si è riaperto aggiornato.
 
+## macOS: compilazione
+
+I pacchetti per Mac si fanno su Linux. Un computer Mac di GitHub serve solo per le due librerie native (`native/ionotty` e `native/rnnoise`), e solo quando cambiano: se sono uguali a quelle dell'ultima versione pubblicata, `tools/mac-nativi.sh` le riprende dal suo pacchetto osx-arm64 (sono universali, valgono per Apple Silicon e Intel). Per ricompilarle comunque: Actions › build › Run workflow, con la voce «Ricompila le librerie per macOS».
+
 ## macOS: studio
 
 Oggi YA-CONTEST per macOS è uno zip con una cartella (osx-arm64 e osx-x64), non un pacchetto `.app`, e non è firmato da Apple. Ci sono tre strade.

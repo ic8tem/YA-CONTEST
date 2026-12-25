@@ -5,7 +5,11 @@
     <TargetFramework>$(YaTfm)</TargetFramework>
     <RootNamespace>YaContest.Sdr</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);YA_SDR</DefineConstants>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\YaContest.Rtty\Radix2Fft.cs" Link="Radix2Fft.cs" />
+  </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="YaContest.Sdr.Tests" />
   </ItemGroup>

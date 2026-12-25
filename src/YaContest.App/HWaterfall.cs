@@ -15,6 +15,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using YaContest.Panadapter;
 using YaContest.Rtty.Cw;
 
 namespace YaContest.App
@@ -63,6 +64,26 @@ namespace YaContest.App
         public List<(double hz, string call, bool cluster)> Labels { get; } = new();
         private static readonly IBrush DecodedBrush = new SolidColorBrush(Color.FromRgb(120, 255, 140));
         private static readonly IBrush ClusterBrush = new SolidColorBrush(Color.FromRgb(90, 210, 255));
+        // pennelli e penne fissi: il disegno si ripete dieci volte al secondo
+        private static readonly Typeface Tf = new("Consolas, Menlo, DejaVu Sans Mono, monospace"), TfBold = new(Tf.FontFamily, FontStyle.Normal, FontWeight.Bold);
+        private static readonly IBrush BandBrush = new SolidColorBrush(Color.FromArgb(60, 120, 170, 255)), Mut = new SolidColorBrush(Color.FromArgb(140, 255, 255, 255)),
+            Shade = new SolidColorBrush(Color.FromArgb(170, 0, 0, 0)), Grey = new SolidColorBrush(Color.FromArgb(170, 170, 180, 190));
+        private static readonly IPen RefPen = new Pen(new SolidColorBrush(Color.FromArgb(200, 255, 120, 60)), 1.5), Green = new Pen(new SolidColorBrush(Color.FromArgb(230, 60, 210, 100)), 2),
+            DecodedPen = new Pen(DecodedBrush, 1), ClusterPen = new Pen(ClusterBrush, 1);
+        private float[] _seg = Array.Empty<float>();
+        private bool _newRows; private int _still;
+
+        /// <summary>
+        /// Chiamata dieci volte al secondo: ridisegna se è arrivato audio nuovo (altrimenti una volta al secondo, per le scritte)
+        /// e se la cascata si vede davvero.
+        /// </summary>
+        public void Refresh()
+        {
+            if (!_newRows && ++_still < 10 || !DrawCache.IsShown(this)) return;
+            _newRows = false; _still = 0;
+            InvalidateVisual();
+        }
+
         public double DecodeHz { get; set; } = 600;
         /// <summary>Intensità 0…100 (Ctrl + rotella): vale subito anche per la cascata già disegnata.</summary>
         public double Intensity { get; set; } = 50;
@@ -126,18 +147,18 @@ namespace YaContest.App
         /// <summary>Aggiunge una riga dello spettro con il suo istante (thread dell'interfaccia).</summary>
         public void Add(float[] row, double seconds)
         {
-            var seg = new float[Bins];
             if (_b1 > row.Length) return;
-            Array.Copy(row, _b0, seg, 0, Bins);
-            var copy = (float[])seg.Clone();
+            if (_seg.Length != Bins) _seg = new float[Bins];
+            var copy = _seg;
+            Array.Copy(row, _b0, copy, 0, Bins);
             Array.Sort(copy);
             _floor = _count == 0 ? copy[copy.Length / 2] : _floor + (copy[copy.Length / 2] - _floor) * 0.02;
             int col = _head * Bins;
             float mx = 0;
-            for (int k = 0; k < Bins; k++) { float v = (float)(seg[k] - _floor); _db[col + k] = v; if (v > mx) mx = v; }
+            for (int k = 0; k < Bins; k++) { float v = (float)(row[_b0 + k] - _floor); _db[col + k] = v; if (v > mx) mx = v; }
             // picco dei segnali sopra il rumore: sale subito, scende in circa 10 s (scala automatica)
             _top = mx > _top ? mx : _top + (mx - _top) * 0.002;
-            _times[_head] = seconds;
+            _times[_head] = seconds; _newRows = true;
             _head = (_head + 1) % Cap;
             if (_count < Cap) _count++;
         }
@@ -196,10 +217,10 @@ namespace YaContest.App
                 for (int y = 0; y < Bins; y++)
                 {
                     int k = Bins - 1 - y;
-                    for (int x = 0; x < cols; x++)
+                    for (int x = 0, at = (_head - cols + Cap) % Cap * Bins + k; x < cols; x++, at += Bins)
                     {
-                        int c = (_head - cols + x + Cap) % Cap;
-                        float v = (_db[c * Bins + k] - offset) * scale;
+                        if (at >= _db.Length) at -= _db.Length;
+                        float v = (_db[at] - offset) * scale;
                         _line[x] = lut[v <= 0 ? 0 : v >= 255 ? 255 : (int)v];
                     }
                     Marshal.Copy(_line, 0, fb.Address + y * fb.RowBytes, cols);
@@ -212,36 +233,29 @@ namespace YaContest.App
                 ctx.DrawImage(_bmp, new Rect(0, 0, cols, Bins), new Rect(w - wImg, 0, wImg, h));
             // fascia del decodificatore (±18 Hz, quanto guarda DeepCW) e segno del pitch della radio
             double yd = Y(DecodeHz, h), band = Math.Max(3, 36 / (MaxHz - MinHz) * h);
-            if (Lines.Count == 0) ctx.FillRectangle(new SolidColorBrush(Color.FromArgb(60, 120, 170, 255)), new Rect(0, yd - band / 2, w, band));
+            if (Lines.Count == 0) ctx.FillRectangle(BandBrush, new Rect(0, yd - band / 2, w, band));
             // linee di riferimento (RTTY: mark e space dove il decodificatore ascolta)
-            var refPen = new Pen(new SolidColorBrush(Color.FromArgb(200, 255, 120, 60)), 1.5);
-            var refTf = new Typeface("Consolas, Menlo, DejaVu Sans Mono, monospace");
             foreach (var (hz, label) in Lines)
             {
                 if (hz < MinHz || hz > MaxHz) continue;
                 double y = Y(hz, h);
-                ctx.DrawLine(refPen, new Point(0, y), new Point(w, y));
-                var ft = new FormattedText(label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, refTf, 10, refPen.Brush);
+                ctx.DrawLine(RefPen, new Point(0, y), new Point(w, y));
+                var ft = DrawCache.Text(label, Tf, 10, RefPen.Brush!);
                 ctx.DrawText(ft, new Point(w - ft.Width - 4, y - ft.Height - 1));
             }
-            var green = new Pen(new SolidColorBrush(Color.FromArgb(230, 60, 210, 100)), 2);
             double yp = Y(PitchHz, h);
-            ctx.DrawLine(green, new Point(0, yp), new Point(7, yp));
-            ctx.DrawLine(green, new Point(w - 7, yp), new Point(w, yp));
-            var tf = new Typeface("Consolas, Menlo, DejaVu Sans Mono, monospace");
-            var mut = new SolidColorBrush(Color.FromArgb(140, 255, 255, 255));
+            ctx.DrawLine(Green, new Point(0, yp), new Point(7, yp));
+            ctx.DrawLine(Green, new Point(w - 7, yp), new Point(w, yp));
             // passo della scala secondo l'altezza: almeno ~22 pixel tra un'etichetta e l'altra
             int stepHz = new[] { 100, 200, 500, 1000 }.FirstOrDefault(st => h * st / Math.Max(1, MaxHz - MinHz) >= 22, 1000);
             foreach (int f in Enumerable.Range(1, 39).Select(i => i * 100).Where(f => f > MinHz + 20 && f < MaxHz - 20 && f % stepHz == 0))
             {
-                var ft = new FormattedText(f.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 9, mut);
+                var ft = DrawCache.Text(f.ToString(CultureInfo.InvariantCulture), Tf, 9, Mut);
                 ctx.DrawText(ft, new Point(2, Y(f, h) - ft.Height / 2));
             }
             // nominativi sulla loro traccia, a destra (il presente): cluster nella colonna più a destra, decodificati accanto
             if (Labels.Count > 0)
             {
-                var small = new Typeface(tf.FontFamily, FontStyle.Normal, FontWeight.Bold);
-                var shade = new SolidColorBrush(Color.FromArgb(170, 0, 0, 0));
                 foreach (bool cl in new[] { true, false })
                 {
                     double lastY = double.NegativeInfinity, colRight = cl ? w - 2 : w - 78;
@@ -249,13 +263,13 @@ namespace YaContest.App
                     {
                         if (hz < MinHz || hz > MaxHz) continue;
                         double y = Y(hz, h);
-                        var ft = new FormattedText((cl ? "◆" : "") + call, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, small, 10, cl ? ClusterBrush : DecodedBrush);
+                        var ft = DrawCache.Text((cl ? "◆" : "") + call, TfBold, 10, cl ? ClusterBrush : DecodedBrush);
                         double ty = Math.Max(y - ft.Height / 2, lastY + ft.Height - 1);   // non si sovrappongono
                         if (ty + ft.Height > h) continue;
                         double x = colRight - ft.Width;
-                        ctx.FillRectangle(shade, new Rect(x - 1, ty, ft.Width + 2, ft.Height));
+                        ctx.FillRectangle(Shade, new Rect(x - 1, ty, ft.Width + 2, ft.Height));
                         ctx.DrawText(ft, new Point(x, ty));
-                        ctx.DrawLine(new Pen(cl ? ClusterBrush : DecodedBrush, 1), new Point(x - 6, y), new Point(x - 1, y));
+                        ctx.DrawLine(cl ? ClusterPen : DecodedPen, new Point(x - 6, y), new Point(x - 1, y));
                         lastY = ty;
                     }
                 }
@@ -264,24 +278,22 @@ namespace YaContest.App
             ctx.FillRectangle(new SolidColorBrush(Color.FromArgb((byte)(220 * BitmapOpacity), 12, 16, 24)), new Rect(0, h, w, LabelH));
             var white = Brushes.White;
             double t0 = now - Seconds;
-            var bold = new Typeface(tf.FontFamily, FontStyle.Normal, FontWeight.Bold);
-            var grey = new SolidColorBrush(Color.FromArgb(170, 170, 180, 190));
             void Letters(List<(string text, double t)> list, IBrush b)
             {
                 foreach (var (text, t) in list)
                 {
                     if (t < t0) continue;
                     double x = (t - t0) / Seconds * w;
-                    var ft = new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, bold, 14, b);
+                    var ft = DrawCache.Text(text, TfBold, 14, b);
                     ctx.DrawText(ft, new Point(Math.Clamp(x - ft.Width / 2, 0, w - ft.Width), h + (LabelH - ft.Height) / 2));
                 }
             }
             Letters(_chars, white);
             double lastFinal = _chars.Count > 0 ? _chars[^1].t : double.MinValue;
             _pending.RemoveAll(p => p.t <= lastFinal);
-            Letters(_pending, grey);
+            Letters(_pending, Grey);
             // velocità e intensità
-            var info = new FormattedText(Lang.T($"{Seconds:0} s  bianco {White:0}%"), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 9, mut);
+            var info = DrawCache.Text(Lang.T($"{Seconds:0} s  bianco {White:0}%"), Tf, 9, Mut);
             ctx.DrawText(info, new Point(w - info.Width - 3, 2));
         }
 

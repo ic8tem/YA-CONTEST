@@ -38,7 +38,7 @@ public sealed partial class AppServices
         catch { return null; }
     }
 
-    AdifOptions QLogAdifOptions() => new() { ContestId = ContestNameForUdp(), ProgramVersion = Version };
+    AdifOptions QLogAdifOptions() => new() { ContestId = ContestNameForUdp(), ProgramVersion = Version, StationLog = _w.Session?.Def.IsStationLog == true };
 
     /// <summary>Invio in sottofondo; gli errori si mostrano una volta (finché non cambia il messaggio o non si torna a scrivere).</summary>
     async Task<QLogResult?> SendToQLogAsync(IReadOnlyList<Qso> qsos, bool quiet)

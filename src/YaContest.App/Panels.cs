@@ -221,6 +221,9 @@ public sealed record SpotItem(double FreqKHz, string Call, string Spotter, strin
     public const string Skimmer = "skim", Beacon = "beacon";
     public bool IsBeacon => Source == Beacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
+    /// <summary>Segno nel commento degli spot dello skimmer: il nominativo si è sentito, ma non stava chiamando CQ.</summary>
+    public const string InQso = "QSO";   // non «in QSO»: nei commenti «IN» si legge come Indiana
+    public bool HeardInQso => Source == Skimmer && Comment.Contains(" dB " + InQso, StringComparison.Ordinal);
 }
 
 public sealed class SpotPanel : UserControl
@@ -492,12 +495,24 @@ public sealed class DigitalPanel : UserControl
             if (e.Key == Key.Enter && !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
             {
                 e.Handled = true;
-                var t = (_free.Text ?? "").Trim();
-                if (t.Length > 0) { FreeTextSend?.Invoke(t); _free.Text = ""; }
+                SendFree();
             }
             else if (e.Key == Key.Escape) { _free.Text = ""; }
         };
         ToolTip.SetTip(_free, "Testo libero RTTY: Invio trasmette (a capo prima e dopo come le macro), Maiusc+Invio va a capo, Esc svuota. Ctrl+K porta qui.");
+        // pulsante TX dentro il riquadro, a destra: come Invio, per chi lavora col mouse
+        void SendFree()
+        {
+            var t = (_free.Text ?? "").Trim();
+            if (t.Length > 0) { FreeTextSend?.Invoke(t); _free.Text = ""; }
+            _free.Focus();
+        }
+        var txBtn = new Button { Content = "TX", FontWeight = FontWeight.Bold, FontSize = 15, Width = 56, Margin = new Thickness(4, 3), Padding = new Thickness(0), MinHeight = 0, Focusable = false,
+            VerticalAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, Cursor = new Cursor(StandardCursorType.Hand) };
+        txBtn.Classes.Add("tx");
+        ToolTip.SetTip(txBtn, "Trasmette il testo scritto qui (come Invio). Esc ferma la trasmissione");
+        txBtn.Click += (_, _) => SendFree();
+        _free.InnerRightContent = txBtn;
         DockPanel.SetDock(_free, Dock.Bottom); dp.Children.Add(_free);
         // nominativi in attesa: una riga sopra il testo libero, solo quando ce ne sono
         DockPanel.SetDock(_stackBar, Dock.Bottom); dp.Children.Add(_stackBar);
@@ -532,7 +547,7 @@ public sealed class DigitalPanel : UserControl
 
     /// <summary>Cascata orizzontale dell'audio CW: tempo da sinistra a destra, frequenza in verticale.</summary>
     public HWaterfall Waterfall { get; } = new();
-    readonly TextBox _free = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 64, Margin = new Thickness(8, 4, 8, 2), IsVisible = false, Watermark = "Testo libero RTTY · Invio = trasmetti" };
+    readonly TextBox _free = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 64, Margin = new Thickness(8, 4, 8, 2), IsVisible = false, Watermark = "Testo libero RTTY · Invio o TX = trasmetti" };
     /// <summary>Testo libero RTTY da trasmettere (Invio).</summary>
     public event Action<string>? FreeTextSend;
     /// <summary>Porta il cursore nel riquadro del testo libero RTTY (Ctrl+K in RTTY).</summary>
@@ -801,8 +816,9 @@ public sealed class DigitalPanel : UserControl
         if (e.InitialPressMouseButton != MouseButton.Left) return;
         // con una selezione usa quella, altrimenti la parola sotto il cursore
         var sel = _text.SelectedText;
-        // finestra QTC aperta in ricezione (WAE RTTY): il clic copia l'intera riga del QTC (ora, nominativo, numero)
-        if (QtcWindow.Current is { Receiving: true } qw)
+        // finestra o sessione QTC aperta in ricezione (WAE RTTY): il clic copia l'intera riga del QTC (ora, nominativo, numero)
+        var qw = QtcWindow.Current is { Receiving: true } win ? win : null;
+        if (qw != null || _w.Qtc.Receiving)
         {
             string? qline = !string.IsNullOrWhiteSpace(sel) ? sel : null;
             if (qline == null && WordAt(e) is { } ws)
@@ -823,7 +839,7 @@ public sealed class DigitalPanel : UserControl
                 }
                 if (YaContest.Core.Contest.QtcRules.ParseLine(from) != null || YaContest.Core.Contest.QtcRules.ParseHeader(from) != null) qline = from;
             }
-            if (qline != null && qw.AcceptLine(qline)) { e.Handled = true; return; }
+            if (qline != null && (qw?.AcceptLine(qline) ?? _w.Qtc.AcceptLine(qline))) { e.Handled = true; return; }
         }
         string word;
         string? line = null;
@@ -855,160 +871,514 @@ public sealed class DigitalPanel : UserControl
 }
 
 // ------------------------------------------------------------------ QTC (WAE)
+/// <summary>
+/// Sessione QTC: si vede solo quando è aperta. Ctrl+Z (o i pulsanti accanto al nominativo) apre la ricezione, di nuovo Ctrl+Z
+/// passa alla trasmissione, ancora Ctrl+Z chiude. La stazione è quella nel campo «Nominativo» in basso a sinistra. In CW e SSB
+/// ogni riga ricevuta e confermata con Invio manda il roger (Macro F13 = «Roger QTC»). Ricezione e trasmissione tengono righe separate.
+/// </summary>
 public sealed class QtcPanel : UserControl
 {
     readonly MainWindow _w;
-    readonly StackPanel _rows = new() { Spacing = 4, Margin = new Thickness(10) };
-    readonly TextBox _with = new() { Watermark = "Stazione", FontFamily = Ui.Mono, Width = 110 };
-    readonly TextBox _group = new() { Watermark = "Serie/n (es. 12/7)", FontFamily = Ui.Mono, Width = 120 };
+    readonly TextBlock _title = Ui.Text("", 14, true);
+    readonly TextBox _group = new() { Watermark = "Serie, es. 12/7", FontFamily = Ui.Mono, Width = 118 };
     readonly TextBlock _info = Ui.Text("", 12, false, "YaNew");
-    readonly ToggleSwitch _sending = new() { OnContent = "Invio", OffContent = "Ricezione", FontSize = 11 };
     readonly List<(TextBox t, TextBox c, TextBox n)> _lines = new();
+    readonly List<(ToggleButton Mark, Button Act, Button Ok)> _side = new();
+    // per riga: 0 niente, 1 da controllare (letta a fatica), 2 a posto (confermata, o trasmessa)
+    readonly int[] _state = new int[10];
+    readonly DateTime[] _when = new DateTime[10];   // quando la riga è arrivata o partita: nel log ogni QTC ha il suo minuto
+    string _partial = "";   // serie incompleta già segnalata: al secondo «Salva» si registra
+    readonly List<int> _awaiting = new();   // righe chieste daccapo: le prossime ricevute vanno lì
+    readonly QtcReader _reader = new();
+    bool _filling;
+    static Button Btn(string t) => new() { Content = t, FontSize = 11, Focusable = false };
+    readonly Button _prep = Btn("Prepara dal log"), _roger = Btn("Roger");
+    readonly Button _tx = new() { Content = "Manda tutto", FontSize = 11 }, _save = new() { Content = "Salva", FontSize = 11, FontWeight = FontWeight.Bold };
+    readonly Button _ready = Btn("Pronto"), _hdr = new() { Content = "Intestazione", FontSize = 11 }, _some = Btn("Scelte"), _all = Btn("Tutto AGN");
+    readonly TextBlock _hint = Ui.Text("", 11, false, "YaMuted");
+    string[][]? _rxRows, _txRows; string _rxGroup = "", _txGroup = "";   // righe della direzione che non si vede
+    string _prepared = "", _autoCall = "", _seenCall = "";
+    ContestSession? _forSession;
+    bool _send;
+
+    /// <summary>Sessione QTC aperta (il riquadro si vede solo allora).</summary>
     public bool Active { get; private set; }
+    public bool Sending => Active && _send;
+    public bool Receiving => Active && !_send;
+
+    string With => _w.EntryCall;
 
     public QtcPanel(MainWindow w)
     {
         _w = w;
-        var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        head.Children.Add(_with); head.Children.Add(_group); head.Children.Add(_sending);
-        var prep = new Button { Content = "Prepara dal log", FontSize = 11 }; prep.Click += (_, _) => Prepare();
-        ToolTip.SetTip(prep, "Prossima serie di QTC con i QSO non ancora passati. Senza «Stazione» sceglie dal log l'ultima a cui si possono mandare");
-        // passando a «Invio» con le righe vuote la serie si prepara da sola
-        _sending.IsCheckedChanged += (_, _) => { if (_preparing) return; if (_sending.IsChecked == true && !_lines.Any(l => (l.c.Text ?? "").Trim().Length > 0)) Prepare(); else Refresh(); };
-        var save = new Button { Content = "Registra serie", FontSize = 11 }; save.Click += (_, _) => Save();
-        var send = new Button { Content = "Trasmetti righe", FontSize = 11 }; send.Click += (_, _) => Transmit();
-        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-        btns.Children.Add(prep); btns.Children.Add(send); btns.Children.Add(save);
-        _info.TextWrapping = TextWrapping.Wrap;
-        _rows.Children.Add(head); _rows.Children.Add(_info);
+        var rows = new StackPanel { Spacing = 2, Margin = new Thickness(8, 6) };
+        _info.TextWrapping = _hint.TextWrapping = TextWrapping.Wrap;
+        _title.TextTrimming = TextTrimming.CharacterEllipsis;
+        rows.Children.Add(_title);
+        var top = new WrapPanel(); top.Children.Add(_group);
+        foreach (var b in new[] { _ready, _hdr }) { b.Margin = new Thickness(6, 0, 0, 0); b.VerticalAlignment = VerticalAlignment.Center; top.Children.Add(b); }
+        rows.Children.Add(top); rows.Children.Add(_info);
+        _group.HorizontalAlignment = HorizontalAlignment.Left;
         for (int i = 0; i < 10; i++)
         {
-            var r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-            var t = new TextBox { Width = 60, FontFamily = Ui.Mono, Watermark = "hhmm" };
-            var c = new TextBox { Width = 110, FontFamily = Ui.Mono, Watermark = "Nominativo" }; Ui.Upper(c);
-            var n = new TextBox { Width = 60, FontFamily = Ui.Mono, Watermark = "Nr" };
-            r.Children.Add(Ui.Text($"{i + 1,2}", 12, false, "YaMuted", true)); r.Children.Add(t); r.Children.Add(c); r.Children.Add(n);
-            _lines.Add((t, c, n)); _rows.Children.Add(r);
+            int k = i;
+            var r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
+            TextBox Box(double w, string mark) => new() { Width = w, FontFamily = Ui.Mono, Watermark = mark, Padding = new Thickness(4, 3), MinHeight = 0, Height = 27, MinWidth = 0, VerticalContentAlignment = VerticalAlignment.Center };
+            var t = Box(44, "hhmm"); var c = Box(90, "Call"); Ui.Upper(c); var n = Box(44, "Nr");
+            var mark = new ToggleButton { Content = $"{i + 1}", FontSize = 11, Width = 22, Height = 27, Padding = new Thickness(0), Focusable = false, HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center };
+            var act = Btn(""); var ok = Btn("OK"); ok.Width = 28;
+            foreach (var b in new[] { act, ok }) { b.Height = 27; b.Padding = new Thickness(0); b.HorizontalContentAlignment = HorizontalAlignment.Center; b.VerticalContentAlignment = VerticalAlignment.Center; }
+            ToolTip.SetTip(mark, "Sceglie la riga: poi «Scelte» le chiede, o le manda, tutte insieme");
+            foreach (var x in new Control[] { mark, t, c, n, act, ok }) r.Children.Add(x);
+            _lines.Add((t, c, n)); _side.Add((mark, act, ok)); rows.Children.Add(r);
+            mark.IsCheckedChanged += (_, _) => ShowSome();
+            act.Click += (_, _) => { if (_send) SendRows(new[] { k }); else AskRows(new[] { k }); };
+            act.ContextRequested += (_, e) => { if (!_send) { e.Handled = true; _w.OpenQtcMessage(QtcMsg.AgnRows); } };
+            ok.Click += (_, _) => RowDone(k);
+            foreach (var tb in new[] { t, c, n }) tb.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty && !_filling) { _state[k] = 0; Paint(k); } };   // non TextChanged: arriva dopo, a _filling già spento
+            // Invio o spazio: campo dopo; Invio sul numero: riga finita (in ricezione parte il roger, in trasmissione la riga)
+            t.KeyDown += (_, e) => { if (Forward(e)) c.Focus(); };
+            c.KeyDown += (_, e) => { if (Forward(e)) n.Focus(); };
+            n.KeyDown += (_, e) => { if (e.Key == Key.Enter && e.KeyModifiers == KeyModifiers.None) { e.Handled = true; RowDone(k); } else if (e.Key == Key.Space) e.Handled = true; };
         }
-        _rows.Children.Add(btns);
-        _rows.Children.Add(Ui.Text("Ctrl+Z attiva/disattiva la modalità QTC. In RTTY le righe ricevute si compilano dal testo decodificato.", 11, false, "YaMuted"));
-        ((TextBlock)_rows.Children[^1]).TextWrapping = TextWrapping.Wrap;
-        Content = Ui.Panel("QTC (WAE)", new ScrollViewer { Content = _rows }, manualChapter: 9);
+        _group.KeyDown += (_, e) => { if (Forward(e)) _lines[0].t.Focus(); };
+        // Ctrl+Invio da qualsiasi casella: registra la serie
+        AddHandler(KeyDownEvent, (_, e) => { if (e.Key == Key.Enter && e.KeyModifiers == KeyModifiers.Control) { e.Handled = true; Save(); } }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        _prep.Click += (_, _) => Prepare();
+        _tx.Click += (_, _) => Transmit();
+        _save.Click += (_, _) => Save();
+        _roger.Click += (_, _) => _w.SendQtcMessage(QtcMsg.Roger);
+        _ready.Click += (_, _) => _w.SendQtcMessage(_send ? QtcMsg.AskReady : QtcMsg.Ready);
+        _hdr.Click += (_, _) => { if (_send) SendHeader(); else AskHeader(); };
+        _some.Click += (_, _) => { if (_send) SendRows(Marked()); else AskRows(Marked() is { Count: > 0 } m ? m : Missing()); };
+        _all.Click += (_, _) => AskAll();
+        // tasto destro: cambia quel messaggio (testo CW o RTTY, file WAV in fonia)
+        void Edit(Button b, Func<int> key) => b.ContextRequested += (_, e) => { if (key() is > 0 and var m) { e.Handled = true; _w.OpenQtcMessage(m); } };
+        Edit(_roger, () => QtcMsg.Roger); Edit(_ready, () => _send ? QtcMsg.AskReady : QtcMsg.Ready); Edit(_hdr, () => _send ? 0 : QtcMsg.AgnHeader);
+        Edit(_some, () => _send ? 0 : QtcMsg.AgnRows); Edit(_all, () => QtcMsg.AgnAll);
+        ToolTip.SetTip(_prep, "Prossima serie di QTC con i QSO non ancora passati, per la stazione nel campo «Nominativo»");
+        ToolTip.SetTip(_tx, "Trasmette l'intestazione e tutte le righe, anche una seconda volta se serve");
+        ToolTip.SetTip(_save, "Registra la serie nel log e chiude la sessione QTC (Ctrl+Invio)");
+        ToolTip.SetTip(_roger, "Ripete il roger. Tasto destro: cambia il testo CW o il file WAV della fonia");
+        var btns = new WrapPanel();
+        foreach (var b in new[] { _tx, _some, _all, _roger, _prep, _save }) { b.Margin = new Thickness(0, 0, 6, 4); btns.Children.Add(b); }
+        rows.Children.Add(btns); rows.Children.Add(_hint);
+        Content = Ui.Panel("QTC (WAE)", new ScrollViewer { Content = rows }, manualChapter: 9);
     }
 
-    public void Toggle()
+    static bool Forward(KeyEventArgs e)
     {
-        Active = !Active;
-        if (Active) { _with.Text = _w.Candidate().Call; Refresh(); _lines[0].t.Focus(); }
-        _w.Toast(Active ? "Modalità QTC attiva" : "Modalità QTC chiusa");
+        if (e.Key is not (Key.Enter or Key.Space) || e.KeyModifiers != KeyModifiers.None) return false;
+        return e.Handled = true;
     }
 
+    /// <summary>Ctrl+Z: chiusa → ricezione → trasmissione → chiusa, saltando la direzione che il regolamento non ammette per la mia stazione.</summary>
+    public void Cycle()
+    {
+        var s = _w.Session; if (s?.Def.Qtc == null) return;
+        var (rx, tx) = QtcRules.Possible(s.Engine);
+        if (!Active) Open(!rx);
+        else if (!_send && tx) Open(true);
+        else Close(!_send ? "Modalità QTC chiusa: " + QtcRules.DirectionText(s.Def.Qtc) : null);
+    }
+
+    /// <summary>Pulsanti accanto al nominativo: apre quella direzione, o chiude se è già quella.</summary>
+    public void Press(bool send)
+    {
+        var s = _w.Session; if (s?.Def.Qtc == null) return;
+        if (Active && _send == send) { Close(); return; }
+        var (rx, tx) = QtcRules.Possible(s.Engine);
+        if (send ? !tx : !rx) { _w.Toast("Non si può: " + QtcRules.DirectionText(s.Def.Qtc)); return; }
+        Open(send);
+    }
+
+    string[][] Rows() => _lines.Select(l => new[] { l.t.Text ?? "", l.c.Text ?? "", l.n.Text ?? "" }).ToArray();
+    string Snapshot() => string.Join("|", Rows().Select(r => string.Join(",", r)));
+    void SetRows(string[][]? rows)
+    {
+        _filling = true; Array.Clear(_state); Array.Clear(_when); _awaiting.Clear(); _partial = "";
+        for (int i = 0; i < 10; i++)
+        { _lines[i].t.Text = rows?[i][0] ?? ""; _lines[i].c.Text = rows?[i][1] ?? ""; _lines[i].n.Text = rows?[i][2] ?? ""; _side[i].Mark.IsChecked = false; }
+        _filling = false; PaintAll();
+    }
+
+    void Open(bool send)
+    {
+        var s = _w.Session!;
+        CheckSession(s);
+        if (Active && _send != send)
+        {   // le righe dell'altra direzione restano da parte
+            if (_send) { _txRows = Rows(); _txGroup = _group.Text ?? ""; } else { _rxRows = Rows(); _rxGroup = _group.Text ?? ""; }
+        }
+        bool was = Active;
+        Active = true; _send = send; _reader.Reset();
+        SetRows(send ? _txRows : _rxRows); _group.Text = send ? _txGroup : _rxGroup;
+        // campo vuoto: la stazione dell'ultimo QSO (o la prima a cui si può mandare), da riscrivere se non è quella
+        if (With.Length == 0)
+        {
+            var c = send ? QtcRules.SuggestReceiver(s.Engine, s.Log, s.Qtcs, "") : s.Log.Count > 0 ? s.Log[^1].Call : "";
+            if (c.Length >= 3 && QtcRules.Remaining(s.Engine, s.Qtcs, c) > 0) { _autoCall = c; _w.PutText(c, focus: false); }
+        }
+        _seenCall = With;
+        if (!was) _w.QtcLayoutChanged(); else _w.RefreshQtcButtons();
+        if (send && Filled().Count == 0) Prepare();
+        else { if (!send && (_group.Text ?? "").Length == 0) SuggestGroup(s); Refresh(); }
+        // a impaginazione finita: prima il nominativo, se manca, poi la serie (o il pulsante che trasmette)
+        Avalonia.Threading.Dispatcher.UIThread.Post(FocusStart, Avalonia.Threading.DispatcherPriority.Background);
+    }
+
+    void SuggestGroup(ContestSession s)
+    {   // la serie la numera chi la manda: qui si prepara solo quante righe può avere
+        int left = With.Length >= 3 ? QtcRules.Remaining(s.Engine, s.Qtcs, With) : 10;
+        _group.Text = left > 0 ? $"/{Math.Min(10, left)}" : "";
+    }
+
+    public void FocusStart()
+    {
+        if (!Active) return;
+        if (With.Length < 3) { _w.FocusCall(); return; }
+        if (_send)
+        {   // RTTY: tutta la serie insieme. CW e SSB: prima l'intestazione, poi una riga alla volta aspettando il roger
+            if (_w.CurrentMode == Mode.RTTY) _tx.Focus(); else if (_state.All(x => x == 0)) _hdr.Focus(); else FocusNext(-1);
+            return;
+        }
+        if (QtcRules.ParseGroup(_group.Text ?? "") == null) { _group.Focus(); _group.CaretIndex = 0; }
+        else _lines.FirstOrDefault(l => string.IsNullOrWhiteSpace(l.c.Text), _lines[^1]).t.Focus();
+    }
+
+    public void Close(string? why = null)
+    {
+        if (!Active) return;
+        if (_send) { _txRows = Rows(); _txGroup = _group.Text ?? ""; } else { _rxRows = Rows(); _rxGroup = _group.Text ?? ""; }
+        Active = false;
+        if (_autoCall.Length > 0 && With == _autoCall) _w.Wipe();   // il nominativo l'aveva messo la sessione QTC
+        _autoCall = "";
+        _w.QtcLayoutChanged();
+        _w.FocusCall();
+        _w.Toast(why ?? "Modalità QTC chiusa");
+    }
+
+    void CheckSession(ContestSession? s)
+    {   // un altro contest: le righe di quello di prima non valgono più
+        if (ReferenceEquals(s, _forSession)) return;
+        _forSession = s; _rxRows = _txRows = null; _rxGroup = _txGroup = _prepared = _autoCall = "";
+        SetRows(null); _group.Text = "";
+        if (Active) { Active = false; _w.QtcLayoutChanged(); }
+    }
+
+    /// <summary>Titolo, avvisi e pulsanti; si richiama anche quando cambia il nominativo nel campo.</summary>
     public void Refresh()
     {
         var s = _w.Session;
-        if (s == null || s.Def.Qtc == null) { _info.Text = ""; return; }
-        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
+        CheckSession(s);
+        if (!Active || s?.Def.Qtc == null) return;
+        var with = With;
+        if (with != _seenCall)
+        {
+            _seenCall = with;
+            if (with.Length >= 3)
+            {
+                // serie preparata e non ancora toccata: si rifà per la stazione nuova (mai i suoi QSO, mai oltre il suo limite)
+                if (_send && (Filled().Count == 0 || Snapshot() == _prepared)) { Prepare(); return; }
+                if (!_send && (_group.Text ?? "").TrimStart().StartsWith("/")) SuggestGroup(s);
+            }
+        }
+        _title.Text = (_send ? "Trasmissione QTC a " : "Ricezione QTC da ") + (with.Length > 0 ? with : "…");
+        _title.Res(TextBlock.ForegroundProperty, _send ? "YaMult1" : "YaNew");
+        bool voice = _w.CurrentMode is Mode.SSB or Mode.FM or Mode.AM, cw = _w.CurrentMode == Mode.CW;
+        _prep.IsVisible = _send; _tx.IsVisible = _send; _roger.IsVisible = !_send && (cw || voice); _all.IsVisible = !_send;
+        _ready.Content = _send ? "Pronto?" : "Pronto"; _hdr.Content = _send ? "Manda intest." : "Intest. AGN";
+        ToolTip.SetTip(_ready, (_send ? "Chiede se è pronto a ricevere i QTC" : "Dice che sei pronto a ricevere i QTC") + ". Tasto destro: cambia il messaggio");
+        ToolTip.SetTip(_hdr, _send ? "Ripete solo l'intestazione, es. QTC 43/8" : "Chiede daccapo l'intestazione (es. QTC 43/8). Tasto destro: cambia il messaggio");
+        ToolTip.SetTip(_all, "Svuota le righe e chiede daccapo tutta la serie. Tasto destro: cambia il messaggio");
+        for (int i = 0; i < 10; i++)
+        {
+            if (!_send) _side[i].Act.Content = $"AGN {i + 1}"; _side[i].Act.Width = _send ? 70 : 50; _side[i].Ok.IsVisible = !_send || voice;
+            ToolTip.SetTip(_side[i].Ok, _send ? "Riga letta e confermata dal corrispondente (come Invio sul numero)" : "Riga a posto (come Invio sul numero): in CW e SSB parte il roger");
+            ToolTip.SetTip(_side[i].Act, _send ? "Ripete solo questa riga" : "Chiede daccapo questa riga: la prossima ricevuta va qui. Tasto destro: cambia il messaggio");
+        }
+        PaintAll();
+        _hint.Text = (_send ? voice ? "Leggi l'intestazione e una riga alla volta: Invio sul numero (o OK) quando è confermata. " : cw ? "Prima l'intestazione, poi una riga alla volta: Invio sul numero la manda e passa alla dopo; aspetta il roger. " : "Ripetizioni: una riga con «Manda», più righe col loro numero e poi «Manda scelte». "
+                            : cw || voice ? "Invio sul numero: riga ricevuta, parte il roger. " : "Le righe si compilano da sole o con un clic sul testo: gialle = da controllare (Invio o OK conferma). ")
+                   + (!_send && QtcRules.Possible(s.Engine).Send ? "Ctrl+Z: trasmissione" : "Ctrl+Z: chiude");
         _info.Res(TextBlock.ForegroundProperty, "YaNew");
-        int queue = QtcRules.Pending(s.Engine, s.Log, s.Qtcs).Count;
-        if (with.Length == 0) { _info.Text = $"QTC totali: {s.Qtcs.Count}" + (_sending.IsChecked == true ? $" · da mandare: {queue} QSO" : ""); return; }
+        if (with.Length < 3) { _info.Text = "Scrivi la stazione nel campo «Nominativo» in basso a sinistra"; return; }
+        var (canRx, canTx) = QtcRules.Allowed(s.Engine, with);
+        if (_send ? !canTx : !canRx) { Warn($"Con {with} no: {QtcRules.DirectionText(s.Def.Qtc)}"); return; }
         var (rx, tx) = QtcRules.CountWith(s.Qtcs, with);
-        _info.Text = $"Con {with}: {rx + tx} QTC scambiati · disponibili {QtcRules.Remaining(s.Engine, s.Qtcs, with)}";
+        _info.Text = $"{rx} ricevuti, {tx} mandati, {QtcRules.Remaining(s.Engine, s.Qtcs, with)} ancora possibili"
+                   + (_send ? $" · {QtcRules.Pending(s.Engine, s.Log, s.Qtcs).Count} QSO da mandare" : "");
     }
 
-    /// <summary>Prepara la prossima serie da mandare. Senza stazione scritta la sceglie dal log (la più recente a cui il
-    /// regolamento permette di mandare QTC). Vero se ci sono righe pronte.</summary>
+    List<(TextBox t, TextBox c, TextBox n)> Filled() => _lines.Where(l => (l.c.Text ?? "").Trim().Length > 0 || (l.t.Text ?? "").Trim().Length > 0 || (l.n.Text ?? "").Trim().Length > 0).ToList();
+
+    /// <summary>Prepara la prossima serie da mandare alla stazione nel campo. Vero se ci sono righe pronte.</summary>
     bool Prepare()
     {
         var s = _w.Session; if (s?.Def.Qtc == null) return false;
-        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
-        if (with.Length == 0) _with.Text = with = QtcRules.SuggestReceiver(s.Engine, s.Log, s.Qtcs, _w.Candidate().Call);
+        var with = With;
         var pick = with.Length < 3 ? new List<Qso>() : QtcRules.NextSendBlock(s.Engine, s.Log, s.Qtcs, with);
-        for (int i = 0; i < 10; i++)
-        {
-            var q = i < pick.Count ? pick[i] : null;
-            _lines[i].t.Text = q?.TimeUtc.ToString("HHmm") ?? ""; _lines[i].c.Text = q?.Call ?? ""; _lines[i].n.Text = q == null ? "" : QtcWindow.SerialOf(s, q);
-        }
+        SetRows(Enumerable.Range(0, 10).Select(i => i < pick.Count ? new[] { pick[i].TimeUtc.ToString("HHmm"), pick[i].Call, QtcWindow.SerialOf(s, pick[i]) } : new[] { "", "", "" }).ToArray());
         _group.Text = pick.Count > 0 ? $"{QtcRules.NextSentSerial(s.Qtcs)}/{pick.Count}" : "";
-        _preparing = true; _sending.IsChecked = true; _preparing = false;
+        _prepared = Snapshot(); _seenCall = with;
         Refresh();
         if (pick.Count > 0) return true;
-        Warn(with.Length == 0 ? (s.Log.Count == 0 ? "Il log è vuoto: nessun QSO da passare" : "Nessuna stazione del log a cui mandare QTC: " + QtcRules.DirectionText(s.Def.Qtc) + ". Scrivi il nominativo in «Stazione»")
-            : !QtcRules.Allowed(s.Engine, with).Send ? $"A {with} non si mandano QTC: {QtcRules.DirectionText(s.Def.Qtc)}"
-            : QtcRules.Remaining(s.Engine, s.Qtcs, with) == 0 ? $"Con {with} il limite di {s.Def.Qtc.MaxPerStation} QTC è raggiunto"
-            : "Tutti i QSO del log sono già passati come QTC");
+        if (with.Length >= 3 && QtcRules.Allowed(s.Engine, with).Send)
+            Warn(QtcRules.Remaining(s.Engine, s.Qtcs, with) == 0 ? $"Con {with} il limite di {s.Def.Qtc.MaxPerStation} QTC è raggiunto"
+                : s.Log.Count == 0 ? "Il log è vuoto: nessun QSO da passare" : "Tutti i QSO del log sono già passati come QTC");
         return false;
     }
 
-    bool _preparing;
-    void Warn(string t) { _info.Text = "⚠ " + t; _info.Res(TextBlock.ForegroundProperty, "YaDupe"); }
+    void Warn(string t) { _info.Text = "⚠ " + t; _info.Res(TextBlock.ForegroundProperty, "YaDupeText"); }
 
     void Transmit()
     {
         var s = _w.Session; if (s == null) return;
         // mai in aria una serie vuota: senza righe si preparano, e si trasmette al clic dopo, quando si sono viste
-        if (!_lines.Any(l => (l.c.Text ?? "").Trim().Length > 0))
+        if (Filled().Count == 0)
         {
-            if (Prepare()) _w.Toast($"Serie {_group.Text} per {_with.Text} pronta: controllala e premi di nuovo «Trasmetti righe»");
+            if (Prepare()) _w.Toast($"Serie {_group.Text} per {With} pronta: controllala e premi di nuovo «Trasmetti righe»");
             return;
         }
-        if (_sending.IsChecked != true) { Warn("Queste righe sono in «Ricezione»: per mandare i tuoi QTC passa a «Invio»"); return; }
-        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
-        if (Validate(s, with) is { } err) { Warn(err); return; }
-        _w.SendMacro(QtcRules.SendText((_group.Text ?? "").Trim(), _lines.Where(l => (l.c.Text ?? "").Trim().Length > 0)
-            .Select(l => ((l.t.Text ?? "").Trim(), (l.c.Text ?? "").Trim().ToUpperInvariant(), (l.n.Text ?? "").Trim()))));
+        if (Validate(s, With) is { } err) { Warn(err); return; }
+        _prepared = "";   // trasmessa: cambiando nominativo non si rifà
+        _w.SendQtcText(QtcRules.SendText((_group.Text ?? "").Trim(), Filled().Select(Row), newLines: _w.CurrentMode == Mode.RTTY) + _w.QtcClosing);
+        for (int i = 0; i < 10; i++) if (!Empty(i)) _state[i] = 2;
+        PaintAll();
+        _save.Focus();
+    }
+
+    // ---------------------------------------------------------------- ripetizioni
+    bool Empty(int i) => Row(_lines[i]) is { Time.Length: 0, Call.Length: 0, Nr.Length: 0 };
+    List<int> Marked() => Enumerable.Range(0, 10).Where(i => _side[i].Mark.IsChecked == true).ToList();
+    int Expected() => System.Text.RegularExpressions.Regex.Match(_group.Text ?? "", @"/\s*(\d{1,2})") is { Success: true } g ? Math.Clamp(int.Parse(g.Groups[1].Value), 1, 10) : 10;
+    /// <summary>Righe della serie ancora vuote, sbagliate o da controllare.</summary>
+    List<int> Missing() => Enumerable.Range(0, Expected()).Where(i => _state[i] == 1 || RowError(i) != null).ToList();
+
+    void ShowSome()
+    {
+        var m = Marked();
+        _some.Content = (_send ? "Manda scelte" : m.Count > 0 ? "AGN scelte" : "AGN mancanti");
+        _some.IsEnabled = !_send || m.Count > 0;
+        ToolTip.SetTip(_some, _send ? "Ripete insieme le righe scelte col loro numero" : "Chiede insieme le righe scelte; senza scelta, quelle vuote, sbagliate o gialle. Tasto destro: cambia il messaggio");
+    }
+
+    void SendHeader()
+    {
+        if (QtcRules.ParseGroup(_group.Text ?? "") == null) { Warn("Serie: scrivi «numero/righe», es. 12/7"); return; }
+        var g = (_group.Text ?? "").Trim();
+        _w.SendQtcText(_w.CurrentMode == Mode.SSB ? $"QTC {g}" : QtcRules.SendHeader(g, _w.CurrentMode == Mode.RTTY));
+        if (_w.CurrentMode != Mode.RTTY) FocusNext(-1);
+    }
+
+    void SendRows(IReadOnlyList<int> rows)
+    {
+        foreach (var i in rows) if (RowError(i) is { } e) { Warn($"Riga {i + 1}: {e.Text}"); return; }
+        if (rows.Count == 0) return;
+        _prepared = "";
+        bool ry = _w.CurrentMode == Mode.RTTY;
+        _w.SendQtcText(string.Join(ry ? "{CR}" : " ", rows.Select(i => QtcRules.SendLine(Row(_lines[i]), ry))));
+        foreach (var i in rows) { _state[i] = 2; _side[i].Mark.IsChecked = false; Paint(i); }
+    }
+
+    void AskRows(IReadOnlyList<int> rows)
+    {
+        if (rows.Count == 0) { _w.Toast("Nessuna riga da chiedere: sono tutte a posto"); return; }
+        _awaiting.Clear(); _awaiting.AddRange(rows);
+        foreach (var i in rows) { _side[i].Mark.IsChecked = false; if (!Empty(i)) _state[i] = 1; Paint(i); }
+        _w.SendQtcMessage(QtcMsg.AgnRows, string.Join(" ", rows.Select(i => i + 1)));
+        if (_w.CurrentMode != Mode.RTTY) _lines[rows[0]].t.Focus();
+    }
+
+    void AskHeader()
+    {
+        if (_w.Session is { } s) SuggestGroup(s);
+        _w.SendQtcMessage(QtcMsg.AgnHeader);
+        if (_w.CurrentMode != Mode.RTTY) { _group.Focus(); _group.CaretIndex = 0; }
+    }
+
+    void AskAll()
+    {
+        SetRows(null); _reader.Reset();
+        if (_w.Session is { } s) SuggestGroup(s);
+        _w.SendQtcMessage(QtcMsg.AgnAll);
+        Avalonia.Threading.Dispatcher.UIThread.Post(FocusStart, Avalonia.Threading.DispatcherPriority.Background);
+    }
+
+    /// <summary>Colore di ogni casella come in N1MM: rosso vuota, giallo sbagliata o da controllare, verde quando il dato è congruente
+    /// (ora valida, forma da nominativo, numero), in invio e in ricezione; le righe oltre la serie restano spente.</summary>
+    void Paint(int i)
+    {
+        bool beyond = i >= Expected() && Empty(i), empty = Empty(i);
+        var r = Row(_lines[i]);
+        if (_state[i] == 2 && _when[i] == default) _when[i] = DateTime.UtcNow; else if (empty) _when[i] = default;
+        void Box(TextBox tb, string v, bool ok)
+        {
+            var b = beyond || (_send && empty) ? null : v.Length == 0 ? RowRed : !ok || (!_send && _state[i] == 1) ? RowYellow : RowGreen;
+            // risorse del tema Fluent: il colore resta anche col cursore dentro o il mouse sopra
+            foreach (var k in new[] { "TextControlBackground", "TextControlBackgroundFocused", "TextControlBackgroundPointerOver" })
+                if (b == null) tb.Resources.Remove(k); else tb.Resources[k] = b;
+            tb.Opacity = beyond ? 0.45 : 1;
+        }
+        Box(_lines[i].t, r.Time, GoodTime(r.Time)); bool unknown = !_send && r.Call.Length > 2 && _w.Services?.KnowsCall(r.Call) == false && _w.Session?.Log.Any(q => q.Call == r.Call) != true;
+        Box(_lines[i].c, r.Call, QtcNet.LooksLikeCall(r.Call) && !unknown);
+        ToolTip.SetTip(_lines[i].c, unknown ? "Mai visto: non è in MASTER.SCP né nel log. Se è giusto, la riga si salva lo stesso" : null); Box(_lines[i].n, r.Nr, r.Nr.Length <= 5 && r.Nr.All(char.IsDigit));
+        if (_send) _side[i].Act.Content = $"Manda {i + 1}" + (_state[i] == 2 ? " ✓" : "");
+        _side[i].Act.IsEnabled = _side[i].Mark.IsEnabled = !beyond && !(_send && empty);
+        _side[i].Ok.IsEnabled = !empty;
+    }
+    static bool GoodTime(string t) => t.Length == 4 && t.All(char.IsDigit) && int.Parse(t[..2]) < 24 && int.Parse(t[2..]) < 60;
+    // semitrasparenti: vanno bene coi temi chiari e scuri
+    static readonly IBrush RowRed = new SolidColorBrush(Color.FromArgb(0x38, 0xFF, 0x40, 0x40)), RowYellow = new SolidColorBrush(Color.FromArgb(0x70, 0xFF, 0xC0, 0x00)), RowGreen = new SolidColorBrush(Color.FromArgb(0x50, 0x30, 0xC0, 0x60));
+    void PaintAll() { for (int i = 0; i < 10; i++) Paint(i); ShowSome(); }
+
+    static (string Time, string Call, string Nr) Row((TextBox t, TextBox c, TextBox n) l) => ((l.t.Text ?? "").Trim(), (l.c.Text ?? "").Trim().ToUpperInvariant(), (l.n.Text ?? "").Trim());
+
+    /// <summary>Invio sul numero. Ricezione: riga a posto → roger (CW e SSB) e riga dopo. Trasmissione: manda quella riga.</summary>
+    void RowDone(int i)
+    {
+        if (RowError(i) is { } e) { Warn($"Riga {i + 1}: {e.Text}"); e.Box.Focus(); return; }
+        bool voice = _w.CurrentMode is Mode.SSB or Mode.FM or Mode.AM;
+        if (_send) { if (voice) { _state[i] = 2; Paint(i); } else SendRows(new[] { i }); }   // in fonia la riga l'ha letta l'operatore
+        else
+        {
+            _state[i] = 2; _awaiting.Remove(i); Paint(i);
+            if (voice || _w.CurrentMode == Mode.CW) _w.SendQtcMessage(QtcMsg.Roger);
+        }
+        Refresh();
+        // la prossima riga da scrivere (in ricezione salta quelle già a posto)
+        FocusNext(i);
+    }
+
+    void FocusNext(int i)
+    {
+        bool Todo(int j) => _send ? !Empty(j) && _state[j] != 2 : Error(j) != null || _state[j] == 1;
+        int rows = Expected(), next = Enumerable.Range(0, rows).FirstOrDefault(j => j > i && Todo(j), -1);
+        if (next < 0) next = Enumerable.Range(0, rows).FirstOrDefault(Todo, -1);
+        if (next < 0) _save.Focus(); else if (_send) _lines[next].n.Focus(); else _lines[next].t.Focus();
+    }
+
+    (string Text, TextBox Box)? RowError(int i)
+    {
+        var t = (_lines[i].t.Text ?? "").Trim();
+        if (t.Length == 3 && t.All(char.IsDigit)) { _filling = true; _lines[i].t.Text = "0" + t; _filling = false; }
+        return Error(i);
+    }
+
+    /// <summary>Cosa manca alla riga, senza toccarla (si chiama anche mentre si scrive).</summary>
+    (string Text, TextBox Box)? Error(int i)
+    {
+        var l = _lines[i];
+        var t = (l.t.Text ?? "").Trim();
+        if (!GoodTime(t)) return ($"orario «{t}» non valido (hhmm)", l.t);
+        if ((l.c.Text ?? "").Trim().Length < 3) return ("manca il nominativo", l.c);
+        if ((l.n.Text ?? "").Trim().Length == 0) return ("manca il numero", l.n);
+        return null;
     }
 
     void Save()
     {
         var s = _w.Session; if (s == null) return;
-        var with = (_with.Text ?? "").Trim().ToUpperInvariant();
-        bool sent = _sending.IsChecked == true;
-        var err = Validate(s, with);
-        if (err != null) { Warn(err); return; }
-        _info.Res(TextBlock.ForegroundProperty, "YaNew");
-        foreach (var l in _lines.Where(l => (l.c.Text ?? "").Length > 0))
-            s.AddQtc(new Qtc { TimeUtc = DateTime.UtcNow, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = sent,
-                ReceiverCall = sent ? with : s.Me.Call, SenderCall = sent ? s.Me.Call : with, Group = _group.Text ?? "",
-                QsoTime = l.t.Text ?? "", QsoCall = (l.c.Text ?? "").ToUpperInvariant(), QsoNr = l.n.Text ?? "" });
-        foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; }
-        _group.Text = "";
-        if (QtcRules.Remaining(s.Engine, s.Qtcs, with) == 0) _with.Text = "";   // con lui è finita: la prossima serie sceglie un'altra stazione
-        Refresh();
+        var with = With;
+        if (Validate(s, with) is { } err) { Warn(err); return; }
+        var now = DateTime.UtcNow; var group = (_group.Text ?? "").Trim();
+        var done = Enumerable.Range(0, 10).Where(i => !Empty(i)).Select(i => (Row(_lines[i]), _when[i] == default ? now : _when[i])).ToList();
+        // prima si svuota e si chiude: ogni QTC aggiunto ridisegna la finestra
+        SetRows(null); _group.Text = ""; _prepared = ""; _autoCall = "";
+        if (_send) { _txRows = null; _txGroup = ""; } else { _rxRows = null; _rxGroup = ""; }
+        foreach (var (l, at) in done)
+            s.AddQtc(new Qtc { TimeUtc = at, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = _send,
+                ReceiverCall = _send ? with : s.Me.Call, SenderCall = _send ? s.Me.Call : with, Group = group,
+                QsoTime = l.Time, QsoCall = l.Call, QsoNr = l.Nr });
+        bool sent = _send;
+        Close($"QTC {group} {(sent ? "mandati a" : "ricevuti da")} {with}: registrati");
+        _w.Wipe();
     }
 
-    /// <summary>Controlla la serie prima di registrarla: stazione, gruppo "n/m" con m = righe compilate, orari hhmm, limite per stazione.</summary>
+    /// <summary>Controlla la serie prima di trasmetterla o registrarla: stazione, serie "n/m" con m = righe compilate, righe complete, limite per stazione.</summary>
     string? Validate(ContestSession s, string with)
     {
-        var lines = _lines.Where(l => (l.c.Text ?? "").Trim().Length > 0).ToList();
-        if (with.Length < 3) return "Scrivi il nominativo della stazione con cui scambi i QTC";
+        if (with.Length < 3) return "Scrivi la stazione nel campo «Nominativo» in basso a sinistra";
+        var lines = Filled();
         if (lines.Count == 0) return "Nessuna riga QTC compilata";
-        var g = System.Text.RegularExpressions.Regex.Match((_group.Text ?? "").Trim(), @"^(\d{1,4})/(\d{1,2})$");
-        if (!g.Success) return "Serie: scrivi «numero/righe», es. 12/7";
-        if (int.Parse(g.Groups[2].Value) != lines.Count) return $"Serie {_group.Text}: le righe compilate sono {lines.Count}, il numero dopo la barra deve essere {lines.Count}";
-        for (int i = 0; i < lines.Count; i++)
-        {
-            var t = (lines[i].t.Text ?? "").Trim();
-            if (t.Length == 3 && t.All(char.IsDigit)) { t = "0" + t; lines[i].t.Text = t; }
-            if (!(t.Length == 4 && t.All(char.IsDigit) && int.Parse(t[..2]) < 24 && int.Parse(t[2..]) < 60))
-                return $"Riga {_lines.IndexOf(lines[i]) + 1}: orario «{lines[i].t.Text}» non valido (hhmm)";
-            if ((lines[i].n.Text ?? "").Trim().Length == 0) return $"Riga {_lines.IndexOf(lines[i]) + 1}: manca il numero";
+        if (QtcRules.ParseGroup(_group.Text ?? "") is not { } g) return "Serie: scrivi «numero/righe», es. 12/7";
+        if (!_send && lines.Count < g.Count)
+        {   // ricevute solo in parte (il resto non si è copiato): si può registrare lo stesso, la serie resta quella di chi l'ha mandata
+            var what = Snapshot() + _group.Text;
+            if (_partial != what) { _partial = what; return $"Serie {_group.Text} ma le righe sono {lines.Count}: chiedi le mancanti con AGN, o premi di nuovo «Salva» per registrare solo queste"; }
         }
-        var max = s.Def.Qtc?.MaxPerStation ?? 10;
-        var done = s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with);
-        if (done + lines.Count > max) return $"Con {with} restano {Math.Max(0, max - done)} QTC (massimo {max} per stazione): ne hai compilati {lines.Count}";
+        else if (g.Count != lines.Count) return $"Serie {_group.Text}: le righe compilate sono {lines.Count}, il numero dopo la barra deve essere {lines.Count}";
+        for (int i = 0; i < 10; i++)
+            if (lines.Contains(_lines[i]) && RowError(i) is { } e) return $"Riga {i + 1}: {e.Text}";
+        for (int i = 0; i < 10; i++)
+            for (int j = i + 1; j < 10 && !_send; j++)
+                if (!Empty(i) && !Empty(j) && Row(_lines[i]) == Row(_lines[j])) return $"Le righe {i + 1} e {j + 1} sono uguali: svuotane una";
+        var doubt = Enumerable.Range(0, 10).Where(i => !_send && _state[i] == 1 && !Empty(i)).Select(i => i + 1).ToList();
+        if (doubt.Count > 0) return $"Da controllare: {(doubt.Count == 1 ? "riga" : "righe")} {string.Join(", ", doubt)}. Correggi, o conferma con OK, o chiedi con AGN";
+        int left = Math.Max(0, (s.Def.Qtc?.MaxPerStation ?? 10) - s.Qtcs.Count(q => q.ReceiverCall == with || q.SenderCall == with));
+        if (lines.Count > left) return $"Con {with} restano {left} QTC (massimo {s.Def.Qtc?.MaxPerStation ?? 10} per stazione): ne hai compilati {lines.Count}";
         return null;
     }
 
-    /// <summary>Riconosce righe QTC ("hhmm CALL nr") nel testo ricevuto e le mette nella tabella.</summary>
-    public void FeedReceived(string line)
+    /// <summary>Clic su una riga del testo ricevuto: la legge tutta. Vero se conteneva qualcosa dei QTC.</summary>
+    public bool AcceptLine(string text)
     {
-        if (!Active || _sending.IsChecked == true) return;
-        var m = System.Text.RegularExpressions.Regex.Match(line, @"\b(\d{3,4})[ /-]+([A-Z0-9/]{3,})[ /-]+(\d{1,4})\b");
-        if (!m.Success) return;
-        var slot = _lines.FirstOrDefault(l => string.IsNullOrEmpty(l.c.Text));
-        if (slot.c == null) return;
-        slot.t.Text = m.Groups[1].Value.PadLeft(4, '0'); slot.c.Text = m.Groups[2].Value; slot.n.Text = m.Groups[3].Value;
+        if (!Receiving || string.IsNullOrWhiteSpace(text)) return false;
+        var rows = QtcNet.Find(text, _w.IsKnownCall);
+        var head = QtcRules.ParseHeader(text);
+        Put(rows, head);
+        return rows.Count > 0 || head != null;
     }
+
+    /// <summary>Testo decodificato man mano (RTTY): la rete cerca le righe, che entrano appena finite.</summary>
+    public void Feed(string chars)
+    {
+        if (!Receiving) return;
+        _reader.Known = _w.IsKnownCall;
+        var (rows, head) = _reader.Feed(chars);
+        if (rows.Count > 0 || head != null) Put(rows, head);
+    }
+
+    void Put(List<QtcHit> rows, (int Serial, int Count)? head)
+    {
+        if (head is { } h && h.Count is >= 1 and <= 10 && QtcRules.ParseGroup(_group.Text ?? "") == null) { _group.Text = $"{h.Serial}/{h.Count}"; PaintAll(); }
+        foreach (var r in rows)
+        {
+            var v = (r.Time, r.Call, r.Nr);
+            int Same(int i) { var x = Row(_lines[i]); return Empty(i) ? 0 : (x.Time == r.Time ? 1 : 0) + (x.Call == r.Call ? 1 : 0) + (x.Nr == r.Nr ? 1 : 0); }
+            int at = Enumerable.Range(0, 10).FirstOrDefault(i => Same(i) == 3, -1);
+            if (at >= 0)
+            {   // ripetuta uguale: una riga dubbia letta pulita, o due volte uguale, è a posto
+                _state[at] = 2; _awaiting.Remove(at); Paint(at); continue;
+            }
+            // chiesta daccapo → al suo posto; altrimenti quella dubbia che le somiglia; altrimenti la prima libera della serie
+            if (_awaiting.Count > 0) at = _awaiting.OrderByDescending(Same).First();
+            else at = Enumerable.Range(0, 10).FirstOrDefault(i => _state[i] == 1 && Same(i) == 2, -1);
+            if (at >= 0 && !r.Sure && Error(at) == null && !_awaiting.Contains(at)) continue;
+            if (at < 0 && Enumerable.Range(0, 10).FirstOrDefault(i => !Empty(i) && QtcRules.SameQtc(Row(_lines[i]), v), -1) is >= 0 and var twin)
+            {   // lo stesso QTC riletto con un dato diverso: non prende il posto di un altro, la riga diventa da controllare
+                if (_w.IsKnownCall(r.Call) && !_w.IsKnownCall(Row(_lines[twin]).Call)) at = twin; else { _state[twin] = 1; Paint(twin); continue; }
+            }
+            if (at < 0) at = Enumerable.Range(0, Expected()).FirstOrDefault(Empty, -1);
+            if (at < 0) break;
+            _awaiting.Remove(at);
+            _filling = true; _lines[at].t.Text = v.Time; _lines[at].c.Text = v.Call; _lines[at].n.Text = v.Nr; _filling = false;
+            // letta pulita, o corretta dalla rete ma completa e di una stazione nota: congruente (verde); altrimenti da controllare (gialla)
+            _state[at] = r.Sure || (r.Time.Length > 0 && r.Nr.Length > 0 && _w.IsKnownCall(r.Call)) ? 2 : 1; Paint(at);
+        }
+        ShowSome();
+    }
+}
+
+/// <summary>Messaggi della sessione QTC: stanno fra le macro come F13–F19 (testo per CW e RTTY, file WAV per la fonia).</summary>
+public static class QtcMsg
+{
+    public const int Roger = 13, AgnRows = 14, AgnHeader = 15, AgnAll = 16, Ready = 17, AskReady = 18, AskQsl = 19;
+    public static string Name(int k) => k switch
+    {
+        Roger => "Roger QTC", AgnRows => "QTC: righe daccapo ({N} = numeri)", AgnHeader => "QTC: intestazione daccapo", AgnAll => "QTC: tutto daccapo",
+        Ready => "QTC: pronto a ricevere", AskReady => "QTC: sei pronto?", AskQsl => "QTC: conferma a fine serie", _ => $"F{k}",
+    };
 }
 
 // ------------------------------------------------------------------ Mappa VHF (griglia locatori, linee QSO, cerchi, rotore)

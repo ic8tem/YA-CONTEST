@@ -1,0 +1,21 @@
+{
+ "id": "STATION",
+ "name": "Log di stazione",
+ "cabrillo": "",
+ "when": "Tutti i giorni: i QSO fuori dai contest, sempre nello stesso log",
+ "modes": ["CW", "SSB", "RTTY", "FT8", "FT4", "DIGI"],
+ "bands": ["160", "80", "60", "40", "30", "20", "17", "15", "12", "10", "6", "4", "2", "70cm", "23cm"],
+ "dupe": "none",
+ "sent": { "*": ["rst"] },
+ "rcvd": {
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "name", "kind": "text", "label": "Nome", "optional": true },
+   { "id": "qth", "kind": "text", "label": "QTH", "optional": true },
+   { "id": "loc", "kind": "text", "label": "Locatore", "optional": true }
+  ]
+ },
+ "points": [ { "when": { "rel": "any" }, "points": 1 } ],
+ "mults": [ { "id": "dxcc", "label": "DXCC", "source": "dxcc", "per": "band" } ],
+ "score": "sumPoints"
+}

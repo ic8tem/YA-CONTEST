@@ -74,6 +74,10 @@ public sealed class ContestSession
     {
         public string Op { get; set; } = ""; public Qso? Q { get; set; } public Qtc? T { get; set; } public long Id { get; set; }
         public DeclaredPause? P { get; set; } public DateTime? S { get; set; }
+        /// <summary>«sent»: servizio (lotw, qrz) e chiavi dei QSO inviati.</summary>
+        public string? V { get; set; } public List<string>? K { get; set; }
+        /// <summary>«head»: contest e dati di base del log; vale l'ultimo.</summary>
+        public string? C { get; set; } public ContestHeader? H { get; set; }
     }
     static readonly JsonSerializerOptions J = new() { IncludeFields = false };
 
@@ -95,8 +99,95 @@ public sealed class ContestSession
                 case "pause" when r.P != null: Pauses.RemoveAll(x => x.Id == r.P.Id); Pauses.Add(r.P); break;
                 case "pausedel": Pauses.RemoveAll(x => x.Id == r.Id); break;
                 case "start": StartOverrideUtc = r.S; break;
+                case "head" when r.H != null: Header = r.H; break;
+                case "sent" when r.V != null && r.K != null: Sent(r.V).UnionWith(r.K); break;
             }
         }
+    }
+
+    // ------------------------------------------------------------------ dati di base del log (nominativo, locatore, categoria…)
+    /// <summary>Dati scritti nel log; null nei log fatti prima che ci fossero.</summary>
+    public ContestHeader? Header { get; private set; }
+    Rec? _headToWrite;
+
+    /// <summary>Scrive i dati nel log, se sono cambiati. Se il file non c'è ancora si scrivono col primo QSO.</summary>
+    public void SaveHeader(ContestHeader h)
+    {
+        if (Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
+        bool first = Header == null; Header = h.Clone();
+        _headToWrite = new Rec { Op = "head", C = Def.Id, H = Header };
+        if (!File.Exists(FilePath)) return;
+        var when = File.GetLastWriteTimeUtc(FilePath);
+        Append(Array.Empty<Rec>());
+        if (first) try { File.SetLastWriteTimeUtc(FilePath, when); } catch (Exception) { }   // vecchio log solo aperto: resta la data dell'ultimo QSO
+    }
+
+    /// <summary>Crea subito il file di un log nuovo, coi suoi dati.</summary>
+    public static void Create(string file, string contestId, ContestHeader h)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        using var fs = new FileStream(file, FileMode.CreateNew, FileAccess.Write);
+        using var w = new StreamWriter(fs);
+        w.WriteLine(JsonSerializer.Serialize(new Rec { Op = "head", C = contestId, H = h }, J));
+    }
+
+    /// <summary>Contest e dati scritti in un file di log; null se non ci sono.</summary>
+    public static (string Contest, ContestHeader Header)? ReadHeader(string? file)
+    {
+        if (string.IsNullOrEmpty(file) || !File.Exists(file)) return null;
+        (string, ContestHeader)? res = null;
+        try
+        {
+            using var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var rd = new StreamReader(fs);
+            while (rd.ReadLine() is { } line)
+            {
+                if (!line.StartsWith("{\"Op\":\"head\"", StringComparison.Ordinal)) continue;
+                try { if (JsonSerializer.Deserialize<Rec>(line, J) is { H: not null } r) res = (r.C ?? "", r.H); } catch (JsonException) { }
+            }
+        }
+        catch (IOException ex) { Diagnostics.Write("Dati del log", ex); }
+        return res;
+    }
+
+    // ------------------------------------------------------------------ QSO già inviati a LoTW e QRZ
+    readonly Dictionary<string, HashSet<string>> _sent = new();
+    HashSet<string> Sent(string service) { if (!_sent.TryGetValue(service, out var h)) _sent[service] = h = new(); return h; }
+    /// <summary>La chiave cambia se si corregge nominativo, ora, banda o modo: il QSO torna da inviare.</summary>
+    static string SentKey(Qso q) => $"{q.Call}|{q.TimeUtc:yyyyMMddHHmm}|{q.Band}|{q.Mode}";
+    public bool IsSent(string service, Qso q) => _sent.TryGetValue(service, out var h) && h.Contains(SentKey(q));
+    public void MarkSent(string service, IEnumerable<Qso> qsos)
+    {
+        var h = Sent(service);
+        var k = qsos.Select(SentKey).Where(h.Add).ToList();
+        if (k.Count > 0) Append(new Rec { Op = "sent", V = service, K = k });
+    }
+
+    /// <summary>Opzioni ADIF di questo log: nel log di stazione niente nome di contest né scambio.</summary>
+    public YaContest.Core.Export.AdifOptions AdifOptions(string version) => new() { ContestId = Def.Cabrillo, ProgramVersion = version, StationLog = Def.IsStationLog };
+
+    /// <summary>Copia i QSO di un contest in questo log di stazione; quelli già presenti (stesso nominativo, minuto, banda e modo) si saltano.
+    /// Restituisce quanti ne ha aggiunti.</summary>
+    public int CopyFromContest(ContestSession from)
+    {
+        var known = Log.Select(SentKey).ToHashSet();
+        var add = new List<Qso>(); var src = new List<Qso>();
+        foreach (var q in from.Log.Where(q => q.Counts).OrderBy(q => q.TimeUtc))
+        {
+            if (!known.Add(SentKey(q))) continue;
+            var loc = q.RcvdExch.FirstOrDefault(x => x.Length >= 4 && Locator.IsValid(x)) ?? "";
+            var rst = q.RcvdRst.Length > 0 ? q.RcvdRst : "";
+            src.Add(q);
+            add.Add(new Qso
+            {
+                TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentRst, RcvdRst = rst,
+                RcvdExch = new[] { rst, "", "", loc }, Operator = q.Operator, Station = q.Station,
+                Comment = YaContest.Core.Export.AdifReader.ContestNote(from.Def.Name, q.SentExch, string.Join(" ", q.RcvdExch), q.Comment),
+            });
+        }
+        AddRange(add);
+        foreach (var s in new[] { "lotw", "qrz" }) MarkSent(s, src.Where(q => from.IsSent(s, q)));   // già inviati dal contest: non si rimandano
+        return add.Count;
     }
 
     bool _tailChecked;
@@ -107,6 +198,7 @@ public sealed class ContestSession
     /// un'importazione di migliaia di QSO non costa minuti.</summary>
     void Append(IReadOnlyCollection<Rec> recs)
     {
+        if (_headToWrite != null) { recs = recs.Prepend(_headToWrite).ToList(); _headToWrite = null; }
         if (recs.Count == 0) return;
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         if (!_tailChecked)

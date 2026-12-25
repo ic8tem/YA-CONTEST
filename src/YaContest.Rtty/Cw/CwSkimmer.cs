@@ -12,7 +12,7 @@ namespace YaContest.Rtty.Cw;
 /// decodificato se il nominativo proposto è diverso, Uncertain = da mostrare come incerto («?»).
 /// </summary>
 public sealed record SkimmerSpot(double OffsetHz, string Call, string Locator, bool Beacon, double Wpm, double SnrDb, string Text, bool Repeated = true, string Why = "",
-                                 string Decoded = "", bool Uncertain = false);
+                                 string Decoded = "", bool Uncertain = false, bool Calling = false, bool Weak = false);
 
 /// <summary>Stato di un canale dello skimmer (per la diagnosi e le prove).</summary>
 public sealed record SkimmerChannelInfo(double OffsetHz, double SnrDb, double Wpm, string Text);
@@ -269,7 +269,7 @@ public sealed class CwSkimmer : IDisposable
                     goto text;
                 }
                 foreach (var sc in c.Calls.AddWord(w))
-                    Spot?.Invoke(new SkimmerSpot(Math.Round(CarrierOffset(c.Bin)), sc.Call, sc.Locator, sc.Beacon, Math.Round(c.Dec.Wpm), Math.Round(c.SnrDb), c.Text.ToString().Trim(), sc.Repeated));
+                    Spot?.Invoke(new SkimmerSpot(Math.Round(CarrierOffset(c.Bin)), sc.Call, sc.Locator, sc.Beacon, Math.Round(c.Dec.Wpm), Math.Round(c.SnrDb), c.Text.ToString().Trim(), sc.Repeated, Calling: sc.Calling, Weak: sc.Weak));
             }
         }
         else c.Word.Append(s);

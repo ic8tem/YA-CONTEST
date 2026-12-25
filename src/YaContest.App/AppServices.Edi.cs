@@ -65,7 +65,7 @@ public sealed partial class AppServices
         };
     }
 
-    /// <summary>Cartella proposta: Documenti/YA-CONTEST/EDI/&lt;contest&gt;_&lt;data del primo QSO&gt;.</summary>
+    /// <summary>Cartella proposta: Documenti/YA-CONTEST/EDI/&lt;contest&gt;_&lt;nominativo&gt;_&lt;locatore&gt;_&lt;data del primo QSO&gt;.</summary>
     public string DefaultEdiFolder()
     {
         var s = _w.Session;
@@ -73,7 +73,7 @@ public sealed partial class AppServices
         if (string.IsNullOrEmpty(docs)) docs = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var date = (s?.Log.Count > 0 ? s.Log.Min(q => q.TimeUtc) : DateTime.UtcNow).ToString("yyyyMMdd");
         var id = string.Concat((s?.Def.Id ?? "contest").Select(c => Path.GetInvalidFileNameChars().Contains(c) || c == ' ' ? '_' : c));
-        return Path.Combine(docs, "YA-CONTEST", "EDI", $"{id}_{date}");
+        return Path.Combine(docs, "YA-CONTEST", "EDI", $"{LogNames.Stem(id, _s.Station.Call, _s.Station.Locator)}_{date}");
     }
 
     /// <summary>Prepara (in memoria) i file EDI di tutte le bande lavorate e li controlla; null se non c'è un contest aperto.</summary>
@@ -84,7 +84,7 @@ public sealed partial class AppServices
         var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
         var o = EdiOptionsFor(s, log);
         var files = EdiWriter.WriteAll(_s.Station, o, log);
-        var call = (_s.Station.Call.Length > 0 ? _s.Station.Call : "LOG").Replace('/', '_');
+        var call = LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
         var names = files.Keys.ToDictionary(b => b, b => EdiWriter.FileName(call, b), StringComparer.OrdinalIgnoreCase);
         var cats = s.Def.Rules?.Categories.Select(c => c.Id).Where(x => x.Length > 0).ToList() ?? new List<string>();
         bool chosen = _s.EdiSectionFor(s.Def.Id).Length > 0;

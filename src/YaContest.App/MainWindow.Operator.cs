@@ -65,17 +65,9 @@ public sealed partial class MainWindow
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
         {
             // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"
-            if (!_qtc.Active && _s.CustomLayout && ZoneOf("qtc") == "X")
-            {
-                // messo su «Nascosto» nella disposizione personalizzata: torna nella sua zona
-                _s.PanelZones["qtc"] = Panels.First(p => p.Key == "qtc").Zone; _s.Save(); RelayoutNow();
-            }
-            _qtc.Toggle();
-            // se sta in una scheda, la scheda va in primo piano (prima restava dietro e non si vedeva)
-            if (_qtc.Active && _qtc.Parent is TabItem ti && ti.Parent is TabControl tc) tc.SelectedItem = ti;
-            if (!_qtc.Active) _call.Focus();
-            return true;
+            _qtc.Cycle(); return true;
         }
+        if (_qtc.Active && _qtc.IsKeyboardFocusWithin) return false;   // pulsanti del riquadro QTC: Invio li preme
         var focused = FocusManager?.GetFocusedElement();
         if (focused is TextBox || focused is MenuItem || focused is ComboBox { IsDropDownOpen: true }) return false;
         if (e.Key == Key.Enter && e.KeyModifiers is KeyModifiers.None or KeyModifiers.Control)
@@ -112,10 +104,78 @@ public sealed partial class MainWindow
         var (rx, tx) = QtcRules.Allowed(_session.Engine, q.Call);
         int left = QtcRules.Remaining(_session.Engine, _session.Qtcs, q.Call);
         if (left <= 0) return;
-        if (rx) Toast($"QTC? {left} ancora possibil{(left == 1 ? "e" : "i")} con {q.Call} — Alt+Q riceve, Maiusc+Alt+Q chiede «QTC?»");
+        if (rx) Toast($"QTC? {left} ancora possibil{(left == 1 ? "e" : "i")} con {q.Call} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»");
         else if (tx && QtcRules.Pending(_session.Engine, _session.Log, _session.Qtcs).Any(x => x.Call != q.Call))
-            Toast($"QTC: puoi passarne {left} a {q.Call} — Alt+Q prepara la serie");
+            Toast($"QTC: puoi passarne {left} a {q.Call} — Ctrl+Z prepara la serie");
     }
+
+    // ------------------------------------------------------------------ sessione QTC (WAE)
+    /// <summary>Nominativo nel campo in basso a sinistra: nella sessione QTC è la stazione con cui si scambiano.</summary>
+    public string EntryCall => (_call.Text ?? "").Trim().ToUpperInvariant();
+
+    Button? _qtcRx, _qtcTx;
+
+    /// <summary>I due pulsanti accanto al nominativo, solo nei contest coi QTC.</summary>
+    Control QtcButtons()
+    {
+        Button B(string text, string tip, bool send)
+        {
+            var b = new Button { Content = text, FontSize = 12, Width = 112, Height = 24, Padding = new Avalonia.Thickness(0), Focusable = false, HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center };
+            ToolTip.SetTip(b, tip); b.Click += (_, _) => _qtc.Press(send); return b;
+        }
+        _qtcRx = B("Ricevi QTC", "QTC dalla stazione nel campo «Nominativo» (Ctrl+Z). Di nuovo: chiude", false);
+        _qtcTx = B("Trasmetti QTC", "QTC alla stazione nel campo «Nominativo» (Ctrl+Z due volte). Di nuovo: chiude", true);
+        return new StackPanel { Spacing = 3, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom, IsVisible = false, Children = { _qtcRx, _qtcTx } };
+    }
+
+    public void RefreshQtcButtons()
+    {
+        if (_qtcRx?.Parent is not Control p) return;
+        p.IsVisible = _session?.Def.Qtc?.Enabled == true;
+        _qtcRx.Classes.Set("on", _qtc.Receiving); _qtcTx!.Classes.Set("on", _qtc.Sending);
+    }
+
+    /// <summary>Sessione QTC aperta o chiusa: il riquadro compare o sparisce e, se sta in una scheda, va in primo piano.</summary>
+    public void QtcLayoutChanged()
+    {
+        if (_qtc.Active && _s.CustomLayout && ZoneOf("qtc") == "X")
+        {   // messo su «Nascosto» nella disposizione personalizzata: torna nella sua zona
+            _s.PanelZones["qtc"] = Panels.First(p => p.Key == "qtc").Zone; _s.Save();
+        }
+        RelayoutNow();
+        RefreshQtcButtons();
+    }
+
+    /// <summary>Messaggio della sessione QTC (<see cref="QtcMsg"/>): roger, ripetizioni, pronto. In fonia suona il suo file WAV, se c'è.</summary>
+    public void SendQtcMessage(int key, string rows = "")
+    {
+        if (MacroGroup() != "SSB")
+        {
+            var m = Macro(key).Replace("{N}", rows);
+            if (m.Trim().Length == 0) { if (key == QtcMsg.Roger) m = "R"; else { Toast("Messaggio vuoto: tasto destro sul pulsante per scriverlo"); return; } }
+            SendMacro(m); return;
+        }
+        if (_s.Voice.GetValueOrDefault($"F{key}") is { WavPath.Length: > 0 }) { Services?.PlayVoice(key, ""); _txLine.Text = "▶ " + QtcMsg.Name(key); }
+        else if (_qtcTold.Add(key)) Toast(key == QtcMsg.Roger ? "Roger in fonia: dillo a voce, o scegli un file WAV col tasto destro su «Roger»" : "In fonia dillo a voce, o scegli un file WAV col tasto destro sul pulsante");
+    }
+    readonly HashSet<int> _qtcTold = new();
+
+    /// <summary>Riga che chiude in RTTY una serie mandata tutta insieme («QSL?? BK DE … K»), con l'a capo davanti; "" se vuota o non in RTTY.</summary>
+    public string QtcClosing => _mode == Mode.RTTY && Macro(QtcMsg.AskQsl) is { Length: > 0 } m ? "{CR}" + m : "";
+
+    /// <summary>Intestazione o righe QTC da mandare: testo in CW e RTTY; in fonia le compongono i file delle lettere e delle cifre, se ci sono.</summary>
+    public void SendQtcText(string text)
+    {
+        if (MacroGroup() != "SSB") { SendMacro(text); return; }
+        text = text.Replace("{CR}", " ");
+        if (Services?.CanSpell(text) == true) { Services.SpeakText(text); _txLine.Text = "▶ " + text; }
+        else if (_qtcTold.Add(0)) Toast("In fonia leggi a voce. Con i file delle lettere e delle cifre (a.wav … 9.wav, vedi Messaggi) lo dice il programma");
+    }
+
+    public void OpenQtcMessage(int key) => OpenMacroPopup(key);
+
+    /// <summary>Nominativo del log o di MASTER.SCP.</summary>
+    public bool IsKnownCall(string call) => Services?.KnowsCall(call) == true || _session?.Log.Any(q => q.Call == call) == true;
 
     /// <summary>Il fuoco torna al campo del nominativo.</summary>
     public void FocusCall() => _call.Focus();

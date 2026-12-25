@@ -12,6 +12,9 @@ public sealed class ContestDefinition
 {
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
+    public const string StationLogId = "STATION";
+    /// <summary>Log di stazione: i QSO di ogni giorno, non un contest (niente doppi, numeri, Cabrillo e punteggio online).</summary>
+    [JsonIgnore] public bool IsStationLog => Id == StationLogId;
     public string Cabrillo { get; set; } = "";
     public string Sponsor { get; set; } = "";
     public string RulesUrl { get; set; } = "";
@@ -20,7 +23,7 @@ public sealed class ContestDefinition
     public string When { get; set; } = "";
     public List<string> Modes { get; set; } = new();
     public List<string> Bands { get; set; } = new();
-    /// <summary>band | bandmode | bandExactMode (PSK e RTTY distinti) | mode | contest</summary>
+    /// <summary>band | bandmode | bandExactMode (PSK e RTTY distinti) | mode | contest | none (mai doppi: log di stazione)</summary>
     public string Dupe { get; set; } = "band";
     /// <summary>Se impostato, la stessa stazione si può rilavorare in ogni periodo di tanti minuti dall'inizio dell'ora (AGB: 15).</summary>
     public int? DupePeriodMinutes { get; set; }

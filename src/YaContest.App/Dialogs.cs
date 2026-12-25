@@ -26,18 +26,31 @@ public abstract class FormDialog : Window
         this.Res(BackgroundProperty, "YaPanel");
         var ok = new Button { Content = "OK", Width = 100, IsDefault = true };
         var cancel = new Button { Content = "Annulla", Width = 100, IsCancel = true };
-        ok.Click += (_, _) => { Apply(); Close(true); };
+        var error = Ui.Text("", 12, true, "YaMult1"); error.TextWrapping = TextWrapping.Wrap; error.Margin = new Thickness(16, 8, 16, 0); error.IsVisible = false;
+        ok.Click += (_, _) =>
+        {
+            if (Check() is { } why) { error.Text = why; error.IsVisible = true; return; }
+            Apply(); Close(true);
+        };
         cancel.Click += (_, _) => Close(false);
+        OkButton = ok;
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(16) };
         btns.Children.Add(cancel); btns.Children.Add(ok);
         var dp = new DockPanel();
         DockPanel.SetDock(btns, Dock.Bottom); dp.Children.Add(btns);
+        DockPanel.SetDock(error, Dock.Bottom); dp.Children.Add(error);
         var scroll = new ScrollViewer { Content = Form };
         dp.Children.Add(scroll);
         Content = dp;
         // finestre lunghe: ogni sezione diventa una linguetta (le righe prima della prima sezione vanno in «Generale»)
-        Opened += (_, _) => { if (_sections.Count >= 3) MakeTabs(dp, scroll); };
+        Opened += (_, _) => { if (_sections.Count >= 3 && !SinglePage) MakeTabs(dp, scroll); };
     }
+
+    protected Button OkButton { get; }
+    /// <summary>Tutto in una pagina sola, senza linguette.</summary>
+    protected bool SinglePage { get; set; }
+    /// <summary>Controllo prima di accettare: il motivo per cui non va bene, null se va bene.</summary>
+    protected virtual string? Check() => null;
 
     readonly List<(int Row, string Title)> _sections = new();
 
@@ -128,7 +141,7 @@ public sealed class StationDialog : FormDialog
     const string None = "—";
     public StationDialog(Settings s, YaContest.Core.Geo.CtyDat? cty = null) : base("Stazione", 640, 640)
     {
-        _s = s; var st = s.Station;
+        _s = s; var st = s.GeneralStation();   // i dati generali: quelli del log aperto possono essere diversi
         Section("La tua stazione");
         _call = Row("Nominativo", Tb(s.GeneralCall.Length > 0 ? s.GeneralCall : st.Call, true), "Generale: vale in ogni contest; un contest può averne uno suo (Impostazioni › Dati e categoria di questo contest).");
         _loc = Row("Locatore (6 caratteri)", Tb(s.GeneralLocator.Length > 0 ? s.GeneralLocator : st.Locator, true), "Serve per distanze, azimut e contest VHF. Anche questo si può cambiare per un solo contest.");
@@ -168,27 +181,34 @@ public sealed class StationDialog : FormDialog
 
     protected override void Apply()
     {
-        var st = _s.Station;
-        var oldCall = st.Call; int oldCq = st.CqZone, oldItu = st.ItuZone;
+        var st = _s.GeneralStation();
+        foreach (var h in _s.ContestHeaders.Values) h.Unpin(st);   // dove il contest usava i dati generali, segue quelli nuovi
         st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
         st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0);
-        // nominativo cambiato e zone lasciate com'erano: si ricalcolano da cty.dat (es. I2ABC → EA8/I2ABC)
         st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
         st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.LicenseYear = (int)(_licYear.Value ?? 0); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? "";
-        st.Country = ""; st.Continent = "";
+        _s.Station.LicenseYear = st.LicenseYear; _s.Station.Country = ""; _s.Station.Continent = "";
         _s.GeneralCall = st.Call; _s.GeneralLocator = st.Locator;
         if (_s.LastContest.Length > 0) _s.UseContest(_s.LastContest);   // il contest aperto può avere nominativo e locatore suoi
+        else new ContestHeader { Name = _s.Station.Name, Email = _s.Station.Email, Club = _s.Station.Club, Operators = _s.Station.Operators }.ApplyTo(_s.Station, st);
         _s.Save();
     }
 }
 
-/// <summary>Intestazione del log e categoria del contest aperto (ogni contest ha le sue).</summary>
+/// <summary>
+/// Dati di base di un log: nominativo, locatore, intestazione Cabrillo ed EDI, categoria. Si apre da sola prima di un contest
+/// nuovo (<c>start</c>), su una pagina, e poi da Impostazioni › Dati e categoria di questo contest.
+/// </summary>
 public sealed class ContestHeaderDialog : FormDialog
 {
     readonly Settings _s;
     readonly string _id;
-    readonly TextBox _name, _email, _club, _ops, _hCall, _hLoc;
+    readonly TextBox _name, _email, _club, _ops, _hCall, _hLoc, _ant, _addr;
+    readonly TextBox? _sec, _prov, _asc, _iota, _member;
+    readonly NumericUpDown _cq, _itu, _pwr;
+    readonly ContestDefinition? _def;
+    readonly bool _start;
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
@@ -196,14 +216,54 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
-    public ContestHeaderDialog(Settings s, string contestId, string contestName, ContestDefinition? def = null) : base("Dati e categoria — " + contestName, 640, 640)
+    public ContestHeaderDialog(Settings s, string contestId, string contestName, ContestDefinition? def = null, bool start = false, YaContest.Core.Geo.CtyDat? cty = null)
+        : base((start ? "Nuovo contest — " : "Dati e categoria — ") + contestName, 680, start ? 680 : 640)
     {
-        _s = s; _id = contestId;
-        var h = s.UseContest(contestId);
+        _s = s; _id = contestId; _def = def; _start = start;
+        var h = s.HeaderFor(contestId); var g = s.GeneralStation(); var now = h.Resolved(g);
+        if (start) { SinglePage = true; OkButton.Content = "Apri il contest"; OkButton.Width = 140; }
         var st = new { Name = h.Name, Email = h.Email, Club = h.Club, Operators = h.Operators };
         Section("Stazione in questo contest");
         _hCall = Row("Nominativo", Tb(h.Call.Length > 0 ? h.Call : s.GeneralCall, true), $"Di serie quello generale ({s.GeneralCall}); cambiato qui vale solo in questo contest.");
         _hLoc = Row("Locatore", Tb(h.Locator.Length > 0 ? h.Locator : s.GeneralLocator, true), $"Di serie quello generale ({s.GeneralLocator}); es. in portatile da un altro quadrato.");
+        if (start)
+        {
+            var file = Row("File del log", new TextBlock { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center },
+                "Contest, nominativo, locatore, data e ora: così i log si distinguono. Anche Cabrillo, ADIF ed EDI portano nominativo e locatore nel nome.");
+            void Name() => file.Text = LogNames.NewLog(contestId, _hCall.Text ?? "", _hLoc.Text ?? "", DateTime.UtcNow);
+            Name(); _hCall.TextChanged += (_, _) => Name(); _hLoc.TextChanged += (_, _) => Name();
+        }
+        // quello che cambia col posto; lo scambio chiede solo ciò che questo contest manda
+        bool Sends(params string[] f) => def == null || def.Sent.Values.Any(l => l.Any(x => f.Contains(x)));
+        if (Sends("section", "state") || now.Section is { Length: > 0 } and not "DX")
+            _sec = Row("Sezione / stato (ARRL, RAC…)", Tb(now.Section, true), "Stato o sezione per USA e Canada; tutti gli altri «DX».");
+        if (Sends("province")) _prov = Row("Provincia", Tb(now.Province, true), "Sigla della provincia da cui operi (es. NA).");
+        if (Sends("asc") || def?.Cabrillo is "ARI-SEZ" or "ARI-40-80") _asc = Row("Codice ASC Sezione ARI", Tb(now.AriAsc, true), "Es. C08; vuoto = non socio (NM).");
+        if (Sends("iota") || def?.Cabrillo == "RSGB-IOTA") _iota = Row("Riferimento IOTA", Tb(now.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
+        if (Sends("member", "memberOpt", "memberNm")) _member = Row("Club e numero socio", Tb(now.MemberNr, true), "Come lo manda questo contest (es. INORC 123, MF 456).");
+        _cq = Row("Zona CQ", Num(now.CqZone ?? 0, 0, 40), "Ricavata dal nominativo; cambiala solo se operi da un'altra zona.");
+        _itu = Row("Zona ITU", Num(now.ItuZone ?? 0, 0, 90));
+        _pwr = Row("Potenza (W)", Num(now.PowerW ?? 0, 0, 2000));
+        _ant = Row("Antenna", Tb(now.Antenna));
+        _addr = Row("Indirizzo", Tb(now.Address), "Va nell'intestazione del Cabrillo e dell'EDI; puoi lasciarlo vuoto.");
+        // nominativo cambiato (es. EA8/IC8XYZ): zone e «DX» si ricalcolano
+        _hCall.TextChanged += (_, _) =>
+        {
+            var c = (_hCall.Text ?? "").Trim().ToUpperInvariant();
+            if (c.Length < 3) return;
+            if (c == s.GeneralCall.ToUpperInvariant() && g.CqZone > 0) { _cq.Value = g.CqZone; _itu.Value = g.ItuZone; if (_sec != null) _sec.Text = g.Section; return; }
+            if (cty?.Lookup(c) is not { } m) return;
+            _cq.Value = m.CqZone; _itu.Value = m.ItuZone;
+            if (_sec == null) return;
+            bool wve = m.Entity.MainPrefix is "K" or "KL" or "KH6" or "VE"; var cur = (_sec.Text ?? "").Trim().ToUpperInvariant();
+            if (!wve) _sec.Text = "DX"; else if (cur == "DX") _sec.Text = "";
+        };
+        var reset = Row("", new Button { Content = "Rimetti i dati di Impostazioni › Stazione" });
+        reset.Click += (_, _) =>
+        {
+            _hCall.Text = s.GeneralCall; _hLoc.Text = s.GeneralLocator; _cq.Value = g.CqZone; _itu.Value = g.ItuZone; _pwr.Value = (decimal)g.PowerW; _ant.Text = g.Antenna; _addr.Text = g.Address;
+            if (_sec != null) _sec.Text = g.Section; if (_prov != null) _prov.Text = g.Province; if (_asc != null) _asc.Text = g.AriAsc; if (_iota != null) _iota.Text = g.IotaRef; if (_member != null) _member.Text = g.MemberNr;
+        };
         if (def != null && (def.Bands.Count > 1 || MainWindow.AllContestModes(def).Count > 1))
         {
             // bande e modi che usi: i pulsanti delle bande e il cambio di modo propongono solo questi
@@ -274,12 +334,24 @@ public sealed class ContestHeaderDialog : FormDialog
         return string.Join(" ", parts.Where(p => p.Length > 0));
     }
 
+    protected override string? Check()
+    {
+        var c = (_hCall.Text ?? "").Trim().ToUpperInvariant(); var l = (_hLoc.Text ?? "").Trim().ToUpperInvariant();
+        if (c.Length == 0) return "Scrivi il nominativo con cui fai il contest.";
+        if (l.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(l, "^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$")) return $"«{l}» non è un locatore: scrivilo di 4 o 6 caratteri, es. JN70DN.";
+        if (_def != null && l.Length < 6 && _def.Sent.Values.Any(x => x.Contains("locator"))) return "In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.";
+        if (_def != null && l.Length == 0 && (_def.Distance != null || _def.Sent.Values.Any(x => x.Contains("locator4")))) return "In questo contest serve il locatore: scrivilo, es. JN70.";
+        return null;
+    }
+
     protected override void Apply()
     {
-        var h = _s.UseContest(_id);
-        var nc = (_hCall.Text ?? "").Trim().ToUpperInvariant(); var nl = (_hLoc.Text ?? "").Trim().ToUpperInvariant();
-        h.Call = nc == _s.GeneralCall.ToUpperInvariant() ? "" : nc;        // uguale a quello generale = segue quello generale
-        h.Locator = nl == _s.GeneralLocator.ToUpperInvariant() ? "" : nl;
+        var h = _s.HeaderFor(_id);
+        static string Up(TextBox t) => (t.Text ?? "").Trim().ToUpperInvariant();
+        h.Call = Up(_hCall); h.Locator = Up(_hLoc); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
+        h.Antenna = (_ant.Text ?? "").Trim(); h.Address = (_addr.Text ?? "").Trim();
+        if (_sec != null) h.Section = Up(_sec); if (_prov != null) h.Province = Up(_prov); if (_asc != null) h.AriAsc = Up(_asc); if (_iota != null) h.IotaRef = Up(_iota); if (_member != null) h.MemberNr = Up(_member);
+        h.Unpin(_s.GeneralStation());   // uguale a quello generale = segue quello generale
         static List<string> Picked(List<CheckBox> cbs) => cbs.All(c => c.IsChecked == true) ? new() : cbs.Where(c => c.IsChecked == true).Select(c => (string)c.Tag!).ToList();
         if (_bandChecks.Count > 0) h.Bands = Picked(_bandChecks);
         if (_modeChecks.Count > 0) h.Modes = Picked(_modeChecks);
@@ -289,7 +361,7 @@ public sealed class ContestHeaderDialog : FormDialog
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
-        _s.UseContest(_id);
+        if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();
     }
 }
@@ -419,7 +491,7 @@ public sealed partial class RadioDialog : FormDialog
         _panSpots = Row("Spot sul panadapter", new CheckBox { IsChecked = s.PanSpots, Content = "nominativi del cluster e della chat ON4KST sopra lo spettro" }, "Clic sul nominativo = QSY e nominativo nel campo, come nella band map. In viola le stazioni annunciate nella chat ON4KST (modulo VHF).");
         _panSide = Row("Elenco laterale (VHF)", new CheckBox { IsChecked = s.PanSideList, Content = "nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della banda" });
         _skimOn = Row("Skimmer CW", new CheckBox { IsChecked = s.SkimmerOn, Content = "nei contest VHF (con l'IC-7610 anche in HF) decodifica il CW di tutta la banda ricevuta" },
-            "Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM; quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.");
+            "Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.");
         _skimCh = Row("Canali dello skimmer", Num(s.SkimmerMaxChannels, 4, 32), "Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).");
         _skimSnr = Row("SNR minimo dello skimmer (dB)", Num(s.SkimmerMinSnrDb, 4, 30), "Una portante si decodifica solo se supera il rumore di tanto (misurato nel canale di circa 100 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.");
         Section("Transverter");
@@ -801,8 +873,8 @@ public sealed class NetworkDialog : FormDialog
         _qOn = Row("Cerca i nominativi su QRZ", new CheckBox { IsChecked = s.QrzLookup, Content = "Nome, città, locatore e QSL sotto il campo del nominativo" }, "Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. Spento nei contest che vietano le banche dati (WRTC).");
         _qUser = Row("Utente QRZ", Tb(s.QrzUser));
         _qPass = Row("Password QRZ", new TextBox { Text = s.QrzPassword, PasswordChar = '•' });
-        _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale nella modalità DXpedition" });
-        _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "Non solo in DXpedition" });
+        _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale, nel log di stazione e in DXpedition" });
+        _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "In tempo reale anche durante i contest" }, "Spento: a contest finito c'è File › Invia i QSO a LoTW e QRZ.");
         _qKey = Row("Chiave API del logbook", Tb(s.QrzLogbookKey), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
         Section("QLog");
         var ql = s.QLog ?? new YaContest.Core.Export.QLogSettings();
@@ -981,14 +1053,16 @@ public sealed class MacroDialog : FormDialog
     }
 }
 
+/// <summary>
+/// Scelta del contest: una tabella che si ordina per data, nome, nome nel file (Cabrillo o titolo dell'EDI), modo o banda.
+/// La data è la prossima volta che si corre; la regola per esteso sta nel suggerimento della riga.
+/// </summary>
 public sealed class ContestPicker : Window
 {
-    static int _scope;   // l'ultima scelta resta finché il programma è aperto
+    static int _scope, _when;   // l'ultima scelta resta finché il programma è aperto
     internal static readonly HashSet<string> VhfBands = new(StringComparer.OrdinalIgnoreCase) { "6", "4", "2", "1.25m", "70cm", "33cm", "23cm", "13cm", "9cm", "6cm", "3cm", "1.2cm", "6mm", "4mm", "2.5mm", "2mm", "1.2mm" };
     /// <summary>HF se ha almeno una banda HF (anche con in più 6 m o VHF); altrimenti VHF/UHF/SHF.</summary>
     static bool IsHf(ContestDefinition d) => d.Bands.Count == 0 || d.Bands.Any(b => !VhfBands.Contains(b));
-
-    static int _sortCol, _sortDir = 1;   // vista a tabella: colonna e verso dell'ordinamento
 
     /// <summary>Motivo per cui la mia stazione non può partecipare (contest riservati a un paese: «solo stazioni in Belgio»),
     /// dal paese del mio nominativo in Stazione; null = può partecipare o paese sconosciuto.</summary>
@@ -1000,97 +1074,127 @@ public sealed class ContestPicker : Window
         return m == null ? null : d.NotEligibleReason(m.Entity.MainPrefix, m.Continent);
     }
 
+    /// <summary>Il nome del contest com'è scritto nel file del log: TName nell'EDI, CONTEST nel Cabrillo.</summary>
+    static string FileTitle(ContestDefinition d) => d.IsStationLog ? "ADIF"
+        : string.Equals(d.LogFormat, "edi", StringComparison.OrdinalIgnoreCase) ? "EDI: " + d.Name : d.Cabrillo.Length > 0 ? d.Cabrillo : d.Id;
+
+    static string DateHint(DateKind k) => k switch
+    {
+        DateKind.Published => "Data scritta nel regolamento o nel calendario degli organizzatori.",
+        DateKind.Computed => "Data calcolata dalla regola del contest: controllala prima di partecipare.",
+        DateKind.MonthOnly => "Si sa solo il mese: il giorno va controllato sul sito degli organizzatori.",
+        DateKind.Past => "Ultima edizione conosciuta: la prossima data non si sa ancora.",
+        _ => "Nessuna data.",
+    };
+
     public ContestPicker(IReadOnlyList<ContestDefinition> defs, Settings? settings = null, YaContest.Core.Geo.CtyDat? cty = null)
     {
         // contest riservati alle stazioni di un altro paese: in grigio con il motivo, ma selezionabili
         var notOk = new Dictionary<ContestDefinition, string?>(ReferenceEqualityComparer.Instance);
-        foreach (var d in defs) notOk[d] = NotEligible(d, settings?.Station.Call, cty);
-        Title = "Nuovo contest"; Width = 980; Height = 640; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        var dates = new Dictionary<ContestDefinition, ContestDate>(ReferenceEqualityComparer.Instance);
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        foreach (var d in defs) { notOk[d] = NotEligible(d, settings?.Station.Call, cty); dates[d] = ContestDates.Next(d, today); }
+        Title = "Nuovo contest"; Width = 1000; Height = 660; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var filter = new TextBox { Watermark = "Cerca (nome o codice Cabrillo)" };
         // ambito: HF (anche quelli con in più i 6 m o le VHF) oppure solo VHF/UHF/microonde, come in docs/CONTEST.md
-        var scope = new ComboBox { ItemsSource = new[] { "Tutti", "HF", "VHF / UHF / SHF" }, SelectedIndex = _scope, Width = 170, Margin = new Thickness(8, 0, 0, 0) };
-        // vista: elenco (due righe per contest) o tabella (una riga, colonne ordinabili); la scelta resta nelle impostazioni
-        var view = new ComboBox { ItemsSource = new[] { "Vista: elenco", "Vista: tabella" }, SelectedIndex = settings?.ContestPickerTable == true ? 1 : 0, Width = 150, Margin = new Thickness(8, 0, 0, 0) };
+        var scope = new ComboBox { ItemsSource = new[] { "Tutti", "HF", "VHF / UHF / SHF" }, SelectedIndex = _scope, Width = 150, Margin = new Thickness(8, 0, 0, 0) };
+        var when = new ComboBox { ItemsSource = new[] { "Tutte le date", "Solo date accertate", "Prossimi 30 giorni" }, SelectedIndex = _when, Width = 180, Margin = new Thickness(8, 0, 0, 0) };
         var top = new DockPanel { Margin = new Thickness(12) };
-        DockPanel.SetDock(view, Dock.Right); top.Children.Add(view);
+        DockPanel.SetDock(when, Dock.Right); top.Children.Add(when);
         DockPanel.SetDock(scope, Dock.Right); top.Children.Add(scope); top.Children.Add(filter);
         var list = new ListBox { Margin = new Thickness(12, 0) };
-        const string Cols = "3*,1.3*,1.3*,1.6*,4*";
-        string[] heads = { "Contest", "Cabrillo", "Modi", "Bande", "Quando" };
+        const string Cols = "200,3*,2.2*,1.1*,1.5*,50";
+        string[] heads = { "Data", "Contest", "Cabrillo / titolo EDI", "Modi", "Bande", "Ore" };
         var header = new Grid { ColumnDefinitions = new ColumnDefinitions(Cols), Margin = new Thickness(24, 0, 30, 4) };
-        static string Bands(ContestDefinition d) => string.Join(" ", d.Bands);
-        static string WhenShort(ContestDefinition d) => d.When.Split('\n')[0];
-        Func<ContestDefinition, string>[] key = { d => d.Name, d => d.Cabrillo, d => string.Join("/", d.Modes), Bands, WhenShort };
-        bool Table() => view.SelectedIndex == 1;
+        static double Hours(ContestDefinition d) => d.Rules?.Timing?.DurationHours ?? 0;
+        Func<ContestDefinition, string>[] text =
+        {
+            d => dates[d].ToString(), d => d.Name, FileTitle, d => string.Join("/", d.Modes), d => string.Join(" ", d.Bands),
+            d => Hours(d) > 0 ? Hours(d).ToString("0.#") : "",
+        };
+        int col = Math.Clamp(settings?.ContestSortColumn ?? 0, 0, heads.Length - 1); bool down = settings?.ContestSortDown ?? false;
+        IOrderedEnumerable<ContestDefinition> Sorted(IEnumerable<ContestDefinition> l)
+        {
+            if (col == 0)
+            {
+                // chi non ha una prossima data sta sempre in fondo; quelli con il solo mese dopo gli altri dello stesso mese
+                int Rank(ContestDefinition d) => dates[d].Kind switch { DateKind.None => 2, DateKind.Past => 1, _ => 0 };
+                int Day(ContestDefinition d) => (dates[d].Kind == DateKind.MonthOnly ? dates[d].End : dates[d].Start).DayNumber;
+                var r = l.OrderBy(Rank);
+                return (down ? r.ThenByDescending(Day) : r.ThenBy(Day)).ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase);
+            }
+            if (col == 5) return (down ? l.OrderByDescending(Hours) : l.OrderBy(Hours)).ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase);
+            var o = down ? l.OrderByDescending(text[col], StringComparer.CurrentCultureIgnoreCase) : l.OrderBy(text[col], StringComparer.CurrentCultureIgnoreCase);
+            return o.ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase);
+        }
+        var count = Ui.Text("", 11, false, "YaMuted");
         void Fill()
         {
             var f = (filter.Text ?? "").Trim();
-            int sc = Math.Max(0, scope.SelectedIndex);
+            int sc = Math.Max(0, scope.SelectedIndex), wh = Math.Max(0, when.SelectedIndex);
             var sel = defs.Where(d => sc == 0 || (sc == 1) == IsHf(d))
+                .Where(d => wh == 0 || dates[d].Kind == DateKind.Published || wh == 2 && dates[d].Kind == DateKind.Computed)
+                .Where(d => wh != 2 || dates[d].Start.DayNumber - today.DayNumber <= 30)
                 .Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase));
-            header.IsVisible = Table();
-            if (!Table())
-            {
-                list.ItemsSource = sel.Select(d =>
-                {
-                    var why = notOk.GetValueOrDefault(d);
-                    var tb = new TextBlock { Text = $"{d.Name}   ·   {d.Cabrillo}   ·   {string.Join("/", d.Modes)}" + (why != null ? $"   ·   {why}" : "") + $"\n{d.When}   {d.RulesVersion}", TextWrapping = TextWrapping.Wrap, FontSize = 12 };
-                    var it = new ListBoxItem { Tag = d.Id, Content = tb };
-                    Grey(it, why);
-                    return it;
-                }).ToList();
-                return;
-            }
-            sel = _sortDir > 0 ? sel.OrderBy(key[_sortCol], StringComparer.CurrentCultureIgnoreCase) : sel.OrderByDescending(key[_sortCol], StringComparer.CurrentCultureIgnoreCase);
-            list.ItemsSource = sel.Select(d =>
+            var keep = (list.SelectedItem as ListBoxItem)?.Tag as string;
+            var rows = Sorted(sel).Select(d =>
             {
                 var g = new Grid { ColumnDefinitions = new ColumnDefinitions(Cols) };
-                var why = notOk.GetValueOrDefault(d);
+                var why = notOk.GetValueOrDefault(d); var dt = dates[d];
                 for (int i = 0; i < heads.Length; i++)
                 {
-                    var txt = i == 0 && why != null ? $"{key[i](d)} ({why})" : key[i](d);
-                    var t = new TextBlock { Text = txt, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
-                    ToolTip.SetTip(t, (i == 4 ? d.When + "\n" + d.RulesVersion : txt) + (why != null && i != 0 ? "\n" + why : ""));
+                    var t = new TextBlock { Text = i == 1 && why != null ? $"{d.Name} ({why})" : text[i](d), FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
+                    if (i == 0 && dt.Kind != DateKind.Published) { t.Opacity = 0.7; if (dt.Kind != DateKind.Computed) t.FontStyle = FontStyle.Italic; }
                     Grid.SetColumn(t, i); g.Children.Add(t);
                 }
+                var tip = $"{d.Name}\n{dt} — {DateHint(dt.Kind)}\n\n{d.When}\n{d.RulesVersion}".TrimEnd() + (why != null ? $"\n\n{why} — puoi aprirlo lo stesso" : "");
                 var row = new ListBoxItem { Tag = d.Id, Content = g, Padding = new Thickness(12, 3) };
-                Grey(row, why);
+                ToolTip.SetTip(row, new TextBlock { Text = tip, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, FontSize = 12 });
+                if (why != null) row.Opacity = 0.5;   // testo attenuato, ma si può aprire (es. per un controllo, o da portatile)
                 return row;
             }).ToList();
-        }
-        // in grigio (testo attenuato), ma selezionabile: l'operatore può aprirlo lo stesso (es. per un controllo, o da portatile)
-        static void Grey(ListBoxItem it, string? why)
-        {
-            if (why == null) return;
-            it.Opacity = 0.5;
-            ToolTip.SetTip(it, why + " — puoi aprirlo lo stesso");
+            list.ItemsSource = rows;
+            list.SelectedItem = rows.FirstOrDefault(r => (string?)r.Tag == keep);
+            count.Text = rows.Count == 1 ? "1 contest" : $"{rows.Count} contest";
         }
         void Heads()
         {
             header.Children.Clear();
             for (int i = 0; i < heads.Length; i++)
             {
-                int col = i;
-                var hb = new Button { Content = heads[i] + (col == _sortCol ? (_sortDir > 0 ? " ▲" : " ▼") : ""), FontSize = 12, FontWeight = FontWeight.Bold, Background = Brushes.Transparent, Padding = new Thickness(0, 2), HorizontalAlignment = HorizontalAlignment.Left };
-                hb.Click += (_, _) => { if (_sortCol == col) _sortDir = -_sortDir; else { _sortCol = col; _sortDir = 1; } Heads(); Fill(); };
+                int c = i;
+                var hb = new Button { Content = heads[i] + (c == col ? (down ? " ▼" : " ▲") : ""), FontSize = 12, FontWeight = FontWeight.Bold, Background = Brushes.Transparent, Padding = new Thickness(0, 2), HorizontalAlignment = HorizontalAlignment.Left };
+                ToolTip.SetTip(hb, "Ordina per questa colonna; un altro clic inverte l'ordine");
+                hb.Click += (_, _) =>
+                {
+                    if (col == c) down = !down; else { col = c; down = false; }
+                    if (settings != null) { settings.ContestSortColumn = col; settings.ContestSortDown = down; settings.Save(); }
+                    Heads(); Fill();
+                };
                 Grid.SetColumn(hb, i); header.Children.Add(hb);
             }
         }
         Heads();
         filter.TextChanged += (_, _) => Fill();
         scope.SelectionChanged += (_, _) => { _scope = Math.Max(0, scope.SelectedIndex); Fill(); };
-        view.SelectionChanged += (_, _) => { if (settings != null) { settings.ContestPickerTable = Table(); settings.Save(); } Fill(); };
+        when.SelectionChanged += (_, _) => { _when = Math.Max(0, when.SelectedIndex); Fill(); };
         Fill();
         Opened += (_, _) => filter.Focus();
-        var ok = new Button { Content = "Apri", IsDefault = true, Width = 100 };
-        ok.Click += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
-        list.DoubleTapped += (_, _) => Close((list.SelectedItem as ListBoxItem)?.Tag as string);
+        var ok = new Button { Content = "Avanti", IsDefault = true, Width = 100 };
+        void Done() { if ((list.SelectedItem as ListBoxItem)?.Tag is string id) Close(id); }
+        ok.Click += (_, _) => Done();
+        list.DoubleTapped += (_, _) => Done();
         var dp = new DockPanel();
         DockPanel.SetDock(top, Dock.Top); dp.Children.Add(top);
         DockPanel.SetDock(header, Dock.Top); dp.Children.Add(header);
-        var b = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12) }; b.Children.Add(ok);
-        DockPanel.SetDock(b, Dock.Bottom); dp.Children.Add(b);
+        var foot = new DockPanel { Margin = new Thickness(12) };
+        var legend = Ui.Text("≈ data calcolata dalla regola, da confermare. In corsivo: giorno non fissato o edizione già passata. Ferma il mouse su una riga per il regolamento.", 11, false, "YaMuted");
+        legend.TextWrapping = TextWrapping.Wrap; legend.VerticalAlignment = VerticalAlignment.Center; count.VerticalAlignment = VerticalAlignment.Center; count.Margin = new Thickness(12, 0);
+        DockPanel.SetDock(ok, Dock.Right); foot.Children.Add(ok);
+        DockPanel.SetDock(count, Dock.Right); foot.Children.Add(count);
+        foot.Children.Add(legend);
+        DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
         dp.Children.Add(list);
         Content = dp;
     }
@@ -1212,7 +1316,8 @@ public sealed class HelpDialog : Window
         ("PagSu / PagGiù", "velocità CW +2 / −2 WPM"),
         ("Alt+F9 / Alt+F10", "velocità CW −2 / +2 WPM"),
         ("Ctrl+K o Alt+K", "in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero"),
-        ("Ctrl+Z", "modalità QTC (WAE), anche dal riquadro QTC"),
+        ("Ctrl+Z", "QTC (WAE): apre la ricezione, poi passa alla trasmissione, poi chiude; la stazione è quella nel campo del nominativo"),
+        ("Invio sul numero di un QTC", "ricezione: riga a posto, in CW e SSB parte il roger; trasmissione: manda quella riga"),
         ("Alt+Q", "finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invio da fuori Europa"),
         ("Maiusc+Alt+Q", "chiede «QTC?» in CW o RTTY (WAE)"),
         ("", "RADIO, BANDA E MODO"),
@@ -1633,10 +1738,11 @@ public sealed class MacroPopup : Window
 
     public MacroPopup(Settings s, string group, int key)
     {
-        Title = $"Macro {group} F{key}"; SizeToContent = SizeToContent.WidthAndHeight; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        var name = QtcMsg.Name(key);
+        Title = $"Macro {group} {name}"; SizeToContent = SizeToContent.WidthAndHeight; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var sp = new StackPanel { Margin = new Thickness(14), Spacing = 8, MinWidth = 520 };
-        sp.Children.Add(Ui.Text($"F{key} · {group}", 14, true));
+        sp.Children.Add(Ui.Text($"{name} · {group}", 14, true));
         Action save;
         if (group == "SSB")
         {

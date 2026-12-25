@@ -55,7 +55,6 @@ public sealed partial class AppServices : IDisposable
     // RTTY in ricezione
     RttyEngine? _rtty;
     DispatcherTimer? _rttyTimer;
-    readonly StringBuilder _rxLine = new();
     readonly StringBuilder _rxPending = new();
     string _rttyError = "";
 
@@ -1408,6 +1407,11 @@ public sealed partial class AppServices : IDisposable
 
     public void PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
 
+    static string LetterFile(char c) => Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
+    /// <summary>Ci sono i file registrati di tutte le lettere e le cifre del testo (intestazioni e righe QTC in fonia).</summary>
+    public bool CanSpell(string text) => text.Where(c => c != ' ').Distinct().All(c => File.Exists(LetterFile(c)));
+    public void SpeakText(string text) => PlayVoice(new[] { 0 }, text);
+
     readonly System.Collections.Concurrent.ConcurrentQueue<(int[] keys, string call)> _voiceQ = new();
     int _voiceBusy;
 
@@ -1460,6 +1464,13 @@ public sealed partial class AppServices : IDisposable
         var parts = new List<(float[] s, int rate)>();
         foreach (var k in keys)
         {
+            if (k == 0)
+            {   // testo detto lettera per lettera; allo spazio una pausa
+                foreach (var c in call)
+                    if (c == ' ') { if (parts.Count > 0) parts.Add((new float[parts[^1].rate / 4], parts[^1].rate)); }
+                    else if (File.Exists(LetterFile(c))) parts.Add(Wav.Read(LetterFile(c)));
+                continue;
+            }
             if (!_s.Voice.TryGetValue($"F{k}", out var v)) continue;
             var f0 = Settings.WavFile(v.WavPath);
             if (f0.Length > 0 && File.Exists(f0)) parts.Add(Wav.Read(f0));
@@ -1470,7 +1481,7 @@ public sealed partial class AppServices : IDisposable
                     if (File.Exists(f)) parts.Add(Wav.Read(f));
                 }
         }
-        if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}: nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
+        if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}" + ": nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
         var (all, rate) = Wav.Concat(parts);
         return (VoiceChain.Process(all, rate, _s.VoiceVolume, _s.VoiceFilter, _s.VoiceCompDb), rate);
     }
@@ -1810,13 +1821,7 @@ public sealed partial class AppServices : IDisposable
         var s = _rxPending.ToString(); _rxPending.Clear();
         _w.Digital.Append(s);
         try { OnRttyDecodedText(s); } catch (Exception ex) { Diagnostics.Write("Nominativi dal RTTY", ex); }
-        foreach (var ch in s)
-        {
-            if (ch == '\n' || ch == '\r') { if (_rxLine.Length > 0) _w.Qtc.FeedReceived(_rxLine.ToString()); _rxLine.Clear(); }
-            else { _rxLine.Append(ch); if (_rxLine.Length > 200) _rxLine.Remove(0, 100); }
-        }
-        // le righe QTC arrivano spesso senza a capo: si prova anche sulla riga in corso
-        if (_w.Qtc.Active && _rxLine.Length > 8) _w.Qtc.FeedReceived(_rxLine.ToString());
+        _w.Qtc.Feed(s);   // sessione QTC in ricezione: la rete cerca le righe
     }
 
     // ================================================================== rete
@@ -2027,7 +2032,7 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ================================================================== eventi dal log
-    bool ClubLogActive => _clublog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.ClubLogAllContests);
+    bool ClubLogActive => _clublog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _w.Session.Def.IsStationLog || _s.ClubLogAllContests);
 
     /// <summary>Invia a Club Log i QSO in coda, uno per volta (realtime.php); se la rete manca riprova ogni minuto.</summary>
     async Task ClubLogLoop(ClubLogClient cl, CancellationToken ct)
@@ -2155,7 +2160,7 @@ public sealed partial class AppServices : IDisposable
         if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, _s.Station, ContestNameForUdp()));
     }
 
-    string ContestNameForUdp() => _w.Session == null ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
+    string ContestNameForUdp() => _w.Session == null || _w.Session.Def.IsStationLog ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
     public void SendChat(string text) => _link?.SendChat(text);
 
     /// <summary>Più postazioni collegate: il progressivo si prenota dal master.</summary>
@@ -2293,7 +2298,7 @@ public sealed partial class AppServices : IDisposable
     public event Action? TxFinished;
     void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); Ui(() => TxFinished?.Invoke()); }
 
-    bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _s.QrzAllContests);
+    bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _w.Session.Def.IsStationLog || _s.QrzAllContests);
 
     async Task QrzLoop(QrzLogbookClient ql, CancellationToken ct)
     {
@@ -2303,7 +2308,7 @@ public sealed partial class AppServices : IDisposable
             {
                 if (!_qrzQueue.TryPeek(out var q)) { await Task.Delay(2000, ct); continue; }
                 var r = await ql.InsertAsync(_s.Station, q, false, ct);
-                if (r.IsSuccess) { _qrzQueue.TryDequeue(out _); await Task.Delay(500, ct); continue; }
+                if (r.IsSuccess) { _qrzQueue.TryDequeue(out _); Ui(() => { if (_w.Session is { } ss && ss.Log.Contains(q)) ss.MarkSent("qrz", new[] { q }); }); await Task.Delay(500, ct); continue; }
                 if (r.Status == QrzLogbookStatus.Auth)
                 {
                     Dispatcher.UIThread.Post(() => _w.Toast("QRZ Logbook: chiave API rifiutata, invii fermati (" + r.Reason + ")"));
@@ -2413,7 +2418,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             if (_router != null && _w.Session != null)
-                _router.Logged(q, _s.Station, ContestNameForUdp(), new YaContest.Core.Export.AdifOptions { ContestId = ContestNameForUdp(), ProgramVersion = Version });
+                _router.Logged(q, _s.Station, ContestNameForUdp(), new YaContest.Core.Export.AdifOptions { ContestId = ContestNameForUdp(), ProgramVersion = Version, StationLog = _w.Session.Def.IsStationLog });
         }
         catch (Exception ex) { Diagnostics.Write("Vie d'invio QSO", ex); }
         UpdateScoreXml();
@@ -2457,7 +2462,7 @@ public sealed partial class AppServices : IDisposable
     {
         var s = _w.Session;
         // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest
-        if (s == null || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
+        if (s == null || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
         try
         {
             var cat = Category();
@@ -2579,10 +2584,11 @@ public sealed partial class AppServices : IDisposable
         if (s == null) return;
         try
         {
-            var call = (_s.Station.Call.Length > 0 ? _s.Station.Call : "LOG").Replace('/', '_');
             var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
+            var name = LogNames.Export(_s.Station.Call, _s.Station.Locator, s.Def.Id, log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
             switch (kind)
             {
+                case "cabrillo" when s.Def.IsStationLog: _w.Toast("Il log di stazione non è un contest: esportalo in ADIF"); break;
                 case "cabrillo":
                 {
                     var o = new CabrilloOptions
@@ -2610,17 +2616,18 @@ public sealed partial class AppServices : IDisposable
                     if (s.Def.Cabrillo == "RSGB-IOTA")
                         o.ExtraHeaders.Add(new("CATEGORY-DXPEDITION", _s.Category.ToUpperInvariant().Contains("NON-DXPEDITION") || !_s.Category.ToUpperInvariant().Contains("DXPEDITION") ? "NON-DXPEDITION" : "DXPEDITION"));
                     var text = CabrilloWriter.Write(_s.Station, o, log, s.Qtcs);
-                    await SaveText($"{call}.log", "Cabrillo", "*.log;*.cbr", text);
+                    if (await SaveText($"{name}.log", "Cabrillo", "*.log;*.cbr", text) && s.Log.Any(q => q.Counts && !s.IsSent("lotw", q)))
+                        _w.Toast("Cabrillo salvato. I QSO per LoTW e QRZ: File › Invia i QSO a LoTW e QRZ");
                     break;
                 }
                 case "adif":
-                    await SaveText($"{call}_{s.Def.Id}.adi", "ADIF", "*.adi", AdifWriter.Write(_s.Station, new AdifOptions { ContestId = s.Def.Cabrillo, ProgramVersion = Version }, log));
+                    await SaveText($"{name}.adi", "ADIF", "*.adi", AdifWriter.Write(_s.Station, s.AdifOptions(Version), log));
                     break;
                 case "csv":
-                    await SaveText($"{call}_{s.Def.Id}.csv", "CSV", "*.csv", CsvWriter.Write(log));
+                    await SaveText($"{name}.csv", "CSV", "*.csv", CsvWriter.Write(log));
                     break;
                 case "qsl":
-                    await SaveText($"{call}_{s.Def.Id}_QSL.csv", "Etichette QSL (CSV)", "*.csv", QslLabelWriter.WriteCsv(log, new QslLabelOptions()));
+                    await SaveText($"{name}_QSL.csv", "Etichette QSL (CSV)", "*.csv", QslLabelWriter.WriteCsv(log, new QslLabelOptions()));
                     break;
                 case "edi":
                 {
@@ -2630,12 +2637,12 @@ public sealed partial class AppServices : IDisposable
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
                     foreach (var (band, text) in files)
-                        await File.WriteAllTextAsync(Path.Combine(dir, EdiWriter.FileName(call, band)), text, Encoding.Latin1);
+                        await File.WriteAllTextAsync(Path.Combine(dir, EdiWriter.FileName(LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log[0].TimeUtc), band)), text, Encoding.Latin1);
                     _w.Toast($"Scritti {files.Count} file EDI in {dir}");
                     break;
                 }
                 case "summary":
-                    await SaveText($"{call}_{s.Def.Id}_riepilogo.txt", "Testo", "*.txt", Summary(s));
+                    await SaveText($"{name}_riepilogo.txt", "Testo", "*.txt", Summary(s));
                     break;
             }
         }
@@ -2652,7 +2659,7 @@ public sealed partial class AppServices : IDisposable
         return wve ? _s.Station.Section : "DX";
     }
 
-    static string Version => typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "0.1";
+    internal static string Version => typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "0.1";
 
     string Summary(ContestSession s)
     {
@@ -2748,7 +2755,7 @@ public sealed partial class AppServices : IDisposable
         else if (n is System.Text.Json.Nodes.JsonArray a) foreach (var x in a) Redact(x);
     }
 
-    async Task SaveText(string suggested, string typeName, string patterns, string text)
+    async Task<bool> SaveText(string suggested, string typeName, string patterns, string text)
     {
         var f = await _w.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
@@ -2756,9 +2763,10 @@ public sealed partial class AppServices : IDisposable
             FileTypeChoices = new[] { new FilePickerFileType(typeName) { Patterns = patterns.Split(';') } },
         });
         var path = f?.TryGetLocalPath();
-        if (path == null) return;
+        if (path == null) return false;
         await File.WriteAllTextAsync(path, text, new UTF8Encoding(false));
         _w.Toast("Salvato " + path);
+        return true;
     }
 
     // ================================================================== importazioni
@@ -2785,7 +2793,7 @@ public sealed partial class AppServices : IDisposable
             var text = await File.ReadAllTextAsync(path);
             List<Qso> qsos; List<Qtc> qtcs = new();
             if (path.EndsWith(".adi", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".adif", StringComparison.OrdinalIgnoreCase) || text.Contains("<EOR>", StringComparison.OrdinalIgnoreCase))
-                qsos = AdifReader.Parse(text);
+                qsos = AdifReader.Parse(text, s.Def.IsStationLog);
             else
             {
                 var cab = CabrilloReader.Parse(text);

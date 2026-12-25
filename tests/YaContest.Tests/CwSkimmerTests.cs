@@ -95,6 +95,20 @@ public class CwSkimmerTests
         Assert.True(sw.Elapsed.TotalSeconds < 20, $"troppo lento: {sw.Elapsed.TotalSeconds:0.0} s");
     }
 
+    /// <summary>Un collegamento di cui si sente un corrispondente solo, senza CQ: escono lo stesso i nominativi.</summary>
+    [Fact]
+    public void Hears_calls_inside_a_qso()
+    {
+        const double rate = 96000;
+        var (i, q) = SynthIq(rate, 22, new[] { (9000.0, "R TU IK1ABC 599012 JN61GV   TU 73 DE IZ0JNY", 26.0, 0.01, 0.2), (-20000.0, "CQ TEST OE3XYZ OE3XYZ", 24.0, 0.01, 0.4) });
+        using var sk = new CwSkimmer(rate, 8, 10, threaded: false);
+        var spots = Run(sk, i, q);
+        foreach (var s in spots) _out.WriteLine($"{s.Call} {s.Locator} CQ={s.Calling} letto una volta={s.Weak}");
+        Assert.Contains(spots, s => s.Call == "IK1ABC" && s.Weak && !s.Calling && s.Locator == "");
+        Assert.Contains(spots, s => s.Call == "IZ0JNY" && !s.Weak && !s.Calling);
+        Assert.Contains(spots, s => s.Call == "OE3XYZ" && s.Calling);
+    }
+
     [Fact]
     public void Noise_alone_gives_no_spots()
     {
@@ -140,10 +154,12 @@ public class CwSkimmerTests
     {
         var c = new SkimmerCalls();
         Assert.Empty(c.AddWord("TU"));
-        Assert.Empty(c.AddWord("IK2XYZ"));     // una volta sola, senza CQ/DE prima: non basta
+        var r = c.AddWord("IK2XYZ");           // una volta sola, senza CQ/DE prima: solo se chi lo riceve lo conosce
+        Assert.True(Assert.Single(r).Weak);
         Assert.Empty(c.AddWord("5NN"));
-        var r = c.AddWord("IK2XYZ");
-        Assert.Single(r);
+        r = c.AddWord("IK2XYZ");
+        Assert.False(Assert.Single(r).Weak);
+        Assert.False(r[0].Calling);
         Assert.Equal("IK2XYZ", r[0].Call);
         Assert.Equal("", r[0].Locator);
         r = c.AddWord("JN54AB");               // il locatore arriva dopo: si segnala di nuovo con il locatore
@@ -163,5 +179,35 @@ public class CwSkimmerTests
         Assert.True(r[0].Repeated);
         Assert.Equal("JN70MF", r[0].Locator);
         Assert.Empty(new SkimmerCalls().AddWord("I*ABC"));
+    }
+
+    static List<SkimmedCall> Words(string text)
+    {
+        var c = new SkimmerCalls();
+        return text.Split(' ').SelectMany(w => c.AddWord(w)).ToList();
+    }
+
+    [Theory]
+    [InlineData("CQ TEST IZ0JNY IZ0JNY TEST", "IZ0JNY", true)]
+    [InlineData("CQ CQ DE IZ0JNY IZ0JNY K", "IZ0JNY", true)]
+    [InlineData("IZ0JNY TEST", "IZ0JNY", true)]
+    [InlineData("QRZ DE IZ0JNY", "IZ0JNY", true)]
+    [InlineData("IK1ABC DE IZ0JNY 599 012 JN61", "IZ0JNY", false)]
+    [InlineData("IK1ABC 599012 JN61GV", "IK1ABC", false)]           // si sente solo uno dei due
+    [InlineData("R TU 599045 JN45FX DE IK1ABC", "IK1ABC", false)]
+    public void Tells_who_calls_from_who_is_in_a_qso(string text, string call, bool calling) =>
+        Assert.Equal(calling, Words(text).Last(x => x.Call == call).Calling);
+
+    [Fact]
+    public void Single_unsigned_call_is_reported_as_weak_and_then_confirmed()
+    {
+        var one = Assert.Single(Words("IK1ABC 599012 JN61GV"));       // il locatore è di chi trasmette, non di IK1ABC
+        Assert.True(one.Weak); Assert.False(one.Repeated); Assert.Equal("", one.Locator);
+        var two = Words("IK1ABC DE IZ0JNY 599012");
+        Assert.True(two.Single(x => x.Call == "IK1ABC").Weak); Assert.False(two.Single(x => x.Call == "IZ0JNY").Weak);
+        Assert.Empty(Words("K1A 599 001"));                            // troppo corto per una lettura sola
+        // prima dentro un collegamento, poi si mette a chiamare
+        var later = Words("TU IK1ABC 73 CQ IK1ABC");
+        Assert.Equal(new[] { false, true }, later.Select(x => x.Calling));
     }
 }

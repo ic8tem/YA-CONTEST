@@ -129,7 +129,7 @@ public sealed partial class AppServices
             {
                 var s = VhfLinkMsg.Parse<VhfLinkSkimSpot>(e);
                 if (s == null || !_sdrLentToVhf || s.FreqKHz <= 0 || s.Call.Length < 3) return true;   // solo dallo skimmer che ha l'SDR
-                AddSkimmerSpotRf(s.Call.Trim().ToUpperInvariant(), s.Loc.Trim().ToUpperInvariant(), s.Beacon, s.Repeated, s.Wpm, s.SnrDb, Math.Round(s.FreqKHz, 2));
+                AddSkimmerSpotRf(s.Call.Trim().ToUpperInvariant(), s.Loc.Trim().ToUpperInvariant(), s.Beacon, s.Repeated, s.Wpm, s.SnrDb, Math.Round(s.FreqKHz, 2), s.Calling, s.Weak);
                 return true;
             }
             case "opensettings":

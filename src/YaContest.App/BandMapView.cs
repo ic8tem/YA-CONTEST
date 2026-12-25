@@ -145,11 +145,11 @@ public sealed class BandMapView : Control
             double x = RulerW + 8;
             if (s.IsSkimmer)
             {
-                // spot dello skimmer CW dell'SDR: rombo davanti al nominativo
+                // spot dello skimmer CW dell'SDR: rombo davanti al nominativo, vuoto se è dentro un collegamento e non chiama CQ
                 double d = 3.5 * k, cy = ly + LineH / 2;
                 var g = new StreamGeometry();
                 using (var gc = g.Open()) { gc.BeginFigure(new Point(x + d, cy - d), true); gc.LineTo(new Point(x + 2 * d, cy)); gc.LineTo(new Point(x + d, cy + d)); gc.LineTo(new Point(x, cy)); gc.EndFigure(true); }
-                ctx.DrawGeometry(s.IsBeacon ? Beacon : Skimmer, null, g);
+                if (s.HeardInQso) ctx.DrawGeometry(null, new Pen(Skimmer, 1.3 * k), g); else ctx.DrawGeometry(s.IsBeacon ? Beacon : Skimmer, null, g);
                 x += 2 * d + 4;
             }
             // moltiplicatori in evidenza: fondo pieno del loro colore, nominativo in chiaro o scuro secondo il fondo
@@ -165,7 +165,7 @@ public sealed class BandMapView : Control
             if (st.StartsWith("molt") && extra.StartsWith("+")) st = "";   // il peso («+4 molt.») dice già che è un moltiplicatore
             if (bust != null) st = "forse " + bust;
             if (extra.Length > 0) st = st.Length > 0 ? st + " · " + extra : extra;
-            if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";
+            if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + (s.HeardInQso ? "in QSO · " : s.Comment.Contains(" dB CQ", StringComparison.Ordinal) ? "CQ · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";
             if (st.Length > 0)
             {
                 var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, mult ? color : muted);

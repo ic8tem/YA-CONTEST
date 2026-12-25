@@ -11,7 +11,7 @@ VHF_ORDER = ["6", "4", "2", "1.25m", "70cm", "33cm", "23cm", "13cm", "9cm", "6cm
 VHF_LABEL = {"6": "50", "4": "70", "2": "144", "1.25m": "222", "70cm": "432", "33cm": "902", "23cm": "1,3G", "13cm": "2,3G",
              "9cm": "3,4G", "6cm": "5,7G", "3cm": "10G", "1.2cm": "24G", "6mm": "47G", "4mm": "76G", "2.5mm": "122G",
              "2mm": "134G", "1.2mm": "241G"}
-GENERIC = {"DX", "DXPEDITION"}
+GENERIC = {"DX", "DXPEDITION", "STATION"}
 
 
 def cell(s):

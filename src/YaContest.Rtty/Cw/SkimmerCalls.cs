@@ -7,14 +7,17 @@ using YaContest.Core.Geo;
 namespace YaContest.Rtty.Cw;
 
 /// <summary>Nominativo trovato da uno skimmer: con il locatore se è stato trasmesso subito dopo, beacon se finisce in /B;
-/// Repeated = ricevuto almeno due volte uguale (più affidabile della sola parola dopo CQ/DE).</summary>
-public sealed record SkimmedCall(string Call, string Locator, bool Beacon, bool Repeated = true);
+/// Repeated = ricevuto almeno due volte uguale (più affidabile della sola parola dopo CQ/DE). Calling = sta chiamando CQ;
+/// se no è uno dei due di un collegamento. Weak = letto una volta sola, senza CQ né DE: vale solo se lo si riconosce.</summary>
+public sealed record SkimmedCall(string Call, string Locator, bool Beacon, bool Repeated = true, bool Calling = false, bool Weak = false);
 
 /// <summary>
 /// Parole di un canale dello skimmer → nominativi. Per limitare le decodifiche sbagliate un nominativo vale solo se
 /// è stato ricevuto due volte (tra le ultime parole del canale) oppure subito dopo CQ, TEST, DE o QRZ. Il locatore
 /// (4 o 6 caratteri) è quello trasmesso entro due parole dopo il nominativo. Un nominativo che finisce in /B (o /BCN)
 /// è un beacon. Ogni nominativo si segnala una volta, e di nuovo se arriva il locatore che prima mancava.
+/// Chi è dentro un collegamento spesso si sente una volta sola («IK1ABC 599012 JN61», l'altro è in un'altra direzione):
+/// si segnala anche quello, ma come <see cref="SkimmedCall.Weak"/>: chi lo riceve lo tiene solo se è un nominativo conosciuto.
 /// </summary>
 public sealed class SkimmerCalls
 {
@@ -22,7 +25,8 @@ public sealed class SkimmerCalls
     static readonly HashSet<string> Context = new(StringComparer.Ordinal) { "CQ", "TEST", "DE", "QRZ", "CQTEST", "VVV" };
     static readonly Regex LocRx = new(@"^[A-R]{2}[0-9]{2}([A-X]{2})?$", RegexOptions.CultureInvariant);
     readonly List<string> _words = new();
-    readonly Dictionary<string, (bool Loc, bool Rep)> _reported = new(StringComparer.Ordinal);   // già segnalato: con locatore, ripetuto
+    static readonly HashSet<string> CallingWords = new(StringComparer.Ordinal) { "CQ", "TEST", "QRZ", "CQTEST" };
+    readonly Dictionary<string, (bool Loc, bool Rep, bool Cq, int Conf)> _reported = new(StringComparer.Ordinal);   // già segnalato: con locatore, ripetuto, in chiamata, conferma
 
     public static bool IsLocator(string w) => LocRx.IsMatch(w);
 
@@ -58,13 +62,14 @@ public sealed class SkimmerCalls
             var c = _words[i];
             if (!IsCall(c)) continue;
             var conf = Confirmed(c);
-            if (conf == 0) continue;
+            if (conf == 0 && c.Length < 4) continue;   // tre caratteri letti una volta sola: quasi sempre un errore
+            bool cq = Calls(c);
             var loc = LocatorAfter(c);
             bool rep = conf == 2;
-            // di nuovo quando arriva il locatore o quando la sola parola dopo CQ/DE diventa una ripetizione
-            if (_reported.TryGetValue(c, out var had) && (had.Loc || loc.Length == 0) && (had.Rep || !rep)) continue;
-            _reported[c] = (had.Loc || loc.Length > 0, had.Rep || rep);
-            res.Add(new SkimmedCall(c, loc, IsBeacon(c), conf == 2));
+            // di nuovo quando arriva il locatore, quando si conferma meglio o quando si mette a chiamare CQ
+            if (_reported.TryGetValue(c, out var had) && (had.Loc || loc.Length == 0) && had.Conf >= conf && (had.Cq || !cq)) continue;
+            _reported[c] = (had.Loc || loc.Length > 0, had.Rep || rep, had.Cq || cq, Math.Max(had.Conf, conf));
+            res.Add(new SkimmedCall(c, loc, IsBeacon(c), rep, cq, conf == 0));
         }
         return res;
     }
@@ -83,6 +88,22 @@ public sealed class SkimmerCalls
         return ctx ? 1 : 0;
     }
 
+    /// <summary>Chiama CQ: prima del nominativo c'è CQ, TEST o QRZ, saltando DE e il nominativo ripetuto; oppure TEST subito dopo («IZ0JNY TEST»).</summary>
+    bool Calls(string c)
+    {
+        for (int i = 0; i < _words.Count; i++)
+        {
+            if (_words[i] != c) continue;
+            int j = i - 1;
+            while (j >= 0 && (_words[j] == c || _words[j] is "DE" or "DX" or "EU" or "CONTEST")) j--;
+            if (j >= 0 && CallingWords.Contains(_words[j])) return true;
+            if (i + 1 < _words.Count && _words[i + 1] is "TEST" or "CQ") return true;
+        }
+        return false;
+    }
+
+    static bool IsReport(string w) => w.Length >= 3 && w[0] is '5' or '4' or '3' && w.All(ch => char.IsDigit(ch) || ch is 'N' or 'T' or 'A' or 'O');
+
     string LocatorAfter(string c)
     {
         string best = "";
@@ -90,7 +111,11 @@ public sealed class SkimmerCalls
         {
             if (_words[i] != c) continue;
             for (int j = i + 1; j <= i + 2 && j < _words.Count; j++)
+            {
+                // «IK1ABC 599012 JN61GV»: rapporto e locatore sono di chi trasmette, non di chi è chiamato
+                if (IsReport(_words[j]) && !(i > 0 && _words[i - 1] == "DE")) break;
                 if (IsLocator(_words[j]) && _words[j].Length >= best.Length) { best = _words[j]; break; }
+            }
         }
         return best;
     }

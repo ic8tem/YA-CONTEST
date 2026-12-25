@@ -246,8 +246,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool RateTargetIsScore { get; set; }
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
-    /// <summary>Scelta del contest a tabella (una riga per contest, colonne ordinabili) invece che a elenco.</summary>
-    public bool ContestPickerTable { get; set; }
+    /// <summary>Elenco dei contest: colonna dell'ordinamento (0 = data) e verso.</summary>
+    public int ContestSortColumn { get; set; }
+    public bool ContestSortDown { get; set; }
     /// <summary>Mappa dei locatori: nomi dei quadrati (JN70…) e coste/confini.</summary>
     public bool MapLocatorLabels { get; set; } = true;
     public bool MapBorders { get; set; } = true;
@@ -300,6 +301,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool QrzLogbookUpload { get; set; }
     public bool QrzAllContests { get; set; }
     public string QrzLogbookKey { get; set; } = "";
+    /// <summary>LoTW: Station Location di TQSL usata per l'invio e percorso di tqsl (vuoto = quello di serie).</summary>
+    public string LotwStation { get; set; } = "";
+    public string LotwTqslPath { get; set; } = "";
     // Multi-operatore: più copie di YA-CONTEST in rete, log condiviso e interlock
     public bool MultiOpEnabled { get; set; }
     public bool MultiOpMaster { get; set; } = true;
@@ -358,15 +362,30 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
 
     public ContestHeader UseContest(string id)
     {
-        if (!ContestHeaders.TryGetValue(id, out var h))
-            ContestHeaders[id] = h = new ContestHeader { Name = Station.Name, Email = Station.Email, Club = Station.Club, Operators = Station.Operators, Category = Category };
-        Station.Name = h.Name; Station.Email = h.Email; Station.Club = h.Club; Station.Operators = h.Operators; Category = h.Category;
-        // nominativo e locatore del contest (se scelti), altrimenti quelli generali
-        var call = h.Call.Length > 0 ? h.Call : GeneralCall; var loc = h.Locator.Length > 0 ? h.Locator : GeneralLocator;
-        if (!string.Equals(Station.Call, call, StringComparison.OrdinalIgnoreCase)) { Station.Country = ""; Station.Continent = ""; }
-        Station.Call = call; Station.Locator = loc;
+        var h = HeaderFor(id);
+        h.ApplyTo(Station, GeneralStation()); Category = h.Category;
         return h;
     }
+
+    /// <summary>Dati del contest senza metterli in uso; la prima volta partono dai valori in uso.</summary>
+    public ContestHeader HeaderFor(string id)
+    {
+        if (!ContestHeaders.TryGetValue(id, out var h))
+            ContestHeaders[id] = h = new ContestHeader { Name = Station.Name, Email = Station.Email, Club = Station.Club, Operators = Station.Operators, Category = Category };
+        return h;
+    }
+
+    /// <summary>Dati generali della stazione (Impostazioni › Stazione): <see cref="Station"/> invece è quella del log aperto.</summary>
+    public StationInfo? General { get; set; }
+    public StationInfo GeneralStation()
+    {
+        General ??= Station.Copy();
+        General.Call = GeneralCall; General.Locator = GeneralLocator;
+        return General;
+    }
+
+    /// <summary>Dati del contest scritti per esteso, da tenere nel log.</summary>
+    public ContestHeader HeaderForLog(string id) => HeaderFor(id).Resolved(GeneralStation());
 
     public void Save()
     {
@@ -398,6 +417,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         // 0.3.1: nominativo e locatore generali separati da quelli di ogni contest
         if (GeneralCall.Length == 0) GeneralCall = Station.Call;
         if (GeneralLocator.Length == 0) GeneralLocator = Station.Locator;
+        GeneralStation();
         QsoRoutes ??= YaContest.Core.Net.QsoRoute.Defaults(N1mmUdp, N1mmUdpTarget);
         if (SettingsVersion < 2)
         {
@@ -415,7 +435,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         void D(string k, string v) { if (!Macros.ContainsKey(k)) Macros[k] = v; }
         // Run (CW / RTTY) — variabili come N1MM: * mio call, ! suo call, # progressivo, {EXCH} scambio
         D("CW.F1", "CQ TEST * * TEST"); D("CW.F2", "{EXCH}"); D("CW.F3", "TU *"); D("CW.F4", "*"); D("CW.F5", "!");
-        D("CW.F6", "QSO B4"); D("CW.F7", "?"); D("CW.F8", "AGN"); D("CW.F9", "NR?"); D("CW.F10", "{SPOT}"); D("CW.F11", "{WIPE}"); D("CW.F12", "QRZ? *");
+        D("CW.F6", "QSO B4"); D("CW.F7", "?"); D("CW.F8", "AGN"); D("CW.F9", "NR?"); D("CW.F10", "{SPOT}"); D("CW.F11", "{WIPE}"); D("CW.F12", "QRZ? *"); D("CW.F13", "R");
+        D("CW.F14", "AGN {N}"); D("CW.F15", "QTC NR AGN"); D("CW.F16", "ALL AGN"); D("CW.F17", "QRV"); D("CW.F18", "QRV QTC?");
+        D("RTTY.F14", "AGN {N} AGN {N}"); D("RTTY.F15", "HEADER AGN HEADER AGN"); D("RTTY.F16", "ALL AGN ALL AGN"); D("RTTY.F17", "QRV QRV"); D("RTTY.F18", "R U QRV BK"); D("RTTY.F19", "QSL?? BK DE * K");
         D("RTTY.F1", "CQ TEST * * TEST"); D("RTTY.F2", "! {EXCH} {EXCH} !"); D("RTTY.F3", "TU * TEST"); D("RTTY.F4", "* *"); D("RTTY.F5", "!");
         D("RTTY.F6", "QSO B4 TU"); D("RTTY.F7", "AGN?"); D("RTTY.F8", "AGN AGN"); D("RTTY.F9", "NR? NR?"); D("RTTY.F10", "QRV QTC?"); D("RTTY.F11", "{WIPE}"); D("RTTY.F12", "QRZ? *");
         string[] labels = { "CQ", "Scambio", "TU", "Mio call", "Suo call", "QSO B4", "?", "AGN", "NR?", "Spot", "Wipe", "QRZ" };
@@ -431,22 +453,4 @@ public sealed class VoiceMessage
     public string WavPath { get; set; } = "";
     /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
     public bool Composed { get; set; }
-}
-
-/// <summary>Intestazione del log (Cabrillo, EDI, punteggio online) e categoria di un contest.</summary>
-public sealed class ContestHeader
-{
-    public string Name { get; set; } = "";
-    public string Email { get; set; } = "";
-    public string Club { get; set; } = "";
-    public string Operators { get; set; } = "";
-    public string Category { get; set; } = "SINGLE-OP ALL HIGH";
-    /// <summary>Contest con log EDI: sezione del regolamento (id della categoria, es. "01", "1E", "S1", "SO"), scritta in PSect.</summary>
-    public string EdiSection { get; set; } = "";
-    /// <summary>Nominativo e locatore usati in questo contest; vuoti = quelli generali di Impostazioni › Stazione.</summary>
-    public string Call { get; set; } = "";
-    public string Locator { get; set; } = "";
-    /// <summary>Bande e modi che usi in questo contest (vuoto = tutti quelli del regolamento).</summary>
-    public List<string> Bands { get; set; } = new();
-    public List<string> Modes { get; set; } = new();
 }

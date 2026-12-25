@@ -210,7 +210,7 @@ public sealed class QtcWindow : Window
     {
         var lines = Filled().Select(l => ((l.t.Text ?? "").Trim(), (l.c.Text ?? "").Trim().ToUpperInvariant(), (l.n.Text ?? "").Trim())).ToList();
         if (lines.Count == 0) { _w.Toast("Nessuna riga da trasmettere"); return; }
-        _w.SendMacro(QtcRules.SendText((_group.Text ?? "").Trim(), lines));
+        _w.SendMacro(QtcRules.SendText((_group.Text ?? "").Trim(), lines, newLines: _w.CurrentMode != Mode.CW));
     }
 
     void Save()

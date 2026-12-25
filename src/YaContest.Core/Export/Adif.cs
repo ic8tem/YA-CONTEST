@@ -11,6 +11,8 @@ public sealed class AdifOptions
     public string ContestId { get; set; } = "";
     public string ProgramId { get; set; } = "YA-CONTEST";
     public string ProgramVersion { get; set; } = "0.1";
+    /// <summary>Log di stazione: i campi ricevuti sono RST, nome, QTH e locatore (NAME, QTH, GRIDSQUARE), non uno scambio di contest.</summary>
+    public bool StationLog { get; set; }
 }
 
 /// <summary>Scrittura ADIF 3 (.adi).</summary>
@@ -72,6 +74,13 @@ public static class AdifWriter
             var (mode, sub) = AdifMode(q.Mode, q.FreqKHz);
             F(sb, "MODE", mode); F(sb, "SUBMODE", sub);
             F(sb, "RST_SENT", q.SentRst); F(sb, "RST_RCVD", q.RcvdRst);
+            if (o.StationLog)
+            {
+                F(sb, "NAME", q.Exch(1)); F(sb, "QTH", q.Exch(2));
+                if (Geo.Locator.IsValid(q.Exch(3))) F(sb, "GRIDSQUARE", q.Exch(3).ToUpperInvariant());
+            }
+            else
+            {
             if (q.SentNr > 0) F(sb, "STX", q.SentNr.ToString(CultureInfo.InvariantCulture));
             var sentStr = q.SentExch.Trim();
             F(sb, "STX_STRING", sentStr);
@@ -85,8 +94,9 @@ public static class AdifWriter
             F(sb, "APP_YACONTEST_RCVD", string.Join("|", q.RcvdExch));
             var grid = rc.FirstOrDefault(x => x.Length >= 4 && Geo.Locator.IsValid(x));
             F(sb, "GRIDSQUARE", grid?.ToUpperInvariant());
-            if (q.DistanceKm > 0) F(sb, "DISTANCE", q.DistanceKm.ToString(CultureInfo.InvariantCulture));
             F(sb, "CONTEST_ID", o.ContestId);
+            }
+            if (q.DistanceKm > 0) F(sb, "DISTANCE", q.DistanceKm.ToString(CultureInfo.InvariantCulture));
             F(sb, "OPERATOR", q.Operator.Length > 0 ? q.Operator.ToUpperInvariant() : null);
             F(sb, "STATION_CALLSIGN", (q.Station.Length > 0 ? q.Station : me.Call).ToUpperInvariant());
             F(sb, "MY_GRIDSQUARE", me.Locator.ToUpperInvariant());
@@ -132,7 +142,8 @@ public static class AdifReader
         return res;
     }
 
-    public static List<Qso> Parse(string text)
+    /// <param name="stationLog">Verso il log di stazione: RST, nome, QTH e locatore; contest e scambio finiscono nella nota.</param>
+    public static List<Qso> Parse(string text, bool stationLog = false)
     {
         var res = new List<Qso>();
         foreach (var r in ParseRecords(text))
@@ -151,6 +162,12 @@ public static class AdifReader
             }
             if (G("RST_RCVD").Length > 0) rcvd.Insert(0, G("RST_RCVD"));
             if (r.ContainsKey("APP_YACONTEST_RCVD")) { rcvd.Clear(); rcvd.AddRange(r["APP_YACONTEST_RCVD"].Split('|')); while (rcvd.Count > 0 && rcvd[^1].Length == 0) rcvd.RemoveAt(rcvd.Count - 1); }   // file scritto da YA-CONTEST
+            var note = G("COMMENT");
+            if (stationLog)
+            {
+                rcvd = new List<string> { G("RST_RCVD"), G("NAME").ToUpperInvariant(), G("QTH").ToUpperInvariant(), G("GRIDSQUARE").ToUpperInvariant() };
+                if (G("CONTEST_ID").Length > 0) note = ContestNote(G("CONTEST_ID"), G("STX_STRING"), G("SRX_STRING").Length > 0 ? G("SRX_STRING") : G("SRX"), note);
+            }
             var q = new Qso
             {
                 TimeUtc = DateTime.SpecifyKind(ts, DateTimeKind.Utc),
@@ -160,11 +177,11 @@ public static class AdifReader
                 Call = G("CALL").ToUpperInvariant(),
                 SentRst = G("RST_SENT"),
                 RcvdRst = G("RST_RCVD"),
-                SentExch = G("STX_STRING"),
-                SentNr = int.TryParse(G("STX"), out var stx) ? stx : 0,
+                SentExch = stationLog ? G("RST_SENT") : G("STX_STRING"),
+                SentNr = !stationLog && int.TryParse(G("STX"), out var stx) ? stx : 0,
                 RcvdExch = rcvd.ToArray(),
                 Operator = G("OPERATOR"),
-                Comment = G("COMMENT"), XQso = G("APP_YACONTEST_XQSO") == "Y",
+                Comment = note, XQso = G("APP_YACONTEST_XQSO") == "Y",
                 Station = G("STATION_CALLSIGN"),
                 DistanceKm = int.TryParse(G("DISTANCE"), out var d) ? d : 0,
             };
@@ -172,6 +189,10 @@ public static class AdifReader
         }
         return res;
     }
+
+    /// <summary>Nota di un QSO di contest nel log di stazione: «WAE-DX-RTTY · inviato 599 001 · ricevuto 599 123».</summary>
+    public static string ContestNote(string contest, string sent, string rcvd, string note) =>
+        string.Join(" · ", new[] { contest, sent.Trim().Length > 0 ? "inviato " + sent.Trim() : "", rcvd.Trim().Length > 0 ? "ricevuto " + rcvd.Trim() : "", note }.Where(x => x.Length > 0));
 
     public static Mode MapMode(string mode, string sub)
     {

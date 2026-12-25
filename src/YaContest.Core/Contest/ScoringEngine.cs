@@ -522,6 +522,7 @@ public sealed class ScoringEngine
         "bandmode" => $"{q.Call}|{q.Band}|{ModeGroup(q.Mode)}",
         "mode" => $"{q.Call}|{ModeGroup(q.Mode)}",
         "contest" => q.Call,
+        "none" => $"#{q.Id}|{q.TimeUtc.Ticks}",   // log di stazione: ogni QSO è buono
         _ => $"{q.Call}|{q.Band}",
     };
 

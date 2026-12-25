@@ -133,6 +133,10 @@ public sealed class VhfLinkSkimSpot
     [JsonPropertyName("beacon")] public bool Beacon { get; set; }
     /// <summary>Decodificato più di una volta (una sola decodifica di un nominativo sconosciuto si scarta).</summary>
     [JsonPropertyName("repeated")] public bool Repeated { get; set; } = true;
+    /// <summary>Sta chiamando CQ; se no è uno dei due di un collegamento.</summary>
+    [JsonPropertyName("cq")] public bool Calling { get; set; }
+    /// <summary>Letto una volta sola, senza CQ né DE: si tiene solo se è un nominativo conosciuto.</summary>
+    [JsonPropertyName("weak")] public bool Weak { get; set; }
 }
 
 public sealed class VhfLinkOpenSettings

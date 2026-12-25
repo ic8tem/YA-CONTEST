@@ -86,7 +86,10 @@ public sealed class SimWorld
         Cty = CtyDat.Load(Path.Combine(Root, "data", "cty.dat"));
         Lists = ValueLists.LoadFolder(Path.Combine(Root, "data", "lists"));
         foreach (var f in Directory.GetFiles(Path.Combine(Root, "data", "contests"), "*.json").OrderBy(x => x, StringComparer.Ordinal))
-            Defs.Add((Path.GetFileNameWithoutExtension(f), ContestDefinition.FromJson(File.ReadAllText(f))));
+        {
+            var def = ContestDefinition.FromJson(File.ReadAllText(f));
+            if (!def.IsStationLog) Defs.Add((Path.GetFileNameWithoutExtension(f), def));   // non è un contest: niente doppi né Cabrillo (vedi StationLogTests)
+        }
         foreach (var e in Cty.Entities)
         {
             var mp = e.MainPrefix;

@@ -11,6 +11,7 @@
   <ItemGroup>
     <!-- diario della sessione (JSONL) per la simulazione: si compila il solo file, senza referenziare l'app Avalonia -->
     <Compile Include="../../src/YaContest.App/ContestSession.cs" Link="Sim/ContestSession.cs" />
+    <Compile Include="../../src/YaContest.App/ContestHeader.cs" Link="Sim/ContestHeader.cs" />
     <!-- confinamento delle bande dell'amplificatore: provato con un amplificatore finto -->
     <Compile Include="../../src/YaContest.App/AmpBandGuard.cs" Link="App/AmpBandGuard.cs" />
     <!-- aggiornamento del programma: scelta della release, file per sistema, copioni di installazione -->

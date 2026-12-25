@@ -80,7 +80,7 @@ public sealed class VhfPanadapter : UserControl
         _link.RigChanged += r => Dispatcher.UIThread.Post(() => OnRig(r));
         _link.PanSpotsChanged += () => Dispatcher.UIThread.Post(() => _panel?.View.RefreshSpots());
         _engine.Row += (row, c, rate) => _panel?.PostRow(row, c, rate);
-        _engine.SkimmerSpot += (sp, rf) => _link.SkimSpot(new VhfLinkSkimSpot { Call = sp.Call, Loc = sp.Locator, FreqKHz = rf, Wpm = sp.Wpm, SnrDb = sp.SnrDb, Beacon = sp.Beacon, Repeated = sp.Repeated });
+        _engine.SkimmerSpot += (sp, rf) => _link.SkimSpot(new VhfLinkSkimSpot { Call = sp.Call, Loc = sp.Locator, FreqKHz = rf, Wpm = sp.Wpm, SnrDb = sp.SnrDb, Beacon = sp.Beacon, Repeated = sp.Repeated, Calling = sp.Calling, Weak = sp.Weak });
         _engine.StatusChanged += st => Dispatcher.UIThread.Post(() => { if (_state == State.Open) SetStatus(_engine.SourceName + ": " + st); });
         _timer.Tick += (_, _) => OnTick();
         _timer.Start();

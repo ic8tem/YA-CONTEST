@@ -57,6 +57,9 @@ public sealed partial class AppServices
         sk.MinSnrDb = Math.Clamp(_s.SkimmerMinSnrDb, 4, 30);
     }
 
+    /// <summary>Nominativo già nel log, in band map (cluster, chat ON4KST) o nell'archivio dei locatori VHF: lo si riconosce anche senza MASTER.SCP.</summary>
+    bool InLogOrSpots(string call) => DatabaseLocator(call) is { Length: > 0 } || KstSpots.Any(x => x.Call == call) || _w.Session?.Log.Any(q => q.Call == call) == true || _w.SpotsPanel.Spots.Any(x => x.Call == call && !x.IsSkimmer);
+
     void StopSkimmer()
     {
         var sk = _skim; _skim = null;
@@ -67,15 +70,18 @@ public sealed partial class AppServices
     void AddSkimmerSpot(SkimmerSpot sp, double centerHz)
     {
         if (_skim == null || PanScaleWarning != null) return;   // IC-7610 sopra i 50 MHz senza transverter: frequenze false
-        AddSkimmerSpotRf(sp.Call, sp.Locator, sp.Beacon, sp.Repeated, sp.Wpm, sp.SnrDb, Math.Round(SdrIfToRfKHz(centerHz + sp.OffsetHz), 2));
+        AddSkimmerSpotRf(sp.Call, sp.Locator, sp.Beacon, sp.Repeated, sp.Wpm, sp.SnrDb, Math.Round(SdrIfToRfKHz(centerHz + sp.OffsetHz), 2), sp.Calling, sp.Weak);
     }
 
     /// <summary>
     /// Nominativo dello skimmer (di questo programma o del modulo VHF) alla frequenza vera <paramref name="rf"/>: filtri
     /// (banda del contest, nominativi sconosciuti decodificati una volta sola, prefissi inesistenti) e spot «SKM».
+    /// Non serve che chiami CQ: anche chi è dentro un collegamento si può lavorare girando l'antenna. Se è stato letto una
+    /// volta sola (<paramref name="weak"/>) deve però essere un nominativo conosciuto.
     /// </summary>
-    void AddSkimmerSpotRf(string call, string locator, bool beaconCall, bool repeated, double wpm, double snrDb, double rf)
+    void AddSkimmerSpotRf(string call, string locator, bool beaconCall, bool repeated, double wpm, double snrDb, double rf, bool calling = false, bool weak = false)
     {
+        if (call.Equals(_s.Station.Call, StringComparison.OrdinalIgnoreCase)) return;   // la propria eco, o qualcuno che ci chiama: lo si sente già
         var band = Band.FromKHz(rf);
         var session = _w.Session;
         if (band == null || session != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;
@@ -84,24 +90,30 @@ public sealed partial class AppServices
         if (!beacon && ResolveCalls(new[] { call }, YaContest.Core.Data.ConfusionMode.CW) is { } res)
         {
             // decodifica guidata: una correzione sicura prende il posto del testo letto (che resta nel commento)
+            // letto una volta sola: niente correzioni verso nominativi che non sono già nel log o in band map
+            if (weak && res.Changed && !res.Uncertain && res.Source is not ("log" or "spot")) return;
             if (res.Changed && !res.Uncertain) { note = SpotNote(call, false); call = res.Call; repeated |= res.Source is "log" or "spot"; }
             else if (res.Uncertain) note = SpotNote("", true);
             NoteSkimUncertain(call, res.Uncertain, res);
         }
         if (!beacon)
         {
-            // una sola decodifica dopo CQ/DE di un nominativo che i database non conoscono: si aspetta la ripetizione
-            if (!repeated && KnowsCall(call) == false) return;
+            // una sola decodifica di un nominativo che non si conosce: si aspetta la ripetizione. MASTER.SCP è quasi tutto HF:
+            // in VHF contano anche gli archivi dei locatori, il log e la chat
+            if (!repeated && !InLogOrSpots(call) && KnowsCall(call) is var k && (weak ? k != true : k == false)) return;
             // prefisso inesistente (cty.dat caricato): decodifica sbagliata
             if (_w.Cty is { } cty) { try { if (cty.Lookup(call) == null) return; } catch { } }
         }
         var spotter = "SKM" + (locator.Length > 0 ? " " + locator : "");
-        var comment = $"{wpm:0} WPM {snrDb:0} dB" + (beacon ? " beacon" : "") + note;
+        var comment = $"{wpm:0} WPM {snrDb:0} dB" + (beacon ? " beacon" : calling ? " CQ" : " " + SpotItem.InQso) + note;
         var now = DateTime.UtcNow;
         // la stessa stazione su un'altra frequenza della banda (portante scivolata, immagine dell'SDR): vale l'ultima
         var old = _w.SpotsPanel.Spots.Where(x => x.Source is SpotItem.Skimmer or SpotItem.Beacon && x.Call == call && Band.FromKHz(x.FreqKHz)?.Name == band.Name).ToList();
+        // chi chiamava CQ e ora risponde a qualcuno resta «CQ» per qualche minuto: è ancora lui il padrone della frequenza
+        if (!beacon && !calling && old.Any(x => Math.Abs(x.FreqKHz - rf) < 0.3 && (now - x.Time).TotalMinutes < 5 && x.Comment.Contains(" dB CQ", StringComparison.Ordinal)))
+        { calling = true; comment = comment.Replace(" " + SpotItem.InQso, " CQ"); }
         // già in band map da meno di un minuto, alla stessa frequenza e con lo stesso locatore: niente da ridisegnare
-        if (old.Any(x => Math.Abs(x.FreqKHz - rf) < 0.3 && (now - x.Time).TotalSeconds < 60 && (locator.Length == 0 || x.Spotter == spotter))) return;
+        if (old.Any(x => Math.Abs(x.FreqKHz - rf) < 0.3 && (now - x.Time).TotalSeconds < 60 && (locator.Length == 0 || x.Spotter == spotter) && (!calling || !x.HeardInQso))) return;
         _w.SpotsPanel.Remove(x => old.Contains(x));
         _skimDecodes++;
         _w.SpotsPanel.Add(new SpotItem(rf, call, spotter, comment, now, "CW", beacon ? SpotItem.Beacon : SpotItem.Skimmer));

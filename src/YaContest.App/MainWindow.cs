@@ -147,7 +147,7 @@ public sealed partial class MainWindow : Window
             Services = new AppServices(this, _s);
             Services.TxFinished += OnTxFinished;
             Services.Start();
-            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_s.LastContest, _s.LastLogFile)));
+            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
         };
         Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); };   // l'aggiornamento scaricato parte dopo la chiusura
@@ -327,6 +327,7 @@ public sealed partial class MainWindow : Window
         {
             Item("Nuovo contest…", () => _ = PickContest()),
             Item("Apri log…", () => _ = OpenLogFile()),
+            Item("Log di stazione", OpenStationLog),
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
             new Separator(),
             Sub("Esporta",
@@ -341,6 +342,8 @@ public sealed partial class MainWindow : Window
                 Item("Log Cabrillo o ADIF…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
                 Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
+            Item("Invia i QSO a LoTW e QRZ…", ShowSendLog),
+            Item("Copia questo contest nel log di stazione", CopyToStationLog),
             Item("Invia tutto il log a Club Log", () => _ = Services?.UploadLogToClubLogAsync()),
             Item("Invia tutto il log a QLog", () => _ = Services?.SendLogToQLogAsync()),
             new Separator(),
@@ -386,7 +389,7 @@ public sealed partial class MainWindow : Window
         var conf = new MenuItem { Header = "Impostazioni" };
         conf.ItemsSource = new object[]
         {
-            Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => OpenContest(_session?.Def.Id ?? _s.LastContest, _session?.FilePath)))),
+            Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
@@ -436,7 +439,9 @@ public sealed partial class MainWindow : Window
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
         row.Children.Add(Labeled("Nominativo", _call));
         row.Children.Add(_exchPanel);
-        left.Children.Add(row);
+        // pulsanti QTC (solo WAE): accanto ai campi, o sotto se la finestra è stretta
+        var wrap = new WrapPanel(); row.Margin = new Thickness(0, 0, 14, 0); wrap.Children.Add(row); wrap.Children.Add(QtcButtons());
+        left.Children.Add(wrap);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec);
         _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
@@ -488,14 +493,20 @@ public sealed partial class MainWindow : Window
         var lay = width < 1200 ? "compact" : width < 1700 ? "medium" : "large";
         bool vhf = _session != null && IsLocatorContest(_session.Def);
         bool digital = _mode is Mode.RTTY or Mode.PSK or Mode.FT8 or Mode.FT4 or Mode.DIGI || (_mode == Mode.CW && _s.CwDecoder);
-        bool qtc = _session?.Def.Qtc?.Enabled == true;
-        var key = $"{lay}|{vhf}|{digital}|{qtc}|{_s.LogVisibleRows}|{_s.ShowVhfMap}|{(_s.CustomLayout ? string.Join(",", _s.PanelZones.OrderBy(k => k.Key).Select(k => k.Key + k.Value)) : "auto")}";
+        bool qtc = _session?.Def.Qtc?.Enabled == true && _qtc.Active;   // il riquadro QTC si vede solo a sessione aperta (Ctrl+Z)
+        bool qtcContest = _session?.Def.Qtc?.Enabled == true;   // finestra stretta: posto per i due pulsanti dei QTC
+        foreach (var b in new[] { _qtcRx, _qtcTx }) if (b != null) b.Width = lay == "compact" ? 96 : 112;
+        var key = $"{lay}|{vhf}|{digital}|{qtc}|{qtcContest}|{_s.LogVisibleRows}|{_s.ShowVhfMap}|{(_s.CustomLayout ? string.Join(",", _s.PanelZones.OrderBy(k => k.Key).Select(k => k.Key + k.Value)) : "auto")}";
         if (key == _layout) return;
         _layout = key;
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
         _tabs.Items.Clear();
         _main.Children.Clear(); _main.ColumnDefinitions.Clear(); _main.RowDefinitions.Clear(); _bandmapColWidth = null;
-        foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? 112 : lay == "medium" ? 140 : 170;
+        foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? (qtcContest ? 84 : 112) : lay == "medium" ? 140 : 170;
+        // si arriva qui dentro il ridimensionamento della finestra: la griglia dei tasti va rimisurata a giro finito, se no si sovrappongono
+        Dispatcher.UIThread.Post(() => { foreach (var b in _fk) b?.InvalidateMeasure(); _fkeys.InvalidateMeasure(); (_fkeys.Parent as Layoutable)?.InvalidateMeasure(); }, DispatcherPriority.Background);
+        // sessione QTC aperta: la sua scheda resta in primo piano anche quando la finestra cambia misura
+        if (qtc) Dispatcher.UIThread.Post(() => { if (_qtc.Active && _qtc.Parent is TabItem ti && ti.Parent is TabControl tc) tc.SelectedItem = ti; });
         TabItem Tab(string h, Control c) => new() { Header = h, Content = c, FontSize = 12 };
 
         if (_s.CustomLayout) { BuildCustomLayout(digital, qtc); ApplyBandmapVisibility(); return; }
@@ -539,6 +550,7 @@ public sealed partial class MainWindow : Window
             _main.Children.Add(_spots);
             var center = new Grid { RowDefinitions = new RowDefinitions(digital || qtc ? LogRowsDef("*,300") : "*") };
             center.Children.Add(_logBox);
+            if (qtc) center.RowDefinitions[1].MinHeight = 470;   // sessione QTC aperta: le dieci righe si vedono tutte
             if (digital || qtc)
             {
                 // QTC largo quanto serve alle sue caselle: il resto al testo ricevuto e alla colonna RTTY
@@ -771,9 +783,12 @@ public sealed partial class MainWindow : Window
         var def = _defs.FirstOrDefault(d => d.Id == id) ?? _defs.FirstOrDefault();
         if (def == null) return;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
-            file = Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
-        _s.UseContest(def.Id);   // intestazione e categoria di questo contest
+            file = def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
+        if (!def.IsStationLog && ContestSession.ReadHeader(file) is { } head) _s.ContestHeaders[def.Id] = head.Header.Clone();
+        _s.UseContest(def.Id);
         _session = new ContestSession(def, _s.Station, _cty, file);
+        if (!def.IsStationLog && _s.Station.Call.Length > 0) _session.SaveHeader(_s.HeaderForLog(def.Id));
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
@@ -798,15 +813,103 @@ public sealed partial class MainWindow : Window
     {
         var dlg = new ContestPicker(_defs, _s, _cty);
         var id = await dlg.ShowDialog<string?>(this);
-        if (id != null) OpenContest(id, Path.Combine(Settings.LogDir, $"{id}_{DateTime.UtcNow:yyyyMMdd_HHmm}.yalog"));
+        if (id == ContestDefinition.StationLogId) OpenStationLog();
+        else if (id != null) await NewContest(id);
+    }
+
+    /// <summary>Un contest nuovo: prima la maschera coi dati di base, poi il suo file. Con Annulla resta aperto quello di prima.</summary>
+    public async Task NewContest(string id)
+    {
+        if (_defs.FirstOrDefault(d => d.Id == id) is not { } def) return;
+        if (!await new ContestHeaderDialog(_s, def.Id, def.Name, def, start: true, _cty).ShowDialog<bool>(this)) return;
+        try
+        {
+            var h = _s.HeaderForLog(def.Id);
+            var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(def.Id, h.Call, h.Locator, DateTime.UtcNow)));
+            ContestSession.Create(file, def.Id, h);
+            OpenContest(def.Id, file);
+        }
+        catch (Exception ex) { Diagnostics.Write("Nuovo log", ex); Toast("Non riesco a creare il file del log: " + ErrorText.Of(ex)); }
+    }
+
+    static string FreeName(string file)
+    {
+        var f = file;
+        for (int n = 2; File.Exists(f); n++) f = Path.Combine(Path.GetDirectoryName(file)!, $"{Path.GetFileNameWithoutExtension(file)}_{n}{Path.GetExtension(file)}");
+        return f;
+    }
+
+    /// <summary>I dati di base sono cambiati dalle impostazioni: si scrivono nel log aperto, che si riapre (e cambia nome con loro).</summary>
+    void HeaderChanged()
+    {
+        if (_session is not { } s) { OpenContest(_s.LastContest, _s.LastLogFile); return; }
+        var file = s.FilePath;
+        if (!s.Def.IsStationLog)
+        {
+            var old = s.Header; _s.UseContest(s.Def.Id);
+            if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); s.SaveHeader(h); file = RenameLog(s, old, h); }
+        }
+        OpenContest(s.Def.Id, file);
+    }
+
+    /// <summary>Nominativo o locatore cambiati: il file che li porta nel nome li segue. Non in multi-operatore, dove il file è condiviso.</summary>
+    string RenameLog(ContestSession s, ContestHeader? old, ContestHeader now)
+    {
+        var f = s.FilePath;
+        if (old == null || _s.MultiOpEnabled || !File.Exists(f)) return f;
+        string a = LogNames.Stem(s.Def.Id, old.Call, old.Locator) + "_", b = LogNames.Stem(s.Def.Id, now.Call, now.Locator) + "_", n = Path.GetFileName(f);
+        if (a == b || !n.StartsWith(a, StringComparison.OrdinalIgnoreCase)) return f;
+        try
+        {
+            var to = FreeName(Path.Combine(Path.GetDirectoryName(f)!, b + n[a.Length..]));
+            File.Move(f, to);
+            if (File.Exists(f + ".multiop.json")) File.Move(f + ".multiop.json", to + ".multiop.json");
+            return to;
+        }
+        catch (Exception ex) { Diagnostics.Write("Nome del log", ex); return File.Exists(f) ? f : _s.LastLogFile; }
+    }
+
+    /// <summary>Il log di stazione è sempre lo stesso file.</summary>
+    static string StationLogFile => Path.Combine(Settings.LogDir, $"{ContestDefinition.StationLogId}_log.yalog");
+
+    void OpenStationLog() => OpenContest(ContestDefinition.StationLogId, StationLogFile);
+
+    void ShowSendLog()
+    {
+        if (_session == null || _session.Log.Count == 0) { Toast("Il log è vuoto"); return; }
+        if (_s.Station.Call.Length == 0) { Toast("Scrivi prima il tuo nominativo in Stazione"); return; }
+        _ = new SendLogWindow(_session, _s).ShowDialog(this);
+    }
+
+    void CopyToStationLog()
+    {
+        if (_session == null || _defs.FirstOrDefault(d => d.IsStationLog) is not { } def) return;
+        if (_session.Def.IsStationLog) { Toast("Questo è già il log di stazione: apri prima il contest da copiare"); return; }
+        try
+        {
+            int n = new ContestSession(def, _s.Station, _cty, StationLogFile).CopyFromContest(_session), all = _session.Log.Count(q => q.Counts);
+            Toast($"Nel log di stazione: {n} QSO aggiunti" + (all > n ? $", {all - n} c'erano già" : ""));
+        }
+        catch (Exception ex) { Diagnostics.Write("Log di stazione", ex); Toast("Copia non riuscita: " + ErrorText.Of(ex)); }
+    }
+
+    /// <summary>Log di stazione: «Già collegato 3 volte, ultimo 12/11/2026 40 CW».</summary>
+    string StationInfoLine(string call)
+    {
+        var old = _session!.Log.Where(q => q.Call == call).ToList();
+        if (old.Count == 0) return "Mai collegato";
+        var l = old.OrderByDescending(q => q.TimeUtc).First();
+        return $"Già collegato {(old.Count == 1 ? "una volta" : old.Count + " volte")}, ultimo {l.TimeUtc:dd/MM/yyyy} {l.Band} {l.Mode}" + (l.Exch(1).Length > 0 ? $" ({l.Exch(1)})" : "");
     }
 
     async Task OpenLogFile()
     {
-        var files = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "Apri log YA-CONTEST", FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } } });
+        var files = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "Apri log YA-CONTEST", SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(Settings.LogDir), FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } } });
         var f = files.FirstOrDefault()?.TryGetLocalPath();
         if (f == null) return;
-        var id = Path.GetFileName(f).Split('_')[0];
+        var ids = _defs.Select(d => d.Id).ToList();
+        var id = ContestSession.ReadHeader(f) is { } h && ids.Contains(h.Contest) ? h.Contest : LogNames.ContestOf(f, ids);
+        if (id == null) { Toast($"{Path.GetFileName(f)}: non riconosco di quale contest è questo log"); return; }
         OpenContest(id, f);
     }
 
@@ -815,7 +918,7 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         if (Bounds.Width > 0) ApplyLayout(Bounds.Width);   // dopo le impostazioni (es. decodificatore CW acceso/spento)
         var s = _session;
-        _title.Text = $"{s.Def.Name} · {_s.Station.Call}";
+        _title.Text = $"{s.Def.Name} · {_s.Station.Call}" + (s.Def.Distance != null && _s.Station.Locator.Length > 0 ? $" · {_s.Station.Locator}" : "");
         Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}";
         var r = s.Score;
         RefreshRows(s, r);
@@ -830,7 +933,7 @@ public sealed partial class MainWindow : Window
         _multWin?.Fill();
         _rateWin?.Fill();
         _map.Update(s, _s.Station.Locator);
-        _qtc.Refresh();
+        _qtc.Refresh(); RefreshQtcButtons();
         RefreshRadio();
         OnCallChanged();
     }
@@ -1377,6 +1480,7 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);
+        if (_qtc.Active) _qtc.Refresh();
         _qrzCts?.Cancel(); _qrzCts = null; _info3.Text = "";
         if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; SetBandStatus(null); _map.SetCurrent(0, 0); _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
         PrefillZones(call);
@@ -1460,6 +1564,8 @@ public sealed partial class MainWindow : Window
     void ShowEvaluation(Evaluation ev)
     {
         _info2.Text = ev.IsDupe ? "DOPPIO su questa banda" : ev.NewMults.Count > 0 ? "Nuovo moltiplicatore: " + string.Join(", ", ev.NewMults) : $"Nuovo · {ev.Points} punti";
+        if (_session?.Def.IsStationLog == true)
+            _info2.Text = StationInfoLine((_call.Text ?? "").Trim().ToUpperInvariant()) + (ev.NewMults.Count > 0 ? " · paese nuovo su questa banda" : "");
         // come N1MM: verde se il nominativo vale due o più moltiplicatori diversi (es. paese e zona), rosso se ne vale uno
         int mc = ev.IsDupe ? 0 : MultCount(ev);
         var multColor = mc >= 2 ? "YaMult2" : mc == 1 ? "YaMult1" : null;
@@ -1900,7 +2006,9 @@ public sealed partial class MainWindow : Window
         if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando
         if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
         { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
-        if (_s.EnterMode == "ct") { if (ExchangeComplete() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
+        // sessione QTC: Invio sul nominativo passa alla serie, non chiama la stazione
+        if (_qtc.Active && !ExchangeComplete()) { _qtc.FocusStart(); return; }
+        if (_s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (ExchangeComplete() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
         // ESM
         var ev = call.Length >= 3 && _session != null ? _session.Engine.Evaluate(Candidate(), _session.Log) : null;
         if (_run)
@@ -2105,9 +2213,9 @@ public sealed partial class MainWindow : Window
     public void OpenContestHeader(Action? after = null)
     {
         if (_session == null) return;
-        _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def).ShowDialog<bool>(this).ContinueWith(t =>
+        _ = new ContestHeaderDialog(_s, _session.Def.Id, _session.Def.Name, _session.Def, cty: _cty).ShowDialog<bool>(this).ContinueWith(t =>
         {
-            if (t.Result) Dispatcher.UIThread.Post(() => { if (_session != null) OpenContest(_session.Def.Id, _session.FilePath); Services?.OnContestChanged(); after?.Invoke(); });
+            if (t.Result) Dispatcher.UIThread.Post(() => { HeaderChanged(); after?.Invoke(); });
         });
     }
 
@@ -2160,7 +2268,7 @@ public sealed class LogRow
     }
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
     public string Band => Q.Band;
-    public string Mode => T != null ? "QTC" : Q.Mode.ToString();
+    public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();
     public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
     public string Sent => Q.SentExch.Length > 0 ? Q.SentExch

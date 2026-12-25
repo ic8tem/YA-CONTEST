@@ -247,11 +247,13 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 ### Nuovo contest
 
-**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. Ogni riga mostra nome, codice Cabrillo, modi, periodo e versione del regolamento. A destra si sceglie l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e la vista: **elenco** (due righe per contest, di serie) o **tabella** (una riga per contest con le colonne Contest, Cabrillo, Modi, Bande, Quando; un clic sul titolo di una colonna ordina, un altro clic inverte; il testo completo compare passando col mouse). La vista scelta resta. I contest riservati alle stazioni di un altro paese, o in cui dal tuo paese non si fanno punti, si vedono **in grigio** con il motivo accanto al nome (es. «in classifica solo stazioni in Germania», «da fuori W/VE non si fanno punti»); il paese viene dal nominativo in **Stazione**. Restano selezionabili. **Apri** o doppio clic: si apre il contest con un log nuovo, `CODICE_AAAAMMGG_HHMM.yalog` nella cartella dei log.
+**File › Nuovo contest…** apre l'elenco dei contest. Nella casella **Cerca** scrivi parte del nome o del codice Cabrillo. È una tabella, una riga per contest: **Data** (la prossima volta che si corre), **Contest**, **Cabrillo / titolo EDI** (il nome scritto nel file del log), **Modi**, **Bande**, **Ore**. Un clic sul titolo di una colonna ordina, un altro clic inverte; di serie l'ordine è per data, da oggi in avanti, e la scelta resta. Una data scritta normale è quella pubblicata; **≈** vuol dire calcolata dalla regola del contest (es. «secondo weekend completo di marzo»), da confermare; in corsivo i contest di cui si sa solo il mese («giorno da fissare») e, in fondo, quelli di cui si conosce solo un'edizione già passata. Fermando il mouse su una riga compare il testo del regolamento. A destra si scelgono l'ambito (**Tutti**, **HF**, **VHF / UHF / SHF**) e le date (**Tutte le date**, **Solo date accertate**, **Prossimi 30 giorni**). I contest riservati alle stazioni di un altro paese, o in cui dal tuo paese non si fanno punti, si vedono **in grigio** con il motivo accanto al nome (es. «in classifica solo stazioni in Germania», «da fuori W/VE non si fanno punti»); il paese viene dal nominativo in **Stazione**. Restano selezionabili.
 
 All'avvio il programma riapre l'ultimo contest e l'ultimo log. Se si apre un contest senza un log indicato, il file è `CODICE_AAAA.yalog`.
 
-**File › Apri log…** apre un log `.yalog` esistente; il contest si ricava dal nome del file (la parte prima del primo «_»).
+**I dati di base prima di cominciare.** Scelto il contest con **Avanti** (o doppio clic) si apre la maschera coi dati che andranno nel Cabrillo o nell'EDI: nominativo, locatore, zone, potenza, antenna, indirizzo, quelli che questo contest mette nello scambio (provincia, sezione, IOTA, numero di socio), bande e modi, nome, email, club, operatori, categoria o sezione EDI. Trovi già i valori usati l'ultima volta in quel contest, oppure quelli generali; **Rimetti i dati di Impostazioni › Stazione** torna a questi ultimi. Cambiando il nominativo (es. EA8/IC8XYZ) le zone si ricalcolano. Il nome del file che verrà creato si legge sotto il locatore. **Apri il contest** crea il log; con **Annulla** resta aperto quello di prima.
+
+**File › Apri log…** apre un log `.yalog` esistente: contest, nominativo, locatore e categoria tornano quelli con cui è stato fatto, perché sono scritti nel log.
 
 Quando apri un contest:
 
@@ -262,11 +264,11 @@ Quando apri un contest:
 
 ### Il file del log
 
-Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica, cancellazione e QTC è una riga scritta subito su disco. Se il PC si spegne si perde al massimo il QSO in corso; una riga rimasta a metà dopo un crash si salta alla rilettura. **File › Apri cartella dei log** apre la cartella.
+Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica, cancellazione e QTC è una riga scritta subito su disco. Si chiama `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, per esempio `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` (la «/» diventa «-»): due log dello stesso contest, uno da casa e uno in portatile, si distinguono dal nome. Se correggi nominativo o locatore a log aperto, cambia anche il nome del file (non in multi-operatore). Nella prima riga ci sono i dati di base del log. I log fatti con le versioni precedenti tengono il loro nome e prendono i dati la prima volta che li apri. Se il PC si spegne si perde al massimo il QSO in corso; una riga rimasta a metà dopo un crash si salta alla rilettura. **File › Apri cartella dei log** apre la cartella.
 
 ### Dati e categoria di questo contest
 
-**Impostazioni › Dati e categoria di questo contest…** contiene l'intestazione del Cabrillo, dell'EDI e del punteggio online. In cima, **Stazione in questo contest**: nominativo e locatore usati solo in questo contest (di serie quelli generali di **Impostazioni › Stazione**; per esempio un nominativo speciale o un locatore in portatile). Nella striscia della radio, prima della frequenza, compaiono nominativo e locatore del contest aperto. Ogni contest ha i suoi valori; la prima volta parte da quelli in uso.
+**Impostazioni › Dati e categoria di questo contest…** contiene l'intestazione del Cabrillo, dell'EDI e del punteggio online. In cima, **Stazione in questo contest**: nominativo e locatore usati solo in questo contest (di serie quelli generali di **Impostazioni › Stazione**; per esempio un nominativo speciale o un locatore in portatile). Nella striscia della radio, prima della frequenza, compaiono nominativo e locatore del contest aperto. Sono gli stessi dati della maschera che si apre prima di un contest nuovo, e **appartengono al log aperto**: cambiarli non tocca gli altri log. Quelli uguali a quelli generali seguono **Impostazioni › Stazione** se la cambi.
 
 | Casella | Cosa fa |
 |---|---|
@@ -283,6 +285,10 @@ Il log `.yalog` è un file di testo in sola aggiunta: ogni inserimento, modifica
 | Tempo | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (solo se il regolamento le prevede) |
 
 La categoria serve anche al multi-operatore per scegliere le regole di trasmissione (capitolo 12). Con l'overlay **CLASSIC** (CQ WW e CQ WPX) il programma calcola da solo anche il punteggio Classic, accanto a quello normale (capitolo 5, *Ore di attività e pause*); senza la parola CLASSIC nella categoria non lo calcola. Il Cabrillo porta la categoria che hai scelto. Nell'IOTA la parola DXPEDITION già salvata resta.
+
+**Log di stazione.** **File › Log di stazione** apre il log di tutti i giorni, fuori dai contest: un solo file, `STATION_log.yalog`, che non finisce mai. Non ha punteggio, moltiplicatori né doppi. Si inseriscono nominativo, rapporti, nome, QTH e note; sotto i campi si legge «Mai collegato» o quante volte e quando hai già lavorato quella stazione.
+
+**File › Copia questo contest nel log di stazione** aggiunge i QSO del contest aperto, saltando quelli che ci sono già.
 
 ## 5. Inserire i QSO
 
@@ -582,7 +588,7 @@ Sotto il testo ricevuto, solo in RTTY, c'è un riquadro di 2–3 righe (una sola
 
 | Tasto | Cosa fa |
 |---|---|
-| Invio | trasmette il testo scritto (con l'a capo prima e dopo, se la casella delle macro RTTY è accesa) e svuota il riquadro |
+| Invio, o il pulsante rosso **TX** nel riquadro | trasmette il testo scritto (con l'a capo prima e dopo, se la casella delle macro RTTY è accesa) e svuota il riquadro |
 | Maiusc+Invio | va a capo dentro il riquadro, senza trasmettere |
 | Esc | svuota il riquadro |
 | Ctrl+K, Alt+K | in RTTY portano il cursore nel riquadro |
@@ -663,7 +669,11 @@ Le parole convertite col tasto destro compaiono in arancione.
 
 ### QTC nel WAE in RTTY
 
-Con la modalità QTC attiva (Ctrl+Z) e il riquadro su «Ricezione», le righe `hhmm NOMINATIVO numero` del testo ricevuto riempiono da sole la tabella dei QTC (capitolo 9). Con la **finestra QTC** aperta (Alt+Q) in ricezione, invece, un clic su una riga del testo ricevuto la copia intera nella prima riga libera della finestra: vanno bene `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (ora 3–4 cifre, numero 1–4 cifre); un clic su `QTC 3/10` compila la serie. Il formato delle righe si potrà adattare a quello degli altri programmi.
+A sessione QTC aperta (Ctrl+Z) in ricezione, le righe del testo ricevuto riempiono da sole la tabella, sia con gli spazi (`0000 IC8TEM 999`) sia coi trattini (`0000-IC8TEM-999`) o con le barre; l'intestazione `QTC 43/8` compila la serie.
+
+Le righe le cerca una piccola **rete neurale** che gira nel PC, senza Internet: riconosce orario, nominativo e numero anche quando un carattere è rovinato o c'è altro testo attorno. Le righe di cui è sicura diventano verdi, le altre **gialle**: guarda il testo, poi conferma con **OK** o chiedi **AGN**. Se la stessa riga arriva due volte diversa resta gialla finché le due copie non concordano.
+
+> ATTENZIONE: Con molti errori di ricezione anche una riga verde può essere sbagliata: un carattere cambiato in un altro possibile (DL5JS → DL6JS) non si vede dal testo. Nel dubbio chiedi AGN. La rete è addestrata su testo RTTY costruito al computer, non su registrazioni dall'aria.
 
 ## 9. SSB, messaggi vocali e QTC
 
@@ -737,28 +747,63 @@ In pratica: con segnali **forti e medi** l'ascolto è molto più riposante (il s
 
 ### QTC (WAE)
 
-Nei contest WAE il riquadro **QTC (WAE)** serve a mandare e ricevere i QTC. **Ctrl+Z** attiva e disattiva la modalità QTC, anche dal riquadro stesso; se il riquadro sta in una scheda, la scheda va in primo piano.
+Nei contest WAE la **sessione QTC** si apre con **Ctrl+Z**; finché è chiusa il suo riquadro non si vede. Ogni Ctrl+Z passa allo stato successivo: **ricezione**, **trasmissione**, chiusa. Le direzioni che il regolamento non permette si saltano: in CW e SSB un europeo ha solo la ricezione, chi sta fuori Europa solo la trasmissione. Col mouse ci sono i due pulsanti **Ricevi QTC** e **Trasmetti QTC** accanto ai campi, solo nei contest WAE; quello acceso è verde, un altro clic chiude.
 
-| Elemento | Cosa fa |
+La stazione da cui ricevi, o a cui mandi, è quella nel campo **Nominativo** in basso a sinistra.
+
+**La serie.** `QTC 43/8` vuol dire: serie numero 43, con 8 QTC. Il primo numero conta le serie da 1 in avanti e lo dà chi manda; non ha niente a che vedere coi progressivi dei QSO. In trasmissione lo mette il programma, in ricezione lo scrivi tu (o lo legge dal testo RTTY).
+
+**I colori.** Ogni casella è rossa se manca, gialla se non torna o è da controllare, **verde quando il dato è congruente**: orario tra 0000 e 2359, nominativo plausibile, numero da 1 a 4 cifre. Verde vuol dire «scritto in modo possibile», non «copiato giusto»: un 5 preso per 6 resta verde. In ricezione un nominativo che non è né in MASTER.SCP né nel log resta giallo; se è giusto, la riga si salva lo stesso.
+
+**Ricevere**
+
+| Pulsante | Cosa fa |
 |---|---|
-| Stazione | con chi scambi i QTC; all'attivazione si compila col nominativo nel campo |
-| Serie/n | numero della serie e numero di righe (es. 12/7) |
-| Invio / Ricezione | se i QTC li mandi o li ricevi |
-| riga di informazioni | QTC scambiati con quella stazione e quanti ne restano (massimo del regolamento, 10 nel WAE) |
-| 10 righe | hhmm, nominativo, numero |
-| Prepara dal log | riempie le righe con i QSO non ancora mandati come QTC (non con la stazione stessa), fino al massimo che resta; compila la serie e passa su Invio. Se «Stazione» è vuota sceglie l'ultima del log a cui il regolamento permette di mandare QTC; se non si può dice perché. Lo stesso succede passando a Invio con le righe vuote |
-| Trasmetti righe | trasmette `QTC serie serie` e le righe; con le righe vuote prima le prepara, e trasmette al clic successivo |
-| Registra serie | registra i QTC e svuota le righe |
+| Pronto | dice che puoi ricevere (`QRV`) |
+| Intest. AGN | chiede di nuovo l'intestazione, cioè serie e numero di QTC |
+| AGN 1 … AGN 10 | chiede di nuovo quella riga; quando torna prende il posto di quella di prima |
+| AGN mancanti | chiede insieme tutte le righe mancanti o gialle; coi numeri a sinistra scegli tu quali |
+| Tutto AGN | chiede di nuovo tutta la serie |
+| Roger | conferma la riga; in CW e SSB parte da solo con Invio sul numero |
+| OK | in RTTY: la riga gialla va bene così |
+| Salva | mette i QTC nel log |
 
-Prima di registrare si controlla: nominativo della stazione, serie «numero/righe» con le righe davvero compilate, orari hhmm validi (3 cifre diventano 4 con lo zero davanti), numero presente, limite per stazione. I QTC entrano nel punteggio e nel Cabrillo.
+In **CW** e **SSB** scrivi la riga dettata e premi **Invio** sul numero: parte il roger (in CW la sola `R`) e il cursore passa alla riga dopo. In SSB il roger si dice a voce, oppure lo dice un file WAV scelto col tasto destro sul pulsante. In **RTTY** le righe si compilano da sole dal testo ricevuto (vedi il capitolo RTTY).
 
-**QTC nel log.** Ogni QTC ha una riga sua nel log, in ordine di tempo e di un altro colore: nella colonna Modo c'è «QTC», in Nominativo la stazione con cui l'hai scambiato, nelle colonne dello scambio la serie, l'ora, il nominativo e il numero, in fondo «QTC ricevuto» o «QTC mandato». Doppio clic o tasto destro per correggerlo, Canc per cancellarlo; Ctrl+Maiusc+Z annulla.
+**Trasmettere.** All'apertura le righe sono già pronte, coi QSO più vecchi non ancora passati: al massimo 10 per stazione, mai i QSO della stazione stessa.
+
+| Pulsante | Cosa fa |
+|---|---|
+| Pronto? | chiede se l'altro è pronto (`QRV QTC?`, in RTTY `R U QRV BK`) |
+| Manda intest. | manda, o ripete, l'intestazione |
+| Manda 1 … Manda 10 | manda, o ripete, quella riga; ✓ = già mandata |
+| Manda tutto | solo RTTY: intestazione, tutte le righe e la richiesta di conferma |
+| Manda scelte | ripete le righe scelte coi numeri a sinistra |
+| Prepara dal log | ricompone la serie |
+| Salva | mette i QTC nel log |
+
+In CW e SSB si va una riga alla volta: Invio manda la riga e passa alla successiva, tu aspetti il roger. In SSB leggi a voce; se hai i file WAV delle lettere e delle cifre lo fa il programma.
+
+In RTTY ogni QTC esce **su una riga sua**:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Salva.** Solo con «Salva» i QTC entrano nel log e il punteggio cresce: 1 punto per QTC, a tutti e due. Prima si controllano nominativo, serie, orari, numeri, doppioni e limite di 10 per stazione. Se le righe sono meno di quelle annunciate il programma avvisa; premi «Salva» un'altra volta per tenere quelle copiate. Nel Cabrillo escono come righe `QTC:`.
+
+I testi di roger, AGN, pronto e chiusura si cambiano col tasto destro sul loro pulsante.
+
+**QTC nel log.** Ogni QTC ha una riga sua nel log, in ordine di tempo e di un altro colore: nella colonna Modo c'è «RQTC» (ricevuto) o «SQTC» (mandato), come in N1MM, in Nominativo la stazione con cui l'hai scambiato, nelle colonne dello scambio la serie, l'ora, il nominativo e il numero, in fondo «QTC ricevuto» o «QTC mandato». Doppio clic o tasto destro per correggerlo, Canc per cancellarlo; Ctrl+Maiusc+Z annulla.
 
 **Finestra QTC (Alt+Q).** Apre una finestra a parte per il nominativo nel campo o, se è vuoto, per l'ultimo QSO. Da europeo si apre in **Ricezione**: la serie ha già il numero di righe possibili (es. «/10», o «/3» se ne hai già ricevuti 7) e il cursore sul numero della serie, che lo dà chi la manda; le righe oltre il limite dei 10 QTC per stazione sono spente. In CW e SSB scrivi le righe dettate (Invio sul numero = riga successiva); in RTTY clicca sulle righe del testo ricevuto o incollale nel campo «Riga». **Ctrl+Invio** registra la serie. Da fuori Europa (o quando scegli «Invio») la finestra prepara la prossima serie dalla **coda** dei QSO non ancora passati: al massimo 10, mai i QSO della stazione stessa, entro i QTC che restano con lei, con il numero di serie che segue l'ultimo mandato; **Trasmetti serie** la manda (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** la registra e prepara la successiva.
 
 **Promemoria.** Dopo un QSO con una stazione che può ancora darti QTC compare «QTC? 3 ancora possibili con W1AW»; **Maiusc+Alt+Q** manda «QTC?» in CW o RTTY (in fonia si chiede a voce). Scrivendo un nominativo, la riga sotto i campi dice «QTC: 7 ricevuti, 3 ancora possibili».
 
-**Direzione dei QTC.** CW e SSB: solo dagli extraeuropei agli europei. RTTY: il regolamento DARC (§12) dice «Only QTC traffic must be performed between different continents», cioè tra stazioni di continenti diversi; per un europeo è lo stesso che «solo con il resto del mondo». Un QTC nella direzione sbagliata è segnalato, non bloccato.
+**Direzione dei QTC.** CW e SSB: solo dagli extraeuropei agli europei. RTTY: il regolamento DARC (§12) dice «Only QTC traffic must be performed between different continents», cioè tra stazioni di continenti diversi; per un europeo è lo stesso che «solo con il resto del mondo». Un europeo può quindi scambiarli in RTTY con tutto il mondo fuori Europa, ma il regolamento permette anche, per esempio, Giappone–Stati Uniti: il programma segue il regolamento.
 
 **Peso dei moltiplicatori.** Nel WAE un paese nuovo vale ×4 sugli 80 m, ×3 sui 40 m e ×2 su 20, 15 e 10 m: la riga sotto i campi e la band map lo mostrano («+4 molt.»). Per gli europei W, VE, VK, ZL, ZS, JA, BY, PY e la Russia asiatica contano per area di chiamata: un portatile K1ABC/6 vale l'area dopo la barra (W6).
 
@@ -881,7 +926,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 All'apertura la cascata si riempie dall'alto: sotto c'è il colore più basso della tavolozza finché la storia non arriva in fondo.
 
-**Skimmer CW (contest VHF; con l'IC-7610 anche in HF).** Nei contest VHF, finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR), YA-CONTEST decodifica da solo il CW di tutta la banda ricevuta: trova le portanti strette sopra il rumore (le più forti per prime, fino a 12 insieme di serie), decodifica ognuna con il decodificatore classico e ne ricava i nominativi. Un nominativo entra nella band map solo se è stato ricevuto due volte, oppure una volta dopo CQ, TEST o DE se il MASTER.SCP lo conosce; il locatore trasmesso subito dopo va accanto (SKM JN45). Gli spot dello skimmer hanno un **rombo azzurro** davanti al nominativo e «SKM» con la velocità a destra; nel panadapter l'etichetta ha un riquadro tratteggiato e nella colonna laterale la sigla SKM. La frequenza è quella vera della portante (con i transverter). I nominativi che finiscono in **/B** sono **beacon**, e lo sono anche tutte le decodifiche nei segmenti dei beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **ambra**, in corsivo, con la scritta «beacon»; non sono né nuovi né moltiplicatori, Ctrl+Su/Giù li salta e il clic porta solo la radio ad ascoltarli, senza nominativo nel campo. La casella **Skimmer** nella barra del panadapter lo accende o lo spegne (accanto: canali aperti e nominativi trovati); in **Impostazioni › Radio, keyer e audio… › Panadapter** ci sono anche il numero di **canali** e l'**SNR minimo** (10 dB di serie, misurato nel canale di circa 100 Hz). La decodifica regge bene i segnali da circa 6 dB sopra il rumore in 500 Hz; sotto, o con QSB forte e manipolazione a mano irregolare, può perdere caratteri o sbagliarli: un nominativo con «?» nella band map è forse sbagliato (non è nel MASTER.SCP ma uno simile sì).
+**Skimmer CW (contest VHF; con l'IC-7610 anche in HF).** Nei contest VHF, finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR), YA-CONTEST decodifica da solo il CW di tutta la banda ricevuta: trova le portanti strette sopra il rumore (le più forti per prime, fino a 12 insieme di serie), decodifica ognuna con il decodificatore classico e ne ricava i nominativi. **Non serve che chiami CQ:** si segnalano anche i nominativi letti dentro un collegamento, anche se con l'antenna girata altrove ne senti uno solo. Così puoi girare l'antenna e provare a lavorarne uno. Chi chiama ha il rombo **pieno** e la scritta «CQ»; chi è in collegamento ha il rombo **vuoto** e «in QSO» (non si sa sempre chi dei due sta trasmettendo: «IK1ABC 599012» lo dice il corrispondente di IK1ABC). Un nominativo letto due volte entra sempre; letto una volta sola entra se è conosciuto: MASTER.SCP, archivi dei locatori, log, band map, chat ON4KST. Il locatore trasmesso subito dopo va accanto (SKM JN45). Gli spot dello skimmer hanno un **rombo azzurro** (pieno o vuoto) davanti al nominativo e «SKM» con la velocità a destra; nel panadapter l'etichetta ha un riquadro tratteggiato e nella colonna laterale la sigla SKM. La frequenza è quella vera della portante (con i transverter). I nominativi che finiscono in **/B** sono **beacon**, e lo sono anche tutte le decodifiche nei segmenti dei beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **ambra**, in corsivo, con la scritta «beacon»; non sono né nuovi né moltiplicatori, Ctrl+Su/Giù li salta e il clic porta solo la radio ad ascoltarli, senza nominativo nel campo. La casella **Skimmer** nella barra del panadapter lo accende o lo spegne (accanto: canali aperti e nominativi trovati); in **Impostazioni › Radio, keyer e audio… › Panadapter** ci sono anche il numero di **canali** e l'**SNR minimo** (10 dB di serie, misurato nel canale di circa 100 Hz). La decodifica regge bene i segnali da circa 6 dB sopra il rumore in 500 Hz; sotto, o con QSB forte e manipolazione a mano irregolare, può perdere caratteri o sbagliarli: un nominativo con «?» nella band map è forse sbagliato (non è nel MASTER.SCP ma uno simile sì).
 
 Chiudendo la finestra l'SDR si spegne, se non serve al CW.
 
@@ -1253,6 +1298,13 @@ Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel c
 
 > NOTA: Nei contest che vietano le banche dati di nominativi (WRTC) il check partial usa solo i nominativi già lavorati, l'N+1 e QRZ sono spenti.
 
+**LoTW e QRZ a contest finito.** **File › Invia i QSO a LoTW e QRZ…** manda alle due piattaforme i QSO del log aperto che non hai ancora inviato. Vale per ogni contest e per il log di stazione. Spunta dove inviare e premi **Invia**; sotto ogni voce compare l'esito, e nel log resta segnato cosa è già partito.
+
+- **LoTW** passa da **TQSL** dell'ARRL, che devi avere installato col tuo certificato. Scegli la **Station Location** (deve essere del nominativo usato nel log). La password del certificato, se c'è, la chiede TQSL.
+- **QRZ.com** vuole la **Chiave API del logbook**, nelle impostazioni del logbook su qrz.com. I QSO partono uno alla volta, circa due al secondo: 1000 QSO sono una decina di minuti. **Ferma** interrompe; la volta dopo si riparte da dove eri.
+
+I doppi e i QSO «Non contare» non si inviano. Un QSO corretto dopo l'invio torna tra quelli da inviare. **Invia di nuovo anche i QSO già inviati** ricomincia da capo: QRZ e LoTW riconoscono i doppioni.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) è il logbook di stazione di OK1MLG. Con **Invia i QSO a QLog** (Impostazioni › Rete › QLog) ogni QSO registrato va anche nel log di QLog, in tutti i contest (i doppi no). **File › Invia tutto il log a QLog** manda il log intero e salta i QSO che QLog ha già (stesso nominativo, banda, modo e minuto): si può ripetere senza creare doppioni. Ci sono due **Metodi**:
@@ -1270,12 +1322,12 @@ Menu **File › Esporta**:
 
 | Voce | File |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 con l'intestazione e la categoria del contest, il punteggio dichiarato e i QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | un file per banda (REG1TEST), mai bande diverse nello stesso file: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punti e moltiplicatori per banda, doppi, QTC, ODX, punteggio |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = giorno del primo QSO), Cabrillo 3 con l'intestazione e la categoria del contest, il punteggio dichiarato e i QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | un file per banda (REG1TEST), mai bande diverse nello stesso file: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, nella cartella che scegli; il modo di ogni QSO in SSB/CW si ricava dai due rapporti (2 cifre = fonia, 3 cifre = CW): 1 SSB, 2 CW, 3 trasmesso SSB e ricevuto CW, 4 trasmesso CW e ricevuto SSB. Per un QSO misto basta correggere il rapporto ricevuto |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO, punti e moltiplicatori per banda, doppi, QTC, ODX, punteggio |
 
 Particolarità del Cabrillo, secondo i regolamenti:
 
@@ -1292,7 +1344,7 @@ L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file C
 
 ### Preparare i log EDI per l'invio
 
-**File › Prepara i log EDI per l'invio…** scrive subito un file EDI per ogni banda lavorata in `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (con **Cambia cartella…** ne scegli un'altra), più il rapporto `NOMINATIVO_CONTEST_controllo.txt`, e li controlla come fanno i robot di correzione (robot IARU/ARI, VHFcc, rapporti UBN). In alto il riepilogo per banda: QSO, doppi, punti, punteggio, ODX, sezione e categoria. Sotto le segnalazioni, banda per banda e prima gli errori: locatori mancanti, non validi o a 4 caratteri; locatore diverso da quello delle banche dati (call history, MasterVHF, CALL3, vhf.csv: si vedono tutti e due) o da quello dato dalla stessa stazione su un'altra banda; locatore uguale al tuo; frequenza fuori dalla banda del file; doppi non segnati; QSO fuori dalle date o più lunghi della durata del contest; RST e progressivi mancanti, non numerici, ripetuti o con buchi; codice di modo che non torna con gli RST; nominativi non validi; intestazione incompleta (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operatori per il multi-operatore, TName); punti, totali e ODX ricalcolati; distanze insolite sulle microonde. In Europa il locatore non si cambia durante il contest: un QSO inviato con un altro locatore, o file di bande diverse con PWWLo diversi, sono errori. Un clic su una segnalazione seleziona il QSO nel log (doppio clic sul log per correggerlo); poi **Ricontrolla e riscrivi**. Se la sezione del regolamento non è stata scelta, la finestra lo dice e **Dati e categoria…** la fa scegliere. **Apri cartella** mostra i file pronti da caricare sul sito del contest.
+**File › Prepara i log EDI per l'invio…** scrive subito un file EDI per ogni banda lavorata in `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (con **Cambia cartella…** ne scegli un'altra), più il rapporto `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, e li controlla come fanno i robot di correzione (robot IARU/ARI, VHFcc, rapporti UBN). In alto il riepilogo per banda: QSO, doppi, punti, punteggio, ODX, sezione e categoria. Sotto le segnalazioni, banda per banda e prima gli errori: locatori mancanti, non validi o a 4 caratteri; locatore diverso da quello delle banche dati (call history, MasterVHF, CALL3, vhf.csv: si vedono tutti e due) o da quello dato dalla stessa stazione su un'altra banda; locatore uguale al tuo; frequenza fuori dalla banda del file; doppi non segnati; QSO fuori dalle date o più lunghi della durata del contest; RST e progressivi mancanti, non numerici, ripetuti o con buchi; codice di modo che non torna con gli RST; nominativi non validi; intestazione incompleta (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operatori per il multi-operatore, TName); punti, totali e ODX ricalcolati; distanze insolite sulle microonde. In Europa il locatore non si cambia durante il contest: un QSO inviato con un altro locatore, o file di bande diverse con PWWLo diversi, sono errori. Un clic su una segnalazione seleziona il QSO nel log (doppio clic sul log per correggerlo); poi **Ricontrolla e riscrivi**. Se la sezione del regolamento non è stata scelta, la finestra lo dice e **Dati e categoria…** la fa scegliere. **Apri cartella** mostra i file pronti da caricare sul sito del contest.
 
 ## 15. Impostazioni, una finestra alla volta
 
@@ -1453,7 +1505,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+W | cancella la riga di inserimento |
 | Alt+U | RUN / S&P |
 | Ctrl+Maiusc+Z | annulla l'ultima modifica al log |
-| Ctrl+Z | modalità QTC (solo nei contest con i QTC) |
+| Ctrl+Z | sessione QTC (contest WAE): ricezione, poi trasmissione, poi chiusa |
 | Alt+Q | finestra QTC del WAE: ricezione, o invio della serie da fuori Europa |
 | Maiusc+Alt+Q | chiede «QTC?» in CW o RTTY |
 | Ctrl+K, Alt+K | in CW la tastiera CW; in RTTY il riquadro del testo libero |

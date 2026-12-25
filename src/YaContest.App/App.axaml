@@ -38,6 +38,24 @@
       <Setter Property="HorizontalContentAlignment" Value="Left"/>
       <Setter Property="MinHeight" Value="26"/>
     </Style>
+    <!-- TX dentro il testo libero RTTY: rosso, come in trasmissione -->
+    <Style Selector="Button.tx /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#D92D20"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.tx:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F04438"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.tx:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#A3170C"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <!-- Ricevi / Trasmetti QTC: acceso quello della sessione aperta -->
+    <Style Selector="Button.on /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#12873F"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
     <Style Selector="DataGridCell">
       <Setter Property="MinHeight" Value="20"/>
       <Setter Property="FontSize" Value="13"/>

@@ -42,6 +42,16 @@ public static class QtcRules
         return (myEu && !hisEu, !myEu && hisEu);
     }
 
+    /// <summary>Se la mia stazione, in questo contest, può ricevere e mandare QTC (a chiunque): un europeo nel WAE CW/SSB riceve soltanto.</summary>
+    public static (bool Receive, bool Send) Possible(ScoringEngine e)
+    {
+        var r = e.Def.Qtc;
+        if (r == null || !r.Enabled) return (false, false);
+        var my = MyContinent(e);
+        if (my.Length == 0 || r.Direction.Equals("anyOtherContinent", StringComparison.OrdinalIgnoreCase)) return (true, true);
+        return my == "EU" ? (true, false) : (false, true);
+    }
+
     /// <summary>Spiegazione della regola sulla direzione dei QTC, per gli avvisi.</summary>
     public static string DirectionText(QtcRule r) => r.Direction.Equals("anyOtherContinent", StringComparison.OrdinalIgnoreCase)
         ? "nel WAE RTTY i QTC si scambiano solo tra stazioni di continenti diversi"
@@ -91,22 +101,40 @@ public static class QtcRules
 
     // Riga QTC nel testo ricevuto: «1234 DL1ABC 567», «1234/DL1ABC/567», «1234-DL1ABC-567», spazi in più. Il formato
     // esatto delle righe che mandano gli altri programmi (N1MM…) si può adattare qui senza toccare il resto.
-    static readonly Regex LineRx = new(@"(?<![0-9A-Z])(\d{3,4})\s*[ /\-]\s*([A-Z0-9]+(?:/[A-Z0-9]+)*)\s*[ /\-]\s*(\d{1,4})(?![0-9A-Z])", RegexOptions.Compiled);
+    // Il separatore è lo stesso prima e dopo il nominativo: così «0343/IU7WO/7» non diventa IU7WO/7 e «0635-OK5FUO/4-43» resta OK5FUO/4.
+    static readonly Regex LineRx = new(@"(?<![0-9A-Z])(?<t>\d{3,4})(?:[ \t]+(?<c>CALL)[ \t]+(?<n>\d{1,4})(?![0-9A-Z/\-])|[ \t]*-[ \t]*(?<c>CALL)[ \t]*-[ \t]*(?<n>\d{1,4})(?![0-9A-Z])|[ \t]*/[ \t]*(?<c>CALL)[ \t]*/[ \t]*(?<n>\d{1,4})(?![0-9A-Z]))"
+        .Replace("CALL", "[A-Z0-9]+(?:/[A-Z0-9]+)*"), RegexOptions.Compiled);
+    static readonly Regex Before599Rx = new(@"(?<![0-9A-Z])599[ \t\-]+$", RegexOptions.Compiled);
     static readonly Regex HeaderRx = new(@"\bQTC\s*:?\s*(\d{1,4})\s*/\s*(\d{1,2})\b", RegexOptions.Compiled);
 
     /// <summary>Prima riga QTC (ora hhmm, nominativo, numero) trovata nel testo; l'ora di 3 cifre prende lo zero davanti. Null se non c'è.</summary>
     public static (string Time, string Call, string Nr)? ParseLine(string text)
     {
-        var t = (text ?? "").ToUpperInvariant();
-        foreach (Match m in LineRx.Matches(t))
+        foreach (var l in ParseLines(text)) return l;
+        return null;
+    }
+
+    static readonly Regex HeaderCutRx = new(@"\bQTC\s*:?\s*\d{1,4}\s*/\s*\d{1,2}(\s+\d{1,4}\s*/\s*\d{1,2})?", RegexOptions.Compiled);
+
+    /// <summary>Tutte le righe QTC del testo, anche più d'una di seguito; l'intestazione «QTC 3/10 3/10» non conta come riga.</summary>
+    public static IEnumerable<(string Time, string Call, string Nr)> ParseLines(string text) => ParseLinesAt(text).Select(x => x.Line);
+
+    /// <summary>Come <see cref="ParseLines"/>, con il posto di ogni riga nel testo.</summary>
+    public static IEnumerable<((string Time, string Call, string Nr) Line, int Start, int End)> ParseLinesAt(string text)
+    {
+        var t = HeaderCutRx.Replace((text ?? "").ToUpperInvariant(), m => new string(' ', m.Length));
+        // scartata una lettura si riparte dal carattere dopo: la riga buona può cominciare lì dentro
+        Match m; int pos = 0;
+        for (; pos <= t.Length && (m = LineRx.Match(t, pos)).Success;)
         {
-            var tm = m.Groups[1].Value.PadLeft(4, '0');
-            var call = m.Groups[2].Value;
+            pos = m.Index + 1;
+            string tm = m.Groups["t"].Value.PadLeft(4, '0'), call = m.Groups["c"].Value, nr = m.Groups["n"].Value;
+            if (nr == "599" && Before599Rx.IsMatch(t[..m.Index])) continue;   // «599 009 CE8SH 599 004»: scambi di due stazioni
             if (int.Parse(tm[..2], CultureInfo.InvariantCulture) > 23 || int.Parse(tm[2..], CultureInfo.InvariantCulture) > 59) continue;
             if (!call.Any(char.IsLetter) || !call.Any(char.IsDigit) || call.Length < 3) continue;
-            return (tm, call, m.Groups[3].Value);
+            yield return ((tm, call, nr), m.Index, m.Index + m.Length);
+            pos = m.Index + m.Length;
         }
-        return null;
     }
 
     /// <summary>Intestazione «QTC 3/10» nel testo ricevuto → (serie, righe), null se non c'è.</summary>
@@ -157,9 +185,34 @@ public static class QtcRules
         return incoming.Where(t => known.Add(Key(t))).ToList();
     }
 
-    /// <summary>Testo da trasmettere per una serie: «QTC 3/10 3/10 1234 DL1ABC 567 …».</summary>
-    public static string SendText(string group, IEnumerable<(string Time, string Call, string Nr)> lines) =>
-        $"QTC {group} {group} " + string.Join(" ", lines.Select(l => $"{l.Time} {l.Call} {l.Nr}"));
+    /// <summary>Testo da trasmettere per una serie: «QTC 3/10 3/10 1234 DL1ABC 567 …». In RTTY (<paramref name="newLines"/>) «QTC 3/10 QTC 3/10» e poi
+    /// ogni QTC a capo, su una riga sua coi trattini: «1234-DL1ABC-567». {CR} è l'a capo delle macro.</summary>
+    public static string SendText(string group, IEnumerable<(string Time, string Call, string Nr)> lines, bool newLines = false)
+    {
+        var sep = newLines ? "{CR}" : " ";
+        return SendHeader(group, newLines) + sep + string.Join(sep, lines.Select(l => SendLine(l, newLines)));
+    }
+
+    /// <summary>Due letture dello stesso QTC: uguali, o con un solo dato diverso per un errore di copia («0021 BM6DX 014» e «0021 DM6DX 014»).
+    /// Due nominativi davvero diversi nello stesso minuto con lo stesso numero restano due QTC.</summary>
+    public static bool SameQtc((string Time, string Call, string Nr) a, (string Time, string Call, string Nr) b)
+    {
+        static string N(string n) => n.TrimStart('0');
+        bool t = a.Time == b.Time, c = a.Call == b.Call, n = N(a.Nr) == N(b.Nr);
+        return c && (t || n) || t && n && Near(a.Call, b.Call);
+    }
+
+    /// <summary>Un solo carattere cambiato, mancante o in più.</summary>
+    static bool Near(string a, string b)
+    {
+        if (a.Length > b.Length) (a, b) = (b, a);
+        if (b.Length - a.Length > 1) return false;
+        int i = 0; while (i < a.Length && a[i] == b[i]) i++;
+        return a.Length == b.Length ? a[(Math.Min(i, a.Length - 1) + 1)..] == b[(Math.Min(i, b.Length - 1) + 1)..] : a[i..] == b[(i + 1)..];
+    }
+
+    public static string SendHeader(string group, bool rtty) => rtty ? $"QTC {group} QTC {group}" : $"QTC {group} {group}";
+    public static string SendLine((string Time, string Call, string Nr) l, bool rtty) => rtty ? $"{l.Time}-{l.Call}-{l.Nr}" : $"{l.Time} {l.Call} {l.Nr}";
 
     /// <summary>Serie «n/m» → (n, m), null se scritta male.</summary>
     public static (int Serial, int Count)? ParseGroup(string group)
@@ -172,7 +225,7 @@ public static class QtcRules
     public static int NextSentSerial(IEnumerable<Qtc> qtcs) =>
         qtcs.Where(q => q.Sent).Select(q => ParseGroup(q.Group)?.Serial ?? 0).DefaultIfEmpty(0).Max() + 1;
 
-    /// <summary>Le righe di una stessa serie: stessa direzione, stessa stazione, stesso gruppo, registrate insieme (entro 2 minuti).</summary>
+    /// <summary>Le righe di una stessa serie: stessa direzione, stessa stazione, stesso gruppo, a non più di 3 minuti l'una dall'altra (in CW una serie dura anche 4-5 minuti).</summary>
     public static List<List<Qtc>> Blocks(IEnumerable<Qtc> qtcs)
     {
         var res = new List<List<Qtc>>();
@@ -180,7 +233,7 @@ public static class QtcRules
         foreach (var q in qtcs.OrderBy(q => q.TimeUtc).ThenBy(q => q.Id))
         {
             var key = $"{q.Sent}|{Norm(q.Sent ? q.ReceiverCall : q.SenderCall)}|{(q.Group ?? "").Trim()}";
-            if (open.TryGetValue(key, out var b) && (q.TimeUtc - b[0].TimeUtc).TotalMinutes <= 2) { b.Add(q); continue; }
+            if (open.TryGetValue(key, out var b) && (q.TimeUtc - b[^1].TimeUtc).TotalMinutes <= 3) { b.Add(q); continue; }
             b = new List<Qtc> { q };
             open[key] = b; res.Add(b);
         }

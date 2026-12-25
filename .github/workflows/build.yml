@@ -153,10 +153,37 @@ jobs:
         id: ver
         run: echo "v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)" >> "$GITHUB_OUTPUT"
       - name: Rilascio
+        id: rilascio
+        continue-on-error: true   # errori passeggeri di GitHub: si riprova sotto
         if: >-
           startsWith(github.ref, 'refs/tags/v') ||
           (github.event_name == 'push' && contains(github.event.head_commit.message, '[rilascio]')) ||
           (github.event_name == 'workflow_dispatch' && inputs.rilascio)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
+          target_commitish: ${{ github.sha }}
+          name: YA-CONTEST ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
+          prerelease: false
+          make_latest: true
+          body: |
+            YA-CONTEST, logger per contest HF e VHF. Pacchetti:
+            - Windows 10/11 64 bit (win-x64), con DeepCW
+            - Windows 7 SP1 e successivi, 32 bit (win7-x86), senza DeepCW
+            - Installer per Windows: YA-CONTEST-<versione>-win-x64-setup.exe e -win7-x86-setup.exe
+            - Linux 64 bit (linux-x64): tar.gz portatile, oppure ya-contest_<versione>_amd64.deb (si aggiorna poi con apt)
+            - macOS Apple Silicon (osx-arm64) e Intel (osx-x64)
+            Da provare con la radio: CAT, PTT, CW, FSK, rotori, audio. Elenco dei contest: docs/CONTEST.md.
+          files: |
+            publish/*.zip
+            publish/*.tar.gz
+            publish/*.deb
+      - name: Attesa prima di riprovare
+        if: steps.rilascio.outcome == 'failure'
+        shell: bash
+        run: sleep 60
+      - name: Rilascio (secondo tentativo)
+        if: steps.rilascio.outcome == 'failure'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
@@ -208,10 +235,25 @@ jobs:
           name: YA-CONTEST-installer-windows
           path: publish/*-setup.exe
       - name: Rilascio
+        id: rilascio
+        continue-on-error: true   # errori passeggeri di GitHub: si riprova sotto
         if: >-
           startsWith(github.ref, 'refs/tags/v') ||
           (github.event_name == 'push' && contains(github.event.head_commit.message, '[rilascio]')) ||
           (github.event_name == 'workflow_dispatch' && inputs.rilascio)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.inst.outputs.v) }}
+          target_commitish: ${{ github.sha }}
+          prerelease: false
+          make_latest: true
+          files: publish/*-setup.exe
+      - name: Attesa prima di riprovare
+        if: steps.rilascio.outcome == 'failure'
+        shell: bash
+        run: sleep 60
+      - name: Rilascio (secondo tentativo)
+        if: steps.rilascio.outcome == 'failure'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.inst.outputs.v) }}

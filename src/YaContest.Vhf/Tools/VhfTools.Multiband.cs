@@ -56,7 +56,7 @@ public sealed partial class VhfTools
         return dp;
     }
 
-    static string MbLine(string band, string mhz, string st, string pts, string active) => $"{Lang.T(band),-6} {mhz,10} {Lang.T(st),-9} {Lang.T(pts),6}  {Lang.T(active)}";
+    static string MbLine(string band, string mhz, string st, string pts, string active) => $"{Lang.T(band, 6),-6} {mhz,10} {Lang.T(st, 9),-9} {Lang.T(pts, 6),6}  {Lang.T(active)}";
 
     string LocatorOf(string call)
     {

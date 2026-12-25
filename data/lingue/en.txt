@@ -263,10 +263,17 @@ Cartella per i file EDI (uno per banda)	Folder for the EDI files (one per band)
 Scritti {0} file EDI in {1}	{0} EDI files written to {1}
 Testo	Text
 Esportazione non riuscita: {0}	Export failed: {0}
+Categoria: {0}	Category: {0}
 Salva il file di diagnosi	Save the diagnostics file
+Audio	Audio
 sì	yes
+Contest	Contest
+Banche dati	Databases
+Radio	Radio
 File di diagnosi salvato: {0}	Diagnostics file saved: {0}
 File di diagnosi non creato: {0}	Diagnostics file not created: {0}
+Password	Password
+Email	E-mail
 Salva {0}	Save {0}
 Salvato {0}	Saved {0}
 Importa log Cabrillo o ADIF nel contest aperto	Import a Cabrillo or ADIF log into the open contest
@@ -584,6 +591,7 @@ Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 1
 Sull'SDR	On the SDR
 l'SDR riceve dietro un suo transverter	the SDR receives behind a transverter of its own
 Oscillatore dell'SDR (MHz)	SDR oscillator (MHz)
+predefinito	default
 Ingresso (dalla radio)	Input (from the radio)
 Uscita (verso la radio)	Output (to the radio)
 Riduzione del rumore in SSB (rete neurale RNNoise)	Noise reduction in SSB (RNNoise neural network)
@@ -904,6 +912,7 @@ finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invi
 Maiusc+Alt+Q	Shift+Alt+Q
 chiede «QTC?» in CW o RTTY (WAE)	asks “QTC?” in CW or RTTY (WAE)
 RADIO, BANDA E MODO	RADIO, BAND AND MODE
+Ctrl+F1 / Ctrl+F2	Ctrl+F1 / Ctrl+F2
 modo avanti / indietro	mode forward / back
 banda avanti / indietro	band forward / back
 Ctrl+PagSu / Ctrl+PagGiù	Ctrl+PgUp / Ctrl+PgDn
@@ -1278,7 +1287,7 @@ Lavorati	Worked
 Gruppi	Groups
 % lavorati	% worked
 Lavorati {0} su {1}; mancano {2}	{0} of {1} worked; {2} missing
-{0} m: lavorati {1} su {2}	{0} m: {1} of {2} worked
+{0} m: lavorati {1} su {2}	{0} m: worked {1} of {2}
 , mancano {0}	, {0} missing
 , completi	, complete
 Nessun contest aperto	No contest open
@@ -2091,6 +2100,7 @@ Messaggio WSJT-X troncato	WSJT-X message truncated
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0}	IC-7610 above 50 MHz: the transverter is needed (Settings › Radio › Transverter) for the {0} band
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 above 50 MHz: the transverter is needed (Settings › Radio › Transverter) for the {0} band — with the {1} MHz oscillator the IF would be {2} MHz, outside the radio's coverage
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: the transverter (oscillator {0} MHz) is not needed on the {1} band — turn it off in Settings › Radio › Transverter
+Split off	Split off
 {0} righe/s	{0} lines/s
 Velocità della cascata (righe al secondo)	Waterfall speed (lines per second)
 media off	avg off
@@ -3030,7 +3040,7 @@ AirScout non risponde (calcolo interno)	AirScout does not answer (internal calcu
 Master.dta troppo corto	Master.dta too short
 Master.dta: offset non valido nel bucket {0}	Master.dta: offset not valid in bucket {0}
 simulatore IC-7610	IC-7610 simulator
-({0} utenti)	({0} users)
+ ({0} utenti)	 ({0} users)
 Paese	Country
 Zona	Zone
 Contea	County
@@ -3049,3 +3059,4 @@ Paese DXCC	DXCC country
 Anno	Year
 Classe	Class
 Stazione bonus	Bonus station
+Ctrl+{0}	Ctrl+{0}

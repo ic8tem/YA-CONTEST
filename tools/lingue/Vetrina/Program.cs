@@ -3,7 +3,7 @@
 //  - i testi con parole italiane rimasti in italiano (IT), da cercare nel codice o in tools/lingue/escludi.txt;
 //  - i pulsanti e le intestazioni in cui il testo non entra (STRETTO).
 // Uso: XDG_CONFIG_HOME=<cartella di prova> dotnet run -c Release -- <lingua> <cartella delle foto> [log.yalog contestId]
-//      variabile TUTTI=1: elenca tutti i testi mostrati.
+//      variabile TUTTI=1: elenca tutti i testi mostrati; NONTRAD=1: solo quelli che la traduzione non ha riconosciuto.
 using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
@@ -30,6 +30,7 @@ void Esamina(string dove, string? s, Control? c)
     if (string.IsNullOrWhiteSpace(s) || !visti.Add(s)) return;
     if (Environment.GetEnvironmentVariable("TUTTI") == "1") Console.WriteLine($"  {dove}: {s.Replace("\n", "\\n")}");
     if (code == "it" || tradotti.Contains(s)) return;
+    if (Environment.GetEnvironmentVariable("NONTRAD") == "1" && Lang.Try(s) == null && Regex.IsMatch(s, "[a-zà-ù]{3}")) Console.WriteLine($"NONTRAD {dove}: {s.Replace("\n", "\\n")}");
     if (chiavi.Contains(s.Replace("\n", "\\n")) && Lang.Try(s) is { } t && t != s || italiano.Matches(s).Count >= 2 || italiano.IsMatch(s) && code is not ("es" or "pt" or "pt-br" or "fr" or "ro"))
     { cattivi++; Console.WriteLine($"IT      {dove}: {s.Replace("\n", "\\n")}"); }
 }
@@ -107,7 +108,7 @@ Finestra("crediti", () => new AboutDialog());
 Finestra("regolamenti", () => new RulesChangedDialog());
 Finestra("caratteri", () => new FontDialog(s));
 Finestra("disposizione", () => new LayoutDialog(s));
-Finestra("tastiera-cw", () => new CwKeyboardWindow(svc));
+// la tastiera CW si chiude da sola senza un keyer: non si può fotografare qui
 Finestra("invio-log", () => new SendLogWindow(ses, s));
 Finestra("rate", () => new RateWindow(main));
 Finestra("ore", () => new OffTimeWindow(main));

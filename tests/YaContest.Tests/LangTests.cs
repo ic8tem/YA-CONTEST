@@ -22,7 +22,7 @@ public class LangTests : IDisposable
     {
         Directory.CreateDirectory(_dir);
         File.WriteAllText(Path.Combine(_dir, "en.txt"), "# prova\nTrovati {0} QSO in {1}\tFound {0} QSOs in {1}\nsì\tyes\nMappa: {0} — cambia\tMap: {0} — change\n"
-            + " (percorso lungo)\t (long path)\nrotore → {0}°{1}\trotator → {0}°{1}\nin collegamento…\tconnecting…\nDue\\nrighe\tTwo\\nlines\n{0} inviat{1}\tsent: {0}\n#colore\t#colour\nvuota\t\n");
+            + " (percorso lungo)\t (long path)\nrotore → {0}°{1}\trotator → {0}°{1}\nin collegamento…\tconnecting…\nDue\\nrighe\tTwo\\nlines\n{0} inviat{1}\tsent: {0}\n#colore\t#colour\nvuota\t\nnessun QSO (già inviati {0})\tno QSOs ({0} already sent)\n");
         Lang.DataDir = _dir; Lang.Load("en");
     }
 
@@ -42,6 +42,7 @@ public class LangTests : IDisposable
     [InlineData("⚠ in collegamento…", "⚠ connecting…")]
     [InlineData("Due\nrighe", "Two\nlines")]
     [InlineData("3 inviati", "sent: 3")]
+    [InlineData("QRZ.com: nessun QSO (già inviati 5)", "QRZ.com: no QSOs (5 already sent)")]
     [InlineData("#colore", "#colour")]
     [InlineData("vuota", "vuota")]                                                  // traduzione vuota: resta l'italiano
     [InlineData("Testo nuovo mai tradotto con 5 dati", "Testo nuovo mai tradotto con 5 dati")]

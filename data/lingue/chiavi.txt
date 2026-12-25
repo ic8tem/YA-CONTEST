@@ -263,10 +263,17 @@ Cartella per i file EDI (uno per banda)
 Scritti {0} file EDI in {1}
 Testo
 Esportazione non riuscita: {0}
+Categoria: {0}
 Salva il file di diagnosi
+Audio
 sì
+Contest
+Banche dati
+Radio
 File di diagnosi salvato: {0}
 File di diagnosi non creato: {0}
+Password
+Email
 Salva {0}
 Salvato {0}
 Importa log Cabrillo o ADIF nel contest aperto
@@ -584,6 +591,7 @@ Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 1
 Sull'SDR
 l'SDR riceve dietro un suo transverter
 Oscillatore dell'SDR (MHz)
+predefinito
 Ingresso (dalla radio)
 Uscita (verso la radio)
 Riduzione del rumore in SSB (rete neurale RNNoise)
@@ -904,6 +912,7 @@ finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invi
 Maiusc+Alt+Q
 chiede «QTC?» in CW o RTTY (WAE)
 RADIO, BANDA E MODO
+Ctrl+F1 / Ctrl+F2
 modo avanti / indietro
 banda avanti / indietro
 Ctrl+PagSu / Ctrl+PagGiù
@@ -2092,6 +2101,7 @@ Messaggio WSJT-X troncato
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0}
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter
+Split off
 {0} righe/s
 Velocità della cascata (righe al secondo)
 media off
@@ -3031,7 +3041,7 @@ AirScout non risponde (calcolo interno)
 Master.dta troppo corto
 Master.dta: offset non valido nel bucket {0}
 simulatore IC-7610
-({0} utenti)
+ ({0} utenti)
 Paese
 Zona
 Contea
@@ -3050,3 +3060,4 @@ Paese DXCC
 Anno
 Classe
 Stazione bonus
+Ctrl+{0}

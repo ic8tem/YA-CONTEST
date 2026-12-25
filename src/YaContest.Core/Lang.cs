@@ -155,6 +155,9 @@ public static class Lang
     /// <summary>Testo tradotto, anche se è già composto con numeri e nomi; quello che non si riconosce resta in italiano.</summary>
     public static string T(string it) => Try(it) ?? it;
 
+    /// <summary>Come T, accorciato a <paramref name="max"/> caratteri: intestazioni delle tabelle a spaziatura fissa.</summary>
+    public static string T(string it, int max) => T(it) is { } t && t.Length > max ? t[..(max - 1)] + "." : T(it);
+
     /// <summary>Come T, ma null se non c'è niente da cambiare.</summary>
     public static string? Try(string? it)
     {
@@ -185,6 +188,14 @@ public static class Lang
     {
         if (st.Voci.TryGetValue(s, out var t)) return t;
         if (prof > 6 || !Parole(s)) return null;
+        // spazi doppi ai bordi (incolonnamenti, «   ·   »): si traduce il testo senza
+        if (s.StartsWith("  ", StringComparison.Ordinal) || s.EndsWith("  ", StringComparison.Ordinal))
+        {
+            var c = s.Trim(' ');
+            int i0 = s.IndexOf(c, StringComparison.Ordinal);
+            if (c.Length > 0 && Componi(st, c, prof + 1) is { } r) return s[..i0] + r + s[(i0 + c.Length)..];
+            if (c.Length > 0 && i0 == 1 && Componi(st, " " + c, prof + 1) is { } r1) return r1 + s[(i0 + c.Length)..];   // « (0 utenti)   »
+        }
         // la stessa frase con segni o spazi intorno («⚠ …», «…:»)
         int a = 0, b = s.Length;
         while (a < b && !char.IsLetterOrDigit(s[a])) a++;
@@ -208,6 +219,8 @@ public static class Lang
         st.PerInizio.TryGetValue(s[0], out var l1); st.PerFine.TryGetValue(s[^1], out var l2);
         Prova(l1, s, ""); Prova(l2, s, ""); Prova(st.Liberi, s, "");
         if (a > 0 && a < s.Length && st.PerInizio.TryGetValue(s[a], out var l3)) Prova(l3, s[a..], s[..a]);   // «• Durata del contest: …»
+        // una frase corta («{0} inviati») non deve prendersi un testo lungo fatto di pezzi riconosciuti
+        if (m is { Peso: < 12 } && Dividi(st, s, prof, true) is { } pezzi) return pezzi;
         if (m != null)
         {
             var tr = m; var dd = dati!;
@@ -217,13 +230,19 @@ public static class Lang
                 return i < 0 ? "" : Componi(st, dd[i], prof + 1) ?? dd[i];
             });
         }
+        return Dividi(st, s, prof, false);
+    }
+
+    /// <summary>Pezzi uniti da un separatore, tradotti uno per uno; con <paramref name="tutti"/> null se uno solo non si riconosce.</summary>
+    static string? Dividi(Stato st, string s, int prof, bool tutti)
+    {
         foreach (var sep in Separatori)
         {
             if (!s.Contains(sep, StringComparison.Ordinal)) continue;
             var pz = s.Split(sep); bool cambiato = false;
             for (int i = 0; i < pz.Length; i++)
                 if (pz[i].Length > 0 && Componi(st, pz[i], prof + 1) is { } p) { pz[i] = p; cambiato = true; }
-                else if (sep == ", " && Parole(pz[i]) && !st.Valori.Contains(pz[i])) return null;   // frase con le virgole tradotta a metà: meglio l'italiano intero
+                else if ((tutti || sep == ", ") && Parole(pz[i]) && !(tutti && !pz[i].Contains(' ') && pz[i].Any(c => !char.IsLower(c))) && !st.Valori.Contains(pz[i])) return null;   // frase con le virgole tradotta a metà: meglio l'italiano intero
             return cambiato ? string.Join(sep, pz) : null;
         }
         return null;

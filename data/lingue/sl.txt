@@ -263,10 +263,17 @@ Cartella per i file EDI (uno per banda)	Mapa za datoteke EDI (ena na pas)
 Scritti {0} file EDI in {1}	{0} datotek EDI zapisanih v {1}
 Testo	Besedilo
 Esportazione non riuscita: {0}	Izvoz ni uspel: {0}
+Categoria: {0}	Kategorija: {0}
 Salva il file di diagnosi	Shrani diagnostično datoteko
+Audio	Zvok
 sì	da
+Contest	Tekmovanje
+Banche dati	Podatkovne zbirke
+Radio	Radio
 File di diagnosi salvato: {0}	Diagnostična datoteka shranjena: {0}
 File di diagnosi non creato: {0}	Diagnostična datoteka ni ustvarjena: {0}
+Password	Geslo
+Email	E-pošta
 Salva {0}	Shrani {0}
 Salvato {0}	Shranjeno {0}
 Importa log Cabrillo o ADIF nel contest aperto	Uvozi dnevnik Cabrillo ali ADIF v odprto tekmovanje
@@ -584,6 +591,7 @@ Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 1
 Sull'SDR	Na SDR
 l'SDR riceve dietro un suo transverter	SDR sprejema za svojim transverterjem
 Oscillatore dell'SDR (MHz)	Oscilator SDR (MHz)
+predefinito	privzeto
 Ingresso (dalla radio)	Vhod (iz radia)
 Uscita (verso la radio)	Izhod (proti radiu)
 Riduzione del rumore in SSB (rete neurale RNNoise)	Zmanjšanje šuma v SSB (nevronska mreža RNNoise)
@@ -904,6 +912,7 @@ finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invi
 Maiusc+Alt+Q	Shift+Alt+Q
 chiede «QTC?» in CW o RTTY (WAE)	vpraša »QTC?« v CW ali RTTY (WAE)
 RADIO, BANDA E MODO	RADIO, PAS IN NAČIN DELA
+Ctrl+F1 / Ctrl+F2	Ctrl+F1 / Ctrl+F2
 modo avanti / indietro	način dela naprej / nazaj
 banda avanti / indietro	pas naprej / nazaj
 Ctrl+PagSu / Ctrl+PagGiù	Ctrl+PgUp / Ctrl+PgDn
@@ -2091,6 +2100,7 @@ Messaggio WSJT-X troncato	Sporočilo WSJT-X je odrezano
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0}	IC-7610 nad 50 MHz: za pas {0} je potreben transverter (Nastavitve › Radio › Transverter)
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 nad 50 MHz: za pas {0} je potreben transverter (Nastavitve › Radio › Transverter) — z oscilatorjem {1} MHz bi bila medfrekvenca {2} MHz, zunaj območja radia
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverter (oscilator {0} MHz) na pasu {1} ni potreben — izklopite ga v Nastavitve › Radio › Transverter
+Split off	Split izkl.
 {0} righe/s	{0} vrstic/s
 Velocità della cascata (righe al secondo)	Hitrost slapa (vrstice na sekundo)
 media off	povpr. izkl.
@@ -3030,7 +3040,7 @@ AirScout non risponde (calcolo interno)	AirScout ne odgovarja (notranji izračun
 Master.dta troppo corto	Master.dta je prekratek
 Master.dta: offset non valido nel bucket {0}	Master.dta: neveljaven odmik v delu {0}
 simulatore IC-7610	simulator IC-7610
-({0} utenti)	({0} uporabnikov)
+ ({0} utenti)	 ({0} uporabnikov)
 Paese	Država
 Zona	Cona
 Contea	Okrožje
@@ -3049,3 +3059,4 @@ Paese DXCC	Država DXCC
 Anno	Leto
 Classe	Razred
 Stazione bonus	Bonus postaja
+Ctrl+{0}	Ctrl+{0}

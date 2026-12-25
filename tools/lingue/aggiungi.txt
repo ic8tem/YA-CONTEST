@@ -88,7 +88,7 @@ volo
 no
 da {0}: az {1}° el {2}°
 resa
-({0} utenti)
+ ({0} utenti)
 Tot.
 Paese
 Zona
@@ -108,3 +108,5 @@ Paese DXCC
 Anno
 Classe
 Stazione bonus
+predefinito
+Ctrl+{0}

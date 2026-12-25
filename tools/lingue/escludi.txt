@@ -125,7 +125,6 @@ ADIF
 CSV
 {0}_QSL.csv
 {0}_riepilogo.txt
-Categoria: {0}
 Banda      QSO   Punti   Molt.
 QSO validi {0}  doppi {1}  QTC {2}
 Punti {0}  Moltiplicatori {1}
@@ -141,23 +140,17 @@ Architettura
 {0} / processo {1}
 Memoria del processo (MB)
 Disegno
-Audio
 DeepRTTY
 DeepCW
-Contest
 (nessuno)
 QSO nel log
-Banche dati
-Radio
 {0} {1} (modello Hamlib {2}) {3} {4} baud, PTT {5}, CW {6}
 sistema.txt
 errori.log
 errori.log.1
 impostazioni-senza-password.json
-Password
 Secret
 Token
-Email
 (tolto)
 Cabrillo / ADIF
 N1MM UDC
@@ -253,7 +246,6 @@ Ctrl+T
 Alt+F9 / Alt+F10
 Ctrl+Z
 Alt+Q
-Ctrl+F1 / Ctrl+F2
 Alt+F1 / Alt+F2
 RIT
 Ctrl+B
@@ -696,7 +688,6 @@ Basic
 qsy
 transverter
 {0} MHz
-Split off
 ×{0} · {1} kHz
 {0} {1} kHz · {2}
 skimmer {0}

@@ -173,7 +173,7 @@ public sealed class VhfWindow : Window
         return new Border { Background = Panel, CornerRadius = new CornerRadius(4), Child = dp };
     }
 
-    static string Row(string call, string loc, string km, string az, string air, string bands) => $"{Lang.T(call),-11} {loc,-6} {km,5} {az,4} {air,-6} {Lang.T(bands)}";
+    static string Row(string call, string loc, string km, string az, string air, string bands) => $"{Lang.T(call, 11),-11} {loc,-6} {km,5} {az,4} {air,-6} {Lang.T(bands)}";
 
     void MainGone()
     {

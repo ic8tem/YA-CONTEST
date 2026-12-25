@@ -1477,7 +1477,7 @@ Con {0} no: {1}
 Con {0} il limite di {1} QTC è raggiunto
 Il log è vuoto: nessun QSO da passare
 Tutti i QSO del log sono già passati come QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»
 Manda scelte
 AGN scelte
 AGN mancanti

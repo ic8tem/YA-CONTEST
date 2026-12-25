@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Not with {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	With {0} the limit of {1} QTCs is reached
 Il log è vuoto: nessun QSO da passare	The log is empty: no QSOs to pass
 Tutti i QSO del log sono già passati come QTC	All the QSOs in the log have already been passed as QTCs
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Series {0} for {1} ready: check it and press “Send lines” again
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Series {0} for {1} ready: check it and press “Send all” again
 Manda scelte	Send selected
 AGN scelte	AGN selected
 AGN mancanti	AGN missing

@@ -1477,7 +1477,7 @@ Con {0} no: {1}	{0}와(과)는 안 됨: {1}
 Con {0} il limite di {1} QTC è raggiunto	{0}와(과)의 QTC 한도 {1}개에 도달했습니다
 Il log è vuoto: nessun QSO da passare	로그가 비어 있습니다: 넘길 QSO가 없습니다
 Tutti i QSO del log sono già passati come QTC	로그의 모든 QSO를 이미 QTC로 넘겼습니다
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	{1}에게 보낼 시리즈 {0} 준비됨: 확인하고 «줄 송신»을 다시 누르세요
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	{1}에게 보낼 시리즈 {0} 준비됨: 확인하고 «모두 보내기»를 다시 누르세요
 Manda scelte	고른 줄 보내기
 AGN scelte	고른 줄 AGN
 AGN mancanti	빠진 줄 AGN

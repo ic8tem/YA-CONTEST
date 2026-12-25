@@ -854,7 +854,7 @@ Solo date accertate	التواريخ المؤكدة فقط
 Prossimi 30 giorni	الأيام الثلاثون القادمة
 Data	التاريخ
 Cabrillo / titolo EDI	Cabrillo / عنوان EDI
-Ore	الساعات
+Ore	ساعات
 \n\n{0} — puoi aprirlo lo stesso	\n\n{0} — يمكنك فتحها على أي حال
 1 contest	مسابقة واحدة
 {0} contest	{0} مسابقة
@@ -1477,7 +1477,7 @@ Con {0} no: {1}	لا يمكن مع {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	بُلغ مع {0} حد {1} QTC
 Il log è vuoto: nessun QSO da passare	السجل فارغ: لا يوجد QSO لتمريره
 Tutti i QSO del log sono già passati come QTC	كل اتصالات QSO في السجل مُرِّرت من قبل كـ QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	السلسلة {0} لـ {1} جاهزة: راجعها واضغط «أرسل الأسطر» مرة أخرى
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	السلسلة {0} لـ {1} جاهزة: راجعها واضغط «أرسل الكل» مرة أخرى
 Manda scelte	أرسل المختارة
 AGN scelte	AGN للمختارة
 AGN mancanti	AGN للناقصة

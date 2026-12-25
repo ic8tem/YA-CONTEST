@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Ekki við {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	Hámarkinu {1} QTC er náð við {0}
 Il log è vuoto: nessun QSO da passare	Dagbókin er tóm: engin QSO til að senda áfram
 Tutti i QSO del log sono già passati come QTC	Öll QSO dagbókarinnar hafa þegar verið send sem QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Röð {0} fyrir {1} tilbúin: athugaðu hana og ýttu aftur á «Senda línur»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Röð {0} fyrir {1} tilbúin: athugaðu hana og ýttu aftur á «Senda allt»
 Manda scelte	Senda valdar
 AGN scelte	AGN valdar
 AGN mancanti	AGN sem vantar

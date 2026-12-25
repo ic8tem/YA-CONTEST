@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Ikke med {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	Med {0} er grensen på {1} QTC-er nådd
 Il log è vuoto: nessun QSO da passare	Loggen er tom: ingen QSO-er å overføre
 Tutti i QSO del log sono già passati come QTC	Alle QSO-ene i loggen er allerede overført som QTC-er
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Serie {0} til {1} er klar: kontroller den og trykk på «Send linjer» igjen
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Serie {0} til {1} er klar: kontroller den og trykk på «Send alt» igjen
 Manda scelte	Send valgte
 AGN scelte	AGN valgte
 AGN mancanti	AGN manglende

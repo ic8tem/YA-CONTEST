@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Jaamaga {0} ei saa: {1}
 Con {0} il limite di {1} QTC è raggiunto	Jaamaga {0} on {1} QTC piir täis
 Il log è vuoto: nessun QSO da passare	Logi on tühi: pole QSO-sid, mida edastada
 Tutti i QSO del log sono già passati come QTC	Kõik logi QSO-d on juba QTC-dena edastatud
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Seeria {0} jaamale {1} on valmis: kontrollige seda ja vajutage uuesti «Saada read»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Seeria {0} jaamale {1} on valmis: kontrollige seda ja vajutage uuesti «Saada kõik»
 Manda scelte	Saada valitud
 AGN scelte	AGN valitud
 AGN mancanti	Puuduvad AGN

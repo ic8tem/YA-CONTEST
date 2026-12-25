@@ -1477,7 +1477,7 @@ Con {0} no: {1}	{0}: nem lehet: {1}
 Con {0} il limite di {1} QTC è raggiunto	{0}: elérte a(z) {1} QTC-s korlátot
 Il log è vuoto: nessun QSO da passare	A napló üres: nincs átadható QSO
 Tutti i QSO del log sono già passati come QTC	A napló minden QSO-ját átadta már QTC-ként
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	A(z) {0} sorozat kész ({1}): ellenőrizze, és nyomja meg újra a „Sorok adása” gombot
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	A(z) {0} sorozat kész ({1}): ellenőrizze, és nyomja meg újra a „Minden küldése” gombot
 Manda scelte	Kijelöltek küldése
 AGN scelte	Kijelöltek AGN
 AGN mancanti	Hiányzók AGN

@@ -1477,7 +1477,7 @@ Con {0} no: {1}	{0} とは不可：{1}
 Con {0} il limite di {1} QTC è raggiunto	{0} との QTC は上限 {1} 件に達しました
 Il log è vuoto: nessun QSO da passare	ログが空です：渡せる QSO はありません
 Tutti i QSO del log sono già passati come QTC	ログの QSO はすべて QTC として渡し済みです
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	{1} へのシリーズ {0} の準備ができました：確認して、もう一度「行を送信」を押してください
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	{1} へのシリーズ {0} の準備ができました：確認して、もう一度「すべて送る」を押してください
 Manda scelte	選んだ行を送る
 AGN scelte	選択行の AGN
 AGN mancanti	不足分の AGN

@@ -349,7 +349,7 @@ Potenza (W)	Lakas (W)
 Antenna	Antenna
 Nuovo contest — 	Bagong contest — 
 Dati e categoria — 	Datos at kategorya — 
-Apri il contest	Buksan ang contest
+Apri il contest	Buksan
 Stazione in questo contest	Istasyon sa contest na ito
 Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	Default ang pangkalahatan ({0}); kapag pinalitan dito, para sa contest na ito lang.
 Locatore	Locator
@@ -854,7 +854,7 @@ Solo date accertate	Mga tiyak na petsa lamang
 Prossimi 30 giorni	Susunod na 30 araw
 Data	Petsa
 Cabrillo / titolo EDI	Cabrillo / pamagat ng EDI
-Ore	Mga oras
+Ore	Oras
 \n\n{0} — puoi aprirlo lo stesso	\n\n{0} — puwede mo pa rin itong buksan
 1 contest	1 contest
 {0} contest	{0} contest
@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Hindi puwede kay {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	Naabot na kay {0} ang limitasyong {1} QTC
 Il log è vuoto: nessun QSO da passare	Walang laman ang log: walang QSO na maipapasa
 Tutti i QSO del log sono già passati come QTC	Naipasa na bilang QTC ang lahat ng QSO sa log
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Handa na ang serye {0} para kay {1}: suriin ito at pindutin muli ang «Ipadala ang mga hanay»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Handa na ang serye {0} para kay {1}: suriin ito at pindutin muli ang «Ipadala lahat»
 Manda scelte	Ipadala ang mga napili
 AGN scelte	AGN ng mga napili
 AGN mancanti	AGN ng mga kulang

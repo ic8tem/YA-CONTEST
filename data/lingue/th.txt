@@ -1477,7 +1477,7 @@ Con {0} no: {1}	กับ {0} ไม่ได้: {1}
 Con {0} il limite di {1} QTC è raggiunto	กับ {0} ถึงขีดจำกัด {1} QTC แล้ว
 Il log è vuoto: nessun QSO da passare	ล็อกว่างเปล่า: ไม่มี QSO ให้ส่ง
 Tutti i QSO del log sono già passati come QTC	QSO ทั้งหมดในล็อกส่งเป็น QTC แล้ว
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	ชุด {0} สำหรับ {1} พร้อมแล้ว: ตรวจแล้วกด «ส่งบรรทัด» อีกครั้ง
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	ชุด {0} สำหรับ {1} พร้อมแล้ว: ตรวจแล้วกด «ส่งทั้งหมด» อีกครั้ง
 Manda scelte	ส่งที่เลือก
 AGN scelte	AGN ที่เลือก
 AGN mancanti	AGN ที่ขาด

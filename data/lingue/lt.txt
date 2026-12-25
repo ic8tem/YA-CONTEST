@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Su {0} negalima: {1}
 Con {0} il limite di {1} QTC è raggiunto	Su {0} pasiekta {1} QTC riba
 Il log è vuoto: nessun QSO da passare	Žurnalas tuščias: nėra QSO perduoti
 Tutti i QSO del log sono già passati come QTC	Visi žurnalo QSO jau perduoti kaip QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Serija {0} stočiai {1} paruošta: patikrinkite ją ir dar kartą paspauskite «Siųsti eilutes»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Serija {0} stočiai {1} paruošta: patikrinkite ją ir dar kartą paspauskite «Siųsti viską»
 Manda scelte	Siųsti pasirinktas
 AGN scelte	Pasirinktų AGN
 AGN mancanti	Trūkstamų AGN

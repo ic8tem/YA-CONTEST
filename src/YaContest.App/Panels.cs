@@ -1137,7 +1137,7 @@ public sealed class QtcPanel : UserControl
         // mai in aria una serie vuota: senza righe si preparano, e si trasmette al clic dopo, quando si sono viste
         if (Filled().Count == 0)
         {
-            if (Prepare()) _w.Toast($"Serie {_group.Text} per {With} pronta: controllala e premi di nuovo «Trasmetti righe»");
+            if (Prepare()) _w.Toast($"Serie {_group.Text} per {With} pronta: controllala e premi di nuovo «Manda tutto»");
             return;
         }
         if (Validate(s, With) is { } err) { Warn(err); return; }

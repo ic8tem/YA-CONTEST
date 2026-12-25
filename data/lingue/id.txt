@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Dengan {0} tidak bisa: {1}
 Con {0} il limite di {1} QTC è raggiunto	Dengan {0} batas {1} QTC sudah tercapai
 Il log è vuoto: nessun QSO da passare	Log kosong: tidak ada QSO untuk diteruskan
 Tutti i QSO del log sono già passati come QTC	Semua QSO di log sudah diteruskan sebagai QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Seri {0} untuk {1} siap: periksa lalu tekan lagi «Kirim baris»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Seri {0} untuk {1} siap: periksa lalu tekan lagi «Kirim semua»
 Manda scelte	Kirim yang dipilih
 AGN scelte	AGN pilihan
 AGN mancanti	AGN yang kurang

@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Z {0} ne: {1}
 Con {0} il limite di {1} QTC è raggiunto	Z {0} je meja {1} QTC dosežena
 Il log è vuoto: nessun QSO da passare	Dnevnik je prazen: ni zvez za predajo
 Tutti i QSO del log sono già passati come QTC	Vse zveze v dnevniku so že predane kot QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Serija {0} za {1} pripravljena: preverite jo in znova pritisnite »Oddaj vrstice«
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Serija {0} za {1} pripravljena: preverite jo in znova pritisnite »Pošlji vse«
 Manda scelte	Pošlji izbrane
 AGN scelte	AGN izbrane
 AGN mancanti	AGN manjkajoče

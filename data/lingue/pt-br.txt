@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Com {0} não: {1}
 Con {0} il limite di {1} QTC è raggiunto	Com {0} foi atingido o limite de {1} QTCs
 Il log è vuoto: nessun QSO da passare	O log está vazio: nenhum QSO para passar
 Tutti i QSO del log sono già passati come QTC	Todos os QSOs do log já foram passados como QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Série {0} para {1} pronta: confira-a e pressione de novo «Transmitir linhas»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Série {0} para {1} pronta: confira-a e pressione de novo «Enviar tudo»
 Manda scelte	Enviar escolhidas
 AGN scelte	AGN escolhidas
 AGN mancanti	AGN das que faltam

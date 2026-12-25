@@ -1477,7 +1477,7 @@ Con {0} no: {1}	לא עם {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	עם {0} הושגה המגבלה של {1} QTC
 Il log è vuoto: nessun QSO da passare	היומן ריק: אין QSO להעברה
 Tutti i QSO del log sono già passati come QTC	כל ה-QSO ביומן כבר הועברו כ-QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	סדרה {0} עבור {1} מוכנה: בדקו אותה ולחצו שוב «שידור השורות»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	סדרה {0} עבור {1} מוכנה: בדקו אותה ולחצו שוב «שלח הכול»
 Manda scelte	שלח נבחרות
 AGN scelte	AGN לנבחרות
 AGN mancanti	AGN לחסרות

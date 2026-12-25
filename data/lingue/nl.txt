@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Niet met {0}: {1}
 Con {0} il limite di {1} QTC è raggiunto	Met {0} is de limiet van {1} QTC's bereikt
 Il log è vuoto: nessun QSO da passare	Het log is leeg: geen QSO's om door te geven
 Tutti i QSO del log sono già passati come QTC	Alle QSO's in het log zijn al als QTC doorgegeven
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Serie {0} voor {1} klaar: controleer haar en druk nogmaals op «Regels zenden»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Serie {0} voor {1} klaar: controleer haar en druk nogmaals op «Alles zenden»
 Manda scelte	Gekozen zenden
 AGN scelte	AGN gekozen
 AGN mancanti	AGN ontbrekende

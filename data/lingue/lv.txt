@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Ar {0} nevar: {1}
 Con {0} il limite di {1} QTC è raggiunto	Ar {0} sasniegta {1} QTC robeža
 Il log è vuoto: nessun QSO da passare	Žurnāls ir tukšs: nav QSO, ko nodot
 Tutti i QSO del log sono già passati come QTC	Visi žurnāla QSO jau ir nodoti kā QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Sērija {0} stacijai {1} ir gatava: pārbaudiet to un vēlreiz nospiediet «Raidīt rindas»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Sērija {0} stacijai {1} ir gatava: pārbaudiet to un vēlreiz nospiediet «Sūtīt visu»
 Manda scelte	Sūtīt izvēlētās
 AGN scelte	Izvēlētās AGN
 AGN mancanti	Trūkstošās AGN

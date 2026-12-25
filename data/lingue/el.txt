@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Με {0} όχι: {1}
 Con {0} il limite di {1} QTC è raggiunto	Με {0} συμπληρώθηκε το όριο των {1} QTC
 Il log è vuoto: nessun QSO da passare	Το log είναι κενό: κανένα QSO για μεταβίβαση
 Tutti i QSO del log sono già passati come QTC	Όλα τα QSO του log έχουν ήδη μεταβιβαστεί ως QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Η σειρά {0} για {1} είναι έτοιμη: έλεγξέ την και πάτησε ξανά «Εκπομπή γραμμών»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Η σειρά {0} για {1} είναι έτοιμη: έλεγξέ την και πάτησε ξανά «Αποστολή όλων»
 Manda scelte	Αποστολή επιλεγμένων
 AGN scelte	AGN επιλεγμένων
 AGN mancanti	AGN για όσες λείπουν

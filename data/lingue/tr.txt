@@ -1477,7 +1477,7 @@ Con {0} no: {1}	{0} ile olmaz: {1}
 Con {0} il limite di {1} QTC è raggiunto	{0} ile {1} QTC sınırına ulaşıldı
 Il log è vuoto: nessun QSO da passare	Log boş: aktarılacak QSO yok
 Tutti i QSO del log sono già passati come QTC	Logdaki tüm QSO'lar zaten QTC olarak aktarıldı
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	{0} serisi {1} için hazır: denetleyip yeniden «Satırları gönder» düğmesine basın
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	{0} serisi {1} için hazır: denetleyip yeniden «Tümünü gönder» düğmesine basın
 Manda scelte	Seçilenleri gönder
 AGN scelte	Seçilenler AGN
 AGN mancanti	Eksikler AGN

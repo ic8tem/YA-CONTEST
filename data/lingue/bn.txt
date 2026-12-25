@@ -1477,7 +1477,7 @@ Con {0} no: {1}	{0}-এর সঙ্গে নয়: {1}
 Con {0} il limite di {1} QTC è raggiunto	{0}-এর সঙ্গে {1}টি QTC-র সীমা পূর্ণ হয়েছে
 Il log è vuoto: nessun QSO da passare	লগ খালি: দেওয়ার মতো কোনো QSO নেই
 Tutti i QSO del log sono già passati come QTC	লগের সব QSO আগেই QTC হিসেবে দেওয়া হয়েছে
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	{1}-এর জন্য সিরিজ {0} প্রস্তুত: যাচাই করে আবার «সারি পাঠান» চাপুন
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	{1}-এর জন্য সিরিজ {0} প্রস্তুত: যাচাই করে আবার «সব পাঠান» চাপুন
 Manda scelte	বাছাগুলো পাঠান
 AGN scelte	বাছাগুলো AGN
 AGN mancanti	বাকিগুলো AGN

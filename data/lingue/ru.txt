@@ -1477,7 +1477,7 @@ Con {0} no: {1}	С {0} нельзя: {1}
 Con {0} il limite di {1} QTC è raggiunto	С {0} достигнут предел: {1} QTC
 Il log è vuoto: nessun QSO da passare	Журнал пуст: нет QSO для передачи
 Tutti i QSO del log sono già passati come QTC	Все QSO журнала уже переданы как QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Серия {0} для {1} готова: проверьте её и нажмите «Передать всё» ещё раз
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Серия {0} для {1} готова: проверьте её и нажмите «Передать всё» ещё раз
 Manda scelte	Передать выбранные
 AGN scelte	AGN выбранных
 AGN mancanti	AGN недостающих

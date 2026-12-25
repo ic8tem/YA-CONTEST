@@ -1477,7 +1477,7 @@ Con {0} no: {1}	不能與 {0} 進行：{1}
 Con {0} il limite di {1} QTC è raggiunto	與 {0} 已達到 {1} 則 QTC 的上限
 Il log è vuoto: nessun QSO da passare	日誌為空：沒有可傳出的 QSO
 Tutti i QSO del log sono già passati come QTC	日誌中的所有 QSO 都已作為 QTC 傳出
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	給 {1} 的組 {0} 已準備好：請檢查並再次按「傳送各行」
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	給 {1} 的組 {0} 已準備好：請檢查並再次按「全部傳送」
 Manda scelte	傳送所選行
 AGN scelte	所選行 AGN
 AGN mancanti	缺少的行 AGN

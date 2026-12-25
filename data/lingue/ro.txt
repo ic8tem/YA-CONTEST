@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Cu {0} nu: {1}
 Con {0} il limite di {1} QTC è raggiunto	Cu {0} s-a atins limita de {1} QTC
 Il log è vuoto: nessun QSO da passare	Logul este gol: niciun QSO de transmis
 Tutti i QSO del log sono già passati come QTC	Toate QSO-urile din log au fost deja transmise ca QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Seria {0} pentru {1} este gata: verific-o și apasă din nou „Transmite rândurile”
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Seria {0} pentru {1} este gata: verific-o și apasă din nou „Trimite tot”
 Manda scelte	Trimite cele alese
 AGN scelte	AGN alese
 AGN mancanti	AGN lipsă

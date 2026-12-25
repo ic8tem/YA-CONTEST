@@ -1477,7 +1477,7 @@ Con {0} no: {1}	Nie met {0} nie: {1}
 Con {0} il limite di {1} QTC è raggiunto	Met {0} is die perk van {1} QTC's bereik
 Il log è vuoto: nessun QSO da passare	Die logboek is leeg: geen QSO's om oor te dra nie
 Tutti i QSO del log sono già passati come QTC	Al die QSO's in die logboek is reeds as QTC's oorgedra
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Reeks {0} vir {1} gereed: gaan dit na en druk weer «Stuur reëls»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Reeks {0} vir {1} gereed: gaan dit na en druk weer «Stuur alles»
 Manda scelte	Stuur gekoses
 AGN scelte	Gekoses AGN
 AGN mancanti	Ontbrekendes AGN

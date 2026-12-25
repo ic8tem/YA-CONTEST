@@ -1477,7 +1477,7 @@ Con {0} no: {1}	S {0} ne: {1}
 Con {0} il limite di {1} QTC è raggiunto	S {0} je dosažen limit {1} QTC
 Il log è vuoto: nessun QSO da passare	Deník je prázdný: žádná spojení k předání
 Tutti i QSO del log sono già passati come QTC	Všechna spojení z deníku už byla předána jako QTC
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	Série {0} pro {1} připravena: zkontrolujte ji a znovu stiskněte «Vyslat řádky»
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	Série {0} pro {1} připravena: zkontrolujte ji a znovu stiskněte «Poslat vše»
 Manda scelte	Poslat vybrané
 AGN scelte	AGN vybraných
 AGN mancanti	AGN chybějících

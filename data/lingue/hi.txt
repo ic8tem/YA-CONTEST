@@ -1477,7 +1477,7 @@ Con {0} no: {1}	{0} के साथ नहीं: {1}
 Con {0} il limite di {1} QTC è raggiunto	{0} के साथ {1} QTC की सीमा पूरी हो गई
 Il log è vuoto: nessun QSO da passare	लॉग खाली है: देने के लिए कोई QSO नहीं
 Tutti i QSO del log sono già passati come QTC	लॉग के सभी QSO पहले ही QTC के रूप में दिए जा चुके हैं
-Serie {0} per {1} pronta: controllala e premi di nuovo «Trasmetti righe»	{1} के लिए श्रृंखला {0} तैयार है: जाँचें और फिर «पंक्तियाँ भेजें» दबाएँ
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	{1} के लिए श्रृंखला {0} तैयार है: जाँचें और फिर «सब भेजें» दबाएँ
 Manda scelte	चुनी हुई भेजें
 AGN scelte	चुनी हुई AGN
 AGN mancanti	बाकी AGN

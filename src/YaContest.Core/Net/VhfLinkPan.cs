@@ -32,7 +32,7 @@ public sealed class VhfLinkXvtr
 /// <summary>Stato della radio e impostazioni del panadapter, dal principale.</summary>
 public sealed class VhfLinkRig
 {
-    public const string SourceSdrplay = "sdrplay", SourceIc7610 = "ic7610";
+    public const string SourceSdrplay = "sdrplay", SourceIc7610 = "ic7610", SourceTci = "tci", SourceExtIo = "extio";
     [JsonPropertyName("t")] public string T { get; set; } = "rig";
     /// <summary>Frequenza vera della radio (kHz).</summary>
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
@@ -53,7 +53,16 @@ public sealed class VhfLinkRig
     [JsonPropertyName("icomOffsetHz")] public double IcomOffsetHz { get; set; }
     [JsonPropertyName("icomInvert")] public bool IcomInvert { get; set; }
     [JsonPropertyName("icomD3xx")] public string IcomD3xxPath { get; set; } = "";
+    [JsonPropertyName("tci")] public string TciAddress { get; set; } = "";
+    [JsonPropertyName("tciRx")] public int TciReceiver { get; set; }
+    [JsonPropertyName("tciRate")] public int TciRate { get; set; } = 192000;
+    [JsonPropertyName("extioDll")] public string ExtIoDll { get; set; } = "";
+    [JsonPropertyName("extioGui")] public bool ExtIoGui { get; set; } = true;
+    [JsonPropertyName("extioSet")] public string ExtIoSettingsFile { get; set; } = "";
     [JsonPropertyName("skimCh")] public int SkimMaxChannels { get; set; } = 12;
+    /// <summary>Il contest ha il CW / la RTTY: se no lo skimmer di quel modo non serve.</summary>
+    [JsonPropertyName("skimCw")] public bool SkimCw { get; set; } = true;
+    [JsonPropertyName("skimRtty")] public bool SkimRtty { get; set; }
     [JsonPropertyName("skimSnr")] public double SkimMinSnrDb { get; set; } = 10;
     /// <summary>Il principale cede l'SDR al modulo quando lo chiede (impostazione «Panadapter nel modulo VHF»).</summary>
     [JsonPropertyName("lend")] public bool Lend { get; set; } = true;
@@ -128,6 +137,8 @@ public sealed class VhfLinkSkimSpot
     [JsonPropertyName("call")] public string Call { get; set; } = "";
     [JsonPropertyName("loc")] public string Loc { get; set; } = "";
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    /// <summary>"CW" o "RTTY".</summary>
+    [JsonPropertyName("mode")] public string Mode { get; set; } = "CW";
     [JsonPropertyName("wpm")] public double Wpm { get; set; }
     [JsonPropertyName("snr")] public double SnrDb { get; set; }
     [JsonPropertyName("beacon")] public bool Beacon { get; set; }

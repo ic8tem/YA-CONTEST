@@ -10,14 +10,12 @@ namespace YaContest.App;
 public sealed partial class AppServices
 {
     Ic7610Iq? _icom;
-    /// <summary>Lo skimmer con l'IC-7610 riceve l'I/Q ridotto di 4 volte: 480 kS/s, circa ±240 kHz intorno alla radio.</summary>
-    const int IcomSkimDecim = 4;
     string _icomStatus = "";
 
     /// <summary>Il panadapter (e lo skimmer) prendono l'I/Q dall'IC-7610 invece che da SDRplay.</summary>
     bool PanFromIcom => _s.PanSource == Settings.PanSourceIc7610;
     /// <summary>La sorgente I/Q accesa del panadapter, se c'è.</summary>
-    IIqSource? PanDevice => PanFromIcom ? _icom : _sdr;
+    IIqSource? PanDevice => PanFromIcom ? _icom : PanFromRig ? null : _sdr;
     /// <summary>Transverter fra la sorgente I/Q del panadapter e la frequenza vera.</summary>
     Transverter PanXvtr => PanFromIcom || PanFromRig ? RigXvtr : SdrXvtr;
 
@@ -25,12 +23,12 @@ public sealed partial class AppServices
     public bool PanCenterFollowsRig => PanFromIcom || PanFromRig;
 
     /// <summary>Nome della sorgente del panadapter per titoli e messaggi.</summary>
-    public string PanSourceName => PanFromIcom ? "IC-7610" : PanFromRig ? (RemoteActive ? "radio remota (IP-TRX-CTRL)" : "scopio della radio") : "SDRplay";
+    public string PanSourceName => PanFromIcom ? "IC-7610" : PanFromRig ? (RemoteActive ? "radio remota (IP-TRX-CTRL)" : "scopio della radio") : YaContest.Panadapter.IqSources.Name(SdrKind);
 
     /// <summary>Testo del panadapter finché non arrivano dati (stato dell'IC-7610 o dell'SDRplay).</summary>
     public string PanadapterWaitText => PanFromRig ? RigPanWaitText() : PanFromIcom
         ? (_icom == null ? "IC-7610 spento" : "IC-7610: " + (_icomStatus.Length > 0 ? _icomStatus : "in attesa dei dati I/Q…"))
-        : _sdr != null ? "In attesa dei dati dell'SDR…" : "SDRplay spento";
+        : _sdr == null ? PanSourceName + " spento" : _sdrStatus.Length > 0 ? PanSourceName + ": " + _sdrStatus : "In attesa dei dati dell'SDR…";
 
     /// <summary>True se la libreria D3XX di FTDI si trova (percorso delle impostazioni o percorsi standard).</summary>
     public static bool D3xxInstalled(string? path) => D3xxNative.Installed(path);
@@ -48,8 +46,7 @@ public sealed partial class AppServices
             Func<ID3xx> lib = fake ? FakeIcom : Ic7610Iq.NativeLibraryLoader(_s.Ic7610D3xxPath);
             var dev = new Ic7610Iq(lib, _s.Ic7610InvertIq);
             dev.SetCenterHz(IcomCenterHz);
-            var dec = new IqDecimator(IcomSkimDecim);   // lo skimmer lavora su ±240 kHz: un quarto delle FFT
-            dev.Samples += (i, q, n) => { _pan?.Push(i, q, n, Ic7610Iq.Rate); var sk = _skim; if (sk != null) dec.Process(i, q, n, sk.Push); };
+            dev.Samples += (i, q, n) => { _pan?.Push(i, q, n, Ic7610Iq.Rate); _skimmers.Push(i, q, n, Ic7610Iq.Rate, dev.CenterHz); };
             dev.StatusChanged += st => { _icomStatus = st; Ui(() => { if (_icom == dev) _w.Toast("IC-7610: " + st); }); };
             dev.Start();   // libreria assente: eccezione qui; radio assente: si riprova da soli
             _icom = dev;
@@ -101,15 +98,19 @@ public sealed partial class AppServices
         d.Invert = _s.Ic7610InvertIq;
         var c = IcomCenterHz;
         if (Math.Abs(c - d.CenterHz) < 1) return;
-        d.SetCenterHz(c);
-        _skim?.Retune();   // le portanti sono altrove rispetto al centro
+        d.SetCenterHz(c);   // gli skimmer si azzerano da soli al cambio del centro
     }
 
     /// <summary>Sorgente cambiata nelle impostazioni mentre il panadapter è aperto: si chiude la vecchia e si apre la nuova.</summary>
     public void PanadapterSourceChanged()
     {
         if (_pan == null) return;
-        if (!PanFromRig && PanFromIcom == (_icom != null)) { PanFollowRig(); return; }
+        if (_panOpenSource == _s.PanSource)
+        {
+            PanFollowRig();
+            if (!PanFromIcom && !PanFromRig) { try { OpenSdrDevice(); } catch (Exception ex) { _w.Toast("Panadapter: " + ErrorText.Of(ex)); } }   // stesso tipo, altro indirizzo o altra DLL
+            if (!PanFromRig) return;
+        }
         ClosePanadapter();
         if (!OpenPanadapter()) _w.ClosePanadapterWindow();   // la nuova sorgente non parte: il motivo è già nel messaggio
     }

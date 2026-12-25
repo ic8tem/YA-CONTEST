@@ -1,0 +1,13 @@
+EXPORTS
+InitHW
+OpenHW
+CloseHW
+StartHW
+StopHW
+SetHWLO
+GetHWLO
+GetHWSR
+GetStatus
+SetCallback
+ExtIoSetSetting
+ExtIoGetSetting

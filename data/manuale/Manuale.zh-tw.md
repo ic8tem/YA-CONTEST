@@ -24,7 +24,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF �
 
 **主要致謝。** RTTY 引擎：OK2ZAW 的 IonoTTY（GPL-3）。解碼器 C：e04 的 DeepRTTY。CW 解碼器：IZ0JNY 的 CWKey（GPL-3），與 IC8TEM 共同開發；e04 的 DeepCW（MIT），使用 ONNX Runtime。CAT 和旋轉器：Hamlib（LGPL）。旋轉器協定和 CALL3 來自 IC8TEM 的 YA-ROT。Icom 網路連線：移植自 wfview。國家/實體：AD1C 的 cty.dat。CQ 和 ITU 分區邊界：HB9HIL（MIT）。介面：Avalonia；字型 Inter 和 Roboto Mono。靈感來源：QARTest（IK3QAR）、N1MM Logger+、CT（K1EA）。完整清單見第 19 章。
 
-> ⚠ 注意: 這是測試版（0.1.x）。競賽清單中標有 «da verificare»（待核實）的競賽規則，須在比賽前與官方規則核對。
+> ⚠ 注意: 競賽清單中標有 «da verificare»（待核實）的競賽規則，須在比賽前與官方規則核對。
 
 ## 2. 安裝與首次啟動
 
@@ -247,11 +247,13 @@ sudo apt update && sudo apt install ya-contest
 
 ### 新增競賽
 
-**File › Nuovo contest…**（檔案 › 新增競賽…）開啟競賽清單。在 **Cerca**（搜尋）框中輸入名稱或 Cabrillo 代碼的一部分。每行顯示名稱、Cabrillo 代碼、模式、時間和規則版本。右側可選擇範圍（**Tutti**（全部）、**HF**、**VHF / UHF / SHF**）和檢視：**清單**（每個競賽兩行，預設）或**表格**（每個競賽一行，欄位為競賽、Cabrillo、模式、波段、時間；按一下欄標題排序，再按一下反向；滑鼠停留時顯示完整文字）。所選檢視會儲存。僅限其他國家電台參加的競賽，或從你的國家參加不得分的競賽，以**灰色**顯示，並在名稱旁註明原因（例如 «in classifica solo stazioni in Germania»，即僅德國電台參加排名；«da fuori W/VE non si fanno punti»，即 W/VE 以外不得分）；國家取自 **Stazione**（電台）中的呼號。這些競賽仍可選擇。**Apri**（開啟）或按兩下：以新日誌開啟競賽，在日誌資料夾中生成 `CODICE_AAAAMMGG_HHMM.yalog`。
+**File › Nuovo contest…**（檔案 › 新增競賽…）開啟競賽清單。在 **Cerca**（搜尋）框中輸入名稱或 Cabrillo 代碼的一部分。清單是一張表格，每個競賽一行：**Data**（日期，即下一次舉行的日期）、**Contest**（競賽）、**Cabrillo / titolo EDI**（Cabrillo / EDI 標題，即寫入日誌檔案的名稱）、**Modi**（模式）、**Bande**（波段）、**Ore**（時數）。按一下欄標題排序，再按一下反向；預設從今天起按日期排序，所選排序會儲存。以一般字體顯示的日期是已公布的日期；**≈** 表示根據競賽規則推算（例如「三月的第二個完整週末」），有待確認；斜體表示只知道月份的競賽（«giorno da fissare»，即日期待定），以及排在最後的、只知道往屆日期的競賽。滑鼠停在某一行上會顯示規則文字。右側可選擇範圍（**Tutti**（全部）、**HF**、**VHF / UHF / SHF**）和日期（**Tutte le date**（所有日期）、**Solo date accertate**（僅已確認的日期）、**Prossimi 30 giorni**（未來 30 天））。僅限其他國家電台參加的競賽，或從你的國家參加不得分的競賽，以**灰色**顯示，並在名稱旁註明原因（例如 «in classifica solo stazioni in Germania»，即僅德國電台參加排名；«da fuori W/VE non si fanno punti»，即 W/VE 以外不得分）；國家取自 **Stazione**（電台）中的呼號。這些競賽仍可選擇。
 
 啟動時程式會重新開啟上次的競賽和日誌。如果開啟競賽時未指定日誌，檔案為 `CODICE_AAAA.yalog`。
 
-**File › Apri log…**（檔案 › 開啟日誌…）開啟現有的 `.yalog` 日誌；競賽由檔名（第一個 «_» 之前的部分）確定。
+**開始之前的基本資料。** 選好競賽並按 **Avanti**（下一步）（或按兩下）後，會開啟一個表單，填寫將寫入 Cabrillo 或 EDI 的資料：呼號、網格座標、分區、功率、天線、地址、本競賽交換資訊中用到的資料（省份、分部、IOTA、會員編號）、波段和模式、姓名、電子郵件、俱樂部、操作員、類別或 EDI 組別。其中已填好你上次在該競賽中使用的值，若沒有則為通用值；**Rimetti i dati di Impostazioni › Stazione**（還原 設定 › 電台資訊 中的資料）可還原為通用值。變更呼號（例如 EA8/IC8XYZ）後，分區會重新計算。將要建立的檔案名稱顯示在網格座標下方。**Apri il contest**（開啟競賽）建立日誌；按 **Annulla**（取消）則保持原來的競賽開啟。
+
+**File › Apri log…**（檔案 › 開啟日誌…）開啟既有的 `.yalog` 日誌：競賽、呼號、網格座標和類別都會恢復為製作該日誌時的內容，因為它們寫在日誌裡。
 
 開啟競賽時：
 
@@ -262,11 +264,11 @@ sudo apt update && sudo apt install ya-contest
 
 ### 日誌檔案
 
-`.yalog` 日誌是隻追加的文字檔案：每次輸入、修改、刪除和 QTC 都作為一行立即寫入磁碟。即使電腦斷電，最多隻丟失正在進行的 QSO；崩潰後寫了一半的行在重新讀取時會被跳過。**File › Apri cartella dei log**（檔案 › 開啟日誌資料夾）開啟該資料夾。
+`.yalog` 日誌是隻追加的文字檔案：每次輸入、修改、刪除和 QTC 都作為一行立即寫入磁碟。檔案名稱為 `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`，例如 `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog`（「/」變為「-」）：同一競賽的兩個日誌，一個在家操作、一個攜帶式運作，從檔名就能區分。如果在日誌開啟時更正呼號或網格座標，檔案名稱也會隨之改變（多人操作時除外）。第一行是日誌的基本資料。用以前版本製作的日誌保留原來的名稱，並在你第一次開啟時寫入這些資料。即使電腦斷電，最多隻丟失正在進行的 QSO；崩潰後寫了一半的行在重新讀取時會被跳過。**File › Apri cartella dei log**（檔案 › 開啟日誌資料夾）開啟該資料夾。
 
 ### 本競賽的資料和類別
 
-**Impostazioni › Dati e categoria di questo contest…**（設定 › 本競賽的資料和類別…）包含 Cabrillo、EDI 和線上得分的標頭。最上方是 **Stazione in questo contest**（本競賽中的電台）：只在本競賽中使用的呼號和網格座標（預設為 **Impostazioni › Stazione**（設定 › 電台資訊）中的通用值；例如特殊呼號或攜帶式運作時的網格座標）。在電台列中，頻率之前顯示目前開啟競賽的呼號和網格座標。每個競賽有各自的值；第一次使用時以當前值為起點。
+**Impostazioni › Dati e categoria di questo contest…**（設定 › 本競賽的資料和類別…）包含 Cabrillo、EDI 和線上得分的標頭。最上方是 **Stazione in questo contest**（本競賽中的電台）：只在本競賽中使用的呼號和網格座標（預設為 **Impostazioni › Stazione**（設定 › 電台資訊）中的通用值；例如特殊呼號或攜帶式運作時的網格座標）。在電台列中，頻率之前顯示目前開啟競賽的呼號和網格座標。這些資料與新增競賽前開啟的表單相同，並且**屬於目前開啟的日誌**：變更它們不會影響其他日誌。與通用值相同的項目，會在你變更 **Impostazioni › Stazione** 時隨之改變。
 
 | 選項 | 作用 |
 |---|---|
@@ -283,6 +285,10 @@ sudo apt update && sudo apt install ya-contest
 | Tempo（時間） | —、6-HOURS、8-HOURS、12-HOURS、24-HOURS（僅當規則有規定時） |
 
 類別還用於多人操作時選擇發射規則（第 12 章）。使用 **CLASSIC** 附加類別（CQ WW 和 CQ WPX）時，程式會在正常得分旁自動計算 Classic 得分（第 5 章，*活動時間和休息*）；類別中沒有 CLASSIC 一詞則不計算。Cabrillo 中寫入你所選的類別。在 IOTA 中，已儲存的 DXPEDITION 一詞會保留。
+
+**電台日誌。** **File › Log di stazione**（檔案 › 電台日誌）開啟競賽之外日常使用的日誌：只有一個檔案 `STATION_log.yalog`，永不結束。它沒有得分、乘數，也沒有重複。可輸入呼號、訊號報告、姓名、QTH 和備註；輸入欄下方顯示 «Mai collegato»（從未通聯），或你與該電台通聯過幾次、在什麼時候。
+
+**File › Copia questo contest nel log di stazione**（檔案 › 將本競賽複製到電台日誌）加入目前競賽的 QSO，並跳過已有的 QSO。
 
 ## 5. 輸入 QSO
 
@@ -582,7 +588,7 @@ F1–F12 鍵（或輸入行右側的按鈕）傳送當前模式的巨集：CW、
 
 | 鍵 | 作用 |
 |---|---|
-| Enter | 傳送所輸入的文字（若 RTTY 巨集的自動換行開啟，則前後加換行）並清空輸入框 |
+| Enter，或面板中的紅色 **TX** 按鈕 | 傳送所輸入的文字（若 RTTY 巨集的自動換行開啟，則前後加換行）並清空輸入框 |
 | Shift+Enter | 在輸入框內換行，不發射 |
 | Esc | 清空輸入框 |
 | Ctrl+K、Alt+K | 在 RTTY 中把游標移到輸入框 |
@@ -663,7 +669,11 @@ AFC、ATC、{ }、mark 和 shift 立即生效並被儲存。
 
 ### WAE RTTY 中的 QTC
 
-QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接收文字中的 `hhmm NOMINATIVO numero` 行會自動填入 QTC 表（第 9 章）。而在接收狀態下開啟 **QTC 視窗**（Alt+Q）時，按一下收到文字中的一行會將整行複製到視窗的第一個空行：可識別 `1234 DL1ABC 567`、`1234/DL1ABC/567`、`1234-DL1ABC-567`（時間 3–4 位，編號 1–4 位）；按一下 `QTC 3/10` 會填寫組資訊。行的格式今後可以按其他程式的格式調整。
+QTC 工作階段（Ctrl+Z）處於接收狀態時，接收文字中的各行會自動填入表格，無論用空格（`0000 IC8TEM 999`）、連字號（`0000-IC8TEM-999`）還是斜線分隔；組頭 `QTC 43/8` 會填寫組資訊。
+
+這些行由一個在電腦本機執行、無需網際網路的小型**神經網路**尋找：即使某個字元損壞或周圍有其他文字，它也能辨識時間、呼號和號碼。它有把握的行變為綠色，其餘變為**黃色**：請查看文字，然後按 **OK** 確認，或請求 **AGN**。如果同一行收到兩次而內容不同，則保持黃色，直到兩份一致為止。
+
+> ⚠ 注意: 接收錯誤較多時，綠色的行也可能有誤：一個字元變成另一個同樣可能的字元（DL5JS → DL6JS），從文字中看不出來。有疑問時請求 AGN。該網路是用電腦產生的 RTTY 文字訓練的，而不是用實際空中訊號的錄音。
 
 ## 9. SSB、語音訊息和 QTC
 
@@ -737,28 +747,63 @@ QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接�
 
 ### QTC（WAE）
 
-在 WAE 競賽中，**QTC (WAE)** 面板用於傳送和接收 QTC。**Ctrl+Z** 開啟和關閉 QTC 模式，也可在面板中操作；如果面板位於索引標籤中，該索引標籤會切到前景。
+在 WAE 競賽中，用 **Ctrl+Z** 開啟 **QTC 工作階段**；關閉時其面板不顯示。每按一次 Ctrl+Z 就進入下一個狀態：**接收**、**傳送**、關閉。規則不允許的方向會被跳過：在 CW 和 SSB 中，歐洲電台只有接收，歐洲以外的電台只有傳送。用滑鼠時，輸入欄旁有兩個按鈕 **Ricevi QTC**（接收 QTC）和 **Trasmetti QTC**（傳送 QTC），僅在 WAE 競賽中出現；已開啟的按鈕為綠色，再按一下則關閉。
 
-| 元素 | 作用 |
+你從哪個電台接收、或向哪個電台傳送，由左下方 **Nominativo**（呼號）欄中的電台決定。
+
+**組。** `QTC 43/8` 表示：第 43 組，含 8 個 QTC。第一個數字是從 1 開始遞增的組號，由傳送方給出；它與 QSO 的序號無關。傳送時由程式填寫，接收時由你輸入（或由程式從 RTTY 文字中讀取）。
+
+**顏色。** 每個格子在缺少內容時為紅色，不合理或需要檢查時為黃色，**資料合理時為綠色**：時間在 0000 到 2359 之間，呼號看起來合理，號碼為 1 到 4 位。綠色表示「寫法上可能」，而不是「抄收正確」：把 5 抄成 6 仍然是綠色。接收時，既不在 MASTER.SCP 也不在日誌中的呼號保持黃色；如果它是正確的，該行照樣可以儲存。
+
+**接收**
+
+| 按鈕 | 作用 |
 |---|---|
-| Stazione（電台） | 與誰交換 QTC；開啟時自動填入呼號欄中的呼號 |
-| Serie/n（組/條數） | 組號和行數（例如 12/7） |
-| Invio / Ricezione（傳送 / 接收） | 你是傳送還是接收 QTC |
-| 資訊行 | 與該電台已交換的 QTC 數和剩餘數（規則上限，WAE 中為 10） |
-| 10 行 | hhmm、呼號、號碼 |
-| Prepara dal log（從日誌準備） | 用尚未作為 QTC 傳送的 QSO（不含與該電台本身的 QSO）填充各行，直到剩餘上限；填寫組號並切換到 Invio。如果 «Stazione»（電台）為空，則選擇日誌中規則允許向其傳送 QTC 的最後一個電台；如果無法傳送，會說明原因。各行為空時切換到 Invio，效果相同 |
-| Trasmetti righe（傳送各行） | 傳送 `QTC serie serie` 和各行；如果各行為空，則先準備各行，再按一下時才傳送 |
-| Registra serie（記錄本組） | 記錄 QTC 並清空各行 |
+| Pronto（準備好） | 告訴對方你可以接收（`QRV`） |
+| Intest. AGN（組頭 AGN） | 請求重發組頭，即組號和 QTC 數量 |
+| AGN 1 … AGN 10 | 請求重發該行；重新收到後取代原來的行 |
+| AGN mancanti（缺少的行 AGN） | 一次請求重發所有缺少或黃色的行；也可用左側的編號自行選擇 |
+| Tutto AGN（全部 AGN） | 請求重發整組 |
+| Roger（確認收到） | 確認收到該行；在 CW 和 SSB 中，在號碼上按 Enter 時自動發出 |
+| OK | RTTY 中：黃色的行無誤，予以確認 |
+| Salva（儲存） | 將 QTC 寫入日誌 |
 
-記錄前會檢查：對方電台呼號、«號碼/行數» 格式的組與實際填寫的行數一致、hhmm 時間有效（3 位數字前面補 0 變為 4 位）、號碼存在、每個電台的上限。QTC 計入得分和 Cabrillo。
+在 **CW** 和 **SSB** 中，輸入對方口述的行，並在號碼上按 **Enter**：隨即發出確認（CW 中只發 `R`），游標移到下一行。在 SSB 中可用口頭確認，也可播放在按鈕上按右鍵選定的 WAV 檔案。在 **RTTY** 中，各行由接收文字自動填寫（見 RTTY 一章）。
 
-**日誌中的 QTC。** 每則 QTC 在日誌中單獨占一行，按時間順序排列，並以不同顏色顯示：Modo（模式）欄顯示 «QTC»，Nominativo（呼號）欄顯示與你交換該 QTC 的電台，交換資訊各欄顯示組號、時間、呼號和號碼，行末顯示 «QTC ricevuto»（收到的 QTC）或 «QTC mandato»（送出的 QTC）。按兩下或按右鍵可修改，按 Del 可刪除；Ctrl+Shift+Z 可復原。
+**傳送。** 開啟時各行已經準備好，取自尚未傳出的最早的 QSO：每個電台最多 10 個，絕不包括與該電台本身的 QSO。
+
+| 按鈕 | 作用 |
+|---|---|
+| Pronto?（準備好了嗎？） | 詢問對方是否準備好（`QRV QTC?`，RTTY 中為 `R U QRV BK`） |
+| Manda intest.（傳送組頭） | 傳送或重發組頭 |
+| Manda 1 … Manda 10（傳送 1 … 10） | 傳送或重發該行；✓ = 已傳送 |
+| Manda tutto（全部傳送） | 僅限 RTTY：傳送組頭、所有行和確認請求 |
+| Manda scelte（傳送所選行） | 重發用左側編號選取的行 |
+| Prepara dal log（從日誌準備） | 重新編排該組 |
+| Salva（儲存） | 將 QTC 寫入日誌 |
+
+在 CW 和 SSB 中逐行進行：按 Enter 傳送該行並移到下一行，你等待對方確認。在 SSB 中由你口頭唸出；如果有字母和數字的 WAV 檔案，則由程式播報。
+
+在 RTTY 中，每個 QTC **單獨占一行**發出：
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**儲存。** 只有按 «Salva»（儲存）後，QTC 才會寫入日誌並增加得分：每個 QTC 雙方各得 1 分。儲存前會檢查呼號、組、時間、號碼、重複項以及每個電台 10 個的上限。如果行數少於對方所報的數量，程式會提示；再按一次 «Salva» 即可保留已抄收的行。在 Cabrillo 中它們輸出為 `QTC:` 行。
+
+確認、AGN、準備好和結束的文字，可在相應按鈕上按右鍵修改。
+
+**日誌中的 QTC。** 每則 QTC 在日誌中單獨占一行，按時間順序排列，並以不同顏色顯示：Modo（模式）欄顯示 «RQTC»（收到）或 «SQTC»（送出），與 N1MM 相同，Nominativo（呼號）欄顯示與你交換該 QTC 的電台，交換資訊各欄顯示組號、時間、呼號和號碼，行末顯示 «QTC ricevuto»（收到的 QTC）或 «QTC mandato»（送出的 QTC）。按兩下或按右鍵可修改，按 Del 可刪除；Ctrl+Shift+Z 可復原。
 
 **QTC 視窗（Alt+Q）。** 為呼號欄中的呼號（若為空則為最後一個 QSO）開啟一個單獨的視窗。歐洲電台開啟時處於 **Ricezione**（接收）狀態：組中已有可能的行數（例如 «/10»，如果你已收到 7 個則為 «/3»），游標停在組編號上，該編號由傳送方給出；超出每個電台 10 個 QTC 上限的行被停用。在 CW 和 SSB 中輸入對方口述的各行（在編號上按 Enter = 下一行）；在 RTTY 中按一下收到文字中的行，或把它們貼上到 «Riga»（行）欄中。**Ctrl+Enter** 記錄該組。在歐洲以外（或選擇 «Invio»（傳送）時），視窗從尚未傳出的 QSO **佇列**中準備下一組：最多 10 個，絕不包括與該電台本身的 QSO，在與該電台剩餘的 QTC 數量之內，組編號接在最後發出的編號之後；**Trasmetti serie**（傳送該組）將其發出（`QTC 3/10 3/10 1234 DL1ABC 567 …`），**Segna come passati**（標記為已傳出）將其記錄並準備下一組。
 
 **提醒。** 與仍可給你 QTC 的電台完成 QSO 後，會顯示 «QTC? 3 ancora possibili con W1AW»（與 W1AW 還可再交換 3 個）；**Shift+Alt+Q** 在 CW 或 RTTY 中傳送 «QTC?»（話音中口頭詢問）。輸入呼號時，輸入欄下方的一行顯示 «QTC: 7 ricevuti, 3 ancora possibili»（已收 7 個，還可再交換 3 個）。
 
-**QTC 方向。** CW 和 SSB：只能由歐洲以外的電台發給歐洲電台。RTTY：DARC 規則（§12）規定 «Only QTC traffic must be performed between different continents»，即在不同大洲的電台之間；對歐洲電台來說就等於「只能與世界其他地區」。方向錯誤的 QTC 會被標出，但不會被阻止。
+**QTC 方向。** CW 和 SSB：只能由歐洲以外的電台發給歐洲電台。RTTY：DARC 規則（§12）規定 «Only QTC traffic must be performed between different continents»，即在不同大洲的電台之間；對歐洲電台來說就等於「只能與世界其他地區」。因此歐洲電台可以在 RTTY 中與歐洲以外的全世界交換 QTC，但規則也允許例如日本與美國之間交換：程式遵循規則。
 
 **乘數權重。** 在 WAE 中，新國家在 80 m 上算 ×4，在 40 m 上算 ×3，在 20、15 和 10 m 上算 ×2：輸入欄下方的一行和 band map 會顯示（«+4 molt.»）。對歐洲電台來說，W、VE、VK、ZL、ZS、JA、BY、PY 和亞洲俄羅斯按呼號區計算：可攜的 K1ABC/6 按斜槓後的區（W6）計算。
 
@@ -796,7 +841,7 @@ QTC 模式開啟（Ctrl+Z）且面板處於 «Ricezione»（接收）時，接�
 **與 IP-TRX-CTRL 相同的做法。** 直接連線網路電台時採用了 IP-TRX-CTRL（IC8TEM 編寫）中的幾項方案：
 - Icom：請求資料流時總是帶上電台的完整標識（16 位元組），與 IP-TRX-CTRL 和 MSHV-IC8TEM 一樣：IC-7300MK2 需要這樣做；
 - Icom：從不請求 24 kHz 的音訊（電台接受這種組合，但之後不傳送音訊）：使用 16 或 48 kHz；
-- Icom：**電台的頻譜示波器**（CI-V 命令 27 00，IC-9700、IC-7610、IC-7760、IC-7300MK2、IC-705）經網路 CI-V 資料流到達，成為全景顯示：在 **Impostazioni › Radio › Panadapter › Sorgente**（設定 › 電台 › 全景顯示 › 來源）中選擇«Spettro della radio»（電台頻譜）。示波器資料行不會傳給 Hamlib。如果電台不再傳送（更改了示波器設定），程式會在 5 秒後重新開啟。IC-905 目前沒有網路頻譜示波器；
+- Icom：**電台的頻譜示波器**（CI-V 命令 27 00，IC-9700、IC-7610、IC-7760、IC-7300MK2、IC-705）經網路 CI-V 資料流到達，成為全景顯示：在 **Impostazioni › Radio › Panadapter › Sorgente**（設定 › 電台 › 全景顯示 › 來源）中選擇«Spettro della radio»（電台頻譜）。示波器資料行不會傳給 Hamlib。如果電台不再傳送（更改了示波器設定），程式會在 5 秒後重新開啟；
 - Kenwood TS-890S：發往電台的音訊先做衰減（0.09，open890rc 的測量值，IP-TRX-CTRL 也採用），因為電台遠在 PCM 滿幅之前就達到滿刻度。第一次使用時檢查 ALC。
 
 ### 用 IP-TRX-CTRL 搭建遠端電台站
@@ -857,6 +902,11 @@ IP-TRX-CTRL 圖形用戶端的 MQTT 代理自動發現伺服器、連線埠輪�
 
 > ℹ 說明: Diversity 使用來自音效卡的電台音訊。對於網路電台（LAN 音訊），可以單獨使用 SDR。
 
+**TCI 和 ExtIO。** 全景顯示和 skimmer 的 I/Q 訊號源有四種：SDRplay、IC-7610（見下文）、TCI 和 ExtIO。在 **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q**（設定 › 電台、電鍵器和音訊… › 全景顯示 › I/Q 訊號源）中選擇。
+
+- **TCI（SunSDR 及相容設備）**：I/Q 由 ExpertSDR 經網路送來，不需要其他程式。在 ExpertSDR 中啟用 TCI，檢查 **Indirizzo TCI**（TCI 位址），然後選擇 **TCI: ricevitore**（TCI：接收機，0 = 第一個）和 **TCI: larghezza dell'I/Q**（TCI：I/Q 頻寬，48、96、192 或 384 kHz）。頻譜的中心就是 ExpertSDR 的中心；只有當電台頻率超出接收頻段時，YA-CONTEST 才會移動它。連線中斷時會自動重試。
+- **ExtIO（Winrad/HDSDR 的 DLL，僅限 Windows）**：在 **ExtIO: DLL del ricevitore**（ExtIO：接收機 DLL）中填寫廠商提供的 DLL 的路徑，32 位元或 64 位元均可。YA-CONTEST 不附帶該 DLL，它在獨立的程式中執行：即使它當掉，日誌也照常運作。**ExtIO: finestra della DLL**（ExtIO：DLL 視窗）顯示它的控制介面（增益、天線、取樣率）；它的設定會儲存下來供下次使用。
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…**（檢視 › 全景顯示（SDRplay / IC-7610）…）開啟一個單獨的視窗（可移到另一個螢幕），顯示 SDR 接收的整個頻段（預設 192 kHz）的頻譜（上）和瀑布圖（下），在 CW 之外也可使用：如果 SDR 尚未開啟，會為全景顯示而開啟。
 
 - 上方的刻度是真實頻率，使用變頻器（電台的或 SDR 的）時也一樣；
@@ -881,13 +931,17 @@ IP-TRX-CTRL 圖形用戶端的 MQTT 代理自動發現伺服器、連線埠輪�
 
 開啟時瀑布圖從上往下填滿：在歷史紀錄到達底部之前，下方顯示調色盤中最低的顏色。
 
-**CW 解碼器（skimmer，VHF 競賽；使用 IC-7610 時 HF 也可）。** 在 VHF 競賽中，只要 SDR 在接收（全景顯示開啟或從 SDR 接收 CW），YA-CONTEST 就會自動解碼整個接收頻段內的 CW：找出雜訊之上的窄載波（最強的優先，預設最多同時 12 個），用經典解碼器分別解碼並從中擷取呼號。呼號只有在收到兩次時，或在 MASTER.SCP 認得它的情況下於 CQ、TEST 或 DE 之後收到一次時，才會進入 band map；緊接著發送的網格座標放在旁邊（SKM JN45）。skimmer 的 spot 在呼號前有一個**淺藍色菱形**，右側有 «SKM» 和速度；在全景顯示中標籤帶虛線框，側邊欄中標為 SKM。頻率是載波的真實頻率（含變頻器）。以 **/B** 結尾的呼號是**信標**，信標頻段（144,400–144,500、432,400–432,490、1296,800–1296,994 MHz）中的所有解碼也都是：以**琥珀色**斜體顯示，並帶 «beacon» 字樣；它們既不是新的也不是乘數，Ctrl+上/下會跳過它們，按一下只讓電台過去收聽，不會把呼號填入輸入欄位。全景顯示列中的 **Skimmer** 框用於開啟或關閉（旁邊顯示：開啟的通道數和找到的呼號數）；在 **Impostazioni › Radio, keyer e audio… › Panadapter**（設定 › 電台、電鍵器和音訊… › 全景顯示）中還有**通道**數和**最小 SNR**（預設 10 dB，在約 100 Hz 的通道內測量）。在 500 Hz 頻寬內高出雜訊約 6 dB 的訊號可以很好地解碼；更弱時，或在強 QSB 和不規則手鍵時，可能遺失或弄錯字元：band map 中帶 «?» 的呼號可能有誤（它不在 MASTER.SCP 中，但有相似的呼號）。
+**CW 解碼器（skimmer）。** 無論 HF 還是 VHF，在包含 CW 的競賽中，四種 I/Q 訊號源都可使用：只要 SDR 在接收（全景顯示開啟或從 SDR 接收 CW），YA-CONTEST 就會自動解碼整個接收頻段內的 CW：找出雜訊之上的窄載波（最強的優先，預設最多同時 24 個），用經典解碼器分別解碼並從中擷取呼號。**對方不必在呼叫 CQ：** 在通聯過程中讀到的呼號也會標出，即使天線朝向別處、你只能聽到其中一方。這樣你就可以轉動天線，嘗試與其中一方通聯。呼叫 CQ 的電台帶**實心**菱形和 «CQ» 字樣；正在通聯的電台帶**空心**菱形和 «in QSO»（通聯中）字樣（並不總能知道兩者中誰在發射：«IK1ABC 599012» 是由 IK1ABC 的對方發出的）。讀到兩次的呼號總會進入 band map；只讀到一次的，如果是已知呼號則進入：來源為 MASTER.SCP、網格座標資料庫、日誌、band map、ON4KST 聊天。緊接著發送的網格座標放在旁邊（SKM JN45）。skimmer 的 spot 在呼號前有一個**淺藍色菱形**（實心或空心），右側有 «SKM» 和速度；在全景顯示中標籤帶虛線框，側邊欄中標為 SKM。頻率是載波的真實頻率（含變頻器）。以 **/B** 結尾的呼號是**信標**，信標頻段（144,400–144,500、432,400–432,490、1296,800–1296,994 MHz）中的所有解碼也都是：以**琥珀色**斜體顯示，並帶 «beacon» 字樣；它們既不是新的也不是乘數，Ctrl+上/下會跳過它們，按一下只讓電台過去收聽，不會把呼號填入輸入欄位。全景顯示列中的 **Skimmer CW**（CW 解碼器）框用於開啟或關閉（旁邊顯示：開啟的通道數和找到的呼號數）；在 **Impostazioni › Radio, keyer e audio… › Panadapter**（設定 › 電台、電鍵器和音訊… › 全景顯示）中還有**通道**數和**最小 SNR**（預設 10 dB，在約 100 Hz 的通道內測量）。在 500 Hz 頻寬內高出雜訊約 6 dB 的訊號可以很好地解碼；更弱時，或在強 QSB 和不規則手鍵時，可能遺失或弄錯字元：band map 中帶 «?» 的呼號可能有誤（它不在 MASTER.SCP 中，但有相似的呼號）。
+
+**RTTY 解碼器（skimmer）。** 使用同樣的四種訊號源，在包含 RTTY 的競賽中，它會找出間隔 170 Hz 的音調對，並以 45.45 Bd 同時解碼最多 8 個電台。呼號按與 CW skimmer 相同的規則進入 band map，備註為 «RTTY»。spot 的頻率是 **mark** 的頻率：無論是 FSK 還是 LSB 上的 AFSK，按一下後電台都會調到正確的位置。它用 **Skimmer RTTY**（RTTY 解碼器）框單獨開啟或關閉，該框位於全景顯示列和設定中。
+
+**利用頻譜示波器的 CW 解碼器（測試版）。** 實驗性功能，預設**關閉**。它不需要 SDR，而是嘗試從電台頻譜示波器的資料行中讀出 CW：適用於經 USB 輸出示波器資料的 Icom（IC-7300、IC-7300MK2、IC-705、IC-7610、IC-7760、IC-7850/7851、IC-9700、IC-905、IC-R8600）、連網的 Icom 或 IP-TRX-CTRL。來源選擇«Spettro della radio»（電台頻譜），並勾選 **Skimmer CW dallo scopio (beta)**（利用頻譜示波器的 CW 解碼器（測試版））。經 USB 使用時，需要共用連線埠（內部橋接）、115200 鮑，並在電台上把 **CI-V USB Port** 設為 «Unlink from [REMOTE]»。示波器資料不是 I/Q：每秒只送出很少幾行，而每個點大約需要兩行，因此每秒 20 行時只能讀出每分鐘 12 個詞以內的 CW。框旁邊顯示每秒收到的行數和可讀的最高速度。如果效果不好就把它關閉：其他 skimmer 和日誌不受影響。目前還不能讀取 Kenwood 和 Yaesu 電台的頻譜示波器。
 
 關閉視窗時，如果 CW 不需要，SDR 會關閉。
 
 ### IC-7610：用於全景顯示和解碼器的 USB 3 連接埠 I/Q
 
-IC-7610 背面有一個 **USB 3** 插座，輸出接收機的 I/Q：每秒 1,92 百萬個取樣，即電台頻率兩側約 **±960 kHz**。YA-CONTEST 可以用它取代 SDRplay 作為**全景顯示**和 **CW 解碼器**的訊號源：同樣的頻譜、瀑布圖、spot 標籤，按一下 = QSY，右鍵 = split，縮放。在 HF 上幾乎可以看到整個波段；在 VHF 上，電台工作在轉頻器的中頻時，藉助電台的轉頻器設定（**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**，設定 › 電台、電鍵器和音訊… › 轉頻器 › 在電台上），刻度顯示真實頻率（144 MHz，而不是 28 MHz）。使用 IC-7610 時 CW 解碼器在 HF 上也能工作，只要 **Skimmer** 核取方塊開啟，範圍為電台頻率兩側約 ±200 kHz（供解碼器使用的 I/Q 降為 480 kS/s，以免加重電腦負擔）；在 VHF 競賽中與 SDRplay 相同。diversity 中的 CW 通道仍只屬於 SDRplay。
+IC-7610 背面有一個 **USB 3** 插座，輸出接收機的 I/Q：每秒 1,92 百萬個取樣，即電台頻率兩側約 **±960 kHz**。YA-CONTEST 可以用它取代 SDRplay 作為**全景顯示**以及 **CW 和 RTTY 解碼器**的訊號源：同樣的頻譜、瀑布圖、spot 標籤，按一下 = QSY，右鍵 = split，縮放。在 HF 上幾乎可以看到整個波段；在 VHF 上，電台工作在轉頻器的中頻時，藉助電台的轉頻器設定（**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**，設定 › 電台、電鍵器和音訊… › 轉頻器 › 在電台上），刻度顯示真實頻率（144 MHz，而不是 28 MHz）。使用 IC-7610 時，解碼器的工作範圍為電台頻率兩側約 ±200 kHz（供解碼器使用的 I/Q 降為 480 kS/s，以免加重電腦負擔）。diversity 中的 CW 通道仍只屬於 SDRplay。
 
 **需要什麼。**
 
@@ -898,7 +952,7 @@ IC-7610 背面有一個 **USB 3** 插座，輸出接收機的 I/Q：每秒 1,92 
 
 **設定**（**Impostazioni › Radio, keyer e audio… › Panadapter**）：
 
-- **Sorgente I/Q**（I/Q 訊號源）：SDRplay 或 **IC-7610 (USB 3 I/Q)**；
+- **Sorgente I/Q**（I/Q 訊號源）：選擇 **IC-7610 (USB 3 I/Q)**；
 - **IC-7610: libreria D3XX**（IC-7610：D3XX 程式庫）：留空 = 在標準路徑中尋找該程式庫；否則填寫檔案（例如 `C:\Program Files\FTDI\FTD3XX.dll`、`/usr/local/lib/libftd3xx.so`）或包含它的資料夾。旁邊會顯示是否找到了該程式庫；
 - **IC-7610: spostamento del centro (Hz)**（IC-7610：中心偏移）和 **IC-7610: spettro invertito**（IC-7610：頻譜反轉）：見下文。
 
@@ -1253,6 +1307,13 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 
 > ℹ 說明: 在禁止使用呼號資料庫的競賽（WRTC）中，部分呼號檢查只使用已通聯的呼號，N+1 和 QRZ 關閉。
 
+**競賽結束後的 LoTW 和 QRZ。** **File › Invia i QSO a LoTW e QRZ…**（檔案 › 將 QSO 傳送到 LoTW 和 QRZ…）把目前日誌中尚未傳送的 QSO 傳送到這兩個平台。適用於所有競賽和電台日誌。勾選要傳送到哪裡，然後按 **Invia**（傳送）；每一項下方會顯示結果，已傳送的內容會在日誌中留下標記。
+
+- **LoTW** 透過 ARRL 的 **TQSL** 傳送，你必須已安裝 TQSL 和自己的憑證。請選擇 **Station Location**（必須屬於日誌中使用的呼號）。如果憑證設有密碼，由 TQSL 詢問。
+- **QRZ.com** 需要 **Chiave API del logbook**（日誌簿 API 金鑰），可在 qrz.com 的日誌簿設定中找到。QSO 逐個傳送，每秒約兩個：1000 個 QSO 約需十分鐘。**Ferma**（停止）可中斷；下次會從上次停下的地方繼續。
+
+重複的 QSO 和標為 «Non contare»（不計入）的 QSO 不會傳送。傳送後修改過的 QSO 會重新列入待傳送。**Invia di nuovo anche i QSO già inviati**（已傳送的 QSO 也重新傳送）會從頭開始：QRZ 和 LoTW 能辨識重複項。
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) 是 OK1MLG 的電台日誌簿。開啟 **Invia i QSO a QLog**（將 QSO 傳送到 QLog）（Impostazioni › Rete › QLog — 設定 › 網路 › QLog）後，每個記錄的 QSO 也會進入 QLog 的日誌，適用於所有競賽（重複的不傳送）。**File › Invia tutto il log a QLog**（檔案 › 將整個日誌傳送到 QLog）傳送整個日誌，並跳過 QLog 中已有的 QSO（相同呼號、波段、模式和分鐘）：可以重複執行而不會產生重複記錄。有兩種**方法**：
@@ -1270,12 +1331,12 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 
 | 選單項 | 檔案 |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`，Cabrillo 3，含競賽的標頭和類別、申報得分和 QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | 每個波段一個檔案（REG1TEST），不同波段絕不放在同一檔案中：`NOMINATIVO_145MHz.edi`、`NOMINATIVO_435MHz.edi`、`NOMINATIVO_1_3GHz.edi`…，儲存在你選擇的資料夾中；SSB/CW 中每個 QSO 的模式由兩個報告推出（2 位 = 話音，3 位 = CW）：1 SSB，2 CW，3 發 SSB 收 CW，4 發 CW 收 SSB。混合 QSO 只需改正收到的報告 |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)…（QSL 標籤，用於列印的 CSV） | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio…（得分彙總） | `NOMINATIVO_CONTEST_riepilogo.txt`：按波段的 QSO、分數和乘數，重複，QTC，ODX，總分 |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log`（DATA = 第一個 QSO 的日期），Cabrillo 3，含競賽的標頭和類別、申報得分和 QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | 每個波段一個檔案（REG1TEST），不同波段絕不放在同一檔案中：`NOMINATIVO_LOCATORE_DATA_145MHz.edi`、`…_435MHz.edi`、`…_1_3GHz.edi`…，儲存在你選擇的資料夾中；SSB/CW 中每個 QSO 的模式由兩個報告推出（2 位 = 話音，3 位 = CW）：1 SSB，2 CW，3 發 SSB 收 CW，4 發 CW 收 SSB。混合 QSO 只需改正收到的報告 |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)…（QSL 標籤，用於列印的 CSV） | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio…（得分彙總） | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`：按波段的 QSO、分數和乘數，重複，QTC，ODX，總分 |
 
 Cabrillo 的特殊之處（依各競賽規則）：
 
@@ -1292,7 +1353,7 @@ Cabrillo 的特殊之處（依各競賽規則）：
 
 ### 準備提交的 EDI 日誌
 
-**File › Prepara i log EDI per l'invio…**（檔案 › 準備提交的 EDI 日誌…）立即為每個已工作的波段在 `Documenti/YA-CONTEST/EDI/CONTEST_DATA` 中寫入一個 EDI 檔案（用 **Cambia cartella…**（變更資料夾…）可選擇其他資料夾），另加報告 `NOMINATIVO_CONTEST_controllo.txt`，並像日誌審核機器人（IARU/ARI 機器人、VHFcc、UBN 報告）那樣檢查它們。上方是依波段的彙總：QSO、重複、分數、總分、ODX、組別和類別。下方是提示，依波段排列，錯誤在前：缺少、無效或只有 4 位的網格座標；與資料庫（呼號歷史、MasterVHF、CALL3、vhf.csv：兩者都會顯示）中的不同，或與同一電台在另一波段給出的不同的網格座標；與你相同的網格座標；超出檔案所屬波段的頻率；未標記的重複；超出日期範圍或長於競賽時長的 QSO；缺少、非數字、重複或有缺口的 RST 和序號；與 RST 不符的模式代碼；無效呼號；不完整的標頭（PCall、PWWLo、PSect、PBand、RName、RHBBS 中的電子郵件、多人操作的操作員、TName）；重新計算的分數、合計和 ODX；微波波段上不尋常的距離。在歐洲，競賽期間不變更網格座標：用另一個網格座標發送的 QSO，或 PWWLo 不同的不同波段檔案，都是錯誤。按一下某條提示會在日誌中選取該 QSO（按兩下日誌進行修改）；然後按 **Ricontrolla e riscrivi**（重新檢查並重寫）。如果尚未選擇規則中的組別，視窗會提示，並可透過 **Dati e categoria…**（資料和類別…）選擇。**Apri cartella**（開啟資料夾）顯示可上傳到競賽網站的檔案。
+**File › Prepara i log EDI per l'invio…**（檔案 › 準備提交的 EDI 日誌…）立即為每個已工作的波段在 `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` 中寫入一個 EDI 檔案（用 **Cambia cartella…**（變更資料夾…）可選擇其他資料夾），另加報告 `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`，並像日誌審核機器人（IARU/ARI 機器人、VHFcc、UBN 報告）那樣檢查它們。上方是依波段的彙總：QSO、重複、分數、總分、ODX、組別和類別。下方是提示，依波段排列，錯誤在前：缺少、無效或只有 4 位的網格座標；與資料庫（呼號歷史、MasterVHF、CALL3、vhf.csv：兩者都會顯示）中的不同，或與同一電台在另一波段給出的不同的網格座標；與你相同的網格座標；超出檔案所屬波段的頻率；未標記的重複；超出日期範圍或長於競賽時長的 QSO；缺少、非數字、重複或有缺口的 RST 和序號；與 RST 不符的模式代碼；無效呼號；不完整的標頭（PCall、PWWLo、PSect、PBand、RName、RHBBS 中的電子郵件、多人操作的操作員、TName）；重新計算的分數、合計和 ODX；微波波段上不尋常的距離。在歐洲，競賽期間不變更網格座標：用另一個網格座標發送的 QSO，或 PWWLo 不同的不同波段檔案，都是錯誤。按一下某條提示會在日誌中選取該 QSO（按兩下日誌進行修改）；然後按 **Ricontrolla e riscrivi**（重新檢查並重寫）。如果尚未選擇規則中的組別，視窗會提示，並可透過 **Dati e categoria…**（資料和類別…）選擇。**Apri cartella**（開啟資料夾）顯示可上傳到競賽網站的檔案。
 
 ## 15. 設定（逐個視窗說明）
 
@@ -1453,7 +1514,7 @@ Cabrillo 的特殊之處（依各競賽規則）：
 | Alt+W | 清空輸入行 |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | 復原對日誌的最後修改 |
-| Ctrl+Z | QTC 模式（僅在有 QTC 的競賽中） |
+| Ctrl+Z | QTC 工作階段（WAE 競賽）：先接收，再傳送，然後關閉 |
 | Alt+Q | WAE 的 QTC 視窗：接收，或在歐洲以外發送一組 |
 | Shift+Alt+Q | 在 CW 或 RTTY 中詢問 «QTC?» |
 | Ctrl+K、Alt+K | CW 中為 CW 鍵盤；RTTY 中為自由文字框 |
@@ -1674,8 +1735,8 @@ VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的
 **Panadapter**（全景顯示）標籤（在底部，**Aircraft scatter** 旁邊）顯示與 YA-CONTEST 相同的全景顯示 — 頻譜、瀑布圖、縮放、固定刻度、顏色、叢集標籤、ON4KST 聊天（紫色）和 skimmer — 但在第二個螢幕上，與聊天放在一起。**Stacca in una finestra**（分離為視窗）將其移到單獨的視窗；關閉該視窗後它會回到標籤中。
 
 - **同一時間只有一個程式使用 SDR。** **Apri il panadapter**（開啟全景顯示）向 YA-CONTEST 請求 SDR：那裡的全景顯示（以及來自 SDR 的 CW 接收）會關閉，SDR 在模組中開啟。如果你在 YA-CONTEST 中重新開啟全景顯示，模組會關閉自己的全景顯示，SDR 回到主程式；關閉模組時 SDR 被釋放。要讓 SDR 始終留在主程式中，請在 **Impostazioni › Radio, keyer e audio… › Panadapter**（設定 › 電台、電鍵器和音訊… › 全景顯示）中取消勾選 **Panadapter nel modulo VHF**（VHF 模組中的全景顯示）：模組會收到拒絕及原因。
-- **訊號源和設定**（SDRplay 或 IC-7610、增益、變頻器、IC-7610 的偏移和反轉、skimmer 的通道和閾值）保持為 YA-CONTEST 的設定：模組在連線時接收它們。在模組中只能選擇瀑布圖速度、平均、顏色、刻度、spot 和 skimmer。
+- **訊號源和設定**（SDRplay、IC-7610、TCI 或 ExtIO、增益、變頻器、IC-7610 的偏移和反轉、skimmer 的通道和閾值）保持為 YA-CONTEST 的設定：模組在連線時接收它們。在模組中只能選擇瀑布圖速度、平均、顏色、刻度、spot 和 skimmer。
 - **按一下的動作由 YA-CONTEST 執行**：按一下 = QSY，右鍵 = split（在所按的頻率上 TX；在紅線上右鍵 = 關閉 split），按一下標籤 = QSY 並像在 band map 中一樣把呼號填入輸入欄。規則與主程式相同：在信標頻段內不發射，發射期間不執行任何命令。
-- **CW skimmer**：在模組中對模組收到的 I/Q 執行；呼號進入 YA-CONTEST 的 band map（SKM，信標為琥珀色），並作為標籤回到全景顯示上。
+- **CW 和 RTTY skimmer**：在模組中對模組收到的 I/Q 執行，各有一個核取方塊；呼號進入 YA-CONTEST 的 band map（SKM，信標為琥珀色），並作為標籤回到全景顯示上。
 
 **IC-7610 在 50 MHz 以上。** IC-7610 可接收到 60 MHz（HF 和 6 m）。從 4 m 起（70、144、432 MHz…）需要使用電台的變頻器（**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**（設定 › 電台、電鍵器和音訊… › 變頻器 › 在電台上））：這時刻度顯示真實頻率（IF + 本振），按一下會換算回 IF。如果沒有變頻器，或其本振不能把該波段帶入電台的覆蓋範圍，刻度處會顯示警告 «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …»（IC-7610 在 50 MHz 以上：該波段需要變頻器…）以及按鈕 **Apri le impostazioni…**（開啟設定…）（在 YA-CONTEST 中開啟 Transverter 標籤）；在刻度為真實頻率之前 skimmer 會停止。同樣的規則也適用於 YA-CONTEST 的全景顯示。

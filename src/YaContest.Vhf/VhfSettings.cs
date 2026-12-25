@@ -85,6 +85,8 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public double PanRangeDb { get; set; } = 50;
     public bool PanAutoFloor { get; set; }
     public bool SkimmerOn { get; set; } = true;
+    public bool RttySkimmerOn { get; set; } = true;
+    public bool ScopeSkimmerOn { get; set; }          // il modulo non riceve lo scopio della radio
 
     // finestra
     public double Width { get; set; } = 1400;

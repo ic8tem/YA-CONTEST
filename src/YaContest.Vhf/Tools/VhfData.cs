@@ -1,8 +1,9 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Banche dati dei locatori lette dalle stesse cartelle di YA-CONTEST (dati del profilo, poi data/ e data/db accanto al
 // programma: MasterVHF.dta, CALL3.TXT, vhf*.csv del robot IARU, database EME/GHz, call history) e log dei contest
-// precedenti (file .yalog nella cartella dei log, aperti in sola lettura).
+// precedenti (file .yalog nella cartella dei log, letti senza toccarli: righe JSON del programma, o SQLite).
 using System.Text;
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using YaContest.Core.Data;
 
@@ -83,18 +84,56 @@ public sealed class VhfData
             if (currentSession.Length > 0 && Path.GetFileNameWithoutExtension(f).Equals(currentSession, StringComparison.OrdinalIgnoreCase)) continue;
             try
             {
-                using var cn = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = f, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
-                cn.Open();
-                using var cmd = cn.CreateCommand();
-                cmd.CommandText = "SELECT DISTINCT band FROM qso WHERE call = $c OR call LIKE $a OR call LIKE $b";
-                cmd.Parameters.AddWithValue("$c", baseCall);
-                cmd.Parameters.AddWithValue("$a", baseCall + "/%");
-                cmd.Parameters.AddWithValue("$b", "%/" + baseCall);
-                using var r = cmd.ExecuteReader();
-                while (r.Read()) if (!r.IsDBNull(0)) res.Add(r.GetString(0));
+                if (IsSqlite(f)) SqliteBands(f, baseCall, res); else JsonBands(f, baseCall, res);
             }
             catch (Exception) { }   // log di un'altra versione o bloccato: si salta
         }
         return res;
+    }
+
+    static bool IsSqlite(string f)
+    {
+        using var s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        var h = new byte[15]; int n = s.Read(h, 0, h.Length);
+        return n == h.Length && Encoding.ASCII.GetString(h) == "SQLite format 3";
+    }
+
+    /// <summary>Log del programma: una riga JSON per operazione (add, upd, del); contano i QSO rimasti alla fine.</summary>
+    static void JsonBands(string f, string baseCall, HashSet<string> res)
+    {
+        var qsos = new Dictionary<long, string>();
+        using var s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var r = new StreamReader(s, Encoding.UTF8);
+        while (r.ReadLine() is { } line)
+        {
+            bool del = line.Contains("\"Op\":\"del\"", StringComparison.Ordinal), upd = line.Contains("\"Op\":\"upd\"", StringComparison.Ordinal);
+            // le righe degli altri QSO si saltano senza interpretarle (log lunghi)
+            if (!del && !upd && !line.Contains(baseCall, StringComparison.OrdinalIgnoreCase)) continue;
+            if ((del || upd) && qsos.Count == 0 && !line.Contains(baseCall, StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                using var d = JsonDocument.Parse(line); var o = d.RootElement;
+                if (del) { if (o.TryGetProperty("Id", out var x)) qsos.Remove(x.GetInt64()); continue; }
+                if (!o.TryGetProperty("Q", out var q) || q.ValueKind != JsonValueKind.Object) continue;
+                var id = q.GetProperty("Id").GetInt64();
+                if (MainLink.Base(q.GetProperty("Call").GetString() ?? "").Equals(baseCall, StringComparison.OrdinalIgnoreCase)) qsos[id] = q.GetProperty("Band").GetString() ?? "";
+                else qsos.Remove(id);   // nominativo corretto in un altro
+            }
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException or KeyNotFoundException or FormatException) { }   // riga troncata: si salta
+        }
+        foreach (var b in qsos.Values) if (b.Length > 0) res.Add(b);
+    }
+
+    static void SqliteBands(string f, string baseCall, HashSet<string> res)
+    {
+        using var cn = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = f, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
+        cn.Open();
+        using var cmd = cn.CreateCommand();
+        cmd.CommandText = "SELECT DISTINCT band FROM qso WHERE call = $c OR call LIKE $a OR call LIKE $b";
+        cmd.Parameters.AddWithValue("$c", baseCall);
+        cmd.Parameters.AddWithValue("$a", baseCall + "/%");
+        cmd.Parameters.AddWithValue("$b", "%/" + baseCall);
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) if (!r.IsDBNull(0)) res.Add(r.GetString(0));
     }
 }

@@ -24,7 +24,7 @@ Ko tā dara, īsumā:
 
 **Galvenās pateicības.** RTTY dzinējs: OK2ZAW IonoTTY (GPL-3). Dekoders C: e04 DeepRTTY. CW dekoders: IZ0JNY CWKey (GPL-3), kopā izstrādājis IC8TEM; e04 DeepCW (MIT) ar ONNX Runtime. CAT un rotatori: Hamlib (LGPL). Rotatoru protokoli un CALL3 no IC8TEM YA-ROT. Icom tīklā: pārnests no wfview. Valstis: AD1C cty.dat. CQ un ITU zonu robežas: HB9HIL (MIT). Saskarne: Avalonia; fonti Inter un Roboto Mono. Iedvesma: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Pilns saraksts ir 19. nodaļā.
 
-> ⚠ Uzmanību: Šī ir izmēģinājuma versija (0.1.x). Sacensību noteikumi, kas sacensību sarakstā atzīmēti «da verificare» (jāpārbauda), pirms sacensībām jāsalīdzina ar oficiālo nolikumu.
+> ⚠ Uzmanību: Sacensību noteikumi, kas sacensību sarakstā atzīmēti «da verificare» (jāpārbauda), pirms sacensībām jāsalīdzina ar oficiālo nolikumu.
 
 ## 2. Instalēšana un pirmā palaišana
 
@@ -247,11 +247,13 @@ Saskarnes fonts pilnībā stājas spēkā no nākamās palaišanas; izmērs un f
 
 ### Jaunas sacensības
 
-**File › Nuovo contest…** (Fails › Jaunas sacensības…) atver sacensību sarakstu. Lodziņā **Cerca** (Meklēt) ierakstiet daļu no nosaukuma vai Cabrillo koda. Katrā rindā redzams nosaukums, Cabrillo kods, režīmi, periods un nolikuma versija. Labajā pusē izvēlas tvērumu (**Tutti** (Visas), **HF**, **VHF / UHF / SHF**) un skatu: **saraksts** (divas rindas katrām sacensībām, noklusējums) vai **tabula** (viena rinda katrām sacensībām ar kolonnām Sacensības, Cabrillo, Režīmi, Diapazoni, Kad; klikšķis uz kolonnas virsraksta kārto, vēl viens klikšķis apgriež secību; pilnais teksts parādās, uzvirzot peli). Izvēlētais skats saglabājas. Sacensības, kas paredzētas citas valsts stacijām vai kurās no jūsu valsts punktus negūst, redzamas **pelēkā krāsā** ar iemeslu blakus nosaukumam (piem., «in classifica solo stazioni in Germania» (vērtējumā tikai stacijas Vācijā), «da fuori W/VE non si fanno punti» (ārpus W/VE punktus negūst)); valsti nosaka pēc izsaukuma signāla laukā **Stazione** (Stacija). Tās joprojām var izvēlēties. **Apri** (Atvērt) vai dubultklikšķis: sacensības tiek atvērtas ar jaunu žurnālu `CODICE_AAAAMMGG_HHMM.yalog` žurnālu mapē.
+**File › Nuovo contest…** (Fails › Jaunas sacensības…) atver sacensību sarakstu. Lodziņā **Cerca** (Meklēt) ierakstiet daļu no nosaukuma vai Cabrillo koda. Tā ir tabula, viena rinda katrām sacensībām: **Data** (Datums: nākamā norises reize), **Contest** (Sacensības), **Cabrillo / titolo EDI** (Cabrillo / EDI nosaukums: vārds, ko ieraksta žurnāla failā), **Modi** (Režīmi), **Bande** (Diapazoni), **Ore** (Stundas). Klikšķis uz kolonnas virsraksta kārto, vēl viens klikšķis apgriež secību; pēc noklusējuma secība ir pēc datuma, sākot no šodienas, un izvēle saglabājas. Parastā rakstā rakstīts datums ir publicētais; **≈** nozīmē, ka tas aprēķināts pēc sacensību noteikuma (piem., «marta otrā pilnā nedēļas nogale») un vēl jāapstiprina; slīprakstā ir sacensības, kurām zināms tikai mēnesis («giorno da fissare» (diena vēl jānosaka)), un beigās – tās, kurām zināma tikai jau pagājusi norises reize. Apturot peli uz rindas, parādās nolikuma teksts. Labajā pusē izvēlas tvērumu (**Tutti** (Visas), **HF**, **VHF / UHF / SHF**) un datumus (**Tutte le date** (Visi datumi), **Solo date accertate** (Tikai apstiprināti datumi), **Prossimi 30 giorni** (Nākamās 30 dienas)). Sacensības, kas paredzētas citas valsts stacijām vai kurās no jūsu valsts punktus negūst, redzamas **pelēkā krāsā** ar iemeslu blakus nosaukumam (piem., «in classifica solo stazioni in Germania» (vērtējumā tikai stacijas Vācijā), «da fuori W/VE non si fanno punti» (ārpus W/VE punktus negūst)); valsti nosaka pēc izsaukuma signāla laukā **Stazione** (Stacija). Tās joprojām var izvēlēties.
 
 Palaišanas laikā programma atkārtoti atver pēdējās sacensības un pēdējo žurnālu. Ja sacensības tiek atvērtas bez norādīta žurnāla, fails ir `CODICE_AAAA.yalog`.
 
-**File › Apri log…** (Fails › Atvērt žurnālu…) atver esošu žurnālu `.yalog`; sacensības tiek noteiktas pēc faila nosaukuma (daļa pirms pirmā «_»).
+**Pamatdati pirms sākuma.** Kad sacensības izvēlētas ar **Avanti** (Tālāk) vai dubultklikšķi, atveras veidlapa ar datiem, kas nonāks Cabrillo vai EDI: izsaukuma signāls, lokators, zonas, jauda, antena, adrese, dati, ko šīs sacensības izmanto kontrolnumurā (province, sekcija, IOTA, biedra numurs), diapazoni un režīmi, vārds, e-pasts, klubs, operatori, kategorija vai EDI sekcija. Laukos jau ir šajās sacensībās pēdējoreiz lietotās vērtības vai arī vispārīgās; **Rimetti i dati di Impostazioni › Stazione** (Atjaunot datus no Iestatījumi › Stacija) atgriež vispārīgās. Mainot izsaukuma signālu (piem., EA8/IC8XYZ), zonas tiek pārrēķinātas. Veidojamā faila nosaukums redzams zem lokatora. **Apri il contest** (Atvērt sacensības) izveido žurnālu; ar **Annulla** (Atcelt) atvērts paliek iepriekšējais.
+
+**File › Apri log…** (Fails › Atvērt žurnālu…) atver esošu `.yalog` žurnālu: sacensības, izsaukuma signāls, lokators un kategorija atkal ir tie, ar kuriem tas veidots, jo tie ir ierakstīti žurnālā.
 
 Atverot sacensības:
 
@@ -262,11 +264,11 @@ Atverot sacensības:
 
 ### Žurnāla fails
 
-Žurnāls `.yalog` ir teksta fails, kuram tikai pievieno: katrs ieraksts, labojums, dzēšana un QTC ir rinda, kas uzreiz tiek ierakstīta diskā. Ja dators izslēdzas, tiek zaudēts ne vairāk kā notiekošais QSO; pēc avārijas pusē palikusi rinda nolasot tiek izlaista. **File › Apri cartella dei log** (Fails › Atvērt žurnālu mapi) atver mapi.
+Žurnāls `.yalog` ir teksta fails, kuram tikai pievieno: katrs ieraksts, labojums, dzēšana un QTC ir rinda, kas uzreiz tiek ierakstīta diskā. Tā nosaukums ir `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, piemēram, `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» kļūst par «-»): divus vienu un to pašu sacensību žurnālus, vienu no mājām un otru no portatīvas stacijas, var atšķirt pēc nosaukuma. Ja atvērtā žurnālā izlabojat izsaukuma signālu vai lokatoru, mainās arī faila nosaukums (ne vairāku operatoru režīmā). Pirmajā rindā ir žurnāla pamatdati. Ar iepriekšējām versijām veidotie žurnāli saglabā savu nosaukumu un saņem datus, kad tos pirmoreiz atverat. Ja dators izslēdzas, tiek zaudēts ne vairāk kā notiekošais QSO; pēc avārijas pusē palikusi rinda nolasot tiek izlaista. **File › Apri cartella dei log** (Fails › Atvērt žurnālu mapi) atver mapi.
 
 ### Šo sacensību dati un kategorija
 
-**Impostazioni › Dati e categoria di questo contest…** (Iestatījumi › Šo sacensību dati un kategorija…) satur Cabrillo, EDI un tiešsaistes rezultāta galveni. Augšā – **Stazione in questo contest** (Stacija šajās sacensībās): izsaukuma signāls un lokators, ko izmanto tikai šajās sacensībās (pēc noklusējuma vispārīgie no **Impostazioni › Stazione** (Iestatījumi › Stacija); piemēram, īpašs izsaukuma signāls vai portatīvas stacijas lokators). Radio joslā pirms frekvences redzams atvērto sacensību izsaukuma signāls un lokators. Katrām sacensībām ir savas vērtības; pirmajā reizē tiek ņemtas pašlaik lietotās.
+**Impostazioni › Dati e categoria di questo contest…** (Iestatījumi › Šo sacensību dati un kategorija…) satur Cabrillo, EDI un tiešsaistes rezultāta galveni. Augšā – **Stazione in questo contest** (Stacija šajās sacensībās): izsaukuma signāls un lokators, ko izmanto tikai šajās sacensībās (pēc noklusējuma vispārīgie no **Impostazioni › Stazione** (Iestatījumi › Stacija); piemēram, īpašs izsaukuma signāls vai portatīvas stacijas lokators). Radio joslā pirms frekvences redzams atvērto sacensību izsaukuma signāls un lokators. Tie ir tie paši dati, kas veidlapā, kura atveras pirms jaunām sacensībām, un tie **pieder atvērtajam žurnālam**: to maiņa neskar citus žurnālus. Dati, kas sakrīt ar vispārīgajiem, seko **Impostazioni › Stazione**, ja to maināt.
 
 | Lodziņš | Ko dara |
 |---|---|
@@ -283,6 +285,10 @@ Atverot sacensības:
 | Tempo (Laiks) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (tikai ja nolikums tos paredz) |
 
 Kategorija tiek izmantota arī vairāku operatoru režīmā, lai izvēlētos raidīšanas noteikumus (12. nodaļa). Ar papildkategoriju **CLASSIC** (CQ WW un CQ WPX) programma pati aprēķina arī Classic rezultātu, blakus parastajam (5. nodaļa, *Ore di attività e pause* (Darbības stundas un pārtraukumi)); bez vārda CLASSIC kategorijā to neaprēķina. Cabrillo satur jūsu izvēlēto kategoriju. IOTA sacensībās jau saglabātais vārds DXPEDITION paliek.
+
+**Stacijas žurnāls.** **File › Log di stazione** (Fails › Stacijas žurnāls) atver ikdienas žurnālu ārpus sacensībām: vienu failu `STATION_log.yalog`, kas nekad nebeidzas. Tam nav ne rezultāta, ne reizinātāju, ne atkārtoto. Ievada izsaukuma signālu, raportus, vārdu, QTH un piezīmes; zem laukiem redzams «Mai collegato» (Nekad nav strādāts) vai cik reižu un kad jau esat strādājis ar šo staciju.
+
+**File › Copia questo contest nel log di stazione** (Fails › Kopēt šīs sacensības stacijas žurnālā) pievieno atvērto sacensību QSO, izlaižot tos, kas tur jau ir.
 
 ## 5. QSO ievadīšana
 
@@ -582,7 +588,7 @@ Zem uztvertā teksta, tikai RTTY režīmā, ir 2–3 rindu panelis brīva teksta
 
 | Taustiņš | Ko dara |
 |---|---|
-| Enter | raida uzrakstīto tekstu (ar jaunu rindu pirms un pēc, ja RTTY makro lodziņš ir ieslēgts) un iztukšo paneli |
+| Enter vai sarkanā poga **TX** panelī | raida uzrakstīto tekstu (ar jaunu rindu pirms un pēc, ja RTTY makro lodziņš ir ieslēgts) un iztukšo paneli |
 | Shift+Enter | jauna rinda panelī, neraidot |
 | Esc | iztukšo paneli |
 | Ctrl+K, Alt+K | RTTY režīmā pārvieto kursoru uz paneli |
@@ -663,7 +669,11 @@ Ar labo klikšķi konvertētie vārdi ir oranžā krāsā.
 
 ### WAE QTC RTTY režīmā
 
-Ja ieslēgts QTC režīms (Ctrl+Z) un panelis ir iestatīts uz «Ricezione» (Uztveršana), uztvertā teksta rindas `hhmm NOMINATIVO numero` (hhmm IZSAUKUMA SIGNĀLS numurs) automātiski aizpilda QTC tabulu (9. nodaļa). Savukārt, ja uztveršanā ir atvērts **QTC logs** (Alt+Q), klikšķis uz uztvertā teksta rindas to visu nokopē loga pirmajā brīvajā rindā: der `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (laiks 3–4 cipari, numurs 1–4 cipari); klikšķis uz `QTC 3/10` aizpilda sēriju. Rindu formātu vēlāk varēs pielāgot citu programmu formātam.
+Kad QTC sesija ir atvērta (Ctrl+Z) uztveršanai, uztvertā teksta rindas pašas aizpilda tabulu gan ar atstarpēm (`0000 IC8TEM 999`), gan ar defisēm (`0000-IC8TEM-999`) vai slīpsvītrām; galvene `QTC 43/8` aizpilda sēriju.
+
+Rindas meklē neliels **neironu tīkls**, kas darbojas datorā bez interneta: tas atpazīst laiku, izsaukuma signālu un numuru arī tad, ja kāda rakstzīme ir sabojāta vai apkārt ir cits teksts. Rindas, par kurām tas ir drošs, kļūst zaļas, pārējās – **dzeltenas**: apskatiet tekstu, tad apstipriniet ar **OK** vai lūdziet **AGN**. Ja viena un tā pati rinda divreiz pienāk atšķirīga, tā paliek dzeltena, līdz abas kopijas sakrīt.
+
+> ⚠ Uzmanību: Ja uztveršanas kļūdu ir daudz, arī zaļa rinda var būt kļūdaina: vienas rakstzīmes nomaiņu pret citu iespējamu (DL5JS → DL6JS) no teksta nevar redzēt. Šaubu gadījumā lūdziet AGN. Tīkls ir apmācīts ar datorā veidotu RTTY tekstu, nevis ar ētera ierakstiem.
 
 ## 9. SSB, balss ziņojumi un QTC
 
@@ -737,28 +747,63 @@ Praksē: ar **stipriem un vidējiem** signāliem klausīšanās ir daudz mierīg
 
 ### QTC (WAE)
 
-WAE sacensībās panelis **QTC (WAE)** kalpo QTC sūtīšanai un saņemšanai. **Ctrl+Z** ieslēdz un izslēdz QTC režīmu, arī no paša paneļa; ja panelis ir cilnē, cilne tiek izvirzīta priekšplānā.
+WAE sacensībās **QTC sesiju** atver ar **Ctrl+Z**; kamēr tā ir aizvērta, tās panelis nav redzams. Katrs Ctrl+Z pāriet uz nākamo stāvokli: **uztveršana**, **raidīšana**, aizvērta. Virzieni, ko nolikums neatļauj, tiek izlaisti: CW un SSB režīmā eiropietim ir tikai uztveršana, bet stacijai ārpus Eiropas – tikai raidīšana. Ar peli var lietot divas pogas blakus laukiem, **Ricevi QTC** (Saņemt QTC) un **Trasmetti QTC** (Raidīt QTC), tikai WAE sacensībās; ieslēgtā ir zaļa, vēl viens klikšķis sesiju aizver.
 
-| Elements | Ko dara |
+Stacija, no kuras saņemat vai kurai sūtāt, ir tā, kas ierakstīta laukā **Nominativo** (Izsaukuma signāls) apakšā pa kreisi.
+
+**Sērija.** `QTC 43/8` nozīmē: sērija numur 43 ar 8 QTC. Pirmais skaitlis skaita sērijas, sākot no 1, un to piešķir sūtītājs; tam nav nekāda sakara ar QSO kārtas numuriem. Raidot to ieliek programma, uztverot to ierakstāt jūs (vai programma to nolasa no RTTY teksta).
+
+**Krāsas.** Katra šūna ir sarkana, ja datu trūkst, dzeltena, ja tie nesaskan vai ir jāpārbauda, un **zaļa, ja dati ir ticami**: laiks no 0000 līdz 2359, ticams izsaukuma signāls, numurs ar 1–4 cipariem. Zaļš nozīmē «uzrakstīts iespējamā formā», nevis «uztverts pareizi»: 5, kas noturēts par 6, paliek zaļš. Uztverot izsaukuma signāls, kura nav ne MASTER.SCP, ne žurnālā, paliek dzeltens; ja tas ir pareizs, rinda tik un tā tiek saglabāta.
+
+**Uztveršana**
+
+| Poga | Ko dara |
 |---|---|
-| Stazione (Stacija) | ar ko apmaināties ar QTC; ieslēdzot tiek aizpildīts ar laukā esošo izsaukuma signālu |
-| Serie/n | sērijas numurs un rindu skaits (piem., 12/7) |
-| Invio / Ricezione (Sūtīšana / Saņemšana) | vai QTC sūtāt vai saņemat |
-| informācijas rinda | ar šo staciju apmainītie QTC un cik vēl atlicis (nolikuma maksimums, WAE – 10) |
-| 10 rindas | hhmm, izsaukuma signāls, numurs |
-| Prepara dal log (Sagatavot no žurnāla) | aizpilda rindas ar QSO, kas vēl nav nosūtīti kā QTC (ne ar pašu staciju), līdz atlikušajam maksimumam; aizpilda sēriju un pārslēdz uz Invio. Ja lauks «Stazione» (Stacija) ir tukšs, izvēlas pēdējo žurnāla staciju, kurai nolikums ļauj sūtīt QTC; ja tas nav iespējams, paskaidro, kāpēc. Tas pats notiek, pārslēdzot uz Invio ar tukšām rindām |
-| Trasmetti righe (Raidīt rindas) | raida `QTC serie serie` un rindas; ja rindas ir tukšas, vispirms tās sagatavo un raida ar nākamo klikšķi |
-| Registra serie (Ierakstīt sēriju) | ieraksta QTC un iztukšo rindas |
+| Pronto (Gatavs) | paziņo, ka varat uztvert (`QRV`) |
+| Intest. AGN (Galvene AGN) | vēlreiz lūdz galveni, t. i., sērijas numuru un QTC skaitu |
+| AGN 1 … AGN 10 | vēlreiz lūdz šo rindu; kad tā pienāk no jauna, tā aizstāj iepriekšējo |
+| AGN mancanti (Trūkstošās AGN) | uzreiz lūdz visas trūkstošās vai dzeltenās rindas; ar numuriem kreisajā pusē pats izvēlaties, kuras |
+| Tutto AGN (Visu AGN) | vēlreiz lūdz visu sēriju |
+| Roger | apstiprina rindas saņemšanu; CW un SSB režīmā tiek nosūtīts pats, nospiežot Enter uz numura |
+| OK | RTTY režīmā: dzeltenā rinda der tāda, kāda tā ir |
+| Salva (Saglabāt) | ieraksta QTC žurnālā |
 
-Pirms ierakstīšanas tiek pārbaudīts: stacijas izsaukuma signāls, sērija «numurs/rindas» ar faktiski aizpildītajām rindām, derīgi laiki hhmm (3 cipari kļūst par 4 ar nulli priekšā), numura esamība, ierobežojums uz staciju. QTC tiek ieskaitīti rezultātā un Cabrillo.
+**CW** un **SSB** režīmā ierakstiet diktēto rindu un uz numura nospiediet **Enter**: tiek nosūtīts roger (CW – tikai `R`), un kursors pāriet uz nākamo rindu. SSB režīmā roger pasaka balsī vai to pasaka WAV fails, ko izvēlas ar labo klikšķi uz pogas. **RTTY** režīmā rindas aizpildās pašas no uztvertā teksta (skat. RTTY nodaļu).
 
-**QTC žurnālā.** Katram QTC žurnālā ir sava rinda, laika secībā un citā krāsā: kolonnā Modo (Režīms) ir «QTC», kolonnā Nominativo (Izsaukuma signāls) – stacija, ar kuru to apmainījāt, kontrolnumura kolonnās – sērija, laiks, izsaukuma signāls un numurs, bet beigās «QTC ricevuto» (QTC saņemts) vai «QTC mandato» (QTC nosūtīts). Dubultklikšķis vai labais klikšķis, lai to labotu, Del, lai dzēstu; Ctrl+Shift+Z atsauc izmaiņu.
+**Raidīšana.** Atverot rindas jau ir sagatavotas ar vecākajiem vēl nenodotajiem QSO: ne vairāk kā 10 vienai stacijai, nekad pašas šīs stacijas QSO.
+
+| Poga | Ko dara |
+|---|---|
+| Pronto? (Gatavs?) | jautā, vai otra stacija ir gatava (`QRV QTC?`, RTTY režīmā `R U QRV BK`) |
+| Manda intest. (Sūtīt galveni) | nosūta vai atkārto galveni |
+| Manda 1 … Manda 10 (Sūtīt 1 … Sūtīt 10) | nosūta vai atkārto šo rindu; ✓ = jau nosūtīta |
+| Manda tutto (Sūtīt visu) | tikai RTTY: galvene, visas rindas un apstiprinājuma pieprasījums |
+| Manda scelte (Sūtīt izvēlētās) | atkārto ar numuriem kreisajā pusē izvēlētās rindas |
+| Prepara dal log (Sagatavot no žurnāla) | izveido sēriju no jauna |
+| Salva (Saglabāt) | ieraksta QTC žurnālā |
+
+CW un SSB režīmā sūta pa vienai rindai: Enter nosūta rindu un pāriet uz nākamo, jūs gaidāt roger. SSB režīmā lasāt balsī; ja jums ir burtu un ciparu WAV faili, to dara programma.
+
+RTTY režīmā katrs QTC tiek raidīts **savā rindā**:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Salva (Saglabāt).** Tikai ar «Salva» QTC nonāk žurnālā un rezultāts pieaug: 1 punkts par QTC, abām stacijām. Pirms tam tiek pārbaudīts izsaukuma signāls, sērija, laiki, numuri, dublikāti un ierobežojums 10 vienai stacijai. Ja rindu ir mazāk, nekā paziņots, programma brīdina; nospiediet «Salva» vēlreiz, lai saglabātu uztvertās. Cabrillo tie parādās kā `QTC:` rindas.
+
+Roger, AGN, gatavības un nobeiguma tekstus maina ar labo klikšķi uz attiecīgās pogas.
+
+**QTC žurnālā.** Katram QTC žurnālā ir sava rinda, laika secībā un citā krāsā: kolonnā Modo (Režīms) ir «RQTC» (saņemts) vai «SQTC» (nosūtīts), kā N1MM programmā, kolonnā Nominativo (Izsaukuma signāls) – stacija, ar kuru to apmainījāt, kontrolnumura kolonnās – sērija, laiks, izsaukuma signāls un numurs, bet beigās «QTC ricevuto» (QTC saņemts) vai «QTC mandato» (QTC nosūtīts). Dubultklikšķis vai labais klikšķis, lai to labotu, Del, lai dzēstu; Ctrl+Shift+Z atsauc izmaiņu.
 
 **QTC logs (Alt+Q).** Atver atsevišķu logu laukā esošajam izsaukuma signālam vai, ja lauks ir tukšs, pēdējam QSO. Eiropietim tas atveras režīmā **Ricezione** (Uztveršana): sērijā jau ir iespējamo rindu skaits (piem., «/10» vai «/3», ja jau esat saņēmis 7), un kursors ir uz sērijas numura, ko norāda sūtītājs; rindas virs 10 QTC ierobežojuma vienai stacijai ir atspējotas. CW un SSB režīmā ierakstiet diktētās rindas (Enter uz numura = nākamā rinda); RTTY režīmā noklikšķiniet uz uztvertā teksta rindām vai ielīmējiet tās laukā «Riga» (Rinda). **Ctrl+Enter** ieraksta sēriju. No ārpus Eiropas (vai izvēloties «Invio» (Sūtīšana)) logs sagatavo nākamo sēriju no vēl nenodoto QSO **rindas**: ne vairāk kā 10, nekad pašas stacijas QSO, nepārsniedzot ar to atlikušos QTC, ar sērijas numuru, kas seko pēdējam nosūtītajam; **Trasmetti serie** (Raidīt sēriju) to nosūta (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Atzīmēt kā nodotus) to ieraksta un sagatavo nākamo.
 
 **Atgādinājums.** Pēc QSO ar staciju, kas vēl var jums dot QTC, parādās «QTC? 3 ancora possibili con W1AW» (QTC? vēl 3 iespējami ar W1AW); **Shift+Alt+Q** nosūta «QTC?» CW vai RTTY režīmā (telefonijā jautā balsī). Rakstot izsaukuma signālu, rinda zem laukiem rāda «QTC: 7 ricevuti, 3 ancora possibili» (QTC: saņemti 7, vēl iespējami 3).
 
-**QTC virziens.** CW un SSB: tikai no ārpuseiropas stacijām Eiropas stacijām. RTTY: DARC nolikums (§12) saka «Only QTC traffic must be performed between different continents», t. i., starp dažādu kontinentu stacijām; eiropietim tas ir tas pats, kas «tikai ar pārējo pasauli». QTC nepareizā virzienā tiek atzīmēts, nevis bloķēts.
+**QTC virziens.** CW un SSB: tikai no ārpuseiropas stacijām Eiropas stacijām. RTTY: DARC nolikums (§12) saka «Only QTC traffic must be performed between different continents», t. i., starp dažādu kontinentu stacijām; eiropietim tas ir tas pats, kas «tikai ar pārējo pasauli». Tātad eiropietis RTTY režīmā ar tiem var apmainīties ar visu pasauli ārpus Eiropas, taču nolikums atļauj arī, piemēram, Japāna–Amerikas Savienotās Valstis: programma ievēro nolikumu.
 
 **Reizinātāju svars.** WAE sacensībās jauna valsts 80 m ir ×4 vērta, 40 m ×3 un 20, 15 un 10 m ×2: rinda zem laukiem un band map to rāda («+4 molt.»). Eiropiešiem W, VE, VK, ZL, ZS, JA, BY, PY un Āzijas Krievija skaitās pa izsaukuma apgabaliem: pārnēsājamais K1ABC/6 skaitās apgabalam pēc slīpsvītras (W6).
 
@@ -796,7 +841,7 @@ Tīkla Icom un Kenwood raiduztvērējiem ierakstiet IP adresi, portu (0 = standa
 **Kā IP-TRX-CTRL.** Tiešais savienojums ar tīkla raiduztvērējiem izmanto dažus IP-TRX-CTRL (IC8TEM) risinājumus:
 - Icom: plūsmu pieprasījumā vienmēr tiek sūtīts pilns raiduztvērēja identifikators (16 baiti), kā IP-TRX-CTRL un MSHV-IC8TEM: tas vajadzīgs IC-7300MK2;
 - Icom: audio nekad netiek pieprasīts ar 24 kHz (raiduztvērēji šo kombināciju pieņem, bet pēc tam audio nesūta): izmanto 16 vai 48 kHz;
-- Icom: **raiduztvērēja spektroskops** (CI-V komanda 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) pienāk tīkla CI-V plūsmā un kļūst par panadapteri: **Impostazioni › Radio › Panadapter › Sorgente** (Iestatījumi › Raiduztvērējs › Panadapteris › Avots) izvēlieties «Spettro della radio» (Raiduztvērēja spektrs). Spektroskopa rindas nenonāk līdz Hamlib. Ja raiduztvērējs pārstāj tās sūtīt (mainot spektroskopa iestatījumus), programma pēc 5 sekundēm tās atkal ieslēdz. IC-905 pagaidām nav spektroskopa tīklā;
+- Icom: **raiduztvērēja spektroskops** (CI-V komanda 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) pienāk tīkla CI-V plūsmā un kļūst par panadapteri: **Impostazioni › Radio › Panadapter › Sorgente** (Iestatījumi › Raiduztvērējs › Panadapteris › Avots) izvēlieties «Spettro della radio» (Raiduztvērēja spektrs). Spektroskopa rindas nenonāk līdz Hamlib. Ja raiduztvērējs pārstāj tās sūtīt (mainot spektroskopa iestatījumus), programma pēc 5 sekundēm tās atkal ieslēdz;
 - Kenwood TS-890S: audio uz raiduztvērēju sākas vājināts (0,09, open890rc mērījums, ko pārņēma IP-TRX-CTRL), jo raiduztvērējs sasniedz skalas galu krietni pirms pilna PCM. Pirmajā reizē pārbaudiet ALC.
 
 ### Attālā stacija ar IP-TRX-CTRL
@@ -857,6 +902,11 @@ Kā NBMODES-IC8TEM, SDRplay uztvērējs (RSP1A, RSPdx, RSPduo…) var palīdzēt
 
 > ℹ Piezīme: Diversity strādā ar raiduztvērēja audio no skaņas kartes. Ar tīkla raiduztvērējiem (LAN audio) SDR var izmantot vienu pašu.
 
+**TCI un ExtIO.** Panadapterim un skimeriem ir četri I/Q avoti: SDRplay, IC-7610 (tālāk), TCI un ExtIO. Avotu izvēlas logā **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Panadapters › I/Q avots).
+
+- **TCI (SunSDR un saderīgie)**: I/Q pienāk no ExpertSDR pa tīklu, bez citām programmām. Ieslēdziet TCI programmā ExpertSDR, pārbaudiet **Indirizzo TCI** (TCI adrese), pēc tam izvēlieties **TCI: ricevitore** (TCI: uztvērējs; 0 = pirmais) un **TCI: larghezza dell'I/Q** (TCI: I/Q platums; 48, 96, 192 vai 384 kHz). Spektra centrs ir tāds pats kā ExpertSDR; YA-CONTEST to pārvieto tikai tad, ja raiduztvērēja frekvence iziet ārpus uztvertās joslas. Ja savienojums pārtrūkst, programma pati mēģina vēlreiz.
+- **ExtIO (Winrad/HDSDR DLL, tikai Windows)**: laukā **ExtIO: DLL del ricevitore** (ExtIO: uztvērēja DLL) ierakstiet ceļu uz ražotāja doto 32 vai 64 bitu DLL. DLL nav iekļauta YA-CONTEST un darbojas atsevišķā programmā: ja tā uzkaras, žurnāls turpina darboties. **ExtIO: finestra della DLL** (ExtIO: DLL logs) parāda tās vadības elementus (pastiprinājums, antena, iztveršanas frekvence); tās iestatījumi tiek saglabāti nākamajai reizei.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Skats › Panadapters (SDRplay / IC-7610)…) atver atsevišķu logu (to var pārvietot uz citu ekrānu) ar visas SDR uztvertās joslas (pēc noklusējuma 192 kHz) spektru (augšā) un ūdenskritumu (apakšā), arī ārpus CW: ja SDR vēl nav ieslēgts, tas tiek ieslēgts panadapteram.
 
 - skala augšā ir patiesajā frekvencē, arī ar transverteriem (raiduztvērēja vai SDR);
@@ -881,13 +931,17 @@ Kā NBMODES-IC8TEM, SDRplay uztvērējs (RSP1A, RSPdx, RSPduo…) var palīdzēt
 
 Atverot ūdenskritums pildās no augšas: apakšā ir paletes zemākā krāsa, līdz vēsture sasniedz apakšu.
 
-**CW skimeris (UĪV sacensības; ar IC-7610 arī ĪV).** UĪV sacensībās, kamēr SDR uztver (panadapters atvērts vai CW uztveršana no SDR), YA-CONTEST pats dekodē visa uztvertā diapazona CW: atrod šauros nesējus virs trokšņa (vispirms stiprākos, pēc noklusējuma līdz 12 vienlaikus), katru dekodē ar klasisko dekoderu un iegūst no tiem izsaukuma signālus. Izsaukuma signāls nonāk band map tikai tad, ja tas uztverts divreiz vai vienreiz pēc CQ, TEST vai DE, ja MASTER.SCP to zina; tūlīt pēc tam raidītais lokators tiek likts blakus (SKM JN45). Skimera spotiem pirms izsaukuma signāla ir **gaišzils rombs** un labajā pusē «SKM» ar ātrumu; panadapterī uzrakstam ir raustīts rāmis, bet sānu kolonnā – apzīmējums SKM. Frekvence ir nesēja patiesā frekvence (ar transverteriem). Izsaukuma signāli, kas beidzas ar **/B**, ir **bākas**, tāpat kā visas dekodēšanas bāku segmentos (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **dzintara** krāsā, slīprakstā, ar uzrakstu «beacon»; tās nav ne jaunas, ne reizinātāji, Ctrl+Augšup/Lejup tās izlaiž, un klikšķis tikai aizved radio tās noklausīties, bez izsaukuma signāla laukā. Panadaptera joslas lauks **Skimmer** to ieslēdz vai izslēdz (blakus: atvērtie kanāli un atrastie izsaukuma signāli); **Impostazioni › Radio, keyer e audio… › Panadapter** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Panadapters) ir arī **kanālu** skaits un **minimālais SNR** (pēc noklusējuma 10 dB, mērīts aptuveni 100 Hz kanālā). Dekodēšana labi tiek galā ar signāliem no aptuveni 6 dB virs trokšņa 500 Hz joslā; zemāk, vai ar stipru QSB un nevienmērīgu manipulēšanu ar roku, tā var pazaudēt rakstzīmes vai tās sajaukt: izsaukuma signāls ar «?» band map, iespējams, ir kļūdains (tā nav MASTER.SCP, bet līdzīgs ir).
+**CW skimeris.** Gan ĪV, gan UĪV, sacensībās, kurās ir CW, un ar visiem četriem I/Q avotiem, kamēr SDR uztver (panadapters atvērts vai CW uztveršana no SDR), YA-CONTEST pats dekodē visa uztvertā diapazona CW: atrod šauros nesējus virs trokšņa (vispirms stiprākos, pēc noklusējuma līdz 24 vienlaikus), katru dekodē ar klasisko dekoderu un iegūst no tiem izsaukuma signālus. **Nav nepieciešams, lai stacija sauktu CQ:** tiek rādīti arī sakara laikā nolasītie izsaukuma signāli, pat ja ar citur pagrieztu antenu dzirdat tikai vienu no abām stacijām. Tā varat pagriezt antenu un mēģināt ar kādu no tām nodibināt sakaru. Saucējam ir **pilns** rombs un uzraksts «CQ»; stacijai, kas ir sakarā, ir **tukšs** rombs un «in QSO» (sakarā) (ne vienmēr ir zināms, kura no abām raida: «IK1ABC 599012» saka IK1ABC korespondents). Divreiz nolasīts izsaukuma signāls tiek pievienots vienmēr; tikai vienreiz nolasīts – ja tas ir zināms: MASTER.SCP, lokatoru datubāzes, žurnāls, band map, ON4KST tērzētava. Tūlīt pēc tam raidītais lokators tiek likts blakus (SKM JN45). Skimera spotiem pirms izsaukuma signāla ir **gaišzils rombs** (pilns vai tukšs) un labajā pusē «SKM» ar ātrumu; panadapterī uzrakstam ir raustīts rāmis, bet sānu kolonnā – apzīmējums SKM. Frekvence ir nesēja patiesā frekvence (ar transverteriem). Izsaukuma signāli, kas beidzas ar **/B**, ir **bākas**, tāpat kā visas dekodēšanas bāku segmentos (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **dzintara** krāsā, slīprakstā, ar uzrakstu «beacon»; tās nav ne jaunas, ne reizinātāji, Ctrl+Augšup/Lejup tās izlaiž, un klikšķis tikai aizved radio tās noklausīties, bez izsaukuma signāla laukā. Panadaptera joslas lauks **Skimmer CW** to ieslēdz vai izslēdz (blakus: atvērtie kanāli un atrastie izsaukuma signāli); **Impostazioni › Radio, keyer e audio… › Panadapter** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Panadapters) ir arī **kanālu** skaits un **minimālais SNR** (pēc noklusējuma 10 dB, mērīts aptuveni 100 Hz kanālā). Dekodēšana labi tiek galā ar signāliem no aptuveni 6 dB virs trokšņa 500 Hz joslā; zemāk, vai ar stipru QSB un nevienmērīgu manipulēšanu ar roku, tā var pazaudēt rakstzīmes vai tās sajaukt: izsaukuma signāls ar «?» band map, iespējams, ir kļūdains (tā nav MASTER.SCP, bet līdzīgs ir).
+
+**RTTY skimeris.** Ar tiem pašiem četriem avotiem sacensībās, kurās ir RTTY, tas atrod toņu pārus ar 170 Hz atstarpi un vienlaikus dekodē līdz 8 stacijām ar ātrumu 45,45 Bd. Izsaukuma signāli nonāk band map pēc tiem pašiem noteikumiem kā CW skimerim, ar komentāru «RTTY». Spota frekvence ir **mark** toņa frekvence: ar vienu klikšķi raiduztvērējs nonāk pareizajā vietā gan FSK, gan AFSK režīmā LSB. To ieslēdz un izslēdz atsevišķi ar lauku **Skimmer RTTY** panadaptera joslā vai iestatījumos.
+
+**CW skimeris no spektroskopa (beta).** Eksperimentāls un pēc noklusējuma **izslēgts**. Bez SDR tas mēģina nolasīt CW no raiduztvērēja spektroskopa rindām: Icom ar spektroskopu pa USB (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), Icom tīklā vai IP-TRX-CTRL. Izvēlieties avotu «Spettro della radio» (Raiduztvērēja spektrs) un atzīmējiet **Skimmer CW dallo scopio (beta)** (CW skimeris no spektroskopa (beta)). Pa USB vajadzīgs koplietots ports (iekšējais tilts), 115200 bodi un raiduztvērējā **CI-V USB Port** jāiestata uz «Unlink from [REMOTE]». Spektroskops nav I/Q: tas sūta maz rindu sekundē, un vienam punktam vajadzīgas aptuveni divas rindas, tāpēc ar 20 rindām sekundē CW var nolasīt tikai līdz 12 vārdiem minūtē. Blakus laukam redzams, cik rindu sekundē pienāk, un lielākais nolasāmais ātrums. Ja tas nedarbojas labi, izslēdziet to: pārējos skimerus un žurnālu tas neietekmē. Kenwood un Yaesu raiduztvērēju spektroskopu tas pagaidām nelasa.
 
 Aizverot logu, SDR izslēdzas, ja tas nav vajadzīgs CW.
 
 ### IC-7610: I/Q no USB 3 porta panadapteram un skimerim
 
-IC-7610 aizmugurē ir **USB 3** ligzda, kas sūta uztvērēja I/Q: 1,92 miljoni paraugu sekundē, t. i., aptuveni **±960 kHz** ap radio frekvenci. YA-CONTEST to var izmantot SDRplay vietā kā **panadaptera** un **CW skimera** avotu: tas pats spektrs, ūdenskritums, spotu uzraksti, klikšķis = QSY, labā poga = split, tālummaiņa. ĪV redzams gandrīz viss diapazons; UĪV, kad radio strādā transvertera starpfrekvencē, skala rāda patiesās frekvences (144 MHz, nevis 28 MHz), pateicoties radio transverterim (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Transverteris › Radio)). CW skimeris ar IC-7610 darbojas arī ĪV, ja lauks **Skimmer** ir ieslēgts, aptuveni ±200 kHz ap radio frekvenci (skimera I/Q tiek samazināts līdz 480 kS/s, lai nenoslogotu datoru); UĪV sacensībās tas darbojas kā ar SDRplay. Diversity CW kanāls joprojām ir tikai SDRplay.
+IC-7610 aizmugurē ir **USB 3** ligzda, kas sūta uztvērēja I/Q: 1,92 miljoni paraugu sekundē, t. i., aptuveni **±960 kHz** ap radio frekvenci. YA-CONTEST to var izmantot SDRplay vietā kā **panadaptera** un **CW un RTTY skimeru** avotu: tas pats spektrs, ūdenskritums, spotu uzraksti, klikšķis = QSY, labā poga = split, tālummaiņa. ĪV redzams gandrīz viss diapazons; UĪV, kad radio strādā transvertera starpfrekvencē, skala rāda patiesās frekvences (144 MHz, nevis 28 MHz), pateicoties radio transverterim (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Transverteris › Radio)). Skimeri ar IC-7610 darbojas aptuveni ±200 kHz ap radio frekvenci (to I/Q tiek samazināts līdz 480 kS/s, lai nenoslogotu datoru). Diversity CW kanāls joprojām ir tikai SDRplay.
 
 **Kas nepieciešams.**
 
@@ -898,7 +952,7 @@ IC-7610 aizmugurē ir **USB 3** ligzda, kas sūta uztvērēja I/Q: 1,92 miljoni 
 
 **Iestatījumi** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Panadapters)):
 
-- **Sorgente I/Q** (I/Q avots): SDRplay vai **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (I/Q avots): izvēlieties **IC-7610 (USB 3 I/Q)**;
 - **IC-7610: libreria D3XX** (IC-7610: D3XX bibliotēka): tukšs = bibliotēku meklē standarta ceļos; citādi fails (piem., `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) vai mape, kurā tā atrodas. Blakus rakstīts, vai bibliotēka ir atrasta;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: centra nobīde (Hz)) un **IC-7610: spettro invertito** (IC-7610: apgriezts spektrs): sk. tālāk.
 
@@ -1253,6 +1307,13 @@ Ar **Invia i QSO a Club Log** (Sūtīt QSO uz Club Log) katrs tikko ierakstītai
 
 > ℹ Piezīme: Sacensībās, kurās aizliegtas izsaukuma signālu datubāzes (WRTC), check partial izmanto tikai jau nostrādātos izsaukuma signālus, bet N+1 un QRZ ir izslēgti.
 
+**LoTW un QRZ pēc sacensībām.** **File › Invia i QSO a LoTW e QRZ…** (Fails › Sūtīt QSO uz LoTW un QRZ…) nosūta uz abām platformām atvērtā žurnāla QSO, kurus vēl neesat nosūtījis. Tas der visām sacensībām un stacijas žurnālam. Atzīmējiet, kurp sūtīt, un nospiediet **Invia** (Sūtīt); zem katra punkta parādās rezultāts, un žurnālā paliek atzīmēts, kas jau nosūtīts.
+
+- **LoTW** darbojas caur ARRL programmu **TQSL**, kurai jābūt instalētai ar jūsu sertifikātu. Izvēlieties **Station Location** (tai jāatbilst žurnālā lietotajam izsaukuma signālam). Sertifikāta paroli, ja tāda ir, prasa TQSL.
+- **QRZ.com** vajadzīga **Chiave API del logbook** (Logbook API atslēga), ko atradīsiet logbook iestatījumos qrz.com vietnē. QSO tiek sūtīti pa vienam, aptuveni divi sekundē: 1000 QSO aizņem apmēram desmit minūtes. **Ferma** (Apturēt) pārtrauc sūtīšanu; nākamajā reizē tā turpinās no vietas, kur apstājāties.
+
+Atkārtotie un «Non contare» (Neskaitīt) QSO netiek sūtīti. Pēc nosūtīšanas izlabots QSO atgriežas starp sūtāmajiem. **Invia di nuovo anche i QSO già inviati** (Vēlreiz sūtīt arī jau nosūtītos QSO) sāk visu no sākuma: QRZ un LoTW atpazīst dublikātus.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) ir OK1MLG stacijas žurnāls. Ar **Invia i QSO a QLog** (Sūtīt QSO uz QLog; Impostazioni › Rete › QLog) katrs reģistrētais QSO nonāk arī QLog žurnālā, visās sacensībās (atkārtotie ne). **File › Invia tutto il log a QLog** (Fails › Sūtīt visu žurnālu uz QLog) sūta visu žurnālu un izlaiž QSO, kas QLog jau ir (tas pats izsaukuma signāls, diapazons, režīms un minūte): to var atkārtot, neradot dublikātus. Ir divas **Metodi** (Metodes):
@@ -1270,12 +1331,12 @@ Izvēlne **File › Esporta** (Fails › Eksportēt):
 
 | Punkts | Fails |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 ar sacensību galveni un kategoriju, deklarēto rezultātu un QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | viens fails katram diapazonam (REG1TEST), nekad dažādi diapazoni vienā failā: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, jūsu izvēlētajā mapē; katra SSB/CW QSO režīmu nosaka pēc abiem raportiem (2 cipari = telefonija, 3 cipari = CW): 1 SSB, 2 CW, 3 raidīts SSB un saņemts CW, 4 raidīts CW un saņemts SSB. Jauktam QSO pietiek izlabot saņemto raportu |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (QSL etiķetes, CSV drukāšanai) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (Rezultāta kopsavilkums…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, punkti un reizinātāji pa diapazoniem, atkārtotie, QTC, ODX, rezultāts |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = pirmā QSO diena), Cabrillo 3 ar sacensību galveni un kategoriju, deklarēto rezultātu un QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | viens fails katram diapazonam (REG1TEST), nekad dažādi diapazoni vienā failā: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, jūsu izvēlētajā mapē; katra SSB/CW QSO režīmu nosaka pēc abiem raportiem (2 cipari = telefonija, 3 cipari = CW): 1 SSB, 2 CW, 3 raidīts SSB un saņemts CW, 4 raidīts CW un saņemts SSB. Jauktam QSO pietiek izlabot saņemto raportu |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL etiķetes, CSV drukāšanai) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (Rezultāta kopsavilkums…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO, punkti un reizinātāji pa diapazoniem, atkārtotie, QTC, ODX, rezultāts |
 
 Cabrillo īpatnības atbilstoši nolikumiem:
 
@@ -1292,7 +1353,7 @@ Cabrillo īpatnības atbilstoši nolikumiem:
 
 ### EDI žurnālu sagatavošana iesūtīšanai
 
-**File › Prepara i log EDI per l'invio…** (Fails › Sagatavot EDI žurnālus iesūtīšanai…) uzreiz ieraksta pa EDI failam katram nostrādātajam diapazonam mapē `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (ar **Cambia cartella…** (Mainīt mapi…) izvēlaties citu), kā arī pārskatu `NOMINATIVO_CONTEST_controllo.txt`, un pārbauda tos tā, kā to dara pārbaudes roboti (IARU/ARI robots, VHFcc, UBN pārskati). Augšā kopsavilkums pa diapazoniem: QSO, atkārtotie, punkti, rezultāts, ODX, sekcija un kategorija. Zemāk piezīmes, pa diapazoniem un vispirms kļūdas: trūkstoši, nederīgi vai 4 rakstzīmju lokatori; lokators, kas atšķiras no datubāzēs esošā (call history, MasterVHF, CALL3, vhf.csv: redzami abi) vai no tās pašas stacijas citā diapazonā dotā; lokators, kas sakrīt ar jūsējo; frekvence ārpus faila diapazona; neatzīmēti atkārtotie; QSO ārpus datumiem vai garāki par sacensību ilgumu; trūkstoši, neskaitliski, atkārtoti vai ar robiem RST un kārtas numuri; režīma kods, kas nesaskan ar RST; nederīgi izsaukuma signāli; nepilnīga galvene (PCall, PWWLo, PSect, PBand, RName, e-pasts RHBBS, operatori vairāku operatoru kategorijā, TName); pārrēķināti punkti, kopsummas un ODX; neparasti attālumi mikroviļņos. Eiropā lokatoru sacensību laikā nemaina: QSO, kas nosūtīts ar citu lokatoru, vai dažādu diapazonu faili ar atšķirīgu PWWLo ir kļūdas. Klikšķis uz piezīmes atlasa QSO žurnālā (dubultklikšķis žurnālā, lai to labotu); pēc tam **Ricontrolla e riscrivi** (Pārbaudīt vēlreiz un pārrakstīt). Ja nolikuma sekcija nav izvēlēta, logs to pasaka, un **Dati e categoria…** (Dati un kategorija…) ļauj to izvēlēties. **Apri cartella** (Atvērt mapi) parāda failus, kas gatavi augšupielādei sacensību vietnē.
+**File › Prepara i log EDI per l'invio…** (Fails › Sagatavot EDI žurnālus iesūtīšanai…) uzreiz ieraksta pa EDI failam katram nostrādātajam diapazonam mapē `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (ar **Cambia cartella…** (Mainīt mapi…) izvēlaties citu), kā arī pārskatu `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, un pārbauda tos tā, kā to dara pārbaudes roboti (IARU/ARI robots, VHFcc, UBN pārskati). Augšā kopsavilkums pa diapazoniem: QSO, atkārtotie, punkti, rezultāts, ODX, sekcija un kategorija. Zemāk piezīmes, pa diapazoniem un vispirms kļūdas: trūkstoši, nederīgi vai 4 rakstzīmju lokatori; lokators, kas atšķiras no datubāzēs esošā (call history, MasterVHF, CALL3, vhf.csv: redzami abi) vai no tās pašas stacijas citā diapazonā dotā; lokators, kas sakrīt ar jūsējo; frekvence ārpus faila diapazona; neatzīmēti atkārtotie; QSO ārpus datumiem vai garāki par sacensību ilgumu; trūkstoši, neskaitliski, atkārtoti vai ar robiem RST un kārtas numuri; režīma kods, kas nesaskan ar RST; nederīgi izsaukuma signāli; nepilnīga galvene (PCall, PWWLo, PSect, PBand, RName, e-pasts RHBBS, operatori vairāku operatoru kategorijā, TName); pārrēķināti punkti, kopsummas un ODX; neparasti attālumi mikroviļņos. Eiropā lokatoru sacensību laikā nemaina: QSO, kas nosūtīts ar citu lokatoru, vai dažādu diapazonu faili ar atšķirīgu PWWLo ir kļūdas. Klikšķis uz piezīmes atlasa QSO žurnālā (dubultklikšķis žurnālā, lai to labotu); pēc tam **Ricontrolla e riscrivi** (Pārbaudīt vēlreiz un pārrakstīt). Ja nolikuma sekcija nav izvēlēta, logs to pasaka, un **Dati e categoria…** (Dati un kategorija…) ļauj to izvēlēties. **Apri cartella** (Atvērt mapi) parāda failus, kas gatavi augšupielādei sacensību vietnē.
 
 ## 15. Iestatījumi, pa vienam logam
 
@@ -1453,7 +1514,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Alt+W | notīra ievades rindu |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atsauc pēdējo žurnāla izmaiņu |
-| Ctrl+Z | QTC režīms (tikai sacensībās ar QTC) |
+| Ctrl+Z | QTC sesija (WAE sacensības): uztveršana, tad raidīšana, tad aizvērta |
 | Alt+Q | WAE QTC logs: uztveršana vai sērijas sūtīšana no ārpus Eiropas |
 | Shift+Alt+Q | pieprasa «QTC?» CW vai RTTY režīmā |
 | Ctrl+K, Alt+K | CW režīmā CW tastatūra; RTTY režīmā brīvā teksta panelis |
@@ -1674,8 +1735,8 @@ Apakšā, blakus cilnei **Aircraft scatter**, ir četras palīgcilnes sacensīb�
 Cilne **Panadapter** (apakšā, blakus **Aircraft scatter**) rāda to pašu panadapteru kā YA-CONTEST — spektru, ūdenskritumu, tālummaiņu, fiksētu skalu, krāsas, klastera, ON4KST tērzētavas (violetā) un skimmera etiķetes —, bet otrajā ekrānā, kopā ar tērzētavu. **Stacca in una finestra** (Atdalīt logā) pārceļ to atsevišķā logā; aizverot to, panadapters atgriežas cilnē.
 
 - **SDR vienlaikus izmanto tikai viena programma.** **Apri il panadapter** (Atvērt panadapteru) pieprasa SDR no YA-CONTEST: tur panadapters (un CW uztveršana no SDR) aizveras, un SDR atveras modulī. Ja atkal atverat panadapteru YA-CONTEST, modulis aizver savējo, un SDR atgriežas galvenajā programmā; aizverot moduli, SDR atbrīvojas. Lai SDR vienmēr paliktu galvenajā programmā, noņemiet atzīmi **Panadapter nel modulo VHF** (Panadapters VHF modulī) sadaļā **Impostazioni › Radio, keyer e audio… › Panadapter** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Panadapters): modulis saņem atteikumu ar iemeslu.
-- **Avots un iestatījumi** (SDRplay vai IC-7610, pastiprinājumi, transverteris, IC-7610 nobīde un inversija, skimmera kanāli un slieksnis) paliek YA-CONTEST iestatījumi: modulis tos saņem ar savienojumu. Modulī izvēlas tikai ūdenskrituma ātrumu, vidējošanu, krāsas, skalu, spotus un skimmeru.
+- **Avots un iestatījumi** (SDRplay, IC-7610, TCI vai ExtIO, pastiprinājumi, transverteris, IC-7610 nobīde un inversija, skimmera kanāli un slieksnis) paliek YA-CONTEST iestatījumi: modulis tos saņem ar savienojumu. Modulī izvēlas tikai ūdenskrituma ātrumu, vidējošanu, krāsas, skalu, spotus un skimmeru.
 - **Klikšķus izpilda YA-CONTEST**: klikšķis = QSY, labā poga = split (TX uz noklikšķināto frekvenci; labā poga uz sarkanās līnijas = split izslēgts), klikšķis uz etiķetes = QSY un izsaukuma signāls laukā kā band map. Ir spēkā tie paši noteikumi kā galvenajā programmā: nekādas raidīšanas bāku segmentos, nekādu komandu raidīšanas laikā.
-- **CW skimmeris**: darbojas modulī ar I/Q, ko modulis saņem; izsaukuma signāli nonāk YA-CONTEST band map (SKM, bākas dzintara krāsā) un atgriežas panadapterā kā etiķetes.
+- **CW un RTTY skimmeri**: darbojas modulī ar I/Q, ko modulis saņem, katram ir sava izvēles rūtiņa; izsaukuma signāli nonāk YA-CONTEST band map (SKM, bākas dzintara krāsā) un atgriežas panadapterā kā etiķetes.
 
 **IC-7610 virs 50 MHz.** IC-7610 uztver līdz 60 MHz (HF un 6 m). No 4 m un augstāk (70, 144, 432 MHz…) vajadzīgs raiduztvērēja transverteris (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Iestatījumi › Raiduztvērējs, manipulators un audio… › Transverteris › Raiduztvērējā)): tad skala rāda patieso frekvenci (SF + ģenerators), un klikšķi tiek atgriezti uz SF. Ja transvertera nav vai tā ģenerators neienes diapazonu raiduztvērēja pārklājumā, skalas vietā parādās brīdinājums «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 virs 50 MHz: vajadzīgs transverteris diapazonam …) ar pogu **Apri le impostazioni…** (Atvērt iestatījumus…) (atver cilni Transverter YA-CONTEST); skimmeris apstājas, kamēr skala nav patiesa. Tas pats noteikums attiecas uz YA-CONTEST panadapteru.

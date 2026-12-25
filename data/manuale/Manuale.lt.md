@@ -24,7 +24,7 @@ Ką ji daro, trumpai:
 
 **Pagrindinės padėkos.** RTTY variklis: OK2ZAW IonoTTY (GPL-3). Dekoderis C: e04 DeepRTTY. CW dekoderis: IZ0JNY CWKey (GPL-3), kartu kūrė IC8TEM; e04 DeepCW (MIT) su ONNX Runtime. CAT ir sukimo įrenginiai: Hamlib (LGPL). Sukimo įrenginių protokolai ir CALL3 iš IC8TEM YA-ROT. Icom per tinklą: perkelta iš wfview. Šalys: AD1C cty.dat. CQ ir ITU zonų ribos: HB9HIL (MIT). Sąsaja: Avalonia; šriftai Inter ir Roboto Mono. Įkvėpimas: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Visas sąrašas pateiktas 19 skyriuje.
 
-> ⚠ Dėmesio: Tai bandomoji versija (0.1.x). Varžybų taisykles, varžybų sąraše pažymėtas «da verificare» (reikia patikrinti), prieš varžybas reikia palyginti su oficialiais nuostatais.
+> ⚠ Dėmesio: Varžybų taisykles, varžybų sąraše pažymėtas «da verificare» (reikia patikrinti), prieš varžybas reikia palyginti su oficialiais nuostatais.
 
 ## 2. Diegimas ir pirmasis paleidimas
 
@@ -247,11 +247,13 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 
 ### Naujos varžybos
 
-**File › Nuovo contest…** (Failas › Naujos varžybos…) atidaro varžybų sąrašą. Laukelyje **Cerca** (Ieškoti) įrašykite dalį pavadinimo arba Cabrillo kodo. Kiekvienoje eilutėje rodomas pavadinimas, Cabrillo kodas, režimai, laikotarpis ir nuostatų versija. Dešinėje pasirenkama apimtis (**Tutti** (Visos), **HF**, **VHF / UHF / SHF**) ir rodinys: **sąrašas** (dvi eilutės varžyboms, numatytasis) arba **lentelė** (viena eilutė varžyboms su stulpeliais Varžybos, Cabrillo, Režimai, Diapazonai, Kada; spustelėjus stulpelio pavadinimą rikiuojama, dar kartą spustelėjus – atvirkščiai; visas tekstas pasirodo užvedus pelę). Pasirinktas rodinys išlieka. Varžybos, skirtos kitos šalies stotims, arba tos, kuriose iš jūsų šalies taškų negaunama, rodomos **pilkai** su priežastimi šalia pavadinimo (pvz., «in classifica solo stazioni in Germania» (įskaitoje tik Vokietijos stotys), «da fuori W/VE non si fanno punti» (už W/VE ribų taškų negaunama)); šalis nustatoma iš šaukinio, nurodyto **Stazione** (Stotis). Jas vis tiek galima pasirinkti. **Apri** (Atidaryti) arba dukart spustelėjus: varžybos atidaromos su nauju žurnalu `CODICE_AAAAMMGG_HHMM.yalog` žurnalų aplanke.
+**File › Nuovo contest…** (Failas › Naujos varžybos…) atidaro varžybų sąrašą. Laukelyje **Cerca** (Ieškoti) įrašykite dalį pavadinimo arba Cabrillo kodo. Tai lentelė, viena eilutė varžyboms: **Data** (Data: kada varžybos vyks kitą kartą), **Contest** (Varžybos), **Cabrillo / titolo EDI** (Cabrillo / EDI pavadinimas: vardas, įrašomas į žurnalo failą), **Modi** (Režimai), **Bande** (Diapazonai), **Ore** (Valandos). Spustelėjus stulpelio pavadinimą rikiuojama, dar kartą spustelėjus – atvirkščiai; numatytoji tvarka yra pagal datą, nuo šiandien į priekį, o pasirinkimas išlieka. Įprastu šriftu parašyta data yra paskelbtoji; **≈** reiškia, kad ji apskaičiuota pagal varžybų taisyklę (pvz., «antrasis pilnas kovo savaitgalis») ir ją reikia patvirtinti; kursyvu rodomos varžybos, kurių žinomas tik mėnuo («giorno da fissare» (diena dar nenustatyta)), o pabaigoje – tos, kurių žinomas tik jau praėjęs kartas. Sustabdžius pelę ant eilutės pasirodo nuostatų tekstas. Dešinėje pasirenkama apimtis (**Tutti** (Visos), **HF**, **VHF / UHF / SHF**) ir datos (**Tutte le date** (Visos datos), **Solo date accertate** (Tik patvirtintos datos), **Prossimi 30 giorni** (Artimiausios 30 dienų)). Varžybos, skirtos kitos šalies stotims, arba tos, kuriose iš jūsų šalies taškų negaunama, rodomos **pilkai** su priežastimi šalia pavadinimo (pvz., «in classifica solo stazioni in Germania» (įskaitoje tik Vokietijos stotys), «da fuori W/VE non si fanno punti» (už W/VE ribų taškų negaunama)); šalis nustatoma iš šaukinio, nurodyto **Stazione** (Stotis). Jas vis tiek galima pasirinkti.
 
 Paleidžiant programa iš naujo atidaro paskutines varžybas ir paskutinį žurnalą. Jei varžybos atidaromos nenurodžius žurnalo, failas yra `CODICE_AAAA.yalog`.
 
-**File › Apri log…** (Failas › Atidaryti žurnalą…) atidaro esamą žurnalą `.yalog`; varžybos nustatomos pagal failo pavadinimą (dalis iki pirmojo «_»).
+**Pagrindiniai duomenys prieš pradedant.** Pasirinkus varžybas mygtuku **Avanti** (Toliau) arba dukart spustelėjus, atsidaro forma su duomenimis, kurie pateks į Cabrillo arba EDI: šaukinys, lokatorius, zonos, galia, antena, adresas, duomenys, kuriuos šios varžybos naudoja kontroliniame numeryje (provincija, sekcija, IOTA, nario numeris), diapazonai ir režimai, vardas, el. paštas, klubas, operatoriai, kategorija arba EDI sekcija. Laukuose jau yra paskutinį kartą tose varžybose naudotos reikšmės arba bendrosios; **Rimetti i dati di Impostazioni › Stazione** (Grąžinti duomenis iš Nustatymai › Stotis) grąžina bendrąsias. Pakeitus šaukinį (pvz., EA8/IC8XYZ) zonos perskaičiuojamos. Kuriamo failo pavadinimas matomas po lokatoriumi. **Apri il contest** (Atidaryti varžybas) sukuria žurnalą; paspaudus **Annulla** (Atšaukti) lieka atidarytas ankstesnis.
+
+**File › Apri log…** (Failas › Atidaryti žurnalą…) atidaro esamą `.yalog` žurnalą: varžybos, šaukinys, lokatorius ir kategorija vėl tampa tokie, su kokiais jis buvo sukurtas, nes jie įrašyti žurnale.
 
 Kai atidarote varžybas:
 
@@ -262,11 +264,11 @@ Kai atidarote varžybas:
 
 ### Žurnalo failas
 
-Žurnalas `.yalog` yra tekstinis failas, į kurį tik pridedama: kiekvienas įrašas, pakeitimas, ištrynimas ir QTC yra eilutė, iš karto įrašoma į diską. Jei kompiuteris išsijungia, prarandamas daugiausia vykstantis QSO; po strigties pusiau įrašyta eilutė perskaitant praleidžiama. **File › Apri cartella dei log** (Failas › Atidaryti žurnalų aplanką) atidaro aplanką.
+Žurnalas `.yalog` yra tekstinis failas, į kurį tik pridedama: kiekvienas įrašas, pakeitimas, ištrynimas ir QTC yra eilutė, iš karto įrašoma į diską. Jo pavadinimas – `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, pavyzdžiui, `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» virsta «-»): du tų pačių varžybų žurnalai, vienas iš namų, kitas iš nešiojamos stoties, atskiriami iš pavadinimo. Jei pataisote šaukinį ar lokatorių, kai žurnalas atidarytas, pasikeičia ir failo pavadinimas (ne kelių operatorių režimu). Pirmoje eilutėje yra pagrindiniai žurnalo duomenys. Ankstesnėmis versijomis sukurti žurnalai išlaiko savo pavadinimą, o duomenis gauna pirmą kartą juos atidarius. Jei kompiuteris išsijungia, prarandamas daugiausia vykstantis QSO; po strigties pusiau įrašyta eilutė perskaitant praleidžiama. **File › Apri cartella dei log** (Failas › Atidaryti žurnalų aplanką) atidaro aplanką.
 
 ### Šių varžybų duomenys ir kategorija
 
-**Impostazioni › Dati e categoria di questo contest…** (Nustatymai › Šių varžybų duomenys ir kategorija…) apima Cabrillo, EDI ir internetinio rezultato antraštę. Viršuje – **Stazione in questo contest** (Stotis šiose varžybose): šaukinys ir lokatorius, naudojami tik šiose varžybose (numatytieji – bendrieji iš **Impostazioni › Stazione** (Nustatymai › Stotis); pavyzdžiui, specialus šaukinys arba nešiojamos stoties lokatorius). Radijo juostoje prieš dažnį rodomi atidarytų varžybų šaukinys ir lokatorius. Kiekvienos varžybos turi savo reikšmes; pirmą kartą pradedama nuo šiuo metu naudojamų.
+**Impostazioni › Dati e categoria di questo contest…** (Nustatymai › Šių varžybų duomenys ir kategorija…) apima Cabrillo, EDI ir internetinio rezultato antraštę. Viršuje – **Stazione in questo contest** (Stotis šiose varžybose): šaukinys ir lokatorius, naudojami tik šiose varžybose (numatytieji – bendrieji iš **Impostazioni › Stazione** (Nustatymai › Stotis); pavyzdžiui, specialus šaukinys arba nešiojamos stoties lokatorius). Radijo juostoje prieš dažnį rodomi atidarytų varžybų šaukinys ir lokatorius. Tai tie patys duomenys kaip formoje, kuri atsidaro prieš naujas varžybas, ir jie **priklauso atidarytam žurnalui**: juos pakeitus kiti žurnalai nesikeičia. Su bendraisiais sutampantys duomenys seka **Impostazioni › Stazione**, jei ją pakeičiate.
 
 | Laukelis | Ką daro |
 |---|---|
@@ -283,6 +285,10 @@ Kai atidarote varžybas:
 | Tempo (Laikas) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (tik jei numato nuostatai) |
 
 Kategorija taip pat naudojama keliems operatoriams pasirinkti siuntimo taisykles (12 skyrius). Su papildoma kategorija **CLASSIC** (CQ WW ir CQ WPX) programa pati apskaičiuoja ir Classic rezultatą, šalia įprastinio (5 skyrius, *Ore di attività e pause* (Veiklos valandos ir pertraukos)); be žodžio CLASSIC kategorijoje jo neskaičiuoja. Cabrillo nurodoma jūsų pasirinkta kategorija. IOTA varžybose jau išsaugotas žodis DXPEDITION išlieka.
+
+**Stoties žurnalas.** **File › Log di stazione** (Failas › Stoties žurnalas) atidaro kasdienį, ne varžybų, žurnalą: vieną failą `STATION_log.yalog`, kuris niekada nesibaigia. Jame nėra rezultato, daugiklių ir pakartotinių. Įvedamas šaukinys, raportai, vardas, QTH ir pastabos; po laukais rodoma «Mai collegato» (Niekada nedirbta) arba kiek kartų ir kada jau dirbote su ta stotimi.
+
+**File › Copia questo contest nel log di stazione** (Failas › Kopijuoti šias varžybas į stoties žurnalą) prideda atidarytų varžybų QSO, praleisdama tuos, kurie ten jau yra.
 
 ## 5. QSO įvedimas
 
@@ -582,7 +588,7 @@ Po priimtu tekstu, tik RTTY režime, yra 2–3 eilučių skydelis laisvam tekstu
 
 | Klavišas | Ką daro |
 |---|---|
-| Enter | išsiunčia parašytą tekstą (su nauja eilute prieš ir po, jei RTTY makrokomandų laukelis įjungtas) ir išvalo skydelį |
+| Enter arba raudonas mygtukas **TX** skydelyje | išsiunčia parašytą tekstą (su nauja eilute prieš ir po, jei RTTY makrokomandų laukelis įjungtas) ir išvalo skydelį |
 | Shift+Enter | nauja eilutė skydelyje, nesiunčiant |
 | Esc | išvalo skydelį |
 | Ctrl+K, Alt+K | RTTY režime perkelia žymeklį į skydelį |
@@ -663,7 +669,11 @@ Dešiniuoju spustelėjimu konvertuoti žodžiai rodomi oranžiškai.
 
 ### WAE QTC RTTY režime
 
-Kai įjungtas QTC režimas (Ctrl+Z), o skydelis nustatytas į «Ricezione» (Priėmimas), priimto teksto eilutės `hhmm NOMINATIVO numero` (hhmm ŠAUKINYS numeris) savaime užpildo QTC lentelę (9 skyrius). O kai priimant atidarytas **QTC langas** (Alt+Q), spustelėjus priimto teksto eilutę ji visa nukopijuojama į pirmą laisvą lango eilutę: tinka `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (laikas 3–4 skaitmenys, numeris 1–4 skaitmenys); spustelėjus `QTC 3/10` užpildoma serija. Eilučių formatą bus galima pritaikyti prie kitų programų formato.
+Kai QTC seansas atidarytas (Ctrl+Z) priėmimui, priimto teksto eilutės pačios užpildo lentelę – tiek su tarpais (`0000 IC8TEM 999`), tiek su brūkšneliais (`0000-IC8TEM-999`) ar pasvirais brūkšniais; antraštė `QTC 43/8` užpildo seriją.
+
+Eilučių ieško nedidelis **neuroninis tinklas**, veikiantis kompiuteryje be interneto: jis atpažįsta laiką, šaukinį ir numerį net tada, kai koks nors ženklas sugadintas arba aplink yra kito teksto. Eilutės, dėl kurių jis tikras, tampa žalios, kitos – **geltonos**: pažiūrėkite į tekstą, tada patvirtinkite mygtuku **OK** arba prašykite **AGN**. Jei ta pati eilutė du kartus gaunama skirtinga, ji lieka geltona, kol abi kopijos sutaps.
+
+> ⚠ Dėmesio: Kai priėmimo klaidų daug, net žalia eilutė gali būti klaidinga: vieno ženklo pasikeitimo kitu galimu (DL5JS → DL6JS) iš teksto nematyti. Jei abejojate, prašykite AGN. Tinklas apmokytas naudojant kompiuteriu sukurtą RTTY tekstą, o ne eterio įrašus.
 
 ## 9. SSB, balso pranešimai ir QTC
 
@@ -737,28 +747,63 @@ Praktiškai: su **stipriais ir vidutiniais** signalais klausytis daug ramiau (š
 
 ### QTC (WAE)
 
-WAE varžybose skydelis **QTC (WAE)** naudojamas QTC siųsti ir priimti. **Ctrl+Z** įjungia ir išjungia QTC režimą, taip pat iš paties skydelio; jei skydelis yra kortelėje, kortelė iškeliama į priekį.
+WAE varžybose **QTC seansas** atidaromas klavišais **Ctrl+Z**; kol jis uždarytas, jo skydelio nematyti. Kiekvienas Ctrl+Z perjungia į kitą būseną: **priėmimas**, **siuntimas**, uždaryta. Nuostatų neleidžiamos kryptys praleidžiamos: CW ir SSB režimais europietis turi tik priėmimą, o esantis už Europos ribų – tik siuntimą. Pele galima naudoti du mygtukus šalia laukų, **Ricevi QTC** (Priimti QTC) ir **Trasmetti QTC** (Siųsti QTC), tik WAE varžybose; įjungtasis yra žalias, dar kartą spustelėjus seansas uždaromas.
 
-| Elementas | Ką daro |
+Stotis, iš kurios priimate arba kuriai siunčiate, yra ta, kuri įrašyta lauke **Nominativo** (Šaukinys) apačioje kairėje.
+
+**Serija.** `QTC 43/8` reiškia: serija numeris 43, joje 8 QTC. Pirmasis skaičius skaičiuoja serijas nuo 1 ir jį suteikia siuntėjas; jis neturi nieko bendra su QSO eilės numeriais. Siunčiant jį įrašo programa, priimant įrašote jūs (arba programa jį perskaito iš RTTY teksto).
+
+**Spalvos.** Kiekvienas langelis yra raudonas, jei duomenų trūksta, geltonas, jei jie nesutampa arba juos reikia patikrinti, ir **žalias, kai duomenys tikėtini**: laikas nuo 0000 iki 2359, tikėtinas šaukinys, 1–4 skaitmenų numeris. Žalia reiškia «parašyta galima forma», o ne «priimta teisingai»: 5, palaikytas 6, lieka žalias. Priimant šaukinys, kurio nėra nei MASTER.SCP, nei žurnale, lieka geltonas; jei jis teisingas, eilutė vis tiek įrašoma.
+
+**Priėmimas**
+
+| Mygtukas | Ką daro |
 |---|---|
-| Stazione (Stotis) | su kuo keičiatės QTC; įjungiant užpildoma lauke esančiu šaukiniu |
-| Serie/n | serijos numeris ir eilučių skaičius (pvz., 12/7) |
-| Invio / Ricezione (Siuntimas / Priėmimas) | ar QTC siunčiate, ar priimate |
-| informacijos eilutė | su ta stotimi apsikeisti QTC ir kiek jų liko (nuostatų maksimumas, WAE – 10) |
-| 10 eilučių | hhmm, šaukinys, numeris |
-| Prepara dal log (Paruošti iš žurnalo) | užpildo eilutes QSO, dar neišsiųstais kaip QTC (ne su pačia stotimi), iki likusio maksimumo; užpildo seriją ir perjungia į Invio. Jei laukas «Stazione» (Stotis) tuščias, parenka paskutinę žurnalo stotį, kuriai pagal taisykles galima siųsti QTC; jei negalima, nurodo priežastį. Tas pats vyksta perjungiant į Invio, kai eilutės tuščios |
-| Trasmetti righe (Siųsti eilutes) | išsiunčia `QTC serie serie` ir eilutes; jei eilutės tuščios, pirmiausia jas paruošia, o išsiunčia kitu spustelėjimu |
-| Registra serie (Įrašyti seriją) | įrašo QTC ir išvalo eilutes |
+| Pronto (Pasiruošęs) | praneša, kad galite priimti (`QRV`) |
+| Intest. AGN (Antraštė AGN) | dar kartą prašo antraštės, t. y. serijos numerio ir QTC skaičiaus |
+| AGN 1 … AGN 10 | dar kartą prašo tos eilutės; gauta iš naujo ji pakeičia ankstesnę |
+| AGN mancanti (Trūkstamų AGN) | iš karto prašo visų trūkstamų arba geltonų eilučių; numeriais kairėje pats pasirenkate, kurių |
+| Tutto AGN (Visko AGN) | dar kartą prašo visos serijos |
+| Roger | patvirtina, kad eilutė priimta; CW ir SSB režimais išsiunčiamas pats, paspaudus Enter ant numerio |
+| OK | RTTY režimu: geltona eilutė tinka tokia, kokia yra |
+| Salva (Įrašyti) | įrašo QTC į žurnalą |
 
-Prieš įrašant tikrinama: stoties šaukinys, serija «numeris/eilutės» su tikrai užpildytomis eilutėmis, galiojantys laikai hhmm (3 skaitmenys tampa 4 su nuliu priekyje), numerio buvimas, riba vienai stočiai. QTC įskaičiuojami į rezultatą ir Cabrillo.
+**CW** ir **SSB** režimais įrašykite diktuojamą eilutę ir ant numerio paspauskite **Enter**: išsiunčiamas roger (CW – tik `R`), o žymeklis pereina į kitą eilutę. SSB režimu roger pasakomas balsu arba jį pasako WAV failas, pasirenkamas dešiniuoju mygtuku spustelėjus mygtuką. **RTTY** režimu eilutės užsipildo pačios iš priimto teksto (žr. RTTY skyrių).
 
-**QTC žurnale.** Kiekvienas QTC žurnale turi savo eilutę, laiko tvarka ir kita spalva: stulpelyje Modo (Režimas) rašoma «QTC», stulpelyje Nominativo (Šaukinys) – stotis, su kuria juo apsikeitėte, kontrolinio numerio stulpeliuose – serija, laikas, šaukinys ir numeris, o gale – «QTC ricevuto» (QTC priimtas) arba «QTC mandato» (QTC išsiųstas). Dukart arba dešiniuoju mygtuku spustelėjus jį galima pataisyti, Del ištrina; Ctrl+Shift+Z atšaukia.
+**Siuntimas.** Atidarius eilutės jau paruoštos, su seniausiais dar neperduotais QSO: daugiausia 10 vienai stočiai, niekada pačios tos stoties QSO.
+
+| Mygtukas | Ką daro |
+|---|---|
+| Pronto? (Pasiruošęs?) | klausia, ar kita stotis pasiruošusi (`QRV QTC?`, RTTY režimu `R U QRV BK`) |
+| Manda intest. (Siųsti antraštę) | išsiunčia arba pakartoja antraštę |
+| Manda 1 … Manda 10 (Siųsti 1 … Siųsti 10) | išsiunčia arba pakartoja tą eilutę; ✓ = jau išsiųsta |
+| Manda tutto (Siųsti viską) | tik RTTY: antraštė, visos eilutės ir prašymas patvirtinti |
+| Manda scelte (Siųsti pasirinktas) | pakartoja numeriais kairėje pasirinktas eilutes |
+| Prepara dal log (Paruošti iš žurnalo) | iš naujo sudaro seriją |
+| Salva (Įrašyti) | įrašo QTC į žurnalą |
+
+CW ir SSB režimais siunčiama po vieną eilutę: Enter išsiunčia eilutę ir pereina prie kitos, o jūs laukiate roger. SSB režimu skaitote balsu; jei turite raidžių ir skaitmenų WAV failus, tai padaro programa.
+
+RTTY režimu kiekvienas QTC siunčiamas **atskiroje eilutėje**:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Salva (Įrašyti).** Tik paspaudus «Salva» QTC patenka į žurnalą ir rezultatas didėja: 1 taškas už QTC, abiem stotims. Prieš tai patikrinamas šaukinys, serija, laikai, numeriai, dublikatai ir 10 vienai stočiai riba. Jei eilučių mažiau, nei pranešta, programa įspėja; dar kartą paspauskite «Salva», kad išsaugotumėte priimtąsias. Cabrillo jie pateikiami kaip `QTC:` eilutės.
+
+Roger, AGN, pasirengimo ir pabaigos tekstai keičiami dešiniuoju mygtuku spustelėjus jų mygtuką.
+
+**QTC žurnale.** Kiekvienas QTC žurnale turi savo eilutę, laiko tvarka ir kita spalva: stulpelyje Modo (Režimas) rašoma «RQTC» (priimtas) arba «SQTC» (išsiųstas), kaip N1MM programoje, stulpelyje Nominativo (Šaukinys) – stotis, su kuria juo apsikeitėte, kontrolinio numerio stulpeliuose – serija, laikas, šaukinys ir numeris, o gale – «QTC ricevuto» (QTC priimtas) arba «QTC mandato» (QTC išsiųstas). Dukart arba dešiniuoju mygtuku spustelėjus jį galima pataisyti, Del ištrina; Ctrl+Shift+Z atšaukia.
 
 **QTC langas (Alt+Q).** Atidaro atskirą langą lauke esančiam šaukiniui arba, jei laukas tuščias, paskutiniam QSO. Europiečiui jis atsidaro režimu **Ricezione** (Priėmimas): serijoje jau yra galimų eilučių skaičius (pvz., «/10», arba «/3», jei jau gavote 7), o žymeklis yra ant serijos numerio, kurį nurodo siuntėjas; eilutės virš 10 QTC vienai stočiai ribos išjungtos. CW ir SSB režimuose įrašykite diktuojamas eilutes (Enter ant numerio = kita eilutė); RTTY spustelėkite priimto teksto eilutes arba įklijuokite jas į lauką «Riga» (Eilutė). **Ctrl+Enter** įrašo seriją. Iš už Europos ribų (arba pasirinkus «Invio» (Siuntimas)) langas paruošia kitą seriją iš dar neperduotų QSO **eilės**: daugiausia 10, niekada pačios stoties QSO, neviršijant su ja likusių QTC, su serijos numeriu, einančiu po paskutinio išsiųsto; **Trasmetti serie** (Siųsti seriją) ją išsiunčia (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Pažymėti kaip perduotus) ją įrašo ir paruošia kitą.
 
 **Priminimas.** Po QSO su stotimi, kuri dar gali jums duoti QTC, pasirodo «QTC? 3 ancora possibili con W1AW» (QTC? dar 3 galimi su W1AW); **Shift+Alt+Q** siunčia «QTC?» CW arba RTTY režimu (telefonijoje klausiama balsu). Rašant šaukinį, eilutė po laukais rodo «QTC: 7 ricevuti, 3 ancora possibili» (QTC: gauta 7, dar galimi 3).
 
-**QTC kryptis.** CW ir SSB: tik iš ne Europos stočių Europos stotims. RTTY: DARC nuostatai (§12) sako «Only QTC traffic must be performed between different continents», t. y. tarp skirtingų žemynų stočių; europiečiui tai tas pats, kas «tik su likusiu pasauliu». Netinkamos krypties QTC pažymimas, bet neblokuojamas.
+**QTC kryptis.** CW ir SSB: tik iš ne Europos stočių Europos stotims. RTTY: DARC nuostatai (§12) sako «Only QTC traffic must be performed between different continents», t. y. tarp skirtingų žemynų stočių; europiečiui tai tas pats, kas «tik su likusiu pasauliu». Taigi europietis RTTY režimu gali jais keistis su visu pasauliu už Europos ribų, tačiau nuostatai leidžia ir, pavyzdžiui, Japonija–Jungtinės Valstijos: programa laikosi nuostatų.
 
 **Daugiklių svoris.** WAE varžybose nauja šalis 80 m verta ×4, 40 m ×3, o 20, 15 ir 10 m ×2: eilutė po laukais ir band map tai rodo («+4 molt.»). Europiečiams W, VE, VK, ZL, ZS, JA, BY, PY ir Azijos Rusija skaičiuojamos pagal šaukinių sritis: nešiojamasis K1ABC/6 priskiriamas sričiai po brūkšnio (W6).
 
@@ -796,7 +841,7 @@ Tinklo Icom ir Kenwood transiveriams įrašykite IP adresą, prievadą (0 = stan
 **Kaip IP-TRX-CTRL.** Tiesioginis ryšys su tinklo transiveriais naudoja kai kuriuos IP-TRX-CTRL (IC8TEM) sprendimus:
 - Icom: srautų užklausoje visada siunčiamas visas transiverio identifikatorius (16 baitų), kaip IP-TRX-CTRL ir MSHV-IC8TEM: to reikia IC-7300MK2;
 - Icom: garsas niekada neprašomas 24 kHz dažniu (transiveriai priima tokį derinį, bet paskui garso nesiunčia): naudojama 16 arba 48 kHz;
-- Icom: **transiverio spektroskopas** (CI-V komanda 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ateina tinklo CI-V srautu ir tampa panadapteriu: **Impostazioni › Radio › Panadapter › Sorgente** (Nustatymai › Transiveris › Panadapteris › Šaltinis) pasirinkite «Spettro della radio» (Transiverio spektras). Spektroskopo eilutės nepasiekia Hamlib. Jei transiveris nustoja jas siųsti (pakeitus spektroskopo nustatymus), programa po 5 sekundžių vėl jas įjungia. IC-905 kol kas neturi spektroskopo tinkle;
+- Icom: **transiverio spektroskopas** (CI-V komanda 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ateina tinklo CI-V srautu ir tampa panadapteriu: **Impostazioni › Radio › Panadapter › Sorgente** (Nustatymai › Transiveris › Panadapteris › Šaltinis) pasirinkite «Spettro della radio» (Transiverio spektras). Spektroskopo eilutės nepasiekia Hamlib. Jei transiveris nustoja jas siųsti (pakeitus spektroskopo nustatymus), programa po 5 sekundžių vėl jas įjungia;
 - Kenwood TS-890S: garsas į transiverį pradedamas susilpnintas (0,09, open890rc matavimas, perimtas IP-TRX-CTRL), nes transiveris pasiekia skalės galą gerokai anksčiau nei pilnas PCM. Pirmą kartą patikrinkite ALC.
 
 ### Nuotolinė stotis su IP-TRX-CTRL
@@ -857,6 +902,11 @@ Kaip NBMODES-IC8TEM, SDRplay imtuvas (RSP1A, RSPdx, RSPduo…) gali padėti tran
 
 > ℹ Pastaba: Diversity veikia su transiverio garsu iš garso plokštės. Su tinklo transiveriais (LAN garsas) SDR galima naudoti vieną.
 
+**TCI ir ExtIO.** Panadapteris ir skimeriai turi keturis I/Q šaltinius: SDRplay, IC-7610 (žemiau), TCI ir ExtIO. Šaltinis pasirenkamas lange **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris › I/Q šaltinis).
+
+- **TCI (SunSDR ir suderinami)**: I/Q ateina iš ExpertSDR per tinklą, be jokių kitų programų. Įjunkite TCI programoje ExpertSDR, patikrinkite **Indirizzo TCI** (TCI adresas), tada pasirinkite **TCI: ricevitore** (TCI: imtuvas; 0 = pirmasis) ir **TCI: larghezza dell'I/Q** (TCI: I/Q plotis; 48, 96, 192 arba 384 kHz). Spektro centras yra toks, koks nustatytas ExpertSDR; YA-CONTEST jį perkelia tik tada, kai transiverio dažnis išeina už priimamos juostos. Nutrūkus ryšiui, programa pati bando prisijungti iš naujo.
+- **ExtIO (Winrad/HDSDR DLL, tik Windows)**: lauke **ExtIO: DLL del ricevitore** (ExtIO: imtuvo DLL) įrašykite kelią iki gamintojo pateiktos 32 arba 64 bitų DLL. DLL nėra įtraukta į YA-CONTEST ir veikia atskiroje programoje: jei ji užstringa, žurnalas veikia toliau. **ExtIO: finestra della DLL** (ExtIO: DLL langas) parodo jos valdiklius (stiprinimas, antena, diskretizavimo dažnis); jos nustatymai įsimenami kitam kartui.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Rodinys › Panadapteris (SDRplay / IC-7610)…) atveria atskirą langą (jį galima perkelti į kitą ekraną) su viso SDR priimamo ruožo (numatytai 192 kHz) spektru (viršuje) ir kriokliu (apačioje), ir ne CW režime: jei SDR dar neįjungtas, jis įjungiamas panadapteriui.
 
 - skalė viršuje rodo tikrąjį dažnį, ir su transverteriais (transiverio ar SDR);
@@ -881,13 +931,17 @@ Kaip NBMODES-IC8TEM, SDRplay imtuvas (RSP1A, RSPdx, RSPduo…) gali padėti tran
 
 Atidarius krioklys pildomas nuo viršaus: apačioje yra žemiausia paletės spalva, kol istorija pasiekia apačią.
 
-**CW skimeris (UTB varžybos; su IC-7610 ir KB).** UTB varžybose, kol SDR priima (panadapteris atidarytas arba CW priėmimas iš SDR), YA-CONTEST pats dekoduoja viso priimamo diapazono CW: randa siauras nešlius virš triukšmo (pirmiausia stipriausius, numatytai iki 12 vienu metu), kiekvieną dekoduoja klasikiniu dekoderiu ir išgauna šaukinius. Šaukinys patenka į band map tik tada, kai priimtas du kartus, arba vieną kartą po CQ, TEST ar DE, jei jį žino MASTER.SCP; iškart po jo išsiųstas lokatorius dedamas šalia (SKM JN45). Skimerio spotai turi **žydrą rombą** prieš šaukinį ir «SKM» su greičiu dešinėje; panadapteryje žymė turi punktyrinį rėmelį, o šoniniame stulpelyje – santrumpą SKM. Dažnis yra tikrasis nešlio dažnis (su transverteriais). Šaukiniai, kurie baigiasi **/B**, yra **švyturiai**, kaip ir visi dekodavimai švyturių ruožuose (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **gintaro** spalva, kursyvu, su užrašu «beacon»; jie nėra nei nauji, nei daugikliai, Ctrl+Aukštyn/Žemyn juos praleidžia, o spustelėjimas tik nuveda radiją jų paklausyti, be šaukinio lauke. Panadapterio juostos laukas **Skimmer** jį įjungia arba išjungia (šalia: atidaryti kanalai ir rasti šaukiniai); **Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris) taip pat yra **kanalų** skaičius ir **mažiausias SNR** (numatytai 10 dB, matuojamas maždaug 100 Hz kanale). Dekodavimas gerai susidoroja su signalais nuo maždaug 6 dB virš triukšmo 500 Hz juostoje; žemiau, arba esant stipriam QSB ir netolygiam rankiniam manipuliavimui, gali prarasti ženklų arba juos supainioti: šaukinys su «?» band map galbūt klaidingas (jo nėra MASTER.SCP, bet panašus yra).
+**CW skimeris.** Ir KB, ir UTB, varžybose, kuriose yra CW, ir su visais keturiais I/Q šaltiniais, kol SDR priima (panadapteris atidarytas arba CW priėmimas iš SDR), YA-CONTEST pats dekoduoja viso priimamo diapazono CW: randa siauras nešlius virš triukšmo (pirmiausia stipriausius, numatytai iki 24 vienu metu), kiekvieną dekoduoja klasikiniu dekoderiu ir išgauna šaukinius. **Nebūtina, kad stotis kviestų CQ:** rodomi ir ryšio metu perskaityti šaukiniai, net jei, antenai esant nukreiptai kitur, girdite tik vieną iš dviejų stočių. Taip galite pasukti anteną ir pabandyti su viena iš jų užmegzti ryšį. Kviečianti stotis turi **pilną** rombą ir užrašą «CQ»; ryšį palaikanti – **tuščią** rombą ir «in QSO» (vyksta QSO) (ne visada žinoma, kuri iš dviejų siunčia: «IK1ABC 599012» sako IK1ABC korespondentas). Du kartus perskaitytas šaukinys įtraukiamas visada; perskaitytas tik kartą – jei jis žinomas: MASTER.SCP, lokatorių duomenų bazės, žurnalas, band map, ON4KST pokalbiai. Iškart po jo išsiųstas lokatorius dedamas šalia (SKM JN45). Skimerio spotai turi **žydrą rombą** (pilną arba tuščią) prieš šaukinį ir «SKM» su greičiu dešinėje; panadapteryje žymė turi punktyrinį rėmelį, o šoniniame stulpelyje – santrumpą SKM. Dažnis yra tikrasis nešlio dažnis (su transverteriais). Šaukiniai, kurie baigiasi **/B**, yra **švyturiai**, kaip ir visi dekodavimai švyturių ruožuose (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **gintaro** spalva, kursyvu, su užrašu «beacon»; jie nėra nei nauji, nei daugikliai, Ctrl+Aukštyn/Žemyn juos praleidžia, o spustelėjimas tik nuveda radiją jų paklausyti, be šaukinio lauke. Panadapterio juostos laukas **Skimmer CW** jį įjungia arba išjungia (šalia: atidaryti kanalai ir rasti šaukiniai); **Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris) taip pat yra **kanalų** skaičius ir **mažiausias SNR** (numatytai 10 dB, matuojamas maždaug 100 Hz kanale). Dekodavimas gerai susidoroja su signalais nuo maždaug 6 dB virš triukšmo 500 Hz juostoje; žemiau, arba esant stipriam QSB ir netolygiam rankiniam manipuliavimui, gali prarasti ženklų arba juos supainioti: šaukinys su «?» band map galbūt klaidingas (jo nėra MASTER.SCP, bet panašus yra).
+
+**RTTY skimeris.** Su tais pačiais keturiais šaltiniais varžybose, kuriose yra RTTY, jis randa 170 Hz tarpo tonų poras ir vienu metu dekoduoja iki 8 stočių 45,45 Bd sparta. Šaukiniai patenka į band map pagal tas pačias taisykles kaip ir CW skimerio, su komentaru «RTTY». Spoto dažnis yra **mark** tono dažnis: vienu spustelėjimu transiveris atsiduria tinkamoje vietoje ir FSK, ir AFSK per LSB. Jis įjungiamas ir išjungiamas atskirai lauku **Skimmer RTTY** panadapterio juostoje arba nustatymuose.
+
+**CW skimeris iš spektroskopo (beta).** Eksperimentinis ir numatytai **išjungtas**. Be SDR jis bando skaityti CW iš transiverio spektroskopo eilučių: Icom su spektroskopu per USB (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), Icom tinkle arba IP-TRX-CTRL. Pasirinkite šaltinį «Spettro della radio» (Transiverio spektras) ir pažymėkite **Skimmer CW dallo scopio (beta)** (CW skimeris iš spektroskopo (beta)). Per USB reikia bendro prievado (vidinis tiltas), 115200 bodų spartos ir transiveryje **CI-V USB Port** nustatyti į «Unlink from [REMOTE]». Spektroskopas nėra I/Q: jis siunčia mažai eilučių per sekundę, o vienam taškui reikia maždaug dviejų eilučių, todėl esant 20 eilučių per sekundę CW galima perskaityti tik iki 12 žodžių per minutę. Šalia lauko rodoma, kiek eilučių per sekundę ateina ir koks didžiausias įskaitomas greitis. Jei jis neveikia gerai, išjunkite jį: kitiems skimeriams ir žurnalui tai neturi įtakos. Kenwood ir Yaesu transiverių spektroskopo jis kol kas neskaito.
 
 Uždarius langą SDR išjungiamas, jei jo nereikia CW.
 
 ### IC-7610: I/Q iš USB 3 prievado panadapteriui ir skimeriui
 
-IC-7610 galinėje dalyje turi **USB 3** lizdą, kuris perduoda imtuvo I/Q: 1,92 milijono imčių per sekundę, t. y. apie **±960 kHz** aplink radijo dažnį. YA-CONTEST gali jį naudoti vietoj SDRplay kaip **panadapterio** ir **CW skimerio** šaltinį: tas pats spektras, krioklys, spotų žymės, spustelėjimas = QSY, dešinysis mygtukas = split, mastelis. KB matomas beveik visas diapazonas; UTB, kai radijas veikia transverterio tarpiniu dažniu, skalė rodo tikruosius dažnius (144 MHz, ne 28 MHz) dėl radijo transverterio nustatymo (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Transverteris › Radijuje)). CW skimeris su IC-7610 veikia ir KB, jei įjungtas laukas **Skimmer**, maždaug ±200 kHz aplink radijo dažnį (skimeriui skirtas I/Q sumažinamas iki 480 kS/s, kad neapkrautų kompiuterio); UTB varžybose jis veikia kaip su SDRplay. Diversity CW kanalas lieka tik SDRplay.
+IC-7610 galinėje dalyje turi **USB 3** lizdą, kuris perduoda imtuvo I/Q: 1,92 milijono imčių per sekundę, t. y. apie **±960 kHz** aplink radijo dažnį. YA-CONTEST gali jį naudoti vietoj SDRplay kaip **panadapterio** ir **CW bei RTTY skimerių** šaltinį: tas pats spektras, krioklys, spotų žymės, spustelėjimas = QSY, dešinysis mygtukas = split, mastelis. KB matomas beveik visas diapazonas; UTB, kai radijas veikia transverterio tarpiniu dažniu, skalė rodo tikruosius dažnius (144 MHz, ne 28 MHz) dėl radijo transverterio nustatymo (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Transverteris › Radijuje)). Skimeriai su IC-7610 veikia maždaug ±200 kHz aplink radijo dažnį (jiems skirtas I/Q sumažinamas iki 480 kS/s, kad neapkrautų kompiuterio). Diversity CW kanalas lieka tik SDRplay.
 
 **Ko reikia.**
 
@@ -898,7 +952,7 @@ IC-7610 galinėje dalyje turi **USB 3** lizdą, kuris perduoda imtuvo I/Q: 1,92 
 
 **Nustatymai** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris)):
 
-- **Sorgente I/Q** (I/Q šaltinis): SDRplay arba **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (I/Q šaltinis): pasirinkite **IC-7610 (USB 3 I/Q)**;
 - **IC-7610: libreria D3XX** (IC-7610: D3XX biblioteka): tuščia = biblioteka ieškoma standartiniuose keliuose; kitaip failas (pvz., `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) arba ją turintis aplankas. Šalia nurodoma, ar biblioteka rasta;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: centro poslinkis (Hz)) ir **IC-7610: spettro invertito** (IC-7610: apverstas spektras): žr. toliau.
 
@@ -1253,6 +1307,13 @@ Su **Invia i QSO a Club Log** (Siųsti QSO į Club Log) kiekvienas ką tik įra�
 
 > ℹ Pastaba: Varžybose, kuriose draudžiamos šaukinių duomenų bazės (WRTC), check partial naudoja tik jau dirbtus šaukinius, o N+1 ir QRZ išjungti.
 
+**LoTW ir QRZ pasibaigus varžyboms.** **File › Invia i QSO a LoTW e QRZ…** (Failas › Siųsti QSO į LoTW ir QRZ…) į abi platformas išsiunčia atidaryto žurnalo QSO, kurių dar neišsiuntėte. Tinka visoms varžyboms ir stoties žurnalui. Pažymėkite, kur siųsti, ir paspauskite **Invia** (Siųsti); po kiekvienu punktu parodomas rezultatas, o žurnale lieka pažymėta, kas jau išsiųsta.
+
+- **LoTW** veikia per ARRL programą **TQSL**, kuri turi būti įdiegta su jūsų sertifikatu. Pasirinkite **Station Location** (ji turi priklausyti žurnale naudojamam šaukiniui). Sertifikato slaptažodžio, jei jis yra, paprašo TQSL.
+- **QRZ.com** reikalauja **Chiave API del logbook** (Logbook API raktas), kurį rasite logbook nustatymuose qrz.com svetainėje. QSO siunčiami po vieną, maždaug du per sekundę: 1000 QSO trunka apie dešimt minučių. **Ferma** (Stabdyti) nutraukia siuntimą; kitą kartą tęsiama nuo ten, kur sustota.
+
+Pakartotiniai ir «Non contare» (Neskaičiuoti) QSO nesiunčiami. Po išsiuntimo pataisytas QSO grįžta tarp siunčiamų. **Invia di nuovo anche i QSO già inviati** (Dar kartą siųsti ir jau išsiųstus QSO) pradeda viską iš naujo: QRZ ir LoTW atpažįsta dublikatus.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) yra OK1MLG stoties žurnalas. Su **Invia i QSO a QLog** (Siųsti QSO į QLog; Impostazioni › Rete › QLog) kiekvienas įrašytas QSO patenka ir į QLog žurnalą, visose varžybose (pakartotiniai ne). **File › Invia tutto il log a QLog** (Failas › Siųsti visą žurnalą į QLog) siunčia visą žurnalą ir praleidžia QSO, kuriuos QLog jau turi (tas pats šaukinys, diapazonas, režimas ir minutė): galima kartoti nesukuriant dublikatų. Yra du **Metodi** (Metodai):
@@ -1270,12 +1331,12 @@ Meniu **File › Esporta** (Failas › Eksportuoti):
 
 | Punktas | Failas |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 su varžybų antrašte ir kategorija, deklaruotu rezultatu ir QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | po vieną failą kiekvienam diapazonui (REG1TEST), niekada skirtingi diapazonai tame pačiame faile: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, jūsų pasirinktame aplanke; kiekvieno SSB/CW QSO režimas nustatomas iš dviejų raportų (2 skaitmenys = telefonija, 3 skaitmenys = CW): 1 SSB, 2 CW, 3 išsiųsta SSB ir priimta CW, 4 išsiųsta CW ir priimta SSB. Mišriam QSO pakanka pataisyti priimtą raportą |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (QSL etiketės, CSV spausdinimui) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (Rezultato suvestinė…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, taškai ir daugikliai pagal diapazonus, pakartotiniai, QTC, ODX, rezultatas |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = pirmojo QSO diena), Cabrillo 3 su varžybų antrašte ir kategorija, deklaruotu rezultatu ir QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | po vieną failą kiekvienam diapazonui (REG1TEST), niekada skirtingi diapazonai tame pačiame faile: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, jūsų pasirinktame aplanke; kiekvieno SSB/CW QSO režimas nustatomas iš dviejų raportų (2 skaitmenys = telefonija, 3 skaitmenys = CW): 1 SSB, 2 CW, 3 išsiųsta SSB ir priimta CW, 4 išsiųsta CW ir priimta SSB. Mišriam QSO pakanka pataisyti priimtą raportą |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL etiketės, CSV spausdinimui) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (Rezultato suvestinė…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO, taškai ir daugikliai pagal diapazonus, pakartotiniai, QTC, ODX, rezultatas |
 
 Cabrillo ypatumai pagal nuostatus:
 
@@ -1292,7 +1353,7 @@ Cabrillo ypatumai pagal nuostatus:
 
 ### EDI žurnalų paruošimas siuntimui
 
-**File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) iš karto įrašo po EDI failą kiekvienam diapazonui, kuriame dirbta, į `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (mygtuku **Cambia cartella…** (Keisti aplanką…) pasirenkate kitą), taip pat ataskaitą `NOMINATIVO_CONTEST_controllo.txt`, ir patikrina juos taip, kaip tai daro tikrinimo robotai (IARU/ARI robotas, VHFcc, UBN ataskaitos). Viršuje suvestinė pagal diapazonus: QSO, pakartotiniai, taškai, rezultatas, ODX, sekcija ir kategorija. Žemiau pastabos, pagal diapazonus ir pirmiausia klaidos: trūkstami, neteisingi arba 4 ženklų lokatoriai; lokatorius, kuris skiriasi nuo esančio duomenų bazėse (call history, MasterVHF, CALL3, vhf.csv: rodomi abu) arba nuo tos pačios stoties nurodyto kitame diapazone; lokatorius, sutampantis su jūsų; dažnis už failo diapazono ribų; nepažymėti pakartotiniai; QSO už datų ribų arba ilgesni už varžybų trukmę; trūkstami, neskaitiniai, pasikartojantys arba su spragomis RST ir eilės numeriai; režimo kodas, nesutampantis su RST; neteisingi šaukiniai; nepilna antraštė (PCall, PWWLo, PSect, PBand, RName, el. paštas RHBBS, operatoriai kelių operatorių kategorijoje, TName); perskaičiuoti taškai, sumos ir ODX; neįprasti atstumai mikrobangose. Europoje lokatorius varžybų metu nekeičiamas: QSO, išsiųstas su kitu lokatoriumi, arba skirtingų diapazonų failai su skirtingu PWWLo yra klaidos. Spustelėjus pastabą QSO pažymimas žurnale (dukart spustelėkite žurnale, kad pataisytumėte); tada **Ricontrolla e riscrivi** (Tikrinti dar kartą ir perrašyti). Jei nuostatų sekcija nepasirinkta, langas tai praneša, o **Dati e categoria…** (Duomenys ir kategorija…) leidžia ją pasirinkti. **Apri cartella** (Atidaryti aplanką) parodo failus, paruoštus įkelti į varžybų svetainę.
+**File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) iš karto įrašo po EDI failą kiekvienam diapazonui, kuriame dirbta, į `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (mygtuku **Cambia cartella…** (Keisti aplanką…) pasirenkate kitą), taip pat ataskaitą `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ir patikrina juos taip, kaip tai daro tikrinimo robotai (IARU/ARI robotas, VHFcc, UBN ataskaitos). Viršuje suvestinė pagal diapazonus: QSO, pakartotiniai, taškai, rezultatas, ODX, sekcija ir kategorija. Žemiau pastabos, pagal diapazonus ir pirmiausia klaidos: trūkstami, neteisingi arba 4 ženklų lokatoriai; lokatorius, kuris skiriasi nuo esančio duomenų bazėse (call history, MasterVHF, CALL3, vhf.csv: rodomi abu) arba nuo tos pačios stoties nurodyto kitame diapazone; lokatorius, sutampantis su jūsų; dažnis už failo diapazono ribų; nepažymėti pakartotiniai; QSO už datų ribų arba ilgesni už varžybų trukmę; trūkstami, neskaitiniai, pasikartojantys arba su spragomis RST ir eilės numeriai; režimo kodas, nesutampantis su RST; neteisingi šaukiniai; nepilna antraštė (PCall, PWWLo, PSect, PBand, RName, el. paštas RHBBS, operatoriai kelių operatorių kategorijoje, TName); perskaičiuoti taškai, sumos ir ODX; neįprasti atstumai mikrobangose. Europoje lokatorius varžybų metu nekeičiamas: QSO, išsiųstas su kitu lokatoriumi, arba skirtingų diapazonų failai su skirtingu PWWLo yra klaidos. Spustelėjus pastabą QSO pažymimas žurnale (dukart spustelėkite žurnale, kad pataisytumėte); tada **Ricontrolla e riscrivi** (Tikrinti dar kartą ir perrašyti). Jei nuostatų sekcija nepasirinkta, langas tai praneša, o **Dati e categoria…** (Duomenys ir kategorija…) leidžia ją pasirinkti. **Apri cartella** (Atidaryti aplanką) parodo failus, paruoštus įkelti į varžybų svetainę.
 
 ## 15. Nustatymai, po vieną langą
 
@@ -1453,7 +1514,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+W | išvalo įvedimo eilutę |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | atšaukia paskutinį žurnalo pakeitimą |
-| Ctrl+Z | QTC režimas (tik varžybose su QTC) |
+| Ctrl+Z | QTC seansas (WAE varžybos): priėmimas, tada siuntimas, tada uždaryta |
 | Alt+Q | WAE QTC langas: priėmimas arba serijos siuntimas iš už Europos ribų |
 | Shift+Alt+Q | prašo «QTC?» CW arba RTTY režimu |
 | Ctrl+K, Alt+K | CW režime CW klaviatūra; RTTY režime laisvo teksto skydelis |
@@ -1674,8 +1735,8 @@ Apačioje, šalia kortelės **Aircraft scatter**, yra keturios pagalbinės korte
 Kortelė **Panadapter** (apačioje, šalia **Aircraft scatter**) rodo tą patį panadapterį kaip YA-CONTEST — spektrą, krioklį, priartinimą, fiksuotą skalę, spalvas, klasterio, ON4KST pokalbių (violetine) ir skimmerio žymes — tik antrame ekrane, kartu su pokalbiais. **Stacca in una finestra** (Atskirti į langą) perkelia jį į atskirą langą; uždarius jį, panadapteris grįžta į kortelę.
 
 - **SDR vienu metu naudoja tik viena programa.** **Apri il panadapter** (Atidaryti panadapterį) paprašo SDR iš YA-CONTEST: ten panadapteris (ir CW priėmimas iš SDR) užsidaro, o SDR atsidaro modulyje. Jei vėl atidarote panadapterį YA-CONTEST, modulis uždaro savąjį ir SDR grįžta į pagrindinę programą; uždarius modulį SDR atsilaisvina. Kad SDR visada liktų pagrindinėje programoje, nuimkite žymę nuo **Panadapter nel modulo VHF** (Panadapteris VHF modulyje) per **Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris): modulis gauna atsisakymą su priežastimi.
-- **Šaltinis ir nustatymai** (SDRplay arba IC-7610, stiprinimai, transverteris, IC-7610 poslinkis ir inversija, skimmerio kanalai ir slenkstis) lieka YA-CONTEST: modulis juos gauna su ryšiu. Modulyje pasirenkama tik krioklio sparta, vidurkinimas, spalvos, skalė, spotai ir skimmeris.
+- **Šaltinis ir nustatymai** (SDRplay, IC-7610, TCI arba ExtIO, stiprinimai, transverteris, IC-7610 poslinkis ir inversija, skimmerio kanalai ir slenkstis) lieka YA-CONTEST: modulis juos gauna su ryšiu. Modulyje pasirenkama tik krioklio sparta, vidurkinimas, spalvos, skalė, spotai ir skimmeris.
 - **Spustelėjimus vykdo YA-CONTEST**: spustelėjimas = QSY, dešinysis mygtukas = split (TX ties spustelėtu dažniu; dešinysis mygtukas ant raudonos linijos = split išjungtas), spustelėjimas ant žymės = QSY ir šaukinys lauke kaip band map. Galioja tos pačios taisyklės kaip pagrindinėje programoje: jokio siuntimo švyturių segmentuose, jokių komandų siuntimo metu.
-- **CW skimmeris**: veikia modulyje su I/Q, kurį gauna modulis; šaukiniai patenka į YA-CONTEST band map (SKM, švyturiai gintarine spalva) ir grįžta į panadapterį kaip žymės.
+- **CW ir RTTY skimmeriai**: veikia modulyje su I/Q, kurį gauna modulis, kiekvienas turi savo žymimąjį laukelį; šaukiniai patenka į YA-CONTEST band map (SKM, švyturiai gintarine spalva) ir grįžta į panadapterį kaip žymės.
 
 **IC-7610 virš 50 MHz.** IC-7610 priima iki 60 MHz (HF ir 6 m). Nuo 4 m ir aukščiau (70, 144, 432 MHz…) reikia radijo stoties transverterio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Transverteris › Radijo stotyje)): tada skalė rodo tikrąjį dažnį (TD + generatorius), o spustelėjimai grąžinami į TD. Jei transverterio nėra arba jo generatorius neperkelia diapazono į radijo stoties aprėptį, vietoje skalės pasirodo įspėjimas «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 virš 50 MHz: reikia transverterio diapazonui …) su mygtuku **Apri le impostazioni…** (Atidaryti nustatymus…) (atidaro Transverter kortelę YA-CONTEST); skimmeris sustoja, kol skalė nėra tikra. Ta pati taisyklė galioja YA-CONTEST panadapteryje.

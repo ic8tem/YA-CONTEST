@@ -135,7 +135,7 @@ public sealed partial class AppServices
     /// </summary>
     bool PublishSkimSpot(double rf, string call, string spotter, string comment, bool beacon)
     {
-        NoteAssistance("lo skimmer");
+        if (!beacon) NoteAssistance("lo skimmer");
         var band = Band.FromKHz(rf);
         var session = _w.Session;
         if (band == null || session != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return false;

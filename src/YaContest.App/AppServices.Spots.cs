@@ -231,6 +231,12 @@ public sealed partial class AppServices
     }
 
     /// <summary>Clic su uno spot (o Ctrl+Su/Giù): QSY, nominativo nel campo e S&amp;P, come N1MM.</summary>
+    /// <summary>
+    /// Lo skimmer RTTY dà la frequenza del mark. In FSK la radio mostra quella; in AFSK mostra la portante soppressa, che
+    /// in LSB sta sopra il mark di quanto è alto il tono (2125 Hz).
+    /// </summary>
+    double RttyDialOffsetKHz => _rig?.RawMode is "LSB" or "PKTLSB" ? _s.RttyMark / 1000.0 : 0;
+
     public void GoToSpot(SpotItem s)
     {
         if (QsyBlockedByTx()) return;   // durante la trasmissione niente selezione di spot né QSY
@@ -241,7 +247,7 @@ public sealed partial class AppServices
             _w.Toast($"Beacon {s.Call} su {s.FreqKHz:0.00} kHz: in ascolto");
             return;
         }
-        SetFrequency(s.FreqKHz);
+        SetFrequency(Math.Round(s.FreqKHz + (s.IsSkimmer && s.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));
         _w.SetRunMode(false);
         _w.PutText(s.Call);
     }

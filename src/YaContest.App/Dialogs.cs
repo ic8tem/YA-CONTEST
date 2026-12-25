@@ -385,7 +385,8 @@ public sealed partial class RadioDialog : FormDialog
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
     readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
-    static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)", [Settings.PanSourceRig] = "Spettro della radio (IP-TRX-CTRL o scopio Icom in rete)" };
+    static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)", [Settings.PanSourceTci] = "TCI (SunSDR e compatibili)", [Settings.PanSourceExtIo] = "ExtIO (DLL di Winrad/HDSDR, solo Windows)", [Settings.PanSourceRig] = "Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)" };
+    readonly NumericUpDown _tciRx; readonly ComboBox _tciRate; readonly TextBox _extDll; readonly CheckBox _extGui, _skimRy, _skimSc;
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn; readonly NumericUpDown _skimCh, _skimSnr;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
@@ -470,7 +471,7 @@ public sealed partial class RadioDialog : FormDialog
         _sdrLoLock = Row("LO lock", new CheckBox { IsChecked = s.SdrplayLoLock, Content = "centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)" }, "Si ricentra solo se la frequenza esce dalla banda ricevuta.");
         Section("Panadapter (spettro e cascata)");
         _panSrc = Row("Sorgente I/Q", Combo(PanSources.Values, PanSources.GetValueOrDefault(s.PanSource, PanSources[Settings.PanSourceSdrplay])),
-            "SDRplay: l'RSP della scheda «SDRplay in ricezione CW». IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). " +
+            "SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). " +
             "L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.");
         _panVhf = Row("Panadapter nel modulo VHF", new CheckBox { IsChecked = s.PanLendToVhf, Content = "cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter" },
             "Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.");
@@ -478,6 +479,10 @@ public sealed partial class RadioDialog : FormDialog
         _d3xxPath = Row("IC-7610: libreria D3XX", Tb(s.Ic7610D3xxPath),
             (d3xx ? "Libreria D3XX trovata. " : "Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). ") +
             "Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.");
+        _tciRx = Row("TCI: ricevitore", Num(s.TciIqReceiver, 0, 7), "0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.");
+        _tciRate = Row("TCI: larghezza dell'I/Q", Combo(TciRates.Values, TciRates.GetValueOrDefault(s.TciIqRate, TciRates[192000])), "Quanta banda si vede e si decodifica intorno al centro del ricevitore.");
+        _extDll = Row("ExtIO: DLL del ricevitore", Tb(s.ExtIoDll), "Percorso della DLL ExtIO data dal costruttore del ricevitore (per esempio C:\\HDSDR\\ExtIO_xxx.dll), a 32 o 64 bit. Non è inclusa in YA-CONTEST. Solo Windows.");
+        _extGui = Row("ExtIO: finestra della DLL", new CheckBox { IsChecked = s.ExtIoShowGui, Content = "mostrala all'apertura (guadagno, antenna, campionamento)" });
         _icomOffset = Row("IC-7610: spostamento del centro (Hz)", Num(s.Ic7610CenterOffsetHz, -200000, 200000),
             "Da verificare alla prima prova: 0 = il centro dell'I/Q è la frequenza della radio. Se una portante nota appare spostata, metti qui la differenza.");
         _icomInvert = Row("IC-7610: spettro invertito", new CheckBox { IsChecked = s.Ic7610InvertIq, Content = "scambia sopra e sotto il centro" },
@@ -490,9 +495,13 @@ public sealed partial class RadioDialog : FormDialog
         _panAuto = Row("Livello di base automatico", new CheckBox { IsChecked = s.PanAutoFloor, Content = "segue il rumore (di serie spento: scala fissa)" });
         _panSpots = Row("Spot sul panadapter", new CheckBox { IsChecked = s.PanSpots, Content = "nominativi del cluster e della chat ON4KST sopra lo spettro" }, "Clic sul nominativo = QSY e nominativo nel campo, come nella band map. In viola le stazioni annunciate nella chat ON4KST (modulo VHF).");
         _panSide = Row("Elenco laterale (VHF)", new CheckBox { IsChecked = s.PanSideList, Content = "nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della banda" });
-        _skimOn = Row("Skimmer CW", new CheckBox { IsChecked = s.SkimmerOn, Content = "nei contest VHF (con l'IC-7610 anche in HF) decodifica il CW di tutta la banda ricevuta" },
+        _skimOn = Row("Skimmer CW", new CheckBox { IsChecked = s.SkimmerOn, Content = "decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)" },
             "Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.");
-        _skimCh = Row("Canali dello skimmer", Num(s.SkimmerMaxChannels, 4, 32), "Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).");
+        _skimRy = Row("Skimmer RTTY", new CheckBox { IsChecked = s.RttySkimmerOn, Content = "decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)" },
+            "45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.");
+        _skimSc = Row("Skimmer CW dallo scopio (beta)", new CheckBox { IsChecked = s.ScopeSkimmerOn, Content = "sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR" },
+            "Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».");
+        _skimCh = Row("Canali dello skimmer CW", Num(s.SkimmerMaxChannels, 4, 64), "Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).");
         _skimSnr = Row("SNR minimo dello skimmer (dB)", Num(s.SkimmerMinSnrDb, 4, 30), "Una portante si decodifica solo se supera il rumore di tanto (misurato nel canale di circa 100 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.");
         Section("Transverter");
         _txBeacons = Row("Beacon", new CheckBox { IsChecked = s.TxBlockBeacons, Content = "niente trasmissione nei segmenti beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)" }, "Si può andare ad ascoltare i beacon per collaudare la frequenza; la trasmissione lì viene bloccata.");
@@ -659,6 +668,8 @@ public sealed partial class RadioDialog : FormDialog
     readonly CheckBox _lanAdmin, _lanAudio;
     readonly NumericUpDown _lanPort;
 
+    static readonly Dictionary<int, string> TciRates = new() { [48000] = "48 kHz", [96000] = "96 kHz", [192000] = "192 kHz", [384000] = "384 kHz" };
+
     static IEnumerable<string> SafePorts() { try { return System.IO.Ports.SerialPort.GetPortNames().OrderBy(p => p); } catch { return Array.Empty<string>(); } }
 
     protected override void Apply()
@@ -698,6 +709,9 @@ public sealed partial class RadioDialog : FormDialog
         _s.PanWfRowsPerSec = (int)(_panSpeed.Value ?? 12); _s.PanAvg = (int)(_panAvg.Value ?? 3); _s.PanPalette = _panPal.SelectedItem as string ?? "classica"; _s.PanSpots = _panSpots.IsChecked == true; _s.PanSideList = _panSide.IsChecked == true; _s.PanFloorDb = (double)(_panFloor.Value ?? -100); _s.PanRangeDb = (double)(_panRange.Value ?? 50); _s.PanAutoFloor = _panAuto.IsChecked == true;
         _s.PanSource = PanSources.FirstOrDefault(kv => kv.Value == _panSrc.SelectedItem as string).Key ?? Settings.PanSourceSdrplay;
         _s.PanLendToVhf = _panVhf.IsChecked == true;
+        _s.TciIqReceiver = (int)(_tciRx.Value ?? 0); _s.TciIqRate = TciRates.FirstOrDefault(kv => kv.Value == _tciRate.SelectedItem as string).Key is > 0 and var tr ? tr : 192000;
+        _s.ExtIoDll = (_extDll.Text ?? "").Trim().Trim('"'); _s.ExtIoShowGui = _extGui.IsChecked == true;
+        _s.RttySkimmerOn = _skimRy.IsChecked == true; _s.ScopeSkimmerOn = _skimSc.IsChecked == true;
         _s.Ic7610D3xxPath = (_d3xxPath.Text ?? "").Trim(); _s.Ic7610CenterOffsetHz = (double)(_icomOffset.Value ?? 0); _s.Ic7610InvertIq = _icomInvert.IsChecked == true;
         _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;

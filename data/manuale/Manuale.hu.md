@@ -24,7 +24,7 @@ Röviden, mit tud:
 
 **Fő köszönetnyilvánítás.** RTTY-motor: IonoTTY, OK2ZAW (GPL-3). C dekóder: DeepRTTY, e04. CW-dekóder: CWKey, IZ0JNY (GPL-3), társfejlesztő IC8TEM; DeepCW, e04 (MIT), ONNX Runtime-mal. CAT és forgatók: Hamlib (LGPL). A forgatóprotokollok és a CALL3 az IC8TEM-féle YA-ROT-ból. Hálózati Icom: átültetés a wfview-ból. Országok: AD1C cty.dat-ja. CQ- és ITU-zónahatárok: HB9HIL (MIT). Felület: Avalonia; Inter és Roboto Mono betűtípus. Inspiráció: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). A teljes lista a 19. fejezetben található.
 
-> ⚠ Figyelem: Ez próbaverzió (0.1.x). A versenylistában «da verificare» (ellenőrizendő) jelölésű versenyszabályokat a verseny előtt össze kell vetni a hivatalos versenykiírással.
+> ⚠ Figyelem: A versenylistában «da verificare» (ellenőrizendő) jelölésű versenyszabályokat a verseny előtt össze kell vetni a hivatalos versenykiírással.
 
 ## 2. Telepítés és első indítás
 
@@ -247,11 +247,13 @@ A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8
 
 ### Új verseny
 
-A **File › Nuovo contest…** (Fájl › Új verseny…) megnyitja a versenyek listáját. A **Cerca** (Keresés) mezőbe írja be a név vagy a Cabrillo-kód egy részét. Minden sor mutatja a nevet, a Cabrillo-kódot, az üzemmódokat, az időszakot és a versenykiírás verzióját. Jobbra választható a kör (**Tutti** (Mind), **HF**, **VHF / UHF / SHF**) és a nézet: **lista** (versenyenként két sor, alapértelmezett) vagy **táblázat** (versenyenként egy sor a Verseny, Cabrillo, Üzemmódok, Sávok, Mikor oszlopokkal; egy oszlopcímre kattintva rendez, újabb kattintás megfordítja; a teljes szöveg az egér fölé vitelekor jelenik meg). A választott nézet megmarad. A más ország állomásainak fenntartott versenyek, vagy amelyekben az Ön országából nem lehet pontot szerezni, **szürkén** látszanak, a név mellett az okkal (pl. «in classifica solo stazioni in Germania» (az eredménylistán csak németországi állomások), «da fuori W/VE non si fanno punti» (W/VE-n kívülről nincs pont)); az ország a **Stazione** (Állomás) hívójeléből adódik. Továbbra is kiválaszthatók. **Apri** (Megnyitás) vagy dupla kattintás: a verseny új naplóval nyílik meg, `CODICE_AAAAMMGG_HHMM.yalog` néven a naplómappában.
+A **File › Nuovo contest…** (Fájl › Új verseny…) megnyitja a versenyek listáját. A **Cerca** (Keresés) mezőbe írja be a név vagy a Cabrillo-kód egy részét. Ez egy táblázat, versenyenként egy sorral: **Data** (Dátum: mikor rendezik legközelebb), **Contest** (Verseny), **Cabrillo / titolo EDI** (Cabrillo / EDI-cím: a naplófájlba írt név), **Modi** (Üzemmódok), **Bande** (Sávok), **Ore** (Órák). Egy oszlopcímre kattintva rendez, újabb kattintás megfordítja; alapértelmezés szerint dátum szerint rendez, a mai naptól előre, és a választott rendezés megmarad. A normál betűvel írt dátum a közzétett; a **≈** azt jelenti, hogy a verseny szabályából számított (pl. «secondo weekend completo di marzo» (március második teljes hétvégéje)), ezért ellenőrizendő; dőlt betűvel állnak azok a versenyek, amelyeknek csak a hónapja ismert («giorno da fissare» (a nap még kitűzendő)), a lista végén pedig azok, amelyeknek csak egy már lezajlott kiadása ismert. Ha az egeret egy soron megállítja, megjelenik a versenykiírás szövege. Jobbra választható a kör (**Tutti** (Mind), **HF**, **VHF / UHF / SHF**) és a dátumok (**Tutte le date** (Minden dátum), **Solo date accertate** (Csak biztos dátumok), **Prossimi 30 giorni** (Következő 30 nap)). A más ország állomásainak fenntartott versenyek, vagy amelyekben az Ön országából nem lehet pontot szerezni, **szürkén** látszanak, a név mellett az okkal (pl. «in classifica solo stazioni in Germania» (az eredménylistán csak németországi állomások), «da fuori W/VE non si fanno punti» (W/VE-n kívülről nincs pont)); az ország a **Stazione** (Állomás) hívójeléből adódik. Továbbra is kiválaszthatók.
 
 Induláskor a program újranyitja az utolsó versenyt és az utolsó naplót. Ha a verseny megadott napló nélkül nyílik meg, a fájl neve `CODICE_AAAA.yalog`.
 
-A **File › Apri log…** (Fájl › Napló megnyitása…) megnyit egy meglévő `.yalog` naplót; a versenyt a fájlnévből állapítja meg (az első «_» előtti rész).
+**Az alapadatok kezdés előtt.** Ha a versenyt az **Avanti** (Tovább) gombbal vagy dupla kattintással kiválasztotta, megnyílik az űrlap azokkal az adatokkal, amelyek a Cabrillo- vagy az EDI-fájlba kerülnek: hívójel, lokátor, zónák, teljesítmény, antenna, cím, az adott verseny cseréjében szereplő adatok (tartomány, szekció, IOTA, tagsági szám), sávok és üzemmódok, név, e-mail, klub, operátorok, kategória vagy EDI-szekció. Már ki van töltve az ebben a versenyben legutóbb használt értékekkel, vagy ha ilyen nincs, az általánosakkal; a **Rimetti i dati di Impostazioni › Stazione** (A Beállítások › Állomás adatainak visszaállítása) az utóbbiakhoz tér vissza. A hívójel módosításakor (pl. EA8/IC8XYZ) a zónákat újraszámolja. A létrehozandó fájl neve a lokátor alatt olvasható. Az **Apri il contest** (Verseny megnyitása) létrehozza a naplót; az **Annulla** (Mégse) után az előző marad nyitva.
+
+A **File › Apri log…** (Fájl › Napló megnyitása…) megnyit egy meglévő `.yalog` naplót: a verseny, a hívójel, a lokátor és a kategória ismét az lesz, amellyel készült, mert a naplóba vannak írva.
 
 Verseny megnyitásakor:
 
@@ -262,11 +264,11 @@ Verseny megnyitásakor:
 
 ### A naplófájl
 
-A `.yalog` napló csak hozzáírásra szolgáló szövegfájl: minden bevitel, módosítás, törlés és QTC egy sor, amely azonnal lemezre íródik. Ha a számítógép kikapcsol, legfeljebb a folyamatban lévő QSO vész el; az összeomlás után félbemaradt sort újraolvasáskor kihagyja. Az **File › Apri cartella dei log** (Fájl › Naplómappa megnyitása) megnyitja a mappát.
+A `.yalog` napló csak hozzáírásra szolgáló szövegfájl: minden bevitel, módosítás, törlés és QTC egy sor, amely azonnal lemezre íródik. A neve `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, például `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` (a «/» helyén «-» áll): ugyanannak a versenynek két naplója, az egyik otthonról, a másik kitelepülésről, a nevéről megkülönböztethető. Ha nyitott naplónál kijavítja a hívójelet vagy a lokátort, a fájl neve is megváltozik (többoperátoros üzemben nem). Az első sorban a napló alapadatai vannak. A korábbi verziókkal készült naplók megtartják a nevüket, és az első megnyitáskor kapják meg az adatokat. Ha a számítógép kikapcsol, legfeljebb a folyamatban lévő QSO vész el; az összeomlás után félbemaradt sort újraolvasáskor kihagyja. Az **File › Apri cartella dei log** (Fájl › Naplómappa megnyitása) megnyitja a mappát.
 
 ### A verseny adatai és kategóriája
 
-Az **Impostazioni › Dati e categoria di questo contest…** (Beállítások › A verseny adatai és kategóriája…) tartalmazza a Cabrillo, az EDI és az online pontszám fejlécét. Legfelül a **Stazione in questo contest** (Állomás ebben a versenyben): csak ebben a versenyben használt hívójel és lokátor (alapértelmezésként az általánosak az **Impostazioni › Stazione** (Beállítások › Állomás) menüből; például különleges hívójel vagy hordozható lokátor). A rádiósávban, a frekvencia előtt a megnyitott verseny hívójele és lokátora látszik. Minden versenynek saját értékei vannak; első alkalommal az aktuálisakból indul.
+Az **Impostazioni › Dati e categoria di questo contest…** (Beállítások › A verseny adatai és kategóriája…) tartalmazza a Cabrillo, az EDI és az online pontszám fejlécét. Legfelül a **Stazione in questo contest** (Állomás ebben a versenyben): csak ebben a versenyben használt hívójel és lokátor (alapértelmezésként az általánosak az **Impostazioni › Stazione** (Beállítások › Állomás) menüből; például különleges hívójel vagy hordozható lokátor). A rádiósávban, a frekvencia előtt a megnyitott verseny hívójele és lokátora látszik. Ezek ugyanazok az adatok, mint az új verseny előtt megnyíló űrlapon, és **a megnyitott naplóhoz tartoznak**: a módosításuk nem érinti a többi naplót. Az általánosakkal megegyező adatok követik az **Impostazioni › Stazione** változásait.
 
 | Mező | Mit csinál |
 |---|---|
@@ -283,6 +285,10 @@ Az **Impostazioni › Dati e categoria di questo contest…** (Beállítások �
 | Tempo (idő) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (csak ha a versenykiírás előírja) |
 
 A kategória a többoperátoros üzemben az adási szabályok kiválasztására is szolgál (12. fejezet). A **CLASSIC** overlay-jel (CQ WW és CQ WPX) a program a normál mellett magától kiszámolja a Classic pontszámot is (5. fejezet, *Ore di attività e pause* (Aktív órák és szünetek)); a CLASSIC szó nélkül a kategóriában nem számolja. A Cabrillo a választott kategóriát tartalmazza. Az IOTA-ban a már elmentett DXPEDITION szó megmarad.
+
+**Állomásnapló.** A **File › Log di stazione** (Fájl › Állomásnapló) megnyitja a mindennapi, versenyeken kívüli forgalom naplóját: egyetlen fájl, a `STATION_log.yalog`, amely soha nem ér véget. Nincs benne pontszám, szorzó, sem dupla. A hívójelet, a riportokat, a nevet, a QTH-t és a megjegyzéseket kell beírni; a mezők alatt a «Mai collegato» (Még nem volt összeköttetés) felirat olvasható, vagy az, hogy hányszor és mikor dolgozott már azzal az állomással.
+
+A **File › Copia questo contest nel log di stazione** (Fájl › A verseny másolása az állomásnaplóba) hozzáadja a megnyitott verseny QSO-it, kihagyva azokat, amelyek már benne vannak.
 
 ## 5. QSO-k bevitele
 
@@ -582,7 +588,7 @@ A vett szöveg alatt, csak RTTY-ben, van egy 2–3 soros mező szabad szöveg í
 
 | Billentyű | Mit csinál |
 |---|---|
-| Enter | kiadja a beírt szöveget (előtte és utána sortöréssel, ha az RTTY-makrók megfelelő jelölőnégyzete be van kapcsolva) és kiüríti a mezőt |
+| Enter vagy a mezőben lévő piros **TX** gomb | kiadja a beírt szöveget (előtte és utána sortöréssel, ha az RTTY-makrók megfelelő jelölőnégyzete be van kapcsolva) és kiüríti a mezőt |
 | Shift+Enter | sortörés a mezőn belül, adás nélkül |
 | Esc | kiüríti a mezőt |
 | Ctrl+K, Alt+K | RTTY-ben a mezőbe viszik a kurzort |
@@ -663,7 +669,11 @@ A jobb gombbal átalakított szavak narancssárgával jelennek meg.
 
 ### QTC a WAE-ben RTTY-ben
 
-Bekapcsolt QTC-módban (Ctrl+Z) és «Ricezione» (Vétel) állású panelnél a vett szöveg `hhmm NOMINATIVO numero` sorai maguktól kitöltik a QTC-táblázatot (9. fejezet). Ha viszont vételnél nyitva van a **QTC-ablak** (Alt+Q), a vett szöveg egy sorára kattintva az teljes egészében az ablak első szabad sorába másolódik: jó a `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (idő 3–4 számjegy, szám 1–4 számjegy); a `QTC 3/10`-re kattintva kitöltődik a sorozat. A sorok formátuma a későbbiekben a többi programéhoz igazítható lesz.
+Nyitott QTC-munkamenetnél (Ctrl+Z), vételkor a vett szöveg sorai maguktól kitöltik a táblázatot, akár szóközökkel (`0000 IC8TEM 999`), akár kötőjelekkel (`0000-IC8TEM-999`) vagy perjelekkel érkeznek; a `QTC 43/8` fejléc kitölti a sorozatot.
+
+A sorokat egy kis **neurális hálózat** keresi meg, amely a PC-n fut, internet nélkül: akkor is felismeri az időt, a hívójelet és a számot, ha egy karakter sérült, vagy más szöveg van körülötte. Azok a sorok, amelyekben biztos, zöldek lesznek, a többi **sárga**: nézze meg a szöveget, majd erősítse meg az **OK** gombbal, vagy kérjen **AGN**-t. Ha ugyanaz a sor kétszer eltérően érkezik, sárga marad, amíg a két példány meg nem egyezik.
+
+> ⚠ Figyelem: Sok vételi hiba esetén a zöld sor is lehet hibás: ha egy karakter egy másik lehetségesre változott (DL5JS → DL6JS), az a szövegből nem látszik. Kétség esetén kérjen AGN-t. A hálózat számítógéppel előállított RTTY-szövegen tanult, nem az éterből készült felvételeken.
 
 ## 9. SSB, hangüzenetek és QTC
 
@@ -737,28 +747,63 @@ A gyakorlatban: **erős és közepes** jeleknél a hallgatás sokkal pihentetőb
 
 ### QTC (WAE)
 
-A WAE-versenyekben a **QTC (WAE)** panel a QTC-k küldésére és vételére szolgál. A **Ctrl+Z** be- és kikapcsolja a QTC-módot, magáról a panelről is; ha a panel egy fülön van, a fül előtérbe kerül.
+A WAE-versenyekben a **QTC-munkamenet** a **Ctrl+Z** billentyűkkel nyílik meg; amíg zárva van, a panelje nem látszik. Minden Ctrl+Z a következő állapotra vált: **vétel**, **adás**, zárva. A szabályzat által nem engedett irányokat átugorja: CW-ben és SSB-ben egy európainak csak vétel van, egy Európán kívülinek csak adás. Egérrel a mezők melletti két gomb használható, a **Ricevi QTC** (QTC vétele) és a **Trasmetti QTC** (QTC adása), csak a WAE-versenyekben; a bekapcsolt zöld, még egy kattintás lezárja.
 
-| Elem | Mit csinál |
+Az az állomás, amelytől vesz, vagy amelynek küld, a bal alsó **Nominativo** (Hívójel) mezőben lévő.
+
+**A sorozat.** A `QTC 43/8` jelentése: 43-as számú sorozat, 8 QTC-vel. Az első szám 1-től kezdve számozza a sorozatokat, és a küldő adja; semmi köze a QSO-k sorszámaihoz. Adáskor a program írja be, vételkor Ön (vagy az RTTY-szövegből olvassa ki a program).
+
+**A színek.** Minden cella piros, ha hiányzik az adat, sárga, ha nem stimmel vagy ellenőrizni kell, és **zöld, ha az adat hihető**: 0000 és 2359 közötti idő, lehetséges hívójel, 1–4 számjegyű szám. A zöld azt jelenti, hogy «lehetséges módon van leírva», nem azt, hogy «helyesen lett véve»: a 6-nak vett 5-ös zöld marad. Vételkor az a hívójel, amely sem a MASTER.SCP-ben, sem a naplóban nincs meg, sárga marad; ha helyes, a sor így is elmenthető.
+
+**Vétel**
+
+| Gomb | Mit csinál |
 |---|---|
-| Stazione (állomás) | akivel QTC-t cserél; bekapcsoláskor a mezőben lévő hívójellel töltődik ki |
-| Serie/n (sorozat/n) | a sorozat száma és a sorok száma (pl. 12/7) |
-| Invio / Ricezione (küldés / vétel) | QTC-t küld vagy vesz |
-| információs sor | az ezzel az állomással cserélt QTC-k és hány van még hátra (a kiírás szerinti maximum, WAE-ben 10) |
-| 10 sor | hhmm, hívójel, szám |
-| Prepara dal log (előkészítés a naplóból) | kitölti a sorokat a QTC-ként még el nem küldött QSO-kkal (nem magával az állomással), a hátralévő maximumig; kitölti a sorozatot, és Invio-ra vált. Ha a «Stazione» üres, a napló utolsó olyan állomását választja, amelynek a szabályzat szerint küldhető QTC; ha nincs ilyen, megmondja, miért. Ugyanez történik, ha üres sorokkal vált Invio-ra |
-| Trasmetti righe (sorok kiadása) | kiadja a `QTC serie serie` szöveget és a sorokat; ha a sorok üresek, előbb előkészíti őket, és a következő kattintásra adja ki |
-| Registra serie (sorozat rögzítése) | rögzíti a QTC-ket és kiüríti a sorokat |
+| Pronto (Kész) | közli, hogy készen áll a vételre (`QRV`) |
+| Intest. AGN (Fejléc AGN) | újra kéri a fejlécet, vagyis a sorozatot és a QTC-k számát |
+| AGN 1 … AGN 10 | újra kéri azt a sort; amikor megérkezik, a korábbi helyére kerül |
+| AGN mancanti (Hiányzók AGN) | egyszerre kéri az összes hiányzó vagy sárga sort; a bal oldali számokkal választhatja ki, melyeket |
+| Tutto AGN (Mind AGN) | újra kéri az egész sorozatot |
+| Roger | nyugtázza a sort; CW-ben és SSB-ben magától elindul, ha a számon Entert nyom |
+| OK | RTTY-ben: a sárga sor így jó |
+| Salva (Mentés) | beírja a QTC-ket a naplóba |
 
-Rögzítés előtt ellenőrzi: az állomás hívójelét, a «szám/sorok» sorozatot a ténylegesen kitöltött sorokkal, az érvényes hhmm időpontokat (a 3 számjegyből elé írt nullával 4 lesz), a szám meglétét, az állomásonkénti korlátot. A QTC-k beszámítanak a pontszámba és bekerülnek a Cabrillóba.
+**CW**-ben és **SSB**-ben írja be a diktált sort, és nyomjon **Enter**-t a számon: elindul a nyugtázás (roger; CW-ben csak `R`), és a kurzor a következő sorra lép. SSB-ben a nyugtázást élőszóban mondja be, vagy a gombra jobb egérgombbal kattintva kiválasztott WAV-fájl mondja be. **RTTY**-ben a sorok maguktól kitöltődnek a vett szövegből (lásd az RTTY-fejezetet).
 
-**QTC a naplóban.** Minden QTC-nek saját sora van a naplóban, időrendben és más színnel: a Modo oszlopban «QTC» áll, a Nominativo oszlopban az az állomás, amellyel a QTC-t cserélte, a csere oszlopaiban a sorozat, az idő, a hívójel és a szám, a végén pedig «QTC ricevuto» (vett QTC) vagy «QTC mandato» (küldött QTC). Dupla kattintással vagy a jobb gombbal javítható, a Delete törli; a Ctrl+Shift+Z visszavonja a módosítást.
+**Adás.** Megnyitáskor a sorok már készen állnak, a legrégebbi, még át nem adott QSO-kkal: állomásonként legfeljebb 10, soha nem magának az állomásnak a QSO-i.
+
+| Gomb | Mit csinál |
+|---|---|
+| Pronto? (Kész?) | megkérdezi, készen áll-e az ellenállomás (`QRV QTC?`, RTTY-ben `R U QRV BK`) |
+| Manda intest. (Fejléc küldése) | elküldi vagy megismétli a fejlécet |
+| Manda 1 … Manda 10 (Küldés 1 … 10) | elküldi vagy megismétli azt a sort; ✓ = már elküldve |
+| Manda tutto (Minden küldése) | csak RTTY: fejléc, az összes sor és a nyugtázás kérése |
+| Manda scelte (Kijelöltek küldése) | megismétli a bal oldali számokkal kiválasztott sorokat |
+| Prepara dal log (Előkészítés a naplóból) | újra összeállítja a sorozatot |
+| Salva (Mentés) | beírja a QTC-ket a naplóba |
+
+CW-ben és SSB-ben soronként halad: az Enter elküldi a sort és a következőre lép, Ön pedig megvárja a nyugtázást. SSB-ben élőszóban olvassa fel; ha megvannak a betűk és számjegyek WAV-fájljai, a program végzi el.
+
+RTTY-ben minden QTC **külön sorban** megy ki:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Mentés.** A QTC-k csak a «Salva» (Mentés) gombbal kerülnek a naplóba, és a pontszám is csak ekkor nő: QTC-nként 1 pont, mindkét állomásnak. Előbb ellenőrzi a hívójelet, a sorozatot, az időpontokat, a számokat, az ismétlődéseket és az állomásonkénti 10-es korlátot. Ha kevesebb a sor a bejelentettnél, a program figyelmeztet; nyomja meg még egyszer a «Salva» gombot, hogy a vetteket megtartsa. A Cabrillo-fájlban `QTC:` sorokként jelennek meg.
+
+A nyugtázás, az AGN, a készenlét és a befejezés szövege a megfelelő gombra jobb egérgombbal kattintva módosítható.
+
+**QTC a naplóban.** Minden QTC-nek saját sora van a naplóban, időrendben és más színnel: a Modo oszlopban «RQTC» (vett) vagy «SQTC» (küldött) áll, mint az N1MM-ben, a Nominativo oszlopban az az állomás, amellyel a QTC-t cserélte, a csere oszlopaiban a sorozat, az idő, a hívójel és a szám, a végén pedig «QTC ricevuto» (vett QTC) vagy «QTC mandato» (küldött QTC). Dupla kattintással vagy a jobb gombbal javítható, a Delete törli; a Ctrl+Shift+Z visszavonja a módosítást.
 
 **QTC-ablak (Alt+Q).** Külön ablakot nyit a mezőben lévő hívójelhez, vagy ha az üres, az utolsó QSO-hoz. Európaiként **Ricezione** (Vétel) módban nyílik: a sorozatban már benne van a lehetséges sorok száma (pl. «/10», vagy «/3», ha már 7-et vett), a kurzor pedig a sorozat számán áll, amelyet a küldő ad meg; az állomásonkénti 10 QTC-s korláton túli sorok ki vannak kapcsolva. CW-ben és SSB-ben írja be a diktált sorokat (Enter a számon = következő sor); RTTY-ben kattintson a vett szöveg soraira, vagy illessze be őket a «Riga» (Sor) mezőbe. A **Ctrl+Enter** rögzíti a sorozatot. Európán kívülről (vagy ha az «Invio» (Küldés) lehetőséget választja) az ablak a még át nem adott QSO-k **sorából** készíti elő a következő sorozatot: legfeljebb 10, soha nem magának az állomásnak a QSO-it, a vele még hátralévő QTC-k keretén belül, az utoljára küldött utáni sorozatszámmal; a **Trasmetti serie** (Sorozat adása) elküldi (`QTC 3/10 3/10 1234 DL1ABC 567 …`), a **Segna come passati** (Megjelölés átadottként) rögzíti és előkészíti a következőt.
 
 **Emlékeztető.** Egy olyan állomással való QSO után, amely még adhat Önnek QTC-t, megjelenik: «QTC? 3 ancora possibili con W1AW» (QTC? még 3 lehetséges W1AW-val); a **Shift+Alt+Q** «QTC?»-t küld CW-ben vagy RTTY-ben (fóniában szóban kérdezze). Hívójel beírásakor a mezők alatti sor ezt mondja: «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 véve, még 3 lehetséges).
 
-**A QTC-k iránya.** CW és SSB: csak Európán kívüliektől európaiaknak. RTTY: a DARC szabályzata (§12) szerint «Only QTC traffic must be performed between different continents», vagyis különböző kontinensek állomásai között; egy európainak ez ugyanaz, mint «csak a világ többi részével». A rossz irányú QTC-t jelzi, de nem blokkolja.
+**A QTC-k iránya.** CW és SSB: csak Európán kívüliektől európaiaknak. RTTY: a DARC szabályzata (§12) szerint «Only QTC traffic must be performed between different continents», vagyis különböző kontinensek állomásai között; egy európainak ez ugyanaz, mint «csak a világ többi részével». Egy európai tehát RTTY-ben az egész Európán kívüli világgal cserélhet QTC-t, de a szabályzat megengedi például a Japán–Egyesült Államok irányt is: a program a szabályzatot követi.
 
 **A szorzók súlya.** A WAE-ben egy új ország 80 m-en ×4-et, 40 m-en ×3-at, 20, 15 és 10 m-en ×2-t ér: a mezők alatti sor és a band map mutatja («+4 molt.»). Az európaiak számára W, VE, VK, ZL, ZS, JA, BY, PY és ázsiai Oroszország hívókörzetenként számít: a hordozható K1ABC/6 a törtvonal utáni körzetet éri (W6).
 
@@ -796,7 +841,7 @@ Hálózati Icom és Kenwood esetén írja be a rádió IP-címét, portját (0 =
 **Ahogy az IP-TRX-CTRL-ben.** A hálózati rádiók közvetlen kapcsolata néhány megoldást az IP-TRX-CTRL-ből (IC8TEM) használ:
 - Icom: a folyamok kérésében mindig a rádió teljes azonosítója megy (16 bájt), mint az IP-TRX-CTRL-ben és az MSHV-IC8TEM-ben: az IC-7300MK2-nek kell;
 - Icom: a hangot soha nem kéri 24 kHz-en (a rádiók elfogadják ezt a kombinációt, de utána nem küldenek hangot): 16 vagy 48 kHz-et használ;
-- Icom: a **rádió spektrumképe** (CI-V parancs 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) a hálózati CI-V folyamon érkezik, és ebből lesz a panadapter: az **Impostazioni › Radio › Panadapter › Sorgente** (Beállítások › Rádió › Panadapter › Forrás) alatt válassza a «Spettro della radio» (A rádió spektruma) lehetőséget. A spektrumkép sorai nem jutnak el a Hamlibhez. Ha a rádió abbahagyja a küldésüket (a spektrumkép beállításainak módosítása), a program 5 másodperc múlva újra bekapcsolja. Az IC-905-nek egyelőre nincs hálózati spektrumképe;
+- Icom: a **rádió spektrumképe** (CI-V parancs 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) a hálózati CI-V folyamon érkezik, és ebből lesz a panadapter: az **Impostazioni › Radio › Panadapter › Sorgente** (Beállítások › Rádió › Panadapter › Forrás) alatt válassza a «Spettro della radio» (A rádió spektruma) lehetőséget. A spektrumkép sorai nem jutnak el a Hamlibhez. Ha a rádió abbahagyja a küldésüket (a spektrumkép beállításainak módosítása), a program 5 másodperc múlva újra bekapcsolja;
 - Kenwood TS-890S: a rádió felé menő hang csillapítva indul (0,09, az open890rc mérése, amelyet az IP-TRX-CTRL átvett), mert a rádió jóval a teljes PCM előtt eléri a skála végét. Először ellenőrizze az ALC-t.
 
 ### Távoli állomás IP-TRX-CTRL-lel
@@ -857,6 +902,11 @@ Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segíth
 
 > ℹ Megjegyzés: A diversity a rádió hangkártyáról érkező hangjával működik. Hálózati rádióknál (LAN-hang) az SDR önmagában használható.
 
+**TCI és ExtIO.** A panadapternek és a skimmereknek négyféle I/Q forrása lehet: SDRplay, IC-7610 (lásd lent), TCI és ExtIO. Az **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Beállítások › Rádió, billentyűző és hang… › Panadapter › I/Q forrás) alatt lehet választani közülük.
+
+- **TCI (SunSDR és kompatibilisek)**: az I/Q az ExpertSDR-ből érkezik hálózaton, más program nélkül. Engedélyezze a TCI-t az ExpertSDR-ben, ellenőrizze az **Indirizzo TCI** (TCI-cím) mezőt, majd válassza ki a **TCI: ricevitore** (TCI: vevő; 0 = az első) és a **TCI: larghezza dell'I/Q** (TCI: az I/Q szélessége; 48, 96, 192 vagy 384 kHz) értékét. A spektrum közepét az ExpertSDR adja; a YA-CONTEST csak akkor tolja el, ha a rádió frekvenciája kilép a vett sávból. Ha a kapcsolat megszakad, a program magától újra próbálkozik.
+- **ExtIO (Winrad/HDSDR DLL, csak Windows)**: az **ExtIO: DLL del ricevitore** (ExtIO: a vevő DLL-je) mezőbe írja be a gyártótól kapott, 32 vagy 64 bites DLL elérési útját. A DLL nem része a YA-CONTEST-nek, és külön programban fut: ha lefagy, a napló tovább működik. Az **ExtIO: finestra della DLL** (ExtIO: a DLL ablaka) megmutatja a kezelőszerveit (erősítés, antenna, mintavételi frekvencia); a beállításait a program megjegyzi a következő alkalomra.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Nézet › Panadapter (SDRplay / IC-7610)…) külön ablakot nyit (áthelyezhető egy másik képernyőre) az SDR által vett teljes sáv (alapértelmezés szerint 192 kHz) spektrumával (fent) és vízesésével (lent), CW-n kívül is: ha az SDR még nincs bekapcsolva, a panadapterhez bekapcsol.
 
 - a fenti skála a valódi frekvenciát mutatja, transzverterekkel is (a rádióéval vagy az SDR-ével);
@@ -881,13 +931,17 @@ Ahogy az NBMODES-IC8TEM-ben, egy SDRplay vevő (RSP1A, RSPdx, RSPduo…) segíth
 
 Megnyitáskor a vízesés felülről töltődik fel: alatta a paletta legalsó színe látszik, amíg az előzmények le nem érnek.
 
-**CW skimmer (URH versenyek; az IC-7610-zel HF-en is).** URH versenyekben, amíg az SDR vesz (panadapter nyitva vagy CW-vétel az SDR-ről), a YA-CONTEST magától dekódolja a teljes vett sáv CW-jét: megkeresi a zaj fölötti keskeny vivőket (a legerősebbeket először, alapból egyszerre legfeljebb 12-t), mindegyiket a klasszikus dekóderrel dekódolja, és kinyeri belőlük a hívójeleket. Egy hívójel csak akkor kerül a band mapbe, ha kétszer vették, vagy egyszer CQ, TEST vagy DE után, ha a MASTER.SCP ismeri; a közvetlenül utána adott lokátor mellé kerül (SKM JN45). A skimmer spotjai előtt **világoskék rombusz** áll, jobbra «SKM» a sebességgel; a panadapterben a feliratnak szaggatott kerete van, az oldalsó oszlopban pedig SKM jelölése. A frekvencia a vivő valódi frekvenciája (transverterekkel is). A **/B**-re végződő hívójelek **jeladók**, és azok a jeladószegmensekben (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) lévő összes dekódolás is: **borostyánszínnel**, dőlten, «beacon» felirattal; nem újak és nem szorzók, a Ctrl+Fel/Le átugorja őket, a kattintás pedig csak odaviszi a rádiót meghallgatni őket, hívójel nélkül a mezőben. A panadapter sávjában lévő **Skimmer** mező be- vagy kikapcsolja (mellette: nyitott csatornák és talált hívójelek); az **Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter) helyen a **csatornák** száma és a **minimális SNR** is beállítható (alapból 10 dB, kb. 100 Hz-es csatornában mérve). A dekódolás jól bírja a 500 Hz-ben kb. 6 dB-lel a zaj fölötti jeleket; alatta, vagy erős QSB és szabálytalan kézi billentyűzés mellett, karaktereket veszíthet vagy téveszthet: a band mapben «?»-lel jelölt hívójel talán hibás (nincs a MASTER.SCP-ben, de egy hasonló igen).
+**CW skimmer.** HF-en és URH-n, azokban a versenyekben, amelyekben van CW, mind a négy I/Q forrással, amíg az SDR vesz (panadapter nyitva vagy CW-vétel az SDR-ről), a YA-CONTEST magától dekódolja a teljes vett sáv CW-jét: megkeresi a zaj fölötti keskeny vivőket (a legerősebbeket először, alapból egyszerre legfeljebb 24-et), mindegyiket a klasszikus dekóderrel dekódolja, és kinyeri belőlük a hívójeleket. **Nem kell, hogy az állomás CQ-t hívjon:** az összeköttetés közben olvasott hívójeleket is jelzi, még akkor is, ha a másfelé fordított antennával csak az egyik felet hallja. Így odafordíthatja az antennát, és megpróbálhatja valamelyiket megdolgozni. Aki hív, annak **teli** rombusza és «CQ» felirata van; aki összeköttetésben van, annak **üres** rombusza és «in QSO» (QSO-ban) felirata (nem mindig tudni, hogy a kettő közül ki ad éppen: az «IK1ABC 599012» szöveget IK1ABC ellenállomása mondja). A kétszer olvasott hívójel mindig bekerül; a csak egyszer olvasott akkor, ha ismert: MASTER.SCP, lokátor-adatbázisok, napló, band map, ON4KST chat. A közvetlenül utána adott lokátor mellé kerül (SKM JN45). A skimmer spotjai előtt **világoskék rombusz** (teli vagy üres) áll, jobbra «SKM» a sebességgel; a panadapterben a feliratnak szaggatott kerete van, az oldalsó oszlopban pedig SKM jelölése. A frekvencia a vivő valódi frekvenciája (transverterekkel is). A **/B**-re végződő hívójelek **jeladók**, és azok a jeladószegmensekben (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) lévő összes dekódolás is: **borostyánszínnel**, dőlten, «beacon» felirattal; nem újak és nem szorzók, a Ctrl+Fel/Le átugorja őket, a kattintás pedig csak odaviszi a rádiót meghallgatni őket, hívójel nélkül a mezőben. A panadapter sávjában lévő **Skimmer CW** mező be- vagy kikapcsolja (mellette: nyitott csatornák és talált hívójelek); az **Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter) helyen a **csatornák** száma és a **minimális SNR** is beállítható (alapból 10 dB, kb. 100 Hz-es csatornában mérve). A dekódolás jól bírja a 500 Hz-ben kb. 6 dB-lel a zaj fölötti jeleket; alatta, vagy erős QSB és szabálytalan kézi billentyűzés mellett, karaktereket veszíthet vagy téveszthet: a band mapben «?»-lel jelölt hívójel talán hibás (nincs a MASTER.SCP-ben, de egy hasonló igen).
+
+**RTTY skimmer.** Ugyanazzal a négy forrással, azokban a versenyekben, amelyekben van RTTY, megkeresi a 170 Hz-es hangpárokat, és egyszerre legfeljebb 8 állomást dekódol 45,45 Bd sebességgel. A hívójelek ugyanazokkal a szabályokkal kerülnek a band mapbe, mint a CW skimmernél, «RTTY» megjegyzéssel. A spot frekvenciája a **mark** frekvenciája: egy kattintással a rádió a megfelelő helyre áll FSK-ban és LSB-n adott AFSK-ban is. Külön kapcsolható be és ki a **Skimmer RTTY** mezővel, a panadapter sávjában vagy a beállításokban.
+
+**CW skimmer a spektrumképből (béta).** Kísérleti, és alapból **ki van kapcsolva**. SDR nélkül, a rádió spektrumképének soraiból próbálja olvasni a CW-t: Icom USB-n érkező spektrumképpel (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), hálózati Icom vagy IP-TRX-CTRL. Válassza a «Spettro della radio» (A rádió spektruma) forrást, és jelölje be a **Skimmer CW dallo scopio (beta)** (CW skimmer a spektrumképből) mezőt. USB-n kell hozzá a «Porta condivisa (ponte interno)» (közös port, belső híd), 115200 baud, a rádióban pedig a **CI-V USB Port** «Unlink from [REMOTE]» állása. A spektrumkép nem I/Q: másodpercenként kevés sort küld, és egy ponthoz kb. két sor kell, ezért másodpercenként 20 sorral csak percenként 12 szóig olvasható a CW. A mező mellett látható, hány sor érkezik másodpercenként, és mekkora a legnagyobb olvasható sebesség. Ha nem működik jól, kapcsolja ki: a többi skimmert és a naplót ez nem érinti. A Kenwood és Yaesu rádiók spektrumképét egyelőre nem olvassa.
 
 Az ablak bezárásakor az SDR kikapcsol, ha nincs rá szükség a CW-hez.
 
 ### IC-7610: I/Q az USB 3 portról a panadapterhez és a skimmerhez
 
-Az IC-7610 hátoldalán van egy **USB 3** aljzat, amely a vevő I/Q-ját adja: másodpercenként 1,92 millió minta, azaz kb. **±960 kHz** a rádió frekvenciája körül. A YA-CONTEST egy SDRplay helyett ezt is használhatja a **panadapter** és a **CW skimmer** forrásaként: ugyanaz a spektrum, vízesés, spotfeliratok, kattintás = QSY, jobb gomb = split, nagyítás. HF-en szinte egy egész sáv látszik; URH-n, ha a rádió egy transzverter KF-jén van, a skála a valódi frekvenciákat mutatja (144 MHz, nem 28 MHz) a rádió transzverterének köszönhetően (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Beállítások › Rádió, billentyűző és hang… › Transzverter › A rádión)). Az IC-7610-zel a CW skimmer HF-en is működik, ha a **Skimmer** mező be van kapcsolva, a rádió frekvenciája körüli kb. ±200 kHz-en (a skimmer I/Q-ja 480 kS/s-ra csökken, hogy ne terhelje a PC-t); URH versenyekben ugyanúgy működik, mint az SDRplay-jel. A diversity CW-csatorna továbbra is csak SDRplay-jel megy.
+Az IC-7610 hátoldalán van egy **USB 3** aljzat, amely a vevő I/Q-ját adja: másodpercenként 1,92 millió minta, azaz kb. **±960 kHz** a rádió frekvenciája körül. A YA-CONTEST egy SDRplay helyett ezt is használhatja a **panadapter**, valamint a **CW és RTTY skimmer** forrásaként: ugyanaz a spektrum, vízesés, spotfeliratok, kattintás = QSY, jobb gomb = split, nagyítás. HF-en szinte egy egész sáv látszik; URH-n, ha a rádió egy transzverter KF-jén van, a skála a valódi frekvenciákat mutatja (144 MHz, nem 28 MHz) a rádió transzverterének köszönhetően (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Beállítások › Rádió, billentyűző és hang… › Transzverter › A rádión)). Az IC-7610-zel a skimmerek a rádió frekvenciája körüli kb. ±200 kHz-en működnek (az I/Q-juk 480 kS/s-ra csökken, hogy ne terhelje a PC-t). A diversity CW-csatorna továbbra is csak SDRplay-jel megy.
 
 **Mi kell hozzá.**
 
@@ -898,7 +952,7 @@ Az IC-7610 hátoldalán van egy **USB 3** aljzat, amely a vevő I/Q-ját adja: m
 
 **Beállítások** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter)):
 
-- **Sorgente I/Q** (I/Q forrás): SDRplay vagy **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (I/Q forrás): válassza az **IC-7610 (USB 3 I/Q)** lehetőséget;
 - **IC-7610: libreria D3XX** (IC-7610: D3XX könyvtár): üres = a könyvtárat a szabványos útvonalakon keresi; egyébként a fájl (pl. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) vagy az azt tartalmazó mappa. Mellette olvasható, hogy a könyvtár megvan-e;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: középeltolás (Hz)) és **IC-7610: spettro invertito** (IC-7610: fordított spektrum): lásd lent.
 
@@ -1253,6 +1307,13 @@ Az **File › Invia tutto il log a Club Log** (Fájl › A teljes napló elküld
 
 > ℹ Megjegyzés: A hívójel-adatbázisokat tiltó versenyekben (WRTC) a check partial csak a már megdolgozott hívójeleket használja, az N+1 és a QRZ ki van kapcsolva.
 
+**LoTW és QRZ a verseny után.** A **File › Invia i QSO a LoTW e QRZ…** (Fájl › QSO-k küldése a LoTW-re és a QRZ-re…) a megnyitott napló még el nem küldött QSO-it küldi el a két szolgáltatásnak. Minden versenyre és az állomásnaplóra is érvényes. Jelölje be, hová küldje, és nyomja meg az **Invia** (Küldés) gombot; minden tétel alatt megjelenik az eredmény, a naplóban pedig megmarad, hogy mi ment már el.
+
+- A **LoTW** az ARRL **TQSL** programján keresztül működik, amelynek a tanúsítványával együtt telepítve kell lennie. Válassza ki a **Station Location** beállítást (a naplóban használt hívójelhez kell tartoznia). A tanúsítvány jelszavát, ha van, a TQSL kéri.
+- A **QRZ.com** a **Chiave API del logbook** (Logbook API-kulcs) megadását kéri, amely a qrz.com logbook-beállításaiban található. A QSO-k egyenként mennek el, másodpercenként körülbelül kettő: 1000 QSO nagyjából tíz perc. A **Ferma** (Leállítás) megszakítja; legközelebb onnan folytatja, ahol abbamaradt.
+
+A duplákat és a «Non contare» (Ne számítson) jelölésű QSO-kat nem küldi el. Az elküldés után kijavított QSO visszakerül az elküldendők közé. Az **Invia di nuovo anche i QSO già inviati** (A már elküldött QSO-k újraküldése is) elölről kezdi: a QRZ és a LoTW felismeri az ismétlődéseket.
+
 ### QLog
 
 A [QLog](https://github.com/foldynl/QLog) OK1MLG állomásnaplója. Az **Invia i QSO a QLog** (QSO-k küldése a QLognak; Impostazioni › Rete › QLog) beállítással minden rögzített QSO a QLog naplójába is bekerül, minden versenyben (a duplák nem). A **File › Invia tutto il log a QLog** (Fájl › A teljes napló elküldése a QLognak) az egész naplót elküldi, és kihagyja azokat a QSO-kat, amelyek a QLogban már megvannak (azonos hívójel, sáv, üzemmód és perc): ismételhető, nem keletkeznek duplikátumok. Két **Metodi** (Módszer) van:
@@ -1270,12 +1331,12 @@ Mi megy át: hívójel, dátum és idő, frekvencia, sáv, üzemmód és alüzem
 
 | Menüpont | Fájl |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 a verseny fejlécével és kategóriájával, a bejelentett pontszámmal és a QTC-kkel |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | sávonként egy fájl (REG1TEST), soha nem különböző sávok ugyanabban a fájlban: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, a választott mappában; az SSB/CW QSO-k üzemmódja a két riportból adódik (2 számjegy = fónia, 3 számjegy = CW): 1 SSB, 2 CW, 3 adás SSB és vétel CW, 4 adás CW és vétel SSB. Vegyes QSO-nál elég a vett riportot kijavítani |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (QSL-címkék, CSV nyomtatáshoz) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (pontszám-összesítő) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO-k, pontok és szorzók sávonként, duplák, QTC, ODX, pontszám |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = az első QSO napja), Cabrillo 3 a verseny fejlécével és kategóriájával, a bejelentett pontszámmal és a QTC-kkel |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | sávonként egy fájl (REG1TEST), soha nem különböző sávok ugyanabban a fájlban: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, a választott mappában; az SSB/CW QSO-k üzemmódja a két riportból adódik (2 számjegy = fónia, 3 számjegy = CW): 1 SSB, 2 CW, 3 adás SSB és vétel CW, 4 adás CW és vétel SSB. Vegyes QSO-nál elég a vett riportot kijavítani |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL-címkék, CSV nyomtatáshoz) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (pontszám-összesítő) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO-k, pontok és szorzók sávonként, duplák, QTC, ODX, pontszám |
 
 A Cabrillo sajátosságai a versenykiírások szerint:
 
@@ -1292,7 +1353,7 @@ A napló beküldése a szervezőnek az ő honlapján vagy e-mailben történik, 
 
 ### Az EDI naplók előkészítése beküldésre
 
-A **File › Prepara i log EDI per l'invio…** (Fájl › EDI naplók előkészítése beküldésre…) azonnal ír egy EDI fájlt minden megdolgozott sávhoz a `Documenti/YA-CONTEST/EDI/CONTEST_DATA` mappába (a **Cambia cartella…** (Mappa módosítása…) gombbal másikat választhat), valamint a `NOMINATIVO_CONTEST_controllo.txt` jelentést, és úgy ellenőrzi őket, ahogy a kiértékelő robotok (IARU/ARI robot, VHFcc, UBN-jelentések). Felül a sávonkénti összesítő: QSO-k, duplák, pontok, pontszám, ODX, szekció és kategória. Alatta a megjegyzések, sávonként és elöl a hibák: hiányzó, érvénytelen vagy 4 karakteres lokátorok; az adatbázisokban (call history, MasterVHF, CALL3, vhf.csv: mindkettő látszik) lévőtől vagy az ugyanazon állomás által másik sávon megadottól eltérő lokátor; az Önével azonos lokátor; a fájl sávján kívüli frekvencia; jelöletlen duplák; a dátumokon kívüli vagy a verseny időtartamánál hosszabb QSO-k; hiányzó, nem numerikus, ismétlődő vagy hézagos RST-k és sorszámok; az RST-kkel nem egyező üzemmódkód; érvénytelen hívójelek; hiányos fejléc (PCall, PWWLo, PSect, PBand, RName, e-mail az RHBBS-ben, operátorok a többoperátoros kategóriában, TName); újraszámolt pontok, összegek és ODX; szokatlan távolságok a mikrohullámokon. Európában a lokátor a verseny alatt nem változik: a más lokátorral küldött QSO, vagy a különböző sávok eltérő PWWLo-jú fájljai hibák. Egy megjegyzésre kattintva kijelölődik a QSO a naplóban (dupla kattintás a naplóban a javításhoz); utána **Ricontrolla e riscrivi** (Újraellenőrzés és újraírás). Ha a versenykiírás szekciója nincs kiválasztva, az ablak jelzi, és a **Dati e categoria…** (Adatok és kategória…) segítségével kiválasztható. Az **Apri cartella** (Mappa megnyitása) megmutatja a verseny webhelyére feltöltésre kész fájlokat.
+A **File › Prepara i log EDI per l'invio…** (Fájl › EDI naplók előkészítése beküldésre…) azonnal ír egy EDI fájlt minden megdolgozott sávhoz a `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` mappába (a **Cambia cartella…** (Mappa módosítása…) gombbal másikat választhat), valamint a `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt` jelentést, és úgy ellenőrzi őket, ahogy a kiértékelő robotok (IARU/ARI robot, VHFcc, UBN-jelentések). Felül a sávonkénti összesítő: QSO-k, duplák, pontok, pontszám, ODX, szekció és kategória. Alatta a megjegyzések, sávonként és elöl a hibák: hiányzó, érvénytelen vagy 4 karakteres lokátorok; az adatbázisokban (call history, MasterVHF, CALL3, vhf.csv: mindkettő látszik) lévőtől vagy az ugyanazon állomás által másik sávon megadottól eltérő lokátor; az Önével azonos lokátor; a fájl sávján kívüli frekvencia; jelöletlen duplák; a dátumokon kívüli vagy a verseny időtartamánál hosszabb QSO-k; hiányzó, nem numerikus, ismétlődő vagy hézagos RST-k és sorszámok; az RST-kkel nem egyező üzemmódkód; érvénytelen hívójelek; hiányos fejléc (PCall, PWWLo, PSect, PBand, RName, e-mail az RHBBS-ben, operátorok a többoperátoros kategóriában, TName); újraszámolt pontok, összegek és ODX; szokatlan távolságok a mikrohullámokon. Európában a lokátor a verseny alatt nem változik: a más lokátorral küldött QSO, vagy a különböző sávok eltérő PWWLo-jú fájljai hibák. Egy megjegyzésre kattintva kijelölődik a QSO a naplóban (dupla kattintás a naplóban a javításhoz); utána **Ricontrolla e riscrivi** (Újraellenőrzés és újraírás). Ha a versenykiírás szekciója nincs kiválasztva, az ablak jelzi, és a **Dati e categoria…** (Adatok és kategória…) segítségével kiválasztható. Az **Apri cartella** (Mappa megnyitása) megmutatja a verseny webhelyére feltöltésre kész fájlokat.
 
 ## 15. Beállítások, ablakról ablakra
 
@@ -1453,7 +1514,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+W | törli a beviteli sort |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | visszavonja a napló utolsó módosítását |
-| Ctrl+Z | QTC-mód (csak QTC-s versenyekben) |
+| Ctrl+Z | QTC-munkamenet (WAE-versenyek): vétel, aztán adás, aztán zárva |
 | Alt+Q | a WAE QTC-ablaka: vétel, vagy a sorozat küldése Európán kívülről |
 | Shift+Alt+Q | «QTC?» kérése CW-ben vagy RTTY-ben |
 | Ctrl+K, Alt+K | CW-ben a CW-billentyűzet; RTTY-ben a szabad szöveg mezője |
@@ -1674,8 +1735,8 @@ Lent, az **Aircraft scatter** fül mellett négy segédfül van a versenyhez. A 
 A **Panadapter** fül (lent, az **Aircraft scatter** mellett) ugyanazt a panadaptert mutatja, mint a YA-CONTEST — spektrum, vízesés, zoom, rögzített skála, színek, cluster-címkék, ON4KST chat (lilával) és skimmer —, de a második képernyőn, a chattel együtt. A **Stacca in una finestra** (Leválasztás ablakba) külön ablakba teszi; ha bezárja, visszakerül a fülre.
 
 - **Az SDR-t egyszerre csak egy program használja.** Az **Apri il panadapter** (Panadapter megnyitása) elkéri az SDR-t a YA-CONTEST-től: ott a panadapter (és az SDR-ről jövő CW-vétel) bezárul, és az SDR a modulban nyílik meg. Ha a YA-CONTEST-ben újra megnyitja a panadaptert, a modul bezárja a sajátját, és az SDR visszakerül a főprogramhoz; a modul bezárásakor az SDR felszabadul. Ha az SDR-t mindig a főprogramban akarja tartani, vegye ki a pipát a **Panadapter nel modulo VHF** (Panadapter az URH-modulban) elől az **Impostazioni › Radio, keyer e audio… › Panadapter** (Beállítások › Rádió, billentyűző és hang… › Panadapter) helyen: a modul indoklással ellátott elutasítást kap.
-- **A forrás és a beállítások** (SDRplay vagy IC-7610, erősítések, transzverter, az IC-7610 eltolása és invertálása, a skimmer csatornái és küszöbe) a YA-CONTEST-éi maradnak: a modul a kapcsolattal kapja meg őket. A modulban csak a vízesés sebessége, az átlagolás, a színek, a skála, a spotok és a skimmer választható.
+- **A forrás és a beállítások** (SDRplay, IC-7610, TCI vagy ExtIO, erősítések, transzverter, az IC-7610 eltolása és invertálása, a skimmer csatornái és küszöbe) a YA-CONTEST-éi maradnak: a modul a kapcsolattal kapja meg őket. A modulban csak a vízesés sebessége, az átlagolás, a színek, a skála, a spotok és a skimmer választható.
 - **A kattintásokat a YA-CONTEST hajtja végre**: kattintás = QSY, jobb gomb = split (TX a kattintott frekvencián; jobb gomb a piros vonalon = split ki), kattintás egy címkére = QSY és hívójel a mezőbe, mint a band mapben. Ugyanazok a szabályok érvényesek, mint a főprogramban: nincs adás a jeladószegmensekben, nincs parancs adás közben.
-- **CW skimmer**: a modulban fut a modul által kapott I/Q-n; a hívójelek a YA-CONTEST band mapjébe kerülnek (SKM, jeladók borostyánszínnel), és címkeként visszatérnek a panadapterre.
+- **CW és RTTY skimmer**: a modulban futnak a modul által kapott I/Q-n, mindegyiknek saját jelölőnégyzete van; a hívójelek a YA-CONTEST band mapjébe kerülnek (SKM, jeladók borostyánszínnel), és címkeként visszatérnek a panadapterre.
 
 **IC-7610 50 MHz fölött.** Az IC-7610 60 MHz-ig vesz (HF és 6 m). 4 m-től felfelé (70, 144, 432 MHz…) a rádió transzvertere kell (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Beállítások › Rádió, billentyűző és hang… › Transzverter › A rádión)): a skála ekkor a valódi frekvenciát mutatja (KF + oszcillátor), és a kattintások a KF-re térnek vissza. Ha a transzverter hiányzik, vagy az oszcillátora nem hozza a sávot a rádió lefedettségébe, a skála helyén ez a figyelmeztetés jelenik meg: «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 50 MHz fölött: transzverter kell a … sávhoz) az **Apri le impostazioni…** (Beállítások megnyitása…) gombbal (a YA-CONTEST Transverter fülét nyitja meg); a skimmer leáll, amíg a skála nem valódi. Ugyanez a szabály érvényes a YA-CONTEST panadapterében.

@@ -236,12 +236,29 @@ public sealed partial class AppServices
             _rigPanStatus = _icomLan.ScopeStatus;
             return true;
         }
-        _w.Toast("Panadapter dalla radio: serve il collegamento IP-TRX-CTRL o una Icom in rete LAN (Impostazioni › Radio)");
+        // Icom via USB: le righe dello scopio viaggiano sulla stessa porta del CAT
+        if (_s.RigType == "hamlib" && YaContest.Radio.Icom.IcomRadioProfiles.ByHamlib(_s.HamlibModel) is { } prof)
+        {
+            if (_rigPort == null) { _w.Toast("Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio"); return false; }
+            if (_scopeTap == null)
+            {
+                if (_s.RigBaud < 115200) _w.Toast($"Scopio di {prof.Key}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {_s.RigBaud}");
+                _scopeTap = new YaContest.Radio.Icom.IcomScopeTap(_rigPort, prof);
+                _scopeTap.Line += OnIcomScope;
+            }
+            return true;
+        }
+        _w.Toast("Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)");
         return false;
     }
 
+    YaContest.Radio.Icom.IcomScopeTap? _scopeTap;
+
+    void CloseScopeTap() { var t = _scopeTap; _scopeTap = null; if (t != null) Safe(t.Dispose); }
+
     void CloseRigPanadapter()
     {
+        CloseScopeTap();
         if (_itc != null) _itc.SpectrumWanted = false;
         if (_icomLan != null) { _icomLan.ScopeLine -= OnIcomScope; Safe(() => _icomLan.EnableScope(false)); }
     }
@@ -259,6 +276,7 @@ public sealed partial class AppServices
             return "Remoto: banda larga — in attesa dello spettro dal server…";
         }
         if (_icomLan != null) return _icomLan.ScopeStatus.Length > 0 ? _icomLan.ScopeStatus + ": in attesa delle righe…" : "Icom in rete: in attesa dello scopio…";
+        if (_scopeTap != null) return _scopeTap.Status;
         return "Nessuna radio con lo spettro";
     }
 
@@ -272,6 +290,7 @@ public sealed partial class AppServices
     void EmitRigLine(long startHz, long endHz, bool outOfRange, byte[] bins)
     {
         if (_pan == null || !PanFromRig || outOfRange || bins.Length < 8 || endHz <= startHz) return;
+        if (_s.ScopeSkimmerOn) { if (!Transmitting) _scopeSkim?.Push(startHz, endHz, bins, Environment.TickCount64); }
         var row = RigLineToDb(bins);
         double center = (startHz + endHz) / 2.0, span = endHz - startHz;
         Ui(() => PanadapterRow?.Invoke(row, center, span));

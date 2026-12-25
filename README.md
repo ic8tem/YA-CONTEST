@@ -4,18 +4,20 @@ Logger per contest HF e VHF, multipiattaforma (Windows 7–11, Linux, macOS), so
 Una sola finestra che si adatta allo schermo: compatta fino a 1200 px (1024×768), media fino a 1700 px (1366×768),
 larga oltre (1920×1080, con bandmap fissa).
 
-> Versione 0.1 di prova. Le regole dei contest segnate «da verificare» in [docs/CONTEST.md](docs/CONTEST.md)
+> Le regole dei contest segnate «da verificare» in [docs/CONTEST.md](docs/CONTEST.md)
 > vanno confrontate con il regolamento ufficiale prima della gara.
 
 ## Cosa fa
 
-- **Contest**: 44 definizioni pronte (CQ WW, WPX, ARRL DX, IARU HF, ARI DX, IOTA, WAE con QTC, contest RTTY,
+- **Contest**: oltre 400 definizioni pronte (CQ WW, WPX, ARRL DX, IARU HF, ARI DX, IOTA, WAE con QTC, contest RTTY,
   VHF IARU e ARI, IAC…), elenco con i codici Cabrillo in [docs/CONTEST.md](docs/CONTEST.md).
   Le definizioni sono file JSON in `data/contests/`; si importano anche i file UDC di N1MM.
 - **Punteggio in tempo reale**: doppi, moltiplicatori, stato di ogni banda per il nominativo scritto,
   distanze e azimut (metodo IARU e metodo ARI/QARTest), rate, ODX.
 - **Inserimento**: Invio ESM come N1MM oppure stile CT/QARTest, check partial (Master.dta, MASTER.SCP),
   N+1 ordinato per errore tipico del modo, call history, locatori (CALL3, file VHF).
+- **Skimmer e panadapter**: CW e RTTY di tutta la banda ricevuta nella band map, da SDRplay, IC-7610 (USB 3), TCI
+  o DLL ExtIO; ogni skimmer ha il suo interruttore.
 - **Radio**: CAT con Hamlib. YA-CONTEST apre la porta COM e Hamlib passa da un ponte interno, così CAT, PTT,
   CW e FSK possono usare la stessa porta (IC-7300). In alternativa rigctld.
 - **CW**: WinKeyer, DTR/RTS, tono audio o CAT. **RTTY**: ricezione con il motore IonoTTY (tre decodificatori,

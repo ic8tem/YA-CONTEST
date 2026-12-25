@@ -363,10 +363,17 @@ public class MultibandTests
                 st.Insert(new Qso { Call = "S51A/P", Band = "23cm", TimeUtc = DateTime.UtcNow });
                 st.Insert(new Qso { Call = "9A1AA", Band = "70cm", TimeUtc = DateTime.UtcNow });
             }
+            // log veri del programma: righe JSON con correzioni e cancellazioni, l'ultima riga troncata
+            static string L(string op, long id, string call, string band) => System.Text.Json.JsonSerializer.Serialize(new { Op = op, Q = new Qso { Id = id, Call = call, Band = band } });
+            File.WriteAllLines(Path.Combine(dir, "MARZO.yalog"), new[]
+            {
+                "{\"Op\":\"head\",\"C\":\"IARU\"}", L("add", 1, "S51A", "6cm"), L("add", 2, "S51B", "3cm"), L("upd", 2, "S51A", "3cm"), L("add", 3, "S51A", "24GHz"),
+                L("upd", 3, "S51X", "24GHz"), L("add", 4, "S51A/P", "9cm"), "{\"Op\":\"del\",\"Id\":4}", L("add", 5, "S51AB", "13cm"), "{\"Op\":\"add\",\"Q\":{\"Id\":6,\"Call\":\"S51A",
+            });
             using (var st = new LogStore(Path.Combine(dir, "ATTUALE.yalog"))) st.Insert(new Qso { Call = "S51A", Band = "70cm", TimeUtc = DateTime.UtcNow });
             Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
             var b = VhfData.PastBandsIn(dir, "S51A", "ATTUALE");
-            Assert.Equal(new[] { "23cm", "2" }, b.OrderByDescending(x => x));
+            Assert.Equal(new[] { "2", "23cm", "3cm", "6cm" }, b.OrderBy(x => x, StringComparer.Ordinal));
         }
         finally { try { Directory.Delete(dir, true); } catch { } }
     }

@@ -14,6 +14,7 @@ namespace YaContest.Panadapter;
 public sealed class PanadapterPanel : UserControl
 {
     readonly IPanadapterHost _h;
+    readonly Action _skimVisible;
     readonly IPanadapterSettings _s;
     public PanadapterView View { get; }
     readonly Button _splitOff = new() { Content = "Split off", Padding = new Thickness(8, 0) };
@@ -68,15 +69,24 @@ public sealed class PanadapterPanel : UserControl
         ToolTip.SetTip(auto, "Livello di base che segue il rumore (di serie spento: scala fissa)");
         auto.IsCheckedChanged += (_, _) => { s.PanAutoFloor = auto.IsChecked == true; s.Save(); UpdScale(); };
         View.ScaleChanged += UpdScale; UpdScale();
-        // skimmer CW: acceso/spento e stato
-        var skim = new CheckBox { Content = "Skimmer", IsChecked = s.SkimmerOn, VerticalAlignment = VerticalAlignment.Center };
-        ToolTip.SetTip(skim, "Contest VHF (con l'IC-7610 anche in HF): decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)");
-        skim.IsCheckedChanged += (_, _) => { s.SkimmerOn = skim.IsChecked == true; s.Save(); host.SkimmerChanged(); };
+        // skimmer: un interruttore per ciascuno, e lo stato
+        CheckBox Skim(string text, string tip, bool on, Action<bool> set)
+        {
+            var c = new CheckBox { Content = text, IsChecked = on, VerticalAlignment = VerticalAlignment.Center };
+            ToolTip.SetTip(c, tip);
+            c.IsCheckedChanged += (_, _) => { set(c.IsChecked == true); s.Save(); host.SkimmerChanged(); };
+            return c;
+        }
+        var skimCw = Skim("Skimmer CW", "Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)", s.SkimmerOn, v => s.SkimmerOn = v);
+        var skimRy = Skim("Skimmer RTTY", "Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark", s.RttySkimmerOn, v => s.RttySkimmerOn = v);
+        var skimSc = Skim("Skimmer CW dallo scopio (beta)", "Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento", s.ScopeSkimmerOn, v => s.ScopeSkimmerOn = v);
+        _skimVisible = () => { skimCw.IsVisible = skimRy.IsVisible = !host.FromScope; skimSc.IsVisible = host.FromScope; };   // la sorgente può cambiare a finestra aperta
+        _skimVisible();
         var help = new TextBlock { Text = "clic = QSY · destro = split TX", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0), FontSize = 11, Foreground = Brushes.Gray };
         _bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 4) };
         foreach (var c in new Control[] { zout, zin, lbl, speed, avg, pal, fDown, fUp, fNoise, auto, _scaleLbl, spots }) _bar.Children.Add(c);
         if (extra != null) foreach (var c in extra) _bar.Children.Add(c);
-        foreach (var c in new Control[] { skim, _skimLbl, _splitOff, _splitLbl, help }) _bar.Children.Add(c);
+        foreach (var c in new Control[] { skimCw, skimRy, skimSc, _skimLbl, _splitOff, _splitLbl, help }) _bar.Children.Add(c);
         foreach (var c in _bar.Children) c.Margin = new Thickness(c is TextBlock ? 6 : 2, 1);   // la barra va a capo se la finestra è stretta
 
         // avviso (IC-7610 sopra i 50 MHz senza transverter) con il pulsante che apre le impostazioni
@@ -113,7 +123,7 @@ public sealed class PanadapterPanel : UserControl
     {
         if (!View.HasData) View.InvalidateVisual();
         UpdScale();
-        _skimLbl.Text = _h.SkimmerStatus;
+        _skimLbl.Text = _h.SkimmerStatus; _skimVisible();
         _h.ApplySettings();
         View.RefreshSpots();
         RigMoved();

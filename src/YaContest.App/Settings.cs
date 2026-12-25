@@ -148,9 +148,15 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double SdrXvtrLoMHz { get; set; } = 116;
     public bool SdrXvtrInverted { get; set; }
     // ---- Panadapter (spettro e cascata): sorgente I/Q, velocità, media, colori, spot ed elenco laterale ----
-    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610", PanSourceRig = "rig";
-    /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay oppure l'uscita I/Q USB 3 dell'IC-7610.</summary>
+    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610", PanSourceRig = "rig", PanSourceTci = "tci", PanSourceExtIo = "extio";
+    /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay l'uscita I/Q USB 3 dell'IC-7610, il TCI (SunSDR), una DLL ExtIO, oppure lo scopio della radio.</summary>
     public string PanSource { get; set; } = PanSourceSdrplay;
+    /// <summary>TCI: ricevitore (0 = il primo) e campioni al secondo dell'I/Q (48000, 96000, 192000, 384000). L'indirizzo è TciAddress.</summary>
+    public int TciIqReceiver { get; set; }
+    public int TciIqRate { get; set; } = 192000;
+    /// <summary>DLL ExtIO del ricevitore (Winrad/HDSDR), dell'utente; la sua finestra si mostra all'apertura.</summary>
+    public string ExtIoDll { get; set; } = "";
+    public bool ExtIoShowGui { get; set; } = true;
     /// <summary>Panadapter nel modulo VHF: quando YA-CONTEST-VHF apre il suo panadapter, qui l'SDR si chiude e passa a lui.</summary>
     public bool PanLendToVhf { get; set; } = true;
     /// <summary>IC-7610: libreria D3XX di FTDI (file o cartella); vuoto = percorsi standard. Non è inclusa in YA-CONTEST.</summary>
@@ -167,9 +173,11 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double PanFloorDb { get; set; } = -100;       // scala fissa: livello di base (dB) = colore più scuro della cascata
     public double PanRangeDb { get; set; } = 50;         // scala fissa: dinamica (dB) dal livello di base al colore più chiaro
     public bool PanAutoFloor { get; set; }               // livello di base che segue il rumore (di serie spento)
-    // skimmer CW sull'IQ dell'SDR (solo nei contest VHF): nominativi decodificati come spot nella band map
+    // skimmer CW e RTTY sull'IQ dell'SDR: nominativi decodificati come spot nella band map; un interruttore per ciascuno
     public bool SkimmerOn { get; set; } = true;
-    public int SkimmerMaxChannels { get; set; } = 12;    // portanti decodificate insieme (4–32), le più forti
+    public bool RttySkimmerOn { get; set; } = true;
+    public bool ScopeSkimmerOn { get; set; }             // sperimentale: CW dalle righe dello scopio della radio (di serie spento)
+    public int SkimmerMaxChannels { get; set; } = 24;    // portanti decodificate insieme (4–64), le più forti
     public double SkimmerMinSnrDb { get; set; } = 10;    // rapporto segnale/rumore minimo (dB nel canale) per aprire un canale
     // ---- fine panadapter ----
     public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
@@ -239,8 +247,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool AutoCheckAppUpdates { get; set; } = true;
     /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma (Windows e cartelle portatili; con apt ci pensa il sistema).</summary>
     public bool AppUpdateAuto { get; set; } = true;
-    /// <summary>Anche le versioni di prova (prerelease). Con la prima versione ufficiale si potrà spegnere.</summary>
-    public bool AppUpdatePrereleases { get; set; } = true;
+    /// <summary>Anche le versioni di prova (prerelease), oltre a quelle stabili.</summary>
+    public bool AppUpdatePrereleases { get; set; }
     /// <summary>Obiettivo della finestra «Andamento del rate» (0 = nessuno), in QSO o in punti.</summary>
     public long RateTarget { get; set; }
     public bool RateTargetIsScore { get; set; }

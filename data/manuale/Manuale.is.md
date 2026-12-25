@@ -24,7 +24,7 @@ Hvað það gerir, í stuttu máli:
 
 **Helstu þakkir.** RTTY-vél: IonoTTY eftir OK2ZAW (GPL-3). Afkóðari C: DeepRTTY eftir e04. CW-afkóðari: CWKey eftir IZ0JNY (GPL-3), þróaður í samvinnu við IC8TEM; DeepCW eftir e04 (MIT) með ONNX Runtime. CAT og snúningsmótorar: Hamlib (LGPL). Samskiptareglur snúningsmótora og CALL3 úr YA-ROT eftir IC8TEM. Icom um net: flutt úr wfview. Lönd: cty.dat eftir AD1C. Mörk CQ- og ITU-svæða: HB9HIL (MIT). Viðmót: Avalonia; leturgerðirnar Inter og Roboto Mono. Innblástur: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Heildarlistinn er í kafla 19.
 
-> ⚠ Varúð: Þetta er prufuútgáfa (0.1.x). Keppnisreglur sem merktar eru «da verificare» (þarf að staðfesta) í keppnislistanum þarf að bera saman við opinberu reglurnar fyrir keppnina.
+> ⚠ Varúð: Keppnisreglur sem merktar eru «da verificare» (þarf að staðfesta) í keppnislistanum þarf að bera saman við opinberu reglurnar fyrir keppnina.
 
 ## 2. Uppsetning og fyrsta ræsing
 
@@ -247,11 +247,13 @@ Letur viðmótsins gildir að fullu frá næstu ræsingu; stærð og jafnbreitt 
 
 ### Ný keppni
 
-**File › Nuovo contest…** (Skrá › Ný keppni…) opnar lista keppna. Í reitinn **Cerca** (Leita) skrifar þú hluta af heitinu eða Cabrillo-kóðanum. Hver lína sýnir heiti, Cabrillo-kóða, sendingarhætti, tímabil og útgáfu reglnanna. Til hægri velur þú umfang (**Tutti** (Allt), **HF**, **VHF / UHF / SHF**) og sýn: **listi** (tvær línur á keppni, sjálfgefið) eða **tafla** (ein lína á keppni með dálkunum Keppni, Cabrillo, Sendingarhættir, Tíðnisvið, Hvenær; smellur á dálkheiti raðar, annar smellur snýr röðinni við; allur textinn birtist þegar músin er yfir). Valin sýn helst. Keppnir sem eru fráteknar fyrir stöðvar í öðru landi, eða þar sem ekki fást stig frá þínu landi, sjást **gráar** með ástæðunni við hlið heitisins (t.d. «in classifica solo stazioni in Germania» (í röðuninni aðeins stöðvar í Þýskalandi), «da fuori W/VE non si fanno punti» (utan W/VE fást engin stig)); landið kemur úr kallmerkinu í **Stazione** (Stöð). Þær eru áfram veljanlegar. **Apri** (Opna) eða tvísmellur: keppnin opnast með nýrri dagbók, `CODICE_AAAAMMGG_HHMM.yalog` í dagbókarmöppunni.
+**File › Nuovo contest…** (Skrá › Ný keppni…) opnar lista keppna. Í reitinn **Cerca** (Leita) skrifar þú hluta af heitinu eða Cabrillo-kóðanum. Þetta er tafla, ein lína á keppni: **Data** (Dagsetning: næst þegar keppnin fer fram), **Contest** (Keppni), **Cabrillo / titolo EDI** (Cabrillo / EDI-heiti: nafnið sem skrifað er í dagbókarskrána), **Modi** (Sendingarhættir), **Bande** (Tíðnisvið), **Ore** (Klukkustundir). Smellur á dálkheiti raðar, annar smellur snýr röðinni við; sjálfgefið er raðað eftir dagsetningu, frá deginum í dag og áfram, og valið helst. Dagsetning með venjulegu letri er sú sem hefur verið birt; **≈** þýðir að hún er reiknuð út frá reglu keppninnar (t.d. «önnur heila helgin í mars») og á eftir að staðfesta hana; skáletraðar eru keppnir þar sem aðeins mánuðurinn er þekktur («giorno da fissare» (dagur óákveðinn)) og neðst þær þar sem aðeins er vitað um keppni sem þegar er liðin. Þegar músin er kyrr yfir línu birtist texti reglnanna. Til hægri velur þú umfang (**Tutti** (Allt), **HF**, **VHF / UHF / SHF**) og dagsetningar (**Tutte le date** (Allar dagsetningar), **Solo date accertate** (Aðeins staðfestar dagsetningar), **Prossimi 30 giorni** (Næstu 30 dagar)). Keppnir sem eru fráteknar fyrir stöðvar í öðru landi, eða þar sem ekki fást stig frá þínu landi, sjást **gráar** með ástæðunni við hlið heitisins (t.d. «in classifica solo stazioni in Germania» (í röðuninni aðeins stöðvar í Þýskalandi), «da fuori W/VE non si fanno punti» (utan W/VE fást engin stig)); landið kemur úr kallmerkinu í **Stazione** (Stöð). Þær eru áfram veljanlegar.
 
 Við ræsingu opnar forritið aftur síðustu keppni og síðustu dagbók. Ef keppni er opnuð án tilgreindrar dagbókar er skráin `CODICE_AAAA.yalog`.
 
-**File › Apri log…** (Skrá › Opna dagbók…) opnar fyrirliggjandi `.yalog`-dagbók; keppnin er leidd af skráarheitinu (hlutanum á undan fyrsta «_»).
+**Grunngögnin áður en byrjað er.** Þegar keppni hefur verið valin með **Avanti** (Áfram) eða tvísmelli opnast eyðublað með gögnunum sem fara í Cabrillo eða EDI: kallmerki, lokator, svæði, afl, loftnet, heimilisfang, þau gögn sem þessi keppni notar í skiptunum (hérað, deild, IOTA, félagsnúmer), tíðnisvið og sendingarhættir, nafn, netfang, klúbbur, stjórnendur, flokkur eða EDI-deild. Gildin sem síðast voru notuð í þeirri keppni eru þegar komin inn, annars þau almennu; **Rimetti i dati di Impostazioni › Stazione** (Setja aftur gögnin úr Stillingar › Stöð) sækir þau almennu aftur. Ef kallmerkinu er breytt (t.d. EA8/IC8XYZ) eru svæðin reiknuð upp á nýtt. Heiti skrárinnar sem verður búin til sést undir lokatornum. **Apri il contest** (Opna keppnina) býr til dagbókina; með **Annulla** (Hætta við) helst sú fyrri opin.
+
+**File › Apri log…** (Skrá › Opna dagbók…) opnar `.yalog`-dagbók sem þegar er til: keppni, kallmerki, lokator og flokkur verða aftur þau sem dagbókin var gerð með, því þau eru skrifuð í hana.
 
 Þegar þú opnar keppni:
 
@@ -262,11 +264,11 @@ Við ræsingu opnar forritið aftur síðustu keppni og síðustu dagbók. Ef ke
 
 ### Dagbókarskráin
 
-`.yalog`-dagbókin er textaskrá sem aðeins er bætt við: hver innsláttur, breyting, eyðing og QTC er lína sem skrifuð er strax á disk. Ef slokknar á tölvunni tapast í mesta lagi QSO-ið sem er í gangi; lína sem varð hálfkláruð eftir hrun er hunsuð við endurlestur. **File › Apri cartella dei log** (Skrá › Opna dagbókarmöppu) opnar möppuna.
+`.yalog`-dagbókin er textaskrá sem aðeins er bætt við: hver innsláttur, breyting, eyðing og QTC er lína sem skrifuð er strax á disk. Skráin heitir `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, til dæmis `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» verður «-»): tvær dagbækur úr sömu keppni, önnur að heiman og hin af ferðastöð, þekkjast í sundur á heitinu. Ef þú leiðréttir kallmerki eða lokator í opinni dagbók breytist skráarheitið líka (ekki með mörgum stjórnendum). Í fyrstu línunni eru grunngögn dagbókarinnar. Dagbækur úr fyrri útgáfum halda heiti sínu og fá gögnin þegar þú opnar þær í fyrsta sinn. Ef slokknar á tölvunni tapast í mesta lagi QSO-ið sem er í gangi; lína sem varð hálfkláruð eftir hrun er hunsuð við endurlestur. **File › Apri cartella dei log** (Skrá › Opna dagbókarmöppu) opnar möppuna.
 
 ### Gögn og flokkur þessarar keppni
 
-**Impostazioni › Dati e categoria di questo contest…** (Stillingar › Gögn og flokkur þessarar keppni…) inniheldur haus Cabrillo, EDI og stiga á netinu. Efst, **Stazione in questo contest** (Stöð í þessari keppni): kallmerki og lokator sem aðeins eru notuð í þessari keppni (sjálfgefið þau almennu úr **Impostazioni › Stazione** (Stillingar › Stöð); til dæmis sérstakt kallmerki eða lokator á ferðastöð). Í stöðvarröndinni, á undan tíðninni, birtast kallmerki og lokator opnu keppninnar. Hver keppni hefur sín eigin gildi; í fyrsta sinn er byrjað á þeim sem eru í notkun.
+**Impostazioni › Dati e categoria di questo contest…** (Stillingar › Gögn og flokkur þessarar keppni…) inniheldur haus Cabrillo, EDI og stiga á netinu. Efst, **Stazione in questo contest** (Stöð í þessari keppni): kallmerki og lokator sem aðeins eru notuð í þessari keppni (sjálfgefið þau almennu úr **Impostazioni › Stazione** (Stillingar › Stöð); til dæmis sérstakt kallmerki eða lokator á ferðastöð). Í stöðvarröndinni, á undan tíðninni, birtast kallmerki og lokator opnu keppninnar. Þetta eru sömu gögn og á eyðublaðinu sem opnast á undan nýrri keppni og þau **tilheyra opnu dagbókinni**: þótt þeim sé breytt hefur það engin áhrif á aðrar dagbækur. Þau sem eru eins og almennu gögnin fylgja **Impostazioni › Stazione** ef þú breytir þar.
 
 | Reitur | Hvað hann gerir |
 |---|---|
@@ -283,6 +285,10 @@ Við ræsingu opnar forritið aftur síðustu keppni og síðustu dagbók. Ef ke
 | Tempo (Tími) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (aðeins ef reglurnar gera ráð fyrir þeim) |
 
 Flokkurinn er einnig notaður með mörgum stjórnendum til að velja sendireglurnar (kafli 12). Með yfirflokknum **CLASSIC** (CQ WW og CQ WPX) reiknar forritið sjálft líka Classic-stigin, við hlið venjulegu stiganna (kafli 5, *Ore di attività e pause* (Virkir tímar og hlé)); án orðsins CLASSIC í flokknum reiknar það þau ekki. Cabrillo-skráin ber flokkinn sem þú valdir. Í IOTA helst orðið DXPEDITION ef það hefur þegar verið vistað.
+
+**Stöðvardagbók.** **File › Log di stazione** (Skrá › Stöðvardagbók) opnar hversdagsdagbókina, utan keppna: eina skrá, `STATION_log.yalog`, sem aldrei tekur enda. Hún hefur hvorki stig, margfaldara né tvítekningar. Skráð eru kallmerki, skýrslur, nafn, QTH og athugasemdir; undir reitunum stendur «Mai collegato» (Aldrei unnin) eða hversu oft og hvenær þú hefur þegar unnið þá stöð.
+
+**File › Copia questo contest nel log di stazione** (Skrá › Afrita þessa keppni í stöðvardagbókina) bætir við QSO úr opnu keppninni en sleppir þeim sem þegar eru þar.
 
 ## 5. Að skrá QSO
 
@@ -582,7 +588,7 @@ Undir móttekna textanum er, aðeins í RTTY, 2–3 lína spjald til að skrifa 
 
 | Hnappur | Hvað hann gerir |
 |---|---|
-| Enter | sendir skrifaða textann (með nýrri línu á undan og eftir, ef hakað er við reitinn í RTTY-fjölvunum) og tæmir spjaldið |
+| Enter, eða rauði hnappurinn **TX** á spjaldinu | sendir skrifaða textann (með nýrri línu á undan og eftir, ef hakað er við reitinn í RTTY-fjölvunum) og tæmir spjaldið |
 | Shift+Enter | ný lína inni í spjaldinu, án þess að senda |
 | Esc | tæmir spjaldið |
 | Ctrl+K, Alt+K | færa í RTTY bendilinn í spjaldið |
@@ -663,7 +669,11 @@ Orð sem breytt er með hægri smelli birtast í appelsínugulu.
 
 ### QTC í WAE í RTTY
 
-Þegar QTC-hamur er virkur (Ctrl+Z) og spjaldið er stillt á «Ricezione» (Móttaka) fylla línurnar `hhmm NOMINATIVO numero` (hhmm KALLMERKI númer) í móttekna textanum sjálfkrafa QTC-töfluna (kafli 9). Þegar **QTC-glugginn** er hins vegar opinn (Alt+Q) við móttöku afritar smellur á línu í mótteknum texta hana alla í fyrstu lausu línu gluggans: gilt er `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (tími 3–4 tölustafir, númer 1–4 tölustafir); smellur á `QTC 3/10` fyllir út röðina. Snið línanna verður síðar hægt að laga að sniði annarra forrita.
+Þegar QTC-lota er opin (Ctrl+Z) í móttöku fylla línur mótteknu textans sjálfar út töfluna, hvort sem er með bilum (`0000 IC8TEM 999`), bandstrikum (`0000-IC8TEM-999`) eða skástrikum; hausinn `QTC 43/8` fyllir út röðina.
+
+Lítið **tauganet** sem keyrir á tölvunni, án internets, leitar að línunum: það þekkir tíma, kallmerki og númer jafnvel þótt stafur sé skemmdur eða annar texti sé í kring. Línur sem það er visst um verða grænar, hinar **gular**: líttu á textann og staðfestu svo með **OK** eða biddu um **AGN**. Ef sama línan kemur tvisvar og er ekki eins helst hún gul þar til bæði eintökin stemma.
+
+> ⚠ Varúð: Þegar mikið er um móttökuvillur getur jafnvel græn lína verið röng: það sést ekki á textanum ef stafur hefur breyst í annan mögulegan (DL5JS → DL6JS). Í vafa skaltu biðja um AGN. Netið er þjálfað á RTTY-texta sem búinn var til í tölvu, ekki á upptökum úr loftinu.
 
 ## 9. SSB, talskilaboð og QTC
 
@@ -737,28 +747,63 @@ Leiðin er: hljóð stöðvarinnar (sami **Ingresso (dalla radio)** (Inngangur (
 
 ### QTC (WAE)
 
-Í WAE-keppnum er spjaldið **QTC (WAE)** notað til að senda og taka á móti QTC. **Ctrl+Z** kveikir og slekkur á QTC-ham, einnig úr spjaldinu sjálfu; ef spjaldið er í flipa er flipinn færður fremst.
+Í WAE-keppnum er **QTC-lotan** opnuð með **Ctrl+Z**; meðan hún er lokuð sést spjald hennar ekki. Hvert Ctrl+Z færir í næstu stöðu: **móttaka**, **sending**, lokuð. Áttum sem reglurnar leyfa ekki er sleppt: í CW og SSB hefur Evrópubúi aðeins móttöku, en sá sem er utan Evrópu aðeins sendingu. Með músinni má nota hnappana tvo við hlið reitanna, **Ricevi QTC** (Taka á móti QTC) og **Trasmetti QTC** (Senda QTC), aðeins í WAE-keppnum; sá virki er grænn og annar smellur lokar.
 
-| Atriði | Hvað það gerir |
+Stöðin sem þú tekur á móti frá, eða sendir til, er sú sem er í reitnum **Nominativo** (Kallmerki) neðst til vinstri.
+
+**Röðin.** `QTC 43/8` þýðir: röð númer 43, með 8 QTC. Fyrri talan telur raðirnar frá 1 og upp úr og sendandinn gefur hana; hún kemur raðnúmerum QSO ekkert við. Í sendingu setur forritið hana inn, í móttöku skrifar þú hana (eða forritið les hana úr RTTY-textanum).
+
+**Litirnir.** Hver reitur er rauður ef gögnin vantar, gulur ef þau stemma ekki eða þarf að athuga þau og **grænn þegar gögnin eru trúverðug**: tími milli 0000 og 2359, trúverðugt kallmerki, númer með 1 til 4 tölustöfum. Grænt þýðir «skrifað á mögulegan hátt», ekki «rétt móttekið»: 5 sem heyrðist sem 6 helst grænt. Í móttöku helst kallmerki sem er hvorki í MASTER.SCP né í dagbókinni gult; ef það er rétt vistast línan samt.
+
+**Móttaka**
+
+| Hnappur | Hvað hann gerir |
 |---|---|
-| Stazione (Stöð) | við hvern þú skiptist á QTC; við virkjun er hann fylltur með kallmerkinu í reitnum |
-| Serie/n | númer raðarinnar og fjöldi lína (t.d. 12/7) |
-| Invio / Ricezione (Sending / Móttaka) | hvort þú sendir eða tekur á móti QTC |
-| upplýsingalína | QTC sem skipst hefur verið á við þá stöð og hversu mörg eru eftir (hámark reglnanna, 10 í WAE) |
-| 10 línur | hhmm, kallmerki, númer |
-| Prepara dal log (Undirbúa úr dagbók) | fyllir línurnar með QSO sem ekki hafa enn verið send sem QTC (ekki við stöðina sjálfa), upp að hámarkinu sem eftir er; fyllir út röðina og skiptir yfir í Invio. Ef «Stazione» (Stöð) er autt er valin síðasta stöðin í dagbókinni sem reglurnar leyfa að senda QTC til; ef það er ekki hægt er ástæðan gefin upp. Það sama gerist þegar skipt er yfir í Invio með tómar línur |
-| Trasmetti righe (Senda línur) | sendir `QTC serie serie` og línurnar; ef línurnar eru tómar eru þær fyrst undirbúnar og síðan sendar við næsta smell |
-| Registra serie (Skrá röð) | skráir QTC og tæmir línurnar |
+| Pronto (Tilbúinn) | segir að þú getir tekið á móti (`QRV`) |
+| Intest. AGN (Haus AGN) | biður aftur um hausinn, þ.e. númer raðarinnar og fjölda QTC |
+| AGN 1 … AGN 10 | biður aftur um þá línu; þegar hún kemur aftur tekur hún sæti þeirrar fyrri |
+| AGN mancanti (AGN sem vantar) | biður í einu um allar línur sem vantar eða eru gular; með númerunum til vinstri velur þú sjálfur hverjar |
+| Tutto AGN (Allt AGN) | biður aftur um alla röðina |
+| Roger | staðfestir móttöku línunnar; í CW og SSB fer það sjálfkrafa þegar ýtt er á Enter á númerinu |
+| OK | í RTTY: gula línan er í lagi eins og hún er |
+| Salva (Vista) | setur QTC í dagbókina |
 
-Áður en skráð er er athugað: kallmerki stöðvarinnar, röðin «númer/línur» með þeim línum sem í raun eru útfylltar, gildir hhmm-tímar (3 tölustafir verða 4 með núlli fremst), að númer sé til staðar, hámark á stöð. QTC teljast með í stigunum og í Cabrillo.
+Í **CW** og **SSB** skrifar þú lesnu línuna og ýtir á **Enter** á númerinu: roger er sent (í CW aðeins `R`) og bendillinn fer í næstu línu. Í SSB er roger sagt munnlega, eða WAV-skrá sem valin er með hægrismelli á hnappinn segir það. Í **RTTY** fyllast línurnar sjálfar út úr mótteknum texta (sjá RTTY-kaflann).
 
-**QTC í dagbókinni.** Hvert QTC á sína eigin línu í dagbókinni, í tímaröð og í öðrum lit: í dálkinum Modo (Sendingarháttur) stendur «QTC», í Nominativo (Kallmerki) stöðin sem þú skiptist á því við, í skiptadálkunum röðin, tíminn, kallmerkið og númerið, og aftast «QTC ricevuto» (QTC móttekið) eða «QTC mandato» (QTC sent). Tvísmelltu eða hægrismelltu til að leiðrétta það, Del til að eyða því; Ctrl+Shift+Z afturkallar.
+**Sending.** Þegar opnað er eru línurnar þegar tilbúnar, með elstu QSO sem ekki hafa enn verið send áfram: í mesta lagi 10 á stöð, aldrei QSO stöðvarinnar sjálfrar.
+
+| Hnappur | Hvað hann gerir |
+|---|---|
+| Pronto? (Tilbúinn?) | spyr hvort hin stöðin sé tilbúin (`QRV QTC?`, í RTTY `R U QRV BK`) |
+| Manda intest. (Senda haus) | sendir hausinn eða endurtekur hann |
+| Manda 1 … Manda 10 (Senda 1 … Senda 10) | sendir þá línu eða endurtekur hana; ✓ = þegar send |
+| Manda tutto (Senda allt) | aðeins RTTY: haus, allar línurnar og beiðni um staðfestingu |
+| Manda scelte (Senda valdar) | endurtekur línurnar sem valdar eru með númerunum til vinstri |
+| Prepara dal log (Undirbúa úr dagbók) | setur röðina saman upp á nýtt |
+| Salva (Vista) | setur QTC í dagbókina |
+
+Í CW og SSB er farið eina línu í einu: Enter sendir línuna og fer í þá næstu, þú bíður eftir roger. Í SSB lest þú upphátt; ef þú átt WAV-skrár með bókstöfum og tölustöfum gerir forritið það.
+
+Í RTTY fer hvert QTC út **í sinni eigin línu**:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Salva (Vista).** Aðeins með «Salva» fara QTC í dagbókina og stigin hækka: 1 stig á QTC, fyrir báða. Áður eru kallmerki, röð, tímar, númer, tvíteknar línur og hámarkið 10 á stöð athuguð. Ef línurnar eru færri en boðað var varar forritið við; ýttu aftur á «Salva» til að halda þeim sem þú náðir. Í Cabrillo birtast þau sem `QTC:`-línur.
+
+Textunum fyrir roger, AGN, tilbúinn og lokun er breytt með hægrismelli á viðkomandi hnapp.
+
+**QTC í dagbókinni.** Hvert QTC á sína eigin línu í dagbókinni, í tímaröð og í öðrum lit: í dálkinum Modo (Sendingarháttur) stendur «RQTC» (móttekið) eða «SQTC» (sent), eins og í N1MM, í Nominativo (Kallmerki) stöðin sem þú skiptist á því við, í skiptadálkunum röðin, tíminn, kallmerkið og númerið, og aftast «QTC ricevuto» (QTC móttekið) eða «QTC mandato» (QTC sent). Tvísmelltu eða hægrismelltu til að leiðrétta það, Del til að eyða því; Ctrl+Shift+Z afturkallar.
 
 **QTC-gluggi (Alt+Q).** Opnar sérstakan glugga fyrir kallmerkið í reitnum eða, ef hann er tómur, fyrir síðasta QSO. Fyrir Evrópubúa opnast hann í **Ricezione** (Móttaka): röðin hefur þegar fjölda mögulegra lína (t.d. «/10», eða «/3» ef þú hefur þegar tekið á móti 7) og bendillinn er á númeri raðarinnar, sem sendandinn gefur; línur umfram hámarkið 10 QTC á stöð eru óvirkar. Í CW og SSB skrifar þú lesnar línur (Enter á númerinu = næsta lína); í RTTY smellir þú á línur mótteknu textans eða límir þær í reitinn «Riga» (Lína). **Ctrl+Enter** skráir röðina. Utan Evrópu (eða þegar þú velur «Invio» (Senda)) undirbýr glugginn næstu röð úr **biðröð** QSO sem ekki hafa enn verið send áfram: í mesta lagi 10, aldrei QSO stöðvarinnar sjálfrar, innan þeirra QTC sem eftir eru við hana, með raðnúmeri sem fylgir því síðasta senda; **Trasmetti serie** (Senda röð) sendir hana (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merkja sem send) skráir hana og undirbýr þá næstu.
 
 **Áminning.** Eftir QSO við stöð sem getur enn gefið þér QTC birtist «QTC? 3 ancora possibili con W1AW» (QTC? enn 3 möguleg með W1AW); **Shift+Alt+Q** sendir «QTC?» í CW eða RTTY (í tali er spurt munnlega). Þegar kallmerki er skrifað segir línan undir reitunum «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 móttekin, enn 3 möguleg).
 
-**Átt QTC.** CW og SSB: aðeins frá stöðvum utan Evrópu til evrópskra. RTTY: reglur DARC (§12) segja «Only QTC traffic must be performed between different continents», þ.e. milli stöðva í ólíkum heimsálfum; fyrir Evrópubúa er það sama og «aðeins við umheiminn». QTC í rangri átt er tilkynnt, ekki stöðvað.
+**Átt QTC.** CW og SSB: aðeins frá stöðvum utan Evrópu til evrópskra. RTTY: reglur DARC (§12) segja «Only QTC traffic must be performed between different continents», þ.e. milli stöðva í ólíkum heimsálfum; fyrir Evrópubúa er það sama og «aðeins við umheiminn». Evrópubúi getur því skipst á þeim í RTTY við allan heiminn utan Evrópu, en reglurnar leyfa líka til dæmis Japan–Bandaríkin: forritið fylgir reglunum.
 
 **Vægi margfaldara.** Í WAE gildir nýtt land ×4 á 80 m, ×3 á 40 m og ×2 á 20, 15 og 10 m: línan undir reitunum og band map sýna það («+4 molt.»). Fyrir Evrópubúa teljast W, VE, VK, ZL, ZS, JA, BY, PY og Rússland í Asíu eftir kallsvæðum: ferðastöðin K1ABC/6 gildir fyrir svæðið á eftir skástrikinu (W6).
 
@@ -796,7 +841,7 @@ Fyrir Icom og Kenwood um net slærð þú inn IP-vistfang, tengi (0 = staðlað:
 **Eins og í IP-TRX-CTRL.** Bein tenging við netstöðvar notar nokkrar lausnir úr IP-TRX-CTRL (eftir IC8TEM):
 - Icom: í beiðninni um straumana fer alltaf fullt auðkenni stöðvarinnar (16 bæti), eins og í IP-TRX-CTRL og MSHV-IC8TEM: þetta þarf IC-7300MK2;
 - Icom: aldrei er beðið um hljóð á 24 kHz (stöðvarnar samþykkja þá samsetningu en senda svo ekkert hljóð): notað er 16 eða 48 kHz;
-- Icom: **skjár stöðvarinnar** (scope, CI-V-skipun 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kemur á CI-V-straumnum um netið og verður panadapterinn: í **Impostazioni › Radio › Panadapter › Sorgente** (Stillingar › Stöð › Panadapter › Uppspretta) velurðu «Spettro della radio» (Róf stöðvarinnar). Línur skjásins berast ekki til Hamlib. Ef stöðin hættir að senda þær (breytingar á stillingum skjásins) kveikir forritið aftur á þeim eftir 5 sekúndur. IC-905 hefur enn ekki skjáinn um netið;
+- Icom: **skjár stöðvarinnar** (scope, CI-V-skipun 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kemur á CI-V-straumnum um netið og verður panadapterinn: í **Impostazioni › Radio › Panadapter › Sorgente** (Stillingar › Stöð › Panadapter › Uppspretta) velurðu «Spettro della radio» (Róf stöðvarinnar). Línur skjásins berast ekki til Hamlib. Ef stöðin hættir að senda þær (breytingar á stillingum skjásins) kveikir forritið aftur á þeim eftir 5 sekúndur;
 - Kenwood TS-890S: hljóðið til stöðvarinnar byrjar dempað (0,09, mæling open890rc sem IP-TRX-CTRL tók upp), því stöðin nær fullum kvarða löngu á undan fullu PCM. Athugaðu ALC í fyrsta sinn.
 
 ### Fjarstöð með IP-TRX-CTRL
@@ -857,6 +902,11 @@ Eins og í NBMODES-IC8TEM getur SDRplay-viðtæki (RSP1A, RSPdx, RSPduo…) stut
 
 > ℹ Athugasemd: Diversity vinnur með hljóði stöðvarinnar frá hljóðkortinu. Með nettengdum stöðvum (LAN-hljóð) má nota SDR-tækið eitt og sér.
 
+**TCI og ExtIO.** I/Q-uppsprettur panadaptersins og skimmeranna eru fjórar: SDRplay, IC-7610 (hér að neðan), TCI og ExtIO. Þær eru valdar í **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Stillingar › Stöð, keyer og hljóð… › Panadapter › I/Q-uppspretta).
+
+- **TCI (SunSDR og samhæf tæki)**: I/Q kemur frá ExpertSDR um netið, án annarra forrita. Kveiktu á TCI í ExpertSDR, athugaðu **Indirizzo TCI** (TCI-vistfang) og veldu svo **TCI: ricevitore** (TCI: viðtæki; 0 = það fyrsta) og **TCI: larghezza dell'I/Q** (TCI: breidd I/Q; 48, 96, 192 eða 384 kHz). Miðja rófsins er sú sama og í ExpertSDR; YA-CONTEST færir hana aðeins ef tíðni stöðvarinnar fer út fyrir móttekna sviðið. Ef tengingin rofnar reynir forritið sjálft aftur.
+- **ExtIO (DLL fyrir Winrad/HDSDR, aðeins Windows)**: skrifaðu í **ExtIO: DLL del ricevitore** (ExtIO: DLL viðtækisins) slóðina að DLL-skránni frá framleiðandanum, 32 eða 64 bita. DLL-skráin fylgir ekki YA-CONTEST og keyrir í sérstöku forriti: ef hún frýs heldur dagbókin áfram. **ExtIO: finestra della DLL** (ExtIO: gluggi DLL-skrárinnar) sýnir stjórntæki hennar (mögnun, loftnet, sýnatökutíðni); stillingar hennar eru geymdar til næsta skiptis.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Skoða › Panadapter (SDRplay / IC-7610)…) opnar sérstakan glugga (það má færa hann á annan skjá) með rófinu (efst) og fossinum (neðst) fyrir allt sviðið sem SDR-tækið tekur á móti (sjálfgefið 192 kHz), líka utan CW: ef ekki er þegar kveikt á SDR-tækinu er kveikt á því fyrir panadapterinn.
 
 - kvarðinn efst er í raunverulegu tíðninni, líka með transverterum (stöðvarinnar eða SDR-tækisins);
@@ -881,13 +931,17 @@ Eins og í NBMODES-IC8TEM getur SDRplay-viðtæki (RSP1A, RSPdx, RSPduo…) stut
 
 Við opnun fyllist fossinn ofan frá: fyrir neðan er lægsti litur litaspjaldsins þar til sagan nær niður.
 
-**CW-skimmer (VHF-keppnir; með IC-7610 líka á HF).** Í VHF-keppnum, meðan SDR-tækið tekur á móti (panadapter opinn eða CW-móttaka úr SDR), afkóðar YA-CONTEST sjálft CW á öllu mótteknu tíðnisviðinu: það finnur mjóu burðarbylgjurnar yfir suðinu (sterkustu fyrst, sjálfgefið allt að 12 í einu), afkóðar hverja með klassíska afkóðaranum og dregur út kallmerkin. Kallmerki fer aðeins í band map ef það hefur verið móttekið tvisvar, eða einu sinni á eftir CQ, TEST eða DE ef MASTER.SCP þekkir það; lokatorinn sem sendur er strax á eftir fer við hliðina (SKM JN45). Spot skimmersins hafa **ljósbláan tígul** fyrir framan kallmerkið og «SKM» með hraðanum til hægri; í panadapternum hefur merkingin punktalínuramma og í hliðardálkinum skammstöfunina SKM. Tíðnin er raunveruleg tíðni burðarbylgjunnar (með transverterum). Kallmerki sem enda á **/B** eru **vitar**, og það eru líka allar afkóðanir í vitahlutunum (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): í **rafgulu**, skáletrað, með orðinu «beacon»; þau eru hvorki ný né margfaldarar, Ctrl+Upp/Niður sleppir þeim og smellurinn færir aðeins stöðina til að hlusta á þau, án kallmerkis í reitinn. Reiturinn **Skimmer** í slá panadaptersins kveikir eða slekkur á honum (við hliðina: opnar rásir og fundin kallmerki); í **Impostazioni › Radio, keyer e audio… › Panadapter** (Stillingar › Stöð, keyer og hljóð… › Panadapter) eru líka fjöldi **rása** og **lágmarks-SNR** (sjálfgefið 10 dB, mælt í rás um það bil 100 Hz). Afkóðunin ræður vel við merki frá um það bil 6 dB yfir suði í 500 Hz; þar fyrir neðan, eða með sterku QSB og óreglulegri handsendingu, getur hún misst stafi eða lesið þá rangt: kallmerki með «?» í band map er kannski rangt (það er ekki í MASTER.SCP en svipað kallmerki er það).
+**CW-skimmer.** Á HF og VHF, í keppnum þar sem CW er leyft og með öllum fjórum I/Q-uppsprettunum, meðan SDR-tækið tekur á móti (panadapter opinn eða CW-móttaka úr SDR), afkóðar YA-CONTEST sjálft CW á öllu mótteknu tíðnisviðinu: það finnur mjóu burðarbylgjurnar yfir suðinu (sterkustu fyrst, sjálfgefið allt að 24 í einu), afkóðar hverja með klassíska afkóðaranum og dregur út kallmerkin. **Stöðin þarf ekki að kalla CQ:** kallmerki sem lesin eru inni í sambandi eru líka sýnd, jafnvel þótt þú heyrir aðeins í annarri stöðinni af því að loftnetið snýr annað. Þannig getur þú snúið loftnetinu og reynt að ná sambandi við aðra þeirra. Sá sem kallar hefur **fylltan** tígul og textann «CQ»; sá sem er í sambandi hefur **tóman** tígul og «in QSO» (í QSO) (ekki er alltaf vitað hvor þeirra er að senda: «IK1ABC 599012» kemur frá viðmælanda IK1ABC). Kallmerki sem lesið er tvisvar fer alltaf inn; ef það er aðeins lesið einu sinni fer það inn ef það er þekkt: MASTER.SCP, lokatoraskrár, dagbók, band map, ON4KST-spjall. Lokatorinn sem sendur er strax á eftir fer við hliðina (SKM JN45). Spot skimmersins hafa **ljósbláan tígul** (fylltan eða tóman) fyrir framan kallmerkið og «SKM» með hraðanum til hægri; í panadapternum hefur merkingin punktalínuramma og í hliðardálkinum skammstöfunina SKM. Tíðnin er raunveruleg tíðni burðarbylgjunnar (með transverterum). Kallmerki sem enda á **/B** eru **vitar**, og það eru líka allar afkóðanir í vitahlutunum (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): í **rafgulu**, skáletrað, með orðinu «beacon»; þau eru hvorki ný né margfaldarar, Ctrl+Upp/Niður sleppir þeim og smellurinn færir aðeins stöðina til að hlusta á þau, án kallmerkis í reitinn. Reiturinn **Skimmer CW** í slá panadaptersins kveikir eða slekkur á honum (við hliðina: opnar rásir og fundin kallmerki); í **Impostazioni › Radio, keyer e audio… › Panadapter** (Stillingar › Stöð, keyer og hljóð… › Panadapter) eru líka fjöldi **rása** og **lágmarks-SNR** (sjálfgefið 10 dB, mælt í rás um það bil 100 Hz). Afkóðunin ræður vel við merki frá um það bil 6 dB yfir suði í 500 Hz; þar fyrir neðan, eða með sterku QSB og óreglulegri handsendingu, getur hún misst stafi eða lesið þá rangt: kallmerki með «?» í band map er kannski rangt (það er ekki í MASTER.SCP en svipað kallmerki er það).
+
+**RTTY-skimmer.** Með sömu fjórum uppsprettum, í keppnum þar sem RTTY er leyft, finnur hann tónapör með 170 Hz bili og afkóðar allt að 8 stöðvar í einu á 45,45 Bd. Kallmerkin fara í band map eftir sömu reglum og hjá CW-skimmernum, með athugasemdinni «RTTY». Tíðni spotsins er tíðni **mark**-tónsins: með einum smelli fer stöðin á réttan stað, bæði í FSK og í AFSK á LSB. Kveikt og slökkt er á honum sérstaklega með reitnum **Skimmer RTTY** í slá panadaptersins eða í stillingunum.
+
+**CW-skimmer af skjá stöðvarinnar (beta).** Á tilraunastigi og sjálfgefið **slökkt** á honum. Án SDR-tækis reynir hann að lesa CW úr línunum á skjá stöðvarinnar (scope): Icom með skjáinn um USB (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), Icom um netið eða IP-TRX-CTRL. Veldu uppsprettuna «Spettro della radio» (Róf stöðvarinnar) og hakaðu við **Skimmer CW dallo scopio (beta)** (CW-skimmer af skjá stöðvarinnar (beta)). Um USB þarf samnýtta tengið (innri brú), 115200 baud og í stöðinni **CI-V USB Port** stillt á «Unlink from [REMOTE]». Skjárinn er ekki I/Q: hann sendir fáar línur á sekúndu og það þarf um tvær línur á hvern punkt, þannig að með 20 línum á sekúndu er aðeins hægt að lesa CW upp að 12 orðum á mínútu. Við hlið reitsins sést hve margar línur berast á sekúndu og mesti læsilegi hraðinn. Ef hann virkar ekki vel skaltu slökkva á honum: það hefur engin áhrif á hina skimmerana eða dagbókina. Enn sem komið er les hann ekki skjá Kenwood- og Yaesu-stöðva.
 
 Þegar glugganum er lokað slokknar á SDR-tækinu, ef það þarf ekki fyrir CW.
 
 ### IC-7610: I/Q úr USB 3-tenginu fyrir panadapter og skimmer
 
-IC-7610 hefur á bakhliðinni **USB 3**-tengi sem sendir I/Q viðtækisins: 1,92 milljónir sýna á sekúndu, þ.e. um það bil **±960 kHz** í kringum tíðni stöðvarinnar. YA-CONTEST getur notað það í stað SDRplay sem uppsprettu **panadaptersins** og **CW-skimmersins**: sama róf, foss, merkingar spota, smellur = QSY, hægri hnappur = split, aðdráttur. Á HF sést nærri heilt tíðnisvið; á VHF, með stöðina á millitíðni transverters, sýnir kvarðinn raunverulegu tíðnirnar (144 MHz, ekki 28 MHz) þökk sé transverter stöðvarinnar (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Stillingar › Stöð, keyer og hljóð… › Transverter › Á stöðinni)). CW-skimmerinn virkar með IC-7610 líka á HF, ef reiturinn **Skimmer** er á, á um það bil ±200 kHz í kringum tíðni stöðvarinnar (I/Q fyrir skimmerinn er minnkað í 480 kS/s til að íþyngja ekki tölvunni); í VHF-keppnum virkar hann eins og með SDRplay. CW-rásin í diversity er áfram aðeins fyrir SDRplay.
+IC-7610 hefur á bakhliðinni **USB 3**-tengi sem sendir I/Q viðtækisins: 1,92 milljónir sýna á sekúndu, þ.e. um það bil **±960 kHz** í kringum tíðni stöðvarinnar. YA-CONTEST getur notað það í stað SDRplay sem uppsprettu **panadaptersins** og **CW- og RTTY-skimmeranna**: sama róf, foss, merkingar spota, smellur = QSY, hægri hnappur = split, aðdráttur. Á HF sést nærri heilt tíðnisvið; á VHF, með stöðina á millitíðni transverters, sýnir kvarðinn raunverulegu tíðnirnar (144 MHz, ekki 28 MHz) þökk sé transverter stöðvarinnar (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Stillingar › Stöð, keyer og hljóð… › Transverter › Á stöðinni)). Með IC-7610 vinna skimmerarnir á um það bil ±200 kHz í kringum tíðni stöðvarinnar (I/Q þeirra er minnkað í 480 kS/s til að íþyngja ekki tölvunni). CW-rásin í diversity er áfram aðeins fyrir SDRplay.
 
 **Það sem þarf.**
 
@@ -898,7 +952,7 @@ IC-7610 hefur á bakhliðinni **USB 3**-tengi sem sendir I/Q viðtækisins: 1,92
 
 **Stillingar** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Stillingar › Stöð, keyer og hljóð… › Panadapter)):
 
-- **Sorgente I/Q** (I/Q-uppspretta): SDRplay eða **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (I/Q-uppspretta): veldu **IC-7610 (USB 3 I/Q)**;
 - **IC-7610: libreria D3XX** (IC-7610: D3XX-safn): tómt = leitað er að safninu í stöðluðum slóðum; annars skráin (t.d. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) eða mappan sem inniheldur hana. Við hliðina stendur hvort safnið fannst;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: hliðrun miðju (Hz)) og **IC-7610: spettro invertito** (IC-7610: öfugt róf): sjá neðar.
 
@@ -1253,6 +1307,13 @@ Með **Invia i QSO a Club Log** (Senda QSO til Club Log) fer hvert nýskráð QS
 
 > ℹ Athugasemd: Í keppnum sem banna kallmerkjagagnagrunna (WRTC) notar check partial aðeins þegar unnin kallmerki, og slökkt er á N+1 og QRZ.
 
+**LoTW og QRZ að keppni lokinni.** **File › Invia i QSO a LoTW e QRZ…** (Skrá › Senda QSO til LoTW og QRZ…) sendir á báða staðina þau QSO úr opnu dagbókinni sem þú hefur ekki enn sent. Þetta gildir fyrir allar keppnir og fyrir stöðvardagbókina. Hakaðu við hvert á að senda og ýttu á **Invia** (Senda); undir hverjum lið birtist niðurstaðan og í dagbókinni er merkt hvað hefur þegar verið sent.
+
+- **LoTW** fer í gegnum **TQSL** frá ARRL, sem þarf að vera uppsett með skírteininu þínu. Veldu **Station Location** (hún þarf að tilheyra kallmerkinu sem notað er í dagbókinni). Ef lykilorð er á skírteininu biður TQSL um það.
+- **QRZ.com** þarf **Chiave API del logbook** (API-lykil dagbókarinnar), sem er í stillingum dagbókarinnar á qrz.com. QSO eru send eitt í einu, um tvö á sekúndu: 1000 QSO taka um tíu mínútur. **Ferma** (Stöðva) stöðvar sendinguna; næst er haldið áfram þar sem frá var horfið.
+
+Tvítekningar og QSO merkt «Non contare» (Ekki telja) eru ekki send. QSO sem er leiðrétt eftir sendingu fer aftur í hóp þeirra sem á að senda. **Invia di nuovo anche i QSO già inviati** (Senda líka aftur QSO sem þegar hafa verið send) byrjar frá grunni: QRZ og LoTW þekkja tvítekin QSO.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) er stöðvardagbók OK1MLG. Með **Invia i QSO a QLog** (Senda QSO til QLog; Impostazioni › Rete › QLog) fer hvert skráð QSO líka í dagbók QLog, í öllum keppnum (tvítekningar ekki). **File › Invia tutto il log a QLog** (Skrá › Senda alla dagbókina til QLog) sendir alla dagbókina og sleppir QSO sem QLog hefur þegar (sama kallmerki, tíðnisvið, hamur og mínúta): það má endurtaka án þess að búa til tvítekningar. Það eru tvær **Metodi** (Aðferðir):
@@ -1270,12 +1331,12 @@ Valmyndin **File › Esporta** (Skrá › Flytja út):
 
 | Atriði | Skrá |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 með haus og flokki keppninnar, uppgefnum stigum og QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | ein skrá á hvert tíðnisvið (REG1TEST), aldrei ólík tíðnisvið í sömu skrá: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, í möppunni sem þú velur; sendingarháttur hvers QSO í SSB/CW er leiddur af skýrslunum tveimur (2 tölustafir = tal, 3 tölustafir = CW): 1 SSB, 2 CW, 3 sent SSB og móttekið CW, 4 sent CW og móttekið SSB. Fyrir blandað QSO nægir að leiðrétta mótteknu skýrsluna |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (QSL-miðar (CSV til prentunar)…) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (Samantekt stiga…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, stig og margfaldarar eftir tíðnisviðum, tvítekningar, QTC, ODX, heildarstig |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = dagur fyrsta QSO), Cabrillo 3 með haus og flokki keppninnar, uppgefnum stigum og QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | ein skrá á hvert tíðnisvið (REG1TEST), aldrei ólík tíðnisvið í sömu skrá: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, í möppunni sem þú velur; sendingarháttur hvers QSO í SSB/CW er leiddur af skýrslunum tveimur (2 tölustafir = tal, 3 tölustafir = CW): 1 SSB, 2 CW, 3 sent SSB og móttekið CW, 4 sent CW og móttekið SSB. Fyrir blandað QSO nægir að leiðrétta mótteknu skýrsluna |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL-miðar (CSV til prentunar)…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (Samantekt stiga…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO, stig og margfaldarar eftir tíðnisviðum, tvítekningar, QTC, ODX, heildarstig |
 
 Sérkenni Cabrillo, samkvæmt reglunum:
 
@@ -1292,7 +1353,7 @@ Dagbókin er send skipuleggjandanum á vefsíðu hans eða með tölvupósti, me
 
 ### Undirbúa EDI-dagbækurnar til sendingar
 
-**File › Prepara i log EDI per l'invio…** (Skrá › Undirbúa EDI-dagbækur til sendingar…) skrifar strax eina EDI-skrá fyrir hvert unnið tíðnisvið í `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (með **Cambia cartella…** (Skipta um möppu…) velur þú aðra), auk skýrslunnar `NOMINATIVO_CONTEST_controllo.txt`, og athugar þær eins og yfirferðarróbótarnir gera (IARU/ARI-róbót, VHFcc, UBN-skýrslur). Efst samantekt eftir tíðnisviðum: QSO, tvítekningar, stig, heildarstig, ODX, deild og flokkur. Fyrir neðan athugasemdirnar, tíðnisvið fyrir tíðnisvið og villurnar fyrst: lokatorar sem vantar, eru ógildir eða 4 stafir; lokator sem er annar en sá í gagnagrunnunum (call history, MasterVHF, CALL3, vhf.csv: báðir sjást) eða sá sem sama stöð gaf á öðru tíðnisviði; lokator eins og þinn; tíðni utan tíðnisviðs skrárinnar; ómerktar tvítekningar; QSO utan dagsetninganna eða lengri en keppnistíminn; RST og raðnúmer sem vantar, eru ekki tölur, endurtekin eða með götum; kóði sendingarháttar sem passar ekki við RST; ógild kallmerki; ófullkominn haus (PCall, PWWLo, PSect, PBand, RName, netfang í RHBBS, stjórnendur í fjölstjórnendaflokki, TName); stig, samtölur og ODX endurreiknuð; óvenjulegar fjarlægðir á örbylgjum. Í Evrópu er lokatornum ekki breytt meðan á keppni stendur: QSO sent með öðrum lokator, eða skrár ólíkra tíðnisviða með ólíkum PWWLo, eru villur. Smellur á athugasemd velur QSO-ið í dagbókinni (tvísmelltu á dagbókina til að leiðrétta það); síðan **Ricontrolla e riscrivi** (Athuga aftur og endurskrifa). Ef deild reglnanna hefur ekki verið valin segir glugginn það og **Dati e categoria…** (Gögn og flokkur…) lætur þig velja hana. **Apri cartella** (Opna möppu) sýnir skrárnar sem eru tilbúnar til að hlaða upp á vef keppninnar.
+**File › Prepara i log EDI per l'invio…** (Skrá › Undirbúa EDI-dagbækur til sendingar…) skrifar strax eina EDI-skrá fyrir hvert unnið tíðnisvið í `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (með **Cambia cartella…** (Skipta um möppu…) velur þú aðra), auk skýrslunnar `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, og athugar þær eins og yfirferðarróbótarnir gera (IARU/ARI-róbót, VHFcc, UBN-skýrslur). Efst samantekt eftir tíðnisviðum: QSO, tvítekningar, stig, heildarstig, ODX, deild og flokkur. Fyrir neðan athugasemdirnar, tíðnisvið fyrir tíðnisvið og villurnar fyrst: lokatorar sem vantar, eru ógildir eða 4 stafir; lokator sem er annar en sá í gagnagrunnunum (call history, MasterVHF, CALL3, vhf.csv: báðir sjást) eða sá sem sama stöð gaf á öðru tíðnisviði; lokator eins og þinn; tíðni utan tíðnisviðs skrárinnar; ómerktar tvítekningar; QSO utan dagsetninganna eða lengri en keppnistíminn; RST og raðnúmer sem vantar, eru ekki tölur, endurtekin eða með götum; kóði sendingarháttar sem passar ekki við RST; ógild kallmerki; ófullkominn haus (PCall, PWWLo, PSect, PBand, RName, netfang í RHBBS, stjórnendur í fjölstjórnendaflokki, TName); stig, samtölur og ODX endurreiknuð; óvenjulegar fjarlægðir á örbylgjum. Í Evrópu er lokatornum ekki breytt meðan á keppni stendur: QSO sent með öðrum lokator, eða skrár ólíkra tíðnisviða með ólíkum PWWLo, eru villur. Smellur á athugasemd velur QSO-ið í dagbókinni (tvísmelltu á dagbókina til að leiðrétta það); síðan **Ricontrolla e riscrivi** (Athuga aftur og endurskrifa). Ef deild reglnanna hefur ekki verið valin segir glugginn það og **Dati e categoria…** (Gögn og flokkur…) lætur þig velja hana. **Apri cartella** (Opna möppu) sýnir skrárnar sem eru tilbúnar til að hlaða upp á vef keppninnar.
 
 ## 15. Stillingar, einn gluggi í einu
 
@@ -1453,7 +1514,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Alt+W | hreinsar innsláttarlínuna |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | afturkallar síðustu breytingu á dagbókinni |
-| Ctrl+Z | QTC-hamur (aðeins í keppnum með QTC) |
+| Ctrl+Z | QTC-lota (WAE-keppnir): móttaka, síðan sending, síðan lokuð |
 | Alt+Q | QTC-gluggi WAE: móttaka, eða sending raðar utan Evrópu |
 | Shift+Alt+Q | biður um «QTC?» í CW eða RTTY |
 | Ctrl+K, Alt+K | í CW CW-lyklaborðið; í RTTY spjaldið fyrir frjálsan texta |
@@ -1674,8 +1735,8 @@ Neðst, við hliðina á flipanum **Aircraft scatter**, eru fjórir hjálparflip
 Flipinn **Panadapter** (neðst, við hliðina á **Aircraft scatter**) sýnir sama panadapter og YA-CONTEST — róf, foss, aðdrátt, fastan kvarða, liti, merki frá klasa, ON4KST-spjalli (í fjólubláu) og skimmer — en á öðrum skjánum, ásamt spjallinu. **Stacca in una finestra** (Losa í glugga) flytur hann í sérstakan glugga; þegar honum er lokað fer hann aftur í flipann.
 
 - **Aðeins eitt forrit í einu notar SDR-ið.** **Apri il panadapter** (Opna panadapter) biður YA-CONTEST um SDR-ið: þar lokast panadapterinn (og CW-móttakan frá SDR-inu) og SDR-ið opnast í einingunni. Ef þú opnar panadapterinn aftur í YA-CONTEST lokar einingin sínum og SDR-ið fer aftur til aðalforritsins; þegar einingunni er lokað losnar SDR-ið. Til að halda SDR-inu alltaf í aðalforritinu skaltu taka hakið af **Panadapter nel modulo VHF** (Panadapter í VHF-einingunni) í **Impostazioni › Radio, keyer e audio… › Panadapter** (Stillingar › Stöð, keyer og hljóð… › Panadapter): einingin fær nei með ástæðu.
-- **Uppspretta og stillingar** (SDRplay eða IC-7610, mögnun, transverter, hliðrun og umsnúningur IC-7610, rásir og þröskuldur skimmersins) haldast þær sem eru í YA-CONTEST: einingin fær þær með tengingunni. Í einingunni er aðeins valinn hraði fossins, meðaltalning, litir, kvarði, spot og skimmer.
+- **Uppspretta og stillingar** (SDRplay, IC-7610, TCI eða ExtIO, mögnun, transverter, hliðrun og umsnúningur IC-7610, rásir og þröskuldur skimmersins) haldast þær sem eru í YA-CONTEST: einingin fær þær með tengingunni. Í einingunni er aðeins valinn hraði fossins, meðaltalning, litir, kvarði, spot og skimmer.
 - **YA-CONTEST framkvæmir smellina**: smellur = QSY, hægri smellur = split (TX á smelltu tíðninni; hægri smellur á rauðu línuna = split af), smellur á merki = QSY og kallmerki í reitinn eins og í band map. Sömu reglur gilda og í aðalforritinu: engin sending í vitasviðunum, engar skipanir meðan sent er.
-- **CW-skimmer**: keyrir í einingunni á I/Q sem einingin tekur á móti; kallmerkin fara í band map YA-CONTEST (SKM, vitar í rafgulu) og koma aftur á panadapterinn sem merki.
+- **CW- og RTTY-skimmer**: keyra í einingunni á I/Q sem einingin tekur á móti, hvor með sinn reit; kallmerkin fara í band map YA-CONTEST (SKM, vitar í rafgulu) og koma aftur á panadapterinn sem merki.
 
 **IC-7610 yfir 50 MHz.** IC-7610 tekur á móti upp að 60 MHz (HF og 6 m). Frá 4 m og upp (70, 144, 432 MHz…) þarf transverter stöðvarinnar (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Stillingar › Stöð, keyer og hljóð… › Transverter › Á stöðinni)): kvarðinn sýnir þá raunverulegu tíðnina (millitíðni + sveifluvaki) og smellirnir fara aftur á millitíðnina. Ef transverterinn vantar, eða sveifluvaki hans færir tíðnisviðið ekki inn fyrir svið stöðvarinnar, birtist í stað kvarðans viðvörunin «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 yfir 50 MHz: transverter þarf fyrir tíðnisviðið …) með hnappnum **Apri le impostazioni…** (Opna stillingar…) (opnar flipann Transverter í YA-CONTEST); skimmerinn stöðvast meðan kvarðinn er ekki raunverulegur. Sama regla gildir í panadapter YA-CONTEST.

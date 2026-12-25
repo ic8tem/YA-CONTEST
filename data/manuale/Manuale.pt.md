@@ -24,7 +24,7 @@ O que faz, em resumo:
 
 **Créditos principais.** Motor RTTY: IonoTTY de OK2ZAW (GPL-3). Descodificador C: DeepRTTY de e04. Descodificador CW: CWKey de IZ0JNY (GPL-3), codesenvolvimento IC8TEM; DeepCW de e04 (MIT) com ONNX Runtime. CAT e rotores: Hamlib (LGPL). Protocolos dos rotores e CALL3 do YA-ROT de IC8TEM. Icom em rede: adaptação do wfview. Países: cty.dat de AD1C. Limites das zonas CQ e ITU: HB9HIL (MIT). Interface: Avalonia; tipos de letra Inter e Roboto Mono. Inspiração: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). A lista completa está no capítulo 19.
 
-> ⚠ Atenção: É uma versão de teste (0.1.x). As regras dos concursos marcadas «da verificare» (a verificar) na lista de concursos devem ser comparadas com o regulamento oficial antes da prova.
+> ⚠ Atenção: As regras dos concursos marcadas «da verificare» (a verificar) na lista de concursos devem ser comparadas com o regulamento oficial antes da prova.
 
 ## 2. Instalação e primeiro arranque
 
@@ -247,11 +247,13 @@ O tipo de letra da interface aplica-se por completo a partir do próximo arranqu
 
 ### Novo concurso
 
-**File › Nuovo contest…** (Ficheiro › Novo concurso…) abre a lista de concursos. Na caixa **Cerca** (Procurar) escreva parte do nome ou do código Cabrillo. Cada linha mostra nome, código Cabrillo, modos, período e versão do regulamento. À direita escolhe-se o âmbito (**Tutti** (Todos), **HF**, **VHF / UHF / SHF**) e a vista: **lista** (duas linhas por concurso, predefinida) ou **tabela** (uma linha por concurso com as colunas Concurso, Cabrillo, Modos, Bandas, Quando; um clique no título de uma coluna ordena, outro clique inverte; o texto completo aparece ao passar com o rato). A vista escolhida mantém-se. Os concursos reservados às estações de outro país, ou em que a partir do seu país não se fazem pontos, aparecem **a cinzento** com o motivo ao lado do nome (p. ex. «in classifica solo stazioni in Germania» (na classificação só estações na Alemanha), «da fuori W/VE non si fanno punti» (de fora de W/VE não se fazem pontos)); o país vem do indicativo em **Stazione** (Estação). Continuam selecionáveis. **Apri** (Abrir) ou duplo clique: abre-se o concurso com um log novo, `CODICE_AAAAMMGG_HHMM.yalog` na pasta dos logs.
+**File › Nuovo contest…** (Ficheiro › Novo concurso…) abre a lista de concursos. Na caixa **Cerca** (Procurar) escreva parte do nome ou do código Cabrillo. É uma tabela, uma linha por concurso: **Data** (a próxima vez que se realiza), **Contest** (Concurso), **Cabrillo / titolo EDI** (Cabrillo / título EDI: o nome escrito no ficheiro do log), **Modi** (Modos), **Bande** (Bandas), **Ore** (Horas). Um clique no título de uma coluna ordena, outro clique inverte; por predefinição a ordem é por data, de hoje em diante, e a escolha mantém-se. Uma data escrita normalmente é a publicada; **≈** quer dizer calculada a partir da regra do concurso (p. ex. «segundo fim de semana completo de março»), a confirmar; em itálico, os concursos de que só se sabe o mês («giorno da fissare» (dia a definir)) e, no fim, aqueles de que só se conhece uma edição já passada. Parando o rato sobre uma linha aparece o texto do regulamento. À direita escolhem-se o âmbito (**Tutti** (Todos), **HF**, **VHF / UHF / SHF**) e as datas (**Tutte le date** (Todas as datas), **Solo date accertate** (Só datas confirmadas), **Prossimi 30 giorni** (Próximos 30 dias)). Os concursos reservados às estações de outro país, ou em que a partir do seu país não se fazem pontos, aparecem **a cinzento** com o motivo ao lado do nome (p. ex. «in classifica solo stazioni in Germania» (na classificação só estações na Alemanha), «da fuori W/VE non si fanno punti» (de fora de W/VE não se fazem pontos)); o país vem do indicativo em **Stazione** (Estação). Continuam selecionáveis.
 
 No arranque o programa reabre o último concurso e o último log. Se se abrir um concurso sem indicar um log, o ficheiro é `CODICE_AAAA.yalog`.
 
-**File › Apri log…** (Ficheiro › Abrir log…) abre um log `.yalog` existente; o concurso deduz-se do nome do ficheiro (a parte antes do primeiro «_»).
+**Os dados de base antes de começar.** Escolhido o concurso com **Avanti** (Seguinte) (ou duplo clique), abre-se a ficha com os dados que irão para o Cabrillo ou para o EDI: indicativo, locator, zonas, potência, antena, morada, os que este concurso põe na troca (província, secção, IOTA, número de sócio), bandas e modos, nome, e-mail, clube, operadores, categoria ou secção EDI. Já lá encontra os valores usados da última vez nesse concurso, ou então os gerais; **Rimetti i dati di Impostazioni › Stazione** (Repor os dados de Definições › Estação) volta a estes últimos. Ao mudar o indicativo (p. ex. EA8/IC8XYZ) as zonas são recalculadas. O nome do ficheiro que será criado lê-se por baixo do locator. **Apri il contest** (Abrir o concurso) cria o log; com **Annulla** (Cancelar) continua aberto o anterior.
+
+**File › Apri log…** (Ficheiro › Abrir log…) abre um log `.yalog` existente: concurso, indicativo, locator e categoria voltam a ser aqueles com que foi feito, porque estão escritos no log.
 
 Quando abre um concurso:
 
@@ -262,11 +264,11 @@ Quando abre um concurso:
 
 ### O ficheiro do log
 
-O log `.yalog` é um ficheiro de texto só de acrescento: cada introdução, alteração, eliminação e QTC é uma linha escrita de imediato no disco. Se o PC se desligar, perde-se no máximo o QSO em curso; uma linha que tenha ficado a meio depois de uma falha é ignorada na releitura. **File › Apri cartella dei log** (Ficheiro › Abrir pasta dos logs) abre a pasta.
+O log `.yalog` é um ficheiro de texto só de acrescento: cada introdução, alteração, eliminação e QTC é uma linha escrita de imediato no disco. Chama-se `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, por exemplo `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` (a «/» passa a «-»): dois logs do mesmo concurso, um de casa e outro em portátil, distinguem-se pelo nome. Se corrigir o indicativo ou o locator com o log aberto, muda também o nome do ficheiro (não em multioperador). Na primeira linha estão os dados de base do log. Os logs feitos com as versões anteriores mantêm o seu nome e recebem os dados na primeira vez que os abrir. Se o PC se desligar, perde-se no máximo o QSO em curso; uma linha que tenha ficado a meio depois de uma falha é ignorada na releitura. **File › Apri cartella dei log** (Ficheiro › Abrir pasta dos logs) abre a pasta.
 
 ### Dados e categoria deste concurso
 
-**Impostazioni › Dati e categoria di questo contest…** (Definições › Dados e categoria deste concurso…) contém o cabeçalho do Cabrillo, do EDI e da pontuação online. Em cima, **Stazione in questo contest** (Estação neste concurso): indicativo e locator usados só neste concurso (por predefinição os gerais de **Impostazioni › Stazione** (Definições › Estação); por exemplo um indicativo especial ou um locator em portátil). Na faixa do rádio, antes da frequência, aparecem o indicativo e o locator do concurso aberto. Cada concurso tem os seus valores; na primeira vez parte dos que estão em uso.
+**Impostazioni › Dati e categoria di questo contest…** (Definições › Dados e categoria deste concurso…) contém o cabeçalho do Cabrillo, do EDI e da pontuação online. Em cima, **Stazione in questo contest** (Estação neste concurso): indicativo e locator usados só neste concurso (por predefinição os gerais de **Impostazioni › Stazione** (Definições › Estação); por exemplo um indicativo especial ou um locator em portátil). Na faixa do rádio, antes da frequência, aparecem o indicativo e o locator do concurso aberto. São os mesmos dados da ficha que se abre antes de um concurso novo, e **pertencem ao log aberto**: mudá-los não afeta os outros logs. Os que são iguais aos gerais acompanham **Impostazioni › Stazione** se a mudar.
 
 | Caixa | O que faz |
 |---|---|
@@ -283,6 +285,10 @@ O log `.yalog` é um ficheiro de texto só de acrescento: cada introdução, alt
 | Tempo | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (só se o regulamento as previr) |
 
 A categoria serve também ao multioperador para escolher as regras de transmissão (capítulo 12). Com o overlay **CLASSIC** (CQ WW e CQ WPX) o programa calcula sozinho também a pontuação Classic, ao lado da normal (capítulo 5, *Horas de atividade e pausas*); sem a palavra CLASSIC na categoria não a calcula. O Cabrillo leva a categoria que escolheu. No IOTA a palavra DXPEDITION já guardada mantém-se.
+
+**Log de estação.** **File › Log di stazione** (Ficheiro › Log de estação) abre o log de todos os dias, fora dos concursos: um só ficheiro, `STATION_log.yalog`, que nunca acaba. Não tem pontuação, multiplicadores nem duplicados. Introduzem-se indicativo, relatórios, nome, QTH e notas; por baixo dos campos lê-se «Mai collegato» (Nunca contactado), ou quantas vezes e quando já trabalhou essa estação.
+
+**File › Copia questo contest nel log di stazione** (Ficheiro › Copiar este concurso para o log de estação) acrescenta os QSO do concurso aberto, saltando os que já lá estão.
 
 ## 5. Introduzir os QSO
 
@@ -582,7 +588,7 @@ Por baixo do texto recebido, só em RTTY, existe uma caixa de 2–3 linhas para 
 
 | Tecla | O que faz |
 |---|---|
-| Enter | transmite o texto escrito (com a mudança de linha antes e depois, se a caixa das macros RTTY estiver ligada) e esvazia a caixa |
+| Enter, ou o botão vermelho **TX** na caixa | transmite o texto escrito (com a mudança de linha antes e depois, se a caixa das macros RTTY estiver ligada) e esvazia a caixa |
 | Shift+Enter | muda de linha dentro da caixa, sem transmitir |
 | Esc | esvazia a caixa |
 | Ctrl+K, Alt+K | em RTTY levam o cursor para a caixa |
@@ -663,7 +669,11 @@ As palavras convertidas com o botão direito aparecem a cor de laranja.
 
 ### QTC no WAE em RTTY
 
-Com o modo QTC ativo (Ctrl+Z) e o painel em «Ricezione» (Receção), as linhas `hhmm NOMINATIVO numero` do texto recebido preenchem sozinhas a tabela dos QTC (capítulo 9). Com a **janela QTC** aberta (Alt+Q) em receção, pelo contrário, um clique numa linha do texto recebido copia-a inteira para a primeira linha livre da janela: servem `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (hora 3–4 algarismos, número 1–4 algarismos); um clique em `QTC 3/10` preenche a série. O formato das linhas poderá ser adaptado ao dos outros programas.
+Com a sessão QTC aberta (Ctrl+Z) em receção, as linhas do texto recebido preenchem sozinhas a tabela, tanto com espaços (`0000 IC8TEM 999`) como com hífenes (`0000-IC8TEM-999`) ou com barras; o cabeçalho `QTC 43/8` preenche a série.
+
+Quem procura as linhas é uma pequena **rede neuronal** que corre no PC, sem Internet: reconhece hora, indicativo e número mesmo quando um carácter está estragado ou há outro texto à volta. As linhas de que tem a certeza ficam verdes, as outras **amarelas**: olhe para o texto e depois confirme com **OK** ou peça **AGN**. Se a mesma linha chegar duas vezes diferente, fica amarela enquanto as duas cópias não coincidirem.
+
+> ⚠ Atenção: Com muitos erros de receção, até uma linha verde pode estar errada: um carácter trocado por outro possível (DL5JS → DL6JS) não se nota no texto. Na dúvida, peça AGN. A rede foi treinada com texto RTTY construído no computador, não com gravações do ar.
 
 ## 9. SSB, mensagens de voz e QTC
 
@@ -737,28 +747,63 @@ Na prática: com sinais **fortes e médios** a escuta é muito mais repousante (
 
 ### QTC (WAE)
 
-Nos concursos WAE o painel **QTC (WAE)** serve para enviar e receber os QTC. **Ctrl+Z** ativa e desativa o modo QTC, também a partir do próprio painel; se o painel estiver num separador, o separador passa para primeiro plano.
+Nos concursos WAE a **sessão QTC** abre-se com **Ctrl+Z**; enquanto está fechada, o seu painel não se vê. Cada Ctrl+Z passa ao estado seguinte: **receção**, **transmissão**, fechada. As direções que o regulamento não permite são saltadas: em CW e SSB um europeu só tem a receção, quem está fora da Europa só a transmissão. Com o rato há os dois botões **Ricevi QTC** (Receber QTC) e **Trasmetti QTC** (Transmitir QTC) ao lado dos campos, só nos concursos WAE; o que está ligado fica verde, outro clique fecha a sessão.
 
-| Elemento | O que faz |
+A estação de que recebe, ou para a qual envia, é a do campo **Nominativo** (Indicativo), em baixo à esquerda.
+
+**A série.** `QTC 43/8` quer dizer: série número 43, com 8 QTC. O primeiro número conta as séries a partir de 1 e é dado por quem envia; não tem nada a ver com os números sequenciais dos QSO. Em transmissão é o programa que o põe, em receção escreve-o você (ou é lido do texto RTTY).
+
+**As cores.** Cada casa fica vermelha se faltar, amarela se não bater certo ou for para verificar, **verde quando o dado é coerente**: hora entre 0000 e 2359, indicativo plausível, número de 1 a 4 algarismos. Verde quer dizer «escrito de forma possível», não «bem copiado»: um 5 tomado por um 6 continua verde. Em receção, um indicativo que não está nem no MASTER.SCP nem no log fica amarelo; se estiver certo, a linha guarda-se na mesma.
+
+**Receber**
+
+| Botão | O que faz |
 |---|---|
-| Stazione (Estação) | com quem troca os QTC; ao ativar, preenche-se com o indicativo do campo |
-| Serie/n (Série/n) | número da série e número de linhas (p. ex. 12/7) |
-| Invio / Ricezione (Envio / Receção) | se os QTC são enviados ou recebidos por si |
-| linha de informação | QTC trocados com essa estação e quantos faltam (máximo do regulamento, 10 no WAE) |
-| 10 linhas | hhmm, indicativo, número |
-| Prepara dal log (Preparar a partir do log) | preenche as linhas com os QSO ainda não enviados como QTC (não com a própria estação), até ao máximo que falta; preenche a série e passa para Invio. Se «Stazione» estiver vazia, escolhe a última estação do log à qual o regulamento permite enviar QTC; se não for possível, diz porquê. O mesmo acontece ao passar para Invio com as linhas vazias |
-| Trasmetti righe (Transmitir linhas) | transmite `QTC serie serie` e as linhas; se as linhas estiverem vazias, primeiro prepara-as e transmite no clique seguinte |
-| Registra serie (Registar série) | regista os QTC e esvazia as linhas |
+| Pronto | diz que está pronto para receber (`QRV`) |
+| Intest. AGN (Cabeçalho AGN) | pede de novo o cabeçalho, ou seja, a série e o número de QTC |
+| AGN 1 … AGN 10 | pede de novo essa linha; quando voltar, ocupa o lugar da anterior |
+| AGN mancanti (AGN em falta) | pede em conjunto todas as linhas em falta ou amarelas; com os números à esquerda escolhe quais |
+| Tutto AGN (Tudo AGN) | pede de novo a série toda |
+| Roger | confirma a linha; em CW e SSB sai sozinho com Enter no número |
+| OK | em RTTY: a linha amarela está bem assim |
+| Salva (Guardar) | põe os QTC no log |
 
-Antes de registar verifica-se: indicativo da estação, série «número/linhas» com as linhas realmente preenchidas, horas hhmm válidas (3 algarismos passam a 4 com o zero à frente), número presente, limite por estação. Os QTC entram na pontuação e no Cabrillo.
+Em **CW** e **SSB** escreva a linha ditada e carregue em **Enter** no número: sai o roger (em CW só o `R`) e o cursor passa à linha seguinte. Em SSB o roger diz-se de viva voz, ou di-lo um ficheiro WAV escolhido com o botão direito sobre o botão. Em **RTTY** as linhas preenchem-se sozinhas a partir do texto recebido (ver o capítulo RTTY).
 
-**QTC no log.** Cada QTC tem a sua própria linha no log, por ordem cronológica e de outra cor: na coluna Modo aparece «QTC», em Nominativo (Indicativo) a estação com quem o trocou, nas colunas da troca a série, a hora, o indicativo e o número, e no fim «QTC ricevuto» (QTC recebido) ou «QTC mandato» (QTC enviado). Duplo clique ou botão direito para o corrigir, Delete para o apagar; Ctrl+Shift+Z anula.
+**Transmitir.** Ao abrir, as linhas já estão prontas, com os QSO mais antigos ainda não passados: no máximo 10 por estação, nunca os QSO da própria estação.
+
+| Botão | O que faz |
+|---|---|
+| Pronto? | pergunta se o outro está pronto (`QRV QTC?`, em RTTY `R U QRV BK`) |
+| Manda intest. (Enviar cabeçalho) | envia, ou repete, o cabeçalho |
+| Manda 1 … Manda 10 (Enviar 1 … 10) | envia, ou repete, essa linha; ✓ = já enviada |
+| Manda tutto (Enviar tudo) | só RTTY: cabeçalho, todas as linhas e o pedido de confirmação |
+| Manda scelte (Enviar escolhidas) | repete as linhas escolhidas com os números à esquerda |
+| Prepara dal log (Preparar a partir do log) | recompõe a série |
+| Salva (Guardar) | põe os QTC no log |
+
+Em CW e SSB vai-se uma linha de cada vez: Enter envia a linha e passa à seguinte, e você espera pelo roger. Em SSB lê de viva voz; se tiver os ficheiros WAV das letras e dos algarismos, é o programa que o faz.
+
+Em RTTY cada QTC sai **na sua própria linha**:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Guardar.** Só com «Salva» é que os QTC entram no log e a pontuação sobe: 1 ponto por QTC, para ambos. Antes verificam-se indicativo, série, horas, números, duplicados e limite de 10 por estação. Se as linhas forem menos do que as anunciadas, o programa avisa; carregue em «Salva» outra vez para ficar com as copiadas. No Cabrillo saem como linhas `QTC:`.
+
+Os textos de roger, AGN, pronto e fecho mudam-se com o botão direito sobre o respetivo botão.
+
+**QTC no log.** Cada QTC tem a sua própria linha no log, por ordem cronológica e de outra cor: na coluna Modo aparece «RQTC» (recebido) ou «SQTC» (enviado), como no N1MM, em Nominativo (Indicativo) a estação com quem o trocou, nas colunas da troca a série, a hora, o indicativo e o número, e no fim «QTC ricevuto» (QTC recebido) ou «QTC mandato» (QTC enviado). Duplo clique ou botão direito para o corrigir, Delete para o apagar; Ctrl+Shift+Z anula.
 
 **Janela QTC (Alt+Q).** Abre uma janela à parte para o indicativo no campo ou, se estiver vazio, para o último QSO. Como europeu abre em **Ricezione** (Receção): a série já tem o número de linhas possíveis (p. ex. «/10», ou «/3» se já recebeu 7) e o cursor no número da série, que é dado por quem a envia; as linhas além do limite de 10 QTC por estação estão desativadas. Em CW e SSB escreva as linhas ditadas (Enter no número = linha seguinte); em RTTY clique nas linhas do texto recebido ou cole-as no campo «Riga» (Linha). **Ctrl+Enter** regista a série. De fora da Europa (ou quando escolhe «Invio» (Envio)) a janela prepara a próxima série a partir da **fila** dos QSO ainda não passados: no máximo 10, nunca os QSO da própria estação, dentro dos QTC que restam com ela, com o número de série a seguir ao último enviado; **Trasmetti serie** (Transmitir série) envia-a (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Marcar como passados) regista-a e prepara a seguinte.
 
 **Lembrete.** Depois de um QSO com uma estação que ainda lhe pode dar QTC aparece «QTC? 3 ancora possibili con W1AW» (ainda 3 possíveis com W1AW); **Shift+Alt+Q** envia «QTC?» em CW ou RTTY (em fonia pede-se de viva voz). Ao escrever um indicativo, a linha por baixo dos campos diz «QTC: 7 ricevuti, 3 ancora possibili» (7 recebidos, ainda 3 possíveis).
 
-**Direção dos QTC.** CW e SSB: só dos extraeuropeus para os europeus. RTTY: o regulamento DARC (§12) diz «Only QTC traffic must be performed between different continents», ou seja entre estações de continentes diferentes; para um europeu é o mesmo que «só com o resto do mundo». Um QTC na direção errada é assinalado, não bloqueado.
+**Direção dos QTC.** CW e SSB: só dos extraeuropeus para os europeus. RTTY: o regulamento DARC (§12) diz «Only QTC traffic must be performed between different continents», ou seja entre estações de continentes diferentes; para um europeu é o mesmo que «só com o resto do mundo». Um europeu pode, portanto, trocá-los em RTTY com todo o mundo fora da Europa, mas o regulamento também permite, por exemplo, Japão–Estados Unidos: o programa segue o regulamento.
 
 **Peso dos multiplicadores.** No WAE um país novo vale ×4 nos 80 m, ×3 nos 40 m e ×2 em 20, 15 e 10 m: a linha por baixo dos campos e a band map mostram-no («+4 molt.»). Para os europeus W, VE, VK, ZL, ZS, JA, BY, PY e a Rússia asiática contam por área de chamada: um portátil K1ABC/6 vale a área depois da barra (W6).
 
@@ -796,7 +841,7 @@ Para Icom e Kenwood em rede escreva o endereço IP, a porta (0 = padrão: Icom 5
 **Como no IP-TRX-CTRL.** A ligação direta aos rádios em rede usa algumas soluções do IP-TRX-CTRL (de IC8TEM):
 - Icom: no pedido dos fluxos vai sempre o identificador completo do rádio (16 bytes), como no IP-TRX-CTRL e no MSHV-IC8TEM: é necessário para o IC-7300MK2;
 - Icom: o áudio nunca é pedido a 24 kHz (os rádios aceitam essa combinação mas depois não enviam áudio): usa-se 16 ou 48 kHz;
-- Icom: o **espetro do rádio** (comando CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) chega pelo fluxo CI-V de rede e torna-se o panadapter: em **Impostazioni › Radio › Panadapter › Sorgente** (Definições › Rádio › Panadapter › Fonte) escolhe «Spettro della radio» (Espetro do rádio). As linhas do espetro não chegam ao Hamlib. Se o rádio deixar de as enviar (alterações nas definições do espetro) o programa volta a ligá-las ao fim de 5 segundos. O IC-905 por agora não tem espetro em rede;
+- Icom: o **espetro do rádio** (comando CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) chega pelo fluxo CI-V de rede e torna-se o panadapter: em **Impostazioni › Radio › Panadapter › Sorgente** (Definições › Rádio › Panadapter › Fonte) escolhe «Spettro della radio» (Espetro do rádio). As linhas do espetro não chegam ao Hamlib. Se o rádio deixar de as enviar (alterações nas definições do espetro) o programa volta a ligá-las ao fim de 5 segundos;
 - Kenwood TS-890S: o áudio para o rádio sai atenuado (0,09, medida do open890rc retomada pelo IP-TRX-CTRL), porque o rádio chega ao fim de escala muito antes do PCM pleno. Verifica o ALC da primeira vez.
 
 ### Estação remota com IP-TRX-CTRL
@@ -857,6 +902,11 @@ Como no NBMODES-IC8TEM, um recetor SDRplay (RSP1A, RSPdx, RSPduo…) pode acompa
 
 > ℹ Nota: A diversity trabalha com o áudio do rádio a partir da placa de som. Com os rádios em rede (áudio LAN) pode-se usar o SDR sozinho.
 
+**TCI e ExtIO.** As fontes I/Q do panadapter e dos skimmers são quatro: SDRplay, IC-7610 (mais abaixo), TCI e ExtIO. Escolhem-se em **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Definições › Rádio, manipulador e áudio… › Panadapter › Fonte I/Q).
+
+- **TCI (SunSDR e compatíveis)**: o I/Q chega do ExpertSDR pela rede, sem outros programas. Ative o TCI no ExpertSDR, verifique **Indirizzo TCI** (Endereço TCI) e depois escolha **TCI: ricevitore** (TCI: recetor; 0 = o primeiro) e **TCI: larghezza dell'I/Q** (TCI: largura do I/Q; 48, 96, 192 ou 384 kHz). O centro do espetro é o do ExpertSDR; o YA-CONTEST só o desloca se a frequência do rádio sair da banda recebida. Se a ligação cair, volta a tentar sozinho.
+- **ExtIO (DLL do Winrad/HDSDR, só Windows)**: escreva em **ExtIO: DLL del ricevitore** (ExtIO: DLL do recetor) o caminho da DLL fornecida pelo fabricante, de 32 ou de 64 bits. A DLL não está incluída no YA-CONTEST e corre num programa separado: se bloquear, o log continua. **ExtIO: finestra della DLL** (ExtIO: janela da DLL) mostra os seus comandos (ganho, antena, taxa de amostragem); as suas definições ficam guardadas para a vez seguinte.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Ver › Panadapter (SDRplay / IC-7610)…) abre uma janela à parte (pode ser movida para outro ecrã) com o espectro (em cima) e a cascata (em baixo) de toda a banda recebida pelo SDR (192 kHz por predefinição), também fora do CW: se o SDR ainda não estiver ligado, liga-se para o panadapter.
 
 - a escala em cima está na frequência real, também com os transverters (do rádio ou do SDR);
@@ -881,13 +931,17 @@ Como no NBMODES-IC8TEM, um recetor SDRplay (RSP1A, RSPdx, RSPduo…) pode acompa
 
 Ao abrir, a cascata enche-se de cima: por baixo fica a cor mais baixa da paleta até o histórico chegar ao fundo.
 
-**Skimmer CW (concursos VHF; com o IC-7610 também em HF).** Nos concursos VHF, enquanto o SDR recebe (panadapter aberto ou receção CW a partir do SDR), o YA-CONTEST descodifica sozinho o CW de toda a banda recebida: encontra as portadoras estreitas acima do ruído (as mais fortes primeiro, até 12 ao mesmo tempo por predefinição), descodifica cada uma com o descodificador clássico e tira delas os indicativos. Um indicativo entra na band map só se foi recebido duas vezes, ou uma vez depois de CQ, TEST ou DE se o MASTER.SCP o conhecer; o locator transmitido logo a seguir vai ao lado (SKM JN45). Os spots do skimmer têm um **losango azul-claro** antes do indicativo e «SKM» com a velocidade à direita; no panadapter a etiqueta tem um quadro tracejado e na coluna lateral a sigla SKM. A frequência é a verdadeira da portadora (com os transverters). Os indicativos que terminam em **/B** são **beacons**, e também o são todas as descodificações nos segmentos dos beacons (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): em **âmbar**, em itálico, com a palavra «beacon»; não são nem novos nem multiplicadores, Ctrl+Cima/Baixo salta-os e o clique só leva o rádio a ouvi-los, sem indicativo no campo. A caixa **Skimmer** na barra do panadapter liga-o ou desliga-o (ao lado: canais abertos e indicativos encontrados); em **Impostazioni › Radio, keyer e audio… › Panadapter** (Definições › Rádio, manipulador e áudio… › Panadapter) há também o número de **canais** e o **SNR mínimo** (10 dB por predefinição, medido no canal de cerca de 100 Hz). A descodificação aguenta bem os sinais a partir de cerca de 6 dB acima do ruído em 500 Hz; abaixo disso, ou com QSB forte e manipulação manual irregular, pode perder caracteres ou errá-los: um indicativo com «?» na band map talvez esteja errado (não está no MASTER.SCP mas um parecido está).
+**Skimmer CW.** Em HF e em VHF, nos concursos que têm CW e com qualquer das quatro fontes I/Q, enquanto o SDR recebe (panadapter aberto ou receção CW a partir do SDR), o YA-CONTEST descodifica sozinho o CW de toda a banda recebida: encontra as portadoras estreitas acima do ruído (as mais fortes primeiro, até 24 ao mesmo tempo por predefinição), descodifica cada uma com o descodificador clássico e tira delas os indicativos. **Não é preciso que chame CQ:** também são assinalados os indicativos lidos dentro de um contacto, mesmo que, com a antena virada para outro lado, só ouça um dos dois. Assim pode rodar a antena e tentar trabalhar um deles. Quem chama tem o losango **cheio** e a palavra «CQ»; quem está em contacto tem o losango **vazio** e «in QSO» (em QSO) (nem sempre se sabe qual dos dois está a transmitir: «IK1ABC 599012» é dito pelo correspondente de IK1ABC). Um indicativo lido duas vezes entra sempre; lido uma só vez, entra se for conhecido: MASTER.SCP, arquivos de locators, log, band map, chat ON4KST; o locator transmitido logo a seguir vai ao lado (SKM JN45). Os spots do skimmer têm um **losango azul-claro** (cheio ou vazio) antes do indicativo e «SKM» com a velocidade à direita; no panadapter a etiqueta tem um quadro tracejado e na coluna lateral a sigla SKM. A frequência é a verdadeira da portadora (com os transverters). Os indicativos que terminam em **/B** são **beacons**, e também o são todas as descodificações nos segmentos dos beacons (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): em **âmbar**, em itálico, com a palavra «beacon»; não são nem novos nem multiplicadores, Ctrl+Cima/Baixo salta-os e o clique só leva o rádio a ouvi-los, sem indicativo no campo. A caixa **Skimmer CW** na barra do panadapter liga-o ou desliga-o (ao lado: canais abertos e indicativos encontrados); em **Impostazioni › Radio, keyer e audio… › Panadapter** (Definições › Rádio, manipulador e áudio… › Panadapter) há também o número de **canais** e o **SNR mínimo** (10 dB por predefinição, medido no canal de cerca de 100 Hz). A descodificação aguenta bem os sinais a partir de cerca de 6 dB acima do ruído em 500 Hz; abaixo disso, ou com QSB forte e manipulação manual irregular, pode perder caracteres ou errá-los: um indicativo com «?» na band map talvez esteja errado (não está no MASTER.SCP mas um parecido está).
+
+**Skimmer RTTY.** Com as mesmas quatro fontes, nos concursos que têm RTTY, encontra os pares de tons separados por 170 Hz e descodifica até 8 estações ao mesmo tempo a 45,45 Bd. Os indicativos vão para a band map com as mesmas regras do skimmer CW e o comentário «RTTY». A frequência do spot é a do **mark**: com um clique o rádio vai para o sítio certo tanto em FSK como em AFSK em LSB. Liga-se e desliga-se em separado com a caixa **Skimmer RTTY**, na barra do panadapter ou nas definições.
+
+**Skimmer CW dallo scopio (beta)** (Skimmer CW a partir do espetro do rádio, beta). Experimental e **desligado** por predefinição. Sem SDR, tenta ler o CW a partir das linhas do espetro do rádio: Icom com o espetro por USB (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), Icom em rede ou IP-TRX-CTRL. Escolha a fonte «Spettro della radio» (Espetro do rádio) e assinale **Skimmer CW dallo scopio (beta)**. Por USB são precisos a porta partilhada (ponte interna), 115200 baud e, no rádio, **CI-V USB Port** em «Unlink from [REMOTE]». O espetro do rádio não é I/Q: envia poucas linhas por segundo e são precisas cerca de duas linhas por ponto, por isso com 20 linhas por segundo só se lê o CW até 12 palavras por minuto. Ao lado da caixa estão as linhas por segundo que chegam e a velocidade máxima legível. Se não funcionar bem, desligue-o: os outros skimmers e o log não são afetados. Por agora não lê o espetro dos rádios Kenwood e Yaesu.
 
 Ao fechar a janela o SDR desliga-se, se não for necessário para o CW.
 
 ### IC-7610: I/Q pela porta USB 3 para panadapter e skimmer
 
-O IC-7610 tem na traseira uma tomada **USB 3** que envia o I/Q do recetor: 1,92 milhões de amostras por segundo, ou seja cerca de **±960 kHz** à volta da frequência do rádio. O YA-CONTEST pode usá-la em vez de um SDRplay como fonte do **panadapter** e do **skimmer CW**: mesmo espectro, cascata, etiquetas dos spots, clique = QSY, botão direito = split, zoom. Em HF vê-se quase uma banda inteira; em VHF, com o rádio na FI de um transverter, a escala mostra as frequências verdadeiras (144 MHz, não 28 MHz) graças ao transverter do rádio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Definições › Rádio, manipulador e áudio… › Transverter › No rádio). O skimmer CW com o IC-7610 funciona também em HF, se a caixa **Skimmer** estiver ligada, em cerca de ±200 kHz à volta da frequência do rádio (o I/Q para o skimmer é reduzido a 480 kS/s para não pesar no PC); nos concursos VHF faz como com o SDRplay. O canal CW em diversity continua a ser só do SDRplay.
+O IC-7610 tem na traseira uma tomada **USB 3** que envia o I/Q do recetor: 1,92 milhões de amostras por segundo, ou seja cerca de **±960 kHz** à volta da frequência do rádio. O YA-CONTEST pode usá-la em vez de um SDRplay como fonte do **panadapter** e dos **skimmers CW e RTTY**: mesmo espectro, cascata, etiquetas dos spots, clique = QSY, botão direito = split, zoom. Em HF vê-se quase uma banda inteira; em VHF, com o rádio na FI de um transverter, a escala mostra as frequências verdadeiras (144 MHz, não 28 MHz) graças ao transverter do rádio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Definições › Rádio, manipulador e áudio… › Transverter › No rádio). Os skimmers com o IC-7610 funcionam em cerca de ±200 kHz à volta da frequência do rádio (o I/Q deles é reduzido a 480 kS/s para não pesar no PC). O canal CW em diversity continua a ser só do SDRplay.
 
 **O que é preciso.**
 
@@ -898,7 +952,7 @@ O IC-7610 tem na traseira uma tomada **USB 3** que envia o I/Q do recetor: 1,92 
 
 **Definições** (**Impostazioni › Radio, keyer e audio… › Panadapter**):
 
-- **Sorgente I/Q** (Fonte I/Q): SDRplay ou **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (Fonte I/Q): escolha **IC-7610 (USB 3 I/Q)**;
 - **IC-7610: libreria D3XX** (IC-7610: biblioteca D3XX): vazio = procura a biblioteca nos caminhos padrão; caso contrário o ficheiro (p. ex. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) ou a pasta que a contém. Ao lado está escrito se a biblioteca foi encontrada;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: desvio do centro) e **IC-7610: spettro invertito** (IC-7610: espectro invertido): ver abaixo.
 
@@ -1253,6 +1307,13 @@ Com **Invia i QSO a Club Log** (Enviar os QSO para o Club Log) cada QSO acabado 
 
 > ℹ Nota: Nos concursos que proíbem as bases de dados de indicativos (WRTC) o check partial usa só os indicativos já contactados; o N+1 e o QRZ estão desligados.
 
+**LoTW e QRZ no fim do concurso.** **File › Invia i QSO a LoTW e QRZ…** (Ficheiro › Enviar os QSO para LoTW e QRZ…) envia para as duas plataformas os QSO do log aberto que ainda não enviou. Vale para qualquer concurso e para o log de estação. Marque para onde enviar e carregue em **Invia** (Enviar); por baixo de cada opção aparece o resultado, e no log fica marcado o que já seguiu.
+
+- **LoTW** passa pelo **TQSL** da ARRL, que tem de estar instalado com o seu certificado. Escolha a **Station Location** (tem de ser do indicativo usado no log). A palavra-passe do certificado, se existir, é pedida pelo TQSL.
+- **QRZ.com** precisa da **Chiave API del logbook** (Chave API do logbook), que está nas definições do logbook em qrz.com. Os QSO seguem um de cada vez, cerca de dois por segundo: 1000 QSO demoram uma dezena de minutos. **Ferma** (Parar) interrompe; da próxima vez recomeça-se de onde estava.
+
+Os duplicados e os QSO «Non contare» (Não contar) não são enviados. Um QSO corrigido depois do envio volta a estar entre os que faltam enviar. **Invia di nuovo anche i QSO già inviati** (Enviar de novo também os QSO já enviados) recomeça do princípio: o QRZ e o LoTW reconhecem os duplicados.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) é o logbook de estação de OK1MLG. Com **Invia i QSO a QLog** (Enviar os QSO para o QLog) (Impostazioni › Rete › QLog — Definições › Rede › QLog) cada QSO registado vai também para o log do QLog, em todos os concursos (os duplicados não). **File › Invia tutto il log a QLog** (Ficheiro › Enviar todo o log para o QLog) envia o log inteiro e salta os QSO que o QLog já tem (mesmo indicativo, banda, modo e minuto): pode repetir-se sem criar duplicados. Há dois **Métodos**:
@@ -1270,12 +1331,12 @@ Menu **File › Esporta** (Ficheiro › Exportar):
 
 | Opção | Ficheiro |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 com o cabeçalho e a categoria do concurso, a pontuação declarada e os QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | um ficheiro por banda (REG1TEST), nunca bandas diferentes no mesmo ficheiro: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, na pasta que escolher; o modo de cada QSO em SSB/CW deduz-se dos dois relatórios (2 algarismos = fonia, 3 algarismos = CW): 1 SSB, 2 CW, 3 transmitido SSB e recebido CW, 4 transmitido CW e recebido SSB. Para um QSO misto basta corrigir o relatório recebido |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (Etiquetas QSL (CSV para impressão)…) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (Resumo da pontuação…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO, pontos e multiplicadores por banda, duplicados, QTC, ODX, pontuação |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = dia do primeiro QSO), Cabrillo 3 com o cabeçalho e a categoria do concurso, a pontuação declarada e os QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | um ficheiro por banda (REG1TEST), nunca bandas diferentes no mesmo ficheiro: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, na pasta que escolher; o modo de cada QSO em SSB/CW deduz-se dos dois relatórios (2 algarismos = fonia, 3 algarismos = CW): 1 SSB, 2 CW, 3 transmitido SSB e recebido CW, 4 transmitido CW e recebido SSB. Para um QSO misto basta corrigir o relatório recebido |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (Etiquetas QSL (CSV para impressão)…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (Resumo da pontuação…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO, pontos e multiplicadores por banda, duplicados, QTC, ODX, pontuação |
 
 Particularidades do Cabrillo, segundo os regulamentos:
 
@@ -1292,7 +1353,7 @@ O envio do log ao organizador faz-se a partir do seu site ou por e-mail, com o f
 
 ### Preparar os logs EDI para envio
 
-**File › Prepara i log EDI per l'invio…** (Ficheiro › Preparar os logs EDI para envio…) escreve logo um ficheiro EDI para cada banda trabalhada em `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (com **Cambia cartella…** (Mudar de pasta…) escolhe outra), mais o relatório `NOMINATIVO_CONTEST_controllo.txt`, e verifica-os como fazem os robots de correção (robot IARU/ARI, VHFcc, relatórios UBN). Em cima o resumo por banda: QSO, duplicados, pontos, pontuação, ODX, secção e categoria. Por baixo os avisos, banda a banda e primeiro os erros: locators em falta, inválidos ou de 4 caracteres; locator diferente do das bases de dados (call history, MasterVHF, CALL3, vhf.csv: veem-se os dois) ou do dado pela mesma estação noutra banda; locator igual ao seu; frequência fora da banda do ficheiro; duplicados não marcados; QSO fora das datas ou mais longos do que a duração do concurso; RST e números de série em falta, não numéricos, repetidos ou com falhas; código de modo que não bate com os RST; indicativos inválidos; cabeçalho incompleto (PCall, PWWLo, PSect, PBand, RName, e-mail em RHBBS, operadores para o multioperador, TName); pontos, totais e ODX recalculados; distâncias invulgares nas micro-ondas. Na Europa o locator não muda durante o concurso: um QSO enviado com outro locator, ou ficheiros de bandas diferentes com PWWLo diferentes, são erros. Um clique num aviso seleciona o QSO no log (duplo clique no log para o corrigir); depois **Ricontrolla e riscrivi** (Verificar de novo e reescrever). Se a secção do regulamento não foi escolhida, a janela di-lo e **Dati e categoria…** (Dados e categoria…) permite escolhê-la. **Apri cartella** (Abrir pasta) mostra os ficheiros prontos para carregar no site do concurso.
+**File › Prepara i log EDI per l'invio…** (Ficheiro › Preparar os logs EDI para envio…) escreve logo um ficheiro EDI para cada banda trabalhada em `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (com **Cambia cartella…** (Mudar de pasta…) escolhe outra), mais o relatório `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, e verifica-os como fazem os robots de correção (robot IARU/ARI, VHFcc, relatórios UBN). Em cima o resumo por banda: QSO, duplicados, pontos, pontuação, ODX, secção e categoria. Por baixo os avisos, banda a banda e primeiro os erros: locators em falta, inválidos ou de 4 caracteres; locator diferente do das bases de dados (call history, MasterVHF, CALL3, vhf.csv: veem-se os dois) ou do dado pela mesma estação noutra banda; locator igual ao seu; frequência fora da banda do ficheiro; duplicados não marcados; QSO fora das datas ou mais longos do que a duração do concurso; RST e números de série em falta, não numéricos, repetidos ou com falhas; código de modo que não bate com os RST; indicativos inválidos; cabeçalho incompleto (PCall, PWWLo, PSect, PBand, RName, e-mail em RHBBS, operadores para o multioperador, TName); pontos, totais e ODX recalculados; distâncias invulgares nas micro-ondas. Na Europa o locator não muda durante o concurso: um QSO enviado com outro locator, ou ficheiros de bandas diferentes com PWWLo diferentes, são erros. Um clique num aviso seleciona o QSO no log (duplo clique no log para o corrigir); depois **Ricontrolla e riscrivi** (Verificar de novo e reescrever). Se a secção do regulamento não foi escolhida, a janela di-lo e **Dati e categoria…** (Dados e categoria…) permite escolhê-la. **Apri cartella** (Abrir pasta) mostra os ficheiros prontos para carregar no site do concurso.
 
 ## 15. Definições, uma janela de cada vez
 
@@ -1453,7 +1514,7 @@ Secções **Macro CW** (Macros CW) e **Macro RTTY** (Macros RTTY) (12 linhas cad
 | Alt+W | limpa a linha de introdução |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | anula a última alteração ao log |
-| Ctrl+Z | modo QTC (só nos concursos com QTC) |
+| Ctrl+Z | sessão QTC (concursos WAE): receção, depois transmissão, depois fechada |
 | Alt+Q | janela QTC do WAE: receção, ou envio da série de fora da Europa |
 | Shift+Alt+Q | pede «QTC?» em CW ou RTTY |
 | Ctrl+K, Alt+K | em CW o teclado CW; em RTTY a caixa de texto livre |
@@ -1674,8 +1735,8 @@ Em baixo, ao lado do separador **Aircraft scatter**, há quatro separadores de a
 O separador **Panadapter** (em baixo, ao lado de **Aircraft scatter**) mostra o mesmo panadapter do YA-CONTEST — espetro, cascata, zoom, escala fixa, cores, etiquetas de cluster, chat ON4KST (a violeta) e skimmer — mas no segundo ecrã, junto com o chat. **Stacca in una finestra** (Destacar numa janela) leva-o para uma janela à parte; fechando-a volta ao separador.
 
 - **Só um programa de cada vez usa o SDR.** **Apri il panadapter** (Abrir o panadapter) pede o SDR ao YA-CONTEST: lá o panadapter (e a receção CW a partir do SDR) fecha-se e o SDR abre-se no módulo. Se reabrir o panadapter no YA-CONTEST, o módulo fecha o seu e o SDR volta ao principal; fechando o módulo o SDR fica livre. Para manter sempre o SDR no principal desmarque **Panadapter nel modulo VHF** (Panadapter no módulo VHF) em **Impostazioni › Radio, keyer e audio… › Panadapter** (Definições › Rádio, manipulador e áudio… › Panadapter): o módulo recebe um não com o motivo.
-- **Fonte e definições** (SDRplay ou IC-7610, ganhos, transverter, desvio e inversão do IC-7610, canais e limiar do skimmer) continuam a ser as do YA-CONTEST: o módulo recebe-as com a ligação. No módulo escolhem-se só a velocidade da cascata, a média, as cores, a escala, os spots e o skimmer.
+- **Fonte e definições** (SDRplay, IC-7610, TCI ou ExtIO, ganhos, transverter, desvio e inversão do IC-7610, canais e limiar do skimmer) continuam a ser as do YA-CONTEST: o módulo recebe-as com a ligação. No módulo escolhem-se só a velocidade da cascata, a média, as cores, a escala, os spots e o skimmer.
 - **Os cliques são executados pelo YA-CONTEST**: clique = QSY, botão direito = split (TX na frequência clicada; botão direito na linha vermelha = split desligado), clique numa etiqueta = QSY e indicativo no campo como na band map. Valem as mesmas regras do principal: nenhuma transmissão nos segmentos dos faróis, nenhum comando durante a transmissão.
-- **Skimmer CW**: corre no módulo sobre o I/Q que o módulo recebe; os indicativos vão para a band map do YA-CONTEST (SKM, faróis em âmbar) e voltam ao panadapter como etiquetas.
+- **Skimmers CW e RTTY**: correm no módulo sobre o I/Q que o módulo recebe, com uma caixa para cada um; os indicativos vão para a band map do YA-CONTEST (SKM, faróis em âmbar) e voltam ao panadapter como etiquetas.
 
 **IC-7610 acima dos 50 MHz.** O IC-7610 recebe até 60 MHz (HF e 6 m). Dos 4 m para cima (70, 144, 432 MHz…) é preciso o transverter do rádio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Definições › Rádio, manipulador e áudio… › Transverter › No rádio)): a escala mostra então a frequência verdadeira (IF + oscilador) e os cliques voltam à IF. Se faltar o transverter, ou o seu oscilador não trouxer a banda para dentro da cobertura do rádio, no lugar da escala aparece o aviso «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 acima dos 50 MHz: é preciso o transverter… para a banda …) com o botão **Apri le impostazioni…** (Abrir as definições…) (abre o separador Transverter no YA-CONTEST); o skimmer para até a escala ser verdadeira. A mesma regra vale no panadapter do YA-CONTEST.

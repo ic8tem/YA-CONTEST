@@ -15,7 +15,12 @@ public interface IPanadapterSettings
     double PanFloorDb { get; set; }
     double PanRangeDb { get; set; }
     bool PanAutoFloor { get; set; }
+    /// <summary>Skimmer CW sull'I/Q.</summary>
     bool SkimmerOn { get; set; }
+    /// <summary>Skimmer RTTY sull'I/Q.</summary>
+    bool RttySkimmerOn { get; set; }
+    /// <summary>Skimmer CW sperimentale dallo scopio della radio (senza I/Q).</summary>
+    bool ScopeSkimmerOn { get; set; }
     void Save();
 }
 
@@ -41,6 +46,8 @@ public interface IPanadapterHost
     string? ScaleWarning { get; }
     /// <summary>Il centro dello spettro segue la radio a ogni QSY (IC-7610): la cascata scorre di lato.</summary>
     bool CenterFollowsRig { get; }
+    /// <summary>Lo spettro è quello dello scopio della radio, non I/Q: c'è solo lo skimmer CW sperimentale.</summary>
+    bool FromScope { get; }
     /// <summary>Frequenza vera della radio (kHz).</summary>
     double RigKHz { get; }
     /// <summary>Frequenza vera di trasmissione in split (kHz), null senza split.</summary>

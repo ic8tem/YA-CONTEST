@@ -120,6 +120,7 @@ sealed class MainPanadapterHost : IPanadapterHost
     public string WaitText => _svc.PanadapterWaitText;
     public string? ScaleWarning => _svc.PanScaleWarning;
     public bool CenterFollowsRig => _svc.PanCenterFollowsRig;
+    public bool FromScope => _svc.PanIsScope;
     public double RigKHz => _w.FreqKHz;
     public double? SplitTxKHz => _svc.SplitTxKHz;
     public double IfToRfKHz(double ifHz) => _svc.SdrIfToRfKHz(ifHz);

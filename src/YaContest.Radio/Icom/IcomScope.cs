@@ -19,9 +19,17 @@ public static class IcomRadioProfiles
     public static readonly IcomRadioProfile IC7760 = new("IC-7760", 0xB2, 3092, 200, 200, "HF+50 MHz");
     public static readonly IcomRadioProfile IC7300MK2 = new("IC-7300MK2", 0xB6, 3094, 160, 100, "HF+50/70 MHz");
     public static readonly IcomRadioProfile IC705 = new("IC-705", 0xA4, 3085, 160, 10, "HF/50/144/430 MHz");
-    // IC-905: scopio con frequenze a 6 byte sopra i 10 GHz, per ora niente panadapter (come in IP-TRX-CTRL)
-    public static readonly IcomRadioProfile IC905 = new("IC-905", 0xAC, 3090, 0, 10, "144 MHz - 10 GHz");
+    // IC-905: sopra i 10 GHz le frequenze dello scopio hanno 6 byte (vedi IcomScopeParser.Feed)
+    public static readonly IcomRadioProfile IC905 = new("IC-905", 0xAC, 3090, 160, 10, "144 MHz - 10 GHz");
     public static readonly IcomRadioProfile[] All = { IC9700, IC7610, IC7760, IC7300MK2, IC705, IC905 };
+    /// <summary>Solo USB: lo scopio arriva dalla porta seriale (dati da wfview, GPL-3).</summary>
+    public static readonly IcomRadioProfile IC7300 = new("IC-7300", 0x94, 3073, 160, 100, "HF+50/70 MHz");
+    public static readonly IcomRadioProfile IC785x = new("IC-7850/7851", 0x8E, 3075, 200, 200, "HF+50 MHz");
+    public static readonly IcomRadioProfile ICR8600 = new("IC-R8600", 0x96, 3079, 160, 0, "solo ricezione");
+    static readonly IcomRadioProfile[] UsbOnly = { IC7300, IC785x, ICR8600 };
+
+    /// <summary>Radio con lo scopio via USB, dal modello Hamlib scelto nelle impostazioni.</summary>
+    public static IcomRadioProfile? ByHamlib(int model) => All.Concat(UsbOnly).FirstOrDefault(p => p.HamlibModel == model && p.ScopeAmpMax > 0);
 
     static string Norm(string s) => new string(s.Where(char.IsLetterOrDigit).ToArray()).ToUpperInvariant();
 
@@ -89,10 +97,10 @@ public sealed class IcomScopeParser
     static int Bcd(byte b) => (b >> 4) * 10 + (b & 0x0F);
 
     /// <summary>Frequenza Icom: 5 byte BCD, cifre meno significative per prime.</summary>
-    static long BcdFreq(List<byte> f, int o)
+    static long BcdFreq(List<byte> f, int o, int len)
     {
         long v = 0, mul = 1;
-        for (int i = 0; i < 5; i++) { v += Bcd(f[o + i]) * mul; mul *= 100; }
+        for (int i = 0; i < len; i++) { v += Bcd(f[o + i]) * mul; mul *= 100; }
         return v;
     }
 
@@ -113,13 +121,14 @@ public sealed class IcomScopeParser
         int p = 9;
         if (seq == 1)
         {
-            if (f.Count < p + 12) return null;
+            int fl = f.Count - 7 is 16 or 491 ? 6 : 5;   // IC-905 oltre i 10 GHz
+            if (f.Count < p + 2 + 2 * fl) return null;
             bool fixedMode = f[p] == 0x01;
-            long a = BcdFreq(f, p + 1), b = BcdFreq(f, p + 6);
-            _out = f[p + 11] == 0x01;
+            long a = BcdFreq(f, p + 1, fl), b = BcdFreq(f, p + 1 + fl, fl);
+            _out = f[p + 1 + 2 * fl] == 0x01;
             if (fixedMode) { _lo = a; _hi = b; }
             else { _lo = a - b; _hi = a + b; }   // centro e metà dell'ampiezza
-            p += 12;
+            p += 2 + 2 * fl;
             _wave.Clear();
         }
         else if (seq != _lastSeq + 1) { _wave.Clear(); _lastSeq = 0; return null; }

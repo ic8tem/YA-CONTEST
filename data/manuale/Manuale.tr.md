@@ -24,7 +24,7 @@ Kısaca ne yapar:
 
 **Başlıca katkılar.** RTTY motoru: OK2ZAW'ın IonoTTY'si (GPL-3). C çözücüsü: e04'ün DeepRTTY'si. CW çözücü: IZ0JNY'nin CWKey'i (GPL-3), IC8TEM ile ortak geliştirme; e04'ün DeepCW'si (MIT), ONNX Runtime ile. CAT ve rotorlar: Hamlib (LGPL). Rotor protokolleri ve CALL3, IC8TEM'in YA-ROT'undan. Ağ üzerinden Icom: wfview'den aktarım. Ülkeler: AD1C'nin cty.dat'ı. CQ ve ITU zon sınırları: HB9HIL (MIT). Arayüz: Avalonia; Inter ve Roboto Mono yazı tipleri. İlham: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Tam liste 19. bölümdedir.
 
-> ⚠ Dikkat: Bu bir deneme sürümüdür (0.1.x). Yarışma listesinde «da verificare» (doğrulanacak) olarak işaretlenen yarışma kuralları, yarışmadan önce resmi kurallarla karşılaştırılmalıdır.
+> ⚠ Dikkat: Yarışma listesinde «da verificare» (doğrulanacak) olarak işaretlenen yarışma kuralları, yarışmadan önce resmi kurallarla karşılaştırılmalıdır.
 
 ## 2. Kurulum ve ilk çalıştırma
 
@@ -247,11 +247,13 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 ### Yeni yarışma
 
-**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Her satır ad, Cabrillo kodu, modlar, dönem ve kural sürümünü gösterir. Sağda kapsam (**Tutti** (Tümü), **HF**, **VHF / UHF / SHF**) ve görünüm seçilir: **liste** (yarışma başına iki satır, varsayılan) veya **tablo** (yarışma başına bir satır; Yarışma, Cabrillo, Modlar, Bantlar, Ne zaman sütunlarıyla; bir sütun başlığına tıklamak sıralar, bir tıklama daha ters çevirir; tam metin fareyle üzerine gelince görünür). Seçilen görünüm korunur. Başka bir ülkenin istasyonlarına ayrılmış ya da sizin ülkenizden puan alınamayan yarışmalar, adlarının yanında nedeniyle birlikte **gri** görünür (örn. «in classifica solo stazioni in Germania» – sıralamada yalnızca Almanya'daki istasyonlar, «da fuori W/VE non si fanno punti» – W/VE dışından puan alınmaz); ülke, **Stazione** (İstasyon) içindeki çağrı işaretinden belirlenir. Yine de seçilebilirler. **Apri** (Aç) veya çift tıklama: yarışma, log klasöründe yeni bir log ile, `CODICE_AAAAMMGG_HHMM.yalog`, açılır.
+**File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Bu, yarışma başına bir satırlık bir tablodur: **Data** (Tarih: bir sonraki yapılışı), **Contest** (Yarışma), **Cabrillo / titolo EDI** (Cabrillo / EDI başlığı: log dosyasına yazılan ad), **Modi** (Modlar), **Bande** (Bantlar), **Ore** (Saat). Bir sütun başlığına tıklamak sıralar, bir tıklama daha ters çevirir; varsayılan sıralama tarihe göredir, bugünden ileriye doğru, ve seçim korunur. Normal yazılmış tarih, yayımlanmış tarihtir; **≈** yarışmanın kuralından hesaplandığını (örn. «Mart ayının ikinci tam hafta sonu») ve doğrulanması gerektiğini belirtir; yalnızca ayı bilinen yarışmalar («giorno da fissare» (günü belirlenecek)) ve en altta yalnızca geçmiş bir yapılışı bilinenler italik yazılır. Fareyi bir satırın üzerinde durdurunca kuralların metni görünür. Sağda kapsam (**Tutti** (Tümü), **HF**, **VHF / UHF / SHF**) ve tarihler (**Tutte le date** (Tüm tarihler), **Solo date accertate** (Yalnızca kesinleşmiş tarihler), **Prossimi 30 giorni** (Önümüzdeki 30 gün)) seçilir. Başka bir ülkenin istasyonlarına ayrılmış ya da sizin ülkenizden puan alınamayan yarışmalar, adlarının yanında nedeniyle birlikte **gri** görünür (örn. «in classifica solo stazioni in Germania» – sıralamada yalnızca Almanya'daki istasyonlar, «da fuori W/VE non si fanno punti» – W/VE dışından puan alınmaz); ülke, **Stazione** (İstasyon) içindeki çağrı işaretinden belirlenir. Yine de seçilebilirler.
 
 Açılışta program son yarışmayı ve son logu yeniden açar. Belirtilmiş bir log olmadan bir yarışma açılırsa dosya `CODICE_AAAA.yalog` olur.
 
-**File › Apri log…** (Dosya › Log aç…) mevcut bir `.yalog` logunu açar; yarışma dosya adından çıkarılır (ilk «_» işaretinden önceki kısım).
+**Başlamadan önce temel bilgiler.** Yarışma **Avanti** (İleri) ile veya çift tıklamayla seçilince Cabrillo'ya ya da EDI'ye girecek bilgilerin formu açılır: çağrı işareti, lokatör, bölgeler (zone), güç, anten, adres, bu yarışmanın değişimde kullandığı bilgiler (il, bölüm, IOTA, üye numarası), bantlar ve modlar, ad, e-posta, kulüp, operatörler, kategori veya EDI bölümü. O yarışmada en son kullanılan değerler, yoksa genel değerler hazır gelir; **Rimetti i dati di Impostazioni › Stazione** (Ayarlar › İstasyon bilgilerini geri getir) genel değerlere döner. Çağrı işareti değiştirilince (örn. EA8/IC8XYZ) bölgeler yeniden hesaplanır. Oluşturulacak dosyanın adı lokatörün altında yazar. **Apri il contest** (Yarışmayı aç) logu oluşturur; **Annulla** (İptal) ile önceki log açık kalır.
+
+**File › Apri log…** (Dosya › Log aç…) var olan bir `.yalog` logunu açar: yarışma, çağrı işareti, lokatör ve kategori, logun yapıldığı zamanki değerlerine döner, çünkü bunlar logun içinde yazılıdır.
 
 Bir yarışma açtığınızda:
 
@@ -262,11 +264,11 @@ Bir yarışma açtığınızda:
 
 ### Log dosyası
 
-`.yalog` logu yalnızca ekleme yapılan bir metin dosyasıdır: her giriş, değişiklik, silme ve QTC anında diske yazılan bir satırdır. PC kapanırsa en fazla devam eden QSO kaybolur; çökme sonrası yarım kalan bir satır yeniden okunurken atlanır. **File › Apri cartella dei log** (Dosya › Log klasörünü aç) klasörü açar.
+`.yalog` logu yalnızca ekleme yapılan bir metin dosyasıdır: her giriş, değişiklik, silme ve QTC anında diske yazılan bir satırdır. Adı `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` biçimindedir, örneğin `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» yerine «-» konur): aynı yarışmanın biri evden, diğeri portatif yapılmış iki logu adlarından ayırt edilir. Log açıkken çağrı işaretini veya lokatörü düzeltirseniz dosyanın adı da değişir (çoklu operatörde değişmez). İlk satırda logun temel bilgileri bulunur. Önceki sürümlerle yapılmış loglar adlarını korur ve bilgileri ilk açtığınızda alır. PC kapanırsa en fazla devam eden QSO kaybolur; çökme sonrası yarım kalan bir satır yeniden okunurken atlanır. **File › Apri cartella dei log** (Dosya › Log klasörünü aç) klasörü açar.
 
 ### Bu yarışmanın bilgileri ve kategorisi
 
-**Impostazioni › Dati e categoria di questo contest…** (Ayarlar › Bu yarışmanın bilgileri ve kategorisi…) Cabrillo, EDI ve çevrimiçi skor başlığını içerir. En üstte **Stazione in questo contest** (Bu yarışmadaki istasyon): yalnızca bu yarışmada kullanılan çağrı işareti ve lokatör (varsayılan olarak **Impostazioni › Stazione** (Ayarlar › İstasyon) içindeki genel olanlar; örneğin özel bir çağrı işareti veya portatif bir lokatör). Telsiz şeridinde, frekanstan önce açık yarışmanın çağrı işareti ve lokatörü görünür. Her yarışmanın kendi değerleri vardır; ilk seferde kullanımdaki değerlerden başlar.
+**Impostazioni › Dati e categoria di questo contest…** (Ayarlar › Bu yarışmanın bilgileri ve kategorisi…) Cabrillo, EDI ve çevrimiçi skor başlığını içerir. En üstte **Stazione in questo contest** (Bu yarışmadaki istasyon): yalnızca bu yarışmada kullanılan çağrı işareti ve lokatör (varsayılan olarak **Impostazioni › Stazione** (Ayarlar › İstasyon) içindeki genel olanlar; örneğin özel bir çağrı işareti veya portatif bir lokatör). Telsiz şeridinde, frekanstan önce açık yarışmanın çağrı işareti ve lokatörü görünür. Bunlar yeni bir yarışmadan önce açılan formdaki bilgilerin aynısıdır ve **açık loga aittir**: değiştirmek diğer logları etkilemez. Genel değerlerle aynı olanlar, **Impostazioni › Stazione** değiştirilirse ona uyar.
 
 | Kutu | Ne yapar |
 |---|---|
@@ -283,6 +285,10 @@ Bir yarışma açtığınızda:
 | Tempo (Süre) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (yalnızca kurallar öngörüyorsa) |
 
 Kategori, çoklu operatörde gönderim kurallarını seçmek için de kullanılır (bölüm 12). **CLASSIC** overlay'i ile (CQ WW ve CQ WPX) program Classic skorunu da normal skorun yanında kendisi hesaplar (bölüm 5, *Etkinlik saatleri ve molalar*); kategoride CLASSIC sözcüğü yoksa hesaplamaz. Cabrillo seçtiğiniz kategoriyi içerir. IOTA'da önceden kaydedilmiş DXPEDITION sözcüğü korunur.
+
+**İstasyon logu.** **File › Log di stazione** (Dosya › İstasyon logu) yarışmalar dışındaki günlük logu açar: hiç bitmeyen tek bir dosya, `STATION_log.yalog`. Skoru, çarpanları ve tekrarları yoktur. Çağrı işareti, raporlar, ad, QTH ve notlar girilir; alanların altında «Mai collegato» (Hiç çalışılmadı) ya da o istasyonla kaç kez ve ne zaman çalıştığınız yazar.
+
+**File › Copia questo contest nel log di stazione** (Dosya › Bu yarışmayı istasyon loguna kopyala) açık yarışmanın QSO'larını ekler, zaten orada olanları atlar.
 
 ## 5. QSO girme
 
@@ -582,7 +588,7 @@ Alınan metnin altında, yalnızca RTTY'de, MMTTY'nin gönderim penceresi gibi s
 
 | Tuş | Ne yapar |
 |---|---|
-| Enter | yazılan metni gönderir (RTTY makrolarındaki kutu açıksa önce ve sonra satır başıyla) ve paneli boşaltır |
+| Enter veya paneldeki kırmızı **TX** düğmesi | yazılan metni gönderir (RTTY makrolarındaki kutu açıksa önce ve sonra satır başıyla) ve paneli boşaltır |
 | Shift+Enter | gönderim yapmadan panel içinde satır başı yapar |
 | Esc | paneli boşaltır |
 | Ctrl+K, Alt+K | RTTY'de imleci panele götürür |
@@ -663,7 +669,11 @@ Sağ tıklamayla dönüştürülen sözcükler turuncu görünür.
 
 ### RTTY'de WAE QTC'leri
 
-QTC modu etkinken (Ctrl+Z) ve panel «Ricezione» (Alım) konumundayken, alınan metindeki `hhmm NOMINATIVO numero` (hhmm ÇAĞRI İŞARETİ numara) satırları QTC tablosunu kendiliğinden doldurur (bölüm 9). Buna karşılık **QTC penceresi** (Alt+Q) alım konumunda açıksa, alınan metnin bir satırına tıklamak onu bütünüyle pencerenin ilk boş satırına kopyalar: `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` uygundur (saat 3–4 rakam, numara 1–4 rakam); `QTC 3/10` üzerine tıklamak seriyi doldurur. Satırların biçimi ileride diğer programlarınkine uyarlanabilecektir.
+QTC oturumu alım konumunda açıkken (Ctrl+Z), alınan metnin satırları tabloyu kendiliğinden doldurur; boşluklu (`0000 IC8TEM 999`), tireli (`0000-IC8TEM-999`) veya eğik çizgili olabilirler; `QTC 43/8` başlığı seriyi doldurur.
+
+Satırları, PC'de internetsiz çalışan küçük bir **sinir ağı** arar: bir karakter bozulmuş ya da çevrede başka metin olsa bile saati, çağrı işaretini ve numarayı tanır. Emin olduğu satırlar yeşil, diğerleri **sarı** olur: metne bakın, sonra **OK** ile onaylayın veya **AGN** isteyin. Aynı satır iki kez farklı gelirse, iki kopya uyuşana kadar sarı kalır.
+
+> ⚠ Dikkat: Çok sayıda alım hatası varsa yeşil bir satır bile yanlış olabilir: bir karakterin olası başka bir karaktere dönüşmesi (DL5JS → DL6JS) metinden anlaşılmaz. Şüphedeyseniz AGN isteyin. Ağ, havadan alınan kayıtlarla değil, bilgisayarda oluşturulmuş RTTY metniyle eğitilmiştir.
 
 ## 9. SSB, sesli mesajlar ve QTC
 
@@ -737,28 +747,63 @@ Uygulamada: **güçlü ve orta** sinyallerle dinlemek çok daha dinlendiricidir 
 
 ### QTC (WAE)
 
-WAE yarışmalarında **QTC (WAE)** paneli QTC göndermek ve almak için kullanılır. **Ctrl+Z**, panelin kendisinden de, QTC modunu açar ve kapatır; panel bir sekmedeyse sekme öne gelir.
+WAE yarışmalarında **QTC oturumu** **Ctrl+Z** ile açılır; kapalıyken paneli görünmez. Her Ctrl+Z bir sonraki duruma geçer: **alım**, **gönderim**, kapalı. Kuralların izin vermediği yönler atlanır: CW ve SSB'de bir Avrupalının yalnızca alımı, Avrupa dışındakinin yalnızca gönderimi vardır. Fareyle, yalnızca WAE yarışmalarında, alanların yanındaki iki düğme kullanılır: **Ricevi QTC** (QTC al) ve **Trasmetti QTC** (QTC gönder); açık olan yeşildir, bir tıklama daha oturumu kapatır.
 
-| Öğe | Ne yapar |
+QTC aldığınız ya da gönderdiğiniz istasyon, sol alttaki **Nominativo** (Çağrı işareti) alanında yazan istasyondur.
+
+**Seri.** `QTC 43/8` şu demektir: 43 numaralı seri, içinde 8 QTC var. İlk sayı serileri 1'den başlayarak sayar ve onu gönderen verir; QSO'ların sıra numaralarıyla hiçbir ilgisi yoktur. Gönderimde onu program koyar, alımda siz yazarsınız (ya da program RTTY metninden okur).
+
+**Renkler.** Her kutu, veri eksikse kırmızı, uyuşmuyorsa veya kontrol edilmesi gerekiyorsa sarı, **veri tutarlıysa yeşildir**: 0000 ile 2359 arasında saat, makul bir çağrı işareti, 1 ile 4 haneli numara. Yeşil «olası bir biçimde yazılmış» demektir, «doğru alınmış» demek değildir: 6 olarak duyulan bir 5 yeşil kalır. Alımda ne MASTER.SCP'de ne de logda bulunan bir çağrı işareti sarı kalır; doğruysa satır yine de kaydedilir.
+
+**Alım**
+
+| Düğme | Ne yapar |
 |---|---|
-| Stazione (İstasyon) | QTC alışverişi yaptığınız istasyon; etkinleştirildiğinde alandaki çağrı işaretiyle doldurulur |
-| Serie/n | seri numarası ve satır sayısı (örn. 12/7) |
-| Invio / Ricezione (Gönderim / Alım) | QTC'leri gönderiyor musunuz yoksa alıyor musunuz |
-| bilgi satırı | o istasyonla alışverişi yapılan QTC'ler ve kaç tane kaldığı (kuralların maksimumu, WAE'de 10) |
-| 10 satır | hhmm, çağrı işareti, numara |
-| Prepara dal log (Logdan hazırla) | satırları henüz QTC olarak gönderilmemiş QSO'larla doldurur (istasyonun kendisiyle olanlar hariç), kalan maksimuma kadar; seriyi doldurur ve Invio'ya geçer. «Stazione» (İstasyon) boşsa logda kuralların QTC göndermeye izin verdiği son istasyonu seçer; bu mümkün değilse nedenini söyler. Satırlar boşken Invio'ya geçildiğinde de aynısı olur |
-| Trasmetti righe (Satırları gönder) | `QTC serie serie` ve satırları gönderir; satırlar boşsa önce onları hazırlar, bir sonraki tıklamada gönderir |
-| Registra serie (Seriyi kaydet) | QTC'leri kaydeder ve satırları boşaltır |
+| Pronto (Hazır) | alıma hazır olduğunuzu bildirir (`QRV`) |
+| Intest. AGN (Başlık AGN) | başlığı, yani seri numarasını ve QTC sayısını yeniden ister |
+| AGN 1 … AGN 10 | o satırı yeniden ister; yeniden gelince öncekinin yerini alır |
+| AGN mancanti (Eksikler AGN) | eksik veya sarı satırların hepsini birlikte ister; soldaki numaralarla hangileri olacağını siz seçersiniz |
+| Tutto AGN (Tümü AGN) | bütün seriyi yeniden ister |
+| Roger | satırın alındığını onaylar; CW ve SSB'de numarada Enter'a basınca kendiliğinden gider |
+| OK | RTTY'de: sarı satır bu hâliyle doğrudur |
+| Salva (Kaydet) | QTC'leri loga koyar |
 
-Kaydetmeden önce şunlar kontrol edilir: istasyonun çağrı işareti, gerçekten doldurulmuş satırlarla «numara/satır» serisi, geçerli hhmm saatleri (3 rakam önüne sıfır eklenerek 4 olur), numaranın varlığı, istasyon başına sınır. QTC'ler skora ve Cabrillo'ya girer.
+**CW** ve **SSB**'de dikte edilen satırı yazın ve numarada **Enter**'a basın: roger gider (CW'de yalnızca `R`) ve imleç sonraki satıra geçer. SSB'de roger sesle söylenir ya da düğmeye sağ tıklayarak seçilen bir WAV dosyası söyler. **RTTY**'de satırlar alınan metinden kendiliğinden dolar (RTTY bölümüne bakın).
 
-**Logda QTC'ler.** Her QTC'nin logda zaman sırasına göre ve farklı renkte kendi satırı vardır: Modo (Mod) sütununda «QTC», Nominativo (Çağrı işareti) sütununda QTC alışverişini yaptığınız istasyon, değişim sütunlarında seri, saat, çağrı işareti ve numara, en sonda «QTC ricevuto» (QTC alındı) veya «QTC mandato» (QTC gönderildi) yer alır. Düzeltmek için çift tıklama veya sağ tıklama, silmek için Del; Ctrl+Shift+Z geri alır.
+**Gönderim.** Açılışta satırlar, henüz aktarılmamış en eski QSO'larla hazırdır: istasyon başına en çok 10, asla o istasyonun kendi QSO'ları değil.
+
+| Düğme | Ne yapar |
+|---|---|
+| Pronto? (Hazır mı?) | karşı tarafın hazır olup olmadığını sorar (`QRV QTC?`, RTTY'de `R U QRV BK`) |
+| Manda intest. (Başlığı gönder) | başlığı gönderir veya tekrarlar |
+| Manda 1 … Manda 10 (Gönder 1 … Gönder 10) | o satırı gönderir veya tekrarlar; ✓ = zaten gönderildi |
+| Manda tutto (Tümünü gönder) | yalnızca RTTY: başlık, tüm satırlar ve onay isteği |
+| Manda scelte (Seçilenleri gönder) | soldaki numaralarla seçilen satırları tekrarlar |
+| Prepara dal log (Logdan hazırla) | seriyi yeniden oluşturur |
+| Salva (Kaydet) | QTC'leri loga koyar |
+
+CW ve SSB'de satır satır ilerlenir: Enter satırı gönderir ve sonrakine geçer, siz roger'ı beklersiniz. SSB'de sesle okursunuz; harflerin ve rakamların WAV dosyaları varsa bunu program yapar.
+
+RTTY'de her QTC **kendi satırında** gönderilir:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Salva (Kaydet).** QTC'ler ancak «Salva» ile loga girer ve skor artar: her QTC için iki tarafa da 1 puan. Önce çağrı işareti, seri, saatler, numaralar, yinelenenler ve istasyon başına 10 sınırı kontrol edilir. Satırlar bildirilenden azsa program uyarır; aldıklarınızı tutmak için «Salva» düğmesine bir kez daha basın. Cabrillo'da `QTC:` satırları olarak yer alırlar.
+
+Roger, AGN, hazır ve kapanış metinleri ilgili düğmeye sağ tıklanarak değiştirilir.
+
+**Logda QTC'ler.** Her QTC'nin logda zaman sırasına göre ve farklı renkte kendi satırı vardır: Modo (Mod) sütununda, N1MM'deki gibi «RQTC» (alındı) veya «SQTC» (gönderildi), Nominativo (Çağrı işareti) sütununda QTC alışverişini yaptığınız istasyon, değişim sütunlarında seri, saat, çağrı işareti ve numara, en sonda «QTC ricevuto» (QTC alındı) veya «QTC mandato» (QTC gönderildi) yer alır. Düzeltmek için çift tıklama veya sağ tıklama, silmek için Del; Ctrl+Shift+Z geri alır.
 
 **QTC penceresi (Alt+Q).** Alandaki çağrı işareti için ya da alan boşsa son QSO için ayrı bir pencere açar. Avrupalıysanız **Ricezione** (Alım) konumunda açılır: seride olası satır sayısı zaten vardır (örn. «/10», ya da zaten 7 aldıysanız «/3») ve imleç, gönderenin bildirdiği seri numarasındadır; istasyon başına 10 QTC sınırını aşan satırlar kapalıdır. CW ve SSB'de dikte edilen satırları yazın (numarada Enter = sonraki satır); RTTY'de alınan metnin satırlarına tıklayın ya da onları «Riga» (Satır) alanına yapıştırın. **Ctrl+Enter** seriyi kaydeder. Avrupa dışından (ya da «Invio» (Gönderim) seçildiğinde) pencere bir sonraki seriyi henüz aktarılmamış QSO'ların **kuyruğundan** hazırlar: en çok 10, asla istasyonun kendisiyle yapılan QSO'lar değil, onunla kalan QTC'ler içinde, seri numarası en son gönderileni izler; **Trasmetti serie** (Seriyi gönder) onu gönderir (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Aktarıldı olarak işaretle) kaydeder ve bir sonrakini hazırlar.
 
 **Hatırlatma.** Size hâlâ QTC verebilecek bir istasyonla QSO'dan sonra «QTC? 3 ancora possibili con W1AW» (W1AW ile 3 tane daha mümkün) görünür; **Shift+Alt+Q** CW veya RTTY'de «QTC?» gönderir (fonide sesle sorulur). Bir çağrı işareti yazarken alanların altındaki satır «QTC: 7 ricevuti, 3 ancora possibili» (7 alındı, 3 tane daha mümkün) der.
 
-**QTC'lerin yönü.** CW ve SSB: yalnızca Avrupa dışındakilerden Avrupalılara. RTTY: DARC kuralları (§12) «Only QTC traffic must be performed between different continents» der, yani farklı kıtalardaki istasyonlar arasında; bir Avrupalı için bu «yalnızca dünyanın geri kalanıyla» ile aynıdır. Yanlış yöndeki bir QTC bildirilir, engellenmez.
+**QTC'lerin yönü.** CW ve SSB: yalnızca Avrupa dışındakilerden Avrupalılara. RTTY: DARC kuralları (§12) «Only QTC traffic must be performed between different continents» der, yani farklı kıtalardaki istasyonlar arasında; bir Avrupalı için bu «yalnızca dünyanın geri kalanıyla» ile aynıdır. Dolayısıyla bir Avrupalı RTTY'de Avrupa dışındaki tüm dünyayla QTC alışverişi yapabilir, ama kurallar örneğin Japonya–Amerika Birleşik Devletleri arasında da buna izin verir: program kurallara uyar.
 
 **Çarpanların ağırlığı.** WAE'de yeni bir ülke 80 m'de ×4, 40 m'de ×3, 20, 15 ve 10 m'de ×2 değerindedir: alanların altındaki satır ve band map bunu gösterir («+4 molt.»). Avrupalılar için W, VE, VK, ZL, ZS, JA, BY, PY ve Asya Rusyası çağrı bölgesine göre sayılır: taşınabilir K1ABC/6, eğik çizgiden sonraki bölge (W6) sayılır.
 
@@ -796,7 +841,7 @@ Ağdaki Icom ve Kenwood için telsizin IP adresini, portunu (0 = standart: Icom 
 **IP-TRX-CTRL'deki gibi.** Ağ telsizlerine doğrudan bağlantı, IP-TRX-CTRL'den (IC8TEM'in) birkaç çözüm kullanır:
 - Icom: akış isteğinde her zaman telsizin tam kimliği (16 bayt) gider, IP-TRX-CTRL ve MSHV-IC8TEM'deki gibi: IC-7300MK2 için gereklidir;
 - Icom: ses hiçbir zaman 24 kHz'de istenmez (telsizler bu birleşimi kabul eder ama sonra ses göndermez): 16 veya 48 kHz kullanılır;
-- Icom: **telsizin spektrum skopu** (CI-V komutu 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ağ CI-V akışıyla gelir ve panadapter olur: **Impostazioni › Radio › Panadapter › Sorgente** (Ayarlar › Telsiz › Panadapter › Kaynak) içinde «Spettro della radio» (Telsizin spektrumu) seçin. Skop satırları Hamlib'e ulaşmaz. Telsiz bunları göndermeyi bırakırsa (skop ayarlarında değişiklik) program 5 saniye sonra yeniden açar. IC-905'in şimdilik ağ üzerinden skopu yoktur;
+- Icom: **telsizin spektrum skopu** (CI-V komutu 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) ağ CI-V akışıyla gelir ve panadapter olur: **Impostazioni › Radio › Panadapter › Sorgente** (Ayarlar › Telsiz › Panadapter › Kaynak) içinde «Spettro della radio» (Telsizin spektrumu) seçin. Skop satırları Hamlib'e ulaşmaz. Telsiz bunları göndermeyi bırakırsa (skop ayarlarında değişiklik) program 5 saniye sonra yeniden açar;
 - Kenwood TS-890S: telsize giden ses zayıflatılmış başlar (0,09, IP-TRX-CTRL'nin open890rc'den aldığı ölçüm), çünkü telsiz tam PCM'den çok önce tam skalaya ulaşır. İlk seferde ALC'yi kontrol edin.
 
 ### IP-TRX-CTRL ile uzak istasyon
@@ -857,6 +902,11 @@ NBMODES-IC8TEM'de olduğu gibi, bir SDRplay alıcısı (RSP1A, RSPdx, RSPduo…)
 
 > ℹ Not: Diversity, telsizin ses kartından gelen sesiyle çalışır. Ağ üzerindeki telsizlerle (LAN ses) SDR tek başına kullanılabilir.
 
+**TCI ve ExtIO.** Panadapter ve skimmer'lar için dört I/Q kaynağı vardır: SDRplay, IC-7610 (aşağıda), TCI ve ExtIO. Kaynak şuradan seçilir: **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Ayarlar › Telsiz, keyer ve ses… › Panadapter › I/Q kaynağı).
+
+- **TCI (SunSDR ve uyumlular)**: I/Q, başka program gerekmeden ağ üzerinden ExpertSDR'den gelir. ExpertSDR'de TCI'yi etkinleştirin, **Indirizzo TCI** (TCI adresi) alanını kontrol edin, sonra **TCI: ricevitore** (TCI: alıcı; 0 = birincisi) ve **TCI: larghezza dell'I/Q** (TCI: I/Q genişliği; 48, 96, 192 veya 384 kHz) seçin. Spektrumun merkezi ExpertSDR'ninkidir; YA-CONTEST onu yalnızca telsizin frekansı alınan bandın dışına çıkarsa kaydırır. Bağlantı koparsa program kendiliğinden yeniden dener.
+- **ExtIO (Winrad/HDSDR DLL'i, yalnızca Windows)**: **ExtIO: DLL del ricevitore** (ExtIO: alıcının DLL'i) alanına üreticinin verdiği 32 veya 64 bit DLL'in yolunu yazın. DLL, YA-CONTEST'e dahil değildir ve ayrı bir programda çalışır: takılırsa log çalışmaya devam eder. **ExtIO: finestra della DLL** (ExtIO: DLL penceresi) DLL'in kendi denetimlerini gösterir (kazanç, anten, örnekleme hızı); ayarları bir sonraki sefer için hatırlanır.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Görünüm › Panadapter (SDRplay / IC-7610)…) ayrı bir pencere açar (başka bir ekrana taşınabilir); içinde SDR'nin aldığı tüm bandın (varsayılan 192 kHz) spektrumu (üstte) ve şelalesi (altta) vardır, CW dışında da: SDR zaten açık değilse panadapter için açılır.
 
 - üstteki ölçek gerçek frekanstadır, transverterlerle de (telsizin veya SDR'nin);
@@ -881,13 +931,17 @@ NBMODES-IC8TEM'de olduğu gibi, bir SDRplay alıcısı (RSP1A, RSPdx, RSPduo…)
 
 Açılışta şelale yukarıdan dolar: geçmiş aşağıya ulaşana kadar altta paletin en düşük rengi bulunur.
 
-**CW skimmer (VHF yarışmaları; IC-7610 ile HF'de de).** VHF yarışmalarında, SDR aldığı sürece (panadapter açık veya SDR'den CW alımı), YA-CONTEST alınan bandın tamamındaki CW'yi kendisi çözer: gürültünün üstündeki dar taşıyıcıları bulur (önce en güçlüler, varsayılan olarak aynı anda en fazla 12), her birini klasik çözücüyle çözer ve çağrı işaretlerini çıkarır. Bir çağrı işareti band map'e ancak iki kez alındıysa ya da MASTER.SCP onu tanıyorsa CQ, TEST veya DE'den sonra bir kez alındıysa girer; hemen ardından gönderilen lokatör yanına konur (SKM JN45). Skimmer spotlarında çağrı işaretinin önünde **açık mavi bir eşkenar dörtgen** ve sağda hızla birlikte «SKM» vardır; panadapter'de etiketin kesikli bir çerçevesi, yan sütunda da SKM kısaltması bulunur. Frekans, taşıyıcının gerçek frekansıdır (transverter'larla birlikte). **/B** ile biten çağrı işaretleri **beacon'dır**, beacon segmentlerindeki (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) tüm çözümler de öyledir: **kehribar** renginde, italik, «beacon» yazısıyla; ne yeni ne çarpandırlar, Ctrl+Yukarı/Aşağı onları atlar ve tıklama yalnızca telsizi onları dinlemeye götürür, alana çağrı işareti koymadan. Panadapter çubuğundaki **Skimmer** kutusu onu açar veya kapatır (yanında: açık kanallar ve bulunan çağrı işaretleri); **Impostazioni › Radio, keyer e audio… › Panadapter** (Ayarlar › Telsiz, keyer ve ses… › Panadapter) içinde ayrıca **kanal** sayısı ve **en düşük SNR** vardır (varsayılan 10 dB, yaklaşık 100 Hz'lik kanalda ölçülür). Çözme, 500 Hz'de gürültünün yaklaşık 6 dB üstündeki sinyallerde iyi çalışır; bunun altında ya da güçlü QSB ve düzensiz elle manipülasyonda karakterleri kaybedebilir veya yanlış okuyabilir: band map'te «?» olan bir çağrı işareti belki yanlıştır (MASTER.SCP'de yok ama benzeri var).
+**CW skimmer.** HF'de ve VHF'de, CW bulunan yarışmalarda ve dört I/Q kaynağının hepsiyle, SDR aldığı sürece (panadapter açık veya SDR'den CW alımı), YA-CONTEST alınan bandın tamamındaki CW'yi kendisi çözer: gürültünün üstündeki dar taşıyıcıları bulur (önce en güçlüler, varsayılan olarak aynı anda en fazla 24), her birini klasik çözücüyle çözer ve çağrı işaretlerini çıkarır. **CQ çağırması gerekmez:** anten başka yöne dönük olduğu için iki istasyondan yalnızca birini duysanız bile, bir görüşmenin içinde okunan çağrı işaretleri de gösterilir. Böylece anteni çevirip birini çalışmayı deneyebilirsiniz. Çağrı yapanın **dolu** eşkenar dörtgeni ve «CQ» yazısı, görüşmede olanın **boş** eşkenar dörtgeni ve «in QSO» (QSO'da) yazısı vardır (ikisinden hangisinin gönderdiği her zaman bilinmez: «IK1ABC 599012» ifadesini IK1ABC'nin karşısındaki istasyon söyler). İki kez okunan bir çağrı işareti her zaman girer; yalnızca bir kez okunan ise biliniyorsa girer: MASTER.SCP, lokatör veritabanları, log, band map, ON4KST sohbeti. Hemen ardından gönderilen lokatör yanına konur (SKM JN45). Skimmer spotlarında çağrı işaretinin önünde **açık mavi bir eşkenar dörtgen** (dolu veya boş) ve sağda hızla birlikte «SKM» vardır; panadapter'de etiketin kesikli bir çerçevesi, yan sütunda da SKM kısaltması bulunur. Frekans, taşıyıcının gerçek frekansıdır (transverter'larla birlikte). **/B** ile biten çağrı işaretleri **beacon'dır**, beacon segmentlerindeki (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) tüm çözümler de öyledir: **kehribar** renginde, italik, «beacon» yazısıyla; ne yeni ne çarpandırlar, Ctrl+Yukarı/Aşağı onları atlar ve tıklama yalnızca telsizi onları dinlemeye götürür, alana çağrı işareti koymadan. Panadapter çubuğundaki **Skimmer CW** kutusu onu açar veya kapatır (yanında: açık kanallar ve bulunan çağrı işaretleri); **Impostazioni › Radio, keyer e audio… › Panadapter** (Ayarlar › Telsiz, keyer ve ses… › Panadapter) içinde ayrıca **kanal** sayısı ve **en düşük SNR** vardır (varsayılan 10 dB, yaklaşık 100 Hz'lik kanalda ölçülür). Çözme, 500 Hz'de gürültünün yaklaşık 6 dB üstündeki sinyallerde iyi çalışır; bunun altında ya da güçlü QSB ve düzensiz elle manipülasyonda karakterleri kaybedebilir veya yanlış okuyabilir: band map'te «?» olan bir çağrı işareti belki yanlıştır (MASTER.SCP'de yok ama benzeri var).
+
+**RTTY skimmer.** Aynı dört kaynakla, RTTY bulunan yarışmalarda, 170 Hz aralıklı ton çiftlerini bulur ve 45,45 Bd hızında aynı anda en fazla 8 istasyonu çözer. Çağrı işaretleri, CW skimmer ile aynı kurallara göre ve «RTTY» açıklamasıyla band map'e gider. Spotun frekansı **mark** tonunun frekansıdır: tek tıklamayla telsiz hem FSK'de hem de LSB üzerinden AFSK'de doğru yere gider. Panadapter çubuğundaki veya ayarlardaki **Skimmer RTTY** kutusuyla ayrıca açılıp kapatılır.
+
+**Skoptan CW skimmer (beta).** Deneyseldir ve varsayılan olarak **kapalıdır**. SDR olmadan, CW'yi telsizin skop satırlarından okumayı dener: skopu USB üzerinden gelen Icom'lar (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), ağdaki Icom'lar veya IP-TRX-CTRL. «Spettro della radio» (Telsizin spektrumu) kaynağını seçin ve **Skimmer CW dallo scopio (beta)** (Skoptan CW skimmer (beta)) kutusunu işaretleyin. USB üzerinden paylaşılan port (dahili köprü), 115200 baud ve telsizde **CI-V USB Port** ayarının «Unlink from [REMOTE]» olması gerekir. Skop I/Q değildir: saniyede az sayıda satır gönderir ve nokta başına yaklaşık iki satır gerekir; bu yüzden saniyede 20 satırla CW ancak dakikada 12 kelimeye kadar okunabilir. Kutunun yanında saniyede gelen satır sayısı ve okunabilen en yüksek hız yazar. İyi çalışmazsa kapatın: diğer skimmer'lar ve log bundan etkilenmez. Şimdilik Kenwood ve Yaesu telsizlerin skopunu okumaz.
 
 Pencere kapatılınca SDR, CW için gerekmiyorsa kapanır.
 
 ### IC-7610: panadapter ve skimmer için USB 3 portundan I/Q
 
-IC-7610'un arkasında alıcının I/Q'sunu gönderen bir **USB 3** soketi vardır: saniyede 1,92 milyon örnek, yani telsiz frekansının çevresinde yaklaşık **±960 kHz**. YA-CONTEST bunu bir SDRplay yerine **panadapter** ve **CW skimmer** kaynağı olarak kullanabilir: aynı spektrum, şelale, spot etiketleri, tıklama = QSY, sağ tuş = split, yakınlaştırma. HF'de neredeyse bütün bir bant görünür; VHF'de, telsiz bir transverterin ara frekansındayken, ölçek telsizin transverteri sayesinde gerçek frekansları (28 MHz değil 144 MHz) gösterir (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Ayarlar › Telsiz, keyer ve ses… › Transverter › Telsizde). IC-7610 ile CW skimmer, **Skimmer** kutusu açıksa, telsiz frekansının çevresinde yaklaşık ±200 kHz içinde HF'de de çalışır (skimmer için I/Q, PC'yi yormamak için 480 kS/s'ye düşürülür); VHF yarışmalarında SDRplay'deki gibi çalışır. Diversity'deki CW kanalı yalnızca SDRplay'e aittir.
+IC-7610'un arkasında alıcının I/Q'sunu gönderen bir **USB 3** soketi vardır: saniyede 1,92 milyon örnek, yani telsiz frekansının çevresinde yaklaşık **±960 kHz**. YA-CONTEST bunu bir SDRplay yerine **panadapter** ile **CW ve RTTY skimmer'ların** kaynağı olarak kullanabilir: aynı spektrum, şelale, spot etiketleri, tıklama = QSY, sağ tuş = split, yakınlaştırma. HF'de neredeyse bütün bir bant görünür; VHF'de, telsiz bir transverterin ara frekansındayken, ölçek telsizin transverteri sayesinde gerçek frekansları (28 MHz değil 144 MHz) gösterir (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Ayarlar › Telsiz, keyer ve ses… › Transverter › Telsizde). IC-7610 ile skimmer'lar telsiz frekansının çevresinde yaklaşık ±200 kHz içinde çalışır (I/Q'ları, PC'yi yormamak için 480 kS/s'ye düşürülür). Diversity'deki CW kanalı yalnızca SDRplay'e aittir.
 
 **Gerekenler.**
 
@@ -898,7 +952,7 @@ IC-7610'un arkasında alıcının I/Q'sunu gönderen bir **USB 3** soketi vardı
 
 **Ayarlar** (**Impostazioni › Radio, keyer e audio… › Panadapter**):
 
-- **Sorgente I/Q** (I/Q kaynağı): SDRplay veya **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (I/Q kaynağı): **IC-7610 (USB 3 I/Q)** seçin;
 - **IC-7610: libreria D3XX** (IC-7610: D3XX kütüphanesi): boş = kütüphaneyi standart yollarda arar; değilse dosya (örn. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) veya onu içeren klasör. Yanında kütüphanenin bulunup bulunmadığı yazar;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: merkez kayması) ve **IC-7610: spettro invertito** (IC-7610: ters spektrum): aşağıya bakın.
 
@@ -1253,6 +1307,13 @@ Bazı yarışmaların adı sunucudan sunucuya değişir ve YA-CONTEST bunları k
 
 > ℹ Not: Çağrı işareti veritabanlarını yasaklayan yarışmalarda (WRTC) check partial yalnızca önceden çalışılmış çağrı işaretlerini kullanır, N+1 ve QRZ kapalıdır.
 
+**Yarışma bitince LoTW ve QRZ.** **File › Invia i QSO a LoTW e QRZ…** (Dosya › QSO'ları LoTW ve QRZ'ye gönder…) açık logun henüz göndermediğiniz QSO'larını iki platforma gönderir. Her yarışma ve istasyon logu için geçerlidir. Nereye gönderileceğini işaretleyin ve **Invia** (Gönder) düğmesine basın; her maddenin altında sonuç görünür ve nelerin gönderildiği logda işaretli kalır.
+
+- **LoTW**, ARRL'nin **TQSL** programı üzerinden çalışır; bu programın sertifikanızla birlikte kurulu olması gerekir. **Station Location** seçin (logda kullanılan çağrı işaretine ait olmalıdır). Sertifikanın parolası varsa onu TQSL sorar.
+- **QRZ.com**, qrz.com'daki logbook ayarlarında bulunan **Chiave API del logbook** (Logbook API anahtarı) değerini ister. QSO'lar birer birer, saniyede yaklaşık iki tane gönderilir: 1000 QSO yaklaşık on dakika sürer. **Ferma** (Durdur) gönderimi keser; bir sonraki sefer kaldığınız yerden devam edilir.
+
+Tekrarlar ve «Non contare» (Sayma) işaretli QSO'lar gönderilmez. Gönderildikten sonra düzeltilen bir QSO yeniden gönderilecekler arasına girer. **Invia di nuovo anche i QSO già inviati** (Zaten gönderilmiş QSO'ları da yeniden gönder) baştan başlar: QRZ ve LoTW yinelenenleri tanır.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog), OK1MLG'nin istasyon logbook'udur. **Invia i QSO a QLog** (QSO'ları QLog'a gönder) (Impostazioni › Rete › QLog — Ayarlar › Ağ › QLog) ile kaydedilen her QSO, tüm yarışmalarda QLog'un loguna da gider (tekrarlar hariç). **File › Invia tutto il log a QLog** (Dosya › Tüm logu QLog'a gönder) tüm logu gönderir ve QLog'da zaten olan QSO'ları atlar (aynı çağrı işareti, bant, mod ve dakika): tekrar oluşturmadan yinelenebilir. İki **yöntem** vardır:
@@ -1270,12 +1331,12 @@ Neler geçer: çağrı işareti, tarih ve saat, frekans, bant, mod ve alt mod, r
 
 | Seçenek | Dosya |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, yarışmanın başlığı ve kategorisi, beyan edilen skor ve QTC'lerle Cabrillo 3 |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | seçtiğiniz klasörde bant başına bir dosya (REG1TEST), farklı bantlar asla aynı dosyada olmaz: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…; SSB/CW'deki her QSO'nun modu iki rapordan çıkarılır (2 hane = foni, 3 hane = CW): 1 SSB, 2 CW, 3 gönderilen SSB ve alınan CW, 4 gönderilen CW ve alınan SSB. Karışık bir QSO için alınan raporu düzeltmek yeterlidir |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (QSL etiketleri, yazdırma için CSV) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (Skor özeti…) | `NOMINATIVO_CONTEST_riepilogo.txt`: bant başına QSO, puan ve çarpanlar, tekrarlar, QTC, ODX, skor |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = ilk QSO'nun günü), yarışmanın başlığı ve kategorisi, beyan edilen skor ve QTC'lerle Cabrillo 3 |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | seçtiğiniz klasörde bant başına bir dosya (REG1TEST), farklı bantlar asla aynı dosyada olmaz: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…; SSB/CW'deki her QSO'nun modu iki rapordan çıkarılır (2 hane = foni, 3 hane = CW): 1 SSB, 2 CW, 3 gönderilen SSB ve alınan CW, 4 gönderilen CW ve alınan SSB. Karışık bir QSO için alınan raporu düzeltmek yeterlidir |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL etiketleri, yazdırma için CSV) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (Skor özeti…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: bant başına QSO, puan ve çarpanlar, tekrarlar, QTC, ODX, skor |
 
 Kurallara göre Cabrillo'nun özellikleri:
 
@@ -1292,7 +1353,7 @@ Logun organizatöre gönderilmesi, dışa aktarılan Cabrillo (veya EDI) dosyas�
 
 ### EDI loglarını göndermeye hazırlama
 
-**File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) çalışılan her bant için hemen bir EDI dosyasını `Documenti/YA-CONTEST/EDI/CONTEST_DATA` içine yazar (**Cambia cartella…** (Klasörü değiştir…) ile başka bir klasör seçersiniz), ayrıca `NOMINATIVO_CONTEST_controllo.txt` raporunu yazar ve bunları değerlendirme robotlarının yaptığı gibi denetler (IARU/ARI robotu, VHFcc, UBN raporları). Üstte bant başına özet: QSO, tekrarlar, puanlar, skor, ODX, bölüm ve kategori. Altında uyarılar, bant bant ve önce hatalar: eksik, geçersiz veya 4 karakterli lokatörler; veritabanlarındakinden (call history, MasterVHF, CALL3, vhf.csv: ikisi de görünür) veya aynı istasyonun başka bir bantta verdiğinden farklı lokatör; sizinkiyle aynı lokatör; dosyanın bandı dışında frekans; işaretlenmemiş tekrarlar; tarihlerin dışında veya yarışma süresinden uzun QSO'lar; eksik, sayısal olmayan, tekrarlanan veya boşluklu RST ve sıra numaraları; RST'lerle uyuşmayan mod kodu; geçersiz çağrı işaretleri; eksik başlık (PCall, PWWLo, PSect, PBand, RName, RHBBS'de e-posta, çok operatörlü için operatörler, TName); yeniden hesaplanan puanlar, toplamlar ve ODX; mikrodalgalarda alışılmadık mesafeler. Avrupa'da lokatör yarışma sırasında değiştirilmez: başka bir lokatörle gönderilen bir QSO veya farklı PWWLo'ya sahip farklı bantların dosyaları hatadır. Bir uyarıya tıklamak QSO'yu log'da seçer (düzeltmek için log'da çift tıklayın); sonra **Ricontrolla e riscrivi** (Yeniden denetle ve yeniden yaz). Kuralların bölümü seçilmemişse pencere bunu söyler ve **Dati e categoria…** (Bilgiler ve kategori…) onu seçtirir. **Apri cartella** (Klasörü aç) yarışma sitesine yüklenmeye hazır dosyaları gösterir.
+**File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) çalışılan her bant için hemen bir EDI dosyasını `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` içine yazar (**Cambia cartella…** (Klasörü değiştir…) ile başka bir klasör seçersiniz), ayrıca `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt` raporunu yazar ve bunları değerlendirme robotlarının yaptığı gibi denetler (IARU/ARI robotu, VHFcc, UBN raporları). Üstte bant başına özet: QSO, tekrarlar, puanlar, skor, ODX, bölüm ve kategori. Altında uyarılar, bant bant ve önce hatalar: eksik, geçersiz veya 4 karakterli lokatörler; veritabanlarındakinden (call history, MasterVHF, CALL3, vhf.csv: ikisi de görünür) veya aynı istasyonun başka bir bantta verdiğinden farklı lokatör; sizinkiyle aynı lokatör; dosyanın bandı dışında frekans; işaretlenmemiş tekrarlar; tarihlerin dışında veya yarışma süresinden uzun QSO'lar; eksik, sayısal olmayan, tekrarlanan veya boşluklu RST ve sıra numaraları; RST'lerle uyuşmayan mod kodu; geçersiz çağrı işaretleri; eksik başlık (PCall, PWWLo, PSect, PBand, RName, RHBBS'de e-posta, çok operatörlü için operatörler, TName); yeniden hesaplanan puanlar, toplamlar ve ODX; mikrodalgalarda alışılmadık mesafeler. Avrupa'da lokatör yarışma sırasında değiştirilmez: başka bir lokatörle gönderilen bir QSO veya farklı PWWLo'ya sahip farklı bantların dosyaları hatadır. Bir uyarıya tıklamak QSO'yu log'da seçer (düzeltmek için log'da çift tıklayın); sonra **Ricontrolla e riscrivi** (Yeniden denetle ve yeniden yaz). Kuralların bölümü seçilmemişse pencere bunu söyler ve **Dati e categoria…** (Bilgiler ve kategori…) onu seçtirir. **Apri cartella** (Klasörü aç) yarışma sitesine yüklenmeye hazır dosyaları gösterir.
 
 ## 15. Ayarlar, her seferinde bir pencere
 
@@ -1453,7 +1514,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+W | giriş satırını temizler |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | logdaki son değişikliği geri alır |
-| Ctrl+Z | QTC modu (yalnızca QTC'li yarışmalarda) |
+| Ctrl+Z | QTC oturumu (WAE yarışmaları): alım, sonra gönderim, sonra kapalı |
 | Alt+Q | WAE'nin QTC penceresi: alım ya da Avrupa dışından seri gönderimi |
 | Shift+Alt+Q | CW veya RTTY'de «QTC?» sorar |
 | Ctrl+K, Alt+K | CW'de CW klavyesi; RTTY'de serbest metin paneli |
@@ -1674,8 +1735,8 @@ Altta, **Aircraft scatter** sekmesinin yanında yarışma için dört yardım se
 **Panadapter** sekmesi (altta, **Aircraft scatter**'ın yanında) YA-CONTEST'teki panadapter'in aynısını gösterir — spektrum, şelale, yakınlaştırma, sabit ölçek, renkler, cluster etiketleri, ON4KST sohbeti (mor) ve skimmer — ama ikinci ekranda, sohbetle birlikte. **Stacca in una finestra** (Pencereye ayır) onu ayrı bir pencereye taşır; pencere kapatılınca sekmeye geri döner.
 
 - **SDR'yi aynı anda yalnızca bir program kullanır.** **Apri il panadapter** (Panadapter'i aç) SDR'yi YA-CONTEST'ten ister: orada panadapter (ve SDR'den CW alımı) kapanır ve SDR modülde açılır. Panadapter'i YA-CONTEST'te yeniden açarsanız modül kendisininkini kapatır ve SDR ana programa döner; modül kapatılınca SDR serbest kalır. SDR'yi her zaman ana programda tutmak için **Impostazioni › Radio, keyer e audio… › Panadapter** (Ayarlar › Telsiz, manipülatör ve ses… › Panadapter) içinde **Panadapter nel modulo VHF** (VHF modülünde panadapter) işaretini kaldırın: modül gerekçesiyle birlikte bir ret alır.
-- **Kaynak ve ayarlar** (SDRplay veya IC-7610, kazançlar, transverter, IC-7610'un kaydırması ve ters çevirmesi, skimmer kanalları ve eşiği) YA-CONTEST'inkiler olarak kalır: modül bunları bağlantıyla alır. Modülden yalnızca şelale hızı, ortalama, renkler, ölçek, spotlar ve skimmer seçilir.
+- **Kaynak ve ayarlar** (SDRplay, IC-7610, TCI veya ExtIO, kazançlar, transverter, IC-7610'un kaydırması ve ters çevirmesi, skimmer kanalları ve eşiği) YA-CONTEST'inkiler olarak kalır: modül bunları bağlantıyla alır. Modülden yalnızca şelale hızı, ortalama, renkler, ölçek, spotlar ve skimmer seçilir.
 - **Tıklamaları YA-CONTEST yürütür**: tıklama = QSY, sağ tuş = split (tıklanan frekansta TX; kırmızı çizgide sağ tuş = split kapalı), bir etikete tıklama = band map'teki gibi QSY ve alanda çağrı işareti. Ana programdaki kurallar geçerlidir: beacon bölümlerinde yayın yok, yayın sırasında komut yok.
-- **CW skimmer**: modülde, modülün aldığı I/Q üzerinde çalışır; çağrı işaretleri YA-CONTEST'in band map'ine gider (SKM, beaconlar kehribar renginde) ve panadapter'e etiket olarak geri döner.
+- **CW ve RTTY skimmer**: her birinin kendi kutusu vardır ve modülde, modülün aldığı I/Q üzerinde çalışırlar; çağrı işaretleri YA-CONTEST'in band map'ine gider (SKM, beaconlar kehribar renginde) ve panadapter'e etiket olarak geri döner.
 
 **50 MHz üzerinde IC-7610.** IC-7610 60 MHz'e kadar alır (HF ve 6 m). 4 m ve üzerinde (70, 144, 432 MHz…) telsizin transverter'i gerekir (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Ayarlar › Telsiz, manipülatör ve ses… › Transverter › Telsizde)): ölçek o zaman gerçek frekansı (IF + osilatör) gösterir ve tıklamalar IF'ye geri döner. Transverter yoksa veya osilatörü bandı telsizin kapsama alanına getirmiyorsa, ölçeğin yerine «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (50 MHz üzerinde IC-7610: … bandı için transverter gerekir) uyarısı, **Apri le impostazioni…** (Ayarları aç…) düğmesiyle birlikte görünür (YA-CONTEST'te Transverter sekmesini açar); skimmer ölçek gerçek olana kadar durur. Aynı kural YA-CONTEST'in panadapter'inde de geçerlidir.

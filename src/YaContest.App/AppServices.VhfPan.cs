@@ -26,7 +26,7 @@ public sealed partial class AppServices
     /// <summary>Spot del panadapter nel formato condiviso (lo SpotItem resta nel Tag per il clic).</summary>
     public static PanLabel ToLabel(PanSpot p) => new(p.Spot.FreqKHz, p.Spot.Call, p.Spot.Spotter, p.Spot.Comment, p.Spot.Time, p.Status, p.Kst, p.Spot.Source, p.Text, p.Spot);
 
-    bool MainOwnsSdr => _sdr != null || _icom != null || _fakeRate > 0;
+    bool MainOwnsSdr => _sdr != null || _icom != null;
 
     static VhfLinkXvtr LinkXvtr(YaContest.Sdr.Transverter x) => new() { On = x.Enabled, LoMHz = x.LoHz / 1e6, Inverted = x.Inverted };
 
@@ -35,7 +35,9 @@ public sealed partial class AppServices
     {
         FreqKHz = _w.FreqKHz, TxKHz = SplitTxKHz ?? 0, Split = SplitTxKHz != null, Mode = _w.CurrentMode.ToString(), Band = _w.CurrentBand,
         RigXvtr = LinkXvtr(RigXvtr), SdrXvtr = LinkXvtr(SdrXvtr),
-        Source = PanFromIcom ? VhfLinkRig.SourceIc7610 : VhfLinkRig.SourceSdrplay,
+        Source = PanFromIcom ? VhfLinkRig.SourceIc7610 : SdrKind,
+        TciAddress = _s.TciAddress, TciReceiver = _s.TciIqReceiver, TciRate = _s.TciIqRate, ExtIoDll = _s.ExtIoDll, ExtIoGui = _s.ExtIoShowGui, ExtIoSettingsFile = ExtIoSettingsFile(_s.ExtIoDll),
+        SkimCw = ContestHasMode("CW"), SkimRtty = ContestHasMode("RTTY"),
         SdrRate = _s.SdrplayRate, SdrGainReduction = _s.SdrplayGainReduction, SdrLna = _s.SdrplayLna, SdrAgc = _s.SdrplayAgc, SdrLoLock = _s.SdrplayLoLock,
         IcomOffsetHz = _s.Ic7610CenterOffsetHz, IcomInvert = _s.Ic7610InvertIq, IcomD3xxPath = _s.Ic7610D3xxPath,
         SkimMaxChannels = _s.SkimmerMaxChannels, SkimMinSnrDb = _s.SkimmerMinSnrDb,
@@ -129,7 +131,7 @@ public sealed partial class AppServices
             {
                 var s = VhfLinkMsg.Parse<VhfLinkSkimSpot>(e);
                 if (s == null || !_sdrLentToVhf || s.FreqKHz <= 0 || s.Call.Length < 3) return true;   // solo dallo skimmer che ha l'SDR
-                AddSkimmerSpotRf(s.Call.Trim().ToUpperInvariant(), s.Loc.Trim().ToUpperInvariant(), s.Beacon, s.Repeated, s.Wpm, s.SnrDb, Math.Round(s.FreqKHz, 2), s.Calling, s.Weak);
+                AddSkimmerSpotRf(s.Call.Trim().ToUpperInvariant(), s.Loc.Trim().ToUpperInvariant(), s.Beacon, s.Repeated, s.Wpm, s.SnrDb, Math.Round(s.FreqKHz, 2), s.Calling, s.Weak, s.Mode == "RTTY" ? "RTTY" : "CW");
                 return true;
             }
             case "opensettings":
@@ -144,7 +146,7 @@ public sealed partial class AppServices
     {
         var v = _vhf;
         if (v == null) return;
-        var src = PanFromIcom ? VhfLinkRig.SourceIc7610 : VhfLinkRig.SourceSdrplay;
+        var src = PanFromIcom ? VhfLinkRig.SourceIc7610 : SdrKind;
         if (!_s.PanLendToVhf)
         {
             v.Send(new VhfLinkSdrGrant { Ok = false, Source = src, Reason = "YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter" });

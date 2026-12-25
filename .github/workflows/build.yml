@@ -1,5 +1,5 @@
 # Compila YA-CONTEST per Windows (x64 e Windows 7 x86), Linux e macOS.
-# Pubblica i pacchetti come rilascio GitHub (pre-release):
+# Pubblica i pacchetti come rilascio GitHub (stabile):
 #  - su un tag v*;
 #  - su un commit con «[rilascio]» nel messaggio (tag v<Version> di Directory.Build.props, creato qui);
 #  - a mano da Actions › build › Run workflow con «Pubblica una Release» spuntato.
@@ -40,6 +40,10 @@ jobs:
         run: native/rnnoise/build.sh all --test
       - uses: actions/upload-artifact@v4
         with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
+      - name: Ospiti delle DLL ExtIO (Windows x86 e x64)
+        run: native/extio/build.sh && test -f native/extio/out/yaextio32.exe && test -f native/extio/out/yaextio64.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: yaextio-win, path: native/extio/out/ }
 
   native-mac:
     runs-on: macos-latest
@@ -82,6 +86,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
       - uses: actions/download-artifact@v4
+        with: { name: yaextio-win, path: native/extio/out/ }
+      - uses: actions/download-artifact@v4
         with: { name: yartty-mac, path: native/ionotty/out/ }
       - uses: actions/download-artifact@v4
         with: { name: yadenoise-mac, path: native/rnnoise/out/ }
@@ -121,9 +127,10 @@ jobs:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
           target_commitish: ${{ github.sha }}
           name: YA-CONTEST ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
-          prerelease: true
+          prerelease: false
+          make_latest: true
           body: |
-            Versione di prova di YA-CONTEST. Pacchetti:
+            YA-CONTEST, logger per contest HF e VHF. Pacchetti:
             - Windows 10/11 64 bit (win-x64), con DeepCW
             - Windows 7 SP1 e successivi, 32 bit (win7-x86), senza DeepCW
             - Installer per Windows: YA-CONTEST-<versione>-win-x64-setup.exe e -win7-x86-setup.exe
@@ -174,7 +181,8 @@ jobs:
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.inst.outputs.v) }}
           target_commitish: ${{ github.sha }}
-          prerelease: true
+          prerelease: false
+          make_latest: true
           files: publish/*-setup.exe
 
   # Archivio apt firmato (release GitHub col tag «apt», sempre l'ultima versione):

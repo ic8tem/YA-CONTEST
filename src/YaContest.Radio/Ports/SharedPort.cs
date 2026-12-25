@@ -46,6 +46,8 @@ public sealed class SharedPort : IDisposable
     public event Action<byte[]>? DataReceived;
     /// <summary>La porta è caduta (cavo USB staccato, radio spenta…): messaggio in italiano.</summary>
     public event Action<string>? Faulted;
+    /// <summary>Passa per primo sui byte ricevuti e dice quali vanno agli iscritti (scopio Icom: le sue righe non vanno a Hamlib).</summary>
+    public Func<byte[], byte[]>? RxFilter { get; set; }
     /// <summary>Per il registro di diagnosi: "TX ..." / "RX ...".</summary>
     public Action<string>? Trace { get; set; }
 
@@ -213,6 +215,7 @@ public sealed class SharedPort : IDisposable
             var chunk = new byte[n];
             Buffer.BlockCopy(buf, 0, chunk, 0, n);
             Trace?.Invoke("RX " + Hex(chunk));
+            if (RxFilter is { } flt) { try { chunk = flt(chunk); } catch { } if (chunk.Length == 0) continue; }
             try { DataReceived?.Invoke(chunk); } catch { /* un iscritto difettoso non deve fermare gli altri */ }
         }
     }

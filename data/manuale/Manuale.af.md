@@ -24,7 +24,7 @@ Wat dit doen, kortliks:
 
 **Vernaamste erkennings.** RTTY-enjin: IonoTTY van OK2ZAW (GPL-3). Dekodeerder C: DeepRTTY van e04. CW-dekodeerder: CWKey van IZ0JNY (GPL-3), saam met IC8TEM ontwikkel; DeepCW van e04 (MIT) met ONNX Runtime. CAT en rotors: Hamlib (LGPL). Rotorprotokolle en CALL3 uit YA-ROT van IC8TEM. Icom oor die netwerk: oorgedra van wfview. Lande: cty.dat van AD1C. Grense van die CQ- en ITU-sones: HB9HIL (MIT). Koppelvlak: Avalonia; lettertipes Inter en Roboto Mono. Inspirasie: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Die volledige lys is in hoofstuk 19.
 
-> ⚠ Waarskuwing: Dit is 'n toetsweergawe (0.1.x). Die kompetisiereëls wat in die kompetisielys as «da verificare» (moet nagegaan word) gemerk is, moet voor die kompetisie met die amptelike reëls vergelyk word.
+> ⚠ Waarskuwing: Die kompetisiereëls wat in die kompetisielys as «da verificare» (moet nagegaan word) gemerk is, moet voor die kompetisie met die amptelike reëls vergelyk word.
 
 ## 2. Installering en eerste begin
 
@@ -247,11 +247,13 @@ Die lettertipe van die koppelvlak geld ten volle vanaf die volgende begin; groot
 
 ### Nuwe kompetisie
 
-**File › Nuovo contest…** (Lêer › Nuwe kompetisie…) maak die lys van kompetisies oop. Tik in die veld **Cerca** (Soek) 'n deel van die naam of van die Cabrillo-kode. Elke reël wys naam, Cabrillo-kode, modusse, tydperk en weergawe van die reëls. Regs kies jy die omvang (**Tutti** (Almal), **HF**, **VHF / UHF / SHF**) en die aansig: **lys** (twee reëls per kompetisie, die verstek) of **tabel** (een reël per kompetisie met die kolomme Kompetisie, Cabrillo, Modusse, Bande, Wanneer; 'n klik op 'n kolomtitel sorteer, nog 'n klik keer om; die volledige teks verskyn as jy met die muis daaroor beweeg). Die gekose aansig bly behoue. Kompetisies wat vir stasies van 'n ander land voorbehou is, of waarin jy uit jou land geen punte kry nie, word **in grys** gewys met die rede langs die naam (bv. «in classifica solo stazioni in Germania» (net stasies in Duitsland in die rangorde), «da fuori W/VE non si fanno punti» (buite W/VE geen punte nie)); die land kom van die roepsein in **Stazione** (Stasie). Hulle bly kiesbaar. **Apri** (Maak oop) of dubbelklik: die kompetisie maak oop met 'n nuwe logboek, `CODICE_AAAAMMGG_HHMM.yalog` in die logboekvouer.
+**File › Nuovo contest…** (Lêer › Nuwe kompetisie…) maak die lys van kompetisies oop. Tik in die veld **Cerca** (Soek) 'n deel van die naam of van die Cabrillo-kode. Dit is 'n tabel, een reël per kompetisie: **Data** (Datum: die volgende keer dat dit plaasvind), **Contest** (Kompetisie), **Cabrillo / titolo EDI** (Cabrillo / EDI-titel: die naam wat in die logboeklêer geskryf word), **Modi** (Modusse), **Bande** (Bande), **Ore** (Ure). 'n Klik op 'n kolomtitel sorteer, nog 'n klik keer om; by verstek is die volgorde volgens datum, van vandag af vorentoe, en die keuse bly behoue. 'n Datum in gewone skrif is die gepubliseerde een; **≈** beteken dit is uit die kompetisie se reël bereken (bv. «tweede volle naweek van Maart») en moet nog bevestig word; in kursief is die kompetisies waarvan net die maand bekend is («giorno da fissare» (dag moet nog bepaal word)) en, heel onder, dié waarvan net 'n vorige aflewering bekend is. As jy die muis op 'n reël laat rus, verskyn die teks van die reëls. Regs kies jy die omvang (**Tutti** (Almal), **HF**, **VHF / UHF / SHF**) en die datums (**Tutte le date** (Alle datums), **Solo date accertate** (Net bevestigde datums), **Prossimi 30 giorni** (Volgende 30 dae)). Kompetisies wat vir stasies van 'n ander land voorbehou is, of waarin jy uit jou land geen punte kry nie, word **in grys** gewys met die rede langs die naam (bv. «in classifica solo stazioni in Germania» (net stasies in Duitsland in die rangorde), «da fuori W/VE non si fanno punti» (buite W/VE geen punte nie)); die land kom van die roepsein in **Stazione** (Stasie). Hulle bly kiesbaar.
 
 Met die begin maak die program die laaste kompetisie en die laaste logboek weer oop. As 'n kompetisie sonder 'n aangeduide logboek oopgemaak word, is die lêer `CODICE_AAAA.yalog`.
 
-**File › Apri log…** (Lêer › Maak logboek oop…) maak 'n bestaande `.yalog`-logboek oop; die kompetisie word uit die lêernaam afgelei (die deel voor die eerste «_»).
+**Die basiese data voor jy begin.** Sodra die kompetisie met **Avanti** (Volgende) of 'n dubbelklik gekies is, maak die vorm oop met die data wat in die Cabrillo of die EDI kom: roepsein, lokator, sones, drywing, antenna, adres, dié wat hierdie kompetisie in die uitruiling gebruik (provinsie, afdeling, IOTA, lidnommer), bande en modusse, naam, e-pos, klub, operateurs, kategorie of EDI-afdeling. Die waardes wat jy laas in daardie kompetisie gebruik het, is reeds ingevul, of anders die algemene; **Rimetti i dati di Impostazioni › Stazione** (Herstel die data uit Instellings › Stasie) bring die algemene terug. As jy die roepsein verander (bv. EA8/IC8XYZ), word die sones herbereken. Die naam van die lêer wat geskep gaan word, staan onder die lokator. **Apri il contest** (Maak die kompetisie oop) skep die logboek; met **Annulla** (Kanselleer) bly die vorige een oop.
+
+**File › Apri log…** (Lêer › Maak logboek oop…) maak 'n bestaande `.yalog`-logboek oop: kompetisie, roepsein, lokator en kategorie word weer dié waarmee dit gemaak is, want hulle staan in die logboek geskryf.
 
 Wanneer jy 'n kompetisie oopmaak:
 
@@ -262,11 +264,11 @@ Wanneer jy 'n kompetisie oopmaak:
 
 ### Die logboeklêer
 
-Die `.yalog`-logboek is 'n tekslêer waarby net bygevoeg word: elke invoer, wysiging, skrapping en QTC is 'n reël wat dadelik na skyf geskryf word. As die rekenaar afgaan, gaan hoogstens die QSO wat aan die gang is verlore; 'n reël wat ná 'n ineenstorting half bly staan het, word met die herlees oorgeslaan. **File › Apri cartella dei log** (Lêer › Maak logboekvouer oop) maak die vouer oop.
+Die `.yalog`-logboek is 'n tekslêer waarby net bygevoeg word: elke invoer, wysiging, skrapping en QTC is 'n reël wat dadelik na skyf geskryf word. Die lêer se naam is `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, byvoorbeeld `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` (die «/» word «-»): twee logboeke van dieselfde kompetisie, een van die huis af en een draagbaar, kan aan die naam onderskei word. As jy die roepsein of lokator regstel terwyl die logboek oop is, verander die lêernaam ook (nie by multi-operateur nie). In die eerste reël staan die basiese data van die logboek. Logboeke wat met vorige weergawes gemaak is, behou hul naam en kry die data die eerste keer dat jy hulle oopmaak. As die rekenaar afgaan, gaan hoogstens die QSO wat aan die gang is verlore; 'n reël wat ná 'n ineenstorting half bly staan het, word met die herlees oorgeslaan. **File › Apri cartella dei log** (Lêer › Maak logboekvouer oop) maak die vouer oop.
 
 ### Data en kategorie van hierdie kompetisie
 
-**Impostazioni › Dati e categoria di questo contest…** (Instellings › Data en kategorie van hierdie kompetisie…) bevat die opskrif van die Cabrillo, van die EDI en van die aanlyn telling. Bo, **Stazione in questo contest** (Stasie in hierdie kompetisie): roepsein en lokator wat net in hierdie kompetisie gebruik word (by verstek die algemene uit **Impostazioni › Stazione** (Instellings › Stasie); byvoorbeeld 'n spesiale roepsein of 'n draagbare lokator). In die radiostrook, voor die frekwensie, verskyn die roepsein en lokator van die oop kompetisie. Elke kompetisie het sy eie waardes; die eerste keer word met dié in gebruik begin.
+**Impostazioni › Dati e categoria di questo contest…** (Instellings › Data en kategorie van hierdie kompetisie…) bevat die opskrif van die Cabrillo, van die EDI en van die aanlyn telling. Bo, **Stazione in questo contest** (Stasie in hierdie kompetisie): roepsein en lokator wat net in hierdie kompetisie gebruik word (by verstek die algemene uit **Impostazioni › Stazione** (Instellings › Stasie); byvoorbeeld 'n spesiale roepsein of 'n draagbare lokator). In die radiostrook, voor die frekwensie, verskyn die roepsein en lokator van die oop kompetisie. Dit is dieselfde data as in die vorm wat voor 'n nuwe kompetisie oopmaak, en dit **behoort aan die oop logboek**: as jy dit verander, raak dit nie die ander logboeke nie. Data wat dieselfde as die algemene is, volg **Impostazioni › Stazione** as jy dit daar verander.
 
 | Veld | Wat dit doen |
 |---|---|
@@ -283,6 +285,10 @@ Die `.yalog`-logboek is 'n tekslêer waarby net bygevoeg word: elke invoer, wysi
 | Tempo (Tyd) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (net as die reëls dit voorsien) |
 
 Die kategorie dien ook by multi-operateur om die uitsaaireëls te kies (hoofstuk 12). Met die **CLASSIC**-overlay (CQ WW en CQ WPX) bereken die program self ook die Classic-telling, langs die gewone een (hoofstuk 5, *Bedryfsure en pouses*); sonder die woord CLASSIC in die kategorie bereken dit dit nie. Die Cabrillo dra die kategorie wat jy gekies het. In die IOTA bly die reeds gestoorde woord DXPEDITION staan.
+
+**Stasielogboek.** **File › Log di stazione** (Lêer › Stasielogboek) maak die alledaagse logboek oop, buite kompetisies: een enkele lêer, `STATION_log.yalog`, wat nooit eindig nie. Dit het geen telling, vermenigvuldigers of duplikate nie. Jy voer roepsein, rapporte, naam, QTH en notas in; onder die velde staan «Mai collegato» (Nog nooit gewerk nie) of hoeveel keer en wanneer jy daardie stasie al gewerk het.
+
+**File › Copia questo contest nel log di stazione** (Lêer › Kopieer hierdie kompetisie na die stasielogboek) voeg die QSO's van die oop kompetisie by en slaan dié oor wat reeds daar is.
 
 ## 5. QSO's invoer
 
@@ -582,7 +588,7 @@ Onder die ontvangde teks is daar, net in RTTY, 'n paneel van 2–3 reëls om vry
 
 | Sleutel | Wat dit doen |
 |---|---|
-| Enter | saai die getikte teks uit (met 'n reëlbreuk voor en ná, as die merkblokkie by die RTTY-makro's aan is) en maak die paneel leeg |
+| Enter, of die rooi knoppie **TX** in die paneel | saai die getikte teks uit (met 'n reëlbreuk voor en ná, as die merkblokkie by die RTTY-makro's aan is) en maak die paneel leeg |
 | Shift+Enter | nuwe reël binne die paneel, sonder om uit te saai |
 | Esc | maak die paneel leeg |
 | Ctrl+K, Alt+K | bring in RTTY die wyser na die paneel |
@@ -663,7 +669,11 @@ Woorde wat met regsklik omgeskakel is, verskyn in oranje.
 
 ### QTC in die WAE in RTTY
 
-Met die QTC-modus aktief (Ctrl+Z) en die paneel op «Ricezione» (Ontvangs) vul die reëls `hhmm NOMINATIVO numero` (hhmm ROEPSEIN nommer) van die ontvangde teks vanself die QTC-tabel (hoofstuk 9). Met die **QTC-venster** oop (Alt+Q) in ontvangs kopieer 'n klik op 'n ry van die ontvangde teks dit egter heel na die eerste vrye ry van die venster: `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` is almal goed (tyd 3–4 syfers, nommer 1–4 syfers); 'n klik op `QTC 3/10` vul die reeks in. Die formaat van die rye sal later by dié van ander programme aangepas kan word.
+Met die QTC-sessie oop (Ctrl+Z) in ontvangs vul die reëls van die ontvangde teks vanself die tabel in, met spasies (`0000 IC8TEM 999`) sowel as met koppeltekens (`0000-IC8TEM-999`) of skuinsstrepe; die opskrif `QTC 43/8` vul die reeks in.
+
+'n Klein **neurale netwerk** wat op die rekenaar loop, sonder internet, soek die reëls: dit herken tyd, roepsein en nommer selfs wanneer 'n karakter beskadig is of daar ander teks rondom is. Die reëls waarvan dit seker is, word groen, die ander **geel**: kyk na die teks en bevestig dan met **OK** of vra **AGN**. As dieselfde reël twee keer verskillend aankom, bly dit geel totdat die twee kopieë ooreenstem.
+
+> ⚠ Waarskuwing: Met baie ontvangsfoute kan selfs 'n groen reël verkeerd wees: 'n karakter wat in 'n ander moontlike een verander het (DL5JS → DL6JS), is nie uit die teks sigbaar nie. As jy twyfel, vra AGN. Die netwerk is opgelei met RTTY-teks wat op die rekenaar saamgestel is, nie met opnames van die lug af nie.
 
 ## 9. SSB, stemboodskappe en QTC
 
@@ -737,28 +747,63 @@ In die praktyk: met **sterk en medium** seine is luister baie rustiger (die ruis
 
 ### QTC (WAE)
 
-In WAE-kompetisies dien die paneel **QTC (WAE)** om QTC's te stuur en te ontvang. **Ctrl+Z** skakel die QTC-modus aan en af, ook uit die paneel self; as die paneel in 'n oortjie is, kom die oortjie na vore.
+In WAE-kompetisies maak jy die **QTC-sessie** met **Ctrl+Z** oop; solank dit toe is, is die paneel daarvan nie sigbaar nie. Elke Ctrl+Z gaan na die volgende toestand: **ontvangs**, **uitsending**, toe. Rigtings wat die reëls nie toelaat nie, word oorgeslaan: in CW en SSB het 'n Europeër net ontvangs, en iemand buite Europa net uitsending. Met die muis is daar die twee knoppies **Ricevi QTC** (Ontvang QTC) en **Trasmetti QTC** (Stuur QTC) langs die velde, net in WAE-kompetisies; die een wat aan is, is groen, en nog 'n klik maak die sessie toe.
 
-| Element | Wat dit doen |
+Die stasie waarvan jy ontvang, of waarheen jy stuur, is dié in die veld **Nominativo** (Roepsein) links onder.
+
+**Die reeks.** `QTC 43/8` beteken: reeks nommer 43, met 8 QTC's. Die eerste nommer tel die reekse van 1 af en word deur die sender gegee; dit het niks met die volgnommers van die QSO's te doen nie. By uitsending vul die program dit in, by ontvangs tik jy dit (of die program lees dit uit die RTTY-teks).
+
+**Die kleure.** Elke blokkie is rooi as die gegewe ontbreek, geel as dit nie klop nie of nagegaan moet word, en **groen wanneer die gegewe geloofwaardig is**: tyd tussen 0000 en 2359, 'n geloofwaardige roepsein, 'n nommer van 1 tot 4 syfers. Groen beteken «op 'n moontlike manier geskryf», nie «reg ontvang» nie: 'n 5 wat as 'n 6 gehoor is, bly groen. By ontvangs bly 'n roepsein wat nie in MASTER.SCP of in die logboek is nie, geel; as dit reg is, word die reël tog gestoor.
+
+**Ontvangs**
+
+| Knoppie | Wat dit doen |
 |---|---|
-| Stazione (Stasie) | met wie jy die QTC's uitruil; met die aktivering word dit met die roepsein in die veld ingevul |
-| Serie/n | nommer van die reeks en aantal reëls (bv. 12/7) |
-| Invio / Ricezione (Stuur / Ontvangs) | of jy die QTC's stuur of ontvang |
-| inligtingsreël | QTC's met daardie stasie uitgeruil en hoeveel oorbly (maksimum van die reëls, 10 in die WAE) |
-| 10 reëls | hhmm, roepsein, nommer |
-| Prepara dal log (Berei voor uit logboek) | vul die reëls met die QSO's wat nog nie as QTC gestuur is nie (nie met die stasie self nie), tot die maksimum wat oorbly; vul die reeks in en skakel oor na Invio. As «Stazione» (Stasie) leeg is, kies dit die laaste stasie in die logboek waarheen die reëls toelaat dat jy QTC's stuur; as dit nie kan nie, sê dit hoekom. Dieselfde gebeur wanneer jy met leë reëls na Invio oorskakel |
-| Trasmetti righe (Saai reëls uit) | saai `QTC serie serie` en die reëls uit; as die reëls leeg is, berei dit hulle eers voor en saai dit met die volgende klik uit |
-| Registra serie (Log reeks) | log die QTC's en maak die reëls leeg |
+| Pronto (Gereed) | sê dat jy kan ontvang (`QRV`) |
+| Intest. AGN (Opskrif AGN) | vra weer die opskrif, dit wil sê reeksnommer en aantal QTC's |
+| AGN 1 … AGN 10 | vra daardie reël weer; wanneer dit weer kom, neem dit die plek van die vorige in |
+| AGN mancanti (Ontbrekendes AGN) | vra al die ontbrekende of geel reëls saam; met die nommers links kies jy self watter |
+| Tutto AGN (Alles AGN) | vra die hele reeks weer |
+| Roger | bevestig dat die reël ontvang is; in CW en SSB gaan dit vanself uit met Enter op die nommer |
+| OK | in RTTY: die geel reël is reg soos dit is |
+| Salva (Stoor) | plaas die QTC's in die logboek |
 
-Voor dit gelog word, word gekontroleer: roepsein van die stasie, reeks «nommer/reëls» met die reëls wat werklik ingevul is, geldige hhmm-tye (3 syfers word 4 met 'n nul voor), nommer teenwoordig, perk per stasie. Die QTC's tel in die telling en in die Cabrillo.
+In **CW** en **SSB** tik jy die gedikteerde reël en druk **Enter** op die nommer: die roger gaan uit (in CW net die `R`) en die wyser gaan na die volgende reël. In SSB sê jy die roger met die stem, of 'n WAV-lêer wat jy met 'n regsklik op die knoppie kies, sê dit. In **RTTY** vul die reëls hulself uit die ontvangde teks in (sien die RTTY-hoofstuk).
 
-**QTC's in die logboek.** Elke QTC het sy eie reël in die logboek, in tydsvolgorde en in 'n ander kleur: in die kolom Modo (Modus) staan «QTC», in Nominativo (Roepsein) die stasie met wie jy dit uitgeruil het, in die uitruilkolomme die reeks, die tyd, die roepsein en die nommer, en heel agter «QTC ricevuto» (QTC ontvang) of «QTC mandato» (QTC gestuur). Dubbelklik of regsklik om dit reg te maak, Del om dit te skrap; Ctrl+Shift+Z maak dit ongedaan.
+**Uitsending.** By die oopmaak is die reëls reeds gereed, met die oudste QSO's wat nog nie oorgedra is nie: hoogstens 10 per stasie, nooit die QSO's van die stasie self nie.
+
+| Knoppie | Wat dit doen |
+|---|---|
+| Pronto? (Gereed?) | vra of die ander stasie gereed is (`QRV QTC?`, in RTTY `R U QRV BK`) |
+| Manda intest. (Stuur opskrif) | stuur of herhaal die opskrif |
+| Manda 1 … Manda 10 (Stuur 1 … Stuur 10) | stuur of herhaal daardie reël; ✓ = reeds gestuur |
+| Manda tutto (Stuur alles) | net RTTY: opskrif, al die reëls en die versoek om bevestiging |
+| Manda scelte (Stuur gekoses) | herhaal die reëls wat met die nommers links gekies is |
+| Prepara dal log (Berei voor uit logboek) | stel die reeks opnuut saam |
+| Salva (Stoor) | plaas die QTC's in die logboek |
+
+In CW en SSB gaan dit reël vir reël: Enter stuur die reël en gaan na die volgende, jy wag vir die roger. In SSB lees jy met die stem; as jy die WAV-lêers van die letters en syfers het, doen die program dit.
+
+In RTTY gaan elke QTC **op sy eie reël** uit:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Salva (Stoor).** Eers met «Salva» kom die QTC's in die logboek en styg die telling: 1 punt per QTC, vir albei. Vooraf word roepsein, reeks, tye, nommers, dubbele inskrywings en die perk van 10 per stasie gekontroleer. As daar minder reëls is as wat aangekondig is, waarsku die program; druk «Salva» nog 'n keer om dié wat jy ontvang het, te hou. In die Cabrillo verskyn hulle as `QTC:`-reëls.
+
+Die tekste vir roger, AGN, gereed en afsluiting verander jy met 'n regsklik op die betrokke knoppie.
+
+**QTC's in die logboek.** Elke QTC het sy eie reël in die logboek, in tydsvolgorde en in 'n ander kleur: in die kolom Modo (Modus) staan «RQTC» (ontvang) of «SQTC» (gestuur), soos in N1MM, in Nominativo (Roepsein) die stasie met wie jy dit uitgeruil het, in die uitruilkolomme die reeks, die tyd, die roepsein en die nommer, en heel agter «QTC ricevuto» (QTC ontvang) of «QTC mandato» (QTC gestuur). Dubbelklik of regsklik om dit reg te maak, Del om dit te skrap; Ctrl+Shift+Z maak dit ongedaan.
 
 **QTC-venster (Alt+Q).** Maak 'n aparte venster oop vir die roepsein in die veld of, as dit leeg is, vir die laaste QSO. As Europeër maak dit oop in **Ricezione** (Ontvangs): die reeks het reeds die aantal moontlike rye (bv. «/10», of «/3» as jy reeds 7 ontvang het) en die wyser op die reeksnommer, wat die sender gee; rye bo die limiet van 10 QTC's per stasie is afgeskakel. In CW en SSB tik jy die gedikteerde rye (Enter op die nommer = volgende ry); in RTTY klik op die rye van die ontvangde teks of plak hulle in die veld «Riga» (Ry). **Ctrl+Enter** teken die reeks aan. Van buite Europa (of wanneer jy «Invio» (Stuur) kies) berei die venster die volgende reeks voor uit die **tou** van QSO's wat nog nie oorgedra is nie: hoogstens 10, nooit die QSO's van die stasie self nie, binne die QTC's wat met haar oorbly, met die reeksnommer wat op die laaste gestuurde volg; **Trasmetti serie** (Stuur reeks) stuur dit (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merk as oorgedra) teken dit aan en berei die volgende voor.
 
 **Herinnering.** Ná 'n QSO met 'n stasie wat jou nog QTC's kan gee, verskyn «QTC? 3 ancora possibili con W1AW» (QTC? nog 3 moontlik met W1AW); **Shift+Alt+Q** stuur «QTC?» in CW of RTTY (in foon vra jy met die stem). As jy 'n roepsein tik, sê die ry onder die velde «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 ontvang, nog 3 moontlik).
 
-**Rigting van die QTC's.** CW en SSB: net van nie-Europeërs na Europeërs. RTTY: die DARC-reëls (§12) sê «Only QTC traffic must be performed between different continents», dit wil sê tussen stasies van verskillende kontinente; vir 'n Europeër is dit dieselfde as «net met die res van die wêreld». 'n QTC in die verkeerde rigting word aangedui, nie geblokkeer nie.
+**Rigting van die QTC's.** CW en SSB: net van nie-Europeërs na Europeërs. RTTY: die DARC-reëls (§12) sê «Only QTC traffic must be performed between different continents», dit wil sê tussen stasies van verskillende kontinente; vir 'n Europeër is dit dieselfde as «net met die res van die wêreld». 'n Europeër kan hulle dus in RTTY met die hele wêreld buite Europa uitruil, maar die reëls laat ook byvoorbeeld Japan–Verenigde State toe: die program volg die reëls.
 
 **Gewig van die vermenigvuldigers.** In die WAE is 'n nuwe land ×4 werd op 80 m, ×3 op 40 m en ×2 op 20, 15 en 10 m: die ry onder die velde en die band map wys dit («+4 molt.» (+4 verm.)). Vir Europeërs tel W, VE, VK, ZL, ZS, JA, BY, PY en Asiatiese Rusland per roepgebied: 'n draagbare K1ABC/6 tel vir die gebied ná die skuinsstreep (W6).
 
@@ -796,7 +841,7 @@ Vir Icom en Kenwood oor die netwerk tik jy die radio se IP-adres, poort (0 = sta
 **Soos in IP-TRX-CTRL.** Die direkte verbinding met radio's op die netwerk gebruik 'n paar oplossings uit IP-TRX-CTRL (van IC8TEM):
 - Icom: die versoek vir die strome bevat altyd die radio se volledige identifiseerder (16 grepe), soos IP-TRX-CTRL en MSHV-IC8TEM: die IC-7300MK2 het dit nodig;
 - Icom: klank word nooit teen 24 kHz versoek nie (die radio's aanvaar daardie kombinasie maar stuur dan geen klank nie): 16 of 48 kHz word gebruik;
-- Icom: die **radio se scope** (CI-V-opdrag 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kom oor die netwerk se CI-V-stroom en word die panadapter: in **Impostazioni › Radio › Panadapter › Sorgente** (Instellings › Radio › Panadapter › Bron) kies «Spettro della radio» (Radio se spektrum). Die scope-reëls bereik nie Hamlib nie. As die radio ophou om dit te stuur (veranderinge in die scope-instellings), skakel die program dit ná 5 sekondes weer aan. Die IC-905 het vir nou geen scope oor die netwerk nie;
+- Icom: die **radio se scope** (CI-V-opdrag 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) kom oor die netwerk se CI-V-stroom en word die panadapter: in **Impostazioni › Radio › Panadapter › Sorgente** (Instellings › Radio › Panadapter › Bron) kies «Spettro della radio» (Radio se spektrum). Die scope-reëls bereik nie Hamlib nie. As die radio ophou om dit te stuur (veranderinge in die scope-instellings), skakel die program dit ná 5 sekondes weer aan;
 - Kenwood TS-890S: die klank na die radio begin verswak (0,09, 'n meting van open890rc wat IP-TRX-CTRL oorgeneem het), omdat die radio volle skaal lank voor volle PCM bereik. Kontroleer die ALC die eerste keer.
 
 ### Afgeleë stasie met IP-TRX-CTRL
@@ -857,6 +902,11 @@ Soos in NBMODES-IC8TEM kan 'n SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) die ra
 
 > ℹ Nota: Diversity werk met die klank van die radio vanaf die klankkaart. Met netwerkradio's (LAN-klank) kan die SDR alleen gebruik word.
 
+**TCI en ExtIO.** Daar is vier I/Q-bronne vir die panadapter en die skimmers: SDRplay, IC-7610 (hieronder), TCI en ExtIO. Kies die bron in **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Instellings › Radio, keyer en klank… › Panadapter › I/Q-bron).
+
+- **TCI (SunSDR en versoenbares)**: die I/Q kom oor die netwerk van ExpertSDR af, sonder ander programme. Aktiveer TCI in ExpertSDR, gaan **Indirizzo TCI** (TCI-adres) na en kies dan **TCI: ricevitore** (TCI: ontvanger; 0 = die eerste) en **TCI: larghezza dell'I/Q** (TCI: I/Q-breedte; 48, 96, 192 of 384 kHz). Die middel van die spektrum is dié van ExpertSDR; YA-CONTEST skuif dit net as die radio se frekwensie buite die ontvangde band val. As die verbinding wegval, probeer die program self weer.
+- **ExtIO (DLL van Winrad/HDSDR, slegs Windows)**: tik in **ExtIO: DLL del ricevitore** (ExtIO: ontvanger se DLL) die pad na die DLL wat die vervaardiger verskaf, 32-bis of 64-bis. Die DLL is nie by YA-CONTEST ingesluit nie en loop in 'n aparte program: as dit vashaak, gaan die logboek voort. **ExtIO: finestra della DLL** (ExtIO: DLL-venster) wys die DLL se kontroles (wins, antenna, monstertempo); die instellings word vir die volgende keer onthou.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Aansig › Panadapter (SDRplay / IC-7610)…) maak 'n aparte venster oop (dit kan na 'n ander skerm geskuif word) met die spektrum (bo) en die waterval (onder) van die hele band wat die SDR ontvang (192 kHz by verstek), ook buite CW: as die SDR nog nie aan is nie, word dit vir die panadapter aangeskakel.
 
 - die skaal bo is in die ware frekwensie, ook met transverters (dié van die radio of van die SDR);
@@ -881,13 +931,17 @@ Soos in NBMODES-IC8TEM kan 'n SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) die ra
 
 By die oopmaak vul die waterval van bo af: onder is die laagste kleur van die palet totdat die geskiedenis onder aankom.
 
-**CW-skimmer (VHF-kompetisies; met die IC-7610 ook op HF).** In VHF-kompetisies, solank die SDR ontvang (panadapter oop of CW-ontvangs vanaf die SDR), dekodeer YA-CONTEST self die CW van die hele ontvangde band: dit vind die smal draers bo die ruis (die sterkstes eerste, by verstek tot 12 tegelyk), dekodeer elkeen met die klassieke dekodeerder en haal die roepseine daaruit. 'n Roepsein kom net in die band map as dit twee keer ontvang is, of een keer ná CQ, TEST of DE as MASTER.SCP dit ken; die lokator wat direk daarna gestuur word, gaan langsaan (SKM JN45). Skimmer-spots het 'n **ligblou ruit** voor die roepsein en «SKM» met die spoed regs; in die panadapter het die etiket 'n gestippelde raam en in die sykolom die afkorting SKM. Die frekwensie is die werklike een van die draer (met transverters). Roepseine wat op **/B** eindig, is **bakens**, en so ook alle dekoderings in die bakensegmente (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **amber**, kursief, met die woord «beacon»; hulle is nie nuut nie en ook nie vermenigvuldigers nie, Ctrl+Op/Af slaan hulle oor en die klik bring net die radio om na hulle te luister, sonder roepsein in die veld. Die veld **Skimmer** in die balk van die panadapter skakel dit aan of af (langsaan: oop kanale en gevonde roepseine); in **Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter) is daar ook die aantal **kanale** en die **minimum SNR** (by verstek 10 dB, gemeet in die kanaal van ongeveer 100 Hz). Die dekodering hanteer seine van ongeveer 6 dB bo die ruis in 500 Hz goed; daaronder, of met sterk QSB en onreëlmatige handsleutel, kan dit karakters verloor of verkeerd lees: 'n roepsein met «?» in die band map is dalk verkeerd (dit is nie in MASTER.SCP nie, maar 'n soortgelyke een wel).
+**CW-skimmer.** Op HF en op VHF, in kompetisies met CW en met al vier I/Q-bronne, solank die SDR ontvang (panadapter oop of CW-ontvangs vanaf die SDR), dekodeer YA-CONTEST self die CW van die hele ontvangde band: dit vind die smal draers bo die ruis (die sterkstes eerste, by verstek tot 24 tegelyk), dekodeer elkeen met die klassieke dekodeerder en haal die roepseine daaruit. **Die stasie hoef nie CQ te roep nie:** roepseine wat binne 'n verbinding gelees word, word ook gewys, selfs al hoor jy net een van die twee omdat die antenna elders heen wys. So kan jy die antenna draai en een van hulle probeer werk. Wie roep, het 'n **vol** ruit en die woord «CQ»; wie in 'n verbinding is, het 'n **leë** ruit en «in QSO» (in QSO) (dit is nie altyd bekend wie van die twee uitsaai nie: «IK1ABC 599012» word deur IK1ABC se teenstasie gesê). 'n Roepsein wat twee keer gelees is, kom altyd in; as dit net een keer gelees is, kom dit in as dit bekend is: MASTER.SCP, lokatordatabasisse, logboek, band map, ON4KST-klets. Die lokator wat direk daarna gestuur word, gaan langsaan (SKM JN45). Skimmer-spots het 'n **ligblou ruit** (vol of leeg) voor die roepsein en «SKM» met die spoed regs; in die panadapter het die etiket 'n gestippelde raam en in die sykolom die afkorting SKM. Die frekwensie is die werklike een van die draer (met transverters). Roepseine wat op **/B** eindig, is **bakens**, en so ook alle dekoderings in die bakensegmente (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **amber**, kursief, met die woord «beacon»; hulle is nie nuut nie en ook nie vermenigvuldigers nie, Ctrl+Op/Af slaan hulle oor en die klik bring net die radio om na hulle te luister, sonder roepsein in die veld. Die blokkie **Skimmer CW** in die balk van die panadapter skakel dit aan of af (langsaan: oop kanale en gevonde roepseine); in **Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter) is daar ook die aantal **kanale** en die **minimum SNR** (by verstek 10 dB, gemeet in die kanaal van ongeveer 100 Hz). Die dekodering hanteer seine van ongeveer 6 dB bo die ruis in 500 Hz goed; daaronder, of met sterk QSB en onreëlmatige handsleutel, kan dit karakters verloor of verkeerd lees: 'n roepsein met «?» in die band map is dalk verkeerd (dit is nie in MASTER.SCP nie, maar 'n soortgelyke een wel).
+
+**RTTY-skimmer.** Met dieselfde vier bronne, in kompetisies met RTTY, vind dit die toonpare met 170 Hz skuif en dekodeer tot 8 stasies tegelyk teen 45,45 Bd. Die roepseine gaan na die band map volgens dieselfde reëls as dié van die CW-skimmer, met die opmerking «RTTY». Die frekwensie van die spot is dié van die **mark**: met een klik gaan die radio na die regte plek, in FSK sowel as in AFSK op LSB. Dit word apart aan- en afgeskakel met die blokkie **Skimmer RTTY**, in die balk van die panadapter of in die instellings.
+
+**CW-skimmer vanaf die scope (beta).** Eksperimenteel en by verstek **af**. Sonder 'n SDR probeer dit die CW uit die lyne van die radio se scope lees: Icom met die scope oor USB (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), Icom oor die netwerk of IP-TRX-CTRL. Kies die bron «Spettro della radio» (Radio se spektrum) en merk **Skimmer CW dallo scopio (beta)** (CW-skimmer vanaf die scope (beta)). Oor USB het jy die gedeelde poort (interne brug) en 115200 baud nodig, en in die radio moet **CI-V USB Port** op «Unlink from [REMOTE]» staan. Die scope is nie I/Q nie: dit stuur min lyne per sekonde en omtrent twee lyne per punt is nodig, dus kan CW met 20 lyne per sekonde net tot 12 woorde per minuut gelees word. Langs die blokkie staan hoeveel lyne per sekonde inkom en die hoogste leesbare spoed. As dit nie goed werk nie, skakel dit af: die ander skimmers en die logboek word nie geraak nie. Vir nou lees dit nie die scope van Kenwood- en Yaesu-radio's nie.
 
 As die venster gesluit word, skakel die SDR af, tensy dit vir CW nodig is.
 
 ### IC-7610: I/Q vanaf die USB 3-poort vir panadapter en skimmer
 
-Die IC-7610 het agter 'n **USB 3**-aansluiting wat die I/Q van die ontvanger stuur: 1,92 miljoen monsters per sekonde, dit is ongeveer **±960 kHz** rondom die frekwensie van die radio. YA-CONTEST kan dit in plaas van 'n SDRplay gebruik as bron vir die **panadapter** en die **CW-skimmer**: dieselfde spektrum, waterval, spot-etikette, klik = QSY, regsklik = split, zoom. Op HF sien jy amper 'n hele band; op VHF, met die radio op die IF van 'n transverter, wys die skaal die ware frekwensies (144 MHz, nie 28 MHz nie) danksy die transverter van die radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Instellings › Radio, keyer en klank… › Transverter › Op die radio)). Die CW-skimmer met die IC-7610 werk ook op HF, as die blokkie **Skimmer** aan is, oor ongeveer ±200 kHz rondom die frekwensie van die radio (die I/Q vir die skimmer word tot 480 kS/s verminder om die rekenaar nie te belas nie); in VHF-kompetisies werk dit soos met die SDRplay. Die CW-kanaal in diversity bly slegs vir die SDRplay.
+Die IC-7610 het agter 'n **USB 3**-aansluiting wat die I/Q van die ontvanger stuur: 1,92 miljoen monsters per sekonde, dit is ongeveer **±960 kHz** rondom die frekwensie van die radio. YA-CONTEST kan dit in plaas van 'n SDRplay gebruik as bron vir die **panadapter** en die **CW- en RTTY-skimmers**: dieselfde spektrum, waterval, spot-etikette, klik = QSY, regsklik = split, zoom. Op HF sien jy amper 'n hele band; op VHF, met die radio op die IF van 'n transverter, wys die skaal die ware frekwensies (144 MHz, nie 28 MHz nie) danksy die transverter van die radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Instellings › Radio, keyer en klank… › Transverter › Op die radio)). Met die IC-7610 werk die skimmers oor ongeveer ±200 kHz rondom die frekwensie van die radio (hulle I/Q word tot 480 kS/s verminder om die rekenaar nie te belas nie). Die CW-kanaal in diversity bly slegs vir die SDRplay.
 
 **Wat nodig is.**
 
@@ -898,7 +952,7 @@ Die IC-7610 het agter 'n **USB 3**-aansluiting wat die I/Q van die ontvanger stu
 
 **Instellings** (**Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter)):
 
-- **Sorgente I/Q** (I/Q-bron): SDRplay of **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (I/Q-bron): kies **IC-7610 (USB 3 I/Q)**;
 - **IC-7610: libreria D3XX** (IC-7610: D3XX-biblioteek): leeg = soek die biblioteek in die standaardpaaie; anders die lêer (bv. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) of die vouer wat dit bevat. Langsaan staan of die biblioteek gevind is;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: verskuiwing van die middel (Hz)) en **IC-7610: spettro invertito** (IC-7610: omgekeerde spektrum): sien hieronder.
 
@@ -1253,6 +1307,13 @@ Met **Invia i QSO a Club Log** (Stuur QSO's na Club Log) gaan elke pas gelogde Q
 
 > ℹ Nota: In kompetisies wat databasisse van roepseine verbied (WRTC), gebruik die check partial net die reeds gewerkte roepseine, en N+1 en QRZ is af.
 
+**LoTW en QRZ ná die kompetisie.** **File › Invia i QSO a LoTW e QRZ…** (Lêer › Stuur QSO's na LoTW en QRZ…) stuur die QSO's van die oop logboek wat jy nog nie gestuur het nie, na albei platforms. Dit geld vir elke kompetisie en vir die stasielogboek. Merk waarheen om te stuur en druk **Invia** (Stuur); onder elke item verskyn die uitslag, en in die logboek bly gemerk wat reeds weg is.
+
+- **LoTW** werk deur die ARRL se **TQSL**, wat met jou sertifikaat geïnstalleer moet wees. Kies die **Station Location** (dit moet by die roepsein hoort wat in die logboek gebruik word). As die sertifikaat 'n wagwoord het, vra TQSL daarvoor.
+- **QRZ.com** benodig die **Chiave API del logbook** (API-sleutel van die logboek), in die instellings van die logboek op qrz.com. Die QSO's gaan een vir een uit, ongeveer twee per sekonde: 1000 QSO's neem ongeveer tien minute. **Ferma** (Stop) onderbreek dit; die volgende keer gaan dit voort van waar jy was.
+
+Duplikate en QSO's met «Non contare» (Moenie tel nie) word nie gestuur nie. 'n QSO wat ná die stuur reggestel is, kom terug by dié wat gestuur moet word. **Invia di nuovo anche i QSO già inviati** (Stuur ook die reeds gestuurde QSO's weer) begin van voor af: QRZ en LoTW herken die dubbele inskrywings.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) is die stasielogboek van OK1MLG. Met **Invia i QSO a QLog** (Stuur QSO's na QLog) (Impostazioni › Rete › QLog (Instellings › Netwerk › QLog)) gaan elke aangetekende QSO ook in QLog se logboek, in alle kompetisies (duplikate nie). **File › Invia tutto il log a QLog** (Lêer › Stuur hele logboek na QLog) stuur die hele logboek en slaan die QSO's oor wat QLog reeds het (dieselfde roepsein, band, modus en minuut): dit kan herhaal word sonder om duplikate te skep. Daar is twee **Metodi** (Metodes):
@@ -1270,12 +1331,12 @@ Kieslys **File › Esporta** (Lêer › Voer uit):
 
 | Item | Lêer |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 met die opskrif en die kategorie van die kompetisie, die verklaarde telling en die QTC's |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | een lêer per band (REG1TEST), nooit verskillende bande in dieselfde lêer nie: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, in die vouer wat jy kies; die modus van elke QSO in SSB/CW word uit die twee rapporte afgelei (2 syfers = foon, 3 syfers = CW): 1 SSB, 2 CW, 3 gestuur SSB en ontvang CW, 4 gestuur CW en ontvang SSB. Vir 'n gemengde QSO is dit genoeg om die ontvangde rapport reg te stel |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (QSL-etikette (CSV vir druk)…) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (Opsomming van telling…) | `NOMINATIVO_CONTEST_riepilogo.txt`: QSO's, punte en vermenigvuldigers per band, duplikate, QTC, ODX, telling |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = dag van die eerste QSO), Cabrillo 3 met die opskrif en die kategorie van die kompetisie, die verklaarde telling en die QTC's |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | een lêer per band (REG1TEST), nooit verskillende bande in dieselfde lêer nie: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, in die vouer wat jy kies; die modus van elke QSO in SSB/CW word uit die twee rapporte afgelei (2 syfers = foon, 3 syfers = CW): 1 SSB, 2 CW, 3 gestuur SSB en ontvang CW, 4 gestuur CW en ontvang SSB. Vir 'n gemengde QSO is dit genoeg om die ontvangde rapport reg te stel |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (QSL-etikette (CSV vir druk)…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (Opsomming van telling…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO's, punte en vermenigvuldigers per band, duplikate, QTC, ODX, telling |
 
 Besonderhede van die Cabrillo, volgens die reëls:
 
@@ -1292,7 +1353,7 @@ Die logboek word by die organiseerder ingedien via sy webwerf of per e-pos, met 
 
 ### Die EDI-logboeke vir indiening voorberei
 
-**File › Prepara i log EDI per l'invio…** (Lêer › Berei EDI-logboeke vir indiening voor…) skryf dadelik een EDI-lêer vir elke gewerkte band in `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (met **Cambia cartella…** (Verander vouer…) kies jy 'n ander een), plus die verslag `NOMINATIVO_CONTEST_controllo.txt`, en kontroleer hulle soos die nasienrobotte doen (IARU/ARI-robot, VHFcc, UBN-verslae). Bo die opsomming per band: QSO's, duplikate, punte, telling, ODX, afdeling en kategorie. Daaronder die bevindings, band vir band en eers die foute: ontbrekende, ongeldige of 4-karakter-lokators; lokator wat verskil van dié in die databasisse (call history, MasterVHF, CALL3, vhf.csv: albei word gewys) of van dié wat dieselfde stasie op 'n ander band gegee het; lokator gelyk aan joune; frekwensie buite die band van die lêer; ongemerkte duplikate; QSO's buite die datums of langer as die duur van die kompetisie; RST en volgnommers wat ontbreek, nie numeries is nie, herhaal word of gapings het; moduskode wat nie met die RST's klop nie; ongeldige roepseine; onvolledige opskrif (PCall, PWWLo, PSect, PBand, RName, e-pos in RHBBS, operateurs vir multi-operateur, TName); punte, totale en ODX herbereken; ongewone afstande op die mikrogolwe. In Europa word die lokator nie tydens die kompetisie verander nie: 'n QSO wat met 'n ander lokator gestuur is, of lêers van verskillende bande met verskillende PWWLo, is foute. 'n Klik op 'n bevinding kies die QSO in die logboek (dubbelklik op die logboek om dit reg te stel); dan **Ricontrolla e riscrivi** (Kontroleer weer en herskryf). As die afdeling van die reëls nie gekies is nie, sê die venster so en **Dati e categoria…** (Data en kategorie…) laat jou dit kies. **Apri cartella** (Maak vouer oop) wys die lêers wat gereed is om na die kompetisie se webwerf op te laai.
+**File › Prepara i log EDI per l'invio…** (Lêer › Berei EDI-logboeke vir indiening voor…) skryf dadelik een EDI-lêer vir elke gewerkte band in `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (met **Cambia cartella…** (Verander vouer…) kies jy 'n ander een), plus die verslag `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, en kontroleer hulle soos die nasienrobotte doen (IARU/ARI-robot, VHFcc, UBN-verslae). Bo die opsomming per band: QSO's, duplikate, punte, telling, ODX, afdeling en kategorie. Daaronder die bevindings, band vir band en eers die foute: ontbrekende, ongeldige of 4-karakter-lokators; lokator wat verskil van dié in die databasisse (call history, MasterVHF, CALL3, vhf.csv: albei word gewys) of van dié wat dieselfde stasie op 'n ander band gegee het; lokator gelyk aan joune; frekwensie buite die band van die lêer; ongemerkte duplikate; QSO's buite die datums of langer as die duur van die kompetisie; RST en volgnommers wat ontbreek, nie numeries is nie, herhaal word of gapings het; moduskode wat nie met die RST's klop nie; ongeldige roepseine; onvolledige opskrif (PCall, PWWLo, PSect, PBand, RName, e-pos in RHBBS, operateurs vir multi-operateur, TName); punte, totale en ODX herbereken; ongewone afstande op die mikrogolwe. In Europa word die lokator nie tydens die kompetisie verander nie: 'n QSO wat met 'n ander lokator gestuur is, of lêers van verskillende bande met verskillende PWWLo, is foute. 'n Klik op 'n bevinding kies die QSO in die logboek (dubbelklik op die logboek om dit reg te stel); dan **Ricontrolla e riscrivi** (Kontroleer weer en herskryf). As die afdeling van die reëls nie gekies is nie, sê die venster so en **Dati e categoria…** (Data en kategorie…) laat jou dit kies. **Apri cartella** (Maak vouer oop) wys die lêers wat gereed is om na die kompetisie se webwerf op te laai.
 
 ## 15. Instellings, een venster op 'n slag
 
@@ -1453,7 +1514,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Alt+W | maak die invoerreël skoon |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | ontdoen die laaste wysiging aan die logboek |
-| Ctrl+Z | QTC-modus (net in kompetisies met QTC's) |
+| Ctrl+Z | QTC-sessie (WAE-kompetisies): ontvangs, dan uitsending, dan toe |
 | Alt+Q | QTC-venster van die WAE: ontvangs, of stuur van die reeks van buite Europa |
 | Shift+Alt+Q | vra «QTC?» in CW of RTTY |
 | Ctrl+K, Alt+K | in CW die CW-sleutelbord; in RTTY die paneel vir vrye teks |
@@ -1674,8 +1735,8 @@ Onder, langs die oortjie **Aircraft scatter**, is daar vier hulpoortjies vir die
 Die oortjie **Panadapter** (onder, langs **Aircraft scatter**) wys dieselfde panadapter as YA-CONTEST — spektrum, waterval, zoem, vaste skaal, kleure, cluster-etikette, ON4KST-klets (in pers) en skimmer — maar op die tweede skerm, saam met die klets. **Stacca in una finestra** (Maak los in 'n venster) skuif dit na 'n aparte venster; as jy dit toemaak, keer dit terug na die oortjie.
 
 - **Slegs een program op 'n slag gebruik die SDR.** **Apri il panadapter** (Maak die panadapter oop) vra die SDR van YA-CONTEST: daar sluit die panadapter (en die CW-ontvangs vanaf die SDR) en die SDR maak in die module oop. As jy die panadapter in YA-CONTEST weer oopmaak, sluit die module syne en die SDR gaan terug na die hoofprogram; as die module gesluit word, raak die SDR vry. Om die SDR altyd in die hoofprogram te hou, verwyder die regmerkie by **Panadapter nel modulo VHF** (Panadapter in die VHF-module) in **Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter): die module kry 'n nee met die rede.
-- **Bron en instellings** (SDRplay of IC-7610, winste, transverter, verskuiwing en omkering van die IC-7610, kanale en drempel van die skimmer) bly dié van YA-CONTEST: die module ontvang hulle met die skakel. Vanuit die module kies jy slegs watervalspoed, gemiddelde, kleure, skaal, spots en skimmer.
+- **Bron en instellings** (SDRplay, IC-7610, TCI of ExtIO, winste, transverter, verskuiwing en omkering van die IC-7610, kanale en drempel van die skimmer) bly dié van YA-CONTEST: die module ontvang hulle met die skakel. Vanuit die module kies jy slegs watervalspoed, gemiddelde, kleure, skaal, spots en skimmer.
 - **Die klieke word deur YA-CONTEST uitgevoer**: klik = QSY, regsklik = split (TX op die geklikte frekwensie; regsklik op die rooi lyn = split af), klik op 'n etiket = QSY en roepsein in die veld soos in die bandmap. Dieselfde reëls as in die hoofprogram geld: geen uitsending in die bakensegmente nie, geen opdrag tydens uitsending nie.
-- **CW-skimmer**: loop in die module op die I/Q wat die module ontvang; die roepseine gaan na die YA-CONTEST-bandmap (SKM, bakens in amber) en kom as etikette terug op die panadapter.
+- **CW- en RTTY-skimmer**: loop in die module op die I/Q wat die module ontvang, elk met sy eie blokkie; die roepseine gaan na die YA-CONTEST-bandmap (SKM, bakens in amber) en kom as etikette terug op die panadapter.
 
 **IC-7610 bo 50 MHz.** Die IC-7610 ontvang tot 60 MHz (HF en 6 m). Vanaf 4 m en hoër (70, 144, 432 MHz…) is die radio se transverter nodig (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Instellings › Radio, keyer en klank… › Transverter › Op die radio)): die skaal wys dan die ware frekwensie (MF + ossillator) en die klieke gaan terug na die MF. As die transverter ontbreek, of sy ossillator die band nie binne die radio se dekking bring nie, verskyn in plaas van die skaal die waarskuwing «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 bo 50 MHz: die transverter is nodig … vir die band …) met die knoppie **Apri le impostazioni…** (Maak die instellings oop…) (dit maak die oortjie Transverter in YA-CONTEST oop); die skimmer stop totdat die skaal waar is. Dieselfde reël geld in die YA-CONTEST-panadapter.

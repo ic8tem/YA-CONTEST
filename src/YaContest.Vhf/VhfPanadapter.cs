@@ -22,6 +22,7 @@ sealed class VhfPanadapterHost : IPanadapterHost
     public string WaitText => _e.WaitText;
     public string? ScaleWarning => _e.ScaleWarning;
     public bool CenterFollowsRig => _e.FromIcom;
+    public bool FromScope => false;
     public double RigKHz => _e.Rig.FreqKHz;
     public double? SplitTxKHz => _e.Rig.Split && _e.Rig.TxKHz > 0 ? _e.Rig.TxKHz : null;
     public double IfToRfKHz(double ifHz) => _e.IfToRfKHz(ifHz);
@@ -80,7 +81,7 @@ public sealed class VhfPanadapter : UserControl
         _link.RigChanged += r => Dispatcher.UIThread.Post(() => OnRig(r));
         _link.PanSpotsChanged += () => Dispatcher.UIThread.Post(() => _panel?.View.RefreshSpots());
         _engine.Row += (row, c, rate) => _panel?.PostRow(row, c, rate);
-        _engine.SkimmerSpot += (sp, rf) => _link.SkimSpot(new VhfLinkSkimSpot { Call = sp.Call, Loc = sp.Locator, FreqKHz = rf, Wpm = sp.Wpm, SnrDb = sp.SnrDb, Beacon = sp.Beacon, Repeated = sp.Repeated, Calling = sp.Calling, Weak = sp.Weak });
+        _engine.SkimmerSpot += (sp, mode, rf) => _link.SkimSpot(new VhfLinkSkimSpot { Mode = mode, Call = sp.Call, Loc = sp.Locator, FreqKHz = rf, Wpm = sp.Wpm, SnrDb = sp.SnrDb, Beacon = sp.Beacon, Repeated = sp.Repeated, Calling = sp.Calling, Weak = sp.Weak });
         _engine.StatusChanged += st => Dispatcher.UIThread.Post(() => { if (_state == State.Open) SetStatus(_engine.SourceName + ": " + st); });
         _timer.Tick += (_, _) => OnTick();
         _timer.Start();
@@ -100,7 +101,7 @@ public sealed class VhfPanadapter : UserControl
         if (rig == null) { SetStatus("YA-CONTEST non manda lo stato della radio: aggiorna il programma principale per usare il panadapter qui."); return; }
         _state = State.Claiming; _claimAt = DateTime.UtcNow; _source = rig.Source;
         _open.IsEnabled = false;
-        SetStatus($"Chiedo l'SDR ({(rig.Source == VhfLinkRig.SourceIc7610 ? "IC-7610" : "SDRplay")}) a YA-CONTEST…");
+        SetStatus($"Chiedo l'SDR ({IqSources.Name(rig.Source)}) a YA-CONTEST…");
         _link.ClaimSdr(rig.Source);
     }
 
@@ -121,7 +122,7 @@ public sealed class VhfPanadapter : UserControl
         _open.Content = "Chiudi il panadapter";
         _panel = new PanadapterPanel(_host, _s);
         _engine.SetRowsPerSecond(_s.PanWfRowsPerSec);
-        _engine.UpdateSkimmer(_s.SkimmerOn);
+        _engine.UpdateSkimmer(_s.SkimmerOn, _s.RttySkimmerOn);
         _holder.Child = _panel;
         _detach.IsEnabled = true;
         SetStatus($"{_engine.SourceName} aperto qui (YA-CONTEST ha chiuso il suo panadapter) · clic = QSY · destro = split TX");
@@ -150,7 +151,7 @@ public sealed class VhfPanadapter : UserControl
         }
         if (_state != State.Open || _panel == null) return;
         _engine.SetRowsPerSecond(_s.PanWfRowsPerSec);
-        if (_tick % 2 == 0) _engine.UpdateSkimmer(_s.SkimmerOn);
+        if (_tick % 2 == 0) _engine.UpdateSkimmer(_s.SkimmerOn, _s.RttySkimmerOn);
         _panel.Refresh();
         if (_float != null) _float.Title = "YA-CONTEST VHF — panadapter " + _engine.SourceName;
     }

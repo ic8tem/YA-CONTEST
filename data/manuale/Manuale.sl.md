@@ -24,7 +24,7 @@ Kaj počne, na kratko:
 
 **Glavne zahvale.** Jedro RTTY: IonoTTY avtorja OK2ZAW (GPL-3). Dekoder C: DeepRTTY avtorja e04. Dekoder CW: CWKey avtorja IZ0JNY (GPL-3), soavtor razvoja IC8TEM; DeepCW avtorja e04 (MIT) z ONNX Runtime. CAT in rotatorji: Hamlib (LGPL). Protokoli rotatorjev in CALL3 iz YA-ROT avtorja IC8TEM. Omrežni Icomi: prenos iz wfview. Države: cty.dat avtorja AD1C. Meje con CQ in ITU: HB9HIL (MIT). Vmesnik: Avalonia; pisavi Inter in Roboto Mono. Navdih: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Celoten seznam je v poglavju 19.
 
-> ⚠ Pozor: To je preizkusna različica (0.1.x). Pravila tekmovanj, ki so na seznamu tekmovanj označena z «da verificare» (za preverjanje), je treba pred tekmovanjem primerjati z uradnimi propozicijami.
+> ⚠ Pozor: Pravila tekmovanj, ki so na seznamu tekmovanj označena z «da verificare» (za preverjanje), je treba pred tekmovanjem primerjati z uradnimi propozicijami.
 
 ## 2. Namestitev in prvi zagon
 
@@ -247,11 +247,13 @@ Pisava vmesnika v celoti velja od naslednjega zagona; velikost in pisava z nespr
 
 ### Novo tekmovanje
 
-**File › Nuovo contest…** (Datoteka › Novo tekmovanje…) odpre seznam tekmovanj. V polje **Cerca** (Išči) vpišite del imena ali kode Cabrillo. Vsaka vrstica prikazuje ime, kodo Cabrillo, načine dela, obdobje in različico pravilnika. Desno izberete pas (**Tutti** (Vsa), **HF**, **VHF / UHF / SHF**) in prikaz: **seznam** (dve vrstici na tekmovanje, privzeto) ali **tabela** (ena vrstica na tekmovanje s stolpci Tekmovanje, Cabrillo, Načini dela, Pasovi, Kdaj; klik na naslov stolpca razvrsti, ponovni klik obrne vrstni red; celotno besedilo se prikaže, ko se z miško postavite nanj). Izbrani prikaz ostane. Tekmovanja, namenjena postajam druge države ali taka, v katerih se iz vaše države ne dobijo točke, so prikazana **sivo** z razlogom poleg imena (npr. «in classifica solo stazioni in Germania» – na lestvici samo postaje v Nemčiji, «da fuori W/VE non si fanno punti» – zunaj W/VE se točke ne dobijo); država se določi iz klicnega znaka v **Stazione** (Postaja). Še vedno jih je mogoče izbrati. **Apri** (Odpri) ali dvoklik: tekmovanje se odpre z novim dnevnikom `CODICE_AAAAMMGG_HHMM.yalog` v mapi dnevnikov.
+**File › Nuovo contest…** (Datoteka › Novo tekmovanje…) odpre seznam tekmovanj. V polje **Cerca** (Išči) vpišite del imena ali kode Cabrillo. Seznam je tabela z eno vrstico na tekmovanje: **Data** (Datum: naslednji termin), **Contest** (Tekmovanje), **Cabrillo / titolo EDI** (Cabrillo / naslov EDI: ime, zapisano v datoteki dnevnika), **Modi** (Načini dela), **Bande** (Pasovi), **Ore** (Ure). Klik na naslov stolpca razvrsti, ponovni klik obrne vrstni red; privzeto je razvrščeno po datumu, od danes naprej, izbira pa ostane. Datum v navadni pisavi je objavljeni datum; **≈** pomeni, da je izračunan po pravilu tekmovanja (npr. «drugi polni konec tedna v marcu») in ga je treba še potrditi; ležeče so tekmovanja, za katera je znan samo mesec («giorno da fissare» – dan še ni določen), in na dnu tista, za katera je znana samo že pretekla izvedba. Če se z miško ustavite na vrstici, se prikaže besedilo pravilnika. Desno izberete pas (**Tutti** (Vsa), **HF**, **VHF / UHF / SHF**) in datume (**Tutte le date** (Vsi datumi), **Solo date accertate** (Samo potrjeni datumi), **Prossimi 30 giorni** (Naslednjih 30 dni)). Tekmovanja, namenjena postajam druge države ali taka, v katerih se iz vaše države ne dobijo točke, so prikazana **sivo** z razlogom poleg imena (npr. «in classifica solo stazioni in Germania» – na lestvici samo postaje v Nemčiji, «da fuori W/VE non si fanno punti» – zunaj W/VE se točke ne dobijo); država se določi iz klicnega znaka v **Stazione** (Postaja). Še vedno jih je mogoče izbrati.
 
 Ob zagonu program znova odpre zadnje tekmovanje in zadnji dnevnik. Če se tekmovanje odpre brez določenega dnevnika, je datoteka `CODICE_AAAA.yalog`.
 
-**File › Apri log…** (Datoteka › Odpri dnevnik…) odpre obstoječi dnevnik `.yalog`; tekmovanje se izpelje iz imena datoteke (del pred prvim «_»).
+**Osnovni podatki pred začetkom.** Ko tekmovanje izberete z **Avanti** (Naprej) ali z dvoklikom, se odpre obrazec s podatki, ki bodo zapisani v Cabrillo ali EDI: klicni znak, lokator, cone, moč, antena, naslov, podatki, ki jih to tekmovanje uporablja v izmenjavi (provinca, sekcija, IOTA, članska številka), pasovi in načini dela, ime, e-pošta, klub, operaterji, kategorija ali sekcija EDI. Vpisane so že vrednosti, ki ste jih v tem tekmovanju nazadnje uporabili, sicer pa splošne; **Rimetti i dati di Impostazioni › Stazione** (Povrni podatke iz Nastavitve › Postaja) vrne slednje. Če spremenite klicni znak (npr. EA8/IC8XYZ), se cone preračunajo. Ime datoteke, ki bo ustvarjena, je izpisano pod lokatorjem. **Apri il contest** (Odpri tekmovanje) ustvari dnevnik; z **Annulla** (Prekliči) ostane odprt prejšnji.
+
+**File › Apri log…** (Datoteka › Odpri dnevnik…) odpre obstoječ dnevnik `.yalog`: tekmovanje, klicni znak, lokator in kategorija so spet tisti, s katerimi je bil narejen, ker so zapisani v dnevniku.
 
 Ob odprtju tekmovanja:
 
@@ -262,11 +264,11 @@ Ob odprtju tekmovanja:
 
 ### Datoteka dnevnika
 
-Dnevnik `.yalog` je besedilna datoteka, v katero se samo dopisuje: vsak vnos, sprememba, izbris in QTC je vrstica, ki se takoj zapiše na disk. Če se računalnik ugasne, se izgubi največ zveza, ki je v delu; vrstica, ki po sesutju ostane napol zapisana, se pri ponovnem branju preskoči. **File › Apri cartella dei log** (Datoteka › Odpri mapo dnevnikov) odpre mapo.
+Dnevnik `.yalog` je besedilna datoteka, v katero se samo dopisuje: vsak vnos, sprememba, izbris in QTC je vrstica, ki se takoj zapiše na disk. Imenuje se `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` (tekmovanje, klicni znak, lokator, datum, ura), na primer `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» postane «-»): dva dnevnika istega tekmovanja, eden od doma in eden s premične lokacije, se ločita po imenu. Če pri odprtem dnevniku popravite klicni znak ali lokator, se spremeni tudi ime datoteke (ne pri delu več operaterjev). V prvi vrstici so osnovni podatki dnevnika. Dnevniki, narejeni s prejšnjimi različicami, obdržijo svoje ime in dobijo podatke, ko jih prvič odprete. Če se računalnik ugasne, se izgubi največ zveza, ki je v delu; vrstica, ki po sesutju ostane napol zapisana, se pri ponovnem branju preskoči. **File › Apri cartella dei log** (Datoteka › Odpri mapo dnevnikov) odpre mapo.
 
 ### Podatki in kategorija tega tekmovanja
 
-**Impostazioni › Dati e categoria di questo contest…** (Nastavitve › Podatki in kategorija tega tekmovanja…) vsebuje glavo Cabrillo, EDI in spletni rezultat. Zgoraj **Stazione in questo contest** (Postaja v tem tekmovanju): klicni znak in lokator, uporabljena samo v tem tekmovanju (privzeto sta splošna iz **Impostazioni › Stazione** (Nastavitve › Postaja); na primer priložnostni klicni znak ali lokator pri delu s premične lokacije). V traku radia se pred frekvenco prikažeta klicni znak in lokator odprtega tekmovanja. Vsako tekmovanje ima lastne vrednosti; prvič se prevzamejo trenutne.
+**Impostazioni › Dati e categoria di questo contest…** (Nastavitve › Podatki in kategorija tega tekmovanja…) vsebuje glavo Cabrillo, EDI in spletni rezultat. Zgoraj **Stazione in questo contest** (Postaja v tem tekmovanju): klicni znak in lokator, uporabljena samo v tem tekmovanju (privzeto sta splošna iz **Impostazioni › Stazione** (Nastavitve › Postaja); na primer priložnostni klicni znak ali lokator pri delu s premične lokacije). V traku radia se pred frekvenco prikažeta klicni znak in lokator odprtega tekmovanja. To so isti podatki kot v obrazcu, ki se odpre pred novim tekmovanjem, in **pripadajo odprtemu dnevniku**: njihova sprememba ne vpliva na druge dnevnike. Tisti, ki so enaki splošnim, sledijo **Impostazioni › Stazione**, če jih spremenite tam.
 
 | Polje | Kaj naredi |
 |---|---|
@@ -283,6 +285,10 @@ Dnevnik `.yalog` je besedilna datoteka, v katero se samo dopisuje: vsak vnos, sp
 | Tempo (čas) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (samo če jih pravilnik dovoljuje) |
 
 Kategorija pri delu več operaterjev služi tudi za izbiro pravil oddajanja (poglavje 12). Z overlayem **CLASSIC** (CQ WW in CQ WPX) program sam izračuna tudi rezultat Classic poleg običajnega (poglavje 5, *Ure delovanja in premori*); brez besede CLASSIC v kategoriji ga ne računa. Cabrillo vsebuje kategorijo, ki ste jo izbrali. V IOTA že shranjena beseda DXPEDITION ostane.
+
+**Dnevnik postaje.** **File › Log di stazione** (Datoteka › Dnevnik postaje) odpre vsakdanji dnevnik zunaj tekmovanj: ena sama datoteka, `STATION_log.yalog`, ki se nikoli ne konča. Nima rezultata, množiteljev ne podvojenih zvez. Vpisujejo se klicni znak, raporti, ime, QTH in opombe; pod polji piše «Mai collegato» (Še nikoli delana) ali pa kolikokrat in kdaj ste to postajo že delali.
+
+**File › Copia questo contest nel log di stazione** (Datoteka › Kopiraj to tekmovanje v dnevnik postaje) doda zveze odprtega tekmovanja in preskoči tiste, ki so tam že vpisane.
 
 ## 5. Vnos zvez
 
@@ -582,7 +588,7 @@ Pod sprejetim besedilom je, samo v RTTY, polje z 2–3 vrsticami za pisanje pros
 
 | Tipka | Kaj naredi |
 |---|---|
-| Enter | odda napisano besedilo (z novo vrstico pred in za njim, če je vklopljeno ustrezno polje makrov RTTY) in izprazni polje |
+| Enter ali rdeči gumb **TX** v podoknu | odda napisano besedilo (z novo vrstico pred in za njim, če je vklopljeno ustrezno polje makrov RTTY) in izprazni polje |
 | Shift+Enter | nova vrstica znotraj polja, brez oddajanja |
 | Esc | izprazni polje |
 | Ctrl+K, Alt+K | v RTTY premakneta kazalec v polje |
@@ -663,7 +669,11 @@ Besede, pretvorjene z desno tipko, so prikazane oranžno.
 
 ### QTC v WAE v RTTY
 
-Z vklopljenim načinom QTC (Ctrl+Z) in podoknom na «Ricezione» (Sprejem) vrstice `hhmm NOMINATIVO numero` iz sprejetega besedila same izpolnijo tabelo QTC (poglavje 9). Če pa je odprto **okno QTC** (Alt+Q) v sprejemu, klik na vrstico sprejetega besedila to v celoti prekopira v prvo prosto vrstico okna: ustrezajo `1234 DL1ABC 567`, `1234/DL1ABC/567`, `1234-DL1ABC-567` (čas 3–4 števke, številka 1–4 števke); klik na `QTC 3/10` izpolni serijo. Obliko vrstic bo mogoče prilagoditi obliki drugih programov.
+Ko je seja QTC odprta (Ctrl+Z) v sprejemu, vrstice sprejetega besedila same izpolnijo tabelo, bodisi s presledki (`0000 IC8TEM 999`), z vezaji (`0000-IC8TEM-999`) ali s poševnicami; glava `QTC 43/8` izpolni serijo.
+
+Vrstice išče majhna **nevronska mreža**, ki teče na računalniku, brez interneta: uro, klicni znak in številko prepozna tudi, kadar je kakšen znak popačen ali je okoli drugo besedilo. Vrstice, o katerih je prepričana, postanejo zelene, druge **rumene**: poglejte besedilo, nato potrdite z **OK** ali zahtevajte **AGN**. Če ista vrstica pride dvakrat različno, ostane rumena, dokler se kopiji ne ujemata.
+
+> ⚠ Pozor: Pri veliko napakah v sprejemu je lahko napačna tudi zelena vrstica: znak, ki se je spremenil v drug možen znak (DL5JS → DL6JS), se iz besedila ne vidi. Če ste v dvomih, zahtevajte AGN. Mreža je naučena na računalniško ustvarjenem besedilu RTTY, ne na posnetkih z etra.
 
 ## 9. SSB, glasovna sporočila in QTC
 
@@ -737,28 +747,63 @@ V praksi: pri **močnih in srednjih** signalih je poslušanje veliko manj utruja
 
 ### QTC (WAE)
 
-V tekmovanjih WAE podokno **QTC (WAE)** služi za pošiljanje in sprejemanje QTC. **Ctrl+Z** vklopi in izklopi način QTC, tudi iz samega podokna; če je podokno na zavihku, se zavihek premakne v ospredje.
+V tekmovanjih WAE se **seja QTC** odpre s **Ctrl+Z**; dokler je zaprta, njeno podokno ni vidno. Vsak Ctrl+Z preide v naslednje stanje: **sprejem**, **oddaja**, zaprta. Smeri, ki jih pravila ne dovoljujejo, se preskočijo: v CW in SSB ima evropska postaja samo sprejem, postaja zunaj Evrope samo oddajo. Za miško sta poleg polj dva gumba, **Ricevi QTC** (Sprejmi QTC) in **Trasmetti QTC** (Oddaj QTC), samo v tekmovanjih WAE; vklopljeni je zelen, ponovni klik sejo zapre.
 
-| Element | Kaj naredi |
+Postaja, od katere sprejemate ali ki ji pošiljate, je tista v polju **Nominativo** (Klicni znak) spodaj levo.
+
+**Serija.** `QTC 43/8` pomeni: serija številka 43 z 8 QTC. Prva številka šteje serije od 1 naprej in jo določi pošiljatelj; z zaporednimi številkami zvez nima nič. Pri oddaji jo vpiše program, pri sprejemu jo vpišete vi (ali pa jo program prebere iz besedila RTTY).
+
+**Barve.** Vsako polje je rdeče, če podatek manjka, rumeno, če se ne ujema ali ga je treba preveriti, **zeleno, ko je podatek verjeten**: ura med 0000 in 2359, verjeten klicni znak, številka z 1 do 4 števkami. Zeleno pomeni «zapisano na možen način», ne «pravilno sprejeto»: 5, slišana kot 6, ostane zelena. Pri sprejemu klicni znak, ki ga ni ne v MASTER.SCP ne v dnevniku, ostane rumen; če je pravilen, se vrstica vseeno shrani.
+
+**Sprejem**
+
+| Gumb | Kaj naredi |
 |---|---|
-| Stazione (postaja) | s kom izmenjujete QTC; ob vklopu se izpolni s klicnim znakom iz polja |
-| Serie/n (serija/n) | številka serije in število vrstic (npr. 12/7) |
-| Invio / Ricezione (pošiljanje / sprejem) | ali QTC pošiljate ali sprejemate |
-| informacijska vrstica | QTC, izmenjani s to postajo, in koliko jih še ostane (maksimum po pravilih, 10 v WAE) |
-| 10 vrstic | hhmm, klicni znak, številka |
-| Prepara dal log (pripravi iz dnevnika) | izpolni vrstice z zvezami, ki še niso bile poslane kot QTC (ne s samo postajo), do preostalega maksimuma; izpolni serijo in preklopi na Invio. Če je polje «Stazione» prazno, izbere zadnjo postajo iz dnevnika, ki ji je po pravilih dovoljeno poslati QTC; če to ni mogoče, pove, zakaj. Enako se zgodi ob preklopu na Invio s praznimi vrsticami |
-| Trasmetti righe (oddaj vrstice) | odda `QTC serie serie` in vrstice; če so vrstice prazne, jih najprej pripravi in odda ob naslednjem kliku |
-| Registra serie (shrani serijo) | shrani QTC in izprazni vrstice |
+| Pronto (pripravljen) | sporoči, da lahko sprejemate (`QRV`) |
+| Intest. AGN (glava AGN) | znova zahteva glavo, torej serijo in število QTC |
+| AGN 1 … AGN 10 | znova zahteva to vrstico; ko prispe, nadomesti prejšnjo |
+| AGN mancanti (AGN manjkajoče) | hkrati zahteva vse manjkajoče ali rumene vrstice; s številkami na levi sami izberete, katere |
+| Tutto AGN (vse AGN) | znova zahteva celotno serijo |
+| Roger | potrdi vrstico; v CW in SSB se odda samodejno z Enter na številki |
+| OK | v RTTY: rumena vrstica je v redu taka, kot je |
+| Salva (shrani) | vpiše QTC v dnevnik |
 
-Pred shranjevanjem se preveri: klicni znak postaje, serija «številka/vrstice» z dejansko izpolnjenimi vrsticami, veljavni časi hhmm (3 števke postanejo 4 z ničlo spredaj), prisotnost številke, omejitev na postajo. QTC se upoštevajo v točkah in v Cabrillu.
+V **CW** in **SSB** vpišite narekovano vrstico in pritisnite **Enter** na številki: odda se roger (v CW samo `R`) in kazalec se premakne v naslednjo vrstico. V SSB roger izgovorite sami ali pa ga pove datoteka WAV, ki jo izberete z desnim klikom na gumb. V **RTTY** se vrstice same izpolnijo iz sprejetega besedila (glejte poglavje RTTY).
 
-**QTC v dnevniku.** Vsak QTC ima v dnevniku svojo vrstico, po časovnem zaporedju in v drugi barvi: v stolpcu Modo (način dela) je «QTC», v stolpcu Nominativo (klicni znak) postaja, s katero ste ga izmenjali, v stolpcih izmenjave serija, ura, klicni znak in številka, na koncu pa «QTC ricevuto» (sprejeti QTC) ali «QTC mandato» (poslani QTC). Z dvoklikom ali desnim klikom ga popravite, z Delete izbrišete; Ctrl+Shift+Z razveljavi spremembo.
+**Oddaja.** Ob odprtju so vrstice že pripravljene z najstarejšimi še ne predanimi zvezami: največ 10 na postajo, nikoli zveze s samo postajo.
+
+| Gumb | Kaj naredi |
+|---|---|
+| Pronto? (pripravljen?) | vpraša, ali je druga postaja pripravljena (`QRV QTC?`, v RTTY `R U QRV BK`) |
+| Manda intest. (pošlji glavo) | pošlje ali ponovi glavo |
+| Manda 1 … Manda 10 (pošlji 1 … pošlji 10) | pošlje ali ponovi to vrstico; ✓ = že poslana |
+| Manda tutto (pošlji vse) | samo RTTY: glava, vse vrstice in zahteva za potrditev |
+| Manda scelte (pošlji izbrane) | ponovi vrstice, izbrane s številkami na levi |
+| Prepara dal log (pripravi iz dnevnika) | znova sestavi serijo |
+| Salva (shrani) | vpiše QTC v dnevnik |
+
+V CW in SSB gre vrstica za vrstico: Enter pošlje vrstico in preide na naslednjo, vi počakate na roger. V SSB berete sami; če imate datoteke WAV s črkami in števkami, to naredi program.
+
+V RTTY se vsak QTC odda **v svoji vrstici**:
+
+```
+QTC 1/10 QTC 1/10
+0648-DG6CHI-00
+0650-DL5JS-042
+QSL?? BK DE IC8TEM K
+```
+
+**Shranjevanje.** Šele z gumbom «Salva» se QTC vpišejo v dnevnik in rezultat naraste: 1 točka na QTC, za obe postaji. Pred tem se preverijo klicni znak, serija, ure, številke, dvojniki in omejitev 10 na postajo. Če je vrstic manj od napovedanih, vas program opozori; še enkrat pritisnite «Salva», da obdržite sprejete. V datoteki Cabrillo so zapisani kot vrstice `QTC:`.
+
+Besedila za roger, AGN, pripravljenost in zaključek spremenite z desnim klikom na ustrezni gumb.
+
+**QTC v dnevniku.** Vsak QTC ima v dnevniku svojo vrstico, po časovnem zaporedju in v drugi barvi: v stolpcu Modo (način dela) je «RQTC» (sprejet) ali «SQTC» (poslan), kot v N1MM, v stolpcu Nominativo (klicni znak) postaja, s katero ste ga izmenjali, v stolpcih izmenjave serija, ura, klicni znak in številka, na koncu pa «QTC ricevuto» (sprejeti QTC) ali «QTC mandato» (poslani QTC). Z dvoklikom ali desnim klikom ga popravite, z Delete izbrišete; Ctrl+Shift+Z razveljavi spremembo.
 
 **Okno QTC (Alt+Q).** Odpre ločeno okno za klicni znak v polju ali, če je prazno, za zadnjo zvezo. Za evropsko postajo se odpre v načinu **Ricezione** (sprejem): serija že ima število možnih vrstic (npr. «/10» ali «/3», če ste jih že sprejeli 7) in kazalec na številki serije, ki jo določi pošiljatelj; vrstice nad omejitvijo 10 QTC na postajo so onemogočene. V CW in SSB vpisujte narekovane vrstice (Enter na številki = naslednja vrstica); v RTTY kliknite na vrstice sprejetega besedila ali jih prilepite v polje «Riga» (vrstica). **Ctrl+Enter** shrani serijo. Zunaj Evrope (ali ko izberete «Invio» – pošiljanje) okno pripravi naslednjo serijo iz **čakalne vrste** še ne predanih zvez: največ 10, nikoli zvez s samo postajo, v okviru QTC, ki z njo še ostanejo, s številko serije, ki sledi zadnji poslani; **Trasmetti serie** (oddaj serijo) jo pošlje (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (označi kot predane) jo shrani in pripravi naslednjo.
 
 **Opomnik.** Po zvezi s postajo, ki vam še lahko da QTC, se prikaže «QTC? 3 ancora possibili con W1AW» (še 3 možni z W1AW); **Shift+Alt+Q** pošlje «QTC?» v CW ali RTTY (v foniji se vpraša z glasom). Med vpisovanjem klicnega znaka vrstica pod polji navaja «QTC: 7 ricevuti, 3 ancora possibili» (7 sprejetih, še 3 možni).
 
-**Smer QTC.** CW in SSB: samo od zunajevropskih postaj k evropskim. RTTY: pravila DARC (§12) pravijo «Only QTC traffic must be performed between different continents», torej med postajami različnih celin; za evropsko postajo je to isto kot «samo s preostalim svetom». QTC v napačni smeri se označi, ne blokira.
+**Smer QTC.** CW in SSB: samo od zunajevropskih postaj k evropskim. RTTY: pravila DARC (§12) pravijo «Only QTC traffic must be performed between different continents», torej med postajami različnih celin; za evropsko postajo je to isto kot «samo s preostalim svetom». Evropska postaja jih torej lahko v RTTY izmenjuje z vsem svetom zunaj Evrope, pravila pa dovoljujejo na primer tudi Japonska–Združene države: program sledi pravilom.
 
 **Utež množiteljev.** V WAE nova država velja ×4 na 80 m, ×3 na 40 m in ×2 na 20, 15 in 10 m: vrstica pod polji in band map to prikazujeta («+4 molt.»). Za evropske postaje se W, VE, VK, ZL, ZS, JA, BY, PY in azijska Rusija štejejo po klicnih območjih: prenosna K1ABC/6 velja za območje za poševnico (W6).
 
@@ -796,7 +841,7 @@ Pri omrežnih postajah Icom in Kenwood vpišite IP naslov, vrata (0 = standardna
 **Kot v IP-TRX-CTRL.** Neposredna povezava z omrežnimi postajami uporablja nekaj rešitev iz IP-TRX-CTRL (avtorja IC8TEM):
 - Icom: v zahtevi za tokove gre vedno celoten identifikator postaje (16 bajtov), kot v IP-TRX-CTRL in MSHV-IC8TEM: to potrebuje IC-7300MK2;
 - Icom: zvok se nikoli ne zahteva pri 24 kHz (postaje to kombinacijo sprejmejo, potem pa zvoka ne pošiljajo): uporablja se 16 ali 48 kHz;
-- Icom: **spektroskop postaje** (ukaz CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) prihaja po omrežnem toku CI-V in postane panadapter: v **Impostazioni › Radio › Panadapter › Sorgente** (Nastavitve › Postaja › Panadapter › Vir) izberite «Spettro della radio» (Spekter postaje). Vrstice spektroskopa ne pridejo do Hamliba. Če jih postaja neha pošiljati (spremembe v nastavitvah spektroskopa), jih program po 5 sekundah znova vklopi. IC-905 zaenkrat nima spektroskopa prek omrežja;
+- Icom: **spektroskop postaje** (ukaz CI-V 27 00, IC-9700, IC-7610, IC-7760, IC-7300MK2, IC-705) prihaja po omrežnem toku CI-V in postane panadapter: v **Impostazioni › Radio › Panadapter › Sorgente** (Nastavitve › Postaja › Panadapter › Vir) izberite «Spettro della radio» (Spekter postaje). Vrstice spektroskopa ne pridejo do Hamliba. Če jih postaja neha pošiljati (spremembe v nastavitvah spektroskopa), jih program po 5 sekundah znova vklopi;
 - Kenwood TS-890S: zvok proti postaji gre oslabljen (0,09, meritev iz open890rc, prevzeta v IP-TRX-CTRL), ker postaja doseže polni odklon precej pred polnim PCM. Prvič preverite ALC.
 
 ### Oddaljena postaja z IP-TRX-CTRL
@@ -857,6 +902,11 @@ Kot v NBMODES-IC8TEM lahko sprejemnik SDRplay (RSP1A, RSPdx, RSPduo…) dopolni 
 
 > ℹ Opomba: Diversity deluje z zvokom postaje iz zvočne kartice. Pri omrežnih postajah (zvok prek LAN) se lahko uporablja samo SDR.
 
+**TCI in ExtIO.** Viri I/Q za panadapter in skimmerje so štirje: SDRplay, IC-7610 (spodaj), TCI in ExtIO. Izberejo se v **Impostazioni › Radio, keyer e audio… › Panadapter › Sorgente I/Q** (Nastavitve › Radio, keyer in zvok… › Panadapter › Vir I/Q).
+
+- **TCI (SunSDR in združljivi)**: I/Q prihaja iz ExpertSDR prek omrežja, brez drugih programov. V ExpertSDR omogočite TCI, preverite **Indirizzo TCI** (Naslov TCI), nato izberite **TCI: ricevitore** (TCI: sprejemnik; 0 = prvi) in **TCI: larghezza dell'I/Q** (TCI: širina I/Q; 48, 96, 192 ali 384 kHz). Sredina spektra je tista iz ExpertSDR; YA-CONTEST jo premakne samo, če frekvenca postaje pade iz sprejemanega pasu. Če se povezava prekine, program sam poskusi znova.
+- **ExtIO (DLL za Winrad/HDSDR, samo Windows)**: v **ExtIO: DLL del ricevitore** (ExtIO: DLL sprejemnika) vpišite pot do 32- ali 64-bitne knjižnice DLL, ki jo da proizvajalec. DLL ni vključen v YA-CONTEST in teče v ločenem programu: če zamrzne, dnevnik deluje naprej. **ExtIO: finestra della DLL** (ExtIO: okno DLL) pokaže njegove kontrole (ojačanje, antena, frekvenca vzorčenja); njegove nastavitve se shranijo za naslednjič.
+
 **Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…** (Pogled › Panadapter (SDRplay / IC-7610)…) odpre ločeno okno (lahko ga premaknete na drug zaslon) s spektrom (zgoraj) in slapom (spodaj) celotnega pasu, ki ga sprejema SDR (privzeto 192 kHz), tudi zunaj CW: če SDR še ne teče, se vklopi zaradi panadapterja.
 
 - lestvica zgoraj je v dejanski frekvenci, tudi s transverterji (postaje ali SDR);
@@ -881,13 +931,17 @@ Kot v NBMODES-IC8TEM lahko sprejemnik SDRplay (RSP1A, RSPdx, RSPduo…) dopolni 
 
 Ob odprtju se slap polni od zgoraj: spodaj je najnižja barva palete, dokler zgodovina ne pride do dna.
 
-**CW skimmer (tekmovanja UKV; z IC-7610 tudi na KV).** V tekmovanjih UKV, dokler SDR sprejema (odprt panadapter ali sprejem CW iz SDR), YA-CONTEST sam dekodira CW v celotnem sprejemanem pasu: najde ozke nosilce nad šumom (najmočnejše najprej, privzeto do 12 hkrati), vsakega dekodira s klasičnim dekoderjem in iz njih pridobi klicne znake. Klicni znak pride v band map samo, če je bil sprejet dvakrat ali enkrat po CQ, TEST ali DE, če ga MASTER.SCP pozna; lokator, oddan takoj za tem, se doda zraven (SKM JN45). Spoti skimmerja imajo pred klicnim znakom **svetlo moder romb** in desno «SKM» s hitrostjo; v panadapterju ima oznaka črtkan okvir, v stranskem stolpcu pa oznako SKM. Frekvenca je dejanska frekvenca nosilca (s transverterji). Klicni znaki, ki se končajo z **/B**, so **svetilniki**, prav tako vsa dekodiranja v segmentih svetilnikov (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): v **jantarni** barvi, ležeče, z napisom «beacon»; niso niti novi niti množitelji, Ctrl+↑/↓ jih preskoči, klik pa samo nastavi postajo za poslušanje, brez klicnega znaka v polju. Polje **Skimmer** v vrstici panadapterja ga vklopi ali izklopi (zraven: odprti kanali in najdeni klicni znaki); v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavitve › Radio, keyer in zvok… › Panadapter) sta tudi število **kanalov** in **najmanjši SNR** (privzeto 10 dB, merjen v kanalu širine približno 100 Hz). Dekodiranje dobro obvlada signale od približno 6 dB nad šumom v 500 Hz; pod tem ali pri močnem QSB in nepravilnem ročnem tipkanju lahko znake izgubi ali zgreši: klicni znak z «?» v band map je morda napačen (ni v MASTER.SCP, je pa tam podoben).
+**CW skimmer.** Na KV in UKV, v tekmovanjih, ki vključujejo CW, in z vsemi štirimi viri I/Q, dokler SDR sprejema (odprt panadapter ali sprejem CW iz SDR), YA-CONTEST sam dekodira CW v celotnem sprejemanem pasu: najde ozke nosilce nad šumom (najmočnejše najprej, privzeto do 24 hkrati), vsakega dekodira s klasičnim dekoderjem in iz njih pridobi klicne znake. **Ni treba, da kdo kliče CQ:** označijo se tudi klicni znaki, prebrani sredi zveze, čeprav z anteno, obrnjeno drugam, slišite samo eno od obeh postaj. Tako lahko obrnete anteno in poskusite eno od njiju narediti. Kdor kliče, ima **poln** romb in napis «CQ»; kdor je v zvezi, ima **prazen** romb in «in QSO» (v zvezi) (ni vedno znano, katera od obeh postaj oddaja: «IK1ABC 599012» pove korespondent postaje IK1ABC). Klicni znak, prebran dvakrat, se vedno vpiše; prebran samo enkrat se vpiše, če je znan: MASTER.SCP, baze lokatorjev, dnevnik, band map, klepet ON4KST. Lokator, oddan takoj za tem, se doda zraven (SKM JN45). Spoti skimmerja imajo pred klicnim znakom **svetlo moder romb** (poln ali prazen) in desno «SKM» s hitrostjo; v panadapterju ima oznaka črtkan okvir, v stranskem stolpcu pa oznako SKM. Frekvenca je dejanska frekvenca nosilca (s transverterji). Klicni znaki, ki se končajo z **/B**, so **svetilniki**, prav tako vsa dekodiranja v segmentih svetilnikov (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): v **jantarni** barvi, ležeče, z napisom «beacon»; niso niti novi niti množitelji, Ctrl+↑/↓ jih preskoči, klik pa samo nastavi postajo za poslušanje, brez klicnega znaka v polju. Polje **Skimmer CW** (CW skimmer) v vrstici panadapterja ga vklopi ali izklopi (zraven: odprti kanali in najdeni klicni znaki); v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavitve › Radio, keyer in zvok… › Panadapter) sta tudi število **kanalov** in **najmanjši SNR** (privzeto 10 dB, merjen v kanalu širine približno 100 Hz). Dekodiranje dobro obvlada signale od približno 6 dB nad šumom v 500 Hz; pod tem ali pri močnem QSB in nepravilnem ročnem tipkanju lahko znake izgubi ali zgreši: klicni znak z «?» v band map je morda napačen (ni v MASTER.SCP, je pa tam podoben).
+
+**RTTY skimmer.** Z istimi štirimi viri v tekmovanjih, ki vključujejo RTTY, najde pare tonov z razmikom 170 Hz in dekodira do 8 postaj hkrati pri 45,45 Bd. Klicni znaki gredo v band map po enakih pravilih kot pri CW skimmerju in s komentarjem «RTTY». Frekvenca spota je frekvenca tona **mark**: s klikom gre postaja na pravo mesto tako v FSK kot v AFSK na LSB. Vklopi in izklopi se posebej s poljem **Skimmer RTTY** (RTTY skimmer), v vrstici panadapterja ali v nastavitvah.
+
+**CW skimmer iz spektroskopa (beta).** Poskusen in privzeto **izklopljen**. Brez SDR poskuša brati CW iz vrstic spektroskopa postaje: Icom s spektroskopom prek USB (IC-7300, IC-7300MK2, IC-705, IC-7610, IC-7760, IC-7850/7851, IC-9700, IC-905, IC-R8600), Icom prek omrežja ali IP-TRX-CTRL. Izberite vir «Spettro della radio» (Spekter postaje) in označite **Skimmer CW dallo scopio (beta)** (CW skimmer iz spektroskopa). Prek USB potrebujete «Porta condivisa» (skupna vrata, notranji most), 115200 baudov in v postaji **CI-V USB Port** na «Unlink from [REMOTE]». Spektroskop ni I/Q: pošilja le malo vrstic na sekundo, za eno piko pa sta potrebni približno dve vrstici, zato se pri 20 vrsticah na sekundo CW bere samo do 12 besed na minuto. Ob polju sta prikazana število prejetih vrstic na sekundo in največja berljiva hitrost. Če ne deluje dobro, ga izklopite: na druge skimmerje in dnevnik to ne vpliva. Spektroskopa postaj Kenwood in Yaesu zaenkrat ne bere.
 
 Ob zaprtju okna se SDR izklopi, če ni potreben za CW.
 
 ### IC-7610: I/Q iz vrat USB 3 za panadapter in skimmer
 
-IC-7610 ima zadaj priključek **USB 3**, ki pošilja I/Q sprejemnika: 1,92 milijona vzorcev na sekundo, torej približno **±960 kHz** okoli frekvence postaje. YA-CONTEST ga lahko uporabi namesto SDRplay kot vir za **panadapter** in **CW skimmer**: enak spekter, slap, oznake spotov, klik = QSY, desna tipka = split, povečava. Na KV se vidi skoraj ves pas; na UKV, s postajo na medfrekvenci transverterja, lestvica kaže dejanske frekvence (144 MHz, ne 28 MHz) zahvaljujoč transverterju postaje (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Nastavitve › Radio, keyer in zvok… › Transverter › Na postaji). CW skimmer z IC-7610 deluje tudi na KV, če je vklopljeno polje **Skimmer**, v območju približno ±200 kHz okoli frekvence postaje (I/Q za skimmer je zmanjšan na 480 kS/s, da ne obremenjuje PC); v tekmovanjih UKV deluje kot s SDRplay. Kanal CW v diversity ostane samo za SDRplay.
+IC-7610 ima zadaj priključek **USB 3**, ki pošilja I/Q sprejemnika: 1,92 milijona vzorcev na sekundo, torej približno **±960 kHz** okoli frekvence postaje. YA-CONTEST ga lahko uporabi namesto SDRplay kot vir za **panadapter** ter **skimmerja CW in RTTY**: enak spekter, slap, oznake spotov, klik = QSY, desna tipka = split, povečava. Na KV se vidi skoraj ves pas; na UKV, s postajo na medfrekvenci transverterja, lestvica kaže dejanske frekvence (144 MHz, ne 28 MHz) zahvaljujoč transverterju postaje (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Nastavitve › Radio, keyer in zvok… › Transverter › Na postaji). Skimmerja z IC-7610 delujeta v območju približno ±200 kHz okoli frekvence postaje (njun I/Q je zmanjšan na 480 kS/s, da ne obremenjuje PC). Kanal CW v diversity ostane samo za SDRplay.
 
 **Kaj je potrebno.**
 
@@ -898,7 +952,7 @@ IC-7610 ima zadaj priključek **USB 3**, ki pošilja I/Q sprejemnika: 1,92 milij
 
 **Nastavitve** (**Impostazioni › Radio, keyer e audio… › Panadapter**):
 
-- **Sorgente I/Q** (Vir I/Q): SDRplay ali **IC-7610 (USB 3 I/Q)**;
+- **Sorgente I/Q** (Vir I/Q): izberite **IC-7610 (USB 3 I/Q)**;
 - **IC-7610: libreria D3XX** (IC-7610: knjižnica D3XX): prazno = iskanje knjižnice v standardnih poteh; sicer datoteka (npr. `C:\Program Files\FTDI\FTD3XX.dll`, `/usr/local/lib/libftd3xx.so`) ali mapa, ki jo vsebuje. Zraven piše, ali je bila knjižnica najdena;
 - **IC-7610: spostamento del centro (Hz)** (IC-7610: premik sredine) in **IC-7610: spettro invertito** (IC-7610: obrnjen spekter): glejte spodaj.
 
@@ -1253,6 +1307,13 @@ Z **Invia i QSO a Club Log** (Pošiljaj zveze v Club Log) gre vsaka pravkar zapi
 
 > ℹ Opomba: V tekmovanjih, ki prepovedujejo baze klicnih znakov (WRTC), check partial uporablja samo že narejene klicne znake, N+1 in QRZ sta izklopljena.
 
+**LoTW in QRZ po koncu tekmovanja.** **File › Invia i QSO a LoTW e QRZ…** (Datoteka › Pošlji zveze v LoTW in QRZ…) na obe platformi pošlje zveze odprtega dnevnika, ki jih še niste poslali. Velja za vsako tekmovanje in za dnevnik postaje. Označite, kam želite poslati, in pritisnite **Invia** (Pošlji); pod vsako postavko se prikaže izid, v dnevniku pa ostane zabeleženo, kaj je že poslano.
+
+- **LoTW** deluje prek programa **TQSL** organizacije ARRL, ki mora biti nameščen z vašim certifikatom. Izberite **Station Location** (pripadati mora klicnemu znaku, uporabljenemu v dnevniku). Geslo certifikata, če obstaja, zahteva TQSL.
+- **QRZ.com** zahteva **Chiave API del logbook** (Ključ API logbooka), ki je v nastavitvah logbooka na qrz.com. Zveze se pošiljajo ena za drugo, približno dve na sekundo: 1000 zvez traja kakih deset minut. **Ferma** (Ustavi) prekine; naslednjič se nadaljuje tam, kjer ste končali.
+
+Podvojene zveze in zveze z oznako «Non contare» (Ne štej) se ne pošljejo. Zveza, popravljena po pošiljanju, je spet med tistimi, ki jih je treba poslati. **Invia di nuovo anche i QSO già inviati** (Znova pošlji tudi že poslane zveze) začne od začetka: QRZ in LoTW prepoznata dvojnike.
+
 ### QLog
 
 [QLog](https://github.com/foldynl/QLog) je postajni dnevnik avtorja OK1MLG. Z **Invia i QSO a QLog** (Pošiljaj zveze v QLog) (Impostazioni › Rete › QLog (Nastavitve › Omrežje › QLog)) gre vsaka zapisana zveza tudi v dnevnik QLog, v vseh tekmovanjih (podvojene ne). **File › Invia tutto il log a QLog** (Datoteka › Pošlji ves dnevnik v QLog) pošlje celoten dnevnik in preskoči zveze, ki jih QLog že ima (enak klicni znak, pas, način dela in minuta): to lahko ponovite brez nastanka dvojnikov. Sta dve **Metodi** (Metodi):
@@ -1270,12 +1331,12 @@ Meni **File › Esporta** (Datoteka › Izvoz):
 
 | Postavka | Datoteka |
 |---|---|
-| Cabrillo… | `NOMINATIVO.log`, Cabrillo 3 z glavo in kategorijo tekmovanja, prijavljenim rezultatom in QTC |
-| ADIF… | `NOMINATIVO_CONTEST.adi` |
-| EDI (VHF)… | ena datoteka na pas (REG1TEST), nikoli različni pasovi v isti datoteki: `NOMINATIVO_145MHz.edi`, `NOMINATIVO_435MHz.edi`, `NOMINATIVO_1_3GHz.edi`…, v mapi, ki jo izberete; način dela vsake zveze v SSB/CW se izpelje iz obeh raportov (2 števki = fonija, 3 števke = CW): 1 SSB, 2 CW, 3 oddano SSB in prejeto CW, 4 oddano CW in prejeto SSB. Pri mešani zvezi zadošča popraviti prejeti raport |
-| CSV (Excel)… | `NOMINATIVO_CONTEST.csv` |
-| Etichette QSL (CSV per la stampa)… (nalepke QSL, CSV za tiskanje) | `NOMINATIVO_CONTEST_QSL.csv` |
-| Riepilogo punteggio… (povzetek rezultata) | `NOMINATIVO_CONTEST_riepilogo.txt`: zveze, točke in množitelji po pasovih, podvojene, QTC, ODX, rezultat |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = dan prve zveze), Cabrillo 3 z glavo in kategorijo tekmovanja, prijavljenim rezultatom in QTC |
+| ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
+| EDI (VHF)… | ena datoteka na pas (REG1TEST), nikoli različni pasovi v isti datoteki: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, v mapi, ki jo izberete; način dela vsake zveze v SSB/CW se izpelje iz obeh raportov (2 števki = fonija, 3 števke = CW): 1 SSB, 2 CW, 3 oddano SSB in prejeto CW, 4 oddano CW in prejeto SSB. Pri mešani zvezi zadošča popraviti prejeti raport |
+| CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
+| Etichette QSL (CSV per la stampa)… (nalepke QSL, CSV za tiskanje) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
+| Riepilogo punteggio… (povzetek rezultata) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: zveze, točke in množitelji po pasovih, podvojene, QTC, ODX, rezultat |
 
 Posebnosti Cabrilla po pravilnikih:
 
@@ -1292,7 +1353,7 @@ Dnevnik organizatorju pošljete prek njegove spletne strani ali po e-pošti, z i
 
 ### Priprava dnevnikov EDI za pošiljanje
 
-**File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) takoj zapiše po eno datoteko EDI za vsak delani pas v `Documenti/YA-CONTEST/EDI/CONTEST_DATA` (s **Cambia cartella…** (Spremeni mapo…) izberete drugo), poleg tega poročilo `NOMINATIVO_CONTEST_controllo.txt`, in jih preveri tako, kot to delajo roboti za vrednotenje (robot IARU/ARI, VHFcc, poročila UBN). Zgoraj povzetek po pasovih: zveze, podvojene, točke, rezultat, ODX, sekcija in kategorija. Spodaj opozorila, pas za pasom in najprej napake: manjkajoči, neveljavni ali 4-mestni lokatorji; lokator, drugačen od tistega v bazah podatkov (call history, MasterVHF, CALL3, vhf.csv: prikazana sta oba) ali od tistega, ki ga je ista postaja dala na drugem pasu; lokator enak vašemu; frekvenca zunaj pasu datoteke; neoznačene podvojene zveze; zveze zunaj datumov ali daljše od trajanja tekmovanja; RST in zaporedne številke manjkajoče, neštevilske, ponovljene ali z vrzelmi; koda načina dela, ki se ne ujema z RST; neveljavni klicni znaki; nepopolna glava (PCall, PWWLo, PSect, PBand, RName, e-pošta v RHBBS, operaterji pri več operaterjih, TName); preračunane točke, vsote in ODX; nenavadne razdalje na mikrovalovih. V Evropi se lokator med tekmovanjem ne spreminja: zveza, poslana z drugim lokatorjem, ali datoteke različnih pasov z različnim PWWLo so napake. Klik na opozorilo izbere zvezo v dnevniku (dvoklik na dnevnik za popravek); nato **Ricontrolla e riscrivi** (Ponovno preveri in prepiši). Če sekcija pravilnika ni izbrana, okno to sporoči in **Dati e categoria…** (Podatki in kategorija…) jo omogoči izbrati. **Apri cartella** (Odpri mapo) pokaže datoteke, pripravljene za nalaganje na spletno stran tekmovanja.
+**File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) takoj zapiše po eno datoteko EDI za vsak delani pas v `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (s **Cambia cartella…** (Spremeni mapo…) izberete drugo), poleg tega poročilo `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, in jih preveri tako, kot to delajo roboti za vrednotenje (robot IARU/ARI, VHFcc, poročila UBN). Zgoraj povzetek po pasovih: zveze, podvojene, točke, rezultat, ODX, sekcija in kategorija. Spodaj opozorila, pas za pasom in najprej napake: manjkajoči, neveljavni ali 4-mestni lokatorji; lokator, drugačen od tistega v bazah podatkov (call history, MasterVHF, CALL3, vhf.csv: prikazana sta oba) ali od tistega, ki ga je ista postaja dala na drugem pasu; lokator enak vašemu; frekvenca zunaj pasu datoteke; neoznačene podvojene zveze; zveze zunaj datumov ali daljše od trajanja tekmovanja; RST in zaporedne številke manjkajoče, neštevilske, ponovljene ali z vrzelmi; koda načina dela, ki se ne ujema z RST; neveljavni klicni znaki; nepopolna glava (PCall, PWWLo, PSect, PBand, RName, e-pošta v RHBBS, operaterji pri več operaterjih, TName); preračunane točke, vsote in ODX; nenavadne razdalje na mikrovalovih. V Evropi se lokator med tekmovanjem ne spreminja: zveza, poslana z drugim lokatorjem, ali datoteke različnih pasov z različnim PWWLo so napake. Klik na opozorilo izbere zvezo v dnevniku (dvoklik na dnevnik za popravek); nato **Ricontrolla e riscrivi** (Ponovno preveri in prepiši). Če sekcija pravilnika ni izbrana, okno to sporoči in **Dati e categoria…** (Podatki in kategorija…) jo omogoči izbrati. **Apri cartella** (Odpri mapo) pokaže datoteke, pripravljene za nalaganje na spletno stran tekmovanja.
 
 ## 15. Nastavitve, okno za oknom
 
@@ -1453,7 +1514,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | Alt+W | izbriše vrstico za vnos |
 | Alt+U | RUN / S&P |
 | Ctrl+Shift+Z | razveljavi zadnjo spremembo dnevnika |
-| Ctrl+Z | način QTC (samo v tekmovanjih s QTC) |
+| Ctrl+Z | seja QTC (tekmovanja WAE): sprejem, nato oddaja, nato zaprta |
 | Alt+Q | okno QTC za WAE: sprejem ali pošiljanje serije od zunaj Evrope |
 | Shift+Alt+Q | zaprosi za «QTC?» v CW ali RTTY |
 | Ctrl+K, Alt+K | v CW CW tipkovnica; v RTTY polje prostega besedila |
@@ -1674,8 +1735,8 @@ Spodaj, poleg zavihka **Aircraft scatter**, so štirje zavihki za pomoč pri tek
 Zavihek **Panadapter** (spodaj, poleg **Aircraft scatter**) prikazuje isti panadapter kot YA-CONTEST — spekter, slap, povečava, fiksna skala, barve, oznake iz clustra, klepet ON4KST (v vijolični) in skimmer — vendar na drugem zaslonu, skupaj s klepetom. **Stacca in una finestra** (Odcepi v okno) ga premakne v ločeno okno; ko ga zaprete, se vrne v zavihek.
 
 - **SDR hkrati uporablja samo en program.** **Apri il panadapter** (Odpri panadapter) zahteva SDR od YA-CONTEST: tam se panadapter (in sprejem CW iz SDR) zapre in SDR se odpre v modulu. Če panadapter znova odprete v YA-CONTEST, modul zapre svojega in SDR se vrne v glavni program; ob zaprtju modula je SDR spet prost. Če želite SDR vedno obdržati v glavnem programu, odstranite kljukico pri **Panadapter nel modulo VHF** (Panadapter v modulu VHF) v **Impostazioni › Radio, keyer e audio… › Panadapter** (Nastavitve › Radio, keyer in zvok… › Panadapter): modul dobi zavrnitev z razlogom.
-- **Vir in nastavitve** (SDRplay ali IC-7610, ojačanja, transverter, premik in inverzija pri IC-7610, kanali in prag skimmerja) ostanejo tiste iz YA-CONTEST: modul jih prejme prek povezave. V modulu se izberejo samo hitrost slapa, povprečenje, barve, skala, spoti in skimmer.
+- **Vir in nastavitve** (SDRplay, IC-7610, TCI ali ExtIO, ojačanja, transverter, premik in inverzija pri IC-7610, kanali in prag skimmerja) ostanejo tiste iz YA-CONTEST: modul jih prejme prek povezave. V modulu se izberejo samo hitrost slapa, povprečenje, barve, skala, spoti in skimmer.
 - **Klike izvede YA-CONTEST**: klik = QSY, desni klik = split (TX na kliknjeni frekvenci; desni klik na rdečo črto = split izklopljen), klik na oznako = QSY in klicni znak v polje kot v band map. Veljajo ista pravila kot v glavnem programu: brez oddajanja v segmentih svetilnikov, brez ukazov med oddajanjem.
-- **Skimmer CW**: teče v modulu na I/Q, ki ga modul prejema; klicni znaki gredo v band map YA-CONTEST (SKM, svetilniki v jantarni barvi) in se vrnejo na panadapter kot oznake.
+- **Skimmerja CW in RTTY**: tečeta v modulu na I/Q, ki ga modul prejema, vsak s svojim poljem; klicni znaki gredo v band map YA-CONTEST (SKM, svetilniki v jantarni barvi) in se vrnejo na panadapter kot oznake.
 
 **IC-7610 nad 50 MHz.** IC-7610 sprejema do 60 MHz (KV in 6 m). Od 4 m navzgor (70, 144, 432 MHz…) je potreben transverter radia (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio**, Nastavitve › Radio, keyer in zvok… › Transverter › Na radiu): skala tedaj prikaže pravo frekvenco (MF + oscilator) in kliki se vrnejo na MF. Če transverter manjka ali njegov oscilator ne prenese pasu v pokritost radia, se namesto skale prikaže opozorilo «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 nad 50 MHz: za pas … je potreben transverter) z gumbom **Apri le impostazioni…** (Odpri nastavitve…; odpre zavihek Transverter v YA-CONTEST); skimmer se ustavi, dokler skala ni prava. Isto pravilo velja v panadapterju YA-CONTEST.

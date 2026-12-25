@@ -53,6 +53,7 @@ public sealed class CwSkimmer : IDisposable
     /// <summary>Massimo del rumore sopra la sua media (dB), per la diagnosi.</summary>
     public double NoiseHoldDb { get; private set; }
 
+    readonly Radix2Fft _fft;
     readonly float[] _win, _re, _im, _ringI, _ringQ;
     int _ringPos, _sinceHop;
     readonly double[] _pow, _avg, _hold, _work;
@@ -100,7 +101,7 @@ public sealed class CwSkimmer : IDisposable
         if (real) { AudioMinHz = Math.Max(100, minHz); AudioMaxHz = Math.Min(maxHz, sampleRate / 2 - 300); }
         // bin di non più di ~125 Hz (a 192 kS/s: 2048 punti, 94 Hz); audio: ~50 Hz (a 8 kHz: 256 punti, 31 Hz, finestra di 32 ms)
         int n = 256; while (sampleRate / n > (real ? 50 : 125) && n < 65536) n *= 2;
-        FftSize = n;
+        FftSize = n; _fft = new Radix2Fft(n);
         int hop = n / 2; while (hop > 32 && 1000.0 * hop / sampleRate > 6) hop /= 2;
         Hop = hop;
         _win = new float[n]; _re = new float[n]; _im = new float[n]; _ringI = new float[n]; _ringQ = new float[n];
@@ -224,7 +225,7 @@ public sealed class CwSkimmer : IDisposable
         {
             _re[j] = _ringI[p] * _win[j]; _im[j] = _ringQ[p] * _win[j];
         }
-        Fft(_re, _im);
+        _fft.Run(_re, _im);
         // potenza per bin con le frequenze negative a sinistra (bin half = centro dell'SDR)
         var rec = _recent[_recentPos]; _recentPos = (_recentPos + 1) % _recent.Length;
         double norm = 1.0 / ((double)n * n);
@@ -362,38 +363,5 @@ public sealed class CwSkimmer : IDisposable
     {
         _q?.CompleteAdding();
         try { _thread?.Join(1000); } catch { }
-    }
-
-    float[]? _twr, _twi;
-
-    void Fft(float[] re, float[] im)
-    {
-        int n = re.Length;
-        if (_twr == null)
-        {
-            _twr = new float[n / 2]; _twi = new float[n / 2];
-            for (int k = 0; k < n / 2; k++) { _twr[k] = (float)Math.Cos(-2 * Math.PI * k / n); _twi[k] = (float)Math.Sin(-2 * Math.PI * k / n); }
-        }
-        for (int i = 1, j = 0; i < n; i++)
-        {
-            int bit = n >> 1;
-            for (; (j & bit) != 0; bit >>= 1) j ^= bit;
-            j ^= bit;
-            if (i < j) { (re[i], re[j]) = (re[j], re[i]); (im[i], im[j]) = (im[j], im[i]); }
-        }
-        for (int len = 2; len <= n; len <<= 1)
-        {
-            int step = n / len;
-            for (int i = 0; i < n; i += len)
-            {
-                for (int k = 0; k < len / 2; k++)
-                {
-                    float cr = _twr![k * step], ci = _twi![k * step];
-                    int a = i + k, b = a + len / 2;
-                    float tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
-                    re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
-                }
-            }
-        }
     }
 }

@@ -30,6 +30,12 @@ pub() {   # pub <rid> <nome> [proprietà msbuild…]
   cp docs/LEGGIMI-PRIMA.txt "$dir/" 2>/dev/null || true
   cp native/rnnoise/vendor/COPYING "$dir/RNNOISE-BSD.txt" 2>/dev/null || true   # riduzione del rumore in SSB (BSD-3-Clause)
   touch "$dir/portable.txt.esempio"
+  # ospiti delle DLL ExtIO (native/extio/build.sh): quasi tutte le DLL sono a 32 bit, servono tutti e due
+  if [[ "$rid" == win-* ]]; then
+    for b in 32 64; do
+      [ -f "native/extio/out/yaextio$b.exe" ] && cp "native/extio/out/yaextio$b.exe" "$dir/" || echo "attenzione: manca yaextio$b.exe (native/extio/build.sh)" >&2
+    done
+  fi
   case "$rid" in
     win-x64) [ -n "${HAMLIB_W64:-}" ] && cp "$HAMLIB_W64"/*.dll "$dir/" && cp "$HAMLIB_W64"/../COPYING.LIB.txt "$dir/HAMLIB-LGPL.txt" ;;
     win-x86) [ -n "${HAMLIB_W32:-}" ] && cp "$HAMLIB_W32"/*.dll "$dir/" && cp "$HAMLIB_W32"/../COPYING.LIB.txt "$dir/HAMLIB-LGPL.txt" ;;

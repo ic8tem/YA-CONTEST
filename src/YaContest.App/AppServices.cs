@@ -177,6 +177,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _rotor?.Dispose()); _rotor = null;
         StopRemote();
         Safe(() => _rig?.Dispose()); _rig = null; ResetRigFilter();
+        CloseScopeTap();
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
         Safe(() => _lanAudio?.Dispose()); _lanAudio = null;

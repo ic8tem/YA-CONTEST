@@ -1,0 +1,3062 @@
+# YA-CONTEST - finestre in zh-tw. Chiave italiana, TAB, traduzione; \n = a capo.
+Ampli in STBY: {0}	放大器處於 STBY：{0}
+Ampli: {0}	放大器：{0}
+{0}: banda fuori dal contest aperto (solo avviso)	{0}：波段不屬於已開啟的競賽（僅警告）
+Ampli di nuovo in OPER ({0})	放大器已恢復 OPER（{0}）
+Trasmissione bloccata: {0}	發射已禁止：{0}
+Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	發射已禁止：{0}，且放大器未確認 STBY
+Amplificatore non risponde: è acceso?	放大器無回應：是否已開機？
+Ampli: non risponde, è acceso?{0}	放大器：無回應，是否已開機？{0}
+ (clic = accendi)	 （按一下 = 開機）
+non collegato	未連線
+ROS {0}	駐波比 {0}
+Ampli {0}	放大器 {0}
+in collegamento…	正在連線…
+questo amplificatore non si accende dal programma	此放大器無法從程式開機
+nessun amplificatore	無放大器
+ACOM serie S (500S…2020S)	ACOM S 系列 (500S…2020S)
+FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL（網路）
+Ampli Italab: allarme {0}	Italab 放大器：警報 {0}
+ROS	駐波比
+potenza	功率
+corrente	電流
+temperatura	溫度
+Ampli ACOM: {0}	ACOM 放大器：{0}
+ Clic sullo stato dell'ampli per accenderlo.	 按一下放大器狀態即可開機。
+RISCALDAMENTO {0}:{1}	預熱 {0}:{1}
+RISCALDAMENTO: attesa alta tensione	預熱：等待高壓
+RAFFREDDAMENTO{0}	冷卻{0}
+HV non confermata	高壓未確認
+Ampli SPE: {0}	SPE 放大器：{0}
+Ampli KPA500: {0}	KPA500 放大器：{0}
+Ampli KPA1500: {0}	KPA1500 放大器：{0}
+Ampli PowerGenius: {0}	PowerGenius 放大器：{0}
+Ampli: cambio banda non riuscito	放大器：切換波段失敗
+{0} · letto {1}	{0} · 讀作 {1}
+ letto {0}	 讀作 {0}
+ · skimmer audio {0} canali, {1} spot	 · 音訊 Skimmer {0} 個通道，{1} 個 spot
+{0} WPM decodificatore ({1}){2}	{0} WPM 解碼器（{1}）{2}
+lo skimmer	Skimmer
+RNNoise non disponibile (manca la libreria yadenoise)	RNNoise 無法使用（缺少 yadenoise 程式庫）
+Riduzione del rumore: {0}	降噪：{0}
+RNNoise: {0} % di un core (picco {1} ms per trama da 10 ms), ritardo ~{2} ms, miscela {3} %, voce {4}, buchi {5}/{6}	RNNoise：佔用一個核心的 {0} %（每 10 ms 訊框峰值 {1} ms），延遲約 {2} ms，混合 {3} %，語音 {4}，斷續 {5}/{6}
+RNNoise in pausa ({0}: l'audio passa com'è), ritardo ~{1} ms	RNNoise 已暫停（{0}：音訊原樣通過），延遲約 {1} ms
+{0}\nL'audio ripulito si sente solo dalle cuffie/altoparlanti collegati al PC, non dalla radio.\nClic o Ctrl+Maiusc+N: accende/spegne.	{0}\n降噪後的音訊只能從連接電腦的耳機/喇叭聽到，電台上聽不到。\n按一下或 Ctrl+Shift+N：開/關。
+Riduzione del rumore accesa: ascolta dalle cuffie collegate al PC (la radio dà sempre l'audio originale)	降噪已開啟：請用連接電腦的耳機收聽（電台始終輸出原始音訊）
+Riduzione del rumore spenta	降噪已關閉
+Filtro: nessuna radio collegata	濾波器：未連線電台
+Filtro: accendi «Filtro per ogni modo» in Impostazioni › Radio, keyer e audio	濾波器：請在 設定 › 電台、電鍵器和音訊 中開啟「每種模式的濾波器」
+In trasmissione: il filtro non si cambia	正在發射：不能變更濾波器
+Filtro stretto / largo: solo in CW, RTTY e SSB	窄 / 寬濾波器：僅限 CW、RTTY 和 SSB
+Filtro {0}: {1} Hz	{0}濾波器：{1} Hz
+largo	寬
+stretto	窄
+Filtro {0} Hz	濾波器 {0} Hz
+radio remota (IP-TRX-CTRL)	遠端電台 (IP-TRX-CTRL)
+scopio della radio	電台的頻譜示波器
+IC-7610 spento	IC-7610 已關閉
+in attesa dei dati I/Q…	等待 I/Q 資料…
+{0} spento	{0} 已關閉
+In attesa dei dati dell'SDR…	等待 SDR 資料…
+IOTA ({0} gruppi)	IOTA（{0} 個群組）
+{0} — elenco IOTA assente (groups.json)	{0} — 缺少 IOTA 清單 (groups.json)
+Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	缺少 IOTA 清單：請從 iota-world.org (Downloads) 下載 groups.json 和 dxcc_matches_one_iota.json，放入 {0} — 設定 › 資料庫
+Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	活動時間已用完（{0} 小時）：此後的 QSO 可能不計分 — Ctrl+O
+Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	{1} 小時活動時間中還剩 {0} 分鐘 — Ctrl+O 檢視休息時間
+Nessun QSO di prova da archiviare	沒有可封存的測試 QSO
+{0} QSO di prova archiviati in {1}	已將 {0} 個測試 QSO 封存到 {1}
+QSO di prova non archiviati: {0}	測試 QSO 未封存：{0}
+Orologio non ancora controllato	時鐘尚未檢查
+Controllo dell'orologio con NTP spento	NTP 時鐘檢查已關閉
+Orologio non controllato: nessun server NTP ha risposto ({0} UTC; rete assente o porta UDP 123 chiusa)	時鐘未檢查：沒有 NTP 伺服器回應（{0} UTC；無網路或 UDP 連線埠 123 已關閉）
+Orologio controllato con {0} alle {1} UTC: scarto {2} s	已用 {0} 於 {1} UTC 檢查時鐘：偏差 {2} s
+Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora di Windows prima del contest.	注意：{0}（伺服器 {1}）。QSO 時間將會出錯：請在競賽前同步 Windows 時間。
+Orologio a posto: scarto {0} s ({1})	時鐘正常：偏差 {0} s（{1}）
+Split: radio non collegata	Split：電台未連線
+Split: non durante la trasmissione	Split：發射期間無法使用
+Split rifiutato: {0} MHz è nel segmento dei beacon (si ascolta, non si trasmette)	Split 被拒絕：{0} MHz 位於信標段（只能收聽，不能發射）
+Split spento	Split 已關閉
+Nessun QSO da inviare	沒有要傳送的 QSO
+QLog: invio di {0} QSO…	QLog：正在傳送 {0} 個 QSO…
+QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (cambia filtro o riavvia).	QLog：已寫入 {0} 個 QSO，{1} 個已存在{2}。請在 QLog 中重新整理日誌檢視（更換篩選或重新啟動）。
+ (copia di sicurezza: {0})	 （安全副本：{0}）
+QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog：已透過 UDP 傳送 {0} 個 QSO（QLog 會自行捨棄已有的）
+In trasmissione: QSY bloccato	正在發射：QSY 已禁止
+IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL：缺少伺服器位址和連線埠（設定 › 電台 › IP-TRX-CTRL）
+IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL：未配對。設定 › 電台 › IP-TRX-CTRL：輸入伺服器顯示的數字並按「配對」
+IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL：耳機音訊無法使用（缺少 yadenoise 程式庫）；音訊只送到解碼器
+IP-TRX-CTRL, cuffie del PC: {0}	IP-TRX-CTRL，電腦耳機：{0}
+RNNoise sull'audio del server IP-TRX-CTRL (cuffie del PC), miscela {0} %	對 IP-TRX-CTRL 伺服器音訊使用 RNNoise（電腦耳機），混合 {0} %
+RNNoise in pausa ({0}: l'audio passa com'è)	RNNoise 已暫停（{0}：音訊原樣通過）
+{0}\nL'audio ripulito si sente solo dalle cuffie collegate al PC.	{0}\n降噪後的音訊只能從連接電腦的耳機聽到。
+IP-TRX-CTRL microfono	IP-TRX-CTRL 麥克風
+IP-TRX-CTRL, microfono del PC: {0}	IP-TRX-CTRL，電腦麥克風：{0}
+Remoto: occupato	遠端：使用中
+Remoto: non collegato	遠端：未連線
+ (solo ascolto)	 （僅收聽）
+ · senza audio	 · 無音訊
+sempre	總是
+mai	從不
+automatica	自動
+IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della radio si ascolta dalle cuffie collegate al PC.	IP-TRX-CTRL {0} · 伺服器 {1} {2}\n線路：{3}\n寬頻：{4}\n電台音訊從連接電腦的耳機收聽。
+, sospesa (torna dopo {0} s di linea stabile)	，已暫停（線路穩定 {0} s 後恢復）
+\nPanadapter dal server: {0} righe	\n來自伺服器的全景顯示：{0} 行
+\nSul server: {0}	\n伺服器端：{0}
+Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	來自電台的全景顯示：請在 設定 › 電台 中開啟「共用連線埠（內部橋接）」
+Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} 的頻譜示波器：電台（CI-V USB Baud Rate）和設定中都需要 115200 鮑；目前為 {1}
+Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	來自電台的全景顯示：需要 IP-TRX-CTRL、區域網路 Icom 或透過 USB 提供頻譜示波器的 Icom（設定 › 電台）
+Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	遠端：僅命令和音訊（設定中已停用寬頻）
+Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	遠端：僅命令和音訊 — 寬頻已暫停，連線不穩定
+Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL 伺服器沒有電台的全景顯示（{0}）
+Impostazioni › Panadapter sul server	伺服器上的 設定 › 全景顯示
+Remoto: banda larga — in attesa dello spettro dal server…	遠端：寬頻 — 等待伺服器的頻譜…
+{0}: in attesa delle righe…	{0}：等待資料行…
+Icom in rete: in attesa dello scopio…	區域網路 Icom：等待頻譜示波器…
+Nessuna radio con lo spettro	沒有可提供頻譜的電台
+SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay：正被 VHF 模組的全景顯示佔用（要從 SDR 接收 CW，請在那邊關閉它）
+SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：分集使用音效卡音訊，不能用於網路電台
+diversity con la radio	與電台分集
+ricezione CW dall'SDR	從 SDR 接收 CW
+Panadapter: l'SDR è in uso dal modulo VHF	全景顯示：SDR 正被 VHF 模組佔用
+Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	全景顯示：未安裝 SDRplay API（可從 SDRplay 網站下載）
+Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	全景顯示：請在 設定 › 電台、電鍵器和音訊 中開啟 SDRplay
+ · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · 分集：{0}（電台 {1} dB，SDR {2} dB，延遲 {3} ms）
+QSY non fatto: in trasmissione	未執行 QSY：正在發射
+Sked con {0}	與 {0} 的約定
+nessun rotore configurato	未設定旋轉器
+rotore: direzione sconosciuta (serve il locatore)	旋轉器：方向未知（需要網格座標）
+rotore → {0}°{1}	旋轉器 → {0}°{1}
+ (percorso lungo)	 （長路徑）
+ADESSO	現在
+fra 1 minuto	1 分鐘後
+ su {0} MHz	 在 {0} MHz
+⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ 與 {0} 的約定 {1}（{2}z）{3} — 在 VHF 模組中按一下「前往」
+beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	測試版：{0} 個通道，{1} 個 spot · {2} 行/秒 = CW 最高 {3} WPM
+SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R：裝置要求中斷發射
+SO2R: {0} pronto	SO2R：{0} 已就緒
+SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R：裝置不回應 ?NAME/?FW（有些裝置不回應）：命令仍照常傳送
+⚠ Categoria NON-ASSISTED ma {0} è attivo: per il regolamento è ASSISTED. Cambia la categoria (Impostazioni › Dati e categoria di questo contest) o spegni {1}.	⚠ 類別為 NON-ASSISTED，但 {0} 處於使用狀態：依規則屬於 ASSISTED。請變更類別（設定 › 本競賽的資料和類別）或關閉 {1}。
+l'RBN	RBN
+il cluster	叢集
+beacon	信標
+doppio	重複
+molt.2	乘數2
+molt.	乘數
+nuovo	新
+Nessuno spot su questa banda	此波段沒有 spot
+Cluster non collegato (Impostazioni › Rete)	叢集未連線（設定 › 網路）
+Nessuno spot da lavorare più in alto	更高頻率沒有可通聯的 spot
+Nessuno spot da lavorare più in basso	更低頻率沒有可通聯的 spot
+Beacon {0} su {1} kHz: in ascolto	信標 {0}，{1} kHz：正在收聽
+Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF 模組已關閉其全景顯示：SDR 可在此重新使用
+QSY dal modulo VHF non fatto: in trasmissione	未執行來自 VHF 模組的 QSY：正在發射
+YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR 由 YA-CONTEST 佔用：請在 設定 › 電台、電鍵器和音訊 › 全景顯示 中勾選「VHF 模組中的全景顯示」
+Panadapter {0} passato al modulo VHF{1}	全景顯示 {0} 已交給 VHF 模組{1}
+: qui è chiuso (riaprirlo qui lo riprende)	：此處已關閉（在此重新開啟即可收回）
+Panadapter: lo chiudo nel modulo VHF e lo apro qui…	全景顯示：正在 VHF 模組中關閉並在此開啟…
+YA-CONTEST ha riaperto il panadapter: l'SDR torna al programma principale	YA-CONTEST 已重新開啟全景顯示：SDR 回到主程式
+Il modulo VHF non ha risposto: provo ad aprire lo stesso l'SDR qui	VHF 模組沒有回應：仍嘗試在此開啟 SDR
+Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF 模組已中斷連線：SDR 可在此重新使用
+Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	已排除 mark：僅用 space 解碼（解碼器 A 和 B；選擇 C 時顯示 A）。再按一下該音調或中心即可恢復
+Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	已排除 space：僅用 mark 解碼（解碼器 A 和 B；選擇 C 時顯示 A）。再按一下該音調或中心即可恢復
+Di nuovo su entrambi i toni	已恢復使用兩個音調
+Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	無資料庫（請將 Master.dta、MASTER.SCP、call history 放入 {0}，或使用 設定 › 下載最新的 cty.dat 和 MASTER.SCP）
+Banche dati: {0}	資料庫：{0}
+file troppo corto	檔案太短
+il server ha risposto con una pagina web invece del file	伺服器傳回的是網頁而不是檔案
+cty.dat non valido ({0} paesi)	cty.dat 無效（{0} 個國家）
+MASTER.SCP non valido ({0} nominativi)	MASTER.SCP 無效（{0} 個呼號）
+{0} non scaricato: {1}	{0} 未下載：{1}
+Già aggiornati: {0}	已是最新：{0}
+Aggiornati: {0}	已更新：{0}
+ (in conflitto: {0})	 （衝突：{0}）
+Audio in rete: {0}	網路音訊：{0}
+Controllo dei regolamenti già in corso	規則檢查正在進行中
+Controllo di {0} regolamenti in corso (qualche minuto)…	正在檢查 {0} 份規則（需要幾分鐘）…
+Regolamenti: situazione di partenza registrata ({0} pagine; {1} non raggiungibili). Al prossimo controllo vedrai i cambiati.	規則：已記錄初始狀態（{0} 個頁面；{1} 個無法存取）。下次檢查時會顯示已變更的規則。
+{0} regolamenti cambiati: Aiuto › Regolamenti cambiati	{0} 份規則已變更：說明 › 已變更的規則
+Nessun regolamento cambiato ({0} pagine non raggiungibili)	沒有規則變更（{0} 個頁面無法存取）
+Controllo dei regolamenti: {0}	規則檢查：{0}
+Amplificatore: {0}	放大器：{0}
+{0}\n\nNessuna risposta dall'amplificatore da 5 secondi. Controlla che sia acceso e che il cavo seriale sia collegato alla porta scelta in Impostazioni › Radio, keyer e audio › Amplificatore.{1}	{0}\n\n放大器已 5 秒沒有回應。請檢查放大器是否已開機，以及序列線是否連接到 設定 › 電台、電鍵器和音訊 › 放大器 中選擇的連線埠。{1}
+\n\n«Accendi» manda l'impulso di accensione sulle linee DTR/RTS della porta (serve il cavo che porta queste linee all'ingresso di accensione). Lo stesso fa un clic sullo stato dell'ampli in basso.	\n\n「開機」會在連線埠的 DTR/RTS 線上傳送開機脈衝（需要把這些線接到開機輸入的電纜）。按一下底部的放大器狀態效果相同。
+Amplificatore	放大器
+Accendi	開機
+Ampli: impulso di accensione…	放大器：開機脈衝…
+Ampli: impulso di accensione mandato	放大器：開機脈衝已傳送
+Hamlib non trovata: {0}	找不到 Hamlib：{0}
+Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	區域網路 Kenwood：缺少電台 IP 位址（設定 › 電台）
+Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	區域網路 Icom：缺少電台 IP 位址（設定 › 電台）
+Radio non collegata: {0} (ritento)	電台未連線：{0}（正在重試）
+WinKeyer pronto	WinKeyer 已就緒
+Keyer CW: {0}	CW 電鍵器：{0}
+La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT 連線埠已被 Hamlib 開啟：要在同一連線埠上使用 DTR/RTS，請開啟內部橋接。
+Rotore: {0}	旋轉器：{0}
+Rotore → {0}° (automatico)	旋轉器 → {0}°（自動）
+Nessun rotore configurato	未設定旋轉器
+Direzione sconosciuta (serve il locatore)	方向未知（需要網格座標）
+Rotore → {0}°	旋轉器 → {0}°
+Nessuna radio (Impostazioni › Radio)	無電台（設定 › 電台）
+{0} · collegamento…	{0} · 正在連線…
+{0} · errore: {1}	{0} · 錯誤：{1}
+{0} · scollegata	{0} · 已中斷連線
+rotore {0}°	旋轉器 {0}°
+In trasmissione: cambio di modo bloccato	正在發射：已禁止切換模式
+Centra: il decodificatore RTTY non è attivo	置中：RTTY 解碼器未啟用
+Centra: nessuna radio collegata	置中：未連線電台
+Centra: nessun segnale RTTY agganciato	置中：未鎖定 RTTY 訊號
+Segnale già centrato	訊號已置中
+Segnale centrato: era a {0} Hz dai toni	訊號已置中：原先偏離音調 {0} Hz
+Keyer CW non configurato (Impostazioni › Radio): {0}	未設定 CW 電鍵器（設定 › 電台）：{0}
+In fonia i tasti F suonano i messaggi registrati	話音模式下 F 鍵播放錄製的訊息
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK 未啟用（線路或連線埠無法使用）：請檢查 設定 › 電台，或選擇 AFSK
+Libreria RTTY (yartty) non trovata	找不到 RTTY 程式庫 (yartty)
+TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE：需要 CW 電鍵器（DTR/RTS、WinKeyer、音訊）或透過 CAT 連線的電台
+F{0} in coda ({1})	F{0} 已排入佇列（{1}）
+Messaggio vocale: {0}	語音訊息：{0}
+F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}：沒有 WAV 檔案（以滑鼠右鍵按一下按鈕進行設定）
+Pitch CW letto dalla radio: {0} Hz	從電台讀取的 CW 音調：{0} Hz
+Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW 解碼器：{0} — 第 {1}/5 次重試…
+Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW 解碼器無法使用：{0}（請檢查 設定 › 電台 中的音訊輸入）
+RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY 已調諧：mark {0} Hz，space {1} Hz
+RTTY non disponibile: {0}	RTTY 無法使用：{0}
+WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X 未連線：UDP 連線埠 {0} 已被其他程式獨佔（JTAlert、GridTracker、其他日誌軟體或仍在執行的另一個 YA-CONTEST）。請關閉它，或在 WSJT-X 和此處（設定 › 網路）使用群播位址 224.0.0.1，這樣所有程式都能接收。
+Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log：缺少電子郵件、密碼、呼號或 API 金鑰（設定 › 網路）
+Registrato da {0}: {1}	由 {0} 記錄：{1}
+Rotore fermo	旋轉器已停止
+Cluster non collegato	叢集未連線
+Self-spot inviato: {0} — controlla che il regolamento lo ammetta	已傳送自我 spot：{0} — 請確認規則允許
+Al cluster: {0}	傳往叢集：{0}
+Scrivi il nominativo da segnalare	請輸入要回報的呼號
+Spot inviato: {0}	Spot 已傳送：{0}
+Multi-op: regole «{0}»	多人操作：規則「{0}」
+Chat da {0}: {1}	來自 {0} 的聊天：{1}
+Multi-op non avviato: {0}	多人操作未啟動：{0}
+Automatica (dal contest e dalla categoria)	自動（依競賽和類別）
+Trasmissione bloccata: {0} MHz è nel segmento dei beacon (si ascolta, non si trasmette)	發射已禁止：{0} MHz 位於信標段（只能收聽，不能發射）
+Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW 鍵盤：沒有 CW 電鍵器（設定 › 電台）
+QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook：API 金鑰被拒絕，已停止傳送（{0}）
+(dati ridotti: serve l'abbonamento XML di QRZ)	（資料不完整：需要 QRZ XML 訂閱）
+Club Log: invio di {0} QSO…	Club Log：正在傳送 {0} 個 QSO…
+Club Log: {0} QSO inviati	Club Log：已傳送 {0} 個 QSO
+Dal modulo VHF: {0}	來自 VHF 模組：{0}
+Rotore → {0}° (modulo VHF)	旋轉器 → {0}°（VHF 模組）
+Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punteggio online)	線上得分已開啟，但未選擇伺服器（設定 › 網路 › 線上得分）
+Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	線上得分：contestonlinescore.com 需要個人資料的呼號和密碼（設定 › 網路）
+In avvio	正在啟動
+Spento	關
+Punteggio online — {0}	線上得分 — {0}
+Punteggio online inviato: {0}	線上得分已傳送：{0}
+Punteggio online spento	線上得分已關閉
+Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo	沒有可傳送的內容：請開啟一個已啟用傳送的競賽並設定呼號
+RTTY {0} Hz · centro {1} Hz{2} · SNR {3} dB{4}	RTTY {0} Hz · 中心 {1} Hz{2} · SNR {3} dB{4}
+ · agganciato	 · 已鎖定
+ · in ricerca	 · 搜尋中
+ · invertito	 · 反相
+ · mark escluso	 · 已排除 mark
+ · space escluso	 · 已排除 space
+Il log di stazione non è un contest: esportalo in ADIF	電台日誌不是競賽：請匯出為 ADIF
+Cabrillo salvato. I QSO per LoTW e QRZ: File › Invia i QSO a LoTW e QRZ	Cabrillo 已儲存。要將 QSO 傳送到 LoTW 和 QRZ：檔案 › 將 QSO 傳送到 LoTW 和 QRZ
+Etichette QSL (CSV)	QSL 標籤 (CSV)
+Nessun QSO da esportare	沒有可匯出的 QSO
+Cartella per i file EDI (uno per banda)	EDI 檔案的資料夾（每個波段一個檔案）
+Scritti {0} file EDI in {1}	已將 {0} 個 EDI 檔案寫入 {1}
+Testo	文字
+Esportazione non riuscita: {0}	匯出失敗：{0}
+Categoria: {0}	類別：{0}
+Salva il file di diagnosi	儲存診斷檔案
+Audio	音訊
+sì	是
+Contest	競賽
+Banche dati	資料庫
+Radio	電台
+File di diagnosi salvato: {0}	診斷檔案已儲存：{0}
+File di diagnosi non creato: {0}	診斷檔案未建立：{0}
+Password	密碼
+Email	電子郵件
+Salva {0}	儲存 {0}
+Salvato {0}	已儲存 {0}
+Importa log Cabrillo o ADIF nel contest aperto	將 Cabrillo 或 ADIF 日誌匯入已開啟的競賽
+Importati {0} QSO ({1} già presenti)	已匯入 {0} 個 QSO（{1} 個已存在）
+ e {0} QTC ({1} già presenti)	 和 {0} 個 QTC（{1} 個已存在）
+ · {0} QTC lasciati fuori: questo contest non ne ha	 · 略過 {0} 個 QTC：本競賽沒有 QTC
+Importazione non riuscita: {0}	匯入失敗：{0}
+Importa macro N1MM (.mc)	匯入 N1MM 巨集 (.mc)
+Macro N1MM	N1MM 巨集
+Macro non lette: {0}	巨集讀取失敗：{0}
+Macro importate: {0}	已匯入巨集：{0}
+Importa definizione contest N1MM (.udc)	匯入 N1MM 競賽定義 (.udc)
+Aggiunto il contest {0} ({1}). Controlla punti e moltiplicatori: l'UDC non li descrive tutti.	已新增競賽 {0}（{1}）。請檢查分數和乘數：UDC 並未描述全部內容。
+UDC non letto: {0}	UDC 讀取失敗：{0}
+non è un file WAV	不是 WAV 檔案
+WAV senza dati	WAV 沒有資料
+Controllo aggiornamenti non riuscito: {0}	檢查更新失敗：{0}
+YA-CONTEST {0} è l'ultima versione	YA-CONTEST {0} 已是最新版本
+YA-CONTEST {0} è pronto: si installa quando chiudi il programma (Aiuto › Aggiornamenti › Installa ora)	YA-CONTEST {0} 已就緒：關閉程式時安裝（說明 › 更新 › 立即安裝）
+YA-CONTEST {0} è uscito: arriva con gli aggiornamenti del sistema (sudo apt update && sudo apt upgrade)	YA-CONTEST {0} 已發布：將隨系統更新到來 (sudo apt update && sudo apt upgrade)
+nella release non c'è il pacchetto per questo sistema	該發行版本沒有適用於此系統的套件
+la release non dichiara lo SHA-256 del pacchetto	該發行版本未聲明套件的 SHA-256
+Scarico {0}…	正在下載 {0}…
+il file scaricato non corrisponde (SHA-256)	下載的檔案不相符 (SHA-256)
+Estraggo il pacchetto…	正在解壓縮套件…
+nel pacchetto manca {0}	套件中缺少 {0}
+Non riuscito: {0}	失敗：{0}
+Aggiornamento di YA-CONTEST	YA-CONTEST 更新
+Installa ora e riapri	立即安裝並重新開啟
+Alla chiusura	關閉時
+Apri la pagina della release	開啟發布頁面
+Più tardi	稍後
+Salta questa versione	跳過此版本
+Installo: YA-CONTEST si chiude e si riapre.	正在安裝：YA-CONTEST 將關閉並重新開啟。
+YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} 將在關閉程式時安裝
+Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	日誌和設定會保留：安裝只取代程式本身。
+Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	套件會複製覆蓋到程式資料夾：日誌、設定和可攜設定檔都會保留。
+Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	由 .deb 套件安裝：隨系統更新（軟體更新器，或 sudo apt update && sudo apt upgrade）。
+La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	程式資料夾無法寫入：請從發布頁面下載適用於你系統的套件。
+È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} 已可用（你的版本是 {1}）。
+forse {0}	可能是 {0}
+in QSO · 	QSO 中 · 
+QSY a {0} kHz	QSY 到 {0} kHz
+inserimento di {0}	輸入 {0}
+modifica di {0}	修改 {0}
+cancellazione di {0}	刪除 {0}
+modifica del QTC {0}	修改 QTC {0}
+cancellazione del QTC {0}	刪除 QTC {0}
+Annulla	取消
+Generale	一般
+Stazione	電台資訊
+La tua stazione	你的電台資訊
+Nominativo	呼號
+Generale: vale in ogni contest; un contest può averne uno suo (Impostazioni › Dati e categoria di questo contest).	一般：適用於所有競賽；每個競賽也可以有自己的呼號（設定 › 本競賽的資料和類別）。
+Locatore (6 caratteri)	網格座標（6 個字元）
+Serve per distanze, azimut e contest VHF. Anche questo si può cambiare per un solo contest.	用於計算距離、方位角以及 VHF 競賽。這一項也可以只為單一競賽變更。
+Zona CQ	CQ 分區
+Ricavata dal nominativo (cty.dat); cambiala solo se operi da un'altra zona.	依呼號得出 (cty.dat)；僅當你在其他分區操作時才需變更。
+Zona ITU	ITU 分區
+Sezione / stato (ARRL, RAC…)	分部 / 州（ARRL、RAC…）
+Stato o sezione per USA e Canada; tutti gli altri «DX» (CQ WW RTTY, contest ARRL). Si compila da solo.	美國和加拿大填州或分部；其他所有電台填「DX」（CQ WW RTTY、ARRL 競賽）。自動填寫。
+Provincia	省
+Sigla della provincia da cui operi (es. NA): ARI DX, 40/80, contest italiani.	你操作所在省的縮寫（例如 NA）：ARI DX、40/80、義大利競賽。
+Codice ASC Sezione ARI	ARI 分部 ASC 代碼
+Es. C08. Va nel campo LOCATION per ARI Sezioni e 40/80; vuoto = non socio (NM).	例如 C08。用於 ARI Sezioni 和 40/80 的 LOCATION 欄；留空 = 非會員 (NM)。
+Club e numero socio	俱樂部和會員號
+Per i contest di club (es. INORC 123, MF 456); vuoto = progressivo.	用於俱樂部競賽（例如 INORC 123、MF 456）；留空 = 序號。
+Anno della prima licenza	首次取得執照的年份
+Per l'EU HF Championship (si inviano le ultime due cifre); 0 = non indicato.	用於 EU HF Championship（傳送年份後兩位）；0 = 未填寫。
+Riferimento IOTA	IOTA 編號
+Solo se trasmetti da un'isola (es. EU-031).	僅當你從島嶼發射時填寫（例如 EU-031）。
+Potenza (W)	功率 (W)
+Antenna	天線
+Nuovo contest — 	新增競賽 — 
+Dati e categoria — 	資料和類別 — 
+Apri il contest	開啟競賽
+Stazione in questo contest	本競賽中的電台
+Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	預設使用一般呼號（{0}）；在此變更只對本競賽有效。
+Locatore	網格座標
+Di serie quello generale ({0}); es. in portatile da un altro quadrato.	預設使用一般網格座標（{0}）；例如在其他網格可攜操作時變更。
+File del log	日誌檔案
+Contest, nominativo, locatore, data e ora: così i log si distinguono. Anche Cabrillo, ADIF ed EDI portano nominativo e locatore nel nome.	競賽、呼號、網格座標、日期和時間：便於區分各個日誌。Cabrillo、ADIF 和 EDI 的檔名中也包含呼號和網格座標。
+Stato o sezione per USA e Canada; tutti gli altri «DX».	美國和加拿大填州或分部；其他所有電台填「DX」。
+Sigla della provincia da cui operi (es. NA).	你操作所在省的縮寫（例如 NA）。
+Es. C08; vuoto = non socio (NM).	例如 C08；留空 = 非會員 (NM)。
+Come lo manda questo contest (es. INORC 123, MF 456).	依本競賽的傳送方式填寫（例如 INORC 123、MF 456）。
+Ricavata dal nominativo; cambiala solo se operi da un'altra zona.	依呼號得出；僅當你在其他分區操作時才需變更。
+Indirizzo	地址
+Va nell'intestazione del Cabrillo e dell'EDI; puoi lasciarlo vuoto.	寫入 Cabrillo 和 EDI 的檔頭；可以留空。
+Rimetti i dati di Impostazioni › Stazione	還原 設定 › 電台資訊 中的資料
+Bande e modi che usi	你使用的波段和模式
+Bande	波段
+Tutte spuntate = tutte quelle del regolamento.	全部勾選 = 規則中的所有波段。
+Modi	模式
+Nei contest VHF «DIGI» comprende FT8, FT4 e il meteor scatter (MSK144, JT6M, FSK441); se il regolamento ammette i modi digitali solo a 50 MHz, sulle altre bande il QSO viene segnalato.	在 VHF 競賽中，「DIGI」包括 FT8、FT4 和流星散射（MSK144、JT6M、FSK441）；如果規則只允許在 50 MHz 使用數位模式，在其他波段的 QSO 會被標出。
+Progressivo	序號
+Da 001 su ogni banda (dal regolamento)	每個波段從 001 開始（依規則）
+Unico per tutto il contest (dal regolamento)	整個競賽統一編號（依規則）
+Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazione.	如同 IARU R1 的 VHF/UHF/µW 競賽：每個波段有自己的日誌和編號。
+Il numero continua cambiando banda.	更換波段時編號繼續遞增。
+Per l'intestazione dei log	用於日誌檔頭
+Nome	姓名
+Club	俱樂部
+Operatori (multi-op)	操作員（多人操作）
+Sezione del contest (file EDI)	競賽分組（EDI 檔案）
+Sezione	分組
+Va nel campo PSect del file EDI e nel controllo del regolamento. Le scelte qui sotto servono solo al punteggio online.	寫入 EDI 檔案的 PSect 欄並用於規則檢查。下面的選項只用於線上得分。
+Categoria per il punteggio online	線上得分的類別
+Categoria (intestazione Cabrillo, EDI e punteggio online)	類別（Cabrillo、EDI 檔頭和線上得分）
+Operatore	操作員
+Assistenza	輔助
+ASSISTED se usi cluster, RBN o skimmer.	如使用叢集、RBN 或 Skimmer，則為 ASSISTED。
+Banda	波段
+ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).	ALL = 所有波段；或單一波段（例如 20M、2M、432）。
+Potenza	功率
+I limiti di LOW e QRP sono nel regolamento del contest.	LOW 和 QRP 的限制見競賽規則。
+Modo	模式
+Nei contest di un solo modo si usa comunque quello del contest.	單一模式的競賽始終使用競賽規定的模式。
+Trasmettitori	發射機
+Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	用於多人操作：ONE（多人單機）、TWO（多人雙機）、UNLIMITED（多人多機）。
+Tempo	時間
+Solo se il regolamento prevede categorie a tempo.	僅當規則有依時間劃分的類別時使用。
+Punteggio online	線上得分
+Invia il punteggio	傳送得分
+Già acceso per tutti i contest (Impostazioni › Rete)	已對所有競賽開啟（設定 › 網路）
+Pubblica il punteggio di questo contest durante la gara	比賽期間發布本競賽的得分
+Spento di serie. Manda ogni pochi minuti nominativo, categoria e punteggio (QSO, punti e moltiplicatori per banda) ai server scelti in Impostazioni › Rete › Punteggio online. Il log non viene inviato.	預設關閉。每隔幾分鐘將呼號、類別和得分（各波段的 QSO、分數和乘數）傳送到 設定 › 網路 › 線上得分 中選擇的伺服器。不會傳送日誌。
+Scrivi il nominativo con cui fai il contest.	請輸入你參加競賽使用的呼號。
+«{0}» non è un locatore: scrivilo di 4 o 6 caratteri, es. JN70DN.	「{0}」不是網格座標：請輸入 4 或 6 個字元，例如 JN70DN。
+In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	本競賽傳送 6 位網格座標：請完整輸入，例如 JN70DN。
+In questo contest serve il locatore: scrivilo, es. JN70.	本競賽需要網格座標：請輸入，例如 JN70。
+solo 5NN	僅 5NN
+ESM (come N1MM)	ESM（與 N1MM 相同）
+Stile CT/QARTest	CT/QARTest 方式
+Gira da solo verso la stazione quando il suo locatore è noto	已知電台的網格座標時自動轉向該電台
+TCI (SunSDR e compatibili)	TCI（SunSDR 及相容裝置）
+ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO（Winrad/HDSDR 的 DLL，僅限 Windows）
+Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	電台頻譜（Icom USB 或網路頻譜示波器、IP-TRX-CTRL）
+Radio, keyer e audio	電台、電鍵器和音訊
+Radio (CAT con Hamlib)	電台（透過 Hamlib 的 CAT）
+Collegamento	連線
+Porta COM/USB con Hamlib dentro YA-CONTEST; rete LAN per Icom (protocollo RS-BA1) e Kenwood TS-890/TS-990 (KNS); rigctld = demone Hamlib esterno.	COM/USB 連線埠使用 YA-CONTEST 內建的 Hamlib；區域網路用於 Icom（RS-BA1 協定）和 Kenwood TS-890/TS-990 (KNS)；rigctld = 外部 Hamlib 常駐程式。
+Scrivi le prime lettere per cercare (es. «Icom IC-7»). Elenco della libreria Hamlib.	輸入開頭幾個字母進行搜尋（例如「Icom IC-7」）。清單來自 Hamlib 程式庫。
+Porta COM del CAT	CAT 的 COM 連線埠
+Solo per il collegamento su porta COM/USB.	僅用於 COM/USB 連線埠連線。
+Indirizzo IP della radio	電台 IP 位址
+Solo per la rete LAN (es. 192.168.1.50).	僅用於區域網路（例如 192.168.1.50）。
+Porta di rete	網路連線埠
+0 = standard (Icom 50001, Kenwood 60000).	0 = 標準（Icom 50001，Kenwood 60000）。
+Utente della radio	電台使用者
+Icom: utente impostato nel menu Rete della radio. Kenwood: ID dell'amministratore o di un utente KNS.	Icom：在電台「網路」選單中設定的使用者。Kenwood：管理員或 KNS 使用者的 ID。
+Password della radio	電台密碼
+Audio dalla rete	網路音訊
+Ricezione (CW, RTTY, cascata) e AFSK in trasmissione via LAN, senza scheda audio	透過區域網路接收（CW、RTTY、瀑布圖）和發射 AFSK，無需音效卡
+Icom: flusso audio della radio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; nel menu della radio la sorgente di modulazione va su LAN). Da provare: formati presi da wfview e open890.	Icom：電台的音訊串流（連線埠 50003）。Kenwood：KNS VoIP（UDP 連線埠 60001；電台選單中的調變源需設為 LAN）。有待測試：格式取自 wfview 和 open890。
+Account Kenwood	Kenwood 帳號
+Amministratore (TS-890S; il TS-990S ha un solo account)	管理員（TS-890S；TS-990S 只有一個帳號）
+Tolto = utente registrato KNS. Se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.	取消勾選 = KNS 註冊使用者。如果其他程式 (ARCP-890) 已連線電台，電台會拒絕連線。
+Velocità	速率
+Porta condivisa (ponte interno)	共用連線埠（內部橋接）
+YA-CONTEST apre la porta e Hamlib passa dal ponte	由 YA-CONTEST 開啟連線埠，Hamlib 經橋接使用
+Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).	當 CAT、PTT 和鍵控在同一連線埠上時需要（例如 IC-7300）。
+Indirizzo rigctld	rigctld 位址
+Cartella di Hamlib	Hamlib 資料夾
+Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	留空 = 在程式資料夾和標準路徑中尋找 libhamlib。
+Tasto Invio	Enter 鍵
+Con Invio	按 Enter 時
+ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM（與 N1MM 相同）：Enter 依 QSO 所處階段傳送合適的訊息，並在最後記錄。CT/QARTest 方式：交換資訊完整時按 Enter 記錄；+ 傳送 TU 並記錄。
+Trasmissione	發射
+Ritardo PTT → CW (ms)	PTT → CW 延遲 (ms)
+Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	PTT 按下到第一個 CW 符號之間的等待時間，避免遺失開頭的字母（電台和放大器繼電器；例如 50–100 ms）。
+Ritardo PTT → RTTY (ms)	PTT → RTTY 延遲 (ms)
+Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).	第一個 RTTY 字元之前：AFSK 時傳送 mark 音調，FSK 時 PTT 按下並保持 mark，使接收方能夠鎖定（例如 150–300 ms）。
+Coda del PTT (ms)	PTT 拖尾 (ms)
+Il PTT resta chiuso per questo tempo dopo la fine del messaggio.	訊息結束後 PTT 繼續保持按下的時間。
+Porta PTT (DTR/RTS)	PTT 連線埠 (DTR/RTS)
+Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	留空 = 如果 CW 在 DTR/RTS 上則為 CW 連線埠（例如介面在 COM2：DTR = CW，RTS = PTT），否則為 CAT 連線埠。
+Manipolazione CW	CW 鍵控
+audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = 向電台傳送 CW 音調（在 USB/AM/FM 下）；cat = 由電台透過 CAT 傳送 CW（如支援）。
+Porta CW / Winkeyer	CW / Winkeyer 連線埠
+Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	留空 = 如果 PTT 在另一連線埠的 DTR/RTS 上則為 PTT 連線埠（例如介面在 COM5：DTR = CW，RTS = PTT），否則為 CAT 連線埠。
+Velocità CW (WPM)	CW 速度 (WPM)
+Resta fissa: si cambia con PagSu/PagGiù (±2 WPM).	保持固定：用 PgUp/PgDn 變更（±2 WPM）。
+Peso del CW	CW 權重
+50 = normale (linea = 3 punti); più alto = segni più pesanti. Vale per DTR/RTS, WinKeyer e audio.	50 = 正常（劃 = 3 點）；越高 = 符號越重。適用於 DTR/RTS、WinKeyer 和音訊。
+Audio e PTT via TCI	經 TCI 的音訊和 PTT
+SunSDR / ExpertSDR (come WavPTT)	SunSDR / ExpertSDR（與 WavPTT 相同）
+Messaggi vocali, AFSK e TUNE in RTTY vanno alla radio via TCI, PTT compreso, invece che dalla scheda audio.	語音訊息、AFSK 和 RTTY 的 TUNE 透過 TCI 送到電台（包括 PTT），而不經過音效卡。
+Indirizzo TCI (host:porta)	TCI 位址 (host:port)
+ExpertSDR ascolta il TCI sulla porta 40001.	ExpertSDR 在連線埠 40001 上監聽 TCI。
+TUNE (secondi)	TUNE（秒）
+Durata della portante del pulsante TUNE: CW/SSB in CW col tasto giù, RTTY solo la nota del mark.	TUNE 按鈕的載波時長：CW/SSB 用 CW 持續按鍵，RTTY 只傳送 mark 音調。
+Numeri tagliati in CW	CW 縮寫數字
+Nel progressivo inviato in CW (es. 001 → TT1). 599 diventa sempre 5NN.	用於 CW 傳送的序號（例如 001 → TT1）。599 始終變為 5NN。
+Trasmissione RTTY	RTTY 發射
+FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.	FSK 使用 CAT 連線埠或其他連線埠的 DTR/RTS；UART = 45.45 鮑的連線埠。
+Porta FSK	FSK 連線埠
+Vuoto = stessa porta del CAT.	留空 = 與 CAT 相同的連線埠。
+Tono mark (Hz)	mark 音調 (Hz)
+Standard 2125; per radio vecchie si può usare 1275.	標準為 2125；老式電台可用 1275。
+Filtri della radio	電台濾波器
+Filtro per ogni modo	每種模式的濾波器
+la radio prende il filtro del modo a ogni cambio di modo	每次切換模式時電台採用該模式的濾波器
+Via Hamlib, rigctld o IP-TRX-CTRL. La radio usa la larghezza più vicina fra le sue. Ctrl+Maiusc+F passa dallo stretto al largo e viceversa.	透過 Hamlib、rigctld 或 IP-TRX-CTRL。電台使用其最接近的頻寬。Ctrl+Shift+F 在窄與寬之間切換。
+CW, stretto (Hz)	CW，窄 (Hz)
+CW, largo (Hz)	CW，寬 (Hz)
+RTTY, stretto (Hz)	RTTY，窄 (Hz)
+Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la radio: il mark del suo menu deve essere uguale al Tono mark. In AFSK il filtro della radio è centrato a 1500 Hz: con mark 2125 si allarga da solo per non tagliare i toni; con mark 1415 resta stretto.	以音調為中心（上面的 mark 音調和頻移）。FSK 時濾波器由電台置中：其選單中的 mark 必須與 mark 音調一致。AFSK 時電台濾波器以 1500 Hz 為中心：mark 為 2125 時會自動加寬以免切掉音調；mark 為 1415 時保持窄。
+RTTY, largo (Hz)	RTTY，寬 (Hz)
+SSB, stretto (Hz)	SSB，窄 (Hz)
+SSB, largo (Hz)	SSB，寬 (Hz)
+Ricezione CW	CW 接收
+Decodificatore CW	CW 解碼器
+Decodifica il CW dall'ingresso audio	解碼音訊輸入中的 CW
+Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey (IZ0JNY) 解碼器：在 CW 模式下，接收到的文字顯示在「接收文字」面板中。
+Testo CW dalla rete neurale DeepCW (segnali deboli, QSB)	由 DeepCW 神經網路提供的 CW 文字（弱訊號、QSB）
+DeepCW di e04 (porting di IZ0JNY): copia molto meglio i segnali deboli e con QSB, con circa 2 secondi di ritardo sul testo. Velocità e aggancio restano del decodificatore classico.	e04 的 DeepCW（IZ0JNY 移植）：對弱訊號和有 QSB 的訊號抄收效果好得多，文字約有 2 秒延遲。速度和鎖定仍由傳統解碼器提供。
+Numeri abbreviati	縮寫數字
+Nel progressivo N = 9, T = 0, A = 1 (es. 1TN → 109)	在序號中 N = 9，T = 0，A = 1（例如 1TN → 109）
+Abbreviazioni del CW per i numeri: si possono scrivere nel campo del progressivo ricevuto, il log registra le cifre.	CW 數字縮寫：可以在接收序號欄中輸入，日誌記錄為數字。
+Filtro CW della radio (Hz)	電台 CW 濾波器 (Hz)
+Larghezza del filtro impostato sulla radio (es. 500), usata quando la radio non la comunica: il decodificatore aggancia il segnale dentro questa banda e la cascata la mostra.	電台上設定的濾波器頻寬（例如 500），在電台不提供該值時使用：解碼器在此頻寬內鎖定訊號，瀑布圖也會顯示它。
+Pitch CW (Hz)	CW 音調 (Hz)
+Tono del CW in ricezione impostato sulla radio; il decodificatore aggancia il segnale più vicino entro ±100 Hz.	電台上設定的 CW 接收音調；解碼器鎖定 ±100 Hz 內最近的訊號。
+Nominativo dal decodificatore	來自解碼器的呼號
+in S&P il nominativo riconosciuto va da solo nel campo vuoto	S&P 時辨識出的呼號自動填入空白欄
+Il nominativo che chiama CQ/TEST (o ripetuto) viene evidenziato nel testo ricevuto e proposto sotto il campo («Dal decodificatore: W3RJ (CQ)») e nella band map come spot SKM. In RUN il campo non si tocca mai: basta un clic.	正在呼叫 CQ/TEST（或重複出現）的呼號會在接收文字中醒目顯示，並在輸入欄下方（「來自解碼器：W3RJ (CQ)」）以及頻段圖中以 SKM spot 的形式提示。RUN 時絕不更動輸入欄：按一下即可採用。
+Decodifica guidata da MASTER.SCP e call history	由 MASTER.SCP 和 call history 引導的解碼
+nominativi del decodificatore e dello skimmer confrontati con quelli attesi (CW e RTTY)	將解碼器和 Skimmer 的呼號與預期呼號比對（CW 和 RTTY）
+I nominativi decodificati (CW, RTTY, skimmer) si confrontano con MASTER.SCP, call history, log del contest e band map tenendo conto degli errori tipici del modo (in CW punti e linee scambiati, persi o caratteri spezzati; in RTTY il cambio lettere/cifre perso e i bit sbagliati). Una correzione sicura viene proposta con il testo letto accanto («letto DL1A8C»); un nominativo incerto o che non è in nessun elenco si mostra con «?». Il testo ricevuto non viene mai riscritto.	解碼出的呼號（CW、RTTY、Skimmer）會與 MASTER.SCP、call history、競賽日誌和頻段圖比對，並考慮各模式的典型錯誤（CW 中點劃混淆、遺失或字元斷開；RTTY 中字母/數字切換遺失和位元錯誤）。可靠的更正會連同原始讀取文字一起提示（「讀作 DL1A8C」）；不確定或不在任何清單中的呼號以「?」顯示。接收文字絕不會被改寫。
+Skimmer audio (banda passante del ricevitore)	音訊 Skimmer（接收機通帶）
+decodifica insieme tutti i CW dentro il filtro della radio (~3 kHz)	同時解碼電台濾波器內的所有 CW（約 3 kHz）
+Oltre alla stazione sul pitch, i nominativi che chiamano CQ o TEST (o ripetuti) nell'audio della radio vanno nella band map come spot SKM alla loro frequenza vera. Per vederne di più conviene il filtro largo (2,4–3 kHz).	除了位於 pitch 上的電台，電台音訊中呼叫 CQ 或 TEST（或重複出現）的呼號也會以 SKM spot 的形式依真實頻率放入頻段圖。想看到更多，建議使用寬濾波器（2.4–3 kHz）。
+Canali dello skimmer audio	音訊 Skimmer 通道數
+Segnali decodificati insieme, i più forti per primi.	同時解碼的訊號數，最強的優先。
+SNR minimo dello skimmer audio (dB)	音訊 Skimmer 最小 SNR (dB)
+Un segnale si decodifica solo se supera il rumore di tanto (canale di circa 30 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.	訊號只有超出雜訊這麼多才會解碼（通道約 30 Hz）。越低 = 弱訊號越多，但誤解碼也越多。
+SDRplay in ricezione CW (facoltativo, come NBMODES)	CW 接收中的 SDRplay（選用，與 NBMODES 相同）
+Usa un RSP SDRplay	使用 SDRplay RSP
+l'SDR segue la frequenza della radio	SDR 跟隨電台頻率
+API SDRplay non installata (si scarica dal sito di SDRplay)	未安裝 SDRplay API（可從 SDRplay 網站下載）
+Serve il decodificatore CW acceso. L'API SDRplay non è inclusa in YA-CONTEST.	需要開啟 CW 解碼器。YA-CONTEST 不包含 SDRplay API。
+radio + SDR: a ogni istante il ricevitore migliore	電台 + SDR：每一刻都用較好的接收機
+Spenta: il decodificatore ascolta solo l'SDR.	關閉：解碼器只收聽 SDR。
+Riduzione di guadagno (dB)	增益衰減 (dB)
+Stato LNA	LNA 狀態
+0 = guadagno massimo; più alto = più attenuazione (dipende dal modello di RSP).	0 = 最大增益；越高 = 衰減越大（取決於 RSP 型號）。
+AGC dell'SDR	SDR 的 AGC
+centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR 中心固定，只移動通道（如 SDRuno 的 LO LOCK）
+Si ricentra solo se la frequenza esce dalla banda ricevuta.	僅當頻率超出接收頻寬時才重新置中。
+Panadapter (spettro e cascata)	全景顯示（頻譜和瀑布圖）
+Sorgente I/Q	I/Q 訊號源
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay：「CW 接收中的 SDRplay」索引標籤中的 RSP。TCI：配 ExpertSDR 的 SunSDR。ExtIO：你的接收機的 DLL，與 HDSDR 相同。IC-7610：後方 USB 3 插座的 I/Q 輸出（1.92 MS/s，電台頻率周圍約 ±960 kHz；使用電台的變頻器時顯示真實頻率）。IC-7610 最高接收到 60 MHz：6 m 以上（144 MHz 及更高）需要電台的變頻器（「變頻器」索引標籤），否則全景顯示會在刻度處顯示警告。
+Panadapter nel modulo VHF	VHF 模組中的全景顯示
+cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF 模組開啟其全景顯示時，把 SDR 讓給它
+Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay 或 IC-7610 同一時間只能由一個程式開啟。勾選：VHF 模組開啟全景顯示時，此處的會關閉（從 SDR 接收 CW 也停止）；在此重新開啟即可從模組收回。不勾選：模組的請求會被拒絕。
+IC-7610: libreria D3XX	IC-7610：D3XX 程式庫
+{0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}留空 = 在標準路徑中尋找 FTD3XX.dll (Windows)、libftd3xx.so (Linux) 或 libftd3xx.dylib (macOS)；否則填寫檔案或資料夾。
+Libreria D3XX trovata. 	已找到 D3XX 程式庫。 
+Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	未找到 FTDI 的 D3XX 程式庫：請從 FTDI 網站安裝 D3XX 驅動程式（YA-CONTEST 不包含它）。 
+TCI: ricevitore	TCI：接收機
+0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = 第一個。位址即「TCI 位址」中的位址；需在 ExpertSDR 中啟用 TCI。
+TCI: larghezza dell'I/Q	TCI：I/Q 頻寬
+Quanta banda si vede e si decodifica intorno al centro del ricevitore.	接收機中心周圍可顯示和解碼的頻帶範圍。
+ExtIO: DLL del ricevitore	ExtIO：接收機 DLL
+Percorso della DLL ExtIO data dal costruttore del ricevitore (per esempio C:\HDSDR\ExtIO_xxx.dll), a 32 o 64 bit. Non è inclusa in YA-CONTEST. Solo Windows.	接收機製造商提供的 ExtIO DLL 的路徑（例如 C:\HDSDR\ExtIO_xxx.dll），32 或 64 位元。YA-CONTEST 不包含它。僅限 Windows。
+ExtIO: finestra della DLL	ExtIO：DLL 視窗
+mostrala all'apertura (guadagno, antenna, campionamento)	開啟時顯示（增益、天線、取樣）
+IC-7610: spostamento del centro (Hz)	IC-7610：中心偏移 (Hz)
+Da verificare alla prima prova: 0 = il centro dell'I/Q è la frequenza della radio. Se una portante nota appare spostata, metti qui la differenza.	首次測試時需確認：0 = I/Q 中心即電台頻率。如果已知載波的位置有偏移，請在此填入差值。
+IC-7610: spettro invertito	IC-7610：頻譜反轉
+scambia sopra e sotto il centro	交換中心的上方和下方
+Da verificare alla prima prova: se una portante sopra la frequenza della radio appare sotto, spunta qui.	首次測試時需確認：如果高於電台頻率的載波顯示在下方，請勾選此項。
+Velocità della cascata (righe/s)	瀑布圖速度（行/秒）
+Righe nuove al secondo: più alta = la cascata scorre più in fretta (anche dalla barra del panadapter).	每秒新增的行數：越高 = 瀑布圖捲動越快（也可在全景顯示的工具列中調整）。
+Media dello spettro	頻譜平均
+1 = nessuna media; N = media esponenziale su circa N righe: linea più calma, segnali deboli più visibili.	1 = 不平均；N = 約 N 行的指數平均：曲線更平穩，弱訊號更明顯。
+Colori della cascata	瀑布圖顏色
+classica	經典
+Livello di base (dB)	基準電平 (dB)
+Scala fissa: sotto questo livello la cascata è del colore più scuro. Più alto = rumore più scuro (anche Maiusc + rotella e «base −/+» nel panadapter).	固定刻度：低於此電平時瀑布圖為最暗的顏色。越高 = 雜訊越暗（也可用 Shift + 滾輪以及全景顯示中的「基準 −/+」）。
+Dinamica (dB)	動態範圍 (dB)
+Dal livello di base al colore più chiaro (anche la rotella nel panadapter).	從基準電平到最亮的顏色（也可用全景顯示中的滾輪）。
+Livello di base automatico	自動基準電平
+segue il rumore (di serie spento: scala fissa)	跟隨雜訊（預設關閉：固定刻度）
+Spot sul panadapter	全景顯示上的 spot
+nominativi del cluster e della chat ON4KST sopra lo spettro	在頻譜上方顯示叢集和 ON4KST 聊天中的呼號
+Clic sul nominativo = QSY e nominativo nel campo, come nella band map. In viola le stazioni annunciate nella chat ON4KST (modulo VHF).	按一下呼號 = QSY 並將呼號放入輸入欄，與頻段圖相同。紫色為 ON4KST 聊天（VHF 模組）中預告的電台。
+Elenco laterale (VHF)	側邊清單 (VHF)
+nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della banda	VHF 競賽中：顯示一欄帶頻率的 ON4KST 訊息和該波段的 spot
+Skimmer CW	CW Skimmer
+decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	解碼整個接收頻帶內的 CW（SDRplay、IC-7610、TCI、ExtIO）
+Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	SDR 開啟時（全景顯示或 CW 接收），解碼出的呼號以 SKM 標記放入頻段圖：呼叫 CQ 的為實心菱形加「CQ」，正在通聯的為空心菱形加「QSO 中」（只讀到一次時，已知呼號才算數）。以 /B 結尾的以及位於信標段的標為「信標」：按一下 = 前往收聽，不把呼號放入輸入欄。
+Skimmer RTTY	RTTY Skimmer
+decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	解碼整個接收頻帶內的 RTTY 電台（SDRplay、IC-7610、TCI、ExtIO）
+45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd 和 170 Hz，用於包含 RTTY 的競賽。SKM spot 使用 mark 頻率；按一下後，無論 FSK 還是 LSB 上的 AFSK，電台都會調到正確位置。
+Skimmer CW dallo scopio (beta)	來自頻譜示波器的 CW Skimmer（測試版）
+sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	實驗性：從電台的頻譜示波器讀取 CW（IC-7300 和其他 Icom），無需 SDR
+Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	需要「電台頻譜」訊號源。頻譜示波器每秒傳送的行數很少：每個點約需兩行，因此只能讀取慢速 CW（20 行/秒 = 每分鐘 12 個詞）。建議使用窄視窗並把示波器設為「Fast」。
+Canali dello skimmer CW	CW Skimmer 通道數
+Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	同時解碼的載波數，最強的優先（通道越多 = 電腦負擔越重）。
+SNR minimo dello skimmer (dB)	Skimmer 最小 SNR (dB)
+Una portante si decodifica solo se supera il rumore di tanto (misurato nel canale di circa 100 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.	載波只有超出雜訊這麼多才會解碼（在約 100 Hz 的通道內測量）。越低 = 弱訊號越多，但誤解碼也越多。
+Beacon	信標
+niente trasmissione nei segmenti beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)	信標段內不發射（144.400–144.500、432.400–432.490、1296.800–1296.994 MHz）
+Si può andare ad ascoltare i beacon per collaudare la frequenza; la trasmissione lì viene bloccata.	可以前往收聽信標以核對頻率；在那裡發射會被禁止。
+Sulla radio	在電台上
+la radio lavora sulla frequenza intermedia	電台工作在中頻
+Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).	日誌、叢集和頻段圖使用真實頻率：RF = IF + 本振（例如用 116 MHz 由 28 MHz 得到 144 MHz）。
+Oscillatore della radio (MHz)	電台的本振 (MHz)
+oscillatore sopra (RF = oscillatore − IF)	本振在上（RF = 本振 − IF）
+SDR sulla IF della radio	電台中頻上的 SDR
+l'SDR usa il transverter della radio (RF − oscillatore)	SDR 使用電台的變頻器（RF − 本振）
+Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 116 MHz → l'SDR va a 28,350 MHz. Vale se sotto non è attivo un transverter dell'SDR.	用於接在變頻器中頻上的 SDR：例如 144.350 MHz、本振 116 MHz → SDR 調到 28.350 MHz。僅當下面未啟用 SDR 自己的變頻器時有效。
+Sull'SDR	在 SDR 上
+l'SDR riceve dietro un suo transverter	SDR 透過自己的變頻器接收
+Oscillatore dell'SDR (MHz)	SDR 的本振 (MHz)
+predefinito	預設
+Ingresso (dalla radio)	輸入（來自電台）
+Uscita (verso la radio)	輸出（到電台）
+Riduzione del rumore in SSB (rete neurale RNNoise)	SSB 降噪（RNNoise 神經網路）
+Ascolta la ricezione ripulita sulle cuffie del PC (prova; spenta di serie)	在電腦耳機中收聽降噪後的接收音訊（測試；預設關閉）
+non disponibile: manca la libreria yadenoise	無法使用：缺少 yadenoise 程式庫
+IMPORTANTE: l'audio ripulito si sente SOLO dalle cuffie o dagli altoparlanti COLLEGATI AL PC (l'uscita qui sotto), NON dall'altoparlante o dalla presa cuffie della radio, che danno sempre l'audio originale col rumore. Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). Lavora solo in SSB, AM e FM: in CW, RTTY e digitali l'audio passa com'è. Ritardo circa 60–70 ms, CPU circa 1–2 % di un core. Con segnali deboli (sotto circa 5 dB S/N) toglie anche parte della voce. Ctrl+Maiusc+N la accende e la spegne.	重要：降噪後的音訊只能從【連接電腦】的耳機或喇叭（下面的輸出）聽到，不能從電台的喇叭或耳機插孔聽到，後者始終輸出帶雜訊的原始音訊。音訊取自上面的輸入（或電台的網路音訊）。僅在 SSB、AM 和 FM 下工作：CW、RTTY 和數位模式下音訊原樣通過。延遲約 60–70 ms，CPU 佔用約為一個核心的 1–2 %。訊號較弱時（低於約 5 dB S/N）也會去掉部分語音。Ctrl+Shift+N 開啟和關閉。
+Uscita per l'ascolto (cuffie del PC)	收聽輸出（電腦耳機）
+Scheda o cuffie del PC su cui ascoltare. Non la scheda audio collegata alla radio (quella è l'uscita verso la radio, per la trasmissione).	用於收聽的電腦音效卡或耳機。不是連接電台的音效卡（那是到電台的輸出，用於發射）。
+Miscela (% di audio ripulito)	混合（降噪音訊 %）
+100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = 只有降噪音訊（詞間雜訊 −20…−25 dB，但訊號弱時會損失語音）；70（推薦）= 雜訊 −10 dB，不損失可懂度；50 = −6 dB。
+Riserva audio (ms)	音訊緩衝 (ms)
+Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	越大 = 音訊斷續越少，但延遲越大。30 ms 幾乎總是合適的。
+Schermo	螢幕
+Disegno software	軟體繪製
+Disegno software (PC/schede video vecchie)	軟體繪製（老舊電腦/顯示卡）
+Per finestra nera, sfarfallio o blocchi con driver video vecchi. Vale dal prossimo avvio del programma.	用於老舊顯示卡驅動程式導致的黑視窗、閃爍或當機。下次啟動程式時生效。
+Modello	型號
+Stato nella barra in basso (clic = OPER/STBY, Ctrl+clic = reset). Elenco e protocolli in docs/AMPLIFICATORI.md.	狀態顯示在底部狀態列（按一下 = OPER/STBY，Ctrl+按一下 = 重設）。清單和協定見 docs/AMPLIFICATORI.md。
+Porta COM dell'ampli	放大器的 COM 連線埠
+Una porta solo per l'ampli (Italab: 115200; ACOM S: 9600; 2000A: 1200; SPE: 115200; Elecraft: 38400).	放大器專用的連線埠（Italab：115200；ACOM S：9600；2000A：1200；SPE：115200；Elecraft：38400）。
+Velocità (0 = standard)	速率（0 = 標準）
+Indirizzo IP (ampli in rete)	IP 位址（網路放大器）
+PowerGenius XL, KPA1500 o SPE via rete; vuoto = porta COM.	透過網路連線的 PowerGenius XL、KPA1500 或 SPE；留空 = COM 連線埠。
+Porta di rete (0 = standard)	網路連線埠（0 = 標準）
+Banda automatica	自動波段
+L'ampli segue la banda della radio (mai durante la trasmissione)	放大器跟隨電台的波段（發射期間絕不切換）
+Bande escluse per l'ampli	放大器排除的波段
+Spunta le bande su cui l'ampli non deve lavorare (es. 6 m senza antenna, 60 m). Le bande che il modello non copre sono già escluse. Le bande del contest non bloccano mai: fuori contest si lavora anche per i diplomi.	勾選放大器不應工作的波段（例如沒有天線的 6 m、60 m）。該型號不支援的波段已自動排除。競賽波段從不構成限制：競賽之外也會為獎狀通聯。
+Fuori dalle bande ammesse	允許波段之外
+STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY：放大器轉入待機，不經放大器發射（PTT 之前程式會等待確認）。發射期間絕不傳送命令。
+Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	回到允許的波段時恢復 OPER（僅當 STBY 是由程式設定且沒有警報時）
+Avvisa quando la banda non è del contest aperto (solo avviso)	波段不屬於已開啟的競賽時警告（僅警告）
+Rotore	旋轉器
+Tipo	類型
+ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = 同一台電腦上的 YA-ROT（UDP 127.0.0.1:12000，帶位置傳回）；pstrotator = PstRotator；n1mm = N1MM 格式 (12040)。Alt+L 轉向電台，Alt+Shift+L 為長路徑。
+Modello Hamlib rotore	Hamlib 旋轉器型號
+Porta rotore	旋轉器連線埠
+Indirizzo UDP	UDP 位址
+Corsa massima (gradi)	最大行程（度）
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = 無重疊的旋轉器。有重疊的旋轉器最大 450（例如使用 GS-232 的 Yaesu G-450/G-1000、SPID）：程式走最短路徑，也可超過 360°。適用於 GS-232、SPID、EasyComm 和 Hamlib（請確認 Hamlib 型號接受大於 359° 的值）；PstRotator 和 YA-ROT 自行處理重疊。
+Rotazione automatica	自動轉動
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	選用：輸入稍作停頓後，旋轉器轉向呼號的網格座標（輸入欄、call history、KST 聊天）。Alt+L 可手動執行。
+nessuna radio	無電台
+porta COM / USB (Hamlib)	COM / USB 連線埠 (Hamlib)
+Icom in rete LAN	區域網路 Icom
+Kenwood TS-890 / TS-990 in rete LAN	區域網路 Kenwood TS-890 / TS-990
+rigctld esterno	外部 rigctld
+IP-TRX-CTRL (server remoto)	IP-TRX-CTRL（遠端伺服器）
+Automatico (solo con collegamento stabile)	自動（僅在連線穩定時）
+Sempre	總是
+Mai (solo comandi e audio in cuffia)	從不（僅命令和耳機音訊）
+IP-TRX-CTRL (radio remota attraverso il server accanto alla radio)	IP-TRX-CTRL（透過電台旁邊的伺服器使用遠端電台）
+Indirizzo del server	伺服器位址
+Collegamento «IP-TRX-CTRL (server remoto)»: YA-CONTEST fa da client di IP-TRX-CTRL (di IC8TEM). IP o nome del PC con il server: in rete locale, con una VPN, oppure l'IP pubblico della stazione con le due porte inoltrate sul router. Il ritrovo automatico sui broker MQTT del client IP-TRX-CTRL qui non c'è.	「IP-TRX-CTRL（遠端伺服器）」連線：YA-CONTEST 作為 IP-TRX-CTRL（IC8TEM 編寫）的用戶端。填寫伺服器所在電腦的 IP 或名稱：在區域網路內、透過 VPN，或使用電台所在地的公用 IP，並在路由器上轉送兩個連線埠。此處沒有 IP-TRX-CTRL 用戶端透過 MQTT 代理自動尋找的功能。
+Porta di controllo (TCP)	控制連線埠 (TCP)
+Sul server: Impostazioni › PORTE APERTE SUL ROUTER › Controllo, poi «Usa queste porte» (le porte automatiche cambiano a ogni avvio).	在伺服器上：設定 › 路由器上開放的連線埠 › 控制，然後選「使用這些連線埠」（自動連線埠每次啟動都會改變）。
+Porta audio (TCP)	音訊連線埠 (TCP)
+La seconda porta scelta sul server (Audio).	伺服器上選擇的第二個連線埠（音訊）。
+Abbina	配對
+Dimentica	忘記
+Numero di abbinamento	配對號碼
+Una volta sola: sul server apri «Abbina un nuovo client» e scrivi qui il numero di 10 cifre (vale 10 minuti), oppure il codice fisso di 12 cifre se sul server è attivo (i client abbinati col codice fisso di solito partono in solo ascolto: si cambia sul server). La chiave resta nelle impostazioni di YA-CONTEST come una password.	只需一次：在伺服器上開啟「配對新用戶端」，在此輸入 10 位數字（10 分鐘內有效）；如果伺服器已啟用，也可輸入 12 位固定代碼（用固定代碼配對的用戶端通常以僅收聽模式開始：可在伺服器上變更）。金鑰像密碼一樣儲存在 YA-CONTEST 的設定中。
+Abbinamento	配對
+abbinato · impronta {0}	已配對 · 指紋 {0}
+non abbinato	未配對
+scrivi prima indirizzo e porta di controllo del server	請先輸入伺服器的位址和控制連線埠
+abbinamento in corso (calcolo delle chiavi, qualche secondo)…	正在配對（計算金鑰，需要幾秒鐘）…
+abbinato · impronta {0} (confrontala con quella del server; vale con OK)	已配對 · 指紋 {0}（請與伺服器上的比對；按 OK 後生效）
+abbinamento non riuscito: {0}	配對失敗：{0}
+abbinamento tolto (vale con OK)	已取消配對（按 OK 後生效）
+Flusso a banda larga	寬頻資料流
+Banda larga = panadapter dal server (e audio verso la radio un po' migliore). Automatico: passa solo se la linea è stabile (perdita < 1 %, jitter < 20 ms, ritardo < 250 ms per 10 s) e si sospende se peggiora (perdita > 3 %, jitter > 40 ms o ritardo > 400 ms): restano comandi e audio in cuffia. Lo stato è nella barra in basso («Remoto: banda larga» / «Remoto: solo comandi e audio») e nel panadapter.	寬頻 = 來自伺服器的全景顯示（傳往電台的音訊也略好）。自動：僅當線路穩定時啟用（封包遺失 < 1 %、抖動 < 20 ms、延遲 < 250 ms，持續 10 s），變差時暫停（封包遺失 > 3 %、抖動 > 40 ms 或延遲 > 400 ms）：此時保留命令和耳機音訊。狀態顯示在底部狀態列（「遠端：寬頻」/「遠端：僅命令和音訊」）和全景顯示中。
+Cuffie del PC	電腦耳機
+L'audio della radio remota si ascolta dalle cuffie o dagli altoparlanti COLLEGATI AL PC (non dalla radio, che è lontana). Con la riduzione del rumore accesa passa per RNNoise.	遠端電台的音訊從【連接電腦】的耳機或喇叭收聽（不是從遠處的電台）。開啟降噪時音訊會經過 RNNoise。
+Riserva audio in cuffia (ms)	耳機音訊緩衝 (ms)
+Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = meno buchi ma più ritardo.	網際網路上的音訊是一陣一陣到達的：150 ms 幾乎總是合適的；越大 = 斷續越少，但延遲越大。
+Microfono del PC	電腦麥克風
+Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	PTT 期間將麥克風送到電台（僅 SSB、AM、FM）
+I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	語音訊息 (WAV)、AFSK 和 TUNE 仍透過網路音訊傳送。PTT 和 CW 始終經過伺服器：CW 方式（電台電鍵器或 DTR/RTS）在伺服器上選擇。
+Stato	狀態
+ · sul server: {0}	 · 伺服器端：{0}
+STBY automatico	自動 STBY
+blocca la trasmissione del programma	禁止程式發射
+solo avviso	僅警告
+(scegli il modello)	（選擇型號）
+Disegno {0}: vale dal prossimo avvio	繪製方式 {0}：下次啟動時生效
+automatico	自動
+✎ indirizzo tuo n. 1	✎ 自訂位址 1
+✎ indirizzo tuo n. 2	✎ 自訂位址 2
+host:porta (più destinazioni con ;)	host:port（多個目標用 ; 分隔）
+nominativo di stazione	電台呼號
+Nominativo di stazione per questa via (es. stazione speciale di un Award); vuoto = il tuo	此通道使用的電台呼號（例如獎狀活動的特別電台）；留空 = 你的呼號
+Database (qlog.db)	資料庫 (qlog.db)
+Rete	網路
+Nodi pubblici con skimmer CW/RTTY (elenco in data/clusters.csv, guida in docs/CLUSTER.md), oppure uno dei due indirizzi tuoi.	帶 CW/RTTY Skimmer 的公共節點（清單見 data/clusters.csv，指南見 docs/CLUSTER.md），或你的兩個自訂位址之一。
+Indirizzo tuo n. 1	自訂位址 1
+host:porta, es. il nodo del tuo club.	host:port，例如你俱樂部的節點。
+Indirizzo tuo n. 2	自訂位址 2
+host:porta.	host:port。
+Connetti all'avvio	啟動時連線
+Ordine	順序
+Frequenze dall'alto verso il basso decrescenti	頻率從上到下遞減
+Spento: la frequenza cresce scendendo (come QARTest). Il righello a sinistra si clicca per portare la radio su quella frequenza.	關閉：頻率向下遞增（與 QARTest 相同）。按一下左側標尺可將電台調到該頻率。
+Spazi liberi	空閒間隙
+Mostra gli spazi senza spot dove chiamare CQ	顯示沒有 spot、可呼叫 CQ 的間隙
+Calcolati dagli spot ricevuti: uno spazio senza spot non è per forza libero in aria.	依收到的 spot 計算：沒有 spot 的間隙在空中不一定真的空閒。
+Colore degli spazi	間隙顏色
+#AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB 或 #RRGGBB，例如 #3338B000（半透明綠色）。
+Spazio minimo CW/RTTY/digitali (Hz)	CW/RTTY/數位模式最小間隙 (Hz)
+Spazio minimo SSB/AM/FM (Hz)	SSB/AM/FM 最小間隙 (Hz)
+Altri programmi	其他程式
+Messaggi UDP come N1MM	N1MM 式 UDP 訊息
+RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo 和 spot（QSO 由下面的傳送通道送出）
+Destinazione	目標位址
+Es. 127.0.0.1:12060 (programmi come HamContestMap). Per un band decoder di rete (StationLink, HRS) aggiungi il suo indirizzo, es. 192.168.1.50:12060, o il broadcast della rete, es. 192.168.1.255:12060.	例如 127.0.0.1:12060（HamContestMap 之類的程式）。對於網路波段解碼器（StationLink、HRS），請新增其位址，例如 192.168.1.50:12060，或網路廣播位址，例如 192.168.1.255:12060。
+RadioInfo subito oltre (Hz)	超過此值立即傳送 RadioInfo (Hz)
+RadioInfo parte subito a ogni cambio di banda, modo, trasmissione e split, e quando la frequenza si sposta di più di questo valore (al massimo 5 pacchetti al secondo, e comunque ogni 10 s). <Freq> è in decine di Hz, come in N1MM (in StationLink «Hz per unit» = 10).	波段、模式、發射狀態和 split 每次變化時，以及頻率移動超過此值時，立即傳送 RadioInfo（每秒最多 5 個封包，且至少每 10 s 一次）。<Freq> 以 10 Hz 為單位，與 N1MM 相同（在 StationLink 中「Hz per unit」= 10）。
+Collegamento modulo VHF	VHF 模組連線
+YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF（ON4KST 聊天、飛機散射）
+Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	僅限本機 (127.0.0.1:12071)。只有勾選此方塊，VHF 模組才會啟動。
+Ricevi decodifiche e QSO	接收解碼和 QSO
+Porta UDP	UDP 連線埠
+Indirizzo multicast	群播位址
+Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	選用，例如 224.0.0.1：WSJT-X 中（Settings › Reporting › UDP Server）需設定相同的位址。當 JTAlert 或 GridTracker 也從 WSJT-X 接收時需要。
+Vie d'invio dei QSO (UDP)	QSO 傳送通道 (UDP)
+Aggiungi una via	新增通道
+Altro log	其他日誌
+Vie	通道
+Ogni QSO registrato parte su tutte le vie accese. N1MM: HamConnect di HamAward (127.0.0.1:12060) e programmi come N1MM, con correzioni e cancellazioni. WSJT-X ADIF: log di stazione che ricevono da WSJT-X (es. 127.0.0.1:2237). ADIF: testo ADIF di un QSO. Nominativo di stazione: per un Award (stazione speciale); vuoto = il tuo. Non mandare alla stessa porta su cui YA-CONTEST riceve da WSJT-X.	每個記錄的 QSO 會經所有已開啟的通道傳送。N1MM：HamAward 的 HamConnect (127.0.0.1:12060) 及類似 N1MM 的程式，包括更正和刪除。WSJT-X ADIF：從 WSJT-X 接收的電台日誌（例如 127.0.0.1:2237）。ADIF：單一 QSO 的 ADIF 文字。電台呼號：用於獎狀活動（特別電台）；留空 = 你的呼號。不要傳送到 YA-CONTEST 接收 WSJT-X 資料的同一連線埠。
+Cosa si invia	傳送哪些內容
+Di serie non si invia niente. Se lo accendi, ogni pochi minuti YA-CONTEST manda ai server che scegli il punteggio dichiarato: nominativo, operatori, club, categoria (anche ASSISTED o NON-ASSISTED), zone, sezione/provincia, locatore e, per banda, QSO, punti e moltiplicatori. Non manda il log, né i nominativi collegati, né e-mail o indirizzo. Il punteggio appare in classifiche pubbliche durante la gara.	預設不傳送任何內容。開啟後，YA-CONTEST 每隔幾分鐘將申報得分傳送到你選擇的伺服器：呼號、操作員、俱樂部、類別（包括 ASSISTED 或 NON-ASSISTED）、分區、分部/省、網格座標，以及各波段的 QSO、分數和乘數。不傳送日誌、已通聯的呼號，也不傳送電子郵件或地址。得分會在比賽期間顯示在公開排行榜上。
+Questo contest	本競賽
+Invia il punteggio di {0}	傳送 {0} 的得分
+Apri prima un contest	請先開啟一個競賽
+Si può accendere anche da Impostazioni › Dati e categoria di questo contest.	也可以從 設定 › 本競賽的資料和類別 中開啟。
+Tutti i contest	所有競賽
+Invia il punteggio in ogni contest che apro	在我開啟的每個競賽中傳送得分
+Ogni (minuti)	間隔（分鐘）
+Minimo 2 minuti. Se un invio non riesce, si ritenta dopo 1, 2, 4… minuti, mai più spesso dell'intervallo scelto.	最少 2 分鐘。如果傳送失敗，將在 1、2、4… 分鐘後重試，但不會比所選間隔更頻繁。
+Profilo gratuito su contestonlinescore.com/profile: nominativo e password qui sotto (autenticazione HTTP Basic). COSB inoltra i punteggi agli altri tabelloni.	在 contestonlinescore.com/profile 免費註冊：在下面填寫呼號和密碼（HTTP Basic 驗證）。COSB 會把得分轉送到其他積分榜。
+Nominativo COSB	COSB 呼號
+Il nominativo principale del profilo: autentica anche gli altri nominativi del profilo.	個人資料的主呼號：同時也驗證該資料中的其他呼號。
+Password COSB	COSB 密碼
+ContestScope (riceve da contestonlinescore.com)	ContestScope（從 contestonlinescore.com 接收）
+ContestScope non ha un indirizzo d'invio: mostra i punteggi arrivati a contestonlinescore.com. Spuntarlo accende l'invio a COSB.	ContestScope 沒有傳送位址：它顯示到達 contestonlinescore.com 的得分。勾選它會開啟向 COSB 的傳送。
+Live Score di contest.run (R4WW)	contest.run 的 Live Score (R4WW)
+Senza utente e password l'invio è anonimo e il nominativo appare in parte nascosto; con un utente registrato (gratuito) il punteggio è protetto. Indirizzo documentato: http://contest.run (non cifrato: la password viaggia in chiaro).	沒有使用者和密碼時為匿名傳送，呼號會部分隱藏；使用註冊使用者（免費）時得分受到保護。文件中的位址：http://contest.run（未加密：密碼以明文傳輸）。
+Utente contest.run	contest.run 使用者
+Di solito il nominativo; deve coincidere con quello del contest.	通常是呼號；必須與競賽中的呼號一致。
+Password contest.run	contest.run 密碼
+Altri server (uno per riga)	其他伺服器（每行一個）
+es. https://hamscore.com/postxml/	例如 https://hamscore.com/postxml/
+Server che accettano lo stesso XML <dynamicresults> (POST text/xml).	接受相同 XML <dynamicresults> 的伺服器 (POST text/xml)。
+Utente altri server	其他伺服器的使用者
+Password altri server	其他伺服器的密碼
+Invia ora	立即傳送
+Invio…	正在傳送…
+Ultimo invio	上次傳送
+«Invia ora» usa le impostazioni già salvate: dopo una modifica premi prima OK.	「立即傳送」使用已儲存的設定：變更後請先按 OK。
+Backup	備份
+Cartella di copia (anche cloud)	備份資料夾（也可為雲端）
+Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.	例如 OneDrive 或 Dropbox 資料夾。每 10 個 QSO 複製一次。
+Invia i QSO a Club Log	將 QSO 傳送到 Club Log
+In tempo reale nella modalità DXpedition	DXpedition 模式下即時傳送
+Ogni QSO appena registrato va a clublog.org; senza rete restano in coda e partono quando torna.	每個 QSO 一經記錄就傳送到 clublog.org；沒有網路時留在佇列中，恢復後傳送。
+Anche nei contest	競賽中也傳送
+Non solo in DXpedition	不僅限於 DXpedition
+E-mail Club Log	Club Log 電子郵件
+Password Club Log	Club Log 密碼
+Meglio la «Application Password» creata nelle impostazioni di Club Log.	建議使用在 Club Log 設定中建立的「Application Password」。
+Nominativo del log	日誌呼號
+Vuoto = il nominativo della stazione (es. quello della DXpedition).	留空 = 電台呼號（例如 DXpedition 的呼號）。
+Chiave API	API 金鑰
+Club Log dà una chiave per ogni programma, su richiesta al suo helpdesk.	Club Log 為每個程式提供一個金鑰，需向其 helpdesk 申請。
+Cerca i nominativi su QRZ	在 QRZ 查詢呼號
+Nome, città, locatore e QSL sotto il campo del nominativo	在呼號欄下方顯示姓名、城市、網格座標和 QSL
+Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. Spento nei contest che vietano le banche dati (WRTC).	訂閱 QRZ XML 可取得完整資料；否則只有一部分。在禁止使用資料庫的競賽 (WRTC) 中關閉。
+Utente QRZ	QRZ 使用者
+Password QRZ	QRZ 密碼
+Invia i QSO al logbook QRZ	將 QSO 傳送到 QRZ 日誌簿
+In tempo reale, nel log di stazione e in DXpedition	在電台日誌和 DXpedition 中即時傳送
+In tempo reale anche durante i contest	競賽期間也即時傳送
+Spento: a contest finito c'è File › Invia i QSO a LoTW e QRZ.	關閉：競賽結束後可用 檔案 › 將 QSO 傳送到 LoTW 和 QRZ。
+Chiave API del logbook	日誌簿 API 金鑰
+Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.	從 qrz.com 上自己日誌簿的設定中複製；日誌簿必須屬於同一呼號。
+Invia i QSO a QLog	將 QSO 傳送到 QLog
+Ogni QSO registrato va anche nel log di QLog	每個記錄的 QSO 也寫入 QLog 的日誌
+Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	僅限新的 QSO：在 YA-CONTEST 中所做的更正和刪除不會傳到 QLog。傳送整個日誌：檔案 › 將整個日誌傳送到 QLog（跳過已存在的 QSO）。
+Metodo	方式
+Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	資料庫：直接寫入 qlog.db（只新增，從不修改 QLog 的記錄）。QLog 開啟時，新 QSO 只有在 QLog 重新讀取後（更換篩選或重新啟動）才會出現在其表格中：QLog 不會自動察覺其他程式的寫入。UDP：QLog 開啟時更安全，QLog 會像記錄 WSJT-X 的 QSO 一樣記錄它們。
+Sfoglia…	瀏覽…
+qlog.db di QLog	QLog 的 qlog.db
+File qlog.db	qlog.db 檔案
+Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	留空 = QLog 的預設檔案（Windows：%LOCALAPPDATA%\hamradio\QLog\qlog.db；Linux：~/.local/share/hamradio/QLog/qlog.db；macOS：~/Library/Application Support/hamradio/QLog/qlog.db）。
+Copia di sicurezza	安全副本
+Copia qlog.db prima della prima scrittura di ogni sessione	每個工作階段首次寫入前複製 qlog.db
+Accanto a qlog.db, come qlog.db.yacontest-data-ora.bak; si tengono le ultime 5.	儲存在 qlog.db 旁邊，名為 qlog.db.yacontest-日期-時間.bak；保留最近 5 個。
+Schemi più recenti	更新的資料庫結構
+Accetta schemi più recenti del {0} (a tuo rischio)	接受比 {0} 更新的資料庫結構（風險自負）
+Indirizzo UDP di QLog	QLog 的 UDP 位址
+host:porta, di serie 127.0.0.1:2237 (QLog: Impostazioni › WSJT-X). Se anche YA-CONTEST riceve da WSJT-X sulla 2237, cambia una delle due porte.	host:port，預設為 127.0.0.1:2237（QLog：Settings › WSJT-X）。如果 YA-CONTEST 也在 2237 上從 WSJT-X 接收，請變更其中一個連線埠。
+Prova	測試
+Verifica	檢查
+Apre qlog.db in sola lettura e ne controlla lo schema, senza scrivere.	以唯讀方式開啟 qlog.db 並檢查其結構，不寫入。
+Multi-operatore (più PC in rete)	多人操作（多台連線電腦）
+Collega più postazioni	連線多個工作站
+Log condiviso, chat e interlock di trasmissione	共用日誌、聊天和發射互鎖
+Tutte le postazioni aprono lo stesso contest. Una fa da principale, le altre si collegano al suo indirizzo.	所有工作站開啟同一個競賽。其中一個作為主工作站，其他工作站連線到它的位址。
+Questa postazione	本工作站
+principale	主工作站
+secondaria	從工作站
+Nome della postazione	工作站名稱
+Es. RUN1, MULT; vuoto = nome del PC. Deve essere diverso su ogni postazione.	例如 RUN1、MULT；留空 = 電腦名稱。每個工作站必須不同。
+Indirizzo della principale	主工作站位址
+Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	僅用於從工作站：主電腦的 IP 或名稱（例如 192.168.1.10）。
+Porta TCP	TCP 連線埠
+Parola segreta	通關密語
+Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	所有工作站相同：不知道通關密語的人無法傳送 QSO。
+ Per {0} con la categoria «{1}»: {2}.	 對於 {0}，類別「{1}」：{2}。
+Regole di trasmissione	發射規則
+Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	自動 = 依已開啟競賽的規則和類別（多人單機、多人雙機、多人多機）。{0} 其他選項強制使用某一規則。
+Trasmettitore	發射機
+Macro e messaggi vocali	巨集和語音訊息
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0} 巨集  ·  * = 我的呼號，! = 對方呼號，# = 序號，{EXCH} = 交換資訊，{WIPE}，{SPOT}{1}
+, < più veloce, > più lento	，< 加快，> 減慢
+A capo automatico	自動換行
+A capo prima e dopo ogni macro RTTY (consigliato)	每個 RTTY 巨集前後換行（推薦）
+Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	與 MMTTY 和競賽軟體相同：接收方每次都從新行開始。文字中的 {CR} = 在該處換行。
+Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	話音 (SSB) 與 WavPTT 相同：每個鍵一個 WAV 檔案；發射期間按下則排入佇列（50 ms，PTT 保持按下）；Esc 中斷
+Volume	音量
+Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	對數刻度：0 = 靜音，1 ≈ 檔案原樣，50 ≈ ×32，100 = ×1000；超過最大值的峰值會被限幅。
+Filtro	濾波器
+Passa banda Butterworth del 4° ordine, dopo il compressore.	4 階 Butterworth 帶通，位於壓縮器之後。
+Compressore	壓縮器
+2:1: i picchi più forti scendono di quei dB, poi altrettanti dB di recupero (più potenza media).	2:1：最強的峰值降低相應的 dB 數，然後補償同樣的 dB 數（平均功率更高）。
+Ritardo PTT → voce (ms)	PTT → 語音延遲 (ms)
+Attesa tra la chiusura del PTT e l'inizio del messaggio, per non tagliare la prima sillaba.	PTT 按下到訊息開始之間的等待時間，避免切掉第一個音節。
+Etichetta	標籤
+File WAV	WAV 檔案
+Il file scelto viene copiato nella cartella WAV: {0}	所選檔案會複製到 WAV 資料夾：{0}
+composta	拼合
+Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	拼合語音：檔案之後，用「voce」資料夾中的錄音逐字母讀出呼號
+Scegli il file WAV	選擇 WAV 檔案
+Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	在預設音效卡上試聽，不按 PTT，使用此處選擇的音量、濾波器和壓縮器
+Ascolto non riuscito: {0}	試聽失敗：{0}
+Ferma l'ascolto	停止試聽
+Apri la cartella	開啟資料夾
+Lettere e cifre registrate per il nominativo detto lettera per lettera: {0} (file a.wav … z.wav, 0.wav … 9.wav).	用於逐字母讀出呼號的字母和數字錄音：{0}（檔案 a.wav … z.wav、0.wav … 9.wav）。
+Voce composta	拼合語音
+Data scritta nel regolamento o nel calendario degli organizzatori.	日期來自規則或主辦單位的行事曆。
+Data calcolata dalla regola del contest: controllala prima di partecipare.	日期由競賽規律推算：參賽前請核實。
+Si sa solo il mese: il giorno va controllato sul sito degli organizzatori.	只知道月份：具體日期請在主辦單位網站上核實。
+Ultima edizione conosciuta: la prossima data non si sa ancora.	已知的最近一屆：下次日期尚未公布。
+Nessuna data.	無日期。
+Nuovo contest	新增競賽
+Cerca (nome o codice Cabrillo)	搜尋（名稱或 Cabrillo 代碼）
+Tutti	全部
+Tutte le date	所有日期
+Solo date accertate	僅已確認的日期
+Prossimi 30 giorni	未來 30 天
+Data	日期
+Cabrillo / titolo EDI	Cabrillo / EDI 標題
+Ore	時數
+\n\n{0} — puoi aprirlo lo stesso	\n\n{0} — 仍可開啟
+1 contest	1 個競賽
+{0} contest	{0} 個競賽
+Ordina per questa colonna; un altro clic inverte l'ordine	依此欄排序；再按一下則反轉順序
+Avanti	下一步
+≈ data calcolata dalla regola, da confermare. In corsivo: giorno non fissato o edizione già passata. Ferma il mouse su una riga per il regolamento.	≈ 日期由規律推算，有待確認。斜體：日期未定或本屆已結束。將滑鼠停在某列上可檢視規則。
+Modifica QTC	修改 QTC
+Mandato da me	由我傳送
+Serie (es. 12/7)	組（例如 12/7）
+Ora del QSO (hhmm)	QSO 時間 (hhmm)
+Nominativo del QSO	QSO 呼號
+Numero del QSO	QSO 編號
+Modifica QSO	修改 QSO
+Ora UTC (aaaa-mm-gg hh:mm:ss)	UTC 時間 (yyyy-mm-dd hh:mm:ss)
+Frequenza (kHz)	頻率 (kHz)
+Non contare (X-QSO)	不計入 (X-QSO)
+Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova.	QSO 以 X-QSO 形式保留在日誌和 Cabrillo 中：0 分，但對方能查到它。
+Ricevuto: {0}	收到：{0}
+Ricevuto: altro (separato da spazi)	收到：其他（用空格分隔）
+RST inviato	傳送的 RST
+Progressivo inviato	發出的序號
+Scambio inviato	發出的交換資訊
+Come compare nel Cabrillo (es. 599 015); cambiando l'RST inviato si aggiorna anche qui.	與 Cabrillo 中的顯示相同（例如 599 015）；變更傳送的 RST 時此處也會更新。
+INSERIMENTO	輸入
+Invio (ESM, come N1MM)	Enter（ESM，與 N1MM 相同）
+Run: campo vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = QSO B4 (F6)	Run：空白欄 = CQ (F1)；呼號 = 對方呼號 + 交換資訊；交換資訊完整 = TU (F3) 並記錄；重複 = QSO B4 (F6)
+S&P: nominativo = mio call (F4); scambio completo = scambio (F2) e registra	S&P：呼號 = 我的呼號 (F4)；交換資訊完整 = 交換資訊 (F2) 並記錄
+Invio (stile CT/QARTest)	Enter（CT/QARTest 方式）
+registra il QSO	記錄 QSO
+suo call + scambio (stile CT)	對方呼號 + 交換資訊（CT 方式）
+TU e registra (stile CT)	TU 並記錄（CT 方式）
+Ctrl+Invio	Ctrl+Enter
+registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco)	即使交換資訊的某一欄未通過檢查（網格座標、編號、分區、清單）也記錄
+Spazio / Tab	空白鍵 / Tab
+campo successivo (salta l'RST già compilato)	下一欄（跳過已填寫的 RST）
+Maiusc+Tab	Shift+Tab
+campo precedente	上一欄
+cancella la riga	清除整行
+nota del QSO in corso	目前 QSO 的備註
+Ctrl+Maiusc+Z	Ctrl+Shift+Z
+annulla l'ultima modifica al log	復原對日誌的最後修改
+TRASMISSIONE	發射
+macro (CW, RTTY) o messaggi vocali (SSB)	巨集（CW、RTTY）或語音訊息 (SSB)
+ferma la trasmissione (anche TUNE e CQ automatico)	停止發射（包括 TUNE 和自動 CQ）
+tune (solo CW)	tune（僅 CW）
+PagSu / PagGiù	PgUp / PgDn
+velocità CW +2 / −2 WPM	CW 速度 +2 / −2 WPM
+velocità CW −2 / +2 WPM	CW 速度 −2 / +2 WPM
+Ctrl+K o Alt+K	Ctrl+K 或 Alt+K
+in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW 下為 CW 鍵盤（Enter 關閉，Esc 停止）；RTTY 下為自由文字方塊
+QTC (WAE): apre la ricezione, poi passa alla trasmissione, poi chiude; la stazione è quella nel campo del nominativo	QTC (WAE)：先開啟接收，再切換到傳送，然後關閉；電台取自呼號欄
+Invio sul numero di un QTC	在 QTC 編號上按 Enter
+ricezione: riga a posto, in CW e SSB parte il roger; trasmissione: manda quella riga	接收：該行無誤，CW 和 SSB 下傳送確認；傳送：送出該行
+finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invio da fuori Europa	針對呼號欄中的呼號或最後一個 QSO 的 QTC 視窗 (WAE)：接收，或從歐洲以外傳送
+Maiusc+Alt+Q	Shift+Alt+Q
+chiede «QTC?» in CW o RTTY (WAE)	在 CW 或 RTTY 下詢問「QTC?」(WAE)
+RADIO, BANDA E MODO	電台、波段和模式
+Ctrl+F1 / Ctrl+F2	Ctrl+F1 / Ctrl+F2
+modo avanti / indietro	下一個 / 上一個模式
+banda avanti / indietro	下一個 / 上一個波段
+Ctrl+PagSu / Ctrl+PagGiù	Ctrl+PgUp / Ctrl+PgDn
+Ctrl+Maiusc+F	Ctrl+Shift+F
+filtro della radio stretto / largo in CW, RTTY e SSB	CW、RTTY 和 SSB 下電台濾波器的窄 / 寬
+Ctrl+Maiusc+N	Ctrl+Shift+N
+riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB 降噪 (RNNoise)：開啟 / 關閉 — 只能從連接電腦的耳機聽到
+gira il rotore verso la stazione	將旋轉器轉向電台
+Ctrl+Maiusc+B	Ctrl+Shift+B
+ferma il rotore	停止旋轉器
+Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
+rotore verso la stazione / percorso lungo	旋轉器轉向電台 / 長路徑
+CLUSTER E BAND MAP	叢集和頻段圖
+band map: appare / scompare	頻段圖：顯示 / 隱藏
+Ctrl+Su / Ctrl+Giù	Ctrl+Up / Ctrl+Down
+spot precedente / successivo non doppio (passa in S&P)	上一個 / 下一個非重複 spot（切換到 S&P）
+spot al cluster	向叢集傳送 spot
+self-spot (controlla che il regolamento lo ammetta)	自我 spot（請確認規則允許）
+comando al cluster	向叢集傳送命令
+LOG E RIQUADRI	日誌和面板
+Ctrl+Home / Ctrl+Fine	Ctrl+Home / Ctrl+End
+primo / ultimo QSO	第一個 / 最後一個 QSO
+Clic destro su una riga	以滑鼠右鍵按一下某列
+modifica del QSO (OK / Annulla), il punteggio si ricalcola	修改 QSO（OK / 取消），得分會重新計算
+Clic destro sul log vuoto	以滑鼠右鍵按一下空日誌
+quante righe del log vedere	顯示多少列日誌
+Doppio clic	按兩下
+modifica il QSO	修改該 QSO
+Canc	Del
+cancella il QSO selezionato	刪除所選 QSO
+Ctrl+Maiusc+S	Ctrl+Shift+S
+modifica il QSO selezionato o l'ultimo (progressivo)	修改所選或最後一個 QSO（序號）
+riquadro Punti (rate, sommario, zone, moltiplicatori)	分數面板（速率、摘要、分區、乘數）
+ore di attività e pause: ore usate e che restano, pause valide, inizio/fine pausa	活動時間和休息：已用和剩餘時數、有效休息、休息開始/結束
+finestra «Andamento del rate» (grafico per ora, migliori 60/10 minuti, proiezione, obiettivo)	「速率走勢」視窗（每小時圖表、最佳 60/10 分鐘、預測、目標）
+moltiplicatori per banda e per modo	依波段和模式的乘數
+questa finestra	本視窗
+esce dal programma	結束程式
+COMANDI NEL CAMPO NOMINATIVO (+ Invio)	呼號欄中的命令（+ Enter）
+QSY alla frequenza	QSY 到該頻率
+cambio modo	切換模式
+CQ automatico acceso (n = pausa in secondi) / spento	自動 CQ 開啟（n = 停頓秒數）/ 關閉
+numeri abbreviati nel progressivo CW / cifre	CW 序號使用縮寫數字 / 一般數字
+progressivo CW con / senza zeri iniziali	CW 序號帶 / 不帶前導零
+multi-operatore: questo PC è RUN / MULT	多人操作：本機為 RUN / MULT
+cambia l'operatore	變更操作員
+importa un log Cabrillo o ADIF	匯入 Cabrillo 或 ADIF 日誌
+copia del log nell'unità X (Windows)	將日誌複製到磁碟機 X (Windows)
+cancella tutto il log (conferma con CANCELLA)	刪除整個日誌（輸入 CANCELLA 確認）
+TESTO RICEVUTO (RTTY, CW, PSK)	接收文字（RTTY、CW、PSK）
+Clic su una parola	按一下某個詞
+nominativo	呼號
+Maiusc+clic o un numero	Shift+按一下或數字
+campo dello scambio	交換資訊欄
+Ctrl+clic su un nominativo	Ctrl+按一下呼號
+in attesa: si lavora dopo il QSO in corso (RTTY)	等候：目前 QSO 之後再通聯 (RTTY)
+Trascina	拖曳
+seleziona	選取
+ALTRO	其他
+Lettere, cifre, Invio	字母、數字、Enter
+dopo un clic su log, schede o mappa tornano nel campo nominativo	按一下日誌、索引標籤或地圖後，輸入會回到呼號欄
+Tasti rapidi	快速鍵
+Informazioni e crediti	關於和致謝
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF 和 VHF 競賽日誌軟體。\n自由軟體：GNU General Public License v3.0 或更高版本。不提供任何擔保。\n\n致謝\n• RTTY 引擎：OK2ZAW 的 IonoTTY (GPL-3)。解碼器 C：e04 的 DeepRTTY，執行方式與 IonoSpotter 相同 (GPL-3)。\n• CW 解碼器：IZ0JNY 的 CWKey (GPL-3)，與 IC8TEM 共同開發；e04 的 DeepCW 網路 (MIT)。\n• 旋轉器和 CALL3：構想和驅動程式來自 IC8TEM 的 YA-ROT (GPL-3)。\n• CAT 和旋轉器：Hamlib (LGPL-2.1)。\n• 音訊：miniaudio（公有領域 / MIT-0）。\n• SSB 降噪：Jean-Marc Valin、Xiph.Org 和 Mozilla 的 RNNoise 0.1.1（BSD-3-Clause，檔案 RNNOISE-BSD.txt）。\n• cty.dat：AD1C，www.country-files.com。\n• 介面：Avalonia (MIT)。字型：Inter 和 Roboto Mono (SIL Open Font License)。\n• 競賽規則：來自主辦單位的官方規則（見 docs/CONTEST.md）。\n• 靈感來源：QARTest (IK3QAR)、N1MM Logger+、CT (K1EA)。\n\n標有「待核實」的定義在比賽中使用前，須與官方規則核對。
+RBN digitali	RBN 數位模式
+Regolamenti cambiati	已變更的規則
+Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	尚未進行過檢查：說明 › 立即檢查規則（第一次只記錄初始狀態）。
+Ultimo controllo: {0} UTC. Pagine con contenuto diverso dalla volta prima: ricontrolla il regolamento e, se servono, i punti e i moltiplicatori del contest.	上次檢查：{0} UTC。以下頁面的內容與上次不同：請重新核對規則，必要時核對競賽的分數和乘數。
+Nessun regolamento cambiato.	沒有規則變更。
+come il resto	與其餘部分相同
+{0} (incluso, zero barrato)	{0}（內建，帶斜線的零）
+Caratteri e dimensione	字型和大小
+Interfaccia	介面
+Menu, pannelli, pulsanti, finestre.	選單、面板、按鈕、視窗。
+Spaziatura fissa	等寬
+Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	呼號、交換資訊欄、日誌、RTTY/CW 接收文字。要顯示帶斜線的零，需要支援它的字型（內建字型支援）。
+Dimensione	大小
+Ingrandisce o rimpicciolisce tutta la finestra, testo compreso.	放大或縮小整個視窗，包括文字。
+Anteprima	預覽
+Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e spaziatura fissa subito (alcuni campi dal prossimo avvio).	介面字型在下次啟動後完全生效；大小和等寬字型立即生效（部分輸入欄在下次啟動後生效）。
+Per sezione della finestra	依視窗部分設定
+Ogni parte della finestra può avere un suo carattere e una sua dimensione (in punti, riferita al testo principale della sezione; il resto della sezione cresce in proporzione). «come il resto» e «auto» = come sopra. Vale subito, dopo OK.	視窗的每個部分都可以有自己的字型和大小（以點為單位，指該部分的主要文字；該部分的其餘內容依比例縮放）。「與其餘部分相同」和「auto」= 同上。按 OK 後立即生效。
+Carattere	字型
+Ripristina	重設
+Ripristina tutte le sezioni	重設所有部分
+Disposizione pannelli	面板佈局
+Disposizione	佈局
+Personalizzata (altrimenti automatica secondo lo schermo)	自訂（否則依螢幕自動佈局）
+Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	自訂：每個面板放在所選分區；同一分區的多個面板變為索引標籤。分區之間的分隔線可用滑鼠拖曳，尺寸會保留。
+Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW 文字只在數位模式以及使用解碼器的 CW 中顯示；QTC 只在設有 QTC 的競賽中顯示。
+Ripristina le zone di serie	恢復預設分區
+Scrivi: i caratteri partono subito	輸入：字元立即送出
+Tastiera CW	CW 鍵盤
+PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT 已按下 · Enter 或 Ctrl+K：送完最後一個字元後關閉 · Esc：立即停止
+Macro {0} {1}	巨集 {0} {1}
+Etichetta del pulsante	按鈕標籤
+File WAV (copiato nella cartella WAV)	WAV 檔案（複製到 WAV 資料夾）
+Ascolto di prova sulla scheda audio predefinita, senza PTT	在預設音效卡上試聽，不按 PTT
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = 我的呼號 · ! = 對方呼號 · # = 序號 · {EXCH} = 交換資訊 · {WIPE} · {SPOT}{0}
+ · < più veloce · > più lento	 · < 加快 · > 減慢
+ · {CR} = a capo	 · {CR} = 換行
+Tutte le macro…	所有巨集…
+Sì (Invio)	是 (Enter)
+No (Esc)	否 (Esc)
+Log EDI per l'invio	待提交的 EDI 日誌
+Cambia cartella…	變更資料夾…
+Cartella per i log EDI (uno per banda)	EDI 日誌的資料夾（每個波段一個檔案）
+Cartella:	資料夾：
+Dati e categoria di questo contest…	本競賽的資料和類別…
+QSO non trovato nel log	日誌中找不到該 QSO
+Ricontrolla e riscrivi	重新檢查並重寫
+Apri cartella	開啟資料夾
+Dati e categoria…	資料和類別…
+Chiudi	關閉
+Segnalazioni (clic = seleziona il QSO nel log)	報告（按一下 = 在日誌中選取該 QSO）
+Preparazione non riuscita: {0}	準備失敗：{0}
+Nessun contest aperto.	沒有開啟的競賽。
+Log EDI per l'invio — {0}	待提交的 EDI 日誌 — {0}
+Nessun QSO nel log: non c'è niente da inviare.	日誌中沒有 QSO：沒有可提交的內容。
+Scritti {0} file EDI ({1}) e il rapporto {2}. {3}	已寫入 {0} 個 EDI 檔案（{1}）和報告 {2}。{3}
+Nessun problema trovato: pronti per l'invio.	未發現問題：可以提交。
+{0} errori e {1} avvisi da guardare prima dell'invio.	提交前請檢視 {0} 個錯誤和 {1} 個警告。
+Scrittura in {0} non riuscita: {1}	寫入 {0} 失敗：{1}
+Sezione del regolamento non scelta: nei file c'è «{0}» di ripiego. Sceglila prima di inviare.	未選擇規則分組：檔案中暫用「{0}」。提交前請選擇。
+File	檔案
+Doppi	重複
+Punti	分數
+Punteggio	得分
+Categoria	類別
+Errori	錯誤
+Avvisi	警告
+Nessun problema trovato.	未發現問題。
+{0} — {1} errori, {2} avvisi	{0} — {1} 個錯誤，{2} 個警告
+Tutte le bande	所有波段
+Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	按一下：在日誌中選取該 QSO（在日誌中按兩下可修改）
+{0} s  bianco {1}%	{0} s  白色 {1}%
+{0} → {1} ({2} tasti)	{0} → {1}（{2} 鍵）
+In fonia chiedi i QTC a voce	話音模式下請口頭索取 QTC
+QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? 與 {2} 還可傳 {0} 則 — Ctrl+Z 接收，Shift+Alt+Q 詢問「QTC?」
+QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC：可向 {1} 傳送 {0} 則 — Ctrl+Z 準備該組
+Ricevi QTC	接收 QTC
+QTC dalla stazione nel campo «Nominativo» (Ctrl+Z). Di nuovo: chiude	接收來自「呼號」欄中電台的 QTC (Ctrl+Z)。再次操作：關閉
+Trasmetti QTC	傳送 QTC
+QTC alla stazione nel campo «Nominativo» (Ctrl+Z due volte). Di nuovo: chiude	向「呼號」欄中的電台傳送 QTC（按兩次 Ctrl+Z）。再次操作：關閉
+Messaggio vuoto: tasto destro sul pulsante per scriverlo	訊息為空：以滑鼠右鍵按一下按鈕進行編寫
+Roger in fonia: dillo a voce, o scegli un file WAV col tasto destro su «Roger»	話音模式下的確認：請口頭說出，或以滑鼠右鍵按一下「確認收到」選擇 WAV 檔案
+In fonia dillo a voce, o scegli un file WAV col tasto destro sul pulsante	話音模式下請口頭說出，或以滑鼠右鍵按一下按鈕選擇 WAV 檔案
+In fonia leggi a voce. Con i file delle lettere e delle cifre (a.wav … 9.wav, vedi Messaggi) lo dice il programma	話音模式下請口頭讀出。如有字母和數字檔案（a.wav … 9.wav，見「訊息」），則由程式讀出
+Annullato: {0}	已復原：{0}
+Niente da annullare	沒有可復原的操作
+{0}: «{1}» non è un locatore di 6 caratteri (es. JN61FW)	{0}：「{1}」不是 6 位網格座標（例如 JN61FW）
+{0}: «{1}» non è un quadrato di 4 caratteri (es. JN61)	{0}：「{1}」不是 4 位網格（例如 JN61）
+{0}: «{1}» non è un numero progressivo	{0}：「{1}」不是序號
+{0}: «{1}» non è una zona CQ (1–40)	{0}：「{1}」不是 CQ 分區 (1–40)
+{0}: «{1}» non è una zona ITU (1–90)	{0}：「{1}」不是 ITU 分區 (1–90)
+{0}: «{1}» non è nell'elenco ammesso ({2})	{0}：「{1}」不在允許的清單中（{2}）
+⚠ {0} — Invio di nuovo per registrare	⚠ {0} — 再按一次 Enter 即可記錄
+⚠ {0} — correggi, o Ctrl+Invio per registrare comunque	⚠ {0} — 請更正，或按 Ctrl+Enter 仍然記錄
+Locatore da confermare — {0}	網格座標待確認 — {0}
+{0} non è nel database; forse {1}	{0} 不在資料庫中；可能是 {1}
+locatore: per {0} risulta {1} (scritto {2})	網格座標：{0} 已知為 {1}（輸入的是 {2}）
+progressivo {0} molto più alto di quelli ricevuti finora (massimo {1})	序號 {0} 遠高於目前收到的號碼（最大 {1}）
+zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} 分區 {1}：預期為 {2}（{3}）— 已依輸入接受
+ (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)	 （群組名稱：缺少 IOTA 清單，設定 › 資料庫）
+{0} — accettata come scritta	{0} — 已依輸入接受
+Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	程式建議的值，尚未確認：在該欄按空白鍵、Tab 或 Enter 確認，或重新輸入
+Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	多人操作：主工作站無回應，序號由本機自行編排，可能重複
+Rotella sopra una cifra = sintonizza la radio di quella cifra	在某位數字上捲動滾輪 = 依該位調諧電台
+Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	按一下：競賽的下一個模式，HF 上還包括 RTTY · 滑鼠右鍵：所有模式（CW、SSB、RTTY、PSK、FT8、FT4、FM）· 或在呼號欄輸入 RTTY、CW、SSB… 並按 Enter
+Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	用於調諧的載波（秒數見 設定 › 電台）。再按一次或按 ESC 停止。
+Nuovo contest…	新增競賽…
+Apri log…	開啟日誌…
+Log di stazione	電台日誌
+Apri cartella dei log	開啟日誌資料夾
+Esporta	匯出
+Etichette QSL (CSV per la stampa)…	QSL 標籤（用於列印的 CSV）…
+Riepilogo punteggio…	得分彙總…
+Prepara i log EDI per l'invio…	準備提交的 EDI 日誌…
+Importa	匯入
+Log Cabrillo o ADIF…	Cabrillo 或 ADIF 日誌…
+Definizione di contest N1MM (.udc)…	N1MM 競賽定義 (.udc)…
+Macro N1MM (.mc)…	N1MM 巨集 (.mc)…
+Invia i QSO a LoTW e QRZ…	將 QSO 傳送到 LoTW 和 QRZ…
+Copia questo contest nel log di stazione	將本競賽複製到電台日誌
+Invia tutto il log a Club Log	將整個日誌傳送到 Club Log
+Invia tutto il log a QLog	將整個日誌傳送到 QLog
+Verifica del regolamento…	規則檢查…
+Esci	結束
+Modifica	編輯
+Annulla ultima modifica al log	復原對日誌的最後修改
+Modifica QSO selezionato (o l'ultimo)	修改所選（或最後一個）QSO
+Cancella QSO selezionato	刪除所選 QSO
+Non contare / conta di nuovo il QSO selezionato (X-QSO)	不計入 / 重新計入所選 QSO (X-QSO)
+Nota per il QSO in corso…	目前 QSO 的備註…
+Mappa nei contest VHF: {0} — cambia	VHF 競賽中的地圖：{0} — 變更
+no	否
+Visualizza	檢視
+Moltiplicatori per banda e per modo…	依波段和模式的乘數…
+Ore di attività e pause…	活動時間和休息…
+Andamento del rate…	速率走勢…
+Band map: mostra / nascondi	頻段圖：顯示 / 隱藏
+Riduzione del rumore in SSB (RNNoise): accendi / spegni	SSB 降噪 (RNNoise)：開啟 / 關閉
+Filtro della radio: stretto / largo	電台濾波器：窄 / 寬
+Disposizione pannelli…	面板佈局…
+Caratteri e dimensione…	字型和大小…
+Impostazioni	設定
+Stazione…	電台資訊…
+Radio, keyer e audio…	電台、電鍵器和音訊…
+Rete (cluster, UDP, punteggio online, Club Log, QRZ)…	網路（叢集、UDP、線上得分、Club Log、QRZ）…
+Macro e messaggi vocali…	巨集和語音訊息…
+Scarica cty.dat e MASTER.SCP aggiornati	下載最新的 cty.dat 和 MASTER.SCP
+Apri cartella banche dati (Master.dta, MASTER.SCP, call history, CALL3)…	開啟資料庫資料夾（Master.dta、MASTER.SCP、call history、CALL3）…
+Elenco IOTA: pagina Downloads di iota-world.org…	IOTA 清單：iota-world.org 的 Downloads 頁面…
+Scarica groups.json e dxcc_matches_one_iota.json e mettili nella cartella delle banche dati	下載 groups.json 和 dxcc_matches_one_iota.json 並放入資料庫資料夾
+Elenco IOTA: apri la cartella dove metterlo…	IOTA 清單：開啟存放它的資料夾…
+Metti qui groups.json e dxcc_matches_one_iota.json (da iota-world.org, Downloads): {0}	將 groups.json 和 dxcc_matches_one_iota.json（來自 iota-world.org，Downloads）放到這裡：{0}
+Ricarica le banche dati (anche l'elenco IOTA)	重新載入資料庫（包括 IOTA 清單）
+Aiuto	說明
+Manuale d'uso	使用手冊
+Manuale in PDF (da stampare)	PDF 手冊（供列印）
+Regolamenti cambiati…	已變更的規則…
+Controlla adesso i regolamenti	立即檢查規則
+Crea file di diagnosi (da mandare a chi sviluppa)…	建立診斷檔案（傳給開發者）…
+Apri cartella della diagnosi	開啟診斷資料夾
+Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo	CW 解碼器辨識出的呼號：按一下 = 放入呼號欄
+Tasto destro: modifica la macro	滑鼠右鍵：修改巨集
+Mappa	地圖
+Trascina per allargare o stringere i QTC	拖曳以加寬或縮窄 QTC
+Trascina per allargare o stringere le colonne	拖曳以加寬或縮窄各欄
+Band map nascosta (Ctrl+A per mostrarla)	頻段圖已隱藏（按 Ctrl+A 顯示）
+Band map visibile	頻段圖已顯示
+Log	日誌
+Testo RTTY/CW	RTTY/CW 文字
+Sinistra	左
+Centro	中
+Centro in basso	中下
+Destra in alto	右上
+Destra in basso	右下
+Nascosto	隱藏
+Tastiera CW: passa prima in CW	CW 鍵盤：請先切換到 CW
+Non riesco a creare il file del log: {0}	無法建立日誌檔案：{0}
+Il log è vuoto	日誌為空
+Scrivi prima il tuo nominativo in Stazione	請先在「電台資訊」中填寫你的呼號
+Questo è già il log di stazione: apri prima il contest da copiare	這已經是電台日誌：請先開啟要複製的競賽
+Nel log di stazione: {0} QSO aggiunti{1}	電台日誌：已新增 {0} 個 QSO{1}
+, {0} c'erano già	，{0} 個已存在
+Copia non riuscita: {0}	複製失敗：{0}
+Mai collegato	從未通聯
+Già collegato {0}, ultimo {1} {2} {3}	已通聯 {0}，最近 {1} {2} {3}
+una volta	一次
+{0} volte	{0} 次
+Apri log YA-CONTEST	開啟 YA-CONTEST 日誌
+Log YA-CONTEST	YA-CONTEST 日誌
+{0}: non riconosco di quale contest è questo log	{0}：無法辨識此日誌屬於哪個競賽
+QSO {0}   Punti {1}  Rate {2}/h	QSO {0}   分數 {1}  速率 {2}/h
+   Molt. {0}	   乘數 {0}
+Zona tx	分區 tx
+Prov. tx	省 tx
+Molt./Bonus	乘數/獎勵
+Molt.	乘數
+Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	電台的接收濾波器。按一下或 Ctrl+Shift+F：窄 / 寬（頻寬見 設定 › 電台、電鍵器和音訊）
+Riduzione del rumore in SSB	SSB 降噪
+Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	要聽到降噪後的音訊，請使用【連接電腦】的耳機或喇叭（在 設定 › 電台、電鍵器和音訊 › 音訊 中選擇的輸出），而不是電台的音訊輸出：電台的喇叭和耳機插孔仍然輸出帶全部雜訊的原始音訊。\n\n請調低電台音量（或拔下電台上的耳機），以免同時聽到兩路相差幾十毫秒的音訊。\n\n該網路只在 SSB、AM 和 FM 下工作；在 CW、RTTY 和數位模式下音訊原樣通過。訊號很弱時（訊噪比低於約 5 dB）也會去掉部分語音：請降低混合比例或將其關閉 (Ctrl+Shift+N)。
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	按一下：OPER/STBY · Ctrl+按一下：重設警報
+Frequenza cambiata: tolti i nominativi in attesa	頻率已變更：已移除等候中的呼號
+Verifica del regolamento	規則檢查
+Verifica non riuscita: {0}	檢查失敗：{0}
+QSO da rivedere: nessuno	待複查的 QSO：無
+QSO da rivedere: {0}	待複查的 QSO：{0}
+{0} Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.	{0} 按兩下某列可更正 QSO；正確的呼號保持不變。
+Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola) e sigle fuori elenco accettate come scritte.	不在 MASTER.SCP 中的呼號、僅出現一次的呼號、與預期不同的分區（call history，或只有一個分區的國家依 cty.dat）以及依輸入接受的清單外代碼。
+MASTER.SCP non caricato: si segnalano tutti i nominativi unici, le zone diverse da quella attesa e le sigle fuori elenco accettate come scritte.	未載入 MASTER.SCP：列出所有僅出現一次的呼號、與預期不同的分區以及依輸入接受的清單外代碼。
+ VHF: anche le distanze oltre il massimo plausibile per banda e modo (spesso un locatore copiato male).	 VHF：還包括超過該波段和模式合理最大值的距離（往往是網格座標抄錯）。
+QTC: nessuno nel log	QTC：日誌中沒有
+QTC da rivedere: nessuno ({0} QTC)	待複查的 QTC：無（共 {0} 則 QTC）
+QTC da rivedere: {0} serie	待複查的 QTC：{0} 組
+{0} · categoria {1}	{0} · 類別 {1}
+Regolamento: {0}	規則：{0}
+RTTY: non previsto da questo contest, i QSO valgono 0 punti	RTTY：本競賽未設此模式，QSO 計 0 分
+Righe del log: {0} — cambia	日誌列數：{0} — 變更
+ultime {0}	最近 {0} 列
+tutte	全部
+Righe del log a vista	可見的日誌列數
+tutte (riempie lo spazio)	全部（填滿空間）
+Modifica QTC selezionato	修改所選 QTC
+Modifica QSO selezionato	修改所選 QSO
+Cancella QTC selezionato	刪除所選 QTC
+Conta di nuovo il QSO selezionato	重新計入所選 QSO
+Non contare il QSO selezionato (X-QSO)	不計入所選 QSO (X-QSO)
+   (non previsto dal regolamento: QSO a 0 punti)	   （規則中未設：QSO 計 0 分）
+Tema	主題
+  (scuro)	  （深色）
+Lingua / Language	語言 / Language
+Lingua cambiata: chiudi e riapri il programma per vedere tutte le finestre nella nuova lingua.	語言已變更：請關閉並重新開啟程式，以便所有視窗都使用新語言。
+Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)	你傳送的訊號報告：可以變更（例如 CW/SSB 混合 QSO）
+Zona CQ tx	CQ 分區 tx
+Zona ITU tx	ITU 分區 tx
+zona CQ {0}	CQ 分區 {0}
+DOPPIO su questa banda	本波段重複
+Nuovo moltiplicatore: {0}	新乘數：{0}
+Nuovo · {0} punti	新 · {0} 分
+ · paese nuovo su questa banda	 · 本波段新國家
+{0} · {1} km · {2}° · {3} punti	{0} · {1} km · {2}° · {3} 分
+{0} è già nel campo	{0} 已在輸入欄中
+{0}: già collegato, non va in attesa	{0}：已通聯，不加入等候
+{0} è già in attesa	{0} 已在等候中
+«{0}» non è un nominativo	「{0}」不是呼號
+Nota del QSO	QSO 備註
+Nota per il QSO in corso{0} (resta nel log):	目前 QSO{0} 的備註（保留在日誌中）：
+ con {0}	 （與 {0}）
+Nota: {0}	備註：{0}
+Nota tolta	備註已移除
+Comando al cluster	叢集命令
+Comando da mandare al DX cluster (es. SH/DX 20, SH/WWV):	要傳送到 DX 叢集的命令（例如 SH/DX 20、SH/WWV）：
+Dal decodificatore: {0}	來自解碼器：{0}
+ — clic per il campo	 — 按一下放入呼號欄
+scambio incerto: {0} — controlla	交換資訊不確定：{0} — 請檢查
+CQ automatico: F1 si ripete ogni {0} s dopo la fine del CQ (si ferma scrivendo un nominativo, con Esc o NORPT)	自動 CQ：CQ 結束 {0} s 後重複 F1（輸入呼號、按 Esc 或 NORPT 即停止）
+CQ automatico spento	自動 CQ 已關閉
+CW: 0 → T nel progressivo	CW：序號中 0 → T
+CW: 0 → T e 9 → N nel progressivo	CW：序號中 0 → T、9 → N
+CW: progressivo con le cifre (solo 599 → 5NN)	CW：序號使用一般數字（僅 599 → 5NN）
+CW: progressivo con gli zeri iniziali (001)	CW：序號帶前導零 (001)
+CW: progressivo senza zeri iniziali (1)	CW：序號不帶前導零 (1)
+Multi-op: questo PC è RUN (TX1)	多人操作：本機為 RUN (TX1)
+Multi-op: questo PC è MULT (TX2)	多人操作：本機為 MULT (TX2)
+Nominativo dell'operatore che inizia adesso (vuoto = quello della stazione):	現在開始操作的操作員呼號（留空 = 電台呼號）：
+Operatore: {0}	操作員：{0}
+Cancella tutto il log	刪除整個日誌
+Si cancellano tutti i {0} QSO di questo log. Per confermare scrivi CANCELLA:	將刪除此日誌中的全部 {0} 個 QSO。要確認請輸入 CANCELLA：
+Log cancellato (resta il file di backup, se attivo)	日誌已刪除（如啟用備份，備份檔案仍保留）
+Log non cancellato	日誌未刪除
+CQ automatico: pausa di {0} s fra un CQ e l'altro	自動 CQ：兩次 CQ 之間停頓 {0} s
+SAVELOG: le lettere di unità esistono solo su Windows (usa Impostazioni › Rete › Backup)	SAVELOG：只有 Windows 才有磁碟機代號（請使用 設定 › 網路 › 備份）
+Copia del log in {0}	日誌已複製到 {0}
+Seleziona prima un QSO nel log	請先在日誌中選取一個 QSO
+È un QTC: si può modificare o cancellare, non segnare come X-QSO	這是 QTC：可以修改或刪除，但不能標記為 X-QSO
+{0}: non conta (X-QSO), resta nel log	{0}：不計入 (X-QSO)，保留在日誌中
+{0}: conta di nuovo	{0}：重新計入
+Manuale PDF non trovato: {0}	找不到 PDF 手冊：{0}
+Controlla adesso	立即檢查
+Installa ora l'aggiornamento scaricato (e riapri)	立即安裝已下載的更新（並重新開啟）
+Aggiornamenti del programma	程式更新
+Controllo automatico all'avvio e ogni 6 ore: {0} — cambia	啟動時及每 6 小時自動檢查：{0} — 變更
+Scarica da solo e installa alla chiusura: {0} — cambia	自動下載並在關閉時安裝：{0} — 變更
+Anche le versioni di prova: {0} — cambia	也包括測試版：{0} — 變更
+ (non conta)	 （不計入）
+QTC mandato	已傳送的 QTC
+QTC ricevuto	已接收的 QTC
+Cerca nel manuale (Ctrl+F)…	在手冊中搜尋 (Ctrl+F)…
+◀ Indietro	◀ 返回
+YA-CONTEST - Manuale d'uso	YA-CONTEST - 使用手冊
+YA-CONTEST — Manuale d'uso	YA-CONTEST — 使用手冊
+Manuale non trovato: {0}	找不到手冊：{0}
+Una o più parole, in qualsiasi ordine. Invio apre il primo risultato, le frecce scelgono, Esc chiude. Trova anche le voci dei menu.	一個或多個詞，順序不限。Enter 開啟第一個結果，方向鍵選擇，Esc 關閉。也可尋找選單項目。
+Punto trovato precedente in questo capitolo (Maiusc+F3)	本章中的上一處相符項目 (Shift+F3)
+Punto trovato successivo in questo capitolo (F3)	本章中的下一處相符項目 (F3)
+Apri il PDF	開啟 PDF
+Lo stesso manuale in PDF, da stampare	同一手冊的 PDF 版，供列印
+Nei menu:  {0}	選單中：  {0}
+Nessun risultato nel manuale	手冊中沒有結果
+1 risultato — Invio per aprirlo	1 個結果 — 按 Enter 開啟
+{0} risultati — ↑ ↓ per scegliere, Invio per aprire, Esc per chiudere	{0} 個結果 — ↑ ↓ 選擇，Enter 開啟，Esc 關閉
+ o più	 或更多
+Manuale PDF non trovato	找不到 PDF 手冊
+Cerca (es. DL, 14, EU-031)	搜尋（例如 DL、14、EU-031）
+Moltiplicatori collegati per banda e per modo	依波段和模式已通聯的乘數
+Aggiorna	重新整理
+Riepilogo per continente: manca l'elenco IOTA (Impostazioni › Banche dati).	依大洲彙總：缺少 IOTA 清單（設定 › 資料庫）。
+Cont.	大洲
+Lavorati	已通聯
+Gruppi	群組
+% lavorati	已通聯 %
+Lavorati {0} su {1}; mancano {2}	共 {1} 個，已通聯 {0} 個；還缺 {2} 個
+{0} m: lavorati {1} su {2}	{0} m：已通聯 {1}/{2}
+, mancano {0}	，還缺 {0}
+, completi	，已齊全
+Nessun contest aperto	沒有開啟的競賽
+Questo contest non ha moltiplicatori.	本競賽沒有乘數。
+{0}: nessuno ancora	{0}：尚無
+{0}: {1} collegati	{0}：已通聯 {1}
+Totale	總計
+OK, ho capito	好的，知道了
+Ore di attività e pause	活動時間和休息
+Calcolo non riuscito: {0}	計算失敗：{0}
+Fonte: {0}	來源：{0}
+Questo contest non ha ancora il regolamento nella definizione: le ore si contano ma senza limiti.	本競賽的定義中尚無規則：會統計時數，但沒有限制。
+Attività usata	已用活動時間
+su {0} ore	共 {0} 小時
+nessun limite	無限制
+Restano	剩餘
+superate di {0}	超出 {0}
+senza pause finiscono alle {0} UTC	不休息則於 {0} UTC 用完
+bastano fino alla fine	足夠用到結束
+Pausa in corso	正在休息
+già valida	已有效
+valida alle {0} UTC	{0} UTC 起有效
+Pause valide	有效休息
+almeno {0} min	至少 {0} 分鐘
+Pausa ancora da fare	仍需休息
+per arrivare alla fine	才能用到結束
+Al termine del contest	距競賽結束
+finito	已結束
+inizia {0}	{0} 開始
+Cambia inizio…	變更開始時間…
+Inizio del contest	競賽開始時間
+Inizio del contest in UTC (gg/mm/aaaa hh:mm). Vuoto = stimato dal regolamento e dal primo QSO.	競賽開始時間，UTC (dd/mm/yyyy hh:mm)。留空 = 依規則和第一個 QSO 估算。
+Data non valida: usa gg/mm/aaaa hh:mm	日期無效：請使用 dd/mm/yyyy hh:mm
+Contest: {0} → {1} UTC{2}	競賽：{0} → {1} UTC{2}
+ (inizio stimato)	 （估算的開始時間）
+ (inizio scelto a mano)	 （手動設定的開始時間）
+attività	活動
+pausa valida	有效休息
+buco che conta come attività	計為活動的間隙
+pausa dichiarata	申報的休息
+adesso	現在
+• Ore con meno QSO finora, buone per le pause: {0}.	• 目前 QSO 最少、適合休息的時段：{0}。
+Pause dichiarate	申報的休息
+Inizio pausa	開始休息
+Fine pausa	結束休息
+Pausa finita: {0}	休息結束：{0}
+Pausa iniziata alle {0} UTC: vale dopo {1} minuti senza QSO	休息始於 {0} UTC：{1} 分鐘沒有 QSO 後生效
+La pausa che conta è quella del log (minuti senza QSO): dichiararla serve a seguirla e a vedere se è abbastanza lunga.	真正算數的是日誌中的休息（沒有 QSO 的分鐘數）：申報休息只是便於追蹤並檢視是否夠長。
+Aggiungi pausa…	新增休息…
+Nessuna pausa dichiarata. Le pause si ricavano comunque dai buchi fra un QSO e l'altro.	未申報休息。休息時間仍會依 QSO 之間的間隙得出。
+Inizio	開始
+Fine	結束
+Durata	時長
+in corso	進行中
+Elimina	刪除
+Tratti senza QSO nel log	日誌中沒有 QSO 的時段
+Nessuno.	無。
+Dalle	從
+Alle	至
+Conta come	計為
+pausa — {0}	休息 — {0}
+attività — {0}	活動 — {0}
+Cambi di banda{0}	換波段{0}
+ e regola dei 10 minuti	 和 10 分鐘規則
+Nessun QSO ancora.	還沒有 QSO。
+{0} m {1} dalle {2}	{0} m {1}，自 {2} 起
+Trasmettitore {0}: 	發射機 {0}： 
+ · cambio di banda{0} libero alle {1} (fra {2} min)	 · {1} 起可換波段{0}（{2} 分鐘後）
+ o modo	 或模式
+ · cambio libero	 · 可以更換
+ · cambi di banda in quest'ora: {0}/{1}	 · 本小時換波段次數：{0}/{1}
+ · {0} QSO prima dei 10 minuti	 · 不足 10 分鐘的 QSO：{0} 個
+Avviso quando restano 30 e 10 minuti di attività	活動時間剩 30 和 10 分鐘時提醒
+Controlla l'orologio del PC con un server NTP all'avvio (avviso se sbaglia di più di 2 secondi)	啟動時用 NTP 伺服器檢查電腦時鐘（偏差超過 2 秒時警告）
+Come si contano le ore: ogni minuto con almeno un QSO (o QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo (12:00 → 13:01 per una pausa di 60 minuti). Il tempo prima del primo QSO e dopo l'ultimo è pausa. I log checker contano dal log, non dalle pause dichiarate.	時數的計算方法：至少有一個 QSO（WAE 中也可為 QTC）的每一分鐘都算活動；連續沒有 QSO 的時間只有達到最短時長才算有效休息，否則計為活動。因此兩個 QSO 之間要比最短時長多留一分鐘（60 分鐘休息：12:00 → 13:01）。第一個 QSO 之前和最後一個 QSO 之後的時間算休息。日誌審核依日誌計算，不看申報的休息。
+Aggiungi pausa	新增休息
+Modifica pausa	修改休息
+Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	開始和結束時間為 UTC，用連字號分隔：「dd/mm hh:mm - dd/mm hh:mm」（也可只寫「hh:mm - hh:mm」）。結束時間留空 = 正在休息。分號後可加備註。
+Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	休息無效：請輸入「dd/mm hh:mm - dd/mm hh:mm」
+Elenco	清單
+Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF 競賽：顯示一欄提到頻率的 ON4KST 訊息和該波段的 spot
+ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST（{0}）和叢集（{1}）· {2} · 按一下 = QSY
+Clic: QSY a {0} kHz e {1} nel campo	按一下：QSY 到 {0} kHz 並將 {1} 放入輸入欄
+Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	此波段沒有帶頻率的 ON4KST 訊息，也沒有 spot（聊天來自 YA-CONTEST-VHF 模組）。
+Bandmap e cluster	頻段圖和叢集
+Testo ricevuto (RTTY/CW)	接收文字 (RTTY/CW)
+Riga di inserimento (nominativo e scambio)	輸入列（呼號和交換資訊）
+Nominativo riconosciuto nel testo del decodificatore CW: clic = nel campo nominativo	在 CW 解碼文字中辨識出的呼號：按一下 = 放入呼號欄
+N+1 (ordinati per errore tipico del modo)	N+1（依該模式的典型錯誤排序）
+Nel log	日誌中
+Call history / locatore	呼號歷史 / 網格座標
+Dal decodificatore: {0} ({1})	來自解碼器：{0}（{1}）
+Doppio su questa banda	本波段重複
+Due o più moltiplicatori nuovi	兩個或更多新乘數
+Un moltiplicatore nuovo	一個新乘數
+Già lavorato su un'altra banda	已在其他波段通聯
+Nuovo	新
+Stazioni note in {0}	{0} 中的已知電台
+Nessuna stazione nota in {0}	{0} 中沒有已知電台
+Nessun MASTER.SCP / Master.dta caricato: Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati, oppure metti i file nella cartella delle banche dati	未載入 MASTER.SCP / Master.dta：設定 › 下載最新的 cty.dat 和 MASTER.SCP，或將檔案放入資料庫資料夾
+Media pt	平均分
+Media km	平均公里
+Tot.	合計
+ · {0} doppi	 · {0} 個重複
+Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	速率：最近 10 個 QSO {0}/h · 最近 100 個 {1}/h · 時長 {2} 小時 {3} 分鐘
+Ingrandisci (anche Ctrl + rotella)	放大（也可用 Ctrl + 滾輪）
+Riduci (anche Ctrl + rotella)	縮小（也可用 Ctrl + 滾輪）
+Filtri	篩選
+Nascondi i doppi	隱藏重複
+Nascondi i già collegati (banda e modo)	隱藏已聯絡的（依波段和模式）
+Solo moltiplicatori	只顯示乘數
+Punti minimi	最低分數
+tutti	全部
+almeno {0}	至少 {0}
+Spot del cluster	叢集 spot
+RBN e skimmer del cluster	叢集的 RBN 和 Skimmer
+Skimmer di questo PC	本機的 Skimmer
+Chat ON4KST (panadapter)	ON4KST 聊天（全景顯示）
+Mostra tutto (togli i filtri)	全部顯示（移除篩選）
+Filtri ({0})	篩選（{0}）
+Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	篩選已啟用：已隱藏 {0} 個 spot（CQ 空閒間隙仍會計入它們）
+Filtri della band map e del panadapter	頻段圖和全景顯示的篩選
+Nessuno spot da mostrare: {0} nascosti dai filtri.	沒有可顯示的 spot：{0} 個被篩選隱藏。
+Nessuno spot su questa banda.	此波段沒有 spot。
+Cluster non collegato (in collegamento…).	叢集未連線（正在連線…）。
+Cluster non collegato: Impostazioni › Rete.	叢集未連線：設定 › 網路。
+Repeat Match (come 2Tone): quando una parola si ripete (nominativo, scambio) le copie si combinano (A e B bit per bit, C carattere per carattere) e la parola combinata compare tra { } se è diversa dall'ultima	Repeat Match（與 2Tone 相同）：某個詞重複出現時（呼號、交換資訊），會合併各次副本（A 和 B 逐位元，C 逐字元）；若合併結果與最後一次不同，則顯示在 { } 中
+AFC: il decodificatore segue il centro della coppia entro ±60 Hz (spento: ±20 Hz)	AFC：解碼器在 ±60 Hz 內追蹤音調對的中心（關閉時：±20 Hz）
+ATC: livella i due toni, così il fading selettivo (un tono che sparisce) non fa perdere i caratteri	ATC：平衡兩個音調的電平，使選擇性衰落（一個音調消失）不致遺失字元
+RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Ctrl+clic = in attesa (RTTY), Maiusc+clic = scambio di tutta la riga	RTTY：OK2ZAW 的 IonoTTY 引擎 · e04 的 DeepRTTY · CW：IZ0JNY 的 CWKey (GPL-3) — 按一下 = 呼號，Ctrl+按一下 = 等候 (RTTY)，Shift+按一下 = 整行的交換資訊
+Testo libero RTTY: Invio trasmette (a capo prima e dopo come le macro), Maiusc+Invio va a capo, Esc svuota. Ctrl+K porta qui.	RTTY 自由文字：Enter 發射（與巨集一樣前後換行），Shift+Enter 換行，Esc 清空。Ctrl+K 跳到此處。
+Trasmette il testo scritto qui (come Invio). Esc ferma la trasmissione	發射此處輸入的文字（與 Enter 相同）。Esc 停止發射
+Testo ricevuto	接收文字
+In attesa:	等候：
+Clic: nel campo adesso · tasto destro: via dall'attesa	按一下：現在放入輸入欄 · 滑鼠右鍵：從等候中移除
+Testo libero RTTY · Invio o TX = trasmetti	RTTY 自由文字 · Enter 或 TX = 發射
+Tono mark in Hz (di serie 2125). In FSK deve essere uguale al mark impostato nel menu della radio; in AFSK con 1415 i toni stanno al centro del filtro SSB e il filtro stretto resta stretto	mark 音調，Hz（預設 2125）。FSK 時必須與電台選單中設定的 mark 一致；AFSK 用 1415 時，音調位於 SSB 濾波器中央，窄濾波器保持窄
+Shift in Hz (di serie 170). DeepRTTY lavora solo con 170: con altri valori si mostra il decoder A	頻移，Hz（預設 170）。DeepRTTY 只支援 170：其他數值時顯示解碼器 A
+Filtro della radio: clic = stretto / largo (Ctrl+Maiusc+F)	電台濾波器：按一下 = 窄 / 寬 (Ctrl+Shift+F)
+Altre…	其他…
+Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghezze dei filtri	設定 › 電台、電鍵器和音訊：AFSK 或 FSK 發射、延遲、濾波器頻寬
+Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	接收文字中顯示的解碼器：C (DeepRTTY)、A 或 B
+Decoder	解碼器
+Aiuti	輔助
+Serie, es. 12/7	組，例如 12/7
+Prepara dal log	從日誌準備
+Manda tutto	全部傳送
+Salva	儲存
+Pronto	準備好
+Intestazione	組頭
+Scelte	所選
+Tutto AGN	全部 AGN
+Sceglie la riga: poi «Scelte» le chiede, o le manda, tutte insieme	選擇該行：然後用「所選」一併請求重發或傳送
+Prossima serie di QTC con i QSO non ancora passati, per la stazione nel campo «Nominativo»	為「呼號」欄中的電台準備下一組 QTC，取自尚未傳出的 QSO
+Trasmette l'intestazione e tutte le righe, anche una seconda volta se serve	傳送組頭和所有行，需要時可再傳一次
+Registra la serie nel log e chiude la sessione QTC (Ctrl+Invio)	將該組記錄到日誌並關閉 QTC 工作階段 (Ctrl+Enter)
+Ripete il roger. Tasto destro: cambia il testo CW o il file WAV della fonia	重發確認。滑鼠右鍵：變更 CW 文字或話音的 WAV 檔案
+Modalità QTC chiusa: {0}	QTC 模式已關閉：{0}
+Non si può: {0}	無法執行：{0}
+Modalità QTC chiusa	QTC 模式已關閉
+Trasmissione QTC a 	傳送 QTC 給 
+Ricezione QTC da 	接收 QTC，來自 
+Pronto?	準備好了嗎？
+Manda intest.	傳送組頭
+Intest. AGN	組頭 AGN
+{0}. Tasto destro: cambia il messaggio	{0}。滑鼠右鍵：變更訊息
+Chiede se è pronto a ricevere i QTC	詢問對方是否準備好接收 QTC
+Dice che sei pronto a ricevere i QTC	告知你已準備好接收 QTC
+Ripete solo l'intestazione, es. QTC 43/8	只重發組頭，例如 QTC 43/8
+Chiede daccapo l'intestazione (es. QTC 43/8). Tasto destro: cambia il messaggio	請求重發組頭（例如 QTC 43/8）。滑鼠右鍵：變更訊息
+Svuota le righe e chiede daccapo tutta la serie. Tasto destro: cambia il messaggio	清空各行並請求重發整組。滑鼠右鍵：變更訊息
+Riga letta e confermata dal corrispondente (come Invio sul numero)	該行已讀出並由對方確認（與在編號上按 Enter 相同）
+Riga a posto (come Invio sul numero): in CW e SSB parte il roger	該行無誤（與在編號上按 Enter 相同）：CW 和 SSB 下傳送確認
+Ripete solo questa riga	只重發此行
+Chiede daccapo questa riga: la prossima ricevuta va qui. Tasto destro: cambia il messaggio	請求重發此行：下一則接收內容放在這裡。滑鼠右鍵：變更訊息
+Leggi l'intestazione e una riga alla volta: Invio sul numero (o OK) quando è confermata. 	讀出組頭，然後一次一行：對方確認後在編號上按 Enter（或 OK）。 
+Prima l'intestazione, poi una riga alla volta: Invio sul numero la manda e passa alla dopo; aspetta il roger. 	先傳送組頭，然後一次一行：在編號上按 Enter 傳送該行並轉到下一行；請等待對方確認。 
+Ripetizioni: una riga con «Manda», più righe col loro numero e poi «Manda scelte». 	重發：單行用「傳送」；多行先選編號，再按「傳送所選行」。 
+Invio sul numero: riga ricevuta, parte il roger. 	在編號上按 Enter：該行已收到，傳送確認。 
+Le righe si compilano da sole o con un clic sul testo: gialle = da controllare (Invio o OK conferma). 	各行自動填寫，或按一下文字填寫：黃色 = 需檢查（Enter 或 OK 確認）。 
+Ctrl+Z: trasmissione	Ctrl+Z：切換到傳送
+Ctrl+Z: chiude	Ctrl+Z：關閉
+Scrivi la stazione nel campo «Nominativo» in basso a sinistra	請在左下方的「呼號」欄中輸入電台
+Con {0} no: {1}	不能與 {0} 進行：{1}
+{0} ricevuti, {1} mandati, {2} ancora possibili{3}	已接收 {0}，已傳送 {1}，還可傳 {2}{3}
+ · {0} QSO da mandare	 · 待傳送 {0} 個 QSO
+Con {0} il limite di {1} QTC è raggiunto	與 {0} 已達到 {1} 則 QTC 的上限
+Il log è vuoto: nessun QSO da passare	日誌為空：沒有可傳出的 QSO
+Tutti i QSO del log sono già passati come QTC	日誌中的所有 QSO 都已作為 QTC 傳出
+Serie {0} per {1} pronta: controllala e premi di nuovo «Manda tutto»	給 {1} 的組 {0} 已準備好：請檢查並再次按「全部傳送」
+Manda scelte	傳送所選行
+AGN scelte	所選行 AGN
+AGN mancanti	缺少的行 AGN
+Ripete insieme le righe scelte col loro numero	一併重發所選行及其編號
+Chiede insieme le righe scelte; senza scelta, quelle vuote, sbagliate o gialle. Tasto destro: cambia il messaggio	一併請求重發所選行；未選擇時則為空行、錯誤行或黃色行。滑鼠右鍵：變更訊息
+Serie: scrivi «numero/righe», es. 12/7	組：請輸入「編號/行數」，例如 12/7
+Riga {0}: {1}	第 {0} 行：{1}
+Nessuna riga da chiedere: sono tutte a posto	沒有需要請求重發的行：全部無誤
+Mai visto: non è in MASTER.SCP né nel log. Se è giusto, la riga si salva lo stesso	從未見過：不在 MASTER.SCP 中，也不在日誌中。如果無誤，該行仍會儲存
+Manda {0}	傳送 {0}
+orario «{0}» non valido (hhmm)	時間「{0}」無效 (hhmm)
+manca il nominativo	缺少呼號
+manca il numero	缺少編號
+QTC {0} {1} {2}: registrati	QTC {0} {1} {2}：已記錄
+mandati a	傳送給
+ricevuti da	接收自
+Nessuna riga QTC compilata	沒有填寫任何 QTC 行
+Serie {0} ma le righe sono {1}: chiedi le mancanti con AGN, o premi di nuovo «Salva» per registrare solo queste	組 {0}，但實際有 {1} 行：用 AGN 請求缺少的行，或再次按「儲存」只記錄這些
+Serie {0}: le righe compilate sono {1}, il numero dopo la barra deve essere {2}	組 {0}：已填寫 {1} 行，斜線後的數字應為 {2}
+Le righe {0} e {1} sono uguali: svuotane una	第 {0} 行和第 {1} 行相同：請清空其中一行
+Da controllare: {0} {1}. Correggi, o conferma con OK, o chiedi con AGN	需檢查：{0} {1}。請更正，或按 OK 確認，或用 AGN 請求重發
+riga	行
+righe	行
+Con {0} restano {1} QTC (massimo {2} per stazione): ne hai compilati {3}	與 {0} 還剩 {1} 則 QTC（每個電台最多 {2} 則）：你已填寫 {3} 則
+QTC: righe daccapo ({N} = numeri)	QTC：請求重發行（{N} = 編號）
+QTC: intestazione daccapo	QTC：請求重發組頭
+QTC: tutto daccapo	QTC：請求全部重發
+QTC: pronto a ricevere	QTC：準備好接收
+QTC: sei pronto?	QTC：你準備好了嗎？
+QTC: conferma a fine serie	QTC：整組結束時確認
+Locatori (VHF)	網格 (VHF)
+Zone CQ	CQ 分區
+Zone ITU	ITU 分區
+Stati USA	美國各州
+Isole IOTA	IOTA 島嶼
+Etichette	標籤
+Confini	邊界
+Nomi dei quadrati dei locatori (JN70…) sulla mappa	地圖上的網格名稱 (JN70…)
+Coste e confini di Stato	海岸線和國界
+Trascina per spostare la mappa · rotella = zoom · doppio clic = di nuovo centrata sul tuo locatore	拖曳以移動地圖 · 滾輪 = 縮放 · 按兩下 = 重新以你的網格座標為中心
+Imposta il tuo locatore in Impostazioni › Stazione	請在 設定 › 電台資訊 中設定你的網格座標
+inviato {0}	發出 {0}
+ricevuto {0}	收到 {0}
+{0} punti{1}	{0} 分{1}
+Manca l'elenco IOTA (groups.json): Impostazioni › Banche dati	缺少 IOTA 清單 (groups.json)：設定 › 資料庫
+Gruppi IOTA lavorati: {0} · {1}	已通聯的 IOTA 群組：{0} · {1}
+File degli stati USA non trovato (data/maps/usstates.json)	找不到美國各州檔案 (data/maps/usstates.json)
+Stati lavorati: {0}/50	已通聯的州：{0}/50
+File delle zone non trovato (data/maps)	找不到分區檔案 (data/maps)
+{0} lavorate: {1}/{2}	{0} 已通聯：{1}/{2}
+ · in corso: {0}	 · 目前：{0}
+Confini: HB9HIL (MIT)	邊界：HB9HIL (MIT)
+n/righe	編號/行數
+Riga ricevuta (es. 1234 DL1ABC 567 o 1234/DL1ABC/567)	接收的行（例如 1234 DL1ABC 567 或 1234/DL1ABC/567）
+Invio	傳送
+Ricezione	接收
+Registra serie (Ctrl+Invio)	記錄該組 (Ctrl+Enter)
+Trasmetti serie	傳送該組
+Altra serie	另一組
+Con	對方
+Serie	組
+Riga	行
+Chiudi (Esc)	關閉 (Esc)
+In CW e SSB scrivi le righe dettate; in RTTY clicca su una riga del testo ricevuto (o incollala in «Riga»): ora, nominativo e numero vanno nella prima riga libera, «QTC 3/10» compila la serie. Separatori ammessi: spazio, / e -.	CW 和 SSB 下請輸入對方報出的各行；RTTY 下按一下接收文字中的一行（或貼到「行」）：時間、呼號和編號會填入第一個空行，「QTC 3/10」填寫組號。允許的分隔符號：空格、/ 和 -。
+Questo contest non ha QTC	本競賽沒有 QTC
+Scrivi il nominativo della stazione	請輸入電台的呼號
+⚠ Con {0}: {1}	⚠ 與 {0}：{1}
+{0} — limite di {1} QTC raggiunto	{0} — 已達到 {1} 則 QTC 的上限
+Segna come passati (Ctrl+Invio)	標記為已傳出 (Ctrl+Enter)
+Coda: {0} QSO non ancora passati come QTC	佇列：{0} 個 QSO 尚未作為 QTC 傳出
+Con {0} il limite di QTC è raggiunto	與 {0} 已達到 QTC 上限
+Righe QTC piene	QTC 行已滿
+ — nessun QSO da passare	 — 沒有可傳出的 QSO
+Nessuna riga da trasmettere	沒有可傳送的行
+passati a	傳給
+Scrivi il nominativo della stazione con cui scambi i QTC	請輸入與你交換 QTC 的電台呼號
+Serie: scrivi «numero/righe», es. 3/10	組：請輸入「編號/行數」，例如 3/10
+Riga {0}: ora «{1}» non valida (hhmm)	第 {0} 行：時間「{1}」無效 (hhmm)
+Riga {0}: manca il nominativo	第 {0} 行：缺少呼號
+Riga {0}: manca il numero	第 {0} 行：缺少編號
+Riga {0}: non si passa a una stazione un suo QSO	第 {0} 行：不能把對方自己的 QSO 傳給對方
+nessuno	無
+solo la radio col fuoco (RX1 / RX2)	僅目前焦點電台 (RX1 / RX2)
+stereo: radio 1 a sinistra, radio 2 a destra (RX1S / RX2S)	立體聲：電台 1 在左，電台 2 在右 (RX1S / RX2S)
+stereo invertito: radio 1 a destra, radio 2 a sinistra (RX1R / RX2R)	反向立體聲：電台 1 在右，電台 2 在左 (RX1R / RX2R)
+SO2R (dispositivo OTRSP)	SO2R（OTRSP 裝置）
+Dispositivo	裝置
+Commutatore SO2R con il protocollo OTRSP su porta COM (9600 8N1). Prima di ogni trasmissione manda TX1/TX2 per la radio che trasmette, mai durante; le cuffie seguono la radio col fuoco. Oggi YA-CONTEST comanda una radio sola (la 1): la seconda riga d'inserimento e la seconda radio arriveranno dopo.	透過 COM 連線埠使用 OTRSP 協定的 SO2R 切換器 (9600 8N1)。每次發射之前為要發射的電台傳送 TX1/TX2，發射期間絕不傳送；耳機跟隨焦點電台。目前 YA-CONTEST 只控制一部電台（1 號）：第二個輸入列和第二部電台將在以後提供。
+Porta COM del dispositivo	裝置的 COM 連線埠
+PTT e CW possono stare su RTS e DTR della stessa porta: scegli la stessa porta per il PTT (RTS) e per il CW (DTR) nella linguetta «Trasmissione».	PTT 和 CW 可以使用同一連線埠的 RTS 和 DTR：在「發射」索引標籤中為 PTT (RTS) 和 CW (DTR) 選擇同一連線埠。
+9600 secondo il protocollo OTRSP.	依 OTRSP 協定為 9600。
+Cuffie	耳機
+Come sentire la radio senza fuoco. Se il dispositivo non sa fare lo stereo (o l'invertito) usa quello che sa fare (regola di OTRSP).	如何收聽非焦點電台。如果裝置不支援立體聲（或反向），則使用其支援的方式（OTRSP 規則）。
+Banda al dispositivo	波段傳給裝置
+a ogni cambio di banda manda BAND1 e AUX1 (codice BCD Yaesu: 160 m = 1 … 10 m = 9, 6 m = 10)	每次換波段時傳送 BAND1 和 AUX1（Yaesu BCD 碼：160 m = 1 … 10 m = 9，6 m = 10）
+Per i dispositivi con uscite ausiliarie usate come decodificatore di banda o per le antenne. Mai mentre si trasmette.	用於輔助輸出作為波段解碼器或控制天線的裝置。發射期間絕不傳送。
+Prova manuale…	手動測試…
+Pannello di prova	測試面板
+TX1/TX2, RX1/RX2, stereo e query ?NAME/?FW a mano, con il registro di quello che passa sulla porta. Usa il dispositivo acceso o apre la porta scelta qui sopra.	手動執行 TX1/TX2、RX1/RX2、立體聲和 ?NAME/?FW 查詢，並顯示連線埠上的通訊記錄。使用已開啟的裝置，或開啟上面選擇的連線埠。
+Scegli prima la porta COM del dispositivo.	請先選擇裝置的 COM 連線埠。
+Porta non aperta: {0}	連線埠未開啟：{0}
+SO2R: prova manuale (OTRSP)	SO2R：手動測試 (OTRSP)
+Porta {0} · {1} 8N1. TX1/TX2 non si mandano mentre YA-CONTEST trasmette.	連線埠 {0} · {1} 8N1。YA-CONTEST 發射時不傳送 TX1/TX2。
+Uscita AUX1:	AUX1 輸出：
+errore: {0}	錯誤：{0}
+(nessuna risposta a ?{0} entro {1} ms)	（{1} ms 內 ?{0} 沒有回應）
+(comando {0} non conosciuto dal dispositivo)	（裝置無法辨識命令 {0}）
+punti (punteggio)	分數（得分）
+per banda	依波段
+per modo	依模式
+punti dei QSO	QSO 分數
+punteggio	得分
+Andamento del rate	速率走勢
+Barre	柱狀
+Cumulato	累計
+Confronta con	與…比較
+Altro file…	其他檔案…
+Togli	移除
+Obiettivo	目標
+Per banda	依波段
+Per modo	依模式
+Proiezione a fine contest	競賽結束預測
+Log precedente dello stesso contest	同一競賽以前的日誌
+Quota	佔比
+Ultima ora	最近一小時
+{0} QSO, fino alle {1} del {2}	{0} 個 QSO，截至 {2} {1}
+Ultimi 10 QSO	最近 10 個 QSO
+Ultimi 100 QSO	最近 100 個 QSO
+Ultimi 60 minuti	最近 60 分鐘
+Ultimi 10 minuti	最近 10 分鐘
+Migliori 60 minuti	最佳 60 分鐘
+Migliori 10 minuti	最佳 10 分鐘
+Inizio {0} UTC (ora del primo QSO){1}	開始 {0} UTC（第一個 QSO 所在的小時）{1}
+ · fine {0} UTC ({1} h dal regolamento)	 · 結束 {0} UTC（規則規定 {1} 小時）
+ · durata del contest non indicata nel regolamento	 · 規則中未註明競賽時長
+Rate medio {0}/h in {1} h · rate degli ultimi 60 minuti {2}/h	平均速率 {0}/h，{1} 小時內 · 最近 60 分鐘速率 {2}/h
+Il contest è finito.	競賽已結束。
+Mancano {0} h {1} min. Al rate attuale: {2} QSO{3}; al rate medio: {4} QSO.	還剩 {0} 小時 {1} 分鐘。依目前速率：{2} 個 QSO{3}；依平均速率：{4} 個 QSO。
+, punteggio circa {0} (con i moltiplicatori di adesso, che in realtà crescono ancora)	，得分約 {0}（依目前乘數計算，實際上乘數還會增加）
+punti	分
+✓ Obiettivo raggiunto: {0} {1} su {2}.	✓ 目標已達成：{0} {1}，目標 {2}。
+ (circa {0} QSO con i punti per QSO di adesso)	 （依目前每個 QSO 的分數約為 {0} 個 QSO）
+ Serve un rate di {0}/h fino alla fine{1}	 到結束前需要 {0}/h 的速率{1}
+ci sei	已達到
+{0}/h in più di adesso	比現在多 {0}/h
+ Il contest è finito.	 競賽已結束。
+ Per il rate necessario serve la durata del contest nel regolamento.	 要計算所需速率，規則中必須有競賽時長。
+Mancano {0} {1}.{2}	還差 {0} {1}。{2}
+Log precedente vuoto o non leggibile.	以前的日誌為空或無法讀取。
+Il confronto col log precedente si vede con il cumulato dei QSO o dei punti.	與以前日誌的比較在 QSO 或分數的累計圖中顯示。
+Tratteggio: {0}, allineato per ore dall'inizio ({1} QSO in tutto).	虛線：{0}，從開始起依小時對齊（共 {1} 個 QSO）。
+altre bande	其他波段
+altri modi	其他模式
+Nessun QSO ancora: il grafico parte col primo collegamento.	還沒有 QSO：圖表從第一次通聯開始。
+QSO per ora (UTC)	每小時 QSO 數 (UTC)
+Punti dei QSO, cumulati	QSO 分數，累計
+Punteggio, cumulato	得分，累計
+QSO cumulati	累計 QSO
+{0} a fine gara	比賽結束時 {0}
+questo log	本日誌
+log precedente	以前的日誌
+{0}–{1} UTC · ora {2} del contest	{0}–{1} UTC · 競賽第 {2} 小時
+{0} QSO · {1} punti · {2} molt. nuovi	{0} 個 QSO · {1} 分 · {2} 個新乘數
+Cumulati: {0} QSO · {1} punti{2}	累計：{0} 個 QSO · {1} 分{2}
+ · punteggio {0}	 · 得分 {0}
+ora non ancora arrivata	尚未到該小時
+Log precedente alla stessa ora: {0} QSO · {1} punti	以前的日誌同一時刻：{0} 個 QSO · {1} 分
+Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	調諧十字：mark 為水平，space 為垂直。兩個端正的十字交叉橢圓 = 調諧正確；傾斜 = 移動電台頻率（或在瀑布圖上按一下兩條譜線的中間）
+Invia di nuovo anche i QSO già inviati	已傳送的 QSO 也重新傳送
+Invia	傳送
+Invia i QSO a LoTW e QRZ — {0}	將 QSO 傳送到 LoTW 和 QRZ — {0}
+TQSL non trovato: indica tqsl	找不到 TQSL：請指定 tqsl
+Station Location di TQSL	TQSL 的 Station Location
+Programma tqsl	tqsl 程式
+LoTW passa da TQSL dell'ARRL, che deve essere installato e avere il tuo certificato: se il certificato ha una password la chiede TQSL, qui non si scrive.	LoTW 透過 ARRL 的 TQSL 傳送，TQSL 必須已安裝並含有你的憑證：如果憑證有密碼，由 TQSL 詢問，不在此處輸入。
+Chiave API del logbook QRZ	QRZ 日誌簿 API 金鑰
+La chiave è nelle impostazioni del tuo logbook su qrz.com. QRZ riceve i QSO uno alla volta, circa due al secondo.	金鑰在 qrz.com 上你的日誌簿設定中。QRZ 逐一接收 QSO，每秒約兩個。
+I doppi e i QSO «non contare» non si inviano. Un QSO corretto dopo l'invio (nominativo, ora, banda o modo) torna fra quelli da inviare.	重複和「不計入」的 QSO 不會傳送。傳送後更正過的 QSO（呼號、時間、波段或模式）會重新列入待傳送。
+Nessuna Station Location di TQSL è per {0}: creala in TQSL, o scegline una sopra.	沒有用於 {0} 的 TQSL Station Location：請在 TQSL 中建立，或在上面選擇一個。
+nessun QSO da inviare (già inviati {0})	沒有要傳送的 QSO（已傳送 {0} 個）
+{0} QSO da inviare su {1}	共 {1} 個 QSO，待傳送 {0} 個
+Ferma	停止
+LoTW: nessun QSO da inviare	LoTW：沒有要傳送的 QSO
+⚠ TQSL non trovato: installalo da lotw.arrl.org o indica dov'è	⚠ 找不到 TQSL：請從 lotw.arrl.org 安裝，或指定其位置
+⚠ Scegli la Station Location di TQSL	⚠ 請選擇 TQSL 的 Station Location
+⚠ La Station Location è per {0}, il log è di {1}: non invio	⚠ Station Location 屬於 {0}，日誌屬於 {1}：不傳送
+LoTW: TQSL firma e invia {0} QSO…	LoTW：TQSL 正在簽署並傳送 {0} 個 QSO…
+✓ LoTW, {0} QSO: 	✓ LoTW，{0} 個 QSO： 
+LoTW: fermato	LoTW：已停止
+QRZ: nessun QSO da inviare	QRZ：沒有要傳送的 QSO
+QRZ: {0} di {1}…	QRZ：{0}/{1}…
+{0} inseriti	已新增 {0} 個
+{0} c'erano già	{0} 個已存在
+{0} rifiutati ({1})	{0} 個被拒絕（{1}）
+fermato: {0}, {1} non inviati	已停止：{0}，{1} 個未傳送
+blu notte	夜藍
+Scambio	交換資訊
+Mio call	我的呼號
+Suo call	對方呼號
+Il contest è iniziato	競賽已開始
+Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	日誌中，開始時間（{1} UTC）之前{0}。\n\n封存後它們會移出日誌，序號從 001 重新開始。日誌的完整副本保留在磁碟上，與原檔案放在一起。開始之後的 QSO 保留在日誌中，已送出的編號不變。
+c'è 1 QSO fatto	有 1 個 QSO
+ci sono {0} QSO fatti	有 {0} 個 QSO
+Lasciali nel log	保留在日誌中
+Archivia i QSO di prova	封存測試 QSO
+Chiaro	淺色
+Notte	夜間
+Nero	黑色
+Pastello azzurro	淡藍色
+Malva	錦葵紫
+Scia meteorica	流星餘跡
+Arancione	橙色
+Verde	綠色
+Rosso	紅色
+Centra	置中
+Sintonia della radio	電台調諧
+Radio più in basso di {0} (tenendo premuto continua)	電台頻率降低 {0}（按住可持續）
+Radio più in alto di {0} (tenendo premuto continua)	電台頻率升高 {0}（按住可持續）
+RIT −10 Hz: si sposta solo la ricezione	RIT −10 Hz：只移動接收頻率
+RIT +10 Hz: si sposta solo la ricezione	RIT +10 Hz：只移動接收頻率
+Clic = RIT a zero	按一下 = RIT 歸零
+Sposta la radio finché il segnale RTTY agganciato cade sui toni impostati (ellissi dritte nella croce)	移動電台頻率，直到鎖定的 RTTY 訊號落在所設音調上（十字中的橢圓端正）
+Rotella qui sopra = ±10 Hz, con Maiusc ±100 Hz. La rotella funziona anche sulle cifre della frequenza in alto: si muove la cifra sotto il mouse	在此處捲動滾輪 = ±10 Hz，按住 Shift 為 ±100 Hz。滾輪也可用於頂端的頻率數字：滑鼠所指的那一位會變化
+Manuale: capitolo su questo riquadro	手冊：關於此面板的章節
+Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	按一下兩條譜線的中間 = 調諧（AFC 在 ±60 Hz 內）· 按一下某個音調 = 有 QRM 時排除它（再按一下或按一下中心 = 恢復）· 滑鼠右鍵 = HAM 音調 · 滾輪 = 寬度 · Ctrl+滾輪 = 亮度 · Shift+滾輪 = 對比度
+in ascolto	正在收聽
+non collegabile	不可通聯
+{0} {1} (giorno da fissare)	{0} {1}（日期待定）
+{0} (passata)	{0}（已過）
+solo stazioni di {0}	僅限 {0} 的電台
+Definizione vuota	定義為空
+{0} km (max plausibile {1} su {2} {3}): spesso un locatore copiato male	{0} km（{2} {3} 的合理最大值為 {1}）：往往是網格座標抄錯
+Categoria: {0} ({1})	類別：{0}（{1}）
+Durata del contest: {0} ore{1}	競賽時長：{0} 小時{1}
+, inizio alle {0} UTC	，{0} UTC 開始
+Ore di attività al massimo: {0}	最多活動時數：{0}
+Nessun limite di ore di attività per questa categoria	此類別沒有活動時間限制
+Pausa (off-time) valida: almeno {0} minuti senza QSO (fra due QSO lascia almeno {1} minuti)	有效休息 (off-time)：至少 {0} 分鐘沒有 QSO（兩個 QSO 之間至少留 {1} 分鐘）
+Pausa minima non scritta nel regolamento: si usano {0} minuti (regola generale ARRL)	規則未寫明最短休息時間：採用 {0} 分鐘（ARRL 通用規則）
+Pause al massimo: {0} (le più lunghe; le altre contano come attività)	最多休息次數：{0}（取最長的幾次；其餘計為活動）
+Periodi di attività al massimo: {0}	最多活動時段數：{0}
+Ogni minuto del contest è attività o pausa, anche prima del primo QSO e dopo l'ultimo	競賽的每一分鐘不是活動就是休息，包括第一個 QSO 之前和最後一個 QSO 之後
+Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}	10 分鐘規則：在同一波段{0}上從第一個 QSO 起至少停留 10 分鐘{1}
+ e un modo	 和模式
+ (per trasmettitore)	 （依發射機計）
+Cambi di banda al massimo: {0} per ora d'orologio{1}	最多換波段次數：每個整點小時 {0} 次{1}
+ per trasmettitore	 （每台發射機）
+Limiti provvisori: da confermare sul regolamento ufficiale	暫定限制：有待依官方規則確認
+pausa	休息
+oltre le {0} pause ammesse	超出允許的 {0} 次休息
+troppo corta (meno di {0} minuti)	太短（不足 {0} 分鐘）
+inizio	開始
+prima del primo QSO	第一個 QSO 之前
+prima del primo QSO, troppo corta	第一個 QSO 之前，太短
+fine	結束
+dopo l'ultimo QSO	最後一個 QSO 之後
+dopo l'ultimo QSO, troppo corta	最後一個 QSO 之後，太短
+pausa in corso, già valida	正在休息，已有效
+pausa in corso: diventa valida alle {0} UTC	正在休息：{0} UTC 起有效
+nessun QSO	沒有 QSO
+{0} QSO fuori dall'orario del contest ({1}–{2} UTC): controlla l'inizio del contest o l'orologio.	{0} 個 QSO 在競賽時間（{1}–{2} UTC）之外：請檢查競賽開始時間或時鐘。
+Superate le ore di attività ammesse di {0}: dalle {1} UTC ({2} QSO) i QSO rischiano di non contare (molti regolamenti contano solo le prime {3} ore). Restano nel log e nel punteggio: decide il log checker.	允許的活動時間已超出 {0}：從 {1} UTC 起（{2} 個 QSO）的 QSO 可能不計分（許多規則只計前 {3} 小時）。它們保留在日誌和得分中：由日誌審核決定。
+Ore di attività esaurite alle {0} UTC: un altro QSO supera il limite.	活動時間已於 {0} UTC 用完：再做一個 QSO 就會超限。
+{0} pause valide ma ne sono ammesse {1}: valgono le {2} più lunghe, le altre {3} contano come attività.	有 {0} 次有效休息，但只允許 {1} 次：取最長的 {2} 次，其餘 {3} 次計為活動。
+{0} come attività ({1} in tutto).	{0}為活動（共 {1}）。
+1 pausa più corta di {0} minuti: conta	1 次休息短於 {0} 分鐘：計
+{0} pause più corte di {1} minuti: contano	{0} 次休息短於 {1} 分鐘：計
+{0} periodi di attività, ne sono ammessi {1} (separati da pause di almeno {2} minuti).	有 {0} 個活動時段，只允許 {1} 個（由至少 {2} 分鐘的休息分隔）。
+Hai già usato i {0} periodi di attività: se riprendi apri un periodo in più.	你已用完 {0} 個活動時段：如果繼續操作，就會多出一個時段。
+Pausa in corso da {0}: è già valida.	已休息 {0}：已經有效。
+Pausa in corso da {0} min: vale come pausa solo dopo {1} minuti senza QSO, alle {2} UTC (se riprendi prima, conta come attività).	已休息 {0} 分鐘：沒有 QSO 滿 {1} 分鐘，即到 {2} UTC 才算休息（如果提前繼續操作，則計為活動）。
+Se operi senza fermarti le ore finiscono alle {0} UTC; per arrivare alla fine del contest servono ancora {1} di pausa, in pause di almeno {2} minuti.	如果不停地操作，時間將於 {0} UTC 用完；要堅持到競賽結束，還需休息 {1}，每次至少 {2} 分鐘。
+Ti bastano le ore che restano per operare fino alla fine del contest senza altre pause.	剩餘時間足夠你操作到競賽結束，無需再休息。
+Non hai più pause a disposizione: ti conviene smettere in anticipo (dopo l'ultimo QSO il tempo non conta).	你已沒有可用的休息次數：最好提前停止（最後一個 QSO 之後的時間不計）。
+Pause ancora a disposizione: {0}.	還可休息次數：{0}。
+{0} QSO durante la pausa dichiarata: per il regolamento la pausa è interrotta.	申報休息期間有 {0} 個 QSO：依規則休息已中斷。
+In corso, già valida.	進行中，已有效。
+In corso: valida dalle {0} UTC (ancora {1} min).	進行中：{0} UTC 起有效（還需 {1} 分鐘）。
+Valida: senza QSO per {0} in tutto.	有效：共 {0} 沒有 QSO。
+Valida.	有效。
+Troppo corta: {0} min senza QSO, ne servono almeno {1}; conta come attività.	太短：{0} 分鐘沒有 QSO，至少需要 {1} 分鐘；計為活動。
+Pausa dichiarata delle {0}: {1}	{0} 申報的休息：{1}
+{0} QSO su un'altra banda prima dei 10 minuti.	{0} 個 QSO 未滿 10 分鐘就在其他波段進行。
+{0}più di {1} cambi di banda in {2} ore d'orologio.	{0}在 {2} 個整點小時內換波段超過 {1} 次。
+{0} (prime {1} h di attività): {2}	{0}（前 {1} 小時活動時間）：{2}
+ — {0} QSO dopo le {1} UTC del {2} non contano	 — {2} {1} UTC 之後的 {0} 個 QSO 不計入
+ — {0} h di attività, entro il limite	 — 活動 {0} 小時，未超限
+nel WAE RTTY i QTC si scambiano solo tra stazioni di continenti diversi	WAE RTTY 中，QTC 只在不同大洲的電台之間交換
+nel WAE CW/SSB i QTC vanno solo dalle stazioni extraeuropee a quelle europee	WAE CW/SSB 中，QTC 只由歐洲以外的電台傳給歐洲電台
+{0} ricevut{1}	已接收 {0}
+{0} inviat{1}	已傳送 {0}
+nessuno ancora possibile	已達上限
+{0} ancora possibil{1}	還可傳 {0}
+ora {0} fuori dal contest ({1}–{2} UTC)	時間 {0} 在競賽之外（{1}–{2} UTC）
+serie «{0}» scritta male (serve numero/righe, es. 3/10)	組「{0}」格式錯誤（應為 編號/行數，例如 3/10）
+serie {0}/{1}: una serie ha da 1 a 10 QTC	組 {0}/{1}：每組有 1 到 10 則 QTC
+serie {0}/{1} incompleta: {2} righe su {3}	組 {0}/{1} 不完整：{3} 行中只有 {2} 行
+serie {0}/{1} con {2} righe (più di {3})	組 {0}/{1} 有 {2} 行（超過 {3} 行）
+numero di serie {0} già usato alle {1}	組編號 {0} 已在 {1} 使用
+numerazione saltata: serie {0} dopo la {1}	編號跳號：{1} 之後是組 {0}
+numerazione all'indietro: serie {0} dopo la {1}	編號倒退：{1} 之後是組 {0}
+serie {0} di {1} già ricevuta alle {2}	{1} 的組 {0} 已在 {2} 接收
+numerazione all'indietro: serie {0} di {1} dopo la {2}	編號倒退：{1} 的組 {0} 出現在 {2} 之後
+con {0} {1} QTC: oltre il massimo di {2} per stazione	與 {0} 有 {1} 則 QTC：超過每個電台 {2} 則的上限
+manca l'ora	缺少時間
+ora «{0}» non valida	時間「{0}」無效
+riga {0}: {1}	第 {0} 行：{1}
+riga {0}: {1} è la stazione che riceve il QTC (non si riporta un QSO alla stazione stessa)	第 {0} 行：{1} 就是接收該 QTC 的電台（不能把 QSO 報告給對方自己）
+riga {0}: {1} non in MASTER.SCP	第 {0} 行：{1} 不在 MASTER.SCP 中
+riga {0}: il QSO {1} {2} è già stato mandato come QTC	第 {0} 行：QSO {1} {2} 已作為 QTC 傳送過
+unico, non in MASTER.SCP	僅出現一次，不在 MASTER.SCP 中
+non in MASTER.SCP (lavorato {0} volte)	不在 MASTER.SCP 中（已通聯 {0} 次）
+unico (MASTER.SCP non caricato)	僅出現一次（未載入 MASTER.SCP）
+zona {0} {1}, attesa {2} ({3})	{0} 分區 {1}，預期為 {2}（{3}）
+sezione {0}, attesa {1} ({2})	分部 {0}，預期為 {1}（{2}）
+{0} {1} non in elenco	{0} {1} 不在清單中
+sezione	分部
+Questo contest non ha ancora il regolamento completo nella definizione: si controllano solo punti e doppi.	本競賽的定義中尚無完整規則：只檢查分數和重複。
+{0} QSO segnati «Non contare»: 0 punti, nel Cabrillo escono come X-QSO.	{0} 個 QSO 標記為「不計入」：0 分，在 Cabrillo 中以 X-QSO 輸出。
+Categoria: {0} ({1}).	類別：{0}（{1}）。
+La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	類別「{0}」與本競賽的任何類別都不符：{1}。
+Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	發出的功率 {0} W，類別 {1}（最大 {2} W）：請檢查電台資料中的功率或類別（{3} 個 QSO）。
+{0} QSO non ammessi: {1} (es. {2}).	{0} 個 QSO 不被允許：{1}（例如 {2}）。
+{0} QSO fuori segmento: {1}.	{0} 個 QSO 超出頻段：{1}。
+Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	活動：{0} 小時{1}，{2} 次至少 {3} 分鐘的休息{4}。
+ su {0} ammesse	 （允許 {0} 小時）
+, {0} periodi di attività	，{0} 個活動時段
+Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	單人操作：{0} 個 QSO 在同一分鐘內交替於兩個波段，如同在兩個波段上同時發射（例如 {1}）。單人操作可以隨時換波段，但一次只能使用一個波段。
+Regola dei 10 minuti rispettata.	符合 10 分鐘規則。
+Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 分鐘規則：{0} 個 QSO 未滿 10 分鐘就在其他波段進行（例如 {1}）。
+Cambi di banda entro {0} all'ora.	每小時換波段不超過 {0} 次。
+Più di {0} cambi di banda in {1} ore (es. {2}).	{1} 個小時內換波段超過 {0} 次（例如 {2}）。
+{0} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {1}).	{0} 個接收序號與同一電台的上一個 QSO 相比沒有遞增（例如 {1}）。
+{0} QSO con lo scambio dell'altro tipo (DX con una sigla al posto del progressivo, W/VE/XE con un numero al posto dello stato), accettati come scritti (es. {1}).	{0} 個 QSO 的交換資訊屬於另一類型（DX 用縮寫代替序號，W/VE/XE 用數字代替州），已依輸入接受（例如 {1}）。
+ entro il {0}	 截至 {0}
+ entro {0} giorni dalla fine	 結束後 {0} 天內
+Invio del log ({0}): {1} {2}.{3}	提交日誌（{0}）：{1} {2}。{3}
+QSO non ammesso dal regolamento	規則不允許的 QSO
+{0}–{1} kHz fuori dal contest	{0}–{1} kHz 在競賽頻段之外
+{0} ammesso solo in {1}	{0} 僅允許在 {1}
+{0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} 應傳送序號，而不是「{1}」— 已依輸入接受
+{0} dovrebbe mandare stato o provincia, non «{1}» — accettato come scritto, senza moltiplicatore	{0} 應傳送州或省，而不是「{1}」— 已依輸入接受，不計乘數
+sezione {0}: per {1} ({2}) attesa {3} — accettata come scritta	分部 {0}：{1}（{2}）預期為 {3} — 已依輸入接受
++{0} molt.	+{0} 乘數
+{0} {1} lavorata in {2}, manca in {3}	{0} {1} 已在 {2} 通聯，{3} 中還缺
+letto {0}	讀作 {0}
+{0} · non è nell'elenco IOTA	{0} · 不在 IOTA 清單中
+spot del cluster	叢集 spot
+«{0}» non è un riferimento IOTA (es. EU-013)	「{0}」不是 IOTA 編號（例如 EU-013）
+{0} non esiste nell'elenco IOTA	IOTA 清單中沒有 {0}
+per {0} risulta {1} ({2}), ricevuto {3}	{0} 已知為 {1}（{2}），收到 {3}
+{0} è di un altro paese DXCC{1}	{0} 屬於另一個 DXCC 國家{1}
+, {0} è {1}	，{0} 是 {1}
+banca dati EME/GHz	EME/GHz 資料庫
+banche dati	資料庫
+QSO precedente	上一個 QSO
+{0} atteso ({1}): registro {2}?	預期為 {0}（{1}）：仍記錄 {2}？
+righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locatori non validi {5}, 0→O {6}	行 {0}，已新增 {1}，空呼號 {2}，*ERROR {3}，無效呼號 {4}，無效網格座標 {5}，0→O {6}
+QSO {0} inesistente	QSO {0} 不存在
+QTC {0} inesistente	QTC {0} 不存在
+inserimento	輸入
+modifica	修改
+cancellazione	刪除
+Il file {0} esiste già	檔案 {0} 已存在
+Descrizione UDC: {0}	UDC 說明：{0}
+Autore UDC: {0} {1}	UDC 作者：{0} {1}
+Bande non definite negli UDC: impostate {0}, da verificare.	UDC 中未定義波段：已設為 {0}，待核實。
+DupeType=4 (nessun controllo doppi) non supportato: usato 'band'.	不支援 DupeType=4（不檢查重複）：已使用 'band'。
+Scambio inviato (SentExch) da completare nella configurazione della stazione.	發出的交換資訊 (SentExch) 需在電台設定中補充完整。
+IsMultPer non indicato per il moltiplicatore {0}: usato 'per banda'.	乘數 {0} 未指定 IsMultPer：已使用「依波段」。
+Parametro UDC non convertito: {0} = {1}	UDC 參數未轉換：{0} = {1}
+IsWorkable = {0} (chi può essere collegato): verificare i tipi di stazione.	IsWorkable = {0}（可通聯的對象）：請核實電台類型。
+Paesi {0}	國家 {0}
+Continente	大洲
+Quadrato	網格
+Moltiplicatore UDC non supportato: {0} ({1}).	不支援的 UDC 乘數：{0}（{1}）。
+PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	距離表形式的 PointsPerContact 未轉換（{0}）：已設為依 IARU 公里數計算，待核實。
+PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact：未轉換的項目「{0}, {1}」。
+PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact 未轉換：{0}。已使用 1 分。
+Riga {0}: QTC non valido	第 {0} 行：QTC 無效
+QSO con troppo pochi campi	QSO 的欄位太少
+data/ora non valida	日期/時間無效
+nominativo corrispondente non trovato	未找到對方呼號
+ERRORE	錯誤
+Avviso	警告
+Nota	備註
+2 cifre (fonia)	2 位數字（話音）
+3 cifre (CW)	3 位數字 (CW)
+{0} cifre	{0} 位數字
+codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	模式代碼 {0} 要求傳送的 RST 為 {1}，接收的為 {2}，而日誌中是「{3}」和「{4}」
+Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	各波段的電台網格座標不同（{0}）：在 IARU 1 區競賽中，整個競賽期間只能在一個網格座標操作。
+Nominativo della stazione diverso fra le bande ({0}).	各波段的電台呼號不同（{0}）。
+Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	各波段的網格座標不同：{0}。機器人會比對日誌：請確認哪個正確。
+Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	缺少第一行「[REG1TEST;1]」：機器人無法辨識該檔案。
+Manca il nominativo della stazione (PCall).	缺少電台呼號 (PCall)。
+Nominativo della stazione «{0}» non valido (PCall).	電台呼號「{0}」無效 (PCall)。
+Manca il locatore della stazione (PWWLo): senza, il robot non calcola le distanze.	缺少電台網格座標 (PWWLo)：沒有它，機器人無法計算距離。
+Locatore della stazione «{0}» non valido: servono 6 caratteri (es. JN70FQ).	電台網格座標「{0}」無效：需要 6 個字元（例如 JN70FQ）。
+Manca il nome del contest (TName).	缺少競賽名稱 (TName)。
+Date del contest (TDate) «{0}» non nel formato AAAAMMGG;AAAAMMGG.	競賽日期 (TDate)「{0}」不是 YYYYMMDD;YYYYMMDD 格式。
+Manca la sezione/categoria (PSect).	缺少分組/類別 (PSect)。
+Sezione non scelta per questo contest: nel file c'è «{0}» di ripiego. Sceglila in «Dati e categoria di questo contest».	未為本競賽選擇分組：檔案中暫用「{0}」。請在「本競賽的資料和類別」中選擇。
+La sezione «{0}» non è fra quelle del regolamento ({1}).	分組「{0}」不在規則的分組之中（{1}）。
+Manca la banda (PBand).	缺少波段 (PBand)。
+Banda dell'intestazione «{0}» diversa da quella dei QSO ({1}).	檔頭中的波段「{0}」與 QSO 的波段（{1}）不同。
+Manca il nome del responsabile del log (RName).	缺少日誌負責人姓名 (RName)。
+Manca l'e-mail del responsabile (RHBBS): serve al robot per mandare la conferma e il rapporto UBN.	缺少負責人的電子郵件 (RHBBS)：機器人需要它來傳送確認和 UBN 報告。
+E-mail del responsabile «{0}» non valida (RHBBS).	負責人的電子郵件「{0}」無效 (RHBBS)。
+Categoria multi-operatore senza operatori (MOpe1/MOpe2): vanno elencati i nominativi di chi ha operato.	多人操作類別但沒有操作員 (MOpe1/MOpe2)：必須列出操作者的呼號。
+Sezione a singolo operatore ma ci sono più operatori in MOpe1/MOpe2 ({0}).	分組為單人操作，但 MOpe1/MOpe2 中有多名操作員（{0}）。
+Manca la riga «[QSORecords;N]».	缺少「[QSORecords;N]」行。
+«[QSORecords;{0}]» ma le righe QSO sono {1}.	「[QSORecords;{0}]」，但 QSO 行數為 {1}。
+Nessun QSO in questa banda.	此波段沒有 QSO。
+Riga QSO con {0} campi invece di 15.	QSO 行有 {0} 個欄位，應為 15 個。
+Data/ora «{0} {1}» non valida.	日期/時間「{0} {1}」無效。
+QSO segnato ERROR: non vale punti. Correggi il nominativo nel log se è un QSO buono.	QSO 標記為 ERROR：不計分。如果是有效的 QSO，請在日誌中更正呼號。
+QSO fuori dall'orario del contest ({0}–{1} UTC).	QSO 在競賽時間之外（{0}–{1} UTC）。
+QSO fuori dalle date del contest dichiarate in TDate ({0}).	QSO 在 TDate 聲明的競賽日期之外（{0}）。
+Nominativo vuoto.	呼號為空。
+Nominativo «{0}» non ha la forma di un nominativo.	「{0}」不符合呼號格式。
+QSO con il proprio nominativo.	QSO 使用了自己的呼號。
+Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	呼號「{0}」的格式像網格座標：是否填錯了欄？
+Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	重複未標記：{0} 已在 {1} 於本波段通聯。機器人會將其刪除並可能扣分。
+Doppio (già alle {0}), segnato D con 0 punti: va bene.	重複（已在 {0} 通聯），標記為 D，0 分：沒有問題。
+Doppio con punti: deve valere 0.	重複卻有分數：必須為 0 分。
+Segnato come doppio ma è il primo QSO con questa stazione in banda: perde i punti.	標記為重複，但這是與該電台在本波段的第一個 QSO：會失去分數。
+RST inviato mancante.	缺少傳送的 RST。
+RST inviato «{0}» non valido.	傳送的 RST「{0}」無效。
+RST ricevuto mancante.	缺少接收的 RST。
+RST ricevuto «{0}» non valido.	接收的 RST「{0}」無效。
+Codice di modo mancante o 0.	模式代碼遺失或為 0。
+Modo incoerente con gli RST: {0}.	模式與 RST 不一致：{0}。
+Progressivo inviato mancante.	缺少發出的序號。
+Progressivo inviato «{0}» non numerico.	發出的序號「{0}」不是數字。
+Progressivo ricevuto mancante: per i robot il QSO non è completo.	缺少接收的序號：對機器人而言該 QSO 不完整。
+Progressivo ricevuto «{0}» non numerico.	接收的序號「{0}」不是數字。
+Progressivo ricevuto 000.	接收的序號為 000。
+Locatore mancante: il QSO vale 0 punti.	缺少網格座標：該 QSO 計 0 分。
+Locatore «{0}» non valido (lettere A–R, cifre, lettere A–X).	網格座標「{0}」無效（字母 A–R、數字、字母 A–X）。
+Locatore a 4 caratteri «{0}»: ammesso su 50/70 MHz solo se il regolamento lo prevede.	4 位網格座標「{0}」：僅當規則有規定時才允許在 50/70 MHz 使用。
+Locatore a 4 caratteri «{0}»: servono 6 caratteri.	4 位網格座標「{0}」：需要 6 個字元。
+Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al posto del suo.	網格座標與你的相同（{0}）：請檢查是否誤將自己的網格座標填成了對方的。
+Distanza {0} km.	距離 {0} km。
+Distanza {0} km insolita su {1}: controlla il locatore {2}.	距離 {0} km 在 {1} 上不尋常：請檢查網格座標 {2}。
+Punti scritti {0}, ricalcolati {1}.	所寫分數 {0}，重新計算為 {1}。
+Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	日誌中的網格座標為 {0}，資料庫中為 {1}：可能抄寫有誤。
+ (quadrato diverso)	 （不同網格）
+Frequenza {0} kHz fuori da ogni banda radioamatoriale.	頻率 {0} kHz 在所有業餘波段之外。
+Frequenza {0} kHz della banda {1}, ma il QSO è nel log dei {2}.	頻率 {0} kHz 屬於 {1} 波段，但該 QSO 在 {2} 的日誌中。
+Locatore inviato {0} diverso da quello della stazione {1}: in Europa il locatore non si cambia durante il contest.	發出的網格座標 {0} 與電台的 {1} 不同：在歐洲，競賽期間不能更換網格座標。
+Progressivo inviato {0} usato più volte.	發出的序號 {0} 被多次使用。
+Progressivo inviato {0} minore del precedente ({1}).	發出的序號 {0} 小於上一個（{1}）。
+Progressivo inviato salta da {0} a {1} ({2} mancanti): QSO cancellati o persi?	發出的序號從 {0} 跳到 {1}（缺少 {2} 個）：QSO 被刪除或遺失？
+Il primo progressivo inviato è {0} e non 001.	第一個發出的序號是 {0}，而不是 001。
+Fra il primo QSO ({0}) e l'ultimo ({1}) ci sono {2} ore, ma il contest ne dura {3}: ci sono QSO di un'altra occasione?	第一個 QSO（{0}）與最後一個（{1}）相隔 {2} 小時，但競賽只有 {3} 小時：是否有其他場合的 QSO？
+CQSOs dichiara {0} QSO, quelli validi sono {1}.	CQSOs 聲明 {0} 個 QSO，有效的為 {1} 個。
+CQSOP dichiara {0} punti, la somma dei QSO è {1}.	CQSOP 聲明 {0} 分，QSO 分數之和為 {1}。
+CWWLs dichiara {0} quadrati, nel log ce ne sono {1}.	CWWLs 聲明 {0} 個網格，日誌中有 {1} 個。
+Punteggio dichiarato CToSc={0}, ricalcolato {1} (punti {2} × {3} + bonus {4}). Se il regolamento ha altri bonus va bene.	申報得分 CToSc={0}，重新計算為 {1}（分數 {2} × {3} + 獎勵 {4}）。如果規則有其他獎勵，則沒有問題。
+ODX (CODXC) mancante: è {0} {1} {2} km.	缺少 ODX (CODXC)：應為 {0} {1} {2} km。
+ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	聲明的 ODX 為 {0} {1} {2} km，重新計算為 {3} {4} {5} km。
+{0} errori, {1} avvisi.	{0} 個錯誤，{1} 個警告。
+QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog：資料庫 {0} 不存在。請至少啟動一次 QLog，或在 設定 › 網路 › QLog 中選擇 qlog.db 檔案。
+QLog: non riesco ad aprire {0}: {1}	QLog：無法開啟 {0}：{1}
+QLog: {0} non è un database SQLite leggibile ({1}).	QLog：{0} 不是可讀取的 SQLite 資料庫（{1}）。
+QLog: {0} non è un log di QLog (mancano le tabelle schema_versions o contacts).	QLog：{0} 不是 QLog 日誌（缺少資料表 schema_versions 或 contacts）。
+QLog: il log ha lo schema {0}, troppo vecchio (minimo {1}). Apri il log con un QLog recente, che lo aggiorna, poi riprova.	QLog：日誌的資料庫結構為 {0}，太舊（最低 {1}）。請用新版 QLog 開啟該日誌以便更新，然後重試。
+QLog: il log ha lo schema {0}, più recente di quello provato con YA-CONTEST ({1}). Per non rischiare di rovinarlo non scrivo. Usa l'invio UDP oppure, a tuo rischio, accendi «Accetta schemi più recenti».	QLog：日誌的資料庫結構為 {0}，比 YA-CONTEST 測試過的（{1}）更新。為避免損壞日誌，不寫入。請使用 UDP 傳送，或自負風險開啟「接受更新的資料庫結構」。
+QLog: nella tabella contacts mancano le colonne {0} (schema {1}). Non scrivo.	QLog：contacts 資料表中缺少欄位 {0}（結構 {1}）。不寫入。
+QLog: copia di sicurezza di {0} non riuscita ({1}). Non scrivo.	QLog：建立 {0} 的安全副本失敗（{1}）。不寫入。
+UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP 傳往 {0}：QLog 必須在該連線埠開啟 WSJT-X 監聽。
+Indirizzo UDP non valido.	UDP 位址無效。
+Log di QLog trovato: {0} (schema {1}).	已找到 QLog 日誌：{0}（結構 {1}）。
+Locatore non valido: {0}	網格座標無效：{0}
+l'amplificatore non copre i {0}	放大器不支援 {0}
+{0} esclusi per l'amplificatore (Impostazioni › Radio)	放大器已排除 {0}（設定 › 電台）
+frequenza fuori dalle bande radioamatoriali	頻率在業餘波段之外
+Banda non indicata	未指定波段
+Interlock: {0} sta trasmettendo sui {1}	互鎖：{0} 正在 {1} 上發射
+M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2：不允許發射機 TX{0}（僅 TX1..TX{1}）
+Interlock: {0} sta trasmettendo{1}	互鎖：{0} 正在發射{1}
+Interlock: già {0} segnali in aria ({1})	互鎖：已有 {0} 個訊號在空中（{1}）
+Stazione mult: i {0} sono la banda della run, usare un'altra banda	Mult 電台：{0} 是 Run 電台的波段，請使用其他波段
+Stazione mult: solo per nuovi moltiplicatori	Mult 電台：僅用於新乘數
+Stazione mult: collegare solo nuovi moltiplicatori	Mult 電台：只能通聯新乘數
+la stazione mult	Mult 電台
+la stazione run	Run 電台
+Regola dei {0} minuti: {1} è sui {2} dalle {3}, prossimo cambio banda alle {4}	{0} 分鐘規則：{1} 自 {3} 起在 {2}，下次可於 {4} 換波段
+{0}: {1} ha già fatto {2} cambi di banda su {3} in quest'ora, prossimo cambio alle {4}	{0}：{1} 本小時已換波段 {2} 次（上限 {3}），下次可於 {4} 更換
+TX{0} non ammesso (max {1} trasmettitori)	不允許 TX{0}（最多 {1} 台發射機）
+{0} {1}: la stazione mult ha collegato un non-moltiplicatore	{0} {1}：Mult 電台通聯了非乘數電台
+{0} {1}: la stazione mult è sulla banda della run ({2})	{0} {1}：Mult 電台位於 Run 電台的波段（{2}）
+{0} {1}: TX{2} passa dai {3} ai {4} dopo {5} minuti (minimo {6}, dal primo QSO delle {7})	{0} {1}：TX{2} 在 {5} 分鐘後從 {3} 換到 {4}（最少 {6} 分鐘，從 {7} 的第一個 QSO 算起）
+{0} {1}: TX{2} al {3}° cambio di banda nell'ora delle {4}:00 (max {5})	{0} {1}：TX{2} 在 {4}:00 這一小時內第 {3} 次換波段（最多 {5} 次）
+cqww.com/rules: MULTI-SINGLE — un segnale per banda, la stazione mult su un'altra banda solo per nuovi moltiplicatori, regola dei 10 minuti per run e mult (dal primo QSO sulla banda). Run = TX0/Radio 1, mult = TX1/Radio 2.	cqww.com/rules：MULTI-SINGLE — 每個波段一個訊號，Mult 電台只能為新乘數使用其他波段，Run 和 Mult 都適用 10 分鐘規則（從該波段的第一個 QSO 算起）。Run = TX0/Radio 1，Mult = TX1/Radio 2。
+cqwpx.com/rules: MULTI-SINGLE — un trasmettitore e una banda per periodo di 10 minuti, eccezione: un'altra banda solo per nuovi prefissi (stazione mult). Regola dei 10 minuti per entrambe.	cqwpx.com/rules：MULTI-SINGLE — 每 10 分鐘時段內一台發射機、一個波段，例外：只為新字首可使用另一個波段（Mult 電台）。兩者都適用 10 分鐘規則。
+ARRL DX rules, Multioperator Single Transmitter: regola dei 10 minuti; una stazione 'multiplier' su banda diversa per soli nuovi moltiplicatori, soggetta anch'essa ai 10 minuti. (Interpretazione da verificare sul regolamento corrente.)	ARRL DX rules，Multioperator Single Transmitter：10 分鐘規則；一個「multiplier」電台可在不同波段只通聯新乘數，同樣受 10 分鐘限制。（此解釋有待依現行規則核實。）
+IARU HF Championship (ARRL), Multi-Operator Single Transmitter: un segnale alla volta, minimo 10 minuti su una banda; nessuna stazione mult.	IARU HF Championship (ARRL)，Multi-Operator Single Transmitter：一次一個訊號，在一個波段至少 10 分鐘；沒有 Mult 電台。
+WAE (DARC), Multi-Operator Single Transmitter: un segnale alla volta, 10 minuti per banda; nessuna stazione mult. NON verificato sul regolamento corrente (anche i QTC contano come trasmissione).	WAE (DARC)，Multi-Operator Single Transmitter：一次一個訊號，每個波段 10 分鐘；沒有 Mult 電台。未依現行規則核實（QTC 也算發射）。
+All Asian DX (JARL), Multi-Operator Single Transmitter: un segnale alla volta, regola dei 10 minuti. NON verificato sul regolamento corrente.	All Asian DX (JARL)，Multi-Operator Single Transmitter：一次一個訊號，10 分鐘規則。未依現行規則核實。
+ww-digi.com/rules: MULTI-ONE — un segnale alla volta, max 8 cambi di banda per ora d'orologio (00-59). Numero di cambi indicato dall'utente, da verificare sul regolamento corrente.	ww-digi.com/rules：MULTI-ONE — 一次一個訊號，每個整點小時 (00-59) 最多換波段 8 次。次數由使用者提供，有待依現行規則核實。
+cqww.com/rules: MULTI-TWO — max due segnali su bande diverse; ogni trasmettitore max 8 cambi di banda per ora d'orologio (00-59); il log indica il trasmettitore di ogni QSO (Qso.Radio 1/2).	cqww.com/rules：MULTI-TWO — 在不同波段最多兩個訊號；每台發射機每個整點小時 (00-59) 最多換波段 8 次；日誌標明每個 QSO 的發射機 (Qso.Radio 1/2)。
+cqwpx.com/rules: MULTI-TWO — max due segnali su bande diverse, 8 cambi di banda per ora d'orologio per trasmettitore.	cqwpx.com/rules：MULTI-TWO — 在不同波段最多兩個訊號，每台發射機每個整點小時換波段 8 次。
+Multi-Two (8 cambi/ora per TX)	多人雙機（每台 TX 每小時 8 次）
+Multi-Two generico sul modello CQ WW/WPX.	依 CQ WW/WPX 模式的通用多人雙機規則。
+Multi-One ({0} cambi/ora)	Multi-One（每小時 {0} 次）
+Multi-singolo generico: un segnale alla volta, cambi di banda limitati per ora d'orologio.	通用多人單機：一次一個訊號，每個整點小時換波段次數有限。
+Multi-Single (10 minuti)	多人單機（10 分鐘）
+Multi-singolo generico: un segnale alla volta, regola dei 10 minuti.	通用多人單機：一次一個訊號，10 分鐘規則。
+Senza limiti (multi-multi)	無限制（多人多機）
+Multi-multi: un solo segnale per banda, nessun altro limite.	多人多機：每個波段只有一個訊號，沒有其他限制。
+Non attivo	未啟用
+Master in ascolto sulla porta {0}	主工作站正在監聽連線埠 {0}
+Indirizzo del master non impostato	未設定主工作站位址
+Interlock non attivo: master non raggiungibile	互鎖未啟用：無法連線主工作站
+Interlock: master non raggiungibile	互鎖：無法連線主工作站
+Connessione rifiutata: {0}	連線被拒絕：{0}
+hello mancante	缺少 hello
+Nome stazione {0} già usato dal master	工作站名稱 {0} 已被主工作站使用
+Contest diverso: il master è su {0}, {1} su {2}	競賽不同：主工作站是 {0}，{1} 是 {2}
+Versione del protocollo diversa ({0} invece di {1})	協定版本不同（{0}，應為 {1}）
+Rifiutata la connessione di {0}: {1}	已拒絕 {0} 的連線：{1}
+{0} collegato	{0} 已連線
+{0} scollegato	{0} 已中斷連線
+Connessione al master {0}:{1}...	正在連線主工作站 {0}:{1}...
+Master non raggiungibile: {0}	無法連線主工作站：{0}
+Riconnessione fra {0} s	{0} s 後重新連線
+Master muto: riconnessione	主工作站無回應：正在重新連線
+Collegato al master {0}	已連線主工作站 {0}
+Il master rifiuta: {0}	主工作站拒絕：{0}
+Collegato al master {0}, log sincronizzato ({1} QSO)	已連線主工作站 {0}，日誌已同步（{1} 個 QSO）
+Nome stazione obbligatorio	必須填寫工作站名稱
+JSON non valido	JSON 無效
+messaggio vuoto	訊息為空
+messaggio senza firma	訊息沒有簽章
+firma non valida	簽章無效
+firma non valida (segreto diverso?)	簽章無效（通關密語不同？）
+messaggio ripetuto	訊息重複
+ora del messaggio fuori tolleranza (orologi sincronizzati?)	訊息時間超出允許範圍（時鐘是否同步？）
+riga troppo lunga	行太長
+Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log 未設定（電子郵件、密碼、呼號、API 金鑰）
+Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log 拒絕存取：{0} — 已停止傳送，請檢查電子郵件、密碼、呼號和 API 金鑰
+Non connesso	未連線
+Connessione a {0}:{1}...	正在連線 {0}:{1}...
+Connesso a {0}:{1}	已連線 {0}:{1}
+Connessione chiusa dal server	連線被伺服器關閉
+Errore: {0}	錯誤：{0}
+proposto	已提議
+confermato	已確認
+fatto	已完成
+scaduto	已逾期
+tqsl non parte	tqsl 無法啟動
+inviati	已傳送
+invio annullato in TQSL	在 TQSL 中取消了傳送
+LoTW ha rifiutato il log	LoTW 拒絕了日誌
+risposta inattesa di LoTW: riprova più tardi	LoTW 的回應異常：請稍後重試
+errore di TQSL	TQSL 錯誤
+errore della libreria di TQSL (Station Location o certificato)	TQSL 程式庫錯誤（Station Location 或憑證）
+TQSL non riesce ad aprire il file	TQSL 無法開啟檔案
+nessun QSO elaborato: già inviati, o fuori dalle date del certificato	沒有處理任何 QSO：已傳送過，或在憑證日期之外
+inviati i nuovi; gli altri c'erano già o sono fuori dalle date del certificato	已傳送新的 QSO；其餘的已存在或在憑證日期之外
+comando non riconosciuto da TQSL: aggiorna TQSL	TQSL 無法辨識該命令：請更新 TQSL
+LoTW non raggiungibile: controlla la rete	無法連線 LoTW：請檢查網路
+archivio degli invii di TQSL occupato: chiudi TQSL e riprova	TQSL 的上傳記錄被佔用：請關閉 TQSL 後重試
+password del certificato sbagliata	憑證密碼錯誤
+errore {0}	錯誤 {0}
+{0} minuti	{0} 分鐘
+{0} ore	{0} 小時
+l'orologio del PC è indietro di {0}	電腦時鐘慢了 {0}
+l'orologio del PC è avanti di {0}	電腦時鐘快了 {0}
+Non collegato	未連線
+Account QRZ senza abbonamento XML Logbook Data: QRZ restituisce solo dati parziali (di solito nome e paese, senza indirizzo, locatore, email).	QRZ 帳號沒有 XML Logbook Data 訂閱：QRZ 只傳回部分資料（通常為姓名和國家，沒有地址、網格座標、電子郵件）。
+Utente e password QRZ.com non impostati.	未設定 QRZ.com 的使用者和密碼。
+Collegato a QRZ.com (abbonamento fino a {0})	已連線 QRZ.com（訂閱至 {0}）
+Collegato a QRZ.com: {0}	已連線 QRZ.com：{0}
+login non riuscito	登入失敗
+QRZ.com ha rifiutato il servizio (Connection refused): nessun nuovo login possibile per almeno 24 ore.	QRZ.com 拒絕服務 (Connection refused)：至少 24 小時內無法重新登入。
+Login QRZ.com non riuscito: {0}	QRZ.com 登入失敗：{0}
+QRZ.com: sessione non valida{0}	QRZ.com：工作階段無效{0}
+QRZ.com: risposta non valida	QRZ.com：回應無效
+Risposta di QRZ.com non valida (non XML).	QRZ.com 的回應無效（不是 XML）。
+QRZ.com: errore HTTP {0}	QRZ.com：HTTP 錯誤 {0}
+QRZ.com non raggiungibile	無法連線 QRZ.com
+QRZ.com non raggiungibile: {0}	無法連線 QRZ.com：{0}
+QRZ.com: tempo scaduto	QRZ.com：逾時
+QRZ.com: tempo di risposta scaduto.	QRZ.com：回應逾時。
+radice QRZDatabase mancante	缺少根元素 QRZDatabase
+Invio annullato	傳送已取消
+Chiave QRZ Logbook non valida o senza privilegi: {0}	QRZ Logbook 金鑰無效或沒有權限：{0}
+QRZ Logbook non raggiungibile: {0}	無法連線 QRZ Logbook：{0}
+Il nominativo del QSO non corrisponde al logbook della chiave: {0}	QSO 的呼號與該金鑰的日誌簿不符：{0}
+chiave API del logbook QRZ non impostata	未設定 QRZ 日誌簿 API 金鑰
+errore HTTP {0}	HTTP 錯誤 {0}
+risposta non riconosciuta: {0}	無法辨識的回應：{0}
+Log di stazione (WSJT-X ADIF)	電台日誌 (WSJT-X ADIF)
+errore	錯誤
+uguale	相同
+cambiato	已變更
+Punteggio online: l'invio che avevi acceso resta acceso in tutti i contest. contestonlinescore.com ora vuole nominativo e password del tuo profilo: inseriscili in Impostazioni › Rete › Punteggio online.	線上得分：你已開啟的傳送在所有競賽中繼續保持開啟。contestonlinescore.com 現在要求個人資料的呼號和密碼：請在 設定 › 網路 › 線上得分 中填寫。
+Mai inviato	從未傳送
+nominativo o password non accettati (controlla il profilo su contestonlinescore.com)	呼號或密碼未被接受（請檢查 contestonlinescore.com 上的個人資料）
+server momentaneamente non disponibile (HTTP {0})	伺服器暫時無法使用 (HTTP {0})
+contest chiuso o non riconosciuto dal server{0}	競賽已關閉或伺服器無法辨識{0}
+nominativo mancante	缺少呼號
+rifiutato ({0})	被拒絕（{0}）
+password non accettata	密碼未被接受
+serve l'autenticazione: inserisci utente e password di contest.run, o lasciali vuoti per l'invio anonimo	需要驗證：請填寫 contest.run 的使用者和密碼，或留空以匿名傳送
+contest non supportato da contest.run	contest.run 不支援此競賽
+dati rifiutati{0}	資料被拒絕{0}
+ (nominativo, contest o categoria)	 （呼號、競賽或類別）
+metodo non ammesso (indirizzo sbagliato?)	不允許的方法（位址錯誤？）
+utente o password non accettati (HTTP {0})	使用者或密碼未被接受 (HTTP {0})
+Errore nel calcolo del punteggio: {0}	計算得分時發生錯誤：{0}
+Nessun server di punteggio scelto	未選擇得分伺服器
+annullato	已取消
+nessuna risposta (tempo scaduto)	沒有回應（逾時）
+non raggiungibile ({0})	無法連線（{0}）
+ — prossimo tentativo alle {0}Z	 — 下次重試 {0}Z
+Messaggio WSJT-X troncato	WSJT-X 訊息被截斷
+IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0}	IC-7610 在 50 MHz 以上：{0} 波段需要變頻器（設定 › 電台 › 變頻器）
+IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 在 50 MHz 以上：{0} 波段需要變頻器（設定 › 電台 › 變頻器）— 本振為 {1} MHz 時中頻為 {2} MHz，超出電台涵蓋範圍
+IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610：{1} 波段不需要變頻器（本振 {0} MHz）— 請在 設定 › 電台 › 變頻器 中關閉
+Split off	關閉 split
+{0} righe/s	{0} 行/秒
+Velocità della cascata (righe al secondo)	瀑布圖速度（每秒行數）
+media off	平均 關
+media {0}	平均 {0}
+Media dello spettro (esponenziale su circa N righe): più alta = linea più calma	頻譜平均（約 N 行的指數平均）：越高 = 曲線越平穩
+Etichette degli spot (cluster, skimmer, e chat ON4KST in viola) sopra lo spettro: clic = QSY e nominativo nel campo	頻譜上方的 spot 標籤（叢集、Skimmer，以及紫色的 ON4KST 聊天）：按一下 = QSY 並將呼號放入輸入欄
+Spegne lo split (anche tasto destro sulla linea rossa)	關閉 split（也可用滑鼠右鍵按一下紅線）
+base −	基準 −
+base +	基準 +
+Livello di base più basso: il rumore diventa più chiaro (anche Maiusc + rotella)	降低基準電平：雜訊變亮（也可用 Shift + 滾輪）
+Livello di base più alto: il rumore diventa più scuro (anche Maiusc + rotella)	提高基準電平：雜訊變暗（也可用 Shift + 滾輪）
+base = rumore	基準 = 雜訊
+Mette una volta il livello di base appena sotto il rumore di adesso, poi la scala resta fissa	將基準電平一次性設為略低於目前雜訊，之後刻度保持固定
+Livello di base che segue il rumore (di serie spento: scala fissa)	基準電平跟隨雜訊（預設關閉：固定刻度）
+Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	解碼整個接收頻帶內的 CW，並將呼號放入頻段圖（SKM，淺藍色菱形；信標為琥珀色）
+Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	解碼整個接收頻帶內的 RTTY 電台（45 Bd，170 Hz），並將呼號依 mark 頻率放入頻段圖
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	實驗性：從電台頻譜示波器的資料行讀取 CW。每秒行數很少時只能讀取慢速 CW
+clic = QSY · destro = split TX	按一下 = QSY · 右鍵 = split TX
+Apri le impostazioni…	開啟設定…
+base {0} dB · {1} dB	基準 {0} dB · {1} dB
+Scala e spettro sospesi: le frequenze mostrate sarebbero false.\n{0}	刻度和頻譜已暫停：否則顯示的頻率不正確。\n{0}
+\nclic = QSY per ascoltare il beacon	\n按一下 = QSY 以收聽信標
+\nclic = QSY e nominativo nel campo	\n按一下 = QSY 並將呼號放入輸入欄
+CW {0} canali, {1} spot	CW {0} 個通道，{1} 個 spot
+RTTY {0} canali, {1} spot	RTTY {0} 個通道，{1} 個 spot
+porta dell'amplificatore non aperta	放大器連線埠未開啟
+accensione da computer non configurata (linee DTR/RTS: nessuna)	未設定從電腦開機（DTR/RTS 線：無）
+{0}: collegamento di rete senza linee DTR/RTS, l'accensione da computer non è possibile	{0}：網路連線沒有 DTR/RTS 線，無法從電腦開機
+il cambio di banda da computer	從電腦切換波段
+banda ACOM {0} non valida (1…{1})	ACOM 波段 {0} 無效 (1…{1})
+l'amplificatore sta trasmettendo: la banda si cambia in ricezione	放大器正在發射：請在接收時切換波段
+la scelta dell'antenna	選擇天線
+l'accordo ATU da computer	從電腦進行 ATU 調諧
+ACOM 2000A in riscaldamento (ancora {0}:{1}): OPER si abilita quando l'amplificatore conferma l'alta tensione	ACOM 2000A 正在預熱（還需 {0}:{1}）：放大器確認高壓後才啟用 OPER
+ACOM 2000A: riscaldamento finito, si aspetta la conferma dell'alta tensione dall'amplificatore prima di OPER	ACOM 2000A：預熱完成，等待放大器確認高壓後才能 OPER
+ACOM 2000A spento o in raffreddamento: OPER non disponibile	ACOM 2000A 已關機或正在冷卻：OPER 無法使用
+ACOM 2000A: alta tensione non ancora confermata dall'amplificatore, OPER bloccato	ACOM 2000A：放大器尚未確認高壓，OPER 已鎖定
+ACOM: nessuna risposta dall'amplificatore	ACOM：放大器沒有回應
+ACOM 2000A: {0} non è previsto dal protocollo (l'amplificatore segue da solo la frequenza di pilotaggio)	ACOM 2000A：協定不支援{0}（放大器會自動跟隨激勵頻率）
+ACOM allarme {0}	ACOM 警報 {0}
+{0}: scrittura bloccata	{0}：寫入受阻
+ACOM: comando rifiutato (ERR {0})	ACOM：命令被拒絕 (ERR {0})
+ACOM: l'amplificatore segnala un messaggio ricevuto male	ACOM：放大器報告收到的訊息有誤
+AVVISO	警告
+GUASTO LIEVE	輕微故障
+GUASTO GRAVE	嚴重故障
+PAM{0}: alta tensione troppo bassa	PAM{0}：高壓過低
+PAM{0}: alta tensione troppo alta	PAM{0}：高壓過高
+PAM{0}: corrente presente quando dovrebbe essere zero	PAM{0}：電流應為零時有電流
+PAM{0}: corrente di riposo troppo bassa	PAM{0}：靜態電流過低
+PAM{0}: avviso corrente	PAM{0}：電流警告
+PAM{0}: corrente eccessiva	PAM{0}：電流超限
+{0}: tensione di polarizzazione errata	{0}：偏壓錯誤
+{0}: tensione presente quando dovrebbe essere zero	{0}：電壓應為零時有電壓
+PAM{0}: guadagno troppo basso	PAM{0}：增益過低
+PAM{0}: guadagno troppo alto	PAM{0}：增益過高
+PAM{0}: alta tensione presente quando dovrebbe essere zero	PAM{0}：高壓應為零時有高壓
+PAM{0}: temperatura eccessiva	PAM{0}：溫度超限
+PAM{0}: temperatura troppo alta	PAM{0}：溫度過高
+PSU{0}: temperatura eccessiva	PSU{0}：溫度超限
+PAM{0}: corrente eccessiva, controlla il ROS o riduci il pilotaggio	PAM{0}：電流超限，請檢查駐波比或降低激勵
+{0} fuori dalla finestra prevista: se è corretta scegli OFF	{0} 超出預期範圍：如果正確，請選擇 OFF
+{0} deve stare sotto la soglia alta	{0} 必須低於上限臨界值
+Tentativo di commutazione a caldo	試圖帶功率切換
+Relè d'uscita chiuso quando dovrebbe essere aperto	輸出繼電器應斷開時卻閉合
+Relè d'uscita aperto quando dovrebbe essere chiuso	輸出繼電器應閉合時卻斷開
+Pilotaggio presente nel momento sbagliato	在錯誤的時刻出現激勵
+Avviso potenza riflessa	反射功率警告
+Potenza riflessa eccessiva	反射功率超限
+Pilotaggio troppo alto	激勵過高
+Pilotaggio eccessivo	激勵超限
+Frequenza di pilotaggio fuori gamma	激勵頻率超出範圍
+Frequenza non consentita	不允許的頻率
+Squilibrio d'uscita	輸出不平衡
+Potenza RF presente nel momento sbagliato	在錯誤的時刻出現射頻功率
+ROS del carico troppo alto	負載駐波比過高
+Prima interrompi la trasmissione	請先停止發射
+Togli subito il pilotaggio	請立即移除激勵
+Tensione 5 V troppo bassa	5 V 電壓過低
+Tensione 5 V troppo alta	5 V 電壓過高
+Tensione 26 V troppo bassa	26 V 電壓過低
+Tensione 26 V troppo alta	26 V 電壓過高
+Tempo scaduto: procedura incompleta	逾時：流程未完成
+Ventola PAM1 troppo lenta	PAM1 風扇轉速過低
+Ventola PAM2 troppo lenta	PAM2 風扇轉速過低
+Ventola dei filtri passa-basso troppo lenta	低通濾波器風扇轉速過低
+PAM1: dissipazione troppo alta	PAM1：耗散功率過高
+PAM2: dissipazione troppo alta	PAM2：耗散功率過高
+PAM1: avviso dissipazione	PAM1：耗散功率警告
+PAM2: avviso dissipazione	PAM2：耗散功率警告
+PAM1: temperatura troppo alta	PAM1：溫度過高
+PAM2: temperatura troppo alta	PAM2：溫度過高
+PAM1: temperatura eccessiva	PAM1：溫度超限
+PAM2: temperatura eccessiva	PAM2：溫度超限
+PSU1/controllo guasto	PSU1/控制故障
+PSU2/controllo guasto	PSU2/控制故障
+PSU1: temperatura eccessiva	PSU1：溫度超限
+PSU2: temperatura eccessiva	PSU2：溫度超限
+Errore di comunicazione con il pannello	與面板通訊發生錯誤
+Modem: temperatura eccessiva	數據機：溫度超限
+Allarme dall'interruttore di alimentazione dell'ATU/ASEL	ATU/ASEL 電源開關警報
+Comunicazione con l'ATU/ASEL difettosa	與 ATU/ASEL 通訊不良
+L'ATU/ASEL non risponde	ATU/ASEL 沒有回應
+Accordo completato: togli il pilotaggio	調諧完成：請移除激勵
+Dati della EEPROM persi	EEPROM 資料遺失
+Errore CAT	CAT 錯誤
+ATU/ASEL escluso automaticamente e fuori servizio	ATU/ASEL 已自動旁路並停用
+ATU in bypass / antenna 1 finché non si scelgono antenna e frequenza	選定天線和頻率之前，ATU 處於旁路 / 天線 1
+Errore di inizializzazione del modem	數據機初始化錯誤
+Risposta inattesa dell'ATU	ATU 的回應異常
+Antenna 1 scelta d'ufficio: cambiala dal menu Antenna Assignments	已預設選擇天線 1：請在 Antenna Assignments 選單中變更
+Accordo ATU vecchio: puoi rinnovarlo	ATU 調諧資料較舊：可以重新調諧
+Frequenza cambiata durante l'accordo	調諧期間頻率發生變化
+Nessun adattamento: controlla il ROS dell'antenna	無法匹配：請檢查天線駐波比
+Errore di scrittura nella memoria dell'ATU: controlla la batteria	寫入 ATU 記憶體發生錯誤：請檢查電池
+Serve un accordo completo dell'ATU	需要對 ATU 進行完整調諧
+Potenza RF presente: commutazione ATU/ASEL incompleta	存在射頻功率：ATU/ASEL 切換未完成
+Memoria delle frequenze fisse piena: cancella le registrazioni vecchie	固定頻率記憶體已滿：請刪除舊記錄
+Potenza RF nel momento sbagliato: rischio di danni all'ATU	在錯誤的時刻出現射頻功率：有損壞 ATU 的危險
+Potenza di accordo troppo bassa: riprova	調諧功率過低：請重試
+Potenza di accordo instabile: riprova	調諧功率不穩定：請重試
+Potenza di accordo troppo alta: rischio di danni all'ATU	調諧功率過高：有損壞 ATU 的危險
+Accordo in corso	正在調諧
+Accordato: ROS < 1,3	已調諧：駐波比 < 1.3
+Accordato: ROS < 1,6	已調諧：駐波比 < 1.6
+ATU/ASEL: tensione d'ingresso DC troppo alta	ATU/ASEL：直流輸入電壓過高
+ATU/ASEL: tensione d'ingresso DC troppo bassa	ATU/ASEL：直流輸入電壓過低
+ATU/ASEL: +5 V interna troppo bassa	ATU/ASEL：內部 +5 V 過低
+ATU/ASEL: +5 V interna troppo alta	ATU/ASEL：內部 +5 V 過高
+Tensione d'antenna troppo alta: riduci la potenza	天線電壓過高：請降低功率
+Tensione d'antenna troppo alta: ATU/ASEL spento per rischio di danni	天線電壓過高：為避免損壞，ATU/ASEL 已關閉
+Corrente d'antenna troppo alta: riduci la potenza	天線電流過高：請降低功率
+Corrente d'antenna troppo alta: ATU/ASEL spento per rischio di danni	天線電流過高：為避免損壞，ATU/ASEL 已關閉
+Riflessa d'antenna troppo alta: rischio di danni all'ATU/ASEL	天線反射功率過高：有損壞 ATU/ASEL 的危險
+Riflessa d'antenna troppo alta: ATU/ASEL spento per rischio di danni	天線反射功率過高：為避免損壞，ATU/ASEL 已關閉
+Potenza RF in ingresso all'ATU/ASEL troppo alta: rischio di danni	ATU/ASEL 輸入射頻功率過高：有損壞的危險
+Potenza RF in ingresso all'ATU/ASEL troppo alta: spento per rischio di danni	ATU/ASEL 輸入射頻功率過高：為避免損壞已關閉
+ROS d'antenna troppo alto: rischio di danni all'ATU/ASEL	天線駐波比過高：有損壞 ATU/ASEL 的危險
+ATU/ASEL troppo caldo: spento per rischio di danni	ATU/ASEL 過熱：為避免損壞已關閉
+ATU/ASEL troppo freddo: spento per rischio di danni	ATU/ASEL 過冷：為避免損壞已關閉
+Codice di allarme 0x{0} non documentato	未記載的警報代碼 0x{0}
+Togli il pilotaggio	請移除激勵
+Dati utente persi	使用者資料遺失
+Avviso batteria	電池警告
+Avviso {0}	警告 {0}
+{0}E{1} (parametro {2}): il messaggio è sul display del telecomando ACOM	{0}E{1}（參數 {2}）：訊息顯示在 ACOM 遙控器的螢幕上
+Unità d'antenna: errore 	天線單元：錯誤 
+Errore 	錯誤 
+ACOM 600S (nuovi LPF)	ACOM 600S（新 LPF）
+spento	已關機
+riavvio	重新啟動
+avvio	啟動
+servizio	維護
+accordo ATU	ATU 調諧
+menu impostazioni	設定選單
+trama ACOM troppo lunga	ACOM 訊框太長
+riavvio del watchdog	看門狗重新啟動
+corrente dei finali troppo alta	末級電流過高
+temperatura troppo alta (si azzera raffreddandosi)	溫度過高（冷卻後自動清除）
+potenza d'ingresso troppo alta	輸入功率過高
+guadagno troppo basso	增益過低
+frequenza non valida (fuori banda radioamatoriale)	頻率無效（在業餘波段之外）
+alimentazione 50 V fuori tolleranza	50 V 電源超出容許範圍
+alimentazione 5 V fuori tolleranza	5 V 電源超出容許範圍
+alimentazione 10 V fuori tolleranza	10 V 電源超出容許範圍
+alimentazione 12 V fuori tolleranza	12 V 電源超出容許範圍
+alimentazione -12 V fuori tolleranza	-12 V 電源超出容許範圍
+alimentazioni 5 V / 400 V della scheda filtri assenti	濾波器板的 5 V / 400 V 電源遺失
+potenza riflessa troppo alta	反射功率過高
+ROS altissimo (antenna scollegata?)	駐波比極高（天線未連接？）
+l'accordatore non trova un accordo sotto il ROS massimo	天調無法將駐波比調到最大允許值以下
+dissipazione dei finali troppo alta	末級耗散功率過高
+potenza diretta troppo alta	正向功率過高
+potenza diretta troppo alta per questo accordo dell'ATU	對於此 ATU 調諧狀態，正向功率過高
+guadagno troppo alto	增益過高
+guasto 0x{0} sconosciuto	未知故障 0x{0}
+banda non gestita dal KPA1500: {0}	KPA1500 不支援的波段：{0}
+frequenza fuori dalle bande del KPA1500: {0} kHz	頻率在 KPA1500 的波段之外：{0} kHz
+{0}: il KPA1500 non risponde (spento dall'interruttore posteriore, velocità SERIAL SPEED HOST diversa, oppure c'è già un altro client TCP)	{0}：KPA1500 沒有回應（後方開關已關、SERIAL SPEED HOST 速率不同，或已有其他 TCP 用戶端）
+{0}: il KPA1500 non risponde più ({1} richieste senza risposta)	{0}：KPA1500 不再回應（{1} 次請求沒有回應）
+HI CURR: corrente dei finali eccessiva	HI CURR：末級電流超限
+HI TEMP: temperatura dei finali oltre il limite	HI TEMP：末級溫度超過上限
+PWRIN HI: pilotaggio eccessivo	PWRIN HI：激勵超限
+60V HIGH: alimentazione 60 V oltre il limite	60V HIGH：60 V 電源超過上限
+REFL HI: potenza riflessa eccessiva (ROS alto)	REFL HI：反射功率超限（駐波比高）
+PA DISS: dissipazione dei finali eccessiva	PA DISS：末級耗散功率超限
+POUT HI: potenza d'uscita eccessiva	POUT HI：輸出功率超限
+60V FAIL: guasto dell'alimentazione 60 V (spegnere e riaccendere dall'interruttore posteriore)	60V FAIL：60 V 電源故障（請用後方開關關機再開機）
+270V ERR: guasto dell'alimentazione 270 V (spegnere e riaccendere dall'interruttore posteriore)	270V ERR：270 V 電源故障（請用後方開關關機再開機）
+guasto {0} sconosciuto	未知故障 {0}
+banda non gestita dal KPA500: {0}	KPA500 不支援的波段：{0}
+{0}: il KPA500 non risponde (spento, porta PC sbagliata o velocità diversa da RS232 P)	{0}：KPA500 沒有回應（已關機、PC 連線埠錯誤，或速率與 RS232 P 不同）
+{0}: il KPA500 non risponde più ({1} richieste senza risposta)	{0}：KPA500 不再回應（{1} 次請求沒有回應）
+indicare la porta dell'amplificatore	請指定放大器的連線埠
+cambio porta	更換連線埠
+errore {0}: {1}	錯誤 {0}：{1}
+chiusura	關閉
+connesso a {0} ({1})	已連線 {0}（{1}）
+ (senza DTR/RTS)	 （無 DTR/RTS）
+{0} (apertura Win32: {1})	{0}（Win32 開啟：{1}）
+.NET (senza DTR/RTS)	.NET（無 DTR/RTS）
+scollegato ({0})	已中斷連線（{0}）
+lettura	讀取
+scrittura	寫入
+errore di {0} ({1})	{0}錯誤（{1}）
+{0}: errore di {1} ({2}) -> reset della porta	{0}：{1}錯誤（{2}）-> 連線埠重設
+banda {0} m	波段 {0} m
+commutazione AUTO/MANUALE	AUTO/手動切換
+taratura	校準
+TARATURA	校準
+{0}: fondo scala diretta {1} W, riflessa {2} W	{0}：滿刻度 正向 {1} W，反射 {2} W
+{0}: reset della porta dopo la trasmissione	{0}：發射後連線埠重設
+reset dopo {0}	重設，原因：{0}
+connesso a {0} dopo il reset	重設後已連線 {0}
+{0}: reset non riuscito, scollega e ricollega il cavo e riapri la porta ({1})	{0}：重設失敗，請拔下電纜再重新插上，並重新開啟連線埠（{1}）
+{0}: riapertura in corso (tentativo {1})… ({2})	{0}：正在重新開啟（第 {1} 次嘗試）…（{2}）
+{0}: reset non riuscito	{0}：重設失敗
+MANUALE (banda dalla radio)	手動（波段取自電台）
+l'amplificatore non conferma la banda {0} m: rinuncio	放大器未確認 {0} m 波段：放棄
+banda {0} m dalla radio ({1})	來自電台的波段 {0} m（{1}）
+SORGENTE BANDA	波段來源
+Serve una trasmissione in corso: negli ultimi 5 secondi non c'è potenza sufficiente.	需要正在發射：最近 5 秒內功率不足。
+Inserisci il ROS misurato (es. 1,58).	請輸入測得的駐波比（例如 1.58）。
+Potenza diretta non valida.	正向功率無效。
+riflessa non tarata (ROS troppo basso o lettura riflessa quasi nulla: serve un carico con un po' di ROS)	反射未校準（駐波比過低或反射讀數幾乎為零：需要有一定駐波比的負載）
+riflessa {0} W	反射 {0} W
+Risultato fuori dai limiti ragionevoli: controlla i valori inseriti.	結果超出合理範圍：請檢查輸入的數值。
+taratura con strumento esterno (diretta {0} W, ROS {1}, {2}): fondo scala diretta {3} W, riflessa {4} W	使用外部儀表校準（正向 {0} W，駐波比 {1}，{2}）：滿刻度 正向 {3} W，反射 {4} W
+AMP scollegato	AMP 已中斷連線
+banda ?	波段 ?
+ALL. SWR	警報 SWR
+ALL. PWR	警報 PWR
+ALL. CURR	警報 CURR
+ALL. TEMP	警報 TEMP
+posizione 0..6	位置 0..6
+banda	波段
+protezione per ROS alto	駐波比過高保護
+protezione per temperatura	溫度保護
+protezione per corrente eccessiva	過電流保護
+protezione per pilotaggio eccessivo	過激勵保護
+protezione per tensione	電壓保護
+protezione MeFFA: {0}	MeFFA 保護：{0}
+protezione intervenuta (trasmissione bloccata)	保護已觸發（發射已禁止）
+amplificatore in guasto	放大器故障
+il PGXL prende la banda dalla radio: non c'è un comando per cambiarla	PGXL 的波段取自電台：沒有變更波段的命令
+il protocollo del PGXL non documenta un comando per azzerare i guasti	PGXL 協定沒有記載清除故障的命令
+{0}: il PGXL chiede l'autenticazione (collegamento da Internet): non gestita, usare la rete locale	{0}：PGXL 要求驗證（來自網際網路的連線）：不支援，請使用區域網路
+{0}: il PGXL non risponde a "status"	{0}：PGXL 未回應 "status"
+il PGXL ha rifiutato "{0}": 0x{1} {2}	PGXL 拒絕了 "{0}"：0x{1} {2}
+il PGXL non ha risposto a "{0}"	PGXL 未回應 "{0}"
+{0}: il PGXL non risponde più ({1} richieste senza risposta)	{0}：PGXL 不再回應（{1} 次請求沒有回應）
+allarme dell'amplificatore	放大器警報
+nessuna antenna selezionata	未選擇天線
+ROS d'antenna alto	天線駐波比高
+banda non valida	波段無效
+limite di potenza superato	超過功率上限
+surriscaldamento	過熱
+accordatore non disponibile	天調無法使用
+accordo senza potenza	調諧時沒有功率
+accordatore escluso	天調已旁路
+interruttore tenuto dal comando remoto	開關由遠端命令保持
+surriscaldamento del combinatore	合成器過熱
+guasto del combinatore	合成器故障
+ROS oltre i limiti	駐波比超限
+protezione dell'amplificatore intervenuta	放大器保護已觸發
+pilotaggio eccessivo in ingresso	輸入激勵超限
+temperatura eccessiva	溫度超限
+avviso sconosciuto '{0}'	未知警告「{0}」
+allarme sconosciuto '{0}'	未知警報「{0}」
+livello di potenza: L, M o H	功率檔位：L、M 或 H
+l'Expert non è passato al livello {0}	Expert 未切換到檔位 {0}
+l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert 沒有清除警報的命令
+{0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}：Expert 沒有回應（已關機、連線埠或電纜錯誤、KTerm 已開啟？）
+RX somma di controllo errata, scartato	RX 總和檢查碼錯誤，已捨棄
+nessun ACK per il tasto 0x{0}	按鍵 0x{0} 沒有 ACK
+{0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}：Expert 不再回應（{1} 次請求沒有回應）
+banda non gestita dall'Expert: {0}	Expert 不支援的波段：{0}
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert 未切換到 {0} m（該波段可能未啟用或由 CAT 控制）
+{0}: apertura	{0}：開啟
+{0}: lettura parametri	{0}：讀取參數
+{0}: attivazione ricezione	{0}：啟用接收
+jssc senza Xon/Xoff	jssc，無 Xon/Xoff
+solo velocità	僅速率
+Win32, parametri del driver {0} baud	Win32，驅動程式參數 {0} 鮑
+{0} chiusa	{0} 已關閉
+{0}: porta non più disponibile	{0}：連線埠不再可用
+{0}: ricezione interrotta	{0}：接收中斷
+{0}: scrittura	{0}：寫入
+libreria yadenoise mancante	缺少 yadenoise 程式庫
+TCI: impossibile collegarsi a {0} (ExpertSDR acceso e TCI abilitato?)	TCI：無法連線 {0}（ExpertSDR 是否執行並已啟用 TCI？）
+TCI: collegamento chiuso	TCI：連線已關閉
+TCI: collegamento interrotto	TCI：連線中斷
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI：電台沒有要求音訊（ExpertSDR 中必須允許 TCI 發射）
+TCI: la radio ha smesso di chiedere l'audio	TCI：電台已停止要求音訊
+Nessun filtro	無濾波器
+silenzio	靜音
+scollegato	已中斷連線
+collegamento…	正在連線…
+collegato	已連線
+{0}: non collegato	{0}：未連線
+{0}: non collegato{1}	{0}：未連線{1}
+ponte Hamlib su {0} per {1}	{0} 上的 Hamlib 橋接，用於 {1}
+ponte: rifiutato {0}	橋接：已拒絕 {0}
+ponte: Hamlib collegato da {0}	橋接：Hamlib 已從 {0} 連線
+ponte: {0}	橋接：{0}
+ponte: Hamlib scollegato	橋接：Hamlib 已中斷連線
+ponte: Hamlib collegato in UDP da {0}	橋接：Hamlib 已從 {0} 透過 UDP 連線
+ponte: invio a Hamlib non riuscito: {0}	橋接：傳送到 Hamlib 失敗：{0}
+libreria Hamlib non trovata{0}: {1}	找不到 Hamlib 程式庫{0}：{1}
+metti {0} (con le DLL che l'accompagnano), della stessa architettura di YA-CONTEST, nella cartella del programma o indica la cartella	請將與 YA-CONTEST 架構相同的 {0}（連同其附帶的 DLL）放入程式資料夾，或指定其資料夾
+installa Hamlib con Homebrew (brew install hamlib)	請用 Homebrew 安裝 Hamlib (brew install hamlib)
+installa il pacchetto libhamlib4 (su Ubuntu 24.04 libhamlib4t64) o libhamlib-utils	請安裝套件 libhamlib4（Ubuntu 24.04 上為 libhamlib4t64）或 libhamlib-utils
+Hamlib: funzione mancante nella libreria ({0})	Hamlib：程式庫中缺少函式（{0}）
+Hamlib: modello di radio {0} non disponibile in questa libreria	Hamlib：此程式庫中沒有電台型號 {0}
+Hamlib: parametro «{0}» sconosciuto per questa radio	Hamlib：此電台沒有參數「{0}」
+apertura della radio	開啟電台
+radio Hamlib chiusa	Hamlib 電台已關閉
+lettura frequenza	讀取頻率
+impostazione frequenza	設定頻率
+lettura modo	讀取模式
+impostazione modo	設定模式
+lettura VFO	讀取 VFO
+scelta VFO	選擇 VFO
+lettura PTT	讀取 PTT
+frequenza di trasmissione (split)	發射頻率 (split)
+questa versione di Hamlib non ha rig_send_morse	此版本的 Hamlib 沒有 rig_send_morse
+Hamlib: modello di rotore {0} non disponibile in questa libreria	Hamlib：此程式庫中沒有旋轉器型號 {0}
+Hamlib: parametro «{0}» sconosciuto per questo rotore	Hamlib：此旋轉器沒有參數「{0}」
+apertura del rotore	開啟旋轉器
+rotore Hamlib chiuso	Hamlib 旋轉器已關閉
+lettura posizione	讀取位置
+comando di posizione	位置命令
+chiuso	已關閉
+Icom LAN: manca l'indirizzo della radio	Icom LAN：缺少電台位址
+Icom LAN: porta di controllo non valida ({0})	Icom LAN：控制連線埠無效（{0}）
+{0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} 沒有回應（電台已關機、位址或連線埠錯誤、電台的 LAN 已停用）
+accesso non completato ({0})	登入未完成（{0}）
+Icom LAN: {0} non ha un indirizzo IPv4	Icom LAN：{0} 沒有 IPv4 位址
+Icom LAN: nome {0} non trovato ({1})	Icom LAN：找不到名稱 {0}（{1}）
+collegamento a {0}…	正在連線 {0}…
+nuovo tentativo di collegamento a {0}…	正在重新嘗試連線 {0}…
+rete non raggiungibile ({0})	網路無法連線（{0}）
+Icom LAN: flusso audio sulla porta {0}, RX {1} Hz, TX {2}	Icom LAN：音訊串流位於連線埠 {0}，RX {1} Hz，TX {2}
+Icom LAN: apertura del flusso audio non riuscita ({0})	Icom LAN：開啟音訊串流失敗（{0}）
+apertura del flusso CI-V non riuscita ({0})	開啟 CI-V 串流失敗（{0}）
+collegato a {0} su {1}	已連線 {0}，位址 {1}
+ (ricollegato)	 （已重新連線）
+{0}: scopio in rete non ancora disponibile	{0}：網路頻譜示波器尚無法使用
+scopio di {0} (CI-V {1}h) sul flusso di rete	{0} 的頻譜示波器 (CI-V {1}h)，經網路串流
+collegamento perso (nessuna risposta da {0} da {1} s)	連線中斷（{0} 已 {1} s 沒有回應）
+{0} non risponde	{0} 沒有回應
+Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN：{0}；稍後重試
+Icom LAN: non collegato, scartati {0} byte	Icom LAN：未連線，已捨棄 {0} 位元組
+solo ricezione	僅接收
+scopio di {0}	{0} 的頻譜示波器
+scopio di {0}: nessuna riga (nella radio: CI-V USB Port «Unlink from [REMOTE]» e 115200 baud, gli stessi qui)	{0} 的頻譜示波器：沒有資料行（電台中：CI-V USB Port 設為「Unlink from [REMOTE]」，115200 鮑，此處設定相同）
+controllo	控制
+in attesa di risposta	正在等待回應
+in attesa di I-am-ready	正在等待 I-am-ready
+login inviato, in attesa di risposta	已傳送登入，正在等待回應
+utente o password rifiutati	使用者或密碼被拒絕
+utente o password errati (controlla Network User sulla radio)	使用者或密碼錯誤（請檢查電台上的 Network User）
+controllo: risposta al login con token diverso ({0} invece di {1})	控制：登入回應的權杖不同（{0}，應為 {1}）
+login riuscito, in attesa delle radio disponibili	登入成功，正在等待可用電台清單
+controllo: login riuscito (collegamento {0})	控制：登入成功（連線 {0}）
+controllo: rinnovo del token rifiutato, nuova richiesta del flusso	控制：權杖續期被拒絕，重新要求串流
+controllo: radio {0} CI-V {1} audio {2}	控制：電台 {0} CI-V {1} 音訊 {2}
+il server non offre nessuna radio	伺服器沒有提供任何電台
+nessuna radio con indirizzo CI-V {0}h (disponibili: {1})	沒有 CI-V 位址為 {0}h 的電台（可用：{1}）
+{0}: in attesa dello stato della radio	{0}：正在等待電台狀態
+radio occupata	電台使用中
+un altro programma	其他程式
+{0} è già in uso da {1} ({2}): chiudi RS-BA1/wfview/l'altro programma o scollegalo dalla radio	{0} 正被 {1}（{2}）使用：請關閉 RS-BA1/wfview/該程式，或中斷它與電台的連線
+radio non disponibile	電台無法使用
+{0}: richiesta del flusso CI-V	{0}：要求 CI-V 串流
+la radio ha rifiutato il collegamento: aspetta qualche minuto o riavvia la radio	電台拒絕連線：請等待幾分鐘或重新啟動電台
+la radio ha chiuso il collegamento (un altro programma ha preso la radio?)	電台已關閉連線（是否有其他程式佔用了電台？）
+apertura del flusso CI-V sulla porta {0}	正在連線埠 {0} 上開啟 CI-V 串流
+controllo: flusso concesso, CI-V {0}, audio {1}	控制：已獲准串流，CI-V {0}，音訊 {1}
+flusso già avviato	串流已啟動
+{0}: invio non riuscito ({1})	{0}：傳送失敗（{1}）
+{0}: pacchetto non gestito ({1}): {2}	{0}：未處理的封包（{1}）：{2}
+{0}: ritrasmesso il pacchetto {1}	{0}：已重傳封包 {1}
+Servono {0} cifre (numero di abbinamento) o {1} (codice fisso del server).	需要 {0} 位數字（配對號碼）或 {1} 位（伺服器的固定代碼）。
+abbinamento con il codice fisso: calcolo la chiave…	用固定代碼配對：正在計算金鑰…
+abbinamento con il numero temporaneo: calcolo le chiavi…	用臨時號碼配對：正在計算金鑰…
+abbinamento riuscito, impronta {0}	配對成功，指紋 {0}
+Abbinamento non riuscito: numero sbagliato o scaduto, server non in attesa di abbinamento, o codice fisso spento sul server{0}.	配對失敗：號碼錯誤或已過期、伺服器未在等待配對，或伺服器上未啟用固定代碼{0}。
+Manca l'indirizzo del server IP-TRX-CTRL.	缺少 IP-TRX-CTRL 伺服器位址。
+indirizzo {0} non trovato	找不到位址 {0}
+non abbinato: fai l'abbinamento con il server IP-TRX-CTRL (Impostazioni › Radio)	未配對：請與 IP-TRX-CTRL 伺服器配對（設定 › 電台）
+collegamento a {0}:{1}…	正在連線 {0}:{1}…
+il server ha chiuso la sessione cifrata: non riconosce questo abbinamento (rifai l'abbinamento) o è una versione troppo vecchia	伺服器關閉了加密工作階段：它無法辨識此配對（請重新配對），或其版本太舊
+server non raggiungibile ({0}), riprovo	無法連線伺服器（{0}），正在重試
+collegato a {0} (controllo)	已連線 {0}（控制）
+collegato a {0} (controllo e audio)	已連線 {0}（控制和音訊）
+IP-TRX-CTRL: porta audio {0} non raggiungibile ({1}), chiedo una nuova porta	IP-TRX-CTRL：無法連線音訊連線埠 {0}（{1}），正在要求新連線埠
+collegato a {0}: solo comandi, l'audio non passa (porta {1})	已連線 {0}：僅命令，音訊不通（連線埠 {1}）
+collegamento interrotto, riconnessione…	連線中斷，正在重新連線…
+IP-TRX-CTRL: server {0} versione {1}	IP-TRX-CTRL：伺服器 {0} 版本 {1}
+Il server IP-TRX-CTRL usa un protocollo diverso ({0}): serve la 0.3.x o successiva.	IP-TRX-CTRL 伺服器使用不同的協定（{0}）：需要 0.3.x 或更高版本。
+il server è occupato: è collegato {0}; riprovo tra 30 s	伺服器使用中：{0} 已連線；30 s 後重試
+Server IP-TRX-CTRL occupato: è collegato {0}. Riprovo da solo tra 30 secondi.	IP-TRX-CTRL 伺服器使用中：{0} 已連線。30 秒後自動重試。
+IP-TRX-CTRL: sei in solo ascolto (trasmette {0}).	IP-TRX-CTRL：你處於僅收聽狀態（{0} 正在發射）。
+IP-TRX-CTRL: trasmissione bloccata dal server per ROS alto.	IP-TRX-CTRL：因駐波比過高，伺服器已禁止發射。
+IP-TRX-CTRL banda larga {0}	IP-TRX-CTRL 寬頻{0}
+riattivata: 	已恢復： 
+sospesa: 	已暫停： 
+IP-TRX-CTRL: invio non riuscito ({0})	IP-TRX-CTRL：傳送失敗（{0}）
+Pacchetto troppo corto	封包太短
+RTT {0} ms, jitter {1} ms, perdita {2} %, audio {3}, {4} kbit/s	RTT {0} ms，抖動 {1} ms，封包遺失 {2} %，音訊 {3}，{4} kbit/s
+collegamento instabile ({0}); riprova dopo {1} s stabili	連線不穩定（{0}）；穩定 {1} s 後重試
+collegamento di nuovo stabile ({0})	連線已恢復穩定（{0}）
+Remoto: banda larga	遠端：寬頻
+Remoto: solo comandi e audio	遠端：僅命令和音訊
+radio collegata attraverso IP-TRX-CTRL	電台已透過 IP-TRX-CTRL 連線
+il server non legge la radio (CAT)	伺服器無法讀取電台 (CAT)
+in trasmissione non si cambia {0} (IP-TRX-CTRL)	發射期間不能變更{0} (IP-TRX-CTRL)
+frequenza	頻率
+modo	模式
+il filtro	濾波器
+lo split	split
+server IP-TRX-CTRL non collegato	IP-TRX-CTRL 伺服器未連線
+IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL：僅收聽（{0} 正在發射）
+IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL：不允許發射{0}
+CW attraverso IP-TRX-CTRL{0}	經 IP-TRX-CTRL 的 CW{0}
+Risposta di sessione non valida	工作階段回應無效
+Il server non conosce la chiave di abbinamento	伺服器不認識該配對金鑰
+Risposta di abbinamento non valida	配對回應無效
+Codice di abbinamento errato	配對代碼錯誤
+Protocollo sconosciuto	未知協定
+Canale errato	通道錯誤
+Abbinamento non attivo	配對未啟用
+Abbinamento sospeso: troppi codici sbagliati	配對已暫停：錯誤代碼過多
+Abbinamento non valido	配對無效
+abbinamento da {0}	來自 {0} 的配對
+Sessione non valida	工作階段無效
+Peer non abbinato	對方未配對
+Autenticazione del client fallita	用戶端驗證失敗
+Frame non valido	訊框無效
+Connessione chiusa	連線已關閉
+Troppi codici sbagliati ({0} in 10 minuti, ultimo: {1}): abbinamenti e accessi dal browser sospesi per 15 minuti. I client già abbinati si collegano normalmente.	錯誤代碼過多（10 分鐘內 {0} 次，最近一次：{1}）：配對和瀏覽器存取暫停 15 分鐘。已配對的用戶端可正常連線。
+Audio LAN Kenwood: porta UDP {0} occupata (ARCP-890 o un altro programma la usa?): {1}	Kenwood LAN 音訊：UDP 連線埠 {0} 被佔用（ARCP-890 或其他程式正在使用？）：{1}
+VoIP: ##VP1 non inviato: {0}	VoIP：未傳送 ##VP1：{0}
+Audio LAN Kenwood: {0} non ha un indirizzo IPv4	Kenwood LAN 音訊：{0} 沒有 IPv4 位址
+Audio LAN Kenwood: nome {0} non trovato ({1})	Kenwood LAN 音訊：找不到名稱 {0}（{1}）
+VoIP: pacchetto non gestito: {0}	VoIP：未處理的封包：{0}
+Il nome dell'account deve avere da 1 a {0} caratteri	帳號名稱必須為 1 到 {0} 個字元
+La parola d'ordine deve avere da 1 a {0} caratteri	密碼必須為 1 到 {0} 個字元
+Nome e parola d'ordine non possono contenere ';' o caratteri speciali	帳號名稱和密碼不能包含 ';' 或特殊字元
+Collegamento a {0} ({1}:{2})…	正在連線 {0} ({1}:{2})…
+{0} {1}:{2} non risponde: indirizzo o porta sbagliati, radio spenta o KNS spento (menu LAN: "KNS operation" su ON)	{0} {1}:{2} 沒有回應：位址或連線埠錯誤、電台已關機，或 KNS 已關閉（LAN 選單："KNS operation" 設為 ON）
+{0}: collegamento rifiutato (##CN0): la radio ha già un altro collegamento LAN (ARCP-890, un altro logger…). Chiudilo e riprova	{0}：連線被拒絕 (##CN0)：電台已有其他 LAN 連線（ARCP-890、其他日誌軟體…）。請將其關閉後重試
+{0}: risposta inattesa a ##CN: {1}	{0}：對 ##CN 的回應異常：{1}
+##ID… (nome e parola d'ordine nascosti)	##ID…（帳號名稱和密碼已隱藏）
+{0}: accesso rifiutato, la radio ha chiuso il collegamento dopo ##ID (formato o account non accettati)	{0}：登入被拒絕，電台在 ##ID 之後關閉了連線（格式或帳號未被接受）
+{0}: accesso rifiutato (##ID0): nome o parola d'ordine sbagliati per l'account {1} "{2}"	{0}：登入被拒絕 (##ID0)：{1}帳號 "{2}" 的名稱或密碼錯誤
+amministratore	管理員
+utente	使用者
+{0}: accesso rifiutato (##ID0): nome o parola d'ordine sbagliati (menu LAN della radio)	{0}：登入被拒絕 (##ID0)：帳號名稱或密碼錯誤（電台的 LAN 選單）
+{0} collegato in rete ({1}:{2})	{0} 已透過網路連線 ({1}:{2})
+{0}: nessuna risposta a {1} (è davvero la porta KNS della radio?)	{0}：{1} 沒有回應（這確實是電台的 KNS 連線埠嗎？）
+{0}: collegamento chiuso durante l'accesso ({1})	{0}：登入期間連線關閉（{1}）
+{0}: la radio ha chiuso il collegamento durante l'accesso	{0}：登入期間電台關閉了連線
+{0}: collegamento perso	{0}：連線中斷
+{0} — nuovo tentativo fra {1} s	{0} — {1} s 後重試
+collegamento chiuso dalla radio	連線被電台關閉
+{0}: collegamento perso ({1})	{0}：連線中斷（{1}）
+LAN TX {0} (mantenimento)	LAN TX {0}（保持連線）
+{0}: trasmissione non permessa a questo utente (##TI0)	{0}：此使用者不允許發射 (##TI0)
+{0}: utente disabilitato dall'amministratore (##UE0)	{0}：使用者已被管理員停用 (##UE0)
+LAN stato {0}: {1}	LAN 狀態 {0}：{1}
+Il comando deve essere "##…;"	命令必須為 "##…;"
+scegli DTR o RTS per il CW	請為 CW 選擇 DTR 或 RTS
+questa radio o questa versione di Hamlib non inviano CW via CAT	此電台或此版本的 Hamlib 不支援經 CAT 傳送 CW
+scegli DTR o RTS per l'FSK	請為 FSK 選擇 DTR 或 RTS
+1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	此連線埠不支援 1.5 個停止位元：使用 2 個停止位元
+{0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}：轉接器不接受 {1} 鮑、5 位元（{2}）。請使用 DTR/RTS 上的 FSK 或 FTDI 轉接器
+{0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} 已被其他程式使用或缺少權限（Linux 上的 dialout 群組）
+{0}: apertura non riuscita	{0}：開啟失敗
+velocità tra 5 e 99 WPM	速度應在 5 到 99 WPM 之間
+per il PTT su DTR/RTS serve la porta	DTR/RTS 上的 PTT 需要指定連線埠
+per il PTT via CAT serve la radio	經 CAT 的 PTT 需要電台
+PTT su {0} di {1}	PTT 使用 {1} 的 {0}
+WinKeyer {0} su {1}	WinKeyer {0}，{1}
+Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer 在 {0} 上沒有回應（請檢查連線埠、電纜和供電；1200 鮑）
+Il WinKeyer su {0} non ha risposto all'apertura (host open)	{0} 上的 WinKeyer 沒有回應開啟命令 (host open)
+{0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}：權限被拒絕。在 Linux 上請將使用者加入 dialout 群組 (sudo usermod -aG dialout $USER) 並重新登入；也可能連線埠正被其他程式使用
+{0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} 已被其他程式使用（其他日誌軟體、Omni-Rig、WSJT-X、fldigi…）：請關閉它，或把連線埠留給 YA-CONTEST
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} 不存在：連線埠號碼錯誤或電纜未連接
+{0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}：轉接器不支援這些設定（{1}）：{2}
+{0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} 沒有回應（位址或連線埠錯誤、裝置已關機或 TCP 連線埠未啟用）
+{0}: collegamento chiuso dall'altra parte	{0}：連線被對方關閉
+porta non indicata	未指定連線埠
+{0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} 已由 YA-CONTEST 的其他功能以 {1} 開啟：要在此處也使用它，設定必須相同（目前為 {2}）
+{0} non è aperta	{0} 未開啟
+{0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}：此連線埠沒有 DTR/RTS 線（網路連線）
+{0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}：{1} 線已用於 {2}，不能再用於 {3}
+{0}: scrittura non riuscita ({1})	{0}：寫入失敗（{1}）
+{0}: lettura non riuscita ({1})	{0}：讀取失敗（{1}）
+con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	使用共用連線埠時，Hamlib 的 PTT 必須為 RIG 或 NONE：DTR 和 RTS 由 YA-CONTEST 控制
+porta della radio non indicata	未指定電台連線埠
+radio non collegata	電台未連線
+questa radio non invia CW via CAT	此電台不支援經 CAT 傳送 CW
+frequenza non valida	頻率無效
+larghezza del filtro non valida	濾波器頻寬無效
+filtro: {0}	濾波器：{0}
+nessuna radio (frequenza manuale)	無電台（手動輸入頻率）
+nessuna radio collegata	未連線電台
+rigctld non risponde su {0}:{1} (avvialo con: rigctld -m <modello> -r <porta> -t {2})	rigctld 在 {0}:{1} 上沒有回應（啟動命令：rigctld -m <型號> -r <連線埠> -t {2}）
+rigctld non collegato	rigctld 未連線
+rigctld: nessuna risposta	rigctld：沒有回應
+rigctld ha chiuso il collegamento	rigctld 已關閉連線
+rigctld: risposta inattesa a «{0}»: {1}	rigctld：對「{0}」的回應異常：{1}
+rigctld: «{0}» non eseguito (RPRT {1})	rigctld：「{0}」未執行 (RPRT {1})
+, parametro non valido	，參數無效
+, funzione non disponibile su questa radio	，此電台沒有該功能
+, la radio non risponde	，電台沒有回應
+, errore di I/O	，I/O 錯誤
+rigctld: frequenza non leggibile	rigctld：無法讀取頻率
+nessuna risposta	沒有回應
+il controllore GS-232 non risponde	GS-232 控制器沒有回應
+risposta GS-232 non valida: {0}	GS-232 回應無效：{0}
+il controllore SPID non risponde	SPID 控制器沒有回應
+il controllore EasyComm non risponde	EasyComm 控制器沒有回應
+risposta EasyComm non valida: {0}	EasyComm 回應無效：{0}
+il controllore Prosistel segnala un errore{0}	Prosistel 控制器報告錯誤{0}
+ (codice {0})	 （代碼 {0}）
+Prosistel su {0}	Prosistel，{0}
+Hy-Gain DCU-1 / Rotor-EZ su {0}	Hy-Gain DCU-1 / Rotor-EZ，{0}
+il controllore non risponde ad AI1;: lettura della posizione non disponibile (DCU-1 originale)	控制器不回應 AI1;：無法讀取位置（原版 DCU-1）
+Hamlib rotore {0}	Hamlib 旋轉器 {0}
+rotore non collegato	旋轉器未連線
+rotctld non risponde su {0}:{1}	rotctld 在 {0}:{1} 上沒有回應
+rotctld ha chiuso il collegamento	rotctld 已關閉連線
+porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP 連線埠 {0} 被佔用：將無法讀取旋轉器位置（{1}）
+invio UDP al programma dei rotori non riuscito: {0}	向旋轉器程式傳送 UDP 失敗：{0}
+RX nessuna risposta in {0} ms	RX {0} ms 內沒有回應
+RX (senza terminatore) {0}	RX（無結束字元）{0}
+RX incompleta	RX 不完整
+porta AUX 0…9	AUX 連接埠 0…9
+valore AUX 0…255	AUX 值 0…255
+OTRSP comanda la radio 1 o la radio 2	OTRSP 控制電台 1 或電台 2
+porta del dispositivo SO2R non aperta	SO2R 裝置的連線埠未開啟
+comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP 命令為空或超過 15 個字元
+SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R：發射期間不切換發射焦點
+non disponibile nella versione per Windows 7	Windows 7 版本不提供
+ripetuto	重複
+handle non valido	控制代碼無效
+dispositivo non trovato	找不到裝置
+dispositivo non aperto	裝置未開啟
+errore di I/O USB	USB I/O 錯誤
+risorse insufficienti	資源不足
+parametro non valido	參數無效
+non supportato	不支援
+tempo scaduto	逾時
+operazione interrotta	操作已中斷
+occupato	使用中
+dispositivo scollegato	裝置已中斷連線
+altro errore	其他錯誤
+codice {0}	代碼 {0}
+libreria D3XX {0} incompleta ({1}): serve una versione più recente del driver D3XX di FTDI	D3XX 程式庫 {0} 不完整（{1}）：需要更新版本的 FTDI D3XX 驅動程式
+libreria D3XX di FTDI non trovata ({0}): installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST) oppure indica il percorso nelle impostazioni del panadapter	找不到 FTDI 的 D3XX 程式庫（{0}）：請從 FTDI 網站安裝 D3XX 驅動程式（YA-CONTEST 不包含它），或在全景顯示的設定中指定路徑
+le DLL ExtIO funzionano solo su Windows	ExtIO DLL 只能在 Windows 上使用
+scegli la DLL ExtIO del tuo ricevitore in Impostazioni › Radio, keyer e audio › Panadapter	請在 設定 › 電台、電鍵器和音訊 › 全景顯示 中選擇接收機的 ExtIO DLL
+DLL ExtIO non trovata: {0}	找不到 ExtIO DLL：{0}
+{0} non è una DLL di Windows	{0} 不是 Windows DLL
+la DLL è a 64 bit e questo Windows è a 32 bit	該 DLL 為 64 位元，而此 Windows 為 32 位元
+manca {0} nella cartella di YA-CONTEST	YA-CONTEST 資料夾中缺少 {0}
+il programma delle DLL ExtIO non parte	ExtIO DLL 的程式無法啟動
+la DLL ExtIO non risponde	ExtIO DLL 沒有回應
+dati non validi	資料無效
+la DLL ExtIO si è chiusa da sola	ExtIO DLL 自行關閉
+la DLL ExtIO si è chiusa: riapri il panadapter	ExtIO DLL 已關閉：請重新開啟全景顯示
+apro il ricevitore…	正在開啟接收機…
+I/Q acceso ({0} MS/s){1}	I/Q 已開啟 ({0} MS/s){1}
+{0} · riprovo fra {1} s	{0} · {1} s 後重試
+errore: {0} · riprovo fra {1} s	錯誤：{0} · {1} s 後重試
+I/Q acceso ({0} MS/s)	I/Q 已開啟 ({0} MS/s)
+nessun dato I/Q dalla radio: riaccendo l'uscita I/Q	沒有來自電台的 I/Q 資料：正在重新開啟 I/Q 輸出
+radio scollegata o errore USB ({0}): riprovo fra {1} s (cavo USB 3 diretto, senza hub; se serve ricollega il cavo o spegni e riaccendi la radio)	電台已中斷連線或 USB 錯誤（{0}）：{1} s 後重試（USB 3 電纜直接連接，不經集線器；必要時重新插拔電纜或將電台關機再開機）
+libreria D3XX non caricata	未載入 D3XX 程式庫
+elenco dei dispositivi USB 3 non riuscito ({0})	列出 USB 3 裝置失敗（{0}）
+IC-7610 non trovato sulla porta USB 3: collega la presa USB 3 posteriore della radio con un buon cavo USB 3 direttamente al PC (senza hub); se sparisce, ricollega il cavo o spegni e riaccendi la radio	USB 3 連接埠上找不到 IC-7610：請用優質 USB 3 電纜將電台後方的 USB 3 插座直接連接電腦（不經集線器）；如果裝置消失，請重新插拔電纜或將電台關機再開機
+la porta I/Q dell'IC-7610 è già aperta da un altro programma (HDSDR o simili): chiudilo	IC-7610 的 I/Q 連接埠已被其他程式開啟（HDSDR 之類）：請關閉它
+IC-7610 trovato ma non si apre ({0}): su Linux di solito mancano i permessi sul dispositivo USB 0c26:0029 (regola udev, vedi il manuale)	已找到 IC-7610 但無法開啟（{0}）：在 Linux 上通常是缺少 USB 裝置 0c26:0029 的權限（udev 規則，見手冊）
+IC-7610 trovato ma non si apre ({0}): controlla il driver D3XX di FTDI e che nessun altro programma lo usi	已找到 IC-7610 但無法開啟（{0}）：請檢查 FTDI 的 D3XX 驅動程式，並確認沒有其他程式在使用它
+la radio ha rifiutato l'accensione dell'uscita I/Q (risposta NG)	電台拒絕開啟 I/Q 輸出（回應 NG）
+comando CI-V non inviato ({0})	CI-V 命令未傳送（{0}）
+la FFT vuole una potenza di 2	FFT 需要 2 的冪次
+fuoco	火焰
+grigi	灰階
+fosforo	螢光
+arcobaleno	彩虹
+API SDRplay non trovata: installala dal sito di SDRplay (non è inclusa in YA-CONTEST)	找不到 SDRplay API：請從 SDRplay 網站安裝（YA-CONTEST 不包含它）
+API SDRplay incompleta ({0})	SDRplay API 不完整（{0}）
+sdrplay_api_Open: il servizio SDRplay non è avviato	sdrplay_api_Open：SDRplay 服務未啟動
+API SDRplay {0} troppo vecchia (serve la 3.x)	SDRplay API {0} 太舊（需要 3.x）
+nessun RSP collegato	未連接 RSP
+RSP occupato da un altro programma	RSP 正被其他程式佔用
+sdrplay_api_GetDeviceParams non riuscita	sdrplay_api_GetDeviceParams 失敗
+parametri del dispositivo assenti	缺少裝置參數
+sdrplay_api_Init: il flusso non è partito	sdrplay_api_Init：串流未啟動
+collegato a {0}, in attesa dell'I/Q	已連線 {0}，正在等待 I/Q
+collegamento TCI chiuso: riprovo	TCI 連線已關閉：正在重試
+indirizzo TCI non valido: {0}	TCI 位址無效：{0}
+nessuna risposta da {0} (programma dell'SDR acceso e TCI abilitato?): riprovo	{0} 沒有回應（SDR 程式是否執行並已啟用 TCI？）：正在重試
+(indirizzo non valido)	（位址無效）
+crediti OpenSky esauriti	OpenSky 額度已用完
+solo TIFF classico (non BigTIFF)	僅支援傳統 TIFF（不支援 BigTIFF）
+atteso float32	應為 float32
+georeferenziazione assente	缺少地理參考資訊
+compressione non gestita: {0}	不支援的壓縮方式：{0}
+DEM: scarico {0}	DEM：正在下載 {0}
+DEM pronto	DEM 已就緒
+ON4KST: collegato	ON4KST：已連線
+ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST：已中斷連線，{0} s 後重試
+Microonde	微波
+Bande WARC	WARC 波段
+nominativo non registrato	呼號未註冊
+nominativo già collegato	該呼號已連線
+accesso rifiutato	登入被拒絕
+password errata	密碼錯誤
+ON4KST: accesso come {0}	ON4KST：以 {0} 登入
+ON4KST: password errata	ON4KST：密碼錯誤
+YA-CONTEST non è avviato	YA-CONTEST 未執行
+Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF 模組與主程式配合工作：從主程式取得日誌、波段和你正在尋找的電台。請先啟動 YA-CONTEST（在網路設定中啟用「VHF 模組連線」），然後重新開啟此模組。
+Sked (dalla chat ON4KST e a mano)	約定（來自 ON4KST 聊天和手動輸入）
+Vai	前往
+QSY sulla frequenza dello sked, nominativo e locatore nel campo di YA-CONTEST e rotore verso la stazione.\nMaiusc+clic: percorso lungo. Anche doppio clic sulla riga.	QSY 到約定的頻率，將呼號和網格座標放入 YA-CONTEST 的輸入欄，並將旋轉器轉向該電台。\nShift+按一下：長路徑。也可按兩下該列。
+Nuovo…	新增…
+Modifica…	修改…
+Gira il rotore	轉動旋轉器
+Suono	聲音
+Al clic su «Vai» YA-CONTEST gira anche il rotore verso il locatore (se un rotore è configurato)	按一下「前往」時，YA-CONTEST 還會將旋轉器轉向該網格座標（如已設定旋轉器）
+Suono di sistema un minuto prima e all'ora dello sked	約定前一分鐘和約定時刻播放系統聲音
+Vai (percorso lungo)	前往（長路徑）
+Segna {0}	標記為{0}
+{0} — doppio clic o «Vai»	{0} — 按兩下或「前往」
+⏰ ADESSO sked con 	⏰ 現在有約定： 
+⏰ Fra 1 minuto sked con 	⏰ 1 分鐘後有約定： 
+{0} su {1} MHz {2}	{0}，{1} MHz {2}
+ORA	現在
+da {0} min	{0} 分鐘前
+fra {0}h{1}	{0}h{1} 後
+fra {0}:{1}	{0}:{1} 後
+Dalla chat: {0}	來自聊天：{0}
+Inserito a mano	手動輸入
+Nuovo sked	新增約定
+Modifica sked	修改約定
+es. 144.360 oppure 144360	例如 144.360 或 144360
+Scrivi il nominativo.	請輸入呼號。
+Locatore non valido.	網格座標無效。
+Ora UTC non valida (hh:mm).	UTC 時間無效 (hh:mm)。
+Frequenza non valida (MHz, es. 144.360).	頻率無效（MHz，例如 144.360）。
+Ora UTC (hh:mm)	UTC 時間 (hh:mm)
+Frequenza (MHz)	頻率 (MHz)
+Quadrantidi	象限儀座流星雨
+Liridi	天琴座流星雨
+Eta Aquaridi	寶瓶座 η 流星雨
+Arietidi (diurne)	白羊座流星雨（白天）
+Zeta Perseidi (diurne)	英仙座 ζ 流星雨（白天）
+Delta Aquaridi Sud	南寶瓶座 δ 流星雨
+Perseidi	英仙座流星雨
+Draconidi	天龍座流星雨
+Orionidi	獵戶座流星雨
+Leonidi	獅子座流星雨
+Geminidi	雙子座流星雨
+Ursidi	小熊座流星雨
+destra	右
+sinistra	左
+Banche dati dei locatori: non lette	網格座標資料庫：未讀取
+{0} (non leggibile)	{0}（無法讀取）
+Nessuna banca dati dei locatori in {0}	{0} 中沒有網格座標資料庫
+Banche dati: {0} nominativi ({1})	資料庫：{0} 個呼號（{1}）
+Segui il rotore	跟隨旋轉器
+Azimut dal rotore di YA-CONTEST; togli la spunta per scegliere a mano la direzione	方位角取自 YA-CONTEST 的旋轉器；取消勾選即可手動選擇方向
+Solo da collegare	僅待通聯
+per distanza	依距離
+per punti	依分數
+Azimut	方位角
+fonte	來源
+bande	波段
+banca	資料庫
+Manca il locatore della stazione in YA-CONTEST.	YA-CONTEST 中缺少電台的網格座標。
+Antenna a {0}°{1} · fascio {2}° su {3} MHz · {4} stazioni, {5} da collegare	天線位於 {0}°{1} · 波束 {2}°，{3} MHz · {4} 個電台，{5} 個待通聯
+ (rotore)	 （旋轉器）
+ (a mano)	 （手動）
+ (a mano: nessun rotore da YA-CONTEST)	 （手動：YA-CONTEST 沒有旋轉器）
+{0} · clic = nel campo di YA-CONTEST	{0} · 按一下 = 放入 YA-CONTEST 的輸入欄
+già collegata su questa banda	本波段已通聯
+da collegare	待通聯
+ · quadrato nuovo	 · 新網格
+Quadrati nuovi in questa direzione ({0}): {1}	此方向的新網格（{0}）：{1}
+locatore	網格座標
+Calcola	計算
+Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	流星雨：{0}。極大時刻由太陽黃經計算；時段和輻射點方位採用簡化模型（輻射點位於地平線以上，最好處於中等高度並在路徑側面）。
+Corrispondente:	對方電台：
+Sciami (prossimi massimi)	流星雨（下次極大）
+Luna ed EME	月球和 EME
+  attivo	  活動中
+Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	輻射點 RA {0}° Dec {1}°，{2} km/s，活動期 {3}/{4}–{5}/{6}
+ · sciame diurno (solo radio)	 · 白天流星雨（僅無線電）
+Scrivi il locatore del corrispondente (o scegli una stazione nella chat).	請輸入對方電台的網格座標（或在聊天中選擇一個電台）。
+{0} verso {1}: {2} km, antenna a {3}°{4}	{0} 到 {1}：{2} km，天線方向 {3}°{4}
+ (oltre ~2300 km il meteor scatter non arriva)	 （超過約 2300 km 流星散射無法到達）
+ (sotto ~400 km meglio puntare un po' in alto)	 （約 400 km 以內最好把天線稍微抬高）
+{0} {1} {2}  lato	{0} {1} {2}  側
+radiante az/el	輻射點 az/el
+resa	效率
+radiante sotto l'orizzonte	輻射點在地平線以下
+antenna a {0}° ({1})	天線方向 {0}°（{1}）
+Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	未來 48 h 的 EME 時段（雙方月球仰角均高於 {0}°）：
+nessuna	無
+{0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  最大 {3}°/{4}°  中點：az {5}° el {6}°
+Luna da {0}: az {1}° el {2}°	從 {0} 看月球：az {1}° el {2}°
+da {0}: az {1}° el {2}°	從 {0}：az {1}° el {2}°
+Mostra	顯示
+ultimi QSO	最近的 QSO
+Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	每個 QSO 之後，此處會顯示競賽中可與該電台通聯的更高波段。
+Invia in chat e crea gli sked	傳送到聊天並建立約定
+Manda il messaggio privato nella chat ON4KST (se collegata) e mette nell'elenco sked una voce per ogni banda ancora da fare	在 ON4KST 聊天中傳送私訊（如已連線），並為每個尚未通聯的波段在約定清單中新增一項
+Solo sked	僅約定
+Messaggio:	訊息：
+stato	狀態
+dove risulta attiva	活躍依據
+in chat ON4KST (assente)	在 ON4KST 聊天中（離開）
+in chat ON4KST adesso	現在正在 ON4KST 聊天中
+nel database EME/GHz	在 EME/GHz 資料庫中
+contest precedenti: {0}	以前的競賽：{0}
+nel nome dice di non essere QRV	名稱中註明不 QRV
+dichiara: {0}	註明：{0}
+{0} {1} · QSO su {2} MHz{3}	{0} {1} · {2} MHz 上的 QSO{3}
+(locatore non noto)	（網格座標未知）
+ · già fatte: {0}	 · 已完成：{0}
+Nessuna banda più alta in questo contest.	本競賽中沒有更高的波段。
+dichiarata in chat	在聊天中註明
+log precedenti	以前的日誌
+fatta	已完成
+da fare	待通聯
+Clic: messaggio di QSY per questa banda	按一下：此波段的 QSY 訊息
+Nessuna banda da fare.	沒有待通聯的波段。
+inviato a {0}: «{1}»	已傳送給 {0}：「{1}」
+chat ON4KST non collegata: messaggio non inviato	ON4KST 聊天未連線：訊息未傳送
+multibanda: {0}	多波段：{0}
+{0} sked aggiunti	已新增 {0} 個約定
+sked già presenti	約定已存在
+Indice tropo: in attesa	對流層指數：等待中
+Apri LIVETROPOVHF	開啟 LIVETROPOVHF
+Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	從設定中指定的資料夾啟動 LIVETROPOVHF（地圖、即時 spot、自有預報）
+  Ora:	  時間：
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	地圖：William Hepburn (dxinfocentre.com) 和 F5LEN (tropo.f5len.org)。讀圖引擎：IC8TEM 的 LIVETROPOVHF (GPL-3.0)。Hepburn 指數：0–1 正常，3 增強，5 強，7 很強，8+ 波導。「可達」= 平均值保持在 3 以上的距離。
+Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	請在 設定 › VHF 工具 中指定 LIVETROPOVHF 資料夾。
+LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	{0} 中找不到 LIVETROPOVHF（可從 github.com/ic8tem/LIVETROPOVHF 下載）。
+Indice tropo: scarico le mappe…	對流層指數：正在下載地圖…
+Indice tropo: scaricamento spento nelle impostazioni{0}	對流層指數：設定中已關閉下載{0}
+ e nessuna mappa recente in LIVETROPOVHF	 且 LIVETROPOVHF 中沒有最近的地圖
+Indice tropo: {0}	對流層指數：{0}
+Indice tropo: manca il locatore della stazione in YA-CONTEST	對流層指數：YA-CONTEST 中缺少電台的網格座標
+adesso ({0}Z)	現在 ({0}Z)
+Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	最佳：朝向 {0}（{1}）{2}°，{3}Z，指數 {4}（{5}）{6}
+ · bande: {0} MHz	 · 波段：{0} MHz
+Nessuna apertura tropo prevista nelle prossime 72 ore verso le direzioni principali (indice sotto 3).	未來 72 小時主要方向上預計沒有對流層開通（指數低於 3）。
+Verso	朝向
+fino a	可達
+ora	時間
+Nessuna direzione coperta dalle mappe scelte.	所選地圖未涵蓋任何方向。
+Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	沒有地圖：請按「重新整理」（或在設定中指定 LIVETROPOVHF）。
+{0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}：天線方向 {2}°，{3} km，平均指數 {4}（最大 {5}，{6}）{7}
+, aperto fino a {0} km	，開通至 {0} km
+ · prova {0} MHz	 · 可試 {0} MHz
+Nel fascio	波束內
+Multibanda	多波段
+Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	也包括網格座標資料庫中的電台（MasterVHF、CALL3、vhf.csv…）
+Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	下載 Hepburn 和 F5LEN 對流層地圖（每 6 小時，與 LIVETROPOVHF 相同）
+Hepburn Europa	Hepburn 歐洲
+Hepburn Europa NO	Hepburn 歐洲西北
+Hepburn Europa E	Hepburn 歐洲東部
+F5LEN Europa	F5LEN 歐洲
+media delle due	兩者平均
+cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF 資料夾（選用）
+Cartella di LIVETROPOVHF	LIVETROPOVHF 資料夾
+70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200（留空 = 典型值）
+Strumenti VHF: nel fascio	VHF 工具：波束內
+Larghezza del fascio a −3 dB (gradi)	−3 dB 波束寬度（度）
+Distanza massima (km)	最大距離 (km)
+Strumenti VHF: previsione tropo	VHF 工具：對流層預報
+Indice	指數
+Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	地圖來自 William Hepburn (dxinfocentre.com) 和 F5LEN (tropo.f5len.org)；讀圖引擎來自 IC8TEM 的 LIVETROPOVHF。如果指定已安裝的 LIVETROPOVHF 資料夾且其中有最近的地圖，模組會直接使用它們，不再下載。
+Strumenti VHF: multibanda	VHF 工具：多波段
+Messaggio di QSY	QSY 訊息
+Frequenze di QSY	QSY 頻率
+Sked fra (minuti)	約定間隔（分鐘）
+Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	訊息中：{freq} = 頻率 (MHz)，{call} = 呼號，{band} = 波段。
+Strumenti VHF: EME	VHF 工具：EME
+Elevazione minima Luna (°)	月球最小仰角 (°)
+Indice tropo: nessun dato	對流層指數：無資料
+taratura assente	缺少校準
+{0}  {1} {2}: {3} mappe lette	{0}  {1} {2}：已讀取 {3} 張地圖
+Indice tropo: {0} mappe scaricate alle {1} UTC	對流層指數：{1} UTC 已下載 {0} 張地圖
+Indice tropo: nessuna mappa letta{0}	對流層指數：未讀取任何地圖{0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	對流層指數：{0} 張地圖（{1} UTC 下載）
+Indice tropo salvato non leggibile: {0}	無法讀取已儲存的對流層指數：{0}
+Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	對流層指數：來自 LIVETROPOVHF 的 {0} 張地圖（{1} UTC 下載）
+Italia	義大利
+Sardegna	薩丁尼亞
+Sicilia	西西里
+Croazia	克羅埃西亞
+Slovenia	斯洛維尼亞
+Austria	奧地利
+Ungheria	匈牙利
+Serbia	塞爾維亞
+Rep. Ceca	捷克
+Slovacchia	斯洛伐克
+Polonia	波蘭
+Romania	羅馬尼亞
+Bulgaria	保加利亞
+Grecia	希臘
+Macedonia del N.	北馬其頓
+Bosnia-Erz.	波赫
+Malta	馬爾他
+Svizzera	瑞士
+Francia	法國
+Germania	德國
+Paesi Bassi	荷蘭
+Belgio	比利時
+Inghilterra	英格蘭
+Spagna	西班牙
+Baleari	巴利亞利
+Portogallo	葡萄牙
+Danimarca	丹麥
+Turchia (europea)	土耳其（歐洲部分）
+Marocco	摩洛哥
+Algeria	阿爾及利亞
+Tunisia	突尼西亞
+Libia	利比亞
+nessun dato	無資料
+normale	正常
+miglioramento	增強
+forte	強
+molto forte	很強
+condotto	波導
+cornice non trovata	未找到圖框
+estremi lat/lon della regione da inserire	需填寫該區域的經緯度範圍
+Apri il panadapter	開啟全景顯示
+Stacca in una finestra	分離為視窗
+Apre SDRplay o IC-7610 (la sorgente scelta in YA-CONTEST, Impostazioni › Radio) qui nel modulo VHF: YA-CONTEST chiude il suo panadapter, perché un solo programma alla volta può usare l'SDR	在此 VHF 模組中開啟 SDRplay 或 IC-7610（YA-CONTEST 設定 › 電台 中選擇的訊號源）：YA-CONTEST 會關閉其全景顯示，因為同一時間只有一個程式能使用 SDR
+Porta il panadapter in una finestra a parte (chiudendola torna qui)	將全景顯示移到單獨的視窗（關閉該視窗即回到此處）
+Panadapter chiuso: l'SDR è di nuovo libero per YA-CONTEST	全景顯示已關閉：SDR 可供 YA-CONTEST 重新使用
+Il panadapter usa l'SDR di YA-CONTEST (SDRplay o IC-7610): aprendolo qui, nel principale si chiude.	全景顯示使用 YA-CONTEST 的 SDR（SDRplay 或 IC-7610）：在此開啟時，主程式中的會關閉。
+YA-CONTEST ha ripreso l'SDR	YA-CONTEST 已收回 SDR
+YA-CONTEST non è collegato: il panadapter non si può aprire.	YA-CONTEST 未連線：無法開啟全景顯示。
+YA-CONTEST non manda lo stato della radio: aggiorna il programma principale per usare il panadapter qui.	YA-CONTEST 沒有傳送電台狀態：要在此使用全景顯示，請更新主程式。
+Chiedo l'SDR ({0}) a YA-CONTEST…	正在向 YA-CONTEST 要求 SDR（{0}）…
+YA-CONTEST non cede l'SDR.	YA-CONTEST 不讓出 SDR。
+Panadapter: la sorgente non parte.	全景顯示：訊號源無法啟動。
+Chiudi il panadapter	關閉全景顯示
+{0} aperto qui (YA-CONTEST ha chiuso il suo panadapter) · clic = QSY · destro = split TX	{0} 已在此開啟（YA-CONTEST 已關閉其全景顯示）· 按一下 = QSY · 右鍵 = split TX
+Sorgente cambiata in YA-CONTEST: riapro il panadapter…	YA-CONTEST 中的訊號源已變更：正在重新開啟全景顯示…
+YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST 沒有回應 SDR 要求（主程式版本太舊？）。
+Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	全景顯示位於單獨的視窗中（關閉該視窗即可回到此處）。
+Impostazioni del modulo VHF	VHF 模組設定
+automatica (dalla banda)	自動（依波段）
+Collega all'avvio	啟動時連線
+telnet, porta 23000 (come NBMODES-IC8TEM)	telnet，連線埠 23000（與 NBMODES-IC8TEM 相同）
+porta 23001 (protocollo a campi, come KST4Contest)	連線埠 23001（欄位協定，與 KST4Contest 相同）
+Quota geometrica (GAlt) se c'è	如有則使用幾何高度 (GAlt)
+Importa il file .feed di AirScout…	匯入 AirScout 的 .feed 檔案…
+adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi（無需金鑰，僅限個人非商業使用）
+Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	向 AirScout 查詢（UDP；請在 AirScout 選項中啟用伺服器）
+Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	下載沿路徑的 Copernicus 地形（每平方度約 3–6 MB）
+Alta risoluzione GLO-30 (circa 10 volte più grande)	高解析度 GLO-30（約大 10 倍）
+File .feed di AirScout	AirScout 的 .feed 檔案
+Il file non contiene le impostazioni di un server VRS.	該檔案不包含 VRS 伺服器的設定。
+Importato il server {0} (utente e password restano solo in questo computer).	已匯入伺服器 {0}（使用者和密碼只儲存在本機）。
+Chat ON4KST	ON4KST 聊天
+Stanza	房間
+Serve un account su on4kst.org; la password viaggia in chiaro: usane una solo per la chat.	需要 on4kst.org 的帳號；密碼以明文傳輸：請使用僅用於該聊天的密碼。
+Aerei: server VRS (es. il tuo feed di AirScout)	飛機：VRS 伺服器（例如你的 AirScout 資料來源）
+Utente	使用者
+Aerei: altre fonti	飛機：其他來源
+Chiave airplanes.live	airplanes.live 金鑰
+Richiesta ogni (s)	要求間隔 (s)
+Calcolo interno	內部計算
+Altezza antenna (m)	天線高度 (m)
+Fattore k	k 係數
+Corridoio (km)	走廊寬度 (km)
+Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	地形：Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
+Messaggio (Invio = invia; con una stazione scelta: /cq diretto)	訊息（Enter = 傳送；已選擇電台時：直接 /cq）
+Nascondi già collegati	隱藏已通聯
+Diretto alla stazione scelta	直接傳給所選電台
+ON4KST: non collegato	ON4KST：未連線
+YA-CONTEST VHF — chat ON4KST e aircraft scatter	YA-CONTEST VHF — ON4KST 聊天和飛機散射
+Collega ON4KST	連線 ON4KST
+Impostazioni…	設定…
+Chat	聊天
+Utenti: verde = da collegare, azzurro = altre bande, grigio = già collegato	使用者：綠色 = 待通聯，淺藍色 = 其他波段，灰色 = 已通聯
+Metti nel campo (YA-CONTEST)	放入呼號欄 (YA-CONTEST)
+Testo AS in chat	AS 文字到聊天
+Mostra in AirScout	在 AirScout 中顯示
+Scollega ON4KST	中斷 ON4KST 連線
+YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST 已關閉（或沒有回應）：VHF 模組將關閉。
+ON4KST: scollegato	ON4KST：已中斷連線
+ON4KST: inserisci nominativo e password in Impostazioni	ON4KST：請在 設定 中填寫呼號和密碼
+azimut	方位角
+distanza	距離
+Ordine dell'elenco; chi è già collegato va sempre in fondo	清單排序；已通聯的始終排在最後
+Nasconde chi è più lontano (vuoto = nessun limite)	隱藏更遠的電台（留空 = 無限制）
+Nascondi assenti	隱藏離開者
+Solo questa banda	僅此波段
+Nasconde chi nel nome dichiara solo altre bande, o di non essere QRV; chi non dichiara niente resta	隱藏名稱中只註明其他波段或註明不 QRV 的電台；未註明的保留
+Ordina per	排序方式
+ non QRV	 不 QRV
+già collegato su {0}	已在 {0} 通聯
+da collegare su {0}	待在 {0} 通聯
+ · nel nome dice di non essere QRV	 · 名稱中註明不 QRV
+ · bande dichiarate nel nome: {0}	 · 名稱中註明的波段：{0}
+ · assente	 · 離開
+aerei: {0} da {1}	飛機：{0}，來自 {1}
+aerei: nessuna fonte disponibile{0}	飛機：沒有可用來源{0}
+aerei: {0}	飛機：{0}
+Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	請在使用者清單中選擇一個電台（或在 YA-CONTEST 中輸入呼號）。
+AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — 離路徑最近的飛機（潛勢 100 = 現在，50 = 可能到達）
+{0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  潛勢 {3}  {4} 分鐘後
+durata	時長
+volo	航班
+dal percorso	距路徑
+elev. mia/DX	仰角 我方/DX
+Nessun dato sugli aerei (vedi la barra in alto).	沒有飛機資料（見頂端列）。
+Nessuna finestra nei prossimi 15 minuti.	未來 15 分鐘內沒有可用時段。
+YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST：{0} {1} · {2} · 波段 {3}
+YA-CONTEST: in collegamento…	YA-CONTEST：正在連線…
+AirScout spento	AirScout 已關閉
+AirScout attivo	AirScout 已啟用
+AirScout non risponde (calcolo interno)	AirScout 沒有回應（內部計算）
+{0}   ·   {1} ({2} utenti)   ·   {3}	{0}   ·   {1}（{2} 個使用者）   ·   {3}
+Master.dta troppo corto	Master.dta 太短
+Master.dta: offset non valido nel bucket {0}	Master.dta：bucket {0} 中的位移無效
+simulatore IC-7610	IC-7610 模擬器
+ ({0} utenti)	 （{0} 個使用者）
+Paese	國家
+Zona	分區
+Contea	郡
+Contea/Stato/DX	郡/州/DX
+Stato/Prov.	州/省
+Stato/Prov./Paese	州/省/國家
+Stato/Prov./DX	州/省/DX
+Prov.	省
+Età	年齡
+Rapporto	訊號報告
+Prefisso	字首
+Regione	地區
+Distretto	區
+Quadrati	網格
+Paese DXCC	DXCC 國家
+Anno	年份
+Classe	等級
+Stazione bonus	獎勵電台
+Ctrl+{0}	Ctrl+{0}

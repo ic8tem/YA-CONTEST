@@ -2644,7 +2644,7 @@ public sealed partial class AppServices : IDisposable
                 {
                     var files = EdiWriter.WriteAll(_s.Station, EdiOptionsFor(s, log), log);
                     if (files.Count == 0) { _w.Toast("Nessun QSO da esportare"); return; }
-                    var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Cartella per i file EDI (uno per banda)" });
+                    var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i file EDI (uno per banda)") });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
                     foreach (var (band, text) in files)
@@ -2701,7 +2701,7 @@ public sealed partial class AppServices : IDisposable
     {
         var f = await _w.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Salva il file di diagnosi", SuggestedFileName = $"YA-CONTEST-diagnosi-{DateTime.UtcNow:yyyyMMdd-HHmm}.zip", ShowOverwritePrompt = true,
+            Title = Lang.T("Salva il file di diagnosi"), SuggestedFileName = $"YA-CONTEST-diagnosi-{DateTime.UtcNow:yyyyMMdd-HHmm}.zip", ShowOverwritePrompt = true,
             FileTypeChoices = new[] { new FilePickerFileType("Zip") { Patterns = new[] { "*.zip" } } },
         });
         var path = f?.TryGetLocalPath();
@@ -2770,8 +2770,8 @@ public sealed partial class AppServices : IDisposable
     {
         var f = await _w.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Salva " + typeName, SuggestedFileName = suggested, ShowOverwritePrompt = true,
-            FileTypeChoices = new[] { new FilePickerFileType(typeName) { Patterns = patterns.Split(';') } },
+            Title = Lang.T("Salva " + typeName), SuggestedFileName = suggested, ShowOverwritePrompt = true,
+            FileTypeChoices = new[] { new FilePickerFileType(Lang.T(typeName)) { Patterns = patterns.Split(';') } },
         });
         var path = f?.TryGetLocalPath();
         if (path == null) return false;
@@ -2787,7 +2787,7 @@ public sealed partial class AppServices : IDisposable
         if (s == null) return;
         var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Importa log Cabrillo o ADIF nel contest aperto",
+            Title = Lang.T("Importa log Cabrillo o ADIF nel contest aperto"),
             FileTypeFilter = new[] { new FilePickerFileType("Cabrillo / ADIF") { Patterns = new[] { "*.log", "*.cbr", "*.txt", "*.adi", "*.adif" } } },
         });
         var path = files.FirstOrDefault()?.TryGetLocalPath();
@@ -2832,7 +2832,7 @@ public sealed partial class AppServices : IDisposable
     {
         var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Importa macro N1MM (.mc)", AllowMultiple = true,
+            Title = Lang.T("Importa macro N1MM (.mc)"), AllowMultiple = true,
             FileTypeFilter = new[] { new FilePickerFileType("Macro N1MM") { Patterns = new[] { "*.mc" } } },
         });
         var done = new List<string>();
@@ -2853,7 +2853,7 @@ public sealed partial class AppServices : IDisposable
     {
         var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Importa definizione contest N1MM (.udc)",
+            Title = Lang.T("Importa definizione contest N1MM (.udc)"),
             FileTypeFilter = new[] { new FilePickerFileType("N1MM UDC") { Patterns = new[] { "*.udc" } } },
         });
         var path = files.FirstOrDefault()?.TryGetLocalPath();

@@ -1,0 +1,1011 @@
+# Testi che NON si traducono: file interi (protocolli, formati di file, dati, registri) e singole chiavi.
+file:YaContest.Core/Net/N1mmBroadcaster.cs
+file:YaContest.Core/Export/EdiWriter.cs
+file:YaContest.Core/Export/ScoreXml.cs
+file:YaContest.Core/Export/Adif.cs
+file:YaContest.Core/Export/QslLabel.cs
+file:YaContest.Core/Export/CsvWriter.cs
+file:YaContest.Core/Contest/ArrlSectionArea.cs
+file:YaContest.Core/Data/ManualSearch.cs
+file:YaContest.Core/Data/N1mmDatabaseImport.cs
+file:YaContest.Core/Data/MasterDta.cs
+file:YaContest.Radio/Amplifier/ItalabUsageLog.cs
+file:YaContest.Sdr/Ic7610Simulator.cs
+file:YaContest.Panadapter/FakeIqSource.cs
+file:YaContest.Rtty/Cw/MorseCode.cs
+none
+stby
+OPER
+STBY
+Italab (Silent Remote Control ITB)
+ACOM 2000A
+SPE Expert 1.3K / 1.5K / 2K-FA
+Elecraft KPA500
+Elecraft KPA1500
+reset
+SKM
+{0} WPM {1} dB{2}
+contest
+MULTI
+{0}_{1}_controllo.txt
+{0}\nCreato con YA-CONTEST {1}\n
+{0}   sezione EDI (PSect): {1}
+RTTY: {0}
+Panadapter IC-7610: {0}
+Panadapter: {0}
+groups.json
+dxcc_matches_one_iota.json
+dxcc_adif
+iota
+IOTA
+Exch1
+Spot {0} {1}: {2}
+call
+text
+ON4KST{0}
+Split: TX {0} kHz, RX {1} kHz
+QLog: {0}
+IP-TRX-CTRL {0}: {1}
+IP-TRX-CTRL: {0}
+tci|{0}|{1}|{2}
+extio|{0}
+sdrplay
+SDR
+radio
+{0} kHz
+mode
+RTTY
+SKM{0}
+{0} WPM
+ beacon
+RBN {0} dB {1} wpm
+PSK
+SSB
+USB
+LSB
+DIGI
+vhf
+ON4KST
+Transverter
+VHF
+EME
+Hamlib {0}
+YA-CONTEST/{0}
+mult2
+mult1
+new
+Kenwood LAN: {0}
+Icom LAN: {0}
+Radio: {0}
+PTT: {0}
+WinKeyer: {0}
+FSK: {0}
+split TX {0}
+RIT {0} Hz
+{0} {1} wpm
+CW {0} WPM
+TUNE: {0}
+CW{0} · pitch {1} Hz · {2}
+ · DeepCW
+~{0} WPM
+CW {0} · {1} Hz (pitch {2}) · SNR {3} dB{4}
+RTTY {0}/{1} Hz · {2}
+Cluster: {0}
+YA-CONTEST {0}
+{0}.multiop.json
+Multi-op: {0}
+CQWW
+CQWPX
+CQ-WPX
+ARRL-DX
+IARU-HF
+WAE
+DARC-WAEDC
+AADX
+WW-DIGI
+qrz
+QSL via {0}
+LoTW
+QRZ: {0}
+SINGLE
+ (AFC {0} Hz)
+ALL
+VHF-3-BAND
+VHF-FM-ONLY
+MULTI-TWO
+rst
+CATEGORY-DXPEDITION
+NON-DXPEDITION
+DXPEDITION
+{0}.log
+Cabrillo
+lotw
+ADIF
+{0}.csv
+CSV
+{0}_QSL.csv
+{0}_riepilogo.txt
+Banda      QSO   Punti   Molt.
+QSO validi {0}  doppi {1}  QTC {2}
+Punti {0}  Moltiplicatori {1}
+ODX {0} {1} km
+Punteggio dichiarato: {0}   ({1})
+Creato con YA-CONTEST {0} — {1} UTC
+YA-CONTEST-diagnosi-{0}.zip
+Zip
+YA-CONTEST
+Data (UTC)
+Sistema
+Architettura
+{0} / processo {1}
+Memoria del processo (MB)
+Disegno
+DeepRTTY
+DeepCW
+(nessuno)
+QSO nel log
+{0} {1} (modello Hamlib {2}) {3} {4} baud, PTT {5}, CW {6}
+sistema.txt
+errori.log
+errori.log.1
+impostazioni-senza-password.json
+Secret
+Token
+(tolto)
+Cabrillo / ADIF
+N1MM UDC
+CW audio
+application/vnd.github+json
+YA-CONTEST.exe
+tar.gz
+{0}SKM {1} wpm
+SINGLE-OP ALL HIGH
+LOG
+serial
+head
+add
+del
+qtc
+pause
+start
+QSO
+asc
+SINGLE-OP
+MULTI-OP
+NON-ASSISTED
+ASSISTED
+HIGH
+LOW
+QRP
+ONE
+TWO
+UNLIMITED
+ROVER-UNLIMITED
+SDRplay
+IC-7610 (USB 3 I/Q)
+PTT
+cat
+dtr
+rts
+winkeyer
+audio
+afsk
+fsk-dtr
+fsk-rts
+fsk-uart
+Shift (Hz)
+FT8, FT4, PSK (Hz)
+DeepCW {0}
+Diversity
+LO lock
+ya-rot
+hamlib
+spid
+easycomm
+prosistel
+dcu1
+pstrotator
+ · radio {0}
+48 kHz
+96 kHz
+192 kHz
+384 kHz
+esm
+auto
+software
+sqlite
+udp
+UDP (WSJT-X Logged ADIF)
+N1MM (XML)
+WSJT-X ADIF
+adif
+Cluster / RBN / skimmer
+Cluster
+Band map
+WSJT-X / JTDX / MSHV / NBMODES
+contestonlinescore.com
+Contest Online ScoreBoard (COSB)
+contestscope.com
+contest.run
+Club Log
+QRZ.com
+QLog
+qlog.db
+1 (run)
+2 (mult / TX2)
+WAV
+SSB F{0}
+EDI: {0}
+VHF / UHF / SHF
+Alt+W
+Alt+U
+Run / S&P
+Alt+N
+Esc
+Ctrl+T
+Alt+F9 / Alt+F10
+Ctrl+Z
+Alt+Q
+Alt+F1 / Alt+F2
+RIT
+Ctrl+B
+Ctrl+A
+Alt+F3
+Ctrl+Alt+F3
+Alt+T
+Alt+R / S / Z / M
+Ctrl+O
+Ctrl+R
+Ctrl+M
+Alt+H
+Alt+E
+CW SSB RTTY FT8 FT4 PSK
+RPT / RPTn / NORPT
+RUN / MULT
+Hamlib
+Icom
+Kenwood
+Yaesu
+Elecraft
+FlexRadio
+  [skimmer {0}]
+RBN CW/RTTY
+telnet.reversebeacon.net:7000
+RBN
+cw+rtty
+telnet.reversebeacon.net:7001
+dxc.ve7cc.net:23
+CC Cluster
+IC8TEM 599 0015 DL1ABC — 0123456789
+190,220,150,*,Auto
+auto ({0})
+IC8TEM 599 0015
+(incluso
+ODX
+Consolas, Menlo, DejaVu Sans Mono, monospace
+Digi
+QTC?
+ QTC? QTC? 
+IOTA: {0}
+ITU
+itu
+TUNE
+{0} UTC
+Cabrillo…
+cabrillo
+ADIF…
+EDI (VHF)…
+edi
+CSV (Excel)…
+csv
+qsl
+Panadapter (SDRplay / IC-7610)…
+GitHub
+bar
+QTC
+log
+score
+map
+YA-CONTEST — {0} — {1}
+  QTC {0}
+UTC
+Time
+Band
+Mode
+Call
+RST tx
+ITU tx
+ASC tx
+IOTA tx
+RST
+RST rx
+Bonus
+RUN
+TUNE {0}s
+{0} {1} QTC {2} {3} {4} {5}
+{CALL}
+! {EXCH}
+SAVELOG: {0}
+{WIPE}
+{SPOT}
+{EXCH}
+bonus {0}
+Manuale.pdf
+Manuale.{0}.pdf
+Auto
+{0}–{1} UTC ({2} QSO/h)
+150,150,70,*,Auto
+dd/MM/yyyy HH:mm
+d/M/yyyy H:mm
+dd/MM/yyyy HHmm
+yyyy-MM-dd HH:mm
+YA-CONTEST — panadapter {0}
+  KST
+  SKM
+Key
+MASTER.SCP / Master.dta
+Auto,{0}
+ya-bm-pts
+C (DeepRTTY)
+Auto,*,Auto,Auto
+Auto,Auto,*
+Auto,*
+Auto,Auto,Auto,Auto
+Mark / shift
+AFC
+ATC
+Roger
+hhmm
+QTC (WAE)
+AGN {0}
+QTC {0}
+Roger QTC
+{0} UTC · {1} · {2}
+ · bonus {0}
+--software
+QTC {0} {1} {2}
+OTRSP (YCCC SO2R Box, SO2RDuino, SO2R MINI…)
+mono
+AUX1
+?NAME
+NAME
+run / S&P
+Auto,*,*,*,*,*
+{0} QSO
+Run
+Run {0} · S&P {1}
+LoTW: {0}
+QRZ.com: {0}
+⚠ LoTW: 
+⚠ LoTW: {0}
+⚠ QRZ: 
+✓ QRZ: 
+⚠ QRZ: {0}
+Inter
+Roboto Mono
+rig
+tci
+extio
+CQ TEST * * TEST
+QSO B4
+AGN
+QRZ? *
+AGN {N}
+QTC NR AGN
+ALL AGN
+QRV
+QRV QTC?
+RTTY.F14
+AGN {N} AGN {N}
+RTTY.F15
+HEADER AGN HEADER AGN
+RTTY.F16
+ALL AGN ALL AGN
+RTTY.F17
+QRV QRV
+RTTY.F18
+R U QRV BK
+RTTY.F19
+QSL?? BK DE * K
+RTTY.F1
+RTTY.F2
+! {EXCH} {EXCH} !
+RTTY.F3
+TU * TEST
+RTTY.F4
+RTTY.F5
+RTTY.F6
+QSO B4 TU
+RTTY.F7
+AGN?
+RTTY.F8
+AGN AGN
+RTTY.F9
+RTTY.F10
+RTTY.F11
+RTTY.F12
+Spot
+Wipe
+QRZ
+back:#F0F0F0;panel:#FFFFFF;card:#FFFFFF;head:#E6E8F0;border:#D5DCEA;fore:#000000;fore2:#1B2430;muted:#6D6D6D;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#EBF5FF;pill:#FFFFFF;pillfore:#2554A0;pillborder:#D5DCEA;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000
+back:#0B1220;panel:#121B2E;card:#121B2E;head:#1A2640;border:#24314F;fore:#DBE4F5;fore2:#C3CEE3;muted:#7F8DB0;bar:#060B16;barborder:#24314F;barfore:#DBE4F5;barmuted:#7F8DB0;barbtn:#2E4870;accent:#5FA8FF;accentfore:#0B1220;accentsoft:#162846;pill:#1C2842;pillfore:#DBE4F5;pillborder:#24314F;green:#3DDC84;orange:#FFB340;warnbg:#4A3A1A;dcstd:#DBE4F5
+back:#000000;panel:#121212;card:#121212;head:#222222;border:#343434;fore:#EBEBEB;fore2:#D0D0D0;muted:#8C8C8C;bar:#0C0C0C;barborder:#343434;barfore:#EBEBEB;barmuted:#8C8C8C;barbtn:#444444;accent:#50B4FF;accentfore:#000000;accentsoft:#0E1E38;pill:#202020;pillfore:#EBEBEB;pillborder:#343434;green:#3CEB82;orange:#FFAA28;warnbg:#46340E;dcstd:#EBEBEB
+back:#D3E6F9;panel:#F6FAFE;card:#F0F7FD;head:#C0DBF6;border:#C7E0F8;fore:#000000;fore2:#1B2430;muted:#5E6670;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#E9F2FC;pill:#F0F7FD;pillfore:#2554A0;pillborder:#C7E0F8;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000
+back:#D8BAD2;panel:#FBF7FA;card:#F6EEF4;head:#CBA6C4;border:#DCC5D7;fore:#000000;fore2:#2A1F28;muted:#66575F;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#8A3F86;accentfore:#FFFFFF;accentsoft:#F3E6F1;pill:#F6EEF4;pillfore:#6E2F6B;pillborder:#DCC5D7;green:#139650;orange:#D97B00;warnbg:#FFF5DC;new:#1F6FD1;newbg:#E9F2FC;dcstd:#000000
+back:#161230;panel:#1C1740;card:#1C1740;head:#221C47;border:#3A3270;fore:#EEEBFA;fore2:#D9D4F0;muted:#B3ADD6;bar:#0E0B22;barborder:#3A3270;barfore:#EEEBFA;barmuted:#B3ADD6;barbtn:#3A3270;accent:#38BDF8;accentfore:#0E0B22;accentsoft:#0B2233;pill:#2B2160;pillfore:#EEEBFA;pillborder:#3A3270;green:#86EFAC;orange:#FB923C;warnbg:#3A2312;dcstd:#EEEBFA
+back:#16100B;panel:#20170F;card:#20170F;head:#2C2015;border:#4A3524;fore:#F5E8DA;fore2:#E3D0BC;muted:#B39B86;bar:#0E0905;barborder:#4A3524;barfore:#F5E8DA;barmuted:#B39B86;barbtn:#5C3F25;accent:#FF8C3A;accentfore:#16100B;accentsoft:#3B2413;pill:#2C2015;pillfore:#F5E8DA;pillborder:#4A3524;green:#86E09A;orange:#FFD15C;warnbg:#3F3110;new:#7DD3FC;newbg:#0F2A36;mult1:#FF6B6B;dcstd:#F5E8DA
+back:#06110B;panel:#0B1A11;card:#0B1A11;head:#112618;border:#1E3F29;fore:#DCEBE0;fore2:#BFD8C6;muted:#86A891;bar:#030A06;barborder:#1E3F29;barfore:#DCEBE0;barmuted:#86A891;barbtn:#225238;accent:#3DDC84;accentfore:#06110B;accentsoft:#123222;pill:#112618;pillfore:#DCEBE0;pillborder:#1E3F29;green:#74F25C;orange:#FFB547;warnbg:#3E2E10;new:#7FD8FF;newbg:#0E2A38;mult1:#FF6B6B;dcstd:#DCEBE0
+back:#110606;panel:#1A0A0A;card:#1A0A0A;head:#271010;border:#46201C;fore:#F2D6C8;fore2:#E2BCAA;muted:#B48C80;bar:#0A0303;barborder:#46201C;barfore:#F2D6C8;barmuted:#B48C80;barbtn:#5E2622;accent:#EC5446;accentfore:#160606;accentsoft:#3A1310;pill:#271010;pillfore:#F2D6C8;pillborder:#46201C;green:#6FDC6A;orange:#FF9A3C;warnbg:#3E230C;new:#6FB4FF;newbg:#10243A;mult1:#FF4D4D;dcstd:#F2D6C8
+newbg
+RIT 0
+Auto,Auto,Auto,Auto,Auto,Auto
+1 kHz
+RIT {0}
+zero
+-win7-x86-setup.exe
+-win-x64-setup.exe
+-win7-x86.zip
+-win-x64.zip
+-osx-arm64.zip
+-osx-x64.zip
+-linux-x64.tar.gz
+@echo off
+:attendi
+tasklist /FI "PID eq {0}" 2>nul | find "{1}" >nul && (timeout /t 1 /nobreak >nul & goto attendi)
+start "" "{0}" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RIAVVIA={1}
+del "%~f0"
+robocopy "{0}" "{1}" /E /R:15 /W:2 /NFL /NDL /NJH /NJS /NP >nul
+start "" "{0}"
+while kill -0 {0} 2>/dev/null; do sleep 1; done\n
+cp -Rf {0}/. {1}/ || exit 1\n
+chmod +x {0} {1} 2>/dev/null\n
+nohup {0} >/dev/null 2>&1 &\n
+AFC {0} Hz
+ · SNR {0} dB
+set
+dom
+sab
+gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre
+domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|dom\.|sab\.
+prim[oa]|second[oa]|terz[oa]|quart[oa]|quint[oa]|ultim[oa]|penultim[oa]|[1-5][°ª]
+STATION
+band
+iaru
+dxcc
+web
+QSL
+TEST
+CONTEST
+WPX
+QTC: {0}
+QTC {0} QTC {1}
+QTC {0} {1}
+Zone
+call history
+cty.dat
+mult
+cluster
+rbn
+skimmer
+kst
+QSY
+WPM
+CALL
+BEACON
+NEW
+AND
+THE
+ZONE
+ASC
+Name
+spot
+history
+scp
+dxcc_num
+name
+latitude_min
+latitude_max
+longitude_min
+longitude_max
+DXCC
+MasterVHF.dta
+CALL3
+vhf.csv
+ERROR
+INSERT INTO meta(key,value) VALUES($k,$v) ON CONFLICT(key) DO UPDATE SET value=$v
+qso
+INSERT INTO qso(id,ts,call,band,mode,json) VALUES($id,$ts,$c,$b,$m,$j) ON CONFLICT(id) DO UPDATE SET ts=$ts,call=$c,band=$b,mode=$m,json=$j
+INSERT INTO qtc(id,ts,json) VALUES($id,$ts,$j) ON CONFLICT(id) DO UPDATE SET ts=$ts,json=$j
+DELETE FROM {0} WHERE id=$id
+DupeType
+Multiplier1Name
+Multiplier2Name
+Multiplier3Name
+IsMultPer
+IsMult1Per
+IsMult2Per
+IsMult3Per
+PointsPerContact
+IsWorkable
+UDC {0} {1}
+VHF/UHF
+text:
+Multiplier{0}Name
+IsMult{0}Per
+CabrilloString UDC: {0}
+exch1
+zone
+power
+year
+arrl_sections
+wpx
+Exch
+YA-CONTEST 0.1
+START-OF-LOG: 3.0\n
+LOCATION
+CATEGORY-OPERATOR
+CATEGORY-ASSISTED
+CATEGORY-BAND
+CATEGORY-MODE
+CATEGORY-POWER
+CATEGORY-STATION
+CATEGORY-TIME
+CATEGORY-TRANSMITTER
+CLAIMED-SCORE
+CLUB
+EMAIL
+X-QSO: 
+QSO: 
+QTC: 
+END-OF-LOG:\n
+PWWLo
+PCall
+pcall-bands
+pcall
+pwwlo
+tname
+TDate
+tdate
+PSect
+psect
+PBand
+pband
+rname
+RHBBS
+rhbbs
+MOpe1
+MOpe2
+mope
+time
+error
+freq
+CQSOs
+CQSOP
+CWWLs
+CToSc
+CODXC
+odx
+Controllo del {0} UTC
+Banda        File                      QSO  Doppi      Punti  Punteggio  ODX                          Sezione   Err. Avv.
+== Tutte le bande
+rst_sent
+rst_rcvd
+contest_id
+operator
+station_callsign
+prop_mode
+sat_name
+sat_mode
+arrl_sect
+my_iota
+my_sota_ref
+sota_ref
+pota_ref
+my_pota_ref
+wwff_ref
+my_wwff_ref
+darc_dok
+band_rx
+start_time
+end_time
+country
+schema_versions
+contacts
+PRAGMA table_info(contacts)
+INSERT INTO contacts ({0}) VALUES ({1})
+Multi-one
+CQ WW Multi-Single
+CQ WPX Multi-Single
+ARRL DX Multi-Single
+IARU HF Multi-Single
+WAE Multi-Single
+AADX Multi-Single
+WW Digi MULTI-ONE
+CQ WW Multi-Two
+CQ WPX Multi-Two
+YACONTEST1 
+chat
+status
+{0}/realtime.php
+email
+password
+api
+text/plain
+file
+{0}/putlogs.php
+Updated QSO
+Invalid API
+HTTP 403
+Club Log: HTTP {0} {1}
+{0}/dxcc?call={1}&api={2}&full=1
+&year={0:yyyy}&month={0:MM}&day={0:dd}&hour={0:HH}&minute={0:mm}
+Lat
+Lon
+{0}/json_dxccchart.php?call={1}&api={2}&email={3}&password={4}&mode=0
+MSK144
+sked
+YA-CONTEST LoTW\n<ADIF_VER:5>3.1.4 <PROGRAMID:10>YA-CONTEST <EOH>\n
+QSO_DATE
+TIME_ON
+BAND
+FREQ
+MODE
+STATION_CALLSIGN
+pool.ntp.org
+time.google.com
+non-subscriber
+refused
+Error
+name_fmt
+zip
+lat
+lon
+p_call
+user
+INSERT
+STATUS
+KEY
+HTTP
+NETWORK
+DATA
+invalid api key
+access key
+HamConnect (HamAward) / N1MM
+YA-CONTEST (controllo mensile dei regolamenti)
+pdf
+HTTP {0}
+ARI-SEZIONI
+VHF-REG-1
+REG1-70
+REG1-50
+REG1-145
+REG1-432-UP
+REG1-FD-CW
+REG1-FD-SSB
+xml
+text/xml
+Basic
+qsy
+transverter
+{0} MHz
+×{0} · {1} kHz
+{0} {1} kHz · {2}
+skimmer {0}
+TCI
+ExtIO
+ACOM
+ATU
+ACOM 600S
+ACOM 1200S
+ACOM 700S
+ACOM 2020S
+ACOM 500S
+ACOM 1400S
+debug
+STANDBY
+KPA1500 {0}
+Elecraft KPA1500 ({0})
+KPA500 {0}
+Elecraft KPA500 ({0})
+YaContest Italab RX {0}
+YaContest Italab TX {0}
+OPERATE OFF
+RESET
+YaContest Italab
+AUTO
+OP_OFF
+reset_off
+Power Genius XL
+bandA
+temp
+PGXL {0}
+Power Genius XL ({0})
+Expert 2K-FA
+Expert 1.3K-FA
+Expert 1.5K-FA
+SPE Expert {0}
+SPE Expert ({0})
+Win32
+jssc
+Win32, {0}
+RNNoise: {0}
+yadenoise
+yadenoise.dll
+libyadenoise.dylib
+win
+osx
+linux
+arm64
+arm
+YaContest {0}
+YaContest ponte Hamlib UDP {0}
+YaContest ponte Hamlib {0}
+YaContest ponte Hamlib TX
+YaContest
+libhamlib-5.dll
+libhamlib-4.dll
+libhamlib.5.dylib
+libhamlib.4.dylib
+libhamlib.dylib
+libhamlib.so.5
+libhamlib.so.4
+libhamlib.so
+ (Hamlib 5
+ (Hamlib 4
+, 64 bit)
+, 32 bit)
+rig_set_debug
+rig_init
+rig_token_lookup
+rig_set_conf
+rig_open
+rig_close
+rig_cleanup
+rig_load_all_backends
+rig_list_foreach
+rig_get_caps_cptr
+rig_set_freq
+rig_get_freq
+rig_set_mode
+rig_get_mode
+rig_set_vfo
+rig_get_vfo
+rig_set_ptt
+rig_get_ptt
+rig_set_split_freq
+rig_get_split_freq
+rig_set_split_vfo
+rig_get_split_vfo
+rig_set_rit
+rig_get_rit
+rig_set_func
+rig_get_level
+rig_send_morse
+rig_stop_morse
+rot_init
+rot_token_lookup
+rot_set_conf
+rot_open
+rot_close
+rot_cleanup
+rot_stop
+rot_get_position
+rot_set_position
+rot_load_all_backends
+rot_list_foreach
+split
+CW via CAT
+Hamlib, {0}: {1} ({2})
+YaContest Icom audio TX
+LAN {0}
+Icom LAN {0}: {1}
+144/430/1200 MHz
+HF+50 MHz
+HF+50/70 MHz
+HF/50/144/430 MHz
+144 MHz - 10 GHz
+controllo: conninfo {0} busy={1} computer='{2}' ip={3}
+YaContest Icom LAN {0}
+IP-TRX-CTRL abbinamento v3 | finestra {0}
+IP-TRX-CTRL codice fisso del server v3
+OFF
+S.FAST
+FAST
+USER
+IP-TRX-CTRL {0}
+IP-TRX-CTRL TX
+SESSIONE {0}: il server non conosce le chiavi effimere (versione precedente alla 0.3.8), uso l'handshake di prima
+SESSIONE client->{0} canale={1} chiavi effimere (segretezza futura)
+SESSIONE client->{0} canale={1}
+aal-master
+ABBINAMENTO client con {0} impronta={1}
+ABBINAMENTO server con {0} impronta={1}
+SESSIONE server<-{0} canale={1} chiavi effimere (segretezza futura)
+SESSIONE server<-{0} canale={1}
+SICUREZZA {0}
+YaContest Kenwood VoIP
+YaContest Kenwood VoIP TX
+VoIP: ##VP1; (LPCM 16 bit 16 kHz)
+VoIP TX: {0}
+{0} LAN {1}:{2}
+YaContest Kenwood LAN {0}
+LAN TX {0}
+LAN RX {0}
+YaContest CW {0}
+CW via CAT ({0})
+FSK
+YaContest FSK {0}
+YaContest FSK UART {0}
+PTT {0}
+YaContest WinKeyer
+DTR
+RTS
+cu.usb*
+YaContest porta RX {0}
+YaContest porta TX {0}
+rig_pathname
+serial_speed
+ptt_type
+RIG
+None
+rigctld {0}:{1}
+rigctld TX {0}
+rigctld RX {0}
+rigctld: «{0}» RPRT {1}
+Yaesu GS-232B
+Yaesu GS-232A
+SPID Rot2Prog
+SPID Rot1Prog
+AZ{0} EL{1} UP000 XXX DN000 XXX\n
+EasyComm II
+EasyComm I
+Prosistel
+DCU-1
+rot_pathname
+rotctld {0}:{1}
+rotctld: «{0}» → {1}
+{0} UDP {1}:{2}
+PstRotator/YA-ROT
+N1MM rotor
+YaContest rotore UDP RX
+YaContest rotore UDP poll
+AUX{0}
+BAND{0}
+CW skimmer
+skimmer IQ: usare Push(i, q, n)
+yartty
+yartty.dll
+libyartty.dylib
+yartty_create failed: {0}
+yartty_configure: bad parameters
+yartty_tx_afsk: bad parameters
+RTTY skimmer
+FTD3XX.dll
+FTD3XX
+libftd3xx.dylib
+libftd3xx
+libftd3xx.so
+FT_Create
+FT_Close
+ExtIO I/Q
+IC-7610 SuperSpeed-FIFO Bridge
+NBMODES default
+sdrplay_api
+libsdrplay_api
+libsdrplay_api.so.3
+sdrplay_api_Open
+sdrplay_api_Close
+sdrplay_api_ApiVersion
+sdrplay_api_LockDeviceApi
+sdrplay_api_UnlockDeviceApi
+sdrplay_api_GetDevices
+sdrplay_api_SelectDevice
+sdrplay_api_ReleaseDevice
+sdrplay_api_GetDeviceParams
+sdrplay_api_Init
+sdrplay_api_Uninit
+sdrplay_api_Update
+KST
+alt_geom
+alt_baro
+GAlt
+Alt
+YA-CONTEST-VHF
+VRS
+airplanes.live
+X-API-Key
+adsb.fi
+OpenSky
+client_credentials
+Copernicus_DSM_COG_{0}_{1}_00_{2}_00_DEM
+DEM: {0}
+ghz
+mhz
+ON4KST: {0}
+www.on4kst.org
+50/70 MHz
+144/432 MHz IARU R1
+EME/JT65
+Low Band (160–80 m)
+50 MHz IARU R3
+50 MHz IARU R2
+144/432 MHz IARU R2
+144/432 MHz IARU R3
+kHz (2000–630 m)
+28 MHz
+40 MHz
+login
+user name
+wrong password
+Wrong password
+rotor
+YA-CONTEST VHF
+Cascadia Mono, Consolas, DejaVu Sans Mono, monospace
+MHz
+{0}\n{1} UTC · {2} kHz
+canberra-gtk-play
+FSK441
+IMO — International Meteor Organization, Meteor Shower Calendar e Working List of Visual Meteor Showers (imo.net)
+ARI
+PER
+QSY {freq}?
+HISTORY
+"Op":"del"
+{0} MHz {1}Z
+Auto,*,Auto
+EME/GHz
+YA-CONTEST-VHF/{0}.{1}.{2} (motore LIVETROPOVHF; +https://github.com/ic8tem/YA-CONTEST)
+LIVETROPOVHF.exe
+LIVETROPOVHF
+Tropo
+MS / EME
+hep_eur
+hep_nwe
+hep_eeu
+media
+hepburn
+Hepburn
+f5len
+F5LEN
+{ "nome": "Hepburn", "fonte": "hepburn", "attivo": true, "tolleranza": 24, "scala_a": 1, "scala_b": 0,\n  "legenda": [\n    { "colore": "#8200DC", "valore": 1 }, { "colore": "#3377FF", "valore": 2 }, { "colore": "#02D0A1", "valore": 3 },\n    { "colore": "#A0E632", "valore": 4 }, { "colore": "#E6DC32", "valore": 5 }, { "colore": "#E6AF2D", "valore": 6 },\n    { "colore": "#F08228", "valore": 7 }, { "colore": "#FA3C3C", "valore": 8 }, { "colore": "#FF80C0", "valore": 9 },\n    { "colore": "#FFB4DC", "valore": 10 }, { "colore": "#CC86CC", "valore": 11 } ] }
+{ "nome": "F5LEN", "fonte": "f5len", "attivo": true, "tolleranza": 24, "scala_a": 1, "scala_b": 0,\n  "legenda": [\n    { "colore": "#AAAAAA", "valore": 0 }, { "colore": "#FFFFFF", "valore": 0 }, { "colore": "#A000C8", "valore": 0.5 },\n    { "colore": "#8200DC", "valore": 1 }, { "colore": "#00DC00", "valore": 3.5 }, { "colore": "#E6DC32", "valore": 5 },\n    { "colore": "#F08228", "valore": 7 }, { "colore": "#FA3C3C", "valore": 8 } ] }
+tropo_{0}_{1}.png
+LIVETROPOVHF: {0}
+{0}eur.html
+eur
+hep_ent
+Ern No Atlantic
+hep_nsa
+Nrn So America
+hep_sam
+South America
+hep_nat
+North Atlantic
+hep_eam
+Ern No America
+hep_mid
+hep_nca
+No Cntrl Asia
+hep_sea
+Southeast Asia
+hep_eas
+Atlantic D4–EI
+Atlantic EA–KP4
+Atlantic D4–FY
+North America W
+North America – KH6
+YA-CONTEST VHF — panadapter {0}
+telnet
+hep_eur,f5_eu
+AirScout feed
+OpenSky client_id
+OpenSky client_secret
+AirScout
+1*,Auto,1*
+Aircraft scatter
+Auto,3*,Auto,2*
+3*,Auto,2*
+Panadapter
+YA-CONTEST-VHF {0}.{1}.{2}
+km max
+AirScout: {0}

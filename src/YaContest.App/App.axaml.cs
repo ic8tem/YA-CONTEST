@@ -17,6 +17,9 @@ public partial class App : Application
     {
         var settings = Settings.Load();
         // i sei temi di NBMODES-IC8TEM più Arancione, Verde e Rosso; i vecchi valori «dark»/«light» diventano «Notte»/«Chiaro»
+        // lingua delle finestre: prima di crearle (Impostazioni › Lingua)
+        Lang.UserDir = Path.Combine(Settings.ConfigDir, "lingue");
+        Lang.Init(settings.Language); LangUi.Install();
         settings.Theme = Themes.Normalize(settings.Theme);
         Themes.Apply(settings.Theme);
         // icona in tutte le finestre (su Windows l'eseguibile la ha già; su Linux e macOS serve qui)

@@ -15,11 +15,15 @@ public readonly record struct ContestDate(DateKind Kind, DateOnly Start, DateOnl
     static readonly string[] M = { "gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic" };
     static readonly string[] G = { "dom", "lun", "mar", "mer", "gio", "ven", "sab" };
 
+    // nelle altre lingue i nomi brevi vengono dalla cultura (Lang): il testo serve solo a video
+    static string Mese(int m) => Lang.Active ? Lang.Culture.DateTimeFormat.GetAbbreviatedMonthName(m) : M[m - 1];
+    static string Giorno(DayOfWeek g) => Lang.Active ? Lang.Culture.DateTimeFormat.GetAbbreviatedDayName(g) : G[(int)g];
+
     /// <summary>«sab 13–14 mar 2027»; «≈» davanti se è calcolata dalla regola, solo il mese se il giorno non è fissato.</summary>
     public override string ToString() => Kind switch
     {
         DateKind.None => "—",
-        DateKind.MonthOnly => $"{M[Start.Month - 1]} {Start.Year} (giorno da fissare)",
+        DateKind.MonthOnly => $"{Mese(Start.Month)} {Start.Year} (giorno da fissare)",
         DateKind.Computed => "≈ " + Range(),
         DateKind.Past => Range() + " (passata)",
         _ => Range(),
@@ -27,10 +31,10 @@ public readonly record struct ContestDate(DateKind Kind, DateOnly Start, DateOnl
 
     string Range()
     {
-        var a = $"{G[(int)Start.DayOfWeek]} {Start.Day}";
-        if (End <= Start) return $"{a} {M[Start.Month - 1]} {Start.Year}";
-        if (End.Month == Start.Month && End.Year == Start.Year) return $"{a}–{End.Day} {M[Start.Month - 1]} {Start.Year}";
-        return $"{a} {M[Start.Month - 1]} – {End.Day} {M[End.Month - 1]} {End.Year}";
+        var a = $"{Giorno(Start.DayOfWeek)} {Start.Day}";
+        if (End <= Start) return $"{a} {Mese(Start.Month)} {Start.Year}";
+        if (End.Month == Start.Month && End.Year == Start.Year) return $"{a}–{End.Day} {Mese(Start.Month)} {Start.Year}";
+        return $"{a} {Mese(Start.Month)} – {End.Day} {Mese(End.Month)} {End.Year}";
     }
 }
 

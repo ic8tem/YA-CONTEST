@@ -22,7 +22,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public StationInfo Station { get; set; } = new();
     /// <summary>Tema dell'interfaccia: uno dei temi di Themes.All (sei di NBMODES più Arancione, Verde, Rosso); «dark»/«light» dei file vecchi si convertono all'avvio.</summary>
     public string Theme { get; set; } = Themes.DefaultKey;
-    public string Language { get; set; } = "it";
+    /// <summary>Lingua delle finestre (codice di Lang.Languages); vuota = mai scelta: quella del sistema se è tradotta, altrimenti italiano.</summary>
+    public string Language { get; set; } = "";
     /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>
     public string ManualLanguage { get; set; } = "";
     public string EnterMode { get; set; } = "esm";   // esm | ct

@@ -1,0 +1,4 @@
+{0} ricevut{1}
+{0} inviat{1}
+{0} ancora possibil{1}
+QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»

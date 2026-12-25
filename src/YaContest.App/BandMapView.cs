@@ -168,14 +168,14 @@ public sealed class BandMapView : Control
             if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + (s.HeardInQso ? "in QSO · " : s.Comment.Contains(" dB CQ", StringComparison.Ordinal) ? "CQ · " : "") + "SKM " + (s.Mode == "RTTY" ? "RTTY" : s.Comment.Split(" WPM")[0] + " wpm");
             if (st.Length > 0)
             {
-                var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, mult ? color : muted);
+                var sft = new FormattedText(Lang.T(st), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, mult ? color : muted);
                 ctx.DrawText(sft, new Point(Math.Max(x + call.Width + 8, w - sft.Width - 4), ly + 2));
             }
             _hits.Add((new Rect(RulerW + 2, ly, w - RulerW - 2, LineH), s));
         }
         if (Items.Count == 0 && EmptyMessage.Length > 0)
         {
-            var ft = new FormattedText(EmptyMessage, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanelFontScope.Family(this) ?? Ui.Sans), 12 * k, muted) { MaxTextWidth = Math.Max(40, w - RulerW - 16) };
+            var ft = new FormattedText(Lang.T(EmptyMessage), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanelFontScope.Family(this) ?? Ui.Sans), 12 * k, muted) { MaxTextWidth = Math.Max(40, w - RulerW - 16) };
             ctx.DrawText(ft, new Point(RulerW + 8, 8));
         }
     }

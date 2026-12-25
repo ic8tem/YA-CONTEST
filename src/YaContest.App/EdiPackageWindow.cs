@@ -34,7 +34,7 @@ public sealed class EdiPackageWindow : Window
         var change = new Button { Content = "Cambia cartella…" };
         change.Click += async (_, _) =>
         {
-            var f = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Cartella per i log EDI (uno per banda)" });
+            var f = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i log EDI (uno per banda)") });
             if (f.FirstOrDefault()?.TryGetLocalPath() is { } d) { _dir = d; Rebuild(); }
         };
         var top = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };

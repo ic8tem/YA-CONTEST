@@ -125,7 +125,7 @@ public sealed class RateWindow : Window
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = "Log precedente dello stesso contest",
-            FileTypeFilter = new[] { new FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } },
+            FileTypeFilter = new[] { new FilePickerFileType(Lang.T("Log YA-CONTEST")) { Patterns = new[] { "*.yalog" } } },
             SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(Settings.LogDir),
         });
         if (files.Count > 0 && files[0].TryGetLocalPath() is { } p) SetPrev(p);
@@ -182,8 +182,8 @@ public sealed class RateWindow : Window
         Comment = q.Comment, Station = q.Station,
     };
 
-    static string F(double v) => v.ToString("N0", CultureInfo.GetCultureInfo("it-IT"));
-    static string F(long v) => v.ToString("N0", CultureInfo.GetCultureInfo("it-IT"));
+    static string F(double v) => v.ToString("N0", Lang.Culture);
+    static string F(long v) => v.ToString("N0", Lang.Culture);
 
     Border Tile(string label, string value, string sub)
     {
@@ -354,7 +354,7 @@ public sealed class RateChart : Control
     }
 
     FormattedText T(string s, double size, IBrush b, bool bold = false) =>
-        new(s, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans, FontStyle.Normal, bold ? FontWeight.SemiBold : FontWeight.Normal), size, b);
+        new(Lang.T(s), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans, FontStyle.Normal, bold ? FontWeight.SemiBold : FontWeight.Normal), size, b);
 
     // geometria dell'ultimo disegno, per il mouse
     double _x0, _slot;
@@ -411,7 +411,7 @@ public sealed class RateChart : Control
         {
             double v = yMax * i / 4, y = barsBottom - barsH * i / 4;
             ctx.DrawLine(gridPen, new Point(left, y), new Point(left + plotW, y));
-            var ft = T(v.ToString("#,0.#", CultureInfo.GetCultureInfo("it-IT")), 10, muted);
+            var ft = T(v.ToString("#,0.#", Lang.Culture), 10, muted);
             ctx.DrawText(ft, new Point(left - 6 - ft.Width, y - ft.Height / 2));
         }
         if (_hover >= 0 && _hover < n) ctx.FillRectangle(Themes.Brush("YaAccentSoft"), new Rect(left + _hover * slot, barsTop, slot, cumBottom - barsTop));
@@ -564,9 +564,9 @@ public sealed class RateChart : Control
         }
     }
 
-    static string F(double v) => v.ToString("N0", CultureInfo.GetCultureInfo("it-IT"));
-    static string Short(double v) => v >= 1e6 ? (v / 1e6).ToString("0.##", CultureInfo.GetCultureInfo("it-IT")) + " M"
-        : v >= 1e4 ? (v / 1e3).ToString("0.#", CultureInfo.GetCultureInfo("it-IT")) + " k" : F(v);
+    static string F(double v) => v.ToString("N0", Lang.Culture);
+    static string Short(double v) => v >= 1e6 ? (v / 1e6).ToString("0.##", Lang.Culture) + " M"
+        : v >= 1e4 ? (v / 1e3).ToString("0.#", Lang.Culture) + " k" : F(v);
 
     protected override void OnPointerMoved(PointerEventArgs e)
     {

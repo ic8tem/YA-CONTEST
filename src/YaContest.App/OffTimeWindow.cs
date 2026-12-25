@@ -36,7 +36,7 @@ public sealed class OffTimeWindow : Window
     }
 
     static string Hm(int m) => TimeReport.Hm(m);
-    static string Dt(DateTime t) => t.ToString("ddd dd/MM HH:mm", CultureInfo.GetCultureInfo("it-IT"));
+    static string Dt(DateTime t) => t.ToString("ddd dd/MM HH:mm", Lang.Culture);
 
     static TextBlock Wrap(string s, double size = 12, bool bold = false, string color = "YaText")
     {
@@ -326,7 +326,7 @@ public sealed class OffTimeWindow : Window
                 var x = X(t);
                 ctx.DrawLine(new Pen(Themes.Brush("YaBorder"), 1), new Point(x, top + barH), new Point(x, top + barH + (major ? 6 : 3)));
                 if (!major) continue;
-                var ft = new FormattedText(t.ToString("HH") + (t.Hour == 0 ? " " + t.ToString("ddd", CultureInfo.GetCultureInfo("it-IT")) : ""), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans), 10, text);
+                var ft = new FormattedText(t.ToString("HH") + (t.Hour == 0 ? " " + t.ToString("ddd", Lang.Culture) : ""), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Sans), 10, text);
                 ctx.DrawText(ft, new Point(Math.Min(Math.Max(0, x - ft.Width / 2), w - ft.Width), top + barH + 6));
             }
             if (r.NowUtc > r.StartUtc && r.NowUtc < r.EndUtc)

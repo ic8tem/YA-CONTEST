@@ -168,12 +168,12 @@ public sealed class PanadapterView : Control
         ctx.FillRectangle(Brushes.Black, new Rect(0, 0, w, h));
         if (_svc.ScaleWarning is { } warn)
         {   // scala che sarebbe falsa (IC-7610 sopra i 50 MHz senza transverter): niente spettro, solo l'avviso
-            var wt = new FormattedText("Scala e spettro sospesi: le frequenze mostrate sarebbero false.\n" + warn, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanadapterFonts.Sans()), 13, muted) { MaxTextWidth = Math.Max(100, w - 24) };
+            var wt = new FormattedText(Lang.T("Scala e spettro sospesi: le frequenze mostrate sarebbero false.\n" + warn), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanadapterFonts.Sans()), 13, muted) { MaxTextWidth = Math.Max(100, w - 24) };
             ctx.DrawText(wt, new Point(12, 12)); return;
         }
         if (_rate <= 0)
         {
-            var ft = new FormattedText(_svc.WaitText, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanadapterFonts.Sans()), 13, muted) { MaxTextWidth = Math.Max(100, w - 24) };
+            var ft = new FormattedText(Lang.T(_svc.WaitText), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(PanadapterFonts.Sans()), 13, muted) { MaxTextWidth = Math.Max(100, w - 24) };
             ctx.DrawText(ft, new Point(12, 12)); return;
         }
         double specH = SpecH(h), wfTop = AxisH + specH;

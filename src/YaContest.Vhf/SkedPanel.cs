@@ -99,7 +99,7 @@ public sealed class SkedPanel : DockPanel
     }
 
     static string Row(string utc, string call, string loc, string mhz, string band, string mode, string st, string cd) =>
-        $"{utc,-5} {call,-9} {loc,-6} {mhz,9} {band,-5} {mode,-6} {st,-10} {cd}";
+        $"{utc,-5} {Lang.T(call, 9),-9} {loc,-6} {mhz,9} {Lang.T(band, 5),-5} {Lang.T(mode, 6),-6} {Lang.T(st, 10),-10} {cd}";
 
     /// <summary>Apre l'elenco della sessione (un file per log di YA-CONTEST).</summary>
     public void Load(string path)

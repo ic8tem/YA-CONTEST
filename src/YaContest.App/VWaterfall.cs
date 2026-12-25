@@ -274,7 +274,7 @@ public sealed class VWaterfall : Control
 
     static void Text(DrawingContext ctx, string s, double x, double y, IBrush b, bool right = false, bool centre = false)
     {
-        var ft = new FormattedText(s, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Tf, 10, b);
+        var ft = new FormattedText(Lang.T(s), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Tf, 10, b);
         if (right) x -= ft.Width; else if (centre) x -= ft.Width / 2;
         ctx.DrawText(ft, new Point(x, y));
     }

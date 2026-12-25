@@ -12,7 +12,7 @@ public sealed partial class AppServices
 {
     readonly SkimmerSet _skimmers = new();
     ScopeCwSkimmer? _scopeSkim;
-    bool _skimHooked;
+    bool _skimHooked, _scopeDeep;
     int _skimDecodes, _skimRtty, _skimScope;
 
     /// <summary>Contest VHF (tutte le bande da 50 MHz in su) e radio su una banda VHF.</summary>
@@ -34,7 +34,7 @@ public sealed partial class AppServices
 
     /// <summary>Riga di stato del panadapter: canali aperti e nominativi trovati.</summary>
     public string SkimmerStatus => _scopeSkim is { } sc
-        ? $"beta: {sc.Channels().Count} canali, {_skimScope} spot · {sc.LinesPerSecond:0} righe/s = CW fino a {sc.MaxWpm:0} WPM"
+        ? $"{(sc.Deep ? "DeepCW" : "beta")}: {sc.Channels().Count} canali, {_skimScope} spot · {sc.LinesPerSecond:0} righe/s = CW fino a {sc.MaxWpm:0} WPM"
         : _skimmers.Status(_skimDecodes, _skimRtty);
 
     /// <summary>Accende, spegne o aggiorna gli skimmer secondo la sorgente, il contest e gli interruttori (ogni 2 s e quando la sorgente si apre).</summary>
@@ -51,10 +51,11 @@ public sealed partial class AppServices
         }
         catch (Exception ex) { Diagnostics.Write("Skimmer", ex); }
         bool scope = _s.ScopeSkimmerOn && _pan != null && PanFromRig && ContestHasMode("CW");
-        if (!scope) _scopeSkim = null;
-        else if (_scopeSkim == null)
+        if (!scope || _scopeSkim != null && _scopeDeep != _s.CwDeep) { _scopeSkim?.Dispose(); _scopeSkim = null; }
+        if (!scope) return;
+        if (_scopeSkim == null)
         {
-            var sk = new ScopeCwSkimmer(); _skimScope = 0;
+            _scopeDeep = _s.CwDeep; var sk = ScopeCwSkimmer.Create(_scopeDeep); _skimScope = 0;
             sk.Spot += sp => Ui(() =>
             {
                 if (_scopeSkim != sk) return;
@@ -68,7 +69,29 @@ public sealed partial class AppServices
     /// <summary>Nominativo già nel log, in band map (cluster, chat ON4KST) o nell'archivio dei locatori VHF: lo si riconosce anche senza MASTER.SCP.</summary>
     bool InLogOrSpots(string call) => DatabaseLocator(call) is { Length: > 0 } || KstSpots.Any(x => x.Call == call) || _w.Session?.Log.Any(q => q.Call == call) == true || _w.SpotsPanel.Spots.Any(x => x.Call == call && !x.IsSkimmer);
 
-    void StopSkimmer() { _skimmers.Dispose(); _scopeSkim = null; }
+    readonly CallVerifier _verify = new();
+
+    /// <summary>
+    /// Verifica un nominativo trovato da uno skimmer (<see cref="CallVerifier"/>): false = da scartare; se è da verificare
+    /// la nota prende «?» e la band map lo dice. Le copie sbagliate della stessa stazione già mostrate si tolgono.
+    /// </summary>
+    bool VerifySkimCall(string call, string mode, double rf, bool repeated, bool calling, ref string note)
+    {
+        bool? known = InLogOrSpots(call) || HistoryFor(call) != null ? true : KnowsCall(call);
+        _verify.HitsToVerify = ContestPicker.VhfBands.Contains(Band.FromKHz(rf)?.Name ?? "") ? 2 : 3;   // in VHF i segnali deboli si sentono poche volte
+        var v = _verify.Check(call, mode, rf, known, PrefixExists(call), repeated, calling, DateTime.UtcNow, out var wrong);
+        if (v == CallVerdict.Rejected) return false;
+        if (wrong.Count > 0) _w.SpotsPanel.Remove(x => x.Source == SpotItem.Skimmer && x.Mode == mode && Math.Abs(x.FreqKHz - rf) < 0.35 && wrong.Contains(x.Call));
+        if (v == CallVerdict.Verified) { if (_skimUnsure.TryGetValue(call, out var a) && a.Length == 0) _skimUnsure.Remove(call); }
+        else
+        {
+            _skimUnsure.TryAdd(call, "");   // "" = da verificare, senza un'alternativa migliore
+            if (!note.Contains('?')) note += " ?";
+        }
+        return true;
+    }
+
+    void StopSkimmer() { _skimmers.Dispose(); _scopeSkim?.Dispose(); _scopeSkim = null; }
 
     /// <summary>Un nominativo dallo skimmer (thread dell'interfaccia): spot nella band map alla frequenza vera della portante.</summary>
     void AddSkimmerSpot(SkimmerSpot sp, string mode, double centerHz)
@@ -102,11 +125,8 @@ public sealed partial class AppServices
         }
         if (!beacon)
         {
-            // una sola decodifica di un nominativo che non si conosce: si aspetta la ripetizione. MASTER.SCP è quasi tutto HF:
-            // in VHF contano anche gli archivi dei locatori, il log e la chat
-            if (!repeated && !InLogOrSpots(call) && KnowsCall(call) is var k && (weak ? k != true : k == false)) return;
-            // prefisso inesistente (cty.dat caricato): decodifica sbagliata
-            if (_w.Cty is { } cty) { try { if (cty.Lookup(call) == null) return; } catch { } }
+            // MASTER.SCP è quasi tutto HF: in VHF contano anche gli archivi dei locatori, il log e la chat
+            if (!VerifySkimCall(call, mode, rf, repeated, calling && !weak, ref note)) return;
         }
         var spotter = "SKM" + (locator.Length > 0 ? " " + locator : "");
         var comment = (rtty ? "RTTY" : $"{wpm:0} WPM") + $" {snrDb:0} dB" + (beacon ? " beacon" : calling ? " CQ" : " " + SpotItem.InQso) + note;

@@ -48,7 +48,7 @@ public sealed partial class AppServices
         if (!NoDb)
         {
             var now = DateTime.UtcNow;
-            r.SpotCalls = _w.SpotsPanel.Spots.Where(x => !x.IsBeacon && (now - x.Time).TotalMinutes < 30 && x.Call.Length >= 3)
+            r.SpotCalls = _w.SpotsPanel.Spots.Where(x => !x.IsBeacon && (!x.IsSkimmer || _verify.IsVerified(x.Call)) && (now - x.Time).TotalMinutes < 30 && x.Call.Length >= 3)
                 .Select(x => x.Call.ToUpperInvariant()).ToHashSet(StringComparer.Ordinal);
         }
         else r.SpotCalls = null;
@@ -71,7 +71,7 @@ public sealed partial class AppServices
     /// <summary>Lo spot di uno skimmer è incerto: nella band map il nominativo prende il «?» con l'alternativa più probabile.</summary>
     void NoteSkimUncertain(string call, bool uncertain, CallResolution? r)
     {
-        if (!uncertain) { _skimUnsure.Remove(call); return; }
+        if (!uncertain) { if (_skimUnsure.TryGetValue(call, out var a) && a.Length > 0) _skimUnsure.Remove(call); return; }
         var alt = r?.Alternatives.FirstOrDefault(a => !a.Call.Equals(call, StringComparison.OrdinalIgnoreCase))?.Call;
         if (alt != null) { if (_skimUnsure.Count > 500) _skimUnsure.Clear(); _skimUnsure[call] = alt; }
     }

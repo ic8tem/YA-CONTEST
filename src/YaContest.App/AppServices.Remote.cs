@@ -7,6 +7,7 @@
 // - flusso a banda larga facoltativo (panadapter dal server): Automatico secondo la linea, Sempre, Mai.
 // Anche lo scopio delle Icom collegate direttamente in rete (27 00 sul flusso CI-V, come IP-TRX-CTRL 0.5.x) è qui.
 using YaContest.Core.Model;
+using YaContest.Radio.Ports;
 using YaContest.Radio.Audio;
 using YaContest.Radio.IpTrx;
 using YaContest.Radio.Rig;
@@ -217,7 +218,7 @@ public sealed partial class AppServices
     // ------------------------------------------------------------------ panadapter dalla radio (server remoto o scopio Icom)
 
     /// <summary>Il panadapter prende lo spettro dalla radio (server IP-TRX-CTRL o scopio di un'Icom in rete).</summary>
-    bool PanFromRig => _s.PanSource == Settings.PanSourceRig;
+    bool PanFromRig => PanSrc == Settings.PanSourceRig;
     string _rigPanStatus = "";
 
     bool OpenRigPanadapter()
@@ -239,7 +240,7 @@ public sealed partial class AppServices
         // Icom via USB: le righe dello scopio viaggiano sulla stessa porta del CAT
         if (_s.RigType == "hamlib" && YaContest.Radio.Icom.IcomRadioProfiles.ByHamlib(_s.HamlibModel) is { } prof)
         {
-            if (_rigPort == null) { _w.Toast("Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio"); return false; }
+            if (_rigPort == null) { PanToast("Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio"); return false; }
             if (_scopeTap == null)
             {
                 if (_s.RigBaud < 115200) _w.Toast($"Scopio di {prof.Key}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {_s.RigBaud}");
@@ -248,11 +249,57 @@ public sealed partial class AppServices
             }
             return true;
         }
-        _w.Toast("Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)");
+        if (OpenOtherScope() is { } done) return done;
+        PanToast("Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)");
         return false;
     }
 
-    YaContest.Radio.Icom.IcomScopeTap? _scopeTap;
+    /// <summary>
+    /// Scopio Kenwood (TS-890S, TS-990S: USB o LAN) e Yaesu (FT-710, FTDX10, FTDX101). Null = la radio non è tra queste.
+    /// </summary>
+    bool? OpenOtherScope()
+    {
+        if (_scopeTap != null) return true;
+        bool Use(YaContest.Radio.Rig.IRigScope t) { _scopeTap = t; t.Line += OnIcomScope; return true; }
+        bool No(string why) { PanToast("Panadapter dalla radio: " + why); return false; }
+        int model = _s.HamlibModel;
+        if (_s.RigType == "kenwood-lan")
+            return _kenwoodLan != null && _lanPort != null ? Use(new YaContest.Radio.Kenwood.KenwoodScope(_lanPort, _kenwoodLan.Settings.Model == YaContest.Radio.Kenwood.KenwoodLanModel.Ts990, _kenwoodLan)) : No("la radio Kenwood in rete non è avviata");
+        if (_s.RigType == "hamlib" && model is YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S or YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs990S)
+        {
+            if (_rigPort == null) return No("accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio");
+            if (_s.RigBaud != 115200) return No($"lo scopio di {RigName(model)} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {_s.RigBaud}");
+            return Use(new YaContest.Radio.Kenwood.KenwoodScope(_rigPort, model == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs990S));
+        }
+        if (_s.RigType is not ("hamlib" or "rigctld")) return null;
+        // adattatore sulla presa ACC (porta sua): vale anche con rigctld, che non dice qui quale radio è
+        bool acc = _s.RigType == "rigctld" || model is HamlibFtdx101D or HamlibFtdx10 or HamlibFtdx101Mp;
+        if (acc && _s.YaesuScopePort.Length > 0)
+        {
+            var port = _s.YaesuScopePort;
+            if (_ports.Any(p => SerialPortManager.Key(p.Name) == SerialPortManager.Key(port))) return No($"{port} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio");
+            var t = YaContest.Radio.Yaesu.YaesuScope.Acc(_s.RigType == "hamlib" ? RigName(model) : "FTDX10/FTDX101", () => new SerialPortTransport(port, new SerialSettings(115200)));
+            Use(t); t.Start(); return true;
+        }
+        if (_s.RigType != "hamlib") return null;
+        switch (model)
+        {
+            case HamlibFt710:
+                var ft = YaContest.Radio.Yaesu.YaesuScope.Ft710(() => new YaContest.Radio.Yaesu.Ft4222Transport(_s.Ft4222Path));
+                Use(ft); ft.Start(); return true;
+            case HamlibFtdx10 or HamlibFtdx101D or HamlibFtdx101Mp:
+                return No($"{RigName(model)} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)");
+            case HamlibFt991 or HamlibFtx1:
+                return No($"{RigName(model)} non manda lo spettro al PC");
+        }
+        return null;
+    }
+
+    /// <summary>Numeri di modello Hamlib (riglist.h, marca Yaesu).</summary>
+    const int HamlibFt991 = 1035, HamlibFtdx101D = 1040, HamlibFtdx10 = 1042, HamlibFtdx101Mp = 1044, HamlibFt710 = 1049, HamlibFtx1 = 1051;
+
+    YaContest.Radio.Kenwood.KenwoodLanTransport? _kenwoodLan;   // Kenwood in rete diretta: per lo scopio
+    YaContest.Radio.Rig.IRigScope? _scopeTap;
 
     void CloseScopeTap() { var t = _scopeTap; _scopeTap = null; if (t != null) Safe(t.Dispose); }
 
@@ -290,16 +337,17 @@ public sealed partial class AppServices
     void EmitRigLine(long startHz, long endHz, bool outOfRange, byte[] bins)
     {
         if (_pan == null || !PanFromRig || outOfRange || bins.Length < 8 || endHz <= startHz) return;
-        if (_s.ScopeSkimmerOn) { if (!Transmitting) _scopeSkim?.Push(startHz, endHz, bins, Environment.TickCount64); }
-        var row = RigLineToDb(bins);
+        _panGotRow = true;
+        if (_s.ScopeSkimmerOn && endHz - startHz > 3000) { if (!Transmitting && _scopeSkim is { } sk) { sk.RangeDb = _scopeTap?.RangeDb ?? 80; sk.Push(startHz, endHz, bins, Environment.TickCount64); } }
+        var row = RigLineToDb(bins, _scopeTap is { RangeDb: > 100 } t ? t.RangeDb : 100);
         double center = (startHz + endHz) / 2.0, span = endHz - startHz;
         Ui(() => PanadapterRow?.Invoke(row, center, span));
     }
 
-    public static float[] RigLineToDb(byte[] bins)
+    public static float[] RigLineToDb(byte[] bins, double range = 100)
     {
         var row = new float[bins.Length];
-        for (int i = 0; i < bins.Length; i++) row[i] = -130f + bins[i] * (100f / 255f);
+        for (int i = 0; i < bins.Length; i++) row[i] = -130f + bins[i] * (float)(range / 255);
         return row;
     }
 }

@@ -35,8 +35,9 @@ public sealed partial class AppServices
     {
         FreqKHz = _w.FreqKHz, TxKHz = SplitTxKHz ?? 0, Split = SplitTxKHz != null, Mode = _w.CurrentMode.ToString(), Band = _w.CurrentBand,
         RigXvtr = LinkXvtr(RigXvtr), SdrXvtr = LinkXvtr(SdrXvtr),
-        Source = PanFromIcom ? VhfLinkRig.SourceIc7610 : SdrKind,
+        Source = _s.PanSource == Settings.PanSourceIc7610 ? VhfLinkRig.SourceIc7610 : SdrKind,
         TciAddress = _s.TciAddress, TciReceiver = _s.TciIqReceiver, TciRate = _s.TciIqRate, ExtIoDll = _s.ExtIoDll, ExtIoGui = _s.ExtIoShowGui, ExtIoSettingsFile = ExtIoSettingsFile(_s.ExtIoDll),
+        TapIfHz = SdrOnIfTap && _s.PanSource != Settings.PanSourceIc7610 ? TapIfHz : 0, TapBaseHz = _s.PanIfKHz * 1000, TapSide = _s.PanIfSide, RitHz = _rig?.RitHz ?? 0,
         SkimCw = ContestHasMode("CW"), SkimRtty = ContestHasMode("RTTY"),
         SdrRate = _s.SdrplayRate, SdrGainReduction = _s.SdrplayGainReduction, SdrLna = _s.SdrplayLna, SdrAgc = _s.SdrplayAgc, SdrLoLock = _s.SdrplayLoLock,
         IcomOffsetHz = _s.Ic7610CenterOffsetHz, IcomInvert = _s.Ic7610InvertIq, IcomD3xxPath = _s.Ic7610D3xxPath,
@@ -146,7 +147,7 @@ public sealed partial class AppServices
     {
         var v = _vhf;
         if (v == null) return;
-        var src = PanFromIcom ? VhfLinkRig.SourceIc7610 : SdrKind;
+        var src = _s.PanSource == Settings.PanSourceIc7610 ? VhfLinkRig.SourceIc7610 : SdrKind;
         if (!_s.PanLendToVhf)
         {
             v.Send(new VhfLinkSdrGrant { Ok = false, Source = src, Reason = "YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter" });

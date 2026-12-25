@@ -164,7 +164,7 @@ public sealed class PanadapterView : Control
         double w = Bounds.Width, h = Bounds.Height;
         _hits.Clear();
         if (w < 20 || h < 60) return;
-        var text = Br("YaText", Brushes.White); var muted = Br("YaMuted", Brushes.Gray);
+        IBrush text = Brushes.Gainsboro, muted = Brushes.Gray;   // il fondo è sempre nero, anche col tema chiaro
         ctx.FillRectangle(Brushes.Black, new Rect(0, 0, w, h));
         if (_svc.ScaleWarning is { } warn)
         {   // scala che sarebbe falsa (IC-7610 sopra i 50 MHz senza transverter): niente spettro, solo l'avviso

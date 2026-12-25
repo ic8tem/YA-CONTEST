@@ -48,6 +48,8 @@ public sealed class SharedPort : IDisposable
     public event Action<string>? Faulted;
     /// <summary>Passa per primo sui byte ricevuti e dice quali vanno agli iscritti (scopio Icom: le sue righe non vanno a Hamlib).</summary>
     public Func<byte[], byte[]>? RxFilter { get; set; }
+    /// <summary>Byte che stanno per uscire, nell'ordine vero (scopio Kenwood: serve a sapere quali risposte Hamlib aspetta).</summary>
+    public Action<byte[]>? TxSeen { get; set; }
     /// <summary>Per il registro di diagnosi: "TX ..." / "RX ...".</summary>
     public Action<string>? Trace { get; set; }
 
@@ -183,6 +185,7 @@ public sealed class SharedPort : IDisposable
             {
                 try
                 {
+                    if (TxSeen is { } seen) try { seen(data); } catch { }
                     _t.Write(data, 0, data.Length);
                     Trace?.Invoke("TX " + Hex(data));
                     done?.TrySetResult(true);

@@ -29,6 +29,8 @@ public sealed class PanadapterWindow : Window
     readonly TextBlock _sideTitle = new() { FontWeight = FontWeight.SemiBold, FontSize = 12, Margin = new Thickness(8, 6) };
     readonly CheckBox _sideChk = new() { Content = "Elenco", VerticalAlignment = VerticalAlignment.Center };
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
+    readonly Button _calib = new() { Content = "Tara qui", Padding = new Thickness(6, 0), FontSize = 11 };
+    readonly Button _reopen = new() { Content = "Riapri", Padding = new Thickness(6, 0), FontSize = 11, FontWeight = FontWeight.Bold };
     string _listSig = "";
     bool _listFilling;
 
@@ -56,20 +58,31 @@ public sealed class PanadapterWindow : Window
             _listFilling = true; _list.SelectedItem = null; _listFilling = false;
         };
 
+        ToolTip.SetTip(_calib, "IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo");
+        _calib.Click += async (_, _) => { _calib.IsEnabled = false; try { await svc.CalibrateIfAsync(); } finally { _calib.IsEnabled = true; } };
+        _reopen.Click += (_, _) => { svc.ReopenPanadapter(); UpdateButtons(); };
+        UpdateButtons();
         // barra, spettro e cascata: gli stessi del modulo VHF (YaContest.Panadapter)
-        _panel = new PanadapterPanel(new MainPanadapterHost(svc, w), s, new Control[] { _sideChk }, _side);
+        _panel = new PanadapterPanel(new MainPanadapterHost(svc, w), s, new Control[] { _calib, _reopen, _sideChk }, _side);
         Content = _panel;
         _onRow = (row, center, rate) => _panel.PostRow(row, center, rate);
         svc.PanadapterRow += _onRow;
         _onKst = () => { _panel.View.RefreshSpots(); UpdateSide(); };
         svc.KstSpotsChanged += _onKst;
-        _timer.Tick += (_, _) => { Title = "YA-CONTEST — panadapter " + svc.PanSourceName; _panel.Refresh(); UpdateSide(); };   // anche le impostazioni cambiate dal dialogo
+        _timer.Tick += (_, _) => { Title = "YA-CONTEST — panadapter " + svc.PanSourceName; _panel.Refresh(); UpdateSide(); UpdateButtons(); };   // anche le impostazioni cambiate dal dialogo
         _timer.Start();
         UpdateSide();
         Closed += (_, _) => { _timer.Stop(); svc.PanadapterRow -= _onRow; svc.KstSpotsChanged -= _onKst; svc.ClosePanadapter(); };
     }
 
     public void RigMoved() => _panel.RigMoved();
+
+    void UpdateButtons()
+    {
+        _calib.IsVisible = _svc.CanCalibrateIf;
+        _reopen.IsVisible = _svc.PanStopped; _reopen.Content = "Riapri con " + _svc.PanChosenName;
+        if (_svc.PanStopped) Title = "YA-CONTEST — panadapter fermo";
+    }
 
     bool VhfContest => ContestPicker.VhfBands.Contains(_w.CurrentBand);
 

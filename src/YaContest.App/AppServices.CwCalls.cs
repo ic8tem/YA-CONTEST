@@ -73,7 +73,8 @@ public sealed partial class AppServices
             {
                 double rf = Math.Round(CwAudioToKHz(rx.DecodeHz), 2);
                 NoteSkimUncertain(p.Call, p.Uncertain, p.Uncertain ? ResolveCalls(new[] { p.Decoded.Length > 0 ? p.Decoded : p.Call }, YaContest.Core.Data.ConfusionMode.CW) : null);
-                PublishSkimSpot(rf, p.Call, "SKM", $"{rx.Wpm:0} WPM decodificatore ({p.Why})" + SpotNote(p.Decoded, p.Uncertain), false);
+                var note = SpotNote(p.Decoded, p.Uncertain);
+                if (VerifySkimCall(p.Call, "CW", rf, p.Count >= 2, true, ref note)) PublishSkimSpot(rf, p.Call, "SKM", $"{rx.Wpm:0} WPM decodificatore ({p.Why})" + note, false);
             }
         }
     }
@@ -84,7 +85,7 @@ public sealed partial class AppServices
     void StartAudioSkimmer(CwAudioDecoder d)
     {
         StopAudioSkimmer();
-        if (!_s.AudioSkimmerOn) return;
+        if (!_s.AudioSkimmerOn || _if12 != null) return;   // con la IF 12 kHz ci pensa lo skimmer del panadapter
         try
         {
             var sk = CwSkimmer.ForAudio(8000, Math.Clamp(_s.AudioSkimmerMaxChannels, 1, 16), Math.Clamp(_s.AudioSkimmerMinSnrDb, 4, 30));
@@ -124,9 +125,10 @@ public sealed partial class AppServices
         if ((DateTime.UtcNow - _askimRetuned).TotalSeconds < 2) return;
         if (sp.Call.Equals(_s.Station.Call, StringComparison.OrdinalIgnoreCase) || !PrefixExists(sp.Call)) return;
         if (!sp.Repeated && KnownForPicker(sp.Call) == false) return;
-        double rf = Math.Round(CwAudioToKHz(sp.OffsetHz), 2);
+        double rf = Math.Round(CwAudioToKHz(sp.OffsetHz), 2); string note = SpotNote(sp.Decoded, sp.Uncertain);
+        if (!sp.Beacon && !VerifySkimCall(sp.Call, "CW", rf, sp.Repeated, true, ref note)) return;
         NoteSkimUncertain(sp.Call, sp.Uncertain, sp.Uncertain ? ResolveCalls(new[] { sp.Decoded.Length > 0 ? sp.Decoded : sp.Call }, YaContest.Core.Data.ConfusionMode.CW) : null);
-        if (PublishSkimSpot(rf, sp.Call, "SKM", $"{sp.Wpm:0} WPM {sp.SnrDb:0} dB" + (sp.Why.Length > 0 ? $" ({sp.Why})" : "") + SpotNote(sp.Decoded, sp.Uncertain), sp.Beacon)) _askimDecodes++;
+        if (PublishSkimSpot(rf, sp.Call, "SKM", $"{sp.Wpm:0} WPM {sp.SnrDb:0} dB" + (sp.Why.Length > 0 ? $" ({sp.Why})" : "") + note, sp.Beacon)) _askimDecodes++;
     }
 
     /// <summary>

@@ -16,7 +16,7 @@ public sealed partial class AppServices
     DispatcherTimer? _cwFilterTimer;
 
     /// <summary>Filtro CW in uso: quello letto dalla radio, altrimenti quello delle impostazioni.</summary>
-    int CwFilterNow => Math.Clamp(_rig is { Status: DeviceStatus.Connected, Mode: Mode.CW, FilterHz: >= 50 and <= 4000 } r ? r.FilterHz : _s.CwFilterHz, 100, 3000);
+    int CwFilterNow => Math.Clamp(_rig is { Status: DeviceStatus.Connected, Mode: Mode.CW, FilterHz: >= 50 and <= 4000 } r && _if12 == null ? r.FilterHz : _s.CwFilterHz, 100, 3000);
 
     void ResetRigFilter() { _filterGroup = RigFilterGroup.None; _cwFilterTimer?.Stop(); _w.SetFilterStatus(""); _w.Digital.SetRttyFilter(0); }
 
@@ -37,7 +37,7 @@ public sealed partial class AppServices
     void ApplyRigFilter(bool force = false)
     {
         var rig = _rig;
-        if (!_s.RigFilterOn || rig == null || rig.RawMode.Length == 0) return;
+        if (!_s.RigFilterOn || rig == null || rig.RawMode.Length == 0 || _if12 != null) return;   // con la IF 12 kHz il filtro largo serve
         if (Tuning || Transmitting) return;   // TUNE in SSB passa per il CW: il filtro non si tocca
         // FT8 e simili con WSJT-X: la radio dice solo «dati», il modo vero è quello del programma
         var g = RigFilters.GroupOf(RigModeForContest(rig.Mode) ?? rig.Mode);

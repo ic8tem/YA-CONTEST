@@ -5,7 +5,7 @@ using YaContest.Radio.Ports;
 
 namespace YaContest.Radio.Icom;
 
-public sealed class IcomScopeTap : IDisposable
+public sealed class IcomScopeTap : YaContest.Radio.Rig.IRigScope
 {
     readonly SharedPort _port; readonly IcomScopeParser _parser; readonly List<byte> _part = new();
     readonly Timer _watch;
@@ -14,6 +14,7 @@ public sealed class IcomScopeTap : IDisposable
     public IcomRadioProfile Profile { get; }
     /// <summary>Una riga dello scopio (thread di lettura della porta).</summary>
     public event Action<IcomScopeLine>? Line;
+    public double RangeDb => 80;
     public string Status => DateTime.UtcNow - _parser.LastLineUtc < TimeSpan.FromSeconds(5) ? $"scopio di {Profile.Key}"
         : $"scopio di {Profile.Key}: nessuna riga (nella radio: CI-V USB Port «Unlink from [REMOTE]» e 115200 baud, gli stessi qui)";
 

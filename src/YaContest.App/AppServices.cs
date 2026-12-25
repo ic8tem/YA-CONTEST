@@ -176,12 +176,13 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _tci?.Dispose()); _tci = null;
         Safe(() => _rotor?.Dispose()); _rotor = null;
         StopRemote();
+        _stopping = true; CloseAudioIq(); _stopping = false;   // la IF 12 kHz si toglie finché la radio risponde
+        CloseScopeTap();   // prima della radio: lo spegnimento dello scopio passa dalla sua porta
         Safe(() => _rig?.Dispose()); _rig = null; ResetRigFilter();
-        CloseScopeTap();
         foreach (var p in _ports) Safe(() => p.Release());
         _ports.Clear(); _rigPort = null;
         Safe(() => _lanAudio?.Dispose()); _lanAudio = null;
-        Safe(() => _lanPort?.Dispose()); _lanPort = null;
+        Safe(() => _lanPort?.Dispose()); _lanPort = null; _kenwoodLan = null;
         StopSo2r();
         Safe(() => _amp?.Dispose()); _amp = null; _ampGuard = null; _ampNoAnswerShown = false; _w.SetAmpStatus("");
     }
@@ -652,7 +653,7 @@ public sealed partial class AppServices : IDisposable
                         IsAdmin = _s.RigLanAdmin, Model = is990 ? YaContest.Radio.Kenwood.KenwoodLanModel.Ts990 : YaContest.Radio.Kenwood.KenwoodLanModel.Ts890,
                     });
                     lan.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Kenwood LAN: " + msg); _w.RefreshAll(); });
-                    _lanPort = new SharedPort(lan);
+                    _lanPort = new SharedPort(lan); _kenwoodLan = lan;
                     // audio TX attenuato come IP-TRX-CTRL di IC8TEM (misura di open890rc su ARCP-890: la radio arriva al fondo scala
                     // molto prima del PCM pieno); da verificare alla radio con l'ALC
                     if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan, new YaContest.Radio.Kenwood.KenwoodLanAudioSettings { TxGain = KenwoodTs890TxGain }));
@@ -693,9 +694,9 @@ public sealed partial class AppServices : IDisposable
         if (_rig != null)
         {
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
-            _rig.ModeChanged += r => Ui(() => { _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); });
+            _rig.ModeChanged += r => Ui(() => { If12RigMode(r.Mode); _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); PanFollowRig(); });
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
-            _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) _ = ReadRigPitchAsync(); });
+            _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) { _ = ReadRigPitchAsync(); RestoreIf12AtStart(); } });
             var rig = _rig;
             _ = Task.Run(async () =>
             {
@@ -946,10 +947,9 @@ public sealed partial class AppServices : IDisposable
     {
         if (!RigReady) { _w.Toast("Split: radio non collegata"); return; }
         if (_rig!.Ptt) return;   // mai comandi alla radio durante la trasmissione
-        if (_rig.Split && Math.Abs(audioHz - _s.CwPitchHz) <= 15)
+        if (SplitTxKHz != null && Math.Abs(audioHz - _s.CwPitchHz) <= 15)
         {   // clic destro sul proprio pitch = split spento
-            _ = Run(() => _rig.SetSplitAsync(false));
-            _w.Toast("Split spento");
+            SplitOff();
             return;
         }
         SetSplitTx(Math.Round(CwAudioToKHz(audioHz), 2));   // anche qui niente TX nei segmenti dei beacon
@@ -969,6 +969,7 @@ public sealed partial class AppServices : IDisposable
     public void SetMode(Mode m)
     {
         if (RemoteActive && Transmitting) { _w.Toast("In trasmissione: cambio di modo bloccato"); return; }
+        if (_if12 != null) { if (m == Mode.CW) return; If12ModeLeft(); }
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m));
         UpdateRx(m);
     }
@@ -1939,6 +1940,7 @@ public sealed partial class AppServices : IDisposable
     Mode? RigModeForContest(Mode? rigMode)
     {
         if (rigMode == null) return null;
+        if (_if12 != null && rigMode is Mode.AM or Mode.FM) return Mode.CW;   // in AM solo per la IF larga: si lavora in CW
         var def = _w.Session?.Def;
         bool ftOnly = def != null && def.Modes.Count > 0 && def.Modes.All(x => x.ToUpperInvariant() is "FT8" or "FT4");
         bool dataish = rigMode is Mode.RTTY or Mode.DIGI or Mode.PSK or Mode.SSB or Mode.FT8 or Mode.FT4;
@@ -2177,6 +2179,14 @@ public sealed partial class AppServices : IDisposable
 
     async Task<bool> TxGate()
     {
+        if (!await TxGateCore().ConfigureAwait(false)) return false;
+        if (await If12BeforeTxAsync().ConfigureAwait(false)) return true;
+        TxDone();   // la radio è rimasta in AM: non si trasmette
+        return false;
+    }
+
+    async Task<bool> TxGateCore()
+    {
         var txKHz = SplitTxKHz ?? _w.FreqKHz;   // in split si trasmette sulla frequenza di TX
         if (_s.TxBlockBeacons && InBeaconSegment(txKHz))
         {
@@ -2297,7 +2307,7 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>Fine di una trasmissione (macro CW/RTTY o messaggio vocale), sul thread dell'interfaccia: serve alla ripetizione del CQ.</summary>
     public event Action? TxFinished;
-    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); Ui(() => TxFinished?.Invoke()); }
+    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); If12AfterTx(); Ui(() => TxFinished?.Invoke()); }
 
     bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _w.Session.Def.IsStationLog || _s.QrzAllContests);
 
@@ -2513,7 +2523,7 @@ public sealed partial class AppServices : IDisposable
         _ticks++;
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();
-        if (_ticks % 2 == 0) { SdrFollow(); UpdateSkimmer(); RefreshResolver(); }
+        if (_ticks % 2 == 0) { SdrFollow(); PanWatch(); UpdateSkimmer(); RefreshResolver(); }
         if (_vhf != null && _vhf.Clients > 0)
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }

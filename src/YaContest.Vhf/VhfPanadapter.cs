@@ -21,7 +21,7 @@ sealed class VhfPanadapterHost : IPanadapterHost
     public string SourceName => _e.SourceName;
     public string WaitText => _e.WaitText;
     public string? ScaleWarning => _e.ScaleWarning;
-    public bool CenterFollowsRig => _e.FromIcom;
+    public bool CenterFollowsRig => _e.CenterFollowsRig;
     public bool FromScope => false;
     public double RigKHz => _e.Rig.FreqKHz;
     public double? SplitTxKHz => _e.Rig.Split && _e.Rig.TxKHz > 0 ? _e.Rig.TxKHz : null;
@@ -87,6 +87,9 @@ public sealed class VhfPanadapter : UserControl
         _timer.Start();
     }
 
+    /// <summary>Quello che, se cambia, vuole la sorgente riaperta: tipo e presa IF.</summary>
+    static string Key(VhfLinkRig r) => r.Source + (r.TapIfHz > 0 ? "|" + r.TapBaseHz.ToString("0") : "");
+
     void SetStatus(string t) => _status.Text = t;
 
     /// <summary>Etichette del principale fra due frequenze vere.</summary>
@@ -99,7 +102,7 @@ public sealed class VhfPanadapter : UserControl
         if (!_link.Connected) { SetStatus("YA-CONTEST non è collegato: il panadapter non si può aprire."); return; }
         var rig = _link.Rig;
         if (rig == null) { SetStatus("YA-CONTEST non manda lo stato della radio: aggiorna il programma principale per usare il panadapter qui."); return; }
-        _state = State.Claiming; _claimAt = DateTime.UtcNow; _source = rig.Source;
+        _state = State.Claiming; _claimAt = DateTime.UtcNow; _source = Key(rig);
         _open.IsEnabled = false;
         SetStatus($"Chiedo l'SDR ({IqSources.Name(rig.Source)}) a YA-CONTEST…");
         _link.ClaimSdr(rig.Source);
@@ -118,7 +121,7 @@ public sealed class VhfPanadapter : UserControl
             SetStatus(err.Length > 0 ? err : "Panadapter: la sorgente non parte.");
             return;
         }
-        _state = State.Open; _source = rig.Source;
+        _state = State.Open; _source = Key(rig);
         _open.Content = "Chiudi il panadapter";
         _panel = new PanadapterPanel(_host, _s);
         _engine.SetRowsPerSecond(_s.PanWfRowsPerSec);
@@ -131,7 +134,7 @@ public sealed class VhfPanadapter : UserControl
     void OnRig(VhfLinkRig r)
     {
         if (_state != State.Open) return;
-        if (r.Source != _source)
+        if (Key(r) != _source)
         {   // sorgente cambiata nelle impostazioni del principale: si chiude la vecchia e si chiede la nuova
             CloseSdr(release: true, "Sorgente cambiata in YA-CONTEST: riapro il panadapter…");
             Claim();

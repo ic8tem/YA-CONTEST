@@ -18,7 +18,7 @@ public sealed partial class AppServices
 
     Transverter RigXvtr => new(_s.RigXvtrOn, _s.RigXvtrLoMHz * 1e6, _s.RigXvtrInverted);
     // l'SDR dietro il transverter della radio (sulla sua IF) fa la stessa sottrazione: niente 144350 sull'SDR, ma RF − oscillatore
-    Transverter SdrXvtr => _s.SdrXvtrOn ? new(true, _s.SdrXvtrLoMHz * 1e6, _s.SdrXvtrInverted)
+    Transverter SdrXvtr => SdrOnIfTap ? RigXvtr : _s.SdrXvtrOn ? new(true, _s.SdrXvtrLoMHz * 1e6, _s.SdrXvtrInverted)
                          : _s.SdrXvtrSameAsRig ? RigXvtr : Transverter.None;
 
     /// <summary>Frequenza vera (kHz) da quella letta sulla radio (IF del transverter).</summary>
@@ -53,21 +53,24 @@ public sealed partial class AppServices
 
     IIqSource OpenSdrDevice()
     {
-        var o = SdrOptions; var key = SdrKind switch { Settings.PanSourceTci => $"tci|{o.TciAddress}|{o.TciReceiver}|{o.TciRate}", Settings.PanSourceExtIo => $"extio|{o.ExtIoDll}", _ => "sdrplay" };
+        var o = SdrOptions; var key = SdrKind switch { Settings.PanSourceTci => $"tci|{o.TciAddress}|{o.TciReceiver}|{o.TciRate}", Settings.PanSourceExtIo => $"extio|{o.ExtIoDll}", _ => "sdrplay" } + (SdrOnIfTap ? $"|if{_s.PanIfKHz}" : "");
         if (_sdr != null && _sdrKey == key) return _sdr;
         if (_sdr != null) { _sdrCh = null; Safe(_sdr.Dispose); _sdr = null; }   // sorgente cambiata
         _sdrStatus = "";
         bool fake = SdrKind == Settings.PanSourceSdrplay && FakeSdr;
         double rate = fake ? 192000 : SdrKind == Settings.PanSourceTci ? o.TciRate : o.SdrRate;
-        double center = SdrXvtr.ToIf(_w.FreqKHz * 1000) + IqSources.SideOffset(rate), rf = _w.FreqKHz;
+        bool tap = SdrOnIfTap;   // sulla presa IF l'SDR si sintonizza una volta sola
+        double center = (tap ? _s.PanIfKHz * 1000 : SdrXvtr.ToIf(_w.FreqKHz * 1000)) + IqSources.SideOffset(rate), rf = tap ? _s.PanIfKHz : _w.FreqKHz;
+        var fxv = tap ? Transverter.None : SdrXvtr;
         string name = IqSources.Name(SdrKind);
         IIqSource? dev = null;
         dev = fake
-            ? new FakeIqSource(center, rate, FakeIqSource.DemoTones(rf, SdrXvtr, Environment.GetEnvironmentVariable("YA_FAKE_SDR_CW") == "1"), FakeIqSource.DemoRtty(rf, SdrXvtr))
-            : IqSources.Open(SdrKind, center, o, st => Ui(() => { if (_sdr != dev || st.Length == 0 || st == _sdrStatus) return; _sdrStatus = st; _w.Toast(name + ": " + st); }));
+            ? new FakeIqSource(center, rate, FakeIqSource.DemoTones(rf, fxv, Environment.GetEnvironmentVariable("YA_FAKE_SDR_CW") == "1"), FakeIqSource.DemoRtty(rf, fxv))
+            : IqSources.Open(SdrKind, center, o, st => Ui(() => { if (_sdr == null || _sdr != dev || st.Length == 0 || st == _sdrStatus) return; _sdrStatus = st; _w.Toast(name + ": " + st); }));
+        if (tap) { var r = RigListenHz; dev = new IfTapIq(dev, TapIfHz, r, IfTapMath.Inverted(TapSide, r)); }
         dev.Samples += (i, q, n) =>
         {
-            if (PanFromIcom || PanFromRig) return;   // con l'IC-7610 e lo scopio il panadapter è loro
+            if (!PanFromSdr) return;   // il panadapter è di un'altra sorgente
             _pan?.Push(i, q, n, dev.SampleRate); _skimmers.Push(i, q, n, dev.SampleRate, dev.CenterHz);
         };
         _sdr = dev; _sdrKey = key;
@@ -79,17 +82,18 @@ public sealed partial class AppServices
 
     void StartSdr(CwAudioDecoder? d)
     {
-        if (!_s.SdrplayOn || d == null) return;
-        if (_sdrLentToVhf) { _w.Toast("SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)"); return; }
-        if (_lanAudio != null && _s.SdrplayDiversity) { _w.Toast("SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete"); return; }
+        if (d == null || !_s.SdrplayOn && _if12 == null) return;   // con la IF 12 kHz il CW si ricava da lì
+        bool diversity = _s.SdrplayDiversity && _if12 == null;
+        if (_sdrLentToVhf && _if12 == null) { _w.Toast("SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)"); return; }
+        if (_lanAudio != null && diversity) { _w.Toast("SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete"); return; }
         try
         {
-            var dev = OpenSdrDevice();
-            var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
+            var dev = _if12 ?? OpenSdrDevice();
+            var ifHz = dev is IfTapIq ? RigListenHz : SdrXvtr.ToIf(_w.FreqKHz * 1000);
             int rate = d.CaptureRate > 0 ? d.CaptureRate : 12000;
             double chRate = dev.SampleRate; int bw = Math.Clamp(CwFilterNow, 200, 2400), pitch = _s.CwPitchHz;
             var ch = new IqCwChannel(chRate, ifHz - dev.CenterHz, pitch, rate, bw);
-            var div = _s.SdrplayDiversity ? new DiversityCombiner(rate, _s.CwPitchHz) : null;
+            var div = diversity ? new DiversityCombiner(rate, _s.CwPitchHz) : null;
             dev.Samples += (i, q, n) =>
             {
                 if (_sdrCh != ch) return;   // canale CW chiuso (il dispositivo può restare aperto per il panadapter)
@@ -105,7 +109,7 @@ public sealed partial class AppServices
                 ? (x, n, r) => { div.PushA(x, n); return div.Pull(); }
                 : (x, n, r) => { lock (_sdrOnly) { var a = _sdrOnly.ToArray(); _sdrOnly.Clear(); return a; } };   // solo SDR
             _sdrCh = ch; _div = div;
-            _w.Toast($"{IqSources.Name(SdrKind)}{(dev is Sdrplay sp ? " " + sp.Serial : "")}: {(div != null ? "diversity con la radio" : "ricezione CW dall'SDR")} · {dev.SampleRate / 1000:0} kS/s");
+            _w.Toast($"{(_if12 != null ? "IF 12 kHz" : IqSources.Name(SdrKind))}{(dev is Sdrplay sp ? " " + sp.Serial : "")}: {(div != null ? "diversity con la radio" : "ricezione CW dall'SDR")} · {dev.SampleRate / 1000:0} kS/s");
         }
         catch (Exception ex)
         {
@@ -120,17 +124,17 @@ public sealed partial class AppServices
         if (_cwRx != null) _cwRx.Combine = null;
         _sdrCh = null; _div = null;
         lock (_sdrOnly) _sdrOnly.Clear();
-        if (_pan != null && !PanFromIcom && !PanFromRig) return;   // il panadapter è aperto: il dispositivo resta acceso
+        if (_pan != null && PanFromSdr) return;   // il panadapter è aperto: il dispositivo resta acceso
         Safe(() => _sdr?.Dispose());
         _sdr = null;
         if (PanDevice == null) StopSkimmer();
     }
 
-    /// <summary>Apre il panadapter: accende l'SDR se non lo è già (anche fuori dal CW).</summary>
-    public bool OpenPanadapter()
+    /// <summary>Accende la sorgente in uso (<see cref="PanSrc"/>); false col motivo se non parte.</summary>
+    bool OpenPanSource()
     {
-        _panOpenSource = _s.PanSource;
-        if (_sdrLentToVhf) { _w.Toast("Panadapter: l'SDR è in uso dal modulo VHF"); return false; }
+        if (PanFromAudio) return OpenAudioPanadapter();
+        if (PanFromIf12) return OpenIf12Panadapter();
         if (PanFromIcom) return OpenIcomPanadapter();
         if (PanFromRig)
         {
@@ -140,8 +144,8 @@ public sealed partial class AppServices
             _pan = null; return false;
         }
         bool free = FakeSdr || SdrKind != Settings.PanSourceSdrplay;   // TCI ed ExtIO non hanno bisogno dell'API SDRplay
-        if (!free && !SdrplayInstalled) { _w.Toast("Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"); return false; }
-        if (!free && !_s.SdrplayOn) { _w.Toast("Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio"); return false; }
+        if (!free && !SdrplayInstalled) { PanToast("Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"); return false; }
+        if (!free && !_s.SdrplayOn) { PanToast("Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio"); return false; }
         try
         {
             _pan ??= NewPanSpectrum(4096);
@@ -152,7 +156,7 @@ public sealed partial class AppServices
         catch (Exception ex)
         {
             Diagnostics.Write("SDR", ex);
-            _w.Toast("Panadapter: " + ErrorText.Of(ex));
+            PanToast("Panadapter: " + ErrorText.Of(ex));
             _pan = null; return false;
         }
     }
@@ -160,17 +164,25 @@ public sealed partial class AppServices
     public void ClosePanadapter()
     {
         _pan = null;
+        CloseSources();
+        _panFallback = null; _panStopped = false; _panRetryUntil = default;
+    }
+
+    void CloseSources()
+    {
+        CloseAudioIq();
         CloseRigPanadapter();
         CloseIcomIq();
-        if (_sdrCh == null) { Safe(() => _sdr?.Dispose()); _sdr = null; }   // acceso solo per il panadapter
+        if (_sdrCh == null || _cwRx == null) { Safe(() => _sdr?.Dispose()); _sdr = null; }   // acceso solo per il panadapter
         if (PanDevice == null) StopSkimmer();
     }
 
     /// <summary>L'SDR segue la radio: si sposta il canale dentro la banda ricevuta e si ricentra solo quando serve.</summary>
     void SdrFollow()
     {
+        FollowTap();
         var dev = _sdr; var ch = _sdrCh;
-        if (dev == null) return;
+        if (dev == null || dev is IfTapIq) return;   // sulla presa IF l'SDR non si sposta mai
         try
         {
             var ifHz = SdrXvtr.ToIf(_w.FreqKHz * 1000);
@@ -191,9 +203,9 @@ public sealed partial class AppServices
     /// <summary>Stato per la riga del CW: chi riceve meglio e il ritardo fra i due ricevitori.</summary>
     string SdrStatus()
     {
-        if (_sdr == null) return "";
+        if (_sdr == null && _if12 == null) return "";
         if (_sdrCh == null) return "";
-        if (_div == null) return " · " + IqSources.Name(SdrKind);
+        if (_div == null) return " · " + (_if12 != null ? "IF 12 kHz" : IqSources.Name(SdrKind));
         return $" · diversity: {(_div.UsingB ? "SDR" : "radio")} (radio {_div.SnrA:0} dB, SDR {_div.SnrB:0} dB, ritardo {_div.LagMs:0} ms)";
     }
 }

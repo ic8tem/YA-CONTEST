@@ -158,7 +158,7 @@ public sealed partial class AppServices
     {
         if (s.IsBeacon) return null;
         // spot di uno skimmer segnato incerto dalla decodifica guidata: «?» con l'alternativa più probabile
-        if (s.IsSkimmer && _s.CallResolverOn && _skimUnsure.TryGetValue(s.Call, out var alt)) return alt;
+        if (s.IsSkimmer && _skimUnsure.TryGetValue(s.Call, out var alt)) return alt;
         if (KnowsCall(s.Call) != false) return null;
         var session = _w.Session;
         if (session != null) lock (session.Log) if (session.Log.Any(q => string.Equals(q.Call, s.Call, StringComparison.OrdinalIgnoreCase))) return null;

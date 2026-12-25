@@ -163,9 +163,9 @@ public sealed class BandMapView : Control
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
             var st = status.Length > 0 ? status : "";
             if (st.StartsWith("molt") && extra.StartsWith("+")) st = "";   // il peso («+4 molt.») dice già che è un moltiplicatore
-            if (bust != null) st = "forse " + bust;
+            if (bust != null) st = bust.Length > 0 ? "forse " + bust : "da verificare";
             if (extra.Length > 0) st = st.Length > 0 ? st + " · " + extra : extra;
-            if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + (s.HeardInQso ? "in QSO · " : s.Comment.Contains(" dB CQ", StringComparison.Ordinal) ? "CQ · " : "") + "SKM " + s.Comment.Split(" WPM")[0] + " wpm";
+            if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + (s.HeardInQso ? "in QSO · " : s.Comment.Contains(" dB CQ", StringComparison.Ordinal) ? "CQ · " : "") + "SKM " + (s.Mode == "RTTY" ? "RTTY" : s.Comment.Split(" WPM")[0] + " wpm");
             if (st.Length > 0)
             {
                 var sft = new FormattedText(st, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, mult ? color : muted);

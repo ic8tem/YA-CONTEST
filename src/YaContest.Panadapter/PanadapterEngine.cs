@@ -36,13 +36,19 @@ public sealed class PanadapterEngine : IDisposable
     public bool Running => _dev != null;
     public string Source => _rig.Source;
     public bool FromIcom => _rig.Source == VhfLinkRig.SourceIc7610;
+    /// <summary>L'SDR è sulla presa IF della radio: resta fermo, si muove la radio.</summary>
+    public bool OnTap => _rig.TapIfHz > 0 && _rig.Source is not (IqSources.Tci or IqSources.Ic7610);
+    /// <summary>Il centro dello spettro segue la radio a ogni QSY.</summary>
+    public bool CenterFollowsRig => FromIcom || OnTap;
+    double RigListenHz => RigXvtr.ToIf(_rig.FreqKHz * 1000) + _rig.RitHz;
+    bool TapInverted => IfTapMath.Inverted((IfTapSide)Math.Clamp(_rig.TapSide, 0, 3), RigListenHz);
     public string SourceName => IqSources.Name(_rig.Source);
     public VhfLinkRig Rig => _rig;
 
     public static Transverter ToXvtr(VhfLinkXvtr x) => new(x.On, x.LoMHz * 1e6, x.Inverted);
     public Transverter RigXvtr => ToXvtr(_rig.RigXvtr);
     /// <summary>Transverter fra la sorgente I/Q e la frequenza vera: l'IC-7610 è la radio, l'SDRplay ha il suo.</summary>
-    public Transverter PanXvtr => FromIcom ? RigXvtr : ToXvtr(_rig.SdrXvtr);
+    public Transverter PanXvtr => FromIcom || OnTap ? RigXvtr : ToXvtr(_rig.SdrXvtr);
     public double IfToRfKHz(double ifHz) => PanXvtr.ToRf(ifHz) / 1000;
     public double RfToIfHz(double rfKHz) => PanXvtr.ToIf(rfKHz * 1000);
 
@@ -81,11 +87,15 @@ public sealed class PanadapterEngine : IDisposable
         bool sdrplay = _rig.Source is not (IqSources.Tci or IqSources.ExtIo);
         bool fake = sdrplay && Environment.GetEnvironmentVariable("YA_FAKE_SDR") == "1";   // solo per i test senza RSP
         var xv = PanXvtr;
-        double center = xv.ToIf(_rig.FreqKHz * 1000) + IqSources.SideOffset(_rig.Source == IqSources.Tci ? _rig.TciRate : _rig.SdrRate);
+        bool tap = OnTap;
+        double center = (tap ? _rig.TapBaseHz : xv.ToIf(_rig.FreqKHz * 1000)) + IqSources.SideOffset(_rig.Source == IqSources.Tci ? _rig.TciRate : _rig.SdrRate);
         _pan = NewSpectrum(4096);
         IIqSource dev;
         if (fake)
-            dev = new FakeIqSource(center, 192000, FakeIqSource.DemoTones(_rig.FreqKHz, xv, Environment.GetEnvironmentVariable("YA_FAKE_SDR_CW") == "1"), FakeIqSource.DemoRtty(_rig.FreqKHz, xv));
+        {
+            double frf = tap ? _rig.TapBaseHz / 1000 : _rig.FreqKHz; var fxv = tap ? Transverter.None : xv;
+            dev = new FakeIqSource(center, 192000, FakeIqSource.DemoTones(frf, fxv, Environment.GetEnvironmentVariable("YA_FAKE_SDR_CW") == "1"), FakeIqSource.DemoRtty(frf, fxv));
+        }
         else
         {
             if (sdrplay && !Sdrplay.ApiInstalled()) { error = "Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)"; _pan = null; return null; }
@@ -96,6 +106,7 @@ public sealed class PanadapterEngine : IDisposable
                 ExtIoDll = _rig.ExtIoDll, ExtIoGui = _rig.ExtIoGui, ExtIoSettingsFile = _rig.ExtIoSettingsFile,
             }, st => { _status = st; StatusChanged?.Invoke(st); });
         }
+        if (tap) dev = new IfTapIq(dev, _rig.TapIfHz, RigListenHz, TapInverted);
         dev.Samples += (i, q, n) => { _pan?.Push(i, q, n, dev.SampleRate); _skim.Push(i, q, n, dev.SampleRate, dev.CenterHz); };
         return dev;
     }
@@ -152,6 +163,7 @@ public sealed class PanadapterEngine : IDisposable
                 d.SetCenterHz(c);   // gli skimmer si azzerano da soli al cambio del centro
                 return;
             }
+            if (d is IfTapIq t) { if (OnTap) t.Follow(RigListenHz, rig.TapIfHz, TapInverted); return; }
             var ifHz = PanXvtr.ToIf(rig.FreqKHz * 1000);
             var off = ifHz - d.CenterHz;
             if (IqSources.Recenter(off, d.SampleRate, rig.SdrLoLock || d is TciIq)) d.SetCenterHz(ifHz + IqSources.SideOffset(d.SampleRate));

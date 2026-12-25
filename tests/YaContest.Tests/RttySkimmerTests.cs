@@ -70,9 +70,9 @@ public class RttySkimmerTests
     }
 
     /// <summary>Righe dello scopio: 475 punti su 50 kHz, arrivo irregolare; ogni riga media l'inviluppo su mezzo periodo.</summary>
-    (List<SkimmerSpot> Spots, double Max) Scope(double wpm, double lps)
+    (List<SkimmerSpot> Spots, double Max) Scope(double wpm, double lps, bool deep = false)
     {
-        var sk = new ScopeCwSkimmer(); var l = new List<SkimmerSpot>(); sk.Spot += l.Add;
+        using var sk = ScopeCwSkimmer.Create(deep); Assert.Equal(deep, sk.Deep); var l = new List<SkimmerSpot>(); sk.Spot += s => { lock (l) l.Add(s); };
         var key = new MorseKeying("CQ TEST IK1ABC IK1ABC", wpm, 1.2); var rnd = new Random(4);
         const long lo = 14000000, hi = 14050000; const int n = 475; int at = (int)((14021000 - lo) / (double)(hi - lo) * n);
         for (int k = 0; k < 90 * lps; k++)
@@ -83,7 +83,10 @@ public class RttySkimmerTests
             double s = Math.Max(0, 120 + 20 * Math.Log10(e + 1e-4) * 255 / 80);
             for (int d = -1; d <= 1; d++) b[at + d] = (byte)Math.Max(b[at + d], s - 45 * Math.Abs(d));
             sk.Push(lo, hi, b, t * 1000 + rnd.NextDouble() * 12);
+            while (sk.Pending > 500) Thread.Sleep(2);
         }
+        while (sk.Pending > 0) Thread.Sleep(5);
+        if (deep) Thread.Sleep(300);
         foreach (var c in sk.Channels()) _out.WriteLine($"{wpm} WPM, {lps} righe/s: {c.OffsetHz:0} Hz {c.Wpm:0} wpm {c.Text}");
         return (l, sk.MaxWpm);
     }
@@ -102,4 +105,22 @@ public class RttySkimmerTests
 
     [Fact]
     public void Scopio_troppo_lento_non_inventa_nominativi() => Assert.Empty(Scope(30, 15).Spots.Where(s => !s.Weak));
+
+    /// <summary>Con la rete DeepCW: velocità in WPM circa pari alle righe al secondo, quasi il doppio di prima.</summary>
+    [Theory]
+    [InlineData(20, 20)]
+    [InlineData(25, 25)]
+    [InlineData(30, 30)]
+    public void Scopio_con_la_rete_legge_piu_veloce(double wpm, double lps)
+    {
+        var (l, max) = Scope(wpm, lps, true);
+        Assert.InRange(max, 1.1 * lps * 0.95, 1.1 * lps * 1.05);
+        Assert.Contains(l, s => s.Call == "IK1ABC" && !s.Weak && Math.Abs(s.OffsetHz - 14021000) < 110);
+        Assert.All(l.Where(s => !s.Weak), s => Assert.Equal("IK1ABC", s.Call));
+    }
+
+    [Theory]
+    [InlineData(30, 15)]
+    [InlineData(35, 20)]
+    public void Scopio_con_la_rete_troppo_lento_non_inventa_nominativi(double wpm, double lps) => Assert.Empty(Scope(wpm, lps, true).Spots.Where(s => !s.Weak));
 }

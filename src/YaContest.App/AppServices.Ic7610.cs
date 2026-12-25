@@ -13,20 +13,21 @@ public sealed partial class AppServices
     string _icomStatus = "";
 
     /// <summary>Il panadapter (e lo skimmer) prendono l'I/Q dall'IC-7610 invece che da SDRplay.</summary>
-    bool PanFromIcom => _s.PanSource == Settings.PanSourceIc7610;
+    bool PanFromIcom => PanSrc == Settings.PanSourceIc7610;
     /// <summary>La sorgente I/Q accesa del panadapter, se c'è.</summary>
-    IIqSource? PanDevice => PanFromIcom ? _icom : PanFromRig ? null : _sdr;
+    IIqSource? PanDevice => PanFromIcom ? _icom : PanFromAudio || PanFromIf12 ? _audTap : PanFromSdr ? _sdr : null;
     /// <summary>Transverter fra la sorgente I/Q del panadapter e la frequenza vera.</summary>
-    Transverter PanXvtr => PanFromIcom || PanFromRig ? RigXvtr : SdrXvtr;
+    Transverter PanXvtr => PanFromSdr ? SdrXvtr : RigXvtr;
 
     /// <summary>Il centro dello spettro segue la radio a ogni QSY (IC-7610): la cascata scorre di lato invece di ripartire.</summary>
-    public bool PanCenterFollowsRig => PanFromIcom || PanFromRig;
+    public bool PanCenterFollowsRig => !PanFromSdr || SdrOnIfTap;
 
     /// <summary>Nome della sorgente del panadapter per titoli e messaggi.</summary>
-    public string PanSourceName => PanFromIcom ? "IC-7610" : PanFromRig ? (RemoteActive ? "radio remota (IP-TRX-CTRL)" : "scopio della radio") : YaContest.Panadapter.IqSources.Name(SdrKind);
+    public string PanSourceName => PanFromIcom ? "IC-7610" : PanFromRig ? (RemoteActive ? "radio remota (IP-TRX-CTRL)" : "scopio della radio") : PanFromAudio ? "audio della radio" : PanFromIf12 ? "IF 12 kHz della radio" : _panFallback == PanSourceNone ? "nessuna sorgente"
+        : YaContest.Panadapter.IqSources.Name(SdrKind) + (SdrOnIfTap ? $" sulla IF {_s.PanIfKHz:0.###} kHz" : "");
 
     /// <summary>Testo del panadapter finché non arrivano dati (stato dell'IC-7610 o dell'SDRplay).</summary>
-    public string PanadapterWaitText => PanFromRig ? RigPanWaitText() : PanFromIcom
+    public string PanadapterWaitText => _panFallback == PanSourceNone ? (_panWhy.Length > 0 ? _panWhy : "Nessuna sorgente per lo spettro") : PanFromAudio || PanFromIf12 ? "In attesa dell'audio della radio…" : PanFromRig ? RigPanWaitText() : PanFromIcom
         ? (_icom == null ? "IC-7610 spento" : "IC-7610: " + (_icomStatus.Length > 0 ? _icomStatus : "in attesa dei dati I/Q…"))
         : _sdr == null ? PanSourceName + " spento" : _sdrStatus.Length > 0 ? PanSourceName + ": " + _sdrStatus : "In attesa dei dati dell'SDR…";
 
@@ -55,13 +56,13 @@ public sealed partial class AppServices
         }
         catch (Ic7610Exception ex)
         {
-            _w.Toast("Panadapter IC-7610: " + ex.Message);
+            PanToast("Panadapter IC-7610: " + ex.Message);
             _pan = null; return false;
         }
         catch (Exception ex)
         {
             Diagnostics.Write("IC-7610 I/Q", ex);
-            _w.Toast("Panadapter IC-7610: " + ErrorText.Of(ex));
+            PanToast("Panadapter IC-7610: " + ErrorText.Of(ex));
             _pan = null; return false;
         }
     }
@@ -69,7 +70,7 @@ public sealed partial class AppServices
     IqSpectrum NewPanSpectrum(int size)
     {
         var p = new IqSpectrum(size, Math.Clamp(_s.PanWfRowsPerSec, 2, 40));
-        p.Row += r => { var d = PanDevice; if (d != null) PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); };
+        p.Row += r => { var d = PanDevice; if (d != null) { _panGotRow = true; PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); } };
         return p;
     }
 
@@ -93,6 +94,7 @@ public sealed partial class AppServices
     /// </summary>
     public void PanFollowRig()
     {
+        FollowTap();
         var d = _icom;
         if (d == null) return;
         d.Invert = _s.Ic7610InvertIq;
@@ -105,13 +107,14 @@ public sealed partial class AppServices
     public void PanadapterSourceChanged()
     {
         if (_pan == null) return;
-        if (_panOpenSource == _s.PanSource)
+        if (_panStopped) { ReopenPanadapter(); return; }
+        if (_panOpenSource == _s.PanSource && _panFallback == null && !PanFromAudio && !PanFromIf12)
         {
             PanFollowRig();
-            if (!PanFromIcom && !PanFromRig) { try { OpenSdrDevice(); } catch (Exception ex) { _w.Toast("Panadapter: " + ErrorText.Of(ex)); } }   // stesso tipo, altro indirizzo o altra DLL
+            if (PanFromSdr) { try { OpenSdrDevice(); } catch (Exception ex) { _w.Toast("Panadapter: " + ErrorText.Of(ex)); } }   // stesso tipo, altro indirizzo o altra DLL
             if (!PanFromRig) return;
         }
         ClosePanadapter();
-        if (!OpenPanadapter()) _w.ClosePanadapterWindow();   // la nuova sorgente non parte: il motivo è già nel messaggio
+        if (!OpenPanadapter()) _w.ClosePanadapterWindow();   // solo se l'SDR è in prestito al modulo VHF
     }
 }

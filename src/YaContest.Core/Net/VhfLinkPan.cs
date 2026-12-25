@@ -45,6 +45,12 @@ public sealed class VhfLinkRig
     /// <summary>Transverter dell'SDRplay già risolto (suo, oppure quello della radio se l'SDR è sulla IF).</summary>
     [JsonPropertyName("sdrXvtr")] public VhfLinkXvtr SdrXvtr { get; set; } = new();
     [JsonPropertyName("source")] public string Source { get; set; } = SourceSdrplay;
+    /// <summary>SDR sulla presa IF della radio: IF (Hz) corretta per il modo; 0 = l'SDR è sull'antenna.</summary>
+    [JsonPropertyName("tapIf")] public double TapIfHz { get; set; }
+    /// <summary>IF senza correzioni: lì l'SDR si sintonizza e resta.</summary>
+    [JsonPropertyName("tapBase")] public double TapBaseHz { get; set; }
+    [JsonPropertyName("tapSide")] public int TapSide { get; set; }
+    [JsonPropertyName("rit")] public int RitHz { get; set; }
     [JsonPropertyName("sdrRate")] public double SdrRate { get; set; } = 192000;
     [JsonPropertyName("sdrGr")] public int SdrGainReduction { get; set; } = 40;
     [JsonPropertyName("sdrLna")] public int SdrLna { get; set; } = 2;

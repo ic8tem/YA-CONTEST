@@ -907,7 +907,7 @@ IP-TRX-CTRL 圖形用戶端的 MQTT 代理自動發現伺服器、連線埠輪�
 - **TCI（SunSDR 及相容設備）**：I/Q 由 ExpertSDR 經網路送來，不需要其他程式。在 ExpertSDR 中啟用 TCI，檢查 **Indirizzo TCI**（TCI 位址），然後選擇 **TCI: ricevitore**（TCI：接收機，0 = 第一個）和 **TCI: larghezza dell'I/Q**（TCI：I/Q 頻寬，48、96、192 或 384 kHz）。頻譜的中心就是 ExpertSDR 的中心；只有當電台頻率超出接收頻段時，YA-CONTEST 才會移動它。連線中斷時會自動重試。
 - **ExtIO（Winrad/HDSDR 的 DLL，僅限 Windows）**：在 **ExtIO: DLL del ricevitore**（ExtIO：接收機 DLL）中填寫廠商提供的 DLL 的路徑，32 位元或 64 位元均可。YA-CONTEST 不附帶該 DLL，它在獨立的程式中執行：即使它當掉，日誌也照常運作。**ExtIO: finestra della DLL**（ExtIO：DLL 視窗）顯示它的控制介面（增益、天線、取樣率）；它的設定會儲存下來供下次使用。
 
-**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…**（檢視 › 全景顯示（SDRplay / IC-7610）…）開啟一個單獨的視窗（可移到另一個螢幕），顯示 SDR 接收的整個頻段（預設 192 kHz）的頻譜（上）和瀑布圖（下），在 CW 之外也可使用：如果 SDR 尚未開啟，會為全景顯示而開啟。
+**Panadapter.** **Visualizza › Panadapter (SDRplay / IC-7610)…**（檢視 › 全景顯示（SDRplay / IC-7610）…）開啟一個單獨的視窗（可移到另一個螢幕），顯示 SDR 接收的整個頻段（預設 192 kHz）的頻譜（上）和瀑布圖（下），在 CW 之外也可使用：如果 SDR 尚未開啟，會為全景顯示而開啟。視窗只在您選擇時才開啟：如果所選的訊號源不存在，就使用電台的頻譜；連頻譜也沒有時，則使用電台的音訊。
 
 - 上方的刻度是真實頻率，使用變頻器（電台的或 SDR 的）時也一樣；
 - **橙色線**是電台的頻率；滑鼠下的虛線顯示該點的頻率；
@@ -931,11 +931,34 @@ IP-TRX-CTRL 圖形用戶端的 MQTT 代理自動發現伺服器、連線埠輪�
 
 開啟時瀑布圖從上往下填滿：在歷史紀錄到達底部之前，下方顯示調色盤中最低的顏色。
 
-**CW 解碼器（skimmer）。** 無論 HF 還是 VHF，在包含 CW 的競賽中，四種 I/Q 訊號源都可使用：只要 SDR 在接收（全景顯示開啟或從 SDR 接收 CW），YA-CONTEST 就會自動解碼整個接收頻段內的 CW：找出雜訊之上的窄載波（最強的優先，預設最多同時 24 個），用經典解碼器分別解碼並從中擷取呼號。**對方不必在呼叫 CQ：** 在通聯過程中讀到的呼號也會標出，即使天線朝向別處、你只能聽到其中一方。這樣你就可以轉動天線，嘗試與其中一方通聯。呼叫 CQ 的電台帶**實心**菱形和 «CQ» 字樣；正在通聯的電台帶**空心**菱形和 «in QSO»（通聯中）字樣（並不總能知道兩者中誰在發射：«IK1ABC 599012» 是由 IK1ABC 的對方發出的）。讀到兩次的呼號總會進入 band map；只讀到一次的，如果是已知呼號則進入：來源為 MASTER.SCP、網格座標資料庫、日誌、band map、ON4KST 聊天。緊接著發送的網格座標放在旁邊（SKM JN45）。skimmer 的 spot 在呼號前有一個**淺藍色菱形**（實心或空心），右側有 «SKM» 和速度；在全景顯示中標籤帶虛線框，側邊欄中標為 SKM。頻率是載波的真實頻率（含變頻器）。以 **/B** 結尾的呼號是**信標**，信標頻段（144,400–144,500、432,400–432,490、1296,800–1296,994 MHz）中的所有解碼也都是：以**琥珀色**斜體顯示，並帶 «beacon» 字樣；它們既不是新的也不是乘數，Ctrl+上/下會跳過它們，按一下只讓電台過去收聽，不會把呼號填入輸入欄位。全景顯示列中的 **Skimmer CW**（CW 解碼器）框用於開啟或關閉（旁邊顯示：開啟的通道數和找到的呼號數）；在 **Impostazioni › Radio, keyer e audio… › Panadapter**（設定 › 電台、電鍵器和音訊… › 全景顯示）中還有**通道**數和**最小 SNR**（預設 10 dB，在約 100 Hz 的通道內測量）。在 500 Hz 頻寬內高出雜訊約 6 dB 的訊號可以很好地解碼；更弱時，或在強 QSB 和不規則手鍵時，可能遺失或弄錯字元：band map 中帶 «?» 的呼號可能有誤（它不在 MASTER.SCP 中，但有相似的呼號）。
+**CW 解碼器（skimmer）。** 無論 HF 還是 VHF，在包含 CW 的競賽中，四種 I/Q 訊號源都可使用：只要 SDR 在接收（全景顯示開啟或從 SDR 接收 CW），YA-CONTEST 就會自動解碼整個接收頻段內的 CW：找出雜訊之上的窄載波（最強的優先，預設最多同時 24 個），用經典解碼器分別解碼並從中擷取呼號。**對方不必在呼叫 CQ：** 在通聯過程中讀到的呼號也會標出，即使天線朝向別處、你只能聽到其中一方。這樣你就可以轉動天線，嘗試與其中一方通聯。呼叫 CQ 的電台帶**實心**菱形和 «CQ» 字樣；正在通聯的電台帶**空心**菱形和 «in QSO»（通聯中）字樣（並不總能知道兩者中誰在發射：«IK1ABC 599012» 是由 IK1ABC 的對方發出的）。每個呼號都會經過**驗證**：如果是已知呼號（MASTER.SCP、網格座標資料庫、日誌、band map、ON4KST 聊天），立即進入；如果是未知呼號，只有讀到過兩次或正在呼叫 CQ 時才進入，並帶 «?»，直到相隔一分鐘以上再次聽到它為止。同一頻率上對已驗證電台的錯誤抄收會被捨棄。緊接著發送的網格座標放在旁邊（SKM JN45）。skimmer 的 spot 在呼號前有一個**淺藍色菱形**（實心或空心），右側有 «SKM» 和速度；在全景顯示中標籤帶虛線框，側邊欄中標為 SKM。頻率是載波的真實頻率（含變頻器）。以 **/B** 結尾的呼號是**信標**，信標頻段（144,400–144,500、432,400–432,490、1296,800–1296,994 MHz）中的所有解碼也都是：以**琥珀色**斜體顯示，並帶 «beacon» 字樣；它們既不是新的也不是乘數，Ctrl+上/下會跳過它們，按一下只讓電台過去收聽，不會把呼號填入輸入欄位。全景顯示列中的 **Skimmer CW**（CW 解碼器）框用於開啟或關閉（旁邊顯示：開啟的通道數和找到的呼號數）；在 **Impostazioni › Radio, keyer e audio… › Panadapter**（設定 › 電台、電鍵器和音訊… › 全景顯示）中還有**通道**數和**最小 SNR**（預設 10 dB，在約 100 Hz 的通道內測量）。在 500 Hz 頻寬內高出雜訊約 6 dB 的訊號可以很好地解碼；更弱時，或在強 QSB 和不規則手鍵時，可能遺失或弄錯字元：band map 中帶 «?» 的呼號可能有誤（它不在 MASTER.SCP 中，但有相似的呼號）。
 
 **RTTY 解碼器（skimmer）。** 使用同樣的四種訊號源，在包含 RTTY 的競賽中，它會找出間隔 170 Hz 的音調對，並以 45.45 Bd 同時解碼最多 8 個電台。呼號按與 CW skimmer 相同的規則進入 band map，備註為 «RTTY»。spot 的頻率是 **mark** 的頻率：無論是 FSK 還是 LSB 上的 AFSK，按一下後電台都會調到正確的位置。它用 **Skimmer RTTY**（RTTY 解碼器）框單獨開啟或關閉，該框位於全景顯示列和設定中。
 
-**利用頻譜示波器的 CW 解碼器（測試版）。** 實驗性功能，預設**關閉**。它不需要 SDR，而是嘗試從電台頻譜示波器的資料行中讀出 CW：適用於經 USB 輸出示波器資料的 Icom（IC-7300、IC-7300MK2、IC-705、IC-7610、IC-7760、IC-7850/7851、IC-9700、IC-905、IC-R8600）、連網的 Icom 或 IP-TRX-CTRL。來源選擇«Spettro della radio»（電台頻譜），並勾選 **Skimmer CW dallo scopio (beta)**（利用頻譜示波器的 CW 解碼器（測試版））。經 USB 使用時，需要共用連線埠（內部橋接）、115200 鮑，並在電台上把 **CI-V USB Port** 設為 «Unlink from [REMOTE]»。示波器資料不是 I/Q：每秒只送出很少幾行，而每個點大約需要兩行，因此每秒 20 行時只能讀出每分鐘 12 個詞以內的 CW。框旁邊顯示每秒收到的行數和可讀的最高速度。如果效果不好就把它關閉：其他 skimmer 和日誌不受影響。目前還不能讀取 Kenwood 和 Yaesu 電台的頻譜示波器。
+**Kenwood 和 Yaesu 的電台頻譜。** 來源選擇«Spettro della radio»（電台頻譜）時，這些機型的頻譜示波器也能顯示在全景顯示中。CAT 照常運作。
+
+- **Kenwood TS-890S 和 TS-990S 經網路**：只需 LAN 連線。這是最快的方式。
+- **Kenwood TS-890S 和 TS-990S 經 USB**：需要共用連線埠（內部橋接），電台和設定中都要設為 115200 鮑。TS-890S 每秒大約只送一行：用來觀察波段沒問題，但不適合 skimmer。電台上的頻譜必須處於開啟狀態；在 TS-890S 上請關閉 EXPAND。
+- **Yaesu FT-710**：頻譜從同一條 USB 線輸出，但需要 FTDI 的 **D2XX** 和 **LibFT4222** 函式庫。請從 FTDI 網站下載（YA-CONTEST 不附帶），並把所在資料夾填入 **Yaesu FT-710: librerie FTDI**（Yaesu FT-710：FTDI 函式庫）。在電台上把 **SCU-LAN10** 設為 ON（OPERATION SETTING › GENERAL），關機再開機，然後拔下並重新插上 USB 線。每秒大約收到 11 行。
+- **Yaesu FTDX10 和 FTDX101**：USB 線上不輸出頻譜。需要接在後面板 ACC 插座上的轉接器，例如 MM5AGM 的 Yaesu_ACC_Spectrum 專案中的那種。在 **Yaesu: porta dell'adattatore**（Yaesu：轉接器連接埠）中選擇它的連接埠：它與 CAT 的連接埠不同。每秒收到 25 行；FTDX101 顯示的是 Main 接收機。
+- **Yaesu FTX-1 和 FT-991**、**Kenwood TS-590**：不向電腦傳送頻譜。不支援網路盒 SCU-LAN10。
+
+> ⚠ 注意: 這些訊號源只用模擬電台測試過，Yaesu 的還用真實電台的錄製資料測試過，尚未在實際連接的電台上測試。請檢查頻率已知的訊號是否顯示在正確位置。
+
+**利用頻譜示波器的 CW 解碼器（測試版）。** 適用於能顯示頻譜但無法讓你收聽該頻譜的電台，例如 IC-7300。不需要 SDR，它從頻譜示波器的資料行中讀出 CW：經 USB 輸出示波器資料的 Icom（IC-7300、IC-7300MK2、IC-705、IC-7610、IC-7760、IC-7850/7851、IC-9700、IC-905、IC-R8600）、連網的 Icom、IP-TRX-CTRL，或上面列出的 Kenwood 和 Yaesu 電台。來源選擇«Spettro della radio»（電台頻譜）：當頻譜寬於 3 kHz 時解碼器會自行開啟，可用 **Skimmer CW dallo scopio (beta)**（利用頻譜示波器的 CW 解碼器（測試版））框將其關閉。Icom 經 USB 使用時，需要共用連線埠（內部橋接）、115200 鮑，並在電台上把 **CI-V USB Port** 設為 «Unlink from [REMOTE]»。使用 DeepCW 時，可讀的最高速度約為每秒每一行對應每分鐘一個詞（25 行時約每分鐘 25 個詞）；使用經典解碼器（Windows 7 上唯一可用的解碼器）時約為其一半。框旁邊顯示每秒收到的行數和最高速度。
+
+**SDR sulla presa IF della radio**（電台 IF 輸出上的 SDR）。有些電台帶有供 SDR 使用的 IF 輸出：Elecraft K3 在 8215 kHz。訊號源選擇 SDRplay 或 ExtIO，勾選 **SDR sulla presa IF della radio**（電台 IF 輸出上的 SDR），並在 **IF della radio (kHz)**（電台的 IF，kHz）中填入頻率。即使你 QSY，SDR 也停在 IF 上不動：真實頻率由程式計算。在頻譜上按一下會讓電台移動正確的差值，skimmer 的 spot 帶有各電台的真實發射頻率。
+
+- **Verso dello spettro sulla IF**（IF 上的頻譜方向）：如果比電台頻率高的電台顯示在下方，請選擇相反的方向；
+- **Tara qui**（在此校準）：電台會隨模式和濾波器把 IF 稍微移動一點。把一個強電台調準（SSB 和 RTTY 中用載波，調到零拍），然後按全景顯示列中的 **Tara qui**：程式測量差值，並為該模式儲存。修正值也可以在設定中手動填寫。
+
+**Icom 的 12 kHz IF（僅 CW，測試版）。** IC-7300、IC-7300MK2、IC-705 和 IC-9700 可以在 USB 線上輸出 12 kHz 的 IF 來代替音訊。使用訊號源«IF 12 kHz di una Icom sul cavo USB»（USB 線上 Icom 的 12 kHz IF）時，可以看到並解碼電台周圍約 10 kHz。這個輸出位於濾波器之後，而 CW 下濾波器很窄：因此電台以 **AM** 接收，每次發送訊息時回到 **CW**，之後再回到 AM。所以訊息開始時會略有延遲。CW 從電腦的耳機收聽，而不是從電台。離開 CW 或關閉全景顯示後，電台恢復原狀。在 IC-9700 上需手動切換輸出：MENU › SET › Connectors › USB AF/IF Output › Output Select。
+
+**電台的音訊。** 只顯示濾波器的約 3 kHz。當其他訊號源全都沒有時，它是備用方式；此時由音訊 skimmer 工作（第 7 章）。
+
+**如果所選的訊號源不存在或停止**，全景顯示會自行切換到備用方式。當訊號源恢復時，程式會發出提示並停止全景顯示：方便時按列中的 **Riapri con…**（重新開啟，使用…）。
+
+> ⚠ 注意: IF 輸出和 12 kHz IF 僅用模擬的訊號和電台測試過。第一次試用時，請確認一個頻率已知的電台出現在正確的位置。
 
 關閉視窗時，如果 CW 不需要，SDR 會關閉。
 
@@ -1617,6 +1640,7 @@ YA-CONTEST 是自由軟體：GNU General Public License v3.0 或更高版本（�
 | CAT 和旋轉器 | Hamlib（LGPL-2.1） |
 | 旋轉器和 CALL3 | 思路和驅動來自 IC8TEM 的 YA-ROT |
 | Icom 網路連線 | 移植自 wfview（GPL-3），wfview 又基於 kappanhang（HA2NON、ES1AKOS、W6EL） |
+| Kenwood 和 Yaesu 頻譜示波器 | Kenwood 命令手冊；資料格式（僅資料）取自 wfview 和 N0RC 的 n1mm-scope-bridge（GPL-3）、MM5AGM 的 Yaesu_ACC_Spectrum（GPL-3）、open890 以及 G4IVV 的 ts890-n1mm-spectrum（MIT） |
 | IP-TRX-CTRL 遠端電台站 | 協議、加密、配對、編解碼器和 Icom 頻譜示波器取自 IC8TEM 的 IP-TRX-CTRL（AGPL-3.0，作者以 GPL-3.0 在 YA-CONTEST 中重新使用） |
 | Opus | Concentus（BSD-3-Clause，Logan Stromberg），源自 Xiph.Org 等的 libopus |
 | Italab | 來自 IC8TEM 的 PC Controller 1K |
@@ -1735,7 +1759,7 @@ VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的
 **Panadapter**（全景顯示）標籤（在底部，**Aircraft scatter** 旁邊）顯示與 YA-CONTEST 相同的全景顯示 — 頻譜、瀑布圖、縮放、固定刻度、顏色、叢集標籤、ON4KST 聊天（紫色）和 skimmer — 但在第二個螢幕上，與聊天放在一起。**Stacca in una finestra**（分離為視窗）將其移到單獨的視窗；關閉該視窗後它會回到標籤中。
 
 - **同一時間只有一個程式使用 SDR。** **Apri il panadapter**（開啟全景顯示）向 YA-CONTEST 請求 SDR：那裡的全景顯示（以及來自 SDR 的 CW 接收）會關閉，SDR 在模組中開啟。如果你在 YA-CONTEST 中重新開啟全景顯示，模組會關閉自己的全景顯示，SDR 回到主程式；關閉模組時 SDR 被釋放。要讓 SDR 始終留在主程式中，請在 **Impostazioni › Radio, keyer e audio… › Panadapter**（設定 › 電台、電鍵器和音訊… › 全景顯示）中取消勾選 **Panadapter nel modulo VHF**（VHF 模組中的全景顯示）：模組會收到拒絕及原因。
-- **訊號源和設定**（SDRplay、IC-7610、TCI 或 ExtIO、增益、變頻器、IC-7610 的偏移和反轉、skimmer 的通道和閾值）保持為 YA-CONTEST 的設定：模組在連線時接收它們。在模組中只能選擇瀑布圖速度、平均、顏色、刻度、spot 和 skimmer。
+- **訊號源和設定**（SDRplay、IC-7610、TCI 或 ExtIO、增益、變頻器、電台的 IF 輸出、IC-7610 的偏移和反轉、skimmer 的通道和閾值）保持為 YA-CONTEST 的設定：模組在連線時接收它們。在模組中只能選擇瀑布圖速度、平均、顏色、刻度、spot 和 skimmer。
 - **按一下的動作由 YA-CONTEST 執行**：按一下 = QSY，右鍵 = split（在所按的頻率上 TX；在紅線上右鍵 = 關閉 split），按一下標籤 = QSY 並像在 band map 中一樣把呼號填入輸入欄。規則與主程式相同：在信標頻段內不發射，發射期間不執行任何命令。
 - **CW 和 RTTY skimmer**：在模組中對模組收到的 I/Q 執行，各有一個核取方塊；呼號進入 YA-CONTEST 的 band map（SKM，信標為琥珀色），並作為標籤回到全景顯示上。
 

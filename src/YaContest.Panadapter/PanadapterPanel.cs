@@ -79,7 +79,7 @@ public sealed class PanadapterPanel : UserControl
         }
         var skimCw = Skim("Skimmer CW", "Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)", s.SkimmerOn, v => s.SkimmerOn = v);
         var skimRy = Skim("Skimmer RTTY", "Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark", s.RttySkimmerOn, v => s.RttySkimmerOn = v);
-        var skimSc = Skim("Skimmer CW dallo scopio (beta)", "Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento", s.ScopeSkimmerOn, v => s.ScopeSkimmerOn = v);
+        var skimSc = Skim("Skimmer CW dallo scopio (beta)", "Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà", s.ScopeSkimmerOn, v => s.ScopeSkimmerOn = v);
         _skimVisible = () => { skimCw.IsVisible = skimRy.IsVisible = !host.FromScope; skimSc.IsVisible = host.FromScope; };   // la sorgente può cambiare a finestra aperta
         _skimVisible();
         var help = new TextBlock { Text = "clic = QSY · destro = split TX", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0), FontSize = 11, Foreground = Brushes.Gray };

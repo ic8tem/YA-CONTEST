@@ -148,9 +148,24 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double SdrXvtrLoMHz { get; set; } = 116;
     public bool SdrXvtrInverted { get; set; }
     // ---- Panadapter (spettro e cascata): sorgente I/Q, velocità, media, colori, spot ed elenco laterale ----
-    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610", PanSourceRig = "rig", PanSourceTci = "tci", PanSourceExtIo = "extio";
+    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610", PanSourceRig = "rig", PanSourceTci = "tci", PanSourceExtIo = "extio",
+        PanSourceAudio = "audio", PanSourceIf12 = "if12";
     /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay l'uscita I/Q USB 3 dell'IC-7610, il TCI (SunSDR), una DLL ExtIO, oppure lo scopio della radio.</summary>
     public string PanSource { get; set; } = PanSourceSdrplay;
+    /// <summary>L'SDR (SDRplay, ExtIO) è sulla presa IF della radio (Elecraft K3: 8215 kHz): resta fermo lì e la frequenza vera si calcola da quella della radio.</summary>
+    public bool PanIfTap { get; set; }
+    public double PanIfKHz { get; set; } = 8215;
+    /// <summary>Verso dello spettro sulla IF: 0 diritto, 1 rovesciato, 2 rovesciato sotto i 50 MHz, 3 rovesciato dai 50 MHz (IfTapSide).</summary>
+    public int PanIfSide { get; set; } = 2;
+    /// <summary>Correzione della IF (Hz) per modo: la radio la sposta un po' con il modo e il filtro.</summary>
+    public double PanIfCorrCwHz { get; set; }
+    public double PanIfCorrSsbHz { get; set; }
+    public double PanIfCorrRttyHz { get; set; }
+    /// <summary>Icom, uscita IF 12 kHz: correzione (Hz) e verso, da verificare con la radio.</summary>
+    public double PanIf12CorrHz { get; set; }
+    public bool PanIf12Invert { get; set; }
+    /// <summary>La IF è stata messa sul cavo USB e non ancora tolta (programma chiuso male): da rimettere sull'audio.</summary>
+    public bool Icom12kToRestore { get; set; }
     /// <summary>TCI: ricevitore (0 = il primo) e campioni al secondo dell'I/Q (48000, 96000, 192000, 384000). L'indirizzo è TciAddress.</summary>
     public int TciIqReceiver { get; set; }
     public int TciIqRate { get; set; } = 192000;
@@ -161,6 +176,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool PanLendToVhf { get; set; } = true;
     /// <summary>IC-7610: libreria D3XX di FTDI (file o cartella); vuoto = percorsi standard. Non è inclusa in YA-CONTEST.</summary>
     public string Ic7610D3xxPath { get; set; } = "";
+    /// <summary>FTDX10 e FTDX101: porta seriale dell'adattatore sulla presa ACC, da cui esce lo scopio (vuoto = nessuno).</summary>
+    public string YaesuScopePort { get; set; } = "";
+    /// <summary>FT-710: cartella delle librerie FTDI D2XX e LibFT4222; vuoto = percorsi standard. Non sono incluse in YA-CONTEST.</summary>
+    public string Ft4222Path { get; set; } = "";
     /// <summary>IC-7610: centro dell'I/Q rispetto alla frequenza della radio (Hz), da verificare alla prima prova.</summary>
     public double Ic7610CenterOffsetHz { get; set; }
     /// <summary>IC-7610: spettro invertito (segno di Q), da verificare alla prima prova; di serie spento.</summary>
@@ -176,7 +195,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     // skimmer CW e RTTY sull'IQ dell'SDR: nominativi decodificati come spot nella band map; un interruttore per ciascuno
     public bool SkimmerOn { get; set; } = true;
     public bool RttySkimmerOn { get; set; } = true;
-    public bool ScopeSkimmerOn { get; set; }             // sperimentale: CW dalle righe dello scopio della radio (di serie spento)
+    [System.Text.Json.Serialization.JsonPropertyName("ScopeSkimmerAuto")]   // nome nuovo: nella 0.8 era spento di serie
+    public bool ScopeSkimmerOn { get; set; } = true;     // CW dalle righe dello scopio della radio, quando lo spettro è più largo di 3 kHz
     public int SkimmerMaxChannels { get; set; } = 24;    // portanti decodificate insieme (4–64), le più forti
     public double SkimmerMinSnrDb { get; set; } = 10;    // rapporto segnale/rumore minimo (dB nel canale) per aprire un canale
     // ---- fine panadapter ----

@@ -25,6 +25,7 @@ public sealed partial class AppServices
     {
         StopDenoise();
         if (RemoteDenoise()) return;   // radio remota (IP-TRX-CTRL): RNNoise sta nel percorso delle cuffie
+        if (_if12 != null) { DenoiseStatus = ""; return; }   // la cuffia del PC ha il CW ricavato dalla IF
         if (!_s.DenoiseOn) { _w.SetDenoiseStatus("", null); return; }
         if (!Denoiser.Available)
         {

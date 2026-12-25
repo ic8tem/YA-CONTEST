@@ -1678,7 +1678,7 @@ public sealed class MapCanvas : Control
             $"ricevuto {string.Join(" ", q.RcvdExch)}",
             (q.DistanceKm > 0 ? $"{q.DistanceKm} km · " : "") + $"{q.Points} punti" + (q.Bonuses.Count > 0 ? " · bonus " + string.Join(" ", q.Bonuses) : ""),
         };
-        var fts = lines.Select((l, i) => new FormattedText(l, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+        var fts = lines.Select((l, i) => new FormattedText(Lang.T(l), System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             new Typeface(Ui.Mono, FontStyle.Normal, i == 0 ? FontWeight.Bold : FontWeight.Normal), i == 0 ? 14 : 11, i == 0 ? Themes.Brush("YaText") : Themes.Brush("YaText2"))).ToList();
         double w = fts.Max(f => f.Width) + 16, h = fts.Sum(f => f.Height + 2) + 12;
         double x = Math.Clamp(at.X + 12, 4, Math.Max(4, b.Width - w - 4)), y = Math.Clamp(at.Y - h - 8, 4, Math.Max(4, b.Height - h - 4));
@@ -1872,7 +1872,7 @@ public sealed class MapCanvas : Control
     /// <summary>Scritta sulla mappa col carattere della sezione «Mappa»; quelle in fondo restano dentro il riquadro.</summary>
     void DrawText(DrawingContext ctx, string s, Point p, double size, IBrush brush)
     {
-        var ft = new FormattedText(s, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+        var ft = new FormattedText(Lang.T(s), System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
             new Typeface(PanelFontScope.Family(this) ?? Ui.Mono), size * PanelFontScope.Factor(this), brush);
         var b = Bounds;
         if (p.Y >= b.Height - 24) p = p.WithY(Math.Max(0, b.Height - 6 - ft.Height));

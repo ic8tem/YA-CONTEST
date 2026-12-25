@@ -101,7 +101,7 @@ public sealed partial class MainWindow : Window
         _s = s;
         _map.Bind(s);
         MapCanvas.IotaProvider = () => Services?.IotaDb;
-        ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? (s.Language ?? "it") : s.ManualLanguage;
+        ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? Lang.Code : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
         Title = "YA-CONTEST";
         Width = 1366; Height = 768; MinWidth = 1000; MinHeight = 700; WindowState = WindowState.Maximized;
@@ -391,6 +391,7 @@ public sealed partial class MainWindow : Window
         {
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
+            LanguageMenu(),
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
@@ -904,7 +905,7 @@ public sealed partial class MainWindow : Window
 
     async Task OpenLogFile()
     {
-        var files = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "Apri log YA-CONTEST", SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(Settings.LogDir), FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } } });
+        var files = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = Lang.T("Apri log YA-CONTEST"), SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(Settings.LogDir), FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } } });
         var f = files.FirstOrDefault()?.TryGetLocalPath();
         if (f == null) return;
         var ids = _defs.Select(d => d.Id).ToList();
@@ -1388,6 +1389,27 @@ public sealed partial class MainWindow : Window
             source.Add(it);
         }
         sub.ItemsSource = source;
+        return sub;
+    }
+
+    /// <summary>Lingua delle finestre: le lingue con la traduzione completa. La scelta vale dal prossimo avvio.</summary>
+    MenuItem LanguageMenu()
+    {
+        var sub = new MenuItem { Header = "Lingua / Language" };
+        var items = new List<MenuItem>();
+        foreach (var (code, name) in Lang.Available())
+        {
+            var it = new MenuItem { Header = name, ToggleType = MenuItemToggleType.Radio, GroupName = "ya-lang", IsChecked = code == Lang.Code };
+            it.Click += (_, _) =>
+            {
+                foreach (var m in items) m.IsChecked = ReferenceEquals(m, it);
+                _s.Language = code; _s.Save();
+                // l'avviso è già nella lingua scelta
+                if (code != Lang.Code) _ = new NoticeDialog("YA-CONTEST", Lang.In(code, "Lingua cambiata: chiudi e riapri il programma per vedere tutte le finestre nella nuova lingua.")).ShowDialog(this);
+            };
+            items.Add(it);
+        }
+        sub.ItemsSource = items;
         return sub;
     }
 

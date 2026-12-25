@@ -45,7 +45,7 @@ public static class VhfToolsSettings
         var pick = new Button { Content = "…" };
         pick.Click += async (_, _) =>
         {
-            var f = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Cartella di LIVETROPOVHF" });
+            var f = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella di LIVETROPOVHF") });
             if (f.Count > 0 && f[0].TryGetLocalPath() is { } p) ltDir.Text = p;
         };
         var ltRow = new DockPanel { Children = { new TextBlock { Text = "LIVETROPOVHF", Width = 200, VerticalAlignment = VerticalAlignment.Center } } };

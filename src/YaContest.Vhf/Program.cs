@@ -27,6 +27,16 @@ public sealed class VhfApp : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        // stessa lingua del programma principale (chiave «Language» di impostazioni.json)
+        string? lingua = null;
+        try
+        {
+            using var js = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(VhfSettings.ConfigDir, "impostazioni.json")));
+            if (js.RootElement.TryGetProperty("Language", out var l)) lingua = l.GetString();
+        }
+        catch { }
+        Lang.UserDir = Path.Combine(VhfSettings.ConfigDir, "lingue");
+        Lang.Init(lingua); LangUi.Install();
         try
         {
             using var st = Avalonia.Platform.AssetLoader.Open(new Uri("avares://YA-CONTEST-VHF/Assets/icon-256.png"));

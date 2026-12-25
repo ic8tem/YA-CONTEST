@@ -96,7 +96,7 @@ public sealed partial class AppServices
         DenoiserStats st;
         try { st = d.Stats; } catch { return; }
         bool voice = Denoiser.IsVoiceMode(_w.CurrentMode);
-        var cpu = st.CpuPct.ToString("0.0", System.Globalization.CultureInfo.GetCultureInfo("it-IT"));
+        var cpu = st.CpuPct.ToString("0.0", Lang.Culture);
         DenoiseStatus = voice
             ? $"RNNoise: {cpu} % di un core (picco {st.PeakUs / 1000:0.0} ms per trama da 10 ms), ritardo ~{st.LatencyMs:0} ms, miscela {_s.DenoiseMix} %, voce {st.Vad:0.00}, buchi {st.Underruns}/{st.Overruns}"
             : $"RNNoise in pausa ({_w.CurrentMode}: l'audio passa com'è), ritardo ~{st.LatencyMs:0} ms";

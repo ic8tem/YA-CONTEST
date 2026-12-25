@@ -77,12 +77,12 @@ public abstract class FormDialog : Window
                 r++;
             }
             if (r == 0) continue;
-            var full = starts[i].Title; var cut = full.IndexOfAny(new[] { '(', ':', ';' });
+            var full = Lang.T(starts[i].Title); var cut = full.IndexOfAny(new[] { '(', ':', ';' });
             var head = (cut > 0 ? full[..cut] : full).Trim(); if (head.Length > 26) head = head[..25] + "…";
             var ht = new TextBlock { Text = head, FontSize = 13 }; if (head != full) ToolTip.SetTip(ht, full);
             var tab = new TabItem { Header = ht, Content = new ScrollViewer { Content = g } };
             tabs.Items.Add(tab);
-            if (InitialTab is { Length: > 0 } it && full.StartsWith(it, StringComparison.OrdinalIgnoreCase)) tabs.SelectedItem = tab;
+            if (InitialTab is { Length: > 0 } it && starts[i].Title.StartsWith(it, StringComparison.OrdinalIgnoreCase)) tabs.SelectedItem = tab;
         }
         dp.Children.Remove(scroll);
         dp.Children.Add(tabs);
@@ -903,7 +903,7 @@ public sealed class NetworkDialog : FormDialog
         var browse = new Button { Content = "Sfoglia…" };
         browse.Click += async (_, _) =>
         {
-            var f = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = "qlog.db di QLog", FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("QLog") { Patterns = new[] { "qlog.db", "*.db" } } } });
+            var f = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = Lang.T("qlog.db di QLog"), FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("QLog") { Patterns = new[] { "qlog.db", "*.db" } } } });
             if (f.Count > 0 && f[0].TryGetLocalPath() is { } lp) _qlPath.Text = lp;
         };
         Row("File qlog.db", new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { _qlPath, browse } }, "Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\\hamradio\\QLog\\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).");

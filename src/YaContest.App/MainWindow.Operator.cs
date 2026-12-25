@@ -604,7 +604,7 @@ public sealed partial class MainWindow
     void ToastExpired(object? sender, EventArgs e)
     {
         _toastTimer?.Stop();
-        if (_txLine.Text == _toastShown) _txLine.Text = "";
+        if (_txLine.Text == Lang.T(_toastShown)) _txLine.Text = "";
     }
 
     /// <summary>Contest con scambio di locatori o punti a distanza: mappa dei locatori e disposizione VHF.</summary>

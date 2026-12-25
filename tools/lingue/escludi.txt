@@ -1,0 +1,15 @@
+# Testi che NON si traducono: file interi (protocolli, formati di file, dati, registri) e singole chiavi.
+file:YaContest.Core/Net/N1mmBroadcaster.cs
+file:YaContest.Core/Export/EdiWriter.cs
+file:YaContest.Core/Export/ScoreXml.cs
+file:YaContest.Core/Export/Adif.cs
+file:YaContest.Core/Export/QslLabel.cs
+file:YaContest.Core/Export/CsvWriter.cs
+file:YaContest.Core/Contest/ArrlSectionArea.cs
+file:YaContest.Core/Data/ManualSearch.cs
+file:YaContest.Core/Data/N1mmDatabaseImport.cs
+file:YaContest.Core/Data/MasterDta.cs
+file:YaContest.Radio/Amplifier/ItalabUsageLog.cs
+file:YaContest.Sdr/Ic7610Simulator.cs
+file:YaContest.Panadapter/FakeIqSource.cs
+file:YaContest.Rtty/Cw/MorseCode.cs

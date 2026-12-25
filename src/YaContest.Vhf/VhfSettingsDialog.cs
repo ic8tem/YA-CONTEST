@@ -38,7 +38,7 @@ public sealed class VhfSettingsDialog : Window
 
         imp.Click += async (_, _) =>
         {
-            var f = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "File .feed di AirScout", FileTypeFilter = new[] { new FilePickerFileType("AirScout feed") { Patterns = new[] { "*.feed", "*.xml" } } } });
+            var f = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = Lang.T("File .feed di AirScout"), FileTypeFilter = new[] { new FilePickerFileType("AirScout feed") { Patterns = new[] { "*.feed", "*.xml" } } } });
             if (f.Count == 0) return;
             await using var st = await f[0].OpenReadAsync();
             var feed = VrsFeed.Parse(await new StreamReader(st).ReadToEndAsync());
